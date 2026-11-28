@@ -1,0 +1,99 @@
+{
+ "id": "ets2-soul-of-anatolia-biyom-tasarimi-2026-11-28",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Euro Truck Simulator 2's Soul of Anatolia map is built from real landscapes, and the post gives no release date.",
+   "veri": {
+    "ust_etiket": "SOUL OF ANATOLIA",
+    "baslik": "Anatolia's biomes, shaped by real terrain",
+    "vurgu": [
+     "biomes"
+    ],
+    "tuslar": [
+     "E",
+     "T",
+     "S"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "EURO TRUCK SIMULATOR 2",
+    "alt": "SOUL OF ANATOLIA"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "According to SCS's official Steam post, each biome grows from research, prototypes and shared rules.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam developer post",
+    "alinti": "Researchers collect natural references roughly every three miles along each studied road."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "OFFICIAL SOURCE",
+    "alt": "STEAM • SCS POST"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Researchers collect references roughly every three miles along each road. Then Dominik builds prototypes with shared rules and material palettes.",
+   "veri": {
+    "baslik": "How a biome comes to life",
+    "maddeler": [
+     {
+      "metin": "Roughly every three miles",
+      "tetik": "three"
+     },
+     {
+      "metin": "Shared rules and material palettes",
+      "tetik": "palettes"
+     },
+     {
+      "metin": "Road effects removed with the road",
+      "tetik": "road"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "HOW BIOMES ARE BUILT",
+    "alt": "RESEARCH AND PROTOTYPES"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which Anatolian landscape would you drive through first?",
+   "veri": {
+    "cagri": "Every detail is on the site",
+    "alt": "Research and biome notes are in the article."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CTRL+A GAME",
+    "alt": "CTRL-AGAME.COM"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"9b1026bff90d",
+"4cd9f2ac30e2",
 "2026-11-28"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"6c770767e3b0",
+"aad22a106740",
 "2026-11-28"
 ],
 "de/spiele/apex-legends.html": [
@@ -167,6 +167,10 @@
 "6077c9ef8166",
 "2026-11-18"
 ],
+"de/spiele/euro-truck-simulator-2.html": [
+"3fba3c846e43",
+"2026-11-28"
+],
 "de/spiele/final-fantasy-xiv.html": [
 "f8c2b5f66a97",
 "2026-11-24"
@@ -192,7 +196,7 @@
 "2026-11-16"
 ],
 "de/spiele/index.html": [
-"b8f6813b9aa4",
+"e5351e578910",
 "2026-11-28"
 ],
 "de/spiele/knight-online.html": [
@@ -336,7 +340,7 @@
 "2026-11-27"
 ],
 "de/thema/pc.html": [
-"9b0ea4ce46c4",
+"dd8fe93f5d32",
 "2026-11-28"
 ],
 "de/thema/pcstoretogether.html": [
@@ -360,7 +364,7 @@
 "2026-11-27"
 ],
 "de/thema/steam.html": [
-"59e4333f2247",
+"499a8a1aabbf",
 "2026-11-28"
 ],
 "de/thema/steamawards.html": [
@@ -376,11 +380,11 @@
 "2026-11-28"
 ],
 "de/thema/tur-guncelleme.html": [
-"3311eb334c57",
+"8a563acf31b3",
 "2026-11-28"
 ],
 "de/thema/tur-haber.html": [
-"33ddfa3ba7c5",
+"92fe9ab474e9",
 "2026-11-28"
 ],
 "de/thema/tur-indirim.html": [
@@ -448,7 +452,7 @@
 "2026-11-28"
 ],
 "en/game-news.html": [
-"021a40c1b987",
+"457f140d6d34",
 "2026-11-28"
 ],
 "en/game/apex-legends.html": [
@@ -495,6 +499,10 @@
 "d97c49a78aaa",
 "2026-11-18"
 ],
+"en/game/euro-truck-simulator-2.html": [
+"6e1912a9200a",
+"2026-11-28"
+],
 "en/game/final-fantasy-xiv.html": [
 "005e61b63d3d",
 "2026-11-24"
@@ -520,7 +528,7 @@
 "2026-11-16"
 ],
 "en/game/index.html": [
-"a05855b3d918",
+"4e373669833e",
 "2026-11-28"
 ],
 "en/game/knight-online.html": [
@@ -692,7 +700,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"296ac64bc7d5",
+"b5411e3b9f64",
 "2026-11-28"
 ],
 "en/languages.html": [
@@ -768,7 +776,7 @@
 "2026-11-27"
 ],
 "en/tag/pc.html": [
-"53a1d6553144",
+"dba29b1f5817",
 "2026-11-28"
 ],
 "en/tag/pcstoretogether.html": [
@@ -792,7 +800,7 @@
 "2026-11-27"
 ],
 "en/tag/steam.html": [
-"dcaeda1c551f",
+"76a42a5294b9",
 "2026-11-28"
 ],
 "en/tag/steamawards.html": [
@@ -808,11 +816,11 @@
 "2026-11-28"
 ],
 "en/tag/tur-guncelleme.html": [
-"d420d7776a3b",
+"1fa6baf02152",
 "2026-11-28"
 ],
 "en/tag/tur-haber.html": [
-"bc6afb1cae25",
+"9eada25e2f12",
 "2026-11-28"
 ],
 "en/tag/tur-indirim.html": [
@@ -944,7 +952,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"8da94c99e4a8",
+"7262c5042993",
 "2026-11-28"
 ],
 "es/juego/apex-legends.html": [
@@ -991,6 +999,10 @@
 "d7844583ef38",
 "2026-11-19"
 ],
+"es/juego/euro-truck-simulator-2.html": [
+"7a6b9f9a3ff2",
+"2026-11-28"
+],
 "es/juego/final-fantasy-xiv.html": [
 "26f0f0c2863d",
 "2026-11-24"
@@ -1016,7 +1028,7 @@
 "2026-11-16"
 ],
 "es/juego/index.html": [
-"7096a0e188e4",
+"6784fb1f6bfc",
 "2026-11-28"
 ],
 "es/juego/knight-online.html": [
@@ -1120,7 +1132,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"cfb259d9d23e",
+"55ee14f62eda",
 "2026-11-28"
 ],
 "es/ofertas.html": [
@@ -1188,7 +1200,7 @@
 "2026-11-27"
 ],
 "es/tema/pc.html": [
-"6d5e078c5fc7",
+"e3a36b8d1304",
 "2026-11-28"
 ],
 "es/tema/pcstoretogether.html": [
@@ -1212,7 +1224,7 @@
 "2026-11-27"
 ],
 "es/tema/steam.html": [
-"322ed129ece7",
+"adcafbcf3906",
 "2026-11-28"
 ],
 "es/tema/steamawards.html": [
@@ -1228,11 +1240,11 @@
 "2026-11-28"
 ],
 "es/tema/tur-guncelleme.html": [
-"38b4c054f5be",
+"9de545e7264d",
 "2026-11-28"
 ],
 "es/tema/tur-haber.html": [
-"2dfcc3f96ba5",
+"80a7d6256a86",
 "2026-11-28"
 ],
 "es/tema/tur-indirim.html": [
@@ -1324,7 +1336,7 @@
 "2026-11-27"
 ],
 "etiket/pc.html": [
-"2e0abe2e4bbb",
+"de3fff6be191",
 "2026-11-28"
 ],
 "etiket/pcstoretogether.html": [
@@ -1348,7 +1360,7 @@
 "2026-11-27"
 ],
 "etiket/steam.html": [
-"01d1ef57b710",
+"0ae7011714d3",
 "2026-11-28"
 ],
 "etiket/steamawards.html": [
@@ -1364,11 +1376,11 @@
 "2026-11-28"
 ],
 "etiket/tur-guncelleme.html": [
-"260a5ba8eb4c",
+"fea058205b42",
 "2026-11-28"
 ],
 "etiket/tur-haber.html": [
-"47080027e210",
+"4f725d373296",
 "2026-11-28"
 ],
 "etiket/tur-indirim.html": [
@@ -1416,7 +1428,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"485f6effcecd",
+"908ca513416a",
 "2026-11-28"
 ],
 "fr/calendrier-sorties.html": [
@@ -1504,7 +1516,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"b3e4396c1e7c",
+"981280decef9",
 "2026-11-28"
 ],
 "fr/jeu/apex-legends.html": [
@@ -1551,6 +1563,10 @@
 "c57db6a1090f",
 "2026-11-19"
 ],
+"fr/jeu/euro-truck-simulator-2.html": [
+"ea8221f89c8c",
+"2026-11-28"
+],
 "fr/jeu/final-fantasy-xiv.html": [
 "9f93a822fabf",
 "2026-11-24"
@@ -1576,7 +1592,7 @@
 "2026-11-16"
 ],
 "fr/jeu/index.html": [
-"7715cdb30f5a",
+"0c9791a2e72f",
 "2026-11-28"
 ],
 "fr/jeu/knight-online.html": [
@@ -1744,7 +1760,7 @@
 "2026-11-27"
 ],
 "fr/sujet/pc.html": [
-"ab7358bd9d39",
+"d5961f4c5195",
 "2026-11-28"
 ],
 "fr/sujet/pcstoretogether.html": [
@@ -1768,7 +1784,7 @@
 "2026-11-27"
 ],
 "fr/sujet/steam.html": [
-"81866bdcf7ce",
+"3d738f997651",
 "2026-11-28"
 ],
 "fr/sujet/steamawards.html": [
@@ -1784,11 +1800,11 @@
 "2026-11-28"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"adc7b036fa5a",
+"4f801fc8f999",
 "2026-11-28"
 ],
 "fr/sujet/tur-haber.html": [
-"ad8354691f90",
+"cb086118e50b",
 "2026-11-28"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -1868,7 +1884,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"8e3feab76a28",
+"ce37d339a6f5",
 "2026-11-28"
 ],
 "indirimler.html": [
@@ -1888,7 +1904,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"5c88ee2c9927",
+"a71c2839b048",
 "2026-11-28"
 ],
 "nl/games/apex-legends.html": [
@@ -1935,6 +1951,10 @@
 "f3d11312472e",
 "2026-11-18"
 ],
+"nl/games/euro-truck-simulator-2.html": [
+"66bb8759c507",
+"2026-11-28"
+],
 "nl/games/final-fantasy-xiv.html": [
 "6aecf0ed360a",
 "2026-11-24"
@@ -1960,7 +1980,7 @@
 "2026-11-16"
 ],
 "nl/games/index.html": [
-"b0e32b1ae022",
+"e017df6a7dfb",
 "2026-11-28"
 ],
 "nl/games/knight-online.html": [
@@ -2136,7 +2156,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"0c65936f4d1b",
+"80a3b2a423c6",
 "2026-11-28"
 ],
 "nl/nieuws.html": [
@@ -2192,7 +2212,7 @@
 "2026-11-27"
 ],
 "nl/onderwerp/pc.html": [
-"675e7acffe53",
+"609fb76612fc",
 "2026-11-28"
 ],
 "nl/onderwerp/pcstoretogether.html": [
@@ -2216,7 +2236,7 @@
 "2026-11-27"
 ],
 "nl/onderwerp/steam.html": [
-"64bb33ca6edc",
+"05c2a4d4f043",
 "2026-11-28"
 ],
 "nl/onderwerp/steamawards.html": [
@@ -2232,11 +2252,11 @@
 "2026-11-28"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"13ea72a5a5a3",
+"482531c5fd7a",
 "2026-11-28"
 ],
 "nl/onderwerp/tur-haber.html": [
-"9320b7db4b0d",
+"86347f600e29",
 "2026-11-28"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -2300,7 +2320,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"a45a20becc80",
+"52e784aeab73",
 "2026-11-28"
 ],
 "oyun/apex-legends.html": [
@@ -2347,6 +2367,10 @@
 "e8ad4ecd794e",
 "2026-11-19"
 ],
+"oyun/euro-truck-simulator-2.html": [
+"04ba6466ca12",
+"2026-11-28"
+],
 "oyun/final-fantasy-xiv.html": [
 "61070ed1076c",
 "2026-11-24"
@@ -2372,7 +2396,7 @@
 "2026-11-16"
 ],
 "oyun/index.html": [
-"72acd9182ad5",
+"a315e7a5cb93",
 "2026-11-28"
 ],
 "oyun/knight-online.html": [
@@ -2696,7 +2720,7 @@
 "2026-11-27"
 ],
 "zh/huati/pc.html": [
-"c2f11f8b5616",
+"d7462cf0fe97",
 "2026-11-28"
 ],
 "zh/huati/pcstoretogether.html": [
@@ -2720,7 +2744,7 @@
 "2026-11-27"
 ],
 "zh/huati/steam.html": [
-"643a24f756d3",
+"8f617e339228",
 "2026-11-28"
 ],
 "zh/huati/steamawards.html": [
@@ -2736,11 +2760,11 @@
 "2026-11-28"
 ],
 "zh/huati/tur-guncelleme.html": [
-"e6285477b403",
+"55908b7a0125",
 "2026-11-28"
 ],
 "zh/huati/tur-haber.html": [
-"1fa5eea9b451",
+"de7f59766a0f",
 "2026-11-28"
 ],
 "zh/huati/tur-indirim.html": [
@@ -2784,7 +2808,7 @@
 "2026-11-28"
 ],
 "zh/index.html": [
-"f03dab81e2b8",
+"325f5e993724",
 "2026-11-28"
 ],
 "zh/laiyuan.html": [
@@ -2808,7 +2832,7 @@
 "2026-11-28"
 ],
 "zh/youxi-xinwen.html": [
-"9ac4011a373b",
+"a4928ac07cee",
 "2026-11-28"
 ],
 "zh/youxi/apex-legends.html": [
@@ -2855,6 +2879,10 @@
 "995605dd9fd1",
 "2026-11-18"
 ],
+"zh/youxi/euro-truck-simulator-2.html": [
+"19b6b31c51bf",
+"2026-11-28"
+],
 "zh/youxi/final-fantasy-xiv.html": [
 "8967317ec42a",
 "2026-11-24"
@@ -2880,7 +2908,7 @@
 "2026-11-16"
 ],
 "zh/youxi/index.html": [
-"7c8b0baaa729",
+"b8c97edc6c52",
 "2026-11-28"
 ],
 "zh/youxi/knight-online.html": [

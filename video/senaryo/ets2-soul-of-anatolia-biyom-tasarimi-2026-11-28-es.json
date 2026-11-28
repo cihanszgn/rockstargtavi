@@ -1,0 +1,99 @@
+{
+ "id": "ets2-soul-of-anatolia-biyom-tasarimi-2026-11-28",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "El DLC Soul of Anatolia de Euro Truck Simulator 2 se construye con paisajes reales, y la noticia no da fecha de lanzamiento.",
+   "veri": {
+    "ust_etiket": "SOUL OF ANATOLIA",
+    "baslik": "Biomas de Anatolia con paisajes reales",
+    "vurgu": [
+     "Anatolia"
+    ],
+    "tuslar": [
+     "E",
+     "T",
+     "S"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "EURO TRUCK SIMULATOR 2",
+    "alt": "SOUL OF ANATOLIA"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Según la publicación oficial de SCS en Steam, cada bioma nace de investigación, prototipos y reglas compartidas.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Publicación de Steam",
+    "alinti": "Los investigadores recogen referencias naturales aproximadamente cada tres millas a lo largo de cada carretera estudiada."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "FUENTE OFICIAL",
+    "alt": "STEAM • PUBLICACIÓN DE SCS"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Los investigadores reúnen referencias naturales cada tres millas, aproximadamente, a lo largo de cada carretera. Después, Dominik crea prototipos con paletas de materiales compartidas.",
+   "veri": {
+    "baslik": "Así nace un bioma",
+    "maddeler": [
+     {
+      "metin": "Referencias cada tres millas",
+      "tetik": "tres"
+     },
+     {
+      "metin": "Paletas de materiales compartidas",
+      "tetik": "paletas"
+     },
+     {
+      "metin": "Se retiran los efectos de la carretera",
+      "tetik": "carretera"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "CÓMO NACE UN BIOMA",
+    "alt": "INVESTIGACIÓN Y PROTOTIPOS"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Qué paisaje de Anatolia recorrerías primero?",
+   "veri": {
+    "cagri": "Todos los detalles en la web",
+    "alt": "Notas de investigación y biomas en la noticia."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CTRL+A GAME",
+    "alt": "CTRL-AGAME.COM"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "id": "no-asteroids-1-0-10-guncelleme-2026-11-28",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "La actualización 1.0.10 de No Asteroids trae trajes personalizables y un nuevo Photo Mode.",
+   "veri": {
+    "ust_etiket": "SUIT UP TOGETHER",
+    "baslik": "No Asteroids 1.0.10 ya está",
+    "vurgu": [
+     "1.0.10"
+    ],
+    "tuslar": [
+     "N",
+     "A"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "NO ASTEROIDS",
+    "alt": "SUIT UP TOGETHER"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Elige colores para tu traje, pon tu avatar de Steam en la visera y lleva tu nombre en el pecho.",
+   "veri": {
+    "baslik": "Dale personalidad",
+    "maddeler": [
+     {
+      "metin": "Colores por cada parte",
+      "tetik": "colores"
+     },
+     {
+      "metin": "Avatar de Steam en la visera",
+      "tetik": "visera"
+     },
+     {
+      "metin": "Tu nombre en el pecho",
+      "tetik": "pecho"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PERSONALIZACIÓN",
+    "alt": "COLORES, AVATAR Y NOMBRE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "El Photo Mode funciona en solitario y en cooperativo, con cámara móvil, zoom e inclinación.",
+   "veri": {
+    "baslik": "Photo Mode",
+    "maddeler": [
+     {
+      "metin": "Cámara móvil",
+      "tetik": "cámara"
+     },
+     {
+      "metin": "Zoom",
+      "tetik": "zoom"
+     },
+     {
+      "metin": "Inclinación de cámara",
+      "tetik": "inclinación"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PHOTO MODE",
+    "alt": "SOLO Y COOPERATIVO"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Los asteroides de Workshop pueden empezar con una copia del equipo de tu campaña principal.",
+   "veri": {
+    "baslik": "Lleva tu equipo",
+    "maddeler": [
+     {
+      "metin": "Copia del equipo de campaña",
+      "tetik": "copia"
+     },
+     {
+      "metin": "La partida principal no cambia",
+      "tetik": "campaña"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "WORKSHOP",
+    "alt": "PRUEBA TU EQUIPO"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Probarás primero el nuevo aspecto o el Photo Mode?",
+   "veri": {
+    "cagri": "Todos los cambios en la web",
+    "alt": "Fuente y detalles en la noticia."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CTRL+A GAME",
+    "alt": "CTRL-AGAME.COM"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

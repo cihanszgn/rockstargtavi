@@ -1,0 +1,135 @@
+{
+ "id": "no-asteroids-1-0-10-guncelleme-2026-11-28",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "No Asteroids 1.0.10 ile ekibin kıyafetleri ve Photo Mode geldi.",
+   "veri": {
+    "ust_etiket": "SUIT UP TOGETHER",
+    "baslik": "No Asteroids 1.0.10 yayında",
+    "vurgu": [
+     "1.0.10"
+    ],
+    "tuslar": [
+     "N",
+     "A"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "NO ASTEROIDS",
+    "alt": "SUIT UP TOGETHER"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Kıyafetine renk seçip Steam avatarını vizöre, adını göğsüne ekleyebilirsin.",
+   "veri": {
+    "baslik": "Ekibine kişilik",
+    "maddeler": [
+     {
+      "metin": "Parça parça renk seçimi",
+      "tetik": "renk"
+     },
+     {
+      "metin": "Vizörde Steam avatarı",
+      "tetik": "vizöre"
+     },
+     {
+      "metin": "Göğüste oyuncu adı",
+      "tetik": "göğsüne"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "KİŞİSELLEŞTİRME",
+    "alt": "RENK, AVATAR VE İSİM"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Photo Mode solo ve co-op'ta hareketli kamera, yakınlaştırma ve eğim sunuyor.",
+   "veri": {
+    "baslik": "Photo Mode",
+    "maddeler": [
+     {
+      "metin": "Hareketli kamera",
+      "tetik": "kamera"
+     },
+     {
+      "metin": "Yakınlaştırma",
+      "tetik": "yakınlaştırma"
+     },
+     {
+      "metin": "Kamera eğimi",
+      "tetik": "eğim"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PHOTO MODE",
+    "alt": "SOLO VE CO-OP"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Workshop asteroitleri ana kampanya ekipmanının kopyasıyla başlayabiliyor.",
+   "veri": {
+    "baslik": "Workshop'ta kendi ekipmanın",
+    "maddeler": [
+     {
+      "metin": "Ana kampanya ekipmanı kopyası",
+      "tetik": "ekipmanının"
+     },
+     {
+      "metin": "Ana kayıt değişmiyor",
+      "tetik": "kampanya"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "WORKSHOP",
+    "alt": "KENDİ EKİPMANINLA DENE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Önce kıyafetini mi yoksa Photo Mode'u mu deneyeceksin?",
+   "veri": {
+    "cagri": "Tüm değişiklikler sitede",
+    "alt": "Kaynak ve ayrıntılar haberde."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CTRL+A GAME",
+    "alt": "CTRL-AGAME.COM"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

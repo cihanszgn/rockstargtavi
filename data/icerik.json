@@ -1,5 +1,218 @@
 [
  {
+  "id": "no-asteroids-1-0-10-guncelleme-2026-11-28",
+  "oyun": "No Asteroids",
+  "tarih": "2026-11-28",
+  "tur": "guncelleme",
+  "platform": [
+   "PC"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Steam resmî duyurusu",
+    "url": "https://store.steampowered.com/news/app/5527800/view/698782503191709497"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "No Asteroids 1.0.10: ortak kıyafet ve Photo Mode",
+    "ozet": "Güncelleme kıyafet renkleri, Steam avatarı, Photo Mode, şifreli co-op oturumları ve genişletilmiş skor tabloları getiriyor.",
+    "metin": "Unruled Games, madencilik oyunu No Asteroids için 1.0.10 güncellemesini 28 Kasım'da Steam'de duyurdu. \"Suit Up Together\" adlı güncelleme, ekip kişiselleştirmesini, Photo Mode'u ve madencilik, Workshop ile co-op iyileştirmelerini bir araya getiriyor.\n\nOyuncular kıyafetin tek tek parçaları için renk seçebiliyor, Steam avatarını vizörün içine koyabiliyor ve adını göğsünde taşıyabiliyor; ekip arkadaşları bu görünümü görüyor. Co-op tarafında her oyuncunun madencilik katkısını gösteren yenilenmiş bir ekip panosu ve gruplar için şifreli oturumlar var. Tüm oyuncular duraklattığında asteroit vardiyası ve oksijen tüketimi birlikte duruyor. Solo ve co-op'ta çalışan Photo Mode, hareketli kamera, yakınlaştırma ve kamera eğimi sunuyor; co-op'ta bir ekip arkadaşı oynamaya devam ederken dünya ve oksijen işlemeye devam ediyor.\n\nWorkshop asteroitleri artık ana kampanyadaki araçların, yükseltmelerin, dronların ve gemi silahlarının kopyasıyla başlayabiliyor; ana kayıt değişmiyor. Skor tabloları günlük, haftalık, aylık ve tüm zamanlar sıralamalarıyla genişledi, her New Game+ yılı için ayrı tablo da var. Ultra ayarında ve büyük parçaları kazarken performans, Steam Cloud kurtarma ve co-op bağlantıları iyileştirildi. Oyuncular için bu, ekibe görünüm katmanın yanında topluluk asteroitlerini kendi ekipmanlarıyla denemenin de yolunu açıyor.",
+    "etiketler": [
+     "#NoAsteroids",
+     "#UnruledGames",
+     "#Steam",
+     "#PhotoMode",
+     "#Coop"
+    ]
+   },
+   "en": {
+    "baslik": "No Asteroids 1.0.10 adds co-op looks and Photo Mode",
+    "ozet": "The update brings suit colors, Steam avatars, Photo Mode, password-protected co-op sessions and expanded leaderboards.",
+    "metin": "Unruled Games announced update 1.0.10 for the mining game No Asteroids on Steam on November 28. Titled \"Suit Up Together\", it combines crew customization and a new Photo Mode with improvements to mining, Workshop and co-op.\n\nPlayers can pick colors for individual parts of their suit, put their Steam avatar inside the visor and wear their name on the chest; crewmates can see the new look. Co-op gets a refreshed crew board showing each player's mining contribution, plus password-protected sessions for groups. When every player pauses, the asteroid shift and oxygen consumption now pause together. Photo Mode works solo and in co-op, offering a movable camera, zoom and camera roll; in co-op, the world and your oxygen keep ticking while a crewmate is still playing.\n\nWorkshop asteroids can now start with a copy of the equipment from the main campaign, including tools, upgrades, drones and ship weapons, while the main save stays untouched. Leaderboards expand with daily, weekly, monthly and all-time rankings, with separate boards for each New Game+ year. Performance on Ultra and when mining large fragments, Steam Cloud recovery and co-op connections were also improved. For players, that means a more personal crew and a way to try community asteroids with their own loadout.",
+    "etiketler": [
+     "#NoAsteroids",
+     "#UnruledGames",
+     "#Steam",
+     "#PhotoMode",
+     "#Coop"
+    ]
+   },
+   "es": {
+    "baslik": "No Asteroids 1.0.10 añade aspecto cooperativo y Photo Mode",
+    "ozet": "La actualización trae colores de traje, avatar de Steam, Photo Mode, sesiones cooperativas con contraseña y más clasificaciones.",
+    "metin": "Unruled Games anunció el 28 de noviembre en Steam la actualización 1.0.10 de No Asteroids, su juego de minería. Titulada \"Suit Up Together\", combina la personalización de la tripulación y un nuevo Photo Mode con mejoras en minería, Workshop y cooperativo.\n\nLos jugadores pueden elegir colores para cada parte del traje, poner su avatar de Steam dentro de la visera y llevar su nombre en el pecho; sus compañeros ven el nuevo aspecto. El modo cooperativo estrena un panel de tripulación renovado con la aportación minera de cada jugador y sesiones protegidas con contraseña para grupos. Cuando todos los jugadores pausan, el turno del asteroide y el consumo de oxígeno se detienen a la vez. El Photo Mode funciona en solitario y en cooperativo, con cámara móvil, zoom e inclinación de cámara; en cooperativo, el mundo y el oxígeno siguen avanzando mientras un compañero juega.\n\nLos asteroides de Workshop pueden empezar con una copia del equipo de la campaña principal, con herramientas, mejoras, drones y armas de la nave, sin tocar la partida principal. Las clasificaciones se amplían con rankings diarios, semanales, mensuales e históricos, con tablas separadas para cada año de New Game+. También mejoran el rendimiento en Ultra, la recuperación de Steam Cloud y las conexiones cooperativas. Para los jugadores, supone una tripulación más personal y probar asteroides de la comunidad con su propio equipo.",
+    "etiketler": [
+     "#NoAsteroids",
+     "#UnruledGames",
+     "#Steam",
+     "#PhotoMode",
+     "#Coop"
+    ]
+   },
+   "fr": {
+    "baslik": "No Asteroids 1.0.10 : tenues coop et mode photo",
+    "ozet": "La mise à jour apporte couleurs de combinaison, avatar Steam, Photo Mode, sessions coop protégées et classements élargis.",
+    "metin": "Unruled Games a annoncé le 28 novembre sur Steam la mise à jour 1.0.10 de No Asteroids, son jeu de minage. Intitulée « Suit Up Together », elle réunit la personnalisation de l'équipe et un nouveau Photo Mode avec des améliorations du minage, du Workshop et du coop.\n\nLes joueurs peuvent choisir les couleurs de chaque partie de leur combinaison, afficher leur avatar Steam dans la visière et porter leur nom sur la poitrine ; leurs coéquipiers voient ce nouveau look. Le coop reçoit un tableau d'équipage remanié montrant la contribution minière de chaque joueur, ainsi que des sessions protégées par mot de passe pour les groupes. Quand tous les joueurs mettent en pause, le poste sur l'astéroïde et la consommation d'oxygène s'arrêtent ensemble. Le Photo Mode fonctionne en solo et en coop, avec caméra mobile, zoom et roulis ; en coop, le monde et l'oxygène continuent de défiler tant qu'un coéquipier joue.\n\nLes astéroïdes du Workshop peuvent désormais démarrer avec une copie de l'équipement de la campagne principale, outils, améliorations, drones et armes du vaisseau compris, sans toucher à la sauvegarde principale. Les classements s'élargissent avec des rangs quotidiens, hebdomadaires, mensuels et de tous les temps, avec des tableaux séparés pour chaque année de New Game+. Les performances en Ultra, la récupération Steam Cloud et les connexions coop sont aussi améliorées. Pour les joueurs, c'est une équipe plus personnelle et la possibilité d'essayer les astéroïdes de la communauté avec leur propre équipement.",
+    "etiketler": [
+     "#NoAsteroids",
+     "#UnruledGames",
+     "#Steam",
+     "#PhotoMode",
+     "#Coop"
+    ]
+   },
+   "de": {
+    "baslik": "No Asteroids 1.0.10 bringt Koop-Looks und Foto-Modus",
+    "ozet": "Das Update bietet Anzugfarben, Steam-Avatar, Photo Mode, passwortgeschützte Koop-Sitzungen und erweiterte Bestenlisten.",
+    "metin": "Unruled Games hat am 28. November auf Steam das Update 1.0.10 für das Bergbauspiel No Asteroids angekündigt. Das Update namens „Suit Up Together“ verbindet Crew-Anpassung und einen neuen Photo Mode mit Verbesserungen bei Bergbau, Workshop und Koop.\n\nSpieler können für einzelne Teile ihres Anzugs Farben wählen, ihren Steam-Avatar im Visier platzieren und ihren Namen auf der Brust tragen; Mitspieler sehen den neuen Look. Der Koop-Modus erhält eine überarbeitete Crew-Tafel mit dem Bergbaubeitrag jedes Spielers sowie passwortgeschützte Sitzungen für Gruppen. Wenn alle Spieler pausieren, pausieren Asteroidenschicht und Sauerstoffverbrauch gemeinsam. Der Photo Mode funktioniert solo und im Koop und bietet eine bewegliche Kamera, Zoom und Kameraneigung; im Koop laufen Welt und Sauerstoff weiter, solange ein Mitspieler noch spielt.\n\nWorkshop-Asteroiden können jetzt mit einer Kopie der Ausrüstung aus der Hauptkampagne starten, darunter Werkzeuge, Upgrades, Drohnen und Schiffswaffen; der Hauptspielstand bleibt unberührt. Die Bestenlisten wachsen um tägliche, wöchentliche, monatliche und ewige Ranglisten, mit eigenen Tafeln für jedes New-Game+-Jahr. Auch die Leistung auf Ultra, die Steam-Cloud-Wiederherstellung und Koop-Verbindungen wurden verbessert. Für Spieler bedeutet das eine persönlichere Crew und die Möglichkeit, Community-Asteroiden mit der eigenen Ausrüstung auszuprobieren.",
+    "etiketler": [
+     "#NoAsteroids",
+     "#UnruledGames",
+     "#Steam",
+     "#PhotoMode",
+     "#Coop"
+    ]
+   },
+   "nl": {
+    "baslik": "No Asteroids 1.0.10 voegt co-op-looks en Photo Mode toe",
+    "ozet": "De update brengt pakkleuren, Steam-avatar, Photo Mode, co-opsessies met wachtwoord en uitgebreide ranglijsten.",
+    "metin": "Unruled Games kondigde op 28 november op Steam update 1.0.10 aan voor het mijnbouwspel No Asteroids. De update, genaamd \"Suit Up Together\", combineert aanpassing van de bemanning en een nieuwe Photo Mode met verbeteringen aan mijnbouw, Workshop en co-op.\n\nSpelers kunnen kleuren kiezen voor afzonderlijke delen van hun pak, hun Steam-avatar in het vizier plaatsen en hun naam op de borst dragen; teamgenoten zien de nieuwe look. Co-op krijgt een vernieuwd bemanningsbord met de mijnbijdrage van elke speler en sessies met wachtwoord voor groepen. Wanneer alle spelers pauzeren, pauzeren de asteroïdeshift en het zuurstofverbruik samen. Photo Mode werkt solo en in co-op, met een beweegbare camera, zoom en camerarol; in co-op blijven de wereld en je zuurstof doorlopen zolang een teamgenoot nog speelt.\n\nWorkshop-asteroïden kunnen nu starten met een kopie van de uitrusting uit de hoofdcampagne, waaronder gereedschap, upgrades, drones en scheepswapens; je hoofdsave blijft ongemoeid. De ranglijsten worden uitgebreid met dagelijkse, wekelijkse, maandelijkse en allertijden-ranglijsten, met aparte lijsten voor elk New Game+-jaar. Ook de prestaties op Ultra, het herstel via Steam Cloud en co-opverbindingen zijn verbeterd. Voor spelers betekent dit een persoonlijkere bemanning en de kans om community-asteroïden met de eigen uitrusting te proberen.",
+    "etiketler": [
+     "#NoAsteroids",
+     "#UnruledGames",
+     "#Steam",
+     "#PhotoMode",
+     "#Coop"
+    ]
+   },
+   "zh": {
+    "baslik": "No Asteroids 1.0.10 加入联机外观与拍照模式",
+    "ozet": "更新带来服装配色、Steam 头像、Photo Mode、联机密码会话和扩展排行榜。",
+    "metin": "Unruled Games 于 11 月 28 日在 Steam 上公布了采矿游戏 No Asteroids 的 1.0.10 更新，名为“Suit Up Together”。本次更新包含船员外观自定义、全新的 Photo Mode，以及对采矿、Workshop 和联机的多项改进。\n\n玩家可以为宇航服的各个部位单独选择颜色，把自己的 Steam 头像放进面罩里，并在胸前显示名字，队友也能看到新外观。联机模式新增了显示每位玩家采矿贡献的船员面板，并支持为小队设置密码会话。当所有玩家都暂停时，小行星班次和氧气消耗会一起暂停。Photo Mode 可在单人和联机中使用，提供可移动相机、缩放和相机滚转；在联机中，只要还有队友在游玩，世界和氧气就会继续运行。\n\nWorkshop 小行星现在可以带着主线战役装备的副本开局，包括工具、升级、无人机和飞船武器，主存档不受影响。排行榜新增每日、每周、每月和历史总榜，并为每个 New Game+ 年份提供单独榜单。Ultra 画质和挖掘大块碎片时的性能、Steam Cloud 恢复以及联机连接也有改进。对玩家来说，这意味着更有个性的船员造型，并能用自己的装备体验社区创作的小行星。",
+    "etiketler": [
+     "#NoAsteroids",
+     "#UnruledGames",
+     "#Steam",
+     "#PhotoMode",
+     "#Coop"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "no-asteroids-1-0-10-suit-up-together",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/5527800/view/698782503191709497",
+   "teyit_zamani": "2026-11-28T18:10:03+00:00",
+   "oyuncuya_fayda": "Oyuncular ekip kıyafetini özelleştirip Photo Mode ile kare yakalayabilir, Workshop asteroitlerini kendi ekipmanıyla deneyebilir.",
+   "hype": 5,
+   "eklenme": "2026-11-28T21:21:07.290681+03:00"
+  }
+ },
+ {
+  "id": "ets2-soul-of-anatolia-biyom-tasarimi-2026-11-28",
+  "oyun": "Euro Truck Simulator 2",
+  "tarih": "2026-11-28",
+  "tur": "haber",
+  "platform": [
+   "PC"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Steam resmî haber sayfası (SCS Software)",
+    "url": "https://store.steampowered.com/news/app/227300/view/711167402164881013"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Euro Truck Simulator 2 Soul of Anatolia'da biyomlar nasıl kuruluyor?",
+    "ozet": "SCS, DLC'nin doğal görünümünü araştırma, prototip ve ortak kurallarla kuruyor; duyuruda çıkış tarihi yok.",
+    "metin": "Euro Truck Simulator 2 için hazırlanan Soul of Anatolia DLC'sinin harita çalışmaları, SCS Software'in Steam'deki resmî haber yazısında anlatıldı. Yazıda çıkış tarihi yer almıyor; ancak Anadolu'nun doğal görünümünün nasıl kurulduğu ayrıntılı biçimde anlatılıyor.\n\nKıdemli harita tasarımcısı Dominik, SCS'de altı yıldır çalıştığını ve West Balkans, Nordic Horizons ile Iceland DLC'lerinde görev aldığını söylüyor. Ekibin araştırma bölümü, incelenen her yolda yaklaşık üç mil arayla doğal referanslar topluyor. Bölge, kuzeyde sisli yeşil dağlardan bitkisi az güneş yanığı ovalara, kireçtaşı uçurumları ve uzun çamlarla kaplı kıyıya uzanıyor; Kapadokya'nın volkanik oluşumları da bu çeşitliliğe ekleniyor.\n\nOyuncular için bu ayrıntılar yolculukta fark edilmeyebilir, ama biyomlar arasındaki geçişleri daha doğal kılıyor. Ortak kurallar ve malzeme paletleri, farklı harita tasarımcılarının çalışmalarını tek bir bölgede bir araya getiriyor. Dominik'e göre yol kaldırıldığında çevredeki çalılardaki sarı toz gibi izleri de kaldırılmalı; aksi halde doğa yapay görünür.",
+    "etiketler": [
+     "#EuroTruckSimulator2",
+     "#SoulOfAnatolia",
+     "#SCSSoftware",
+     "#PC"
+    ]
+   },
+   "en": {
+    "baslik": "Euro Truck Simulator 2: how Soul of Anatolia's biomes are built",
+    "ozet": "SCS builds the DLC's natural look with research, prototypes and shared rules; the post gives no release date.",
+    "metin": "SCS Software has shared behind-the-scenes details on the upcoming Soul of Anatolia DLC for Euro Truck Simulator 2 in an official Steam news post. The post gives no release date, but it explains how the map's natural landscapes are being built.\n\nSenior map designer Dominik has worked at SCS for six years and previously contributed to the West Balkans, Nordic Horizons and Iceland DLCs. Dominik creates biomes and environmental prototypes, and links the Map Design, Research and Vegetation Asset teams. The Research team collects natural references roughly every three miles along each road it studies. Anatolia spans misty green mountains in the north, sun-baked plains with little vegetation, and a coast of limestone cliffs and tall pines, plus Cappadocia's volcanic formations.\n\nFor players, the effect is subtle but real. Shared rules and material palettes let neighboring biomes change smoothly. When a road is removed, its effects on nearby bushes, such as yellow dust, must go too, or the landscape looks unnatural. Dominik argues this consistency helps players recognize where they are on the map.",
+    "etiketler": [
+     "#EuroTruckSimulator2",
+     "#SoulOfAnatolia",
+     "#SCSSoftware",
+     "#PC"
+    ]
+   },
+   "es": {
+    "baslik": "Euro Truck Simulator 2: así se crean los biomas de Soul of Anatolia",
+    "ozet": "SCS levanta el aspecto natural del DLC con investigación, prototipos y reglas compartidas; la nota no da fecha.",
+    "metin": "En la noticia oficial publicada en Steam por SCS Software, el estudio muestra cómo avanza el DLC Soul of Anatolia para Euro Truck Simulator 2. El texto no indica fecha de lanzamiento, pero describe cómo se construye el paisaje natural del mapa.\n\nDominik, diseñador senior de mapas, lleva seis años en SCS Software y antes trabajó en los DLC West Balkans, Nordic Horizons e Iceland. Se encarga de crear biomas y prototipos ambientales, y conecta a los equipos de diseño de mapas, investigación y activos de vegetación. Según el estudio, el equipo de investigación recoge referencias naturales aproximadamente cada tres millas a lo largo de cada carretera estudiada. La región va desde montañas verdes y brumosas en el norte hasta llanuras soleadas con poca vegetación y una costa de acantilados de caliza con pinos altos, además de las formaciones volcánicas de Capadocia.\n\nPara los jugadores el efecto es sutil: normas compartidas y paletas de materiales hacen que los biomas vecinos cambien de forma gradual. Dominik explica que, al quitar una carretera, también deben eliminarse los efectos que dejó en su entorno, como el polvo amarillo sobre los arbustos, para que el mundo se sienta creíble.",
+    "etiketler": [
+     "#EuroTruckSimulator2",
+     "#SoulOfAnatolia",
+     "#SCSSoftware",
+     "#PC"
+    ]
+   },
+   "fr": {
+    "baslik": "Euro Truck Simulator 2 : la création des biomes de Soul of Anatolia",
+    "ozet": "SCS construit l'aspect naturel du DLC avec recherche, prototypes et règles partagées ; l'annonce ne donne pas de date.",
+    "metin": "Dans son annonce officielle sur Steam, SCS Software dévoile les coulisses du DLC Soul of Anatolia pour Euro Truck Simulator 2. Aucune date de sortie n'est précisée, mais le message détaille la construction des paysages naturels de la carte.\n\nDominik, concepteur de cartes senior, travaille chez SCS Software depuis six ans et a participé aux DLC West Balkans, Nordic Horizons et Iceland. Il crée les biomes et les prototypes environnementaux, et fait le lien entre les équipes de conception, de recherche et d'assets de végétation. L'équipe recherche collecte des références naturelles environ tous les trois miles le long de chaque route étudiée. La région passe de montagnes vertes et brumeuses au nord à des plaines ensoleillées peu végétalisées, puis à une côte de falaises calcaires et de grands pins, avec aussi les formations volcaniques de Cappadoce.\n\nPour les joueurs, l'effet est discret : des règles communes et des palettes de matériaux rendent les transitions entre biomes plus douces. Selon Dominik, lorsqu'une route disparaît, ses effets sur les alentours doivent disparaître aussi, comme la poussière jaune sur les buissons, pour que le monde paraisse authentique.",
+    "etiketler": [
+     "#EuroTruckSimulator2",
+     "#SoulOfAnatolia",
+     "#SCSSoftware",
+     "#PC"
+    ]
+   },
+   "de": {
+    "baslik": "Euro Truck Simulator 2: So entstehen die Biome von Soul of Anatolia",
+    "ozet": "SCS baut die Natur des DLCs mit Recherche, Prototypen und gemeinsamen Regeln auf; ein Termin wird nicht genannt.",
+    "metin": "In einem offiziellen Steam-Beitrag von SCS Software gibt das Studio Einblicke in die Entwicklung des DLCs Soul of Anatolia für Euro Truck Simulator 2. Ein Veröffentlichungstermin wird in dem Beitrag nicht genannt, dafür wird erklärt, wie die Naturlandschaften der Karte entstehen.\n\nSenior Map Designer Dominik arbeitet nach eigenen Angaben seit sechs Jahren bei SCS Software und war zuvor an den DLCs West Balkans, Nordic Horizons und Iceland beteiligt. Dominik erstellt Biome und Umgebungsprototypen und verbindet die Teams für Kartendesign, Recherche und Vegetations-Assets. Das Rechercheteam sammelt laut Beitrag etwa alle drei Meilen entlang jeder untersuchten Straße Naturreferenzen. Die Region reicht von nebligen grünen Bergen im Norden über sonnenverbrannte Ebenen mit wenig Bewuchs bis zu einer Küste mit Kalksteinklippen und hohen Kiefern; dazu kommen die vulkanischen Formationen Kappadokiens.\n\nFür Spieler bleibt vieles unbemerkt, doch es macht die Übergänge glaubwürdig. Gemeinsame Regeln und Materialpaletten sorgen dafür, dass sich Biome weich ablösen. Verschwindet eine Straße, müssen auch ihre Auswirkungen auf die Umgebung verschwinden, etwa gelber Staub auf Büschen. Laut Dominik hilft diese Konsistenz den Spielenden, ihren Standort auf der Karte zu erkennen.",
+    "etiketler": [
+     "#EuroTruckSimulator2",
+     "#SoulOfAnatolia",
+     "#SCSSoftware",
+     "#PC"
+    ]
+   },
+   "nl": {
+    "baslik": "Euro Truck Simulator 2: zo ontstaan de biomes van Soul of Anatolia",
+    "ozet": "SCS bouwt de natuur van de DLC op met onderzoek, prototypes en gedeelde regels; een releasedatum ontbreekt.",
+    "metin": "In het officiële Steam-nieuws van SCS Software kijkt het studio achter de schermen mee met de Soul of Anatolia-DLC voor Euro Truck Simulator 2. Er wordt geen releasedatum genoemd, maar het bericht legt uit hoe de natuurlijke landschappen op de kaart ontstaan.\n\nSenior map designer Dominik werkt volgens het bericht al zes jaar bij SCS Software en werkte eerder mee aan de DLC's West Balkans, Nordic Horizons en Iceland. Hij maakt biomes en omgevingsprototypes en verbindt de teams voor kaartontwerp, onderzoek en vegetatie-assets. Het onderzoeksteam verzamelt langs elke onderzochte weg ongeveer elke drie mijl natuurreferenties. Het gebied loopt van mistige groene bergen in het noorden tot zonverschroeide vlakten met weinig begroeiing en een kustlijn met kalkstenen kliffen en hoge dennen, met ook de vulkanische formaties van Cappadocië.\n\nVoor spelers blijft dit vooral onopvallend, maar het zorgt voor vloeiende overgangen. Gedeelde regels en materiaalpaletten houden biomes samen, en als een weg verdwijnt, verdwijnen ook de effecten erop, zoals gele stof op struiken. Volgens Dominik helpt die samenhang spelers om te herkennen waar ze zich op de kaart bevinden.",
+    "etiketler": [
+     "#EuroTruckSimulator2",
+     "#SoulOfAnatolia",
+     "#SCSSoftware",
+     "#PC"
+    ]
+   },
+   "zh": {
+    "baslik": "欧洲卡车模拟2：《Soul of Anatolia》的生物群落是如何制作的",
+    "ozet": "SCS借助资料研究、环境原型与统一材质规则打造DLC的自然地貌，公告未提及发售日期。",
+    "metin": "《欧洲卡车模拟2》即将推出的DLC《Soul of Anatolia》，SCS Software在Steam官方新闻中分享了幕后制作内容。帖子未提及发售日期，但详细介绍了地图自然景观的制作流程。\n\n高级地图设计师Dominik表示，他在SCS Software工作了六年，此前参与过West Balkans、Nordic Horizons和Iceland等DLC。他负责制作生物群落与环境原型，并协调地图设计、研究与植被资产团队。研究团队沿每条被调查的道路，大约每隔三英里收集一次自然环境参考资料。该地区北部是多雾的绿色山脉，途经阳光炙烤、植被稀少的平原，直至布满石灰岩悬崖与高大松树的海岸，此外还有卡帕多奇亚的火山地貌。\n\n这些细节玩家在旅途中未必会注意到，但共享规则与材质色板让相邻生物群落的过渡更加自然。团队还发现，移除道路时，周围灌木上的黄色尘土等痕迹也必须一并去除，否则环境会显得不真实。Dominik认为，这种一致性能让玩家更容易辨别自己所处的位置。",
+    "etiketler": [
+     "#EuroTruckSimulator2",
+     "#SoulOfAnatolia",
+     "#SCSSoftware",
+     "#PC"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "ets2-soul-of-anatolia-biyom-tasarimi",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/227300/view/711167402164881013",
+   "teyit_zamani": "2026-11-28T21:10:03+03:00",
+   "oyuncuya_fayda": "Oyuncular, Anadolu haritasındaki bölge geçişlerinin nasıl tasarlandığını öğrenir.",
+   "hype": 3,
+   "eklenme": "2026-11-28T21:21:07.290681+03:00"
+  }
+ },
+ {
   "id": "stellaris-10-yil-steam-awards-2026-11-28",
   "oyun": "Stellaris",
   "tarih": "2026-11-28",

@@ -1,0 +1,135 @@
+{
+ "id": "no-asteroids-1-0-10-guncelleme-2026-11-28",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "No Asteroids update 1.0.10 brings crew suit customization and a new Photo Mode.",
+   "veri": {
+    "ust_etiket": "SUIT UP TOGETHER",
+    "baslik": "No Asteroids 1.0.10 is out",
+    "vurgu": [
+     "1.0.10"
+    ],
+    "tuslar": [
+     "N",
+     "A"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "NO ASTEROIDS",
+    "alt": "SUIT UP TOGETHER"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Pick colors for your suit, put your Steam avatar in the visor and wear your name on your chest.",
+   "veri": {
+    "baslik": "Make your miner yours",
+    "maddeler": [
+     {
+      "metin": "Colors for each suit part",
+      "tetik": "colors"
+     },
+     {
+      "metin": "Steam avatar in the visor",
+      "tetik": "visor"
+     },
+     {
+      "metin": "Your name on your chest",
+      "tetik": "chest"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "CUSTOMIZATION",
+    "alt": "COLORS, AVATAR AND NAME"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Photo Mode works solo and in co-op, with a movable camera, zoom and camera roll.",
+   "veri": {
+    "baslik": "Photo Mode",
+    "maddeler": [
+     {
+      "metin": "Movable camera",
+      "tetik": "camera"
+     },
+     {
+      "metin": "Zoom",
+      "tetik": "zoom"
+     },
+     {
+      "metin": "Camera roll",
+      "tetik": "roll"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PHOTO MODE",
+    "alt": "SOLO AND CO-OP"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Workshop asteroids can now start with a copy of your main campaign equipment.",
+   "veri": {
+    "baslik": "Bring your own gear",
+    "maddeler": [
+     {
+      "metin": "Copy of campaign equipment",
+      "tetik": "copy"
+     },
+     {
+      "metin": "Main save stays untouched",
+      "tetik": "campaign"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "WORKSHOP",
+    "alt": "TRY YOUR OWN LOADOUT"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Will you try the new looks or Photo Mode first?",
+   "veri": {
+    "cagri": "Every change on the site",
+    "alt": "Source and details are in the article."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CTRL+A GAME",
+    "alt": "CTRL-AGAME.COM"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

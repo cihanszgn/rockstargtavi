@@ -1,0 +1,135 @@
+{
+ "id": "no-asteroids-1-0-10-guncelleme-2026-11-28",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "La mise à jour 1.0.10 de No Asteroids apporte des combinaisons personnalisables et un nouveau Photo Mode.",
+   "veri": {
+    "ust_etiket": "SUIT UP TOGETHER",
+    "baslik": "No Asteroids 1.0.10 est là",
+    "vurgu": [
+     "1.0.10"
+    ],
+    "tuslar": [
+     "N",
+     "A"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "NO ASTEROIDS",
+    "alt": "SUIT UP TOGETHER"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Choisis les couleurs de ta combinaison, mets ton avatar Steam dans la visière et affiche ton nom sur la poitrine.",
+   "veri": {
+    "baslik": "Personnalise ton mineur",
+    "maddeler": [
+     {
+      "metin": "Couleurs par partie",
+      "tetik": "couleurs"
+     },
+     {
+      "metin": "Avatar Steam dans la visière",
+      "tetik": "visière"
+     },
+     {
+      "metin": "Ton nom sur la poitrine",
+      "tetik": "poitrine"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PERSONNALISATION",
+    "alt": "COULEURS, AVATAR ET NOM"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Le Photo Mode marche en solo et en coop, avec caméra mobile, zoom et roulis.",
+   "veri": {
+    "baslik": "Photo Mode",
+    "maddeler": [
+     {
+      "metin": "Caméra mobile",
+      "tetik": "caméra"
+     },
+     {
+      "metin": "Zoom",
+      "tetik": "zoom"
+     },
+     {
+      "metin": "Roulis de caméra",
+      "tetik": "roulis"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PHOTO MODE",
+    "alt": "SOLO ET COOP"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Les astéroïdes du Workshop peuvent démarrer avec une copie de l'équipement de ta campagne principale.",
+   "veri": {
+    "baslik": "Ton équipement au Workshop",
+    "maddeler": [
+     {
+      "metin": "Copie de l'équipement",
+      "tetik": "copie"
+     },
+     {
+      "metin": "Sauvegarde principale intacte",
+      "tetik": "campagne"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "WORKSHOP",
+    "alt": "ESSAIE TON ÉQUIPEMENT"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Tu essaies d'abord la nouvelle tenue ou le Photo Mode ?",
+   "veri": {
+    "cagri": "Tous les changements sur le site",
+    "alt": "Source et détails dans l'article."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CTRL+A GAME",
+    "alt": "CTRL-AGAME.COM"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "id": "ets2-soul-of-anatolia-biyom-tasarimi-2026-11-28",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Euro Truck Simulator 2'nin Soul of Anatolia DLC'si, biyomlarıyla Anadolu'yu nasıl kuruyor?",
+   "veri": {
+    "ust_etiket": "SOUL OF ANATOLIA",
+    "baslik": "Biyomlarla Anadolu kuruluyor",
+    "vurgu": [
+     "Anadolu"
+    ],
+    "tuslar": [
+     "E",
+     "T",
+     "S"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "EURO TRUCK SIMULATOR 2",
+    "alt": "SOUL OF ANATOLIA"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Steam'deki resmî SCS duyurusuna göre, biyomlar araştırma, prototip ve ortak kurallarla kuruluyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam geliştirici haberi",
+    "alinti": "Soul of Anatolia'da biyomlar; Harita Tasarımı, Araştırma ve Vejetasyon Varlıkları ekipleri arasındaki iş birliğiyle oluşturuluyor."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "RESMÎ KAYNAK",
+    "alt": "STEAM • SCS DUYURUSU"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Araştırma ekibi her yolda yaklaşık üç milde bir doğal referans topluyor. Ardından ortak kurallarla Dominik prototipleri hazırlıyor.",
+   "veri": {
+    "baslik": "Biyomlar nasıl kurulur?",
+    "maddeler": [
+     {
+      "metin": "Her yolda yaklaşık üç mil referans",
+      "tetik": "üç"
+     },
+     {
+      "metin": "Ortak kurallar ve malzeme paletleri",
+      "tetik": "ortak"
+     },
+     {
+      "metin": "Yol kalkınca izleri de silinir",
+      "tetik": "yol"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "BİYOMLAR NASIL KURULUR",
+    "alt": "ARAŞTIRMA VE PROTOTİP"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Soul of Anatolia'da en çok hangi doğayı görmek istersin?",
+   "veri": {
+    "cagri": "Bütün ayrıntılar sitede",
+    "alt": "Araştırma ve biyom notları haberde."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CTRL+A GAME",
+    "alt": "CTRL-AGAME.COM"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
