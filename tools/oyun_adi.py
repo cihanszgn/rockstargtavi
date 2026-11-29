@@ -48,6 +48,14 @@ def takma_adlar(kok: Path) -> dict[str, list[str]]:
     return sonuc
 
 
+def kanonik_ad(ad, takma: dict[str, list[str]]) -> str:
+    """Bilinen takma adın asıl oyun adını, diğer adların sade yazımını döndürür."""
+    if not isinstance(ad, str) or not ad.strip():
+        return ""
+    adlar = takma.get(_bitisik(ad))
+    return (adlar[0] if adlar else ad).strip().casefold()
+
+
 def gecer(baslik: str, oyun: str, takma: dict[str, list[str]] | None = None) -> bool:
     """Başlık oyunu tanıtıyor mu: tam ad, bilinen takma ad ya da adın önemli sözcüklerinin en az yarısı."""
     if not (oyun or "").strip():

@@ -150,9 +150,11 @@ kota dil başınadır (her dil için en çok 4 video). Aynı videoyu Instagram R
 aşağıdakiler gerekir. Hesabın anahtarı yoksa o hesap atlanır (paylaşım çıktısında "anahtar yok, atlandı" yazar),
 site videoları yine çalışır.
 
-**Hangi haber video alır:** hype puanı eşiğe (`sosyal/ayarlar.json` → `video.hype_esigi`, şu an 5) ulaşan haber
-geçerli senaryo ve hazır/onaylı video varsa Reels ve Shorts adayıdır. Instagram'da aynı çalışmada
-en çok bir gönderi seçilir; hazır Reel önceliklidir, yoksa görsel seçilir. Eşiğin altındaki haber yalnız görsel adayıdır.
+Hype puanı `sosyal/ayarlar.json` içindeki `video.hype_esigi` değerine (6) ulaşan haber, geçerli senaryosu ve
+onaylı videosu varsa Reels ve Shorts adayıdır. Aynı oyunun farklı haberleri arasında hesap ve platform başına
+72 saat, GTA VI için 20 saat beklenir. Üretim sırası aynı aralığı dil başına uygular. Instagram'da her çalışmada
+en çok bir gönderi seçilir ve aynı haber Instagram'da ikinci kez paylaşılmaz (`instagram_tek_gonderi`). Uygun Reel
+önceliklidir; video alamayan haber (eşik altı ya da oyun aralığına takılan) görsel gönderi alır.
 
 **Instagram Reels için ekstra bir şey yok:** 3. bölümdeki Instagram hesabı yeter. Sonra Claude'a
 "Reels'i aç" de (`sosyal/ayarlar.json` içinde o dilin `instagram_reel` değeri `true` olur).

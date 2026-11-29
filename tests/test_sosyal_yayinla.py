@@ -3,7 +3,7 @@ import pathlib
 import sys
 import tempfile
 import unittest
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "tools"))
 import sosyal_yayinla as sy  # noqa: E402
@@ -524,6 +524,128 @@ class HypeKurali(Temel):
             self.assertEqual(sy.video_hakki(x, a), beklenen, hype)
         self.assertTrue(sy.video_hakki({"otomasyon": {"hype": 7}}, {}), "ayar yoksa eşik 7")
         self.assertFalse(sy.video_hakki({"otomasyon": {"hype": 6}}, {}))
+
+
+class OyunAraligi(Temel):
+    def setUp(self):
+        super().setUp()
+        self.kayit = self.kok / "sosyal" / self.kayit.name
+
+    def sec(self, a, haberler, kayit=None, simdi=SIMDI, sirlar=SIRLAR):
+        kayit = {} if kayit is None else kayit
+        manifest = {"surum": 1, "taban": "https://medya.test/v/", "videolar": {}}
+        for x in haberler:
+            self.manifest_yaz(x["id"])
+            video = json.loads(self.manifest.read_text(encoding="utf-8"))["videolar"][x["id"]]["tr"]
+            manifest["videolar"][x["id"]] = dict.fromkeys(x["diller"], video)
+        self.manifest.write_text(json.dumps(manifest), encoding="utf-8")
+        secilen = []
+        sy.calistir(a, haberler, kayit_yolu=self.kayit, manifest_yolu=self.manifest, tum=sirlar, ag=YasakAg(),
+                    dry_run=True, bugun=simdi.date(), simdi=simdi, cikti=lambda *_: None, bellek=kayit,
+                    secildi=lambda k, r: secilen.append((r["id"], r["dil"], r["bicim"])))
+        return secilen
+
+    def test_uc_warframe_haberinden_iki_gunde_yalniz_biri_video_olur_gorseller_gider(self):
+        a = ayar(youtube=True, instagram_reel=True, instagram=True)
+        a.update(ayni_oyun_ara_saat=72, video={"hype_esigi": 6})
+        x, y, z = [haber(f"warframe-{i}") for i in range(3)]
+        for h, oyun, hype, tarih in zip((x, y, z), ("Warframe", " warframe ", "WARFRAME"), (9, 7, 8),
+                                        ("2026-11-14", "2026-11-15", "2026-11-15")):
+            h.update(oyun=oyun, tarih=tarih)
+            h["otomasyon"]["hype"] = hype
+        kayit = {}
+        self.assertEqual(self.sec(a, [x], kayit), [(x["id"], "tr", "reel"), (x["id"], "tr", "short")])
+        self.assertEqual(self.sec(a, [x, y, z], kayit, SIMDI + timedelta(hours=22)), [(z["id"], "tr", "gorsel")])
+        self.assertEqual(self.sec(a, [x, y, z], kayit, SIMDI + timedelta(hours=46)), [(y["id"], "tr", "gorsel")])
+        a["en_eski_gun"] = 5
+        self.assertIn((z["id"], "tr", "short"), self.sec(a, [x, y, z], kayit, SIMDI + timedelta(hours=72)))
+
+    def test_ortak_hesapta_diger_dil_ayni_konu_araligina_tabi(self):
+        a = ayar(youtube=True)
+        a.update(ayni_oyun_ara_saat=72, ayni_konu_ara_saat=4, hesap_esleme={"youtube": {"en": "tr"}})
+        x, y = haber("warframe-ilk", "ilk-konu"), haber("warframe-ikinci")
+        x.update(oyun="Warframe", diller={d: x["diller"][d] for d in ("tr", "en")})
+        y.update(oyun="warframe", diller={"tr": y["diller"]["tr"]})
+        kayit = {}
+        self.assertEqual(self.sec(a, [x], kayit), [(x["id"], "tr", "short")])
+        self.assertEqual(self.sec(a, [x, y], kayit, SIMDI + timedelta(hours=3)), [])
+        self.assertEqual(self.sec(a, [x, y], kayit, SIMDI + timedelta(hours=4)), [(x["id"], "en", "short")])
+        self.assertEqual(self.sec(a, [x, y], kayit, SIMDI + timedelta(hours=5)), [])
+
+    def test_gta_takma_adlari_icin_kisa_aralik(self):
+        a = ayar(youtube=True)
+        a.update(ayni_oyun_ara_saat=72, ayni_oyun_ara_saat_ana_konu=20)
+        x, y = dict(haber("eski"), oyun="GTA VI"), dict(haber("yeni"), oyun="Grand Theft Auto VI")
+        x["tarih"] = y["tarih"] = "2026-11-14"
+        kayit = {}
+        self.sec(a, [x], kayit, SIMDI - timedelta(hours=20))
+        self.assertEqual(self.sec(a, [x, y], kayit, SIMDI - timedelta(minutes=1)), [])
+        self.assertEqual(self.sec(a, [x, y], kayit), [(y["id"], "tr", "short")])
+
+    def test_yalniz_ayni_hesap_platform_gecerli_haber_video_kaydi_sayilir(self):
+        a = ayar(youtube=True)
+        a["ayni_oyun_ara_saat"] = 72
+        x, y = haber("ilk", "ilk-konu"), haber("ikinci")
+        y["otomasyon"]["hype"] = 8
+        rec = {"id": x["id"], "durum": "tamam", "zaman": (SIMDI - timedelta(hours=1)).isoformat()}
+        for etiket, onceki, anahtar, kayit, engel in (
+            ("farklı dil, ortak hesap", x, "ilk-konu|en|youtube|short", dict(rec, hesap="tr"), True),
+            ("farklı hesap", x, "ilk-konu|en|youtube|short", rec, False),
+            ("farklı platform", x, "ilk-konu|tr|instagram|reel", rec, False),
+            ("görsel", x, "ilk-konu|tr|youtube|gorsel", rec, False),
+            ("arşiv haberi", x, "ilk-konu|tr|youtube|short", dict(rec, sosyal_tur="arsiv"), True),
+            ("haber değil", x, "ilk-konu|tr|youtube|short", dict(rec, sosyal_tur="klip"), False),
+            ("oyun yok", dict(x, oyun="  "), "ilk-konu|tr|youtube|short", rec, False),
+            ("haber bulunamadı", x, "silinmis|tr|youtube|short", dict(rec, id="silinmis"), False),
+            ("eski kayıt, konu anahtarı", x, "ilk-konu|tr|youtube|short", {k: v for k, v in rec.items() if k != "id"}, True),
+            ("eksik zaman", x, "ilk-konu|tr|youtube|short", dict(rec, zaman=None), False),
+            ("geçersiz zaman", x, "ilk-konu|tr|youtube|short", dict(rec, zaman="bozuk"), False),
+            ("geçersiz zaman türü", x, "ilk-konu|tr|youtube|short", dict(rec, zaman=1234), False),
+            ("elle bak", x, "ilk-konu|tr|youtube|short", dict(rec, durum="elle_bak"), True),
+            ("niyet zamanı", x, "ilk-konu|tr|youtube|short", dict(rec, durum="niyet", zaman=None, niyet_zamani=rec["zaman"]), True),
+            ("başarısız", x, "ilk-konu|tr|youtube|short", dict(rec, durum="hata"), False),
+        ):
+            with self.subTest(etiket=etiket):
+                secilen = self.sec(a, [onceki, y], {anahtar: kayit})
+                self.assertEqual((y["id"], "tr", "short") in secilen, not engel)
+
+    def test_oyun_katalogundaki_takma_adlar_eslesir_oyunsuz_haber_engellenmez(self):
+        (self.kok / "data").mkdir()
+        (self.kok / "data" / "oyunlar.json").write_text(
+            json.dumps([{"id": "cs2", "ad": "Counter-Strike 2", "eslesme": ["CS2"]}]), encoding="utf-8")
+        a = ayar(youtube=True)
+        a["ayni_oyun_ara_saat"] = 72
+        x, y = dict(haber("ilk"), oyun="CS2"), dict(haber("yeni"), oyun="Counter-Strike 2")
+        oyun_yok = dict(haber("oyunsuz"), oyun="")
+        kayit = {}
+        self.sec(a, [x], kayit)
+        self.assertEqual(self.sec(a, [x, y, oyun_yok], kayit, SIMDI + timedelta(hours=1)),
+                         [(oyun_yok["id"], "tr", "short")])
+
+    def test_ayar_yoksa_veya_sifirsa_oyun_araligi_kapali(self):
+        x, y = haber("ilk"), haber("ikinci")
+        for ek in ({}, {"ayni_oyun_ara_saat": 0}):
+            with self.subTest(ayar=ek):
+                a = ayar(youtube=True)
+                a.update(ek)
+                kayit = {}
+                self.sec(a, [x], kayit)
+                self.assertEqual(self.sec(a, [x, y], kayit, SIMDI + timedelta(hours=1)), [(y["id"], "tr", "short")])
+
+    def test_video_hype_sonra_tarihe_gore_siralanir_esik_ve_gta_onceligi_korunur(self):
+        a = ayar(youtube=True)
+        a.update(video={"hype_esigi": 6}, gunluk_en_fazla={"youtube": 8})
+        x, y, z, w = [haber(oid) for oid in ("eski-yuksek", "yeni-yuksek", "puansiz", "esikte")]
+        x["tarih"] = "2026-11-13"
+        w["tarih"] = "2026-11-14"
+        for h, puan in ((x, 8), (y, 8), (w, 6)):
+            h["otomasyon"]["hype"] = puan
+        kayit = {}
+        for i, beklenen in enumerate((y, x, z, w)):
+            self.assertEqual(self.sec(a, [x, w, z, y], kayit, SIMDI + timedelta(hours=i)),
+                             [(beklenen["id"], "tr", "short")])
+        gta = dict(w, id="gta-vi-yama", gta_oncelik=True, otomasyon={"hype": 6})
+        self.assertEqual(self.sec(a, [y, gta]), [(gta["id"], "tr", "short")])
 
 
 class AnahtarsizDil(Temel):

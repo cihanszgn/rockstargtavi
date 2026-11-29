@@ -71,6 +71,10 @@ CDN = {
     # Google blog ailesi (blog.youtube dahil) görselleri Google'ın blog deposundan sunar; yalnız o klasör
     "blog.youtube": ("youtube.com", "ytimg.com", "storage.googleapis.com/gweb-uniblog-publish-prod/"),
     "nttgame.com": ("nttgame.com",),
+    # Steam duyurularının kendi görseli (her duyuruya özel) Steam'in topluluk CDN'inde, /images/ klasöründe durur.
+    # 2026-11-29: bu satır yokken üç ayrı Warframe duyurusu da reddedilip aynı oyun portresine düşüyordu.
+    "steampowered.com": ("clan.fastly.steamstatic.com/images/", "clan.akamai.steamstatic.com/images/",
+                         "clan.cloudflare.steamstatic.com/images/"),
 }
 IKILI_SON = {"co.uk", "com.tr", "co.jp", "com.au", "com.br"}
 

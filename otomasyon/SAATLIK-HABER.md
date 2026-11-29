@@ -122,7 +122,7 @@ Her dilde 3–6 benzersiz `etiketler` öğesi zorunludur (ör. `["#Minecraft", "
 - 5–6: orta boy güncelleme, küçük ya da orta oyunun çıkışı, sınırlı kampanya.
 - 1–4: küçük yama, geliştirici notu, dar kitleli haber.
 - Yayın alt sınırı `kaynaklar.json` → `sinirlar.en_az_hype` (şu an 3): denetçinin verdiği puan bunun altındaysa (ör. bakım duyurusu) haber onaylansa da yayımlanmaz.
-- Eşik `sosyal/ayarlar.json` → `video.hype_esigi` (şu an 3; 2026-11-23, Cio: yayımlanan her habere video). Eşiğe ulaşan haberin video senaryosu aynı turda yazılmak zorundadır, yoksa `hazirla` paketi reddeder. Eşiğin altındaki haber için senaryo yazılmaz; o haber sitede ve Instagram'da yalnız görsel olarak paylaşılır. Puan şişirilmez: kararsız kalınan haber düşük puanı alır.
+- Eşik `sosyal/ayarlar.json` → `video.hype_esigi` (2026-11-29 itibarıyla 6). Eşiğe ulaşan haberin video senaryosu aynı turda yazılmak zorundadır, yoksa `hazirla` paketi reddeder. Eşiğin altındaki haber için senaryo yazılmaz; o haber sitede ve Instagram'da görselli olarak paylaşılır. Puan şişirilmez: kararsız kalınan haber düşük puanı alır.
 
 ## Video senaryosu
 

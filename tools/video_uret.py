@@ -2025,32 +2025,43 @@ def bugun_uretilen_dil(m: dict, dil: str, bugun: date) -> int:
 
 
 def bekleyenler(dil: str = "tr", gunluk: bool = False, bugun: date | None = None, cikti=print,
-                motor: str = "hyperframes", arsiv: bool = False) -> list[str]:
+                motor: str = "hyperframes", arsiv: bool = False, *, simdi: datetime | None = None) -> list[str]:
     """Son günlerin (sosyal/ayarlar.json en_eski_gun, varsayılan 3) geçerli senaryolu ama hazır videosu olmayan haberleri.
     gunluk=True: günlük kota dil başınadır (video.gunluk_en_fazla her dil için ayrı sayılır)."""
+    from oyun_adi import takma_adlar
+    import sosyal_kuyruk as sk
+
     ayarlar = json_oku(AYARLAR) if AYARLAR.exists() else {}
     ayar = video_ayari()
-    bugun = bugun or datetime.now(TZ).date()
+    simdi = simdi or datetime.now(TZ)
+    bugun = bugun or simdi.astimezone(TZ).date()
     m = manifest_oku()
     kalan = math.inf
     if gunluk:
         kalan = max(0, ayar["gunluk_en_fazla"] - bugun_uretilen_dil(m, dil, bugun))
     sonuc = []
     icerik = haberler()
-    from sosyal_kuyruk import gta_mi
-    # GTA VI haberleri günlük video hakkında öne geçer (sitenin ana konusu); kalanı yeniden eskiye
-    for h in sorted(icerik, key=lambda x: (gta_mi(x), x.get("tarih", ""), x.get("id", "")), reverse=True):
+    takma = takma_adlar(ICERIK.parent.parent)
+    oyunlar = {h["id"]: sk.haber_oyunu(h, takma) for h in icerik}
+    bekleyen_oyunlar = set()
+    for hid, diller in m["videolar"].items():
+        oyun = oyunlar.get(hid)
+        if oyun and sk.oyun_beklemede(diller.get(dil, {}).get("uretildi"), simdi, sk.oyun_bekleme_saati(ayarlar, oyun)):
+            bekleyen_oyunlar.add(oyun)
+
+    esik = ayar["hype_esigi"]
+    # GTA VI ilk sırada. Her grupta daha yüksek hype, eşitlikte daha yeni haber öne geçer.
+    for h in sorted(icerik, key=lambda x: (sk.gta_mi(x), sk.video_hype(x, esik), x.get("tarih", ""), x["id"]), reverse=True):
         if len(sonuc) >= kalan:
             break
         try:
             gun = (bugun - date.fromisoformat(h.get("tarih", ""))).days
         except ValueError:
             continue
-        from sosyal_kuyruk import arsive_uygun
-        yas_uygun = 0 <= gun <= ayarlar.get("en_eski_gun", 3) or (arsiv and gun > 0 and arsive_uygun(h))
+        yas_uygun = 0 <= gun <= ayarlar.get("en_eski_gun", 3) or (arsiv and gun > 0 and sk.arsive_uygun(h))
         if not yas_uygun or not (SENARYO / f"{h['id']}-{dil}.json").exists():
             continue
-        if not hype_yeterli(h, ayar["hype_esigi"]):
+        if not hype_yeterli(h, esik):
             continue
         try:
             senaryo = senaryo_oku(h["id"], dil)
@@ -2066,8 +2077,13 @@ def bekleyenler(dil: str = "tr", gunluk: bool = False, bugun: date | None = None
         k = anahtar(h, dil, senaryo, seslendirici(ayar["ses"], ayar["konusmaci"], dil, h["id"]).ayar(),
                     video_hf.anahtar_eki(girdi) if girdi else None)
         if m["videolar"].get(h["id"], {}).get(dil, {}).get("anahtar") != k:
+            if (oyun := oyunlar[h["id"]]) in bekleyen_oyunlar:
+                print(f"oyun aralığı dolmadı, atlandı: {h['id']}-{dil} ({h['oyun']})", file=sys.stderr)
+                continue
             sonuc.append(h["id"])
             cikti(h["id"])
+            if oyun and sk.oyun_bekleme_saati(ayarlar, oyun):
+                bekleyen_oyunlar.add(oyun)
     return sonuc
 
 

@@ -116,11 +116,13 @@ class Limit(Ortak):
 
     def test_ayardaki_sayilar(self):
         a = json.loads((pathlib.Path(__file__).resolve().parents[1] / "sosyal" / "ayarlar.json").read_text(encoding="utf-8"))
-        # 2026-11-24 (Cio): Instagram'da haberler tekrar atılmaz, yalnız oyun videosuyla Reels çıkar; görsel spam'i kısıtlı
+        # 2026-11-24 (Cio): Instagram'da haberler tekrar atılmaz, video adayı haber yalnız Reels alır.
+        # 2026-11-29: Reels ve Shorts aynı oyun aralığına tabidir; aralığa takılan haber görsel alır.
         self.assertEqual((a["gunluk_en_fazla"]["instagram_reel"], a["gunluk_en_fazla"]["youtube"], a["gunluk_en_fazla"]["instagram"]), (6, 8, 4))
         self.assertEqual(a["haber_disi_gunluk_en_fazla"]["instagram"], 1)
         self.assertTrue(a["instagram_tek_gonderi"])
         self.assertTrue(a["instagram_haber_yalniz_reel"])
+        self.assertEqual((a["ayni_oyun_ara_saat"], a["ayni_oyun_ara_saat_ana_konu"], a["video"]["hype_esigi"]), (72, 20, 6))
         self.assertGreaterEqual(a["instagram_en_az_ara_saat"], 2.0)
         self.assertEqual(a["calisma_basina_en_fazla"], 1)
         # Instagram'da da yabancı dil ortak hesaptan çıkmaz (Cio, 2026-11-23): aynı haber Türkçe hesapta 4 dilde tekrar ediyordu

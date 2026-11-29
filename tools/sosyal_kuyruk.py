@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import math
 import json
 import re
 import unicodedata
@@ -85,6 +86,16 @@ def zaman(s) -> datetime | None:
         return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt
     except (ValueError, TypeError):
         return None
+
+
+def kayit_zamani(kayit: dict, *, once: str = "zaman") -> str:
+    """Geçerli zaman metnini, yoksa diğer zamanı ya da boş metni döndürür."""
+    diger = "niyet_zamani" if once == "zaman" else "zaman"
+    for alan in (once, diger):
+        deger = kayit.get(alan)
+        if isinstance(deger, str) and zaman(deger):
+            return deger
+    return ""
 
 
 def norm(s):
@@ -233,8 +244,34 @@ GTA_ONCELIK_GUN = 7  # çıkışa bu kadar gün kala her gün en az bir GTA VI g
 
 
 def gta_mi(x) -> bool:
-    return (norm(x.get("oyun")) in {"gta vi", "grand theft auto vi", "gta 6"}
+    return (norm(x.get("oyun")) in {"gtavi", "grandtheftautovi", "gta6"}
             or str(x.get("id", "")).startswith((GTA_ID + "-", "gta6-", "takvim-" + GTA_ID + "-")))
+
+
+def haber_oyunu(x: dict, takma: dict[str, list[str]]) -> str:
+    """Haberin karşılaştırılabilir oyun adı. Oyun adı yoksa kimlikten tahmin edilmez."""
+    if x.get("sosyal_tur", "haber") not in ("haber", "arsiv"):
+        return ""
+    oyun = oyun_adi.kanonik_ad(x.get("oyun"), takma)
+    return GTA_ID if oyun and (gta_mi(x) or oyun == "gta vi") else oyun
+
+
+def oyun_bekleme_saati(ayar: dict, oyun: str) -> float:
+    alan = "ayni_oyun_ara_saat_ana_konu" if oyun == GTA_ID else "ayni_oyun_ara_saat"
+    saat = ayar.get(alan)
+    return saat if type(saat) in (int, float) and 0 < saat and math.isfinite(saat) else 0
+
+
+def oyun_beklemede(zaman_, simdi: datetime, saat: float) -> bool:
+    if not saat or not isinstance(zaman_, str):
+        return False
+    dt = zaman(zaman_)
+    return bool(dt and 0 <= (simdi - dt).total_seconds() / 3600 < saat)
+
+
+def video_hype(x: dict, esik: int) -> int:
+    hype = (x.get("otomasyon") or {}).get("hype")
+    return hype if type(hype) is int else esik
 
 
 def oncelikli(kuyruk, dil, platform, kayit, simdi):
@@ -245,7 +282,7 @@ def oncelikli(kuyruk, dil, platform, kayit, simdi):
     gun = simdi.strftime("%Y-%m-%d")
     for k, r in kayit.items():
         p = k.split("|")
-        bugun_mu = (r.get("niyet_zamani") or r.get("zaman") or "")[:10] == gun
+        bugun_mu = kayit_zamani(r, once="niyet_zamani")[:10] == gun
         if (len(p) == 4 and p[1:3] == [dil, platform] and bugun_mu
                 and r.get("durum") in ("tamam", "niyet", "elle_bak") and gta_mi({"id": r.get("id", "")})):
             return kuyruk
@@ -260,7 +297,7 @@ def gta_bekliyor(kuyruk, dil, platform, kayit, simdi) -> bool:
     gun = simdi.strftime("%Y-%m-%d")
     for k, r in kayit.items():
         p = k.split("|")
-        bugun_mu = (r.get("niyet_zamani") or r.get("zaman") or "")[:10] == gun
+        bugun_mu = kayit_zamani(r, once="niyet_zamani")[:10] == gun
         if (len(p) == 4 and p[1:3] == [dil, platform] and bugun_mu
                 and r.get("durum") in ("tamam", "niyet", "elle_bak") and gta_mi({"id": r.get("id", "")})):
             return False
@@ -268,7 +305,7 @@ def gta_bekliyor(kuyruk, dil, platform, kayit, simdi) -> bool:
 
 
 def son_tur(kayit, dil, platform):
-    son = [(v.get("zaman") or v.get("niyet_zamani") or "", v.get("sosyal_tur", "haber"))
+    son = [(kayit_zamani(v), v.get("sosyal_tur", "haber"))
            for k, v in kayit.items() if k.split("|")[1:3] == [dil, platform]
            and v.get("durum", "tamam") in ("tamam", "niyet", "elle_bak")]
     return max(son, default=("", None), key=lambda v: v[0])[1]

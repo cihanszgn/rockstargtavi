@@ -980,7 +980,9 @@ class Hat:
             'hedef_sahne': [4, 5],
             'kelime_araligi': {'tr': [35, 65], 'en': [55, 95], 'es': [55, 95], 'fr': [55, 95]},
             'kanca_ilk_sahne_en_cok_kelime': {'tr': 18, 'en': 24, 'es': 24, 'fr': 24},
-            'kanca_kurali': ('İlk 2 sn içinde haberin en somut olgusunu, oyuncu etkisini veya doğrulanmış sorusunu ver; '
+            'kanca_ilk_cumle_en_cok_kelime': {'tr': 8, 'en': 10, 'es': 10, 'fr': 10},
+            'kanca_kurali': ('İlk cümle kısa ve tek başına anlamlı olsun; ilk nefeste kaynaktaki en somut oyuncu sonucunu söyle '
+                             '(etkinliğin adını değil sonucunu), uzun oyun adını ve şirketi ikinci cümleye bırak; '
                              'baslik.veri.baslik kısa (<=45 kr) ve baslik.veri.vurgu en az 1–2 kanca kelimesi içersin; '
                              'senaryo_sema_ornekleri yalnız alan şeması içindir, uzunluk örneği değildir.'),
         }

@@ -57,6 +57,7 @@ import video_site as vs  # noqa: E402
 import sosyal_kuyruk as sk  # noqa: E402
 import sosyal_etiket as se  # noqa: E402
 import klip_sosyal as ks  # noqa: E402
+from oyun_adi import takma_adlar  # noqa: E402
 
 KAYIT = KOK / "sosyal" / "gonderilenler.json"
 AYAR = KOK / "sosyal" / "ayarlar.json"
@@ -748,7 +749,7 @@ def _sayilir(v: dict) -> bool:
 
 
 def _zaman_gunu(v: dict) -> str:
-    return (v.get("niyet_zamani") or v.get("zaman") or "")[:10]
+    return sk.kayit_zamani(v, once="niyet_zamani")[:10]
 
 
 HABER_DISI_TURLER = ("takvim", "firsat", "ucretsiz", "rehber", "arsiv")
@@ -823,7 +824,7 @@ def son_gonderi(kayit: dict, hesap: str, ad: str, gizli_haric: bool = False) -> 
             continue
         if gizli_haric and v.get("gizli"):
             continue
-        z = v.get("zaman") or v.get("niyet_zamani") or ""
+        z = sk.kayit_zamani(v)
         if z >= en[0]:
             en = (z, v.get("dil") or p[1], p[0])
     return en
@@ -836,7 +837,7 @@ def son_platform_gonderisi(kayit: dict, hesap: str, platform: str) -> str:
         p = k.split("|")
         if len(p) != 4 or kayit_hesabi(k, v) != hesap or p[2] != platform or not _sayilir(v):
             continue
-        z = v.get("zaman") or v.get("niyet_zamani") or ""
+        z = sk.kayit_zamani(v)
         if z >= en:
             en = z
     return en
@@ -862,6 +863,27 @@ def ayni_konu_yakin(zaman_, simdi: datetime, ayar: dict) -> bool:
     return bool(saat and dt and timedelta(0) <= simdi - dt < timedelta(hours=saat))
 
 
+def yakin_oyun_gonderileri(kayit, veri, ayar, simdi, takma):
+    """Hesap/platform/oyun başına yakın tarihli haber videolarının haber ve konu kimlikleri."""
+    haberler = {x["id"]: x for x in veri}
+    konular = {konu_veya_id(x): x for x in veri}
+    gonderiler = {}
+    for k, rec in kayit.items():
+        p = k.split("|")
+        if (len(p) != 4 or p[3] not in ("reel", "short") or not _sayilir(rec)
+                or rec.get("sosyal_tur", "haber") not in ("haber", "arsiv")):
+            continue
+        konu, _, platform, _ = p
+        hid = rec.get("id")
+        haber = haberler.get(hid or konu) or (konular.get(konu) if not hid else None)
+        if not haber or not (oyun := sk.haber_oyunu(haber, takma)):
+            continue
+        saat = sk.oyun_bekleme_saati(ayar, oyun)
+        if sk.oyun_beklemede(sk.kayit_zamani(rec), simdi, saat):
+            gonderiler.setdefault((kayit_hesabi(k, rec), platform, oyun), set()).add((haber["id"], konu))
+    return gonderiler
+
+
 def son_gonderi_yakin(zaman_, simdi: datetime, saat) -> bool:
     """Son gönderi `saat` saatten yeni mi? (Aynı hesapta art arda video basmayı önler.)"""
     if isinstance(saat, bool) or not isinstance(saat, (int, float)) or saat <= 0:
@@ -881,7 +903,7 @@ def dil_sirasi(ayar, kuyruk, kayit, simdi, hesap, platform, uyeler, son_dil) -> 
         p = k.split("|")
         if len(p) == 4 and kayit_hesabi(k, v) == hesap and _sayilir(v) and p[2] == platform:
             d = v.get("dil") or p[1]
-            en_son[d] = max(en_son.get(d, ""), v.get("zaman") or v.get("niyet_zamani") or "")
+            en_son[d] = max(en_son.get(d, ""), sk.kayit_zamani(v))
     yabanci = sorted(yabanci_sira, key=lambda d: (en_son.get(d, ""), yabanci_sira.index(d)))
     ana = [hesap] if hesap in uyeler else []
     sira = (yabanci + ana) if son_dil == hesap else (ana + yabanci)
@@ -1075,6 +1097,17 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
     else:
         onceki = set()
     kullanilan = {(kayit_hesabi(k, kayit[k]), k.split('|')[2]) for k in onceki if k in kayit and kayit[k].get('durum') == 'tamam'}
+    esik = int((ayar.get("video") or {}).get("hype_esigi", 7))
+    video_kuyrugu = sorted(kuyruk, key=lambda x: (sk.video_hype(x, esik), x.get("tarih", "")), reverse=True)
+    takma, oyun_gonderileri = {}, {}
+    if sk.oyun_bekleme_saati(ayar, "") or sk.oyun_bekleme_saati(ayar, sk.GTA_ID):
+        takma = takma_adlar(kayit_yolu.parent.parent)
+        oyun_gonderileri = yakin_oyun_gonderileri(kayit, veri, ayar, simdi, takma)
+
+    def oyun_engelli(x, hesap, platform) -> bool:
+        """Aynı oyunun BAŞKA bir haberi bu hesap/platformda yakın zamanda video olarak çıktı mı?"""
+        oncekiler = oyun_gonderileri.get((hesap, platform, sk.haber_oyunu(x, takma)), ())
+        return any(hid != x["id"] and konu != konu_veya_id(x) for hid, konu in oncekiler)
 
     ortak_bicim = tuple(ayar.get("ortak_hesap_bicimleri") or BICIMLER)
     hesap_hatasi: set = set()
@@ -1133,7 +1166,8 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                 ig_haber_reel = (platform == 'instagram' and bicim == 'gorsel'
                                  and bool(ayar.get('instagram_haber_yalniz_reel'))
                                  and bool(ayar['hesaplar'].get(dil, {}).get('instagram_reel')))
-                for x in sk.oncelikli(kuyruk, dil, platform, kayit, simdi):
+                aday_kuyrugu = kuyruk if bicim == "gorsel" else video_kuyrugu
+                for x in sk.oncelikli(aday_kuyrugu, dil, platform, kayit, simdi):
                     if x.get('sosyal_tur') in KLIP_TURLERI:
                         continue  # klip/derleme haber hesaplarına gitmez; ayrı klip hesabı geçişinde işlenir
                     if not sk.uygun(x, dil, platform, kayit, simdi):
@@ -1147,8 +1181,10 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                         continue
                     if ig_tek and hesapta_konu_var_mi(kayit, hesap, 'instagram', x):
                         continue  # Aynı haber Instagram'da (görsel veya Reels) ikinci kez paylaşılmaz.
-                    if ig_haber_reel and x.get('sosyal_tur', 'haber') == 'haber' and video_hakki(x, ayar):
+                    if (ig_haber_reel and x.get('sosyal_tur', 'haber') == 'haber' and video_hakki(x, ayar)
+                            and not oyun_engelli(x, hesap, platform)):
                         continue  # Video adayı haber statik görsel kart olarak atılmaz; videosu hazır olunca Reels çıkar.
+                        # Aynı oyun aralığına takılan haberin Reels'i çıkmayacağı için o haber görselini alır.
                     if global_ig and any(p.split('|')[1:3] == [dil, platform] and
                                          (p.split('|')[0] == konu_veya_id(x) or
                                           (x.get('sosyal_tur', 'haber') in ('haber', 'arsiv') and
@@ -1166,6 +1202,8 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                             continue  # bu haber/dil için video henüz yok
                         if video.get("instagram" if bicim == "reel" else "youtube"):
                             continue  # manifest bu videonun bu platforma çıktığını söylüyor
+                        if oyun_engelli(x, hesap, platform):
+                            continue  # aynı oyunun başka haberi yakın zamanda çıktı; aday sonraki çalışmaya kalır
                     yield x, k, video, icerik_dili
 
             toplam = bugunku_sayi(kayit, ad, hesap, gun)

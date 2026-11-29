@@ -8,7 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -835,6 +835,57 @@ class Durdu(Exception):
 
 def durdur(komut, **kw):
     raise Durdu(komut)
+
+
+class BekleyenOyunTests(unittest.TestCase):
+    simdi = datetime(2026, 11, 16, 12, tzinfo=timezone.utc)
+
+    def sec(self, t, haberler, *, aralik=None, videolar=None, simdi=None):
+        manifest = {'surum': 1, 'taban': v.TABAN, 'videolar': videolar or {}}
+        with Ortam(t, manifest=manifest):
+            v.AYARLAR.write_text(json.dumps({'video': {'ses': 'edge', 'hype_esigi': 6}, **(aralik or {})}), encoding='utf-8')
+            v.ICERIK.write_text(json.dumps(haberler), encoding='utf-8')
+            for h in haberler:
+                s = dict(senaryo(), id=h['id'])
+                s['sahneler'][0]['veri']['tuslar'] = ['W']
+                (v.SENARYO / f"{h['id']}-tr.json").write_text(json.dumps(s), encoding='utf-8')
+            return v.bekleyenler('tr', cikti=lambda *_: None, motor='remotion', simdi=simdi or self.simdi)
+
+    def test_gta_oncelikli_ayni_oyunun_en_yuksek_hype_haberi_rendera_girer(self):
+        x = dict(haber(), id='warframe-ilk', oyun='Warframe', tarih='2026-11-14', otomasyon={'hype': 9})
+        y = dict(haber(), id='warframe-yeni', oyun=' warframe ', tarih='2026-11-16', otomasyon={'hype': 7})
+        z = dict(haber(), id='warframe-son', oyun='WARFRAME', tarih='2026-11-16', otomasyon={'hype': 8})
+        gta = dict(haber(), id='rockstar-yama', oyun='Grand Theft Auto VI', otomasyon={'hype': 6})
+        diger = dict(haber(), id='baska-oyun', oyun='Başka Oyun', otomasyon={'hype': 8})
+        with tempfile.TemporaryDirectory() as t:
+            self.assertEqual(self.sec(t, [x, y, z, gta, diger], aralik={'ayni_oyun_ara_saat': 72}),
+                             [gta['id'], x['id'], diger['id']])
+
+    def test_manifest_ayni_dil_icin_ve_oyunun_kendi_saat_araliginda_sayilir(self):
+        x = dict(haber(), id='warframe-ilk', oyun='Warframe')
+        y = dict(x, id='warframe-yeni')
+        gta = dict(haber(), id='rockstar-ilk', oyun='GTA VI')
+        yeni_gta = dict(gta, id='rockstar-yeni', oyun='GTA 6')
+        aralik = {'ayni_oyun_ara_saat': 72, 'ayni_oyun_ara_saat_ana_konu': 20}
+        onceki = dict(kayit('eski'), uretildi=(self.simdi - timedelta(hours=20)).isoformat())
+        for etiket, dil, rec, beklenen in (
+            ('aynı dil', 'tr', onceki, [yeni_gta['id']]),
+            ('başka dil', 'en', onceki, [yeni_gta['id'], y['id']]),
+            ('bozuk tarih', 'tr', dict(onceki, uretildi='geçersiz'), [yeni_gta['id'], y['id']]),
+        ):
+            with self.subTest(etiket=etiket), tempfile.TemporaryDirectory() as t:
+                # Eski videonun senaryosu/anahtarı uygun olmasa da oyun aralığına girer.
+                eski = dict(x, tarih='2026-11-01')
+                eski_gta = dict(gta, tarih='2026-11-01')
+                self.assertEqual(self.sec(t, [eski, y, eski_gta, yeni_gta], aralik=aralik,
+                                          videolar={x['id']: {dil: rec}, gta['id']: {'tr': onceki}}), beklenen)
+
+    def test_ayar_kapaliyken_veya_oyun_yokken_iki_haber_de_rendera_girer(self):
+        for aralik, oyun in (({}, 'Warframe'), ({'ayni_oyun_ara_saat': 0}, 'Warframe'), ({'ayni_oyun_ara_saat': 72}, '')):
+            with self.subTest(aralik=aralik, oyun=oyun), tempfile.TemporaryDirectory() as t:
+                x = dict(haber(), id='ilk', oyun=oyun)
+                y = dict(x, id='son')
+                self.assertEqual(self.sec(t, [x, y], aralik=aralik), [y['id'], x['id']])
 
 
 class UretTests(unittest.TestCase):
