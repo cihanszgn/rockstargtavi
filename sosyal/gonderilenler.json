@@ -1915,14 +1915,17 @@
  "takvim-hela-of-mice-and-magic-2026-12-01-3|tr|instagram|gorsel": {
   "bicim": "gorsel",
   "dil": "tr",
-  "durum": "niyet",
-  "engel": true,
+  "durum": "tamam",
   "icerik_dili": "tr",
   "id": "takvim-hela-of-mice-and-magic-2026-12-01-3",
   "kapsayici": "17872524213694894",
+  "kimlik": null,
   "niyet_zamani": "2026-11-28T18:44:48+00:00",
+  "not": "Instagram engeli sonrası kapsayıcı ERROR; yayımlanmış olabileceğinden yeniden denenmedi",
   "platform": "instagram",
-  "sosyal_tur": "takvim"
+  "sosyal_tur": "takvim",
+  "url": null,
+  "zaman": "2026-11-29T00:45:55+00:00"
  },
  "takvim-hela-of-mice-and-magic-2026-12-01-7|tr|instagram|gorsel": {
   "bicim": "gorsel",
