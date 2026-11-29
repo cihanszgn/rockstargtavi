@@ -1,5 +1,101 @@
 [
  {
+  "id": "no-asteroids-yama-1-0-11-2026-11-29",
+  "oyun": "No Asteroids",
+  "tarih": "2026-11-29",
+  "tur": "guncelleme",
+  "platform": [
+   "PC"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Steam haber duyurusu",
+    "url": "https://store.steampowered.com/news/app/5527800/view/698782503191709589"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "No Asteroids 1.0.11: madencilik ve co-op düzeltmeleri",
+    "ozet": "Sürüm, drone madenciliğini ve co-op açılışını iyileştiriyor; HUD öğelerini ayarlardan tek tek açıp kapatmaya izin veriyor.",
+    "metin": "No Asteroids'in 1.0.11 güncellemesi 29 Kasım 2026'da Steam'de yayımlandı. Geliştirici Unruled Games'in resmî Steam duyurusuna göre sürüm, madencilik akışını daha akıcı hale getiriyor ve ortak oyun (co-op) sorunlarını düzeltiyor.\n\nMadencilikte ilk madencilik dronunun Power yükseltmesi ek cevher veriyor, yükseltilmiş kazı dronları daha hızlı ilerliyor ve madencilik parçacık yükü azaltıldı. Temizleme spreyi daha etkili; kalan kir izlerini silmek de kolaylaştı. Ekip botları artık Missile Swarm, Lance ve Slicer kullanabiliyor ve iniş sonrası iniş aracında kalmıyor.\n\nAyarlarda HUD öğeleri tek tek açılıp kapatılabiliyor, araç sesi ayrı ayarlanıyor ve Slicer sesi daha sessiz hale geldi. Co-op başlatma ve grafik sıfırlamasından sonra toparlanma iyileştirildi; duraklatmayla ilgili hareket sorunları ile tekrar eden çapa uyarıları düzeltildi. Asteroid çarpmasından sonra New Game+ açılıyor ve sektörden mevcut yılı yeniden başlatma seçeneği geliyor. Etkilenen XFX RX 6950 XT sistemlerdeki siyah ekran sorunları da giderildi.\n\nYeni oyuncular için Q/E yuvarlanma, Y sesli sohbet ve bastırınca sessize alma özellikli açık mikrofon kullanılıyor. Mevcut tuş ve mikrofon ayarları korunuyor. Ortak oyun yapan ekipler açılış ve kurtarma sorunlarının azalmasıyla daha kesintisiz oynayabilir.",
+    "etiketler": [
+     "#NoAsteroids",
+     "#UnruledGames",
+     "#PC"
+    ]
+   },
+   "en": {
+    "baslik": "No Asteroids 1.0.11 patch: mining and co-op fixes",
+    "ozet": "Drone mining, HUD toggles and co-op recovery are the main changes in the update Unruled Games released on Steam.",
+    "metin": "No Asteroids' 1.0.11 update went live on Steam on November 29, 2026, according to the developer's official Steam announcement. The patch, signed by Unruled Games, aims to make mining smoother and co-op more stable.\n\nFor mining, the Power upgrade on the first mining drone now yields bonus ore, upgraded digging drones travel faster, and the mining particle load has been reduced. Cleaning with the spray is more effective, and the last traces of dirt are easier to remove. Crew bots can now use the Missile Swarm, Lance and Slicer, and they no longer stay in the lander after landing.\n\nIn Settings, HUD elements can be toggled individually, tool volume is now a separate control, and the Slicer audio is quieter. Co-op startup and recovery after graphics resets are improved, pause-related movement issues and repeated anchor prompts are fixed, and New Game+ unlocks after an asteroid impact. Black screens on affected XFX RX 6950 XT systems have also been fixed.\n\nFor new players, Q/E handles roll, Y opens voice chat, and an open mic with push-to-mute is available. Existing controls and microphone settings are preserved, and roll bindings are available from the start. Co-op groups benefit most from the startup and recovery fixes, which should mean fewer interruptions.",
+    "etiketler": [
+     "#NoAsteroids",
+     "#UnruledGames",
+     "#PC"
+    ]
+   },
+   "es": {
+    "baslik": "No Asteroids 1.0.11: minería y arreglos cooperativos",
+    "ozet": "La actualización 1.0.11 de Unruled Games mejora la minería con drones, añade opciones de HUD y corrige el inicio cooperativo.",
+    "metin": "La actualización 1.0.11 de No Asteroids llegó a Steam el 29 de noviembre de 2026, según el anuncio oficial del desarrollador en Steam. El parche, firmado por Unruled Games, busca que la minería sea más fluida y que el modo cooperativo sea más estable.\n\nEn minería, la mejora Power del primer dron minero da mineral extra, los drones de excavación mejorados viajan más rápido y se redujo la carga de partículas. La limpieza con el spray es más eficaz y es más fácil eliminar los últimos restos de suciedad. Los bots de la tripulación ya pueden usar Missile Swarm, Lance y Slicer, y no se quedan en el módulo tras aterrizar.\n\nEn Ajustes se pueden activar o desactivar por separado los elementos del HUD, el volumen de herramientas es independiente y el audio del Slicer es más suave. El inicio cooperativo y la recuperación tras reinicios gráficos mejoran, se corrigen problemas de movimiento al pausar y avisos de anclaje repetidos, y New Game+ se desbloquea tras el impacto de un asteroide. También se corrigen las pantallas negras en sistemas XFX RX 6950 XT afectados.\n\nPara los nuevos jugadores, Q/E sirve para rodar, Y abre el chat de voz y hay micrófono abierto con silencio al pulsar. Los controles y ajustes de micrófono existentes se conservan, y los atajos de giro están disponibles desde el inicio. Para los equipos cooperativos, el beneficio más práctico es que el arranque y la recuperación fallan menos.",
+    "etiketler": [
+     "#NoAsteroids",
+     "#UnruledGames",
+     "#PC"
+    ]
+   },
+   "fr": {
+    "baslik": "No Asteroids 1.0.11 : minage et corrections en coopération",
+    "ozet": "La mise à jour 1.0.11 d'Unruled Games améliore le minage par drones, ajoute des options de HUD et corrige le lancement en coop.",
+    "metin": "La mise à jour 1.0.11 de No Asteroids est disponible sur Steam depuis le 29 novembre 2026, selon l'annonce officielle du développeur sur Steam. Signé par Unruled Games, ce patch rend le minage plus fluide et corrige des problèmes en coopération.\n\nPour le minage, le bonus de Power du premier drone minier rapporte du minerai supplémentaire, les drones de forage améliorés se déplacent plus vite et la charge de particules a été réduite. Le nettoyage au spray est plus efficace, et les dernières traces de saleté s'enlèvent plus facilement. Les bots d'équipage peuvent désormais utiliser Missile Swarm, Lance et Slicer, et ne restent plus dans le module après l'atterrissage.\n\nDans les paramètres, les éléments du HUD peuvent être activés un par un, le volume des outils est séparé et l'audio du Slicer est plus discret. Le lancement en coop et la reprise après une réinitialisation graphique sont améliorés, les problèmes de mouvement liés à la pause et les invites d'ancrage répétées sont corrigés, et le New Game+ est débloqué après un impact d'astéroïde. Les écrans noirs sur les systèmes XFX RX 6950 XT concernés sont aussi corrigés.\n\nPour les nouveaux joueurs, Q/E sert à faire un roulis, Y ouvre le chat vocal, et un micro ouvert avec coupure par pression est disponible. Les contrôles et réglages de micro existants sont conservés, et les touches de roulis sont disponibles dès le départ. Pour les joueurs en coopération, le gain le plus concret est un démarrage et une reprise plus fiables.",
+    "etiketler": [
+     "#NoAsteroids",
+     "#UnruledGames",
+     "#PC"
+    ]
+   },
+   "de": {
+    "baslik": "No Asteroids 1.0.11: Bergbau und Koop-Fixes im Update",
+    "ozet": "Unruled Games verbessert im Update 1.0.11 den Drohnenbergbau, ergänzt HUD-Schalter und behebt Probleme beim Koop-Start.",
+    "metin": "Das Update 1.0.11 für No Asteroids ist seit dem 29. November 2026 auf Steam verfügbar, wie die offizielle Ankündigung des Entwicklers auf Steam zeigt. Unterzeichnet ist der Patch vom Team von Unruled Games, das den Bergbau flüssiger machen und Koop-Probleme beheben will.\n\nBeim Bergbau bringt das Power-Upgrade der ersten Bergbaudrohne Bonuserz, verbesserte Grabdrohnen reisen schneller und die Partikelbelastung beim Abbau wurde gesenkt. Die Reinigung mit dem Sprühgerät ist wirksamer, und letzte Schmutzspuren lassen sich leichter entfernen. Crew-Bots können jetzt Missile Swarm, Lance und Slicer nutzen und bleiben nach der Landung nicht mehr in der Landefähre.\n\nIn den Einstellungen lassen sich HUD-Elemente einzeln ein- und ausschalten, die Werkzeuglautstärke ist separat regelbar und der Slicer ist leiser. Der Koop-Start und die Erholung nach Grafik-Resets wurden verbessert, Bewegungsprobleme bei der Pause und wiederholte Anker-Hinweise sind behoben. Nach einem Asteroideneinschlag wird New Game+ freigeschaltet. Schwarze Bildschirme auf betroffenen XFX-RX-6950-XT-Systemen sind ebenfalls behoben.\n\nNeue Spieler profitieren von Q/E für Rollen, Y für Sprachchat und einem offenen Mikrofon mit Push-to-Mute. Bestehende Steuerung und Mikrofoneinstellungen bleiben erhalten, und Rollbelegungen stehen von Anfang an bereit. Für Koop-Gruppen ist der wichtigste Nutzen, dass Start und Wiederherstellung seltener Probleme machen.",
+    "etiketler": [
+     "#NoAsteroids",
+     "#UnruledGames",
+     "#PC"
+    ]
+   },
+   "nl": {
+    "baslik": "No Asteroids 1.0.11: mijnbouw en co-op-fixes",
+    "ozet": "Unruled Games brengt in update 1.0.11 betere drone-mijnbouw, losse HUD-schakelaars en een soepelere coöp-start.",
+    "metin": "De update 1.0.11 van No Asteroids is sinds 29 november 2026 op Steam beschikbaar, volgens de officiële aankondiging van de ontwikkelaar op Steam. Het team van Unruled Games zegt dat de patch het minen soepeler maakt en coöp-problemen oplost.\n\nBij het minen levert de Power-upgrade van de eerste mijndrone extra erts op, verbeterde graafdrones reizen sneller en de deeltjesbelasting tijdens het minen is verlaagd. Het schoonmaken met de spray werkt beter en de laatste vuilsporen zijn makkelijker weg te halen. Bemanningsbots kunnen nu Missile Swarm, Lance en Slicer gebruiken en blijven na de landing niet meer in de landingsmodule.\n\nIn de instellingen zijn HUD-elementen los aan of uit te zetten, het volume van gereedschap is apart in te stellen en de Slicer is zachter. Coöp-opstart en herstel na grafische resets zijn verbeterd, bewegingsproblemen bij pauzeren en herhaalde ankerprompts zijn opgelost. New Game+ wordt vrijgespeeld na een asteroïde-inslag en het huidige jaar kan vanuit de sector opnieuw worden gestart. Zwarte schermen op getroffen XFX RX 6950 XT-systemen zijn ook verholpen.\n\nNieuwe spelers krijgen Q/E voor roll, Y voor spraakchat en een open microfoon met push-to-mute. Bestaande bedieningen en microfooninstellingen blijven behouden, en roll-toewijzingen zijn meteen beschikbaar. Voor coöp-groepen is het meest concrete voordeel dat opstarten en herstel minder vaak misgaan.",
+    "etiketler": [
+     "#NoAsteroids",
+     "#UnruledGames",
+     "#PC"
+    ]
+   },
+   "zh": {
+    "baslik": "No Asteroids 1.0.11更新：采矿与合作模式修复",
+    "ozet": "Unruled Games于Steam发布1.0.11更新，改进无人机采矿，新增HUD独立开关，并修复合作模式启动与图形重置后的恢复问题。",
+    "metin": "No Asteroids于2026年11月29日在Steam发布1.0.11更新，相关信息来自开发者在Steam上的官方公告。开发团队Unruled Games表示，此次更新让采矿流程更流畅，并修复了多人合作相关问题。\n\n采矿方面，第一台采矿无人机的Power升级可获得额外矿石，已升级的挖掘无人机移动更快，采矿粒子负载也有所降低。喷雾清洁更有效，残留的污渍也更容易清除。船员机器人现在可以使用Missile Swarm、Lance和Slicer，着陆后也不会一直留在着陆器里。\n\n设置中可以分别开关各个HUD元素，工具音量可单独调节，Slicer的声音也更轻。合作模式的启动以及图形重置后的恢复得到改进，暂停相关的移动问题和重复出现的锚点提示已修复。小行星撞击后会解锁新游戏+，并可从扇区重新开始当前年份。受影响的XFX RX 6950 XT系统上的黑屏问题也已修复。\n\n新玩家可以使用Q/E翻滚、Y开启语音聊天，并使用按下即静音的开放麦克风。原有的按键和麦克风设置保留不变，翻滚键位从一开始就可以使用。对合作小队来说，最直接的好处是启动和恢复时出现的问题会更少。",
+    "etiketler": [
+     "#NoAsteroids",
+     "#UnruledGames",
+     "#PC"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "no-asteroids-1-0-11-madencilik-co-op-2026-11-29",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/5527800/view/698782503191709589",
+   "teyit_zamani": "2026-11-29T17:10:04+00:00",
+   "oyuncuya_fayda": "Ortak oyun yapan ekipler açılış ve kurtarma sorunlarının giderildiğini görüp daha az kesintiyle oynayabilir.",
+   "hype": 3,
+   "eklenme": "2026-11-29T20:11:46.383698+03:00"
+  }
+ },
+ {
   "id": "ets2-mod-guvenlik-uyarisi-2026-11-29",
   "oyun": "Euro Truck Simulator 2",
   "tarih": "2026-11-29",
