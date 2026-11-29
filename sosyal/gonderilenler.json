@@ -651,6 +651,38 @@
   "url": "https://www.youtube.com/shorts/GUK4xPQlspQ",
   "zaman": "2026-11-25T17:00:59+00:00"
  },
+ "eraycan-20261128-7d56d312-klip-01|klip|youtube|short": {
+  "bicim": "short",
+  "boyut": 5279203,
+  "dil": "klip",
+  "durum": "tamam",
+  "gizli": true,
+  "hesap": "klip",
+  "id": "eraycan-20261128-7d56d312-klip-01",
+  "kimlik": "U8CdHe6Chus",
+  "niyet_zamani": "2026-11-29T15:29:26+00:00",
+  "oturum": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&upload_id=AFy3sg2iZXeIVxZLkzrSU5YM5bPJlmibTbGOWYL1VKnQq9TBzOytmaYcxDtVqisQmU8hQ0lcIerjxf2wq_7aMPWgcmgCneCgWOOXAqrTq2Rut78",
+  "platform": "youtube",
+  "sosyal_tur": "klip",
+  "url": "https://www.youtube.com/shorts/U8CdHe6Chus",
+  "zaman": "2026-11-29T15:29:26+00:00"
+ },
+ "eraycan-20261128-7d56d312-klip-02|klip|youtube|short": {
+  "bicim": "short",
+  "boyut": 2330449,
+  "dil": "klip",
+  "durum": "tamam",
+  "gizli": true,
+  "hesap": "klip",
+  "id": "eraycan-20261128-7d56d312-klip-02",
+  "kimlik": "258S3vEiXSo",
+  "niyet_zamani": "2026-11-29T15:29:26+00:00",
+  "oturum": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&upload_id=AFy3sg381V3tMakEFZhYhXtEf7ZwH66wEjxUw7w9gEMPVQt3H6RjXrt16zKtuu4YIxR-I5EXLytNYHMiDrhpDsU1DrqzXjeLwWRe61OgtKcToQ",
+  "platform": "youtube",
+  "sosyal_tur": "klip",
+  "url": "https://www.youtube.com/shorts/258S3vEiXSo",
+  "zaman": "2026-11-29T15:29:26+00:00"
+ },
  "escape-from-tarkov-1-3-5-0-teknik-guncelleme|tr|instagram|gorsel": {
   "bicim": "gorsel",
   "dil": "tr",
@@ -824,14 +856,17 @@
  "firsat-8ecc0d99b097d424c011|tr|instagram|gorsel": {
   "bicim": "gorsel",
   "dil": "tr",
-  "durum": "niyet",
-  "engel": true,
+  "durum": "tamam",
   "icerik_dili": "tr",
   "id": "firsat-8ecc0d99b097d424c011",
   "kapsayici": "17872609449694894",
+  "kimlik": null,
   "niyet_zamani": "2026-11-29T03:06:39+00:00",
+  "not": "Instagram engeli sonrası kapsayıcı ERROR; yayımlanmış olabileceğinden yeniden denenmedi",
   "platform": "instagram",
-  "sosyal_tur": "firsat"
+  "sosyal_tur": "firsat",
+  "url": null,
+  "zaman": "2026-11-29T15:29:26+00:00"
  },
  "football-manager-27-27-1-0-guncelleme-2026-11-16|tr|instagram|gorsel": {
   "bicim": "gorsel",
@@ -1386,6 +1421,22 @@
   "sosyal_tur": "klip",
   "url": "https://www.youtube.com/shorts/-0BHI81X7qE",
   "zaman": "2026-11-26T20:41:26+00:00"
+ },
+ "kemalcan-parlak-20261128-3L7RegR3-klip-01|klip|youtube|short": {
+  "bicim": "short",
+  "boyut": 8127924,
+  "dil": "klip",
+  "durum": "tamam",
+  "gizli": true,
+  "hesap": "klip",
+  "id": "kemalcan-parlak-20261128-3L7RegR3-klip-01",
+  "kimlik": "OoZwkszra10",
+  "niyet_zamani": "2026-11-29T15:29:26+00:00",
+  "oturum": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&upload_id=AFy3sg3A1cajzheYSmE3v-4LQHh95smPMScUN-5hNdlO2nYLxW77WLSXy11VJsALDNGbUXLxEOHDhSk1SwT9SxeJ3xzs48CZowXxp5Acl-4vOw",
+  "platform": "youtube",
+  "sosyal_tur": "klip",
+  "url": "https://www.youtube.com/shorts/OoZwkszra10",
+  "zaman": "2026-11-29T15:29:26+00:00"
  },
  "league-of-legends-new-dawn-2027-ilk-duyuru|en|instagram|gorsel": {
   "bicim": "gorsel",
@@ -2069,6 +2120,22 @@
   "sosyal_tur": "haber",
   "url": "https://www.instagram.com/p/DgFltr-FEvN/",
   "zaman": "2026-11-23T14:25:02+00:00"
+ },
+ "tolunay-oren-20261123-sK6cOjVt-klip-02|klip|youtube|short": {
+  "bicim": "short",
+  "boyut": 8646378,
+  "dil": "klip",
+  "durum": "tamam",
+  "gizli": true,
+  "hesap": "klip",
+  "id": "tolunay-oren-20261123-sK6cOjVt-klip-02",
+  "kimlik": "mtQ0GS25BIE",
+  "niyet_zamani": "2026-11-29T15:29:26+00:00",
+  "oturum": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&upload_id=AFy3sg3rbmdRDNvyJS3x2igLzypCq7btBLTrZsaVwox9OeVLk8WIlGOUeS8M_M0gcBT_QbkMkAGcg6zlaXbDddzKoVmkGgHxw_F4shRpzowLtQM",
+  "platform": "youtube",
+  "sosyal_tur": "klip",
+  "url": "https://www.youtube.com/shorts/mtQ0GS25BIE",
+  "zaman": "2026-11-29T15:29:26+00:00"
  },
  "tolunay-oren-20261125-7b945630-klip-03|klip|youtube|short": {
   "bicim": "short",
