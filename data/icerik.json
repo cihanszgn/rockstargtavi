@@ -1,5 +1,108 @@
 [
  {
+  "id": "ets2-mod-guvenlik-uyarisi-2026-11-29",
+  "oyun": "Euro Truck Simulator 2",
+  "tarih": "2026-11-29",
+  "tur": "haber",
+  "platform": [
+   "PC"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Steam",
+    "url": "https://store.steampowered.com/news/app/227300/view/711167402164880997"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Euro Truck Simulator 2 modlarında Steam güvenlik uyarısı",
+    "ozet": "Geliştirici, harici uygulamalar ve DLL içeren modlar için kaynak kontrolü ve kayıt yedeklemesi öneriyor; Steam Workshop modları ayrı tutuluyor.",
+    "metin": "Euro Truck Simulator 2'nin resmî Steam haber sayfasında 29 Kasım 2026'da “Think Before You MOD” başlıklı bir geliştirici mesajı yayımlandı. Geliştirici, mod topluluğunun yaratıcılığına teşekkür ederek son dönemde yeni mod projelerinde belirgin bir artış olduğunu belirtiyor; bazılarının oyuncuların uzun süredir istediği özellikleri getirdiğini de ekliyor. Mesajda yapay zekâ destekli geliştirmenin bu büyümede payı olduğu ama yapay zekâ kullanmanın bir projeyi tek başına güvensiz kılmadığı vurgulanıyor.\n\nMesajın asıl konusu güvenlik. Metin, Steam Workshop gibi desteklenen sistemlerle kurulan modları, bilgisayarda ayrı çalışan uygulamalardan ayırıyor. Oyunun çalıştırılabilir dosyalarını değiştiren araçlar oyunun dışındaki sistem alanlarına erişebilir. Telemetri ve Input SDK'larıyla geliştirilen eklentiler de üçüncü taraf kodu oyunun içinde çalıştırır; antivirüs ya da güvenlik duvarı yazılımı bu etkinliği oyundan gelmiş gibi algılayabilir. Geliştirici, bağımsız uygulama, başlatıcı ve eklentilerin güvenliğini doğrulayamadığını ve bunların kurulumundan doğan zararlardan sorumlu olmadığını belirtiyor. Uyarının belirli bir mod ya da yaratıcıyı hedeflemediği de not ediliyor.\n\nÖneriler pratik: yalnızca güvenilir kaynaklardan indirin, yaratıcının geçmişine ve güncelleme düzenine bakın, bir .exe dosyasını çalıştırmadan önce ne yaptığını anlayın. Antivirüsü kapatmanızı isteyen talimatlar kırmızı bayrak sayılıyor. Steam giriş bilgilerinizi tanımadığınız hizmetlerle paylaşmayın, büyük modları denemeden önce kayıtlarınızı ve profillerinizi yedekleyin. Oyun güncellemelerinden sonra bazı modların çalışmayabileceği de hatırlatılıyor.",
+    "etiketler": [
+     "#EuroTruckSimulator2",
+     "#AmericanTruckSimulator",
+     "#Steam",
+     "#Modding"
+    ]
+   },
+   "en": {
+    "baslik": "Euro Truck Simulator 2 mod safety warning on Steam",
+    "ozet": "The developer urges players to check mod sources, back up saves and be cautious with external launchers; Workshop mods are treated separately.",
+    "metin": "The official Steam news page for Euro Truck Simulator 2 carries a developer message titled “Think Before You MOD”, published on 29 November 2026. The developer thanks the modding community for its creativity and notes a recent rise in new modding projects, some of which add features players have asked for over a long time. The message also says AI-assisted development has helped drive this growth, while stressing that using AI does not automatically make a project unsafe.\n\nThe core concern is safety. The message separates mods installed through supported systems, such as Steam Workshop, from separate applications that run on the computer. Tools that modify the game's executable files can reach parts of the system beyond the game. Plugins built with the Telemetry and Input SDKs run third-party code inside the game itself, so antivirus or firewall software may treat their activity as coming from the game. The developer says it cannot verify or guarantee the safety of independent apps, launchers or plugins, and accepts no responsibility for damage caused by installing them. The statement is not aimed at any single project or creator.\n\nThe advice is practical: download only from trustworthy sources, check the creator and their update history, and understand what any .exe file does before running it. Instructions to disable antivirus software are a red flag. Never share Steam login details with unfamiliar services, and back up saves and profiles before trying major mods. Players are also reminded that some mods may stop working after game updates.",
+    "etiketler": [
+     "#EuroTruckSimulator2",
+     "#AmericanTruckSimulator",
+     "#Steam",
+     "#Modding"
+    ]
+   },
+   "es": {
+    "baslik": "Euro Truck Simulator 2: aviso de seguridad sobre mods en Steam",
+    "ozet": "El desarrollador pide revisar el origen de los mods externos, hacer copias de seguridad de los perfiles y tener cuidado con los lanzadores de terceros.",
+    "metin": "La página oficial de noticias de Steam de Euro Truck Simulator 2 publicó el 29 de noviembre de 2026 un mensaje titulado «Think Before You MOD». El desarrollador agradece la creatividad de la comunidad de modding y señala un aumento reciente de nuevos proyectos, algunos con funciones que los jugadores piden desde hace tiempo. También menciona que el desarrollo asistido por inteligencia artificial ha contribuido a ese crecimiento, aunque aclara que usar IA no hace inseguro un proyecto por sí solo.\n\nEl punto central es la seguridad. El aviso distingue entre los mods instalados mediante sistemas compatibles, como Steam Workshop, y las aplicaciones independientes que se ejecutan en el PC. Las herramientas que modifican los ejecutables del juego pueden acceder a partes del equipo fuera del juego, y los plugins creados con los SDK de Telemetría y de Entrada ejecutan código de terceros dentro del juego, por lo que un antivirus o un cortafuegos podría verlos como actividad del juego. El desarrollador afirma que no puede verificar ni garantizar la seguridad de esos programas y que no asume responsabilidad por los daños derivados de instalarlos. El mensaje no va dirigido a ningún mod ni creador concreto.\n\nLas recomendaciones son prácticas: descargar solo de fuentes confiables, investigar al creador y su historial de actualizaciones, y entender qué hace un archivo .exe antes de ejecutarlo. Las instrucciones para desactivar el antivirus son una señal de alarma. No compartas tus datos de inicio de sesión de Steam con servicios desconocidos, y haz copias de seguridad de partidas y perfiles antes de probar modificaciones grandes. También se recuerda que algunos mods pueden dejar de funcionar tras las actualizaciones del juego.",
+    "etiketler": [
+     "#EuroTruckSimulator2",
+     "#AmericanTruckSimulator",
+     "#Steam",
+     "#Modding"
+    ]
+   },
+   "fr": {
+    "baslik": "Euro Truck Simulator 2 : alerte de sécurité sur les mods via Steam",
+    "ozet": "Le développeur conseille de vérifier la source des mods externes, de sauvegarder ses profils et de se méfier des lanceurs tiers, distincts du Workshop.",
+    "metin": "La page d'actualités Steam officielle d'Euro Truck Simulator 2 a publié le 29 novembre 2026 un message intitulé « Think Before You MOD ». Le développeur remercie la communauté de modding pour sa créativité et constate une hausse récente de nouveaux projets, dont certains ajoutent des fonctions demandées depuis longtemps par les joueurs. Il évoque aussi le rôle du développement assisté par intelligence artificielle dans cette croissance, tout en précisant qu'utiliser l'IA ne rend pas un projet dangereux en soi.\n\nLe cœur du message concerne la sécurité. Il distingue les mods installés via un système pris en charge, comme le Steam Workshop, des applications séparées qui tournent sur l'ordinateur. Les outils qui modifient les fichiers exécutables du jeu peuvent accéder à d'autres parties du PC, et les plugins créés avec les SDK Telemetry et Input exécutent du code tiers dans le jeu, ce qui peut être perçu par un antivirus ou un pare-feu comme une activité du jeu. Le développeur indique ne pas pouvoir garantir la sécurité de ces logiciels indépendants et décline toute responsabilité pour les dégâts liés à leur installation. Le message ne vise aucun projet ni aucun créateur en particulier.\n\nLes conseils sont concrets : téléchargez uniquement depuis des sources fiables, renseignez-vous sur le créateur et l'historique de ses mises à jour, et comprenez ce que fait un fichier .exe avant de le lancer. Les consignes demandant de désactiver l'antivirus sont un signal d'alerte. Ne communiquez jamais vos identifiants Steam à un service inconnu, sauvegardez vos parties et vos profils avant d'essayer de gros mods, et attendez-vous à ce que certains mods cessent de fonctionner après une mise à jour du jeu.",
+    "etiketler": [
+     "#EuroTruckSimulator2",
+     "#AmericanTruckSimulator",
+     "#Steam",
+     "#Modding"
+    ]
+   },
+   "de": {
+    "baslik": "Sicherheitshinweis zu Mods für Euro Truck Simulator 2 auf Steam",
+    "ozet": "Der Entwickler rät, Mod-Quellen zu prüfen, Spielstände zu sichern und externen Programmen mit Vorsicht zu begegnen, getrennt von Steam-Workshop-Mods.",
+    "metin": "Auf der offiziellen Steam-Nachrichtenseite von Euro Truck Simulator 2 erschien am 29. November 2026 eine Mitteilung mit dem Titel „Think Before You MOD“. Der Entwickler dankt der Modding-Community für ihre Kreativität und stellt fest, dass in letzter Zeit deutlich mehr neue Modprojekte entstehen, darunter einige mit Funktionen, die Spieler seit Langem wünschen. Außerdem nennt er die KI-gestützte Entwicklung als Teil dieses Wachstums, betont aber, dass der Einsatz von KI ein Projekt nicht automatisch unsicher macht.\n\nIm Mittelpunkt steht die Sicherheit. Die Mitteilung unterscheidet zwischen Mods, die über unterstützte Systeme wie den Steam Workshop installiert werden, und eigenständigen Anwendungen, die auf dem Rechner laufen. Werkzeuge, die die ausführbaren Dateien des Spiels verändern, können auf Bereiche des Computers außerhalb des Spiels zugreifen. Plugins, die mit den Telemetrie- und Input-SDKs entstehen, führen fremden Code direkt im Spiel aus; Antivirus- oder Firewall-Software könnte das deshalb als Spielaktivität einstufen. Der Entwickler kann die Sicherheit unabhängiger Programme nicht prüfen oder garantieren und übernimmt keine Verantwortung für Schäden durch deren Installation. Die Botschaft richtet sich nicht gegen ein bestimmtes Projekt oder einen Ersteller.\n\nDie Hinweise sind praktisch: Nur von vertrauenswürdigen Quellen herunterladen, Ersteller und deren Update-Verlauf prüfen und vor dem Start einer .exe-Datei verstehen, was sie tut. Anleitungen, den Virenschutz abzuschalten, gelten als Warnsignal. Steam-Zugangsdaten gehören nicht an unbekannte Dienste, Spielstände und Profile sollten vor größeren Mods gesichert werden, und nach Spiel-Updates können manche Mods nicht mehr funktionieren.",
+    "etiketler": [
+     "#EuroTruckSimulator2",
+     "#AmericanTruckSimulator",
+     "#Steam",
+     "#Modding"
+    ]
+   },
+   "nl": {
+    "baslik": "Euro Truck Simulator 2: Steam-waarschuwing over mods",
+    "ozet": "De ontwikkelaar vraagt om modbronnen te controleren, savegames te back-uppen en voorzichtig te zijn met externe programma's buiten de Steam Workshop.",
+    "metin": "Op de officiële Steam-nieuwspagina van Euro Truck Simulator 2 verscheen op 29 november 2026 een bericht met de titel „Think Before You MOD“. De ontwikkelaar bedankt de modding-gemeenschap voor haar creativiteit en wijst op een recente toename van nieuwe modprojecten, waarvan sommige functies toevoegen die spelers al lang vragen. Het bericht noemt AI-ondersteunde ontwikkeling als factor achter die groei, maar benadrukt dat AI gebruiken een project niet vanzelf onveilig maakt.\n\nHet hoofdpunt is veiligheid. Het bericht onderscheidt mods die via ondersteunde systemen zoals de Steam Workshop worden geïnstalleerd van zelfstandige programma's die op de computer draaien. Tools die de uitvoerbare bestanden van het spel aanpassen, kunnen toegang krijgen tot andere delen van de pc. Plug-ins gemaakt met de Telemetry- en Input-SDK's voeren code van derden binnen het spel uit, waardoor antivirus- of firewallsoftware die activiteit als spelactiviteit kan zien. De ontwikkelaar kan de veiligheid van onafhankelijke apps, launchers en plug-ins niet controleren of garanderen en is niet aansprakelijk voor schade door de installatie ervan. De boodschap richt zich niet tegen een specifiek project of een specifieke maker.\n\nDe tips zijn praktisch: download alleen van betrouwbare bronnen, bekijk wie de maker is en hoe vaak er updates verschijnen, en begrijp wat een .exe-bestand doet voordat je het start. Instructies om antivirus uit te zetten zijn een rode vlag. Geef je Steam-inloggegevens nooit aan onbekende diensten, maak back-ups van savegames en profielen voordat je grote mods probeert, en houd er rekening mee dat sommige mods na game-updates niet meer werken.",
+    "etiketler": [
+     "#EuroTruckSimulator2",
+     "#AmericanTruckSimulator",
+     "#Steam",
+     "#Modding"
+    ]
+   },
+   "zh": {
+    "baslik": "Euro Truck Simulator 2 发布模组安全提醒",
+    "ozet": "开发者提醒核实外部模组和程序来源，备份存档与配置，并对独立启动器和插件保持谨慎。",
+    "metin": "Euro Truck Simulator 2 的官方 Steam 新闻页面于2026年11月29日发布了题为“Think Before You MOD”的开发者公告。公告感谢模组社区的创造力，并指出近期出现了大量新的模组项目，其中一些带来了玩家期待已久的功能。公告同时提到，借助人工智能辅助开发促进了这一增长，但使用AI本身并不意味着项目不安全。\n\n公告的重点是安全问题。它区分了通过Steam Workshop等受支持机制安装的模组，以及在电脑上独立运行的应用程序。会修改游戏可执行文件的工具可能访问游戏之外的系统区域；使用Telemetry和Input SDK开发的插件会在游戏内直接执行第三方代码，杀毒或防火墙软件可能将其行为误判为游戏本身。开发者表示无法验证或保证独立应用、启动器和插件的安全性，也不对安装它们造成的损失负责。公告并非针对任何特定模组或创作者。\n\n建议包括：只从可信来源下载，了解创作者及其更新记录，运行.exe文件前先弄清它的用途。要求关闭杀毒软件的说明应被视为危险信号。请勿将Steam登录信息提供给不熟悉的第三方服务；尝试重大模组前备份存档和配置；游戏更新后部分模组可能失效。",
+    "etiketler": [
+     "#EuroTruckSimulator2",
+     "#AmericanTruckSimulator",
+     "#Steam",
+     "#Modding"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "ets2-mod-guvenlik-uyarisi-2026-11-29",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/227300/view/711167402164880997",
+   "teyit_zamani": "2026-11-29T16:10:03+00:00",
+   "oyuncuya_fayda": "Oyuncular mod ve harici programları kurmadan önce kaynağı kontrol edip kayıtlarını yedekleyebilir.",
+   "hype": 3,
+   "eklenme": "2026-11-29T19:14:07.997209+03:00"
+  }
+ },
+ {
   "id": "no-asteroids-1-0-10-guncelleme-2026-11-28",
   "oyun": "No Asteroids",
   "tarih": "2026-11-28",
