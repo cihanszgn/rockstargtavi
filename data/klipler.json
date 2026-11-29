@@ -395,6 +395,76 @@
    },
    "youtube": "https://www.youtube.com/shorts/GUK4xPQlspQ"
   },
+  "eraycan-20261128-7d56d312-klip-01": {
+   "hesap": "klip",
+   "kanal_url": "https://kick.com/eray",
+   "metin": {
+    "aciklama": "Kaynak: https://kick.com/eray\nKomixsi",
+    "baslik": "Eray'ın Godfather savunması çöküyor",
+    "etiketler": [
+     "#Eray",
+     "#Kick",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "6fec7f307d3cf3b546f5d7a76a3d93ebf7853d7b2d978185379b0a409528c199",
+    "otomatik": true,
+    "ozet": "22d0365a8de1afab15f6a571a45a9d6ad1c5c56f61a7cb22c78c28b4b927ea16",
+    "zaman": "2026-11-29T15:21:58Z"
+   },
+   "otomatik": true,
+   "oyun": "",
+   "paket": "cikti/eraycan-20261128-7d56d312/klip-01.json",
+   "sure": 31.48,
+   "tur": "klip",
+   "yayin_tarihi": "2026-11-28",
+   "yayinci": "Eraycan",
+   "yayinda": {
+    "kapak": "klip-eraycan-20261128-7d56d312-klip-01-kapak.jpg",
+    "mp4_1080": "klip-eraycan-20261128-7d56d312-klip-01-1080.mp4",
+    "mp4_540": "klip-eraycan-20261128-7d56d312-klip-01-540.mp4",
+    "mp4_720": "klip-eraycan-20261128-7d56d312-klip-01-720.mp4",
+    "sure": 31.48,
+    "yuklenen_ozet": "22d0365a8de1afab15f6a571a45a9d6ad1c5c56f61a7cb22c78c28b4b927ea16",
+    "zaman": "2026-11-29T15:22:17Z"
+   }
+  },
+  "eraycan-20261128-7d56d312-klip-02": {
+   "hesap": "klip",
+   "kanal_url": "https://kick.com/eray",
+   "metin": {
+    "aciklama": "Yıkama soran kişi her soruda otomatik mi manuel mi karşılığını alıp aynı cevapları duyuyor.\nKaynak: https://kick.com/eray\nKomixsi",
+    "baslik": "Eray'ın yayınında yıkama diyaloğu dönüyor",
+    "etiketler": [
+     "#Eray",
+     "#Kick",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "f3fce2b2e720ccfce9ecb96cb4f69cf7ce43962bad0db7ef7e27992be9dbdab3",
+    "otomatik": true,
+    "ozet": "801246bb8a79f45f30e9923ffd42e0fa51b84292787bec7dc4a379f272ad1e5d",
+    "zaman": "2026-11-29T15:21:58Z"
+   },
+   "otomatik": true,
+   "oyun": "",
+   "paket": "cikti/eraycan-20261128-7d56d312/klip-02.json",
+   "sure": 28.68,
+   "tur": "klip",
+   "yayin_tarihi": "2026-11-28",
+   "yayinci": "Eraycan",
+   "yayinda": {
+    "kapak": "klip-eraycan-20261128-7d56d312-klip-02-kapak.jpg",
+    "mp4_1080": "klip-eraycan-20261128-7d56d312-klip-02-1080.mp4",
+    "mp4_540": "klip-eraycan-20261128-7d56d312-klip-02-540.mp4",
+    "mp4_720": "klip-eraycan-20261128-7d56d312-klip-02-720.mp4",
+    "sure": 28.68,
+    "yuklenen_ozet": "801246bb8a79f45f30e9923ffd42e0fa51b84292787bec7dc4a379f272ad1e5d",
+    "zaman": "2026-11-29T15:22:31Z"
+   }
+  },
   "hype-20261118-bb86dc1f-klip-01": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/hype",
@@ -855,6 +925,41 @@
    },
    "youtube": "https://www.youtube.com/shorts/-0BHI81X7qE"
   },
+  "kemalcan-parlak-20261128-3L7RegR3-klip-01": {
+   "hesap": "klip",
+   "kanal_url": "https://www.youtube.com/@KendineMüzisyenKM",
+   "metin": {
+    "aciklama": "Kemalcan Türkiye'de doğmayı dilerken oyunda Kongo'da doğuyor.\nKaynak: https://www.youtube.com/@KendineMüzisyenKM\nYayının bu anı: https://youtu.be/3L7RegR3c0U?t=0\nKomixsi",
+    "baslik": "Kemalcan Türkiye isterken Kongo'da doğuyor",
+    "etiketler": [
+     "#Kemalcan",
+     "#Youtube",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "933ece2a438896f8a8d60e0ff3e777c60be2dedb310dc18eed6bde5e75d58c5e",
+    "otomatik": true,
+    "ozet": "8d9b5107684329a542d6c551222173cedcdce60db9cb73aa1a87e0758bd66a27",
+    "zaman": "2026-11-29T15:21:58Z"
+   },
+   "otomatik": true,
+   "oyun": "",
+   "paket": "cikti/kemalcan-parlak-20261128-3L7RegR3/klip-01.json",
+   "sure": 47.87,
+   "tur": "klip",
+   "yayin_tarihi": "2026-11-28",
+   "yayinci": "Kemalcan Parlak",
+   "yayinda": {
+    "kapak": "klip-kemalcan-parlak-20261128-3L7RegR3-klip-01-kapak.jpg",
+    "mp4_1080": "klip-kemalcan-parlak-20261128-3L7RegR3-klip-01-1080.mp4",
+    "mp4_540": "klip-kemalcan-parlak-20261128-3L7RegR3-klip-01-540.mp4",
+    "mp4_720": "klip-kemalcan-parlak-20261128-3L7RegR3-klip-01-720.mp4",
+    "sure": 47.87,
+    "yuklenen_ozet": "8d9b5107684329a542d6c551222173cedcdce60db9cb73aa1a87e0758bd66a27",
+    "zaman": "2026-11-29T15:22:55Z"
+   }
+  },
   "rraenee-20261118-13c4146d-klip-03": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/rraenee",
@@ -891,6 +996,41 @@
     "zaman": "2026-11-23T18:55:16Z"
    },
    "youtube": "https://www.youtube.com/shorts/09h8mGeRF1M"
+  },
+  "tolunay-oren-20261123-sK6cOjVt-klip-02": {
+   "hesap": "klip",
+   "kanal_url": "https://www.youtube.com/@TolunayOren",
+   "metin": {
+    "aciklama": "Oyuna yeni başlayan Fatih'e tavsiye diye Arthur Morgan'ın öleceği söyleniyor.\nKaynak: https://www.youtube.com/@TolunayOren\nYayının bu anı: https://youtu.be/sK6cOjVt1TM?t=5021\nKomixsi",
+    "baslik": "Tolunay tavsiye diye oyunun sonunu söylüyor",
+    "etiketler": [
+     "#Tolunay",
+     "#Youtube",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "4591bba5c78e5dd8e982f1bea3154a814c3cbbd3e9b95e8da9ac0ba3f0bffc85",
+    "otomatik": true,
+    "ozet": "b5e0b976f8a56eb6ea6ee29504d6e9ba3cbaeb4d785c0225db57f95a1f7a8374",
+    "zaman": "2026-11-29T15:21:58Z"
+   },
+   "otomatik": true,
+   "oyun": "",
+   "paket": "cikti/tolunay-oren-20261123-sK6cOjVt/klip-02.json",
+   "sure": 45.03,
+   "tur": "klip",
+   "yayin_tarihi": "2026-11-23",
+   "yayinci": "Tolunay Ören",
+   "yayinda": {
+    "kapak": "klip-tolunay-oren-20261123-sK6cOjVt-klip-02-kapak.jpg",
+    "mp4_1080": "klip-tolunay-oren-20261123-sK6cOjVt-klip-02-1080.mp4",
+    "mp4_540": "klip-tolunay-oren-20261123-sK6cOjVt-klip-02-540.mp4",
+    "mp4_720": "klip-tolunay-oren-20261123-sK6cOjVt-klip-02-720.mp4",
+    "sure": 45.03,
+    "yuklenen_ozet": "b5e0b976f8a56eb6ea6ee29504d6e9ba3cbaeb4d785c0225db57f95a1f7a8374",
+    "zaman": "2026-11-29T15:23:18Z"
+   }
   },
   "tolunay-oren-20261125-7b945630-klip-03": {
    "hesap": "klip",
