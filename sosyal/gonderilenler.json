@@ -1510,6 +1510,20 @@
   "url": "https://www.youtube.com/shorts/xS8VZWUFKb8",
   "zaman": "2026-11-20T08:55:12+00:00"
  },
+ "metroid-ravenous-on-siparis-cikis-tarihi|tr|youtube|short": {
+  "bicim": "short",
+  "boyut": 5469982,
+  "dil": "tr",
+  "durum": "tamam",
+  "id": "metroid-ravenous-on-siparis-2026-11-25",
+  "kimlik": "s82knUxHVj8",
+  "niyet_zamani": "2026-11-29T17:21:12+00:00",
+  "oturum": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,localizations&upload_id=AFy3sg2xYmzFbNLUNn7d8oSPZH8NhqgceqwNfQ9HxZfBZ11zQxIrHvI2RVooHT9QzGKe9XirZHhJJ_7XVpybxCLBKJjhE8BcZ1W0dkoDooJe0O4",
+  "platform": "youtube",
+  "sosyal_tur": "haber",
+  "url": "https://www.youtube.com/shorts/s82knUxHVj8",
+  "zaman": "2026-11-29T17:21:12+00:00"
+ },
  "mlb-the-show-27-tech-test-now-later-packs-2026-11-17|fr|instagram|reel": {
   "bicim": "reel",
   "dil": "fr",
