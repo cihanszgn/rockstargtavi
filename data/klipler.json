@@ -786,6 +786,41 @@
    },
    "youtube": "https://www.youtube.com/shorts/3Yzo2w6qcA8"
   },
+  "jahrein-20261129-16ba9316-klip-02": {
+   "hesap": "klip",
+   "kanal_url": "https://kick.com/jahrein",
+   "metin": {
+    "aciklama": "Jahrein koltuktan çıkan sesin yıllardır osurma diye yayıldığını anlatıp kendini savunuyor.\nKaynak: https://kick.com/jahrein\nKomixsi",
+    "baslik": "Jahrein osurmadığını savunuyor",
+    "etiketler": [
+     "#Jahrein",
+     "#Kick",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "c5a3d354a38eaea97ed94f4464567cf169e64408c11752a1651e5ef7130f8d97",
+    "otomatik": true,
+    "ozet": "e4afe43a29812a651a60097aeb8072270293d62074a1dd47c9760a249199cda2",
+    "zaman": "2026-11-30T11:51:24Z"
+   },
+   "otomatik": true,
+   "oyun": "",
+   "paket": "cikti/jahrein-20261129-16ba9316/klip-02.json",
+   "sure": 52.23,
+   "tur": "klip",
+   "yayin_tarihi": "2026-11-29",
+   "yayinci": "Jahrein",
+   "yayinda": {
+    "kapak": "klip-jahrein-20261129-16ba9316-klip-02-kapak.jpg",
+    "mp4_1080": "klip-jahrein-20261129-16ba9316-klip-02-1080.mp4",
+    "mp4_540": "klip-jahrein-20261129-16ba9316-klip-02-540.mp4",
+    "mp4_720": "klip-jahrein-20261129-16ba9316-klip-02-720.mp4",
+    "sure": 52.23,
+    "yuklenen_ozet": "e4afe43a29812a651a60097aeb8072270293d62074a1dd47c9760a249199cda2",
+    "zaman": "2026-11-30T11:51:50Z"
+   }
+  },
   "kemalcan-parlak-20261115-9ae47b40-klip-01": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/kendinemuzisyen",
@@ -962,6 +997,42 @@
     "zaman": "2026-11-29T15:22:55Z"
    },
    "youtube": "https://www.youtube.com/shorts/OoZwkszra10"
+  },
+  "kemalcan-parlak-20261129-d59c7c93-klip-02": {
+   "hesap": "klip",
+   "kanal_url": "https://kick.com/kendinemuzisyen",
+   "metin": {
+    "aciklama": "Röntgenden geçmeden önce chat uyarılıyor ve hamile izleyicilerin yayını kapatması isteniyor.\nKaynak: https://kick.com/kendinemuzisyen\nKomixsi",
+    "baslik": "Kemalcan röntgen öncesi chati uyarıyor",
+    "etiketler": [
+     "#Kemalcan",
+     "#Kick",
+     "#IRL",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "9ba4db098663f4ea075573117c4646fc00f5e741e838f9999d3769a9241c8d62",
+    "otomatik": true,
+    "ozet": "979858c2d1c9bec4855809fee9a8fef839f317f329e1237515d62282cfeff0cc",
+    "zaman": "2026-11-30T11:51:24Z"
+   },
+   "otomatik": true,
+   "oyun": "IRL",
+   "paket": "cikti/kemalcan-parlak-20261129-d59c7c93/klip-02.json",
+   "sure": 33.93,
+   "tur": "klip",
+   "yayin_tarihi": "2026-11-29",
+   "yayinci": "Kemalcan Parlak",
+   "yayinda": {
+    "kapak": "klip-kemalcan-parlak-20261129-d59c7c93-klip-02-kapak.jpg",
+    "mp4_1080": "klip-kemalcan-parlak-20261129-d59c7c93-klip-02-1080.mp4",
+    "mp4_540": "klip-kemalcan-parlak-20261129-d59c7c93-klip-02-540.mp4",
+    "mp4_720": "klip-kemalcan-parlak-20261129-d59c7c93-klip-02-720.mp4",
+    "sure": 33.93,
+    "yuklenen_ozet": "979858c2d1c9bec4855809fee9a8fef839f317f329e1237515d62282cfeff0cc",
+    "zaman": "2026-11-30T11:52:13Z"
+   }
   },
   "rraenee-20261118-13c4146d-klip-03": {
    "hesap": "klip",
@@ -1216,6 +1287,78 @@
     "zaman": "2026-11-28T14:45:28Z"
    },
    "youtube": "https://www.youtube.com/shorts/iWRPORY5MZw"
+  },
+  "tolunay-oren-20261129-ab99631b-klip-02": {
+   "hesap": "klip",
+   "kanal_url": "https://kick.com/tolunayoren",
+   "metin": {
+    "aciklama": "Sporda dinlenilmeyeceğini ısrarla savunurken oyunun toparlanma uyarısı üzerine ikna oluyor.\nKaynak: https://kick.com/tolunayoren\nKomixsi",
+    "baslik": "Tolunay spor tezini oyun yazısıyla bırakıyor",
+    "etiketler": [
+     "#Tolunay",
+     "#Kick",
+     "#GrandTheftAutoVIGTA",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "8984cc0c2ee7077b4bae6db1a2e81b9661134e6e4ee7264113106931f73368e7",
+    "otomatik": true,
+    "ozet": "75cb024dce839ba08408bea62acd19d04cd69b59f83f57c364d1e013453ab7a8",
+    "zaman": "2026-11-30T11:51:24Z"
+   },
+   "otomatik": true,
+   "oyun": "Grand Theft Auto VI (GTA)",
+   "paket": "cikti/tolunay-oren-20261129-ab99631b/klip-02.json",
+   "sure": 49.5,
+   "tur": "klip",
+   "yayin_tarihi": "2026-11-29",
+   "yayinci": "Tolunay Ören",
+   "yayinda": {
+    "kapak": "klip-tolunay-oren-20261129-ab99631b-klip-02-kapak.jpg",
+    "mp4_1080": "klip-tolunay-oren-20261129-ab99631b-klip-02-1080.mp4",
+    "mp4_540": "klip-tolunay-oren-20261129-ab99631b-klip-02-540.mp4",
+    "mp4_720": "klip-tolunay-oren-20261129-ab99631b-klip-02-720.mp4",
+    "sure": 49.5,
+    "yuklenen_ozet": "75cb024dce839ba08408bea62acd19d04cd69b59f83f57c364d1e013453ab7a8",
+    "zaman": "2026-11-30T11:52:39Z"
+   }
+  },
+  "tolunay-oren-20261129-ab99631b-klip-03": {
+   "hesap": "klip",
+   "kanal_url": "https://kick.com/tolunayoren",
+   "metin": {
+    "aciklama": "Pahalı PS5 satışını eleştiren Tolunay aynı yöntemle kâr etmeyi planlıyor.\nKaynak: https://kick.com/tolunayoren\nKomixsi",
+    "baslik": "Tolunay konsol fiyatından kâr planlıyor",
+    "etiketler": [
+     "#Tolunay",
+     "#Kick",
+     "#GrandTheftAutoVIGTA",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "f8e0644c14299e87aa1ffd46dbe3f4d578811fd698a0604922d2c424ad24c0a9",
+    "otomatik": true,
+    "ozet": "1ae6a5f1c6b9fec236e46e24682ffd6188a67774132ec16acad163aa3935492a",
+    "zaman": "2026-11-30T11:51:24Z"
+   },
+   "otomatik": true,
+   "oyun": "Grand Theft Auto VI (GTA)",
+   "paket": "cikti/tolunay-oren-20261129-ab99631b/klip-03.json",
+   "sure": 34.18,
+   "tur": "klip",
+   "yayin_tarihi": "2026-11-29",
+   "yayinci": "Tolunay Ören",
+   "yayinda": {
+    "kapak": "klip-tolunay-oren-20261129-ab99631b-klip-03-kapak.jpg",
+    "mp4_1080": "klip-tolunay-oren-20261129-ab99631b-klip-03-1080.mp4",
+    "mp4_540": "klip-tolunay-oren-20261129-ab99631b-klip-03-540.mp4",
+    "mp4_720": "klip-tolunay-oren-20261129-ab99631b-klip-03-720.mp4",
+    "sure": 34.18,
+    "yuklenen_ozet": "1ae6a5f1c6b9fec236e46e24682ffd6188a67774132ec16acad163aa3935492a",
+    "zaman": "2026-11-30T11:52:58Z"
+   }
   },
   "wtcn-20261117-6bbe5c53-klip-02": {
    "kanal_url": "https://kick.com/wtcn",
