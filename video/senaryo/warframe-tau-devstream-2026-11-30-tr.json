@@ -1,0 +1,99 @@
+{
+ "id": "warframe-tau-devstream-2026-11-30",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Tau'da Steel Path'in kendi sürümü olacak. Warframe'in Tau içeriği 9 Aralık'ta geliyor.",
+   "veri": {
+    "ust_etiket": "WARFRAME",
+    "baslik": "Tau'da kendi Steel Path'i var",
+    "vurgu": [
+     "Steel Path'i"
+    ],
+    "tuslar": [
+     "T",
+     "A",
+     "U"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "WARFRAME",
+    "alt": "TAU"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Fornax ve Perita'daki merkezler ve görevlerde Bounty'ler var. Steel Path'in Tau'ya özel sürümü, mini oyunlar ve TennoGen Tau da geliyor. Yeni Augment ve Arcane'ler de tanıtıldı.",
+   "veri": {
+    "baslik": "Tau'da neler var",
+    "maddeler": [
+     {
+      "metin": "Fornax ve Perita merkezleri",
+      "tetik": "Fornax"
+     },
+     {
+      "metin": "Bounty'ler ve Tau'ya özel deneyimler",
+      "tetik": "Bounty'ler"
+     },
+     {
+      "metin": "Steel Path, mini oyunlar, TennoGen Tau",
+      "tetik": "Steel"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "TAU'DA NELER VAR",
+    "alt": "FORNAX VE PERITA"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Tau, 9 Aralık'ta oyuncuların karşısına çıkıyor.",
+   "veri": {
+    "etiket": "Tau çıkışı",
+    "tarih": "9 Aralık",
+    "not": "Yeni içerikler çıkıştan önce tanıtıldı."
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "TAU ÇIKIŞI",
+    "alt": "9 ARALIK"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Tau'da önce hangi içeriği deneyeceksin?",
+   "veri": {
+    "cagri": "Tüm ayrıntılar sitede",
+    "alt": "Devstream özeti ve yeni içerikler haberde."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CTRL+A GAME",
+    "alt": "CTRL-AGAME.COM"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

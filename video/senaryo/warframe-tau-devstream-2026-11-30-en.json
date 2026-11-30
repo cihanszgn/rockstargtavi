@@ -1,0 +1,99 @@
+{
+ "id": "warframe-tau-devstream-2026-11-30",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Tau gets its own Steel Path version. Warframe's Tau arrives December 9.",
+   "veri": {
+    "ust_etiket": "WARFRAME",
+    "baslik": "Tau gets its own Steel Path",
+    "vurgu": [
+     "Steel Path"
+    ],
+    "tuslar": [
+     "T",
+     "A",
+     "U"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "WARFRAME",
+    "alt": "TAU"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Fornax and Perita hubs and missions are shown in detail, including Bounties. Tau also brings mini-games, TennoGen Tau, and fresh Augments and Arcanes.",
+   "veri": {
+    "baslik": "Tau highlights",
+    "maddeler": [
+     {
+      "metin": "Fornax and Perita hubs",
+      "tetik": "Fornax"
+     },
+     {
+      "metin": "Bounties and Tau-only experiences",
+      "tetik": "Bounties"
+     },
+     {
+      "metin": "Mini-games, TennoGen Tau, Augments",
+      "tetik": "mini-games"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "TAU HIGHLIGHTS",
+    "alt": "FORNAX AND PERITA"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Tau arrives on December 9, and the new content was shown ahead of launch.",
+   "veri": {
+    "etiket": "Tau launch",
+    "tarih": "December 9",
+    "not": "New content shown ahead of launch."
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "TAU LAUNCH",
+    "alt": "DECEMBER 9"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which Tau feature will you try first?",
+   "veri": {
+    "cagri": "Every detail on the site",
+    "alt": "Devstream recap and new content in the article."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CTRL+A GAME",
+    "alt": "CTRL-AGAME.COM"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "id": "warframe-tau-devstream-2026-11-30",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Tau aura sa propre version de Steel Path. Le contenu Tau de Warframe arrive le 9 décembre.",
+   "veri": {
+    "ust_etiket": "WARFRAME",
+    "baslik": "Tau aura son Steel Path",
+    "vurgu": [
+     "Steel Path"
+    ],
+    "tuslar": [
+     "T",
+     "A",
+     "U"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "WARFRAME",
+    "alt": "TAU"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Les hubs et missions de Fornax et Perita sont présentés en détail, avec les Bounties. Arrivent aussi des mini-jeux, TennoGen Tau et de nouveaux Augments et Arcanes.",
+   "veri": {
+    "baslik": "Nouveautés de Tau",
+    "maddeler": [
+     {
+      "metin": "Hubs de Fornax et Perita",
+      "tetik": "Fornax"
+     },
+     {
+      "metin": "Bounties et expériences exclusives à Tau",
+      "tetik": "Bounties"
+     },
+     {
+      "metin": "Mini-jeux, TennoGen Tau, Augments",
+      "tetik": "mini-jeux"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "NOUVEAUTÉS DE TAU",
+    "alt": "FORNAX ET PERITA"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Tau arrive le 9 décembre, et son nouveau contenu a été montré avant la sortie.",
+   "veri": {
+    "etiket": "Sortie de Tau",
+    "tarih": "9 décembre",
+    "not": "Contenu montré avant la sortie."
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "SORTIE DE TAU",
+    "alt": "9 DÉCEMBRE"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Quelle nouveauté de Tau testerez-vous en premier ?",
+   "veri": {
+    "cagri": "Tous les détails sur le site",
+    "alt": "Résumé du Devstream et nouveautés dans l'article."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CTRL+A GAME",
+    "alt": "CTRL-AGAME.COM"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

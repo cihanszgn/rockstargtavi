@@ -1,0 +1,99 @@
+{
+ "id": "warframe-tau-devstream-2026-11-30",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Tau tendrá su propia versión de Steel Path. El contenido Tau de Warframe llega el 9 de diciembre.",
+   "veri": {
+    "ust_etiket": "WARFRAME",
+    "baslik": "Tau tendrá su propio Steel Path",
+    "vurgu": [
+     "Steel Path"
+    ],
+    "tuslar": [
+     "T",
+     "A",
+     "U"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "WARFRAME",
+    "alt": "TAU"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Los hubs y misiones de Fornax y Perita se muestran con detalle, incluidos los Bounties. También llegan minijuegos, TennoGen Tau y nuevos Augments y Arcanes.",
+   "veri": {
+    "baslik": "Novedades de Tau",
+    "maddeler": [
+     {
+      "metin": "Hubs de Fornax y Perita",
+      "tetik": "Fornax"
+     },
+     {
+      "metin": "Bounties y experiencias exclusivas de Tau",
+      "tetik": "Bounties"
+     },
+     {
+      "metin": "Minijuegos, TennoGen Tau, Augments",
+      "tetik": "minijuegos"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "NOVEDADES DE TAU",
+    "alt": "FORNAX Y PERITA"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Tau llega el 9 de diciembre, y el nuevo contenido se mostró antes del lanzamiento.",
+   "veri": {
+    "etiket": "Lanzamiento de Tau",
+    "tarih": "9 de diciembre",
+    "not": "Contenido mostrado antes del lanzamiento."
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "LANZAMIENTO DE TAU",
+    "alt": "9 DE DICIEMBRE"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles están en nuestra web, Control A Game. ¿Qué función de Tau probarás primero?",
+   "veri": {
+    "cagri": "Todos los detalles en la web",
+    "alt": "Resumen del Devstream y novedades en la noticia."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CTRL+A GAME",
+    "alt": "CTRL-AGAME.COM"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
