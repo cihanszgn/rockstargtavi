@@ -1,5 +1,108 @@
 [
  {
+  "id": "dressmaker-bulut-kayit-kapali-2026-11-30",
+  "oyun": "Dressmaker",
+  "tarih": "2026-11-30",
+  "tur": "haber",
+  "platform": [
+   "PC"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Steam resmî duyurusu",
+    "url": "https://store.steampowered.com/news/app/4019220/view/710041502255942247"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Dressmaker'da bulut kayıtları geçici olarak kapandı",
+    "ozet": "Steam'deki resmî duyuruya göre oyunun bulut kayıtları test çalışması nedeniyle devre dışı; kayıtları yerel seçerek saklamanız öneriliyor.",
+    "metin": "Dressmaker'ın bulut kayıt özelliği 30 Kasım 2026 itibarıyla geçici olarak kapalı. Steam'deki resmî duyuruya göre geliştirici, çok istenen platformlar arası kayıt desteğini hazırlıyor ve arka uç değişikliklerini test ederken oyunun bulut kayıtlarını geçici olarak devre dışı bırakmak zorunda kaldı.\n\nGeliştirici, kayıtların yerel olarak kurtarılabilmesi gerektiğini ama yine de yerel kayıt yapılmasını şiddetle önerdiğini belirtiyor. Dressmaker'ı açtığınızda Yerel ya da Bulut kayıt seçeneği sunulursa, duyurunun en güvenli yol olarak gösterdiği seçenek Yerel kayıttır.\n\nBulut kayıtlar yeniden çalıştığında geliştirici bunu duyuracak. Duyuruda oyuncuların sabrı için de teşekkür ediliyor. Bulut kayda güvenen oyuncular, bu süre boyunca ilerlemelerini yerel kayıtla sürdürebilir.",
+    "etiketler": [
+     "#Dressmaker",
+     "#Steam",
+     "#PC",
+     "#CloudSaves"
+    ]
+   },
+   "en": {
+    "baslik": "Dressmaker cloud saves temporarily offline",
+    "ozet": "Steam's official announcement says Dressmaker's cloud saves are paused while the developer tests backend changes, and players should choose Local saves.",
+    "metin": "Dressmaker's cloud saves have been temporarily taken offline as of November 30, 2026. According to the official Steam announcement, the developer is implementing much-requested cross-platform saving, and while it tests backend changes, cloud saves for the game have to be disabled for now.\n\nThe developer says saves should be recoverable locally, but still strongly recommends saving locally. When players open Dressmaker and are offered a choice between Local and Cloud saves, the announcement recommends choosing Local as the safest option.\n\nThe developer says it will announce when cloud saves are back up and running, and thanked players for their patience. Until then, players who rely on cloud saves can continue with local saves.",
+    "etiketler": [
+     "#Dressmaker",
+     "#Steam",
+     "#PC",
+     "#CloudSaves"
+    ]
+   },
+   "fr": {
+    "baslik": "Dressmaker : les sauvegardes cloud temporairement hors ligne",
+    "ozet": "L'annonce officielle sur Steam indique que les sauvegardes cloud de Dressmaker sont suspendues pendant des tests backend ; le choix Local est conseillé.",
+    "metin": "Les sauvegardes cloud de Dressmaker sont temporairement désactivées depuis le 30 novembre 2026. Selon l'annonce officielle sur Steam, le studio travaille sur la sauvegarde multiplateforme, très demandée, et doit désactiver le cloud pendant qu'il teste des changements côté serveur.\n\nLe développeur indique que les sauvegardes devraient pouvoir être récupérées en local, mais recommande fortement de sauvegarder aussi en local. Au lancement de Dressmaker, lorsque le jeu propose le choix entre sauvegardes Locales et Cloud, l'option Locale est présentée comme la plus sûre.\n\nLe studio annoncera le retour des sauvegardes cloud et remercie les joueurs pour leur patience. En attendant, les joueurs qui utilisent le cloud peuvent suivre ces consignes et continuer avec la sauvegarde locale.",
+    "etiketler": [
+     "#Dressmaker",
+     "#Steam",
+     "#PC",
+     "#CloudSaves"
+    ]
+   },
+   "es": {
+    "baslik": "Dressmaker: las partidas en la nube, temporalmente desactivadas",
+    "ozet": "Según el anuncio oficial en Steam, el guardado en la nube de Dressmaker está pausado mientras se prueban cambios del backend; conviene usar el local.",
+    "metin": "El guardado en la nube de Dressmaker está temporalmente desactivado desde el 30 de noviembre de 2026. Según el anuncio oficial en Steam, el desarrollador trabaja en el guardado multiplataforma, muy pedido por los jugadores, y mientras prueba cambios en el backend ha tenido que desactivar la nube del juego.\n\nEl estudio afirma que los guardados deberían poder recuperarse en local, pero recomienda encarecidamente guardar también en local. Al abrir Dressmaker y elegir entre guardado Local o en la nube, la opción más segura, según el texto del anuncio, es Local.\n\nEl desarrollador avisará cuando el guardado en la nube vuelva a estar disponible y agradece la paciencia de los jugadores. Para quienes dependen de la nube, lo práctico es seguir con la opción local hasta que llegue ese aviso.",
+    "etiketler": [
+     "#Dressmaker",
+     "#Steam",
+     "#PC",
+     "#CloudSaves"
+    ]
+   },
+   "de": {
+    "baslik": "Dressmaker: Cloud-Speicherstände vorübergehend offline",
+    "ozet": "Laut offizieller Steam-Ankündigung sind Cloud-Saves von Dressmaker pausiert, während Backend-Änderungen getestet werden; lokales Speichern wird empfohlen.",
+    "metin": "Die Cloud-Speicherstände von Dressmaker sind seit dem 30. November 2026 vorübergehend deaktiviert. Laut dem offiziellen Steam-Beitrag arbeitet das Entwicklerteam an der lang gewünschten plattformübergreifenden Speicherung. Während Backend-Änderungen getestet werden, muss die Cloud-Funktion für das Spiel derzeit abgeschaltet bleiben.\n\nDie Entwickler schreiben, dass Speicherstände lokal wiederhergestellt werden können, empfehlen aber trotzdem dringend, lokal zu speichern. Beim Start von Dressmaker, wenn die Wahl zwischen lokaler und Cloud-Speicherung angeboten wird, nennt die Ankündigung die lokale Speicheroption als sicherste Variante.\n\nSobald die Cloud-Speicherung wieder läuft, will das Team informieren. Die Entwickler bedanken sich außerdem für die Geduld der Spieler. Wer bis dahin auf Cloud-Saves setzt, fährt mit lokalen Speicherständen am sichersten.",
+    "etiketler": [
+     "#Dressmaker",
+     "#Steam",
+     "#PC",
+     "#CloudSaves"
+    ]
+   },
+   "nl": {
+    "baslik": "Dressmaker: cloudsaves tijdelijk offline",
+    "ozet": "Volgens de officiële Steam-aankondiging zijn cloudsaves van Dressmaker tijdelijk uit terwijl backend-wijzigingen getest worden; kies lokaal opslaan.",
+    "metin": "Cloudsaves van Dressmaker zijn sinds 30 november 2026 tijdelijk offline. Volgens het officiële Steam-bericht werkt de ontwikkelaar aan langgevraagde platformoverstijgende opslag en test het intussen backendwijzigingen, waardoor cloudsaves voor het spel nu zijn uitgeschakeld.\n\nDe ontwikkelaar schrijft dat opgeslagen spellen lokaal hersteld kunnen worden, maar raadt sterk aan toch lokaal op te slaan. Bij het openen van Dressmaker, wanneer je kunt kiezen tussen Local en Cloud saves, is Local volgens het bericht de veiligste keuze.\n\nZodra cloudsaves weer werken, laat het team dit weten. De ontwikkelaar bedankt spelers ook voor hun geduld. Wie tot die tijd op de cloud vertrouwt, speelt het best met lokale saves.",
+    "etiketler": [
+     "#Dressmaker",
+     "#Steam",
+     "#PC",
+     "#CloudSaves"
+    ]
+   },
+   "zh": {
+    "baslik": "Dressmaker云存档暂时离线",
+    "ozet": "据Steam官方公告，Dressmaker云存档因后端改动测试而暂时关闭，玩家可选择本地存档并等待恢复通知。",
+    "metin": "Dressmaker的云存档功能已于2026年11月30日起暂时离线。据Steam上的官方公告，开发团队正在推进备受玩家期待的跨平台存档功能，在测试后端改动期间，只能暂时关闭该游戏的云存档。\n\n开发者表示，存档理论上可以在本地恢复，但仍强烈建议玩家手动保存到本地。打开游戏时若出现本地或云存档的选择，官方建议选择本地存档，这被认为是最安全的做法。\n\n云存档恢复运行后，开发团队会另行通知。开发者也感谢玩家的耐心等待。对依赖云存档的玩家来说，在通知发布前继续使用本地存档最为稳妥。",
+    "etiketler": [
+     "#Dressmaker",
+     "#Steam",
+     "#PC",
+     "#CloudSaves"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "dressmaker-bulut-kayit-gecici-kapali-2026-11-30",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/4019220/view/710041502255942247",
+   "teyit_zamani": "2026-11-30T10:10:04+00:00",
+   "oyuncuya_fayda": "Bulut kayıtlara güvenen oyuncular, sorun çözülene kadar yerel kayıt seçeneğiyle ilerlemesini koruyabilir.",
+   "hype": 3,
+   "eklenme": "2026-11-30T13:12:20.294840+03:00"
+  }
+ },
+ {
   "id": "delta-force-gti-security-30-gun-ban-tazminat-2026-11-30",
   "oyun": "Delta Force",
   "tarih": "2026-11-30",
