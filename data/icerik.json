@@ -1,5 +1,219 @@
 [
  {
+  "id": "zombies-arent-real-update-3-2026-11-30",
+  "oyun": "Zombies Aren't Real",
+  "tarih": "2026-11-30",
+  "tur": "guncelleme",
+  "platform": [
+   "PC",
+   "Mac"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Steam geliştirici duyurusu",
+    "url": "https://store.steampowered.com/news/app/5185890/view/701034303005395603"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Zombies Aren't Real v0.45.1 yayında: harita editörü ve Hardcore",
+    "ozet": "Steam'deki 3. güncellemede harita editörüne yeni araçlar, topluluk dil desteği ve sürüm bazlı liderlik tabloları geldi.",
+    "metin": "Zombies Aren't Real'ın 3. güncellemesi v0.45.1, 30 Kasım 2026'da Steam'de yayımlandı. Geliştiricinin Steam duyurusunda harita editörü, topluluk dil desteği, sıralama tabloları ve yeni ayarlar başlıca değişiklikler olarak sıralanıyor.\n\nHarita editöründe her aşamanın parasını ve beceri puanlarını ayarlamak, salgının başlayacağı yeri seçmek ve harita kenarından dalgalar halinde zombi eklemek mümkün hale geldi. Kum, kar gibi zemin boyaları da eklendi; MERGE OVERLAPPING (Ctrl+E) üst üste binen binaları tek binaya birleştiriyor. Topluluk tarafından yapılan dil dosyaları Ayarlar > Dil menüsünde görünüyor ve Workshop'a yüklenebiliyor. Her sürümün kendi kampanya sıralaması var; eski sürümler VERSION seçeneğinden incelenebiliyor. Hardcore ve Ultra Hardcore kilitleri artık tüm kampanyalarda açılıyor.\n\nOyuncu tarafında en çok fark edilecek değişiklik, APC'lerin sürüyü artık haritanın her yerinde takip etmesi; havanlar, savaş gemileri ve tanklar duvar başındaki zombilerin ötesine nişan almıyor. Yeni ayarlar arasında savaş başında otomatik duraklatma, VSync açma kapama ve sıralamada görünmeme seçeneği var. Co-op geri ödemeleri düzeltildi; oyun macOS 11 ile 13 arasındaki eski Mac'lerde açılıyor ve çıkış yapınca ses çalmaya devam etmiyor.",
+    "etiketler": [
+     "#ZombiesArentReal",
+     "#Steam",
+     "#PC",
+     "#Mac",
+     "#MapEditor"
+    ]
+   },
+   "en": {
+    "baslik": "Zombies Aren't Real Update 3 (v0.45.1) is out with map editor tools",
+    "ozet": "Update 3 adds new map editor tools, community language files, versioned leaderboards and new settings on Steam.",
+    "metin": "Zombies Aren't Real released Update 3, version v0.45.1, on Steam on November 30, 2026. The developer's Steam announcement lists a long set of map editor, language, leaderboard and quality-of-life changes.\n\nThe map editor can now set each stage's money and skill points, choose where outbreaks may start, and add zombies that come in waves from the map's edge. New terrain patches include sand, dirt, clay, paving, snow and asphalt, and MERGE OVERLAPPING (Ctrl+E) joins overlapping buildings into one. Community-made language files appear under Settings > Language, and the Workshop has a Languages filter. Each release now gets its own campaign leaderboards, and a VERSION picker lets players view older boards. Hardcore and Ultra Hardcore unlocks now apply across every campaign.\n\nFor everyday play, APCs now drive to the horde anywhere on the map instead of waiting when it is far away, and mortars, battleships and tanks no longer aim past zombies standing at a wall. New settings include an auto pause at the start of a battle, a VSync on/off switch and an option to hide your leaderboard rank. Co-op refunds were fixed, and the game now opens on older Macs running macOS 11 to 13. Sound no longer keeps playing after you quit.",
+    "etiketler": [
+     "#ZombiesArentReal",
+     "#Steam",
+     "#PC",
+     "#Mac",
+     "#MapEditor"
+    ]
+   },
+   "es": {
+    "baslik": "Zombies Aren't Real v0.45.1: nuevo editor de mapas y clasificaciones",
+    "ozet": "La actualización 3 añade herramientas al editor de mapas, idiomas de la comunidad y clasificaciones por versión en Steam.",
+    "metin": "Zombies Aren't Real lanzó su tercera actualización, la versión v0.45.1, en Steam el 30 de noviembre de 2026. El anuncio del desarrollador incluye cambios en el editor de mapas, los idiomas, las clasificaciones y varias funciones de juego.\n\nEl editor de mapas permite ahora fijar el dinero y los puntos de habilidad de cada fase, elegir dónde pueden empezar los brotes y añadir oleadas de zombis desde el borde del mapa. También hay nuevas texturas de terreno, como arena y nieve, y MERGE OVERLAPPING (Ctrl+E) une los edificios que se solapan en uno solo. Los archivos de idioma creados por la comunidad aparecen en Ajustes > Idioma y se pueden publicar en el Workshop. Cada versión tiene sus propias clasificaciones de campaña, que se consultan desde el selector VERSION. Hardcore y Ultra Hardcore se desbloquean ahora en todas las campañas.\n\nPara los jugadores, lo más notable es que los APC avanzan hacia la horda en cualquier punto del mapa en lugar de esperar si está lejos. Los morteros, acorazados y tanques ya no apuntan más allá de zombis que están junto a un muro. Entre las novedades hay una pausa automática al inicio de la batalla, un interruptor de VSync y una opción para ocultar la posición en la clasificación. Se corrigieron los reembolsos del cooperativo y el juego abre en Mac con macOS 11 a 13.",
+    "etiketler": [
+     "#ZombiesArentReal",
+     "#Steam",
+     "#PC",
+     "#Mac",
+     "#MapEditor"
+    ]
+   },
+   "fr": {
+    "baslik": "Zombies Aren't Real v0.45.1 : éditeur de cartes et classements",
+    "ozet": "La mise à jour 3 ajoute des outils à l'éditeur de cartes, des langues communautaires et des classements par version.",
+    "metin": "Zombies Aren't Real a publié sa troisième mise à jour, la version v0.45.1, sur Steam le 30 novembre 2026. L'annonce du développeur détaille des changements dans l'éditeur de cartes, les langues, les classements et plusieurs fonctions de jeu.\n\nL'éditeur de cartes permet désormais de régler l'argent et les points de compétence de chaque étape, de choisir où les foyers d'infection peuvent commencer et d'ajouter des vagues de zombies depuis le bord de la carte. De nouveaux revêtements, comme le sable et la neige, sont disponibles, et MERGE OVERLAPPING (Ctrl+E) fusionne les bâtiments qui se chevauchent. Les fichiers de langue créés par la communauté apparaissent dans Paramètres > Langue et peuvent être publiés sur le Workshop. Chaque version a ses propres classements de campagne, consultables via le choix VERSION. Les modes Hardcore et Ultra Hardcore sont désormais débloqués dans toutes les campagnes.\n\nPour les joueurs, le changement le plus visible concerne les APC, qui foncent désormais vers la horde partout sur la carte au lieu d'attendre quand elle est loin. Les mortiers, cuirassés et chars ne visent plus au-delà des zombies collés à un mur. Parmi les nouveautés : une pause automatique au début d'un combat, un interrupteur VSync et une option pour masquer son rang au classement. Les remboursements en coopération sont corrigés, et le jeu démarre sur les Mac plus anciens sous macOS 11 à 13.",
+    "etiketler": [
+     "#ZombiesArentReal",
+     "#Steam",
+     "#PC",
+     "#Mac",
+     "#MapEditor"
+    ]
+   },
+   "de": {
+    "baslik": "Zombies Aren't Real v0.45.1: Karteneditor und neue Bestenlisten",
+    "ozet": "Update 3 bringt neue Werkzeuge für den Karteneditor, Community-Sprachen, versionsbezogene Bestenlisten und neue Optionen auf Steam.",
+    "metin": "Zombies Aren't Real hat am 30. November 2026 das dritte Update in Version v0.45.1 auf Steam veröffentlicht. Laut der Ankündigung des Entwicklers auf Steam umfasst es Änderungen am Karteneditor, an den Sprachen, an den Bestenlisten und an mehreren Spielfunktionen.\n\nIm Karteneditor lassen sich jetzt Geld und Fähigkeitspunkte pro Stufe festlegen, Startpunkte der Ausbrüche wählen und Zombiewellen vom Kartenrand einfügen. Sand- und Schneemuster sind neu, und MERGE OVERLAPPING (Strg+E) verschmilzt überlappende Gebäude zu einem. Community-Sprachdateien erscheinen unter Einstellungen > Sprache und lassen sich im Workshop veröffentlichen. Jede Version erhält eigene Kampagnen-Bestenlisten, die sich über eine VERSION-Auswahl ansehen lassen. Die Freischaltung von Hardcore und Ultra Hardcore gilt nun für jede Kampagne.\n\nSpürbar für Spieler sind APCs, die die Horde nun überall auf der Karte verfolgen, statt bei großer Entfernung stehen zu bleiben. Mörser, Schlachtschiffe und Panzer zielen nicht mehr über Zombies hinweg, die an einer Mauer stehen. Neu sind außerdem eine automatische Pause beim Start eines Kampfes, ein VSync-Schalter und eine Option, den eigenen Rang nicht anzuzeigen. Koop-Rückerstattungen wurden korrigiert, und das Spiel startet auf älteren Macs mit macOS 11 bis 13.",
+    "etiketler": [
+     "#ZombiesArentReal",
+     "#Steam",
+     "#PC",
+     "#Mac",
+     "#MapEditor"
+    ]
+   },
+   "nl": {
+    "baslik": "Zombies Aren't Real v0.45.1: nieuwe kaarteditor en versie-ranglijsten",
+    "ozet": "Update 3 brengt nieuwe kaarteditor-tools, door de community gemaakte talen, ranglijsten per versie en nieuwe instellingen op Steam.",
+    "metin": "Zombies Aren't Real heeft op 30 november 2026 zijn derde update, versie v0.45.1, op Steam uitgebracht. In de aankondiging van de ontwikkelaar staan wijzigingen aan de kaarteditor, de talen, de ranglijsten en enkele speelfuncties.\n\nIn de kaarteditor stel je per fase geld en vaardigheidspunten in, kies je waar uitbraken kunnen beginnen en voeg je zombiegolven toe vanaf de rand van de kaart. Nieuwe grondtexturen zoals zand en sneeuw zijn toegevoegd, en MERGE OVERLAPPING (Ctrl+E) voegt overlappende gebouwen samen tot één gebouw. Door de community gemaakte taalbestanden verschijnen onder Instellingen > Taal en kunnen in de Workshop worden gepubliceerd. Elke versie krijgt eigen campagneranglijsten, die je via de VERSION-keuze kunt bekijken. Het vrijspelen van Hardcore en Ultra Hardcore geldt nu voor elke campagne.\n\nVoor spelers vallen vooral de APC's op: ze rijden nu naar de horde overal op de kaart in plaats van te wachten als die ver weg is. Mortieren, slagschepen en tanks richten niet langer op zombies die tegen een muur staan. Nieuw zijn een automatische pauze bij het begin van een gevecht, een VSync-schakelaar en een optie om je ranglijstpositie te verbergen. Co-op terugbetalingen zijn hersteld, en het spel start nu op oudere Macs met macOS 11 tot 13.",
+    "etiketler": [
+     "#ZombiesArentReal",
+     "#Steam",
+     "#PC",
+     "#Mac",
+     "#MapEditor"
+    ]
+   },
+   "zh": {
+    "baslik": "《Zombies Aren't Real》v0.45.1更新上线：地图编辑器与分版本排行榜",
+    "ozet": "第3次更新加入地图编辑器工具、社区语言包、分版本排行榜，并新增多项设置，已在Steam发布。",
+    "metin": "《Zombies Aren't Real》于2026年11月30日在Steam发布第3次更新，版本号为v0.45.1。开发者在Steam公告中列出了地图编辑器、语言支持、排行榜和画质等多方面改动。\n\n地图编辑器新增每个关卡的金钱与技能点设置，可选择疫情的起始位置，并能让僵尸从地图边缘分波次出现；沙地、雪地等地形笔刷也已加入。使用MERGE OVERLAPPING（Ctrl+E）可把重叠的建筑合并成一栋。玩家还能在设置的语言菜单中使用社区制作的语言文件，创意工坊中也有对应的筛选器。排行榜现在每个版本各自独立，并可在VERSION菜单中查看旧版本。Hardcore与Ultra Hardcore模式的解锁已扩展到所有战役。\n\n对玩家影响最大的是：APC现在会前往地图任意位置的尸潮，不再在距离较远时原地等待；迫击炮、战舰和坦克不再瞄准越过墙边僵尸的位置。新设置包括战斗开始时自动暂停、VSync开关以及可隐藏排行榜名次的选项。合作模式的退款问题已修复，游戏现在可在macOS 11至13的旧款Mac上启动，退出后声音也不会继续播放。",
+    "etiketler": [
+     "#ZombiesArentReal",
+     "#Steam",
+     "#PC",
+     "#Mac",
+     "#MapEditor"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "zombies-arent-real-update-3-v0-45-1",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/5185890/view/701034303005395603",
+   "teyit_zamani": "2026-11-30T19:10:03+03:00",
+   "oyuncuya_fayda": "Oyuncular yeni harita araçlarını, Hardcore kilidini ve sürüm bazlı sıralamayı deneyebilir.",
+   "hype": 5,
+   "eklenme": "2026-11-30T19:16:51.548928+03:00"
+  }
+ },
+ {
+  "id": "the-brave-few-early-access-2026-11-30",
+  "oyun": "The Brave Few",
+  "tarih": "2026-11-30",
+  "tur": "cikis",
+  "platform": [
+   "PC"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Steam",
+    "url": "https://store.steampowered.com/news/app/4653750/view/674012705238026869"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "The Brave Few Steam'de erken erişimde çıktı",
+    "ozet": "Altı rol, 2–16 kişilik ortak oyun ve B-17 görevleri var; yol haritası 2027'nin 4. çeyreğinde 1.0 sürümünü hedefliyor ve tarihler değişebilir.",
+    "metin": "The Brave Few, İkinci Dünya Savaşı'nı konu alan bir kombine silah savaşı oyunu. Oyun bugün, 30 Kasım'da Steam'de erken erişime çıktı.\n\nOyunda altı rol var ve her birinin iki alt rolü bulunuyor: pilot (avcı veya bombardıman), seyrüsefer, bombardıman, telsiz operatörü, uçuş mühendisi, sağlık görevlisi ve top nişancısı. Ortak oyun 2–16 oyuncuyu destekliyor; B-17 ile uçup ya da topa geçilebiliyor, P-51-D eskort avcısı da pilotlanabiliyor. Tek oyunculuda dört tarihî temelli B-17F görevi yer alıyor; düşman olarak flak ile BF-109E, FW-190, BF-110 ve ME-410 avcıları çıkıyor.\n\nResmî yol haritasına göre 2027'nin ilk çeyreğinde erken erişim genişlemesi, ikinci çeyrekte oynanış ve sistem güncellemeleri, üçüncü çeyrekte ek görevler ve optimizasyon, dördüncü çeyrekte 1.0 sürümünün tam PC çıkışı planlanıyor. Duyuru, tarihlerin ve özelliklerin değişebileceğini belirtiyor. Oyuncular için bugünkü somut fayda, 2–16 kişilik ekiple görevleri birlikte denemek; tek oyunculuda ölen mürettebatın yerine yeni askerler geliyor.",
+    "etiketler": [
+     "#TheBraveFew",
+     "#Steam",
+     "#PC",
+     "#WWII"
+    ]
+   },
+   "en": {
+    "baslik": "The Brave Few launches in Early Access on Steam",
+    "ozet": "Six roles, 2–16 player co-op and B-17 missions are live; the roadmap targets a 1.0 PC release in Q4 2027, with dates subject to change.",
+    "metin": "The Brave Few is a combined-arms World War II combat game built around realistic co-op missions based on major operations. It launched in Early Access on Steam today, November 30, according to the official Steam announcement.\n\nThe game has six roles, each with two sub-roles: pilot (fighter or bomber), navigator, bombardier, radio operator, flight engineer, medic and gunner. Co-op supports 2 to 16 players, who can fly or man guns in the B-17, or pilot a P-51-D Escort fighter. Four historically based B-17F missions are included, in single player or co-op, with varying difficulty and times of day. Players can repair, heal and revive crewmates, arm bombs and use the Norden bomb sight. Enemy flak and fighters include the BF-109E, FW-190, BF-110 and ME-410.\n\nThe official roadmap plans an Early Access expansion in Q1 2027, gameplay and systems updates in Q2, more missions and optimization in Q3, and a full PC release for version 1.0 in Q4 2027. The announcement notes that timelines and features may change. For players, the concrete benefit today is co-op with up to 16 people on WWII-based missions, while single-player crews are replenished with new recruits when members die.",
+    "etiketler": [
+     "#TheBraveFew",
+     "#Steam",
+     "#PC",
+     "#WWII"
+    ]
+   },
+   "es": {
+    "baslik": "The Brave Few llega a Acceso Anticipado en Steam",
+    "ozet": "Seis roles, cooperativo de 2 a 16 jugadores y misiones con B-17; la hoja de ruta apunta a la versión 1.0 para PC en el cuarto trimestre de 2027.",
+    "metin": "The Brave Few es un juego de combate de la Segunda Guerra Mundial con armas combinadas, centrado en misiones cooperativas basadas en grandes operaciones. El juego llegó hoy, 30 de noviembre, a Acceso Anticipado en Steam, según el anuncio oficial en la tienda.\n\nEl juego tiene seis roles, cada uno con dos subroles: piloto (caza o bombardero), navegante, bombardero, operador de radio, ingeniero de vuelo, médico y artillero. El cooperativo admite de 2 a 16 jugadores, que pueden volar o disparar en el B-17, o pilotar un caza de escolta P-51-D. Incluye cuatro misiones basadas en la historia con el B-17F, en solitario o en cooperativo, con distinta dificultad y horas del día. Los jugadores pueden reparar, curar y reanimar a sus compañeros, armar bombas y usar el visor Norden. Los enemigos incluyen flak y cazas BF-109E, FW-190, BF-110 y ME-410.\n\nLa hoja de ruta oficial prevé una expansión de Acceso Anticipado en el primer trimestre de 2027, actualizaciones de jugabilidad y sistemas en el segundo, más misiones y optimización en el tercero, y el lanzamiento completo de la versión 1.0 para PC en el cuarto trimestre de 2027. El anuncio advierte que las fechas y funciones pueden cambiar. Para los jugadores, lo concreto hoy es jugar misiones cooperativas de 2 a 16 personas; en solitario, los tripulantes caídos son reemplazados por nuevos reclutas.",
+    "etiketler": [
+     "#TheBraveFew",
+     "#Steam",
+     "#PC",
+     "#WWII"
+    ]
+   },
+   "fr": {
+    "baslik": "The Brave Few sort en accès anticipé sur Steam",
+    "ozet": "Six rôles, coop de 2 à 16 joueurs et missions en B-17 : la feuille de route vise une version 1.0 sur PC au T4 2027, sous réserve de changements.",
+    "metin": "The Brave Few est un jeu de combat interarmées de la Seconde Guerre mondiale, centré sur des missions coopératives inspirées de grandes opérations. Il est sorti aujourd'hui, 30 novembre, en accès anticipé sur Steam, d'après l'annonce officielle du jeu.\n\nLe jeu propose six rôles, chacun avec deux sous-rôles : pilote (chasseur ou bombardier), navigateur, bombardier, opérateur radio, mécanicien navigant, infirmier et mitrailleur. Le mode coop accueille de 2 à 16 joueurs, qui peuvent piloter ou tirer à bord du B-17, ou piloter un chasseur d'escorte P-51-D. Quatre missions historiques en B-17F sont disponibles, seul ou en coop, avec des niveaux de difficulté et des moments de la journée variés. Les joueurs peuvent réparer, soigner et relever leurs coéquipiers, armer les bombes et utiliser le viseur Norden. Les ennemis comprennent la flak et les chasseurs BF-109E, FW-190, BF-110 et ME-410.\n\nLa feuille de route officielle prévoit une extension d'accès anticipé au premier trimestre 2027, des mises à jour de gameplay et de systèmes au deuxième, davantage de missions et d'optimisation au troisième, puis la version 1.0 complète sur PC au quatrième trimestre 2027. Le communiqué précise que dates et fonctionnalités peuvent changer. Pour les joueurs, l'avantage immédiat est de jouer des missions coop de 2 à 16 personnes ; en solo, les membres d'équipage tués sont remplacés par de nouvelles recrues.",
+    "etiketler": [
+     "#TheBraveFew",
+     "#Steam",
+     "#PC",
+     "#WWII"
+    ]
+   },
+   "de": {
+    "baslik": "The Brave Few ist im Early Access auf Steam erschienen",
+    "ozet": "Sechs Rollen, Koop für 2 bis 16 Spieler und B-17-Missionen sind da; die Roadmap nennt Version 1.0 für PC im 4. Quartal 2027, Termine können sich ändern.",
+    "metin": "The Brave Few ist ein Kampfspiel aus dem Zweiten Weltkrieg mit kombinierten Waffengattungen, das auf realistische Koop-Missionen nach großen Operationen setzt. Das Spiel erschien heute, am 30. November, im Early Access auf Steam, wie die offizielle Ankündigung im Steam-Shop nennt.\n\nEs gibt sechs Rollen mit jeweils zwei Unterrollen: Pilot (Jäger oder Bomber), Navigator, Bombenschütze, Funker, Flugingenieur, Sanitäter und Bordschütze. Im Koop sind 2 bis 16 Spieler möglich, die in der B-17 fliegen oder schießen oder eine P-51-D als Begleitjäger steuern können. Vier historisch basierte B-17F-Missionen gibt es solo oder im Koop, mit unterschiedlichen Schwierigkeitsgraden und Tageszeiten. Spieler können Kameraden reparieren, heilen und wiederbeleben, Bomben scharf machen und das Norden-Zielgerät nutzen. Gegner sind Flak sowie die Jäger BF-109E, FW-190, BF-110 und ME-410.\n\nDie Roadmap sieht im ersten Quartal 2027 eine Early-Access-Erweiterung vor, im zweiten Spiel- und Systemupdates, im dritten weitere Missionen und Optimierungen und im vierten Quartal 2027 die Vollversion 1.0 für PC. Die Ankündigung weist darauf hin, dass Zeitpläne und Funktionen sich ändern können. Für Spieler ist heute konkret: Missionen mit bis zu 16 Personen testen; im Solo-Modus ersetzen neue Rekruten gefallene Besatzungsmitglieder.",
+    "etiketler": [
+     "#TheBraveFew",
+     "#Steam",
+     "#PC",
+     "#WWII"
+    ]
+   },
+   "nl": {
+    "baslik": "The Brave Few verschijnt in Early Access op Steam",
+    "ozet": "Zes rollen, coop voor 2 tot 16 spelers en B-17-missies zijn er nu; de roadmap mikt op versie 1.0 voor pc in Q4 2027, met mogelijke wijzigingen.",
+    "metin": "The Brave Few is een Tweede Wereldoorlog-game met gecombineerde wapens, gebouwd rond realistische coopmissies gebaseerd op grote operaties. Het spel is vandaag, 30 november, verschenen in Early Access op Steam, zo meldt de officiële aankondiging.\n\nEr zijn zes rollen, elk met twee subrollen: piloot (jager of bommenwerper), navigator, bommenrichter, radiotelegrafist, boordwerktuigkundige, medic en schutter. Coop ondersteunt 2 tot 16 spelers, die in de B-17 kunnen vliegen of schieten, of een P-51-D-begeleidingsjager kunnen besturen. Er zijn vier historisch gebaseerde B-17F-missies, solo of in coop, met wisselende moeilijkheid en tijden van de dag. Spelers kunnen bemanningsleden repareren, genezen en weer tot leven wekken, bommen scherp maken en de Norden-bommenrichtinrichting gebruiken. Vijanden zijn luchtafweer en de jagers BF-109E, FW-190, BF-110 en ME-410.\n\nDe officiële roadmap plant in Q1 2027 een Early Access-uitbreiding, in Q2 updates voor gameplay en systemen, in Q3 meer missies en optimalisatie, en in Q4 2027 de volledige pc-release van versie 1.0. De aankondiging waarschuwt dat tijdlijnen en functies kunnen veranderen. Voor spelers is nu concreet: missies met 2 tot 16 personen proberen; in solo worden gesneuvelde bemanningsleden vervangen door nieuwe rekruten.",
+    "etiketler": [
+     "#TheBraveFew",
+     "#Steam",
+     "#PC",
+     "#WWII"
+    ]
+   },
+   "zh": {
+    "baslik": "The Brave Few今日登陆Steam抢先体验",
+    "ozet": "六种职责、2至16人合作与B-17任务上线；路线图定于2027年第四季度发布1.0版，日期可能变动。",
+    "metin": "The Brave Few是一款以第二次世界大战为背景的多兵种协作战斗游戏，围绕大型作战行动打造真实感的合作任务。游戏于11月30日在Steam以抢先体验形式推出，官方Steam公告对此予以确认。\n\n游戏设有六种职责，每种职责都有两个子职责，包括飞行员（战斗机或轰炸机）、领航员、投弹手、无线电员、飞行工程师、医护兵和机枪手。合作模式支持2至16名玩家，可在B-17上驾驶或操作机枪，也可驾驶P-51-D护航战斗机。单人与合作均可体验四项基于历史的B-17F任务，难度与时间各不相同。玩家还能修理、治疗和复活队友，装填炸弹并使用Norden投弹瞄准器。敌方包括高射炮以及BF-109E、FW-190、BF-110和ME-410战斗机。\n\n官方路线图计划2027年第一季度推出抢先体验扩展，第二季度更新玩法与系统，第三季度增加任务并进行优化，第四季度发布1.0版PC完整版。公告提醒，时间表和功能可能变更。对玩家而言，今天最具体的好处是能与2至16名队友一起体验真实的二战任务；单人模式中阵亡的机组成员也会由新兵补充。",
+    "etiketler": [
+     "#TheBraveFew",
+     "#Steam",
+     "#PC",
+     "#WWII"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "the-brave-few-early-access-cikis-2026-11-30",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/4653750/view/674012705238026869",
+   "teyit_zamani": "2026-11-30T16:10:03+00:00",
+   "oyuncuya_fayda": "Oyuncular 2–16 kişilik ekiple B-17 ve P-51-D görevlerini bugün Steam'de deneyebilir.",
+   "hype": 5,
+   "eklenme": "2026-11-30T19:16:51.548928+03:00"
+  }
+ },
+ {
   "id": "war-thunder-st-andrews-day-decal-2026-11-30",
   "oyun": "War Thunder",
   "tarih": "2026-11-30",

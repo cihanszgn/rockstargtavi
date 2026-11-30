@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"f89e039a8668",
+"a2e84ef3d0bc",
 "2026-11-30"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"46d2333c8407",
+"aed6542fd323",
 "2026-11-30"
 ],
 "de/spiele/apex-legends.html": [
@@ -348,7 +348,7 @@
 "2026-11-30"
 ],
 "de/thema/pc.html": [
-"68e58837fb78",
+"70b82cbf0658",
 "2026-11-30"
 ],
 "de/thema/pcstoretogether.html": [
@@ -372,7 +372,7 @@
 "2026-11-27"
 ],
 "de/thema/steam.html": [
-"a6c22608c82a",
+"d36611ec2b38",
 "2026-11-30"
 ],
 "de/thema/steamawards.html": [
@@ -384,11 +384,11 @@
 "2026-11-29"
 ],
 "de/thema/tur-cikis.html": [
-"1a87f988cded",
+"929f2eadfb92",
 "2026-11-30"
 ],
 "de/thema/tur-guncelleme.html": [
-"5e1e2c715449",
+"1b7c9eed6d68",
 "2026-11-30"
 ],
 "de/thema/tur-haber.html": [
@@ -464,7 +464,7 @@
 "2026-11-30"
 ],
 "en/game-news.html": [
-"31dcd78257ff",
+"23d8c6088fdb",
 "2026-11-30"
 ],
 "en/game/apex-legends.html": [
@@ -712,7 +712,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"215b170da30e",
+"8d0716ac62f8",
 "2026-11-30"
 ],
 "en/languages.html": [
@@ -796,7 +796,7 @@
 "2026-11-30"
 ],
 "en/tag/pc.html": [
-"753bfd70bc60",
+"7e44325784ab",
 "2026-11-30"
 ],
 "en/tag/pcstoretogether.html": [
@@ -820,7 +820,7 @@
 "2026-11-27"
 ],
 "en/tag/steam.html": [
-"d22ed97045c5",
+"e5d09b6a9de7",
 "2026-11-30"
 ],
 "en/tag/steamawards.html": [
@@ -832,11 +832,11 @@
 "2026-11-30"
 ],
 "en/tag/tur-cikis.html": [
-"88e43eb9c48c",
+"42df7b645b1b",
 "2026-11-30"
 ],
 "en/tag/tur-guncelleme.html": [
-"7d92314ceb9d",
+"1af15bf2c261",
 "2026-11-30"
 ],
 "en/tag/tur-haber.html": [
@@ -976,7 +976,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"5373faea1bfa",
+"c72d8456de67",
 "2026-11-30"
 ],
 "es/juego/apex-legends.html": [
@@ -1156,7 +1156,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"79932e27a56c",
+"b0213b0d82ec",
 "2026-11-30"
 ],
 "es/ofertas.html": [
@@ -1232,7 +1232,7 @@
 "2026-11-30"
 ],
 "es/tema/pc.html": [
-"c44763b2bf67",
+"b24cb79d8a94",
 "2026-11-30"
 ],
 "es/tema/pcstoretogether.html": [
@@ -1256,7 +1256,7 @@
 "2026-11-27"
 ],
 "es/tema/steam.html": [
-"5c24fc5b3b31",
+"b67d9a30e958",
 "2026-11-30"
 ],
 "es/tema/steamawards.html": [
@@ -1268,11 +1268,11 @@
 "2026-11-30"
 ],
 "es/tema/tur-cikis.html": [
-"70a010cfa1c9",
+"6027a083d402",
 "2026-11-30"
 ],
 "es/tema/tur-guncelleme.html": [
-"5bb31e3d9cef",
+"4f0f665c512c",
 "2026-11-30"
 ],
 "es/tema/tur-haber.html": [
@@ -1380,7 +1380,7 @@
 "2026-11-30"
 ],
 "etiket/pc.html": [
-"4cc3e32ce7e2",
+"51c9ed9d835f",
 "2026-11-30"
 ],
 "etiket/pcstoretogether.html": [
@@ -1404,7 +1404,7 @@
 "2026-11-27"
 ],
 "etiket/steam.html": [
-"189e2aa458a5",
+"9bc275e8eda1",
 "2026-11-30"
 ],
 "etiket/steamawards.html": [
@@ -1416,11 +1416,11 @@
 "2026-11-30"
 ],
 "etiket/tur-cikis.html": [
-"f4f309d274f8",
+"84dfd987c101",
 "2026-11-30"
 ],
 "etiket/tur-guncelleme.html": [
-"208ace64d3a9",
+"601caf5af2d1",
 "2026-11-30"
 ],
 "etiket/tur-haber.html": [
@@ -1476,7 +1476,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"326f4e112ba2",
+"13d6a8a8d5bf",
 "2026-11-30"
 ],
 "fr/calendrier-sorties.html": [
@@ -1564,7 +1564,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"67b82bdd3a83",
+"14599e84be43",
 "2026-11-30"
 ],
 "fr/jeu/apex-legends.html": [
@@ -1816,7 +1816,7 @@
 "2026-11-30"
 ],
 "fr/sujet/pc.html": [
-"479382b7c733",
+"78097701f999",
 "2026-11-30"
 ],
 "fr/sujet/pcstoretogether.html": [
@@ -1840,7 +1840,7 @@
 "2026-11-27"
 ],
 "fr/sujet/steam.html": [
-"165a760674b9",
+"1670fe0acad5",
 "2026-11-30"
 ],
 "fr/sujet/steamawards.html": [
@@ -1852,11 +1852,11 @@
 "2026-11-30"
 ],
 "fr/sujet/tur-cikis.html": [
-"2ca8267492c5",
+"d61711db6e0f",
 "2026-11-30"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"bdfdc3803931",
+"6fc34ffbd5fc",
 "2026-11-30"
 ],
 "fr/sujet/tur-haber.html": [
@@ -1944,7 +1944,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"77495a093123",
+"a36a2528bddf",
 "2026-11-30"
 ],
 "indirimler.html": [
@@ -1964,7 +1964,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"ba8fd9d142c9",
+"a303ee4b441c",
 "2026-11-30"
 ],
 "nl/games/apex-legends.html": [
@@ -2216,7 +2216,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"72414d8fbe75",
+"77757d41c067",
 "2026-11-30"
 ],
 "nl/nieuws.html": [
@@ -2280,7 +2280,7 @@
 "2026-11-30"
 ],
 "nl/onderwerp/pc.html": [
-"c517d84bbfc0",
+"acd552523823",
 "2026-11-30"
 ],
 "nl/onderwerp/pcstoretogether.html": [
@@ -2304,7 +2304,7 @@
 "2026-11-27"
 ],
 "nl/onderwerp/steam.html": [
-"1ed1e53491ca",
+"c0ec0b93f7ca",
 "2026-11-30"
 ],
 "nl/onderwerp/steamawards.html": [
@@ -2316,11 +2316,11 @@
 "2026-11-29"
 ],
 "nl/onderwerp/tur-cikis.html": [
-"76a57e965118",
+"150d412b582e",
 "2026-11-30"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"9ec70f2a912c",
+"6422df7a28d9",
 "2026-11-30"
 ],
 "nl/onderwerp/tur-haber.html": [
@@ -2392,7 +2392,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"3b178921c648",
+"d057c0589321",
 "2026-11-30"
 ],
 "oyun/apex-legends.html": [
@@ -2800,7 +2800,7 @@
 "2026-11-30"
 ],
 "zh/huati/pc.html": [
-"b30b3a72cd1e",
+"f23128e96809",
 "2026-11-30"
 ],
 "zh/huati/pcstoretogether.html": [
@@ -2824,7 +2824,7 @@
 "2026-11-27"
 ],
 "zh/huati/steam.html": [
-"0333ab655f51",
+"12b63ed9b9d9",
 "2026-11-30"
 ],
 "zh/huati/steamawards.html": [
@@ -2836,11 +2836,11 @@
 "2026-11-29"
 ],
 "zh/huati/tur-cikis.html": [
-"329f6e226f1d",
+"6d553e153974",
 "2026-11-30"
 ],
 "zh/huati/tur-guncelleme.html": [
-"0fba5bc35661",
+"9212b4cae3f1",
 "2026-11-30"
 ],
 "zh/huati/tur-haber.html": [
@@ -2892,7 +2892,7 @@
 "2026-11-30"
 ],
 "zh/index.html": [
-"b1e158c3858f",
+"d651b52fb79b",
 "2026-11-30"
 ],
 "zh/laiyuan.html": [
@@ -2916,7 +2916,7 @@
 "2026-11-30"
 ],
 "zh/youxi-xinwen.html": [
-"7baee4eac6c1",
+"0cd8ce592a89",
 "2026-11-30"
 ],
 "zh/youxi/apex-legends.html": [

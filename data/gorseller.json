@@ -713,6 +713,12 @@
   "en": 460,
   "boy": 215
  },
+ "the-brave-few-early-access-2026-11-30": {
+  "url": "https://clan.fastly.steamstatic.com/images/46148443/b9297ea184c35258e8b9dfb48b8409fb5fd21702.png",
+  "kaynak": "Steam",
+  "en": 800,
+  "boy": 450
+ },
  "the-game-awards-2026-adaylari-nintendo-2026-11-17": {
   "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/c_fill,w_1200/ncom/en_US/articles/2026/congrats-to-the-game-awards-2026-nominees/TGA26_KeyArt_16x9_wdate",
   "kaynak": "Nintendo",
@@ -907,5 +913,11 @@
   "kaynak": "Steam",
   "en": 460,
   "boy": 215
+ },
+ "zombies-arent-real-update-3-2026-11-30": {
+  "url": "https://clan.fastly.steamstatic.com/images/46288474/674d41ee17e2f1861920eb2d061ef28b1f06dfde.png",
+  "kaynak": "Steam geliştirici duyurusu",
+  "en": 800,
+  "boy": 450
  }
 }
