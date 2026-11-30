@@ -1,5 +1,110 @@
 [
  {
+  "id": "delta-force-gti-security-30-gun-ban-tazminat-2026-11-30",
+  "oyun": "Delta Force",
+  "tarih": "2026-11-30",
+  "tur": "haber",
+  "platform": [
+   "PC",
+   "Mobil",
+   "Konsol"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Steam resmî duyuru (G.T.I. Security)",
+    "url": "https://store.steampowered.com/news/app/2507950/view/676264505051711808"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Delta Force: hile tazminatı 30 günlük banları da kapsıyor",
+    "ozet": "Güvenlik ekibi tazminat kapsamını genişletti; 23–29 Kasım haftasının ban, engelleme ve çevrimdışı etme rakamlarını da açıkladı.",
+    "metin": "Delta Force'un geliştiricisi G.T.I. Security Team, hile yüzünden zarar gören oyuncular için tazminat kapsamını genişletti. Duyuru 30 Kasım 2026'da Steam'de yayımlandı. Daha önce yalnızca 10 yıllık ban alan hilecilerin etkilediği oyuncular tazminat alabiliyordu; artık 30 günlük ban alan hilecilerin etkilediği oyuncular da bu kapsama giriyor.\n\nTazminat, hilecinin 30 günlük veya 10 yıllık banının e-postayla onaylanmasından sonra üç iş günü içinde oyun içi postaya gönderilecek. Takım arkadaşının çıkarıp sana geri verdiği ekipman için tazminat ikinci kez ödenmeyecek. Aynı açıklamada 23–29 Kasım 2026 haftasının PC verileri de var: 886 kullanıcıya 10 yıllık ban verildi, 9.896 cihaz bir yıl boyunca engellendi, 1.570 hile girişimi anında durduruldu ve 5.390 oyuncu hile nedeniyle çevrimdışı bırakıldı. 25 hile aracına karşı işlem yapıldı.\n\nMobilde 156 oyuncuya 10 yıllık ban verildi ve 11.317 hile girişimi durduruldu; 75 hile aracı hedef alındı. Konsolda ise ekonomik güvenlik ihlalleri kapsamında son bir haftada 218.397 vaka işlem gördü; bunların 137.160'ı hesap banı, 81.237'si ise kazanımın geri alınmasıydı. Toplu otomatik hesap açma, çoklu oturum, otomatik farm, otomatik çıkarma ve otomatik satış hedefteydi. Oyuncular için en somut değişiklik, hile yüzünden zarar gören oyuncuların artık 30 günlük ban durumunda da tazminat almasıdır.",
+    "etiketler": [
+     "#DeltaForce",
+     "#AntiCheat",
+     "#Steam",
+     "#PC"
+    ]
+   },
+   "en": {
+    "baslik": "Delta Force: cheat kill compensation now covers 30-day bans",
+    "ozet": "The G.T.I. Security Team widened compensation and published enforcement numbers for the week of November 23–29.",
+    "metin": "Delta Force's developer, the G.T.I. Security Team, has expanded cheat kill compensation to players hurt by cheaters who receive 30-day bans. The change was announced in a Steam news post on November 30, 2026. Until now, only players affected by cheaters with 10-year bans were eligible for compensation; now players affected by 30-day bans can receive it too.\n\nCompensation will be sent through in-game mail within three business days of an email confirming a successful 30-day or 10-year ban. If gear brought into a match was extracted by squadmates and returned to you, that kill compensation will not be issued again. The same post reports PC figures for November 23–29, 2026: 886 users received 10-year bans, 9,896 devices were blocked for one year, 1,570 cheating attempts were stopped in real time, and 5,390 players were forced offline. Security actions also targeted 25 cheating tools.\n\nOn mobile, 156 players received 10-year bans and 11,317 cheating attempts were stopped; 75 cheating tools were targeted. On console, economic security enforcement addressed 218,397 instances last week, including 137,160 account bans and 81,237 cases of confiscated benefits. Automated bulk account registration, multi-client login, auto-farming, auto-extraction and auto-selling of supplies were among the targeted activities. For players, the practical change is that cheat kill compensation now also applies to 30-day bans.",
+    "etiketler": [
+     "#DeltaForce",
+     "#AntiCheat",
+     "#Steam",
+     "#PC"
+    ]
+   },
+   "es": {
+    "baslik": "Delta Force amplía la compensación por trampas a baneos de 30 días",
+    "ozet": "El equipo G.T.I. Security amplió las compensaciones y publicó las cifras de sanciones de la semana del 23 al 29 de noviembre.",
+    "metin": "El desarrollador de Delta Force, el equipo G.T.I. Security, amplió la compensación por bajas causadas por tramposos a los jugadores afectados por baneos de 30 días. El anuncio se publicó como noticia de Steam el 30 de noviembre de 2026. Hasta ahora solo recibían compensación quienes habían sido afectados por tramposos con baneos de 10 años; a partir de ahora también la reciben los afectados por tramposos sancionados con 30 días.\n\nLa compensación llegará por correo dentro del juego en un plazo de tres días hábiles desde el correo que confirme un baneo exitoso de 30 días o de 10 años. Si el equipo llevado a una partida fue extraído por compañeros de escuadra y te fue devuelto, esa compensación no se volverá a emitir. La misma publicación recoge datos de PC de la semana del 23 al 29 de noviembre de 2026: 886 usuarios recibieron baneos de 10 años, 9.896 dispositivos fueron bloqueados durante un año, se detuvieron 1.570 intentos de trampa en tiempo real y 5.390 jugadores fueron desconectados por hacer trampas. También se actuó contra 25 herramientas de trampas.\n\nEn móvil, 156 jugadores recibieron baneos de 10 años y se frenaron 11.317 intentos de trampa; se actuó contra 75 herramientas. En consola, la aplicación de seguridad económica abarcó 218.397 casos la última semana, con 137.160 baneos de cuenta y 81.237 casos de beneficios confiscados. Entre las conductas sancionadas figuran el registro masivo automatizado de cuentas, el inicio de sesión multicliente, el auto-farmeo y la venta automatizada de suministros. Para los jugadores, la novedad práctica es que la compensación por bajas de tramposos ya alcanza también a los baneos de 30 días.",
+    "etiketler": [
+     "#DeltaForce",
+     "#AntiCheat",
+     "#Steam",
+     "#PC"
+    ]
+   },
+   "fr": {
+    "baslik": "Delta Force : indemnisation étendue aux bans de 30 jours",
+    "ozet": "L'équipe G.T.I. Security élargit les compensations et publie les chiffres de sanctions de la semaine du 23 au 29 novembre.",
+    "metin": "Le développeur de Delta Force, l'équipe G.T.I. Security, élargit l'indemnisation liée aux tués par des tricheurs aux joueurs touchés par des bannissements de 30 jours. L'annonce figure dans une actualité Steam publiée le 30 novembre 2026. Jusqu'ici, seuls les joueurs affectés par des tricheurs bannis 10 ans pouvaient être indemnisés ; désormais, ceux touchés par des tricheurs bannis 30 jours le peuvent aussi.\n\nL'indemnité arrivera par courrier en jeu dans les trois jours ouvrés suivant l'e-mail confirmant un bannissement réussi de 30 jours ou de 10 ans. Si un équipement emporté dans une partie a été extrait par des coéquipiers puis vous a été rendu, il ne sera pas indemnisé une seconde fois. Le même message présente les chiffres PC de la semaine du 23 au 29 novembre 2026 : 886 utilisateurs bannis 10 ans, 9 896 appareils bloqués pendant un an, 1 570 tentatives de triche arrêtées en temps réel et 5 390 joueurs déconnectés de force. 25 outils de triche ont aussi été visés.\n\nSur mobile, 156 joueurs ont reçu un bannissement de 10 ans et 11 317 tentatives ont été stoppées ; 75 outils ont été ciblés. Sur console, les sanctions liées à la sécurité économique ont concerné 218 397 cas la semaine dernière, dont 137 160 bannissements de comptes et 81 237 avantages confisqués. Les scripts automatisés, comme la création massive de comptes, la connexion multi-clients, l'auto-farm ou la vente automatique de ressources, sont visés. Pour les joueurs, la nouveauté concrète est que l'indemnisation s'applique désormais aussi aux bannissements de 30 jours.",
+    "etiketler": [
+     "#DeltaForce",
+     "#AntiCheat",
+     "#Steam",
+     "#PC"
+    ]
+   },
+   "de": {
+    "baslik": "Delta Force: Abschussentschädigung gilt jetzt auch für 30-Tage-Bans",
+    "ozet": "Das G.T.I. Security Team hat die Entschädigung erweitert und die Strafzahlen der Woche vom 23. bis 29. November veröffentlicht.",
+    "metin": "Der Entwickler von Delta Force, das G.T.I. Security Team, hat die Entschädigung für Abschüsse durch Cheater ausgeweitet. Die Änderung wurde am 30. November 2026 in einer Steam-News bekanntgegeben. Bisher erhielten nur Spieler, die von Cheatern mit 10-Jahres-Bans getroffen wurden, eine Entschädigung. Künftig gilt das auch für Spieler, die von Cheatern mit 30-Tage-Bans betroffen sind.\n\nDie Entschädigung wird innerhalb von drei Werktagen nach der E-Mail, die einen erfolgreichen 30-Tage- oder 10-Jahres-Ban bestätigt, per In-Game-Post zugestellt. Ausrüstung, die Teamkollegen aus dem Match extrahiert und dir zurückgegeben haben, wird nicht erneut entschädigt. Der Beitrag nennt außerdem PC-Zahlen für die Woche vom 23. bis 29. November 2026: 886 Nutzer erhielten 10-Jahres-Bans, 9.896 Geräte wurden ein Jahr lang gesperrt, 1.570 Betrugsversuche wurden in Echtzeit gestoppt und 5.390 Spieler wurden wegen Cheatens zwangsweise offline gesetzt. Gegen 25 Cheat-Tools wurde vorgegangen.\n\nAuf Mobilgeräten erhielten 156 Spieler 10-Jahres-Bans, 11.317 Betrugsversuche wurden gestoppt und 75 Cheat-Tools wurden angegriffen. Auf Konsolen wurden in der letzten Woche allein 218.397 Vorfälle im Bereich Wirtschaftssicherheit bearbeitet, darunter 137.160 Kontosperrungen und 81.237 Fälle eingezogener Vorteile. Betroffen waren unter anderem automatisierte Massenregistrierungen, Mehrfach-Logins, Auto-Farming und der automatische Verkauf von Ressourcen. Für Spieler zählt vor allem: Die Entschädigung für Abschüsse durch Cheater gilt nun auch bei 30-Tage-Bans.",
+    "etiketler": [
+     "#DeltaForce",
+     "#AntiCheat",
+     "#Steam",
+     "#PC"
+    ]
+   },
+   "nl": {
+    "baslik": "Delta Force: cheaterkill-vergoeding geldt nu ook voor 30-dagenbans",
+    "ozet": "Het G.T.I. Security Team breidde de vergoeding uit en publiceerde de handhavingscijfers van de week van 23 tot 29 november.",
+    "metin": "De ontwikkelaar van Delta Force, het G.T.I. Security Team, heeft de vergoeding voor kills door cheaters uitgebreid naar spelers die zijn getroffen door 30-dagenbans. De wijziging werd op 30 november 2026 aangekondigd in een Steam-nieuwsbericht. Tot nu toe kwamen alleen spelers die door cheaters met tienjarige bans waren getroffen in aanmerking. Vanaf nu geldt dat ook voor spelers die door cheaters met 30-dagenbans zijn geraakt.\n\nDe vergoeding wordt binnen drie werkdagen na de e-mail die een geslaagde 30-dagen- of tienjarige ban bevestigt, via de in-gamepost verstuurd. Uitrusting die teamgenoten tijdens een match hebben geëxtraheerd en je hebben teruggegeven, wordt niet opnieuw vergoed. Het bericht geeft ook pc-cijfers voor de week van 23 tot 29 november 2026: 886 gebruikers kregen een tienjarige ban, 9.896 apparaten werden een jaar geblokkeerd, 1.570 pogingen tot valsspelen werden in realtime gestopt en 5.390 spelers werden voor valsspelen offline gezet. Tegen 25 cheattools werd actie ondernomen.\n\nOp mobiel kregen 156 spelers een tienjarige ban, werden 11.317 pogingen tot valsspelen gestopt en werden 75 cheattools aangepakt. Op console werden in de afgelopen week 218.397 gevallen binnen economische beveiliging behandeld, waaronder 137.160 accountbans en 81.237 gevallen van ingetrokken voordelen. Geautomatiseerde massaregistratie van accounts, meerdere clients tegelijk laten inloggen, auto-farmen en het automatisch verkopen van voorraden staan op de lijst. Voor spelers betekent dit vooral dat de vergoeding voor cheaterkills nu ook bij 30-dagenbans geldt.",
+    "etiketler": [
+     "#DeltaForce",
+     "#AntiCheat",
+     "#Steam",
+     "#PC"
+    ]
+   },
+   "zh": {
+    "baslik": "Delta Force：作弊击杀补偿现已覆盖30天封禁",
+    "ozet": "G.T.I. Security团队扩大了补偿范围，并公布11月23日至29日这一周的违规处罚与封禁数据。",
+    "metin": "《Delta Force》开发商G.T.I. Security团队在2026年11月30日的Steam新闻中宣布，作弊击杀补偿范围扩大。此前只有受到10年封禁作弊者影响的玩家可以获得补偿，现在受到30天封禁作弊者影响的玩家也可以获得补偿。\n\n补偿将在确认作弊者30天或10年封禁的邮件发出后三个工作日内，通过游戏内邮件发放。若同小队队友从对局中提取并归还给你的装备，该击杀补偿不会再次发放。同一公告还公布了11月23日至29日这一周的PC数据：886名用户被封禁10年，9896台设备被封禁一年，1570次作弊尝试被实时拦截，5390名玩家因作弊被强制下线，并针对25款作弊工具采取了行动。\n\n移动端方面，156名玩家被封禁10年，拦截11317次作弊尝试，并针对75款作弊工具采取行动。主机方面，上周经济安全违规处理了218397起事件，其中包括137160个账号封禁和81237次收益没收。批量自动注册账号、多开登录、自动刷怪和自动出售物资等行为也在打击之列。对玩家而言，最直接的变化是：因作弊击杀获得的补偿现在也适用于30天封禁。",
+    "etiketler": [
+     "#DeltaForce",
+     "#AntiCheat",
+     "#Steam",
+     "#PC"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "delta-force-gti-security-30-gun-ban-tazminat-2026-11-30",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/2507950/view/676264505051711808",
+   "teyit_zamani": "2026-11-30T09:10:02+00:00",
+   "oyuncuya_fayda": "Hile yüzünden zarar gören oyuncular artık 30 günlük ban durumunda da oyun içi postayla tazminat alabilir.",
+   "hype": 4,
+   "eklenme": "2026-11-30T12:11:42.334130+03:00"
+  }
+ },
+ {
   "id": "no-asteroids-yama-1-0-11-2026-11-29",
   "oyun": "No Asteroids",
   "tarih": "2026-11-29",

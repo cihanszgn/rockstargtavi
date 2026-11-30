@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"9a41dc7aee16",
+"16da902c48d0",
 "2026-11-30"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"cd89e0673007",
+"ae7f1e834b34",
 "2026-11-30"
 ],
 "de/spiele/apex-legends.html": [
@@ -148,8 +148,8 @@
 "2026-11-24"
 ],
 "de/spiele/delta-force.html": [
-"ae73665382d5",
-"2026-11-16"
+"63ab9b0ef122",
+"2026-11-30"
 ],
 "de/spiele/diablo-4.html": [
 "eeb2af092866",
@@ -196,8 +196,8 @@
 "2026-11-16"
 ],
 "de/spiele/index.html": [
-"8a676a144a22",
-"2026-11-29"
+"ed88a0b1dcd5",
+"2026-11-30"
 ],
 "de/spiele/knight-online.html": [
 "060ffcc8781a",
@@ -295,6 +295,10 @@
 "1cef835136b8",
 "2026-11-30"
 ],
+"de/thema/anticheat.html": [
+"dab2ff294d02",
+"2026-11-30"
+],
 "de/thema/apexlegends.html": [
 "ee2fa4f000d3",
 "2026-11-30"
@@ -328,8 +332,8 @@
 "2026-11-30"
 ],
 "de/thema/mobil.html": [
-"eda62d9b2cb0",
-"2026-11-27"
+"94c4fca4cbbd",
+"2026-11-30"
 ],
 "de/thema/nintendo.html": [
 "f2eab66f16ee",
@@ -344,7 +348,7 @@
 "2026-11-30"
 ],
 "de/thema/pc.html": [
-"29824b90f4fc",
+"717888571a56",
 "2026-11-30"
 ],
 "de/thema/pcstoretogether.html": [
@@ -368,7 +372,7 @@
 "2026-11-27"
 ],
 "de/thema/steam.html": [
-"2dd67ca26e8a",
+"eeec768d5ea3",
 "2026-11-30"
 ],
 "de/thema/steamawards.html": [
@@ -388,7 +392,7 @@
 "2026-11-30"
 ],
 "de/thema/tur-haber.html": [
-"26d4770e34a1",
+"01b7cc2c36a1",
 "2026-11-30"
 ],
 "de/thema/tur-indirim.html": [
@@ -460,7 +464,7 @@
 "2026-11-30"
 ],
 "en/game-news.html": [
-"9f152d128f3b",
+"c959839848c4",
 "2026-11-30"
 ],
 "en/game/apex-legends.html": [
@@ -488,8 +492,8 @@
 "2026-11-24"
 ],
 "en/game/delta-force.html": [
-"5c4e701c051b",
-"2026-11-16"
+"0fa101aa211d",
+"2026-11-30"
 ],
 "en/game/diablo-4.html": [
 "ae8f2470e907",
@@ -536,8 +540,8 @@
 "2026-11-16"
 ],
 "en/game/index.html": [
-"5a6b5354134b",
-"2026-11-29"
+"afa113fed9ac",
+"2026-11-30"
 ],
 "en/game/knight-online.html": [
 "7459042a3f7d",
@@ -708,7 +712,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"12048d0fcdcd",
+"345fc89c05b7",
 "2026-11-30"
 ],
 "en/languages.html": [
@@ -737,6 +741,10 @@
 ],
 "en/tag/aion2.html": [
 "2ae2102cb4e6",
+"2026-11-30"
+],
+"en/tag/anticheat.html": [
+"cecb653d0358",
 "2026-11-30"
 ],
 "en/tag/apexlegends.html": [
@@ -772,8 +780,8 @@
 "2026-11-30"
 ],
 "en/tag/mobil.html": [
-"1a7387112d3d",
-"2026-11-27"
+"55a45d317f41",
+"2026-11-30"
 ],
 "en/tag/nintendo.html": [
 "2273043f492f",
@@ -788,7 +796,7 @@
 "2026-11-30"
 ],
 "en/tag/pc.html": [
-"1a8142d6d491",
+"6046f8e13860",
 "2026-11-30"
 ],
 "en/tag/pcstoretogether.html": [
@@ -812,7 +820,7 @@
 "2026-11-27"
 ],
 "en/tag/steam.html": [
-"a3046a304887",
+"3238d4ff8dcc",
 "2026-11-30"
 ],
 "en/tag/steamawards.html": [
@@ -832,7 +840,7 @@
 "2026-11-30"
 ],
 "en/tag/tur-haber.html": [
-"049c82c73627",
+"17b990877e72",
 "2026-11-30"
 ],
 "en/tag/tur-indirim.html": [
@@ -968,7 +976,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"02b06887213b",
+"53f4b79d79e6",
 "2026-11-30"
 ],
 "es/juego/apex-legends.html": [
@@ -996,8 +1004,8 @@
 "2026-11-24"
 ],
 "es/juego/delta-force.html": [
-"6d669ce88431",
-"2026-11-19"
+"19cef15fff5f",
+"2026-11-30"
 ],
 "es/juego/diablo-4.html": [
 "9ad160641afa",
@@ -1044,8 +1052,8 @@
 "2026-11-16"
 ],
 "es/juego/index.html": [
-"7478aabb9136",
-"2026-11-29"
+"50f7ebfbaed0",
+"2026-11-30"
 ],
 "es/juego/knight-online.html": [
 "ddcfe4f0d44b",
@@ -1148,7 +1156,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"9c5112575629",
+"b3c269f76937",
 "2026-11-30"
 ],
 "es/ofertas.html": [
@@ -1169,6 +1177,10 @@
 ],
 "es/tema/aion2.html": [
 "f9a1bf907c2a",
+"2026-11-30"
+],
+"es/tema/anticheat.html": [
+"8999b5fa13d8",
 "2026-11-30"
 ],
 "es/tema/apexlegends.html": [
@@ -1204,8 +1216,8 @@
 "2026-11-30"
 ],
 "es/tema/mobil.html": [
-"20f7a598dd98",
-"2026-11-27"
+"9a7059260a22",
+"2026-11-30"
 ],
 "es/tema/nintendo.html": [
 "1d14e313a583",
@@ -1220,7 +1232,7 @@
 "2026-11-30"
 ],
 "es/tema/pc.html": [
-"a51a059f7f43",
+"dd5848c48e10",
 "2026-11-30"
 ],
 "es/tema/pcstoretogether.html": [
@@ -1244,7 +1256,7 @@
 "2026-11-27"
 ],
 "es/tema/steam.html": [
-"57dfef266558",
+"7a3194fbc9b9",
 "2026-11-30"
 ],
 "es/tema/steamawards.html": [
@@ -1264,7 +1276,7 @@
 "2026-11-30"
 ],
 "es/tema/tur-haber.html": [
-"66c9790bc3e4",
+"0ca6752391c8",
 "2026-11-30"
 ],
 "es/tema/tur-indirim.html": [
@@ -1315,6 +1327,10 @@
 "1c58f97f61c3",
 "2026-11-30"
 ],
+"etiket/anticheat.html": [
+"a5d50e48568a",
+"2026-11-30"
+],
 "etiket/apexlegends.html": [
 "b3c6a68a5eef",
 "2026-11-30"
@@ -1348,8 +1364,8 @@
 "2026-11-30"
 ],
 "etiket/mobil.html": [
-"878bdda97e65",
-"2026-11-27"
+"c97349af51fd",
+"2026-11-30"
 ],
 "etiket/nintendo.html": [
 "6f4dc898c7dc",
@@ -1364,7 +1380,7 @@
 "2026-11-30"
 ],
 "etiket/pc.html": [
-"f8e616a1d128",
+"0fe6de12992e",
 "2026-11-30"
 ],
 "etiket/pcstoretogether.html": [
@@ -1388,7 +1404,7 @@
 "2026-11-27"
 ],
 "etiket/steam.html": [
-"27bc96b3cc51",
+"81856dc46cc0",
 "2026-11-30"
 ],
 "etiket/steamawards.html": [
@@ -1408,7 +1424,7 @@
 "2026-11-30"
 ],
 "etiket/tur-haber.html": [
-"f6afd300a7eb",
+"4f0d117fee32",
 "2026-11-30"
 ],
 "etiket/tur-indirim.html": [
@@ -1460,7 +1476,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"880bbcd75b4e",
+"3cf52780d2cf",
 "2026-11-30"
 ],
 "fr/calendrier-sorties.html": [
@@ -1548,7 +1564,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"652d845bf095",
+"aa135a8a2825",
 "2026-11-30"
 ],
 "fr/jeu/apex-legends.html": [
@@ -1576,8 +1592,8 @@
 "2026-11-24"
 ],
 "fr/jeu/delta-force.html": [
-"8f94c5d65bfe",
-"2026-11-19"
+"c7f85f4659fa",
+"2026-11-30"
 ],
 "fr/jeu/diablo-4.html": [
 "807746632e9d",
@@ -1624,8 +1640,8 @@
 "2026-11-16"
 ],
 "fr/jeu/index.html": [
-"6b6fd3f27af3",
-"2026-11-29"
+"5cd4199d34d2",
+"2026-11-30"
 ],
 "fr/jeu/knight-online.html": [
 "8be189bb5bf2",
@@ -1747,6 +1763,10 @@
 "c9df8e52468e",
 "2026-11-30"
 ],
+"fr/sujet/anticheat.html": [
+"8d1352fe8ac0",
+"2026-11-30"
+],
 "fr/sujet/apexlegends.html": [
 "8e46568d106c",
 "2026-11-30"
@@ -1780,8 +1800,8 @@
 "2026-11-30"
 ],
 "fr/sujet/mobil.html": [
-"c40410ca4d26",
-"2026-11-27"
+"531d66281007",
+"2026-11-30"
 ],
 "fr/sujet/nintendo.html": [
 "ff9d3e331997",
@@ -1796,7 +1816,7 @@
 "2026-11-30"
 ],
 "fr/sujet/pc.html": [
-"347b5d45c76f",
+"7f5d2696fcde",
 "2026-11-30"
 ],
 "fr/sujet/pcstoretogether.html": [
@@ -1820,7 +1840,7 @@
 "2026-11-27"
 ],
 "fr/sujet/steam.html": [
-"d41834e85bf0",
+"79b2f09d3c1d",
 "2026-11-30"
 ],
 "fr/sujet/steamawards.html": [
@@ -1840,7 +1860,7 @@
 "2026-11-30"
 ],
 "fr/sujet/tur-haber.html": [
-"235490034bd2",
+"564504746a3c",
 "2026-11-30"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -1924,7 +1944,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"2e5b2cc6ffd2",
+"5af1a8a20000",
 "2026-11-30"
 ],
 "indirimler.html": [
@@ -1944,7 +1964,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"a6ce68009f07",
+"530530140d63",
 "2026-11-30"
 ],
 "nl/games/apex-legends.html": [
@@ -1972,8 +1992,8 @@
 "2026-11-24"
 ],
 "nl/games/delta-force.html": [
-"55f11723636d",
-"2026-11-16"
+"8b5baa74f2a3",
+"2026-11-30"
 ],
 "nl/games/diablo-4.html": [
 "ffab7571a117",
@@ -2020,8 +2040,8 @@
 "2026-11-16"
 ],
 "nl/games/index.html": [
-"46b654edb789",
-"2026-11-29"
+"04a827a6c489",
+"2026-11-30"
 ],
 "nl/games/knight-online.html": [
 "038174e91975",
@@ -2196,7 +2216,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"fea54a513952",
+"980dac1e23a4",
 "2026-11-30"
 ],
 "nl/nieuws.html": [
@@ -2205,6 +2225,10 @@
 ],
 "nl/onderwerp/aion2.html": [
 "75b8618f73ff",
+"2026-11-30"
+],
+"nl/onderwerp/anticheat.html": [
+"705d263e8f2f",
 "2026-11-30"
 ],
 "nl/onderwerp/apexlegends.html": [
@@ -2240,8 +2264,8 @@
 "2026-11-30"
 ],
 "nl/onderwerp/mobil.html": [
-"af16ef45d57e",
-"2026-11-27"
+"c991ccd7a40a",
+"2026-11-30"
 ],
 "nl/onderwerp/nintendo.html": [
 "3db51083253a",
@@ -2256,7 +2280,7 @@
 "2026-11-30"
 ],
 "nl/onderwerp/pc.html": [
-"97033cbef91b",
+"7a597a78324a",
 "2026-11-30"
 ],
 "nl/onderwerp/pcstoretogether.html": [
@@ -2280,7 +2304,7 @@
 "2026-11-27"
 ],
 "nl/onderwerp/steam.html": [
-"f713a4d22a86",
+"001fec392f5b",
 "2026-11-30"
 ],
 "nl/onderwerp/steamawards.html": [
@@ -2300,7 +2324,7 @@
 "2026-11-30"
 ],
 "nl/onderwerp/tur-haber.html": [
-"5e17277bd0ed",
+"c2736c123f74",
 "2026-11-30"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -2368,7 +2392,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"e05ff22f7c6c",
+"e11f97d4fd01",
 "2026-11-30"
 ],
 "oyun/apex-legends.html": [
@@ -2396,8 +2420,8 @@
 "2026-11-24"
 ],
 "oyun/delta-force.html": [
-"58143b12145e",
-"2026-11-19"
+"4295d8ecf63c",
+"2026-11-30"
 ],
 "oyun/diablo-4.html": [
 "51534595e65d",
@@ -2444,8 +2468,8 @@
 "2026-11-16"
 ],
 "oyun/index.html": [
-"9b034eeb3b50",
-"2026-11-29"
+"9a1e71817796",
+"2026-11-30"
 ],
 "oyun/knight-online.html": [
 "41fccc577cd1",
@@ -2723,6 +2747,10 @@
 "6faed9ef99e9",
 "2026-11-30"
 ],
+"zh/huati/anticheat.html": [
+"141dc77a7ab0",
+"2026-11-30"
+],
 "zh/huati/apexlegends.html": [
 "2d16a7b57003",
 "2026-11-30"
@@ -2756,8 +2784,8 @@
 "2026-11-30"
 ],
 "zh/huati/mobil.html": [
-"88eb4433a9c8",
-"2026-11-27"
+"236e89c7d55a",
+"2026-11-30"
 ],
 "zh/huati/nintendo.html": [
 "50e510078b93",
@@ -2772,7 +2800,7 @@
 "2026-11-30"
 ],
 "zh/huati/pc.html": [
-"36a0fe641ded",
+"7bc70c6abdf2",
 "2026-11-30"
 ],
 "zh/huati/pcstoretogether.html": [
@@ -2796,7 +2824,7 @@
 "2026-11-27"
 ],
 "zh/huati/steam.html": [
-"a9fbdbc76c01",
+"7a71a4a7b574",
 "2026-11-30"
 ],
 "zh/huati/steamawards.html": [
@@ -2816,7 +2844,7 @@
 "2026-11-30"
 ],
 "zh/huati/tur-haber.html": [
-"69e973a472f1",
+"c4549e36a963",
 "2026-11-30"
 ],
 "zh/huati/tur-indirim.html": [
@@ -2864,7 +2892,7 @@
 "2026-11-30"
 ],
 "zh/index.html": [
-"28e82565651d",
+"c44c71e7e0d0",
 "2026-11-30"
 ],
 "zh/laiyuan.html": [
@@ -2888,7 +2916,7 @@
 "2026-11-29"
 ],
 "zh/youxi-xinwen.html": [
-"c4515460d55e",
+"ff892f8a4b4e",
 "2026-11-30"
 ],
 "zh/youxi/apex-legends.html": [
@@ -2916,8 +2944,8 @@
 "2026-11-24"
 ],
 "zh/youxi/delta-force.html": [
-"dd4136921bf8",
-"2026-11-16"
+"24c9c61887e3",
+"2026-11-30"
 ],
 "zh/youxi/diablo-4.html": [
 "f106a6f967b5",
@@ -2964,8 +2992,8 @@
 "2026-11-16"
 ],
 "zh/youxi/index.html": [
-"a61065c35982",
-"2026-11-29"
+"b6cdaa9da102",
+"2026-11-30"
 ],
 "zh/youxi/knight-online.html": [
 "58e368b9bbf6",
