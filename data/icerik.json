@@ -1,5 +1,101 @@
 [
  {
+  "id": "bunker-tidy-up-xbox-cikis-2026-11-30",
+  "oyun": "Bunker Tidy Up",
+  "tarih": "2026-11-30",
+  "tur": "cikis",
+  "platform": [
+   "Xbox"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Xbox Wire",
+    "url": "https://news.xbox.com/en-us/2026/11/30/find-a-place-for-17437-items/"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Bunker Tidy Up Xbox'ta çıktı: 17.437 eşya raflara dizilecek",
+    "ozet": "Oyun zamanlayıcı kullanmıyor; oyuncu bunkerdeki yiyecek, ilaç, alet ve kitapları kendi temposunda yerleştiriyor.",
+    "metin": "Bunker Tidy Up, PlayWay S.A. adıyla Xbox'a gelen yeni bir düzen oyunu ve Xbox Wire'ın 30 Kasım'da yayımladığı duyuruya göre şimdi Xbox'ta oynanabiliyor.\n\nOyundaki sığınakta 17.437 eşya var: yiyecek, ilaç, alet ve kitaplar bunların arasında. Her raf doldurulduğunda puan kazanılıyor. Büyük eşyaların rafları daha az parçayla tamamlandığı için oyunun başında ilk puanları toplamak kolaylaşıyor. Oyunda 100'den fazla benzersiz eşya ve onlarca kategori bulunuyor; her eşyanın kendine özgü yerleştirme mantığı var.\n\nOyunda zamanlayıcı ve baskı yok. Bir kategoriyle istediğin kadar uğraşabilir, istediğin zaman bırakabilirsin. Gerçekçi grafikler eşyaları birbirinden ayırt etmeyi kolaylaştırıyor.\n\nBasit mekanikleri sayesinde oyun, yeni başlayanlardan tür severlere kadar her oyuncuya hitap ediyor. Sakin bir düzenleme deneyimi arayan Xbox oyuncuları için Bunker Tidy Up doğrudan bu ihtiyaca yönelik.",
+    "etiketler": [
+     "#BunkerTidyUp",
+     "#PlayWay",
+     "#Xbox"
+    ]
+   },
+   "en": {
+    "baslik": "Bunker Tidy Up hits Xbox with 17,437 items to sort",
+    "ozet": "No timers, no pressure: players shelve food, medicine, tools and books at their own pace on Xbox.",
+    "metin": "Bunker Tidy Up, a new organizing game from PlayWay S.A., is out now on Xbox, according to an Xbox Wire post published on November 30.\n\nThe bunker holds 17,437 items, from food and medicine to tools and books. Players earn points each time they fill a shelf. Shelves for larger items need fewer pieces, which makes them a good place to earn the first points while getting to know the bunker. The game has more than 100 unique items and dozens of supply categories, and each item has its own placement logic.\n\nThere are no timers and no pressure. Players can spend as long as they like on one category or move on whenever they want. The realistic graphics make the supplies easy to tell apart, so players start to recognize items by how they look.\n\nIts simple mechanics are meant for everyone, from newcomers to genre fans. For Xbox players who want a calm organizing game, Bunker Tidy Up is built for exactly that.",
+    "etiketler": [
+     "#BunkerTidyUp",
+     "#PlayWay",
+     "#Xbox"
+    ]
+   },
+   "es": {
+    "baslik": "Bunker Tidy Up ya está en Xbox: 17.437 objetos por ordenar",
+    "ozet": "Sin temporizadores ni presión: los jugadores colocan comida, medicinas, herramientas y libros a su propio ritmo.",
+    "metin": "Bunker Tidy Up, un nuevo juego de organización de PlayWay S.A., ya está disponible en Xbox, según una publicación de Xbox Wire fechada el 30 de noviembre.\n\nEl búnker alberga 17.437 objetos, desde comida y medicinas hasta herramientas y libros. Cada vez que los jugadores llenan una estantería ganan puntos. Las estanterías para objetos grandes requieren menos piezas, así que es fácil conseguir los primeros puntos mientras se familiarizan con el búnker. El juego tiene más de 100 objetos únicos y decenas de categorías de suministros, cada uno con su propia lógica de colocación.\n\nNo hay temporizadores ni presión. Los jugadores pueden dedicar todo el tiempo que quieran a una categoría o pasar a la siguiente cuando lo deseen. Los gráficos realistas facilitan distinguir los suministros, y con el tiempo se reconocen los objetos por su aspecto.\n\nSus mecánicas sencillas están pensadas para cualquier jugador, desde principiantes hasta aficionados al género. Para quienes buscan un juego de organización tranquilo en Xbox, Bunker Tidy Up es una opción directa.",
+    "etiketler": [
+     "#BunkerTidyUp",
+     "#PlayWay",
+     "#Xbox"
+    ]
+   },
+   "fr": {
+    "baslik": "Bunker Tidy Up est sur Xbox avec 17 437 objets à ranger",
+    "ozet": "Pas de minuteur ni de pression : on range nourriture, médicaments, outils et livres à son propre rythme, sans limite de temps.",
+    "metin": "Bunker Tidy Up, un nouveau jeu d'organisation de PlayWay S.A., est désormais disponible sur Xbox, d'après un article d'Xbox Wire daté du 30 novembre.\n\nLe bunker compte 17 437 objets, de la nourriture et des médicaments aux outils et aux livres. Chaque étagère remplie rapporte des points. Les grandes étagères demandent moins de pièces, ce qui permet de gagner ses premiers points tout en découvrant le bunker. Le jeu propose plus de 100 objets uniques et des dizaines de catégories, chacun avec sa propre logique de rangement.\n\nIl n'y a ni minuteur ni pression. Le joueur peut passer autant de temps qu'il le souhaite sur une catégorie, ou passer à la suivante quand il veut. Les graphismes réalistes rendent les objets faciles à distinguer, et on finit par les reconnaître au premier coup d'œil.\n\nSes mécaniques simples s'adressent aussi bien aux débutants qu'aux amateurs du genre. Pour les joueurs Xbox qui cherchent un jeu d'organisation apaisant, Bunker Tidy Up répond directement à cette envie.",
+    "etiketler": [
+     "#BunkerTidyUp",
+     "#PlayWay",
+     "#Xbox"
+    ]
+   },
+   "de": {
+    "baslik": "Bunker Tidy Up ist auf Xbox erschienen: 17.437 Gegenstände sortieren",
+    "ozet": "Keine Timer und kein Druck: Nahrung, Medizin, Werkzeuge und Bücher werden im eigenen Tempo einsortiert, auf der Xbox.",
+    "metin": "Bunker Tidy Up, ein neues Aufräumspiel von PlayWay S.A., ist laut einem Xbox-Wire-Beitrag vom 30. November jetzt auf Xbox erschienen.\n\nIm Bunker warten 17.437 Gegenstände, von Essen und Medizin bis zu Werkzeugen und Büchern. Für jedes gefüllte Regal gibt es Punkte. Regale für größere Gegenstände brauchen weniger Teile und eignen sich daher gut, um die ersten Punkte zu sammeln, während man den Bunker kennenlernt. Das Spiel bietet mehr als 100 einzigartige Gegenstände und dutzende Kategorien, und jeder Gegenstand folgt seiner eigenen Logik beim Einsortieren.\n\nEs gibt keine Timer und keinen Druck. Man kann so viel Zeit mit einer Kategorie verbringen, wie man möchte, oder jederzeit zur nächsten übergehen. Die realistische Grafik macht die Vorräte leicht unterscheidbar; mit der Zeit erkennt man die Gegenstände schon am Aussehen.\n\nDie einfachen Mechaniken sind für alle gedacht, vom Einsteiger bis zum Genre-Fan. Wer auf der Xbox ein entspanntes Aufräumspiel sucht, findet mit Bunker Tidy Up genau das.",
+    "etiketler": [
+     "#BunkerTidyUp",
+     "#PlayWay",
+     "#Xbox"
+    ]
+   },
+   "nl": {
+    "baslik": "Bunker Tidy Up verschijnt op Xbox met 17.437 items om te sorteren",
+    "ozet": "Geen timers en geen druk: spelers zetten voedsel, medicijnen, gereedschap en boeken op hun eigen tempo weg.",
+    "metin": "Bunker Tidy Up, een nieuw opruimspel van PlayWay S.A., is volgens een Xbox Wire-bericht van 30 november nu verkrijgbaar op Xbox.\n\nIn de bunker liggen 17.437 items, van voedsel en medicijnen tot gereedschap en boeken. Elk gevuld schap levert punten op. Schappen voor grotere items hebben minder stukken nodig, waardoor je bij het begin makkelijk je eerste punten verdient terwijl je de bunker leert kennen. Het spel heeft meer dan 100 unieke items en tientallen categorieën, en elk item heeft zijn eigen logica voor de plek waar het hoort.\n\nEr zijn geen timers en geen druk. Je kunt zoveel tijd besteden aan één categorie als je wilt, of wanneer je wilt doorgaan naar de volgende. De realistische graphics maken de voorraden makkelijk van elkaar te onderscheiden, zodat je items na verloop van tijd al herkent aan hun uiterlijk.\n\nDe eenvoudige mechanica is bedoeld voor iedereen, van beginners tot liefhebbers van het genre. Voor Xbox-spelers die op zoek zijn naar een rustig opruimspel is Bunker Tidy Up precies dat.",
+    "etiketler": [
+     "#BunkerTidyUp",
+     "#PlayWay",
+     "#Xbox"
+    ]
+   },
+   "zh": {
+    "baslik": "Bunker Tidy Up登陆Xbox，需整理17437件物资",
+    "ozet": "游戏没有计时器，玩家可按自己的节奏将食物、药品、工具和书籍放回货架，无需限时完成。",
+    "metin": "据Xbox Wire于11月30日发布的公告，《Bunker Tidy Up》现已在Xbox上推出。这款游戏由PlayWay S.A.推出，是一款关于整理地下掩体物资的休闲游戏。\n\n游戏中的掩体里共有17,437件物资，包括食物、药品、工具和书籍，其中有100多种独特物品，每种都有各自的摆放逻辑。每装满一个货架即可获得积分，大件物品所需的零件较少，因此很适合作为入门时的第一批积分来源。\n\n《Bunker Tidy Up》没有计时器，也没有时间压力。玩家可以专注于某一类物资，也可以随时转向下一类。游戏采用写实画面，让物资更容易辨认和记住。\n\n这款游戏机制简单，新手和老玩家都能轻松上手，适合想放松心情、按自己节奏整理物品的Xbox玩家。",
+    "etiketler": [
+     "#BunkerTidyUp",
+     "#PlayWay",
+     "#Xbox"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "bunker-tidy-up-xbox-cikis-2026-11-30",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://news.xbox.com/en-us/2026/11/30/find-a-place-for-17437-items/",
+   "teyit_zamani": "2026-12-01T00:10:03+00:00",
+   "oyuncuya_fayda": "Xbox oyuncuları zamanlayıcısız bir düzen oyununu hemen deneyebilir.",
+   "hype": 4,
+   "eklenme": "2026-12-01T03:11:43.810504+03:00"
+  }
+ },
+ {
   "id": "warframe-tau-devstream-2026-11-30",
   "oyun": "Warframe",
   "tarih": "2026-11-30",
