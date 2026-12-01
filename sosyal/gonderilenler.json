@@ -2122,14 +2122,17 @@
  "slay-the-spire-2-game-awards-2026-best-sim-strategy-aday|tr|instagram|gorsel": {
   "bicim": "gorsel",
   "dil": "tr",
-  "durum": "niyet",
-  "engel": true,
+  "durum": "tamam",
   "icerik_dili": "tr",
   "id": "slay-the-spire-2-game-awards-aday-2026-12-01",
   "kapsayici": "17873215134694894",
+  "kimlik": null,
   "niyet_zamani": "2026-12-01T08:45:28+00:00",
+  "not": "Instagram engeli sonrası kapsayıcı ERROR; yayımlanmış olabileceğinden yeniden denenmedi",
   "platform": "instagram",
-  "sosyal_tur": "haber"
+  "sosyal_tur": "haber",
+  "url": null,
+  "zaman": "2026-12-01T15:44:36+00:00"
  },
  "sonic-racing-crossworlds-mclaren-racing-festival-2026-11-18|tr|instagram|gorsel": {
   "bicim": "gorsel",
