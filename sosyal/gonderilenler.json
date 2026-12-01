@@ -2819,6 +2819,22 @@
   "url": "https://www.youtube.com/shorts/s2z3QsNWrJc",
   "zaman": "2026-11-21T10:29:14+00:00"
  },
+ "wtcn-20261128-d56a002b-klip-03|klip|youtube|short": {
+  "bicim": "short",
+  "boyut": 5237684,
+  "dil": "klip",
+  "durum": "tamam",
+  "gizli": true,
+  "hesap": "klip",
+  "id": "wtcn-20261128-d56a002b-klip-03",
+  "kimlik": "MTE5pWI5EHs",
+  "niyet_zamani": "2026-12-01T07:29:11+00:00",
+  "oturum": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&upload_id=AFy3sg0JlOCHkU4SfHP2FwjBxnGdZeJJbKurgqh2AmaKvHyyQCv__blYN62LiCUzNczj12rghiYWmTQtlrEHrOawX_0BAMRbRZ20pN47ya4-sg",
+  "platform": "youtube",
+  "sosyal_tur": "klip",
+  "url": "https://www.youtube.com/shorts/MTE5pWI5EHs",
+  "zaman": "2026-12-01T07:29:11+00:00"
+ },
  "wuthering-waves-steam-fullpackage-modu-2026-11-18|tr|instagram|gorsel": {
   "bicim": "gorsel",
   "dil": "tr",
