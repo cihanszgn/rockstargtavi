@@ -1,5 +1,108 @@
 [
  {
+  "id": "pc-store-together-yuzde-15-indirim-bitis-2026-12-01",
+  "oyun": "PC Store Together",
+  "tarih": "2026-11-30",
+  "tur": "indirim",
+  "platform": [
+   "PC"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Steam",
+    "url": "https://store.steampowered.com/news/app/4990940/view/714545101887507141"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "PC Store Together'da %15 indirim 1 Aralık'ta bitiyor",
+    "ozet": "Lansman indirimi Salı günü sona eriyor; ardından oyun tam fiyatına dönüyor ve ilk büyük güncelleme stok yönetimi ile daha geniş bir dükkân getiriyor.",
+    "metin": "PC Store Together'ın yüzde 15'lik lansman indirimi 1 Aralık Salı günü bitiyor ve indirim sonrasında oyun tam fiyatına dönecek. PC kurma, tamir etme ve satma üzerine kurulu oyun, Steam'deki ilk haftasını geride bıraktı.\n\nLiam & Patrick Sykes Games ile Nightmare Studios'un Steam'deki duyurusuna göre, hafta sonu 3.000'den fazla oyuncu aynı anda PC kurup tamir edip sattı ve oyuncu rekorları neredeyse her gece kırıldı. Aynı duyuruda ilk büyük güncellemenin yayımlandığı, stok yönetimi, alışveriş arabası, yeni raflar ve daha geniş bir dükkân eklendiği; ekibe göre daha fazla içeriğin yolda olduğu belirtiliyor.\n\nOyuncular için pratik sonuç basit: indirimden yararlanmak isteyen Salı gününe kadar satın almalı. Duyuruda bölgesel fiyat listesi yok; son fiyatı ve para birimini görmek için kendi bölgenizdeki Steam mağazasını kontrol edin.",
+    "etiketler": [
+     "#PCStoreTogether",
+     "#NightmareStudios",
+     "#Steam",
+     "#PC"
+    ]
+   },
+   "en": {
+    "baslik": "PC Store Together 15% off ends December 1",
+    "ozet": "After Tuesday the price goes back up, and a first major update adding stock management and a larger shop is already live.",
+    "metin": "PC Store Together's 15% launch discount ends on Tuesday, December 1, and the game returns to full price afterwards. The PC building, repairing and selling game is still in its first week on Steam.\n\nIn its Steam announcement, Liam & Patrick Sykes Games and Nightmare Studios said more than 3,000 players were building, repairing and selling PCs at the same time over the weekend, and new player records have been set almost every night. The studio also released its first major update, which adds stock management, a trolley, new shelves and a larger shop, and says more content is coming.\n\nFor players, the practical takeaway is simple: anyone who wants the discount should buy before the Tuesday deadline. The announcement does not list regional prices, so check the Steam store in your region for the final price and currency.",
+    "etiketler": [
+     "#PCStoreTogether",
+     "#NightmareStudios",
+     "#Steam",
+     "#PC"
+    ]
+   },
+   "es": {
+    "baslik": "PC Store Together: 15 % de descuento hasta el 1 de diciembre",
+    "ozet": "Tras el martes el precio vuelve a subir, y ya está disponible una primera gran actualización con gestión de existencias y una tienda más amplia.",
+    "metin": "El descuento de lanzamiento del 15 % de PC Store Together termina el martes 1 de diciembre, y después el juego volverá a su precio completo. Este juego de armar, reparar y vender PC acaba de cumplir su primera semana en Steam.\n\nEn su anuncio en Steam, Liam & Patrick Sykes Games y Nightmare Studios afirman que más de 3.000 jugadores armaban, reparaban y vendían PC al mismo tiempo durante el fin de semana, y que casi cada noche se han batido récords de jugadores. El estudio también publicó su primera gran actualización, con gestión de existencias, carrito, nuevas estanterías y una tienda más amplia, y promete más contenido.\n\nPara los jugadores, la conclusión es clara: quien quiera aprovechar el descuento debe comprar antes del plazo del martes. El anuncio no detalla precios por región, así que conviene revisar la tienda de Steam de tu país para ver el precio final y la moneda.",
+    "etiketler": [
+     "#PCStoreTogether",
+     "#NightmareStudios",
+     "#Steam",
+     "#PC"
+    ]
+   },
+   "fr": {
+    "baslik": "PC Store Together : 15 % de réduction jusqu'au 1er décembre",
+    "ozet": "Après mardi, le prix revient au tarif normal, et une première grande mise à jour ajoutant la gestion des stocks et une boutique agrandie est déjà disponible.",
+    "metin": "La remise de lancement de 15 % sur PC Store Together prend fin mardi 1er décembre, et le jeu reviendra ensuite à son prix normal. Ce jeu de construction, réparation et vente de PC en est à ses premiers jours sur Steam.\n\nDans son annonce Steam, Liam & Patrick Sykes Games et Nightmare Studios indiquent que plus de 3 000 joueurs ont construit, réparé et vendu des PC en même temps durant le week-end, avec de nouveaux records de joueurs presque chaque nuit. Le studio a aussi publié sa première grande mise à jour, qui ajoute la gestion des stocks, un chariot, de nouvelles étagères et une boutique plus grande, et promet d'autres contenus.\n\nPour les joueurs, la conclusion est simple : pour profiter de la remise, il faut acheter avant l'échéance de mardi. L'annonce ne donne pas de prix par région ; vérifiez donc la boutique Steam de votre pays pour connaître le prix final et la devise.",
+    "etiketler": [
+     "#PCStoreTogether",
+     "#NightmareStudios",
+     "#Steam",
+     "#PC"
+    ]
+   },
+   "de": {
+    "baslik": "PC Store Together: 15 % Rabatt endet am 1. Dezember",
+    "ozet": "Danach kehrt der Preis zum Normalpreis zurück, und ein erstes großes Update mit Lagerverwaltung und größerem Laden ist bereits online.",
+    "metin": "Der 15-prozentige Launch-Rabatt auf PC Store Together endet am Dienstag, dem 1. Dezember. Danach kehrt das Spiel zum vollen Preis zurück. In dem Spiel baut, repariert und verkauft man PCs, und es ist erst seit wenigen Tagen auf Steam.\n\nIn der Steam-Ankündigung schreiben Liam & Patrick Sykes Games und Nightmare Studios, dass am Wochenende über 3.000 Spieler gleichzeitig PCs bauten, reparierten und verkauften; fast jede Nacht seien neue Spielerrekorde aufgestellt worden. Außerdem erschien das erste große Update mit Lagerverwaltung, einem Einkaufswagen, neuen Regalen und einem größeren Laden. Weitere Inhalte seien geplant.\n\nFür Spieler heißt das: Wer den Rabatt nutzen will, sollte vor der Frist am Dienstag kaufen. Die Ankündigung nennt keine regionalen Preise; im Steam-Shop des eigenen Landes lassen sich der endgültige Preis und die Währung prüfen.",
+    "etiketler": [
+     "#PCStoreTogether",
+     "#NightmareStudios",
+     "#Steam",
+     "#PC"
+    ]
+   },
+   "nl": {
+    "baslik": "PC Store Together: 15% korting eindigt op 1 december",
+    "ozet": "Daarna keert de prijs terug naar het normale tarief, en een eerste grote update met voorraadbeheer en een grotere winkel is al uit.",
+    "metin": "De lanceringskorting van 15% op PC Store Together eindigt op dinsdag 1 december. Daarna gaat het spel weer naar de volledige prijs. In dit spel bouw, repareer en verkoop je pc's, en het is in zijn eerste week op Steam verschenen.\n\nIn de aankondiging op Steam schrijven Liam & Patrick Sykes Games en Nightmare Studios dat er dit weekend meer dan 3.000 spelers tegelijk pc's bouwden, repareerden en verkochten, en dat er vrijwel elke nacht nieuwe spelersrecords werden gebroken. Ook verscheen de eerste grote update, met voorraadbeheer, een winkelwagen, nieuwe schappen en een grotere winkel. Volgens de studio komt er nog meer.\n\nVoor spelers betekent dit dat wie de korting wil meepakken vóór de deadline van dinsdag moet kopen. De aankondiging noemt geen prijzen per regio; controleer daarom de Steam-winkel van je land voor de definitieve prijs en valuta.",
+    "etiketler": [
+     "#PCStoreTogether",
+     "#NightmareStudios",
+     "#Steam",
+     "#PC"
+    ]
+   },
+   "zh": {
+    "baslik": "PC Store Together 15%折扣将于12月1日结束",
+    "ozet": "折扣结束后游戏将恢复原价，首个大型更新已同时上线，新增库存管理与购物车等功能。",
+    "metin": "《PC Store Together》的15%首发折扣将于12月1日（周二）结束，之后游戏将恢复原价。这款以组装、维修和销售电脑为主题的游戏，目前在Steam上刚刚度过首周。\n\n据开发商Liam & Patrick Sykes Games与Nightmare Studios在Steam上的官方公告，周末有3000多名玩家同时在组装、维修和出售电脑，玩家数量几乎每晚都创下新高。公告还称，首个大型更新已经发布，新增库存管理、购物车、新货架和更大的店铺，后续还会有更多内容。\n\n对玩家而言，想享受折扣的人需要在周二截止前购买。公告未列出各地区的具体价格，请在自己所在地区的Steam商店确认最终价格和货币。",
+    "etiketler": [
+     "#PCStoreTogether",
+     "#NightmareStudios",
+     "#Steam",
+     "#PC"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "pc-store-together-yuzde-15-indirim-bitis-2026-12-01",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/4990940/view/714545101887507141",
+   "teyit_zamani": "2026-12-01T05:10:02+00:00",
+   "oyuncuya_fayda": "İndirimden yararlanmak isteyen oyuncular 1 Aralık Salı gününe kadar satın almalı.",
+   "hype": 4,
+   "eklenme": "2026-12-01T08:11:22.268012+03:00"
+  }
+ },
+ {
   "id": "slay-the-spire-2-game-awards-aday-2026-12-01",
   "oyun": "Slay the Spire 2",
   "tarih": "2026-12-01",

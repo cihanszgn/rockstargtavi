@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"af7d7b0a4e74",
+"a758c3522c27",
 "2026-12-01"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"ea6d120cc2fa",
+"059724b4e31c",
 "2026-12-01"
 ],
 "de/spiele/apex-legends.html": [
@@ -335,6 +335,10 @@
 "e656dc94c4e8",
 "2026-12-01"
 ],
+"de/thema/nightmarestudios.html": [
+"21f651c8fe91",
+"2026-12-01"
+],
 "de/thema/nintendo.html": [
 "f2eab66f16ee",
 "2026-11-29"
@@ -348,12 +352,12 @@
 "2026-11-30"
 ],
 "de/thema/pc.html": [
-"ab33935e8f6d",
+"c715de825bfc",
 "2026-12-01"
 ],
 "de/thema/pcstoretogether.html": [
-"438d8f741760",
-"2026-11-30"
+"281579338871",
+"2026-12-01"
 ],
 "de/thema/playstation.html": [
 "26b693bf3b4f",
@@ -372,7 +376,7 @@
 "2026-11-27"
 ],
 "de/thema/steam.html": [
-"5f16860c6ade",
+"ff7e43d58764",
 "2026-12-01"
 ],
 "de/thema/steamawards.html": [
@@ -400,8 +404,8 @@
 "2026-12-01"
 ],
 "de/thema/tur-indirim.html": [
-"f25538162004",
-"2026-11-30"
+"a2064279ada5",
+"2026-12-01"
 ],
 "de/thema/tur-ucretsiz.html": [
 "d7c23160c614",
@@ -468,7 +472,7 @@
 "2026-12-01"
 ],
 "en/game-news.html": [
-"4ba00048c76e",
+"9bf8d241a2b6",
 "2026-12-01"
 ],
 "en/game/apex-legends.html": [
@@ -716,7 +720,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"153fc5637cea",
+"92480f6f9d0b",
 "2026-12-01"
 ],
 "en/languages.html": [
@@ -787,6 +791,10 @@
 "544b724186c8",
 "2026-12-01"
 ],
+"en/tag/nightmarestudios.html": [
+"e48a5229ab59",
+"2026-12-01"
+],
 "en/tag/nintendo.html": [
 "6953c32286ee",
 "2026-11-30"
@@ -800,12 +808,12 @@
 "2026-11-30"
 ],
 "en/tag/pc.html": [
-"d808e51b5064",
+"8e0435f0c63a",
 "2026-12-01"
 ],
 "en/tag/pcstoretogether.html": [
-"d28346a346e6",
-"2026-11-30"
+"58bf6c2055ac",
+"2026-12-01"
 ],
 "en/tag/playstation.html": [
 "a85da9a2a879",
@@ -824,7 +832,7 @@
 "2026-11-27"
 ],
 "en/tag/steam.html": [
-"59de43bd7a8e",
+"c606083d2694",
 "2026-12-01"
 ],
 "en/tag/steamawards.html": [
@@ -852,8 +860,8 @@
 "2026-12-01"
 ],
 "en/tag/tur-indirim.html": [
-"d4843d23be52",
-"2026-11-30"
+"3dbd39481ff6",
+"2026-12-01"
 ],
 "en/tag/tur-ucretsiz.html": [
 "d5bba57e7188",
@@ -984,7 +992,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"9b8a640d8f5e",
+"f49693d00e8c",
 "2026-12-01"
 ],
 "es/juego/apex-legends.html": [
@@ -1164,7 +1172,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"b7568c802419",
+"cfb64a8f7e53",
 "2026-12-01"
 ],
 "es/ofertas.html": [
@@ -1227,6 +1235,10 @@
 "75272b3d7ff2",
 "2026-12-01"
 ],
+"es/tema/nightmarestudios.html": [
+"39a2f5fe5f2a",
+"2026-12-01"
+],
 "es/tema/nintendo.html": [
 "e0cdbe2d7fa5",
 "2026-11-30"
@@ -1240,12 +1252,12 @@
 "2026-11-30"
 ],
 "es/tema/pc.html": [
-"e99ff6285b10",
+"62dc2a498ac7",
 "2026-12-01"
 ],
 "es/tema/pcstoretogether.html": [
-"638c709f0c01",
-"2026-11-30"
+"99407f786d7d",
+"2026-12-01"
 ],
 "es/tema/playstation.html": [
 "d45b2d76d4ea",
@@ -1264,7 +1276,7 @@
 "2026-11-27"
 ],
 "es/tema/steam.html": [
-"6c1e7b9aa489",
+"872733bcddf9",
 "2026-12-01"
 ],
 "es/tema/steamawards.html": [
@@ -1292,8 +1304,8 @@
 "2026-12-01"
 ],
 "es/tema/tur-indirim.html": [
-"4e12464ccdc8",
-"2026-11-30"
+"c731de74b4e7",
+"2026-12-01"
 ],
 "es/tema/tur-ucretsiz.html": [
 "8b24d0359df2",
@@ -1379,6 +1391,10 @@
 "338385c2504c",
 "2026-12-01"
 ],
+"etiket/nightmarestudios.html": [
+"85005fedd428",
+"2026-12-01"
+],
 "etiket/nintendo.html": [
 "ef70078f06ff",
 "2026-11-30"
@@ -1392,12 +1408,12 @@
 "2026-11-30"
 ],
 "etiket/pc.html": [
-"bf2ea05957da",
+"219e80641eab",
 "2026-12-01"
 ],
 "etiket/pcstoretogether.html": [
-"82527a70ef09",
-"2026-11-30"
+"d86300caf3ad",
+"2026-12-01"
 ],
 "etiket/playstation.html": [
 "f6c7c76b46f1",
@@ -1416,7 +1432,7 @@
 "2026-11-27"
 ],
 "etiket/steam.html": [
-"dcaa23b4c916",
+"1c2d7ea57833",
 "2026-12-01"
 ],
 "etiket/steamawards.html": [
@@ -1444,8 +1460,8 @@
 "2026-12-01"
 ],
 "etiket/tur-indirim.html": [
-"db14bd7624d2",
-"2026-11-30"
+"e0d64363cd90",
+"2026-12-01"
 ],
 "etiket/tur-ucretsiz.html": [
 "aae497528892",
@@ -1492,7 +1508,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"85793932b873",
+"1d89bfc9d65e",
 "2026-12-01"
 ],
 "fr/calendrier-sorties.html": [
@@ -1580,7 +1596,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"569208e084ce",
+"7f83522dd7c1",
 "2026-12-01"
 ],
 "fr/jeu/apex-legends.html": [
@@ -1819,6 +1835,10 @@
 "d6023b0a5f5d",
 "2026-12-01"
 ],
+"fr/sujet/nightmarestudios.html": [
+"0e7208726c65",
+"2026-12-01"
+],
 "fr/sujet/nintendo.html": [
 "9ecb55ec2938",
 "2026-11-30"
@@ -1832,12 +1852,12 @@
 "2026-11-30"
 ],
 "fr/sujet/pc.html": [
-"e88e8f5bedd9",
+"df8dc8c72412",
 "2026-12-01"
 ],
 "fr/sujet/pcstoretogether.html": [
-"ca53bb89aa10",
-"2026-11-30"
+"268b95e20b98",
+"2026-12-01"
 ],
 "fr/sujet/playstation.html": [
 "21340143dd23",
@@ -1856,7 +1876,7 @@
 "2026-11-27"
 ],
 "fr/sujet/steam.html": [
-"7bd5637535fd",
+"18f596c70f4c",
 "2026-12-01"
 ],
 "fr/sujet/steamawards.html": [
@@ -1884,8 +1904,8 @@
 "2026-12-01"
 ],
 "fr/sujet/tur-indirim.html": [
-"36a411858a93",
-"2026-11-30"
+"cf34e583e014",
+"2026-12-01"
 ],
 "fr/sujet/tur-ucretsiz.html": [
 "d64e4e9637dc",
@@ -1964,7 +1984,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"632d603f0aa8",
+"7990cb2dee6f",
 "2026-12-01"
 ],
 "indirimler.html": [
@@ -1984,7 +2004,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"ff0189e29c3d",
+"350c66d09c28",
 "2026-12-01"
 ],
 "nl/games/apex-legends.html": [
@@ -2236,7 +2256,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"b0d7913f1f0c",
+"08a5562d7aba",
 "2026-12-01"
 ],
 "nl/nieuws.html": [
@@ -2287,6 +2307,10 @@
 "9088f5db37ea",
 "2026-12-01"
 ],
+"nl/onderwerp/nightmarestudios.html": [
+"7163ac2c7c98",
+"2026-12-01"
+],
 "nl/onderwerp/nintendo.html": [
 "3db51083253a",
 "2026-11-29"
@@ -2300,12 +2324,12 @@
 "2026-11-30"
 ],
 "nl/onderwerp/pc.html": [
-"5a44f139ab24",
+"ce3bcfa93623",
 "2026-12-01"
 ],
 "nl/onderwerp/pcstoretogether.html": [
-"d9015468201a",
-"2026-11-30"
+"b32d4b0fe66c",
+"2026-12-01"
 ],
 "nl/onderwerp/playstation.html": [
 "e2fb4c6f10d2",
@@ -2324,7 +2348,7 @@
 "2026-11-27"
 ],
 "nl/onderwerp/steam.html": [
-"41e963e0ecd2",
+"7fb557acd95a",
 "2026-12-01"
 ],
 "nl/onderwerp/steamawards.html": [
@@ -2352,8 +2376,8 @@
 "2026-12-01"
 ],
 "nl/onderwerp/tur-indirim.html": [
-"27de5dcf0d7a",
-"2026-11-30"
+"f320ceb693d4",
+"2026-12-01"
 ],
 "nl/onderwerp/tur-ucretsiz.html": [
 "6d9df54b01eb",
@@ -2416,7 +2440,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"7d2b6bd024a5",
+"da146574af3a",
 "2026-12-01"
 ],
 "oyun/apex-legends.html": [
@@ -2811,6 +2835,10 @@
 "7afacde4875d",
 "2026-12-01"
 ],
+"zh/huati/nightmarestudios.html": [
+"ed773048fcb5",
+"2026-12-01"
+],
 "zh/huati/nintendo.html": [
 "50e510078b93",
 "2026-11-29"
@@ -2824,12 +2852,12 @@
 "2026-11-30"
 ],
 "zh/huati/pc.html": [
-"d08bb1e2cc88",
+"8f3270fd1ac6",
 "2026-12-01"
 ],
 "zh/huati/pcstoretogether.html": [
-"6d44c3d3f939",
-"2026-11-30"
+"17e096628a87",
+"2026-12-01"
 ],
 "zh/huati/playstation.html": [
 "f98c8e5d5579",
@@ -2848,7 +2876,7 @@
 "2026-11-27"
 ],
 "zh/huati/steam.html": [
-"7d226739a752",
+"e093192f09eb",
 "2026-12-01"
 ],
 "zh/huati/steamawards.html": [
@@ -2876,8 +2904,8 @@
 "2026-12-01"
 ],
 "zh/huati/tur-indirim.html": [
-"fc7ae72dac75",
-"2026-11-30"
+"334111bf0989",
+"2026-12-01"
 ],
 "zh/huati/tur-ucretsiz.html": [
 "94f704bbf950",
@@ -2920,7 +2948,7 @@
 "2026-12-01"
 ],
 "zh/index.html": [
-"bfaab1979ed8",
+"96d8e93a03c4",
 "2026-12-01"
 ],
 "zh/laiyuan.html": [
@@ -2944,7 +2972,7 @@
 "2026-11-30"
 ],
 "zh/youxi-xinwen.html": [
-"0d31e8e91317",
+"01bb3bc26ed3",
 "2026-12-01"
 ],
 "zh/youxi/apex-legends.html": [
