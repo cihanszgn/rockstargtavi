@@ -3106,13 +3106,16 @@
  "zombies-arent-real-update-3-v0-45-1|tr|instagram|gorsel": {
   "bicim": "gorsel",
   "dil": "tr",
-  "durum": "niyet",
-  "engel": true,
+  "durum": "tamam",
   "icerik_dili": "tr",
   "id": "zombies-arent-real-update-3-2026-11-30",
   "kapsayici": "17873123250694894",
+  "kimlik": null,
   "niyet_zamani": "2026-11-30T22:23:56+00:00",
+  "not": "Instagram engeli sonrası kapsayıcı ERROR; yayımlanmış olabileceğinden yeniden denenmedi",
   "platform": "instagram",
-  "sosyal_tur": "haber"
+  "sosyal_tur": "haber",
+  "url": null,
+  "zaman": "2026-12-01T04:45:07+00:00"
  }
 }
