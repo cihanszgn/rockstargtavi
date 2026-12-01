@@ -1,8 +1,1 @@
-{
- "instagram|tr": {
-  "bitis": "2026-12-01T04:23:56+00:00",
-  "neden": "\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"Topluluğumuzu korumak için bazı hareketleri kısıtlıyoruz. Hata yaptığımızı düşünüyorsan bize bildir.\",\"error_user_title\":\"eylem engellendi\",\"fbtrace_id\":\"AmLCtWgv9CKutF31qRJ-Ied\"}}",
-  "sayi": 1,
-  "son": "2026-11-30T22:23:56+00:00"
- }
-}
+{}
