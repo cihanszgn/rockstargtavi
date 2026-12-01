@@ -1487,6 +1487,42 @@
     "zaman": "2026-11-19T15:38:46Z"
    },
    "youtube": "https://www.youtube.com/shorts/s2z3QsNWrJc"
+  },
+  "wtcn-20261128-d56a002b-klip-03": {
+   "hesap": "klip",
+   "kanal_url": "https://kick.com/wtcn",
+   "metin": {
+    "aciklama": "Ekip oyunda para kazanmak için akciğer ve böbrek satmayı pazarlık ediyor.\nKaynak: https://kick.com/wtcn\nKomixsi",
+    "baslik": "Ferit'in ekibi oyunda organ satıyor",
+    "etiketler": [
+     "#Ferit",
+     "#Kick",
+     "#ChainedBeasts",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "0ade861c511c213e074984a9c8dd5fb0b72c1225e3551ad686b107be0f70c8f3",
+    "otomatik": true,
+    "ozet": "7f937c3a07256da5b84dfabcdc90535247db6e3cf1822b13d1c4b10e67bd2262",
+    "zaman": "2026-12-01T07:24:40Z"
+   },
+   "otomatik": true,
+   "oyun": "Chained Beasts",
+   "paket": "cikti/wtcn-20261128-d56a002b/klip-03.json",
+   "sure": 28.48,
+   "tur": "klip",
+   "yayin_tarihi": "2026-11-28",
+   "yayinci": "wtcN",
+   "yayinda": {
+    "kapak": "klip-wtcn-20261128-d56a002b-klip-03-kapak.jpg",
+    "mp4_1080": "klip-wtcn-20261128-d56a002b-klip-03-1080.mp4",
+    "mp4_540": "klip-wtcn-20261128-d56a002b-klip-03-540.mp4",
+    "mp4_720": "klip-wtcn-20261128-d56a002b-klip-03-720.mp4",
+    "sure": 28.48,
+    "yuklenen_ozet": "7f937c3a07256da5b84dfabcdc90535247db6e3cf1822b13d1c4b10e67bd2262",
+    "zaman": "2026-12-01T07:25:03Z"
+   }
   }
  },
  "surum": 1,
