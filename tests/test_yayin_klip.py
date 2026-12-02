@@ -1093,6 +1093,8 @@ class SahteKick:
                      'session_title': 'Canlı deneme', 'is_live': self.canli, 'duration': 0,
                      'source': 'https://cdn/v/master.m3u8', 'categories': [{'name': 'Just Chatting'}],
                      'video': {'uuid': self.UUID}}]
+        if '/v2/channels/' in url and 'start_time=' not in url:
+            return {'id': 7, 'slug': 'deneme'}
         bas = yk.iso_epoch(url.split('start_time=')[1])
         liste = []
         for t in range(bas, bas + 5):
@@ -1755,6 +1757,121 @@ class AciklamaDoldurTamirTesti(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             self.kur(pathlib.Path(t), kisa_aciklama_ham='Ferit amk diyor')
             self.assertEqual(yk.aciklama_doldur(self.AYAR, pathlib.Path(t), model=Mock())['aday'], 0)
+
+
+class KickWebApiTesti(unittest.TestCase):
+    WEB_KAYIT = {
+        'id': '01a232be-b628-7663-8677-724317ccad64',
+        'title': 'GELSENE BEBİŞİM',
+        'start_time': '2026-12-01T17:54:49Z',
+        'duration': 26318,
+        'is_live': False,
+        'recording_url': 'https://stream.kick.com/x/master.m3u8',
+        'category': {'id': 13155, 'name': 'Grand Theft Auto VI (GTA)'},
+        'channel': {'id': 357634, 'slug': 'tolunayoren', 'username': 'TolunayOren'},
+    }
+
+    def test_vod_normalle_web_api_bicimini_okur(self):
+        v = yk.vod_normalle(self.WEB_KAYIT, 'tolunayoren', 'Tolunay Ören')
+        self.assertEqual(v['vod_id'], '01a232be-b628-7663-8677-724317ccad64')
+        self.assertEqual(v['kanal_id'], 357634)
+        self.assertEqual(v['sure_sn'], 26318)
+        self.assertEqual(v['oyun'], 'Grand Theft Auto VI (GTA)')
+        self.assertEqual(v['kaynak'], 'https://stream.kick.com/x/master.m3u8')
+        self.assertEqual(v['vod_url'], 'https://kick.com/tolunayoren/videos/01a232be-b628-7663-8677-724317ccad64')
+
+    def test_kick_vodlar_web_api_kullanir(self):
+        liste_oge = {**self.WEB_KAYIT, 'recording_url': ''}
+
+        def sahte_http(url):
+            if url == f'{yk.KICK_API}/v2/channels/tolunayoren':
+                return {'id': 357634, 'slug': 'tolunayoren'}
+            if url == f'{yk.KICK_WEB_API}/channels/357634/videos':
+                return {'data': [liste_oge], 'message': 'Success'}
+            raise AssertionError(f'beklenmedik url: {url}')
+
+        vodlar = yk.kick_vodlar('tolunayoren', 'Tolunay Ören', http=sahte_http)
+        self.assertEqual(len(vodlar), 1)
+        self.assertEqual(vodlar[0]['vod_id'], self.WEB_KAYIT['id'])
+        self.assertEqual(vodlar[0]['sure_sn'], 26318)
+
+    def test_kick_vod_bilgi_kanal_ipucuyla_ve_ipucsuz_bulur(self):
+        ayar = {'ayar': {}, 'yayincilar': [
+            {'ad': 'wtcN', 'platform': 'kick', 'kanal': 'wtcn', 'etkin': True},
+            {'ad': 'Tolunay Ören', 'platform': 'kick', 'kanal': 'tolunayoren', 'etkin': True},
+        ]}
+
+        def sahte_http(url):
+            if url == f'{yk.KICK_API}/v2/channels/wtcn':
+                return {'id': 1001317}
+            if url == f'{yk.KICK_API}/v2/channels/tolunayoren':
+                return {'id': 357634}
+            if url == f'{yk.KICK_WEB_API}/channels/357634/videos/{self.WEB_KAYIT["id"]}':
+                return {'data': self.WEB_KAYIT}
+            raise yk.KlipHatasi(f'bulunamadı (404): {url}')
+
+        v1 = yk.kick_vod_bilgi(self.WEB_KAYIT['id'], 'tolunayoren', ayar, http=sahte_http)
+        v2 = yk.kick_vod_bilgi(self.WEB_KAYIT['id'], None, ayar, http=sahte_http)
+        self.assertEqual(v1['kaynak'], 'https://stream.kick.com/x/master.m3u8')
+        self.assertEqual(v1['yayinci'], 'Tolunay Ören')
+        self.assertEqual(v2['vod_id'], v1['vod_id'])
+
+    def test_kick_vod_bilgi_eski_uuid_esler(self):
+        eski_uuid = 'd67655b4-0839-40f0-8d6f-6ef0ea4a7b1e'
+        ayar = {'ayar': {}, 'yayincilar': [
+            {'ad': 'Tolunay Ören', 'platform': 'kick', 'kanal': 'tolunayoren', 'etkin': True},
+        ]}
+
+        def sahte_http(url):
+            if url == f'{yk.KICK_API}/v2/channels/tolunayoren':
+                return {'id': 357634}
+            if url == f'{yk.KICK_API}/v2/channels/tolunayoren/videos':
+                return [{'channel_id': 357634, 'start_time': '2026-12-01 17:54:49', 'video': {'uuid': eski_uuid}}]
+            if url == f'{yk.KICK_WEB_API}/channels/357634/videos':
+                return {'data': [{**self.WEB_KAYIT, 'recording_url': ''}]}
+            if url == f'{yk.KICK_WEB_API}/channels/357634/videos/{self.WEB_KAYIT["id"]}':
+                return {'data': self.WEB_KAYIT}
+            raise yk.KlipHatasi(f'bulunamadı (404): {url}')
+
+        v = yk.kick_vod_bilgi(eski_uuid, 'tolunayoren', ayar, http=sahte_http)
+        self.assertEqual(v['kaynak'], 'https://stream.kick.com/x/master.m3u8')
+        self.assertEqual(v['vod_id'], self.WEB_KAYIT['id'])
+
+    def test_canli_vod_bos_kaynagi_detaydan_doldurur(self):
+        canli_liste = {**self.WEB_KAYIT, 'is_live': True, 'recording_url': ''}
+        canli_detay = {**self.WEB_KAYIT, 'is_live': True}
+        y = {'ad': 'Tolunay Ören', 'platform': 'kick', 'kanal': 'tolunayoren', 'ayar': {}}
+
+        def sahte_http(url):
+            if url == f'{yk.KICK_API}/v2/channels/tolunayoren':
+                return {'id': 357634}
+            if url == f'{yk.KICK_WEB_API}/channels/357634/videos':
+                return {'data': [canli_liste]}
+            if url == f'{yk.KICK_WEB_API}/channels/357634/videos/{self.WEB_KAYIT["id"]}':
+                return {'data': canli_detay}
+            raise AssertionError(f'beklenmedik url: {url}')
+
+        master = '#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1000\n720p/playlist.m3u8\n'
+        medya = ('#EXTM3U\n#EXT-X-PROGRAM-DATE-TIME:2026-12-01T17:54:49Z\n'
+                 '#EXTINF:4.0,\nseg0.ts\n#EXTINF:4.0,\nseg1.ts\n')
+        sahte_metin = lambda u, **_: master if 'master.m3u8' in u else medya
+        v = yk.canli_vod(y, http=sahte_http, http_text=sahte_metin)
+        self.assertIsNotNone(v)
+        self.assertEqual(v['kaynak'], 'https://stream.kick.com/x/master.m3u8')
+        self.assertEqual(v['sure_sn'], 8)
+
+    def test_http_405_tekrar_denemeden_hata_verir(self):
+        cagri = []
+
+        def sahte_ac(*a, **kw):
+            cagri.append(1)
+            raise yk.urllib.error.HTTPError('https://kick.com/api/v1/video/x', 405, 'Method Not Allowed', {}, None)
+
+        with patch.object(yk.urllib.request, 'urlopen', side_effect=sahte_ac), \
+                patch.object(yk, '_hiz_siniri'):
+            with self.assertRaisesRegex(yk.KlipHatasi, '405'):
+                yk.http_metin('https://kick.com/api/v1/video/x', deneme=8)
+        self.assertEqual(len(cagri), 1)
 
 
 if __name__ == "__main__":

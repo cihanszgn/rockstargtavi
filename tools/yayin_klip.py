@@ -166,6 +166,7 @@ KADRAJ_EN_AZ = 1.0         # kareden dik kırpma yok: yazı bloğuna yer kalsın
 METIN_SATIR_KATSAYI = 1.25 # yazı kutusu yüksekliği ≈ boyut × bu (kenar çizgisi dahil)
 
 KICK_API = 'https://kick.com/api'
+KICK_WEB_API = 'https://web.kick.com/api/v1'
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'}
 KICK_PENCERE_SN = 5      # /messages?start_time= ucu 5 sn'lik pencere döndürür
 KICK_SAYFA_LIMITI = 25   # ve pencere başına en çok 25 mesaj (fazlası kesilir)
@@ -352,6 +353,8 @@ def http_metin(url: str, deneme: int = 8, zaman_asimi: int = 30, bayt: int | Non
                 raise Desteklenmiyor(f'sunucu {e.code} döndürdü (bot koruması veya giriş isteği): {url}')
             if e.code == 404:
                 raise KlipHatasi(f'bulunamadı (404): {url}')
+            if e.code == 405:
+                raise KlipHatasi(f'desteklenmeyen istek (405): {url}')
             if e.code == 429:
                 try:
                     bekle = max(bekle, min(float(e.headers.get('Retry-After', 0)), 120))
@@ -371,13 +374,32 @@ def http_json(url: str) -> dict | list:
 
 # ---------------------------------------------------------------- Kick: yayın listesi ve bilgisi
 
+_KICK_KANAL_ID_ONBELLEK: dict[str, int] = {}
+
+
 def vod_normalle(girdi: dict, kanal: str, yayinci_ad: str) -> dict:
-    """Kick yayın kaydını (v2 liste biçimi) hattın ortak VOD sözlüğüne çevirir."""
+    """Kick yayın kaydını (web.kick.com v1 veya eski v2 liste biçimi) hattın ortak VOD sözlüğüne çevirir."""
     video = girdi.get('video') or {}
-    uuid = video.get('uuid')
-    if not uuid:
-        raise KlipHatasi('yayında video kimliği (uuid) yok')
-    kategoriler = [c.get('name') for c in (girdi.get('categories') or []) if c.get('name')]
+    if isinstance(video, dict) and video.get('uuid'):
+        uuid = video['uuid']
+        kategoriler = [c.get('name') for c in (girdi.get('categories') or []) if isinstance(c, dict) and c.get('name')]
+        kanal_id = girdi['channel_id']
+        baslik = girdi.get('session_title') or ''
+        sure_sn = int((girdi.get('duration') or 0) / 1000)
+        kaynak = girdi.get('source') or ''
+    else:
+        uuid = girdi.get('id')
+        if not isinstance(uuid, str) or not uuid:
+            raise KlipHatasi('yayında video kimliği (uuid) yok')
+        kat_obj = girdi.get('category') or {}
+        kategoriler = [kat_obj['name']] if isinstance(kat_obj, dict) and kat_obj.get('name') else []
+        ch_obj = girdi.get('channel') or {}
+        kanal_id = girdi.get('channel_id') or (ch_obj.get('id') if isinstance(ch_obj, dict) else None)
+        if not kanal_id:
+            raise KlipHatasi('yayında kanal kimliği (channel_id) yok')
+        baslik = girdi.get('title') or girdi.get('session_title') or ''
+        sure_sn = int(girdi.get('duration') or 0)
+        kaynak = girdi.get('recording_url') or girdi.get('source') or ''
     kat = kategoriler[0] if kategoriler else ''
     bas = iso_epoch(girdi['start_time'])
     return {
@@ -386,13 +408,13 @@ def vod_normalle(girdi: dict, kanal: str, yayinci_ad: str) -> dict:
         'anahtar': f'kick:{uuid}',
         'yayinci': yayinci_ad,
         'kanal': kanal,
-        'kanal_id': girdi['channel_id'],
-        'baslik': girdi.get('session_title') or '',
+        'kanal_id': kanal_id,
+        'baslik': baslik,
         'oyun': kat,
         'kategoriler': kategoriler,
         'baslangic_epoch': bas,
-        'sure_sn': int((girdi.get('duration') or 0) / 1000),
-        'kaynak': girdi.get('source') or '',
+        'sure_sn': sure_sn,
+        'kaynak': kaynak,
         'canli': bool(girdi.get('is_live')),
         'vod_url': f'https://kick.com/{kanal}/videos/{uuid}',
         'kanal_url': f'https://kick.com/{kanal}',
@@ -400,10 +422,33 @@ def vod_normalle(girdi: dict, kanal: str, yayinci_ad: str) -> dict:
     }
 
 
+def _kick_kanal_id(kanal: str, http=http_json) -> int | None:
+    anahtar = kanal.lower()
+    if http is http_json and anahtar in _KICK_KANAL_ID_ONBELLEK:
+        return _KICK_KANAL_ID_ONBELLEK[anahtar]
+    d = http(f'{KICK_API}/v2/channels/{kanal}')
+    if isinstance(d, dict) and d.get('id'):
+        cid = int(d['id'])
+        if http is http_json:
+            _KICK_KANAL_ID_ONBELLEK[anahtar] = cid
+        return cid
+    return None
+
+
 def kick_vodlar(kanal: str, yayinci_ad: str, http=http_json) -> list[dict]:
-    liste = http(f'{KICK_API}/v2/channels/{kanal}/videos')
+    d = http(f'{KICK_API}/v2/channels/{kanal}')
+    if isinstance(d, dict) and d.get('id'):
+        cid = int(d['id'])
+        if http is http_json:
+            _KICK_KANAL_ID_ONBELLEK[kanal.lower()] = cid
+        yanit = http(f'{KICK_WEB_API}/channels/{cid}/videos')
+        liste = yanit.get('data') if isinstance(yanit, dict) else yanit
+    elif isinstance(d, list):
+        liste = d
+    else:
+        liste = []
     sonuc = []
-    for g in liste:
+    for g in liste or []:
         try:
             sonuc.append(vod_normalle(g, kanal, yayinci_ad))
         except KlipHatasi:
@@ -411,18 +456,75 @@ def kick_vodlar(kanal: str, yayinci_ad: str, http=http_json) -> list[dict]:
     return sonuc
 
 
+def _kick_web_detay(cid: int, vid: str, kanal: str, ayar: dict, http) -> dict | None:
+    try:
+        yanit = http(f'{KICK_WEB_API}/channels/{cid}/videos/{vid}')
+    except Desteklenmiyor:
+        raise
+    except KlipHatasi as e:
+        if '404' in str(e):
+            return None
+        raise
+    data = yanit.get('data') if isinstance(yanit, dict) and isinstance(yanit.get('data'), dict) else yanit
+    if not isinstance(data, dict) or not data.get('id'):
+        return None
+    slug = ((data.get('channel') or {}).get('slug')) or kanal
+    y = yayinci_bul(ayar, 'kick', slug)
+    ad = y['ad'] if y else (((data.get('channel') or {}).get('username')) or slug)
+    return vod_normalle(data, slug, ad)
+
+
+def _kick_eski_uuid_bul(cid: int, kanal: str, uuid: str, ayar: dict, http) -> dict | None:
+    """Eski kick.com/api/v2 UUID'sini start_time üzerinden web.kick.com v1 kaydına eşler."""
+    try:
+        eski_liste = http(f'{KICK_API}/v2/channels/{kanal}/videos')
+    except Desteklenmiyor:
+        raise
+    except KlipHatasi:
+        return None
+    eslesen = None
+    for g in (eski_liste if isinstance(eski_liste, list) else []):
+        if ((g.get('video') or {}).get('uuid') or '').lower() == uuid.lower():
+            eslesen = g
+            break
+    if not eslesen or not eslesen.get('start_time'):
+        return None
+    bas = iso_epoch(eslesen['start_time'])
+    yanit = http(f'{KICK_WEB_API}/channels/{cid}/videos')
+    web_liste = yanit.get('data') if isinstance(yanit, dict) else yanit
+    for w in web_liste or []:
+        if w.get('id') and w.get('start_time') and abs(iso_epoch(w['start_time']) - bas) <= 5:
+            return _kick_web_detay(cid, w['id'], kanal, ayar, http)
+    return None
+
+
 def kick_vod_bilgi(uuid: str, kanal_ipucu: str | None, ayar: dict, http=http_json) -> dict:
-    d = http(f'{KICK_API}/v1/video/{uuid}')
-    ls = d.get('livestream') or {}
-    kanal = ((ls.get('channel') or {}).get('slug')) or kanal_ipucu
-    if not kanal:
+    aday_kanallar = ([kanal_ipucu] if kanal_ipucu else
+                     [y['kanal'] for y in (ayar.get('yayincilar') or [])
+                      if y.get('platform') == 'kick' and y.get('kanal')])
+    if not aday_kanallar:
         raise KlipHatasi('VOD kanalı bulunamadı')
-    giris = dict(ls)
-    giris['video'] = {'uuid': d.get('uuid') or uuid}
-    giris['source'] = d.get('source') or ls.get('source')
-    y = yayinci_bul(ayar, 'kick', kanal)
-    ad = y['ad'] if y else (((ls.get('channel') or {}).get('user') or {}).get('username') or kanal)
-    return vod_normalle(giris, kanal, ad)
+    kanal_idler: list[tuple[str, int]] = []
+    for kanal in aday_kanallar:
+        try:
+            cid = _kick_kanal_id(kanal, http)
+        except Desteklenmiyor:
+            raise
+        except KlipHatasi:
+            if kanal_ipucu:
+                raise
+            continue
+        if cid is None:
+            continue
+        kanal_idler.append((kanal, cid))
+        vod = _kick_web_detay(cid, uuid, kanal, ayar, http)
+        if vod:
+            return vod
+    for kanal, cid in kanal_idler:
+        vod = _kick_eski_uuid_bul(cid, kanal, uuid, ayar, http)
+        if vod:
+            return vod
+    raise KlipHatasi(f'Kick VOD bulunamadı ({uuid})')
 
 
 VOD_URL_RE = re.compile(r'kick\.com/([^/\s]+)/videos/([0-9a-fA-F-]{36})')
@@ -2191,6 +2293,8 @@ def canli_vod(y: dict, http=http_json, http_text=http_metin) -> dict | None:
     for v in kick_vodlar(y['kanal'], y['ad'], http):
         if not v['canli']:
             continue
+        if not v.get('kaynak'):
+            v = kick_vod_bilgi(v['vod_id'], y['kanal'], {'ayar': y['ayar'], 'yayincilar': [y]}, http)
         vod_t0_ekle(v, http_text)
         ozet = hls_liste_ozeti(http_text(v['hls']))
         if not ozet['bolum']:
@@ -2872,8 +2976,9 @@ def main(argv=None) -> int:
                       f"{len(rapor['suzgece_uymayan'])} yayın oyun süzgecine uymadı)", file=sys.stderr, flush=True)
             for v in rapor['yeni'][:a.en_cok]:
                 print(f"{v['yayinci']} {v['tarih']} {v['baslik'][:50]}", file=sys.stderr)
+                hedef = v['vod_url'] if v.get('vod_url') and str(v.get('anahtar', '')).startswith('kick:') else v['anahtar']
                 try:
-                    for m in kes_komutu(v['anahtar'], dizin, ayar, _gecersiz(a)):
+                    for m in kes_komutu(hedef, dizin, ayar, _gecersiz(a)):
                         print(m)
                 except KlipHatasi as e:
                     print(f"  atlandı: {e}", file=sys.stderr)
