@@ -2207,14 +2207,17 @@
  "subnautica-2-pioneer-logs-contest-2026-11-30|tr|instagram|gorsel": {
   "bicim": "gorsel",
   "dil": "tr",
-  "durum": "niyet",
-  "engel": true,
+  "durum": "tamam",
   "icerik_dili": "tr",
   "id": "subnautica-2-pioneer-logs-yarismasi-2026-11-30",
   "kapsayici": "17873574216694894",
+  "kimlik": null,
   "niyet_zamani": "2026-12-02T16:44:54+00:00",
+  "not": "Instagram engeli sonrası kapsayıcı ERROR; yayımlanmış olabileceğinden yeniden denenmedi",
   "platform": "instagram",
-  "sosyal_tur": "haber"
+  "sosyal_tur": "haber",
+  "url": null,
+  "zaman": "2026-12-03T04:46:40+00:00"
  },
  "takvim-dawn-of-war-iv-2026-12-03-7|tr|instagram|gorsel": {
   "bicim": "gorsel",
