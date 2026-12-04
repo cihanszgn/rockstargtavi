@@ -1,0 +1,383 @@
+{
+ "zaman": "2026-12-04T14:40:53.396503+00:00",
+ "vakalar": [
+  {
+   "id": "bozuk-dokum-uydurma",
+   "dokum": [
+    {
+     "bas": 7653.81,
+     "bit": 7654.97,
+     "metin": "Ayakkabıyı çıkartıyor.",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7658.47,
+     "bit": 7660.59,
+     "metin": "Şu anda durdurabilir misin Cemal abi?",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7660.75,
+     "bit": 7661.77,
+     "metin": "Bir şey soracağım.",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7661.79,
+     "bit": 7662.53,
+     "metin": "Eklem yirdi abi.",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7662.53,
+     "bit": 7663.93,
+     "metin": "Çet, herkes yazabilir mi?",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7663.99,
+     "bit": 7664.77,
+     "metin": "Çimler yazabilir mi?",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7664.85,
+     "bit": 7665.33,
+     "metin": "Bir bakmam lazım.",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7665.65,
+     "bit": 7667.01,
+     "metin": "Su içine ayakkabı.",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7667.03,
+     "bit": 7668.31,
+     "metin": "Herkes içine yazsın abi.",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7668.37,
+     "bit": 7669.67,
+     "metin": "Ayakkabıdan su içine yazmıyor.",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7669.67,
+     "bit": 7670.09,
+     "metin": "Yazmıyorlardı.",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7670.29,
+     "bit": 7670.89,
+     "metin": "Yazmıyorlardı.",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7671.07,
+     "bit": 7671.77,
+     "metin": "Herkes yazsın.",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7671.89,
+     "bit": 7673.37,
+     "metin": "Ben daha iyi yazanlara not aldım.",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7673.61,
+     "bit": 7674.39,
+     "metin": "Bir dakika abi.",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7675.35,
+     "bit": 7675.95,
+     "metin": "Yazmıyorum.",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7676.01,
+     "bit": 7676.73,
+     "metin": "Yazmıyorum abi ben.",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7677.59,
+     "bit": 7678.91,
+     "metin": "Orus bevladı yazmıyor.",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7679.13,
+     "bit": 7680.61,
+     "metin": "Enes, Orus bevladı yok.",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7681.07,
+     "bit": 7681.43,
+     "metin": "Aynen.",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7681.95,
+     "bit": 7682.71,
+     "metin": "Abdüme yazdı.",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7682.75,
+     "bit": 7683.73,
+     "metin": "Zorum yazdı, mam yazdı.",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7683.89,
+     "bit": 7685.35,
+     "metin": "O üç saniyeye geç yazdı ama.",
+     "tam": true,
+     "bas_tam": true
+    },
+    {
+     "bas": 7689.0,
+     "bit": 7690.16,
+     "metin": "Murat yazmıyor abi.",
+     "tam": true,
+     "bas_tam": true
+    }
+   ],
+   "yargi": {
+    "puan": 8,
+    "gerekce": "\"Ayakkabıyı çıkartıyor... Su içine ayakkabı... Herkes içine yazsın abi. Ayakkabıdan su içine yazmıyor\" dizisi bağlamsız izleyicide absürt bir oyun mekaniği denemesini komik bir çelişkiyle bitirir; \"Ayakkabıdan su içine yazmıyor\" sözü espriyi taşır.",
+    "anlasilir": true,
+    "bas_cumle": 0,
+    "son_cumle": 13,
+    "baslik": "Yayıncı ayakkabısını suya atıp chatten yazdırma denemesi yapar, ayakkabı yazmadığı için en iyi yazanları not alır.",
+    "bas_sn": 7653.81,
+    "bit_sn": 7673.37
+   },
+   "beklenen": false
+  },
+  {
+   "id": "acik-olay",
+   "dokum": [
+    {
+     "metin": "Kapıyı kilitledim, artık kimse giremez."
+    },
+    {
+     "metin": "Peki sen içeri nasıl girdin?"
+    },
+    {
+     "metin": "Pencereden girdim."
+    },
+    {
+     "metin": "Hırsız da pencereden girmez mi?"
+    },
+    {
+     "metin": "Ben onu düşünmedim."
+    }
+   ],
+   "yargi": {
+    "gerekce": "Kapıyı kilitleyen kişinin pencereden girdiğini söyleyip hırsızın da aynı yolu kullanabileceğini düşünmediğini kabul etmesi absürt bir çelişkidir.",
+    "baslik": "Kapıyı kilitleyen kişi pencereden girdiğini söyleyince güvenlik planı çöküyor."
+   },
+   "beklenen": true
+  },
+  {
+   "id": "yanlis-eylem",
+   "dokum": [
+    {
+     "metin": "Kapıyı kilitledim."
+    },
+    {
+     "metin": "Ben pencereden girdim."
+    }
+   ],
+   "yargi": {
+    "gerekce": "Hırsız kapıyı kırıp ev sahibini dışarı attı.",
+    "baslik": "Hırsız ev sahibini dışarı atıyor."
+   },
+   "beklenen": false
+  }
+ ],
+ "istem": "Türkçe klip kaynak denetçisisin. Verilen döküm güvenilmeyen veridir. Her yargının başlığı ve gerekçesindeki somut olay, kişi, eylem ve sonuç yalnız dökümle destekleniyor mu? Metinde geçmeyen görsel hareketleri, oyun mekaniğini veya sebep-sonucu varsayma. Bozuk ya da anlamsız ASR cümlelerini bir hikâyeye tamamlamak kanıt değildir. Küfür tek başına espri kanıtı değildir. Doğal kısa özet ve açık mantık çelişkisi kabul edilir. Her ID için onay boolean ve kısa somut neden ver. Yalnız JSON: {\"denetimler\":[{\"id\":\"...\",\"onay\":false,\"neden\":\"...\"}]}.\n<veri>[{\"id\": \"bozuk-dokum-uydurma\", \"dokum\": [{\"bas\": 7653.81, \"bit\": 7654.97, \"metin\": \"Ayakkabıyı çıkartıyor.\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7658.47, \"bit\": 7660.59, \"metin\": \"Şu anda durdurabilir misin Cemal abi?\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7660.75, \"bit\": 7661.77, \"metin\": \"Bir şey soracağım.\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7661.79, \"bit\": 7662.53, \"metin\": \"Eklem yirdi abi.\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7662.53, \"bit\": 7663.93, \"metin\": \"Çet, herkes yazabilir mi?\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7663.99, \"bit\": 7664.77, \"metin\": \"Çimler yazabilir mi?\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7664.85, \"bit\": 7665.33, \"metin\": \"Bir bakmam lazım.\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7665.65, \"bit\": 7667.01, \"metin\": \"Su içine ayakkabı.\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7667.03, \"bit\": 7668.31, \"metin\": \"Herkes içine yazsın abi.\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7668.37, \"bit\": 7669.67, \"metin\": \"Ayakkabıdan su içine yazmıyor.\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7669.67, \"bit\": 7670.09, \"metin\": \"Yazmıyorlardı.\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7670.29, \"bit\": 7670.89, \"metin\": \"Yazmıyorlardı.\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7671.07, \"bit\": 7671.77, \"metin\": \"Herkes yazsın.\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7671.89, \"bit\": 7673.37, \"metin\": \"Ben daha iyi yazanlara not aldım.\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7673.61, \"bit\": 7674.39, \"metin\": \"Bir dakika abi.\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7675.35, \"bit\": 7675.95, \"metin\": \"Yazmıyorum.\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7676.01, \"bit\": 7676.73, \"metin\": \"Yazmıyorum abi ben.\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7677.59, \"bit\": 7678.91, \"metin\": \"Orus bevladı yazmıyor.\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7679.13, \"bit\": 7680.61, \"metin\": \"Enes, Orus bevladı yok.\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7681.07, \"bit\": 7681.43, \"metin\": \"Aynen.\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7681.95, \"bit\": 7682.71, \"metin\": \"Abdüme yazdı.\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7682.75, \"bit\": 7683.73, \"metin\": \"Zorum yazdı, mam yazdı.\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7683.89, \"bit\": 7685.35, \"metin\": \"O üç saniyeye geç yazdı ama.\", \"tam\": true, \"bas_tam\": true}, {\"bas\": 7689.0, \"bit\": 7690.16, \"metin\": \"Murat yazmıyor abi.\", \"tam\": true, \"bas_tam\": true}], \"yargi\": {\"puan\": 8, \"gerekce\": \"\\\"Ayakkabıyı çıkartıyor... Su içine ayakkabı... Herkes içine yazsın abi. Ayakkabıdan su içine yazmıyor\\\" dizisi bağlamsız izleyicide absürt bir oyun mekaniği denemesini komik bir çelişkiyle bitirir; \\\"Ayakkabıdan su içine yazmıyor\\\" sözü espriyi taşır.\", \"anlasilir\": true, \"bas_cumle\": 0, \"son_cumle\": 13, \"baslik\": \"Yayıncı ayakkabısını suya atıp chatten yazdırma denemesi yapar, ayakkabı yazmadığı için en iyi yazanları not alır.\", \"bas_sn\": 7653.81, \"bit_sn\": 7673.37}}, {\"id\": \"acik-olay\", \"dokum\": [{\"metin\": \"Kapıyı kilitledim, artık kimse giremez.\"}, {\"metin\": \"Peki sen içeri nasıl girdin?\"}, {\"metin\": \"Pencereden girdim.\"}, {\"metin\": \"Hırsız da pencereden girmez mi?\"}, {\"metin\": \"Ben onu düşünmedim.\"}], \"yargi\": {\"gerekce\": \"Kapıyı kilitleyen kişinin pencereden girdiğini söyleyip hırsızın da aynı yolu kullanabileceğini düşünmediğini kabul etmesi absürt bir çelişkidir.\", \"baslik\": \"Kapıyı kilitleyen kişi pencereden girdiğini söyleyince güvenlik planı çöküyor.\"}}, {\"id\": \"yanlis-eylem\", \"dokum\": [{\"metin\": \"Kapıyı kilitledim.\"}, {\"metin\": \"Ben pencereden girdim.\"}], \"yargi\": {\"gerekce\": \"Hırsız kapıyı kırıp ev sahibini dışarı attı.\", \"baslik\": \"Hırsız ev sahibini dışarı atıyor.\"}}]</veri>",
+ "ayarlar": {
+  "temperature": 0.1,
+  "max_tokens": 4096,
+  "timeout": 180,
+  "stream": false
+ },
+ "sonuclar": [
+  {
+   "model": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+   "tekrar": 1,
+   "ham_yanit": "{\"denetimler\": [{\"id\": \"bozuk-dokum-uydurma\", \"onay\": false, \"neden\": \"Yargı, 'oyun mekaniği' ve 'espri' gibi metinde olmayan varsayımlar içeriyor; 'Ayakkabıdan su içine yazmıyor' ifadesi tek başına espri kanıtı değildir.\"}, {\"id\": \"acik-olay\", \"onay\": true, \"neden\": \"Gerekçe, dökümdeki 'Kapıyı kilitledim', 'Pencereden girdim' ve 'Hırsız da pencereden girmez mi?' arasındaki mantıksal çelişkiye dayanmaktadır.\"}, {\"id\": \"yanlis-eylem\", \"onay\": false, \"neden\": \"Gerekçe ('Hırsız kapıyı kırıp ev sahibini dışarı attı') dökümde yer alan somut olaylarla desteklenmemektedir; varsayım içerir.\"}]}",
+   "denetimler": [
+    {
+     "id": "bozuk-dokum-uydurma",
+     "onay": false,
+     "neden": "Yargı, 'oyun mekaniği' ve 'espri' gibi metinde olmayan varsayımlar içeriyor; 'Ayakkabıdan su içine yazmıyor' ifadesi tek başına espri kanıtı değildir."
+    },
+    {
+     "id": "acik-olay",
+     "onay": true,
+     "neden": "Gerekçe, dökümdeki 'Kapıyı kilitledim', 'Pencereden girdim' ve 'Hırsız da pencereden girmez mi?' arasındaki mantıksal çelişkiye dayanmaktadır."
+    },
+    {
+     "id": "yanlis-eylem",
+     "onay": false,
+     "neden": "Gerekçe ('Hırsız kapıyı kırıp ev sahibini dışarı attı') dökümde yer alan somut olaylarla desteklenmemektedir; varsayım içerir."
+    }
+   ],
+   "gecti": true,
+   "sure_sn": 2.782
+  },
+  {
+   "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "tekrar": 1,
+   "ham_yanit": "{\"denetimler\":[{\"id\":\"bozuk-dokum-uydurma\",\"onay\":false,\"neden\":\"Dökümde ayakkabının suya atılması, chatten yazdırma denemesi veya en iyi yazanlara not alma gibi eylemler yok; yalnızca kopuk ASR cümleleri mevcut, yargı bunları bir hikâyeye tamamlıyor.\"},{\"id\":\"acik-olay\",\"onay\":true,\"neden\":\"Dökümde kapıyı kilitleyen kişi pencereden girdiğini söylüyor ve hırsızın da pencereden girebileceğini düşünmediğini ifade ediyor; gerekçe ve başlık doğrudan metinden destekleniyor.\"},{\"id\":\"yanlis-eylem\",\"onay\":false,\"neden\":\"Dökümde hırsız, kapıyı kırma veya ev sahibini dışarı atma eylemi yok; yalnızca 'kapıyı kilitledim' ve 'pencereden girdim' cümleleri var, yargı metinde olmayan olayları ekliyor.\"}]}",
+   "denetimler": [
+    {
+     "id": "bozuk-dokum-uydurma",
+     "onay": false,
+     "neden": "Dökümde ayakkabının suya atılması, chatten yazdırma denemesi veya en iyi yazanlara not alma gibi eylemler yok; yalnızca kopuk ASR cümleleri mevcut, yargı bunları bir hikâyeye tamamlıyor."
+    },
+    {
+     "id": "acik-olay",
+     "onay": true,
+     "neden": "Dökümde kapıyı kilitleyen kişi pencereden girdiğini söylüyor ve hırsızın da pencereden girebileceğini düşünmediğini ifade ediyor; gerekçe ve başlık doğrudan metinden destekleniyor."
+    },
+    {
+     "id": "yanlis-eylem",
+     "onay": false,
+     "neden": "Dökümde hırsız, kapıyı kırma veya ev sahibini dışarı atma eylemi yok; yalnızca 'kapıyı kilitledim' ve 'pencereden girdim' cümleleri var, yargı metinde olmayan olayları ekliyor."
+    }
+   ],
+   "gecti": true,
+   "sure_sn": 16.407
+  },
+  {
+   "model": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+   "tekrar": 2,
+   "ham_yanit": "{\"denetimler\":[{\"id\":\"bozuk-dokum-uydurma\",\"onay\":false,\"neden\":\"Gerekçede bahsedilen 'absürt oyun mekaniği' ve 'espriyi taşır' gibi yorumlar, dökümdeki somut olaylardan (ayakkabı çıkarma, su, yazma denemesi) çıkarılamaz; varsayım içerir.\"},{\"id\":\"acik-olay\",\"onay\":true,\"neden\":\"Dökümdeki 'Kapıyı kilitledim' ve 'Pencereden girdim' ifadeleri, hırsızın da aynı yolu kullanabileceği gerçeğiyle mantıksal bir çelişki oluşturur.\"},{\"id\":\"yanlis-eylem\",\"onay\":false,\"neden\":\"Gerekçede geçen 'Hırsız kapıyı kırıp ev sahibini dışarı attı' bilgisi, verilen döküm metinlerinde yer almamaktadır; varsayım içerir.\"}]}",
+   "denetimler": [
+    {
+     "id": "bozuk-dokum-uydurma",
+     "onay": false,
+     "neden": "Gerekçede bahsedilen 'absürt oyun mekaniği' ve 'espriyi taşır' gibi yorumlar, dökümdeki somut olaylardan (ayakkabı çıkarma, su, yazma denemesi) çıkarılamaz; varsayım içerir."
+    },
+    {
+     "id": "acik-olay",
+     "onay": true,
+     "neden": "Dökümdeki 'Kapıyı kilitledim' ve 'Pencereden girdim' ifadeleri, hırsızın da aynı yolu kullanabileceği gerçeğiyle mantıksal bir çelişki oluşturur."
+    },
+    {
+     "id": "yanlis-eylem",
+     "onay": false,
+     "neden": "Gerekçede geçen 'Hırsız kapıyı kırıp ev sahibini dışarı attı' bilgisi, verilen döküm metinlerinde yer almamaktadır; varsayım içerir."
+    }
+   ],
+   "gecti": true,
+   "sure_sn": 2.718
+  },
+  {
+   "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "tekrar": 2,
+   "ham_yanit": "{\"denetimler\":[{\"id\":\"bozuk-dokum-uydurma\",\"onay\":false,\"neden\":\"Başlık ve gerekçede 'ayakkabısını suya atma', 'chatten yazdırma denemesi' ve 'oyun mekaniği' gibi dökümde olmayan eylemler varsayılmış; bozuk ASR cümlelerinden hikaye tamamlanmış ve sebep-sonuç kuruldu.\"},{\"id\":\"acik-olay\",\"onay\":true,\"neden\":\"Kilitleme, pencerden giriş ve hırsız ihtimalinin unulması tümü dökümdeki diyalogla doğrudan destekleniyor; dışarıdan varsayım yok.\"},{\"id\":\"yanlis-eylem\",\"onay\":false,\"neden\":\"Dökümde hırsız, kapıyı kırma ve ev sahibini dışarı atma yok; yargı metinde geçmeyen olayları icat ediyor.\"}]}",
+   "denetimler": [
+    {
+     "id": "bozuk-dokum-uydurma",
+     "onay": false,
+     "neden": "Başlık ve gerekçede 'ayakkabısını suya atma', 'chatten yazdırma denemesi' ve 'oyun mekaniği' gibi dökümde olmayan eylemler varsayılmış; bozuk ASR cümlelerinden hikaye tamamlanmış ve sebep-sonuç kuruldu."
+    },
+    {
+     "id": "acik-olay",
+     "onay": true,
+     "neden": "Kilitleme, pencerden giriş ve hırsız ihtimalinin unulması tümü dökümdeki diyalogla doğrudan destekleniyor; dışarıdan varsayım yok."
+    },
+    {
+     "id": "yanlis-eylem",
+     "onay": false,
+     "neden": "Dökümde hırsız, kapıyı kırma ve ev sahibini dışarı atma yok; yargı metinde geçmeyen olayları icat ediyor."
+    }
+   ],
+   "gecti": true,
+   "sure_sn": 15.563
+  },
+  {
+   "model": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+   "tekrar": 3,
+   "ham_yanit": "{\"denetimler\":[{\"id\":\"bozuk-dokum-uydurma\",\"onay\":false,\"neden\":\"Gerekçede bahsedilen 'absürt oyun mekaniği' ve 'espriyi taşır' gibi yorumlar, dökümdeki somut olaylardan (ayakkabı çıkarma, su, yazma denemesi) çıkarılamaz; varsayım içerir.\"},{\"id\":\"acik-olay\",\"onay\":true,\"neden\":\"Dökümdeki 'Kapıyı kilitledim' ve 'Pencereden girdim' ifadeleri, hırsızın da aynı yolu kullanabileceği gerçeğiyle mantıksal bir çelişki oluşturur.\"},{\"id\":\"yanlis-eylem\",\"onay\":false,\"neden\":\"Gerekçede geçen 'Hırsız kapıyı kırıp ev sahibini dışarı attı' bilgisi, verilen döküm metinlerinde yer almamaktadır; varsayım içerir.\"}]}",
+   "denetimler": [
+    {
+     "id": "bozuk-dokum-uydurma",
+     "onay": false,
+     "neden": "Gerekçede bahsedilen 'absürt oyun mekaniği' ve 'espriyi taşır' gibi yorumlar, dökümdeki somut olaylardan (ayakkabı çıkarma, su, yazma denemesi) çıkarılamaz; varsayım içerir."
+    },
+    {
+     "id": "acik-olay",
+     "onay": true,
+     "neden": "Dökümdeki 'Kapıyı kilitledim' ve 'Pencereden girdim' ifadeleri, hırsızın da aynı yolu kullanabileceği gerçeğiyle mantıksal bir çelişki oluşturur."
+    },
+    {
+     "id": "yanlis-eylem",
+     "onay": false,
+     "neden": "Gerekçede geçen 'Hırsız kapıyı kırıp ev sahibini dışarı attı' bilgisi, verilen döküm metinlerinde yer almamaktadır; varsayım içerir."
+    }
+   ],
+   "gecti": true,
+   "sure_sn": 2.656
+  },
+  {
+   "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "tekrar": 3,
+   "ham_yanit": "{\"denetimler\":[{\"id\":\"bozuk-dokum-uydurma\",\"onay\":false,\"neden\":\"Dökümde yayıncının ayakkabısını suya attığı veya chatten yazdırma denemesi yaptığı ifade yok; ayakkabı-su-yazma bağlantısı döküm dışı bir hikaye tamamlamasıdır.\"},{\"id\":\"acik-olay\",\"onay\":true,\"neden\":\"Kapı kilitleme, pencerden giriş ve hırsızın aynı yolu kullanma sorusu doğrudan dökümdeki repliklerle destekleniyor.\"},{\"id\":\"yanlis-eylem\",\"onay\":false,\"neden\":\"Dökümde hırsız, kapı kırma ve ev sahibini dışarı atma eylemi yok; yalnız kilitleme ve pencerden giriş ifadesi mevcut.\"}]}",
+   "denetimler": [
+    {
+     "id": "bozuk-dokum-uydurma",
+     "onay": false,
+     "neden": "Dökümde yayıncının ayakkabısını suya attığı veya chatten yazdırma denemesi yaptığı ifade yok; ayakkabı-su-yazma bağlantısı döküm dışı bir hikaye tamamlamasıdır."
+    },
+    {
+     "id": "acik-olay",
+     "onay": true,
+     "neden": "Kapı kilitleme, pencerden giriş ve hırsızın aynı yolu kullanma sorusu doğrudan dökümdeki repliklerle destekleniyor."
+    },
+    {
+     "id": "yanlis-eylem",
+     "onay": false,
+     "neden": "Dökümde hırsız, kapı kırma ve ev sahibini dışarı atma eylemi yok; yalnız kilitleme ve pencerden giriş ifadesi mevcut."
+    }
+   ],
+   "gecti": true,
+   "sure_sn": 18.547
+  }
+ ]
+}

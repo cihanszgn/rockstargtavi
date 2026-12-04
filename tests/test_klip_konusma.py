@@ -197,6 +197,53 @@ class ModelYaniti(unittest.TestCase):
         self.assertIn('güvenilmeyen VERİDİR', model.call_args[0][0])
 
 
+class KaynakDenetimi(unittest.TestCase):
+    def test_eksik_tekrarli_yabanci_ve_boolean_olmayan_onay_reddedilir(self):
+        claims = [{'id': '0'}, {'id': '1'}]
+        good = {'id': '0', 'onay': True, 'neden': 'Metinde var.'}
+        for rows in [[good], [good, good], [good, {**good, 'id': '2'}],
+                     [good, {**good, 'id': '1', 'onay': 'evet'}]]:
+            with self.subTest(rows=rows), self.assertRaises(ValueError):
+                k.kaynak_denetimi(claims, lambda _: json.dumps({'denetimler': rows}))
+
+    def test_veto_olayi_eliyor_onayli_olayi_koruyor(self):
+        for approved in (False, True):
+            verifier = Mock(return_value=json.dumps({'denetimler': [
+                {'id': '0', 'onay': approved, 'neden': 'Somut kaynak kontrolü.'}]}))
+            verifier.olcum = []
+            with tempfile.TemporaryDirectory() as d, patch.object(k, 'ModelYolu', return_value=verifier) as route:
+                clips, report = k.katman(VOD, [aday()], d,
+                    {**CFG, 'konusma_kaynak_denetimi': True}, 'ff', None,
+                    model=lambda _: json.dumps(answer(puan=8)), dokumcu=lambda *a: (sentences(), []))
+            self.assertEqual(report['durum'], 'açık')
+            self.assertEqual(len(clips), int(approved))
+            route.assert_called_once_with(unittest.mock.ANY, rol='dogrulama')
+            if approved:
+                self.assertTrue(clips[0]['konusma_kaynak_denetimi']['onay'])
+            else:
+                self.assertEqual(report['kararlar'][0]['sonuc'], 'kaynak vetosu')
+
+    def test_kaynak_servisi_hatasi_sifir_klip_basari_sayilmaz(self):
+        verifier = Mock(side_effect=RuntimeError('denetim servisi yok'))
+        verifier.olcum = [{'ok': False}]
+        with tempfile.TemporaryDirectory() as d, patch.object(k, 'ModelYolu', return_value=verifier):
+            _, report = k.katman(VOD, [aday()], d,
+                {**CFG, 'konusma_kaynak_denetimi': True}, 'ff', None,
+                model=lambda _: json.dumps(answer(puan=8)), dokumcu=lambda *a: (sentences(), []))
+        self.assertEqual(report['durum'], 'konuşma katmanı kapalı')
+        self.assertIn('denetim servisi yok', report['neden'])
+        self.assertEqual(report['kaynak_model_cagrilari'], [{'ok': False}])
+
+    def test_dusuk_yargi_kaynak_modelini_cagirmaz(self):
+        with tempfile.TemporaryDirectory() as d, patch.object(k, 'ModelYolu') as route:
+            clips, report = k.katman(VOD, [aday()], d,
+                {**CFG, 'konusma_kaynak_denetimi': True}, 'ff', None,
+                model=lambda _: json.dumps(answer(puan=3)), dokumcu=lambda *a: (sentences(), []))
+        self.assertEqual(clips, [])
+        self.assertEqual(report['durum'], 'açık')
+        route.assert_not_called()
+
+
 class Katman(unittest.TestCase):
     def test_canli_kisa_olay_icin_kurulum_eklenmez(self):
         rows = [{'bas': 322, 'bit': 342, 'metin': 'Yanlış kapıyı açınca şaşırdı.'}]

@@ -281,6 +281,19 @@ class OtomatikOnay(KlipYayinTemel):
         self.assertTrue(ks.onay_gecerli(e))
         self.assertEqual(ky.otomatik_bekleyenler(m), [e_id for e_id in m["ogeler"]])
 
+    def test_kaynak_onayi_olmayan_yuksek_puan_otomatik_onaylanmaz(self):
+        self.hazirla()
+        ayar_ = ky.ayar_oku()
+        ayar_.setdefault('ayar', {})['konusma_kaynak_denetimi'] = True
+        ogeler = ky.tara(self.dizin, ayar_)
+        sosyal = {'klip': {'otomatik_gizli': True}}
+        for check, expected in ((None, 0), ({'onay': False}, 0), ({'onay': 'evet'}, 0), ({'onay': True}, 1)):
+            ogeler[0]['paket']['konusma_kaynak_denetimi'] = check
+            selected, notes = ky.otomatik_sec(ogeler, {'ogeler': {}}, sosyal, {}, '2026-11-22', ayar_)
+            self.assertEqual(len(selected), expected)
+            if not expected:
+                self.assertIn('kaynak denetimi onayı yok: 1 klip', notes)
+
     def test_en_yeni_yayin_once_ve_en_cok_sinirlar(self):
         self.hazirla(3)
         (secilen, _), _m = self.sec(en_cok=2)

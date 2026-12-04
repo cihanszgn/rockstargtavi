@@ -36,8 +36,12 @@ def json_al(raw):
 
 
 def spec_icin(model, ayar):
-    return {'ad': model, 'tur': 'nvidia', 'temperature': ayar['temperature'], 'top_p': ayar['top_p'],
+    spec = {'ad': model, 'tur': 'nvidia', 'temperature': ayar['temperature'], 'top_p': ayar['top_p'],
             'max_tokens': ayar['max_tokens']}
+    for name in ('stream', 'chat_template_kwargs', 'reasoning_effort', 'reasoning_budget'):
+        if name in ayar:
+            spec[name] = ayar[name]
+    return spec
 
 
 class CagriKaydi:
@@ -156,7 +160,7 @@ def klipler_olc(case, model):
            'klip_aciklama_yazi': False, 'kisa_ad': 'Yayıncı'}
     answers = kk.toplu_yargi(klip_satirlari(case), model, ROOT / '.git' / 'model-benchmark', cfg, tarama=False)
     ids = [x['id'] for x in case['pencereler']]
-    scores, schema = {}, True
+    scores, schema, empty = {}, True, set()
     bos = 0
     for i, oid in enumerate(ids):
         answer = answers[i] if i < len(answers) else None
@@ -166,6 +170,7 @@ def klipler_olc(case, model):
         elif not answer:
             # Üretim şemasında olay yoksa boş anlar geçerlidir; komik örnekte bu yanlış negatiftir.
             bos += 1
+            empty.add(oid)
             scores[oid] = None
         else:
             scores[oid] = answer[0]['puan']
@@ -174,12 +179,12 @@ def klipler_olc(case, model):
     for oid in ids:
         score = scores[oid]
         # Olaysız örnekte boş anlar doğru reddir; komik/sınırda örnekte ise yanlış negatif.
-        correct[oid] = (score is None and expected[oid][1] <= 5) or (
+        correct[oid] = (oid in empty and expected[oid][1] <= 5) or (
             isinstance(score, (int, float)) and expected[oid][0] <= score <= expected[oid][1])
     false_positive = sum(isinstance(scores[oid], (int, float)) and scores[oid] >= 6 for oid in ('teknik', 'oynanis'))
     false_negative = int(not correct['komik'])
     return {'sema': schema, 'puanlar': scores, 'beklenen_araliklar': correct, 'bos_anlar': bos,
-            'dogru_bos_red': sum(scores[oid] is None and correct[oid] for oid in ('teknik', 'oynanis')),
+            'dogru_bos_red': sum(oid in empty and correct[oid] for oid in ('teknik', 'oynanis')),
             'mundane_yanlis_pozitif': false_positive, 'komik_yanlis_negatif': false_negative,
             'gecti': bool(schema and all(correct.values()))}
 
@@ -220,7 +225,7 @@ def calistir(model, role, tekrar, config):
     start = time.monotonic()
     recorder = CagriKaydi(model, config['ayarlar'])
     result = {'model': model, 'rol': role, 'tekrar': tekrar,
-              'ayarlar': {k: config['ayarlar'][k] for k in ('temperature', 'top_p', 'max_tokens', 'zaman_asimi')}}
+              'ayarlar': dict(config['ayarlar'])}
     try:
         result['olcum'] = olc(role, config[role], recorder)
     except Exception as exc:

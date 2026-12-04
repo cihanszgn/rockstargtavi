@@ -59,6 +59,7 @@ class KlipYayinTemel(unittest.TestCase):
         self.addCleanup(self.gecici.cleanup)
 
     def paket_yaz(self, klasor="eraycan-20261112-aaa", ad="klip-01", mp4=None, **ek):
+        ek.setdefault('konusma_kaynak_denetimi', {'onay': True, 'neden': 'Test kaynağı doğrulandı.'})
         k = self.dizin / "cikti" / klasor
         k.mkdir(parents=True, exist_ok=True)
         (k / f"{ad}.json").write_text(json.dumps(paket(ad, **ek), ensure_ascii=False), encoding="utf-8")

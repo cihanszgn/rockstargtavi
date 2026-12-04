@@ -148,5 +148,46 @@
     "durum": "tamamlanmadi",
     "kanit": "otomasyon/benchmark-sonuc/nvidia-canli-klip-20261204.json",
     "not": "Three real transcript batches timed out at 180 seconds under initial settings; clip selection remains provisional pending bounded reasoning and real-input validation."
+  },
+  "klip_akis_karari": {
+    "zaman": "2026-12-04T14:49:42.568274+00:00",
+    "durum": "uretim-ayari-kuruldu; gercek-gizli-yukleme-dogrulamasi-bekliyor",
+    "ham_kanitlar_sha256": {
+      "nvidia-gercek-rol-20261204.json": "3bdf0248cf43789e2acab247a9792eb4fb1832c86cec57b059547c108cc468e8",
+      "nvidia-ultra-butce-20261204.json": "f934dfbf5bbd0c208ea072b71f2140f94c94dd45f42f906c0fa93e7023f0cb0e",
+      "nvidia-duzeltilmis-sema-20261204.json": "fc6d85e22b835bf8c3764542c67e06284f20a5ab315bce0f78a34786350fa795",
+      "nvidia-gercek-akis-20261204.json": "0363a681c3f8888e34e57170e0f1823851e429b7786b141597be51873b88bedf",
+      "nvidia-gercek-akis-sinirli-20261204.json": "30623dec4f256089a4ce0aeb3d4f64040485ca84af7d7235f975c6902dbd421b",
+      "nvidia-final-akis-klipler-20261204.json": "20a66d2b5e29069e2080e707d7becbbdc8f3b667f5a6c4aa9f6618eaf52c5785",
+      "nvidia-kararli-akis-klipler-20261204.json": "f539cb3d7b07300d082f9bdf58ecc315fa0d4aa0b9e0ebc4883150c530fd94e3",
+      "nvidia-canli-akis-klip-20261204.json": "5827b4c5979ea2ff203f061f5210ecefa6c8531d2bfbf352451e294e6e0697d6",
+      "nvidia-klip-kaynak-20261204.json": "cef89b8a0475b1d4634692058007cba55bab016de4b09170a78bc639581cef25",
+      "nvidia-kaynak-canli-katman-20261204.json": "cce2955db60b964caccdf2a53746134843eeda1792f22b7f0a7ccb703799c3f1"
+    },
+    "tum_adaylar": "İlk 12 genel amaçlı modelin tamamı, düzeltilmiş üretim şeması ve aynı iki gerçek pencereyle tekrar ölçüldü. Süre sınırı olmayan deneme 4/12 aşamasında durdurulup neden kaydedildi; tamamlanan ölçüm ayrı sinirli dosyadadır.",
+    "ayarlar": {
+      "temperature": 0.1,
+      "max_tokens": 16384,
+      "stream": true,
+      "zaman_asimi": 300,
+      "ag_denemesi": 2
+    },
+    "klipler": {
+      "birincil": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "yedek": [],
+      "tekrar": "Sabit sentetik 4 örnekte 3 tekrarın 2 tanesi tüm aralıkları geçti; birinde gerçek komik örneği 7 verip kaçırdı. Super VL 0/3, MiniMax 0/2. Ultra kusursuz değildir; temkinli yanlış negatif ölçüldü.",
+      "gercek": "Dokuz gerçek klip denemesinde bir üçlü 429 aldı; altı yanıt şemayı geçti. Bir adet 8 puanlı yargı bozuk ASR metninden olmayan bir olay uydurdu. Bu yüzden tek model kararı otomatik yayına yetmez."
+    },
+    "kaynak_denetimi": {
+      "birincil": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+      "yedek": [
+        "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+      ],
+      "olcum": "Her iki model, biri gerçek bozuk-ASR uydurması, biri açık mantık çelişkisi, biri uydurulmuş eylem olan aynı üç örneği 3/3 tekrarda doğru ayırdı. Bolt yaklaşık 2.7 sn, Super VL 15–19 sn; eşit doğrulukta hızlı olan öne alındı.",
+      "butunlesme": "Gerçek 8 puanlı yanlış olay, üretim katmanında önceden kaydedilmiş yargı tekrar oynatılıp canlı Bolt çağrısıyla kaynak vetosu aldı. Puan ve üretim dosyaları elle değiştirilmedi.",
+      "kapi": "Anlaşılır ve seçime girebilecek bütün yargılar kaynak denetimine gider. Eksik/yanlış ID, string onay, servis hatası kapalı katman olur. Paket kaynak onayı olmadan otomatik gizli yüklemeye alınmaz."
+    },
+    "diger_roller": "Haber, genel kaynak denetimi ve sosyal metin önceki bağımsız rol ölçümlerini kullanır. Kimi kalıcı varsayılan değildir.",
+    "sinirlar": "Gerçek gizli YouTube yüklemesi henüz bu kararın kanıtı değildir. Kalite eşikleri, tazelik, günlük sınır ve private görünürlüğü korunur. 429 gözlemi kota panosuna yazıldı. Başarısız veya durdurulan ölçümler saklandı."
   }
 }

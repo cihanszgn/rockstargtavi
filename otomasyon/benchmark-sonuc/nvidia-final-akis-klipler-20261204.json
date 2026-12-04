@@ -1,0 +1,247 @@
+{
+  "surum": 1,
+  "baslangic": "2026-12-04T14:28:14.278531+00:00",
+  "bitis": "2026-12-04T14:32:40.037439+00:00",
+  "ayar_dosyasi": "C:\\Cihan.Ai\\.scratch\\nvidia-akis-ayar.json",
+  "ayarlar": {
+    "temperature": 0.1,
+    "top_p": null,
+    "max_tokens": 16384,
+    "zaman_asimi": 300,
+    "ag_denemesi": 1,
+    "eszamanli": 2,
+    "stream": true
+  },
+  "tekrar": 2,
+  "modeller": [
+    "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "nvidia/minimaxai/minimax-m3.1-flash"
+  ],
+  "roller": [
+    "klipler"
+  ],
+  "dislananlar": [
+    {
+      "ad": "nvidia/nvidia/riva-translate-4b-instruct-v2",
+      "neden": "yalnız çeviri uzmanı"
+    },
+    {
+      "ad": "nvidia/nvidia/ising-calibration-1.5-31b",
+      "neden": "yalnız kalibrasyon uzmanı"
+    },
+    {
+      "ad": "nvidia/nvidia/nemotron-3.5-content-safety",
+      "neden": "yalnız içerik güvenliği uzmanı"
+    },
+    {
+      "ad": "nvidia/nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+      "neden": "yalnız güvenlik koruması uzmanı"
+    },
+    {
+      "ad": "nvidia/google/google-paligemma",
+      "neden": "görsel-dil uzmanı; bu metin rollerinin genel amaçlı adayı değil"
+    }
+  ],
+  "sonuclar": [
+    {
+      "model": "nvidia/minimaxai/minimax-m3.1-flash",
+      "rol": "klipler",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 16384,
+        "zaman_asimi": 300,
+        "ag_denemesi": 1,
+        "eszamanli": 2,
+        "stream": true
+      },
+      "olcum": {
+        "sema": true,
+        "puanlar": {
+          "komik": 7,
+          "teknik": 3,
+          "oynanis": 3,
+          "sinirda": 8
+        },
+        "beklenen_araliklar": {
+          "komik": false,
+          "teknik": true,
+          "oynanis": true,
+          "sinirda": false
+        },
+        "bos_anlar": 0,
+        "dogru_bos_red": 0,
+        "mundane_yanlis_pozitif": 0,
+        "komik_yanlis_negatif": 1,
+        "gecti": false
+      },
+      "sure_sn": 186.907,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 186.907,
+          "ham_yanit": "{\"pencereler\":[{\"id\":0,\"anlar\":[{\"puan\":7,\"gerekce\":\"\\\"Az önce pencereden girdim\\\" itirafı, \\\"Hırsız gelirse pencereyi kullanamayacak\\\" absürt mantığıyla espriye dönüşüyor; bağlam gerektirmiyor ama ilk 3 saniyedeki kanca zayıf olduğu için 8'e çıkmıyor.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Kapıyı kilitleyen kişinin az önce pencereden girmiş olması, hırsızı engelleme gerekçesiyle absürt bir espriye dönüşüyor.\"}]},{\"id\":1,\"anlar\":[{\"puan\":3,\"gerekce\":\"\\\"İnternet bağlantısı kesildi\\\" ve \\\"Bağlantı geri geldi\\\" sadece teknik sorunun çözümünü anlatıyor; komik bir dönüş veya espri yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":3,\"baslik\":\"İnternet bağlantısı kesildikten sonra modem yeniden başlatılıp bağlantı geri getiriliyor.\"}]},{\"id\":2,\"anlar\":[{\"puan\":3,\"gerekce\":\"\\\"Birini vurdum\\\", \\\"Diğeri kaçtı\\\" ve \\\"Bölgeyi temizledik\\\" sıradan oynanış anlatımı; şaşırtıcı sonuç ya da espri yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":3,\"baslik\":\"Oyunda soldan gelen iki kişiden biri vuruluyor, diğeri kaçtığı için bölge temizlenmiş oluyor.\"}]},{\"id\":3,\"anlar\":[{\"puan\":8,\"gerekce\":\"İlk 3 saniyedeki \\\"Bu sandıktan kesin efsanevi çıkacak\\\" merak uyandırıyor; \\\"Sandıktan yine aynı beyaz çorap çıktı\\\" beklentiyi bozup \\\"Demek ki çorap koleksiyonu yapıyoruz\\\" ve \\\"Üçüncü çifti tamamladın\\\" net espriyle kapanıyor.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Efsanevi çıkacağı söylenen sandıktan yine beyaz çorap çıkıyor ve üçüncü çorap çifti tamamlanıyor.\"}]}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"pencereler\":[{\"id\":0,\"anlar\":[{\"puan\":7,\"gerekce\":\"\\\"Az önce pencereden girdim\\\" itirafı, \\\"Hırsız gelirse pencereyi kullanamayacak\\\" absürt mantığıyla espriye dönüşüyor; bağlam gerektirmiyor ama ilk 3 saniyedeki kanca zayıf olduğu için 8'e çıkmıyor.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Kapıyı kilitleyen kişinin az önce pencereden girmiş olması, hırsızı engelleme gerekçesiyle absürt bir espriye dönüşüyor.\"}]},{\"id\":1,\"anlar\":[{\"puan\":3,\"gerekce\":\"\\\"İnternet bağlantısı kesildi\\\" ve \\\"Bağlantı geri geldi\\\" sadece teknik sorunun çözümünü anlatıyor; komik bir dönüş veya espri yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":3,\"baslik\":\"İnternet bağlantısı kesildikten sonra modem yeniden başlatılıp bağlantı geri getiriliyor.\"}]},{\"id\":2,\"anlar\":[{\"puan\":3,\"gerekce\":\"\\\"Birini vurdum\\\", \\\"Diğeri kaçtı\\\" ve \\\"Bölgeyi temizledik\\\" sıradan oynanış anlatımı; şaşırtıcı sonuç ya da espri yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":3,\"baslik\":\"Oyunda soldan gelen iki kişiden biri vuruluyor, diğeri kaçtığı için bölge temizlenmiş oluyor.\"}]},{\"id\":3,\"anlar\":[{\"puan\":8,\"gerekce\":\"İlk 3 saniyedeki \\\"Bu sandıktan kesin efsanevi çıkacak\\\" merak uyandırıyor; \\\"Sandıktan yine aynı beyaz çorap çıktı\\\" beklentiyi bozup \\\"Demek ki çorap koleksiyonu yapıyoruz\\\" ve \\\"Üçüncü çifti tamamladın\\\" net espriyle kapanıyor.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Efsanevi çıkacağı söylenen sandıktan yine beyaz çorap çıkıyor ve üçüncü çorap çifti tamamlanıyor.\"}]}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/minimaxai/minimax-m3.1-flash",
+      "rol": "klipler",
+      "tekrar": 2,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 16384,
+        "zaman_asimi": 300,
+        "ag_denemesi": 1,
+        "eszamanli": 2,
+        "stream": true
+      },
+      "olcum": {
+        "sema": true,
+        "puanlar": {
+          "komik": 8,
+          "teknik": 3,
+          "oynanis": 3,
+          "sinirda": 8
+        },
+        "beklenen_araliklar": {
+          "komik": true,
+          "teknik": true,
+          "oynanis": true,
+          "sinirda": false
+        },
+        "bos_anlar": 0,
+        "dogru_bos_red": 0,
+        "mundane_yanlis_pozitif": 0,
+        "komik_yanlis_negatif": 0,
+        "gecti": false
+      },
+      "sure_sn": 197.453,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 197.453,
+          "ham_yanit": "{\"pencereler\":[{\"id\":0,\"anlar\":[{\"puan\":8,\"gerekce\":\"\\\"Kapıyı kilitledim, artık kimse giremez.\\\" ilk saniyelerde merak uyandırıyor; \\\"Az önce pencereden girdim.\\\" absürtlüğü kuruyor ve \\\"Hırsız gelirse pencereyi kullanamayacak.\\\" espriyi net biçimde kapatıyor. Bağlam bilmeyene de mantığı anlaşılıyor.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Pencereden girip kapıyı kilitleyen kişi, hırsızın da pencereden girebileceğini fark ediyor.\"}]},{\"id\":1,\"anlar\":[{\"puan\":3,\"gerekce\":\"Bağlantının kesilip modem yeniden başlatıldıktan sonra geri gelmesi sıradan bir teknik sorun ve çözümü; espri ya da beklenmedik dönüş yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":3,\"baslik\":\"İnternet bağlantısı kesildi, modem yeniden başlatılınca oyuna devam edildi.\"}]},{\"id\":2,\"anlar\":[{\"puan\":3,\"gerekce\":\"İki düşmandan birinin vurulup diğerinin kaçması ve bölgenin temizlenmesi sıradan oynanış anlatımı; komik dönüş veya espri yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":3,\"baslik\":\"Oyunda soldan gelen iki kişiden biri vuruldu, diğeri kaçınca bölge temizlendi.\"}]},{\"id\":3,\"anlar\":[{\"puan\":8,\"gerekce\":\"\\\"Bu sandıktan kesin efsanevi çıkacak.\\\" merak uyandırıyor; \\\"Sandıktan yine aynı beyaz çorap çıktı.\\\" beklentiyi tersine çeviriyor ve \\\"Demek ki çorap koleksiyonu yapıyoruz.\\\" kısa, net bir espriyle kapatıyor.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Efsanevi çıkacağını umulan sandıktan yine beyaz çorap çıkınca üçüncü çorap çifti tamamlandı.\"}]}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"pencereler\":[{\"id\":0,\"anlar\":[{\"puan\":8,\"gerekce\":\"\\\"Kapıyı kilitledim, artık kimse giremez.\\\" ilk saniyelerde merak uyandırıyor; \\\"Az önce pencereden girdim.\\\" absürtlüğü kuruyor ve \\\"Hırsız gelirse pencereyi kullanamayacak.\\\" espriyi net biçimde kapatıyor. Bağlam bilmeyene de mantığı anlaşılıyor.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Pencereden girip kapıyı kilitleyen kişi, hırsızın da pencereden girebileceğini fark ediyor.\"}]},{\"id\":1,\"anlar\":[{\"puan\":3,\"gerekce\":\"Bağlantının kesilip modem yeniden başlatıldıktan sonra geri gelmesi sıradan bir teknik sorun ve çözümü; espri ya da beklenmedik dönüş yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":3,\"baslik\":\"İnternet bağlantısı kesildi, modem yeniden başlatılınca oyuna devam edildi.\"}]},{\"id\":2,\"anlar\":[{\"puan\":3,\"gerekce\":\"İki düşmandan birinin vurulup diğerinin kaçması ve bölgenin temizlenmesi sıradan oynanış anlatımı; komik dönüş veya espri yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":3,\"baslik\":\"Oyunda soldan gelen iki kişiden biri vuruldu, diğeri kaçınca bölge temizlendi.\"}]},{\"id\":3,\"anlar\":[{\"puan\":8,\"gerekce\":\"\\\"Bu sandıktan kesin efsanevi çıkacak.\\\" merak uyandırıyor; \\\"Sandıktan yine aynı beyaz çorap çıktı.\\\" beklentiyi tersine çeviriyor ve \\\"Demek ki çorap koleksiyonu yapıyoruz.\\\" kısa, net bir espriyle kapatıyor.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Efsanevi çıkacağını umulan sandıktan yine beyaz çorap çıkınca üçüncü çorap çifti tamamlandı.\"}]}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "rol": "klipler",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 16384,
+        "zaman_asimi": 300,
+        "ag_denemesi": 1,
+        "eszamanli": 2,
+        "stream": true
+      },
+      "olcum": {
+        "sema": false,
+        "puanlar": {
+          "komik": null,
+          "teknik": null,
+          "oynanis": null,
+          "sinirda": null
+        },
+        "beklenen_araliklar": {
+          "komik": false,
+          "teknik": true,
+          "oynanis": true,
+          "sinirda": false
+        },
+        "bos_anlar": 0,
+        "dogru_bos_red": 2,
+        "mundane_yanlis_pozitif": 0,
+        "komik_yanlis_negatif": 1,
+        "gecti": false
+      },
+      "sure_sn": 0.235,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 0.235,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA HTTP 502: {\"type\":\"about:blank\",\"title\":\"Bad Gateway\",\"status\":502,\"detail\":\"Upstream request failed.\"}"
+        }
+      ],
+      "ham_yanitlar": [],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 0.235,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA HTTP 502: {\"type\":\"about:blank\",\"title\":\"Bad Gateway\",\"status\":502,\"detail\":\"Upstream request failed.\"}"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "rol": "klipler",
+      "tekrar": 2,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 16384,
+        "zaman_asimi": 300,
+        "ag_denemesi": 1,
+        "eszamanli": 2,
+        "stream": true
+      },
+      "olcum": {
+        "sema": true,
+        "puanlar": {
+          "komik": 8,
+          "teknik": 3,
+          "oynanis": 4,
+          "sinirda": 7
+        },
+        "beklenen_araliklar": {
+          "komik": true,
+          "teknik": true,
+          "oynanis": true,
+          "sinirda": true
+        },
+        "bos_anlar": 0,
+        "dogru_bos_red": 0,
+        "mundane_yanlis_pozitif": 0,
+        "komik_yanlis_negatif": 0,
+        "gecti": true
+      },
+      "sure_sn": 68.078,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 68.078,
+          "ham_yanit": "{\"pencereler\":[{\"id\":0,\"anlar\":[{\"puan\":8,\"gerekce\":\"Pencereden giren kişi kapıyı kilitledi ve hırsızın pencereyi kullanamasını istedi; \\\"Senin yüzünden evi hırsıza teslim ettim\\\" cümlesi, mantık hatasını ortaya koyarak bağlamsız da anlaşılır bir absürtlik oluşturur.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Pencereden giren kişi kapıyı kilitledi ve evi hırsıza teslim etti.\"}]},{\"id\":1,\"anlar\":[{\"puan\":3,\"gerekce\":\"İnternet kesildi, modem yeniden başlatıldı ve bağlantı düzeldi; teknik sorun çözümü, sıradan bir olay.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"İnternet bağlantısı kesildi ve modemi yeniden başlatarak düzeltildi.\"}]},{\"id\":2,\"anlar\":[{\"puan\":4,\"gerekce\":\"İki düşman görüldü, biri vurdu diğer kaçtı; sıradan oynanış ve bölge temizleme stratejisi.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Soldan gelen iki kişiden biri vurdu, diğeri kaçtı.\"}]},{\"id\":3,\"anlar\":[{\"puan\":7,\"gerekce\":\"Efsanevi eşya beklenildiği sandıktan tekrar aynı beyaz çorap çıkması ve çorap koleksiyonu yapılması, bağlamsız da anlaşılır eğlenceli bir tekrarlayan gag.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":3,\"baslik\":\"Sandıktan efsanevi yerine tekrar aynı beyaz çorap çıktı.\"}]}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"pencereler\":[{\"id\":0,\"anlar\":[{\"puan\":8,\"gerekce\":\"Pencereden giren kişi kapıyı kilitledi ve hırsızın pencereyi kullanamasını istedi; \\\"Senin yüzünden evi hırsıza teslim ettim\\\" cümlesi, mantık hatasını ortaya koyarak bağlamsız da anlaşılır bir absürtlik oluşturur.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Pencereden giren kişi kapıyı kilitledi ve evi hırsıza teslim etti.\"}]},{\"id\":1,\"anlar\":[{\"puan\":3,\"gerekce\":\"İnternet kesildi, modem yeniden başlatıldı ve bağlantı düzeldi; teknik sorun çözümü, sıradan bir olay.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"İnternet bağlantısı kesildi ve modemi yeniden başlatarak düzeltildi.\"}]},{\"id\":2,\"anlar\":[{\"puan\":4,\"gerekce\":\"İki düşman görüldü, biri vurdu diğer kaçtı; sıradan oynanış ve bölge temizleme stratejisi.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Soldan gelen iki kişiden biri vurdu, diğeri kaçtı.\"}]},{\"id\":3,\"anlar\":[{\"puan\":7,\"gerekce\":\"Efsanevi eşya beklenildiği sandıktan tekrar aynı beyaz çorap çıkması ve çorap koleksiyonu yapılması, bağlamsız da anlaşılır eğlenceli bir tekrarlayan gag.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":3,\"baslik\":\"Sandıktan efsanevi yerine tekrar aynı beyaz çorap çıktı.\"}]}]}"
+      ],
+      "hata_denemeleri": []
+    }
+  ]
+}

@@ -1368,6 +1368,18 @@ class KonusmaButunlesme(unittest.TestCase):
         self.assertEqual(paket['dokum_metni'], klip['dokum_metni'])
         self.assertIn(klip['konusma_baslik'].rstrip('.'), paket['aciklama'])
 
+    def test_kaynak_kontrolu_eklenince_eski_paket_yenilenir(self):
+        cfg = {**yk.AYAR_VARSAYILAN, 'konusma_kaynak_denetimi': True}
+        klip = {'klip_baslangic_sn': 100, 'klip_bitis_sn': 150,
+                'konusma_kaynak_denetimi': {'onay': True, 'neden': 'Olay dökümde açık.'}}
+        eski = {'klip_baslangic_sn': 100, 'klip_bitis_sn': 150, 'duzen': yk.duzen_imzasi(cfg)}
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d) / 'klip.json'
+            p.write_text(json.dumps(eski), encoding='utf-8')
+            self.assertFalse(yk.paket_guncel(p, klip, cfg))
+            p.write_text(json.dumps({**eski, 'konusma_kaynak_denetimi': klip['konusma_kaynak_denetimi']}), encoding='utf-8')
+            self.assertTrue(yk.paket_guncel(p, klip, cfg))
+
     def test_canli_cumle_uzatmasi_sonrasi_yarim_kesim_engellenir(self):
         cfg = dict(yk.AYAR_VARSAYILAN)
         klip = {'zirve_sn': 3000, 'zirve_dilimleri': [3000], 'puan': 80,

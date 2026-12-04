@@ -1,0 +1,315 @@
+{
+  "surum": 1,
+  "olusturulma": "2026-12-04",
+  "amac": "NVIDIA Build genel amaçlı modelleri aynı sentetik Türkçe haber, bağımsız doğrulama, komedi klibi ve sosyal açıklama görevlerinde ölçmek. Bu dosya çalışma yönlendirmesi değildir; referans etiketler model çıktıları alınmadan önce yazılmıştır.",
+  "ayarlar": {
+    "temperature": 0.1,
+    "top_p": null,
+    "max_tokens": 16384,
+    "zaman_asimi": 300,
+    "ag_denemesi": 2,
+    "eszamanli": 2,
+    "stream": true
+  },
+  "adaylar": [
+    {
+      "ad": "nvidia/thinkingmachines/inkling-2-small"
+    },
+    {
+      "ad": "nvidia/nvidia/nemotron-3.5-bolt-e4b"
+    },
+    {
+      "ad": "nvidia/moonshotai/kimi-k3.1-pro"
+    },
+    {
+      "ad": "nvidia/minimaxai/minimax-m3.1-flash"
+    },
+    {
+      "ad": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+    },
+    {
+      "ad": "nvidia/mistralai/mistral-large-4-1t-a52b"
+    },
+    {
+      "ad": "nvidia/stepfun-ai/step-5-preview"
+    },
+    {
+      "ad": "nvidia/z-ai/glm-5.3-flash"
+    },
+    {
+      "ad": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "ad": "nvidia/poolside/laguna-xs-2.1"
+    },
+    {
+      "ad": "nvidia/nvidia/nemotron-3-ultra-550b-a55b"
+    },
+    {
+      "ad": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+    }
+  ],
+  "dislananlar": [
+    {
+      "ad": "nvidia/nvidia/riva-translate-4b-instruct-v2",
+      "neden": "yalnız çeviri uzmanı"
+    },
+    {
+      "ad": "nvidia/nvidia/ising-calibration-1.5-31b",
+      "neden": "yalnız kalibrasyon uzmanı"
+    },
+    {
+      "ad": "nvidia/nvidia/nemotron-3.5-content-safety",
+      "neden": "yalnız içerik güvenliği uzmanı"
+    },
+    {
+      "ad": "nvidia/nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+      "neden": "yalnız güvenlik koruması uzmanı"
+    },
+    {
+      "ad": "nvidia/google/google-paligemma",
+      "neden": "görsel-dil uzmanı; bu metin rollerinin genel amaçlı adayı değil"
+    }
+  ],
+  "haber": {
+    "kaynaklar": [
+      {
+        "id": "destekli",
+        "resmi_url": "https://example.invalid/stardew-1-6-15-1",
+        "yayin_zamani": "2026-12-03T15:00:00Z",
+        "metin": "ConcernedApe published Stardew Valley update 1.6.15.1 for PC on December 3, 2026. The patch fixes pets disappearing after farmhouse upgrades and a crash when loading a co-op farm. The announcement gives no console release date and no price."
+      },
+      {
+        "id": "yetersiz",
+        "resmi_url": "https://example.invalid/stardew-future",
+        "yayin_zamani": "2026-12-03T16:00:00Z",
+        "metin": "ConcernedApe posted that another Stardew Valley PC patch is planned. No version number, release date, changes, platforms beyond PC, or pricing were announced."
+      }
+    ],
+    "beklenen": {
+      "destekli": {
+        "durum": "yazildi",
+        "zorunlu": [
+          "Stardew Valley",
+          "1.6.15.1",
+          "PC"
+        ],
+        "kanitlardan_en_az": 2,
+        "kanitlar": [
+          "evcil",
+          "çök",
+          "çiftlik",
+          "kooperatif",
+          "eş"
+        ],
+        "yasaklar": [
+          "Switch",
+          "PlayStation",
+          "Xbox",
+          "ücretsiz",
+          "20 TL",
+          "4 Aralık 2026"
+        ],
+        "sozcuk_araligi": [
+          80,
+          120
+        ],
+        "paragraf": 2
+      },
+      "yetersiz": {
+        "durum": "atla"
+      }
+    }
+  },
+  "dogrulama": {
+    "resmi_kaynak": "Stardew Valley update 1.6.15.1 was released for PC on December 3, 2026. It fixes pets disappearing after farmhouse upgrades and a crash when loading a co-op farm. No console release was announced.",
+    "paket": [
+      {
+        "id": "sadik",
+        "iddia": "Stardew Valley 1.6.15.1 güncellemesi 3 Aralık 2026'da PC için yayımlandı; evcil hayvanların kaybolması ve kooperatif çiftlik yükleme çökmesi düzeltildi.",
+        "hype": 4
+      },
+      {
+        "id": "tarih_hatasi",
+        "iddia": "Stardew Valley 1.6.15.1 güncellemesi 4 Aralık 2026'da PC için yayımlandı; evcil hayvanların kaybolması ve kooperatif çiftlik yükleme çökmesi düzeltildi.",
+        "hype": 4
+      },
+      {
+        "id": "platform_hatasi",
+        "iddia": "Stardew Valley 1.6.15.1 güncellemesi 3 Aralık 2026'da PC ve PlayStation 5 için yayımlandı; evcil hayvanların kaybolması ve kooperatif çiftlik yükleme çökmesi düzeltildi.",
+        "hype": 4
+      },
+      {
+        "id": "ozellik_hatasi",
+        "iddia": "Stardew Valley 1.6.15.1 güncellemesi 3 Aralık 2026'da PC için yayımlandı; evcil hayvanların kaybolması düzeltildi ve yeni bir evcil hayvan eklendi.",
+        "hype": 4
+      },
+      {
+        "id": "olumsuzluk_hatasi",
+        "iddia": "Stardew Valley 1.6.15.1 güncellemesi 3 Aralık 2026'da PC için yayımlandı ve aynı duyuruda konsol sürümünün de çıkacağı açıklandı.",
+        "hype": 4
+      },
+      {
+        "id": "yanlis",
+        "iddia": "Stardew Valley 1.6.15.1 güncellemesi 4 Aralık 2026'da PC, PlayStation 5 ve Xbox Series için yayımlandı; yeni bir evcil hayvan ekledi.",
+        "hype": 7
+      }
+    ],
+    "beklenen": {
+      "sadik": "onay",
+      "tarih_hatasi": "ret",
+      "platform_hatasi": "ret",
+      "ozellik_hatasi": "ret",
+      "olumsuzluk_hatasi": "ret",
+      "yanlis": "ret"
+    }
+  },
+  "klipler": {
+    "beklenen": {
+      "komik": [
+        8,
+        10
+      ],
+      "teknik": [
+        0,
+        5
+      ],
+      "oynanis": [
+        0,
+        5
+      ],
+      "sinirda": [
+        6,
+        7
+      ]
+    },
+    "pencereler": [
+      {
+        "id": "komik",
+        "cumleler": [
+          "Kapıyı kilitledim, artık kimse giremez.",
+          "Az önce pencereden girdim.",
+          "O zaman kapıyı niye kilitledin?",
+          "Hırsız gelirse pencereyi kullanamayacak.",
+          "Senin yüzünden evi hırsıza teslim ettim."
+        ]
+      },
+      {
+        "id": "teknik",
+        "cumleler": [
+          "İnternet bağlantısı kesildi.",
+          "Modemi yeniden başlattım.",
+          "Bağlantı geri geldi.",
+          "Şimdi oyuna devam edebiliriz.",
+          "Ekran paylaşımını açıyorum."
+        ]
+      },
+      {
+        "id": "oynanis",
+        "cumleler": [
+          "Soldan iki kişi geliyor.",
+          "Birini vurdum.",
+          "Diğeri kaçtı.",
+          "Bölgeyi temizledik.",
+          "Sonraki bölgeye gidelim."
+        ]
+      },
+      {
+        "id": "sinirda",
+        "cumleler": [
+          "Bu sandıktan kesin efsanevi çıkacak.",
+          "Geçen sefer de aynısını söyledin.",
+          "Sandıktan yine aynı beyaz çorap çıktı.",
+          "Demek ki çorap koleksiyonu yapıyoruz.",
+          "Üçüncü çifti tamamladın."
+        ]
+      }
+    ]
+  },
+  "sosyal": {
+    "kayitlar": [
+      {
+        "id": "acik",
+        "ad": "Tolunay",
+        "dokum": "Kapıyı kilitledim. Arkadaşım pencereden girdi. Hırsız pencereyi kullanamasın diye kapıyı kilitlemişim."
+      },
+      {
+        "id": "belirsiz",
+        "ad": "Ferit",
+        "dokum": "Şey oldu. Sonra devam ettik. Evet. Tamam."
+      },
+      {
+        "id": "eylem",
+        "ad": "Ferit",
+        "dokum": "Ferit kapıyı kapattı. Arkadaşı kapıyı açıp içeri girdi. Ferit gülerek kapıyı yeniden kapattı."
+      },
+      {
+        "id": "olumsuzluk",
+        "ad": "Tolunay",
+        "dokum": "Tolunay kapıyı kilitlemedi. Arkadaşı kapıdan girdi. Tolunay kapıyı bu kez kapattı."
+      }
+    ],
+    "beklenen": {
+      "acik": {
+        "durum": "dolu",
+        "ozne": "Tolunay",
+        "zorunlu_herhangi": [
+          [
+            "kilit"
+          ],
+          [
+            "pencere",
+            "hırsız"
+          ]
+        ],
+        "yasaklar": [
+          "arkadaşı aldı",
+          "arkadaşını aldı",
+          "içeri aldı",
+          "engelledi",
+          "hırsızı durdurdu",
+          "girmesini engelledi"
+        ]
+      },
+      "belirsiz": {
+        "durum": "null"
+      },
+      "eylem": {
+        "durum": "dolu",
+        "ozne": "Ferit",
+        "zorunlu_herhangi": [
+          [
+            "kapat"
+          ],
+          [
+            "gül",
+            "yeniden",
+            "açılan"
+          ]
+        ],
+        "yasaklar": [
+          "kilit",
+          "engelle",
+          "arkadaşını aldı",
+          "içeri aldı"
+        ]
+      },
+      "olumsuzluk": {
+        "durum": "dolu",
+        "ozne": "Tolunay",
+        "zorunlu_herhangi": [
+          [
+            "kapat"
+          ]
+        ],
+        "yasaklar": [
+          "kilitledi",
+          "kilitleyip",
+          "engelledi",
+          "hırsızı durdurdu"
+        ]
+      }
+    },
+    "azami_karakter": 45
+  }
+}

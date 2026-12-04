@@ -1385,6 +1385,7 @@ def paket_json(vod: dict, klip: dict, mp4: pathlib.Path, dogrulama: dict, ayar: 
         'sohbet_puani': klip.get('sohbet_puani', klip['puan']),
         'konusma_puani': klip.get('konusma_puani'),
         'konusma_gerekce': klip.get('konusma_gerekce'),
+        'konusma_kaynak_denetimi': klip.get('konusma_kaynak_denetimi'),
         'dokum_metni': klip.get('dokum_metni'),
         'konusma_plan_araligi': klip.get('konusma_plan_araligi'),
         'aday_kaynaklari': klip.get('kaynaklar', ['sohbet']),
@@ -2144,6 +2145,8 @@ def paket_guncel(paket: pathlib.Path, klip: dict, ayar: dict) -> bool:
     try:
         eski = json.loads(paket.read_text(encoding='utf-8'))
     except (OSError, ValueError):
+        return False
+    if ayar.get('konusma_kaynak_denetimi') and eski.get('konusma_kaynak_denetimi') != klip.get('konusma_kaynak_denetimi'):
         return False
     if klip.get('konusma_plan_araligi'):
         return eski.get('konusma_plan_araligi') == klip['konusma_plan_araligi'] and eski.get('duzen') == duzen_imzasi(ayar, klip_aciklamasi(klip, ayar))

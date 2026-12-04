@@ -1680,6 +1680,7 @@ def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, 
     dusuk_icerik_sayisi = 0
     zayif_sayisi = 0
     jenerik_sayisi = 0
+    kaynaksiz_sayisi = 0
     adaylar: list[tuple[float, float, dict]] = []
     sablonlar = derleme.sablon_listesi()
     for o in ogeler:
@@ -1701,6 +1702,11 @@ def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, 
         if (o.get("platformlar") or {}).get("youtube") is False:
             continue
         paket = o.get("paket") or {}
+        if (ayar.get('ayar') or {}).get('konusma_kaynak_denetimi'):
+            denetim = paket.get('konusma_kaynak_denetimi')
+            if not isinstance(denetim, dict) or denetim.get('onay') is not True:
+                kaynaksiz_sayisi += 1
+                continue
         icerik = paket.get("konusma_puani")
         if type(icerik) not in (int, float) or not k["otomatik_min_konusma_puani"] <= icerik <= 10:
             dusuk_icerik_sayisi += 1
@@ -1737,6 +1743,8 @@ def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, 
         hak -= 1
     if dusuk_icerik_sayisi:
         notlar.append(f"içerik puanı düşük/yok: {dusuk_icerik_sayisi} klip")
+    if kaynaksiz_sayisi:
+        notlar.append(f"kaynak denetimi onayı yok: {kaynaksiz_sayisi} klip")
     if zayif_sayisi:
         notlar.append(f"{zayif_sayisi} klip izleyici tepkisi zayıf olduğu için (sohbet puanı < {k['otomatik_min_sohbet_puani']}) "
                       "otomatik akışa alınmadı")

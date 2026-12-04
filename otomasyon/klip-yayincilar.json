@@ -81,6 +81,7 @@
     "konusma_yargi_model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
     "konusma_model_ayari": "otomasyon/klip-modeller.json",
     "konusma_bulut": true,
+    "konusma_kaynak_denetimi": true,
     "konusma_sosyal_ayri": true,
     "klip_aciklama_yazi": true,
     "klip_aciklama_stil": "B",
