@@ -8,6 +8,7 @@
       "tur": "nvidia",
       "temperature": 0.1,
       "max_tokens": 16384,
+      "stream": true,
       "zaman_asimi": 900
     },
     {
@@ -15,6 +16,7 @@
       "tur": "nvidia",
       "temperature": 0.1,
       "max_tokens": 16384,
+      "stream": true,
       "zaman_asimi": 900
     }
   ],

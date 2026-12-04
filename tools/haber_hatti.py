@@ -484,6 +484,37 @@ def model_json(raw):
     return data
 
 
+def nvidia_akiskan(response):
+    """NIM SSE parçalarını birleştir; yarım bağlantıyı tamamlanmış üretim sayma."""
+    parts, completed = [], False
+    for raw_line in response:
+        line = raw_line.decode('utf-8', 'replace').strip() if isinstance(raw_line, bytes) else raw_line.strip()
+        if not line.startswith('data:'):
+            continue
+        event = line[5:].strip()
+        if event == '[DONE]':
+            completed = True
+            break
+        data = json.loads(event)
+        if data.get('error'):
+            raise RuntimeError('NVIDIA akış hatası: ' + str(data['error'])[:1200])
+        for choice in data.get('choices') or []:
+            content = (choice.get('delta') or {}).get('content')
+            if isinstance(content, list):
+                content = ''.join(part.get('text', '') for part in content if isinstance(part, dict))
+            if isinstance(content, str):
+                parts.append(content)
+            if choice.get('finish_reason') == 'length':
+                raise ValueError('NVIDIA çıktısı token sınırında kesildi')
+            completed |= choice.get('finish_reason') is not None
+    content = ''.join(parts)
+    if not completed:
+        raise RuntimeError('NVIDIA akışı tamamlanmadan kesildi')
+    if not content.strip():
+        raise RuntimeError('NVIDIA boş metin yanıtı döndürdü')
+    return content.strip()
+
+
 def nvidia_tek(spec, prompt, timeout=180):
     """NVIDIA Build'in OpenAI uyumlu tek-metin çağrısı; anahtar yalnız süreç ortamından alınır."""
     key_name = spec.get('api_key_env', 'NVIDIA_API_KEY')
@@ -497,7 +528,7 @@ def nvidia_tek(spec, prompt, timeout=180):
         'messages': [{'role': 'user', 'content': prompt}],
         'temperature': spec.get('temperature', 0.1),
         'max_tokens': spec.get('max_tokens', 4096),
-        'stream': False,
+        'stream': bool(spec.get('stream', False)),
     }
     if spec.get('top_p') is not None:
         payload['top_p'] = spec['top_p']
@@ -514,10 +545,11 @@ def nvidia_tek(spec, prompt, timeout=180):
         base.rstrip('/') + '/chat/completions',
         data=json.dumps(payload, ensure_ascii=False).encode('utf-8'),
         headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key,
-                 'Accept': 'application/json', 'User-Agent': 'ctrl-agame-haber-hatti/1'})
+                 'Accept': 'text/event-stream' if payload['stream'] else 'application/json',
+                 'User-Agent': 'ctrl-agame-haber-hatti/1'})
     try:
         with urllib.request.urlopen(request, timeout=max(1, timeout)) as response:
-            data = json.load(response)
+            data = nvidia_akiskan(response) if payload['stream'] else json.load(response)
     except urllib.error.HTTPError as exc:
         try:
             detail = exc.read(1200).decode('utf-8', 'replace')
@@ -529,6 +561,8 @@ def nvidia_tek(spec, prompt, timeout=180):
         raise RuntimeError(message) from exc
     except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
         raise RuntimeError(f'NVIDIA çağrısı başarısız: {exc}') from exc
+    if payload['stream']:
+        return data
     try:
         content = data['choices'][0]['message']['content']
     except (KeyError, IndexError, TypeError) as exc:

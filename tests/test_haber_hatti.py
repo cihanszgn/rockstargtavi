@@ -215,6 +215,22 @@ class HatTests(unittest.TestCase):
         self.assertEqual(body['reasoning_budget'], 1024)
         self.assertEqual(request.call_args.kwargs['timeout'], 180)
 
+    def test_nvidia_adapter_collects_completed_sse_stream(self):
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.__iter__.return_value = iter([
+            b'data: {"choices":[{"delta":{"content":"{\\"ok\\":"},"finish_reason":null}]}\n',
+            b'data: {"choices":[{"delta":{"content":"true}"},"finish_reason":"stop"}]}\n',
+            b'data: [DONE]\n',
+        ])
+        spec = {'ad': 'nvidia/test', 'tur': 'nvidia', 'stream': True}
+        with patch.dict('os.environ', {'NVIDIA_API_KEY': 'secret'}), \
+                patch.object(h.urllib.request, 'urlopen', return_value=response) as request:
+            self.assertEqual(h.nvidia_tek(spec, 'prompt'), '{"ok":true}')
+        body = json.loads(request.call_args.args[0].data)
+        self.assertTrue(body['stream'])
+        self.assertEqual(request.call_args.args[0].headers['Accept'], 'text/event-stream')
+
     def test_nvidia_adapter_missing_key_is_provider_unavailable(self):
         with patch.dict('os.environ', {}, clear=True), self.assertRaises(h.SaglayiciYok):
             h.nvidia_tek({'ad': 'nvidia/test', 'tur': 'nvidia'}, 'prompt')
