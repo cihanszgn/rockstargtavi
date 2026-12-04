@@ -1,53 +1,59 @@
 {
- "guncel": "2026-12-03T04:02:51Z",
+ "guncel": "2026-12-04T05:24:05Z",
  "epic": [
-  {
-   "baslik": "Bread and Fred",
-   "slug": "bread-and-fred-1db362",
-   "resim": "https://cdn1.epicgames.com/spt-assets/545b4dd8bb364c12b719268198a93ef3/bread-and-fred-3jnwn.jpg",
-   "baslangic": "2026-11-26T16:00:00.000Z",
-   "bitis": "2026-12-03T16:00:00.000Z",
-   "durum": "simdi",
-   "normal": 115.0,
-   "para": "TRY"
-  },
-  {
-   "baslik": "Firestone – Idle Clicker Online RPG",
-   "slug": "firestone-online-idle-rpg-bfd04b",
-   "resim": "https://cdn1.epicgames.com/spt-assets/69576a28f7154fe9a0dce97508da5163/firestone-online-idle-rpg-1inmf.jpg",
-   "baslangic": "2026-11-26T16:00:00.000Z",
-   "bitis": "2026-12-03T16:00:00.000Z",
-   "durum": "simdi",
-   "normal": 0.0,
-   "para": "TRY"
-  },
   {
    "baslik": "Strange Antiquities",
    "slug": "strange-antiquities-e37660",
    "resim": "https://cdn1.epicgames.com/spt-assets/d0e3b7c3690c485ca7a435d298262ab2/strange-antiquities-1kl5s.png",
    "baslangic": "2026-12-03T16:00:00.000Z",
    "bitis": "2026-12-10T16:00:00.000Z",
-   "durum": "yakinda",
+   "durum": "simdi",
    "normal": 249.0,
+   "para": "TRY"
+  },
+  {
+   "baslik": "Mystery Game 1 - Holiday Sale 2026",
+   "slug": "",
+   "resim": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+   "baslangic": "2026-12-10T16:00:00.000Z",
+   "bitis": "2026-12-17T16:00:00.000Z",
+   "durum": "yakinda",
+   "normal": 0.0,
    "para": "TRY"
   }
  ],
  "cheapshark": [
   {
-   "dealID": "%2F5DFE%2F2K%2FVul88oIaSEPBozm0YOSy8ep%2BifmrdL4J2o%3D",
-   "gameID": "261055",
-   "title": "Bread and Fred",
+   "dealID": "mwGjRgAKr%2B6Y4t8zH5Xt21dTTiIPRf5q%2BGP3IuI%2FuPU%3D",
+   "gameID": "308395",
+   "title": "Strange Antiquities",
    "storeID": "25",
    "salePrice": 0.0,
-   "normalPrice": 14.99,
+   "normalPrice": 17.99,
    "savings": 100.0,
-   "metacriticScore": 73,
-   "steamRatingText": "Mostly Positive",
-   "steamRatingPercent": 78,
-   "steamAppID": "1607680",
-   "releaseDate": 1684800000,
+   "metacriticScore": 81,
+   "steamRatingText": "Overwhelmingly Positive",
+   "steamRatingPercent": 95,
+   "steamAppID": "2885870",
+   "releaseDate": 1758067200,
    "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1607680/f5df5f261dc7c5c58bda1f1c3709fefa80d78466/capsule_231x87.jpg?t=1773071421"
+   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2885870/d21f711aacd73cf8aa99c7ec3c92f114afad8609/capsule_231x87.jpg?t=1794848784"
+  },
+  {
+   "dealID": "vn%2BMKU4AqNJy1C9Cs4nzi4lsmKiJqx4h4WTJ8yGGSbc%3D",
+   "gameID": "331788",
+   "title": "MAFIA HOTEL",
+   "storeID": "25",
+   "salePrice": 0.0,
+   "normalPrice": 1.99,
+   "savings": 100.0,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 1789603200,
+   "dealRating": 10.0,
+   "thumb": "https://cdn1.epicgames.com/spt-assets/f050bad3cfcd406f94bad85c0aa10177/mafia-hotel-8s83c.png"
   }
  ]
 }
