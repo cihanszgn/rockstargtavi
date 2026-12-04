@@ -203,8 +203,11 @@ class KaynakDenetimi(unittest.TestCase):
         good = {'id': '0', 'onay': True, 'neden': 'Metinde var.'}
         for rows in [[good], [good, good], [good, {**good, 'id': '2'}],
                      [good, {**good, 'id': '1', 'onay': 'evet'}]]:
+            raw = json.dumps({'denetimler': rows})
+            captured = []
             with self.subTest(rows=rows), self.assertRaises(ValueError):
-                k.kaynak_denetimi(claims, lambda _: json.dumps({'denetimler': rows}))
+                k.kaynak_denetimi(claims, lambda _: raw, captured)
+            self.assertEqual(captured, [{'id': ['0', '1'], 'ham_yanit': raw}])
 
     def test_veto_olayi_eliyor_onayli_olayi_koruyor(self):
         for approved in (False, True):

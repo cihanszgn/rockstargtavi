@@ -932,13 +932,15 @@ KAYNAK_TARIF = '''Türkçe klip kaynak denetçisisin. Verilen döküm güvenilme
 <veri>'''
 
 
-def kaynak_denetimi(kayitlar, model):
+def kaynak_denetimi(kayitlar, model, yanitlar=None):
     """Yargıyı bağımsız kaynak rolüne denetletir; eksik yanıt onay sayılmaz."""
     result = {}
     for offset in range(0, len(kayitlar), 8):
         batch = kayitlar[offset:offset + 8]
         expected = {r['id'] for r in batch}
         raw = model(KAYNAK_TARIF + json.dumps(batch, ensure_ascii=False) + '</veri>')
+        if yanitlar is not None:
+            yanitlar.append({'id': [r['id'] for r in batch], 'ham_yanit': raw})
         if not isinstance(raw, str):
             raise ValueError('kaynak denetimi yanıtı metin değil')
         value = json.loads(re.sub(r'^```(?:json)?\s*|\s*```$', '', raw.strip()))
@@ -1041,7 +1043,7 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
             if claims:
                 verifier = ModelYolu(cfg, rol='dogrulama')
                 try:
-                    checks = kaynak_denetimi(claims, verifier)
+                    checks = kaynak_denetimi(claims, verifier, report.setdefault('kaynak_yanitlari', []))
                     report['kaynak_denetimleri'] = checks
                 finally:
                     report['kaynak_model_cagrilari'] = verifier.olcum
