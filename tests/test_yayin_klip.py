@@ -1253,7 +1253,7 @@ class KonusmaButunlesme(unittest.TestCase):
         for fail_all in (False, True):
             cfg = {**yk.AYAR_VARSAYILAN, 'konusma': True}
             vod = {**sinyal_vod(), 'platform': 'kick', 'vod_id': 'kes-test', 'anahtar': 'kick:kes-test'}
-            result = {'ayar': cfg, 'klipler': [
+            result = {'ayar': cfg, 'konusma': {'durum': 'açık'}, 'klipler': [
                 {'no':i,'zirve_sn':p,'zirve_zaman':str(p),'puan':80,
                  'klip_baslangic_sn':p-20,'klip_bitis_sn':p+22} for i,p in [(1,3000),(2,5000)]]}
             def cut(v,c,path,*args):
@@ -1872,6 +1872,34 @@ class KickWebApiTesti(unittest.TestCase):
             with self.assertRaisesRegex(yk.KlipHatasi, '405'):
                 yk.http_metin('https://kick.com/api/v1/video/x', deneme=8)
         self.assertEqual(len(cagri), 1)
+
+
+class OtomatikHataDurumu(unittest.TestCase):
+    def test_konusma_denetimi_yoksa_puansiz_video_uretilmez(self):
+        sonuc = {'ayar': {'konusma': True}, 'konusma': {
+            'durum': 'konuşma katmanı kapalı', 'neden': 'model zaman aşımı'}}
+        with patch.object(yk, 'analiz_komutu', return_value=({}, sonuc)), \
+                patch.object(yk, 'ffmpeg_bul') as ff:
+            with self.assertRaisesRegex(yk.KlipHatasi, 'model zaman aşımı'):
+                yk.kes_komutu('kick:x', pathlib.Path('unused'), {})
+        ff.assert_not_called()
+
+    def test_otomatik_hata_sonrasi_diger_yayini_isler_ama_basari_donmez(self):
+        yeni = [{'yayinci': 'A', 'tarih': '2026-12-04', 'baslik': 'A', 'anahtar': 'kick:a'},
+                {'yayinci': 'B', 'tarih': '2026-12-04', 'baslik': 'B', 'anahtar': 'kick:b'}]
+        rapor = {'yeni': yeni, 'desteksiz': [], 'hata': [],
+                 'atlanan_islenmis': [], 'suzgece_uymayan': []}
+        with patch.object(yk, 'ayar_yukle', return_value={}), \
+                patch.object(yk, 'tara', return_value=rapor), \
+                patch.object(yk, 'kes_komutu', side_effect=[yk.KlipHatasi('model zaman aşımı'), []]) as kes:
+            self.assertEqual(yk.main(['otomatik']), 1)
+        self.assertEqual(kes.call_count, 2)
+
+    def test_yeni_yayin_olmasa_da_tarama_hatasi_basari_sayilmaz(self):
+        rapor = {'yeni': [], 'desteksiz': [], 'hata': [{'yayinci': 'A', 'hata': 'HTTP 503'}],
+                 'atlanan_islenmis': [], 'suzgece_uymayan': []}
+        with patch.object(yk, 'ayar_yukle', return_value={}), patch.object(yk, 'tara', return_value=rapor):
+            self.assertEqual(yk.main(['otomatik']), 1)
 
 
 if __name__ == "__main__":

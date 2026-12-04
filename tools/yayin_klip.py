@@ -2156,6 +2156,9 @@ def kes_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict | N
                zorla: bool = False, yeniden: bool = False, suzgecsiz: bool = False) -> list[pathlib.Path]:
     vod, sonuc = analiz_komutu(arguman, dizin, ayar, gecersiz, yeniden, suzgecsiz)
     vayar = sonuc['ayar']
+    if vayar.get('konusma') and sonuc.get('konusma', {}).get('durum') != 'açık':
+        neden = sonuc.get('konusma', {}).get('neden') or 'geçerli içerik yargısı alınamadı'
+        raise KlipHatasi(f'konuşma denetimi tamamlanmadı: {neden}')
     ff, font = ffmpeg_bul(), font_bul()
     cikti_dizini = dizin / 'cikti' / f"{dosya_adi(vod['yayinci'])}-{vod['tarih'].replace('-', '')}-{vod['vod_id'][:8]}"
     uretilen = []
@@ -2981,6 +2984,7 @@ def main(argv=None) -> int:
             print(json.dumps(rapor, ensure_ascii=False, indent=2))
         elif a.komut == 'otomatik':
             rapor = tara(ayar, dizin, a.yayinci)
+            hatali = len(rapor['hata'])
             for k in rapor['desteksiz']:
                 print(f"desteklenmiyor: {k['yayinci']} ({k['platform']}): {k['neden']}", file=sys.stderr)
             for h in rapor['hata']:   # Kick/YouTube okunamadıysa sessiz kalma: panel ve günlük nedeni göstersin
@@ -2995,7 +2999,10 @@ def main(argv=None) -> int:
                     for m in kes_komutu(hedef, dizin, ayar, _gecersiz(a)):
                         print(m)
                 except KlipHatasi as e:
+                    hatali += 1
                     print(f"  atlandı: {e}", file=sys.stderr)
+            if hatali:
+                return 1
     except KlipHatasi as e:
         print('HATA: ' + ' '.join(str(e).split()), file=sys.stderr)
         return 1

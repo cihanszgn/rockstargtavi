@@ -235,6 +235,15 @@ class HatTests(unittest.TestCase):
         with patch.dict('os.environ', {}, clear=True), self.assertRaises(h.SaglayiciYok):
             h.nvidia_tek({'ad': 'nvidia/test', 'tur': 'nvidia'}, 'prompt')
 
+    def test_nvidia_stream_deadline_discards_partial_response(self):
+        response = [
+            b'data: {"choices":[{"delta":{"content":"partial"},"finish_reason":null}]}\n',
+            b'data: [DONE]\n',
+        ]
+        with patch.object(h.time, 'monotonic', side_effect=[9, 11]), \
+                self.assertRaisesRegex(TimeoutError, 'toplam s.re'):
+            h.nvidia_akiskan(response, deadline=10)
+
     def test_local_adapter_reuses_helper_and_limits_context_without_changing_it(self):
         helper = self.root / 'helper.py'
         helper.write_text('SINIR=24000\nADRES="http://localhost:11434/api/generate"\nMODELLER={"iyi":"qwen-test"}\n', encoding='utf-8')

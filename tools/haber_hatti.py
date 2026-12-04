@@ -484,10 +484,12 @@ def model_json(raw):
     return data
 
 
-def nvidia_akiskan(response):
+def nvidia_akiskan(response, deadline=None):
     """NIM SSE parçalarını birleştir; yarım bağlantıyı tamamlanmış üretim sayma."""
     parts, completed = [], False
     for raw_line in response:
+        if deadline is not None and time.monotonic() >= deadline:
+            raise TimeoutError('NVIDIA akışının toplam süre sınırı aşıldı')
         line = raw_line.decode('utf-8', 'replace').strip() if isinstance(raw_line, bytes) else raw_line.strip()
         if not line.startswith('data:'):
             continue
@@ -547,9 +549,10 @@ def nvidia_tek(spec, prompt, timeout=180):
         headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key,
                  'Accept': 'text/event-stream' if payload['stream'] else 'application/json',
                  'User-Agent': 'ctrl-agame-haber-hatti/1'})
+    deadline = time.monotonic() + max(1, timeout)
     try:
         with urllib.request.urlopen(request, timeout=max(1, timeout)) as response:
-            data = nvidia_akiskan(response) if payload['stream'] else json.load(response)
+            data = nvidia_akiskan(response, deadline=deadline) if payload['stream'] else json.load(response)
     except urllib.error.HTTPError as exc:
         try:
             detail = exc.read(1200).decode('utf-8', 'replace')
