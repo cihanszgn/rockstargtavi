@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"8cace40a7ffa",
+"459282fbb387",
 "2026-12-04"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,12 +120,12 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"733ac2585811",
+"b7b4c2794944",
 "2026-12-04"
 ],
 "de/spiele/apex-legends.html": [
-"fe05b818e268",
-"2026-11-27"
+"cf38d465e8ee",
+"2026-12-04"
 ],
 "de/spiele/battlefield-6.html": [
 "a754522f56b6",
@@ -196,8 +196,8 @@
 "2026-11-16"
 ],
 "de/spiele/index.html": [
-"c496d708c17f",
-"2026-12-01"
+"0ee99c175a4b",
+"2026-12-04"
 ],
 "de/spiele/knight-online.html": [
 "060ffcc8781a",
@@ -300,8 +300,8 @@
 "2026-12-04"
 ],
 "de/thema/apexlegends.html": [
-"ee2fa4f000d3",
-"2026-11-30"
+"a2083bbf26fa",
+"2026-12-04"
 ],
 "de/thema/blizzard.html": [
 "7d121d2bb74b",
@@ -312,8 +312,8 @@
 "2026-11-30"
 ],
 "de/thema/ea.html": [
-"26b09df21527",
-"2026-11-30"
+"11072148168e",
+"2026-12-04"
 ],
 "de/thema/finalfantasyxiv.html": [
 "0e7aaefd65eb",
@@ -352,7 +352,7 @@
 "2026-11-30"
 ],
 "de/thema/pc.html": [
-"afb2aa02fed3",
+"5a92fa18d30e",
 "2026-12-04"
 ],
 "de/thema/pcstoretogether.html": [
@@ -396,7 +396,7 @@
 "2026-12-04"
 ],
 "de/thema/tur-guncelleme.html": [
-"d82213f85036",
+"67b8cd5da79d",
 "2026-12-04"
 ],
 "de/thema/tur-haber.html": [
@@ -472,12 +472,12 @@
 "2026-12-04"
 ],
 "en/game-news.html": [
-"40123fc9803b",
+"ce873868e4d8",
 "2026-12-04"
 ],
 "en/game/apex-legends.html": [
-"c83302e246ad",
-"2026-11-27"
+"0b4aa6ec6030",
+"2026-12-04"
 ],
 "en/game/battlefield-6.html": [
 "51862778743b",
@@ -548,8 +548,8 @@
 "2026-11-16"
 ],
 "en/game/index.html": [
-"dedddce29f51",
-"2026-12-01"
+"e6e94c5c1f7e",
+"2026-12-04"
 ],
 "en/game/knight-online.html": [
 "7459042a3f7d",
@@ -720,7 +720,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"8237ed5cd1be",
+"dc90e788aff5",
 "2026-12-04"
 ],
 "en/languages.html": [
@@ -756,8 +756,8 @@
 "2026-12-04"
 ],
 "en/tag/apexlegends.html": [
-"96e346523580",
-"2026-11-30"
+"59604fdaa25e",
+"2026-12-04"
 ],
 "en/tag/blizzard.html": [
 "a16720c7e996",
@@ -768,8 +768,8 @@
 "2026-12-01"
 ],
 "en/tag/ea.html": [
-"50b0fee7a376",
-"2026-11-30"
+"861e2c70dc23",
+"2026-12-04"
 ],
 "en/tag/finalfantasyxiv.html": [
 "1f9538e6b6c4",
@@ -808,7 +808,7 @@
 "2026-11-30"
 ],
 "en/tag/pc.html": [
-"cd8ddcb8c80c",
+"a0bab5bc21af",
 "2026-12-04"
 ],
 "en/tag/pcstoretogether.html": [
@@ -852,7 +852,7 @@
 "2026-12-04"
 ],
 "en/tag/tur-guncelleme.html": [
-"c5daba005994",
+"af5711e4e744",
 "2026-12-04"
 ],
 "en/tag/tur-haber.html": [
@@ -992,12 +992,12 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"4275c9910584",
+"3c7813b7ada1",
 "2026-12-04"
 ],
 "es/juego/apex-legends.html": [
-"11bba4468ab7",
-"2026-11-27"
+"04439a20430d",
+"2026-12-04"
 ],
 "es/juego/battlefield-6.html": [
 "004a5d6d98c0",
@@ -1068,8 +1068,8 @@
 "2026-11-16"
 ],
 "es/juego/index.html": [
-"7e2fbd99f9eb",
-"2026-12-01"
+"7c5587bb2fa4",
+"2026-12-04"
 ],
 "es/juego/knight-online.html": [
 "ddcfe4f0d44b",
@@ -1172,7 +1172,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"693c823d94ce",
+"d927cebcf452",
 "2026-12-04"
 ],
 "es/ofertas.html": [
@@ -1200,8 +1200,8 @@
 "2026-12-04"
 ],
 "es/tema/apexlegends.html": [
-"862437b3178f",
-"2026-11-30"
+"77a29d1c1a4a",
+"2026-12-04"
 ],
 "es/tema/blizzard.html": [
 "db2fea07b9c2",
@@ -1212,8 +1212,8 @@
 "2026-12-01"
 ],
 "es/tema/ea.html": [
-"40742c4d7c5c",
-"2026-11-30"
+"f9997ea48dff",
+"2026-12-04"
 ],
 "es/tema/finalfantasyxiv.html": [
 "434d110f3ac2",
@@ -1252,7 +1252,7 @@
 "2026-11-30"
 ],
 "es/tema/pc.html": [
-"1a4266ba4c80",
+"c04d12a8d848",
 "2026-12-04"
 ],
 "es/tema/pcstoretogether.html": [
@@ -1296,7 +1296,7 @@
 "2026-12-04"
 ],
 "es/tema/tur-guncelleme.html": [
-"e4b09a1eec73",
+"b4d2c6696a0d",
 "2026-12-04"
 ],
 "es/tema/tur-haber.html": [
@@ -1356,8 +1356,8 @@
 "2026-12-04"
 ],
 "etiket/apexlegends.html": [
-"f8d077272e7c",
-"2026-11-30"
+"5cc3276cc37d",
+"2026-12-04"
 ],
 "etiket/blizzard.html": [
 "24c5c4830620",
@@ -1368,8 +1368,8 @@
 "2026-12-01"
 ],
 "etiket/ea.html": [
-"9b89345cf7f6",
-"2026-11-30"
+"6aac5dfa9930",
+"2026-12-04"
 ],
 "etiket/finalfantasyxiv.html": [
 "54bf20ac4ab6",
@@ -1408,7 +1408,7 @@
 "2026-11-30"
 ],
 "etiket/pc.html": [
-"cc508b3393ef",
+"c5e817f71f23",
 "2026-12-04"
 ],
 "etiket/pcstoretogether.html": [
@@ -1452,7 +1452,7 @@
 "2026-12-04"
 ],
 "etiket/tur-guncelleme.html": [
-"4fe82c60ddeb",
+"a610d0766b77",
 "2026-12-04"
 ],
 "etiket/tur-haber.html": [
@@ -1508,7 +1508,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"506cdca871a3",
+"677d1ed326a2",
 "2026-12-04"
 ],
 "fr/calendrier-sorties.html": [
@@ -1596,12 +1596,12 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"591b4d465f43",
+"9346fe827491",
 "2026-12-04"
 ],
 "fr/jeu/apex-legends.html": [
-"eb2758a99846",
-"2026-11-27"
+"060c661d255d",
+"2026-12-04"
 ],
 "fr/jeu/battlefield-6.html": [
 "4ca8e287845b",
@@ -1672,8 +1672,8 @@
 "2026-11-16"
 ],
 "fr/jeu/index.html": [
-"8c8dbb6f36f1",
-"2026-12-01"
+"f8c4ead54ff2",
+"2026-12-04"
 ],
 "fr/jeu/knight-online.html": [
 "8be189bb5bf2",
@@ -1800,8 +1800,8 @@
 "2026-12-04"
 ],
 "fr/sujet/apexlegends.html": [
-"e8543e5bdff9",
-"2026-11-30"
+"d0f7bffc7231",
+"2026-12-04"
 ],
 "fr/sujet/blizzard.html": [
 "4b955e20ca0c",
@@ -1812,8 +1812,8 @@
 "2026-12-01"
 ],
 "fr/sujet/ea.html": [
-"68e90240a294",
-"2026-11-30"
+"6c7360ff66c4",
+"2026-12-04"
 ],
 "fr/sujet/finalfantasyxiv.html": [
 "38c92c0ce152",
@@ -1852,7 +1852,7 @@
 "2026-11-30"
 ],
 "fr/sujet/pc.html": [
-"14343a57ab57",
+"9dcde78ba614",
 "2026-12-04"
 ],
 "fr/sujet/pcstoretogether.html": [
@@ -1896,7 +1896,7 @@
 "2026-12-04"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"5fd7f50b58b8",
+"6ece076be6a1",
 "2026-12-04"
 ],
 "fr/sujet/tur-haber.html": [
@@ -1984,7 +1984,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"8b01fc23b4f0",
+"1d261bbcb501",
 "2026-12-04"
 ],
 "indirimler.html": [
@@ -2004,12 +2004,12 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"7a6d170c44c3",
+"bf84b358bd43",
 "2026-12-04"
 ],
 "nl/games/apex-legends.html": [
-"60933ae655ca",
-"2026-11-27"
+"950cacd4c89f",
+"2026-12-04"
 ],
 "nl/games/battlefield-6.html": [
 "153a22d5ab84",
@@ -2080,8 +2080,8 @@
 "2026-11-16"
 ],
 "nl/games/index.html": [
-"ca934788b33b",
-"2026-12-01"
+"83be71b25c4b",
+"2026-12-04"
 ],
 "nl/games/knight-online.html": [
 "038174e91975",
@@ -2256,7 +2256,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"4ee517266194",
+"a12716dab305",
 "2026-12-04"
 ],
 "nl/nieuws.html": [
@@ -2272,8 +2272,8 @@
 "2026-12-04"
 ],
 "nl/onderwerp/apexlegends.html": [
-"4081eaf71b4e",
-"2026-11-30"
+"162d0448700b",
+"2026-12-04"
 ],
 "nl/onderwerp/blizzard.html": [
 "8346c0ce643d",
@@ -2284,8 +2284,8 @@
 "2026-11-30"
 ],
 "nl/onderwerp/ea.html": [
-"ff96a763f3cf",
-"2026-11-30"
+"3776816add1c",
+"2026-12-04"
 ],
 "nl/onderwerp/finalfantasyxiv.html": [
 "e9e3a76e33c2",
@@ -2324,7 +2324,7 @@
 "2026-11-30"
 ],
 "nl/onderwerp/pc.html": [
-"442e171683f7",
+"8129bb48a1d6",
 "2026-12-04"
 ],
 "nl/onderwerp/pcstoretogether.html": [
@@ -2368,7 +2368,7 @@
 "2026-12-04"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"c2674272fe21",
+"8f1cecdfc7bc",
 "2026-12-04"
 ],
 "nl/onderwerp/tur-haber.html": [
@@ -2440,12 +2440,12 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"ce7dc2cbcfd1",
+"90394bcff36b",
 "2026-12-04"
 ],
 "oyun/apex-legends.html": [
-"93c06c3fd621",
-"2026-11-27"
+"4297b59e4d3d",
+"2026-12-04"
 ],
 "oyun/battlefield-6.html": [
 "2879343afac3",
@@ -2516,8 +2516,8 @@
 "2026-11-16"
 ],
 "oyun/index.html": [
-"4df31bcea4c5",
-"2026-12-01"
+"5d74771c5740",
+"2026-12-04"
 ],
 "oyun/knight-online.html": [
 "41fccc577cd1",
@@ -2800,8 +2800,8 @@
 "2026-12-04"
 ],
 "zh/huati/apexlegends.html": [
-"2d16a7b57003",
-"2026-11-30"
+"292a48c49d05",
+"2026-12-04"
 ],
 "zh/huati/blizzard.html": [
 "e26a8b950e65",
@@ -2812,8 +2812,8 @@
 "2026-11-30"
 ],
 "zh/huati/ea.html": [
-"f9a326d74a14",
-"2026-11-30"
+"e871a01a9442",
+"2026-12-04"
 ],
 "zh/huati/finalfantasyxiv.html": [
 "c964fd4c72c7",
@@ -2852,7 +2852,7 @@
 "2026-11-30"
 ],
 "zh/huati/pc.html": [
-"214e8923c12f",
+"1749dbdbe1af",
 "2026-12-04"
 ],
 "zh/huati/pcstoretogether.html": [
@@ -2896,7 +2896,7 @@
 "2026-12-04"
 ],
 "zh/huati/tur-guncelleme.html": [
-"d86c70521648",
+"e3dba25475c2",
 "2026-12-04"
 ],
 "zh/huati/tur-haber.html": [
@@ -2948,7 +2948,7 @@
 "2026-12-04"
 ],
 "zh/index.html": [
-"cbebd26f8fc3",
+"d844fee1ee32",
 "2026-12-04"
 ],
 "zh/laiyuan.html": [
@@ -2972,12 +2972,12 @@
 "2026-12-04"
 ],
 "zh/youxi-xinwen.html": [
-"dc2eaafaf2d5",
+"dbe4d7368604",
 "2026-12-04"
 ],
 "zh/youxi/apex-legends.html": [
-"1c138c77be41",
-"2026-11-27"
+"9d6a520cd32f",
+"2026-12-04"
 ],
 "zh/youxi/battlefield-6.html": [
 "dccf6738979e",
@@ -3048,8 +3048,8 @@
 "2026-11-16"
 ],
 "zh/youxi/index.html": [
-"192433634320",
-"2026-12-01"
+"49f861546004",
+"2026-12-04"
 ],
 "zh/youxi/knight-online.html": [
 "58e368b9bbf6",
