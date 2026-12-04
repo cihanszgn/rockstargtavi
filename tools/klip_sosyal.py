@@ -15,6 +15,7 @@ paylaşım adayı olur. Paket ya da mp4 onaydan sonra değişirse `yukle` onayı
 from __future__ import annotations
 
 import hashlib
+import difflib
 import json
 import pathlib
 import re
@@ -262,8 +263,20 @@ def aralik(paket: dict) -> tuple[str, float, float] | None:
 def ortusuyor(a: dict, b: dict, oran: float = 0.5) -> bool:
     """Aynı yayının aynı anını gösteren iki varyant (klip / konuşma / hizalı / canlı) mı?"""
     x, y = aralik(a), aralik(b)
-    if not x or not y or x[0] != y[0]:
+    if not x or not y:
         return False
+    if x[0] != y[0]:
+        # Kick aynı yayını sonradan farklı bir kimlikle döndürebiliyor. Yalnız
+        # aynı kanal + gün + uzun, kelimesi kelimesine ortak döküm kanıt sayılır.
+        if (not a.get('kanal_url') or not a.get('yayin_tarihi')
+                or str(a['kanal_url']).rstrip('/').lower() != str(b.get('kanal_url') or '').rstrip('/').lower()
+                or a['yayin_tarihi'] != b.get('yayin_tarihi')):
+            return False
+        sa = re.findall(r'\w+', tr_kucuk(str(a.get('dokum_metni') or '')))
+        sb = re.findall(r'\w+', tr_kucuk(str(b.get('dokum_metni') or '')))
+        ortak = difflib.SequenceMatcher(None, sa, sb, autojunk=False).find_longest_match().size
+        if ortak < 15 or ortak < 0.5 * min(len(sa), len(sb)):
+            return False
     kesisim = min(x[2], y[2]) - max(x[1], y[1])
     return kesisim > 0 and kesisim / min(x[2] - x[1], y[2] - y[1]) > oran
 

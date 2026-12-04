@@ -681,7 +681,8 @@ def onayla_bir(o: dict, ogeler: list[dict], manifest: dict, kucuk_no: int | None
         if diger_id == o["id"] or o["tur"] != "klip" or kayit.get("tur") != "klip" or not ks.onay_gecerli(kayit):
             continue
         diger = next((x for x in ogeler if x["id"] == diger_id), None)
-        if diger is not None and ks.ortusuyor(diger["paket"], o["paket"]):
+        kaynak = diger['paket'] if diger is not None else kayit.get('kaynak')
+        if isinstance(kaynak, dict) and ks.ortusuyor(kaynak, o["paket"]):
             raise Hata(f"{o['id']}: aynı anın başka sürümü ({diger_id}) zaten onaylı; önce onu geri çek")
     ozet = ozet_onay(o, kucuk)
     eski = (manifest["ogeler"].get(o["id"]) or {})
@@ -697,6 +698,9 @@ def onayla_bir(o: dict, ogeler: list[dict], manifest: dict, kucuk_no: int | None
         "sure": o.get("sure"), "yayin_tarihi": o["yayin_tarihi"], "metin": metin,
         "onay": {"zaman": ks.simdi_iso(), "ozet": ozet, "metin_ozeti": ks.metin_ozeti(metin)},
     })
+    if o['tur'] == 'klip':
+        yeni['kaynak'] = {k: o['paket'].get(k) for k in ('vod_url', 'kanal_url', 'yayin_tarihi',
+                         'klip_baslangic_sn', 'klip_bitis_sn', 'dokum_metni')}
     if otomatik:
         yeni["onay"]["otomatik"] = True
         yeni["otomatik"] = True  # kayıt otomatik akışın: onayı düşse bile yalnız bu işaretle yeniden otomatik onaylanır

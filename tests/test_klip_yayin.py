@@ -225,6 +225,27 @@ class OnayKapisi(KlipYayinTemel):
         self.derleme_yaz("yayin-kolaji-1")
         self.assertEqual([o["id"] for o in ky.tara()], ["derleme-yayin-kolaji-1"])
 
+    def test_farkli_vod_kimligi_ayni_an_sakli_kaynaktan_tekrar_onaylanmaz(self):
+        metin = ' '.join('kelime' + str(i) for i in range(40))
+        p = self.paket_yaz(vod='https://kick.com/eray/videos/eski', bas=100, bit=150,
+                           dokum_metni=metin)
+        eski = ky.tara()[0]
+        m = ks.bos_manifest()
+        ky.onayla_bir(eski, [eski], m, None, ky.ayar_oku(), otomatik=True)
+        self.assertEqual(m['ogeler'][eski['id']]['kaynak']['dokum_metni'], metin)
+        # Önceki mp4/paket artık taranan çalışma dizininde bulunmasa da kayıt yeter.
+        p.unlink()
+        self.paket_yaz(klasor='eraycan-20261112-yeni', vod='https://kick.com/eray/videos/yeni',
+                       bas=110, bit=145, dokum_metni=metin)
+        yeni = ky.tara()[0]
+        with self.assertRaisesRegex(ky.Hata, 'zaten onaylı'):
+            ky.onayla_bir(yeni, [yeni], m, None, ky.ayar_oku(), otomatik=True)
+        a, b = eski['paket'], yeni['paket']
+        self.assertTrue(ks.ortusuyor(a, b))
+        for ek in ({'kanal_url': 'https://kick.com/baska'}, {'yayin_tarihi': '2026-11-13'},
+                   {'dokum_metni': 'kısa aynı söz'}, {'klip_baslangic_sn': 200, 'klip_bitis_sn': 240}):
+            self.assertFalse(ks.ortusuyor(a, {**b, **ek}))
+
     def test_kufurlu_derleme_metni_onaylanamaz(self):
         self.derleme_yaz(baslik="Amk ne olay #1")
         self.cli("liste")
