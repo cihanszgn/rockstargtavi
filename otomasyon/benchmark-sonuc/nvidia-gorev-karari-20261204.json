@@ -153,16 +153,16 @@
     "zaman": "2026-12-04T14:49:42.568274+00:00",
     "durum": "uretim-ayari-kuruldu; gercek-gizli-yukleme-dogrulamasi-bekliyor",
     "ham_kanitlar_sha256": {
-      "nvidia-gercek-rol-20261204.json": "3bdf0248cf43789e2acab247a9792eb4fb1832c86cec57b059547c108cc468e8",
-      "nvidia-ultra-butce-20261204.json": "f934dfbf5bbd0c208ea072b71f2140f94c94dd45f42f906c0fa93e7023f0cb0e",
-      "nvidia-duzeltilmis-sema-20261204.json": "fc6d85e22b835bf8c3764542c67e06284f20a5ab315bce0f78a34786350fa795",
-      "nvidia-gercek-akis-20261204.json": "0363a681c3f8888e34e57170e0f1823851e429b7786b141597be51873b88bedf",
-      "nvidia-gercek-akis-sinirli-20261204.json": "30623dec4f256089a4ce0aeb3d4f64040485ca84af7d7235f975c6902dbd421b",
-      "nvidia-final-akis-klipler-20261204.json": "20a66d2b5e29069e2080e707d7becbbdc8f3b667f5a6c4aa9f6618eaf52c5785",
-      "nvidia-kararli-akis-klipler-20261204.json": "f539cb3d7b07300d082f9bdf58ecc315fa0d4aa0b9e0ebc4883150c530fd94e3",
-      "nvidia-canli-akis-klip-20261204.json": "5827b4c5979ea2ff203f061f5210ecefa6c8531d2bfbf352451e294e6e0697d6",
-      "nvidia-klip-kaynak-20261204.json": "cef89b8a0475b1d4634692058007cba55bab016de4b09170a78bc639581cef25",
-      "nvidia-kaynak-canli-katman-20261204.json": "cce2955db60b964caccdf2a53746134843eeda1792f22b7f0a7ccb703799c3f1"
+      "nvidia-gercek-rol-20261204.json": "c057090dd82522d9141535e9f5dcf39492b28de8a93ce081437539c0d6e23344",
+      "nvidia-ultra-butce-20261204.json": "af3a60072869f7b85ecdfeb26bf02f7cf6b5678c44fcea3d4915fd2c5ba7b19b",
+      "nvidia-duzeltilmis-sema-20261204.json": "b461d87480eccc0cae12f1408879569a33188795e9b76b71ef8d33c2f792dd01",
+      "nvidia-gercek-akis-20261204.json": "4e37c41c0d5c317a8e0e5ce5362b8c87e8492b4350f59d7931f13c64068e6396",
+      "nvidia-gercek-akis-sinirli-20261204.json": "2aa4506c4f8436641b6c1f7db51466c4567ff6cb4d4c32632a971449da0a4b8f",
+      "nvidia-final-akis-klipler-20261204.json": "42a0942c1e5bb6c6c5f416dcd8d1d7086deb523d5302d6d61dc4acaf591b535f",
+      "nvidia-kararli-akis-klipler-20261204.json": "cd9dbc49474f3c796406dabe039bc864075cb015cf5fbc89a6adc79d4307f1cd",
+      "nvidia-canli-akis-klip-20261204.json": "cb53689856febb4933de153003e14e1ec02c63fefe39e4222a155ffea3809c55",
+      "nvidia-klip-kaynak-20261204.json": "a5878dcb377053c75932357ad6ea59c00bfd00f54685604076a91e72686f5b8b",
+      "nvidia-kaynak-canli-katman-20261204.json": "30395251dce8820dc0bb59967506f64523ab333de4360df379ff4dd942a76848"
     },
     "tum_adaylar": "İlk 12 genel amaçlı modelin tamamı, düzeltilmiş üretim şeması ve aynı iki gerçek pencereyle tekrar ölçüldü. Süre sınırı olmayan deneme 4/12 aşamasında durdurulup neden kaydedildi; tamamlanan ölçüm ayrı sinirli dosyadadır.",
     "ayarlar": {
@@ -188,6 +188,7 @@
       "kapi": "Anlaşılır ve seçime girebilecek bütün yargılar kaynak denetimine gider. Eksik/yanlış ID, string onay, servis hatası kapalı katman olur. Paket kaynak onayı olmadan otomatik gizli yüklemeye alınmaz."
     },
     "diger_roller": "Haber, genel kaynak denetimi ve sosyal metin önceki bağımsız rol ölçümlerini kullanır. Kimi kalıcı varsayılan değildir.",
-    "sinirlar": "Gerçek gizli YouTube yüklemesi henüz bu kararın kanıtı değildir. Kalite eşikleri, tazelik, günlük sınır ve private görünürlüğü korunur. 429 gözlemi kota panosuna yazıldı. Başarısız veya durdurulan ölçümler saklandı."
+    "sinirlar": "Gerçek gizli YouTube yüklemesi henüz bu kararın kanıtı değildir. Kalite eşikleri, tazelik, günlük sınır ve private görünürlüğü korunur. 429 gözlemi kota panosuna yazıldı. Başarısız veya durdurulan ölçümler saklandı.",
+    "kanit_hash_bicimi": "SHA256 of committed Git blob bytes (LF); working-copy CRLF conversion is excluded."
   }
 }

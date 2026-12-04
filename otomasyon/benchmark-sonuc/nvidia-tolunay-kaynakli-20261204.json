@@ -1,0 +1,8 @@
+{
+  "zaman": "2026-12-04T14:54:30.678241+00:00",
+  "yayin_yapildi": false,
+  "sonuclar": [],
+  "hata": "kaynak denetimi yanıtı eksik",
+  "durum": "basarisiz-tanilama",
+  "not_": "Ultra çağrısı tamamlandı; Bolt kaynak yanıtı beklenen denetim sayısını vermedi. Deneme scripti ara sonucu kaydetmediği için ham yanıtlar ve yargılar bu çalışmada korunamadı; başarılı ölçüm veya yayın kanıtı değildir. Üretim dosyaları değiştirilmedi."
+}
