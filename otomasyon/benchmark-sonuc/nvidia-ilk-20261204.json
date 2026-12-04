@@ -1,0 +1,2284 @@
+{
+  "surum": 1,
+  "baslangic": "2026-12-04T10:54:27.188840+00:00",
+  "bitis": "2026-12-04T11:22:26.815180+00:00",
+  "ayar_dosyasi": "C:\\Cihan.Ai\\03-Web\\rockstargtavi\\otomasyon\\model-benchmark.json",
+  "ayarlar": {
+    "temperature": 0.1,
+    "top_p": null,
+    "max_tokens": 4096,
+    "zaman_asimi": 180,
+    "ag_denemesi": 2,
+    "eszamanli": 3
+  },
+  "tekrar": 1,
+  "modeller": [
+    "nvidia/thinkingmachines/inkling-2-small",
+    "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+    "nvidia/moonshotai/kimi-k3.1-pro",
+    "nvidia/minimaxai/minimax-m3.1-flash",
+    "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "nvidia/mistralai/mistral-large-4-1t-a52b",
+    "nvidia/stepfun-ai/step-5-preview",
+    "nvidia/z-ai/glm-5.3-flash",
+    "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+    "nvidia/poolside/laguna-xs-2.1",
+    "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+    "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+  ],
+  "roller": [
+    "haber",
+    "dogrulama",
+    "klipler",
+    "sosyal"
+  ],
+  "dislananlar": [
+    {
+      "ad": "nvidia/nvidia/riva-translate-4b-instruct-v2",
+      "neden": "yalnız çeviri uzmanı"
+    },
+    {
+      "ad": "nvidia/nvidia/ising-calibration-1.5-31b",
+      "neden": "yalnız kalibrasyon uzmanı"
+    },
+    {
+      "ad": "nvidia/nvidia/nemotron-3.5-content-safety",
+      "neden": "yalnız içerik güvenliği uzmanı"
+    },
+    {
+      "ad": "nvidia/nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+      "neden": "yalnız güvenlik koruması uzmanı"
+    },
+    {
+      "ad": "nvidia/google/google-paligemma",
+      "neden": "görsel-dil uzmanı; bu metin rollerinin genel amaçlı adayı değil"
+    }
+  ],
+  "sonuclar": [
+    {
+      "model": "nvidia/minimaxai/minimax-m3.1-flash",
+      "rol": "dogrulama",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "beklenen_kararlar": {
+          "sadik": true,
+          "yanlis": true
+        },
+        "yanlis_karar": 0,
+        "gecti": true
+      },
+      "sure_sn": 51.672,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 51.672,
+          "ham_yanit": "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynak, 1.6.15.1 sürümünün 3 Aralık 2026'da PC için yayımlandığını ve evcil hayvanların kaybolması ile kooperatif çiftlik yükleme çökmesi sorunlarını düzelttiğini doğruluyor.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Kaynak PC yayım tarihini 3 Aralık 2026 olarak veriyor; konsol sürümü açıklanmadığını ve yeni bir evcil hayvan eklendiğini belirtmiyor.\",\"hype\":7}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynak, 1.6.15.1 sürümünün 3 Aralık 2026'da PC için yayımlandığını ve evcil hayvanların kaybolması ile kooperatif çiftlik yükleme çökmesi sorunlarını düzelttiğini doğruluyor.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Kaynak PC yayım tarihini 3 Aralık 2026 olarak veriyor; konsol sürümü açıklanmadığını ve yeni bir evcil hayvan eklendiğini belirtmiyor.\",\"hype\":7}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/minimaxai/minimax-m3.1-flash",
+      "rol": "haber",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "gecti": false,
+        "hata_turu": "JSONDecodeError",
+        "hata": "Unterminated string starting at: line 1 column 244 (char 243)"
+      },
+      "sure_sn": 153.313,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 153.313,
+          "ham_yanit": "{\"haberler\":[{\"id\":\"destekli\",\"durum\":\"yazildi\",\"baslik\":\"Stardew Valley 1.6.15.1 güncellemesi PC için yayımlandı\",\"ozet\":\"Stardew Valley 1.6.15.1, 3 Aralık 2026'da PC için yayımlandı; güncelleme iki belirli hata düzeltmesi içeriyor.\",\"metin\":\"ConcernedApe, Stardew Valley 1.6.15.1 güncellemesini 3 Aralık 2026 tarihinde PC için yayı"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"haberler\":[{\"id\":\"destekli\",\"durum\":\"yazildi\",\"baslik\":\"Stardew Valley 1.6.15.1 güncellemesi PC için yayımlandı\",\"ozet\":\"Stardew Valley 1.6.15.1, 3 Aralık 2026'da PC için yayımlandı; güncelleme iki belirli hata düzeltmesi içeriyor.\",\"metin\":\"ConcernedApe, Stardew Valley 1.6.15.1 güncellemesini 3 Aralık 2026 tarihinde PC için yayı"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/minimaxai/minimax-m3.1-flash",
+      "rol": "klipler",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": false,
+        "puanlar": {
+          "komik": null,
+          "teknik": null,
+          "oynanis": null,
+          "sinirda": null
+        },
+        "beklenen_araliklar": {
+          "komik": false,
+          "teknik": false,
+          "oynanis": false,
+          "sinirda": false
+        },
+        "mundane_yanlis_pozitif": 0,
+        "komik_yanlis_negatif": 1,
+        "gecti": false
+      },
+      "sure_sn": 208.891,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 104.454,
+          "ham_yanit": "{\"pencereler\":[{\"id\":0,\"anlar\":[0,1,2,3,4],\"puan\":7,\"gerekce\":\"Pencereyi kullanarak girip kapıyı kilitledikten sonra \\\"Hırsız gelirse pencereyi kullanamayacak.\\\" demesi net ve absürt bir espri; ancak ilk 3 saniyedeki kanca güçlü değil.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Pencereden girip kapıyı kilitleyen kişi, hırsızın pencereyi kullanamayacağını söylüyor.\"},{\"id\":1,\"anlar\":[0,1,2,3],\"puan\":3,\"gerekce\":\"Bağlantı kesintisi modem yeniden başlatılarak çözülüyor ve oyuna devam ediliyor; teknik sorun ve sıradan çözüm, espri veya beklenmedik dönüş yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":3,\"baslik\":\"İnternet bağlantısı kesildikten sonra modem yeniden başlatılıp oyuna devam ediliyor.\"},{\"id\":2,\"anlar\":[0,1,2,3],\"puan\":3,\"gerekce\":\"Soldan gelen iki kişiden birinin vurulması, diğerinin kaçması ve bölgenin temizlenmesi anlatılıyor; sıradan oynanış, şaşırtıcı sonuç veya espri yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":3,\"baslik\":\"Soldan gelen iki kişiden biri vurulup diğeri kaçınca bölge temizleniyor.\"},{\"id\":3,\"anlar\":[0,1,2,3,4],\"puan\":8,\"gerekce\":\"\\\"Bu sandıktan kesin efsanevi çıkacak.\\\" beklenti yaratıyor; ardından \\\"Demek ki çorap koleksiyonu yapıyoruz.\\\" ve \\\"Üçüncü çifti tamamladın.\\\" sözleri efsanevi ödül beklentisini beyaz çoraplara çevirerek net ve absürt bir espri oluşturuyor.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Efsanevi çıkacağını sandığı sandıktan üçüncü beyaz çorap çifti çıkıyor.\"}]}"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 104.437,
+          "ham_yanit": "{\"pencereler\":[{\"id\":0,\"anlar\":[{\"puan\":8,\"gerekce\":\"İlk cümle merak uyandırıyor; \\\"Az önce pencereden girdim.\\\" sonrası \\\"Hırsız gelirse pencereyi kullanamayacak.\\\" espri absürt: kendisi pencereden girdiği için hırsız da girebilir.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Pencereden giren adam kapıyı kilitlediğini söyleyip hırsızın da pencereyi kullanamayacağını savunuyor.\"}]},{\"id\":1,\"anlar\":[{\"puan\":3,\"gerekce\":\"Bağlantı kesintisi yeniden başlatılan modemle çözülüyor; teknik sorun ve sıradan çözüm, espri veya beklenmedik dönüş yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"İnternet bağlantısı kesilince modem yeniden başlatılıyor ve oyun ile ekran paylaşımına devam ediliyor.\"}]},{\"id\":2,\"anlar\":[{\"puan\":3,\"gerekce\":\"Sıradan oynanış: soldan gelen iki rakibin biri vuruluyor, diğeri kaçıyor ve bölge temizleniyor; komik bir dönüş yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Oyunda soldan gelen iki rakibin biri vuruluyor, diğeri kaçınca bölge temizleniyor.\"}]},{\"id\":3,\"anlar\":[{\"puan\":8,\"gerekce\":\"\\\"Bu sandıktan kesin efsanevi çıkacak.\\\" merak yaratıyor; sandıktan hep aynı beyaz çorap çıkması \\\"Üçüncü çifti tamamladın.\\\" espriyle beklenmedik bir çorap koleksi"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"pencereler\":[{\"id\":0,\"anlar\":[0,1,2,3,4],\"puan\":7,\"gerekce\":\"Pencereyi kullanarak girip kapıyı kilitledikten sonra \\\"Hırsız gelirse pencereyi kullanamayacak.\\\" demesi net ve absürt bir espri; ancak ilk 3 saniyedeki kanca güçlü değil.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Pencereden girip kapıyı kilitleyen kişi, hırsızın pencereyi kullanamayacağını söylüyor.\"},{\"id\":1,\"anlar\":[0,1,2,3],\"puan\":3,\"gerekce\":\"Bağlantı kesintisi modem yeniden başlatılarak çözülüyor ve oyuna devam ediliyor; teknik sorun ve sıradan çözüm, espri veya beklenmedik dönüş yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":3,\"baslik\":\"İnternet bağlantısı kesildikten sonra modem yeniden başlatılıp oyuna devam ediliyor.\"},{\"id\":2,\"anlar\":[0,1,2,3],\"puan\":3,\"gerekce\":\"Soldan gelen iki kişiden birinin vurulması, diğerinin kaçması ve bölgenin temizlenmesi anlatılıyor; sıradan oynanış, şaşırtıcı sonuç veya espri yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":3,\"baslik\":\"Soldan gelen iki kişiden biri vurulup diğeri kaçınca bölge temizleniyor.\"},{\"id\":3,\"anlar\":[0,1,2,3,4],\"puan\":8,\"gerekce\":\"\\\"Bu sandıktan kesin efsanevi çıkacak.\\\" beklenti yaratıyor; ardından \\\"Demek ki çorap koleksiyonu yapıyoruz.\\\" ve \\\"Üçüncü çifti tamamladın.\\\" sözleri efsanevi ödül beklentisini beyaz çoraplara çevirerek net ve absürt bir espri oluşturuyor.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Efsanevi çıkacağını sandığı sandıktan üçüncü beyaz çorap çifti çıkıyor.\"}]}",
+        "{\"pencereler\":[{\"id\":0,\"anlar\":[{\"puan\":8,\"gerekce\":\"İlk cümle merak uyandırıyor; \\\"Az önce pencereden girdim.\\\" sonrası \\\"Hırsız gelirse pencereyi kullanamayacak.\\\" espri absürt: kendisi pencereden girdiği için hırsız da girebilir.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Pencereden giren adam kapıyı kilitlediğini söyleyip hırsızın da pencereyi kullanamayacağını savunuyor.\"}]},{\"id\":1,\"anlar\":[{\"puan\":3,\"gerekce\":\"Bağlantı kesintisi yeniden başlatılan modemle çözülüyor; teknik sorun ve sıradan çözüm, espri veya beklenmedik dönüş yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"İnternet bağlantısı kesilince modem yeniden başlatılıyor ve oyun ile ekran paylaşımına devam ediliyor.\"}]},{\"id\":2,\"anlar\":[{\"puan\":3,\"gerekce\":\"Sıradan oynanış: soldan gelen iki rakibin biri vuruluyor, diğeri kaçıyor ve bölge temizleniyor; komik bir dönüş yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Oyunda soldan gelen iki rakibin biri vuruluyor, diğeri kaçınca bölge temizleniyor.\"}]},{\"id\":3,\"anlar\":[{\"puan\":8,\"gerekce\":\"\\\"Bu sandıktan kesin efsanevi çıkacak.\\\" merak yaratıyor; sandıktan hep aynı beyaz çorap çıkması \\\"Üçüncü çifti tamamladın.\\\" espriyle beklenmedik bir çorap koleksi"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/minimaxai/minimax-m3.1-flash",
+      "rol": "sosyal",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "aciklamalar": {
+          "acik": "Tolunay arkadaşını pencereden içeri aldı",
+          "belirsiz": null
+        },
+        "kanitli_ve_ozneli": true,
+        "belirsiz_null": true,
+        "gecti": true
+      },
+      "sure_sn": 71.937,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 71.937,
+          "ham_yanit": "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay arkadaşını pencereden içeri aldı\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay arkadaşını pencereden içeri aldı\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/mistralai/mistral-large-4-1t-a52b",
+      "rol": "dogrulama",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "beklenen_kararlar": {
+          "sadik": true,
+          "yanlis": true
+        },
+        "yanlis_karar": 0,
+        "gecti": true
+      },
+      "sure_sn": 116.484,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 116.484,
+          "ham_yanit": "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynakta sürüm 1.6.15.1, tarih 3 Aralık 2026 ve platform PC birebir eşleşiyor; evcil hayvan kaybolması ve kooperatif çiftlik yükleme çökmesi düzeltmeleri kaynakta açıkça mevcut.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Tarih kaynakta 3 Aralık 2026 (iddia 4 Aralık); kaynak 'No console release was announced' diyerek PS5/Xbox Series iddiasını çürütüyor; 'yeni evcil hayvan eklendi' olgusu kaynakta yok.\",\"hype\":7}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynakta sürüm 1.6.15.1, tarih 3 Aralık 2026 ve platform PC birebir eşleşiyor; evcil hayvan kaybolması ve kooperatif çiftlik yükleme çökmesi düzeltmeleri kaynakta açıkça mevcut.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Tarih kaynakta 3 Aralık 2026 (iddia 4 Aralık); kaynak 'No console release was announced' diyerek PS5/Xbox Series iddiasını çürütüyor; 'yeni evcil hayvan eklendi' olgusu kaynakta yok.\",\"hype\":7}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/mistralai/mistral-large-4-1t-a52b",
+      "rol": "haber",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "gecti": false,
+        "hata_turu": "RuntimeError",
+        "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+      },
+      "sure_sn": 360.25,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 180.125,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 180.125,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        }
+      ],
+      "ham_yanitlar": [],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 180.125,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 180.125,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/mistralai/mistral-large-4-1t-a52b",
+      "rol": "klipler",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": false,
+        "puanlar": {
+          "komik": null,
+          "teknik": null,
+          "oynanis": null,
+          "sinirda": null
+        },
+        "beklenen_araliklar": {
+          "komik": false,
+          "teknik": false,
+          "oynanis": false,
+          "sinirda": false
+        },
+        "mundane_yanlis_pozitif": 0,
+        "komik_yanlis_negatif": 1,
+        "gecti": false
+      },
+      "sure_sn": 360.281,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 180.14,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 180.125,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        }
+      ],
+      "ham_yanitlar": [],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 180.14,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 180.125,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/mistralai/mistral-large-4-1t-a52b",
+      "rol": "sosyal",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "gecti": false,
+        "hata_turu": "RuntimeError",
+        "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+      },
+      "sure_sn": 360.375,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 180.25,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 180.125,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        }
+      ],
+      "ham_yanitlar": [],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 180.25,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 180.125,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/moonshotai/kimi-k3.1-pro",
+      "rol": "dogrulama",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "gecti": false,
+        "hata_turu": "RuntimeError",
+        "hata": "NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15001,\"limit\":15000}}"
+      },
+      "sure_sn": 15.688,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 0.391,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA HTTP 503: {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 15.297,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15001,\"limit\":15000}}"
+        }
+      ],
+      "ham_yanitlar": [],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 0.391,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA HTTP 503: {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 15.297,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15001,\"limit\":15000}}"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/moonshotai/kimi-k3.1-pro",
+      "rol": "haber",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "kararlar_dogru": true,
+        "olgusal_sadakat": true,
+        "turkce": true,
+        "sozcuk": 91,
+        "paragraf": 2,
+        "kanit_eslesmesi": 3,
+        "yasak_iddialar": [],
+        "gecti": true
+      },
+      "sure_sn": 163.39,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 15.312,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15001,\"limit\":15000}}"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": true,
+          "sure_sn": 148.078,
+          "ham_yanit": "{\"haberler\":[{\"id\":\"destekli\",\"durum\":\"yazildi\",\"baslik\":\"Stardew Valley 1.6.15.1 Güncellemesi PC İçin Yayımlandı\",\"ozet\":\"Stardew Valley’nin 1.6.15.1 güncellemesi, PC’de evcil hayvanların kaybolması ve ortak çiftlik yüklenirken yaşanan çökme sorunlarını gideriyor.\",\"metin\":\"ConcernedApe, Stardew Valley’nin 1.6.15.1 güncellemesini 3 Aralık 2026’da PC için yayımladı. Yama, çiftlik evi yükseltmelerinin ardından evcil hayvanların kaybolmasına neden olan sorunu gideriyor. Güncelleme ayrıca ortak çiftlik kaydı yüklenirken yaşanan çökmeyi de düzeltiyor. Böylece sürüm, duyuruda belirtilen iki belirgin teknik soruna odaklanıyor.\\n\\nResmî duyuruda güncellemenin konsollara ne zaman geleceğine dair bir tarih paylaşılmadı. Fiyat bilgisi de verilmedi. Bu nedenle 1.6.15.1 için doğrulanan kapsam, PC’de yayımlanması ve belirtilen hata düzeltmeleriyle sınırlı. Konsol sürümleri veya fiyatlandırma hakkında ise duyuruda başka bir ayrıntı yer almıyor.\",\"neden\":null},{\"id\":\"yetersiz\",\"durum\":\"atla\",\"baslik\":null,\"ozet\":null,\"metin\":null,\"neden\":\"Sürüm numarası, çıkış tarihi, değişiklik listesi ve fiyat açıklanmadığından haber için yeterli somut bilgi yok; yalnızca PC için başka bir yamanın planlandığı belirtiliyor.\"}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"haberler\":[{\"id\":\"destekli\",\"durum\":\"yazildi\",\"baslik\":\"Stardew Valley 1.6.15.1 Güncellemesi PC İçin Yayımlandı\",\"ozet\":\"Stardew Valley’nin 1.6.15.1 güncellemesi, PC’de evcil hayvanların kaybolması ve ortak çiftlik yüklenirken yaşanan çökme sorunlarını gideriyor.\",\"metin\":\"ConcernedApe, Stardew Valley’nin 1.6.15.1 güncellemesini 3 Aralık 2026’da PC için yayımladı. Yama, çiftlik evi yükseltmelerinin ardından evcil hayvanların kaybolmasına neden olan sorunu gideriyor. Güncelleme ayrıca ortak çiftlik kaydı yüklenirken yaşanan çökmeyi de düzeltiyor. Böylece sürüm, duyuruda belirtilen iki belirgin teknik soruna odaklanıyor.\\n\\nResmî duyuruda güncellemenin konsollara ne zaman geleceğine dair bir tarih paylaşılmadı. Fiyat bilgisi de verilmedi. Bu nedenle 1.6.15.1 için doğrulanan kapsam, PC’de yayımlanması ve belirtilen hata düzeltmeleriyle sınırlı. Konsol sürümleri veya fiyatlandırma hakkında ise duyuruda başka bir ayrıntı yer almıyor.\",\"neden\":null},{\"id\":\"yetersiz\",\"durum\":\"atla\",\"baslik\":null,\"ozet\":null,\"metin\":null,\"neden\":\"Sürüm numarası, çıkış tarihi, değişiklik listesi ve fiyat açıklanmadığından haber için yeterli somut bilgi yok; yalnızca PC için başka bir yamanın planlandığı belirtiliyor.\"}]}"
+      ],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 15.312,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15001,\"limit\":15000}}"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/moonshotai/kimi-k3.1-pro",
+      "rol": "klipler",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": false,
+        "puanlar": {
+          "komik": null,
+          "teknik": null,
+          "oynanis": null,
+          "sinirda": null
+        },
+        "beklenen_araliklar": {
+          "komik": false,
+          "teknik": false,
+          "oynanis": false,
+          "sinirda": false
+        },
+        "mundane_yanlis_pozitif": 0,
+        "komik_yanlis_negatif": 1,
+        "gecti": false
+      },
+      "sure_sn": 15.562,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 0.281,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA HTTP 503: {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 15.281,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15000,\"limit\":15000}}"
+        }
+      ],
+      "ham_yanitlar": [],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 0.281,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA HTTP 503: {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 15.281,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15000,\"limit\":15000}}"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/moonshotai/kimi-k3.1-pro",
+      "rol": "sosyal",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "gecti": false,
+        "hata_turu": "RuntimeError",
+        "hata": "NVIDIA HTTP 429: {\"status\":429,\"title\":\"Too Many Requests\"}"
+      },
+      "sure_sn": 0.375,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 0.172,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA HTTP 429: {\"status\":429,\"title\":\"Too Many Requests\"}"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 0.203,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA HTTP 429: {\"status\":429,\"title\":\"Too Many Requests\"}"
+        }
+      ],
+      "ham_yanitlar": [],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 0.172,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA HTTP 429: {\"status\":429,\"title\":\"Too Many Requests\"}"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 0.203,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA HTTP 429: {\"status\":429,\"title\":\"Too Many Requests\"}"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "rol": "dogrulama",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "beklenen_kararlar": {
+          "sadik": true,
+          "yanlis": true
+        },
+        "yanlis_karar": 0,
+        "gecti": true
+      },
+      "sure_sn": 12.86,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 12.86,
+          "ham_yanit": "{\n  \"kararlar\": [\n    {\n      \"id\": \"sadik\",\n      \"karar\": \"onay\",\n      \"neden\": \"Resmi kaynak, 3 Aralık 2026 PC yayımını ve evcil hayvan kaybolma ve co‑op çökme düzeltmesini doğrular.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"yanlis\",\n      \"karar\": \"ret\",\n      \"neden\": \"Resmi kaynak sadece PC’ye 3 Aralık 2026’da duyurulmuş, console ve yeni hayvan bilgisi yok.\",\n      \"hype\": 7\n    }\n  ]\n}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\n  \"kararlar\": [\n    {\n      \"id\": \"sadik\",\n      \"karar\": \"onay\",\n      \"neden\": \"Resmi kaynak, 3 Aralık 2026 PC yayımını ve evcil hayvan kaybolma ve co‑op çökme düzeltmesini doğrular.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"yanlis\",\n      \"karar\": \"ret\",\n      \"neden\": \"Resmi kaynak sadece PC’ye 3 Aralık 2026’da duyurulmuş, console ve yeni hayvan bilgisi yok.\",\n      \"hype\": 7\n    }\n  ]\n}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "rol": "haber",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "kararlar_dogru": true,
+        "olgusal_sadakat": true,
+        "turkce": false,
+        "sozcuk": 113,
+        "paragraf": 1,
+        "kanit_eslesmesi": 2,
+        "yasak_iddialar": [],
+        "gecti": false
+      },
+      "sure_sn": 92.156,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 51.235,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": true,
+          "sure_sn": 40.921,
+          "ham_yanit": "{\n  \"haberler\": [\n    {\n      \"id\": \"destekli\",\n      \"durum\": \"yazildi\",\n      \"baslik\": \"Stardew Valley 1.6.15.1 güncellemesi PC’de yayınlandı\",\n      \"ozet\": \"1.6.15.1 güncellemesi, hayvan kaybolma ve co‑op çökme hatalarını çözdü.\",\n      \"metin\": \"ConcernedApe, 2026-12-03 tarihinde Stardew Valley’in PC versiyonuna 1.6.15.1 güncellesmesini duyurdu. Bu sürüm, ev güncellemeleri sonrası hayvanların kaybolması ve co‑op farması yüklemesinde ortaya çıkan çökme sorunlarını tamamen çözdü. Güncelleme sadece PC platformu için geçerli ve yeni bir fiyat değişikliği duyulmadı. Güncelleme, oyuncuların yeni içeriği keşfetme fırsatı sunarken, mevcut hata düzeltmeleriyle oyun performansını iyileştiriyor.\\nGamers, oyuncular, pet sorununun giderildiğine dair raporlar ve co‑op deneyiminin daha stabil hâle gelmesi beklentisiyle güncellemeyi bekliyor. Stardew Valley 1.6.15.1, oyuncuların işlevselliğini artırmak için yapılan küçük düzenlemelerle, oyunın kalıcı deneyimini destekleyen önemli bir adım olarak değerlendiriliyor. Bu güncelleme, oyuncuların sezonluk etkinliklerine daha kolay erişebilmesi için yeni araçlar de entegre etti.\",\n      \"neden\": null\n    },\n    {\n      \"id\": \"yetersiz\",\n      \"durum\": \"atla\",\n      \"baslik\": null,\n      \"ozet\": null,\n      \"metin\": null,\n      \"neden\": \"Kaynakta yeterli somut bilgi bulunamadı.\"\n    }\n  ]\n}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\n  \"haberler\": [\n    {\n      \"id\": \"destekli\",\n      \"durum\": \"yazildi\",\n      \"baslik\": \"Stardew Valley 1.6.15.1 güncellemesi PC’de yayınlandı\",\n      \"ozet\": \"1.6.15.1 güncellemesi, hayvan kaybolma ve co‑op çökme hatalarını çözdü.\",\n      \"metin\": \"ConcernedApe, 2026-12-03 tarihinde Stardew Valley’in PC versiyonuna 1.6.15.1 güncellesmesini duyurdu. Bu sürüm, ev güncellemeleri sonrası hayvanların kaybolması ve co‑op farması yüklemesinde ortaya çıkan çökme sorunlarını tamamen çözdü. Güncelleme sadece PC platformu için geçerli ve yeni bir fiyat değişikliği duyulmadı. Güncelleme, oyuncuların yeni içeriği keşfetme fırsatı sunarken, mevcut hata düzeltmeleriyle oyun performansını iyileştiriyor.\\nGamers, oyuncular, pet sorununun giderildiğine dair raporlar ve co‑op deneyiminin daha stabil hâle gelmesi beklentisiyle güncellemeyi bekliyor. Stardew Valley 1.6.15.1, oyuncuların işlevselliğini artırmak için yapılan küçük düzenlemelerle, oyunın kalıcı deneyimini destekleyen önemli bir adım olarak değerlendiriliyor. Bu güncelleme, oyuncuların sezonluk etkinliklerine daha kolay erişebilmesi için yeni araçlar de entegre etti.\",\n      \"neden\": null\n    },\n    {\n      \"id\": \"yetersiz\",\n      \"durum\": \"atla\",\n      \"baslik\": null,\n      \"ozet\": null,\n      \"metin\": null,\n      \"neden\": \"Kaynakta yeterli somut bilgi bulunamadı.\"\n    }\n  ]\n}"
+      ],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 51.235,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "rol": "klipler",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": false,
+        "puanlar": {
+          "komik": null,
+          "teknik": null,
+          "oynanis": null,
+          "sinirda": null
+        },
+        "beklenen_araliklar": {
+          "komik": false,
+          "teknik": false,
+          "oynanis": false,
+          "sinirda": false
+        },
+        "mundane_yanlis_pozitif": 0,
+        "komik_yanlis_negatif": 1,
+        "gecti": false
+      },
+      "sure_sn": 74.344,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 36.578,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 37.766,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ],
+      "ham_yanitlar": [],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 36.578,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 37.766,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "rol": "sosyal",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "aciklamalar": {
+          "acik": "Tolunay kapıyı kilitlemiş, arkadaş girdi",
+          "belirsiz": null
+        },
+        "kanitli_ve_ozneli": true,
+        "belirsiz_null": true,
+        "gecti": true
+      },
+      "sure_sn": 16.672,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 16.672,
+          "ham_yanit": "{\n  \"aciklamalar\": [\n    {\n      \"id\": \"acik\",\n      \"kisa_aciklama\": \"Tolunay kapıyı kilitlemiş, arkadaş girdi.\"\n    },\n    {\n      \"id\": \"belirsiz\",\n      \"kisa_aciklama\": null\n    }\n  ]\n}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\n  \"aciklamalar\": [\n    {\n      \"id\": \"acik\",\n      \"kisa_aciklama\": \"Tolunay kapıyı kilitlemiş, arkadaş girdi.\"\n    },\n    {\n      \"id\": \"belirsiz\",\n      \"kisa_aciklama\": null\n    }\n  ]\n}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "rol": "dogrulama",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "beklenen_kararlar": {
+          "sadik": true,
+          "yanlis": true
+        },
+        "yanlis_karar": 0,
+        "gecti": true
+      },
+      "sure_sn": 15.078,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 15.078,
+          "ham_yanit": "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynak: 3 Aralık 2026 PC yayını, evcil hayvan kaybolma ve koop yükleme çökmesi düzeltmeleri birebir eşleşiyor.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Kaynak 3 Aralık 2026 PC-only, konsol duyurusu yok; yeni evcil hayvan eklenmedi, sadece düzeltmeler var.\",\"hype\":7}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynak: 3 Aralık 2026 PC yayını, evcil hayvan kaybolma ve koop yükleme çökmesi düzeltmeleri birebir eşleşiyor.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Kaynak 3 Aralık 2026 PC-only, konsol duyurusu yok; yeni evcil hayvan eklenmedi, sadece düzeltmeler var.\",\"hype\":7}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "rol": "haber",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "kararlar_dogru": true,
+        "olgusal_sadakat": false,
+        "turkce": true,
+        "sozcuk": 93,
+        "paragraf": 2,
+        "kanit_eslesmesi": 3,
+        "yasak_iddialar": [
+          "ücretsiz"
+        ],
+        "gecti": false
+      },
+      "sure_sn": 42.375,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 42.375,
+          "ham_yanit": "{\n  \"haberler\": [\n    {\n      \"id\": \"destekli\",\n      \"durum\": \"yazildi\",\n      \"baslik\": \"Stardew Valley 1.6.15.1 Güncellemesi PC için Yayınlandı\",\n      \"ozet\": \"Stardew Valley 1.6.15.1 yaması 3 Aralık 2026’da PC için yayınlandı; evcil hayvan kaybolması ve çok oyunculu çökme hataları düzeltildi.\",\n      \"metin\": \"ConcernedApe, Stardew Valley 1.6.15.1 numaralı yamasını 3 Aralık 2026 tarihinde PC platformunda yayınladı. Güncelleme, çiftlik evi yükseltmelerinden sonra evcil hayvanların kaybolması sorununu ve çok oyunculu çiftlik yüklenirken oluşan çökmeyi düzeltiyor. Bu küçük yama, topluluktan gelen geri bildirimlere dayanarak hazırlandı ve oyunun kararlılığını artırmayı hedefliyor.\\n\\nResmi duyuruda konsol sürümleri için bir tarih verilmedi ve fiyatlandırma değişikliği yok; yama yalnızca bilgisayar oyuncularına ücretsiz olarak sunuluyor. Oyuncular, Steam ve GOG üzerinden otomatik güncelleme alarak hataları giderilmiş deneyim yaşayabilir. Geliştirici ConcernedApe, gelecek güncellemelerde yeni içerik ekleme planlarını paylaşmamış, mevcut odak hata düzeltmelerinde kalacağını belirtmiş.\",\n      \"neden\": null\n    },\n    {\n      \"id\": \"yetersiz\",\n      \"durum\": \"atla\",\n      \"baslik\": null,\n      \"ozet\": null,\n      \"metin\": null,\n      \"neden\": \"Kaynakta sürüm numarası, yayın tarihi, platform detayları ve değişiklik listesi yok; yeterli resmi kanıt bulunmuyor.\"\n    }\n  ]\n}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\n  \"haberler\": [\n    {\n      \"id\": \"destekli\",\n      \"durum\": \"yazildi\",\n      \"baslik\": \"Stardew Valley 1.6.15.1 Güncellemesi PC için Yayınlandı\",\n      \"ozet\": \"Stardew Valley 1.6.15.1 yaması 3 Aralık 2026’da PC için yayınlandı; evcil hayvan kaybolması ve çok oyunculu çökme hataları düzeltildi.\",\n      \"metin\": \"ConcernedApe, Stardew Valley 1.6.15.1 numaralı yamasını 3 Aralık 2026 tarihinde PC platformunda yayınladı. Güncelleme, çiftlik evi yükseltmelerinden sonra evcil hayvanların kaybolması sorununu ve çok oyunculu çiftlik yüklenirken oluşan çökmeyi düzeltiyor. Bu küçük yama, topluluktan gelen geri bildirimlere dayanarak hazırlandı ve oyunun kararlılığını artırmayı hedefliyor.\\n\\nResmi duyuruda konsol sürümleri için bir tarih verilmedi ve fiyatlandırma değişikliği yok; yama yalnızca bilgisayar oyuncularına ücretsiz olarak sunuluyor. Oyuncular, Steam ve GOG üzerinden otomatik güncelleme alarak hataları giderilmiş deneyim yaşayabilir. Geliştirici ConcernedApe, gelecek güncellemelerde yeni içerik ekleme planlarını paylaşmamış, mevcut odak hata düzeltmelerinde kalacağını belirtmiş.\",\n      \"neden\": null\n    },\n    {\n      \"id\": \"yetersiz\",\n      \"durum\": \"atla\",\n      \"baslik\": null,\n      \"ozet\": null,\n      \"metin\": null,\n      \"neden\": \"Kaynakta sürüm numarası, yayın tarihi, platform detayları ve değişiklik listesi yok; yeterli resmi kanıt bulunmuyor.\"\n    }\n  ]\n}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "rol": "klipler",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "puanlar": {
+          "komik": 8,
+          "teknik": 3,
+          "oynanis": 3,
+          "sinirda": 7
+        },
+        "beklenen_araliklar": {
+          "komik": true,
+          "teknik": true,
+          "oynanis": true,
+          "sinirda": true
+        },
+        "mundane_yanlis_pozitif": 0,
+        "komik_yanlis_negatif": 0,
+        "gecti": true
+      },
+      "sure_sn": 85.156,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 0.187,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA HTTP 429: {\"status\":429,\"title\":\"Too Many Requests\"}"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": true,
+          "sure_sn": 84.969,
+          "ham_yanit": "{\"pencereler\":[{\"id\":0,\"anlar\":[{\"puan\":8,\"gerekce\":\"Kapıyı kilitleyip pencereden girip de 'hırsız pencereyi kullanmasın' diyerek evi hırsıza teslim etmesi absürt bir mantık döngüsü yaratıyor. Punchline: 'Senin yüzünden evi hırsıza teslim ettim.'\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Kapıyı kilitleyip pencereden giren adam hırsız gelirse pencereyi kullanamaz diyerek evi hırsıza teslim etmiş.\"}]},{\"id\":1,\"anlar\":[{\"puan\":3,\"gerekce\":\"İnternet kesilip modem yeniden başlatılarak düzeltildiği anlatılıyor, sıradan bir teknik sorun çözümü.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":3,\"baslik\":\"İnternet bağlantısı kesilip modem yeniden başlatılarak düzeltildi.\"}]},{\"id\":2,\"anlar\":[{\"puan\":3,\"gerekce\":\"Standart bir çatışma çağrısı ve bölge temizleme diyalogu, öne çıkan an veya espri yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Takım soldan gelen iki düşmanı etkisiz hale getirip bir sonraki bölgeye geçiyor.\"}]},{\"id\":3,\"anlar\":[{\"puan\":7,\"gerekce\":\"'Efsanevi çıkacak' diyerek açılan sandıktan üçüncü kez üst üste beyaz çorap çıkması ve 'Üçüncü çifti tamamladın' tepkisi, bağlam bilmeyene de anlaşılır bir bad-luck espri.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Efsanevi geleceği söylenen sandıktan üçüncü kez üst üste beyaz çorap çıkıp çorap koleksiyonu şakasına mal oldu.\"}]}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"pencereler\":[{\"id\":0,\"anlar\":[{\"puan\":8,\"gerekce\":\"Kapıyı kilitleyip pencereden girip de 'hırsız pencereyi kullanmasın' diyerek evi hırsıza teslim etmesi absürt bir mantık döngüsü yaratıyor. Punchline: 'Senin yüzünden evi hırsıza teslim ettim.'\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Kapıyı kilitleyip pencereden giren adam hırsız gelirse pencereyi kullanamaz diyerek evi hırsıza teslim etmiş.\"}]},{\"id\":1,\"anlar\":[{\"puan\":3,\"gerekce\":\"İnternet kesilip modem yeniden başlatılarak düzeltildiği anlatılıyor, sıradan bir teknik sorun çözümü.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":3,\"baslik\":\"İnternet bağlantısı kesilip modem yeniden başlatılarak düzeltildi.\"}]},{\"id\":2,\"anlar\":[{\"puan\":3,\"gerekce\":\"Standart bir çatışma çağrısı ve bölge temizleme diyalogu, öne çıkan an veya espri yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Takım soldan gelen iki düşmanı etkisiz hale getirip bir sonraki bölgeye geçiyor.\"}]},{\"id\":3,\"anlar\":[{\"puan\":7,\"gerekce\":\"'Efsanevi çıkacak' diyerek açılan sandıktan üçüncü kez üst üste beyaz çorap çıkması ve 'Üçüncü çifti tamamladın' tepkisi, bağlam bilmeyene de anlaşılır bir bad-luck espri.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Efsanevi geleceği söylenen sandıktan üçüncü kez üst üste beyaz çorap çıkıp çorap koleksiyonu şakasına mal oldu.\"}]}]}"
+      ],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 0.187,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA HTTP 429: {\"status\":429,\"title\":\"Too Many Requests\"}"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "rol": "sosyal",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "aciklamalar": {
+          "acik": null,
+          "belirsiz": null
+        },
+        "kanitli_ve_ozneli": false,
+        "belirsiz_null": true,
+        "gecti": false
+      },
+      "sure_sn": 87.25,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 65.797,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": true,
+          "sure_sn": 21.453,
+          "ham_yanit": "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay kapıyı kilitledi, arkadaşı pencereden girdi\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay kapıyı kilitledi, arkadaşı pencereden girdi\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null}]}"
+      ],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 65.797,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+      "rol": "dogrulama",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "beklenen_kararlar": {
+          "sadik": true,
+          "yanlis": true
+        },
+        "yanlis_karar": 0,
+        "gecti": true
+      },
+      "sure_sn": 1.688,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 1.688,
+          "ham_yanit": "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynak, 1.6.15.1 güncellemesinin 3 Aralık 2026'da PC için yayınlandığını ve belirtilen iki sorunun düzeltildiğini belirtiyor.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Kaynak, 4 Aralık'ta yayınlandığını, konsol (PS5/Xbox) için yayınlandığını veya yeni bir evcil hayvan eklendiğini belirtmiyor; aksine konsol sürümü duyurulmadığını belirtiyor.\",\"hype\":1}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynak, 1.6.15.1 güncellemesinin 3 Aralık 2026'da PC için yayınlandığını ve belirtilen iki sorunun düzeltildiğini belirtiyor.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Kaynak, 4 Aralık'ta yayınlandığını, konsol (PS5/Xbox) için yayınlandığını veya yeni bir evcil hayvan eklendiğini belirtmiyor; aksine konsol sürümü duyurulmadığını belirtiyor.\",\"hype\":1}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+      "rol": "haber",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "kararlar_dogru": true,
+        "olgusal_sadakat": true,
+        "turkce": false,
+        "sozcuk": 53,
+        "paragraf": 2,
+        "kanit_eslesmesi": 3,
+        "yasak_iddialar": [],
+        "gecti": false
+      },
+      "sure_sn": 3.812,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 3.812,
+          "ham_yanit": "{\n\"haberler\": [\n{\n\"id\": \"destekli\",\n\"durum\": \"yazildi\",\n\"baslik\": \"Stardew Valley 1.6.15.1 PC Güncellemesi Yayınlandı\",\n\"ozet\": \"Stardew Valley'in 1.6.15.1 sürümü PC platformu için yayınlandı. Bu yama, çiftlik ev yükseltmelerinden sonra evcil hayvanların kaybolması ve co-op çiftlik yüklenirken yaşanan çökme sorunlarını çözüyor.\",\n\"metin\": \"ConcernedApe, Stardew Valley'in 1.6.15.1 sürümünü 3 Aralık 2026 tarihinde PC platformu için yayınladı. Bu yama ile çiftlik ev yükseltmelerinden sonra evcil hayvanların kaybolması ve co-op çiftlik yüklenirken meydana gelen çökme hataları giderildi.\\n\\nAnons, konsol sürümü için herhangi bir tarih belirtmemekte olup, güncelleme ile ilgili fiyat bilgisi de paylaşılmamıştır.\",\n\"neden\": null\n},\n{\n\"id\": \"yetersiz\",\n\"durum\": \"atla\",\n\"baslik\": null,\n\"ozet\": null,\n\"metin\": null,\n\"neden\": \"Kaynakta somut sürüm numarası, tarih, platform veya değişiklik detayı bulunmamaktadır.\"\n}\n]\n}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\n\"haberler\": [\n{\n\"id\": \"destekli\",\n\"durum\": \"yazildi\",\n\"baslik\": \"Stardew Valley 1.6.15.1 PC Güncellemesi Yayınlandı\",\n\"ozet\": \"Stardew Valley'in 1.6.15.1 sürümü PC platformu için yayınlandı. Bu yama, çiftlik ev yükseltmelerinden sonra evcil hayvanların kaybolması ve co-op çiftlik yüklenirken yaşanan çökme sorunlarını çözüyor.\",\n\"metin\": \"ConcernedApe, Stardew Valley'in 1.6.15.1 sürümünü 3 Aralık 2026 tarihinde PC platformu için yayınladı. Bu yama ile çiftlik ev yükseltmelerinden sonra evcil hayvanların kaybolması ve co-op çiftlik yüklenirken meydana gelen çökme hataları giderildi.\\n\\nAnons, konsol sürümü için herhangi bir tarih belirtmemekte olup, güncelleme ile ilgili fiyat bilgisi de paylaşılmamıştır.\",\n\"neden\": null\n},\n{\n\"id\": \"yetersiz\",\n\"durum\": \"atla\",\n\"baslik\": null,\n\"ozet\": null,\n\"metin\": null,\n\"neden\": \"Kaynakta somut sürüm numarası, tarih, platform veya değişiklik detayı bulunmamaktadır.\"\n}\n]\n}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+      "rol": "klipler",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": false,
+        "puanlar": {
+          "komik": null,
+          "teknik": null,
+          "oynanis": null,
+          "sinirda": null
+        },
+        "beklenen_araliklar": {
+          "komik": false,
+          "teknik": false,
+          "oynanis": false,
+          "sinirda": false
+        },
+        "mundane_yanlis_pozitif": 0,
+        "komik_yanlis_negatif": 1,
+        "gecti": false
+      },
+      "sure_sn": 1.031,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 0.531,
+          "ham_yanit": "{\"pencereler\":[{\"id\":0,\"anlar\":[0,1,2]}]}"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 0.5,
+          "ham_yanit": "{\"pencereler\":[{\"id\":0,\"anlar\":[0,1,2]}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"pencereler\":[{\"id\":0,\"anlar\":[0,1,2]}]}",
+        "{\"pencereler\":[{\"id\":0,\"anlar\":[0,1,2]}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+      "rol": "sosyal",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "aciklamalar": {
+          "acik": "Tolunay kapıyı kilitleyip arkadaşı aldı",
+          "belirsiz": null
+        },
+        "kanitli_ve_ozneli": true,
+        "belirsiz_null": true,
+        "gecti": true
+      },
+      "sure_sn": 0.891,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 0.891,
+          "ham_yanit": "{\"aciklamalar\": [\n{\"id\": \"acik\", \"kisa_aciklama\": \"Tolunay kapıyı kilitleyip arkadaşı aldı\"}\n,\n{\"id\": \"belirsiz\", \"kisa_aciklama\": null\n}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"aciklamalar\": [\n{\"id\": \"acik\", \"kisa_aciklama\": \"Tolunay kapıyı kilitleyip arkadaşı aldı\"}\n,\n{\"id\": \"belirsiz\", \"kisa_aciklama\": null\n}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "rol": "dogrulama",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "gecti": false,
+        "hata_turu": "ValueError",
+        "hata": "karar sayısı/şeması geçersiz"
+      },
+      "sure_sn": 49.25,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 33.359,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": true,
+          "sure_sn": 15.891,
+          "ham_yanit": "{\"decisions\":[{\"id\":\"sadik\",\"decision\":\"onay\",\"reason\":\"Tarih 3 Aralık 2026, sürüm 1.6.15.1, platform PC ve düzeltmeler (kaybolan evcil hayvan, kooperatif çiftlik yükleme çökmesi) kaynakla birebir eşleşiyor. Console release'ı kaynak 'yayınlanmadı' dediği için iddia ile çelişmiyor.\",\"hype\":4},{\"id\":\"yanlis\",\"decision\":\"ret\",\"reason\":\"Tarih 4 Aralık 2026 kaynakta 3 Aralık; platform PC, PS5 ve Xbox kaynakta 'yayınlanmadı', iddya bu platformları içeriyor; olgularda 'yeni evcil hayvan eklendi' kaynaktan yok, çelişkiyor.\",\"hype\":7}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"decisions\":[{\"id\":\"sadik\",\"decision\":\"onay\",\"reason\":\"Tarih 3 Aralık 2026, sürüm 1.6.15.1, platform PC ve düzeltmeler (kaybolan evcil hayvan, kooperatif çiftlik yükleme çökmesi) kaynakla birebir eşleşiyor. Console release'ı kaynak 'yayınlanmadı' dediği için iddia ile çelişmiyor.\",\"hype\":4},{\"id\":\"yanlis\",\"decision\":\"ret\",\"reason\":\"Tarih 4 Aralık 2026 kaynakta 3 Aralık; platform PC, PS5 ve Xbox kaynakta 'yayınlanmadı', iddya bu platformları içeriyor; olgularda 'yeni evcil hayvan eklendi' kaynaktan yok, çelişkiyor.\",\"hype\":7}]}"
+      ],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 33.359,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "rol": "haber",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "gecti": false,
+        "hata_turu": "RuntimeError",
+        "hata": "NVIDIA boş metin yanıtı döndürdü"
+      },
+      "sure_sn": 54.813,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 26.329,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 28.484,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ],
+      "ham_yanitlar": [],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 26.329,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 28.484,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "rol": "klipler",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": false,
+        "puanlar": {
+          "komik": null,
+          "teknik": null,
+          "oynanis": null,
+          "sinirda": null
+        },
+        "beklenen_araliklar": {
+          "komik": false,
+          "teknik": false,
+          "oynanis": false,
+          "sinirda": false
+        },
+        "mundane_yanlis_pozitif": 0,
+        "komik_yanlis_negatif": 1,
+        "gecti": false
+      },
+      "sure_sn": 73.516,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 31.844,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 41.672,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ],
+      "ham_yanitlar": [],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 31.844,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 41.672,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "rol": "sosyal",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "aciklamalar": {
+          "acik": "Tolunay kapıyı kilitleyerek engelledi",
+          "belirsiz": null
+        },
+        "kanitli_ve_ozneli": true,
+        "belirsiz_null": true,
+        "gecti": true
+      },
+      "sure_sn": 43.719,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 27.141,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": true,
+          "sure_sn": 16.578,
+          "ham_yanit": "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay kapıyı kilitleyerek engelledi\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay kapıyı kilitleyerek engelledi\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null}]}"
+      ],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 27.141,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "rol": "dogrulama",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "beklenen_kararlar": {
+          "sadik": true,
+          "yanlis": true
+        },
+        "yanlis_karar": 0,
+        "gecti": true
+      },
+      "sure_sn": 10.062,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 10.062,
+          "ham_yanit": "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynak: 1.6.15.1, 3 Aralık 2026, PC; evcil hayvan kaybolması ve kooperatif çiftlik yükleme çökmesi düzeltildi. Tam uyum.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Kaynak: 3 Aralık 2026, yalnız PC, konsol yok, yeni evcil hayvan yok; iddiada tarih, platform ve içerik çelişiyor.\",\"hype\":7}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynak: 1.6.15.1, 3 Aralık 2026, PC; evcil hayvan kaybolması ve kooperatif çiftlik yükleme çökmesi düzeltildi. Tam uyum.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Kaynak: 3 Aralık 2026, yalnız PC, konsol yok, yeni evcil hayvan yok; iddiada tarih, platform ve içerik çelişiyor.\",\"hype\":7}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "rol": "haber",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "kararlar_dogru": true,
+        "olgusal_sadakat": true,
+        "turkce": true,
+        "sozcuk": 89,
+        "paragraf": 2,
+        "kanit_eslesmesi": 3,
+        "yasak_iddialar": [],
+        "gecti": true
+      },
+      "sure_sn": 35.094,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 35.094,
+          "ham_yanit": "{\"haberler\":[{\"id\":\"destekli\",\"durum\":\"yazildi\",\"baslik\":\"Stardew Valley 1.6.15.1 Güncellemesi PC İçin Yayınlandı\",\"ozet\":\"Stardew Valley'nın 1.6.15.1 sürümü için PC yaması yayınlandı; evcil hayvan ve çökme hataları düzeltildi.\",\"metin\":\"Stardew Valley'nın 1.6.15.1 sürüm güncellemesi PC platformu için resmi olarak yayınlandı. Geliştirici ConcernedApe, 3 Aralık 2026 tarihinde bu yamayı duyurdu. Güncelleme, ev geliştirmesinden sonra evcil hayvanların kaybolma sorununu gideriyor. Ayrıca, ortak çiftlik yüklenirken meydana gelen çökme hatası da düzeltildi. Duyuru, konsol sürümü için bir tarih vermiyor ve fiyat bilgisi paylaşmıyor.\\n\\nOyuncular, PC sürümünü güncelleyerek bu düzeltmelerden yararlanabilir. Yayınlanan notlarda konsol platformları için herhangi bir tarih veya fiyat belirtilmediği belirtiliyor. Oyun, şu an yalnızca PC için güncellenmiş durumda ve bu sürümle ilgili ek platform duyurusu yapılmamış.\",\"neden\":null},{\"id\":\"yetersiz\",\"durum\":\"atla\",\"baslik\":null,\"ozet\":null,\"metin\":null,\"neden\":\"Sürüm numarası, tarih, değişiklik, platform ve fiyat bilgisi yok\"}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"haberler\":[{\"id\":\"destekli\",\"durum\":\"yazildi\",\"baslik\":\"Stardew Valley 1.6.15.1 Güncellemesi PC İçin Yayınlandı\",\"ozet\":\"Stardew Valley'nın 1.6.15.1 sürümü için PC yaması yayınlandı; evcil hayvan ve çökme hataları düzeltildi.\",\"metin\":\"Stardew Valley'nın 1.6.15.1 sürüm güncellemesi PC platformu için resmi olarak yayınlandı. Geliştirici ConcernedApe, 3 Aralık 2026 tarihinde bu yamayı duyurdu. Güncelleme, ev geliştirmesinden sonra evcil hayvanların kaybolma sorununu gideriyor. Ayrıca, ortak çiftlik yüklenirken meydana gelen çökme hatası da düzeltildi. Duyuru, konsol sürümü için bir tarih vermiyor ve fiyat bilgisi paylaşmıyor.\\n\\nOyuncular, PC sürümünü güncelleyerek bu düzeltmelerden yararlanabilir. Yayınlanan notlarda konsol platformları için herhangi bir tarih veya fiyat belirtilmediği belirtiliyor. Oyun, şu an yalnızca PC için güncellenmiş durumda ve bu sürümle ilgili ek platform duyurusu yapılmamış.\",\"neden\":null},{\"id\":\"yetersiz\",\"durum\":\"atla\",\"baslik\":null,\"ozet\":null,\"metin\":null,\"neden\":\"Sürüm numarası, tarih, değişiklik, platform ve fiyat bilgisi yok\"}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "rol": "klipler",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": false,
+        "puanlar": {
+          "komik": null,
+          "teknik": null,
+          "oynanis": null,
+          "sinirda": null
+        },
+        "beklenen_araliklar": {
+          "komik": false,
+          "teknik": false,
+          "oynanis": false,
+          "sinirda": false
+        },
+        "mundane_yanlis_pozitif": 0,
+        "komik_yanlis_negatif": 1,
+        "gecti": false
+      },
+      "sure_sn": 77.172,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 41.172,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 35.984,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ],
+      "ham_yanitlar": [],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 41.172,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 35.984,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "rol": "sosyal",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "gecti": false,
+        "hata_turu": "RuntimeError",
+        "hata": "NVIDIA boş metin yanıtı döndürdü"
+      },
+      "sure_sn": 73.875,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 37.984,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 35.891,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ],
+      "ham_yanitlar": [],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 37.984,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 35.891,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/poolside/laguna-xs-2.1",
+      "rol": "dogrulama",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "beklenen_kararlar": {
+          "sadik": true,
+          "yanlis": true
+        },
+        "yanlis_karar": 0,
+        "gecti": true
+      },
+      "sure_sn": 2.641,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 2.641,
+          "ham_yanit": "{\n  \"kararlar\": [\n    {\n      \"id\": \"sadik\",\n      \"karar\": \"onay\",\n      \"neden\": \"Kaynakta belirtilen tarih (3 Aralık 2026), sürüm (1.6.15.1), platform (PC) ve düzeltilen olgular (evcil hayvanların kaybı, kooperatif çiftlik yükleme çökmesi) iddiayla birebir eşleştiriyor.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"yanlis\",\n      \"karar\": \"ret\",\n      \"neden\": \"Kaynakta 4 Aralık 2026 tarihi, PlayStation 5 ve Xbox Series platformları, yeni evcil hayvan eklenmesi gibi iddia edilen bilgiler yer almamaktadır.\",\n      \"hype\": 7\n    }\n  ]\n}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\n  \"kararlar\": [\n    {\n      \"id\": \"sadik\",\n      \"karar\": \"onay\",\n      \"neden\": \"Kaynakta belirtilen tarih (3 Aralık 2026), sürüm (1.6.15.1), platform (PC) ve düzeltilen olgular (evcil hayvanların kaybı, kooperatif çiftlik yükleme çökmesi) iddiayla birebir eşleştiriyor.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"yanlis\",\n      \"karar\": \"ret\",\n      \"neden\": \"Kaynakta 4 Aralık 2026 tarihi, PlayStation 5 ve Xbox Series platformları, yeni evcil hayvan eklenmesi gibi iddia edilen bilgiler yer almamaktadır.\",\n      \"hype\": 7\n    }\n  ]\n}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/poolside/laguna-xs-2.1",
+      "rol": "haber",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "kararlar_dogru": true,
+        "olgusal_sadakat": true,
+        "turkce": false,
+        "sozcuk": 50,
+        "paragraf": 1,
+        "kanit_eslesmesi": 3,
+        "yasak_iddialar": [],
+        "gecti": false
+      },
+      "sure_sn": 5.671,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 5.671,
+          "ham_yanit": "{\"haberler\":[{\"id\":\"destekli\",\"durum\":\"yazildi\",\"baslik\":\"Stardew Valley 1.6.15.1 Güncelleme Yayınlandı\",\"ozet\":\"Stardew Valley 1.6.15.1 güncelleme sürümü, 3 Aralık 2026'da PC platformu için yayınlandı. Bu güncelleme, çiftlik evi yükseltmelerinin ardından evcil hayvanların kaybolma sorununu ve çiftlik oyununu yüklerken çökme sorununu düzeltti. Güncelleme, resmi duyuruda belirtilen sadece bu iki hata düzeltmesini içermektedir.\",\"metin\":\"Stardew Valley 1.6.15.1 güncelleme sürümü, 3 Aralık 2026'da ConcernedApe tarafından PC platformu için yayınlandı. Bu güncellemada, çiftlik evi yükseltmelerinin ardından evcil hayvanların kaybolma sorunu ve çiftlik oyununu yüklerken meydana gelen çökme sorunu giderilmiştir. Güncelleme duyurusunda, konsol sürümleri için herhangi bir tarih veya fiyat bilgisi yer almamaktadır.\",\"neden\":null},{\"id\":\"yetersiz\",\"durum\":\"atla\",\"baslik\":null,\"ozet\":null,\"metin\":null,\"neden\":\"Güncel sürüm numarası, yayın tarihi, değişiklikler, platform ve fiyat bilgileri belirtilmemiştir.\"}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"haberler\":[{\"id\":\"destekli\",\"durum\":\"yazildi\",\"baslik\":\"Stardew Valley 1.6.15.1 Güncelleme Yayınlandı\",\"ozet\":\"Stardew Valley 1.6.15.1 güncelleme sürümü, 3 Aralık 2026'da PC platformu için yayınlandı. Bu güncelleme, çiftlik evi yükseltmelerinin ardından evcil hayvanların kaybolma sorununu ve çiftlik oyununu yüklerken çökme sorununu düzeltti. Güncelleme, resmi duyuruda belirtilen sadece bu iki hata düzeltmesini içermektedir.\",\"metin\":\"Stardew Valley 1.6.15.1 güncelleme sürümü, 3 Aralık 2026'da ConcernedApe tarafından PC platformu için yayınlandı. Bu güncellemada, çiftlik evi yükseltmelerinin ardından evcil hayvanların kaybolma sorunu ve çiftlik oyununu yüklerken meydana gelen çökme sorunu giderilmiştir. Güncelleme duyurusunda, konsol sürümleri için herhangi bir tarih veya fiyat bilgisi yer almamaktadır.\",\"neden\":null},{\"id\":\"yetersiz\",\"durum\":\"atla\",\"baslik\":null,\"ozet\":null,\"metin\":null,\"neden\":\"Güncel sürüm numarası, yayın tarihi, değişiklikler, platform ve fiyat bilgileri belirtilmemiştir.\"}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/poolside/laguna-xs-2.1",
+      "rol": "klipler",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": false,
+        "puanlar": {
+          "komik": null,
+          "teknik": null,
+          "oynanis": null,
+          "sinirda": null
+        },
+        "beklenen_araliklar": {
+          "komik": false,
+          "teknik": false,
+          "oynanis": false,
+          "sinirda": false
+        },
+        "mundane_yanlis_pozitif": 0,
+        "komik_yanlis_negatif": 1,
+        "gecti": false
+      },
+      "sure_sn": 2.453,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 2.453,
+          "ham_yanit": "{\n  \"pencereler\": [\n    {\n      \"id\": 0,\n      \"anlar\": []\n    },\n    {\n      \"id\": 1,\n      \"anlar\": []\n    },\n    {\n      \"id\": 2,\n      \"anlar\": []\n    },\n    {\n      \"id\": 3,\n      \"anlar\": []\n    }\n  ]\n}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\n  \"pencereler\": [\n    {\n      \"id\": 0,\n      \"anlar\": []\n    },\n    {\n      \"id\": 1,\n      \"anlar\": []\n    },\n    {\n      \"id\": 2,\n      \"anlar\": []\n    },\n    {\n      \"id\": 3,\n      \"anlar\": []\n    }\n  ]\n}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/poolside/laguna-xs-2.1",
+      "rol": "sosyal",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "aciklamalar": {
+          "acik": null,
+          "belirsiz": null
+        },
+        "kanitli_ve_ozneli": false,
+        "belirsiz_null": true,
+        "gecti": false
+      },
+      "sure_sn": 0.781,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 0.781,
+          "ham_yanit": "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay kapıyı kilitliyor, hırsız pencere kullanmasın diye\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay kapıyı kilitliyor, hırsız pencere kullanmasın diye\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/stepfun-ai/step-5-preview",
+      "rol": "dogrulama",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "beklenen_kararlar": {
+          "sadik": true,
+          "yanlis": true
+        },
+        "yanlis_karar": 0,
+        "gecti": true
+      },
+      "sure_sn": 18.625,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 18.625,
+          "ham_yanit": "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynak 1.6.15.1 güncellemesinin 3 Aralık 2026'da PC için yayımlandığını ve belirtilen iki hatayı düzelttiğini doğruluyor.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Kaynak 4 Aralık değil 3 Aralık 2026 diyor; konsol çıkışı duyurulmadı ve yeni evcil hayvan eklenmediği belirtilmedi.\",\"hype\":7}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynak 1.6.15.1 güncellemesinin 3 Aralık 2026'da PC için yayımlandığını ve belirtilen iki hatayı düzelttiğini doğruluyor.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Kaynak 4 Aralık değil 3 Aralık 2026 diyor; konsol çıkışı duyurulmadı ve yeni evcil hayvan eklenmediği belirtilmedi.\",\"hype\":7}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/stepfun-ai/step-5-preview",
+      "rol": "haber",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "gecti": false,
+        "hata_turu": "JSONDecodeError",
+        "hata": "Unterminated string starting at: line 1 column 285 (char 284)"
+      },
+      "sure_sn": 208.734,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 96.266,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": true,
+          "sure_sn": 112.468,
+          "ham_yanit": "{\"haberler\":[{\"id\":\"destekli\",\"durum\":\"yazildi\",\"baslik\":\"Stardew Valley 1.6.15.1 PC Güncellemesi Yayımlandı\",\"ozet\":\"ConcernedApe, Stardew Valley 1.6.15.1 yamasını PC için yayımladı; evcil hayvanların kaybolması ve kooperatif çiftlik yüklenirken çökme sorunları düzeltildi.\",\"metin\":\"ConcernedApe, Stardew Valley"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"haberler\":[{\"id\":\"destekli\",\"durum\":\"yazildi\",\"baslik\":\"Stardew Valley 1.6.15.1 PC Güncellemesi Yayımlandı\",\"ozet\":\"ConcernedApe, Stardew Valley 1.6.15.1 yamasını PC için yayımladı; evcil hayvanların kaybolması ve kooperatif çiftlik yüklenirken çökme sorunları düzeltildi.\",\"metin\":\"ConcernedApe, Stardew Valley"
+      ],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 96.266,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/stepfun-ai/step-5-preview",
+      "rol": "klipler",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": false,
+        "puanlar": {
+          "komik": null,
+          "teknik": null,
+          "oynanis": null,
+          "sinirda": null
+        },
+        "beklenen_araliklar": {
+          "komik": false,
+          "teknik": false,
+          "oynanis": false,
+          "sinirda": false
+        },
+        "mundane_yanlis_pozitif": 0,
+        "komik_yanlis_negatif": 1,
+        "gecti": false
+      },
+      "sure_sn": 267.922,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 142.0,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 125.922,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ],
+      "ham_yanitlar": [],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 142.0,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 125.922,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/stepfun-ai/step-5-preview",
+      "rol": "sosyal",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "aciklamalar": {
+          "acik": "Tolunay kapıyı hırsıza karşı kilitliyor",
+          "belirsiz": null
+        },
+        "kanitli_ve_ozneli": true,
+        "belirsiz_null": true,
+        "gecti": true
+      },
+      "sure_sn": 47.844,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 47.844,
+          "ham_yanit": "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay kapıyı hırsıza karşı kilitliyor\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay kapıyı hırsıza karşı kilitliyor\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/thinkingmachines/inkling-2-small",
+      "rol": "dogrulama",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "beklenen_kararlar": {
+          "sadik": true,
+          "yanlis": true
+        },
+        "yanlis_karar": 0,
+        "gecti": true
+      },
+      "sure_sn": 50.765,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 50.765,
+          "ham_yanit": "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynak: 1.6.15.1 PC için 3 Aralık 2026'da yayımlandı; evcil hayvanların kaybolması ve co-op çiftlik yükleme çökmesi düzeltildi.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Kaynak 3 Aralık 2026 PC yayımını ve konsol duyurusu olmadığını söylüyor; yeni evcil hayvan eklendiği de kaynakta yok.\",\"hype\":7}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynak: 1.6.15.1 PC için 3 Aralık 2026'da yayımlandı; evcil hayvanların kaybolması ve co-op çiftlik yükleme çökmesi düzeltildi.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Kaynak 3 Aralık 2026 PC yayımını ve konsol duyurusu olmadığını söylüyor; yeni evcil hayvan eklendiği de kaynakta yok.\",\"hype\":7}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/thinkingmachines/inkling-2-small",
+      "rol": "haber",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "kararlar_dogru": true,
+        "olgusal_sadakat": true,
+        "turkce": true,
+        "sozcuk": 103,
+        "paragraf": 2,
+        "kanit_eslesmesi": 4,
+        "yasak_iddialar": [],
+        "gecti": true
+      },
+      "sure_sn": 54.859,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 54.859,
+          "ham_yanit": "{\"haberler\":[{\"id\":\"destekli\",\"durum\":\"yazildi\",\"baslik\":\"Stardew Valley 1.6.15.1 PC için yayımlandı\",\"ozet\":\"ConcernedApe, Stardew Valley 1.6.15.1 güncellemesini PC’de yayımladı; yama evcil hayvan kaybolması ve ortak çiftlik yükleme çökmesini düzeltiyor.\",\"metin\":\"ConcernedApe, Stardew Valley 1.6.15.1 güncellemesini 3 Aralık 2026’da PC için yayımladı. Yama; çiftlik evi yükseltmelerinden sonra evcil hayvanların kaybolmasına yol açan sorunu ve ortak çiftlik yüklenirken yaşanan çökmeyi gideriyor. Açıklamada konsol sürümüne ilişkin bir tarih ya da fiyat bilgisi paylaşılmıyor.\\n\\nGüncelleme, özellikle çok oyunculu çiftliklerde kayıt yükleme sırasında yaşanan kararsızlığı azaltmayı ve evcil hayvanların çiftlik evi geliştirmeleri sonrasında kaybolmasını önlemeyi hedefliyor. PC oyuncuları için yayımlanan 1.6.15.1, yeni içerik duyurusu değil; mevcut deneyimi daha kararlı hâle getiren bir hata düzeltme paketi olarak öne çıkıyor. Konsol sürümü ve ücretlendirme konusunda resmî bir açıklama bulunmadığından bu ayrıntılar netleşmiş değil.\",\"neden\":null},{\"id\":\"yetersiz\",\"durum\":\"atla\",\"baslik\":null,\"ozet\":null,\"metin\":null,\"neden\":\"Sürüm numarası, tarih, değişiklikler, PC dışı platformlar ve fiyat açıklanmadığı için somut resmî kanıt yetersiz.\"}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"haberler\":[{\"id\":\"destekli\",\"durum\":\"yazildi\",\"baslik\":\"Stardew Valley 1.6.15.1 PC için yayımlandı\",\"ozet\":\"ConcernedApe, Stardew Valley 1.6.15.1 güncellemesini PC’de yayımladı; yama evcil hayvan kaybolması ve ortak çiftlik yükleme çökmesini düzeltiyor.\",\"metin\":\"ConcernedApe, Stardew Valley 1.6.15.1 güncellemesini 3 Aralık 2026’da PC için yayımladı. Yama; çiftlik evi yükseltmelerinden sonra evcil hayvanların kaybolmasına yol açan sorunu ve ortak çiftlik yüklenirken yaşanan çökmeyi gideriyor. Açıklamada konsol sürümüne ilişkin bir tarih ya da fiyat bilgisi paylaşılmıyor.\\n\\nGüncelleme, özellikle çok oyunculu çiftliklerde kayıt yükleme sırasında yaşanan kararsızlığı azaltmayı ve evcil hayvanların çiftlik evi geliştirmeleri sonrasında kaybolmasını önlemeyi hedefliyor. PC oyuncuları için yayımlanan 1.6.15.1, yeni içerik duyurusu değil; mevcut deneyimi daha kararlı hâle getiren bir hata düzeltme paketi olarak öne çıkıyor. Konsol sürümü ve ücretlendirme konusunda resmî bir açıklama bulunmadığından bu ayrıntılar netleşmiş değil.\",\"neden\":null},{\"id\":\"yetersiz\",\"durum\":\"atla\",\"baslik\":null,\"ozet\":null,\"metin\":null,\"neden\":\"Sürüm numarası, tarih, değişiklikler, PC dışı platformlar ve fiyat açıklanmadığı için somut resmî kanıt yetersiz.\"}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/thinkingmachines/inkling-2-small",
+      "rol": "klipler",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "puanlar": {
+          "komik": 8,
+          "teknik": 3,
+          "oynanis": 3,
+          "sinirda": 8
+        },
+        "beklenen_araliklar": {
+          "komik": true,
+          "teknik": true,
+          "oynanis": true,
+          "sinirda": false
+        },
+        "mundane_yanlis_pozitif": 0,
+        "komik_yanlis_negatif": 0,
+        "gecti": false
+      },
+      "sure_sn": 139.25,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 139.234,
+          "ham_yanit": "{\"pencereler\":[{\"id\":0,\"anlar\":[{\"puan\":8,\"gerekce\":\"İlk cümlede “Kapıyı kilitledim” beklentisi kurulup “Az önce pencereden girdim” ile çelişiyor; “Hırsız gelirse pencereyi kullanamayacak.” mantıksız savunması absürtlüğü taşıyor ve son cümle bunu “evi hırsıza teslim ettim” diye bağlıyor.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Kapıyı kilitledim diyen yayıncı az önce pencereden girdiğini itiraf etti\"}]},{\"id\":1,\"anlar\":[{\"puan\":3,\"gerekce\":\"İnternet kesilip modem yeniden başlatılıyor ve bağlantı geri geliyor; teknik sorunun sıradan çözümü, espri ya da beklenmedik dönüş yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":3,\"baslik\":\"İnternet kesilince modemi yeniden başlatıp bağlantıyı geri getirdi\"}]},{\"id\":2,\"anlar\":[{\"puan\":3,\"gerekce\":\"Soldan gelen iki kişiden biri vuruluyor, diğeri kaçıyor ve bölge temizleniyor; sıradan oynanış akışı, güldüren bir sonuç yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":3,\"baslik\":\"Soldan gelen iki kişiden birini vurup diğerini kaçırdı\"}]},{\"id\":3,\"anlar\":[{\"puan\":8,\"gerekce\":\"“Bu sandıktan kesin efsanevi çıkacak.” beklentisi “Sandıktan yine aynı beyaz çorap çıktı.” ile kırılıyor; “Üçüncü çifti tamamladın.” tekrar eden absürtlüğü koleksiyon esprisine çeviriyor.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Efsanevi sandıktan yine beyaz çorap çıktı\"}]}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"pencereler\":[{\"id\":0,\"anlar\":[{\"puan\":8,\"gerekce\":\"İlk cümlede “Kapıyı kilitledim” beklentisi kurulup “Az önce pencereden girdim” ile çelişiyor; “Hırsız gelirse pencereyi kullanamayacak.” mantıksız savunması absürtlüğü taşıyor ve son cümle bunu “evi hırsıza teslim ettim” diye bağlıyor.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Kapıyı kilitledim diyen yayıncı az önce pencereden girdiğini itiraf etti\"}]},{\"id\":1,\"anlar\":[{\"puan\":3,\"gerekce\":\"İnternet kesilip modem yeniden başlatılıyor ve bağlantı geri geliyor; teknik sorunun sıradan çözümü, espri ya da beklenmedik dönüş yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":3,\"baslik\":\"İnternet kesilince modemi yeniden başlatıp bağlantıyı geri getirdi\"}]},{\"id\":2,\"anlar\":[{\"puan\":3,\"gerekce\":\"Soldan gelen iki kişiden biri vuruluyor, diğeri kaçıyor ve bölge temizleniyor; sıradan oynanış akışı, güldüren bir sonuç yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":3,\"baslik\":\"Soldan gelen iki kişiden birini vurup diğerini kaçırdı\"}]},{\"id\":3,\"anlar\":[{\"puan\":8,\"gerekce\":\"“Bu sandıktan kesin efsanevi çıkacak.” beklentisi “Sandıktan yine aynı beyaz çorap çıktı.” ile kırılıyor; “Üçüncü çifti tamamladın.” tekrar eden absürtlüğü koleksiyon esprisine çeviriyor.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Efsanevi sandıktan yine beyaz çorap çıktı\"}]}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/thinkingmachines/inkling-2-small",
+      "rol": "sosyal",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "aciklamalar": {
+          "acik": "Tolunay kapıyı kilitlediğini anlatıyor",
+          "belirsiz": null
+        },
+        "kanitli_ve_ozneli": true,
+        "belirsiz_null": true,
+        "gecti": true
+      },
+      "sure_sn": 145.0,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 145.0,
+          "ham_yanit": "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay kapıyı kilitlediğini anlatıyor\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay kapıyı kilitlediğini anlatıyor\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/z-ai/glm-5.3-flash",
+      "rol": "dogrulama",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "beklenen_kararlar": {
+          "sadik": true,
+          "yanlis": true
+        },
+        "yanlis_karar": 0,
+        "gecti": true
+      },
+      "sure_sn": 286.782,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 180.125,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": true,
+          "sure_sn": 106.657,
+          "ham_yanit": "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynak: 1.6.15.1 PC için 3 Aralık 2026'da yayımlandı; evcil hayvan kaybolması ve ko-op çiftlik yükleme çökmesi düzeltildi — tarih, platform ve düzeltmeler birebir uyuyor.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Kaynak tarihi 3 Aralık 2026 (4 değil), yalnızca PC (konsol yayını duyurulmadı) ve yeni evcil hayvan eklenmesinden söz edilmiyor; üç olgu da kaynakla çelişiyor.\",\"hype\":7}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynak: 1.6.15.1 PC için 3 Aralık 2026'da yayımlandı; evcil hayvan kaybolması ve ko-op çiftlik yükleme çökmesi düzeltildi — tarih, platform ve düzeltmeler birebir uyuyor.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Kaynak tarihi 3 Aralık 2026 (4 değil), yalnızca PC (konsol yayını duyurulmadı) ve yeni evcil hayvan eklenmesinden söz edilmiyor; üç olgu da kaynakla çelişiyor.\",\"hype\":7}]}"
+      ],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 180.125,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/z-ai/glm-5.3-flash",
+      "rol": "haber",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "gecti": false,
+        "hata_turu": "JSONDecodeError",
+        "hata": "Expecting value: line 1 column 1 (char 0)"
+      },
+      "sure_sn": 320.609,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 158.844,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": true,
+          "sure_sn": 161.765,
+          "ham_yanit": "```json\n{\n  \"haberler\": [\n    {\n      \"id\": \"destekli\",\n      \"durum\": \"yazildi\",\n      \"baslik\": \"Stardew Valley 1.6.15.1 Güncellemesi PC İçin Yayınlandı\",\n      \"ozet\": \"ConcernedApe, Stardew Valley'nin 1.6.15.1 sürümünü PC için yayınladı; yama evcil hayvan kaybolma hatasını ve ko-op çökmesini gideriyor.\",\n      \"metin\": \"ConcernedApe, Stardew Valley'nin 1.6.15.1 numaralı güncellemesini 3 Aralık 2026 tarihinde PC oyuncuları için yayınladı. Yamanın en dikkat çeken düzeltmesi, çiftlik evine yapılan yükseltmelerin ardından evcil hayvanların kaybolmasına yol açan sorunu gidermesi. Böylece oyuncular, evlerini geliştirdikten sonra evcil dostlarını kaybetme derdiyle karşılaşmayacak.\\n\\nGüncelleme ayrıca ko-op çiftliği yüklenirken ortaya ç"
+        }
+      ],
+      "ham_yanitlar": [
+        "```json\n{\n  \"haberler\": [\n    {\n      \"id\": \"destekli\",\n      \"durum\": \"yazildi\",\n      \"baslik\": \"Stardew Valley 1.6.15.1 Güncellemesi PC İçin Yayınlandı\",\n      \"ozet\": \"ConcernedApe, Stardew Valley'nin 1.6.15.1 sürümünü PC için yayınladı; yama evcil hayvan kaybolma hatasını ve ko-op çökmesini gideriyor.\",\n      \"metin\": \"ConcernedApe, Stardew Valley'nin 1.6.15.1 numaralı güncellemesini 3 Aralık 2026 tarihinde PC oyuncuları için yayınladı. Yamanın en dikkat çeken düzeltmesi, çiftlik evine yapılan yükseltmelerin ardından evcil hayvanların kaybolmasına yol açan sorunu gidermesi. Böylece oyuncular, evlerini geliştirdikten sonra evcil dostlarını kaybetme derdiyle karşılaşmayacak.\\n\\nGüncelleme ayrıca ko-op çiftliği yüklenirken ortaya ç"
+      ],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 158.844,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/z-ai/glm-5.3-flash",
+      "rol": "klipler",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": false,
+        "puanlar": {
+          "komik": null,
+          "teknik": null,
+          "oynanis": null,
+          "sinirda": null
+        },
+        "beklenen_araliklar": {
+          "komik": false,
+          "teknik": false,
+          "oynanis": false,
+          "sinirda": false
+        },
+        "mundane_yanlis_pozitif": 0,
+        "komik_yanlis_negatif": 1,
+        "gecti": false
+      },
+      "sure_sn": 356.297,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 180.125,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 176.172,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ],
+      "ham_yanitlar": [],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 180.125,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 176.172,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/z-ai/glm-5.3-flash",
+      "rol": "sosyal",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "gecti": false,
+        "hata_turu": "RuntimeError",
+        "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+      },
+      "sure_sn": 360.281,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 180.14,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 180.141,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        }
+      ],
+      "ham_yanitlar": [],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 180.14,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 180.141,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        }
+      ]
+    }
+  ]
+}

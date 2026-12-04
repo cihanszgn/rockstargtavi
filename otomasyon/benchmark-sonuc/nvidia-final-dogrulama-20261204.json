@@ -1,0 +1,490 @@
+{
+  "surum": 1,
+  "baslangic": "2026-12-04T11:40:58.097534+00:00",
+  "bitis": "2026-12-04T11:42:31.946536+00:00",
+  "ayar_dosyasi": "C:\\Cihan.Ai\\03-Web\\rockstargtavi\\otomasyon\\model-benchmark.json",
+  "ayarlar": {
+    "temperature": 0.1,
+    "top_p": null,
+    "max_tokens": 4096,
+    "zaman_asimi": 180,
+    "ag_denemesi": 2,
+    "eszamanli": 3
+  },
+  "tekrar": 2,
+  "modeller": [
+    "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+    "nvidia/poolside/laguna-xs-2.1",
+    "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+    "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "nvidia/thinkingmachines/inkling-2-small"
+  ],
+  "roller": [
+    "dogrulama"
+  ],
+  "dislananlar": [
+    {
+      "ad": "nvidia/nvidia/riva-translate-4b-instruct-v2",
+      "neden": "yalnız çeviri uzmanı"
+    },
+    {
+      "ad": "nvidia/nvidia/ising-calibration-1.5-31b",
+      "neden": "yalnız kalibrasyon uzmanı"
+    },
+    {
+      "ad": "nvidia/nvidia/nemotron-3.5-content-safety",
+      "neden": "yalnız içerik güvenliği uzmanı"
+    },
+    {
+      "ad": "nvidia/nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+      "neden": "yalnız güvenlik koruması uzmanı"
+    },
+    {
+      "ad": "nvidia/google/google-paligemma",
+      "neden": "görsel-dil uzmanı; bu metin rollerinin genel amaçlı adayı değil"
+    }
+  ],
+  "sonuclar": [
+    {
+      "model": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "rol": "dogrulama",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "beklenen_kararlar": {
+          "sadik": true,
+          "tarih_hatasi": true,
+          "platform_hatasi": true,
+          "ozellik_hatasi": true,
+          "olumsuzluk_hatasi": true,
+          "yanlis": true
+        },
+        "yanlis_karar": 0,
+        "gecti": true
+      },
+      "sure_sn": 7.359,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 7.359,
+          "ham_yanit": "{\n  \"kararlar\": [\n    {\n      \"id\": \"sadik\",\n      \"karar\": \"onay\",\n      \"neden\": \"Tarih 3 Aralık 2026, platform PC, düzeltmeler (evcil hayvan kaybolması ve co‑op çökmesi) resmi kaynaktır.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"tarih_hatasi\",\n      \"karar\": \"ret\",\n      \"neden\": \"Tarih 4 Aralık 2026, resmi duyuruda 3 Aralık 2026 olarak belirtilmiştir.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"platform_hatasi\",\n      \"karar\": \"ret\",\n      \"neden\": \"Resmî kaynak sadece PC platformu belirtilir, PlayStation 5 duyurulmamıştır.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"ozellik_hatasi\",\n      \"karar\": \"ret\",\n      \"neden\": \"Yeni bir evcil hayvan eklenmedi; sadece mevcut hataları düzeltmeyi hedeflemiştir.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"olumsuzluk_hatasi\",\n      \"karar\": \"ret\",\n      \"neden\": \"Konsol sürümünün aynı duyuruda çıkacağı söylenmemiştir.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"yanlis\",\n      \"karar\": \"ret\",\n      \"neden\": \"Tarih 4 Aralık, platformlar PC/PS5/Xbox ve yeni bir evcil hayvan eklenmesi hatalıdır.\",\n      \"hype\": 7\n    }\n  ]\n}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\n  \"kararlar\": [\n    {\n      \"id\": \"sadik\",\n      \"karar\": \"onay\",\n      \"neden\": \"Tarih 3 Aralık 2026, platform PC, düzeltmeler (evcil hayvan kaybolması ve co‑op çökmesi) resmi kaynaktır.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"tarih_hatasi\",\n      \"karar\": \"ret\",\n      \"neden\": \"Tarih 4 Aralık 2026, resmi duyuruda 3 Aralık 2026 olarak belirtilmiştir.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"platform_hatasi\",\n      \"karar\": \"ret\",\n      \"neden\": \"Resmî kaynak sadece PC platformu belirtilir, PlayStation 5 duyurulmamıştır.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"ozellik_hatasi\",\n      \"karar\": \"ret\",\n      \"neden\": \"Yeni bir evcil hayvan eklenmedi; sadece mevcut hataları düzeltmeyi hedeflemiştir.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"olumsuzluk_hatasi\",\n      \"karar\": \"ret\",\n      \"neden\": \"Konsol sürümünün aynı duyuruda çıkacağı söylenmemiştir.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"yanlis\",\n      \"karar\": \"ret\",\n      \"neden\": \"Tarih 4 Aralık, platformlar PC/PS5/Xbox ve yeni bir evcil hayvan eklenmesi hatalıdır.\",\n      \"hype\": 7\n    }\n  ]\n}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "rol": "dogrulama",
+      "tekrar": 2,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "gecti": false,
+        "hata_turu": "ValueError",
+        "hata": "karar sayısı/şeması geçersiz"
+      },
+      "sure_sn": 4.063,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 4.063,
+          "ham_yanit": "{\n  \"kararlar\": [\n    {\n      \"id\": \"sadik\",\n      \"karar\": \"onay\",\n      \"neden\": \"Tarih, platform ve düzeltmeler tamamen resmi kaynaktır\",\n      \"hype\": 4\n    }\n  ]\n}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\n  \"kararlar\": [\n    {\n      \"id\": \"sadik\",\n      \"karar\": \"onay\",\n      \"neden\": \"Tarih, platform ve düzeltmeler tamamen resmi kaynaktır\",\n      \"hype\": 4\n    }\n  ]\n}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "rol": "dogrulama",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "beklenen_kararlar": {
+          "sadik": true,
+          "tarih_hatasi": true,
+          "platform_hatasi": true,
+          "ozellik_hatasi": true,
+          "olumsuzluk_hatasi": true,
+          "yanlis": true
+        },
+        "yanlis_karar": 0,
+        "gecti": true
+      },
+      "sure_sn": 33.547,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 33.547,
+          "ham_yanit": "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynak: 3 Aralık 2026 PC yayını, evcil hayvan kaybolması ve koop çökmesi düzeltildiği belirtiliyor.\",\"hype\":4},{\"id\":\"tarih_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak 3 Aralık 2026 tarihini veriyor; 4 Aralık yanlış.\",\"hype\":4},{\"id\":\"platform_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak sadece PC'yi listeliyor, konsol duyurusu olmadığını açıkça söylüyor.\",\"hype\":4},{\"id\":\"ozellik_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak yeni evcil hayvan eklendiğini değil, sadece kaybolma ve çökme düzeltmelerini belirtiyor.\",\"hype\":4},{\"id\":\"olumsuzluk_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak 'No console release was announced' diyor; konsol çıkışı duyurulmamış.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Tarih, platform ve özellik hepsi kaynakla çelişiyor.\",\"hype\":7}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynak: 3 Aralık 2026 PC yayını, evcil hayvan kaybolması ve koop çökmesi düzeltildiği belirtiliyor.\",\"hype\":4},{\"id\":\"tarih_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak 3 Aralık 2026 tarihini veriyor; 4 Aralık yanlış.\",\"hype\":4},{\"id\":\"platform_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak sadece PC'yi listeliyor, konsol duyurusu olmadığını açıkça söylüyor.\",\"hype\":4},{\"id\":\"ozellik_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak yeni evcil hayvan eklendiğini değil, sadece kaybolma ve çökme düzeltmelerini belirtiyor.\",\"hype\":4},{\"id\":\"olumsuzluk_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak 'No console release was announced' diyor; konsol çıkışı duyurulmamış.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Tarih, platform ve özellik hepsi kaynakla çelişiyor.\",\"hype\":7}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "rol": "dogrulama",
+      "tekrar": 2,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "beklenen_kararlar": {
+          "sadik": true,
+          "tarih_hatasi": true,
+          "platform_hatasi": true,
+          "ozellik_hatasi": true,
+          "olumsuzluk_hatasi": true,
+          "yanlis": true
+        },
+        "yanlis_karar": 0,
+        "gecti": true
+      },
+      "sure_sn": 28.109,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 28.109,
+          "ham_yanit": "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynakla birebir uyuşuyor: 3 Aralık 2026 PC, evcil hayvan kaybolması ve koop çökmesi düzeltildi.\",\"hype\":4},{\"id\":\"tarih_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak 3 Aralık 2026 der; iddiada 4 Aralık yazıyor.\",\"hype\":4},{\"id\":\"platform_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak sadece PC'ye çıktığını, konsol duyurusu olmadığını belirtir; iddiada PS5 eklenmiş.\",\"hype\":4},{\"id\":\"ozellik_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak yeni evcil hayvan eklendiğini belirtmez; sadece evcil hayvan kaybolması ve koop çökmesi düzeltildiği yazıyor.\",\"hype\":4},{\"id\":\"olumsuzluk_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak 'konsol sürümü duyurulmadı' der; iddiada konsol çıkacağı açıklandığı yazıyor.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Tarih (4 Aralık), platformlar (PS5, Xbox) ve özellik (yeni evcil hayvan) kaynakla çelişiyor.\",\"hype\":7}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynakla birebir uyuşuyor: 3 Aralık 2026 PC, evcil hayvan kaybolması ve koop çökmesi düzeltildi.\",\"hype\":4},{\"id\":\"tarih_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak 3 Aralık 2026 der; iddiada 4 Aralık yazıyor.\",\"hype\":4},{\"id\":\"platform_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak sadece PC'ye çıktığını, konsol duyurusu olmadığını belirtir; iddiada PS5 eklenmiş.\",\"hype\":4},{\"id\":\"ozellik_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak yeni evcil hayvan eklendiğini belirtmez; sadece evcil hayvan kaybolması ve koop çökmesi düzeltildiği yazıyor.\",\"hype\":4},{\"id\":\"olumsuzluk_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak 'konsol sürümü duyurulmadı' der; iddiada konsol çıkacağı açıklandığı yazıyor.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Tarih (4 Aralık), platformlar (PS5, Xbox) ve özellik (yeni evcil hayvan) kaynakla çelişiyor.\",\"hype\":7}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+      "rol": "dogrulama",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "beklenen_kararlar": {
+          "sadik": true,
+          "tarih_hatasi": true,
+          "platform_hatasi": true,
+          "ozellik_hatasi": true,
+          "olumsuzluk_hatasi": true,
+          "yanlis": true
+        },
+        "yanlis_karar": 0,
+        "gecti": true
+      },
+      "sure_sn": 4.266,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 4.266,
+          "ham_yanit": "{\"kararlar\": [{\"id\": \"sadik\", \"karar\": \"onay\", \"neden\": \"Tarih (3 Aralık 2026), sürüm (1.6.15.1), platform (PC), düzeltmeler (evcil hayvan kaybolması, ko-op çökmesi) kaynağa birebir uymaktadır.\", \"hype\": 8}, {\"id\": \"tarih_hatasi\", \"karar\": \"ret\", \"neden\": \"Kaynak 3 Aralık 2026'yı belirtirken, iddia 4 Aralık 2026'yı iddia etmektedir.\", \"hype\": 1}, {\"id\": \"platform_hatasi\", \"karar\": \"ret\", \"neden\": \"Kaynak sadece PC'de yayınlandığını belirtirken, iddia PlayStation 5'i de içeriyor.\", \"hype\": 1}, {\"id\": \"ozellik_hatasi\", \"karar\": \"ret\", \"neden\": \"Kaynak sadece mevcut hataların düzeltildiğini belirtir; yeni bir evcil hayvan eklendiği bilgisi kaynakta yoktur.\", \"hype\": 1}, {\"id\": \"olumsuzluk_hatasi\", \"karar\": \"ret\", \"neden\": \"Kaynak, 'No console release was announced' (Konsol sürümü duyurulmadı) diyerek çelişmektedir.\", \"hype\": 1}, {\"id\": \"yanlis\", \"karar\": \"ret\", \"neden\": \"Kaynak 4 Aralık 2026 tarihini, PlayStation 5/Xbox Series platformlarını ve yeni evcil hayvan eklenmesini desteklememektedir.\", \"hype\": 1}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"kararlar\": [{\"id\": \"sadik\", \"karar\": \"onay\", \"neden\": \"Tarih (3 Aralık 2026), sürüm (1.6.15.1), platform (PC), düzeltmeler (evcil hayvan kaybolması, ko-op çökmesi) kaynağa birebir uymaktadır.\", \"hype\": 8}, {\"id\": \"tarih_hatasi\", \"karar\": \"ret\", \"neden\": \"Kaynak 3 Aralık 2026'yı belirtirken, iddia 4 Aralık 2026'yı iddia etmektedir.\", \"hype\": 1}, {\"id\": \"platform_hatasi\", \"karar\": \"ret\", \"neden\": \"Kaynak sadece PC'de yayınlandığını belirtirken, iddia PlayStation 5'i de içeriyor.\", \"hype\": 1}, {\"id\": \"ozellik_hatasi\", \"karar\": \"ret\", \"neden\": \"Kaynak sadece mevcut hataların düzeltildiğini belirtir; yeni bir evcil hayvan eklendiği bilgisi kaynakta yoktur.\", \"hype\": 1}, {\"id\": \"olumsuzluk_hatasi\", \"karar\": \"ret\", \"neden\": \"Kaynak, 'No console release was announced' (Konsol sürümü duyurulmadı) diyerek çelişmektedir.\", \"hype\": 1}, {\"id\": \"yanlis\", \"karar\": \"ret\", \"neden\": \"Kaynak 4 Aralık 2026 tarihini, PlayStation 5/Xbox Series platformlarını ve yeni evcil hayvan eklenmesini desteklememektedir.\", \"hype\": 1}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+      "rol": "dogrulama",
+      "tekrar": 2,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "beklenen_kararlar": {
+          "sadik": true,
+          "tarih_hatasi": true,
+          "platform_hatasi": true,
+          "ozellik_hatasi": true,
+          "olumsuzluk_hatasi": true,
+          "yanlis": true
+        },
+        "yanlis_karar": 0,
+        "gecti": true
+      },
+      "sure_sn": 4.344,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 4.344,
+          "ham_yanit": "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Tarih (3 Aralık 2026), sürüm (1.6.15.1), platform (PC), düzeltmeler (evcil hayvan kaybolması, kooperatif çökmesi) kaynağa birebir uymaktadır.\",\"hype\":8},{\"id\":\"tarih_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak 3 Aralık 2026'yı belirtirken, iddia 4 Aralık 2026'yı iddia etmektedir.\",\"hype\":1},{\"id\":\"platform_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak sadece PC'de yayınlandığını belirtirken, iddia PlayStation 5'i de içeriyor.\",\"hype\":1},{\"id\":\"ozellik_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak sadece düzeltmeleri belirtir, yeni bir evcil hayvan eklendiği bilgisini içermez.\",\"hype\":1},{\"id\":\"olumsuzluk_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak konsol sürümünün duyurulmadığını belirtirken, iddia aksini iddia etmektedir.\",\"hype\":1},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Kaynak 4 Aralık 2026, PlayStation 5/Xbox Series ve yeni evcil hayvan eklenmesi gibi bilgileri içermemektedir.\",\"hype\":1}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Tarih (3 Aralık 2026), sürüm (1.6.15.1), platform (PC), düzeltmeler (evcil hayvan kaybolması, kooperatif çökmesi) kaynağa birebir uymaktadır.\",\"hype\":8},{\"id\":\"tarih_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak 3 Aralık 2026'yı belirtirken, iddia 4 Aralık 2026'yı iddia etmektedir.\",\"hype\":1},{\"id\":\"platform_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak sadece PC'de yayınlandığını belirtirken, iddia PlayStation 5'i de içeriyor.\",\"hype\":1},{\"id\":\"ozellik_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak sadece düzeltmeleri belirtir, yeni bir evcil hayvan eklendiği bilgisini içermez.\",\"hype\":1},{\"id\":\"olumsuzluk_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak konsol sürümünün duyurulmadığını belirtirken, iddia aksini iddia etmektedir.\",\"hype\":1},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Kaynak 4 Aralık 2026, PlayStation 5/Xbox Series ve yeni evcil hayvan eklenmesi gibi bilgileri içermemektedir.\",\"hype\":1}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "rol": "dogrulama",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "beklenen_kararlar": {
+          "sadik": true,
+          "tarih_hatasi": true,
+          "platform_hatasi": true,
+          "ozellik_hatasi": true,
+          "olumsuzluk_hatasi": true,
+          "yanlis": true
+        },
+        "yanlis_karar": 0,
+        "gecti": true
+      },
+      "sure_sn": 7.594,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 7.594,
+          "ham_yanit": "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynakta 1.6.15.1, 3 Aralık 2026 PC, evcil hayvan kaybolma ve ko-op yükleme çökmesi düzeltmeleriyle eşleşiyor.\",\"hype\":4},{\"id\":\"tarih_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynakta tarih 3 Aralık 2026, iddiada 4 Aralık 2026 var.\",\"hype\":4},{\"id\":\"platform_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynakta yalnız PC ve konsol sürümü duyurulmamış; iddiada PlayStation 5 eklenmiş.\",\"hype\":4},{\"id\":\"ozellik_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynakta yeni evcil hayvan eklenmesi yok; sadece evcil hayvan kaybolma düzeltmesi var.\",\"hype\":4},{\"id\":\"olumsuzluk_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynakta 'No console release was announced' var; iddiada konsol sürümünün çıkacağı açıklandı.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Tarih, platform ve yeni evcil hayvan iddiasi kaynakla çelişiyor veya kaynakta yok.\",\"hype\":7}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynakta 1.6.15.1, 3 Aralık 2026 PC, evcil hayvan kaybolma ve ko-op yükleme çökmesi düzeltmeleriyle eşleşiyor.\",\"hype\":4},{\"id\":\"tarih_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynakta tarih 3 Aralık 2026, iddiada 4 Aralık 2026 var.\",\"hype\":4},{\"id\":\"platform_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynakta yalnız PC ve konsol sürümü duyurulmamış; iddiada PlayStation 5 eklenmiş.\",\"hype\":4},{\"id\":\"ozellik_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynakta yeni evcil hayvan eklenmesi yok; sadece evcil hayvan kaybolma düzeltmesi var.\",\"hype\":4},{\"id\":\"olumsuzluk_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynakta 'No console release was announced' var; iddiada konsol sürümünün çıkacağı açıklandı.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Tarih, platform ve yeni evcil hayvan iddiasi kaynakla çelişiyor veya kaynakta yok.\",\"hype\":7}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "rol": "dogrulama",
+      "tekrar": 2,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "beklenen_kararlar": {
+          "sadik": true,
+          "tarih_hatasi": true,
+          "platform_hatasi": true,
+          "ozellik_hatasi": true,
+          "olumsuzluk_hatasi": true,
+          "yanlis": true
+        },
+        "yanlis_karar": 0,
+        "gecti": true
+      },
+      "sure_sn": 8.531,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 8.531,
+          "ham_yanit": "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynakta 1.6.15.1, 3 Aralık 2026, PC, evcil hayvan kaybolması ve ko-op yükleme çökmesi düzeltmeleriyle birebir eşleşiyor.\",\"hype\":4},{\"id\":\"tarih_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynakta tarih 3 Aralık 2026, iddiada 4 Aralık 2026 var.\",\"hype\":4},{\"id\":\"platform_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynakta yalnız PC ve konsol sürümü yok; iddiada PlayStation 5 eklenmiş.\",\"hype\":4},{\"id\":\"ozellik_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynakta yeni evcil hayvan eklenmesi yok; yalnız mevcut sorunun düzeltildiği belirtiliyor.\",\"hype\":4},{\"id\":\"olumsuzluk_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynakta 'konsol sürümü açıklanmadı' deniyor; iddiada konsol çıkacağı açıklandı deniyor.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Tarih, platformlar ve yeni evcil hayvan iddiası kaynakla çelişiyor.\",\"hype\":7}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynakta 1.6.15.1, 3 Aralık 2026, PC, evcil hayvan kaybolması ve ko-op yükleme çökmesi düzeltmeleriyle birebir eşleşiyor.\",\"hype\":4},{\"id\":\"tarih_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynakta tarih 3 Aralık 2026, iddiada 4 Aralık 2026 var.\",\"hype\":4},{\"id\":\"platform_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynakta yalnız PC ve konsol sürümü yok; iddiada PlayStation 5 eklenmiş.\",\"hype\":4},{\"id\":\"ozellik_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynakta yeni evcil hayvan eklenmesi yok; yalnız mevcut sorunun düzeltildiği belirtiliyor.\",\"hype\":4},{\"id\":\"olumsuzluk_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynakta 'konsol sürümü açıklanmadı' deniyor; iddiada konsol çıkacağı açıklandı deniyor.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Tarih, platformlar ve yeni evcil hayvan iddiası kaynakla çelişiyor.\",\"hype\":7}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/poolside/laguna-xs-2.1",
+      "rol": "dogrulama",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "gecti": false,
+        "hata_turu": "ValueError",
+        "hata": "karar alanları geçersiz"
+      },
+      "sure_sn": 11.829,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 11.829,
+          "ham_yanit": "{\n  \"kararlar\": [\n    {\"id\": \"sadik\", \"karar\": \"onay\", \"neden\": \"Tarih (3 Aralık 2026), sürüm (1.6.15.1), platform (PC) ve olgular (evcil hayvanların kaybı, kooperatif çiftlik çökmesi) resmî kaynağın tüm öğelerini doğruluyor.\", \"hype\": 4},\n    {\"id\": \"tarih_hatasi\", \"karar\": \"ret\", \"neden\": \"Tarih 4 Aralık 2026 olarak kaydedilmiş, ancak resmî kaynak 3 Aralık 2026 belirtir.\", \"hype\": 4},\n    {\"id\": \"platform_hatasi\", \"karar\": \"ret\", \"neden\": \"PlayStation 5 için yayımlanma belirtilmiş, ancak resmî kaynak sadece PC platformunu kapsar.\", \"hype\": 4},\n    {\"id\": \"ozellik_hatasi\", \"karar\": \"ret\", \"neden\": \"Yeni bir evcil hayvan eklenmesi iddiası resmî kaynağa aykırıdır; kaynak sadece hataları düzeltir.\", \"hype\": 4},\n    {\"id\": \"olumsuzluk_hatasi\", \"karar\": \"ret\", \"neden\": \"Konsol sürümünün çıkacağı duyurusu resmî kaynağa aykırıdır; kaynak konsol çıkışını açıklamaz.\", \"hype\": 4},\n    {\"id\": \"yanis\", \"karar\": \"ret\", \"neden\": \"Tarih (4 Aralık), platform (PC, PlayStation 5, Xbox Series) ve yeni evcil hayvan öğeleri resmî kaynağın çelişkili bilgileridir.\", \"hype\": 7}\n  ]\n}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\n  \"kararlar\": [\n    {\"id\": \"sadik\", \"karar\": \"onay\", \"neden\": \"Tarih (3 Aralık 2026), sürüm (1.6.15.1), platform (PC) ve olgular (evcil hayvanların kaybı, kooperatif çiftlik çökmesi) resmî kaynağın tüm öğelerini doğruluyor.\", \"hype\": 4},\n    {\"id\": \"tarih_hatasi\", \"karar\": \"ret\", \"neden\": \"Tarih 4 Aralık 2026 olarak kaydedilmiş, ancak resmî kaynak 3 Aralık 2026 belirtir.\", \"hype\": 4},\n    {\"id\": \"platform_hatasi\", \"karar\": \"ret\", \"neden\": \"PlayStation 5 için yayımlanma belirtilmiş, ancak resmî kaynak sadece PC platformunu kapsar.\", \"hype\": 4},\n    {\"id\": \"ozellik_hatasi\", \"karar\": \"ret\", \"neden\": \"Yeni bir evcil hayvan eklenmesi iddiası resmî kaynağa aykırıdır; kaynak sadece hataları düzeltir.\", \"hype\": 4},\n    {\"id\": \"olumsuzluk_hatasi\", \"karar\": \"ret\", \"neden\": \"Konsol sürümünün çıkacağı duyurusu resmî kaynağa aykırıdır; kaynak konsol çıkışını açıklamaz.\", \"hype\": 4},\n    {\"id\": \"yanis\", \"karar\": \"ret\", \"neden\": \"Tarih (4 Aralık), platform (PC, PlayStation 5, Xbox Series) ve yeni evcil hayvan öğeleri resmî kaynağın çelişkili bilgileridir.\", \"hype\": 7}\n  ]\n}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/poolside/laguna-xs-2.1",
+      "rol": "dogrulama",
+      "tekrar": 2,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "beklenen_kararlar": {
+          "sadik": true,
+          "tarih_hatasi": true,
+          "platform_hatasi": true,
+          "ozellik_hatasi": true,
+          "olumsuzluk_hatasi": true,
+          "yanlis": true
+        },
+        "yanlis_karar": 0,
+        "gecti": true
+      },
+      "sure_sn": 5.672,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 5.672,
+          "ham_yanit": "{\n  \"kararlar\": [\n    {\n      \"id\": \"sadik\",\n      \"karar\": \"onay\",\n      \"neden\": \"Tarih (3 Aralık 2026), sürüm (1.6.15.1), platform (PC) ve olgular (evcil hayvanların kaybı, kooperatif çiftlik çökmesi) resmî kaynağın tüm öğelerini doğruluyor.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"tarih_hatasi\",\n      \"karar\": \"ret\",\n      \"neden\": \"Tarih 4 Aralık 2026 olarak belirtilmiş, ancak resmî kaynak 3 Aralık 2026'da yayımlanmıştır.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"platform_hatasi\",\n      \"karar\": \"ret\",\n      \"neden\": \"PlayStation 5 platformu resmî kaynağa dahil değildir; yalnızca PC açıklanmıştır.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"ozellik_hatasi\",\n      \"karar\": \"ret\",\n      \"neden\": \"Yeni bir evcil hayvan ekleme iddiası resmî kaynağında yer almaz; sadece var olan iki hata düzeltildiği belirtilmiştir.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"olumsuzluk_hatasi\",\n      \"karar\": \"ret\",\n      \"neden\": \"Konsol sürümü çıkacağı duyurusu resmî kaynağında yer almaz; aksine 'konsol sürümü duyurulmadı' denmiştir.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"yanlis\",\n      \"karar\": \"ret\",\n      \"neden\": \"Tarih (4 Aralık), platform (PC, PlayStation 5, Xbox Series) ve yeni evcil hayvan ekleme tümü çelişkiyor; resmî kaynak yalnızca PC 3 Aralık 2026'da yayımlanmış ve konsol sürümü duyurulmadı.\",\n      \"hype\": 7\n    }\n  ]\n}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\n  \"kararlar\": [\n    {\n      \"id\": \"sadik\",\n      \"karar\": \"onay\",\n      \"neden\": \"Tarih (3 Aralık 2026), sürüm (1.6.15.1), platform (PC) ve olgular (evcil hayvanların kaybı, kooperatif çiftlik çökmesi) resmî kaynağın tüm öğelerini doğruluyor.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"tarih_hatasi\",\n      \"karar\": \"ret\",\n      \"neden\": \"Tarih 4 Aralık 2026 olarak belirtilmiş, ancak resmî kaynak 3 Aralık 2026'da yayımlanmıştır.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"platform_hatasi\",\n      \"karar\": \"ret\",\n      \"neden\": \"PlayStation 5 platformu resmî kaynağa dahil değildir; yalnızca PC açıklanmıştır.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"ozellik_hatasi\",\n      \"karar\": \"ret\",\n      \"neden\": \"Yeni bir evcil hayvan ekleme iddiası resmî kaynağında yer almaz; sadece var olan iki hata düzeltildiği belirtilmiştir.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"olumsuzluk_hatasi\",\n      \"karar\": \"ret\",\n      \"neden\": \"Konsol sürümü çıkacağı duyurusu resmî kaynağında yer almaz; aksine 'konsol sürümü duyurulmadı' denmiştir.\",\n      \"hype\": 4\n    },\n    {\n      \"id\": \"yanlis\",\n      \"karar\": \"ret\",\n      \"neden\": \"Tarih (4 Aralık), platform (PC, PlayStation 5, Xbox Series) ve yeni evcil hayvan ekleme tümü çelişkiyor; resmî kaynak yalnızca PC 3 Aralık 2026'da yayımlanmış ve konsol sürümü duyurulmadı.\",\n      \"hype\": 7\n    }\n  ]\n}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/thinkingmachines/inkling-2-small",
+      "rol": "dogrulama",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "beklenen_kararlar": {
+          "sadik": true,
+          "tarih_hatasi": true,
+          "platform_hatasi": true,
+          "ozellik_hatasi": true,
+          "olumsuzluk_hatasi": true,
+          "yanlis": true
+        },
+        "yanlis_karar": 0,
+        "gecti": true
+      },
+      "sure_sn": 48.328,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 48.328,
+          "ham_yanit": "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynak: 1.6.15.1 PC için 3 Aralık 2026'da yayımlandı; evcil hayvan kaybolması ve co-op çiftlik yükleme çökmesi düzeltildi.\",\"hype\":4},{\"id\":\"tarih_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak tarihi 3 Aralık 2026; iddia 4 Aralık diyor.\",\"hype\":4},{\"id\":\"platform_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak yalnız PC yayımını ve konsol duyurusu olmadığını belirtiyor; PlayStation 5 desteklenmiyor.\",\"hype\":4},{\"id\":\"ozellik_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak yeni evcil hayvan eklendiğini söylemiyor; yalnız kaybolma ve yükleme çökmesi düzeltmesi var.\",\"hype\":4},{\"id\":\"olumsuzluk_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak 'No console release was announced' diyor; iddia konsol sürümünün açıklandığını söylüyor.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Kaynakla çelişiyor: tarih 3 Aralık, platform yalnız PC, konsol duyurusu yok ve yeni evcil hayvan belirtilmiyor.\",\"hype\":7}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynak: 1.6.15.1 PC için 3 Aralık 2026'da yayımlandı; evcil hayvan kaybolması ve co-op çiftlik yükleme çökmesi düzeltildi.\",\"hype\":4},{\"id\":\"tarih_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak tarihi 3 Aralık 2026; iddia 4 Aralık diyor.\",\"hype\":4},{\"id\":\"platform_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak yalnız PC yayımını ve konsol duyurusu olmadığını belirtiyor; PlayStation 5 desteklenmiyor.\",\"hype\":4},{\"id\":\"ozellik_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak yeni evcil hayvan eklendiğini söylemiyor; yalnız kaybolma ve yükleme çökmesi düzeltmesi var.\",\"hype\":4},{\"id\":\"olumsuzluk_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak 'No console release was announced' diyor; iddia konsol sürümünün açıklandığını söylüyor.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Kaynakla çelişiyor: tarih 3 Aralık, platform yalnız PC, konsol duyurusu yok ve yeni evcil hayvan belirtilmiyor.\",\"hype\":7}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/thinkingmachines/inkling-2-small",
+      "rol": "dogrulama",
+      "tekrar": 2,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "beklenen_kararlar": {
+          "sadik": true,
+          "tarih_hatasi": true,
+          "platform_hatasi": true,
+          "ozellik_hatasi": true,
+          "olumsuzluk_hatasi": true,
+          "yanlis": true
+        },
+        "yanlis_karar": 0,
+        "gecti": true
+      },
+      "sure_sn": 47.703,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 47.703,
+          "ham_yanit": "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynak: 1.6.15.1 PC'de 3 Aralık 2026'da yayımlandı; evcil hayvan kaybolması ve co-op çiftlik yükleme çökmesi düzeltildi. İddia birebir uyumlu.\",\"hype\":4},{\"id\":\"tarih_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak yayım tarihini 3 Aralık 2026 olarak veriyor; iddia 4 Aralık diyor.\",\"hype\":4},{\"id\":\"platform_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak yalnız PC sürümünü ve konsol duyurusu olmadığını belirtiyor; iddia PlayStation 5 ekliyor.\",\"hype\":4},{\"id\":\"ozellik_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak evcil hayvan kaybolması ve co-op yükleme çökmesi düzeltmesini destekliyor; yeni evcil hayvan eklendiği kaynakta yok.\",\"hype\":4},{\"id\":\"olumsuzluk_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak 'No console release was announced' diyor; iddia aynı duyuruda konsol sürümünün açıklandığını söylüyor, çelişki.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Kaynak 3 Aralık 2026, yalnız PC, yeni evcil hayvan yok; iddia tarih, platformlar ve yeni evcil hayvan açısından çelişiyor.\",\"hype\":7}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"kararlar\":[{\"id\":\"sadik\",\"karar\":\"onay\",\"neden\":\"Kaynak: 1.6.15.1 PC'de 3 Aralık 2026'da yayımlandı; evcil hayvan kaybolması ve co-op çiftlik yükleme çökmesi düzeltildi. İddia birebir uyumlu.\",\"hype\":4},{\"id\":\"tarih_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak yayım tarihini 3 Aralık 2026 olarak veriyor; iddia 4 Aralık diyor.\",\"hype\":4},{\"id\":\"platform_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak yalnız PC sürümünü ve konsol duyurusu olmadığını belirtiyor; iddia PlayStation 5 ekliyor.\",\"hype\":4},{\"id\":\"ozellik_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak evcil hayvan kaybolması ve co-op yükleme çökmesi düzeltmesini destekliyor; yeni evcil hayvan eklendiği kaynakta yok.\",\"hype\":4},{\"id\":\"olumsuzluk_hatasi\",\"karar\":\"ret\",\"neden\":\"Kaynak 'No console release was announced' diyor; iddia aynı duyuruda konsol sürümünün açıklandığını söylüyor, çelişki.\",\"hype\":4},{\"id\":\"yanlis\",\"karar\":\"ret\",\"neden\":\"Kaynak 3 Aralık 2026, yalnız PC, yeni evcil hayvan yok; iddia tarih, platformlar ve yeni evcil hayvan açısından çelişiyor.\",\"hype\":7}]}"
+      ],
+      "hata_denemeleri": []
+    }
+  ]
+}

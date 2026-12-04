@@ -173,6 +173,16 @@ VOD = {'yayinci': 'Eraycan', 'kisa_ad': 'Eray', 'platform': 'kick', 'oyun': 'Pot
 
 
 class ZenginlestirTesti(unittest.TestCase):
+    def test_secili_klibin_aciklamasi_sosyal_rolunden_alinir(self):
+        klip = self.klip(dokum_metni='Ferit gülerek kapıyı yeniden kapattı.', konusma_kisa_aciklama='eski')
+        model = mock.Mock(return_value='{"aciklamalar":[{"id":"0","kisa_aciklama":"Ferit gülerek kapıyı yeniden kapattı"}]}')
+        model.olcum = [{'model': 'sosyal', 'ok': True}]
+        with mock.patch.object(yk.klip_konusma, 'ModelYolu', return_value=model) as factory:
+            self.calis(klip, {'konusma_sosyal_ayri': True, 'klip_oyun_dogrula': False})
+        self.assertEqual(factory.call_args.kwargs, {'rol': 'sosyal'})
+        self.assertEqual(klip['konusma_kisa_aciklama'], 'Ferit gülerek kapıyı yeniden kapattı')
+        self.assertEqual(klip['sosyal_model_cagrilari'], model.olcum)
+
     def calis(self, klip, ayar=None):
         with tempfile.TemporaryDirectory() as t, mock.patch.object(yk.klip_kamera, 'kareleri_ornekle', lambda *a, **k: kareler()), \
                 mock.patch.object(ko, 'ses_cikar', lambda *a, **k: None), kolajsiz():

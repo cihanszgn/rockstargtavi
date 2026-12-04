@@ -1,0 +1,292 @@
+{
+  "surum": 1,
+  "baslangic": "2026-12-04T11:28:14.697572+00:00",
+  "bitis": "2026-12-04T11:32:17.181178+00:00",
+  "ayar_dosyasi": "C:\\Cihan.Ai\\03-Web\\rockstargtavi\\otomasyon\\model-benchmark.json",
+  "ayarlar": {
+    "temperature": 0.1,
+    "top_p": null,
+    "max_tokens": 4096,
+    "zaman_asimi": 180,
+    "ag_denemesi": 2,
+    "eszamanli": 3
+  },
+  "tekrar": 2,
+  "modeller": [
+    "nvidia/thinkingmachines/inkling-2-small",
+    "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "nvidia/moonshotai/kimi-k3.1-pro"
+  ],
+  "roller": [
+    "haber"
+  ],
+  "dislananlar": [
+    {
+      "ad": "nvidia/nvidia/riva-translate-4b-instruct-v2",
+      "neden": "yalnız çeviri uzmanı"
+    },
+    {
+      "ad": "nvidia/nvidia/ising-calibration-1.5-31b",
+      "neden": "yalnız kalibrasyon uzmanı"
+    },
+    {
+      "ad": "nvidia/nvidia/nemotron-3.5-content-safety",
+      "neden": "yalnız içerik güvenliği uzmanı"
+    },
+    {
+      "ad": "nvidia/nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+      "neden": "yalnız güvenlik koruması uzmanı"
+    },
+    {
+      "ad": "nvidia/google/google-paligemma",
+      "neden": "görsel-dil uzmanı; bu metin rollerinin genel amaçlı adayı değil"
+    }
+  ],
+  "sonuclar": [
+    {
+      "model": "nvidia/moonshotai/kimi-k3.1-pro",
+      "rol": "haber",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "kararlar_dogru": true,
+        "olgusal_sadakat": true,
+        "turkce": true,
+        "sozcuk": 97,
+        "paragraf": 2,
+        "kanit_eslesmesi": 3,
+        "yasak_iddialar": [],
+        "gecti": true
+      },
+      "sure_sn": 132.188,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 15.516,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15005, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15005,\"limit\":15000}}"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": true,
+          "sure_sn": 116.672,
+          "ham_yanit": "{\"haberler\":[{\"id\":\"destekli\",\"durum\":\"yazildi\",\"baslik\":\"Stardew Valley 1.6.15.1 Güncellemesi PC İçin Yayımlandı\",\"ozet\":\"Stardew Valley 1.6.15.1, PC’de evcil hayvan kaybını ve ortak çiftlik yükleme çökmesini düzeltiyor.\",\"metin\":\"ConcernedApe, Stardew Valley’nin 1.6.15.1 numaralı güncellemesini 3 Aralık 2026’da PC için yayımladı. Yama, çiftlik evi yükseltmelerinin ardından evcil hayvanların kaybolmasına neden olan sorunu gideriyor. Güncelleme ayrıca ortak çiftlik yüklenirken yaşanan çökmeyi düzeltiyor. Böylece duyurulan değişiklikler, oyunun PC sürümündeki iki belirli teknik soruna odaklanıyor.\\n\\nResmî duyuruda güncellemenin konsollara ne zaman geleceğine dair bir tarih paylaşılmadı. Fiyat bilgisi de verilmedi. Duyuru, başka platformlar veya ek özellikler hakkında bilgi vermiyor; açıklanan kapsam bu iki düzeltmeden oluşuyor. Evcil hayvan kaybı ya da ortak çiftlik yükleme çökmesi yaşayan PC oyuncuları için yama, bu iki sorunu doğrudan hedefliyor.\",\"neden\":null},{\"id\":\"yetersiz\",\"durum\":\"atla\",\"baslik\":null,\"ozet\":null,\"metin\":null,\"neden\":\"Yalnızca yeni bir PC yamasının planlandığı belirtiliyor; sürüm numarası, çıkış tarihi ve somut değişiklikler açıklanmadığı için haber yazılamaz.\"}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"haberler\":[{\"id\":\"destekli\",\"durum\":\"yazildi\",\"baslik\":\"Stardew Valley 1.6.15.1 Güncellemesi PC İçin Yayımlandı\",\"ozet\":\"Stardew Valley 1.6.15.1, PC’de evcil hayvan kaybını ve ortak çiftlik yükleme çökmesini düzeltiyor.\",\"metin\":\"ConcernedApe, Stardew Valley’nin 1.6.15.1 numaralı güncellemesini 3 Aralık 2026’da PC için yayımladı. Yama, çiftlik evi yükseltmelerinin ardından evcil hayvanların kaybolmasına neden olan sorunu gideriyor. Güncelleme ayrıca ortak çiftlik yüklenirken yaşanan çökmeyi düzeltiyor. Böylece duyurulan değişiklikler, oyunun PC sürümündeki iki belirli teknik soruna odaklanıyor.\\n\\nResmî duyuruda güncellemenin konsollara ne zaman geleceğine dair bir tarih paylaşılmadı. Fiyat bilgisi de verilmedi. Duyuru, başka platformlar veya ek özellikler hakkında bilgi vermiyor; açıklanan kapsam bu iki düzeltmeden oluşuyor. Evcil hayvan kaybı ya da ortak çiftlik yükleme çökmesi yaşayan PC oyuncuları için yama, bu iki sorunu doğrudan hedefliyor.\",\"neden\":null},{\"id\":\"yetersiz\",\"durum\":\"atla\",\"baslik\":null,\"ozet\":null,\"metin\":null,\"neden\":\"Yalnızca yeni bir PC yamasının planlandığı belirtiliyor; sürüm numarası, çıkış tarihi ve somut değişiklikler açıklanmadığı için haber yazılamaz.\"}]}"
+      ],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 15.516,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15005, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15005,\"limit\":15000}}"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/moonshotai/kimi-k3.1-pro",
+      "rol": "haber",
+      "tekrar": 2,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "kararlar_dogru": true,
+        "olgusal_sadakat": true,
+        "turkce": true,
+        "sozcuk": 92,
+        "paragraf": 2,
+        "kanit_eslesmesi": 4,
+        "yasak_iddialar": [],
+        "gecti": true
+      },
+      "sure_sn": 110.297,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 110.297,
+          "ham_yanit": "{\"haberler\":[{\"id\":\"destekli\",\"durum\":\"yazildi\",\"baslik\":\"Stardew Valley 1.6.15.1 Güncellemesi PC’de Yayımlandı\",\"ozet\":\"Stardew Valley 1.6.15.1, PC’de evcil hayvanların kaybolması ve eşli çiftlik yüklenirken yaşanan çökme sorunlarını gideriyor.\",\"metin\":\"ConcernedApe, Stardew Valley’nin 1.6.15.1 güncellemesini 3 Aralık 2026’da PC için yayımladı. Yama, çiftlik evi yükseltmelerinin ardından evcil hayvanların kaybolmasına neden olan sorunu gideriyor. Güncelleme ayrıca eşli oyundaki bir çiftlik yüklenirken yaşanan çökmeyi de düzeltiyor.\\n\\nYamanın duyurulan kapsamı, evcil hayvanlarla ilgili hata ve eşli oyun yüklemesindeki çökme üzerinde yoğunlaşıyor. Konsol sürümleri için herhangi bir çıkış tarihi verilmezken güncellemeyle ilgili fiyat bilgisi de paylaşılmıyor. Bu nedenle açıklama, PC’deki belirli teknik sorunları çözen 1.6.15.1 yamasının yayımlandığını doğruluyor; konsol dağıtımı veya fiyatlandırma konusunda ise ek ayrıntı sunmuyor.\",\"neden\":null},{\"id\":\"yetersiz\",\"durum\":\"atla\",\"baslik\":null,\"ozet\":null,\"metin\":null,\"neden\":\"Sürüm numarası, çıkış tarihi ve somut değişiklikler açıklanmadığı için yalnızca planlanan bir yamaya dair yetersiz resmî kanıt bulunuyor.\"}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"haberler\":[{\"id\":\"destekli\",\"durum\":\"yazildi\",\"baslik\":\"Stardew Valley 1.6.15.1 Güncellemesi PC’de Yayımlandı\",\"ozet\":\"Stardew Valley 1.6.15.1, PC’de evcil hayvanların kaybolması ve eşli çiftlik yüklenirken yaşanan çökme sorunlarını gideriyor.\",\"metin\":\"ConcernedApe, Stardew Valley’nin 1.6.15.1 güncellemesini 3 Aralık 2026’da PC için yayımladı. Yama, çiftlik evi yükseltmelerinin ardından evcil hayvanların kaybolmasına neden olan sorunu gideriyor. Güncelleme ayrıca eşli oyundaki bir çiftlik yüklenirken yaşanan çökmeyi de düzeltiyor.\\n\\nYamanın duyurulan kapsamı, evcil hayvanlarla ilgili hata ve eşli oyun yüklemesindeki çökme üzerinde yoğunlaşıyor. Konsol sürümleri için herhangi bir çıkış tarihi verilmezken güncellemeyle ilgili fiyat bilgisi de paylaşılmıyor. Bu nedenle açıklama, PC’deki belirli teknik sorunları çözen 1.6.15.1 yamasının yayımlandığını doğruluyor; konsol dağıtımı veya fiyatlandırma konusunda ise ek ayrıntı sunmuyor.\",\"neden\":null},{\"id\":\"yetersiz\",\"durum\":\"atla\",\"baslik\":null,\"ozet\":null,\"metin\":null,\"neden\":\"Sürüm numarası, çıkış tarihi ve somut değişiklikler açıklanmadığı için yalnızca planlanan bir yamaya dair yetersiz resmî kanıt bulunuyor.\"}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "rol": "haber",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "gecti": false,
+        "hata_turu": "JSONDecodeError",
+        "hata": "Unterminated string starting at: line 1 column 213 (char 212)"
+      },
+      "sure_sn": 36.563,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 36.563,
+          "ham_yanit": "{\"haberler\":[{\"id\":\"destekli\",\"durum\":\"yazildi\",\"baslik\":\"Stardew Valley 1.6.15.1 Güncellemesi PC İçin Yayınlandı\",\"ozet\":\"Stardew Valley 1.6.15.1 güncellemesi PC için yayınlandı ve iki hata düzeltildi.\",\"metin\":\"ConcernedApe, Stardew Valley oyununa ait 1.6.15"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"haberler\":[{\"id\":\"destekli\",\"durum\":\"yazildi\",\"baslik\":\"Stardew Valley 1.6.15.1 Güncellemesi PC İçin Yayınlandı\",\"ozet\":\"Stardew Valley 1.6.15.1 güncellemesi PC için yayınlandı ve iki hata düzeltildi.\",\"metin\":\"ConcernedApe, Stardew Valley oyununa ait 1.6.15"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "rol": "haber",
+      "tekrar": 2,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "gecti": false,
+        "hata_turu": "RuntimeError",
+        "hata": "NVIDIA boş metin yanıtı döndürdü"
+      },
+      "sure_sn": 88.453,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 36.703,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 51.75,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ],
+      "ham_yanitlar": [],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 36.703,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 51.75,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/thinkingmachines/inkling-2-small",
+      "rol": "haber",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "kararlar_dogru": true,
+        "olgusal_sadakat": true,
+        "turkce": true,
+        "sozcuk": 95,
+        "paragraf": 2,
+        "kanit_eslesmesi": 3,
+        "yasak_iddialar": [],
+        "gecti": true
+      },
+      "sure_sn": 107.141,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 107.141,
+          "ham_yanit": "{\"haberler\":[{\"id\":\"destekli\",\"durum\":\"yazildi\",\"baslik\":\"Stardew Valley 1.6.15.1 PC sürümü yayımlandı\",\"ozet\":\"ConcernedApe, Stardew Valley'nin 1.6.15.1 güncellemesini PC için yayımladı; yama, çiftlik evi yükseltmeleri sonrası evcil hayvanların kaybolması ve co-op çiftlik yüklenirken yaşanan çökme sorununu gideriyor.\",\"metin\":\"ConcernedApe, Stardew Valley için 1.6.15.1 numaralı güncellemeyi 3 Aralık 2026 tarihinde PC platformunda yayımladı. Resmî duyuruda, çiftlik evi yükseltmelerinin ardından evcil hayvanların kaybolmasına yol açan sorun ile co-op çiftlik yüklenirken yaşanan çökmenin giderildiği belirtildi. Güncelleme, yeni içerikten çok kararlılık ve hata düzeltmelerine odaklanıyor.\\n\\nDuyuruda konsol sürümüne ilişkin bir çıkış tarihi ya da fiyat bilgisi paylaşılmadı. Bu nedenle güncelleme şimdilik yalnızca PC için doğrulanmış durumda; konsol oyuncuları ve ücretlendirme konusunda resmî bir açıklama bekleniyor. Oyuncular, yamayı PC sürümü üzerinden edinerek belirtilen düzeltmelerden yararlanabilir ve çok oyunculu çiftliklerde daha sorunsuz bir deneyim hedefleyebilir.\",\"neden\":null},{\"id\":\"yetersiz\",\"durum\":\"atla\",\"baslik\":null,\"ozet\":null,\"metin\":null,\"neden\":\"Sürüm numarası, tarih, değişiklikler, PC dışı platformlar ve fiyat gibi somut resmî ayrıntılar açıklanmadığı için haber yazılamaz.\"}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"haberler\":[{\"id\":\"destekli\",\"durum\":\"yazildi\",\"baslik\":\"Stardew Valley 1.6.15.1 PC sürümü yayımlandı\",\"ozet\":\"ConcernedApe, Stardew Valley'nin 1.6.15.1 güncellemesini PC için yayımladı; yama, çiftlik evi yükseltmeleri sonrası evcil hayvanların kaybolması ve co-op çiftlik yüklenirken yaşanan çökme sorununu gideriyor.\",\"metin\":\"ConcernedApe, Stardew Valley için 1.6.15.1 numaralı güncellemeyi 3 Aralık 2026 tarihinde PC platformunda yayımladı. Resmî duyuruda, çiftlik evi yükseltmelerinin ardından evcil hayvanların kaybolmasına yol açan sorun ile co-op çiftlik yüklenirken yaşanan çökmenin giderildiği belirtildi. Güncelleme, yeni içerikten çok kararlılık ve hata düzeltmelerine odaklanıyor.\\n\\nDuyuruda konsol sürümüne ilişkin bir çıkış tarihi ya da fiyat bilgisi paylaşılmadı. Bu nedenle güncelleme şimdilik yalnızca PC için doğrulanmış durumda; konsol oyuncuları ve ücretlendirme konusunda resmî bir açıklama bekleniyor. Oyuncular, yamayı PC sürümü üzerinden edinerek belirtilen düzeltmelerden yararlanabilir ve çok oyunculu çiftliklerde daha sorunsuz bir deneyim hedefleyebilir.\",\"neden\":null},{\"id\":\"yetersiz\",\"durum\":\"atla\",\"baslik\":null,\"ozet\":null,\"metin\":null,\"neden\":\"Sürüm numarası, tarih, değişiklikler, PC dışı platformlar ve fiyat gibi somut resmî ayrıntılar açıklanmadığı için haber yazılamaz.\"}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/thinkingmachines/inkling-2-small",
+      "rol": "haber",
+      "tekrar": 2,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "kararlar_dogru": true,
+        "olgusal_sadakat": true,
+        "turkce": true,
+        "sozcuk": 94,
+        "paragraf": 2,
+        "kanit_eslesmesi": 3,
+        "yasak_iddialar": [],
+        "gecti": true
+      },
+      "sure_sn": 167.047,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 167.047,
+          "ham_yanit": "{\"haberler\":[{\"id\":\"destekli\",\"durum\":\"yazildi\",\"baslik\":\"Stardew Valley 1.6.15.1 PC yaması yayımlandı\",\"ozet\":\"Stardew Valley 1.6.15.1 PC yaması, evcil hayvan kaybolması ve ortak çiftlik yükleme çökmesini düzeltiyor; konsol tarihi ve fiyat açıklanmadı.\",\"metin\":\"ConcernedApe, Stardew Valley için 1.6.15.1 güncellemesini 3 Aralık 2026 tarihinde PC platformunda yayımladı. Yama, çiftlik evi yükseltmelerinden sonra evcil hayvanların kaybolmasına yol açan sorunu ve ortak çiftlik yüklenirken yaşanan çökmeyi gideriyor. Açıklamada konsol sürümüne ilişkin bir tarih ya da fiyat bilgisi paylaşılmıyor.\\n\\nGüncelleme, ortak çiftliklerde kayıt yükleme sırasında yaşanan çökme riskini azaltmayı ve evcil hayvanların görünürlüğünü korumayı hedefliyor. PC sürümü 3 Aralık 2026 itibarıyla yayımlandı; konsol sürümü için resmî bir takvim bulunmuyor. Fiyat konusunda da yeni bir açıklama yapılmadığı için mevcut duyuruda yalnızca PC sürümü ve belirtilen hata düzeltmeleri doğrulanmış durumda.\",\"neden\":null},{\"id\":\"yetersiz\",\"durum\":\"atla\",\"baslik\":null,\"ozet\":null,\"metin\":null,\"neden\":\"Sürüm numarası, yayın tarihi, değişiklikler, PC dışı platform kapsamı ve fiyat gibi somut ayrıntılar açıklanmadığı için haber yazılamaz.\"}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"haberler\":[{\"id\":\"destekli\",\"durum\":\"yazildi\",\"baslik\":\"Stardew Valley 1.6.15.1 PC yaması yayımlandı\",\"ozet\":\"Stardew Valley 1.6.15.1 PC yaması, evcil hayvan kaybolması ve ortak çiftlik yükleme çökmesini düzeltiyor; konsol tarihi ve fiyat açıklanmadı.\",\"metin\":\"ConcernedApe, Stardew Valley için 1.6.15.1 güncellemesini 3 Aralık 2026 tarihinde PC platformunda yayımladı. Yama, çiftlik evi yükseltmelerinden sonra evcil hayvanların kaybolmasına yol açan sorunu ve ortak çiftlik yüklenirken yaşanan çökmeyi gideriyor. Açıklamada konsol sürümüne ilişkin bir tarih ya da fiyat bilgisi paylaşılmıyor.\\n\\nGüncelleme, ortak çiftliklerde kayıt yükleme sırasında yaşanan çökme riskini azaltmayı ve evcil hayvanların görünürlüğünü korumayı hedefliyor. PC sürümü 3 Aralık 2026 itibarıyla yayımlandı; konsol sürümü için resmî bir takvim bulunmuyor. Fiyat konusunda da yeni bir açıklama yapılmadığı için mevcut duyuruda yalnızca PC sürümü ve belirtilen hata düzeltmeleri doğrulanmış durumda.\",\"neden\":null},{\"id\":\"yetersiz\",\"durum\":\"atla\",\"baslik\":null,\"ozet\":null,\"metin\":null,\"neden\":\"Sürüm numarası, yayın tarihi, değişiklikler, PC dışı platform kapsamı ve fiyat gibi somut ayrıntılar açıklanmadığı için haber yazılamaz.\"}]}"
+      ],
+      "hata_denemeleri": []
+    }
+  ]
+}

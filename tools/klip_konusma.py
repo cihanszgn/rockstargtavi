@@ -45,8 +45,8 @@ AYAR = {
     'konusma_agirlik_icerik': 0.65,
     'konusma_min_puan': 6.0,
     'konusma_azami_sn': 59,
-    'konusma_yargi_model': 'sonnet',
-    'konusma_model_ayari': 'otomasyon/modeller.json',
+    'konusma_yargi_model': 'nvidia/nvidia/nemotron-3-ultra-550b-a55b',
+    'konusma_model_ayari': 'otomasyon/klip-modeller.json',
     'konusma_bulut': True,
 }
 ACIKLAMA_AZAMI = 45
@@ -458,10 +458,20 @@ class ModelYolu:
     """Haber hattındaki aynı config + Hat.model taşımasını yeniden kullanır.
     Hat.__init__/calistir çağrılmaz: haber durumu, kuyruk veya git'e yazmaz.
     """
-    def __init__(self, ayar):
+    def __init__(self, ayar, rol='klipler'):
         import haber_hatti as haber
         self.haber = haber
         config = haber.model_ayari(ROOT, ayar['konusma_model_ayari'])
+        if config.get('kimlik') == 'opencode-nvidia' and not os.environ.get('NVIDIA_API_KEY'):
+            # Zamanlanmış Windows işi de aynı mevcut kimliği kullanır. Anahtar diske/loga yazılmaz.
+            auth_path = pathlib.Path.home() / '.local/share/opencode/auth.json'
+            try:
+                key = json.loads(auth_path.read_text(encoding='utf-8')).get('nvidia', {}).get('key')
+            except (OSError, ValueError):
+                key = None
+            if not isinstance(key, str) or not key.strip():
+                raise RuntimeError('OpenCode NVIDIA kimliği bulunamadı')
+            os.environ['NVIDIA_API_KEY'] = key
         self.hat = haber.Hat.__new__(haber.Hat)
         self.hat.root = ROOT
         # Konuşma yargısı yalnız verilen metni okur; haber araştırmasının kasa/MCP erişimi gerekmez.
@@ -469,12 +479,19 @@ class ModelYolu:
         self.hat.deadline = time.monotonic() + 36000
         local = config.get('eleme', [])
         preferred = ayar['konusma_yargi_model']
-        self.specs = [x for x in local if x.get('tur') == 'yerel']
-        if ayar.get('konusma_bulut'):
-            self.specs += config.get('yazar', [])
-        # Kalite ölçümünde başarısız model, seçilen modelin ortam hatasında sessizce devreye girmez.
-        self.specs = [spec for spec in self.specs if spec['ad'] == preferred]
-        self.specs = [{**spec,'komut':list(spec['komut'])} for spec in self.specs]
+        if 'roller' in config:
+            if not ayar.get('konusma_bulut'):
+                raise RuntimeError('NVIDIA klip rolleri için bulut erişimi gerekli')
+            # Yalnız bu rolde ölçülüp onaylanan modeller; haber yazarı klip yargıcına dönüşmez.
+            self.specs = config['roller'].get(rol, [])
+        else:
+            self.specs = [x for x in local if x.get('tur') == 'yerel']
+            if ayar.get('konusma_bulut'):
+                self.specs += config.get('yazar', [])
+            self.specs = [spec for spec in self.specs if spec['ad'] == preferred]
+        if not self.specs:
+            raise RuntimeError(f'{rol} için onaylı model bulunamadı')
+        self.specs = [{**spec,'komut':list(spec.get('komut', []))} for spec in self.specs]
         for spec in self.specs:
             if spec['tur'] != 'claude':
                 continue
@@ -495,19 +512,25 @@ class ModelYolu:
         for spec in self.specs:
             if spec['ad'] in self.failed:
                 continue
-            t = time.monotonic()
-            try:
-                raw = self.hat.model(spec, prompt)
-                self.son_model = spec['ad']
-                self.olcum.append({'model': spec['ad'], 'sure_sn': round(time.monotonic()-t, 3), 'ok': True})
-                print(f"  konuşma yargısı {spec['ad']}: {len(self.olcum)} çağrı", file=sys.stderr, flush=True)
-                return raw
-            except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as e:
-                self.failed.add(spec['ad'])
-                self.olcum.append({'model': spec['ad'], 'sure_sn': round(time.monotonic()-t, 3),
-                                   'ok': False, 'hata': str(e)[-400:]})
-                if kota_hatasi(str(e)):
-                    raise ModelKotasi(str(e)) from e
+            for attempt in range(max(1, min(2, int(spec.get('ag_denemesi', 1))))):
+                t = time.monotonic()
+                try:
+                    raw = self.hat.model(spec, prompt)
+                    self.son_model = spec['ad']
+                    self.olcum.append({'model': spec['ad'], 'sure_sn': round(time.monotonic()-t, 3), 'ok': True})
+                    print(f"  konuşma yargısı {spec['ad']}: {len(self.olcum)} çağrı", file=sys.stderr, flush=True)
+                    return raw
+                except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as e:
+                    self.olcum.append({'model': spec['ad'], 'sure_sn': round(time.monotonic()-t, 3),
+                                       'ok': False, 'hata': str(e)[-400:]})
+                    if kota_hatasi(str(e)):
+                        self.failed.add(spec['ad'])
+                        if all(x['ad'] in self.failed for x in self.specs):
+                            raise ModelKotasi(str(e)) from e
+                        break
+                    if isinstance(e, self.haber.SaglayiciYok):
+                        break
+            self.failed.add(spec['ad'])
         raise RuntimeError('mevcut dil modeli çağrılamadı')
 
 
@@ -759,7 +782,11 @@ def toplu_yargi(pencereler, model, folder, cfg, tarama=False):
     limit = int(cfg.get('konusma_tarama_an', 8)) if tarama else 1
     tarif = YARGI_TARIF + (f' Her pencereyi BAŞTAN SONA tara; en iyi en çok {limit} BAĞIMSIZ olayı seç.'
         if tarama else ' Her aday penceresini ayrı değerlendir; her biri için tek yargı ver.')
-    tarif += ' Yanıt: {"pencereler":[{"id":0,"anlar":[...]}]}. Her pencere ID tam bir kez; olay yoksa anlar boş.'
+    tarif += (' Yanıtın tam iç içe şeması: {"pencereler":[{"id":0,"anlar":'
+        '[{"puan":7,"gerekce":"somut kısa Türkçe gerekçe","anlasilir":true,'
+        '"bas_cumle":0,"son_cumle":5,"baslik":"Klipteki somut olay"}]}]}.'
+        ' Örnekteki puan ve ID değerlerini kopyalama; verilen dökümü değerlendir.'
+        ' Her pencere ID tam bir kez; olay yoksa anlar boş liste. anlar cümle ID listesi değildir.')
     data = [{'id': i, 'cumleler': [dict(s, id=j) for j, s in enumerate(rows)]}
             for i, rows in enumerate(pencereler)]
     prompt = tarif + '\n<dokum>\n' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n</dokum>'

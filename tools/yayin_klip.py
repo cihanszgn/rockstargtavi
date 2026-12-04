@@ -1406,6 +1406,8 @@ def paket_json(vod: dict, klip: dict, mp4: pathlib.Path, dogrulama: dict, ayar: 
         'duzen': duzen_imzasi(ayar or AYAR_VARSAYILAN, klip_aciklamasi(klip, ayar)),
         **({'oyun_dogrulama': ok} if isinstance(ok, dict) else {}),
         **({'ses_yargisi': klip['ses_yargisi']} if isinstance(klip.get('ses_yargisi'), dict) else {}),
+        **({'sosyal_model_cagrilari': klip['sosyal_model_cagrilari']} if klip.get('sosyal_model_cagrilari') else {}),
+        **({'sosyal_hata': klip['sosyal_hata']} if klip.get('sosyal_hata') else {}),
         'uretim': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'yayinlandi': False,
     }, **(ekstra or {})}
@@ -1869,6 +1871,18 @@ def klip_zenginlestir(vod: dict, klip: dict, ayar: dict | None, ff: str, kaynak:
         if s.get('durum') == 'tamam' and s.get('kisa_aciklama') and not elle_metin:
             klip['konusma_kisa_aciklama'] = s['kisa_aciklama']
             klip['konusma_baslik'] = s.get('baslik') or s['kisa_aciklama']
+    if ayar.get('konusma_sosyal_ayri') and not klip.get('aciklama_elle') and str(klip.get('dokum_metni') or '').strip():
+        # Seçilen klibin metnini, puan veren modelden bağımsız sosyal rolü yazar.
+        klip['konusma_kisa_aciklama'] = None
+        try:
+            sosyal = klip_konusma.ButceliModel(
+                klip_konusma.ModelYolu({**klip_konusma.AYAR, **ayar}, rol='sosyal'), 3)
+            sonuc = klip_konusma.aciklama_toplu([{'id': '0', 'ad': vod.get('kisa_ad') or vod['yayinci'],
+                'dokum': klip['dokum_metni']}], sosyal, ayar)['0']
+            klip['konusma_kisa_aciklama'] = sonuc['aciklama']
+            klip['sosyal_model_cagrilari'] = sosyal.olcum
+        except (OSError, ValueError, RuntimeError) as e:
+            klip['sosyal_hata'] = str(e)[-300:]
     return vod
 
 
@@ -2573,7 +2587,7 @@ def aciklama_doldur(ayar: dict, dizin: pathlib.Path, klasor: pathlib.Path | None
         return rapor
     if model is None:
         model = klip_konusma.ButceliModel(
-            klip_konusma.ModelYolu({**klip_konusma.AYAR, 'konusma_yargi_model': 'sonnet', 'konusma_bulut': True}), 4)
+            klip_konusma.ModelYolu({**klip_konusma.AYAR, **(ayar.get('ayar') or {})}, rol='sosyal'), 4)
     cfg = {**AYAR_VARSAYILAN, **(ayar.get('ayar') or {})}
     gercek_model = model
 

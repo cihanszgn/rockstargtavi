@@ -1,0 +1,270 @@
+{
+  "surum": 1,
+  "baslangic": "2026-12-04T11:44:08.852423+00:00",
+  "bitis": "2026-12-04T11:50:53.732605+00:00",
+  "ayar_dosyasi": "C:\\Cihan.Ai\\03-Web\\rockstargtavi\\otomasyon\\model-benchmark.json",
+  "ayarlar": {
+    "temperature": 0.1,
+    "top_p": null,
+    "max_tokens": 4096,
+    "zaman_asimi": 180,
+    "ag_denemesi": 2,
+    "eszamanli": 3
+  },
+  "tekrar": 2,
+  "modeller": [
+    "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+    "nvidia/thinkingmachines/inkling-2-small"
+  ],
+  "roller": [
+    "klipler"
+  ],
+  "dislananlar": [
+    {
+      "ad": "nvidia/nvidia/riva-translate-4b-instruct-v2",
+      "neden": "yalnız çeviri uzmanı"
+    },
+    {
+      "ad": "nvidia/nvidia/ising-calibration-1.5-31b",
+      "neden": "yalnız kalibrasyon uzmanı"
+    },
+    {
+      "ad": "nvidia/nvidia/nemotron-3.5-content-safety",
+      "neden": "yalnız içerik güvenliği uzmanı"
+    },
+    {
+      "ad": "nvidia/nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+      "neden": "yalnız güvenlik koruması uzmanı"
+    },
+    {
+      "ad": "nvidia/google/google-paligemma",
+      "neden": "görsel-dil uzmanı; bu metin rollerinin genel amaçlı adayı değil"
+    }
+  ],
+  "sonuclar": [
+    {
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "rol": "klipler",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "puanlar": {
+          "komik": 8,
+          "teknik": null,
+          "oynanis": null,
+          "sinirda": 7
+        },
+        "beklenen_araliklar": {
+          "komik": true,
+          "teknik": false,
+          "oynanis": false,
+          "sinirda": true
+        },
+        "bos_anlar": 2,
+        "mundane_yanlis_pozitif": 0,
+        "komik_yanlis_negatif": 0,
+        "gecti": false
+      },
+      "sure_sn": 77.438,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 77.438,
+          "ham_yanit": "{\"pencereler\":[{\"id\":0,\"anlar\":[{\"puan\":8,\"gerekce\":\"Mantık hatası espri: kapıyı kilitleyip pencereyi açık bırakarak hırsıza kolaylık sağlaması, 'Senin yüzünden evi hırsıza teslim ettim' kapanışıyla net bir absürditeye dönüşüyor.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"bas_tam\":true,\"tam\":true,\"baslik\":\"Kapıyı kilitleyip pencereyi açık bırakarak hırsıza evini teslim eden mantık hatası.\"}]},{\"id\":1,\"anlar\":[]},{\"id\":2,\"anlar\":[]},{\"id\":3,\"anlar\":[{\"puan\":7,\"gerekce\":\"Sandık hypesi 'kesin efsanevi' derken yine beyaz çorap çıkması ve 'çorap koleksiyonu' espriyle gülmeceye çevrilmesi, bağlamsız izleyiciye de anlaşılır bir hayal kırıklığı komedisi.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"bas_tam\":true,\"tam\":true,\"baslik\":\"Efsanevi item beklerken yine beyaz çorap çıkıp çorap koleksiyonu şakasına dönüşmesi.\"}]}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"pencereler\":[{\"id\":0,\"anlar\":[{\"puan\":8,\"gerekce\":\"Mantık hatası espri: kapıyı kilitleyip pencereyi açık bırakarak hırsıza kolaylık sağlaması, 'Senin yüzünden evi hırsıza teslim ettim' kapanışıyla net bir absürditeye dönüşüyor.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"bas_tam\":true,\"tam\":true,\"baslik\":\"Kapıyı kilitleyip pencereyi açık bırakarak hırsıza evini teslim eden mantık hatası.\"}]},{\"id\":1,\"anlar\":[]},{\"id\":2,\"anlar\":[]},{\"id\":3,\"anlar\":[{\"puan\":7,\"gerekce\":\"Sandık hypesi 'kesin efsanevi' derken yine beyaz çorap çıkması ve 'çorap koleksiyonu' espriyle gülmeceye çevrilmesi, bağlamsız izleyiciye de anlaşılır bir hayal kırıklığı komedisi.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"bas_tam\":true,\"tam\":true,\"baslik\":\"Efsanevi item beklerken yine beyaz çorap çıkıp çorap koleksiyonu şakasına dönüşmesi.\"}]}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "rol": "klipler",
+      "tekrar": 2,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "puanlar": {
+          "komik": 9,
+          "teknik": 3,
+          "oynanis": 3,
+          "sinirda": 6
+        },
+        "beklenen_araliklar": {
+          "komik": true,
+          "teknik": true,
+          "oynanis": true,
+          "sinirda": true
+        },
+        "bos_anlar": 0,
+        "mundane_yanlis_pozitif": 0,
+        "komik_yanlis_negatif": 0,
+        "gecti": true
+      },
+      "sure_sn": 44.625,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 44.625,
+          "ham_yanit": "{\"pencereler\":[{\"id\":0,\"anlar\":[{\"puan\":9,\"gerekce\":\"Kapıyı kilitleyip pencereden giren mantığın absürtlüğü ve 'Senin yüzünden evi hırsıza teslim ettim' kapanışı bağlamsız izleyicide aniden anlaşılır bir ironi yaratıyor. İlk cümle kanca, son cümle punchline.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Kapıyı kilitleyip pencereden giren adam hırsız için pencereyi kilitlediğinde evi teslim etmiş oluyor.\"}]},{\"id\":1,\"anlar\":[{\"puan\":3,\"gerekce\":\"Modem yeniden başlatma ve bağlantı dönmesi süreci, teknik bir sorun çözümünden ibaret. Espri, dönüş ya da olay örgüsü yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"İnternet kesilip modem yeniden başlatıldıktan sonra bağlantı geliyor ve yayın devam ediyor.\"}]},{\"id\":2,\"anlar\":[{\"puan\":3,\"gerekce\":\"Düşman gelip vurulması/kaçıp bölge temizlenmesi sıradan bir oyun oynanışı. Anlatım saf, eğlence unsuru yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Soldan gelen iki düşmandan biri vurulur, diğeri kaçar ve bölge temizlenir.\"}]},{\"id\":3,\"anlar\":[{\"puan\":6,\"gerekce\":\"Sandık açılışında 'efsanevi' beklentisi 'beyaz çorap'la bozulur, 'çorap koleksiyonu' ironisi bağlamsız izleyiciye de hoş bir gülme veriyor ama kanca ve sonuç zayıf.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Sandıktan yine beyaz çorap çıkınca arkadaş 'çorap koleksiyonu yapıyorsun' diyerek alay ediyor.\"}]}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"pencereler\":[{\"id\":0,\"anlar\":[{\"puan\":9,\"gerekce\":\"Kapıyı kilitleyip pencereden giren mantığın absürtlüğü ve 'Senin yüzünden evi hırsıza teslim ettim' kapanışı bağlamsız izleyicide aniden anlaşılır bir ironi yaratıyor. İlk cümle kanca, son cümle punchline.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Kapıyı kilitleyip pencereden giren adam hırsız için pencereyi kilitlediğinde evi teslim etmiş oluyor.\"}]},{\"id\":1,\"anlar\":[{\"puan\":3,\"gerekce\":\"Modem yeniden başlatma ve bağlantı dönmesi süreci, teknik bir sorun çözümünden ibaret. Espri, dönüş ya da olay örgüsü yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"İnternet kesilip modem yeniden başlatıldıktan sonra bağlantı geliyor ve yayın devam ediyor.\"}]},{\"id\":2,\"anlar\":[{\"puan\":3,\"gerekce\":\"Düşman gelip vurulması/kaçıp bölge temizlenmesi sıradan bir oyun oynanışı. Anlatım saf, eğlence unsuru yok.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Soldan gelen iki düşmandan biri vurulur, diğeri kaçar ve bölge temizlenir.\"}]},{\"id\":3,\"anlar\":[{\"puan\":6,\"gerekce\":\"Sandık açılışında 'efsanevi' beklentisi 'beyaz çorap'la bozulur, 'çorap koleksiyonu' ironisi bağlamsız izleyiciye de hoş bir gülme veriyor ama kanca ve sonuç zayıf.\",\"anlasilir\":true,\"bas_cumle\":0,\"son_cumle\":4,\"baslik\":\"Sandıktan yine beyaz çorap çıkınca arkadaş 'çorap koleksiyonu yapıyorsun' diyerek alay ediyor.\"}]}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/thinkingmachines/inkling-2-small",
+      "rol": "klipler",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": false,
+        "puanlar": {
+          "komik": null,
+          "teknik": null,
+          "oynanis": null,
+          "sinirda": null
+        },
+        "beklenen_araliklar": {
+          "komik": false,
+          "teknik": false,
+          "oynanis": false,
+          "sinirda": false
+        },
+        "bos_anlar": 0,
+        "mundane_yanlis_pozitif": 0,
+        "komik_yanlis_negatif": 1,
+        "gecti": false
+      },
+      "sure_sn": 360.422,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 180.297,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 180.125,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        }
+      ],
+      "ham_yanitlar": [],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 180.297,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 180.125,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/thinkingmachines/inkling-2-small",
+      "rol": "klipler",
+      "tekrar": 2,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": false,
+        "puanlar": {
+          "komik": null,
+          "teknik": null,
+          "oynanis": null,
+          "sinirda": null
+        },
+        "beklenen_araliklar": {
+          "komik": false,
+          "teknik": false,
+          "oynanis": false,
+          "sinirda": false
+        },
+        "bos_anlar": 0,
+        "mundane_yanlis_pozitif": 0,
+        "komik_yanlis_negatif": 1,
+        "gecti": false
+      },
+      "sure_sn": 360.25,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 180.125,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 180.125,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        }
+      ],
+      "ham_yanitlar": [],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 180.125,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 180.125,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        }
+      ]
+    }
+  ]
+}

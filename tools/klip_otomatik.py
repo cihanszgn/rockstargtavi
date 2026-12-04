@@ -4,7 +4,7 @@ Etkin her yayıncı için `yayin_klip.py otomatik --yayinci <ad> --en-cok 2 --ko
 zaten atlar. Klip üretimi onaylamaz, yüklemez, paylaşmaz, push yapmaz. Üretimden SONRA (kilit bırakıldığında) tek istisna:
 `sosyal/ayarlar.json` klip.otomatik_gizli açıksa `klip_yayin.py otomatik-gizli` çalışır (2026-11-22, Cio): yeni klipleri onay.otomatik ile
 onaylar, sunucuya yükler, klipler.json'ı push eder, sosyal.yml turunu başlatır; YouTube'a YALNIZ GİZLİ (private) gider, Telegram'a tek mesaj atılır.
-Herkese açmak Cio'nun işidir (YouTube Studio). Bu adımın hatası klip üretimini ve çıkış kodunu bozmaz (loga yazılır).
+Herkese açmak Cio'nun işidir (YouTube Studio). Bu adımın hatası üretilen klipleri korur; loga ve başarısız çıkış koduna yansır.
 Panelden başlatılan klip işiyle aynı anda çalışmaz (çalışma dizinindeki `klip-cikar.kilit`): kilit doluysa en çok
 BEKLEME_SN bekler, olmazsa o gün atlanır ("0 yeni klip onay bekliyor"; ertesi gün tekrar denenir).
 Log: C:\\Cihan.Ai\\.scratch\\yayin-klip\\gunluk\\klip-YYYY-MM-DD.log, son satır "N yeni klip onay bekliyor"."""
@@ -146,10 +146,13 @@ def main() -> int:
         try:
             rc = otomatik_gizli_calistir(log)
             log.yaz(f"otomatik gizli adımı bitti (çıkış kodu {rc})")
-        except Exception as e:  # noqa: BLE001 — onay/yükleme sorunu klip üretimini ve çıkış kodunu bozmaz; ayrıntı yukarıda
+            if rc != 0:
+                hatali += 1
+        except Exception as e:  # noqa: BLE001 — üretim korunur, başarısız yükleme görev sonucuna yansır
             log.yaz(f"UYARI: otomatik gizli adımı tamamlanamadı: {type(e).__name__}: {e}")
+            hatali += 1
         if hatali:
-            log.yaz(f"Uyarı: {hatali} yayıncıda hata oldu (ayrıntı yukarıda)")
+            log.yaz(f"Uyarı: {hatali} adımda hata oldu (ayrıntı yukarıda)")
         log.yaz(f"{toplam} yeni klip onay bekliyor")
         return 1 if hatali else 0
     finally:

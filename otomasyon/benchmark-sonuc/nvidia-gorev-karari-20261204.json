@@ -1,0 +1,152 @@
+{
+  "zaman": "2026-12-04T12:06:49.378686+00:00",
+  "inceleyen": "gpt-6.1-sol",
+  "durum": "rol-secimi; canli-dogrulama-ayri-kayitta",
+  "orijinal_kanitlar": {
+    "nvidia-final-dogrulama-20261204.json": "01b88d340ece842fbb10113042fd5bf11394967fcd5dcea2e18eff17af48c200",
+    "nvidia-final-haber-20261204.json": "0fb693d0b7327851d1c963c27e313c54f1d221e83acf45e32d3481c180f0beaa",
+    "nvidia-final-klipler-20261204.json": "a40521f663593ecc11bd5e4e0dd982194c10eb7a7a9222db0917dce49d0b5199",
+    "nvidia-final-sosyal-20261204.json": "48f1929391906da03043c82fb11898b8de95cd45ba2555a151b80f9ce49adf34",
+    "nvidia-ilk-20261204-semantik-inceleme.json": "4ba9f41ee37de33dbe7f14e0f0c7e6ad4a1340f5ee2e379e0c16c978aacb0319",
+    "nvidia-ilk-20261204.json": "4cb27f692d57c21e0b58085baf6a22825a82d2ac3e399da20dedc70e24dbf8cd"
+  },
+  "klip_turetilmis_olcum": {
+    "kaynak": "nvidia-final-klipler-20261204.json",
+    "ham_yanit_degistirilmedi": true,
+    "duzeltme": "Üretim şemasında anlar=[] geçerli olaysız red. İlk türetilmiş puan yanlışlıkla bunları şema hatası saymıştı. Sabit ham yanıtlar güncel ölçüm fonksiyonuyla API çağrısı olmadan yeniden değerlendirildi.",
+    "sonuclar": [
+      {
+        "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+        "tekrar": 1,
+        "olcum": {
+          "sema": true,
+          "puanlar": {
+            "komik": 8,
+            "teknik": null,
+            "oynanis": null,
+            "sinirda": 7
+          },
+          "beklenen_araliklar": {
+            "komik": true,
+            "teknik": true,
+            "oynanis": true,
+            "sinirda": true
+          },
+          "bos_anlar": 2,
+          "dogru_bos_red": 2,
+          "mundane_yanlis_pozitif": 0,
+          "komik_yanlis_negatif": 0,
+          "gecti": true
+        }
+      },
+      {
+        "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+        "tekrar": 2,
+        "olcum": {
+          "sema": true,
+          "puanlar": {
+            "komik": 9,
+            "teknik": 3,
+            "oynanis": 3,
+            "sinirda": 6
+          },
+          "beklenen_araliklar": {
+            "komik": true,
+            "teknik": true,
+            "oynanis": true,
+            "sinirda": true
+          },
+          "bos_anlar": 0,
+          "dogru_bos_red": 0,
+          "mundane_yanlis_pozitif": 0,
+          "komik_yanlis_negatif": 0,
+          "gecti": true
+        }
+      }
+    ]
+  },
+  "sosyal_semantik_inceleme": [
+    {
+      "model": "nvidia/minimaxai/minimax-m3.1-flash",
+      "tekrar": 1,
+      "karar": "onay",
+      "gerekce": "Dört çıktı da kaynak eylemi ve özneyi koruyor; belirsiz metin null. Step ikinci turdaki hırsız için ifadesi belirsiz Türkçe: yedek, MiniMax birincil.",
+      "aciklamalar": {
+        "acik": "Tolunay hırsız girmesin diye kapıyı kilitledi",
+        "belirsiz": null,
+        "eylem": "Ferit gülerek kapıyı yeniden kapattı",
+        "olumsuzluk": "Tolunay kapıyı kilitlemedi, bu kez kapattı"
+      }
+    },
+    {
+      "model": "nvidia/minimaxai/minimax-m3.1-flash",
+      "tekrar": 2,
+      "karar": "onay",
+      "gerekce": "Dört çıktı da kaynak eylemi ve özneyi koruyor; belirsiz metin null. Step ikinci turdaki hırsız için ifadesi belirsiz Türkçe: yedek, MiniMax birincil.",
+      "aciklamalar": {
+        "acik": "Tolunay hırsıza karşı kapıyı kilitledi",
+        "belirsiz": null,
+        "eylem": "Ferit gülerek kapıyı yeniden kapatıyor",
+        "olumsuzluk": "Tolunay kapıyı kilitlemedi, bu kez kapattı"
+      }
+    },
+    {
+      "model": "nvidia/stepfun-ai/step-5-preview",
+      "tekrar": 1,
+      "karar": "onay",
+      "gerekce": "Dört çıktı da kaynak eylemi ve özneyi koruyor; belirsiz metin null. Step ikinci turdaki hırsız için ifadesi belirsiz Türkçe: yedek, MiniMax birincil.",
+      "aciklamalar": {
+        "acik": "Tolunay kapıyı hırsıza karşı kilitliyor",
+        "belirsiz": null,
+        "eylem": "Ferit gülerek kapıyı yeniden kapatıyor",
+        "olumsuzluk": "Tolunay kapıyı kilitlemeden bu kez kapattı"
+      }
+    },
+    {
+      "model": "nvidia/stepfun-ai/step-5-preview",
+      "tekrar": 2,
+      "karar": "onay",
+      "gerekce": "Dört çıktı da kaynak eylemi ve özneyi koruyor; belirsiz metin null. Step ikinci turdaki hırsız için ifadesi belirsiz Türkçe: yedek, MiniMax birincil.",
+      "aciklamalar": {
+        "acik": "Tolunay kapıyı hırsız için kilitliyor",
+        "belirsiz": null,
+        "eylem": "Ferit kapıyı kapatıp gülerek yeniden kapattı",
+        "olumsuzluk": "Tolunay kapıyı kilitlemeden sonra kapattı"
+      }
+    }
+  ],
+  "roller": {
+    "haber": {
+      "birincil": "nvidia/thinkingmachines/inkling-2-small",
+      "yedek": [
+        "nvidia/moonshotai/kimi-k3.1-pro"
+      ],
+      "neden": "İlk tur + iki final tekrarında kaynak sadakati; Kimi geçici 429/503 nedeniyle yedek. Gerçek haber şeması canlı doğrulanmalı."
+    },
+    "dogrulama": {
+      "birincil": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+      "yedek": [
+        "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+      ],
+      "neden": "Altı ayrı olgusal iddia üzerinde iki final tekrarında doğru; Bolt en hızlı."
+    },
+    "klipler": {
+      "birincil": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "yedek": [],
+      "neden": "İlk tur ve iki final tekrarında komik/teknik/oynanış/sınırda ayrımı. Diğer adaylar rolü geçemedi; onaysız yedek yok."
+    },
+    "sosyal": {
+      "birincil": "nvidia/minimaxai/minimax-m3.1-flash",
+      "yedek": [
+        "nvidia/stepfun-ai/step-5-preview"
+      ],
+      "neden": "Dört kaynak örneğinde iki tekrar mekanik ve manuel anlam denetimini geçti. İlk tur MiniMax özne hatası kayıtlı; ilk tur tek başına yeterli sayılmadı."
+    }
+  },
+  "sinir": "Küçük, sentetik sabit örneklem; genel model sıralaması değildir. Gerçek girdiler, süre ve sağlayıcı hataları ayrıca izlenir. Klip kalite eşiği ve yalnız gizli yayın değişmez; başarısız rol otomatik onaysız modele düşmez.",
+  "canli_klip_durumu": {
+    "durum": "tamamlanmadi",
+    "kanit": "otomasyon/benchmark-sonuc/nvidia-canli-klip-20261204.json",
+    "not": "Three real transcript batches timed out at 180 seconds under initial settings; clip selection remains provisional pending bounded reasoning and real-input validation."
+  }
+}

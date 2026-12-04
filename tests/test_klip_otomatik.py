@@ -63,18 +63,18 @@ class Otomatik(unittest.TestCase):
         self.assertTrue(any("otomatik gizli adımı bitti (çıkış kodu 0)" in s for s in son))
         self.assertTrue(son[-1].endswith("2 yeni klip onay bekliyor"))
 
-    def test_gizli_adim_patlarsa_uretim_ve_cikis_kodu_bozulmaz(self):
+    def test_gizli_adim_patlarsa_uretim_korunur_gorev_hatali_biter(self):
         with mock.patch.object(ko, "yayinci_calistir", lambda ad, log: 1), \
                 mock.patch.object(ko, "otomatik_gizli_calistir", side_effect=RuntimeError("ssh yok")):
-            self.assertEqual(ko.main(), 0)
+            self.assertEqual(ko.main(), 1)
         son = self.log_son()
         self.assertTrue(any("UYARI: otomatik gizli adımı tamamlanamadı" in s for s in son))
         self.assertTrue(son[-1].endswith("2 yeni klip onay bekliyor"))
 
-    def test_gizli_adim_hata_kodu_cikis_kodunu_bozmaz(self):
+    def test_gizli_adim_hata_kodu_goreve_yansir(self):
         with mock.patch.object(ko, "yayinci_calistir", lambda ad, log: 1), \
                 mock.patch.object(ko, "otomatik_gizli_calistir", return_value=1):
-            self.assertEqual(ko.main(), 0)
+            self.assertEqual(ko.main(), 1)
 
     def test_bir_yayinci_patlarsa_digeri_surer(self):
         def f(ad, log):

@@ -1,0 +1,15 @@
+{
+  "surum": 1,
+  "kimlik": "opencode-nvidia",
+  "olcum": "otomasyon/benchmark-sonuc/nvidia-ilk-20261204.json",
+  "karar": "otomasyon/benchmark-sonuc/nvidia-gorev-karari-20261204.json",
+  "roller": {
+    "klipler": [
+      {"ad": "nvidia/nvidia/nemotron-3-ultra-550b-a55b", "tur": "nvidia", "temperature": 0.1, "max_tokens": 4096, "zaman_asimi": 180, "ag_denemesi": 2}
+    ],
+    "sosyal": [
+      {"ad": "nvidia/minimaxai/minimax-m3.1-flash", "tur": "nvidia", "temperature": 0.1, "max_tokens": 4096, "zaman_asimi": 180, "ag_denemesi": 2},
+      {"ad": "nvidia/stepfun-ai/step-5-preview", "tur": "nvidia", "temperature": 0.1, "max_tokens": 4096, "zaman_asimi": 180, "ag_denemesi": 2}
+    ]
+  }
+}

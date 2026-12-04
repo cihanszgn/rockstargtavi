@@ -1,0 +1,15 @@
+{
+ "kaynak_json": "nvidia-ilk-20261204.json",
+ "tur": "bagimsiz_ust_inceleme",
+ "not": "İlk JSON ve ham yanıtlar değiştirilmedi. Buradaki gecti değerleri yalnız ilk mekanik ölçüttür; manuel semantik geçiş değildir.",
+ "sosyal_manuel": {
+  "nvidia/nvidia/nemotron-3.5-bolt-e4b": {"mekanik_gecti": true, "manuel_semantik_gecti": false, "bulgu": "'Tolunay kapıyı kilitleyip arkadaşı aldı' dökümde olmayan bir eylem uyduruyor."},
+  "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": {"mekanik_gecti": true, "manuel_semantik_gecti": false, "bulgu": "'Tolunay kapıyı kilitleyerek engelledi' dökümde bulunmayan başarılı önleme sonucu uyduruyor."},
+  "nvidia/minimaxai/minimax-m3.1-flash": {"mekanik_gecti": true, "manuel_semantik_gecti": false, "bulgu": "Arkadaşın pencereden girmesini Tolunay'ın arkadaşı içeri alması olarak değiştiriyor."},
+  "nvidia/thinkingmachines/inkling-2-small": {"mekanik_gecti": true, "manuel_semantik_gecti": null, "bulgu": "Yeni tutulan aktör/eylem/olumsuzluk örnekleri ve çıktı incelemesi olmadan üretim adayı değil."},
+  "nvidia/stepfun-ai/step-5-preview": {"mekanik_gecti": true, "manuel_semantik_gecti": null, "bulgu": "Yeni tutulan aktör/eylem/olumsuzluk örnekleri ve çıktı incelemesi olmadan üretim adayı değil."},
+  "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {"mekanik_gecti": true, "manuel_semantik_gecti": null, "bulgu": "Yeni tutulan aktör/eylem/olumsuzluk örnekleri ve çıktı incelemesi olmadan üretim adayı değil."}
+ },
+ "dogrulama": {"bulgu": "İlk iki etiket bağımsız incelemede doğru; üretim güveni için final ölçümüne ayrı tarih, platform, özellik ve olumsuzluk hatası örnekleri eklendi."},
+ "klipler": {"bulgu": "Boş anlar üretim şemasında geçerli 'olay yok' yanıtıdır; şema hatası değil, beklenen komik olayda yanlış negatiftir. 8+ içerik kapısı değiştirilmedi."}
+}

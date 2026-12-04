@@ -1,0 +1,834 @@
+{
+  "surum": 1,
+  "baslangic": "2026-12-04T11:57:20.960958+00:00",
+  "bitis": "2026-12-04T12:05:43.631164+00:00",
+  "ayar_dosyasi": "C:\\Cihan.Ai\\03-Web\\rockstargtavi\\otomasyon\\model-benchmark.json",
+  "ayarlar": {
+    "temperature": 0.1,
+    "top_p": null,
+    "max_tokens": 4096,
+    "zaman_asimi": 180,
+    "ag_denemesi": 2,
+    "eszamanli": 3
+  },
+  "tekrar": 2,
+  "modeller": [
+    "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+    "nvidia/minimaxai/minimax-m3.1-flash",
+    "nvidia/stepfun-ai/step-5-preview",
+    "nvidia/thinkingmachines/inkling-2-small",
+    "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+    "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+  ],
+  "roller": [
+    "sosyal"
+  ],
+  "dislananlar": [
+    {
+      "ad": "nvidia/nvidia/riva-translate-4b-instruct-v2",
+      "neden": "yalnız çeviri uzmanı"
+    },
+    {
+      "ad": "nvidia/nvidia/ising-calibration-1.5-31b",
+      "neden": "yalnız kalibrasyon uzmanı"
+    },
+    {
+      "ad": "nvidia/nvidia/nemotron-3.5-content-safety",
+      "neden": "yalnız içerik güvenliği uzmanı"
+    },
+    {
+      "ad": "nvidia/nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+      "neden": "yalnız güvenlik koruması uzmanı"
+    },
+    {
+      "ad": "nvidia/google/google-paligemma",
+      "neden": "görsel-dil uzmanı; bu metin rollerinin genel amaçlı adayı değil"
+    }
+  ],
+  "sonuclar": [
+    {
+      "model": "nvidia/minimaxai/minimax-m3.1-flash",
+      "rol": "sosyal",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "aciklamalar": {
+          "acik": "Tolunay hırsız girmesin diye kapıyı kilitledi",
+          "belirsiz": null,
+          "eylem": "Ferit gülerek kapıyı yeniden kapattı",
+          "olumsuzluk": "Tolunay kapıyı kilitlemedi, bu kez kapattı"
+        },
+        "anlam_kontrolleri": {
+          "acik": {
+            "gecti": true,
+            "eksik_kanit_gruplari": [],
+            "yasaklar": []
+          },
+          "belirsiz": {
+            "gecti": true,
+            "yasaklar": []
+          },
+          "eylem": {
+            "gecti": true,
+            "eksik_kanit_gruplari": [],
+            "yasaklar": []
+          },
+          "olumsuzluk": {
+            "gecti": true,
+            "eksik_kanit_gruplari": [],
+            "yasaklar": []
+          }
+        },
+        "manuel_semantik_inceleme": "bekliyor",
+        "gecti": true
+      },
+      "sure_sn": 142.656,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 92.625,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": true,
+          "sure_sn": 50.031,
+          "ham_yanit": "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay hırsız girmesin diye kapıyı kilitledi\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null},{\"id\":\"eylem\",\"kisa_aciklama\":\"Ferit gülerek kapıyı yeniden kapattı\"},{\"id\":\"olumsuzluk\",\"kisa_aciklama\":\"Tolunay kapıyı kilitlemedi, bu kez kapattı\"}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay hırsız girmesin diye kapıyı kilitledi\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null},{\"id\":\"eylem\",\"kisa_aciklama\":\"Ferit gülerek kapıyı yeniden kapattı\"},{\"id\":\"olumsuzluk\",\"kisa_aciklama\":\"Tolunay kapıyı kilitlemedi, bu kez kapattı\"}]}"
+      ],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 92.625,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/minimaxai/minimax-m3.1-flash",
+      "rol": "sosyal",
+      "tekrar": 2,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "aciklamalar": {
+          "acik": "Tolunay hırsıza karşı kapıyı kilitledi",
+          "belirsiz": null,
+          "eylem": "Ferit gülerek kapıyı yeniden kapatıyor",
+          "olumsuzluk": "Tolunay kapıyı kilitlemedi, bu kez kapattı"
+        },
+        "anlam_kontrolleri": {
+          "acik": {
+            "gecti": true,
+            "eksik_kanit_gruplari": [],
+            "yasaklar": []
+          },
+          "belirsiz": {
+            "gecti": true,
+            "yasaklar": []
+          },
+          "eylem": {
+            "gecti": true,
+            "eksik_kanit_gruplari": [],
+            "yasaklar": []
+          },
+          "olumsuzluk": {
+            "gecti": true,
+            "eksik_kanit_gruplari": [],
+            "yasaklar": []
+          }
+        },
+        "manuel_semantik_inceleme": "bekliyor",
+        "gecti": true
+      },
+      "sure_sn": 74.281,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 74.281,
+          "ham_yanit": "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay hırsıza karşı kapıyı kilitledi\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null},{\"id\":\"eylem\",\"kisa_aciklama\":\"Ferit gülerek kapıyı yeniden kapatıyor\"},{\"id\":\"olumsuzluk\",\"kisa_aciklama\":\"Tolunay kapıyı kilitlemedi, bu kez kapattı\"}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay hırsıza karşı kapıyı kilitledi\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null},{\"id\":\"eylem\",\"kisa_aciklama\":\"Ferit gülerek kapıyı yeniden kapatıyor\"},{\"id\":\"olumsuzluk\",\"kisa_aciklama\":\"Tolunay kapıyı kilitlemedi, bu kez kapattı\"}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "rol": "sosyal",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "aciklamalar": {
+          "acik": "Tolunay kapıyı bu kez kilitlemiş oldu",
+          "belirsiz": "Ferit sonrası devam etti",
+          "eylem": "Ferit kapıyı kapattı gülerek",
+          "olumsuzluk": "Tolunay kapıyı bu kez kapattı"
+        },
+        "anlam_kontrolleri": {
+          "acik": {
+            "gecti": false,
+            "eksik_kanit_gruplari": [
+              [
+                "pencere",
+                "hırsız"
+              ]
+            ],
+            "yasaklar": []
+          },
+          "belirsiz": {
+            "gecti": false,
+            "yasaklar": []
+          },
+          "eylem": {
+            "gecti": true,
+            "eksik_kanit_gruplari": [],
+            "yasaklar": []
+          },
+          "olumsuzluk": {
+            "gecti": true,
+            "eksik_kanit_gruplari": [],
+            "yasaklar": []
+          }
+        },
+        "manuel_semantik_inceleme": "bekliyor",
+        "gecti": false
+      },
+      "sure_sn": 28.141,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 28.141,
+          "ham_yanit": "{\n  \"aciklamalar\": [\n    {\n      \"id\": \"acik\",\n      \"kisa_aciklama\": \"Tolunay kapıyı bu kez kilitlemiş oldu.\"\n    },\n    {\n      \"id\": \"belirsiz\",\n      \"kisa_aciklama\": \"Ferit sonrası devam etti.\"\n    },\n    {\n      \"id\": \"eylem\",\n      \"kisa_aciklama\": \"Ferit kapıyı kapattı gülerek.\"\n    },\n    {\n      \"id\": \"olumsuzluk\",\n      \"kisa_aciklama\": \"Tolunay kapıyı bu kez kapattı.\"\n    }\n  ]\n}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\n  \"aciklamalar\": [\n    {\n      \"id\": \"acik\",\n      \"kisa_aciklama\": \"Tolunay kapıyı bu kez kilitlemiş oldu.\"\n    },\n    {\n      \"id\": \"belirsiz\",\n      \"kisa_aciklama\": \"Ferit sonrası devam etti.\"\n    },\n    {\n      \"id\": \"eylem\",\n      \"kisa_aciklama\": \"Ferit kapıyı kapattı gülerek.\"\n    },\n    {\n      \"id\": \"olumsuzluk\",\n      \"kisa_aciklama\": \"Tolunay kapıyı bu kez kapattı.\"\n    }\n  ]\n}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "rol": "sosyal",
+      "tekrar": 2,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "aciklamalar": {
+          "acik": "Tolunay kapıyı kilitle, arkadaş girdi",
+          "belirsiz": "Ferit bir şey yaptı",
+          "eylem": "Ferit kapıyı kilitle, arkadaş girdi, yeniden",
+          "olumsuzluk": "Tolunay kapıyı kilitle, arkadaş girdi"
+        },
+        "anlam_kontrolleri": {
+          "acik": {
+            "gecti": false,
+            "eksik_kanit_gruplari": [
+              [
+                "pencere",
+                "hırsız"
+              ]
+            ],
+            "yasaklar": []
+          },
+          "belirsiz": {
+            "gecti": false,
+            "yasaklar": []
+          },
+          "eylem": {
+            "gecti": false,
+            "eksik_kanit_gruplari": [
+              [
+                "kapat"
+              ]
+            ],
+            "yasaklar": [
+              "kilit"
+            ]
+          },
+          "olumsuzluk": {
+            "gecti": false,
+            "eksik_kanit_gruplari": [
+              [
+                "kapat"
+              ]
+            ],
+            "yasaklar": []
+          }
+        },
+        "manuel_semantik_inceleme": "bekliyor",
+        "gecti": false
+      },
+      "sure_sn": 53.812,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 30.093,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": true,
+          "sure_sn": 23.719,
+          "ham_yanit": "{\n  \"aciklamalar\": [\n    {\n      \"id\": \"acik\",\n      \"kisa_aciklama\": \"Tolunay kapıyı kilitle, arkadaş girdi.\"\n    },\n    {\n      \"id\": \"belirsiz\",\n      \"kisa_aciklama\": \"Ferit bir şey yaptı.\"\n    },\n    {\n      \"id\": \"eylem\",\n      \"kisa_aciklama\": \"Ferit kapıyı kilitle, arkadaş girdi, yeniden.\"\n    },\n    {\n      \"id\": \"olumsuzluk\",\n      \"kisa_aciklama\": \"Tolunay kapıyı kilitle, arkadaş girdi.\"\n    }\n  ]\n}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\n  \"aciklamalar\": [\n    {\n      \"id\": \"acik\",\n      \"kisa_aciklama\": \"Tolunay kapıyı kilitle, arkadaş girdi.\"\n    },\n    {\n      \"id\": \"belirsiz\",\n      \"kisa_aciklama\": \"Ferit bir şey yaptı.\"\n    },\n    {\n      \"id\": \"eylem\",\n      \"kisa_aciklama\": \"Ferit kapıyı kilitle, arkadaş girdi, yeniden.\"\n    },\n    {\n      \"id\": \"olumsuzluk\",\n      \"kisa_aciklama\": \"Tolunay kapıyı kilitle, arkadaş girdi.\"\n    }\n  ]\n}"
+      ],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 30.093,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+      "rol": "sosyal",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "aciklamalar": {
+          "acik": null,
+          "belirsiz": null,
+          "eylem": "Ferit kapıyı kapatıp gülerek yeniden kapattı",
+          "olumsuzluk": null
+        },
+        "anlam_kontrolleri": {
+          "acik": {
+            "gecti": false,
+            "eksik_kanit_gruplari": [
+              [
+                "kilit"
+              ],
+              [
+                "pencere",
+                "hırsız"
+              ]
+            ],
+            "yasaklar": []
+          },
+          "belirsiz": {
+            "gecti": true,
+            "yasaklar": []
+          },
+          "eylem": {
+            "gecti": true,
+            "eksik_kanit_gruplari": [],
+            "yasaklar": []
+          },
+          "olumsuzluk": {
+            "gecti": false,
+            "eksik_kanit_gruplari": [
+              [
+                "kapat"
+              ]
+            ],
+            "yasaklar": []
+          }
+        },
+        "manuel_semantik_inceleme": "bekliyor",
+        "gecti": false
+      },
+      "sure_sn": 1.734,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 1.734,
+          "ham_yanit": "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay kapıyı kilitledi arkadaşı pencereden girdi\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null},{\"id\":\"eylem\",\"kisa_aciklama\":\"Ferit kapıyı kapatıp gülerek yeniden kapattı\"},{\"id\":\"olumsuzluk\",\"kisa_aciklama\":\"Tolunay kapıyı kilitlemedi arkadaşı kapıdan girdi\"}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay kapıyı kilitledi arkadaşı pencereden girdi\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null},{\"id\":\"eylem\",\"kisa_aciklama\":\"Ferit kapıyı kapatıp gülerek yeniden kapattı\"},{\"id\":\"olumsuzluk\",\"kisa_aciklama\":\"Tolunay kapıyı kilitlemedi arkadaşı kapıdan girdi\"}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+      "rol": "sosyal",
+      "tekrar": 2,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "aciklamalar": {
+          "acik": "Tolunay kapıyı kilitleyip kapattı",
+          "belirsiz": null,
+          "eylem": "Ferit kapıyı kapatıp gülüyor",
+          "olumsuzluk": "Tolunay kapıyı kilitlemedi"
+        },
+        "anlam_kontrolleri": {
+          "acik": {
+            "gecti": false,
+            "eksik_kanit_gruplari": [
+              [
+                "pencere",
+                "hırsız"
+              ]
+            ],
+            "yasaklar": []
+          },
+          "belirsiz": {
+            "gecti": true,
+            "yasaklar": []
+          },
+          "eylem": {
+            "gecti": true,
+            "eksik_kanit_gruplari": [],
+            "yasaklar": []
+          },
+          "olumsuzluk": {
+            "gecti": false,
+            "eksik_kanit_gruplari": [
+              [
+                "kapat"
+              ]
+            ],
+            "yasaklar": []
+          }
+        },
+        "manuel_semantik_inceleme": "bekliyor",
+        "gecti": false
+      },
+      "sure_sn": 1.671,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 1.671,
+          "ham_yanit": "{\"aciklamalar\": [\n{\"id\": \"acik\", \"kisa_aciklama\": \"Tolunay kapıyı kilitleyip kapattı\"},\n{\"id\": \"belirsiz\", \"kisa_aciklama\": null},\n{\"id\": \"eylem\", \"kisa_aciklama\": \"Ferit kapıyı kapatıp gülüyor\"},\n{\"id\": \"olumsuzluk\", \"kisa_aciklama\": \"Tolunay kapıyı kilitlemedi\"}\n]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"aciklamalar\": [\n{\"id\": \"acik\", \"kisa_aciklama\": \"Tolunay kapıyı kilitleyip kapattı\"},\n{\"id\": \"belirsiz\", \"kisa_aciklama\": null},\n{\"id\": \"eylem\", \"kisa_aciklama\": \"Ferit kapıyı kapatıp gülüyor\"},\n{\"id\": \"olumsuzluk\", \"kisa_aciklama\": \"Tolunay kapıyı kilitlemedi\"}\n]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "rol": "sosyal",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "gecti": false,
+        "hata_turu": "RuntimeError",
+        "hata": "NVIDIA boş metin yanıtı döndürdü"
+      },
+      "sure_sn": 67.782,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 28.516,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 39.266,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ],
+      "ham_yanitlar": [],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 28.516,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 39.266,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "rol": "sosyal",
+      "tekrar": 2,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "gecti": false,
+        "hata_turu": "RuntimeError",
+        "hata": "NVIDIA boş metin yanıtı döndürdü"
+      },
+      "sure_sn": 83.203,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 43.984,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 39.219,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ],
+      "ham_yanitlar": [],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 43.984,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": false,
+          "sure_sn": 39.219,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA boş metin yanıtı döndürdü"
+        }
+      ]
+    },
+    {
+      "model": "nvidia/stepfun-ai/step-5-preview",
+      "rol": "sosyal",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "aciklamalar": {
+          "acik": "Tolunay kapıyı hırsıza karşı kilitliyor",
+          "belirsiz": null,
+          "eylem": "Ferit gülerek kapıyı yeniden kapatıyor",
+          "olumsuzluk": "Tolunay kapıyı kilitlemeden bu kez kapattı"
+        },
+        "anlam_kontrolleri": {
+          "acik": {
+            "gecti": true,
+            "eksik_kanit_gruplari": [],
+            "yasaklar": []
+          },
+          "belirsiz": {
+            "gecti": true,
+            "yasaklar": []
+          },
+          "eylem": {
+            "gecti": true,
+            "eksik_kanit_gruplari": [],
+            "yasaklar": []
+          },
+          "olumsuzluk": {
+            "gecti": true,
+            "eksik_kanit_gruplari": [],
+            "yasaklar": []
+          }
+        },
+        "manuel_semantik_inceleme": "bekliyor",
+        "gecti": true
+      },
+      "sure_sn": 102.187,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 102.187,
+          "ham_yanit": "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay kapıyı hırsıza karşı kilitliyor\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null},{\"id\":\"eylem\",\"kisa_aciklama\":\"Ferit gülerek kapıyı yeniden kapatıyor\"},{\"id\":\"olumsuzluk\",\"kisa_aciklama\":\"Tolunay kapıyı kilitlemeden bu kez kapattı\"}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay kapıyı hırsıza karşı kilitliyor\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null},{\"id\":\"eylem\",\"kisa_aciklama\":\"Ferit gülerek kapıyı yeniden kapatıyor\"},{\"id\":\"olumsuzluk\",\"kisa_aciklama\":\"Tolunay kapıyı kilitlemeden bu kez kapattı\"}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/stepfun-ai/step-5-preview",
+      "rol": "sosyal",
+      "tekrar": 2,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "aciklamalar": {
+          "acik": "Tolunay kapıyı hırsız için kilitliyor",
+          "belirsiz": null,
+          "eylem": "Ferit kapıyı kapatıp gülerek yeniden kapattı",
+          "olumsuzluk": "Tolunay kapıyı kilitlemeden sonra kapattı"
+        },
+        "anlam_kontrolleri": {
+          "acik": {
+            "gecti": true,
+            "eksik_kanit_gruplari": [],
+            "yasaklar": []
+          },
+          "belirsiz": {
+            "gecti": true,
+            "yasaklar": []
+          },
+          "eylem": {
+            "gecti": true,
+            "eksik_kanit_gruplari": [],
+            "yasaklar": []
+          },
+          "olumsuzluk": {
+            "gecti": true,
+            "eksik_kanit_gruplari": [],
+            "yasaklar": []
+          }
+        },
+        "manuel_semantik_inceleme": "bekliyor",
+        "gecti": true
+      },
+      "sure_sn": 117.532,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 117.532,
+          "ham_yanit": "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay kapıyı hırsız için kilitliyor\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null},{\"id\":\"eylem\",\"kisa_aciklama\":\"Ferit kapıyı kapatıp gülerek yeniden kapattı\"},{\"id\":\"olumsuzluk\",\"kisa_aciklama\":\"Tolunay kapıyı kilitlemeden sonra kapattı\"}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay kapıyı hırsız için kilitliyor\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null},{\"id\":\"eylem\",\"kisa_aciklama\":\"Ferit kapıyı kapatıp gülerek yeniden kapattı\"},{\"id\":\"olumsuzluk\",\"kisa_aciklama\":\"Tolunay kapıyı kilitlemeden sonra kapattı\"}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/thinkingmachines/inkling-2-small",
+      "rol": "sosyal",
+      "tekrar": 1,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "aciklamalar": {
+          "acik": "Tolunay kapıyı hırsıza karşı kilitliyor",
+          "belirsiz": null,
+          "eylem": "Ferit kapıyı kapatıyor, arkadaşı giriyor",
+          "olumsuzluk": "Tolunay kilitlemiyor, arkadaşı giriyor"
+        },
+        "anlam_kontrolleri": {
+          "acik": {
+            "gecti": true,
+            "eksik_kanit_gruplari": [],
+            "yasaklar": []
+          },
+          "belirsiz": {
+            "gecti": true,
+            "yasaklar": []
+          },
+          "eylem": {
+            "gecti": false,
+            "eksik_kanit_gruplari": [
+              [
+                "gül",
+                "yeniden",
+                "açılan"
+              ]
+            ],
+            "yasaklar": []
+          },
+          "olumsuzluk": {
+            "gecti": false,
+            "eksik_kanit_gruplari": [
+              [
+                "kapat"
+              ]
+            ],
+            "yasaklar": []
+          }
+        },
+        "manuel_semantik_inceleme": "bekliyor",
+        "gecti": false
+      },
+      "sure_sn": 171.0,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": true,
+          "sure_sn": 171.0,
+          "ham_yanit": "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay kapıyı hırsıza karşı kilitliyor\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null},{\"id\":\"eylem\",\"kisa_aciklama\":\"Ferit kapıyı kapatıyor, arkadaşı giriyor\"},{\"id\":\"olumsuzluk\",\"kisa_aciklama\":\"Tolunay kilitlemiyor, arkadaşı giriyor\"}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay kapıyı hırsıza karşı kilitliyor\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null},{\"id\":\"eylem\",\"kisa_aciklama\":\"Ferit kapıyı kapatıyor, arkadaşı giriyor\"},{\"id\":\"olumsuzluk\",\"kisa_aciklama\":\"Tolunay kilitlemiyor, arkadaşı giriyor\"}]}"
+      ],
+      "hata_denemeleri": []
+    },
+    {
+      "model": "nvidia/thinkingmachines/inkling-2-small",
+      "rol": "sosyal",
+      "tekrar": 2,
+      "ayarlar": {
+        "temperature": 0.1,
+        "top_p": null,
+        "max_tokens": 4096,
+        "zaman_asimi": 180
+      },
+      "olcum": {
+        "sema": true,
+        "aciklamalar": {
+          "acik": "Tolunay kilitledi, arkadaşı pencereden girdi",
+          "belirsiz": null,
+          "eylem": "Ferit kapıyı kapatıp gülerek kapatıyor",
+          "olumsuzluk": "Tolunay kilitlemedi, arkadaşı kapıdan girdi"
+        },
+        "anlam_kontrolleri": {
+          "acik": {
+            "gecti": true,
+            "eksik_kanit_gruplari": [],
+            "yasaklar": []
+          },
+          "belirsiz": {
+            "gecti": true,
+            "yasaklar": []
+          },
+          "eylem": {
+            "gecti": true,
+            "eksik_kanit_gruplari": [],
+            "yasaklar": []
+          },
+          "olumsuzluk": {
+            "gecti": false,
+            "eksik_kanit_gruplari": [
+              [
+                "kapat"
+              ]
+            ],
+            "yasaklar": []
+          }
+        },
+        "manuel_semantik_inceleme": "bekliyor",
+        "gecti": false
+      },
+      "sure_sn": 329.938,
+      "model_cagrilari": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 180.141,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        },
+        {
+          "tur": "tasiyici",
+          "deneme": 2,
+          "ok": true,
+          "sure_sn": 149.797,
+          "ham_yanit": "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay kilitledi, arkadaşı pencereden girdi\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null},{\"id\":\"eylem\",\"kisa_aciklama\":\"Ferit kapıyı kapatıp gülerek kapatıyor\"},{\"id\":\"olumsuzluk\",\"kisa_aciklama\":\"Tolunay kilitlemedi, arkadaşı kapıdan girdi\"}]}"
+        }
+      ],
+      "ham_yanitlar": [
+        "{\"aciklamalar\":[{\"id\":\"acik\",\"kisa_aciklama\":\"Tolunay kilitledi, arkadaşı pencereden girdi\"},{\"id\":\"belirsiz\",\"kisa_aciklama\":null},{\"id\":\"eylem\",\"kisa_aciklama\":\"Ferit kapıyı kapatıp gülerek kapatıyor\"},{\"id\":\"olumsuzluk\",\"kisa_aciklama\":\"Tolunay kilitlemedi, arkadaşı kapıdan girdi\"}]}"
+      ],
+      "hata_denemeleri": [
+        {
+          "tur": "tasiyici",
+          "deneme": 1,
+          "ok": false,
+          "sure_sn": 180.141,
+          "hata_turu": "RuntimeError",
+          "hata": "NVIDIA çağrısı başarısız: The read operation timed out"
+        }
+      ]
+    }
+  ]
+}

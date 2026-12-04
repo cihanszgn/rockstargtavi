@@ -101,6 +101,50 @@ class Birlestirme(unittest.TestCase):
 
 
 class ModelYaniti(unittest.TestCase):
+    def test_gecici_nvidia_hatasi_olculen_iki_deneme_icinde_toparlanir(self):
+        import haber_hatti as h
+        config = {'roller': {'klipler': [{'ad': 'klip', 'tur': 'nvidia', 'ag_denemesi': 2}]}}
+        with patch.object(h, 'model_ayari', return_value=config):
+            model = k.ModelYolu({**CFG, 'konusma_bulut': True})
+        with patch.object(model.hat, 'model', side_effect=[RuntimeError('503 unavailable'), 'tamam']) as call:
+            self.assertEqual(model('istem'), 'tamam')
+        self.assertEqual(call.call_count, 2)
+        self.assertEqual(model.failed, set())
+        self.assertEqual([r['ok'] for r in model.olcum], [False, True])
+
+    def test_nvidia_rolleri_ayri_ve_yalniz_onayli_yedek_kullanilir(self):
+        import haber_hatti as h
+        specs = [{'ad': x, 'tur': 'nvidia'} for x in ('klip', 'sosyal', 'sosyal-yedek')]
+        config = {'roller': {'klipler': specs[:1], 'sosyal': specs[1:]},
+                  'yazar': [{'ad': 'onaysiz', 'tur': 'nvidia'}]}
+        with patch.object(h, 'model_ayari', return_value=config):
+            klip = k.ModelYolu({**CFG, 'konusma_bulut': True})
+            sosyal = k.ModelYolu({**CFG, 'konusma_bulut': True}, rol='sosyal')
+        self.assertEqual([x['ad'] for x in klip.specs], ['klip'])
+        with patch.object(sosyal.hat, 'model', side_effect=[RuntimeError('429 rate limit'), 'tamam']) as call:
+            self.assertEqual(sosyal('istem'), 'tamam')
+        self.assertEqual([x.args[0]['ad'] for x in call.call_args_list], ['sosyal', 'sosyal-yedek'])
+        self.assertEqual(sosyal.son_model, 'sosyal-yedek')
+
+    def test_nvidia_kimligi_yalniz_istenen_kaynaktan_surece_alinir(self):
+        import haber_hatti as h
+        config = {'kimlik': 'opencode-nvidia', 'roller': {'klipler': [{'ad': 'klip', 'tur': 'nvidia'}]}}
+        with tempfile.TemporaryDirectory() as folder:
+            auth = pathlib.Path(folder) / '.local/share/opencode/auth.json'
+            auth.parent.mkdir(parents=True)
+            auth.write_text(json.dumps({'nvidia': {'key': 'test-only-key'}}), encoding='utf-8')
+            with patch.object(h, 'model_ayari', return_value=config), patch.object(pathlib.Path, 'home', return_value=pathlib.Path(folder)), \
+                    patch.dict(k.os.environ, {}, clear=True):
+                k.ModelYolu({**CFG, 'konusma_bulut': True})
+                self.assertEqual(k.os.environ['NVIDIA_API_KEY'], 'test-only-key')
+            self.assertNotIn('key', str(config))
+
+    def test_eksik_rol_baska_modelle_doldurulmaz(self):
+        import haber_hatti as h
+        with patch.object(h, 'model_ayari', return_value={'roller': {'klipler': []}}):
+            with self.assertRaisesRegex(RuntimeError, 'onaylı model'):
+                k.ModelYolu({**CFG, 'konusma_bulut': True}, rol='sosyal')
+
     def test_haber_tasimasi_kullanilir_ama_yargi_arac_ve_kasaya_erisemez(self):
         import haber_hatti as h
         config={'librarian':{'command':'private'},'eleme':[],

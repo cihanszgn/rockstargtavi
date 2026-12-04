@@ -180,7 +180,7 @@ def ses_cikar(ff: str, kaynak: str, bas: float, sure: float, yerel: bool, hedef:
 
 def varsayilan_yargi_modeli():
     return klip_konusma.ButceliModel(
-        klip_konusma.ModelYolu({**klip_konusma.AYAR, 'konusma_yargi_model': 'sonnet', 'konusma_bulut': True}), 4)
+        klip_konusma.ModelYolu(klip_konusma.AYAR), 4)
 
 
 def ses_onbellek_gecerli(onbellek: dict | None, aralik: list) -> bool:
