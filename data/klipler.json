@@ -786,6 +786,49 @@
    },
    "youtube": "https://www.youtube.com/shorts/3Yzo2w6qcA8"
   },
+  "jahrein-20261129-01a22873-klip-01": {
+   "hesap": "klip",
+   "kanal_url": "https://kick.com/jahrein",
+   "kaynak": {
+    "dokum_metni": "Eski şeyleri karıştırırken... Uzakler dedemin notunu... Kimin notunu buldun? Ölü Muzaffer dedem. Muzaffer dedem mi? Ne demiş dedem? Şimdiden sana sınavlarında başarılar. Aga be. Bunu da benim kırmızı şeytanın şeyine koymuş. Şimdiden sana sınavlarında başarılar yazmış. Oğlum bu arada kağıt harbiden iki taraflı boş ya. Bari bir tarafını göstermem buna. Gerçekten iki taraflı boş olması öldürüyor ya.",
+    "kanal_url": "https://kick.com/jahrein",
+    "klip_baslangic_sn": 6906.93,
+    "klip_bitis_sn": 6947.93,
+    "vod_url": "https://kick.com/jahrein/videos/01a22873-2708-7c87-b5bc-80dac4d5fe71",
+    "yayin_tarihi": "2026-11-29"
+   },
+   "metin": {
+    "aciklama": "Dedenin boş notu ve başarılar yazısı.\nKaynak: https://kick.com/jahrein\nKomixsi",
+    "baslik": "Jahrein dedemin notunu bulup okuyor",
+    "etiketler": [
+     "#Jahrein",
+     "#Kick",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "b80c122f9379bea7f8e16995a8e658b685a6940612b9021af313b86e5472ff35",
+    "otomatik": true,
+    "ozet": "8a1491bbc7d358ddc021e7f5299466d69311868985311c97baeda2721c82bad6",
+    "zaman": "2026-12-04T15:47:06Z"
+   },
+   "otomatik": true,
+   "oyun": "",
+   "paket": "cikti/jahrein-20261129-01a22873/klip-01.json",
+   "sure": 41.0,
+   "tur": "klip",
+   "yayin_tarihi": "2026-11-29",
+   "yayinci": "Jahrein",
+   "yayinda": {
+    "kapak": "klip-jahrein-20261129-01a22873-klip-01-kapak.jpg",
+    "mp4_1080": "klip-jahrein-20261129-01a22873-klip-01-1080.mp4",
+    "mp4_540": "klip-jahrein-20261129-01a22873-klip-01-540.mp4",
+    "mp4_720": "klip-jahrein-20261129-01a22873-klip-01-720.mp4",
+    "sure": 41.0,
+    "yuklenen_ozet": "8a1491bbc7d358ddc021e7f5299466d69311868985311c97baeda2721c82bad6",
+    "zaman": "2026-12-04T15:47:31Z"
+   }
+  },
   "jahrein-20261129-16ba9316-klip-02": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/jahrein",
