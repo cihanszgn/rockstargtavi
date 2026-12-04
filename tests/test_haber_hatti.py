@@ -100,8 +100,9 @@ class HatTests(unittest.TestCase):
                 patch.object(self.hat, 'yaz', return_value={'id': 'test'}), \
                 patch.object(self.hat, 'model', side_effect=RuntimeError('quota')), \
                 patch.object(self.hat, 'prompt', return_value='audit'), patch.object(self.hat, 'yayinla') as publish:
-            self.assertEqual(self.hat.calistir(), 0)
+            self.assertEqual(self.hat.calistir(), 1)
         publish.assert_not_called()
+        self.assertIn('denetci', self.hat.sonuc['hata'])
 
     def test_finalization_failure_still_releases_lock(self):
         with patch.object(self.hat, 'hazirlik', side_effect=ValueError('stop')), \
@@ -177,6 +178,46 @@ class HatTests(unittest.TestCase):
     def test_subprocess_timeout_terminates_process(self):
         with self.assertRaises(TimeoutError):
             h.calistir([sys.executable, '-c', 'import time; time.sleep(30)'], self.root, 1)
+
+    def test_cleanup_failure_does_not_mask_model_result(self):
+        real = h.tempfile.TemporaryDirectory
+        class CleanupFailure:
+            def __init__(self, *args, **kwargs):
+                self.ignore = kwargs.get('ignore_cleanup_errors', False)
+                self.path = tempfile.mkdtemp(prefix='cleanup-test-')
+            def __enter__(self):
+                return self.path
+            def __exit__(self, *args):
+                if not self.ignore:
+                    raise OSError(32, 'directory in use')
+                import shutil
+                shutil.rmtree(self.path, ignore_errors=True)
+        self.hat.config = h.oku(h.ROOT / 'otomasyon/modeller.json')
+        with patch.object(h.tempfile, 'TemporaryDirectory', CleanupFailure), \
+                patch.object(h, 'calistir', return_value='{"type":"text","part":{"text":"{}"}}\n'):
+            self.assertEqual(self.hat.model(self.hat.config['yazar'][0], 'prompt'), '{}')
+
+    def test_nvidia_adapter_uses_exact_model_and_returns_text(self):
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.read.return_value = b'{"choices":[{"message":{"content":"{\\"ok\\":true}"}}]}'
+        spec = {'ad': 'nvidia/moonshotai/kimi-k3.1-pro', 'tur': 'nvidia', 'max_tokens': 123,
+                'chat_template_kwargs': {'force_nonempty_content': True},
+                'reasoning_effort': 'medium', 'reasoning_budget': 1024}
+        with patch.dict('os.environ', {'NVIDIA_API_KEY': 'secret'}), \
+                patch.object(h.urllib.request, 'urlopen', return_value=response) as request:
+            self.assertEqual(h.nvidia_tek(spec, 'prompt'), '{"ok":true}')
+        body = json.loads(request.call_args.args[0].data)
+        self.assertEqual(body['model'], 'moonshotai/kimi-k3.1-pro')
+        self.assertEqual(body['max_tokens'], 123)
+        self.assertEqual(body['chat_template_kwargs'], {'force_nonempty_content': True})
+        self.assertEqual(body['reasoning_effort'], 'medium')
+        self.assertEqual(body['reasoning_budget'], 1024)
+        self.assertEqual(request.call_args.kwargs['timeout'], 180)
+
+    def test_nvidia_adapter_missing_key_is_provider_unavailable(self):
+        with patch.dict('os.environ', {}, clear=True), self.assertRaises(h.SaglayiciYok):
+            h.nvidia_tek({'ad': 'nvidia/test', 'tur': 'nvidia'}, 'prompt')
 
     def test_local_adapter_reuses_helper_and_limits_context_without_changing_it(self):
         helper = self.root / 'helper.py'

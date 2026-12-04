@@ -484,6 +484,62 @@ def model_json(raw):
     return data
 
 
+def nvidia_tek(spec, prompt, timeout=180):
+    """NVIDIA Build'in OpenAI uyumlu tek-metin çağrısı; anahtar yalnız süreç ortamından alınır."""
+    key_name = spec.get('api_key_env', 'NVIDIA_API_KEY')
+    key = os.environ.get(key_name)
+    if not key:
+        raise SaglayiciYok(f'{key_name} yok; NVIDIA sağlayıcısı atlandı')
+    model = spec.get('model') or str(spec['ad']).removeprefix('nvidia/')
+    base = spec.get('base_url') or os.environ.get('NVIDIA_BASE_URL', 'https://integrate.api.nvidia.com/v1')
+    payload = {
+        'model': model,
+        'messages': [{'role': 'user', 'content': prompt}],
+        'temperature': spec.get('temperature', 0.1),
+        'max_tokens': spec.get('max_tokens', 4096),
+        'stream': False,
+    }
+    if spec.get('top_p') is not None:
+        payload['top_p'] = spec['top_p']
+    # Model kartındaki isteğe bağlı NIM denetimleri yalnız ilgili modelin spec'inde
+    # açıkça verilirse taşınır; sabit benchmark ayarları ve diğer modeller değişmez.
+    if spec.get('chat_template_kwargs') is not None:
+        if not isinstance(spec['chat_template_kwargs'], dict):
+            raise ValueError('chat_template_kwargs nesne olmalı')
+        payload['chat_template_kwargs'] = spec['chat_template_kwargs']
+    for name in ('reasoning_effort', 'reasoning_budget'):
+        if spec.get(name) is not None:
+            payload[name] = spec[name]
+    request = urllib.request.Request(
+        base.rstrip('/') + '/chat/completions',
+        data=json.dumps(payload, ensure_ascii=False).encode('utf-8'),
+        headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key,
+                 'Accept': 'application/json', 'User-Agent': 'ctrl-agame-haber-hatti/1'})
+    try:
+        with urllib.request.urlopen(request, timeout=max(1, timeout)) as response:
+            data = json.load(response)
+    except urllib.error.HTTPError as exc:
+        try:
+            detail = exc.read(1200).decode('utf-8', 'replace')
+        except OSError:
+            detail = ''
+        message = f'NVIDIA HTTP {exc.code}: {detail.strip()}'
+        if exc.code == 401:
+            raise SaglayiciYok(message) from exc
+        raise RuntimeError(message) from exc
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+        raise RuntimeError(f'NVIDIA çağrısı başarısız: {exc}') from exc
+    try:
+        content = data['choices'][0]['message']['content']
+    except (KeyError, IndexError, TypeError) as exc:
+        raise RuntimeError('NVIDIA tamamlanmış metin yanıtı döndürmedi') from exc
+    if isinstance(content, list):
+        content = ''.join(part.get('text', '') for part in content if isinstance(part, dict))
+    if not isinstance(content, str) or not content.strip():
+        raise RuntimeError('NVIDIA boş metin yanıtı döndürdü')
+    return content.strip()
+
+
 def eleme_sema(value, candidates):
     decisions = value.get('kararlar')
     ids = {x['aday_id'] for x in candidates}
@@ -554,6 +610,7 @@ class Hat:
         self.yerel_secildi = False
         self.yerel_model = None
         self.yazar_saglayici = None
+        self.model_zincir_hatalari = set()
 
     @staticmethod
     def uzak_yaz_komutu(yol):
@@ -696,11 +753,16 @@ class Hat:
                 '\n</KAYNAK_VERISI_JSON>')
 
     def model(self, spec, prompt):
-        argv = [part.replace('{home}', str(pathlib.Path.home())) for part in spec['komut']]
+        argv = [part.replace('{home}', str(pathlib.Path.home())) for part in spec.get('komut', [])]
         env = temiz_ortam()
         timeout = spec.get('zaman_asimi', 180)
         if spec['tur'] == 'yerel':
             return self.komut(argv, timeout, env=env, stdin=prompt)
+        if spec['tur'] == 'nvidia':
+            remaining = self.deadline - time.monotonic()
+            if remaining <= 0:
+                hata('tur süre bütçesi doldu')
+            return nvidia_tek(spec, prompt, min(timeout, remaining))
         if spec['tur'] == 'claude':
             token = os.environ.get('CLAUDE_CODE_OAUTH_TOKEN')
             if token:
@@ -710,7 +772,9 @@ class Hat:
         if spec['tur'] == 'codex' and not (pathlib.Path.home() / '.codex/auth.json').is_file():
             raise SaglayiciYok('Codex oturumu yok; sağlayıcı atlandı')
         # Tüm bulut ajanları sır ve proje dosyaları olmayan ayrı klasörde çalışır.
-        with tempfile.TemporaryDirectory(prefix='haber-ajan-') as temp:
+        # Windows'ta sağlayıcının arka plan süreci klasörü kısa süre tutabilir; temizlik hatası
+        # başarılı model sonucunu veya asıl sağlayıcı hatasını WinError 32 ile örtmemeli.
+        with tempfile.TemporaryDirectory(prefix='haber-ajan-', ignore_cleanup_errors=True) as temp:
             sandbox = pathlib.Path(temp)
             if spec['tur'] == 'opencode':
                 # Ücretsiz servise global config/provider/auth/eklenti taşınmaz.
@@ -1064,6 +1128,8 @@ class Hat:
             self.hafiza_kaydet(url, 'al', candidate.get('on_puan'), 'haber yazıldı', 'yazar')
             return result['haber']
         neden = result['neden'] if result else 'yazar zinciri tükendi'
+        if result is None:
+            self.model_zincir_hatalari.add('yazar')
         # Model 'atla' dediyse ya da zincir model çıktısıyla tükendiyse hatırla. Ortam hatası
         # (kota, zaman aşımı, komut yok) ve kota reddi hatırlanmaz; sonraki tur yeniden denenir.
         if not kota and (result or not self.zincir_ortam):
@@ -1098,6 +1164,7 @@ class Hat:
         decisions = self.zincir('denetci', self.config['denetci'], prompt, validate, retries=0)
         oto.json_yaz(self.state / 'denetim.json', decisions)
         if decisions is None:
+            self.model_zincir_hatalari.add('denetci')
             self.sonuc['atlanan'].extend({'id': x['id'], 'neden': 'denetçi çalışmadı; denetimsiz yayın yasak'} for x in articles)
             return []
         accepted = []
@@ -1285,7 +1352,7 @@ class Hat:
             argv.append('--deneme')
         # Kilit bırakılmadan çocuk aynı sahipliği doğrular. Token stdout/argv'ye çıkmaz.
         env = temiz_ortam()
-        for key in ('CLAUDE_CODE_OAUTH_TOKEN', 'HABER_NABIZ'):
+        for key in ('CLAUDE_CODE_OAUTH_TOKEN', 'NVIDIA_API_KEY', 'NVIDIA_BASE_URL', 'HABER_NABIZ'):
             if key in os.environ:
                 env[key] = os.environ[key]
         process = subprocess.Popen(argv, cwd=self.root, env=env, stdin=subprocess.PIPE,
@@ -1335,6 +1402,9 @@ class Hat:
                 self.snapshot.koru(allowed)
                 self.yayinla(approved, token)
             self.sonuc['onaylanan'] = [x['id'] for x in approved]
+            if self.model_zincir_hatalari and not approved:
+                hata('model zinciri geçerli sonuç üretmedi (' + ', '.join(sorted(self.model_zincir_hatalari)) +
+                     '); yayın yapılmadı, tur başarısız')
         except YenidenBaslat as exc:
             if yeniden_head:
                 self.sonuc['hata'] = 'ikinci pull HEAD değişimi; yeniden başlatma döngüsü engellendi'
