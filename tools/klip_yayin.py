@@ -1707,6 +1707,11 @@ def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, 
             if not isinstance(denetim, dict) or denetim.get('onay') is not True:
                 kaynaksiz_sayisi += 1
                 continue
+            if (ayar.get('ayar') or {}).get('konusma_sosyal_ayri') and (paket.get('kisa_aciklama') or paket.get('aciklama_yazisi')):
+                sosyal_denetim = paket.get('sosyal_kaynak_denetimi')
+                if not isinstance(sosyal_denetim, dict) or sosyal_denetim.get('onay') is not True:
+                    kaynaksiz_sayisi += 1
+                    continue
         icerik = paket.get("konusma_puani")
         if type(icerik) not in (int, float) or not k["otomatik_min_konusma_puani"] <= icerik <= 10:
             dusuk_icerik_sayisi += 1

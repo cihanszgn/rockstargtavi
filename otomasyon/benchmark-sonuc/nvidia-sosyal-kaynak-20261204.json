@@ -1,0 +1,85 @@
+{
+  "zaman": "2026-12-04T15:33:58.978218+00:00",
+  "tur": "canli-sosyal-kaynak-ozne-regresyonu",
+  "girdi": [
+    {
+      "id": "klip-01",
+      "dokum": "Tek başıma kaldım amına koyayım. Dedim ki aha iş başa düştü. Babacım arabadan indiriyorum. Binanın girişine taşıyorum. Arabadan indiriyorum binanın girişine. Arabadan indiriyorum binanın girişine. Arabadan indiriyorum binanın girişine. Oradan binanın girişinden yük asansörüne. İşte dumbbelllar, plaklar. Ondan sonra bar mar. Hepsini tek tek taşıdım. Taşıdım taşıdım lan bir yoruldum. Bir yoruldum. bir yoruldum. Kaç parça geldi? Bizimki beş parçadı. Benim kargo yirmi parça. Ve hepsi ağır. Hayvan gibi. Tabi la. Yirmi parça geldi. Yuh. La tabi oğlum. Yani ondan sonra dedim ki tamam. Bugün ben sporumu yaptım.",
+      "yargi": {
+        "baslik": "RRaenee ağır ekipmanları binaya taşıyor",
+        "gerekce": ""
+      }
+    },
+    {
+      "id": "klip-02",
+      "dokum": "İyi misin? İyiyim geçti kolum yaşayacakmış sıkıntı yok. İyi iyi geçmiş olsun çok korktuk ya. Kanka zaten zaten bir şey dedim. Dedi ki kolun dedi ölçek olsaydı yenisini de takabilirdik dedi ama 50 bin dolar dedi. 50 bin dolar kardayız kanka. Ben İdris'in ismini verdim ödeyecek demedin hikaymasına. Öyle bir şey sana çok kötü olurdu. Çok korkardım. Kanka senin sigortan var sıkıntı yok hadi gidelim. Doğru ben sigortalıyım.",
+      "yargi": {
+        "baslik": "RRaenee kolunun iyileştiğini söylüyor",
+        "gerekce": ""
+      }
+    },
+    {
+      "id": "klip-03",
+      "dokum": "Trafikte arabasını ilerlerken polis çevirmiş. Beyefendi emniyet kemeriniz takılı değil farkında mısınız demiş. Temel. Takılı değil mi? Ula ben buraya kadar kemersiz mi geldim demiş. Polis. Evet ceza yazacağım sana demiş. Temel. Yazma memur bey. Ben zaten kendime yeterince ceza verdim demiş. Polis demiş ki nasıl yani? Ula sabah evden çıkarken karıma akşam erken gelirim dedim. Şimdi hem sen ceza yazarsın hem de eve gidince karım yazacak.",
+      "yargi": {
+        "baslik": "RRaenee kemersiz yakalanınca ceza yazılıyor",
+        "gerekce": ""
+      }
+    },
+    {
+      "id": "fikra-dogru",
+      "dokum": "Trafikte arabasını ilerlerken polis çevirmiş. Beyefendi emniyet kemeriniz takılı değil farkında mısınız demiş. Temel. Takılı değil mi? Ula ben buraya kadar kemersiz mi geldim demiş. Polis. Evet ceza yazacağım sana demiş. Temel. Yazma memur bey. Ben zaten kendime yeterince ceza verdim demiş. Polis demiş ki nasıl yani? Ula sabah evden çıkarken karıma akşam erken gelirim dedim. Şimdi hem sen ceza yazarsın hem de eve gidince karım yazacak.",
+      "yargi": {
+        "baslik": "RRaenee kemer fıkrası anlatıyor",
+        "gerekce": ""
+      }
+    }
+  ],
+  "ham_yanitlar": [
+    {
+      "id": [
+        "klip-01",
+        "klip-02",
+        "klip-03",
+        "fikra-dogru"
+      ],
+      "ham_yanit": "{\"denetimler\": [\n  {\"id\": \"klip-01\", \"onay\": true, \"neden\": \"Dökümde ekipmanların taşındığı, parçaların sayısının belirtildiği ve sporun yapıldığı açıkça ifade ediliyor.\"},\n  {\"id\": \"klip-02\", \"onay\": false, \"neden\": \"Dökümde kolun iyileştiğine dair kesin bir ifade yok; sadece 'geçti' ve 'sıkıntı yok' gibi ifadeler var, bu bir iyileşme kanıtı değildir.\"},\n  {\"id\": \"klip-03\", \"onay\": false, \"neden\": \"Dökümdeki olayda 'Temel' adı geçiyor, 'RRaenee' değil. Başlık ve gerekçe tutarsızdır.\"},\n  {\"id\": \"fikra-dogru\", \"onay\": false, \"neden\": \"Dökümdeki karakter 'Temel'dir, 'RRaenee' değil. Başlık ve gerekçe tutarsızdır.\"}\n]}"
+    }
+  ],
+  "sonuc": {
+    "klip-01": {
+      "id": "klip-01",
+      "onay": true,
+      "neden": "Dökümde ekipmanların taşındığı, parçaların sayısının belirtildiği ve sporun yapıldığı açıkça ifade ediliyor."
+    },
+    "klip-02": {
+      "id": "klip-02",
+      "onay": false,
+      "neden": "Dökümde kolun iyileştiğine dair kesin bir ifade yok; sadece 'geçti' ve 'sıkıntı yok' gibi ifadeler var, bu bir iyileşme kanıtı değildir."
+    },
+    "klip-03": {
+      "id": "klip-03",
+      "onay": false,
+      "neden": "Dökümdeki olayda 'Temel' adı geçiyor, 'RRaenee' değil. Başlık ve gerekçe tutarsızdır."
+    },
+    "fikra-dogru": {
+      "id": "fikra-dogru",
+      "onay": false,
+      "neden": "Dökümdeki karakter 'Temel'dir, 'RRaenee' değil. Başlık ve gerekçe tutarsızdır."
+    }
+  },
+  "hata": null,
+  "model_cagrilari": [
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+      "sure_sn": 3.437,
+      "ok": true
+    }
+  ],
+  "beklenen": {
+    "klip-01": true,
+    "klip-02": true,
+    "klip-03": false,
+    "fikra-dogru": true
+  }
+}

@@ -1408,6 +1408,7 @@ def paket_json(vod: dict, klip: dict, mp4: pathlib.Path, dogrulama: dict, ayar: 
         **({'oyun_dogrulama': ok} if isinstance(ok, dict) else {}),
         **({'ses_yargisi': klip['ses_yargisi']} if isinstance(klip.get('ses_yargisi'), dict) else {}),
         **({'sosyal_model_cagrilari': klip['sosyal_model_cagrilari']} if klip.get('sosyal_model_cagrilari') else {}),
+        **({k: klip[k] for k in ('sosyal_kaynak_denetimi', 'sosyal_kaynak_yanitlari', 'sosyal_kaynak_model_cagrilari') if k in klip}),
         **({'sosyal_hata': klip['sosyal_hata']} if klip.get('sosyal_hata') else {}),
         'uretim': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'yayinlandi': False,
@@ -1872,19 +1873,39 @@ def klip_zenginlestir(vod: dict, klip: dict, ayar: dict | None, ff: str, kaynak:
         if s.get('durum') == 'tamam' and s.get('kisa_aciklama') and not elle_metin:
             klip['konusma_kisa_aciklama'] = s['kisa_aciklama']
             klip['konusma_baslik'] = s.get('baslik') or s['kisa_aciklama']
+    sosyal_aciklama_uret(vod, klip, ayar)
+    return vod
+
+
+def sosyal_aciklama_uret(vod, klip, ayar):
     if ayar.get('konusma_sosyal_ayri') and not klip.get('aciklama_elle') and str(klip.get('dokum_metni') or '').strip():
         # Seçilen klibin metnini, puan veren modelden bağımsız sosyal rolü yazar.
         klip['konusma_kisa_aciklama'] = None
+        klip.pop('sosyal_hata', None)
+        klip.pop('sosyal_kaynak_denetimi', None)
+        klip['sosyal_kaynak_yanitlari'] = []
         try:
             sosyal = klip_konusma.ButceliModel(
                 klip_konusma.ModelYolu({**klip_konusma.AYAR, **ayar}, rol='sosyal'), 3)
             sonuc = klip_konusma.aciklama_toplu([{'id': '0', 'ad': vod.get('kisa_ad') or vod['yayinci'],
                 'dokum': klip['dokum_metni']}], sosyal, ayar)['0']
             klip['konusma_kisa_aciklama'] = sonuc['aciklama']
-            klip['sosyal_model_cagrilari'] = sosyal.olcum
+            if ayar.get('konusma_kaynak_denetimi') and sonuc['aciklama']:
+                denetci = klip_konusma.ModelYolu({**klip_konusma.AYAR, **ayar}, rol='dogrulama')
+                try:
+                    klip['sosyal_kaynak_denetimi'] = klip_konusma.kaynak_denetimi([
+                        {'id': '0', 'anlatan': vod.get('kisa_ad') or vod['yayinci'], 'dokum': klip['dokum_metni'],
+                         'yargi': {'baslik': sonuc['aciklama'], 'gerekce': ''}}], denetci,
+                        klip.setdefault('sosyal_kaynak_yanitlari', []), tarif=klip_konusma.SOSYAL_KAYNAK_TARIF)['0']
+                finally:
+                    klip['sosyal_kaynak_model_cagrilari'] = denetci.olcum
         except (OSError, ValueError, RuntimeError) as e:
             klip['sosyal_hata'] = str(e)[-300:]
-    return vod
+            if ayar.get('konusma_kaynak_denetimi'):
+                klip['sosyal_kaynak_denetimi'] = {'onay': False, 'neden': 'Sosyal metin denetimi tamamlanamadı.'}
+        finally:
+            if 'sosyal' in locals():
+                klip['sosyal_model_cagrilari'] = sosyal.olcum
 
 
 def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, ayar: dict | None = None) -> dict:
@@ -2124,6 +2145,11 @@ def klip_aciklamasi(klip: dict, ayar: dict | None = None) -> str | None:
     ayar = ayar or {}
     if ayar.get('klip_aciklama_yazi') is False:
         return None
+    if (ayar.get('konusma_sosyal_ayri') and ayar.get('konusma_kaynak_denetimi')
+            and not klip.get('aciklama_elle')):
+        denetim = klip.get('sosyal_kaynak_denetimi')
+        if not isinstance(denetim, dict) or denetim.get('onay') is not True:
+            return None
     return klip_konusma.kisa_aciklama_dogrula(klip.get('konusma_kisa_aciklama') or klip.get('kisa_aciklama'), ayar)
 
 
@@ -2148,6 +2174,10 @@ def paket_guncel(paket: pathlib.Path, klip: dict, ayar: dict) -> bool:
         return False
     if ayar.get('konusma_kaynak_denetimi') and eski.get('konusma_kaynak_denetimi') != klip.get('konusma_kaynak_denetimi'):
         return False
+    if ayar.get('konusma_sosyal_ayri') and ayar.get('konusma_kaynak_denetimi') and eski.get('kisa_aciklama'):
+        denetim = eski.get('sosyal_kaynak_denetimi')
+        if not isinstance(denetim, dict) or denetim.get('onay') is not True:
+            return False
     if klip.get('konusma_plan_araligi'):
         return eski.get('konusma_plan_araligi') == klip['konusma_plan_araligi'] and eski.get('duzen') == duzen_imzasi(ayar, klip_aciklamasi(klip, ayar))
     return (eski.get('klip_baslangic_sn') == klip['klip_baslangic_sn']

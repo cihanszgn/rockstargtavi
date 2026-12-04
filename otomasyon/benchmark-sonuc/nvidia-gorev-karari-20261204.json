@@ -145,9 +145,19 @@
   },
   "sinir": "Küçük, sentetik sabit örneklem; genel model sıralaması değildir. Gerçek girdiler, süre ve sağlayıcı hataları ayrıca izlenir. Klip kalite eşiği ve yalnız gizli yayın değişmez; başarısız rol otomatik onaysız modele düşmez.",
   "canli_klip_durumu": {
-    "durum": "tamamlanmadi",
-    "kanit": "otomasyon/benchmark-sonuc/nvidia-canli-klip-20261204.json",
-    "not": "Three real transcript batches timed out at 180 seconds under initial settings; clip selection remains provisional pending bounded reasoning and real-input validation."
+    "olculdu": "2026-12-04T15:40:28.860269+00:00",
+    "durum": "analiz-ve-kaynak-kapisi-canli; gercek-private-yukleme-bekliyor",
+    "kanitlar": [
+      "otomasyon/benchmark-sonuc/nvidia-tolunay-uretim-katmani-20261204.json",
+      "otomasyon/benchmark-sonuc/nvidia-eray-uretim-katmani-20261204.json",
+      "otomasyon/benchmark-sonuc/nvidia-rraenee-uretim-katmani-20261204.json",
+      "otomasyon/benchmark-sonuc/nvidia-jahrein-uretim-katmani-20261204.json"
+    ],
+    "not": "Tolunay 0, Eray 0 seçilen; RRaenee 3 klip üretti fakat normal private kalite eşiklerini geçmedi. Jahrein normal Ultra+Bolt üretiminde 8 içerik puanlı, 89.8/77.6 sohbet puanlı iki kaynak onaylı aday çıktı. Güncel sosyal metin denetimiyle kesim sürüyor; gerçek YouTube private yüklemesi henüz doğrulanmadı. Sosyal rolün ölçülen yanlış negatif ve bozuk JSON sınırlamaları ayrı kanıtlarda kayıtlı.",
+    "sosyal_kanitlari": [
+      "otomasyon/benchmark-sonuc/nvidia-sosyal-kaynak-20261204.json",
+      "otomasyon/benchmark-sonuc/nvidia-sosyal-kaynak-anlatici-20261204.json"
+    ]
   },
   "klip_akis_karari": {
     "zaman": "2026-12-04T14:49:42.568274+00:00",
@@ -190,5 +200,21 @@
     "diger_roller": "Haber, genel kaynak denetimi ve sosyal metin önceki bağımsız rol ölçümlerini kullanır. Kimi kalıcı varsayılan değildir.",
     "sinirlar": "Gerçek gizli YouTube yüklemesi henüz bu kararın kanıtı değildir. Kalite eşikleri, tazelik, günlük sınır ve private görünürlüğü korunur. 429 gözlemi kota panosuna yazıldı. Başarısız veya durdurulan ölçümler saklandı.",
     "kanit_hash_bicimi": "SHA256 of committed Git blob bytes (LF); working-copy CRLF conversion is excluded."
+  },
+  "canli_haber_durumu": {
+    "olculdu": "2026-12-04T15:17:47.979470+00:00",
+    "durum": "site-canli-dogrulandi; sosyal-limitleri-korundu",
+    "icerik_commit": "091999e0ccd86366e09e7f50914fa61af4bde504",
+    "kod_commit": "71190f21e",
+    "id": "apex-legends-winter-express-event-2026-12-08",
+    "url": "https://ctrl-agame.com/oyun-haberleri/apex-legends-winter-express-event-2026-12-08.html",
+    "http": 200,
+    "bayt": 34152,
+    "yerel_html_ile_ayni": true,
+    "html_sha256": "4023bf3e9574b2420b17b84243c35ee5ab9e12c3c89434ed479fae0385516c36",
+    "sosyal_is_akisi": 47361069779,
+    "sosyal_sonuc": "success; Bitti: 0 gönderi",
+    "instagram": "Bugün TR hesabında dört tamamlanmış gönderi var; günlük instagram sınırı 4. Apex sonraki uygun tura kalır; limit aşılmadı.",
+    "haber_video": "Apex otomasyon.hype 5, yapılandırılmış video.hype_esigi 6. Senaryo/Shorts/Reels adayı değildir; YouTube yükleme kanıtı sayılmaz."
   }
 }

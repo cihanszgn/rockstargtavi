@@ -294,6 +294,25 @@ class OtomatikOnay(KlipYayinTemel):
             if not expected:
                 self.assertIn('kaynak denetimi onayı yok: 1 klip', notes)
 
+    def test_otomatik_sosyal_yazi_kaynak_onayi_gerektirir(self):
+        self.hazirla()
+        cfg = ky.ayar_oku()
+        cfg.setdefault('ayar', {}).update(konusma_kaynak_denetimi=True, konusma_sosyal_ayri=True)
+        ogeler = ky.tara(self.dizin, cfg)
+        paket = ogeler[0]['paket']
+        paket['konusma_kaynak_denetimi'] = {'onay': True}
+        paket['kisa_aciklama'] = 'Eray fıkra anlatıyor'
+        for denetim, expected in ((None, 0), ({'onay': False}, 0), ({'onay': 'true'}, 0), ({'onay': True}, 1)):
+            paket['sosyal_kaynak_denetimi'] = denetim
+            selected, _ = ky.otomatik_sec(ogeler, {'ogeler': {}}, {'klip': {'otomatik_gizli': True}}, {}, '2026-11-22', cfg)
+            self.assertEqual(len(selected), expected)
+        # Metinsiz videoda olmayan bir yazının onayı aranmaz.
+        paket['kisa_aciklama'] = None
+        paket['sosyal_kaynak_denetimi'] = None
+        paket.pop('aciklama_yazisi', None)
+        selected, _ = ky.otomatik_sec(ogeler, {'ogeler': {}}, {'klip': {'otomatik_gizli': True}}, {}, '2026-11-22', cfg)
+        self.assertEqual(len(selected), 1)
+
     def test_en_yeni_yayin_once_ve_en_cok_sinirlar(self):
         self.hazirla(3)
         (secilen, _), _m = self.sec(en_cok=2)

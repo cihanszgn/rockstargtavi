@@ -1,0 +1,4406 @@
+{
+  "zaman": "2026-12-04T15:25:02.778047+00:00",
+  "tur": "normal CLI / gerçek VOD / canlı NVIDIA çağrıları",
+  "komut": "py tools/yayin_klip.py --ayar C:\\Cihan.Ai\\.scratch\\yayin-klip-nvidia-canli-20261204/ayar.json --dizin C:\\Cihan.Ai\\.scratch\\yayin-klip-nvidia-canli-20261204 kes kick:01a23cb8-7bc8-7a81-9876-e7779be2ed0f --yeniden --konusma",
+  "uretim_kodu": "951907430",
+  "not": "Ayrı çalışma dizininde mevcut ASR/WAV ve sohbet önbelleği kullanıldı. Aday odaklı tanı için konusma_tam_tarama=false, konusma_aday_parca_sn=300; canlı üretim ayarındaki tam tarama değişmedi. İçerik/sohbet/kaynak/tazelik/gizlilik eşikleri korunur. Bu kayıt genel model sıralaması değildir.",
+  "vod": {
+    "platform": "kick",
+    "vod_id": "01a23cb8-7bc8-7a81-9876-e7779be2ed0f",
+    "anahtar": "kick:01a23cb8-7bc8-7a81-9876-e7779be2ed0f",
+    "yayinci": "Eraycan",
+    "kanal": "eray",
+    "baslik": "Her münakaşanın temelinde birisinin cahilliği yatar.  !wraith",
+    "oyun": "Just Chatting",
+    "kategoriler": [
+      "Just Chatting"
+    ],
+    "sure_sn": 28137,
+    "vod_url": "https://kick.com/eray/videos/01a23cb8-7bc8-7a81-9876-e7779be2ed0f",
+    "kanal_url": "https://kick.com/eray",
+    "tarih": "2026-12-03",
+    "t0_epoch": 1796315047,
+    "t0_kaynagi": "hls_program_date_time"
+  },
+  "ayar": {
+    "klip_min_sn": 18,
+    "konusma": true,
+    "konusma_model": "large-v3-turbo",
+    "konusma_cihaz": "auto",
+    "konusma_kucuk_model": "small",
+    "konusma_aday_sayisi": 15,
+    "konusma_canli_aday_sayisi": 6,
+    "konusma_parca_sn": 300,
+    "konusma_aday_parca_sn": 300,
+    "konusma_pencere_sn": 1200,
+    "konusma_ortusme_sn": 60,
+    "konusma_toplu": true,
+    "konusma_tarama_an": 8,
+    "konusma_cagri_butcesi": 15,
+    "konusma_tam_tarama": false,
+    "konusma_agirlik_sohbet": 0.35,
+    "konusma_agirlik_icerik": 0.65,
+    "konusma_min_puan": 6.0,
+    "konusma_azami_sn": 59,
+    "konusma_yargi_model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+    "konusma_model_ayari": "otomasyon/klip-modeller.json",
+    "konusma_bulut": true,
+    "konusma_kaynak_denetimi": true,
+    "dilim_sn": 10,
+    "esik_k": 2.5,
+    "min_mesaj": 20,
+    "min_oran": 2.0,
+    "onceden_sn": 20,
+    "kuyruk_sn": 12,
+    "klip_azami_sn": 55,
+    "birlestir_sn": 30,
+    "azami_klip": 3,
+    "bas_dislama_sn": 300,
+    "son_dislama_sn": 180,
+    "son_gun": 7,
+    "min_farkli_kullanici": 25,
+    "min_emote_disi_oran": 0.25,
+    "yontem": "sinyal",
+    "klip_baslangic": "dalga",
+    "dalga_geri_oran": 0.4,
+    "dalga_geri_azami_dilim": 3,
+    "gulme_min_kisi": 6,
+    "gulme_esik_k": 2.0,
+    "gulme_min_oran": 0.15,
+    "gulme_tam_kisi": 15,
+    "gulme_tam_oran": 0.3,
+    "saskin_agirlik": 0.5,
+    "konu_min_kisi": 6,
+    "konu_min_lift": 10.0,
+    "konu_tam_kisi": 12,
+    "yayilma_min_kisi": 6,
+    "yayilma_min_uzunluk": 12,
+    "yayilma_min_kelime": 3,
+    "yayilma_konu_agirlik": 0.5,
+    "max_gurultu_oran": 0.5,
+    "min_sinyal_mesaj": 10,
+    "agirlik_gulme": 0.5,
+    "agirlik_konu": 0.3,
+    "agirlik_yogunluk": 0.2,
+    "yogunluk_tam_z": 6.0,
+    "gulme_emojileri": [
+      "😂",
+      "🤣",
+      "😹",
+      "😆"
+    ],
+    "gulme_kelimeleri": [
+      "lol",
+      "lmao",
+      "lmfao",
+      "rofl",
+      "kahkaha",
+      "gülmekten",
+      "güldüm",
+      "yırtıldım"
+    ],
+    "gulme_istisna": [
+      "kafkas"
+    ],
+    "emote_gulme": [
+      "kek",
+      "lul",
+      "icant",
+      "pepelaugh",
+      "lmao",
+      "emojilol",
+      "haha",
+      "hehe",
+      "giggle",
+      "rofl"
+    ],
+    "emote_saskin": [
+      "pog",
+      "coggers",
+      "noway",
+      "oooo",
+      "aaaa",
+      "sheesh",
+      "ayooo",
+      "caught",
+      "astonished",
+      "omg",
+      "monkaomega"
+    ],
+    "emote_gurultu": [
+      "dance",
+      "dans",
+      "clap",
+      "jam",
+      "vibe",
+      "disco",
+      "dj",
+      "edmusic",
+      "bobble",
+      "twerk",
+      "headbang",
+      "boogie",
+      "shake",
+      "hopp",
+      "gachigasm"
+    ],
+    "oy_kelimeleri": [
+      "evet",
+      "hayır",
+      "hayir",
+      "e",
+      "h",
+      "yes",
+      "no",
+      "katıl",
+      "katil",
+      "katılıyorum",
+      "katiliyorum",
+      "katıldım",
+      "katildim",
+      "çekiliş",
+      "cekilis",
+      "giveaway"
+    ],
+    "canli_min_sure_sn": 1200,
+    "canli_azami_klip": 6,
+    "canli_bekle_sn": 20,
+    "canli_min_puan": 0.0,
+    "canli_sohbet_butce_sn": 240,
+    "canli_sohbet_marj_sn": 20,
+    "duzen": "kamera",
+    "kadraj_oran": 1.2,
+    "kamera_kare_sayisi": 10,
+    "kamera_kare_genislik": 960,
+    "kamera_yuz_skor": 0.7,
+    "kamera_min_kare_orani": 0.5,
+    "kamera_kume_mesafe": 0.6,
+    "kamera_en_cok_kayma": 0.6,
+    "kamera_ikincil_orani": 0.4,
+    "kamera_en_cok_alan": 0.3,
+    "kamera_kutu_katsayi": 7.0,
+    "kamera_kenar_bandi": 0.25,
+    "kamera_sabit_yuz_std": 2.0,
+    "kamera_sabit_goreli": 0.5,
+    "kamera_kucuk_kume_orani": 0.6,
+    "kamera_kutu_oran": 1.4,
+    "kamera_kenar_ara": true,
+    "kamera_kenar_esik": 8.0,
+    "kamera_icerik_en_az_alan": 0.4,
+    "kamera_icerik_pay": 1.12,
+    "oyunlar": [],
+    "oyun_baslikta_ara": true,
+    "youtube_min_sure_sn": 300,
+    "youtube_liste_siniri": 50,
+    "youtube_heatmap_agirlik": 0.2,
+    "youtube_heatmap_min": 0.6,
+    "konusma_sosyal_ayri": true,
+    "klip_aciklama_yazi": true,
+    "klip_aciklama_stil": "B",
+    "aciklama_yasak_kelimeler": [],
+    "marka_yazi": "Komixsi",
+    "klip_paylasim_imza": "Komixsi",
+    "klip_ek_etiketler": [
+      "#Komixsi"
+    ]
+  },
+  "model_ayari": {
+    "surum": 2,
+    "kimlik": "opencode-nvidia",
+    "olcum": "otomasyon/benchmark-sonuc/nvidia-kararli-akis-klipler-20261204.json",
+    "karar": "otomasyon/benchmark-sonuc/nvidia-gorev-karari-20261204.json",
+    "roller": {
+      "klipler": [
+        {
+          "ad": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+          "tur": "nvidia",
+          "temperature": 0.1,
+          "max_tokens": 16384,
+          "stream": true,
+          "zaman_asimi": 300,
+          "ag_denemesi": 2
+        }
+      ],
+      "dogrulama": [
+        {
+          "ad": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+          "tur": "nvidia",
+          "temperature": 0.1,
+          "max_tokens": 4096,
+          "zaman_asimi": 180,
+          "ag_denemesi": 2
+        },
+        {
+          "ad": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "tur": "nvidia",
+          "temperature": 0.1,
+          "max_tokens": 4096,
+          "zaman_asimi": 180,
+          "ag_denemesi": 2
+        }
+      ],
+      "sosyal": [
+        {
+          "ad": "nvidia/minimaxai/minimax-m3.1-flash",
+          "tur": "nvidia",
+          "temperature": 0.1,
+          "max_tokens": 4096,
+          "zaman_asimi": 180,
+          "ag_denemesi": 2
+        },
+        {
+          "ad": "nvidia/stepfun-ai/step-5-preview",
+          "tur": "nvidia",
+          "temperature": 0.1,
+          "max_tokens": 4096,
+          "zaman_asimi": 180,
+          "ag_denemesi": 2
+        }
+      ]
+    }
+  },
+  "kaynak_analiz_sha256": "40f3848e03ca802955b17733892575ca2f74e783e3a91a2cf1a1f03ee85e1c43",
+  "durum": "açık",
+  "sure_sn": 297.328,
+  "adaylar": [
+    {
+      "zirve_sn": 1020,
+      "klip_baslangic_sn": 990.0,
+      "klip_bitis_sn": 1042.0,
+      "sonuc": "içerik vetosu",
+      "yargi": {
+        "puan": 0,
+        "anlasilir": false,
+        "gerekce": "Toplu yargıda bağımsız olay bulunmadı."
+      },
+      "pencere_dokumu": [
+        {
+          "bas": 976.12,
+          "bit": 976.62,
+          "metin": "Vallahi bak.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 981.15,
+          "bit": 982.23,
+          "metin": "Vallahi inanılmaz.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 984.17,
+          "bit": 986.05,
+          "metin": "aboneler yiyor mu he",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 990.85,
+          "bit": 991.83,
+          "metin": "onu ayarlamışlar mı",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 994.15,
+          "bit": 995.91,
+          "metin": "abone olur mu o",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 998.5,
+          "bit": 999.04,
+          "metin": "zaman abone ol",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 1002.44,
+          "bit": 1008.34,
+          "metin": "abone olun aga bekliyorum 5 tane abone bekliyorum şu an beni kulağını ısırdı mı ben değil",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 1011.14,
+          "bit": 1016.24,
+          "metin": "tarajını izleyenler monki kullanıp tehlikeler yapacak bir şey yok amona koyayım burayı da selçuk tv'ye çevirdiniz ya",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 1019.69,
+          "bit": 1028.97,
+          "metin": "hayır her şeyi de nasıl anlatılır yani bir çözümünüz de var amona koyayım yani her şeyin nasıl illegalini bulabiliyorsunuz ya",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 1033.55,
+          "bit": 1034.34,
+          "metin": "Vallahi inanılmaz.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1036.02,
+          "bit": 1037.18,
+          "metin": "Hayır bir şey kaldı.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1037.6,
+          "bit": 1039.0,
+          "metin": "Hayır ben tanıtımını izleyeceğim.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1039.12,
+          "bit": 1039.78,
+          "metin": "Sakin olun bir ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1039.9,
+          "bit": 1040.0,
+          "metin": "Dur.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1040.72,
+          "bit": 1041.26,
+          "metin": "Tükürdüm.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1042.42,
+          "bit": 1044.44,
+          "metin": "Bu aptallar da yine toplanmış mı buraya?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1048.3,
+          "bit": 1048.94,
+          "metin": "Yok bu değil dur.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1050.5,
+          "bit": 1051.72,
+          "metin": "Nerede bunun canlı yayını?",
+          "tam": true,
+          "bas_tam": true
+        }
+      ]
+    },
+    {
+      "zirve_sn": 1670,
+      "klip_baslangic_sn": 1500.0,
+      "klip_bitis_sn": 1555.0,
+      "sonuc": "kaynak vetosu",
+      "yargi": {
+        "puan": 7,
+        "gerekce": "Yayında spora gideceğini söyleyip kapatırken chat onu yayında görür, yalanı aniden açığa çıkar.",
+        "anlasilir": true,
+        "bas_cumle": 63,
+        "son_cumle": 74,
+        "baslik": "Eray spora gideceğini söyleyip yayında kalırken chat tarafından yakalanıyor.",
+        "kisa_aciklama": "Eray spora giderken yayında yakalanıyor",
+        "bas_sn": 1636.1,
+        "bit_sn": 1667.17
+      },
+      "denetim": {
+        "id": "1",
+        "onay": false,
+        "neden": "Yargı, 'adamlar beni burada gördüğü için spora niye gitmez?' gibi bir çıkarım yapıyor; bu, dökümdeki 'yayını kapatırken spora gideceğim deyip kapattım da adamlar beni burada gördüğü için spora niye gitmez?' cümlesinden öte bir sebep-sonuç varsayımıdır."
+      },
+      "pencere_dokumu": [
+        {
+          "bas": 1486.56,
+          "bit": 1488.72,
+          "metin": "Hayatımda bu kadar savunmasız olduğumu hatırlamıyorum bak.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1489.16,
+          "bit": 1490.52,
+          "metin": "Ama bağırttırmalar hoşuna gitmedi mi?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1490.7,
+          "bit": 1492.44,
+          "metin": "Ya sonra bak arkadaşlar şimdi şöyle.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1493.48,
+          "bit": 1495.1,
+          "metin": "Acı sonrasında güzel oluyor.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1495.74,
+          "bit": 1496.26,
+          "metin": "Evet evet.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1496.4,
+          "bit": 1497.86,
+          "metin": "O güzeliz.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1498.06,
+          "bit": 1499.1,
+          "metin": "Ama o an kötü.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1500.08,
+          "bit": 1500.92,
+          "metin": "Çığlık atıyorsun.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1501.12,
+          "bit": 1503.8,
+          "metin": "Mesela ben kafama iğne vuruyorlar şu an PRP'de.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1504.18,
+          "bit": 1505.86,
+          "metin": "Çok acıyor mesela o vururken.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1506.36,
+          "bit": 1508.26,
+          "metin": "Sonra o acı güzelmiş.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1508.36,
+          "bit": 1509.98,
+          "metin": "O ama şey varmış onun.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1511.2,
+          "bit": 1512.24,
+          "metin": "Açıklaması varmış bunun.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1512.24,
+          "bit": 1515.52,
+          "metin": "seni öldürmeyen şey güçlendirir gibi anladın mı?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1515.66,
+          "bit": 1519.08,
+          "metin": "şey dimi Eray girerken acıyor sonra zevk veriyor nasıl ya?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1519.74,
+          "bit": 1543.9,
+          "metin": "hayır öyle değil ben öyle bir şey demedim ki öyle bir şey demedim ben sonrasını ben sonrasını dedim yani bunu he ne bileyim iğneye sokup acı ödedim ya ben de öyle anladım ben arkadan iğne yerken zevk alıyorum umarım arkadan inşallah yani iğne yiyosundur sadece neyse biz karışmayalım onlara Şimdi ben sizin özel hayatınızı sormuyorum arkadaşlar burada.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1543.98,
+          "bit": 1546.38,
+          "metin": "Ben kendi yaşadığım deneyimleri size anlatıyorum.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1546.94,
+          "bit": 1548.82,
+          "metin": "Ben arkadan uzun zamandır iğne yemedim.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1550.88,
+          "bit": 1551.72,
+          "metin": "Onu söyleyeyim.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1552.02,
+          "bit": 1552.96,
+          "metin": "Ben özledim.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1554.1,
+          "bit": 1555.16,
+          "metin": "Arkadan bayağı da iğne yemedim.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1555.22,
+          "bit": 1558.06,
+          "metin": "Ama o arkadan iğne vurulduğu zaman hoşuma gitmiyor pek.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1558.22,
+          "bit": 1559.16,
+          "metin": "Şey hoşuma gitmiyor yani.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1559.82,
+          "bit": 1561.88,
+          "metin": "Vuruyor böyle bir o yakıyor ya orası.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1561.96,
+          "bit": 1562.48,
+          "metin": "O kötü oluyor.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1563.72,
+          "bit": 1566.82,
+          "metin": "Peki Eray mesela şimdi sen B12 aldın değil mi hiç?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1566.94,
+          "bit": 1567.46,
+          "metin": "Almışsındır.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1567.54,
+          "bit": 1569.0,
+          "metin": "Şu an alıyorum yani.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1569.18,
+          "bit": 1570.8,
+          "metin": "Bayağı düşükmüş bu arada benim B12'nin.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1570.8,
+          "bit": 1573.3,
+          "metin": "Peki doktora gitmeden önce temizleyerek mi gidiyorsunuz?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1573.94,
+          "bit": 1575.76,
+          "metin": "Yok B12 öyle almıyorum ama ben şey.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1576.06,
+          "bit": 1576.92,
+          "metin": "İlaç olarak.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1578.94,
+          "bit": 1580.08,
+          "metin": "Ağızdan alıyorsun yani.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1580.08,
+          "bit": 1581.08,
+          "metin": "Evet ağızdan alacağım.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1583.24,
+          "bit": 1584.76,
+          "metin": "Arkadan alanlar da var da o yüzden.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1585.72,
+          "bit": 1587.36,
+          "metin": "Ama en sağlıklısı iğne değil mi?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1587.98,
+          "bit": 1588.76,
+          "metin": "Arkadan almak.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1588.86,
+          "bit": 1589.02,
+          "metin": "Arkadan.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1589.84,
+          "bit": 1591.06,
+          "metin": "Bence öyledir direkt.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1591.82,
+          "bit": 1592.12,
+          "metin": "Giriyor ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1592.9,
+          "bit": 1593.12,
+          "metin": "Tamam.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1593.54,
+          "bit": 1594.06,
+          "metin": "İçine içliyor.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1594.26,
+          "bit": 1595.36,
+          "metin": "Arkadan alırız öyleyse.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1596.2,
+          "bit": 1597.2,
+          "metin": "Ne diyorsun ya?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1597.42,
+          "bit": 1597.98,
+          "metin": "Selamun Aleyküm.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1598.64,
+          "bit": 1599.6,
+          "metin": "Selamun Aleyküm Selam.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1600.8,
+          "bit": 1601.46,
+          "metin": "Ne diyorsun oğlum?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1602.68,
+          "bit": 1604.34,
+          "metin": "Ya çok yanlış anlaşılır o zaman ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1606.22,
+          "bit": 1607.16,
+          "metin": "Allah Allah.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1607.76,
+          "bit": 1608.18,
+          "metin": "Bir dakika.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1608.32,
+          "bit": 1610.22,
+          "metin": "Oğlum bir selam vereyim dedim ama.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1612.1,
+          "bit": 1613.26,
+          "metin": "Bir dakika.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1613.46,
+          "bit": 1615.02,
+          "metin": "Oral yola dediğimiz ilaç değil mi arayayım?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1615.28,
+          "bit": 1615.86,
+          "metin": "İlaç.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1616.26,
+          "bit": 1616.94,
+          "metin": "Siz ne anladınız?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1617.18,
+          "bit": 1617.46,
+          "metin": "Evet.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1620.22,
+          "bit": 1620.74,
+          "metin": "Elman bir şey.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1622.74,
+          "bit": 1623.32,
+          "metin": "Konuşacağım.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1623.72,
+          "bit": 1624.72,
+          "metin": "Elmam iyiyim konuşacağım.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1627.8,
+          "bit": 1631.3,
+          "metin": "Spora gideceğim zaten de şu an bir spor planı çıkartıyorum.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1632.54,
+          "bit": 1633.5,
+          "metin": "Öyle gideceğim.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1633.66,
+          "bit": 1634.62,
+          "metin": "Sana sormak istiyorum.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1634.62,
+          "bit": 1635.8,
+          "metin": "Programsız gidilmez.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1636.1,
+          "bit": 1642.36,
+          "metin": "Kanka yayını kapatırken spora gideceğim deyip kapattım da adamlar beni burada gördüğü için spora niye gitmez?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1642.92,
+          "bit": 1646.48,
+          "metin": "Çette baktım yani Kanka CTRL'e F atar mısın?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1648.95,
+          "bit": 1650.53,
+          "metin": "Baran spor yaz yan yana.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1651.39,
+          "bit": 1653.03,
+          "metin": "Baran sen programı kıladır mısın?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1653.51,
+          "bit": 1654.29,
+          "metin": "Kanka yok.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1656.53,
+          "bit": 1657.93,
+          "metin": "Allah çarpsın vardım.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1657.95,
+          "bit": 1659.85,
+          "metin": "Ya siktir git amına kudum hastası ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1660.29,
+          "bit": 1662.29,
+          "metin": "Kanka bak ekran kural çarpsın.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1662.31,
+          "bit": 1663.21,
+          "metin": "Ya hadi yalancı ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1663.49,
+          "bit": 1664.21,
+          "metin": "Yalancı oğlum ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1664.21,
+          "bit": 1664.95,
+          "metin": "ilgi için ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1665.25,
+          "bit": 1667.17,
+          "metin": "Vallahi billahi var.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1667.33,
+          "bit": 1669.51,
+          "metin": "İlgi için olsa ilgi için derim ki ben.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1670.51,
+          "bit": 1671.15,
+          "metin": "Allah Allah.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1671.77,
+          "bit": 1672.61,
+          "metin": "Ben spora gittim.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1673.61,
+          "bit": 1674.45,
+          "metin": "Ben gittim ha.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1674.55,
+          "bit": 1675.33,
+          "metin": "Ben de birazdan gideceğim.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1675.57,
+          "bit": 1675.85,
+          "metin": "İnceleyelim.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1676.05,
+          "bit": 1676.59,
+          "metin": "Bu ne?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1679.51,
+          "bit": 1681.45,
+          "metin": "Dünyanın farklı ülkenin hapishane ücretleri.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1683.39,
+          "bit": 1684.03,
+          "metin": "Yaşarım.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1684.77,
+          "bit": 1685.41,
+          "metin": "Yaşarım.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1686.97,
+          "bit": 1687.61,
+          "metin": "Yaşamam.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 1688.63,
+          "bit": 1689.27,
+          "metin": "Yaşamam.",
+          "tam": true,
+          "bas_tam": true
+        }
+      ]
+    },
+    {
+      "zirve_sn": 2490,
+      "klip_baslangic_sn": 2440.0,
+      "klip_bitis_sn": 2495.0,
+      "sonuc": "içerik vetosu",
+      "yargi": {
+        "puan": 0,
+        "anlasilir": false,
+        "gerekce": "Toplu yargıda bağımsız olay bulunmadı."
+      },
+      "pencere_dokumu": [
+        {
+          "bas": 2427.3,
+          "bit": 2427.66,
+          "metin": "Ooo.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2428.46,
+          "bit": 2429.18,
+          "metin": "Doğru mu haber?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2430.92,
+          "bit": 2432.56,
+          "metin": "Doğrudur o büyük ihtimalle ha.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2434.26,
+          "bit": 2435.18,
+          "metin": "Yakışmadı abi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2436.04,
+          "bit": 2436.96,
+          "metin": "Oyun haberleri bu kadar.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2437.62,
+          "bit": 2438.06,
+          "metin": "Yakışmadı.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2439.19,
+          "bit": 2441.44,
+          "metin": "Yine birine iftira attık dur bakalım bir.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2444.76,
+          "bit": 2445.63,
+          "metin": "Bu kim ya?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2446.89,
+          "bit": 2447.59,
+          "metin": "Hobbit.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2447.59,
+          "bit": 2448.69,
+          "metin": "Hobbit mi?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2448.85,
+          "bit": 2449.35,
+          "metin": "Ne zaman bu?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2452.39,
+          "bit": 2452.87,
+          "metin": "Kangalos.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2454.21,
+          "bit": 2455.33,
+          "metin": "Şey değil miydi bu?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2455.47,
+          "bit": 2456.65,
+          "metin": "Şu güzelim eve var ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2456.79,
+          "bit": 2458.09,
+          "metin": "Hiç yakışmamışlar ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2460.15,
+          "bit": 2461.95,
+          "metin": "Şu güzelim eve harbiden hiç gitmemişler.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2461.95,
+          "bit": 2463.03,
+          "metin": "Bir şey söyleyeyim mi?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2463.23,
+          "bit": 2465.83,
+          "metin": "Ben o evde total hepsinden daha fazla kaldım.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2467.61,
+          "bit": 2468.23,
+          "metin": "Harbi lan.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2470.93,
+          "bit": 2472.71,
+          "metin": "Bak yine başladık aman okuyum dur.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2473.57,
+          "bit": 2474.55,
+          "metin": "Oğlum bunlar yalan yalan.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2476.09,
+          "bit": 2476.57,
+          "metin": "Ekiple.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2478.09,
+          "bit": 2479.45,
+          "metin": "İstanbul Ayberk",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 2484.36,
+          "bit": 2486.28,
+          "metin": "Oğlum buna altı ay mı oldu?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2491.84,
+          "bit": 2500.32,
+          "metin": "Niyazi'ye bak Niyazi'de kiralı Kolay Evet Eskiden nereye eskiden ne Kanka ben böyle yapıyorum",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 2502.34,
+          "bit": 2505.12,
+          "metin": "Olmuş olması lazım şu an Ayberk'ın düştüğünde ne?",
+          "tam": true,
+          "bas_tam": true
+        }
+      ]
+    },
+    {
+      "zirve_sn": 2590,
+      "klip_baslangic_sn": 2570.0,
+      "klip_bitis_sn": 2625.0,
+      "sonuc": "içerik vetosu",
+      "yargi": {
+        "puan": 0,
+        "anlasilir": false,
+        "gerekce": "Toplu yargıda bağımsız olay bulunmadı."
+      },
+      "pencere_dokumu": [
+        {
+          "bas": 2553.74,
+          "bit": 2565.54,
+          "metin": "Olan Bona'nın göbeği olmayı Oğlum ben kilo aldım Evet kilo aldım 6 ay önce zayıfmışım ben harbiden Oğlum bu nasıl oldu lan Normalde hep geçmişliklerde kilolu olmam lazımdı benim",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 2568.14,
+          "bit": 2585.24,
+          "metin": "Ama gerçi arkadaşlar ben şimdi saç ektim onu yaptım bunu yaptım ya Kaç kilo aldım şimdi geri başladım işte Yine yine geldi Ya bu halimizden iyiyiz ama yani nerde o Sercan'ın saçları Sercan'ın saçları Nasıl yapacağız?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2588.08,
+          "bit": 2589.3,
+          "metin": "Çed nereye gidiyorsun?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2590.02,
+          "bit": 2590.72,
+          "metin": "Lan bu nereye?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2592.28,
+          "bit": 2596.4,
+          "metin": "Lan gerçekmiş bu anlına koyayım Biraz oynaksana.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2599.0,
+          "bit": 2599.9,
+          "metin": "Çekirdek kola dedi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2600.06,
+          "bit": 2601.18,
+          "metin": "Yemin ediyorum çekirdek kola dedi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2601.36,
+          "bit": 2602.22,
+          "metin": "Koş bime.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2602.76,
+          "bit": 2603.96,
+          "metin": "Sen küçük kim burada?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2605.22,
+          "bit": 2606.46,
+          "metin": "Oğlum tamam lan.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2606.88,
+          "bit": 2607.24,
+          "metin": "Tamam lan.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2611.21,
+          "bit": 2612.41,
+          "metin": "Allah Allah.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2613.25,
+          "bit": 2613.89,
+          "metin": "Tamam ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2615.73,
+          "bit": 2617.09,
+          "metin": "Oğlum tatlıymışım ki.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2617.39,
+          "bit": 2618.71,
+          "metin": "Koş bime.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2622.46,
+          "bit": 2623.64,
+          "metin": "Şunu kaldır Aybo.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2624.66,
+          "bit": 2625.36,
+          "metin": "Şu videoyu kaldır.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2627.16,
+          "bit": 2627.7,
+          "metin": "Sen küçük kim?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2628.26,
+          "bit": 2629.12,
+          "metin": "Çekirdek kola yapıyoruz.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2633.44,
+          "bit": 2634.1,
+          "metin": "Ne ya?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2634.26,
+          "bit": 2635.5,
+          "metin": "Aynı ekip bir daha mı ya?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2635.82,
+          "bit": 2637.48,
+          "metin": "Yok abi yeter, aynı şakaları yapmayın artık.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 2637.6,
+          "bit": 2638.3,
+          "metin": "Bitti artık o şakaları.",
+          "tam": true,
+          "bas_tam": true
+        }
+      ]
+    },
+    {
+      "zirve_sn": 3180,
+      "klip_baslangic_sn": 3030.0,
+      "klip_bitis_sn": 3085.0,
+      "sonuc": "içerik vetosu",
+      "yargi": {
+        "puan": 0,
+        "anlasilir": false,
+        "gerekce": "Toplu yargıda bağımsız olay bulunmadı."
+      },
+      "pencere_dokumu": [
+        {
+          "bas": 3016.92,
+          "bit": 3018.0,
+          "metin": "Yapay zekaydı o bak.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3018.06,
+          "bit": 3018.64,
+          "metin": "Ulan abi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3019.46,
+          "bit": 3022.18,
+          "metin": "Bundan sonra dur abi sus abi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3022.26,
+          "bit": 3022.4,
+          "metin": "Dur abi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3022.72,
+          "bit": 3024.76,
+          "metin": "Bi ağzını diktir git abi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3025.3,
+          "bit": 3028.32,
+          "metin": "Baban kısır olaydı da sen olmasaydın abi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3028.66,
+          "bit": 3029.82,
+          "metin": "Bundan sonra dur abi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3029.82,
+          "bit": 3030.14,
+          "metin": "Bundan sonra dur abi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3030.5,
+          "bit": 3031.06,
+          "metin": "Sus abi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3031.56,
+          "bit": 3033.64,
+          "metin": "Bi ağzını diktir git abi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3034.24,
+          "bit": 3034.56,
+          "metin": "Aa yok.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3034.72,
+          "bit": 3035.86,
+          "metin": "Bi ağzını diktir git abi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3036.12,
+          "bit": 3037.0,
+          "metin": "Kaldırmış he.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3037.4,
+          "bit": 3037.58,
+          "metin": "Ne",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 3044.97,
+          "bit": 3045.53,
+          "metin": "çıkmış.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3045.89,
+          "bit": 3046.29,
+          "metin": "Tur abinin.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3047.53,
+          "bit": 3047.97,
+          "metin": "Neydi",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 3060.42,
+          "bit": 3061.08,
+          "metin": "diğer şarkı.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3062.8,
+          "bit": 3063.48,
+          "metin": "Ne",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 3088.7,
+          "bit": 3089.38,
+          "metin": "abiciğim.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3089.48,
+          "bit": 3089.88,
+          "metin": "Weekend.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3090.02,
+          "bit": 3090.58,
+          "metin": "Yok.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3090.58,
+          "bit": 3114.74,
+          "metin": "İşte bekle dur dur bir dakika bu şarkıyı dinlemeden Yine geldi abi Yo yo aynı olaya dönüyor Niye abi Tur abi o şarkı yapınca sıkıntı oluyor da weekend millete yok orda siktim burda siktim deyince sıkıntı yok mu Aç abi bilinçlenelim aç Neydi o şarkının adı ya Herhangi bir şarkısı Hayır o en fenası amına koyayım He",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 3118.48,
+          "bit": 3121.64,
+          "metin": "Konu yine dönüp dolaşıp nere geldi amına koyayım sonsuz döngüdeyiz",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 3135.22,
+          "bit": 3135.8,
+          "metin": "Şiş dedi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3149.46,
+          "bit": 3150.2,
+          "metin": "Şiş dedi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3152.36,
+          "bit": 3154.52,
+          "metin": "Baba ne diyoin yaa Vikent",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 3157.33,
+          "bit": 3160.31,
+          "metin": "Allahım sen beni affet bunu dinledim için tövbe tövbe",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 3162.07,
+          "bit": 3164.35,
+          "metin": "Kardeşim sıkıntılarım var yazmış Evet",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 3175.97,
+          "bit": 3177.37,
+          "metin": "Eee bir şey söyleyebilir miyim?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3177.43,
+          "bit": 3177.81,
+          "metin": "Ney?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3178.31,
+          "bit": 3179.79,
+          "metin": "Apşırdım Nasıl apşırma lan?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3179.81,
+          "bit": 3180.99,
+          "metin": "Nasıl apşırma lan?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3181.17,
+          "bit": 3181.59,
+          "metin": "Olum apşırma",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 3183.43,
+          "bit": 3192.73,
+          "metin": "Açıo diye bir ses geldi Hep beraber set hep beraber Hep beraber de ben bir şey söyleyeceğim abi Bu şarkıyı ben şu an mesela bir daha açsam Sıkıntı olur mu erişim engelli yemiş bir şarkı?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3192.73,
+          "bit": 3193.63,
+          "metin": "Bence açma.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3193.91,
+          "bit": 3195.35,
+          "metin": "Bence açma.",
+          "tam": true,
+          "bas_tam": true
+        }
+      ]
+    },
+    {
+      "zirve_sn": 3280,
+      "klip_baslangic_sn": 3210.0,
+      "klip_bitis_sn": 3265.0,
+      "sonuc": "kaynak vetosu",
+      "yargi": {
+        "puan": 7,
+        "gerekce": "Küfürlü şarkı sözlerini okuyup 'Sex day' diye sınıflandırması ve 'takılıyor' itirafı komik bir an yaratıyor.",
+        "anlasilir": true,
+        "bas_cumle": 4,
+        "son_cumle": 8,
+        "baslik": "Eray küfürlü şarkı sözlerini mizahi bulup 'Sex day' diye özetliyor.",
+        "kisa_aciklama": "Eray küfürlü şarkı sözlerini mizahi buluyor",
+        "bas_sn": 3275.48,
+        "bit_sn": 3293.04
+      },
+      "denetim": {
+        "id": "5",
+        "onay": false,
+        "neden": "Yargı, küfürlü şarkı sözlerini mizahi bulduğunu iddia ediyor ancak küfürün tek başına espri kanıtı olmadığı ve sadece sözlerin aktarıldığı görülüyor; 'Sex day' sınıflandırması varsayımdır."
+      },
+      "pencere_dokumu": [
+        {
+          "bas": 3231.95,
+          "bit": 3232.91,
+          "metin": "Güzel olmuş abi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3234.13,
+          "bit": 3235.07,
+          "metin": "Harbi güzel olmuş.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3245.42,
+          "bit": 3248.86,
+          "metin": "Play with her boobs She has to",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 3253.6,
+          "bit": 3273.38,
+          "metin": "Eat one Eat one Eat one If you don't eat pussy You won't get one Yemeseydi Spotify Reboot'ta Bone'nin birinci şarkısı bu Bence Bone bunu var ya deri gibi dinliyordur Hakkı olsun Dera izliyor Aşıl Tron'un şarkısına tepki Bir yıl önce Bir daha verecek mi reaksiyon",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 3275.48,
+          "bit": 3282.8,
+          "metin": "Şarkı yorumu Ulan ağzıma takıldı ya Monday, Tongue day, Wet day, Thursdays Bu arada harbiden bir şey söyleyeyim mi?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3284.58,
+          "bit": 3287.06,
+          "metin": "Bence itiraf edelim benim de ağzıma takılmıştı.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3287.26,
+          "bit": 3290.04,
+          "metin": "Sex day Harbi Takılıyor mu?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3290.24,
+          "bit": 3290.9,
+          "metin": "Takılıyor abi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 3291.48,
+          "bit": 3293.04,
+          "metin": "Şimdi yalan yok takılıyor yani.",
+          "tam": true,
+          "bas_tam": true
+        }
+      ]
+    },
+    {
+      "zirve_sn": 4210,
+      "klip_baslangic_sn": 4160.0,
+      "klip_bitis_sn": 4215.0,
+      "sonuc": "kaynak vetosu",
+      "yargi": {
+        "puan": 6,
+        "gerekce": "Yarışmacı havuz görevinde düşüşüne canlı ve heyecanlı reaksiyon veriyor.",
+        "anlasilir": true,
+        "bas_cumle": 8,
+        "son_cumle": 15,
+        "baslik": "Eray yarışmacı Sedat'ın havuzdan kötü düşüşüne şok oluyor.",
+        "kisa_aciklama": null,
+        "bas_sn": 4161.22,
+        "bit_sn": 4179.44
+      },
+      "denetim": {
+        "id": "6",
+        "onay": false,
+        "neden": "Yargı, 'canlı ve heyecanlı reaksiyon' olduğunu belirtiyor ancak bu, sadece 'Aha!', 'Geldi!', 'Sedat düştü!' gibi kısa ifadelerle kanıtlanamaz; görsel/duygusal durum varsayımı vardır."
+      },
+      "pencere_dokumu": [
+        {
+          "bas": 4146.16,
+          "bit": 4148.32,
+          "metin": "Oğlum oğlum ben sadece babamın oğluyum he.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4148.8,
+          "bit": 4149.82,
+          "metin": "Ben sana söyleyeyim.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4150.08,
+          "bit": 4150.94,
+          "metin": "Dünki çocuksun.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4151.3,
+          "bit": 4152.2,
+          "metin": "Küfür oldu ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4152.22,
+          "bit": 4153.34,
+          "metin": "Dünki çocuksun daha ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4153.34,
+          "bit": 4155.34,
+          "metin": "Böyle sporcu mu olur ya?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4156.14,
+          "bit": 4158.96,
+          "metin": "Bıraksın bu işleri ya!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4159.5,
+          "bit": 4160.78,
+          "metin": "Serhat Akın mı?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4161.22,
+          "bit": 4162.08,
+          "metin": "Aha!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4163.62,
+          "bit": 4164.44,
+          "metin": "Geldi!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4165.0,
+          "bit": 4165.46,
+          "metin": "Atla!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4166.18,
+          "bit": 4169.1,
+          "metin": "Aynı anda havuzdan çıktılar, iyi kalkalar geliyor!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4170.02,
+          "bit": 4171.44,
+          "metin": "Sedat düştü!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4171.48,
+          "bit": 4172.6,
+          "metin": "Sedat kötü düştü!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4175.92,
+          "bit": 4178.5,
+          "metin": "Ya işte böyle olur!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4179.36,
+          "bit": 4179.44,
+          "metin": "Ya!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4179.44,
+          "bit": 4180.46,
+          "metin": "Burdur",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 4182.19,
+          "bit": 4182.47,
+          "metin": "olur mu?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4182.71,
+          "bit": 4182.89,
+          "metin": "Burdur.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4183.39,
+          "bit": 4183.95,
+          "metin": "Evet.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4184.31,
+          "bit": 4184.43,
+          "metin": "Burdur.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4185.91,
+          "bit": 4186.77,
+          "metin": "Kaldı ya ödem.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4188.35,
+          "bit": 4189.07,
+          "metin": "Gereksiz bir şey.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4189.41,
+          "bit": 4190.45,
+          "metin": "Yapma işte ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4190.79,
+          "bit": 4191.51,
+          "metin": "Yapma işte ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4192.37,
+          "bit": 4193.17,
+          "metin": "Buruşma *** sen.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4193.97,
+          "bit": 4194.73,
+          "metin": "Buruşma *** sen.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4194.73,
+          "bit": 4195.77,
+          "metin": "Buruşma *** sen.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4200.62,
+          "bit": 4202.72,
+          "metin": "Oğlum bugün hep kavga mı çıkmış?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4204.44,
+          "bit": 4206.16,
+          "metin": "Vay ay Tugan abiye bak.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4208.72,
+          "bit": 4210.0,
+          "metin": "Tugan abi ortalığı karıştır.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4210.08,
+          "bit": 4210.7,
+          "metin": "Tugan abi yapıyor.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4211.0,
+          "bit": 4211.34,
+          "metin": "Bak bak.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4223.25,
+          "bit": 4229.95,
+          "metin": "beni bırakın beni bırakın gel buraya",
+          "tam": false,
+          "bas_tam": true
+        }
+      ]
+    },
+    {
+      "zirve_sn": 4540,
+      "klip_baslangic_sn": 4510.0,
+      "klip_bitis_sn": 4562.0,
+      "sonuc": "içerik vetosu",
+      "yargi": {
+        "puan": 0,
+        "anlasilir": false,
+        "gerekce": "Toplu yargıda bağımsız olay bulunmadı."
+      },
+      "pencere_dokumu": [
+        {
+          "bas": 4495.9,
+          "bit": 4497.22,
+          "metin": "Yalancı sensin sen, sen.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4497.48,
+          "bit": 4500.02,
+          "metin": "Sen bu çocuğa küfür ettin, kabul etmedin.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4500.1,
+          "bit": 4501.16,
+          "metin": "Yalancı sensin, sen.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4501.94,
+          "bit": 4503.08,
+          "metin": "Doğru etti, biz duyduk.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4507.06,
+          "bit": 4508.34,
+          "metin": "Nade mi kavgülüyor şu an?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4510.26,
+          "bit": 4511.58,
+          "metin": "Geç o zaman işe ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4511.68,
+          "bit": 4513.98,
+          "metin": "Ya sen de bırak yalakalık yapma onu yerine ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4514.46,
+          "bit": 4516.96,
+          "metin": "Sen de yalakalık yalakalık yalakalık yalakalık yalakalık yalakalık yalakalık yalakalık.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4516.96,
+          "bit": 4519.44,
+          "metin": "Ben kimeyle kalp yapıyormuşum?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4523.73,
+          "bit": 4525.69,
+          "metin": "Kimeyle kalp yapıyormuşum?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4525.97,
+          "bit": 4527.71,
+          "metin": "Ben kimeyle kalp yapıyormuşum?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4528.21,
+          "bit": 4528.45,
+          "metin": "Kimeyle kalp yapıyormuşum?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4528.45,
+          "bit": 4529.17,
+          "metin": "Ben siz mi?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4529.73,
+          "bit": 4531.33,
+          "metin": "Kimeyle kalp yapıyormuşum?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4531.49,
+          "bit": 4532.45,
+          "metin": "Kimeyle kalp yapıyormuşum?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4534.55,
+          "bit": 4534.71,
+          "metin": "Ooo!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4535.99,
+          "bit": 4536.71,
+          "metin": "Şşş!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4536.73,
+          "bit": 4537.39,
+          "metin": "Bir şey söyleyeceğim!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4538.63,
+          "bit": 4538.75,
+          "metin": "Hayır!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4540.21,
+          "bit": 4541.41,
+          "metin": "Sen kime...",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4541.41,
+          "bit": 4541.77,
+          "metin": "diyorsun?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4542.13,
+          "bit": 4543.09,
+          "metin": "Bak!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4544.89,
+          "bit": 4545.57,
+          "metin": "Kime...",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4545.57,
+          "bit": 4546.23,
+          "metin": "diyorsun sen?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4547.19,
+          "bit": 4547.75,
+          "metin": "Bak!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4547.75,
+          "bit": 4548.89,
+          "metin": "Ağzına açmıyorum.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4552.9,
+          "bit": 4554.92,
+          "metin": "Sen adam ol ilk önce adam Adem.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4555.32,
+          "bit": 4556.52,
+          "metin": "Söylediği lafı koruma.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4556.64,
+          "bit": 4557.24,
+          "metin": "Adam ol adam.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4560.13,
+          "bit": 4561.87,
+          "metin": "Adamsan gel buraya adamsan.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4562.15,
+          "bit": 4562.81,
+          "metin": "Öyle bir şey yok.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4563.65,
+          "bit": 4564.07,
+          "metin": "Öyle bir şey yok.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4564.55,
+          "bit": 4565.53,
+          "metin": "Adam ol ilk önce.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4565.71,
+          "bit": 4567.79,
+          "metin": "Burada kimse kimse y***** vermez ha.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4568.17,
+          "bit": 4568.95,
+          "metin": "Öyle bir küfür yok.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4569.13,
+          "bit": 4570.65,
+          "metin": "Öyle bir küfür yok.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4570.95,
+          "bit": 4571.87,
+          "metin": "Şunu söyle buraya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4572.35,
+          "bit": 4574.89,
+          "metin": "Öyle bir",
+          "tam": false,
+          "bas_tam": true
+        }
+      ]
+    },
+    {
+      "zirve_sn": 4630,
+      "klip_baslangic_sn": 4590.0,
+      "klip_bitis_sn": 4645.0,
+      "sonuc": "kaynak vetosu",
+      "yargi": {
+        "puan": 8,
+        "gerekce": "'Kanka bak kanka. Bu efsane ya.' kancasıyla başlayıp 'Ekrem, Samantha'yla çok yakın değildin, Ekrem Samantha'yla yaptın.' iddiasıyla çarpıcı bir gerçeklik şovu dönüşü yapıyor.",
+        "anlasilir": true,
+        "bas_cumle": 23,
+        "son_cumle": 41,
+        "baslik": "Eray yarışmacıların gizli ilişkisini ifşa ederek ortalığı karıştırıyor.",
+        "kisa_aciklama": null,
+        "bas_sn": 4631.06,
+        "bit_sn": 4659.4
+      },
+      "denetim": {
+        "id": "8",
+        "onay": false,
+        "neden": "Yargı, 'çarpıcı bir gerçeklik şovu dönüşü yapıyor' gibi yorumlar yapıyor; döküm sadece iddiaları (Ekrem/Samantha ilişkisi) içerir, bu iddianın doğruluğu veya 'şov' niteliği dökümle desteklenmemektedir."
+      },
+      "pencere_dokumu": [
+        {
+          "bas": 4578.99,
+          "bit": 4579.33,
+          "metin": "küfür yok.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4579.81,
+          "bit": 4581.57,
+          "metin": "Bugün konseyde hepinize söyledim.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4581.79,
+          "bit": 4582.79,
+          "metin": "Varsa yüreği dedim.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4582.79,
+          "bit": 4585.63,
+          "metin": "Kime belden aşağıya vuruşsa çıksın karşıma dedim.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4585.79,
+          "bit": 4587.27,
+          "metin": "Birisi ağzını açmadı.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4590.51,
+          "bit": 4591.75,
+          "metin": "Beyler büyük olay.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4592.21,
+          "bit": 4593.59,
+          "metin": "Burada olaylar büyükmüş.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4593.75,
+          "bit": 4595.09,
+          "metin": "Sözünü ben biraz hafif atabiliyorum.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4595.33,
+          "bit": 4597.07,
+          "metin": "İkinizin karşısında ben varım.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4597.25,
+          "bit": 4598.43,
+          "metin": "Her yerde de ben olacağım.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4598.73,
+          "bit": 4599.91,
+          "metin": "Hadi bakayım o tür meydan.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4601.09,
+          "bit": 4602.27,
+          "metin": "Senin gözünü görme.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4602.45,
+          "bit": 4604.25,
+          "metin": "Sen kimsin senin gözünü görmeyeceksin?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4605.01,
+          "bit": 4606.59,
+          "metin": "Kimsin sen gözünü görmeyeceksin?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4606.93,
+          "bit": 4608.47,
+          "metin": "Ya bırak beni ne yapacaksın?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4608.59,
+          "bit": 4609.35,
+          "metin": "Beni mi döveceksin?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4609.47,
+          "bit": 4610.21,
+          "metin": "Beni mi döveceksin?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4610.49,
+          "bit": 4610.79,
+          "metin": "Sen kimsin?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4613.8,
+          "bit": 4614.86,
+          "metin": "Adam baksın mı?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4615.18,
+          "bit": 4615.58,
+          "metin": "Bak",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 4619.0,
+          "bit": 4620.26,
+          "metin": "şu an yapma bak.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4621.5,
+          "bit": 4623.72,
+          "metin": "Tutma ya bu çift oğlum sen ee yürü.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4628.12,
+          "bit": 4630.9,
+          "metin": "Aha abi benim bestlerim geldi şu an dur.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4631.06,
+          "bit": 4631.82,
+          "metin": "Kanka bak kanka.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4631.98,
+          "bit": 4632.9,
+          "metin": "Bu efsane ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4632.94,
+          "bit": 4635.14,
+          "metin": "Abi bu kavgalar iyiydi işte bak olaylar burada başlıyor.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4635.14,
+          "bit": 4635.94,
+          "metin": "Ay duyuyor mu bizi bu arada?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4636.08,
+          "bit": 4636.68,
+          "metin": "Ful ses mi izliyorsun?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4637.28,
+          "bit": 4639.1,
+          "metin": "Ya oğlum orada bağırışma harika mı harika mı var?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4639.18,
+          "bit": 4640.06,
+          "metin": "Nasıl duyayım aman arkayım?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4640.5,
+          "bit": 4640.72,
+          "metin": "Haa.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4640.72,
+          "bit": 4641.66,
+          "metin": "Bir şey sorucam.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4641.66,
+          "bit": 4642.5,
+          "metin": "Derbi geldi derbi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4642.54,
+          "bit": 4644.48,
+          "metin": "Benim hala bestim şey bu arada Semih.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4644.68,
+          "bit": 4646.02,
+          "metin": "Beyin ameliyat yapıyorum diyordu ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4646.06,
+          "bit": 4646.52,
+          "metin": "Gelmedi abi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4646.52,
+          "bit": 4647.58,
+          "metin": "Ben çok net bir soru sorucam.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4648.36,
+          "bit": 4650.34,
+          "metin": "Adaya geldiğinde ilk Akın'la yakındım.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4650.7,
+          "bit": 4651.98,
+          "metin": "Akın yani yok.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4651.98,
+          "bit": 4652.02,
+          "metin": "Yok.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4652.94,
+          "bit": 4656.46,
+          "metin": "Ekrem, Samantha'yla çok yakın değildin, Ekrem Samantha'yla yaptın.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 4657.1,
+          "bit": 4659.4,
+          "metin": "Berna'yla hiç yakın değildin, alakan yoktu.",
+          "tam": true,
+          "bas_tam": true
+        }
+      ]
+    },
+    {
+      "zirve_sn": 5570,
+      "klip_baslangic_sn": 5530.0,
+      "klip_bitis_sn": 5585.0,
+      "sonuc": "içerik vetosu",
+      "yargi": {
+        "puan": 0,
+        "anlasilir": false,
+        "gerekce": "Toplu yargıda bağımsız olay bulunmadı."
+      },
+      "pencere_dokumu": [
+        {
+          "bas": 5521.03,
+          "bit": 5521.59,
+          "metin": "Seni",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 5523.32,
+          "bit": 5524.76,
+          "metin": "çok fena yapacağım lan.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5527.78,
+          "bit": 5529.26,
+          "metin": "Bu adam bundan mı eğleniyor?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5529.28,
+          "bit": 5531.26,
+          "metin": "Böyle yaptıysam dışarıda seni bitireceğim lan.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5532.46,
+          "bit": 5533.34,
+          "metin": "Bitirmeyen adam diyorsun.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5534.74,
+          "bit": 5535.72,
+          "metin": "Umrumdan birleşmiş bir şey.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5535.74,
+          "bit": 5536.48,
+          "metin": "Konuşmaz hafer.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5537.7,
+          "bit": 5538.68,
+          "metin": "Aman ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5541.43,
+          "bit": 5542.67,
+          "metin": "Lan sen kimsin lan?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5542.67,
+          "bit": 5543.61,
+          "metin": "Sen kimsin?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5544.05,
+          "bit": 5545.33,
+          "metin": "Bir şey yapmadım, bir şey yapmadım.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5545.49,
+          "bit": 5547.13,
+          "metin": "Kimsin bana orada dayalanıyorsun oradan?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5550.04,
+          "bit": 5550.86,
+          "metin": "Bana saygısız diyor.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5551.46,
+          "bit": 5552.88,
+          "metin": "Bana bakarak saygısız diyor.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5553.12,
+          "bit": 5553.98,
+          "metin": "Sen kime diyorsun?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5554.1,
+          "bit": 5555.0,
+          "metin": "Düşme abi, niye düşüyorsun ya?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5555.0,
+          "bit": 5556.12,
+          "metin": "Saygısız diyor bana bakarak.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5556.8,
+          "bit": 5557.8,
+          "metin": "Bin kere konuştuk ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5557.8,
+          "bit": 5558.64,
+          "metin": "Onu çok fena yapacağım lan.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5558.9,
+          "bit": 5559.54,
+          "metin": "Düşme ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5559.64,
+          "bit": 5560.92,
+          "metin": "Onu çok fena yapmayan adam değil.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5561.42,
+          "bit": 5563.16,
+          "metin": "Onu çok fena yapmayan adam değil.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5566.06,
+          "bit": 5567.34,
+          "metin": "Bosslar geliyor artık beyler.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5567.5,
+          "bit": 5570.72,
+          "metin": "Bugünkü sembol oyununun galibi erkekler de Tur abi oldu.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5571.24,
+          "bit": 5572.46,
+          "metin": "Turbo geri döndü.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5573.54,
+          "bit": 5574.58,
+          "metin": "Nagiha senin için.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5575.46,
+          "bit": 5577.26,
+          "metin": "Her halükarda kazanıyorum.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5579.13,
+          "bit": 5580.07,
+          "metin": "Lan gelin.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5580.41,
+          "bit": 5581.41,
+          "metin": "Serikolojim bozuldu.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5581.51,
+          "bit": 5582.77,
+          "metin": "Survivor'ın aynısında aklım o.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5582.83,
+          "bit": 5583.69,
+          "metin": "Lusya geliyor kanka artık.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5588.25,
+          "bit": 5591.03,
+          "metin": "Dur abi bunu söylemiş olman çok yanlış.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5592.03,
+          "bit": 5595.05,
+          "metin": "Biz burada bütün gün seni destekledik ve senin yanındaydık.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5595.13,
+          "bit": 5597.25,
+          "metin": "Geçen seferde de aynısı vardı ve aynısı.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5598.07,
+          "bit": 5599.21,
+          "metin": "Kötü bir şey söylemedim ben de.",
+          "tam": true,
+          "bas_tam": true
+        }
+      ]
+    },
+    {
+      "zirve_sn": 5740,
+      "klip_baslangic_sn": 5680.0,
+      "klip_bitis_sn": 5735.0,
+      "sonuc": "kaynak vetosu",
+      "yargi": {
+        "puan": 7,
+        "gerekce": "'Senin saç tüyün kadar benim maçım var' iddiası ve kendini 'sert dövüyor' övmesiyle trash-talk zirvesi yapıyor.",
+        "anlasilir": true,
+        "bas_cumle": 24,
+        "son_cumle": 33,
+        "baslik": "Eray rakibiyle geçmiş maçları hesap edip 'saç tüyün kadar maçım var' diyor.",
+        "kisa_aciklama": "Eray rakiple geçmiş maçları hesap ediyor",
+        "bas_sn": 5706.0,
+        "bit_sn": 5726.88
+      },
+      "denetim": {
+        "id": "10",
+        "onay": false,
+        "neden": "Yargı, 'trash-talk zirvesi yapıyor' gibi yorumlar yapıyor; bu, sadece iddiaların (maç sayısı) aktarılmasıdır, duygusal zirve iddiası dökümle desteklenmemektedir."
+      },
+      "pencere_dokumu": [
+        {
+          "bas": 5666.11,
+          "bit": 5667.47,
+          "metin": "Bu temsilcilik değil.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5667.61,
+          "bit": 5668.09,
+          "metin": "Haddini bil.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5668.09,
+          "bit": 5669.95,
+          "metin": "Sen benim nerede olduğumu nereden bileceksin?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5670.13,
+          "bit": 5670.95,
+          "metin": "Haddini bil.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5671.19,
+          "bit": 5672.95,
+          "metin": "Yenince en iyisi sensin.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5673.19,
+          "bit": 5674.75,
+          "metin": "Yenince dışarı etkenler.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5674.81,
+          "bit": 5675.57,
+          "metin": "Kendine gel ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5675.83,
+          "bit": 5676.57,
+          "metin": "Ben bir şey dedim mi?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5677.05,
+          "bit": 5677.91,
+          "metin": "Ben sana bir şey dedim.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5677.91,
+          "bit": 5679.57,
+          "metin": "Niye burada yalandan kalkıyorsun?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5679.71,
+          "bit": 5680.99,
+          "metin": "Ben sana bir şey dedim mi?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5681.77,
+          "bit": 5682.97,
+          "metin": "Kendine laf atıyorsun?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5683.15,
+          "bit": 5686.37,
+          "metin": "O günkü oyunda Nagihan'a şey yap laf attın.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5686.95,
+          "bit": 5688.63,
+          "metin": "Ben orada rahatsızlığımı dile getirdim.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5688.69,
+          "bit": 5691.25,
+          "metin": "Kardeşim ben de rahatsızlığımı dile getiriyorum.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5691.39,
+          "bit": 5692.71,
+          "metin": "Nagihan'a rahmet ediyorum seni.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5693.33,
+          "bit": 5694.01,
+          "metin": "Kendine gel.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5694.13,
+          "bit": 5695.33,
+          "metin": "Sen yenilince niye böyle geliyorsun?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5695.61,
+          "bit": 5696.11,
+          "metin": "Kardeşim.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5696.11,
+          "bit": 5698.25,
+          "metin": "Ben yenilince senin gibi ağlamadım.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5698.45,
+          "bit": 5700.4,
+          "metin": "Ben yenildiğin için mi aldırdım.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5700.62,
+          "bit": 5702.3,
+          "metin": "Ben yenildiğin için ağladın.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5703.12,
+          "bit": 5704.68,
+          "metin": "Yenildiğin için Nagihan'a laf battı.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5704.82,
+          "bit": 5705.68,
+          "metin": "Nagihan'da suç buldun.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5706.0,
+          "bit": 5708.56,
+          "metin": "Ben de Nagihan olmamasına rağmen yedim seni.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5708.78,
+          "bit": 5711.9,
+          "metin": "Senin tahmin edemediğin kadar, senin saç tüyün kadar benim maçım var.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5712.28,
+          "bit": 5713.22,
+          "metin": "Bir çoğunda da yenildim.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5713.22,
+          "bit": 5715.02,
+          "metin": "Senin saçtığın kadar da benim maçım var.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5715.04,
+          "bit": 5716.04,
+          "metin": "Ya sen kim mi maçıyorsun?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5716.74,
+          "bit": 5717.88,
+          "metin": "Ooo bu sert dövüyor.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5718.5,
+          "bit": 5720.28,
+          "metin": "Seninki adamları parçalar mı?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5720.52,
+          "bit": 5722.72,
+          "metin": "Seninki adamları parçalar mı?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5722.72,
+          "bit": 5724.3,
+          "metin": "Seninki adamları parçalar mı?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5725.52,
+          "bit": 5726.88,
+          "metin": "Lan ne ara ayırdınız?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5726.98,
+          "bit": 5727.8,
+          "metin": "Bir şey çıkmadı ki ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5728.96,
+          "bit": 5730.14,
+          "metin": "Karşı adaya gönder.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5730.3,
+          "bit": 5730.82,
+          "metin": "Karşı adaya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5733.39,
+          "bit": 5735.07,
+          "metin": "Nagihan'la niye oynaşıyorsun ya?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5735.27,
+          "bit": 5736.87,
+          "metin": "Bak benim evim konu ade.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5737.01,
+          "bit": 5738.23,
+          "metin": "Oh Allah.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5739.27,
+          "bit": 5740.65,
+          "metin": "Sen kendine bak yetersin.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5740.89,
+          "bit": 5741.53,
+          "metin": "Kimi de öyle yürüyor?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5743.25,
+          "bit": 5744.21,
+          "metin": "Gözünü seveyim.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5745.17,
+          "bit": 5748.13,
+          "metin": "Seni ben iki kere yendiğimde birilerine hediye ettim mi hiç?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5751.41,
+          "bit": 5752.21,
+          "metin": "Lucia geldi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5754.01,
+          "bit": 5755.67,
+          "metin": "Lucia'yla şu an şey kapışıyor.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5757.37,
+          "bit": 5758.93,
+          "metin": "Geçer seni sana iade ediyorum.",
+          "tam": true,
+          "bas_tam": true
+        }
+      ]
+    },
+    {
+      "zirve_sn": 5840,
+      "klip_baslangic_sn": 5770.0,
+      "klip_bitis_sn": 5825.0,
+      "sonuc": "kaynak vetosu",
+      "yargi": {
+        "puan": 7,
+        "gerekce": "'Ben lambalığını yapıyorum' diyerek bağlantıdaki kişiye baskın gelip 'Sus biraz sus tamam' diyerek susturması komik bir egemenlik anı yaratıyor.",
+        "anlasilir": true,
+        "bas_cumle": 15,
+        "son_cumle": 38,
+        "baslik": "Eray bağlantıdaki kişiye 'lambalığını yapıyorum' diyerek hakimiyet kuruyor.",
+        "kisa_aciklama": "Eray bağlantıdaki kişiye hakimiyet kuruyor",
+        "bas_sn": 5793.57,
+        "bit_sn": 5831.17
+      },
+      "denetim": {
+        "id": "11",
+        "onay": false,
+        "neden": "Yargı, 'komik bir egemenlik anı yaratıyor' yorumu yapıyor; bu, sadece bir tartışma ve emir verme (Sus biraz) içerir, komiklik veya egemenlik durumu dökümle kanıtlanamaz."
+      },
+      "pencere_dokumu": [
+        {
+          "bas": 5757.37,
+          "bit": 5758.93,
+          "metin": "Geçer seni sana iade ediyorum.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5762.11,
+          "bit": 5763.55,
+          "metin": "Madem benimle hukukum var.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5763.57,
+          "bit": 5765.25,
+          "metin": "Diye bana bir defa sahip çıkma.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5765.25,
+          "bit": 5765.93,
+          "metin": "Olayı çarpın.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5768.33,
+          "bit": 5768.93,
+          "metin": "Hakkı!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5769.31,
+          "bit": 5769.91,
+          "metin": "Hakkı!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5770.69,
+          "bit": 5771.29,
+          "metin": "Hakkı!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5771.85,
+          "bit": 5772.45,
+          "metin": "Hakkı!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5773.61,
+          "bit": 5774.21,
+          "metin": "Hakkı!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5774.21,
+          "bit": 5774.31,
+          "metin": "Hakkı!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5774.31,
+          "bit": 5774.81,
+          "metin": "Hakkı!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5774.81,
+          "bit": 5774.91,
+          "metin": "Hakkı!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5776.93,
+          "bit": 5778.47,
+          "metin": "Hakan kazandı.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5786.55,
+          "bit": 5787.99,
+          "metin": "6-4.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5789.03,
+          "bit": 5790.81,
+          "metin": "Gönüller 6-4 yaptı.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5793.57,
+          "bit": 5795.51,
+          "metin": "Abi diyorum dönün dönün.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5795.59,
+          "bit": 5798.11,
+          "metin": "Dönmenin sadece yapmanız gereken şey dönmek kardeşim.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5798.13,
+          "bit": 5798.91,
+          "metin": "Adem dönüyoruz.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5799.03,
+          "bit": 5801.23,
+          "metin": "Ne kardeşim dönüyoruz.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5801.35,
+          "bit": 5801.93,
+          "metin": "Dönüyorum ben.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5802.41,
+          "bit": 5802.79,
+          "metin": "Dönüyorum.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5803.17,
+          "bit": 5804.29,
+          "metin": "Nereden görüyorsun dönmediğimi?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5804.45,
+          "bit": 5805.29,
+          "metin": "Sen bağırma.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5805.99,
+          "bit": 5806.27,
+          "metin": "Sen bağırma.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5806.39,
+          "bit": 5807.29,
+          "metin": "Neyi küfür ediyorsun orada?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5807.55,
+          "bit": 5809.25,
+          "metin": "Ben lambalığını yapıyorum ben orada.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5809.27,
+          "bit": 5811.09,
+          "metin": "Ben lambalığını yapıyorum orada.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5811.37,
+          "bit": 5812.21,
+          "metin": "Bağırmasın.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5812.81,
+          "bit": 5813.17,
+          "metin": "Çek.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5814.55,
+          "bit": 5815.61,
+          "metin": "Bağırmasın bana.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5816.09,
+          "bit": 5817.19,
+          "metin": "Nasıl kıracaksın?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5817.59,
+          "bit": 5819.53,
+          "metin": "Ben hadi iyi bir satır bakayım.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5820.21,
+          "bit": 5822.03,
+          "metin": "Senin lambalığını yapıyorum küfür edemezsin.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5822.35,
+          "bit": 5823.35,
+          "metin": "Kendine geleceksin.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5823.97,
+          "bit": 5824.55,
+          "metin": "Sen bağırıyorsun.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5826.47,
+          "bit": 5827.31,
+          "metin": "Bağırmayacaksın.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5828.15,
+          "bit": 5828.35,
+          "metin": "Bağırmayacaksın.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5829.17,
+          "bit": 5829.93,
+          "metin": "Sus biraz sus tamam.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5830.57,
+          "bit": 5831.17,
+          "metin": "Tamam susuyor sus.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5832.33,
+          "bit": 5834.45,
+          "metin": "Burada herkese bağıracaksın.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5834.73,
+          "bit": 5836.05,
+          "metin": "Kimse sana bağıracak.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5836.13,
+          "bit": 5836.67,
+          "metin": "Bağırmayacaksın.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5837.45,
+          "bit": 5838.15,
+          "metin": "Senin özelliğinle.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5838.15,
+          "bit": 5840.05,
+          "metin": "Kardeşim senin özelliğin ne?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5840.29,
+          "bit": 5842.45,
+          "metin": "Arkadaşlar susana bak konuşanı atacağım.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5842.75,
+          "bit": 5844.15,
+          "metin": "Konuşanı atacağım ona göre.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5844.27,
+          "bit": 5845.19,
+          "metin": "Yoluyundan atıyorum konuşanı.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5846.41,
+          "bit": 5847.47,
+          "metin": "Boz geldi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5848.75,
+          "bit": 5850.07,
+          "metin": "Selamünaleyküm kardeşimle.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5851.07,
+          "bit": 5853.01,
+          "metin": "Oğlum dünyanın en iyi içeriği.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5853.95,
+          "bit": 5855.45,
+          "metin": "Aha geldi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5855.89,
+          "bit": 5856.45,
+          "metin": "Geldi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5857.39,
+          "bit": 5858.27,
+          "metin": "Dünyanın en iyi olayı.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5859.09,
+          "bit": 5859.91,
+          "metin": "Evet sakin.",
+          "tam": true,
+          "bas_tam": true
+        }
+      ]
+    },
+    {
+      "zirve_sn": 5990,
+      "klip_baslangic_sn": 5890.0,
+      "klip_bitis_sn": 5945.0,
+      "sonuc": "kaynak vetosu",
+      "yargi": {
+        "puan": 7,
+        "gerekce": "'Nihat kazandı' duyurusundan hemen sonra 'En azından benim kahvaltı yapacak dostlarım var' diyerek rakipleri yakar, 'Sekiz kişi değil seksen bin kişi gelir' diyerek izleyici sayısını abartarak gülme anı yaratıyor.",
+        "anlasilir": true,
+        "bas_cumle": 3,
+        "son_cumle": 10,
+        "baslik": "Eray kazananı ilan edip izleyici sayısını abartarak rakibi yakıyor.",
+        "kisa_aciklama": null,
+        "bas_sn": 5882.41,
+        "bit_sn": 5917.8
+      },
+      "denetim": {
+        "id": "12",
+        "onay": false,
+        "neden": "Yargı, 'rakibi yakar' ve 'izleyici sayısını abartarak gülme anı yaratıyor' gibi yorumlar yapıyor; 'seksen bin kişi gelir' ifadesi abartı olsa da, bunun komik bir an yarattığı varsayımı dökümle desteklenmemektedir."
+      },
+      "pencere_dokumu": [
+        {
+          "bas": 5875.85,
+          "bit": 5876.37,
+          "metin": "Baksana!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5878.25,
+          "bit": 5879.85,
+          "metin": "Evet, Nihat'a da çok yakın.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5879.91,
+          "bit": 5881.73,
+          "metin": "Eğer bu halkayı de ilk takarsak kazanacak.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5882.41,
+          "bit": 5883.53,
+          "metin": "Nihat kazandı.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5883.67,
+          "bit": 5884.99,
+          "metin": "Önümüz sahibi Nihat.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5885.43,
+          "bit": 5886.95,
+          "metin": "Adamlar haline baksa...",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5887.51,
+          "bit": 5889.11,
+          "metin": "Oğlum inanılmazdı eskiden ya!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5905.47,
+          "bit": 5908.83,
+          "metin": "En azından benim kahvaltı yapacak dostlarım var.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5909.13,
+          "bit": 5910.27,
+          "metin": "Uuuu sert.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5911.69,
+          "bit": 5912.81,
+          "metin": "Arkadaşlar gelin.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5915.8,
+          "bit": 5917.8,
+          "metin": "Sekiz kişi değil seksen bin kişi gelir oğlum.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5918.48,
+          "bit": 5919.48,
+          "metin": "Benim kahvaltı yapacak...",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5922.13,
+          "bit": 5923.49,
+          "metin": "Hep rüzgar, hep.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5923.91,
+          "bit": 5927.07,
+          "metin": "O yüzden Fatma'la hep birlikte gelinçeyiz.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5929.35,
+          "bit": 5931.47,
+          "metin": "Ya artık benim kazandım, hiçbir söz etmem yapmayalım.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 5931.47,
+          "bit": 5933.47,
+          "metin": "çok sağlık",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 5959.54,
+          "bit": 5960.1,
+          "metin": "tane",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 5961.92,
+          "bit": 5966.02,
+          "metin": "mi alaka çok sağlık çok",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 5971.01,
+          "bit": 5972.19,
+          "metin": "sağlık ne oluyor",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 5973.92,
+          "bit": 5976.56,
+          "metin": "oğlum kaçıyor sadece bir iki siliyorum",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 5978.82,
+          "bit": 5987.88,
+          "metin": "baksana abi baskal sakin baskal sakin sakin satın kan를 nasıl belki de orada ya",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 5996.56,
+          "bit": 5999.36,
+          "metin": "ne oldu",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 6001.38,
+          "bit": 6002.4,
+          "metin": "Yatı korkutmuşum.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6002.84,
+          "bit": 6003.58,
+          "metin": "Yatı korkutmuşum.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6005.82,
+          "bit": 6007.4,
+          "metin": "Birisi birbirine girdi ya.",
+          "tam": true,
+          "bas_tam": true
+        }
+      ]
+    },
+    {
+      "zirve_sn": 6100,
+      "klip_baslangic_sn": 6040.0,
+      "klip_bitis_sn": 6095.0,
+      "sonuc": "kaynak vetosu",
+      "yargi": {
+        "puan": 8,
+        "gerekce": "'Abi bir çalın da bir kavga etsinler ya' kancasıyla başlayıp 'Aska! Aska please! Oh please! Aska!' diye süren absürt bağırışması kavga videosunu izlerken yarattığı hype ile gülmeyi tetikliyor.",
+        "anlasilir": true,
+        "bas_cumle": 6,
+        "son_cumle": 34,
+        "baslik": "Eray kavga videosunu izlerken 'Aska' diye bağırarak aşırı hype atıyor.",
+        "kisa_aciklama": null,
+        "bas_sn": 6062.16,
+        "bit_sn": 6099.24
+      },
+      "denetim": {
+        "id": "13",
+        "onay": false,
+        "neden": "Yargı, 'aşırı hype atıyor' ve 'gülmeyi tetikliyor' gibi yorumlar yapıyor; döküm, 'Aska!' diye tekrarlanan bir tepkiyi içerir, ancak bu tepkinin komik veya aşırı hype olduğu varsayımı dökümle desteklenmemektedir."
+      },
+      "pencere_dokumu": [
+        {
+          "bas": 6027.01,
+          "bit": 6028.13,
+          "metin": "Hadi kavga",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 6032.41,
+          "bit": 6034.99,
+          "metin": "Ne oldu oğlum ya küfür ya da instagram pascal norma",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 6040.12,
+          "bit": 6047.88,
+          "metin": "Sessizlik Ama içerik feciymiş ya Oğlum inanılmaz inanılmaz Lan yok ama bu 30 dakika zaten max bu",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 6053.64,
+          "bit": 6054.2,
+          "metin": "Evet",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 6057.74,
+          "bit": 6058.94,
+          "metin": "Giydi, hazırlandı.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6059.62,
+          "bit": 6061.08,
+          "metin": "Kimse görmedi, güzel gidiyor.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6062.16,
+          "bit": 6063.66,
+          "metin": "Çok iyi, atağa kalktı.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6065.12,
+          "bit": 6066.18,
+          "metin": "Oooo lan!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6070.48,
+          "bit": 6072.46,
+          "metin": "Abi bir çalın da bir kavga etsinler ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6073.58,
+          "bit": 6075.02,
+          "metin": "Adam zaten elendi ya.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6076.02,
+          "bit": 6076.3,
+          "metin": "Tamam lan!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6076.42,
+          "bit": 6076.9,
+          "metin": "Aska!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6077.68,
+          "bit": 6078.44,
+          "metin": "Aska please!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6078.78,
+          "bit": 6079.44,
+          "metin": "Oh please!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6079.62,
+          "bit": 6079.82,
+          "metin": "Aska!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6080.46,
+          "bit": 6081.3,
+          "metin": "Calm down bro!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6081.54,
+          "bit": 6082.32,
+          "metin": "Of course I know you!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6082.64,
+          "bit": 6083.18,
+          "metin": "It's over!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6083.62,
+          "bit": 6084.22,
+          "metin": "It's over!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6085.5,
+          "bit": 6085.98,
+          "metin": "Aska!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6086.04,
+          "bit": 6086.66,
+          "metin": "Tamam lan!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6087.74,
+          "bit": 6088.22,
+          "metin": "Tamam!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6089.0,
+          "bit": 6089.68,
+          "metin": "Sen ne problem?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6090.08,
+          "bit": 6090.56,
+          "metin": "Aska!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6091.34,
+          "bit": 6091.82,
+          "metin": "Aska!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6091.82,
+          "bit": 6091.96,
+          "metin": "Aska!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6091.96,
+          "bit": 6091.98,
+          "metin": "Aska!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6092.28,
+          "bit": 6092.46,
+          "metin": "Aska!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6092.46,
+          "bit": 6092.82,
+          "metin": "Aska!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6093.5,
+          "bit": 6093.98,
+          "metin": "Aska!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6094.02,
+          "bit": 6094.5,
+          "metin": "Aska!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6095.92,
+          "bit": 6096.4,
+          "metin": "Aska!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6096.4,
+          "bit": 6096.82,
+          "metin": "Aska!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6096.94,
+          "bit": 6097.24,
+          "metin": "Aska!",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6097.24,
+          "bit": 6099.24,
+          "metin": "Tamam, tamam, tamam.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6100.84,
+          "bit": 6104.12,
+          "metin": "Tamam, tamam, tamam.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6104.48,
+          "bit": 6104.98,
+          "metin": "Tamam.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6105.12,
+          "bit": 6105.42,
+          "metin": "Tamam, tamam, tamam.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6105.54,
+          "bit": 6105.8,
+          "metin": "Tamam, tamam, tamam.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6107.62,
+          "bit": 6108.46,
+          "metin": "Tamam, tamam.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6109.48,
+          "bit": 6111.56,
+          "metin": "Abi, yavrum Paskal Bey'ini sakinleştirmeye başladı.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6111.58,
+          "bit": 6113.04,
+          "metin": "Abi, Paskal Bey'ini sakinleştirmeye başladı.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6114.38,
+          "bit": 6115.36,
+          "metin": "Ne oldu ya?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6115.7,
+          "bit": 6116.22,
+          "metin": "Ne oldu ya?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 6117.0,
+          "bit": 6117.68,
+          "metin": "Tamam, gel.",
+          "tam": true,
+          "bas_tam": true
+        }
+      ]
+    },
+    {
+      "zirve_sn": 27310,
+      "klip_baslangic_sn": 27280.0,
+      "klip_bitis_sn": 27332.0,
+      "sonuc": "içerik vetosu",
+      "yargi": {
+        "puan": 0,
+        "anlasilir": false,
+        "gerekce": "Toplu yargıda bağımsız olay bulunmadı."
+      },
+      "pencere_dokumu": [
+        {
+          "bas": 27271.02,
+          "bit": 27273.1,
+          "metin": "Güzel bir çıkarmısınız, erkeklerle bir şey konuşacağız.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 27273.28,
+          "bit": 27275.56,
+          "metin": "Geçen de konuştunuz bizler, hiç bir şey göremedik.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 27275.56,
+          "bit": 27278.0,
+          "metin": "Gerçi ve Galatasaray'ın son oynadığı derbi de o kadar...",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 27280.2,
+          "bit": 27282.56,
+          "metin": "Bence artık baş başa kalmışızdır beyler.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 27282.64,
+          "bit": 27287.22,
+          "metin": "Çünkü bugün sizlere sizi arkadaşı olarak gören bir kızın radarına nasıl girersiniz?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 27287.28,
+          "bit": 27289.56,
+          "metin": "Nasıl size farklı gözle bakmasını sağlarsınız?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 27289.76,
+          "bit": 27290.26,
+          "metin": "Ben yapmam.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 27290.46,
+          "bit": 27292.86,
+          "metin": "Bu üç filmin sonunu unutabilmek için para verirdim.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 27293.12,
+          "bit": 27293.62,
+          "metin": "Çünkü film...",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 27293.62,
+          "bit": 27294.94,
+          "metin": "Evet hanımefendi.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 27296.02,
+          "bit": 27297.84,
+          "metin": "Yaz da bitti yavaş yavaş.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 27299.04,
+          "bit": 27300.1,
+          "metin": "Sonbahara girdik.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 27301.3,
+          "bit": 27302.34,
+          "metin": "Havalar da güzel.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 27303.62,
+          "bit": 27306.7,
+          "metin": "Diyorum ki artık yavaştan bir date mi yapsak, ne yapsak?",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 27307.38,
+          "bit": 27307.78,
+          "metin": "Date.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 27308.18,
+          "bit": 27309.08,
+          "metin": "Şöyle bu...",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 27315.96,
+          "bit": 27317.4,
+          "metin": "Oğlum ben barı bu şarkı",
+          "tam": false,
+          "bas_tam": true
+        },
+        {
+          "bas": 27322.54,
+          "bit": 27326.16,
+          "metin": "Bir şeyin ne kadar istersen ondan o kadar uzak.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 27335.67,
+          "bit": 27338.89,
+          "metin": "Asla birine bana yürüyorsun deme.",
+          "tam": true,
+          "bas_tam": true
+        },
+        {
+          "bas": 27339.37,
+          "bit": 27343.35,
+          "metin": "Bu nezaketten uzak, asaletten uzak bir cümledir.",
+          "tam": true,
+          "bas_tam": true
+        }
+      ]
+    }
+  ],
+  "kaynak_denetimleri": {
+    "1": {
+      "id": "1",
+      "onay": false,
+      "neden": "Yargı, 'adamlar beni burada gördüğü için spora niye gitmez?' gibi bir çıkarım yapıyor; bu, dökümdeki 'yayını kapatırken spora gideceğim deyip kapattım da adamlar beni burada gördüğü için spora niye gitmez?' cümlesinden öte bir sebep-sonuç varsayımıdır."
+    },
+    "5": {
+      "id": "5",
+      "onay": false,
+      "neden": "Yargı, küfürlü şarkı sözlerini mizahi bulduğunu iddia ediyor ancak küfürün tek başına espri kanıtı olmadığı ve sadece sözlerin aktarıldığı görülüyor; 'Sex day' sınıflandırması varsayımdır."
+    },
+    "6": {
+      "id": "6",
+      "onay": false,
+      "neden": "Yargı, 'canlı ve heyecanlı reaksiyon' olduğunu belirtiyor ancak bu, sadece 'Aha!', 'Geldi!', 'Sedat düştü!' gibi kısa ifadelerle kanıtlanamaz; görsel/duygusal durum varsayımı vardır."
+    },
+    "8": {
+      "id": "8",
+      "onay": false,
+      "neden": "Yargı, 'çarpıcı bir gerçeklik şovu dönüşü yapıyor' gibi yorumlar yapıyor; döküm sadece iddiaları (Ekrem/Samantha ilişkisi) içerir, bu iddianın doğruluğu veya 'şov' niteliği dökümle desteklenmemektedir."
+    },
+    "10": {
+      "id": "10",
+      "onay": false,
+      "neden": "Yargı, 'trash-talk zirvesi yapıyor' gibi yorumlar yapıyor; bu, sadece iddiaların (maç sayısı) aktarılmasıdır, duygusal zirve iddiası dökümle desteklenmemektedir."
+    },
+    "11": {
+      "id": "11",
+      "onay": false,
+      "neden": "Yargı, 'komik bir egemenlik anı yaratıyor' yorumu yapıyor; bu, sadece bir tartışma ve emir verme (Sus biraz) içerir, komiklik veya egemenlik durumu dökümle kanıtlanamaz."
+    },
+    "12": {
+      "id": "12",
+      "onay": false,
+      "neden": "Yargı, 'rakibi yakar' ve 'izleyici sayısını abartarak gülme anı yaratıyor' gibi yorumlar yapıyor; 'seksen bin kişi gelir' ifadesi abartı olsa da, bunun komik bir an yarattığı varsayımı dökümle desteklenmemektedir."
+    },
+    "13": {
+      "id": "13",
+      "onay": false,
+      "neden": "Yargı, 'aşırı hype atıyor' ve 'gülmeyi tetikliyor' gibi yorumlar yapıyor; döküm, 'Aska!' diye tekrarlanan bir tepkiyi içerir, ancak bu tepkinin komik veya aşırı hype olduğu varsayımı dökümle desteklenmemektedir."
+    }
+  },
+  "kaynak_yanitlari": [
+    {
+      "id": [
+        "1",
+        "5",
+        "6",
+        "8",
+        "10",
+        "11",
+        "12",
+        "13"
+      ],
+      "ham_yanit": "{\"denetimler\": [{\"id\": \"1\", \"onay\": false, \"neden\": \"Yargı, 'adamlar beni burada gördüğü için spora niye gitmez?' gibi bir çıkarım yapıyor; bu, dökümdeki 'yayını kapatırken spora gideceğim deyip kapattım da adamlar beni burada gördüğü için spora niye gitmez?' cümlesinden öte bir sebep-sonuç varsayımıdır.\"}, {\"id\": \"5\", \"onay\": false, \"neden\": \"Yargı, küfürlü şarkı sözlerini mizahi bulduğunu iddia ediyor ancak küfürün tek başına espri kanıtı olmadığı ve sadece sözlerin aktarıldığı görülüyor; 'Sex day' sınıflandırması varsayımdır.\"}, {\"id\": \"6\", \"onay\": false, \"neden\": \"Yargı, 'canlı ve heyecanlı reaksiyon' olduğunu belirtiyor ancak bu, sadece 'Aha!', 'Geldi!', 'Sedat düştü!' gibi kısa ifadelerle kanıtlanamaz; görsel/duygusal durum varsayımı vardır.\"}, {\"id\": \"8\", \"onay\": false, \"neden\": \"Yargı, 'çarpıcı bir gerçeklik şovu dönüşü yapıyor' gibi yorumlar yapıyor; döküm sadece iddiaları (Ekrem/Samantha ilişkisi) içerir, bu iddianın doğruluğu veya 'şov' niteliği dökümle desteklenmemektedir.\"}, {\"id\": \"10\", \"onay\": false, \"neden\": \"Yargı, 'trash-talk zirvesi yapıyor' gibi yorumlar yapıyor; bu, sadece iddiaların (maç sayısı) aktarılmasıdır, duygusal zirve iddiası dökümle desteklenmemektedir.\"}, {\"id\": \"11\", \"onay\": false, \"neden\": \"Yargı, 'komik bir egemenlik anı yaratıyor' yorumu yapıyor; bu, sadece bir tartışma ve emir verme (Sus biraz) içerir, komiklik veya egemenlik durumu dökümle kanıtlanamaz.\"}, {\"id\": \"12\", \"onay\": false, \"neden\": \"Yargı, 'rakibi yakar' ve 'izleyici sayısını abartarak gülme anı yaratıyor' gibi yorumlar yapıyor; 'seksen bin kişi gelir' ifadesi abartı olsa da, bunun komik bir an yarattığı varsayımı dökümle desteklenmemektedir.\"}, {\"id\": \"13\", \"onay\": false, \"neden\": \"Yargı, 'aşırı hype atıyor' ve 'gülmeyi tetikliyor' gibi yorumlar yapıyor; döküm, 'Aska!' diye tekrarlanan bir tepkiyi içerir, ancak bu tepkinin komik veya aşırı hype olduğu varsayımı dökümle desteklenmemektedir.\"}]}"
+    }
+  ],
+  "model_cagrilari": [
+    {
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "sure_sn": 287.719,
+      "ok": true
+    }
+  ],
+  "kaynak_model_cagrilari": [
+    {
+      "model": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+      "sure_sn": 8.047,
+      "ok": true
+    }
+  ],
+  "secilen_klip": 0,
+  "surec_bitti": true,
+  "cikis_kodu": 0,
+  "yayin_yapildi": false,
+  "sonuc": "15 aday değerlendirildi; 8 anlaşılır yargı bağımsız kaynak vetosu aldı, 7 aday içerik vetosu aldı. Seçilen/kesilen/yüklenen klip 0. Kaynak denetimi bazı öznel mizah/tepki yorumlarını da reddetti; bu sonuç gerçek yanlış-negatif oranını ölçmez."
+}

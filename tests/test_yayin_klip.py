@@ -1914,5 +1914,51 @@ class OtomatikHataDurumu(unittest.TestCase):
             self.assertEqual(yk.main(['otomatik']), 1)
 
 
+class SosyalKaynakDenetimi(unittest.TestCase):
+    CFG = {'konusma_sosyal_ayri': True, 'konusma_kaynak_denetimi': True}
+    VOD = {'yayinci': 'RRaenee'}
+
+    def calistir(self, onay=True, yanit=None, metin='RRaenee kemer fıkrası anlatıyor'):
+        sosyal = Mock(return_value=json.dumps({'aciklamalar': [{'id': '0', 'kisa_aciklama': metin}]}))
+        sosyal.olcum = [{'model': 'sosyal', 'ok': True}]
+        denetci = Mock(return_value=yanit or json.dumps({'denetimler': [{'id': '0', 'onay': onay, 'neden': 'Özne denetlendi.'}]}))
+        denetci.olcum = [{'model': 'denetci', 'ok': True}]
+        klip = {'dokum_metni': 'Temel kemersiz yakalanmış, polis ceza yazmış.',
+                'kisa_aciklama': 'RRaenee kemersiz yakalanıyor'}
+        with patch.object(yk.klip_konusma, 'ModelYolu', side_effect=[sosyal, denetci]):
+            yk.sosyal_aciklama_uret(self.VOD, klip, self.CFG)
+        return klip, denetci
+
+    def test_anlatici_onayi_ve_ham_yanit_saklanir(self):
+        klip, denetci = self.calistir()
+        self.assertEqual(yk.klip_aciklamasi(klip, self.CFG), 'RRaenee kemer fıkrası anlatıyor')
+        self.assertIn('"anlatan": "RRaenee"', denetci.call_args.args[0])
+        self.assertEqual(len(klip['sosyal_kaynak_yanitlari']), 1)
+        self.assertEqual(klip['sosyal_kaynak_model_cagrilari'][0]['model'], 'denetci')
+
+    def test_yanlis_ozne_reddinde_eski_metne_donmez(self):
+        klip, _ = self.calistir(onay=False, metin='RRaenee kemersiz yakalanıyor')
+        self.assertIsNone(yk.klip_aciklamasi(klip, self.CFG))
+
+    def test_bozuk_denetim_yaziyi_kapatir_olcumu_korur(self):
+        klip, _ = self.calistir(yanit='{}')
+        self.assertIsNone(yk.klip_aciklamasi(klip, self.CFG))
+        self.assertIn('sosyal_hata', klip)
+        self.assertEqual(len(klip['sosyal_model_cagrilari']), 1)
+        self.assertEqual(len(klip['sosyal_kaynak_yanitlari']), 1)
+
+    def test_null_eski_metni_kullanmaz_ek_model_cagirmaz(self):
+        klip, denetci = self.calistir(metin=None)
+        self.assertIsNone(yk.klip_aciklamasi(klip, self.CFG))
+        denetci.assert_not_called()
+
+    def test_elle_yazi_degismez(self):
+        klip = {'aciklama_elle': True, 'kisa_aciklama': 'RRaenee fıkra anlatıyor', 'dokum_metni': 'Temel...'}
+        with patch.object(yk.klip_konusma, 'ModelYolu') as model:
+            yk.sosyal_aciklama_uret(self.VOD, klip, self.CFG)
+        model.assert_not_called()
+        self.assertEqual(yk.klip_aciklamasi(klip, self.CFG), klip['kisa_aciklama'])
+
+
 if __name__ == "__main__":
     unittest.main()
