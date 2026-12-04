@@ -63,6 +63,53 @@ class Otomatik(unittest.TestCase):
         self.assertTrue(any("otomatik gizli adımı bitti (çıkış kodu 0)" in s for s in son))
         self.assertTrue(son[-1].endswith("2 yeni klip onay bekliyor"))
 
+    def test_hazir_klip_diger_yayinciyi_beklemez_ve_uretim_kilitlidir(self):
+        sira = []
+
+        def uret(ad, log):
+            self.assertTrue((self.kok / "calisma" / kk.KILIT_ADI).exists())
+            sira.append(ad)
+            return 1 if ad == "A" else 0
+
+        def gizli(log):
+            self.assertFalse((self.kok / "calisma" / kk.KILIT_ADI).exists())
+            sira.append("gizli")
+            return 0
+
+        with mock.patch.object(ko, "yayinci_calistir", uret), mock.patch.object(ko, "otomatik_gizli_calistir", gizli):
+            self.assertEqual(ko.main(), 0)
+        self.assertEqual(sira, ["A", "gizli", "C", "gizli"])
+
+    def test_kismi_uretim_hatasi_hazir_klipleri_bekletmez(self):
+        sira = []
+
+        def uret(ad, log):
+            sira.append(ad)
+            return -1001 if ad == "A" else 0
+
+        def gizli(log):
+            sira.append("gizli")
+            return 0
+
+        with mock.patch.object(ko, "yayinci_calistir", uret), mock.patch.object(ko, "otomatik_gizli_calistir", gizli):
+            self.assertEqual(ko.main(), 1)
+        self.assertEqual(sira, ["A", "gizli", "C", "gizli"])
+
+    def test_gizli_sonrasi_baska_is_kilidi_alirsa_ikinci_uretim_baslamaz(self):
+        diger = kk.Kilit(self.kok / "calisma", "panel")
+        self.addCleanup(diger.birak)
+
+        def gizli(log):
+            if not diger.elde:
+                diger.al()
+            return 0
+
+        with mock.patch.object(ko, "yayinci_calistir", return_value=1) as uret, \
+                mock.patch.object(ko, "otomatik_gizli_calistir", gizli), mock.patch.object(ko, "BEKLEME_SN", 0):
+            self.assertEqual(ko.main(), 0)
+        self.assertEqual(uret.call_count, 1)
+        self.assertTrue(diger.elde)
+
     def test_gizli_adim_patlarsa_uretim_korunur_gorev_hatali_biter(self):
         with mock.patch.object(ko, "yayinci_calistir", lambda ad, log: 1), \
                 mock.patch.object(ko, "otomatik_gizli_calistir", side_effect=RuntimeError("ssh yok")):

@@ -1,9 +1,10 @@
 """Günlük otomatik klip çıkarma (zamanlanmış görev `Komixsi Klip Cikar`, her gün 10:00).
 
 Etkin her yayıncı için `yayin_klip.py otomatik --yayinci <ad> --en-cok 2 --konusma` çalıştırır; işlenmiş yayınları o komut
-zaten atlar. Klip üretimi onaylamaz, yüklemez, paylaşmaz, push yapmaz. Üretimden SONRA (kilit bırakıldığında) tek istisna:
+zaten atlar. Klip üretimi onaylamaz, yüklemez, paylaşmaz, push yapmaz. Her yayıncının üretiminden SONRA (kilit bırakıldığında) tek istisna:
 `sosyal/ayarlar.json` klip.otomatik_gizli açıksa `klip_yayin.py otomatik-gizli` çalışır (2026-11-22, Cio): yeni klipleri onay.otomatik ile
 onaylar, sunucuya yükler, klipler.json'ı push eder, sosyal.yml turunu başlatır; YouTube'a YALNIZ GİZLİ (private) gider, Telegram'a tek mesaj atılır.
+Hazır klipler diğer yayıncıların taramasını beklemez; tur sonunda bekleyen yüklemeler de yeniden denenir.
 Herkese açmak Cio'nun işidir (YouTube Studio). Bu adımın hatası üretilen klipleri korur; loga ve başarısız çıkış koduna yansır.
 Panelden başlatılan klip işiyle aynı anda çalışmaz (çalışma dizinindeki `klip-cikar.kilit`): kilit doluysa en çok
 BEKLEME_SN bekler, olmazsa o gün atlanır ("0 yeni klip onay bekliyor"; ertesi gün tekrar denenir).
@@ -114,43 +115,50 @@ def main() -> int:
             adlar = []
             hatali += 1
         log.yaz(f"Etkin yayıncı: {', '.join(adlar) or '(yok)'}")
-        kilit = kk.Kilit(CALISMA, "günlük otomatik")
-        bitis = time.monotonic() + BEKLEME_SN
-        while True:
+        def gizli_adimi() -> None:
+            nonlocal hatali
             try:
-                kilit.al()
-                break
-            except kk.KilitDolu as e:
-                if time.monotonic() > bitis:
-                    log.yaz(f"Başka iş çalışıyor ({e.sahip}); {BEKLEME_SN // 60} dk beklendi, bugün atlandı")
-                    adlar = []
+                rc = otomatik_gizli_calistir(log)
+                log.yaz(f"otomatik gizli adımı bitti (çıkış kodu {rc})")
+                if rc != 0:
+                    hatali += 1
+            except Exception as e:  # üretim korunur, sonraki yayıncı devam eder
+                log.yaz(f"UYARI: otomatik gizli adımı tamamlanamadı: {type(e).__name__}: {e}")
+                hatali += 1
+
+        for ad in adlar:
+            kilit = kk.Kilit(CALISMA, "günlük otomatik")
+            bitis = time.monotonic() + BEKLEME_SN
+            while True:
+                try:
+                    kilit.al()
                     break
-                log.yaz(f"Başka iş çalışıyor ({e.sahip}); bekleniyor")
-                time.sleep(BEKLEME_ARALIK)
-        try:
-            for ad in adlar:
+                except kk.KilitDolu as e:
+                    if time.monotonic() >= bitis:
+                        log.yaz(f"Başka iş çalışıyor ({e.sahip}); {BEKLEME_SN // 60} dk beklendi, kalan yayıncılar bugün atlandı")
+                        break
+                    log.yaz(f"Başka iş çalışıyor ({e.sahip}); bekleniyor")
+                    time.sleep(BEKLEME_ARALIK)
+            if not kilit.elde:
+                break
+            n = 0
+            try:
                 log.yaz(f"{ad}: yeni yayınlar taranıyor")
                 try:
                     n = yayinci_calistir(ad, log)
-                except Exception as e:  # noqa: BLE001 — bir yayıncı patlarsa diğerleri sürsün
+                except Exception as e:  # bir yayıncı patlarsa diğerleri sürsün
                     log.yaz(f"HATA: {ad}: {type(e).__name__}: {e}")
                     hatali += 1
-                    continue
                 if n < 0:
                     hatali += 1
                     n = -n - 1000
                 toplam += n
-                kilit.tazele()
-        finally:
-            kilit.birak()
-        try:
-            rc = otomatik_gizli_calistir(log)
-            log.yaz(f"otomatik gizli adımı bitti (çıkış kodu {rc})")
-            if rc != 0:
-                hatali += 1
-        except Exception as e:  # noqa: BLE001 — üretim korunur, başarısız yükleme görev sonucuna yansır
-            log.yaz(f"UYARI: otomatik gizli adımı tamamlanamadı: {type(e).__name__}: {e}")
-            hatali += 1
+            finally:
+                kilit.birak()
+            if n:
+                gizli_adimi()
+        # Önceki turdan kalan veya üretim sayacına yansımayan paketleri de dene.
+        gizli_adimi()
         if hatali:
             log.yaz(f"Uyarı: {hatali} adımda hata oldu (ayrıntı yukarıda)")
         log.yaz(f"{toplam} yeni klip onay bekliyor")
