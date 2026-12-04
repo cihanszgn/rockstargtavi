@@ -424,6 +424,22 @@ class HatTests(unittest.TestCase):
             self.hat.yayinla(approved, 'test-owner-token')
         self.assertEqual(captured, approved)
 
+    def test_interrupted_approved_package_is_revalidated_and_published_without_rescan(self):
+        approved = [{'id': 'approved', 'otomasyon': {'hype': 5}}]
+        h.oto.json_yaz(self.hat.state / 'onayli-paket.json', approved)
+        h.oto.json_yaz(self.hat.state / 'denetimler.json', [
+            {'id': 'approved', 'kararlar': [{'id': 'approved', 'karar': 'onay', 'hype': 5, 'neden': 'kaynak uygun'}]}])
+        live = h.Hat(self.root, deneme=False, config={'eleme': [], 'yazar': [], 'denetci': []}, onayli_devam=True)
+        with patch.object(live, 'hazirlik'), patch.object(live, 'tara') as scan, \
+                patch.object(live, 'paket_kontrol', return_value=approved) as validate, \
+                patch.object(live, 'yayinla') as publish:
+            self.assertEqual(live.calistir(), 0)
+        scan.assert_not_called()
+        validate.assert_called_once_with(approved)
+        publish.assert_called_once()
+        self.assertEqual(live.sonuc['onaylanan'], ['approved'])
+        self.assertTrue(live.sonuc['kurtarildi'])
+
     def test_configured_attempt_ceiling_and_time_budget(self):
         limit = h.oto.CONFIG['sinirlar']['yazim_deneme']
         candidates = [self._aday(i, f'Haber {i}') for i in range(limit + 3)]
@@ -436,6 +452,21 @@ class HatTests(unittest.TestCase):
         with patch.object(self.hat, 'yaz') as write:
             self.assertEqual(self.hat.adaylari_isle(candidates), [])
         write.assert_not_called()
+
+    def test_approved_package_reserves_publish_budget_instead_of_new_research(self):
+        candidates = [self._aday(i, f'Haber {i}') for i in range(2)]
+        for c in candidates:
+            c['url'] = c['url'].replace('www.ign.com', 'news.xbox.com')
+        self.hat.deadline = h.time.monotonic() + 901
+        def accept(_):
+            self.hat.deadline = h.time.monotonic() + 899
+            return [{'id': 'approved'}]
+        with patch.object(self.hat, 'yaz', return_value={'id': 'approved'}) as write, \
+                patch.object(self.hat, 'denetle', side_effect=accept), \
+                patch.object(self.hat, 'paket_kontrol', side_effect=lambda xs: xs):
+            self.assertEqual(self.hat.adaylari_isle(candidates), [{'id': 'approved'}])
+        self.assertEqual(write.call_count, 1)
+        self.assertEqual(self.hat.sonuc['atlanan'][-1]['neden'], 'yayın bütçesi korunuyor: yedek araştırma başlatılmadı')
 
     def test_unreliable_local_veto_does_not_hide_followed_or_high_hype(self):
         self._oyunlar([{'ad': 'Takipli', 'eslesme': []}])

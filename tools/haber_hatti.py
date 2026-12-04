@@ -623,8 +623,9 @@ class Anlik:
 
 
 class Hat:
-    def __init__(self, root=ROOT, deneme=False, config=None, modeller=None):
+    def __init__(self, root=ROOT, deneme=False, config=None, modeller=None, onayli_devam=False):
         self.root, self.deneme = pathlib.Path(root), deneme
+        self.onayli_devam = onayli_devam
         gitdir = self.git('rev-parse', '--git-dir')
         self.state = (self.root / gitdir).resolve() / 'haber-oto'
         self.state.mkdir(parents=True, exist_ok=True)
@@ -1052,6 +1053,21 @@ class Hat:
         accepted = set(result['eklenen'])
         return [x for x in articles if x['id'] in accepted]
 
+    def onayli_kurtar(self):
+        """Kesilen turun bağımsız denetimden geçmiş paketini yeniden doğrula; yeni araştırma yapma."""
+        package = oku(self.state / 'onayli-paket.json')
+        audits = oku(self.state / 'denetimler.json')
+        approved_ids = {decision.get('id') for entry in audits for decision in entry.get('kararlar', [])
+                        if decision.get('karar') == 'onay'}
+        ids = {article.get('id') for article in package} if isinstance(package, list) else set()
+        if not ids or any(not isinstance(oid, str) or oid not in approved_ids for oid in ids):
+            hata('kurtarılacak paketin her haberi için bağımsız denetim onayı gerekli')
+        approved = self.paket_kontrol(package)
+        if not approved:
+            hata('kesilen turun onaylı paketi güncel doğrulamadan geçmedi')
+        self.tur_onayli = approved
+        return approved
+
     def yaz(self, candidate):
         # Sayfa yedeği yalnız yazılacak adaylarda, turda en çok sekiz HTTPS isteği.
         fetched = {}
@@ -1257,9 +1273,10 @@ class Hat:
             if game and game in games:
                 self.sonuc['atlanan'].append({'baslik': candidate['baslik'], 'neden': 'aynı oyundan bu tur bir haber onaylandı'})
                 continue
-            # Yeni araştırma başlatırken denetim ve kapanış için süre bırak.
-            if self.deadline - time.monotonic() < 120:
-                self.sonuc['atlanan'].append({'baslik': candidate['baslik'], 'neden': 'tur süre bütçesi: yedek başlatılmadı'})
+            # Onaylı paketi derleme/test/push/canlı doğrulama için korunan bütçeyle yayımla;
+            # son dakikalarda yeni bir model çağrısı mevcut onayın yayınını engellemesin.
+            if self.deadline - time.monotonic() < self.config.get('yayin_rezervi', 900):
+                self.sonuc['atlanan'].append({'baslik': candidate['baslik'], 'neden': 'yayın bütçesi korunuyor: yedek araştırma başlatılmadı'})
                 break
             self.sonuc['yazim_deneme'] = self.sonuc.get('yazim_deneme', 0) + 1
             attempts += 1
@@ -1387,6 +1404,8 @@ class Hat:
             argv += ['--modeller', str(self.modeller)]
         if self.deneme:
             argv.append('--deneme')
+        if self.onayli_devam:
+            argv.append('--onayli-devam')
         # Kilit bırakılmadan çocuk aynı sahipliği doğrular. Token stdout/argv'ye çıkmaz.
         env = temiz_ortam()
         for key in ('CLAUDE_CODE_OAUTH_TOKEN', 'NVIDIA_API_KEY', 'NVIDIA_BASE_URL', 'HABER_NABIZ'):
@@ -1425,14 +1444,18 @@ class Hat:
         try:
             self.hazirlik()
             self.snapshot = Anlik(self.root)
-            for name, initial in (('denetim.json', None), ('paket.json', []), ('yazilan-paket.json', []), ('onayli-paket.json', [])):
-                oto.json_yaz(self.state / name, initial)
-            scan = self.tara()
-            self.sonuc['kaynaklar'] = scan['kaynaklar']
-            self.sonuc['aday_sayisi'] = len(scan['adaylar'])
-            selected = self.ele(scan['adaylar'])
-            approved = self.adaylari_isle(selected)
-            oto.json_yaz(self.state / 'onayli-paket.json', approved)
+            if self.onayli_devam:
+                approved = self.onayli_kurtar()
+                self.sonuc['kurtarildi'] = True
+            else:
+                for name, initial in (('denetim.json', None), ('paket.json', []), ('yazilan-paket.json', []), ('onayli-paket.json', [])):
+                    oto.json_yaz(self.state / name, initial)
+                scan = self.tara()
+                self.sonuc['kaynaklar'] = scan['kaynaklar']
+                self.sonuc['aday_sayisi'] = len(scan['adaylar'])
+                selected = self.ele(scan['adaylar'])
+                approved = self.adaylari_isle(selected)
+                oto.json_yaz(self.state / 'onayli-paket.json', approved)
             if approved and not self.deneme:
                 # Reddedilen haberin senaryosu yayın paketine karışmasın.
                 allowed = {f"video/senaryo/{x['id']}-{d}.json" for x in approved for d in oto.DILLER}
@@ -1520,6 +1543,7 @@ def yayin_dosyasi_izinli(n, scenarios=()):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--deneme', action='store_true')
+    parser.add_argument('--onayli-devam', action='store_true', help='Kesilen turun denetimli paketini yeniden doğrula ve yayımla')
     parser.add_argument('--modeller', help='Model zinciri JSON dosyası (veya HABER_MODELLER)')
     parser.add_argument('--nabiz-kontrol', type=pathlib.Path, help=argparse.SUPPRESS)
     parser.add_argument('--pc-sonuc', type=pathlib.Path, help=argparse.SUPPRESS)
@@ -1551,7 +1575,7 @@ def main():
     if args.yerel:
         return yerel_tek(args.yardimci, args.model, args.baglam, args.saglik, args.cikti_token)
     devral = json.load(sys.stdin) if args.yeniden_head else None
-    return Hat(deneme=args.deneme, modeller=args.modeller).calistir(devral, args.yeniden_head)
+    return Hat(deneme=args.deneme, modeller=args.modeller, onayli_devam=args.onayli_devam).calistir(devral, args.yeniden_head)
 
 
 if __name__ == '__main__':
