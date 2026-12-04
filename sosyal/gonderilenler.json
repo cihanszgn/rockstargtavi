@@ -1474,6 +1474,22 @@
   "url": "https://www.youtube.com/shorts/3Yzo2w6qcA8",
   "zaman": "2026-11-25T17:00:59+00:00"
  },
+ "jahrein-20261129-01a22873-klip-01|klip|youtube|short": {
+  "bicim": "short",
+  "boyut": 11368405,
+  "dil": "klip",
+  "durum": "tamam",
+  "gizli": true,
+  "hesap": "klip",
+  "id": "jahrein-20261129-01a22873-klip-01",
+  "kimlik": "tRcD7W5cUM4",
+  "niyet_zamani": "2026-12-04T15:55:08+00:00",
+  "oturum": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&upload_id=AFy3sg3hToOWMwBNvHcEw5ocBYHMLBHvBdmHPp7_DT0LPNnbx7CDPYA3_o51L_BfGXvFoQektZLTvMKv9JfEX78cK4vOjFxGjVJidDIFgWI_ZvM",
+  "platform": "youtube",
+  "sosyal_tur": "klip",
+  "url": "https://www.youtube.com/shorts/tRcD7W5cUM4",
+  "zaman": "2026-12-04T15:55:08+00:00"
+ },
  "jahrein-20261129-16ba9316-klip-02|klip|youtube|short": {
   "bicim": "short",
   "boyut": 15514571,
