@@ -189,6 +189,12 @@ class GecerlilikTests(unittest.TestCase):
         d.sayi('y', 'ilk 7 bölüm')
         self.assertTrue(any('"7" sayısı haber metninde yok' in e for e in d.hatalar))
         # Sıradan kelimeler sayıya dönüşmez: "bir" metinde varsa 1 kabul edilmez.
+        # Haberdeki "15.000" anlatımda "15 bin", "1.500.000" ise "1,5 milyon" söylenebilir.
+        d3 = v.Denetci({'oyun': 'X', 'tarih': '', 'diller': {'tr': {'metin': '15.000 NPC ve 1.500.000 oyuncu.'}}}, 'tr')
+        d3.sayi('y', '15 bin NPC, 1,5 milyon oyuncu')
+        self.assertEqual(d3.hatalar, [])
+        d3.sayi('y', '16 bin NPC')
+        self.assertTrue(any('"16" sayısı' in e for e in d3.hatalar))
         d2 = v.Denetci({'oyun': 'X', 'tarih': '', 'diller': {'tr': {'metin': 'Bir oyuncu ile oynanır.'}}}, 'tr')
         d2.sayi('y', 'bir 1 oyuncu')
         self.assertTrue(any('"1" sayısı' in e for e in d2.hatalar))

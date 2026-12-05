@@ -373,6 +373,20 @@ class HatTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'özel ad: WhereRiversFlow'):
             koruma.denetle({'diller': {'en': {'metin': 'The update for WhereRiversFlow adds a region.'}}}, candidate)
 
+    def test_thousand_words_outlet_name_and_try_verb_are_not_hallucinations(self):
+        # Gerçek tur (06:22 UTC): kaynak "15,000 NPCs"; MiniMax tr "15 bin NPC", en "Would you try" ve
+        # "PlayStation Blog" yazdı. Üçü de uydurma sayıldı.
+        candidate = {'ad': 'PlayStation Blog', 'kaynak_metni': 'Hangzhou has 15,000 NPCs and 1.5 million visitors.'}
+        koruma.denetle({'diller': {'tr': {'metin': 'Hangzhou 15 bin NPC ve 1,5 milyon ziyaretçi sunuyor.'},
+                                   'es': {'metin': 'Hangzhou tiene 15 mil PNJ.'},
+                                   'en': {'metin': 'According to the PlayStation Blog, would you try it first?'}}},
+                       candidate)
+        for text, expected in (('Hangzhou 16 bin NPC sunuyor.', 'sayı/tarih/fiyat: 16000'),
+                               ('Fiyatı 500 TL.', 'platform/para: try'),
+                               ('The Xbox Blog says so.', 'özel ad: Xbox')):
+            with self.assertRaisesRegex(ValueError, expected):
+                koruma.denetle({'diller': {'en': {'metin': text}}}, candidate)
+
     def test_month_alias_inside_other_words_is_not_a_month(self):
         # Gerçek aday çıktıları: "maintenant" (şimdi) ve "maison" (ev) "mai" (Mayıs) öneki sayılıp
         # hem "may" hem fazladan "5" olarak reddediliyordu. Kaynakta Mayıs yok.

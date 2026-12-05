@@ -324,6 +324,15 @@ class Denetci:
         sayilar = {m.group() for m in SAYI.finditer(izin)}
         kelimeler = SAYI_KELIMELERI.get(dil, {})
         sayilar |= {str(kelimeler[k]) for k in re.findall(r"\w+", izin.lower()) if k in kelimeler}
+        # Haberde "15.000" yazıyorsa anlatımdaki "15 bin" / "1,5 milyon" aynı değerdir.
+        for s in list(sayilar):
+            if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+|\d+000", s):
+                n = int(re.sub(r"[.,]", "", s))
+                for bolen in (10 ** 3, 10 ** 6, 10 ** 9):
+                    if n >= bolen and n % bolen == 0:
+                        sayilar.add(str(n // bolen))
+                    elif n > bolen and n % (bolen // 10) == 0:
+                        sayilar.add(f"{n // bolen},{n % bolen // (bolen // 10)}")
         sayilar |= {s.lstrip("0") or "0" for s in sayilar}
         sayilar |= {s.replace(",", ".") for s in sayilar} | {s.replace(".", ",") for s in sayilar}
         self.izinli_sayilar = sayilar

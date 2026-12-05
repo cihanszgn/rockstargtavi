@@ -11,11 +11,26 @@ def norm(text):
     return re.sub(r'\s+', ' ', text)
 
 
+CARPANLAR = {
+    r'bin|thousand|mil|mille|tausend|тысяч\w*': 10 ** 3,
+    r'milyon|millions?|millones|millon|milioni?|millionen|миллион\w*': 10 ** 6,
+    r'milyar|billions?|milliards?|miliardi?|milliarden|миллиард\w*': 10 ** 9,
+}
+
+
+def carpan_ac(match):
+    number, word = match.group(1).replace(',', '.'), match.group(2)
+    factor = next(v for k, v in CARPANLAR.items() if re.fullmatch(k, word))
+    return str(round(float(number) * factor))
+
+
 def sayilar(text):
     # Dil çevirisi binlik/ondalık ayıracı değiştirebilir; değer korunur.
     original = text
     text = re.sub(r'\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b', r'\3-\2-\1', norm(text))
     text = re.sub(r'(\d{4}-\d{2}-\d{2})t(?=\d)', r'\1 ', text)
+    # "15 bin", "15 mil", "1,5 million" kaynaktaki "15,000"/"1.5 million" ile aynı değerdir.
+    text = re.sub(r'(?<![\d.,])(\d+(?:[.,]\d{1,2})?)\s*(' + '|'.join(CARPANLAR) + r')(?!\w)', carpan_ac, text)
     # Fransızca/İsveççe binlik ayıracı boşluktur: "15 000" = 15,000.
     text = re.sub(r'(?<![\d.,])\d{1,3}(?: \d{3})+(?![.,]?\d)', lambda m: m.group(0).replace(' ', ''), text)
     found = set()
@@ -42,7 +57,8 @@ PLATFORMLAR = {
 }
 PARALAR = {'usd': r'\$|\busd\b|\bdollars?\b|\bdolar\b',
            'eur': r'€|\beur\b|\beuros?\b', 'gbp': r'£|\bgbp\b|\bpounds?\b|\bsterlin\b',
-           'try': r'₺|\btry\b|\btl\b|\blira\b'}
+           # "TRY" kodu yazılmaz: küçük harfe indirilen metinde İngilizce "try" fiiliyle karışır.
+           'try': r'₺|\btl\b|\blira\b'}
 AYLAR = [
     ('january', 'ocak', 'enero', 'janvier', 'januar', 'gennaio', 'январ'),
     ('february', 'subat', 'febrero', 'fevrier', 'februar', 'febbraio', 'феврал'),
@@ -126,8 +142,9 @@ def tarihler(text):
 def kaynak_metni(candidate):
     refs = [candidate, *candidate.get('ilgili_kaynaklar', [])]
     # Modelin kendi yazdığı URL/kanıt/metin doğrulamanın girdisi olamaz.
+    # 'ad' akış ayarındaki yayıncı adıdır ("PlayStation Blog"); metinde anılması uydurma değildir.
     source = '\n'.join(str(ref.get(key) or '') for ref in refs
-                       for key in ('baslik', 'ozet', 'kaynak_metni', 'tarih'))
+                       for key in ('baslik', 'ozet', 'kaynak_metni', 'tarih', 'ad'))
     if candidate.get('resmi_veri'):
         source += '\n' + json.dumps(candidate['resmi_veri'], ensure_ascii=False)
     return source
