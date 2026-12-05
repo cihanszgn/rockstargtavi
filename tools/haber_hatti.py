@@ -520,6 +520,22 @@ def senaryo_kokune_tasi(value):
     return value
 
 
+def otomasyon_kokune_tasi(value):
+    """Yazar 'otomasyon' bloğunu dil alanının içine koyarsa haberin kök otomasyonuna taşır.
+
+    Haberde zaten dolu bir otomasyon varsa dil içindeki kopya atılır; haberdeki değer korunur.
+    Dil alanında yalnız diller bulunmalıdır, bu yüzden taşınmayan kopya da kaldırılır.
+    """
+    article = value.get('haber') if isinstance(value, dict) else None
+    diller = article.get('diller') if isinstance(article, dict) else None
+    if not isinstance(diller, dict) or 'otomasyon' not in diller:
+        return value
+    nested = diller.pop('otomasyon')
+    if article.get('otomasyon') is None and isinstance(nested, dict):
+        article['otomasyon'] = nested
+    return value
+
+
 def ornek_bulasmasi(value, candidate):
     output = json.dumps(value, ensure_ascii=False).casefold()
     source = json.dumps([candidate, *candidate.get('ilgili_kaynaklar', [])], ensure_ascii=False).casefold()
@@ -1330,6 +1346,8 @@ class Hat:
                 hata('yazar durum/haber şeması geçersiz')
             # Yazar senaryoyu bazen haberin içine koyar; şema kökte ister. Alan sayısı kontrolünden önce taşınır.
             senaryo_kokune_tasi(value)
+            # Yazar otomasyon bloğunu bazen dil alanının içine koyar; kök şemaya taşınır.
+            otomasyon_kokune_tasi(value)
             required = {'id', 'oyun', 'tarih', 'tur', 'platform', 'kaynaklar', 'diller', 'otomasyon'}
             if set(article) != required:
                 hata('haber alanları eksik/fazla: ' + ', '.join(sorted(set(article) ^ required)))

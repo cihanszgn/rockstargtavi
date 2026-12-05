@@ -302,6 +302,45 @@ class HatTests(unittest.TestCase):
             with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'hallucination-reject.*' + expected):
                 koruma.denetle({'diller': {'en': {'metin': text}}}, candidate)
 
+    def test_source_guard_accepts_plural_of_source_name_but_not_new_plural(self):
+        # Gerçek aday: kaynak "Chapter 1-3" diyor; yazar "Chapters 1-3" yazdı. Aynı bilginin çoğulu.
+        candidate = {'kaynak_metni': 'The free Prologue Demo lets you play character creation and Chapter 1-3.'}
+        koruma.denetle({'diller': {'en': {'metin': 'The free Prologue Demo lets you play character creation and Chapters 1-3.'}}}, candidate)
+        with self.assertRaisesRegex(ValueError, 'özel ad: Quests'):
+            koruma.denetle({'diller': {'en': {'metin': 'The free Prologue Demo includes Quests 1-3.'}}}, candidate)
+
+    def test_month_alias_inside_other_words_is_not_a_month(self):
+        # Gerçek aday çıktıları: "maintenant" (şimdi) ve "maison" (ev) "mai" (Mayıs) öneki sayılıp
+        # hem "may" hem fazladan "5" olarak reddediliyordu. Kaynakta Mayıs yok.
+        self.assertFalse(koruma.ay_var('Monster Hunter Wilds propose dès maintenant un prologue.', 'mai'))
+        self.assertFalse(koruma.ay_var('pour chasser à la maison ou en déplacement', 'mai'))
+        self.assertFalse(koruma.ay_var('Un martes de juegos', 'mart'))
+        self.assertTrue(koruma.ay_var('Sortie le 4 mai 2026.', 'mai'))
+        self.assertTrue(koruma.ay_var("Mayıs'ta çıkacak", 'mayis'))
+        self.assertTrue(koruma.ay_var("Mart'ta çıkacak", 'mart'))
+        candidate = {'kaynak_metni': 'Monster Hunter Wilds arrives on December 4, 2026 for Nintendo Switch 2.',
+                     'tarih': '2026-12-04T00:00:00+00:00'}
+        article = {'oyun': 'Monster Hunter Wilds', 'platform': ['Nintendo Switch 2'], 'diller': {'fr': {
+            'metin': 'Monster Hunter Wilds arrive le 4 décembre 2026 sur Nintendo Switch 2 ; le prologue jouable est dès maintenant disponible, pour chasser à la maison ou en déplacement.'}}}
+        koruma.denetle(article, candidate)
+        article['diller']['fr']['metin'] = 'Monster Hunter Wilds arrive le 4 décembre 2026 sur Nintendo Switch 2, sortie le 4 mai 2026.'
+        with self.assertRaisesRegex(ValueError, 'kaynakta olmayan ay: may'):
+            koruma.denetle(article, candidate)
+
+    def test_otomasyon_block_inside_languages_moves_to_article_root(self):
+        # Gerçek aday (model-4): otomasyon bloğu haberin kökünde değil diller içinde geldi.
+        block = {'hype': 2, 'konu': 'Monster Hunter Wilds', 'resmi_url': 'https://www.nintendo.com/us/whatsnew/sound-the-hunting-horns-monster-hunter-wilds-is-approaching/',
+                 'teyit_turu': 'resmi', 'teyit_zamani': '2026-12-05T03:10:11+00:00', 'oyuncuya_fayda': 'Ücretsiz demo.'}
+        value = {'durum': 'yazildi', 'haber': {'id': 'x', 'diller': {'tr': {'baslik': 'b'}, 'otomasyon': block}}}
+        h.otomasyon_kokune_tasi(value)
+        self.assertEqual(value['haber']['otomasyon'], block)
+        self.assertEqual(set(value['haber']['diller']), {'tr'})
+        # Haberde zaten otomasyon varsa kökteki değer korunur; dil içindeki kopya atılır.
+        value = {'haber': {'otomasyon': {'konu': 'kök'}, 'diller': {'tr': {}, 'otomasyon': {'konu': 'kopya'}}}}
+        h.otomasyon_kokune_tasi(value)
+        self.assertEqual(value['haber']['otomasyon'], {'konu': 'kök'})
+        self.assertEqual(set(value['haber']['diller']), {'tr'})
+
     def test_publish_reserve_blocks_every_stage_and_git_never_gets_two_seconds(self):
         self.hat.config['yayin_rezervi'] = 900
         self.hat.deadline = 1000

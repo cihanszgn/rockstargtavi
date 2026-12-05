@@ -90,6 +90,11 @@ def ay_var(text, word):
     # İngilizce "may" yardımcı fiili Mayıs ayı değildir.
     if word == 'may':
         return bool(re.search(r'\bMay\b', str(text)))
+    # Kısa takma adlar başka dillerde kelimenin başı olabilir: Fransızca "maison"/"maintenant"
+    # ("mai" = Mayıs) ve İspanyolca "martes"/"mayor" ay değildir. Kısa adlarda yalnız tam kelime
+    # ya da kesme işaretli ek ("Mart'ta") sayılır; uzun adlar (Mayıs, Haziran...) ekli biçimlerle eşleşir.
+    if len(word) <= 4:
+        return bool(re.search(r'\b' + re.escape(word) + r"(?:['’]\w*)?(?!\w)", norm(text)))
     return bool(re.search(r'\b' + re.escape(word) + r'\w*\b', norm(text)))
 
 
@@ -226,6 +231,10 @@ def denetle(article, candidate):
         n = norm(re.sub(r"[’']s$", '', name, flags=re.I))
         # Kaynaktaki çoğul/iyelik biçimi ("NPCs", "Xbox's") aynı adın kanıtıdır.
         if n in GENEL or len(n) < 2 or re.search(r'\b' + re.escape(n) + r"(?:s|es|[’']s)?\b", canonical):
+            continue
+        # Kaynaktaki tekil biçim metinde çoğul yazılmışsa ("Chapter 1-3" → "Chapters") aynı adın kanıtıdır.
+        tekil = n[:-1] if n.endswith('s') and len(n) > 3 else ''
+        if tekil and re.search(r'\b' + re.escape(tekil) + r"(?:[’']s)?\b", canonical):
             continue
         # Platformun resmî adı ile kısa adı eşdeğerdir.
         if any(re.fullmatch(pattern, n) and re.search(pattern, canonical) for pattern in PLATFORMLAR.values()):

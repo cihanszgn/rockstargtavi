@@ -110,6 +110,14 @@ HAFTA = {"tr": "PSÇPCCP", "en": "MTWTFSS", "fr": "LMMJVSD", "es": "LMXJVSD", "d
 KAYNAK_ETIKET = {"tr": "RESMÎ KAYNAK", "en": "OFFICIAL SOURCE", "fr": "SOURCE OFFICIELLE", "es": "FUENTE OFICIAL",
                  "de": "OFFIZIELLE QUELLE", "nl": "OFFICIËLE BRON", "zh": "官方来源"}
 SAYI = re.compile(r"\d+(?:[.,]\d+)*")
+# Haber metninde sayı yazıyla geçiyorsa ("ilk üç bölüm") rakam da kanıtlanmış sayılır.
+# Yalnız belirsiz olmayan sözcükler: "bir", "one", "un", "on" gibi sıradan kelimeler sayıya dönüştürülmez.
+SAYI_KELIMELERI = {
+    "tr": {"iki": 2, "üç": 3, "dört": 4, "beş": 5, "altı": 6, "yedi": 7, "sekiz": 8, "dokuz": 9},
+    "en": {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10},
+    "fr": {"deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six": 6, "sept": 7, "huit": 8, "neuf": 9, "dix": 10},
+    "es": {"dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7, "ocho": 8, "nueve": 9, "diez": 10},
+}
 NOKTALAMA = "\"'“”‘’()[]{}.,;:!?…«»"
 KESMELER = ("'", "’")
 CUMLE_SONU = ".!?…:;"
@@ -313,6 +321,8 @@ class Denetci:
         self.kaynak_metin = " ".join([d.get("baslik", ""), d.get("ozet", ""), d.get("metin", "")])
         izin = " ".join([self.kaynak_metin, haber.get("oyun", ""), haber.get("tarih", "").replace("-", " ")])
         sayilar = {m.group() for m in SAYI.finditer(izin)}
+        kelimeler = SAYI_KELIMELERI.get(dil, {})
+        sayilar |= {str(kelimeler[k]) for k in re.findall(r"\w+", izin.lower()) if k in kelimeler}
         sayilar |= {s.lstrip("0") or "0" for s in sayilar}
         sayilar |= {s.replace(",", ".") for s in sayilar} | {s.replace(".", ",") for s in sayilar}
         self.izinli_sayilar = sayilar

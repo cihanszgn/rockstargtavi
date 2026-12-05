@@ -178,6 +178,21 @@ class GecerlilikTests(unittest.TestCase):
         s['okunus']['PlayStation'] = 'Pleysteyşın 5'
         self.assertTrue(any(e.startswith('okunus.PlayStation') and '"5"' in e for e in hatalar(s)))
 
+    def test_yazili_sayi_haber_metninde_sayilir(self):
+        # Gerçek aday (model-6, tr): metin "ilk üç bölümü" diyor; sahne rakam "3" yazdı. Aynı değer.
+        haber_ = {'oyun': 'Monster Hunter Wilds', 'tarih': '2026-12-04T00:00:00+00:00',
+                  'diller': {'tr': {'baslik': 'Monster Hunter Wilds', 'ozet': '',
+                                    'metin': 'Demo, karakter oluşturma ile ilk üç bölümü içeriyor.'}}}
+        d = v.Denetci(haber_, 'tr')
+        d.sayi('y', 'ilk 3 bölüm')
+        self.assertEqual(d.hatalar, [])
+        d.sayi('y', 'ilk 7 bölüm')
+        self.assertTrue(any('"7" sayısı haber metninde yok' in e for e in d.hatalar))
+        # Sıradan kelimeler sayıya dönüşmez: "bir" metinde varsa 1 kabul edilmez.
+        d2 = v.Denetci({'oyun': 'X', 'tarih': '', 'diller': {'tr': {'metin': 'Bir oyuncu ile oynanır.'}}}, 'tr')
+        d2.sayi('y', 'bir 1 oyuncu')
+        self.assertTrue(any('"1" sayısı' in e for e in d2.hatalar))
+
     def test_web_adresi_seslendirilmez(self):
         for anlatim in ("Bütün ayrıntılar ctrl-agame.com'da.", 'Ayrıntılar www.ornek.net adresinde.',
                         'Notlar https://example.com/blog sayfasında.', "Ayrıntılar kontrol ey geym nokta kom'da."):
