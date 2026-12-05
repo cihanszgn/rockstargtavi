@@ -1,0 +1,130 @@
+{
+ "id": "marvels-wolverine-aralik-2026-guncellemesi-permadeath",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "La muerte reinicia tu historia. Ya está la actualización de diciembre de Marvel’s Wolverine.",
+   "veri": {
+    "ust_etiket": "ACTUALIZACIÓN DE DICIEMBRE",
+    "baslik": "Llega el modo Permadeath",
+    "vurgu": [
+     "Permadeath",
+     "modo"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "NUEVO MODO PERMADEATH",
+    "alt": "La muerte reinicia la historia"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Llegan cuatro Nightmare Trials: oleadas infinitas, tres jefes, combate en equipo y objetos destructibles.",
+   "veri": {
+    "baslik": "CUATRO NUEVAS PRUEBAS",
+    "maddeler": [
+     {
+      "metin": "Endless Gauntlet: oleadas infinitas"
+     },
+     {
+      "metin": "Rogue's Gallery: tres jefes"
+     },
+     {
+      "metin": "With Friends Like These: combate en equipo"
+     },
+     {
+      "metin": "Rage Room: objetos destructibles"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "NIGHTMARE TRIALS",
+    "alt": "Cuatro nuevos retos"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Las piezas del traje Bone Claw Animated se desbloquean completando las nuevas pruebas.",
+   "veri": {
+    "baslik": "NUEVO TRAJE",
+    "maddeler": [
+     {
+      "metin": "Traje Bone Claw Animated"
+     },
+     {
+      "metin": "Piezas desbloqueables con pruebas"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "BONE CLAW ANIMATED",
+    "alt": "Desbloquea piezas con pruebas"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "El combate añade Get Behind, Whirling Ender, Extended Combo y Helix Conversion.",
+   "veri": {
+    "baslik": "OPCIONES DE COMBATE",
+    "platformlar": [
+     "PS5"
+    ],
+    "sayilar": [
+     {
+      "deger": "4",
+      "etiket": "nuevas pruebas"
+     },
+     {
+      "deger": "3",
+      "etiket": "jefes"
+     }
+    ],
+    "not": "Nuevas técnicas y adaptaciones"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "MÁS COMBATE",
+    "alt": "Nuevas técnicas y adaptaciones"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "¿Probarás el modo Permadeath? Todos los detalles en nuestra web, Control A Game.",
+   "veri": {
+    "cagri": "¿Probarás el modo Permadeath?",
+    "alt": "Todos los detalles en nuestra web, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Todos los detalles en la web"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "id": "marvels-wolverine-aralik-2026-guncellemesi-permadeath",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Death resets your story. Marvel’s Wolverine's December update is live.",
+   "veri": {
+    "ust_etiket": "DECEMBER UPDATE",
+    "baslik": "Permadeath mode arrives",
+    "vurgu": [
+     "Permadeath",
+     "mode"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "NEW PERMADEATH MODE",
+    "alt": "Death resets story progress"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Four new Nightmare Trials arrive: endless waves, three bosses, team combat and destructible-object scoring.",
+   "veri": {
+    "baslik": "FOUR NEW TRIALS",
+    "maddeler": [
+     {
+      "metin": "Endless Gauntlet: endless waves"
+     },
+     {
+      "metin": "Rogue's Gallery: three boss fights"
+     },
+     {
+      "metin": "With Friends Like These: team combat"
+     },
+     {
+      "metin": "Rage Room: destructible objects"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "NIGHTMARE TRIALS",
+    "alt": "Four new challenges"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Pieces of the Bone Claw Animated suit unlock by completing the new trials.",
+   "veri": {
+    "baslik": "NEW SUIT",
+    "maddeler": [
+     {
+      "metin": "Bone Claw Animated suit"
+     },
+     {
+      "metin": "Pieces unlock through trials"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "BONE CLAW ANIMATED",
+    "alt": "Unlock pieces through trials"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "New combat techniques include Get Behind, Whirling Ender, Extended Combo and Helix Conversion.",
+   "veri": {
+    "baslik": "COMBAT OPTIONS",
+    "platformlar": [
+     "PS5"
+    ],
+    "sayilar": [
+     {
+      "deger": "4",
+      "etiket": "new trials"
+     },
+     {
+      "deger": "3",
+      "etiket": "bosses"
+     }
+    ],
+    "not": "New techniques and adaptations"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "MORE COMBAT OPTIONS",
+    "alt": "New techniques and adaptations"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Will you try the Permadeath mode? Read the full story on our site, Control A Game.",
+   "veri": {
+    "cagri": "Will you try the Permadeath mode?",
+    "alt": "Read the full story on our site, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Full story on our site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "id": "marvels-wolverine-aralik-2026-guncellemesi-permadeath",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Ölüm, hikâyeni sıfırlıyor. Marvel’s Wolverine'in Aralık güncellemesi yayında.",
+   "veri": {
+    "ust_etiket": "ARALIK GÜNCELLEMESİ",
+    "baslik": "Permadeath modu geldi",
+    "vurgu": [
+     "Permadeath",
+     "modu"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "YENİ PERMADEATH MODU",
+    "alt": "Ölüm hikâye ilerlemesini sıfırlar"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Dört yeni Nightmare Trial geliyor: sonsuz dalgalar, üç boss, takım savaşı ve yıkılabilir nesnelerle skor.",
+   "veri": {
+    "baslik": "DÖRT YENİ DENEME",
+    "maddeler": [
+     {
+      "metin": "Endless Gauntlet: sonsuz dalgalar"
+     },
+     {
+      "metin": "Rogue's Gallery: üç boss savaşı"
+     },
+     {
+      "metin": "With Friends Like These: takım savaşı"
+     },
+     {
+      "metin": "Rage Room: yıkılabilir nesneler"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "NIGHTMARE TRIALS",
+    "alt": "Dört yeni içerik"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Bone Claw Animated kıyafetinin parçaları yeni denemeleri tamamlayarak açılıyor.",
+   "veri": {
+    "baslik": "YENİ KIYAFET",
+    "maddeler": [
+     {
+      "metin": "Bone Claw Animated kıyafeti"
+     },
+     {
+      "metin": "Yeni denemelerle parçalar açılır"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "BONE CLAW ANIMATED",
+    "alt": "Denemelerle parça parça açılır"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Get Behind, Whirling Ender, Extended Combo ve Helix Conversion gibi yeni savaş teknikleri ekleniyor.",
+   "veri": {
+    "baslik": "SAVAŞ SEÇENEKLERİ",
+    "platformlar": [
+     "PS5"
+    ],
+    "sayilar": [
+     {
+      "deger": "4",
+      "etiket": "yeni deneme"
+     },
+     {
+      "deger": "3",
+      "etiket": "boss"
+     }
+    ],
+    "not": "Yeni teknikler ve uyarlamalar"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "DAHA FAZLA SAVAŞ",
+    "alt": "Yeni teknikler ve uyarlamalar"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Permadeath modunu deneyecek misin? Tamamı sitemizde, Control A Game'de.",
+   "veri": {
+    "cagri": "Permadeath modunu deneyecek misin?",
+    "alt": "Tamamı sitemizde, Control A Game'de."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Haberin tamamı sitemizde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

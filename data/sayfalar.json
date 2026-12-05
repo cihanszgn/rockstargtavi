@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"b287ca7c5262",
+"225c64b0ef95",
 "2026-12-05"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"33ea85ce26e0",
+"be9e03ae362d",
 "2026-12-05"
 ],
 "de/spiele/apex-legends.html": [
@@ -372,8 +372,8 @@
 "2026-11-30"
 ],
 "de/thema/ps5.html": [
-"a807088ea917",
-"2026-11-30"
+"d6948cfdcb1d",
+"2026-12-05"
 ],
 "de/thema/riotgames.html": [
 "ffecc06c4733",
@@ -404,8 +404,8 @@
 "2026-12-05"
 ],
 "de/thema/tur-guncelleme.html": [
-"67b8cd5da79d",
-"2026-12-04"
+"52c2e1d628cb",
+"2026-12-05"
 ],
 "de/thema/tur-haber.html": [
 "2e22cbc4c199",
@@ -480,7 +480,7 @@
 "2026-12-05"
 ],
 "en/game-news.html": [
-"53c05fda3339",
+"4d5904e93f6c",
 "2026-12-05"
 ],
 "en/game/apex-legends.html": [
@@ -736,7 +736,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"ad1319846fe8",
+"dd4ff69b280e",
 "2026-12-05"
 ],
 "en/languages.html": [
@@ -836,8 +836,8 @@
 "2026-12-05"
 ],
 "en/tag/ps5.html": [
-"d1d0c8b06e0e",
-"2026-11-30"
+"229fdb99e48f",
+"2026-12-05"
 ],
 "en/tag/riotgames.html": [
 "b962edac83a6",
@@ -868,7 +868,7 @@
 "2026-12-05"
 ],
 "en/tag/tur-guncelleme.html": [
-"9ff687da121c",
+"159b17510017",
 "2026-12-05"
 ],
 "en/tag/tur-haber.html": [
@@ -1008,7 +1008,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"20a9222cf1ba",
+"5d7ff08ddb53",
 "2026-12-05"
 ],
 "es/juego/apex-legends.html": [
@@ -1196,7 +1196,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"773e4e39c57c",
+"494f3d038be0",
 "2026-12-05"
 ],
 "es/ofertas.html": [
@@ -1288,8 +1288,8 @@
 "2026-12-05"
 ],
 "es/tema/ps5.html": [
-"a88f4dfb5152",
-"2026-11-30"
+"a34dbf7b8956",
+"2026-12-05"
 ],
 "es/tema/riotgames.html": [
 "fd502fa6da5d",
@@ -1320,7 +1320,7 @@
 "2026-12-05"
 ],
 "es/tema/tur-guncelleme.html": [
-"7603da9effca",
+"12f6114ed85f",
 "2026-12-05"
 ],
 "es/tema/tur-haber.html": [
@@ -1444,8 +1444,8 @@
 "2026-12-05"
 ],
 "etiket/ps5.html": [
-"25a1f83998f3",
-"2026-11-30"
+"0e14452d61d9",
+"2026-12-05"
 ],
 "etiket/riotgames.html": [
 "b0943170e90a",
@@ -1476,7 +1476,7 @@
 "2026-12-05"
 ],
 "etiket/tur-guncelleme.html": [
-"7cab23c7aa6f",
+"d8bf84feaeb4",
 "2026-12-05"
 ],
 "etiket/tur-haber.html": [
@@ -1532,7 +1532,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"866d8f6ed32c",
+"9093da260e08",
 "2026-12-05"
 ],
 "fr/calendrier-sorties.html": [
@@ -1620,7 +1620,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"35b1934cb89e",
+"782d36334658",
 "2026-12-05"
 ],
 "fr/jeu/apex-legends.html": [
@@ -1896,8 +1896,8 @@
 "2026-12-05"
 ],
 "fr/sujet/ps5.html": [
-"193c754214cf",
-"2026-11-30"
+"410c547c0727",
+"2026-12-05"
 ],
 "fr/sujet/riotgames.html": [
 "c85b57f24851",
@@ -1928,7 +1928,7 @@
 "2026-12-05"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"724b4f25cb1f",
+"9cf22b864252",
 "2026-12-05"
 ],
 "fr/sujet/tur-haber.html": [
@@ -2016,7 +2016,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"f1e598833695",
+"2e0ca8325dc4",
 "2026-12-05"
 ],
 "indirimler.html": [
@@ -2036,7 +2036,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"40c420784e2b",
+"da393cb72fd5",
 "2026-12-05"
 ],
 "nl/games/apex-legends.html": [
@@ -2296,7 +2296,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"c9f1bad68029",
+"2abf89f11816",
 "2026-12-05"
 ],
 "nl/nieuws.html": [
@@ -2376,8 +2376,8 @@
 "2026-11-30"
 ],
 "nl/onderwerp/ps5.html": [
-"00ce19867fd8",
-"2026-11-30"
+"59baeb6e85ec",
+"2026-12-05"
 ],
 "nl/onderwerp/riotgames.html": [
 "5607d968385a",
@@ -2408,8 +2408,8 @@
 "2026-12-05"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"8f1cecdfc7bc",
-"2026-12-04"
+"071e43bc3898",
+"2026-12-05"
 ],
 "nl/onderwerp/tur-haber.html": [
 "79835561222f",
@@ -2480,7 +2480,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"a9a22a655768",
+"32cc2867b10c",
 "2026-12-05"
 ],
 "oyun/apex-legends.html": [
@@ -2912,8 +2912,8 @@
 "2026-11-30"
 ],
 "zh/huati/ps5.html": [
-"aeff67820bb9",
-"2026-11-30"
+"64f0831e3de9",
+"2026-12-05"
 ],
 "zh/huati/riotgames.html": [
 "20595fdefca7",
@@ -2944,8 +2944,8 @@
 "2026-12-05"
 ],
 "zh/huati/tur-guncelleme.html": [
-"e3dba25475c2",
-"2026-12-04"
+"d33d22977909",
+"2026-12-05"
 ],
 "zh/huati/tur-haber.html": [
 "e4ab30d7dd28",
@@ -2996,7 +2996,7 @@
 "2026-12-05"
 ],
 "zh/index.html": [
-"2b8b41eb65e0",
+"34fed6edb5c2",
 "2026-12-05"
 ],
 "zh/laiyuan.html": [
@@ -3020,7 +3020,7 @@
 "2026-12-04"
 ],
 "zh/youxi-xinwen.html": [
-"65ea042e250b",
+"14d5e26f4ee8",
 "2026-12-05"
 ],
 "zh/youxi/apex-legends.html": [
