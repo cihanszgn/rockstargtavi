@@ -607,14 +607,16 @@ def hazirla(existing, batch, now=None, senaryo_klasoru=None):
         hype = auto.get('hype')
         if type(hype) is not int or not 1 <= hype <= 10:
             raise ValueError('otomasyon.hype: 1–10 arası tam sayı gerekli')
-        if hype >= hype_esigi() and not ((senaryo_klasoru or SENARYO) / f"{x['id']}-tr.json").exists():
-            raise ValueError('otomasyon.hype eşiğe ulaştı: video senaryosu (video/senaryo/<id>-tr.json) gerekli')
         if hype >= hype_esigi():
+            # Senaryo yoksa yalnız tek düzeltme sonrası düşürme gerekçesiyle kabul edilir (tr dahil): haber videosuz yayımlanır.
             dropped = auto.get('senaryo_atlanan', {})
+            dropped = dropped if isinstance(dropped, dict) else {}
             for lang in SENARYO_DILLERI:
                 if not ((senaryo_klasoru or SENARYO) / f"{x['id']}-{lang}.json").exists():
-                    reason = dropped.get(lang) if isinstance(dropped, dict) else None
-                    if lang == 'tr' or not isinstance(reason, str) or not reason.strip():
+                    reason = dropped.get(lang)
+                    if not isinstance(reason, str) or not reason.strip():
+                        if lang == 'tr':
+                            raise ValueError('otomasyon.hype eşiğe ulaştı: video senaryosu (video/senaryo/<id>-tr.json) veya tek düzeltme sonrası düşürme gerekçesi gerekli')
                         raise ValueError(f'{lang}: video senaryosu veya tek düzeltme sonrası düşürme gerekçesi gerekli')
         ortak_etiketler = None
         for lang in DILLER:

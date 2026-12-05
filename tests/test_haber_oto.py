@@ -64,7 +64,7 @@ class HypeTests(unittest.TestCase):
         with patch.object(h, 'senaryo_denetle', return_value=[]):
             self.assertEqual(len(h.hazirla([], [self.haber(7)], NOW, self.klasor)[1]), 1)
 
-    def test_missing_locale_requires_explicit_drop_but_turkish_cannot_drop(self):
+    def test_missing_locale_requires_explicit_drop_including_turkish(self):
         x = self.haber(7)
         for lang in h.DILLER:
             (self.klasor / f'hype-test-{lang}.json').write_text('{}', encoding='utf-8')
@@ -75,8 +75,12 @@ class HypeTests(unittest.TestCase):
             x['otomasyon']['senaryo_atlanan'] = {'fr': 'Tek düzeltme sonrası: geçersiz tarih'}
             self.assertEqual(len(h.hazirla([], [x], NOW, self.klasor)[1]), 1)
             (self.klasor / 'hype-test-tr.json').unlink()
-            x['otomasyon']['senaryo_atlanan']['tr'] = 'hata'
-            with self.assertRaises(ValueError):
+            with self.assertRaisesRegex(ValueError, 'otomasyon.hype eşiğe ulaştı'):
+                h.hazirla([], [x], NOW, self.klasor)
+            x['otomasyon']['senaryo_atlanan']['tr'] = 'Tek düzeltme sonrası: senaryo eksik/nesne değil'
+            self.assertEqual(len(h.hazirla([], [x], NOW, self.klasor)[1]), 1)
+            x['otomasyon']['senaryo_atlanan']['tr'] = '   '
+            with self.assertRaisesRegex(ValueError, 'otomasyon.hype eşiğe ulaştı'):
                 h.hazirla([], [x], NOW, self.klasor)
 
 class NewsTests(unittest.TestCase):

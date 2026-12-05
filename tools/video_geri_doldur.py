@@ -61,6 +61,7 @@ def doldur(kok=ROOT, dil="tr", en_fazla=1, *, kuru=False, model=None, uretici=No
     veri = hh.oku(kok / "data/icerik.json")
     adaylar = [h for h in veri if dil in h.get("diller", {}) and
                not (kok / f"video/senaryo/{h['id']}-{dil}.json").exists() and
+               dil not in (h.get("otomasyon", {}).get("senaryo_atlanan") or {}) and  # Tek düzeltme sonrası bilerek düşürülenler yeniden yazılmaz
                type(h.get("otomasyon", {}).get("hype")) is int and h["otomasyon"]["hype"] >= esik and
                0 <= (simdi.date() - date.fromisoformat(h["tarih"])).days and
                ((simdi.date() - date.fromisoformat(h["tarih"])).days <= ayar.get("en_eski_gun", 3) or sk.arsive_uygun(h))]

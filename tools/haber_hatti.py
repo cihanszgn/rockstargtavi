@@ -1395,7 +1395,7 @@ class Hat:
             scenarios = value.get('senaryolar') or {}
             if not isinstance(scenarios, dict) or set(scenarios) - set(oto.DILLER):
                 hata('senaryolar dil kaydındaki dillerden oluşan bir nesne olmalı')
-            # Eski düşük hype çıktısı uyumluluğu; yüksek hype için tr zorunlu; en/es/fr tek düzeltme sonrasında düşürülebilir.
+            # Eski düşük hype çıktısı uyumluluğu; yüksek hype için tr istenir; her dil (tr dahil) bir düzeltme sonrasında hâlâ hatalıysa düşürülür, haber reddedilmez.
             if value.get('senaryo') is not None and 'tr' not in scenarios:
                 scenarios['tr'] = value['senaryo']
             paths, pending = [], []
@@ -1415,9 +1415,11 @@ class Hat:
                     if errors:
                         scenario_errors[lang] = scenario_errors.get(lang, 0) + 1
                         reason = '; '.join(errors[:6])
-                        if lang == 'tr' or scenario_errors[lang] == 1:
+                        if scenario_errors[lang] == 1:
+                            # İlk hata: model bir kez düzeltir (tr dahil).
                             pending.append(f'{lang}: {reason}')
                         else:
+                            # Tek düzeltme de tutmadıysa senaryo düşer (tr dahil); haber videosuz yayımlanır.
                             path.unlink(missing_ok=True)
                             auto.setdefault('senaryo_atlanan', {})[lang] = 'Tek düzeltme sonrası: ' + reason
                 if pending:

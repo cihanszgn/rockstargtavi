@@ -987,7 +987,7 @@ class HatTests(unittest.TestCase):
         self.assertEqual(fetch.call_count, 8)
         self.assertEqual(self.hat.sonuc['sayfa_deneme'], 8)
 
-    def _scenario_writer(self, failed_lang=None, missing_lang=None):
+    def _scenario_writer(self, failed_lang=None, missing_lang=None, fix_on_retry=False):
         oid = 'r6-siege-operation-vital-signal-duyuruldu-2026-11-15'
         now = datetime(2026, 11, 16, 14, tzinfo=timezone.utc)
         article = next(x for x in h.oku(h.ROOT / 'data/icerik.json') if x['id'] == oid)
@@ -1001,16 +1001,19 @@ class HatTests(unittest.TestCase):
             resmi_url=next(s['url'] for s in article['kaynaklar'] if h.oto.resmi(s['url'])),
             teyit_zamani=now.isoformat(), oyuncuya_fayda='Oyuncular yeni sezonun değişikliklerini öğrenir.')
         scenarios = {d: h.oku(h.ROOT / f'video/senaryo/{oid}-{d}.json') for d in h.oto.SENARYO_DILLERI}
-        if failed_lang:
-            scenarios[failed_lang] = {}
         if missing_lang:
             del scenarios[missing_lang]
-        value = {'durum': 'yazildi', 'haber': article, 'senaryolar': scenarios}
+        good = {'durum': 'yazildi', 'haber': article, 'senaryolar': dict(scenarios)}
+        if failed_lang:
+            scenarios[failed_lang] = {}
+        bad = {'durum': 'yazildi', 'haber': article, 'senaryolar': scenarios}
         self.hat.config['yazar'] = [{'ad': 'writer'}]
         candidate = dict(self._aday(0, 'Sezon'), kaynak_metni=json.dumps(article['diller'], ensure_ascii=False) + ' PC')
         validate = lambda xs: h.oto.hazirla([], xs, now=now, senaryo_klasoru=self.root / 'video/senaryo')[1]
+        # fix_on_retry: ilk yanıt hatalı, düzeltme turunda doğru senaryolar gelir.
+        replies = {'side_effect': [json.dumps(bad), json.dumps(good)]} if fix_on_retry else {'return_value': json.dumps(bad)}
         with patch.object(self.hat, 'prompt', return_value='write'), \
-                patch.object(self.hat, 'model', return_value=json.dumps(value)) as model, \
+                patch.object(self.hat, 'model', **replies) as model, \
                 patch.object(self.hat, 'paket_kontrol', side_effect=validate):
             result = self.hat.yaz(candidate)
         return result, model.call_count, oid
@@ -1054,11 +1057,32 @@ class HatTests(unittest.TestCase):
         self.assertEqual(count, 2)
         self.assertIn('fr', result['otomasyon']['senaryo_atlanan'])
 
-    def test_turkish_failure_still_blocks_article(self):
-        result, count, _ = self._scenario_writer(failed_lang='tr')
-        self.assertIsNone(result)
+    def test_turkish_failure_twice_publishes_without_tr_video(self):
+        # tr iki kez hatalıysa haber reddedilmez: tr senaryosu silinir, gerekçe kaydedilir, diğer diller kalır.
+        result, count, oid = self._scenario_writer(failed_lang='tr')
+        self.assertIsNotNone(result)
         self.assertEqual(count, 2)
-        self.assertEqual(list((self.root / 'video/senaryo').glob('*.json')), [])
+        self.assertFalse((self.root / f'video/senaryo/{oid}-tr.json').exists())
+        atlanan = result['otomasyon']['senaryo_atlanan']
+        self.assertIn('tr', atlanan)
+        self.assertTrue(atlanan['tr'].startswith('Tek düzeltme sonrası: '))
+        for lang in ('en', 'es', 'fr'):
+            self.assertTrue((self.root / f'video/senaryo/{oid}-{lang}.json').exists())
+
+    def test_turkish_failure_fixed_after_one_correction_uses_normal_path(self):
+        result, count, oid = self._scenario_writer(failed_lang='tr', fix_on_retry=True)
+        self.assertIsNotNone(result)
+        self.assertEqual(count, 2)
+        self.assertTrue((self.root / f'video/senaryo/{oid}-tr.json').exists())
+        self.assertNotIn('tr', result['otomasyon'].get('senaryo_atlanan', {}))
+        self.assertEqual(len(list((self.root / 'video/senaryo').glob(f'{oid}-*.json'))), 4)
+
+    def test_missing_turkish_after_correction_publishes_with_reason(self):
+        result, count, oid = self._scenario_writer(missing_lang='tr')
+        self.assertIsNotNone(result)
+        self.assertEqual(count, 2)
+        self.assertFalse((self.root / f'video/senaryo/{oid}-tr.json').exists())
+        self.assertIn('senaryo eksik', result['otomasyon']['senaryo_atlanan']['tr'])
 
     def test_dry_run_never_writes_memory(self):
         self._oyunlar([])

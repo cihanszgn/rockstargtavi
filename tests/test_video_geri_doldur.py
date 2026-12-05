@@ -41,6 +41,14 @@ class GeriDoldurTests(unittest.TestCase):
             self.assertEqual(self.doldur(kuru=True), [self.h['id']])
         self.assertEqual(once, {p: p.read_bytes() for p in self.kok.rglob('*.json')})
 
+    def test_tek_duzeltme_sonrasi_dusurulen_dil_yeniden_yazilmaz(self):
+        # Haber tek düzeltme sonrası tr senaryosunu bilerek düşürdüyse geri doldurma onu yeniden üretmez.
+        self.assertEqual(self.doldur(kuru=True), [self.h['id']])
+        self.h['otomasyon']['senaryo_atlanan'] = {'tr': 'Tek düzeltme sonrası: senaryo eksik/nesne değil'}
+        self.yaz('data/icerik.json', [self.h])
+        with patch.object(gd.hh, 'Hat', side_effect=AssertionError('Model çağrısı')):
+            self.assertEqual(self.doldur(kuru=True), [])
+
     def test_uc_sahne_sablonu_mevcut_dogrulayicidan_gecer(self):
         ornek = gd.senaryo_ornegi(self.h, 'tr')
         vurgu = ornek['sahneler'][0]['veri']['vurgu']
