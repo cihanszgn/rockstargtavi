@@ -15,6 +15,7 @@ def sayilar(text):
     # Dil çevirisi binlik/ondalık ayıracı değiştirebilir; değer korunur.
     original = text
     text = re.sub(r'\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b', r'\3-\2-\1', norm(text))
+    text = re.sub(r'(\d{4}-\d{2}-\d{2})t(?=\d)', r'\1 ', text)
     found = set()
     for value in re.findall(r'(?<!\w)\d+(?:[.,]\d+)*(?!\w)', text):
         parts = re.split(r'[.,]', value)
@@ -68,6 +69,10 @@ GENEL = set(('the a an this that these those it its they their we our you your h
     'season content event weekend subscription multiplayer single trailer').split())
 GENEL.update(word for month in AYLAR for word in month)
 GENEL.update(('playstation',))  # Sürüm/platform eşleşmesi yukarıdaki ayrı kontroldedir.
+GENEL.update(('review reviewing read reading use using revised revises revision '
+              'changes changed changing however meanwhile instead because although '
+              'unlike therefore following including keeping checking sharing '
+              'creating making posting understanding').split())
 
 
 def ay_var(text, word):
@@ -92,7 +97,7 @@ def fiyatlar(text):
 def tarihler(text):
     text = norm(text)
     text = re.sub(r'\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b', lambda m: f'{m[3]}-{int(m[2]):02}-{int(m[1]):02}', text)
-    found = {(int(y), int(m), int(d)) for y, m, d in re.findall(r'\b(\d{4})-(\d{2})-(\d{2})\b', text)}
+    found = {(int(y), int(m), int(d)) for y, m, d in re.findall(r'\b(\d{4})-(\d{2})-(\d{2})(?!\d)', text)}
     for month, aliases in enumerate(AYLAR, 1):
         word = '(?:' + '|'.join(re.escape(w) for w in aliases) + r')\w*'
         for day, year in re.findall(word + r'\s+(\d{1,2})(?:st|nd|rd|th)?[,]?\s+(\d{4})\b', text):
@@ -130,7 +135,7 @@ def denetle(article, candidate):
         # Sayıyla yazılmış kaynak tarihi de ay adının kanıtıdır.
         m = AYLAR.index(month) + 1
         if any(ay_var(output, w) for w in month):
-            if not any(ay_var(source, w) for w in month) and not re.search(r'\b\d{4}-0?' + str(m) + r'-\d{2}\b', canonical):
+            if not any(ay_var(source, w) for w in month) and not any(d[1] == m for d in tarihler(source)):
                 errors.append('kaynakta olmayan ay: ' + month[0])
     # İngilizce özel adlar, bütün dillerde kısaltmalar ve marka yazımları korunur.
     names = set(re.findall(r'\b[A-Z][A-Za-z]*(?:[-’\'][A-Za-z]+)*\b', texts.get('en', '')))

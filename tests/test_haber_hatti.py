@@ -124,6 +124,14 @@ class HatTests(unittest.TestCase):
         article = {'diller': {'en': {'metin': "Rockstar's GTA 6 may cost $70.00. 1.000 players. 04.12.2026."}}}
         koruma.denetle(article, candidate)
 
+    def test_source_guard_accepts_timestamp_date_and_ordinary_sentence_start(self):
+        candidate = {'kaynak_metni': 'Rockstar GTA 6.', 'tarih': '2026-12-04T17:00:00+00:00'}
+        article = {'diller': {'en': {'metin': 'Reviewing GTA 6 on December 4, 2026.'}}}
+        koruma.denetle(article, candidate)
+        article['diller']['en']['metin'] = 'Michael reviews GTA 6 on December 4, 2026.'
+        with self.assertRaisesRegex(ValueError, 'özel ad: Michael'):
+            koruma.denetle(article, candidate)
+
     def test_publish_reserve_blocks_every_stage_and_git_never_gets_two_seconds(self):
         self.hat.config['yayin_rezervi'] = 900
         self.hat.deadline = 1000
