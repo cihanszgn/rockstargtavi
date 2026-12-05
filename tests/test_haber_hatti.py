@@ -113,10 +113,23 @@ class HatTests(unittest.TestCase):
         self.assertEqual(run.call_count, 2)
         self.assertIn('DÜZELTME', run.call_args.args[1])
 
-    def test_strict_json_rejects_duplicates_nan_and_token_cut(self):
-        for raw in ('{"x":1,"x":2}', '{"x":NaN}'):
-            with self.assertRaises(ValueError):
-                h.model_json(raw)
+    def test_model_json_accepts_identical_duplicate_and_keeps_last_differing_value(self):
+        self.assertEqual(h.model_json('{"es":{"baslik":"a"},"es":{"baslik":"a"}}'), {'es': {'baslik': 'a'}})
+        self.assertEqual(h.model_json('{"es":{"baslik":"eski"},"es":{"baslik":"yeni"}}'), {'es': {'baslik': 'yeni'}})
+        with self.assertRaises(ValueError):
+            h.model_json('{"x":NaN}')
+
+    def test_language_field_typos_are_renamed_only_when_correct_key_is_missing(self):
+        self.assertEqual(h.dil_alan_duzelt({'baslik': 'b', 'ozet': 'o', 'metn': 'm', 'etiket': []}),
+                         {'baslik': 'b', 'ozet': 'o', 'metin': 'm', 'etiketler': []})
+        self.assertEqual(h.dil_alan_duzelt({'metin': 'x', 'metn': 'y'}), {'metin': 'x', 'metn': 'y'})
+        self.assertEqual(h.dil_alan_duzelt({'başlık': 'b'}), {'baslik': 'b'})
+
+    def test_platform_suz_removes_unsourced_pc_and_keeps_sourced_xbox_series(self):
+        candidate = {'kaynak_metni': 'Hangzhou is coming to Xbox next year.'}
+        article = {'platform': ['PC', 'Xbox Series X|S']}
+        self.assertEqual(koruma.platform_suz(article, candidate), ['PC'])
+        self.assertEqual(article['platform'], ['Xbox Series X|S'])
 
     def test_local_json_repair_does_not_need_a_second_model_call(self):
         for raw in ('```json\n{"ok":true}\n``` trailing text',
@@ -126,7 +139,7 @@ class HatTests(unittest.TestCase):
                 result = self.hat.zincir('yazar', [{'ad': 'writer'}], '', lambda value: value)
                 self.assertTrue(result['ok'])
                 self.assertEqual(run.call_count, 1)
-        for raw in ('{"x":1,"x":2,}', '{"x":NaN,}'):
+        for raw in ('{"x":NaN,}',):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 h.model_json(raw)
 
@@ -210,6 +223,31 @@ class HatTests(unittest.TestCase):
                     koruma.denetle({'diller': {lang: {'metin': sentence}}}, candidate)
         with self.assertRaisesRegex(ValueError, 'özel ad: MICHAEL'):
             koruma.denetle({'diller': {'de': {'metin': 'MICHAEL spielt GTA 6.'}}}, candidate)
+
+    def test_source_guard_accepts_french_thousands_and_yearless_source_date(self):
+        candidate = {'kaynak_metni': 'Hangzhou features more than 15,000 NPCs. Free on December 25 (UTC).',
+                     'tarih': '2026-12-04T16:00:00+00:00'}
+        article = {'diller': {
+            'fr': {'metin': 'Hangzhou propose plus de 15 000 PNJ, gratuit le 25 décembre 2026.'},
+            'en': {'metin': 'Hangzhou features over 15,000 NPCs, free on December 25, 2026.'}}}
+        koruma.denetle(article, candidate)
+
+    def test_source_guard_accepts_plural_and_possessive_name_forms(self):
+        candidate = {'kaynak_metni': "Rockstars announced Hangzhou for Xbox’s store.", 'tarih': '2026-12-04T16:00:00+00:00'}
+        koruma.denetle({'diller': {'en': {'metin': 'Rockstar announced Hangzhou for Xbox.'}}}, candidate)
+
+    def test_source_guard_still_rejects_invented_numbers_dates_years_and_pc(self):
+        candidate = {'kaynak_metni': 'Hangzhou features more than 15,000 NPCs. Free on December 25 (UTC).',
+                     'tarih': '2026-12-04T16:00:00+00:00'}
+        cases = {
+            'Hangzhou features over 20,000 NPCs, free on December 25, 2026.': '20000',
+            'Hangzhou features over 15,000 NPCs, free on December 26, 2026.': 'gün/ay/yıl',
+            'Hangzhou features over 15,000 NPCs, free on December 25, 2029.': 'gün/ay/yıl',
+            'Hangzhou features over 15,000 NPCs on PC, free on December 25, 2026.': 'platform/para: pc',
+        }
+        for text, expected in cases.items():
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'hallucination-reject.*' + expected):
+                koruma.denetle({'diller': {'en': {'metin': text}}}, candidate)
 
     def test_publish_reserve_blocks_every_stage_and_git_never_gets_two_seconds(self):
         self.hat.config['yayin_rezervi'] = 900

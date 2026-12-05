@@ -21,7 +21,7 @@ from datetime import datetime, timedelta, timezone
 import haber_oto as oto
 import oyun_adi
 from haber_model_saglik import ModelSaglik, aile, sonuc_turu
-from haber_kaynak_koruma import denetle as kaynak_koruma
+from haber_kaynak_koruma import denetle as kaynak_koruma, platform_suz
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 GORULEN_SAAT = 72
@@ -512,6 +512,21 @@ def ornek_bulasmasi(value, candidate):
             hata('hallucination-reject: şema örneğinden kopyalanan olgu: ' + token)
 
 
+YAZIM_ALAN_DUZELTME = {'metn': 'metin', 'metni': 'metin', 'başlık': 'baslik', 'baslık': 'baslik',
+                       'özet': 'ozet', 'etiket': 'etiketler'}
+
+
+def dil_alan_duzelt(text):
+    """Modelin dil alanı anahtarındaki bariz yazım hatasını (ör. 'metn') düzeltir.
+
+    Yalnız doğru anahtar yoksa ve yanlış anahtar varsa yeniden adlandırır; şema denetimi sonra sürer."""
+    if isinstance(text, dict):
+        for wrong, right in YAZIM_ALAN_DUZELTME.items():
+            if wrong in text and right not in text:
+                text[right] = text.pop(wrong)
+    return text
+
+
 def model_json(raw):
     text = raw.strip()
     start = text.find('{')
@@ -520,8 +535,8 @@ def model_json(raw):
     def unique(pairs):
         result = {}
         for key, value in pairs:
-            if key in result:
-                hata('JSON alanı tekrarlanamaz: ' + key)
+            # Bazı modeller aynı anahtarı iki kez yazar (2026-12-05 Bolt "es"). Standart JSON gibi son değer
+            # alınır (değerler aynıysa zaten tek kayıt olur); şema ve kaynak denetimi yine sürer, eksik dil reddedilir.
             result[key] = value
         return result
     decoder = json.JSONDecoder(object_pairs_hook=unique,
@@ -1303,6 +1318,7 @@ class Hat:
             for lang, text in article['diller'].items():
                 if not isinstance(text, dict):
                     hata(f'{lang}: haber dil alanı nesne olmalı')
+                dil_alan_duzelt(text)
                 fields = {'baslik', 'ozet', 'metin', 'etiketler'}
                 if set(text) != fields:
                     hata(f'{lang}: haber dil alanları eksik={sorted(fields - set(text))}, fazla={sorted(set(text) - fields)}')
@@ -1310,6 +1326,10 @@ class Hat:
                     hata('haber dil alan türleri geçersiz')
             if not isinstance(article['otomasyon'], dict) or not isinstance(article['platform'], list) or any(not isinstance(p, str) for p in article['platform']):
                 hata('haber otomasyon/platform alan türleri geçersiz')
+            # Kaynakta olmayan platform (ör. PC) modelin hatasıdır: listeden çıkarılır, kalanı reddedilmez.
+            platform_cikan = platform_suz(article, candidate)
+            if platform_cikan and isinstance(article['otomasyon'], dict):
+                article['otomasyon']['platform_cikarilan'] = platform_cikan
             ornek_bulasmasi(value, candidate)
             kaynak_koruma(article, candidate)
             # API olguları modelden geri üretilmez; tarayıcının gerçek yanıtından taşınır.

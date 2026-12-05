@@ -16,6 +16,8 @@ def sayilar(text):
     original = text
     text = re.sub(r'\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b', r'\3-\2-\1', norm(text))
     text = re.sub(r'(\d{4}-\d{2}-\d{2})t(?=\d)', r'\1 ', text)
+    # Fransızca/İsveççe binlik ayıracı boşluktur: "15 000" = 15,000.
+    text = re.sub(r'(?<![\d.,])\d{1,3}(?: \d{3})+(?![.,]?\d)', lambda m: m.group(0).replace(' ', ''), text)
     found = set()
     for value in re.findall(r'(?<!\w)\d+(?:[.,]\d+)*(?!\w)', text):
         parts = re.split(r'[.,]', value)
@@ -67,6 +69,8 @@ GENEL = set(('the a an this that these those it its they their we our you your h
     'official company developer publisher studio studios team employees staff union '
     'bonus bonuses fears takedown ports port console consoles platform platforms '
     'season content event weekend subscription multiplayer single trailer').split())
+# Oyun terimi kısaltmaları ve çevirileri özel ad değildir (NPC: fr/es PNJ, pt PNG, de NSC).
+GENEL.update('npc npcs pnj png nsc dlc dlcs pvp pve fps rpg mmo mmorpg hud'.split())
 GENEL.update(word for month in AYLAR for word in month)
 GENEL.update(('playstation',))  # Sürüm/platform eşleşmesi yukarıdaki ayrı kontroldedir.
 # Cümle/başlık büyük harfi özel ad kanıtı değildir; yaygın bağlaç ve fiiller
@@ -114,13 +118,57 @@ def tarihler(text):
     return found
 
 
-def denetle(article, candidate):
+def kaynak_metni(candidate):
     refs = [candidate, *candidate.get('ilgili_kaynaklar', [])]
     # Modelin kendi yazdığı URL/kanıt/metin doğrulamanın girdisi olamaz.
     source = '\n'.join(str(ref.get(key) or '') for ref in refs
                        for key in ('baslik', 'ozet', 'kaynak_metni', 'tarih'))
     if candidate.get('resmi_veri'):
         source += '\n' + json.dumps(candidate['resmi_veri'], ensure_ascii=False)
+    return source
+
+
+def platform_suz(article, candidate):
+    """Kaynakta geçmeyen bilinen platformu listeden çıkarır; çıkarılanları döndürür.
+
+    Platform listesi metinden ayrı bir iddiadır: kaynakta olmayan platformu yayınlamak
+    yerine listeden silmek, metnin geri kalanını reddetmeden güvenli tutar. Metin
+    içinde geçen platform adı denetle() tarafından yine reddedilir."""
+    platforms = article.get('platform')
+    if not isinstance(platforms, list):
+        return []
+    canonical = norm(kaynak_metni(candidate))
+    kept, removed = [], []
+    for item in platforms:
+        text = norm(item)
+        known = [p for p in PLATFORMLAR.values() if re.search(p, text)]
+        if known and not any(re.search(p, canonical) for p in known):
+            removed.append(item)
+        else:
+            kept.append(item)
+    article['platform'] = kept
+    return removed
+
+
+def yilsiz_tarihler(output_dates, source, source_dates):
+    """Kaynak "December 25" deyip yıl vermediyse kaynak yılı veya sonraki yıl eklenebilir."""
+    text = norm(source)
+    day_months = set()
+    for month, aliases in enumerate(AYLAR, 1):
+        # İngilizce "may" yardımcı fiili de olabilir; yalnız büyük harfli "May" ay sayılır (ay_var gibi).
+        words = [w for w in aliases if w != 'may' or re.search(r'\bMay\b', str(source))]
+        word = '(?:' + '|'.join(re.escape(w) for w in words) + r')\w*'
+        for day in re.findall(word + r'\s+(\d{1,2})(?:st|nd|rd|th)?\b(?![,.]?\s*\d{4})', text):
+            day_months.add((month, int(day)))
+        for day in re.findall(r'\b(\d{1,2})\s+(?:de\s+)?' + word + r'\b(?!\s+(?:de\s+)?\d{4})', text):
+            day_months.add((month, int(day)))
+    years = {y for y, _, _ in source_dates}
+    allowed = {y + k for y in years for k in (0, 1)}
+    return {d for d in output_dates if (d[1], d[2]) in day_months and d[0] in allowed}
+
+
+def denetle(article, candidate):
+    source = kaynak_metni(candidate)
     canonical = norm(source)
     translations = article.get('diller', {})
     texts = {lang: '\n'.join(str(v.get(k) or '') for k in ('baslik', 'ozet', 'metin'))
@@ -133,7 +181,9 @@ def denetle(article, candidate):
         errors.append('kaynakta olmayan sayı/tarih/fiyat: ' + ', '.join(sorted(extra_numbers)[:12]))
     if fiyatlar(output) - fiyatlar(source):
         errors.append('kaynakta olmayan fiyat/para eşleşmesi')
-    if tarihler(output) - tarihler(source):
+    source_dates = tarihler(source)
+    extra_dates = tarihler(output) - source_dates
+    if extra_dates - yilsiz_tarihler(extra_dates, source, source_dates):
         errors.append('kaynakta olmayan gün/ay/yıl eşleşmesi')
     for name, pattern in {**PLATFORMLAR, **PARALAR}.items():
         if re.search(pattern, norm(output)) and not re.search(pattern, canonical):
@@ -149,7 +199,8 @@ def denetle(article, candidate):
     names.update(re.findall(r'\b(?:[A-Z]{2,}[0-9]*|[A-Z][a-z]+[A-Z][A-Za-z0-9]*)\b', output))
     for name in sorted(names):
         n = norm(re.sub(r"[’']s$", '', name, flags=re.I))
-        if n in GENEL or len(n) < 2 or re.search(r'\b' + re.escape(n) + r'\b', canonical):
+        # Kaynaktaki çoğul/iyelik biçimi ("NPCs", "Xbox's") aynı adın kanıtıdır.
+        if n in GENEL or len(n) < 2 or re.search(r'\b' + re.escape(n) + r"(?:s|es|[’']s)?\b", canonical):
             continue
         # Platformun resmî adı ile kısa adı eşdeğerdir.
         if any(re.fullmatch(pattern, n) and re.search(pattern, canonical) for pattern in PLATFORMLAR.values()):
