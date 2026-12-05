@@ -132,6 +132,18 @@ class HatTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'özel ad: Michael'):
             koruma.denetle(article, candidate)
 
+    def test_source_guard_common_sentence_starts_across_languages(self):
+        candidate = {'kaynak_metni': 'Rockstar changed GTA 6.'}
+        texts = {'en': ('Following GTA 6 changes.', 'Despite GTA 6 changes.'),
+                 'tr': ('Ancak GTA 6 değişti.', 'ANCAK GTA 6 değişti.'),
+                 'de': ('Dennoch wurde GTA 6 geändert.', 'DENNOCH wurde GTA 6 geändert.')}
+        for lang, sentences in texts.items():
+            for sentence in sentences:
+                with self.subTest(lang=lang, sentence=sentence):
+                    koruma.denetle({'diller': {lang: {'metin': sentence}}}, candidate)
+        with self.assertRaisesRegex(ValueError, 'özel ad: MICHAEL'):
+            koruma.denetle({'diller': {'de': {'metin': 'MICHAEL spielt GTA 6.'}}}, candidate)
+
     def test_publish_reserve_blocks_every_stage_and_git_never_gets_two_seconds(self):
         self.hat.config['yayin_rezervi'] = 900
         self.hat.deadline = 1000

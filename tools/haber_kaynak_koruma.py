@@ -69,10 +69,17 @@ GENEL = set(('the a an this that these those it its they their we our you your h
     'season content event weekend subscription multiplayer single trailer').split())
 GENEL.update(word for month in AYLAR for word in month)
 GENEL.update(('playstation',))  # Sürüm/platform eşleşmesi yukarıdaki ayrı kontroldedir.
+# Cümle/başlık büyük harfi özel ad kanıtı değildir; yaygın bağlaç ve fiiller
+# kaynakta sözcüğü sözcüğüne bulunmadan da doğal çeviride kullanılabilir.
 GENEL.update(('review reviewing read reading use using revised revises revision '
               'changes changed changing however meanwhile instead because although '
-              'unlike therefore following including keeping checking sharing '
-              'creating making posting understanding').split())
+              'unlike despite therefore following including keeping checking sharing '
+              'creating making posting understanding '
+              'ancak fakat ayrica boylece dolayisiyla cunku buna gore '
+              'dennoch trotzdem nachdem allerdings deshalb obwohl zudem '
+              'cependant pourtant puisque desormais ainsi '
+              'aunque mientras ademas pese despues '
+              'echter hoewel nadat daarom bovendien').split())
 
 
 def ay_var(text, word):
