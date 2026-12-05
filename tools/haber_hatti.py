@@ -489,11 +489,34 @@ def calistir(argv, cwd, timeout, *, env=None, stdin=None):
     return out
 
 
+def soyut_senaryo(value, key=''):
+    """Alan türlerini koru; şema örneğindeki eski haberin olgularını taşıma."""
+    if isinstance(value, dict):
+        if key == 'okunus':
+            return {}
+        return {k: soyut_senaryo(v, k) for k, v in value.items()}
+    if isinstance(value, list):
+        return [soyut_senaryo(v, key) for v in value]
+    if isinstance(value, str) and key not in ('dil', 'sablon', 'simge', 'hareket'):
+        return '<adaydan-uretilen-slug>' if key == 'id' else '<yalnız kaynakta doğrulanan bilgi>'
+    return value
+
+
+def ornek_bulasmasi(value, candidate):
+    output = json.dumps(value, ensure_ascii=False).casefold()
+    source = json.dumps([candidate, *candidate.get('ilgili_kaynaklar', [])], ensure_ascii=False).casefold()
+    # Kimlik (id) burada aranmaz: gerçek bir R6 adayı da aynı olay adlarını taşır ve
+    # kaynak metninde geçen ad serbesttir; yalnız kaynakta olmayan örnek olgular reddedilir.
+    for token in ('operation vital signal', 'mbz-19', 'e-heal monitor', 'stim pistol'):
+        if token in output and token not in source:
+            hata('hallucination-reject: şema örneğinden kopyalanan olgu: ' + token)
+
+
 def model_json(raw):
-    # JSON çitleri yalnız bütün çıktıyı kaplıyorsa kabul edilir; metinden nesne avlanmaz.
     text = raw.strip()
-    if text.startswith('```json\n') and text.endswith('```'):
-        text = text[8:-3].strip()
+    start = text.find('{')
+    if start >= 0:
+        text = text[start:]
     def unique(pairs):
         result = {}
         for key, value in pairs:
@@ -501,8 +524,44 @@ def model_json(raw):
                 hata('JSON alanı tekrarlanamaz: ' + key)
             result[key] = value
         return result
-    data = json.loads(text, object_pairs_hook=unique,
-                      parse_constant=lambda value: hata('JSON sonlu sayı içermeli: ' + value))
+    decoder = json.JSONDecoder(object_pairs_hook=unique,
+                               parse_constant=lambda value: hata('JSON sonlu sayı içermeli: ' + value))
+    try:
+        data, _ = decoder.raw_decode(text)
+    except json.JSONDecodeError:
+        # Yalnız biçim onarılır; şema ve kaynak denetimi çağıranda aynen sürer.
+        repaired, quoted, escaped = [], False, False
+        for char in text:
+            if quoted:
+                if escaped:
+                    escaped = False
+                elif char == '\\':
+                    escaped = True
+                elif char == '"':
+                    quoted = False
+                elif ord(char) < 32:
+                    char = json.dumps(char)[1:-1]
+            elif char == '"':
+                quoted = True
+            elif char in '}]':
+                pos = len(repaired) - 1
+                while pos >= 0 and repaired[pos].isspace():
+                    pos -= 1
+                if pos >= 0 and repaired[pos] == ',':
+                    repaired[pos] = ''
+            repaired.append(char)
+        text = ''.join(repaired)
+        # Eksik virgül ancak tamamlanmış iki JSON değeri arasında eklenebilir.
+        for _ in range(8):
+            try:
+                data, _ = decoder.raw_decode(text)
+                break
+            except json.JSONDecodeError as exc:
+                if exc.msg != "Expecting ',' delimiter" or text[exc.pos:exc.pos+1] not in ('"', '{', '['):
+                    raise
+                text = text[:exc.pos] + ',' + text[exc.pos:]
+        else:
+            raise ValueError('JSON yerel biçim onarımı sınırı aşıldı')
     if not isinstance(data, dict):
         hata('JSON nesnesi gerekli')
     return data
@@ -558,6 +617,8 @@ def nvidia_tek(spec, prompt, timeout=180):
     }
     if spec.get('top_p') is not None:
         payload['top_p'] = spec['top_p']
+    if spec.get('response_format') is not None:
+        payload['response_format'] = spec['response_format']
     # Model kartındaki isteğe bağlı NIM denetimleri yalnız ilgili modelin spec'inde
     # açıkça verilirse taşınır; sabit benchmark ayarları ve diğer modeller değişmez.
     if spec.get('chat_template_kwargs') is not None:
@@ -1209,7 +1270,7 @@ class Hat:
                 'kesif_kaynaklari': [x for x in oto.CONFIG['kaynaklar'] if x['rol'] == 'kesif'],
                 'mevcut_haberler': [{'baslik': x.get('diller', {}).get('tr', {}).get('baslik'), 'konu': x.get('otomasyon', {}).get('konu')} for x in oku(self.root / 'data/icerik.json') + self.tur_onayli],
                 'cikti': str(self.state / 'yazar.json')}
-        data['senaryo_sema_ornekleri'] = {lang: oku(p) for lang in oto.DILLER
+        data['senaryo_sema_ornekleri'] = {lang: soyut_senaryo(oku(p)) for lang in oto.DILLER
             if (p := self.root / f'video/senaryo/r6-siege-operation-vital-signal-duyuruldu-2026-11-15-{lang}.json').exists()}
         data['senaryo_hedefi'] = {
             'hedef_sure_sn': [20, 35],
@@ -1249,6 +1310,7 @@ class Hat:
                     hata('haber dil alan türleri geçersiz')
             if not isinstance(article['otomasyon'], dict) or not isinstance(article['platform'], list) or any(not isinstance(p, str) for p in article['platform']):
                 hata('haber otomasyon/platform alan türleri geçersiz')
+            ornek_bulasmasi(value, candidate)
             kaynak_koruma(article, candidate)
             # API olguları modelden geri üretilmez; tarayıcının gerçek yanıtından taşınır.
             if candidate.get('resmi_veri'):

@@ -118,6 +118,51 @@ class HatTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 h.model_json(raw)
 
+    def test_local_json_repair_does_not_need_a_second_model_call(self):
+        for raw in ('```json\n{"ok":true}\n``` trailing text',
+                    '{"ok":true,}', '{"ok":true "text":"line1\nline2"}',
+                    '{"ok":true,"text":"literal ,} stays",} trailing'):
+            with self.subTest(raw=raw), patch.object(self.hat, 'model', return_value=raw) as run:
+                result = self.hat.zincir('yazar', [{'ad': 'writer'}], '', lambda value: value)
+                self.assertTrue(result['ok'])
+                self.assertEqual(run.call_count, 1)
+        for raw in ('{"x":1,"x":2,}', '{"x":NaN,}'):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                h.model_json(raw)
+
+    def test_local_json_repair_keeps_source_guard_and_real_bolt_failures(self):
+        candidate = {'kaynak_metni': 'Rockstar GTA 6.'}
+        raw = '{"diller":{"en":{"metin":"GTA 6 costs $999.",},},} trailing'
+        with patch.object(self.hat, 'model', return_value=raw):
+            self.assertIsNone(self.hat.zincir('yazar', [{'ad': 'writer'}], '',
+                                            lambda value: koruma.denetle(value, candidate), retries=0))
+        self.assertEqual(self.hat.sonuc['modeller'][-1]['sonuc'], 'hallucination-reject')
+        fixtures = pathlib.Path(__file__).parent / 'fixtures/haber-json'
+        actual = h.oku(fixtures / 'bolt-artan-veri-20261205.json')['cikti']
+        parsed = h.model_json(actual)
+        with self.assertRaisesRegex(ValueError, 'şema örneğinden kopyalanan'):
+            h.ornek_bulasmasi(parsed, candidate)
+        # Eksik/yanlış kapanış yerel onarımda olgu uydurularak tamamlanmaz.
+        with self.assertRaises(ValueError):
+            h.model_json(h.oku(fixtures / 'bolt-virgul-20261205.json')['cikti'])
+
+    def test_writer_examples_are_abstract_and_example_guard_checks_source(self):
+        sample = h.oku(h.ROOT / 'video/senaryo/r6-siege-operation-vital-signal-duyuruldu-2026-11-15-tr.json')
+        abstract = h.soyut_senaryo(sample)
+        encoded = json.dumps(abstract).casefold()
+        self.assertNotIn('mbz-19', encoded)
+        self.assertNotIn('rainbow', encoded)
+        self.assertEqual(abstract['fps'], sample['fps'])
+        self.assertEqual([s['sablon'] for s in abstract['sahneler']], [s['sablon'] for s in sample['sahneler']])
+        prompt = (h.ROOT / 'otomasyon/yazar-gorev.txt').read_text(encoding='utf-8')
+        self.assertNotIn('r6-siege-operation', prompt)
+        self.assertNotIn('MBZ-19', prompt)
+        self.assertIn('<adaydan-uretilen-slug>', prompt)
+        copied = {'senaryolar': {'tr': {'anlatim': 'Operation Vital Signal MBZ-19'}}}
+        with self.assertRaisesRegex(ValueError, 'hallucination-reject'):
+            h.ornek_bulasmasi(copied, {'kaynak_metni': 'Monster Hunter Wilds'})
+        h.ornek_bulasmasi(copied, {'kaynak_metni': 'Operation Vital Signal MBZ-19'})
+
     def test_source_guard_rejects_new_numbers_platform_price_date_and_names(self):
         candidate = {'baslik': 'Rockstar GTA 6', 'kaynak_metni': 'Rockstar announced GTA 6 for PlayStation 5 on December 4, 2026. Price is $70.'}
         article = {'oyun': 'GTA 6', 'platform': ['PS5'], 'diller': {'en': {'metin': 'Rockstar announced GTA 6 on December 4, 2026 for $70.'}}}

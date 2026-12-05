@@ -134,7 +134,10 @@
       "temperature": 0.1,
       "max_tokens": 32768,
       "stream": true,
-      "zaman_asimi": 240
+      "zaman_asimi": 240,
+      "response_format": {
+        "type": "json_object"
+      }
     },
     {
       "ad": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
@@ -144,7 +147,10 @@
       "temperature": 0.1,
       "max_tokens": 32768,
       "stream": true,
-      "zaman_asimi": 240
+      "zaman_asimi": 240,
+      "response_format": {
+        "type": "json_object"
+      }
     },
     {
       "ad": "nvidia/stepfun-ai/step-5-preview",
@@ -154,7 +160,10 @@
       "temperature": 0.1,
       "max_tokens": 32768,
       "stream": true,
-      "zaman_asimi": 240
+      "zaman_asimi": 240,
+      "response_format": {
+        "type": "json_object"
+      }
     },
     {
       "ad": "nvidia/minimaxai/minimax-m3.1-flash",
@@ -164,7 +173,10 @@
       "temperature": 0.1,
       "max_tokens": 32768,
       "stream": true,
-      "zaman_asimi": 240
+      "zaman_asimi": 240,
+      "response_format": {
+        "type": "json_object"
+      }
     },
     {
       "ad": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
@@ -174,7 +186,10 @@
       "temperature": 0.1,
       "max_tokens": 32768,
       "stream": true,
-      "zaman_asimi": 240
+      "zaman_asimi": 240,
+      "response_format": {
+        "type": "json_object"
+      }
     },
     {
       "ad": "nvidia/thinkingmachines/inkling-2-small",
@@ -184,7 +199,10 @@
       "temperature": 0.1,
       "max_tokens": 32768,
       "stream": true,
-      "zaman_asimi": 240
+      "zaman_asimi": 240,
+      "response_format": {
+        "type": "json_object"
+      }
     },
     {
       "ad": "nvidia/moonshotai/kimi-k3.1-pro",
