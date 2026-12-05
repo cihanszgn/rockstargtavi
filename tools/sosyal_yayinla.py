@@ -1246,7 +1246,7 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                         continue  # klip/derleme haber hesaplarına gitmez; ayrı klip hesabı geçişinde işlenir
                     if not sk.uygun(x, dil, platform, kayit, simdi):
                         continue
-                    if not pencere and not acil_haber_mi(x):
+                    if bicim != "gorsel" and not pencere and not acil_haber_mi(x):
                         continue  # tercih saat penceresi dışında: aday sıradaki çalışmaya kalır (son dakika hariç)
                     if x.get('sosyal_tur', 'haber') != 'haber' and haber_disi_doldu:
                         continue  # dolgu içerik (rehber, arşiv, takvim, fırsat) günlük payını doldurdu; haberler sınırsız sürer

@@ -1153,6 +1153,14 @@ class TercihSaat(Temel):
         g, hata, _ = self.calistir(SahteAg(), ayar(instagram_reel=True), veri=[self.hypeli(8)], simdi=SIMDI)
         self.assertEqual((g, hata), (1, []))
 
+    def test_gorsel_gonderi_pencereye_tabi_degil(self):
+        # Pencere yalnız video biçimlerinde uygulanır (sessiz saat kapısı gibi); görsel gönderi beklenmez.
+        a = ayar(instagram=True)
+        a["tercih_saat"] = {"instagram": [19, 23]}
+        g, hata, _ = self.calistir(SahteAg(), a, veri=[haber()], simdi=SIMDI)
+        self.assertEqual((g, hata), (1, []))
+        self.assertIn("oyun-yama-1|tr|instagram|gorsel", self.kayitlar())
+
 
 class AyarlarKilidi(unittest.TestCase):
     """Gerçek sosyal/ayarlar.json: 2026-12-05 (Cio) kararları (ölçüme dayalı hacim, eşik, saat penceresi)."""
