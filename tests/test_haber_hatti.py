@@ -76,6 +76,21 @@ class HatTests(unittest.TestCase):
             self.hat.zincir('eleme', [{'ad': 'slow', 'zaman_asimi': 60}], '', lambda x: x)
         run.assert_not_called()
 
+    def test_rumor_guard_reason_overrides_brand_fallback_reason(self):
+        (self.root / 'data/oyunlar.json').write_text('[]', encoding='utf-8')
+        title = 'Rockstar GTA 6 bonuses reportedly affected union voting'
+        self.assertEqual(self.hat.ele([{'baslik': title}]), [])
+        self.assertEqual(self.hat.sonuc['atlanan'][-1], {
+            'baslik': title, 'neden': 'deterministik güvenilirlik engeli: reportedly'})
+
+    def test_timeout_moves_model_behind_healthy_and_untried_after_reload(self):
+        slow, fast, untried = ({'ad': 'inkling'}, {'ad': 'big-pickle'}, {'ad': 'new'})
+        self.hat.saglik.kaydet(slow, 'timeout', 45.93, 'eleme')
+        self.hat.saglik.kaydet(fast, 'ok', 16.47, 'eleme')
+        reloaded = ModelSaglik(self.hat.saglik.path)
+        self.assertEqual([x['ad'] for x in reloaded.sirala([slow, fast, untried], 'eleme')],
+                         ['big-pickle', 'new', 'inkling'])
+
     def test_strict_json_rejects_duplicates_nan_and_token_cut(self):
         for raw in ('{"x":1,"x":2}', '{"x":NaN}'):
             with self.assertRaises(ValueError):

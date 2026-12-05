@@ -1158,7 +1158,8 @@ class Hat:
                 secilen.append(dict(c, on_puan=score, oyun_eslesme=eslesme, takipli=eslesme is not None,
                                     resmi=bool(c.get('resmi_aday') or c.get('resmi_url'))))
             else:
-                self.sonuc['atlanan'].append({'baslik': c['baslik'], 'neden': x['neden']})
+                neden = 'deterministik güvenilirlik engeli: ' + blocked.group(0) if blocked else x['neden']
+                self.sonuc['atlanan'].append({'baslik': c['baslik'], 'neden': neden})
         secilen.sort(key=siralama, reverse=True)
         oto.json_yaz(self.state / 'secilen.json', secilen)
         # Aynı oyunun diğer olayları, önceki aday reddedilirse yedek olarak kalır.
@@ -1238,9 +1239,12 @@ class Hat:
                 hata('haber alanları eksik/fazla: ' + ', '.join(sorted(set(article) ^ required)))
             if not isinstance(article['diller'], dict) or set(article['diller']) != set(oto.DILLER):
                 hata('haber diller şeması eksik/fazla')
-            for text in article['diller'].values():
-                if not isinstance(text, dict) or set(text) != {'baslik', 'ozet', 'metin', 'etiketler'}:
-                    hata('haber dil alanları eksik/fazla')
+            for lang, text in article['diller'].items():
+                if not isinstance(text, dict):
+                    hata(f'{lang}: haber dil alanı nesne olmalı')
+                fields = {'baslik', 'ozet', 'metin', 'etiketler'}
+                if set(text) != fields:
+                    hata(f'{lang}: haber dil alanları eksik={sorted(fields - set(text))}, fazla={sorted(set(text) - fields)}')
                 if any(not isinstance(text[k], str) for k in ('baslik', 'ozet', 'metin')) or not isinstance(text['etiketler'], list):
                     hata('haber dil alan türleri geçersiz')
             if not isinstance(article['otomasyon'], dict) or not isinstance(article['platform'], list) or any(not isinstance(p, str) for p in article['platform']):
