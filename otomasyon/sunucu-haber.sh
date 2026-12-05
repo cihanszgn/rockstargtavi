@@ -14,6 +14,7 @@ PC_NABIZ=${PC_NABIZ:-$H/pc-nabiz}
 PC_SONUC=${PC_SONUC:-$H/pc-sonuc.json}
 IZLE_DURUM=${IZLE_DURUM:-$H/izleme-durum.json}
 DENEME=0; NABIZ=1; BILDIRIM_KURU=0; IZLE_DENEME=0
+OZEL_UYARI=0
 for arg in "$@"; do
   case "$arg" in
     --deneme) DENEME=1 ;;
@@ -38,7 +39,7 @@ bitir() {
   yaz "bitti kod=$kod $ileti"
   if [ "$DENEME" = 0 ]; then
     printf '%s kod=%s %s\n' "$(date '+%F %T')" "$kod" "$ileti" > "$SON"
-    if [ "$kod" != 0 ] && [ "$onceki" != "kod=$kod" ]; then
+    if [ "$OZEL_UYARI" = 0 ] && [ "$kod" != 0 ] && [ "$onceki" != "kod=$kod" ]; then
       bildir "🔴 Site otomasyonu (saatlik hat) çalışamadı: $ileti" || yaz "bildirim gönderilemedi"
     elif [ "$kod" = 0 ] && [ -n "$onceki" ] && [ "$onceki" != 'kod=0' ]; then
       bildir '🟢 Site otomasyonu (saatlik hat) yeniden çalışıyor.' || yaz "bildirim gönderilemedi"
@@ -83,7 +84,8 @@ flock -n 9 || bitir 0 'günlük/saatlik ortak çalışma kilidi meşgul'
 if [ "$NABIZ_DURUM" = hatali ]; then NEDEN='bilgisayarın son turu hatayla bitti, yedek devrede'; else NEDEN='bilgisayar nabzı eski veya denemede devre dışı'; fi
 yaz "tur başladı deneme=$DENEME; $NEDEN"
 [ -s "$H/.haber.env" ] && { set -a; . "$H/.haber.env"; set +a; }
-git pull --ff-only origin main >> "$LOG" 2>&1 || bitir 3 'git pull başarısız; ağaç korundu'
+py tools/haber_sunucu.py --kilit-kurtar --repo "$R" --yedek "$H/_yedek" >> "$LOG" 2>&1 || bitir 3 'git kilidi ölçülemedi; ağaç korundu'
+timeout --kill-after=10s 90s git pull --ff-only origin main >> "$LOG" 2>&1 || bitir 3 'git pull başarısız; ağaç korundu'
 # PC hafızası atomik teslim edilir. Her URL için iki makinedeki en yeni kararı tut.
 if [ "$DENEME" = 0 ]; then
 py - <<'PY' >> "$LOG" 2>&1
@@ -111,9 +113,22 @@ fi
 ARGS=(--modeller "${HABER_MODELLER:-otomasyon/modeller-sunucu.json}")
 [ "$DENEME" = 1 ] && ARGS+=(--deneme)
 RUN=$G/hat-$(date +%Y%m%d-%H%M%S)-$$.log
+BASLANGIC=$(date +%s)
 py tools/haber_hatti.py "${ARGS[@]}" > "$RUN" 2>&1
 KOD=$?
 cat "$RUN" >> "$LOG"
+if [ "$DENEME" = 0 ]; then
+  UYARI=$(py tools/haber_sunucu.py --uyari --baslangic "$BASLANGIC")
+  if [ -n "$UYARI" ]; then
+    IFS=$'\t' read -r ANAHTAR METIN <<< "$UYARI"
+    if bildir "$METIN"; then
+      py tools/haber_sunucu.py --uyari-kaydet "$ANAHTAR"
+      OZEL_UYARI=1
+    else
+      yaz 'model/yayın uyarısı gönderilemedi; sonraki tur yeniden denenecek'
+    fi
+  fi
+fi
 [ "$KOD" = 0 ] || bitir "$KOD" "hat hata verdi; günlük: $RUN"
 OZET=$(py - <<'PY'
 import json

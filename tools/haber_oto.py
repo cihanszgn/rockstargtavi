@@ -683,7 +683,7 @@ def baglantilari_kontrol(root=ROOT):
 
 
 def state_dir():
-    gitdir = subprocess.run(['git', 'rev-parse', '--git-dir'], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
+    gitdir = subprocess.run(['git', 'rev-parse', '--git-dir'], cwd=ROOT, check=True, capture_output=True, text=True, timeout=30).stdout.strip()
     result = (ROOT / gitdir).resolve() / 'haber-oto'
     result.mkdir(parents=True, exist_ok=True)
     return result
@@ -743,8 +743,8 @@ def main():
         json_yaz(state / 'onizleme.json', merged)
         if args.uygula and added:
             kilit_kontrol(lock, args.token or '')
-            branch = subprocess.run(['git', 'branch', '--show-current'], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
-            dirty = subprocess.run(['git', 'status', '--porcelain'], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
+            branch = subprocess.run(['git', 'branch', '--show-current'], cwd=ROOT, check=True, capture_output=True, text=True, timeout=30).stdout.strip()
+            dirty = subprocess.run(['git', 'status', '--porcelain'], cwd=ROOT, check=True, capture_output=True, text=True, timeout=30).stdout.strip()
             if branch != 'main' or dirty:
                 raise ValueError('uygulama yalnız temiz main dalında yapılır; açık değişiklikleri koru')
             if (ROOT / 'data/icerik.json').read_bytes() != original:

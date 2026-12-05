@@ -1,0 +1,126 @@
+"""Modelin eklediği somut olguları alınmış kaynak metnine bağlar."""
+import json
+import re
+import unicodedata
+
+
+def norm(text):
+    text = unicodedata.normalize('NFKD', str(text)).casefold()
+    text = ''.join(c for c in text if not unicodedata.combining(c)).replace('ı', 'i')
+    text = re.sub(r'\bgta\s*vi\b', 'gta 6', text)
+    return re.sub(r'\s+', ' ', text)
+
+
+def sayilar(text):
+    # Dil çevirisi binlik/ondalık ayıracı değiştirebilir; rakam değeri korunur.
+    return {re.sub(r'[.,\s]', '', n).lstrip('0') or '0'
+            for n in re.findall(r'(?<!\w)\d+(?:[.,]\d+)*(?!\w)', norm(text))}
+
+
+PLATFORMLAR = {
+    'ps5': r'\b(?:ps\s*5|playstation\s*5)\b',
+    'ps4': r'\b(?:ps\s*4|playstation\s*4)\b',
+    'xbox': r'\bxbox\b', 'switch': r'\b(?:nintendo\s+)?switch\b',
+    'pc': r'\b(?:pc|windows)\b', 'android': r'\bandroid\b', 'ios': r'\bios\b',
+    'steam': r'\bsteam\b', 'epic': r'\bepic(?: games)?(?: store)?\b',
+}
+PARALAR = {'usd': r'\$|\busd\b|\bdollars?\b|\bdolar\b',
+           'eur': r'€|\beur\b|\beuros?\b', 'gbp': r'£|\bgbp\b|\bpounds?\b|\bsterlin\b',
+           'try': r'₺|\btry\b|\btl\b|\blira\b'}
+AYLAR = [
+    ('january', 'ocak', 'enero', 'janvier', 'januar', 'gennaio', 'январ'),
+    ('february', 'subat', 'febrero', 'fevrier', 'februar', 'febbraio', 'феврал'),
+    ('march', 'mart', 'marzo', 'mars', 'marz', 'марта'),
+    ('april', 'nisan', 'abril', 'avril', 'aprile', 'апрел'),
+    ('may', 'mayis', 'mayo', 'mai', 'maggio', 'мая'),
+    ('june', 'haziran', 'junio', 'juin', 'juni', 'giugno', 'июн'),
+    ('july', 'temmuz', 'julio', 'juillet', 'juli', 'luglio', 'июл'),
+    ('august', 'agustos', 'agosto', 'aout', 'август'),
+    ('september', 'eylul', 'septiembre', 'septembre', 'settembre', 'сентябр'),
+    ('october', 'ekim', 'octubre', 'octobre', 'oktober', 'ottobre', 'октябр'),
+    ('november', 'kasim', 'noviembre', 'novembre', 'ноябр'),
+    ('december', 'aralik', 'diciembre', 'decembre', 'dezember', 'dicembre', 'декабр'),
+]
+# Bunlar özel ad değildir; İngilizce cümle/başlık büyük harfi varlık sayılmaz.
+GENEL = set(('the a an this that these those it its they their we our you your he she his her '
+    'in on at by for from to of and or but as with without after before during if while '
+    'new latest next first second third last more most major big small free play days '
+    'game games gaming players player fans users update patch release launch version '
+    'news report reports according confirmed confirms announced announces said says '
+    'available availability now today tomorrow yesterday access early online digital '
+    'what why how when where which who no not both all some any only also will would '
+    'could can may must has have had is are was were be been being about over under '
+    'official company developer publisher studio studios team employees staff union '
+    'bonus bonuses fears takedown ports port console consoles platform platforms '
+    'season content event weekend subscription multiplayer single trailer').split())
+GENEL.update(word for month in AYLAR for word in month)
+GENEL.update(('playstation',))  # Sürüm/platform eşleşmesi yukarıdaki ayrı kontroldedir.
+
+
+def fiyatlar(text):
+    text = norm(text)
+    found = set()
+    number = r'(\d+(?:[.,]\d+)*)'
+    for currency, pattern in PARALAR.items():
+        for match in re.finditer('(?:' + pattern + r')\s*' + number, text):
+            found.add((currency, next(iter(sayilar(match.group(1))))))
+        for match in re.finditer(number + r'\s*(?:' + pattern + ')', text):
+            found.add((currency, next(iter(sayilar(match.group(1))))))
+    return found
+
+
+def tarihler(text):
+    text = norm(text)
+    found = {(int(y), int(m), int(d)) for y, m, d in re.findall(r'\b(\d{4})-(\d{2})-(\d{2})\b', text)}
+    for month, aliases in enumerate(AYLAR, 1):
+        word = '(?:' + '|'.join(re.escape(w) for w in aliases) + r')\w*'
+        for day, year in re.findall(word + r'\s+(\d{1,2})(?:st|nd|rd|th)?[,]?\s+(\d{4})\b', text):
+            found.add((int(year), month, int(day)))
+        for day, year in re.findall(r'\b(\d{1,2})\s+(?:de\s+)?' + word + r'\s+(?:de\s+)?(\d{4})\b', text):
+            found.add((int(year), month, int(day)))
+    return found
+
+
+def denetle(article, candidate):
+    refs = [candidate, *candidate.get('ilgili_kaynaklar', [])]
+    # Modelin kendi yazdığı URL/kanıt/metin doğrulamanın girdisi olamaz.
+    source = '\n'.join(str(ref.get(key) or '') for ref in refs
+                       for key in ('baslik', 'ozet', 'kaynak_metni', 'tarih'))
+    if candidate.get('resmi_veri'):
+        source += '\n' + json.dumps(candidate['resmi_veri'], ensure_ascii=False)
+    canonical = norm(source)
+    translations = article.get('diller', {})
+    texts = {lang: '\n'.join(str(v.get(k) or '') for k in ('baslik', 'ozet', 'metin'))
+             for lang, v in translations.items() if isinstance(v, dict)}
+    output = '\n'.join(texts.values()) + '\n' + str(article.get('oyun', ''))
+    output += '\n' + ' '.join(article.get('platform', []))
+    errors = []
+    extra_numbers = sayilar(output) - sayilar(source)
+    if extra_numbers:
+        errors.append('kaynakta olmayan sayı/tarih/fiyat: ' + ', '.join(sorted(extra_numbers)[:12]))
+    if fiyatlar(output) - fiyatlar(source):
+        errors.append('kaynakta olmayan fiyat/para eşleşmesi')
+    if tarihler(output) - tarihler(source):
+        errors.append('kaynakta olmayan gün/ay/yıl eşleşmesi')
+    for name, pattern in {**PLATFORMLAR, **PARALAR}.items():
+        if re.search(pattern, norm(output)) and not re.search(pattern, canonical):
+            errors.append('kaynakta olmayan platform/para: ' + name)
+    for month in AYLAR:
+        # Sayıyla yazılmış kaynak tarihi de ay adının kanıtıdır.
+        m = AYLAR.index(month) + 1
+        if any(re.search(r'\b' + re.escape(w) + r'\w*\b', norm(output)) for w in month):
+            if not any(re.search(r'\b' + re.escape(w) + r'\w*\b', canonical) for w in month) and not re.search(r'\b\d{4}-0?' + str(m) + r'-\d{2}\b', canonical):
+                errors.append('kaynakta olmayan ay: ' + month[0])
+    # İngilizce özel adlar, bütün dillerde kısaltmalar ve marka yazımları korunur.
+    names = set(re.findall(r'\b[A-Z][A-Za-z]*(?:[-’\'][A-Za-z]+)*\b', texts.get('en', '')))
+    names.update(re.findall(r'\b(?:[A-Z]{2,}[0-9]*|[A-Z][a-z]+[A-Z][A-Za-z0-9]*)\b', output))
+    for name in sorted(names):
+        n = norm(name)
+        if n in GENEL or len(n) < 2 or re.search(r'\b' + re.escape(n) + r'\b', canonical):
+            continue
+        # Platformun resmî adı ile kısa adı eşdeğerdir.
+        if any(re.fullmatch(pattern, n) and re.search(pattern, canonical) for pattern in PLATFORMLAR.values()):
+            continue
+        errors.append('kaynakta olmayan özel ad: ' + name)
+    if errors:
+        raise ValueError('hallucination-reject: ' + '; '.join(errors[:15]))

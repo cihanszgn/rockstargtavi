@@ -9,6 +9,8 @@ from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
 import haber_hatti as h
+import haber_kaynak_koruma as koruma
+from haber_model_saglik import ModelSaglik, sonuc_turu
 
 
 class HatTests(unittest.TestCase):
@@ -27,6 +29,80 @@ class HatTests(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
+
+    def test_health_persists_three_failures_cooldown_and_reorders_by_measurement(self):
+        now = datetime.now(timezone.utc)
+        good = {'ad': 'good'}
+        bad = {'ad': 'bad'}
+        for _ in range(3):
+            self.hat.saglik.kaydet(bad, 'invalid JSON', 3, 'yazar', now)
+        self.hat.saglik.kaydet(good, 'ok', 2, 'yazar', now)
+        reloaded = ModelSaglik(self.hat.saglik.path)
+        self.assertTrue(reloaded.bekliyor('bad', now + timedelta(hours=5)))
+        self.assertFalse(reloaded.bekliyor('bad', now + timedelta(hours=7)))
+        self.assertEqual([x['ad'] for x in reloaded.sirala([bad, good], 'yazar')], ['good', 'bad'])
+        self.assertEqual(reloaded.veri['bad']['ust_uste_hata'], 3)
+
+    def test_opencode_shared_quota_closes_all_roles_and_persists_wait(self):
+        a = {'ad': 'opencode/a', 'tur': 'opencode'}
+        b = {'ad': 'opencode/b', 'tur': 'opencode'}
+        backup = {'ad': 'nvidia/other', 'tur': 'nvidia'}
+        self.hat.config.update(yazar=[a, b, backup], denetci=[b, backup])
+        with patch.object(self.hat, 'model', side_effect=[RuntimeError('Free usage limit reached'), '{}', '{}']) as run:
+            self.hat.zincir('yazar', [a, b, backup], '', lambda x: x)
+            self.hat.zincir('eleme', [b, backup], '', lambda x: x)
+        self.assertEqual([x.args[0]['ad'] for x in run.call_args_list], [a['ad'], backup['ad'], backup['ad']])
+        self.assertIn(b['ad'], h.oku(self.hat.state / 'model-kotalari.json'))
+        self.assertEqual(sonuc_turu(ValueError('token sınırında kesildi')), 'token-cut')
+
+    def test_auditor_cannot_be_same_family_even_across_providers(self):
+        self.hat.yazar_aile = 'nemotron'
+        models = [{'ad': 'opencode/nemotron-free'}, {'ad': 'nvidia/nemotron-ultra'}, {'ad': 'nvidia/kimi'}]
+        with patch.object(self.hat, 'model', return_value='{}') as run:
+            self.hat.zincir('denetci', models, '', lambda x: x)
+        self.assertEqual(run.call_args.args[0]['ad'], 'nvidia/kimi')
+
+    def test_gta_source_stories_rank_above_free_play_days_without_filters(self):
+        (self.root / 'data/oyunlar.json').write_text('[]', encoding='utf-8')
+        titles = ['Xbox Free Play Days', 'Rockstar employees fear GTA 6 union bonuses',
+                  'Take-Two takedown of GTA 6 PC ports on GitHub']
+        result = self.hat.ele([{'baslik': t} for t in titles])
+        self.assertEqual(set(x['baslik'] for x in result[:2]), set(titles[1:]))
+        self.assertTrue(all(x['on_puan'] >= 9 for x in result[:2]))
+
+    def test_filter_chain_respects_shared_stage_budget(self):
+        self.hat.eleme_deadline = 150
+        with patch.object(h.time, 'monotonic', return_value=100), patch.object(self.hat, 'model') as run:
+            self.hat.zincir('eleme', [{'ad': 'slow', 'zaman_asimi': 60}], '', lambda x: x)
+        run.assert_not_called()
+
+    def test_strict_json_rejects_duplicates_nan_and_token_cut(self):
+        for raw in ('{"x":1,"x":2}', '{"x":NaN}'):
+            with self.assertRaises(ValueError):
+                h.model_json(raw)
+
+    def test_source_guard_rejects_new_numbers_platform_price_date_and_names(self):
+        candidate = {'baslik': 'Rockstar GTA 6', 'kaynak_metni': 'Rockstar announced GTA 6 for PlayStation 5 on December 4, 2026. Price is $70.'}
+        article = {'oyun': 'GTA 6', 'platform': ['PS5'], 'diller': {'en': {'metin': 'Rockstar announced GTA 6 on December 4, 2026 for $70.'}}}
+        koruma.denetle(article, candidate)
+        for text in ('GTA 6 costs $90.', 'GTA 6 is on Xbox.', 'GTA 6 is out in January.',
+                     'GTA 6 stars Michael.', 'GTA 6 price is €70.'):
+            article['diller']['en']['metin'] = text
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'hallucination-reject'):
+                koruma.denetle(article, candidate)
+
+    def test_source_guard_cannot_use_model_supplied_proof(self):
+        candidate = {'baslik': 'GTA 6', 'kaynak_metni': 'Rockstar GTA 6.'}
+        article = {'diller': {'en': {'metin': 'GTA 6 has 99 missions.'}},
+                   'otomasyon': {'kaynak_metinleri': [{'kaynak_metni': '99 missions'}]}}
+        with self.assertRaisesRegex(ValueError, '99'):
+            koruma.denetle(article, candidate)
+
+    def test_source_guard_rejects_recombined_dates_and_currencies(self):
+        candidate = {'kaynak_metni': 'GTA 6: December 4, 2026 costs $70. January 5, 2027 costs €90.'}
+        for text in ('GTA 6 costs €70.', 'GTA 6 arrives January 4, 2026.'):
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'hallucination-reject'):
+                koruma.denetle({'diller': {'en': {'metin': text}}}, candidate)
 
     def test_publish_reserve_blocks_every_stage_and_git_never_gets_two_seconds(self):
         self.hat.config['yayin_rezervi'] = 900
@@ -83,6 +159,9 @@ class HatTests(unittest.TestCase):
             for error in (TimeoutError('timeout'), RuntimeError('NVIDIA HTTP 503: overloaded')):
                 with self.subTest(stage=stage, error=str(error)):
                     self.hat.unavailable.clear()
+                    self.hat.kapali_modeller.clear()
+                    self.hat.saglik.veri.clear()
+                    self.hat.yazar_aile = None
                     models = [{'ad': 'failed'}, {'ad': 'backup'}]
                     with patch.object(self.hat, 'model', side_effect=[error, '{"ok":true}', '{"ok":true}']) as run:
                         for _ in range(2):
@@ -691,7 +770,7 @@ class HatTests(unittest.TestCase):
             del scenarios[missing_lang]
         value = {'durum': 'yazildi', 'haber': article, 'senaryolar': scenarios}
         self.hat.config['yazar'] = [{'ad': 'writer'}]
-        candidate = dict(self._aday(0, 'Sezon'), kaynak_metni='verified ' * 80)
+        candidate = dict(self._aday(0, 'Sezon'), kaynak_metni=json.dumps(article['diller'], ensure_ascii=False) + ' PC')
         validate = lambda xs: h.oto.hazirla([], xs, now=now, senaryo_klasoru=self.root / 'video/senaryo')[1]
         with patch.object(self.hat, 'prompt', return_value='write'), \
                 patch.object(self.hat, 'model', return_value=json.dumps(value)) as model, \

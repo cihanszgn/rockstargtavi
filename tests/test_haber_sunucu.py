@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
 import haber_hatti as h
+import haber_sunucu as sunucu
 
 
 class SunucuTests(unittest.TestCase):
@@ -28,6 +29,50 @@ class SunucuTests(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
+
+    def test_old_index_lock_is_moved_but_fresh_or_active_lock_is_preserved(self):
+        lock = self.root / '.git/index.lock'
+        backup = self.root / 'yedek'
+        lock.write_bytes(b'kilit kaniti')
+        now = time.time()
+        self.assertIsNone(sunucu.kilit_kurtar(self.root, backup, busy=lambda _: False, now=now))
+        os.utime(lock, (now - 601, now - 601))
+        self.assertIsNone(sunucu.kilit_kurtar(self.root, backup, busy=lambda _: True, now=now))
+        target = sunucu.kilit_kurtar(self.root, backup, busy=lambda _: False, now=now)
+        self.assertEqual(target.read_bytes(), b'kilit kaniti')
+        self.assertFalse(lock.exists())
+
+    def test_git_process_repo_detection(self):
+        proc = self.root / 'proc'
+        entry = proc / '123'
+        entry.mkdir(parents=True)
+        (entry / 'comm').write_text('git')
+        (entry / 'cmdline').write_bytes(('git\0-C\0' + str(self.root)).encode())
+        with patch.object(pathlib.Path, 'resolve', return_value=self.root):
+            self.assertTrue(sunucu.git_calisiyor(self.root, proc))
+
+    def test_writer_exhaustion_and_two_empty_tours_send_once_per_streak(self):
+        state = self.hat.state
+        result = {'zaman': '2', 'model_zincir_hatalari': ['yazar'],
+                  'modeller': [{'model': 'free', 'sonuc': 'timeout', 'neden': 'zaman aşımı'}]}
+        h.oto.json_yaz(state / 'sonuc.json', result)
+        (state / 'hat.log').write_text(json.dumps({'zaman': '1', 'eklenen': []}) + '\n' + json.dumps({'zaman': '2', 'eklenen': []}))
+        key, message = sunucu.uyari(state)
+        self.assertIn('free', message)
+        self.assertIn('timeout', message)
+        h.oto.json_yaz(state / 'uyari-durum.json', {'son_seri': key})
+        self.assertIsNone(sunucu.uyari(state))
+        h.oto.json_yaz(state / 'uyari-durum.json', {})
+        result['model_zincir_hatalari'] = []
+        h.oto.json_yaz(state / 'sonuc.json', result)
+        self.assertIn('İki ardışık', sunucu.uyari(state)[1])
+        self.assertIsNone(sunucu.uyari(state, since=time.time() + 10))
+
+    def test_runner_git_timeout_and_recovery_precede_pull(self):
+        script = (h.ROOT / 'otomasyon/sunucu-haber.sh').read_text(encoding='utf-8')
+        self.assertLess(script.index('--kilit-kurtar'), script.index('90s git pull'))
+        self.assertIn('timeout --kill-after=10s 90s git pull', script)
+        self.assertLess(script.index('--uyari --baslangic'), script.index('[ "$KOD" = 0 ]'))
 
     def test_codex_jsonl_uses_final_completed_agent_message(self):
         raw = '\n'.join(json.dumps(x) for x in [
