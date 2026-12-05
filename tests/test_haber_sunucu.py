@@ -89,10 +89,11 @@ class SunucuTests(unittest.TestCase):
         with patch.dict(os.environ, {'HABER_MODELLER': 'otomasyon/modeller-sunucu.json'}):
             server = h.model_ayari(h.ROOT)
             self.assertEqual(h.model_ayari(h.ROOT, 'otomasyon/modeller.json'), default)
-        self.assertEqual([s['ad'] for s in server['yazar']],
-                         ['opencode/big-pickle', 'gpt-6-luna', 'haiku', 'gpt-5.6-terra', 'sonnet'])
-        self.assertEqual([s['ad'] for s in server['denetci']], ['sonnet', 'gpt-6-luna', 'opus'])
-        self.assertEqual(server['eleme'], [])
+        self.assertTrue(server['yazar'] and server['denetci'])
+        for role, ceiling in [('yazar', 300), ('denetci', 240), ('eleme', 120)]:
+            for spec in server[role]:
+                self.assertLessEqual(spec['zaman_asimi'], ceiling)
+                self.assertNotIn(spec['tur'], ('claude', 'cliproxy', 'codex'))
 
     def test_auditor_prefers_different_provider_preserving_fallback_order(self):
         self.hat.yazar_saglayici = 'claude'

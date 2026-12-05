@@ -28,6 +28,22 @@ class HatTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
+    def test_publish_reserve_blocks_every_stage_and_git_never_gets_two_seconds(self):
+        self.hat.config['yayin_rezervi'] = 900
+        self.hat.deadline = 1000
+        with patch.object(h.time, 'monotonic', return_value=2), patch.object(self.hat, 'model') as model:
+            for stage in ('eleme', 'yazar', 'denetci'):
+                self.assertIsNone(self.hat.zincir(stage, [{'ad': 'slow', 'zaman_asimi': 120}], '', lambda x: x))
+            model.assert_not_called()
+        with patch.object(h.time, 'monotonic', return_value=998), patch.object(h, 'calistir', return_value='') as run:
+            self.hat.komut(['git', 'commit', '-m', 'haber: örnek'])
+            self.assertGreaterEqual(run.call_args.args[2], 30)
+
+    def test_oversized_model_timeout_is_capped_before_budget_check(self):
+        with patch.object(self.hat, 'model', return_value='{}') as run:
+            self.hat.zincir('yazar', [{'ad': 'slow', 'zaman_asimi': 900}], '', lambda x: x)
+        self.assertEqual(run.call_args.args[0]['zaman_asimi'], 300)
+
     def test_json_retry_then_next_model_in_order(self):
         models = [{'ad': 'local'}, {'ad': 'backup'}]
         with patch.object(self.hat, 'model', side_effect=['bad', '{}', '{"ok":true}']) as run:
@@ -61,6 +77,24 @@ class HatTests(unittest.TestCase):
             for _ in range(2):
                 self.hat.zincir('eleme', models, 'prompt', lambda x: x)
         self.assertEqual([c.args[0]['ad'] for c in run.call_args_list], ['local', 'backup', 'backup'])
+
+    def test_provider_failures_are_not_repeated_for_each_candidate(self):
+        for stage in ('yazar', 'denetci'):
+            for error in (TimeoutError('timeout'), RuntimeError('NVIDIA HTTP 503: overloaded')):
+                with self.subTest(stage=stage, error=str(error)):
+                    self.hat.unavailable.clear()
+                    models = [{'ad': 'failed'}, {'ad': 'backup'}]
+                    with patch.object(self.hat, 'model', side_effect=[error, '{"ok":true}', '{"ok":true}']) as run:
+                        for _ in range(2):
+                            result = self.hat.zincir(stage, models, 'prompt', lambda x: x)
+                            self.assertTrue(result['ok'])
+                    self.assertEqual([c.args[0]['ad'] for c in run.call_args_list], ['failed', 'backup', 'backup'])
+
+    def test_writer_schema_failure_does_not_disable_provider_for_next_candidate(self):
+        with patch.object(self.hat, 'model', side_effect=['bad', 'bad', '{"ok":true}']) as run:
+            self.assertIsNone(self.hat.zincir('yazar', [{'ad': 'writer'}], 'prompt', lambda x: x))
+            self.assertTrue(self.hat.zincir('yazar', [{'ad': 'writer'}], 'prompt', lambda x: x)['ok'])
+        self.assertEqual(run.call_count, 3)
 
     def test_writer_forbidden_changes_restored_including_index_and_new_files(self):
         before = h.Anlik(self.root)
@@ -168,7 +202,9 @@ class HatTests(unittest.TestCase):
             self.assertNotEqual(pathlib.Path(env['USERPROFILE']), pathlib.Path.home())
             self.assertNotIn('API_KEY', env)
             config = h.oku(cwd / 'opencode.json')
-            self.assertEqual(config['permission']['*'], 'deny')
+            self.assertNotIn('*', config['permission'])
+            self.assertEqual(config['permission']['edit'], 'deny')
+            self.assertEqual(config['permission']['bash'], 'deny')
             self.assertEqual(config['permission']['webfetch'], 'allow')
             self.assertEqual(list(config['mcp']), ['cio_librarian'])
             return '{"type":"text","part":{"text":"{}"}}\n'

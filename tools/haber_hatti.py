@@ -24,6 +24,9 @@ import oyun_adi
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 GORULEN_SAAT = 72
 ASAMALAR = ('eleme', 'yazar', 'denetci')
+GIT_EN_AZ_SANIYE = 30
+# Aşama başına tek çağrı üst sınırı: tek yavaş model turu yiyemez (2026-12-04: inkling 913 sn).
+ASAMA_EN_FAZLA_SANIYE = {'eleme': 120, 'yazar': 300, 'denetci': 240}
 
 
 class SaglayiciYok(RuntimeError):
@@ -749,9 +752,26 @@ class Hat:
 
     def komut(self, argv, timeout=60, **kwargs):
         remaining = self.deadline - time.monotonic()
+        if argv and argv[0] == 'git':
+            # Git yarıda öldürülürse .git/index.lock kalır ve sonraki bütün turlar pull'da düşer
+            # (2026-12-04 arızası: commit/push'a 2 sn kaldı). Git çağrısı hiçbir zaman 30 sn'den az almaz.
+            return calistir(argv, self.root, max(GIT_EN_AZ_SANIYE, min(timeout, remaining)), **kwargs)
         if remaining <= 0:
             hata('tur süre bütçesi doldu')
         return calistir(argv, self.root, min(timeout, remaining), **kwargs)
+
+    def yayin_rezervi(self):
+        return max(0, float(self.config.get('yayin_rezervi', 900)))
+
+    def model_butcesi(self):
+        """Model çağrılarının kullanabileceği süre: tur sonundan yayın/git rezervi düşülür."""
+        return self.deadline - self.yayin_rezervi() - time.monotonic()
+
+    def model_suresi(self, timeout):
+        remaining = self.model_butcesi()
+        if remaining <= 0:
+            hata('model bütçesi doldu: yayın rezervi korunuyor')
+        return min(timeout, remaining)
 
     def git(self, *args):
         return calistir(['git', *args], self.root, 60).strip()
@@ -795,12 +815,16 @@ class Hat:
         env = temiz_ortam()
         timeout = spec.get('zaman_asimi', 180)
         if spec['tur'] == 'yerel':
-            return self.komut(argv, timeout, env=env, stdin=prompt)
+            return calistir(argv, self.root, self.model_suresi(timeout), env=env, stdin=prompt)
         if spec['tur'] == 'nvidia':
-            remaining = self.deadline - time.monotonic()
-            if remaining <= 0:
-                hata('tur süre bütçesi doldu')
-            return nvidia_tek(spec, prompt, min(timeout, remaining))
+            # Soket zaman aşımı her parçada yenilenebilir; ayrı süreç toplam süreyi kesin sınırlar.
+            key_name = spec.get('api_key_env', 'NVIDIA_API_KEY')
+            for name in (key_name, 'NVIDIA_BASE_URL'):
+                if os.environ.get(name):
+                    env[name] = os.environ[name]
+            return calistir([sys.executable, str(pathlib.Path(__file__).resolve()), '--nvidia-cagri'],
+                           self.root, self.model_suresi(timeout), env=env,
+                           stdin=json.dumps({'spec': spec, 'prompt': prompt, 'timeout': timeout}))
         if spec['tur'] == 'claude':
             token = os.environ.get('CLAUDE_CODE_OAUTH_TOKEN')
             if token:
@@ -819,7 +843,10 @@ class Hat:
                 for name in ('HOME', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA', 'XDG_CONFIG_HOME', 'XDG_DATA_HOME', 'XDG_STATE_HOME', 'OPENCODE_CONFIG_DIR'):
                     env[name] = str(sandbox / name.lower())
                     pathlib.Path(env[name]).mkdir()
-                settings = {'permission': {'*': 'deny', 'webfetch': 'allow', 'websearch': 'allow',
+                # OpenCode 2.3.0'da '*': 'deny' ücretsiz modellerde yanıltıcı "Free usage limit reached"
+                # (provider.free-limit) hatası veriyor (sunucuda ölçüldü, 2026-12-05). Araçlar tek tek kapatılır.
+                settings = {'permission': {'edit': 'deny', 'bash': 'deny', 'task': 'deny', 'external_directory': 'deny',
+                                           'webfetch': 'allow', 'websearch': 'allow',
                                            'cio_librarian_library_search': 'allow'}, 'mcp': {}}
                 if self.config.get('librarian'):
                     settings['mcp']['cio_librarian'] = {'type': 'local', 'command': [self.config['librarian']['command'], *self.config['librarian']['args']], 'enabled': True}
@@ -836,10 +863,7 @@ class Hat:
                          '-c', 'features.apps=false', '-c', 'features.multi_agent=false']
             else:
                 raise SaglayiciYok('bilinmeyen sağlayıcı türü')
-            remaining = self.deadline - time.monotonic()
-            if remaining <= 0:
-                hata('tur süre bütçesi doldu')
-            raw = calistir(argv, sandbox, min(timeout, remaining), env=env,
+            raw = calistir(argv, sandbox, self.model_suresi(timeout), env=env,
                            stdin=prompt)
             if spec['tur'] == 'claude':
                 envelope = model_json(raw)
@@ -877,6 +901,9 @@ class Hat:
             break
         return self.yerel_model
 
+    def cagri_suresi(self, stage, spec):
+        return min(float(spec.get('zaman_asimi', 180)), ASAMA_EN_FAZLA_SANIYE.get(stage, 300))
+
     def zincir(self, stage, models, prompt, validate, retries=1, allowed=None):
         self.zincir_ortam = False
         if stage == 'denetci' and self.yazar_saglayici:
@@ -891,7 +918,16 @@ class Hat:
                 self.zincir_ortam = True
                 continue
             current = prompt
+            spec = dict(spec, zaman_asimi=self.cagri_suresi(stage, spec))
             for attempt in range(retries + 1):
+                # Yayın/git rezervi korunur: çağrı rezerve taşacaksa hiç başlatılmaz.
+                butce = self.model_butcesi()
+                gerekli = spec['zaman_asimi']
+                if butce < gerekli:
+                    self.zincir_ortam = True
+                    self.sonuc['modeller'].append({'asama': stage, 'model': spec['ad'], 'atlandi': 'yayın rezervi korunuyor',
+                                                   'kalan_saniye': round(max(0, butce), 1), 'gerekli_saniye': gerekli})
+                    break
                 started = time.monotonic()
                 before = Anlik(self.root)
                 raw = ''
@@ -933,7 +969,9 @@ class Hat:
                         'tuttu': False, 'neden': message, 'sure_saniye': round(time.monotonic() - started, 2)})
                     oto.json_yaz(self.state / 'asamalar.json', self.sonuc)
                     if error or forbidden or cooldown is not None:
-                        if stage == 'eleme' or (stage == 'yazar' and any(x in message.lower() for x in ('429', 'quota', 'usage limit'))):
+                        # Aynı turda zaman aşımını/servis arızasını her aday için yeniden
+                        # bekleme. Şema düzeltmesi farklıdır; sonraki tur sağlayıcı yine denenir.
+                        if stage == 'eleme' or (error is not None and not isinstance(error, ValueError)) or cooldown is not None:
                             self.unavailable.add((stage, spec['ad']))
                         break
                     current = prompt + '\nDÜZELTME: Önceki çıktın doğrulanamadı: ' + message + '\nYalnız düzeltilmiş tam JSON döndür.'
@@ -1580,4 +1618,12 @@ def main():
 
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
-    sys.exit(main())
+    if sys.argv[1:] == ['--nvidia-cagri']:
+        try:
+            args = json.load(sys.stdin)
+            print(nvidia_tek(args['spec'], args['prompt'], args['timeout']))
+        except Exception as exc:
+            print(str(exc), file=sys.stderr)
+            sys.exit(1)
+    else:
+        sys.exit(main())

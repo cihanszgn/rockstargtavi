@@ -1,24 +1,16 @@
 {
-  "surum": 2,
+  "surum": 3,
   "tur_saniye": 2580,
   "yayin_rezervi": 900,
   "eleme": [],
   "yazar": [
-    {
-      "ad": "nvidia/thinkingmachines/inkling-2-small",
-      "tur": "nvidia",
-      "temperature": 0.1,
-      "max_tokens": 16384,
-      "stream": true,
-      "zaman_asimi": 900
-    },
     {
       "ad": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
       "tur": "nvidia",
       "temperature": 0.1,
       "max_tokens": 16384,
       "stream": true,
-      "zaman_asimi": 600
+      "zaman_asimi": 300
     },
     {
       "ad": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
@@ -34,7 +26,15 @@
       "temperature": 0.1,
       "max_tokens": 16384,
       "stream": true,
-      "zaman_asimi": 900
+      "zaman_asimi": 300
+    },
+    {
+      "ad": "nvidia/thinkingmachines/inkling-2-small",
+      "tur": "nvidia",
+      "temperature": 0.1,
+      "max_tokens": 16384,
+      "stream": true,
+      "zaman_asimi": 300
     }
   ],
   "denetci": [
@@ -43,14 +43,14 @@
       "tur": "nvidia",
       "temperature": 0.1,
       "max_tokens": 4096,
-      "zaman_asimi": 240
+      "zaman_asimi": 180
     },
     {
       "ad": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
       "tur": "nvidia",
       "temperature": 0.1,
       "max_tokens": 4096,
-      "zaman_asimi": 300
+      "zaman_asimi": 180
     }
   ]
 }
