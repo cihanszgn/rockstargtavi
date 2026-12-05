@@ -12,9 +12,22 @@ def norm(text):
 
 
 def sayilar(text):
-    # Dil çevirisi binlik/ondalık ayıracı değiştirebilir; rakam değeri korunur.
-    return {re.sub(r'[.,\s]', '', n).lstrip('0') or '0'
-            for n in re.findall(r'(?<!\w)\d+(?:[.,]\d+)*(?!\w)', norm(text))}
+    # Dil çevirisi binlik/ondalık ayıracı değiştirebilir; değer korunur.
+    original = text
+    text = re.sub(r'\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b', r'\3-\2-\1', norm(text))
+    found = set()
+    for value in re.findall(r'(?<!\w)\d+(?:[.,]\d+)*(?!\w)', text):
+        parts = re.split(r'[.,]', value)
+        if len(parts) > 1 and len(parts[-1]) in (1, 2):
+            integer = ''.join(parts[:-1]).lstrip('0') or '0'
+            fraction = parts[-1].rstrip('0')
+            found.add(integer + ('.' + fraction if fraction else ''))
+        else:
+            found.add(''.join(parts).lstrip('0') or '0')
+    for month, aliases in enumerate(AYLAR, 1):
+        if any(ay_var(original, w) for w in aliases):
+            found.add(str(month))
+    return found
 
 
 PLATFORMLAR = {
@@ -57,6 +70,13 @@ GENEL.update(word for month in AYLAR for word in month)
 GENEL.update(('playstation',))  # Sürüm/platform eşleşmesi yukarıdaki ayrı kontroldedir.
 
 
+def ay_var(text, word):
+    # İngilizce "may" yardımcı fiili Mayıs ayı değildir.
+    if word == 'may':
+        return bool(re.search(r'\bMay\b', str(text)))
+    return bool(re.search(r'\b' + re.escape(word) + r'\w*\b', norm(text)))
+
+
 def fiyatlar(text):
     text = norm(text)
     found = set()
@@ -71,6 +91,7 @@ def fiyatlar(text):
 
 def tarihler(text):
     text = norm(text)
+    text = re.sub(r'\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b', lambda m: f'{m[3]}-{int(m[2]):02}-{int(m[1]):02}', text)
     found = {(int(y), int(m), int(d)) for y, m, d in re.findall(r'\b(\d{4})-(\d{2})-(\d{2})\b', text)}
     for month, aliases in enumerate(AYLAR, 1):
         word = '(?:' + '|'.join(re.escape(w) for w in aliases) + r')\w*'
@@ -108,14 +129,14 @@ def denetle(article, candidate):
     for month in AYLAR:
         # Sayıyla yazılmış kaynak tarihi de ay adının kanıtıdır.
         m = AYLAR.index(month) + 1
-        if any(re.search(r'\b' + re.escape(w) + r'\w*\b', norm(output)) for w in month):
-            if not any(re.search(r'\b' + re.escape(w) + r'\w*\b', canonical) for w in month) and not re.search(r'\b\d{4}-0?' + str(m) + r'-\d{2}\b', canonical):
+        if any(ay_var(output, w) for w in month):
+            if not any(ay_var(source, w) for w in month) and not re.search(r'\b\d{4}-0?' + str(m) + r'-\d{2}\b', canonical):
                 errors.append('kaynakta olmayan ay: ' + month[0])
     # İngilizce özel adlar, bütün dillerde kısaltmalar ve marka yazımları korunur.
     names = set(re.findall(r'\b[A-Z][A-Za-z]*(?:[-’\'][A-Za-z]+)*\b', texts.get('en', '')))
     names.update(re.findall(r'\b(?:[A-Z]{2,}[0-9]*|[A-Z][a-z]+[A-Z][A-Za-z0-9]*)\b', output))
     for name in sorted(names):
-        n = norm(name)
+        n = norm(re.sub(r"[’']s$", '', name, flags=re.I))
         if n in GENEL or len(n) < 2 or re.search(r'\b' + re.escape(n) + r'\b', canonical):
             continue
         # Platformun resmî adı ile kısa adı eşdeğerdir.

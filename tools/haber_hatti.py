@@ -1133,7 +1133,7 @@ class Hat:
             budget = float(self.config.get('eleme_butcesi', 240)) - (time.monotonic() - filter_start)
             available = [s for s in filters if self.cagri_suresi('eleme', s) <= budget]
             value = self.zincir('eleme', available, prefix + json.dumps(chunk, ensure_ascii=False),
-                                lambda x: eleme_sema(x, chunk), retries=0) if budget > 0 else None
+                                lambda x: eleme_sema(x, chunk), retries=1) if budget > 0 else None
             yedek = value is None
             if yedek:
                 value = [{'aday_id': x['aday_id'], 'karar': 'al', 'hype': yedek_puan(candidates[x['aday_id']]),
