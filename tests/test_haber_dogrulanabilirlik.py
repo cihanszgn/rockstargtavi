@@ -98,7 +98,8 @@ class DogrulanabilirlikTests(unittest.TestCase):
         with patch.object(self.hat, 'model', side_effect=model) as call:
             result = self.hat.ele(candidates)
         self.assertEqual(len(result), 8)
-        self.assertEqual([x.args[0]['ad'] for x in call.call_args_list], ['gemma'] * 3)
+        self.assertEqual([x.args[0]['ad'] for x in call.call_args_list], ['gemma'] * 4)
+        self.assertIn('DÜZELTME', call.call_args_list[2].args[1])
         self.assertNotIn(h.adres(candidates[0]), self.hat.gorulen)
 
     def test_health_fallback_only_happens_before_selection(self):
