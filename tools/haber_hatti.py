@@ -974,7 +974,7 @@ class Hat:
                 continue
             current = prompt
             spec = dict(spec, zaman_asimi=self.cagri_suresi(stage, spec))
-            for attempt in range(retries + 1):
+            for attempt in range(min(max(retries, 0), 1) + 1):
                 # Yayın/git rezervi korunur: çağrı rezerve taşacaksa hiç başlatılmaz.
                 butce = self.model_butcesi()
                 if stage == 'yazar':

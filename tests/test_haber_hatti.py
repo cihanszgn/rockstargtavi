@@ -91,6 +91,28 @@ class HatTests(unittest.TestCase):
         self.assertEqual([x['ad'] for x in reloaded.sirala([slow, fast, untried], 'eleme')],
                          ['big-pickle', 'new', 'inkling'])
 
+    def test_writer_health_order_uses_writer_results_before_probe_or_filter_speed(self):
+        models = [{'ad': name} for name in ('invalid', 'timeout', 'unknown', 'filter-ok', 'probe-ok', 'writer-ok')]
+        for name, outcome, seconds, stage in (
+                ('invalid', 'invalid JSON', 230, 'yazar'), ('timeout', 'timeout', 240, 'yazar'),
+                ('filter-ok', 'ok', 16, 'eleme'), ('probe-ok', 'ok', 4, 'probe'),
+                ('writer-ok', 'ok', 20, 'yazar')):
+            self.hat.saglik.kaydet({'ad': name}, outcome, seconds, stage)
+        loaded = ModelSaglik(self.hat.saglik.path)
+        self.assertEqual([x['ad'] for x in loaded.sirala(models, 'yazar')],
+                         ['writer-ok', 'probe-ok', 'filter-ok', 'unknown', 'invalid', 'timeout'])
+        self.hat.saglik = loaded
+        self.hat.config['saglik_siralama'] = True
+        with patch.object(self.hat, 'model', return_value='{}') as run:
+            self.hat.zincir('yazar', models, '', lambda x: x)
+        self.assertEqual(run.call_args.args[0]['ad'], 'writer-ok')
+
+    def test_writer_never_repairs_a_model_more_than_once(self):
+        with patch.object(self.hat, 'model', return_value='invalid') as run:
+            self.assertIsNone(self.hat.zincir('yazar', [{'ad': 'broken'}], '', lambda x: x, retries=9))
+        self.assertEqual(run.call_count, 2)
+        self.assertIn('DÜZELTME', run.call_args.args[1])
+
     def test_strict_json_rejects_duplicates_nan_and_token_cut(self):
         for raw in ('{"x":1,"x":2}', '{"x":NaN}'):
             with self.assertRaises(ValueError):

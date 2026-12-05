@@ -71,10 +71,14 @@ class ModelSaglik:
         def key(spec):
             # Eski başarı kalıcı ayrıcalık sağlamaz; son yedi gün ve en çok 20 çağrı.
             cutoff = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
-            history = [x for x in self.veri.get(spec['ad'], {}).get('sonuclar', [])
-                       if x.get('zaman', '') >= cutoff and x.get('asama') == stage]
+            recent = [x for x in self.veri.get(spec['ad'], {}).get('sonuclar', [])
+                      if x.get('zaman', '') >= cutoff]
+            history = [x for x in recent if x.get('asama') == stage]
             if not history:
-                return (-0.5, 60)
+                # Başka roldeki/probdaki hız, henüz denenmemiş bu rol için yalnız
+                # eşitliği bozar; yazarlık başarısı gibi değerlendirilmez.
+                successes = [x['saniye'] for x in recent if x.get('sonuc') == 'ok']
+                return (-0.5, sum(successes) / len(successes) if successes else 60)
             rate = sum(x['sonuc'] == 'ok' for x in history) / len(history)
             latency = sum(x['saniye'] for x in history) / len(history)
             return (-rate, latency)
