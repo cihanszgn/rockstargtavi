@@ -16,7 +16,7 @@ import time
 import urllib.error
 import urllib.request
 from difflib import SequenceMatcher
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import haber_oto as oto
 import oyun_adi
@@ -1348,7 +1348,15 @@ class Hat:
             senaryo_kokune_tasi(value)
             # Yazar otomasyon bloğunu bazen dil alanının içine koyar; kök şemaya taşınır.
             otomasyon_kokune_tasi(value)
-            required = {'id', 'oyun', 'tarih', 'tur', 'platform', 'kaynaklar', 'diller', 'otomasyon'}
+            # Yazar tarihi bazen ISO zaman damgası verir ('2026-12-04T16:00:00+00:00'); gün kısmı alınır.
+            if isinstance(article.get('tarih'), str):
+                match = re.fullmatch(r'(\d{4}-\d{2}-\d{2})(?:[T ][\d:.]+(?:Z|[+-]\d{2}:?\d{2})?)?', article['tarih'].strip())
+                try:
+                    date.fromisoformat(match.group(1) if match else '')
+                except ValueError:
+                    hata('haber tarihi YYYY-AA-GG olmalı')
+                article['tarih'] = match.group(1)
+            required ={'id', 'oyun', 'tarih', 'tur', 'platform', 'kaynaklar', 'diller', 'otomasyon'}
             if set(article) != required:
                 hata('haber alanları eksik/fazla: ' + ', '.join(sorted(set(article) ^ required)))
             if not isinstance(article['diller'], dict) or set(article['diller']) != set(oto.DILLER):

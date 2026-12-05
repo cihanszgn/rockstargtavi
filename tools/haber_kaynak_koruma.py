@@ -236,6 +236,10 @@ def denetle(article, candidate):
         tekil = n[:-1] if n.endswith('s') and len(n) > 3 else ''
         if tekil and re.search(r'\b' + re.escape(tekil) + r"(?:[’']s)?\b", canonical):
             continue
+        # Boşluksuz yazılmış ad ("WhereWindsMeet" ← "Where Winds Meet") kaynaktaki adın kanıtıdır.
+        if re.fullmatch(r'[A-Z][a-z]+[A-Z][A-Za-z0-9]*', name) and len(n) >= 6 and \
+                n in re.sub(r"[\s:’'.-]+", '', canonical):
+            continue
         # Platformun resmî adı ile kısa adı eşdeğerdir.
         if any(re.fullmatch(pattern, n) and re.search(pattern, canonical) for pattern in PLATFORMLAR.values()):
             continue

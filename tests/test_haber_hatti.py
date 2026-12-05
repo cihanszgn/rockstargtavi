@@ -309,6 +309,13 @@ class HatTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'özel ad: Quests'):
             koruma.denetle({'diller': {'en': {'metin': 'The free Prologue Demo includes Quests 1-3.'}}}, candidate)
 
+    def test_camel_case_name_matches_spaced_source_name(self):
+        # Gerçek tur (04:10 UTC): Bolt "WhereWindsMeet" yazdı; kaynakta "Where Winds Meet" var.
+        candidate = {'kaynak_metni': 'Where Winds Meet adds a new region this week.'}
+        koruma.denetle({'diller': {'en': {'metin': 'The update for WhereWindsMeet adds a region.'}}}, candidate)
+        with self.assertRaisesRegex(ValueError, 'özel ad: WhereRiversFlow'):
+            koruma.denetle({'diller': {'en': {'metin': 'The update for WhereRiversFlow adds a region.'}}}, candidate)
+
     def test_month_alias_inside_other_words_is_not_a_month(self):
         # Gerçek aday çıktıları: "maintenant" (şimdi) ve "maison" (ev) "mai" (Mayıs) öneki sayılıp
         # hem "may" hem fazladan "5" olarak reddediliyordu. Kaynakta Mayıs yok.
@@ -987,10 +994,11 @@ class HatTests(unittest.TestCase):
         self.assertEqual(fetch.call_count, 8)
         self.assertEqual(self.hat.sonuc['sayfa_deneme'], 8)
 
-    def _scenario_writer(self, failed_lang=None, missing_lang=None, fix_on_retry=False):
+    def _scenario_writer(self, failed_lang=None, missing_lang=None, fix_on_retry=False, tarih_eki=''):
         oid = 'r6-siege-operation-vital-signal-duyuruldu-2026-11-15'
         now = datetime(2026, 11, 16, 14, tzinfo=timezone.utc)
         article = next(x for x in h.oku(h.ROOT / 'data/icerik.json') if x['id'] == oid)
+        article['tarih'] += tarih_eki
         # Senaryonun özgün olguları korunur. Arşivden alınan örnek, yeni paket biçimini bellekte tamamlar.
         for lang, content in article['diller'].items():
             metin = ' '.join(content['metin'].split())
@@ -1083,6 +1091,14 @@ class HatTests(unittest.TestCase):
         self.assertEqual(count, 2)
         self.assertFalse((self.root / f'video/senaryo/{oid}-tr.json').exists())
         self.assertIn('senaryo eksik', result['otomasyon']['senaryo_atlanan']['tr'])
+
+    def test_writer_iso_timestamp_date_is_trimmed_to_day(self):
+        # Gerçek tur (04:10 UTC): yazar adayın zaman damgasını kopyaladı; senaryo denetimi
+        # date.fromisoformat ile çöküyor ve haber reddediliyordu. Gün kısmı alınır.
+        result, count, oid = self._scenario_writer(tarih_eki='T16:00:00+00:00')
+        self.assertIsNotNone(result)
+        self.assertEqual(count, 1)
+        self.assertEqual(result['tarih'], '2026-11-15')
 
     def test_dry_run_never_writes_memory(self):
         self._oyunlar([])
