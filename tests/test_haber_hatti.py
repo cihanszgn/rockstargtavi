@@ -43,6 +43,25 @@ class HatTests(unittest.TestCase):
         self.assertEqual([x['ad'] for x in reloaded.sirala([bad, good], 'yazar')], ['good', 'bad'])
         self.assertEqual(reloaded.veri['bad']['ust_uste_hata'], 3)
 
+    def test_all_models_cooling_down_tries_earliest_expiry_as_last_resort(self):
+        now = datetime.now(timezone.utc)
+        early = {'ad': 'nvidia/early', 'tur': 'nvidia'}
+        late = {'ad': 'nvidia/late', 'tur': 'nvidia'}
+        for _ in range(3):
+            self.hat.saglik.kaydet(late, 'timeout', 3, 'yazar', now)
+            self.hat.saglik.kaydet(early, 'timeout', 3, 'yazar', now - timedelta(hours=2))
+        with patch.object(self.hat, 'model', return_value='{}') as run:
+            self.assertEqual(self.hat.zincir('yazar', [late, early], '', lambda x: x), {})
+        self.assertEqual([x.args[0]['ad'] for x in run.call_args_list], [early['ad']])
+        self.assertEqual(self.hat.sonuc['saglik_son_care'], {'yazar': early['ad']})
+        # Biri soğumada değilse son çare devreye girmez.
+        self.hat.saglik.veri.pop(early['ad'])
+        self.hat.sonuc.pop('saglik_son_care')
+        with patch.object(self.hat, 'model', return_value='{}') as run:
+            self.hat.zincir('yazar', [late, early], '', lambda x: x)
+        self.assertEqual([x.args[0]['ad'] for x in run.call_args_list], [early['ad']])
+        self.assertNotIn('saglik_son_care', self.hat.sonuc)
+
     def test_opencode_shared_quota_closes_all_roles_and_persists_wait(self):
         a = {'ad': 'opencode/a', 'tur': 'opencode'}
         b = {'ad': 'opencode/b', 'tur': 'opencode'}

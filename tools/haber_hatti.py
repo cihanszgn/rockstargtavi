@@ -1082,6 +1082,11 @@ class Hat:
     def cagri_suresi(self, stage, spec):
         return min(float(spec.get('zaman_asimi', 180)), ASAMA_EN_FAZLA_SANIYE.get(stage, 300))
 
+    def ucretsiz_disi(self, spec):
+        # Sunucu otomatik zincirinde Cio'nun kişisel Claude kotası kullanılmaz.
+        return bool(self.config.get('ucretsiz_zincir') and (spec.get('tur') not in ('nvidia', 'opencode', 'yerel')
+                    or any(x in spec['ad'].lower() for x in ('anthropic', 'claude', 'cliproxy', 'gpt-6.2-sol', 'gpt-6.2-astra'))))
+
     def zincir(self, stage, models, prompt, validate, retries=1, allowed=None, yedek_aile=False):
         self.zincir_ortam = False
         if self.config.get('saglik_siralama'):
@@ -1091,15 +1096,21 @@ class Hat:
             models = [s for s in models if aile(s) != self.yazar_aile]
         if stage == 'denetci' and self.yazar_saglayici and not self.config.get('saglik_siralama'):
             models = sorted(models, key=lambda s: s.get('tur') == self.yazar_saglayici)
+        # Bütün adaylar sağlık soğumasındaysa hat saatlerce durmasın: soğuması en erken
+        # biten tek model bu turda son çare olarak denenir (kapalı/kota modelleri hariç).
+        acik = [s for s in models if s['ad'] not in self.kapali_modeller
+                and s.get('tur') not in self.kapali_saglayicilar and not self.ucretsiz_disi(s)]
+        muaf = None
+        if acik and all(self.saglik.bekliyor(s['ad']) for s in acik):
+            muaf = min(acik, key=lambda s: str(self.saglik.veri.get(s['ad'], {}).get('bekle_bitis', '')))['ad']
+            self.sonuc.setdefault('saglik_son_care', {})[stage] = muaf
         for spec in models:
             if (spec['ad'] in self.kapali_modeller or spec.get('tur') in self.kapali_saglayicilar
-                    or self.saglik.bekliyor(spec['ad'])):
+                    or (self.saglik.bekliyor(spec['ad']) and spec['ad'] != muaf)):
                 self.zincir_ortam = True
                 self.sonuc['modeller'].append({'asama': stage, 'model': spec['ad'], 'atlandi': 'sağlık/kota bekleme'})
                 continue
-            # Sunucu otomatik zincirinde Cio'nun kişisel Claude kotası kullanılmaz.
-            if self.config.get('ucretsiz_zincir') and (spec.get('tur') not in ('nvidia', 'opencode', 'yerel')
-                    or any(x in spec['ad'].lower() for x in ('anthropic', 'claude', 'cliproxy', 'gpt-6.2-sol', 'gpt-6.2-astra'))):
+            if self.ucretsiz_disi(spec):
                 continue
             expiry = self.kota_bitis(spec['ad'])
             if expiry and expiry > oto.simdi():
