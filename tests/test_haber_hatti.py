@@ -381,7 +381,12 @@ class HatTests(unittest.TestCase):
                                    'es': {'metin': 'Hangzhou tiene 15 mil PNJ.'},
                                    'en': {'metin': 'According to the PlayStation Blog, would you try it first?'}}},
                        candidate)
+        # Gerçek tur (06:53 UTC): kaynak "PS5" ve "quality-of-life"; zh "PlayStation 5", en "QoL" yazıldı.
+        koruma.denetle({'diller': {'zh': {'metin': '所有 PlayStation 5 玩家均可获取。'},
+                                   'en': {'metin': 'It also brings QoL fixes on PS5.'}}},
+                       {'kaynak_metni': 'Out today on PS5 with quality-of-life fixes.'})
         for text, expected in (('Hangzhou 16 bin NPC sunuyor.', 'sayı/tarih/fiyat: 16000'),
+                               ('Coming to PlayStation 5 with 5 new modes.', 'sayı/tarih/fiyat: 5'),
                                ('Fiyatı 500 TL.', 'platform/para: try'),
                                ('The Xbox Blog says so.', 'özel ad: Xbox')):
             with self.assertRaisesRegex(ValueError, expected):

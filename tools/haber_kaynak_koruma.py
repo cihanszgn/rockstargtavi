@@ -29,6 +29,9 @@ def sayilar(text):
     original = text
     text = re.sub(r'\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b', r'\3-\2-\1', norm(text))
     text = re.sub(r'(\d{4}-\d{2}-\d{2})t(?=\d)', r'\1 ', text)
+    # "PlayStation 5" kaynaktaki "PS5" ile aynı platformdur; sürüm rakamı ayrı sayı değildir
+    # (platform iddiası PLATFORMLAR denetiminde ayrıca doğrulanır).
+    text = re.sub(r'\b(?:playstation|ps)\s*([1-5])\b', r'ps\1', text)
     # "15 bin", "15 mil", "1,5 million" kaynaktaki "15,000"/"1.5 million" ile aynı değerdir.
     text = re.sub(r'(?<![\d.,])(\d+(?:[.,]\d{1,2})?)\s*(' + '|'.join(CARPANLAR) + r')(?!\w)', carpan_ac, text)
     # Fransızca/İsveççe binlik ayıracı boşluktur: "15 000" = 15,000.
@@ -86,7 +89,7 @@ GENEL = set(('the a an this that these those it its they their we our you your h
     'bonus bonuses fears takedown ports port console consoles platform platforms '
     'season content event weekend subscription multiplayer single trailer').split())
 # Oyun terimi kısaltmaları ve çevirileri özel ad değildir (NPC: fr/es PNJ, pt PNG, de NSC).
-GENEL.update('npc npcs pnj png nsc dlc dlcs pvp pve fps rpg mmo mmorpg hud'.split())
+GENEL.update('npc npcs pnj png nsc dlc dlcs pvp pve fps rpg mmo mmorpg hud qol'.split())
 GENEL.update(word for month in AYLAR for word in month)
 GENEL.update(('playstation',))  # Sürüm/platform eşleşmesi yukarıdaki ayrı kontroldedir.
 # Cümle/başlık büyük harfi özel ad kanıtı değildir; yaygın bağlaç ve fiiller
