@@ -8,8 +8,8 @@
 "2026-11-22"
 ],
 "cikis-takvimi.html": [
-"9c5c02a037f1",
-"2026-12-04"
+"fae497cf5246",
+"2026-12-05"
 ],
 "de/angebote.html": [
 "244b29b4018a",
@@ -20,8 +20,8 @@
 "2026-11-16"
 ],
 "de/erscheinungskalender.html": [
-"1bdd49961306",
-"2026-12-04"
+"1953c7c46404",
+"2026-12-05"
 ],
 "de/geruechte.html": [
 "10fecf40eeec",
@@ -32,12 +32,12 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"459282fbb387",
-"2026-12-04"
+"7d0e6c346d09",
+"2026-12-05"
 ],
 "de/kostenlose-spiele.html": [
-"22a1d52c5c4c",
-"2026-12-04"
+"6b8ad50696c9",
+"2026-12-05"
 ],
 "de/nachrichten.html": [
 "b5d260365596",
@@ -120,12 +120,16 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"b7b4c2794944",
-"2026-12-04"
+"a608ab16f07a",
+"2026-12-05"
 ],
 "de/spiele/apex-legends.html": [
 "cf38d465e8ee",
 "2026-12-04"
+],
+"de/spiele/arc-raiders.html": [
+"baf57533aabf",
+"2026-12-05"
 ],
 "de/spiele/battlefield-6.html": [
 "a754522f56b6",
@@ -196,8 +200,8 @@
 "2026-11-16"
 ],
 "de/spiele/index.html": [
-"0ee99c175a4b",
-"2026-12-04"
+"60109117c912",
+"2026-12-05"
 ],
 "de/spiele/knight-online.html": [
 "060ffcc8781a",
@@ -232,8 +236,8 @@
 "2026-11-16"
 ],
 "de/spiele/path-of-exile-2.html": [
-"dc0393d6a760",
-"2026-12-04"
+"5dae1f900f00",
+"2026-12-05"
 ],
 "de/spiele/path-of-exile.html": [
 "882fd3a41636",
@@ -352,8 +356,8 @@
 "2026-11-30"
 ],
 "de/thema/pc.html": [
-"5a92fa18d30e",
-"2026-12-04"
+"09e23e36e463",
+"2026-12-05"
 ],
 "de/thema/pcstoretogether.html": [
 "814f2d0dd443",
@@ -392,16 +396,16 @@
 "2026-12-04"
 ],
 "de/thema/tur-cikis.html": [
-"b57602fdf693",
-"2026-12-04"
+"291c9fc0b075",
+"2026-12-05"
 ],
 "de/thema/tur-guncelleme.html": [
 "67b8cd5da79d",
 "2026-12-04"
 ],
 "de/thema/tur-haber.html": [
-"30a92459cce4",
-"2026-12-04"
+"0c30cbed2043",
+"2026-12-05"
 ],
 "de/thema/tur-indirim.html": [
 "271578a7d227",
@@ -444,8 +448,8 @@
 "2026-11-30"
 ],
 "de/thema/xboxseriesxs.html": [
-"00d292b4d4bc",
-"2026-12-04"
+"8fadde33246c",
+"2026-12-05"
 ],
 "de/ueber-uns.html": [
 "fc416c2de7f3",
@@ -468,16 +472,20 @@
 "2026-12-04"
 ],
 "en/free-games.html": [
-"64189fc90033",
-"2026-12-04"
+"d66599ebdedd",
+"2026-12-05"
 ],
 "en/game-news.html": [
-"7e11557d50ee",
-"2026-12-04"
+"e30428a28bcc",
+"2026-12-05"
 ],
 "en/game/apex-legends.html": [
 "0b4aa6ec6030",
 "2026-12-04"
+],
+"en/game/arc-raiders.html": [
+"662d96fc28ae",
+"2026-12-05"
 ],
 "en/game/battlefield-6.html": [
 "51862778743b",
@@ -548,8 +556,8 @@
 "2026-11-16"
 ],
 "en/game/index.html": [
-"e6e94c5c1f7e",
-"2026-12-04"
+"56d972cba190",
+"2026-12-05"
 ],
 "en/game/knight-online.html": [
 "7459042a3f7d",
@@ -584,8 +592,8 @@
 "2026-11-16"
 ],
 "en/game/path-of-exile-2.html": [
-"72fca8f8b9a8",
-"2026-12-04"
+"ad5d8f238d8d",
+"2026-12-05"
 ],
 "en/game/path-of-exile.html": [
 "e158ccba289a",
@@ -720,8 +728,8 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"dc90e788aff5",
-"2026-12-04"
+"63e23222fec7",
+"2026-12-05"
 ],
 "en/languages.html": [
 "c4ea9df84208",
@@ -736,8 +744,8 @@
 "2026-11-15"
 ],
 "en/release-calendar.html": [
-"63563fad52f8",
-"2026-12-04"
+"4b95dfa2dc60",
+"2026-12-05"
 ],
 "en/rumors.html": [
 "ebe69f8668a0",
@@ -808,8 +816,8 @@
 "2026-11-30"
 ],
 "en/tag/pc.html": [
-"0771a49098ae",
-"2026-12-04"
+"37b326644996",
+"2026-12-05"
 ],
 "en/tag/pcstoretogether.html": [
 "f62ec96138de",
@@ -848,16 +856,16 @@
 "2026-12-04"
 ],
 "en/tag/tur-cikis.html": [
-"d1bb11e9cd3c",
-"2026-12-04"
+"cdee39d675d3",
+"2026-12-05"
 ],
 "en/tag/tur-guncelleme.html": [
 "af5711e4e744",
 "2026-12-04"
 ],
 "en/tag/tur-haber.html": [
-"cbb7fe33d9ba",
-"2026-12-04"
+"d7c33405b475",
+"2026-12-05"
 ],
 "en/tag/tur-indirim.html": [
 "3a13f84c3d70",
@@ -900,16 +908,16 @@
 "2026-12-01"
 ],
 "en/tag/xboxseriesxs.html": [
-"f10d603f231e",
-"2026-12-04"
+"02e5dc2149e7",
+"2026-12-05"
 ],
 "es/about.html": [
 "d375ca358aa8",
 "2026-11-15"
 ],
 "es/calendario-lanzamientos.html": [
-"b073f8797c9c",
-"2026-12-04"
+"20e70cf4b05b",
+"2026-12-05"
 ],
 "es/gta-6.html": [
 "1d297fe067a2",
@@ -992,12 +1000,16 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"3c7813b7ada1",
-"2026-12-04"
+"689a2bbcfc8a",
+"2026-12-05"
 ],
 "es/juego/apex-legends.html": [
 "04439a20430d",
 "2026-12-04"
+],
+"es/juego/arc-raiders.html": [
+"126e476102d7",
+"2026-12-05"
 ],
 "es/juego/battlefield-6.html": [
 "004a5d6d98c0",
@@ -1068,8 +1080,8 @@
 "2026-11-16"
 ],
 "es/juego/index.html": [
-"7c5587bb2fa4",
-"2026-12-04"
+"a51c1833780e",
+"2026-12-05"
 ],
 "es/juego/knight-online.html": [
 "ddcfe4f0d44b",
@@ -1104,8 +1116,8 @@
 "2026-11-16"
 ],
 "es/juego/path-of-exile-2.html": [
-"95df1d0db36e",
-"2026-12-04"
+"363a2e9232be",
+"2026-12-05"
 ],
 "es/juego/path-of-exile.html": [
 "2cf8bc2455fa",
@@ -1160,8 +1172,8 @@
 "2026-11-20"
 ],
 "es/juegos-gratis.html": [
-"f53dd4144864",
-"2026-12-04"
+"0200f3d0454e",
+"2026-12-05"
 ],
 "es/languages.html": [
 "f53ed671bbf6",
@@ -1172,8 +1184,8 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"a77be893b90d",
-"2026-12-04"
+"5aaa5d709c3a",
+"2026-12-05"
 ],
 "es/ofertas.html": [
 "9f2b0f482ad9",
@@ -1252,8 +1264,8 @@
 "2026-11-30"
 ],
 "es/tema/pc.html": [
-"1882c7e9a1e7",
-"2026-12-04"
+"3252b3cee502",
+"2026-12-05"
 ],
 "es/tema/pcstoretogether.html": [
 "a07e59b8a093",
@@ -1292,16 +1304,16 @@
 "2026-12-04"
 ],
 "es/tema/tur-cikis.html": [
-"33581b325ccc",
-"2026-12-04"
+"56892e0409d8",
+"2026-12-05"
 ],
 "es/tema/tur-guncelleme.html": [
 "b4d2c6696a0d",
 "2026-12-04"
 ],
 "es/tema/tur-haber.html": [
-"a9ece5fd67f3",
-"2026-12-04"
+"87235bc048aa",
+"2026-12-05"
 ],
 "es/tema/tur-indirim.html": [
 "4f0828b21caf",
@@ -1344,8 +1356,8 @@
 "2026-12-01"
 ],
 "es/tema/xboxseriesxs.html": [
-"bc6eab17e7b4",
-"2026-12-04"
+"b12ef79d747c",
+"2026-12-05"
 ],
 "etiket/aion2.html": [
 "1c58f97f61c3",
@@ -1408,8 +1420,8 @@
 "2026-11-30"
 ],
 "etiket/pc.html": [
-"6f2d0bf514db",
-"2026-12-04"
+"882ad4366c6c",
+"2026-12-05"
 ],
 "etiket/pcstoretogether.html": [
 "5ab706fa9938",
@@ -1448,16 +1460,16 @@
 "2026-12-04"
 ],
 "etiket/tur-cikis.html": [
-"5a8d18ebf485",
-"2026-12-04"
+"7df86aeebdb5",
+"2026-12-05"
 ],
 "etiket/tur-guncelleme.html": [
 "a610d0766b77",
 "2026-12-04"
 ],
 "etiket/tur-haber.html": [
-"7fae724f035d",
-"2026-12-04"
+"73229f09a6a8",
+"2026-12-05"
 ],
 "etiket/tur-indirim.html": [
 "be6e6adfd6c4",
@@ -1500,20 +1512,20 @@
 "2026-12-01"
 ],
 "etiket/xboxseriesxs.html": [
-"975a4fee3019",
-"2026-12-04"
+"186d4ebee6a2",
+"2026-12-05"
 ],
 "fr/about.html": [
 "68d9cde433e6",
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"c310fb985dbc",
-"2026-12-04"
+"29f4c715767c",
+"2026-12-05"
 ],
 "fr/calendrier-sorties.html": [
-"1c07e0a6c92e",
-"2026-12-04"
+"b6553bbf9f59",
+"2026-12-05"
 ],
 "fr/gta-6.html": [
 "8789278dfd2d",
@@ -1596,12 +1608,16 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"9346fe827491",
-"2026-12-04"
+"20d1a11ee2d1",
+"2026-12-05"
 ],
 "fr/jeu/apex-legends.html": [
 "060c661d255d",
 "2026-12-04"
+],
+"fr/jeu/arc-raiders.html": [
+"656a8d1e292a",
+"2026-12-05"
 ],
 "fr/jeu/battlefield-6.html": [
 "4ca8e287845b",
@@ -1672,8 +1688,8 @@
 "2026-11-16"
 ],
 "fr/jeu/index.html": [
-"f8c4ead54ff2",
-"2026-12-04"
+"9718c080154e",
+"2026-12-05"
 ],
 "fr/jeu/knight-online.html": [
 "8be189bb5bf2",
@@ -1708,8 +1724,8 @@
 "2026-11-16"
 ],
 "fr/jeu/path-of-exile-2.html": [
-"40c90342643f",
-"2026-12-04"
+"98a9fee60d22",
+"2026-12-05"
 ],
 "fr/jeu/path-of-exile.html": [
 "2e8a5ebd63c9",
@@ -1764,8 +1780,8 @@
 "2026-11-20"
 ],
 "fr/jeux-gratuits.html": [
-"787754d04d15",
-"2026-12-04"
+"9ffd06bccaeb",
+"2026-12-05"
 ],
 "fr/languages.html": [
 "8947bedb5387",
@@ -1852,8 +1868,8 @@
 "2026-11-30"
 ],
 "fr/sujet/pc.html": [
-"b883527798d5",
-"2026-12-04"
+"4f96cbe3c4d4",
+"2026-12-05"
 ],
 "fr/sujet/pcstoretogether.html": [
 "d3fa2ec5d33a",
@@ -1892,16 +1908,16 @@
 "2026-12-04"
 ],
 "fr/sujet/tur-cikis.html": [
-"6fbc643c6a4e",
-"2026-12-04"
+"bfc437611b22",
+"2026-12-05"
 ],
 "fr/sujet/tur-guncelleme.html": [
 "6ece076be6a1",
 "2026-12-04"
 ],
 "fr/sujet/tur-haber.html": [
-"5a329faaf12a",
-"2026-12-04"
+"382fe4ebce6a",
+"2026-12-05"
 ],
 "fr/sujet/tur-indirim.html": [
 "8e74c899dba8",
@@ -1944,8 +1960,8 @@
 "2026-11-30"
 ],
 "fr/sujet/xboxseriesxs.html": [
-"b5065d6ba6cd",
-"2026-12-04"
+"34d7be7379b9",
+"2026-12-05"
 ],
 "gizlilik.html": [
 "cf74670cb2f8",
@@ -1984,8 +2000,8 @@
 "2026-11-15"
 ],
 "index.html": [
-"1d261bbcb501",
-"2026-12-04"
+"b71a787bdc8d",
+"2026-12-05"
 ],
 "indirimler.html": [
 "1c7bea8544fc",
@@ -2004,12 +2020,16 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"bf84b358bd43",
-"2026-12-04"
+"c47240545bd5",
+"2026-12-05"
 ],
 "nl/games/apex-legends.html": [
 "950cacd4c89f",
 "2026-12-04"
+],
+"nl/games/arc-raiders.html": [
+"4f3c6b40b93b",
+"2026-12-05"
 ],
 "nl/games/battlefield-6.html": [
 "153a22d5ab84",
@@ -2080,8 +2100,8 @@
 "2026-11-16"
 ],
 "nl/games/index.html": [
-"83be71b25c4b",
-"2026-12-04"
+"7f96b04c7b80",
+"2026-12-05"
 ],
 "nl/games/knight-online.html": [
 "038174e91975",
@@ -2116,8 +2136,8 @@
 "2026-11-16"
 ],
 "nl/games/path-of-exile-2.html": [
-"19dde2f719bb",
-"2026-12-04"
+"1fbc3911964b",
+"2026-12-05"
 ],
 "nl/games/path-of-exile.html": [
 "f8454e74f1b2",
@@ -2248,16 +2268,16 @@
 "2026-11-22"
 ],
 "nl/gratis-games.html": [
-"741025499117",
-"2026-12-04"
+"1e0cc38a4274",
+"2026-12-05"
 ],
 "nl/gta-6.html": [
 "4b9ad521566c",
 "2026-11-19"
 ],
 "nl/index.html": [
-"a12716dab305",
-"2026-12-04"
+"0c90ecca57ec",
+"2026-12-05"
 ],
 "nl/nieuws.html": [
 "6172026c5fc0",
@@ -2324,8 +2344,8 @@
 "2026-11-30"
 ],
 "nl/onderwerp/pc.html": [
-"8129bb48a1d6",
-"2026-12-04"
+"5d87f5e80541",
+"2026-12-05"
 ],
 "nl/onderwerp/pcstoretogether.html": [
 "2449ee71f76e",
@@ -2364,16 +2384,16 @@
 "2026-12-04"
 ],
 "nl/onderwerp/tur-cikis.html": [
-"26594b4fafd1",
-"2026-12-04"
+"b26a1a4af18c",
+"2026-12-05"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
 "8f1cecdfc7bc",
 "2026-12-04"
 ],
 "nl/onderwerp/tur-haber.html": [
-"ed393de03ae0",
-"2026-12-04"
+"f0abbed035e1",
+"2026-12-05"
 ],
 "nl/onderwerp/tur-indirim.html": [
 "56e9cb6182d1",
@@ -2416,8 +2436,8 @@
 "2026-11-30"
 ],
 "nl/onderwerp/xboxseriesxs.html": [
-"4ce51b09ebe8",
-"2026-12-04"
+"a674d9bca2f5",
+"2026-12-05"
 ],
 "nl/over-ons.html": [
 "152e62761e01",
@@ -2428,8 +2448,8 @@
 "2026-11-16"
 ],
 "nl/releasekalender.html": [
-"2fc3bdd05372",
-"2026-12-04"
+"436d52698894",
+"2026-12-05"
 ],
 "nl/talen.html": [
 "0fda2155224a",
@@ -2440,12 +2460,16 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"636c89ed3102",
-"2026-12-04"
+"244304ed997e",
+"2026-12-05"
 ],
 "oyun/apex-legends.html": [
 "4297b59e4d3d",
 "2026-12-04"
+],
+"oyun/arc-raiders.html": [
+"455e0bc4dfd4",
+"2026-12-05"
 ],
 "oyun/battlefield-6.html": [
 "2879343afac3",
@@ -2516,8 +2540,8 @@
 "2026-11-16"
 ],
 "oyun/index.html": [
-"5d74771c5740",
-"2026-12-04"
+"5e4dfba9164e",
+"2026-12-05"
 ],
 "oyun/knight-online.html": [
 "41fccc577cd1",
@@ -2552,8 +2576,8 @@
 "2026-11-16"
 ],
 "oyun/path-of-exile-2.html": [
-"3ccca1316012",
-"2026-12-04"
+"0aac54c00344",
+"2026-12-05"
 ],
 "oyun/path-of-exile.html": [
 "e9c0cb3fbca7",
@@ -2696,16 +2720,16 @@
 "2026-11-09"
 ],
 "ucretsiz-oyunlar.html": [
-"c5d42f1ec300",
-"2026-12-04"
+"ae1f559d8f24",
+"2026-12-05"
 ],
 "zh/chuanyan.html": [
 "fb1cc03824b7",
 "2026-11-22"
 ],
 "zh/fashou-rili.html": [
-"00b786b541e6",
-"2026-12-04"
+"ec8e4944c53a",
+"2026-12-05"
 ],
 "zh/fashou-zhinan.html": [
 "9acd3850b616",
@@ -2852,8 +2876,8 @@
 "2026-11-30"
 ],
 "zh/huati/pc.html": [
-"1749dbdbe1af",
-"2026-12-04"
+"47fa5c54ae71",
+"2026-12-05"
 ],
 "zh/huati/pcstoretogether.html": [
 "104acad386fa",
@@ -2892,16 +2916,16 @@
 "2026-12-04"
 ],
 "zh/huati/tur-cikis.html": [
-"10cdf849fda6",
-"2026-12-04"
+"4177919a0ece",
+"2026-12-05"
 ],
 "zh/huati/tur-guncelleme.html": [
 "e3dba25475c2",
 "2026-12-04"
 ],
 "zh/huati/tur-haber.html": [
-"c39a4939ba7f",
-"2026-12-04"
+"ae2e833e99fb",
+"2026-12-05"
 ],
 "zh/huati/tur-indirim.html": [
 "bf44f4b46755",
@@ -2944,20 +2968,20 @@
 "2026-11-30"
 ],
 "zh/huati/xboxseriesxs.html": [
-"f71fabeed4f8",
-"2026-12-04"
+"5b19914c0282",
+"2026-12-05"
 ],
 "zh/index.html": [
-"d844fee1ee32",
-"2026-12-04"
+"d152b25016f5",
+"2026-12-05"
 ],
 "zh/laiyuan.html": [
 "58e029aba784",
 "2026-11-16"
 ],
 "zh/mianfei-youxi.html": [
-"06324b5021cc",
-"2026-12-04"
+"8cbc11cdbe41",
+"2026-12-05"
 ],
 "zh/xinwen.html": [
 "f006025febfc",
@@ -2972,12 +2996,16 @@
 "2026-12-04"
 ],
 "zh/youxi-xinwen.html": [
-"dbe4d7368604",
-"2026-12-04"
+"5fe205fced9b",
+"2026-12-05"
 ],
 "zh/youxi/apex-legends.html": [
 "9d6a520cd32f",
 "2026-12-04"
+],
+"zh/youxi/arc-raiders.html": [
+"3672b0e28f41",
+"2026-12-05"
 ],
 "zh/youxi/battlefield-6.html": [
 "dccf6738979e",
@@ -3048,8 +3076,8 @@
 "2026-11-16"
 ],
 "zh/youxi/index.html": [
-"49f861546004",
-"2026-12-04"
+"4b87949f52d3",
+"2026-12-05"
 ],
 "zh/youxi/knight-online.html": [
 "58e368b9bbf6",
@@ -3084,8 +3112,8 @@
 "2026-11-16"
 ],
 "zh/youxi/path-of-exile-2.html": [
-"e25a7491e8b2",
-"2026-12-04"
+"54ceef5e9c43",
+"2026-12-05"
 ],
 "zh/youxi/path-of-exile.html": [
 "f631e15ba530",
