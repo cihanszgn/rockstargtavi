@@ -15,6 +15,7 @@ seslerde (MAI) zamanlar üretilen sesin kendisinden Azure konuşma tanımayla ö
 from __future__ import annotations
 
 import argparse
+import copy
 import difflib
 import hashlib
 import json
@@ -526,8 +527,33 @@ def _sayi_degeri(metin: str) -> float | None:
         return None
 
 
+# Her şablonun veri alanları: doğrulayıcı ve modelsiz onarım aynı listeyi kullanır.
+VERI_ANAHTARLARI = {
+    "baslik": {"ust_etiket", "baslik", "vurgu", "tuslar"},
+    "kaynak": {"kaynak", "ad", "alinti", "etiket"},
+    "maddeler": {"baslik", "maddeler"},
+    "yama_fark": {"baslik", "satirlar"},
+    "tarih": {"etiket", "tarih", "not"},
+    "fiyat": {"durum", "etiket", "bitis", "eski_fiyat", "yeni_fiyat", "indirim", "magazalar"},
+    "platform": {"baslik", "platformlar", "not", "sayilar"},
+    "kapanis": {"cagri", "alt"},
+}
+
+
+def _tuslar_denetle(D, tuslar, y: str) -> list[str]:
+    """Başlık tuşları: 1–4 öge, en çok 3 karakter, sayı ve alan kuralına uyan. Hatalıysa boş liste döner."""
+    if not isinstance(tuslar, list) or not 1 <= len(tuslar) <= 4 or not all(isinstance(t, str) and 0 < len(t) <= 3 for t in tuslar):
+        D.hata(f"{y}.tuslar", "1–4 ögeli, en çok 3 karakterlik tuş listesi olmalı")
+        tuslar = []
+    tuslar = [tr_upper(t, D.dil) for t in tuslar]
+    for i, t in enumerate(tuslar):
+        D.sayi(f"{y}.tuslar[{i}]", t)
+        D.sigdir(f"{y}.tuslar[{i}]", t, "baslik.tus")
+    return tuslar
+
+
 def _veri_baslik(D, v, y, kel):
-    D.anahtarlar(v, {"ust_etiket", "baslik", "vurgu", "tuslar"}, y)
+    D.anahtarlar(v, VERI_ANAHTARLARI["baslik"], y)
     baslik = D.metin(v, "baslik", y, 90, alan="baslik.baslik") or ""
     vurgu = []
     for i, s in enumerate(D.liste(v, "vurgu", y, 0, 3, zorunlu=False)):
@@ -538,19 +564,13 @@ def _veri_baslik(D, v, y, kel):
     tuslar = v.get("tuslar")
     if tuslar is None:
         tuslar = [w[0] for w in D.haber.get("oyun", "").split() if w[:1].isalnum()][:4]
-    if not isinstance(tuslar, list) or not 1 <= len(tuslar) <= 4 or not all(isinstance(t, str) and 0 < len(t) <= 3 for t in tuslar):
-        D.hata(f"{y}.tuslar", "1–4 ögeli, en çok 3 karakterlik tuş listesi olmalı")
-        tuslar = []
-    tuslar = [tr_upper(t, D.dil) for t in tuslar]
-    for i, t in enumerate(tuslar):
-        D.sayi(f"{y}.tuslar[{i}]", t)
-        D.sigdir(f"{y}.tuslar[{i}]", t, "baslik.tus")
+    tuslar = _tuslar_denetle(D, tuslar, y)
     return {"ust_etiket": D.metin(v, "ust_etiket", y, 32, alan="baslik.ust_etiket", buyuk=True) or "",
             "baslik": baslik, "vurgu": vurgu, "tuslar": tuslar}
 
 
 def _veri_kaynak(D, v, y, kel):
-    D.anahtarlar(v, {"kaynak", "ad", "alinti", "etiket"}, y)
+    D.anahtarlar(v, VERI_ANAHTARLARI["kaynak"], y)
     kaynaklar = D.haber.get("kaynaklar") or []
     i = v.get("kaynak", 0)
     if not isinstance(i, int) or isinstance(i, bool) or not 0 <= i < len(kaynaklar):
@@ -568,13 +588,13 @@ def _veri_kaynak(D, v, y, kel):
 
 
 def _veri_maddeler(D, v, y, kel):
-    D.anahtarlar(v, {"baslik", "maddeler"}, y)
+    D.anahtarlar(v, VERI_ANAHTARLARI["maddeler"], y)
     return {"baslik": D.metin(v, "baslik", y, 30, alan="pencere_basligi", buyuk=True) or "",
             "maddeler": _ogeler(D, D.liste(v, "maddeler", y, 2, 4), f"{y}.maddeler", kel, "maddeler.metin", 70)}
 
 
 def _veri_yama_fark(D, v, y, kel):
-    D.anahtarlar(v, {"baslik", "satirlar"}, y)
+    D.anahtarlar(v, VERI_ANAHTARLARI["yama_fark"], y)
     satirlar = []
     for i, s in enumerate(D.liste(v, "satirlar", y, 1, 3)):
         ys = f"{y}.satirlar[{i}]"
@@ -593,7 +613,7 @@ def _veri_yama_fark(D, v, y, kel):
 
 
 def _veri_tarih(D, v, y, kel):
-    D.anahtarlar(v, {"etiket", "tarih", "not"}, y)
+    D.anahtarlar(v, VERI_ANAHTARLARI["tarih"], y)
     metin = D.metin(v, "tarih", y, 24) or ""
     cozum = tarih_coz(metin, D.haber["tarih"], D.dil) if metin else None
     if metin and not cozum:
@@ -614,7 +634,7 @@ def _veri_tarih(D, v, y, kel):
 
 
 def _veri_fiyat(D, v, y, kel):
-    D.anahtarlar(v, {"durum", "etiket", "bitis", "eski_fiyat", "yeni_fiyat", "indirim", "magazalar"}, y)
+    D.anahtarlar(v, VERI_ANAHTARLARI["fiyat"], y)
     durum = v.get("durum")
     if durum not in ("ucretsiz", "indirim"):
         D.hata(f"{y}.durum", '"ucretsiz" veya "indirim" olmalı')
@@ -633,7 +653,7 @@ def _veri_fiyat(D, v, y, kel):
 
 
 def _veri_platform(D, v, y, kel):
-    D.anahtarlar(v, {"baslik", "platformlar", "not", "sayilar"}, y)
+    D.anahtarlar(v, VERI_ANAHTARLARI["platform"], y)
     haber_pl = D.haber.get("platform") or []
     pl = v.get("platformlar", haber_pl)
     if not isinstance(pl, list) or len(pl) > 4 or any(p not in haber_pl for p in pl):
@@ -664,7 +684,7 @@ def _veri_platform(D, v, y, kel):
 
 
 def _veri_kapanis(D, v, y, kel):
-    D.anahtarlar(v, {"cagri", "alt"}, y)
+    D.anahtarlar(v, VERI_ANAHTARLARI["kapanis"], y)
     return {"cagri": D.metin(v, "cagri", y, 60, alan="kapanis.cagri") or "",
             "alt": D.metin(v, "alt", y, 70, zorunlu=False, alan="kapanis.alt") or "", "adres": "ctrl-agame.com"}
 
@@ -996,6 +1016,78 @@ def senaryo_dosyasi_denetle(yol: Path, haber: dict, dil: str) -> list[str]:
     except SenaryoHatasi as e:
         return e.hatalar
     return []
+
+
+def _hatasiz(haber: dict, dil: str, denetle) -> bool:
+    """Doğrulayıcının tek bir parçasını ayrı bir denetçiyle sınar; hata yoksa True. Ana denetçiye yazılmaz."""
+    D = Denetci(haber, dil)
+    denetle(D)
+    return not D.hatalar
+
+
+def senaryo_onar(senaryo, haber: dict, dil: str) -> tuple[dict, list[str]]:
+    """Yazarın kusurlu senaryosunu modelsiz onarır. Yalnız şu kusurlar ele alınır: bilinmeyen veri alanı,
+    geçersiz başlık tuşları (varsayılana döner), anlatımda geçmeyen tetik (tetik kaldırılır), haberin
+    platform listesinde olmayan ya da alana sığmayan platform (düşürülür), haber metninde olmayan sayı
+    (sayı kutusu düşürülür). Yeni olgu eklenmez ve değer değiştirilmez; yalnız silinir ya da düşürülür.
+    Her değişiklik için Türkçe bir not döner. Kusur yoksa senaryo aynen döner. Onarım senaryo_hazirla'yı
+    gevşetmez: onarılan senaryo yine tam denetimden geçer."""
+    notlar: list[str] = []
+    if (not isinstance(senaryo, dict) or dil not in (haber.get("diller") or {})
+            or not isinstance(senaryo.get("sahneler"), list)):
+        return senaryo, notlar
+    cikti = copy.deepcopy(senaryo)
+    haber_pl = haber.get("platform") or []
+    for i, s in enumerate(cikti["sahneler"]):
+        ad = f"sahne {i + 1}"
+        if (not isinstance(s, dict) or s.get("sablon") not in VERI_ANAHTARLARI
+                or not isinstance(s.get("veri"), dict) or not isinstance(s.get("anlatim"), str)):
+            continue
+        sablon, veri, kel = s["sablon"], s["veri"], s["anlatim"].split()
+        for k in sorted(set(veri) - VERI_ANAHTARLARI[sablon]):
+            del veri[k]
+            notlar.append(f"{ad}: bilinmeyen alan silindi ({k})")
+        if sablon == "baslik" and veri.get("tuslar") is not None and not _hatasiz(
+                haber, dil, lambda D, tus=veri["tuslar"]: _tuslar_denetle(D, tus, "y")):
+            del veri["tuslar"]
+            notlar.append(f"{ad}: tuşlar geçersiz, varsayılan tuşlar kullanıldı")
+        for anahtar in ("maddeler", "satirlar", "sayilar"):
+            ogeler = veri.get(anahtar)
+            for oge in ogeler if isinstance(ogeler, list) else []:
+                if isinstance(oge, dict) and oge.get("tetik") is not None and not _hatasiz(
+                        haber, dil, lambda D, o=oge: _tetik(D, o, "y", kel)):
+                    notlar.append(f"{ad}: \"{oge['tetik']}\" anlatımda geçmiyor, tetik kaldırıldı")
+                    del oge["tetik"]
+        if sablon != "platform":
+            continue
+        pl = veri.get("platformlar", haber_pl)
+        if not isinstance(pl, list):
+            notlar.append(f"{ad}: platform listesi geçersiz, haberin platformları kullanıldı")
+            pl = haber_pl
+        tutulan: list[str] = []
+        for p in pl:
+            if not isinstance(p, str) or p not in haber_pl:
+                notlar.append(f"{ad}: {p} haberin platformlarında yok, çıkarıldı")
+            elif len(tutulan) == 4:
+                notlar.append(f"{ad}: {p} fazla (en çok 4), çıkarıldı")
+            elif not _hatasiz(haber, dil, lambda D, p=p: D.sigdir("y", p.upper(), "platform.ad")):
+                notlar.append(f"{ad}: {p} alana sığmıyor, çıkarıldı")
+            else:
+                tutulan.append(p)
+        if tutulan != veri.get("platformlar", haber_pl):
+            veri["platformlar"] = tutulan
+        sayilar = veri.get("sayilar")
+        if isinstance(sayilar, list):
+            kalan = []
+            for oge in sayilar:
+                if isinstance(oge, dict) and not _hatasiz(
+                        haber, dil, lambda D, o=oge: _veri_platform(D, {"baslik": "P", "platformlar": [], "sayilar": [o]}, "y", kel)):
+                    notlar.append(f"{ad}: sayı kutusu ({oge.get('deger')}) haber metninde yok ya da sığmıyor, çıkarıldı")
+                else:
+                    kalan.append(oge)
+            if len(kalan) != len(sayilar):
+                veri["sayilar"] = kalan
+    return (cikti, notlar) if notlar else (senaryo, notlar)
 
 
 # ---------------------------------------------------------------- zamanlama

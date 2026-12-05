@@ -1444,5 +1444,113 @@ class GuvenliAlanTests(unittest.TestCase):
         self.assertEqual(mesaj, ['güvenli alan denetimi: 3 ölçüm, 9 öğe, ihlal yok'])
 
 
+class SenaryoOnarTests(unittest.TestCase):
+    """Modelsiz onarım: kusurlu ama kurtarılabilir alanlar düşer; uydurma sayı ya da olgu geçmez."""
+
+    def _onar(self, sen, h=None):
+        return v.senaryo_onar(sen, h or haber(), 'tr')
+
+    def test_gecerli_senaryo_aynen_doner(self):
+        sen = senaryo()
+        onarilan, notlar = self._onar(sen)
+        self.assertEqual(onarilan, sen)
+        self.assertEqual(notlar, [])
+
+    def test_bilinmeyen_veri_alani_silinir(self):
+        sen = senaryo()
+        sen['sahneler'][0]['veri']['gizli_alan'] = 'x'
+        onarilan, notlar = self._onar(sen)
+        self.assertNotIn('gizli_alan', onarilan['sahneler'][0]['veri'])
+        self.assertTrue(any('bilinmeyen alan silindi (gizli_alan)' in n for n in notlar))
+        v.senaryo_hazirla(onarilan, haber(), 'tr')
+
+    def test_gecersiz_tuslar_varsayilana_doner(self):
+        sen = senaryo()
+        sen['sahneler'][0]['veri']['tuslar'] = ['ABCD', 'E', 'F', 'G', 'H']
+        onarilan, notlar = self._onar(sen)
+        self.assertNotIn('tuslar', onarilan['sahneler'][0]['veri'])
+        self.assertTrue(any('tuşlar geçersiz' in n for n in notlar))
+        v.senaryo_hazirla(onarilan, haber(), 'tr')
+
+    def test_gecerli_tuslar_korunur(self):
+        sen = senaryo()
+        sen['sahneler'][0]['veri']['tuslar'] = ['O', 'T']
+        onarilan, notlar = self._onar(sen)
+        self.assertEqual(onarilan['sahneler'][0]['veri']['tuslar'], ['O', 'T'])
+        self.assertEqual(notlar, [])
+
+    def test_anlatimda_gecmeyen_tetik_kaldirilir(self):
+        sen = senaryo()
+        sen['sahneler'][2]['veri']['satirlar'][0]['tetik'] = 'tufekle'
+        onarilan, notlar = self._onar(sen)
+        self.assertNotIn('tetik', onarilan['sahneler'][2]['veri']['satirlar'][0])
+        self.assertTrue(any('"tufekle" anlatımda geçmiyor' in n for n in notlar))
+        v.senaryo_hazirla(onarilan, haber(), 'tr')
+
+    def test_platform_listesinde_olmayan_ve_fazla_platform_dusurulur(self):
+        h = haber()
+        h['platform'] = ['PC', 'PlayStation', 'Xbox', 'Switch', 'Mac']
+        sen = senaryo()
+        sen['sahneler'][3]['veri']['platformlar'] = ['PC', 'Atari', 'PlayStation', 'Xbox', 'Switch', 'Mac']
+        onarilan, notlar = self._onar(sen, h)
+        self.assertEqual(onarilan['sahneler'][3]['veri']['platformlar'], ['PC', 'PlayStation', 'Xbox', 'Switch'])
+        self.assertTrue(any('Atari haberin platformlarında yok' in n for n in notlar))
+        self.assertTrue(any('Mac fazla' in n for n in notlar))
+        v.senaryo_hazirla(onarilan, h, 'tr')
+
+    def test_haberde_olmayan_sayi_kutusu_dusurulur(self):
+        sen = senaryo()
+        sen['sahneler'][3]['veri']['sayilar'] = [{'deger': '99', 'etiket': 'OYUNCU', 'tetik': '64'}]
+        onarilan, notlar = self._onar(sen)
+        self.assertEqual(onarilan['sahneler'][3]['veri']['sayilar'], [])
+        self.assertTrue(any('sayı kutusu (99)' in n for n in notlar))
+        v.senaryo_hazirla(onarilan, haber(), 'tr')
+
+    def test_haberde_olan_sayi_kutusu_korunur(self):
+        sen = senaryo()
+        onarilan, notlar = self._onar(sen)
+        self.assertEqual(onarilan['sahneler'][3]['veri']['sayilar'][0]['deger'], '64')
+        self.assertEqual(notlar, [])
+
+    def test_onarim_uydurma_sayiyi_gecirmez(self):
+        # Kaynak alıntısındaki uydurma sayı onarım kapsamında değil: onarım onu silmez, denetim yine reddeder.
+        sen = senaryo()
+        sen['sahneler'][1]['veri']['alinti'] = 'Yama 77 kişiye ulaşıyor.'
+        onarilan, _ = self._onar(sen)
+        self.assertEqual(onarilan['sahneler'][1]['veri']['alinti'], 'Yama 77 kişiye ulaşıyor.')
+        with self.assertRaises(v.SenaryoHatasi) as ctx:
+            v.senaryo_hazirla(onarilan, haber(), 'tr')
+        self.assertTrue(any('"77" sayısı haber metninde yok' in e for e in ctx.exception.hatalar))
+
+    def test_onarim_girdiyi_degistirmez(self):
+        sen = senaryo()
+        sen['sahneler'][0]['veri']['tuslar'] = ['ABCD']
+        kopya = copy.deepcopy(sen)
+        self._onar(sen)
+        self.assertEqual(sen, kopya)
+
+    def test_uctan_uca_onarim_sonra_denetim_gecer(self):
+        sen = senaryo()
+        sen['sahneler'][0]['veri']['tuslar'] = ['ABCD', 'E', 'F', 'G', 'H']
+        sen['sahneler'][0]['veri']['gizli'] = 1
+        sen['sahneler'][2]['veri']['satirlar'][0]['tetik'] = 'tufekle'
+        sen['sahneler'][3]['veri']['platformlar'] = ['PC', 'Atari']
+        sen['sahneler'][3]['veri']['sayilar'] = [{'deger': '99', 'etiket': 'OYUNCU'}]
+        self.assertTrue(hatalar(sen))
+        onarilan, notlar = self._onar(sen)
+        self.assertGreaterEqual(len(notlar), 5)
+        sonuc = v.senaryo_hazirla(onarilan, haber(), 'tr')
+        self.assertEqual(sonuc['sahneler'][3]['veri']['platformlar'][0]['ad'], 'PC')
+
+    def test_senaryo_dosyasi_denetle_gevsemez(self):
+        # Onarım senaryo_dosyasi_denetle'nin yerine geçmez: onarılmamış dosya hâlâ hata döndürür.
+        sen = senaryo()
+        sen['sahneler'][3]['veri']['sayilar'] = [{'deger': '99', 'etiket': 'OYUNCU'}]
+        with tempfile.TemporaryDirectory() as d:
+            yol = pathlib.Path(d) / 'senaryo.json'
+            yol.write_text(json.dumps(sen, ensure_ascii=False), encoding='utf-8')
+            self.assertTrue(v.senaryo_dosyasi_denetle(yol, haber(), 'tr'))
+
+
 if __name__ == '__main__':
     unittest.main()

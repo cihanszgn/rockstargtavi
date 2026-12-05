@@ -490,11 +490,12 @@ def calistir(argv, cwd, timeout, *, env=None, stdin=None):
 
 
 def soyut_senaryo(value, key=''):
-    """Alan türlerini koru; şema örneğindeki eski haberin olgularını taşıma."""
+    """Alan türlerini koru; şema örneğindeki eski haberin olgularını taşıma. tetik ve tuslar örnekte yer tutucu
+    olarak kalmaz (aynen kopyalanıp doğrulamadan geçemez); kuralları yazar görevinde yazılıdır."""
     if isinstance(value, dict):
         if key == 'okunus':
             return {}
-        return {k: soyut_senaryo(v, k) for k, v in value.items()}
+        return {k: soyut_senaryo(v, k) for k, v in value.items() if k not in ('tetik', 'tuslar')}
     if isinstance(value, list):
         return [soyut_senaryo(v, key) for v in value]
     if isinstance(value, str) and key not in ('dil', 'sablon', 'simge', 'hareket'):
@@ -1414,6 +1415,7 @@ class Hat:
             auto['kaynak_metinleri'] = [{k: v for k, v in ref.items() if k in ('url', 'ad') or k.startswith('kaynak_metni')}
                                       for ref in [candidate, *candidate.get('ilgili_kaynaklar', [])] if ref.get('kaynak_metni')]
             auto.pop('senaryo_atlanan', None)
+            auto.pop('senaryo_onarim', None)
             oid = article.get('id', '')
             if not isinstance(oid, str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', oid):
                 hata('geçersiz haber id')
@@ -1446,6 +1448,10 @@ class Hat:
                         hata('mevcut senaryo üzerine yazılmaz')
                     errors = ['senaryo eksik/nesne değil']
                     if isinstance(scenario, dict):
+                        # Modelsiz onarım denetimden önce: kusurlu ama kurtarılabilir alanlar düzelir, uydurma sayı/olgu girmez.
+                        scenario, onarim = oto.senaryo_onar(scenario, article, lang)
+                        if onarim:
+                            auto.setdefault('senaryo_onarim', {})[lang] = '; '.join(onarim)
                         oto.json_yaz(path, scenario)
                         paths.append(path)
                         errors = oto.senaryo_dosyasi_denetle(path, article, lang)

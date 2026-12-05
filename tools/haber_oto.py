@@ -480,6 +480,14 @@ def senaryo_dosyasi_denetle(path, haber, lang):
         return video_uret.senaryo_dosyasi_denetle(path, haber, lang)
 
 
+def senaryo_onar(senaryo, haber, lang):
+    """Modelsiz onarım (video_uret.senaryo_onar): (senaryo, Türkçe notlar). Denetimden önce, yazardan sonra çalışır."""
+    import video_uret
+    from senaryo_dil import dogrulama_dili
+    with dogrulama_dili(video_uret, lang):
+        return video_uret.senaryo_onar(senaryo, haber, lang)
+
+
 def hype_esigi():
     """Video eşiği sosyal/ayarlar.json → video.hype_esigi (yoksa 7). Reels eşiği (hype_esigi_reel) daha düşükse
     en düşük eşik döner: hype 4-5 haberi de Reels adayı olduğu için senaryosu yazılmalı. Video araçlarını içe aktarmaz."""

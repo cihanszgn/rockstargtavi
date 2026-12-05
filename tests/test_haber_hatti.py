@@ -198,12 +198,17 @@ class HatTests(unittest.TestCase):
         encoded = json.dumps(abstract).casefold()
         self.assertNotIn('mbz-19', encoded)
         self.assertNotIn('rainbow', encoded)
+        # tetik ve tuslar örnekte yer tutucu olarak kalmaz; kuralları yazar görevinde yazılıdır.
+        self.assertNotIn('"tetik"', encoded)
+        self.assertNotIn('"tuslar"', encoded)
         self.assertEqual(abstract['fps'], sample['fps'])
         self.assertEqual([s['sablon'] for s in abstract['sahneler']], [s['sablon'] for s in sample['sahneler']])
         prompt = (h.ROOT / 'otomasyon/yazar-gorev.txt').read_text(encoding='utf-8')
         self.assertNotIn('r6-siege-operation', prompt)
         self.assertNotIn('MBZ-19', prompt)
         self.assertIn('<adaydan-uretilen-slug>', prompt)
+        self.assertIn('`tuslar` yalnız', prompt)
+        self.assertIn('`tetik` yalnız', prompt)
         copied = {'senaryolar': {'tr': {'anlatim': 'Operation Vital Signal MBZ-19'}}}
         with self.assertRaisesRegex(ValueError, 'hallucination-reject'):
             h.ornek_bulasmasi(copied, {'kaynak_metni': 'Monster Hunter Wilds'})
@@ -1045,7 +1050,8 @@ class HatTests(unittest.TestCase):
         self.assertEqual(fetch.call_count, 8)
         self.assertEqual(self.hat.sonuc['sayfa_deneme'], 8)
 
-    def _scenario_writer(self, failed_lang=None, missing_lang=None, fix_on_retry=False, tarih_eki='', sarmal=False):
+    def _scenario_writer(self, failed_lang=None, missing_lang=None, fix_on_retry=False, tarih_eki='', sarmal=False,
+                         tr_kusur=None):
         oid = 'r6-siege-operation-vital-signal-duyuruldu-2026-11-15'
         now = datetime(2026, 11, 16, 14, tzinfo=timezone.utc)
         article = next(x for x in h.oku(h.ROOT / 'data/icerik.json') if x['id'] == oid)
@@ -1062,6 +1068,8 @@ class HatTests(unittest.TestCase):
         scenarios = {d: h.oku(h.ROOT / f'video/senaryo/{oid}-{d}.json') for d in h.oto.SENARYO_DILLERI}
         if missing_lang:
             del scenarios[missing_lang]
+        if tr_kusur:
+            tr_kusur(scenarios['tr'])
         good = {'durum': 'yazildi', 'haber': article, 'senaryolar': dict(scenarios)}
         if failed_lang:
             scenarios[failed_lang] = {}
@@ -1130,6 +1138,19 @@ class HatTests(unittest.TestCase):
         self.assertTrue(atlanan['tr'].startswith('Tek düzeltme sonrası: '))
         for lang in ('en', 'es', 'fr'):
             self.assertTrue((self.root / f'video/senaryo/{oid}-{lang}.json').exists())
+
+    def test_repairable_scenario_defect_is_fixed_before_validation(self):
+        # Yazarın bilinmeyen veri alanı denetimden önce modelsiz silinir; not senaryo_onarim'e yazılır, düzeltme turu olmaz.
+        def kusur(sen):
+            sen['sahneler'][0]['veri']['gizli_alan'] = 'x'
+        result, count, oid = self._scenario_writer(tr_kusur=kusur)
+        self.assertIsNotNone(result)
+        self.assertEqual(count, 1)
+        self.assertEqual(set(result['otomasyon']['senaryo_onarim']), {'tr'})
+        self.assertIn('bilinmeyen alan silindi (gizli_alan)', result['otomasyon']['senaryo_onarim']['tr'])
+        self.assertNotIn('tr', result['otomasyon'].get('senaryo_atlanan', {}))
+        yazilan = json.loads((self.root / f'video/senaryo/{oid}-tr.json').read_text(encoding='utf-8'))
+        self.assertNotIn('gizli_alan', yazilan['sahneler'][0]['veri'])
 
     def test_turkish_failure_fixed_after_one_correction_uses_normal_path(self):
         result, count, oid = self._scenario_writer(failed_lang='tr', fix_on_retry=True)
