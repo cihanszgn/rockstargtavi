@@ -1,0 +1,92 @@
+{
+ "id": "survival-machine-xbox-series-xs-cikis-2026-12-04",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "La réduction de lancement est de 10 %. Survival Machine est disponible sur Xbox Series X|S.",
+   "veri": {
+    "ust_etiket": "Nouveauté",
+    "baslik": "Survival Machine est disponible",
+    "vurgu": [
+     "disponible"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SURVIVAL MACHINE",
+    "alt": "Xbox Series X|S"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Jusqu'à quatre joueurs peuvent jouer en coopération en ligne, et le cross-play fonctionne uniquement dans la famille d'appareils Microsoft. Le jeu coûte 17,99 dollars au lieu de 19,99.",
+   "veri": {
+    "baslik": "COOP À QUATRE",
+    "platformlar": [],
+    "sayilar": [
+     {
+      "deger": "4",
+      "etiket": "joueurs"
+     },
+     {
+      "deger": "10 %",
+      "etiket": "réduction"
+     }
+    ],
+    "not": "Appareils Microsoft uniquement"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "COOP À QUATRE",
+    "alt": "Coopération en ligne"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "La version Xbox Series X|S est sortie le 4 décembre.",
+   "veri": {
+    "etiket": "SORTIE",
+    "tarih": "4 décembre",
+    "not": "2026"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "4 DÉCEMBRE",
+    "alt": "Xbox Series X|S"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Tu l'achètes dès le premier jour ou tu attends une promo ?",
+   "veri": {
+    "cagri": "Tu l'achètes dès le premier jour ou tu attends une promo ?",
+    "alt": "Tout est sur notre site, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Toute l'info sur notre site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

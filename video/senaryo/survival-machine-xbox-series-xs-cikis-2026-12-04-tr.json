@@ -1,0 +1,93 @@
+{
+ "id": "survival-machine-xbox-series-xs-cikis-2026-12-04",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Xbox Series X|S'te yüzde 10 lansman indirimi var. Survival Machine 4 Aralık'ta çıktı.",
+   "veri": {
+    "ust_etiket": "Yeni çıkış",
+    "baslik": "Survival Machine çıktı: %10 indirim",
+    "vurgu": [
+     "çıktı",
+     "%10"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SURVIVAL MACHINE",
+    "alt": "Xbox Series X|S"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Dört oyuncuya kadar çevrimiçi co-op sunuluyor; çapraz oyun yalnızca Microsoft cihaz ailesinde geçerli. Oyun 19,99 dolar yerine 17,99 dolardan satılıyor.",
+   "veri": {
+    "baslik": "DÖRT OYUNCULU CO-OP",
+    "platformlar": [],
+    "sayilar": [
+     {
+      "deger": "4",
+      "etiket": "oyuncuya kadar"
+     },
+     {
+      "deger": "%10",
+      "etiket": "lansman indirimi"
+     }
+    ],
+    "not": "Microsoft cihazlarıyla sınırlı"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "DÖRT OYUNCUYA KADAR",
+    "alt": "Çevrimiçi co-op"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Xbox Series X|S sürümü 4 Aralık'ta yayımlandı.",
+   "veri": {
+    "etiket": "ÇIKIŞ",
+    "tarih": "4 Aralık",
+    "not": "2026"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "4 ARALIK",
+    "alt": "Xbox Series X|S"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. İlk gün alır mısın, indirimi mi beklersin?",
+   "veri": {
+    "cagri": "İlk gün alır mısın, indirimi mi beklersin?",
+    "alt": "Tamamı sitemizde, Control A Game'de."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Tam haber sitemizde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "id": "survival-machine-xbox-series-xs-cikis-2026-12-04",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "The launch discount is 10 percent on Xbox. Survival Machine arrived on Xbox Series X|S on December 4.",
+   "veri": {
+    "ust_etiket": "New release",
+    "baslik": "Survival Machine out now on Xbox",
+    "vurgu": [
+     "out now",
+     "Xbox"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SURVIVAL MACHINE",
+    "alt": "Xbox Series X|S"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Up to four players can team up in online co-op, and cross-play works only within the Microsoft device family. The game costs 17.99 dollars instead of 19.99.",
+   "veri": {
+    "baslik": "FOUR-PLAYER CO-OP",
+    "platformlar": [],
+    "sayilar": [
+     {
+      "deger": "4",
+      "etiket": "players"
+     },
+     {
+      "deger": "10%",
+      "etiket": "launch discount"
+     }
+    ],
+    "not": "Microsoft devices only"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "FOUR-PLAYER CO-OP",
+    "alt": "Online co-op"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "The Xbox Series X|S version launched on December 4.",
+   "veri": {
+    "etiket": "RELEASE",
+    "tarih": "December 4",
+    "not": "2026"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "DECEMBER 4",
+    "alt": "Xbox Series X|S"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Will you buy it on day one, or wait for a sale?",
+   "veri": {
+    "cagri": "Will you buy it on day one, or wait for a sale?",
+    "alt": "Read the full story on our site, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Full story on our site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

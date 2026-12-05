@@ -1,0 +1,92 @@
+{
+ "id": "survival-machine-xbox-series-xs-cikis-2026-12-04",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Hay un 10 % de descuento de lanzamiento. Survival Machine ya está en Xbox Series X|S.",
+   "veri": {
+    "ust_etiket": "Nuevo lanzamiento",
+    "baslik": "Survival Machine ya disponible",
+    "vurgu": [
+     "ya disponible"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SURVIVAL MACHINE",
+    "alt": "Xbox Series X|S"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Hasta cuatro jugadores pueden jugar en cooperativo online, y el cross-play solo funciona dentro de la familia de dispositivos Microsoft. El juego cuesta 17,99 dólares en lugar de 19,99.",
+   "veri": {
+    "baslik": "CO-OP PARA CUATRO",
+    "platformlar": [],
+    "sayilar": [
+     {
+      "deger": "4",
+      "etiket": "jugadores"
+     },
+     {
+      "deger": "10 %",
+      "etiket": "descuento"
+     }
+    ],
+    "not": "Solo dispositivos Microsoft"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "CO-OP PARA CUATRO",
+    "alt": "Cooperación online"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "La versión de Xbox Series X|S se lanzó el 4 de diciembre.",
+   "veri": {
+    "etiket": "LANZAMIENTO",
+    "tarih": "4 de diciembre",
+    "not": "2026"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "4 DE DICIEMBRE",
+    "alt": "Xbox Series X|S"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Lo compras el primer día o esperas una rebaja?",
+   "veri": {
+    "cagri": "¿Lo compras el primer día o esperas una rebaja?",
+    "alt": "Todos los detalles en nuestra web, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Toda la información"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
