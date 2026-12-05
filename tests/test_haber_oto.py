@@ -370,4 +370,27 @@ class NewsTests(unittest.TestCase):
             self.assertEqual(len(json.loads((root/'data/icerik.json').read_text())),1)
             self.assertTrue(json.loads(cli('kilit-birak','--token',token).stdout)['birakildi'])
 
+class HypeEsigiTests(unittest.TestCase):
+    """2026-12-05 (Cio): senaryo eşiği, Reels eşiğiyle birlikte en düşük eşiğe iner (hype 4-5 haberi de Reels adayı)."""
+
+    def esik(self, video):
+        with tempfile.TemporaryDirectory() as t:
+            yol = pathlib.Path(t) / 'ayarlar.json'
+            yol.write_text(json.dumps({'video': video}, ensure_ascii=False), encoding='utf-8')
+            with patch.object(h, 'AYARLAR', yol):
+                return h.hype_esigi()
+
+    def test_en_dusuk_esik_okunur(self):
+        self.assertEqual(self.esik({}), 7)
+        self.assertEqual(self.esik({'hype_esigi': 6}), 6)
+        self.assertEqual(self.esik({'hype_esigi': 6, 'hype_esigi_reel': 4}), 4)
+        self.assertEqual(self.esik({'hype_esigi': 6, 'hype_esigi_reel': 4, 'hype_esigi_short': 6}), 4)
+        self.assertEqual(self.esik({'hype_esigi': 6, 'hype_esigi_short': 5}), 5)
+        self.assertEqual(self.esik({'hype_esigi': 6, 'hype_esigi_reel': '4'}), 6)
+
+    def test_gercek_ayar_reel_esigine_kadar_senaryo_ister(self):
+        # sosyal/ayarlar.json: Reels eşiği 4, Shorts eşiği 6 → hype 4 ve üstü senaryo ister.
+        self.assertEqual(h.hype_esigi(), 4)
+
+
 if __name__ == '__main__': unittest.main()

@@ -54,7 +54,10 @@ def senaryo_ornegi(h, dil):
 def doldur(kok=ROOT, dil="tr", en_fazla=1, *, kuru=False, model=None, uretici=None, cikti=print, simdi=None):
     simdi = simdi or datetime.now(timezone.utc)
     ayar = hh.oku(kok / "sosyal/ayarlar.json")
-    esik = ayar.get("video", {}).get("hype_esigi", 5)
+    video = ayar.get("video") or {}
+    esikler = [video.get("hype_esigi", 5)]
+    esikler += [video[a] for a in ("hype_esigi_reel", "hype_esigi_short") if type(video.get(a)) is int]
+    esik = min(int(e) for e in esikler)  # Reels eşiği daha düşükse ona göre senaryo da yazılır
     veri = hh.oku(kok / "data/icerik.json")
     adaylar = [h for h in veri if dil in h.get("diller", {}) and
                not (kok / f"video/senaryo/{h['id']}-{dil}.json").exists() and

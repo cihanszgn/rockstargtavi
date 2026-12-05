@@ -481,10 +481,14 @@ def senaryo_dosyasi_denetle(path, haber, lang):
 
 
 def hype_esigi():
-    """Video eşiği sosyal/ayarlar.json → video.hype_esigi (yoksa 7). Video araçlarını içe aktarmaz."""
+    """Video eşiği sosyal/ayarlar.json → video.hype_esigi (yoksa 7). Reels eşiği (hype_esigi_reel) daha düşükse
+    en düşük eşik döner: hype 4-5 haberi de Reels adayı olduğu için senaryosu yazılmalı. Video araçlarını içe aktarmaz."""
     if not AYARLAR.exists():
         return 7
-    return int((json.loads(AYARLAR.read_text(encoding='utf-8')).get('video') or {}).get('hype_esigi', 7))
+    video = (json.loads(AYARLAR.read_text(encoding='utf-8')).get('video') or {})
+    esikler = [video.get('hype_esigi', 7)]
+    esikler += [video[a] for a in ('hype_esigi_reel', 'hype_esigi_short') if type(video.get(a)) is int]
+    return min(int(e) for e in esikler)
 
 
 def kesif_kaynagi(url):

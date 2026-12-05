@@ -7,8 +7,11 @@ yalnız `ortak_hesap_bicimleri` (reel, short) ile çıkar; günlük sınır hesa
 yabancı dil sırası `hesap_dil_sirasi` ile döner. Hesap anahtarları yoksa o hesap atlanır ("anahtar yok, atlandı"
 diye çıktıda görünür); anahtarlar eklenince paylaşım kod değişmeden başlar.
 Anahtarlar ortam değişkeninden okunur (GitHub Actions: her sır adıyla env olarak verilir).
-Görsel gönderi her haberde, Reels ve Shorts yalnız hype puanı sosyal/ayarlar.json video.hype_esigi ve üstündeki
-haberde gider (puanı olmayan eski haberde: manifestte video varsa gider).
+Görsel gönderi her haberde, Reels ve Shorts yalnız hype puanı sosyal/ayarlar.json video.hype_esigi_reel (Reels) /
+video.hype_esigi_short (Shorts) eşiğine ulaşan haberde gider; o ayar yoksa video.hype_esigi kullanılır (puanı
+olmayan eski haberde: manifestte video varsa gider).
+tercih_saat (Türkiye saati) dışındaki aday paylaşılmaz, sıradaki çalışmaya kalır; GTA VI ve hype puanı
+ACIL_HYPE (9) ve üstü son dakika haberleri pencereye bakılmadan yayınlanır.
 
   python tools/sosyal_yayinla.py --dry-run     # ne paylaşılacağını gösterir, hiçbir ağ çağrısı yapmaz, dosya yazmaz;
                                                # anahtarı olmayan hesap "anahtar yok, atlandı" diye listelenir
@@ -66,6 +69,7 @@ UA = "rockstargtavi-sosyal/1.0"
 IG_ETIKET_SINIRI = 5  # Instagram Aralık 2025'ten beri gönderi/Reel başına en çok 5 hashtag kabul eder
 YT_ACIKLAMA_ETIKET = 3  # açıklamadaki ilk 3 hashtag başlığın üstünde görünür
 BICIMLER = ("gorsel", "reel", "short")
+ACIL_HYPE = 9  # son dakika eşiği: GTA VI ya da bu puan ve üstü tercih saat penceresine bakılmadan yayınlanır
 MAX_VIDEO_BAYT = 256 * 1024 * 1024
 # Derleme (16:9, ~11 dk) 300-420 MB görüldü; YouTube yüklemesi baytları bellekte tutar (Actions 7 GB RAM): tavan yalnız derlemede 512 MB.
 MAX_DERLEME_BAYT = 512 * 1024 * 1024
@@ -686,6 +690,47 @@ def klip_sessiz_saat_mi(ayar: dict, saat: int) -> bool:
     return sessiz_saat_mi(ayar, saat)
 
 
+def istanbul_saati(zaman=None) -> int:
+    """Tercih saat pencereleri Türkiye saatidir; İstanbul kalıcı UTC+3 (Windows'ta tzdata kurumu gerekmez)."""
+    zaman = zaman or datetime.now(timezone.utc)
+    if isinstance(zaman, str):
+        zaman = datetime.fromisoformat(zaman.replace('Z', '+00:00'))
+    if zaman.tzinfo is None:
+        zaman = zaman.replace(tzinfo=timezone.utc)
+    return zaman.astimezone(timezone(timedelta(hours=3))).hour
+
+
+def tercih_saat_icinde_mi(ayar: dict, ad: str, saat: int) -> bool:
+    """tercih_saat.<sınır adı> = [bas, son] (Türkiye saati; baş ve son dahil, gece yarısını aşabilir).
+    Ayar yok ya da bozuksa pencere kapalı sayılır (True): o biçim her saatte paylaşılır."""
+    c = (ayar or {}).get("tercih_saat") or {}
+    c = c.get(ad) if isinstance(c, dict) else None
+    if not isinstance(c, (list, tuple)) or len(c) != 2:
+        return True
+    bas, son = c
+    if any(isinstance(v, bool) or not isinstance(v, int) or not 0 <= v <= 23 for v in (bas, son)) or bas == son:
+        return True  # bozuk ya da anlamsız (baş = son) ayar: pencere kapalı
+    return bas <= saat <= son if bas <= son else (saat >= bas or saat <= son)
+
+
+def video_esigi(ayar: dict, bicim: str | None = None) -> int:
+    """Video eşiği biçime göre: reel → video.hype_esigi_reel, short → video.hype_esigi_short.
+    İkisi de yoksa video.hype_esigi (varsayılan 7); biçim verilmediyse genel eşik döner."""
+    v = ayar.get("video") or {}
+    alan = {"reel": "hype_esigi_reel", "short": "hype_esigi_short"}.get(bicim)
+    deger = v.get(alan) if alan else None
+    for adet in (deger, v.get("hype_esigi", 7)):
+        if isinstance(adet, (int, float)) and not isinstance(adet, bool):
+            return int(adet)
+    return 7
+
+
+def acil_haber_mi(x: dict) -> bool:
+    """Son dakika: GTA VI ya da hype puanı ACIL_HYPE ve üstü. Tercih saat penceresine takılmadan yayınlanır."""
+    hype = (x.get("otomasyon") or {}).get("hype")
+    return sk.gta_mi(x) or (type(hype) is int and hype >= ACIL_HYPE)
+
+
 def konu_veya_id(x: dict) -> str:
     return x.get("sosyal_anahtar") or (x.get("otomasyon") or {}).get("konu") or x["id"]
 
@@ -973,12 +1018,12 @@ def eksik_sirlar(tum, platform, dil) -> list[str]:
     return [on + a for a in GEREKEN[platform] if not (tum.get(on + a) or "").strip()]
 
 
-def video_hakki(x: dict, ayar: dict) -> bool:
-    """Reels/Shorts yalnız hype puanı eşiğe ulaşan haberde; puanı olmayan eski haberde manifestte video yeter."""
+def video_hakki(x: dict, ayar: dict, bicim: str | None = None) -> bool:
+    """Reels/Shorts yalnız hype puanı biçimin eşiğine ulaşan haberde; puanı olmayan eski haberde manifestte video yeter."""
     hype = (x.get("otomasyon") or {}).get("hype")
     if hype is None:
         return True
-    esik = int((ayar.get("video") or {}).get("hype_esigi", 7))
+    esik = video_esigi(ayar, bicim)
     return type(hype) is int and hype >= esik
 
 
@@ -1121,7 +1166,7 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
     else:
         onceki = set()
     kullanilan = {(kayit_hesabi(k, kayit[k]), k.split('|')[2]) for k in onceki if k in kayit and kayit[k].get('durum') == 'tamam'}
-    esik = int((ayar.get("video") or {}).get("hype_esigi", 7))
+    esik = video_esigi(ayar)
     video_kuyrugu = sorted(kuyruk, key=lambda x: (sk.video_hype(x, esik), x.get("tarih", "")), reverse=True)
     takma, oyun_gonderileri = {}, {}
     if sk.oyun_bekleme_saati(ayar, "") or sk.oyun_bekleme_saati(ayar, sk.GTA_ID):
@@ -1153,6 +1198,11 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
         if gruplar and bicim in ("reel", "short") and sessiz_saat_mi(ayar, simdi.hour):
             cikti(f"{ad}: sessiz saat (UTC {simdi.hour}), Reels/Shorts bu çalışmada yayınlanmaz; sıradaki çalışmaya kalır")
             continue  # niyet kaydı yazılmaz
+        # Tercih saat penceresi (Türkiye saati): dışındaki aday bekler; son dakika (GTA VI / hype >= ACIL_HYPE) çıkar.
+        pencere = tercih_saat_icinde_mi(ayar, ad, istanbul_saati(simdi))
+        if gruplar and bicim in ("reel", "short") and not pencere:
+            cikti(f"{ad}: tercih saat penceresi dışında (Türkiye {istanbul_saati(simdi)}:00), adaylar sıradaki çalışmaya kalır "
+                  f"(GTA VI ve hype >= {ACIL_HYPE} haberi hariç)")
         for hesap, uyeler in gruplar.items():
             sir = hesap_sirri(tum, platform, hesap)
             if (hesap, platform) in kullanilan:
@@ -1183,7 +1233,7 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                                 bugunku_tur_sayisi(kayit, ad, hesap, gun, HABER_DISI_TURLER) >= int(hd_sinir))
 
             def adaylari(dil, hesap=hesap, platform=platform, bicim=bicim, yasak_konu=yasak_konu, ad=ad, uyeler=uyeler,
-                         haber_disi_doldu=haber_disi_doldu):
+                         haber_disi_doldu=haber_disi_doldu, pencere=pencere):
                 icerik_dili = ig_icerik_dilleri(dil, ayar)[0] if platform == 'instagram' else dil
                 global_ig = platform == 'instagram' and bool(ayar['hesaplar'][dil].get('instagram_icerik'))
                 ig_tek = platform == 'instagram' and bool(ayar.get('instagram_tek_gonderi'))
@@ -1196,6 +1246,8 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                         continue  # klip/derleme haber hesaplarına gitmez; ayrı klip hesabı geçişinde işlenir
                     if not sk.uygun(x, dil, platform, kayit, simdi):
                         continue
+                    if not pencere and not acil_haber_mi(x):
+                        continue  # tercih saat penceresi dışında: aday sıradaki çalışmaya kalır (son dakika hariç)
                     if x.get('sosyal_tur', 'haber') != 'haber' and haber_disi_doldu:
                         continue  # dolgu içerik (rehber, arşiv, takvim, fırsat) günlük payını doldurdu; haberler sınırsız sürer
                     if icerik_dili not in x.get('diller', {}):
@@ -1205,7 +1257,7 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                         continue
                     if ig_tek and hesapta_konu_var_mi(kayit, hesap, 'instagram', x):
                         continue  # Aynı haber Instagram'da (görsel veya Reels) ikinci kez paylaşılmaz.
-                    if (ig_haber_reel and x.get('sosyal_tur', 'haber') == 'haber' and video_hakki(x, ayar)
+                    if (ig_haber_reel and x.get('sosyal_tur', 'haber') == 'haber' and video_hakki(x, ayar, "reel")
                             and not oyun_engelli(x, hesap, platform)):
                         continue  # Video adayı haber statik görsel kart olarak atılmaz; videosu hazır olunca Reels çıkar.
                         # Aynı oyun aralığına takılan haberin Reels'i çıkmayacağı için o haber görselini alır.
@@ -1219,7 +1271,7 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                         continue  # aynı haberin başka dil sürümü art arda gitmez; araya başka içerik girer
                     video = None
                     if bicim != "gorsel":
-                        if not video_hakki(x, ayar):
+                        if not video_hakki(x, ayar, bicim):
                             continue  # hype puanı eşiğin altında: bu haber yalnız görsel gönderi alır
                         video = vs.bul(manifest, x["id"], icerik_dili)
                         if not video:

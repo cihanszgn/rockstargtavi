@@ -525,6 +525,40 @@ class HypeKurali(Temel):
         self.assertTrue(sy.video_hakki({"otomasyon": {"hype": 7}}, {}), "ayar yoksa eşik 7")
         self.assertFalse(sy.video_hakki({"otomasyon": {"hype": 6}}, {}))
 
+    def test_esik_bicime_gore_ayrilir(self):
+        # 2026-12-05 (Cio): Reels eşiği 4, YouTube Shorts eşiği 6; hype_esigi ikisinden biri yoksa yedek.
+        a = {"video": {"hype_esigi": 8, "hype_esigi_reel": 4, "hype_esigi_short": 6}}
+        for bicim, hype, beklenen in (("reel", 3, False), ("reel", 4, True), ("reel", 7, True),
+                                      ("short", 5, False), ("short", 6, True), ("short", 9, True),
+                                      (None, 7, False), (None, 8, True), ("gorsel", 8, True)):
+            x = {"otomasyon": {"hype": hype}}
+            self.assertEqual(sy.video_hakki(x, a, bicim), beklenen, (bicim, hype))
+
+    def test_video_esigi_eksik_veya_bozuk_ayarda_genel_esik(self):
+        self.assertEqual(sy.video_esigi({"video": {"hype_esigi": 5}}, "reel"), 5)
+        self.assertEqual(sy.video_esigi({"video": {"hype_esigi": 5}}, "short"), 5)
+        self.assertEqual(sy.video_esigi({}, "reel"), 7)
+        self.assertEqual(sy.video_esigi({"video": {}}, "short"), 7)
+        for bozuk in ("4", None, True, [4]):
+            self.assertEqual(sy.video_esigi({"video": {"hype_esigi": 6, "hype_esigi_reel": bozuk}}, "reel"), 6, bozuk)
+        self.assertEqual(sy.video_esigi({"video": {"hype_esigi": 2.9, "hype_esigi_reel": 4}}, "reel"), 4)
+
+    def test_reel_esigi_dusukken_hype_5_reel_alir_short_almaz(self):
+        self.manifest_yaz()
+        a = ayar(instagram_reel=True, youtube=True)
+        a["video"] = {"hype_esigi": 6, "hype_esigi_reel": 4, "hype_esigi_short": 6}
+        g, hata, _ = self.calistir(SahteAg(), a, veri=self.hypeli(5))
+        self.assertEqual((g, hata), (1, []))
+        self.assertEqual(set(self.kayitlar()), {"oyun-yama-1|tr|instagram|reel"})
+
+    def test_hype_6_ikisine_de_yeter(self):
+        self.manifest_yaz()
+        a = ayar(instagram_reel=True, youtube=True)
+        a["video"] = {"hype_esigi": 6, "hype_esigi_reel": 4, "hype_esigi_short": 6}
+        g, hata, _ = self.calistir(SahteAg(), a, veri=self.hypeli(6))
+        self.assertEqual((g, hata), (2, []))
+        self.assertEqual(set(self.kayitlar()), {"oyun-yama-1|tr|instagram|reel", "oyun-yama-1|tr|youtube|short"})
+
 
 class OyunAraligi(Temel):
     def setUp(self):
@@ -581,6 +615,17 @@ class OyunAraligi(Temel):
         self.sec(a, [x], kayit, SIMDI - timedelta(hours=20))
         self.assertEqual(self.sec(a, [x, y], kayit, SIMDI - timedelta(minutes=1)), [])
         self.assertEqual(self.sec(a, [x, y], kayit), [(y["id"], "tr", "short")])
+
+    def test_gta_aralik_sekiz_saatte_dolar(self):
+        # 2026-12-05 (Cio): ayni_oyun_ara_saat_ana_konu 20 -> 8 saat; ara dolmadan ikinci GTA videosu çıkmaz.
+        a = ayar(youtube=True)
+        a.update(ayni_oyun_ara_saat=72, ayni_oyun_ara_saat_ana_konu=8)
+        x, y = dict(haber("eski"), oyun="GTA VI"), dict(haber("yeni"), oyun="Grand Theft Auto VI")
+        x["tarih"] = y["tarih"] = "2026-11-14"
+        kayit = {}
+        self.sec(a, [x], kayit, SIMDI - timedelta(hours=9))
+        self.assertEqual(self.sec(a, [x, y], kayit, SIMDI - timedelta(hours=2)), [], "7 saat: ara dolmadı")
+        self.assertEqual(self.sec(a, [x, y], kayit, SIMDI), [(y["id"], "tr", "short")], "9 saat: ara doldu")
 
     def test_yalniz_ayni_hesap_platform_gecerli_haber_video_kaydi_sayilir(self):
         a = ayar(youtube=True)
@@ -976,6 +1021,162 @@ class YtKapakGuncelle(Temel):
                                         yalniz_eksik=True, azami=1, cikti=lambda *_: None)
         self.assertEqual(ozet["guncellenen"], 1)
         self.assertEqual(len([u for _, u in ag.cagrilar if "thumbnails/set" in u]), 1)
+
+
+class GunlukHak(Temel):
+    """2026-12-05 (Cio): günde 3 Reels / 4 Shorts, Instagram statik görsel kapalı (ölçü: 71 görselde medyan 5 izlenme)."""
+
+    SINIRLAR = {"x": 2, "reddit": 2, "instagram": 0, "instagram_reel": 3, "youtube": 4}
+
+    def haberler(self, adet):
+        x = [haber(f"h{i}") for i in range(adet)]
+        for h in x:
+            h["otomasyon"]["hype"] = 8
+        return x
+
+    def manifest_tumu(self, haberler):
+        tum = {"surum": 1, "taban": "https://medya.test/v/", "videolar": {}}
+        for h in haberler:
+            self.manifest_yaz(h["id"])
+            video = json.loads(self.manifest.read_text(encoding="utf-8"))["videolar"][h["id"]]["tr"]
+            tum["videolar"][h["id"]] = dict.fromkeys(h["diller"], video)
+        self.manifest.write_text(json.dumps(tum), encoding="utf-8")
+
+    def test_gunluk_reel_siniri_uc(self):
+        haberler = self.haberler(4)
+        self.manifest_tumu(haberler)
+        a = ayar(instagram_reel=True)
+        a["gunluk_en_fazla"] = dict(self.SINIRLAR)
+        ag = SahteAg()
+        for _ in haberler:  # tur başına en çok 1 Reels: dört turda sınırı doldur
+            g, hata, _ = self.calistir(ag, a, veri=haberler)
+            self.assertEqual(hata, [])
+            self.assertLessEqual(g, 1)
+        self.assertEqual(len([k for k in self.kayitlar() if k.endswith("|tr|instagram|reel")]), 3)
+
+    def test_gunluk_short_siniri_dort(self):
+        haberler = self.haberler(5)
+        self.manifest_tumu(haberler)
+        a = ayar(youtube=True)
+        a["gunluk_en_fazla"] = dict(self.SINIRLAR)
+        ag = SahteAg()
+        for _ in haberler:
+            g, hata, _ = self.calistir(ag, a, veri=haberler)
+            self.assertEqual(hata, [])
+            self.assertLessEqual(g, 1)
+        self.assertEqual(len([k for k in self.kayitlar() if k.endswith("|tr|youtube|short")]), 4)
+
+    def test_instagram_gorsel_kapali_reel_etkilenmez(self):
+        # gunluk_en_fazla.instagram = 0: statik görsel hiç çıkmaz, aynı haber Reels olarak çıkar.
+        self.manifest_yaz()
+        a = ayar(instagram=True, instagram_reel=True)
+        a["gunluk_en_fazla"] = dict(self.SINIRLAR)
+        x = haber()
+        x["otomasyon"]["hype"] = 8
+        g, hata, _ = self.calistir(SahteAg(), a, veri=[x])
+        self.assertEqual((g, hata), (1, []))
+        self.assertEqual(set(self.kayitlar()), {"oyun-yama-1|tr|instagram|reel"})
+
+
+class TercihSaat(Temel):
+    """2026-12-05 (Cio): tercih_saat (Türkiye saati) dışında aday bekler; GTA VI ve hype >= 9 çıkar."""
+
+    PENCERE = {"tercih_saat": {"instagram_reel": [19, 23], "youtube": [13, 16]}}
+
+    def pencere_ayar(self, **hesap):
+        a = ayar(**hesap)
+        a["video"] = {"hype_esigi": 6, "hype_esigi_reel": 4, "hype_esigi_short": 6}
+        a["tercih_saat"] = {"instagram_reel": [19, 23], "youtube": [13, 16]}
+        return a
+
+    def hypeli(self, puan, oid="oyun-yama-1", oyun="Oyun"):
+        x = haber(oid)
+        x["oyun"] = oyun
+        x["otomasyon"]["hype"] = puan
+        return x
+
+    def test_pencere_saati_dahil_kenar_dahil_gece_asar(self):
+        p = self.PENCERE
+        for ad, saat, beklenen in (("instagram_reel", 19, True), ("instagram_reel", 23, True), ("instagram_reel", 18, False),
+                                   ("instagram_reel", 0, False), ("youtube", 13, True), ("youtube", 16, True),
+                                   ("youtube", 12, False), ("youtube", 17, False)):
+            self.assertEqual(sy.tercih_saat_icinde_mi(p, ad, saat), beklenen, (ad, saat))
+        for saat, beklenen in ((22, True), (23, True), (0, True), (1, True), (2, True), (3, False), (12, False)):
+            self.assertEqual(sy.tercih_saat_icinde_mi({"tercih_saat": {"youtube": [22, 2]}}, "youtube", saat), beklenen, saat)
+
+    def test_pencere_ayari_yok_veya_bozuksa_kapali(self):
+        for p in ({}, {"tercih_saat": None}, {"tercih_saat": {"youtube": [13]}}, {"tercih_saat": {"youtube": ["13", 16]}},
+                  {"tercih_saat": {"youtube": [13, 24]}}, {"tercih_saat": {"youtube": [13, 13]}}):
+            self.assertTrue(sy.tercih_saat_icinde_mi(p, "youtube", 3), p)
+        self.assertFalse(sy.tercih_saat_icinde_mi(self.PENCERE, "instagram_reel", 15), "başka biçimin penceresi bakılmaz")
+
+    def test_istanbul_saati_utc_arti_uc(self):
+        self.assertEqual(sy.istanbul_saati(datetime(2026, 12, 5, 12, 0, tzinfo=timezone.utc)), 15)
+        self.assertEqual(sy.istanbul_saati(datetime(2026, 12, 5, 21, 30, tzinfo=timezone.utc)), 0)
+        self.assertEqual(sy.istanbul_saati(datetime(2026, 12, 5, 12, 0)), 15, "saat dilimi yoksa UTC sayılır")
+        self.assertEqual(sy.istanbul_saati("2026-12-05T19:00:00+00:00"), 22)
+
+    def test_reel_pencere_disinda_bekler_icinde_cikar(self):
+        self.manifest_yaz()
+        a = self.pencere_ayar(instagram_reel=True)
+        g, hata, _ = self.calistir(SahteAg(), a, veri=[self.hypeli(8)], simdi=SIMDI)  # 15:00 TR: dışarıda
+        self.assertEqual((g, hata, self.kayitlar()), (0, [], {}))
+        g2, hata2, _ = self.calistir(SahteAg(), a, veri=[self.hypeli(8)], simdi=SIMDI + sy.timedelta(hours=5))  # 20:00 TR
+        self.assertEqual((g2, hata2), (1, []))
+        self.assertIn("oyun-yama-1|tr|instagram|reel", self.kayitlar())
+
+    def test_short_pencere_disinda_bekler_icinde_cikar(self):
+        self.manifest_yaz()
+        a = self.pencere_ayar(youtube=True)
+        g, hata, _ = self.calistir(SahteAg(), a, veri=[self.hypeli(8)], simdi=SIMDI + sy.timedelta(hours=2))  # 17:00 TR
+        self.assertEqual((g, hata, self.kayitlar()), (0, [], {}))
+        g2, hata2, _ = self.calistir(SahteAg(), a, veri=[self.hypeli(8)], simdi=SIMDI)  # 15:00 TR
+        self.assertEqual((g2, hata2), (1, []))
+        self.assertIn("oyun-yama-1|tr|youtube|short", self.kayitlar())
+
+    def test_son_dakika_hype_9_pencere_disinda_da_cikar(self):
+        self.manifest_yaz()
+        a = self.pencere_ayar(instagram_reel=True, youtube=True)
+        g, hata, _ = self.calistir(SahteAg(), a, veri=[self.hypeli(9)], simdi=SIMDI)
+        self.assertEqual((g, hata), (2, []))
+        self.assertEqual(set(self.kayitlar()), {"oyun-yama-1|tr|instagram|reel", "oyun-yama-1|tr|youtube|short"})
+
+    def test_gta_haberi_pencere_disinda_da_cikar(self):
+        self.manifest_yaz("gta-vi-yama")
+        a = self.pencere_ayar(instagram_reel=True)
+        g, hata, _ = self.calistir(SahteAg(), a, veri=[self.hypeli(5, "gta-vi-yama", "GTA VI")], simdi=SIMDI)
+        self.assertEqual((g, hata), (1, []))
+        self.assertIn("gta-vi-yama|tr|instagram|reel", self.kayitlar())
+
+    def test_pencere_ayari_yoksa_saat_kurali_calismaz(self):
+        self.manifest_yaz()
+        g, hata, _ = self.calistir(SahteAg(), ayar(instagram_reel=True), veri=[self.hypeli(8)], simdi=SIMDI)
+        self.assertEqual((g, hata), (1, []))
+
+
+class AyarlarKilidi(unittest.TestCase):
+    """Gerçek sosyal/ayarlar.json: 2026-12-05 (Cio) kararları (ölçüme dayalı hacim, eşik, saat penceresi)."""
+
+    def ayar(self):
+        yol = pathlib.Path(__file__).resolve().parents[1] / "sosyal" / "ayarlar.json"
+        return json.loads(yol.read_text(encoding="utf-8"))
+
+    def test_instagram_gorsel_kapali_reel_ve_short_kucuk(self):
+        g = self.ayar()["gunluk_en_fazla"]
+        self.assertEqual(g["instagram"], 0, "Instagram statik görsel paylaşımı durdu")
+        self.assertEqual((g["instagram_reel"], g["youtube"]), (3, 4), "günde 3 Reels / 4 Shorts")
+
+    def test_video_esikleri_bicime_gore(self):
+        v = self.ayar()["video"]
+        self.assertEqual((v["hype_esigi"], v["hype_esigi_reel"], v["hype_esigi_short"]), (6, 4, 6))
+
+    def test_tercih_saat_pencereleri(self):
+        self.assertEqual(self.ayar()["tercih_saat"], {"instagram_reel": [19, 23], "youtube": [13, 16]})
+
+    def test_gta_oyun_araligi_sekiz_saat(self):
+        a = self.ayar()
+        self.assertEqual(a["ayni_oyun_ara_saat_ana_konu"], 8)
+        self.assertEqual(a["ayni_oyun_ara_saat"], 72)
 
 
 if __name__ == "__main__":

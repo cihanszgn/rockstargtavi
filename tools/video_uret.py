@@ -1560,6 +1560,15 @@ def hype_yeterli(haber: dict, esik: int) -> bool:
     return type(hype) is int and hype >= esik
 
 
+def uretim_esigi(ayarlar: dict) -> int:
+    """Üretim eşiği: Reels eşiği (video.hype_esigi_reel) Shorts'tan düşükse ona göre üretilir; yoksa
+    video.hype_esigi (varsayılan 7). Böylece Reels'e gidecek (hype 4-5) haber de render kuyruğuna girer."""
+    video = (ayarlar or {}).get("video") or {}
+    esikler = [video.get("hype_esigi", 7)]
+    esikler += [video[a] for a in ("hype_esigi_reel", "hype_esigi_short") if type(video.get(a)) is int]
+    return min(int(e) for e in esikler)
+
+
 # ---------------------------------------------------------------- seslendirme
 
 class Seslendirici:
@@ -2049,7 +2058,7 @@ def bekleyenler(dil: str = "tr", gunluk: bool = False, bugun: date | None = None
         if oyun and sk.oyun_beklemede(diller.get(dil, {}).get("uretildi"), simdi, sk.oyun_bekleme_saati(ayarlar, oyun)):
             bekleyen_oyunlar.add(oyun)
 
-    esik = ayar["hype_esigi"]
+    esik = uretim_esigi(ayarlar)
     # GTA VI ilk sırada. Her grupta daha yüksek hype, eşitlikte daha yeni haber öne geçer.
     for h in sorted(icerik, key=lambda x: (sk.gta_mi(x), sk.video_hype(x, esik), x.get("tarih", ""), x["id"]), reverse=True):
         if len(sonuc) >= kalan:

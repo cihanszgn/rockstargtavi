@@ -796,6 +796,32 @@ class HypeTests(unittest.TestCase):
             icerik.write_text(json.dumps([x], ensure_ascii=False), encoding='utf-8')
             self.assertEqual(v.bekleyenler('tr', bugun=bugun, cikti=lambda m: None, motor='remotion'), [KIMLIK])
 
+    def test_bekleyenler_reel_esigindeki_haberi_uretim_kuyruguna_alar(self):
+        # 2026-12-05 (Cio): Reels eşiği 4, Shorts eşiği 6. hype 4-5 haberi Shorts'e girmese de Reels adayıdır:
+        # render kuyruğu en düşük eşiğe (4) göre çalışır, sıra yine yüksek hype önce.
+        bugun = date(2026, 11, 16)
+        with tempfile.TemporaryDirectory() as t, Ortam(
+                t, ayar={'ses': 'edge', 'hype_esigi': 6, 'hype_esigi_reel': 4, 'hype_esigi_short': 6},
+                manifest={'surum': 1, 'taban': v.TABAN, 'videolar': {}}):
+            icerik = pathlib.Path(t) / 'icerik.json'
+            x = haber()
+            x['otomasyon'] = {'hype': 5}
+            icerik.write_text(json.dumps([x], ensure_ascii=False), encoding='utf-8')
+            self.assertEqual(v.bekleyenler('tr', bugun=bugun, cikti=lambda m: None, motor='remotion'), [KIMLIK])
+            x['otomasyon']['hype'] = 3
+            icerik.write_text(json.dumps([x], ensure_ascii=False), encoding='utf-8')
+            self.assertEqual(v.bekleyenler('tr', bugun=bugun, cikti=lambda m: None, motor='remotion'), [])
+
+    def test_uretim_esigi_en_dusuk_esiki_alir(self):
+        for video, beklenen in (({}, 7), ({'hype_esigi': 6}, 6),
+                                ({'hype_esigi': 6, 'hype_esigi_reel': 4}, 4),
+                                ({'hype_esigi': 6, 'hype_esigi_reel': 4, 'hype_esigi_short': 6}, 4),
+                                ({'hype_esigi': 9, 'hype_esigi_reel': 4, 'hype_esigi_short': 8}, 4),
+                                ({'hype_esigi': 6, 'hype_esigi_reel': '4'}, 6),
+                                ({'hype_esigi': 6, 'hype_esigi_short': True}, 6)):
+            with self.subTest(video=video):
+                self.assertEqual(v.uretim_esigi({'video': video}), beklenen)
+
 
 class Ortam:
     """uret/bekleyenler için geçici depo: içerik, senaryo, ayar ve manifest yolları test klasörüne yönlenir."""

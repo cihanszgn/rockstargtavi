@@ -118,11 +118,14 @@ class Limit(Ortak):
         a = json.loads((pathlib.Path(__file__).resolve().parents[1] / "sosyal" / "ayarlar.json").read_text(encoding="utf-8"))
         # 2026-11-24 (Cio): Instagram'da haberler tekrar atılmaz, video adayı haber yalnız Reels alır.
         # 2026-11-29: Reels ve Shorts aynı oyun aralığına tabidir; aralığa takılan haber görsel alır.
-        self.assertEqual((a["gunluk_en_fazla"]["instagram_reel"], a["gunluk_en_fazla"]["youtube"], a["gunluk_en_fazla"]["instagram"]), (6, 8, 4))
+        self.assertEqual((a["gunluk_en_fazla"]["instagram_reel"], a["gunluk_en_fazla"]["youtube"], a["gunluk_en_fazla"]["instagram"]), (3, 4, 0))
         self.assertEqual(a["haber_disi_gunluk_en_fazla"]["instagram"], 1)
         self.assertTrue(a["instagram_tek_gonderi"])
         self.assertTrue(a["instagram_haber_yalniz_reel"])
-        self.assertEqual((a["ayni_oyun_ara_saat"], a["ayni_oyun_ara_saat_ana_konu"], a["video"]["hype_esigi"]), (72, 20, 6))
+        # 2026-12-05 (Cio): GTA VI aralığı 8 saat; video eşiği biçime göre (Reels 4, Shorts 6, yedek 6).
+        self.assertEqual((a["ayni_oyun_ara_saat"], a["ayni_oyun_ara_saat_ana_konu"], a["video"]["hype_esigi"]), (72, 8, 6))
+        self.assertEqual((a["video"]["hype_esigi_reel"], a["video"]["hype_esigi_short"]), (4, 6))
+        self.assertEqual(a["tercih_saat"], {"instagram_reel": [19, 23], "youtube": [13, 16]})
         self.assertGreaterEqual(a["instagram_en_az_ara_saat"], 2.0)
         self.assertEqual(a["calisma_basina_en_fazla"], 1)
         # Instagram'da da yabancı dil ortak hesaptan çıkmaz (Cio, 2026-11-23): aynı haber Türkçe hesapta 4 dilde tekrar ediyordu
