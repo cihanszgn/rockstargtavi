@@ -502,6 +502,24 @@ def soyut_senaryo(value, key=''):
     return value
 
 
+def senaryo_kokune_tasi(value):
+    """Yazar 'senaryolar'/'senaryo' alanını haberin içine koyarsa kök şemaya taşır.
+
+    Kökte zaten dolu bir karşılık varsa içteki kopya atılır; kökteki değer korunur.
+    """
+    article = value.get('haber') if isinstance(value, dict) else None
+    if not isinstance(article, dict):
+        return value
+    for key in ('senaryolar', 'senaryo'):
+        if key not in article:
+            continue
+        nested = article.pop(key)
+        # Kökte boş (None) bırakılmış anahtar "yok" sayılır; içteki gerçek senaryo kaybolmaz.
+        if value.get(key) is None:
+            value[key] = nested
+    return value
+
+
 def ornek_bulasmasi(value, candidate):
     output = json.dumps(value, ensure_ascii=False).casefold()
     source = json.dumps([candidate, *candidate.get('ilgili_kaynaklar', [])], ensure_ascii=False).casefold()
@@ -1310,6 +1328,8 @@ class Hat:
             article = value.get('haber')
             if value.get('durum') != 'yazildi' or not isinstance(article, dict):
                 hata('yazar durum/haber şeması geçersiz')
+            # Yazar senaryoyu bazen haberin içine koyar; şema kökte ister. Alan sayısı kontrolünden önce taşınır.
+            senaryo_kokune_tasi(value)
             required = {'id', 'oyun', 'tarih', 'tur', 'platform', 'kaynaklar', 'diller', 'otomasyon'}
             if set(article) != required:
                 hata('haber alanları eksik/fazla: ' + ', '.join(sorted(set(article) ^ required)))

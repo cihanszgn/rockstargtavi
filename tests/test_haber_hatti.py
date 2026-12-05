@@ -208,9 +208,62 @@ class HatTests(unittest.TestCase):
         candidate = {'kaynak_metni': 'Rockstar GTA 6.', 'tarih': '2026-12-04T17:00:00+00:00'}
         article = {'diller': {'en': {'metin': 'Reviewing GTA 6 on December 4, 2026.'}}}
         koruma.denetle(article, candidate)
-        article['diller']['en']['metin'] = 'Michael reviews GTA 6 on December 4, 2026.'
+        # Cümle başındaki büyük harf özel ad sayılmaz; ortadaki uydurma ad yakalanır.
+        article['diller']['en']['metin'] = 'GTA 6 is reviewed by Michael on December 4, 2026.'
         with self.assertRaisesRegex(ValueError, 'özel ad: Michael'):
             koruma.denetle(article, candidate)
+
+    def test_source_guard_rejects_invented_mid_sentence_name(self):
+        candidate = {'kaynak_metni': 'Capcom released a new update for Resident Evil Requiem.'}
+        article = {'diller': {'en': {'metin': 'The update was made by Ubisoft Montreal.'}}}
+        with self.assertRaisesRegex(ValueError, 'hallucination-reject.*özel ad: Ubisoft'):
+            koruma.denetle(article, candidate)
+
+    def test_source_guard_ignores_title_case_headline_and_sentence_starts(self):
+        candidate = {'baslik': 'Resident Evil Requiem', 'kaynak_metni': 'Resident Evil Requiem season content is announced.'}
+        article = {'diller': {'en': {
+            'baslik': 'Resident Evil Requiem Playable Chapters Coming Soon',
+            'ozet': 'Launches are planned for the season.',
+            'metin': 'Throughout the season, new chapters arrive. Launches follow the schedule.'}}}
+        koruma.denetle(article, candidate)
+
+    def test_source_guard_still_rejects_invented_acronym(self):
+        candidate = {'kaynak_metni': 'Rockstar announced a new update.'}
+        article = {'diller': {'en': {'metin': 'The update adds XYZ mode.'}}}
+        with self.assertRaisesRegex(ValueError, 'hallucination-reject.*özel ad: XYZ'):
+            koruma.denetle(article, candidate)
+
+    def test_senaryo_kokune_tasi_moves_nested_scenario_to_root(self):
+        nested = {'tr': {'anlatim': 'x'}}
+        value = {'durum': 'yazildi', 'haber': {'id': 'a', 'senaryolar': nested}}
+        self.assertIs(h.senaryo_kokune_tasi(value), value)
+        self.assertEqual(value['senaryolar'], nested)
+        self.assertNotIn('senaryolar', value['haber'])
+
+    def test_senaryo_kokune_tasi_moves_singular_key(self):
+        value = {'durum': 'yazildi', 'haber': {'id': 'a', 'senaryo': {'tr': 1}}}
+        h.senaryo_kokune_tasi(value)
+        self.assertEqual(value['senaryo'], {'tr': 1})
+        self.assertNotIn('senaryo', value['haber'])
+
+    def test_senaryo_kokune_tasi_drops_nested_duplicate_when_root_has_key(self):
+        value = {'durum': 'yazildi', 'senaryolar': {'tr': 1}, 'haber': {'id': 'a', 'senaryolar': {'tr': 2}}}
+        h.senaryo_kokune_tasi(value)
+        self.assertEqual(value['senaryolar'], {'tr': 1})
+        self.assertNotIn('senaryolar', value['haber'])
+
+    def test_senaryo_kokune_tasi_fills_root_null_from_nested(self):
+        value = {'durum': 'yazildi', 'senaryolar': None, 'haber': {'id': 'a', 'senaryolar': {'tr': 2}}}
+        h.senaryo_kokune_tasi(value)
+        self.assertEqual(value['senaryolar'], {'tr': 2})
+
+    def test_senaryo_kokune_tasi_is_noop_without_nested_key(self):
+        value = {'durum': 'yazildi', 'senaryolar': {'tr': 1}, 'haber': {'id': 'a'}}
+        before = json.loads(json.dumps(value))
+        h.senaryo_kokune_tasi(value)
+        self.assertEqual(value, before)
+        atla = {'durum': 'atla', 'neden': 'x'}
+        self.assertEqual(h.senaryo_kokune_tasi(atla), {'durum': 'atla', 'neden': 'x'})
 
     def test_source_guard_common_sentence_starts_across_languages(self):
         candidate = {'kaynak_metni': 'Rockstar changed GTA 6.'}

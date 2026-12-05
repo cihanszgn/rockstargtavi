@@ -167,6 +167,24 @@ def yilsiz_tarihler(output_dates, source, source_dates):
     return {d for d in output_dates if (d[1], d[2]) in day_months and d[0] in allowed}
 
 
+def baslik_title_case(text):
+    """Başlığın 4+ harfli kelimelerinin en az %60'ı büyük harfle başlıyorsa manşet (Title Case) sayılır."""
+    kelimeler = [k for k in re.findall(r'[^\W\d_]+', text) if len(k) >= 4]
+    buyuk = sum(1 for k in kelimeler if k[0].isupper())
+    return buyuk >= 0.6 * len(kelimeler)
+
+
+def cumle_basi_mi(text, start):
+    """Metin/satır başı veya cümle işaretinden sonraki büyük harf, özel ad kanıtı sayılmaz."""
+    return re.search(r'(?:^|\n|[.!?:;—"“(])\s*$', text[:start]) is not None
+
+
+def buyuk_harfli_kelimeler(text):
+    """Cümle başı olmayan büyük harfli kelimeler (İngilizce özel ad adayları)."""
+    return {m.group(0) for m in re.finditer(r"\b[A-Z][A-Za-z]*(?:[-’'][A-Za-z]+)*\b", text)
+            if not cumle_basi_mi(text, m.start())}
+
+
 def denetle(article, candidate):
     source = kaynak_metni(candidate)
     canonical = norm(source)
@@ -195,7 +213,14 @@ def denetle(article, candidate):
             if not any(ay_var(source, w) for w in month) and not any(d[1] == m for d in tarihler(source)):
                 errors.append('kaynakta olmayan ay: ' + month[0])
     # İngilizce özel adlar, bütün dillerde kısaltmalar ve marka yazımları korunur.
-    names = set(re.findall(r'\b[A-Z][A-Za-z]*(?:[-’\'][A-Za-z]+)*\b', texts.get('en', '')))
+    # Manşet (Title Case olmayan başlık hariç) ve cümle başları özel ad kanıtı sayılmaz; ortada geçen büyük harf denetlenir.
+    en = translations.get('en', {})
+    en = en if isinstance(en, dict) else {}
+    en_parts = [str(en.get('ozet') or ''), str(en.get('metin') or '')]
+    en_baslik = str(en.get('baslik') or '')
+    if en_baslik and not baslik_title_case(en_baslik):
+        en_parts.insert(0, en_baslik)
+    names = buyuk_harfli_kelimeler('\n'.join(en_parts))
     names.update(re.findall(r'\b(?:[A-Z]{2,}[0-9]*|[A-Z][a-z]+[A-Z][A-Za-z0-9]*)\b', output))
     for name in sorted(names):
         n = norm(re.sub(r"[’']s$", '', name, flags=re.I))
