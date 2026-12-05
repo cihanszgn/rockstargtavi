@@ -536,6 +536,29 @@ def otomasyon_kokune_tasi(value):
     return value
 
 
+def haber_kokune_tasi(value):
+    """Yazar haberi bir kez daha 'haber' anahtarının içine koyar ve boş anahtar eklerse haberi düzeltir.
+
+    İç haber (id veya diller alanı taşıyan) dıştakini doldurur ve değiştirir; boş ya da yalnız boşluktan
+    oluşan anahtarlar (ör. "") atılır. Haber nesnesi yerinde güncellenir, böylece çağıran aynı nesneyi kullanır.
+    """
+    article = value.get('haber') if isinstance(value, dict) else None
+    if not isinstance(article, dict):
+        return value
+    bos_anahtarlari_at(article)
+    while isinstance(article.get('haber'), dict) and ('id' in article['haber'] or 'diller' in article['haber']):
+        inner = article.pop('haber')
+        article.update(inner)
+        bos_anahtarlari_at(article)
+    return value
+
+
+def bos_anahtarlari_at(article):
+    """Şemada anlamı olmayan boş/boşluk anahtarlarını nesneden çıkarır."""
+    for key in [k for k in article if not str(k).strip()]:
+        del article[key]
+
+
 def ornek_bulasmasi(value, candidate):
     output = json.dumps(value, ensure_ascii=False).casefold()
     source = json.dumps([candidate, *candidate.get('ilgili_kaynaklar', [])], ensure_ascii=False).casefold()
@@ -791,7 +814,9 @@ class Hat:
         self.model_zincir_hatalari = set()
         self.saglik = ModelSaglik(self.state / 'model-saglik.json')
         self.yazar_aile = None
+        self.yazar_ad = None
         self.haber_yazar_aile = {}
+        self.haber_yazar_ad = {}
         self.kapali_modeller = set()
         self.kapali_saglayicilar = set()
 
@@ -1056,11 +1081,12 @@ class Hat:
     def cagri_suresi(self, stage, spec):
         return min(float(spec.get('zaman_asimi', 180)), ASAMA_EN_FAZLA_SANIYE.get(stage, 300))
 
-    def zincir(self, stage, models, prompt, validate, retries=1, allowed=None):
+    def zincir(self, stage, models, prompt, validate, retries=1, allowed=None, yedek_aile=False):
         self.zincir_ortam = False
         if self.config.get('saglik_siralama'):
             models = self.saglik.sirala(models, stage)
-        if stage == 'denetci' and self.yazar_aile:
+        # yedek_aile: çağıran, yazar ailesinden denetçileri bilerek seçtiyse (denetle'nin son çaresi) aile süzgecini atlar.
+        if stage == 'denetci' and self.yazar_aile and not yedek_aile:
             models = [s for s in models if aile(s) != self.yazar_aile]
         if stage == 'denetci' and self.yazar_saglayici and not self.config.get('saglik_siralama'):
             models = sorted(models, key=lambda s: s.get('tur') == self.yazar_saglayici)
@@ -1122,6 +1148,7 @@ class Hat:
                     if stage == 'yazar':
                         self.yazar_saglayici = spec.get('tur')
                         self.yazar_aile = aile(spec)
+                        self.yazar_ad = spec['ad']
                     self.saglik.kaydet(spec, 'ok', time.monotonic() - started, stage)
                     self.sonuc['modeller'].append({'asama': stage, 'model': spec['ad'], 'deneme': attempt + 1,
                         'tuttu': True, 'sonuc': 'ok', 'sure_saniye': round(time.monotonic() - started, 2)})
@@ -1344,6 +1371,8 @@ class Hat:
             article = value.get('haber')
             if value.get('durum') != 'yazildi' or not isinstance(article, dict):
                 hata('yazar durum/haber şeması geçersiz')
+            # Yazar haberi bazen bir kez daha 'haber' içine koyar, boş anahtar ekler; alan kontrolünden önce düzeltilir.
+            haber_kokune_tasi(value)
             # Yazar senaryoyu bazen haberin içine koyar; şema kökte ister. Alan sayısı kontrolünden önce taşınır.
             senaryo_kokune_tasi(value)
             # Yazar otomasyon bloğunu bazen dil alanının içine koyar; kök şemaya taşınır.
@@ -1446,6 +1475,7 @@ class Hat:
         url = adres(candidate)
         if result and result['durum'] == 'yazildi':
             self.haber_yazar_aile[result['haber']['id']] = self.yazar_aile
+            self.haber_yazar_ad[result['haber']['id']] = self.yazar_ad
             self.haber_adres[result['haber']['id']] = url
             self.haber_aday[result['haber']['id']] = candidate
             self.hafiza_kaydet(url, 'al', candidate.get('on_puan'), 'haber yazıldı', 'yazar')
@@ -1462,7 +1492,10 @@ class Hat:
 
     def denetle(self, articles):
         families = {self.haber_yazar_aile.get(x['id']) for x in articles} - {None}
+        writers = {self.haber_yazar_ad.get(x['id']) for x in articles} - {None}
         models = [s for s in self.config['denetci'] if aile(s) not in families]
+        # Son çare: yazar ailesinden denetçiler, ama yazar modelinin kendisi hariç (kendi metnini denetlemez).
+        yedek = [s for s in self.config['denetci'] if aile(s) in families and s['ad'] not in writers]
         ids = {x['id'] for x in articles}
         def validate(value):
             if set(value) != {'kararlar'}:
@@ -1491,6 +1524,12 @@ class Hat:
                                                   'resmi_url': x.get('otomasyon', {}).get('resmi_url')}
                                                  for x in oku(self.root / 'data/icerik.json') + self.tur_onayli]})
         decisions = self.zincir('denetci', models, prompt, validate, retries=1)
+        if decisions is None and yedek:
+            # Farklı aileden hiçbir denetçi karar vermedi: yedek denetçi kararı yayın için yeterlidir,
+            # ama çalıştırma sonucunda aynı aile kullanıldığı kayda geçer.
+            decisions = self.zincir('denetci', yedek, prompt, validate, retries=1, yedek_aile=True)
+            if decisions is not None:
+                self.sonuc['denetci_ayni_aile'] = True
         oto.json_yaz(self.state / 'denetim.json', decisions)
         if decisions is None:
             self.model_zincir_hatalari.add('denetci')

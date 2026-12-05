@@ -62,6 +62,39 @@ class HatTests(unittest.TestCase):
             self.hat.zincir('denetci', models, '', lambda x: x)
         self.assertEqual(run.call_args.args[0]['ad'], 'nvidia/kimi')
 
+    def test_same_family_auditor_is_last_resort_when_other_families_fail(self):
+        writer = {'ad': 'nvidia/nvidia/nemotron-3-ultra-550b-a55b', 'tur': 'nvidia', 'aile': 'nemotron'}
+        other_nemotron = {'ad': 'nvidia/nvidia/nemotron-3.5-bolt-e4b', 'tur': 'nvidia', 'aile': 'nemotron'}
+        step = {'ad': 'nvidia/stepfun-ai/step-5-preview', 'tur': 'nvidia', 'aile': 'step'}
+        self.hat.config['denetci'] = [step, writer, other_nemotron]
+        self.hat.haber_yazar_aile = {'a': 'nemotron'}
+        self.hat.haber_yazar_ad = {'a': writer['ad']}
+        verdict = json.dumps({'kararlar': [{'id': 'a', 'karar': 'onay', 'neden': 'uygun', 'hype': 8}]})
+
+        def answer(spec, prompt):
+            if spec['ad'] == other_nemotron['ad']:
+                return verdict
+            raise RuntimeError('NVIDIA HTTP 503: overloaded')
+
+        with patch.object(self.hat, 'model', side_effect=answer) as run, patch.object(self.hat, 'prompt', return_value='audit'):
+            accepted = self.hat.denetle([{'id': 'a', 'otomasyon': {'hype': 3}}])
+        # Farklı aile (step) başarısız; aynı aileden, yazar modelinden farklı denetçi karar verir ve haber ilerler.
+        self.assertEqual([x['id'] for x in accepted], ['a'])
+        self.assertTrue(self.hat.sonuc['denetci_ayni_aile'])
+        self.assertEqual([c.args[0]['ad'] for c in run.call_args_list], [step['ad'], other_nemotron['ad']])
+
+    def test_writer_model_is_never_used_as_its_own_auditor(self):
+        writer = {'ad': 'nvidia/nvidia/nemotron-3-ultra-550b-a55b', 'tur': 'nvidia', 'aile': 'nemotron'}
+        self.hat.config['denetci'] = [writer]
+        self.hat.haber_yazar_aile = {'a': 'nemotron'}
+        self.hat.haber_yazar_ad = {'a': writer['ad']}
+        verdict = json.dumps({'kararlar': [{'id': 'a', 'karar': 'onay', 'neden': 'uygun', 'hype': 8}]})
+        with patch.object(self.hat, 'model', return_value=verdict) as run, patch.object(self.hat, 'prompt', return_value='audit'):
+            self.assertEqual(self.hat.denetle([{'id': 'a', 'otomasyon': {'hype': 3}}]), [])
+        run.assert_not_called()
+        self.assertNotIn('denetci_ayni_aile', self.hat.sonuc)
+        self.assertIn('denetci', self.hat.model_zincir_hatalari)
+
     def test_gta_source_stories_rank_above_free_play_days_without_filters(self):
         (self.root / 'data/oyunlar.json').write_text('[]', encoding='utf-8')
         titles = ['Xbox Free Play Days', 'Rockstar employees fear GTA 6 union bonuses',
@@ -347,6 +380,24 @@ class HatTests(unittest.TestCase):
         h.otomasyon_kokune_tasi(value)
         self.assertEqual(value['haber']['otomasyon'], {'konu': 'kök'})
         self.assertEqual(set(value['haber']['diller']), {'tr'})
+
+    def test_haber_kokune_tasi_unwraps_nested_article_and_drops_blank_keys(self):
+        # İç haber dıştakini doldurur ve değiştirir; boş/boşluk anahtarları atılır.
+        value = {'durum': 'yazildi', 'haber': {'': '', ' ': None, 'id': 'dis', 'tur': 'haber', 'oyun': 'Dış',
+                                              'haber': {'id': 'ic', 'diller': {'tr': {}}, 'oyun': 'İç'}}}
+        self.assertIs(h.haber_kokune_tasi(value), value)
+        self.assertEqual(value['haber'], {'id': 'ic', 'tur': 'haber', 'oyun': 'İç', 'diller': {'tr': {}}})
+        # Yalnız 'haber' anahtarı taşıyan iç nesne haber sayılmaz; dokunulmaz.
+        value = {'durum': 'yazildi', 'haber': {'haber': {'nota': 1}}}
+        h.haber_kokune_tasi(value)
+        self.assertEqual(value['haber'], {'haber': {'nota': 1}})
+        # Temiz haberde değişiklik yok.
+        plain = {'durum': 'yazildi', 'haber': {'id': 'a', 'diller': {}}}
+        before = json.loads(json.dumps(plain))
+        h.haber_kokune_tasi(plain)
+        self.assertEqual(plain, before)
+        atla = {'durum': 'atla', 'neden': 'x'}
+        self.assertEqual(h.haber_kokune_tasi(atla), {'durum': 'atla', 'neden': 'x'})
 
     def test_publish_reserve_blocks_every_stage_and_git_never_gets_two_seconds(self):
         self.hat.config['yayin_rezervi'] = 900
@@ -994,7 +1045,7 @@ class HatTests(unittest.TestCase):
         self.assertEqual(fetch.call_count, 8)
         self.assertEqual(self.hat.sonuc['sayfa_deneme'], 8)
 
-    def _scenario_writer(self, failed_lang=None, missing_lang=None, fix_on_retry=False, tarih_eki=''):
+    def _scenario_writer(self, failed_lang=None, missing_lang=None, fix_on_retry=False, tarih_eki='', sarmal=False):
         oid = 'r6-siege-operation-vital-signal-duyuruldu-2026-11-15'
         now = datetime(2026, 11, 16, 14, tzinfo=timezone.utc)
         article = next(x for x in h.oku(h.ROOT / 'data/icerik.json') if x['id'] == oid)
@@ -1015,6 +1066,9 @@ class HatTests(unittest.TestCase):
         if failed_lang:
             scenarios[failed_lang] = {}
         bad = {'durum': 'yazildi', 'haber': article, 'senaryolar': scenarios}
+        if sarmal:
+            # Yazar haberi bir kez daha 'haber' içine koyup boş anahtar ekledi (gerçek tur çıktısı biçimi).
+            bad['haber'] = {'': ' ', 'haber': article}
         self.hat.config['yazar'] = [{'ad': 'writer'}]
         candidate = dict(self._aday(0, 'Sezon'), kaynak_metni=json.dumps(article['diller'], ensure_ascii=False) + ' PC')
         validate = lambda xs: h.oto.hazirla([], xs, now=now, senaryo_klasoru=self.root / 'video/senaryo')[1]
@@ -1099,6 +1153,16 @@ class HatTests(unittest.TestCase):
         self.assertIsNotNone(result)
         self.assertEqual(count, 1)
         self.assertEqual(result['tarih'], '2026-11-15')
+
+    def test_writer_nested_haber_and_blank_key_are_repaired_end_to_end(self):
+        # Gerçek tur (2026-12-05): yazar haberi 'haber' içine bir kez daha koydu ve boş anahtar ekledi;
+        # alan kontrolü bunu reddediyordu. Onarım sonrası haber tam şemayla kabul edilir.
+        result, count, oid = self._scenario_writer(sarmal=True)
+        self.assertIsNotNone(result)
+        self.assertEqual(count, 1)
+        self.assertEqual(result['id'], oid)
+        self.assertEqual(set(result), {'id', 'oyun', 'tarih', 'tur', 'platform', 'kaynaklar', 'diller', 'otomasyon'})
+        self.assertEqual(len(list((self.root / 'video/senaryo').glob(f'{oid}-*.json'))), 4)
 
     def test_dry_run_never_writes_memory(self):
         self._oyunlar([])
