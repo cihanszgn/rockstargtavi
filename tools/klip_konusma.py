@@ -492,7 +492,8 @@ class ModelYolu:
             self.specs = [spec for spec in self.specs if spec['ad'] == preferred]
         if not self.specs:
             raise RuntimeError(f'{rol} için onaylı model bulunamadı')
-        self.specs = [{**spec,'komut':list(spec.get('komut', []))} for spec in self.specs]
+        self.specs = [{**spec, 'zaman_asimi': min(180, spec.get('zaman_asimi', 180)),
+                       'komut': list(spec.get('komut', []))} for spec in self.specs]
         for spec in self.specs:
             if spec['tur'] != 'claude':
                 continue
@@ -1093,7 +1094,9 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
                 item.update(klip_baslangic_sn=a, klip_bitis_sn=b, sure_sn=round(b-a, 3),
                             konusma_puani=answer['puan'], konusma_gerekce=answer['gerekce'],
                             konusma_baslik=answer['baslik'], konusma_kisa_aciklama=answer.get('kisa_aciklama'),
-                            dokum_metni=' '.join(s['metin'] for s in sentences if a <= s['bas'] and s['bit'] <= b))
+                            dokum_metni=' '.join(s['metin'] for s in sentences if a <= s['bas'] and s['bit'] <= b),
+                            dokum_cumleleri=[{k: s[k] for k in ('bas', 'bit', 'metin')} for s in sentences
+                                            if a <= s['bas'] and s['bit'] <= b])
                 first_sentence = next((s['bas'] for s in sentences if a <= s['bas'] and s['bit'] <= b), a)
                 ref = ses_referansi(vod, first_sentence, report['dokum_olcumleri'])
                 if ref:

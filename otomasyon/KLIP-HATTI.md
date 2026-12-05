@@ -1,8 +1,20 @@
 # Yayın klip hattı
 
-Biten bir Kick yayınının (ya da `canli` komutuyla **süren** yayının) sohbetinden ve isteğe bağlı konuşma dökümünden, ayrıca aynı yayıncıların **YouTube** videolarının konuşmasından (altyazı/Whisper + Sonnet yargısı) 9:16 dikey klip paketi üretir. **Yayın yapmaz**: sosyal kuyruğa kayıt eklemez, hiçbir yere yüklemez. Çıktıyı (mp4 + json) sen incelersin.
+Biten bir Kick yayınının (ya da `canli` komutuyla **süren** yayının) sohbetinden ve isteğe bağlı konuşma dökümünden, ayrıca aynı yayıncıların **YouTube** videolarının konuşmasından (altyazı/Whisper + model değerlendirmesi) 9:16 dikey klip paketi üretir. **Yayın yapmaz**: sosyal kuyruğa kayıt eklemez, hiçbir yere yüklemez. Çıktıyı (mp4 + json) sen incelersin.
 
 Araç: `tools/yayin_klip.py` (YouTube bölümü `tools/klip_youtube.py`, konuşma katmanı `tools/klip_konusma.py`) · yayıncı listesi: `otomasyon/klip-yayincilar.json` · testler: `py -m unittest discover -s tests -p "test_*klip*.py"`
+
+## Komixi son kalite kapıları (2026-12-05)
+
+Elle ve otomatik onaydan önce, yüklemede de ikinci kez **son MP4** denetlenir (`tools/klip_gorunurluk.py`). Her 0,5 saniyede YuNet ile yüz aranır: `kamera` düzeninde yalnız alttaki kamera panelinde, `tek` düzende bütün karede. Örneklerin en az %80'inde yüz ve yüzlü örneklerde ortanca yüz alanı bütün dikey tuvalin en az %1'i olmalıdır. Gerçek iyi kamera örnekleri %1,35–1,49; okunamayacak kadar küçük yüzler %0,36–0,56 çıktı. Başarısızlık `yayinci_gorunmuyor` olarak manifestte kaydedilir, onay kaldırılır ve yükleme durur.
+
+Komedi onayı artık sohbet/emote veya tek model puanıyla verilmez. En az iki **farklı model ailesi**, ayrı ayrı en az 7/10 vermeli; espri ve kurulum için zamanlı dökümden birebir alıntı sunmalıdır (`tools/klip_juri.py`). Normalleştirilmiş alıntı eşleşmesi en az 0,85; espri son kesitin içinde, kurulum başlangıcı kesitin ilk 3 saniyesinde olmalıdır. Dökümü, zamanı veya iki kanıtlı oyu bulunmayan klip reddedilir. Kurulumu geç başlayan kesit yeniden kesilmeden geçemez. Eski tek model onayları bu kapıyı geçmez.
+
+Canlı küçük çağrıyla doğrulanan NVIDIA Nemotron, MiniMax, Step ve GLM jüri havuzundadır (`klip-modeller.json`). Sıra son başarılı çağrı zamanına göre değişir; kalıcı model önceliği yoktur. Çağrı üst sınırı 180 saniye; 429/kota hatasında 60 dakika, 5xx/zaman aşımı ve diğer çağrı hatalarında 15 dakika beklenir (`.scratch/yayin-klip/juri-saglik.json`). İki bağımsız aile kullanılabilir değilse o tur hiçbir klip onaylanmaz. OpenCode ücretsiz kota hatası içerik oyu sayılmaz.
+
+İstanbul takvim gününde herkese açık ve gizli YouTube Komixi Shorts **toplam en çok 2** adettir. Mevcut herkese açık 2 sınırı korunur, gizli sınır da 2'ye iner; ortak sayaç iki yolu birlikte sınırlar. Önce `0,65 × jüri ortalaması × 10 + 0,35 × sohbet puanı` en yüksek aday seçilir; kalanlar kuyrukta bekler. Paylaşım saatleri ve aralıkları `sosyal/ayarlar.json` içindeki mevcut `klip` ayarlarından gelir.
+
+Ölçüm ve geçmiş yüklemelerin kuru denetimi: [KOMIXI-KALITE-DENETIMI-20261205.md](KOMIXI-KALITE-DENETIMI-20261205.md). Test: `py -m pytest tests -q -k "klip"`.
 
 ## Komutlar
 

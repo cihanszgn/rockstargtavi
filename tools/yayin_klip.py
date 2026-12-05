@@ -1387,6 +1387,7 @@ def paket_json(vod: dict, klip: dict, mp4: pathlib.Path, dogrulama: dict, ayar: 
         'konusma_gerekce': klip.get('konusma_gerekce'),
         'konusma_kaynak_denetimi': klip.get('konusma_kaynak_denetimi'),
         'dokum_metni': klip.get('dokum_metni'),
+        'dokum_cumleleri': klip.get('dokum_cumleleri'),
         'konusma_plan_araligi': klip.get('konusma_plan_araligi'),
         'aday_kaynaklari': klip.get('kaynaklar', ['sohbet']),
         'zirve_mesaj_sayisi': klip.get('zirve_mesaj_sayisi'),

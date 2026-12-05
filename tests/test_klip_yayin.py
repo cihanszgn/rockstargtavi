@@ -32,6 +32,20 @@ def paket(ad="Kesit", vod="https://kick.com/eray/videos/aaa", bas=100.0, bit=140
     return p
 
 
+def sahte_kalite(*args, **kwargs):
+    import klip_juri as kj
+    kanit = {'klip_baslangic_sn': 100, 'klip_bitis_sn': 140, 'dokum_metni': 'kurulum sonuc',
+             'dokum_cumleleri': [{'bas': 100, 'bit': 102, 'metin': 'kurulum'}, {'bas': 110, 'bit': 112, 'metin': 'sonuc'}]}
+    oy = {'puan': 8, 'alinti': 'sonuc', 'espri_sn': 110, 'kurulum_alintisi': 'kurulum', 'kurulum_sn': 100}
+    j = kj.sonuc_uret([{**oy, 'model': m} for m in ('nvidia/nemotron', 'nvidia/minimax')], kanit)
+    puan = 80
+    if args:
+        p = args[0].get('paket') or {}
+        puan = .65 * (p.get('konusma_puani') or 8) * 10 + .35 * (p.get('sohbet_puani') or 0)
+    return {'surum': 1, 'onay': True, 'neden': 'kanitli_juri', 'puan': puan, 'kanit': kanit, 'juri': j,
+            'gorunurluk': {'surum': 1, 'onay': True, 'yuz_orani': 1, 'medyan_yuz_alani': .02, 'mp4_sha256': 'test'}}
+
+
 def oge(baslik="Eray patates soyuyor | Eray", yayinda=True, tur="klip", **ek):
     metin = {"baslik": baslik, "aciklama": "Kaynak: https://kick.com/eray", "etiketler": ["#Eray", "#Kick"]}
     o = {"tur": tur, "paket": "cikti/x/klip-01.json", "yayinci": "Eraycan", "oyun": "Potato Please",
@@ -41,6 +55,8 @@ def oge(baslik="Eray patates soyuyor | Eray", yayinda=True, tur="klip", **ek):
         adlar = ks.dosya_adlari("kimlik", tur)
         o["yayinda"] = {"zaman": "2026-11-18T11:00:00Z", "yuklenen_ozet": "ozet1", "sure": 40.0, **adlar}
     o.update(ek)
+    if tur == "klip":
+        o["kalite"] = {**sahte_kalite(), "onay_ozeti": "ozet1"}
     return o
 
 
@@ -48,6 +64,9 @@ class KlipYayinTemel(unittest.TestCase):
     """Geçici çalışma dizini (YAYIN_KLIP_DIZIN) ve geçici manifest."""
 
     def setUp(self):
+        kapisi = mock.patch.object(ky, "kalite_denetle", side_effect=sahte_kalite)
+        kapisi.start()
+        self.addCleanup(kapisi.stop)
         self.gecici = tempfile.TemporaryDirectory()
         self.kok = pathlib.Path(self.gecici.name)
         self.dizin = self.kok / "calisma"

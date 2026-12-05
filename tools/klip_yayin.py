@@ -307,6 +307,8 @@ def ozet_onay(o: dict, kucuk: pathlib.Path | None = None) -> str:
 def durum_metni(o: dict, manifest: dict) -> tuple[str, str]:
     """(kısa etiket, sınıf)."""
     kayit = (manifest.get("ogeler") or {}).get(o["id"])
+    if kayit and isinstance(kayit.get("otomatik_red"), dict):
+        return "Reddedildi: " + str(kayit["otomatik_red"].get("neden")), "yok"
     if not kayit or not kayit.get("onay"):
         return "Henüz onaylanmadı", "yok"
     kucuk = None
@@ -665,6 +667,43 @@ def hedef_coz(token: str, ogeler: list[dict], kayit: dict) -> dict:
 
 
 # ---------------------------------------------------------------- onayla / geri-çek
+def kalite_denetle(o: dict, ayar: dict, tekrar=False) -> dict:
+    """Son dosya ve zamanlı söz kanıtı; eski tek-model puanı kapıyı açamaz."""
+    import klip_gorunurluk as kg
+    import klip_juri as kj
+    paket = dict(o['paket'])
+    once = o.get('_kalite') or {}
+    if not tekrar and once.get('onay') and once.get('paket_imza') == kj.imza(paket):
+        if once.get('gorunurluk', {}).get('mp4_sha256') == kg.dosya_imzasi(o['mp4']):
+            return once
+    gor = kg.denetle(o['mp4'], paket)
+    # Kaydedilmiş oylar tekrar alıntı/zaman kontrolünden geçer; geçersiz eski oylar yetmez.
+    if once.get('juri'):
+        paket['juri'] = once['juri']
+    try:
+        juri = kj.denetle(paket, {**(ayar.get('ayar') or {}), 'konusma_bulut': True}) if gor['onay'] else {}
+    except (OSError, RuntimeError, ValueError, KeyError, subprocess.SubprocessError) as e:
+        juri = {'onay': False, 'neden': 'juri_yetersiz', 'hata': str(e)[-300:]}
+    paket['juri'] = juri
+    sonuc = {'surum': 1, 'onay': bool(gor.get('onay') and juri.get('onay')),
+             'neden': gor['neden'] if not gor['onay'] else juri.get('neden', 'juri_yetersiz'),
+             'gorunurluk': gor, 'juri': juri, 'paket_imza': kj.imza(paket),
+             'kanit': {k: paket.get(k) for k in ('dokum_cumleleri', 'dokum_metni', 'klip_baslangic_sn', 'klip_bitis_sn')},
+             'puan': kj.birlesik_puan(paket)}
+    o['_kalite'] = sonuc
+    return sonuc
+
+
+def kalite_reddi(o: dict, manifest: dict, kalite: dict, otomatik=False):
+    kayit = manifest.setdefault('ogeler', {}).setdefault(o['id'], {'tur': 'klip', 'paket': o['goreli']})
+    kayit.update(kalite=kalite, otomatik_red={'zaman': ks.simdi_iso(), 'neden': kalite['neden']})
+    if (kalite.get('juri') or {}).get('gecici'):
+        kayit['otomatik_red']['gecici'] = True
+    if otomatik:
+        kayit['otomatik'] = True
+    kayit.pop('onay', None)
+
+
 def onayla_bir(o: dict, ogeler: list[dict], manifest: dict, kucuk_no: int | None, ayar: dict, otomatik: bool = False) -> str:
     """otomatik=True: Cio'nun elle onayı yerine `onay.otomatik` işaretli onay (YouTube'a yalnız GİZLİ yüklenir; bkz. otomatik_gizli)."""
     if o["tur"] == "derleme":
@@ -684,6 +723,12 @@ def onayla_bir(o: dict, ogeler: list[dict], manifest: dict, kucuk_no: int | None
         kaynak = diger['paket'] if diger is not None else kayit.get('kaynak')
         if isinstance(kaynak, dict) and ks.ortusuyor(kaynak, o["paket"]):
             raise Hata(f"{o['id']}: aynı anın başka sürümü ({diger_id}) zaten onaylı; önce onu geri çek")
+    kalite = None
+    if o['tur'] == 'klip':
+        kalite = kalite_denetle(o, ayar)
+        if not kalite['onay']:
+            kalite_reddi(o, manifest, kalite, otomatik)
+            raise Hata(f"{o['id']}: {kalite['neden']}; onaylanmadı")
     ozet = ozet_onay(o, kucuk)
     eski = (manifest["ogeler"].get(o["id"]) or {})
     # platform seçimi yalnız varsayılandan farklıysa manifeste yazılır (yoksa her platform açık sayılır)
@@ -698,6 +743,8 @@ def onayla_bir(o: dict, ogeler: list[dict], manifest: dict, kucuk_no: int | None
         "sure": o.get("sure"), "yayin_tarihi": o["yayin_tarihi"], "metin": metin,
         "onay": {"zaman": ks.simdi_iso(), "ozet": ozet, "metin_ozeti": ks.metin_ozeti(metin)},
     })
+    if kalite is not None:
+        yeni['kalite'] = {**kalite, 'onay_ozeti': ozet}
     if o['tur'] == 'klip':
         yeni['kaynak'] = {k: o['paket'].get(k) for k in ('vod_url', 'kanal_url', 'yayin_tarihi',
                          'klip_baslangic_sn', 'klip_bitis_sn', 'dokum_metni')}
@@ -1119,7 +1166,11 @@ def onay_islemi(onayla: bool, veri: dict, manifest_arg: str | None, kesim=None) 
             raise Hata("Bu klip şu an yeniden kesiliyor; kesim bitince onayla.")
         if o["tur"] == "derleme" and kr is None:
             raise Hata("Küçük resim seçmeden onaylanamaz: önce bir küçük resme tıkla.")
-        mesaj = onayla_bir(o, ogeler, manifest, kr, ayar)
+        try:
+            mesaj = onayla_bir(o, ogeler, manifest, kr, ayar)
+        except Hata:
+            ks.kaydet(manifest, yol)
+            raise
     else:
         k = kayit["ogeler"].get(no)
         if not k:
@@ -1544,6 +1595,17 @@ def komut_yukle(args) -> int:
                 kayit.pop("onay", None)
             hata = 1
             continue
+        if o['tur'] == 'klip':
+            o['_kalite'] = kayit.get('kalite') or {}
+            kalite = kalite_denetle(o, ayar_oku(), tekrar=True)
+            if not kalite['onay']:
+                print(f"RED {oge_id}: {kalite['neden']}; yüklenmedi")
+                if not args.kuru:
+                    kalite_reddi(o, manifest, kalite, bool(kayit.get('otomatik')))
+                hata = 1
+                continue
+            if not args.kuru:
+                kayit['kalite'] = {**kalite, 'onay_ozeti': guncel}
         adlar = ks.dosya_adlari(oge_id, o["tur"])
         if args.kuru:
             print(f"[kuru] {oge_id} ({o['tur']})  hedef hesap: {ks.KLIP_HESABI}")
@@ -1663,19 +1725,19 @@ def _sohbet_puani(o: dict) -> float | None:
 def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, gun: str, ayar: dict,
                  en_cok: int | None = None, en_eski: float | None = None) -> tuple[list[dict], list[str]]:
     """Otomatik onaylanacak klipleri seçer ve MANIFESTE işler (kuru çalışmada kopya verilir).
-    Hak = gizli günlük sınır − bugün yüklenen gizli − onaylı ama henüz paylaşılmamış otomatik; `en_cok` ile de kısılır.
+    Hak = İstanbul günü ortak en çok 2 − bugün yüklenen açık/gizli − henüz paylaşılmamış otomatik; `en_cok` ile kısılır.
     Cio'nun kararı korunur: manifestte kaydı olan klip yalnız KENDİ otomatik kaydıysa (ve geri çekilmediyse) yeniden onaylanır.
     `en_eski` (epoch sn) verilirse mp4'ü bundan önce kesilmiş klip otomatik onaylanmaz (2026-11-23, Cio: birikmiş eski klipler
     paylaşılmaz, yalnız o günün analizinden çıkanlar gizli yüklenir); elle onay bundan etkilenmez.
     Kalite (2026-11-24, Cio: "paylaşılanlar komik değil"; 2026-11-25: ölçülmemiş sohbet ayrımı): içerik başlığı ve en az
     `otomatik_min_konusma_puani` gerekir. Sohbet ölçüldüyse `otomatik_min_sohbet_puani` ve üstü olmalı veya içerik puanı en az 9
-    olmalı; sohbet ölçülmediyse (`['tarama']` / YouTube / sohbet puanı yok) içerik puanı tek başına yeter.
-    Sıra: içerik puanı, ölçülmüş sohbet puanı (ölçülmemiş en sonda), eşitlikte tarama sırası (en yeni yayın önce).
+    olmalı; bunlar ön elemedir, son MP4 görünürlüğü ve iki bağımsız kanıtlı jüri oyu ayrıca zorunludur.
+    Sıra: birleşik jüri/sohbet puanı, eşitlikte eski içerik puanı ve tarama sırası.
     Yayıncı başına en çok `otomatik_yayinci_basina` klip alınır.
     -> (onaylananlar, atlama notları)"""
     k = sy.klip_ayari(sosyal)
-    kullanilan = sy.bugunku_tur_sayisi(kayit, "youtube", ks.KLIP_HESABI, gun, ("klip",), gizli=True)
-    hak = k["gizli_gunluk_en_fazla"] - kullanilan - len(otomatik_bekleyenler(manifest))
+    kullanilan = sy.komixi_bugunku_sayi(kayit, gun)
+    hak = min(2, k['gizli_gunluk_en_fazla']) - kullanilan - len(otomatik_bekleyenler(manifest))
     if en_cok is not None:
         hak = min(hak, en_cok)
     secilen: list[dict] = []
@@ -1698,7 +1760,8 @@ def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, 
             except OSError:
                 continue
         e = (manifest.get("ogeler") or {}).get(o["id"])
-        if e is not None and (e.get("otomatik") is not True or e.get("otomatik_red")):
+        gecici_red = isinstance((e or {}).get('otomatik_red'), dict) and e['otomatik_red'].get('gecici') is True
+        if e is not None and (e.get("otomatik") is not True or (e.get('otomatik_red') and not gecici_red)):
             continue  # Cio'nun onayladığı/geri çektiği/düzenleyip düşürdüğü kayıt: otomatik akış dokunmaz
         e = e or {}
         if ks.onay_gecerli(e) or e.get("beklet") or e.get("youtube"):
@@ -1730,7 +1793,12 @@ def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, 
                for baslik in map(ks.sade, basliklar)):
             jenerik_sayisi += 1
             continue
-        adaylar.append((icerik, sohbet if sohbet is not None else -1.0, o))
+        kalite = kalite_denetle(o, ayar)
+        if not kalite['onay']:
+            kalite_reddi(o, manifest, kalite, otomatik=True)
+            notlar.append(f"{o['id']}: {kalite['neden']} " + str((kalite.get('juri') or {}).get('hata', '')))
+            continue
+        adaylar.append((kalite['puan'], icerik, o))
     adaylar.sort(key=lambda aday: aday[:2], reverse=True)
     yayinci_sayisi: dict[str, int] = {}
     for _, _, o in adaylar:
@@ -1916,7 +1984,7 @@ def komut_otomatik_gizli(args) -> int:
         ogeler = tara(d, ayar)
         manifest = ks.yukle(yol)
         kayit = gonderilenler_oku()
-        gun = ks.simdi_iso()[:10]
+        gun = sy.komixi_gun()
         calisma = copy.deepcopy(manifest) if args.kuru else manifest
         taze_saat = sy.klip_ayari(sosyal)["otomatik_taze_saat"]
         en_eski = time.time() - taze_saat * 3600 if taze_saat else None
@@ -1935,8 +2003,7 @@ def komut_otomatik_gizli(args) -> int:
         if args.kuru:
             print("[kuru] yükleme, commit, push, GitHub turu ve Telegram yapılmadı")
             return 0
-        if secilen:
-            ks.kaydet(manifest, yol)
+        ks.kaydet(manifest, yol)  # Red kararları da kalıcıdır; onaylanmış klip olmasa bile.
         if yuklenecek:
             hata = komut_yukle(argparse.Namespace(manifest=args.manifest, hedef=args.hedef, kuru=False, idler=yuklenecek))
     finally:

@@ -91,6 +91,7 @@ def yayinci_calistir(ad: str, log: Gunluk) -> int:
 
 def otomatik_gizli_calistir(log: Gunluk) -> int:
     """`klip_yayin.py otomatik-gizli` (ana anahtar kapalıysa komut kendiliğinden bir şey yapmaz). Çıktıyı loga yazar. -> çıkış kodu"""
+    log.yaz('  kalite: son MP4 görünürlüğü ve iki bağımsız kanıtlı jüri zorunlu; günlük en çok 2 Shorts.')
     komut = [sys.executable, str(KOK / "tools" / "klip_yayin.py"), "otomatik-gizli"]
     env = {**os.environ, "PYTHONUTF8": "1", "PYTHONUNBUFFERED": "1", "YAYIN_KLIP_DIZIN": str(CALISMA)}
     kos = subprocess.run(komut, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env, cwd=str(KOK),

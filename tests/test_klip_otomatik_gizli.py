@@ -343,15 +343,15 @@ class OtomatikOnay(KlipYayinTemel):
                            sohbet_puani=sohbet, konusma_puani=icerik)
         sosyal = {"klip": {"otomatik_gizli": True, "gizli_gunluk_en_fazla": 8, "otomatik_yayinci_basina": 0}}
         (secilen, notlar), _m = self.sec(sosyal=sosyal)
-        self.assertEqual([o["yayin_tarihi"] for o in secilen], ["2026-11-17", "2026-11-15", "2026-11-16", "2026-11-14"])
+        self.assertEqual([o["yayin_tarihi"] for o in secilen], ["2026-11-17", "2026-11-16"])
         self.assertIn("içerik puanı düşük/yok: 2 klip", notlar)
         self.assertTrue(any("1 klip izleyici tepkisi zayıf" in n for n in notlar))
         sosyal["klip"]["otomatik_yayinci_basina"] = 2  # aynı yayıncıdan günde en çok 2
         (secilen, _), _m = self.sec(sosyal=sosyal)
-        self.assertEqual([o["yayin_tarihi"] for o in secilen], ["2026-11-17", "2026-11-15"])
+        self.assertEqual([o["yayin_tarihi"] for o in secilen], ["2026-11-17", "2026-11-16"])
         sosyal["klip"].update(otomatik_min_sohbet_puani=0, otomatik_yayinci_basina=0)
         (secilen, _), _m = self.sec(sosyal=sosyal)
-        self.assertEqual(len(secilen), 5)
+        self.assertEqual(len(secilen), 2)  # İstanbul gününde ortak üst sınır
         self.assertEqual((sy.klip_ayari({})["otomatik_min_sohbet_puani"], sy.klip_ayari({})["otomatik_yayinci_basina"]), (60, 2))
 
     def test_olculmemis_sohbet_ile_olculmus_dusuk_sohbet_ayrimi(self):
@@ -381,8 +381,8 @@ class OtomatikOnay(KlipYayinTemel):
                        aday_kaynaklari=["altyazi_tarama"], sohbet_puani=50, zirve_mesaj_sayisi=None, konusma_puani=8)
         sosyal = {"klip": {"otomatik_gizli": True, "gizli_gunluk_en_fazla": 8, "otomatik_yayinci_basina": 0}}
         (secilen, notlar), _m = self.sec(sosyal=sosyal)
-        # Sıra: kon 9 (11-13) > kon 8 sohbet 75 (11-15) > kon 8 ölçülmemiş (11-16, 11-11 yeni önce)
-        self.assertEqual([o["yayin_tarihi"] for o in secilen], ["2026-11-13", "2026-11-15", "2026-11-16", "2026-11-11"])
+        # Birleşik puan: sohbet 75 + jüri 8 (11-15), ardından sohbet 40 + jüri 9 (11-13).
+        self.assertEqual([o["yayin_tarihi"] for o in secilen], ["2026-11-15", "2026-11-13"])
         self.assertIn("içerik puanı düşük/yok: 1 klip", notlar)
         self.assertTrue(any("1 klip izleyici tepkisi zayıf" in n for n in notlar))
 
@@ -416,7 +416,7 @@ class OtomatikOnay(KlipYayinTemel):
                                           "durum": "tamam", "zaman": "2026-11-22T08:00:00+00:00", "gizli": True}}
         sosyal = {"klip": {"otomatik_gizli": True, "gizli_gunluk_en_fazla": 3}}
         (secilen, _), m = self.sec(kayit=bugun, sosyal=sosyal)
-        self.assertEqual(len(secilen), 2)  # 3 - 1 yüklenen
+        self.assertEqual(len(secilen), 1)  # Ortak günlük 2 - 1 yüklenen
         (secilen2, _), _ = self.sec(kayit=bugun, sosyal=sosyal, manifest=m)  # 2 onaylı-bekleyen hakkı doldurdu
         self.assertEqual(secilen2, [])
 
@@ -484,6 +484,15 @@ class OtomatikOnay(KlipYayinTemel):
         ky.geri_cek_oge(kimlik, m)
         (secilen2, _), _ = self.sec(manifest=m)
         self.assertEqual(secilen2, [])
+
+    def test_gecici_juri_kesintisi_sonraki_tur_tekrar_denenir(self):
+        self.hazirla(1)
+        o = ky.tara(self.dizin, ky.ayar_oku())[0]
+        m = ks.bos_manifest()
+        ky.kalite_reddi(o, m, {'onay': False, 'neden': 'juri_yetersiz', 'juri': {'gecici': True}}, otomatik=True)
+        (secilen, _), m = self.sec(manifest=m)
+        self.assertEqual([x['id'] for x in secilen], [o['id']])
+        self.assertNotIn('otomatik_red', m['ogeler'][o['id']])
 
     def test_elle_onay_otomatik_onayi_acik_akisa_cevirir(self):
         self.hazirla(1)

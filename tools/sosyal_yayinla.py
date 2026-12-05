@@ -778,6 +778,30 @@ def bugunku_tur_sayisi(kayit: dict, ad: str, hesap: str, gun: str, turler, gizli
                and (gizli is None or bool(v.get("gizli")) == gizli))
 
 
+def komixi_gun(zaman=None) -> str:
+    # İstanbul kalıcı UTC+3; Windows'ta tzdata kurulumu gerektirmez.
+    zaman = zaman or datetime.now(timezone.utc)
+    if isinstance(zaman, str):
+        zaman = datetime.fromisoformat(zaman.replace('Z', '+00:00'))
+    if zaman.tzinfo is None:
+        zaman = zaman.replace(tzinfo=timezone.utc)
+    return zaman.astimezone(timezone(timedelta(hours=3))).date().isoformat()
+
+
+def komixi_bugunku_sayi(kayit: dict, gun: str) -> int:
+    toplam = 0
+    for k, v in kayit.items():
+        if (len(k.split('|')) != 4 or kayit_hesabi(k, v) != KLIP_HESABI
+                or sinir_adi(k) != 'youtube' or v.get('sosyal_tur') != 'klip' or not _sayilir(v)):
+            continue
+        try:
+            toplam += komixi_gun(sk.kayit_zamani(v, once='niyet_zamani')) == gun
+        except (ValueError, TypeError):
+            # Tarihi belirsiz başarılı/niyet kaydı varsa yeni yayın açma.
+            toplam += 1
+    return toplam
+
+
 def _tam_sayi(v, varsayilan: int) -> int:
     return varsayilan if isinstance(v, bool) or not isinstance(v, int) or v < 0 else v
 
@@ -789,9 +813,9 @@ def klip_ayari(ayar: dict) -> dict:
     return {"gunluk_en_fazla": {**KLIP_SINIR_VARSAYILAN, **(k.get("gunluk_en_fazla") or {})},
             "derleme_gunluk_en_fazla": int(k.get("derleme_gunluk_en_fazla", 1)),
             # Otomatik gizli yükleme (Cio onayı beklemeden, YouTube'a `private`): ana anahtar `klip.otomatik_gizli`;
-            # kapalıyken onay.otomatik işaretli klipler HİÇBİR yere gitmez. Gizliler kendi günlük sınırına tabidir.
+            # Kapalıyken otomatik onaylı klip gitmez; açık/gizli toplamı İstanbul gününde en çok 2'dir.
             "otomatik_gizli": k.get("otomatik_gizli") is True,
-            "gizli_gunluk_en_fazla": _tam_sayi(k.get("gizli_gunluk_en_fazla"), 4),
+            "gizli_gunluk_en_fazla": min(2, _tam_sayi(k.get("gizli_gunluk_en_fazla"), 2)),
             # Otomatik onay yalnız son N saatte kesilmiş klibe verilir (0: sınırsız). Birikmiş eski klipler otomatik akışa girmez.
             "otomatik_taze_saat": _tam_sayi(k.get("otomatik_taze_saat"), 24),
             # İçerik puanı zorunlu (0–10). İçerik puanı 9 ve üstüyse sohbet eşiği aranmaz.
@@ -1334,8 +1358,8 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
             if son_gonderi_yakin(son_z, simdi, kayar["en_az_ara_saat"]):
                 cikti(f"{ad}/{KLIP_HESABI}: son klipten bu yana {kayar['en_az_ara_saat']} saat dolmadı, sıradaki çalışmaya kalır")
                 acik_hak = 0
-        # Otomatik gizli (`onay.otomatik`): yalnız YouTube Shorts, `private`; sessiz saate/ara saate takılmaz, herkese açık hakkını
-        # yemez, kendi günlük sınırı (`klip.gizli_gunluk_en_fazla`) vardır. Ana anahtar kapalıysa bu adaylar hiçbir yere gitmez.
+        # Otomatik gizli: yalnız YouTube Shorts/private, sessiz saate takılmaz; kendi alt sınırı ve açık/gizli ortak 2 sınırı var.
+        # Ana anahtar kapalıysa bu adaylar hiçbir yere gitmez.
         gizli_hak = 0
         if kayar["otomatik_gizli"] and bicim == "short":
             gizli_hak = max(0, min(kayar["gizli_calisma_basina_en_fazla"], kayar["gizli_gunluk_en_fazla"]
@@ -1346,6 +1370,9 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
             if (KLIP_HESABI, ad) in hesap_hatasi or (acik_hak <= 0 and gizli_hak <= 0):
                 break
             tur = x["sosyal_tur"]
+            if tur == 'klip' and platform == 'youtube' and komixi_bugunku_sayi(kayit, komixi_gun(simdi)) >= 2:
+                cikti('Komixi: İstanbul gününde 2 Shorts sınırı doldu; kalanlar kuyrukta.')
+                continue
             gizli_aday = bool(x.get("otomatik_gizli"))
             if gizli_aday and gizli_hak <= 0:
                 continue

@@ -309,13 +309,25 @@ def yayinda_gecerli(oge: dict) -> bool:
     return y.get("yuklenen_ozet") == (oge.get("onay") or {}).get("ozet")
 
 
+def kalite_gecerli(oge: dict) -> bool:
+    if oge.get('tur') != 'klip':
+        return True
+    import klip_juri as kj
+    k = oge.get('kalite') or {}
+    g = k.get('gorunurluk') or {}
+    kanit = {**(k.get('kanit') or {}), 'juri': k.get('juri') or {}}
+    return (k.get('onay') is True and k.get('onay_ozeti') == (oge.get('onay') or {}).get('ozet')
+            and g.get('surum') == 1 and g.get('onay') is True and g.get('yuz_orani', 0) >= .8
+            and g.get('medyan_yuz_alani', 0) >= .01 and bool(g.get('mp4_sha256')) and kj.gecerli(kanit))
+
+
 def bul(manifest: dict, oge_id: str) -> dict | None:
     """Onaylı + yüklenmiş + özeti tutarlı klip/derleme için tam adresli medya bilgisi, yoksa None.
     sosyal_yayinla'daki `video` sözlüğüyle aynı alanlar: mp4_1080, mp4_720, mp4_540, kapak, sure, instagram, youtube."""
     oge = (manifest.get("ogeler") or {}).get(oge_id)
     if not isinstance(oge, dict) or oge.get("tur") not in TURLER:
         return None
-    if not onay_gecerli(oge) or not yayinda_gecerli(oge):
+    if not onay_gecerli(oge) or not yayinda_gecerli(oge) or not kalite_gecerli(oge):
         return None
     taban = manifest["taban"] if manifest["taban"].endswith("/") else manifest["taban"] + "/"
     y = oge["yayinda"]
@@ -382,7 +394,8 @@ def adaylar(manifest: dict, ayar: dict | None = None) -> list[dict]:
     turler = (ayar or {}).get("turler") or {}
     sonuc = []
     for oge_id, oge in sorted((manifest.get("ogeler") or {}).items(),
-                              key=lambda kv: ((kv[1].get("onay") or {}).get("zaman", ""), kv[0])):
+                              key=lambda kv: (-float((kv[1].get("kalite") or {}).get("puan", 0)),
+                                              (kv[1].get("onay") or {}).get("zaman", ""), kv[0])):
         if not isinstance(oge, dict) or oge.get("tur") not in TURLER or not turler.get(oge["tur"], True):
             continue
         if bul(manifest, oge_id) is None:
