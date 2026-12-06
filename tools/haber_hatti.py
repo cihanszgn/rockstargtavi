@@ -1725,6 +1725,7 @@ class Hat:
         limit = oto.CONFIG['sinirlar'].get('yazim_deneme', 8)
         attempts, games = 0, set()
         game_attempts, discovery_attempts = {}, 0
+        discovery_limit = oto.CONFIG['sinirlar'].get('kesif_yazim_deneme', 4)
         for index, candidate in enumerate(selected):
             if len(approved) >= oto.CONFIG['sinirlar']['tur_basina']:
                 break
@@ -1741,8 +1742,8 @@ class Hat:
                 self.sonuc['atlanan'].append({'baslik': candidate['baslik'], 'neden': 'oyun başına iki yazım denemesi doldu'})
                 continue
             discovery = not resmi_aday(candidate)
-            if discovery and discovery_attempts >= 2:
-                self.sonuc['atlanan'].append({'baslik': candidate['baslik'], 'neden': 'keşif için iki yazım denemesi doldu'})
+            if discovery and discovery_attempts >= discovery_limit:
+                self.sonuc['atlanan'].append({'baslik': candidate['baslik'], 'neden': 'keşif yazım denemesi hakkı doldu'})
                 if not any(resmi_aday(c) for c in selected[index + 1:]):
                     self.sonuc['erken_bitis'] = 'resmî aday kalmadı; keşif yazım hakkı doldu'
                     break

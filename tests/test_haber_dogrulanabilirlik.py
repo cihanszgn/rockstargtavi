@@ -87,18 +87,18 @@ class DogrulanabilirlikTests(unittest.TestCase):
         self.assertEqual([x.args[0]['baslik'] for x in writer.call_args_list],
                          [candidates[i]['baslik'] for i in (0, 1, 4)])
 
-    def test_two_discovery_attempts_and_early_finish(self):
+    def test_discovery_attempts_are_limited_and_finish_early(self):
         candidates = [self.aday(i, sources=2) for i in range(7)]
         with patch.object(self.hat, 'yaz', return_value=None) as writer:
             self.hat.adaylari_isle(candidates)
-        self.assertEqual(writer.call_count, 2)
+        self.assertEqual(writer.call_count, 4)
         self.assertIn('keşif', self.hat.sonuc['erken_bitis'])
 
     def test_discovery_limit_does_not_skip_remaining_official(self):
-        candidates = [self.aday(i, sources=2) for i in range(3)] + [self.aday(4, official=True)]
+        candidates = [self.aday(i, sources=2) for i in range(5)] + [self.aday(9, official=True)]
         with patch.object(self.hat, 'yaz', return_value=None) as writer:
             self.hat.adaylari_isle(candidates)
-        self.assertEqual(writer.call_count, 3)
+        self.assertEqual(writer.call_count, 5)
         self.assertEqual(writer.call_args.args[0], candidates[-1])
 
     def test_one_healthy_local_model_even_after_invalid_chunk(self):
