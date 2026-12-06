@@ -1855,7 +1855,47 @@ def klon_metni(metin: str, dil: str) -> str:
     metin = re.sub(r"%\s*(?=\d)", "yüzde ", metin)
     metin = sayilari_oku(metin, dil)
     # sayilari_oku okunuşun iki yanına boşluk koyar: fazlası alınır, noktalama ve ek ("beş'te") sözcüğe yapışır.
-    return "\n".join(re.sub(r" ([.,;:!?'])", r"\1", re.sub(r"[ \t]+", " ", s).strip()) for s in metin.split("\n"))
+    metin = "\n".join(re.sub(r" ([.,;:!?'])", r"\1", re.sub(r"[ \t]+", " ", s).strip()) for s in metin.split("\n"))
+    return konusma_dili(metin) if dil == "tr" else metin
+
+
+_UNLU_UYUMU = {"a": "ı", "ı": "ı", "e": "i", "i": "i", "o": "u", "u": "u", "ö": "ü", "ü": "ü"}
+_KONUSMA_GELECEK = re.compile(r"\b(\w+?)(y?)(acağ|eceğ)[ıi]([mz])\b")
+_KONUSMA = [(re.compile(k, re.IGNORECASE), y) for k, y in (
+    (r"(?<=[ıiuü])yor(?=(?:sunuz|sun|lar\w*|du\w*|muş\w*|sa\w*|ken)?\b)", "yo"),   # geliyor → geliyo, yapıyorlar → yapıyolar
+    (r"\bbir(?= \w)", "bi"),                                                      # bir şey → bi şey
+    (r"\bbirkaç", "bikaç"),
+    (r"\bdeğil", "diil"),
+    (r"\b(bur|şur|or)a(?=d[ae])", r"\1"),                                          # burada → burda
+    (r"\bnere(?=d[ae])", "ner"),
+    (r"\b(içer|dışar|iler|yukar|aşağ)[iı](?=d[ae])", lambda m: m.group(1) + ("" if m.group(1)[-1] == "r" else "ı")),
+    (r"\bdakika", "dakka"),
+    (r"\bherhalde\b", "heralde"),
+)]
+
+
+def konusma_dili(metin: str) -> str:
+    """Yazı dilini konuşma diline çevirir (yalnız klon sese giden yazım; altyazı senaryodaki yazımla kalır): "geliyor" →
+    "geliyo", "bir şey değil" → "bi şey diil", "bakacağız" → "bakıcaz". Cio (2026-12-07): ses kitap okur gibi olmasın."""
+    def gelecek(m: re.Match) -> str:
+        govde, kaynastirma, ek, kisi = m.groups()
+        unluler = [c for c in govde.lower() if c in _UNLU_UYUMU]
+        if not unluler:
+            return m.group()
+        son = ("ca" if ek == "acağ" else "ce") + kisi
+        if kaynastirma and govde[-1] in "ae":        # başlayacağız → başlıycaz
+            return govde[:-1] + _UNLU_UYUMU[govde[-1]] + "y" + son
+        if kaynastirma:                              # yiyeceğim → yiycem
+            return govde + "y" + son
+        return govde + _UNLU_UYUMU[unluler[-1]] + son  # yapacağım → yapıcam, göreceğiz → görücez
+
+    metin = _KONUSMA_GELECEK.sub(gelecek, metin)
+    for kalip, yeni in _KONUSMA:
+        def degistir(m: re.Match, yeni=yeni) -> str:
+            s = yeni(m) if callable(yeni) else m.expand(yeni)
+            return s[:1].upper() + s[1:] if m.group()[:1].isupper() else s
+        metin = kalip.sub(degistir, metin)
+    return metin
 
 
 def _scp(kaynak: str, hedef: str, sure: int = 120) -> bool:
@@ -1937,8 +1977,10 @@ class KlonSes(AzureSes):
             ses = self._klon_sesi(metin, klasor)
             sinirlar = self._tani(ses, klasor, self.konusmaci)
             # Kalite kapısı: tanınan söz anlatımla yeterince örtüşmüyorsa (sayıklama, eksik cümle) klon kullanılmaz.
-            oran = difflib.SequenceMatcher(None, _soz_norm(klon_metni(metin, self.dil), self.dil).split(),
-                                           _soz_norm(" ".join(w["k"] for w in sinirlar), self.dil).split()).ratio()
+            # Tanıma konuşma dilini yazı diline çevirebilir ("geliyo" → "geliyor"): iki yazımdan iyi olan sayılır.
+            taninan = _soz_norm(" ".join(w["k"] for w in sinirlar), self.dil).split()
+            oran = max(difflib.SequenceMatcher(None, _soz_norm(y, self.dil).split(), taninan).ratio()
+                       for y in (klon_metni(metin, self.dil), metin))
             if sinirlar and oran >= self.klon["en_az_eslesme"]:
                 print(f"klon ses kullanıldı (eşleşme {oran:.2f})", file=sys.stderr)
                 return ses, sinirlar

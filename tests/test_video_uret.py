@@ -1322,7 +1322,12 @@ class KlonSesTests(unittest.TestCase):
     def test_klon_metni_okunusu_yazar(self):
         for girdi, beklenen in (
                 ("SP'den 2 SP'ye çıktı.", "es pi'den iki es pi'ye çıktı."),
-                ('GTA VI 2026’da geliyor.', "ci ti ey altı iki bin yirmi altı'da geliyor."),
+                ('GTA VI 2026’da geliyor.', "ci ti ey altı iki bin yirmi altı'da geliyo."),
+                # Konuşma dili (Cio, 2026-12-07): ses kitap okur gibi değil, konuşur gibi okusun.
+                ('Bir şey değil, burada bakacağız.', 'Bi şey diil, burda bakıcaz.'),
+                ('Oyuncular 1 dakika bekliyorlar; geliyorum, yorum yazıyoruz.',
+                 'Oyuncular bi dakka bekliyolar; geliyorum, yorum yazıyoruz.'),
+                ('Başlayacağız, göreceğim, yiyeceğim; bir oyun, nerede?', 'Başlıycaz, görücem, yiycem; bi oyun, nerde?'),
                 ('Yama 3.4 geldi, puan 8,5.', 'Yama üç nokta dört geldi, puan sekiz virgül beş.'),
                 ('Fiyat 1.000 TL, %15 indirim.', 'Fiyat bin lira, yüzde on beş indirim.'),
                 ('CTRL+A GAME sunar.\nPS5 ve PC için.', 'Kontrol Ey Geym sunar.\npi es beş ve pi si için.'),
