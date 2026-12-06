@@ -39,6 +39,11 @@ class SaglayiciYok(RuntimeError):
     pass
 
 
+class SenaryoDuzeltmesi(ValueError):
+    """Haber geçerli, yalnız video senaryosu düzeltme istiyor. Zincir bu denemenin çıktısını yedek tutar:
+    düzeltme denemesi tutmazsa haber senaryosu düşürülerek kabul edilir (geçerli haber senaryo yüzünden kaybolmaz)."""
+
+
 def model_ayari(root, dosya=None):
     path = pathlib.Path(dosya or os.environ.get('HABER_MODELLER', 'otomasyon/modeller.json'))
     return oku(path if path.is_absolute() else root / path)
@@ -532,11 +537,6 @@ def senaryo_kokune_tasi(value):
     return value
 
 
-def otomasyon_kokune_tasi(value):
-    """Yazar 'otomasyon' bloğunu dil alanının içine koyarsa haberin kök otomasyonuna taşır.
-
-    Haberde zaten dolu bir otomasyon varsa dil içindeki kopya atılır; haberdeki değer korunur.
-    Dil alanında yalnız diller bulunmalıdır, bu yüzden taşınmayan kopya da kaldırılır.
 def tek_kaynak_blogu_onar(article, candidate):
     """Resmî olmayan keşif adayında yazarın şema hatasını modelsiz onarır (teyit_turu "kesif" gibi).
 
@@ -569,6 +569,11 @@ def tek_kaynak_blogu_onar(article, candidate):
         auto.pop(key, None)
 
 
+def otomasyon_kokune_tasi(value):
+    """Yazar 'otomasyon' bloğunu dil alanının içine koyarsa haberin kök otomasyonuna taşır.
+
+    Haberde zaten dolu bir otomasyon varsa dil içindeki kopya atılır; haberdeki değer korunur.
+    Dil alanında yalnız diller bulunmalıdır, bu yüzden taşınmayan kopya da kaldırılır.
     """
     article = value.get('haber') if isinstance(value, dict) else None
     diller = article.get('diller') if isinstance(article, dict) else None
@@ -928,6 +933,7 @@ class Hat:
         self.snapshot = None
         self.unavailable = set()
         self.zincir_ortam = False
+        self.zincir_yanit = False
         self.haber_adres = {}
         self.gorulen = self.gorulen_oku()
         self.kotalar = self.kota_oku()
@@ -938,6 +944,9 @@ class Hat:
         self.yerel_model = None
         self.yazar_saglayici = None
         self.model_zincir_hatalari = set()
+        # Doğrulayıcı, modelin bu çıktıdan sonra düzeltme hakkı kalıp kalmadığını bilir (senaryo düzeltmesi yalnız
+        # hak varsa istenir). Zincir dışından çağrılan doğrulama son deneme sayılır.
+        self.zincir_son_deneme = True
         self.saglik = ModelSaglik(self.state / 'model-saglik.json')
         self.yazar_aile = None
         self.yazar_ad = None
@@ -1214,6 +1223,8 @@ class Hat:
 
     def zincir(self, stage, models, prompt, validate, retries=1, allowed=None, yedek_aile=False):
         self.zincir_ortam = False
+        # En az bir model yanıt döndürdü mü: yanıt gelip içeriği reddedilen zincir altyapı arızası değil aday reddidir.
+        self.zincir_yanit = False
         if self.config.get('saglik_siralama'):
             models = self.saglik.sirala(models, stage)
         # yedek_aile: çağıran, yazar ailesinden denetçileri bilerek seçtiyse (denetle'nin son çaresi) aile süzgecini atlar.
@@ -1247,7 +1258,10 @@ class Hat:
                 continue
             current = prompt
             spec = dict(spec, zaman_asimi=self.cagri_suresi(stage, spec))
-            for attempt in range(min(max(retries, 0), 1) + 1):
+            attempts = min(max(retries, 0), 1) + 1
+            yedek = None
+            for attempt in range(attempts):
+                self.zincir_son_deneme = attempt == attempts - 1
                 # Yayın/git rezervi korunur: çağrı rezerve taşacaksa hiç başlatılmaz.
                 butce = self.model_butcesi()
                 if stage == 'yazar':
@@ -1264,8 +1278,10 @@ class Hat:
                 before = Anlik(self.root)
                 raw = ''
                 error = None
+                kopya = None
                 try:
                     raw = self.model(spec, current)
+                    self.zincir_yanit = True
                     oto.json_yaz(self.state / f"model-{len(self.sonuc['modeller']) + 1}.json",
                                  {'asama': stage, 'model': spec['ad'], 'cikti': raw})
                 except (ValueError, RuntimeError, OSError, TimeoutError) as exc:
@@ -1281,7 +1297,9 @@ class Hat:
                         hata('izinsiz değişiklik geri alındı: ' + ', '.join(forbidden))
                     if error:
                         raise error
-                    value = validate(model_json(raw))
+                    parsed = model_json(raw)
+                    kopya = json.loads(json.dumps(parsed))
+                    value = validate(parsed)
                     if stage == 'yazar':
                         self.yazar_saglayici = spec.get('tur')
                         self.yazar_aile = aile(spec)
@@ -1292,6 +1310,8 @@ class Hat:
                     oto.json_yaz(self.state / 'asamalar.json', self.sonuc)
                     return value
                 except (ValueError, TypeError, KeyError, RuntimeError, OSError, TimeoutError) as exc:
+                    if isinstance(exc, SenaryoDuzeltmesi) and kopya is not None:
+                        yedek = kopya
                     message = str(exc)[:1500]
                     outcome = sonuc_turu(exc)
                     self.saglik.kaydet(spec, outcome, time.monotonic() - started, stage)
@@ -1330,6 +1350,27 @@ class Hat:
                             self.unavailable.add((stage, spec['ad']))
                         break
                     current = prompt + '\nDÜZELTME: Önceki çıktın doğrulanamadı: ' + message + '\nYalnız düzeltilmiş tam JSON döndür.'
+            if yedek is not None:
+                # Bu modelin önceki çıktısında haber geçerliydi, yalnız senaryo düzeltme istiyordu; düzeltme tutmadı.
+                # Aynı çıktı son deneme kuralıyla yeniden doğrulanır: hatalı senaryo düşer, haber kabul edilir.
+                self.zincir_son_deneme = True
+                started = time.monotonic()
+                try:
+                    value = validate(yedek)
+                except (ValueError, TypeError, KeyError, RuntimeError, OSError) as exc:
+                    self.sonuc['modeller'].append({'asama': stage, 'model': spec['ad'], 'deneme': 'yedek', 'tuttu': False,
+                        'sonuc': sonuc_turu(exc), 'neden': str(exc)[:1500]})
+                else:
+                    if stage == 'yazar':
+                        self.yazar_saglayici = spec.get('tur')
+                        self.yazar_aile = aile(spec)
+                        self.yazar_ad = spec['ad']
+                    self.sonuc['modeller'].append({'asama': stage, 'model': spec['ad'], 'deneme': 'yedek', 'tuttu': True,
+                        'sonuc': 'ok', 'neden': 'önceki denemenin geçerli haberi; düzeltilemeyen senaryo düşürüldü',
+                        'sure_saniye': round(time.monotonic() - started, 2)})
+                    oto.json_yaz(self.state / 'asamalar.json', self.sonuc)
+                    return value
+        self.zincir_son_deneme = True
         return None
 
     def ele(self, candidates):
@@ -1572,6 +1613,7 @@ class Hat:
             senaryo_kokune_tasi(value)
             # Yazar otomasyon bloğunu bazen dil alanının içine koyar; kök şemaya taşınır.
             otomasyon_kokune_tasi(value)
+            tek_kaynak_blogu_onar(article, candidate)
             # Yazar tarihi bazen ISO zaman damgası verir ('2026-12-04T16:00:00+00:00'); gün kısmı alınır.
             if isinstance(article.get('tarih'), str):
                 match = re.fullmatch(r'(\d{4}-\d{2}-\d{2})(?:[T ][\d:.]+(?:Z|[+-]\d{2}:?\d{2})?)?', article['tarih'].strip())
@@ -1609,7 +1651,6 @@ class Hat:
                 article.setdefault('otomasyon', {})['resmi_veri'] = candidate['resmi_veri']
             auto = article.setdefault('otomasyon', {})
             if tarih_onarim:
-            tek_kaynak_blogu_onar(article, candidate)
                 auto['tarih_onarim'] = tarih_onarim
             auto['kaynak_metinleri'] = [{k: v for k, v in ref.items() if k in ('url', 'ad') or k.startswith('kaynak_metni')}
                                       for ref in [candidate, *candidate.get('ilgili_kaynaklar', [])] if ref.get('kaynak_metni')]
@@ -1657,15 +1698,17 @@ class Hat:
                     if errors:
                         scenario_errors[lang] = scenario_errors.get(lang, 0) + 1
                         reason = '; '.join(errors[:6])
-                        if scenario_errors[lang] == 1:
-                            # İlk hata: model bir kez düzeltir (tr dahil).
+                        if scenario_errors[lang] == 1 and not self.zincir_son_deneme:
+                            # İlk hata: model bir kez düzeltir (tr dahil); haber bu çıktıda geçerli, zincir yedek tutar.
                             pending.append(f'{lang}: {reason}')
                         else:
-                            # Tek düzeltme de tutmadıysa senaryo düşer (tr dahil); haber videosuz yayımlanır.
+                            # Tek düzeltme de tutmadıysa ya da modelin düzeltme hakkı kalmadıysa senaryo düşer
+                            # (tr dahil); geçerli haber senaryo yüzünden reddedilmez, videosuz yayımlanır.
                             path.unlink(missing_ok=True)
-                            auto.setdefault('senaryo_atlanan', {})[lang] = 'Tek düzeltme sonrası: ' + reason
+                            onek = 'Tek düzeltme sonrası: ' if scenario_errors[lang] > 1 else 'Düzeltme hakkı kalmadı: '
+                            auto.setdefault('senaryo_atlanan', {})[lang] = onek + reason
                 if pending:
-                    hata('senaryo düzeltmesi gerekli: ' + '; '.join(pending))
+                    raise SenaryoDuzeltmesi('senaryo düzeltmesi gerekli: ' + '; '.join(pending))
                 added = self.paket_kontrol([article])
                 if not added:
                     kota.append(True)
@@ -1687,13 +1730,22 @@ class Hat:
             return result['haber']
         neden = result['neden'] if result else 'yazar zinciri tükendi'
         if result is None:
-            self.model_zincir_hatalari.add('yazar')
+            self.zincir_sonucu_kaydet('yazar', candidate['baslik'])
         # Model 'atla' dediyse ya da zincir model çıktısıyla tükendiyse hatırla. Ortam hatası
         # (kota, zaman aşımı, komut yok) ve kota reddi hatırlanmaz; sonraki tur yeniden denenir.
         if not kota and (result or not self.zincir_ortam):
             self.hafiza_kaydet(url, 'al', candidate.get('on_puan'), neden, 'yazar')
         self.sonuc['atlanan'].append({'baslik': candidate['baslik'], 'neden': neden})
         return None
+
+    def zincir_sonucu_kaydet(self, stage, baslik):
+        """Sonuçsuz biten zinciri ayırır: hiç yanıt yoksa (kota, zaman aşımı, sağlayıcı yok) altyapı arızasıdır ve
+        tur kırmızı biter; yanıt gelip içerik reddedildiyse aday düzeyinde rettir, kayda geçer. İçerik reddinin
+        süreklileşmesini 'iki ardışık tur yayınsız' ve 6 saatlik yayın bekçisi uyarıları yakalar."""
+        if self.zincir_yanit:
+            self.sonuc.setdefault('icerik_reddi', []).append({'asama': stage, 'baslik': baslik})
+        else:
+            self.model_zincir_hatalari.add(stage)
 
     def denetle(self, articles):
         families = {self.haber_yazar_aile.get(x['id']) for x in articles} - {None}
@@ -1737,7 +1789,7 @@ class Hat:
                 self.sonuc['denetci_ayni_aile'] = True
         oto.json_yaz(self.state / 'denetim.json', decisions)
         if decisions is None:
-            self.model_zincir_hatalari.add('denetci')
+            self.zincir_sonucu_kaydet('denetci', ', '.join(x['id'] for x in articles))
             self.sonuc['atlanan'].extend({'id': x['id'], 'neden': 'denetçi çalışmadı; denetimsiz yayın yasak'} for x in articles)
             return []
         accepted = []

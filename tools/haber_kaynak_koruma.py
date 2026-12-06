@@ -12,28 +12,37 @@ def norm(text):
 
 
 CARPANLAR = {
-    r'bin|thousand|mil|mille|tausend|тысяч\w*': 10 ** 3,
-    r'milyon|millions?|millones|millon|milioni?|millionen|миллион\w*': 10 ** 6,
-    r'milyar|billions?|milliards?|miliardi?|milliarden|миллиард\w*': 10 ** 9,
+    # Türkçe çekim ekleri ("15 binden", "19 milyondan", "14,4 milyonluk") aynı değerdir.
+    r'bin(?:lik|den|de|e|i|in|le)?|thousand|mil|mille|tausend|тысяч\w*': 10 ** 3,
+    r'milyon\w*|millions?|millones|millon|milioni?|millionen|miljoen\w*|mio|mln|миллион\w*': 10 ** 6,
+    r'milyar\w*|billions?|bn|milliards?|miliardi?|milliarden|miljard\w*|mrd|mld|миллиард\w*': 10 ** 9,
 }
+# Çince/Japonca çarpanlar sayıya bitişik yazılır: "1.5 万" = 15,000, "1940万" = 19,400,000.
+CJK_CARPANLAR = {'千': 10 ** 3, '万': 10 ** 4, '萬': 10 ** 4, '亿': 10 ** 8, '億': 10 ** 8}
+CJK = '⺀-鿿豈-﫿＀-￯'
 
 
 def carpan_ac(match):
     number, word = match.group(1).replace(',', '.'), match.group(2)
-    factor = next(v for k, v in CARPANLAR.items() if re.fullmatch(k, word))
+    factor = CJK_CARPANLAR.get(word) or next(v for k, v in CARPANLAR.items() if re.fullmatch(k, word))
     return str(round(float(number) * factor))
 
 
 def sayilar(text):
     # Dil çevirisi binlik/ondalık ayıracı değiştirebilir; değer korunur.
     original = text
+    # "19.4M" (İngilizce kısaltma) büyük M ile milyondur; küçük "m" metre/dakika olabileceği için sayılmaz.
+    text = re.sub(r'(?<![\d.,])(\d+(?:[.,]\d{1,2})?)\s?M\b', r'\1 million', str(text))
     text = re.sub(r'\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b', r'\3-\2-\1', norm(text))
     text = re.sub(r'(\d{4}-\d{2}-\d{2})t(?=\d)', r'\1 ', text)
     # "PlayStation 5" kaynaktaki "PS5" ile aynı platformdur; sürüm rakamı ayrı sayı değildir
     # (platform iddiası PLATFORMLAR denetiminde ayrıca doğrulanır).
     text = re.sub(r'\b(?:playstation|ps)\s*([1-5])\b', r'ps\1', text)
     # "15 bin", "15 mil", "1,5 million" kaynaktaki "15,000"/"1.5 million" ile aynı değerdir.
-    text = re.sub(r'(?<![\d.,])(\d+(?:[.,]\d{1,2})?)\s*(' + '|'.join(CARPANLAR) + r')(?!\w)', carpan_ac, text)
+    text = re.sub(r'(?<![\d.,])(\d+(?:[.,]\d{1,2})?)\s*(' + '|'.join(CARPANLAR) + r')\.?(?!\w)', carpan_ac, text)
+    text = re.sub(r'(?<![\d.,])(\d+(?:[.,]\d{1,2})?)\s*([' + ''.join(CJK_CARPANLAR) + '])', carpan_ac, text)
+    # Çince metinde sayı yazıya bitişiktir ("达19,436,387人"); CJK harfi sayının parçası değil, sınırıdır.
+    text = re.sub('(?<=[' + CJK + r'])(?=\d)|(?<=\d)(?=[' + CJK + '])', ' ', text)
     # Fransızca/İsveççe binlik ayıracı boşluktur: "15 000" = 15,000.
     text = re.sub(r'(?<![\d.,])\d{1,3}(?: \d{3})+(?![.,]?\d)', lambda m: m.group(0).replace(' ', ''), text)
     found = set()
@@ -210,6 +219,26 @@ def buyuk_harfli_kelimeler(text):
             if not cumle_basi_mi(text, m.start())}
 
 
+def sadik_yuvarlama(value, source_numbers):
+    """"19.4 million" kaynaktaki 19,436,387'nin sadık yuvarlamasıdır; yeni bir olgu değildir.
+
+    Yalnız büyük sayılarda (>= 10,000), en az iki anlamlı basamakla ve kaynaktaki daha kesin bir
+    sayının doğru yuvarlaması olarak kabul edilir: "20 million" (tek basamak) ya da "19.5 million"
+    (yanlış yuvarlama) kaynakta olmayan sayıdır."""
+    if not value.isdigit() or int(value) < 10_000:
+        return False
+    digits = value.rstrip('0')
+    zeros = len(value) - len(digits)
+    if len(digits) < 2 or not zeros:
+        return False
+    step = 10 ** zeros
+    for other in source_numbers:
+        if other.isdigit() and len(other.rstrip('0')) > len(digits) and \
+                (int(other) + step // 2) // step * step == int(value):
+            return True
+    return False
+
+
 def denetle(article, candidate):
     source = kaynak_metni(candidate)
     canonical = norm(source)
@@ -219,7 +248,8 @@ def denetle(article, candidate):
     output = '\n'.join(texts.values()) + '\n' + str(article.get('oyun', ''))
     output += '\n' + ' '.join(article.get('platform', []))
     errors = []
-    extra_numbers = sayilar(output) - sayilar(source)
+    source_numbers = sayilar(source)
+    extra_numbers = {n for n in sayilar(output) - source_numbers if not sadik_yuvarlama(n, source_numbers)}
     if extra_numbers:
         errors.append('kaynakta olmayan sayı/tarih/fiyat: ' + ', '.join(sorted(extra_numbers)[:12]))
     if fiyatlar(output) - fiyatlar(source):
@@ -263,6 +293,13 @@ def denetle(article, candidate):
         if re.fullmatch(r'[A-Z][a-z]+[A-Z][A-Za-z0-9]*', name) and len(n) >= 6 and \
                 n in re.sub(r"[\s:’'.-]+", '', canonical):
             continue
+        # Tireli bileşik ("Emmy-winning" ← kaynakta "Emmy-award winning"): küçük harfli parça sıradan
+        # sözcüktür; büyük harfli her parça kaynakta geçiyorsa yeni bir ad yoktur.
+        if '-' in name:
+            proper = [norm(p) for p in name.split('-') if p[:1].isupper()]
+            if proper and all(p in GENEL or re.search(r'\b' + re.escape(p) + r"(?:s|es|[’']s)?\b", canonical)
+                              for p in proper):
+                continue
         # Platformun resmî adı ile kısa adı eşdeğerdir.
         if any(re.fullmatch(pattern, n) and re.search(pattern, canonical) for pattern in PLATFORMLAR.values()):
             continue

@@ -16,6 +16,17 @@ class OyunAdi(unittest.TestCase):
         self.assertTrue(oa.gecer("ARK'ta Turkey Trial etkinliği başlıyor", "ARK: Survival Ascended"))
         self.assertTrue(oa.gecer("Zelda: Ocarina of Time kartları", "The Legend of Zelda: Ocarina of Time"))
 
+    def test_cok_sozcuklu_kisa_takma_ad_ardisik_sozcuk_olarak_gecer(self):
+        # Gerçek tur (2026-12-06 21:58 UTC): ultra'nın "GTA 6: Brian Heder'in ses oyuncusu..." başlıkları
+        # "başlıkta oyun adı (Grand Theft Auto VI) geçmiyor" diye reddedildi; "GTA 6" ayrı iki sözcüktür.
+        gercek = oa.takma_adlar(pathlib.Path(__file__).resolve().parents[1])
+        self.assertTrue(oa.gecer("GTA 6: Brian Heder'in ses oyuncusu 15.000 replik kaydetti", "Grand Theft Auto VI", gercek))
+        self.assertTrue(oa.gecer("Rumor: GTA 6's Brian Heder Recorded 15,000 Dialogue Lines", "Grand Theft Auto VI", gercek))
+        self.assertTrue(oa.gecer("Gerucht: GTA 6 nam 15.000 regels op", "Grand Theft Auto VI", gercek))
+        self.assertTrue(oa.gecer("GTA 6'nın yeni fragmanı yayında", "GTA VI", TAKMA))
+        # Sözcükler ayrı yerlerde geçiyorsa oyun adı sayılmaz.
+        self.assertFalse(oa.gecer("GTA Online'a 6 yeni araç geldi", "Grand Theft Auto VI", gercek))
+
     def test_oyun_adi_gecmeyen_baslik(self):
         self.assertFalse(oa.gecer("Yeni güncelleme görev ve görüntü hatalarını düzeltiyor", "The Seven Deadly Sins: Origin"))
         self.assertFalse(oa.gecer("Avrupa kruvazörleri erken erişimde", "World of Warships"))

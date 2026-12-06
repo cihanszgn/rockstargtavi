@@ -93,6 +93,23 @@ def uyari(state, since=0):
     return key, (title + '.\n' + '\n'.join(dict.fromkeys(reasons)))[:3400]
 
 
+def calisma_kaniti(state, since=0):
+    """Bu çalıştırmanın turu gerçekten iş gördü mü: yayın commit'i ya da yazar/denetçi modelinden geçerli sonuç.
+
+    Sarmalayıcı kırmızı alarmı yalnız bu kanıtla kapatır ("yeniden çalışıyor"). Yazar hiç çalışmadan biten
+    hatasız tur (aday yok, hepsi hafızada, kilit meşgulken başka turun sonucu) alarm durumunu değiştirmez;
+    yoksa her arızalı saatin arkasından sahte yeşil gelir (2026-12-06 kırmızı/yeşil salınımı)."""
+    path = state / 'sonuc.json'
+    if not path.exists() or path.stat().st_mtime < since:
+        return False
+    result = oku(path, {})
+    if not isinstance(result, dict) or result.get('deneme') or result.get('hata'):
+        return False
+    return bool(result.get('commit')) or any(
+        isinstance(x, dict) and x.get('tuttu') and x.get('asama') in ('yazar', 'denetci')
+        for x in result.get('modeller', []))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--repo', type=pathlib.Path, default=pathlib.Path.cwd())
@@ -101,6 +118,7 @@ def main():
     parser.add_argument('--uyari', action='store_true')
     parser.add_argument('--baslangic', type=float, default=0)
     parser.add_argument('--uyari-kaydet')
+    parser.add_argument('--kanit', action='store_true', help='turun iş gördüğü kanıtlandıysa 1, değilse 0 yazar')
     args = parser.parse_args()
     state = args.repo / '.git/haber-oto'
     if args.kilit_kurtar:
@@ -111,6 +129,8 @@ def main():
         value = uyari(state, args.baslangic)
         if value:
             print(value[0] + '\t' + value[1].replace('\n', ' | '))
+    if args.kanit:
+        print(1 if calisma_kaniti(state, args.baslangic) else 0)
     if args.uyari_kaydet:
         (state / 'uyari-durum.json').write_text(json.dumps({'son_seri': args.uyari_kaydet}), encoding='utf-8')
 

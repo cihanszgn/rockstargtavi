@@ -1528,6 +1528,48 @@ class SenaryoOnarTests(unittest.TestCase):
             v.senaryo_hazirla(onarilan, haber(), 'tr')
         self.assertTrue(any('"77" sayısı haber metninde yok' in e for e in ctx.exception.hatalar))
 
+    def test_tasan_ust_etiket_ve_kart_basligi_olgusuz_etiketle_degisir(self):
+        # Gerçek tur (2026-12-06 21:58 UTC, super-vl): "ust_etiket: en çok 32 karakter (59)", "2 satıra taşıyor",
+        # "alt_kart.baslik: en çok 26 karakter (30)". Kısaltma anlamı değiştirebilir ("... İDDİASI" düşer);
+        # onun yerine olgu taşımayan etiket (oyunun adı, sığmazsa site etiketi) konur.
+        sen = senaryo()
+        sen['sahneler'][0]['veri']['ust_etiket'] = 'Ornek Oyun ikinci sezon yaması bütün platformlarda iddiası'
+        sen['sahneler'][2]['alt_kart']['baslik'] = 'TÜFEĞİN HASARINDA BÜYÜK DÜŞÜŞ'
+        sen['sahneler'][3]['alt_kart']['alt'] = 'PC VE PLAYSTATION İÇİN AYNI GÜN BİRLİKTE GELİYOR'
+        self.assertTrue(hatalar(sen))
+        onarilan, notlar = self._onar(sen)
+        self.assertEqual(onarilan['sahneler'][0]['veri']['ust_etiket'], 'ORNEK OYUN')
+        self.assertEqual(onarilan['sahneler'][2]['alt_kart']['baslik'], 'ORNEK OYUN')
+        self.assertEqual(onarilan['sahneler'][3]['alt_kart']['alt'], 'CTRL+A GAME')
+        self.assertTrue(any('ust_etiket' in n for n in notlar))
+        self.assertTrue(any('alt_kart.baslik' in n for n in notlar))
+        v.senaryo_hazirla(onarilan, haber(), 'tr')
+
+    def test_sigmayan_oyun_adi_yerine_site_etiketi(self):
+        h = haber()
+        h['oyun'] = 'Ornek Oyun Uzun Adlı Genişletilmiş Sürüm Koleksiyonu'
+        sen = senaryo()
+        sen['sahneler'][0]['veri']['ust_etiket'] = 'x' * 40
+        onarilan, _ = self._onar(sen, h)
+        self.assertEqual(onarilan['sahneler'][0]['veri']['ust_etiket'], 'CTRL+A GAME')
+
+    def test_sigan_etiket_degismez(self):
+        sen = senaryo()
+        onarilan, notlar = self._onar(sen)
+        self.assertEqual(onarilan['sahneler'][0]['veri']['ust_etiket'], '2. sezon')
+        self.assertEqual(notlar, [])
+
+    def test_site_adi_olmayan_kapanisa_dilin_kapanis_cumlesi_eklenir(self):
+        # Gerçek tur: "sahneler[3].anlatim: kapanış anlatımı sitenin adını söylemeli". Sabit cümle eklenir, olgu eklenmez.
+        sen = senaryo()
+        sen['sahneler'][-1]['anlatim'] = 'Bütün yama notları ve ayrıntılar sitemizde.'
+        self.assertTrue(hatalar(sen))
+        onarilan, notlar = self._onar(sen)
+        self.assertEqual(onarilan['sahneler'][-1]['anlatim'],
+                         'Bütün yama notları ve ayrıntılar sitemizde. ' + v.kapanis_cumlesi('tr'))
+        self.assertTrue(any('kapanış' in n for n in notlar))
+        v.senaryo_hazirla(onarilan, haber(), 'tr')
+
     def test_onarim_girdiyi_degistirmez(self):
         sen = senaryo()
         sen['sahneler'][0]['veri']['tuslar'] = ['ABCD']

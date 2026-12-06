@@ -1034,6 +1034,26 @@ def _hatasiz(haber: dict, dil: str, denetle) -> bool:
     return not D.hatalar
 
 
+SITE_ETIKETI = "CTRL+A GAME"
+
+
+def _ust_etiket_denetle(D: Denetci, metin: str) -> None:
+    D.metin({"ust_etiket": metin}, "ust_etiket", "y", 32, alan="baslik.ust_etiket", buyuk=True)
+
+
+def _kart_alani_denetle(D: Denetci, alan: str, metin: str) -> None:
+    _alt_kart(D, {"simge": "haber", "baslik": "A", "alt": "A", alan: metin}, "y")
+
+
+def _olgusuz_etiket(haber: dict, dil: str, denetle, oyun: bool = True) -> str | None:
+    """Ölçüye sığan, olgu taşımayan ilk etiket: oyunun adı (oyun=True ise), sonra site etiketi; sığan yoksa None."""
+    adaylar = [tr_upper(_bosluk(str(haber.get("oyun") or "")), dil)] if oyun else []
+    for aday in [*adaylar, SITE_ETIKETI]:
+        if aday and _hatasiz(haber, dil, lambda D, a=aday: denetle(D, a)):
+            return aday
+    return None
+
+
 def senaryo_onar(senaryo, haber: dict, dil: str) -> tuple[dict, list[str]]:
     """Yazarın kusurlu senaryosunu modelsiz onarır. Yalnız şu kusurlar ele alınır: bilinmeyen veri alanı,
     geçersiz başlık tuşları (varsayılana döner), anlatımda geçmeyen tetik (tetik kaldırılır), haberin
@@ -1067,6 +1087,26 @@ def senaryo_onar(senaryo, haber: dict, dil: str) -> tuple[dict, list[str]]:
                         haber, dil, lambda D, o=oge: _tetik(D, o, "y", kel)):
                     notlar.append(f"{ad}: \"{oge['tetik']}\" anlatımda geçmiyor, tetik kaldırıldı")
                     del oge["tetik"]
+        # Taşan/ölçüye uymayan etiket kısaltılmaz (kısaltma "... İDDİASI" gibi anlam taşıyan sözcüğü düşürebilir);
+        # olgu taşımayan etiketle değiştirilir: oyunun adı, o da sığmazsa site etiketi.
+        if sablon == "baslik" and isinstance(veri.get("ust_etiket"), str) and not _hatasiz(
+                haber, dil, lambda D, m=veri["ust_etiket"]: _ust_etiket_denetle(D, m)):
+            yeni = _olgusuz_etiket(haber, dil, _ust_etiket_denetle)
+            if yeni:
+                notlar.append(f"{ad}: ust_etiket ölçüye uymuyor, \"{yeni}\" kullanıldı")
+                veri["ust_etiket"] = yeni
+        kart = s.get("alt_kart")
+        for alan in ("baslik", "alt") if isinstance(kart, dict) else ():
+            if isinstance(kart.get(alan), str) and not _hatasiz(
+                    haber, dil, lambda D, m=kart[alan], a=alan: _kart_alani_denetle(D, a, m)):
+                yeni = _olgusuz_etiket(haber, dil, lambda D, m, a=alan: _kart_alani_denetle(D, a, m),
+                                       oyun=alan == "baslik")
+                if yeni:
+                    notlar.append(f"{ad}: alt_kart.{alan} ölçüye uymuyor, \"{yeni}\" kullanıldı")
+                    kart[alan] = yeni
+        if i == len(cikti["sahneler"]) - 1 and sablon == "kapanis" and not site_adi_var(s["anlatim"]):
+            s["anlatim"] = f"{s['anlatim'].rstrip()} {kapanis_cumlesi(dil)}"
+            notlar.append(f"{ad}: kapanış anlatımında site adı yoktu, dilin kapanış cümlesi eklendi")
         if sablon != "platform":
             continue
         pl = veri.get("platformlar", haber_pl)

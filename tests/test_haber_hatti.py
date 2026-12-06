@@ -530,6 +530,43 @@ class HatTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, expected):
                 koruma.denetle({'diller': {'en': {'metin': text}}}, candidate)
 
+    def test_cjk_and_suffixed_multipliers_and_faithful_rounding_are_source_numbers(self):
+        # Gerçek tur (2026-12-06 21:58 UTC, Fortnite/Drake): kaynak "19 million" ve "19,436,387" diyor.
+        # Yazarlar tr "19,4 milyondan", nl "19,4 miljoen", de "19,4 Mio.", en "19.4M", zh "1940 万"/"19,436,387人"
+        # yazdı; hepsi kaynakta olmayan sayı sayılıp makale düştü.
+        candidate = {'kaynak_metni': "Fortnite has broken a world record after an unbelievable 19 million players joined "
+                                     "Drake's Out of Time concert. It alone is around 5 million more than Fortnite's "
+                                     "all-time peak from 2024. A whopping 19,436,387 players were on Fortnite."}
+        koruma.denetle({'diller': {
+            'tr': {'metin': "Fortnite, Drake'nin konseriyle 19,4 milyondan fazla oyuncuya ulaştı; 19 milyonluk rekor."},
+            'nl': {'metin': 'Meer dan 19,4 miljoen spelers, 19 miljoen bij het concert.'},
+            'de': {'metin': 'Rekord mit 19,4 Mio. Spielern.'},
+            'en': {'metin': 'The concert drew 19.4M players, or 19.4 million at peak.'},
+            'zh': {'metin': 'Fortnite 与 Drake 演唱会创下 1940 万玩家纪录，超过 1900 万名玩家，峰值达19,436,387人。'}}},
+            candidate)
+        # Gerçek uydurma (aynı tur, ultra): kaynak 2024 zirvesinin sayısını vermiyor; "14,4 milyon" reddedilir.
+        # Yuvarlama yalnız kaynaktaki sayının sadık yuvarlamasıdır: tek anlamlı basamak ("20 million") ya da
+        # yanlış yuvarlama ("19.5 million") kabul edilmez.
+        for text, expected in (('Fortnite 2024 zirvesi 14,4 milyonluk rekordu.', '14400000'),
+                               ('The concert drew 20 million players.', '20000000'),
+                               ('The concert drew 19.5 million players.', '19500000'),
+                               ('Fortnite 演唱会吸引 2 万名玩家。', '20000')):
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'hallucination-reject.*' + expected):
+                koruma.denetle({'diller': {'en': {'metin': text}}}, candidate)
+
+    def test_cjk_wan_and_hyphenated_award_word_match_source(self):
+        # Gerçek tur (2026-12-06 21:58 UTC, GTA 6/Brian): zh "1.5 万句" (= 15,000) "1.5" sayıldı,
+        # en "Emmy-winning" kaynakta "Emmy-award winning" olduğu hâlde uydurma ad sayıldı.
+        candidate = {'kaynak_metni': 'Emmy-award winning actor Stephen Root, the voice of Brian Heder in GTA 6, '
+                                     'says he recorded 15,000 lines of ADR.'}
+        koruma.denetle({'diller': {
+            'zh': {'metin': '艾美奖得主 Stephen Root 为 GTA 6 中的 Brian Heder 录制了 1.5 万句 ADR 台词，即1.5万行对话。'},
+            'en': {'metin': 'Emmy-winning actor Stephen Root recorded 15,000 lines of ADR for GTA 6.'}}}, candidate)
+        for text, expected in (('The Oscar-winning actor Stephen Root recorded 15,000 lines.', 'özel ad: Oscar-winning'),
+                               ('Stephen Root 录制了 2 万句台词。', '20000')):
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'hallucination-reject.*' + expected):
+                koruma.denetle({'diller': {'en': {'metin': text}}}, candidate)
+
     def test_month_alias_inside_other_words_is_not_a_month(self):
         # Gerçek aday çıktıları: "maintenant" (şimdi) ve "maison" (ev) "mai" (Mayıs) öneki sayılıp
         # hem "may" hem fazladan "5" olarak reddediliyordu. Kaynakta Mayıs yok.
@@ -1245,7 +1282,7 @@ class HatTests(unittest.TestCase):
         self.assertEqual(self.hat.sonuc['sayfa_deneme'], 8)
 
     def _scenario_writer(self, failed_lang=None, missing_lang=None, fix_on_retry=False, tarih_eki='', sarmal=False,
-                         tr_kusur=None):
+                         tr_kusur=None, yanitlar=None):
         oid = 'r6-siege-operation-vital-signal-duyuruldu-2026-11-15'
         now = datetime(2026, 11, 16, 14, tzinfo=timezone.utc)
         article = next(x for x in h.oku(h.ROOT / 'data/icerik.json') if x['id'] == oid)
@@ -1276,6 +1313,10 @@ class HatTests(unittest.TestCase):
         validate = lambda xs: h.oto.hazirla([], xs, now=now, senaryo_klasoru=self.root / 'video/senaryo')[1]
         # fix_on_retry: ilk yanıt hatalı, düzeltme turunda doğru senaryolar gelir.
         replies = {'side_effect': [json.dumps(bad), json.dumps(good)]} if fix_on_retry else {'return_value': json.dumps(bad)}
+        if yanitlar:
+            # yanitlar: sırayla model yanıtları; 'bad'/'good' yukarıdaki çıktılar, diğerleri ham metin.
+            replies = {'side_effect': [json.dumps({'bad': bad, 'good': good}[y]) if y in ('bad', 'good') else y
+                                       for y in yanitlar]}
         with patch.object(self.hat, 'prompt', return_value='write'), \
                 patch.object(self.hat, 'model', **replies) as model, \
                 patch.object(self.hat, 'paket_kontrol', side_effect=validate):
@@ -1345,6 +1386,58 @@ class HatTests(unittest.TestCase):
         self.assertNotIn('tr', result['otomasyon'].get('senaryo_atlanan', {}))
         yazilan = json.loads((self.root / f'video/senaryo/{oid}-tr.json').read_text(encoding='utf-8'))
         self.assertNotIn('gizli_alan', yazilan['sahneler'][0]['veri'])
+
+    def test_scenario_error_on_models_last_attempt_drops_scenario_not_article(self):
+        # Gerçek tur (2026-12-06 21:58 UTC, super-vl): 1. deneme haber hatası, 2. (son) denemede haber geçerli,
+        # yalnız tr senaryosunda mekanik hata vardı. Eski kod "senaryo düzeltmesi gerekli" deyip geçerli haberi attı.
+        result, count, oid = self._scenario_writer(failed_lang='tr', yanitlar=['bozuk yanıt', 'bad'])
+        self.assertIsNotNone(result)
+        self.assertEqual(count, 2)
+        self.assertIn('tr', result['otomasyon']['senaryo_atlanan'])
+        self.assertFalse((self.root / f'video/senaryo/{oid}-tr.json').exists())
+        for lang in ('en', 'es', 'fr'):
+            self.assertTrue((self.root / f'video/senaryo/{oid}-{lang}.json').exists())
+
+    def test_valid_article_from_first_attempt_survives_failed_scenario_correction(self):
+        # 1. denemede haber geçerli, yalnız senaryo hatalı -> düzeltme istenir; düzeltme denemesi bozuk gelirse
+        # ilk denemenin geçerli haberi senaryosu düşürülerek kabul edilir (model zinciri tükenmez).
+        result, count, oid = self._scenario_writer(failed_lang='tr', yanitlar=['bad', 'bozuk yanıt'])
+        self.assertIsNotNone(result)
+        self.assertEqual(count, 2)
+        self.assertIn('tr', result['otomasyon']['senaryo_atlanan'])
+        self.assertFalse((self.root / f'video/senaryo/{oid}-tr.json').exists())
+        self.assertTrue((self.root / f'video/senaryo/{oid}-en.json').exists())
+        self.assertNotIn('yazar', self.hat.model_zincir_hatalari)
+
+    def test_writer_chain_exhausted_only_by_content_rejections_is_a_candidate_skip_not_a_chain_failure(self):
+        # 2026-12-07 arızası: modeller yanıt verdi ama aday içeriği doğrulanamadı; tur "model zinciri geçerli sonuç
+        # üretmedi" diye kırmızı bitiyordu. Yanıt gelen zincir altyapı arızası değildir; aday atlanır, kayda geçer.
+        self.hat.config['yazar'] = [{'ad': 'writer'}, {'ad': 'writer-2'}]
+        candidate = dict(self._aday(0, 'Sezon'), kaynak_metni='verified ' * 80)
+        with patch.object(self.hat, 'prompt', return_value='write'), \
+                patch.object(self.hat, 'model', return_value='bozuk yanıt') as model:
+            self.assertIsNone(self.hat.yaz(candidate))
+        self.assertEqual(model.call_count, 4)
+        self.assertNotIn('yazar', self.hat.model_zincir_hatalari)
+        self.assertEqual([x['asama'] for x in self.hat.sonuc['icerik_reddi']], ['yazar'])
+        self.assertEqual(self.hat.sonuc['icerik_reddi'][0]['baslik'], candidate['baslik'])
+
+    def test_writer_chain_without_any_model_response_stays_a_chain_failure(self):
+        self.hat.config['yazar'] = [{'ad': 'writer'}, {'ad': 'writer-2'}]
+        candidate = dict(self._aday(0, 'Sezon'), kaynak_metni='verified ' * 80)
+        with patch.object(self.hat, 'prompt', return_value='write'), \
+                patch.object(self.hat, 'model', side_effect=TimeoutError('zaman aşımı')):
+            self.assertIsNone(self.hat.yaz(candidate))
+        self.assertIn('yazar', self.hat.model_zincir_hatalari)
+        self.assertNotIn('icerik_reddi', self.hat.sonuc)
+
+    def test_auditor_chain_exhausted_only_by_invalid_answers_is_not_a_chain_failure(self):
+        self.hat.config['denetci'] = [{'ad': 'auditor', 'aile': 'step'}]
+        with patch.object(self.hat, 'model', return_value='{"kararlar": []}'), \
+                patch.object(self.hat, 'prompt', return_value='audit'):
+            self.assertEqual(self.hat.denetle([{'id': 'a', 'otomasyon': {'hype': 3}}]), [])
+        self.assertNotIn('denetci', self.hat.model_zincir_hatalari)
+        self.assertEqual([x['asama'] for x in self.hat.sonuc['icerik_reddi']], ['denetci'])
 
     def test_turkish_failure_fixed_after_one_correction_uses_normal_path(self):
         result, count, oid = self._scenario_writer(failed_lang='tr', fix_on_retry=True)

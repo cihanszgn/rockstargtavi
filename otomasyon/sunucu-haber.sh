@@ -33,11 +33,18 @@ bildir() {
   http=$(curl -s --max-time 20 -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' --data @"$H/calisma/hat-bildirim.json" "$(cat "$H/.bildirim-adresi")") || return 1
   [[ "$http" = 2* ]]
 }
+# KANIT=1: tur yayın yaptı ya da yazar/denetçi geçerli sonuç üretti (haber_sunucu.py --kanit). Kırmızı alarm
+# yalnız kanıtlı başarıyla kapanır; kanıtsız hatasız tur önceki durumu korur (sahte yeşil ve salınım olmaz).
+KANIT=0
 bitir() {
   local kod=$1 ileti=$2 onceki
   onceki=$(cut -d' ' -f3 "$SON" 2>/dev/null || true)
   yaz "bitti kod=$kod $ileti"
   if [ "$DENEME" = 0 ]; then
+    if [ "$kod" = 0 ] && [ "$KANIT" != 1 ] && [ -n "$onceki" ] && [ "$onceki" != 'kod=0' ]; then
+      yaz "çalışma kanıtı yok (yayın/yazar sonucu yok); alarm durumu korunuyor: $onceki"
+      exit 0
+    fi
     printf '%s kod=%s %s\n' "$(date '+%F %T')" "$kod" "$ileti" > "$SON"
     if [ "$OZEL_UYARI" = 0 ] && [ "$kod" != 0 ] && [ "$onceki" != "kod=$kod" ]; then
       bildir "🔴 Site otomasyonu (saatlik hat) çalışamadı: $ileti" || yaz "bildirim gönderilemedi"
@@ -46,6 +53,11 @@ bitir() {
     fi
   fi
   exit "$kod"
+}
+# Tur hiç çalışmadan çıkış (nabız atlaması, ortak kilit meşgul): durum dosyası ve bildirim değişmez.
+notr() {
+  yaz "atlandı: $1"
+  exit 0
 }
 # Sessiz arıza bekçisi. Nabız nedeniyle tur atlansa bile her çağrıda çalışır (atlama
 # bildirimsiz hata sessizliğinin kaynağıydı). Yalnız DURUM DEĞİŞİNCE mesaj gider; mesaj
@@ -77,10 +89,10 @@ if [ "$IZLE_DENEME" = 1 ]; then
 fi
 izle
 if [ "$NABIZ" = 1 ] && NABIZ_DURUM=$(py tools/haber_hatti.py --nabiz-kontrol "$PC_NABIZ" --pc-sonuc "$PC_SONUC"); then
-  bitir 0 'bilgisayar çalışıyor; nabız 50 dakikadan yeni ve son turu hatasız, sunucu atlandı'
+  notr 'bilgisayar çalışıyor; nabız 50 dakikadan yeni ve son turu hatasız, sunucu atlandı'
 fi
 exec 9>"$H/calisma.kilit"
-flock -n 9 || bitir 0 'günlük/saatlik ortak çalışma kilidi meşgul'
+flock -n 9 || notr 'günlük/saatlik ortak çalışma kilidi meşgul'
 if [ "$NABIZ_DURUM" = hatali ]; then NEDEN='bilgisayarın son turu hatayla bitti, yedek devrede'; else NEDEN='bilgisayar nabzı eski veya denemede devre dışı'; fi
 yaz "tur başladı deneme=$DENEME; $NEDEN"
 [ -s "$H/.haber.env" ] && { set -a; . "$H/.haber.env"; set +a; }
@@ -139,5 +151,6 @@ PY
 if [ "$DENEME" = 0 ]; then
   COMMIT=$(py -c 'import json; print(json.load(open(".git/haber-oto/sonuc.json",encoding="utf-8")).get("commit") or "")')
   if [ -n "$COMMIT" ]; then bildir "📰 Yeni haber yayında: $OZET" || yaz 'yayın bildirimi gönderilemedi'; fi
+  KANIT=$(py tools/haber_sunucu.py --kanit --baslangic "$BASLANGIC" 2>>"$LOG") || KANIT=0
 fi
 bitir 0 "$OZET; günlük: $RUN"

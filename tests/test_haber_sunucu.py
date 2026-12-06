@@ -1,6 +1,8 @@
 import json
 import os
 import pathlib
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -67,6 +69,70 @@ class SunucuTests(unittest.TestCase):
         h.oto.json_yaz(state / 'sonuc.json', result)
         self.assertIn('İki ardışık', sunucu.uyari(state)[1])
         self.assertIsNone(sunucu.uyari(state, since=time.time() + 10))
+
+    def test_success_evidence_requires_a_publication_or_a_valid_writer_or_auditor_result(self):
+        state = self.hat.state
+        self.assertFalse(sunucu.calisma_kaniti(state))  # sonuç dosyası yok
+        bos = {'hata': None, 'commit': None, 'modeller': [{'asama': 'eleme', 'model': 'm', 'tuttu': True}]}
+        h.oto.json_yaz(state / 'sonuc.json', bos)
+        self.assertFalse(sunucu.calisma_kaniti(state))  # yalnız eleme: yazarın çalıştığı kanıtlanmadı
+        for result in ({**bos, 'commit': 'abc'},
+                       {**bos, 'modeller': [{'asama': 'yazar', 'model': 'm', 'tuttu': True}]},
+                       {**bos, 'modeller': [{'asama': 'denetci', 'model': 'm', 'tuttu': True}]}):
+            h.oto.json_yaz(state / 'sonuc.json', result)
+            self.assertTrue(sunucu.calisma_kaniti(state))
+        self.assertFalse(sunucu.calisma_kaniti(state, since=time.time() + 10))  # başka turun eski sonucu
+        h.oto.json_yaz(state / 'sonuc.json', {**bos, 'commit': 'abc', 'hata': 'x'})
+        self.assertFalse(sunucu.calisma_kaniti(state))
+        h.oto.json_yaz(state / 'sonuc.json', {**bos, 'commit': 'abc', 'deneme': True})
+        self.assertFalse(sunucu.calisma_kaniti(state))
+
+    def _durum_kabugu(self, onceki, komut, kanit='0'):
+        """Sarmalayıcının bitir/notr işlevlerini sahte bildirimle çalıştırır: (çıkış kodu, bildirimler, durum dosyası)."""
+        bash = shutil.which('bash')
+        if not bash:
+            self.skipTest('bash yok')
+        script = (h.ROOT / 'otomasyon/sunucu-haber.sh').read_text(encoding='utf-8')
+        funcs = re.findall(r'^(?:bitir|notr)\(\) \{\n.*?^\}\n', script, re.M | re.S)
+        self.assertEqual(len(funcs), 2)
+        son, log = self.root / 'son.txt', self.root / 'log.txt'
+        son.unlink(missing_ok=True)
+        if onceki:
+            son.write_text(f'2026-12-07 01:00:00 {onceki} önceki ileti\n', encoding='utf-8')
+        prog = (f'DENEME=0; OZEL_UYARI=0; KANIT={kanit}; SON="$1"; LOG="$2"\n'
+                'yaz() { echo "$*" >> "$LOG"; }\nbildir() { echo "BILDIR $1"; }\n' + ''.join(funcs) + komut)
+        r = subprocess.run([bash, '-c', prog, 'x', son.as_posix(), log.as_posix()],
+                           capture_output=True, text=True, encoding='utf-8')
+        return r.returncode, [x for x in r.stdout.splitlines() if x.startswith('BILDIR')], \
+            son.read_text(encoding='utf-8') if son.exists() else ''
+
+    def test_wrapper_alarm_state_changes_only_on_real_outcomes(self):
+        # 2026-12-06 arızası: kırmızıdan sonra yazar çalışmadan biten 15 sn'lik tur (ya da nabız atlaması) yeşil
+        # "yeniden çalışıyor" gönderiyor, sonraki arıza yeniden kırmızı: saatlik kırmızı/yeşil salınımı.
+        kod, mesaj, son = self._durum_kabugu('kod=1', "bitir 0 'aday=5 onay=0 commit=None'")
+        self.assertEqual((kod, mesaj), (0, []))
+        self.assertIn('kod=1 önceki ileti', son)  # kanıtsız başarı alarm durumunu kapatmaz
+        kod, mesaj, son = self._durum_kabugu('kod=1', "notr 'nabız taze, sunucu atlandı'")
+        self.assertEqual((kod, mesaj), (0, []))
+        self.assertIn('kod=1 önceki ileti', son)  # atlanan tur durum değiştirmez
+        kod, mesaj, son = self._durum_kabugu('kod=1', "bitir 0 'commit=abc'", kanit='1')
+        self.assertEqual(len(mesaj), 1)
+        self.assertIn('yeniden çalışıyor', mesaj[0])
+        self.assertIn('kod=0 commit=abc', son)
+        kod, mesaj, son = self._durum_kabugu('kod=0', "bitir 1 'hat hata verdi'")
+        self.assertEqual(kod, 1)
+        self.assertIn('🔴', mesaj[0])
+        kod, mesaj, son = self._durum_kabugu('kod=1', "bitir 1 'hat hata verdi'")
+        self.assertEqual((kod, mesaj), (1, []))  # aynı arıza saatlik tekrar edilmez
+        kod, mesaj, son = self._durum_kabugu('kod=0', "bitir 0 'aday=5 onay=0 commit=None'")
+        self.assertEqual((kod, mesaj), (0, []))
+        self.assertIn('kod=0 aday=5', son)
+
+    def test_wrapper_skips_never_touch_alarm_state(self):
+        script = (h.ROOT / 'otomasyon/sunucu-haber.sh').read_text(encoding='utf-8')
+        self.assertEqual(script.count('bitir 0 '), 1)  # yalnız gerçekten tamamlanan tur başarı yazar
+        self.assertIn("|| notr 'günlük/saatlik ortak çalışma kilidi meşgul'", script)
+        self.assertLess(script.index('--kanit --baslangic'), script.index('bitir 0 "$OZET'))
 
     def test_runner_git_timeout_and_recovery_precede_pull(self):
         script = (h.ROOT / 'otomasyon/sunucu-haber.sh').read_text(encoding='utf-8')

@@ -60,7 +60,8 @@ def gecer(baslik: str, oyun: str, takma: dict[str, list[str]] | None = None) -> 
     """Başlık oyunu tanıtıyor mu: tam ad, bilinen takma ad ya da adın önemli sözcüklerinin en az yarısı."""
     if not (oyun or "").strip():
         return True
-    b_soz, b_bit = set(_sozcukler(baslik)), _bitisik(baslik)
+    b_liste = _sozcukler(baslik)
+    b_soz, b_bit = set(b_liste), _bitisik(baslik)
     adlar = [oyun, *((takma or {}).get(_bitisik(oyun)) or [])]
     for ad in adlar:
         bit = _bitisik(ad)
@@ -68,6 +69,10 @@ def gecer(baslik: str, oyun: str, takma: dict[str, list[str]] | None = None) -> 
             continue
         # kısa takma ad (CS2, KO) yalnız ayrı sözcük olarak sayılır; uzun ad bitişik aramayla da bulunur
         if (len(bit) >= 5 and bit in b_bit) or bit in b_soz:
+            return True
+        # çok sözcüklü kısa takma ad ("GTA 6") başlıkta ardışık sözcükler olarak geçer
+        a_liste = _sozcukler(ad)
+        if len(a_liste) > 1 and any(b_liste[i:i + len(a_liste)] == a_liste for i in range(len(b_liste))):
             return True
     onemli = [s for s in _sozcukler(oyun) if s not in ONEMSIZ and (len(s) >= 3 or s.isdigit())]
     harfli = [s for s in onemli if not s.isdigit()]
