@@ -39,8 +39,11 @@ def sayilar(text):
     # (platform iddiası PLATFORMLAR denetiminde ayrıca doğrulanır).
     text = re.sub(r'\b(?:playstation|ps)\s*([1-5])\b', r'ps\1', text)
     # "15 bin", "15 mil", "1,5 million" kaynaktaki "15,000"/"1.5 million" ile aynı değerdir.
-    text = re.sub(r'(?<![\d.,])(\d+(?:[.,]\d{1,2})?)\s*(' + '|'.join(CARPANLAR) + r')\.?(?!\w)', carpan_ac, text)
-    text = re.sub(r'(?<![\d.,])(\d+(?:[.,]\d{1,2})?)\s*([' + ''.join(CJK_CARPANLAR) + '])', carpan_ac, text)
+    # Önceki virgül/nokta yalnız rakamdan sonra gelirse sayının ayıracıdır; "IGN，1900万" (norm tam genişlik
+    # virgülü ","ye çevirir) ya da "IGN,19 million" noktalamadır, çarpan yine açılır.
+    once = r'(?<!\d)(?<!\d[.,])'
+    text = re.sub(once + r'(\d+(?:[.,]\d{1,2})?)\s*(' + '|'.join(CARPANLAR) + r')\.?(?!\w)', carpan_ac, text)
+    text = re.sub(once + r'(\d+(?:[.,]\d{1,2})?)\s*([' + ''.join(CJK_CARPANLAR) + '])', carpan_ac, text)
     # Çince metinde sayı yazıya bitişiktir ("达19,436,387人"); CJK harfi sayının parçası değil, sınırıdır.
     text = re.sub('(?<=[' + CJK + r'])(?=\d)|(?<=\d)(?=[' + CJK + '])', ' ', text)
     # Fransızca/İsveççe binlik ayıracı boşluktur: "15 000" = 15,000.

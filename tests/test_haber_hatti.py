@@ -554,6 +554,18 @@ class HatTests(unittest.TestCase):
             with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'hallucination-reject.*' + expected):
                 koruma.denetle({'diller': {'en': {'metin': text}}}, candidate)
 
+    def test_multiplier_after_fullwidth_punctuation_is_not_a_thousands_separator(self):
+        # Gerçek çıktı (2026-12-06 21:58 UTC, ultra/Drake): zh "据IGN报道，1900万玩家" — norm() tam genişlik virgülü
+        # ","ye çevirir, sayı önündeki ayraç binlik sayılıp çarpan açılmaz ve "1900" uydurma sayı diye reddedilirdi.
+        candidate = {'kaynak_metni': 'IGN: Fortnite broke a world record after 19 million players joined the concert.'}
+        koruma.denetle({'diller': {
+            'zh': {'metin': '据IGN报道，1900万玩家同时参加了演唱会。'},
+            'en': {'metin': 'According to IGN,19 million players joined.'}}}, candidate)
+        # Rakamdan sonra gelen virgül/nokta hâlâ ondalık/binlik ayıracıdır; uydurma değer reddedilir.
+        for text, expected in (('据IGN报道，2900万玩家同时参加。', '29000000'), ('Up to 1,5 million players.', '1500000')):
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'hallucination-reject.*' + expected):
+                koruma.denetle({'diller': {'en': {'metin': text}}}, candidate)
+
     def test_cjk_wan_and_hyphenated_award_word_match_source(self):
         # Gerçek tur (2026-12-06 21:58 UTC, GTA 6/Brian): zh "1.5 万句" (= 15,000) "1.5" sayıldı,
         # en "Emmy-winning" kaynakta "Emmy-award winning" olduğu hâlde uydurma ad sayıldı.
