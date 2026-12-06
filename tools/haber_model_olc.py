@@ -51,8 +51,11 @@ def olcum_ayari(config, ad):
     return cfg
 
 
-def yeni_sure(hat, saniye=2000):
-    hat.deadline = time.monotonic() + saniye
+TUR_SANIYE = [2000]
+
+
+def yeni_sure(hat, saniye=None):
+    hat.deadline = time.monotonic() + (saniye or TUR_SANIYE[0])
 
 
 def bagimsiz_olc(hat):
@@ -184,9 +187,17 @@ def denetci_olc(hat):
 
 def calistir(args):
     config = json.loads(pathlib.Path(args.modeller).read_text(encoding='utf-8'))
-    cfg = olcum_ayari(config, args.model)
     root = pathlib.Path(args.kok)
-    hat = bagimsiz_olc(h.Hat(root=root, deneme=True, config=cfg))
+    if args.tam_zincir:
+        # Üretim zinciri aynen: sağlık sıralaması, düşme, soğuma ve gerçek bütçeler; yalnız yayın yapılmaz (deneme).
+        if not zincir_onayli_mi(config):
+            raise ValueError('zincirde onaylı listede olmayan model var')
+        cfg = config
+        TUR_SANIYE[0] = config['tur_saniye']
+        hat = h.Hat(root=root, deneme=True, config=cfg)
+    else:
+        cfg = olcum_ayari(config, args.model)
+        hat = bagimsiz_olc(h.Hat(root=root, deneme=True, config=cfg))
     adaylar = json.loads(pathlib.Path(args.adaylar).read_text(encoding='utf-8'))['adaylar']
     out = pathlib.Path(args.cikti)
     out.mkdir(parents=True, exist_ok=True)
@@ -284,7 +295,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='komut', required=True)
     p = sub.add_parser('calistir')
-    p.add_argument('--model', required=True)
+    p.add_argument('--model', default='tam-zincir')
+    p.add_argument('--tam-zincir', action='store_true', help='tek model yerine üretim zincirini aynen çalıştır (düşme ve sıralama dahil)')
     p.add_argument('--kok', required=True)
     p.add_argument('--adaylar', required=True)
     p.add_argument('--cikti', required=True)
