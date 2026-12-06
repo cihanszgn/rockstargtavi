@@ -1497,6 +1497,16 @@ class Hat:
                 'kesif_kaynaklari': [x for x in oto.CONFIG['kaynaklar'] if x['rol'] == 'kesif'],
                 'mevcut_haberler': [{'baslik': x.get('diller', {}).get('tr', {}).get('baslik'), 'konu': x.get('otomasyon', {}).get('konu')} for x in oku(self.root / 'data/icerik.json') + self.tur_onayli],
                 'cikti': str(self.state / 'yazar.json')}
+        if not resmi_aday(candidate):
+            # Modeller resmî sayfa bulamayınca "kesif"/"birincil" yazıp şema hatası alıyordu: tek geçerli çıkışı açıkça ver.
+            data['teyit_yolu_uyarisi'] = (
+                'Bu aday resmî sayfadan gelmedi. Resmî sayfa veya iki bağımsız yayın bulamazsan YALNIZ üçüncü yol (tek_kaynak): '
+                'otomasyon.teyit_turu="tek_kaynak", otomasyon.resmi_url="", otomasyon.dogrulanmamis=true, '
+                'otomasyon.tek_kaynak={"ad":"<kaynak yayın adı>","url":"<aday.url>","iddia":"<tek cümle>"}. '
+                'teyit_turu yalnız resmi, birincil (görev metnindeki tüm birincil koşulları gerçekten sağlıyorsa) veya tek_kaynak olabilir; '
+                '"kesif" gibi başka değerler geçersizdir; koşulları emin değilsen tek_kaynak yaz. Kök haber nesnesine fazladan alan ekleme. '
+                'Her dil başlığı İddia:/Rumor:/Rumor:/Rumeur :/Gerücht:/Gerucht:/传闻： etiketiyle başlasın ve metin kaynağı adıyla anıp '
+                'iddiayı ona atfetsin. Kaynak forum/isimsiz/sosyal ise {"durum":"atla","neden":"..."} döndür.')
         data['senaryo_sema_ornekleri'] = {lang: soyut_senaryo(oku(p)) for lang in oto.DILLER
             if (p := self.root / f'video/senaryo/r6-siege-operation-vital-signal-duyuruldu-2026-11-15-{lang}.json').exists()}
         data['senaryo_hedefi'] = {

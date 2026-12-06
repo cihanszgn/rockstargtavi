@@ -24,6 +24,20 @@ class DogrulanabilirlikTests(unittest.TestCase):
             c['ilgili_kaynaklar'] = [{'url': f'https://www.gamespot.com/articles/{i}'}]
         return c
 
+    def test_writer_gets_single_source_instruction_only_for_non_official_candidates(self):
+        seen = []
+
+        def prompt(filename, data):
+            seen.append(data)
+            return 'write'
+        reply = json.dumps({'durum': 'atla', 'neden': 'Resmî kaynakta ... teyit edilemedi'})
+        for candidate in (self.aday(0), self.aday(1, official=True)):
+            with patch.object(self.hat, 'prompt', side_effect=prompt), \
+                    patch.object(self.hat, 'model', return_value=reply):
+                self.hat.yaz(candidate)
+        self.assertIn('tek_kaynak', seen[0]['teyit_yolu_uyarisi'])
+        self.assertNotIn('teyit_yolu_uyarisi', seen[1])
+
     def test_single_credible_source_reaches_writer(self):
         # Sahip kararı (2026-12-06): güvenilir yayında tek kaynak yalnız bu gerekçeyle elenmez; yazar "İddia" etiketiyle yazar.
         c = self.aday(0)
