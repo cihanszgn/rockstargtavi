@@ -537,6 +537,38 @@ def otomasyon_kokune_tasi(value):
 
     Haberde zaten dolu bir otomasyon varsa dil içindeki kopya atılır; haberdeki değer korunur.
     Dil alanında yalnız diller bulunmalıdır, bu yüzden taşınmayan kopya da kaldırılır.
+def tek_kaynak_blogu_onar(article, candidate):
+    """Resmî olmayan keşif adayında yazarın şema hatasını modelsiz onarır (teyit_turu "kesif" gibi).
+
+    Yalnız şema onarılır: etiket ve kaynak atfı yazarın metninde aranır, hazirla/denetçi doğrular;
+    eksikse haber zaten reddedilir. Resmî adaya ve geçerli resmi/birincil bloğa dokunulmaz.
+    """
+    auto = article.get('otomasyon') if isinstance(article, dict) else None
+    if not isinstance(auto, dict) or resmi_aday(candidate):
+        return
+    kind = auto.get('teyit_turu', 'resmi')
+    stray = kind not in ('resmi', 'birincil', 'tek_kaynak') or (
+        kind == 'birincil' and not (auto.get('birincil_kaynak') and auto.get('capraz_kaynaklar')))
+    if not stray and kind != 'tek_kaynak':
+        return
+    url = adres(candidate)
+    source = oto.kesif_kaynagi(url)
+    if not source:
+        return
+    claim = auto.get('tek_kaynak') if isinstance(auto.get('tek_kaynak'), dict) else {}
+    claim = {k: v for k, v in claim.items() if k in ('ad', 'url', 'iddia', 'aktaran')}
+    claim['ad'] = source['ad']
+    claim['url'] = url
+    if not isinstance(claim.get('iddia'), str) or len(claim['iddia'].strip()) < 3:
+        claim['iddia'] = str(candidate.get('baslik') or '')[:300]
+    auto['teyit_turu'] = 'tek_kaynak'
+    auto['resmi_url'] = ''
+    auto['dogrulanmamis'] = True
+    auto['tek_kaynak'] = claim
+    for key in ('birincil_kaynak', 'capraz_kaynaklar'):
+        auto.pop(key, None)
+
+
     """
     article = value.get('haber') if isinstance(value, dict) else None
     diller = article.get('diller') if isinstance(article, dict) else None
@@ -1577,6 +1609,7 @@ class Hat:
                 article.setdefault('otomasyon', {})['resmi_veri'] = candidate['resmi_veri']
             auto = article.setdefault('otomasyon', {})
             if tarih_onarim:
+            tek_kaynak_blogu_onar(article, candidate)
                 auto['tarih_onarim'] = tarih_onarim
             auto['kaynak_metinleri'] = [{k: v for k, v in ref.items() if k in ('url', 'ad') or k.startswith('kaynak_metni')}
                                       for ref in [candidate, *candidate.get('ilgili_kaynaklar', [])] if ref.get('kaynak_metni')]

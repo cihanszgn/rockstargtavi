@@ -24,6 +24,23 @@ class DogrulanabilirlikTests(unittest.TestCase):
             c['ilgili_kaynaklar'] = [{'url': f'https://www.gamespot.com/articles/{i}'}]
         return c
 
+    def test_stray_teyit_type_on_discovery_candidate_is_repaired_to_single_source(self):
+        candidate = self.aday(0, title='Rockstar studio rumor')
+        article = {'otomasyon': {'teyit_turu': 'kesif', 'birincil_kaynak': {'x': 1}, 'capraz_kaynaklar': []}}
+        h.tek_kaynak_blogu_onar(article, candidate)
+        auto = article['otomasyon']
+        self.assertEqual(auto['teyit_turu'], 'tek_kaynak')
+        self.assertIs(auto['dogrulanmamis'], True)
+        self.assertEqual(auto['resmi_url'], '')
+        self.assertEqual(auto['tek_kaynak']['url'], candidate['url'])
+        self.assertNotIn('birincil_kaynak', auto)
+        official = {'otomasyon': {'teyit_turu': 'kesif'}}
+        h.tek_kaynak_blogu_onar(official, self.aday(1, official=True))
+        self.assertEqual(official['otomasyon']['teyit_turu'], 'kesif')
+        valid = {'otomasyon': {'teyit_turu': 'resmi', 'resmi_url': 'https://x.example/'}}
+        h.tek_kaynak_blogu_onar(valid, candidate)
+        self.assertEqual(valid['otomasyon']['teyit_turu'], 'resmi')
+
     def test_writer_gets_single_source_instruction_only_for_non_official_candidates(self):
         seen = []
 
