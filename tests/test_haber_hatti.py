@@ -884,6 +884,23 @@ class HatTests(unittest.TestCase):
         second.assert_not_called()
         self.assertEqual(self.hat.sonuc['hafizadan'], 2)
 
+    def test_old_single_source_rejection_in_memory_is_reexamined_but_other_reasons_stay(self):
+        self._oyunlar([])
+        candidates = [self._aday(0, 'Old single source claim'), self._aday(1, 'Old opinion piece')]
+        for i, neden in ((0, 'tek kaynak, resmî teyit yok'), (1, 'görüş/yorum/analiz/topluluk başlığı')):
+            self.hat.gorulen[h.adres(candidates[i])] = {
+                'karar': 'ele', 'hype': 9, 'neden': neden, 'asama': 'eleme', 'teyit_surumu': 3,
+                'zaman': datetime.now(timezone.utc).isoformat()}
+        seen = []
+
+        def run(stage, models, prompt, validate, **kwargs):
+            items = json.loads(prompt.rsplit('ADAYLAR:', 1)[1])
+            seen.extend(x['baslik'] for x in items)
+            return [{'aday_id': x['aday_id'], 'karar': 'al', 'hype': 5, 'neden': 'yeni'} for x in items]
+        with patch.object(self.hat, 'zincir', side_effect=run):
+            self.hat.ele(candidates)
+        self.assertEqual(seen, ['Old single source claim'])
+
     def test_cached_rejections_do_not_consume_new_candidate_budget(self):
         self._oyunlar([])
         candidates = [self._aday(0, 'Rejected old event'), self._aday(1, 'Fresh event')]

@@ -1347,6 +1347,11 @@ class Hat:
             # Teyit sözleşmesi değişti: eski erişim/yalnız resmî sayfa reddini yeniden araştır.
             if kayit and kayit['asama'] in ('yazar', 'denetci') and kayit.get('teyit_surumu', 0) < 4:
                 kayit = None
+            # Tek kaynaklı güvenilir iddia artık elenmez: eski "tek kaynak/teyit/sızıntı" ele kararları yeniden bakılır.
+            if (kayit and kayit['asama'] == 'eleme' and kayit.get('teyit_surumu', 0) < 4
+                    and re.search(r'tek kaynak|teyit|sizinti|soylenti|iddia|rumou?r|leak',
+                                  oto.norm(str(kayit.get('neden', ''))))):
+                kayit = None
             # Yazılıp yayımlanamayan haber (yayın adımı düştü) sonraki turda yeniden denenir;
             # yayımlanmış olan yukarıda kaynak URL'siyle zaten elenir.
             if kayit and kayit['asama'] == 'yazar' and kayit['neden'] == 'haber yazıldı':
