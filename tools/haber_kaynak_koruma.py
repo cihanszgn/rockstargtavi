@@ -252,6 +252,9 @@ def denetle(article, candidate):
         # Kaynaktaki çoğul/iyelik biçimi ("NPCs", "Xbox's") aynı adın kanıtıdır.
         if n in GENEL or len(n) < 2 or re.search(r'\b' + re.escape(n) + r"(?:s|es|[’']s)?\b", canonical):
             continue
+        # Kaynaktaki "GTA 6" kısaltması, oyunun açık adı "Grand Theft Auto VI" için kanıttır.
+        if n in ('grand', 'theft', 'auto', 'vi') and re.search(r'\bgta 6\b', canonical):
+            continue
         # Kaynaktaki tekil biçim metinde çoğul yazılmışsa ("Chapter 1-3" → "Chapters") aynı adın kanıtıdır.
         tekil = n[:-1] if n.endswith('s') and len(n) > 3 else ''
         if tekil and re.search(r'\b' + re.escape(tekil) + r"(?:[’']s)?\b", canonical):

@@ -313,6 +313,13 @@ class HatTests(unittest.TestCase):
             with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'hallucination-reject'):
                 koruma.denetle(article, candidate)
 
+    def test_source_guard_accepts_full_gta_name_when_source_says_gta_6(self):
+        candidate = {'baslik': 'GTA 6 voice actor', 'kaynak_metni': 'Rockstar says GTA 6 recorded dialogue.'}
+        article = {'diller': {'en': {'metin': 'Rockstar says the Grand Theft Auto VI cast recorded dialogue.'}}}
+        koruma.denetle(article, candidate)
+        with self.assertRaisesRegex(ValueError, 'hallucination-reject'):
+            koruma.denetle(article, {'baslik': 'Rockstar news', 'kaynak_metni': 'Rockstar recorded dialogue.'})
+
     def test_source_guard_cannot_use_model_supplied_proof(self):
         candidate = {'baslik': 'GTA 6', 'kaynak_metni': 'Rockstar GTA 6.'}
         article = {'diller': {'en': {'metin': 'GTA 6 has 99 missions.'}},
