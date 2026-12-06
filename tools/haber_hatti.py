@@ -631,6 +631,46 @@ def dil_alan_duzelt(text):
     return text
 
 
+CUMLE_SONU = re.compile(r'(?<=[.!?…])["”’»)\]]*\s+(?![a-zà-ÿçğıöşüß])|(?<=[。！？])')
+
+
+def paragraflari_duzelt(metin, en_az=2, en_cok=4):
+    """Haber metninin paragraf BİÇİMİNİ düzeltir; içerik eklemez, çıkarmaz, çevirmez.
+
+    Hat 2–4 boş satırla ayrılmış paragraf ister. Düşünme kapalı modeller (2026-12-06 ölçümü) olguyu doğru
+    yazıp metni tek blok bırakabiliyor veya satır sonunu tek '\\n' ile veriyor. Burada yalnız: tek satır
+    sonlarını boş satıra çevirmek, tek paragrafı cümle sınırlarından kelime sayısına göre eşit bölmek ve
+    4'ten fazla paragrafı yan yana birleştirmek yapılır. Cümle bulunamazsa metin olduğu gibi döner.
+    """
+    if not isinstance(metin, str):
+        return metin
+    text = metin.replace('\r\n', '\n').strip()
+    parts = [p.strip() for p in re.split(r'\n\s*\n', text) if p.strip()]
+    if len(parts) < en_az and '\n' in text:
+        parts = [p.strip() for p in text.split('\n') if p.strip()]
+    if len(parts) < en_az:
+        sentences = [s.strip() for s in CUMLE_SONU.split(parts[0] if parts else text) if s and s.strip()]
+        if len(sentences) < 4:
+            return text
+        want = 3 if len(sentences) >= 6 else 2
+        weights = [len(s.split()) or len(s) for s in sentences]
+        target, acc, groups, cur = sum(weights) / want, 0, [], []
+        for s, w in zip(sentences, weights):
+            cur.append(s)
+            acc += w
+            if acc >= target * (len(groups) + 1) and len(groups) < want - 1:
+                groups.append(cur)
+                cur = []
+        if cur:
+            groups.append(cur)
+        sep = '' if not any(c.isascii() and c.isalpha() for c in sentences[0]) else ' '
+        parts = [sep.join(g) for g in groups]
+    while len(parts) > en_cok:
+        i = min(range(len(parts) - 1), key=lambda k: len(parts[k]) + len(parts[k + 1]))
+        parts[i:i + 2] = [parts[i] + ' ' + parts[i + 1]]
+    return '\n\n'.join(parts)
+
+
 def model_json(raw):
     text = raw.strip()
     start = text.find('{')
@@ -1499,6 +1539,7 @@ class Hat:
                     hata(f'{lang}: haber dil alanları eksik={sorted(fields - set(text))}, fazla={sorted(set(text) - fields)}')
                 if any(not isinstance(text[k], str) for k in ('baslik', 'ozet', 'metin')) or not isinstance(text['etiketler'], list):
                     hata('haber dil alan türleri geçersiz')
+                text['metin'] = paragraflari_duzelt(text['metin'])
             if not isinstance(article['otomasyon'], dict) or not isinstance(article['platform'], list) or any(not isinstance(p, str) for p in article['platform']):
                 hata('haber otomasyon/platform alan türleri geçersiz')
             # Kaynakta olmayan platform (ör. PC) modelin hatasıdır: listeden çıkarılır, kalanı reddedilmez.

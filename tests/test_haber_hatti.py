@@ -423,6 +423,30 @@ class HatTests(unittest.TestCase):
         h.bozuk_id_anahtarini_onar(slug_degil)
         self.assertNotIn('id', slug_degil)
 
+    def test_paragraflari_duzelt_splits_merges_and_never_changes_words(self):
+        tek = ('The studio released patch 1.2 today. It fixes crashes on PC. It adds a new map. Players can claim '
+               'a reward. The event ends Dec 20. Prices stay the same. Official notes list more changes.')
+        out = h.paragraflari_duzelt(tek)
+        paragraflar = out.split('\n\n')
+        self.assertTrue(2 <= len(paragraflar) <= 4)
+        self.assertEqual(' '.join(out.split()), tek)
+        # tek '\n' ile ayrılmış satırlar boş satırla ayrılır
+        self.assertEqual(h.paragraflari_duzelt('Bir cümle burada.\nİkinci satır burada.'),
+                         'Bir cümle burada.\n\nİkinci satır burada.')
+        zh = '官方今天发布了更新。修复了崩溃问题。新增了地图。玩家可以领取奖励。活动将于12月20日结束。'
+        zh_out = h.paragraflari_duzelt(zh)
+        self.assertEqual(zh_out.replace('\n\n', ''), zh)
+        self.assertEqual(len(zh_out.split('\n\n')), 2)
+        # fazla paragraf 4'e indirilir, içerik korunur
+        alti = '\n\n'.join(f'Paragraf {i} metni.' for i in range(6))
+        birlesik = h.paragraflari_duzelt(alti)
+        self.assertEqual(len(birlesik.split('\n\n')), 4)
+        self.assertEqual(' '.join(birlesik.split()), ' '.join(alti.split()))
+        # kısa metin ve küçük harfle başlayan kısaltma sonrası: bölünmez/değişmez
+        self.assertEqual(h.paragraflari_duzelt('Kısa metin.'), 'Kısa metin.')
+        self.assertEqual(h.paragraflari_duzelt('Version 1.2 e. g. fix. a b c d'), 'Version 1.2 e. g. fix. a b c d')
+        self.assertEqual(h.paragraflari_duzelt(None), None)
+
     def test_source_guard_common_sentence_starts_across_languages(self):
         candidate = {'kaynak_metni': 'Rockstar changed GTA 6.'}
         texts = {'en': ('Following GTA 6 changes.', 'Despite GTA 6 changes.'),

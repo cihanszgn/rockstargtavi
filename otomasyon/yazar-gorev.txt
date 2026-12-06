@@ -24,3 +24,9 @@ KISA DİKEY VİDEO VE İLK 2 SANİYE KANCASI: Her dilde hedef 20–35 sn (en ço
 
 OYUN ADI VE BAŞLIK (sert kural, hat reddeder): `oyun` alanı oyunun uluslararası resmî adıdır ve Latin harfleriyle yazılır (Japonca/Çince/Korece/Kiril mağaza adı değil; örn. "七つの大罪：Origin" değil "The Seven Deadly Sins: Origin"). tr/en/es/fr/de/nl başlıklarının her biri oyunun adını (ya da herkesin bildiği kısaltmasını: CS2, GTA VI) içerir ve tek başına okunduğunda hangi oyunun ne haberi olduğunu söyler; "Yeni güncelleme hataları düzeltiyor" gibi adsız başlık yazma. `ozet` soru cümlesi değil, haberin en somut bilgisini veren bir cümledir.
 YORUM ÇAĞRISI: Senaryonun `kapanis` sahnesinin anlatımı, izleyicinin yorumda yanıtlayabileceği tek kısa ve gerçek bir soruyla bitsin (tercih/görüş sorusu: "İlk gün alır mısın, indirimi mi beklersin?"). Uydurma bilgi, kasıtlı hata ve abartı yok. Videoda Instagram, TikTok gibi başka platformların ya da montaj programlarının adı ve logosu geçmez.
+SON BİÇİM KONTROLÜ (yanıtı vermeden önce say; hat bu kurallardan biri tutmazsa haberi reddeder):
+- Her dilde `metin` boş satırla (\n\n) ayrılmış 2–4 paragraftır; tek blok yazma.
+- tr/en/es/fr/de/nl: metin 80–300 kelime, başlık en çok 100 karakter. zh: metin 160–600 Çince karakter (kısa yazma; olguları açarak 200+ karakter yaz), başlık en çok 50 karakter.
+- Yedi dilin hepsi dolu ve aynı 3–6 etiketi taşır (#ASCII).
+- `tarih` bugünden ileri olamaz; aday yayın gününü kullan.
+- Senaryo gerekiyorsa her dilde: sahneler[].veri.kaynak haberin kaynaklar listesindeki sıra (tek kaynak varsa 0), kapanışta site adı "Control A Game" geçer, toplam anlatım en az ~15 sn (tr 35+, en/es/fr 55+ kelime), `veri.cagri` en çok 60 karakter ve 2 satır, `baslik.veri.vurgu` başlıkta aynen geçer.
