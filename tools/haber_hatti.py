@@ -20,7 +20,7 @@ from datetime import date, datetime, timedelta, timezone
 
 import haber_oto as oto
 import oyun_adi
-from haber_model_saglik import ModelSaglik, aile, sonuc_turu
+from haber_model_saglik import AdayReddi, ModelSaglik, aile, sonuc_turu
 from haber_kaynak_koruma import denetle as kaynak_koruma, platform_suz
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -29,6 +29,10 @@ ASAMALAR = ('eleme', 'yazar', 'denetci')
 GIT_EN_AZ_SANIYE = 30
 # Aşama başına tek çağrı üst sınırı: tek yavaş model turu yiyemez (2026-12-04: inkling 913 sn).
 ASAMA_EN_FAZLA_SANIYE = {'eleme': 120, 'yazar': 300, 'denetci': 240}
+
+
+# Geçici 5xx (ör. NVIDIA 502 Bad Gateway) modeli turun geri kalanında kapatmaz: aynı istek bir kez yeniden denenir.
+YENIDEN_DENEME_BEKLEME_SANIYE = 3
 
 
 class SaglayiciYok(RuntimeError):
@@ -552,6 +556,48 @@ def haber_kokune_tasi(value):
         article.update(inner)
         bos_anahtarlari_at(article)
     return value
+
+
+def senaryo_dil_anahtarlarini_tasi(value, diller):
+    """Yazar dil koduyla adlandırılmış senaryoyu 'senaryolar' dışına (kök ya da haber içi) koyarsa taşır.
+
+    Yalnız 'sahneler' listesi taşıyan nesneler senaryo sayılır; metin dil alanlarına (diller) dokunulmaz.
+    'senaryolar' içinde aynı dil zaten doluysa dıştaki kopya atılır. Sonuç tür/şema denetimlerinden
+    geçmeye devam eder; burada kural gevşetilmez, yalnız yanlış yere konmuş alan yerine taşınır.
+    """
+    if not isinstance(value, dict):
+        return value
+    article = value.get('haber') if isinstance(value.get('haber'), dict) else {}
+    ic = article.get('senaryolar')
+    if isinstance(ic, dict) and (value.get('senaryolar') is None or isinstance(value.get('senaryolar'), dict)):
+        # Haber içindeki 'senaryolar' kökteki ile birleşir (kökteki dil korunur); dil anahtarı taşıma buna eklenir.
+        if value.get('senaryolar') is None:
+            value['senaryolar'] = {}
+        kok = value['senaryolar']
+        for lang, item in ic.items():
+            kok.setdefault(lang, item)
+        article.pop('senaryolar')
+    for holder in (value, article):
+        for lang in diller:
+            item = holder.get(lang)
+            if not (isinstance(item, dict) and isinstance(item.get('sahneler'), list)):
+                continue
+            holder.pop(lang)
+            if not isinstance(value.get('senaryolar'), dict):
+                value['senaryolar'] = {}
+            value['senaryolar'].setdefault(lang, item)
+    return value
+
+
+def bozuk_id_anahtarini_onar(article):
+    """'id' yerine bozuk bir anahtar yazılmışsa (ör. ', ') ve tek aday varsa slug değerini 'id' yapar."""
+    if not isinstance(article, dict) or 'id' in article:
+        return article
+    beklenen = {'oyun', 'tarih', 'tur', 'platform', 'kaynaklar', 'diller', 'otomasyon'}
+    fazla = [k for k in article if k not in beklenen]
+    if len(fazla) == 1 and isinstance(article[fazla[0]], str) and re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', article[fazla[0]]):
+        article['id'] = article.pop(fazla[0])
+    return article
 
 
 def bos_anahtarlari_at(article):
@@ -1170,7 +1216,12 @@ class Hat:
                     message = str(exc)[:1500]
                     outcome = sonuc_turu(exc)
                     self.saglik.kaydet(spec, outcome, time.monotonic() - started, stage)
-                    if outcome in ('429', '5xx', 'timeout', 'service-error'):
+                    # İlk 5xx geçici sayılır (aynı istek bir kez yinelenir); kapatma yalnız kota ve ısrarlı 5xx için
+                    # bütün aşamalarda geçerlidir. Zaman aşımı/servis hatası yalnız o aşamayı kapatır (aşağıda unavailable):
+                    # eleme (45 sn) başarılıyken yazar (240 sn) zaman aşımına düşen model eleme için hâlâ kullanılabilir.
+                    gecici_5xx = (outcome == '5xx' and attempt == 0 and error is not None and not forbidden
+                                  and kota_suresi(str(exc)) is None)
+                    if outcome in ('429', '5xx') and not gecici_5xx:
                         self.kapali_modeller.add(spec['ad'])
                     if outcome == '429' and spec.get('tur') == 'opencode':
                         self.kapali_saglayicilar.add('opencode')
@@ -1190,6 +1241,9 @@ class Hat:
                     self.sonuc['modeller'].append({'asama': stage, 'model': spec['ad'], 'deneme': attempt + 1,
                         'tuttu': False, 'sonuc': outcome, 'neden': message, 'sure_saniye': round(time.monotonic() - started, 2)})
                     oto.json_yaz(self.state / 'asamalar.json', self.sonuc)
+                    if gecici_5xx:
+                        time.sleep(YENIDEN_DENEME_BEKLEME_SANIYE)
+                        continue
                     if error or forbidden or cooldown is not None or self.saglik.bekliyor(spec['ad']):
                         # Aynı turda zaman aşımını/servis arızasını her aday için yeniden
                         # bekleme. Şema düzeltmesi farklıdır; sonraki tur sağlayıcı yine denenir.
@@ -1317,7 +1371,12 @@ class Hat:
     def paket_kontrol(self, articles):
         path = self.state / 'paket.json'
         oto.json_yaz(path, articles)
-        result = self.oto('hazirla', '--batch', str(path))
+        try:
+            result = self.oto('hazirla', '--batch', str(path))
+        except RuntimeError as exc:
+            # hazirla haberi reddetti (tarih penceresi, şema...): modelin çıktısı sorunludur, servis arızası değil.
+            # Model, ret nedeniyle bir kez düzeltir; sağlık karnesi/kapatma servis hatası gibi işlemez.
+            raise AdayReddi(f"hazirla haberi reddetti (şimdi={oto.simdi().astimezone(oto.TRT).date().isoformat()} TRT): {str(exc)[-600:]}") from exc
         accepted = set(result['eklenen'])
         return [x for x in articles if x['id'] in accepted]
 
@@ -1335,6 +1394,32 @@ class Hat:
             hata('kesilen turun onaylı paketi güncel doğrulamadan geçmedi')
         self.tur_onayli = approved
         return approved
+
+    def tarih_onar(self, article, candidate):
+        """Modelin yazdığı haber tarihi gelecekte/48 saat dışındaysa adayın gerçek yayın gününe çeker.
+
+        2026-12-06 arızası: model 'tarih': '2026-12-08' yazdı (bugün 12-06), hazirla reddetti ve tur düştü.
+        Tarih modelin değil kaynağın olgusudur; aday tarihi pencere içindeyse güvenle kullanılır, değilse
+        model düzeltme isteğiyle açıkça uyarılır. Eleme kurallarına dokunmaz.
+        """
+        bugun = oto.simdi().astimezone(oto.TRT).date()
+        try:
+            yazilan = date.fromisoformat(str(article.get('tarih')))
+        except ValueError:
+            return None
+        if 0 <= (bugun - yazilan).days <= 2:
+            return None
+        try:
+            aday_gun = datetime.fromisoformat(str(candidate.get('tarih'))).astimezone(oto.TRT).date()
+        except (ValueError, TypeError):
+            aday_gun = None
+        if aday_gun and 0 <= (bugun - aday_gun).days <= 2:
+            article['tarih'] = aday_gun.isoformat()
+            return f'model tarihi {yazilan.isoformat()} pencere dışıydı; aday yayın gününe çekildi'
+        if yazilan > bugun:
+            hata(f'haber tarihi {yazilan.isoformat()} gelecekte; bugün {bugun.isoformat()} (TRT). '
+                 'tarih adayın gerçek yayın günü olmalı')
+        return None  # eski tarih: pencere denetimi hazirla'nın kararıdır
 
     def yaz(self, candidate):
         # Sayfa yedeği yalnız yazılacak adaylarda, turda en çok sekiz HTTPS isteği.
@@ -1374,6 +1459,7 @@ class Hat:
         kota = []  # hazirla'nın kota/tekrar reddi model kararı değildir; hafızaya yazılmaz
         scenario_errors = {}
         def validate(value):
+            senaryo_dil_anahtarlarini_tasi(value, oto.DILLER)
             if set(value) - {'durum', 'neden', 'haber', 'senaryolar', 'senaryo'}:
                 hata('yazar kök şemasında bilinmeyen alan')
             if value.get('durum') == 'atla' and isinstance(value.get('neden'), str) and value['neden'].strip():
@@ -1385,6 +1471,7 @@ class Hat:
                 hata('yazar durum/haber şeması geçersiz')
             # Yazar haberi bazen bir kez daha 'haber' içine koyar, boş anahtar ekler; alan kontrolünden önce düzeltilir.
             haber_kokune_tasi(value)
+            bozuk_id_anahtarini_onar(article)
             # Yazar senaryoyu bazen haberin içine koyar; şema kökte ister. Alan sayısı kontrolünden önce taşınır.
             senaryo_kokune_tasi(value)
             # Yazar otomasyon bloğunu bazen dil alanının içine koyar; kök şemaya taşınır.
@@ -1397,6 +1484,7 @@ class Hat:
                 except ValueError:
                     hata('haber tarihi YYYY-AA-GG olmalı')
                 article['tarih'] = match.group(1)
+            tarih_onarim = self.tarih_onar(article, candidate)
             required ={'id', 'oyun', 'tarih', 'tur', 'platform', 'kaynaklar', 'diller', 'otomasyon'}
             if set(article) != required:
                 hata('haber alanları eksik/fazla: ' + ', '.join(sorted(set(article) ^ required)))
@@ -1423,6 +1511,8 @@ class Hat:
             if candidate.get('resmi_veri'):
                 article.setdefault('otomasyon', {})['resmi_veri'] = candidate['resmi_veri']
             auto = article.setdefault('otomasyon', {})
+            if tarih_onarim:
+                auto['tarih_onarim'] = tarih_onarim
             auto['kaynak_metinleri'] = [{k: v for k, v in ref.items() if k in ('url', 'ad') or k.startswith('kaynak_metni')}
                                       for ref in [candidate, *candidate.get('ilgili_kaynaklar', [])] if ref.get('kaynak_metni')]
             auto.pop('senaryo_atlanan', None)

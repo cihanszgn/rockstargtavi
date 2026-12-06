@@ -15,8 +15,21 @@ def aile(spec):
     return name
 
 
+# Altyapı arızası (servis/kota/zaman aşımı) modeli geçici soğutur; içerik reddi (bozuk JSON, tarih,
+# senaryo, uydurma) yalnız sıralamayı etkiler: 5 modelli zincir birkaç kötü çıktıyla saatlerce kapanmasın.
+ALTYAPI_SONUCLARI = ('429', 'timeout', '5xx', 'service-error')
+SOGUMA_SAAT = 2
+OPENCODE_KOTA_SOGUMA_SAAT = 6
+
+
+class AdayReddi(ValueError):
+    """Modelin çıktısı hat doğrulamasında (hazirla vb.) reddedildi; servis arızası değildir."""
+
+
 def sonuc_turu(exc):
     text = str(exc).lower()
+    if isinstance(exc, AdayReddi):
+        return 'validation-reject'
     if 'hallucination-reject' in text:
         return 'hallucination-reject'
     if 'token' in text and any(s in text for s in ('kesil', 'length', 'limit', 'cut')):
@@ -57,9 +70,15 @@ class ModelSaglik:
         item['aile'] = aile(spec)
         item['ust_uste_hata'] = 0 if outcome == 'ok' else item.get('ust_uste_hata', 0) + 1
         if outcome == 'ok':
+            item['ust_uste_altyapi'] = 0
             item.pop('bekle_bitis', None)
-        elif item['ust_uste_hata'] >= 3 or (spec.get('tur') == 'opencode' and outcome == '429'):
-            item['bekle_bitis'] = (now + timedelta(hours=6)).isoformat()
+        else:
+            if outcome in ALTYAPI_SONUCLARI:
+                item['ust_uste_altyapi'] = item.get('ust_uste_altyapi', 0) + 1
+            if spec.get('tur') == 'opencode' and outcome == '429':
+                item['bekle_bitis'] = (now + timedelta(hours=OPENCODE_KOTA_SOGUMA_SAAT)).isoformat()
+            elif item.get('ust_uste_altyapi', 0) >= 3:
+                item['bekle_bitis'] = (now + timedelta(hours=SOGUMA_SAAT)).isoformat()
         self.path.parent.mkdir(parents=True, exist_ok=True)
         temp = self.path.with_suffix('.tmp')
         temp.write_text(json.dumps(self.veri, ensure_ascii=False, indent=2), encoding='utf-8')
