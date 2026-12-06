@@ -1760,7 +1760,7 @@ class Hat:
             self.haber_aday[result['haber']['id']] = candidate
             self.hafiza_kaydet(url, 'al', candidate.get('on_puan'), 'haber yazıldı', 'yazar')
             return result['haber']
-        neden = result['neden'] if result else 'yazar zinciri tükendi'
+        neden = result['neden'] if result else ('yazar sonucu reddedildi' if self.zincir_yanit else 'yazar zinciri tükendi')
         if result is None:
             self.zincir_sonucu_kaydet('yazar', candidate['baslik'])
         # Model 'atla' dediyse ya da zincir model çıktısıyla tükendiyse hatırla. Ortam hatası
