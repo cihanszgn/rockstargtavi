@@ -130,6 +130,25 @@ jobs:
         if: steps.kontrol.outputs.hazir == 'true' && inputs.deneme != true && inputs.kapak_yenile == true
         run: python tools/video_uret.py kapak-yenile --yukle
 
+      - name: Klon ses isteklerini önceden bırak (Türkçe videolar sona alınır)
+        if: steps.kontrol.outputs.hazir == 'true' && inputs.deneme != true && inputs.kapak_yenile != true
+        run: |
+          # Klon ses sunucuda dakikalar sürer: istek şimdi bırakılır, Türkçe videolar listenin sonunda üretilir.
+          # Klon kapalıysa klon-iste hiçbir şey yapmaz; hata üretimi durdurmaz (o videonun sesi Azure'dan alınır).
+          kalan=$(( GUNLUK_EN_FAZLA - $(python tools/video_site.py bugun tr) ))
+          while read -r id dil _; do
+            [ -z "$id" ] && continue
+            case "$id" in \#*) continue;; esac
+            [ "${dil:-tr}" = tr ] || continue
+            [ "$kalan" -gt 0 ] || break
+            python tools/video_uret.py klon-iste --id "$id" --dil tr < /dev/null \
+              || echo "::warning::Klon ses isteği bırakılamadı: $id"
+            kalan=$(( kalan - 1 ))
+          done < bekleyen.txt
+          { grep -v ' tr$' bekleyen.txt; grep ' tr$' bekleyen.txt; } > bekleyen.sirali || true
+          mv bekleyen.sirali bekleyen.txt
+          cat bekleyen.txt
+
       - name: Videoları üret ve yükle (dil başına günlük sınıra kadar)
         if: steps.kontrol.outputs.hazir == 'true' && inputs.deneme != true && inputs.kapak_yenile != true
         env:

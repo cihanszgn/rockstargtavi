@@ -141,6 +141,13 @@
   },
   "yukleme_hedefi": "medyayukle@medya.ctrl-agame.com:/var/www/medya/v/",
   "gunluk_en_fazla": 4,
+  "klon": {
+   "diller": ["tr"],
+   "surum": "vlk-harman-1",
+   "kuyruk": "medyayukle@medya.ctrl-agame.com:/srv/klon-kuyruk",
+   "bekleme_sn": 1500,
+   "en_az_eslesme": 0.7
+  },
   "hype_esigi": 6,
   "hype_esigi_reel": 4,
   "hype_esigi_short": 6

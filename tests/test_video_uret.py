@@ -1,4 +1,6 @@
+import contextlib
 import copy
+import io
 import json
 import os
 import pathlib
@@ -787,7 +789,8 @@ class AnahtarManifestTests(unittest.TestCase):
     def test_video_ayari_varsayilanlari(self):
         with tempfile.TemporaryDirectory() as t:
             self.assertEqual(v.video_ayari(pathlib.Path(t) / 'yok.json'),
-                             {'ses': 'azure', 'konusmaci': {}, 'yukleme_hedefi': '', 'gunluk_en_fazla': 2, 'hype_esigi': 7})
+                             {'ses': 'azure', 'konusmaci': {}, 'yukleme_hedefi': '', 'gunluk_en_fazla': 2, 'hype_esigi': 7,
+                              'klon': None})
 
     def test_video_ayari_hype_esigi_dosyadan_okunur(self):
         with tempfile.TemporaryDirectory() as t:
@@ -1260,6 +1263,138 @@ class SahteSdk:
                 sdk.kayit['durdu'] = True
 
         self.SpeechConfig, self.SpeechSynthesizer, self.SpeechRecognizer = SpeechConfig, SpeechSynthesizer, SpeechRecognizer
+
+
+class KlonSesTests(unittest.TestCase):
+    """Türkçe videoların klon sesi: metin sunucudaki dosya kuyruğuna gider, mp3 gelir; gelmezse Azure sesi okur."""
+    KLON = {'diller': ['tr'], 'surum': 'deneme-1', 'kuyruk': 'yukle@medya.example:/srv/kuyruk',
+            'bekleme_sn': 60, 'en_az_eslesme': 0.7}
+    KONUSMACI = 'tr-TR-Aydin:MAI-Voice-2.1'
+
+    def calistir(self, metin, durumlar, tanilan=('merhaba', 'dünya'), klon=None):
+        """durumlar: her durum yoklamasına sırayla verilen yanıt (None = sonuç henüz yok)."""
+        durumlar, kayit = list(durumlar), {'istek': [], 'kip': [], 'uyku': 0}
+
+        def kosucu(komut, **kw):
+            kod = 0
+            if komut[1] == '-q':  # scp
+                kaynak, hedef = komut[-2], komut[-1]
+                if '/istek/' in hedef:
+                    kayit['istek'].append(json.loads(pathlib.Path(kaynak).read_text(encoding='utf-8')))
+                elif kaynak.endswith('.json'):
+                    d = durumlar.pop(0) if durumlar else None
+                    if d is None:
+                        kod = 1
+                    else:
+                        pathlib.Path(hedef).write_text(json.dumps(d), encoding='utf-8')
+                else:
+                    pathlib.Path(hedef).write_bytes(b'ID3klon')
+            else:
+                kayit['kip'].append(komut[9])
+                if komut[9] == 'azure':
+                    pathlib.Path(komut[-2]).write_bytes(b'ID3azure')
+                    olaylar = [{'metin': 'merhaba', 'bas': 1_000_000, 'sure': 4_000_000}]
+                else:
+                    olaylar = [{'metin': k, 'bas': (i + 1) * 5_000_000, 'sure': 4_000_000}
+                               for i, k in enumerate(tanilan)]
+                pathlib.Path(komut[-1]).write_text(json.dumps({'olaylar': olaylar}), encoding='utf-8')
+            return subprocess.CompletedProcess(komut, kod, stdout='', stderr='')
+
+        def uyu(_):
+            kayit['uyku'] += 1
+
+        with patch.dict(os.environ, {'AZURE_SPEECH_KEY': 'sahte-anahtar-123', 'AZURE_SPEECH_REGION': 'northeurope'}), \
+                tempfile.TemporaryDirectory() as t, patch.object(v, '_calistir', kosucu), \
+                patch.object(v, 'GECICI', pathlib.Path(t) / 'tmp'), patch.object(v, '_uyu', uyu), \
+                patch.object(v.shutil, 'which', return_value='arac'), \
+                patch.object(v, 'ffmpeg', lambda *a: pathlib.Path(a[-1]).write_bytes(b'RIFF')), \
+                patch.object(v, 'sessizlikler', return_value=[]), contextlib.redirect_stderr(io.StringIO()):
+            sesci = v.seslendirici('azure', self.KONUSMACI, 'tr', klon=klon or self.KLON)
+            ses, kel = sesci.seslendir(metin, pathlib.Path(t) / 'ses')
+            kayit.update(ses=ses.read_bytes(), kel=kel, sesci=sesci,
+                         kapali=(pathlib.Path(t) / 'tmp' / 'klon-kapali').exists())
+            if kayit['kapali']:  # aynı çalışmadaki sonraki video sunucuyu yeniden beklemez
+                once = kayit['uyku']
+                sesci.seslendir(metin, pathlib.Path(t) / 'ses2')
+                kayit['ikinci_bekleme'] = kayit['uyku'] - once
+        return kayit
+
+    def test_klon_metni_okunusu_yazar(self):
+        for girdi, beklenen in (
+                ("SP'den 2 SP'ye çıktı.", "es pi'den iki es pi'ye çıktı."),
+                ('GTA VI 2026’da geliyor.', "ci ti ey altı iki bin yirmi altı'da geliyor."),
+                ('Yama 3.4 geldi, puan 8,5.', 'Yama üç nokta dört geldi, puan sekiz virgül beş.'),
+                ('Fiyat 1.000 TL, %15 indirim.', 'Fiyat bin lira, yüzde on beş indirim.'),
+                ('CTRL+A GAME sunar.\nPS5 ve PC için.', 'Kontrol Ey Geym sunar.\npi es beş ve pi si için.'),
+                ('RESMEN duyuruldu, YENİ oyun.', 'RESMEN duyuruldu, YENİ oyun.')):
+            with self.subTest(girdi):
+                self.assertEqual(v.klon_metni(girdi, 'tr'), beklenen)
+
+    def test_klon_yalniz_ayardaki_dilde_ve_azure_ile_secilir(self):
+        tr = v.seslendirici('azure', self.KONUSMACI, 'tr', klon=self.KLON)
+        self.assertIsInstance(tr, v.KlonSes)
+        azure = v.seslendirici('azure', self.KONUSMACI, 'tr')
+        self.assertNotIsInstance(azure, v.KlonSes)
+        self.assertNotIsInstance(v.seslendirici('azure', 'en-US-GuyNeural', 'en', klon=self.KLON), v.KlonSes)
+        self.assertNotIsInstance(v.seslendirici('edge', '', 'tr', klon=self.KLON), v.KlonSes)
+        self.assertEqual(tr.ayar(), {**azure.ayar(), 'klon': 'deneme-1'})
+        # Klon açılmadan önce Azure sesiyle üretilmiş video hazır sayılır: arşiv baştan üretilmez.
+        self.assertEqual(tr.eski_ayarlar(), [azure.ayar()])
+        self.assertEqual(azure.eski_ayarlar(), [])
+        haber, senaryo = {'id': 'h1', 'baslik': 'B'}, {'sahneler': []}
+        with patch.object(v, 'anahtar', lambda h, d, s, a, e=None: json.dumps(a, sort_keys=True)):
+            yeni, eski = v.hazir_anahtarlar(tr, haber, 'tr', senaryo, None)
+            self.assertEqual(v.hazir_anahtarlar(azure, haber, 'tr', senaryo, None), [eski])
+        self.assertNotEqual(yeni, eski)
+
+    def test_klon_sesi_kuyruktan_gelir(self):
+        k = self.calistir('Merhaba dünya', [None, None, {'durum': 'tamam', 'sure_sn': 2.0}])
+        self.assertEqual(k['ses'], b'ID3klon')
+        self.assertEqual([w['k'] for w in k['kel']], ['merhaba', 'dünya'])
+        self.assertEqual(k['istek'], [{'metin': 'Merhaba dünya'}])
+        self.assertEqual(k['kip'], ['tani'], 'Azure seslendirmesi çağrılmaz, yalnız kelime zamanı için tanıma')
+        self.assertEqual(k['uyku'], 2)
+        self.assertFalse(k['kapali'])
+
+    def test_hazir_sonuc_icin_istek_yeniden_birakilmaz(self):
+        k = self.calistir('Merhaba dünya', [{'durum': 'tamam'}])
+        self.assertEqual((k['istek'], k['uyku'], k['ses']), ([], 0, b'ID3klon'))
+
+    def test_sunucu_hatasi_ve_bozuk_ses_azureye_duser(self):
+        for ad, durumlar, tanilan in (('sunucu hatası', [{'durum': 'hata', 'neden': 'model'}], ('merhaba', 'dünya')),
+                                      ('sayıklama', [{'durum': 'tamam'}], ('bambaşka', 'sözler', 'burada'))):
+            with self.subTest(ad):
+                k = self.calistir('Merhaba dünya', durumlar, tanilan)
+                self.assertEqual(k['ses'], b'ID3azure')
+                self.assertEqual(k['kip'][-1], 'azure')
+                self.assertEqual(k['sesci'].konusmaci, self.KONUSMACI)
+                self.assertFalse(k['kapali'], 'tek videonun hatası sonraki videoların klonunu kapatmaz')
+
+    def test_zaman_asiminda_azure_ve_sonraki_video_beklemez(self):
+        k = self.calistir('Merhaba dünya', [], klon={**self.KLON, 'bekleme_sn': 0})
+        self.assertEqual(k['ses'], b'ID3azure')
+        self.assertTrue(k['kapali'])
+        self.assertEqual(len(k['istek']), 1)
+        self.assertEqual(k['ikinci_bekleme'], 0)
+
+    def test_kuyruk_adresi_komut_secenegi_olamaz(self):
+        for kotu in ('-oProxyCommand=calc:/x', 'sunucu', 'a@b:/yol; rm -rf', 'a b@c:/x'):
+            with self.subTest(kotu), self.assertRaises(v.UretimHatasi):
+                v.KlonSes(self.KONUSMACI, 'tr', {**self.KLON, 'kuyruk': kotu})._kuyruk()
+
+    def test_depodaki_klon_ayari_gecerli(self):
+        if not v.AYARLAR.exists():
+            self.skipTest('sosyal/ayarlar.json yok')
+        klon = v.video_ayari()['klon']
+        if klon is None:
+            self.skipTest('klon ses kapalı')
+        self.assertEqual(klon['diller'], ['tr'], 'klon ses yalnız Türkçe videolarda (Cio, 2026-12-07)')
+        self.assertRegex(klon['kuyruk'], v.HEDEF)
+        self.assertLessEqual(klon['bekleme_sn'], 1800)
+        with tempfile.TemporaryDirectory() as t:
+            yol = pathlib.Path(t) / 'a.json'
+            yol.write_text(json.dumps({'video': {'klon': {'diller': ['tr']}}}), encoding='utf-8')
+            self.assertIsNone(v.video_ayari(yol)['klon'], 'eksik klon ayarı kapalı sayılır')
 
 
 class YardimciTests(unittest.TestCase):

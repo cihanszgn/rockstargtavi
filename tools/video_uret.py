@@ -1698,9 +1698,15 @@ def video_ayari(yol: Path | None = None) -> dict:
         harita = {str(harita)[:2].lower(): str(harita)} if harita else {}
     # Dil başına 3 ses listesi (yeni) ya da tek ses (eski): hepsi liste olarak okunur.
     konusmaci = {str(d): [str(x) for x in (k if isinstance(k, list) else [k]) if x] for d, k in harita.items() if k}
+    klon = ayar.get("klon") if isinstance(ayar.get("klon"), dict) else {}
+    if klon.get("surum") and klon.get("kuyruk") and isinstance(klon.get("diller"), list) and klon["diller"]:
+        klon = {"diller": [str(d) for d in klon["diller"]], "surum": str(klon["surum"]), "kuyruk": str(klon["kuyruk"]),
+                "bekleme_sn": int(klon.get("bekleme_sn", 1500)), "en_az_eslesme": float(klon.get("en_az_eslesme", 0.7))}
+    else:  # klon ayarı yok ya da eksik: bütün diller eskisi gibi Azure sesiyle okunur
+        klon = None
     return {"ses": ayar.get("ses") or "azure", "konusmaci": konusmaci,
             "yukleme_hedefi": ayar.get("yukleme_hedefi") or "", "gunluk_en_fazla": int(ayar.get("gunluk_en_fazla", 2)),
-            "hype_esigi": int(ayar.get("hype_esigi", 7))}
+            "hype_esigi": int(ayar.get("hype_esigi", 7)), "klon": klon}
 
 
 def hype_yeterli(haber: dict, esik: int) -> bool:
@@ -1733,6 +1739,10 @@ class Seslendirici:
 
     def ayar(self) -> dict:
         return {"saglayici": self.ad, "konusmaci": self.konusmaci, "hiz": HIZ, "paket": self.paket}
+
+    def eski_ayarlar(self) -> list[dict]:
+        """Bu seslendiricinin yerini aldığı ses ayarları: onlarla üretilmiş video da hazır sayılır."""
+        return []
 
     def on_kosul(self) -> None:
         pass
@@ -1799,13 +1809,147 @@ class AzureSes(Seslendirici):
             konusmaci = yedek
         if sinirlar:
             return ses, sinirlar
+        return ses, self._tani(ses, klasor, konusmaci)
+
+    def _tani(self, ses: Path, klasor: Path, konusmaci: str) -> list[dict]:
         # MAI-Voice kelime sınırı göndermiyor: zamanlar videoya giren mp3'ün kendisinden, Azure konuşma tanımayla
         # ölçülür. mp3, Remotion'ın da kullandığı ffmpeg ile açılır; böylece iki taraf aynı zaman çizgisini görür.
         wav, girdi, olay = klasor / "tani.wav", klasor / "tani-girdi.json", klasor / "tani-olaylar.json"
         ffmpeg("-i", str(ses), "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", str(wav))
         json_yaz(girdi, {"dil": konusmaci[:5]})
         self._yardimci("tani", girdi, wav, olay, "konuşma tanıma", wav)
-        return ses, tanima_sonlarini_kirp(olaylari_kelimeye(json_oku(olay)), sessizlikler(ses))
+        return tanima_sonlarini_kirp(olaylari_kelimeye(json_oku(olay)), sessizlikler(ses))
+
+
+# Klon ses (yalnız video.klon.diller içindeki dillerde): anlatımı gerçek bir kişinin izinli klon sesi okur. Ses örneği
+# ve model bu depoda ve iş koşucusunda durmaz; medya sunucusundaki dosya kuyruğuna metin bırakılır, hazır mp3 alınır.
+# Kelime zamanları MAI sesindeki gibi Azure konuşma tanımayla ölçülür. Klon gelmezse aynı dilin Azure sesine düşülür.
+KLON_HARF = {"A": "ey", "B": "bi", "C": "si", "D": "di", "E": "i", "F": "ef", "G": "ci", "H": "eyç", "I": "ay",
+             "J": "cey", "K": "key", "L": "el", "M": "em", "N": "en", "O": "o", "P": "pi", "Q": "kyu", "R": "ar",
+             "S": "es", "T": "ti", "U": "yu", "V": "vi", "W": "dabılyu", "X": "eks", "Y": "vay", "Z": "zed"}
+KLON_KISALTMA = {"GTA", "EA", "AI", "UI", "AMD", "USB", "API", "IGN", "MMO", "NBA", "UFC", "EU", "UK", "USA", "ESA"}
+KLON_OKUNUS = {"CTRL+A GAME": "Kontrol Ey Geym", "Control A Game": "Kontrol Ey Geym", "TL": "lira"}
+_KLON_BUYUK = re.compile(r"(?<![A-Za-zÇĞİÖŞÜçğıöşü0-9])[A-Z]{2,5}(?![A-Za-zÇĞİÖŞÜçğıöşü])")
+_KLON_ROMA = re.compile(r"^[IVX]{2,5}$")
+KLON_KAPALI_SN = 3 * 3600
+_uyu = time.sleep
+
+
+def klon_metni(metin: str, dil: str) -> str:
+    """Klon modeline giden yazım: rakam, Roma rakamı ve kısaltma okunduğu gibi yazılır ("SP'den" → "es pi'den",
+    "GTA VI" → "ci ti ey altı", "3.4" → "üç nokta dört"). Ölçüm (2026-12-07): model kısaltmayı ve rakamı yutuyordu."""
+    for k, v in KLON_OKUNUS.items():
+        metin = re.sub(re.escape(k), v, metin, flags=re.IGNORECASE)
+
+    def buyuk(m: re.Match) -> str:
+        s = m.group()
+        if _KLON_ROMA.match(s) and (n := roma_degeri(s)):
+            return _tam_sayi_oku(n, dil)
+        if s in KLON_KISALTMA or not set(s) & set("AEIOU"):
+            return " ".join(KLON_HARF[c] for c in s)
+        return s
+
+    metin = _KLON_BUYUK.sub(buyuk, metin.replace("’", "'"))
+    metin = re.sub(r"(?<![\d.,])(\d+)\.(\d{1,2})(?![\d.,]\d)(?!\d)", r"\1 nokta \2", metin)   # 3.4 (1.000 değil)
+    metin = re.sub(r"(?<![\d.,])(\d+),(\d{1,2})(?!\d)", r"\1 virgül \2", metin)               # 8,5
+    metin = re.sub(r"%\s*(?=\d)", "yüzde ", metin)
+    metin = sayilari_oku(metin, dil)
+    # sayilari_oku okunuşun iki yanına boşluk koyar: fazlası alınır, noktalama ve ek ("beş'te") sözcüğe yapışır.
+    return "\n".join(re.sub(r" ([.,;:!?'])", r"\1", re.sub(r"[ \t]+", " ", s).strip()) for s in metin.split("\n"))
+
+
+def _scp(kaynak: str, hedef: str, sure: int = 120) -> bool:
+    scp = shutil.which("scp")
+    if not scp:
+        raise UretimHatasi("scp bulunamadı")
+    r = _calistir([scp, "-q", "-B", "-o", "ConnectTimeout=20", "--", kaynak, hedef], capture_output=True, text=True,
+                  encoding="utf-8", errors="replace", timeout=sure)
+    return r.returncode == 0
+
+
+class KlonSes(AzureSes):
+    def __init__(self, konusmaci: str, dil: str, klon: dict):
+        super().__init__(konusmaci, dil)
+        self.klon = klon
+
+    def ayar(self) -> dict:
+        return {**super().ayar(), "klon": self.klon["surum"]}
+
+    def eski_ayarlar(self) -> list[dict]:
+        """Klon açılmadan önce Azure sesiyle üretilmiş video hazır sayılır (bütün arşiv yeniden üretilmesin)."""
+        return [AzureSes.ayar(self)]
+
+    def _kuyruk(self) -> str:
+        kuyruk = (os.environ.get("VIDEO_KLON_KUYRUK") or self.klon["kuyruk"]).rstrip("/")
+        if not HEDEF.match(kuyruk) or kuyruk.startswith("-"):
+            raise UretimHatasi("video.klon.kuyruk kullanici@sunucu:/yol biçiminde olmalı")
+        return kuyruk
+
+    def kimlik(self, metin: str) -> str:
+        return hashlib.sha256(json.dumps([klon_metni(metin, self.dil), self.klon["surum"]],
+                                         ensure_ascii=False).encode()).hexdigest()[:12]
+
+    def iste(self, metin: str, klasor: Path) -> str:
+        """Metni sunucudaki kuyruğa bırakır (aynı metin aynı kimliği alır; sunucu hazır sonucu yeniden üretmez)."""
+        kimlik = self.kimlik(metin)
+        klasor.mkdir(parents=True, exist_ok=True)
+        yol = klasor / f"{kimlik}.json"
+        json_yaz(yol, {"metin": klon_metni(metin, self.dil)})
+        if not _scp(str(yol), f"{self._kuyruk()}/istek/{kimlik}.json"):
+            raise UretimHatasi("klon isteği sunucuya bırakılamadı")
+        return kimlik
+
+    def _klon_sesi(self, metin: str, klasor: Path) -> Path:
+        kapali = GECICI / "klon-kapali"
+        if kapali.exists() and time.time() - kapali.stat().st_mtime < KLON_KAPALI_SN:
+            raise UretimHatasi("klon sunucusu bu çalışmada süresinde yanıt vermedi")
+        kimlik, kuyruk = self.kimlik(metin), self._kuyruk()
+        klasor.mkdir(parents=True, exist_ok=True)
+        durum_yolu = klasor / "klon-durum.json"
+
+        def durum() -> dict | None:
+            durum_yolu.unlink(missing_ok=True)
+            if _scp(f"{kuyruk}/sonuc/{kimlik}.json", str(durum_yolu)) and durum_yolu.exists():
+                return json_oku(durum_yolu)
+            return None
+
+        d = durum()
+        if d is None:
+            self.iste(metin, klasor)
+            son = time.monotonic() + self.klon["bekleme_sn"]
+            while d is None and time.monotonic() < son:
+                _uyu(20)
+                d = durum()
+        if d is None:
+            GECICI.mkdir(parents=True, exist_ok=True)
+            kapali.write_text(datetime.now(TZ).isoformat(timespec="seconds"), encoding="utf-8")
+            raise UretimHatasi("klon sesi süresinde gelmedi")
+        if d.get("durum") != "tamam":
+            raise UretimHatasi(f"klon sunucusu üretemedi: {str(d.get('neden'))[:200]}")
+        ses = klasor / "ses.mp3"
+        if not _scp(f"{kuyruk}/sonuc/{kimlik}.mp3", str(ses), 300) or not ses.exists():
+            raise UretimHatasi("klon sesi indirilemedi")
+        return ses
+
+    def seslendir(self, metin: str, klasor: Path) -> tuple[Path, list[dict]]:
+        self.on_kosul()
+        try:
+            ses = self._klon_sesi(metin, klasor)
+            sinirlar = self._tani(ses, klasor, self.konusmaci)
+            # Kalite kapısı: tanınan söz anlatımla yeterince örtüşmüyorsa (sayıklama, eksik cümle) klon kullanılmaz.
+            oran = difflib.SequenceMatcher(None, _soz_norm(klon_metni(metin, self.dil), self.dil).split(),
+                                           _soz_norm(" ".join(w["k"] for w in sinirlar), self.dil).split()).ratio()
+            if sinirlar and oran >= self.klon["en_az_eslesme"]:
+                print(f"klon ses kullanıldı (eşleşme {oran:.2f})", file=sys.stderr)
+                return ses, sinirlar
+            neden = f"kalite kapısından geçmedi (eşleşme {oran:.2f})"
+        except (UretimHatasi, OSError, ValueError, subprocess.TimeoutExpired) as e:
+            neden = str(e)[:300]
+        # self.konusmaci ve manifest anahtarı korunur: video Azure sesiyle çıkar, kuyruk döngüye girmez.
+        print(f"uyarı: klon ses yerine Azure sesi kullanılıyor: {neden}", file=sys.stderr)
+        for ad in ("ses.mp3", "tts-olaylar.json", "tani.wav", "tani-olaylar.json"):
+            (klasor / ad).unlink(missing_ok=True)
+        return super().seslendir(metin, klasor)
 
 
 def tanima_sonlarini_kirp(kelimeler: list[dict], duraklar: list[tuple[float, float]]) -> list[dict]:
@@ -1836,7 +1980,8 @@ def konusmaci_listesi(konusmaci: "str | list | dict", dil: str) -> list[str]:
     return liste or ([VARSAYILAN_KONUSMACI[dil]] if dil in VARSAYILAN_KONUSMACI else [])
 
 
-def seslendirici(ad: str, konusmaci: "str | list | dict", dil: str, haber_id: str = "") -> Seslendirici:
+def seslendirici(ad: str, konusmaci: "str | list | dict", dil: str, haber_id: str = "",
+                 klon: dict | None = None) -> Seslendirici:
     """`konusmaci` dil → 3 sesli liste haritası (sosyal/ayarlar.json video.konusmaci), liste ya da tek ses adıdır.
     Hangisinin okuyacağı haber kimliğinden türeyen sabit sayıyla seçilir (aynı haber her çalışmada aynı sesi alır).
     Edge'de MAI sesi ("Ad:MAI-...") yoktur: yerel önizlemede (--ses edge) listedeki Neural seslerden biri seçilir."""
@@ -1845,7 +1990,14 @@ def seslendirici(ad: str, konusmaci: "str | list | dict", dil: str, haber_id: st
     secilen = video_hf.ses_sec(konusmaci_listesi(konusmaci, dil), haber_id, edge=ad == "edge")
     if ad == "edge" and ":" in secilen:
         secilen = VARSAYILAN_KONUSMACI.get(dil, "")
+    if ad == "azure" and klon and dil in klon["diller"]:
+        return KlonSes(secilen, dil, klon)
     return SESLENDIRICILER[ad](secilen, dil)
+
+
+def hazir_anahtarlar(sesci: Seslendirici, haber: dict, dil: str, senaryo: dict, ek) -> list[str]:
+    """Videonun hazır sayılacağı anahtarlar: ilki geçerli ses ayarınınki, kalanı yerini aldığı ayarlarınki."""
+    return [anahtar(haber, dil, senaryo, a, ek) for a in (sesci.ayar(), *sesci.eski_ayarlar())]
 
 
 def olaylari_kelimeye(ham: dict) -> list[dict]:
@@ -2054,17 +2206,17 @@ def uret(haber_id: str, dil: str, ses: str | None = None, yukle: bool = False, z
     hazir = senaryo_hazirla(senaryo, haber, dil)
     for u in hazir["uyarilar"]:
         cikti(f"uyarı: {u}")
-    sesci = seslendirici(ses or ayar["ses"], ayar["konusmaci"], dil, haber_id)
+    sesci = seslendirici(ses or ayar["ses"], ayar["konusmaci"], dil, haber_id, ayar.get("klon"))
     try:
         girdi = video_hf.tema_girdisi(haber, senaryo, icerik, tema_paketi) if motor == "hyperframes" else None
     except video_hf.TemaHatasi as e:
         raise UretimHatasi(str(e)) from e
-    k = anahtar(haber, dil, senaryo, sesci.ayar(), video_hf.anahtar_eki(girdi) if girdi else None)
+    k, *eski = hazir_anahtarlar(sesci, haber, dil, senaryo, video_hf.anahtar_eki(girdi) if girdi else None)
     m = manifest_oku()
     mevcut = m["videolar"].get(haber_id, {}).get(dil)
     taban = f"{haber_id}-{dil}-{k}"
-    if mevcut and mevcut.get("anahtar") == k and not zorla and not onizleme:
-        cikti(f"atlandı: {haber_id} {dil} zaten hazır (anahtar {k})")
+    if mevcut and mevcut.get("anahtar") in (k, *eski) and not zorla and not onizleme:
+        cikti(f"atlandı: {haber_id} {dil} zaten hazır (anahtar {mevcut['anahtar']})")
         if yukle:
             yukle_dosyalar([CIKTI / mevcut[a] for a in ("mp4_1080", "mp4_720", "mp4_540", "kapak", "vtt")
                             if mevcut.get(a)], ayar["yukleme_hedefi"], cikti)
@@ -2234,9 +2386,9 @@ def bekleyenler(dil: str = "tr", gunluk: bool = False, bugun: date | None = None
         except video_hf.TemaHatasi as e:
             print(f"geçersiz tema atlandı: {h['id']}-{dil}: {e}", file=sys.stderr)
             continue
-        k = anahtar(h, dil, senaryo, seslendirici(ayar["ses"], ayar["konusmaci"], dil, h["id"]).ayar(),
-                    video_hf.anahtar_eki(girdi) if girdi else None)
-        if m["videolar"].get(h["id"], {}).get(dil, {}).get("anahtar") != k:
+        gecerli = hazir_anahtarlar(seslendirici(ayar["ses"], ayar["konusmaci"], dil, h["id"], ayar.get("klon")), h, dil,
+                                   senaryo, video_hf.anahtar_eki(girdi) if girdi else None)
+        if m["videolar"].get(h["id"], {}).get(dil, {}).get("anahtar") not in gecerli:
             if (oyun := oyunlar[h["id"]]) in bekleyen_oyunlar:
                 print(f"oyun aralığı dolmadı, atlandı: {h['id']}-{dil} ({h['oyun']})", file=sys.stderr)
                 continue
@@ -2318,6 +2470,30 @@ def kapak_yenile(haber_id: str | None = None, dil: str | None = None, yukle: boo
     return uretilen
 
 
+def klon_iste(haber_id: str, dil: str, cikti=print, motor: str = "hyperframes") -> str | None:
+    """Videonun anlatımını klon ses kuyruğuna önceden bırakır (üretim sırası gelene kadar sunucu sesi hazırlasın).
+    Klon o dilde kapalıysa ya da video zaten hazırsa hiçbir şey yapmaz."""
+    ayar = video_ayari()
+    sesci = seslendirici(ayar["ses"], ayar["konusmaci"], dil, haber_id, ayar.get("klon"))
+    if not isinstance(sesci, KlonSes):
+        return None
+    icerik = haberler()
+    haber = haber_bul(haber_id, icerik)
+    senaryo = senaryo_oku(haber_id, dil)
+    hazir = senaryo_hazirla(senaryo, haber, dil)
+    try:
+        girdi = video_hf.tema_girdisi(haber, senaryo, icerik) if motor == "hyperframes" else None
+    except video_hf.TemaHatasi as e:
+        raise UretimHatasi(str(e)) from e
+    mevcut = manifest_oku()["videolar"].get(haber_id, {}).get(dil) or {}
+    if mevcut.get("anahtar") in hazir_anahtarlar(sesci, haber, dil, senaryo,
+                                                 video_hf.anahtar_eki(girdi) if girdi else None):
+        return None
+    kimlik = sesci.iste(hazir["tts"], GECICI / "klon")
+    cikti(f"klon ses istendi: {haber_id} {dil} ({kimlik})")
+    return kimlik
+
+
 def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -2342,6 +2518,9 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--gunluk", action="store_true", help="video.gunluk_en_fazla sınırını uygula")
     b.add_argument("--arsiv", action="store_true", help="kalıcı türdeki eski haberlerin geçerli senaryolarını da listele")
     b.add_argument("--motor", choices=MOTORLAR, default="hyperframes")
+    ki = alt.add_parser("klon-iste", help="anlatımı klon ses kuyruğuna önceden bırak (klon o dilde açıksa)")
+    ki.add_argument("--id", required=True)
+    ki.add_argument("--dil", default="tr")
     k = alt.add_parser("kapak-yenile")
     k.add_argument("--id", default=None, help="yalnız bu haberin kapaklarını yenile")
     k.add_argument("--dil", default=None, help="yalnız bu dilin kapaklarını yenile")
@@ -2355,6 +2534,9 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if a.komut == "kapak-yenile":
             kapak_yenile(a.id, a.dil, a.yukle)
+            return 0
+        if a.komut == "klon-iste":
+            klon_iste(a.id, a.dil)
             return 0
         uret(a.id, a.dil, a.ses, a.yukle, a.zorla, motor=a.motor, onizleme=Path(a.onizleme) if a.onizleme else None,
              tema_paketi=a.tema)
