@@ -804,6 +804,17 @@ def damga(dil: str, durum: str) -> str:
     return f'<span class="kg-damga damga-{durum}" aria-hidden="true">{e(T[dil]["durum"][durum])}</span>'
 
 
+def dogrulanmamis_mi(x: dict) -> bool:
+    return (x.get("otomasyon") or {}).get("dogrulanmamis") is True
+
+
+def iddia_rozet(dil: str, x: dict) -> str:
+    """Tek güvenilir kaynaklı, resmî teyidi olmayan haber: makine okunur otomasyon.dogrulanmamis bayrağı görünür etikete döner."""
+    if not dogrulanmamis_mi(x):
+        return ""
+    return f'<span class="rozet-yeni rozet-iddia">{e(T[dil]["iddia"])}</span>'
+
+
 def yeni_rozet(dil: str, iso: str) -> str:
     """Bugün eklenen habere SON 24 SAAT, son üç güne YENİ."""
     fark = (BUGUN - date.fromisoformat(iso)).days
@@ -829,7 +840,7 @@ def haber_kart(dil: str, x: dict, *, h: str = "h3", oge: bool = False, one: bool
     kap = kapak_html(dil, x["oyun"], ek=f"{on_ek}h-{x['id']}", alt=t["baslik"], gorsel=haber_gorseli(x),
                      rozet=tur_rozet(dil, x["tur"]), sinif=" kg-genis" if one else "", video=vs.bul(VIDEO, x["id"], dil))
     return (f'<li class="hk tur-{x["tur"]}{" hk-one" if one else ""}"{attr}>{kap}<div class="hk-govde">'
-            f'<p class="meta">{zaman_etiketi(dil, x["tarih"])}{yeni_rozet(dil, x["tarih"])}{cip_oyun(x["oyun"], dil)}{pl_metin(pl, dil)}</p>'
+            f'<p class="meta">{zaman_etiketi(dil, x["tarih"])}{yeni_rozet(dil, x["tarih"])}{iddia_rozet(dil, x)}{cip_oyun(x["oyun"], dil)}{pl_metin(pl, dil)}</p>'
             f'<{h} class="hk-baslik"><a href="{haber_url(dil, x)}">{e(t["baslik"])}</a></{h}>'
             + (f'<p class="ozet">{e(t["ozet"])}</p>' if ozet else "")
             + f'<p class="kaynak-satir">{e(M[dil]["kaynak"])}: {e(x["kaynaklar"][0]["ad"])}</p></div></li>\n')
@@ -870,7 +881,7 @@ def haber_akis_satir(dil: str, x: dict, *, on_ek: str = "a") -> str:
     return (f'<li class="akis-satir tur-{x["tur"]}">'
             f'{gorsel}'
             f'<div class="akis-govde">'
-            f'<p class="meta">{zaman_etiketi(dil, x["tarih"])}{yeni_rozet(dil, x["tarih"])}{cip_oyun(x["oyun"], dil)}{pl_metin(pl, dil)}</p>'
+            f'<p class="meta">{zaman_etiketi(dil, x["tarih"])}{yeni_rozet(dil, x["tarih"])}{iddia_rozet(dil, x)}{cip_oyun(x["oyun"], dil)}{pl_metin(pl, dil)}</p>'
             f'<h3 class="akis-baslik"><a href="{haber_url(dil, x)}">{e(t["baslik"])}</a></h3>'
             f'<p class="akis-ozet">{e(t["ozet"])}</p>'
             f'<p class="kaynak-satir">{e(M[dil]["kaynak"])}: {e(x["kaynaklar"][0]["ad"])}</p>'
@@ -1115,7 +1126,7 @@ def ana_sayfa(dil: str, veri: list, ind: dict, ucr: dict, soy: list, tak: list) 
         ana_kart = (f'<article class="manset-ana tur-{v0["tur"]}">'
                     f'{gorsel0}'
                     f'<div class="manset-govde">'
-                    f'<p class="meta">{zaman_etiketi(dil, v0["tarih"])}{yeni_rozet(dil, v0["tarih"])}{cip_oyun(v0["oyun"], dil)}{pl_metin(pl0, dil)}</p>'
+                    f'<p class="meta">{zaman_etiketi(dil, v0["tarih"])}{yeni_rozet(dil, v0["tarih"])}{iddia_rozet(dil, v0)}{cip_oyun(v0["oyun"], dil)}{pl_metin(pl0, dil)}</p>'
                     f'<h2 class="manset-baslik"><a href="{haber_url(dil, v0)}">{e(dl0["baslik"])}</a></h2>'
                     f'<p class="manset-ozet">{e(dl0["ozet"])}</p>'
                     f'<p class="kaynak-satir">{e(M[dil]["kaynak"])}: {e(v0["kaynaklar"][0]["ad"])}</p>'
@@ -1507,9 +1518,9 @@ def haber_sayfasi(dil: str, x: dict, veri: list, konular: dict[str, Konu] | None
                        f'<a class="panel-link" href="{u(SAYFA["haber"][dil])}">{e(t["tum_haberler"])}</a></div>\n'
                        '<ul class="haber-izgara hi-ilgili">\n' + "".join(haber_kart(dil, y, ozet=False, on_ek="i") for y in ilgili[:3])
                        + "</ul></section>\n")
-    govde = (f'<article class="wrap haber-detay tur-{x["tur"]}">\n{iz}'
+    govde = (f'<article class="wrap haber-detay tur-{x["tur"]}"{" data-dogrulanmamis=true" if dogrulanmamis_mi(x) else ""}>\n{iz}'
              f'<header class="hd-bas">'
-             f'<p class="meta">{cip_tur(dil, x["tur"])}{cip_oyun(x["oyun"], dil)}{yeni_rozet(dil, x["tarih"])}{pl_metin(pl, dil)}</p>\n'
+             f'<p class="meta">{cip_tur(dil, x["tur"])}{cip_oyun(x["oyun"], dil)}{yeni_rozet(dil, x["tarih"])}{iddia_rozet(dil, x)}{pl_metin(pl, dil)}</p>\n'
              f'<h1>{e(dl["baslik"])}</h1>\n'
              f'<p class="giris">{e(dl["ozet"])}</p>\n'
              f'<div class="hd-meta-cubuk">'

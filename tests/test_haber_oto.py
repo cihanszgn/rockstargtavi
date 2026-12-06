@@ -195,6 +195,60 @@ class NewsTests(unittest.TestCase):
         x['otomasyon']['capraz_kaynaklar'] = [s['url'] for s in x['kaynaklar']]
         with self.assertRaises(ValueError): h.hazirla([], [x], NOW)
 
+    TEK_KAYNAK_METIN = {
+        'tr': ('İddia: Oyun yeni yama alıyor', 'IGN’e göre yeni bir yama geliyor; bu iddia resmî olarak doğrulanmadı.'),
+        'en': ('Rumor: Game is getting a new patch', 'According to IGN, a new patch is reportedly coming; this is unconfirmed.'),
+        'es': ('Rumor: Game recibiría un parche', 'Según IGN, llegaría un parche; sin confirmar oficialmente.'),
+        'fr': ('Rumeur : Game aurait un patch', 'Selon IGN, un patch arriverait ; non confirmé officiellement.'),
+        'de': ('Gerücht: Game bekommt Patch', 'Laut IGN soll ein Patch kommen; angeblich nicht offiziell bestätigt.'),
+        'nl': ('Gerucht: Game krijgt patch', 'Volgens IGN komt er een patch; naar verluidt niet officieel bevestigd.'),
+        'zh': ('传闻：Game将获得新补丁', '据IGN报道，新补丁传闻即将到来，官方尚未证实。'),
+    }
+
+    def tek_kaynak_haber(self):
+        x = article()
+        x['kaynaklar'] = [{'ad': 'IGN', 'url': 'https://www.ign.com/articles/game-patch-rumor'}]
+        x['otomasyon'].update(teyit_turu='tek_kaynak', resmi_url='', dogrulanmamis=True,
+                              tek_kaynak={'ad': 'IGN', 'url': x['kaynaklar'][0]['url'], 'iddia': 'Yeni bir yama hazırlanıyor.'})
+        for lang, (title, line) in self.TEK_KAYNAK_METIN.items():
+            x['diller'][lang]['baslik'] = title
+            x['diller'][lang]['metin'] = line + '\n\n' + x['diller'][lang]['metin']
+        return x
+
+    def test_single_credible_source_is_accepted_when_labeled_and_attributed(self):
+        x = self.tek_kaynak_haber()
+        kept = h.hazirla([], [x], NOW)[1]
+        self.assertEqual(len(kept), 1)
+        self.assertIs(kept[0]['otomasyon']['dogrulanmamis'], True)
+        for lang, (title, _) in self.TEK_KAYNAK_METIN.items():
+            self.assertEqual(kept[0]['diller'][lang]['baslik'], title)
+
+    def test_single_source_rejects_anonymous_or_unlisted_source_and_missing_label(self):
+        def invalid(mutate, expected):
+            y = json.loads(json.dumps(self.tek_kaynak_haber())); mutate(y)
+            with self.assertRaises(ValueError) as c: h.hazirla([], [y], NOW)
+            self.assertIn(expected, str(c.exception))
+        # izinli güvenilir yayın değil (rastgele blog)
+        def blog(y):
+            y['kaynaklar'] = [{'ad': 'Random Blog', 'url': 'https://random-blog.example/post'}]
+            y['otomasyon']['tek_kaynak'].update(ad='Random Blog', url='https://random-blog.example/post')
+        invalid(blog, 'güvenilir')
+        # forum/isimsiz kaynaklı iddia
+        invalid(lambda y: y['otomasyon']['tek_kaynak'].update(aktaran='an anonymous leaker on 4chan'), 'forum')
+        invalid(lambda y: y['otomasyon']['tek_kaynak'].update(iddia='A Reddit user says a patch is coming.'), 'forum')
+        # etiket dilin birinde eksik
+        for lang in self.TEK_KAYNAK_METIN:
+            invalid(lambda y, l=lang: y['diller'][l].update(baslik='Oyun yeni yama alıyor' if l == 'tr' else 'Game is getting a new patch'), 'etiket')
+        # iddia olgu gibi yazılmış: kaynak adı veya atıf yok
+        invalid(lambda y: y['diller']['en'].update(metin=' '.join(['Fact'] * 40) + '\n\n' + ' '.join(['Fact'] * 40)), 'en:')
+        invalid(lambda y: y['diller']['zh'].update(metin='游' * 80 + '\n\n' + '游' * 80), 'zh:')
+        # bayrak yok / yanlış teyit türüyle bayrak
+        invalid(lambda y: y['otomasyon'].pop('dogrulanmamis'), 'dogrulanmamis')
+        def resmi_ile(y):
+            y['otomasyon'].update(teyit_turu='resmi', resmi_url='https://blog.playstation.com/2026/11/15/game-patch/')
+            y['kaynaklar'] = [{'url': 'https://blog.playstation.com/2026/11/15/game-patch/', 'ad': 'PlayStation Blog'}]
+        invalid(resmi_ile, 'dogrulanmamis')
+
     def test_steam_news_gid_is_resolved_to_real_announcement_id(self):
         response = MagicMock()
         response.__enter__.return_value.geturl.return_value = 'https://steamcommunity.com/games/CSGO/announcements/detail/456'

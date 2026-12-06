@@ -340,6 +340,7 @@ a.cip-tema:hover{border-color:var(--gc);background:color-mix(in srgb,var(--gc) 2
 .cip-tur.cip-cikis{--tc2:var(--tc-cikis)}
 .rozet-yeni{display:inline-flex;padding:1px 7px;border-radius:4px;font-size:.66rem;font-weight:800;color:var(--kehribar);background:var(--yuzey-2);line-height:1.65}
 .rozet-24{color:var(--nane)}
+.rozet-iddia{color:var(--kehribar);border:1px solid currentColor;background:transparent}
 
 /* üretilmiş kapak + görsel (.kg) */
 .kg{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;isolation:isolate;container-type:inline-size;background:var(--o-zemin,var(--yuzey-2))}

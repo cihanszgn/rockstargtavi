@@ -230,7 +230,9 @@ def kaynak_tamamla(candidate, now=None):
 
 def kaynak_okunmus(auto, incoming, now):
     """Teyit yolundaki bütün URL'ler için bu tur taşınmış güncel metin kanıtı."""
+    claim = auto.get('tek_kaynak')
     required = (auto.get('capraz_kaynaklar', []) if auto.get('teyit_turu') == 'birincil'
+                else [claim.get('url', '') if isinstance(claim, dict) else ''] if auto.get('teyit_turu') == 'tek_kaynak'
                 else [auto.get('resmi_url', '')])
     valid = set()
     for item in auto.get('kaynak_metinleri', []):
@@ -532,15 +534,84 @@ def epic_kanit_denetle(auto, incoming, now):
         raise ValueError('Epic kampanya kanıtı tarih/mağaza/bölge ile tutarlı ve güncel olmalı')
 
 
+# Tek güvenilir yayına dayanan, resmî teyidi olmayan haber (sahibin editoryal kararı, 2026-12-06).
+# Güvenilir yayın = kaynaklar.json'daki "kesif" rolündeki yerleşik oyun/haber yayınları (kesif_kaynagi).
+# Haber her dilde başlıkta görünür "İddia/Rumor/..." etiketini taşır, metin kaynağı adıyla anar ve
+# olguyu kesin değil atıflı yazar. Foruma, isimsiz hesaba veya rastgele sosyal paylaşıma dayanan iddia kabul edilmez.
+DOGRULANMAMIS_ETIKET = {
+    'tr': r'iddia|soylenti|dogrulanmamis(?: iddia)?',
+    'en': r'claim|rumou?r|unconfirmed|alleged',
+    'es': r'afirmacion|rumor|sin confirmar|no confirmado|presunto',
+    'fr': r'rumeur|affirmation|non confirmee?|information non confirmee',
+    'de': r'geruecht|gerucht|unbestatigt|unbestaetigt|behauptung',
+    'nl': r'gerucht|onbevestigd|bewering',
+    'zh': r'传闻|传言|未经证实|未证实|据称',
+}
+DOGRULANMAMIS_ATIF = {
+    'tr': r'iddia|soylen|gore\b|aktar|bildir',
+    'en': r'according to|claims?\b|claimed|reportedly|alleg|rumou?r|unconfirmed|reports? that',
+    'es': r'segun|afirma|supuest|rumor|sin confirmar|presunt',
+    'fr': r'selon|affirme|aurait|rumeur|non confirm|d.apres',
+    'de': r'laut\b|zufolge|behaupt|gerucht|geruecht|unbestat|unbestaet|angeblich',
+    'nl': r'volgens|beweert|gerucht|onbevestigd|naar verluidt',
+    'zh': r'据|称|传闻|传言|未经证实|声称',
+}
+ANONIM_KAYNAK = (r'\b(4chan|8kun|reddit|forums?|foros?|discord|telegram|tiktok|anonymous (?:user|poster|account|leaker|forum)|'
+                 r'unnamed (?:user|poster|account)|random (?:user|account)|isimsiz|anonim)\b')
+
+
+def anonim_kaynak(*metinler):
+    """Forum, isimsiz hesap veya sosyal paylaşım kaynaklı iddia: tek kaynak yolundan geçemez."""
+    return bool(re.search(ANONIM_KAYNAK, norm(' '.join(str(m) for m in metinler))))
+
+
+def dogrulanmamis_etiketi(baslik, dil):
+    """Başlığın başında görünür etiket: 'İddia: ...', '[Rumor] ...', '传闻：...'."""
+    # norm() noktalama ve Çinceyi siler; etiket ayırıcısı için yalnız harf katlanır.
+    folded = unicodedata.normalize('NFKD', str(baslik).replace('İ', 'i').replace('ı', 'i')).casefold()
+    head = ''.join(c for c in folded if not unicodedata.combining(c)).strip()
+    return bool(re.match(rf'^[\[(【（]?\s*(?:{DOGRULANMAMIS_ETIKET[dil]})\s*(?:[\])】）]|[:：|—–-])', head))
+
+
+def tek_kaynak_denetle(auto, incoming, texts):
+    claim = auto.get('tek_kaynak')
+    if auto.get('dogrulanmamis') is not True:
+        raise ValueError('tek_kaynak yolunda otomasyon.dogrulanmamis=true gerekli (doğrulanmamış iddia etiketi)')
+    if (not isinstance(claim, dict) or set(claim) - {'ad', 'url', 'iddia', 'aktaran'}
+            or any(not isinstance(claim.get(k), str) or len(claim[k].strip()) < 3 for k in ('ad', 'url', 'iddia'))):
+        raise ValueError('otomasyon.tek_kaynak: ad, url ve iddia (tek cümle) zorunlu; aktaran isteğe bağlı')
+    source = kesif_kaynagi(claim['url'])
+    if not source or kanonik(claim['url']) not in incoming:
+        raise ValueError('tek kaynak izinli güvenilir yayınlardan biri olmalı ve kaynaklar içinde bulunmalı')
+    if norm(source['ad']) not in norm(claim['ad']) and norm(claim['ad']) not in norm(source['ad']):
+        raise ValueError('otomasyon.tek_kaynak.ad kaynak URL’sinin yayını ile uyuşmuyor')
+    if anonim_kaynak(claim['iddia'], claim.get('aktaran', ''), *(x.get('baslik', '') for x in texts.values())):
+        raise ValueError('forum, isimsiz hesap veya sosyal paylaşım kaynaklı iddia kabul edilmez')
+    for lang in DILLER:
+        text = texts.get(lang) or {}
+        if not dogrulanmamis_etiketi(text.get('baslik', ''), lang):
+            raise ValueError(f'{lang}: başlık görünür doğrulanmamış iddia etiketiyle başlamalı (ör. "İddia: ...", "Rumor: ...")')
+        # Kesme işareti ek ayırır (Türkçe "IGN’e göre", Fransızca "d’après"); norm onu silip kelimeyi yapıştırmasın.
+        body = re.sub("[’‘´`']", ' ', text.get('metin', ''))
+        if f" {norm(source['ad'])} " not in f' {norm(body)} ':
+            raise ValueError(f'{lang}: metin kaynak yayının adını ({source["ad"]}) açıkça anmalı')
+        if not re.search(DOGRULANMAMIS_ATIF[lang], norm(body) if lang != 'zh' else body):
+            raise ValueError(f'{lang}: metin iddiayı kaynağa atfetmeli ("iddia ediliyor", "according to X"); olgu gibi yazılamaz')
+
+
 def teyit_denetle(auto, incoming, texts):
     kind = auto.get('teyit_turu', 'resmi')
     official = auto.get('resmi_url', '')
+    if kind != 'tek_kaynak' and auto.get('dogrulanmamis'):
+        raise ValueError('otomasyon.dogrulanmamis yalnız teyit_turu="tek_kaynak" ile kullanılır')
     if kind == 'resmi':
         if not resmi(official) or kanonik(official) not in incoming:
             raise ValueError('kaynaklar içinde izinli resmî kaynak gerekli')
         return
+    if kind == 'tek_kaynak':
+        return tek_kaynak_denetle(auto, incoming, texts)
     if kind != 'birincil':
-        raise ValueError('otomasyon.teyit_turu: resmi veya birincil olmalı')
+        raise ValueError('otomasyon.teyit_turu: resmi, birincil veya tek_kaynak olmalı')
     primary = auto.get('birincil_kaynak')
     reports = auto.get('capraz_kaynaklar')
     if (not isinstance(primary, dict) or primary.get('tur') not in ('aciklama', 'roportaj', 'resmi_sosyal', 'resmi_youtube')

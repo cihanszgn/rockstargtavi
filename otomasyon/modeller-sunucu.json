@@ -43,16 +43,6 @@
       "zaman_asimi": 90
     },
     {
-      "ad": "nvidia/stepfun-ai/step-5-preview",
-      "model": "stepfun-ai/step-5-preview",
-      "tur": "nvidia",
-      "aile": "step",
-      "temperature": 0.1,
-      "max_tokens": 2048,
-      "stream": true,
-      "zaman_asimi": 90
-    },
-    {
       "ad": "opencode/nemotron-3.5-super-vl-free",
       "tur": "opencode",
       "aile": "nemotron",
@@ -133,19 +123,6 @@
         "--auto"
       ],
       "zaman_asimi": 300
-    },
-    {
-      "ad": "nvidia/stepfun-ai/step-5-preview",
-      "model": "stepfun-ai/step-5-preview",
-      "tur": "nvidia",
-      "aile": "step",
-      "temperature": 0.1,
-      "max_tokens": 32768,
-      "stream": true,
-      "zaman_asimi": 150,
-      "response_format": {
-        "type": "json_object"
-      }
     }
   ],
   "denetci": [
@@ -206,16 +183,6 @@
         "--auto"
       ],
       "zaman_asimi": 120
-    },
-    {
-      "ad": "nvidia/stepfun-ai/step-5-preview",
-      "model": "stepfun-ai/step-5-preview",
-      "tur": "nvidia",
-      "aile": "step",
-      "temperature": 0.1,
-      "max_tokens": 16384,
-      "stream": true,
-      "zaman_asimi": 90
     }
   ],
   "denetim_rezervi": 180

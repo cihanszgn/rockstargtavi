@@ -24,12 +24,28 @@ class DogrulanabilirlikTests(unittest.TestCase):
             c['ilgili_kaynaklar'] = [{'url': f'https://www.gamespot.com/articles/{i}'}]
         return c
 
-    def test_single_source_never_calls_writer_and_is_remembered(self):
+    def test_single_credible_source_reaches_writer(self):
+        # Sahip kararı (2026-12-06): güvenilir yayında tek kaynak yalnız bu gerekçeyle elenmez; yazar "İddia" etiketiyle yazar.
         c = self.aday(0)
+        self.assertIsNone(h.kesif_engeli(c))
+        with patch.object(self.hat, 'yaz', return_value=None) as writer:
+            self.hat.adaylari_isle([c])
+        writer.assert_called_once()
+
+    def test_single_unlisted_or_anonymous_source_never_calls_writer_and_is_remembered(self):
+        blog = dict(self.aday(0), url='https://random-blog.example/post')
+        forum = self.aday(1, title='Reddit user claims Game patch is coming')
+        anon = self.aday(2, title='Anonymous leaker says Game patch is coming')
         with patch.object(self.hat, 'yaz') as writer:
-            self.assertEqual(self.hat.adaylari_isle([c]), [])
+            self.assertEqual(self.hat.adaylari_isle([blog, forum, anon]), [])
         writer.assert_not_called()
-        self.assertEqual(self.hat.gorulen[h.adres(c)]['neden'], 'tek kaynak, resmî teyit yok')
+        self.assertEqual(self.hat.gorulen[h.adres(blog)]['neden'], 'tek kaynak, güvenilir yayın değil ve resmî teyit yok')
+        self.assertIn('forum/isimsiz', self.hat.gorulen[h.adres(forum)]['neden'])
+        self.assertIn('forum/isimsiz', self.hat.gorulen[h.adres(anon)]['neden'])
+
+    def test_single_credible_source_still_blocked_by_other_reasons(self):
+        for title in ('Why the new game matters', 'Best deals today', 'How to unlock the secret boss'):
+            self.assertIsNotNone(h.kesif_engeli(self.aday(0, title=title)), title)
 
     def test_opinion_filter_only_touches_discovery(self):
         for title in ('Why the new game matters', 'Fans remember Game', 'Analyst predicts sales',
@@ -44,7 +60,8 @@ class DogrulanabilirlikTests(unittest.TestCase):
         merged = h.olaylari_birlestir([a, b])
         self.assertEqual(len(merged), 1)
         self.assertIsNone(h.kesif_engeli(merged[0]))
-        self.assertIsNotNone(h.kesif_engeli(h.olaylari_birlestir([a, dict(a)])[0]))
+        # Aynı yayının tekrarı ikinci kaynak sayılmaz.
+        self.assertEqual(h.kesif_kaynak_sayisi(h.olaylari_birlestir([a, dict(a)])[0]), 1)
 
     def test_matched_official_url_and_epic_have_official_priority(self):
         press = self.aday(0, sources=2)

@@ -22,7 +22,6 @@ import haber_oto as oto  # noqa: E402
 ONAYLI_MODELLER = (
     'nvidia/nvidia/nemotron-3-ultra-550b-a55b',
     'nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b',
-    'nvidia/stepfun-ai/step-5-preview',
     'opencode/deepseek-v4.1-flash-free',
     'opencode/nemotron-3.5-super-vl-free',
 )

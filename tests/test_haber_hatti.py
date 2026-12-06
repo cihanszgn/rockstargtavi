@@ -148,7 +148,7 @@ class HatTests(unittest.TestCase):
     def test_same_family_auditor_is_last_resort_when_other_families_fail(self):
         writer = {'ad': 'nvidia/nvidia/nemotron-3-ultra-550b-a55b', 'tur': 'nvidia', 'aile': 'nemotron'}
         other_nemotron = {'ad': 'nvidia/nvidia/nemotron-3.5-bolt-e4b', 'tur': 'nvidia', 'aile': 'nemotron'}
-        step = {'ad': 'nvidia/stepfun-ai/step-5-preview', 'tur': 'nvidia', 'aile': 'step'}
+        step = {'ad': 'nvidia/other-vendor/other-model', 'tur': 'nvidia', 'aile': 'other'}
         self.hat.config['denetci'] = [step, writer, other_nemotron]
         self.hat.haber_yazar_aile = {'a': 'nemotron'}
         self.hat.haber_yazar_ad = {'a': writer['ad']}
@@ -192,12 +192,18 @@ class HatTests(unittest.TestCase):
             self.hat.zincir('eleme', [{'ad': 'slow', 'zaman_asimi': 60}], '', lambda x: x)
         run.assert_not_called()
 
-    def test_rumor_guard_reason_overrides_brand_fallback_reason(self):
+    def test_credible_leak_title_is_no_longer_blocked_in_prefilter(self):
+        # Sahip kararı (2026-12-06): sızıntı/söylenti başlığı tek başına engel değil; kaynak güvenilirliği kesif_engeli'nde denetlenir.
         (self.root / 'data/oyunlar.json').write_text('[]', encoding='utf-8')
         title = 'Rockstar GTA 6 bonuses reportedly affected union voting'
+        self.assertEqual([x['baslik'] for x in self.hat.ele([{'baslik': title}])], [title])
+
+    def test_cheat_guard_reason_overrides_brand_fallback_reason(self):
+        (self.root / 'data/oyunlar.json').write_text('[]', encoding='utf-8')
+        title = 'Rockstar GTA 6 cheats and aimbot sold online'
         self.assertEqual(self.hat.ele([{'baslik': title}]), [])
         self.assertEqual(self.hat.sonuc['atlanan'][-1], {
-            'baslik': title, 'neden': 'deterministik güvenilirlik engeli: reportedly'})
+            'baslik': title, 'neden': 'deterministik güvenilirlik engeli: cheats'})
 
     def test_timeout_moves_model_behind_healthy_and_untried_after_reload(self):
         slow, fast, untried = ({'ad': 'inkling'}, {'ad': 'big-pickle'}, {'ad': 'new'})
@@ -1049,7 +1055,7 @@ class HatTests(unittest.TestCase):
 
     def test_unreliable_local_veto_does_not_hide_followed_or_high_hype(self):
         self._oyunlar([{'ad': 'Takipli', 'eslesme': []}])
-        candidates = [self._aday(0, 'Takipli yeni sezon'), self._aday(1, 'Yeni oyun duyurusu'), self._aday(2, 'New game reportedly leaked')]
+        candidates = [self._aday(0, 'Takipli yeni sezon'), self._aday(1, 'Yeni oyun duyurusu'), self._aday(2, 'New game cheats released')]
         decisions = [{'aday_id': i, 'karar': 'ele', 'hype': score, 'neden': 'anlamsız gerekçe'} for i, score in enumerate([4, 9, 10])]
         with patch.object(self.hat, 'zincir', return_value=decisions):
             selected = self.hat.ele(candidates)
