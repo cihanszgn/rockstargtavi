@@ -1169,9 +1169,9 @@ class AyarlarKilidi(unittest.TestCase):
         yol = pathlib.Path(__file__).resolve().parents[1] / "sosyal" / "ayarlar.json"
         return json.loads(yol.read_text(encoding="utf-8"))
 
-    def test_instagram_gorsel_kapali_reel_ve_short_kucuk(self):
+    def test_instagram_gorsel_gunde_dort_reel_ve_short_kucuk(self):
         g = self.ayar()["gunluk_en_fazla"]
-        self.assertEqual(g["instagram"], 0, "Instagram statik görsel paylaşımı durdu")
+        self.assertEqual(g["instagram"], 4, "Instagram görsel gönderisi günde 4 (Cio, 2026-12-06)")
         self.assertEqual((g["instagram_reel"], g["youtube"]), (3, 4), "günde 3 Reels / 4 Shorts")
 
     def test_video_esikleri_bicime_gore(self):

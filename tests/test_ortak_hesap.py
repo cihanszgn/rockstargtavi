@@ -118,7 +118,7 @@ class Limit(Ortak):
         a = json.loads((pathlib.Path(__file__).resolve().parents[1] / "sosyal" / "ayarlar.json").read_text(encoding="utf-8"))
         # 2026-11-24 (Cio): Instagram'da haberler tekrar atılmaz, video adayı haber yalnız Reels alır.
         # 2026-11-29: Reels ve Shorts aynı oyun aralığına tabidir; aralığa takılan haber görsel alır.
-        self.assertEqual((a["gunluk_en_fazla"]["instagram_reel"], a["gunluk_en_fazla"]["youtube"], a["gunluk_en_fazla"]["instagram"]), (3, 4, 0))
+        self.assertEqual((a["gunluk_en_fazla"]["instagram_reel"], a["gunluk_en_fazla"]["youtube"], a["gunluk_en_fazla"]["instagram"]), (3, 4, 4))  # 2026-12-06 (Cio): görsel gönderi yeniden açık, günde 4
         self.assertEqual(a["haber_disi_gunluk_en_fazla"]["instagram"], 1)
         self.assertTrue(a["instagram_tek_gonderi"])
         self.assertTrue(a["instagram_haber_yalniz_reel"])
