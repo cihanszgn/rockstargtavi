@@ -41,6 +41,23 @@ class DogrulanabilirlikTests(unittest.TestCase):
         h.tek_kaynak_blogu_onar(valid, candidate)
         self.assertEqual(valid['otomasyon']['teyit_turu'], 'resmi')
 
+    def test_missing_visible_label_is_prefixed_and_tag_sets_are_equalised(self):
+        diller = {lang: {'baslik': f'Title {lang}', 'etiketler': ['#GTA6', '#Rockstar', '#News']} for lang in h.oto.DILLER}
+        diller['en']['baslik'] = 'Rumor: Already labelled'
+        diller['de']['etiketler'] = ['#Foo', '#Bar', '#Baz']
+        article = {'diller': diller, 'otomasyon': {'teyit_turu': 'kesif'}}
+        h.tek_kaynak_blogu_onar(article, self.aday(0))
+        h.etiketleri_esitle(article)
+        self.assertEqual(article['diller']['tr']['baslik'], 'İddia: Title tr')
+        self.assertEqual(article['diller']['en']['baslik'], 'Rumor: Already labelled')
+        self.assertEqual(article['diller']['zh']['baslik'], '传闻：Title zh')
+        for lang in h.oto.DILLER:
+            self.assertTrue(h.oto.dogrulanmamis_etiketi(article['diller'][lang]['baslik'], lang), lang)
+            self.assertEqual(article['diller'][lang]['etiketler'], ['#GTA6', '#Rockstar', '#News'])
+        official = {'diller': {'tr': {'baslik': 'Plain'}}, 'otomasyon': {'teyit_turu': 'resmi'}}
+        h.tek_kaynak_blogu_onar(official, self.aday(1, official=True))
+        self.assertEqual(official['diller']['tr']['baslik'], 'Plain')
+
     def test_writer_gets_single_source_instruction_only_for_non_official_candidates(self):
         seen = []
 

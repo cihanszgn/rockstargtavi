@@ -567,6 +567,34 @@ def tek_kaynak_blogu_onar(article, candidate):
     auto['tek_kaynak'] = claim
     for key in ('birincil_kaynak', 'capraz_kaynaklar'):
         auto.pop(key, None)
+    # Görünür etiket sabit biçimdir; yazar atladıysa başlığın başına eklenir (metin atfı yazarda aranır).
+    for lang, text in (article.get('diller') or {}).items():
+        label = TEK_KAYNAK_ETIKET.get(lang)
+        if label and isinstance(text, dict) and isinstance(text.get('baslik'), str) \
+                and text['baslik'].strip() and not oto.dogrulanmamis_etiketi(text['baslik'], lang):
+            text['baslik'] = label + text['baslik'].strip()
+
+
+TEK_KAYNAK_ETIKET = {'tr': 'İddia: ', 'en': 'Rumor: ', 'es': 'Rumor: ', 'fr': 'Rumeur : ',
+                     'de': 'Gerücht: ', 'nl': 'Gerucht: ', 'zh': '传闻：'}
+
+
+def etiketleri_esitle(article):
+    """Dil etiket kümeleri farklıysa (hazirla yedi dilde aynı ister) geçerli ilk kümeyi (tr öncelikli) hepsine verir."""
+    diller = article.get('diller') if isinstance(article, dict) else None
+    if not isinstance(diller, dict):
+        return
+    def gecerli(tags):
+        return (isinstance(tags, list) and 3 <= len(tags) <= 6 and all(isinstance(t, str) and re.fullmatch(r'#[A-Za-z0-9]+', t) for t in tags)
+                and len({t.casefold() for t in tags}) == len(tags))
+    sets = {lang: (text.get('etiketler') if isinstance(text, dict) else None) for lang, text in diller.items()}
+    if not sets or len({frozenset(t.casefold() for t in v) for v in sets.values() if gecerli(v)}) <= 1 and all(gecerli(v) for v in sets.values()):
+        return
+    kaynak = next((v for lang, v in sorted(sets.items(), key=lambda kv: kv[0] != 'tr') if gecerli(v)), None)
+    if kaynak:
+        for text in diller.values():
+            if isinstance(text, dict):
+                text['etiketler'] = list(kaynak)
 
 
 def otomasyon_kokune_tasi(value):
@@ -1579,7 +1607,10 @@ class Hat:
                 'teyit_turu yalnız resmi, birincil (görev metnindeki tüm birincil koşulları gerçekten sağlıyorsa) veya tek_kaynak olabilir; '
                 '"kesif" gibi başka değerler geçersizdir; koşulları emin değilsen tek_kaynak yaz. Kök haber nesnesine fazladan alan ekleme. '
                 'Her dil başlığı İddia:/Rumor:/Rumor:/Rumeur :/Gerücht:/Gerucht:/传闻： etiketiyle başlasın ve metin kaynağı adıyla anıp '
-                'iddiayı ona atfetsin. Kaynak forum/isimsiz/sosyal ise {"durum":"atla","neden":"..."} döndür.')
+                'iddiayı ona atfetsin. Etiket ve etiket kümesi (#Etiket, 3–6, yedi dilde aynı) yazarda aranır. '
+                'Kaynak yayın kaynaklar listesindeki yerleşik bir haber sitesiyse (IGN, GamesRadar+, PC Gamer, Jeuxvideo.com, 3DJuegos vb.) '
+                'forum/isimsiz/sosyal DEĞİLDİR; "tek kaynak" veya "resmî teyit yok" atlama nedeni değildir, tek_kaynak yoluyla yaz. '
+                'Yalnız aday sayfası gerçekten forum/isimsiz/sosyal paylaşımsa veya görüş/rehber/fırsat ise {"durum":"atla","neden":"..."} döndür.')
         data['senaryo_sema_ornekleri'] = {lang: soyut_senaryo(oku(p)) for lang in oto.DILLER
             if (p := self.root / f'video/senaryo/r6-siege-operation-vital-signal-duyuruldu-2026-11-15-{lang}.json').exists()}
         data['senaryo_hedefi'] = {
@@ -1614,6 +1645,7 @@ class Hat:
             # Yazar otomasyon bloğunu bazen dil alanının içine koyar; kök şemaya taşınır.
             otomasyon_kokune_tasi(value)
             tek_kaynak_blogu_onar(article, candidate)
+            etiketleri_esitle(article)
             # Yazar tarihi bazen ISO zaman damgası verir ('2026-12-04T16:00:00+00:00'); gün kısmı alınır.
             if isinstance(article.get('tarih'), str):
                 match = re.fullmatch(r'(\d{4}-\d{2}-\d{2})(?:[T ][\d:.]+(?:Z|[+-]\d{2}:?\d{2})?)?', article['tarih'].strip())
