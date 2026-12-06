@@ -492,8 +492,14 @@ class ModelYolu:
             self.specs = [spec for spec in self.specs if spec['ad'] == preferred]
         if not self.specs:
             raise RuntimeError(f'{rol} için onaylı model bulunamadı')
-        self.specs = [{**spec, 'zaman_asimi': min(180, spec.get('zaman_asimi', 180)),
+        # Süre tavanı yapılandırmadan gelir (ölçümle boyutlandırılır); yalnız saçma değerleri keser.
+        self.specs = [{**spec, 'zaman_asimi': min(600, spec.get('zaman_asimi', 180)),
                        'komut': list(spec.get('komut', []))} for spec in self.specs]
+        for spec in self.specs:
+            # Nemotron'un gizli akıl yürütmesi 200 sn'yi aşıp isteği zaman aşımına düşürür (ölçüldü, 2026-12-06);
+            # yapılandırmada unutulsa bile kapalı gelir.
+            if spec['tur'] == 'nvidia' and 'nemotron' in spec['ad'].lower() and 'chat_template_kwargs' not in spec:
+                spec['chat_template_kwargs'] = {'enable_thinking': False}
         for spec in self.specs:
             if spec['tur'] != 'claude':
                 continue
@@ -506,38 +512,81 @@ class ModelYolu:
                     continue
                 argv.append(source[i]);i += 1
             spec['komut'] = argv+['--tools','']
+        self.rol = rol
         self.failed = set()
         self.olcum = []
         self.son_model = None
+        self.ust_uste = {}
+        # Haber hattındaki kalıcı sağlık karnesi: yalnız altyapı arızası (429/zaman aşımı/5xx) soğutur.
+        import haber_model_saglik as saglik
+        self.saglik_modulu = saglik
+        self.saglik = saglik.ModelSaglik(saglik_yolu(ayar))
+        self.saglik_siralama = bool(config.get('saglik_siralama'))
+
+    def sirali(self):
+        """Soğumada olmayan modeller; `saglik_siralama` açıksa ölçülen başarı/süreye göre (kalıcı öncelik yok)."""
+        hazir = [x for x in self.specs if x['ad'] not in self.failed and not self.saglik.bekliyor(x['ad'])]
+        return self.saglik.sirala(hazir, self.rol) if self.saglik_siralama else hazir
 
     def __call__(self, prompt):
-        for spec in self.specs:
-            if spec['ad'] in self.failed:
-                continue
+        for spec in self.sirali():
             for attempt in range(max(1, min(2, int(spec.get('ag_denemesi', 1))))):
                 t = time.monotonic()
                 try:
                     raw = self.hat.model(spec, prompt)
                     self.son_model = spec['ad']
+                    self.ust_uste[spec['ad']] = 0
                     self.olcum.append({'model': spec['ad'], 'sure_sn': round(time.monotonic()-t, 3), 'ok': True})
+                    self.saglik_kaydet(spec, 'ok', time.monotonic()-t)
                     print(f"  konuşma yargısı {spec['ad']}: {len(self.olcum)} çağrı", file=sys.stderr, flush=True)
                     return raw
                 except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as e:
+                    tur = 'timeout' if isinstance(e, subprocess.TimeoutExpired) else self.saglik_modulu.sonuc_turu(e)
                     self.olcum.append({'model': spec['ad'], 'sure_sn': round(time.monotonic()-t, 3),
-                                       'ok': False, 'hata': str(e)[-400:]})
+                                       'ok': False, 'tur': tur, 'hata': str(e)[-400:]})
+                    self.saglik_kaydet(spec, tur, time.monotonic()-t)
                     if kota_hatasi(str(e)):
                         self.failed.add(spec['ad'])
                         if all(x['ad'] in self.failed for x in self.specs):
                             raise ModelKotasi(str(e)) from e
                         break
                     if isinstance(e, self.haber.SaglayiciYok):
+                        self.failed.add(spec['ad'])
                         break
-            self.failed.add(spec['ad'])
-        raise RuntimeError('mevcut dil modeli çağrılamadı')
+                    if tur == 'timeout':
+                        break   # aynı istek aynı modelde yine zaman aşar; tam süreyi ikinci kez yakma
+            if self.olcum and not self.olcum[-1]['ok']:
+                # Bu modelde art arda iki çağrı altyapı yüzünden düştüyse bu koşuda bırakılır; tek kayıp kalıcı elemeye dönüşmez.
+                ad = spec['ad']
+                self.ust_uste[ad] = self.ust_uste.get(ad, 0) + 1
+                if self.ust_uste[ad] >= 2:
+                    self.failed.add(ad)
+        raise RuntimeError('mevcut dil modeli çağrılamadı: ' + hata_ozeti(self.olcum))
+
+    def saglik_kaydet(self, spec, tur, sure):
+        try:
+            self.saglik.kaydet(spec, tur, sure, self.rol)
+        except OSError:
+            pass   # sağlık karnesi yazılamıyorsa model çağrısı bozulmaz
 
 
 class ModelKotasi(RuntimeError):
     pass
+
+
+def saglik_yolu(ayar):
+    yol = ayar.get('konusma_saglik_yolu')
+    if yol:
+        return pathlib.Path(yol)
+    return pathlib.Path(os.environ.get('YAYIN_KLIP_DIZIN', r'C:\Cihan.Ai\.scratch\yayin-klip')) / 'klip-model-saglik.json'
+
+
+def hata_ozeti(olcum, adet=4):
+    """Son başarısız model çağrılarının kısa dökümü: model, sonuç türü, süre, ham hata sonu. Anahtar/çerez içermez."""
+    olcum = olcum if isinstance(olcum, (list, tuple)) else []
+    satirlar = [f"{x['model']}={x.get('tur', 'hata')}/{x.get('sure_sn')}sn: {str(x.get('hata', ''))[-120:]}"
+                for x in olcum if isinstance(x, dict) and not x.get('ok')]
+    return ' | '.join(satirlar[-adet:]) or 'çağrı yapılamadı (tüm modeller soğumada)'
 
 
 def kota_hatasi(metin):
@@ -1040,7 +1089,7 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
                                     'klip_baslangic_sn': answer['bas_sn'], 'klip_bitis_sn': answer['bit_sn'],
                                     'baskin': 'konusma', 'kaynaklar': ['tarama']}, answer))
         if not valid_count:
-            raise RuntimeError('dil modeli geçerli yargı veremedi')
+            raise RuntimeError('dil modeli geçerli yargı veremedi: ' + hata_ozeti(getattr(model, 'olcum', [])))
         checks = {}
         if cfg['konusma_kaynak_denetimi']:
             claims = [{'id': str(i), 'dokum': [s for s in sentences

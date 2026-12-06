@@ -973,7 +973,9 @@ VIDEO_UZANTILARI = ('.mp4', '.mov', '.webm', '.mkv', '.m4v')
 
 def ytdlp_calistir(args: list[str], zaman_asimi: int = 300) -> str:
     """yt-dlp çalıştırır. YouTube "bot değilsin" (oturum iste) engelinde çerez kullanmadan,
-    farklı istemci türleriyle (android/ios/tv) bir kez daha dener."""
+    farklı istemci türleriyle (android/ios/tv) bir kez daha dener.
+    Yaş sınırında android/ios/tv yedeği işe yaramaz: çerez dosyası varsa --cookies ile bir kez dener, yoksa açık hata."""
+    from klip_youtube import YAS_ENGELI_IFADELERI, cerez_dosyasi  # klip_youtube: aynı tools klasöründe
     def calistir(ek: list[str]):
         try:
             return subprocess.run([sys.executable, '-m', 'yt_dlp', *ek, *args], capture_output=True, text=True,
@@ -981,7 +983,13 @@ def ytdlp_calistir(args: list[str], zaman_asimi: int = 300) -> str:
         except (OSError, subprocess.TimeoutExpired) as e:
             raise DerlemeHatasi(f'yt-dlp çalışmadı: {e} (py -m pip install --user yt-dlp)') from e
     r = calistir([])
-    if r.returncode != 0 and re.search(r'not a bot|Sign in to confirm', r.stderr or ''):
+    hata_metni = (r.stderr or '').lower()
+    if r.returncode != 0 and any(x in hata_metni for x in YAS_ENGELI_IFADELERI):
+        yol = cerez_dosyasi()
+        if not yol.is_file():
+            raise DerlemeHatasi(f'yaş sınırlı video: çerez dosyası yok ({yol})')
+        r = calistir(['--cookies', str(yol)])
+    elif r.returncode != 0 and re.search(r'not a bot|Sign in to confirm', r.stderr or ''):
         r = calistir(['--extractor-args', 'youtube:player_client=android,ios,tv'])
     if r.returncode != 0:
         raise DerlemeHatasi('yt-dlp hatası: ' + (r.stderr.strip().splitlines() or ['?'])[-1][:300])

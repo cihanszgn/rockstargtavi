@@ -22,7 +22,7 @@ def paket():
                                {'bas': 110, 'bit': 112, 'metin': 'Sonuç Kongo çıktı'}]}
 
 
-def oy(model='nvidia/minimax', **ek):
+def oy(model='opencode/deepseek-v4.1-flash-free', **ek):
     return {'model': model, 'puan': 8, 'alinti': 'Sonuç Kongo çıktı', 'espri_sn': 110,
             'kurulum_alintisi': 'Türkiye doğsun diye dua ettim', 'kurulum_sn': 100, **ek}
 
@@ -67,8 +67,9 @@ def test_klip_fuzzy_normalize():
 
 def test_klip_iki_farkli_aile_sart():
     p=paket()
-    assert not kj.sonuc_uret([oy(),oy('nvidia/minimax-diger')],p)['onay']
+    assert not kj.sonuc_uret([oy(),oy('opencode/deepseek-diger')],p)['onay']
     assert not kj.sonuc_uret([oy(),oy('nvidia/nemotron',puan=6)],p)['onay']
+    assert not kj.sonuc_uret([oy('nvidia/stepfun-ai/step-5-preview'),oy('nvidia/nemotron')],p)['onay']  # onaysız aile oy kullanamaz
     assert kj.sonuc_uret([oy(),oy('nvidia/nemotron')],p)['onay']
     p['juri']=kj.sonuc_uret([oy(),oy('nvidia/nemotron')],p)
     assert kj.gecerli(p)
@@ -76,32 +77,75 @@ def test_klip_iki_farkli_aile_sart():
     assert not kj.gecerli(p)
 
 
-def test_klip_juri_kota_icerik_oyuna_donusmez(tmp_path):
+def test_klip_juri_kota_hemen_soguturur_zaman_asimi_uc_kezde(tmp_path):
     health=tmp_path/'h.json'
-    specs=[{'ad':'nvidia/minimax','tur':'nvidia'},{'ad':'nvidia/nemotron','tur':'nvidia'}]
+    specs=[{'ad':'opencode/deepseek-v4.1-flash-free','tur':'opencode'},{'ad':'nvidia/nemotron','tur':'nvidia'}]
     def call(spec,prompt):
-        if 'minimax' in spec['ad']: raise subprocess.TimeoutExpired('model',180)
+        if 'deepseek' in spec['ad']: raise subprocess.TimeoutExpired('model',180)
         return 'Free usage limit reached'
     real=kj.saglik_yaz
     with mock.patch.object(kj,'saglik_yaz',side_effect=lambda m,ok,hata='':real(m,ok,hata,health)),mock.patch.object(kj,'saglik_oku',return_value={}):
         assert not kj.denetle(paket(),cagir=call,specs=specs)['onay']
     data=json.loads(health.read_text(encoding='utf-8'))
-    assert all(x['bekle_bitis']>x['son_deneme'] for x in data.values())
+    assert data['nvidia/nemotron']['bekle_bitis']>data['nvidia/nemotron']['son_deneme']      # kota: hemen soğur
+    d=data['opencode/deepseek-v4.1-flash-free']
+    assert d['sonuc']=='timeout' and d['bekle_bitis']==0                                      # tek zaman aşımı soğutmaz
+    for _ in range(2): real('opencode/deepseek-v4.1-flash-free',False,'180 sn zaman aşımı',health)
+    data=json.loads(health.read_text(encoding='utf-8'))
+    assert data['opencode/deepseek-v4.1-flash-free']['bekle_bitis']>0                         # art arda 3 altyapı arızası
     assert kj.sirala(specs,data)==[]
+
+
+def test_klip_juri_icerik_reddi_soguturmaz(tmp_path):
+    health=tmp_path/'h.json'
+    for _ in range(5): kj.saglik_yaz('nvidia/nemotron',False,'JSONDecodeError: Expecting value',health)
+    kj.saglik_yaz('nvidia/nemotron',False,'OpenCode çıktısı token sınırında kesildi',health)
+    d=json.loads(health.read_text(encoding='utf-8'))['nvidia/nemotron']
+    assert d['bekle_bitis']==0 and d['ust_uste_altyapi']==0
+
+
+def test_klip_juri_opencode_kotasi_alti_saat_soguturur(tmp_path):
+    health=tmp_path/'h.json'
+    kj.saglik_yaz('opencode/deepseek-v4.1-flash-free',False,'429 retry-after 25000',health)
+    d=json.loads(health.read_text(encoding='utf-8'))['opencode/deepseek-v4.1-flash-free']
+    assert d['bekle_bitis']-d['son_deneme']>=6*3600-1
+
+
+def test_klip_juri_gecici_5xx_bir_kez_yeniden_denenir(tmp_path):
+    specs=[{'ad':'nvidia/nemotron','tur':'nvidia'},{'ad':'opencode/deepseek-v4.1-flash-free','tur':'opencode'}]
+    cevap=json.dumps({'puan':8,'alinti':'Sonuç Kongo çıktı','espri_sn':110,'kurulum_alintisi':'Türkiye doğsun diye dua ettim','kurulum_sn':100})
+    cagrilar=[]
+    def call(spec,prompt):
+        cagrilar.append(spec['ad'])
+        if spec['ad']=='nvidia/nemotron' and cagrilar.count(spec['ad'])==1: raise RuntimeError('HTTP 503 service unavailable')
+        return cevap
+    with mock.patch.object(kj,'saglik_yaz'),mock.patch.object(kj,'saglik_oku',return_value={}):
+        sonuc=kj.denetle(paket(),cagir=call,specs=specs)
+    assert sonuc['onay'] and cagrilar.count('nvidia/nemotron')==2
+    assert {o['aile'] for o in sonuc['oylar']}=={'nemotron','deepseek'}
+
+
+def test_klip_juri_tek_aile_ag_cagirmaz_ve_nedeni_yazar():
+    with mock.patch.object(kj,'saglik_oku',return_value={}):
+        call=mock.Mock()
+        specs=[{'ad':'nvidia/nvidia/nemotron-3-ultra-550b-a55b','tur':'nvidia'},{'ad':'nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b','tur':'nvidia'}]
+        sonuc=kj.denetle(paket(),cagir=call,specs=specs)
+        assert not sonuc['onay'] and sonuc['gecici'] and 'nemotron' in sonuc['hata']
+        call.assert_not_called()
 
 
 def test_klip_juri_eksik_aile_ag_cagirmaz():
     with mock.patch.object(kj,'saglik_oku',return_value={}):
         call=mock.Mock()
-        sonuc=kj.denetle(paket(),cagir=call,specs=[{'ad':'nvidia/minimax','tur':'nvidia'}])
+        sonuc=kj.denetle(paket(),cagir=call,specs=[{'ad':'nvidia/stepfun-ai/step-5-preview','tur':'nvidia'}])
         assert not sonuc['onay'] and sonuc['gecici']
         call.assert_not_called()
 
 
 def test_klip_saglik_son_basariya_gore():
-    specs=[{'ad':'nvidia/minimax','tur':'nvidia'},{'ad':'nvidia/nemotron','tur':'nvidia'}]
+    specs=[{'ad':'opencode/deepseek-v4.1-flash-free','tur':'opencode'},{'ad':'nvidia/nemotron','tur':'nvidia'}]
     assert kj.sirala(specs,{'nvidia/nemotron':{'son_basarili':5}})[0]['ad']=='nvidia/nemotron'
-    assert kj.sirala(specs,{'nvidia/minimax':{'son_basarili':8}})[0]['ad']=='nvidia/minimax'
+    assert kj.sirala(specs,{'opencode/deepseek-v4.1-flash-free':{'son_basarili':8}})[0]['ad']=='opencode/deepseek-v4.1-flash-free'
 
 
 def test_klip_istanbul_gun_ve_ortak_sinir():

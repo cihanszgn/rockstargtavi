@@ -10,8 +10,10 @@ import difflib
 import html
 import json
 import math
+import os
 import pathlib
 import re
+import shutil
 import subprocess
 import time
 import urllib.parse
@@ -41,23 +43,71 @@ def video_id(arg):
     return value if re.fullmatch(r'[A-Za-z0-9_-]{11}', value) else None
 
 
+# Yaş sınırı ifadeleri (yt-dlp: "Sign in to confirm your age. This video may be inappropriate for some users.").
+YAS_ENGELI_IFADELERI = ("confirm your age", "age-restricted", "inappropriate for some users")
+
+
+class CerezDosyasiYok(RuntimeError):
+    """Yaş sınırlı video var ama çerez dosyası yok: yeniden denemenin anlamı yok."""
+
+
+def yas_engeli(exc):
+    text = str(exc).lower()
+    return any(x in text for x in YAS_ENGELI_IFADELERI)
+
+
 def bot_engeli(exc):
+    if yas_engeli(exc):  # "confirm you" yaş mesajında da geçer; android/ios/tv yedeği yaş sınırına yaramaz
+        return False
     text = str(exc).lower()
     return any(x in text for x in ("not a bot", 'confirm you', 'http error 403', 'status code: 403'))
 
 
+def js_secenekleri():
+    """yt-dlp Python API'si config.txt okumaz: yaş sınırlı videolar için JS çözücü (node) ve
+    uzak bileşen (ejs:github) açıkça verilir. Node yoksa boş kalır (eski davranış)."""
+    if not shutil.which('node'):
+        return {}
+    return {'js_runtimes': {'node': {}}, 'remote_components': ['ejs:github']}
+
+
+def cerez_dosyasi():
+    """Yaş sınırlı videolar için YouTube oturum çerezi (Netscape cookies.txt). Repo dışında tutulur.
+    İçeriği okunmaz/yazdırılmaz; yalnız yolu verilir."""
+    env = os.environ.get('KLIP_YT_CEREZ')
+    if env:
+        return pathlib.Path(env)
+    base = os.environ.get('LOCALAPPDATA') or str(pathlib.Path.home())
+    return pathlib.Path(base)/'rockstargtavi-sosyal'/'youtube-cerez.txt'
+
+
+def _cerezle(operasyon, hata):
+    yol = cerez_dosyasi()
+    if not yol.is_file():
+        raise CerezDosyasiYok(f'yaş sınırlı video: çerez dosyası yok ({yol})') from hata
+    return operasyon({'cookiefile': str(yol)})
+
+
 def istemciyle(operasyon):
-    """Normal istemci önce; yalnız bot/403 engelinde bir kez çerezsiz yedek."""
+    """Normal istemci önce. Bot/403 engelinde bir kez android/ios/tv yedeği.
+    Yaş sınırında yedek atlanır; çerez dosyası varsa bir kez onunla denenir, yoksa açık hata."""
     try:
         return operasyon({}), 'normal'
     except Exception as e:
+        if yas_engeli(e):
+            return _cerezle(operasyon, e), 'cerez'
         if not bot_engeli(e):
             raise
-    return operasyon({'extractor_args': {'youtube': {'player_client': ['android', 'ios', 'tv']}}}), 'android,ios,tv'
+    try:
+        return operasyon({'extractor_args': {'youtube': {'player_client': ['android', 'ios', 'tv']}}}), 'android,ios,tv'
+    except Exception as e:
+        if yas_engeli(e):
+            return _cerezle(operasyon, e), 'cerez'
+        raise
 
 
 def dene(islem, deneme=2, bekle=5.0):
-    """Geçici indirme/ffmpeg çökmesi için tek yeniden deneme; bot engeli ve üyelik hatası yeniden denenmez.
+    """Geçici indirme/ffmpeg çökmesi için tek yeniden deneme; bot, yaş sınırı ve üyelik hatası yeniden denenmez.
     Hata hep RuntimeError olarak çıkar (yt-dlp DownloadError analizi çökertmesin)."""
     son = None
     for i in range(deneme):
@@ -65,7 +115,8 @@ def dene(islem, deneme=2, bekle=5.0):
             return islem()
         except Exception as e:
             son = e
-            if bot_engeli(e) or any(x in str(e).lower() for x in ('members-only', 'private video', 'unavailable')):
+            if bot_engeli(e) or yas_engeli(e) or isinstance(e, CerezDosyasiYok) \
+                    or any(x in str(e).lower() for x in ('members-only', 'private video', 'unavailable')):
                 break
             if i + 1 < deneme:
                 time.sleep(bekle)
@@ -83,7 +134,7 @@ def bilgi(arg, flat=False, limit=50):
     def run(extra):
         opts = {'quiet': True, 'no_warnings': True, 'logger': SessizLog(),
                 'skip_download': True, 'socket_timeout': 30, 'retries': 1,
-                'extract_flat': 'in_playlist' if flat else False,
+                'extract_flat': 'in_playlist' if flat else False, **js_secenekleri(),
                 **({'playlistend': limit, 'extractor_args': {'youtubetab': {'approximate_date': ['1']}}}
                    if flat else {'noplaylist': True}), **extra}
         with yt_dlp.YoutubeDL(opts) as dl:
@@ -285,7 +336,7 @@ def bolum_indir(vod, a, b, hedef, ff, ses=False):
             'outtmpl': str(hedef), 'ffmpeg_location': ff, 'socket_timeout': 30,
             'retries': 1, 'fragment_retries': 1, 'overwrites': True,
             'download_ranges': download_range_func(None, [(a, b)]),
-            'force_keyframes_at_cuts': True, 'merge_output_format': 'mkv', **extra}
+            'force_keyframes_at_cuts': True, 'merge_output_format': 'mkv', **js_secenekleri(), **extra}
         # yt-dlp CLI de bunu ayarlar: FFmpegFD.available() downloader opts'u okumuyor.
         token = FFmpegPostProcessor._ffmpeg_location.set(ff)
         try:

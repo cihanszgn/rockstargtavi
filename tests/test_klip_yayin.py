@@ -37,7 +37,7 @@ def sahte_kalite(*args, **kwargs):
     kanit = {'klip_baslangic_sn': 100, 'klip_bitis_sn': 140, 'dokum_metni': 'kurulum sonuc',
              'dokum_cumleleri': [{'bas': 100, 'bit': 102, 'metin': 'kurulum'}, {'bas': 110, 'bit': 112, 'metin': 'sonuc'}]}
     oy = {'puan': 8, 'alinti': 'sonuc', 'espri_sn': 110, 'kurulum_alintisi': 'kurulum', 'kurulum_sn': 100}
-    j = kj.sonuc_uret([{**oy, 'model': m} for m in ('nvidia/nemotron', 'nvidia/minimax')], kanit)
+    j = kj.sonuc_uret([{**oy, 'model': m} for m in ('nvidia/nemotron', 'opencode/deepseek-v4.1-flash-free')], kanit)
     puan = 80
     if args:
         p = args[0].get('paket') or {}

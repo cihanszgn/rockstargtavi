@@ -460,5 +460,42 @@ class KomutSatiriTesti(unittest.TestCase):
             self.assertEqual(vod['hls'], 'https://x/1080p.m3u8')
 
 
+class OnayliGorselModel(unittest.TestCase):
+    def test_varsayilan_model_onayli_nvidia_vl_ve_claude_yok(self):
+        self.assertEqual(ko.MODEL_VARSAYILAN, 'nvidia/nemotron-3.5-super-vl-120b-a12b')
+        self.assertFalse(hasattr(ko, '_claude_gorsel'))
+
+    def test_nvidia_gorsel_gorsel_ve_dusunme_kapali_gonderir(self):
+        gorulen = {}
+        class Yanit:
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self, *a): return json.dumps({'choices': [{'message': {'content': '{"karar":"evet"}'}}]}).encode()
+        def sahte(istek, timeout=0):
+            gorulen['govde'] = json.loads(istek.data)
+            gorulen['yetki'] = istek.get_header('Authorization')
+            return Yanit()
+        with tempfile.TemporaryDirectory() as t:
+            (pathlib.Path(t) / 'kolaj.jpg').write_bytes(b'JPEGDATA')
+            with mock.patch.dict('os.environ', {'NVIDIA_API_KEY': 'k-test'}),                     mock.patch('urllib.request.urlopen', sahte):
+                y = ko._nvidia_gorsel('soru', t)
+        g = gorulen['govde']
+        self.assertEqual(y['metin'], '{"karar":"evet"}')
+        self.assertEqual(g['model'], 'nvidia/nemotron-3.5-super-vl-120b-a12b')
+        self.assertEqual(g['chat_template_kwargs'], {'enable_thinking': False})
+        self.assertEqual(g['messages'][1]['content'][1]['type'], 'image_url')
+        self.assertTrue(g['messages'][1]['content'][1]['image_url']['url'].startswith('data:image/jpeg;base64,'))
+        self.assertEqual(gorulen['yetki'], 'Bearer k-test')
+
+    def test_nvidia_gorsel_http_hatasi_oyun_hatasi_olur(self):
+        import urllib.error
+        with tempfile.TemporaryDirectory() as t:
+            (pathlib.Path(t) / 'kolaj.jpg').write_bytes(b'x')
+            hata = urllib.error.HTTPError('u', 429, 'x', {}, None)
+            with mock.patch.dict('os.environ', {'NVIDIA_API_KEY': 'k'}), mock.patch('urllib.request.urlopen', side_effect=hata):
+                with self.assertRaisesRegex(ko.OyunHatasi, 'HTTP 429'):
+                    ko._nvidia_gorsel('soru', t)
+
+
 if __name__ == '__main__':
     unittest.main()

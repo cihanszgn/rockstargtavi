@@ -1,5 +1,6 @@
 """YouTube sözleşmeleri: ağ, hesap, ASR/model çağrısı gerektirmez."""
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -9,6 +10,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]/'tools'))
 import klip_youtube as q
+import klip_derleme as kd
 import klip_konusma as k
 import yayin_klip as y
 
@@ -195,6 +197,144 @@ class Istemci(unittest.TestCase):
         islem=Mock(side_effect=Exception('Join this channel: members-only'))
         with self.assertRaises(RuntimeError): q.dene(islem)
         self.assertEqual(islem.call_count,1)
+
+
+YAS_METIN=('ERROR: [youtube] abcdefghijk: Sign in to confirm your age. This video may be inappropriate '
+           'for some users. Use --cookies-from-browser or --cookies for the authentication.')
+
+
+class YasSiniri(unittest.TestCase):
+    def test_yas_engeli_bot_sayilmaz(self):
+        self.assertTrue(q.yas_engeli(RuntimeError(YAS_METIN)))
+        self.assertFalse(q.bot_engeli(RuntimeError(YAS_METIN)))
+        self.assertTrue(q.bot_engeli(RuntimeError("Sign in to confirm you're not a bot")))
+        self.assertFalse(q.yas_engeli(RuntimeError("Sign in to confirm you're not a bot")))
+
+    def test_cerez_yolu_env_ve_varsayilan(self):
+        with tempfile.TemporaryDirectory() as d:
+            with patch.dict(os.environ):
+                os.environ['KLIP_YT_CEREZ']=str(pathlib.Path(d)/'ozel.txt')
+                self.assertEqual(q.cerez_dosyasi(), pathlib.Path(d)/'ozel.txt')
+                os.environ.pop('KLIP_YT_CEREZ')
+                os.environ['LOCALAPPDATA']=d
+                self.assertEqual(q.cerez_dosyasi(),
+                    pathlib.Path(d)/'rockstargtavi-sosyal'/'youtube-cerez.txt')
+
+    def test_yas_siniri_cerez_dosyasi_varsa_cookiefile_ile_bir_kez(self):
+        with tempfile.TemporaryDirectory() as d:
+            cerez=pathlib.Path(d)/'youtube-cerez.txt'
+            cerez.write_text('# test sahte dosya\n', encoding='utf-8')
+            run=Mock(side_effect=[RuntimeError(YAS_METIN), {'id':'ok'}])
+            with patch.dict(os.environ, {'KLIP_YT_CEREZ': str(cerez)}):
+                value, client=q.istemciyle(run)
+        self.assertEqual((value, client), ({'id':'ok'}, 'cerez'))
+        self.assertEqual(run.call_count, 2)
+        self.assertEqual(run.call_args_list[0][0][0], {})
+        self.assertEqual(run.call_args_list[1][0][0], {'cookiefile': str(cerez)})
+
+    def test_yas_siniri_cerez_dosyasi_yoksa_acik_hata_ve_yedek_yok(self):
+        with tempfile.TemporaryDirectory() as d:
+            yol=pathlib.Path(d)/'yok.txt'
+            run=Mock(side_effect=[RuntimeError(YAS_METIN)])
+            with patch.dict(os.environ, {'KLIP_YT_CEREZ': str(yol)}):
+                with self.assertRaises(RuntimeError) as c: q.istemciyle(run)
+        self.assertIn('çerez dosyası yok', str(c.exception))
+        self.assertIn(str(yol), str(c.exception))
+        self.assertEqual(run.call_count, 1)
+        for call in run.call_args_list:
+            self.assertNotIn('extractor_args', call[0][0])   # android/ios/tv yedeği çalışmadı
+
+    def test_yas_siniri_android_yedeginde_de_cerezle(self):
+        with tempfile.TemporaryDirectory() as d:
+            cerez=pathlib.Path(d)/'c.txt'
+            cerez.write_text('# test sahte dosya\n', encoding='utf-8')
+            run=Mock(side_effect=[RuntimeError("Sign in to confirm you're not a bot"),
+                                  RuntimeError(YAS_METIN), {'id':'ok'}])
+            with patch.dict(os.environ, {'KLIP_YT_CEREZ': str(cerez)}):
+                value, client=q.istemciyle(run)
+        self.assertEqual((value, client), ({'id':'ok'}, 'cerez'))
+        self.assertEqual(run.call_count, 3)
+        self.assertEqual(run.call_args[0][0], {'cookiefile': str(cerez)})
+
+    def test_bot_engeli_degismedi_yas_yok(self):
+        # Mevcut bot davranışı: yalnız bot/403 için android/ios/tv yedeği, çerez denenmez.
+        with tempfile.TemporaryDirectory() as d:
+            with patch.dict(os.environ, {'KLIP_YT_CEREZ': str(pathlib.Path(d)/'c.txt')}):
+                run=Mock(side_effect=[RuntimeError("Sign in to confirm you're not a bot"), {'id':'ok'}])
+                value, client=q.istemciyle(run)
+        self.assertEqual(client,'android,ios,tv')
+        self.assertEqual(run.call_count,2)
+
+    def test_yas_siniri_dene_yeniden_denemez(self):
+        islem=Mock(side_effect=Exception(YAS_METIN))
+        with patch.object(q.time,'sleep') as sl:
+            with self.assertRaises(RuntimeError): q.dene(islem)
+        self.assertEqual(islem.call_count,1)
+        sl.assert_not_called()
+        islem=Mock(side_effect=q.CerezDosyasiYok('yaş sınırlı video: çerez dosyası yok (x)'))
+        with patch.object(q.time,'sleep') as sl:
+            with self.assertRaises(RuntimeError) as c: q.dene(islem)
+        self.assertEqual(islem.call_count,1)
+        self.assertIn('çerez dosyası yok', str(c.exception))
+        sl.assert_not_called()
+
+
+class DerlemeYasSiniri(unittest.TestCase):
+    def _sonuc(self, code, stdout='', stderr=''):
+        return Mock(returncode=code, stdout=stdout, stderr=stderr)
+
+    def test_ytdlp_calistir_yas_siniri_cerezle_bir_kez(self):
+        with tempfile.TemporaryDirectory() as d:
+            cerez=pathlib.Path(d)/'c.txt'
+            cerez.write_text('# test sahte dosya\n', encoding='utf-8')
+            calls=[self._sonuc(1, stderr=YAS_METIN), self._sonuc(0, stdout='{}')]
+            with patch.dict(os.environ, {'KLIP_YT_CEREZ': str(cerez)}), \
+                 patch.object(kd.subprocess, 'run', side_effect=calls) as run:
+                out=kd.ytdlp_calistir(['--dump-single-json', 'https://www.youtube.com/watch?v=abcdefghijk'])
+        self.assertEqual(out, '{}')
+        self.assertEqual(run.call_count, 2)
+        cmd=run.call_args_list[1][0][0]
+        self.assertIn('--cookies', cmd)
+        self.assertEqual(cmd[cmd.index('--cookies')+1], str(cerez))
+        self.assertNotIn('--extractor-args', cmd)
+
+    def test_ytdlp_calistir_yas_siniri_cerez_yoksa_acik_hata(self):
+        with tempfile.TemporaryDirectory() as d:
+            yol=pathlib.Path(d)/'yok.txt'
+            with patch.dict(os.environ, {'KLIP_YT_CEREZ': str(yol)}), \
+                 patch.object(kd.subprocess, 'run', side_effect=[self._sonuc(1, stderr=YAS_METIN)]) as run:
+                with self.assertRaises(kd.DerlemeHatasi) as c:
+                    kd.ytdlp_calistir(['--skip-download', 'https://www.youtube.com/watch?v=abcdefghijk'])
+        self.assertIn('çerez dosyası yok', str(c.exception))
+        self.assertIn(str(yol), str(c.exception))
+        self.assertEqual(run.call_count, 1)
+
+    def test_ytdlp_calistir_bot_engelinde_android_yedegi_degismedi(self):
+        calls=[self._sonuc(1, stderr="ERROR: Sign in to confirm you're not a bot"), self._sonuc(0, stdout='ok')]
+        with patch.object(kd.subprocess, 'run', side_effect=calls) as run:
+            self.assertEqual(kd.ytdlp_calistir(['x']), 'ok')
+        self.assertIn('youtube:player_client=android,ios,tv', run.call_args_list[1][0][0])
+
+
+    def test_js_secenekleri_node_varsa_cozucu_ve_uzak_bilesen(self):
+        with patch.object(q.shutil, 'which', return_value='C:/node.exe'):
+            self.assertEqual(q.js_secenekleri(), {'js_runtimes': {'node': {}}, 'remote_components': ['ejs:github']})
+        with patch.object(q.shutil, 'which', return_value=None):
+            self.assertEqual(q.js_secenekleri(), {})
+
+    def test_bilgi_opts_js_secenekleriyle_yt_dlp_ye_gider(self):
+        import types
+        gorulen = {}
+        class Sahte:
+            def __init__(self, opts): gorulen.update(opts)
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def extract_info(self, *a, **k): return {'id': 'x'}
+        modul = types.SimpleNamespace(YoutubeDL=Sahte)
+        with patch.dict(sys.modules, {'yt_dlp': modul}), patch.object(q.shutil, 'which', return_value='node'):
+            q.bilgi('https://www.youtube.com/watch?v=abcdefghijk')
+        self.assertEqual(gorulen['js_runtimes'], {'node': {}})
+        self.assertEqual(gorulen['remote_components'], ['ejs:github'])
 
 
 if __name__ == '__main__':

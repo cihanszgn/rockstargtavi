@@ -26,15 +26,17 @@ KARE_SAYISI = 3
 KARE_GENISLIK = 640
 SORU_ZAMAN_ASIMI = 240
 OYUN_AD_AZAMI = 40
-MODEL_VARSAYILAN = 'sonnet'
+MODEL_VARSAYILAN = 'nvidia/nemotron-3.5-super-vl-120b-a12b'  # onaylı görsel model; Claude/Codex kullanılmaz
 
 SISTEM = 'You identify video games from livestream screenshots. Reply with a single JSON object only, no other text.'
-ISTEM = ('Read the image file {dosya} (three video frames side by side, from one livestream clip). '
+ISTEM = ('Look at the attached image {dosya} (three video frames side by side, from one livestream clip). '
          'The streamer\'s stream category is "{kategori}". Is the game visible in these frames "{kategori}"? '
          'Answer ONLY JSON: {{"karar":"evet"|"hayir"|"bilinmiyor","oyun":"<actual game name if hayir and you are sure, '
          'else null>","kanit":"<short visible evidence: logo, UI text, HUD, character>"}}. '
-         'If the frames do not clearly show a game (menu, desktop, loading screen, black screen, only a webcam) or you '
-         'are not sure, answer "bilinmiyor". Never guess.')
+         'First decide which game the frames actually show, then compare it with the category: "evet" only if it is the same game as the category, '
+         '"hayir" if it is clearly a different game (name it in "oyun"). Judge only from the game content itself (logo, in-game UI, HUD, characters, copyright text); ignore stream overlays, '
+         'banners and titles that merely name a game. If the frames do not clearly show a game (menu, desktop, loading '
+         'screen, black screen, only a webcam) or you are not sure, answer "bilinmiyor". Never guess.')
 
 
 class OyunHatasi(RuntimeError):
@@ -45,31 +47,54 @@ def _simdi() -> str:
     return datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
-def _claude_gorsel(istem: str, cwd: str, model: str = MODEL_VARSAYILAN, zaman_asimi: int = SORU_ZAMAN_ASIMI) -> dict:
-    """Ucuz görsel çağrı: ayar/MCP/skill yüklenmez, yalnız Read aracı, çalışma klasöründeki görseli okur.
-    Dönüş: {'metin': yanıt, 'maliyet_usd': ...}."""
-    exe = shutil.which('claude')
-    if not exe:
-        raise OyunHatasi('claude komutu bulunamadı')
-    argv = [exe, '-p', '--model', model, '--output-format', 'json', '--permission-mode', 'dontAsk',
-            '--tools', 'Read', '--allowedTools', 'Read', '--setting-sources', '', '--strict-mcp-config',
-            '--disable-slash-commands', '--system-prompt', SISTEM]
+def _nvidia_anahtar() -> str:
+    """Anahtar yalnız bellekte: ortamdan, yoksa OpenCode'un mevcut NVIDIA kimliğinden (klip_konusma.ModelYolu ile aynı kaynak)."""
+    key = os.environ.get('NVIDIA_API_KEY')
+    if not key:
+        yol = pathlib.Path.home() / '.local/share/opencode/auth.json'
+        try:
+            key = json.loads(yol.read_text(encoding='utf-8')).get('nvidia', {}).get('key')
+        except (OSError, ValueError):
+            key = None
+    if not isinstance(key, str) or not key.strip():
+        raise OyunHatasi('NVIDIA anahtarı bulunamadı')
+    return key.strip()
+
+
+def _nvidia_gorsel(istem: str, cwd: str, model: str = MODEL_VARSAYILAN, zaman_asimi: int = SORU_ZAMAN_ASIMI) -> dict:
+    """Onaylı görsel model (nemotron-3.5-super-vl): klasördeki kolaj.jpg + istem, düşünme kapalı.
+    Claude/Codex kullanılmaz. Dönüş: {'metin': yanıt, 'maliyet_usd': None}."""
+    import base64
+    import urllib.error
+    import urllib.request
     try:
-        r = subprocess.run(argv, input=istem, cwd=cwd, capture_output=True, text=True, encoding='utf-8',
-                           errors='replace', timeout=zaman_asimi,
-                           creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
-    except (OSError, subprocess.TimeoutExpired) as e:
+        b64 = base64.b64encode((pathlib.Path(cwd) / 'kolaj.jpg').read_bytes()).decode('ascii')
+    except OSError as e:
+        raise OyunHatasi(f'kolaj okunamadı: {e}') from e
+    govde = {'model': model,
+             'messages': [{'role': 'system', 'content': SISTEM},
+                          {'role': 'user', 'content': [{'type': 'text', 'text': istem},
+                                                       {'type': 'image_url', 'image_url': {'url': 'data:image/jpeg;base64,' + b64}}]}],
+             'temperature': 0.1, 'max_tokens': 1024, 'stream': False,
+             'chat_template_kwargs': {'enable_thinking': False}}
+    base = os.environ.get('NVIDIA_BASE_URL', 'https://integrate.api.nvidia.com/v1').rstrip('/')
+    istek = urllib.request.Request(base + '/chat/completions', data=json.dumps(govde).encode('utf-8'),
+                                   headers={'Content-Type': 'application/json', 'Accept': 'application/json',
+                                            'Authorization': 'Bearer ' + _nvidia_anahtar(),
+                                            'User-Agent': 'ctrl-agame-klip-oyun/1'})
+    try:
+        with urllib.request.urlopen(istek, timeout=zaman_asimi) as r:
+            veri = json.load(r)
+        metin = veri['choices'][0]['message']['content']
+    except urllib.error.HTTPError as e:
+        raise OyunHatasi(f'görsel model HTTP {e.code}') from e
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError) as e:
         raise OyunHatasi(f'görsel model çağrısı: {type(e).__name__}') from e
-    if r.returncode != 0:
-        raise OyunHatasi(f'görsel model çağrısı başarısız ({r.returncode}): {(r.stderr or r.stdout)[-300:]}')
-    try:
-        veri = json.loads(r.stdout)
-        metin = veri['result']
-    except (ValueError, KeyError, TypeError) as e:
-        raise OyunHatasi(f'görsel model çıktısı okunamadı: {r.stdout[-200:]}') from e
-    if veri.get('is_error'):
-        raise OyunHatasi(f'görsel model hatası: {str(metin)[-200:]}')
-    return {'metin': str(metin), 'maliyet_usd': veri.get('total_cost_usd')}
+    if isinstance(metin, list):
+        metin = ''.join(p.get('text', '') for p in metin if isinstance(p, dict))
+    if not isinstance(metin, str) or not metin.strip():
+        raise OyunHatasi('görsel model boş yanıt döndürdü')
+    return {'metin': metin.strip(), 'maliyet_usd': None}
 
 
 def yaniti_coz(metin: str, kategori: str) -> dict:
@@ -135,7 +160,7 @@ def oyun_karari(kategori: str | None, aralik: list, kareler_fn, *, elle: str | N
         with _gecici(tmp) as klasor:
             kolaj_yaz(kareler, klasor / 'kolaj.jpg')
             istem = ISTEM.format(dosya='kolaj.jpg', kategori=kategori)
-            y = sor(istem, str(klasor)) if sor else _claude_gorsel(istem, str(klasor), model)
+            y = sor(istem, str(klasor)) if sor else _nvidia_gorsel(istem, str(klasor), model)
     except Exception as e:   # noqa: BLE001 - doğrulama yardımcıdır: hata = ad yazılmaz
         return {**taban, 'oyun': None, 'kaynak': 'dogrulanamadi', 'durum': 'hata', 'hata': f'{type(e).__name__}: {e}'[:300]}
     c = yaniti_coz(y['metin'], kategori)

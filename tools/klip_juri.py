@@ -32,9 +32,11 @@ def aile(model):
     m = str(model).lower()
     if any(x in m for x in ('anthropic', 'claude', 'cliproxy', 'gpt-6.2')):
         return None
-    for parca in ('nemotron', 'kimi', 'step-', 'minimax', 'glm-', 'deepseek', 'big-pickle'):
+    # Onaylı jüri aileleri (2026-12-06, sahibin kararı): yalnız nemotron ve deepseek.
+    # Başka aileler (step/minimax/glm/kimi...) tanınmaz; yapılandırmaya sızsa bile oy kullanamaz.
+    for parca in ('nemotron', 'deepseek'):
         if parca in m:
-            return parca.rstrip('-')
+            return parca
     return None
 
 
@@ -128,14 +130,40 @@ def saglik_oku(yol=SAGLIK):
         return {}
 
 
+ALTYAPI = ('429', 'timeout', '5xx', 'service-error')
+UST_USTE_ALTYAPI = 3          # bu kadar art arda altyapı arızasından sonra model soğur
+SOGUMA_SN = 900
+KOTA_SOGUMA_SN = 3600
+OPENCODE_KOTA_SOGUMA_SN = 6 * 3600   # OpenCode ücretsiz kota ~7 sa sonra yenilenir (ölçüldü)
+
+
+def sonuc_turu(hata):
+    """Hata metnini haber hattındaki sınıflandırmayla ayırır (429 / timeout / 5xx / invalid JSON / service-error ...)."""
+    import haber_model_saglik as ms
+    exc = hata if isinstance(hata, BaseException) else RuntimeError(str(hata))
+    if isinstance(hata, subprocess.TimeoutExpired):
+        return 'timeout'
+    return ms.sonuc_turu(exc)
+
+
 def saglik_yaz(model, ok, hata='', yol=SAGLIK):
+    """Başarı sağlığı temizler. Yalnız altyapı arızası (kota, zaman aşımı, 5xx, servis) soğutur: kota hemen,
+    diğerleri art arda 3 kez olunca. İçerik/biçim reddi (bozuk JSON, token kesilmesi) modeli soğutmaz."""
     with _KILIT:
         data = saglik_oku(yol)
         once = data.get(model, {})
         simdi = time.time()
+        tur = 'ok' if ok else sonuc_turu(hata)
+        altyapi = 0 if ok else (once.get('ust_uste_altyapi', 0) + 1 if tur in ALTYAPI else once.get('ust_uste_altyapi', 0))
+        bekle = 0
+        if not ok:
+            if tur == '429':
+                bekle = simdi + (OPENCODE_KOTA_SOGUMA_SN if model.startswith('opencode/') else KOTA_SOGUMA_SN)
+            elif tur in ALTYAPI and altyapi >= UST_USTE_ALTYAPI:
+                bekle = simdi + SOGUMA_SN
         data[model] = {'son_basarili': simdi if ok else once.get('son_basarili', 0),
-                       'son_deneme': simdi, 'ok': ok, 'hata': str(hata)[-300:],
-                       'bekle_bitis': 0 if ok else simdi + (3600 if re.search(r'429|quota|usage.?limit|kota', str(hata), re.I) else 900)}
+                       'son_deneme': simdi, 'ok': ok, 'sonuc': tur, 'ust_uste_altyapi': altyapi,
+                       'hata': str(hata)[-300:], 'bekle_bitis': bekle}
         yol = pathlib.Path(yol)
         yol.parent.mkdir(parents=True, exist_ok=True)
         tmp = yol.with_suffix('.tmp')
@@ -160,11 +188,16 @@ def denetle(paket, ayar=None, cagir=None, specs=None):
         from klip_konusma import AYAR, ModelYolu
         yol = ModelYolu({**AYAR, **(ayar or {})}, rol='juri')
         specs = yol.specs
-        cagir = lambda spec, prompt: yol.hat.model({**spec, 'zaman_asimi': min(180, spec.get('zaman_asimi', 180))}, prompt)
+        cagir = lambda spec, prompt: yol.hat.model({**spec, 'zaman_asimi': min(600, spec.get('zaman_asimi', 180))}, prompt)
     uygun = sirala(specs or [])
     if len({aile(x['ad']) for x in uygun}) < 2:
+        s = saglik_oku()
+        soguma = ', '.join(f"{x['ad']}({s.get(x['ad'], {}).get('sonuc', '?')})" for x in (specs or [])
+                           if s.get(x['ad'], {}).get('bekle_bitis', 0) > time.time())
         return {**sonuc_uret([], paket), 'gecici': True,
-                'hata': 'İki bağımsız jüri kullanılamıyor; bu tur hiçbir klip onaylanmaz.'}
+                'hata': 'İki bağımsız jüri kullanılamıyor (aileler: '
+                        + (', '.join(sorted({aile(x['ad']) for x in uygun})) or 'yok')
+                        + (f'; soğumada: {soguma}' if soguma else '') + '); bu tur hiçbir klip onaylanmaz.'}
     prompt = TARIF + '\n<kesit>' + json.dumps({'bas': paket['klip_baslangic_sn'], 'bit': paket['klip_bitis_sn'],
              'cumleler': paket['dokum_cumleleri']}, ensure_ascii=False) + '</kesit>'
     oylar, kullanilan = [], set()
@@ -173,7 +206,12 @@ def denetle(paket, ayar=None, cagir=None, specs=None):
         if f in kullanilan:
             continue
         try:
-            raw = cagir(spec, prompt)
+            try:
+                raw = cagir(spec, prompt)
+            except (OSError, RuntimeError, subprocess.SubprocessError) as e:
+                if sonuc_turu(e) != '5xx':
+                    raise
+                raw = cagir(spec, prompt)      # geçici 5xx: bir kez daha dene
             if re.search(r'429|quota|free.?usage.?limit|usage limit|rate limit', raw, re.I):
                 raise RuntimeError('kota: ' + raw[:160])
             oy = json.loads(re.sub(r'^```(?:json)?\s*|\s*```$', '', raw.strip()))

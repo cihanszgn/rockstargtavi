@@ -12,7 +12,9 @@ import klip_konusma as k
 import yayin_klip as y
 
 
-CFG = {**y.AYAR_VARSAYILAN, 'konusma': True, 'konusma_cihaz': 'cpu', 'konusma_tam_tarama': False}
+_SAGLIK_DIZINI = tempfile.TemporaryDirectory()   # model sağlık karnesi gerçek çalışma dizinine yazılmasın
+CFG = {**y.AYAR_VARSAYILAN, 'konusma': True, 'konusma_cihaz': 'cpu', 'konusma_tam_tarama': False,
+       'konusma_saglik_yolu': str(pathlib.Path(_SAGLIK_DIZINI.name) / 'saglik.json')}
 VOD = {'anahtar': 'kick:test', 't0_epoch': 100, 'sure_sn': 900, 'kaynak': 'https://a/master.m3u8'}
 
 
@@ -111,6 +113,53 @@ class ModelYaniti(unittest.TestCase):
         self.assertEqual(call.call_count, 2)
         self.assertEqual(model.failed, set())
         self.assertEqual([r['ok'] for r in model.olcum], [False, True])
+
+    def _yol(self, specs, **ek):
+        import haber_hatti as h
+        with tempfile.TemporaryDirectory() as d, patch.object(h, 'model_ayari', return_value={'roller': {'klipler': specs}, **ek}):
+            return k.ModelYolu({**CFG, 'konusma_bulut': True, 'konusma_saglik_yolu': str(pathlib.Path(d) / 's.json')})
+
+    def test_zaman_asimi_ayni_modelde_tekrarlanmaz_sonraki_modele_gecer(self):
+        model = self._yol([{'ad': 'nvidia/a', 'tur': 'nvidia', 'ag_denemesi': 2, 'zaman_asimi': 240},
+                           {'ad': 'opencode/b', 'tur': 'opencode', 'ag_denemesi': 2}])
+        with patch.object(model.hat, 'model', side_effect=[subprocess.TimeoutExpired('x', 240), 'tamam']) as call:
+            self.assertEqual(model('istem'), 'tamam')
+        self.assertEqual([x.args[0]['ad'] for x in call.call_args_list], ['nvidia/a', 'opencode/b'])
+        self.assertEqual(model.olcum[0]['tur'], 'timeout')
+
+    def test_zaman_asimi_yapilandirmadan_gelir_180e_kirpilmaz(self):
+        model = self._yol([{'ad': 'nvidia/a', 'tur': 'nvidia', 'zaman_asimi': 300}])
+        self.assertEqual(model.specs[0]['zaman_asimi'], 300)
+
+    def test_nemotron_dusunme_yapilandirmada_unutulsa_bile_kapali(self):
+        model = self._yol([{'ad': 'nvidia/nvidia/nemotron-3-ultra', 'tur': 'nvidia'},
+                           {'ad': 'nvidia/baska', 'tur': 'nvidia'}])
+        self.assertEqual(model.specs[0]['chat_template_kwargs'], {'enable_thinking': False})
+        self.assertNotIn('chat_template_kwargs', model.specs[1])
+
+    def test_hata_ozeti_ham_nedeni_gosterir(self):
+        model = self._yol([{'ad': 'nvidia/a', 'tur': 'nvidia', 'ag_denemesi': 1}])
+        with patch.object(model.hat, 'model', side_effect=subprocess.TimeoutExpired('x', 180)):
+            with self.assertRaisesRegex(RuntimeError, r'nvidia/a=timeout/.*sn'):
+                model('istem')
+
+    def test_icerik_hatasi_modeli_kalici_soguturmaz_altyapi_uc_kezde_soguturur(self):
+        import haber_hatti as h
+        with tempfile.TemporaryDirectory() as d, patch.object(h, 'model_ayari', return_value={'roller': {'klipler': [
+                {'ad': 'nvidia/a', 'tur': 'nvidia', 'ag_denemesi': 1}]}}):
+            yol = k.ModelYolu({**CFG, 'konusma_bulut': True, 'konusma_saglik_yolu': str(pathlib.Path(d) / 's.json')})
+            for _ in range(5):
+                with patch.object(yol.hat, 'model', side_effect=ValueError('JSON bozuk')):
+                    with self.assertRaises(RuntimeError):
+                        yol('istem')
+                yol.failed.clear()
+            self.assertFalse(yol.saglik.bekliyor('nvidia/a'))
+            for _ in range(3):
+                with patch.object(yol.hat, 'model', side_effect=RuntimeError('HTTP 503')):
+                    with self.assertRaises(RuntimeError):
+                        yol('istem')
+                yol.failed.clear()
+            self.assertTrue(yol.saglik.bekliyor('nvidia/a'))
 
     def test_nvidia_rolleri_ayri_ve_yalniz_onayli_yedek_kullanilir(self):
         import haber_hatti as h

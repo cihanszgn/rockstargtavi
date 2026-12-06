@@ -1,5 +1,5 @@
 {
-  "surum": 2,
+  "surum": 3,
   "kimlik": "opencode-nvidia",
   "olcum": "otomasyon/benchmark-sonuc/nvidia-kararli-akis-klipler-20261204.json",
   "karar": "otomasyon/benchmark-sonuc/nvidia-gorev-karari-20261204.json",
@@ -7,88 +7,260 @@
     "klipler": [
       {
         "ad": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
         "tur": "nvidia",
+        "aile": "nemotron",
         "temperature": 0.1,
         "max_tokens": 16384,
         "stream": true,
-        "zaman_asimi": 180,
+        "zaman_asimi": 150,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "ag_denemesi": 2
+      },
+      {
+        "ad": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "tur": "nvidia",
+        "aile": "nemotron",
+        "temperature": 0.1,
+        "max_tokens": 16384,
+        "stream": true,
+        "zaman_asimi": 150,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "ag_denemesi": 2
+      },
+      {
+        "ad": "opencode/deepseek-v4.1-flash-free",
+        "tur": "opencode",
+        "aile": "deepseek",
+        "komut": [
+          "opencode",
+          "--standalone",
+          "run",
+          "--model",
+          "opencode/deepseek-v4.1-flash-free",
+          "--format",
+          "json",
+          "--auto"
+        ],
+        "zaman_asimi": 240,
+        "ag_denemesi": 2
+      },
+      {
+        "ad": "opencode/nemotron-3.5-super-vl-free",
+        "tur": "opencode",
+        "aile": "nemotron",
+        "komut": [
+          "opencode",
+          "--standalone",
+          "run",
+          "--model",
+          "opencode/nemotron-3.5-super-vl-free",
+          "--format",
+          "json",
+          "--auto"
+        ],
+        "zaman_asimi": 300,
         "ag_denemesi": 2
       }
     ],
     "dogrulama": [
       {
-        "ad": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+        "ad": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
         "tur": "nvidia",
+        "aile": "nemotron",
         "temperature": 0.1,
         "max_tokens": 4096,
-        "zaman_asimi": 180,
+        "stream": true,
+        "zaman_asimi": 90,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
         "ag_denemesi": 2
       },
       {
         "ad": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
         "tur": "nvidia",
+        "aile": "nemotron",
         "temperature": 0.1,
         "max_tokens": 4096,
-        "zaman_asimi": 180,
+        "stream": true,
+        "zaman_asimi": 90,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "ag_denemesi": 2
+      },
+      {
+        "ad": "opencode/deepseek-v4.1-flash-free",
+        "tur": "opencode",
+        "aile": "deepseek",
+        "komut": [
+          "opencode",
+          "--standalone",
+          "run",
+          "--model",
+          "opencode/deepseek-v4.1-flash-free",
+          "--format",
+          "json",
+          "--auto"
+        ],
+        "zaman_asimi": 120,
+        "ag_denemesi": 2
+      },
+      {
+        "ad": "opencode/nemotron-3.5-super-vl-free",
+        "tur": "opencode",
+        "aile": "nemotron",
+        "komut": [
+          "opencode",
+          "--standalone",
+          "run",
+          "--model",
+          "opencode/nemotron-3.5-super-vl-free",
+          "--format",
+          "json",
+          "--auto"
+        ],
+        "zaman_asimi": 120,
         "ag_denemesi": 2
       }
     ],
     "sosyal": [
       {
-        "ad": "nvidia/minimaxai/minimax-m3.1-flash",
+        "ad": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
         "tur": "nvidia",
+        "aile": "nemotron",
         "temperature": 0.1,
         "max_tokens": 4096,
-        "zaman_asimi": 180,
+        "stream": true,
+        "zaman_asimi": 90,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
         "ag_denemesi": 2
       },
       {
-        "ad": "nvidia/stepfun-ai/step-5-preview",
+        "ad": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
         "tur": "nvidia",
+        "aile": "nemotron",
         "temperature": 0.1,
         "max_tokens": 4096,
-        "zaman_asimi": 180,
+        "stream": true,
+        "zaman_asimi": 90,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "ag_denemesi": 2
+      },
+      {
+        "ad": "opencode/deepseek-v4.1-flash-free",
+        "tur": "opencode",
+        "aile": "deepseek",
+        "komut": [
+          "opencode",
+          "--standalone",
+          "run",
+          "--model",
+          "opencode/deepseek-v4.1-flash-free",
+          "--format",
+          "json",
+          "--auto"
+        ],
+        "zaman_asimi": 120,
+        "ag_denemesi": 2
+      },
+      {
+        "ad": "opencode/nemotron-3.5-super-vl-free",
+        "tur": "opencode",
+        "aile": "nemotron",
+        "komut": [
+          "opencode",
+          "--standalone",
+          "run",
+          "--model",
+          "opencode/nemotron-3.5-super-vl-free",
+          "--format",
+          "json",
+          "--auto"
+        ],
+        "zaman_asimi": 120,
         "ag_denemesi": 2
       }
     ],
     "juri": [
       {
         "ad": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
         "tur": "nvidia",
+        "aile": "nemotron",
         "temperature": 0.1,
         "max_tokens": 8192,
         "stream": true,
-        "zaman_asimi": 180,
+        "zaman_asimi": 90,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
         "ag_denemesi": 1
       },
       {
-        "ad": "nvidia/stepfun-ai/step-5-preview",
+        "ad": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
         "tur": "nvidia",
+        "aile": "nemotron",
         "temperature": 0.1,
         "max_tokens": 8192,
         "stream": true,
-        "zaman_asimi": 180,
+        "zaman_asimi": 90,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
         "ag_denemesi": 1
       },
       {
-        "ad": "nvidia/minimaxai/minimax-m3.1-flash",
-        "tur": "nvidia",
-        "temperature": 0.1,
-        "max_tokens": 8192,
-        "stream": true,
-        "zaman_asimi": 180,
+        "ad": "opencode/deepseek-v4.1-flash-free",
+        "tur": "opencode",
+        "aile": "deepseek",
+        "komut": [
+          "opencode",
+          "--standalone",
+          "run",
+          "--model",
+          "opencode/deepseek-v4.1-flash-free",
+          "--format",
+          "json",
+          "--auto"
+        ],
+        "zaman_asimi": 120,
         "ag_denemesi": 1
       },
       {
-        "ad": "nvidia/z-ai/glm-5.3-flash",
-        "tur": "nvidia",
-        "temperature": 0.1,
-        "max_tokens": 8192,
-        "stream": true,
-        "zaman_asimi": 180,
+        "ad": "opencode/nemotron-3.5-super-vl-free",
+        "tur": "opencode",
+        "aile": "nemotron",
+        "komut": [
+          "opencode",
+          "--standalone",
+          "run",
+          "--model",
+          "opencode/nemotron-3.5-super-vl-free",
+          "--format",
+          "json",
+          "--auto"
+        ],
+        "zaman_asimi": 120,
         "ag_denemesi": 1
       }
     ]
   },
-  "juri_olcum": "otomasyon/KOMIXI-KALITE-DENETIMI-20261205.md"
+  "juri_olcum": "otomasyon/KOMIXI-KALITE-DENETIMI-20261205.md",
+  "saglik_siralama": true
 }
