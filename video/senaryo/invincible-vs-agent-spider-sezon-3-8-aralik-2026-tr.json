@@ -1,0 +1,127 @@
+{
+ "id": "invincible-vs-agent-spider-sezon-3-8-aralik-2026",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Agent Spider 8 Aralık'ta oynanabilir olacak.",
+   "veri": {
+    "ust_etiket": "INVINCIBLE VS",
+    "baslik": "Agent Spider 8 Aralık'ta geliyor",
+    "vurgu": [
+     "Agent Spider",
+     "8 Aralık"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "YENİ DLC SAVAŞÇI",
+    "alt": "3. sezonla birlikte geliyor"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Örgü salınımı, duvar tırmanma ve hava dash'ı beklenmedik yaklaşmalar sunuyor.",
+   "veri": {
+    "baslik": "HAREKETLİLİK",
+    "maddeler": [
+     {
+      "metin": "Örgü salınımı ve duvar tırmanma"
+     },
+     {
+      "metin": "Hava dash'ı ile hızlı konumlanma"
+     },
+     {
+      "metin": "Web gadget'larıyla tuzak kurma"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ÖRÜMCEK GÜCÜ",
+    "alt": "Hareket ve tuzaklarla alan kontrolü"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Şarj edilen orta ve ağır saldırılar, saldırı seçeneklerini ve kombo uzunluğunu genişletiyor.",
+   "veri": {
+    "baslik": "SALDIRI SEÇENEKLERİ",
+    "maddeler": [
+     {
+      "metin": "Şarj edilen orta saldırılar"
+     },
+     {
+      "metin": "Şarj edilen ağır saldırılar"
+     },
+     {
+      "metin": "Daha uzun kombolar"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "KOMBO STRATEJİSİ",
+    "alt": "Yüksek ve alçak saldırı karışımı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Oyun Xbox Series X|S, Xbox on PC ve Xbox Cloud üzerinde oynanabiliyor.",
+   "veri": {
+    "baslik": "NEREDE OYNANIR?",
+    "platformlar": [
+     "Xbox on PC",
+     "Xbox Cloud"
+    ],
+    "sayilar": [
+     {
+      "deger": "3v3",
+      "etiket": "DÖVÜŞ FORMATI"
+     }
+    ],
+    "not": "Xbox Play Anywhere desteğiyle"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PLATFORMLAR",
+    "alt": "Xbox Series X|S'ten Xbox Cloud'a"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Agent Spider'ı ilk maçta sen deneyecek misin? Tamamı sitemizde, Control A Game'de.",
+   "veri": {
+    "cagri": "Agent Spider'ı ilk maçta sen deneyecek misin?",
+    "alt": "Tamamı sitemizde, Control A Game'de."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Haberin tamamı sitemizde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "id": "invincible-vs-agent-spider-sezon-3-8-aralik-2026",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Agent Spider será jugable el 8 de diciembre.",
+   "veri": {
+    "ust_etiket": "INVINCIBLE VS",
+    "baslik": "Agent Spider llega el 8 de diciembre",
+    "vurgu": [
+     "Agent Spider",
+     "8 de diciembre"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "NUEVO LUCHADOR DLC",
+    "alt": "Llega con la temporada 3"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Telarañas, trepada por paredes y dash aéreo permiten aproximaciones inesperadas.",
+   "veri": {
+    "baslik": "MOVILIDAD",
+    "maddeler": [
+     {
+      "metin": "Telarañas y trepada por paredes"
+     },
+     {
+      "metin": "Dash aéreo para reposicionarse"
+     },
+     {
+      "metin": "Trampas con dispositivos web"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PODERES DE ARAÑA",
+    "alt": "Movimiento y trampas para controlar"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Los ataques cargados añaden opciones ofensivas y permiten alargar combos.",
+   "veri": {
+    "baslik": "OPCIONES DE ATAQUE",
+    "maddeler": [
+     {
+      "metin": "Ataques medios cargados"
+     },
+     {
+      "metin": "Ataques pesados cargados"
+     },
+     {
+      "metin": "Combos más largos"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ESTRATEGIA DE COMBO",
+    "alt": "Mezcla de golpes altos y bajos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "El juego está disponible en Xbox Series X|S, Xbox on PC y Xbox Cloud.",
+   "veri": {
+    "baslik": "DÓNDE JUGAR",
+    "platformlar": [
+     "Xbox on PC",
+     "Xbox Cloud"
+    ],
+    "sayilar": [
+     {
+      "deger": "3v3",
+      "etiket": "FORMATO DE COMBATE"
+     }
+    ],
+    "not": "Disponible como título de Xbox Play Anywhere"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PLATAFORMAS",
+    "alt": "De Xbox Series X|S a Xbox Cloud"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "¿Probarías a Agent Spider en tu primera partida? Todos los detalles en nuestra web, Control A Game.",
+   "veri": {
+    "cagri": "¿Probarías a Agent Spider en tu primera partida?",
+    "alt": "Todos los detalles en nuestra web, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Todos los detalles en nuestra web"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
