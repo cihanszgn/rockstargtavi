@@ -579,6 +579,47 @@ TEK_KAYNAK_ETIKET = {'tr': 'İddia: ', 'en': 'Rumor: ', 'es': 'Rumor: ', 'fr': '
                      'de': 'Gerücht: ', 'nl': 'Gerucht: ', 'zh': '传闻：'}
 
 
+TEK_KAYNAK_ATIF = {
+    'tr': '{ad} iddiasına göre bu bilgi resmî olarak doğrulanmış değil.',
+    'en': 'According to {ad}, this report has not been officially confirmed.',
+    'es': 'Según {ad}, esta información aún no ha sido confirmada oficialmente.',
+    'fr': 'Selon {ad}, cette information n’a pas été confirmée officiellement.',
+    'de': 'Laut {ad} ist diese Meldung offiziell noch nicht bestätigt.',
+    'nl': 'Volgens {ad} is dit bericht nog niet officieel bevestigd.',
+    'zh': '据 {ad} 报道，该消息尚未得到官方证实。',
+}
+
+
+def tek_kaynak_atfini_ekle(article):
+    """tek_kaynak metninde kaynak adı veya atıf kalıbı yoksa sabit bir bilgilendirme cümlesi başa ekler.
+
+    Cümle yeni olgu taşımaz: kaynağı adlandırır ve resmî teyit olmadığını söyler. Kelime sınırı aşılacaksa
+    dokunulmaz (hazirla haberi reddeder). Yazarın kendi atfı varsa metin değişmez.
+    """
+    auto = article.get('otomasyon') if isinstance(article, dict) else None
+    claim = auto.get('tek_kaynak') if isinstance(auto, dict) else None
+    if not isinstance(claim, dict) or auto.get('teyit_turu') != 'tek_kaynak' or not isinstance(claim.get('ad'), str):
+        return
+    ad = claim['ad'].strip()
+    for lang, text in (article.get('diller') or {}).items():
+        pattern, sentence = oto.DOGRULANMAMIS_ATIF.get(lang), TEK_KAYNAK_ATIF.get(lang)
+        if not pattern or not sentence or not isinstance(text, dict) or not isinstance(text.get('metin'), str) or not ad:
+            continue
+        body = re.sub("[’‘´`']", ' ', text['metin'])
+        named = f' {oto.norm(ad)} ' in f' {oto.norm(body)} '
+        attributed = re.search(pattern, oto.norm(body) if lang != 'zh' else body)
+        if named and attributed:
+            continue
+        added = sentence.format(ad=ad)
+        merged = (added + '' if lang == 'zh' else added + ' ') + text['metin'].lstrip()
+        if lang == 'zh':
+            if len(merged) > 600:
+                continue
+        elif sum(any(c.isalnum() for c in w) for w in merged.split()) > 300:
+            continue
+        text['metin'] = merged
+
+
 def etiketleri_esitle(article):
     """Dil etiket kümeleri farklıysa (hazirla yedi dilde aynı ister) geçerli ilk kümeyi (tr öncelikli) hepsine verir."""
     diller = article.get('diller') if isinstance(article, dict) else None
@@ -1645,6 +1686,7 @@ class Hat:
             # Yazar otomasyon bloğunu bazen dil alanının içine koyar; kök şemaya taşınır.
             otomasyon_kokune_tasi(value)
             tek_kaynak_blogu_onar(article, candidate)
+            tek_kaynak_atfini_ekle(article)
             etiketleri_esitle(article)
             # Yazar tarihi bazen ISO zaman damgası verir ('2026-12-04T16:00:00+00:00'); gün kısmı alınır.
             if isinstance(article.get('tarih'), str):

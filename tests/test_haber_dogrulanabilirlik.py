@@ -1,5 +1,6 @@
 import json
 import pathlib
+import re
 import subprocess
 import sys
 import unittest
@@ -57,6 +58,33 @@ class DogrulanabilirlikTests(unittest.TestCase):
         official = {'diller': {'tr': {'baslik': 'Plain'}}, 'otomasyon': {'teyit_turu': 'resmi'}}
         h.tek_kaynak_blogu_onar(official, self.aday(1, official=True))
         self.assertEqual(official['diller']['tr']['baslik'], 'Plain')
+
+    def test_single_source_disclosure_sentence_is_prepended_only_when_missing(self):
+        filler = ' '.join(['word'] * 90)
+        diller = {lang: {'metin': filler} for lang in h.oto.DILLER}
+        diller['zh'] = {'metin': '这是一段正文。' * 40}
+        diller['en'] = {'metin': f'According to IGN, a thing may happen. {filler}'}
+        diller['fr'] = {'metin': f'Selon l’IGN, quelque chose. {filler}'}
+        article = {'diller': diller, 'otomasyon': {
+            'teyit_turu': 'tek_kaynak', 'tek_kaynak': {'ad': 'Jeuxvideo.com', 'url': 'https://x.example/a', 'iddia': 'claim'}}}
+        article['diller']['de']['metin'] = f'Laut Jeuxvideo.com stimmt das. {filler}'
+        before_en = article['diller']['en']['metin']
+        h.tek_kaynak_atfini_ekle(article)
+        for lang in h.oto.DILLER:
+            body = re.sub("[’‘´`']", ' ', article['diller'][lang]['metin'])
+            self.assertIn(' jeuxvideo com ', f' {h.oto.norm(body)} ', lang)
+            self.assertTrue(re.search(h.oto.DOGRULANMAMIS_ATIF[lang], h.oto.norm(body) if lang != 'zh' else body), lang)
+        # Yazarın atfı adı anmıyorsa (IGN ≠ Jeuxvideo.com) cümle eklenir; adı ve atfı olan metne dokunulmaz.
+        self.assertNotEqual(article['diller']['en']['metin'], before_en)
+        self.assertTrue(article['diller']['de']['metin'].startswith('Laut Jeuxvideo.com stimmt das.'))
+        self.assertTrue(article['diller']['tr']['metin'].startswith('Jeuxvideo.com iddiasına göre'))
+        official = {'diller': {'tr': {'metin': filler}}, 'otomasyon': {'teyit_turu': 'resmi'}}
+        h.tek_kaynak_atfini_ekle(official)
+        self.assertEqual(official['diller']['tr']['metin'], filler)
+        long_body = ' '.join(['word'] * 299)
+        article['diller']['tr']['metin'] = long_body
+        h.tek_kaynak_atfini_ekle(article)
+        self.assertEqual(article['diller']['tr']['metin'], long_body)
 
     def test_writer_gets_single_source_instruction_only_for_non_official_candidates(self):
         seen = []
