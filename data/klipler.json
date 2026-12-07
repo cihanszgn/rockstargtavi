@@ -681,9 +681,233 @@
    },
    "youtube": "https://www.youtube.com/shorts/_XGE92dPbrU"
   },
-  "hype-20261205-01a247a6-klip-02": {
+  "hype-20261205-01a247a6-klip-01": {
+   "hesap": "klip",
    "kalite": {
     "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 43,
+     "medyan_yuz_alani": 0.01322,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "22b9e55454b7aa93c1f21c3987da4d480e8098e3f2cd48c4c43815060018e4f3",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 43
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "inkling"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 2,
+     "imza": "983824fe647f1f162b6199200b8e6658d93a7af2f991d705331f4ee60c3a4b15",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "step",
+       "hata": "python.exe: 240 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "kimi",
+       "alinti": "",
+       "espri_sn": 0,
+       "gerekce": "İlk üç saniyede bağımsız bir komedi kurulumu yok; konuşma hesap ve Google karışıklığı üzerine dağınık teknik tartışma ile kısa tepkilerden ibaret. Bağlam bilmeyen izleyiciye açık, kendi başına komik bir espri ve net sonuç oluşmuyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 87.4
+      },
+      {
+       "aile": "claude",
+       "alinti": "Google kim ya?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 14276.38,
+       "gerekce": "Google'ın hesabıyla girdim cümlesi ile Google kim ya? sorusu arasındaki isim-şirket karışıklığı net bir ters köşe yaratıyor ve hafif güldürüyor. Ancak karakterden çıkma ve hesap bağlamı bağlam bilmeyen izleyiciye tam açık değil, kurulum kesitin ilk 3 saniyesinde yalnızca hesap konusunu açıyor ve espriyi tek başına taşımıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bu ne o zaman amına koyun benim hesabı?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 14257.04,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 24.8
+      },
+      {
+       "aile": "deepseek",
+       "alinti": "Google kim ya?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 14276.38,
+       "gerekce": "Kesit, hesaplara kimin girdiğine dair küfürlü bir tartışma; kendi başına kurulumu ve net sonucu olan bir espri yok. 'Google değil, Google' tekrarı ve 'Google kim ya?' sorusu hafif absürt bir an yaratıyor ama bağlam bilmeyen izleyici için şaka olarak kurulmuyor; ağırlıklı olarak tepki ve tartışma konuşması.",
+       "kanitli": false,
+       "kurulum_alintisi": "Kendi sitem hesabımdayım, onun karakterinden de çıktım, ekstra bu Google'ın hesabıyla girdim, bak Google değil, Google.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 14270.04,
+       "model": "opencode/deepseek-v4.1-flash-free",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 16.2
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "",
+       "espri_sn": 0,
+       "gerekce": "Dökümde teknik bir hesap giriş sorunu ve buna verilen tepkilere yer verilmiş, ancak bağlam bilmeyen izleyiciye açık, kendi başına komik bir kurulum ve net bir espri bulunmamaktadır. Sözler yalnız tepki ve teknik konuşma niteliğindedir.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 0,
+       "sure_sn": 7.9
+      },
+      {
+       "aile": "inkling",
+       "alinti": "Google kim ya?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 14276.38,
+       "gerekce": "İlk 3 saniyede hesap suçlamasıyla kurulum var ama kesit çoğunlukla hesap/teknik açıklama ve küfürlü itişme; tek gülümseten an Google'ı kişi gibi soran 'Google kim ya?' çıkışı. Bağlam bilmeyen izleyici için net, kendi başına güçlü bir kurulum-sonuç yok.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bu ne o zaman amına koyun benim hesabı?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 14257.04,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 4,
+       "sure_sn": 101.1
+      }
+     ],
+     "puan": 4.5,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 14257.04,
+       "bit": 14259.3,
+       "metin": "Bu ne o zaman amına koyun benim hesabı?"
+      },
+      {
+       "bas": 14260.56,
+       "bit": 14261.56,
+       "metin": "Ya nasıl bu senin amına koyun?"
+      },
+      {
+       "bas": 14261.8,
+       "bit": 14264.08,
+       "metin": "Ne kıskanıyorsun lan ya?"
+      },
+      {
+       "bas": 14264.3,
+       "bit": 14267.72,
+       "metin": "Ya yok yok sen niye bu çocuğun hesaplarına giriyorsun ya?"
+      },
+      {
+       "bas": 14267.74,
+       "bit": 14268.04,
+       "metin": "Kral."
+      },
+      {
+       "bas": 14268.42,
+       "bit": 14270.04,
+       "metin": "Kral kendi hesabımdayım bak."
+      },
+      {
+       "bas": 14270.04,
+       "bit": 14276.06,
+       "metin": "Kendi sitem hesabımdayım, onun karakterinden de çıktım, ekstra bu Google'ın hesabıyla girdim, bak Google değil, Google."
+      },
+      {
+       "bas": 14276.38,
+       "bit": 14276.74,
+       "metin": "Google kim ya?"
+      },
+      {
+       "bas": 14277.6,
+       "bit": 14278.0,
+       "metin": "Google."
+      }
+     ],
+     "dokum_metni": "Bu ne o zaman amına koyun benim hesabı? Ya nasıl bu senin amına koyun? Ne kıskanıyorsun lan ya? Ya yok yok sen niye bu çocuğun hesaplarına giriyorsun ya? Kral. Kral kendi hesabımdayım bak. Kendi sitem hesabımdayım, onun karakterinden de çıktım, ekstra bu Google'ın hesabıyla girdim, bak Google değil, Google. Google kim ya? Google.",
+     "klip_baslangic_sn": 14256.69,
+     "klip_bitis_sn": 14278.35
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "533ccd00bf137d403e99eae6ccef545d01fcb5d9623703fef338571becd7e141",
+    "paket_imza": "983824fe647f1f162b6199200b8e6658d93a7af2f991d705331f4ee60c3a4b15",
+    "puan": 29.25,
+    "surum": 1
+   },
+   "kanal_url": "https://kick.com/hype",
+   "kaynak": {
+    "dokum_metni": "Bu ne o zaman amına koyun benim hesabı? Ya nasıl bu senin amına koyun? Ne kıskanıyorsun lan ya? Ya yok yok sen niye bu çocuğun hesaplarına giriyorsun ya? Kral. Kral kendi hesabımdayım bak. Kendi sitem hesabımdayım, onun karakterinden de çıktım, ekstra bu Google'ın hesabıyla girdim, bak Google değil, Google. Google kim ya? Google.",
+    "kanal_url": "https://kick.com/hype",
+    "klip_baslangic_sn": 14256.69,
+    "klip_bitis_sn": 14278.35,
+    "vod_url": "https://kick.com/hype/videos/01a247a6-2300-7585-bacd-da7794fa76a3",
+    "yayin_tarihi": "2026-12-05"
+   },
+   "metin": {
+    "aciklama": "Yayıncı 'Google' ismiyle girdiğini itiraf ediyor.\nKaynak: https://kick.com/hype\nKomixsi",
+    "baslik": "Yayıncı 'Google' ismiyle girdiğini itiraf ediyor | Hype",
+    "etiketler": [
+     "#Hype",
+     "#Kick",
+     "#GooseGooseDuck",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "e882a04a57912a219788c90b89662931b3239e36efabca60f124f78db506045c",
+    "otomatik": true,
+    "ozet": "533ccd00bf137d403e99eae6ccef545d01fcb5d9623703fef338571becd7e141",
+    "zaman": "2026-12-07T14:50:54Z"
+   },
+   "otomatik": true,
+   "oyun": "Goose Goose Duck",
+   "paket": "cikti/hype-20261205-01a247a6/klip-01.json",
+   "sure": 21.67,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-05",
+   "yayinci": "Hype",
+   "yayinda": {
+    "kapak": "klip-hype-20261205-01a247a6-klip-01-kapak.jpg",
+    "mp4_1080": "klip-hype-20261205-01a247a6-klip-01-1080.mp4",
+    "mp4_540": "klip-hype-20261205-01a247a6-klip-01-540.mp4",
+    "mp4_720": "klip-hype-20261205-01a247a6-klip-01-720.mp4",
+    "sure": 21.67,
+    "yuklenen_ozet": "533ccd00bf137d403e99eae6ccef545d01fcb5d9623703fef338571becd7e141",
+    "zaman": "2026-12-07T14:51:09Z"
+   }
+  },
+  "hype-20261205-01a247a6-klip-02": {
+   "hesap": "klip",
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
      "kare": 45,
      "medyan_yuz_alani": 0.013672,
      "min_yuz_alani": 0.01,
@@ -692,14 +916,21 @@
      "neden": "gorunur",
      "onay": true,
      "ornek_araligi_sn": 0.5,
-     "surum": 1,
+     "sabit_oran": 1.0,
+     "surum": 2,
      "yuz_orani": 1.0,
      "yuzlu_kare": 45
     },
     "juri": {
-     "imza": "a1e1a7d6f568cf86545afbebfab75388c71de58ba374291f2f3432dd0d2c9afb",
-     "neden": "juri_yetersiz",
-     "onay": false,
+     "aileler": [
+      "deepseek",
+      "nemotron"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 2,
+     "imza": "3d644312c193e5ce5c11f71374a294f8f008924f83fe68a72857d37674fb330d",
+     "neden": "kanitli_juri",
+     "onay": true,
      "oylar": [
       {
        "aile": "deepseek",
@@ -727,13 +958,13 @@
        "kurulum_alintisi_eslesme": 0.9868,
        "kurulum_sn": 14310.66,
        "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
-       "neden": "komedi_puani_dusuk",
-       "onay": false,
+       "neden": "kanitli",
+       "onay": true,
        "puan": 6
       }
      ],
-     "puan": 7.0,
-     "surum": 1
+     "puan": 6.5,
+     "surum": 2
     },
     "kanit": {
      "dokum_cumleleri": [
@@ -817,23 +1048,62 @@
      "klip_baslangic_sn": 14309.93,
      "klip_bitis_sn": 14332.35
     },
-    "neden": "juri_yetersiz",
-    "onay": false,
-    "paket_imza": "a1e1a7d6f568cf86545afbebfab75388c71de58ba374291f2f3432dd0d2c9afb",
-    "puan": 45.5,
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "f607155877a514a45df7e9a39c08efdc478818d5c7606a89b483e687bc17f0aa",
+    "paket_imza": "3d644312c193e5ce5c11f71374a294f8f008924f83fe68a72857d37674fb330d",
+    "puan": 42.25,
     "surum": 1
    },
-   "otomatik": true,
-   "otomatik_red": {
-    "neden": "juri_yetersiz",
-    "zaman": "2026-12-07T11:45:59Z"
+   "kanal_url": "https://kick.com/hype",
+   "kaynak": {
+    "dokum_metni": "J.K. Nasrettin Hoca bir gün uyanmış. Elini yüzünü yıkamış. Kahvehaneye gitmiş böyle. Arkadaşlar çağ kahve içmiş. Sonra akşam eve gelip yatmış. Eee? Eee? Bu kadar. Oğlum salak mısın sen? Şu hikayelerini bir yere bağla. Bir mesaj ver ya. Günlüğünden okuyorum. Nasrettin Hoca'nın günlüğü bu. Belki bir gün ders verir bize.",
+    "kanal_url": "https://kick.com/hype",
+    "klip_baslangic_sn": 14309.93,
+    "klip_bitis_sn": 14332.35,
+    "vod_url": "https://kick.com/hype/videos/01a247a6-2300-7585-bacd-da7794fa76a3",
+    "yayin_tarihi": "2026-12-05"
    },
+   "metin": {
+    "aciklama": "Nasrettin Hoca hikayesi anti-klimaksla bitiyor.\nKaynak: https://kick.com/hype\nKomixsi",
+    "baslik": "Hype Nasrettin Hoca fıkrası anlatıyor",
+    "etiketler": [
+     "#Hype",
+     "#Kick",
+     "#GooseGooseDuck",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "3cd7996ba2856d82233d33ddc1f8a51fd121cad2bde6ba68d30f11f5c631e2a7",
+    "otomatik": true,
+    "ozet": "f607155877a514a45df7e9a39c08efdc478818d5c7606a89b483e687bc17f0aa",
+    "zaman": "2026-12-07T14:50:54Z"
+   },
+   "otomatik": true,
+   "oyun": "Goose Goose Duck",
    "paket": "cikti/hype-20261205-01a247a6/klip-02.json",
-   "tur": "klip"
+   "sure": 22.43,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-05",
+   "yayinci": "Hype",
+   "yayinda": {
+    "kapak": "klip-hype-20261205-01a247a6-klip-02-kapak.jpg",
+    "mp4_1080": "klip-hype-20261205-01a247a6-klip-02-1080.mp4",
+    "mp4_540": "klip-hype-20261205-01a247a6-klip-02-540.mp4",
+    "mp4_720": "klip-hype-20261205-01a247a6-klip-02-720.mp4",
+    "sure": 22.43,
+    "yuklenen_ozet": "f607155877a514a45df7e9a39c08efdc478818d5c7606a89b483e687bc17f0aa",
+    "zaman": "2026-12-07T14:51:23Z"
+   }
   },
   "hype-20261205-01a247a6-klip-03": {
+   "hesap": "klip",
    "kalite": {
     "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
      "kare": 40,
      "medyan_yuz_alani": 0.013528,
      "min_yuz_alani": 0.01,
@@ -842,14 +1112,22 @@
      "neden": "gorunur",
      "onay": true,
      "ornek_araligi_sn": 0.5,
-     "surum": 1,
+     "sabit_oran": 1.0,
+     "surum": 2,
      "yuz_orani": 1.0,
      "yuzlu_kare": 40
     },
     "juri": {
-     "imza": "87eaf3c990fcd4771a7c0af808cc89fb1be0e04b37fa37a36d3c4c55f821bdf3",
-     "neden": "juri_yetersiz",
-     "onay": false,
+     "aileler": [
+      "claude",
+      "deepseek",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 3,
+     "imza": "3d262bd57b56eedde6f31b835a713b0133c127ba492591038eb452414643a0d9",
+     "neden": "kanitli_juri",
+     "onay": true,
      "oylar": [
       {
        "aile": "nemotron",
@@ -877,13 +1155,61 @@
        "kurulum_alintisi_eslesme": 1.0,
        "kurulum_sn": 14752.16,
        "model": "opencode/deepseek-v4.1-flash-free",
-       "neden": "komedi_puani_dusuk",
-       "onay": false,
+       "neden": "kanitli",
+       "onay": true,
        "puan": 5
+      },
+      {
+       "aile": "inkling",
+       "hata": "python.exe: 240 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15001,\"limit\":15000}}",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "claude",
+       "alinti": "Allah'ım bana bir sandalenin sabrını ver ki tüm götlere rağmen ayakta durabileyim Ercan Bozkurt.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 14766.47,
+       "gerekce": "Espri, 'Allah'ım... sandalenin sabrını ver' kalıbının ironik ve sert ifadesiyle geliyor; 'tüm götlere rağmen ayakta durabileyim' kısmı mizahi, ama 'Ercan Bozkurt' tag'i bağlamı açmadığı için sonuç net değil. Kurulum ilk 3 saniyede var ama yalnız 'Kafi abi yani.' kadar zayıf; 'Mami' ve 'Bana bir bana mı diyorsun abi?' değişimi gerçek kurulum olsa da espri öncesi bağlamı tam kurmuyor. Bağlam bilmeyen izleyici için güçlü bir kendi kendine komik kurulum yok, bu yüzden orta düzeyde 5.",
+       "kanitli": true,
+       "kurulum_alintisi": "Kafi abi yani.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 14753.58,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 27.1
+      },
+      {
+       "aile": "step",
+       "alinti": "Allah'ım bana bir sandalenin sabrını ver ki tüm götlere rağmen ayakta durabileyim Ercan Bozkurt.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 14766.47,
+       "gerekce": "Kesitte kurulum ile espri arasında doğal bir komedi köprüsü yok; son cümle bağlamsız bir alıntı/replik olarak duruyor ve bağlam bilmeyen izleyici için net bir sonuç hissi vermiyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Geldik.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 14752.16,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 4,
+       "sure_sn": 203.4
       }
      ],
-     "puan": 0,
-     "surum": 1
+     "puan": 5,
+     "surum": 2
     },
     "kanit": {
      "dokum_cumleleri": [
@@ -927,19 +1253,54 @@
      "klip_baslangic_sn": 14751.81,
      "klip_bitis_sn": 14771.98
     },
-    "neden": "juri_yetersiz",
-    "onay": false,
-    "paket_imza": "87eaf3c990fcd4771a7c0af808cc89fb1be0e04b37fa37a36d3c4c55f821bdf3",
-    "puan": 0.0,
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "64753fc0f89d768a0d19c06388d986eee0aa4ffdba5b712088fc9181a3212295",
+    "paket_imza": "3d262bd57b56eedde6f31b835a713b0133c127ba492591038eb452414643a0d9",
+    "puan": 32.5,
     "surum": 1
    },
-   "otomatik": true,
-   "otomatik_red": {
-    "neden": "juri_yetersiz",
-    "zaman": "2026-12-07T11:46:39Z"
+   "kanal_url": "https://kick.com/hype",
+   "kaynak": {
+    "dokum_metni": "Geldik. Kafi abi yani. Benim, Mami. Efendim? Bana bir bana mı diyorsun abi? Sana diyorum abi. Allah'ım bana bir sandalenin sabrını ver ki tüm götlere rağmen ayakta durabileyim Ercan Bozkurt.",
+    "kanal_url": "https://kick.com/hype",
+    "klip_baslangic_sn": 14751.81,
+    "klip_bitis_sn": 14771.98,
+    "vod_url": "https://kick.com/hype/videos/01a247a6-2300-7585-bacd-da7794fa76a3",
+    "yayin_tarihi": "2026-12-05"
    },
+   "metin": {
+    "aciklama": "Ercan Bozkurt için abartılı sabır duası okunuyor.\nKaynak: https://kick.com/hype\nKomixsi",
+    "baslik": "Ercan Bozkurt için abartılı sabır duası okunuyor | Hype",
+    "etiketler": [
+     "#Hype",
+     "#Kick",
+     "#GooseGooseDuck",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "35c4a302c7e6721897ecb25ab3f9d615920961103fa3ffdb62135c5e4dae2b68",
+    "otomatik": true,
+    "ozet": "64753fc0f89d768a0d19c06388d986eee0aa4ffdba5b712088fc9181a3212295",
+    "zaman": "2026-12-07T14:50:54Z"
+   },
+   "otomatik": true,
+   "oyun": "Goose Goose Duck",
    "paket": "cikti/hype-20261205-01a247a6/klip-03.json",
-   "tur": "klip"
+   "sure": 20.17,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-05",
+   "yayinci": "Hype",
+   "yayinda": {
+    "kapak": "klip-hype-20261205-01a247a6-klip-03-kapak.jpg",
+    "mp4_1080": "klip-hype-20261205-01a247a6-klip-03-1080.mp4",
+    "mp4_540": "klip-hype-20261205-01a247a6-klip-03-540.mp4",
+    "mp4_720": "klip-hype-20261205-01a247a6-klip-03-720.mp4",
+    "sure": 20.17,
+    "yuklenen_ozet": "64753fc0f89d768a0d19c06388d986eee0aa4ffdba5b712088fc9181a3212295",
+    "zaman": "2026-12-07T14:51:37Z"
+   }
   },
   "jahrein-20261116-82e22279-klip-02": {
    "hesap": "klip",
@@ -1133,6 +1494,504 @@
     "zaman": "2026-11-30T11:51:50Z"
    },
    "youtube": "https://www.youtube.com/shorts/X03UUtOlSFQ"
+  },
+  "jahrein-20261206-01a24bfd-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: celiskili_yuz)",
+     "duzen": "tek",
+     "duzen_nedeni": "celiskili_yuz",
+     "kare": 59,
+     "medyan_yuz_alani": 0.010887,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "07143d9b869ce83baee0ea81528dfc6b619d170fb03e68a75f30b387ece909f9",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.559322,
+     "surum": 2,
+     "yuz_orani": 0.898305,
+     "yuzlu_kare": 53
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 5419.36,
+       "bit": 5421.6,
+       "metin": "o zaman Ama seni sikmemiz gerekiyor."
+      },
+      {
+       "bas": 5422.7,
+       "bit": 5425.18,
+       "metin": "İttir iç diyorsun ya, zenginleri yiyin, sıçmayın."
+      },
+      {
+       "bas": 5425.64,
+       "bit": 5426.34,
+       "metin": "Seni yiyek."
+      },
+      {
+       "bas": 5428.02,
+       "bit": 5429.34,
+       "metin": "I'm six foot four."
+      },
+      {
+       "bas": 5430.84,
+       "bit": 5433.1,
+       "metin": "What kind of fucking question is this?"
+      },
+      {
+       "bas": 5437.77,
+       "bit": 5440.15,
+       "metin": "Why would I fucking fly economy, dude?"
+      },
+      {
+       "bas": 5440.27,
+       "bit": 5440.79,
+       "metin": "What are you crazy?"
+      },
+      {
+       "bas": 5444.6,
+       "bit": 5447.18,
+       "metin": "Lan Biden bile uçuyor, adam 98 yaşında."
+      },
+      {
+       "bas": 5447.3,
+       "bit": 5447.96,
+       "metin": "So what do you mean?"
+      }
+     ],
+     "dokum_metni": "o zaman Ama seni sikmemiz gerekiyor. İttir iç diyorsun ya, zenginleri yiyin, sıçmayın. Seni yiyek. I'm six foot four. What kind of fucking question is this? Why would I fucking fly economy, dude? What are you crazy? Lan Biden bile uçuyor, adam 98 yaşında. So what do you mean?",
+     "klip_baslangic_sn": 5419.01,
+     "klip_bitis_sn": 5448.31
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "d699ed8fc19f253682b940c9e5f0e87d574fdf802d972360befd38b792c36fd5",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-07T14:15:38Z"
+   },
+   "paket": "cikti/jahrein-20261206-01a24bfd/klip-01.json",
+   "tur": "klip"
+  },
+  "jahrein-20261206-01a24bfd-klip-02": {
+   "hesap": "klip",
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 103,
+     "medyan_yuz_alani": 0.013215,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "c63877347558f4c260f5f4a5f6f2484aaa479e254f44badcb12b88a2c7435500",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.980583,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 103
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 2,
+     "imza": "2ec1ad34fc08ffc46f7c3117153c4aa6800b3494e316cacea08198eb1fd9cd97",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "kimi",
+       "alinti": "His first job was being nepoed into his uncle's news network, the Young Turks.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5572.6,
+       "gerekce": "Esprili olabilecek tek söz İngilizce videodaki nepotizm cümlesi; ancak kimin kastedildiği anlaşılmıyor ve kurulum ilk üç saniyeden sonra geliyor. Konuşmanın geri kalanı çeviri ile kelime açıklaması olduğundan bağımsız, net bir komedi sonucu oluşmuyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "His first job was being...",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5563.38,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 124.0
+      },
+      {
+       "aile": "claude",
+       "alinti": "You think he'd ever fly coach with the poor's?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5604.48,
+       "gerekce": "Kurulum ilk 3 saniyede ve açık: zengin çocuğun tenis kursu / gariban zengin. Espri 'coach' kelimesinin hem ekonomi sınıfı hem koç anlamına gelmesine dayanıyor, bu hafif bir kelime oyunu. Ancak sonrasındaki Türkçe açıklama ('ekonomik klasta fakirlerle mi uçacak') oyunu kendisi açıklayarak zayıflatıyor. Aile torpili (nepotizm) kısmı bağlam bilmeyen izleyiciye tam açık değil; altın/kaza gönderme kısmı ise iç şaka sayılır. Sonuç: gülümseten an, güçlü komedi değil.",
+       "kanitli": true,
+       "kurulum_alintisi": "Kanka şimdi tenis kursu gariban zengin bizimki anladın mı?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5556.78,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 4,
+       "sure_sn": 41.7
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "",
+       "espri_sn": 0,
+       "gerekce": "Kesit tamamen bilgi aktarımı ve açıklamadan oluşuyor; 'nepoed' kelimesinin anlamı, Cenk Uygur ile akrabalık bağlantısı ve 'coach' sınıfı tanımlanıyor. Hiçbir cümlede kurulum-çarpıtma (setup-punchline) yapısı, ironi, abartı veya beklenmedik bir kapanış yok. Sadece konuşturan kişinin bilgilendirme amaçlı söylediği cümleler var. Bu nedenle komik etki sıfır, puan 0-3 aralığında kalmalı; kanıt yoksa 3 verildi.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 27.7
+      },
+      {
+       "aile": "deepseek",
+       "alinti": "You think he'd ever fly coach with the poor's?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5601.08,
+       "gerekce": "Kesit espri değil, İngilizce bir videoyu açıklama/çeviri. Kurulum saniyesi sınırda olsa da 'nepo' kelimesinin nepotizm diye açıklanması ve akrabalık ilişkisinin düzeltilmesi espriyi dağıtıyor. Alıntılanan cümle hafif bir iğneleme; bağlam bilmeyen izleyici için kendi başına kurulum-sonuç taşımıyor, tepki/anlatım ağırlıklı.",
+       "kanitli": false,
+       "kurulum_alintisi": "His first job was being nepoed into his uncle's news network, the Young Turks.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5572.6,
+       "model": "opencode/deepseek-v4.1-flash-free",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 33.0
+      },
+      {
+       "aile": "step",
+       "alinti": "Kazadaki altından mı aldı?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5565.56,
+       "gerekce": "Kesit bağımsız izleyici için belirsiz; 'kazadaki altın' gibi bağlam dışı atıflar ve alıntı/açıklama ağırlıklı ilerliyor. Kurulum net değil, espri bağlamsız.",
+       "kanitli": true,
+       "kurulum_alintisi": "Kanka şimdi tenis kursu gariban zengin bizimki anladın mı?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5556.78,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 4,
+       "sure_sn": 237.8
+      },
+      {
+       "aile": "inkling",
+       "hata": "python.exe: 240 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "cagri_hatasi",
+       "onay": false
+      }
+     ],
+     "puan": 4.0,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 5556.78,
+       "bit": 5562.04,
+       "metin": "Kanka şimdi tenis kursu gariban zengin bizimki anladın mı?"
+      },
+      {
+       "bas": 5563.38,
+       "bit": 5565.56,
+       "metin": "His first job was being..."
+      },
+      {
+       "bas": 5565.56,
+       "bit": 5567.08,
+       "metin": "Kazadaki altından mı aldı?"
+      },
+      {
+       "bas": 5567.28,
+       "bit": 5567.68,
+       "metin": "Onu söyleme."
+      },
+      {
+       "bas": 5567.82,
+       "bit": 5568.48,
+       "metin": "Onu söyleme."
+      },
+      {
+       "bas": 5568.84,
+       "bit": 5571.18,
+       "metin": "Kazadaki altını parayı falan karıştırma."
+      },
+      {
+       "bas": 5571.32,
+       "bit": 5571.48,
+       "metin": "Tamam."
+      },
+      {
+       "bas": 5572.6,
+       "bit": 5578.9,
+       "metin": "His first job was being nepoed into his uncle's news network, the Young Turks."
+      },
+      {
+       "bas": 5579.32,
+       "bit": 5580.54,
+       "metin": "Nepoed ne demek arkadaşlar?"
+      },
+      {
+       "bas": 5580.64,
+       "bit": 5581.78,
+       "metin": "Bunu Türkiye'de artık siz de biliyorsunuz."
+      },
+      {
+       "bas": 5582.0,
+       "bit": 5582.86,
+       "metin": "Nepotizmden gelir."
+      },
+      {
+       "bas": 5583.3,
+       "bit": 5590.2,
+       "metin": "Yani diyor ki, aile torpiliyle diyor, amcasının ya da dayısının Cenk Uygur bu arada o da."
+      },
+      {
+       "bas": 5590.32,
+       "bit": 5591.56,
+       "metin": "Dayısı oluyor sanırım Cenk Uygur."
+      },
+      {
+       "bas": 5591.76,
+       "bit": 5597.4,
+       "metin": "Cenk Uygur'un torpiliyle kanal sahibi olan dayısının kanalında çalışılıyor."
+      },
+      {
+       "bas": 5597.5,
+       "bit": 5598.44,
+       "metin": "İlk işi bu diyor."
+      },
+      {
+       "bas": 5600.68,
+       "bit": 5601.08,
+       "metin": "Anladın mı?"
+      },
+      {
+       "bas": 5601.08,
+       "bit": 5604.38,
+       "metin": "You think he'd ever fly coach with the poor's?"
+      },
+      {
+       "bas": 5604.48,
+       "bit": 5607.54,
+       "metin": "Yani diyor ki coach dediği şey, ekonomik klashta fakirlerle mi uçacak diyor yani."
+      }
+     ],
+     "dokum_metni": "Kanka şimdi tenis kursu gariban zengin bizimki anladın mı? His first job was being... Kazadaki altından mı aldı? Onu söyleme. Onu söyleme. Kazadaki altını parayı falan karıştırma. Tamam. His first job was being nepoed into his uncle's news network, the Young Turks. Nepoed ne demek arkadaşlar? Bunu Türkiye'de artık siz de biliyorsunuz. Nepotizmden gelir. Yani diyor ki, aile torpiliyle diyor, amcasının ya da dayısının Cenk Uygur bu arada o da. Dayısı oluyor sanırım Cenk Uygur. Cenk Uygur'un torpiliyle kanal sahibi olan dayısının kanalında çalışılıyor. İlk işi bu diyor. Anladın mı? You think he'd ever fly coach with the poor's? Yani diyor ki coach dediği şey, ekonomik klashta fakirlerle mi uçacak diyor yani.",
+     "klip_baslangic_sn": 5556.43,
+     "klip_bitis_sn": 5607.89
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "4dc5eecfac3451cbbbda6d9d51c56f3473d5bc00c905287cf4dcf4410cb95763",
+    "paket_imza": "2ec1ad34fc08ffc46f7c3117153c4aa6800b3494e316cacea08198eb1fd9cd97",
+    "puan": 26.0,
+    "surum": 1
+   },
+   "kanal_url": "https://kick.com/jahrein",
+   "kaynak": {
+    "dokum_metni": "Kanka şimdi tenis kursu gariban zengin bizimki anladın mı? His first job was being... Kazadaki altından mı aldı? Onu söyleme. Onu söyleme. Kazadaki altını parayı falan karıştırma. Tamam. His first job was being nepoed into his uncle's news network, the Young Turks. Nepoed ne demek arkadaşlar? Bunu Türkiye'de artık siz de biliyorsunuz. Nepotizmden gelir. Yani diyor ki, aile torpiliyle diyor, amcasının ya da dayısının Cenk Uygur bu arada o da. Dayısı oluyor sanırım Cenk Uygur. Cenk Uygur'un torpiliyle kanal sahibi olan dayısının kanalında çalışılıyor. İlk işi bu diyor. Anladın mı? You think he'd ever fly coach with the poor's? Yani diyor ki coach dediği şey, ekonomik klashta fakirlerle mi uçacak diyor yani.",
+    "kanal_url": "https://kick.com/jahrein",
+    "klip_baslangic_sn": 5556.43,
+    "klip_bitis_sn": 5607.89,
+    "vod_url": "https://kick.com/jahrein/videos/01a24bfd-f400-785e-bb4d-63c5f00198eb",
+    "yayin_tarihi": "2026-12-06"
+   },
+   "metin": {
+    "aciklama": "Jahrein Hasan Piker'ın nepotizm geçmişini ve lüks yaşamını anlatıyor.\nKaynak: https://kick.com/jahrein\nKomixsi",
+    "baslik": "Jahrein Cenk Uygur'un torpilisini anlatıyor",
+    "etiketler": [
+     "#Jahrein",
+     "#Kick",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "a8d0a2a60fd46e7e2c6675345173c2b488191d265188b3f4bfed4eb5bebb0a02",
+    "otomatik": true,
+    "ozet": "4dc5eecfac3451cbbbda6d9d51c56f3473d5bc00c905287cf4dcf4410cb95763",
+    "zaman": "2026-12-07T14:50:54Z"
+   },
+   "otomatik": true,
+   "oyun": "",
+   "paket": "cikti/jahrein-20261206-01a24bfd/klip-02.json",
+   "sure": 51.47,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-06",
+   "yayinci": "Jahrein",
+   "yayinda": {
+    "kapak": "klip-jahrein-20261206-01a24bfd-klip-02-kapak.jpg",
+    "mp4_1080": "klip-jahrein-20261206-01a24bfd-klip-02-1080.mp4",
+    "mp4_540": "klip-jahrein-20261206-01a24bfd-klip-02-540.mp4",
+    "mp4_720": "klip-jahrein-20261206-01a24bfd-klip-02-720.mp4",
+    "sure": 51.47,
+    "yuklenen_ozet": "4dc5eecfac3451cbbbda6d9d51c56f3473d5bc00c905287cf4dcf4410cb95763",
+    "zaman": "2026-12-07T14:52:12Z"
+   }
+  },
+  "jahrein-20261206-01a24bfd-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: yuz_kararsiz)",
+     "duzen": "tek",
+     "duzen_nedeni": "yuz_kararsiz",
+     "kare": 87,
+     "medyan_yuz_alani": 0.008795,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "efcaff99ef1520a4748319b6faaa2aac1ab320374c21ac76c8ad98269d6991b1",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 87
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 5622.22,
+       "bit": 5622.94,
+       "metin": "Ne yaşamış ki?"
+      },
+      {
+       "bas": 5627.05,
+       "bit": 5628.15,
+       "metin": "Tenis kursu nedir ki?"
+      },
+      {
+       "bas": 5628.29,
+       "bit": 5629.91,
+       "metin": "Ortallinin bile alabildiği kursu."
+      },
+      {
+       "bas": 5630.61,
+       "bit": 5632.65,
+       "metin": "Abi valla dünya çok değişti ya."
+      },
+      {
+       "bas": 5632.89,
+       "bit": 5636.09,
+       "metin": "O konuda yani küçümsemek için demiyorum."
+      },
+      {
+       "bas": 5636.39,
+       "bit": 5639.07,
+       "metin": "Bizim bir tane temizlikçi abla geliyordu bir ara."
+      },
+      {
+       "bas": 5640.71,
+       "bit": 5642.03,
+       "metin": "Abla paso şey böyle."
+      },
+      {
+       "bas": 5643.41,
+       "bit": 5647.23,
+       "metin": "Kızının adı da böyle Ecrin, İvgin gibi böyle modern bir isim."
+      },
+      {
+       "bas": 5647.37,
+       "bit": 5647.65,
+       "metin": "Şey diyor."
+      },
+      {
+       "bas": 5648.25,
+       "bit": 5649.75,
+       "metin": "Kale kursundan kızımı alacağım."
+      },
+      {
+       "bas": 5649.87,
+       "bit": 5650.95,
+       "metin": "Biraz erken çıkmam lazım."
+      },
+      {
+       "bas": 5651.17,
+       "bit": 5651.57,
+       "metin": "Lan dedim."
+      },
+      {
+       "bas": 5651.67,
+       "bit": 5652.47,
+       "metin": "Bu kadın sıkıyor."
+      },
+      {
+       "bas": 5652.65,
+       "bit": 5653.65,
+       "metin": "Yani bu kadar kurs."
+      },
+      {
+       "bas": 5654.89,
+       "bit": 5656.01,
+       "metin": "Biz gitmiyorduk."
+      },
+      {
+       "bas": 5656.31,
+       "bit": 5656.89,
+       "metin": "Dedim amana koyayım."
+      },
+      {
+       "bas": 5656.97,
+       "bit": 5658.63,
+       "metin": "Yok Kore dans kursundan kızımı alacağım."
+      },
+      {
+       "bas": 5659.57,
+       "bit": 5661.73,
+       "metin": "Abi gerçekten kadını takip ettim Instagram."
+      },
+      {
+       "bas": 5661.89,
+       "bit": 5662.61,
+       "metin": "Harbiden alıyor."
+      },
+      {
+       "bas": 5662.71,
+       "bit": 5663.31,
+       "metin": "Gidiyor kızını."
+      },
+      {
+       "bas": 5663.97,
+       "bit": 5665.11,
+       "metin": "Bale kursundan çıkıyor."
+      }
+     ],
+     "dokum_metni": "Ne yaşamış ki? Tenis kursu nedir ki? Ortallinin bile alabildiği kursu. Abi valla dünya çok değişti ya. O konuda yani küçümsemek için demiyorum. Bizim bir tane temizlikçi abla geliyordu bir ara. Abla paso şey böyle. Kızının adı da böyle Ecrin, İvgin gibi böyle modern bir isim. Şey diyor. Kale kursundan kızımı alacağım. Biraz erken çıkmam lazım. Lan dedim. Bu kadın sıkıyor. Yani bu kadar kurs. Biz gitmiyorduk. Dedim amana koyayım. Yok Kore dans kursundan kızımı alacağım. Abi gerçekten kadını takip ettim Instagram. Harbiden alıyor. Gidiyor kızını. Bale kursundan çıkıyor.",
+     "klip_baslangic_sn": 5621.87,
+     "klip_bitis_sn": 5665.46
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "174bc354fd2fcb2f3293b5f409e9edf31fbcbb269c5887d8eb30527990d6073c",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-07T14:19:58Z"
+   },
+   "paket": "cikti/jahrein-20261206-01a24bfd/klip-03.json",
+   "tur": "klip"
   },
   "kemalcan-parlak-20261115-9ae47b40-klip-01": {
    "hesap": "klip",
@@ -1676,60 +2535,489 @@
    },
    "youtube": "https://www.youtube.com/shorts/G2gzW--nFQA"
   },
-  "tolunay-oren-20261206-01a24d5c-klip-02": {
+  "tolunay-oren-20261206-01a24c7e-klip-01": {
+   "hesap": "klip",
    "kalite": {
     "gorunurluk": {
-     "kare": 39,
-     "medyan_yuz_alani": 0.116791,
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 58,
+     "medyan_yuz_alani": 0.012556,
      "min_yuz_alani": 0.01,
      "min_yuz_orani": 0.8,
-     "mp4_sha256": "f54a7d3f0ac78d491d57acb462bfa40e2095110c77a4feefec80dc6d42e302ca",
+     "mp4_sha256": "4fcb871db93a714b52cc024e110bbe40bc0597a18be8c849daf6cdbf3dfd2042",
      "neden": "gorunur",
      "onay": true,
      "ornek_araligi_sn": 0.5,
-     "surum": 1,
+     "sabit_oran": 1.0,
+     "surum": 2,
      "yuz_orani": 1.0,
-     "yuzlu_kare": 39
+     "yuzlu_kare": 58
     },
     "juri": {
-     "imza": "74b3c36fac3d5584aa92f735934e372c798ad9691824edd2f23d45020bf47f29",
-     "neden": "juri_yetersiz",
-     "onay": false,
+     "aileler": [
+      "claude",
+      "deepseek",
+      "kimi"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 3,
+     "imza": "bd637c10747f9f055c2f286b4faac0781b76da5c92883bb1c750723a29817a2d",
+     "neden": "kanitli_juri",
+     "onay": true,
      "oylar": [
       {
-       "aile": "deepseek",
-       "alinti": "Bende ikisi de öldü dedi amana kıyım Cemil.",
+       "aile": "step",
+       "hata": "python.exe: 240 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "kimi",
+       "alinti": "Uçak yükselince anladım dedim.",
        "alinti_eslesme": 1.0,
-       "espri_sn": 2601.82,
-       "gerekce": "Kurulum ilk 3 saniyede başlıyor ve oyun spoileri fikri tanıdık; ancak anlatım dağınık, cümleler yarım ve 'amana kıyım' tepkisi bağlamsız izleyiciye net bir espri sonucu vermiyor. Kendi başına komik bir kurulum-sonuç yapısı yok; sıradan oyun sohbeti ve tepki düzeyinde kalıyor.",
+       "espri_sn": 12728.45,
+       "gerekce": "Ateş etme tuşunu karıştırıp uçağı yükseltmesi küçük bir durum yaratıyor ancak kesit esas olarak bağırma, tepki ve kontrol tuşlarını açıklayan teknik konuşmadan oluşuyor; kendi başına güçlü bir espri ve net komik sonuç yok.",
        "kanitli": true,
-       "kurulum_alintisi": "Sen Cemil'den ne spoiler edin?",
+       "kurulum_alintisi": "Neyle sıkıyor bu?",
        "kurulum_alintisi_eslesme": 1.0,
-       "kurulum_sn": 2599.96,
-       "model": "opencode/deepseek-v4.1-flash-free",
+       "kurulum_sn": 12702.94,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
        "neden": "komedi_puani_dusuk",
        "onay": false,
-       "puan": 4
+       "puan": 2,
+       "sure_sn": 54.5
+      },
+      {
+       "aile": "claude",
+       "alinti": "Uçak yükselince anladım dedim.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 12728.45,
+       "gerekce": "Oyuncu R1 ve R2 tuşlarını karıştırıyor, sonra hatasını kendi mantığıyla savunuyor: ateşin hangi tuş olduğunu uçak yükselince anladığını söylüyor. Yanlış tuşa basma ve kendini kurtarmaya çalışma hafif komik ama oyun bağlamını bilmeyen izleyici için R1/R2 ayrımı net değil, bu yüzden 7 olmuyor. Hafif gülümseten bir an.",
+       "kanitli": true,
+       "kurulum_alintisi": "Neyle sıkıyor bu?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 12702.94,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 36.3
+      },
+      {
+       "aile": "deepseek",
+       "alinti": "R2'de uçağı yükseltiyormuş.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 12720.39,
+       "gerekce": "Kurulum kesitin ilk saniyesinde (12701.72) başlıyor: oyuncu neyle ateş ettiğini çözemiyor. Ödeme, yanlış tuşla ateş etmeye çalışırken uçağın yükseldiğini fark etmesi (12720.39) ve bunu \"R2'de uçağı yükseltiyormuş\" diye itiraf etmesi. Bağlam bilmeyen izleyici için de anlaşılır bir \"yanlış tuş\" hatası ve gülümseten bir farkındalık anı var; ancak espri tek bir çarpıcı ters köşeye değil, uzun bir kendini düzeltme anlatımına yayılıyor, bu yüzden hafif komik seviyesinde kalıyor. Bağırma, chat veya iç şaka yok; puanı yükseltecek ek bir katman bulunmuyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Aaa lan dur.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 12701.72,
+       "model": "opencode/deepseek-v4.1-flash-free",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 24.1
       },
       {
        "aile": "nemotron",
-       "alinti": "Dedim amana kıyım bir sus ya. Bir sus daha oyunu bitirmedik ya.",
+       "alinti": "Lan R2'ye basıyordum ateş etsin diye.",
        "alinti_eslesme": 1.0,
-       "espri_sn": 2614.14,
-       "gerekce": "Kesit, Cemil karakterinin 'ikisi de öldü' diyerek oyunun sonunu spoilerlaması ve konuşmacının panikle 'oyunu bitirmedik ya' diyerek durdurması üzerine kurulu bir anektod. Kurulum (Cemil'in spoileri) kesitin 13-14. saniyelerinde (mutlak 2611.36) netleşiyor. Espri (panikli durdurma) 16. saniyede (mutlak 2614.14) geliyor. Bağlam bilmeyen izleyici 'ikisi de öldü' cümlesinin bir oyun sonu spoileri olduğunu anlayabilir. Ancak hikaye anlatımı ağır, performans/tezgahtan ziyade sohbet tonunda; 'amana kıyım' dışında güçlü bir kata veya sürpriz kapanış yok. Bu nedenle 7'in altında, 6 puan.",
+       "espri_sn": 12711,
+       "gerekce": "Sözler bir oyun içi karışıklık ve teknik hata anlatısıdır. Bağlam bilmeyen izleyiciye açık bir komik kurulum ve net bir sonuç yok; yalnız tepki ve teknik konuşma olduğu için 0-3 aralığında kalır.",
        "kanitli": false,
-       "kurulum_alintisi": "Dedi bende ikisi de öldü.",
-       "kurulum_alintisi_eslesme": 1.0,
-       "kurulum_sn": 2611.36,
-       "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
-       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "kurulum_alintisi": "Lan R1 de sıkıyormuş.",
+       "kurulum_alintisi_eslesme": 0.7317,
+       "kurulum_sn": 12703,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "alinti_dokumde_yok",
        "onay": false,
-       "puan": 6
+       "puan": 2,
+       "sure_sn": 15.9
+      },
+      {
+       "aile": "inkling",
+       "hata": "python.exe: 240 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "cagri_hatasi",
+       "onay": false
       }
      ],
-     "puan": 0,
-     "surum": 1
+     "puan": 5,
+     "surum": 2
     },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 12701.72,
+       "bit": 12702.52,
+       "metin": "Aaa lan dur."
+      },
+      {
+       "bas": 12702.94,
+       "bit": 12703.66,
+       "metin": "Neyle sıkıyor bu?"
+      },
+      {
+       "bas": 12703.86,
+       "bit": 12704.82,
+       "metin": "Lan R1 de sıkıyormuş."
+      },
+      {
+       "bas": 12704.98,
+       "bit": 12705.98,
+       "metin": "Amanakoyim nereden bilir?"
+      },
+      {
+       "bas": 12707.98,
+       "bit": 12708.54,
+       "metin": "Oğlum."
+      },
+      {
+       "bas": 12709.98,
+       "bit": 12711.02,
+       "metin": "Yanlış yaptım lan."
+      },
+      {
+       "bas": 12711.44,
+       "bit": 12713.5,
+       "metin": "Lan R2'ye basıyordum ateş etsin diye."
+      },
+      {
+       "bas": 12713.64,
+       "bit": 12714.32,
+       "metin": "R1'e bas..."
+      },
+      {
+       "bas": 12717.13,
+       "bit": 12718.65,
+       "metin": "Lan eğimlik bir şey yok."
+      },
+      {
+       "bas": 12718.91,
+       "bit": 12720.31,
+       "metin": "Amanakoyim ben R2'ye basıyordum."
+      },
+      {
+       "bas": 12720.39,
+       "bit": 12721.55,
+       "metin": "R2'de uçağı yükseltiyormuş."
+      },
+      {
+       "bas": 12721.65,
+       "bit": 12722.89,
+       "metin": "Anlamadım ki R1'nin ateş olduğunu."
+      },
+      {
+       "bas": 12724.96,
+       "bit": 12725.38,
+       "metin": "Sanki."
+      },
+      {
+       "bas": 12728.45,
+       "bit": 12729.97,
+       "metin": "Uçak yükselince anladım dedim."
+      },
+      {
+       "bas": 12730.09,
+       "bit": 12730.29,
+       "metin": "Ne oluyor?"
+      }
+     ],
+     "dokum_metni": "Aaa lan dur. Neyle sıkıyor bu? Lan R1 de sıkıyormuş. Amanakoyim nereden bilir? Oğlum. Yanlış yaptım lan. Lan R2'ye basıyordum ateş etsin diye. R1'e bas... Lan eğimlik bir şey yok. Amanakoyim ben R2'ye basıyordum. R2'de uçağı yükseltiyormuş. Anlamadım ki R1'nin ateş olduğunu. Sanki. Uçak yükselince anladım dedim. Ne oluyor?",
+     "klip_baslangic_sn": 12701.37,
+     "klip_bitis_sn": 12730.32
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "8443b5cad8eaee68ba80d49e43b316ebe58acb57fd84ac3d453ccb5c01965ab6",
+    "paket_imza": "bd637c10747f9f055c2f286b4faac0781b76da5c92883bb1c750723a29817a2d",
+    "puan": 32.5,
+    "surum": 1
+   },
+   "kanal_url": "https://kick.com/tolunayoren",
+   "kaynak": {
+    "dokum_metni": "Aaa lan dur. Neyle sıkıyor bu? Lan R1 de sıkıyormuş. Amanakoyim nereden bilir? Oğlum. Yanlış yaptım lan. Lan R2'ye basıyordum ateş etsin diye. R1'e bas... Lan eğimlik bir şey yok. Amanakoyim ben R2'ye basıyordum. R2'de uçağı yükseltiyormuş. Anlamadım ki R1'nin ateş olduğunu. Sanki. Uçak yükselince anladım dedim. Ne oluyor?",
+    "kanal_url": "https://kick.com/tolunayoren",
+    "klip_baslangic_sn": 12701.37,
+    "klip_bitis_sn": 12730.32,
+    "vod_url": "https://kick.com/tolunayoren/videos/01a24c7e-f370-7eac-ac27-deb46f79026e",
+    "yayin_tarihi": "2026-12-06"
+   },
+   "metin": {
+    "aciklama": "Tolunay uçakta tuşları karıştırıp ateş edemez.\nKaynak: https://kick.com/tolunayoren\nKomixsi",
+    "baslik": "Tolunay R1 R2 tuşlarını karıştırıyor",
+    "etiketler": [
+     "#Tolunay",
+     "#Kick",
+     "#GrandTheftAutoV",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "2884771d2fc393346f0422d002168791dd56c0107aa5a1c32873a399ae7896c9",
+    "otomatik": true,
+    "ozet": "8443b5cad8eaee68ba80d49e43b316ebe58acb57fd84ac3d453ccb5c01965ab6",
+    "zaman": "2026-12-07T14:50:54Z"
+   },
+   "otomatik": true,
+   "oyun": "Grand Theft Auto V",
+   "paket": "cikti/tolunay-oren-20261206-01a24c7e/klip-01.json",
+   "sure": 28.97,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-06",
+   "yayinci": "Tolunay Ören",
+   "yayinda": {
+    "kapak": "klip-tolunay-oren-20261206-01a24c7e-klip-01-kapak.jpg",
+    "mp4_1080": "klip-tolunay-oren-20261206-01a24c7e-klip-01-1080.mp4",
+    "mp4_540": "klip-tolunay-oren-20261206-01a24c7e-klip-01-540.mp4",
+    "mp4_720": "klip-tolunay-oren-20261206-01a24c7e-klip-01-720.mp4",
+    "sure": 28.97,
+    "yuklenen_ozet": "8443b5cad8eaee68ba80d49e43b316ebe58acb57fd84ac3d453ccb5c01965ab6",
+    "zaman": "2026-12-07T14:53:00Z"
+   }
+  },
+  "tolunay-oren-20261206-01a24d5c-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 38,
+     "medyan_yuz_alani": 0.015788,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "fb1d2466644db5e4f4125463f90a150c1ed3db18873188065846463c6a1f5bae",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 38
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "deepseek",
+      "inkling",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 4,
+     "imza": "00b4ec18dc5b2f7c1241a63a628e4788605ec9e6a640aa12a68de8cbadae7dce",
+     "neden": "komedi_puani_dusuk",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "step",
+       "alinti": "Parayı kazanırsın abi gerekirse ya.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2466.34,
+       "gerekce": "Dökümde bağlamdan bağımsız, net bir komedi kurulumu ve sonucu yok; ağırlıklı olarak oyun içi diyalog, uyarı ve teknik konuşma var. Komik bir vurgu veya sürpriz sonuç kanıtlanamıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Olum bak buna da sinir olurum.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2454.34,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 179.2
+      },
+      {
+       "aile": "claude",
+       "alinti": "Zaten bitti hocam ya.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2468.68,
+       "gerekce": "Kurulum kesitin 2. saniyesinde başlıyor ('çocuğunuz var') ve net. Espri 'Oyun bitti' ile 'Zaten bitti hocam ya' karşılaştırmasında; bitişin kendisi komik ama tekrarlı 'bırakma zorda' bölümü ve ilişki bağlamının ima edilmesi puanı sınırlıyor. Hafif komik, gülümseten bir an.",
+       "kanitli": true,
+       "kurulum_alintisi": "Amanakum çocuğunuz var kanka.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2456.1,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 6,
+       "sure_sn": 28.6
+      },
+      {
+       "aile": "deepseek",
+       "alinti": "Parayı kazanırsın abi gerekirse ya.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2466.34,
+       "gerekce": "Kesit bağımsız bir espri değil, ilişki/ayrılık üzerine bir dizi söylenme ve ahlaki serzeniş. Kurulum ilk 3 saniyede başlıyor ama net bir kurulum-espri-sonuç yapısı yok; 'parayı kazanırsın' cümlesi ancak bağlamı bilen izleyiciye hafif absürt gelir. Bağlamsız izleyici için kendi başına gülümseten bir an oluşmuyor, bu yüzden 0-3 bandında kalıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Olum bak buna da sinir olurum.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2454.34,
+       "model": "opencode/deepseek-v4.1-flash-free",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 14.1
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Zaten bitti hocam ya.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2468.68,
+       "gerekce": "Kesitte komik bir kurulum ve net bir sonuç yok. Sözler sıradan bir oyun içi tepki ve teknik konuşma niteliğindedir; bağlam bilmeyen izleyiciye açık ve kendi başına komik bir yapı taşımamaktadır.",
+       "kanitli": false,
+       "kurulum_alintisi": "Oyun bitti.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2468.12,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 9.2
+      },
+      {
+       "aile": "inkling",
+       "alinti": "Oyun bitti.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2468.12,
+       "gerekce": "Kesit, Amanakum'a verilen ciddi/ısrarlı ilişki tavsiyesiyle açılıyor; ancak 'Oyun bitti' ve 'Zaten bitti hocam ya' satırları kurgulanmış bir punchline değil, oyunun bittiğine dair sıradan geçiş/teyit gibi duruyor. Bağlam bilmeyen izleyici için kurulum ile sonuç arasında net, kendi başına komik bir ters köşe yok; tekrarlar ('Çocuğunuz var', 'Bir aile olmuşsunuz') retorik vurgu, espri değil. Bu yüzden düşük puan.",
+       "kanitli": true,
+       "kurulum_alintisi": "Amanakum çocuğunuz var kanka.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2456.1,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 228.5
+      },
+      {
+       "aile": "kimi",
+       "alinti": "",
+       "espri_sn": 0,
+       "gerekce": "Döküm, çocuklu bir çifte yönelik bağlama bağımlı serzeniş ve nasihatlerden oluşuyor; sonrasındaki oyunun bitmesiyle ilgili sözler de net bir espri sonucu oluşturmuyor. Bağlam bilmeyen izleyiciye açık, kendi başına komik bir kurulum ve sonuç yok.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 152.5
+      }
+     ],
+     "puan": 3.0,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 2454.34,
+       "bit": 2456.06,
+       "metin": "Olum bak buna da sinir olurum."
+      },
+      {
+       "bas": 2456.1,
+       "bit": 2457.46,
+       "metin": "Amanakum çocuğunuz var kanka."
+      },
+      {
+       "bas": 2457.82,
+       "bit": 2459.74,
+       "metin": "Kadını niye zorda bırakıyorsun abi?"
+      },
+      {
+       "bas": 2460.64,
+       "bit": 2461.42,
+       "metin": "Çocuğunuz var."
+      },
+      {
+       "bas": 2461.54,
+       "bit": 2462.44,
+       "metin": "Bir aile olmuşsunuz."
+      },
+      {
+       "bas": 2462.54,
+       "bit": 2463.26,
+       "metin": "Çocuk yapmışsınız."
+      },
+      {
+       "bas": 2463.5,
+       "bit": 2464.48,
+       "metin": "Amanakum bırakma zorda."
+      },
+      {
+       "bas": 2464.52,
+       "bit": 2465.72,
+       "metin": "Beraber ol ne olursa olsun."
+      },
+      {
+       "bas": 2466.34,
+       "bit": 2468.02,
+       "metin": "Parayı kazanırsın abi gerekirse ya."
+      },
+      {
+       "bas": 2468.12,
+       "bit": 2468.58,
+       "metin": "Oyun bitti."
+      },
+      {
+       "bas": 2468.68,
+       "bit": 2469.9,
+       "metin": "Zaten bitti hocam ya."
+      },
+      {
+       "bas": 2470.18,
+       "bit": 2470.4,
+       "metin": "Evet."
+      },
+      {
+       "bas": 2472.14,
+       "bit": 2472.5,
+       "metin": "Biz de."
+      }
+     ],
+     "dokum_metni": "Olum bak buna da sinir olurum. Amanakum çocuğunuz var kanka. Kadını niye zorda bırakıyorsun abi? Çocuğunuz var. Bir aile olmuşsunuz. Çocuk yapmışsınız. Amanakum bırakma zorda. Beraber ol ne olursa olsun. Parayı kazanırsın abi gerekirse ya. Oyun bitti. Zaten bitti hocam ya. Evet. Biz de.",
+     "klip_baslangic_sn": 2453.99,
+     "klip_bitis_sn": 2472.85
+    },
+    "neden": "komedi_puani_dusuk",
+    "onay": false,
+    "paket_imza": "00b4ec18dc5b2f7c1241a63a628e4788605ec9e6a640aa12a68de8cbadae7dce",
+    "puan": 19.5,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "komedi_puani_dusuk",
+    "zaman": "2026-12-07T14:27:58Z"
+   },
+   "paket": "cikti/tolunay-oren-20261206-01a24d5c/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261206-01a24d5c-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: yuz_ortada)",
+     "duzen": "tek",
+     "duzen_nedeni": "yuz_ortada",
+     "kare": 39,
+     "medyan_yuz_alani": 0.116791,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "f54a7d3f0ac78d491d57acb462bfa40e2095110c77a4feefec80dc6d42e302ca",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 39
+    },
+    "juri": {},
     "kanit": {
      "dokum_cumleleri": [
       {
@@ -1802,16 +3090,16 @@
      "klip_baslangic_sn": 2597.79,
      "klip_bitis_sn": 2617.05
     },
-    "neden": "juri_yetersiz",
+    "neden": "kamera_yok",
     "onay": false,
-    "paket_imza": "74b3c36fac3d5584aa92f735934e372c798ad9691824edd2f23d45020bf47f29",
+    "paket_imza": "ecbd5f7b0e5524f1763a6ee0ce05193efe39aac0180b599cd724431e37814b73",
     "puan": 0.0,
     "surum": 1
    },
    "otomatik": true,
    "otomatik_red": {
-    "neden": "juri_yetersiz",
-    "zaman": "2026-12-07T11:45:05Z"
+    "neden": "kamera_yok",
+    "zaman": "2026-12-07T14:27:59Z"
    },
    "paket": "cikti/tolunay-oren-20261206-01a24d5c/klip-02.json",
    "tur": "klip"
@@ -1819,6 +3107,9 @@
   "tolunay-oren-20261206-01a24d5c-klip-03": {
    "kalite": {
     "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
      "kare": 50,
      "medyan_yuz_alani": 0.011052,
      "min_yuz_alani": 0.01,
@@ -1827,12 +3118,18 @@
      "neden": "gorunur",
      "onay": true,
      "ornek_araligi_sn": 0.5,
-     "surum": 1,
+     "sabit_oran": 1.0,
+     "surum": 2,
      "yuz_orani": 1.0,
      "yuzlu_kare": 50
     },
     "juri": {
-     "imza": "965fb86c9504333441f4b9b37aa54c23ee19cbfdc4f78e6ba0339186efad0bd6",
+     "aileler": [
+      "deepseek"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 1,
+     "imza": "32608b5951356be270c9a9c6891729a2305ef24aaedeb1f2700a8ab70b411e2b",
      "neden": "juri_yetersiz",
      "onay": false,
      "oylar": [
@@ -1863,10 +3160,68 @@
        "neden": "komedi_puani_dusuk",
        "onay": false,
        "puan": 1
+      },
+      {
+       "aile": "inkling",
+       "alinti": "",
+       "espri_sn": 0,
+       "gerekce": "Kesit RDR ve oyun sonu üzerine samimi/teknik bir sohbet; ilk 3 saniyede komik kurulum yok, kesit içinde net bir espri veya sonuç da yok. Bağlam bilmeyen izleyiciye kendi başına komik bir yapı sunmuyor; yalnız oyun/duygu yorumu var. Kanıt olmadığı için düşük puan.",
+       "kanitli": false,
+       "kurulum_alintisi": "Oyun çok serbest değil yönlendiriyor.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3296.36,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 1,
+       "sure_sn": 165.0
+      },
+      {
+       "aile": "step",
+       "alinti": "",
+       "espri_sn": 0,
+       "gerekce": "Dökümde bağımsız komedi unsuru yok; oyun sonu üzerine teknik/duygusal karşılaştırma ve düz görüş ifadesi var. Espri kurulumu ve punchline bulunmuyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Oyun çok serbest değil yönlendiriyor.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3296.36,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 1,
+       "sure_sn": 137.2
+      },
+      {
+       "aile": "kimi",
+       "alinti": "",
+       "espri_sn": 0,
+       "gerekce": "Dökümde oyun sonlarının duygusal etkisini karşılaştıran bir yorum var; kendi başına komik bir kurulum, espri veya net komik sonuç bulunmuyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 0,
+       "sure_sn": 88.2
+      },
+      {
+       "aile": "claude",
+       "alinti": "",
+       "espri_sn": 0,
+       "gerekce": "Kesitte komik bir kurulum ya da net bir espri yok. Konuşma oyunu karşılaştırma ve duygusal yorum (RDR'den daha iyi bir son, Arthur'un yalnızlığı, aile ve çocuk) üzerine. Bu bilgilendirici ve tartışmalı bir sohbet; bağlam bilmeyen izleyiciye güldürücü bir şaka sunmuyor. Kesit ilk 3 saniyede kurulum başlatmıyor, ilk cümle (\"Oyun çok serbest değil yönlendiriyor.\") sıradan bir tespit.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 1,
+       "sure_sn": 24.0
       }
      ],
-     "puan": 0,
-     "surum": 1
+     "puan": 1,
+     "surum": 2
     },
     "kanit": {
      "dokum_cumleleri": [
@@ -1907,14 +3262,14 @@
     },
     "neden": "juri_yetersiz",
     "onay": false,
-    "paket_imza": "965fb86c9504333441f4b9b37aa54c23ee19cbfdc4f78e6ba0339186efad0bd6",
-    "puan": 0.0,
+    "paket_imza": "32608b5951356be270c9a9c6891729a2305ef24aaedeb1f2700a8ab70b411e2b",
+    "puan": 6.5,
     "surum": 1
    },
    "otomatik": true,
    "otomatik_red": {
     "neden": "juri_yetersiz",
-    "zaman": "2026-12-07T11:45:22Z"
+    "zaman": "2026-12-07T14:30:45Z"
    },
    "paket": "cikti/tolunay-oren-20261206-01a24d5c/klip-03.json",
    "tur": "klip"
@@ -2079,6 +3434,654 @@
     "zaman": "2026-12-01T07:25:03Z"
    },
    "youtube": "https://www.youtube.com/shorts/MTE5pWI5EHs"
+  },
+  "wtcn-20261205-01a24760-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 73,
+     "medyan_yuz_alani": 0.016595,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "0af24bf71d5230a0b767abd497a1474573b8ca7111feb0537cdde21f8595e4e6",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 73
+    },
+    "juri": {
+     "aileler": [
+      "nemotron",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 2,
+     "imza": "2fdec77e95dbfc124d8117a635c408968c3b199dcd5cab7f7e6cf438d2aa1a18",
+     "neden": "komedi_puani_dusuk",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "step",
+       "alinti": "Fenerbahçe'nin bokluğu bu dedi yani.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 999.62,
+       "gerekce": "Kesit futbol yorumu ve taraftar tepkisinden ibaret; bağlam bilmeyen izleyici için anlaşılır, kendi başına komik bir kurulum ve net sonuç içermiyor. Sözler sıradan yorum/teselli cümleleri, yalnız tepki ve teknik konuşma.",
+       "kanitli": true,
+       "kurulum_alintisi": "Aynen Lucian'la top oynarım abi eminim.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 965.35,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 164.2
+      },
+      {
+       "aile": "claude",
+       "alinti": "Fenerbahçe'nin bokluğu bu dedi yani.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 999.62,
+       "gerekce": "Greenwood'un mimiği ve 'Kader abi yapacak bir şey yok' tekrarı gülümsetiyor, ama kurulum kesitin ilk 3 saniyesinde değil (965-968 arası alakasız cümle, asıl kurulum 978 sn'de). Espri Vedat, Greenwood ve Fenerbahçe bağlamını bilmeyen izleyiciye kendi başına açık değil ve punchline hafif kalıyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Vedat'ın kaçırdığı golden sonra Greenwood'un gözlerini devirmesi değil.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 978.0,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 24.5
+      },
+      {
+       "aile": "inkling",
+       "alinti": "Fenerbahçe'nin bokluğu bu dedi yani.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 999.62,
+       "gerekce": "Kesitin ilk 3 saniyesindeki söz (965.35 'Aynen Lucian'la top oynarım abi eminim.') espriyle ilgisiz; asıl kurulum 978.0'de başlıyor, yani kurulum ilk 3 saniye kuralını karşılamıyor. Espri, Greenwood'un göz devirmesini 'kader / Fenerbahçe'nin bokluğu' diye okumak üzerine kurulu; futbol bağlamı bilen izleyiciye hafif gülümseten bir gözlem ama bağlamsız izleyiciye kendi başına güçlü ve net bir kurulum-sonuç değil. Tepki/teknik anlatım ağırlıklı, 7 üstü değil.",
+       "kanitli": false,
+       "kurulum_alintisi": "Vedat'ın kaçırdığı golden sonra Greenwood'un gözlerini devirmesi değil.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 978.0,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 231.1
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15001,\"limit\":15000}}",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "deepseek",
+       "alinti": "Fenerbahçe'nin bokluğu bu dedi yani.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 999.62,
+       "gerekce": "Greenwood'un göz devirmesini 'kader, yapacak bir şey yok' diye okuma denemesi ve 'Fenerbahçe'nin bokluğu bu' cümlesiyle bağlanması hafif gülümsetiyor; ancak espri futbol bağlamı ve isimler bilinmeden tam oturmuyor, ayrıca kesitin ilk 3 saniyesi konuyla ilgisiz Lucian repliğiyle geçiyor. Bu yüzden orta-alt puan.",
+       "kanitli": false,
+       "kurulum_alintisi": "Vedat'ın kaçırdığı golden sonra Greenwood'un gözlerini devirmesi değil.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 978.0,
+       "model": "opencode/deepseek-v4.1-flash-free",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 25.7
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Fenerbahçe'nin bokluğu bu dedi yani.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 999.62,
+       "gerekce": "İlk 3 saniyede kurulum yoktur; metin genel bir oyun tartışmasıdır ve bağlam bilmeyen izleyiciye açık bir komik kurulum-sonuç yapısı sunmaz. Yalnız son cümlede 'bokluğu' ifadesi hafif bir eleştiri içerir ancak bu yeterli bir espri oluşturmaz.",
+       "kanitli": true,
+       "kurulum_alintisi": "Aynen Lucian'la top oynarım abi eminim.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 965.35,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 6.8
+      }
+     ],
+     "puan": 2.0,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 965.35,
+       "bit": 967.43,
+       "metin": "Aynen Lucian'la top oynarım abi eminim."
+      },
+      {
+       "bas": 978.0,
+       "bit": 981.36,
+       "metin": "Vedat'ın kaçırdığı golden sonra Greenwood'un gözlerini devirmesi değil."
+      },
+      {
+       "bas": 982.1,
+       "bit": 982.66,
+       "metin": "Yani..."
+      },
+      {
+       "bas": 984.04,
+       "bit": 985.98,
+       "metin": "O hareket ne biliyor musun o mimik?"
+      },
+      {
+       "bas": 987.72,
+       "bit": 989.16,
+       "metin": "Kader abi yapacak bir şey yok."
+      },
+      {
+       "bas": 989.26,
+       "bit": 991.44,
+       "metin": "Bazen her şeyi yaparsın olmazsa olmuyor yani."
+      },
+      {
+       "bas": 991.9,
+       "bit": 992.24,
+       "metin": "Hareket o."
+      },
+      {
+       "bas": 996.04,
+       "bit": 997.26,
+       "metin": "Yapacak bir şey yok yani."
+      },
+      {
+       "bas": 998.32,
+       "bit": 999.38,
+       "metin": "Bizim kaderimiz bu."
+      },
+      {
+       "bas": 999.62,
+       "bit": 1001.26,
+       "metin": "Fenerbahçe'nin bokluğu bu dedi yani."
+      }
+     ],
+     "dokum_metni": "Aynen Lucian'la top oynarım abi eminim. Vedat'ın kaçırdığı golden sonra Greenwood'un gözlerini devirmesi değil. Yani... O hareket ne biliyor musun o mimik? Kader abi yapacak bir şey yok. Bazen her şeyi yaparsın olmazsa olmuyor yani. Hareket o. Yapacak bir şey yok yani. Bizim kaderimiz bu. Fenerbahçe'nin bokluğu bu dedi yani.",
+     "klip_baslangic_sn": 965.0,
+     "klip_bitis_sn": 1001.61
+    },
+    "neden": "komedi_puani_dusuk",
+    "onay": false,
+    "paket_imza": "2fdec77e95dbfc124d8117a635c408968c3b199dcd5cab7f7e6cf438d2aa1a18",
+    "puan": 13.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "komedi_puani_dusuk",
+    "zaman": "2026-12-07T14:50:53Z"
+   },
+   "paket": "cikti/wtcn-20261205-01a24760/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261205-01a24760-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: celiskili_yuz)",
+     "duzen": "tek",
+     "duzen_nedeni": "celiskili_yuz",
+     "kare": 40,
+     "medyan_yuz_alani": 0.000682,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "bd553f57d224d0daa0a306c39d5a6c21d63435ef88a92c469ddf6c871065fa13",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.4,
+     "surum": 2,
+     "yuz_orani": 0.425,
+     "yuzlu_kare": 17
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 7883.9,
+       "bit": 7884.62,
+       "metin": "Yanında."
+      },
+      {
+       "bas": 7887.62,
+       "bit": 7887.74,
+       "metin": "Ant."
+      },
+      {
+       "bas": 7889.78,
+       "bit": 7891.26,
+       "metin": "Biri öldü demedin mi?"
+      },
+      {
+       "bas": 7892.56,
+       "bit": 7893.92,
+       "metin": "Abi hs vurdum."
+      },
+      {
+       "bas": 7894.06,
+       "bit": 7895.4,
+       "metin": "Sen beni mi öldürdün?"
+      },
+      {
+       "bas": 7896.28,
+       "bit": 7897.7,
+       "metin": "Hayır ben seni öldürdüm."
+      },
+      {
+       "bas": 7897.72,
+       "bit": 7899.0,
+       "metin": "Sen beni mi öldürdün?"
+      },
+      {
+       "bas": 7899.14,
+       "bit": 7899.88,
+       "metin": "Ondan eminim."
+      },
+      {
+       "bas": 7899.88,
+       "bit": 7901.56,
+       "metin": "Hayır, hitattım abici."
+      },
+      {
+       "bas": 7901.56,
+       "bit": 7903.2,
+       "metin": "Bakacağım şimdi kompostüri."
+      }
+     ],
+     "dokum_metni": "Yanında. Ant. Biri öldü demedin mi? Abi hs vurdum. Sen beni mi öldürdün? Hayır ben seni öldürdüm. Sen beni mi öldürdün? Ondan eminim. Hayır, hitattım abici. Bakacağım şimdi kompostüri.",
+     "klip_baslangic_sn": 7883.55,
+     "klip_bitis_sn": 7903.55
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "b966bc13ce6b3eaed1d642a88ee5c6756f89a93ab0f742c146cb0c74c399cdb4",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-07T14:50:54Z"
+   },
+   "paket": "cikti/wtcn-20261205-01a24760/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261206-01a24c8e-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 38,
+     "medyan_yuz_alani": 0.015445,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "44974a101b89f9fe26eb8919d6412c88542db0c751140e6565f187a03866d373",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 38
+    },
+    "juri": {
+     "aileler": [
+      "nemotron"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 1,
+     "imza": "3e742e8a293432af824e773653b17750aee166899bfae69399c9206009b5bcf9",
+     "neden": "juri_yetersiz",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "inkling",
+       "hata": "python.exe: 240 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15000,\"limit\":15000}}",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "step",
+       "alinti": "Haa kedi PC'yi kapattı.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1947.88,
+       "gerekce": "Kurulum kesitin ilk 3 saniyesinde başlamıyor; 'Köpük' ile 'kedi' arasındaki bağlantı bağlam bilmeyen izleyici için net değil, iç şaka izlenimi veriyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Köpük PC'yi kapattı.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1945.38,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 170.9
+      },
+      {
+       "aile": "claude",
+       "alinti": "Haa kedi PC'yi kapattı.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1947.88,
+       "gerekce": "Yanlış kişiyi suçlayıp ardından gerçek failin farklı bir hayvan olduğunu açıklayan düzeltme yapısı hafif komik. Ancak kurulum 1945.38'de, kesitin başından yaklaşık 14 saniye sonra başlıyor; ilk 3 saniyedeki 'Ne oldu?' soru tek başına kurulum değil. Kesitte ayrıca boş bir 'Ne oldu?' var ve Köpük'ün kim olduğu bağlamı verilmiyor, bu yüzden bağlam bilmeyen izleyici için espri zayıf kalıyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Köpük PC'yi kapattı.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1945.38,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 25.4
+      },
+      {
+       "aile": "deepseek",
+       "alinti": "Haa kedi PC'yi kapattı.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1947.88,
+       "gerekce": "Tek espri, 'Köpük' ile 'kedi' arasındaki küçük bir yanlış anlama/düzeltme üzerine kurulu. Ancak kesitin ilk 3 saniyesinde yalnızca bağlamsız 'Ne oldu?' var; espriyi taşıyan kurulum 1945.38'de, kesitin yaklaşık 14. saniyesinde başlıyor ve kuralı ihlal ediyor. Ayrıca 'Köpük'ün ne olduğunu (muhtemelen kedi adı) bilmeyen izleyici için anlam ve komiklik zayıf; sıradan bir ev içi olay düzeltmesi düzeyinde kalıyor. Bağımsız izleyiciye kendi başına komik kurulum-sonuç sunmuyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Köpük PC'yi kapattı.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1945.38,
+       "model": "opencode/deepseek-v4.1-flash-free",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 15.0
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Haa kedi PC'yi kapattı.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1947.88,
+       "gerekce": "Kediyle ilgili bir olayın komik bir sonucu veya bağlamı yoktur. Sadece bir bilginin aktarılmasıdır ve izleyiciye açık bir komik kurulum-sonuç yapısı sunmuyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Ne oldu?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1931.9,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 8.6
+      }
+     ],
+     "puan": 2,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 1931.9,
+       "bit": 1932.18,
+       "metin": "Ne oldu?"
+      },
+      {
+       "bas": 1945.38,
+       "bit": 1947.06,
+       "metin": "Köpük PC'yi kapattı."
+      },
+      {
+       "bas": 1947.22,
+       "bit": 1947.4,
+       "metin": "Ne oldu?"
+      },
+      {
+       "bas": 1947.88,
+       "bit": 1950.1,
+       "metin": "Haa kedi PC'yi kapattı."
+      }
+     ],
+     "dokum_metni": "Ne oldu? Köpük PC'yi kapattı. Ne oldu? Haa kedi PC'yi kapattı.",
+     "klip_baslangic_sn": 1931.55,
+     "klip_bitis_sn": 1950.45
+    },
+    "neden": "juri_yetersiz",
+    "onay": false,
+    "paket_imza": "3e742e8a293432af824e773653b17750aee166899bfae69399c9206009b5bcf9",
+    "puan": 13.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "juri_yetersiz",
+    "zaman": "2026-12-07T14:34:47Z"
+   },
+   "paket": "cikti/wtcn-20261206-01a24c8e/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261206-01a24c8e-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 46,
+     "medyan_yuz_alani": 0.012698,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "f43e6667f7aada80223a80085f5cba999fbbf72b5d4b21f227d8ace5644b190e",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.956522,
+     "surum": 2,
+     "yuz_orani": 0.956522,
+     "yuzlu_kare": 44
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "deepseek",
+      "kimi",
+      "nemotron"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 4,
+     "imza": "6cfdafc0ba64d43f69240bb47b0aa1bfa5ed0743592b7d536f00a8cecf1622ba",
+     "neden": "komedi_puani_dusuk",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "step",
+       "alinti": "Çıplak çıplak çıplak geziyorsun.",
+       "alinti_eslesme": 0.8475,
+       "espri_sn": 31925.38,
+       "gerekce": "Oyun içi teknik konuşma ve eşya/çanta sisteminden bahseden sıradan diyalog. Bağlam bilmeyen izleyici için net komedi kurulumu ve sonucu yok.",
+       "kanitli": false,
+       "kurulum_alintisi": "Zaheck'te niye çanta yok kanka?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 31917.48,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "alinti_dokumde_yok",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 165.7
+      },
+      {
+       "aile": "inkling",
+       "hata": "python.exe: 240 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "claude",
+       "alinti": "Çantada asın.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 31923.3,
+       "gerekce": "Kurulum ilk 3 saniyede (kesit başından 2,4 sn sonra) başlıyor, ama espri oyun içi bağlama dayanıyor. 'Zaheck' ve 'pavuç' gibi terimler bağlam bilmeyen izleyiciye açık değil. 'Çantada asın' ve 'çıplı çıplı geziyorsun' hafif gülümsetiyor, fakat net bir patlama yok.",
+       "kanitli": true,
+       "kurulum_alintisi": "Zaheck'te niye çanta yok kanka?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 31917.48,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 4,
+       "sure_sn": 33.3
+      },
+      {
+       "aile": "deepseek",
+       "alinti": "Abi bende pavuç var.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 31920.66,
+       "gerekce": "Sıradan oyun içi envanter/çanta muhabbeti; kurulum kesitin ilk 3 saniyesinde başlamıyor (31917.48) ve 'pavuç' cevabı bağlam bilmeyen izleyici için anlaşılır bir espri kurulumu ve net sonuç üretmiyor. Yalnızca gündelik konuşma/tepki; kendi başına komik değil.",
+       "kanitli": true,
+       "kurulum_alintisi": "Zaheck'te niye çanta yok kanka?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 31917.48,
+       "model": "opencode/deepseek-v4.1-flash-free",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 16.5
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Zaheck'te niye çanta yok kanka?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 31917.48,
+       "gerekce": "Dökümde bir kurulum ve net bir espri sonucu yok. Konuşma sıradan bir oyun içi tartışmasıdır; bağlama bağlı iç şaka veya tepki niteliğinde olup bağımsız izleyiciye açık komik bir yapı taşımamaktadır.",
+       "kanitli": true,
+       "kurulum_alintisi": "Zaheck'te niye çanta yok kanka?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 31917.48,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 8.6
+      },
+      {
+       "aile": "kimi",
+       "alinti": "Çıplı çıplı çıplı geziyorsun.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 31925.38,
+       "gerekce": "Çanta ve pavuç üzerine bağlama bağımlı oyun içi diyalog; 'çıplı geziyorsun' sözü kısa bir takılma olsa da bağımsız izleyici için anlaşılır, kendi başına komik bir kurulum ve net sonuç oluşturmuyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Zaheck'te niye çanta yok kanka?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 31917.48,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 73.8
+      }
+     ],
+     "puan": 2.0,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 31915.42,
+       "bit": 31917.06,
+       "metin": "Dozer, aferin lan sonra dozer."
+      },
+      {
+       "bas": 31917.48,
+       "bit": 31919.14,
+       "metin": "Zaheck'te niye çanta yok kanka?"
+      },
+      {
+       "bas": 31920.66,
+       "bit": 31922.24,
+       "metin": "Abi bende pavuç var."
+      },
+      {
+       "bas": 31922.24,
+       "bit": 31922.6,
+       "metin": "Baksana."
+      },
+      {
+       "bas": 31923.3,
+       "bit": 31924.24,
+       "metin": "Çantada asın."
+      },
+      {
+       "bas": 31925.38,
+       "bit": 31927.0,
+       "metin": "Çıplı çıplı çıplı geziyorsun."
+      },
+      {
+       "bas": 31928.02,
+       "bit": 31929.7,
+       "metin": "Yok oğlum getirdim ben."
+      },
+      {
+       "bas": 31930.28,
+       "bit": 31932.42,
+       "metin": "Lan ne bileyim çanta var mı oyunda bilmiyorum ki."
+      },
+      {
+       "bas": 31932.64,
+       "bit": 31933.1,
+       "metin": "Burada olmuyor lan."
+      },
+      {
+       "bas": 31933.32,
+       "bit": 31934.64,
+       "metin": "Varlan o sırtımıza var ya."
+      },
+      {
+       "bas": 31935.0,
+       "bit": 31935.66,
+       "metin": "Burada olmuyor."
+      },
+      {
+       "bas": 31935.86,
+       "bit": 31937.02,
+       "metin": "Burada olmaz abi abartma sen."
+      },
+      {
+       "bas": 31937.28,
+       "bit": 31937.7,
+       "metin": "Sicil bastıyo."
+      }
+     ],
+     "dokum_metni": "Dozer, aferin lan sonra dozer. Zaheck'te niye çanta yok kanka? Abi bende pavuç var. Baksana. Çantada asın. Çıplı çıplı çıplı geziyorsun. Yok oğlum getirdim ben. Lan ne bileyim çanta var mı oyunda bilmiyorum ki. Burada olmuyor lan. Varlan o sırtımıza var ya. Burada olmuyor. Burada olmaz abi abartma sen. Sicil bastıyo.",
+     "klip_baslangic_sn": 31915.07,
+     "klip_bitis_sn": 31938.05
+    },
+    "neden": "komedi_puani_dusuk",
+    "onay": false,
+    "paket_imza": "6cfdafc0ba64d43f69240bb47b0aa1bfa5ed0743592b7d536f00a8cecf1622ba",
+    "puan": 13.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "komedi_puani_dusuk",
+    "zaman": "2026-12-07T14:38:52Z"
+   },
+   "paket": "cikti/wtcn-20261206-01a24c8e/klip-02.json",
+   "tur": "klip"
   }
  },
  "surum": 1,
