@@ -1,5 +1,5 @@
 {
- "guncel": "2026-12-06T13:45:47Z",
+ "guncel": "2026-12-07T15:50:57Z",
  "epic": [
   {
    "baslik": "Strange Antiquities",
@@ -38,22 +38,6 @@
    "releaseDate": 1758067200,
    "dealRating": 10.0,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2885870/d21f711aacd73cf8aa99c7ec3c92f114afad8609/capsule_231x87.jpg?t=1794848784"
-  },
-  {
-   "dealID": "vn%2BMKU4AqNJy1C9Cs4nzi4lsmKiJqx4h4WTJ8yGGSbc%3D",
-   "gameID": "331788",
-   "title": "MAFIA HOTEL",
-   "storeID": "25",
-   "salePrice": 0.0,
-   "normalPrice": 1.99,
-   "savings": 100.0,
-   "metacriticScore": 0,
-   "steamRatingText": null,
-   "steamRatingPercent": 0,
-   "steamAppID": null,
-   "releaseDate": 1789603200,
-   "dealRating": 10.0,
-   "thumb": "https://cdn1.epicgames.com/spt-assets/f050bad3cfcd406f94bad85c0aa10177/mafia-hotel-8s83c.png"
   }
  ]
 }
