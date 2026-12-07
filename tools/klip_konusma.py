@@ -43,7 +43,7 @@ AYAR = {
     'konusma_tam_tarama': True,
     'konusma_agirlik_sohbet': 0.35,
     'konusma_agirlik_icerik': 0.65,
-    'konusma_min_puan': 6.0,
+    'konusma_min_puan': 4.0,       # 4+ bandı jüriye gider (Cio, 2026-12-07)
     'konusma_azami_sn': 59,
     'konusma_yargi_model': 'nvidia/nvidia/nemotron-3-ultra-550b-a55b',
     'konusma_model_ayari': 'otomasyon/klip-modeller.json',
@@ -848,7 +848,7 @@ def toplu_yargi(pencereler, model, folder, cfg, tarama=False):
     config_path = pathlib.Path(cfg['konusma_model_ayari'])
     if not config_path.is_absolute():
         config_path = ROOT / config_path
-    config_id = config_path.read_text(encoding='utf-8') if config_path.exists() else str(config_path)
+    config_id = tarama_ayar_kimligi(config_path, ham=True)
     path = pathlib.Path(folder) / 'yargi' / (imza(['toplu-v1', prompt,
         cfg['konusma_yargi_model'], cfg['konusma_bulut'], config_id]) + '.json')
     if not cfg.get('konusma_yargi_onbelleksiz') and path.exists():
@@ -896,11 +896,28 @@ def toplu_yargi(pencereler, model, folder, cfg, tarama=False):
     return best
 
 
+def tarama_ayar_kimligi(config_path, ham=False):
+    """Tarama önbellek anahtarı için model ayarı kimliği. Yalnız jüriyi ilgilendiren alanlar (roller.juri, juri_*)
+    çıkarılır: jüri paneli değişince işlenmiş yayınların tarama yargıları boşuna yeniden istenmesin."""
+    if not config_path.exists():
+        return str(config_path)
+    metin = config_path.read_text(encoding='utf-8')
+    try:
+        veri = json.loads(metin)
+    except ValueError:
+        return metin if ham else imza(metin)
+    if isinstance(veri, dict):
+        veri = {k: v for k, v in veri.items() if not k.startswith('juri')}
+        if isinstance(veri.get('roller'), dict):
+            veri['roller'] = {k: v for k, v in veri['roller'].items() if k != 'juri'}
+    return imza(json.dumps(veri, ensure_ascii=False, sort_keys=True))
+
+
 def yargi_onbellek(sentences, model, folder, tarama, cfg):
     config_path = pathlib.Path(cfg['konusma_model_ayari'])
     if not config_path.is_absolute():
         config_path = ROOT / config_path
-    config_id = imza(config_path.read_text(encoding='utf-8')) if config_path.exists() else str(config_path)
+    config_id = tarama_ayar_kimligi(config_path)
     key = imza([SURUM, YARGI_TARIF, sentences, tarama, cfg['konusma_yargi_model'], config_id, cfg['konusma_bulut']])
     path = folder / 'yargi' / (key + '.json')
     if path.exists():
