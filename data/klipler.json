@@ -2209,6 +2209,218 @@
    },
    "youtube": "https://www.youtube.com/shorts/dgzeNK9Fsks"
   },
+  "kemalcan-parlak-20261204-01a2415e-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
+     "duzen": "tek",
+     "duzen_nedeni": "yuz_yok",
+     "kare": 38,
+     "medyan_yuz_alani": 0.002735,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "8aea64328c1651b983232dfbc16d9b73ae1d86a4dfa9007b0fd942ed8947f9c8",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 38
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 10288.23,
+       "bit": 10288.97,
+       "metin": "Ne oldu lan?"
+      },
+      {
+       "bas": 10292.07,
+       "bit": 10292.91,
+       "metin": "Urrrrrrrr...."
+      },
+      {
+       "bas": 10292.91,
+       "bit": 10294.83,
+       "metin": "Öldürme öldürme öldürme öldürme öldürme!"
+      },
+      {
+       "bas": 10294.85,
+       "bit": 10295.87,
+       "metin": "Ne kuat** ver instance?"
+      },
+      {
+       "bas": 10299.89,
+       "bit": 10303.03,
+       "metin": "Tako adam öldürmüş, Tako metneyi öldürmom pegar.."
+      },
+      {
+       "bas": 10303.03,
+       "bit": 10304.33,
+       "metin": "Tako öldürmüş.."
+      },
+      {
+       "bas": 10304.33,
+       "bit": 10306.37,
+       "metin": "tako metneyi öldürmüş.."
+      }
+     ],
+     "dokum_metni": "Ne oldu lan? Urrrrrrrr.... Öldürme öldürme öldürme öldürme öldürme! Ne kuat** ver instance? Tako adam öldürmüş, Tako metneyi öldürmom pegar.. Tako öldürmüş.. tako metneyi öldürmüş..",
+     "klip_baslangic_sn": 10287.88,
+     "klip_bitis_sn": 10306.72
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "cdfb7c997df3e18340ab0877fce4da584a557622c6e4db7ae9131c18fa05f067",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-07T15:18:12Z"
+   },
+   "paket": "cikti/kemalcan-parlak-20261204-01a2415e/klip-02.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261204-01a2415e-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "yüz karelerin çoğunda yok",
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 38,
+     "medyan_yuz_alani": 0.014448,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "2c16ab03d127a1802fc4ba1fa555415b04c669d9c16110782da07dbd92c05fd3",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.421053,
+     "surum": 2,
+     "yuz_orani": 0.421053,
+     "yuzlu_kare": 16
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 10312.91,
+       "bit": 10314.77,
+       "metin": "Abdüllü Göl jamais.."
+      },
+      {
+       "bas": 10314.77,
+       "bit": 10314.95,
+       "metin": "L?.."
+      },
+      {
+       "bas": 10314.95,
+       "bit": 10316.05,
+       "metin": "Lokasyon neresi?"
+      },
+      {
+       "bas": 10316.05,
+       "bit": 10316.85,
+       "metin": "Söyleyeyim hemen."
+      },
+      {
+       "bas": 10317.29,
+       "bit": 10318.35,
+       "metin": "Lower engine'ın biraz üstü."
+      },
+      {
+       "bas": 10318.51,
+       "bit": 10319.47,
+       "metin": "Kamera ne oldu ya?"
+      },
+      {
+       "bas": 10321.49,
+       "bit": 10322.37,
+       "metin": "Arkadaşlar ölü vardı."
+      },
+      {
+       "bas": 10322.47,
+       "bit": 10323.35,
+       "metin": "Üstünde de Taco vardı."
+      },
+      {
+       "bas": 10323.65,
+       "bit": 10324.09,
+       "metin": "Raportlamadı."
+      },
+      {
+       "bas": 10324.25,
+       "bit": 10324.69,
+       "metin": "Geliyor."
+      },
+      {
+       "bas": 10325.41,
+       "bit": 10326.25,
+       "metin": "Açıklamanı aldım abi."
+      },
+      {
+       "bas": 10326.35,
+       "bit": 10326.77,
+       "metin": "Buyurun Taco."
+      },
+      {
+       "bas": 10327.05,
+       "bit": 10327.87,
+       "metin": "Taco katil."
+      },
+      {
+       "bas": 10327.89,
+       "bit": 10328.43,
+       "metin": "Ben söylerim."
+      },
+      {
+       "bas": 10328.53,
+       "bit": 10328.61,
+       "metin": "Hayır."
+      },
+      {
+       "bas": 10328.77,
+       "bit": 10329.35,
+       "metin": "Taco katil."
+      },
+      {
+       "bas": 10329.43,
+       "bit": 10329.99,
+       "metin": "Taco katil."
+      },
+      {
+       "bas": 10330.01,
+       "bit": 10330.67,
+       "metin": "Bir dakika oğlum."
+      },
+      {
+       "bas": 10330.87,
+       "bit": 10331.05,
+       "metin": "Bir dakika."
+      }
+     ],
+     "dokum_metni": "Abdüllü Göl jamais.. L?.. Lokasyon neresi? Söyleyeyim hemen. Lower engine'ın biraz üstü. Kamera ne oldu ya? Arkadaşlar ölü vardı. Üstünde de Taco vardı. Raportlamadı. Geliyor. Açıklamanı aldım abi. Buyurun Taco. Taco katil. Ben söylerim. Hayır. Taco katil. Taco katil. Bir dakika oğlum. Bir dakika.",
+     "klip_baslangic_sn": 10312.56,
+     "klip_bitis_sn": 10331.4
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "bb9b5b0f0d3cb71c52e285e56a051eb960e29c9bb5a660124981b28c1b3559a4",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-07T15:18:13Z"
+   },
+   "paket": "cikti/kemalcan-parlak-20261204-01a2415e/klip-03.json",
+   "tur": "klip"
+  },
   "rraenee-20261118-13c4146d-klip-03": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/rraenee",
