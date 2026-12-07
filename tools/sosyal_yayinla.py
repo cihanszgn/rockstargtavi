@@ -833,6 +833,20 @@ def komixi_gun(zaman=None) -> str:
     return zaman.astimezone(timezone(timedelta(hours=3))).date().isoformat()
 
 
+def komixi_gizli_sayisi(kayit: dict, gun: str) -> int:
+    """Komixi'de `gun` İstanbul gününde otomatik gizli yüklenen Shorts sayısı (kayıt zamanı UTC'dir, güne çevrilir)."""
+    toplam = 0
+    for k, v in kayit.items():
+        if (len(k.split('|')) != 4 or kayit_hesabi(k, v) != KLIP_HESABI or sinir_adi(k) != 'youtube'
+                or v.get('sosyal_tur') != 'klip' or not _sayilir(v) or not v.get('gizli')):
+            continue
+        try:
+            toplam += komixi_gun(sk.kayit_zamani(v, once='niyet_zamani')) == gun
+        except (ValueError, TypeError):
+            toplam += 1  # tarihi belirsiz kayıt hakkı yer
+    return toplam
+
+
 def komixi_bugunku_sayi(kayit: dict, gun: str) -> int:
     toplam = 0
     for k, v in kayit.items():
@@ -1426,7 +1440,7 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
         gizli_hak = 0
         if kayar["otomatik_gizli"] and bicim == "short":
             gizli_hak = max(0, min(kayar["gizli_calisma_basina_en_fazla"], kayar["gizli_gunluk_en_fazla"]
-                                   - bugunku_tur_sayisi(kayit, ad, KLIP_HESABI, gun, ("klip",), gizli=True)))
+                                   - komixi_gizli_sayisi(kayit, komixi_gun(simdi))))
         if acik_hak <= 0 and gizli_hak <= 0:
             continue
         for x in klipler:

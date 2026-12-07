@@ -317,7 +317,8 @@ def kalite_gecerli(oge: dict) -> bool:
     g = k.get('gorunurluk') or {}
     kanit = {**(k.get('kanit') or {}), 'juri': k.get('juri') or {}}
     return (k.get('onay') is True and k.get('onay_ozeti') == (oge.get('onay') or {}).get('ozet')
-            and g.get('surum') in (1, 2) and g.get('onay') is True  # 2: kamera kapılı görünürlük (klip_gorunurluk.SURUM) and g.get('yuz_orani', 0) >= .8
+            # surum 2: kamera kapılı görünürlük (klip_gorunurluk.SURUM)
+            and g.get('surum') in (1, 2) and g.get('onay') is True and g.get('yuz_orani', 0) >= .8
             and g.get('medyan_yuz_alani', 0) >= .01 and bool(g.get('mp4_sha256')) and kj.gecerli(kanit))
 
 

@@ -1786,7 +1786,7 @@ def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, 
     import klip_juri as kj
     k = sy.klip_ayari(sosyal)
     kullanilan = sy.komixi_bugunku_sayi(kayit, gun)
-    gizli_kullanilan = sy.bugunku_tur_sayisi(kayit, 'youtube', ks.KLIP_HESABI, gun, ('klip',), gizli=True)
+    gizli_kullanilan = sy.komixi_gizli_sayisi(kayit, gun)
     gunluk_hak = (min(k['gizli_gunluk_en_fazla'] - gizli_kullanilan, k['komixi_gunluk_toplam'] - kullanilan)
                   - len(otomatik_bekleyenler(manifest)))
     hak = gunluk_hak if en_cok is None else min(gunluk_hak, en_cok)
@@ -2071,7 +2071,7 @@ def komut_otomatik_gizli(args) -> int:
         bekleyen = otomatik_bekleyenler(calisma)
         yuklenecek = [i for i in bekleyen if not ks.yayinda_gecerli(calisma["ogeler"][i])]
         k = sy.klip_ayari(sosyal)
-        print(f"{etiket}bugün gizli yüklenen: {sy.bugunku_tur_sayisi(kayit, 'youtube', ks.KLIP_HESABI, gun, ('klip',), gizli=True)}"
+        print(f"{etiket}bugün gizli yüklenen: {sy.komixi_gizli_sayisi(kayit, gun)}"
               f"/{k['gizli_gunluk_en_fazla']}; yeni onaylanan: {len(secilen)}; paylaşılmayı bekleyen: {len(bekleyen)}; "
               f"sunucuya yüklenecek: {len(yuklenecek)}")
         if args.kuru:
