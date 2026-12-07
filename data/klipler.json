@@ -467,6 +467,439 @@
    },
    "youtube": "https://www.youtube.com/shorts/258S3vEiXSo"
   },
+  "eraycan-20261205-01a2471d-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 39,
+     "medyan_yuz_alani": 0.012827,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "e747a786c5b0ca40cb1597cf1892f634e58d7d81255ab81ad640faaf54b96130",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 39
+    },
+    "juri": {
+     "aileler": [],
+     "esik": 4.0,
+     "gecerli_oy": 0,
+     "imza": "87e1ae8c8b8db1df1d8ae222ba9c0d8695173575cc8c3f592b6eebb953ac0f2a",
+     "neden": "juri_yetersiz",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15001,\"limit\":15000}}",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "inkling",
+       "alinti": "Abi burda olay harbi Drake değilmiş paraları etmemiş.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 9163.95,
+       "gerekce": "İlk 3 saniyede yalnızca \"Yüksek.\" var; kurulum yok. Son satır bağlama muhtaç, açık ve kendi başına komik bir sonuç değil; en fazla zayıf bir anti-klimaks/açıklama.",
+       "kanitli": false,
+       "kurulum_alintisi": "Ya abicim tamam mı Drake nerde abi 2 dakikama çalıcısın?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 9160.71,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 65.9
+      },
+      {
+       "aile": "claude",
+       "alinti": "Abi burda olay harbi Drake değilmiş paraları etmemiş.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 9163.95,
+       "gerekce": "Sahte ya da ucuz Drake fikri gülümsetiyor, ama kurulum kesitin yaklaşık 13. saniyesinde başlıyor, ilk 3 saniyede değil. Bağlam bilmeyen izleyici için olayın ne olduğu da net değil. 'Yüksek.' yalnızca tepki olduğu için puana katılmadı.",
+       "kanitli": false,
+       "kurulum_alintisi": "Ya abicim tamam mı Drake nerde abi 2 dakikama çalıcısın?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 9160.71,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 28.1
+      },
+      {
+       "aile": "deepseek",
+       "alinti": "Abi burda olay harbi Drake değilmiş paraları etmemiş.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 9163.95,
+       "gerekce": "Kesitte bağlamdan kopuk bir tepki ve anlaşılmaz bir serzeniş var; kurulum kesitin ilk 3 saniyesinde (9147.45–9150.45) başlamıyor, ilk söz yalnızca 'Yüksek.' nidası. Drake ve 'para' göndermesi dışarıdan izleyiciye açık bir kurulum- sonuç ilişkisi kurmuyor, kendi başına espri oluşmuyor. Yalnız tepki/teknik konuşma aralığında.",
+       "kanitli": false,
+       "kurulum_alintisi": "Ya abicim tamam mı Drake nerde abi 2 dakikama çalıcısın?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 9160.71,
+       "model": "opencode/deepseek-v4.1-flash-free",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 1,
+       "sure_sn": 14.1
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Ya abicim tamam mı Drake nerde abi 2 dakikama çalıcısın?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 9160.71,
+       "gerekce": "Dökümde sadece teknik bir konuşma ve bir şikayet var. Bağlam bilmeyen izleyiciye açık, kendi başına komik bir kurulum ve net sonuç yoktur. Yalnız tepki veya teknik konuşma 0-3 aralığındadır.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 6.4
+      },
+      {
+       "aile": "step",
+       "alinti": "Abi burda olay harbi Drake değilmiş paraları etmemiş.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 9163.95,
+       "gerekce": "Kesitte bağımsız bir komedi yapısı yok. İlk söz yalnızca 'Yüksek.' tepkisidir; sonraki cümleler oyun/stream bağlamına özgü konuşmalardır. Kurulum kesitin ilk 3 saniyesinde komik bir temel oluşturmuyor, sonuç da bağlam bilmeyen izleyici için net komik bir sonuç taşımıyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 187.9
+      }
+     ],
+     "puan": 0,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 9147.8,
+       "bit": 9148.32,
+       "metin": "Yüksek."
+      },
+      {
+       "bas": 9160.71,
+       "bit": 9163.95,
+       "metin": "Ya abicim tamam mı Drake nerde abi 2 dakikama çalıcısın?"
+      },
+      {
+       "bas": 9163.95,
+       "bit": 9166.47,
+       "metin": "Abi burda olay harbi Drake değilmiş paraları etmemiş."
+      }
+     ],
+     "dokum_metni": "Yüksek. Ya abicim tamam mı Drake nerde abi 2 dakikama çalıcısın? Abi burda olay harbi Drake değilmiş paraları etmemiş.",
+     "klip_baslangic_sn": 9147.45,
+     "klip_bitis_sn": 9166.82
+    },
+    "neden": "juri_yetersiz",
+    "onay": false,
+    "paket_imza": "87e1ae8c8b8db1df1d8ae222ba9c0d8695173575cc8c3f592b6eebb953ac0f2a",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "juri_yetersiz",
+    "zaman": "2026-12-07T20:56:48Z"
+   },
+   "paket": "cikti/eraycan-20261205-01a2471d/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261206-01a24c40-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 37,
+     "medyan_yuz_alani": 0.011084,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "4eef6c7260c34e87766783fdb302e155d604ce585ec9b41fe224aab0836eaa45",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 37
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "deepseek",
+      "nemotron"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 3,
+     "imza": "099dfdc4a823b40be13f8c0f78c3f265de6688f6454ee04e4faf1d33be9119d2",
+     "neden": "komedi_puani_dusuk",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "inkling",
+       "alinti": "Valla bunlar yapay zeka gibi ya.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3960.0,
+       "gerekce": "Espri, takım arkadaşlarının yapay zeka gibi görünmesi üzerine kurulu hafif bir meta gözlem; bağlam bilmeyen izleyici için kısmen anlaşılır ama kurulum ilk 3 saniyede başlamıyor ve 'Çaça, Baran, Ahmet, Klaat' gibi isimler iç şaka/yayıncı bilgisi gerektiriyor. Net bir kurulum-sonuç yapısı yok, gülümseten ama güçlü olmayan bir an; 7+ eşiğini karşılamıyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Bu video gerçekmiş gibi hissettirme de bana mesela.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3956.04,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 100.6
+      },
+      {
+       "aile": "step",
+       "hata": "python.exe: 240 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "deepseek",
+       "alinti": "Valla bunlar yapay zeka gibi ya.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3960.0,
+       "gerekce": "Kesit, birbiriyle bağlantısız günlük konuşma ve tepkilerden oluşuyor; 'yapay zeka gibi' sözü tek başına kurulumu ve sonucu olan bir espri değil, bağlam gerektiren bir yorum. Kurulum niteliğinde tek cümle ilk saniyelerde geçse de ('Kral bir şey söyleyeceğim') ardından net bir espri sonucu gelmiyor; bağlam bilmeyen izleyici için kendi başına gülümsetici bir an oluşmuyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Kral bir şey söyleyeceğim.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3948.62,
+       "model": "opencode/deepseek-v4.1-flash-free",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 15.7
+      },
+      {
+       "aile": "claude",
+       "alinti": "Valla bunlar yapay zeka gibi ya.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3960.0,
+       "gerekce": "Espri, oyuncuların gerçek insan gibi değil yapay zeka gibi davrandığı tespiti. Bu fikir hafif gülümsetiyor, ama 'Çaça, Baran, Ahmet, Klaat' gibi isimlere bağlı olduğu için bağlam bilmeyen izleyiciye tam açık değil. Kurulum sözü ilk 3 saniyede geçiyor ama asıl espriyi hazırlamıyor; 'Bu video gerçekmiş gibi hissettirme' cümlesi (3956.04) daha iyi kurulum olurdu, fakat kesitin ilk 3 saniyesinde değil. Diğer cümleler (kovalama, 'Ay yeter lan', 'Eray 21 oynayalım') espri üretmiyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Kral bir şey söyleyeceğim.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3948.62,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 4,
+       "sure_sn": 23.2
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Arkamdan kovalası daha hızlı koşarırım.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3950.0,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor ancak sözler bir komedi kurumu veya net bir sonuç içermiyor; yalnız sıradan bir oyun/sohbet satırı olduğu için puan 0-3 aralığında.",
+       "kanitli": true,
+       "kurulum_alintisi": "Kral bir şey söyleyeceğim.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3948.62,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 2.7
+      },
+      {
+       "aile": "kimi",
+       "alinti": "Valla bunlar yapay zeka gibi ya.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3960.0,
+       "gerekce": "Yapay zekâ benzetmesi bağlama bağımlı bir tepki; kurulum ilk üç saniyede başlamıyor ve bağlam bilmeyen izleyici için net bir komedi sonucu oluşmuyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Bu video gerçekmiş gibi hissettirme de bana mesela.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3956.04,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 158.7
+      }
+     ],
+     "puan": 2,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 3948.62,
+       "bit": 3949.56,
+       "metin": "Kral bir şey söyleyeceğim."
+      },
+      {
+       "bas": 3950.0,
+       "bit": 3951.6,
+       "metin": "Arkamdan kovalası daha hızlı koşarırım."
+      },
+      {
+       "bas": 3952.02,
+       "bit": 3952.74,
+       "metin": "Yanımda geldi ya."
+      },
+      {
+       "bas": 3953.18,
+       "bit": 3956.04,
+       "metin": "Oğlum bu Çaça, Baran, Ahmet, Klaat kokmuyor mu ya?"
+      },
+      {
+       "bas": 3956.04,
+       "bit": 3958.64,
+       "metin": "Bu video gerçekmiş gibi hissettirme de bana mesela."
+      },
+      {
+       "bas": 3960.0,
+       "bit": 3961.7,
+       "metin": "Valla bunlar yapay zeka gibi ya."
+      },
+      {
+       "bas": 3962.84,
+       "bit": 3963.98,
+       "metin": "Gel gidelim buralarda."
+      },
+      {
+       "bas": 3964.34,
+       "bit": 3964.84,
+       "metin": "Ay yeter lan."
+      },
+      {
+       "bas": 3965.24,
+       "bit": 3966.66,
+       "metin": "Tamam guys Eray 21 oynayalım."
+      }
+     ],
+     "dokum_metni": "Kral bir şey söyleyeceğim. Arkamdan kovalası daha hızlı koşarırım. Yanımda geldi ya. Oğlum bu Çaça, Baran, Ahmet, Klaat kokmuyor mu ya? Bu video gerçekmiş gibi hissettirme de bana mesela. Valla bunlar yapay zeka gibi ya. Gel gidelim buralarda. Ay yeter lan. Tamam guys Eray 21 oynayalım.",
+     "klip_baslangic_sn": 3948.27,
+     "klip_bitis_sn": 3967.01
+    },
+    "neden": "komedi_puani_dusuk",
+    "onay": false,
+    "paket_imza": "099dfdc4a823b40be13f8c0f78c3f265de6688f6454ee04e4faf1d33be9119d2",
+    "puan": 13.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "komedi_puani_dusuk",
+    "zaman": "2026-12-07T20:53:35Z"
+   },
+   "paket": "cikti/eraycan-20261206-01a24c40/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261206-01a24c40-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: yuz_ortada)",
+     "duzen": "tek",
+     "duzen_nedeni": "yuz_ortada",
+     "kare": 42,
+     "medyan_yuz_alani": 0.030833,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "d6a025ff64214a847062be4df5c56c4c624a7edf07190c127756a4a07e1453ee",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 42
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 4379.47,
+       "bit": 4380.29,
+       "metin": "tane söylemeyeceğim mi?"
+      },
+      {
+       "bas": 4380.33,
+       "bit": 4381.11,
+       "metin": "İki tane söyleyeceğim."
+      },
+      {
+       "bas": 4382.89,
+       "bit": 4384.43,
+       "metin": "19 20."
+      },
+      {
+       "bas": 4384.69,
+       "bit": 4385.79,
+       "metin": "Sen ne mal adamsın lan?"
+      },
+      {
+       "bas": 4386.25,
+       "bit": 4387.35,
+       "metin": "Sen harbi malsın lan."
+      },
+      {
+       "bas": 4387.85,
+       "bit": 4389.67,
+       "metin": "Sen harbi malsın lan."
+      },
+      {
+       "bas": 4390.29,
+       "bit": 4391.33,
+       "metin": "Dedemi söyleyeyim mi?"
+      },
+      {
+       "bas": 4391.59,
+       "bit": 4392.65,
+       "metin": "Sen benim beynimi bulandırdın."
+      },
+      {
+       "bas": 4392.77,
+       "bit": 4395.87,
+       "metin": "19, 19, 19 dedi ya ben de 19 söyledim."
+      },
+      {
+       "bas": 4398.35,
+       "bit": 4399.81,
+       "metin": "Haydi oradan yiyin ya."
+      }
+     ],
+     "dokum_metni": "tane söylemeyeceğim mi? İki tane söyleyeceğim. 19 20. Sen ne mal adamsın lan? Sen harbi malsın lan. Sen harbi malsın lan. Dedemi söyleyeyim mi? Sen benim beynimi bulandırdın. 19, 19, 19 dedi ya ben de 19 söyledim. Haydi oradan yiyin ya.",
+     "klip_baslangic_sn": 4379.12,
+     "klip_bitis_sn": 4400.16
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "eae39c59572983b5ff81ffb5bf5b5a6d5a27237097209e07f0c3ea151cc66153",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-07T20:53:38Z"
+   },
+   "paket": "cikti/eraycan-20261206-01a24c40/klip-02.json",
+   "tur": "klip"
+  },
   "hype-20261118-bb86dc1f-klip-01": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/hype",
