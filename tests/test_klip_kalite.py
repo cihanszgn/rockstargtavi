@@ -29,9 +29,12 @@ def oy(model='opencode/deepseek-v4.1-flash-free', **ek):
 
 @pytest.mark.parametrize('yuzlu,alan,onay', [(8,.02,True),(7,.02,False),(10,.009,False),(8,.01,True)])
 def test_klip_son_kare_esikleri(yuzlu, alan, onay):
+    # Eşikler bütün son tuvale göredir: panel bölgesine oranlı yüz, panelin tuval payıyla ölçeklenir.
     frames=[np.zeros((192,108,3), dtype=np.uint8)]*10
-    detector=lambda frames: [[(.5,.5,.2,alan/.2,.95)]]*yuzlu+[[]]*(10-yuzlu)
-    assert kg.kareleri_denetle(frames, {}, detector)['onay'] is onay
+    plan={'kamera_plani': {'duzen': 'kamera'}}
+    x0,y0,x1,y1=kg.bolge(plan,192,108); pay=(x1-x0)*(y1-y0)/(192*108)
+    detector=lambda frames: [[(.5,.5,.2,alan/.2/pay,.95)]]*yuzlu+[[]]*(10-yuzlu)
+    assert kg.kareleri_denetle(frames, plan, detector)['onay'] is onay
 
 
 def test_klip_kamera_yalniz_son_panel():
