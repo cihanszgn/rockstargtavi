@@ -1,4 +1,4 @@
-# Zamanlanmış görev "Komixsi Klip Cikar" bunu çalıştırır: günlük klip çıkarma (yalnız üretir; onaylamaz/yüklemez/push yapmaz).
+# Zamanlanmış görev "Komixsi Klip Cikar" bunu çalıştırır: her gün 10:00, gün boyu 3 saatte bir klip çıkarma turu (yuvarlak sıra; klip.otomatik_gizli açıksa kapılardan geçenleri gizli yükler).
 $ErrorActionPreference = 'Stop'
 $kok = Split-Path -Parent $PSScriptRoot
 $betik = Join-Path $PSScriptRoot 'klip_otomatik.py'

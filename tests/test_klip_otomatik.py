@@ -95,6 +95,24 @@ class Otomatik(unittest.TestCase):
             self.assertEqual(ko.main(), 1)
         self.assertEqual(sira, ["A", "gizli", "C", "gizli"])
 
+    def test_yuvarlak_sira_sonraki_turda_kaldigi_yerden_baslar(self):
+        sira = []
+        with mock.patch.object(ko, "yayinci_calistir", lambda ad, log: sira.append(ad) or 0):
+            ko.main()
+            (self.kok / "calisma" / ko.SIRA_ADI).write_text('{"son": "A"}', encoding="utf-8")
+            ko.main()
+        self.assertEqual(sira, ["A", "C", "C", "A"])
+        # sıra kaydı yalnız (test için değiştirilen) CALISMA altına yazılır
+        self.assertIn('"son": "A"', (self.kok / "calisma" / ko.SIRA_ADI).read_text(encoding="utf-8"))
+
+    def test_sira_kaydi_bozuksa_liste_sirasi(self):
+        yol = self.kok / "sira.json"
+        yol.write_text("{bozuk", encoding="utf-8")
+        self.assertEqual(ko.sirala_doner(["A", "C"], yol), ["A", "C"])
+        ko.sira_yaz("A", yol)
+        self.assertEqual(ko.sirala_doner(["A", "C"], yol), ["C", "A"])
+        self.assertEqual(ko.sirala_doner(["X", "Y"], yol), ["X", "Y"])
+
     def test_gizli_sonrasi_baska_is_kilidi_alirsa_ikinci_uretim_baslamaz(self):
         diger = kk.Kilit(self.kok / "calisma", "panel")
         self.addCleanup(diger.birak)
