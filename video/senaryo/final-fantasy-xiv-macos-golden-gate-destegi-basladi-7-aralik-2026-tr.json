@@ -1,0 +1,94 @@
+{
+ "id": "final-fantasy-xiv-macos-golden-gate-destegi-basladi-7-aralik-2026",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Final Fantasy XIV Mac sürümü macOS Golden Gate ile uyumlu.",
+   "veri": {
+    "ust_etiket": "Güncelleme",
+    "baslik": "Final Fantasy XIV macOS Golden Gate desteği başladı",
+    "vurgu": [
+     "macOS Golden Gate"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "FİNAL FANTASY XIV",
+    "alt": "Mac sürümü artık uyumlu"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Destek 7 Aralık'ta başlandı ve sistem gereksinimleri kontrol edilmeli.",
+   "veri": {
+    "baslik": "Önemli detaylar",
+    "maddeler": [
+     {
+      "metin": "macOS Golden Gate (27.2) desteği başladı"
+     },
+     {
+      "metin": "DirectInput oyun koları bazı durumlarda çalışmayabilir"
+     },
+     {
+      "metin": "Rosetta desteği gelecek macOS 28 ile sona erecek"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Önemli detaylar",
+    "alt": "Sistem ve uyumluluk bilgileri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Bu güncelleme Mac platformu için geçerlidir.",
+   "veri": {
+    "baslik": "Platform",
+    "platformlar": [
+     "macOS"
+    ],
+    "sayilar": [],
+    "not": "Mac sürümü için güncelleme"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Platform",
+    "alt": "macOS"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Mac'te daha stabil deneyim almak ister misiniz? Tamamı sitemizde, Control A Game'de.",
+   "veri": {
+    "cagri": "Mac'te daha stabil deneyim almak ister misiniz?",
+    "alt": "Tamamı sitemizde, Control A Game'de."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Tamamı sitemizde",
+    "alt": "Control A Game'de."
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

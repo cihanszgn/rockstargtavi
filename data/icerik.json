@@ -1,5 +1,111 @@
 [
  {
+  "id": "final-fantasy-xiv-macos-golden-gate-destegi-basladi-7-aralik-2026",
+  "oyun": "Final Fantasy XIV",
+  "tarih": "2026-12-07",
+  "tur": "guncelleme",
+  "platform": [
+   "macOS"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Final Fantasy XIV Lodestone",
+    "url": "https://na.finalfantasyxiv.com/lodestone/news/detail/0dcca5ea22586d0f6b676eb0d748faeb86c6fb07"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Final Fantasy XIV macOS Golden Gate desteği başladı",
+    "ozet": "Final Fantasy XIV Mac sürümü macOS Golden Gate (27.2) ile uyumlu hale geldi.",
+    "metin": "Final Fantasy XIV Mac sürümü, macOS Golden Gate (27.2) ile uyumlu hale geldi ve destek 7 Aralık 2026 tarihinde başlatıldı. Oyuncular, güncellemeden önce sistem gereksinimlerini kontrol etmeleri isteniyor. DirectInput uyumlu oyun koları bazı durumlarda çalışabilir ancak macOS Golden Gate üzerinde çalışmayan durumlar da tespit edildi.\n\nMac sürümü şu anda Rosetta ile çalışıyor; gelecek macOS 28 ile Rosetta desteği sona ereceği için oyun Rosetta olmadan çalışacak şekilde güncellenecek. Oyunculara somut fayda, Mac'te daha stabil ve modern bir işletim sistemi deneyimi sunulmasıdır.",
+    "etiketler": [
+     "#FinalFantasyXIV",
+     "#SquareEnix",
+     "#macOS"
+    ]
+   },
+   "en": {
+    "baslik": "Final Fantasy XIV macOS Golden Gate support starts",
+    "ozet": "Final Fantasy XIV Mac version is now compatible with macOS Golden Gate (27.2).",
+    "metin": "Final Fantasy XIV Mac version is now compatible with macOS Golden Gate (27.2), and support began on December 7, 2026. Players are advised to check system requirements before updating. DirectInput-compatible gamepads may work in some cases, but some have been confirmed not to work on macOS Golden Gate.\n\nThe Mac version currently runs using Rosetta; support for Rosetta will end with the upcoming macOS 28, so the game will be updated to run without Rosetta in the future. Players benefit from a more stable and modern operating system experience on Mac.",
+    "etiketler": [
+     "#FinalFantasyXIV",
+     "#SquareEnix",
+     "#macOS"
+    ]
+   },
+   "fr": {
+    "baslik": "Final Fantasy XIV : support de macOS Golden Gate lancé",
+    "ozet": "La version Mac de Final Fantasy XIV est désormais compatible avec macOS Golden Gate (27.2).",
+    "metin": "La version Mac de Final Fantasy XIV est désormais compatible avec macOS Golden Gate (27.2), et le support a commencé le 7 décembre 2026. Les joueurs doivent vérifier la configuration système avant la mise à jour. Les manettes de jeu compatibles DirectInput peuvent fonctionner dans certains cas, mais certains cas ne fonctionnent pas sur macOS Golden Gate.\n\nLa version Mac utilise actuellement Rosetta ; le support de Rosetta prendra fin avec le prochain macOS 28, donc le jeu sera mis à jour pour fonctionner sans Rosetta à l'avenir. Les joueurs bénéficient d'une expérience de système d'exploitation plus stable et moderne sur Mac.",
+    "etiketler": [
+     "#FinalFantasyXIV",
+     "#SquareEnix",
+     "#macOS"
+    ]
+   },
+   "es": {
+    "baslik": "Final Fantasy XIV: comienza el soporte para macOS Golden Gate",
+    "ozet": "La versión Mac de Final Fantasy XIV es ahora compatible con macOS Golden Gate (27.2).",
+    "metin": "La versión Mac de Final Fantasy XIV es ahora compatible con macOS Golden Gate (27.2), y el soporte comenzó el 7 de diciembre de 2026. Se recomienda a los jugadores verificar los requisitos del sistema antes de actualizar. Los mandos de juego compatibles con DirectInput pueden funcionar en algunos casos, pero se han confirmado casos en los que no funcionan en macOS Golden Gate.\n\nLa versión Mac actualmente se ejecuta usando Rosetta; el soporte para Rosetta terminará con el próximo macOS 28, por lo que el juego se actualizará para ejecutarse sin Rosetta en el futuro. Los jugadores se benefician de una experiencia de sistema operativo más estable y moderna en Mac.",
+    "etiketler": [
+     "#FinalFantasyXIV",
+     "#SquareEnix",
+     "#macOS"
+    ]
+   },
+   "de": {
+    "baslik": "Final Fantasy XIV: Unterstützung für macOS Golden Gate gestartet",
+    "ozet": "Die Mac-Version von Final Fantasy XIV ist jetzt kompatibel mit macOS Golden Gate (27.2).",
+    "metin": "Die Mac-Version von Final Fantasy XIV ist jetzt kompatibel mit macOS Golden Gate (27.2), und die Unterstützung begann am 7. Dezember 2026. Spieler werden gebeten, vor dem Update die Systemanforderungen zu prüfen.\n\nDirectInput-kompatible Gamepads können in einigen Fällen funktionieren, es wurden jedoch Fälle bestätigt, in denen sie unter macOS Golden Gate nicht funktionieren. Die Mac-Version läuft derzeit mit Rosetta; die Unterstützung für Rosetta wird mit dem kommenden macOS 28 enden, daher wird das Spiel aktualisiert, um in Zukunft ohne Rosetta zu laufen.\n\nSpieler profitieren von einem stabileren und moderneren Betriebssystem-Erlebnis auf dem Mac.",
+    "etiketler": [
+     "#FinalFantasyXIV",
+     "#SquareEnix",
+     "#macOS"
+    ]
+   },
+   "nl": {
+    "baslik": "Final Fantasy XIV: ondersteuning voor macOS Golden Gate gestart",
+    "ozet": "De Mac-versie van Final Fantasy XIV is nu compatibel met macOS Golden Gate (27.2).",
+    "metin": "De Mac-versie van Final Fantasy XIV is nu compatibel met macOS Golden Gate (27.2), en de ondersteuning is begonnen op 7 december 2026. Spelers worden geadviseerd om de systeemvereisten te controleren voordat ze updaten. DirectInput-compatibele gamepads werken in sommige gevallen, maar er zijn gevallen bevestigd waarin ze niet werken op macOS Golden Gate.\n\nDe Mac-versie draait momenteel met Rosetta; de ondersteuning voor Rosetta eindigt met de komende macOS 28, dus het spel wordt bijgewerkt om in de toekomst zonder Rosetta te draaien. Spelers profiteren van een stabielere en moderner besturingssysteemervaring op de Mac.",
+    "etiketler": [
+     "#FinalFantasyXIV",
+     "#SquareEnix",
+     "#macOS"
+    ]
+   },
+   "zh": {
+    "baslik": "最终幻想XIV：macOS Golden Gate支持现已启动",
+    "ozet": "最终幻想XIV Mac版现已兼容macOS Golden Gate (27.2)。",
+    "metin": "最终幻想XIV Mac版现已兼容macOS Golden Gate (27.2)，支持于2026年12月7日启动。 玩家在更新前请先检查macOS Golden Gate和最终幻想XIV Mac版的系统要求。\n\n关于DirectInput兼容手柄，macOS通常不支持DirectInput兼容手柄，但在某些情况下可能可用。 不过，我们已确认在macOS Golden Gate上存在无法运行的情况，请玩家注意。 关于即将到来的macOS 28中的最终幻想XIV Mac版，Mac版目前使用Rosetta运行；但已宣布Rosetta支持将从即将到来的macOS 28开始结束。\n\n因此，我们计划在未来更新游戏，使其在不使用Rosetta的情况下运行。 具体发布日期及其他详情将在最终确定后尽快提供。 Mac玩家将获得更稳定、更现代的操作系统体验。",
+    "etiketler": [
+     "#FinalFantasyXIV",
+     "#SquareEnix",
+     "#macOS"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "final-fantasy-xiv-macos-golden-gate-destegi-basladi-7-aralik-2026",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://na.finalfantasyxiv.com/lodestone/news/detail/0dcca5ea22586d0f6b676eb0d748faeb86c6fb07",
+   "teyit_zamani": "2026-12-07T09:14:08.089882+00:00",
+   "oyuncuya_fayda": "Mac'te daha stabil ve modern bir işletim sistemi deneyimi sunulmasıdır.",
+   "hype": 4,
+   "senaryo_onarim": {
+    "tr": "sahne 1: alt_kart.baslik ölçüye uymuyor, \"FİNAL FANTASY XIV\" kullanıldı",
+    "en": "sahne 1: alt_kart.baslik ölçüye uymuyor, \"FINAL FANTASY XIV\" kullanıldı",
+    "fr": "sahne 1: alt_kart.baslik ölçüye uymuyor, \"FINAL FANTASY XIV\" kullanıldı",
+    "es": "sahne 1: alt_kart.baslik ölçüye uymuyor, \"FINAL FANTASY XIV\" kullanıldı"
+   },
+   "senaryo_atlanan": {
+    "fr": "Düzeltme hakkı kalmadı: sahneler[1].veri.maddeler[1].metin: 3 satıra taşıyor (en çok 2)",
+    "es": "Düzeltme hakkı kalmadı: sahneler[0].veri.baslik: 4 satıra taşıyor (en çok 3)"
+   },
+   "eklenme": "2026-12-07T12:24:48.314364+03:00"
+  }
+ },
+ {
   "id": "aion-2-hesap-kisitlamalari-6-aralik-2026",
   "oyun": "AION 2",
   "tarih": "2026-12-06",

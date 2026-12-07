@@ -1,0 +1,94 @@
+{
+ "id": "final-fantasy-xiv-macos-golden-gate-destegi-basladi-7-aralik-2026",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Final Fantasy XIV Mac version is now compatible with macOS Golden Gate.",
+   "veri": {
+    "ust_etiket": "Update",
+    "baslik": "Final Fantasy XIV macOS Golden Gate support starts",
+    "vurgu": [
+     "macOS Golden Gate"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "FINAL FANTASY XIV",
+    "alt": "Mac version is now compatible"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Support began on December 7 and system requirements should be checked.",
+   "veri": {
+    "baslik": "Key details",
+    "maddeler": [
+     {
+      "metin": "macOS Golden Gate (27.2) support started"
+     },
+     {
+      "metin": "DirectInput gamepads may not work in some cases"
+     },
+     {
+      "metin": "Rosetta support ends with upcoming macOS 28"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Key details",
+    "alt": "System and compatibility info"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "This update applies to the Mac platform.",
+   "veri": {
+    "baslik": "Platform",
+    "platformlar": [
+     "macOS"
+    ],
+    "sayilar": [],
+    "not": "Update for Mac version"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Platform",
+    "alt": "macOS"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Want a more stable experience on Mac? Read the full story on our site, Control A Game.",
+   "veri": {
+    "cagri": "Want a more stable experience on Mac?",
+    "alt": "Read the full story on our site, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Read the full story",
+    "alt": "on our site, Control A Game."
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
