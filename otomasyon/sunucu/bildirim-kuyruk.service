@@ -1,0 +1,8 @@
+[Unit]
+Description=Site otomasyonu bildirim kuyrugu (gitmeyen Telegram bildirimlerini yeniden dener)
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=haberci
+ExecStart=/home/haberci/bin/py /home/haberci/bin/bildirim_kuyruk.py bosalt

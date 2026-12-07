@@ -29,6 +29,15 @@ bildir() {
   [ -s "$H/.bildirim-adresi" ] || return 1
   printf '%s' "$1" | py -c 'import json,sys; print(json.dumps({"metin":sys.stdin.read()[:3500]}))' > "$H/calisma/hat-bildirim.json" || return 1
   if [ "$BILDIRIM_KURU" = 1 ]; then echo "BILDIRIM_KURU: adres tanımlı; JSON üretildi; POST yapılmadı"; return 0; fi
+  # Kuyruk aracı kuruluysa mesaj önce diske yazılır, Telegram kabul edince silinir; gitmezse
+  # bildirim-kuyruk.timer 5 dakikada bir yeniden dener (otomasyon/sunucu/bildirim_kuyruk.py).
+  # Çıkış 3 = kuyrukta: teslim kuyruğa devredildi, bu betik yeniden göndermez (çift mesaj olmaz).
+  if [ -x "$H/bin/bildirim_kuyruk.py" ]; then
+    local k=0
+    printf '%s' "$1" | py "$H/bin/bildirim_kuyruk.py" ekle >> "$LOG" 2>&1 || k=$?
+    if [ "$k" = 3 ]; then yaz 'bildirim şimdi gönderilemedi; kuyrukta, 5 dakikada bir yeniden denenecek'; return 0; fi
+    return "$k"
+  fi
   local http
   http=$(curl -s --max-time 20 -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' --data @"$H/calisma/hat-bildirim.json" "$(cat "$H/.bildirim-adresi")") || return 1
   [[ "$http" = 2* ]]

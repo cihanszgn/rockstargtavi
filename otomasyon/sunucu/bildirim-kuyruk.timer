@@ -1,0 +1,10 @@
+[Unit]
+Description=Site bildirim kuyrugunu 5 dakikada bir bosalt
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

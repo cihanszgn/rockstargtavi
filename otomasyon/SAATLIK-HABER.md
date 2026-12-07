@@ -182,3 +182,7 @@ Ham kaynak gövdeleri adaylar/onaylı paket ve denetim kanıtında kalır; hazir
 ## Dil kaydı ve yayın çıktıları
 
 Dil adı, adresler, hreflang (zh-Hans), arayüz ve tarih biçimleri `data/diller.json` içinde tutulur. Mevcut dört dilin adresleri değişmez. `haber_hatti.yayin_dosyasi_izinli` bu kayıttan dil klasörlerini, haber/oyun/rehber/etiket klasörlerini ve `ara-<dil>.json` dosyalarını alır. Türkçe `rehber/` ve `etiket/` çıktıları da izinlidir. `news-sitemap.xml` Türkiye takviminde derleme günü ve önceki gün yayımlanan haberleri içerir. Haber kimliği bütün dillerde aynıdır.
+
+## Bildirim kuyruğu (2026-12-07)
+
+Telegram bildirimi artık kaybolmaz: `otomasyon/sunucu/bildirim_kuyruk.py` (sunucuda `/home/haberci/bin/bildirim_kuyruk.py`) mesajı önce `~/calisma/bildirim-kuyruk/` altına yazar, n8n Telegram'ın kabul ettiğini bildirince siler. Gitmeyen mesajı `bildirim-kuyruk.timer` 5 dakikada bir yeniden dener; Telegram'ın reddettiği mesaj (HTTP 422) 3 denemede, geçici arızada bekleyen 24 saatte `gonderilemeyen/` klasörüne taşınır ve günlüğe `KALICI HATA` yazılır. `sunucu-haber.sh` içindeki `bildir()` araç kuruluysa onu kullanır, değilse eski doğrudan gönderime döner. Durum: `sudo -u haberci /home/haberci/bin/py /home/haberci/bin/bildirim_kuyruk.py durum`.
