@@ -2893,6 +2893,283 @@
    },
    "youtube": "https://www.youtube.com/shorts/09h8mGeRF1M"
   },
+  "rraenee-20261203-01a23cf4-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
+     "duzen": "tek",
+     "duzen_nedeni": "yuz_yok",
+     "kare": 38,
+     "medyan_yuz_alani": 0.003549,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "99e052aa85b0e8492577d1bf7698795d84be6386ec8094ad4f2dbd6163b4aa76",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.184211,
+     "surum": 2,
+     "yuz_orani": 0.526316,
+     "yuzlu_kare": 20
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 10168.47,
+       "bit": 10169.53,
+       "metin": "Ben buradayım guys."
+      },
+      {
+       "bas": 10170.03,
+       "bit": 10170.27,
+       "metin": "Tamam."
+      },
+      {
+       "bas": 10170.67,
+       "bit": 10171.79,
+       "metin": "Bir şey olursa haber ver bana."
+      },
+      {
+       "bas": 10174.97,
+       "bit": 10176.31,
+       "metin": "Geç şu sultanalar."
+      },
+      {
+       "bas": 10179.07,
+       "bit": 10180.07,
+       "metin": "Merhaba hanımefendi."
+      },
+      {
+       "bas": 10180.25,
+       "bit": 10182.53,
+       "metin": "Ben 1012-13 numaralı memur Jack Kuso."
+      },
+      {
+       "bas": 10182.77,
+       "bit": 10183.47,
+       "metin": "Kiminle görüşürüz acaba?"
+      },
+      {
+       "bas": 10184.41,
+       "bit": 10184.97,
+       "metin": "Merhabalar."
+      },
+      {
+       "bas": 10185.21,
+       "bit": 10185.97,
+       "metin": "Ben Tatyana."
+      },
+      {
+       "bas": 10185.97,
+       "bit": 10186.57,
+       "metin": "Kolay gelsin."
+      }
+     ],
+     "dokum_metni": "Ben buradayım guys. Tamam. Bir şey olursa haber ver bana. Geç şu sultanalar. Merhaba hanımefendi. Ben 1012-13 numaralı memur Jack Kuso. Kiminle görüşürüz acaba? Merhabalar. Ben Tatyana. Kolay gelsin.",
+     "klip_baslangic_sn": 10168.12,
+     "klip_bitis_sn": 10186.92
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "3c31e176cc857b3db81c4ac2fd13b028f43ec2e8653d490a1a2b2f281848a29b",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-07T22:34:53Z"
+   },
+   "paket": "cikti/rraenee-20261203-01a23cf4/klip-01.json",
+   "tur": "klip"
+  },
+  "rraenee-20261203-01a23cf4-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: celiskili_yuz)",
+     "duzen": "tek",
+     "duzen_nedeni": "celiskili_yuz",
+     "kare": 109,
+     "medyan_yuz_alani": 0.005533,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "e65aa1948adb02573824f1e1aa73336d99b15f551383337b06cace13bce634d2",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.486239,
+     "surum": 2,
+     "yuz_orani": 0.87156,
+     "yuzlu_kare": 95
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 11012.65,
+       "bit": 11014.63,
+       "metin": "Mambo bir tane adam buldum."
+      },
+      {
+       "bas": 11014.77,
+       "bit": 11015.33,
+       "metin": "Taptancı."
+      },
+      {
+       "bas": 11016.29,
+       "bit": 11017.41,
+       "metin": "Balık satıyor."
+      },
+      {
+       "bas": 11017.67,
+       "bit": 11019.61,
+       "metin": "Balık satalım Mambo biz de adamdan olup."
+      },
+      {
+       "bas": 11019.87,
+       "bit": 11020.43,
+       "metin": "Ucuza alıyoruz."
+      },
+      {
+       "bas": 11020.49,
+       "bit": 11021.93,
+       "metin": "Biliyorum ben onu satıyorsun ona."
+      },
+      {
+       "bas": 11022.65,
+       "bit": 11024.57,
+       "metin": "Evet Mambo en azından para kazanıyor."
+      },
+      {
+       "bas": 11024.57,
+       "bit": 11026.09,
+       "metin": "Limanın oradaki yer ediyorsun değil mi?"
+      },
+      {
+       "bas": 11026.25,
+       "bit": 11027.87,
+       "metin": "Evet evet Mambo yeni iş."
+      },
+      {
+       "bas": 11028.07,
+       "bit": 11030.97,
+       "metin": "Aslında orada işte bizden birinin zamanı alacak."
+      },
+      {
+       "bas": 11031.25,
+       "bit": 11033.13,
+       "metin": "Hepimize balık şey yapacak o."
+      },
+      {
+       "bas": 11033.45,
+       "bit": 11033.91,
+       "metin": "Ayarlayacak."
+      },
+      {
+       "bas": 11034.05,
+       "bit": 11036.21,
+       "metin": "Ondan sonra o gidip gidip satacağız hep beraber."
+      },
+      {
+       "bas": 11036.57,
+       "bit": 11037.33,
+       "metin": "Evet mam."
+      },
+      {
+       "bas": 11037.37,
+       "bit": 11039.57,
+       "metin": "En kötü ama birinden satın alabiliriz."
+      },
+      {
+       "bas": 11039.63,
+       "bit": 11040.53,
+       "metin": "Çok ucuza satıyor."
+      },
+      {
+       "bas": 11040.85,
+       "bit": 11042.19,
+       "metin": "Kaça satıyorlar ki acaba?"
+      },
+      {
+       "bas": 11042.73,
+       "bit": 11043.59,
+       "metin": "65 dolar."
+      },
+      {
+       "bas": 11044.59,
+       "bit": 11046.55,
+       "metin": "Kaça satılıyor 65 dolar aldığın?"
+      },
+      {
+       "bas": 11047.07,
+       "bit": 11048.57,
+       "metin": "Ben bu adamla konuştum."
+      },
+      {
+       "bas": 11048.67,
+       "bit": 11050.35,
+       "metin": "Değil ki senden 200 dolarlık alırım."
+      },
+      {
+       "bas": 11052.37,
+       "bit": 11055.25,
+       "metin": "Haa 65 dolar alıp 200 dolar mı satıyor?"
+      },
+      {
+       "bas": 11055.73,
+       "bit": 11056.29,
+       "metin": "Evet mam."
+      },
+      {
+       "bas": 11057.79,
+       "bit": 11058.47,
+       "metin": "Geçmiş olalım."
+      },
+      {
+       "bas": 11058.49,
+       "bit": 11059.09,
+       "metin": "İyiymiş lan."
+      },
+      {
+       "bas": 11059.37,
+       "bit": 11059.75,
+       "metin": "O da iyiymiş."
+      },
+      {
+       "bas": 11059.77,
+       "bit": 11061.47,
+       "metin": "Evet ama bunu bir düşünelim."
+      },
+      {
+       "bas": 11061.57,
+       "bit": 11062.59,
+       "metin": "Bunu bir düşünelim kankanın."
+      },
+      {
+       "bas": 11063.99,
+       "bit": 11066.25,
+       "metin": "65'e satıp 200'e satıyorlar lan."
+      }
+     ],
+     "dokum_metni": "Mambo bir tane adam buldum. Taptancı. Balık satıyor. Balık satalım Mambo biz de adamdan olup. Ucuza alıyoruz. Biliyorum ben onu satıyorsun ona. Evet Mambo en azından para kazanıyor. Limanın oradaki yer ediyorsun değil mi? Evet evet Mambo yeni iş. Aslında orada işte bizden birinin zamanı alacak. Hepimize balık şey yapacak o. Ayarlayacak. Ondan sonra o gidip gidip satacağız hep beraber. Evet mam. En kötü ama birinden satın alabiliriz. Çok ucuza satıyor. Kaça satıyorlar ki acaba? 65 dolar. Kaça satılıyor 65 dolar aldığın? Ben bu adamla konuştum. Değil ki senden 200 dolarlık alırım. Haa 65 dolar alıp 200 dolar mı satıyor? Evet mam. Geçmiş olalım. İyiymiş lan. O da iyiymiş. Evet ama bunu bir düşünelim. Bunu bir düşünelim kankanın. 65'e satıp 200'e satıyorlar lan.",
+     "klip_baslangic_sn": 11012.3,
+     "klip_bitis_sn": 11066.6
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "a4f5e6ddbd56cd271ae01a9932be84da9d437631fd221518681359448e75850e",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-07T22:34:59Z"
+   },
+   "paket": "cikti/rraenee-20261203-01a23cf4/klip-02.json",
+   "tur": "klip"
+  },
   "tolunay-oren-20261123-sK6cOjVt-klip-02": {
    "hesap": "klip",
    "kanal_url": "https://www.youtube.com/@TolunayOren",
