@@ -1,5 +1,102 @@
 [
  {
+  "id": "aion-2-hesap-kisitlamalari-6-aralik-2026",
+  "oyun": "AION 2",
+  "tarih": "2026-12-06",
+  "tur": "guncelleme",
+  "platform": [],
+  "kaynaklar": [
+   {
+    "ad": "Steam",
+    "url": "https://store.steampowered.com/news/app/3393110/view/675139239859455571"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "AION 2: Bot ve RMT yaptırımıyla hesaplar kısıtlandı",
+    "ozet": "AION 2 ekibi 6 Aralık'ta bot, altın çiftçiliği ve ekonomi kötüye kullanımı nedeniyle hesap kısıtlamaları uyguladı; güvenlik kilitleri de devreye girdi.",
+    "metin": "AION 2 geliştirici ekibi, 6 Aralık 2026 tarihinde oyunun işlem politikası çerçevesinde kapsamlı bir hesap denetimi gerçekleştirdiğini duyurdu. İnceleme sonucunda makro, bot veya yetkisiz program kullanımı ile organize altın çiftçiliği ve gerçek para ticareti (RMT) tespit edilen hesaplar kısıtlandı. Ayrıca anormal ticaret modelleriyle oyun ekonomisini bozan hesaplara da yaptırım uygulandı. Geliştiriciler, normal oyun oynamanın ve uzun grind oturumlarının bu kısıtlamalardan etkilenmediğini vurguladı.\n\nBaşka bir konuda, şüpheli cihaz veya bağlantı tespiti nedeniyle küçük bir grup hesabın geçici güvenlik kilidi altına alındığı belirtildi. Bu kilit ceza değil, hesap güvenliği için bir önlemdir; etkilenen oyuncular Müşteri Desteği ile iletişime geçerek erişimi geri alabilir. Tüm detaylar ve işlem politikası bağlantısı resmi duyuruda paylaşıldı.\n\nBu önlemler, AION 2'de adil ve güvenli bir oyun ortamı sağlamak amacıyla alındı. Oyuncular şüpheli durumlarda destek kanallarını kullanmaya teşvik edildi.",
+    "etiketler": [
+     "#AION2",
+     "#NCSoft",
+     "#HesapGuvenligi"
+    ]
+   },
+   "en": {
+    "baslik": "AION 2: Accounts Restricted for Botting and RMT Violations",
+    "ozet": "The AION 2 team restricted accounts on December 6 for botting, gold farming, and economy abuse; temporary security locks were also applied.",
+    "metin": "The AION 2 development team announced on December 6, 2026, that a comprehensive account review was conducted under the game's Operation Policy. Accounts found using macros, bots, unauthorized programs, or engaging in organized gold farming and real-money trading (RMT) have been restricted. Sanctions were also applied to accounts disrupting the game economy through abnormal trading patterns. The team clarified that normal gameplay, including long grinding sessions, remains unaffected.\n\nSeparately, a small number of accounts were placed under temporary security locks as a precaution when access from potentially compromised devices or connections was detected. These locks are not penalties but protective measures; affected players can contact Customer Support to restore access. Full details and the Operation Policy link were provided in the official announcement.\n\nThese measures aim to ensure a fair and secure environment for all Daevas. Players are encouraged to use support channels for any disputes.",
+    "etiketler": [
+     "#AION2",
+     "#NCSoft",
+     "#HesapGuvenligi"
+    ]
+   },
+   "es": {
+    "baslik": "AION 2: Cuentas restringidas por bots y RMT",
+    "ozet": "El equipo de AION 2 restringió cuentas el 6 de diciembre por uso de bots, farmeo de oro y abuso económico; también se aplicaron bloqueos de seguridad temporales.",
+    "metin": "El equipo de desarrollo de AION 2 anunció el 6 de diciembre de 2026 una revisión exhaustiva de cuentas bajo la Política de Operaciones del juego. Se restringieron cuentas que usaban macros, bots, programas no autorizados o participaban en farmeo de oro organizado y comercio con dinero real (RMT). También se sancionaron patrones de comercio anómalos que alteraban la economía. El equipo aclaró que el juego normal, incluidas largas sesiones de farmeo, no se ve afectado.\n\nPor otro lado, un pequeño grupo de cuentas recibió bloqueos de seguridad temporales como precaución al detectar accesos desde dispositivos o conexiones potencialmente comprometidas. Estos bloqueos no son sanciones, sino medidas de protección; los jugadores afectados pueden contactar con Soporte para recuperar el acceso. Todos los detalles y el enlace a la Política de Operaciones están en el anuncio oficial.\n\nEstas medidas buscan garantizar un entorno justo y seguro para todos los Daevas. Se anima a los jugadores a usar los canales de soporte ante cualquier incidencia.",
+    "etiketler": [
+     "#AION2",
+     "#NCSoft",
+     "#HesapGuvenligi"
+    ]
+   },
+   "fr": {
+    "baslik": "AION 2 : Comptes restreints pour bots et RMT",
+    "ozet": "L'équipe d'AION 2 a restreint des comptes le 6 décembre pour bots, farming d'or et abus économiques ; des verrous de sécurité temporaires ont aussi été appliqués.",
+    "metin": "L'équipe de développement d'AION 2 a annoncé le 6 décembre 2026 une revue complète des comptes selon la Politique Opérationnelle du jeu. Les comptes utilisant des macros, bots, programmes non autorisés ou s'adonnant au farming d'or organisé et au commerce d'argent réel (RMT) ont été restreints. Des sanctions ont aussi visé les comptes perturbant l'économie via des échanges anormaux. Le jeu normal, y compris les longues sessions de farming, n'est pas impacté.\n\nPar ailleurs, un petit nombre de comptes a été placé sous verrou de sécurité temporaire par précaution lors de la détection d'accès depuis des appareils ou connexions potentiellement compromis. Ce verrou n'est pas une sanction mais une protection ; les joueurs concernés peuvent contacter le Support Client pour restaurer l'accès. Tous les détails et le lien vers la Politique Opérationnelle figurent dans l'annonce officielle.\n\nCes mesures visent à assurer un environnement équitable et sûr pour tous les Daevas. Les joueurs sont invités à utiliser les canaux de support en cas de litige.",
+    "etiketler": [
+     "#AION2",
+     "#NCSoft",
+     "#HesapGuvenligi"
+    ]
+   },
+   "de": {
+    "baslik": "AION 2: Konten wegen Botting und RMT eingeschränkt",
+    "ozet": "Das AION 2-Team schränkte am 6. Dezember Konten wegen Botting, Gold-Farming und Wirtschaftsmissbrauch ein; temporäre Sicherheitssperren wurden ebenfalls verhängt.",
+    "metin": "Das AION 2-Entwicklungsteam kündigte am 6. Dezember 2026 eine umfassende Kontoüberprüfung gemäß der Operationsrichtlinie des Spiels an. Konten, die Makros, Bots, unautorisierte Programme nutzten oder organisiertes Gold-Farming und Echtgeldhandel (RMT) betrieben, wurden eingeschränkt. Auch Konten, die durch anormale Handelsmuster die Spielwirtschaft störten, wurden sanktioniert. Normales Spielen, einschließlich langer Grind-Sessions, bleibt davon unberührt.\n\nZusätzlich wurden einige Konten als Vorsichtsmaßnahme vorübergehend mit einem Sicherheitsschloss versehen, als Zugriffe von potenziell kompromittierten Geräten oder Verbindungen erkannt wurden. Dies ist keine Strafe, sondern schützt das Konto; betroffene Spieler können den Support kontaktieren, um den Zugriff wiederherzustellen. Alle Details und der Link zur Operationsrichtlinie finden sich in der offiziellen Ankündigung.\n\nDiese Maßnahmen sollen eine faire und sichere Umgebung für alle Daevas gewährleisten. Spieler werden ermutigt, bei Unstimmigkeiten die Support-Kanäle zu nutzen.",
+    "etiketler": [
+     "#AION2",
+     "#NCSoft",
+     "#HesapGuvenligi"
+    ]
+   },
+   "nl": {
+    "baslik": "AION 2: Accounts beperkt voor botting en RMT",
+    "ozet": "Het AION 2-team beperkte op 6 december accounts voor botting, goudfarmen en economiemisbruik; tijdelijke beveiligingssloten werden ook toegepast.",
+    "metin": "Het AION 2-ontwikkelteam kondigde op 6 december 2026 een uitgebreide accountreview aan volgens het Operationeel Beleid van de game. Accounts die macros, bots, onbevoegde programma's gebruikten of georganiseerd goudfarmen en echtgeldhandel (RMT) pleegden, zijn beperkt. Sancties volgden ook voor accounts die de spelwirtschaft storenden met abnormale handels patronen. Normaal spel, inclusief lange grind-sessies, blijft ongewijzigd.\n\nDaarnaast zijn een klein aantal accounts ter voorzorg voorzien van een tijdelijk beveiligingsslot na detectie van toegang vanaf potentiële gecompromitteerde apparaten of verbindingen. Dit is geen straf maar een beschermingsmaatregel; betrokken spelers kunnen Klantenservice contacteren voor herstel. Alle details en de link naar het Operationeel Beleid staan in de officiële aankondiging.\n\nDeze maatregelen zijn genomen om een eerlijke en veilige omgeving voor alle Daevas te garanderen. Spelers worden aangemoedigd supportkanalen te gebruiken bij twijfel.",
+    "etiketler": [
+     "#AION2",
+     "#NCSoft",
+     "#HesapGuvenligi"
+    ]
+   },
+   "zh": {
+    "baslik": "AION 2：因外挂与RMT限制账号，安全锁同步生效",
+    "ozet": "AION 2团队于12月6日依据运营政策限制使用外挂、刷金及破坏经济账号，并对可疑登录实施临时安全锁。",
+    "metin": "AION 2开发团队于2026年12月6日宣布，依据游戏运营政策完成全面账号审核。使用宏、外挂、未授权程序，或从事有组织刷金、真金交易（RMT）的账号已被限制；通过异常交易模式破坏游戏经济的账号同样受到制裁。团队强调正常游戏（含长时间刷怪）不受影响。\n\n此外，小部分因检测到可疑设备或连接登录而触发临时安全锁的账号，此举为保护措施而非惩罚，玩家可联系客服恢复访问。完整详情及运营政策链接已在官方公告公布。\n\n此举旨在为所有Daevas维护公平安全的游戏环境，建议玩家遇到争议及时通过官方渠道申诉。",
+    "etiketler": [
+     "#AION2",
+     "#NCSoft",
+     "#HesapGuvenligi"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "aion-2-hesap-kisitlamalari-6-aralik-2026",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/3393110/view/675139239859455571",
+   "teyit_zamani": "2026-12-07T00:10:04.362587+00:00",
+   "oyuncuya_fayda": "Oyuncular, bot/altın çiftçiliği/RMT yapan hesapların kısıtlandığını ve adil oyun ortamı için güvenlik önlemlerinin alındığını öğrenir; yanlışlıkla kilitlenen hesaplar destek ile açılabilir.",
+   "hype": 3,
+   "platform_cikarilan": [
+    "PC"
+   ],
+   "eklenme": "2026-12-07T03:14:54.732547+03:00"
+  }
+ },
+ {
   "id": "fortnite-infinite-duyuruldu-yeni-harita-barrier-bay-v44-00-2026-12-05",
   "oyun": "Fortnite",
   "tarih": "2026-12-05",
