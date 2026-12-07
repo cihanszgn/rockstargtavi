@@ -68,8 +68,10 @@ def test_klip_fuzzy_normalize():
 def test_klip_iki_farkli_aile_sart():
     p=paket()
     assert not kj.sonuc_uret([oy(),oy('opencode/deepseek-diger')],p)['onay']
-    assert not kj.sonuc_uret([oy(),oy('nvidia/nemotron',puan=6)],p)['onay']
-    assert not kj.sonuc_uret([oy('nvidia/stepfun-ai/step-5-preview'),oy('nvidia/nemotron')],p)['onay']  # onaysız aile oy kullanamaz
+    assert not kj.sonuc_uret([oy(puan=3),oy('nvidia/nemotron',puan=2)],p)['onay']  # medyan 2.5 < 4
+    assert not kj.sonuc_uret([oy(),oy('nvidia/nemotron',puan=6)],p,esik=7.5)['onay']  # medyan 7 < ayardaki eşik
+    assert not kj.sonuc_uret([oy('nvidia/meta/llama-5'),oy('nvidia/nemotron')],p)['onay']  # onaysız aile oy kullanamaz
+    assert not kj.sonuc_uret([oy('codex/gpt-6.2-sol'),oy('nvidia/nemotron')],p)['onay']  # yasak model
     assert kj.sonuc_uret([oy(),oy('nvidia/nemotron')],p)['onay']
     p['juri']=kj.sonuc_uret([oy(),oy('nvidia/nemotron')],p)
     assert kj.gecerli(p)

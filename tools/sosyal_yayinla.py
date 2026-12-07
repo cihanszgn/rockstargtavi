@@ -854,24 +854,35 @@ def _tam_sayi(v, varsayilan: int) -> int:
 def klip_ayari(ayar: dict) -> dict:
     k = ayar.get("klip") or {}
     ara = k.get("en_az_ara_saat", 0)
-    min_konusma = _tam_sayi(k.get("otomatik_min_konusma_puani"), 8)
+    min_konusma = _tam_sayi(k.get("otomatik_min_konusma_puani"), 4)
+    gizli_gunluk = _tam_sayi(k.get("gizli_gunluk_en_fazla"), 6)
+    juri = k.get("juri_min_puan", 4)
+    juri = juri if type(juri) in (int, float) and 0 <= juri <= 10 else 4
+    acik_youtube = _tam_sayi({**KLIP_SINIR_VARSAYILAN, **(k.get("gunluk_en_fazla") or {})}.get("youtube"), 2)
     return {"gunluk_en_fazla": {**KLIP_SINIR_VARSAYILAN, **(k.get("gunluk_en_fazla") or {})},
             "derleme_gunluk_en_fazla": int(k.get("derleme_gunluk_en_fazla", 1)),
             # Otomatik gizli yükleme (Cio onayı beklemeden, YouTube'a `private`): ana anahtar `klip.otomatik_gizli`;
-            # Kapalıyken otomatik onaylı klip gitmez; açık/gizli toplamı İstanbul gününde en çok 2'dir.
+            # Kapalıyken otomatik onaylı klip gitmez. 2026-12-07 (Cio): günde en çok 6 gizli; açık+gizli toplamı
+            # `komixi_gunluk_toplam` (yoksa gizli + açık YouTube hakkı). YouTube videos.insert kotası günde 100 yükleme.
             "otomatik_gizli": k.get("otomatik_gizli") is True,
-            "gizli_gunluk_en_fazla": min(2, _tam_sayi(k.get("gizli_gunluk_en_fazla"), 2)),
+            "gizli_gunluk_en_fazla": gizli_gunluk,
+            "komixi_gunluk_toplam": _tam_sayi(k.get("komixi_gunluk_toplam"), gizli_gunluk + acik_youtube),
+            # Komik an jürisi: geçerli (kanıtlı) oyların medyanı bu puanın altındaysa klip reddedilir (0–10).
+            "juri_min_puan": juri,
             # Otomatik onay yalnız son N saatte kesilmiş klibe verilir (0: sınırsız). Birikmiş eski klipler otomatik akışa girmez.
             "otomatik_taze_saat": _tam_sayi(k.get("otomatik_taze_saat"), 24),
+            # Günlük tavana takılıp kuyruğa alınan klip bu kadar gün tazelik sınırına takılmadan bekler (0: kuyruk kapalı).
+            "otomatik_kuyruk_gun": _tam_sayi(k.get("otomatik_kuyruk_gun"), 3),
             # İçerik puanı zorunlu (0–10). İçerik puanı 9 ve üstüyse sohbet eşiği aranmaz.
-            "otomatik_min_konusma_puani": min_konusma if min_konusma <= 10 else 8,
-            "otomatik_min_sohbet_puani": _tam_sayi(k.get("otomatik_min_sohbet_puani"), 60),
+            "otomatik_min_konusma_puani": min_konusma if min_konusma <= 10 else 4,
+            # 0 = sohbet (chat tepkisi) kapısı kapalı; 2026-12-07 (Cio): jürinin 4+ dediği klibi chat sessizliği düşürmez.
+            "otomatik_min_sohbet_puani": _tam_sayi(k.get("otomatik_min_sohbet_puani"), 0),
             # Videoda (konuşmada) küfür geçen klip otomatik akışa girsin mi (2026-11-25, Cio: "küfürde sıkıntı yok").
             # Paylaşım METNİNDEKİ (başlık/açıklama) küfür her durumda engellenir (onayla_bir).
             "otomatik_kufurlu_izin": k.get("otomatik_kufurlu_izin") is True,
             # Bir günde aynı yayıncıdan otomatik onaylanan en çok klip (0: sınırsız).
-            "otomatik_yayinci_basina": _tam_sayi(k.get("otomatik_yayinci_basina"), 2),
-            "gizli_calisma_basina_en_fazla": _tam_sayi(k.get("gizli_calisma_basina_en_fazla"), _tam_sayi(k.get("gizli_gunluk_en_fazla"), 4)),
+            "otomatik_yayinci_basina": _tam_sayi(k.get("otomatik_yayinci_basina"), 6),
+            "gizli_calisma_basina_en_fazla": _tam_sayi(k.get("gizli_calisma_basina_en_fazla"), gizli_gunluk),
             "en_az_ara_saat": 0 if isinstance(ara, bool) or not isinstance(ara, (int, float)) or ara <= 0 else float(ara),
             # Hangi platforma klip gitsin: YouTube açık, Instagram varsayılan kapalı (açılsa da ayrı IG_KLIP_* sırrı ister).
             "platformlar": {"youtube": bool(k.get("youtube", True)), "instagram_reel": bool(k.get("instagram", False))}}
@@ -1422,8 +1433,9 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
             if (KLIP_HESABI, ad) in hesap_hatasi or (acik_hak <= 0 and gizli_hak <= 0):
                 break
             tur = x["sosyal_tur"]
-            if tur == 'klip' and platform == 'youtube' and komixi_bugunku_sayi(kayit, komixi_gun(simdi)) >= 2:
-                cikti('Komixi: İstanbul gününde 2 Shorts sınırı doldu; kalanlar kuyrukta.')
+            if (tur == 'klip' and platform == 'youtube'
+                    and komixi_bugunku_sayi(kayit, komixi_gun(simdi)) >= kayar["komixi_gunluk_toplam"]):
+                cikti(f'Komixi: İstanbul gününde {kayar["komixi_gunluk_toplam"]} Shorts sınırı doldu; kalanlar kuyrukta.')
                 continue
             gizli_aday = bool(x.get("otomatik_gizli"))
             if gizli_aday and gizli_hak <= 0:

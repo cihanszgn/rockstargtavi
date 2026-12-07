@@ -667,21 +667,28 @@ def hedef_coz(token: str, ogeler: list[dict], kayit: dict) -> dict:
 
 
 # ---------------------------------------------------------------- onayla / geri-çek
-def kalite_denetle(o: dict, ayar: dict, tekrar=False) -> dict:
-    """Son dosya ve zamanlı söz kanıtı; eski tek-model puanı kapıyı açamaz."""
+def kalite_denetle(o: dict, ayar: dict, tekrar=False, esik: float | None = None) -> dict:
+    """Son dosya ve zamanlı söz kanıtı; eski tek-model puanı kapıyı açamaz.
+    `esik`: jüri onay eşiği; verilmezse sosyal/ayarlar.json klip.juri_min_puan."""
     import klip_gorunurluk as kg
     import klip_juri as kj
+    if esik is None:
+        esik = sy.klip_ayari(sosyal_ayar_oku())['juri_min_puan']
     paket = dict(o['paket'])
     once = o.get('_kalite') or {}
-    if not tekrar and once.get('onay') and once.get('paket_imza') == kj.imza(paket):
-        if once.get('gorunurluk', {}).get('mp4_sha256') == kg.dosya_imzasi(o['mp4']):
+    eski_juri = once.get('juri') or {}
+    ayni_kural = eski_juri.get('surum') == kj.SURUM and eski_juri.get('esik') == esik
+    if not tekrar and once.get('onay') and ayni_kural and once.get('paket_imza') == kj.imza(paket):
+        gor_once = once.get('gorunurluk') or {}
+        if gor_once.get('surum') == kg.SURUM and gor_once.get('mp4_sha256') == kg.dosya_imzasi(o['mp4']):
             return once
     gor = kg.denetle(o['mp4'], paket)
     # Kaydedilmiş oylar tekrar alıntı/zaman kontrolünden geçer; geçersiz eski oylar yetmez.
     if once.get('juri'):
         paket['juri'] = once['juri']
     try:
-        juri = kj.denetle(paket, {**(ayar.get('ayar') or {}), 'konusma_bulut': True}) if gor['onay'] else {}
+        juri = (kj.denetle(paket, {**(ayar.get('ayar') or {}), 'konusma_bulut': True, 'juri_min_puan': esik})
+                if gor['onay'] else {})
     except (OSError, RuntimeError, ValueError, KeyError, subprocess.SubprocessError) as e:
         juri = {'onay': False, 'neden': 'juri_yetersiz', 'hata': str(e)[-300:]}
     paket['juri'] = juri
@@ -1722,6 +1729,44 @@ def _sohbet_puani(o: dict) -> float | None:
     return _sayi(ham)
 
 
+JURI_REDDI = ('juri_yetersiz', 'komedi_puani_dusuk')
+
+
+def juri_kurali_degisti(e: dict | None, surum: int, esik: float) -> bool:
+    """Otomatik akışın yalnız jüri puanıyla düşürdüğü kayıt, jüri sürümü/eşiği değişince yeniden aday olur.
+    Görünürlük/kamera, küfür, Cio'nun geri çekmesi gibi diğer retler kalıcıdır."""
+    if not isinstance(e, dict) or e.get('otomatik') is not True or e.get('onay'):
+        return False
+    red = e.get('otomatik_red')
+    if not isinstance(red, dict) or red.get('neden') not in JURI_REDDI:
+        return False
+    juri = (e.get('kalite') or {}).get('juri') or {}
+    return juri.get('surum') != surum or juri.get('esik') != esik
+
+
+def _zaman_epoch(deger) -> float:
+    try:
+        z = datetime.datetime.fromisoformat(str(deger).replace('Z', '+00:00'))
+    except ValueError:
+        return 0.0
+    if z.tzinfo is None:
+        z = z.replace(tzinfo=datetime.timezone.utc)
+    return z.timestamp()
+
+
+def kuyruga_yaz(o: dict, manifest: dict) -> int:
+    """Bütün kapıları geçen ama günlük tavana takılan klip: kuyruğa (ilk giriş zamanı korunur). -> yeni girdiyse 1."""
+    kayit = manifest.setdefault('ogeler', {}).setdefault(o['id'], {'tur': 'klip', 'paket': o['goreli'], 'otomatik': True})
+    if kayit.get('otomatik') is not True:
+        return 0
+    kalite = o.get('_kalite') or {}
+    kayit['kalite'] = kalite
+    kayit.pop('otomatik_red', None)
+    eski = kayit.get('kuyruk') or {}
+    kayit['kuyruk'] = {'zaman': eski.get('zaman') or ks.simdi_iso(), 'puan': kalite.get('puan')}
+    return 0 if eski else 1
+
+
 def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, gun: str, ayar: dict,
                  en_cok: int | None = None, en_eski: float | None = None) -> tuple[list[dict], list[str]]:
     """Otomatik onaylanacak klipleri seçer ve MANIFESTE işler (kuru çalışmada kopya verilir).
@@ -1734,12 +1779,19 @@ def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, 
     olmalı; bunlar ön elemedir, son MP4 görünürlüğü ve iki bağımsız kanıtlı jüri oyu ayrıca zorunludur.
     Sıra: birleşik jüri/sohbet puanı, eşitlikte eski içerik puanı ve tarama sırası.
     Yayıncı başına en çok `otomatik_yayinci_basina` klip alınır.
+    2026-12-07 (Cio): yalnız jüri puanı yüzünden düşen klip (juri_yetersiz / komedi_puani_dusuk), jüri kuralı (SURUM/eşik)
+    değişince yeniden aday olur; saklı oylar yeniden değerlendirilir, eksik aileler sorulur. Bütün kapıları geçip günlük
+    tavana takılan klip `kuyruk` ile sıraya yazılır, `otomatik_kuyruk_gun` boyunca tazelik sınırına takılmaz ve puan sırasıyla çıkar.
     -> (onaylananlar, atlama notları)"""
+    import klip_juri as kj
     k = sy.klip_ayari(sosyal)
     kullanilan = sy.komixi_bugunku_sayi(kayit, gun)
-    hak = min(2, k['gizli_gunluk_en_fazla']) - kullanilan - len(otomatik_bekleyenler(manifest))
-    if en_cok is not None:
-        hak = min(hak, en_cok)
+    gizli_kullanilan = sy.bugunku_tur_sayisi(kayit, 'youtube', ks.KLIP_HESABI, gun, ('klip',), gizli=True)
+    gunluk_hak = (min(k['gizli_gunluk_en_fazla'] - gizli_kullanilan, k['komixi_gunluk_toplam'] - kullanilan)
+                  - len(otomatik_bekleyenler(manifest)))
+    hak = gunluk_hak if en_cok is None else min(gunluk_hak, en_cok)
+    # Kuyruk yalnız günlük tavan (veya yayıncı tavanı) için; `--en-cok` çalışma sınırı sonraki çalışmaya bırakır.
+    kuyruk_acik = k['gizli_gunluk_en_fazla'] > 0 and k['otomatik_kuyruk_gun'] > 0
     secilen: list[dict] = []
     notlar: list[str] = []
     eski_sayisi = 0
@@ -1749,21 +1801,33 @@ def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, 
     kaynaksiz_sayisi = 0
     adaylar: list[tuple[float, float, dict]] = []
     sablonlar = derleme.sablon_listesi()
+    kuyruk_sinir = time.time() - k['otomatik_kuyruk_gun'] * 86400
+    yeniden_sayisi = 0
     for o in ogeler:
         if o["tur"] != "klip" or o["yok_notu"]:
             continue
-        if en_eski is not None:
+        e = (manifest.get("ogeler") or {}).get(o["id"])
+        gecici_red = isinstance((e or {}).get('otomatik_red'), dict) and e['otomatik_red'].get('gecici') is True
+        yeniden = juri_kurali_degisti(e, kj.SURUM, k['juri_min_puan'])
+        kuyruk = (e or {}).get('kuyruk')
+        sirada = isinstance(kuyruk, dict) and _zaman_epoch(kuyruk.get('zaman')) >= kuyruk_sinir
+        # Taze iken değerlendirilmiş (kuyruktaki ya da jüri kuralı değişen) klip, kayıt zamanından itibaren
+        # `otomatik_kuyruk_gun` boyunca tazelik sınırına takılmaz.
+        tazelik_muaf = sirada or (yeniden and _zaman_epoch(e['otomatik_red'].get('zaman')) >= kuyruk_sinir)
+        if en_eski is not None and not tazelik_muaf:
             try:
                 if o["mp4"].stat().st_mtime < en_eski:
                     eski_sayisi += 1
                     continue
             except OSError:
                 continue
-        e = (manifest.get("ogeler") or {}).get(o["id"])
-        gecici_red = isinstance((e or {}).get('otomatik_red'), dict) and e['otomatik_red'].get('gecici') is True
-        if e is not None and (e.get("otomatik") is not True or (e.get('otomatik_red') and not gecici_red)):
+        if e is not None and (e.get("otomatik") is not True or (e.get('otomatik_red') and not gecici_red and not yeniden)):
             continue  # Cio'nun onayladığı/geri çektiği/düzenleyip düşürdüğü kayıt: otomatik akış dokunmaz
+        if yeniden:
+            yeniden_sayisi += 1
         e = e or {}
+        if e.get('kalite') and not o.get('_kalite'):
+            o['_kalite'] = e['kalite']   # saklı oylar yeniden kullanılır (aynı kesit için modele tekrar sorulmaz)
         if ks.onay_gecerli(e) or e.get("beklet") or e.get("youtube"):
             continue
         if (o.get("platformlar") or {}).get("youtube") is False:
@@ -1793,19 +1857,24 @@ def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, 
                for baslik in map(ks.sade, basliklar)):
             jenerik_sayisi += 1
             continue
-        kalite = kalite_denetle(o, ayar)
+        kalite = kalite_denetle(o, ayar, esik=k['juri_min_puan'])
         if not kalite['onay']:
             kalite_reddi(o, manifest, kalite, otomatik=True)
-            notlar.append(f"{o['id']}: {kalite['neden']} " + str((kalite.get('juri') or {}).get('hata', '')))
+            manifest['ogeler'][o['id']].pop('kuyruk', None)
+            j = kalite.get('juri') or {}
+            notlar.append(f"{o['id']}: {kalite['neden']} (jüri medyanı {j.get('puan', '-')}, geçerli oy {j.get('gecerli_oy', '-')}, "
+                          f"aileler {','.join(j.get('aileler') or []) or '-'}) " + str(j.get('hata', '')))
             continue
         adaylar.append((kalite['puan'], icerik, o))
     adaylar.sort(key=lambda aday: aday[:2], reverse=True)
     yayinci_sayisi: dict[str, int] = {}
+    kuyruga = 0
     for _, _, o in adaylar:
-        if hak <= 0:
-            break
         yayinci = str(o.get("yayinci") or "")
-        if k["otomatik_yayinci_basina"] and yayinci_sayisi.get(yayinci, 0) >= k["otomatik_yayinci_basina"]:
+        yayinci_dolu = bool(k["otomatik_yayinci_basina"] and yayinci_sayisi.get(yayinci, 0) >= k["otomatik_yayinci_basina"])
+        if hak <= 0 or yayinci_dolu:
+            if kuyruk_acik and (gunluk_hak <= 0 or yayinci_dolu):
+                kuyruga += kuyruga_yaz(o, manifest)
             continue
         if o["kufur"] and not k["otomatik_kufurlu_izin"]:
             notlar.append(f"{o['id']}: küfür uyarısı var, otomatik onaylanmadı")
@@ -1818,6 +1887,11 @@ def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, 
         secilen.append(o)
         yayinci_sayisi[yayinci] = yayinci_sayisi.get(yayinci, 0) + 1
         hak -= 1
+        gunluk_hak -= 1
+    if kuyruga:
+        notlar.append(f"günlük tavan doldu: {kuyruga} klip kuyrukta, sonraki günlerde puan sırasıyla çıkar")
+    if yeniden_sayisi:
+        notlar.append(f"jüri kuralı değişti: {yeniden_sayisi} eski jüri reddi yeniden değerlendirildi")
     if dusuk_icerik_sayisi:
         notlar.append(f"içerik puanı düşük/yok: {dusuk_icerik_sayisi} klip")
     if kaynaksiz_sayisi:
