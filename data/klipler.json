@@ -681,6 +681,266 @@
    },
    "youtube": "https://www.youtube.com/shorts/_XGE92dPbrU"
   },
+  "hype-20261205-01a247a6-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "kare": 45,
+     "medyan_yuz_alani": 0.013672,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "12e5171d982724db281f616862df8d09264c907715e91618d3443e5d509d5a56",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "surum": 1,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 45
+    },
+    "juri": {
+     "imza": "a1e1a7d6f568cf86545afbebfab75388c71de58ba374291f2f3432dd0d2c9afb",
+     "neden": "juri_yetersiz",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "deepseek",
+       "alinti": "Günlüğünden okuyorum. Nasrettin Hoca'nın günlüğü bu.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 14326.2,
+       "gerekce": "Kurulum kesitin ilk saniyesinde başlıyor: Nasrettin Hoca'nın sıradan günü (uyanmış, yıkanmış, kahvehaneye gitmiş, yatmış) anlatılıyor ve dinleyen 'Eee? Bu kadar?' diyerek hikayenin bağlanmadığını, mesaj vermediğini söylüyor. Esprinin taşıyıcısı, bunun bir ders hikayesi değil 'Nasrettin Hoca'nın günlüğü' olduğunun açıklanması: izleyici boşuna anlam aradığını fark ediyor. 'Belki bir gün ders verir bize' repliği beklentiyi son kez boşa çıkarıyor. Kendi başına anlaşılır kurulum-net sonuç var, ancak güldürü antiklimaks üzerine kurulu ve tek vuruşluk; bu yüzden güçlü değil, sağlam bir yedi.",
+       "kanitli": true,
+       "kurulum_alintisi": "Nasrettin Hoca bir gün uyanmış.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 14310.66,
+       "model": "opencode/deepseek-v4.1-flash-free",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 7
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Oğlum salak mısın sen? Şu hikayelerini bir yere bağla. Bir mesaj ver ya.",
+       "alinti_eslesme": 0.9388,
+       "espri_sn": 14320.72,
+       "gerekce": "Kurulum (14310.66) aniden biten, anlamlı bir 'punchline' olmayan bir hikaye anlatımıyla kurgulanmış; espri (14320.72) ise dinleyicinin (ve izleyicinin) bu boşluğa duyduğu hayal kırıklığını meta-dilde 'salak mısın, mesaj ver' diye özetleyerek komik etki yaratıyor. Bağlam bilmeyen izleyici için de 'anlamsız hikaye -> sinirli tepki' yapısı net ve kendi başına anlaşılır. Ancak espri, klasik bir kurulum-çözüm yapısı yerine bir 'anti-hikaye' eleştirisi olduğu için 7'in altına düştü.",
+       "kanitli": true,
+       "kurulum_alintisi": "Nasrettin Hoca bir gün uyanmış. Elini yüzünü yıkamış. Kahvehaneye gitmiş böyle. Arkadaşlar çağ kahve içmiş. Sonra akşam eve gelip yatmış. Eee? Eee? Bu kadar.",
+       "kurulum_alintisi_eslesme": 0.9868,
+       "kurulum_sn": 14310.66,
+       "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 6
+      }
+     ],
+     "puan": 7.0,
+     "surum": 1
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 14310.28,
+       "bit": 14310.52,
+       "metin": "J.K."
+      },
+      {
+       "bas": 14310.66,
+       "bit": 14312.02,
+       "metin": "Nasrettin Hoca bir gün uyanmış."
+      },
+      {
+       "bas": 14312.08,
+       "bit": 14313.22,
+       "metin": "Elini yüzünü yıkamış."
+      },
+      {
+       "bas": 14313.78,
+       "bit": 14314.88,
+       "metin": "Kahvehaneye gitmiş böyle."
+      },
+      {
+       "bas": 14315.04,
+       "bit": 14316.28,
+       "metin": "Arkadaşlar çağ kahve içmiş."
+      },
+      {
+       "bas": 14316.4,
+       "bit": 14317.66,
+       "metin": "Sonra akşam eve gelip yatmış."
+      },
+      {
+       "bas": 14317.9,
+       "bit": 14318.3,
+       "metin": "Eee?"
+      },
+      {
+       "bas": 14318.6,
+       "bit": 14318.88,
+       "metin": "Eee?"
+      },
+      {
+       "bas": 14320.08,
+       "bit": 14320.4,
+       "metin": "Bu kadar."
+      },
+      {
+       "bas": 14320.72,
+       "bit": 14322.02,
+       "metin": "Oğlum salak mısın sen?"
+      },
+      {
+       "bas": 14322.36,
+       "bit": 14324.18,
+       "metin": "Şu hikayelerini bir yere bağla."
+      },
+      {
+       "bas": 14324.24,
+       "bit": 14324.98,
+       "metin": "Bir mesaj ver ya."
+      },
+      {
+       "bas": 14326.2,
+       "bit": 14327.04,
+       "metin": "Günlüğünden okuyorum."
+      },
+      {
+       "bas": 14327.04,
+       "bit": 14328.38,
+       "metin": "Nasrettin Hoca'nın günlüğü bu."
+      },
+      {
+       "bas": 14330.2,
+       "bit": 14332.0,
+       "metin": "Belki bir gün ders verir bize."
+      }
+     ],
+     "dokum_metni": "J.K. Nasrettin Hoca bir gün uyanmış. Elini yüzünü yıkamış. Kahvehaneye gitmiş böyle. Arkadaşlar çağ kahve içmiş. Sonra akşam eve gelip yatmış. Eee? Eee? Bu kadar. Oğlum salak mısın sen? Şu hikayelerini bir yere bağla. Bir mesaj ver ya. Günlüğünden okuyorum. Nasrettin Hoca'nın günlüğü bu. Belki bir gün ders verir bize.",
+     "klip_baslangic_sn": 14309.93,
+     "klip_bitis_sn": 14332.35
+    },
+    "neden": "juri_yetersiz",
+    "onay": false,
+    "paket_imza": "a1e1a7d6f568cf86545afbebfab75388c71de58ba374291f2f3432dd0d2c9afb",
+    "puan": 45.5,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "juri_yetersiz",
+    "zaman": "2026-12-07T11:45:59Z"
+   },
+   "paket": "cikti/hype-20261205-01a247a6/klip-02.json",
+   "tur": "klip"
+  },
+  "hype-20261205-01a247a6-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "kare": 40,
+     "medyan_yuz_alani": 0.013528,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "d0885c0974f2a7b557c0eb86770a3be2c249b49f39b5664d3c71b201876be238",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "surum": 1,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 40
+    },
+    "juri": {
+     "imza": "87eaf3c990fcd4771a7c0af808cc89fb1be0e04b37fa37a36d3c4c55f821bdf3",
+     "neden": "juri_yetersiz",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "nemotron",
+       "alinti": "Allah'ım bana bir sandalenin sabrını ver ki tüm götlere rağmen ayakta durabileyim Ercan Bozkurt.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 14766.47,
+       "gerekce": "Kesit 14760.79 saniyede 'Bana bir bana mı diyorsun abi?' diyerek gergin bir çatışma kurulumu yapar. 14766.47 saniyede Ercan Bozkurt karakteriyle, sandalye metaforu ve 'tüm götlere rağmen' ifadesiyle klasik Türk sineması absürtlüğünde, kendine has bir sabır duaları espirisi kurar. Bağlam bilmeyen izleyici için de karakterin çarpıtılmış ciddiyeti ve lafın ritmi kendi başına komiktir.",
+       "kanitli": false,
+       "kurulum_alintisi": "Bana bir bana mı diyorsun abi?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 14760.79,
+       "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 7
+      },
+      {
+       "aile": "deepseek",
+       "alinti": "Allah'ım bana bir sandalenin sabrını ver ki tüm götlere rağmen ayakta durabileyim Ercan Bozkurt.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 14766.47,
+       "gerekce": "Kesitin tek komik çıkışı sondaki dua parodisi: 'sandalenin sabrını ver' bozuk deyimiyle kaba bir yakınma. Bağlam bilmeyen izleyici için dua kalıbı tanıdık olsa da 'Ercan Bozkurt'a seslenme, 'tüm götlere rağmen' göndermesi ve kime/neye kızdığı açıklanmadığından espri yarım kalıyor; ayrıca ilk üç saniyede ('Geldik. Kafi abi yani.') espriyi hazırlayan gerçek bir kurulum yok, aradaki 'Benim, Mami / Bana bir bana mı diyorsun abi' konuşması da bağımsız bir kurulum değil. Kendi başına net kurulum-sonuç yapısı olmadığı ve tepkisel/kaba söylenme ağırlıklı olduğu için 5.",
+       "kanitli": true,
+       "kurulum_alintisi": "Geldik.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 14752.16,
+       "model": "opencode/deepseek-v4.1-flash-free",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 5
+      }
+     ],
+     "puan": 0,
+     "surum": 1
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 14752.16,
+       "bit": 14752.58,
+       "metin": "Geldik."
+      },
+      {
+       "bas": 14753.58,
+       "bit": 14754.46,
+       "metin": "Kafi abi yani."
+      },
+      {
+       "bas": 14756.04,
+       "bit": 14757.38,
+       "metin": "Benim, Mami."
+      },
+      {
+       "bas": 14759.99,
+       "bit": 14760.59,
+       "metin": "Efendim?"
+      },
+      {
+       "bas": 14760.79,
+       "bit": 14762.37,
+       "metin": "Bana bir bana mı diyorsun abi?"
+      },
+      {
+       "bas": 14762.83,
+       "bit": 14763.61,
+       "metin": "Sana diyorum abi."
+      },
+      {
+       "bas": 14766.47,
+       "bit": 14771.63,
+       "metin": "Allah'ım bana bir sandalenin sabrını ver ki tüm götlere rağmen ayakta durabileyim Ercan Bozkurt."
+      }
+     ],
+     "dokum_metni": "Geldik. Kafi abi yani. Benim, Mami. Efendim? Bana bir bana mı diyorsun abi? Sana diyorum abi. Allah'ım bana bir sandalenin sabrını ver ki tüm götlere rağmen ayakta durabileyim Ercan Bozkurt.",
+     "klip_baslangic_sn": 14751.81,
+     "klip_bitis_sn": 14771.98
+    },
+    "neden": "juri_yetersiz",
+    "onay": false,
+    "paket_imza": "87eaf3c990fcd4771a7c0af808cc89fb1be0e04b37fa37a36d3c4c55f821bdf3",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "juri_yetersiz",
+    "zaman": "2026-12-07T11:46:39Z"
+   },
+   "paket": "cikti/hype-20261205-01a247a6/klip-03.json",
+   "tur": "klip"
+  },
   "jahrein-20261116-82e22279-klip-02": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/jahrein",
@@ -1415,6 +1675,249 @@
     "zaman": "2026-11-30T11:52:58Z"
    },
    "youtube": "https://www.youtube.com/shorts/G2gzW--nFQA"
+  },
+  "tolunay-oren-20261206-01a24d5c-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "kare": 39,
+     "medyan_yuz_alani": 0.116791,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "f54a7d3f0ac78d491d57acb462bfa40e2095110c77a4feefec80dc6d42e302ca",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "surum": 1,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 39
+    },
+    "juri": {
+     "imza": "74b3c36fac3d5584aa92f735934e372c798ad9691824edd2f23d45020bf47f29",
+     "neden": "juri_yetersiz",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "deepseek",
+       "alinti": "Bende ikisi de öldü dedi amana kıyım Cemil.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2601.82,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor ve oyun spoileri fikri tanıdık; ancak anlatım dağınık, cümleler yarım ve 'amana kıyım' tepkisi bağlamsız izleyiciye net bir espri sonucu vermiyor. Kendi başına komik bir kurulum-sonuç yapısı yok; sıradan oyun sohbeti ve tepki düzeyinde kalıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Sen Cemil'den ne spoiler edin?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2599.96,
+       "model": "opencode/deepseek-v4.1-flash-free",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 4
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Dedim amana kıyım bir sus ya. Bir sus daha oyunu bitirmedik ya.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2614.14,
+       "gerekce": "Kesit, Cemil karakterinin 'ikisi de öldü' diyerek oyunun sonunu spoilerlaması ve konuşmacının panikle 'oyunu bitirmedik ya' diyerek durdurması üzerine kurulu bir anektod. Kurulum (Cemil'in spoileri) kesitin 13-14. saniyelerinde (mutlak 2611.36) netleşiyor. Espri (panikli durdurma) 16. saniyede (mutlak 2614.14) geliyor. Bağlam bilmeyen izleyici 'ikisi de öldü' cümlesinin bir oyun sonu spoileri olduğunu anlayabilir. Ancak hikaye anlatımı ağır, performans/tezgahtan ziyade sohbet tonunda; 'amana kıyım' dışında güçlü bir kata veya sürpriz kapanış yok. Bu nedenle 7'in altında, 6 puan.",
+       "kanitli": false,
+       "kurulum_alintisi": "Dedi bende ikisi de öldü.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2611.36,
+       "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 6
+      }
+     ],
+     "puan": 0,
+     "surum": 1
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 2598.14,
+       "bit": 2599.7,
+       "metin": "Bu yeni bir son değil."
+      },
+      {
+       "bas": 2599.96,
+       "bit": 2601.38,
+       "metin": "Sen Cemil'den ne spoiler edin?"
+      },
+      {
+       "bas": 2601.82,
+       "bit": 2603.62,
+       "metin": "Bende ikisi de öldü dedi amana kıyım Cemil."
+      },
+      {
+       "bas": 2603.84,
+       "bit": 2604.84,
+       "metin": "Dün aradı beni."
+      },
+      {
+       "bas": 2605.34,
+       "bit": 2605.82,
+       "metin": "Dün akşam."
+      },
+      {
+       "bas": 2606.08,
+       "bit": 2607.1,
+       "metin": "Yok iki gün önce akşam."
+      },
+      {
+       "bas": 2607.26,
+       "bit": 2608.08,
+       "metin": "İki gün veya dün."
+      },
+      {
+       "bas": 2608.86,
+       "bit": 2610.28,
+       "metin": "Ne yaptın dedi oyunu bitirdim mi?"
+      },
+      {
+       "bas": 2610.42,
+       "bit": 2611.12,
+       "metin": "Yok dedim bitirmedim."
+      },
+      {
+       "bas": 2611.36,
+       "bit": 2612.4,
+       "metin": "Dedi bende ikisi de öldü."
+      },
+      {
+       "bas": 2612.72,
+       "bit": 2614.02,
+       "metin": "Dedim amana kıyım bir sus ya."
+      },
+      {
+       "bas": 2614.14,
+       "bit": 2615.26,
+       "metin": "Bir sus daha oyunu bitirmedik ya."
+      },
+      {
+       "bas": 2615.26,
+       "bit": 2616.7,
+       "metin": "Bu şekilde başka bir giriş."
+      }
+     ],
+     "dokum_metni": "Bu yeni bir son değil. Sen Cemil'den ne spoiler edin? Bende ikisi de öldü dedi amana kıyım Cemil. Dün aradı beni. Dün akşam. Yok iki gün önce akşam. İki gün veya dün. Ne yaptın dedi oyunu bitirdim mi? Yok dedim bitirmedim. Dedi bende ikisi de öldü. Dedim amana kıyım bir sus ya. Bir sus daha oyunu bitirmedik ya. Bu şekilde başka bir giriş.",
+     "klip_baslangic_sn": 2597.79,
+     "klip_bitis_sn": 2617.05
+    },
+    "neden": "juri_yetersiz",
+    "onay": false,
+    "paket_imza": "74b3c36fac3d5584aa92f735934e372c798ad9691824edd2f23d45020bf47f29",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "juri_yetersiz",
+    "zaman": "2026-12-07T11:45:05Z"
+   },
+   "paket": "cikti/tolunay-oren-20261206-01a24d5c/klip-02.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261206-01a24d5c-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "kare": 50,
+     "medyan_yuz_alani": 0.011052,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "dbd965639809d7485c3e01d67341f15e358633111c0711f00665dbb6a34e8c50",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "surum": 1,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 50
+    },
+    "juri": {
+     "imza": "965fb86c9504333441f4b9b37aa54c23ee19cbfdc4f78e6ba0339186efad0bd6",
+     "neden": "juri_yetersiz",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "nemotron",
+       "alinti": "",
+       "espri_sn": 0,
+       "gerekce": "Kesit tamamen oyun sonu ve hikaye karşılaştırması (RDR2 vs oynanan oyun) üzerine ciddi bir tartışma içeriyor. Hiçbir kurulum, punchline, ironi veya komik amaçlı yapı yok. Sadece duygusal etki ve yazılım kalitesi üzerine teknik/analitik konuşma var.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 0
+      },
+      {
+       "aile": "deepseek",
+       "alinti": "Yo RDR'den bence daha iyi bir sondu bu arada.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3302.98,
+       "gerekce": "Döküm bir oyun sonu karşılaştırması ve duygusal değerlendirme sohbeti; kurulum-espri-sonuç yapısı yok, bağımsız izleyiciye komik bir çıkış sunmuyor. Sıradan oyun yorumu olduğu için 0-5 aralığında düşük puan.",
+       "kanitli": true,
+       "kurulum_alintisi": "Oyun çok serbest değil yönlendiriyor.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3296.36,
+       "model": "opencode/deepseek-v4.1-flash-free",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 1
+      }
+     ],
+     "puan": 0,
+     "surum": 1
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 3296.36,
+       "bit": 3298.2,
+       "metin": "Oyun çok serbest değil yönlendiriyor."
+      },
+      {
+       "bas": 3300.38,
+       "bit": 3302.9,
+       "metin": "Abi bu son RDR'den daha iyi dedin kafana."
+      },
+      {
+       "bas": 3302.98,
+       "bit": 3304.98,
+       "metin": "Yo RDR'den bence daha iyi bir sondu bu arada."
+      },
+      {
+       "bas": 3305.12,
+       "bit": 3311.44,
+       "metin": "Son olarak RDR'den ya bunun içinde şimdi RDR'de Arthur yalnızdı falan filan ya tamam o da biraz etkiliyor."
+      },
+      {
+       "bas": 3311.56,
+       "bit": 3312.68,
+       "metin": "Yalnız olduğu için de etkiliyor."
+      },
+      {
+       "bas": 3312.9,
+       "bit": 3320.82,
+       "metin": "Ama bunda böyle mutlu bir aile görmek çocuğunu ileriki hayatında refahını görebilmek falan filan daha duygusal geldi bana."
+      }
+     ],
+     "dokum_metni": "Oyun çok serbest değil yönlendiriyor. Abi bu son RDR'den daha iyi dedin kafana. Yo RDR'den bence daha iyi bir sondu bu arada. Son olarak RDR'den ya bunun içinde şimdi RDR'de Arthur yalnızdı falan filan ya tamam o da biraz etkiliyor. Yalnız olduğu için de etkiliyor. Ama bunda böyle mutlu bir aile görmek çocuğunu ileriki hayatında refahını görebilmek falan filan daha duygusal geldi bana.",
+     "klip_baslangic_sn": 3296.01,
+     "klip_bitis_sn": 3321.17
+    },
+    "neden": "juri_yetersiz",
+    "onay": false,
+    "paket_imza": "965fb86c9504333441f4b9b37aa54c23ee19cbfdc4f78e6ba0339186efad0bd6",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "juri_yetersiz",
+    "zaman": "2026-12-07T11:45:22Z"
+   },
+   "paket": "cikti/tolunay-oren-20261206-01a24d5c/klip-03.json",
+   "tur": "klip"
   },
   "wtcn-20261117-6bbe5c53-klip-02": {
    "kanal_url": "https://kick.com/wtcn",
