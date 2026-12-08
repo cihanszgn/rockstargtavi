@@ -467,6 +467,284 @@
    },
    "youtube": "https://www.youtube.com/shorts/258S3vEiXSo"
   },
+  "eraycan-20261204-01a241fa-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 38,
+     "medyan_yuz_alani": 0.012922,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "ed4956a9e71beecbad0180905b258797e838db1b57fb0f2cdf66b0441511b4db",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.973684,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 38
+    },
+    "juri": {
+     "aileler": [
+      "claude"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 1,
+     "imza": "a92b34f552af4f38c6ac235c9c349305c61225988b639ada43ca8bc84223b1a7",
+     "neden": "juri_yetersiz",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "step",
+       "alinti": "Kadın bilgisayarı kapatmış.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5084.06,
+       "gerekce": "Kesitin ilk 3 saniyesi (5067.15–5070.15) asıl espriyle ilgisiz konuşmalarla geçiyor; asıl kurulum 5074.5’te başlıyor. ‘Masaüstü ekranında bu vardı. Şu.’ denilen içerik dökümde yok; bağlam bilmeyen izleyici için net komik sonuç çıkmıyor. ‘Kadın bilgisayarı kapatmış.’ yalnızca bir tepki/sonuç cümlesidir.",
+       "kanitli": false,
+       "kurulum_alintisi": "Bugün temizlikçi abla geldi.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5076.88,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 202.8
+      },
+      {
+       "aile": "inkling",
+       "alinti": "Kadın bilgisayarı kapatmış.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5084.06,
+       "gerekce": "Hikaye anlaşılır: temizlikçi abla gelmiş, masaüstünde 'bu' varken bilgisayarı kapatmış; ima edilen uygunsuz/utanç verici içerik komik bir sonuç doğuruyor. Ancak ekranda ne olduğu dökümde yok ('Şu.' görsel içeriğe işaret ediyor), espri büyük ölçüde görsele ve imaya dayanıyor, kendi başına tam net değil. Ayrıca asıl kurulum ('Bugün temizlikçi abla geldi') klibin ilk 3 saniyesinde değil, ~9.7. saniyede başlıyor; ilk saniyeler pencere/temizlik sohbeti. Hafif gülümseten, orta düzey bir an.",
+       "kanitli": false,
+       "kurulum_alintisi": "Bugün temizlikçi abla geldi.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5076.88,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 5,
+       "sure_sn": 130.8
+      },
+      {
+       "aile": "claude",
+       "alinti": "Kadın bilgisayarı kapatmış.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5084.06,
+       "gerekce": "Temizlik ve temizlikçi fikri makul bir kurulum, ama asıl kurulum 'Bugün temizlikçi abla geldi.' (5076.88) cümlesinde ve ilk 3 saniyenin dışında. Espri, ekrandaki 'Şu.' göstergesine bağlı; ekran görülmeden 'kapatmış' sonucu hafif bir gülümseme veriyor ama bağlam bilmeyen izleyiciye tam açık değil. Ayrıca açılış 'Lan niye olmasın evde?' cümlesi bağlamı belirsiz bırakıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Temizleniyor ya amın akıyım cam falan.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5068.82,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 16.6
+      },
+      {
+       "aile": "deepseek",
+       "alinti": "Kadın bilgisayarı kapatmış.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5084.06,
+       "gerekce": "Kurulum kesitin 7. saniyesinde başlıyor (ilk 3 saniyede değil); ilk saniyelerdeki 'cam/lapo' lafları espriye bağlanmıyor. Üstelik esprinin kendisi dökümde yok: masaüstünde ne olduğu 'Şu' diye gösterilen görüntüye bırakılmış, sadece 'kapatmış' sonucu söyleniyor. Bağlam bilmeyen izleyici için kurulum eksik, sonuç kapalı; hafif bir ima dışında kendi başına komik bir kurulum-sonuç çifti oluşmuyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Bugün temizlikçi abla geldi.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5076.88,
+       "model": "opencode/deepseek-v4.1-flash-free",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 13.9
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Kadın bilgisayarı kapatmış.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5084.06,
+       "gerekce": "Kurulum ilk 3 saniyede başlamamaktadır ve dökümde görsel bir bağlam (bilgisayardaki neyin olduğu) yoktur. Sözler yalnız teknik bir durum anlatımıdır; bağımsız bir komik kurulum ve net sonuç bulunmamaktadır.",
+       "kanitli": false,
+       "kurulum_alintisi": "Benim bilgisayarım açıktı.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5080.28,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 2.2
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15001,\"limit\":15000}}",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      }
+     ],
+     "puan": 5,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 5067.5,
+       "bit": 5068.58,
+       "metin": "Lan niye olmasın evde?"
+      },
+      {
+       "bas": 5068.82,
+       "bit": 5070.14,
+       "metin": "Temizleniyor ya amın akıyım cam falan."
+      },
+      {
+       "bas": 5070.7,
+       "bit": 5071.56,
+       "metin": "Cam için bu."
+      },
+      {
+       "bas": 5072.42,
+       "bit": 5073.76,
+       "metin": "Kendi içine lapo."
+      },
+      {
+       "bas": 5074.5,
+       "bit": 5076.64,
+       "metin": "Aaaa bak bugünkü olayı anlatıyorum size."
+      },
+      {
+       "bas": 5076.88,
+       "bit": 5078.58,
+       "metin": "Bugün temizlikçi abla geldi."
+      },
+      {
+       "bas": 5079.0,
+       "bit": 5079.32,
+       "metin": "Tamam mı?"
+      },
+      {
+       "bas": 5080.28,
+       "bit": 5081.48,
+       "metin": "Benim bilgisayarım açıktı."
+      },
+      {
+       "bas": 5081.5,
+       "bit": 5082.56,
+       "metin": "Masaüstü ekranında bu vardı."
+      },
+      {
+       "bas": 5083.04,
+       "bit": 5083.78,
+       "metin": "Şu."
+      },
+      {
+       "bas": 5084.06,
+       "bit": 5085.78,
+       "metin": "Kadın bilgisayarı kapatmış."
+      }
+     ],
+     "dokum_metni": "Lan niye olmasın evde? Temizleniyor ya amın akıyım cam falan. Cam için bu. Kendi içine lapo. Aaaa bak bugünkü olayı anlatıyorum size. Bugün temizlikçi abla geldi. Tamam mı? Benim bilgisayarım açıktı. Masaüstü ekranında bu vardı. Şu. Kadın bilgisayarı kapatmış.",
+     "klip_baslangic_sn": 5067.15,
+     "klip_bitis_sn": 5086.13
+    },
+    "neden": "juri_yetersiz",
+    "onay": false,
+    "paket_imza": "a92b34f552af4f38c6ac235c9c349305c61225988b639ada43ca8bc84223b1a7",
+    "puan": 58.995,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "juri_yetersiz",
+    "zaman": "2026-12-08T03:24:12Z"
+   },
+   "paket": "cikti/eraycan-20261204-01a241fa/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261204-01a241fa-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: celiskili_yuz)",
+     "duzen": "tek",
+     "duzen_nedeni": "celiskili_yuz",
+     "kare": 39,
+     "medyan_yuz_alani": 0.018834,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "c7c2c9175ec30a562e0cdcee40f3c200d6d8491df728d2e5aa9e610e32a05c49",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.589744,
+     "surum": 2,
+     "yuz_orani": 0.897436,
+     "yuzlu_kare": 35
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 12317.34,
+       "bit": 12323.72,
+       "metin": "Ve arabadaki o büyük delikten sonra galiba bence başaramadığımı söyleyebiliriz."
+      },
+      {
+       "bas": 12324.06,
+       "bit": 12326.72,
+       "metin": "Açıkçası hala seni hak ettiğimi düşünmüyorum."
+      },
+      {
+       "bas": 12326.76,
+       "bit": 12327.3,
+       "metin": "Kabul etme ya."
+      },
+      {
+       "bas": 12327.64,
+       "bit": 12329.86,
+       "metin": "Şey ama bunu yanımda taşıyordum."
+      },
+      {
+       "bas": 12330.36,
+       "bit": 12331.24,
+       "metin": "Aman Tanrım."
+      },
+      {
+       "bas": 12331.5,
+       "bit": 12334.08,
+       "metin": "Ve ben sana bunu sormak istiyorum."
+      },
+      {
+       "bas": 12334.32,
+       "bit": 12335.3,
+       "metin": "Benimle evlenir misin?"
+      },
+      {
+       "bas": 12335.9,
+       "bit": 12336.3,
+       "metin": "Evet."
+      }
+     ],
+     "dokum_metni": "Ve arabadaki o büyük delikten sonra galiba bence başaramadığımı söyleyebiliriz. Açıkçası hala seni hak ettiğimi düşünmüyorum. Kabul etme ya. Şey ama bunu yanımda taşıyordum. Aman Tanrım. Ve ben sana bunu sormak istiyorum. Benimle evlenir misin? Evet.",
+     "klip_baslangic_sn": 12316.99,
+     "klip_bitis_sn": 12336.65
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "ab5e6cf47808eb9eed681e61b5570ade418d5f17d145378b08ba96e7d75da552",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-08T03:24:13Z"
+   },
+   "paket": "cikti/eraycan-20261204-01a241fa/klip-03.json",
+   "tur": "klip"
+  },
   "eraycan-20261205-01a2471d-klip-01": {
    "kalite": {
     "gorunurluk": {
