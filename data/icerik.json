@@ -1,5 +1,334 @@
 [
  {
+  "id": "gta-6-yama-930-087-001-8-aralik-2026",
+  "oyun": "Grand Theft Auto VI",
+  "tarih": "2026-12-08",
+  "tur": "guncelleme",
+  "platform": [
+   "PlayStation 5",
+   "Xbox Series X/S"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Eurogamer",
+    "url": "https://www.eurogamer.net/grand-theft-auto-6-8th-december-patch-autosave-mission-fixes"
+   },
+   {
+    "ad": "VGC",
+    "url": "https://www.videogameschronicle.com/news/gta-6-has-a-new-update-which-fixes-more-autosave-issues-and-other-mission-bugs/"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "İddia: GTA 6: 930.087.001 yaması görev ve otomatik kayıt hatalarını düzeltiyor",
+    "ozet": "Rockstar, GTA 6 için görev ilerlemesini engelleyen hataları ve otomatik kayıt sorunlarını gideren 930.087.001 sürümünü PS5 ve Xbox Series X/S'te dağıtıma başladı.",
+    "metin": "Eurogamer iddiasına göre bu bilgi resmî olarak doğrulanmış değil. Rockstar Games, Grand Theft Auto VI için yeni bir yama yayınladı. 930.087.001 sürüm numaralı güncelleme, 8 Aralık 2026 tarihinde PlayStation 5 ve Xbox Series X/S platformlarında dağıtıma başladı.\n\nYamanın başlıca odak noktası, oyuncuları görevlerde ilerlemekten alıkoyan kritik hataların düzeltilmesiydi. Rockstar'ın resmi yama notlarına göre; \"Fully Catered\", \"Power Play\" ve \"The Cartel Heist\" görevlerinde ilerlemeyi engelleyen sorunlar giderildi. Fully Catered görevinde çift listeleme ve tamamlama çökmesi, Power Play'de hedef öğeleri fotoğraflama ve beyaz tahta çevirme sorunu, The Cartel Heist'te ise ölüm sonrası patlayıcı çantaların kaybolma hatası düzeltildi.\n\nOyuncuları sürekli rahatsız eden otomatik kayıt (autosave) sorunları da bu yamayla iyileştirildi. Rockstar, oyunun çıkışından bu yana autosave tetiklenmemesi sorunuyla mücadele ediyor ve önceki yamalar da aynı konuyu hedeflemişti. Ek olarak ısı buğu grafik hatası, oyuncu modellerinin birleşme/görünmez olma hataları, Joey's Mod Shop'ta sıkışma, telefon kullanırken haritanın içinden geçme, arama seviyelerinin yanlış uygulanma, mağaza sayfası bağlantı hataları ve LOD pop-in sorunları da giderildi. Desteklenen tüm dillerdeki metin hataları da düzeltildi.\n\nBu yama, 30 Kasım'da yayınlanan büyük güncellemenin bir hafta sonra geliyor ve boyutu daha küçük olsa da görev akışını sağlayıcı niteliğiyle kritik öneme sahip.",
+    "etiketler": [
+     "#GrandTheftAutoVI",
+     "#RockstarGames",
+     "#Guncelleme"
+    ]
+   },
+   "en": {
+    "baslik": "Rumor: GTA 6: Patch 930.087.001 Fixes Mission Progress and Autosave Bugs",
+    "ozet": "Rockstar releases version 930.087.001 for GTA 6 on PS5 and Xbox Series X/S, addressing critical mission blockers in Fully Catered, Power Play, and The Cartel Heist alongside autosave improvements.",
+    "metin": "According to Eurogamer, this report has not been officially confirmed. Rockstar Games has deployed a new update for Grand Theft Auto VI. Version 930.087.001 began rolling out on December 8, 2026, for PlayStation 5 and Xbox Series X/S.\n\nThe patch primarily targets progression-blocking bugs in major missions. According to the official patch notes, fixes were applied to Fully Catered, Power Play, and The Cartel Heist. Specific issues resolved include the Fully Catered mission appearing twice and crashing on completion, the inability to photograph objectives or flip the whiteboard in Power Play, and missing explosive bags in the van after dying during The Cartel Heist.\n\nPersistent autosave issues, which prevented the feature from triggering correctly since launch, have also been improved. Additional fixes cover a heat haze graphics glitch, merged or invisible player models, getting stuck in Joey's Mod Shop, clipping through the map while using the in-game phone, incorrect Wanted level application, Store Page tile link errors, LOD popping, and text issues across all supported languages. This follows the major November 30th patch, focusing on stability for core gameplay loops.",
+    "etiketler": [
+     "#GrandTheftAutoVI",
+     "#RockstarGames",
+     "#Guncelleme"
+    ]
+   },
+   "fr": {
+    "baslik": "Rumeur : GTA 6 : Le patch 930.087.001 corrige les blocages de missions et l'autosave",
+    "ozet": "Rockstar déploie la version 930.087.001 sur PS5 et Xbox Series X/S, corrigeant les bugs bloquant les missions Fully Catered, Power Play et The Cartel Heist, tout en améliorant la sauvegarde automatique.",
+    "metin": "Selon Eurogamer, cette information n’a pas été confirmée officiellement. Rockstar Games a publié une nouvelle mise à jour pour Grand Theft Auto VI. La version 930.087.001 a commencé à être déployée le 8 décembre 2026 sur PlayStation 5 et Xbox Series X/S.\n\nCe patch cible principalement les bugs empêchant la progression dans les missions principales. Les notes officielles citent explicitement Fully Catered, Power Play et The Cartel Heist. Sont corrigés : l'apparition en double et le plantage de Fully Catered, l'impossibilité de photographier les objectifs ou de retourner le tableau blanc dans Power Play, et la disparition des sacs d'explosifs dans la fourgonnette après une mort dans The Cartel Heist.\n\nLes problèmes persistants de sauvegarde automatique, qui ne se déclenchait pas correctement depuis le lancement, ont également été améliorés. D'autres corrections incluent un bug graphique de mirage thermique, des modèles de joueur fusionnés ou invisibles, un blocage chez Joey's Mod Shop, du clipping à travers la carte avec le téléphone en jeu, une application incorrecte des niveaux de recherche, des liens erronés sur la page du magasin, du popping de LOD et des problèmes de texte dans toutes les langues supportées. Cette mise à jour fait suite au gros patch du 30 novembre.",
+    "etiketler": [
+     "#GrandTheftAutoVI",
+     "#RockstarGames",
+     "#Guncelleme"
+    ]
+   },
+   "es": {
+    "baslik": "Rumor: GTA 6: Parche 930.087.001 arregla progreso de misiones y guardado automático",
+    "ozet": "Rockstar lanza la versión 930.087.001 en PS5 y Xbox Series X/S corrigiendo bloqueos críticos en Fully Catered, Power Play y The Cartel Heist, además de mejorar el autoguardado.",
+    "metin": "Según Eurogamer, esta información aún no ha sido confirmada oficialmente. Rockstar Games ha desplegado una nueva actualización para Grand Theft Auto VI. La versión 930.087.001 comenzó a distribuirse el 8 de diciembre de 2026 en PlayStation 5 y Xbox Series X/S.\n\nEl parche se centra en errores que impedían avanzar en misiones clave. Según las notas oficiales, se corrigen Fully Catered, Power Play y The Cartel Heist. Entre los arreglos: Fully Catered aparecía duplicado y provocaba cierre al completarse; en Power Play no se podían fotografiar los objetivos ni girar la pizarra; en The Cartel Heist faltaban las bolsas de explosivos en la furgoneta tras morir.\n\nTambién se mejoran los problemas de autoguardado que no se activaba correctamente desde el lanzamiento. Otras correcciones incluyen un fallo gráfico de bruma térmica, modelos de jugador fusionados o invisibles, quedarse atascado en el taller de Joey, atravesar el mapa al usar el teléfono, niveles de búsqueda mal aplicados, enlaces incorrectos en la tienda, popping de LOD y errores de texto en todos los idiomas. Llega una semana después del gran parche del 30 de noviembre.",
+    "etiketler": [
+     "#GrandTheftAutoVI",
+     "#RockstarGames",
+     "#Guncelleme"
+    ]
+   },
+   "de": {
+    "baslik": "Gerücht: GTA 6: Patch 930.087.001 behebt Missionsblockaden und Autosave-Fehler",
+    "ozet": "Rockstar veröffentlicht Version 930.087.001 für PS5 und Xbox Series X/S, die kritische Bugs in Fully Catered, Power Play und The Cartel Heist sowie Autosave-Probleme löst.",
+    "metin": "Laut Eurogamer ist diese Meldung offiziell noch nicht bestätigt. Rockstar Games hat ein neues Update für Grand Theft Auto VI veröffentlicht. Version 930.087.001 wird seit dem 8. Dezember 2026 für PlayStation 5 und Xbox Series X/S ausgerollt.\n\nDer Patch behebt vor allem fortschrittsblockierende Fehler in Hauptmissionen. Die offiziellen Patchnotes nennen explizit Fully Catered, Power Play und The Cartel Heist. Behoben wurden: Doppelte Anzeige und Absturz bei Fully Catered, Unfähigkeit Ziele zu fotografieren oder Whiteboard zu drehen bei Power Play, fehlende Sprengstofftaschen im Van nach Tod in The Cartel Heist.\n\nAuch die seit Release bestehenden Autosave-Probleme wurden verbessert. Weitere Fixes: Heat-Haze-Grafikfehler, verschmolzene/unsichtbare Spielermodelle, Feststecken in Joey's Mod Shop, Clipping durch Map bei Telefonnutzung, fehlerhafte Fahndungsstufen, falsche Store-Links, LOD-Popping, Textfehler in allen Sprachen. Das Update folgt auf den großen Patch vom 30. November.",
+    "etiketler": [
+     "#GrandTheftAutoVI",
+     "#RockstarGames",
+     "#Guncelleme"
+    ]
+   },
+   "nl": {
+    "baslik": "Gerucht: GTA 6: Patch 930.087.001 lost missieblokkades en autosave-fouten op",
+    "ozet": "Rockstar brengt versie 930.087.001 uit op PS5 en Xbox Series X/S, die kritieke bugs in Fully Catered, Power Play en The Cartel Heist en autosave-problemen verhelpt.",
+    "metin": "Volgens Eurogamer is dit bericht nog niet officieel bevestigd. Rockstar Games heeft een nieuwe update voor Grand Theft Auto VI uitgerold. Versie 930.087.001 is sinds 8 december 2026 beschikbaar op PlayStation 5 en Xbox Series X/S.\n\nDe patch richt zich op bugs die de voortgang in hoofdmissies blokkeerden. De officiële patchnotities noemen expliciet Fully Catered, Power Play en The Cartel Heist. Opgelost: dubbele weergave en crash bij Fully Catered, onmogelijkheid doelen te fotograferen of whiteboard om te draaien bij Power Play, verdwenen explosieftassen in de bus na sterven in The Cartel Heist.\n\nOok de autosave-problemen die sinds release niet correct triggerden zijn verbeterd. Overige fixes: heat-haze grafische fout, samengevoegde/onzichtbare spelermodellen, vastlopen in Joey's Mod Shop, clipping door map bij telefoongebruik, verkeerde wanted-levels, foute Store-links, LOD-popping, tekstfouten in alle ondersteunde talen. Volgt op de grote patch van 30 november.",
+    "etiketler": [
+     "#GrandTheftAutoVI",
+     "#RockstarGames",
+     "#Guncelleme"
+    ]
+   },
+   "zh": {
+    "baslik": "传闻：GTA 6 推出 930.087.001 补丁 修复任务阻碍与自动存档问题",
+    "ozet": "Rockstar 于 12 月 8 日向 PS5 和 Xbox Series X/S 推送 930.087.001 更新，修正 Fully Catered、Power Play 与 The Cartel Heist 三大任务的进度阻断 Bug，并改善自动存档机制。",
+    "metin": "据 Eurogamer 报道，该消息尚未得到官方证实。Rockstar Games 于 2026 年 12 月 8 日面向 PlayStation 5 与 Xbox Series X/S 平台发布了 Grand Theft Auto VI 的 930.087.001 版本更新。\n\n本次补丁核心针对阻碍主线任务推进的严重 Bug。官方补丁说明明确点出 Fully Catered、Power Play 与 The Cartel Heist 三个任务：Fully Catered 修复任务列表重复显示及完成时崩溃；Power Play 解决无法拍摄目标物品与翻转白板的问题；The Cartel Heist 修正任务失败后货车中炸药包消失的缺陷。\n\n自游戏发售以来持续存在的自动存档触发异常亦获改善。此外还修复了热浪视觉特效异常、玩家模型重叠或隐形、在 Joey 改装店卡住、使用游戏内手机时穿模、通缉等级判定错误、商店页面链接失效、LOD 突然弹出以及全语言文本错误等问题。此更新距离 11 月 30 日大型补丁仅一周，虽体量较小但对核心流程稳定性至关重要。",
+    "etiketler": [
+     "#GrandTheftAutoVI",
+     "#RockstarGames",
+     "#Guncelleme"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "gta-6-yama-930-087-001-8-aralik-2026",
+   "teyit_turu": "tek_kaynak",
+   "resmi_url": "",
+   "teyit_zamani": "2026-12-08T13:13:16.071711+00:00",
+   "oyuncuya_fayda": "GTA 6 oyuncuları artık Fully Catered, Power Play ve The Cartel Heist görevlerinde ilerlemeyi engelleyen hatalarla karşılaşmayacak; otomatik kayıt sistemi de daha güvenilir hale getirildi.",
+   "hype": 3,
+   "dogrulanmamis": true,
+   "tek_kaynak": {
+    "ad": "Eurogamer",
+    "url": "https://www.eurogamer.net/grand-theft-auto-6-8th-december-patch-autosave-mission-fixes",
+    "iddia": "GTA 6's third big patch brings more autosave updates and critical mission fixes"
+   },
+   "senaryo_onarim": {
+    "tr": "sahne 4: PlayStation 5 alana sığmıyor, çıkarıldı; sahne 4: Xbox Series X/S alana sığmıyor, çıkarıldı; sahne 4: sayı kutusu (930.087.001) haber metninde yok ya da sığmıyor, çıkarıldı; sahne 4: sayı kutusu (8 Aralık) haber metninde yok ya da sığmıyor, çıkarıldı",
+    "en": "sahne 4: PlayStation 5 alana sığmıyor, çıkarıldı; sahne 4: Xbox Series X/S alana sığmıyor, çıkarıldı; sahne 4: sayı kutusu (930.087.001) haber metninde yok ya da sığmıyor, çıkarıldı; sahne 4: sayı kutusu (Dec 8) haber metninde yok ya da sığmıyor, çıkarıldı",
+    "fr": "sahne 4: PlayStation 5 alana sığmıyor, çıkarıldı; sahne 4: Xbox Series X/S alana sığmıyor, çıkarıldı; sahne 4: sayı kutusu (930.087.001) haber metninde yok ya da sığmıyor, çıkarıldı",
+    "es": "sahne 4: PlayStation 5 alana sığmıyor, çıkarıldı; sahne 4: Xbox Series X/S alana sığmıyor, çıkarıldı; sahne 4: sayı kutusu (930.087.001) haber metninde yok ya da sığmıyor, çıkarıldı"
+   },
+   "senaryo_atlanan": {
+    "tr": "Tek düzeltme sonrası: sahneler[3].veri: platform rozeti ya da sayı kutusu olmalı (ikisi birden boş)",
+    "en": "Tek düzeltme sonrası: sahneler[3].veri: platform rozeti ya da sayı kutusu olmalı (ikisi birden boş)",
+    "fr": "Tek düzeltme sonrası: sahneler[0].veri.baslik: 4 satıra taşıyor (en çok 3); sahneler[1].veri.baslik: 2 satıra taşıyor (en çok 1)",
+    "es": "Tek düzeltme sonrası: sahneler[0].veri.baslik: 4 satıra taşıyor (en çok 3); sahneler[1].veri.baslik: 2 satıra taşıyor (en çok 1)"
+   },
+   "eklenme": "2026-12-08T16:30:28.914371+03:00"
+  }
+ },
+ {
+  "id": "helldivers-2-dune-desert-legionnaires-warbond-15-aralik",
+  "oyun": "Helldivers 2",
+  "tarih": "2026-12-08",
+  "tur": "guncelleme",
+  "platform": [
+   "Xbox Series X|S"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Xbox Wire",
+    "url": "https://news.xbox.com/en-us/2026/12/08/helldivers-2-dune-legendary-warbond/"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Helldivers 2: Dune temalı Desert Legionnaires Warbond 15 Aralık'ta geliyor",
+    "ozet": "Xbox Wire, Helldivers 2'ye Dune evreninden esinlenen Efsanevi Warbond'un 15 Aralık'ta çıkacağını duyurdu.",
+    "metin": "Helldivers 2, Dune evreniyle iş birliği içinde Desert Legionnaires Efsanevi Warbond'unu 15 Aralık'ta Xbox Series X|S'e getiriyor. Xbox Wire'ın resmi duyurusuna göre Ministry of Defense bu paketi Super Destroyer'lara \"katlanarak\" ulaştırıyor.\n\nYeni paket CE-96 Lasgun birincil silahı, BOM-30 Stone Burner atomik madencilik cihazı ve DI-2 Shield Piercer Stratagem'i içeriyor. CQC-63 Crysknife bilekliğiyle çöl savaşçısı hissı veriliyor. PS-01 Interplanetary Soldier orta zırh ve PS-26 Death Commando hafif zırh seçenekleri, Conqueror's Mantle ve Herald of Death peleriniyle tamamlanıyor. Her iki zırh da Personal Shield pasifiyle korunuyor.\n\nSpice Gray desenli kaplama araçlardan Hellpod'lara kadar her şeye uygulanabiliyor. The Chosen One oyuncu unvanı ve Long Live the Fighters emote'u da paketin parçası. Aynı gün Wings of Annihilation Major Update de yayınlanacak.",
+    "etiketler": [
+     "#Helldivers2",
+     "#PlayStation",
+     "#Warbond"
+    ]
+   },
+   "en": {
+    "baslik": "Helldivers 2: Dune-themed Desert Legionnaires Warbond arrives December 15",
+    "ozet": "Xbox Wire announced the Dune-inspired Legendary Warbond launches December 15 for Helldivers 2.",
+    "metin": "Helldivers 2 brings the Dune-inspired Desert Legionnaires Legendary Warbond to Xbox Series X|S on December 15. According to Xbox Wire's official announcement, the Ministry of Defense is \"folding space\" to deliver this package to Super Destroyers.\n\nThe Warbond includes the CE-96 Lasgun primary weapon, BOM-30 Stone Burner atomic mining device, and DI-2 Shield Piercer Stratagem. The CQC-63 Crysknife marks veterans of desert warfare. Armor options feature the PS-01 Interplanetary Soldier medium armor and PS-26 Death Commando light armor, paired with Conqueror's Mantle and Herald of Death capes respectively. Both armor sets include the Personal Shield passive.\n\nThe Spice Gray pattern applies to vehicles and Hellpods alike. The Chosen One player title and Long Live the Fighters emote complete the set. The Wings of Annihilation Major Update launches the same day.",
+    "etiketler": [
+     "#Helldivers2",
+     "#PlayStation",
+     "#Warbond"
+    ]
+   },
+   "es": {
+    "baslik": "Helldivers 2: Warbond Desert Legionnaires inspirado en Dune llega el 15 de diciembre",
+    "ozet": "Xbox Wire anunció que el Warbond legendario inspirado en Dune se lanza el 15 de diciembre para Helldivers 2.",
+    "metin": "Helldivers 2 trae el Warbond Legendario Desert Legionnaires inspirado en Dune a Xbox Series X|S el 15 de diciembre. Según el anuncio oficial de Xbox Wire, el Ministerio de Defensa \"pliega el espacio\" para entregar este paquete a los Super Destroyers.\n\nEl Warbond incluye el arma principal CE-96 Lasgun, el dispositivo de minería atómica BOM-30 Stone Burner y la estratagema DI-2 Shield Piercer. El CQC-63 Crysknife marca a los veteranos de la guerra en el desierto. Las opciones de armadura incluyen la armadura media PS-01 Interplanetary Soldier y la ligera PS-26 Death Commando, acompañadas de las capas Conqueror's Mantle y Herald of Death respectivamente. Ambas armaduras incluyen el pasivo Escudo Personal.\n\nEl patrón Spice Gray se aplica a vehículos y Hellpods por igual. El título de jugador The Chosen One y el emote Long Live the Fighters completan el conjunto. La actualización mayor Wings of Annihilation se lanza el mismo día.",
+    "etiketler": [
+     "#Helldivers2",
+     "#PlayStation",
+     "#Warbond"
+    ]
+   },
+   "fr": {
+    "baslik": "Helldivers 2 : Le Warbond Desert Legionnaires inspiré de Dune arrive le 15 décembre",
+    "ozet": "Xbox Wire a annoncé que le Warbond légendaire inspiré de Dune sortira le 15 décembre pour Helldivers 2.",
+    "metin": "Helldivers 2 apporte le Warbond Légendaire Desert Legionnaires inspiré de Dune sur Xbox Series X|S le 15 décembre. Selon l'annonce officielle de Xbox Wire, le Ministère de la Défense \"plie l'espace\" pour livrer ce paquet aux Super Destroyers.\n\nLe Warbond inclut l'arme principale CE-96 Lasgun, le dispositif minier atomique BOM-30 Stone Burner et la stratagème DI-2 Shield Piercer. Le CQC-63 Crysknife marque les vétérans de la guerre du désert. Les options d'armure comprennent l'armure moyenne PS-01 Interplanetary Soldier et l'armure légère PS-26 Death Commando, accompagnées des capes Conqueror's Mantle et Herald of Death respectivement. Les deux ensembles d'armure incluent le passif Bouclier Personnel.\n\nLe motif Spice Gray s'applique aux véhicules et Hellpods. Le titre de joueur The Chosen One et l'emote Long Live the Fighters complètent l'ensemble. La mise à jour majeure Wings of Annihilation sort le même jour.",
+    "etiketler": [
+     "#Helldivers2",
+     "#PlayStation",
+     "#Warbond"
+    ]
+   },
+   "de": {
+    "baslik": "Helldivers 2: Dune-inspirierter Desert Legionnaires Warbond erscheint am 15. Dezember",
+    "ozet": "Xbox Wire kündigte an, dass der von Dune inspirierte legendäre Warbond am 15. Dezember für Helldivers 2 erscheint.",
+    "metin": "Helldivers 2 bringt den von Dune inspirierten Desert Legionnaires Legendary Warbond am 15. Dezember auf Xbox Series X|S. Laut der offiziellen Ankündigung von Xbox Wire \"faltet das Verteidigungsministerium den Raum\", um dieses Paket an die Super Destroyers zu liefern.\n\nDer Warbond enthält die CE-96 Lasgun Primärwaffe, das BOM-30 Stone Burner Atombergbaugerät und die DI-2 Shield Piercer Stratagem. Das CQC-63 Crysknife kennzeichnet Wüstenkriegsveteranen. Rüstungsoptionen umfassen die mittlere PS-01 Interplanetary Soldier Rüstung und die leichte PS-26 Death Commando Rüstung, kombiniert mit den Umhängen Conqueror's Mantle und Herald of Death. Beide Rüstungssets beinhalten den Personal Shield Passiv.\n\nDas Spice Gray Muster gilt für Fahrzeuge und Hellpods gleichermaßen. Der Spielertitel The Chosen One und die Emote Long Live the Fighters runden das Paket ab. Das Wings of Annihilation Major Update erscheint am selben Tag.",
+    "etiketler": [
+     "#Helldivers2",
+     "#PlayStation",
+     "#Warbond"
+    ]
+   },
+   "nl": {
+    "baslik": "Helldivers 2: Dune-geïnspireerde Desert Legionnaires Warbond komt 15 december",
+    "ozet": "Xbox Wire kondigde aan dat de van Dune geïnspireerde legendarische Warbond op 15 december voor Helldivers 2 uitkomt.",
+    "metin": "Helldivers 2 brengt de van Dune geïnspireerde Desert Legionnaires Legendary Warbond op 15 december naar Xbox Series X|S. Volgens de officiële aankondiging van Xbox Wire \"vouwt het Ministerie van Verdediging de ruimte\" om dit pakket aan de Super Destroyers te leveren.\n\nDe Warbond bevat het CE-96 Lasgun primaire wapen, het BOM-30 Stone Burner atoom-mijnbouwapparaat en de DI-2 Shield Piercer Stratagem. De CQC-63 Crysknife markeert woestijnoorlogsveteranen. Pantseropties omvatten de medium PS-01 Interplanetary Soldier pantser en de lichte PS-26 Death Commando pantser, gepaard met de mantels Conqueror's Mantle en Herald of Death. Beide pantsetsers bevatten de Personal Shield passive.\n\nHet Spice Gray patroon geldt voor voertuigen en Hellpods. De spelertitel The Chosen One en de emote Long Live the Fighters maken de set compleet. De Wings of Annihilation Major Update verschijnt op dezelfde dag.",
+    "etiketler": [
+     "#Helldivers2",
+     "#PlayStation",
+     "#Warbond"
+    ]
+   },
+   "zh": {
+    "baslik": "《Helldivers 2》联动《沙丘》主题Warbond将于12月15日上线",
+    "ozet": "Xbox Wire官方宣布《Helldivers 2》联动《沙丘》的传奇Warbond将于12月15日登陆Xbox Series X|S。",
+    "metin": "《Helldivers 2》将于12月15日推出联动《沙丘》宇宙的Desert Legionnaires传奇Warbond，登陆Xbox Series X|S平台。根据Xbox Wire官方公告，国防部将通过\"折叠空间\"方式将该内容包送达超级驱逐舰。\n\n新Warbond包含CE-96激光枪主武器、BOM-30 Stone Burner原子采矿装置和DI-2 Shield Piercer战略战术。CQC-63 Crysknife近战武器标志着沙漠战争老兵身份。护甲选择包括PS-01 Interplanetary Soldier中型护甲和PS-26 Death Commando轻型护甲，分别搭配Conqueror's Mantle和Herald of Death披风。两套护甲均包含个人护盾被动技能。\n\nSpice Gray涂装可应用于从载具到Hellpods的所有装备。玩家称号The Chosen One和Long Live the Fighters表情动作也是套装一部分。同一天还将推出Wings of Annihilation大型更新。",
+    "etiketler": [
+     "#Helldivers2",
+     "#PlayStation",
+     "#Warbond"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "helldivers-2-dune-desert-legionnaires-warbond-15-aralik",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://news.xbox.com/en-us/2026/12/08/helldivers-2-dune-legendary-warbond/",
+   "teyit_zamani": "2026-12-08T13:10:02.898475+00:00",
+   "oyuncuya_fayda": "15 Aralık'ta Dune temalı yeni silahlar, zırhlar, pelerler ve kosmetikler ile Wings of Annihilation büyük güncellemesi erişime açılıyor.",
+   "hype": 7,
+   "senaryo_atlanan": {
+    "en": "Tek düzeltme sonrası: sahneler[0].veri.vurgu[0]: başlıkta aynen geçen bir parça olmalı",
+    "fr": "Tek düzeltme sonrası: sahneler[1].veri.baslik: 2 satıra taşıyor (en çok 1)"
+   },
+   "eklenme": "2026-12-08T16:30:28.914371+03:00"
+  }
+ },
+ {
+  "id": "helldivers-2-wings-of-annihilation-guncelleme-8-aralik-2026",
+  "oyun": "Helldivers 2",
+  "tarih": "2026-12-08",
+  "tur": "guncelleme",
+  "platform": [],
+  "kaynaklar": [
+   {
+    "ad": "PlayStation Blog",
+    "url": "https://blog.playstation.com/2026/12/08/invasion-of-the-automatons-in-helldivers-2s-wings-of-annihilation-major-update-out-now/"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Helldivers 2 Wings of Annihilation güncellemesi 8 Aralık'ta çıktı",
+    "ozet": "Helldivers 2'nin Wings of Annihilation büyük güncellemesi 8 Aralık'ta yayınlandı.",
+    "metin": "Helldivers 2'nin Wings of Annihilation büyük güncellemesi 8 Aralık'ta çıktı. Güncelleme, üç Super Earth kontrollü gezegen üzerinde Automaton armadasının yer aldığı yeni bir savaş frontunu getiriyor. Oyuncular, Siege Cruisers, Autonomous Strafers, Cyborg Hounds ve Fleet Carriers gibi yeni Automaton tehditleriyle karşı karşıya kalıyor.\n\nYeni Planetary Defense Cannon'larıyla Filo Gemilerini düşürebilir ve megacities'i özgürleştirebilirsiniz. Ayrıca yeni terminal minioyunları, Combat Belt'ler ve Helldivers 2 x Dune Desert Legionnaires Legendary Warbond içeriği eklendi. Warbond 15 Aralık'ta çıkıyor ve CE-96 Lasgun, BOM-30 Stone Burner ve DI-2 Shield Piercer gibi yeni silah ve stratageme içeriyor.\n\nBu güncelleme, oyunculara geniş haritalar, yeni düşman türleri ve stratejik araçlarla daha yoğun bir savaş deneyimi sunuyor.",
+    "etiketler": [
+     "#Helldivers2",
+     "#PlayStation",
+     "#Guncelleme"
+    ]
+   },
+   "en": {
+    "baslik": "Helldivers 2 Wings of Annihilation update out now on December 8",
+    "ozet": "The Helldivers 2 Wings of Annihilation major update was released on December 8.",
+    "metin": "The Helldivers 2 Wings of Annihilation major update is out now on December 8. The update brings a new battlefront with massive Automaton armadas over three Super Earth controlled planets. Players will face new threats such as Siege Cruisers, Autonomous Strafers, Cyborg Hounds, and Fleet Carriers.\n\nNew Planetary Defense Cannons allow players to take down Fleet Carriers and liberate megacities. The update also adds seven new terminal minigames, Combat Belts, and the Helldivers 2 x Dune Desert Legionnaires Legendary Warbond. The Warbond releases on December 15 and includes new weapons and stratagems like the CE-96 Lasgun, BOM-30 Stone Burner, and DI-2 Shield Piercer.\n\nThis update offers players larger maps, new enemy types, and strategic tools for a more intense combat experience.",
+    "etiketler": [
+     "#Helldivers2",
+     "#PlayStation",
+     "#Guncelleme"
+    ]
+   },
+   "fr": {
+    "baslik": "La mise à jour Wings of Annihilation de Helldivers 2 est sortie le 8 décembre",
+    "ozet": "La mise à jour majeure Wings of Annihilation de Helldivers 2 est sortie le 8 décembre.",
+    "metin": "La mise à jour majeure Wings of Annihilation de Helldivers 2 est sortie le 8 décembre. Cette mise à jour introduit un nouveau front de bataille avec d'immenses armadas d'Automatons au-dessus de trois planètes contrôlées par la Super Terre. Les joueurs devront faire face à de nouvelles menaces telles que les Siege Cruisers, Autonomous Strafers, Cyborg Hounds et Fleet Carriers.\n\nLes nouveaux Canon de Défense Planétaire permettent de détruire les Fleet Carriers et de libérer les mégacités. La mise à jour ajoute également sept nouveaux mini-jeux de terminal, des Ceintures de Combat et le Warbond légendaire Helldivers 2 x Dune Desert Legionnaires. Le Warbond sortira le 15 décembre et inclura de nouvelles armes et stratagèmes comme le CE-96 Lasgun, le BOM-30 Stone Burner et le DI-2 Shield Piercer.\n\nCette mise à jour offre aux joueurs des cartes plus vastes, de nouveaux types d'ennemis et des outils stratégiques pour une expérience de combat plus intense.",
+    "etiketler": [
+     "#Helldivers2",
+     "#PlayStation",
+     "#Guncelleme"
+    ]
+   },
+   "es": {
+    "baslik": "La actualización Wings of Annihilation de Helldivers 2 ya está disponible desde el 8 de diciembre",
+    "ozet": "La actualización importante Wings of Annihilation de Helldivers 2 se lanzó el 8 de diciembre.",
+    "metin": "La actualización importante Wings of Annihilation de Helldivers 2 ya está disponible desde el 8 de diciembre. La actualización trae un nuevo frente de batalla con enormes armadas de Automatons sobre tres planetas controlados por la Super Tierra. Los jugadores enfrentarán nuevas amenazas como Siege Cruisers, Autonomous Strafers, Cyborg Hounds y Fleet Carriers.\n\nLos nuevos Cañones de Defensa Planetaria permiten derribar Fleet Carriers y liberar megaciudades. La actualización también añade siete nuevos minijuegos de terminal, Cinturones de Combate y el Warbond legendario Helldivers 2 x Dune Desert Legionnaires. El Warbond se lanzará el 15 de diciembre e incluirá nuevas armas y estratagemas como el CE-96 Lasgun, el BOM-30 Stone Burner y el DI-2 Shield Piercer.\n\nEsta actualización ofrece a los jugadores mapas más grandes, nuevos tipos de enemigos y herramientas estratégicas para una experiencia de combate más intensa.",
+    "etiketler": [
+     "#Helldivers2",
+     "#PlayStation",
+     "#Guncelleme"
+    ]
+   },
+   "de": {
+    "baslik": "Helldivers 2 Wings of Annihilation Update ist ab dem 8. Dezember verfügbar",
+    "ozet": "Das große Wings of Annihilation-Update für Helldivers 2 wurde am 8. Dezember veröffentlicht.",
+    "metin": "Das große Wings of Annihilation-Update für Helldivers 2 ist ab dem 8. Dezember verfügbar. Das Update bringt eine neue Schlachtfront mit riesigen Automaton-Armadas über drei von der Super Erde kontrollierten Planeten. Die Spieler werden sich neuen Bedrohungen wie Siege Cruisers, Autonomous Strafers, Cyborg Hounds und Fleet Carriers stellen müssen.\n\nDie neuen Planetary Defense Cannons ermöglichen es, Fleet Carriers zu zerstören und Megastädte zu befreien. Das Update fügt außerdem sieben neue Terminal-Minispiele, Combat Belts und den legendären Warbond Helldivers 2 x Dune Desert Legionnaires hinzu.\n\nDer Warbond erscheint am 15. Dezember und umfasst neue Waffen und Stratageme wie die CE-96 Lasgun, den BOM-30 Stone Burner und den DI-2 Shield Piercer. Dieses Update bietet den Spielern größere Karten, neue Gegnertypen und strategische Werkzeuge für ein intensiveres Kampferlebnis.",
+    "etiketler": [
+     "#Helldivers2",
+     "#PlayStation",
+     "#Guncelleme"
+    ]
+   },
+   "nl": {
+    "baslik": "Helldivers 2 Wings of Annihilation update is vanaf 8 december beschikbaar",
+    "ozet": "Het grote Wings of Annihilation-update voor Helldivers 2 is uitgebracht op 8 december.",
+    "metin": "Het grote Wings of Annihilation-update voor Helldivers 2 is vanaf 8 december beschikbaar. Het update brengt een nieuw strijdfront met enorme Automaton-armada's boven drie door de Super Aarde gecontroleerde planeten. Spelers zullen zich moeten stellen aan nieuwe bedreigingen zoals Siege Cruisers, Autonomous Strafers, Cyborg Hounds en Fleet Carriers.\n\nDe nieuwe Planetary Defense Cannons maken het mogelijk om Fleet Carriers neer te halen en megasteden te bevrijden. Het update voegt ook zeven nieuwe terminal-minigames, Combat Belts en de legendarische Warbond Helldivers 2 x Dune Desert Legionnaires toe.\n\nDe Warbond verschijnt op 15 december en omvat nieuwe wapens en strategieën zoals de CE-96 Lasgun, de BOM-30 Stone Burner en de DI-2 Shield Piercer. Dit update biedt spelers grotere kaarten, nieuwe vijandtypen en strategische tools voor een intensiever gevechtservaring.",
+    "etiketler": [
+     "#Helldivers2",
+     "#PlayStation",
+     "#Guncelleme"
+    ]
+   },
+   "zh": {
+    "baslik": "Helldivers 2 毁灭之翼重大更新12月8日上线",
+    "ozet": "Helldivers 2 毁灭之翼重大更新于12月8日发布。",
+    "metin": "Helldivers 2 的毁灭之翼重大更新于12月8日上线。 此次更新引入了三个超级地球控制星球上空的庞大自动机舰队，开辟了新的战斗前线。 玩家将面对围攻巡洋舰、自动扫射机、赛博猎犬和舰队航空母舰等新威胁。\n\n新的行星防御炮可用于摧毁舰队航空母舰并解放大城市。 更新还新增了七个终端小游戏、战斗腰带以及《Helldivers 2 x 沙丘 沙漠军团传奇战斗通行证》。\n\n战斗通行证将于12月15日推出，包含CE-96激光步枪、BOM-30石燃烧器和DI-2盾牌穿刺器等新武器和战术。 此次更新为玩家提供更大地图、新敌人类型和战略工具，带来更激烈的战斗体验。",
+    "etiketler": [
+     "#Helldivers2",
+     "#PlayStation",
+     "#Guncelleme"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "helldivers-2-wings-of-annihilation-guncelleme-8-aralik-2026",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://blog.playstation.com/2026/12/08/invasion-of-the-automatons-in-helldivers-2s-wings-of-annihilation-major-update-out-now/",
+   "teyit_zamani": "2026-12-08T13:10:02.898475+00:00",
+   "oyuncuya_fayda": "Yeni harita, düşman ve silah içeriğiyle genişletilmiş savaş deneyimi",
+   "hype": 3,
+   "platform_cikarilan": [
+    "PlayStation 5",
+    "PC"
+   ],
+   "senaryo_onarim": {
+    "tr": "sahne 3: alt_kart.alt ölçüye uymuyor, \"CTRL+A GAME\" kullanıldı; sahne 3: PlayStation 5 haberin platformlarında yok, çıkarıldı; sahne 3: PC haberin platformlarında yok, çıkarıldı",
+    "en": "sahne 3: alt_kart.alt ölçüye uymuyor, \"CTRL+A GAME\" kullanıldı; sahne 3: PlayStation 5 haberin platformlarında yok, çıkarıldı; sahne 3: PC haberin platformlarında yok, çıkarıldı; sahne 4: alt_kart.alt ölçüye uymuyor, \"CTRL+A GAME\" kullanıldı",
+    "fr": "sahne 3: alt_kart.alt ölçüye uymuyor, \"CTRL+A GAME\" kullanıldı; sahne 3: PlayStation 5 haberin platformlarında yok, çıkarıldı; sahne 3: PC haberin platformlarında yok, çıkarıldı; sahne 4: alt_kart.alt ölçüye uymuyor, \"CTRL+A GAME\" kullanıldı",
+    "es": "sahne 3: alt_kart.alt ölçüye uymuyor, \"CTRL+A GAME\" kullanıldı; sahne 3: PlayStation 5 haberin platformlarında yok, çıkarıldı; sahne 3: PC haberin platformlarında yok, çıkarıldı; sahne 4: alt_kart.alt ölçüye uymuyor, \"CTRL+A GAME\" kullanıldı; sahne 5: alt_kart.baslik ölçüye uymuyor, \"HELLDIVERS 2\" kullanıldı"
+   },
+   "senaryo_atlanan": {
+    "tr": "Düzeltme hakkı kalmadı: sahneler[0].veri.vurgu[0]: başlıkta aynen geçen bir parça olmalı; sahneler[0].veri.vurgu[1]: başlıkta aynen geçen bir parça olmalı; sahneler[2].anlatim: \"5\" sayısı haber metninde yok; sahneler[2].veri: platform rozeti ya da sayı kutusu olmalı (ikisi birden boş); sahneler[2].veri.not: \"5\" sayısı haber metninde yok",
+    "en": "Düzeltme hakkı kalmadı: sahneler[0].veri.vurgu[0]: başlıkta aynen geçen bir parça olmalı; sahneler[0].veri.vurgu[1]: başlıkta aynen geçen bir parça olmalı; sahneler[2].anlatim: \"5\" sayısı haber metninde yok; sahneler[2].veri: platform rozeti ya da sayı kutusu olmalı (ikisi birden boş); sahneler[2].veri.not: \"5\" sayısı haber metninde yok; sahneler[3].anlatim: \"1\" sayısı haber metninde yok",
+    "fr": "Düzeltme hakkı kalmadı: sahneler[0].veri.vurgu[0]: başlıkta aynen geçen bir parça olmalı; sahneler[0].veri.vurgu[1]: başlıkta aynen geçen bir parça olmalı; sahneler[2].anlatim: \"5\" sayısı haber metninde yok; sahneler[2].veri: platform rozeti ya da sayı kutusu olmalı (ikisi birden boş); sahneler[2].veri.not: \"5\" sayısı haber metninde yok; sahneler[3].anlatim: \"1\" sayısı haber metninde yok",
+    "es": "Düzeltme hakkı kalmadı: sahneler[0].veri.vurgu[0]: başlıkta aynen geçen bir parça olmalı; sahneler[0].veri.vurgu[1]: başlıkta aynen geçen bir parça olmalı; sahneler[2].anlatim: \"5\" sayısı haber metninde yok; sahneler[2].veri: platform rozeti ya da sayı kutusu olmalı (ikisi birden boş); sahneler[2].veri.not: \"5\" sayısı haber metninde yok; sahneler[3].anlatim: \"1\" sayısı haber metninde yok"
+   },
+   "eklenme": "2026-12-08T16:30:28.914371+03:00"
+  }
+ },
+ {
   "id": "jurassic-world-evolution-3-sanctuary-expansion-update-1-6-8-aralik-2026",
   "oyun": "Jurassic World Evolution 3",
   "tarih": "2026-12-08",

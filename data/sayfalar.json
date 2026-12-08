@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"d6d79d274694",
+"37bf708e40c4",
 "2026-12-08"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"acfc97667972",
+"5b4d785ad74e",
 "2026-12-08"
 ],
 "de/spiele/apex-legends.html": [
@@ -192,15 +192,19 @@
 "2026-11-16"
 ],
 "de/spiele/gta-6.html": [
-"5025771b3c46",
-"2026-11-27"
+"54d6d5b810b3",
+"2026-12-08"
 ],
 "de/spiele/halo-campaign-evolved.html": [
 "ff6b0763dbf6",
 "2026-11-16"
 ],
+"de/spiele/helldivers-2.html": [
+"c57cccda3e2a",
+"2026-12-08"
+],
 "de/spiele/index.html": [
-"048902d1150b",
+"85dca0f4ed89",
 "2026-12-08"
 ],
 "de/spiele/knight-online.html": [
@@ -340,11 +344,11 @@
 "2026-11-30"
 ],
 "de/thema/gtavi.html": [
-"dfb0eed1965b",
-"2026-12-01"
+"677dfd165e6a",
+"2026-12-08"
 ],
 "de/thema/guncelleme.html": [
-"f4dba8796bcd",
+"6560c34bdbb3",
 "2026-12-08"
 ],
 "de/thema/mobil.html": [
@@ -376,7 +380,11 @@
 "2026-12-04"
 ],
 "de/thema/playstation.html": [
-"c140cffe2d90",
+"e292d1ef294a",
+"2026-12-08"
+],
+"de/thema/playstation5.html": [
+"b080a79176a2",
 "2026-12-08"
 ],
 "de/thema/ps5.html": [
@@ -388,8 +396,8 @@
 "2026-11-22"
 ],
 "de/thema/rockstargames.html": [
-"8545f63117c8",
-"2026-11-27"
+"460581f14177",
+"2026-12-08"
 ],
 "de/thema/steam.html": [
 "47b47829f255",
@@ -412,7 +420,7 @@
 "2026-12-08"
 ],
 "de/thema/tur-guncelleme.html": [
-"0f5f2db537b5",
+"e790c211c24a",
 "2026-12-08"
 ],
 "de/thema/tur-haber.html": [
@@ -460,7 +468,7 @@
 "2026-11-30"
 ],
 "de/thema/xboxseriesxs.html": [
-"51398080fc92",
+"12f690fa0ced",
 "2026-12-08"
 ],
 "de/ueber-uns.html": [
@@ -488,7 +496,7 @@
 "2026-12-08"
 ],
 "en/game-news.html": [
-"1b1da2c1bfa2",
+"c8fdd9a7b8b0",
 "2026-12-08"
 ],
 "en/game/apex-legends.html": [
@@ -560,15 +568,19 @@
 "2026-11-16"
 ],
 "en/game/gta-6.html": [
-"9046bce3f1ab",
-"2026-11-27"
+"b6a00127243a",
+"2026-12-08"
 ],
 "en/game/halo-campaign-evolved.html": [
 "e76688b3dd58",
 "2026-11-16"
 ],
+"en/game/helldivers-2.html": [
+"d471535cb169",
+"2026-12-08"
+],
 "en/game/index.html": [
-"e26dece13713",
+"dd12e1e1b972",
 "2026-12-08"
 ],
 "en/game/knight-online.html": [
@@ -744,7 +756,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"8add64589ad0",
+"7ba5bb5956e7",
 "2026-12-08"
 ],
 "en/languages.html": [
@@ -812,11 +824,11 @@
 "2026-11-30"
 ],
 "en/tag/gtavi.html": [
-"33a38c980c0d",
-"2026-12-01"
+"24e35a0a7d5a",
+"2026-12-08"
 ],
 "en/tag/guncelleme.html": [
-"189063ae9e18",
+"3387d9c47659",
 "2026-12-08"
 ],
 "en/tag/mobil.html": [
@@ -848,7 +860,11 @@
 "2026-12-04"
 ],
 "en/tag/playstation.html": [
-"71c0abc9c1dc",
+"af07b101ccf5",
+"2026-12-08"
+],
+"en/tag/playstation5.html": [
+"bd6fd762dead",
 "2026-12-08"
 ],
 "en/tag/ps5.html": [
@@ -860,8 +876,8 @@
 "2026-11-22"
 ],
 "en/tag/rockstargames.html": [
-"489694d9f7dd",
-"2026-11-27"
+"614865d912f3",
+"2026-12-08"
 ],
 "en/tag/steam.html": [
 "331c8a0a44e4",
@@ -884,7 +900,7 @@
 "2026-12-08"
 ],
 "en/tag/tur-guncelleme.html": [
-"277e0f8be80f",
+"4a66009cf616",
 "2026-12-08"
 ],
 "en/tag/tur-haber.html": [
@@ -932,7 +948,7 @@
 "2026-12-01"
 ],
 "en/tag/xboxseriesxs.html": [
-"333ccd656cd2",
+"270a13c110c7",
 "2026-12-08"
 ],
 "es/about.html": [
@@ -1024,7 +1040,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"4b349e1c2b30",
+"451b01e14ce7",
 "2026-12-08"
 ],
 "es/juego/apex-legends.html": [
@@ -1096,15 +1112,19 @@
 "2026-11-16"
 ],
 "es/juego/gta-6.html": [
-"bd4814e79d60",
-"2026-11-27"
+"7e8a028e95df",
+"2026-12-08"
 ],
 "es/juego/halo-campaign-evolved.html": [
 "bd754c71d475",
 "2026-11-16"
 ],
+"es/juego/helldivers-2.html": [
+"89338ae7aaa5",
+"2026-12-08"
+],
 "es/juego/index.html": [
-"6fcd8349a1f2",
+"648e644bb0b8",
 "2026-12-08"
 ],
 "es/juego/knight-online.html": [
@@ -1212,7 +1232,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"524d413a0ae4",
+"6b90535feb39",
 "2026-12-08"
 ],
 "es/ofertas.html": [
@@ -1272,11 +1292,11 @@
 "2026-11-30"
 ],
 "es/tema/gtavi.html": [
-"37ee92dd84a1",
-"2026-12-01"
+"8229aa14d380",
+"2026-12-08"
 ],
 "es/tema/guncelleme.html": [
-"b11b1d4419ec",
+"57410867ec67",
 "2026-12-08"
 ],
 "es/tema/mobil.html": [
@@ -1308,7 +1328,11 @@
 "2026-12-04"
 ],
 "es/tema/playstation.html": [
-"d87d78c9ed2c",
+"41b79b09035d",
+"2026-12-08"
+],
+"es/tema/playstation5.html": [
+"5d588e9aef8d",
 "2026-12-08"
 ],
 "es/tema/ps5.html": [
@@ -1320,8 +1344,8 @@
 "2026-11-22"
 ],
 "es/tema/rockstargames.html": [
-"68ff7396bf13",
-"2026-11-27"
+"ab7d723fbdbb",
+"2026-12-08"
 ],
 "es/tema/steam.html": [
 "1b55bd8297f3",
@@ -1344,7 +1368,7 @@
 "2026-12-08"
 ],
 "es/tema/tur-guncelleme.html": [
-"3e892e3de9f8",
+"b1035dfecf2e",
 "2026-12-08"
 ],
 "es/tema/tur-haber.html": [
@@ -1392,7 +1416,7 @@
 "2026-12-01"
 ],
 "es/tema/xboxseriesxs.html": [
-"b2d70882cfd9",
+"8242b6a9dabc",
 "2026-12-08"
 ],
 "etiket/aion2.html": [
@@ -1436,11 +1460,11 @@
 "2026-11-30"
 ],
 "etiket/gtavi.html": [
-"c2af80147bd2",
-"2026-12-01"
+"9ed8d5c14481",
+"2026-12-08"
 ],
 "etiket/guncelleme.html": [
-"cf371218035e",
+"adf676e1bbe3",
 "2026-12-08"
 ],
 "etiket/mobil.html": [
@@ -1472,7 +1496,11 @@
 "2026-12-04"
 ],
 "etiket/playstation.html": [
-"2608ea886714",
+"43dc15d59897",
+"2026-12-08"
+],
+"etiket/playstation5.html": [
+"eb5ae688f6c4",
 "2026-12-08"
 ],
 "etiket/ps5.html": [
@@ -1484,8 +1512,8 @@
 "2026-11-22"
 ],
 "etiket/rockstargames.html": [
-"dc41904fe6e1",
-"2026-11-27"
+"c67f1ac5b626",
+"2026-12-08"
 ],
 "etiket/steam.html": [
 "38630254b77d",
@@ -1508,7 +1536,7 @@
 "2026-12-08"
 ],
 "etiket/tur-guncelleme.html": [
-"b96162532d72",
+"d1a429dbdd96",
 "2026-12-08"
 ],
 "etiket/tur-haber.html": [
@@ -1556,7 +1584,7 @@
 "2026-12-01"
 ],
 "etiket/xboxseriesxs.html": [
-"c84922e7309a",
+"4e8064b679f4",
 "2026-12-08"
 ],
 "fr/about.html": [
@@ -1564,7 +1592,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"d8e85fc1e8ca",
+"2703e095a6f7",
 "2026-12-08"
 ],
 "fr/calendrier-sorties.html": [
@@ -1652,7 +1680,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"808482169c04",
+"597ea4bbc74d",
 "2026-12-08"
 ],
 "fr/jeu/apex-legends.html": [
@@ -1724,15 +1752,19 @@
 "2026-11-16"
 ],
 "fr/jeu/gta-6.html": [
-"6dfa9220d04d",
-"2026-11-27"
+"49729d1a0788",
+"2026-12-08"
 ],
 "fr/jeu/halo-campaign-evolved.html": [
 "1827540b956b",
 "2026-11-16"
 ],
+"fr/jeu/helldivers-2.html": [
+"da610349dc92",
+"2026-12-08"
+],
 "fr/jeu/index.html": [
-"b8cd432e5c2f",
+"e4a51d97e510",
 "2026-12-08"
 ],
 "fr/jeu/knight-online.html": [
@@ -1896,11 +1928,11 @@
 "2026-11-30"
 ],
 "fr/sujet/gtavi.html": [
-"56076992cb10",
-"2026-12-01"
+"337440e70c13",
+"2026-12-08"
 ],
 "fr/sujet/guncelleme.html": [
-"7f9e3387ce42",
+"3146c557a56d",
 "2026-12-08"
 ],
 "fr/sujet/mobil.html": [
@@ -1932,7 +1964,11 @@
 "2026-12-04"
 ],
 "fr/sujet/playstation.html": [
-"2efac9ed281d",
+"6d10d49cf90b",
+"2026-12-08"
+],
+"fr/sujet/playstation5.html": [
+"2171fa1664c3",
 "2026-12-08"
 ],
 "fr/sujet/ps5.html": [
@@ -1944,8 +1980,8 @@
 "2026-11-22"
 ],
 "fr/sujet/rockstargames.html": [
-"cdc6548e417c",
-"2026-11-27"
+"b90560327597",
+"2026-12-08"
 ],
 "fr/sujet/steam.html": [
 "2183319dfdb4",
@@ -1968,7 +2004,7 @@
 "2026-12-08"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"680b63799046",
+"2207714aa439",
 "2026-12-08"
 ],
 "fr/sujet/tur-haber.html": [
@@ -2016,7 +2052,7 @@
 "2026-11-30"
 ],
 "fr/sujet/xboxseriesxs.html": [
-"04a3fd531943",
+"df5c46cc1e86",
 "2026-12-08"
 ],
 "gizlilik.html": [
@@ -2056,7 +2092,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"1baa48d38003",
+"c719a3eacf42",
 "2026-12-08"
 ],
 "indirimler.html": [
@@ -2076,7 +2112,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"ce8a7dd94297",
+"c649de3297b6",
 "2026-12-08"
 ],
 "nl/games/apex-legends.html": [
@@ -2148,15 +2184,19 @@
 "2026-11-16"
 ],
 "nl/games/gta-6.html": [
-"f53c6c6030c2",
-"2026-11-27"
+"fb4b95b43397",
+"2026-12-08"
 ],
 "nl/games/halo-campaign-evolved.html": [
 "7e095e0436cc",
 "2026-11-16"
 ],
+"nl/games/helldivers-2.html": [
+"de65fed4970a",
+"2026-12-08"
+],
 "nl/games/index.html": [
-"74209e1da1a1",
+"7d56eec918f6",
 "2026-12-08"
 ],
 "nl/games/knight-online.html": [
@@ -2336,7 +2376,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"e61254df620b",
+"a54db07b8c23",
 "2026-12-08"
 ],
 "nl/nieuws.html": [
@@ -2384,11 +2424,11 @@
 "2026-11-30"
 ],
 "nl/onderwerp/gtavi.html": [
-"f0148fc2b5f2",
-"2026-12-01"
+"b158fae2eb96",
+"2026-12-08"
 ],
 "nl/onderwerp/guncelleme.html": [
-"691a9160146c",
+"922cbf5f94c3",
 "2026-12-08"
 ],
 "nl/onderwerp/mobil.html": [
@@ -2420,7 +2460,11 @@
 "2026-12-04"
 ],
 "nl/onderwerp/playstation.html": [
-"7663fed31852",
+"eeea33306d00",
+"2026-12-08"
+],
+"nl/onderwerp/playstation5.html": [
+"ebb7814ea30e",
 "2026-12-08"
 ],
 "nl/onderwerp/ps5.html": [
@@ -2432,8 +2476,8 @@
 "2026-11-22"
 ],
 "nl/onderwerp/rockstargames.html": [
-"f4e16326ba6e",
-"2026-11-27"
+"aa5feb70ddc0",
+"2026-12-08"
 ],
 "nl/onderwerp/steam.html": [
 "b7bdf7ca3be3",
@@ -2456,7 +2500,7 @@
 "2026-12-08"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"69df49193334",
+"7181619320f2",
 "2026-12-08"
 ],
 "nl/onderwerp/tur-haber.html": [
@@ -2504,7 +2548,7 @@
 "2026-11-30"
 ],
 "nl/onderwerp/xboxseriesxs.html": [
-"a23d9fe7d004",
+"e3905b811bdb",
 "2026-12-08"
 ],
 "nl/over-ons.html": [
@@ -2528,7 +2572,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"1342e96aee2f",
+"4e2aa999595b",
 "2026-12-08"
 ],
 "oyun/apex-legends.html": [
@@ -2600,15 +2644,19 @@
 "2026-11-16"
 ],
 "oyun/gta-6.html": [
-"c26b4a68b978",
-"2026-11-27"
+"8b58990e4ba3",
+"2026-12-08"
 ],
 "oyun/halo-campaign-evolved.html": [
 "0ea61809a45b",
 "2026-11-16"
 ],
+"oyun/helldivers-2.html": [
+"2a004bc79146",
+"2026-12-08"
+],
 "oyun/index.html": [
-"18d73353b8c3",
+"403cfe4cd8c7",
 "2026-12-08"
 ],
 "oyun/knight-online.html": [
@@ -2928,11 +2976,11 @@
 "2026-11-30"
 ],
 "zh/huati/gtavi.html": [
-"b6d15c4cb556",
-"2026-12-01"
+"fc4755bdd47d",
+"2026-12-08"
 ],
 "zh/huati/guncelleme.html": [
-"8cfa3d3a2edf",
+"6bf5f1489ed0",
 "2026-12-08"
 ],
 "zh/huati/mobil.html": [
@@ -2964,7 +3012,11 @@
 "2026-12-04"
 ],
 "zh/huati/playstation.html": [
-"6987fca70fa1",
+"62b3e072ed34",
+"2026-12-08"
+],
+"zh/huati/playstation5.html": [
+"9f73a21b3dca",
 "2026-12-08"
 ],
 "zh/huati/ps5.html": [
@@ -2976,8 +3028,8 @@
 "2026-11-22"
 ],
 "zh/huati/rockstargames.html": [
-"102258190a65",
-"2026-11-27"
+"635867bfebd4",
+"2026-12-08"
 ],
 "zh/huati/steam.html": [
 "c129f10ea3e8",
@@ -3000,7 +3052,7 @@
 "2026-12-08"
 ],
 "zh/huati/tur-guncelleme.html": [
-"c56a5873fe3e",
+"9c1cb10eef0a",
 "2026-12-08"
 ],
 "zh/huati/tur-haber.html": [
@@ -3048,11 +3100,11 @@
 "2026-11-30"
 ],
 "zh/huati/xboxseriesxs.html": [
-"2e2654b6fd65",
+"29c02f273a70",
 "2026-12-08"
 ],
 "zh/index.html": [
-"2257e3f51b66",
+"91bdef7e9637",
 "2026-12-08"
 ],
 "zh/laiyuan.html": [
@@ -3076,7 +3128,7 @@
 "2026-12-07"
 ],
 "zh/youxi-xinwen.html": [
-"e8d0df003382",
+"177f53e67020",
 "2026-12-08"
 ],
 "zh/youxi/apex-legends.html": [
@@ -3148,15 +3200,19 @@
 "2026-11-16"
 ],
 "zh/youxi/gta-6.html": [
-"f9e23ff746fc",
-"2026-11-27"
+"e53b6d9c7d11",
+"2026-12-08"
 ],
 "zh/youxi/halo-campaign-evolved.html": [
 "afe09e3607c9",
 "2026-11-16"
 ],
+"zh/youxi/helldivers-2.html": [
+"6adfe15bd0da",
+"2026-12-08"
+],
 "zh/youxi/index.html": [
-"4e19a0a5141a",
+"82c40cdc5d1b",
 "2026-12-08"
 ],
 "zh/youxi/knight-online.html": [

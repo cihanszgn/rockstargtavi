@@ -1,0 +1,118 @@
+{
+ "id": "helldivers-2-dune-desert-legionnaires-warbond-15-aralik",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Dune temalı Warbond 15 Aralık'ta Xbox'a geliyor.",
+   "veri": {
+    "ust_etiket": "YENİ WARBOND",
+    "baslik": "Dune Warbond 15 Aralık'ta Geliyor",
+    "vurgu": [
+     "15 Aralık",
+     "Dune Warbond"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "YENİ İÇERİK",
+    "alt": "Helldivers 2 Desert Legionnaires"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "CE-96 Lasgun, BOM-30 Stone Burner ve DI-2 Shield Piercer ekleniyor.",
+   "veri": {
+    "baslik": "YENİ SİLAHLAR VE STRATEJİ",
+    "maddeler": [
+     {
+      "metin": "CE-96 Lasgun odaklı enerji şarjı"
+     },
+     {
+      "metin": "BOM-30 Stone Burner atomik cihaz"
+     },
+     {
+      "metin": "DI-2 Shield Piercer füzeli stratagem"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "SİLAH LİSTESİ",
+    "alt": "Üç yeni saldırı aracı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "İki zırh seti ve pelerler Personal Shield koruması veriyor.",
+   "veri": {
+    "baslik": "ZIRH VE KOZMETİK",
+    "maddeler": [
+     {
+      "metin": "PS-01 Interplanetary Soldier orta zırh"
+     },
+     {
+      "metin": "PS-26 Death Commando hafif zırh"
+     },
+     {
+      "metin": "Her ikisi de Personal Shield pasifi"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "KORUMA SETLERİ",
+    "alt": "Kalkanlı zırh seçenekleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Aynı gün Wings of Annihilation büyük güncellemesi de çıkıyor.",
+   "veri": {
+    "etiket": "ÇIKIŞ TARİHİ",
+    "tarih": "15 Aralık",
+    "not": "Wings of Annihilation Major Update aynı gün"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "15 ARALIK",
+    "alt": "Warbond + Major Update"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Hangi zırh setini ilk alacaksınız? Tamamı sitemizde, Control A Game'de.",
+   "veri": {
+    "cagri": "Hangi zırh setini ilk alacaksınız?",
+    "alt": "Tamamı sitemizde, Control A Game'de."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Detaylar sitemizde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

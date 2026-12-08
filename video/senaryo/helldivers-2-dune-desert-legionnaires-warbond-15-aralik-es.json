@@ -1,0 +1,118 @@
+{
+ "id": "helldivers-2-dune-desert-legionnaires-warbond-15-aralik",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Warbond de Dune llega el 15 de diciembre a Xbox.",
+   "veri": {
+    "ust_etiket": "NUEVO WARBOND",
+    "baslik": "Warbond Dune Llega 15 Diciembre",
+    "vurgu": [
+     "15 Diciembre",
+     "Warbond Dune"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "NUEVO CONTENIDO",
+    "alt": "Helldivers 2 Desert Legionnaires"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Se añaden CE-96 Lasgun, BOM-30 Stone Burner y DI-2 Shield Piercer.",
+   "veri": {
+    "baslik": "NUEVAS ARMAS Y ESTRATEGMAS",
+    "maddeler": [
+     {
+      "metin": "CE-96 Lasgun haz de energía enfocado"
+     },
+     {
+      "metin": "BOM-30 Stone Burner dispositivo atómico"
+     },
+     {
+      "metin": "DI-2 Shield Piercer estratagema de misiles"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "LISTA DE ARMAS",
+    "alt": "Tres nuevas herramientas de ataque"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Dos conjuntos de armadura con capas dan protección de Escudo Personal.",
+   "veri": {
+    "baslik": "ARMADURA Y COSMÉTICOS",
+    "maddeler": [
+     {
+      "metin": "PS-01 Interplanetary Soldier armadura media"
+     },
+     {
+      "metin": "PS-26 Death Commando armadura ligera"
+     },
+     {
+      "metin": "Ambas incluyen pasivo Escudo Personal"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "CONJUNTOS PROTECTORES",
+    "alt": "Opciones de armadura con escudo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Wings of Annihilation Major Update sale el mismo día.",
+   "veri": {
+    "etiket": "FECHA DE LANZAMIENTO",
+    "tarih": "15 de diciembre",
+    "not": "Wings of Annihilation Major Update mismo día"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "15 DICIEMBRE",
+    "alt": "Warbond + Major Update"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "¿Qué set de armadura conseguirás primero? Todos los detalles en nuestra web, Control A Game.",
+   "veri": {
+    "cagri": "¿Qué set de armadura conseguirás primero?",
+    "alt": "Todos los detalles en nuestra web, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Detalles en nuestra web"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
