@@ -8,8 +8,8 @@
 "2026-11-22"
 ],
 "cikis-takvimi.html": [
-"fbc050f31ee9",
-"2026-12-07"
+"78d3f55fada2",
+"2026-12-08"
 ],
 "de/angebote.html": [
 "a1d390772a33",
@@ -20,8 +20,8 @@
 "2026-11-16"
 ],
 "de/erscheinungskalender.html": [
-"6c3800dfcde4",
-"2026-12-07"
+"0f161dc0ab95",
+"2026-12-08"
 ],
 "de/geruechte.html": [
 "10fecf40eeec",
@@ -32,12 +32,12 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"c67d705793f7",
-"2026-12-07"
+"6d4ecbf2d777",
+"2026-12-08"
 ],
 "de/kostenlose-spiele.html": [
-"2a249a54c047",
-"2026-12-07"
+"8dcac0638dc1",
+"2026-12-08"
 ],
 "de/nachrichten.html": [
 "b5d260365596",
@@ -120,8 +120,8 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"2ba69fda3f47",
-"2026-12-07"
+"4ba3e43c2a78",
+"2026-12-08"
 ],
 "de/spiele/apex-legends.html": [
 "cf38d465e8ee",
@@ -160,8 +160,8 @@
 "2026-11-16"
 ],
 "de/spiele/dota-2.html": [
-"1958d561c799",
-"2026-11-25"
+"87907ae8823b",
+"2026-12-08"
 ],
 "de/spiele/ea-sports-fc.html": [
 "313734d977e8",
@@ -200,8 +200,8 @@
 "2026-11-16"
 ],
 "de/spiele/index.html": [
-"14604be26825",
-"2026-12-07"
+"048902d1150b",
+"2026-12-08"
 ],
 "de/spiele/knight-online.html": [
 "060ffcc8781a",
@@ -240,8 +240,8 @@
 "2026-11-16"
 ],
 "de/spiele/path-of-exile-2.html": [
-"70c7e939d759",
-"2026-12-07"
+"76f7e3bba847",
+"2026-12-08"
 ],
 "de/spiele/path-of-exile.html": [
 "882fd3a41636",
@@ -319,6 +319,10 @@
 "51dc22cc559e",
 "2026-11-30"
 ],
+"de/thema/dota2.html": [
+"574c24029d61",
+"2026-12-08"
+],
 "de/thema/ea.html": [
 "03051a72bda5",
 "2026-12-07"
@@ -328,8 +332,8 @@
 "2026-12-07"
 ],
 "de/thema/finalfantasyxiv.html": [
-"06889096a5bc",
-"2026-12-07"
+"1810470dc18a",
+"2026-12-08"
 ],
 "de/thema/grindinggeargames.html": [
 "777a6af056e5",
@@ -340,8 +344,8 @@
 "2026-12-01"
 ],
 "de/thema/guncelleme.html": [
-"83f7252bc04e",
-"2026-12-07"
+"f4dba8796bcd",
+"2026-12-08"
 ],
 "de/thema/mobil.html": [
 "fbd98c75ff08",
@@ -352,8 +356,8 @@
 "2026-12-04"
 ],
 "de/thema/nintendo.html": [
-"a83a5e2f39cd",
-"2026-12-05"
+"0a3fc35fd664",
+"2026-12-08"
 ],
 "de/thema/noasteroids.html": [
 "39d55d271aab",
@@ -372,12 +376,12 @@
 "2026-12-04"
 ],
 "de/thema/playstation.html": [
-"75fd0bd0415e",
-"2026-12-07"
+"c140cffe2d90",
+"2026-12-08"
 ],
 "de/thema/ps5.html": [
-"d6948cfdcb1d",
-"2026-12-05"
+"705eca098ba3",
+"2026-12-08"
 ],
 "de/thema/riotgames.html": [
 "ffecc06c4733",
@@ -396,24 +400,24 @@
 "2026-12-02"
 ],
 "de/thema/switch2.html": [
-"62424372623a",
-"2026-12-05"
+"9ed572989f9e",
+"2026-12-08"
 ],
 "de/thema/thegameawards.html": [
 "50d8193c177a",
 "2026-12-04"
 ],
 "de/thema/tur-cikis.html": [
-"b0a077cab99e",
-"2026-12-07"
+"0e30fe68b4bc",
+"2026-12-08"
 ],
 "de/thema/tur-guncelleme.html": [
-"81c7ada15f59",
-"2026-12-07"
+"96ed00c65aeb",
+"2026-12-08"
 ],
 "de/thema/tur-haber.html": [
-"3114ffba340e",
-"2026-12-06"
+"3cd4d2430acb",
+"2026-12-08"
 ],
 "de/thema/tur-indirim.html": [
 "271578a7d227",
@@ -428,8 +432,8 @@
 "2026-12-04"
 ],
 "de/thema/valve.html": [
-"1108e46813fd",
-"2026-11-28"
+"4b12615fe0ce",
+"2026-12-08"
 ],
 "de/thema/warframe.html": [
 "2ac95a1bbfbe",
@@ -448,16 +452,16 @@
 "2026-11-22"
 ],
 "de/thema/xbox.html": [
-"a1720b5f8a07",
-"2026-12-06"
+"3f091e27b416",
+"2026-12-08"
 ],
 "de/thema/xboxone.html": [
 "ac4bce02acc8",
 "2026-11-30"
 ],
 "de/thema/xboxseriesxs.html": [
-"51ebf4aa1cd8",
-"2026-12-07"
+"f21f790b42a8",
+"2026-12-08"
 ],
 "de/ueber-uns.html": [
 "fc416c2de7f3",
@@ -480,12 +484,12 @@
 "2026-12-07"
 ],
 "en/free-games.html": [
-"9efc904a98a4",
-"2026-12-07"
+"07e5cc9ff1e2",
+"2026-12-08"
 ],
 "en/game-news.html": [
-"7aa1ebf0da40",
-"2026-12-07"
+"161724656fe1",
+"2026-12-08"
 ],
 "en/game/apex-legends.html": [
 "0b4aa6ec6030",
@@ -524,8 +528,8 @@
 "2026-11-16"
 ],
 "en/game/dota-2.html": [
-"9bd2acfdac7e",
-"2026-11-25"
+"376101154b32",
+"2026-12-08"
 ],
 "en/game/ea-sports-fc.html": [
 "fa7d07b18e02",
@@ -564,8 +568,8 @@
 "2026-11-16"
 ],
 "en/game/index.html": [
-"86deedf2ed9c",
-"2026-12-07"
+"e26dece13713",
+"2026-12-08"
 ],
 "en/game/knight-online.html": [
 "7459042a3f7d",
@@ -604,8 +608,8 @@
 "2026-11-16"
 ],
 "en/game/path-of-exile-2.html": [
-"52a0ea6df801",
-"2026-12-07"
+"b83731e30aad",
+"2026-12-08"
 ],
 "en/game/path-of-exile.html": [
 "e158ccba289a",
@@ -740,8 +744,8 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"4109f7af2508",
-"2026-12-07"
+"83027b07f6ba",
+"2026-12-08"
 ],
 "en/languages.html": [
 "c4ea9df84208",
@@ -756,8 +760,8 @@
 "2026-11-15"
 ],
 "en/release-calendar.html": [
-"648e00755a06",
-"2026-12-07"
+"79522f3c24c4",
+"2026-12-08"
 ],
 "en/rumors.html": [
 "ebe69f8668a0",
@@ -787,6 +791,10 @@
 "a295ed43c4c8",
 "2026-12-05"
 ],
+"en/tag/dota2.html": [
+"258fad97a8a2",
+"2026-12-08"
+],
 "en/tag/ea.html": [
 "d8ef2bf43f56",
 "2026-12-07"
@@ -796,8 +804,8 @@
 "2026-12-07"
 ],
 "en/tag/finalfantasyxiv.html": [
-"4985eb039b3e",
-"2026-12-07"
+"17dcd99e55f0",
+"2026-12-08"
 ],
 "en/tag/grindinggeargames.html": [
 "5ded762797b8",
@@ -808,8 +816,8 @@
 "2026-12-01"
 ],
 "en/tag/guncelleme.html": [
-"15c3f53ee89b",
-"2026-12-07"
+"189063ae9e18",
+"2026-12-08"
 ],
 "en/tag/mobil.html": [
 "311e891623ab",
@@ -820,8 +828,8 @@
 "2026-12-04"
 ],
 "en/tag/nintendo.html": [
-"c7663235ab8d",
-"2026-12-05"
+"fe11ebdb5b75",
+"2026-12-08"
 ],
 "en/tag/noasteroids.html": [
 "0727e4600e4a",
@@ -840,12 +848,12 @@
 "2026-12-04"
 ],
 "en/tag/playstation.html": [
-"4e0f34241bea",
-"2026-12-07"
+"ebd7acc41d4d",
+"2026-12-08"
 ],
 "en/tag/ps5.html": [
-"e31b25cac4b6",
-"2026-12-06"
+"f6fe13d07d06",
+"2026-12-08"
 ],
 "en/tag/riotgames.html": [
 "b962edac83a6",
@@ -864,24 +872,24 @@
 "2026-12-02"
 ],
 "en/tag/switch2.html": [
-"0ec34c8681ec",
-"2026-12-05"
+"920a0af1d09d",
+"2026-12-08"
 ],
 "en/tag/thegameawards.html": [
 "0dd306c5470b",
 "2026-12-04"
 ],
 "en/tag/tur-cikis.html": [
-"3b33a006e094",
-"2026-12-07"
+"db444e8ab5a2",
+"2026-12-08"
 ],
 "en/tag/tur-guncelleme.html": [
-"51dde44d54c9",
-"2026-12-07"
+"3901548e183d",
+"2026-12-08"
 ],
 "en/tag/tur-haber.html": [
-"5ff2a6d53eb5",
-"2026-12-06"
+"220756ffd3bc",
+"2026-12-08"
 ],
 "en/tag/tur-indirim.html": [
 "3a13f84c3d70",
@@ -896,8 +904,8 @@
 "2026-12-04"
 ],
 "en/tag/valve.html": [
-"c5480f3c232b",
-"2026-12-07"
+"46f1ea99b5c1",
+"2026-12-08"
 ],
 "en/tag/warframe.html": [
 "90784f04d9b3",
@@ -916,24 +924,24 @@
 "2026-11-22"
 ],
 "en/tag/xbox.html": [
-"a38180a5e2ea",
-"2026-12-06"
+"70a604d7b81d",
+"2026-12-08"
 ],
 "en/tag/xboxone.html": [
 "01959c81b94e",
 "2026-12-01"
 ],
 "en/tag/xboxseriesxs.html": [
-"7064258987d2",
-"2026-12-07"
+"223afb7582a7",
+"2026-12-08"
 ],
 "es/about.html": [
 "d375ca358aa8",
 "2026-11-15"
 ],
 "es/calendario-lanzamientos.html": [
-"41bcd2dac56b",
-"2026-12-07"
+"bf80a05c5bf6",
+"2026-12-08"
 ],
 "es/gta-6.html": [
 "1d297fe067a2",
@@ -1016,8 +1024,8 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"5f7b3205e95e",
-"2026-12-07"
+"4daecb26b434",
+"2026-12-08"
 ],
 "es/juego/apex-legends.html": [
 "04439a20430d",
@@ -1056,8 +1064,8 @@
 "2026-11-16"
 ],
 "es/juego/dota-2.html": [
-"072627ca2c63",
-"2026-11-25"
+"b40119ba5800",
+"2026-12-08"
 ],
 "es/juego/ea-sports-fc.html": [
 "ab0c8d69871c",
@@ -1096,8 +1104,8 @@
 "2026-11-16"
 ],
 "es/juego/index.html": [
-"01e2d57ae4d9",
-"2026-12-07"
+"6fcd8349a1f2",
+"2026-12-08"
 ],
 "es/juego/knight-online.html": [
 "ddcfe4f0d44b",
@@ -1136,8 +1144,8 @@
 "2026-11-16"
 ],
 "es/juego/path-of-exile-2.html": [
-"e41ff8bc0128",
-"2026-12-07"
+"f25d38f767b7",
+"2026-12-08"
 ],
 "es/juego/path-of-exile.html": [
 "2cf8bc2455fa",
@@ -1192,8 +1200,8 @@
 "2026-11-20"
 ],
 "es/juegos-gratis.html": [
-"8ff96c7dcbee",
-"2026-12-07"
+"fe7e8f192826",
+"2026-12-08"
 ],
 "es/languages.html": [
 "f53ed671bbf6",
@@ -1204,8 +1212,8 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"7af42ba78d4d",
-"2026-12-07"
+"aa646829a141",
+"2026-12-08"
 ],
 "es/ofertas.html": [
 "1b25abe20602",
@@ -1243,6 +1251,10 @@
 "3c09e014eafe",
 "2026-12-05"
 ],
+"es/tema/dota2.html": [
+"643ce1756e91",
+"2026-12-08"
+],
 "es/tema/ea.html": [
 "192d4721eacd",
 "2026-12-07"
@@ -1252,8 +1264,8 @@
 "2026-12-07"
 ],
 "es/tema/finalfantasyxiv.html": [
-"b02891d424a2",
-"2026-12-07"
+"f495636e8423",
+"2026-12-08"
 ],
 "es/tema/grindinggeargames.html": [
 "12f70a041e0b",
@@ -1264,8 +1276,8 @@
 "2026-12-01"
 ],
 "es/tema/guncelleme.html": [
-"23e3571a58d8",
-"2026-12-07"
+"b11b1d4419ec",
+"2026-12-08"
 ],
 "es/tema/mobil.html": [
 "2162ac098596",
@@ -1276,8 +1288,8 @@
 "2026-12-04"
 ],
 "es/tema/nintendo.html": [
-"dd70a216a4ec",
-"2026-12-05"
+"de99b275013f",
+"2026-12-08"
 ],
 "es/tema/noasteroids.html": [
 "27a4f79d6218",
@@ -1296,12 +1308,12 @@
 "2026-12-04"
 ],
 "es/tema/playstation.html": [
-"ea06e3d1e286",
-"2026-12-07"
+"d16216ebc63e",
+"2026-12-08"
 ],
 "es/tema/ps5.html": [
-"87fe6459962a",
-"2026-12-06"
+"0569b3b1c52e",
+"2026-12-08"
 ],
 "es/tema/riotgames.html": [
 "fd502fa6da5d",
@@ -1320,24 +1332,24 @@
 "2026-12-02"
 ],
 "es/tema/switch2.html": [
-"f25dc8fc5afb",
-"2026-12-05"
+"48c5c7b65a5a",
+"2026-12-08"
 ],
 "es/tema/thegameawards.html": [
 "db29a54c4a8f",
 "2026-12-04"
 ],
 "es/tema/tur-cikis.html": [
-"88f717d9dd47",
-"2026-12-07"
+"d68363ef6cea",
+"2026-12-08"
 ],
 "es/tema/tur-guncelleme.html": [
-"b1f3bda2c1b0",
-"2026-12-07"
+"39b4eaf29a99",
+"2026-12-08"
 ],
 "es/tema/tur-haber.html": [
-"dbe978c1fbeb",
-"2026-12-06"
+"061769ec297d",
+"2026-12-08"
 ],
 "es/tema/tur-indirim.html": [
 "4f0828b21caf",
@@ -1352,8 +1364,8 @@
 "2026-12-04"
 ],
 "es/tema/valve.html": [
-"729bd93b7d10",
-"2026-12-07"
+"81f78de40d6e",
+"2026-12-08"
 ],
 "es/tema/warframe.html": [
 "4e10f12cc434",
@@ -1372,16 +1384,16 @@
 "2026-11-22"
 ],
 "es/tema/xbox.html": [
-"9de80f3df535",
-"2026-12-06"
+"428ae4259739",
+"2026-12-08"
 ],
 "es/tema/xboxone.html": [
 "8703ab919467",
 "2026-12-01"
 ],
 "es/tema/xboxseriesxs.html": [
-"f7816e73ab10",
-"2026-12-07"
+"37a7e7ff8e5c",
+"2026-12-08"
 ],
 "etiket/aion2.html": [
 "f652e91fad60",
@@ -1403,6 +1415,10 @@
 "c4f2501e5b2f",
 "2026-12-05"
 ],
+"etiket/dota2.html": [
+"9a52670a8bab",
+"2026-12-08"
+],
 "etiket/ea.html": [
 "9f2d121c9b1f",
 "2026-12-07"
@@ -1412,8 +1428,8 @@
 "2026-12-07"
 ],
 "etiket/finalfantasyxiv.html": [
-"b244adfd7e05",
-"2026-12-07"
+"8399c6b9d1f1",
+"2026-12-08"
 ],
 "etiket/grindinggeargames.html": [
 "37bda95b4184",
@@ -1424,8 +1440,8 @@
 "2026-12-01"
 ],
 "etiket/guncelleme.html": [
-"80c2e68e771d",
-"2026-12-07"
+"cf371218035e",
+"2026-12-08"
 ],
 "etiket/mobil.html": [
 "800a336e2962",
@@ -1436,8 +1452,8 @@
 "2026-12-04"
 ],
 "etiket/nintendo.html": [
-"6d53e6102f86",
-"2026-12-05"
+"f50a7e0e1ec9",
+"2026-12-08"
 ],
 "etiket/noasteroids.html": [
 "0d5829f0dec9",
@@ -1456,12 +1472,12 @@
 "2026-12-04"
 ],
 "etiket/playstation.html": [
-"49fdffc6d9f1",
-"2026-12-07"
+"e4845a3a1f0f",
+"2026-12-08"
 ],
 "etiket/ps5.html": [
-"9d1ad05a094d",
-"2026-12-06"
+"13653f41f1fc",
+"2026-12-08"
 ],
 "etiket/riotgames.html": [
 "b0943170e90a",
@@ -1480,24 +1496,24 @@
 "2026-12-02"
 ],
 "etiket/switch2.html": [
-"2e876fb285c1",
-"2026-12-05"
+"067f9be7b28a",
+"2026-12-08"
 ],
 "etiket/thegameawards.html": [
 "cee75e465b01",
 "2026-12-04"
 ],
 "etiket/tur-cikis.html": [
-"c06749bb7034",
-"2026-12-07"
+"0ec427281703",
+"2026-12-08"
 ],
 "etiket/tur-guncelleme.html": [
-"e08d3e988bb2",
-"2026-12-07"
+"08168ba89b88",
+"2026-12-08"
 ],
 "etiket/tur-haber.html": [
-"99b7be49e567",
-"2026-12-06"
+"9352f7a7a1ef",
+"2026-12-08"
 ],
 "etiket/tur-indirim.html": [
 "be6e6adfd6c4",
@@ -1512,8 +1528,8 @@
 "2026-12-04"
 ],
 "etiket/valve.html": [
-"946313158e11",
-"2026-12-07"
+"6d42ea2e7cf5",
+"2026-12-08"
 ],
 "etiket/warframe.html": [
 "e805ffcdb685",
@@ -1532,28 +1548,28 @@
 "2026-11-22"
 ],
 "etiket/xbox.html": [
-"649ccd0c4993",
-"2026-12-06"
+"de9b9ab803e1",
+"2026-12-08"
 ],
 "etiket/xboxone.html": [
 "044fff7c3240",
 "2026-12-01"
 ],
 "etiket/xboxseriesxs.html": [
-"40030361ee6d",
-"2026-12-07"
+"f13796256f23",
+"2026-12-08"
 ],
 "fr/about.html": [
 "68d9cde433e6",
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"30038a6605aa",
-"2026-12-07"
+"5c0fca0ed960",
+"2026-12-08"
 ],
 "fr/calendrier-sorties.html": [
-"6e97fa6f0cd5",
-"2026-12-07"
+"d6f9f51a8b25",
+"2026-12-08"
 ],
 "fr/gta-6.html": [
 "8789278dfd2d",
@@ -1636,8 +1652,8 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"ce29afb491ae",
-"2026-12-07"
+"5ec0c686ba98",
+"2026-12-08"
 ],
 "fr/jeu/apex-legends.html": [
 "060c661d255d",
@@ -1676,8 +1692,8 @@
 "2026-11-16"
 ],
 "fr/jeu/dota-2.html": [
-"a29b2f86a737",
-"2026-11-25"
+"60bc87ca5820",
+"2026-12-08"
 ],
 "fr/jeu/ea-sports-fc.html": [
 "67d7ae12f1ba",
@@ -1716,8 +1732,8 @@
 "2026-11-16"
 ],
 "fr/jeu/index.html": [
-"7694a600a922",
-"2026-12-07"
+"b8cd432e5c2f",
+"2026-12-08"
 ],
 "fr/jeu/knight-online.html": [
 "8be189bb5bf2",
@@ -1756,8 +1772,8 @@
 "2026-11-16"
 ],
 "fr/jeu/path-of-exile-2.html": [
-"0bd3584ec568",
-"2026-12-07"
+"5d5ffc832911",
+"2026-12-08"
 ],
 "fr/jeu/path-of-exile.html": [
 "2e8a5ebd63c9",
@@ -1812,8 +1828,8 @@
 "2026-11-20"
 ],
 "fr/jeux-gratuits.html": [
-"36f5102e924c",
-"2026-12-07"
+"019fbcae86db",
+"2026-12-08"
 ],
 "fr/languages.html": [
 "8947bedb5387",
@@ -1859,6 +1875,10 @@
 "f7525de2e018",
 "2026-12-05"
 ],
+"fr/sujet/dota2.html": [
+"ddc393643366",
+"2026-12-08"
+],
 "fr/sujet/ea.html": [
 "5cf8b5efaed7",
 "2026-12-07"
@@ -1868,8 +1888,8 @@
 "2026-12-07"
 ],
 "fr/sujet/finalfantasyxiv.html": [
-"04ecc2e8b9ce",
-"2026-12-07"
+"3a1014f4a8cf",
+"2026-12-08"
 ],
 "fr/sujet/grindinggeargames.html": [
 "65e8382e9c8f",
@@ -1880,8 +1900,8 @@
 "2026-12-01"
 ],
 "fr/sujet/guncelleme.html": [
-"18b5de6ade09",
-"2026-12-07"
+"7f9e3387ce42",
+"2026-12-08"
 ],
 "fr/sujet/mobil.html": [
 "79859d617deb",
@@ -1892,8 +1912,8 @@
 "2026-12-04"
 ],
 "fr/sujet/nintendo.html": [
-"1529e59e78fd",
-"2026-12-05"
+"f89b9a9a25a6",
+"2026-12-08"
 ],
 "fr/sujet/noasteroids.html": [
 "1e50012901cb",
@@ -1912,12 +1932,12 @@
 "2026-12-04"
 ],
 "fr/sujet/playstation.html": [
-"e515d7c33b53",
-"2026-12-07"
+"24f9f36ba5ef",
+"2026-12-08"
 ],
 "fr/sujet/ps5.html": [
-"12498fb01c75",
-"2026-12-06"
+"3c66c3f61cfc",
+"2026-12-08"
 ],
 "fr/sujet/riotgames.html": [
 "c85b57f24851",
@@ -1936,24 +1956,24 @@
 "2026-12-02"
 ],
 "fr/sujet/switch2.html": [
-"8e187aa2e998",
-"2026-12-05"
+"dd337e2235d4",
+"2026-12-08"
 ],
 "fr/sujet/thegameawards.html": [
 "3398c00fc20e",
 "2026-12-04"
 ],
 "fr/sujet/tur-cikis.html": [
-"0d39e80b66b2",
-"2026-12-07"
+"4aecc623016f",
+"2026-12-08"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"6f57667f6cdf",
-"2026-12-07"
+"fd7e0f0c27ae",
+"2026-12-08"
 ],
 "fr/sujet/tur-haber.html": [
-"52912fd97a3c",
-"2026-12-06"
+"5be2476077a2",
+"2026-12-08"
 ],
 "fr/sujet/tur-indirim.html": [
 "8e74c899dba8",
@@ -1968,8 +1988,8 @@
 "2026-12-04"
 ],
 "fr/sujet/valve.html": [
-"e8ca8743f924",
-"2026-12-07"
+"5f95484cb585",
+"2026-12-08"
 ],
 "fr/sujet/warframe.html": [
 "17f73eb820bd",
@@ -1988,16 +2008,16 @@
 "2026-11-22"
 ],
 "fr/sujet/xbox.html": [
-"2ba7c3d4069d",
-"2026-12-06"
+"2f16badc1049",
+"2026-12-08"
 ],
 "fr/sujet/xboxone.html": [
 "781e44cdcb94",
 "2026-11-30"
 ],
 "fr/sujet/xboxseriesxs.html": [
-"381ae443542f",
-"2026-12-07"
+"7bdb63d8a778",
+"2026-12-08"
 ],
 "gizlilik.html": [
 "cf74670cb2f8",
@@ -2036,8 +2056,8 @@
 "2026-11-15"
 ],
 "index.html": [
-"cd3a41d099d1",
-"2026-12-07"
+"24658d3ec8af",
+"2026-12-08"
 ],
 "indirimler.html": [
 "6991d22a9368",
@@ -2056,8 +2076,8 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"30e60bbe5bca",
-"2026-12-07"
+"aab4d1694cb3",
+"2026-12-08"
 ],
 "nl/games/apex-legends.html": [
 "950cacd4c89f",
@@ -2096,8 +2116,8 @@
 "2026-11-16"
 ],
 "nl/games/dota-2.html": [
-"eca1c54d1e22",
-"2026-11-25"
+"50a23b3d2944",
+"2026-12-08"
 ],
 "nl/games/ea-sports-fc.html": [
 "b1621a9a51a2",
@@ -2136,8 +2156,8 @@
 "2026-11-16"
 ],
 "nl/games/index.html": [
-"905da64ed800",
-"2026-12-07"
+"74209e1da1a1",
+"2026-12-08"
 ],
 "nl/games/knight-online.html": [
 "038174e91975",
@@ -2176,8 +2196,8 @@
 "2026-11-16"
 ],
 "nl/games/path-of-exile-2.html": [
-"f2e23e9b758f",
-"2026-12-07"
+"942bb1472d6e",
+"2026-12-08"
 ],
 "nl/games/path-of-exile.html": [
 "f8454e74f1b2",
@@ -2308,16 +2328,16 @@
 "2026-11-22"
 ],
 "nl/gratis-games.html": [
-"61ef136b9249",
-"2026-12-07"
+"03ad1509d669",
+"2026-12-08"
 ],
 "nl/gta-6.html": [
 "4b9ad521566c",
 "2026-11-19"
 ],
 "nl/index.html": [
-"89c3a984a055",
-"2026-12-07"
+"9b1e1cb16113",
+"2026-12-08"
 ],
 "nl/nieuws.html": [
 "6172026c5fc0",
@@ -2343,6 +2363,10 @@
 "cc762e56b0ae",
 "2026-11-30"
 ],
+"nl/onderwerp/dota2.html": [
+"65fcf0acfa45",
+"2026-12-08"
+],
 "nl/onderwerp/ea.html": [
 "f36bb8b8b86a",
 "2026-12-07"
@@ -2352,8 +2376,8 @@
 "2026-12-07"
 ],
 "nl/onderwerp/finalfantasyxiv.html": [
-"cb929efe41db",
-"2026-12-07"
+"87112b419894",
+"2026-12-08"
 ],
 "nl/onderwerp/grindinggeargames.html": [
 "d3aadb857cc4",
@@ -2364,8 +2388,8 @@
 "2026-12-01"
 ],
 "nl/onderwerp/guncelleme.html": [
-"0c9f8eabff1c",
-"2026-12-07"
+"691a9160146c",
+"2026-12-08"
 ],
 "nl/onderwerp/mobil.html": [
 "fedb23f5f4f0",
@@ -2376,8 +2400,8 @@
 "2026-12-04"
 ],
 "nl/onderwerp/nintendo.html": [
-"eea5a61d76a0",
-"2026-12-05"
+"1920192e5bc9",
+"2026-12-08"
 ],
 "nl/onderwerp/noasteroids.html": [
 "32cbb5a1b4b6",
@@ -2396,12 +2420,12 @@
 "2026-12-04"
 ],
 "nl/onderwerp/playstation.html": [
-"565ac1c31a23",
-"2026-12-07"
+"7663fed31852",
+"2026-12-08"
 ],
 "nl/onderwerp/ps5.html": [
-"59baeb6e85ec",
-"2026-12-05"
+"7b381fbc1d7b",
+"2026-12-08"
 ],
 "nl/onderwerp/riotgames.html": [
 "5607d968385a",
@@ -2420,24 +2444,24 @@
 "2026-12-02"
 ],
 "nl/onderwerp/switch2.html": [
-"50f7d7ea1fc7",
-"2026-12-05"
+"619f2922365e",
+"2026-12-08"
 ],
 "nl/onderwerp/thegameawards.html": [
 "c9c532d26ded",
 "2026-12-04"
 ],
 "nl/onderwerp/tur-cikis.html": [
-"7ad5e1ec9af7",
-"2026-12-07"
+"afc2455a7b4d",
+"2026-12-08"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"02d5ed5cb586",
-"2026-12-07"
+"1c5a2e907fe4",
+"2026-12-08"
 ],
 "nl/onderwerp/tur-haber.html": [
-"7e570c1624a9",
-"2026-12-06"
+"afffa0309200",
+"2026-12-08"
 ],
 "nl/onderwerp/tur-indirim.html": [
 "56e9cb6182d1",
@@ -2452,8 +2476,8 @@
 "2026-12-04"
 ],
 "nl/onderwerp/valve.html": [
-"08b153d57475",
-"2026-11-28"
+"153599b1aa81",
+"2026-12-08"
 ],
 "nl/onderwerp/warframe.html": [
 "66d76dd6cfdb",
@@ -2472,16 +2496,16 @@
 "2026-11-22"
 ],
 "nl/onderwerp/xbox.html": [
-"87ef9a2e637d",
-"2026-12-06"
+"bd102aacffdd",
+"2026-12-08"
 ],
 "nl/onderwerp/xboxone.html": [
 "ef114c76d44d",
 "2026-11-30"
 ],
 "nl/onderwerp/xboxseriesxs.html": [
-"35204d13e041",
-"2026-12-07"
+"9968eb47dad5",
+"2026-12-08"
 ],
 "nl/over-ons.html": [
 "152e62761e01",
@@ -2492,8 +2516,8 @@
 "2026-11-16"
 ],
 "nl/releasekalender.html": [
-"3785638edb7d",
-"2026-12-07"
+"703cbcca8126",
+"2026-12-08"
 ],
 "nl/talen.html": [
 "0fda2155224a",
@@ -2504,8 +2528,8 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"18ff94ceddd2",
-"2026-12-07"
+"0a43eaf98980",
+"2026-12-08"
 ],
 "oyun/apex-legends.html": [
 "4297b59e4d3d",
@@ -2544,8 +2568,8 @@
 "2026-11-16"
 ],
 "oyun/dota-2.html": [
-"87f6a46c8b2e",
-"2026-11-25"
+"4fc954b4a18e",
+"2026-12-08"
 ],
 "oyun/ea-sports-fc.html": [
 "5803eed2215b",
@@ -2584,8 +2608,8 @@
 "2026-11-16"
 ],
 "oyun/index.html": [
-"0db9c434c74a",
-"2026-12-07"
+"18d73353b8c3",
+"2026-12-08"
 ],
 "oyun/knight-online.html": [
 "41fccc577cd1",
@@ -2624,8 +2648,8 @@
 "2026-11-16"
 ],
 "oyun/path-of-exile-2.html": [
-"d875c03a77da",
-"2026-12-07"
+"0215d2bf33c7",
+"2026-12-08"
 ],
 "oyun/path-of-exile.html": [
 "e9c0cb3fbca7",
@@ -2768,16 +2792,16 @@
 "2026-11-09"
 ],
 "ucretsiz-oyunlar.html": [
-"33eac72eb30e",
-"2026-12-07"
+"66b1070aa1dc",
+"2026-12-08"
 ],
 "zh/chuanyan.html": [
 "fb1cc03824b7",
 "2026-11-22"
 ],
 "zh/fashou-rili.html": [
-"3c27163c6caa",
-"2026-12-07"
+"9d971527e153",
+"2026-12-08"
 ],
 "zh/fashou-zhinan.html": [
 "9acd3850b616",
@@ -2883,6 +2907,10 @@
 "d6381d710081",
 "2026-11-30"
 ],
+"zh/huati/dota2.html": [
+"443921998d03",
+"2026-12-08"
+],
 "zh/huati/ea.html": [
 "61e5cf644139",
 "2026-12-07"
@@ -2892,8 +2920,8 @@
 "2026-12-07"
 ],
 "zh/huati/finalfantasyxiv.html": [
-"7daa9c07bc79",
-"2026-12-07"
+"0dbae2f9c02d",
+"2026-12-08"
 ],
 "zh/huati/grindinggeargames.html": [
 "5d4f808f4aae",
@@ -2904,8 +2932,8 @@
 "2026-12-01"
 ],
 "zh/huati/guncelleme.html": [
-"27100c49eac8",
-"2026-12-07"
+"8cfa3d3a2edf",
+"2026-12-08"
 ],
 "zh/huati/mobil.html": [
 "46e99af820ab",
@@ -2916,8 +2944,8 @@
 "2026-12-04"
 ],
 "zh/huati/nintendo.html": [
-"cf77295ec863",
-"2026-12-05"
+"fc721b2c00a8",
+"2026-12-08"
 ],
 "zh/huati/noasteroids.html": [
 "371ce3051994",
@@ -2936,12 +2964,12 @@
 "2026-12-04"
 ],
 "zh/huati/playstation.html": [
-"4545781fe3dc",
-"2026-12-07"
+"6987fca70fa1",
+"2026-12-08"
 ],
 "zh/huati/ps5.html": [
-"64f0831e3de9",
-"2026-12-05"
+"fcace6df1d50",
+"2026-12-08"
 ],
 "zh/huati/riotgames.html": [
 "20595fdefca7",
@@ -2960,24 +2988,24 @@
 "2026-12-02"
 ],
 "zh/huati/switch2.html": [
-"080101bc2257",
-"2026-12-05"
+"cd1d04b0b42b",
+"2026-12-08"
 ],
 "zh/huati/thegameawards.html": [
 "90d4bb39af5e",
 "2026-12-04"
 ],
 "zh/huati/tur-cikis.html": [
-"dd9642887102",
-"2026-12-07"
+"b80dd4959d73",
+"2026-12-08"
 ],
 "zh/huati/tur-guncelleme.html": [
-"aa0ab1aa39d3",
-"2026-12-07"
+"1bdee05140ec",
+"2026-12-08"
 ],
 "zh/huati/tur-haber.html": [
-"73b564a44770",
-"2026-12-06"
+"b2efb7896ac1",
+"2026-12-08"
 ],
 "zh/huati/tur-indirim.html": [
 "bf44f4b46755",
@@ -2992,8 +3020,8 @@
 "2026-12-04"
 ],
 "zh/huati/valve.html": [
-"3e4c56f61405",
-"2026-11-28"
+"4f2f86e6f70b",
+"2026-12-08"
 ],
 "zh/huati/warframe.html": [
 "c23adff27010",
@@ -3012,28 +3040,28 @@
 "2026-11-22"
 ],
 "zh/huati/xbox.html": [
-"6a032a4ebacf",
-"2026-12-06"
+"1afdd70aac8b",
+"2026-12-08"
 ],
 "zh/huati/xboxone.html": [
 "8068009903d6",
 "2026-11-30"
 ],
 "zh/huati/xboxseriesxs.html": [
-"bac27b046d80",
-"2026-12-07"
+"fee866edd5cf",
+"2026-12-08"
 ],
 "zh/index.html": [
-"fe7f3a8a3543",
-"2026-12-07"
+"16bd4b17320e",
+"2026-12-08"
 ],
 "zh/laiyuan.html": [
 "58e029aba784",
 "2026-11-16"
 ],
 "zh/mianfei-youxi.html": [
-"2896e77cf8a8",
-"2026-12-07"
+"46d0efaa51d3",
+"2026-12-08"
 ],
 "zh/xinwen.html": [
 "f006025febfc",
@@ -3048,8 +3076,8 @@
 "2026-12-07"
 ],
 "zh/youxi-xinwen.html": [
-"9c35872b49b3",
-"2026-12-07"
+"efc5f6ff8bb4",
+"2026-12-08"
 ],
 "zh/youxi/apex-legends.html": [
 "9d6a520cd32f",
@@ -3088,8 +3116,8 @@
 "2026-11-16"
 ],
 "zh/youxi/dota-2.html": [
-"e1b2811e5cb9",
-"2026-11-25"
+"0a4775a45ae6",
+"2026-12-08"
 ],
 "zh/youxi/ea-sports-fc.html": [
 "1c6c9c60ebb0",
@@ -3128,8 +3156,8 @@
 "2026-11-16"
 ],
 "zh/youxi/index.html": [
-"3f14046e6d07",
-"2026-12-07"
+"4e19a0a5141a",
+"2026-12-08"
 ],
 "zh/youxi/knight-online.html": [
 "58e368b9bbf6",
@@ -3168,8 +3196,8 @@
 "2026-11-16"
 ],
 "zh/youxi/path-of-exile-2.html": [
-"c575e268c506",
-"2026-12-07"
+"55e425ac0d0d",
+"2026-12-08"
 ],
 "zh/youxi/path-of-exile.html": [
 "f631e15ba530",

@@ -1,0 +1,112 @@
+{
+ "id": "ananta-ps5-cikis-tarihi-15-ocak-2027",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Ananta llega a PS5 el 15 de enero de 2027.",
+   "veri": {
+    "ust_etiket": "NUEVO JUEGO",
+    "baslik": "Ananta llega a PS5 el 15 de enero de 2027",
+    "vurgu": [
+     "15 de enero de 2027",
+     "PS5"
+    ]
+   },
+   "alt_kart": {
+    "simge": "cikis",
+    "baslik": "NUEVO JUEGO",
+    "alt": "CTRL+A GAME"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Fecha de lanzamiento confirmada para el 15 de enero de 2027.",
+   "veri": {
+    "etiket": "FECHA DE LANZAMIENTO",
+    "tarih": "15 de enero de 2027",
+    "not": "Anuncio oficial de PlayStation Blog"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "FECHA DE LANZAMIENTO",
+    "alt": "15 de enero de 2027 PS5"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Juego anunciado exclusivamente para PS5.",
+   "veri": {
+    "baslik": "PLATAFORMA",
+    "platformlar": [
+     "PS5"
+    ],
+    "sayilar": [],
+    "not": "Anuncio exclusivo para PlayStation 5"
+   },
+   "alt_kart": {
+    "simge": "platform",
+    "baslik": "PLATAFORMA",
+    "alt": "Solo PS5"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Nuevo tráiler muestra historia para un jugador y combate de artes marciales.",
+   "veri": {
+    "baslik": "DETALLES DE JUEGO",
+    "maddeler": [
+     {
+      "metin": "Protagonista femenina Zhaozhao presentada"
+     },
+     {
+      "metin": "Combate kung fu con interacción ambiental"
+     },
+     {
+      "metin": "Dos ciudades: Nova City y Chongxiao"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "JUEGO",
+    "alt": "Personajes y sistemas"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "¿En qué ciudad empezarás tu aventura? Todos los detalles en nuestra web, Control A Game.",
+   "veri": {
+    "cagri": "¿En qué ciudad empezarás tu aventura?",
+    "alt": "Todos los detalles en nuestra web, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Detalles en nuestra web"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

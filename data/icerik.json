@@ -1,5 +1,216 @@
 [
  {
+  "id": "dota-2-midway-madness-bug-fixes-7-aralik-2026",
+  "oyun": "Dota 2",
+  "tarih": "2026-12-07",
+  "tur": "guncelleme",
+  "platform": [],
+  "kaynaklar": [
+   {
+    "ad": "Valve Dota 2",
+    "url": "https://steamcommunity.com/games/dota2/announcements/detail/689775938650507806"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Dota 2: Midway of Madness ödül ve hata düzeltmeleri 7 Aralık'ta yayında",
+    "ozet": "Valve, Dota 2'ye Midway of Madness modunda ödül ölçeklendirmesi, başarı düzeltmeleri ve kritik hata çözümleri getiren güncellemeyi yayınladı.",
+    "metin": "Valve, Dota 2 için 7 Aralık 2026 tarihinde yayına giren güncellemeyle Midway of Madness etkinliğinde bir dizi hata düzeltmesi ve iyileştirme gerçekleştirdi. Oyuncular artık Cogliacci yenildiğinde Seeing Stones kazanmakta ve yarım candyworks reroll almaktadır. Kazanılan Cogs miktarı her zorluk seviyesinde %10 oranında artırıldı. Boss turları sonrası cooldown'lar yenileniyor.\n\nBirçok başarı hatası giderildi. 1.000.000 hasar başarisında Cogliacci'ye verilen hasar artık sayılıyor. Zorluk 3'te hayat satın almama başarisı artık tüm oyuncular için ayrı ayrı geçerli. Eldritch augment'lar backpack'taki eldritch modifier'ı doğru uyguluyor. Explosive Mines artık mesafeyi azaltıyor, Nightsilver Glaive hasar azaltmasını doğru veriyor.\n\nPhoenix Ash mana dolumu ve cooldown sıfırlama sorunu, Roshan'ın oyuncuyu backstage atarken tetiklenme hatası düzeltildi. Dagon, Necronomicon ve Unwavering Condition gibi öğeler Item Base augment'larıyla artık doğru etkileşiyor. Primal Beast veya Roshan tarafından tutulan kahramanlar tur bitiminde silinmiyor. Combine-locked bileşenli tarifler iki kez satın alınamıyor.\n\nHarita ve oynanış hataları da giderildi: Radiant Safelane Tier 2-3 kuleleri arası uçan birimler için görüş engeli kalktı. Parasma saldırıda uygulanıyor. Custom games \"active games\" lider tablosu bot ağlarını önlemek için kaldırıldı. Greenwich parkı yakınındaki oyunculara uzak sunucu atama hatası düzeltildi.",
+    "etiketler": [
+     "#Dota2",
+     "#Valve",
+     "#Guncelleme"
+    ]
+   },
+   "en": {
+    "baslik": "Dota 2: Midway of Madness Rewards and Bug Fixes Released December 7",
+    "ozet": "Valve released a Dota 2 update fixing Midway of Madness rewards, achievements, hero interactions, and matchmaking issues.",
+    "metin": "Valve deployed a Dota 2 update on December 7, 2026, addressing numerous bugs and improvements for the Midway of Madness mode. Players now earn Seeing Stones for participation and half a candyworks reroll upon defeating Cogliacci. Cogs earned scale by 10% for each difficulty level above Difficulty 1, and cooldowns refresh after boss rounds.\n\nSeveral achievement fixes went live: the 1,000,000 damage achievement now counts damage dealt to Cogliacci, and the no-lives-purchased achievement on Difficulty 3 correctly tracks per player. Eldritch augments properly apply their modifier from the backpack. Explosive Mines now reduce travel distance instead of increasing it, and Nightsilver Glaive correctly reduces damage reduction.\n\nPhoenix Ash now refills full mana and resets cooldowns, and no longer triggers when Roshan throws a hero backstage. Items like Dagon, Necronomicon, and Unwavering Condition interact correctly with Item Base and Active Stats augments. Heroes held by Primal Beast or Roshan are no longer permanently deleted when a round ends. Duplicate recipe purchases with combine-locked components are blocked.\n\nMap and gameplay fixes include corrected vision obstruction for flying units below Radiant Safelane between Tier 2 and 3 towers. Parasma now applies on attack. The \"active games\" leaderboard for custom games was removed to deter bot networks inflating popularity. A matchmaking issue assigning players near Greenwich Park to distant servers was resolved.",
+    "etiketler": [
+     "#Dota2",
+     "#Valve",
+     "#Guncelleme"
+    ]
+   },
+   "fr": {
+    "baslik": "Dota 2 : Récompenses Midway of Madness et correctifs déployés le 7 décembre",
+    "ozet": "Valve déploie une mise à jour Dota 2 corrigeant les récompenses Midway of Madness, les succès, les interactions de héros et le matchmaking.",
+    "metin": "Valve a publié une mise à jour Dota 2 le 7 décembre 2026 apportant de nombreuses corrections et améliorations pour le mode Midway of Madness. Les joueurs gagnent désormais des Seeing Stones pour leur participation et un demi reroll candyworks en vainquant Cogliacci. Les Cogs obtenus augmentent de 10 % par niveau de difficulté au-dessus du niveau 1, et les temps de recharge se réinitialisent après les rounds de boss.\n\nPlusieurs succès sont corrigés : le succès de 1 000 000 de dégâts compte désormais les dégâts infligés à Cogliacci, et le succès sans achat de vies en difficulté 3 suit correctement chaque joueur. Les augmentations eldritch appliquent correctement leur modificateur depuis le sac à dos. Les Mines explosives réduisent maintenant la distance de parcours au lieu de l'augmenter, et la Glaive Nightsilver réduit correctement la réduction de dégâts.\n\nPhoenix Ash recharge entièrement le mana et réinitialise les temps de recharge, et ne se déclenche plus quand Roshan renvoie un héros en coulisses. Des objets comme Dagon, Necronomicon et Unwavering Condition interagissent correctement avec les augmentations Item Base et Active Stats. Les héros tenus par Primal Beast ou Roshan ne sont plus supprimés définitivement à la fin d'un round. L'achat en double de recettes avec composants verrouillés est bloqué.\n\nCôté cartes et gameplay : la vision des unités volantes sous la Safelane Radiant entre les tours de niveau 2 et 3 est corrigée. Parasma s'applique désormais à l'attaque. Le classement \"parties actives\" des parties personnalisées a été supprimé pour décourager les réseaux de bots gonflant la popularité. Un problème de matchmaking assignant les joueurs près du parc de Greenwich à des serveurs lointains a été résolu.",
+    "etiketler": [
+     "#Dota2",
+     "#Valve",
+     "#Guncelleme"
+    ]
+   },
+   "es": {
+    "baslik": "Dota 2: Recompensas Midway of Madness y correcciones publicadas el 7 de diciembre",
+    "ozet": "Valve lanza una actualización de Dota 2 que arregla recompensas, logros, interacciones de héroes y problemas de emparejamiento en Midway of Madness.",
+    "metin": "Valve lanzó una actualización de Dota 2 el 7 de diciembre de 2026 corrigiendo numerosos errores y mejoras para el modo Midway of Madness. Los jugadores ahora obtienen Seeing Stones por participar y medio reroll de candyworks al derrotar a Cogliacci. Los Cogs ganados escalan un 10 % por cada nivel de dificultad por encima del Nivel 1, y los enfriamientos se reinician tras las rondas de jefe.\n\nVarias correcciones de logros: el logro de 1.000.000 de daño ahora cuenta el daño a Cogliacci, y el logro de no comprar vidas en Dificultad 3 rastrea correctamente por jugador. Los aumentos eldritch aplican su modificador eldritch desde la mochila. Minas Explosivas ahora reducen la distancia de viaje en lugar de aumentarla, y Glaive Nightsilver reduce correctamente la reducción de daño.\n\nPhoenix Ash ahora recarga maná completo y reinicia enfriamientos, y no se activa cuando Roshan lanza un héroe al backstage. Objetos como Dagon, Necronomicon y Unwavering Condition interactúan correctamente con aumentos Item Base y Active Stats. Héroes sostenidos por Primal Beast o Roshan ya no se eliminan permanentemente al terminar la ronda. Compras duplicadas de recetas con componentes combine-locked bloqueadas.\n\nCorrecciones de mapa y jugabilidad: visión obstruida para unidades volantes bajo Safelane Radiant entre torres Nivel 2 y 3 arreglada. Parasma ahora se aplica al ataque. La tabla de clasificación \"active games\" de partidas personalizadas se eliminó para disuadir redes de bots inflando popularidad. Un problema de emparejamiento asignando jugadores cerca del parque de Greenwich a servidores lejanos resuelto.",
+    "etiketler": [
+     "#Dota2",
+     "#Valve",
+     "#Guncelleme"
+    ]
+   },
+   "de": {
+    "baslik": "Dota 2: Midway of Madness Belohnungen und Fehlerbehebungen am 7. Dezember veröffentlicht",
+    "ozet": "Valve veröffentlicht Dota 2 Update mit Fixes für Midway of Madness Belohnungen, Erfolge, Helden-Interaktionen und Matchmaking.",
+    "metin": "Valve hat am 7. Dezember 2026 ein Dota 2 Update veröffentlicht, das zahlreiche Fehlerbehebungen und Verbesserungen für den Midway of Madness Modus bringt. Spieler erhalten jetzt Seeing Stones für die Teilnahme und einen halben candyworks Reroll beim Besiegen von Cogliacci. Erhaltene Cogs skalieren um 10 % pro Schwierigkeitsgrad über Schwierigkeit 1, und Cooldowns werden nach Boss-Runden zurückgesetzt.\n\nMehrere Erfolgs-Fixes: Der 1.000.000 Schaden Erfolg zählt jetzt Schaden an Cogliacci mit, und der Keine-Leben-gekauft Erfolg auf Schwierigkeit 3 trackt korrekt pro Spieler. Eldritch Augments wenden ihren Eldritch Modifier vom Rucksack korrekt an. Explosive Mines verringern jetzt die Reisedistanz statt sie zu erhöhen, und Nightsilver Glaive reduziert Schadensreduktion korrekt.\n\nPhoenix Ash füllt jetzt volles Mana auf und setzt Cooldowns zurück, und löst nicht mehr aus wenn Roshan einen Helden backstage wirft. Gegenstände wie Dagon, Necronomicon und Unwavering Condition interagieren korrekt mit Item Base und Active Stats Augments. Von Primal Beast oder Roshan gehaltene Helden werden bei Rundenende nicht mehr permanent gelöscht. Doppelte Rezept-Käufe mit combine-locked Komponenten blockiert.\n\nKarten- und Gameplay-Fixes: Sichtbehinderung für fliegende Einheiten unter Radiant Safelane zwischen Tier 2 und 3 Türmen korrigiert. Parasma wird jetzt auf Angriff angewendet. Die \"active games\" Bestenliste für Custom Games wurde entfernt um Bot-Netzwerke abzuschrecken. Ein Matchmaking-Problem das Spieler nahe Greenwich Park auf ferne Server verteilte wurde behoben.",
+    "etiketler": [
+     "#Dota2",
+     "#Valve",
+     "#Guncelleme"
+    ]
+   },
+   "nl": {
+    "baslik": "Dota 2: Midway of Madness beloningen en bugfixes uitgebracht op 7 december",
+    "ozet": "Valve brengt Dota 2 update uit met fixes voor Midway of Madness beloningen, achievements, held-interacties en matchmaking.",
+    "metin": "Valve heeft op 7 december 2026 een Dota 2 update uitgegeven met talloze bugfixes en verbeteringen voor de Midway of Madness modus. Spelers verdienen nu Seeing Stones voor deelname en een halve candyworks reroll bij het verslaan van Cogliacci. Verdiende Cogs schalen met 10 % per moeilijkheidsgraad boven Graad 1, en cooldowns vernieuwen na boss-rondes.\n\nMeerdere achievement fixes: de 1.000.000 schade achievement telt nu schade aan Cogliacci mee, en de geen-levens-gekocht achievement op Graad 3 trackt correct per speler. Eldritch augments passen hun eldritch modifier vanaf de rugzak correct toe. Explosive Mines verminderen nu de reisaafstand in plaats van te verhogen, en Nightsilver Glaive verlaagt schadereductie correct.\n\nPhoenix Ash vult nu volle mana aan en reset cooldowns, en trigger niet meer wanneer Roshan een held backstage gooit. Items zoals Dagon, Necronomicon en Unwavering Condition interacteren correct met Item Base en Active Stats augments. Door Primal Beast of Roshan vastgehouden helden worden bij ronde-einde niet meer permanent verwijderd. Dubbele receptaankopen met combine-locked componenten geblokkeerd.\n\nKaart- en gameplay-fixes: zichtbehindering voor vliegende eenheden onder Radiant Safelane tussen Tier 2 en 3 torens gecorrigeerd. Parasma wordt nu op aanval toegepast. De \"active games\" leaderboard voor custom games verwijderd om bot-netwerken af te schrikken. Een matchmaking-issue dat spelers bij Greenwich Park op verlegen servers plaatste opgelost.",
+    "etiketler": [
+     "#Dota2",
+     "#Valve",
+     "#Guncelleme"
+    ]
+   },
+   "zh": {
+    "baslik": "Dota 2：Midway of Madness 奖励调整与修复 12月7日上线",
+    "ozet": "Valve 发布 Dota 2 更新，修复 Midway of Madness 奖励、成就、英雄交互与匹配问题。",
+    "metin": "Valve 于 2026 年 12 月 7 日发布 Dota 2 更新，针对 Midway of Madness 模式进行大量错误修复与改进。玩家现在参与游戏即可获得 Seeing Stones，击败 Cogliacci 可额外获得半个 candyworks 重掷机会。每高于难度 1 一级，获得的 Cogs 增加 10%，Boss 回合结束后冷却时间将重置。\n\n多项成就修复上线：1,000,000 伤害成就现正确计入对 Cogliacci 造成的伤害；难度 3 不购买生命成就现按玩家单独判定。Eldritch 附魔现在能从背包正确应用 eldritch 修饰符。Explosive Mines 现在减少而非增加传送距离，Nightsilver Glaive 正确降低伤害减免。\n\nPhoenix Ash 现可完全恢复法力并重置冷却，且不再在 Roshan 将英雄击退至后台时触发。Dagon、Necronomicon、Unwavering Condition 等物品现能与 Item Base 与 Active Stats 附魔正确交互。被 Primal Beast 或 Roshan 抓住的英雄在回合结束时不再被永久删除。组合锁定组件的配方无法重复购买。\n\n地图与玩法修复：光辉安全道 Tier 2-3 塔间飞行单位视野阻挡问题修复。Parasma 现于攻击时生效。为防止机器人网络虚假刷量，自定义游戏的“活跃游戏”排行榜已移除。匹配系统将格林威治公园附近玩家分配至远距离服务器的问题已解决。",
+    "etiketler": [
+     "#Dota2",
+     "#Valve",
+     "#Guncelleme"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "dota-2-midway-madness-bug-fixes",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://steamcommunity.com/games/dota2/announcements/detail/689775938650507806",
+   "teyit_zamani": "2026-12-08T03:10:02.861200+00:00",
+   "oyuncuya_fayda": "Midway of Madness modunda ödül kazanımı düzeltildi, başarı takibi artık doğru çalışıyor, kritik oyun bozan hatalar (kahraman silinme, çökme, eşya etkileşimi) giderildi.",
+   "hype": 3,
+   "platform_cikarilan": [
+    "PC"
+   ],
+   "senaryo_onarim": {
+    "tr": "sahne 4: PC haberin platformlarında yok, çıkarıldı",
+    "en": "sahne 4: PC haberin platformlarında yok, çıkarıldı",
+    "fr": "sahne 4: PC haberin platformlarında yok, çıkarıldı",
+    "es": "sahne 4: PC haberin platformlarında yok, çıkarıldı"
+   },
+   "senaryo_atlanan": {
+    "tr": "Tek düzeltme sonrası: sahneler[0].veri.vurgu[0]: başlıkta aynen geçen bir parça olmalı; sahneler[0].veri.vurgu[1]: başlıkta aynen geçen bir parça olmalı; sahneler[1].veri.baslik: 2 satıra taşıyor (en çok 1)",
+    "en": "Tek düzeltme sonrası: sahneler[0].veri.vurgu[0]: başlıkta aynen geçen bir parça olmalı; sahneler[0].veri.vurgu[1]: başlıkta aynen geçen bir parça olmalı",
+    "fr": "Tek düzeltme sonrası: sahneler[0].veri.vurgu[0]: başlıkta aynen geçen bir parça olmalı; sahneler[0].veri.vurgu[1]: başlıkta aynen geçen bir parça olmalı; sahneler[1].veri.baslik: 2 satıra taşıyor (en çok 1)",
+    "es": "Tek düzeltme sonrası: sahneler[0].veri.vurgu[0]: başlıkta aynen geçen bir parça olmalı; sahneler[0].veri.vurgu[1]: başlıkta aynen geçen bir parça olmalı; sahneler[1].veri.baslik: 2 satıra taşıyor (en çok 1)"
+   },
+   "eklenme": "2026-12-08T06:32:06.443306+03:00"
+  }
+ },
+ {
+  "id": "ananta-ps5-cikis-tarihi-15-ocak-2027",
+  "oyun": "Ananta",
+  "tarih": "2026-12-08",
+  "tur": "cikis",
+  "platform": [
+   "PS5"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "PlayStation Blog",
+    "url": "https://blog.playstation.com/2026/12/07/ananta-launches-on-ps5-january-15-2027-new-gameplay-revealed/"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Ananta 15 Ocak 2027'de PS5'te çıkıyor",
+    "ozet": "PlayStation Blog, Ananta'nın 15 Ocak 2027'de PS5'e geleceğini ve yeni oynanış fragmanını duyurdu.",
+    "metin": "PlayStation Blog, kentsel açık dünya RPG'si Ananta'nın 15 Ocak 2027'de PlayStation 5'e çıkacağını resmi olarak duyurdu. Yeni bir oynanış fragmanı da oyunun tek oyunculu deneyimini, kadın ana karakter Zhaozhao'yu ve dövüş sistemini tanıtıyor.\n\nOyuncular Nova City'de Kaosla Mücadele Dairesi (ACD) kaptanı olarak görev yaparken, ajansın kapanma tehlikesiyle karşılaştığını keşfeder. Sosyal medya fenomeni \"Yeet Master\" kimliğiyle üne kavuşan karakter, fan kazanıp ekibini kurarak şehri kurtarmaya çalışır. Nova City'nin yanı sıra, modern Çin'den ilham alan Chongxiao şehrinde de macera sürer.\n\nDövüş sistemi klasik kung fu filmlerinden ilham alıyor; çevre ve nesneler avantaj sağlıyor. Gizli ustalardan öğrenilen stillerle karakterler arası anında geçiş yapılabiliyor. Ön siparişler 8 Aralık'ta başladı.",
+    "etiketler": [
+     "#Ananta",
+     "#PlayStation",
+     "#RPG"
+    ]
+   },
+   "en": {
+    "baslik": "Ananta launches on PS5 January 15, 2027",
+    "ozet": "PlayStation Blog confirms Ananta releases on PS5 January 15, 2027, with new gameplay trailer.",
+    "metin": "PlayStation Blog officially announced that the urban open-world RPG Ananta will launch on PlayStation 5 on January 15, 2027. A new gameplay trailer showcases the single-player experience, introducing female protagonist Zhaozhao and the martial arts combat system.\n\nPlayers arrive in Nova City as a newly appointed Captain of the Anti-Chaos Directorate (ACD), only to find the agency facing closure. After going viral as the \"Yeet Master,\" you use social media clout to recruit allies like Taffy, Richie, and Seymour. The adventure also spans Chongxiao, a city blending modern Shanghai landmarks with Hangzhou's historical sites.\n\nCombat draws from classic kung fu movies where objects and terrain become weapons. Players can seek hidden masters to learn secret styles and swap seamlessly between characters during missions. Pre-orders opened on December 8.",
+    "etiketler": [
+     "#Ananta",
+     "#PlayStation",
+     "#RPG"
+    ]
+   },
+   "es": {
+    "baslik": "Ananta llega a PS5 el 15 de enero de 2027",
+    "ozet": "PlayStation Blog confirma que Ananta se lanza en PS5 el 15 de enero de 2027 con nuevo tráiler.",
+    "metin": "PlayStation Blog anunció oficialmente que el RPG de mundo abierto urbano Ananta se lanzará en PlayStation 5 el 15 de enero de 2027. Un nuevo tráiler de juego muestra la experiencia para un jugador, presentando a la protagonista Zhaozhao y el sistema de artes marciales.\n\nLos jugadores llegan a Nova City como capitanes de la Directora Anti-Caos (ACD), descubriendo que la agencia enfrenta el cierre. Tras volverse viral como \"Yeet Master\", usan su influencia en redes para reclutar aliados como Taffy, Richie y Seymour. La aventura también abarca Chongxiao, ciudad que mezcla hitos de Shanghái con sitios históricos de Hangzhou.\n\nEl combate se inspira en películas clásicas de kung fu donde objetos y terreno son armas. Se pueden buscar maestros ocultos para aprender estilos secretos y cambiar entre personajes durante misiones. Las reservas abrieron el 8 de diciembre.",
+    "etiketler": [
+     "#Ananta",
+     "#PlayStation",
+     "#RPG"
+    ]
+   },
+   "fr": {
+    "baslik": "Ananta sort sur PS5 le 15 janvier 2027",
+    "ozet": "PlayStation Blog confirme la sortie d'Ananta sur PS5 le 15 janvier 2027 avec une nouvelle bande-annonce.",
+    "metin": "Le PlayStation Blog a officiellement annoncé que le RPG urbain en monde ouvert Ananta sortira sur PlayStation 5 le 15 janvier 2027. Une nouvelle bande-annonce de gameplay présente l'expérience solo, la protagoniste Zhaozhao et le système de combat d'arts martiaux.\n\nLes joueurs arrivent à Nova City en tant que capitaine de la Direction Anti-Chaos (ACD), pour découvrir que l'agence risque la fermeture. Après être devenu viral en tant que \"Yeet Master\", vous utilisez votre notoriété sur les réseaux sociaux pour recruter des alliés comme Taffy, Richie et Seymour. L'aventure s'étend aussi à Chongxiao, ville mêlant monuments de Shanghai et sites historiques de Hangzhou.\n\nLe combat s'inspire des films de kung fu classiques où objets et terrain deviennent des armes. On peut chercher des maîtres cachés pour apprendre des styles secrets et basculer entre personnages pendant les missions. Les précommandes ont ouvert le 8 décembre.",
+    "etiketler": [
+     "#Ananta",
+     "#PlayStation",
+     "#RPG"
+    ]
+   },
+   "de": {
+    "baslik": "Ananta erscheint am 15. Januar 2027 für PS5",
+    "ozet": "PlayStation Blog bestätigt Ananta-Release am 15. Januar 2027 für PS5 mit neuem Gameplay-Trailer.",
+    "metin": "Der PlayStation Blog hat offiziell angekündigt, dass das urbane Open-World-RPG Ananta am 15. Januar 2027 für PlayStation 5 erscheint. Ein neuer Gameplay-Trailer stellt das Einzelspieler-Erlebnis, Protagonistin Zhaozhao und das Kampfsystem mit Kampfkünsten vor.\n\nSpieler kommen als neu ernannter Captain der Anti-Chaos-Direktive (ACD) in Nova City an und finden die Behörde vor dem Aus vor. Nach dem viralen Hit als \"Yeet Master\" nutzt man Social-Media-Ruhm, um Verbündete wie Taffy, Richie und Seymour zu rekrutieren. Das Abenteuer führt auch nach Chongxiao, eine Stadt, die moderne Shanghai-Wahrzeichen mit historischen Stätten Hangzhous verbindet.\n\nDas Kampfsystem lehnt sich an klassische Kung-Fu-Filme an, wo Gegenstände und Gelände zu Waffen werden. Versteckte Meister lehren geheime Stile, zwischen denen man nahtlos wechseln kann. Vorbestellungen liefen seit dem 8. Dezember.",
+    "etiketler": [
+     "#Ananta",
+     "#PlayStation",
+     "#RPG"
+    ]
+   },
+   "nl": {
+    "baslik": "Ananta komt 15 januari 2027 naar PS5",
+    "ozet": "PlayStation Blog bevestigt Ananta release op 15 januari 2027 voor PS5 met nieuwe gameplay-trailer.",
+    "metin": "De PlayStation Blog heeft officieel aangekondigd dat de urbane open-world RPG Ananta op 15 januari 2027 voor PlayStation 5 verschijnt. Een nieuwe gameplay-trailer toont de singleplayer-ervaring, protagonist Zhaozhao en het vechtsysteem gebaseerd op Kampfkünsten.\n\nSpelers komen in Nova City aan als net aangestelde kapitein van de Anti-Chaos Directie (ACD), ontdekken dat de instantie voor sluiting staat. Na viraal te gaan als \"Yeet Master\" gebruik je sociale-media-fame om bondgenoten als Taffy, Richie en Seymour te werven. Het avontuur strekt zich ook uit naar Chongxiao, een stad die moderne Shanghai-landmarks combineert met historische plekken uit Hangzhou.\n\nHet gevechtssystem is geïnspireerd op klassieke kungfu-films waar voorwerpen en terrein tot wapens worden. Verborgen meesters leren geheime stijles waar je naadloos tussen kunt wisselen. Pre-orders zijn open sinds 8 december.",
+    "etiketler": [
+     "#Ananta",
+     "#PlayStation",
+     "#RPG"
+    ]
+   },
+   "zh": {
+    "baslik": "Ananta 将于 2027 年 1 月 15 日登陆 PS5",
+    "ozet": "PlayStation Blog 确认 Ananta 将于 2027 年 1 月 15 日在 PS5 发布，并发布新预告片。",
+    "metin": "PlayStation Blog 正式宣布，都市开放世界 RPG《Ananta》将于 2027 年 1 月 15 日登陆 PlayStation 5。最新游戏预告片展示了单人体验，介绍了女主角 Zhaozhao 以及武术战斗系统。\n\n玩家将作为新任命的反混乱局 (ACD) 局长抵达新星城 (Nova City)，却发现该机构面临关闭危机。在意外成为“Yeet Master”走红网络后，玩家将利用新获得的影响力赢得粉丝、积累声望，并招募 Taffy、Richie、Seymour 等性格迥异的伙伴。冒险还将延伸至重霄 (Chongxiao) 城，该城融合了上海东方明珠塔、外滩、武康路等地标与杭州西湖、雷峰塔、龙井茶村等人文景观。\n\n战斗系统汲取经典功夫片灵感，环境与物品皆可化为武器。玩家可在重霄寻访隐世高人习得绝学，战斗中无缝切换风格；也可抓起钢管、夺敌武器或将敌人扔进垃圾桶，只要站到最后便算赢。任务中需协作切换角色开辟新路，任务外则可自由体验不同职业生活。预购已于 12 月 8 日开启。",
+    "etiketler": [
+     "#Ananta",
+     "#PlayStation",
+     "#RPG"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "ananta-ps5-cikis-tarihi-15-ocak-2027",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://blog.playstation.com/2026/12/07/ananta-launches-on-ps5-january-15-2027-new-gameplay-revealed/",
+   "teyit_zamani": "2026-12-08T03:10:02.861200+00:00",
+   "oyuncuya_fayda": "Oyuncular Ananta'nın kesin çıkış tarihini (15 Ocak 2027) ve platformunu (PS5) öğreniyor; yeni oynanış fragmanıyla tek oyunculu hikaye, karakterler ve dövüş sistemini ilk kez görüyor.",
+   "hype": 6,
+   "senaryo_onarim": {
+    "tr": "sahne 3: sayı kutusu (1) haber metninde yok ya da sığmıyor, çıkarıldı",
+    "en": "sahne 3: sayı kutusu (1) haber metninde yok ya da sığmıyor, çıkarıldı",
+    "fr": "sahne 3: sayı kutusu (1) haber metninde yok ya da sığmıyor, çıkarıldı",
+    "es": "sahne 1: alt_kart.alt ölçüye uymuyor, \"CTRL+A GAME\" kullanıldı; sahne 3: sayı kutusu (1) haber metninde yok ya da sığmıyor, çıkarıldı"
+   },
+   "eklenme": "2026-12-08T06:32:06.443306+03:00"
+  }
+ },
+ {
   "id": "final-fantasy-xiv-macos-golden-gate-destegi-basladi-7-aralik-2026",
   "oyun": "Final Fantasy XIV",
   "tarih": "2026-12-07",

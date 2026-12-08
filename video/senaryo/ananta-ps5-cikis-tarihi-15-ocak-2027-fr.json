@@ -1,0 +1,112 @@
+{
+ "id": "ananta-ps5-cikis-tarihi-15-ocak-2027",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Ananta sort sur PS5 le 15 janvier 2027.",
+   "veri": {
+    "ust_etiket": "NOUVEAU JEU",
+    "baslik": "Ananta sort sur PS5 le 15 janvier 2027",
+    "vurgu": [
+     "15 janvier 2027",
+     "PS5"
+    ]
+   },
+   "alt_kart": {
+    "simge": "cikis",
+    "baslik": "NOUVEAU JEU",
+    "alt": "Date de sortie Ananta sur PS5 confirmée"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Date de sortie fixée au 15 janvier 2027.",
+   "veri": {
+    "etiket": "DATE DE SORTIE",
+    "tarih": "15 janvier 2027",
+    "not": "Annonce officielle PlayStation Blog"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "DATE DE SORTIE",
+    "alt": "15 janvier 2027 PS5"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Jeu annoncé exclusivement sur PS5.",
+   "veri": {
+    "baslik": "PLATEFORME",
+    "platformlar": [
+     "PS5"
+    ],
+    "sayilar": [],
+    "not": "Annonce exclusive PlayStation 5"
+   },
+   "alt_kart": {
+    "simge": "platform",
+    "baslik": "PLATEFORME",
+    "alt": "PS5 uniquement"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Nouvelle bande-annonce révèle l'histoire solo et le combat d'arts martiaux.",
+   "veri": {
+    "baslik": "DÉTAILS DE GAMEPLAY",
+    "maddeler": [
+     {
+      "metin": "Protagoniste féminine Zhaozhao présentée"
+     },
+     {
+      "metin": "Combat kung fu avec interaction environnementale"
+     },
+     {
+      "metin": "Deux villes : Nova City et Chongxiao"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "GAMEPLAY",
+    "alt": "Personnages et systèmes"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Quelle ville explorerez-vous en premier ? Tout est sur notre site, Control A Game.",
+   "veri": {
+    "cagri": "Quelle ville explorerez-vous en premier ?",
+    "alt": "Tout est sur notre site, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Détails sur notre site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

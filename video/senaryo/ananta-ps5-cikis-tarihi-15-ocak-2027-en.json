@@ -1,0 +1,112 @@
+{
+ "id": "ananta-ps5-cikis-tarihi-15-ocak-2027",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Ananta launches on PS5 January 15, 2027.",
+   "veri": {
+    "ust_etiket": "NEW GAME",
+    "baslik": "Ananta launches on PS5 January 15, 2027",
+    "vurgu": [
+     "January 15, 2027",
+     "PS5"
+    ]
+   },
+   "alt_kart": {
+    "simge": "cikis",
+    "baslik": "NEW GAME",
+    "alt": "Ananta PS5 release date confirmed"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Release date locked for January 15, 2027.",
+   "veri": {
+    "etiket": "RELEASE DATE",
+    "tarih": "January 15, 2027",
+    "not": "Official PlayStation Blog announcement"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "RELEASE DATE",
+    "alt": "January 15, 2027 PS5"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Game announced exclusively for PS5.",
+   "veri": {
+    "baslik": "PLATFORM",
+    "platformlar": [
+     "PS5"
+    ],
+    "sayilar": [],
+    "not": "PlayStation 5 exclusive announcement"
+   },
+   "alt_kart": {
+    "simge": "platform",
+    "baslik": "PLATFORM",
+    "alt": "PS5 only"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "New trailer reveals single-player story and martial arts combat.",
+   "veri": {
+    "baslik": "GAMEPLAY DETAILS",
+    "maddeler": [
+     {
+      "metin": "Female protagonist Zhaozhao introduced"
+     },
+     {
+      "metin": "Kung fu combat with environmental interaction"
+     },
+     {
+      "metin": "Two cities: Nova City and Chongxiao"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "GAMEPLAY",
+    "alt": "Characters and systems"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Which city will you explore first? Read the full story on our site, Control A Game.",
+   "veri": {
+    "cagri": "Which city will you explore first?",
+    "alt": "Read the full story on our site, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Details on our site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

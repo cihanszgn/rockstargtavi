@@ -1,0 +1,112 @@
+{
+ "id": "ananta-ps5-cikis-tarihi-15-ocak-2027",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Ananta 15 Ocak 2027'de PS5'te çıkıyor.",
+   "veri": {
+    "ust_etiket": "YENİ OYUN",
+    "baslik": "Ananta 15 Ocak 2027'de PS5'te çıkıyor",
+    "vurgu": [
+     "15 Ocak 2027",
+     "PS5"
+    ]
+   },
+   "alt_kart": {
+    "simge": "cikis",
+    "baslik": "YENİ OYUN",
+    "alt": "Ananta PS5 çıkış tarihi belli"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Çıkış tarihi 15 Ocak 2027 olarak netleşti.",
+   "veri": {
+    "etiket": "ÇIKIŞ TARİHİ",
+    "tarih": "15 Ocak 2027",
+    "not": "PlayStation Blog resmi duyurusu"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "ÇIKIŞ TARİHİ",
+    "alt": "15 Ocak 2027 PS5"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Oyun sadece PS5 için duyuruldu.",
+   "veri": {
+    "baslik": "PLATFORM",
+    "platformlar": [
+     "PS5"
+    ],
+    "sayilar": [],
+    "not": "PlayStation 5 eksklüzif duyurusu"
+   },
+   "alt_kart": {
+    "simge": "platform",
+    "baslik": "PLATFORM",
+    "alt": "Sadece PS5"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Yeni fragman tek oyunculu hikaye ve dövüş sistemini gösteriyor.",
+   "veri": {
+    "baslik": "OYNANIŞ DETAYLARI",
+    "maddeler": [
+     {
+      "metin": "Kadın ana karakter Zhaozhao tanıtıldı"
+     },
+     {
+      "metin": "Kung fu tabanlı dövüş ve çevre etkileşimi"
+     },
+     {
+      "metin": "Nova City ve Chongxiao iki şehir keşfi"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "OYNANIŞ",
+    "alt": "Karakterler ve sistemler"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Hangi şehirde ilk maceranızı başlatacaksınız? Tamamı sitemizde, Control A Game'de.",
+   "veri": {
+    "cagri": "Hangi şehirde ilk maceranızı başlatacaksınız?",
+    "alt": "Tamamı sitemizde, Control A Game'de."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Detaylar sitemizde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
