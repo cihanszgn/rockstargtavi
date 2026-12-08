@@ -1,0 +1,106 @@
+{
+ "id": "tiny-bookshop-arts-crafts-expansion-7-aralik-2026",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Tiny Bookshop's new expansion is out.",
+   "veri": {
+    "ust_etiket": "Tiny Bookshop",
+    "baslik": "Tiny Bookshop Arts & Crafts Expansion",
+    "vurgu": [
+     "Tiny Bookshop",
+     "Expansion"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "New Expansion",
+    "alt": "Arts & Crafts Expansion"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Two new locations and a new pet added.",
+   "veri": {
+    "baslik": "New Content",
+    "maddeler": [
+     {
+      "metin": "Puffin Primary School and Artist Quarter locations"
+     },
+     {
+      "metin": "24 new shop parts and over 30 decorations"
+     },
+     {
+      "metin": "Cookie the seagull new pet"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Details",
+    "alt": "New locations and pet"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Available on Xbox Series X|S for $6.99.",
+   "veri": {
+    "baslik": "Platform and Price",
+    "platformlar": [],
+    "sayilar": [
+     {
+      "deger": "6.99",
+      "etiket": "dollars"
+     },
+     {
+      "deger": "24",
+      "etiket": "parts"
+     },
+     {
+      "deger": "30",
+      "etiket": "decorations"
+     }
+    ],
+    "not": "Existing saves carry over"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Xbox Series X|S",
+    "alt": "$6.99"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Will you try the expansion? Will you buy it on day one? Read the full story on our site, Control A Game.",
+   "veri": {
+    "cagri": "Will you buy it on day one?",
+    "alt": "Read the full story on our site, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Read the full story"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
