@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"74237a8c9cf8",
+"976d8e994508",
 "2026-12-08"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"126439c8059b",
+"b90d991479c1",
 "2026-12-08"
 ],
 "de/spiele/apex-legends.html": [
@@ -380,15 +380,19 @@
 "2026-12-04"
 ],
 "de/thema/playstation.html": [
-"e292d1ef294a",
+"4c9108a5ee8d",
 "2026-12-08"
 ],
 "de/thema/playstation5.html": [
 "b080a79176a2",
 "2026-12-08"
 ],
+"de/thema/ps4.html": [
+"49e26eb826a2",
+"2026-12-08"
+],
 "de/thema/ps5.html": [
-"705eca098ba3",
+"a21d43f715a2",
 "2026-12-08"
 ],
 "de/thema/riotgames.html": [
@@ -420,7 +424,7 @@
 "2026-12-08"
 ],
 "de/thema/tur-guncelleme.html": [
-"e8432fbe196c",
+"e474bb66ec7b",
 "2026-12-08"
 ],
 "de/thema/tur-haber.html": [
@@ -496,7 +500,7 @@
 "2026-12-08"
 ],
 "en/game-news.html": [
-"bea880ea5820",
+"019f76a10ec9",
 "2026-12-08"
 ],
 "en/game/apex-legends.html": [
@@ -756,7 +760,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"138a45fd1a28",
+"56dae2c3cc81",
 "2026-12-08"
 ],
 "en/languages.html": [
@@ -860,15 +864,19 @@
 "2026-12-04"
 ],
 "en/tag/playstation.html": [
-"af07b101ccf5",
+"777d60cad6c0",
 "2026-12-08"
 ],
 "en/tag/playstation5.html": [
 "bd6fd762dead",
 "2026-12-08"
 ],
+"en/tag/ps4.html": [
+"450b5b0f314c",
+"2026-12-08"
+],
 "en/tag/ps5.html": [
-"ec779c0c0df7",
+"7ba7447fca94",
 "2026-12-08"
 ],
 "en/tag/riotgames.html": [
@@ -900,7 +908,7 @@
 "2026-12-08"
 ],
 "en/tag/tur-guncelleme.html": [
-"907ad7943d71",
+"30477a3cac5a",
 "2026-12-08"
 ],
 "en/tag/tur-haber.html": [
@@ -1040,7 +1048,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"bc6ef31f1dfc",
+"0311a8f50788",
 "2026-12-08"
 ],
 "es/juego/apex-legends.html": [
@@ -1232,7 +1240,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"929a6ec87f6e",
+"2df34a715377",
 "2026-12-08"
 ],
 "es/ofertas.html": [
@@ -1328,15 +1336,19 @@
 "2026-12-04"
 ],
 "es/tema/playstation.html": [
-"0628808737d6",
+"11db993749ac",
 "2026-12-08"
 ],
 "es/tema/playstation5.html": [
 "5d588e9aef8d",
 "2026-12-08"
 ],
+"es/tema/ps4.html": [
+"d10b447c0f6b",
+"2026-12-08"
+],
 "es/tema/ps5.html": [
-"e74d560b8b70",
+"979738089c02",
 "2026-12-08"
 ],
 "es/tema/riotgames.html": [
@@ -1368,7 +1380,7 @@
 "2026-12-08"
 ],
 "es/tema/tur-guncelleme.html": [
-"bc9dc99076a7",
+"e1bc7da07290",
 "2026-12-08"
 ],
 "es/tema/tur-haber.html": [
@@ -1496,15 +1508,19 @@
 "2026-12-04"
 ],
 "etiket/playstation.html": [
-"43dc15d59897",
+"a77da5903575",
 "2026-12-08"
 ],
 "etiket/playstation5.html": [
 "eb5ae688f6c4",
 "2026-12-08"
 ],
+"etiket/ps4.html": [
+"84f971ad593d",
+"2026-12-08"
+],
 "etiket/ps5.html": [
-"246c6511b108",
+"4f3e8533b620",
 "2026-12-08"
 ],
 "etiket/riotgames.html": [
@@ -1536,7 +1552,7 @@
 "2026-12-08"
 ],
 "etiket/tur-guncelleme.html": [
-"a94457bb6b03",
+"b6efddfbffad",
 "2026-12-08"
 ],
 "etiket/tur-haber.html": [
@@ -1592,7 +1608,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"87e60ad328d8",
+"aa4126afe445",
 "2026-12-08"
 ],
 "fr/calendrier-sorties.html": [
@@ -1680,7 +1696,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"6231e7860d80",
+"cf1550a7335c",
 "2026-12-08"
 ],
 "fr/jeu/apex-legends.html": [
@@ -1964,15 +1980,19 @@
 "2026-12-04"
 ],
 "fr/sujet/playstation.html": [
-"6d10d49cf90b",
+"40125aedf91b",
 "2026-12-08"
 ],
 "fr/sujet/playstation5.html": [
 "2171fa1664c3",
 "2026-12-08"
 ],
+"fr/sujet/ps4.html": [
+"d7d6f317e7eb",
+"2026-12-08"
+],
 "fr/sujet/ps5.html": [
-"d589ec05e92e",
+"fe9889e00324",
 "2026-12-08"
 ],
 "fr/sujet/riotgames.html": [
@@ -2004,7 +2024,7 @@
 "2026-12-08"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"1456a652c217",
+"ec3775eabc5c",
 "2026-12-08"
 ],
 "fr/sujet/tur-haber.html": [
@@ -2092,7 +2112,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"e0c75b67f964",
+"ada03574ca41",
 "2026-12-08"
 ],
 "indirimler.html": [
@@ -2112,7 +2132,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"b51419146d93",
+"146e0411ce70",
 "2026-12-08"
 ],
 "nl/games/apex-legends.html": [
@@ -2376,7 +2396,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"396f87920733",
+"15c06363ce35",
 "2026-12-08"
 ],
 "nl/nieuws.html": [
@@ -2460,15 +2480,19 @@
 "2026-12-04"
 ],
 "nl/onderwerp/playstation.html": [
-"eeea33306d00",
+"5371cf55ac19",
 "2026-12-08"
 ],
 "nl/onderwerp/playstation5.html": [
 "ebb7814ea30e",
 "2026-12-08"
 ],
+"nl/onderwerp/ps4.html": [
+"2c7b16f0dbe2",
+"2026-12-08"
+],
 "nl/onderwerp/ps5.html": [
-"7b381fbc1d7b",
+"5d7c3b85234b",
 "2026-12-08"
 ],
 "nl/onderwerp/riotgames.html": [
@@ -2500,7 +2524,7 @@
 "2026-12-08"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"4c4db262dac5",
+"365e320cf96b",
 "2026-12-08"
 ],
 "nl/onderwerp/tur-haber.html": [
@@ -2572,7 +2596,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"58fad5a26141",
+"57ad01191a27",
 "2026-12-08"
 ],
 "oyun/apex-legends.html": [
@@ -3012,15 +3036,19 @@
 "2026-12-04"
 ],
 "zh/huati/playstation.html": [
-"62b3e072ed34",
+"2a5a8553575e",
 "2026-12-08"
 ],
 "zh/huati/playstation5.html": [
 "9f73a21b3dca",
 "2026-12-08"
 ],
+"zh/huati/ps4.html": [
+"428c1b11e500",
+"2026-12-08"
+],
 "zh/huati/ps5.html": [
-"fcace6df1d50",
+"3ec9c653a086",
 "2026-12-08"
 ],
 "zh/huati/riotgames.html": [
@@ -3052,7 +3080,7 @@
 "2026-12-08"
 ],
 "zh/huati/tur-guncelleme.html": [
-"8a147cc8326e",
+"871ed2d8bd9e",
 "2026-12-08"
 ],
 "zh/huati/tur-haber.html": [
@@ -3104,7 +3132,7 @@
 "2026-12-08"
 ],
 "zh/index.html": [
-"69c89dde8468",
+"41707a46715a",
 "2026-12-08"
 ],
 "zh/laiyuan.html": [
@@ -3128,7 +3156,7 @@
 "2026-12-08"
 ],
 "zh/youxi-xinwen.html": [
-"42f50ea4c6ac",
+"c8294e42e9e8",
 "2026-12-08"
 ],
 "zh/youxi/apex-legends.html": [
