@@ -3171,6 +3171,404 @@
    },
    "youtube": "https://www.youtube.com/shorts/09h8mGeRF1M"
   },
+  "rraenee-20261201-01a23271-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: celiskili_yuz)",
+     "duzen": "tek",
+     "duzen_nedeni": "celiskili_yuz",
+     "kare": 84,
+     "medyan_yuz_alani": 0.023277,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "443093843ff66433ef0692b5b743f87b30f4d8ebf0681a5671f9222fa1b1b25f",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.309524,
+     "surum": 2,
+     "yuz_orani": 0.880952,
+     "yuzlu_kare": 74
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 3962.42,
+       "bit": 3965.78,
+       "metin": "Bir de gözümüzün içine bakıyor Amurakoy'un ha!"
+      },
+      {
+       "bas": 3972.86,
+       "bit": 3974.04,
+       "metin": "Oturdu mu piç?"
+      },
+      {
+       "bas": 3976.0,
+       "bit": 3978.48,
+       "metin": "Sen bence fırtladın, şu da kediye attın oğlum."
+      },
+      {
+       "bas": 3978.52,
+       "bit": 3980.3,
+       "metin": "Biraz kediye iftira atıldı gibi geldi bana."
+      },
+      {
+       "bas": 3980.32,
+       "bit": 3981.58,
+       "metin": "Bak tertemiz kokuyor valla."
+      },
+      {
+       "bas": 3981.78,
+       "bit": 3984.06,
+       "metin": "Abi valla boklu, boku koydu kaçtı burada."
+      },
+      {
+       "bas": 3984.12,
+       "bit": 3985.46,
+       "metin": "Hiç tertemiz anlayıştı."
+      },
+      {
+       "bas": 3986.1,
+       "bit": 3987.86,
+       "metin": "Yerde kal sende, nedir o?"
+      },
+      {
+       "bas": 3987.86,
+       "bit": 3989.8,
+       "metin": "Of kedi osurduk, sakın yanlış anlamayın."
+      },
+      {
+       "bas": 3999.14,
+       "bit": 4000.26,
+       "metin": "Ana, tıkı bak."
+      },
+      {
+       "bas": 4000.42,
+       "bit": 4001.52,
+       "metin": "Şimdi iki seçenek var."
+      },
+      {
+       "bas": 4001.78,
+       "bit": 4003.82,
+       "metin": "Ya ikimiz de osurduk, kediye bak attık."
+      }
+     ],
+     "dokum_metni": "Bir de gözümüzün içine bakıyor Amurakoy'un ha! Oturdu mu piç? Sen bence fırtladın, şu da kediye attın oğlum. Biraz kediye iftira atıldı gibi geldi bana. Bak tertemiz kokuyor valla. Abi valla boklu, boku koydu kaçtı burada. Hiç tertemiz anlayıştı. Yerde kal sende, nedir o? Of kedi osurduk, sakın yanlış anlamayın. Ana, tıkı bak. Şimdi iki seçenek var. Ya ikimiz de osurduk, kediye bak attık.",
+     "klip_baslangic_sn": 3962.07,
+     "klip_bitis_sn": 4004.17
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "4633722af1269406512a02e6b053d524112448d56cbeb99d58b2405a78478b96",
+    "puan": 19.985,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-08T03:46:54Z"
+   },
+   "paket": "cikti/rraenee-20261201-01a23271/klip-01.json",
+   "tur": "klip"
+  },
+  "rraenee-20261201-01a23271-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 77,
+     "medyan_yuz_alani": 0.012609,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "c23c4fb889e5e2fbde10f3044d22d6c19a6f539bd51911d933b2de51ceb1a0e8",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.87013,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 77
+    },
+    "juri": {
+     "aileler": [
+      "inkling",
+      "nemotron"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 2,
+     "imza": "093f58caa9032fd01153dd0e928e5f09fd00acb7b9e5bced1c5230c5d9a05924",
+     "neden": "komedi_puani_dusuk",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "step",
+       "alinti": "Adamı sevmiyorum ama bıyığımı çeker, kaşıma dokunur, böyle geçerken omuz atar, bir tane vurun ammınav korumun.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 18681.64,
+       "gerekce": "Kurulum ilk 3 saniyede başlamıyor; bağlam bilmeyen izleyici için net komedi yapısı yok, daha çok kişisel şikayet/tehdit anlatısı. Son cümledeki çelişki hafif absürt olmasına rağmen yeterli komedi taşıyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Yani kalkıp dövmek, vurmak o tarz bir şey değil.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 18679.14,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 213.9
+      },
+      {
+       "aile": "inkling",
+       "alinti": "Hiç normal normal konuşurken birden küfür edip kaçtı.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 18667.7,
+       "gerekce": "Kesit bağlamsız izleyiciye açık, kendi başına kurulup net sonuçlanan bir espri sunmuyor; büyük ölçüde Kedrick adlı kişiye yönelik şikâyet/tehdit tonunda bir rant. Tek gülümseten an, normal konuşurken birinin birden küfür edip kaçmasındaki hafif absürtlük; ancak bu da güçlü bir punchline'a bağlanmıyor. Son cümle küfürlü ve anlaşılmaz/dağınık ('bir tane vurun ammınav korumun'), net bir sonuç vermiyor. Bağırma/küfür ve gerginlik puanı yükseltmez; bu yüzden 4-6 bandının alt ucunda, hafif gülümseten ama zayıf bir an olarak değerlendirildi.",
+       "kanitli": true,
+       "kurulum_alintisi": "Benim için çok uygun ama söyleyeceğim son bir şey daha var.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 18651.92,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 4,
+       "sure_sn": 68.5
+      },
+      {
+       "aile": "claude",
+       "alinti": "Adamı sevmiyorum ama bıyığımı çeker, kaşıma dokunur, böyle geçerken omuz atar, bir tane vurun ammınav korumun.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 18681.64,
+       "gerekce": "Espri, 'kalkıp dövmek o tarz bir şey değil' cümlesinden sonra gelen 'bir tane vurun' isteğindeki çelişkiyle çalışıyor; küçük rahatsızlıkların sıralanıp tek bir yumruğa bağlanması gülümsetiyor. Ancak puan 7'nin altında kalıyor: kesit bağlam gerektiriyor (Kedrick kim, 'küfür edip kaçtı' olayı ne), bağlamsız izleyici için sonuç yeterince net değil. Zamanlama: kesitin ilk 3 saniyesinde yalnız 'son bir şey daha var' ön cümlesi var; asıl kurulum 3,9. saniyede başlıyor. Espri cümlesinin payoff kelimesi ('bir tane vurun') cümlenin sonunda, cümle 18681.64'te başlıyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Kedrick denilen bir piç kurusu var.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 18655.46,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 5,
+       "sure_sn": 17.6
+      },
+      {
+       "aile": "deepseek",
+       "alinti": "Adamı sevmiyorum ama bıyığımı çeker, kaşıma dokunur, böyle geçerken omuz atar, bir tane vurun ammınav korumun.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 18681.64,
+       "gerekce": "Kurulum kesitin 3,9. saniyesinde başlıyor; ilk üç saniye yalnızca geçiş sözü. Kedrick'e dair iç bağlam gerektiren şikâyet listesi hafif gülümsetiyor ama bağlam bilmeyen izleyici için kendi başına kurulup net sonuçlanan bir espri yok; son cümle de dökümde bozuk.",
+       "kanitli": false,
+       "kurulum_alintisi": "Kedrick denilen bir piç kurusu var.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 18655.46,
+       "model": "opencode/deepseek-v4.1-flash-free",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 24.8
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Adamı sevmiyorum ama bıyığımı çeker, kaşıma dokunur, böyle geçerken omuz atar, bir tane vurun ammınav korumun.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 18681.64,
+       "gerekce": "Dökümde bir kurulum ve net bir espri sonucu yok. Konu kişisel bir şikayet ve rahatsızlık ifadesi; komik bir bağlam, gerginlik veya sonuç yok. Yalnız tepki veya teknik konuşma olduğu için 0-3 aralığında kalır.",
+       "kanitli": true,
+       "kurulum_alintisi": "Benim için çok uygun ama söyleyeceğim son bir şey daha var.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 18651.92,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 1.9
+      },
+      {
+       "aile": "kimi",
+       "alinti": "Adamı sevmiyorum ama bıyığımı çeker, kaşıma dokunur, böyle geçerken omuz atar, bir tane vurun ammınav korumun.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 18681.64,
+       "gerekce": "Dövmek niyetinde olmadığını söyleyip ardından çocukça bıyık, kaş ve omuz yakınmalarına geçmesi hafif bir tezat yaratıyor. Ancak kurulum kesitin sonuna kadar gecikiyor; ilk 3 saniyede komik kurulum yok ve önceki bölüm büyük ölçüde bağlama dayalı bir şikâyet.",
+       "kanitli": false,
+       "kurulum_alintisi": "Yani kalkıp dövmek, vurmak o tarz bir şey değil.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 18679.14,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 160.8
+      }
+     ],
+     "puan": 3.0,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 18651.92,
+       "bit": 18655.32,
+       "metin": "Benim için çok uygun ama söyleyeceğim son bir şey daha var."
+      },
+      {
+       "bas": 18655.46,
+       "bit": 18657.18,
+       "metin": "Kedrick denilen bir piç kurusu var."
+      },
+      {
+       "bas": 18658.06,
+       "bit": 18659.72,
+       "metin": "Sizin arkadaşınızmış galiba."
+      },
+      {
+       "bas": 18660.4,
+       "bit": 18664.4,
+       "metin": "Ben ona saygısızlık yapmadığım halde bana büyük bir saygısızlık yaptı."
+      },
+      {
+       "bas": 18664.54,
+       "bit": 18665.56,
+       "metin": "Terbiyesizlik yaptı."
+      },
+      {
+       "bas": 18665.76,
+       "bit": 18666.58,
+       "metin": "Ne yaptı abi ya?"
+      },
+      {
+       "bas": 18667.7,
+       "bit": 18671.26,
+       "metin": "Hiç normal normal konuşurken birden küfür edip kaçtı."
+      },
+      {
+       "bas": 18671.44,
+       "bit": 18672.56,
+       "metin": "Aman akşamım bak."
+      },
+      {
+       "bas": 18674.1,
+       "bit": 18676.28,
+       "metin": "O çocukla ayrı bir problemim var."
+      },
+      {
+       "bas": 18676.52,
+       "bit": 18678.52,
+       "metin": "Şimdiden size söylüyorum bilginiz olsun."
+      },
+      {
+       "bas": 18679.14,
+       "bit": 18681.64,
+       "metin": "Yani kalkıp dövmek, vurmak o tarz bir şey değil."
+      },
+      {
+       "bas": 18681.64,
+       "bit": 18689.62,
+       "metin": "Adamı sevmiyorum ama bıyığımı çeker, kaşıma dokunur, böyle geçerken omuz atar, bir tane vurun ammınav korumun."
+      }
+     ],
+     "dokum_metni": "Benim için çok uygun ama söyleyeceğim son bir şey daha var. Kedrick denilen bir piç kurusu var. Sizin arkadaşınızmış galiba. Ben ona saygısızlık yapmadığım halde bana büyük bir saygısızlık yaptı. Terbiyesizlik yaptı. Ne yaptı abi ya? Hiç normal normal konuşurken birden küfür edip kaçtı. Aman akşamım bak. O çocukla ayrı bir problemim var. Şimdiden size söylüyorum bilginiz olsun. Yani kalkıp dövmek, vurmak o tarz bir şey değil. Adamı sevmiyorum ama bıyığımı çeker, kaşıma dokunur, böyle geçerken omuz atar, bir tane vurun ammınav korumun.",
+     "klip_baslangic_sn": 18651.57,
+     "klip_bitis_sn": 18689.97
+    },
+    "neden": "komedi_puani_dusuk",
+    "onay": false,
+    "paket_imza": "093f58caa9032fd01153dd0e928e5f09fd00acb7b9e5bced1c5230c5d9a05924",
+    "puan": 19.5,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "komedi_puani_dusuk",
+    "zaman": "2026-12-08T03:50:30Z"
+   },
+   "paket": "cikti/rraenee-20261201-01a23271/klip-02.json",
+   "tur": "klip"
+  },
+  "rraenee-20261201-01a23271-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
+     "duzen": "tek",
+     "duzen_nedeni": "yuz_yok",
+     "kare": 40,
+     "medyan_yuz_alani": 0.000898,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "f3465141caac59731ae5bdc65b65c9d9d41b75e3e11c91cdcff8771b4e74dde0",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.675,
+     "surum": 2,
+     "yuz_orani": 0.725,
+     "yuzlu_kare": 29
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 19043.67,
+       "bit": 19046.51,
+       "metin": "Onlarla mevzumuzu çözdük, seninle çözmedik tek kaldın."
+      },
+      {
+       "bas": 19047.19,
+       "bit": 19048.21,
+       "metin": "Ne yapacaksın şimdi?"
+      },
+      {
+       "bas": 19048.75,
+       "bit": 19051.35,
+       "metin": "Yani bu şehre yalnız geldim, yalnız devam edeceğim herhalde."
+      },
+      {
+       "bas": 19051.47,
+       "bit": 19053.49,
+       "metin": "Ya seni yalnız sıkıştırırsak on kişiyi?"
+      },
+      {
+       "bas": 19055.25,
+       "bit": 19055.93,
+       "metin": "Soştum."
+      },
+      {
+       "bas": 19055.93,
+       "bit": 19058.69,
+       "metin": "Ama beni ne kadar sevdiğini duydum orada biliyor musunuz?"
+      },
+      {
+       "bas": 19058.79,
+       "bit": 19059.89,
+       "metin": "Evet seni seviyoruz."
+      },
+      {
+       "bas": 19060.09,
+       "bit": 19061.67,
+       "metin": "Ben de seni çok seviyorum."
+      },
+      {
+       "bas": 19061.73,
+       "bit": 19062.91,
+       "metin": "Bayılıyorum sana Hüseyin."
+      }
+     ],
+     "dokum_metni": "Onlarla mevzumuzu çözdük, seninle çözmedik tek kaldın. Ne yapacaksın şimdi? Yani bu şehre yalnız geldim, yalnız devam edeceğim herhalde. Ya seni yalnız sıkıştırırsak on kişiyi? Soştum. Ama beni ne kadar sevdiğini duydum orada biliyor musunuz? Evet seni seviyoruz. Ben de seni çok seviyorum. Bayılıyorum sana Hüseyin.",
+     "klip_baslangic_sn": 19043.32,
+     "klip_bitis_sn": 19063.26
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "695aedae28f45b110e4fb8580ec840413f30066bfd15b14b17f35aec16a59ac6",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-08T03:50:31Z"
+   },
+   "paket": "cikti/rraenee-20261201-01a23271/klip-03.json",
+   "tur": "klip"
+  },
   "rraenee-20261203-01a23cf4-klip-01": {
    "kalite": {
     "gorunurluk": {
