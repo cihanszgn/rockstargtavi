@@ -3846,6 +3846,334 @@
    "paket": "cikti/rraenee-20261203-01a23cf4/klip-02.json",
    "tur": "klip"
   },
+  "rraenee-20261208-01a25699-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
+     "duzen": "tek",
+     "duzen_nedeni": "yuz_yok",
+     "kare": 47,
+     "medyan_yuz_alani": 0.003027,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "569a270f535bc00b983c2abb14baffbcf4b8de8c8e2f6bc5c0dc915f0eec6a94",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.106383,
+     "surum": 2,
+     "yuz_orani": 0.170213,
+     "yuzlu_kare": 8
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 13732.9,
+       "bit": 13733.96,
+       "metin": "Tamam evladım."
+      },
+      {
+       "bas": 13745.01,
+       "bit": 13746.11,
+       "metin": "Abi sorayım mı Ayriss'e acaba?"
+      },
+      {
+       "bas": 13747.07,
+       "bit": 13747.77,
+       "metin": "Söyleyeyim mi daha doğru?"
+      },
+      {
+       "bas": 13747.81,
+       "bit": 13749.29,
+       "metin": "Ayriss'e söyle, sorma kanka."
+      },
+      {
+       "bas": 13750.77,
+       "bit": 13752.71,
+       "metin": "Alfa erkek olacaksın tezcan, Alfa."
+      },
+      {
+       "bas": 13754.03,
+       "bit": 13755.87,
+       "metin": "Alfa erkek sormaz, söyler."
+      }
+     ],
+     "dokum_metni": "Tamam evladım. Abi sorayım mı Ayriss'e acaba? Söyleyeyim mi daha doğru? Ayriss'e söyle, sorma kanka. Alfa erkek olacaksın tezcan, Alfa. Alfa erkek sormaz, söyler.",
+     "klip_baslangic_sn": 13732.55,
+     "klip_bitis_sn": 13756.22
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "882bf4f963c2720285d0b79ae8c1ba56bdec462810be62019e892d1c617bafbf",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-09T03:06:47Z"
+   },
+   "paket": "cikti/rraenee-20261208-01a25699/klip-01.json",
+   "tur": "klip"
+  },
+  "rraenee-20261208-01a25699-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
+     "duzen": "tek",
+     "duzen_nedeni": "yuz_yok",
+     "kare": 66,
+     "medyan_yuz_alani": 0,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "3a741a86b87618c24eb5758c6a224acb1ed00b6b1058c02899ae43b315789096",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0,
+     "surum": 2,
+     "yuz_orani": 0.0,
+     "yuzlu_kare": 0
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 14645.48,
+       "bit": 14646.98,
+       "metin": "Kanka sen bu arada yanlış anlamadın mı?"
+      },
+      {
+       "bas": 14647.16,
+       "bit": 14648.2,
+       "metin": "Biz sana kulüp evi dedik."
+      },
+      {
+       "bas": 14648.34,
+       "bit": 14649.48,
+       "metin": "Sen kulüp evi dedik değil mi?"
+      },
+      {
+       "bas": 14649.62,
+       "bit": 14650.12,
+       "metin": "Yanlış anlamadın mı?"
+      },
+      {
+       "bas": 14650.14,
+       "bit": 14650.82,
+       "metin": "Kulüp evi."
+      },
+      {
+       "bas": 14650.9,
+       "bit": 14652.9,
+       "metin": "Ben de kulübemde oturuyordum."
+      },
+      {
+       "bas": 14653.3,
+       "bit": 14654.02,
+       "metin": "Kulüp evinde."
+      },
+      {
+       "bas": 14654.14,
+       "bit": 14654.82,
+       "metin": "Kulübe mi orası?"
+      },
+      {
+       "bas": 14655.74,
+       "bit": 14656.78,
+       "metin": "Yani odam."
+      },
+      {
+       "bas": 14657.1,
+       "bit": 14659.04,
+       "metin": "Beni odaya da almadığınız için."
+      },
+      {
+       "bas": 14659.18,
+       "bit": 14662.76,
+       "metin": "Ben zaten orada da şeyde koridorda oturdum."
+      },
+      {
+       "bas": 14662.94,
+       "bit": 14665.0,
+       "metin": "Olsun ben alışığım odam yok."
+      },
+      {
+       "bas": 14665.5,
+       "bit": 14667.74,
+       "metin": "As siktirin seni odaya almıyorduk."
+      },
+      {
+       "bas": 14668.38,
+       "bit": 14669.7,
+       "metin": "Ben alışığım değil mi?"
+      },
+      {
+       "bas": 14669.7,
+       "bit": 14671.16,
+       "metin": "Zaten hiç odaya almıyordum."
+      },
+      {
+       "bas": 14671.16,
+       "bit": 14672.32,
+       "metin": "Ne me, ne me, ne me kardeşim."
+      },
+      {
+       "bas": 14672.48,
+       "bit": 14673.62,
+       "metin": "Kanka anasını vereceğim sana."
+      },
+      {
+       "bas": 14674.32,
+       "bit": 14675.84,
+       "metin": "Benim hiç odam yok."
+      },
+      {
+       "bas": 14676.12,
+       "bit": 14677.64,
+       "metin": "Bir de orası var zaten olsun."
+      }
+     ],
+     "dokum_metni": "Kanka sen bu arada yanlış anlamadın mı? Biz sana kulüp evi dedik. Sen kulüp evi dedik değil mi? Yanlış anlamadın mı? Kulüp evi. Ben de kulübemde oturuyordum. Kulüp evinde. Kulübe mi orası? Yani odam. Beni odaya da almadığınız için. Ben zaten orada da şeyde koridorda oturdum. Olsun ben alışığım odam yok. As siktirin seni odaya almıyorduk. Ben alışığım değil mi? Zaten hiç odaya almıyordum. Ne me, ne me, ne me kardeşim. Kanka anasını vereceğim sana. Benim hiç odam yok. Bir de orası var zaten olsun.",
+     "klip_baslangic_sn": 14645.13,
+     "klip_bitis_sn": 14677.99
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "d200805b3b41d6dd0522eb36987fd21844f180b7afa01c6dc38350169b76ef90",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-09T03:06:50Z"
+   },
+   "paket": "cikti/rraenee-20261208-01a25699/klip-02.json",
+   "tur": "klip"
+  },
+  "rraenee-20261208-01a25699-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
+     "duzen": "tek",
+     "duzen_nedeni": "yuz_yok",
+     "kare": 39,
+     "medyan_yuz_alani": 0.000417,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "409c0afd27e87a975841cea55856d988823e06e891fb5dd5941755442b36d4ce",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.025641,
+     "surum": 2,
+     "yuz_orani": 0.025641,
+     "yuzlu_kare": 1
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 14680.65,
+       "bit": 14681.17,
+       "metin": "Beyler."
+      },
+      {
+       "bas": 14681.17,
+       "bit": 14683.13,
+       "metin": "Bakın tüm sopalarınızı arabada bırakın."
+      },
+      {
+       "bas": 14683.61,
+       "bit": 14684.69,
+       "metin": "Sopa falan çekmeyeceğiz."
+      },
+      {
+       "bas": 14684.77,
+       "bit": 14685.51,
+       "metin": "Çantanızda dursun."
+      },
+      {
+       "bas": 14685.61,
+       "bit": 14685.91,
+       "metin": "Tamam mı?"
+      },
+      {
+       "bas": 14686.35,
+       "bit": 14687.25,
+       "metin": "Sopa falan çekmeyeceğiz."
+      },
+      {
+       "bas": 14687.37,
+       "bit": 14688.55,
+       "metin": "Belki adamlarda bıçak bıçak varsa."
+      },
+      {
+       "bas": 14688.63,
+       "bit": 14689.61,
+       "metin": "Sopa görürse bıçak çeker."
+      },
+      {
+       "bas": 14691.17,
+       "bit": 14693.19,
+       "metin": "İyi o zaman ben Urgun'un içerisine koyacağım."
+      },
+      {
+       "bas": 14693.69,
+       "bit": 14693.81,
+       "metin": "Evet."
+      },
+      {
+       "bas": 14693.99,
+       "bit": 14694.33,
+       "metin": "Kaymanbu."
+      },
+      {
+       "bas": 14694.57,
+       "bit": 14695.09,
+       "metin": "Kaymanbu."
+      },
+      {
+       "bas": 14695.83,
+       "bit": 14696.25,
+       "metin": "Tamam mı?"
+      },
+      {
+       "bas": 14696.25,
+       "bit": 14697.63,
+       "metin": "Sakın sopa falan çekmeyin ha."
+      },
+      {
+       "bas": 14697.77,
+       "bit": 14698.77,
+       "metin": "Adamda silah mülah vardır."
+      },
+      {
+       "bas": 14698.89,
+       "bit": 14699.59,
+       "metin": "Adamı tetiklemeyelim."
+      }
+     ],
+     "dokum_metni": "Beyler. Bakın tüm sopalarınızı arabada bırakın. Sopa falan çekmeyeceğiz. Çantanızda dursun. Tamam mı? Sopa falan çekmeyeceğiz. Belki adamlarda bıçak bıçak varsa. Sopa görürse bıçak çeker. İyi o zaman ben Urgun'un içerisine koyacağım. Evet. Kaymanbu. Kaymanbu. Tamam mı? Sakın sopa falan çekmeyin ha. Adamda silah mülah vardır. Adamı tetiklemeyelim.",
+     "klip_baslangic_sn": 14680.3,
+     "klip_bitis_sn": 14699.94
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "ce223a5cda27f0c2300f6cdb7702f6a37b63e4bf4e553c7bb44e1321f8d6309c",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-09T03:06:52Z"
+   },
+   "paket": "cikti/rraenee-20261208-01a25699/klip-03.json",
+   "tur": "klip"
+  },
   "tolunay-oren-20261123-sK6cOjVt-klip-02": {
    "hesap": "klip",
    "kanal_url": "https://www.youtube.com/@TolunayOren",
