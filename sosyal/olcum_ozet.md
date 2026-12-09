@@ -1,18 +1,18 @@
 # Sosyal ölçüm özeti
 
-Son ölçüm: 2026-12-08 14:52 UTC. Ham veri: `sosyal/olcum.json`.
+Son ölçüm: 2026-12-09 17:18 UTC. Ham veri: `sosyal/olcum.json`.
 
 ## Hesaplar
 
-- instagram / tr: takipçi 12, önceki günden +0, ilk ölçümden +10, medya 158, son gün reach 1044, son gün views 1147
-- youtube / klip: abone 6, önceki günden +0, ilk ölçümden +2, toplam izlenme 26517, video 24
-- youtube / tr: abone 6, önceki günden +0, ilk ölçümden +5, toplam izlenme 13957, video 52
+- instagram / tr: takipçi 12, önceki günden +0, ilk ölçümden +10, medya 165, son gün reach 665, son gün views 769
+- youtube / klip: abone 6, önceki günden +0, ilk ölçümden +2, toplam izlenme 26556, video 24
+- youtube / tr: abone 6, önceki günden +0, ilk ölçümden +5, toplam izlenme 14624, video 54
 
 ## En çok izlenen 10 içerik
 
 | # | Platform | Tür | İçerik | İzlenme | Etkileşim | Yayın (TR) |
 |---|---|---|---|---|---|---|
-| 1 | youtube/klip | short | eraycan-20261120-6bbb2ae2-klip-02 | 1611 | 5 | 22.11 05:48 |
+| 1 | youtube/klip | short | eraycan-20261120-6bbb2ae2-klip-02 | 1612 | 5 | 22.11 05:48 |
 | 2 | youtube/klip | short | hype-20261123-085efba7-klip-02 | 1428 | 4 | 25.11 20:00 |
 | 3 | youtube/klip | short | eraycan-20261128-7d56d312-klip-02 | 1426 | 8 | 29.11 18:29 |
 | 4 | youtube/klip | short | kemalcan-parlak-20261115-9ae47b40-klip-01 | 1388 | 15 | 19.11 03:22 |
@@ -27,20 +27,20 @@ Son ölçüm: 2026-12-08 14:52 UTC. Ham veri: `sosyal/olcum.json`.
 
 | Platform / biçim | Gönderi | Ort. izlenme | Ort. etkileşim |
 |---|---|---|---|
-| instagram / gorsel | 83 | 5.2 | 0.3 |
-| instagram / reel | 58 | 181.1 | 1.5 |
-| youtube / short | 80 | 509.9 | 3.8 |
+| instagram / gorsel | 87 | 5.1 | 0.3 |
+| instagram / reel | 61 | 179.6 | 1.5 |
+| youtube / short | 82 | 512.8 | 3.8 |
 
 ## Yayın saatine göre (Türkiye saati)
 
 | Saat dilimi | Gönderi | Ort. izlenme |
 |---|---|---|
-| 00-03 | 20 | 190.9 |
-| 04-07 | 33 | 205.5 |
-| 08-11 | 44 | 124.3 |
-| 12-15 | 48 | 220.8 |
-| 16-19 | 46 | 286.8 |
-| 20-23 | 30 | 395.5 |
+| 00-03 | 21 | 182.0 |
+| 04-07 | 34 | 199.7 |
+| 08-11 | 46 | 119.2 |
+| 12-15 | 50 | 236.1 |
+| 16-19 | 48 | 279.4 |
+| 20-23 | 31 | 391.8 |
 
 Not: Instagram izlenmesi `views` (yoksa `reach`; alınamazsa tabloda eksik; etkileşim beğeni+yorum'a düşer), YouTube izlenmesi `viewCount`. Yeni gönderide sayılar henüz küçüktür; yaşa dikkat.
 
