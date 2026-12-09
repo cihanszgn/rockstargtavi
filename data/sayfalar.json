@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"792eb896ab0f",
+"6b05f84f9294",
 "2026-12-10"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,12 +120,12 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"3d0dc2e85bb2",
+"db644cd2f24c",
 "2026-12-10"
 ],
 "de/spiele/apex-legends.html": [
-"cf38d465e8ee",
-"2026-12-04"
+"ea40deeea4c7",
+"2026-12-10"
 ],
 "de/spiele/arc-raiders.html": [
 "baf57533aabf",
@@ -312,8 +312,8 @@
 "2026-12-04"
 ],
 "de/thema/apexlegends.html": [
-"51e659225c87",
-"2026-12-07"
+"31085a9b26a5",
+"2026-12-10"
 ],
 "de/thema/blizzard.html": [
 "7d121d2bb74b",
@@ -348,7 +348,7 @@
 "2026-12-10"
 ],
 "de/thema/guncelleme.html": [
-"a01a1a52a621",
+"7f902f2a57cd",
 "2026-12-10"
 ],
 "de/thema/marathon.html": [
@@ -428,7 +428,7 @@
 "2026-12-09"
 ],
 "de/thema/tur-guncelleme.html": [
-"d09fa8153624",
+"3f5156d771bd",
 "2026-12-10"
 ],
 "de/thema/tur-haber.html": [
@@ -504,12 +504,12 @@
 "2026-12-10"
 ],
 "en/game-news.html": [
-"c87553c6f551",
+"77aac62d9ea4",
 "2026-12-10"
 ],
 "en/game/apex-legends.html": [
-"0b4aa6ec6030",
-"2026-12-04"
+"f0b413b5cdd8",
+"2026-12-10"
 ],
 "en/game/arc-raiders.html": [
 "662d96fc28ae",
@@ -764,7 +764,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"6bb63c911e81",
+"965f5e845003",
 "2026-12-10"
 ],
 "en/languages.html": [
@@ -800,8 +800,8 @@
 "2026-12-04"
 ],
 "en/tag/apexlegends.html": [
-"c215466986ed",
-"2026-12-07"
+"384b473f8025",
+"2026-12-10"
 ],
 "en/tag/blizzard.html": [
 "a16720c7e996",
@@ -836,7 +836,7 @@
 "2026-12-10"
 ],
 "en/tag/guncelleme.html": [
-"ae6f6840af3f",
+"94b8ec8e82a2",
 "2026-12-10"
 ],
 "en/tag/marathon.html": [
@@ -916,7 +916,7 @@
 "2026-12-09"
 ],
 "en/tag/tur-guncelleme.html": [
-"81d1f518afe8",
+"7d2e3b5d5df4",
 "2026-12-10"
 ],
 "en/tag/tur-haber.html": [
@@ -1056,12 +1056,12 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"503a67375a5e",
+"70c3e7301419",
 "2026-12-10"
 ],
 "es/juego/apex-legends.html": [
-"04439a20430d",
-"2026-12-04"
+"9234fd959e0e",
+"2026-12-10"
 ],
 "es/juego/arc-raiders.html": [
 "126e476102d7",
@@ -1248,7 +1248,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"782b5155f1b8",
+"b13d96c75741",
 "2026-12-10"
 ],
 "es/ofertas.html": [
@@ -1276,8 +1276,8 @@
 "2026-12-04"
 ],
 "es/tema/apexlegends.html": [
-"b43ee5f25c5b",
-"2026-12-07"
+"bf6bee15b94f",
+"2026-12-10"
 ],
 "es/tema/blizzard.html": [
 "db2fea07b9c2",
@@ -1312,7 +1312,7 @@
 "2026-12-10"
 ],
 "es/tema/guncelleme.html": [
-"158bca811052",
+"1c13b2efdaf5",
 "2026-12-10"
 ],
 "es/tema/marathon.html": [
@@ -1392,7 +1392,7 @@
 "2026-12-09"
 ],
 "es/tema/tur-guncelleme.html": [
-"48282162a841",
+"962f3e808de4",
 "2026-12-10"
 ],
 "es/tema/tur-haber.html": [
@@ -1452,8 +1452,8 @@
 "2026-12-04"
 ],
 "etiket/apexlegends.html": [
-"d2b2cd06e7bd",
-"2026-12-07"
+"de34e1a9d235",
+"2026-12-10"
 ],
 "etiket/blizzard.html": [
 "24c5c4830620",
@@ -1488,7 +1488,7 @@
 "2026-12-10"
 ],
 "etiket/guncelleme.html": [
-"1f7520fe7cf1",
+"6a76cb0035a0",
 "2026-12-10"
 ],
 "etiket/marathon.html": [
@@ -1568,7 +1568,7 @@
 "2026-12-09"
 ],
 "etiket/tur-guncelleme.html": [
-"fa6b00c85624",
+"d4efe7506706",
 "2026-12-10"
 ],
 "etiket/tur-haber.html": [
@@ -1624,7 +1624,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"2d5dcb3cebaf",
+"ca0695327907",
 "2026-12-10"
 ],
 "fr/calendrier-sorties.html": [
@@ -1712,12 +1712,12 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"e3e0cad5abce",
+"959e239dcf67",
 "2026-12-10"
 ],
 "fr/jeu/apex-legends.html": [
-"060c661d255d",
-"2026-12-04"
+"f02de9d18644",
+"2026-12-10"
 ],
 "fr/jeu/arc-raiders.html": [
 "656a8d1e292a",
@@ -1928,8 +1928,8 @@
 "2026-12-04"
 ],
 "fr/sujet/apexlegends.html": [
-"90d1d2802b23",
-"2026-12-07"
+"ab12473971d6",
+"2026-12-10"
 ],
 "fr/sujet/blizzard.html": [
 "4b955e20ca0c",
@@ -1964,7 +1964,7 @@
 "2026-12-10"
 ],
 "fr/sujet/guncelleme.html": [
-"d01eee70665a",
+"a0faa3e06eb1",
 "2026-12-10"
 ],
 "fr/sujet/marathon.html": [
@@ -2044,7 +2044,7 @@
 "2026-12-09"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"356b77c4bb71",
+"4e1e6433a9e5",
 "2026-12-10"
 ],
 "fr/sujet/tur-haber.html": [
@@ -2132,7 +2132,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"dc68120ef4e8",
+"4c5bc7566ff9",
 "2026-12-10"
 ],
 "indirimler.html": [
@@ -2152,12 +2152,12 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"a9be416e8310",
+"9c68d2ab56c8",
 "2026-12-10"
 ],
 "nl/games/apex-legends.html": [
-"950cacd4c89f",
-"2026-12-04"
+"4c706202ecac",
+"2026-12-10"
 ],
 "nl/games/arc-raiders.html": [
 "4f3c6b40b93b",
@@ -2416,7 +2416,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"e147d7c9d29d",
+"f8712be5be1f",
 "2026-12-10"
 ],
 "nl/nieuws.html": [
@@ -2432,8 +2432,8 @@
 "2026-12-04"
 ],
 "nl/onderwerp/apexlegends.html": [
-"a53e55a47ab3",
-"2026-12-07"
+"b9f205b447d7",
+"2026-12-10"
 ],
 "nl/onderwerp/blizzard.html": [
 "8346c0ce643d",
@@ -2468,7 +2468,7 @@
 "2026-12-10"
 ],
 "nl/onderwerp/guncelleme.html": [
-"6bd3bf1368f0",
+"8c975c2725b2",
 "2026-12-10"
 ],
 "nl/onderwerp/marathon.html": [
@@ -2548,7 +2548,7 @@
 "2026-12-09"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"85b2c68f224f",
+"a19b7e8c440d",
 "2026-12-10"
 ],
 "nl/onderwerp/tur-haber.html": [
@@ -2620,12 +2620,12 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"2d7308cd9c01",
+"112724409705",
 "2026-12-10"
 ],
 "oyun/apex-legends.html": [
-"4297b59e4d3d",
-"2026-12-04"
+"1cedf600834a",
+"2026-12-10"
 ],
 "oyun/arc-raiders.html": [
 "455e0bc4dfd4",
@@ -2992,8 +2992,8 @@
 "2026-12-04"
 ],
 "zh/huati/apexlegends.html": [
-"64d08bb59ef6",
-"2026-12-07"
+"7e74230b21c0",
+"2026-12-10"
 ],
 "zh/huati/blizzard.html": [
 "e26a8b950e65",
@@ -3028,7 +3028,7 @@
 "2026-12-10"
 ],
 "zh/huati/guncelleme.html": [
-"7fe6b29e6881",
+"3135d65f686e",
 "2026-12-10"
 ],
 "zh/huati/marathon.html": [
@@ -3108,7 +3108,7 @@
 "2026-12-09"
 ],
 "zh/huati/tur-guncelleme.html": [
-"9ba75bdee591",
+"a2837242e285",
 "2026-12-10"
 ],
 "zh/huati/tur-haber.html": [
@@ -3160,7 +3160,7 @@
 "2026-12-09"
 ],
 "zh/index.html": [
-"9918cac88642",
+"923423bc6ab4",
 "2026-12-10"
 ],
 "zh/laiyuan.html": [
@@ -3184,12 +3184,12 @@
 "2026-12-09"
 ],
 "zh/youxi-xinwen.html": [
-"34d7b74bba79",
+"6c83eaac4b6d",
 "2026-12-10"
 ],
 "zh/youxi/apex-legends.html": [
-"9d6a520cd32f",
-"2026-12-04"
+"e282864198a2",
+"2026-12-10"
 ],
 "zh/youxi/arc-raiders.html": [
 "3672b0e28f41",
