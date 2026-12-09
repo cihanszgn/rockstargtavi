@@ -1434,6 +1434,20 @@
   "url": "https://www.instagram.com/p/Dgfe9lADSaF/",
   "zaman": "2026-12-03T15:46:17+00:00"
  },
+ "helldivers-2-dune-desert-legionnaires-warbond-15-aralik|tr|youtube|short": {
+  "bicim": "short",
+  "boyut": 5786410,
+  "dil": "tr",
+  "durum": "tamam",
+  "id": "helldivers-2-dune-desert-legionnaires-warbond-15-aralik",
+  "kimlik": "AarFVM3Kk10",
+  "niyet_zamani": "2026-12-09T12:48:51+00:00",
+  "oturum": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,localizations&upload_id=AEM5jnEXLUOnk-7s4qBkTIYTok4uMXNjxs8OUtSScqXCfbEjchZ3gQGTl6U8GyMZ9xPmknESBcMvElsDnmcebMsb8yzmMILd9aUN5XhYBzRki1I",
+  "platform": "youtube",
+  "sosyal_tur": "haber",
+  "url": "https://www.youtube.com/shorts/AarFVM3Kk10",
+  "zaman": "2026-12-09T12:48:51+00:00"
+ },
  "helldivers-2-wings-of-annihilation-guncelleme-8-aralik-2026|tr|instagram|gorsel": {
   "bicim": "gorsel",
   "dil": "tr",
