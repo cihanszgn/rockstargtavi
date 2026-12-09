@@ -1,0 +1,100 @@
+{
+ "id": "marathon-symbiosis-open-play-week-2026-12-08",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Marathon est gratuit pour tous jusqu'au 15 décembre. La mise à jour Symbiosis est sortie le 8 décembre.",
+   "veri": {
+    "ust_etiket": "Semaine gratuite",
+    "baslik": "Symbiosis : gratuit jusqu'au 15 décembre",
+    "vurgu": [
+     "gratuit jusqu'au 15 décembre"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Marathon Symbiosis",
+    "alt": "Disponible maintenant"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Elle ajoute le mode PvE permanent Expedition, le nouveau Runner Bishop et un Team Deathmatch bêta 3v3.",
+   "veri": {
+    "baslik": "Nouveautés",
+    "maddeler": [
+     {
+      "metin": "Mode PvE permanent Expedition",
+      "tetik": "Expedition"
+     },
+     {
+      "metin": "Nouveau Runner Bishop",
+      "tetik": "Bishop"
+     },
+     {
+      "metin": "Team Deathmatch bêta 3v3",
+      "tetik": "Team Deathmatch"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Nouveautés",
+    "alt": "Expedition, Bishop, 3v3"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "La progression est conservée si vous achetez le jeu, et les drops Twitch et TikTok durent jusqu'au 22 décembre.",
+   "veri": {
+    "baslik": "Dates et accès",
+    "platformlar": [],
+    "sayilar": [
+     {
+      "deger": "3v3",
+      "etiket": "Team Deathmatch"
+     }
+    ],
+    "not": "L'Open Play Week a commencé le 8 décembre"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Semaine gratuite",
+    "alt": "8–15 décembre"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Allez-vous essayer Expedition dès le premier jour ou attendre vos amis ?",
+   "veri": {
+    "cagri": "Le premier jour ou avec des amis ?",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

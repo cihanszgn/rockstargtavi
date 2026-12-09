@@ -1,0 +1,100 @@
+{
+ "id": "marathon-symbiosis-open-play-week-2026-12-08",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Marathon is free for everyone until December 15. The Symbiosis update launched on December 8.",
+   "veri": {
+    "ust_etiket": "Free play week",
+    "baslik": "Symbiosis out now: free until December 15",
+    "vurgu": [
+     "free until December 15"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Marathon Symbiosis",
+    "alt": "Out now on PC"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "It adds the permanent PvE mode Expedition, the new Runner Bishop and a 3v3 beta Team Deathmatch.",
+   "veri": {
+    "baslik": "What's new",
+    "maddeler": [
+     {
+      "metin": "Permanent PvE mode Expedition",
+      "tetik": "Expedition"
+     },
+     {
+      "metin": "New Runner Bishop",
+      "tetik": "Bishop"
+     },
+     {
+      "metin": "3v3 beta Team Deathmatch",
+      "tetik": "Team Deathmatch"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "What's new",
+    "alt": "Expedition, Bishop, 3v3"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Progress carries over if you buy the game, and Twitch and TikTok drops run through December 22.",
+   "veri": {
+    "baslik": "Dates and access",
+    "platformlar": [],
+    "sayilar": [
+     {
+      "deger": "3v3",
+      "etiket": "Team Deathmatch"
+     }
+    ],
+    "not": "Open Play Week began December 8"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Free play week",
+    "alt": "December 8–15"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Will you try Expedition on day one or wait for your friends?",
+   "veri": {
+    "cagri": "Day one or with friends?",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

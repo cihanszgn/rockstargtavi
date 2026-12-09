@@ -1,0 +1,101 @@
+{
+ "id": "marathon-symbiosis-open-play-week-2026-12-08",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "15 Aralık'a kadar herkese ücretsiz. Symbiosis güncellemesi 8 Aralık'ta çıktı.",
+   "veri": {
+    "ust_etiket": "Ücretsiz hafta",
+    "baslik": "Symbiosis çıktı: 15 Aralık'a kadar ücretsiz",
+    "vurgu": [
+     "ücretsiz",
+     "15 Aralık'a kadar"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Marathon Symbiosis",
+    "alt": "8 Aralık'ta yayında"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Güncelleme kalıcı PvE modu Expedition'ı, yeni Runner Bishop'u ve 3v3 beta Team Deathmatch'i ekliyor.",
+   "veri": {
+    "baslik": "Neler geliyor?",
+    "maddeler": [
+     {
+      "metin": "Kalıcı PvE modu Expedition",
+      "tetik": "Expedition"
+     },
+     {
+      "metin": "Yeni Runner Bishop",
+      "tetik": "Bishop"
+     },
+     {
+      "metin": "Beta Team Deathmatch 3v3",
+      "tetik": "Team Deathmatch"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Yeni modlar",
+    "alt": "Expedition, Bishop, 3v3"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Open Play Week'te kazanılanlar satın alırsan korunuyor; Twitch ve TikTok drop'ları 22 Aralık'a kadar sürüyor.",
+   "veri": {
+    "baslik": "Tarihler ve erişim",
+    "platformlar": [],
+    "sayilar": [
+     {
+      "deger": "3v3",
+      "etiket": "Team Deathmatch"
+     }
+    ],
+    "not": "Open Play Week 8 Aralık'ta başladı"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Ücretsiz hafta",
+    "alt": "8–15 Aralık"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Expedition'ı ilk gün mü denersin, arkadaşlarını mı beklersin?",
+   "veri": {
+    "cagri": "İlk gün mü, arkadaşlarınla mı?",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
