@@ -2560,7 +2560,7 @@ def canli_komutu(ayar: dict, dizin: pathlib.Path, kanal: str | None = None, en_c
 
 def paket_yollari(dizin: pathlib.Path, klasor: pathlib.Path | None = None) -> list[pathlib.Path]:
     kok = klasor or (dizin / 'cikti')
-    return sorted(y for y in kok.rglob('*.json') if 'eski' not in {x.lower() for x in y.parts}
+    return sorted(y for y in kok.rglob('*.json') if not {'eski', '_kirpma_yedek'} & {x.lower() for x in y.parts}
                   and not y.name.startswith('_') and y.with_suffix('.mp4').exists())
 
 

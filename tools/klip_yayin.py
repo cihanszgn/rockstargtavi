@@ -667,6 +667,62 @@ def hedef_coz(token: str, ogeler: list[dict], kayit: dict) -> dict:
 
 
 # ---------------------------------------------------------------- onayla / geri-çek
+def kirpma_baslangici(paket: dict, juri: dict):
+    import statistics
+    import klip_juri as kj
+    import klip_konusma as kk
+    if paket.get('kirpma') or juri.get('onay'):
+        return None
+    aileler = {}
+    for oy in juri.get('oylar', []):
+        aile = kj.aile(oy.get('model')) if oy.get('model') else oy.get('aile')
+        if (aile and aile not in aileler and oy.get('neden') == 'kurulum_ilk_uc_saniyede_degil'
+                and kj.sonlu(oy.get('kurulum_sn')) and kj.sonlu(oy.get('espri_sn'))
+                and oy['kurulum_sn'] - paket['klip_baslangic_sn'] > 3
+                and oy['kurulum_sn'] <= oy['espri_sn']):
+            aileler[aile] = oy
+    if len(aileler) < 2:
+        return None
+    bas = max(paket['klip_baslangic_sn'], statistics.median(o['kurulum_sn'] for o in aileler.values()) - .5)
+    if (paket['klip_bitis_sn'] - bas < kk.KLIP_MIN_SN
+            or any(kj.sonlu(o.get('espri_sn')) and o['espri_sn'] < bas for o in juri.get('oylar', []))):
+        return None
+    return bas
+
+
+def kirp_ve_denetle(o: dict, ayar: dict, juri: dict, esik: float):
+    import shutil
+    bas = kirpma_baslangici(o['paket'], juri)
+    if bas is None:
+        return None
+    yol, mp4 = o['json'], o['mp4']
+    yedek = yol.parent / '_kirpma_yedek'
+    yedek.mkdir(exist_ok=True)
+    jy, my = yedek / yol.name, yedek / mp4.name
+    if jy.exists() or my.exists():
+        return None
+    shutil.copy2(yol, jy)
+    shutil.copy2(mp4, my)
+    eski = o['paket']['klip_baslangic_sn']
+    try:
+        yk.paketten_uret(yol, ayar, yol.parent, yedek=yedek, secenek={'bas_kaydir': bas - eski})
+        paket = json.loads(yol.read_text(encoding='utf-8'))
+        paket['dokum_cumleleri'] = [s for s in paket.get('dokum_cumleleri', []) if s['bas'] >= bas]
+        paket['dokum_metni'] = ' '.join(s['metin'] for s in paket['dokum_cumleleri'])
+        paket['kirpma'] = {'eski_baslangic': eski, 'yeni_baslangic': bas,
+                            'neden': 'kurulum_ilk_uc_saniye', 'zaman': ks.simdi_iso()}
+        paket.pop('juri', None)
+        yol.write_text(json.dumps(paket, ensure_ascii=False, indent=2), encoding='utf-8')
+    except Exception:
+        shutil.copy2(jy, yol)
+        shutil.copy2(my, mp4)
+        raise
+    o['paket'] = paket
+    o['sure'] = (paket.get('video') or {}).get('sure_sn')
+    o.pop('_kalite', None)
+    return kalite_denetle(o, ayar, tekrar=True, esik=esik)
+
+
 def kalite_denetle(o: dict, ayar: dict, tekrar=False, esik: float | None = None) -> dict:
     """Son dosya ve zamanlı söz kanıtı; eski tek-model puanı kapıyı açamaz.
     `esik`: jüri onay eşiği; verilmezse sosyal/ayarlar.json klip.juri_min_puan."""
@@ -1768,7 +1824,7 @@ def kuyruga_yaz(o: dict, manifest: dict) -> int:
 
 
 def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, gun: str, ayar: dict,
-                 en_cok: int | None = None, en_eski: float | None = None) -> tuple[list[dict], list[str]]:
+                 en_cok: int | None = None, en_eski: float | None = None, kirpma_izin=True) -> tuple[list[dict], list[str]]:
     """Otomatik onaylanacak klipleri seçer ve MANIFESTE işler (kuru çalışmada kopya verilir).
     Hak = İstanbul günü ortak en çok 2 − bugün yüklenen açık/gizli − henüz paylaşılmamış otomatik; `en_cok` ile kısılır.
     Cio'nun kararı korunur: manifestte kaydı olan klip yalnız KENDİ otomatik kaydıysa (ve geri çekilmediyse) yeniden onaylanır.
@@ -1858,6 +1914,11 @@ def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, 
             jenerik_sayisi += 1
             continue
         kalite = kalite_denetle(o, ayar, esik=k['juri_min_puan'])
+        if not kalite['onay'] and kirpma_izin:
+            try:
+                kalite = kirp_ve_denetle(o, ayar, kalite.get('juri') or {}, k['juri_min_puan']) or kalite
+            except (OSError, RuntimeError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+                notlar.append(f"{o['id']}: kırpma başarısız: {str(exc)[-300:]}")
         if not kalite['onay']:
             kalite_reddi(o, manifest, kalite, otomatik=True)
             manifest['ogeler'][o['id']].pop('kuyruk', None)
@@ -2187,7 +2248,7 @@ def komut_otomatik_gizli(args) -> int:
                 print(b)
             for n in tamam_not:
                 print(f"ATLANDI {n}")
-        secilen, notlar = otomatik_sec(ogeler, calisma, sosyal, kayit, gun, ayar, args.en_cok, en_eski)
+        secilen, notlar = otomatik_sec(ogeler, calisma, sosyal, kayit, gun, ayar, args.en_cok, en_eski, not args.kuru)
         for n in notlar:
             print(f"ATLANDI {n}")
         etiket = "[kuru] " if args.kuru else ""
