@@ -2016,6 +2016,505 @@
    },
    "youtube": "https://www.youtube.com/shorts/8Fv1_KFGJ9M"
   },
+  "hype-20261209-01a25bd2-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 38,
+     "medyan_yuz_alani": 0.014047,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "6e8498fae54745907536646ab317c5eedca7578f2a943d2f7aa2d7b061bba6dc",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 38
+    },
+    "juri": {
+     "aileler": [
+      "gpt"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 1,
+     "imza": "d8fd55d6b911a74f54c01a44313c7f7b84efb2e45ec56251211c94c4b8022269",
+     "neden": "juri_yetersiz",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "step",
+       "alinti": "Gece muhabirine çıkmışsın amın akın.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 881.21,
+       "gerekce": "Kurulum kesitin ilk 3 saniyesinde başlamıyor; asıl espri haberlere çıkma/gece muhabiri bağlamına dayanıyor ve bağlam bilmeyen izleyici için tek başına net komik bir sonuç sunmuyor. Yalnızca hafif gülümseten, sıradan bir sohbet anı.",
+       "kanitli": false,
+       "kurulum_alintisi": "Haberlere çıkmışsın kanka.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 874.79,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 165.0
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15001,\"limit\":15000}}",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "inkling",
+       "hata": "python.exe: 240 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "deepseek",
+       "alinti": "Olan bir insan hiç bakmaz mı ya?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 886.23,
+       "gerekce": "Kurulum (habere çıkan arkadaşın kendini izlediğinin ortaya dökülmesi) kesitin ilk 3 saniyesinde değil, 4,2. saniyede başlıyor; öncesi sadece selamlaşma. Espri fikri (izlediğini 'bir insan hiç bakmaz mı' diye savunmak) kendi başına anlaşılır ve hafif gülümsetiyor, ama küfürlü hitap ve iki kişilik önceki bağlam olmadan etkisi sınırlı; bu yüzden orta-alt puan.",
+       "kanitli": false,
+       "kurulum_alintisi": "Haberlere çıkmışsın kanka.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 874.79,
+       "model": "opencode/deepseek-v4.1-flash-free",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 21.6
+      },
+      {
+       "aile": "claude",
+       "alinti": "Hiç alakamda duruyorum yani.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 883.95,
+       "gerekce": "Kurulum 'haberlere çıkmışsın' sözüyle başlıyor ama kesitin ilk 3 saniyesinde değil, yaklaşık 4,2. saniyede geliyor. Espri, ortamda hiç alakası olmadan duran birinin kendini savunmasıdır ve gülümsetir; ancak 'gece muhabiri' bağlamı ve 'haberlere çıkmak' durumu bağlam bilmeyen izleyiciye tam açık değil. Güçlü bir sonuç ya da kapanış vuruşu yok.",
+       "kanitli": false,
+       "kurulum_alintisi": "Haberlere çıkmışsın kanka.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 874.79,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 15.5
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Gece muhabirine çıkmışsın amın akın.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 881.21,
+       "gerekce": "Kurulum ilk 3 saniyede başlamamış ve espri yalnızca küfürle desteklenen bir tepki; bağlam bilmeyen izleyiciye açık bir komik kurulum ve net sonuç yok.",
+       "kanitli": false,
+       "kurulum_alintisi": "Sen kendini izledin mi haberlere çıkmışsın?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 879.29,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 2.1
+      },
+      {
+       "aile": "gpt",
+       "alinti": "Gece muhabirine çıkmışsın amın akın.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 881.21,
+       "gerekce": "Haber göndermesi var, ancak dökümde bağlamdan bağımsız açık bir espri ve net sonuç görünmüyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Senden ne haber?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 871.81,
+       "model": "codex/gpt-6.1-terra",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 5.0
+      }
+     ],
+     "puan": 2,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 870.93,
+       "bit": 871.49,
+       "metin": "İyiyim."
+      },
+      {
+       "bas": 871.81,
+       "bit": 872.65,
+       "metin": "Senden ne haber?"
+      },
+      {
+       "bas": 873.03,
+       "bit": 873.81,
+       "metin": "İyi ne olsun?"
+      },
+      {
+       "bas": 874.79,
+       "bit": 876.17,
+       "metin": "Haberlere çıkmışsın kanka."
+      },
+      {
+       "bas": 879.29,
+       "bit": 881.21,
+       "metin": "Sen kendini izledin mi haberlere çıkmışsın?"
+      },
+      {
+       "bas": 881.21,
+       "bit": 882.49,
+       "metin": "Gece muhabirine çıkmışsın amın akın."
+      },
+      {
+       "bas": 882.59,
+       "bit": 883.79,
+       "metin": "Ya kanka sorma."
+      },
+      {
+       "bas": 883.95,
+       "bit": 885.45,
+       "metin": "Hiç alakamda duruyorum yani."
+      },
+      {
+       "bas": 885.93,
+       "bit": 886.23,
+       "metin": "Şak şak."
+      },
+      {
+       "bas": 886.23,
+       "bit": 887.87,
+       "metin": "Olan bir insan hiç bakmaz mı ya?"
+      },
+      {
+       "bas": 887.93,
+       "bit": 889.01,
+       "metin": "Gözü de mi kaymaz yani?"
+      }
+     ],
+     "dokum_metni": "İyiyim. Senden ne haber? İyi ne olsun? Haberlere çıkmışsın kanka. Sen kendini izledin mi haberlere çıkmışsın? Gece muhabirine çıkmışsın amın akın. Ya kanka sorma. Hiç alakamda duruyorum yani. Şak şak. Olan bir insan hiç bakmaz mı ya? Gözü de mi kaymaz yani?",
+     "klip_baslangic_sn": 870.58,
+     "klip_bitis_sn": 889.36
+    },
+    "neden": "juri_yetersiz",
+    "onay": false,
+    "paket_imza": "d8fd55d6b911a74f54c01a44313c7f7b84efb2e45ec56251211c94c4b8022269",
+    "puan": 34.42,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "juri_yetersiz",
+    "zaman": "2026-12-10T14:54:48Z"
+   },
+   "paket": "cikti/hype-20261209-01a25bd2/klip-01.json",
+   "tur": "klip"
+  },
+  "hype-20261209-01a25bd2-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 39,
+     "medyan_yuz_alani": 0.014322,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "5b55f107199a6181438767ad9888cdacf077b8561cac8b17b7d8ec522c2187cb",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 39
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "deepseek",
+      "gpt",
+      "kimi",
+      "nemotron",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 6,
+     "imza": "11a6e20aaaee56eaaaa1d1770a533238fe38d39b95638dae80a18cd2ee4d3c04",
+     "neden": "komedi_puani_dusuk",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "step",
+       "alinti": "Amına koyun.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1402.25,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor ve ilginç bir yorum vaad ediyor. Ancak espri 'Night', 'chat' gibi platforma özgü terimlere bağlı; bağlam bilmeyen izleyici için yorumun mantığı net çıkmıyor. Sonuç yalnızca küfürlü bir tepki cümlesiyle sınırlı kalıyor, bu da komedi gücünü düşürüyor. Hafif gülümseten, güçlü olmayan bir an.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bak hayatımda ilk defa bu kadar ilginç bir yorum görüyorum.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1385.93,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 176.2
+      },
+      {
+       "aile": "deepseek",
+       "alinti": "Night yayını yapacaksan yayını kapat daha iyi.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1390.69,
+       "gerekce": "Kesit kendi başına bir espri kurmuyor; sunucu yalnızca bir izleyici yorumunu okuyup tepki veriyor. Yorumdaki iğneleme (\"yayını kapat daha iyi\") ve sondaki küfür tek başına bağlam bilmeyen izleyici için kurulum-sonuç yapısı taşımıyor, iç şaka/izleyici hakareti düzeyinde kalıyor. Bu nedenle tepki-yorum okuma sınıfında düşük puan.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bak şu yorumlara bak ne diyorsun hocam?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1383.67,
+       "model": "opencode/deepseek-v4.1-flash-free",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 10.9
+      },
+      {
+       "aile": "claude",
+       "alinti": "Amına koyun.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1402.25,
+       "gerekce": "Kesit, yayıncının okuduğu chat yorumlarından oluşuyor. Son cümle 'Amına koyun.' bir tepki ünlemi olarak kalıyor, net bir ters köşe yok. 'Night' göndermesi bağlam bilmeyen izleyiciye açık değil. Kurulum ilk 3 saniyede başlıyor ama espri kesitte taşınmıyor; ağırlıklı olarak chat okuma ve tepki.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bak şu yorumlara bak ne diyorsun hocam?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1383.67,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 12.8
+      },
+      {
+       "aile": "gpt",
+       "alinti": "Night yayını yapacaksan yayını kapat daha iyi.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1390.69,
+       "gerekce": "Yorum sert bir tepki içeriyor; bağlam bilmeyen izleyici için belirgin bir komedi sonucu oluşturmuyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bak şu yorumlara bak ne diyorsun hocam?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1383.67,
+       "model": "codex/gpt-6.1-terra",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 6.3
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Amına koyun.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1402.25,
+       "gerekce": "Kesitte net bir komik kurulum ve sonuç yok. Sözler yalnız bir yorumu okuma ve tepki verme sürecidir. 'Amına koyun' ifadesi yalnızca tepki/refleks içerdiği için 0-3 aralığında kalır.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bak hayatımda ilk defa bu kadar ilginç bir yorum görüyorum.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1385.93,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 2.3
+      },
+      {
+       "aile": "kimi",
+       "alinti": "Night yayını yapacaksan yayını kapat daha iyi.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1390.69,
+       "gerekce": "Kesit chat yorumunu okumaya, yorumlamaya ve küfürlü tepkiye dayanıyor. Night referansı bağlam bilgisi gerektiriyor; bağlam bilmeyen izleyici için bağımsız, net bir komedi kurulumu ve sonucu oluşmuyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bak hayatımda ilk defa bu kadar ilginç bir yorum görüyorum.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1385.93,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 109.9
+      },
+      {
+       "aile": "inkling",
+       "hata": "python.exe: 240 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "cagri_hatasi",
+       "onay": false
+      }
+     ],
+     "puan": 3.0,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 1383.67,
+       "bit": 1385.83,
+       "metin": "Bak şu yorumlara bak ne diyorsun hocam?"
+      },
+      {
+       "bas": 1385.93,
+       "bit": 1388.21,
+       "metin": "Bak hayatımda ilk defa bu kadar ilginç bir yorum görüyorum."
+      },
+      {
+       "bas": 1389.33,
+       "bit": 1390.59,
+       "metin": "Yayını hiç yapma."
+      },
+      {
+       "bas": 1390.69,
+       "bit": 1392.79,
+       "metin": "Night yayını yapacaksan yayını kapat daha iyi."
+      },
+      {
+       "bas": 1393.03,
+       "bit": 1397.53,
+       "metin": "Yani abi yani diyor ki ben buradayım abi."
+      },
+      {
+       "bas": 1397.79,
+       "bit": 1399.39,
+       "metin": "Ben bu chatteyim."
+      },
+      {
+       "bas": 1399.83,
+       "bit": 1402.07,
+       "metin": "Ve sen hani buraya Night'la gelemezsin diyor."
+      },
+      {
+       "bas": 1402.25,
+       "bit": 1402.71,
+       "metin": "Amına koyun."
+      }
+     ],
+     "dokum_metni": "Bak şu yorumlara bak ne diyorsun hocam? Bak hayatımda ilk defa bu kadar ilginç bir yorum görüyorum. Yayını hiç yapma. Night yayını yapacaksan yayını kapat daha iyi. Yani abi yani diyor ki ben buradayım abi. Ben bu chatteyim. Ve sen hani buraya Night'la gelemezsin diyor. Amına koyun.",
+     "klip_baslangic_sn": 1383.32,
+     "klip_bitis_sn": 1403.06
+    },
+    "neden": "komedi_puani_dusuk",
+    "onay": false,
+    "paket_imza": "11a6e20aaaee56eaaaa1d1770a533238fe38d39b95638dae80a18cd2ee4d3c04",
+    "puan": 48.025,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "komedi_puani_dusuk",
+    "zaman": "2026-12-10T14:58:49Z"
+   },
+   "paket": "cikti/hype-20261209-01a25bd2/klip-02.json",
+   "tur": "klip"
+  },
+  "hype-20261209-01a25bd2-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: yuz_ortada)",
+     "duzen": "tek",
+     "duzen_nedeni": "yuz_ortada",
+     "kare": 40,
+     "medyan_yuz_alani": 0.01766,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "461a9c27082e3ac7bc56d9684efc71b56bd2b7bb523bb83cb3e84791e7e93503",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 40
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 2632.64,
+       "bit": 2634.56,
+       "metin": "Oğlum Ercan bu süper olmuş lan."
+      },
+      {
+       "bas": 2635.36,
+       "bit": 2636.06,
+       "metin": "Çok iyi ya."
+      },
+      {
+       "bas": 2636.08,
+       "bit": 2637.04,
+       "metin": "Valla acil bunlar."
+      },
+      {
+       "bas": 2637.32,
+       "bit": 2637.72,
+       "metin": "Ercan."
+      },
+      {
+       "bas": 2639.08,
+       "bit": 2639.72,
+       "metin": "Ercan."
+      },
+      {
+       "bas": 2640.5,
+       "bit": 2641.02,
+       "metin": "Manyak mısın?"
+      },
+      {
+       "bas": 2641.1,
+       "bit": 2642.96,
+       "metin": "Oğlum vallahi bu çok güzel olmuş."
+      },
+      {
+       "bas": 2647.7,
+       "bit": 2648.72,
+       "metin": "Şakasız iyi bence."
+      },
+      {
+       "bas": 2648.9,
+       "bit": 2650.36,
+       "metin": "Oğlum bu kadar saç yok bende."
+      },
+      {
+       "bas": 2650.62,
+       "bit": 2651.74,
+       "metin": "Elbesinin nikahı."
+      }
+     ],
+     "dokum_metni": "Oğlum Ercan bu süper olmuş lan. Çok iyi ya. Valla acil bunlar. Ercan. Ercan. Manyak mısın? Oğlum vallahi bu çok güzel olmuş. Şakasız iyi bence. Oğlum bu kadar saç yok bende. Elbesinin nikahı.",
+     "klip_baslangic_sn": 2632.29,
+     "klip_bitis_sn": 2652.09
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "02dc75a02ff408c860a3f0aa7e5bb876414f1c99eb7d1fed1c7e905f57fbe9f9",
+    "puan": 24.745,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-10T14:58:50Z"
+   },
+   "paket": "cikti/hype-20261209-01a25bd2/klip-03.json",
+   "tur": "klip"
+  },
   "jahrein-20261116-82e22279-klip-02": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/jahrein",
