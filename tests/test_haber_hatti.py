@@ -1443,6 +1443,36 @@ class HatTests(unittest.TestCase):
         self.assertIn('yazar', self.hat.model_zincir_hatalari)
         self.assertNotIn('icerik_reddi', self.hat.sonuc)
 
+    def test_candidate_rejected_by_two_writers_is_remembered_even_when_a_backup_timed_out(self):
+        # 2026-12-10 arızası: iki model "Steam" uydurmasıyla reddedildi, ücretsiz yedek zaman aşımına düştü;
+        # ortam hatası karıştığı için aday hatırlanmıyor, her saat aynı aday turun süresini tüketiyordu.
+        self.hat.config['yazar'] = [{'ad': 'writer'}, {'ad': 'writer-2'}, {'ad': 'free'}]
+        candidate = dict(self._aday(0, 'Sezon'), kaynak_metni='verified ' * 80)
+        with patch.object(self.hat, 'prompt', return_value='write'),                 patch.object(self.hat, 'model', side_effect=['bozuk', 'bozuk', 'bozuk', 'bozuk', TimeoutError('zaman aşımı')]):
+            self.assertIsNone(self.hat.yaz(candidate))
+        self.assertTrue(self.hat.zincir_ortam)
+        self.assertEqual(self.hat.gorulen[h.adres(candidate)]['asama'], 'yazar')
+
+    def test_single_writer_rejection_with_timeout_is_not_remembered(self):
+        self.hat.config['yazar'] = [{'ad': 'writer'}, {'ad': 'free'}]
+        candidate = dict(self._aday(0, 'Sezon'), kaynak_metni='verified ' * 80)
+        with patch.object(self.hat, 'prompt', return_value='write'),                 patch.object(self.hat, 'model', side_effect=['bozuk', 'bozuk', TimeoutError('zaman aşımı')]):
+            self.assertIsNone(self.hat.yaz(candidate))
+        self.assertNotIn(h.adres(candidate), self.hat.gorulen)
+
+    def test_writer_chain_skipped_only_for_publish_reserve_is_budget_end_not_chain_failure(self):
+        # 2026-12-10: süre rezerve inince bütün yazarlar atlandı ve sahte "Yazar zinciri tükendi" uyarısı gitti.
+        self.hat.config['yazar'] = [{'ad': 'writer', 'zaman_asimi': 300}]
+        self.hat.config['yayin_rezervi'] = 900
+        self.hat.deadline = 1000
+        candidate = dict(self._aday(0, 'Sezon'), kaynak_metni='verified ' * 80)
+        with patch.object(h.time, 'monotonic', return_value=2), patch.object(self.hat, 'prompt', return_value='write'),                 patch.object(self.hat, 'model') as model:
+            self.assertFalse(self.hat.yazar_sigar())
+            self.assertIsNone(self.hat.yaz(candidate))
+            model.assert_not_called()
+        self.assertNotIn('yazar', self.hat.model_zincir_hatalari)
+        self.assertEqual([x['asama'] for x in self.hat.sonuc['butce_bitti']], ['yazar'])
+
     def test_auditor_chain_exhausted_only_by_invalid_answers_is_not_a_chain_failure(self):
         self.hat.config['denetci'] = [{'ad': 'auditor', 'aile': 'step'}]
         with patch.object(self.hat, 'model', return_value='{"kararlar": []}'), \

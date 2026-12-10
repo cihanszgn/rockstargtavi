@@ -1294,6 +1294,9 @@ class Hat:
         self.zincir_ortam = False
         # En az bir model yanıt döndürdü mü: yanıt gelip içeriği reddedilen zincir altyapı arızası değil aday reddidir.
         self.zincir_yanit = False
+        # İçerik reddi veren farklı modeller ve rezerv yüzünden hiç başlatılmayan çağrı (2026-12-10 arızası).
+        self.zincir_red = set()
+        self.zincir_butce = False
         if self.config.get('saglik_siralama'):
             models = self.saglik.sirala(models, stage)
         # yedek_aile: çağıran, yazar ailesinden denetçileri bilerek seçtiyse (denetle'nin son çaresi) aile süzgecini atlar.
@@ -1340,6 +1343,7 @@ class Hat:
                 gerekli = spec['zaman_asimi']
                 if butce < gerekli:
                     self.zincir_ortam = True
+                    self.zincir_butce = True
                     self.sonuc['modeller'].append({'asama': stage, 'model': spec['ad'], 'atlandi': 'yayın rezervi korunuyor',
                                                    'kalan_saniye': round(max(0, butce), 1), 'gerekli_saniye': gerekli})
                     break
@@ -1383,6 +1387,8 @@ class Hat:
                         yedek = kopya
                     message = str(exc)[:1500]
                     outcome = sonuc_turu(exc)
+                    if error is None or isinstance(error, ValueError):
+                        self.zincir_red.add(spec['ad'])
                     self.saglik.kaydet(spec, outcome, time.monotonic() - started, stage)
                     # İlk 5xx geçici sayılır (aynı istek bir kez yinelenir); kapatma yalnız kota ve ısrarlı 5xx için
                     # bütün aşamalarda geçerlidir. Zaman aşımı/servis hatası yalnız o aşamayı kapatır (aşağıda unavailable):
@@ -1807,10 +1813,24 @@ class Hat:
             self.zincir_sonucu_kaydet('yazar', candidate['baslik'])
         # Model 'atla' dediyse ya da zincir model çıktısıyla tükendiyse hatırla. Ortam hatası
         # (kota, zaman aşımı, komut yok) ve kota reddi hatırlanmaz; sonraki tur yeniden denenir.
-        if not kota and (result or not self.zincir_ortam):
+        # İki ayrı model içeriği reddedildiyse (ör. kaynakta olmayan "Steam") aday da hatırlanır: kota/zaman aşımı
+        # karışsa bile her saat aynı adayı yeniden yazdırıp turun süresini tüketmesin (2026-12-10 arızası).
+        if not kota and (result or not self.zincir_ortam or len(self.zincir_red) >= 2):
             self.hafiza_kaydet(url, 'al', candidate.get('on_puan'), neden, 'yazar')
         self.sonuc['atlanan'].append({'baslik': candidate['baslik'], 'neden': neden})
         return None
+
+    def yazar_sigar(self):
+        """Kalan bütçeye (yayın + denetim rezervi düşülmüş) en az bir yazar çağrısı sığıyor mu.
+
+        Sığmıyorsa aday hiç başlatılmaz; yoksa bütün modeller 'yayın rezervi korunuyor' diye atlanır ve
+        boş zincir altyapı arızası sayılıp sahte 'Yazar zinciri tükendi' uyarısı gider (2026-12-10)."""
+        specs = [s for s in self.config.get('yazar', []) if s['ad'] not in self.kapali_modeller
+                 and s.get('tur') not in self.kapali_saglayicilar and not self.ucretsiz_disi(s)]
+        if not specs:
+            return True  # karar zincirin kendi kayıtlarına kalsın
+        butce = self.model_butcesi() - float(self.config.get('denetim_rezervi', 0))
+        return butce >= min(self.cagri_suresi('yazar', s) for s in specs)
 
     def zincir_sonucu_kaydet(self, stage, baslik):
         """Sonuçsuz biten zinciri ayırır: hiç yanıt yoksa (kota, zaman aşımı, sağlayıcı yok) altyapı arızasıdır ve
@@ -1818,6 +1838,9 @@ class Hat:
         süreklileşmesini 'iki ardışık tur yayınsız' ve 6 saatlik yayın bekçisi uyarıları yakalar."""
         if self.zincir_yanit:
             self.sonuc.setdefault('icerik_reddi', []).append({'asama': stage, 'baslik': baslik})
+        elif getattr(self, 'zincir_butce', False):
+            # Süre yayın rezervine indiği için hiçbir model başlatılmadı: altyapı arızası değil, tur bütçesi bitti.
+            self.sonuc.setdefault('butce_bitti', []).append({'asama': stage, 'baslik': baslik})
         else:
             self.model_zincir_hatalari.add(stage)
 
@@ -1922,7 +1945,7 @@ class Hat:
                 continue
             # Onaylı paketi derleme/test/push/canlı doğrulama için korunan bütçeyle yayımla;
             # son dakikalarda yeni bir model çağrısı mevcut onayın yayınını engellemesin.
-            if self.deadline - time.monotonic() < self.config.get('yayin_rezervi', 900):
+            if self.deadline - time.monotonic() < self.config.get('yayin_rezervi', 900) or not self.yazar_sigar():
                 self.sonuc['atlanan'].append({'baslik': candidate['baslik'], 'neden': 'yayın bütçesi korunuyor: yedek araştırma başlatılmadı'})
                 break
             self.sonuc['yazim_deneme'] = self.sonuc.get('yazim_deneme', 0) + 1
