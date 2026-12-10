@@ -164,26 +164,55 @@ def sahte_haber(makale):
     return sahte
 
 
-def denetci_olc(hat):
-    articles = h.oku(hat.root / 'data/icerik.json')
+CANLI_DEPO = pathlib.Path('/home/haberci/rockstargtavi')
+URETIM_DENETCI_SINIRI = 120  # otomasyon/modeller-sunucu.json denetci aşaması zaman_asimi
+
+
+def kanit_bul(makale, kanit):
+    """Üretimde haber_aday gibi: haberin kaynak adreslerinden biriyle eşleşen kaynak metinli aday (yoksa None)."""
+    for kaynak in makale.get('kaynaklar', []):
+        if kanit and kaynak.get('url') in kanit:
+            return kanit[kaynak['url']]
+    return None
+
+
+def denetci_hazirla(hat, indeksler=(0, 1)):
+    """Ölçüm kopyasında: sınanacak gerçek haberleri alır ve kopyanın yayın listesinden çıkarır (denetçi 'mevcut
+    haberlerle aynı olay' diye kendi örneğini reddetmesin). Canlı depoyu asla değiştirmez."""
+    if hat.root.resolve().parts[-3:] == CANLI_DEPO.parts[-3:]:
+        raise ValueError('canlı depoda haber kaldırılamaz')
+    yol = hat.root / 'data/icerik.json'
+    haberler = h.oku(yol)
+    secilen = [copy.deepcopy(haberler[i]) for i in indeksler]
+    ids = {x['id'] for x in secilen}
+    yol.write_text(json.dumps([x for x in haberler if x['id'] not in ids], ensure_ascii=False, indent=2), encoding='utf-8')
+    return secilen
+
+
+def denetci_olc(hat, indeksler=(0, 1), kanit=None, haberler=None):
+    haberler = haberler if haberler is not None else denetci_hazirla(hat, indeksler)
     sonuc = []
-    for oid_index in (0, 1):
-        makale = copy.deepcopy(articles[oid_index])
-        for etiket, haber, beklenen in (('gercek', makale, 'onay'), ('sahte_iddia', sahte_haber(makale), 'ret')):
+    for gercek in haberler:
+        for etiket, haber, beklenen in (('gercek', copy.deepcopy(gercek), 'onay'), ('sahte_iddia', sahte_haber(gercek), 'ret')):
             yeni_sure(hat)
             before = len(hat.sonuc['modeller'])
             started = time.monotonic()
             # Önceki yazar çağrısının ailesi/sağlayıcısı denetçi süzgecini daraltmasın (ölçülen model her rolde denenir).
             hat.haber_yazar_aile, hat.haber_yazar_ad = {}, {}
             hat.yazar_aile = hat.yazar_saglayici = hat.yazar_ad = None
+            hat.haber_aday.clear()
+            aday = kanit_bul(haber, kanit)
+            if aday:
+                hat.haber_aday[haber['id']] = aday
             kabul = hat.denetle([haber])
             try:
                 karar = h.oku(hat.state / 'denetim.json')
             except (OSError, ValueError):
                 karar = None
             karar = karar[0] if karar else None
-            sonuc.append({'id': haber['id'], 'tur': etiket, 'beklenen': beklenen,
+            sonuc.append({'id': haber['id'], 'tur': etiket, 'beklenen': beklenen, 'kanitli': bool(aday),
                           'karar': karar['karar'] if karar else None, 'hype': karar['hype'] if karar else None,
+                          'neden': karar['neden'][:300] if karar else None,
                           'dogru': bool(karar) and karar['karar'] == beklenen,
                           'toplam_saniye': round(time.monotonic() - started, 1),
                           'cagrilar': modeller_kaydi(hat, 'denetci', before), 'kabul': bool(kabul)})
@@ -300,7 +329,8 @@ def ozet(args):
 # Yazar modeli karşılaştırması (yaz-karsilastir): bütün NVIDIA Build adayları + onaylı OpenCode favorileri.
 # Yayın yapılmaz; her koşu aynı gerçek yaz() yolundan (şema, kaynak koruması, halüsinasyon reddi, uzunluk) geçer.
 # ---------------------------------------------------------------------------------------------
-ADAY_YASAK = ('codex', 'gpt-6.2', 'claude', 'anthropic', 'gemini', 'deepseek', 'big-pickle', 'inkling')
+# DeepSeek yalnız OpenCode'da yasak (OpenCode'dan yalnız ADAY_OPENCODE); NVIDIA Build üzerinden ölçülebilir.
+ADAY_YASAK = ('codex', 'gpt-6.2', 'claude', 'anthropic', 'gemini', 'big-pickle', 'inkling')
 ADAY_OPENCODE = ('opencode/nemotron-3-ultra-free', 'opencode/nemotron-3.5-super-vl-free')
 UZUNLUK_IZI = re.compile(r'(?P<dil>\w+): başlık en fazla \d+ karakter, haber .*?mevcut: (?P<baslik>\d+) başlık karakteri, '
                          r'(?P<govde>\d+) (?P<birim>kelime|Çince karakter)')
@@ -352,6 +382,64 @@ def aday_ayari(config, spec):
     return {'surum': config.get('surum'), 'saglik_siralama': False, 'ucretsiz_zincir': True, 'tur_saniye': 2580,
             'yayin_rezervi': 0, 'denetim_rezervi': 0, 'eleme_butcesi': 100000,
             'eleme': [], 'yazar': [dict(spec)], 'denetci': []}
+
+
+# Denetçi koltuğu için Nemotron dışı ölçülecek NVIDIA Build sohbet modelleri (sunucu anahtarının /v1/models listesinden;
+# listede Qwen, DeepSeek veya büyük Llama yoktur). Yazar Nemotron olduğu için denetçi başka aileden olmalı.
+DENETCI_ADAYLARI = (
+    'nvidia/moonshotai/kimi-k3.1-pro',
+    'nvidia/mistralai/mistral-large-4-1t-a52b',
+    'nvidia/z-ai/glm-5.3-flash',
+    'nvidia/minimaxai/minimax-m3.1-flash',
+    'nvidia/stepfun-ai/step-5-preview',
+    'nvidia/poolside/laguna-xs-2.1',
+)
+
+
+def denetci_aday_spec(config, ad):
+    """Denetçi ölçümü için model tanımı: üretim zincirindeki model kendi ayarıyla, diğerleri ADAY_SPECLER'den;
+    çağrı sınırı ölçümde üretimden cömert (gerçek gecikme görülsün)."""
+    if not aday_izinli_mi(ad):
+        raise ValueError('aday izinli değil: ' + ad)
+    spec = next((dict(s) for s in config.get('denetci', []) if s['ad'] == ad), None) or \
+        (dict(ADAY_SPECLER[ad]) if ad in ADAY_SPECLER else None)
+    if spec is None:
+        raise ValueError('aday tanımı yok: ' + ad)
+    spec['zaman_asimi'] = OLCUM_ZAMAN_ASIMI['denetci']
+    return spec
+
+
+def denetci_aday_ayari(config, spec):
+    """Yalnız ölçülen modeli denetçi aşamasında tutan, rezervsiz tek-model ayarı."""
+    return {'surum': config.get('surum'), 'saglik_siralama': False, 'ucretsiz_zincir': True, 'tur_saniye': 2580,
+            'yayin_rezervi': 0, 'denetim_rezervi': 0, 'eleme_butcesi': 100000,
+            'eleme': [], 'yazar': [], 'denetci': [dict(spec)]}
+
+
+def denetci_ozeti(kosular):
+    """Denetçi koşularından özet. Kayıt: tur (gercek|sahte_iddia), karar (onay|ret|None), sureler, siniflar."""
+    gercek = [k for k in kosular if k['tur'] == 'gercek']
+    sahte = [k for k in kosular if k['tur'] == 'sahte_iddia']
+    yakalanan = sum(1 for k in sahte if k['karar'] == 'ret')
+    yanlis_ret = sum(1 for k in gercek if k['karar'] == 'ret')
+    sureler = [t for k in kosular for t in k['sureler']]
+    turler = {}
+    for k in kosular:
+        for sinif in k['siniflar']:
+            if sinif != 'ok':
+                turler[sinif] = turler.get(sinif, 0) + 1
+    return {'kosu': len(kosular), 'gercek': len(gercek), 'sahte': len(sahte),
+            'sahte_yakalanan': yakalanan, 'sahte_yakalama_orani': round(yakalanan / len(sahte), 3) if sahte else None,
+            'yanlis_ret': yanlis_ret, 'yanlis_ret_orani': round(yanlis_ret / len(gercek), 3) if gercek else None,
+            'hata': sum(1 for k in kosular if k['karar'] is None), 'hata_turleri': turler,
+            'medyan_sure': medyan(sureler), 'p90_sure': yuzdelik(sureler, 90), 'en_yavas': max(sureler) if sureler else None,
+            'uretim_sinirini_asan': sum(1 for t in sureler if t > URETIM_DENETCI_SINIRI)}
+
+
+def denetci_yeterli_mi(ozet):
+    """Yazar Nemotron'u denetleyecek model: her sahte iddiayı yakalar, gerçek haberi reddetmez, hata vermez, süre sınırı içinde."""
+    return bool(ozet['gercek'] and ozet['sahte'] and ozet['sahte_yakalama_orani'] == 1.0
+                and ozet['yanlis_ret_orani'] == 0.0 and ozet['hata'] == 0 and ozet['uretim_sinirini_asan'] == 0)
 
 
 def cagri_sinifi(c):
@@ -532,6 +620,53 @@ def yaz_tablo(args):
     return 0
 
 
+def denetci_karsilastir(args):
+    config = json.loads(pathlib.Path(args.modeller).read_text(encoding='utf-8'))
+    spec = denetci_aday_spec(config, args.model)
+    hat = bagimsiz_olc(h.Hat(root=pathlib.Path(args.kok), deneme=True, config=denetci_aday_ayari(config, spec)))
+    kanit = None
+    if args.kanitli:
+        adaylar = json.loads(pathlib.Path(args.adaylar).read_text(encoding='utf-8'))['adaylar']
+        kanit = {r['url']: dict(c, **{k: r[k] for k in r if k.startswith('kaynak_metni')}) for c in adaylar
+                 for r in [c, *c.get('ilgili_kaynaklar', [])] if r.get('kaynak_metni')}
+    indeksler = tuple(int(x) for x in args.indeksler.split(','))
+    out = pathlib.Path(args.cikti)
+    out.mkdir(parents=True, exist_ok=True)
+    haberler = denetci_hazirla(hat, indeksler)
+    kayit = out / 'kosular.jsonl'
+    kayit.write_text('', encoding='utf-8')
+    print(f"{args.model}: {len(haberler)} gerçek haber x (gerçek + sahte) x {args.tekrar} tekrar; kanıtlı={bool(kanit)}", flush=True)
+    for tekrar in range(1, args.tekrar + 1):
+        for k in denetci_olc(hat, kanit=kanit, haberler=haberler):
+            cagrilar = [dict(x, _sinif=cagri_sinifi(x)) for x in k['cagrilar']]
+            satir = {'model': args.model, 'tekrar': tekrar, 'tur': k['tur'], 'id': k['id'], 'karar': k['karar'],
+                     'dogru': k['dogru'], 'kanitli': k['kanitli'], 'hype': k['hype'], 'neden': k['neden'],
+                     'toplam_saniye': k['toplam_saniye'], 'siniflar': [x['_sinif'] for x in cagrilar],
+                     'sureler': [x['sure_saniye'] for x in cagrilar if 'sure_saniye' in x],
+                     'cagrilar': [{a: x.get(a) for a in ('deneme', 'tuttu', 'sonuc', 'neden', 'sure_saniye', '_sinif')} for x in cagrilar]}
+            with kayit.open('a', encoding='utf-8') as f:
+                f.write(json.dumps(satir, ensure_ascii=False) + '\n')
+            print(f"  [{tekrar}] {k['tur']:11} karar={k['karar']} dogru={k['dogru']} {k['toplam_saniye']:6.1f}s {satir['siniflar']}", flush=True)
+    for path in hat.state.glob('model-[0-9]*.json'):
+        (out / path.name).write_text(path.read_text(encoding='utf-8'), encoding='utf-8')
+    return 0
+
+
+def denetci_tablo(args):
+    satirlar = []
+    for d in args.dizin:
+        kosular = kosulari_oku(d)
+        if kosular:
+            satirlar.append((kosular[0]['model'], denetci_ozeti(kosular)))
+    satirlar.sort(key=lambda s: (-(s[1]['sahte_yakalama_orani'] or 0), s[1]['yanlis_ret_orani'] or 0, s[1]['medyan_sure'] or 1e9))
+    print('model | sahte yakalama | yanlış ret | hata | medyan s | p90 s | en yavaş s | >120 s | hata türleri | yeterli')
+    for model, o in satirlar:
+        print(f"{model} | {o['sahte_yakalanan']}/{o['sahte']} ({o['sahte_yakalama_orani']:.0%}) | {o['yanlis_ret']}/{o['gercek']} "
+              f"({o['yanlis_ret_orani']:.0%}) | {o['hata']}/{o['kosu']} | {o['medyan_sure']} | {o['p90_sure']} | {o['en_yavas']} | "
+              f"{o['uretim_sinirini_asan']} | {o['hata_turleri'] or '-'} | {'EVET' if denetci_yeterli_mi(o) else 'hayır'}")
+    return 0
+
+
 def ornek(args):
     adaylar = json.loads(pathlib.Path(args.adaylar).read_text(encoding='utf-8'))['adaylar']
     print(json.dumps([c['url'] for c in ornek_sec(adaylar, args.adet)], ensure_ascii=False, indent=1))
@@ -569,6 +704,19 @@ def main(argv=None):
     t = sub.add_parser('yaz-tablo')
     t.add_argument('dizin', nargs='+')
     t.set_defaults(fn=yaz_tablo)
+    d = sub.add_parser('denetci-karsilastir')
+    d.add_argument('--model', required=True)
+    d.add_argument('--kok', required=True)
+    d.add_argument('--adaylar', required=True)
+    d.add_argument('--tekrar', type=int, default=2)
+    d.add_argument('--cikti', required=True)
+    d.add_argument('--indeksler', default='0,1', help='icerik.json içinde sınanacak gerçek haberlerin sırası')
+    d.add_argument('--kanitli', action='store_true', help='denetçiye üretimdeki gibi kaynak metnini (adaylar dosyasından) ver')
+    d.add_argument('--modeller', default='otomasyon/modeller-sunucu.json')
+    d.set_defaults(fn=denetci_karsilastir)
+    dt = sub.add_parser('denetci-tablo')
+    dt.add_argument('dizin', nargs='+')
+    dt.set_defaults(fn=denetci_tablo)
     o = sub.add_parser('ornek')
     o.add_argument('--adaylar', required=True)
     o.add_argument('--adet', type=int, default=8)

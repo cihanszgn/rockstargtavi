@@ -732,7 +732,7 @@ class HatTests(unittest.TestCase):
     def test_writer_model_order_and_forbidden_edit_rejects_output(self):
         models = h.oku(h.ROOT / 'otomasyon/modeller.json')['yazar']
         def model(spec, prompt):
-            if spec['ad'] == 'opencode/big-pickle':
+            if spec['ad'] == 'opencode/nemotron-3.5-super-vl-free':
                 (self.root / 'koru.txt').write_bytes(b'illegal')
                 return '{"ok":true}'
             if spec['ad'] == 'haiku':
@@ -740,7 +740,7 @@ class HatTests(unittest.TestCase):
             return '{"ok":true}'
         with patch.object(self.hat, 'model', side_effect=model) as run:
             self.assertTrue(self.hat.zincir('yazar', models, 'write', lambda x: x)['ok'])
-        self.assertEqual([x.args[0]['ad'] for x in run.call_args_list], ['opencode/big-pickle', 'haiku', 'sonnet'])
+        self.assertEqual([x.args[0]['ad'] for x in run.call_args_list], ['opencode/nemotron-3.5-super-vl-free', 'haiku', 'sonnet'])
         self.assertEqual((self.root / 'koru.txt').read_bytes(), b'original\r\n')
         self.assertFalse(self.hat.sonuc['modeller'][0]['tuttu'])
 

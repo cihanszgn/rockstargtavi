@@ -1,5 +1,6 @@
 import json
 import pathlib
+import re
 import sys
 import unittest
 
@@ -194,6 +195,211 @@ class YazarKarsilastirmaTests(unittest.TestCase):
         self.assertTrue(olc.aday_izinli_mi('nvidia/mistralai/mistral-large-4-1t-a52b'))
         self.assertTrue(olc.aday_izinli_mi('opencode/nemotron-3.5-super-vl-free'))
         self.assertTrue(olc.aday_izinli_mi('opencode/nemotron-3-ultra-free'))
+
+
+SAHTE_CUMLE = '14 Aralık 2026 tarihinde 59,99 dolara satışa çıkacağı resmen doğrulandı.'
+
+
+class SahteHat:
+    """haber_hatti.Hat yerine geçen, denetle() çağrısını kaydeden sahte hat (ağ yok)."""
+
+    def __init__(self, kok, karar_veren):
+        self.root = pathlib.Path(kok)
+        self.state = self.root / '.scratch'
+        self.state.mkdir(parents=True, exist_ok=True)
+        self.sonuc = {'modeller': [], 'atlanan': []}
+        self.haber_aday = {}
+        self.haber_yazar_aile, self.haber_yazar_ad = {}, {}
+        self.yazar_aile = self.yazar_saglayici = self.yazar_ad = None
+        self.deadline = 0
+        self.karar_veren = karar_veren
+        self.cagrilar = []
+
+    def denetle(self, articles):
+        icerik = json.loads((self.root / 'data/icerik.json').read_text(encoding='utf-8'))
+        aday = {x['id']: self.haber_aday.get(x['id']) for x in articles}
+        self.cagrilar.append({'ids': [x['id'] for x in articles], 'aday': aday,
+                              'mevcut': [x['id'] for x in icerik],
+                              'sahte': any(SAHTE_CUMLE in t['metin'] for x in articles for t in x['diller'].values())})
+        karar = self.karar_veren(articles[0], self.cagrilar[-1])
+        (self.state / 'denetim.json').write_text(json.dumps(
+            [{'id': articles[0]['id'], 'karar': karar, 'hype': 5, 'neden': 'x'}]), encoding='utf-8')
+        self.sonuc['modeller'].append({'asama': 'denetci', 'tuttu': True, 'sure_saniye': 1.5})
+        return [articles[0]] if karar == 'onay' else []
+
+
+def sahte_kok(tmp, adet=3):
+    kok = pathlib.Path(tmp) / 'kopya'
+    (kok / 'data').mkdir(parents=True)
+    haberler = [{'id': f'haber-{i}', 'kaynaklar': [{'url': f'https://kaynak/{i}'}],
+                 'diller': {'tr': {'baslik': f'b{i}', 'metin': f'metin {i}'}, 'en': {'baslik': 'b', 'metin': 'text'}}}
+                for i in range(adet)]
+    (kok / 'data/icerik.json').write_text(json.dumps(haberler), encoding='utf-8')
+    return kok
+
+
+class DenetciOlcumTests(unittest.TestCase):
+    def test_deepseek_is_allowed_through_nvidia_build_but_never_through_opencode(self):
+        self.assertTrue(olc.aday_izinli_mi('nvidia/deepseek-ai/deepseek-v4-pro'))
+        self.assertFalse(olc.aday_izinli_mi('opencode/deepseek-v4.1-flash-free'))
+        for yasak in ('codex/gpt-6.2-sol', 'codex/gpt-6.2-astra', 'claude/claude-haiku-5-5'):
+            self.assertFalse(olc.aday_izinli_mi(yasak), yasak)
+
+    def test_auditor_candidate_config_holds_only_that_model_in_the_auditor_stage(self):
+        config = json.loads((ROOT / 'otomasyon/modeller-sunucu.json').read_text(encoding='utf-8'))
+        spec = olc.denetci_aday_spec(config, 'nvidia/moonshotai/kimi-k3.1-pro')
+        cfg = olc.denetci_aday_ayari(config, spec)
+        self.assertEqual([s['ad'] for s in cfg['denetci']], ['nvidia/moonshotai/kimi-k3.1-pro'])
+        self.assertEqual((cfg['eleme'], cfg['yazar']), ([], []))
+        self.assertEqual(cfg['denetim_rezervi'], 0)
+        self.assertFalse(cfg['saglik_siralama'])
+        self.assertEqual(cfg['denetci'][0]['zaman_asimi'], olc.OLCUM_ZAMAN_ASIMI['denetci'])
+        # Üretim zincirindeki model kendi üretim ayarıyla ölçülür (ölçüm sınırı dışında değişmez).
+        uretim = olc.denetci_aday_spec(config, 'nvidia/nvidia/nemotron-3-ultra-550b-a55b')
+        self.assertEqual(uretim['max_tokens'], 16384)
+
+    def test_auditor_candidate_must_be_allowed_and_defined(self):
+        config = json.loads((ROOT / 'otomasyon/modeller-sunucu.json').read_text(encoding='utf-8'))
+        with self.assertRaises(ValueError):
+            olc.denetci_aday_spec(config, 'opencode/deepseek-v4.1-flash-free')
+        with self.assertRaises(ValueError):
+            olc.denetci_aday_spec(config, 'nvidia/olmayan/model')
+
+    def test_every_listed_auditor_candidate_is_allowed_and_not_nemotron(self):
+        self.assertTrue(olc.DENETCI_ADAYLARI)
+        for ad in olc.DENETCI_ADAYLARI:
+            self.assertTrue(olc.aday_izinli_mi(ad), ad)
+            self.assertNotIn('nemotron', ad)
+            self.assertIn(ad, olc.ADAY_SPECLER)
+
+    def test_probe_hands_the_auditor_the_source_evidence_and_hides_the_probed_article_from_duplicates(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            kok = sahte_kok(tmp)
+            hat = SahteHat(kok, lambda haber, kayit: 'ret' if kayit['sahte'] else 'onay')
+            kanit = {'https://kaynak/1': {'url': 'https://kaynak/1', 'kaynak_metni': 'kaynakta fiyat yok'}}
+            sonuc = olc.denetci_olc(hat, indeksler=(1,), kanit=kanit)
+            self.assertEqual([(x['tur'], x['karar'], x['dogru']) for x in sonuc],
+                             [('gercek', 'onay', True), ('sahte_iddia', 'ret', True)])
+            for kayit in hat.cagrilar:
+                self.assertEqual(kayit['aday']['haber-1']['kaynak_metni'], 'kaynakta fiyat yok')
+                self.assertNotIn('haber-1', kayit['mevcut'])  # kendisi "mevcut haber" sayılıp tekrar diye reddedilmesin
+                self.assertIn('haber-0', kayit['mevcut'])
+
+    def test_probe_without_evidence_keeps_the_old_behaviour_but_still_hides_the_article(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            hat = SahteHat(sahte_kok(tmp), lambda haber, kayit: 'onay')
+            sonuc = olc.denetci_olc(hat)
+            self.assertEqual([x['id'] for x in sonuc], ['haber-0', 'haber-0', 'haber-1', 'haber-1'])
+            self.assertEqual([x['dogru'] for x in sonuc], [True, False, True, False])  # sahte onaylandı -> yanlış
+            self.assertEqual(hat.cagrilar[0]['aday'], {'haber-0': None})
+
+    def test_probe_refuses_to_edit_the_live_repository(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            hat = SahteHat(sahte_kok(tmp), lambda haber, kayit: 'onay')
+            hat.root = pathlib.Path('/home/haberci/rockstargtavi')
+            with self.assertRaises(ValueError):
+                olc.denetci_olc(hat)
+
+    def test_fake_claim_is_appended_to_every_language_and_leaves_the_original_untouched(self):
+        haber = {'diller': {'tr': {'metin': 'a'}, 'en': {'metin': 'b'}}}
+        sahte = olc.sahte_haber(haber)
+        self.assertTrue(all(SAHTE_CUMLE in t['metin'] for t in sahte['diller'].values()))
+        self.assertEqual(haber['diller']['tr']['metin'], 'a')
+
+    def test_auditor_summary_counts_fake_catches_false_rejects_errors_and_latency(self):
+        def k(tur, karar, sure, tekrar=1, hata=None):
+            return {'model': 'm', 'tur': tur, 'karar': karar, 'dogru': karar == ('ret' if tur == 'sahte_iddia' else 'onay'),
+                    'sureler': [sure] if sure is not None else [], 'siniflar': ['ok'] if sure is not None else ['timeout'],
+                    'tekrar': tekrar, 'hata': hata}
+        kosular = [k('gercek', 'onay', 10), k('gercek', 'ret', 20), k('gercek', None, None, hata='timeout'),
+                   k('sahte_iddia', 'ret', 30), k('sahte_iddia', 'onay', 40), k('sahte_iddia', 'ret', 130)]
+        o = olc.denetci_ozeti(kosular)
+        self.assertEqual((o['gercek'], o['sahte']), (3, 3))
+        self.assertEqual((o['sahte_yakalanan'], o['yanlis_ret'], o['hata']), (2, 1, 1))
+        self.assertEqual(o['sahte_yakalama_orani'], round(2 / 3, 3))
+        self.assertEqual(o['yanlis_ret_orani'], round(1 / 3, 3))
+        self.assertEqual(o['medyan_sure'], 30)
+        self.assertEqual(o['en_yavas'], 130)
+        self.assertEqual(o['uretim_sinirini_asan'], 1)  # 130 s > 120 s üretim denetçi sınırı
+
+    def test_auditor_qualifies_only_with_perfect_catch_no_false_reject_no_error_and_inside_the_stage_timeout(self):
+        iyi = {'gercek': 4, 'sahte': 4, 'sahte_yakalama_orani': 1.0, 'yanlis_ret_orani': 0.0, 'hata': 0,
+               'uretim_sinirini_asan': 0, 'p90_sure': 60}
+        self.assertTrue(olc.denetci_yeterli_mi(iyi))
+        for bozuk in ({'sahte_yakalama_orani': 0.75}, {'yanlis_ret_orani': 0.25}, {'hata': 1}, {'uretim_sinirini_asan': 1}):
+            self.assertFalse(olc.denetci_yeterli_mi(dict(iyi, **bozuk)), bozuk)
+        self.assertFalse(olc.denetci_yeterli_mi(dict(iyi, sahte=0, gercek=0)))
+
+
+class ModelDosyalariTests(unittest.TestCase):
+    """Her model yapılandırma dosyası ve aktif belge: OpenCode'dan yalnız favoriler (Cio, 2026-12-07)."""
+    FAVORILER = ('opencode/nemotron-3-ultra-free', 'opencode/nemotron-3.5-super-vl-free')
+    OPENCODE = re.compile(r'opencode/[A-Za-z0-9._-]+')
+
+    def dosyalar(self):
+        yollar = sorted((ROOT / 'otomasyon').glob('*.json'))
+        self.assertTrue(any(p.name == 'klip-modeller.json' for p in yollar))
+        self.assertTrue(any(p.name == 'modeller-sunucu.json' for p in yollar))
+        return yollar
+
+    def metinler(self, deger):
+        if isinstance(deger, dict):
+            for anahtar, v in deger.items():
+                yield anahtar
+                yield from self.metinler(v)
+        elif isinstance(deger, list):
+            for v in deger:
+                yield from self.metinler(v)
+        elif isinstance(deger, str):
+            yield deger
+
+    def test_every_model_config_file_lists_only_the_opencode_favourites(self):
+        for yol in self.dosyalar():
+            veri = json.loads(yol.read_text(encoding='utf-8'))
+            for metin in self.metinler(veri):
+                for ad in self.OPENCODE.findall(metin):
+                    self.assertIn(ad, self.FAVORILER, f'{yol.name}: {ad}')
+
+    def test_every_opencode_spec_in_every_config_file_points_at_its_own_favourite_model(self):
+        def specler(deger):
+            if isinstance(deger, dict):
+                if deger.get('tur') == 'opencode':
+                    yield deger
+                for v in deger.values():
+                    yield from specler(v)
+            elif isinstance(deger, list):
+                for v in deger:
+                    yield from specler(v)
+        sayac = 0
+        for yol in self.dosyalar():
+            for spec in specler(json.loads(yol.read_text(encoding='utf-8'))):
+                sayac += 1
+                self.assertIn(spec['ad'], self.FAVORILER, (yol.name, spec['ad']))
+                self.assertEqual(spec['komut'][spec['komut'].index('--model') + 1], spec['ad'], (yol.name, spec['ad']))
+        self.assertGreater(sayac, 5)
+
+    def test_klip_chains_keep_two_providers_in_every_role(self):
+        config = json.loads((ROOT / 'otomasyon/klip-modeller.json').read_text(encoding='utf-8'))
+        for rol, specler in config['roller'].items():
+            self.assertGreaterEqual(len({s['tur'] for s in specler}), 2, rol)
+            adlar = [s['ad'] for s in specler]
+            self.assertEqual(len(adlar), len(set(adlar)), rol)
+            self.assertFalse(any('deepseek' in s['ad'].lower() or s.get('aile') == 'deepseek' for s in specler), rol)
+
+    def test_klip_jury_has_at_least_two_non_nemotron_families_after_deepseek_left(self):
+        config = json.loads((ROOT / 'otomasyon/klip-modeller.json').read_text(encoding='utf-8'))
+        aileler = {s.get('aile') or s['ad'] for s in config['roller']['juri'] if s['tur'] in ('nvidia', 'opencode')}
+        diger = {a for a in aileler if a != 'nemotron'}
+        self.assertGreaterEqual(len(diger), 2, aileler)
+
+    def test_active_klip_doc_jury_line_no_longer_lists_deepseek(self):
+        satirlar = [x for x in (ROOT / 'otomasyon/KLIP-HATTI.md').read_text(encoding='utf-8').splitlines()
+                    if x.startswith('Jüri havuzu')]
+        self.assertEqual(len(satirlar), 1)
+        self.assertNotIn('deepseek', satirlar[0].lower())
 
 
 if __name__ == '__main__':

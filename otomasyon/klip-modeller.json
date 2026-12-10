@@ -1,5 +1,5 @@
 {
-  "surum": 3,
+  "surum": 4,
   "kimlik": "opencode-nvidia",
   "olcum": "otomasyon/benchmark-sonuc/nvidia-kararli-akis-klipler-20261204.json",
   "karar": "otomasyon/benchmark-sonuc/nvidia-gorev-karari-20261204.json",
@@ -31,23 +31,6 @@
         "chat_template_kwargs": {
           "enable_thinking": false
         },
-        "ag_denemesi": 2
-      },
-      {
-        "ad": "opencode/deepseek-v4.1-flash-free",
-        "tur": "opencode",
-        "aile": "deepseek",
-        "komut": [
-          "opencode",
-          "--standalone",
-          "run",
-          "--model",
-          "opencode/deepseek-v4.1-flash-free",
-          "--format",
-          "json",
-          "--auto"
-        ],
-        "zaman_asimi": 240,
         "ag_denemesi": 2
       },
       {
@@ -98,23 +81,6 @@
         "ag_denemesi": 2
       },
       {
-        "ad": "opencode/deepseek-v4.1-flash-free",
-        "tur": "opencode",
-        "aile": "deepseek",
-        "komut": [
-          "opencode",
-          "--standalone",
-          "run",
-          "--model",
-          "opencode/deepseek-v4.1-flash-free",
-          "--format",
-          "json",
-          "--auto"
-        ],
-        "zaman_asimi": 120,
-        "ag_denemesi": 2
-      },
-      {
         "ad": "opencode/nemotron-3.5-super-vl-free",
         "tur": "opencode",
         "aile": "nemotron",
@@ -162,23 +128,6 @@
         "ag_denemesi": 2
       },
       {
-        "ad": "opencode/deepseek-v4.1-flash-free",
-        "tur": "opencode",
-        "aile": "deepseek",
-        "komut": [
-          "opencode",
-          "--standalone",
-          "run",
-          "--model",
-          "opencode/deepseek-v4.1-flash-free",
-          "--format",
-          "json",
-          "--auto"
-        ],
-        "zaman_asimi": 120,
-        "ag_denemesi": 2
-      },
-      {
         "ad": "opencode/nemotron-3.5-super-vl-free",
         "tur": "opencode",
         "aile": "nemotron",
@@ -223,23 +172,6 @@
         "chat_template_kwargs": {
           "enable_thinking": false
         },
-        "ag_denemesi": 1
-      },
-      {
-        "ad": "opencode/deepseek-v4.1-flash-free",
-        "tur": "opencode",
-        "aile": "deepseek",
-        "komut": [
-          "opencode",
-          "--standalone",
-          "run",
-          "--model",
-          "opencode/deepseek-v4.1-flash-free",
-          "--format",
-          "json",
-          "--auto"
-        ],
-        "zaman_asimi": 120,
         "ag_denemesi": 1
       },
       {
@@ -336,7 +268,6 @@
     "dokum": "hype-20261205-01a247a6-klip-02 (gerçek ASR)",
     "gecti": {
       "nvidia/nemotron-3-ultra": 19.8,
-      "opencode/deepseek-v4.1-flash-free": 31.3,
       "claude/claude-haiku-5-5": 46.4,
       "nvidia/moonshotai/kimi-k3.1-pro": 83.0,
       "nvidia/thinkingmachines/inkling-2-small": 138.1,
@@ -348,6 +279,6 @@
       "nvidia/minimaxai/minimax-m3.1-flash": "3 denemede zaman aşımı",
       "codex/gpt-6.1-terra": "kota dolu (2026-12-10 11:30 yenilenir); kısa zaman aşımı + kota soğuması ile listede"
     },
-    "not": "Yalnız juri rolü genişletildi; tarama rolleri (klipler/dogrulama/sosyal) değişmedi. gpt-6.2-sol/astra yasak."
+    "not": "Yalnız juri rolü genişletildi; tarama rolleri (klipler/dogrulama/sosyal) değişmedi. gpt-6.2-sol/astra yasak. 2026-12-11: OpenCode deepseek-v4.1-flash-free tüm rollerden ve ölçüm kaydından çıkarıldı (OpenCode yalnız nemotron favorileri)."
   }
 }
