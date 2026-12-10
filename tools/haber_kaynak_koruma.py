@@ -303,8 +303,13 @@ def denetle(article, candidate):
             if proper and all(p in GENEL or re.search(r'\b' + re.escape(p) + r"(?:s|es|[’']s)?\b", canonical)
                               for p in proper):
                 continue
-        # Platformun resmî adı ile kısa adı eşdeğerdir.
-        if any(re.fullmatch(pattern, n) and re.search(pattern, canonical) for pattern in PLATFORMLAR.values()):
+        # Platformun resmî adı ile kısa adı eşdeğerdir; para kodu ("USD") kaynaktaki simgeyle ("$5") aynı paradır.
+        if any(re.fullmatch(pattern, n) and re.search(pattern, canonical)
+               for pattern in (*PLATFORMLAR.values(), *PARALAR.values())):
+            continue
+        # Ay kısaltması ("Dec", "Jan") kaynakta tam adıyla ("December") geçiyorsa aynı aydır (2026-12-10 yanlış reddi).
+        if len(n) >= 3 and any(w.startswith(n) and len(w) > len(n) for month in AYLAR for w in month
+                               if any(ay_var(source, x) for x in month)):
             continue
         errors.append('kaynakta olmayan özel ad: ' + name)
     if errors:

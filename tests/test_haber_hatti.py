@@ -347,6 +347,16 @@ class HatTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'özel ad: Michael'):
             koruma.denetle(article, candidate)
 
+    def test_source_guard_accepts_month_abbreviation_and_currency_code_from_source(self):
+        # 2026-12-10: kaynak "December 8 to January 6", "$5" derken "Dec", "Jan", "USD" uydurma sayıldı.
+        c = {'baslik': 'EA Week', 'kaynak_metni': 'Runs December 8 to January 6. Get a $5 gift card on Xbox.'}
+        art = lambda t: {'diller': {'en': {'baslik': 'x', 'ozet': '', 'metin': t}}, 'platform': []}
+        koruma.denetle(art('The sale runs 8 Dec to 6 Jan with a 5 USD card on Xbox.'), c)
+        for text, name in (('Runs to 6 Feb on Xbox.', 'Feb'), ('Valid in the ABD only on Xbox.', 'ABD'),
+                           ('Get a 5 EUR card on Xbox.', 'EUR')):
+            with self.assertRaisesRegex(ValueError, name):
+                koruma.denetle(art(text), c)
+
     def test_source_guard_rejects_invented_mid_sentence_name(self):
         candidate = {'kaynak_metni': 'Capcom released a new update for Resident Evil Requiem.'}
         article = {'diller': {'en': {'metin': 'The update was made by Ubisoft Montreal.'}}}
