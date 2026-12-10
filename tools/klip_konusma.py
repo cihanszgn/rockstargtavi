@@ -720,6 +720,30 @@ def aciklama_toplu(kayitlar, model, ayar=None, deneme=2, tamir=True):
     return sonuc
 
 
+def _json_oku(raw):
+    """Sıkı JSON çözümleyici: tek markdown çitini soyar; model birebir aynı JSON nesnesini
+    art arda yinelediyse (Nemotron 3.5 Super VL) ilkini alır, farklı/serbest ek metni reddeder."""
+    if not isinstance(raw, str):
+        raise ValueError('model yanıtı metin değil')
+    cleaned = re.sub(r'^```(?:json)?\s*|\s*```$', '', raw.strip())
+    try:
+        return json.loads(cleaned)
+    except json.JSONDecodeError:
+        if not cleaned.startswith('{'):
+            raise
+        decoder = json.JSONDecoder()
+        first, idx = decoder.raw_decode(cleaned)
+        rest = cleaned[idx:].strip()
+        if not rest:
+            raise
+        while rest:
+            nxt, step = decoder.raw_decode(rest)
+            if nxt != first:
+                raise
+            rest = rest[step:].strip()
+        return first
+
+
 def _aciklama_toplu(kayitlar, model, ayar=None, deneme=2):
     kayitlar = [{**k, 'dokum': str(k.get('dokum') or '')[:1400]} for k in kayitlar]
     kimlikler = {str(k['id']) for k in kayitlar}
@@ -730,7 +754,7 @@ def _aciklama_toplu(kayitlar, model, ayar=None, deneme=2):
         try:
             veri = raw
             if isinstance(veri, str):
-                veri = json.loads(re.sub(r'^```(?:json)?\s*|\s*```$', '', veri.strip()))
+                veri = _json_oku(veri)
             liste = veri['aciklamalar']
             sonuc = {}
             for p in liste:
@@ -813,10 +837,7 @@ def yargi_al(sentences, model, tarama=False, cfg=None):
             return None
         try:
             # Yalnız tüm yanıt JSON veya tek markdown çiti; serbest metinden nesne avlanmaz.
-            if not isinstance(raw, str):
-                raise ValueError('model yanıtı metin değil')
-            cleaned = re.sub(r'^```(?:json)?\s*|\s*```$', '', raw.strip())
-            value = json.loads(cleaned)
+            value = _json_oku(raw)
             if tarama:
                 if not isinstance(value, dict) or not isinstance(value.get('anlar'), list) or len(value['anlar']) > 3:
                     raise ValueError('anlar şeması geçersiz')
@@ -863,8 +884,13 @@ def toplu_yargi(pencereler, model, folder, cfg, tarama=False):
             return best
         errors = []
         try:
-            value = json.loads(re.sub(r'^```(?:json)?\s*|\s*```$', '', raw.strip()))
+            value = _json_oku(raw)
             rows = value['pencereler']
+            if (tarama and len(pencereler) == 1 and isinstance(rows, list) and len(rows) > 1
+                    and all(isinstance(r, dict) and type(r.get('id')) is int for r in rows)):
+                ids = [r['id'] for r in rows]
+                if len(ids) == len(set(ids)) and 0 in ids and all(r.get('anlar') == [] for r in rows if r['id'] != 0):
+                    rows = [r for r in rows if r['id'] == 0]
             if not isinstance(rows, list) or len(rows) != len(pencereler):
                 raise ValueError('pencere sayısı yanlış')
             seen, parsed = set(), {}
@@ -872,13 +898,25 @@ def toplu_yargi(pencereler, model, folder, cfg, tarama=False):
                 i, answers = row['id'], row['anlar']
                 if type(i) is not int or not 0 <= i < len(pencereler) or i in seen:
                     raise ValueError('pencere ID yanlış/tekrarlı')
-                if not isinstance(answers, list) or len(answers) > limit:
+                if not isinstance(answers, list) or (not tarama and len(answers) > limit):
                     raise ValueError('an sayısı yanlış')
                 seen.add(i)
                 parsed[i] = answers
             for i, answers in parsed.items():
                 try:
-                    checked = [yargi_dogrula(a, pencereler[i], cfg) for a in answers]
+                    if tarama and len(answers) > limit:
+                        checked, first_err = [], None
+                        for a in answers:
+                            try:
+                                checked.append(yargi_dogrula(a, pencereler[i], cfg))
+                            except ValueError as e:
+                                first_err = first_err or e
+                        if not checked and first_err is not None:
+                            raise first_err
+                        checked.sort(key=lambda x: (-x['puan'], x['bas_sn']))
+                        checked = checked[:limit]
+                    else:
+                        checked = [yargi_dogrula(a, pencereler[i], cfg) for a in answers]
                 except ValueError as e:
                     # Bir pencerenin geçersiz yargısı diğerlerinin geçerli yargısını çöpe atmaz;
                     # şema/ID gibi yapısal hata ise yukarıda bütün yanıt reddedilir.
@@ -1016,7 +1054,7 @@ def kaynak_denetimi(kayitlar, model, yanitlar=None, tarif=None):
             yanitlar.append({'id': [r['id'] for r in batch], 'ham_yanit': raw})
         if not isinstance(raw, str):
             raise ValueError('kaynak denetimi yanıtı metin değil')
-        value = json.loads(re.sub(r'^```(?:json)?\s*|\s*```$', '', raw.strip()))
+        value = _json_oku(raw)
         rows = value.get('denetimler') if isinstance(value, dict) else None
         if not isinstance(rows, list) or len(rows) != len(batch):
             raise ValueError('kaynak denetimi yanıtı eksik')
@@ -1075,6 +1113,10 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
             window = [s for s in sentences if s['bas'] >= a and s['bit'] <= b]
             windows.append(window)
         batch = (toplu_yargi(windows, model, folder, cfg) if cfg['konusma_toplu'] and len(windows) > 1 else None)
+        if batch is not None and len(windows) > 5 and all(x is None for x in batch):
+            for start in range(0, len(windows), 5):
+                parca = toplu_yargi(windows[start:start + 5], model, folder, cfg)
+                batch[start:start + len(parca)] = parca
         for i, (k, window) in enumerate(zip(adaylar, windows)):
             if batch is not None:
                 answer = batch[i][0] if batch[i] else ({'puan': 0, 'anlasilir': False,
@@ -1127,10 +1169,15 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
         for i, (k, answer) in enumerate(judged):
             decision = {key: k[key] for key in ('zirve_sn', 'klip_baslangic_sn', 'klip_bitis_sn')}
             item = {**k, 'sohbet_puani': k['puan'], 'kaynaklar': k.get('kaynaklar', ['sohbet'])}
-            if answer is None and any(x <= k['zirve_sn'] <= y for x, y in covered):
-                # Yargısı gelmeyen aday, geçerli tam taramanın kapsadığı yerdeyse seçime puansız girmez.
-                report['kararlar'].append({**decision, 'sonuc': 'yargısız; tarama penceresi kapsıyor', 'yargi': None})
-                continue
+            if answer is None:
+                if any(x <= k['zirve_sn'] <= y for x, y in covered):
+                    # Yargısı gelmeyen aday, geçerli tam taramanın kapsadığı yerdeyse seçime puansız girmez.
+                    report['kararlar'].append({**decision, 'sonuc': 'yargısız; tarama penceresi kapsıyor', 'yargi': None})
+                    continue
+                if cfg['konusma_kaynak_denetimi']:
+                    # Kaynak denetimi açıkken yargısız sohbet adayı kesime girmez ve denetimli adayları ezmez.
+                    report['kararlar'].append({**decision, 'sonuc': 'yargısız; kaynak denetimi zorunlu', 'yargi': None})
+                    continue
             if answer:
                 if not answer['anlasilir'] or answer['puan'] < cfg['konusma_min_puan']:
                     report['kararlar'].append({**decision, 'sonuc': 'içerik vetosu', 'yargi': answer})

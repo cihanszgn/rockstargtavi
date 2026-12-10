@@ -500,14 +500,32 @@ def analiz(vod, info, dizin, cfg, ff, http):
         rows = precise
     else:
         answers = [p['answer'] for p in provisional]
+    checks, kaynak_yanitlari, kaynak_cagrilari = {}, [], []
+    if cfg.get('konusma_kaynak_denetimi'):
+        claims = [{'id': str(i), 'dokum': [s for s in rows
+                   if a['bas_sn'] <= s['bas'] and s['bit'] <= a['bit_sn']], 'yargi': a}
+                  for i, a in enumerate(answers)
+                  if a['anlasilir'] and a['puan'] >= cfg['konusma_min_puan']]
+        if claims:
+            verifier = k.ModelYolu(cfg, rol='dogrulama')
+            try:
+                checks = k.kaynak_denetimi(claims, verifier, kaynak_yanitlari)
+            finally:
+                kaynak_cagrilari = verifier.olcum
     clips, rejected = [], []
     weight = float(cfg['youtube_heatmap_agirlik'])
     if not 0 <= weight <= 1:
         raise ValueError('youtube_heatmap_agirlik 0–1 olmalı')
     klip_min_sn = max(k.KLIP_MIN_SN, cfg['klip_min_sn'])
-    for answer in answers:
+    for i, answer in enumerate(answers):
         if not answer['anlasilir'] or answer['puan'] < cfg['konusma_min_puan']:
             continue
+        check = None
+        if cfg.get('konusma_kaynak_denetimi'):
+            check = checks[str(i)]
+            if not check['onay']:
+                rejected.append({'aralik': [answer['bas_sn'], answer['bit_sn']], 'neden': 'kaynak_vetosu', 'denetim': check})
+                continue
         bounds = k.sinira_oturt(rows, answer['bas_sn'], answer['bit_sn'], klip_min_sn, cfg['konusma_azami_sn'])
         if not bounds:
             continue
@@ -521,14 +539,21 @@ def analiz(vod, info, dizin, cfg, ff, http):
                 'konusma_baslik': answer['baslik'], 'konusma_kisa_aciklama': answer.get('kisa_aciklama'),
                 'heatmap_puani': heat,
                 'baskin': 'konusma', 'kaynaklar': ['altyazi_tarama' if captions else 'whisper_tarama']+(['heatmap'] if heat else []),
-                'dokum_metni': ' '.join(s['metin'] for s in rows if a <= s['bas'] and s['bit'] <= b)}
+                'dokum_metni': ' '.join(s['metin'] for s in rows if a <= s['bas'] and s['bit'] <= b),
+                'dokum_cumleleri': [{key: s[key] for key in ('bas', 'bit', 'metin')} for s in rows if a <= s['bas'] and s['bit'] <= b]}
+        if check is not None:
+            item['konusma_kaynak_denetimi'] = check
         duplicate = metin_tekrar(item, vod, dizin)
         if duplicate:
             rejected.append({'aralik': [a, b], 'neden': 'cift_kaynak_dokum_eslesmesi', 'paket': duplicate})
             continue
         ses_referanslari(item, measurements)
         clips.append(item)
+    konusma_rapor = {'durum': 'açık', 'dokum': rows, 'altyazi': lang, 'heatmap_tepeleri': peaks,
+                     'dokum_olcumleri': measurements, 'model_cagrilari': model.olcum, 'cagrilar': model.sayac}
+    if cfg.get('konusma_kaynak_denetimi'):
+        konusma_rapor['kaynak_denetimleri'] = checks
+        konusma_rapor['kaynak_yanitlari'] = kaynak_yanitlari
+        konusma_rapor['kaynak_model_cagrilari'] = kaynak_cagrilari
     return {'vod': vod, 'ayar': cfg, 'klipler': k.son_secim(k.aday_birlestir(clips), cfg),
-            'elenen': rejected, 'konusma_surumu': k.SURUM,
-            'konusma': {'durum': 'açık', 'dokum': rows, 'altyazi': lang, 'heatmap_tepeleri': peaks,
-                'dokum_olcumleri': measurements, 'model_cagrilari': model.olcum, 'cagrilar': model.sayac}}
+            'elenen': rejected, 'konusma_surumu': k.SURUM, 'konusma': konusma_rapor}

@@ -1833,6 +1833,10 @@ def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, 
         if (o.get("platformlar") or {}).get("youtube") is False:
             continue
         paket = o.get("paket") or {}
+        icerik = paket.get("konusma_puani")
+        if type(icerik) not in (int, float) or not k["otomatik_min_konusma_puani"] <= icerik <= 10:
+            dusuk_icerik_sayisi += 1
+            continue
         if (ayar.get('ayar') or {}).get('konusma_kaynak_denetimi'):
             denetim = paket.get('konusma_kaynak_denetimi')
             if not isinstance(denetim, dict) or denetim.get('onay') is not True:
@@ -1843,10 +1847,6 @@ def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, 
                 if not isinstance(sosyal_denetim, dict) or sosyal_denetim.get('onay') is not True:
                     kaynaksiz_sayisi += 1
                     continue
-        icerik = paket.get("konusma_puani")
-        if type(icerik) not in (int, float) or not k["otomatik_min_konusma_puani"] <= icerik <= 10:
-            dusuk_icerik_sayisi += 1
-            continue
         sohbet = _sohbet_puani(o)
         if icerik < 9 and sohbet is not None and sohbet < k["otomatik_min_sohbet_puani"]:
             zayif_sayisi += 1
@@ -2033,6 +2033,125 @@ def gizli_bildir(manifest: dict, tur_basi: str | None, tur_satirlari: list[str],
     return len(bekleyen)
 
 
+def eksik_kaynak_denetimi_tamamla(ogeler: list[dict], manifest: dict, sosyal: dict, ayar: dict,
+                                  en_eski: float | None = None, *, model=None) -> tuple[list[str], list[str]]:
+    """Kaynak denetimi eksik kalmış ama geçerli konuşma puanı ve dökümü olan kliplerde bağımsız
+    kaynak denetimini tamamlar ve sonucu paket JSON'a yazar. Onay almayan klip manifeste açık
+    redle işlenir (sonsuz 'onayı yok' döngüsüne girmez). -> (bilgiler, red/uyarı notları)"""
+    ay = ayar.get('ayar') or {}
+    if not ay.get('konusma_kaynak_denetimi'):
+        return [], []
+    import klip_juri as kj
+    import klip_konusma as kk
+    k = sy.klip_ayari(sosyal)
+    sablonlar = derleme.sablon_listesi()
+    kuyruk_sinir = time.time() - k['otomatik_kuyruk_gun'] * 86400
+    bilgiler, notlar = [], []
+    denetci = model
+
+    def _denetci():
+        nonlocal denetci
+        if denetci is None:
+            denetci = kk.ModelYolu({**kk.AYAR, **ay, 'konusma_bulut': True}, rol='dogrulama')
+        return denetci
+
+    def _red_yaz(o: dict, neden: str, ayrinti: str) -> None:
+        kayit = manifest.setdefault('ogeler', {}).setdefault(o['id'], {'tur': 'klip', 'paket': o['goreli']})
+        kayit['otomatik'] = True
+        kayit['otomatik_red'] = {'zaman': ks.simdi_iso(), 'neden': neden, 'ayrinti': ayrinti[:300]}
+        kayit.pop('onay', None)
+        kayit.pop('kuyruk', None)
+
+    for o in ogeler:
+        if o['tur'] != 'klip' or o['yok_notu']:
+            continue
+        e = (manifest.get('ogeler') or {}).get(o['id'])
+        gecici_red = isinstance((e or {}).get('otomatik_red'), dict) and e['otomatik_red'].get('gecici') is True
+        yeniden = juri_kurali_degisti(e, kj.SURUM, k['juri_min_puan'])
+        kuyruk = (e or {}).get('kuyruk')
+        sirada = isinstance(kuyruk, dict) and _zaman_epoch(kuyruk.get('zaman')) >= kuyruk_sinir
+        tazelik_muaf = sirada or (yeniden and _zaman_epoch(e['otomatik_red'].get('zaman')) >= kuyruk_sinir)
+        if en_eski is not None and not tazelik_muaf:
+            try:
+                if o['mp4'].stat().st_mtime < en_eski:
+                    continue
+            except OSError:
+                continue
+        if e is not None and (e.get('otomatik') is not True or (e.get('otomatik_red') and not gecici_red and not yeniden)):
+            continue
+        if ks.onay_gecerli(e or {}) or (e or {}).get('beklet') or (e or {}).get('youtube'):
+            continue
+        if (o.get('platformlar') or {}).get('youtube') is False:
+            continue
+        paket = o.get('paket') or {}
+        icerik = paket.get('konusma_puani')
+        if type(icerik) not in (int, float) or not k['otomatik_min_konusma_puani'] <= icerik <= 10:
+            continue
+        basliklar = (paket.get('baslik'), o['metin']['baslik'])
+        if any(not derleme.vurucu_mu(baslik, sablonlar)
+               or ks.tr_kucuk(baslik.split('|', 1)[0].strip()).endswith(' yayınından kesit')
+               for baslik in map(ks.sade, basliklar)):
+            continue
+        dokum = paket.get('dokum_cumleleri') or str(paket.get('dokum_metni') or '').strip()
+        if not dokum:
+            continue
+        degisti = False
+        denetim = paket.get('konusma_kaynak_denetimi')
+        if denetim is None:
+            kayit = [{'id': o['id'], 'dokum': dokum,
+                      'yargi': {'baslik': paket.get('baslik') or o['metin']['baslik'],
+                                'gerekce': paket.get('konusma_gerekce') or ''}}]
+            try:
+                denetim = kk.kaynak_denetimi(kayit, _denetci(), tarif=kk.KAYNAK_TARIF)[o['id']]
+            except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as h:
+                notlar.append(f"{o['id']}: kaynak denetimi tamamlanamadı ({type(h).__name__}: {str(h)[:120]})")
+                continue
+            paket['konusma_kaynak_denetimi'] = denetim
+            degisti = True
+            if denetim.get('onay') is True:
+                bilgiler.append(f"kaynak denetimi onaylandı: {o['id']}")
+            else:
+                neden_metin = str(denetim.get('neden') or 'kaynak dökümle uyuşmuyor')
+                _red_yaz(o, 'kaynak_vetosu', neden_metin)
+                notlar.append(f"{o['id']}: kaynak_vetosu ({neden_metin})")
+        elif isinstance(denetim, dict) and denetim.get('onay') is False:
+            neden_metin = str(denetim.get('neden') or 'kaynak dökümle uyuşmuyor')
+            _red_yaz(o, 'kaynak_vetosu', neden_metin)
+            notlar.append(f"{o['id']}: kaynak_vetosu ({neden_metin})")
+        if (isinstance(denetim, dict) and denetim.get('onay') is True
+                and ay.get('konusma_sosyal_ayri')
+                and (paket.get('kisa_aciklama') or paket.get('aciklama_yazisi'))):
+            sosyal_d = paket.get('sosyal_kaynak_denetimi')
+            eksik_sosyal = sosyal_d is None or (
+                isinstance(sosyal_d, dict) and sosyal_d.get('onay') is False
+                and sosyal_d.get('neden') == 'Sosyal metin denetimi tamamlanamadı.')
+            if eksik_sosyal:
+                yazi = str(paket.get('kisa_aciklama') or (paket.get('aciklama_yazisi') or {}).get('metin') or '').strip()
+                if yazi:
+                    kayit = [{'id': o['id'], 'anlatan': o.get('yayinci') or '',
+                              'dokum': str(paket.get('dokum_metni') or '').strip(),
+                              'yargi': {'baslik': yazi, 'gerekce': ''}}]
+                    try:
+                        sosyal_d = kk.kaynak_denetimi(kayit, _denetci(), tarif=kk.SOSYAL_KAYNAK_TARIF)[o['id']]
+                    except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as h:
+                        notlar.append(f"{o['id']}: sosyal kaynak denetimi tamamlanamadı ({type(h).__name__}: {str(h)[:120]})")
+                    else:
+                        paket['sosyal_kaynak_denetimi'] = sosyal_d
+                        degisti = True
+                        if sosyal_d.get('onay') is True:
+                            bilgiler.append(f"sosyal kaynak denetimi onaylandı: {o['id']}")
+                        else:
+                            neden_metin = str(sosyal_d.get('neden') or 'sosyal metin dökümle uyuşmuyor')
+                            _red_yaz(o, 'sosyal_kaynak_vetosu', neden_metin)
+                            notlar.append(f"{o['id']}: sosyal_kaynak_vetosu ({neden_metin})")
+        if degisti and o.get('json'):
+            try:
+                kk.json_yaz(o['json'], paket)
+            except OSError as h:
+                notlar.append(f"{o['id']}: kaynak denetimi pakete yazılamadı ({h})")
+    return bilgiler, notlar
+
+
 def komut_otomatik_gizli(args) -> int:
     """Cio onayını beklemeden: yeni klipleri otomatik onayla -> medya sunucusuna yükle -> klipler.json commit+push -> sosyal.yml turu
     (YouTube'a HER ZAMAN gizli) -> tur sonunda tek Telegram mesajı. Yalnız `sosyal/ayarlar.json` klip.otomatik_gizli açıkken."""
@@ -2062,6 +2181,12 @@ def komut_otomatik_gizli(args) -> int:
         calisma = copy.deepcopy(manifest) if args.kuru else manifest
         taze_saat = sy.klip_ayari(sosyal)["otomatik_taze_saat"]
         en_eski = time.time() - taze_saat * 3600 if taze_saat else None
+        if not args.kuru:
+            tamam_bilgi, tamam_not = eksik_kaynak_denetimi_tamamla(ogeler, calisma, sosyal, ayar, en_eski)
+            for b in tamam_bilgi:
+                print(b)
+            for n in tamam_not:
+                print(f"ATLANDI {n}")
         secilen, notlar = otomatik_sec(ogeler, calisma, sosyal, kayit, gun, ayar, args.en_cok, en_eski)
         for n in notlar:
             print(f"ATLANDI {n}")

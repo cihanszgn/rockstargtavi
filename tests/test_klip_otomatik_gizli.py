@@ -294,6 +294,38 @@ class OtomatikOnay(KlipYayinTemel):
             if not expected:
                 self.assertIn('kaynak denetimi onayı yok: 1 klip', notes)
 
+    def test_yargisiz_sohbet_klibi_kaynaksiz_degil_icerik_puani_yok_sayilir(self):
+        self.hazirla(konusma_puani=None, konusma_kaynak_denetimi=None)
+        ayar_ = ky.ayar_oku()
+        ayar_.setdefault('ayar', {})['konusma_kaynak_denetimi'] = True
+        ogeler = ky.tara(self.dizin, ayar_)
+        selected, notes = ky.otomatik_sec(ogeler, {'ogeler': {}}, {'klip': {'otomatik_gizli': True}}, {}, '2026-11-22', ayar_)
+        self.assertEqual(selected, [])
+        self.assertIn('içerik puanı düşük/yok: 1 klip', notes)
+        self.assertNotIn('kaynak denetimi onayı yok: 1 klip', notes)
+
+    def test_eksik_kaynak_denetimi_tamamlanir_onayli_gecer_vetolu_kalici_red(self):
+        self.hazirla(2, konusma_puani=7, konusma_kaynak_denetimi=None, dokum_metni='Eray sahnede şaşırdı ve güldü.')
+        ayar_ = ky.ayar_oku()
+        ayar_.setdefault('ayar', {})['konusma_kaynak_denetimi'] = True
+        ogeler = ky.tara(self.dizin, ayar_)
+        id_onay, id_veto = ogeler[0]['id'], ogeler[1]['id']
+        def sahte_model(prompt):
+            if id_onay in prompt:
+                return json.dumps({'denetimler': [{'id': id_onay, 'onay': True, 'neden': 'Dökümle uyumlu.'}]})
+            return json.dumps({'denetimler': [{'id': id_veto, 'onay': False, 'neden': 'Olay metinde yok.'}]})
+        manifest = ks.bos_manifest()
+        sosyal = {'klip': {'otomatik_gizli': True, 'gizli_gunluk_en_fazla': 4}}
+        bilgiler, notlar = ky.eksik_kaynak_denetimi_tamamla(ogeler, manifest, sosyal, ayar_, model=sahte_model)
+        self.assertTrue(any(id_onay in b and 'onaylandı' in b for b in bilgiler))
+        self.assertTrue(any(id_veto in n and 'kaynak_vetosu' in n for n in notlar))
+        self.assertTrue(json.loads(ogeler[0]['json'].read_text(encoding='utf-8'))['konusma_kaynak_denetimi']['onay'])
+        self.assertFalse(json.loads(ogeler[1]['json'].read_text(encoding='utf-8'))['konusma_kaynak_denetimi']['onay'])
+        self.assertEqual(manifest['ogeler'][id_veto]['otomatik_red']['neden'], 'kaynak_vetosu')
+        secilen, sec_not = ky.otomatik_sec(ogeler, manifest, sosyal, {}, '2026-11-22', ayar_)
+        self.assertEqual([o['id'] for o in secilen], [id_onay])
+        self.assertFalse(any('kaynak denetimi onayı yok' in n for n in sec_not))
+
     def test_otomatik_sosyal_yazi_kaynak_onayi_gerektirir(self):
         self.hazirla()
         cfg = ky.ayar_oku()

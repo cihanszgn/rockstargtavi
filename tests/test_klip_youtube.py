@@ -336,6 +336,35 @@ class DerlemeYasSiniri(unittest.TestCase):
         self.assertEqual(gorulen['js_runtimes'], {'node': {}})
         self.assertEqual(gorulen['remote_components'], ['ejs:github'])
 
+    def test_analiz_kaynak_denetimi_ve_dokum_cumleleri_ekler(self):
+        rows = [{'bas': float(i), 'bit': float(i + 9), 'metin': f'Cümle {i} tamam.', 'tam': True, 'bas_tam': True}
+                for i in range(0, 200, 10)]
+        vod = q.normalle({**INFO, 'duration': 200}, SETTINGS)
+        anlar = [
+            {'puan': 7, 'gerekce': 'İlk olay.', 'anlasilir': True, 'bas_cumle': 1, 'son_cumle': 4, 'baslik': 'İlk olay başlığı'},
+            {'puan': 6, 'gerekce': 'İkinci olay.', 'anlasilir': True, 'bas_cumle': 10, 'son_cumle': 13, 'baslik': 'İkinci olay başlığı'},
+        ]
+        tarayici = Mock(return_value=json.dumps({'pencereler': [{'id': 0, 'anlar': anlar}]}))
+        tarayici.olcum = []
+        denetci = Mock(return_value=json.dumps({'denetimler': [
+            {'id': '0', 'onay': True, 'neden': 'Dökümde var.'},
+            {'id': '1', 'onay': False, 'neden': 'Dökümde yok.'},
+        ]}))
+        denetci.olcum = []
+        def model_sec(cfg, rol='klipler'):
+            return denetci if rol == 'dogrulama' else tarayici
+        with tempfile.TemporaryDirectory() as d, \
+                patch.object(q, 'altyazi_al', return_value=([], None)), \
+                patch.object(q, 'whisper_dokum', return_value=(rows, [{'aralik': [0, 200], 'youtube_ses': 'a.wav', 'ses_bas_sn': 0}])), \
+                patch.object(k, 'ModelYolu', side_effect=model_sec):
+            sonuc = q.analiz(vod, {**INFO, 'duration': 200}, d,
+                             {**CFG, 'konusma': True, 'konusma_kaynak_denetimi': True}, 'ff', Mock())
+        self.assertEqual(len(sonuc['klipler']), 1)
+        klip = sonuc['klipler'][0]
+        self.assertTrue(klip['konusma_kaynak_denetimi']['onay'])
+        self.assertTrue(klip['dokum_cumleleri'])
+        self.assertTrue(any(e['neden'] == 'kaynak_vetosu' for e in sonuc['elenen']))
+
 
 if __name__ == '__main__':
     unittest.main()

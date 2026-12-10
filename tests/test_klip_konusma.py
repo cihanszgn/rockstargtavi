@@ -295,6 +295,61 @@ class KaynakDenetimi(unittest.TestCase):
         self.assertEqual(report['durum'], 'açık')
         route.assert_not_called()
 
+    def test_kaynak_denetimi_acikken_yargisiz_sohbet_adayi_kesime_girmez(self):
+        # 2026-12-08/09 regresyonu: yargısı None kalan sohbet adayı, tarama penceresi düşse bile
+        # kaynak denetimli adayı ezip konusma_kaynak_denetimi=None ile kesilmemeli.
+        rows = sentences()
+        def model(prompt):
+            if 'BAŞTAN SONA' in prompt:
+                data = json.loads(prompt.split('<dokum>\n')[1].split('\n</dokum>')[0])[0]['cumleler']
+                if any(r['bas'] == 600.0 for r in data):
+                    sub = [r for r in data if 600 <= r['bas'] <= 630]
+                    return json.dumps({'pencereler': [{'id': 0, 'anlar': [
+                        answer(puan=5, bas_cumle=sub[0]['id'], son_cumle=sub[-1]['id'])]}]})
+                return 'bozuk'   # 0-480 penceresi düştü: 340'taki sohbet adayı covered dışında
+            return 'bozuk'       # aday toplu yargısı da düştü -> answer=None
+        verifier = Mock(return_value=json.dumps({'denetimler': [
+            {'id': '1', 'onay': True, 'neden': 'Metinle uyumlu.'}]}))
+        verifier.olcum = []
+        with tempfile.TemporaryDirectory() as d, patch.object(k, 'ModelYolu', return_value=verifier):
+            clips, report = k.katman(VOD, [aday(peak=340, score=90)], d,
+                {**CFG, 'konusma_cihaz': 'cuda', 'konusma_tam_tarama': True,
+                 'konusma_pencere_sn': 480, 'konusma_ortusme_sn': 0,
+                 'konusma_kaynak_denetimi': True}, 'ff', None,
+                model=model, dokumcu=lambda *a: (rows, []))
+        self.assertEqual(report['durum'], 'açık')
+        self.assertEqual(len(clips), 1)
+        self.assertEqual(clips[0]['konusma_puani'], 5)
+        self.assertTrue(clips[0]['konusma_kaynak_denetimi']['onay'])
+        self.assertTrue(any(x['sonuc'] == 'yargısız; kaynak denetimi zorunlu' for x in report['kararlar']))
+
+    def test_yinelemeli_ayni_json_kabul_edilir_farkli_ek_reddedilir(self):
+        tek = json.dumps({'aciklamalar': [{'id': 'a', 'kisa_aciklama': 'Eray gülüyor'}]})
+        cift = tek + '\r\n\r\n' + tek + '\r\n'
+        sonuc = k.aciklama_toplu([{'id': 'a', 'ad': 'Eray', 'dokum': 'haha'}], Mock(return_value=cift))
+        self.assertEqual(sonuc['a']['aciklama'], 'Eray gülüyor')
+        farkli = tek + '\r\n' + json.dumps({'aciklamalar': [{'id': 'a', 'kisa_aciklama': 'Başka'}]})
+        with self.assertRaises(ValueError):
+            k._json_oku(farkli)
+        with self.assertRaises(ValueError):
+            k._json_oku(tek + '\nNot: serbest metin')
+
+    def test_tarama_fazla_bos_pencere_ve_an_limiti_toparlanir(self):
+        sent = sentences()[:20]
+        anlar = [answer(puan=3, bas_cumle=i, son_cumle=i + 1) for i in range(10)]
+        anlar[7] = answer(puan=6, bas_cumle=7, son_cumle=9)
+        yanit = json.dumps({'pencereler': [{'id': 0, 'anlar': anlar}, {'id': 1, 'anlar': []}, {'id': 2, 'anlar': []}]})
+        with tempfile.TemporaryDirectory() as d:
+            sonuc = k.toplu_yargi([sent], Mock(return_value=yanit), pathlib.Path(d),
+                                  {**CFG, 'konusma_tarama_an': 3}, tarama=True)
+        self.assertIsNotNone(sonuc[0])
+        self.assertEqual(len(sonuc[0]), 3)
+        self.assertEqual(sonuc[0][0]['puan'], 6)
+        # tarama=False iken limit aşımı hâlâ reddedilir
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(k.toplu_yargi([sent], Mock(return_value=json.dumps({'pencereler': [{'id': 0, 'anlar': anlar[:2]}]})),
+                                           pathlib.Path(d), CFG, tarama=False), [None])
+
 
 class Katman(unittest.TestCase):
     def test_canli_kisa_olay_icin_kurulum_eklenmez(self):
