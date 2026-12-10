@@ -1,22 +1,22 @@
 {
- "guncel": "2026-12-09T18:06:45Z",
+ "guncel": "2026-12-10T19:56:17Z",
  "epic": [
   {
-   "baslik": "Strange Antiquities",
-   "slug": "strange-antiquities-e37660",
-   "resim": "https://cdn1.epicgames.com/spt-assets/d0e3b7c3690c485ca7a435d298262ab2/strange-antiquities-1kl5s.png",
-   "baslangic": "2026-12-03T16:00:00.000Z",
-   "bitis": "2026-12-10T16:00:00.000Z",
+   "baslik": "Skull and Bones Deluxe Edition",
+   "slug": "skull-and-bones--deluxe-edition",
+   "resim": "https://cdn1.epicgames.com/offer/0c05e0889c3e42a4be1d81077d6e653a/EGST_Edition_Thumbnail_1920X1080_1920x1080-2d37d0c820514baa97ee137291b9b4c9",
+   "baslangic": "2026-12-10T16:00:00.000Z",
+   "bitis": "2026-12-17T16:00:00.000Z",
    "durum": "simdi",
-   "normal": 249.0,
+   "normal": 0.0,
    "para": "TRY"
   },
   {
-   "baslik": "Mystery Game 1 - Holiday Sale 2026",
+   "baslik": "Mystery Game 2 - Holiday Sale 2026",
    "slug": "",
    "resim": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
-   "baslangic": "2026-12-10T16:00:00.000Z",
-   "bitis": "2026-12-17T16:00:00.000Z",
+   "baslangic": "2026-12-17T16:00:00.000Z",
+   "bitis": "2026-12-18T16:00:00.000Z",
    "durum": "yakinda",
    "normal": 0.0,
    "para": "TRY"
@@ -24,20 +24,68 @@
  ],
  "cheapshark": [
   {
-   "dealID": "mwGjRgAKr%2B6Y4t8zH5Xt21dTTiIPRf5q%2BGP3IuI%2FuPU%3D",
-   "gameID": "308395",
-   "title": "Strange Antiquities",
+   "dealID": "OK4NFCD%2FLGh6MUuCKofG2cBFKomTav45pI%2F7b%2BmKwcQ%3D",
+   "gameID": "97082",
+   "title": "Call of Juarez: Gunslinger",
+   "storeID": "1",
+   "salePrice": 0.0,
+   "normalPrice": 14.99,
+   "savings": 100.0,
+   "metacriticScore": 79,
+   "steamRatingText": "Very Positive",
+   "steamRatingPercent": 94,
+   "steamAppID": "204450",
+   "releaseDate": 1369180800,
+   "dealRating": 10.0,
+   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/204450/capsule_231x87.jpg?t=1794323968"
+  },
+  {
+   "dealID": "PYEybQ2nDpxFvrhkc6FuZLiN6426majqzpsYBBA39CE%3D",
+   "gameID": "285152",
+   "title": "Skull and Bones Deluxe Edition",
    "storeID": "25",
    "salePrice": 0.0,
-   "normalPrice": 17.99,
+   "normalPrice": 39.99,
    "savings": 100.0,
-   "metacriticScore": 81,
-   "steamRatingText": "Overwhelmingly Positive",
-   "steamRatingPercent": 95,
-   "steamAppID": "2885870",
-   "releaseDate": 1758067200,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
    "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2885870/d21f711aacd73cf8aa99c7ec3c92f114afad8609/capsule_231x87.jpg?t=1794848784"
+   "thumb": "https://store.ubisoft.com/dw/image/v2/ABBS_PRD/on/demandware.static/-/Sites-masterCatalog/default/dw417c3710/images/large/6729e6c1db0da455b4e9356d.jpg?sw=197&amp;sh=261&amp;sm=fit"
+  },
+  {
+   "dealID": "QabMy1%2BlvMq4S5CaCFewJAUzS82sNZBR1BaSq0tpAH4%3D",
+   "gameID": "336925",
+   "title": "Pinlody Midnight Gold",
+   "storeID": "25",
+   "salePrice": 0.0,
+   "normalPrice": 4.99,
+   "savings": 100.0,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 1794268800,
+   "dealRating": 10.0,
+   "thumb": "https://cdn1.epicgames.com/spt-assets/9659ffacb4dd49aa8b8a3c53be68a6fc/pinlody-sy7sw.jpg"
+  },
+  {
+   "dealID": "FgI2tN0xeo9le0BSrNFtUxFArDMdd73lvsK%2BOBjmbTM%3D",
+   "gameID": "334544",
+   "title": "Wondering Heart",
+   "storeID": "25",
+   "salePrice": 0.0,
+   "normalPrice": 4.99,
+   "savings": 100.0,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 1792627200,
+   "dealRating": 10.0,
+   "thumb": "https://cdn1.epicgames.com/spt-assets/4b4d027289464943a73640029c3a2423/wondering-heart-1q1ft.jpg"
   },
   {
    "dealID": "zDdFzRzGxXwzL3697jTESk0fJyaHJ%2BkQ4NB%2Fi0SKzrA%3D",
@@ -52,7 +100,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 1701302400,
-   "dealRating": 8.5,
+   "dealRating": 8.4,
    "thumb": "https://cdn1.epicgames.com/spt-assets/46bc436a0a2144edbc86b1c43024eaed/zi-1fvy3.png"
   },
   {
@@ -68,7 +116,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 1460332800,
-   "dealRating": 8.5,
+   "dealRating": 8.4,
    "thumb": "https://cdn1.epicgames.com/spt-assets/26bfcd380ea544fa85671bc2a8598fbc/julai-12vi3.png"
   }
  ]
