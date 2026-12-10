@@ -1,4 +1,4 @@
-"""Haber hattı model ölçümü: yalnız Cio'nun onayladığı beş model, gerçek eleme/yazar/denetçi girdileriyle.
+"""Haber hattı model ölçümü: yalnız Cio'nun onayladığı üç model (iki NVIDIA Build + OpenCode Nemotron Super VL), gerçek eleme/yazar/denetçi girdileriyle.
 
 Kullanım (sunucuda, haberci kullanıcısıyla, depo kopyasında; canlı depo ve hafıza değişmez):
   python3 tools/haber_model_olc.py calistir --model AD --kok KOPYA --adaylar adaylar.json --cikti DIZIN
@@ -29,7 +29,6 @@ import haber_oto as oto  # noqa: E402
 ONAYLI_MODELLER = (
     'nvidia/nvidia/nemotron-3-ultra-550b-a55b',
     'nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b',
-    'opencode/deepseek-v4.1-flash-free',
     'opencode/nemotron-3.5-super-vl-free',
 )
 # Ölçüm sırasında çağrı sınırı üretim sınırından cömert: gerçek gecikme görülsün, zaman aşımı gizlemesin.

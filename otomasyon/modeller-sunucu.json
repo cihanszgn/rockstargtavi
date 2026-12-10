@@ -17,22 +17,6 @@
       "zaman_asimi": 60
     },
     {
-      "ad": "opencode/deepseek-v4.1-flash-free",
-      "tur": "opencode",
-      "aile": "deepseek",
-      "komut": [
-        "/home/haberci/.local/bin/opencode",
-        "--standalone",
-        "run",
-        "--model",
-        "opencode/deepseek-v4.1-flash-free",
-        "--format",
-        "json",
-        "--auto"
-      ],
-      "zaman_asimi": 60
-    },
-    {
       "ad": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
       "tur": "nvidia",
@@ -110,22 +94,6 @@
     }
   ],
   "denetci": [
-    {
-      "ad": "opencode/deepseek-v4.1-flash-free",
-      "tur": "opencode",
-      "aile": "deepseek",
-      "komut": [
-        "/home/haberci/.local/bin/opencode",
-        "--standalone",
-        "run",
-        "--model",
-        "opencode/deepseek-v4.1-flash-free",
-        "--format",
-        "json",
-        "--auto"
-      ],
-      "zaman_asimi": 120
-    },
     {
       "ad": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
       "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",

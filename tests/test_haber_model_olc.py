@@ -11,7 +11,7 @@ YASAK = ('bolt-e4b', 'minimax', 'inkling', 'kimi', 'big-pickle', 'claude', 'code
 
 
 class OlcTests(unittest.TestCase):
-    def test_server_chain_contains_only_the_five_approved_models_in_every_stage(self):
+    def test_server_chain_contains_only_the_approved_models_in_every_stage(self):
         config = json.loads((ROOT / 'otomasyon/modeller-sunucu.json').read_text(encoding='utf-8'))
         self.assertTrue(olc.zincir_onayli_mi(config))
         for stage in ('eleme', 'yazar', 'denetci'):
@@ -21,12 +21,8 @@ class OlcTests(unittest.TestCase):
             for name in names:
                 self.assertIn(name, olc.ONAYLI_MODELLER)
                 self.assertFalse(any(x in name.lower() for x in YASAK), name)
-            if stage == 'denetci':
-                # Aile ayrımı için denetçide en az iki aile gerekir (denetçi yazardan farklı aileden seçilir).
-                self.assertGreaterEqual(len({s['aile'] for s in config[stage]}), 2)
-            if stage == 'yazar':
-                # Yazar zincirinde tek sağlayıcıya bağlı kalınmaz: en az iki sağlayıcı yedek olur.
-                self.assertGreaterEqual(len({s['tur'] for s in config[stage]}), 2)
+            # Hiçbir aşama tek sağlayıcıya bağlı kalmaz: en az iki sağlayıcı yedek olur.
+            self.assertGreaterEqual(len({s['tur'] for s in config[stage]}), 2, stage)
 
     def test_writer_chain_follows_the_2026_12_10_measurement(self):
         # Ölçüm (haber_model_olc.py yaz-karsilastir, 8 haber x 2 tekrar): yalnız Nemotron Super VL ve Ultra haber yazdı;
@@ -39,6 +35,27 @@ class OlcTests(unittest.TestCase):
             'opencode/nemotron-3.5-super-vl-free',
         ])
         self.assertFalse(any('deepseek' in s['ad'] for s in config['yazar']))
+
+    def test_only_the_two_opencode_favourites_appear_in_any_stage(self):
+        # Kural (Cio, 2026-12-07): OpenCode'dan yalnız nemotron-3-ultra ve nemotron-3.5-super-vl (ücretsiz) kullanılır.
+        # 2026-12-10: denetci ve eleme aşamalarında kalan deepseek-v4.1-flash-free favori değildi; zincirden çıkarıldı.
+        config = json.loads((ROOT / 'otomasyon/modeller-sunucu.json').read_text(encoding='utf-8'))
+        favoriler = ('opencode/nemotron-3-ultra-free', 'opencode/nemotron-3.5-super-vl-free')
+        self.assertFalse(any('deepseek' in ad.lower() for ad in olc.ONAYLI_MODELLER))
+        for stage in ('eleme', 'yazar', 'denetci'):
+            for spec in config[stage]:
+                self.assertFalse('deepseek' in spec['ad'].lower() or spec.get('aile') == 'deepseek', (stage, spec['ad']))
+                if spec['ad'].startswith('opencode/') or spec.get('tur') == 'opencode':
+                    self.assertIn(spec['ad'], favoriler, (stage, spec['ad']))
+                    self.assertEqual(spec['komut'][spec['komut'].index('--model') + 1], spec['ad'], (stage, spec['ad']))
+
+    def test_eleme_and_denetci_chains_follow_the_measured_order(self):
+        # Ölçüm sırası (yazar aşamasıyla aynı): Super VL hızlı ilk, Ultra yedek, ikinci sağlayıcı OpenCode Nemotron.
+        config = json.loads((ROOT / 'otomasyon/modeller-sunucu.json').read_text(encoding='utf-8'))
+        beklenen = ['nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b', 'nvidia/nvidia/nemotron-3-ultra-550b-a55b',
+                    'opencode/nemotron-3.5-super-vl-free']
+        for stage in ('eleme', 'denetci'):
+            self.assertEqual([s['ad'] for s in config[stage]], beklenen, stage)
 
     def test_writer_prompt_sets_per_paragraph_minimums_so_bodies_clear_the_length_gate(self):
         # Ölçüm: eski istemle tr gövdeleri 57–79 kelime (alt sınır 80) ve zh 77–128 karakter (alt sınır 160) çıkıyordu.
