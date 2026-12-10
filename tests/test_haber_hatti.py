@@ -173,6 +173,27 @@ class HatTests(unittest.TestCase):
         self.assertTrue(self.hat.sonuc['denetci_ayni_aile'])
         self.assertEqual([c.args[0]['ad'] for c in run.call_args_list], [step['ad'], step['ad'], other_nemotron['ad']])
 
+    def test_real_server_auditor_chain_audits_a_nemotron_writer_with_another_nemotron_model(self):
+        # 2026-12-10: deepseek denetçiden çıkınca zincirde yalnız Nemotron kaldı; her yazar modeli için gerçek sunucu
+        # zinciri yazardan farklı bir modelle (aynı aile son çaresi) karar vermeli, hat denetimsiz kalmamalı.
+        denetci = h.oku(h.ROOT / 'otomasyon/modeller-sunucu.json')['denetci']
+        verdict = json.dumps({'kararlar': [{'id': 'a', 'karar': 'onay', 'neden': 'uygun', 'hype': 8}]})
+        for writer in [s['ad'] for s in denetci]:
+            hat = self.hat
+            hat.config['denetci'] = [dict(s) for s in denetci]
+            hat.config['saglik_siralama'] = False
+            hat.kapali_modeller.clear()
+            hat.sonuc.pop('denetci_ayni_aile', None)
+            hat.model_zincir_hatalari.clear()
+            hat.haber_yazar_aile = {'a': 'nemotron'}
+            hat.haber_yazar_ad = {'a': writer}
+            with patch.object(hat, 'model', return_value=verdict) as run, patch.object(hat, 'prompt', return_value='audit'):
+                accepted = hat.denetle([{'id': 'a', 'otomasyon': {'hype': 3}}])
+            self.assertEqual([x['id'] for x in accepted], ['a'], writer)
+            self.assertNotIn(writer, [c.args[0]['ad'] for c in run.call_args_list])
+            self.assertTrue(hat.sonuc['denetci_ayni_aile'], writer)
+            self.assertNotIn('denetci', hat.model_zincir_hatalari, writer)
+
     def test_writer_model_is_never_used_as_its_own_auditor(self):
         writer = {'ad': 'nvidia/nvidia/nemotron-3-ultra-550b-a55b', 'tur': 'nvidia', 'aile': 'nemotron'}
         self.hat.config['denetci'] = [writer]
