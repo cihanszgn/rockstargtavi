@@ -38,6 +38,9 @@ def sayilar(text):
     # "PlayStation 5" kaynaktaki "PS5" ile aynı platformdur; sürüm rakamı ayrı sayı değildir
     # (platform iddiası PLATFORMLAR denetiminde ayrıca doğrulanır).
     text = re.sub(r'\b(?:playstation|ps)\s*([1-5])\b', r'ps\1', text)
+    # İngilizce sıra sayıları ("1st", "2nd", "3rd", "10th") ve Fransızca "1er" sayı değeridir (2026-12-10 yanlış reddi).
+    text = re.sub(r'(?<![\w.,])(\d+)(?:st|nd|rd|th)\b', r'\1', text)
+    text = re.sub(r'(?<![\w.,])1er\b', '1', text)
     # "15 bin", "15 mil", "1,5 million" kaynaktaki "15,000"/"1.5 million" ile aynı değerdir.
     # Önceki virgül/nokta yalnız rakamdan sonra gelirse sayının ayıracıdır; "IGN，1900万" (norm tam genişlik
     # virgülü ","ye çevirir) ya da "IGN,19 million" noktalamadır, çarpan yine açılır.
@@ -255,12 +258,16 @@ def denetle(article, candidate):
     extra_numbers = {n for n in sayilar(output) - source_numbers if not sadik_yuvarlama(n, source_numbers)}
     if extra_numbers:
         errors.append('kaynakta olmayan sayı/tarih/fiyat: ' + ', '.join(sorted(extra_numbers)[:12]))
-    if fiyatlar(output) - fiyatlar(source):
-        errors.append('kaynakta olmayan fiyat/para eşleşmesi')
+    extra_prices = fiyatlar(output) - fiyatlar(source)
+    if extra_prices:
+        errors.append('kaynakta olmayan fiyat/para eşleşmesi: ' + ', '.join(
+            f'{currency.upper()} {value}' for currency, value in sorted(extra_prices)[:8]))
     source_dates = tarihler(source)
     extra_dates = tarihler(output) - source_dates
-    if extra_dates - yilsiz_tarihler(extra_dates, source, source_dates):
-        errors.append('kaynakta olmayan gün/ay/yıl eşleşmesi')
+    bad_dates = extra_dates - yilsiz_tarihler(extra_dates, source, source_dates)
+    if bad_dates:
+        errors.append('kaynakta olmayan gün/ay/yıl eşleşmesi: ' + ', '.join(
+            f'{y:04d}-{m:02d}-{d:02d}' for y, m, d in sorted(bad_dates)[:8]))
     for name, pattern in {**PLATFORMLAR, **PARALAR}.items():
         if re.search(pattern, norm(output)) and not re.search(pattern, canonical):
             errors.append('kaynakta olmayan platform/para: ' + name)

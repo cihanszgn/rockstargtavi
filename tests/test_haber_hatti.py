@@ -357,6 +357,40 @@ class HatTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, name):
                 koruma.denetle(art(text), c)
 
+    def test_source_guard_handles_ordinal_numbers_and_keeps_invented_acronyms_and_ordinals_rejected(self):
+        # 2026-12-10: Valve PGL Singapore Major kaynağı "December 10th and 11th ... 12th and 13th" derken
+        # sayilar() "10th/11th/13th" ekli rakamları kaçırıp 10, 11, 13'ü uydurma saydı.
+        c = {
+            'baslik': 'Playoffs at the PGL Singapore Major',
+            'kaynak_metni': (
+                'Quarterfinals take place on December 10th and 11th. '
+                'Semifinals and Grand Finals take place December 12th and 13th. '
+                'Natus Vincere and Ninjas in Pyjamas qualified on 1st and 2nd seeds.'
+            ),
+            'tarih': '2026-12-08T17:21:42+00:00',
+        }
+        art = lambda **diller: {'diller': {k: {'baslik': 'x', 'ozet': '', 'metin': v} for k, v in diller.items()}, 'platform': []}
+        koruma.denetle(art(
+            tr='Playoff maçları 10, 11, 12 ve 13 Aralık tarihlerinde oynanacak; Natus Vincere 1. ve 2. sırada.',
+            en='Matches run December 10, 11, 12, and 13 with Natus Vincere and Ninjas in Pyjamas.',
+            fr='Les matchs du 1er tour ont lieu les 10 et 11 décembre.',
+        ), c)
+        # Uydurma sıra sayısı (kaynakta 15 yok) ve uydurma kısaltmalar (NAVI, NiP) hâlâ reddedilir.
+        for text, expected in (
+            ('Matches run on December 15th.', '15'),
+            ('Natus Vincere (NAVI) plays on December 10.', 'özel ad: NAVI'),
+            ('Ninjas in Pyjamas (NiP) plays on December 11.', 'özel ad: NiP'),
+        ):
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'hallucination-reject.*' + expected):
+                koruma.denetle(art(en=text), c)
+
+    def test_source_guard_includes_offending_date_and_price_tokens_in_error(self):
+        c = {'kaynak_metni': 'GTA 6: December 4, 2026 costs $70. January 5, 2027 costs €90.'}
+        with self.assertRaisesRegex(ValueError, r'fiyat/para eşleşmesi:.*EUR 70'):
+            koruma.denetle({'diller': {'en': {'metin': 'GTA 6 costs €70.'}}}, c)
+        with self.assertRaisesRegex(ValueError, r'gün/ay/yıl eşleşmesi:.*2026-01-04'):
+            koruma.denetle({'diller': {'en': {'metin': 'GTA 6 arrives January 4, 2026.'}}}, c)
+
     def test_source_guard_rejects_invented_mid_sentence_name(self):
         candidate = {'kaynak_metni': 'Capcom released a new update for Resident Evil Requiem.'}
         article = {'diller': {'en': {'metin': 'The update was made by Ubisoft Montreal.'}}}
@@ -1582,6 +1616,114 @@ class HatTests(unittest.TestCase):
         with patch.object(self.hat, 'model', return_value=json.dumps(verdict)), patch.object(self.hat, 'prompt', return_value='audit'):
             self.hat.denetle([{'id': 'a', 'otomasyon': {'hype': 3}}])
         self.assertEqual(self.hat.gorulen['https://www.ign.com/haber/0']['asama'], 'denetci')
+
+    def test_tur_onar_normalizes_announcements_diacritics_and_attributed_claims_only(self):
+        for raw, teyit, expected in (
+            ('duyuru', 'resmi', 'haber'),
+            ('Güncelleme', 'resmi', 'guncelleme'),
+            ('Çıkış', 'resmi', 'cikis'),
+            ('ücretsiz', 'resmi', 'ucretsiz'),
+            ('söylenti', 'tek_kaynak', 'haber'),
+            ('soylenti', 'tek_kaynak', 'haber'),
+            ('iddia', 'tek_kaynak', 'haber'),
+            # Resmî/birincil haberde söylenti türü sessizce onarılmaz; reddedilir.
+            ('söylenti', 'resmi', 'söylenti'),
+            ('iddia', 'birincil', 'iddia'),
+            ('inceleme', 'resmi', 'inceleme'),
+        ):
+            with self.subTest(raw=raw, teyit=teyit):
+                art = {'tur': raw, 'otomasyon': {'teyit_turu': teyit}}
+                h.tur_onar(art)
+                self.assertEqual(art['tur'], expected)
+
+    def test_invalid_tur_fails_before_scenario_check_and_never_caches_yedek(self):
+        # Gerçek tur (2026-12-10, Salt and Sacrilege): geçersiz tür senaryo hatasının arkasına saklanıp
+        # düzeltme hakkını tüketiyordu. Geçersiz tür senaryodan önce yakalanır ve izinli değerleri bildirir.
+        oid = 'r6-siege-operation-vital-signal-duyuruldu-2026-11-15'
+        now = datetime(2026, 11, 16, 14, tzinfo=timezone.utc)
+        article = next(x for x in h.oku(h.ROOT / 'data/icerik.json') if x['id'] == oid)
+        for lang, content in article['diller'].items():
+            metin = ' '.join(content['metin'].split())
+            ayirac = '。' if lang == 'zh' else '. '
+            content['metin'] = metin.replace(ayirac, ayirac.rstrip() + '\n\n', 1)
+            content['etiketler'] = ['#RainbowSixSiege', '#Ubisoft', '#PC']
+        article.setdefault('otomasyon', {}).update(hype=8, konu=oid, teyit_turu='resmi',
+            resmi_url=next(s['url'] for s in article['kaynaklar'] if h.oto.resmi(s['url'])),
+            teyit_zamani=now.isoformat(), oyuncuya_fayda='Oyuncular yeni sezonun değişikliklerini öğrenir.')
+        bad_article = json.loads(json.dumps(article))
+        bad_article['tur'] = 'söylenti'
+        bad_reply = {'durum': 'yazildi', 'haber': bad_article, 'senaryolar': {'tr': {}}}
+        self.hat.config['yazar'] = [{'ad': 'writer'}]
+        candidate = dict(self._aday(0, 'Sezon'), kaynak_metni=json.dumps(article['diller'], ensure_ascii=False) + ' PC')
+        seen_prompts = []
+        def fake_model(spec, prompt):
+            seen_prompts.append(prompt)
+            return json.dumps(bad_reply)
+        with patch.object(self.hat, 'prompt', return_value='BASE'), \
+                patch.object(self.hat, 'model', side_effect=fake_model):
+            self.assertIsNone(self.hat.yaz(candidate))
+        self.assertEqual(len(seen_prompts), 2)
+        self.assertIn('haber, guncelleme, cikis, ucretsiz, indirim', seen_prompts[1])
+        self.assertNotIn('senaryo düzeltmesi', seen_prompts[1])
+        self.assertFalse(any(m.get('deneme') == 'yedek' for m in self.hat.sonuc['modeller']))
+
+    def test_writer_prompt_and_single_source_warning_list_allowed_tur_values(self):
+        prompt = (h.ROOT / 'otomasyon/yazar-gorev.txt').read_text(encoding='utf-8')
+        for val in ('haber', 'guncelleme', 'cikis', 'ucretsiz', 'indirim'):
+            self.assertIn(val, prompt)
+        seen = []
+        with patch.object(self.hat, 'prompt', side_effect=lambda fn, d: seen.append(d) or 'w'), \
+                patch.object(self.hat, 'model', return_value=json.dumps({'durum': 'atla', 'neden': 'test'})):
+            self.hat.yaz(self._aday(0, 'GTA 6 rumor'))
+        uyari = seen[0]['teyit_yolu_uyarisi']
+        for val in ('haber', 'guncelleme', 'cikis', 'ucretsiz', 'indirim'):
+            self.assertIn(val, uyari)
+        self.assertIn('söylenti', uyari)
+
+    def test_hallucination_reject_retry_passes_rejected_tokens_to_model_and_succeeds_on_repair(self):
+        # 2026-12-10: yazar kaynakta olmayan özel ad/platform uydurduğunda düzeltme isteği yasaklanan
+        # öğeleri açıkça hem üstte hem altta bildirir; onarılan çıktı tek düzeltmede kabul edilir.
+        oid = 'r6-siege-operation-vital-signal-duyuruldu-2026-11-15'
+        now = datetime(2026, 11, 16, 14, tzinfo=timezone.utc)
+        article = next(x for x in h.oku(h.ROOT / 'data/icerik.json') if x['id'] == oid)
+        for lang, content in article['diller'].items():
+            metin = ' '.join(content['metin'].split())
+            ayirac = '。' if lang == 'zh' else '. '
+            content['metin'] = metin.replace(ayirac, ayirac.rstrip() + '\n\n', 1)
+            content['etiketler'] = ['#RainbowSixSiege', '#Ubisoft', '#PC']
+        article.setdefault('otomasyon', {}).update(hype=3, konu=oid, teyit_turu='resmi',
+            resmi_url=next(s['url'] for s in article['kaynaklar'] if h.oto.resmi(s['url'])),
+            teyit_zamani=now.isoformat(), oyuncuya_fayda='Oyuncular yeni sezonun değişikliklerini öğrenir.')
+        bad = json.loads(json.dumps(article))
+        bad['diller']['en']['metin'] = 'Developer James Silva announced this with NAVI.\n\n' + bad['diller']['en']['metin']
+        good = json.loads(json.dumps(article))
+        self.hat.config['yazar'] = [{'ad': 'writer'}]
+        candidate = dict(self._aday(0, 'Sezon'), kaynak_metni=json.dumps(article['diller'], ensure_ascii=False) + ' PC')
+        seen_prompts = []
+        replies = [json.dumps({'durum': 'yazildi', 'haber': bad, 'senaryolar': None}),
+                   json.dumps({'durum': 'yazildi', 'haber': good, 'senaryolar': None})]
+        def fake_model(spec, prompt):
+            seen_prompts.append(prompt)
+            return replies[len(seen_prompts) - 1]
+        validate = lambda xs: h.oto.hazirla([], xs, now=now, senaryo_klasoru=self.root / 'video/senaryo')[1]
+        with patch.object(self.hat, 'prompt', return_value='BASE_PROMPT'), \
+                patch.object(self.hat, 'model', side_effect=fake_model), \
+                patch.object(self.hat, 'paket_kontrol', side_effect=validate):
+            result = self.hat.yaz(candidate)
+        self.assertIsNotNone(result)
+        self.assertEqual(len(seen_prompts), 2)
+        retry_prompt = seen_prompts[1]
+        # Yasaklanan token'lar düzeltme isteminin başında da (büyük bağlamdan önce) açıkça görünür.
+        self.assertTrue(retry_prompt.startswith('DÜZELTME'))
+        top = retry_prompt.split('BASE_PROMPT')[0]
+        for token in ('James', 'Silva', 'NAVI'):
+            self.assertIn(token, top)
+        self.assertIn('DÜZELTME', retry_prompt)
+
+    def test_writer_prompt_forbids_invented_acronyms_memory_names_and_unverified_platforms(self):
+        prompt = h.Hat(h.ROOT, deneme=True, config={}).prompt('yazar-gorev.txt', {'aday': {'baslik': 'Test'}})
+        self.assertIn('kısaltma', prompt.lower())
+        self.assertIn('hafızadan', prompt.lower())
 
 
 if __name__ == '__main__':

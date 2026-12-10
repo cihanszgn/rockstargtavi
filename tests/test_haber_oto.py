@@ -345,6 +345,18 @@ class NewsTests(unittest.TestCase):
             else: x['otomasyon']['resmi_url'] = 'https://www.ign.com/articles/report'
             with self.assertRaises(ValueError): h.hazirla([], [x], NOW)
 
+    def test_invalid_article_type_is_rejected_with_allowed_values(self):
+        for bad_tur in ('söylenti', 'soylenti', 'duyuru', 'iddia'):
+            x = article()
+            x['tur'] = bad_tur
+            with self.subTest(tur=bad_tur), self.assertRaises(ValueError) as ctx:
+                h.hazirla([], [x], NOW)
+            msg = str(ctx.exception)
+            self.assertIn('söylenti haber akışına giremez', msg)
+            self.assertIn(bad_tur, msg)
+            for allowed in ('haber', 'guncelleme', 'cikis', 'ucretsiz', 'indirim'):
+                self.assertIn(allowed, msg)
+
     def test_daily_and_per_run_caps(self):
         old=[]
         for i in range(12):

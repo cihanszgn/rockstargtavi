@@ -32,6 +32,7 @@ TRT = timezone(timedelta(hours=3))
 UA = 'Mozilla/5.0 (compatible; CTRLAGAME-News/1.0; +https://ctrl-agame.com/hakkinda.html)'
 SENARYO = ROOT / 'video/senaryo'
 AYARLAR = ROOT / 'sosyal/ayarlar.json'
+HABER_TURLERI = ('haber', 'guncelleme', 'cikis', 'ucretsiz', 'indirim')
 
 
 def simdi():
@@ -664,8 +665,11 @@ def hazirla(existing, batch, now=None, senaryo_klasoru=None):
                 raise ValueError(f'{field}: zorunlu metin')
         if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', x['id']):
             raise ValueError('geçersiz haber id')
-        if x['tur'] not in ('haber', 'guncelleme', 'cikis', 'ucretsiz', 'indirim'):
-            raise ValueError('geçersiz haber türü; söylenti haber akışına giremez')
+        if x['tur'] not in HABER_TURLERI:
+            raise ValueError(
+                f"geçersiz haber türü ({x['tur']!r}); söylenti haber akışına giremez; "
+                f"izinli türler: {', '.join(HABER_TURLERI)}"
+            )
         if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', x['tarih']):
             raise ValueError('haber tarihi YYYY-AA-GG olmalı')
         dt = datetime.fromisoformat(x['tarih']).date()
