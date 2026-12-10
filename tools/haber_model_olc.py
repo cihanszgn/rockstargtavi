@@ -652,10 +652,17 @@ def denetci_karsilastir(args):
     return 0
 
 
+def kanit_suz(kosular, kanit):
+    """kanit: 'var' (denetçi kaynak metnini gördü), 'yok' (görmedi) veya 'hepsi'."""
+    if kanit == 'hepsi':
+        return list(kosular)
+    return [k for k in kosular if bool(k.get('kanitli')) == (kanit == 'var')]
+
+
 def denetci_tablo(args):
     satirlar = []
     for d in args.dizin:
-        kosular = kosulari_oku(d)
+        kosular = kanit_suz(kosulari_oku(d), args.kanit)
         if kosular:
             satirlar.append((kosular[0]['model'], denetci_ozeti(kosular)))
     satirlar.sort(key=lambda s: (-(s[1]['sahte_yakalama_orani'] or 0), s[1]['yanlis_ret_orani'] or 0, s[1]['medyan_sure'] or 1e9))
@@ -716,6 +723,7 @@ def main(argv=None):
     d.set_defaults(fn=denetci_karsilastir)
     dt = sub.add_parser('denetci-tablo')
     dt.add_argument('dizin', nargs='+')
+    dt.add_argument('--kanit', choices=('hepsi', 'var', 'yok'), default='hepsi')
     dt.set_defaults(fn=denetci_tablo)
     o = sub.add_parser('ornek')
     o.add_argument('--adaylar', required=True)

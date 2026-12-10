@@ -309,6 +309,12 @@ class DenetciOlcumTests(unittest.TestCase):
         self.assertTrue(all(SAHTE_CUMLE in t['metin'] for t in sahte['diller'].values()))
         self.assertEqual(haber['diller']['tr']['metin'], 'a')
 
+    def test_evidence_filter_splits_runs_by_whether_the_auditor_saw_source_text(self):
+        kosular = [{'kanitli': True, 'id': 'a'}, {'kanitli': False, 'id': 'b'}]
+        self.assertEqual([k['id'] for k in olc.kanit_suz(kosular, 'var')], ['a'])
+        self.assertEqual([k['id'] for k in olc.kanit_suz(kosular, 'yok')], ['b'])
+        self.assertEqual(len(olc.kanit_suz(kosular, 'hepsi')), 2)
+
     def test_auditor_summary_counts_fake_catches_false_rejects_errors_and_latency(self):
         def k(tur, karar, sure, tekrar=1, hata=None):
             return {'model': 'm', 'tur': tur, 'karar': karar, 'dogru': karar == ('ret' if tur == 'sahte_iddia' else 'onay'),
