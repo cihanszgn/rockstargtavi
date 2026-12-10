@@ -20,7 +20,7 @@ import time
 import unicodedata
 import urllib.request
 import wave
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urljoin
 
 KLIP_MIN_SN = 18
@@ -520,13 +520,20 @@ class ModelYolu:
         # Haber hattındaki kalıcı sağlık karnesi: yalnız altyapı arızası (429/zaman aşımı/5xx) soğutur.
         import haber_model_saglik as saglik
         self.saglik_modulu = saglik
-        self.saglik = saglik.ModelSaglik(saglik_yolu(ayar))
+        self.saglik = saglik.ModelSaglik(saglik_yolu(ayar), tek_429_sogut=True)
         self.saglik_siralama = bool(config.get('saglik_siralama'))
 
     def sirali(self):
-        """Soğumada olmayan modeller; `saglik_siralama` açıksa ölçülen başarı/süreye göre (kalıcı öncelik yok)."""
+        """Use configured measured order, adjusted for cooldown and recent role quality failures."""
         hazir = [x for x in self.specs if x['ad'] not in self.failed and not self.saglik.bekliyor(x['ad'])]
-        return self.saglik.sirala(hazir, self.rol) if self.saglik_siralama else hazir
+        if not self.saglik_siralama:
+            return hazir
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+        def kalite_hatasi(spec):
+            return sum(x.get('sonuc') == 'quality-failure' and x.get('asama') == self.rol
+                       and x.get('zaman', '') >= cutoff
+                       for x in self.saglik.veri.get(spec['ad'], {}).get('sonuclar', []))
+        return sorted(hazir, key=kalite_hatasi)
 
     def __call__(self, prompt):
         for spec in self.sirali():
@@ -546,8 +553,7 @@ class ModelYolu:
                                        'ok': False, 'tur': tur, 'hata': str(e)[-400:]})
                     self.saglik_kaydet(spec, tur, time.monotonic()-t)
                     if kota_hatasi(str(e)):
-                        self.failed.add(spec['ad'])
-                        if all(x['ad'] in self.failed for x in self.specs):
+                        if all(x['ad'] in self.failed or self.saglik.bekliyor(x['ad']) for x in self.specs):
                             raise ModelKotasi(str(e)) from e
                         break
                     if isinstance(e, self.haber.SaglayiciYok):
@@ -555,13 +561,19 @@ class ModelYolu:
                         break
                     if tur == 'timeout':
                         break   # aynı istek aynı modelde yine zaman aşar; tam süreyi ikinci kez yakma
-            if self.olcum and not self.olcum[-1]['ok']:
+            if self.olcum and not self.olcum[-1]['ok'] and self.olcum[-1].get('tur') != '429':
                 # Bu modelde art arda iki çağrı altyapı yüzünden düştüyse bu koşuda bırakılır; tek kayıp kalıcı elemeye dönüşmez.
                 ad = spec['ad']
                 self.ust_uste[ad] = self.ust_uste.get(ad, 0) + 1
                 if self.ust_uste[ad] >= 2:
                     self.failed.add(ad)
         raise RuntimeError('mevcut dil modeli çağrılamadı: ' + hata_ozeti(self.olcum))
+
+    def kalite_reddi(self):
+        spec = next((x for x in self.specs if x['ad'] == self.son_model), None)
+        if spec:
+            self.saglik_kaydet(spec, 'quality-failure', 0)
+            self.failed.add(spec['ad'])
 
     def saglik_kaydet(self, spec, tur, sure):
         try:
@@ -602,6 +614,11 @@ class ButceliModel:
     @property
     def olcum(self):
         return getattr(self.model, 'olcum', [])
+
+    def kalite_reddi(self):
+        reddet = getattr(self.model, 'kalite_reddi', None)
+        if reddet:
+            reddet()
 
     def __call__(self, prompt):
         if self.sayac >= self.limit:
@@ -849,6 +866,14 @@ def yargi_al(sentences, model, tarama=False, cfg=None):
     return None
 
 
+def tekduze_yargi(rows):
+    """Six or more uniformly unintelligible, near-constant judgments are unreliable."""
+    answers = [a for row in rows if isinstance(row, list) for a in row if isinstance(a, dict)]
+    return (len(answers) >= 6 and all(a.get('anlasilir') is False for a in answers)
+            and all(type(a.get('puan')) in (int, float) for a in answers)
+            and max(a['puan'] for a in answers) - min(a['puan'] for a in answers) <= 1)
+
+
 def toplu_yargi(pencereler, model, folder, cfg, tarama=False):
     """Bir tarama penceresi veya birbirinden bağımsız adaylar, tek şemalı çağrı.
     Adayların ID'leri ve cümle ID'leri ayrı; bir adayın yanıtı diğerine taşınamaz.
@@ -873,15 +898,21 @@ def toplu_yargi(pencereler, model, folder, cfg, tarama=False):
     path = pathlib.Path(folder) / 'yargi' / (imza(['toplu-v1', prompt,
         cfg['konusma_yargi_model'], cfg['konusma_bulut'], config_id]) + '.json')
     if not cfg.get('konusma_yargi_onbelleksiz') and path.exists():
-        return json.loads(path.read_text(encoding='utf-8'))
+        cached = json.loads(path.read_text(encoding='utf-8'))
+        if not tekduze_yargi(cached):
+            return cached
     best = [None] * len(pencereler)
-    for attempt in range(2):
+    route = model.model if isinstance(model, ButceliModel) else model
+    specs = getattr(route, 'specs', None)
+    attempts = 2 + (len(specs) if isinstance(specs, list) else 0)
+    schema_errors = 0
+    for attempt in range(attempts):
         try:
             raw = model(istek)
         except ModelKotasi:
             raise
         except (OSError, RuntimeError, subprocess.TimeoutExpired):
-            return best
+            return [None] * len(pencereler) if tekduze_yargi(best) else best
         errors = []
         try:
             value = _json_oku(raw)
@@ -926,12 +957,23 @@ def toplu_yargi(pencereler, model, folder, cfg, tarama=False):
                     best[i] = checked
         except (ValueError, TypeError, KeyError, AttributeError) as e:
             errors.append(str(e))
+        if not errors and tekduze_yargi(best):
+            reddet = getattr(model, 'kalite_reddi', None)
+            if not callable(reddet):
+                return [None] * len(pencereler)
+            reddet()
+            best = [None] * len(pencereler)
+            schema_errors = 0
+            continue
         if not errors:
             if not cfg.get('konusma_yargi_onbelleksiz'):
                 json_yaz(path, best)
             return best
+        schema_errors += 1
+        if schema_errors >= 2:
+            break
         istek += '\nŞemayı düzelt: ' + '; '.join(errors)[:600] + '; yalnız JSON, bütün pencereleri yeniden ver.'
-    return best
+    return [None] * len(pencereler) if tekduze_yargi(best) else best
 
 
 def tarama_ayar_kimligi(config_path, ham=False):

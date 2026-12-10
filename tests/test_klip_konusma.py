@@ -119,6 +119,60 @@ class ModelYaniti(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, patch.object(h, 'model_ayari', return_value={'roller': {'klipler': specs}, **ek}):
             return k.ModelYolu({**CFG, 'konusma_bulut': True, 'konusma_saglik_yolu': str(pathlib.Path(d) / 's.json')})
 
+    def test_tek_429_sogur_ve_sure_bitince_tercihli_model_doner(self):
+        from datetime import datetime, timedelta, timezone
+        import haber_hatti as h
+        specs = [{'ad': 'nvidia/a', 'tur': 'nvidia'}, {'ad': 'nvidia/b', 'tur': 'nvidia'}]
+        with tempfile.TemporaryDirectory() as d, patch.object(h, 'model_ayari', return_value={'roller': {'klipler': specs}, 'saglik_siralama': True}):
+            yol = k.ModelYolu({**CFG, 'konusma_saglik_yolu': str(pathlib.Path(d) / 's.json')})
+            now = datetime.now(timezone.utc)
+            yol.saglik.kaydet(specs[0], '429', 1, 'klipler', now=now)
+            yol.saglik.kaydet(specs[1], 'ok', 1, 'klipler', now=now)
+            self.assertEqual([x['ad'] for x in yol.sirali()], ['nvidia/b'])
+            yol.saglik.veri['nvidia/a']['bekle_bitis'] = (now - timedelta(seconds=1)).isoformat()
+            self.assertEqual([x['ad'] for x in yol.sirali()], ['nvidia/a', 'nvidia/b'])
+
+    def test_ayni_kosuda_429_sogumasi_bitince_yeniden_dener(self):
+        from datetime import datetime, timedelta, timezone
+        import haber_hatti as h
+        specs = [{'ad': 'nvidia/a', 'tur': 'nvidia'}]
+        with tempfile.TemporaryDirectory() as d, patch.object(h, 'model_ayari', return_value={'roller': {'klipler': specs}}):
+            yol = k.ModelYolu({**CFG, 'konusma_saglik_yolu': str(pathlib.Path(d) / 's.json')})
+            with patch.object(yol.hat, 'model', side_effect=[RuntimeError('429'), 'ok']):
+                with self.assertRaises(k.ModelKotasi):
+                    yol('prompt')
+                yol.saglik.veri['nvidia/a']['bekle_bitis'] = (datetime.now(timezone.utc) - timedelta(seconds=1)).isoformat()
+                self.assertEqual(yol('prompt'), 'ok')
+
+    def test_kalite_hatasi_tercih_sirasini_olcume_gore_degistirir(self):
+        import haber_hatti as h
+        specs = [{'ad': 'nvidia/a', 'tur': 'nvidia'}, {'ad': 'nvidia/b', 'tur': 'nvidia'}]
+        with tempfile.TemporaryDirectory() as d, patch.object(h, 'model_ayari', return_value={'roller': {'klipler': specs}, 'saglik_siralama': True}):
+            yol = k.ModelYolu({**CFG, 'konusma_saglik_yolu': str(pathlib.Path(d) / 's.json')})
+            yol.saglik.kaydet(specs[0], 'quality-failure', 1, 'klipler')
+            self.assertEqual([x['ad'] for x in yol.sirali()], ['nvidia/b', 'nvidia/a'])
+
+    def test_tekduze_anlasilmaz_toplu_yargi_yedek_modelle_tekrarlanir(self):
+        import haber_hatti as h
+        specs = [{'ad': 'nvidia/a', 'tur': 'nvidia'}, {'ad': 'nvidia/b', 'tur': 'nvidia'}]
+        bad = {'pencereler': [{'id': 0, 'anlar': [answer(puan=3, anlasilir=False) for _ in range(8)]}]}
+        good = {'pencereler': [{'id': 0, 'anlar': [answer(puan=7, anlasilir=True)]}]}
+        with tempfile.TemporaryDirectory() as d, patch.object(h, 'model_ayari', return_value={'roller': {'klipler': specs}}):
+            yol = k.ModelYolu({**CFG, 'konusma_saglik_yolu': str(pathlib.Path(d) / 'health.json')})
+            model = k.ButceliModel(yol, 5)
+            with patch.object(yol.hat, 'model', side_effect=[json.dumps(bad), json.dumps(good)]):
+                result = k.toplu_yargi([sentences()[:6]], model, d, {**CFG, 'konusma_yargi_onbelleksiz': True}, True)
+            self.assertTrue(result[0][0]['anlasilir'])
+            self.assertEqual(yol.son_model, 'nvidia/b')
+            self.assertTrue(any(x['sonuc'] == 'quality-failure' for x in yol.saglik.veri['nvidia/a']['sonuclar']))
+
+    def test_tekduze_yargi_sinir_ve_istisnalar(self):
+        dull = lambda score: {'puan': score, 'anlasilir': False}
+        self.assertFalse(k.tekduze_yargi([[dull(3) for _ in range(5)]]))
+        self.assertTrue(k.tekduze_yargi([[dull(3) for _ in range(5)] + [dull(4)]]))
+        self.assertFalse(k.tekduze_yargi([[dull(3) for _ in range(5)] + [dull(5)]]))
+        self.assertFalse(k.tekduze_yargi([[dull(3) for _ in range(5)] + [{'puan': 3, 'anlasilir': True}]]))
+
     def test_zaman_asimi_ayni_modelde_tekrarlanmaz_sonraki_modele_gecer(self):
         model = self._yol([{'ad': 'nvidia/a', 'tur': 'nvidia', 'ag_denemesi': 2, 'zaman_asimi': 240},
                            {'ad': 'opencode/b', 'tur': 'opencode', 'ag_denemesi': 2}])

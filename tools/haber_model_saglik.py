@@ -46,8 +46,9 @@ def sonuc_turu(exc):
 
 
 class ModelSaglik:
-    def __init__(self, path):
+    def __init__(self, path, tek_429_sogut=False):
         self.path = path
+        self.tek_429_sogut = tek_429_sogut
         try:
             value = json.loads(path.read_text(encoding='utf-8'))
             self.veri = value if isinstance(value, dict) else {}
@@ -77,6 +78,8 @@ class ModelSaglik:
                 item['ust_uste_altyapi'] = item.get('ust_uste_altyapi', 0) + 1
             if spec.get('tur') == 'opencode' and outcome == '429':
                 item['bekle_bitis'] = (now + timedelta(hours=OPENCODE_KOTA_SOGUMA_SAAT)).isoformat()
+            elif self.tek_429_sogut and outcome == '429':
+                item['bekle_bitis'] = (now + timedelta(hours=SOGUMA_SAAT)).isoformat()
             elif item.get('ust_uste_altyapi', 0) >= 3:
                 item['bekle_bitis'] = (now + timedelta(hours=SOGUMA_SAAT)).isoformat()
         self.path.parent.mkdir(parents=True, exist_ok=True)
