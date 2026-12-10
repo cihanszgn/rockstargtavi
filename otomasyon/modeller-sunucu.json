@@ -93,22 +93,6 @@
       }
     },
     {
-      "ad": "opencode/deepseek-v4.1-flash-free",
-      "tur": "opencode",
-      "aile": "deepseek",
-      "komut": [
-        "/home/haberci/.local/bin/opencode",
-        "--standalone",
-        "run",
-        "--model",
-        "opencode/deepseek-v4.1-flash-free",
-        "--format",
-        "json",
-        "--auto"
-      ],
-      "zaman_asimi": 300
-    },
-    {
       "ad": "opencode/nemotron-3.5-super-vl-free",
       "tur": "opencode",
       "aile": "nemotron",

@@ -21,9 +21,32 @@ class OlcTests(unittest.TestCase):
             for name in names:
                 self.assertIn(name, olc.ONAYLI_MODELLER)
                 self.assertFalse(any(x in name.lower() for x in YASAK), name)
-            if stage != 'eleme':
-                # Aile ayrımı için en az iki aile gerekir (denetçi yazardan farklı aileden seçilir).
+            if stage == 'denetci':
+                # Aile ayrımı için denetçide en az iki aile gerekir (denetçi yazardan farklı aileden seçilir).
                 self.assertGreaterEqual(len({s['aile'] for s in config[stage]}), 2)
+            if stage == 'yazar':
+                # Yazar zincirinde tek sağlayıcıya bağlı kalınmaz: en az iki sağlayıcı yedek olur.
+                self.assertGreaterEqual(len({s['tur'] for s in config[stage]}), 2)
+
+    def test_writer_chain_follows_the_2026_12_10_measurement(self):
+        # Ölçüm (haber_model_olc.py yaz-karsilastir, 8 haber x 2 tekrar): yalnız Nemotron Super VL ve Ultra haber yazdı;
+        # Mistral/Step/GLM/MiniMax yazar zaman aşımında düştü, Kimi 503, Lightning/Laguna papağan gibi "atla" dedi.
+        # Super VL ilk (haber başına ~2x ucuz), Ultra ikinci, ikinci sağlayıcı olarak OpenCode Nemotron üçüncü.
+        config = json.loads((ROOT / 'otomasyon/modeller-sunucu.json').read_text(encoding='utf-8'))
+        self.assertEqual([s['ad'] for s in config['yazar']], [
+            'nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b',
+            'nvidia/nvidia/nemotron-3-ultra-550b-a55b',
+            'opencode/nemotron-3.5-super-vl-free',
+        ])
+        self.assertFalse(any('deepseek' in s['ad'] for s in config['yazar']))
+
+    def test_writer_prompt_sets_per_paragraph_minimums_so_bodies_clear_the_length_gate(self):
+        # Ölçüm: eski istemle tr gövdeleri 57–79 kelime (alt sınır 80) ve zh 77–128 karakter (alt sınır 160) çıkıyordu.
+        prompt = (ROOT / 'otomasyon/yazar-gorev.txt').read_text(encoding='utf-8')
+        for needle in ('video anlatımı DEĞİL', '80 kelime sert alt sınırdır', 'tam 3 paragraf', 'en az 40 kelime',
+                       'en az 55 kelime', 'en az 35 kelime', '130+ kelime', 'en az 90 Çince karakter',
+                       'kelime/karakter sayısını say'):
+            self.assertIn(needle, prompt)
 
     def test_stage_budgets_fit_the_turn_and_every_stage_can_fall_through(self):
         import haber_hatti as h
@@ -63,6 +86,97 @@ class OlcTests(unittest.TestCase):
         self.assertEqual((summary['ok'], summary['medyan'], summary['en_yavas']), (2, 6.0, 8.0))
         self.assertEqual(summary['hatalar'], {'timeout': 1, 'sağlık/kota bekleme': 1})
         self.assertEqual(summary['tum_sureler'], [4.0, 8.0, 90.0])
+
+
+class YazarKarsilastirmaTests(unittest.TestCase):
+    """Yazar modeli karşılaştırması: çağrı sınıflama, uzunluk ölçüsü ve model özeti (sunucu çağrısı yok)."""
+
+    def test_call_classes_separate_hallucination_length_schema_and_infrastructure(self):
+        s = olc.cagri_sinifi
+        self.assertEqual(s({'tuttu': True, 'sonuc': 'ok'}), 'ok')
+        self.assertEqual(s({'tuttu': False, 'sonuc': 'hallucination-reject', 'neden': 'hallucination-reject: PS5'}), 'hallucination')
+        self.assertEqual(s({'tuttu': False, 'sonuc': 'invalid JSON',
+                            'neden': 'tr: başlık en fazla 100 karakter, haber 80–300 kelime olmalı; mevcut: 61 başlık karakteri, 72 kelime'}), 'length')
+        self.assertEqual(s({'tuttu': False, 'sonuc': 'invalid JSON',
+                            'neden': 'zh: başlık en fazla 50 karakter, haber 160–600 Çince karakter olmalı; mevcut: 20 başlık karakteri, 107 Çince karakter'}), 'length')
+        self.assertEqual(s({'tuttu': False, 'sonuc': 'invalid JSON', 'neden': "haber fields missing=['id'], extra=[]"}), 'schema')
+        self.assertEqual(s({'tuttu': False, 'sonuc': 'validation-reject', 'neden': 'hazirla haberi reddetti'}), 'schema')
+        self.assertEqual(s({'tuttu': False, 'sonuc': 'timeout', 'neden': 'zaman aşımı'}), 'timeout')
+        self.assertEqual(s({'tuttu': False, 'sonuc': '5xx', 'neden': 'NVIDIA HTTP 503'}), 'hata')
+        self.assertEqual(s({'tuttu': False, 'sonuc': '429', 'neden': 'rate limit'}), 'hata')
+        self.assertEqual(s({'tuttu': False, 'sonuc': 'token-cut', 'neden': 'token sınırında kesildi'}), 'token-cut')
+        self.assertEqual(s({'atlandi': 'sağlık/kota bekleme'}), 'atlandi')
+
+    def test_length_measure_is_read_from_the_validator_message(self):
+        neden = 'tr: başlık en fazla 100 karakter, haber 80–300 kelime olmalı; mevcut: 61 başlık karakteri, 72 kelime'
+        self.assertEqual(olc.uzunluk_olcusu(neden), {'dil': 'tr', 'baslik': 61, 'govde': 72, 'birim': 'kelime'})
+        neden = 'zh: başlık en fazla 50 karakter, haber 160–600 Çince karakter olmalı; mevcut: 20 başlık karakteri, 107 Çince karakter'
+        self.assertEqual(olc.uzunluk_olcusu(neden), {'dil': 'zh', 'baslik': 20, 'govde': 107, 'birim': 'Çince karakter'})
+        self.assertIsNone(olc.uzunluk_olcusu('haber fields missing=[]'))
+
+    def test_percentile_uses_nearest_rank(self):
+        self.assertIsNone(olc.yuzdelik([], 90))
+        self.assertEqual(olc.yuzdelik([5.0], 90), 5.0)
+        self.assertEqual(olc.yuzdelik(list(range(1, 11)), 90), 9)
+        self.assertEqual(olc.yuzdelik([3, 1, 2], 50), 2)
+
+    def test_model_summary_counts_runs_first_attempt_and_latency(self):
+        runs = [
+            {'durum': 'yazildi', 'ilk_sinif': 'ok', 'siniflar': ['ok'], 'sureler': [40.0], 'tr_kelime': 150, 'zh_karakter': 260},
+            {'durum': 'yazildi', 'ilk_sinif': 'length', 'siniflar': ['length', 'ok'], 'sureler': [60.0, 80.0], 'tr_kelime': 120, 'zh_karakter': 200},
+            {'durum': 'atla', 'ilk_sinif': 'ok', 'siniflar': ['ok'], 'sureler': [20.0], 'tr_kelime': None, 'zh_karakter': None},
+            {'durum': 'hata', 'ilk_sinif': 'hallucination', 'siniflar': ['hallucination', 'hallucination'], 'sureler': [50.0, 55.0], 'tr_kelime': None, 'zh_karakter': None},
+            {'durum': 'hata', 'ilk_sinif': 'timeout', 'siniflar': ['timeout'], 'sureler': [300.0], 'tr_kelime': None, 'zh_karakter': None},
+        ]
+        o = olc.model_ozeti(runs)
+        self.assertEqual((o['kosu'], o['yazildi'], o['atla'], o['hata']), (5, 2, 1, 2))
+        self.assertEqual(o['ilk_deneme_gecti'], 1)       # yalnız ilk çağrıda haber yazılan koşu (atla ve düzeltmeyle geçen sayılmaz)
+        self.assertEqual(o['siniflar'], {'ok': 3, 'length': 1, 'hallucination': 2, 'timeout': 1})
+        self.assertEqual(o['cagri'], 7)
+        self.assertEqual(o['medyan_sure'], 55.0)
+        self.assertEqual(o['p90_sure'], 300.0)
+        self.assertEqual(o['gecen_oran'], 0.4)
+        self.assertEqual(o['tr_kelime_medyan'], 135.0)
+        self.assertEqual(o['zh_karakter_medyan'], 230.0)
+
+    def test_candidate_config_has_only_the_model_under_test_in_the_writer_stage(self):
+        config = json.loads((ROOT / 'otomasyon/modeller-sunucu.json').read_text(encoding='utf-8'))
+        spec = {'ad': 'nvidia/x/y', 'model': 'x/y', 'tur': 'nvidia', 'aile': 'y', 'zaman_asimi': 300}
+        cfg = olc.aday_ayari(config, spec)
+        self.assertEqual([s['ad'] for s in cfg['yazar']], ['nvidia/x/y'])
+        self.assertEqual(cfg['yazar'][0]['zaman_asimi'], 300)
+        self.assertFalse(cfg['saglik_siralama'])
+        self.assertEqual(cfg['yayin_rezervi'], 0)
+        self.assertEqual(cfg['denetim_rezervi'], 0)
+        self.assertEqual(cfg['eleme'] , [])
+
+    def test_sample_is_deterministic_mixes_official_and_other_sources_and_skips_short_texts(self):
+        pool = [{'url': f'https://x/{i}', 'baslik': f'b{i}', 'kaynak_metni': 'a' * (500 if i != 3 else 100),
+                 'resmi_aday': i % 2 == 0} for i in range(20)]
+        a = olc.ornek_sec(pool, 6)
+        b = olc.ornek_sec(list(reversed(pool)), 6)
+        self.assertEqual([c['url'] for c in a], [c['url'] for c in b])
+        self.assertEqual(len(a), 6)
+        self.assertNotIn('https://x/3', [c['url'] for c in a])
+        self.assertEqual(sum(1 for c in a if c['resmi_aday']), 3)
+
+    def test_scenario_cleanup_removes_only_the_written_article_files(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            klasor = pathlib.Path(tmp) / 'video/senaryo'
+            klasor.mkdir(parents=True)
+            for ad in ('a1-tr.json', 'a1-zh.json', 'a10-tr.json', 'b2-tr.json'):
+                (klasor / ad).write_text('{}', encoding='utf-8')
+            self.assertEqual(olc.senaryo_temizle(pathlib.Path(tmp), 'a1'), 2)
+            self.assertEqual(sorted(p.name for p in klasor.iterdir()), ['a10-tr.json', 'b2-tr.json'])
+            self.assertEqual(olc.senaryo_temizle(pathlib.Path(tmp), None), 0)
+
+    def test_clean_candidate_list_drops_forbidden_models(self):
+        for ad in ('codex/gpt-6.2-sol', 'codex/gpt-6.2-astra', 'opencode/deepseek-v4.1-flash-free', 'opencode/big-pickle'):
+            self.assertFalse(olc.aday_izinli_mi(ad), ad)
+        self.assertTrue(olc.aday_izinli_mi('nvidia/mistralai/mistral-large-4-1t-a52b'))
+        self.assertTrue(olc.aday_izinli_mi('opencode/nemotron-3.5-super-vl-free'))
+        self.assertTrue(olc.aday_izinli_mi('opencode/nemotron-3-ultra-free'))
 
 
 if __name__ == '__main__':
