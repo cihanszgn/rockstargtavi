@@ -1,0 +1,100 @@
+{
+ "id": "marvel-rivals-season-11-5-dracula-11-aralik",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Drácula se une a Marvel Rivals el 11 de diciembre.",
+   "veri": {
+    "ust_etiket": "ACTUALIZACIÓN",
+    "baslik": "Drácula se une a Marvel Rivals el 11 de diciembre",
+    "vurgu": [
+     "Drácula",
+     "11 de diciembre"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "NUEVO HÉROE",
+    "alt": "Se une al elenco con la Temporada 11.5"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Eventos de invierno y mejoras visuales también comienzan ese día.",
+   "veri": {
+    "baslik": "CONTENIDO TEMPORADA 11.5",
+    "maddeler": [
+     {
+      "metin": "Drácula añadido como héroe jugable"
+     },
+     {
+      "metin": "Celebraciones y eventos temáticos de invierno"
+     },
+     {
+      "metin": "Mejoras visuales y de rendimiento"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "NUEVO CONTENIDO",
+    "alt": "Disponible desde el 11 de diciembre UTC"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "La actualización llega vía Steam a todas las plataformas.",
+   "veri": {
+    "baslik": "PLATAFORMA",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [
+     {
+      "deger": "11",
+      "etiket": "FECHA DICIEMBRE"
+     }
+    ],
+    "not": "Anuncio oficial en Steam"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "STEAM",
+    "alt": "CTRL+A GAME"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "¿Qué héroe probarás primero? Todos los detalles en nuestra web, Control A Game.",
+   "veri": {
+    "cagri": "¿Qué héroe probarás primero?",
+    "alt": "Todos los detalles en nuestra web, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "CTRL+A GAME"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

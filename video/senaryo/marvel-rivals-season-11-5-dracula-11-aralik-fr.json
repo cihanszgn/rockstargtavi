@@ -1,0 +1,100 @@
+{
+ "id": "marvel-rivals-season-11-5-dracula-11-aralik",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Dracula rejoint Marvel Rivals le 11 décembre.",
+   "veri": {
+    "ust_etiket": "MISE À JOUR",
+    "baslik": "Dracula rejoint Marvel Rivals le 11 décembre",
+    "vurgu": [
+     "Dracula",
+     "11 décembre"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "NOUVEAU HÉROS",
+    "alt": "Rejoint la liste avec la Saison 11.5"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Événements hivernaux et améliorations visuelles démarrent aussi ce jour.",
+   "veri": {
+    "baslik": "CONTENU SAISON 11.5",
+    "maddeler": [
+     {
+      "metin": "Dracula ajouté en héros jouable"
+     },
+     {
+      "metin": "Célébrations et événements à thème hivernal"
+     },
+     {
+      "metin": "Améliorations visuelles et de performance"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "NOUVEAU CONTENU",
+    "alt": "Disponible dès le 11 décembre UTC"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "La mise à jour arrive sur Steam sur toutes les plateformes.",
+   "veri": {
+    "baslik": "PLATEFORME",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [
+     {
+      "deger": "11",
+      "etiket": "DATE DÉCEMBRE"
+     }
+    ],
+    "not": "Annonce officielle Steam"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "STEAM",
+    "alt": "CTRL+A GAME"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Quel héros essaierez-vous en premier ? Tout est sur notre site, Control A Game.",
+   "veri": {
+    "cagri": "Quel héros essaierez-vous en premier ?",
+    "alt": "Tout est sur notre site, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "CTRL+A GAME"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

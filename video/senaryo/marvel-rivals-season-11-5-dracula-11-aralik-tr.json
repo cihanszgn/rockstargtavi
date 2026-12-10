@@ -1,0 +1,100 @@
+{
+ "id": "marvel-rivals-season-11-5-dracula-11-aralik",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Dracula 11 Aralık'ta Marvel Rivals'a geliyor.",
+   "veri": {
+    "ust_etiket": "GÜNCELLEME",
+    "baslik": "Dracula 11 Aralık'ta Marvel Rivals'a geliyor",
+    "vurgu": [
+     "Dracula",
+     "11 Aralık"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "YENİ KAHRAMAN",
+    "alt": "Sezon 11.5 ile roster'a katılıyor"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Kış etkinlikleri ve görsel iyileştirmeler de aynı gün başlıyor.",
+   "veri": {
+    "baslik": "SEZON 11.5 İÇERİKLERİ",
+    "maddeler": [
+     {
+      "metin": "Dracula oynanabilir kahraman olarak eklendi"
+     },
+     {
+      "metin": "Kış temalı kutlamalar ve etkinlikler"
+     },
+     {
+      "metin": "Görsel yükseltmeler ve performans iyileştirmeleri"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "YENİ İÇERİKLER",
+    "alt": "11 Aralık UTC itibarıyla canlı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Güncelleme Steam üzerinden tüm platformlara geliyor.",
+   "veri": {
+    "baslik": "PLATFORM",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [
+     {
+      "deger": "11",
+      "etiket": "ARALIK TARİHİ"
+     }
+    ],
+    "not": "Resmi Steam duyurusu"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "STEAM",
+    "alt": "Resmi mağaza sayfasından doğrulandı"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Hangi kahramanı ilk deneyeceksiniz? Tamamı sitemizde, Control A Game'de.",
+   "veri": {
+    "cagri": "Hangi kahramanı ilk deneyeceksiniz?",
+    "alt": "Tamamı sitemizde, Control A Game'de."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Detaylar ve patch notları sitemizde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

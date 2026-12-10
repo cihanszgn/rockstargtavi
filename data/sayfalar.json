@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"beb1e59c8d41",
+"50595e82627f",
 "2026-12-10"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"ee2c97b21663",
+"00b03709e2ab",
 "2026-12-10"
 ],
 "de/spiele/apex-legends.html": [
@@ -204,7 +204,7 @@
 "2026-12-08"
 ],
 "de/spiele/index.html": [
-"118d95bf0f9d",
+"4a0d901460b9",
 "2026-12-10"
 ],
 "de/spiele/knight-online.html": [
@@ -220,8 +220,8 @@
 "2026-12-10"
 ],
 "de/spiele/marvel-rivals.html": [
-"c904640d05e1",
-"2026-11-26"
+"4ebc92792521",
+"2026-12-10"
 ],
 "de/spiele/metin2.html": [
 "1686832b7e48",
@@ -348,7 +348,7 @@
 "2026-12-10"
 ],
 "de/thema/guncelleme.html": [
-"82b6f6ce9d72",
+"124794a0504a",
 "2026-12-10"
 ],
 "de/thema/marathon.html": [
@@ -408,7 +408,7 @@
 "2026-12-10"
 ],
 "de/thema/steam.html": [
-"1cfd00b6f23e",
+"b01ab89929d0",
 "2026-12-10"
 ],
 "de/thema/steamawards.html": [
@@ -428,7 +428,7 @@
 "2026-12-09"
 ],
 "de/thema/tur-guncelleme.html": [
-"cd1f717d2cd1",
+"ed46aae556b5",
 "2026-12-10"
 ],
 "de/thema/tur-haber.html": [
@@ -504,7 +504,7 @@
 "2026-12-10"
 ],
 "en/game-news.html": [
-"610fb3a95941",
+"664a682bf474",
 "2026-12-10"
 ],
 "en/game/apex-legends.html": [
@@ -588,7 +588,7 @@
 "2026-12-08"
 ],
 "en/game/index.html": [
-"59e73b3dd497",
+"794d39697007",
 "2026-12-10"
 ],
 "en/game/knight-online.html": [
@@ -604,8 +604,8 @@
 "2026-12-10"
 ],
 "en/game/marvel-rivals.html": [
-"37effb9bf5b7",
-"2026-11-26"
+"add1158a4de8",
+"2026-12-10"
 ],
 "en/game/metin2.html": [
 "f017cce84105",
@@ -764,7 +764,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"9c9895411fed",
+"9293557f5edc",
 "2026-12-10"
 ],
 "en/languages.html": [
@@ -836,7 +836,7 @@
 "2026-12-10"
 ],
 "en/tag/guncelleme.html": [
-"99297b067756",
+"ee87c2c50605",
 "2026-12-10"
 ],
 "en/tag/marathon.html": [
@@ -896,7 +896,7 @@
 "2026-12-10"
 ],
 "en/tag/steam.html": [
-"b3d11ff0d326",
+"1415a958729f",
 "2026-12-10"
 ],
 "en/tag/steamawards.html": [
@@ -916,7 +916,7 @@
 "2026-12-09"
 ],
 "en/tag/tur-guncelleme.html": [
-"c41c1426ef05",
+"bfb17166b624",
 "2026-12-10"
 ],
 "en/tag/tur-haber.html": [
@@ -1056,7 +1056,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"708334bd00d5",
+"5741f51b1419",
 "2026-12-10"
 ],
 "es/juego/apex-legends.html": [
@@ -1140,7 +1140,7 @@
 "2026-12-08"
 ],
 "es/juego/index.html": [
-"5c3df25f9617",
+"0312ecf1e567",
 "2026-12-10"
 ],
 "es/juego/knight-online.html": [
@@ -1156,8 +1156,8 @@
 "2026-12-10"
 ],
 "es/juego/marvel-rivals.html": [
-"4253482e0b20",
-"2026-11-26"
+"4b7e33627c62",
+"2026-12-10"
 ],
 "es/juego/metin2.html": [
 "2b172bbc7e74",
@@ -1248,7 +1248,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"54b85ca97f5d",
+"2e65f2be8db0",
 "2026-12-10"
 ],
 "es/ofertas.html": [
@@ -1312,7 +1312,7 @@
 "2026-12-10"
 ],
 "es/tema/guncelleme.html": [
-"6cb861c56d5c",
+"89a14a39e88f",
 "2026-12-10"
 ],
 "es/tema/marathon.html": [
@@ -1372,7 +1372,7 @@
 "2026-12-10"
 ],
 "es/tema/steam.html": [
-"8e43cb4cc630",
+"d94fa2211bf9",
 "2026-12-10"
 ],
 "es/tema/steamawards.html": [
@@ -1392,7 +1392,7 @@
 "2026-12-09"
 ],
 "es/tema/tur-guncelleme.html": [
-"a8ec27e220db",
+"988ac2ed739a",
 "2026-12-10"
 ],
 "es/tema/tur-haber.html": [
@@ -1488,7 +1488,7 @@
 "2026-12-10"
 ],
 "etiket/guncelleme.html": [
-"41d8452899d1",
+"cbfcd1777e53",
 "2026-12-10"
 ],
 "etiket/marathon.html": [
@@ -1548,7 +1548,7 @@
 "2026-12-10"
 ],
 "etiket/steam.html": [
-"28a7d9b87ad9",
+"8ea31a00a988",
 "2026-12-10"
 ],
 "etiket/steamawards.html": [
@@ -1568,7 +1568,7 @@
 "2026-12-09"
 ],
 "etiket/tur-guncelleme.html": [
-"05f3e0d16d2e",
+"d7733d8f41e1",
 "2026-12-10"
 ],
 "etiket/tur-haber.html": [
@@ -1624,7 +1624,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"76dea45fafd9",
+"d23139e52966",
 "2026-12-10"
 ],
 "fr/calendrier-sorties.html": [
@@ -1712,7 +1712,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"68ee5c50211f",
+"8eea969d7660",
 "2026-12-10"
 ],
 "fr/jeu/apex-legends.html": [
@@ -1796,7 +1796,7 @@
 "2026-12-08"
 ],
 "fr/jeu/index.html": [
-"4aac257cb552",
+"6943bf423552",
 "2026-12-10"
 ],
 "fr/jeu/knight-online.html": [
@@ -1812,8 +1812,8 @@
 "2026-12-10"
 ],
 "fr/jeu/marvel-rivals.html": [
-"ca190e3caf77",
-"2026-11-26"
+"d722ffc4bf61",
+"2026-12-10"
 ],
 "fr/jeu/metin2.html": [
 "fbed9bb087ab",
@@ -1964,7 +1964,7 @@
 "2026-12-10"
 ],
 "fr/sujet/guncelleme.html": [
-"14202b6d0832",
+"cfec80db18b7",
 "2026-12-10"
 ],
 "fr/sujet/marathon.html": [
@@ -2024,7 +2024,7 @@
 "2026-12-10"
 ],
 "fr/sujet/steam.html": [
-"12cda6ae37df",
+"a6e2d87a6cd7",
 "2026-12-10"
 ],
 "fr/sujet/steamawards.html": [
@@ -2044,7 +2044,7 @@
 "2026-12-09"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"a17ddd57e435",
+"1ecc3187f6d1",
 "2026-12-10"
 ],
 "fr/sujet/tur-haber.html": [
@@ -2132,7 +2132,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"1ae49b45f766",
+"cacedde8d80b",
 "2026-12-10"
 ],
 "indirimler.html": [
@@ -2152,7 +2152,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"1a0f91d4812b",
+"fd7d36fddfe0",
 "2026-12-10"
 ],
 "nl/games/apex-legends.html": [
@@ -2236,7 +2236,7 @@
 "2026-12-08"
 ],
 "nl/games/index.html": [
-"b59b53a4191f",
+"35ff74d08f09",
 "2026-12-10"
 ],
 "nl/games/knight-online.html": [
@@ -2252,8 +2252,8 @@
 "2026-12-10"
 ],
 "nl/games/marvel-rivals.html": [
-"d0908524708f",
-"2026-11-26"
+"a43c7c200f4f",
+"2026-12-10"
 ],
 "nl/games/metin2.html": [
 "83769321ba0b",
@@ -2416,7 +2416,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"32e5a2067ee1",
+"7917cac9381a",
 "2026-12-10"
 ],
 "nl/nieuws.html": [
@@ -2468,7 +2468,7 @@
 "2026-12-10"
 ],
 "nl/onderwerp/guncelleme.html": [
-"444c823934d7",
+"454a65f093bf",
 "2026-12-10"
 ],
 "nl/onderwerp/marathon.html": [
@@ -2528,7 +2528,7 @@
 "2026-12-10"
 ],
 "nl/onderwerp/steam.html": [
-"52d14086bee9",
+"168a547f9681",
 "2026-12-10"
 ],
 "nl/onderwerp/steamawards.html": [
@@ -2548,7 +2548,7 @@
 "2026-12-09"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"2fc8dbf9515f",
+"f644383cd5d9",
 "2026-12-10"
 ],
 "nl/onderwerp/tur-haber.html": [
@@ -2620,7 +2620,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"095dfb6d0ae0",
+"8266968fd0b3",
 "2026-12-10"
 ],
 "oyun/apex-legends.html": [
@@ -2704,7 +2704,7 @@
 "2026-12-08"
 ],
 "oyun/index.html": [
-"751aad65c172",
+"cc1ca7b52960",
 "2026-12-10"
 ],
 "oyun/knight-online.html": [
@@ -2720,8 +2720,8 @@
 "2026-12-10"
 ],
 "oyun/marvel-rivals.html": [
-"0aae7285cca5",
-"2026-11-26"
+"52dea1cbd6f2",
+"2026-12-10"
 ],
 "oyun/metin2.html": [
 "8f9738c14f24",
@@ -3028,7 +3028,7 @@
 "2026-12-10"
 ],
 "zh/huati/guncelleme.html": [
-"98d2437d2618",
+"ed3cf89e3049",
 "2026-12-10"
 ],
 "zh/huati/marathon.html": [
@@ -3088,7 +3088,7 @@
 "2026-12-10"
 ],
 "zh/huati/steam.html": [
-"aeefa169d28d",
+"4a6c457a43cf",
 "2026-12-10"
 ],
 "zh/huati/steamawards.html": [
@@ -3108,7 +3108,7 @@
 "2026-12-09"
 ],
 "zh/huati/tur-guncelleme.html": [
-"2550f6a1a5f8",
+"41f3aa9bbb04",
 "2026-12-10"
 ],
 "zh/huati/tur-haber.html": [
@@ -3160,7 +3160,7 @@
 "2026-12-10"
 ],
 "zh/index.html": [
-"73586d215b83",
+"a752e2d56456",
 "2026-12-10"
 ],
 "zh/laiyuan.html": [
@@ -3184,7 +3184,7 @@
 "2026-12-09"
 ],
 "zh/youxi-xinwen.html": [
-"bb254abb3d6f",
+"7ec1be8bd260",
 "2026-12-10"
 ],
 "zh/youxi/apex-legends.html": [
@@ -3268,7 +3268,7 @@
 "2026-12-08"
 ],
 "zh/youxi/index.html": [
-"242f9337101e",
+"b61fb4a31ec6",
 "2026-12-10"
 ],
 "zh/youxi/knight-online.html": [
@@ -3284,8 +3284,8 @@
 "2026-12-10"
 ],
 "zh/youxi/marvel-rivals.html": [
-"bc5f689c048e",
-"2026-11-26"
+"98996d31e446",
+"2026-12-10"
 ],
 "zh/youxi/metin2.html": [
 "723f40542aa2",

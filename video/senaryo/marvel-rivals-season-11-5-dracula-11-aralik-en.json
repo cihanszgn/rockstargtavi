@@ -1,0 +1,100 @@
+{
+ "id": "marvel-rivals-season-11-5-dracula-11-aralik",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Dracula joins Marvel Rivals on December 11.",
+   "veri": {
+    "ust_etiket": "UPDATE",
+    "baslik": "Dracula joins Marvel Rivals on December 11",
+    "vurgu": [
+     "Dracula",
+     "December 11"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "NEW HERO",
+    "alt": "Joining roster with Season 11.5"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Winter events and visual upgrades also launch the same day.",
+   "veri": {
+    "baslik": "SEASON 11.5 CONTENT",
+    "maddeler": [
+     {
+      "metin": "Dracula added as playable hero"
+     },
+     {
+      "metin": "Winter-themed celebrations and events"
+     },
+     {
+      "metin": "Visual upgrades and performance improvements"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "NEW CONTENT",
+    "alt": "Live from December 11 UTC"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Update rolls out on Steam across all platforms.",
+   "veri": {
+    "baslik": "PLATFORM",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [
+     {
+      "deger": "11",
+      "etiket": "DECEMBER DATE"
+     }
+    ],
+    "not": "Official Steam announcement"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "STEAM",
+    "alt": "Verified from official store page"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Which hero will you try first? Read the full story on our site, Control A Game.",
+   "veri": {
+    "cagri": "Which hero will you try first?",
+    "alt": "Read the full story on our site, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Details and patch notes on our site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
