@@ -1,4 +1,4 @@
-﻿import pathlib, sys, unittest
+import pathlib, sys, unittest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
 import klip_yayin as ky
 
@@ -29,9 +29,11 @@ class KirpmaTest(unittest.TestCase):
             def render(yol, ayar, dizin, yedek=None, secenek=None):
                 p = json.loads(yol.read_text(encoding='utf8'))
                 p['klip_baslangic_sn'] += secenek['bas_kaydir']
+                p['klip_bitis_sn'] += secenek['son_kaydir']
+                verilen.append(secenek)
                 yol.write_text(json.dumps(p), encoding='utf8')
                 mp4.write_bytes(b'trimmed')
-            gorulen = []
+            gorulen, verilen = [], []
             def vote(p, a):
                 gorulen.append(dict(p))
                 return {'onay': True, 'neden': 'ok', 'puan': 4, 'oylar': []}
@@ -41,6 +43,7 @@ class KirpmaTest(unittest.TestCase):
                 sonuc = ky.kirp_ve_denetle(o, {}, eski, 4)
             self.assertTrue(sonuc['onay'])
             self.assertEqual(o['paket']['klip_baslangic_sn'], 110.5)
+            self.assertEqual(verilen[0]['son_kaydir'], 0)
             self.assertNotIn('juri', gorulen[0])
             self.assertEqual((path.parent / '_kirpma_yedek' / path.name).read_text(encoding='utf8'), json.dumps(paket))
             self.assertEqual((path.parent / '_kirpma_yedek' / mp4.name).read_bytes(), b'original')
@@ -49,7 +52,11 @@ class KirpmaTest(unittest.TestCase):
     def test_kisa_tek_aile_ve_daha_once_kirpilmis_atlanir(self):
         oy = lambda aile: {'aile': aile, 'neden': 'kurulum_ilk_uc_saniyede_degil', 'kurulum_sn': 110, 'espri_sn': 120}
         j = {'onay': False, 'oylar': [oy('step'), oy('deepseek')]}
-        self.assertIsNone(ky.kirpma_baslangici({'klip_baslangic_sn': 100, 'klip_bitis_sn': 127}, j))
+        # Kısa kalan klip artık atlanmaz: bitiş uzatılarak kesilir (kirp_ve_denetle).
+        self.assertEqual(ky.kirpma_baslangici({'klip_baslangic_sn': 100, 'klip_bitis_sn': 127}, j), 109.5)
+        # Uzatma 59 sn tavanını aşacaksa atlanır.
+        uzak = {'onay': False, 'oylar': [dict(oy('step'), kurulum_sn=150, espri_sn=160), dict(oy('deepseek'), kurulum_sn=150, espri_sn=160)]}
+        self.assertIsNone(ky.kirpma_baslangici({'klip_baslangic_sn': 100, 'klip_bitis_sn': 158}, uzak))
         self.assertIsNone(ky.kirpma_baslangici({'klip_baslangic_sn': 100, 'klip_bitis_sn': 140}, {'oylar': [oy('step')]}))
         self.assertIsNone(ky.kirpma_baslangici({'klip_baslangic_sn': 100, 'klip_bitis_sn': 140, 'kirpma': {'neden': 'x'}}, j))
 

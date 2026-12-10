@@ -684,7 +684,8 @@ def kirpma_baslangici(paket: dict, juri: dict):
     if len(aileler) < 2:
         return None
     bas = max(paket['klip_baslangic_sn'], statistics.median(o['kurulum_sn'] for o in aileler.values()) - .5)
-    if (paket['klip_bitis_sn'] - bas < kk.KLIP_MIN_SN
+    # Kısa kalırsa bitiş uzatılır (kirp_ve_denetle); yalnız 59 sn tavanı aşılamaz.
+    if (bas + kk.KLIP_MIN_SN > paket['klip_baslangic_sn'] + 59
             or any(kj.sonlu(o.get('espri_sn')) and o['espri_sn'] < bas for o in juri.get('oylar', []))):
         return None
     return bas
@@ -705,11 +706,13 @@ def kirp_ve_denetle(o: dict, ayar: dict, juri: dict, esik: float):
     shutil.copy2(mp4, my)
     eski = o['paket']['klip_baslangic_sn']
     try:
-        yk.paketten_uret(yol, ayar, yol.parent, yedek=yedek, secenek={'bas_kaydir': bas - eski})
+        import klip_konusma as kk
+        uzat = max(0.0, round(kk.KLIP_MIN_SN - (o['paket']['klip_bitis_sn'] - bas), 3))
+        yk.paketten_uret(yol, ayar, yol.parent, yedek=yedek, secenek={'bas_kaydir': bas - eski, 'son_kaydir': uzat})
         paket = json.loads(yol.read_text(encoding='utf-8'))
         paket['dokum_cumleleri'] = [s for s in paket.get('dokum_cumleleri', []) if s['bas'] >= bas]
         paket['dokum_metni'] = ' '.join(s['metin'] for s in paket['dokum_cumleleri'])
-        paket['kirpma'] = {'eski_baslangic': eski, 'yeni_baslangic': bas,
+        paket['kirpma'] = {'eski_baslangic': eski, 'yeni_baslangic': bas, 'bitis_uzatma': uzat,
                             'neden': 'kurulum_ilk_uc_saniye', 'zaman': ks.simdi_iso()}
         paket.pop('juri', None)
         yol.write_text(json.dumps(paket, ensure_ascii=False, indent=2), encoding='utf-8')
