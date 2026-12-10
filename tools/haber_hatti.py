@@ -1745,6 +1745,8 @@ class Hat:
         kota = []  # hazirla'nın kota/tekrar reddi model kararı değildir; hafızaya yazılmaz
         scenario_errors = {}
         def validate(value):
+            if value.get('cikti') == data['cikti']:
+                value.pop('cikti')
             senaryo_dil_anahtarlarini_tasi(value, oto.DILLER)
             unknown = set(value) - {'durum', 'neden', 'haber', 'senaryolar', 'senaryo'}
             if unknown:

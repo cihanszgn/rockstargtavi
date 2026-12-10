@@ -1628,6 +1628,19 @@ class HatTests(unittest.TestCase):
         candidate = {'baslik': 'Game update', 'kaynak_metni': 'The update adds PvE and PvP modes.'}
         koruma.denetle({'diller': {'fr': {'metin': 'Le mode JcE et le mode JcJ arrivent.'}}}, candidate)
 
+    def test_writer_ignores_echoed_output_path_but_not_arbitrary_cikti_content(self):
+        expected = str(self.hat.state / 'yazar.json')
+        for echoed, should_retry in [(expected, False), ('untrusted content', True)]:
+            prompts = []
+            def answer(spec, prompt):
+                prompts.append(prompt)
+                return json.dumps({'durum': 'atla', 'neden': 'no news', 'cikti': echoed})
+            self.hat.config['yazar'] = [{'ad': 'writer'}]
+            with self.subTest(echoed=echoed), patch.object(self.hat, 'prompt', return_value='BASE'), \
+                    patch.object(self.hat, 'model', side_effect=answer):
+                self.hat.yaz(self._aday(0, 'News'))
+                self.assertEqual(len(prompts), 2 if should_retry else 1)
+
     def test_writer_retry_identifies_unknown_and_missing_schema_fields(self):
         self.hat.config['yazar'] = [{'ad': 'writer'}]
         for reply, expected in [
@@ -1703,6 +1716,16 @@ class HatTests(unittest.TestCase):
         self.assertIn('haber, guncelleme, cikis, ucretsiz, indirim', seen_prompts[1])
         self.assertNotIn('senaryo düzeltmesi', seen_prompts[1])
         self.assertFalse(any(m.get('deneme') == 'yedek' for m in self.hat.sonuc['modeller']))
+
+    def test_length_error_reports_actual_counts_for_retry(self):
+        content = {'baslik': 'Short', 'metin': ' '.join(['word'] * 20)}
+        with self.assertRaises(ValueError) as caught:
+            h.oto.uzunluk_denetle('tr', content)
+        self.assertIn('20', str(caught.exception))
+        self.assertIn('5', str(caught.exception))
+        with self.assertRaises(ValueError) as caught:
+            h.oto.uzunluk_denetle('zh', {'baslik': 'Game', 'metin': '\u4e2d' * 99})
+        self.assertIn('99', str(caught.exception))
 
     def test_invalid_length_fails_before_scenario_check_and_never_caches_yedek(self):
         oid = 'r6-siege-operation-vital-signal-duyuruldu-2026-11-15'

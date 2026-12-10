@@ -640,11 +640,11 @@ def uzunluk_denetle(lang, content):
     if not KAYIT[lang]['kelime']:
         n = len(re.findall(r'[\u3400-\u4dbf\u4e00-\u9fff\U00020000-\U0002fa1f]', content['metin']))
         if len(content['baslik']) > 50 or not 160 <= n <= 600:
-            raise ValueError(f'{lang}: başlık en fazla 50 karakter, haber 160–600 Çince karakter olmalı')
+            raise ValueError(f'{lang}: başlık en fazla 50 karakter, haber 160–600 Çince karakter olmalı; mevcut: {len(content["baslik"])} başlık karakteri, {n} Çince karakter')
     else:
         n = sum(any(c.isalnum() for c in kelime) for kelime in content['metin'].split())
         if len(content['baslik']) > 100 or not 80 <= n <= 300:
-            raise ValueError(f'{lang}: başlık en fazla 100 karakter, haber 80–300 kelime olmalı')
+            raise ValueError(f'{lang}: başlık en fazla 100 karakter, haber 80–300 kelime olmalı; mevcut: {len(content["baslik"])} başlık karakteri, {n} kelime')
 
 
 def hazirla(existing, batch, now=None, senaryo_klasoru=None):
