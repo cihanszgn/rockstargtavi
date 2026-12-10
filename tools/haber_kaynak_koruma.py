@@ -104,7 +104,7 @@ GENEL = set(('the a an this that these those it its they their we our you your h
     'bonus bonuses fears takedown ports port console consoles platform platforms '
     'season content event weekend subscription multiplayer single trailer').split())
 # Oyun terimi kısaltmaları ve çevirileri özel ad değildir (NPC: fr/es PNJ, pt PNG, de NSC).
-GENEL.update('npc npcs pnj png nsc dlc dlcs pvp pve fps rpg mmo mmorpg hud qol'.split())
+GENEL.update('npc npcs pnj png nsc dlc dlcs pvp pve jce jcj fps rpg mmo mmorpg hud qol'.split())
 GENEL.update(word for month in AYLAR for word in month)
 GENEL.update(('playstation',))  # Sürüm/platform eşleşmesi yukarıdaki ayrı kontroldedir.
 # Cümle/başlık büyük harfi özel ad kanıtı değildir; yaygın bağlaç ve fiiller

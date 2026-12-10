@@ -352,6 +352,21 @@ def marka_onceligi(candidate):
     return 0
 
 
+def resmi_kaynak_onar(article, candidate):
+    """Restore the verified candidate URL when the writer altered its confirmation URL."""
+    url = candidate.get('url', '')
+    auto = article.get('otomasyon')
+    sources = article.get('kaynaklar')
+    if not isinstance(url, str) or not oto.resmi(url) or not isinstance(auto, dict) or not isinstance(sources, list):
+        return
+    incoming = {oto.kanonik(x['url']) for x in sources
+                if isinstance(x, dict) and isinstance(x.get('url'), str)}
+    official = auto.get('resmi_url', '')
+    if (auto.get('teyit_turu', 'resmi') == 'resmi' and oto.kanonik(url) in incoming
+            and (not isinstance(official, str) or not oto.resmi(official) or oto.kanonik(official) not in incoming)):
+        auto['resmi_url'] = url
+
+
 def resmi_aday(c):
     return any(oto.resmi(c.get(k, '')) for k in ('url', 'resmi_url'))
 
@@ -1332,7 +1347,10 @@ class Hat:
         return self.yerel_model
 
     def cagri_suresi(self, stage, spec):
-        return min(float(spec.get('zaman_asimi', 180)), ASAMA_EN_FAZLA_SANIYE.get(stage, 300))
+        limit = ASAMA_EN_FAZLA_SANIYE.get(stage, 300)
+        if stage == 'yazar' and spec.get('model') == 'nvidia/nemotron-3-ultra-550b-a55b':
+            limit = 420
+        return min(float(spec.get('zaman_asimi', 180)), limit)
 
     def ucretsiz_disi(self, spec):
         # Sunucu otomatik zincirinde Cio'nun kişisel Claude kotası kullanılmaz.
@@ -1728,8 +1746,9 @@ class Hat:
         scenario_errors = {}
         def validate(value):
             senaryo_dil_anahtarlarini_tasi(value, oto.DILLER)
-            if set(value) - {'durum', 'neden', 'haber', 'senaryolar', 'senaryo'}:
-                hata('yazar kök şemasında bilinmeyen alan')
+            unknown = set(value) - {'durum', 'neden', 'haber', 'senaryolar', 'senaryo'}
+            if unknown:
+                hata('yazar root schema unknown fields: ' + ', '.join(sorted(unknown)))
             if value.get('durum') == 'atla' and isinstance(value.get('neden'), str) and value['neden'].strip():
                 if set(value) - {'durum', 'neden'}:
                     hata('atla şemasında yalnız durum ve neden olmalı')
@@ -1745,6 +1764,7 @@ class Hat:
             # Yazar otomasyon bloğunu bazen dil alanının içine koyar; kök şemaya taşınır.
             otomasyon_kokune_tasi(value)
             tek_kaynak_blogu_onar(article, candidate)
+            resmi_kaynak_onar(article, candidate)
             tur_onar(article)
             tek_kaynak_atfini_ekle(article)
             etiketleri_esitle(article)
@@ -1759,7 +1779,7 @@ class Hat:
             tarih_onarim = self.tarih_onar(article, candidate)
             required ={'id', 'oyun', 'tarih', 'tur', 'platform', 'kaynaklar', 'diller', 'otomasyon'}
             if set(article) != required:
-                hata('haber alanları eksik/fazla: ' + ', '.join(sorted(set(article) ^ required)))
+                hata(f'haber fields missing={sorted(required - set(article))}, extra={sorted(set(article) - required)}')
             if not isinstance(article['diller'], dict) or set(article['diller']) != set(oto.DILLER):
                 hata('haber diller şeması eksik/fazla')
             for lang, text in article['diller'].items():
@@ -1772,6 +1792,7 @@ class Hat:
                 if any(not isinstance(text[k], str) for k in ('baslik', 'ozet', 'metin')) or not isinstance(text['etiketler'], list):
                     hata('haber dil alan türleri geçersiz')
                 text['metin'] = paragraflari_duzelt(text['metin'])
+                oto.uzunluk_denetle(lang, text)
             if not isinstance(article['otomasyon'], dict) or not isinstance(article['platform'], list) or any(not isinstance(p, str) for p in article['platform']):
                 hata('haber otomasyon/platform alan türleri geçersiz')
             # Kaynakta olmayan platform (ör. PC) modelin hatasıdır: listeden çıkarılır, kalanı reddedilmez.

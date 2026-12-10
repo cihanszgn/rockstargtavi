@@ -97,6 +97,13 @@ class HatTests(unittest.TestCase):
         self.assertEqual([c.args[0]['ad'] for c in run.call_args_list], ['flaky', 'flaky', 'backup'])
         self.assertEqual(self.hat.kapali_modeller, {'flaky'})
 
+    def test_ultra_writer_timeout_allows_420_seconds_without_changing_other_caps(self):
+        config = h.oku(h.ROOT / 'otomasyon/modeller-sunucu.json')
+        ultra = next(x for x in config['yazar'] if x.get('model') == 'nvidia/nemotron-3-ultra-550b-a55b')
+        self.assertEqual(self.hat.cagri_suresi('yazar', ultra), 420)
+        self.assertEqual(self.hat.cagri_suresi('yazar', {'zaman_asimi': 420}), 300)
+        self.assertLessEqual(self.hat.cagri_suresi('denetci', ultra), 240)
+
     def test_writer_timeout_closes_only_the_writer_stage_for_that_model(self):
         models = [{'ad': 'slow', 'tur': 'nvidia'}, {'ad': 'backup', 'tur': 'nvidia'}]
         with patch.object(self.hat, 'model', side_effect=[TimeoutError('240 sn zaman aşımı'), '{"ok":true}']):
@@ -1617,6 +1624,36 @@ class HatTests(unittest.TestCase):
             self.hat.denetle([{'id': 'a', 'otomasyon': {'hype': 3}}])
         self.assertEqual(self.hat.gorulen['https://www.ign.com/haber/0']['asama'], 'denetci')
 
+    def test_french_generic_combat_abbreviations_are_not_invented_names(self):
+        candidate = {'baslik': 'Game update', 'kaynak_metni': 'The update adds PvE and PvP modes.'}
+        koruma.denetle({'diller': {'fr': {'metin': 'Le mode JcE et le mode JcJ arrivent.'}}}, candidate)
+
+    def test_writer_retry_identifies_unknown_and_missing_schema_fields(self):
+        self.hat.config['yazar'] = [{'ad': 'writer'}]
+        for reply, expected in [
+            ({'durum': 'yazildi', 'surprise': 1}, ('surprise',)),
+            ({'durum': 'yazildi', 'haber': {'otomasyon': {}, 'extra_field': 1}}, ('extra_field', 'kaynaklar')),
+        ]:
+            prompts = []
+            def answer(spec, prompt):
+                prompts.append(prompt)
+                return json.dumps(reply)
+            with self.subTest(reply=reply), patch.object(self.hat, 'prompt', return_value='BASE'), \
+                    patch.object(self.hat, 'model', side_effect=answer):
+                self.hat.yaz(self._aday(0, 'News'))
+                self.assertEqual(len(prompts), 2)
+                for field in expected:
+                    self.assertIn(field, prompts[1])
+
+    def test_official_confirmation_uses_actual_candidate_url_when_writer_alters_it(self):
+        url = 'https://www.nintendo.com/us/whatsnew/afoot/'
+        candidate = {'url': url, 'ad': 'Nintendo', 'resmi_aday': True}
+        article = {'kaynaklar': [{'url': url, 'ad': 'Nintendo'}],
+                   'otomasyon': {'teyit_turu': 'resmi', 'resmi_url': 'https://www.nintendo.com/us/whatsnew/a-foot/'}}
+        h.resmi_kaynak_onar(article, candidate)
+        self.assertEqual(article['otomasyon']['resmi_url'], url)
+        h.oto.teyit_denetle(article['otomasyon'], {h.oto.kanonik(url)}, {})
+
     def test_tur_onar_normalizes_announcements_diacritics_and_attributed_claims_only(self):
         for raw, teyit, expected in (
             ('duyuru', 'resmi', 'haber'),
@@ -1664,6 +1701,35 @@ class HatTests(unittest.TestCase):
             self.assertIsNone(self.hat.yaz(candidate))
         self.assertEqual(len(seen_prompts), 2)
         self.assertIn('haber, guncelleme, cikis, ucretsiz, indirim', seen_prompts[1])
+        self.assertNotIn('senaryo düzeltmesi', seen_prompts[1])
+        self.assertFalse(any(m.get('deneme') == 'yedek' for m in self.hat.sonuc['modeller']))
+
+    def test_invalid_length_fails_before_scenario_check_and_never_caches_yedek(self):
+        oid = 'r6-siege-operation-vital-signal-duyuruldu-2026-11-15'
+        now = datetime(2026, 11, 16, 14, tzinfo=timezone.utc)
+        article = next(x for x in h.oku(h.ROOT / 'data/icerik.json') if x['id'] == oid)
+        for lang, content in article['diller'].items():
+            metin = ' '.join(content['metin'].split())
+            ayirac = '。' if lang == 'zh' else '. '
+            content['metin'] = metin.replace(ayirac, ayirac.rstrip() + '\n\n', 1)
+            content['etiketler'] = ['#RainbowSixSiege', '#Ubisoft', '#PC']
+        article.setdefault('otomasyon', {}).update(hype=8, konu=oid, teyit_turu='resmi',
+            resmi_url=next(s['url'] for s in article['kaynaklar'] if h.oto.resmi(s['url'])),
+            teyit_zamani=now.isoformat(), oyuncuya_fayda='Oyuncular yeni sezonun değişikliklerini öğrenir.')
+        bad_article = json.loads(json.dumps(article))
+        bad_article['diller']['tr']['baslik'] += 'X' * 110
+        bad_reply = {'durum': 'yazildi', 'haber': bad_article, 'senaryolar': {'tr': {}}}
+        self.hat.config['yazar'] = [{'ad': 'writer'}]
+        candidate = dict(self._aday(0, 'Sezon'), kaynak_metni=json.dumps(article['diller'], ensure_ascii=False) + ' PC')
+        seen_prompts = []
+        def fake_model(spec, prompt):
+            seen_prompts.append(prompt)
+            return json.dumps(bad_reply)
+        with patch.object(self.hat, 'prompt', return_value='BASE'), \
+                patch.object(self.hat, 'model', side_effect=fake_model):
+            self.assertIsNone(self.hat.yaz(candidate))
+        self.assertEqual(len(seen_prompts), 2)
+        self.assertIn('tr: başlık en fazla 100 karakter', seen_prompts[1])
         self.assertNotIn('senaryo düzeltmesi', seen_prompts[1])
         self.assertFalse(any(m.get('deneme') == 'yedek' for m in self.hat.sonuc['modeller']))
 

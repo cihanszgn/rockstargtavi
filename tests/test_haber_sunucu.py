@@ -203,7 +203,8 @@ class SunucuTests(unittest.TestCase):
         self.assertTrue(server['yazar'] and server['denetci'])
         for role, ceiling in [('yazar', 300), ('denetci', 240), ('eleme', 120)]:
             for spec in server[role]:
-                self.assertLessEqual(spec['zaman_asimi'], ceiling)
+                limit = 420 if role == 'yazar' and spec.get('model') == 'nvidia/nemotron-3-ultra-550b-a55b' else ceiling
+                self.assertLessEqual(spec['zaman_asimi'], limit)
                 self.assertNotIn(spec['tur'], ('claude', 'cliproxy', 'codex'))
 
     def test_auditor_prefers_different_provider_preserving_fallback_order(self):

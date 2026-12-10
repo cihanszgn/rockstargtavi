@@ -84,7 +84,7 @@
       "temperature": 0.1,
       "max_tokens": 32768,
       "stream": true,
-      "zaman_asimi": 300,
+      "zaman_asimi": 420,
       "response_format": {
         "type": "json_object"
       },

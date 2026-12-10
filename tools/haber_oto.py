@@ -636,6 +636,17 @@ def teyit_denetle(auto, incoming, texts):
         raise ValueError('birincil teyitte her dilin metninde kaynak yayının adı açıkça anılmalı')
 
 
+def uzunluk_denetle(lang, content):
+    if not KAYIT[lang]['kelime']:
+        n = len(re.findall(r'[\u3400-\u4dbf\u4e00-\u9fff\U00020000-\U0002fa1f]', content['metin']))
+        if len(content['baslik']) > 50 or not 160 <= n <= 600:
+            raise ValueError(f'{lang}: başlık en fazla 50 karakter, haber 160–600 Çince karakter olmalı')
+    else:
+        n = sum(any(c.isalnum() for c in kelime) for kelime in content['metin'].split())
+        if len(content['baslik']) > 100 or not 80 <= n <= 300:
+            raise ValueError(f'{lang}: başlık en fazla 100 karakter, haber 80–300 kelime olmalı')
+
+
 def hazirla(existing, batch, now=None, senaryo_klasoru=None):
     now = now or simdi()
     if not isinstance(batch, list) or len(batch) > CONFIG['sinirlar']['tur_basina']:
@@ -706,14 +717,7 @@ def hazirla(existing, batch, now=None, senaryo_klasoru=None):
             content = x.get('diller', {}).get(lang) or {}
             if not all(isinstance(content.get(k), str) and content[k].strip() for k in ('baslik', 'ozet', 'metin')):
                 raise ValueError(f'{lang}: başlık, özet veya metin eksik')
-            if not KAYIT[lang]['kelime']:
-                n = len(re.findall(r'[\u3400-\u4dbf\u4e00-\u9fff\U00020000-\U0002fa1f]', content['metin']))
-                if len(content['baslik']) > 50 or not 160 <= n <= 600:
-                    raise ValueError(f'{lang}: başlık en fazla 50 karakter, haber 160–600 Çince karakter olmalı')
-            else:
-                n = sum(any(c.isalnum() for c in kelime) for kelime in content['metin'].split())
-                if len(content['baslik']) > 100 or not 80 <= n <= 300:
-                    raise ValueError(f'{lang}: başlık en fazla 100 karakter, haber 80–300 kelime olmalı')
+            uzunluk_denetle(lang, content)
             if not 2 <= len(re.split(r'\n\s*\n', content['metin'].strip())) <= 4:
                 raise ValueError(f'{lang}: haber boş satırla ayrılmış 2–4 paragraf olmalı')
             tags = content.get('etiketler')
