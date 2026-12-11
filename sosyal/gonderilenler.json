@@ -249,6 +249,20 @@
   "url": "https://www.instagram.com/p/DgDJ7bWlTeT/",
   "zaman": "2026-11-22T15:43:44+00:00"
  },
+ "bioshock-memento-mori-ve-bioshock-2026-duyuruldu-2026-12-11|tr|instagram|gorsel": {
+  "bicim": "gorsel",
+  "dil": "tr",
+  "durum": "tamam",
+  "icerik_dili": "tr",
+  "id": "bioshock-memento-mori-ve-bioshock-2026-duyuruldu-2026-12-11",
+  "kapsayici": "17875861737694894",
+  "kimlik": "18238949518322012",
+  "niyet_zamani": "2026-12-11T03:17:11+00:00",
+  "platform": "instagram",
+  "sosyal_tur": "haber",
+  "url": "https://www.instagram.com/p/DgyvmJIkYMg/",
+  "zaman": "2026-12-11T03:17:11+00:00"
+ },
  "bit-heroes-quest-bit-harvest-sezonu-guncelleme-2026-11-26|tr|instagram|reel": {
   "bicim": "reel",
   "dil": "tr",
@@ -935,6 +949,22 @@
   "sosyal_tur": "klip",
   "url": "https://www.youtube.com/shorts/258S3vEiXSo",
   "zaman": "2026-11-29T15:29:26+00:00"
+ },
+ "eraycan-20261210-01a260d2-klip-01|klip|youtube|short": {
+  "bicim": "short",
+  "boyut": 3219155,
+  "dil": "klip",
+  "durum": "tamam",
+  "gizli": true,
+  "hesap": "klip",
+  "id": "eraycan-20261210-01a260d2-klip-01",
+  "kimlik": "zdGQXRzihFw",
+  "niyet_zamani": "2026-12-11T03:17:11+00:00",
+  "oturum": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&upload_id=AFy3sg3JDzDVlBJ82FBy5IllIONE0aLbSf-dQ40EsV4yKyTDar4Vz5ynYySjtyGEORGInUcvJ5_ynYARBkwnL3C2fzebcAdVDv0nsKGtXrqWnxQ",
+  "platform": "youtube",
+  "sosyal_tur": "klip",
+  "url": "https://www.youtube.com/shorts/zdGQXRzihFw",
+  "zaman": "2026-12-11T03:17:11+00:00"
  },
  "escape-from-tarkov-1-3-5-0-teknik-guncelleme|tr|instagram|gorsel": {
   "bicim": "gorsel",
