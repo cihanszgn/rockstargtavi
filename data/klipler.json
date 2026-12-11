@@ -5704,6 +5704,414 @@
    "paket": "cikti/tolunay-oren-20261206-01a24d5c/klip-03.json",
    "tur": "klip"
   },
+  "tolunay-oren-20261210-01a26147-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 80,
+     "medyan_yuz_alani": 0.017906,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "6914c965a2974efde474c1c580f05171799a0a3f760df81f0cd2510e06318822",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 80
+    },
+    "juri": {
+     "aileler": [
+      "gpt",
+      "kimi"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 2,
+     "imza": "7b7221caedc93be490bb3dbff8af154f5c625e883ebd00d8df4c3e2c94501710",
+     "neden": "komedi_puani_dusuk",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "step",
+       "alinti": "",
+       "espri_sn": 0,
+       "gerekce": "Kesit sıradan oyun/sohbet konuşması ve tepkilerden oluşuyor. Bağımsız izleyici için anlaşılır, net komik kurulum ve sonuç yok; kurulum ilk 3 saniyede komik temel oluşturmuyor. 'Sana alkış yok'/'Anca finger snap' gibi küçük geçişler bağlam gerektiriyor ve yeterli kanıt sunmuyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 182.4
+      },
+      {
+       "aile": "inkling",
+       "alinti": "La bilmiyorum hemen manipüle olmayın sallıyorum götümden sallıyorum la.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3225.2,
+       "gerekce": "Bağlamsız izleyici için zayıf: ilk 3 saniyede kurulum yok, çoğu intro/şarkı hakkında yayına özgü konuşma. 'Bilmiyorum ama manipüle olmayın / götümden sallıyorum' çelişkisi hafif ironik ama net bir kurulum-sonuç esprisi değil; sondaki snap/alkış kısmı da bağlam olmadan oturmuyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Abi manipüle olmayın beyler bilmiyorum şarkıyı ben bilmiyorum siz kendi kararınızıken hemen manipüle oldunuz.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3214.41,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 89.6
+      },
+      {
+       "aile": "claude",
+       "alinti": "Sana alkış yok.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3242.8,
+       "gerekce": "Espri, alkış yerine yalnız parmak şıklatma (finger snap) olduğunu söyleyen kısa bir çevirmedir ve bağlam bilmeyen izleyici için anlaşılır. Ancak kurulum (snap/alkış) 3241.16'da başlıyor; kesit 3204.41'de başladığı için kurulum ilk 3 saniyede değil. Kesitin ilk cümlesi olan intro tekrarı bu espriye bağlı değil. Küfür ve tekrarlar puanı artırmıyor. Espri hafif komik, gülümseten düzeyde.",
+       "kanitli": false,
+       "kurulum_alintisi": "Snap gelirse de bilirim bu arada.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3241.16,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 18.7
+      },
+      {
+       "aile": "gpt",
+       "alinti": "La bilmiyorum hemen manipüle olmayın sallıyorum götümden sallıyorum la.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3225.2,
+       "gerekce": "İlk söz ile sonraki itiraf arasında anlaşılır bir komedi kurulumu ve net sonuç oluşmuyor; sözler çoğunlukla bağlama bağlı.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bu intro intro intro bu intro bir dört dört dört dört dört dört dört dört dört dört bu intro yüzde yüz intro beyler.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3204.76,
+       "model": "codex/gpt-6.1-terra",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 6.2
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Abi manipüle olmayın beyler bilmiyorum şarkıyı ben bilmiyorum siz kendi kararınızıken hemen manipüle oldunuz.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3214.41,
+       "gerekce": "Dökümde bağlam bilmeyen izleyiciye açık, kendi başına komik bir kurulum ve net sonuç yoktur. Sözler tekrarlayan, iç şaka veya sıradan oyun niteliğindedir ve komik bir espri yapısı taşımamaktadır.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 2.0
+      },
+      {
+       "aile": "kimi",
+       "alinti": "La bilmiyorum hemen manipüle olmayın sallıyorum götümden sallıyorum la.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3225.2,
+       "gerekce": "Önceki kesinlik iddiasıyla sonraki uydurma itirafı arasında küçük bir çelişki var; ancak kesit büyük ölçüde şarkı tahmini ve yayın içi tepkiden oluşuyor. Bağlam bilmeyen izleyici için kendi başına güçlü, net bir komedi sonucu oluşmuyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bu intro intro intro bu intro bir dört dört dört dört dört dört dört dört dört dört bu intro yüzde yüz intro beyler.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3204.76,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 96.9
+      },
+      {
+       "aile": "deepseek",
+       "alinti": "La bilmiyorum hemen manipüle olmayın sallıyorum götümden sallıyorum la.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3225.2,
+       "gerekce": "Kendi kendini ele verme ('götümden sallıyorum') hafif gülümseten bir öz-ironi kuruyor, ancak kurulum ancak kesitin 10. saniyesinde başlıyor; ilk 3 saniyedeki 'intro intro' tekrarı espriye hizmet etmiyor. Geri kalanı bağlam gerektiren tepki/teknik dırdır olduğu için bağımsız izleyiciye kurulum-net sonuç yapısı zayıf; bu yüzden hafif komik bandın alt ucu.",
+       "kanitli": false,
+       "kurulum_alintisi": "Abi manipüle olmayın beyler bilmiyorum şarkıyı ben bilmiyorum",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3214.41,
+       "model": "opencode/deepseek-v4.1-flash-free",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 14.0
+      }
+     ],
+     "puan": 2.5,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 3204.76,
+       "bit": 3211.42,
+       "metin": "Bu intro intro intro bu intro bir dört dört dört dört dört dört dört dört dört dört bu intro yüzde yüz intro beyler."
+      },
+      {
+       "bas": 3214.41,
+       "bit": 3218.63,
+       "metin": "Abi manipüle olmayın beyler bilmiyorum şarkıyı ben bilmiyorum siz kendi kararınızıken hemen manipüle oldunuz."
+      },
+      {
+       "bas": 3219.01,
+       "bit": 3220.13,
+       "metin": "Amına gın bilmiyorum bilmiyorum."
+      },
+      {
+       "bas": 3225.2,
+       "bit": 3228.24,
+       "metin": "La bilmiyorum hemen manipüle olmayın sallıyorum götümden sallıyorum la."
+      },
+      {
+       "bas": 3231.16,
+       "bit": 3233.24,
+       "metin": "Allah'ın varsa kapat dur ya sonuna geldik."
+      },
+      {
+       "bas": 3233.56,
+       "bit": 3234.42,
+       "metin": "E birinci gözü çekme."
+      },
+      {
+       "bas": 3235.58,
+       "bit": 3240.62,
+       "metin": "Zamansızlık zamansızlık zamansızlık zamansızlık ilk başta bunu biliyorum."
+      },
+      {
+       "bas": 3241.16,
+       "bit": 3242.68,
+       "metin": "Snap gelirse de bilirim bu arada."
+      },
+      {
+       "bas": 3242.8,
+       "bit": 3243.28,
+       "metin": "Sana alkış yok."
+      },
+      {
+       "bas": 3243.42,
+       "bit": 3244.06,
+       "metin": "Anca finger snap."
+      }
+     ],
+     "dokum_metni": "Bu intro intro intro bu intro bir dört dört dört dört dört dört dört dört dört dört bu intro yüzde yüz intro beyler. Abi manipüle olmayın beyler bilmiyorum şarkıyı ben bilmiyorum siz kendi kararınızıken hemen manipüle oldunuz. Amına gın bilmiyorum bilmiyorum. La bilmiyorum hemen manipüle olmayın sallıyorum götümden sallıyorum la. Allah'ın varsa kapat dur ya sonuna geldik. E birinci gözü çekme. Zamansızlık zamansızlık zamansızlık zamansızlık ilk başta bunu biliyorum. Snap gelirse de bilirim bu arada. Sana alkış yok. Anca finger snap.",
+     "klip_baslangic_sn": 3204.41,
+     "klip_bitis_sn": 3244.41
+    },
+    "neden": "komedi_puani_dusuk",
+    "onay": false,
+    "paket_imza": "7b7221caedc93be490bb3dbff8af154f5c625e883ebd00d8df4c3e2c94501710",
+    "puan": 16.25,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "komedi_puani_dusuk",
+    "zaman": "2026-12-11T01:08:07Z"
+   },
+   "paket": "cikti/tolunay-oren-20261210-01a26147/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261210-01a26147-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 40,
+     "medyan_yuz_alani": 0.017625,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "5b406ad0da234e28407a4115d3761b5102b3ad7687d02846bfd506e4de439848",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.95,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 40
+    },
+    "juri": {
+     "aileler": [],
+     "esik": 4.0,
+     "gecerli_oy": 0,
+     "imza": "55257302e718e9aadf4fb52a5cb4ca219f6d9f8fd63c0defa52d658bdf88074a",
+     "neden": "juri_yetersiz",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "step",
+       "alinti": "",
+       "espri_sn": 0,
+       "gerekce": "Kesitte yalnızca oyun/yayın içi tepki, bağırma ve teknik konuşma var. Bağlam bilmeyen izleyiciye açık, kendi başına komik bir kurulum ve net sonuç bulunmuyor. Spoiler şikayeti ile internet tavsiyesi iç şaka/teknik konuşma olarak değerlendirilir, komedi puanı yükseltmez.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 119.3
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA HTTP 429: {\"status\":429,\"title\":\"Too Many Requests\"}",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "inkling",
+       "alinti": "O nasıl yemiyor YouTube'dan yayın ya?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5517.59,
+       "gerekce": "Espri, 'internet yemiyor' iddiasına karşı şaşkın/absürt bir soruyla sınırlı; hafif gülümseten ama bağlamsız izleyiciye tam açık değil ve daha çok doğal sohbet/tepki tonunda. Ayrıca kurulum kesitin ilk 3 saniyesinde değil, ~15.7. saniyede başlıyor; ilk 3 saniyedeki sözler ('Vallahi bilev şuradaki tiki.' / 'Aman ha koyim kanka ya.') bu espriyi kurmuyor. 'Spoiler yiyin piçler' gibi renkli ifadeler var ama kendi başına kurulum-sonuç yapısı zayıf.",
+       "kanitli": false,
+       "kurulum_alintisi": "YouTube'dan açsana yayınları internet yemiyor.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5515.55,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 80.3
+      },
+      {
+       "aile": "claude",
+       "alinti": "YouTube'dan açsana yayınları internet yemiyor.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5515.55,
+       "gerekce": "Espri, TV'den önce yayın spoiler'ı şikâyetine 'internet yemiyor' sözcük oyunuyla bağlanıyor; hafif gülümseten. Kurulum kesitin 3. saniyesinde değil, yaklaşık 6,7. saniyede başlıyor. Bağlam bilmeyen izleyici için spoiler şikâyeti dolaylı kalıyor; 'internet yemek' (veri tüketmek) kalıbı da yalnız Türkçe izleyiciye açık. 'Spoiler yiyin piçler' gibi sert ifadeler espriye katkı yapmıyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Lan TV'den önce veriyor.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5506.57,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 15.0
+      },
+      {
+       "aile": "deepseek",
+       "alinti": "Spoiler yiyin piçler.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5508.43,
+       "gerekce": "Kurulum (5506.57) kesitin başından ~6.7 saniye sonra geldiği için ilk 3 saniye kuralını karşılamıyor; kesitin ilk yarısı bağlamsız \"tiki koyim kanka\" laflarıyla geçiyor. Yine de TV'den önce yayınlanan içeriği kaçıranlara \"spoiler yiyin piçler\" diye takılma, bağlam bilmeyen izleyiciye kısmen anlaşılır ve hafif gülümseten bir an; sonrasındaki YouTube tartışması ise espriyi dağıtıp sıradan sohbete dönüyor. Bu yüzden orta-alt puan.",
+       "kanitli": false,
+       "kurulum_alintisi": "Lan TV'den önce veriyor.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5506.57,
+       "model": "opencode/deepseek-v4.1-flash-free",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 10.5
+      },
+      {
+       "aile": "gpt",
+       "alinti": "Spoiler yiyin piçler.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5508.43,
+       "gerekce": "Spoiler verme sözü hafif bir takılma; kurulum kesitin ilk üç saniyesinde başlamıyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Lan TV'den önce veriyor.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5506.57,
+       "model": "codex/gpt-6.1-terra",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 4.5
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Spoiler yiyin piçler.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5508.43,
+       "gerekce": "Dökümde bağlam eksik; 'tiki' ne ifade ediyor, hangi yayın konuştuğu açık değil. 'Spoiler yiyin piçler' cümlesi sadece tepki ve kaba bir üslup içeriyor, bağımsız bir komedi kurulumu ve net bir espri sonucu taşımıyor. Diğer cümleler teknik tartışma veya sıradan sohbet seviyesinde.",
+       "kanitli": false,
+       "kurulum_alintisi": "Lan TV'den önce veriyor.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5506.57,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 2.1
+      }
+     ],
+     "puan": 0,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 5500.2,
+       "bit": 5501.26,
+       "metin": "Vallahi bilev şuradaki tiki."
+      },
+      {
+       "bas": 5501.36,
+       "bit": 5502.66,
+       "metin": "Aman ha koyim kanka ya."
+      },
+      {
+       "bas": 5506.57,
+       "bit": 5507.81,
+       "metin": "Lan TV'den önce veriyor."
+      },
+      {
+       "bas": 5507.87,
+       "bit": 5508.33,
+       "metin": "Daha iyi daha iyi."
+      },
+      {
+       "bas": 5508.43,
+       "bit": 5509.27,
+       "metin": "Spoiler yiyin piçler."
+      },
+      {
+       "bas": 5509.47,
+       "bit": 5511.55,
+       "metin": "Hep televizyondan izleyip bize spoiler veriyorsunuz."
+      },
+      {
+       "bas": 5515.55,
+       "bit": 5517.39,
+       "metin": "YouTube'dan açsana yayınları internet yemiyor."
+      },
+      {
+       "bas": 5517.59,
+       "bit": 5519.35,
+       "metin": "O nasıl yemiyor YouTube'dan yayın ya?"
+      }
+     ],
+     "dokum_metni": "Vallahi bilev şuradaki tiki. Aman ha koyim kanka ya. Lan TV'den önce veriyor. Daha iyi daha iyi. Spoiler yiyin piçler. Hep televizyondan izleyip bize spoiler veriyorsunuz. YouTube'dan açsana yayınları internet yemiyor. O nasıl yemiyor YouTube'dan yayın ya?",
+     "klip_baslangic_sn": 5499.85,
+     "klip_bitis_sn": 5519.7
+    },
+    "neden": "juri_yetersiz",
+    "onay": false,
+    "paket_imza": "55257302e718e9aadf4fb52a5cb4ca219f6d9f8fd63c0defa52d658bdf88074a",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "juri_yetersiz",
+    "zaman": "2026-12-11T01:10:07Z"
+   },
+   "paket": "cikti/tolunay-oren-20261210-01a26147/klip-02.json",
+   "tur": "klip"
+  },
   "wtcn-20261117-6bbe5c53-klip-02": {
    "kanal_url": "https://kick.com/wtcn",
    "metin": {
