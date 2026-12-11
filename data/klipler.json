@@ -6987,6 +6987,269 @@
    "paket": "cikti/tolunay-oren-20261210-01a26147/klip-02.json",
    "tur": "klip"
   },
+  "tolunay-oren-20261211-01a2664c-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
+     "duzen": "tek",
+     "duzen_nedeni": "yuz_yok",
+     "kare": 40,
+     "medyan_yuz_alani": 0.000903,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "ab6d024cd0f8a2a39dae633fcc8147ef702541e10a3b45c7b3bd70a863c2580c",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.375,
+     "surum": 2,
+     "yuz_orani": 0.375,
+     "yuzlu_kare": 15
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 371.76,
+       "bit": 372.92,
+       "metin": "Bak kupe doluyormuş gördün mü?"
+      },
+      {
+       "bas": 373.12,
+       "bit": 373.78,
+       "metin": "Daylight değil mi oğlum?"
+      },
+      {
+       "bas": 373.92,
+       "bit": 374.8,
+       "metin": "O oyun bende var lan."
+      },
+      {
+       "bas": 375.74,
+       "bit": 376.08,
+       "metin": "Nasıl ya?"
+      },
+      {
+       "bas": 376.18,
+       "bit": 376.44,
+       "metin": "Dying."
+      },
+      {
+       "bas": 377.02,
+       "bit": 378.06,
+       "metin": "Aaa pardon ya."
+      },
+      {
+       "bas": 380.06,
+       "bit": 381.28,
+       "metin": "Light yazsam çıkar mı?"
+      },
+      {
+       "bas": 381.88,
+       "bit": 383.1,
+       "metin": "He Dying Light."
+      },
+      {
+       "bas": 383.28,
+       "bit": 384.12,
+       "metin": "Bu bu bu."
+      },
+      {
+       "bas": 384.34,
+       "bit": 385.14,
+       "metin": "Bu da değil."
+      },
+      {
+       "bas": 385.8,
+       "bit": 386.7,
+       "metin": "Amına gülüm oyun bende."
+      },
+      {
+       "bas": 386.82,
+       "bit": 387.92,
+       "metin": "İade mi ettim acaba onu?"
+      },
+      {
+       "bas": 388.78,
+       "bit": 390.96,
+       "metin": "Bunun ikincisinden bahsetmiyorum bebişim ya."
+      }
+     ],
+     "dokum_metni": "Bak kupe doluyormuş gördün mü? Daylight değil mi oğlum? O oyun bende var lan. Nasıl ya? Dying. Aaa pardon ya. Light yazsam çıkar mı? He Dying Light. Bu bu bu. Bu da değil. Amına gülüm oyun bende. İade mi ettim acaba onu? Bunun ikincisinden bahsetmiyorum bebişim ya.",
+     "klip_baslangic_sn": 371.41,
+     "klip_bitis_sn": 391.31
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "51a0592caf14b1c747791a6e9950600723fa9556ac731731bfa97f9c124e2084",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-11T19:19:41Z"
+   },
+   "paket": "cikti/tolunay-oren-20261211-01a2664c/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261211-01a2664c-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: yuz_ortada)",
+     "duzen": "tek",
+     "duzen_nedeni": "yuz_ortada",
+     "kare": 63,
+     "medyan_yuz_alani": 0.002175,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "c06465a515854093183567b57d5f8f665f006cccb06e07ae21c3b0a7acb93c37",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.936508,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 63
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 1820.65,
+       "bit": 1837.75,
+       "metin": "Beyler bu yapay zeka fena çalışıyor ya sizin hamınız yapay zeka fenasal çalışıyor ya bak bak bak gemini bir şeyler diyor ne diyor ya yapay zekayı da İngilizce kullanma Tonlay bu kadar da İngilizce ne olması ya The buttfalls triggers and everyday sentences from 4 and 9."
+      },
+      {
+       "bas": 1837.95,
+       "bit": 1839.45,
+       "metin": "I am not losing the thresholds."
+      },
+      {
+       "bas": 1839.97,
+       "bit": 1846.73,
+       "metin": "I am titring the variance by skipping the short neon praises and keeping one on..."
+      },
+      {
+       "bas": 1846.73,
+       "bit": 1847.95,
+       "metin": "Oho, bizim İngilizce."
+      },
+      {
+       "bas": 1847.99,
+       "bit": 1848.21,
+       "metin": "Ne iş?"
+      },
+      {
+       "bas": 1848.25,
+       "bit": 1848.69,
+       "metin": "Şaka kanka."
+      },
+      {
+       "bas": 1848.77,
+       "bit": 1849.75,
+       "metin": "Şaka mı kanka bu ya?"
+      }
+     ],
+     "dokum_metni": "Beyler bu yapay zeka fena çalışıyor ya sizin hamınız yapay zeka fenasal çalışıyor ya bak bak bak gemini bir şeyler diyor ne diyor ya yapay zekayı da İngilizce kullanma Tonlay bu kadar da İngilizce ne olması ya The buttfalls triggers and everyday sentences from 4 and 9. I am not losing the thresholds. I am titring the variance by skipping the short neon praises and keeping one on... Oho, bizim İngilizce. Ne iş? Şaka kanka. Şaka mı kanka bu ya?",
+     "klip_baslangic_sn": 1820.3,
+     "klip_bitis_sn": 1851.79
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "8e83c8fab94df210541e9580b01494c2e3f4740f71d7e486455d908e0a524cf5",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-11T19:19:43Z"
+   },
+   "paket": "cikti/tolunay-oren-20261211-01a2664c/klip-02.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261211-01a2664c-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: yuz_ortada)",
+     "duzen": "tek",
+     "duzen_nedeni": "yuz_ortada",
+     "kare": 69,
+     "medyan_yuz_alani": 0.018268,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "05322e80faa3d5aa6375aef872897bee5060c77669dbee1e08ef7b978103120e",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 69
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 2104.04,
+       "bit": 2109.44,
+       "metin": "Nico Belli'nin GTA 6'da totoş gibi karşımıza çıkması sizin kalbinizi kırdı mı?"
+      },
+      {
+       "bas": 2109.68,
+       "bit": 2112.18,
+       "metin": "Yoksa penisinizde olmadı mı acaba?"
+      },
+      {
+       "bas": 2112.32,
+       "bit": 2113.68,
+       "metin": "Onu bir sormaya çalışıyorum sizlere."
+      },
+      {
+       "bas": 2114.66,
+       "bit": 2115.64,
+       "metin": "Ya F5 atın la."
+      },
+      {
+       "bas": 2115.72,
+       "bit": 2116.3,
+       "metin": "F5 la."
+      },
+      {
+       "bas": 2117.98,
+       "bit": 2121.64,
+       "metin": "Kırmadı valla ve ama totoş gibi baksana adamın tipe baksana totoş gibi."
+      },
+      {
+       "bas": 2124.14,
+       "bit": 2127.7,
+       "metin": "Baksana şu tipe abi Abdullah Kurt'a benzey miyim beyler Abdullah Kurt'a benziyor bu adam."
+      },
+      {
+       "bas": 2137.88,
+       "bit": 2140.14,
+       "metin": "Totoşa benziyor ya Totoşa benziyor oğlum."
+      }
+     ],
+     "dokum_metni": "Nico Belli'nin GTA 6'da totoş gibi karşımıza çıkması sizin kalbinizi kırdı mı? Yoksa penisinizde olmadı mı acaba? Onu bir sormaya çalışıyorum sizlere. Ya F5 atın la. F5 la. Kırmadı valla ve ama totoş gibi baksana adamın tipe baksana totoş gibi. Baksana şu tipe abi Abdullah Kurt'a benzey miyim beyler Abdullah Kurt'a benziyor bu adam. Totoşa benziyor ya Totoşa benziyor oğlum.",
+     "klip_baslangic_sn": 2103.69,
+     "klip_bitis_sn": 2140.49
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "dd9d60b12cc068f993aefec74c511fdcb126e8949af68e3e0a7a92880a3e1199",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-11T19:19:45Z"
+   },
+   "paket": "cikti/tolunay-oren-20261211-01a2664c/klip-03.json",
+   "tur": "klip"
+  },
   "wtcn-20261117-6bbe5c53-klip-02": {
    "kanal_url": "https://kick.com/wtcn",
    "metin": {
