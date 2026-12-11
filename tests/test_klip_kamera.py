@@ -144,6 +144,12 @@ class KararTesti(unittest.TestCase):
             with self.assertRaises(kk.KameraHatasi):
                 self.plan(sabit(), elle_kutu=k)
 
+    def test_elle_kutu_yuzu_arka_plandan_secmez(self):
+        t = [a + [(0.65, 0.35, 0.2, 0.3, .99)] for a in sabit(cx=.08, cy=.86)]
+        p = self.plan(t, elle_kutu=(0, .56, .22, .44))
+        self.assertLess(p['yuz'][0], .22)
+        self.assertGreater(p['yuz'][1], .56)
+
     def test_kenar_bulucu_hatasi_orantiliya_duser(self):
         def bozuk(yuz):
             raise RuntimeError('x')

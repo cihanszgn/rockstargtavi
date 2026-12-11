@@ -103,6 +103,47 @@ class Birlestirme(unittest.TestCase):
 
 
 class ModelYaniti(unittest.TestCase):
+    def test_token_sinirinda_kesilen_akis_yalniz_acik_izinle_doner(self):
+        import haber_hatti as h
+        event = 'data: ' + json.dumps({'choices': [{'delta': {'content': '{"pencereler":['}, 'finish_reason': 'length'}]})
+        with self.assertRaises(ValueError):
+            h.nvidia_akiskan([event])
+        self.assertEqual(h.nvidia_akiskan([event], kismi_json=True), '{"pencereler":[')
+    def test_istek_araligi_yeni_oturumda_da_korunur(self):
+        import haber_hatti as h
+        specs = [{'ad': 'nvidia/test', 'tur': 'nvidia', 'istek_araligi_sn': 20}]
+        clock, starts = [1000.0], []
+        def sleep(seconds):
+            clock[0] += seconds
+        def request(spec, prompt):
+            starts.append(clock[0])
+            return 'ok'
+        with tempfile.TemporaryDirectory() as d, patch.object(h, 'model_ayari', return_value={'roller': {'klipler': specs}}):
+            cfg = {**CFG, 'konusma_saglik_yolu': str(pathlib.Path(d) / 's.json')}
+            with patch.object(k.time, 'time', side_effect=lambda: clock[0]), patch.object(k.time, 'sleep', side_effect=sleep):
+                for _ in range(3):
+                    model = k.ModelYolu(cfg)
+                    with patch.object(model.hat, 'model', side_effect=request):
+                        self.assertEqual(model('test'), 'ok')
+        self.assertEqual(starts, [1000, 1020, 1040])
+
+    def test_kesik_toplu_json_tam_pencereyi_korur_yalniz_eksigi_ister(self):
+        sent = sentences()[:6]
+        prefix = json.dumps({'pencereler': [{'id': 0, 'anlar': [answer()]}]})[:-2] + ',{"id":1,"anlar":[{"puan":'
+        prompts = []
+        def response(prompt):
+            prompts.append(prompt)
+            if len(prompts) == 1:
+                return prefix
+            data = json.loads(prompt.split('<dokum>\n')[1].split('\n</dokum>')[0])
+            self.assertEqual([row['id'] for row in data], [1])
+            return json.dumps({'pencereler': [{'id': 1, 'anlar': []}]})
+        with tempfile.TemporaryDirectory() as d:
+            result = k.toplu_yargi([sent, sent], response, d, CFG)
+        self.assertIsNotNone(result[0])
+        self.assertEqual(result[1], [])
+        self.assertEqual(len(prompts), 2)
+
     def test_gecici_nvidia_hatasi_olculen_iki_deneme_icinde_toparlanir(self):
         import haber_hatti as h
         config = {'roller': {'klipler': [{'ad': 'klip', 'tur': 'nvidia', 'ag_denemesi': 2}]}}
@@ -242,6 +283,17 @@ class ModelYaniti(unittest.TestCase):
                 self.assertEqual(k.os.environ['NVIDIA_API_KEY'], 'test-only-key')
             self.assertNotIn('key', str(config))
 
+    def test_nvidia_kimligi_yokken_bagimsiz_saglayici_calismaya_devam_eder(self):
+        import haber_hatti as h
+        config = {'kimlik': 'opencode-nvidia', 'roller': {'klipler': [
+            {'ad': 'nvidia/a', 'tur': 'nvidia'}, {'ad': 'claude/a', 'tur': 'claude'}]}}
+        with tempfile.TemporaryDirectory() as folder, patch.object(h, 'model_ayari', return_value=config), \
+                patch.object(pathlib.Path, 'home', return_value=pathlib.Path(folder)), patch.dict(k.os.environ, {}, clear=True):
+            route = k.ModelYolu({**CFG, 'konusma_bulut': True, 'konusma_saglik_yolu': str(pathlib.Path(folder)/'s.json')})
+            with patch.object(route.hat, 'model', side_effect=[h.SaglayiciYok('NVIDIA key unavailable'), 'tamam']):
+                self.assertEqual(route('istem'), 'tamam')
+            self.assertEqual(route.son_model, 'claude/a')
+
     def test_eksik_rol_baska_modelle_doldurulmaz(self):
         import haber_hatti as h
         with patch.object(h, 'model_ayari', return_value={'roller': {'klipler': []}}):
@@ -301,6 +353,14 @@ class ModelYaniti(unittest.TestCase):
 
 
 class KaynakDenetimi(unittest.TestCase):
+    def test_bozuk_json_kaynak_zincirini_durdurmaz(self):
+        model = Mock(side_effect=['{"denetimler":[{"neden":"bozuk\\q"}]}', 'bozuk',
+                                 '{"denetimler":[{"id":"0","onay":true,"neden":"Metinde var."}]}'])
+        model.specs = [{}, {}]
+        self.assertTrue(k.kaynak_denetimi([{'id': '0'}], model)['0']['onay'])
+        self.assertEqual(model.call_count, 3)
+        model.kalite_reddi.assert_called_once()
+
     def test_eksik_tekrarli_yabanci_ve_boolean_olmayan_onay_reddedilir(self):
         claims = [{'id': '0'}, {'id': '1'}]
         good = {'id': '0', 'onay': True, 'neden': 'Metinde var.'}
@@ -368,7 +428,7 @@ class KaynakDenetimi(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, patch.object(k, 'ModelYolu', return_value=verifier):
             clips, report = k.katman(VOD, [aday(peak=340, score=90)], d,
                 {**CFG, 'konusma_cihaz': 'cuda', 'konusma_tam_tarama': True,
-                 'konusma_pencere_sn': 480, 'konusma_ortusme_sn': 0,
+                 'konusma_pencere_sn': 480, 'konusma_ortusme_sn': 0, 'konusma_tarama_toplu': 1,
                  'konusma_kaynak_denetimi': True}, 'ff', None,
                 model=model, dokumcu=lambda *a: (rows, []))
         self.assertEqual(report['durum'], 'açık')
@@ -434,7 +494,7 @@ class Katman(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             clips, report = k.katman(VOD, [], d,
                 {**CFG, 'konusma_cihaz': 'cuda', 'konusma_tam_tarama': True,
-                 'konusma_pencere_sn': 240, 'konusma_ortusme_sn': 45}, 'ff', None,
+                 'konusma_pencere_sn': 240, 'konusma_ortusme_sn': 45, 'konusma_tarama_toplu': 1}, 'ff', None,
                 model=model, dokumcu=lambda *a: (sentences(), []))
         self.assertTrue(report['tam_tarama'])
         self.assertEqual(len(clips), 1)
@@ -483,6 +543,21 @@ class Katman(unittest.TestCase):
 
 
 class TopluYargi(unittest.TestCase):
+    def test_yogun_dokum_iki_pencere_bir_cagri(self):
+        windows = [[{**s, 'metin': 'konuşma ' * 1800} for s in sentences()[:3]] for _ in range(4)]
+        groups = list(k.pencere_gruplari(windows, k.AYAR['konusma_tarama_toplu'], k.AYAR['konusma_toplu_karakter']))
+        self.assertEqual([len(g) for g in groups], [2, 2])
+
+    def test_tek_pencere_onbellegi_yeni_toplu_grupta_kullanilir(self):
+        left, right = sentences()[:6], [{**s, 'bas': s['bas'] + 200, 'bit': s['bit'] + 200} for s in sentences()[:6]]
+        model = Mock(return_value='{"pencereler":[{"id":0,"anlar":[]}]}')
+        with tempfile.TemporaryDirectory() as d:
+            for window in (left, right):
+                k.toplu_yargi([window], model, pathlib.Path(d), CFG, True)
+            self.assertEqual(model.call_count, 2)
+            self.assertEqual(k.toplu_yargi([left, right], model, pathlib.Path(d), CFG, True), [[], []])
+            self.assertEqual(model.call_count, 2)
+
     def test_iki_saat_en_cok_15_cagri(self):
         rows=[{'bas':i,'bit':i+9,'metin':'Tam bir cümle.','tam':True,'bas_tam':True} for i in range(0,7200,10)]
         calls=[]
@@ -494,7 +569,7 @@ class TopluYargi(unittest.TestCase):
             clips,report=k.katman({**VOD,'sure_sn':7200},[aday(300+i*100) for i in range(15)],d,
                 {**CFG,**k.AYAR,'konusma':True,'konusma_cihaz':'cuda','konusma_tam_tarama':True},'ff',None,
                 model=model,dokumcu=lambda *a:(rows,[]))
-        self.assertEqual(len(calls),8)  # 1 toplu aday + 7 tam tarama
+        self.assertEqual(len(calls),7)  # 3 bounded candidate batches + 4 paired scan batches
         self.assertLessEqual(report['cagrilar'],15)
         self.assertEqual(clips,[])  # geçerli boş yargı adayları veto eder
 
@@ -585,6 +660,23 @@ class Onbellek(unittest.TestCase):
                 files.append(p)
             result = k.dalga_hizasi(*files,5)
         self.assertAlmostEqual(result['ofset_sn'],1.2,places=3)
+        self.assertGreater(result['korelasyon'],.99)
+
+    def test_ses_hizasi_bes_saniye_disindaki_ayni_sesi_bulur(self):
+        import numpy as np
+        import wave
+        rng = np.random.default_rng(33)
+        reference = rng.integers(-10000,10000,100*16000,dtype=np.int16)
+        clip = reference[int(40.4*16000):int(55.4*16000)]
+        with tempfile.TemporaryDirectory() as d:
+            files = []
+            for name, data in [('ref', reference), ('clip', clip)]:
+                p = pathlib.Path(d)/(name+'.wav')
+                with wave.open(str(p),'wb') as f:
+                    f.setnchannels(1);f.setsampwidth(2);f.setframerate(16000);f.writeframes(data.tobytes())
+                files.append(p)
+            result = k.dalga_hizasi(*files,30)
+        self.assertAlmostEqual(result['ofset_sn'],10.4,places=3)
         self.assertGreater(result['korelasyon'],.99)
 
     def test_hls_kesinti_sonrasi_duvar_saati_ile_pencere(self):

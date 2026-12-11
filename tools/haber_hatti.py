@@ -957,7 +957,7 @@ def model_json(raw):
     return data
 
 
-def nvidia_akiskan(response, deadline=None):
+def nvidia_akiskan(response, deadline=None, kismi_json=False):
     """NIM SSE parçalarını birleştir; yarım bağlantıyı tamamlanmış üretim sayma."""
     parts, completed = [], False
     for raw_line in response:
@@ -980,6 +980,8 @@ def nvidia_akiskan(response, deadline=None):
             if isinstance(content, str):
                 parts.append(content)
             if choice.get('finish_reason') == 'length':
+                if kismi_json and ''.join(parts).strip():
+                    return ''.join(parts).strip()
                 raise ValueError('NVIDIA çıktısı token sınırında kesildi')
             completed |= choice.get('finish_reason') is not None
     content = ''.join(parts)
@@ -1027,7 +1029,7 @@ def nvidia_tek(spec, prompt, timeout=180):
     deadline = time.monotonic() + max(1, timeout)
     try:
         with urllib.request.urlopen(request, timeout=max(1, timeout)) as response:
-            data = nvidia_akiskan(response, deadline=deadline) if payload['stream'] else json.load(response)
+            data = nvidia_akiskan(response, deadline=deadline, kismi_json=bool(spec.get('kismi_json'))) if payload['stream'] else json.load(response)
     except urllib.error.HTTPError as exc:
         try:
             detail = exc.read(1200).decode('utf-8', 'replace')
@@ -1042,7 +1044,7 @@ def nvidia_tek(spec, prompt, timeout=180):
     if payload['stream']:
         return data
     try:
-        if data['choices'][0].get('finish_reason') == 'length':
+        if data['choices'][0].get('finish_reason') == 'length' and not spec.get('kismi_json'):
             hata('NVIDIA çıktısı token sınırında kesildi')
         content = data['choices'][0]['message']['content']
     except (KeyError, IndexError, TypeError) as exc:
@@ -1370,7 +1372,7 @@ class Hat:
                 event = json.loads(line)
                 if event.get('type') == 'error':
                     hata(str(event.get('error', event)))
-                if event.get('type') == 'step_finish' and event.get('part', {}).get('reason') in ('length', 'max_tokens'):
+                if event.get('type') == 'step_finish' and event.get('part', {}).get('reason') in ('length', 'max_tokens') and not spec.get('kismi_json'):
                     hata('OpenCode çıktısı token sınırında kesildi')
                 if event.get('type') == 'text':
                     texts.append(event.get('part', {}).get('text', ''))

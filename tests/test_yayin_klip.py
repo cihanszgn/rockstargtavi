@@ -89,6 +89,28 @@ class ZirveBulma(unittest.TestCase):
 
 
 class KlipAraligi(unittest.TestCase):
+    def test_genis_hiza_icin_yerel_hls_penceresi_yeterli_pay_tutar(self):
+        vod = {'platform': 'kick', 'kaynak': 'sahte.m3u8', 'sure_sn': 400,
+               'kanal': 'deneme', 'yayinci': 'Deneme'}
+        clip = {'klip_baslangic_sn': 100, 'klip_bitis_sn': 120,
+                'konusma_ses_referansi': {'dosya': 'bas.wav', 'hedef_bas_sn': 100, 'bas_sn': 0}}
+        def ffmpeg(command, cwd=None, **_):
+            if cwd is not None:
+                self.assertGreaterEqual(float(command[command.index('-ss')+1]), 0)
+                pathlib.Path(cwd, command[-1]).touch()
+            return Mock(returncode=0)
+        with tempfile.TemporaryDirectory() as d, \
+             patch.object(yk, 'http_metin', return_value='hls'), \
+             patch.object(yk.klip_konusma, 'hls_bolumleri', return_value=[{}]), \
+             patch.object(yk.klip_konusma, 'hls_pencere', return_value=0) as window, \
+             patch.object(yk.subprocess, 'run', side_effect=ffmpeg), \
+             patch.object(yk, 'klip_dogrula', return_value={'sure_sn': 20}), \
+             patch.object(yk.klip_konusma, 'dalga_hizasi', side_effect=[
+                 {'ofset_sn': 12, 'korelasyon': .99}, {'ofset_sn': 0, 'korelasyon': .99}]):
+            yk.klip_kes(vod, clip, pathlib.Path(d)/'clip.mp4', 'ff', 'font',
+                        {'konusma': True, 'duzen': 'serit', 'klip_oyun_dogrula': False, 'klip_ses_yargisi': False})
+        self.assertEqual(window.call_args_list[0].args[1:3], (65, 155))
+
     def test_zirveden_20_sn_once_baslar(self):
         klipler, _ = yk.zirveleri_bul(patlama(duz_sohbet(), 300, 90), AYAR, SURE)
         k = klipler[0]
@@ -1427,10 +1449,12 @@ class AciklamaYokkenEskiGorunumTesti(unittest.TestCase):
 
     def test_imza_aciklamasizda_eskisiyle_ayni(self):
         self.assertEqual(yk.duzen_imzasi({'duzen': 'kadraj', 'konusma': True}),
-                         {'duzen': 'kadraj', 'kadraj_oran': yk.AYAR_VARSAYILAN['kadraj_oran'], 'konusma_saat_surumu': 3})
+                         {'duzen': 'kadraj', 'kadraj_oran': yk.AYAR_VARSAYILAN['kadraj_oran'],
+                          'konusma_saat_surumu': 3, 'kurgu_surumu': yk.klip_kurgu.SURUM})
         self.assertEqual(yk.duzen_imzasi({'konusma': True}),   # varsayılan düzen 'kamera': algoritma sürümü imzada
                          {'duzen': 'kamera', 'kadraj_oran': None, 'kamera_surumu': yk.klip_kamera.KAMERA_SURUMU,
-                          'konusma_saat_surumu': 3})
+                          'konusma_saat_surumu': 3, 'kurgu_surumu': yk.klip_kurgu.SURUM})
+        self.assertNotIn('kurgu_surumu', yk.duzen_imzasi({'konusma': True, 'klip_kurgu': False}))
         self.assertNotIn('aciklama', yk.duzen_imzasi({}, None))
 
 

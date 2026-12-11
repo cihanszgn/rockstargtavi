@@ -29,6 +29,7 @@ from datetime import datetime, timedelta, timezone
 
 import klip_kamera
 import klip_konusma
+import klip_kurgu
 import klip_oyun
 import klip_youtube
 
@@ -49,6 +50,7 @@ GULME_ISTISNA = ['kafkas']   # klavye-yığını biçimine uyan gerçek sözcük
 AYAR_VARSAYILAN = {
     **klip_konusma.AYAR,
     'dilim_sn': 10,        # sohbet sayım dilimi
+    'klip_kurgu': True,    # sözcük zamanlı altyazı + konuşmayı koruyan sessizlik kesimi
     'esik_k': 2.5,         # zirve eşiği: ortalama + esik_k * standart sapma
     'min_mesaj': 20,       # bir dilimde en az bu kadar mesaj (düşük hacimli yayında gürültüyü eler)
     'min_oran': 2.0,       # ve ortalamanın en az bu katı
@@ -1388,6 +1390,8 @@ def paket_json(vod: dict, klip: dict, mp4: pathlib.Path, dogrulama: dict, ayar: 
         'konusma_kaynak_denetimi': klip.get('konusma_kaynak_denetimi'),
         'dokum_metni': klip.get('dokum_metni'),
         'dokum_cumleleri': klip.get('dokum_cumleleri'),
+        'dokum_kelimeleri': klip.get('dokum_kelimeleri'),
+        'dokum_saat_surumu': 1,
         'konusma_plan_araligi': klip.get('konusma_plan_araligi'),
         'ses_bilesenleri': klip.get('ses_bilesenleri'),
         'birlesik_puan': klip.get('birlesik_puan'),
@@ -1962,14 +1966,16 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
         gecici = tmp_yol / 'cikti.mp4'
         bas, yerel = klip['klip_baslangic_sn'], False
         plan_bas = bas
+        plan_sure = sure
         hizalar = []
         bolumler, origin = None, 0.0
         youtube_indirme = None
         if vod['platform'] == 'youtube':
-            origin = max(0, bas-6)
+            padding = 35 if klip.get('konusma_ses_referansi') else 6
+            origin = max(0, bas-padding)
             try:
                 media, youtube_indirme = klip_youtube.bolum_indir(vod, origin,
-                    min(vod['sure_sn'], bas+sure+6), tmp_yol/'youtube.mkv', ff)
+                    min(vod['sure_sn'], bas+sure+padding), tmp_yol/'youtube.mkv', ff)
             except (OSError, RuntimeError, ValueError) as e:
                 raise KlipHatasi(f'YouTube kesit indirilemedi: {e}') from e
             kaynak, yerel = str(media), True
@@ -1978,9 +1984,10 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
                 bolumler = klip_konusma.hls_bolumleri(kaynak, http_metin(kaynak))
                 playlist = tmp_yol / 'klip.m3u8'
                 # Aynı yerel listenin başlangıcı düzeltme denemeleri arasında sabit kalsın.
-                pre = max(0, bas-5)
+                padding = 35 if klip.get('konusma_ses_referansi') else 5
+                pre = max(0, bas-padding)
                 try:
-                    seek = klip_konusma.hls_pencere(bolumler, pre, min(vod['sure_sn'],bas+sure+5), playlist)
+                    seek = klip_konusma.hls_pencere(bolumler, pre, min(vod['sure_sn'],bas+sure+padding), playlist)
                 except RuntimeError:
                     pre = bas
                     seek = klip_konusma.hls_pencere(bolumler, pre, pre+sure, playlist)
@@ -2070,11 +2077,29 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
         if araliklar_orter(bas, bas+sure, klip.get('_engelli')):
             raise KlipHatasi('hizalanmış klip daha önce kesilmiş aralıkla örtüşüyor')
         if hizalar:
-            klip['konusma_plan_araligi'] = klip.get('konusma_plan_araligi', [plan_bas, plan_bas+sure])
+            klip_kurgu.dokum_saat_esle(klip, plan_bas, plan_sure, bas, sure)
+            klip['konusma_plan_araligi'] = klip.get('konusma_plan_araligi', [plan_bas, plan_bas+plan_sure])
             klip['klip_baslangic_sn'], klip['klip_bitis_sn'] = round(bas,3), round(bas+sure,3)
             klip['sure_sn'] = round(sure,3)
+        kurgu = None
+        try:
+            layout = yerlesim(ayar_k, aciklama=aciklama)
+            content = layout.get('paneller', {}).get('icerik')
+            caption_bottom = (content['y']+content['h'] if content else layout['gorsel_y']+layout['gorsel_h'])-55
+            kurgu_ayar = {**(ayar or {}), '_altyazi_alt_pay': DUZEN['yukseklik']-caption_bottom}
+            kurgu = klip_kurgu.uygula(ff, gecici, tmp_yol/'kurgu.mp4', klip, bas, sure, kurgu_ayar)
+        except (OSError, RuntimeError, subprocess.SubprocessError) as e:
+            raise KlipHatasi(f'klip kurgu: {e}') from e
+        if kurgu:
+            beklenen = sure-kurgu['cikarilan_sn']
+            edited = klip_dogrula(ff, tmp_yol/'kurgu.mp4')
+            if abs(edited['sure_sn']-beklenen) > .15:
+                raise KlipHatasi('kurgu ses/görüntü süresi kesim haritasına uymuyor')
+            gecici = tmp_yol/'kurgu.mp4'
         shutil.move(str(gecici), str(hedef))
     bilgi = klip_dogrula(ff, hedef)
+    if kurgu:
+        bilgi['kurgu'] = kurgu
     if hizalar:
         bilgi['ses_hizasi'] = {'denemeler': hizalar, 'kaydirma_sn': round(bas-plan_bas,4)}
     if youtube_indirme:
@@ -2204,6 +2229,7 @@ def duzen_imzasi(ayar: dict, aciklama: str | None = None) -> dict:
     return {'duzen': yz['mod'], 'kadraj_oran': yz['oran'],
             **({'kamera_surumu': klip_kamera.KAMERA_SURUMU} if yz['mod'] == 'kamera' else {}),
             **({'konusma_saat_surumu': 3} if ayar.get('konusma') else {}),
+            **({'kurgu_surumu': klip_kurgu.SURUM} if ayar.get('konusma') and ayar.get('klip_kurgu', True) else {}),
             **({'aciklama': aciklama, 'aciklama_stil': aciklama_stili(ayar),
                 'aciklama_tasarim': ACIKLAMA_TASARIM_SURUMU} if aciklama else {}),
             # marka yazısı videoya yanar: eski sabitten başkaysa imzaya girer (marka değişince klip 'güncel değil' olur)
@@ -2844,13 +2870,21 @@ def paketten_uret(paket_yolu: pathlib.Path, ayar: dict, dizin: pathlib.Path, yed
         vod['kamera_kutu'] = tuple(dz['kamera_kutu'])
     elle_metin = dz.get('aciklama_metni')
     onbellek = {} if kaydirildi else {k: d[k] for k in ('oyun_dogrulama', 'ses_yargisi') if isinstance(d.get(k), dict)}
+    klip_kurgu.paket_dokumunu_hazirla(d, dizin, vod)
     klip = {'klip_baslangic_sn': bas, 'klip_bitis_sn': bit, 'baskin': d.get('baskin_sinyal'),
             'kelimeler': d.get('one_cikan_kelimeler'), 'emojiler': d.get('one_cikan_emojiler'),
             'konusma_kisa_aciklama': elle_metin or d.get('kisa_aciklama'),
             'dokum_metni': None if kaydirildi else d.get('dokum_metni'),
+            'dokum_cumleleri': [s for s in d.get('dokum_cumleleri') or [] if bas <= s['bas'] and s['bit'] <= bit],
+            'dokum_kelimeleri': [w for w in d.get('dokum_kelimeleri') or [] if bas <= w['bas'] and w['bit'] <= bit],
             **({'aciklama_elle': elle_metin} if elle_metin else {}), **onbellek,
             **({'oyun_elle': ''} if dz.get('oyunsuz') else {'oyun_elle': dz['oyun']} if dz.get('oyun') else {})}
+    if not klip['dokum_kelimeleri']:
+        klip['dokum_kelimeleri'] = klip_kurgu.onbellekten_kelimeler(dizin, vod, bas, bit)
     bilgi = klip_kes(vod, klip, paket_yolu.with_suffix('.mp4'), ffmpeg_bul(), font_bul(), vayar)
+    if klip['dokum_kelimeleri']:
+        d['dokum_kelimeleri'] = klip['dokum_kelimeleri']
+    d['dokum_cumleleri'] = klip['dokum_cumleleri']
     d.pop('kamera_plani', None)
     if bilgi.get('kamera'):
         d['kamera_plani'] = bilgi['kamera']

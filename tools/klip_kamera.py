@@ -18,7 +18,7 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 YUZ_MODELI = ROOT / 'otomasyon' / 'modeller' / 'face_detection_yunet_2023mar.onnx'
-KAMERA_SURUMU = 1   # düzen imzasına girer: algoritma değişince 'kamera' düzenli klipler güncel değil olur
+KAMERA_SURUMU = 2   # düzen imzasına girer: algoritma değişince 'kamera' düzenli klipler güncel değil olur
 
 # Ayar anahtarları (AYAR_VARSAYILAN'a yayin_klip.py eklenir; burası tek doğru kaynak).
 VARSAYILAN = {
@@ -358,7 +358,9 @@ def plan_kur(tespitler: list[list[tuple]], kare_oran: float, ayar: dict | None =
         kutu = tuple(float(v) for v in elle_kutu)
         yuz = None
         if kumeler:
-            ky = [k for k in kumeler if kararli_mi(k, a)]
+            x, y, w, h = kutu
+            ky = [k for k in kumeler if kararli_mi(k, a)
+                  and x <= k['cx'] <= x+w and y <= k['cy'] <= y+h]
             if ky:
                 yuz = (ky[0]['cx'], ky[0]['cy'], ky[0]['w'], ky[0]['h'])
         plan.update({'duzen': 'kamera', 'neden': 'elle_kutu', 'yuz': yuz, 'kamera_kutu': kutu, 'kutu_kaynagi': 'elle'})

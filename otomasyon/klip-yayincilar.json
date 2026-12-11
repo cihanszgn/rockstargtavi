@@ -93,7 +93,7 @@
   "yayincilar": [
     {"ad": "Tolunay Ören", "kisa_ad": "Tolunay", "platform": "kick", "kanal": "tolunayoren", "etkin": true, "youtube_kanallari": [{"kanal_id": "UCssA44vdQ0dNEMHrpa8iC9Q", "tanitici": "TolunayOren", "etkin": true}, {"kanal_id": "UC2pRs3ZCSdtuJdd6BvfmjHw", "tanitici": "tolunayorentwitch", "etkin": false}]},
     {"ad": "wtcN", "kisa_ad": "Ferit", "platform": "kick", "kanal": "wtcn", "etkin": true, "youtube_kanallari": [{"kanal_id": "UCFK97P1mRAY9tQ2PUDjubEA", "tanitici": "wtcNFerit", "etkin": true}]},
-    {"ad": "Jahrein", "kisa_ad": "Jahrein", "platform": "kick", "kanal": "jahrein", "etkin": true, "youtube_kanallari": [{"kanal_id": "UCfo8l0mgO_eleaditz0EClA", "tanitici": "jahreinboss", "etkin": true}]},
+    {"ad": "Jahrein", "kisa_ad": "Jahrein", "platform": "kick", "kanal": "jahrein", "etkin": true, "kamera_kutu": [0, 0.56, 0.22, 0.44], "youtube_kanallari": [{"kanal_id": "UCfo8l0mgO_eleaditz0EClA", "tanitici": "jahreinboss", "etkin": true}]},
     {"ad": "Kemalcan Parlak", "kisa_ad": "Kemalcan", "platform": "kick", "kanal": "kendinemuzisyen", "etkin": true, "youtube_kanallari": [{"kanal_id": "UCTPyakN5CEST9lgz-Q6p8uA", "tanitici": "KendineMüzisyenKM", "etkin": true}]},
     {"ad": "Eraycan", "kisa_ad": "Eray", "platform": "kick", "kanal": "eray", "etkin": true, "youtube_kanallari": [{"kanal_id": "UCv1quKbtp1HLqoBbv3g2oIQ", "tanitici": "erayozkenar", "etkin": true}, {"kanal_id": "UCT_06qt49r6coz_n6XxO1Uw", "tanitici": "erayozkenaryt", "etkin": false}]},
     {"ad": "Hype", "kisa_ad": "Hype", "platform": "kick", "kanal": "hype", "etkin": true},
