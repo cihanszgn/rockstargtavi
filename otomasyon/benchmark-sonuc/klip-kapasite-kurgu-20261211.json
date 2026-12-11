@@ -1,0 +1,3943 @@
+{
+  "date": "2026-12-11T12:48:56.387507+00:00",
+  "kind": "real-source trial; private YouTube upload NOT performed",
+  "capacity": [
+    {
+      "vod": "01a25bd2",
+      "before_events": 21,
+      "before_decisions": 44,
+      "after_events": 81,
+      "after_decisions": 103,
+      "windows": {
+        "planlanan": 31,
+        "gecerli": 31
+      },
+      "clips": 6,
+      "durum": "açık",
+      "neden": null,
+      "scan_batches": 18,
+      "model_calls": 0,
+      "seconds": 481.72,
+      "judge_attempts": [],
+      "source_attempts": [
+        {
+          "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "sure_sn": 3.406,
+          "ok": true
+        },
+        {
+          "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "sure_sn": 21.219,
+          "ok": true
+        },
+        {
+          "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "sure_sn": 19.75,
+          "ok": true
+        },
+        {
+          "model": "opencode/nemotron-3.5-super-vl-free",
+          "sure_sn": 119.891,
+          "ok": false,
+          "tur": "429",
+          "hata": "OpenCode ücretsiz kullanım kotası: Free usage limit reached"
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 42.265,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 41.875,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 48.657,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 26.968,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 49.359,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 45.094,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 32.0,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 19.281,
+          "ok": true
+        }
+      ],
+      "analysis": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\analiz\\kick-01a25bd2-7180-780b-b920-ee68b0a85175.json"
+    },
+    {
+      "vod": "01a26147",
+      "before_events": 24,
+      "before_decisions": 34,
+      "after_events": 41,
+      "after_decisions": 50,
+      "windows": {
+        "planlanan": 14,
+        "gecerli": 14
+      },
+      "clips": 6,
+      "durum": "açık",
+      "neden": null,
+      "scan_batches": 8,
+      "model_calls": 8,
+      "seconds": 802.81,
+      "judge_attempts": [
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 83.234,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 40.579,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 58.0,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 138.14,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 95.391,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 99.375,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 36.797,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 36.89,
+          "ok": true
+        }
+      ],
+      "source_attempts": [
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 40.765,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 34.453,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 41.204,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 40.703,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 40.047,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 15.687,
+          "ok": true
+        }
+      ],
+      "analysis": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\analiz\\kick-01a26147-3ba0-795b-b323-4602fe1413c6.json"
+    },
+    {
+      "vod": "01a24d5c",
+      "before_events": 0,
+      "before_decisions": 0,
+      "after_events": 28,
+      "after_decisions": 42,
+      "windows": {
+        "planlanan": 12,
+        "gecerli": 12
+      },
+      "clips": 6,
+      "durum": "açık",
+      "neden": null,
+      "scan_batches": 6,
+      "model_calls": 9,
+      "seconds": 813.67,
+      "judge_attempts": [
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 50.547,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 40.703,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 37.672,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 96.0,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 96.438,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 98.422,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 43.687,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 147.282,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 39.469,
+          "ok": true
+        }
+      ],
+      "source_attempts": [
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 36.625,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 38.89,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 26.781,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 42.625,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 17.188,
+          "ok": true
+        }
+      ],
+      "analysis": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\analiz\\kick-01a24d5c-fb48-721a-990a-641e241427bf.json"
+    },
+    {
+      "vod": "01a24c40",
+      "before_events": 21,
+      "before_decisions": 44,
+      "after_events": 70,
+      "after_decisions": 93,
+      "windows": {
+        "planlanan": 23,
+        "gecerli": 23
+      },
+      "clips": 6,
+      "durum": "açık",
+      "neden": null,
+      "scan_batches": 14,
+      "model_calls": 20,
+      "seconds": 1789.86,
+      "judge_attempts": [
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 37.719,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 42.828,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 40.203,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 29.375,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 29.031,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 61.516,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 85.062,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 99.844,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 72.437,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 54.75,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 70.125,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 89.109,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 92.453,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 65.657,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 119.469,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 66.64,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 142.406,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 86.734,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 31.109,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 61.547,
+          "ok": true
+        }
+      ],
+      "source_attempts": [
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 30.75,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 38.484,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 55.266,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 44.687,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 42.219,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 36.765,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 30.11,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 42.062,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 54.407,
+          "ok": true
+        },
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 28.187,
+          "ok": true
+        }
+      ],
+      "analysis": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\analiz\\kick-01a24c40-dce8-7e66-8b2a-9018a0978585.json"
+    }
+  ],
+  "clips": [
+    {
+      "package": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\additional-01a25bd2\\klip-01.json",
+      "mp4": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\additional-01a25bd2\\klip-01.mp4",
+      "vod": "01a25bd2-7180-780b-b920-ee68b0a85175",
+      "vod_url": "https://kick.com/hype/videos/01a25bd2-7180-780b-b920-ee68b0a85175",
+      "publisher": "Hype",
+      "source": [
+        5795.89,
+        5818.29
+      ],
+      "approved": false,
+      "video": {
+        "genislik": 1080,
+        "yukseklik": 1920,
+        "sure_sn": 20.81,
+        "ses": true,
+        "boyut_mb": 20.2,
+        "kodek": "h264",
+        "kurgu": {
+          "surum": 1,
+          "kaynak_araligi": [
+            5795.89,
+            5818.29
+          ],
+          "korunan_araliklar": [
+            [
+              0.0,
+              10.54
+            ],
+            [
+              11.54,
+              12.74
+            ],
+            [
+              13.36,
+              22.4
+            ]
+          ],
+          "cikarilan_sn": 1.62,
+          "altyazi_olay": 11,
+          "altyazi_kelime": 44,
+          "altyazi_boyut": 56,
+          "altyazi_azami_satir": 2,
+          "altyazi_alt_pay": 955
+        },
+        "ses_hizasi": {
+          "denemeler": [
+            {
+              "ofset_sn": 0.0427,
+              "korelasyon": 0.95948,
+              "filtre_hz": 1500,
+              "uc": "bas"
+            },
+            {
+              "ofset_sn": 0.0427,
+              "korelasyon": 0.9974,
+              "filtre_hz": 1500,
+              "uc": "son"
+            }
+          ],
+          "kaydirma_sn": 0.0
+        },
+        "kamera": {
+          "surum": 2,
+          "kare": 10,
+          "kumeler": [
+            {
+              "kare": 10,
+              "oran": 1.0,
+              "cx": 0.8804,
+              "cy": 0.8771,
+              "w": 0.0391,
+              "h": 0.0931,
+              "kayma": 0.048,
+              "zaman_std": 27.11
+            }
+          ],
+          "duzen": "kamera",
+          "neden": "kucuk_kamera",
+          "yuz": [
+            0.8804,
+            0.8771,
+            0.0391,
+            0.0931
+          ],
+          "kamera_kutu": [
+            0.72628,
+            0.65242,
+            0.27372,
+            0.34758
+          ],
+          "kutu_kaynagi": "yuz",
+          "kare_oran": 1.7778,
+          "icerik_kirpma": [
+            0.0,
+            0.15529,
+            0.70986,
+            0.68942
+          ],
+          "icerik_durumu": "disarida",
+          "kamera_kirpma": [
+            0.72628,
+            0.78248,
+            0.27372,
+            0.18924
+          ]
+        }
+      },
+      "source_check": {
+        "id": "34",
+        "onay": true,
+        "neden": "'Sekiz kişi bir adamı düşüremedik ya' ve 'Burada zaten olay bitti aslında' satırları dökümde var; 'partinin birazcık sıkıntıları var' konuşanların parti üyesi olduğunu gösteriyor. 'Absürt' ve 'dağınık' değerlendirme."
+      },
+      "jury_median": 2.5,
+      "valid_votes": 4,
+      "families": [
+        "claude",
+        "gpt",
+        "nemotron",
+        "step"
+      ],
+      "votes": [
+        {
+          "family": "step",
+          "model": "nvidia/stepfun-ai/step-5-preview",
+          "score": 3,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "inkling",
+          "model": "nvidia/thinkingmachines/inkling-2-small",
+          "score": 6,
+          "evidence_valid": false,
+          "reason": "kurulum_ilk_uc_saniyede_degil"
+        },
+        {
+          "family": "kimi",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "score": 3,
+          "evidence_valid": false,
+          "reason": "zaman_kesit_disinda"
+        },
+        {
+          "family": "claude",
+          "model": "claude/claude-haiku-5-5",
+          "score": 5,
+          "evidence_valid": true,
+          "reason": "kanitli"
+        },
+        {
+          "family": "gpt",
+          "model": "codex/gpt-6.1-terra",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "nemotron",
+          "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        }
+      ],
+      "camera": {
+        "surum": 2,
+        "onay": true,
+        "neden": "gorunur",
+        "ayrinti": null,
+        "duzen": "kamera",
+        "duzen_nedeni": "kucuk_kamera",
+        "ornek_araligi_sn": 0.5,
+        "kare": 42,
+        "yuzlu_kare": 42,
+        "yuz_orani": 1.0,
+        "medyan_yuz_alani": 0.014429,
+        "sabit_oran": 1.0,
+        "min_yuz_orani": 0.8,
+        "min_yuz_alani": 0.01,
+        "mp4_sha256": "37e46cd6dc11a46316d9518bb957be687150a7514e01d0169c65ae32d397462b"
+      },
+      "edit": {
+        "surum": 1,
+        "kaynak_araligi": [
+          5795.89,
+          5818.29
+        ],
+        "korunan_araliklar": [
+          [
+            0.0,
+            10.54
+          ],
+          [
+            11.54,
+            12.74
+          ],
+          [
+            13.36,
+            22.4
+          ]
+        ],
+        "cikarilan_sn": 1.62,
+        "altyazi_olay": 11,
+        "altyazi_kelime": 44,
+        "altyazi_boyut": 56,
+        "altyazi_azami_satir": 2,
+        "altyazi_alt_pay": 955
+      }
+    },
+    {
+      "package": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\additional-01a25bd2\\klip-02.json",
+      "mp4": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\additional-01a25bd2\\klip-02.mp4",
+      "vod": "01a25bd2-7180-780b-b920-ee68b0a85175",
+      "vod_url": "https://kick.com/hype/videos/01a25bd2-7180-780b-b920-ee68b0a85175",
+      "publisher": "Hype",
+      "source": [
+        9911.09,
+        9929.85
+      ],
+      "approved": false,
+      "video": {
+        "genislik": 1080,
+        "yukseklik": 1920,
+        "sure_sn": 18.03,
+        "ses": true,
+        "boyut_mb": 15.31,
+        "kodek": "h264",
+        "kurgu": {
+          "surum": 1,
+          "kaynak_araligi": [
+            9911.09,
+            9929.85
+          ],
+          "korunan_araliklar": [
+            [
+              0.0,
+              15.5343
+            ],
+            [
+              16.2943,
+              18.76
+            ]
+          ],
+          "cikarilan_sn": 0.76,
+          "altyazi_olay": 10,
+          "altyazi_kelime": 33,
+          "altyazi_boyut": 56,
+          "altyazi_azami_satir": 2,
+          "altyazi_alt_pay": 955
+        },
+        "ses_hizasi": {
+          "denemeler": [
+            {
+              "ofset_sn": 0.0427,
+              "korelasyon": 0.96286,
+              "filtre_hz": 1500,
+              "uc": "bas"
+            },
+            {
+              "ofset_sn": 0.0427,
+              "korelasyon": 0.96439,
+              "filtre_hz": 1500,
+              "uc": "son"
+            }
+          ],
+          "kaydirma_sn": 0.0
+        },
+        "kamera": {
+          "surum": 2,
+          "kare": 10,
+          "kumeler": [
+            {
+              "kare": 10,
+              "oran": 1.0,
+              "cx": 0.8845,
+              "cy": 0.8824,
+              "w": 0.0401,
+              "h": 0.0939,
+              "kayma": 0.078,
+              "zaman_std": 31.64
+            }
+          ],
+          "duzen": "kamera",
+          "neden": "kucuk_kamera",
+          "yuz": [
+            0.8845,
+            0.8824,
+            0.0401,
+            0.0939
+          ],
+          "kamera_kutu": [
+            0.71896,
+            0.64313,
+            0.28104,
+            0.35687
+          ],
+          "kutu_kaynagi": "kenar",
+          "kare_oran": 1.7778,
+          "icerik_kirpma": [
+            0.0,
+            0.15906,
+            0.7021,
+            0.68188
+          ],
+          "icerik_durumu": "disarida",
+          "kamera_kirpma": [
+            0.71896,
+            0.78525,
+            0.28104,
+            0.1943
+          ]
+        }
+      },
+      "source_check": {
+        "id": "40",
+        "onay": true,
+        "neden": "'Ama bir kişi yaptı', 'Tek kişi ... iki nova attık' ve 'Kendini feda etti kral' dökümde var; başlıktaki olay ve eylem destekleniyor."
+      },
+      "jury_median": 3.0,
+      "valid_votes": 4,
+      "families": [
+        "claude",
+        "gpt",
+        "inkling",
+        "step"
+      ],
+      "votes": [
+        {
+          "family": "step",
+          "model": "nvidia/stepfun-ai/step-5-preview",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "inkling",
+          "model": "nvidia/thinkingmachines/inkling-2-small",
+          "score": 4,
+          "evidence_valid": true,
+          "reason": "kanitli"
+        },
+        {
+          "family": "kimi",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "score": 2,
+          "evidence_valid": false,
+          "reason": "zaman_kesit_disinda"
+        },
+        {
+          "family": "claude",
+          "model": "claude/claude-haiku-5-5",
+          "score": 6,
+          "evidence_valid": true,
+          "reason": "kanitli"
+        },
+        {
+          "family": "gpt",
+          "model": "codex/gpt-6.1-terra",
+          "score": 1,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "nemotron",
+          "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "score": 0,
+          "evidence_valid": false,
+          "reason": "zaman_kesit_disinda"
+        }
+      ],
+      "camera": {
+        "surum": 2,
+        "onay": true,
+        "neden": "gorunur",
+        "ayrinti": null,
+        "duzen": "kamera",
+        "duzen_nedeni": "kucuk_kamera",
+        "ornek_araligi_sn": 0.5,
+        "kare": 36,
+        "yuzlu_kare": 36,
+        "yuz_orani": 1.0,
+        "medyan_yuz_alani": 0.01388,
+        "sabit_oran": 1.0,
+        "min_yuz_orani": 0.8,
+        "min_yuz_alani": 0.01,
+        "mp4_sha256": "026e41c1dbe94776c4c245947569d0c7ce59984b3185996a7841408f3b7a58f8"
+      },
+      "edit": {
+        "surum": 1,
+        "kaynak_araligi": [
+          9911.09,
+          9929.85
+        ],
+        "korunan_araliklar": [
+          [
+            0.0,
+            15.5343
+          ],
+          [
+            16.2943,
+            18.76
+          ]
+        ],
+        "cikarilan_sn": 0.76,
+        "altyazi_olay": 10,
+        "altyazi_kelime": 33,
+        "altyazi_boyut": 56,
+        "altyazi_azami_satir": 2,
+        "altyazi_alt_pay": 955
+      }
+    },
+    {
+      "package": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\additional-01a26147\\klip-01.json",
+      "mp4": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\additional-01a26147\\klip-01.mp4",
+      "vod": "01a26147-3ba0-795b-b323-4602fe1413c6",
+      "vod_url": "https://kick.com/tolunayoren/videos/01a26147-3ba0-795b-b323-4602fe1413c6",
+      "publisher": "Tolunay Ören",
+      "source": [
+        3538.64,
+        3562.62
+      ],
+      "approved": false,
+      "video": {
+        "genislik": 1080,
+        "yukseklik": 1920,
+        "sure_sn": 21.84,
+        "ses": true,
+        "boyut_mb": 2.62,
+        "kodek": "h264",
+        "kurgu": {
+          "surum": 1,
+          "kaynak_araligi": [
+            3538.64,
+            3562.62
+          ],
+          "korunan_araliklar": [
+            [
+              0.0,
+              1.4
+            ],
+            [
+              2.06,
+              19.94
+            ],
+            [
+              21.44,
+              23.98
+            ]
+          ],
+          "cikarilan_sn": 2.16,
+          "altyazi_olay": 13,
+          "altyazi_kelime": 51,
+          "altyazi_boyut": 56,
+          "altyazi_azami_satir": 2,
+          "altyazi_alt_pay": 955
+        },
+        "ses_hizasi": {
+          "denemeler": [
+            {
+              "ofset_sn": 0.0427,
+              "korelasyon": 0.99728,
+              "filtre_hz": 1500,
+              "uc": "bas"
+            },
+            {
+              "ofset_sn": 0.0427,
+              "korelasyon": 0.99743,
+              "filtre_hz": 1500,
+              "uc": "son"
+            }
+          ],
+          "kaydirma_sn": 0.0
+        },
+        "kamera": {
+          "surum": 2,
+          "kare": 10,
+          "kumeler": [
+            {
+              "kare": 10,
+              "oran": 1.0,
+              "cx": 0.143,
+              "cy": 0.8866,
+              "w": 0.0233,
+              "h": 0.0576,
+              "kayma": 0.033,
+              "zaman_std": 18.69
+            }
+          ],
+          "duzen": "kamera",
+          "neden": "kucuk_kamera",
+          "yuz": [
+            0.143,
+            0.8866,
+            0.0233,
+            0.0576
+          ],
+          "kamera_kutu": [
+            0.06158,
+            0.78734,
+            0.16277,
+            0.21266
+          ],
+          "kutu_kaynagi": "yuz",
+          "kare_oran": 1.7778,
+          "icerik_kirpma": [
+            0.10123,
+            0.0,
+            0.79754,
+            0.77458
+          ],
+          "icerik_durumu": "disarida",
+          "kamera_kirpma": [
+            0.06158,
+            0.83033,
+            0.16277,
+            0.11254
+          ]
+        }
+      },
+      "source_check": {
+        "id": "24",
+        "onay": true,
+        "neden": "'Siteye vereceksin' ve 'götteliğini' kalıbının tekrarı dökümde açık; başlıktaki 'birisi' genel bir ifade. kisa_aciklama'daki 'Tolunay' adı dökümde yok."
+      },
+      "jury_median": 2,
+      "valid_votes": 3,
+      "families": [
+        "claude",
+        "gpt",
+        "nemotron"
+      ],
+      "votes": [
+        {
+          "family": "step",
+          "model": "nvidia/stepfun-ai/step-5-preview",
+          "score": null,
+          "evidence_valid": false,
+          "reason": "cagri_hatasi"
+        },
+        {
+          "family": "inkling",
+          "model": "nvidia/thinkingmachines/inkling-2-small",
+          "score": 4,
+          "evidence_valid": false,
+          "reason": "kurulum_ilk_uc_saniyede_degil"
+        },
+        {
+          "family": "kimi",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "score": 3,
+          "evidence_valid": false,
+          "reason": "kurulum_ilk_uc_saniyede_degil"
+        },
+        {
+          "family": "claude",
+          "model": "claude/claude-haiku-5-5",
+          "score": 4,
+          "evidence_valid": true,
+          "reason": "kanitli"
+        },
+        {
+          "family": "gpt",
+          "model": "codex/gpt-6.1-terra",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "nemotron",
+          "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        }
+      ],
+      "camera": {
+        "surum": 2,
+        "onay": true,
+        "neden": "gorunur",
+        "ayrinti": null,
+        "duzen": "kamera",
+        "duzen_nedeni": "kucuk_kamera",
+        "ornek_araligi_sn": 0.5,
+        "kare": 44,
+        "yuzlu_kare": 44,
+        "yuz_orani": 1.0,
+        "medyan_yuz_alani": 0.016094,
+        "sabit_oran": 1.0,
+        "min_yuz_orani": 0.8,
+        "min_yuz_alani": 0.01,
+        "mp4_sha256": "a52646849e4fda382bcdfc92216f515ba4bf063444cca5a381abcde9630dae56"
+      },
+      "edit": {
+        "surum": 1,
+        "kaynak_araligi": [
+          3538.64,
+          3562.62
+        ],
+        "korunan_araliklar": [
+          [
+            0.0,
+            1.4
+          ],
+          [
+            2.06,
+            19.94
+          ],
+          [
+            21.44,
+            23.98
+          ]
+        ],
+        "cikarilan_sn": 2.16,
+        "altyazi_olay": 13,
+        "altyazi_kelime": 51,
+        "altyazi_boyut": 56,
+        "altyazi_azami_satir": 2,
+        "altyazi_alt_pay": 955
+      }
+    },
+    {
+      "package": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\additional-01a26147\\klip-02.json",
+      "mp4": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\additional-01a26147\\klip-02.mp4",
+      "vod": "01a26147-3ba0-795b-b323-4602fe1413c6",
+      "vod_url": "https://kick.com/tolunayoren/videos/01a26147-3ba0-795b-b323-4602fe1413c6",
+      "publisher": "Tolunay Ören",
+      "source": [
+        3735.61,
+        3757.13
+      ],
+      "approved": false,
+      "video": {
+        "genislik": 1080,
+        "yukseklik": 1920,
+        "sure_sn": 21.53,
+        "ses": true,
+        "boyut_mb": 3.59,
+        "kodek": "h264",
+        "kurgu": {
+          "surum": 1,
+          "kaynak_araligi": [
+            3735.61,
+            3757.13
+          ],
+          "korunan_araliklar": [
+            [
+              0.0,
+              21.52
+            ]
+          ],
+          "cikarilan_sn": 0.0,
+          "altyazi_olay": 15,
+          "altyazi_kelime": 55,
+          "altyazi_boyut": 56,
+          "altyazi_azami_satir": 2,
+          "altyazi_alt_pay": 645
+        },
+        "ses_hizasi": {
+          "denemeler": [
+            {
+              "ofset_sn": 0.0427,
+              "korelasyon": 0.96247,
+              "filtre_hz": 1500,
+              "uc": "bas"
+            },
+            {
+              "ofset_sn": 0.0427,
+              "korelasyon": 0.97176,
+              "filtre_hz": 1500,
+              "uc": "son"
+            }
+          ],
+          "kaydirma_sn": 0.0
+        },
+        "kamera": {
+          "surum": 2,
+          "kare": 10,
+          "kumeler": [
+            {
+              "kare": 10,
+              "oran": 1.0,
+              "cx": 0.4906,
+              "cy": 0.3575,
+              "w": 0.1671,
+              "h": 0.3471,
+              "kayma": 0.089,
+              "zaman_std": 47.28
+            },
+            {
+              "kare": 4,
+              "oran": 0.4,
+              "cx": 0.1289,
+              "cy": 0.8978,
+              "w": 0.0309,
+              "h": 0.0796,
+              "kayma": 0.154,
+              "zaman_std": 50.04
+            },
+            {
+              "kare": 1,
+              "oran": 0.1,
+              "cx": 0.1005,
+              "cy": 0.8822,
+              "w": 0.0313,
+              "h": 0.0717,
+              "kayma": 0.0,
+              "zaman_std": 40.91
+            }
+          ],
+          "duzen": "tek",
+          "neden": "yuz_ortada",
+          "yuz": [
+            0.49064476768175763,
+            0.3574687321980794,
+            0.16711682240168252,
+            0.347102929574472
+          ],
+          "kare_oran": 1.7778,
+          "merkez_x": 0.4906
+        },
+        "aciklama_yazisi": {
+          "metin": "Tolunay Roy Keane hakkında konuşuyor",
+          "satirlar": [
+            "Tolunay Roy Keane",
+            "hakkında konuşuyor"
+          ],
+          "boyut": 76,
+          "y": [
+            166,
+            282
+          ],
+          "stil": "B",
+          "yazi_tipi": "Anton-Regular.ttf"
+        }
+      },
+      "source_check": {
+        "id": "8",
+        "onay": true,
+        "neden": "'Bu kim ya?' sorusu ve 'Keane bu Keane. Roy Keane.' cevabı dökümde açıkça var. Sorunun chat'ten geldiği etiketi dökümde yazmıyor, ama soru-cevap olayı doğrulanıyor."
+      },
+      "jury_median": null,
+      "valid_votes": null,
+      "families": null,
+      "votes": [],
+      "camera": {
+        "surum": 2,
+        "onay": false,
+        "neden": "kamera_yok",
+        "ayrinti": "kamera paneli yok (düzen tek: yuz_ortada)",
+        "duzen": "tek",
+        "duzen_nedeni": "yuz_ortada",
+        "ornek_araligi_sn": 0.5,
+        "kare": 43,
+        "yuzlu_kare": 42,
+        "yuz_orani": 0.976744,
+        "medyan_yuz_alani": 0.003085,
+        "sabit_oran": 0.976744,
+        "min_yuz_orani": 0.8,
+        "min_yuz_alani": 0.03,
+        "mp4_sha256": "0167728ffd26c730d3db78af646490a2fc199a0fd14473a0bdfed3d77fcce23a"
+      },
+      "edit": {
+        "surum": 1,
+        "kaynak_araligi": [
+          3735.61,
+          3757.13
+        ],
+        "korunan_araliklar": [
+          [
+            0.0,
+            21.52
+          ]
+        ],
+        "cikarilan_sn": 0.0,
+        "altyazi_olay": 15,
+        "altyazi_kelime": 55,
+        "altyazi_boyut": 56,
+        "altyazi_azami_satir": 2,
+        "altyazi_alt_pay": 645
+      }
+    },
+    {
+      "package": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\eraycan-20261210-01a260d2\\klip-01.json",
+      "mp4": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\eraycan-20261210-01a260d2\\klip-01.mp4",
+      "vod": "01a260d2-2ae0-7b9e-b6b7-a1a9f1469f94",
+      "vod_url": "https://kick.com/eray/videos/01a260d2-2ae0-7b9e-b6b7-a1a9f1469f94",
+      "publisher": "Eraycan",
+      "source": [
+        5755.987,
+        5775.447
+      ],
+      "approved": false,
+      "video": {
+        "genislik": 1080,
+        "yukseklik": 1920,
+        "sure_sn": 18.02,
+        "ses": true,
+        "boyut_mb": 2.54,
+        "kodek": "h264",
+        "kurgu": {
+          "surum": 1,
+          "kaynak_araligi": [
+            5755.9872,
+            5775.4472
+          ],
+          "korunan_araliklar": [
+            [
+              0.0,
+              15.5841
+            ],
+            [
+              17.0441,
+              19.46
+            ]
+          ],
+          "cikarilan_sn": 1.46,
+          "altyazi_olay": 12,
+          "altyazi_kelime": 44,
+          "altyazi_boyut": 56,
+          "altyazi_azami_satir": 2,
+          "altyazi_alt_pay": 955
+        },
+        "ses_hizasi": {
+          "denemeler": [
+            {
+              "ofset_sn": 10.4068,
+              "korelasyon": 0.95599,
+              "filtre_hz": 1500,
+              "arama_sn": 30,
+              "uc": "bas"
+            },
+            {
+              "ofset_sn": -0.174,
+              "korelasyon": 0.99916,
+              "filtre_hz": 1500,
+              "uc": "bas"
+            },
+            {
+              "ofset_sn": 0.0,
+              "korelasyon": 0.99929,
+              "filtre_hz": 1500,
+              "uc": "bas"
+            },
+            {
+              "ofset_sn": 0.0,
+              "korelasyon": 0.9996,
+              "filtre_hz": 1500,
+              "uc": "son"
+            }
+          ],
+          "kaydirma_sn": -10.2328
+        },
+        "kamera": {
+          "surum": 2,
+          "kare": 10,
+          "kumeler": [
+            {
+              "kare": 10,
+              "oran": 1.0,
+              "cx": 0.8807,
+              "cy": 0.8738,
+              "w": 0.027,
+              "h": 0.0612,
+              "kayma": 0.044,
+              "zaman_std": 30.1
+            }
+          ],
+          "duzen": "kamera",
+          "neden": "kucuk_kamera",
+          "yuz": [
+            0.8807,
+            0.8738,
+            0.027,
+            0.0612
+          ],
+          "kamera_kutu": [
+            0.78614,
+            0.75852,
+            0.21386,
+            0.24148
+          ],
+          "kutu_kaynagi": "yuz",
+          "kare_oran": 1.7778,
+          "icerik_kirpma": [
+            0.0,
+            0.12448,
+            0.77331,
+            0.75104
+          ],
+          "icerik_durumu": "disarida",
+          "kamera_kirpma": [
+            0.78614,
+            0.79987,
+            0.21386,
+            0.14786
+          ]
+        },
+        "aciklama_yazisi": {
+          "metin": "Eray büyük harf kullanımını sorguluyor",
+          "satirlar": [
+            "Eray büyük harf",
+            "kullanımını sorguluyor"
+          ],
+          "boyut": 78,
+          "y": [
+            178,
+            288
+          ],
+          "stil": "B",
+          "yazi_tipi": "Anton-Regular.ttf"
+        }
+      },
+      "source_check": {
+        "id": "57",
+        "onay": true,
+        "neden": "Büyük harf yazım sorusu ve 'Sanane sanane' tepkisi dökümde doğrudan var."
+      },
+      "jury_median": 2.5,
+      "valid_votes": 6,
+      "families": [
+        "claude",
+        "gpt",
+        "inkling",
+        "kimi",
+        "nemotron",
+        "step"
+      ],
+      "votes": [
+        {
+          "family": "step",
+          "model": "nvidia/stepfun-ai/step-5-preview",
+          "score": 3,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "kimi",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "inkling",
+          "model": "nvidia/thinkingmachines/inkling-2-small",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "claude",
+          "model": "claude/claude-haiku-5-5",
+          "score": 4,
+          "evidence_valid": true,
+          "reason": "kanitli"
+        },
+        {
+          "family": "gpt",
+          "model": "codex/gpt-6.1-terra",
+          "score": 3,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "nemotron",
+          "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        }
+      ],
+      "camera": {
+        "surum": 2,
+        "onay": true,
+        "neden": "gorunur",
+        "ayrinti": null,
+        "duzen": "kamera",
+        "duzen_nedeni": "kucuk_kamera",
+        "ornek_araligi_sn": 0.5,
+        "kare": 36,
+        "yuzlu_kare": 36,
+        "yuz_orani": 1.0,
+        "medyan_yuz_alani": 0.011051,
+        "sabit_oran": 0.916667,
+        "min_yuz_orani": 0.8,
+        "min_yuz_alani": 0.01,
+        "mp4_sha256": "6b8c0add7525ed68bdb7e1eca4a9307d3670dddc62a0720c7e058ddeb6b05955"
+      },
+      "edit": {
+        "surum": 1,
+        "kaynak_araligi": [
+          5755.9872,
+          5775.4472
+        ],
+        "korunan_araliklar": [
+          [
+            0.0,
+            15.5841
+          ],
+          [
+            17.0441,
+            19.46
+          ]
+        ],
+        "cikarilan_sn": 1.46,
+        "altyazi_olay": 12,
+        "altyazi_kelime": 44,
+        "altyazi_boyut": 56,
+        "altyazi_azami_satir": 2,
+        "altyazi_alt_pay": 955
+      }
+    },
+    {
+      "package": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\eraycan-20261210-01a260d2\\klip-02.json",
+      "mp4": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\eraycan-20261210-01a260d2\\klip-02.mp4",
+      "vod": "01a260d2-2ae0-7b9e-b6b7-a1a9f1469f94",
+      "vod_url": "https://kick.com/eray/videos/01a260d2-2ae0-7b9e-b6b7-a1a9f1469f94",
+      "publisher": "Eraycan",
+      "source": [
+        5898.577,
+        5919.667
+      ],
+      "approved": false,
+      "video": {
+        "genislik": 1080,
+        "yukseklik": 1920,
+        "sure_sn": 18.02,
+        "ses": true,
+        "boyut_mb": 2.33,
+        "kodek": "h264",
+        "kurgu": {
+          "surum": 1,
+          "kaynak_araligi": [
+            5898.577,
+            5919.6669999999995
+          ],
+          "korunan_araliklar": [
+            [
+              0.0,
+              1.4115
+            ],
+            [
+              2.32,
+              3.861
+            ],
+            [
+              5.58,
+              9.42
+            ],
+            [
+              9.8825,
+              21.09
+            ]
+          ],
+          "cikarilan_sn": 3.09,
+          "altyazi_olay": 5,
+          "altyazi_kelime": 14,
+          "altyazi_boyut": 56,
+          "altyazi_azami_satir": 2,
+          "altyazi_alt_pay": 955
+        },
+        "ses_hizasi": {
+          "denemeler": [
+            {
+              "ofset_sn": 10.233,
+              "korelasyon": 0.99956,
+              "filtre_hz": 1500,
+              "arama_sn": 30,
+              "uc": "bas"
+            },
+            {
+              "ofset_sn": 0.0,
+              "korelasyon": 0.99949,
+              "filtre_hz": 1500,
+              "uc": "bas"
+            },
+            {
+              "ofset_sn": 0.0,
+              "korelasyon": 0.97798,
+              "filtre_hz": 1500,
+              "uc": "son"
+            }
+          ],
+          "kaydirma_sn": -10.233
+        },
+        "kamera": {
+          "surum": 2,
+          "kare": 10,
+          "kumeler": [
+            {
+              "kare": 10,
+              "oran": 1.0,
+              "cx": 0.8764,
+              "cy": 0.8729,
+              "w": 0.0266,
+              "h": 0.0621,
+              "kayma": 0.085,
+              "zaman_std": 33.9
+            }
+          ],
+          "duzen": "kamera",
+          "neden": "kucuk_kamera",
+          "yuz": [
+            0.8764,
+            0.8729,
+            0.0266,
+            0.0621
+          ],
+          "kamera_kutu": [
+            0.78317,
+            0.75921,
+            0.21683,
+            0.24079
+          ],
+          "kutu_kaynagi": "yuz",
+          "kare_oran": 1.7778,
+          "icerik_kirpma": [
+            0.0,
+            0.12601,
+            0.77016,
+            0.74799
+          ],
+          "icerik_durumu": "disarida",
+          "kamera_kirpma": [
+            0.78317,
+            0.79794,
+            0.21683,
+            0.14991
+          ]
+        }
+      },
+      "source_check": {
+        "id": "56",
+        "onay": true,
+        "neden": "'LGBTQ' cevabı ve 'Çıktı lan' tepkisi dökümde doğrudan var."
+      },
+      "jury_median": 2.0,
+      "valid_votes": 4,
+      "families": [
+        "claude",
+        "gpt",
+        "inkling",
+        "step"
+      ],
+      "votes": [
+        {
+          "family": "step",
+          "model": "nvidia/stepfun-ai/step-5-preview",
+          "score": 1,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "kimi",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "score": 2,
+          "evidence_valid": false,
+          "reason": "zaman_kesit_disinda"
+        },
+        {
+          "family": "inkling",
+          "model": "nvidia/thinkingmachines/inkling-2-small",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "claude",
+          "model": "claude/claude-haiku-5-5",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "gpt",
+          "model": "codex/gpt-6.1-terra",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "nemotron",
+          "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "score": 0,
+          "evidence_valid": false,
+          "reason": "zaman_kesit_disinda"
+        }
+      ],
+      "camera": {
+        "surum": 2,
+        "onay": true,
+        "neden": "gorunur",
+        "ayrinti": null,
+        "duzen": "kamera",
+        "duzen_nedeni": "kucuk_kamera",
+        "ornek_araligi_sn": 0.5,
+        "kare": 36,
+        "yuzlu_kare": 36,
+        "yuz_orani": 1.0,
+        "medyan_yuz_alani": 0.010646,
+        "sabit_oran": 1.0,
+        "min_yuz_orani": 0.8,
+        "min_yuz_alani": 0.01,
+        "mp4_sha256": "3eb6093e7643af7b93bb4a36a7778089f87443276baf86e8953f8ca340c9cf25"
+      },
+      "edit": {
+        "surum": 1,
+        "kaynak_araligi": [
+          5898.577,
+          5919.6669999999995
+        ],
+        "korunan_araliklar": [
+          [
+            0.0,
+            1.4115
+          ],
+          [
+            2.32,
+            3.861
+          ],
+          [
+            5.58,
+            9.42
+          ],
+          [
+            9.8825,
+            21.09
+          ]
+        ],
+        "cikarilan_sn": 3.09,
+        "altyazi_olay": 5,
+        "altyazi_kelime": 14,
+        "altyazi_boyut": 56,
+        "altyazi_azami_satir": 2,
+        "altyazi_alt_pay": 955
+      }
+    },
+    {
+      "package": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\eraycan-20261210-01a260d2\\klip-04.json",
+      "mp4": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\eraycan-20261210-01a260d2\\klip-04.mp4",
+      "vod": "01a260d2-2ae0-7b9e-b6b7-a1a9f1469f94",
+      "vod_url": "https://kick.com/eray/videos/01a260d2-2ae0-7b9e-b6b7-a1a9f1469f94",
+      "publisher": "Eraycan",
+      "source": [
+        6868.106,
+        6890.876
+      ],
+      "approved": true,
+      "video": {
+        "genislik": 1080,
+        "yukseklik": 1920,
+        "sure_sn": 21.76,
+        "ses": true,
+        "boyut_mb": 3.76,
+        "kodek": "h264",
+        "kurgu": {
+          "surum": 1,
+          "kaynak_araligi": [
+            6868.1063,
+            6890.8763
+          ],
+          "korunan_araliklar": [
+            [
+              0.0,
+              0.9575
+            ],
+            [
+              1.98,
+              22.77
+            ]
+          ],
+          "cikarilan_sn": 1.0225,
+          "altyazi_olay": 9,
+          "altyazi_kelime": 48,
+          "altyazi_boyut": 56,
+          "altyazi_azami_satir": 2,
+          "altyazi_alt_pay": 955
+        },
+        "ses_hizasi": {
+          "denemeler": [
+            {
+              "ofset_sn": 10.778,
+              "korelasyon": 0.99805,
+              "filtre_hz": 1500,
+              "arama_sn": 30,
+              "uc": "bas"
+            },
+            {
+              "ofset_sn": -0.5343,
+              "korelasyon": 0.93271,
+              "filtre_hz": 1500,
+              "uc": "bas"
+            },
+            {
+              "ofset_sn": -0.0003,
+              "korelasyon": 0.9326,
+              "filtre_hz": 1500,
+              "uc": "bas"
+            },
+            {
+              "ofset_sn": -0.011,
+              "korelasyon": 0.98307,
+              "filtre_hz": 1500,
+              "uc": "son"
+            }
+          ],
+          "kaydirma_sn": -10.2437
+        },
+        "kamera": {
+          "surum": 2,
+          "kare": 10,
+          "kumeler": [
+            {
+              "kare": 10,
+              "oran": 1.0,
+              "cx": 0.8862,
+              "cy": 0.8728,
+              "w": 0.0261,
+              "h": 0.0597,
+              "kayma": 0.061,
+              "zaman_std": 29.34
+            },
+            {
+              "kare": 3,
+              "oran": 0.3,
+              "cx": 0.4345,
+              "cy": 0.3975,
+              "w": 0.0566,
+              "h": 0.1175,
+              "kayma": 0.036,
+              "zaman_std": 88.34
+            }
+          ],
+          "duzen": "kamera",
+          "neden": "kucuk_kamera",
+          "yuz": [
+            0.8862,
+            0.8728,
+            0.0261,
+            0.0597
+          ],
+          "kamera_kutu": [
+            0.79502,
+            0.76162,
+            0.20498,
+            0.23838
+          ],
+          "kutu_kaynagi": "yuz",
+          "kare_oran": 1.7778,
+          "icerik_kirpma": [
+            0.0,
+            0.11991,
+            0.78272,
+            0.76019
+          ],
+          "icerik_durumu": "disarida",
+          "kamera_kirpma": [
+            0.79502,
+            0.80194,
+            0.20498,
+            0.14172
+          ]
+        }
+      },
+      "source_check": {
+        "id": "61",
+        "onay": true,
+        "neden": "Dökümde 'İsimden meslek bilir artık kuduruk abim' cümlesi geçiyor ve gerekçede bu cümleyle meslek tahmininin ifade edildiği belirtiliyor."
+      },
+      "jury_median": 4.0,
+      "valid_votes": 4,
+      "families": [
+        "claude",
+        "gpt",
+        "inkling",
+        "nemotron"
+      ],
+      "votes": [
+        {
+          "family": "step",
+          "model": "nvidia/stepfun-ai/step-5-preview",
+          "score": 2,
+          "evidence_valid": false,
+          "reason": "zaman_kesit_disinda"
+        },
+        {
+          "family": "kimi",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "score": 2,
+          "evidence_valid": false,
+          "reason": "zaman_kesit_disinda"
+        },
+        {
+          "family": "inkling",
+          "model": "nvidia/thinkingmachines/inkling-2-small",
+          "score": 4,
+          "evidence_valid": true,
+          "reason": "kanitli"
+        },
+        {
+          "family": "claude",
+          "model": "claude/claude-haiku-5-5",
+          "score": 4,
+          "evidence_valid": true,
+          "reason": "kanitli"
+        },
+        {
+          "family": "gpt",
+          "model": "codex/gpt-6.1-terra",
+          "score": 4,
+          "evidence_valid": true,
+          "reason": "kanitli"
+        },
+        {
+          "family": "nemotron",
+          "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        }
+      ],
+      "camera": {
+        "surum": 2,
+        "onay": true,
+        "neden": "gorunur",
+        "ayrinti": null,
+        "duzen": "kamera",
+        "duzen_nedeni": "kucuk_kamera",
+        "ornek_araligi_sn": 0.5,
+        "kare": 43,
+        "yuzlu_kare": 43,
+        "yuz_orani": 1.0,
+        "medyan_yuz_alani": 0.012304,
+        "sabit_oran": 1.0,
+        "min_yuz_orani": 0.8,
+        "min_yuz_alani": 0.01,
+        "mp4_sha256": "fb79f3deb936d62dbd61137a4ed59911c638d002a63e21517cb911325c1a313c"
+      },
+      "edit": {
+        "surum": 1,
+        "kaynak_araligi": [
+          6868.1063,
+          6890.8763
+        ],
+        "korunan_araliklar": [
+          [
+            0.0,
+            0.9575
+          ],
+          [
+            1.98,
+            22.77
+          ]
+        ],
+        "cikarilan_sn": 1.0225,
+        "altyazi_olay": 9,
+        "altyazi_kelime": 48,
+        "altyazi_boyut": 56,
+        "altyazi_azami_satir": 2,
+        "altyazi_alt_pay": 955
+      }
+    },
+    {
+      "package": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\eraycan-20261210-01a260d2\\klip-06.json",
+      "mp4": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\eraycan-20261210-01a260d2\\klip-06.mp4",
+      "vod": "01a260d2-2ae0-7b9e-b6b7-a1a9f1469f94",
+      "vod_url": "https://kick.com/eray/videos/01a260d2-2ae0-7b9e-b6b7-a1a9f1469f94",
+      "publisher": "Eraycan",
+      "source": [
+        12435.33,
+        12454.09
+      ],
+      "approved": true,
+      "video": {
+        "genislik": 1080,
+        "yukseklik": 1920,
+        "sure_sn": 18.77,
+        "ses": true,
+        "boyut_mb": 11.03,
+        "kodek": "h264",
+        "kurgu": {
+          "surum": 1,
+          "kaynak_araligi": [
+            12435.33,
+            12454.09
+          ],
+          "korunan_araliklar": [
+            [
+              0.0,
+              18.76
+            ]
+          ],
+          "cikarilan_sn": 0.0,
+          "altyazi_olay": 12,
+          "altyazi_kelime": 44,
+          "altyazi_boyut": 56,
+          "altyazi_azami_satir": 2,
+          "altyazi_alt_pay": 955
+        },
+        "ses_hizasi": {
+          "denemeler": [
+            {
+              "ofset_sn": 0.0427,
+              "korelasyon": 0.9972,
+              "filtre_hz": 1500,
+              "uc": "bas"
+            },
+            {
+              "ofset_sn": 0.0427,
+              "korelasyon": 0.97041,
+              "filtre_hz": 1500,
+              "uc": "son"
+            }
+          ],
+          "kaydirma_sn": 0.0
+        },
+        "kamera": {
+          "surum": 2,
+          "kare": 10,
+          "kumeler": [
+            {
+              "kare": 10,
+              "oran": 1.0,
+              "cx": 0.1203,
+              "cy": 0.3763,
+              "w": 0.0278,
+              "h": 0.0635,
+              "kayma": 0.064,
+              "zaman_std": 27.34
+            },
+            {
+              "kare": 1,
+              "oran": 0.1,
+              "cx": 0.3984,
+              "cy": 0.4451,
+              "w": 0.0162,
+              "h": 0.0335,
+              "kayma": 0.0,
+              "zaman_std": 44.46
+            }
+          ],
+          "duzen": "kamera",
+          "neden": "kucuk_kamera",
+          "yuz": [
+            0.1203,
+            0.3763,
+            0.0278,
+            0.0635
+          ],
+          "kamera_kutu": [
+            0.0,
+            0.25775,
+            0.21755,
+            0.24696
+          ],
+          "kutu_kaynagi": "yuz",
+          "kare_oran": 1.7778,
+          "icerik_kirpma": [
+            0.2306,
+            0.12638,
+            0.7694,
+            0.74725
+          ],
+          "icerik_durumu": "disarida",
+          "kamera_kirpma": [
+            0.0,
+            0.3011,
+            0.21755,
+            0.15041
+          ]
+        },
+        "aciklama_yazisi": {
+          "metin": "Eray sinirleniyor",
+          "satirlar": [
+            "Eray sinirleniyor"
+          ],
+          "boyut": 78,
+          "y": [
+            288
+          ],
+          "stil": "B",
+          "yazi_tipi": "Anton-Regular.ttf"
+        }
+      },
+      "source_check": {
+        "id": "88",
+        "onay": true,
+        "neden": "Dökümde eski isim 'Yeti' ve arkadaşların şaşkınlığı doğrudan geçiyor."
+      },
+      "jury_median": 4.0,
+      "valid_votes": 4,
+      "families": [
+        "claude",
+        "gpt",
+        "inkling",
+        "step"
+      ],
+      "votes": [
+        {
+          "family": "step",
+          "model": "nvidia/stepfun-ai/step-5-preview",
+          "score": 5,
+          "evidence_valid": true,
+          "reason": "kanitli"
+        },
+        {
+          "family": "inkling",
+          "model": "nvidia/thinkingmachines/inkling-2-small",
+          "score": 4,
+          "evidence_valid": true,
+          "reason": "kanitli"
+        },
+        {
+          "family": "kimi",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "score": 2,
+          "evidence_valid": false,
+          "reason": "zaman_kesit_disinda"
+        },
+        {
+          "family": "claude",
+          "model": "claude/claude-haiku-5-5",
+          "score": 4,
+          "evidence_valid": true,
+          "reason": "kanitli"
+        },
+        {
+          "family": "gpt",
+          "model": "codex/gpt-6.1-terra",
+          "score": 3,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "nemotron",
+          "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "score": 2,
+          "evidence_valid": false,
+          "reason": "zaman_kesit_disinda"
+        }
+      ],
+      "camera": {
+        "surum": 2,
+        "onay": true,
+        "neden": "gorunur",
+        "ayrinti": null,
+        "duzen": "kamera",
+        "duzen_nedeni": "kucuk_kamera",
+        "ornek_araligi_sn": 0.5,
+        "kare": 38,
+        "yuzlu_kare": 38,
+        "yuz_orani": 1.0,
+        "medyan_yuz_alani": 0.011278,
+        "sabit_oran": 1.0,
+        "min_yuz_orani": 0.8,
+        "min_yuz_alani": 0.01,
+        "mp4_sha256": "8019182ab4b14e47b997ba4ff4143372af1f21a75ed784732bb49f1dd85f501f"
+      },
+      "edit": {
+        "surum": 1,
+        "kaynak_araligi": [
+          12435.33,
+          12454.09
+        ],
+        "korunan_araliklar": [
+          [
+            0.0,
+            18.76
+          ]
+        ],
+        "cikarilan_sn": 0.0,
+        "altyazi_olay": 12,
+        "altyazi_kelime": 44,
+        "altyazi_boyut": 56,
+        "altyazi_azami_satir": 2,
+        "altyazi_alt_pay": 955
+      }
+    },
+    {
+      "package": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\jahrein-20261210-01a2618f\\klip-01.json",
+      "mp4": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\jahrein-20261210-01a2618f\\klip-01.mp4",
+      "vod": "01a2618f-0688-7540-9d99-8a77853d98b6",
+      "vod_url": "https://kick.com/jahrein/videos/01a2618f-0688-7540-9d99-8a77853d98b6",
+      "publisher": "Jahrein",
+      "source": [
+        3039.04,
+        3061.41
+      ],
+      "approved": false,
+      "video": {
+        "genislik": 1080,
+        "yukseklik": 1920,
+        "sure_sn": 22.37,
+        "ses": true,
+        "boyut_mb": 4.02,
+        "kodek": "h264",
+        "kurgu": {
+          "surum": 1,
+          "kaynak_araligi": [
+            3039.04,
+            3061.41
+          ],
+          "korunan_araliklar": [
+            [
+              0.0,
+              22.37
+            ]
+          ],
+          "cikarilan_sn": 0.0,
+          "altyazi_olay": 10,
+          "altyazi_kelime": 24,
+          "altyazi_boyut": 56,
+          "altyazi_azami_satir": 2,
+          "altyazi_alt_pay": 340
+        },
+        "kamera": {
+          "surum": 1,
+          "kare": 10,
+          "kumeler": [
+            {
+              "kare": 10,
+              "oran": 1.0,
+              "cx": 0.9643,
+              "cy": 0.5934,
+              "w": 0.0562,
+              "h": 0.1192,
+              "kayma": 0.0,
+              "zaman_std": 0.5
+            },
+            {
+              "kare": 10,
+              "oran": 1.0,
+              "cx": 0.4045,
+              "cy": 0.3629,
+              "w": 0.0941,
+              "h": 0.2009,
+              "kayma": 0.002,
+              "zaman_std": 0.2
+            },
+            {
+              "kare": 10,
+              "oran": 1.0,
+              "cx": 0.0907,
+              "cy": 0.7156,
+              "w": 0.0248,
+              "h": 0.0581,
+              "kayma": 0.015,
+              "zaman_std": 1.65
+            },
+            {
+              "kare": 6,
+              "oran": 0.6,
+              "cx": 0.5415,
+              "cy": 0.5699,
+              "w": 0.2587,
+              "h": 0.6617,
+              "kayma": 0.0,
+              "zaman_std": 0.18
+            }
+          ],
+          "duzen": "kamera",
+          "neden": "elle_kutu",
+          "yuz": [
+            0.09069585114717484,
+            0.7155744524355288,
+            0.024810569087664287,
+            0.0581311685067636
+          ],
+          "kamera_kutu": [
+            0.0,
+            0.56,
+            0.22,
+            0.44
+          ],
+          "kutu_kaynagi": "elle",
+          "kare_oran": 1.7778,
+          "icerik_kirpma": [
+            0.2332,
+            0.12764,
+            0.7668,
+            0.74472
+          ],
+          "icerik_durumu": "disarida",
+          "kamera_kirpma": [
+            0.0,
+            0.63952,
+            0.22,
+            0.1521
+          ]
+        }
+      },
+      "source_check": {
+        "id": "34",
+        "onay": true,
+        "neden": "Dökümde 'Adam baltayla doğuruyor', 'Adam nasıl ölmüyor' ifadeleriyle somut bir eylem ve beklenmedik sonuç açıkça belirtiliyor."
+      },
+      "jury_median": 2,
+      "valid_votes": 5,
+      "families": [
+        "claude",
+        "gpt",
+        "inkling",
+        "kimi",
+        "nemotron"
+      ],
+      "votes": [
+        {
+          "family": "step",
+          "model": "nvidia/stepfun-ai/step-5-preview",
+          "score": null,
+          "evidence_valid": false,
+          "reason": "cagri_hatasi"
+        },
+        {
+          "family": "inkling",
+          "model": "nvidia/thinkingmachines/inkling-2-small",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "kimi",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "score": 3,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "claude",
+          "model": "claude/claude-haiku-5-5",
+          "score": 5,
+          "evidence_valid": true,
+          "reason": "kanitli"
+        },
+        {
+          "family": "gpt",
+          "model": "codex/gpt-6.1-terra",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "nemotron",
+          "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        }
+      ],
+      "camera": {
+        "surum": 2,
+        "onay": true,
+        "neden": "gorunur",
+        "ayrinti": null,
+        "duzen": "kamera",
+        "duzen_nedeni": "elle_kutu",
+        "ornek_araligi_sn": 0.5,
+        "kare": 45,
+        "yuzlu_kare": 45,
+        "yuz_orani": 1.0,
+        "medyan_yuz_alani": 0.013802,
+        "sabit_oran": 1.0,
+        "min_yuz_orani": 0.8,
+        "min_yuz_alani": 0.01,
+        "mp4_sha256": "8c5d9c56274ca47fd1b606668f2432b887d0f0ca8b2fe678ded44df3ecadca15"
+      },
+      "edit": {
+        "surum": 1,
+        "kaynak_araligi": [
+          3039.04,
+          3061.41
+        ],
+        "korunan_araliklar": [
+          [
+            0.0,
+            22.37
+          ]
+        ],
+        "cikarilan_sn": 0.0,
+        "altyazi_olay": 10,
+        "altyazi_kelime": 24,
+        "altyazi_boyut": 56,
+        "altyazi_azami_satir": 2,
+        "altyazi_alt_pay": 340
+      }
+    },
+    {
+      "package": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\jahrein-20261210-01a2618f\\klip-02.json",
+      "mp4": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\jahrein-20261210-01a2618f\\klip-02.mp4",
+      "vod": "01a2618f-0688-7540-9d99-8a77853d98b6",
+      "vod_url": "https://kick.com/jahrein/videos/01a2618f-0688-7540-9d99-8a77853d98b6",
+      "publisher": "Jahrein",
+      "source": [
+        11985.31,
+        12004.5
+      ],
+      "approved": true,
+      "video": {
+        "genislik": 1080,
+        "yukseklik": 1920,
+        "sure_sn": 19.2,
+        "ses": true,
+        "boyut_mb": 6.89,
+        "kodek": "h264",
+        "kurgu": {
+          "surum": 1,
+          "kaynak_araligi": [
+            11985.31,
+            12004.5
+          ],
+          "korunan_araliklar": [
+            [
+              0.0,
+              19.19
+            ]
+          ],
+          "cikarilan_sn": 0.0,
+          "altyazi_olay": 9,
+          "altyazi_kelime": 34,
+          "altyazi_boyut": 56,
+          "altyazi_azami_satir": 2,
+          "altyazi_alt_pay": 955
+        },
+        "kamera": {
+          "surum": 2,
+          "kare": 10,
+          "kumeler": [
+            {
+              "kare": 10,
+              "oran": 1.0,
+              "cx": 0.9644,
+              "cy": 0.5923,
+              "w": 0.0541,
+              "h": 0.1161,
+              "kayma": 0.01,
+              "zaman_std": 2.22
+            },
+            {
+              "kare": 10,
+              "oran": 1.0,
+              "cx": 0.0954,
+              "cy": 0.7122,
+              "w": 0.0315,
+              "h": 0.0753,
+              "kayma": 0.017,
+              "zaman_std": 5.64
+            },
+            {
+              "kare": 8,
+              "oran": 0.8,
+              "cx": 0.5267,
+              "cy": 0.3783,
+              "w": 0.1519,
+              "h": 0.3928,
+              "kayma": 0.288,
+              "zaman_std": 40.55
+            },
+            {
+              "kare": 1,
+              "oran": 0.1,
+              "cx": 0.3684,
+              "cy": 0.6154,
+              "w": 0.0331,
+              "h": 0.0865,
+              "kayma": 0.0,
+              "zaman_std": 30.93
+            }
+          ],
+          "duzen": "kamera",
+          "neden": "elle_kutu",
+          "yuz": [
+            0.09535609523455302,
+            0.7122371987943297,
+            0.03154254198074341,
+            0.07527478324042426
+          ],
+          "kamera_kutu": [
+            0.0,
+            0.56,
+            0.22,
+            0.44
+          ],
+          "kutu_kaynagi": "elle",
+          "kare_oran": 1.7778,
+          "icerik_kirpma": [
+            0.2332,
+            0.12764,
+            0.7668,
+            0.74472
+          ],
+          "icerik_durumu": "disarida",
+          "kamera_kirpma": [
+            0.0,
+            0.63619,
+            0.22,
+            0.1521
+          ]
+        }
+      },
+      "source_check": {
+        "id": "59",
+        "onay": true,
+        "neden": "Hırsızlık haberi okunması ve 'Amına koyduğumun topuna bak' tepkisi dökümde doğrudan mevcut."
+      },
+      "jury_median": 4.5,
+      "valid_votes": 6,
+      "families": [
+        "claude",
+        "gpt",
+        "inkling",
+        "kimi",
+        "nemotron",
+        "step"
+      ],
+      "votes": [
+        {
+          "family": "inkling",
+          "model": "nvidia/thinkingmachines/inkling-2-small",
+          "score": 4,
+          "evidence_valid": true,
+          "reason": "kanitli"
+        },
+        {
+          "family": "kimi",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "score": 5,
+          "evidence_valid": true,
+          "reason": "kanitli"
+        },
+        {
+          "family": "claude",
+          "model": "claude/claude-haiku-5-5",
+          "score": 5,
+          "evidence_valid": true,
+          "reason": "kanitli"
+        },
+        {
+          "family": "gpt",
+          "model": "codex/gpt-6.1-terra",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "nemotron",
+          "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "step",
+          "model": "nvidia/stepfun-ai/step-5-preview",
+          "score": 5,
+          "evidence_valid": true,
+          "reason": "kanitli"
+        }
+      ],
+      "camera": {
+        "surum": 2,
+        "onay": true,
+        "neden": "gorunur",
+        "ayrinti": null,
+        "duzen": "kamera",
+        "duzen_nedeni": "elle_kutu",
+        "ornek_araligi_sn": 0.5,
+        "kare": 38,
+        "yuzlu_kare": 38,
+        "yuz_orani": 1.0,
+        "medyan_yuz_alani": 0.016197,
+        "sabit_oran": 1.0,
+        "min_yuz_orani": 0.8,
+        "min_yuz_alani": 0.01,
+        "mp4_sha256": "43060363bcc8d3dae32e4fae78a3bf4cf974a536634e29a58bf4a5ba37fda3ae"
+      },
+      "edit": {
+        "surum": 1,
+        "kaynak_araligi": [
+          11985.31,
+          12004.5
+        ],
+        "korunan_araliklar": [
+          [
+            0.0,
+            19.19
+          ]
+        ],
+        "cikarilan_sn": 0.0,
+        "altyazi_olay": 9,
+        "altyazi_kelime": 34,
+        "altyazi_boyut": 56,
+        "altyazi_azami_satir": 2,
+        "altyazi_alt_pay": 955
+      }
+    },
+    {
+      "package": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\jahrein-20261210-01a2618f\\klip-03.json",
+      "mp4": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\jahrein-20261210-01a2618f\\klip-03.mp4",
+      "vod": "01a2618f-0688-7540-9d99-8a77853d98b6",
+      "vod_url": "https://kick.com/jahrein/videos/01a2618f-0688-7540-9d99-8a77853d98b6",
+      "publisher": "Jahrein",
+      "source": [
+        12399.71,
+        12418.93
+      ],
+      "approved": false,
+      "video": {
+        "genislik": 1080,
+        "yukseklik": 1920,
+        "sure_sn": 19.23,
+        "ses": true,
+        "boyut_mb": 8.89,
+        "kodek": "h264",
+        "kurgu": {
+          "surum": 1,
+          "kaynak_araligi": [
+            12399.71,
+            12418.93
+          ],
+          "korunan_araliklar": [
+            [
+              0.0,
+              19.22
+            ]
+          ],
+          "cikarilan_sn": 0.0,
+          "altyazi_olay": 13,
+          "altyazi_kelime": 39,
+          "altyazi_boyut": 56,
+          "altyazi_azami_satir": 2,
+          "altyazi_alt_pay": 340
+        },
+        "kamera": {
+          "surum": 1,
+          "kare": 10,
+          "kumeler": [
+            {
+              "kare": 10,
+              "oran": 1.0,
+              "cx": 0.9645,
+              "cy": 0.592,
+              "w": 0.0541,
+              "h": 0.1167,
+              "kayma": 0.007,
+              "zaman_std": 1.8
+            },
+            {
+              "kare": 9,
+              "oran": 0.9,
+              "cx": 0.0885,
+              "cy": 0.719,
+              "w": 0.032,
+              "h": 0.0748,
+              "kayma": 0.047,
+              "zaman_std": 27.6
+            },
+            {
+              "kare": 4,
+              "oran": 0.4,
+              "cx": 0.5941,
+              "cy": 0.3067,
+              "w": 0.1204,
+              "h": 0.2844,
+              "kayma": 0.336,
+              "zaman_std": 51.98
+            },
+            {
+              "kare": 2,
+              "oran": 0.2,
+              "cx": 0.2328,
+              "cy": 0.3503,
+              "w": 0.071,
+              "h": 0.2019,
+              "kayma": 0.442,
+              "zaman_std": 39.9
+            }
+          ],
+          "duzen": "kamera",
+          "neden": "elle_kutu",
+          "yuz": [
+            0.08849475913577609,
+            0.7190428094118221,
+            0.03198054808157461,
+            0.07477267073015127
+          ],
+          "kamera_kutu": [
+            0.0,
+            0.56,
+            0.22,
+            0.44
+          ],
+          "kutu_kaynagi": "elle",
+          "kare_oran": 1.7778,
+          "icerik_kirpma": [
+            0.2332,
+            0.12764,
+            0.7668,
+            0.74472
+          ],
+          "icerik_durumu": "disarida",
+          "kamera_kirpma": [
+            0.0,
+            0.64299,
+            0.22,
+            0.1521
+          ]
+        }
+      },
+      "source_check": {
+        "id": "60",
+        "onay": true,
+        "neden": "Yemeği hazırlamaması üzerine 'Yavşak' ve 'Lan siktiktirin' bağrıp gönderme dökümde doğrudan mevcut."
+      },
+      "jury_median": 3.5,
+      "valid_votes": 4,
+      "families": [
+        "claude",
+        "gpt",
+        "inkling",
+        "kimi"
+      ],
+      "votes": [
+        {
+          "family": "kimi",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "score": 3,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "step",
+          "model": "nvidia/stepfun-ai/step-5-preview",
+          "score": 0,
+          "evidence_valid": false,
+          "reason": "zaman_kesit_disinda"
+        },
+        {
+          "family": "inkling",
+          "model": "nvidia/thinkingmachines/inkling-2-small",
+          "score": 4,
+          "evidence_valid": true,
+          "reason": "kanitli"
+        },
+        {
+          "family": "claude",
+          "model": "claude/claude-haiku-5-5",
+          "score": 3,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "gpt",
+          "model": "codex/gpt-6.1-terra",
+          "score": 4,
+          "evidence_valid": true,
+          "reason": "kanitli"
+        },
+        {
+          "family": "nemotron",
+          "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "score": 2,
+          "evidence_valid": false,
+          "reason": "kurulum_ilk_uc_saniyede_degil"
+        }
+      ],
+      "camera": {
+        "surum": 2,
+        "onay": true,
+        "neden": "gorunur",
+        "ayrinti": null,
+        "duzen": "kamera",
+        "duzen_nedeni": "elle_kutu",
+        "ornek_araligi_sn": 0.5,
+        "kare": 38,
+        "yuzlu_kare": 38,
+        "yuz_orani": 1.0,
+        "medyan_yuz_alani": 0.016308,
+        "sabit_oran": 1.0,
+        "min_yuz_orani": 0.8,
+        "min_yuz_alani": 0.01,
+        "mp4_sha256": "d109e122011271c5d28be1d01cb8d3bf698864d4c24a64b5aaeae701c5c10789"
+      },
+      "edit": {
+        "surum": 1,
+        "kaynak_araligi": [
+          12399.71,
+          12418.93
+        ],
+        "korunan_araliklar": [
+          [
+            0.0,
+            19.22
+          ]
+        ],
+        "cikarilan_sn": 0.0,
+        "altyazi_olay": 13,
+        "altyazi_kelime": 39,
+        "altyazi_boyut": 56,
+        "altyazi_azami_satir": 2,
+        "altyazi_alt_pay": 340
+      }
+    },
+    {
+      "package": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\jahrein-20261210-01a2618f\\klip-04.json",
+      "mp4": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\jahrein-20261210-01a2618f\\klip-04.mp4",
+      "vod": "01a2618f-0688-7540-9d99-8a77853d98b6",
+      "vod_url": "https://kick.com/jahrein/videos/01a2618f-0688-7540-9d99-8a77853d98b6",
+      "publisher": "Jahrein",
+      "source": [
+        21111.67,
+        21156.31
+      ],
+      "approved": false,
+      "video": {
+        "genislik": 1080,
+        "yukseklik": 1920,
+        "sure_sn": 44.64,
+        "ses": true,
+        "boyut_mb": 19.08,
+        "kodek": "h264",
+        "kurgu": {
+          "surum": 1,
+          "kaynak_araligi": [
+            21111.67,
+            21156.31
+          ],
+          "korunan_araliklar": [
+            [
+              0.0,
+              44.64
+            ]
+          ],
+          "cikarilan_sn": 0.0,
+          "altyazi_olay": 16,
+          "altyazi_kelime": 62,
+          "altyazi_boyut": 56,
+          "altyazi_azami_satir": 2,
+          "altyazi_alt_pay": 340
+        },
+        "kamera": {
+          "surum": 1,
+          "kare": 10,
+          "kumeler": [
+            {
+              "kare": 9,
+              "oran": 0.9,
+              "cx": 0.6468,
+              "cy": 0.2572,
+              "w": 0.0724,
+              "h": 0.1729,
+              "kayma": 0.239,
+              "zaman_std": 30.63
+            },
+            {
+              "kare": 7,
+              "oran": 0.7,
+              "cx": 0.3259,
+              "cy": 0.2038,
+              "w": 0.0718,
+              "h": 0.1629,
+              "kayma": 0.143,
+              "zaman_std": 28.38
+            },
+            {
+              "kare": 7,
+              "oran": 0.7,
+              "cx": 0.0647,
+              "cy": 0.0829,
+              "w": 0.0451,
+              "h": 0.104,
+              "kayma": 0.042,
+              "zaman_std": 16.97
+            },
+            {
+              "kare": 6,
+              "oran": 0.6,
+              "cx": 0.1013,
+              "cy": 0.8782,
+              "w": 0.0392,
+              "h": 0.092,
+              "kayma": 0.102,
+              "zaman_std": 30.35
+            }
+          ],
+          "duzen": "kamera",
+          "neden": "elle_kutu",
+          "yuz": [
+            0.10129365689224668,
+            0.8782190717296836,
+            0.03922560016314189,
+            0.09197552410172827
+          ],
+          "kamera_kutu": [
+            0.0,
+            0.56,
+            0.22,
+            0.44
+          ],
+          "kutu_kaynagi": "elle",
+          "kare_oran": 1.7778,
+          "icerik_kirpma": [
+            0.2332,
+            0.12764,
+            0.7668,
+            0.74472
+          ],
+          "icerik_durumu": "disarida",
+          "kamera_kirpma": [
+            0.0,
+            0.80217,
+            0.22,
+            0.1521
+          ]
+        }
+      },
+      "source_check": {
+        "id": "83",
+        "onay": true,
+        "neden": "Dökümde Müslüm Gürses ve GTA Team karşılaştırması, 'GTA Team ayrı' ifadesi ve görüş belirtimi mevcut."
+      },
+      "jury_median": 3,
+      "valid_votes": 5,
+      "families": [
+        "claude",
+        "gpt",
+        "inkling",
+        "kimi",
+        "nemotron"
+      ],
+      "votes": [
+        {
+          "family": "step",
+          "model": "nvidia/stepfun-ai/step-5-preview",
+          "score": 2,
+          "evidence_valid": false,
+          "reason": "zaman_kesit_disinda"
+        },
+        {
+          "family": "inkling",
+          "model": "nvidia/thinkingmachines/inkling-2-small",
+          "score": 5,
+          "evidence_valid": true,
+          "reason": "kanitli"
+        },
+        {
+          "family": "kimi",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "score": 3,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "claude",
+          "model": "claude/claude-haiku-5-5",
+          "score": 4,
+          "evidence_valid": true,
+          "reason": "kanitli"
+        },
+        {
+          "family": "gpt",
+          "model": "codex/gpt-6.1-terra",
+          "score": 1,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "nemotron",
+          "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        }
+      ],
+      "camera": {
+        "surum": 2,
+        "onay": true,
+        "neden": "gorunur",
+        "ayrinti": null,
+        "duzen": "kamera",
+        "duzen_nedeni": "elle_kutu",
+        "ornek_araligi_sn": 0.5,
+        "kare": 89,
+        "yuzlu_kare": 88,
+        "yuz_orani": 0.988764,
+        "medyan_yuz_alani": 0.022605,
+        "sabit_oran": 0.977528,
+        "min_yuz_orani": 0.8,
+        "min_yuz_alani": 0.01,
+        "mp4_sha256": "d584186f5711205e602d314cf721a417b6f61545ffa7d2ed32d5c389d572e3e2"
+      },
+      "edit": {
+        "surum": 1,
+        "kaynak_araligi": [
+          21111.67,
+          21156.31
+        ],
+        "korunan_araliklar": [
+          [
+            0.0,
+            44.64
+          ]
+        ],
+        "cikarilan_sn": 0.0,
+        "altyazi_olay": 16,
+        "altyazi_kelime": 62,
+        "altyazi_boyut": 56,
+        "altyazi_azami_satir": 2,
+        "altyazi_alt_pay": 340
+      }
+    },
+    {
+      "package": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\jahrein-20261210-01a2618f\\klip-05.json",
+      "mp4": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\jahrein-20261210-01a2618f\\klip-05.mp4",
+      "vod": "01a2618f-0688-7540-9d99-8a77853d98b6",
+      "vod_url": "https://kick.com/jahrein/videos/01a2618f-0688-7540-9d99-8a77853d98b6",
+      "publisher": "Jahrein",
+      "source": [
+        28639.19,
+        28659.17
+      ],
+      "approved": false,
+      "video": {
+        "genislik": 1080,
+        "yukseklik": 1920,
+        "sure_sn": 19.43,
+        "ses": true,
+        "boyut_mb": 10.26,
+        "kodek": "h264",
+        "kurgu": {
+          "surum": 1,
+          "kaynak_araligi": [
+            28639.19,
+            28659.17
+          ],
+          "korunan_araliklar": [
+            [
+              0.0,
+              3.9264
+            ],
+            [
+              4.4867,
+              19.98
+            ]
+          ],
+          "cikarilan_sn": 0.5603,
+          "altyazi_olay": 12,
+          "altyazi_kelime": 35,
+          "altyazi_boyut": 56,
+          "altyazi_azami_satir": 2,
+          "altyazi_alt_pay": 340
+        },
+        "kamera": {
+          "surum": 1,
+          "kare": 10,
+          "kumeler": [
+            {
+              "kare": 10,
+              "oran": 1.0,
+              "cx": 0.8989,
+              "cy": 0.8875,
+              "w": 0.0254,
+              "h": 0.0546,
+              "kayma": 0.012,
+              "zaman_std": 3.86
+            },
+            {
+              "kare": 10,
+              "oran": 1.0,
+              "cx": 0.9666,
+              "cy": 0.5902,
+              "w": 0.0511,
+              "h": 0.1129,
+              "kayma": 0.005,
+              "zaman_std": 1.5
+            },
+            {
+              "kare": 10,
+              "oran": 1.0,
+              "cx": 0.0644,
+              "cy": 0.0819,
+              "w": 0.0448,
+              "h": 0.103,
+              "kayma": 0.026,
+              "zaman_std": 16.35
+            },
+            {
+              "kare": 9,
+              "oran": 0.9,
+              "cx": 0.967,
+              "cy": 0.8891,
+              "w": 0.0268,
+              "h": 0.0573,
+              "kayma": 0.015,
+              "zaman_std": 3.19
+            }
+          ],
+          "duzen": "kamera",
+          "neden": "elle_kutu",
+          "yuz": [
+            0.07297958389476494,
+            0.8952195838645652,
+            0.028794464137819078,
+            0.06346999274359809
+          ],
+          "kamera_kutu": [
+            0.0,
+            0.56,
+            0.22,
+            0.44
+          ],
+          "kutu_kaynagi": "elle",
+          "kare_oran": 1.7778,
+          "icerik_kirpma": [
+            0.2332,
+            0.12764,
+            0.7668,
+            0.74472
+          ],
+          "icerik_durumu": "disarida",
+          "kamera_kirpma": [
+            0.0,
+            0.81917,
+            0.22,
+            0.1521
+          ]
+        }
+      },
+      "source_check": {
+        "id": "97",
+        "onay": true,
+        "neden": "Dökümde '20 tane mi atıyor', 'Hakikaten sikiyim böyle', 'Amoneliyle sabitle' ifadeleri ve abonelik onaylama eylemi mevcut."
+      },
+      "jury_median": 2.0,
+      "valid_votes": 4,
+      "families": [
+        "claude",
+        "gpt",
+        "inkling",
+        "nemotron"
+      ],
+      "votes": [
+        {
+          "family": "step",
+          "model": "nvidia/stepfun-ai/step-5-preview",
+          "score": 2,
+          "evidence_valid": false,
+          "reason": "zaman_kesit_disinda"
+        },
+        {
+          "family": "inkling",
+          "model": "nvidia/thinkingmachines/inkling-2-small",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "kimi",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "score": 3,
+          "evidence_valid": false,
+          "reason": "kurulum_ilk_uc_saniyede_degil"
+        },
+        {
+          "family": "claude",
+          "model": "claude/claude-haiku-5-5",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "gpt",
+          "model": "codex/gpt-6.1-terra",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "nemotron",
+          "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        }
+      ],
+      "camera": {
+        "surum": 2,
+        "onay": true,
+        "neden": "gorunur",
+        "ayrinti": null,
+        "duzen": "kamera",
+        "duzen_nedeni": "elle_kutu",
+        "ornek_araligi_sn": 0.5,
+        "kare": 39,
+        "yuzlu_kare": 39,
+        "yuz_orani": 1.0,
+        "medyan_yuz_alani": 0.012424,
+        "sabit_oran": 1.0,
+        "min_yuz_orani": 0.8,
+        "min_yuz_alani": 0.01,
+        "mp4_sha256": "aaf1e46f20ef619ef208b32ed0ee5ad9d7a40653bfe7671f403b33f1424e07eb"
+      },
+      "edit": {
+        "surum": 1,
+        "kaynak_araligi": [
+          28639.19,
+          28659.17
+        ],
+        "korunan_araliklar": [
+          [
+            0.0,
+            3.9264
+          ],
+          [
+            4.4867,
+            19.98
+          ]
+        ],
+        "cikarilan_sn": 0.5603,
+        "altyazi_olay": 12,
+        "altyazi_kelime": 35,
+        "altyazi_boyut": 56,
+        "altyazi_azami_satir": 2,
+        "altyazi_alt_pay": 340
+      }
+    },
+    {
+      "package": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\jahrein-20261210-01a2618f\\klip-06.json",
+      "mp4": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\jahrein-20261210-01a2618f\\klip-06.mp4",
+      "vod": "01a2618f-0688-7540-9d99-8a77853d98b6",
+      "vod_url": "https://kick.com/jahrein/videos/01a2618f-0688-7540-9d99-8a77853d98b6",
+      "publisher": "Jahrein",
+      "source": [
+        29188.83,
+        29212.89
+      ],
+      "approved": false,
+      "video": {
+        "genislik": 1080,
+        "yukseklik": 1920,
+        "sure_sn": 24.07,
+        "ses": true,
+        "boyut_mb": 13.28,
+        "kodek": "h264",
+        "kurgu": {
+          "surum": 1,
+          "kaynak_araligi": [
+            29188.83,
+            29212.89
+          ],
+          "korunan_araliklar": [
+            [
+              0.0,
+              24.06
+            ]
+          ],
+          "cikarilan_sn": 0.0,
+          "altyazi_olay": 8,
+          "altyazi_kelime": 22,
+          "altyazi_boyut": 56,
+          "altyazi_azami_satir": 2,
+          "altyazi_alt_pay": 340
+        },
+        "kamera": {
+          "surum": 1,
+          "kare": 10,
+          "kumeler": [
+            {
+              "kare": 10,
+              "oran": 1.0,
+              "cx": 0.9006,
+              "cy": 0.295,
+              "w": 0.0297,
+              "h": 0.067,
+              "kayma": 0.153,
+              "zaman_std": 46.21
+            },
+            {
+              "kare": 8,
+              "oran": 0.8,
+              "cx": 0.9674,
+              "cy": 0.59,
+              "w": 0.0507,
+              "h": 0.1116,
+              "kayma": 0.005,
+              "zaman_std": 1.98
+            },
+            {
+              "kare": 7,
+              "oran": 0.7,
+              "cx": 0.0646,
+              "cy": 0.0824,
+              "w": 0.0445,
+              "h": 0.1029,
+              "kayma": 0.04,
+              "zaman_std": 17.18
+            },
+            {
+              "kare": 4,
+              "oran": 0.4,
+              "cx": 0.899,
+              "cy": 0.8882,
+              "w": 0.0258,
+              "h": 0.0555,
+              "kayma": 0.017,
+              "zaman_std": 7.54
+            }
+          ],
+          "duzen": "kamera",
+          "neden": "elle_kutu",
+          "yuz": null,
+          "kamera_kutu": [
+            0.0,
+            0.56,
+            0.22,
+            0.44
+          ],
+          "kutu_kaynagi": "elle",
+          "kare_oran": 1.7778,
+          "icerik_kirpma": [
+            0.2332,
+            0.12764,
+            0.7668,
+            0.74472
+          ],
+          "icerik_durumu": "disarida",
+          "kamera_kirpma": [
+            0.0,
+            0.70395,
+            0.22,
+            0.1521
+          ]
+        }
+      },
+      "source_check": {
+        "id": "101",
+        "onay": true,
+        "neden": "Dökümde GTA 6, Süper Mario, 'Ne alakası yok ya' ve 'Oğlum ne alaka?' ifadeleri mevcut."
+      },
+      "jury_median": 2,
+      "valid_votes": 5,
+      "families": [
+        "claude",
+        "gpt",
+        "inkling",
+        "nemotron",
+        "step"
+      ],
+      "votes": [
+        {
+          "family": "kimi",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "score": 1,
+          "evidence_valid": false,
+          "reason": "zaman_kesit_disinda"
+        },
+        {
+          "family": "step",
+          "model": "nvidia/stepfun-ai/step-5-preview",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "inkling",
+          "model": "nvidia/thinkingmachines/inkling-2-small",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "claude",
+          "model": "claude/claude-haiku-5-5",
+          "score": 4,
+          "evidence_valid": true,
+          "reason": "kanitli"
+        },
+        {
+          "family": "gpt",
+          "model": "codex/gpt-6.1-terra",
+          "score": 1,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        },
+        {
+          "family": "nemotron",
+          "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "score": 2,
+          "evidence_valid": true,
+          "reason": "komedi_puani_dusuk"
+        }
+      ],
+      "camera": {
+        "surum": 2,
+        "onay": true,
+        "neden": "gorunur",
+        "ayrinti": null,
+        "duzen": "kamera",
+        "duzen_nedeni": "elle_kutu",
+        "ornek_araligi_sn": 0.5,
+        "kare": 48,
+        "yuzlu_kare": 46,
+        "yuz_orani": 0.958333,
+        "medyan_yuz_alani": 0.010685,
+        "sabit_oran": 0.9375,
+        "min_yuz_orani": 0.8,
+        "min_yuz_alani": 0.01,
+        "mp4_sha256": "10ddaaf993604763a5b0b48c1c288d39313eff151a593a3181fd55ef6d970062"
+      },
+      "edit": {
+        "surum": 1,
+        "kaynak_araligi": [
+          29188.83,
+          29212.89
+        ],
+        "korunan_araliklar": [
+          [
+            0.0,
+            24.06
+          ]
+        ],
+        "cikarilan_sn": 0.0,
+        "altyazi_olay": 8,
+        "altyazi_kelime": 22,
+        "altyazi_boyut": 56,
+        "altyazi_azami_satir": 2,
+        "altyazi_alt_pay": 340
+      }
+    }
+  ],
+  "approved_camera_visible": 3,
+  "test_result": {
+    "basamaklar": [
+      {
+        "ad": "syntax",
+        "durum": "PASS",
+        "cikis_kodu": 0,
+        "sure_sn": 0.141,
+        "zaman_asimi": false,
+        "zorunlu": true,
+        "komut": [
+          "py",
+          "-3",
+          "-m",
+          "compileall",
+          "-q",
+          "tools/klip_konusma.py",
+          "tools/klip_kurgu.py",
+          "tools/klip_kamera.py",
+          "tools/yayin_klip.py",
+          "tools/haber_hatti.py"
+        ],
+        "cwd": "C:\\Cihan.Ai\\03-Web\\rockstargtavi",
+        "log": "C:\\Cihan.Ai\\.scratch\\klip-test-hatti-final-v3-20261211\\syntax.log",
+        "hatalar": []
+      },
+      {
+        "ad": "clip-unittests",
+        "durum": "PASS",
+        "cikis_kodu": 0,
+        "sure_sn": 60.453,
+        "zaman_asimi": false,
+        "zorunlu": true,
+        "komut": [
+          "py",
+          "-3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-p",
+          "test_klip_*.py"
+        ],
+        "cwd": "C:\\Cihan.Ai\\03-Web\\rockstargtavi",
+        "log": "C:\\Cihan.Ai\\.scratch\\klip-test-hatti-final-v3-20261211\\clip-unittests.log",
+        "hatalar": []
+      },
+      {
+        "ad": "render-unittests",
+        "durum": "PASS",
+        "cikis_kodu": 0,
+        "sure_sn": 15.407,
+        "zaman_asimi": false,
+        "zorunlu": true,
+        "komut": [
+          "py",
+          "-3",
+          "-m",
+          "unittest",
+          "tests.test_yayin_klip"
+        ],
+        "cwd": "C:\\Cihan.Ai\\03-Web\\rockstargtavi",
+        "log": "C:\\Cihan.Ai\\.scratch\\klip-test-hatti-final-v3-20261211\\render-unittests.log",
+        "hatalar": []
+      },
+      {
+        "ad": "av-edit-integration",
+        "durum": "PASS",
+        "cikis_kodu": 0,
+        "sure_sn": 2.625,
+        "zaman_asimi": false,
+        "zorunlu": true,
+        "komut": [
+          "py",
+          "-3",
+          "C:\\Cihan.Ai\\.scratch\\kurgu-integration-20261211.py"
+        ],
+        "cwd": "C:\\Cihan.Ai\\03-Web\\rockstargtavi",
+        "log": "C:\\Cihan.Ai\\.scratch\\klip-test-hatti-final-v3-20261211\\av-edit-integration.log",
+        "hatalar": []
+      }
+    ],
+    "ozet": {
+      "gecen": 4,
+      "kalan": 0,
+      "bilinen": 0,
+      "atlanan": 0
+    },
+    "son_satir": "TEST_HATTI_SONUC gecen=4 kalan=0 bilinen=0 atlanan=0"
+  },
+  "fallback_live": [
+    {
+      "provider": "claude",
+      "seconds": 14.44,
+      "answer": [
+        [
+          {
+            "puan": 4,
+            "gerekce": "Baltayla vurulan adamın ölmemesine şaşkınlık var. Döküm yalnız şaşırmayı gösteriyor; 'abi adam baltayla doğuruyor' cümlesi ne anlama geldiği belirsiz olduğu için espri net değil.",
+            "anlasilir": true,
+            "bas_cumle": 0,
+            "son_cumle": 7,
+            "baslik": "Baltayla vurulan adamın ölmemesine şaşırılıyor.",
+            "kisa_aciklama": "Adamın baltayla vurulup ölmemesine şaşırıyor",
+            "bas_sn": 3039.39,
+            "bit_sn": 3061.06
+          }
+        ]
+      ],
+      "measurements": [
+        {
+          "model": "claude/claude-haiku-5-5",
+          "sure_sn": 14.438,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "provider": "codex",
+      "seconds": 5.22,
+      "answer": [
+        [
+          {
+            "puan": 3,
+            "gerekce": "Baltalı saldırıya şaşırıyor; tek başına belirgin bir espri veya beklenmedik sonuç yok.",
+            "anlasilir": true,
+            "bas_cumle": 0,
+            "son_cumle": 7,
+            "baslik": "Baltayla vurulan adamın ölmemesine şaşırıyor",
+            "kisa_aciklama": null,
+            "bas_sn": 3039.39,
+            "bit_sn": 3061.06
+          }
+        ]
+      ],
+      "measurements": [
+        {
+          "model": "codex/gpt-6.1-terra",
+          "sure_sn": 5.218,
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "alignment": [
+    {
+      "source_start": 5766.22,
+      "reference": {
+        "dosya": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-ses\\dokum\\kick-01a260d2-2ae0-7b9e-b6b7-a1a9f1469f94\\ses\\00d00f3c804f74a4238e.wav",
+        "bas_sn": 5685,
+        "hedef_bas_sn": 5766.22
+      },
+      "before_commit": "cf5f9fe0a4",
+      "before_search_5s": {
+        "ofset_sn": 0.578,
+        "korelasyon": 0.02924,
+        "filtre_hz": 1500
+      },
+      "after_search_adaptive": {
+        "ofset_sn": 10.428,
+        "korelasyon": 0.99949,
+        "filtre_hz": 1500,
+        "arama_sn": 30
+      }
+    },
+    {
+      "source_start": 5908.81,
+      "reference": {
+        "dosya": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-ses\\dokum\\kick-01a260d2-2ae0-7b9e-b6b7-a1a9f1469f94\\ses\\00d00f3c804f74a4238e.wav",
+        "bas_sn": 5685,
+        "hedef_bas_sn": 5908.81
+      },
+      "before_commit": "cf5f9fe0a4",
+      "before_search_5s": {
+        "ofset_sn": -2.3148,
+        "korelasyon": 0.03614,
+        "filtre_hz": 1500
+      },
+      "after_search_adaptive": {
+        "ofset_sn": 10.233,
+        "korelasyon": 0.99958,
+        "filtre_hz": 1500,
+        "arama_sn": 30
+      }
+    }
+  ],
+  "before_frame": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\jahrein-final-before.png",
+  "after_frame": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\jahrein-final-after.png",
+  "limitations": [
+    "First VOD judge windows reused successful real-call caches from interrupted attempts; source validation reran live. Do not present this as a cold-start throughput benchmark.",
+    "20-second pacing did not eliminate Ultra 429; independent fallback remains essential.",
+    "Two Eraycan clips still fail convergence and remain rejected.",
+    "No private uploads or sustained 3/day scheduler proof in this subtask.",
+    "Independent final review panel must be run by parent; child was instructed not to subdelegate.",
+    "PowerShell native-stderr redirection marked some trial wrapper sessions exit 1 on OpenCV/progress warnings. Completed JSON/MP4 results are independently validated; those wrapper exits are not reported as exit 0.",
+    "Capacity replay uses the historical cached transcripts to isolate judge capacity. The final HLS seek fix invalidates old ASR/WAV caches (version 2); first subsequent production scans must retranscribe them. Real corrected audio was validated separately at correlation 1.0 and 8 ms offset."
+  ],
+  "failed_render_attempts": [
+    {
+      "report": "eray-sonuc.json",
+      "vod": "01a260d2-2ae0-7b9e-b6b7-a1a9f1469f94",
+      "planned": [
+        6614.47,
+        6640.67
+      ],
+      "error": "konuşma sesi dört denemede hizalanmadı: [{'ofset_sn': 12.1512, 'korelasyon': 0.95188, 'filtre_hz': 1500, 'arama_sn': 30, 'uc': 'bas'}, {'ofset_sn': -0.35, 'korelasyon': 0.99958, 'filtre_hz': 1500, 'uc': 'bas'}, {'ofset_sn': -0.35, 'korelasyon': 0.99958, 'filtre_hz': 1500, 'uc': 'bas'}, {'ofset_sn': -0.35, 'korelasyon': 0.99958, 'filtre_hz': 1500, 'uc': 'bas'}]",
+      "seconds": 91.09
+    },
+    {
+      "report": "eray-sonuc.json",
+      "vod": "01a260d2-2ae0-7b9e-b6b7-a1a9f1469f94",
+      "planned": [
+        9160.13,
+        9193.75
+      ],
+      "error": "konuşma sesi dört denemede hizalanmadı: [{'ofset_sn': 10.8197, 'korelasyon': 0.99183, 'filtre_hz': 1500, 'arama_sn': 30, 'uc': 'bas'}, {'ofset_sn': 3.9848, 'korelasyon': 0.9921, 'filtre_hz': 1500, 'uc': 'bas'}, {'ofset_sn': -3.9843, 'korelasyon': 0.99453, 'filtre_hz': 1500, 'uc': 'bas'}, {'ofset_sn': 3.9848, 'korelasyon': 0.9921, 'filtre_hz': 1500, 'uc': 'bas'}]",
+      "seconds": 91.69
+    },
+    {
+      "report": "final-renders-sonuc.json",
+      "vod": "01a260d2-2ae0-7b9e-b6b7-a1a9f1469f94",
+      "planned": [
+        6614.47,
+        6640.67
+      ],
+      "error": "konuşma sesi dört denemede hizalanmadı: [{'ofset_sn': 12.1512, 'korelasyon': 0.95188, 'filtre_hz': 1500, 'arama_sn': 30, 'uc': 'bas'}, {'ofset_sn': -0.35, 'korelasyon': 0.99958, 'filtre_hz': 1500, 'uc': 'bas'}, {'ofset_sn': -0.35, 'korelasyon': 0.99958, 'filtre_hz': 1500, 'uc': 'bas'}, {'ofset_sn': -0.35, 'korelasyon': 0.99958, 'filtre_hz': 1500, 'uc': 'bas'}]"
+    },
+    {
+      "report": "final-renders-sonuc.json",
+      "vod": "01a260d2-2ae0-7b9e-b6b7-a1a9f1469f94",
+      "planned": [
+        9160.13,
+        9193.75
+      ],
+      "error": "konuşma sesi dört denemede hizalanmadı: [{'ofset_sn': 10.8197, 'korelasyon': 0.99183, 'filtre_hz': 1500, 'arama_sn': 30, 'uc': 'bas'}, {'ofset_sn': 3.9848, 'korelasyon': 0.9921, 'filtre_hz': 1500, 'uc': 'bas'}, {'ofset_sn': -3.9843, 'korelasyon': 0.99453, 'filtre_hz': 1500, 'uc': 'bas'}, {'ofset_sn': 3.9848, 'korelasyon': 0.9921, 'filtre_hz': 1500, 'uc': 'bas'}]"
+    }
+  ],
+  "fresh_paired_probe": {
+    "vod": "01a26147-3ba0-795b-b323-4602fe1413c6",
+    "cache_disabled": true,
+    "windows": 2,
+    "characters": 94593,
+    "valid_windows": 2,
+    "events": [
+      2,
+      1
+    ],
+    "models": [
+      {
+        "model": "claude/claude-haiku-5-5",
+        "sure_sn": 51.641,
+        "ok": true
+      }
+    ],
+    "seconds": 51.657
+  },
+  "private_selection_dry_run": {
+    "kind": "isolated in-memory automatic approval; no upload, no production manifest mutation",
+    "input_approved": 3,
+    "selected": 3,
+    "packages": [
+      "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\jahrein-20261210-01a2618f\\klip-02.json",
+      "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\eraycan-20261210-01a260d2\\klip-04.json",
+      "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\cikti\\eraycan-20261210-01a260d2\\klip-06.json"
+    ],
+    "notes": [],
+    "thresholds": {
+      "otomatik_min_konusma_puani": 4,
+      "otomatik_min_sohbet_puani": 0,
+      "gizli_gunluk_en_fazla": 6,
+      "gizli_calisma_basina_en_fazla": 3
+    },
+    "private_approvals": 3
+  },
+  "implementation_commit": "0eff7b28210d330f86a6a8b8ab0e488641648f6a",
+  "alignment_fix_commit": "00437750d0e9ec2fab0ea398a4084d8728ce2e61",
+  "audio_timeline_integration_commit": "590db1cc02eb74711234f221023a11856403d7cf",
+  "alignment_root_cause": {
+    "rendition-clocks.json": {
+      "old_analysis_t0_epoch": 1796920711,
+      "renditions": [
+        {
+          "role": "low_asr",
+          "first_pdt": "2026-12-10T16:38:31.507Z",
+          "first_epoch": 1796920711.507,
+          "segments": 2174,
+          "discontinuities": 0,
+          "near_5766": [
+            {
+              "bas": 5762.217,
+              "bit": 5774.717,
+              "sure": 12.5,
+              "kesinti": false
+            }
+          ]
+        },
+        {
+          "role": "high_render",
+          "first_pdt": "2026-12-10T16:38:31.507Z",
+          "first_epoch": 1796920711.507,
+          "segments": 2174,
+          "discontinuities": 0,
+          "near_5766": [
+            {
+              "bas": 5762.217,
+              "bit": 5774.717,
+              "sure": 12.5,
+              "kesinti": false
+            }
+          ]
+        }
+      ],
+      "first_pdt_delta_low_minus_high": 0.0
+    },
+    "segment-packet-durations.json": [
+      {
+        "playlist_start": 5674.717,
+        "playlist_duration": 12.5,
+        "format": {
+          "start_time": "5738.916000",
+          "duration": "12.500333"
+        },
+        "streams": [
+          {
+            "codec_type": "audio",
+            "start_time": "5738.923333",
+            "duration": "12.480000"
+          },
+          {
+            "codec_type": "video",
+            "start_time": "5738.916000",
+            "duration": "12.500333"
+          },
+          {
+            "codec_type": "data",
+            "start_time": "5738.916000",
+            "duration": "8.333000"
+          }
+        ]
+      },
+      {
+        "playlist_start": 5687.217,
+        "playlist_duration": 12.5,
+        "format": {
+          "start_time": "5751.416000",
+          "duration": "12.500333"
+        },
+        "streams": [
+          {
+            "codec_type": "audio",
+            "start_time": "5751.424667",
+            "duration": "12.458667"
+          },
+          {
+            "codec_type": "video",
+            "start_time": "5751.416000",
+            "duration": "12.500333"
+          },
+          {
+            "codec_type": "data",
+            "start_time": "5751.416000",
+            "duration": "8.333000"
+          }
+        ]
+      },
+      {
+        "playlist_start": 5699.717,
+        "playlist_duration": 12.5,
+        "format": {
+          "start_time": "5763.916000",
+          "duration": "12.500333"
+        },
+        "streams": [
+          {
+            "codec_type": "audio",
+            "start_time": "5763.926000",
+            "duration": "12.458667"
+          },
+          {
+            "codec_type": "video",
+            "start_time": "5763.916000",
+            "duration": "12.500333"
+          },
+          {
+            "codec_type": "data",
+            "start_time": "5763.916000",
+            "duration": "8.333000"
+          }
+        ]
+      },
+      {
+        "playlist_start": 5712.217,
+        "playlist_duration": 12.5,
+        "format": {
+          "start_time": "5776.416000",
+          "duration": "12.500333"
+        },
+        "streams": [
+          {
+            "codec_type": "audio",
+            "start_time": "5776.427333",
+            "duration": "12.458667"
+          },
+          {
+            "codec_type": "video",
+            "start_time": "5776.416000",
+            "duration": "12.500333"
+          },
+          {
+            "codec_type": "data",
+            "start_time": "5776.416000",
+            "duration": "8.333000"
+          }
+        ]
+      },
+      {
+        "playlist_start": 5724.717,
+        "playlist_duration": 12.5,
+        "format": {
+          "start_time": "5788.916000",
+          "duration": "12.500333"
+        },
+        "streams": [
+          {
+            "codec_type": "audio",
+            "start_time": "5788.928667",
+            "duration": "12.458667"
+          },
+          {
+            "codec_type": "video",
+            "start_time": "5788.916000",
+            "duration": "12.500333"
+          },
+          {
+            "codec_type": "data",
+            "start_time": "5788.916000",
+            "duration": "8.333000"
+          }
+        ]
+      },
+      {
+        "playlist_start": 5737.217,
+        "playlist_duration": 12.5,
+        "format": {
+          "start_time": "5801.416000",
+          "duration": "12.500333"
+        },
+        "streams": [
+          {
+            "codec_type": "audio",
+            "start_time": "5801.430000",
+            "duration": "12.458667"
+          },
+          {
+            "codec_type": "video",
+            "start_time": "5801.416000",
+            "duration": "12.500333"
+          },
+          {
+            "codec_type": "data",
+            "start_time": "5801.416000",
+            "duration": "8.333000"
+          }
+        ]
+      },
+      {
+        "playlist_start": 5749.717,
+        "playlist_duration": 12.5,
+        "format": {
+          "start_time": "5813.916000",
+          "duration": "12.500333"
+        },
+        "streams": [
+          {
+            "codec_type": "audio",
+            "start_time": "5813.931333",
+            "duration": "12.458667"
+          },
+          {
+            "codec_type": "video",
+            "start_time": "5813.916000",
+            "duration": "12.500333"
+          },
+          {
+            "codec_type": "data",
+            "start_time": "5813.916000",
+            "duration": "8.333000"
+          }
+        ]
+      },
+      {
+        "playlist_start": 5762.217,
+        "playlist_duration": 12.5,
+        "format": {
+          "start_time": "5826.416000",
+          "duration": "12.500333"
+        },
+        "streams": [
+          {
+            "codec_type": "audio",
+            "start_time": "5826.432667",
+            "duration": "12.458667"
+          },
+          {
+            "codec_type": "video",
+            "start_time": "5826.416000",
+            "duration": "12.500333"
+          },
+          {
+            "codec_type": "data",
+            "start_time": "5826.416000",
+            "duration": "8.333000"
+          }
+        ]
+      }
+    ],
+    "fresh-asr-comparison.json": {
+      "chunk_start": 5685,
+      "chunk_duration": 330.0,
+      "download": {
+        "onbellek": false,
+        "sure_sn": 1.0
+      },
+      "fresh_vs_cached": {
+        "ofset_sn": 0.0,
+        "korelasyon": 1.0,
+        "filtre_hz": 1500
+      },
+      "fresh_vs_current_short": {
+        "ofset_sn": 10.2058,
+        "korelasyon": 0.95719,
+        "filtre_hz": 1500,
+        "arama_sn": 30
+      }
+    },
+    "whole-output-comparison.json": {
+      "seek_seconds": 10.283000000000357,
+      "output_seek_whole_vs_old_input_seek": {
+        "ofset_sn": 10.1977,
+        "korelasyon": 0.95718,
+        "filtre_hz": 1500,
+        "arama_sn": 30
+      },
+      "output_seek_whole_vs_short": {
+        "ofset_sn": 0.008,
+        "korelasyon": 1.0,
+        "filtre_hz": 1500
+      }
+    },
+    "fixed-function-comparison.json": {
+      "asr_cache_version": 2,
+      "fixed_function_vs_accurate_short": {
+        "ofset_sn": 0.008,
+        "korelasyon": 1.0,
+        "filtre_hz": 1500
+      },
+      "file": "C:\\Cihan.Ai\\.scratch\\yayin-klip-deneme-kapasite-20261211\\eray-alignment\\fixed-function-v2.wav"
+    }
+  },
+  "counter_definition": "Previous 21/44 counts were detected events/decisions, not successfully scanned windows; previous completed-window count was not recorded. Current windows are explicitly counted.",
+  "commands": {
+    "capacity": "py -3 -u C:\\Cihan.Ai\\.scratch\\kapasite-final-20261211.py",
+    "tests": "py -3 C:\\Cihan.Ai\\skills\\test-hatti\\araclar\\test_hatti.py --proje C:\\Cihan.Ai\\03-Web\\rockstargtavi --profil C:\\Cihan.Ai\\.scratch\\klip-test-profili-20261211.json --rapor C:\\Cihan.Ai\\.scratch\\klip-test-hatti-final-v3-20261211",
+    "private_selection": "py -3 C:\\Cihan.Ai\\.scratch\\klip-private-eligibility-20261211.py",
+    "alignment_fixed_function": "py -3 C:\\Cihan.Ai\\.scratch\\eray-fixed-function-20261211.py"
+  }
+}
