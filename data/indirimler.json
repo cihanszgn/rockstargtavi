@@ -1,5 +1,5 @@
 {
- "guncel": "2026-12-10T19:56:17Z",
+ "guncel": "2026-12-11T08:00:24Z",
  "kaynak": "https://www.cheapshark.com",
  "magazalar": [
   {
@@ -393,6 +393,23 @@
    "enDusuk": 3.5
   },
   {
+   "dealID": "msu0%2BanMJrKmgos%2B7EdlTPNxEOdWKD2pDlBlwFeKzJ0%3D",
+   "gameID": "315520",
+   "title": "Dont Stop, Girlypop!",
+   "storeID": "27",
+   "salePrice": 1.88,
+   "normalPrice": 19.99,
+   "savings": 90.6,
+   "metacriticScore": 70,
+   "steamRatingText": "Very Positive",
+   "steamRatingPercent": 83,
+   "steamAppID": "2610650",
+   "releaseDate": 1769644800,
+   "dealRating": 10.0,
+   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2610650/57a9f10795c7e7c439c8bc57c3bddcdfa91d9bbc/capsule_231x87.jpg?t=1789141970",
+   "enDusuk": 1.58
+  },
+  {
    "dealID": "ed2T3JtmWfyE4UMDjpqECpUEPpbpGdDpmJC0k9geRJg%3D",
    "gameID": "170045",
    "title": "Assassins Creed Origins Gold Edition",
@@ -524,7 +541,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://cdn1.epicgames.com/offer/cfd16bed86124e03aaf650c1ddce531f/EGS_MonsterEnergySupercross25XMonsterJamShowdownDirtMasterEdition_MilestoneSrl_S2_1200x1600-90b75268cbdbe9abecb21a4501d92aab",
    "enDusuk": 19.99
   },
@@ -541,7 +558,7 @@
    "steamRatingPercent": 92,
    "steamAppID": "632470",
    "releaseDate": 1617062400,
-   "dealRating": 10.0,
+   "dealRating": 9.8,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/632470/e2afca9fe9b3e70e0da58b3006c893f6d07d10d6/capsule_231x87.jpg?t=1780913406",
    "enDusuk": 3.59
   },
@@ -558,7 +575,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.8,
    "thumb": "https://images.greenmangaming.com/85f64a5bdd2045fcae1dbfaa2b03b28e/18f26e2f95974e6ab4f8181434d4dd00.jpg",
    "enDusuk": 10.56
   },
@@ -575,7 +592,7 @@
    "steamRatingPercent": 90,
    "steamAppID": "648168",
    "releaseDate": 0,
-   "dealRating": 9.9,
+   "dealRating": 9.8,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/648168/capsule_231x87.jpg?t=1773778564",
    "enDusuk": 5.59
   },
@@ -592,7 +609,7 @@
    "steamRatingPercent": 90,
    "steamAppID": "785847",
    "releaseDate": 1667260800,
-   "dealRating": 9.9,
+   "dealRating": 9.8,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/785847/capsule_231x87.jpg?t=1698432746",
    "enDusuk": 5.91
   },
@@ -609,7 +626,7 @@
    "steamRatingPercent": 91,
    "steamAppID": "48000",
    "releaseDate": 1312243200,
-   "dealRating": 9.9,
+   "dealRating": 9.8,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/48000/capsule_231x87.jpg?t=1761819450",
    "enDusuk": 0.0
   },
@@ -626,7 +643,7 @@
    "steamRatingPercent": 89,
    "steamAppID": "1693980",
    "releaseDate": 1674777600,
-   "dealRating": 9.9,
+   "dealRating": 9.7,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1693980/capsule_231x87.jpg?t=1777396576",
    "enDusuk": 5.99
   },
@@ -643,7 +660,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.8,
+   "dealRating": 9.7,
    "thumb": "https://sttc.gamersgate.com/images/product/back-4-blood-deluxe-edition/cover-180-267524.jpg",
    "enDusuk": 6.66
   },
@@ -660,7 +677,7 @@
    "steamRatingPercent": 78,
    "steamAppID": "6850",
    "releaseDate": 1033430400,
-   "dealRating": 9.8,
+   "dealRating": 9.7,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/6850/capsule_231x87.jpg?t=1732293077",
    "enDusuk": 0.89
   },
@@ -677,7 +694,7 @@
    "steamRatingPercent": 96,
    "steamAppID": "292030",
    "releaseDate": 1790640000,
-   "dealRating": 9.8,
+   "dealRating": 9.7,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/18d06e8c33631b92a9727ac73cce3f4d81168ce8/capsule_231x87.jpg?t=1793900434",
    "enDusuk": 7.09
   },
@@ -694,7 +711,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.8,
+   "dealRating": 9.7,
    "thumb": "https://images.greenmangaming.com/b0279bf8df8a426987e1c4abaeffb03a/45ef97623d6246b8a367d7a3370d4a17.jpg",
    "enDusuk": 13.2
   },
@@ -711,7 +728,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.8,
+   "dealRating": 9.6,
    "thumb": "https://sttc.gamersgate.com/images/product/back-4-blood-ultimate-edition/cover-180-91231d.jpg",
    "enDusuk": 7.4
   },
@@ -728,7 +745,7 @@
    "steamRatingPercent": 92,
    "steamAppID": "376300",
    "releaseDate": 1449619200,
-   "dealRating": 9.8,
+   "dealRating": 9.6,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/376300/capsule_231x87.jpg?t=1671009243",
    "enDusuk": 2.43
   },
@@ -745,7 +762,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.8,
+   "dealRating": 9.6,
    "thumb": "https://images.gog-statics.com/e389f0ec21e3796b4692e3a7d0ca5d40d33b5fea08754954f791ccefb8d6bba1_product_tile_117h.webp",
    "enDusuk": 14.99
   },
@@ -762,7 +779,7 @@
    "steamRatingPercent": 96,
    "steamAppID": "304430",
    "releaseDate": 1467849600,
-   "dealRating": 9.8,
+   "dealRating": 9.6,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/304430/capsule_231x87.jpg?t=1793958852",
    "enDusuk": 1.99
   },
@@ -779,43 +796,9 @@
    "steamRatingPercent": 87,
    "steamAppID": "20920",
    "releaseDate": 1305590400,
-   "dealRating": 9.7,
+   "dealRating": 9.6,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/20920/capsule_231x87.jpg?t=1761657279",
    "enDusuk": 2.49
-  },
-  {
-   "dealID": "Z4e8jYg6bGMIad%2BLS9e%2FLFvnIE9R0wUUOWaPG%2BsiaZQ%3D",
-   "gameID": "143165",
-   "title": "Deus Ex: Mankind Divided",
-   "storeID": "25",
-   "salePrice": 2.99,
-   "normalPrice": 29.99,
-   "savings": 90.03,
-   "metacriticScore": 83,
-   "steamRatingText": "Mostly Positive",
-   "steamRatingPercent": 75,
-   "steamAppID": "337000",
-   "releaseDate": 1471910400,
-   "dealRating": 9.7,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/337000/96fc2a82c1820c77aae26304c62388841c2a93be/capsule_231x87.jpg?t=1780670420",
-   "enDusuk": 0.0
-  },
-  {
-   "dealID": "i6F1i2o2dz7wkZNc%2F6bq%2FQmnaT6MR7hN%2BMDB%2BEbeQFk%3D",
-   "gameID": "221635",
-   "title": "GRAVEN",
-   "storeID": "1",
-   "salePrice": 3.74,
-   "normalPrice": 24.99,
-   "savings": 85.03,
-   "metacriticScore": 0,
-   "steamRatingText": "Mixed",
-   "steamRatingPercent": 54,
-   "steamAppID": "1371690",
-   "releaseDate": 1798675200,
-   "dealRating": 9.7,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1371690/capsule_231x87.jpg?t=1760108537",
-   "enDusuk": 2.99
   }
  ]
 }
