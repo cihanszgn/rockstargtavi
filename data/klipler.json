@@ -3409,6 +3409,249 @@
    "paket": "cikti/jahrein-20261206-01a24bfd/klip-03.json",
    "tur": "klip"
   },
+  "jahrein-20261210-01a2618f-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: sabit_simge)",
+     "duzen": "tek",
+     "duzen_nedeni": "sabit_simge",
+     "kare": 45,
+     "medyan_yuz_alani": 0.130075,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "e4f0fc853c8cc45d3e60b0462926eed7bfc96f9cf1820c69ce7fe5e2c15f2e60",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.622222,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 45
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 3039.39,
+       "bit": 3040.59,
+       "metin": "Bak bak bak."
+      },
+      {
+       "bas": 3040.93,
+       "bit": 3041.51,
+       "metin": "Adam vuruyor lan."
+      },
+      {
+       "bas": 3045.36,
+       "bit": 3046.04,
+       "metin": "Hiii."
+      },
+      {
+       "bas": 3046.48,
+       "bit": 3050.48,
+       "metin": "Abi adam baltayla doğuruyor."
+      },
+      {
+       "bas": 3050.6,
+       "bit": 3051.02,
+       "metin": "Şaka gibi."
+      },
+      {
+       "bas": 3055.84,
+       "bit": 3057.22,
+       "metin": "Adam nasıl ölmüyor oğlum."
+      },
+      {
+       "bas": 3057.32,
+       "bit": 3058.3,
+       "metin": "Ben onu anlamadım ya."
+      },
+      {
+       "bas": 3059.3,
+       "bit": 3061.06,
+       "metin": "Adam baltayla vuruyor bak."
+      }
+     ],
+     "dokum_metni": "Bak bak bak. Adam vuruyor lan. Hiii. Abi adam baltayla doğuruyor. Şaka gibi. Adam nasıl ölmüyor oğlum. Ben onu anlamadım ya. Adam baltayla vuruyor bak.",
+     "klip_baslangic_sn": 3039.04,
+     "klip_bitis_sn": 3061.41
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "b66ebbc8ab17d6ae8069acb2c57e95898dbcbb9ccc5b0e0107855501c725a520",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-11T08:36:15Z"
+   },
+   "paket": "cikti/jahrein-20261210-01a2618f/klip-01.json",
+   "tur": "klip"
+  },
+  "jahrein-20261210-01a2618f-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: cok_yuz)",
+     "duzen": "tek",
+     "duzen_nedeni": "cok_yuz",
+     "kare": 40,
+     "medyan_yuz_alani": 0.000871,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "355a79bb20b19f137e165abb0e496bd2dd76fe3ea53226068f0c2b2de2ff6f09",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.5,
+     "surum": 2,
+     "yuz_orani": 0.725,
+     "yuzlu_kare": 29
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 28639.54,
+       "bit": 28640.44,
+       "metin": "Ya Berat."
+      },
+      {
+       "bas": 28640.54,
+       "bit": 28642.64,
+       "metin": "Koskoca 20 tane mi atıyor abi?"
+      },
+      {
+       "bas": 28644.16,
+       "bit": 28645.34,
+       "metin": "Hakikaten sikiyim böyle."
+      },
+      {
+       "bas": 28648.88,
+       "bit": 28649.98,
+       "metin": "Sabitle sabitle."
+      },
+      {
+       "bas": 28650.2,
+       "bit": 28651.14,
+       "metin": "Amoneliyle sabitle."
+      },
+      {
+       "bas": 28651.78,
+       "bit": 28652.74,
+       "metin": "Amoneliyle sabitle."
+      },
+      {
+       "bas": 28653.22,
+       "bit": 28654.18,
+       "metin": "Ay yayın çok iyi."
+      },
+      {
+       "bas": 28654.3,
+       "bit": 28654.44,
+       "metin": "Hahaha."
+      },
+      {
+       "bas": 28654.66,
+       "bit": 28655.74,
+       "metin": "GTA hadi ödül alsın."
+      },
+      {
+       "bas": 28655.82,
+       "bit": 28656.02,
+       "metin": "Hahaha."
+      },
+      {
+       "bas": 28656.22,
+       "bit": 28657.0,
+       "metin": "Kazansın da çıkalım."
+      },
+      {
+       "bas": 28657.38,
+       "bit": 28658.82,
+       "metin": "Berat sen mi atıyorsun bunu?"
+      }
+     ],
+     "dokum_metni": "Ya Berat. Koskoca 20 tane mi atıyor abi? Hakikaten sikiyim böyle. Sabitle sabitle. Amoneliyle sabitle. Amoneliyle sabitle. Ay yayın çok iyi. Hahaha. GTA hadi ödül alsın. Hahaha. Kazansın da çıkalım. Berat sen mi atıyorsun bunu?",
+     "klip_baslangic_sn": 28639.19,
+     "klip_bitis_sn": 28659.17
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "cca8e54cf8aaa9ebb6515d6c7c0306106a671635f7e3c0956fbd30fe2aeb9307",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-11T08:36:16Z"
+   },
+   "paket": "cikti/jahrein-20261210-01a2618f/klip-02.json",
+   "tur": "klip"
+  },
+  "jahrein-20261210-01a2618f-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: celiskili_yuz)",
+     "duzen": "tek",
+     "duzen_nedeni": "celiskili_yuz",
+     "kare": 37,
+     "medyan_yuz_alani": 0.028003,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "c8461dfd727e3e728da637b1d2eae0969437850cb54fc33de9ecbcba3ad4ed70",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.513514,
+     "surum": 2,
+     "yuz_orani": 0.972973,
+     "yuzlu_kare": 36
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 29226.47,
+       "bit": 29226.87,
+       "metin": "çok"
+      },
+      {
+       "bas": 29234.77,
+       "bit": 29237.95,
+       "metin": "çılgınca bir şey."
+      },
+      {
+       "bas": 29242.03,
+       "bit": 29243.03,
+       "metin": "Bu çok çılgınca bir şey."
+      },
+      {
+       "bas": 29243.03,
+       "bit": 29244.47,
+       "metin": "Merhaba Bay Hamam Böceği."
+      }
+     ],
+     "dokum_metni": "çok çılgınca bir şey. Bu çok çılgınca bir şey. Merhaba Bay Hamam Böceği.",
+     "klip_baslangic_sn": 29226.12,
+     "klip_bitis_sn": 29244.82
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "16f5d53a2efe452b25736f7306d39d53b1965573db635e3f3cedf22f1bdfa6d4",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-11T08:36:17Z"
+   },
+   "paket": "cikti/jahrein-20261210-01a2618f/klip-03.json",
+   "tur": "klip"
+  },
   "kemalcan-parlak-20261115-9ae47b40-klip-01": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/kendinemuzisyen",
