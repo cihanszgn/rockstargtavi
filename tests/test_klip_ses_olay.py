@@ -155,6 +155,25 @@ class SesOlayTest(unittest.TestCase):
             self.assertEqual(et.cagri, n)              # önbellekten
             self.assertEqual(c2['gulme'], c['gulme'])
 
+    def test_yeni_saatli_wav_eski_onbellege_tercih_edilir(self):
+        with tempfile.TemporaryDirectory() as td:
+            folder = pathlib.Path(td)
+            vod = {'t0_epoch': 1000, 'sure_sn': 40}
+            old = folder/'ses'/(k.imza([1000, 0, 40])+'.wav')
+            fresh = folder/'ses'/'new-v2.wav'
+            wav_yaz(old, np.full(40*16000, .01, np.float32))
+            wav_yaz(fresh, np.full(40*16000, .1, np.float32))
+            for name, row in [('a-legacy', {'aralik': [0, 40]}),
+                              ('b-legacy-overlap', {'aralik': [10, 30]}),
+                              ('z-current', {'aralik': [0, 40], 'ses_yolu': str(fresh),
+                                             'ses_bas_sn': 0, 'ses_surum': 2})]:
+                (folder/name).mkdir()
+                (folder/name/'00000.json').write_text(json.dumps(row), encoding='utf-8')
+            parts = so.wav_parcalari(folder, vod, k.imza)
+            self.assertEqual([p['wav'] for p in parts], [fresh])
+            c = so.zaman_cizelgesi(folder, vod, k.imza, etiketleyici=SahteEtiketleyici())
+            self.assertAlmostEqual(c['ses_db'][20], -20, places=0)
+
     def test_cizelge_ses_yoksa_none(self):
         with tempfile.TemporaryDirectory() as td:
             self.assertIsNone(so.zaman_cizelgesi(pathlib.Path(td) / 'yok', {'t0_epoch': 1, 'sure_sn': 10}, k.imza))

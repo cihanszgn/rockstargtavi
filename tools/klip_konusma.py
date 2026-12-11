@@ -352,7 +352,7 @@ def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir
                 for w in s['kelimeler']:
                     if core_a <= a + (w['bas'] + w['bit']) / 2 < core_b:
                         words.append({**w, 'bas': round(a+w['bas'], 3), 'bit': round(a+w['bit'], 3)})
-            value = {'kelimeler': words, 'ses_yolu': str(audio), 'ses_bas_sn': a,
+            value = {'kelimeler': words, 'ses_yolu': str(audio), 'ses_bas_sn': a, 'ses_surum': SURUM,
                      'olcum': {**raw['olcum'], 'indirme_sn': dl['sure_sn'],
                      'tahmini_indirme_bayt': int((b-a)*bw/8), 'model': raw['model'],
                      'cihaz': raw['cihaz'], 'geri_dusme': raw.get('geri_dusme', [])},

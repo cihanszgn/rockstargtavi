@@ -45,9 +45,10 @@ def _imza(value):
 
 def wav_parcalari(folder, vod, imza):
     """Konuşma katmanının parça JSON'larından (aralik) WAV yolunu ve WAV'ın VOD saniyesini çıkarır.
-    `imza` klip_konusma.imza: WAV adı [t0_epoch, sol, sag(, 'pdt2')] imzasıdır."""
+    Yeni parçalarda açık ses yolu/saat sürümü önceliklidir; eski WAV adları yalnız
+    eski kayıtlar için `imza([t0_epoch, sol, sag(, 'pdt2')])` ile bulunur."""
     folder = pathlib.Path(folder)
-    seen, out = set(), []
+    selected = {}
     for path in sorted(folder.glob('*/*.json')):
         if path.parent.name in ('yargi', 'ses', 'ses_olay') or path.name.endswith('.worker.json'):
             continue
@@ -57,12 +58,21 @@ def wav_parcalari(folder, vod, imza):
         except (OSError, ValueError, KeyError, TypeError):
             continue
         left, right = max(0, a - 15), min(vod['sure_sn'], b + 15)
-        key = [vod['t0_epoch'], left, right] + (['pdt2'] if path.parent.name.endswith('-pdt2') else [])
-        wav = folder / 'ses' / (imza(key) + '.wav')
-        if wav.exists() and (a, b) not in seen:
-            seen.add((a, b))
-            out.append({'wav': wav, 'sol': left, 'cekirdek': (a, b)})
-    return sorted(out, key=lambda x: x['cekirdek'][0])
+        if value.get('ses_yolu'):
+            wav = pathlib.Path(value['ses_yolu'])
+            left = value['ses_bas_sn']
+            version = value.get('ses_surum', 2)
+        else:
+            key = [vod['t0_epoch'], left, right] + (['pdt2'] if path.parent.name.endswith('-pdt2') else [])
+            wav = folder / 'ses' / (imza(key) + '.wav')
+            version = 1
+        if (a, b) not in selected or version > selected[(a, b)][0]:
+            selected[(a, b)] = (version, {'wav': wav, 'sol': left, 'cekirdek': (a, b)})
+    # Different old chunk sizes may overlap new chunks. Never mix clock versions;
+    # missing current audio must not fall back to the known-bad legacy clock.
+    newest = max((v for v, _ in selected.values()), default=0)
+    return sorted([p for v, p in selected.values() if v == newest and p['wav'].exists()],
+                  key=lambda x: x['cekirdek'][0])
 
 
 def _etiketleyici(model_dizini, threads):
