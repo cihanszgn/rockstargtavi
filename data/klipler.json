@@ -1380,6 +1380,435 @@
    },
    "youtube": "https://www.youtube.com/shorts/zdGQXRzihFw"
   },
+  "eraycan-20261211-AqsRa8OM-klip-01": {
+   "hesap": "klip",
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 99,
+     "medyan_yuz_alani": 0.011296,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "c584a69286626f6832a03dcfb25e6630a73b87df748210d3cc3e52d919ac98c0",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 99
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "gpt",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 3,
+     "imza": "3624341c459b4380daf7794fefe15e0ade2124191b9eb8239a446c048bb5ee8e",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "inkling",
+       "alinti": "Bana error atıyor beyin anladın mı?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2326.43,
+       "gerekce": "Espri, 'Beynini merak ediyorum' kurulumuna karşılık 'Bana error atıyor beyin' cevabıyla gelen, bağlamsız izleyiciye de anlaşılır hafif bir programcı/absürt mizah anı; gülümsetir ama güçlü değil. Kurulum kesitin ilk 3 saniyesinde değil (2321.57), ilk 3 saniyedeki 'Bana bir tane yardımcı lazım' sözü bu espriyi kurmuyor; ayrıca arada uzun ve dağınık minecraft/kırıktaş sohbeti var. Bu yüzden 7+ değil, hafif komik bandında.",
+       "kanitli": false,
+       "kurulum_alintisi": "Beynini merak ediyorum ben seni.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2321.57,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 5,
+       "sure_sn": 76.1
+      },
+      {
+       "aile": "kimi",
+       "alinti": "Bana error atıyor beyin anladın mı?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2326.43,
+       "gerekce": "Kesitin büyük bölümü sıradan Minecraft yardımlaşması; esprinin kurulumu ilk 3 saniyede başlamıyor. Sondaki 'error' benzetmesi zayıf bir espri denemesi olsa da bağlam bilmeyen izleyici için net ve güçlü bir komik sonuç oluşturmuyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Beynini merak ediyorum ben seni.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2321.57,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 42.6
+      },
+      {
+       "aile": "claude",
+       "alinti": "Bana error atıyor beyin anladın mı?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2326.43,
+       "gerekce": "Sonda 'beyin' kelimesiyle yapılan 'error' oyunu hafif gülümsetiyor, ama kurulum dağınık: yardımcı, Minecraft evi, Kırıktaş ve 'beynini merak ediyorum' arasında net bir çizgi yok. Bağlam bilmeyen izleyici espriyi yalnız bu kesitten tam kavrayamaz; ayrıca espri tek bir kelime oyununa dayanıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bana bir tane yardımcı lazım.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2279.5,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 4,
+       "sure_sn": 14.0
+      },
+      {
+       "aile": "gpt",
+       "alinti": "Bana error atıyor beyin anladın mı?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2326.43,
+       "gerekce": "İlk söz, sonraki beyin ifadesine açık bir kurulum oluşturmuyor; konuşma ağırlıkla oyun ve teknik işlerle ilgili.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bana bir tane yardımcı lazım.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2279.5,
+       "model": "codex/gpt-6.1-terra",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 6.4
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Bana error atıyor beyin anladın mı?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2326.43,
+       "gerekce": "Sadece bir beyin hatası metaforu var; bağlam bilmeyen izleyiciye açık ve kendi başına komik bir kurulum-sonuç yapısı yok. Tepki ve teknik konuşma olduğu için 0-3 aralığında.",
+       "kanitli": false,
+       "kurulum_alintisi": "Beynini merak ediyorum ben seni.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2321.57,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 1.8
+      },
+      {
+       "aile": "step",
+       "alinti": "Bana error atıyor beyin anladın mı?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2326.43,
+       "gerekce": "Kurulum ilk 3 saniyede ama zayıf; 'beyin' tekrarı ve 'error atıyor' punchline'ı bağlam bilmeyene tam açık değil, hafif gülümseten seviyede.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bana bir tane yardımcı lazım.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2279.5,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 111.1
+      }
+     ],
+     "puan": 4,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 2279.5,
+       "bit": 2281.04,
+       "metin": "Bana bir tane yardımcı lazım."
+      },
+      {
+       "bas": 2281.24,
+       "bit": 2281.9,
+       "metin": "Bu konusundayız."
+      },
+      {
+       "bas": 2283.76,
+       "bit": 2287.38,
+       "metin": "Oooo eray soru kanka benim bu ilt fenadır da ben meşgulüm şu an ama ya"
+      },
+      {
+       "bas": 2289.65,
+       "bit": 2293.55,
+       "metin": "abi şey söyleyeyim minik minecraft'da dünyada gördüğüm en kötü evi yaptı"
+      },
+      {
+       "bas": 2296.35,
+       "bit": 2308.95,
+       "metin": "Kırıktaş değil ki ya çok önemli değil kırıktaşla da olur Kırıktaş da yap ya bir şey olmaz kendisi yapsın bence her şeyi Kırıktaş yap eskiçi havası versin kanka Aynen öyle."
+      },
+      {
+       "bas": 2309.13,
+       "bit": 2310.89,
+       "metin": "Ama tam birini aldım bana şuan."
+      },
+      {
+       "bas": 2311.25,
+       "bit": 2311.51,
+       "metin": "Bunun için."
+      },
+      {
+       "bas": 2312.27,
+       "bit": 2312.57,
+       "metin": "Yinede."
+      },
+      {
+       "bas": 2312.57,
+       "bit": 2314.79,
+       "metin": "Blok mu kazsana blok mu lazım yani yardımcı yardımcı yardımcı."
+      },
+      {
+       "bas": 2316.23,
+       "bit": 2317.19,
+       "metin": "Ozan Kırıktaş."
+      },
+      {
+       "bas": 2318.43,
+       "bit": 2321.31,
+       "metin": "Yani blok kazmaya falan gelirim bence fikri falan her şey kendini yap."
+      },
+      {
+       "bas": 2321.57,
+       "bit": 2322.63,
+       "metin": "Beynini merak ediyorum ben seni."
+      },
+      {
+       "bas": 2322.73,
+       "bit": 2323.91,
+       "metin": "Oğlum beyin işte çıkmıyor yeter."
+      },
+      {
+       "bas": 2324.03,
+       "bit": 2325.65,
+       "metin": "Beynini merak ediyorum dedim ya."
+      },
+      {
+       "bas": 2326.43,
+       "bit": 2328.49,
+       "metin": "Bana error atıyor beyin anladın mı?"
+      }
+     ],
+     "dokum_metni": "Bana bir tane yardımcı lazım. Bu konusundayız. Oooo eray soru kanka benim bu ilt fenadır da ben meşgulüm şu an ama ya abi şey söyleyeyim minik minecraft'da dünyada gördüğüm en kötü evi yaptı Kırıktaş değil ki ya çok önemli değil kırıktaşla da olur Kırıktaş da yap ya bir şey olmaz kendisi yapsın bence her şeyi Kırıktaş yap eskiçi havası versin kanka Aynen öyle. Ama tam birini aldım bana şuan. Bunun için. Yinede. Blok mu kazsana blok mu lazım yani yardımcı yardımcı yardımcı. Ozan Kırıktaş. Yani blok kazmaya falan gelirim bence fikri falan her şey kendini yap. Beynini merak ediyorum ben seni. Oğlum beyin işte çıkmıyor yeter. Beynini merak ediyorum dedim ya. Bana error atıyor beyin anladın mı?",
+     "klip_baslangic_sn": 2279.15,
+     "klip_bitis_sn": 2328.84
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "b7b30be09478395e10313729c2381d6d9c975c2a7c3e6759e91864d98f11bfeb",
+    "paket_imza": "3624341c459b4380daf7794fefe15e0ade2124191b9eb8239a446c048bb5ee8e",
+    "puan": 43.5,
+    "surum": 1
+   },
+   "kanal_url": "https://www.youtube.com/@erayozkenar",
+   "kaynak": {
+    "dokum_metni": "Bana bir tane yardımcı lazım. Bu konusundayız. Oooo eray soru kanka benim bu ilt fenadır da ben meşgulüm şu an ama ya abi şey söyleyeyim minik minecraft'da dünyada gördüğüm en kötü evi yaptı Kırıktaş değil ki ya çok önemli değil kırıktaşla da olur Kırıktaş da yap ya bir şey olmaz kendisi yapsın bence her şeyi Kırıktaş yap eskiçi havası versin kanka Aynen öyle. Ama tam birini aldım bana şuan. Bunun için. Yinede. Blok mu kazsana blok mu lazım yani yardımcı yardımcı yardımcı. Ozan Kırıktaş. Yani blok kazmaya falan gelirim bence fikri falan her şey kendini yap. Beynini merak ediyorum ben seni. Oğlum beyin işte çıkmıyor yeter. Beynini merak ediyorum dedim ya. Bana error atıyor beyin anladın mı?",
+    "kanal_url": "https://www.youtube.com/@erayozkenar",
+    "klip_baslangic_sn": 2279.15,
+    "klip_bitis_sn": 2328.84,
+    "vod_url": "https://www.youtube.com/watch?v=AqsRa8OMg84",
+    "yayin_tarihi": "2026-12-11"
+   },
+   "metin": {
+    "aciklama": "Eray, birine beyin diye laf atıyor.\nKaynak: https://www.youtube.com/@erayozkenar\nYayının bu anı: https://youtu.be/AqsRa8OMg84?t=2279\nKomixsi",
+    "baslik": "Eray Minecraft evini eleştiriyor",
+    "etiketler": [
+     "#Eray",
+     "#Youtube",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "4bb69755971a3ec42aca8b0c13078aa818eb1b7cba1b4bf1c9600c5a9848bc73",
+    "otomatik": true,
+    "ozet": "b7b30be09478395e10313729c2381d6d9c975c2a7c3e6759e91864d98f11bfeb",
+    "zaman": "2026-12-11T17:06:49Z"
+   },
+   "otomatik": true,
+   "oyun": "",
+   "paket": "cikti/eraycan-20261211-AqsRa8OM/klip-01.json",
+   "sure": 49.7,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-11",
+   "yayinci": "Eraycan",
+   "yayinda": {
+    "kapak": "klip-eraycan-20261211-AqsRa8OM-klip-01-kapak.jpg",
+    "mp4_1080": "klip-eraycan-20261211-AqsRa8OM-klip-01-1080.mp4",
+    "mp4_540": "klip-eraycan-20261211-AqsRa8OM-klip-01-540.mp4",
+    "mp4_720": "klip-eraycan-20261211-AqsRa8OM-klip-01-720.mp4",
+    "sure": 49.7,
+    "yuklenen_ozet": "b7b30be09478395e10313729c2381d6d9c975c2a7c3e6759e91864d98f11bfeb",
+    "zaman": "2026-12-11T17:07:33Z"
+   }
+  },
+  "eraycan-20261211-AqsRa8OM-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "yüz çok küçük",
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 57,
+     "medyan_yuz_alani": 0.009407,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "65ce1c2e465ad2aa84ce8790169d59bcf41863c4913448e53a61841391a65f23",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 57
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 4980.78,
+       "bit": 4982.6,
+       "metin": "Oha lan tepedeki Jon Snow bu."
+      },
+      {
+       "bas": 4991.3,
+       "bit": 4993.18,
+       "metin": "Dur Minecraft'da yapmışlar mı bakayım?"
+      },
+      {
+       "bas": 4993.4,
+       "bit": 4994.32,
+       "metin": "Valla yapmışlar."
+      },
+      {
+       "bas": 4994.4,
+       "bit": 4994.98,
+       "metin": "Atma kim mi?"
+      },
+      {
+       "bas": 4995.68,
+       "bit": 4996.3,
+       "metin": "Dur atıyorum."
+      },
+      {
+       "bas": 4999.92,
+       "bit": 5001.82,
+       "metin": "Arkadaşlar Minecraft'da red keep yapmışlar."
+      },
+      {
+       "bas": 5006.33,
+       "bit": 5007.01,
+       "metin": "Aynısı lan?"
+      },
+      {
+       "bas": 5007.19,
+       "bit": 5008.45,
+       "metin": "Ben böyle bir şey istemedim sizden."
+      }
+     ],
+     "dokum_metni": "Oha lan tepedeki Jon Snow bu. Dur Minecraft'da yapmışlar mı bakayım? Valla yapmışlar. Atma kim mi? Dur atıyorum. Arkadaşlar Minecraft'da red keep yapmışlar. Aynısı lan? Ben böyle bir şey istemedim sizden.",
+     "klip_baslangic_sn": 4980.43,
+     "klip_bitis_sn": 5008.8
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "f2997ff0aa8ea610acc91ebb08071b13247067aeac80f5f60a24e6cd061c9d4d",
+    "puan": 21.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-11T17:06:47Z"
+   },
+   "paket": "cikti/eraycan-20261211-AqsRa8OM/klip-02.json",
+   "tur": "klip"
+  },
+  "eraycan-20261211-AqsRa8OM-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
+     "duzen": "tek",
+     "duzen_nedeni": "yuz_yok",
+     "kare": 59,
+     "medyan_yuz_alani": 0,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "d4f0a4f281a7e9413535dd444e9a6660d6505f13d835db6a3592f5342c8c7da6",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0,
+     "surum": 2,
+     "yuz_orani": 0.0,
+     "yuzlu_kare": 0
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 8747.38,
+       "bit": 8750.06,
+       "metin": "İmzalı Kenan Yıldız formamı hemen göstereyim ben o zaman."
+      },
+      {
+       "bas": 8753.78,
+       "bit": 8764.43,
+       "metin": "Abi bu valkabanı nasıl kesiyorduk?"
+      },
+      {
+       "bas": 8765.15,
+       "bit": 8766.13,
+       "metin": "Makasla saltıkla."
+      },
+      {
+       "bas": 8767.45,
+       "bit": 8768.15,
+       "metin": "Allah Allah."
+      },
+      {
+       "bas": 8769.99,
+       "bit": 8771.77,
+       "metin": "Ya Dide sen yemesin forması."
+      },
+      {
+       "bas": 8771.97,
+       "bit": 8772.61,
+       "metin": "İmzalı."
+      },
+      {
+       "bas": 8772.75,
+       "bit": 8773.31,
+       "metin": "Ağlamayacaksın."
+      },
+      {
+       "bas": 8773.77,
+       "bit": 8774.63,
+       "metin": "Kim imzaladı?"
+      },
+      {
+       "bas": 8774.71,
+       "bit": 8776.03,
+       "metin": "Hobbit'i imzalattım aman akayım."
+      }
+     ],
+     "dokum_metni": "İmzalı Kenan Yıldız formamı hemen göstereyim ben o zaman. Abi bu valkabanı nasıl kesiyorduk? Makasla saltıkla. Allah Allah. Ya Dide sen yemesin forması. İmzalı. Ağlamayacaksın. Kim imzaladı? Hobbit'i imzalattım aman akayım.",
+     "klip_baslangic_sn": 8747.03,
+     "klip_bitis_sn": 8776.38
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "f76b64850467214d704ebb9b64734972353892e6bcddd1900e20844fefda8251",
+    "puan": 21.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-11T17:06:49Z"
+   },
+   "paket": "cikti/eraycan-20261211-AqsRa8OM/klip-03.json",
+   "tur": "klip"
+  },
   "hype-20261118-bb86dc1f-klip-01": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/hype",
