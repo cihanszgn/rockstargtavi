@@ -7250,6 +7250,814 @@
    "paket": "cikti/tolunay-oren-20261211-01a2664c/klip-03.json",
    "tur": "klip"
   },
+  "tolunay-oren-20261211-01a2667b-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "yüz çok küçük",
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 38,
+     "medyan_yuz_alani": 0.00956,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "f18822ef5fc6e5f80057eb02defc5cb57a1b65241118a84ac2c56eef14baf5c7",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 38
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 2682.29,
+       "bit": 2683.29,
+       "metin": "İntroyu geçeni sikerim."
+      },
+      {
+       "bas": 2683.39,
+       "bit": 2685.41,
+       "metin": "Az önce kankam yanlışlıkla geçince kapattım."
+      },
+      {
+       "bas": 2685.47,
+       "bit": 2686.17,
+       "metin": "Ses mes gitti ya."
+      },
+      {
+       "bas": 2686.63,
+       "bit": 2687.77,
+       "metin": "Altta batınca ses mes gitti."
+      },
+      {
+       "bas": 2687.85,
+       "bit": 2688.61,
+       "metin": "O yüzden kapattım."
+      },
+      {
+       "bas": 2688.95,
+       "bit": 2689.77,
+       "metin": "Şu anda oturum açmadı."
+      },
+      {
+       "bas": 2689.87,
+       "bit": 2690.87,
+       "metin": "Amana koyayım beyler."
+      },
+      {
+       "bas": 2690.93,
+       "bit": 2691.79,
+       "metin": "Size birazdan ekran gelecek."
+      },
+      {
+       "bas": 2691.91,
+       "bit": 2692.27,
+       "metin": "Sakin olun."
+      },
+      {
+       "bas": 2692.35,
+       "bit": 2692.79,
+       "metin": "Şok olmayın."
+      },
+      {
+       "bas": 2693.61,
+       "bit": 2695.53,
+       "metin": "Siz şimdi bu lavukların hepsini tanıyorsunuz mu bunlar?"
+      },
+      {
+       "bas": 2695.61,
+       "bit": 2695.99,
+       "metin": "Ünlü kişiler."
+      },
+      {
+       "bas": 2697.15,
+       "bit": 2698.17,
+       "metin": "Bir kişi geldi ama."
+      },
+      {
+       "bas": 2699.01,
+       "bit": 2700.62,
+       "metin": "Ya dayı amına korum şimdi seni."
+      }
+     ],
+     "dokum_metni": "İntroyu geçeni sikerim. Az önce kankam yanlışlıkla geçince kapattım. Ses mes gitti ya. Altta batınca ses mes gitti. O yüzden kapattım. Şu anda oturum açmadı. Amana koyayım beyler. Size birazdan ekran gelecek. Sakin olun. Şok olmayın. Siz şimdi bu lavukların hepsini tanıyorsunuz mu bunlar? Ünlü kişiler. Bir kişi geldi ama. Ya dayı amına korum şimdi seni.",
+     "klip_baslangic_sn": 2681.94,
+     "klip_bitis_sn": 2700.97
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "d1bb749e483827c4e80d03b242d70d02ee13c96ca6324d90ba43d978961cd3d0",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-11T23:11:25Z"
+   },
+   "paket": "cikti/tolunay-oren-20261211-01a2667b/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261211-01a2667b-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 56,
+     "medyan_yuz_alani": 0.01097,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "3b7a436f4242edcd9ccd25c7720665c7e68fa89163ddeee40aad2b80c0d5ebbd",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.982143,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 56
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "gpt",
+      "inkling",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 4,
+     "imza": "8fd2886f58240be41bd43e861ff0992f3b5d1ba48ebb1f8eaaae46320d7a296b",
+     "neden": "komedi_puani_dusuk",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "step",
+       "alinti": "Nico'yu GTA 6'da nonoş gibi yapmışlar Totoş gibi nonoş gibi yani",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3325.2,
+       "gerekce": "Döküm tamamen GTA 6 ve Nico karakteri hakkında tepki/şikayet konuşması. Bağlam bilmeyen izleyiciye açık, kendi başına komik bir kurulum veya net sonuç yok; yalnız tepki ve oyun eleştirisi kaldığı için düşük puan.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bu oyundan öyle bir keyif alacaksın ki",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3325.2,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 59.8
+      },
+      {
+       "aile": "inkling",
+       "alinti": "Nikon'un GT6'da totoş gibi olması beni çok üzdü.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3343.78,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor: 'taşşaklı adam' beklentisi kurulup GTA 6'da 'nonoş/totoş' yapılmasıyla ters köşe yapılıyor; asıl komik düğüm ölü suratla 'beni çok üzdü' deadpan'i. Ancak espri GTA/Nico bilgisine yaslanıyor, ilk cümle çok uzun ve dağınık, küfürler dolgu işlevi görüyor, tekrarlar (nonoş/totoş) gücü dağıtıyor. Bağlamsız izleyici için hafif gülümseten, 7 üstü değil. Not: kurulum alıntısı ilk cümlenin (3325.2-3341.02) içinde geçiyor; alt-saniye kesinliği dökümde yok, bu yüzden cümlenin başlangıcı verildi.",
+       "kanitli": true,
+       "kurulum_alintisi": "Nico'yu GTA 6'da nonoş gibi yapmışlar",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3325.2,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 114.1
+      },
+      {
+       "aile": "kimi",
+       "alinti": "Nikon'un GT6'da totoş gibi olması beni çok üzdü.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3343.78,
+       "gerekce": "İlk üç saniyede bağımsız bir komedi kurulumu yok; sözler GTA karakterine dair bağlam gerektiren, kaba ifadelerle tekrarlanan bir tepki. Alıntılanan cümle de net bir espri sonucu değil, yalnızca görünüm yorumu ve üzüntü ifadesi.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 91.4
+      },
+      {
+       "aile": "claude",
+       "alinti": "Nico'yu GTA 6'da nonoş gibi yapmışlar Totoş gibi nonoş gibi yani",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3338.7,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor ama Nico'nun taşşaklı olduğu bağlam bilmeyen izleyiciye net değil. Espri 'totoş/nonoş' tekrarına dayanıyor; kelime oyunu hafif bir ritim sağlıyor ama sonuç zayıf, geri kalan cümleler dolgu ve küfür tekrarı. Gülümseten tek an var, bu yüzden 4-6 bandının altında 3 verildi.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bu oyundan öyle bir keyif alacaksın ki Nico'nun ne kadar taşşaklı bir adamı olduğu",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3325.2,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 16.8
+      },
+      {
+       "aile": "gpt",
+       "alinti": "Nikon'un GT6'da totoş gibi olması beni çok üzdü.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3343.78,
+       "gerekce": "Oyun karakteri hakkındaki yorum, bağlam bilmeyen izleyici için açık bir espri ve net bir sonuç oluşturmuyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bu oyundan öyle bir keyif alacaksın ki Nico'nun ne kadar taşşaklı bir adamı olduğu",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3325.2,
+       "model": "codex/gpt-6.1-terra",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 5.2
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "",
+       "espri_sn": 0,
+       "gerekce": "Dökümde bir komik kurulum ve net sonuç yok; sözler yalnız bir oyun karakterine yönelik eleştirinin ve kaba ifadelerin tekrarlanmasından oluşuyor. İlk 3 saniyede komik bir kurulum başlatılmamış, espri taşıyan bir cümle de bulunmamaktadır.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 0,
+       "sure_sn": 1.9
+      }
+     ],
+     "puan": 2.5,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 3325.2,
+       "bit": 3341.02,
+       "metin": "Bu oyundan öyle bir keyif alacaksın ki Nico'nun ne kadar taşşaklı bir adamı olduğu Ama bir şey diyeyim mi sana Nico harbiden Şimdi onu Youtube duymamıştı Youtube şimdi duyacak şok olacaklar büyük ihtimal Nico'yu GTA 6'da nonoş gibi yapmışlar Totoş gibi nonoş gibi yani Ben hiç beğenmedim."
+      },
+      {
+       "bas": 3341.1,
+       "bit": 3342.58,
+       "metin": "Cebimizde de 25 dolar var amın akıyım."
+      },
+      {
+       "bas": 3343.78,
+       "bit": 3346.32,
+       "metin": "Nikon'un GT6'da totoş gibi olması beni çok üzdü."
+      },
+      {
+       "bas": 3346.9,
+       "bit": 3348.62,
+       "metin": "En iyi karakterdir GT alemin."
+      },
+      {
+       "bas": 3348.72,
+       "bit": 3349.16,
+       "metin": "Ne diyorsun ya?"
+      },
+      {
+       "bas": 3349.58,
+       "bit": 3350.96,
+       "metin": "Çok çirkin de amın akıyım."
+      },
+      {
+       "bas": 3351.08,
+       "bit": 3352.48,
+       "metin": "Çok totoş gibiydi yani anladın mı?"
+      }
+     ],
+     "dokum_metni": "Bu oyundan öyle bir keyif alacaksın ki Nico'nun ne kadar taşşaklı bir adamı olduğu Ama bir şey diyeyim mi sana Nico harbiden Şimdi onu Youtube duymamıştı Youtube şimdi duyacak şok olacaklar büyük ihtimal Nico'yu GTA 6'da nonoş gibi yapmışlar Totoş gibi nonoş gibi yani Ben hiç beğenmedim. Cebimizde de 25 dolar var amın akıyım. Nikon'un GT6'da totoş gibi olması beni çok üzdü. En iyi karakterdir GT alemin. Ne diyorsun ya? Çok çirkin de amın akıyım. Çok totoş gibiydi yani anladın mı?",
+     "klip_baslangic_sn": 3324.85,
+     "klip_bitis_sn": 3352.83
+    },
+    "neden": "komedi_puani_dusuk",
+    "onay": false,
+    "paket_imza": "8fd2886f58240be41bd43e861ff0992f3b5d1ba48ebb1f8eaaae46320d7a296b",
+    "puan": 16.25,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "komedi_puani_dusuk",
+    "zaman": "2026-12-11T23:13:22Z"
+   },
+   "paket": "cikti/tolunay-oren-20261211-01a2667b/klip-02.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261211-01a2667b-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 41,
+     "medyan_yuz_alani": 0.011205,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "8457f1fe288e8ca5d0ffdb24c3ca0d99445d96564d72170bbd6a531d4c75f496",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 41
+    },
+    "juri": {
+     "aileler": [
+      "gpt",
+      "nemotron"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 2,
+     "imza": "cde1b70e1a9b61721d45192628c3275a5d03ef0545c5e3017f0db2a7fad21841",
+     "neden": "komedi_puani_dusuk",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "inkling",
+       "alinti": "Dribbling yapabiliriz.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3419.38,
+       "gerekce": "Kesit ilk saniyelerde arabanın iyi gittiğini ve frenlerin kötü olduğunu söyleyerek hafif bir tezat kuruyor; 'Dribbling yapabiliriz' ifadesi arabaya basketbol terimi uygulayarak bağlam bilmeyen izleyicide küçük bir absürtlük gülümsemesi yaratıyor. Ancak kesitin büyük kısmı oyun/teknik konuşması ve fren şikâyetinin tekrarı; net, kendi başına güçlü bir kurulum-sonuç yapısı yok, küfür tek başına puan yükseltmez. Bu yüzden gülümseten ama zayıf bir an olarak 4.",
+       "kanitli": false,
+       "kurulum_alintisi": "Çünkü bak şöyle şöyle gidiliyor anladın mı?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3416.88,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 41.3
+      },
+      {
+       "aile": "kimi",
+       "alinti": "",
+       "espri_sn": 0,
+       "gerekce": "Kesit, araba modu ve frenler hakkında sıradan oyun yorumundan oluşuyor. Kaba fren benzetmesi ile GT6 göndermesi, bağlam bilmeyen izleyici için ilk üç saniyede başlayan bir komedi kurulumu ve net bir sonuç oluşturmuyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 33.7
+      },
+      {
+       "aile": "step",
+       "alinti": "Ama frenler yok hala anasının amı gibi.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3420.08,
+       "gerekce": "Kurulum kesitin ilk 3 saniyesinde başlamıyor; 'dribbling' ile 'fren yok' arasındaki bağlantı bağlam bilmeyen izleyici için net değil. Teknik oyun detayları ve tepki ağırlıklı, bağımsız komedi değeri düşük.",
+       "kanitli": false,
+       "kurulum_alintisi": "Dribbling yapabiliriz.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3419.38,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 53.7
+      },
+      {
+       "aile": "claude",
+       "alinti": "Ama frenler yok hala anasının amı gibi.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3420.08,
+       "gerekce": "Kurulum 3405.7 sn'de, kesitin ilk 3 saniyesi içinde başlıyor; ancak asıl kurulum 'frenleri kötü' sözü 3411.92 sn'de geliyor. Espri, frenlerin kötülüğünü küfürlü bir benzetmeyle bitiriyor ve gülümseten bir an yaratıyor. Ancak 'GT6 yolsa iki yıldızı kapmıştık' gibi oyun içi referans, bağlam bilmeyen izleyici için espriyi zayıflatıyor. Espri bağımsız ve net değil, bu yüzden 4 veriyorum.",
+       "kanitli": false,
+       "kurulum_alintisi": "Ya frenleri hala kötü bu arada.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3411.92,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 14.2
+      },
+      {
+       "aile": "gpt",
+       "alinti": "Ama frenler yok hala anasının amı gibi.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3420.08,
+       "gerekce": "Arabanın iyi gitmesi ve frenlerinin kötü olması üzerine sıradan oyun yorumu; belirgin bir espri sonucu yok.",
+       "kanitli": true,
+       "kurulum_alintisi": "İyi gidiyor ha.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3407.06,
+       "model": "codex/gpt-6.1-terra",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 5.0
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Ama frenler yok hala anasının amı gibi.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3420.08,
+       "gerekce": "Kurulum 3. saniyede başlamış ancak içerik sıradan bir araba konuşmasıdır. Espri yalnızca küfür içeren bir tepki cümlesine dayanmaktadır; bağlam bilmeyen izleyiciye açık ve kendi başına komik bir kurulum-sonuç yapısı yoktur.",
+       "kanitli": true,
+       "kurulum_alintisi": "Oğlum araba bir şey diyeyim mi sana?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3405.7,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 2.1
+      }
+     ],
+     "puan": 2.0,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 3405.7,
+       "bit": 3406.94,
+       "metin": "Oğlum araba bir şey diyeyim mi sana?"
+      },
+      {
+       "bas": 3407.06,
+       "bit": 3407.6,
+       "metin": "İyi gidiyor ha."
+      },
+      {
+       "bas": 3408.4,
+       "bit": 3410.2,
+       "metin": "Şu an bak mesela şey yapa yapa gidiyorum."
+      },
+      {
+       "bas": 3410.38,
+       "bit": 3411.6,
+       "metin": "Araba harbiden iyi gidiyor."
+      },
+      {
+       "bas": 3411.92,
+       "bit": 3413.32,
+       "metin": "Ya frenleri hala kötü bu arada."
+      },
+      {
+       "bas": 3414.2,
+       "bit": 3415.98,
+       "metin": "Ama yani mod fena olmamış."
+      },
+      {
+       "bas": 3416.88,
+       "bit": 3419.28,
+       "metin": "Çünkü bak şöyle şöyle gidiliyor anladın mı?"
+      },
+      {
+       "bas": 3419.38,
+       "bit": 3419.98,
+       "metin": "Dribbling yapabiliriz."
+      },
+      {
+       "bas": 3420.08,
+       "bit": 3421.68,
+       "metin": "Ama frenler yok hala anasının amı gibi."
+      },
+      {
+       "bas": 3423.75,
+       "bit": 3425.57,
+       "metin": "GT6 yolsa iki yıldızı kapmıştık."
+      }
+     ],
+     "dokum_metni": "Oğlum araba bir şey diyeyim mi sana? İyi gidiyor ha. Şu an bak mesela şey yapa yapa gidiyorum. Araba harbiden iyi gidiyor. Ya frenleri hala kötü bu arada. Ama yani mod fena olmamış. Çünkü bak şöyle şöyle gidiliyor anladın mı? Dribbling yapabiliriz. Ama frenler yok hala anasının amı gibi. GT6 yolsa iki yıldızı kapmıştık.",
+     "klip_baslangic_sn": 3405.35,
+     "klip_bitis_sn": 3425.92
+    },
+    "neden": "komedi_puani_dusuk",
+    "onay": false,
+    "paket_imza": "cde1b70e1a9b61721d45192628c3275a5d03ef0545c5e3017f0db2a7fad21841",
+    "puan": 13.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "komedi_puani_dusuk",
+    "zaman": "2026-12-11T23:14:18Z"
+   },
+   "paket": "cikti/tolunay-oren-20261211-01a2667b/klip-03.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261211-01a266e0-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
+     "duzen": "tek",
+     "duzen_nedeni": "yuz_yok",
+     "kare": 36,
+     "medyan_yuz_alani": 0,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "f89fff099d612b7f3a000408ff24963f6783969f2606362d6d4b9e3bd97072ec",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0,
+     "surum": 2,
+     "yuz_orani": 0.0,
+     "yuzlu_kare": 0
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 1984.88,
+       "bit": 1985.56,
+       "metin": "Salak mısın sen?"
+      },
+      {
+       "bas": 1985.8,
+       "bit": 1987.8,
+       "metin": "Niye biz buralara dönelim abi böyle olsaydı ya?"
+      },
+      {
+       "bas": 1989.58,
+       "bit": 1990.66,
+       "metin": "Ne olur olsun artık."
+      },
+      {
+       "bas": 1991.02,
+       "bit": 1992.14,
+       "metin": "Ya oğlum çok şey yedik ya."
+      },
+      {
+       "bas": 1992.24,
+       "bit": 1993.14,
+       "metin": "Token çok yedik amana."
+      },
+      {
+       "bas": 1993.2,
+       "bit": 1994.16,
+       "metin": "Ona üzülüyorum ben ya."
+      },
+      {
+       "bas": 1995.16,
+       "bit": 1996.64,
+       "metin": "Token'ı boş işlerde yedik abi."
+      },
+      {
+       "bas": 1999.44,
+       "bit": 2000.7,
+       "metin": "Mitre'in çok güzel kurdu bitirdi."
+      },
+      {
+       "bas": 2000.8,
+       "bit": 2001.42,
+       "metin": "Abi yapamıyoruz."
+      },
+      {
+       "bas": 2001.52,
+       "bit": 2002.24,
+       "metin": "Bizde yetenek yok."
+      },
+      {
+       "bas": 2002.78,
+       "bit": 2003.38,
+       "metin": "Bizde yetenek yok."
+      }
+     ],
+     "dokum_metni": "Salak mısın sen? Niye biz buralara dönelim abi böyle olsaydı ya? Ne olur olsun artık. Ya oğlum çok şey yedik ya. Token çok yedik amana. Ona üzülüyorum ben ya. Token'ı boş işlerde yedik abi. Mitre'in çok güzel kurdu bitirdi. Abi yapamıyoruz. Bizde yetenek yok. Bizde yetenek yok.",
+     "klip_baslangic_sn": 1984.53,
+     "klip_bitis_sn": 2003.73
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "175d67ef3f3e5f925d252d27cf10ba914a26a210330e64cf80109b572f496e3a",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-11T23:14:22Z"
+   },
+   "paket": "cikti/tolunay-oren-20261211-01a266e0/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261211-01a266e0-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
+     "duzen": "tek",
+     "duzen_nedeni": "yuz_yok",
+     "kare": 44,
+     "medyan_yuz_alani": 0,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "d1537375020a31472646e0e960778807be4182077cf4fa56729c9c6619b9d7ba",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0,
+     "surum": 2,
+     "yuz_orani": 0.0,
+     "yuzlu_kare": 0
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 2237.74,
+       "bit": 2239.82,
+       "metin": "Oğlum sen bu yapay zekan tam salak."
+      },
+      {
+       "bas": 2239.82,
+       "bit": 2244.28,
+       "metin": "Bak benim Cloud şu an dünya üzerinde kimsenin Cloud'u benim Cloud kadar zeki değildir."
+      },
+      {
+       "bas": 2244.4,
+       "bit": 2245.08,
+       "metin": "Öyle diyeyim Ahmet sana."
+      },
+      {
+       "bas": 2248.18,
+       "bit": 2249.68,
+       "metin": "Sen herkesin her istediğini yapmak zorunda mısın?"
+      },
+      {
+       "bas": 2249.78,
+       "bit": 2251.34,
+       "metin": "Abi bizde yok ki egoist yayıncılık yok."
+      },
+      {
+       "bas": 2251.46,
+       "bit": 2252.9,
+       "metin": "Yani kendi istediğimi yapayım sizi."
+      },
+      {
+       "bas": 2253.78,
+       "bit": 2255.1,
+       "metin": "Köpek yerine koyayım sizi."
+      },
+      {
+       "bas": 2255.2,
+       "bit": 2256.0,
+       "metin": "Kendi istediğimi yapayım."
+      },
+      {
+       "bas": 2256.08,
+       "bit": 2256.38,
+       "metin": "Bizde yok."
+      },
+      {
+       "bas": 2256.5,
+       "bit": 2257.22,
+       "metin": "Bizde herkes dost."
+      },
+      {
+       "bas": 2257.56,
+       "bit": 2258.86,
+       "metin": "Hepiniz benim dostumsunuz."
+      }
+     ],
+     "dokum_metni": "Oğlum sen bu yapay zekan tam salak. Bak benim Cloud şu an dünya üzerinde kimsenin Cloud'u benim Cloud kadar zeki değildir. Öyle diyeyim Ahmet sana. Sen herkesin her istediğini yapmak zorunda mısın? Abi bizde yok ki egoist yayıncılık yok. Yani kendi istediğimi yapayım sizi. Köpek yerine koyayım sizi. Kendi istediğimi yapayım. Bizde yok. Bizde herkes dost. Hepiniz benim dostumsunuz.",
+     "klip_baslangic_sn": 2237.39,
+     "klip_bitis_sn": 2259.21
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "44e2777ecd335621f0e79ca5843595fb5da8f9a3d197abdfd83f1c6ac436fc5e",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-11T23:14:26Z"
+   },
+   "paket": "cikti/tolunay-oren-20261211-01a266e0/klip-02.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261211-01a266e0-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: yuz_ortada)",
+     "duzen": "tek",
+     "duzen_nedeni": "yuz_ortada",
+     "kare": 59,
+     "medyan_yuz_alani": 0.00509,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "d3596a039926b43d319bf65ea3e1adf67df27e72efa7e5d72be6c496ddc37dc7",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.745763,
+     "surum": 2,
+     "yuz_orani": 0.830508,
+     "yuzlu_kare": 49
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 2716.84,
+       "bit": 2717.98,
+       "metin": "Anlayan var mı içeri gittiğimi?"
+      },
+      {
+       "bas": 2718.06,
+       "bit": 2719.66,
+       "metin": "Burada olmadığımı anlayan var mı aranızda?"
+      },
+      {
+       "bas": 2720.66,
+       "bit": 2721.48,
+       "metin": "Kimse anlamadı."
+      },
+      {
+       "bas": 2721.58,
+       "bit": 2722.76,
+       "metin": "Anladınız mı gerçekten ya?"
+      },
+      {
+       "bas": 2722.86,
+       "bit": 2723.56,
+       "metin": "Onu anladınız mı?"
+      },
+      {
+       "bas": 2724.22,
+       "bit": 2725.18,
+       "metin": "Ben anlamamıştım."
+      },
+      {
+       "bas": 2725.26,
+       "bit": 2725.88,
+       "metin": "İçeri gittim geldim."
+      },
+      {
+       "bas": 2725.98,
+       "bit": 2726.62,
+       "metin": "Anladınız mı var onu?"
+      },
+      {
+       "bas": 2728.08,
+       "bit": 2730.12,
+       "metin": "Ya içeri bir gittim yatak odasında ışığı yanıyor."
+      },
+      {
+       "bas": 2730.18,
+       "bit": 2730.72,
+       "metin": "Özden uyuyor."
+      },
+      {
+       "bas": 2730.82,
+       "bit": 2731.32,
+       "metin": "Dedim ne oluyor?"
+      },
+      {
+       "bas": 2731.4,
+       "bit": 2732.7,
+       "metin": "Niye ışık açık uyuyorsun ya?"
+      },
+      {
+       "bas": 2732.8,
+       "bit": 2733.8,
+       "metin": "Kedi açmış ışığı."
+      },
+      {
+       "bas": 2734.6,
+       "bit": 2736.38,
+       "metin": "Bu evdeki hayvanlar benden daha zeki."
+      },
+      {
+       "bas": 2736.46,
+       "bit": 2737.34,
+       "metin": "Ona çok üzülüyorum ya."
+      },
+      {
+       "bas": 2738.34,
+       "bit": 2739.98,
+       "metin": "Evdeki 3 hayvan benden daha zeki."
+      }
+     ],
+     "dokum_metni": "Anlayan var mı içeri gittiğimi? Burada olmadığımı anlayan var mı aranızda? Kimse anlamadı. Anladınız mı gerçekten ya? Onu anladınız mı? Ben anlamamıştım. İçeri gittim geldim. Anladınız mı var onu? Ya içeri bir gittim yatak odasında ışığı yanıyor. Özden uyuyor. Dedim ne oluyor? Niye ışık açık uyuyorsun ya? Kedi açmış ışığı. Bu evdeki hayvanlar benden daha zeki. Ona çok üzülüyorum ya. Evdeki 3 hayvan benden daha zeki.",
+     "klip_baslangic_sn": 2716.49,
+     "klip_bitis_sn": 2745.98
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "35b5ea2dd2af406b22f942aeb0e0a7a1b8cdb26ab9b31525c8b12cce5eace0cd",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-11T23:14:30Z"
+   },
+   "paket": "cikti/tolunay-oren-20261211-01a266e0/klip-03.json",
+   "tur": "klip"
+  },
   "wtcn-20261117-6bbe5c53-klip-02": {
    "kanal_url": "https://kick.com/wtcn",
    "metin": {
