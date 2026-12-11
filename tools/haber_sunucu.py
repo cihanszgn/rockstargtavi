@@ -78,19 +78,37 @@ def uyari(state, since=0):
             break
         streak.append(row)
     exhausted = 'yazar' in result.get('model_zincir_hatalari', [])
-    if not exhausted and len(streak) < 2:
+    # Tek bir tükenmiş tur uyarı sebebi değildir (2026-12-11 05:10: ertesi tur yayın yaptı, yayın rezervi vardı).
+    # Tükenme de olsa olmasa da uyarı için en az 2 ardışık yayınsız tur gerekir.
+    if len(streak) < 2:
         return None
     # Aynı boş yayın serisi boyunca yalnız bir uyarı; başarılı yayından sonra yeni seri.
-    key = str(streak[-1].get('zaman')) if streak else str(result.get('zaman'))
+    key = str(streak[-1].get('zaman'))
     if oku(state / 'uyari-durum.json', {}).get('son_seri') == key:
         return None
+    stages = set(result.get('model_zincir_hatalari') or [])
     reasons = []
     for entry in result.get('modeller', []):
-        reason = entry.get('neden') or entry.get('atlandi') or entry.get('sonuc', 'ok' if entry.get('tuttu') else '?')
-        reason = re.sub(r'https?://\S+|(?i:bearer)\s+\S+|nvapi-[\w-]+', '[gizlendi]', reason)
-        reasons.append(f"{entry.get('model')}: {entry.get('sonuc', '')} {reason[:160]}")
+        if not isinstance(entry, dict) or entry.get('tuttu'):
+            continue
+        if stages and entry.get('asama') and entry['asama'] not in stages:
+            continue
+        reason = entry.get('neden') or entry.get('atlandi') or entry.get('sonuc') or '?'
+        reasons.append(f"{entry.get('model')}: {entry.get('sonuc', '')} {neden_temizle(reason)}")
     title = 'Yazar zinciri tükendi' if exhausted else 'İki ardışık tur haber yayımlamadı'
-    return key, (title + '.\n' + '\n'.join(dict.fromkeys(reasons)))[:3400]
+    lines = [f'{title}.', f'Üst üste {len(streak)} tur haber yayımlanmadı.', *list(dict.fromkeys(reasons))[:UYARI_SATIR]]
+    return key, '\n'.join(lines)[:UYARI_SINIR]
+
+
+UYARI_SINIR = 1500
+UYARI_SATIR = 8
+
+
+def neden_temizle(reason, sinir=160):
+    """Model hata nedenini bildirime uygun tek satıra indirir: sır/adres gizlenir, ham JSON parçası atılır."""
+    text = re.sub(r'https?://\S+|(?i:bearer)\s+\S+|nvapi-[\w-]+', '[gizlendi]', str(reason))
+    text = re.sub(r'\{\s*"[^"\n]*"\s*:.*', '[ham-çıktı]', text, flags=re.S)  # opencode olay akışı parçası
+    return re.sub(r'\s+', ' ', text).strip()[:sinir]
 
 
 def calisma_kaniti(state, since=0):

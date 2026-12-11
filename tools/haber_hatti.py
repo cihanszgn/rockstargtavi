@@ -807,6 +807,61 @@ def dil_alan_duzelt(text):
     return text
 
 
+BASLIK_SINIR = 100
+BASLIK_EN_KISA = 40       # kırpma sonrası bundan kısa başlık anlamını yitirir: kırpılmaz
+BASLIK_EN_UZUN = 200      # bundan uzun başlık kırpma değil model arızasıdır: reddedilir
+BASLIK_BAGLAC = frozenset(' '.join((
+    'a an and or the of to in on at by for with from as',                      # en
+    've ile ya da de ki için',                                                 # tr
+    'y o el la las los un una del en con por para al',                         # es
+    'et ou le les une des du dans sur pour avec par au aux',                   # fr
+    'und oder der die das ein eine den dem von zu im auf für mit',             # de
+    'het een van voor met op aan',                                             # nl
+)).split())
+
+
+def baslik_kirp(baslik, lang, oyun='', takma=None, sinir=BASLIK_SINIR):
+    """Yalnız uzunluk sınırını aşan başlığı sözcük sınırında kırpar; başka hiçbir sınırı gevşetmez.
+
+    2026-12-11 05:10: fr başlığı 103 karakter olduğu için bütün haber reddedildi (görünür 'Rumeur : ' etiketi
+    sonradan eklenince sınır aşılıyor). Kırpma kuralları: başlığın başı (etiket dahil) korunur; oyun adı kırpmadan
+    önce başlıkta geçiyorsa kırpmadan sonra da geçmek zorundadır, yoksa başlık olduğu gibi döner ve uzunluk
+    denetimi reddetmeye devam eder; boşluksuz, çok kısalacak ya da 200 karakterden uzun başlığa dokunulmaz.
+    Çince başlık sınırı (50) sözcüksüz yazıldığı için kırpılmaz."""
+    if not isinstance(baslik, str) or lang == 'zh' or not sinir < len(baslik.strip()) <= BASLIK_EN_UZUN:
+        return baslik
+    text = baslik.strip()
+    head = text[:sinir + 1]
+    cut = head.rfind(' ') if not text[sinir].isspace() else sinir
+    if cut <= 0:
+        return baslik
+    out = text[:cut]
+    # açık kalmış parantez grubunu at
+    for opener, closer in (('(', ')'), ('[', ']')):
+        if out.count(opener) > out.count(closer):
+            out = out[:out.rindex(opener)]
+    # sarkan noktalama ve bağlaç ("... ve", "... et") atılır
+    while True:
+        trimmed = re.sub(r'[\s,;:–—\-|/“"\'‘’(\[]+$', '', out)
+        last = re.search(r'(\S+)$', trimmed)
+        if last and last.group(1).casefold() in BASLIK_BAGLAC and len(trimmed) > len(last.group(1)):
+            trimmed = trimmed[:last.start()]
+        if trimmed == out:
+            break
+        out = trimmed
+    if len(out) < BASLIK_EN_KISA:
+        return baslik
+    if oyun:
+        tam = f' {oto.norm(oyun)} '
+        if tam.strip() and tam in f' {oto.norm(text)} ' and tam not in f' {oto.norm(out)} ':
+            return baslik  # oyunun tam adı kırpılan kuyrukta
+        if oyun_adi.gecer(text, oyun, takma) and not oyun_adi.gecer(out, oyun, takma):
+            return baslik
+    if oto.dogrulanmamis_etiketi(text, lang) and not oto.dogrulanmamis_etiketi(out, lang):
+        return baslik
+    return out
+
+
 CUMLE_SONU = re.compile(r'(?<=[.!?…])["”’»)\]]*\s+(?![a-zà-ÿçğıöşüß])|(?<=[。！？])')
 
 
@@ -1784,6 +1839,8 @@ class Hat:
                 hata(f'haber fields missing={sorted(required - set(article))}, extra={sorted(set(article) - required)}')
             if not isinstance(article['diller'], dict) or set(article['diller']) != set(oto.DILLER):
                 hata('haber diller şeması eksik/fazla')
+            oyun_ad = str(article.get('oyun') or '').strip()
+            takma_ad = oyun_adi.takma_adlar(self.root)
             for lang, text in article['diller'].items():
                 if not isinstance(text, dict):
                     hata(f'{lang}: haber dil alanı nesne olmalı')
@@ -1794,6 +1851,7 @@ class Hat:
                 if any(not isinstance(text[k], str) for k in ('baslik', 'ozet', 'metin')) or not isinstance(text['etiketler'], list):
                     hata('haber dil alan türleri geçersiz')
                 text['metin'] = paragraflari_duzelt(text['metin'])
+                text['baslik'] = baslik_kirp(text['baslik'], lang, oyun_ad, takma_ad)
                 oto.uzunluk_denetle(lang, text)
             if not isinstance(article['otomasyon'], dict) or not isinstance(article['platform'], list) or any(not isinstance(p, str) for p in article['platform']):
                 hata('haber otomasyon/platform alan türleri geçersiz')

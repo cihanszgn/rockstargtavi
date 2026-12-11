@@ -532,6 +532,47 @@ class HatTests(unittest.TestCase):
         self.assertEqual(h.paragraflari_duzelt('Version 1.2 e. g. fix. a b c d'), 'Version 1.2 e. g. fix. a b c d')
         self.assertEqual(h.paragraflari_duzelt(None), None)
 
+    def test_baslik_kirp_trims_overlong_title_at_word_boundary_keeping_label_and_game(self):
+        baslik = ('Rumeur : Star Wars Knights of the Old Republic Remake serait bien réel et ses premières images '
+                  'semblent déjà très prometteuses')
+        self.assertGreater(len(baslik), 100)
+        out = h.baslik_kirp(baslik, 'fr', 'Star Wars: Knights of the Old Republic Remake')
+        self.assertLessEqual(len(out), 100)
+        self.assertTrue(baslik.startswith(out))
+        self.assertIn(baslik[len(out)], ' ')  # sözcük sınırı: sözcük ortasından kesilmez
+        self.assertTrue(out.startswith('Rumeur : '))
+        self.assertTrue(h.oyun_adi.gecer(out, 'Star Wars: Knights of the Old Republic Remake'))
+        self.assertFalse(out.endswith((' ', ',', ':', ' et', ' de', ' la')))
+        # trim sonrası uzunluk denetimi geçer
+        metin = '\n\n'.join([' '.join(['kelime'] * 50)] * 2)
+        h.oto.uzunluk_denetle('fr', {'baslik': out, 'metin': metin})
+
+    def test_baslik_kirp_dangling_connector_and_open_bracket_are_removed(self):
+        a = 'Elden Ring Nightreign: ' + 'harika ' * 11 + 've'
+        self.assertEqual(len(a), 102)
+        out = h.baslik_kirp(a, 'tr', 'Elden Ring Nightreign')
+        self.assertLessEqual(len(out), 100)
+        self.assertFalse(out.endswith(' ve'))
+        b = 'Hades II ' + 'güncelleme ' * 8 + 'notları yayında (yeni silahlar ve'
+        out = h.baslik_kirp(b, 'tr', 'Hades II')
+        self.assertLessEqual(len(out), 100)
+        self.assertNotIn('(', out)
+
+    def test_baslik_kirp_never_loses_game_name_or_touches_other_cases(self):
+        # Oyun adı kesilecek kuyrukta: kırpılmaz, uzunluk denetimi reddetmeye devam eder.
+        uzun = 'Yeni yama notları, birçok hata düzeltmesi ve dengeleme değişikliği ile oyuncuları sevindirdi: Hades II'
+        self.assertGreater(len(uzun), 100)
+        self.assertTrue(h.oyun_adi.gecer(uzun, 'Hades II'))
+        self.assertEqual(h.baslik_kirp(uzun, 'tr', 'Hades II'), uzun)
+        kisa = 'Hades II yama notları yayında'
+        self.assertEqual(h.baslik_kirp(kisa, 'tr', 'Hades II'), kisa)
+        zh = '传闻：' + '很长的标题' * 30
+        self.assertEqual(h.baslik_kirp(zh, 'zh', 'Hades II'), zh)
+        devasa = 'Hades II ' + 'kelime ' * 40
+        self.assertEqual(h.baslik_kirp(devasa, 'tr', 'Hades II'), devasa)  # 200+ karakter model arızası
+        self.assertEqual(h.baslik_kirp('X' * 120, 'en', ''), 'X' * 120)  # boşluk yok: kesilemez
+        self.assertEqual(h.baslik_kirp(None, 'en', ''), None)
+
     def test_source_guard_common_sentence_starts_across_languages(self):
         candidate = {'kaynak_metni': 'Rockstar changed GTA 6.'}
         texts = {'en': ('Following GTA 6 changes.', 'Despite GTA 6 changes.'),
@@ -1761,7 +1802,7 @@ class HatTests(unittest.TestCase):
             resmi_url=next(s['url'] for s in article['kaynaklar'] if h.oto.resmi(s['url'])),
             teyit_zamani=now.isoformat(), oyuncuya_fayda='Oyuncular yeni sezonun değişikliklerini öğrenir.')
         bad_article = json.loads(json.dumps(article))
-        bad_article['diller']['tr']['baslik'] += 'X' * 110
+        bad_article['diller']['tr']['metin'] = ' '.join(['word'] * 20)  # kelime sayısı sınırı gevşemez
         bad_reply = {'durum': 'yazildi', 'haber': bad_article, 'senaryolar': {'tr': {}}}
         self.hat.config['yazar'] = [{'ad': 'writer'}]
         candidate = dict(self._aday(0, 'Sezon'), kaynak_metni=json.dumps(article['diller'], ensure_ascii=False) + ' PC')
@@ -1776,6 +1817,34 @@ class HatTests(unittest.TestCase):
         self.assertIn('tr: başlık en fazla 100 karakter', seen_prompts[1])
         self.assertNotIn('senaryo düzeltmesi', seen_prompts[1])
         self.assertFalse(any(m.get('deneme') == 'yedek' for m in self.hat.sonuc['modeller']))
+
+    def test_overlong_title_alone_is_trimmed_and_not_rejected_for_length(self):
+        oid = 'r6-siege-operation-vital-signal-duyuruldu-2026-11-15'
+        now = datetime(2026, 11, 16, 14, tzinfo=timezone.utc)
+        article = next(x for x in h.oku(h.ROOT / 'data/icerik.json') if x['id'] == oid)
+        for lang, content in article['diller'].items():
+            metin = ' '.join(content['metin'].split())
+            ayirac = '。' if lang == 'zh' else '. '
+            content['metin'] = metin.replace(ayirac, ayirac.rstrip() + '\n\n', 1)
+            content['etiketler'] = ['#RainbowSixSiege', '#Ubisoft', '#PC']
+        article.setdefault('otomasyon', {}).update(hype=8, konu=oid, teyit_turu='resmi',
+            resmi_url=next(s['url'] for s in article['kaynaklar'] if h.oto.resmi(s['url'])),
+            teyit_zamani=now.isoformat(), oyuncuya_fayda='Oyuncular yeni sezonun değişikliklerini öğrenir.')
+        bad_article = json.loads(json.dumps(article))
+        bad_article['diller']['tr']['baslik'] += ' ' + ' '.join(['ayrıntı'] * 6)  # yalnız başlık 100'ü aşar
+        bad_reply = {'durum': 'yazildi', 'haber': bad_article, 'senaryolar': {'tr': {}}}
+        self.hat.config['yazar'] = [{'ad': 'writer'}]
+        candidate = dict(self._aday(0, 'Sezon'), kaynak_metni=json.dumps(article['diller'], ensure_ascii=False) + ' PC')
+        seen_prompts = []
+        def fake_model(spec, prompt):
+            seen_prompts.append(prompt)
+            return json.dumps(bad_reply)
+        with patch.object(self.hat, 'prompt', return_value='BASE'), \
+                patch.object(self.hat, 'model', side_effect=fake_model):
+            self.assertIsNone(self.hat.yaz(candidate))
+        self.assertEqual(len(seen_prompts), 2)
+        self.assertNotIn('başlık en fazla 100 karakter', seen_prompts[1])
+        self.assertIn('senaryo düzeltmesi', seen_prompts[1])
 
     def test_writer_prompt_and_single_source_warning_list_allowed_tur_values(self):
         prompt = (h.ROOT / 'otomasyon/yazar-gorev.txt').read_text(encoding='utf-8')

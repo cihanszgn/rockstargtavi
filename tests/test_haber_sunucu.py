@@ -70,6 +70,56 @@ class SunucuTests(unittest.TestCase):
         self.assertIn('İki ardışık', sunucu.uyari(state)[1])
         self.assertIsNone(sunucu.uyari(state, since=time.time() + 10))
 
+    def _hat(self, rows, result):
+        state = self.hat.state
+        h.oto.json_yaz(state / 'sonuc.json', result)
+        (state / 'hat.log').write_text('\n'.join(json.dumps(r) for r in rows), encoding='utf-8')
+        return state
+
+    def test_single_exhausted_run_followed_by_success_sends_nothing(self):
+        # 2026-12-11 05:10: tek tükenme, 06:10 yayın yaptı; gürültülü uyarı gitmemeli.
+        exhausted = {'zaman': '5', 'model_zincir_hatalari': ['yazar'],
+                     'modeller': [{'asama': 'yazar', 'model': 'nvidia', 'sonuc': 'json', 'neden': 'invalid JSON fr'}]}
+        state = self._hat([{'zaman': '4', 'eklenen': ['a']}, {'zaman': '5', 'eklenen': []}], exhausted)
+        self.assertIsNone(sunucu.uyari(state))
+        ok = {'zaman': '6', 'model_zincir_hatalari': [], 'modeller': [{'model': 'nvidia', 'tuttu': True}]}
+        state = self._hat([{'zaman': '5', 'eklenen': []}, {'zaman': '6', 'eklenen': ['b']}], ok)
+        self.assertIsNone(sunucu.uyari(state))
+
+    def test_exhaustion_alerts_only_when_it_persists_two_tours(self):
+        result = {'zaman': '6', 'model_zincir_hatalari': ['yazar'],
+                  'modeller': [{'asama': 'yazar', 'model': 'free', 'sonuc': 'timeout', 'neden': 'zaman aşımı'}]}
+        state = self._hat([{'zaman': '5', 'eklenen': []}, {'zaman': '6', 'eklenen': []}], result)
+        key, message = sunucu.uyari(state)
+        self.assertEqual(key, '5')
+        self.assertTrue(message.startswith('Yazar zinciri tükendi.'))
+        # Aynı seri için ikinci kez uyarı yok; yeni yayından sonra yeni seri uyarır.
+        h.oto.json_yaz(state / 'uyari-durum.json', {'son_seri': key})
+        self.assertIsNone(sunucu.uyari(state))
+        # Tükenme olmadan iki boş tur: eski davranış korunur.
+        result['model_zincir_hatalari'] = []
+        h.oto.json_yaz(state / 'sonuc.json', result)
+        h.oto.json_yaz(state / 'uyari-durum.json', {})
+        self.assertTrue(sunucu.uyari(state)[1].startswith('İki ardışık tur haber yayımlamadı.'))
+
+    def test_alert_text_only_latest_failures_clean_and_capped(self):
+        raw = ('python (1): {"type":"step_finish","part":{"tokens":{"total":9}}}\n{"type":"text","part":{"text":"x"}} '
+               'quota wait https://x.example/y?k=1 Bearer abc123')
+        result = {'zaman': '6', 'model_zincir_hatalari': ['yazar'], 'modeller': [
+            {'asama': 'eleme', 'model': 'ok-model', 'tuttu': True, 'sonuc': 'ok'},
+            {'asama': 'yazar', 'model': 'opencode-free', 'sonuc': 'token-cut', 'neden': raw},
+            *[{'asama': 'yazar', 'model': f'm{i}', 'sonuc': 'json', 'neden': 'uzun ' * 100} for i in range(30)]]}
+        state = self._hat([{'zaman': '5', 'eklenen': []}, {'zaman': '6', 'eklenen': []}], result)
+        message = sunucu.uyari(state)[1]
+        self.assertLessEqual(len(message), 1500)
+        self.assertNotIn('{"type"', message)
+        self.assertNotIn('step_finish', message)
+        self.assertNotIn('abc123', message)
+        self.assertNotIn('https://', message)
+        self.assertNotIn('\n\n', message)
+        self.assertIn('opencode-free', message)
+        self.assertNotIn('ok-model', message)
+
     def test_success_evidence_requires_a_publication_or_a_valid_writer_or_auditor_result(self):
         state = self.hat.state
         self.assertFalse(sunucu.calisma_kaniti(state))  # sonuç dosyası yok
