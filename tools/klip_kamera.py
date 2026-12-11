@@ -45,7 +45,15 @@ VARSAYILAN = {
     'kamera_kenar_esik': 8.0,        # kenar belirginliği eşiği (gri seviye / px; kareler arası medyan, tepe - yan ortalama)
     'kamera_icerik_en_az_alan': 0.4, # kamera dışarıda bırakılınca içerik kırpması kaynak alanının en az bu kesri kalmalı
     'kamera_icerik_pay': 1.12,       # kamera dışarı bırakılırken kutu bu katsayıyla büyütülür
+    'kamera_bilinen_kutu': True,     # tespit 'tek' derse ama kararlı canlı yüz aynı yayıncının daha önce ONAYLANMIŞ
+                                     # (görünürlük kapısından geçmiş) kamera kutusunun içindeyse o kutu kullanılır
+    'kamera_bilinen_kare_orani': 0.7,# bilinen kutu için yüzün görüldüğü kare kesri en az bu
+    'kamera_bilinen_yuz_orani': 0.1, # yüz genişliği / bilinen kutu genişliği en az bu (2026-12-11 ölçüm: Jahrein'de küçük
+                                     # webcam yüzü 0.09 ile büyük eski kutuya düştü, son kapı 'yüz çok küçük' dedi)
 }
+
+# Bilinen kutuya düşülen 'tek' nedenleri: yüz var ama karar emin değil. yuz_yok/sabit_simge/cok_yuz/kamera_buyuk girmez.
+BILINEN_KUTU_NEDENLERI = ('yuz_ortada', 'celiskili_yuz', 'yuz_kararsiz')
 
 KUTU_KENARLARI = ('x', 'y', 'w', 'h')
 
@@ -318,8 +326,23 @@ def kesim_plani(plan: dict, kare_oran: float, icerik_panel_oran: float, kamera_p
     return plan
 
 
+def bilinen_kutu_sec(kumeler: list[dict], bilinen_kutular, ayar: dict | None = None):
+    """Kararlı, sabit simge olmayan bir yüz kümesinin merkezi bilinen (daha önce onaylı) kutulardan birinin içindeyse
+    (kutu, küme) döner; yoksa None. Kutular en yeniden eskiye denenir (listenin SONU en yeni)."""
+    a = ayarla(ayar)
+    for kutu in reversed(list(bilinen_kutular or [])):
+        if not kutu_gecerli(kutu):
+            continue
+        x, y, w, h = (float(v) for v in kutu)
+        for k in kumeler:
+            if (k['oran'] >= a['kamera_bilinen_kare_orani'] and k['kare'] >= 3 and not sabit_simge_mi(k, a)
+                    and x <= k['cx'] <= x + w and y <= k['cy'] <= y + h and k['w'] >= a['kamera_bilinen_yuz_orani'] * w):
+                return (x, y, w, h), k
+    return None
+
+
 def plan_kur(tespitler: list[list[tuple]], kare_oran: float, ayar: dict | None = None, elle_kutu=None,
-             kenar_bulucu=None, zaman_std=None) -> dict:
+             kenar_bulucu=None, zaman_std=None, bilinen_kutular=None) -> dict:
     """Tespitlerden tam plan. elle_kutu (yayıncı kaydındaki kamera_kutu) tespiti ezer. kenar_bulucu(yuz) -> kutu|None
     (kenar bulma; yoksa None). zaman_std(kumeler) -> [float] (yüz yaması hareketi; yoksa None). Plan 'duzen' = 'kamera' | 'tek'. Hepsi JSON'a yazılabilir."""
     a = ayarla(ayar)
@@ -342,6 +365,15 @@ def plan_kur(tespitler: list[list[tuple]], kare_oran: float, ayar: dict | None =
         return plan
     karar = karar_ver(kumeler, a)
     plan.update(karar)
+    if (karar['duzen'] != 'kamera' and karar['neden'] in BILINEN_KUTU_NEDENLERI and a['kamera_bilinen_kutu']
+            and bilinen_kutular):
+        bulunan = bilinen_kutu_sec(kumeler, bilinen_kutular, a)
+        if bulunan is not None and bulunan[0][2] * bulunan[0][3] <= a['kamera_en_cok_alan']:
+            kutu, k = bulunan
+            plan.update({'duzen': 'kamera', 'neden': 'bilinen_kutu', 'ilk_neden': karar['neden'],
+                         'yuz': (round(k['cx'], 4), round(k['cy'], 4), round(k['w'], 4), round(k['h'], 4)),
+                         'kamera_kutu': tuple(round(v, 5) for v in kutu), 'kutu_kaynagi': 'gecmis'})
+            return plan
     if karar['duzen'] != 'kamera':
         if karar['yuz'] and karar['neden'] == 'kamera_buyuk':
             plan['yuz'] = tuple(round(v, 4) for v in karar['yuz'])
@@ -510,7 +542,7 @@ def kenar_ara(kareler: list, yuz, ayar: dict | None = None):
 
 
 def kamera_bul(ff: str, kaynak: str, bas: float, sure: float, yerel_hls: bool, ayar: dict | None = None,
-               elle_kutu=None, kare_oran: float = 16 / 9) -> dict:
+               elle_kutu=None, kare_oran: float = 16 / 9, bilinen_kutular=None) -> dict:
     """Klip başına bir kez: kare örnekle, yüz bul, planı kur. Hata olursa KameraHatasi (çağıran 'tek'e düşer)."""
     a = ayarla(ayar)
     with tempfile.TemporaryDirectory(prefix='kamera-') as t:
@@ -520,6 +552,6 @@ def kamera_bul(ff: str, kaynak: str, bas: float, sure: float, yerel_hls: bool, a
         oran = w / h
         tesp = yuzleri_bul(kareler, a)
         plan = plan_kur(tesp, oran, a, elle_kutu, kenar_bulucu=lambda yuz: kenar_ara(kareler, yuz, a),
-                        zaman_std=lambda kumeler: kume_hareketi(kareler, kumeler))
+                        zaman_std=lambda kumeler: kume_hareketi(kareler, kumeler), bilinen_kutular=bilinen_kutular)
         plan['kare_oran'] = round(oran, 4)
         return plan

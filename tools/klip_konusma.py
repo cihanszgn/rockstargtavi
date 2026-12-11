@@ -23,6 +23,8 @@ import wave
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urljoin
 
+import klip_ses_olay
+
 KLIP_MIN_SN = 18
 
 AYAR = {
@@ -394,9 +396,12 @@ def puan_birlestir(sohbet, konusma, ayar):
     return round((a * min(100, max(0, sohbet)) + b * konusma * 10) / (a + b), 3)
 
 
-def sinira_oturt(sentences, bas, bit, minimum=KLIP_MIN_SN, maximum=59):
+def sinira_oturt(sentences, bas, bit, minimum=KLIP_MIN_SN, maximum=59, bas_agirlik=1.0, kurulum_pay=None):
     """Olayın tamamını kapsayan en yakın TAM cümle çifti; sığmıyorsa kesmez.
     Sayısal süreyi doldurmak için cümle ortasına rastgele saniye eklenmez.
+    `kurulum_pay` verilirse önce başı yargının ilk cümlesinden en çok o kadar önce olan çiftler
+    denenir (kurulum ilk 3 sn'de kalsın; asgari süre sonu uzatarak dolar), yoksa eski aramaya düşer.
+    `bas_agirlik` başı kaydırmanın sona göre ceza katıdır.
     """
     maximum = min(59, maximum)
     pairs = []
@@ -408,9 +413,13 @@ def sinira_oturt(sentences, bas, bit, minimum=KLIP_MIN_SN, maximum=59):
             if duration > maximum:
                 break
             if last.get('tam', True) and last['bit'] >= bit - .25 and minimum <= duration <= maximum:
-                pairs.append((abs(first['bas'] - bas) + abs(last['bit'] - bit), first['bas'], last['bit']))
+                pairs.append((bas_agirlik * abs(first['bas'] - bas) + abs(last['bit'] - bit), first['bas'], last['bit']))
     if not pairs:
         return None
+    if kurulum_pay is not None:
+        anchored = [p for p in pairs if p[1] >= bas - kurulum_pay]
+        if anchored:
+            pairs = anchored
     _, a, b = min(pairs)
     # ASR kelime saatleri birkaç yüz ms oynayabilir; ses payı da süre sınırına dahildir.
     pad = min(.35, max(0, (maximum - (b-a)) / 2))
@@ -1114,10 +1123,61 @@ def kaynak_denetimi(kayitlar, model, yanitlar=None, tarif=None):
     return result
 
 
+def ses_katmani(vod, dizin, cfg, report):
+    """Kahkaha/heyecan/yükseklik zaman çizelgesi; hata konuşma katmanını durdurmaz."""
+    folder = pathlib.Path(dizin) / 'dokum' / vod['anahtar'].replace(':', '-')
+    try:
+        c = klip_ses_olay.zaman_cizelgesi(folder, vod, imza, cfg)
+    except (OSError, ValueError, RuntimeError, ImportError) as e:
+        report['ses_olay'] = {'durum': 'hata', 'neden': f'{type(e).__name__}: {e}'[:300]}
+        return None
+    if not c:
+        report['ses_olay'] = {'durum': 'ses önbelleği yok'}
+        return None
+    puan, z = klip_ses_olay.ses_puani(c, cfg)
+    report['ses_olay'] = {'durum': 'açık', 'model': c.get('model'), 'hata': c.get('hata'),
+                          'sure_sn': c.get('sure_sn'), 'aday': []}
+    return c, puan, z
+
+
+def ses_adaylari(ses, adaylar, vod, cfg):
+    """Sohbetin kaçırdığı kahkaha/heyecan zirveleri; mevcut adayların ±30 sn'si atlanır.
+    Zirve genelde esprinin hemen arkasındadır: yargı penceresi zirveden 45 sn önce başlar."""
+    out = []
+    for t in klip_ses_olay.tepeler(ses[1], cfg['ses_aday_sayisi'] + len(adaylar) + 5,
+                                   cfg['ses_aday_esik'], cfg['ses_aday_ayrim_sn']):
+        if len(out) >= cfg['ses_aday_sayisi']:
+            break
+        if t < 45 or t > vod['sure_sn'] - 20:
+            continue
+        if any(k['klip_baslangic_sn'] - 30 <= t <= k['klip_bitis_sn'] + 30 for k in adaylar):
+            continue
+        out.append({'zirve_sn': float(t), 'zirve_dilimleri': [float(t)], 'puan': 0,
+                    'klip_baslangic_sn': max(0.0, t - 30.0), 'klip_bitis_sn': min(vod['sure_sn'], t + 5.0),
+                    'baskin': 'ses', 'kaynaklar': ['ses']})
+    return out
+
+
+def ses_birlestir(item, ses, cfg):
+    """Birleşik puan: (1-w)·(sohbet+konuşma) + w·100·ses. Bileşenler pakete yazılır."""
+    comp = klip_ses_olay.bilesenler(ses[0], ses[1], ses[2], item['klip_baslangic_sn'],
+                                    item['klip_bitis_sn'], kuyruk=2.0)
+    if not comp:
+        return item
+    w = float(cfg['ses_agirlik'])
+    item['ses_bilesenleri'] = comp
+    item['birlesik_puan'] = {'sohbet': item.get('sohbet_puani'), 'konusma': item.get('konusma_puani'),
+                             'ses': comp['ses_puani'], 'ses_agirlik': w, 'ses_oncesi': item['puan']}
+    item['puan'] = round((1 - w) * item['puan'] + w * 100 * comp['ses_puani'], 3)
+    item['birlesik_puan']['sonuc'] = item['puan']
+    return item
+
+
 def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
            model=None, dokumcu=dokum_al):
     """Önce bütün ASR, sonra bütün LLM: VRAM'de aynı anda tutulmazlar."""
-    cfg = {**AYAR, **ayar, 'kisa_ad': ayar.get('kisa_ad') or vod.get('kisa_ad') or vod.get('yayinci')}
+    cfg = {**AYAR, **klip_ses_olay.AYAR, **ayar,
+           'kisa_ad': ayar.get('kisa_ad') or vod.get('kisa_ad') or vod.get('yayinci')}
     started = time.monotonic()
     report = {'durum': 'konuşma katmanı kapalı', 'adaylar': [], 'tarama_anlari': [], 'dokum': [], 'kararlar': []}
     if not cfg['konusma'] or cfg.get('yontem') == 'yogunluk':
@@ -1143,6 +1203,12 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
         report['tam_tarama'] = full
         if not sentences:
             raise RuntimeError('konuşma dökümü boş')
+        # Canlı turda çizelge her turda büyür; ses katmanı yalnız biten VOD'da çalışır.
+        ses = ses_katmani(vod, dizin, cfg, report) if cfg.get('ses_olay') and not canli else None
+        if ses is not None and cfg['ses_aday_sayisi'] > 0:
+            extra = ses_adaylari(ses, adaylar, vod, cfg)
+            report['ses_olay']['aday'] = [x['zirve_sn'] for x in extra]
+            adaylar = list(adaylar) + extra
         if model is None:
             model = ModelYolu(cfg)
         model = ButceliModel(model, cfg['konusma_cagri_butcesi'] * max(1, math.ceil(vod['sure_sn']/7200)))
@@ -1230,16 +1296,22 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
                         report['kararlar'].append({**decision, 'sonuc': 'kaynak vetosu', 'yargi': answer, 'denetim': check})
                         continue
                     item['konusma_kaynak_denetimi'] = check
+                capa = ({'bas_agirlik': float(cfg['kurulum_bas_agirlik']), 'kurulum_pay': float(cfg['kurulum_pay_sn'])}
+                        if cfg.get('kurulum_capa') else {})
                 bounds = sinira_oturt(sentences, answer['bas_sn'], answer['bit_sn'],
-                                      klip_min_sn, min(klip_azami_sn, konusma_azami_sn))
+                                      klip_min_sn, min(klip_azami_sn, konusma_azami_sn), **capa)
                 if bounds is None and konusma_azami_sn > klip_azami_sn:
                     bounds = sinira_oturt(sentences, answer['bas_sn'], answer['bit_sn'],
-                                          klip_min_sn, konusma_azami_sn)
+                                          klip_min_sn, konusma_azami_sn, **capa)
                 if bounds is None:
                     report['kararlar'].append({**decision, 'yargi': answer,
                         'sonuc': f'{klip_min_sn}–{konusma_azami_sn} sn tam cümle aralığı yok'})
                     continue
                 a, b = bounds
+                if ses is not None:
+                    # Kahkaha espriden sonra gelir; sönene kadar sonu uzat (yeni cümleye girmeden).
+                    son = klip_ses_olay.kahkaha_sonu(ses[0], answer['bit_sn'], cfg['ses_kuyruk_azami_sn'])
+                    b = klip_ses_olay.sonu_uzat(sentences, a, b, son, konusma_azami_sn)
                 gaps = report['dokum_olcumleri'][0].get('hls_kesintileri', []) if report['dokum_olcumleri'] else []
                 if any(a < y and x < b for x, y in gaps):
                     report['kararlar'].append({**decision, 'sonuc': 'HLS kesintisini aşıyor', 'yargi': answer})
@@ -1268,6 +1340,8 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
         merged = aday_birlestir(combined)
         for item in merged:
             item['puan'] = puan_birlestir(item['sohbet_puani'], item.get('konusma_puani'), cfg)
+            if ses is not None:
+                ses_birlestir(item, ses, cfg)
             seconds = int(item['zirve_sn'])
             item['zirve_zaman'] = f'{seconds//60}:{seconds%60:02d}'
         report.update(durum='açık', model_cagrilari=getattr(model, 'olcum', []),

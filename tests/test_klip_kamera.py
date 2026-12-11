@@ -281,3 +281,85 @@ class DuzenTesti(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class BilinenKutuTesti(unittest.TestCase):
+    """Tespit 'tek' der ama yüz yayıncının daha önce onaylı kamera kutusunun içindeyse o kutu kullanılır."""
+    KUTU = (0.0, 0.5, 0.26, 0.33)
+
+    def test_yuz_ortada_bilinen_kutuya_duser(self):
+
+        t = sabit(cx=0.4, cy=0.5)              # ortada: karar 'yuz_ortada'
+        self.assertEqual(kk.plan_kur(t, ORAN, zaman_std=std(30.0))['neden'], 'yuz_ortada')
+        p = kk.plan_kur(t, ORAN, zaman_std=std(30.0), bilinen_kutular=[(0.3, 0.35, 0.25, 0.3)])
+        self.assertEqual((p['duzen'], p['neden'], p['ilk_neden'], p['kutu_kaynagi']),
+                         ('kamera', 'bilinen_kutu', 'yuz_ortada', 'gecmis'))
+        self.assertEqual(p['kamera_kutu'], (0.3, 0.35, 0.25, 0.3))
+
+    def test_kutu_disindaki_yuz_tek_kalir(self):
+        t = sabit(cx=0.4, cy=0.5)
+        p = kk.plan_kur(t, ORAN, zaman_std=std(30.0), bilinen_kutular=[self.KUTU])
+        self.assertEqual((p['duzen'], p['neden']), ('tek', 'yuz_ortada'))
+
+    def test_sabit_simge_bilinen_kutuya_dusmez(self):
+        t = sabit(cx=0.4, cy=0.5)
+        p = kk.plan_kur(t, ORAN, zaman_std=std(0.01), bilinen_kutular=[(0.3, 0.35, 0.25, 0.3)])
+        self.assertEqual(p['duzen'], 'tek')
+
+    def test_yuz_yok_bilinen_kutuya_dusmez(self):
+        p = kk.plan_kur([[] for _ in range(10)], ORAN, bilinen_kutular=[self.KUTU])
+        self.assertEqual((p['duzen'], p['neden']), ('tek', 'yuz_yok'))
+
+    def test_seyrek_yuz_esik_alti(self):
+        t = [[(0.4, 0.5, 0.03, 0.06, 0.9)] if i < 6 else [] for i in range(10)]   # 0.6 < 0.7
+        self.assertIsNone(kk.bilinen_kutu_sec(kk.kumele(t, ORAN), [(0.3, 0.35, 0.25, 0.3)]))
+
+    def test_buyuk_kutu_kullanilmaz(self):
+        t = sabit(cx=0.4, cy=0.5)
+        p = kk.plan_kur(t, ORAN, zaman_std=std(30.0), bilinen_kutular=[(0.1, 0.1, 0.8, 0.8)])
+        self.assertEqual(p['duzen'], 'tek')
+
+    def test_kutuya_gore_cok_kucuk_yuz(self):
+        t = sabit(cx=0.4, cy=0.5)              # yüz w 0.03, kutu w 0.35 -> 0.086 < 0.1
+        p = kk.plan_kur(t, ORAN, zaman_std=std(30.0), bilinen_kutular=[(0.25, 0.3, 0.35, 0.3)])
+        self.assertEqual(p['duzen'], 'tek')
+
+    def test_ayar_kapali(self):
+        t = sabit(cx=0.4, cy=0.5)
+        p = kk.plan_kur(t, ORAN, {'kamera_bilinen_kutu': False}, zaman_std=std(30.0),
+                        bilinen_kutular=[(0.3, 0.35, 0.25, 0.3)])
+        self.assertEqual(p['duzen'], 'tek')
+
+    def test_kucuk_kamera_kararini_ezmez(self):
+        p = kk.plan_kur(sabit(), ORAN, zaman_std=std(30.0), bilinen_kutular=[(0.5, 0.0, 0.2, 0.2)])
+        self.assertEqual(p['neden'], 'kucuk_kamera')
+
+
+class BilinenKutuManifestTesti(unittest.TestCase):
+    def test_onayli_kamera_paketleri_okunur(self):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as t:
+            d = pathlib.Path(t)
+            (d / 'cikti' / 'v').mkdir(parents=True)
+
+            def paket(ad, kanal, duzen, kutu):
+                (d / 'cikti' / 'v' / ad).write_text(json.dumps(
+                    {'kanal': kanal, 'platform': 'kick', 'kamera_plani': {'duzen': duzen, 'kamera_kutu': kutu}}),
+                    encoding='utf-8')
+                return f'cikti/v/{ad}'
+            og = {
+                'a': {'tur': 'klip', 'paket': paket('k1.json', 'x', 'kamera', [0, .5, .2, .3]),
+                      'kalite': {'gorunurluk': {'onay': True}}},
+                'b': {'tur': 'klip', 'paket': paket('k2.json', 'x', 'kamera', [0, .6, .2, .3]),
+                      'kalite': {'gorunurluk': {'onay': False}}},
+                'c': {'tur': 'klip', 'paket': paket('k3.json', 'y', 'kamera', [0, .7, .2, .3]),
+                      'kalite': {'gorunurluk': {'onay': True}}},
+                'd': {'tur': 'klip', 'paket': paket('k4.json', 'x', 'tek', None),
+                      'kalite': {'gorunurluk': {'onay': True}}},
+            }
+            m = d / 'klipler.json'
+            m.write_text(json.dumps({'ogeler': og}), encoding='utf-8')
+            self.assertEqual(yk.bilinen_kamera_kutulari('kick', 'x', [d], m), [(0.0, 0.5, 0.2, 0.3)])
+            self.assertEqual(yk.bilinen_kamera_kutulari('kick', 'z', [d], m), [])
+            self.assertEqual(yk.bilinen_kamera_kutulari('kick', 'x', [d], d / 'yok.json'), [])

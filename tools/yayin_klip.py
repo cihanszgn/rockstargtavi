@@ -1389,6 +1389,8 @@ def paket_json(vod: dict, klip: dict, mp4: pathlib.Path, dogrulama: dict, ayar: 
         'dokum_metni': klip.get('dokum_metni'),
         'dokum_cumleleri': klip.get('dokum_cumleleri'),
         'konusma_plan_araligi': klip.get('konusma_plan_araligi'),
+        'ses_bilesenleri': klip.get('ses_bilesenleri'),
+        'birlesik_puan': klip.get('birlesik_puan'),
         'aday_kaynaklari': klip.get('kaynaklar', ['sohbet']),
         'zirve_mesaj_sayisi': klip.get('zirve_mesaj_sayisi'),
         'zirve_farkli_kullanici': klip.get('farkli_kullanici'),
@@ -1821,6 +1823,43 @@ def klip_dogrula(ff: str, mp4: pathlib.Path) -> dict:
     return bilgi
 
 
+_BILINEN_KUTU_ONBELLEK: dict = {}
+
+
+def bilinen_kamera_kutulari(platform: str | None, kanal: str | None, dizinler=None, manifest=None, azami: int = 5) -> list:
+    """Aynı yayıncının görünürlük kapısından GEÇMİŞ ('kamera' düzenli) kliplerindeki kamera kutuları, eskiden yeniye
+    (en çok `azami`). Kaynak: data/klipler.json kalite.gorunurluk.onay + paketin kamera_plani. Hata/eksikte boş liste.
+    Süreç içinde önbelleklenir (kesim başına yeniden okunmaz)."""
+    if not kanal:
+        return []
+    manifest = pathlib.Path(manifest or ROOT / 'data' / 'klipler.json')
+    dizinler = [pathlib.Path(d) for d in (dizinler or [calisma_dizini()])]
+    anahtar = (platform, kanal, str(manifest), tuple(map(str, dizinler)), azami)
+    if anahtar in _BILINEN_KUTU_ONBELLEK:
+        return _BILINEN_KUTU_ONBELLEK[anahtar]
+    kutular = []
+    try:
+        ogeler = json.loads(manifest.read_text(encoding='utf-8')).get('ogeler') or {}
+    except (OSError, ValueError):
+        ogeler = {}
+    for _, o in sorted(ogeler.items(), key=lambda kv: str(kv[1].get('paket') or '')):
+        gor = ((o.get('kalite') or {}).get('gorunurluk') or {}) if isinstance(o, dict) else {}
+        if o.get('tur') != 'klip' or not gor.get('onay') or not o.get('paket'):
+            continue
+        for d in dizinler:
+            try:
+                pk = json.loads((d / o['paket']).read_text(encoding='utf-8'))
+            except (OSError, ValueError):
+                continue
+            plan = pk.get('kamera_plani') or {}
+            if (pk.get('kanal') == kanal and (platform is None or pk.get('platform') == platform)
+                    and plan.get('duzen') == 'kamera' and klip_kamera.kutu_gecerli(plan.get('kamera_kutu'))):
+                kutular.append(tuple(float(v) for v in plan['kamera_kutu']))
+            break
+    _BILINEN_KUTU_ONBELLEK[anahtar] = kutular[-azami:]
+    return _BILINEN_KUTU_ONBELLEK[anahtar]
+
+
 def kamera_karari(vod: dict, ayar: dict, ff: str, kaynak: str, bas: float, sure: float, yerel: bool) -> tuple[dict, dict]:
     """'kamera' düzeni için klip başına bir kez kamera bulur. Dönüş: (etkin ayar, plan özeti). Etkin ayarda duzen
     'kamera' (plan '_kamera_plan'da) ya da tek panel ('kadraj'; tek büyük yüz varsa '_kamera_merkez_x'). Herhangi bir
@@ -1828,7 +1867,11 @@ def kamera_karari(vod: dict, ayar: dict, ff: str, kaynak: str, bas: float, sure:
     pn = yerlesim({**ayar, 'duzen': 'kamera'})['paneller']
     kadraj = {**ayar, 'duzen': 'kadraj'}
     try:
-        plan = klip_kamera.kamera_bul(ff, kaynak, bas, sure, yerel, ayar, vod.get('kamera_kutu'))
+        bilinen = (bilinen_kamera_kutulari(vod.get('platform'), vod.get('kanal'),
+                                           [calisma_dizini(), *([pathlib.Path(r'C:\Cihan.Ai\.scratch\yayin-klip')]
+                                                                if os.name == 'nt' else [])])
+                   if klip_kamera.ayarla(ayar)['kamera_bilinen_kutu'] and not vod.get('kamera_kutu') else None)
+        plan = klip_kamera.kamera_bul(ff, kaynak, bas, sure, yerel, ayar, vod.get('kamera_kutu'), bilinen_kutular=bilinen)
         plan = klip_kamera.kesim_plani(plan, plan['kare_oran'], pn['icerik']['oran'], pn['kamera']['oran'],
                                        min(max(float(ayar.get('kadraj_oran', AYAR_VARSAYILAN['kadraj_oran'])),
                                                KADRAJ_EN_AZ), KAYNAK_ORAN), ayar)
