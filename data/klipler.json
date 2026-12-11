@@ -1178,6 +1178,207 @@
    "paket": "cikti/eraycan-20261206-01a24c40/klip-02.json",
    "tur": "klip"
   },
+  "eraycan-20261210-01a260d2-klip-01": {
+   "hesap": "klip",
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 36,
+     "medyan_yuz_alani": 0.01163,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "70f4bae5dac8c7b76bbcde966ab1eb8bea194d328d785ef43717406725308a7b",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 36
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "gpt",
+      "inkling",
+      "kimi",
+      "nemotron"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 5,
+     "imza": "fa905e599d79b0d0789ca2bae698d8cbaeebe06e46d0dc015061d7d38008f516",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "step",
+       "hata": "python.exe (1): NVIDIA çağrısı başarısız: NVIDIA çıktısı token sınırında kesildi",
+       "kanitli": false,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "inkling",
+       "alinti": "Senin kazandığını 3'te 1'ini kazansam seni yok ederim dedi bana direkt.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 996.39,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor ve alıntılanan aşırı özgüvenli tehdit kendi başına gülümsetici; ancak net bir komedi dönüşü yok, daha çok anekdot/övünme hissi veriyor ve son cümledeki 'sedasyonsuz' ifadesi belirsiz. Bu yüzden 7 değil, hafif komik bandında.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bana ne dedi biliyor musun ilk cümlesi?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 992.71,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 100.8
+      },
+      {
+       "aile": "kimi",
+       "alinti": "Senin kazandığını 3'te 1'ini kazansam seni yok ederim dedi bana direkt.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 996.39,
+       "gerekce": "Kurulum hemen başlıyor ve aktarılan ilk cümledeki abartılı, kibirli meydan okuma hafif gülümsetiyor. Ancak bu iddiayı güçlü bir espriye dönüştüren net bir sonuç veya beklenmedik dönüş yok.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bana ne dedi biliyor musun ilk cümlesi?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 992.71,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 4,
+       "sure_sn": 81.9
+      },
+      {
+       "aile": "claude",
+       "alinti": "Senin kazandığını 3'te 1'ini kazansam seni yok ederim dedi bana direkt.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 996.39,
+       "gerekce": "Kesit, bağlamı bilmeyen izleyiciye de anlaşılır bir hayal kırıklığı ve küçümseme esprisi sunuyor: 'Senin kazandığının üçte birini kazansam seni yok ederim' cümlesi kendi başına gülümsetiyor. Kurulum ('ilk cümlesi ne dedi') biraz zayıf ve espri 'kazanma' bağlamına dayanıyor, ama kesit içinde yer alıyor. Devamındaki 'trol zannediyordum' kısmı esprinin gücünü ne artırıyor ne azaltıyor, bu yüzden puan 4–6 aralığında kaldı.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bana ne dedi biliyor musun ilk cümlesi?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 992.71,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 10.8
+      },
+      {
+       "aile": "gpt",
+       "alinti": "Senin kazandığını 3'te 1'ini kazansam seni yok ederim dedi bana direkt.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 996.39,
+       "gerekce": "Kurulum var ancak aktarılan söz tek başına net bir espri sonucu oluşturmuyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bana ne dedi biliyor musun ilk cümlesi?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 992.71,
+       "model": "codex/gpt-6.1-terra",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 5.4
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Senin kazandığını 3'te 1'ini kazansam seni yok ederim dedi bana direkt.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 996.39,
+       "gerekce": "Dökümde bir bağlam yok; kimle, ne konuda ve hangi koşullarda bu söz söylendiği bilinmiyor. Söz yalnız bir tehdit/tepki içeriyor, bağlam bilmeyen izleyiciye açık ve kendi başına komik bir kurulum-sonuç yapısı yok.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bana ne dedi biliyor musun ilk cümlesi?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 992.71,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 1.8
+      }
+     ],
+     "puan": 4,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 992.71,
+       "bit": 994.31,
+       "metin": "Bana ne dedi biliyor musun ilk cümlesi?"
+      },
+      {
+       "bas": 994.39,
+       "bit": 995.87,
+       "metin": "Bak ilk cümlesini söylüyorum size bana."
+      },
+      {
+       "bas": 996.39,
+       "bit": 999.35,
+       "metin": "Senin kazandığını 3'te 1'ini kazansam seni yok ederim dedi bana direkt."
+      },
+      {
+       "bas": 1000.05,
+       "bit": 1002.97,
+       "metin": "Ama ben mesela sedasyonsuz Ben trol zannediyordum ben mesela bunu."
+      }
+     ],
+     "dokum_metni": "Bana ne dedi biliyor musun ilk cümlesi? Bak ilk cümlesini söylüyorum size bana. Senin kazandığını 3'te 1'ini kazansam seni yok ederim dedi bana direkt. Ama ben mesela sedasyonsuz Ben trol zannediyordum ben mesela bunu.",
+     "klip_baslangic_sn": 992.21,
+     "klip_bitis_sn": 1010.21
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "fc0f6fc64fc54abd4557299c30bba0b361e5e55faab311d26938a863846cbe6c",
+    "paket_imza": "fa905e599d79b0d0789ca2bae698d8cbaeebe06e46d0dc015061d7d38008f516",
+    "puan": 49.59,
+    "surum": 1
+   },
+   "kanal_url": "https://kick.com/eray",
+   "kaynak": {
+    "dokum_metni": "Bana ne dedi biliyor musun ilk cümlesi? Bak ilk cümlesini söylüyorum size bana. Senin kazandığını 3'te 1'ini kazansam seni yok ederim dedi bana direkt. Ama ben mesela sedasyonsuz Ben trol zannediyordum ben mesela bunu.",
+    "kanal_url": "https://kick.com/eray",
+    "klip_baslangic_sn": 992.21,
+    "klip_bitis_sn": 1010.21,
+    "vod_url": "https://kick.com/eray/videos/01a260d2-2ae0-7b9e-b6b7-a1a9f1469f94",
+    "yayin_tarihi": "2026-12-10"
+   },
+   "metin": {
+    "aciklama": "Arkadaş sedasyondan çıkınca tehdit ediyor.\nKaynak: https://kick.com/eray\nKomixsi",
+    "baslik": "Eray odadan çıkıp sinirleniyor",
+    "etiketler": [
+     "#Eray",
+     "#Kick",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "1b1b1abac0d07840199a1219d1bae7063d0f3715e8b258e5295e1965628a02c9",
+    "otomatik": true,
+    "ozet": "fc0f6fc64fc54abd4557299c30bba0b361e5e55faab311d26938a863846cbe6c",
+    "zaman": "2026-12-11T03:11:45Z"
+   },
+   "otomatik": true,
+   "oyun": "",
+   "paket": "cikti/eraycan-20261210-01a260d2/klip-01.json",
+   "sure": 18.0,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-10",
+   "yayinci": "Eraycan",
+   "yayinda": {
+    "kapak": "klip-eraycan-20261210-01a260d2-klip-01-kapak.jpg",
+    "mp4_1080": "klip-eraycan-20261210-01a260d2-klip-01-1080.mp4",
+    "mp4_540": "klip-eraycan-20261210-01a260d2-klip-01-540.mp4",
+    "mp4_720": "klip-eraycan-20261210-01a260d2-klip-01-720.mp4",
+    "sure": 18.0,
+    "yuklenen_ozet": "fc0f6fc64fc54abd4557299c30bba0b361e5e55faab311d26938a863846cbe6c",
+    "zaman": "2026-12-11T03:12:03Z"
+   }
+  },
   "hype-20261118-bb86dc1f-klip-01": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/hype",
