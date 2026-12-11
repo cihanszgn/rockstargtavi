@@ -1,0 +1,108 @@
+{
+ "id": "forza-horizon-6-racers-paradise-2026-12-11",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Racers Paradise genişlemesi 21 Ocak'ta çıkıyor.",
+   "veri": {
+    "ust_etiket": "Güncelleme",
+    "baslik": "Forza Horizon 6: Racers Paradise 21 Ocak'ta çıkıyor",
+    "vurgu": [
+     "21 Ocak"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Yeni genişleme",
+    "alt": "Okinawa haritası"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Xbox Wire'den doğrulanmış bilgi.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Xbox Wire",
+    "alinti": "21 Ocak 2027'de çıkıyor"
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Xbox Wire",
+    "alt": "Resmi duyuru"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Okinawa'da 10 yeni araç ve 83 garaj öğesi var.",
+   "veri": {
+    "baslik": "Yeni içerikler",
+    "maddeler": [
+     {
+      "metin": "10 yeni araç"
+     },
+     {
+      "metin": "83 garaj öğesi"
+     },
+     {
+      "metin": "4 yeni yarış sahnesi"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "İçerik detayları",
+    "alt": "Araç ve garaj"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Çıkış tarihi 21 Ocak 2027.",
+   "veri": {
+    "etiket": "Çıkış",
+    "tarih": "21 Ocak",
+    "not": "2027"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "21 Ocak 2027",
+    "alt": "Resmi tarih"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Genişlemeyi indiriyor musun, yoksa ayrı satın almayı mı düşünüyorsun? Tamamı sitemizde, Control A Game'de.",
+   "veri": {
+    "cagri": "İlk gün alır mısın, indirimi mi beklersin?",
+    "alt": "Tamamı sitemizde, Control A Game'de."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Tam haber"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

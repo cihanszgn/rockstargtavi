@@ -1,0 +1,108 @@
+{
+ "id": "forza-horizon-6-racers-paradise-2026-12-11",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "La expansión Racers Paradise llega el 21 de enero.",
+   "veri": {
+    "ust_etiket": "Actualización",
+    "baslik": "Forza Horizon 6: Racers Paradise llega el 21 de enero",
+    "vurgu": [
+     "21 de enero"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Nueva expansión",
+    "alt": "Mapa de Okinawa"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Información verificada de Xbox Wire.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Xbox Wire",
+    "alinti": "Llega el 21 de enero"
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Xbox Wire",
+    "alt": "Anuncio oficial"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Okinawa tiene 10 coches nuevos y 83 elementos de garaje.",
+   "veri": {
+    "baslik": "Nuevo contenido",
+    "maddeler": [
+     {
+      "metin": "10 coches nuevos"
+     },
+     {
+      "metin": "83 elementos de garaje"
+     },
+     {
+      "metin": "4 nuevas escenas de carreras"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Detalles de contenido",
+    "alt": "Coches y garaje"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Fecha de lanzamiento es el 21 de enero de 2027.",
+   "veri": {
+    "etiket": "Lanzamiento",
+    "tarih": "21 de enero",
+    "not": "2027"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "21 de enero de 2027",
+    "alt": "Fecha oficial"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "¿Compras el día uno o esperas un descuento? Todos los detalles en nuestra web, Control A Game.",
+   "veri": {
+    "cagri": "Todos los detalles en nuestra web, Control A Game.",
+    "alt": "Todos los detalles en nuestra web, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Historia completa"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "id": "forza-horizon-6-racers-paradise-2026-12-11",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Racers Paradise expansion launches January 21.",
+   "veri": {
+    "ust_etiket": "Update",
+    "baslik": "Forza Horizon 6: Racers Paradise Coming January 21",
+    "vurgu": [
+     "January 21"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "New expansion",
+    "alt": "Okinawa map"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Verified information from Xbox Wire.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Xbox Wire",
+    "alinti": "Launching January 21"
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Xbox Wire",
+    "alt": "Official announcement"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Okinawa has 10 new cars and 83 garage items.",
+   "veri": {
+    "baslik": "New content",
+    "maddeler": [
+     {
+      "metin": "10 new cars"
+     },
+     {
+      "metin": "83 garage items"
+     },
+     {
+      "metin": "4 new racing scenes"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Content details",
+    "alt": "Cars and garage"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Release date is January 21, 2027.",
+   "veri": {
+    "etiket": "Release",
+    "tarih": "January 21",
+    "not": "2027"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "January 21, 2027",
+    "alt": "Official date"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Are you buying on day one or waiting for a discount? Read the full story on our site, Control A Game.",
+   "veri": {
+    "cagri": "Read the full story on our site, Control A Game.",
+    "alt": "Read the full story on our site, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Full story"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
