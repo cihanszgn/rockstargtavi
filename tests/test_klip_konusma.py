@@ -625,6 +625,54 @@ class TopluYargi(unittest.TestCase):
 
 
 class Onbellek(unittest.TestCase):
+    def test_hls_sesi_girdi_seek_hatasina_dusmeden_keser(self):
+        import wave
+        import struct
+        def decoder(args, **kwargs):
+            # Reproduced on Eraycan: input-side HLS seek can retain the
+            # first segment's beginning; output-side seek gives the requested PCM.
+            value = 7 if args.index('-ss') > args.index('-i') else 0
+            with wave.open(args[-1], 'wb') as w:
+                w.setparams((1, 2, 16000, 0, 'NONE', 'not compressed'))
+                w.writeframes(struct.pack('<h', value)*10*16000)
+            return subprocess.CompletedProcess(args, 0, b'', b'')
+        with tempfile.TemporaryDirectory() as d:
+            target = pathlib.Path(d)/'audio.wav'
+            source = {'bolumler': [{'bas': 0, 'bit': 20, 'sure': 20,
+                                   'url': 'https://example.test/1.ts', 'kesinti': False}]}
+            with patch.object(k.subprocess, 'run', side_effect=decoder):
+                k.ses_zamanli('ff', source, 7, 17, target)
+            with wave.open(str(target)) as w:
+                self.assertEqual(struct.unpack('<h', w.readframes(1))[0], 7)
+
+    def test_eski_hls_seek_dokumu_ve_sesi_yeniden_kullanilmaz(self):
+        with tempfile.TemporaryDirectory() as d:
+            folder = pathlib.Path(d)/'dokum'/'kick-test'
+            legacy = k.imza({'surum': 1, 'model': CFG['konusma_kucuk_model'],
+                'cihaz': 'cpu', 'yedek': CFG['konusma_kucuk_model'],
+                'parca': k.AYAR['konusma_parca_sn'], 't0': 100})
+            k.json_yaz(folder/legacy/'00000.json', {'kelimeler': [
+                {'bas': 1, 'bit': 2, 'metin': 'Eski.'}], 'aralik': [0, 300], 'olcum': {}})
+            legacy_audio = folder/'ses'/f"{k.imza([100, 0, 315])}.wav"
+            legacy_audio.parent.mkdir(parents=True, exist_ok=True)
+            legacy_audio.write_bytes(b'old-clock')
+            downloads = []
+            def download(ff, url, a, b, target):
+                downloads.append(target)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(b'new-clock')
+                return {'sure_sn': 0}
+            def transcribe(*args, **kwargs):
+                return {'segmentler': [{'kelimeler': [{'bas': 1, 'bit': 2, 'metin': 'Yeni.'}]}],
+                        'olcum': {}, 'model': 'small', 'cihaz': 'cpu'}
+            rows, measurements = k.dokum_al(VOD, [(0, 30)], d, CFG, 'ff',
+                lambda _: '#EXT-X-STREAM-INF:BANDWIDTH=230000\na.m3u8',
+                calistir=transcribe, indir=download)
+            self.assertIn('Yeni.', rows[0]['metin'])
+            self.assertEqual(len(downloads), 1)
+            self.assertNotEqual(downloads[0], legacy_audio)
+            self.assertEqual(k.ses_referansi(VOD, 1, measurements)['dosya'], str(downloads[0]))
+
     def test_worker_bitmis_ust_surec_kapanmissa_asr_tekrarlanmaz(self):
         calls=[]
         raw={'segmentler':[],'olcum':{},'model':'small','cihaz':'cpu'}

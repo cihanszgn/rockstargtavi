@@ -68,7 +68,7 @@ ACIKLAMA_YASAK_VARSAYILAN = (
     'ananı*', 'anasını*', 'bacını*', 'şerefsiz*', 'gerizekalı*',
 )
 ACIKLAMA_TIK = re.compile(r'efsane|hayatının şoku|\bşok|inanılmaz|devasa sürpriz|yoruma|abone ol|part \d|herkes şaşkın|yok artık', re.I)
-SURUM = 1
+SURUM = 2  # Output-side HLS seek; pre-v2 ASR/WAV timestamps are not reusable.
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
@@ -163,7 +163,7 @@ def ses_zamanli(ff, kaynak, bas, bit, hedef):
             audio = pathlib.Path(td) / f'{i}.wav'
             seek = hls_pencere(group, a, b, local)
             r = subprocess.run([ff, '-hide_banner', '-loglevel', 'error', '-y',
-                '-protocol_whitelist', 'file,http,https,tcp,tls,crypto', '-ss', str(seek), '-i', str(local),
+                '-protocol_whitelist', 'file,http,https,tcp,tls,crypto', '-i', str(local), '-ss', str(seek),
                 '-t', str(b-a), '-vn', '-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le', str(audio)],
                 capture_output=True, timeout=300)
             if r.returncode or not audio.exists():
@@ -337,7 +337,7 @@ def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir
         if value is not None:
             measurements.append({**value['olcum'], 'onbellek': True, 'parca_yolu': str(path)})
         else:
-            key = [vod['t0_epoch'], a, b] + (['pdt2'] if pdt else [])
+            key = [SURUM, vod['t0_epoch'], a, b] + (['pdt2'] if pdt else [])
             audio = folder / 'ses' / f'{imza(key)}.wav'
             dl = indir(ff, {'url': url, 'bolumler': bolumler} if bolumler else url, a, b, audio)
             worker = path.with_suffix('.worker.json')
@@ -352,7 +352,8 @@ def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir
                 for w in s['kelimeler']:
                     if core_a <= a + (w['bas'] + w['bit']) / 2 < core_b:
                         words.append({**w, 'bas': round(a+w['bas'], 3), 'bit': round(a+w['bit'], 3)})
-            value = {'kelimeler': words, 'olcum': {**raw['olcum'], 'indirme_sn': dl['sure_sn'],
+            value = {'kelimeler': words, 'ses_yolu': str(audio), 'ses_bas_sn': a,
+                     'olcum': {**raw['olcum'], 'indirme_sn': dl['sure_sn'],
                      'tahmini_indirme_bayt': int((b-a)*bw/8), 'model': raw['model'],
                      'cihaz': raw['cihaz'], 'geri_dusme': raw.get('geri_dusme', [])},
                      'aralik': [core_a, core_b]}
@@ -1139,6 +1140,11 @@ def ses_referansi(vod, bas, olcumler):
         value = json.loads(path.read_text(encoding='utf-8'))
         a, b = value['aralik']
         if a <= bas < b:
+            if value.get('ses_yolu'):
+                wav = pathlib.Path(value['ses_yolu'])
+                if wav.exists():
+                    return {'dosya': str(wav), 'bas_sn': value['ses_bas_sn'], 'hedef_bas_sn': bas}
+                return None
             left, right = max(0, a-15), min(vod['sure_sn'], b+15)
             key = [vod['t0_epoch'], left, right] + (['pdt2'] if path.parent.name.endswith('-pdt2') else [])
             wav = path.parent.parent / 'ses' / (imza(key)+'.wav')
