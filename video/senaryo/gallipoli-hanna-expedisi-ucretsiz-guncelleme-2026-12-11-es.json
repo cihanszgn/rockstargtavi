@@ -1,0 +1,112 @@
+{
+ "id": "gallipoli-hanna-expedisi-ucretsiz-guncelleme-2026-12-11",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "La Expedición Hanna es gratis. La nueva actualización de Gallipoli está aquí.",
+   "veri": {
+    "ust_etiket": "ACTUALIZACIÓN",
+    "baslik": "Gallipoli Expedición Hanna Actualización Gratuita",
+    "vurgu": [
+     "Gratuita",
+     "Actualización"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Gallipoli Expedición Hanna",
+    "alt": "Actualización gratuita lanzada"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Según Xbox Wire, esta actualización se lanzó el 3 de diciembre.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Xbox Wire",
+    "alinti": "Contenido más grande desde el lanzamiento"
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Fuente Xbox Wire",
+    "alt": "Lanzado el 3 de diciembre"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "¿Qué hay en la actualización? Chat de voz de proximidad, cuatro nuevas piezas de equipo y dos paquetes cosméticos.",
+   "veri": {
+    "baslik": "Nuevo Contenido",
+    "maddeler": [
+     {
+      "metin": "Chat de voz de proximidad añadido"
+     },
+     {
+      "metin": "Cuatro nuevas piezas de equipo"
+     },
+     {
+      "metin": "Dos nuevos paquetes cosméticos"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Nuevas Funciones",
+    "alt": "Equipo y chat"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "La actualización está disponible en XBOX Series X|S y PC. Soporte completo de crossplay incluido.",
+   "veri": {
+    "baslik": "Plataformas",
+    "platformlar": [
+     "PC"
+    ],
+    "sayilar": [],
+    "not": "Disponible en XBOX Series X|S y PC"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "XBOX y PC",
+    "alt": "Soporte completo de crossplay"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "¿Juegas a Gallipoli? ¿Probarás esta actualización? Todos los detalles en nuestra web, Control A Game.",
+   "veri": {
+    "cagri": "Comparte tus comentarios",
+    "alt": "Todos los detalles en nuestra web, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Todos los detalles en nuestra web"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

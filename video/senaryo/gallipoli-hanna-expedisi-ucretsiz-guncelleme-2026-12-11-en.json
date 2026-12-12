@@ -1,0 +1,117 @@
+{
+ "id": "gallipoli-hanna-expedisi-ucretsiz-guncelleme-2026-12-11",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Hanna Expedition is free. Gallipoli's new update is here.",
+   "veri": {
+    "ust_etiket": "UPDATE",
+    "baslik": "Gallipoli Hanna Expedition Free Update",
+    "vurgu": [
+     "Free",
+     "Update"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Gallipoli Hanna Expedition",
+    "alt": "Free update released"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "According to Xbox Wire, this update was released on December 3.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Xbox Wire",
+    "alinti": "Biggest content since launch"
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Xbox Wire Source",
+    "alt": "Released December 3"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "What's in the update? Proximity voice chat, four new equipment pieces and two cosmetic packs.",
+   "veri": {
+    "baslik": "New Content",
+    "maddeler": [
+     {
+      "metin": "Proximity voice chat added"
+     },
+     {
+      "metin": "Four new equipment pieces"
+     },
+     {
+      "metin": "Two new cosmetic packs"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "New Features",
+    "alt": "Equipment and chat"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "The update is available on XBOX Series X|S and PC. Full crossplay support included.",
+   "veri": {
+    "baslik": "Platforms",
+    "platformlar": [
+     "PC"
+    ],
+    "sayilar": [
+     {
+      "deger": "Full",
+      "etiket": "Crossplay"
+     }
+    ],
+    "not": "Available on XBOX Series X|S and PC"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "XBOX and PC",
+    "alt": "Full crossplay support"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Do you play Gallipoli? Will you try this update? Read the full story on our site, Control A Game.",
+   "veri": {
+    "cagri": "Share your feedback in the comments",
+    "alt": "Read the full story on our site, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Full story on our site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
