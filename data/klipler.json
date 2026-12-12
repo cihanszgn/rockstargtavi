@@ -5150,6 +5150,519 @@
    "paket": "cikti/jahrein-20261210-01a2618f/klip-03.json",
    "tur": "klip"
   },
+  "jahrein-20261212-hSfUZBuR-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "elle_kutu",
+     "kare": 93,
+     "medyan_yuz_alani": 0.025561,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "fd9363b11c19b9dc4474748e4b79a70f60cc1c70d6fc1858c04a1b9670d1eeae",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 93
+    },
+    "juri": {
+     "aileler": [
+      "gpt",
+      "nemotron"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 2,
+     "imza": "ae28f5f7f5f7f5eaced6d54ee2dae247cd57bd0ab79261f23d9269c2d1fdf510",
+     "neden": "komedi_puani_dusuk",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "inkling",
+       "alinti": "Göz boyamak için vermiş.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1656.82,
+       "gerekce": "Kesitin ilk 3 saniyesi slot/küfür muhabbetiyle açılıyor; asıl komik bit (işe yaramaz itemler: kürek, giyilemeyen ayakkabı, 'göz boyamak için vermiş') 1650'den sonra başlıyor, yani kurulum ilk 3 saniye kuralını karşılamıyor. Yine de 'item var bunlar abi / Giyemiyoruz ki / Göz boyamak için vermiş' zinciri bağlamsız izleyiciye de az çok açık, hafif gülümseten bir absürtlük taşıyor; ancak oyun içi item bağlamına ve iç şakaya yaslanıyor, net bir punchline zirvesi yok. Tepki/teknik konuşma ağırlıklı, 7 üstü değil.",
+       "kanitli": false,
+       "kurulum_alintisi": "Abi bize çok item vermişler.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1650.06,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 99.6
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15000,\"limit\":15000}}",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "claude",
+       "alinti": "Göz boyamak için vermiş.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1656.82,
+       "gerekce": "Espri, bir ekibin giyemediği itemleri 'göz boyamak için vermiş' diye yorumlamasında; 'Giyemiyoruz ki.' sözü ve 'Sen göremiyorsun galiba' tepkisi gülümsetiyor. Ancak 'slot' ve 'Jagoria' gibi oyun bağlamı bilmeyen izleyici için kapalı kalıyor. Kurulum 'Abi bize çok item vermişler' ile 1650.06 saniyede başlıyor; kesitin ilk 3 saniyesinde (1618.33–1621.33) espriyle ilgili bir kurulum yok, yalnızca 'Şunu çıkartacaksın adama bak' var. Bu zamanlama ve bağlam bağımlılığı puanı 4 ile sınırlıyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Abi bize çok item vermişler.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1650.06,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 23.4
+      },
+      {
+       "aile": "gpt",
+       "alinti": "Göz boyamak için vermiş.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1656.82,
+       "gerekce": "İlk söz ile sonraki hafif espri arasında açık bir kurulum ve sonuç ilişkisi yok; konuşma ağırlıkla oyun eşyaları hakkında.",
+       "kanitli": true,
+       "kurulum_alintisi": "Şunu çıkartacaksın adama bak.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1618.68,
+       "model": "codex/gpt-6.1-terra",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 12.0
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Muzan bu slotu s*****gim seni ha.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1621.66,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor ancak espri sadece kaba bir küfür ve oyun içi slot anlayışıyla sınırlı. Bağlam bilmeyen izleyiciye açık ve kendi başına komik bir kurulum-sonuç yapısı yok; yalnızca teknik oyun konuşması ve tepki barındırıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Şunu çıkartacaksın adama bak.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1618.68,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 9.1
+      },
+      {
+       "aile": "step",
+       "alinti": "Göz boyamak için vermiş.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1656.82,
+       "gerekce": "Kesitin ilk 3 saniyesinde teknik/öfke konuşması var, komik kurulum sonradan başlıyor. Oyun içi item şakası hafif gülümsetiyor ancak bağlam bilmeyen izleyici için yeterince açık değil.",
+       "kanitli": false,
+       "kurulum_alintisi": "Giyemiyoruz ki.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1656.34,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 103.1
+      }
+     ],
+     "puan": 2.0,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 1618.68,
+       "bit": 1620.04,
+       "metin": "Şunu çıkartacaksın adama bak."
+      },
+      {
+       "bas": 1620.78,
+       "bit": 1621.18,
+       "metin": "Neyi?"
+      },
+      {
+       "bas": 1621.66,
+       "bit": 1623.52,
+       "metin": "Muzan bu slotu s*****gim seni ha."
+      },
+      {
+       "bas": 1623.62,
+       "bit": 1624.42,
+       "metin": "Şunu çıkartacaksın gördün mü?"
+      },
+      {
+       "bas": 1624.52,
+       "bit": 1625.7,
+       "metin": "Şapa şapa şupa."
+      },
+      {
+       "bas": 1625.98,
+       "bit": 1628.74,
+       "metin": "Bak çöktüm slota çöktüm."
+      },
+      {
+       "bas": 1629.86,
+       "bit": 1631.58,
+       "metin": "Kanka bu slot."
+      },
+      {
+       "bas": 1631.58,
+       "bit": 1634.58,
+       "metin": "Bu slot Jagoria'nın slotu s**tlendim haa."
+      },
+      {
+       "bas": 1634.8,
+       "bit": 1635.76,
+       "metin": "Oraya baka."
+      },
+      {
+       "bas": 1635.84,
+       "bit": 1637.08,
+       "metin": "Pisiklena pisiklena."
+      },
+      {
+       "bas": 1643.62,
+       "bit": 1644.8,
+       "metin": "Selamünaleyküm reis."
+      },
+      {
+       "bas": 1645.28,
+       "bit": 1645.76,
+       "metin": "Ne diyorsun?"
+      },
+      {
+       "bas": 1645.92,
+       "bit": 1646.08,
+       "metin": "Ne?"
+      },
+      {
+       "bas": 1646.36,
+       "bit": 1646.9,
+       "metin": "Ne var?"
+      },
+      {
+       "bas": 1648.18,
+       "bit": 1648.86,
+       "metin": "Ben mi?"
+      },
+      {
+       "bas": 1648.98,
+       "bit": 1649.9,
+       "metin": "Eşyamız ne var abi?"
+      },
+      {
+       "bas": 1650.06,
+       "bit": 1651.7,
+       "metin": "Abi bize çok item vermişler."
+      },
+      {
+       "bas": 1651.76,
+       "bit": 1652.0,
+       "metin": "Bu ne?"
+      },
+      {
+       "bas": 1652.8,
+       "bit": 1653.16,
+       "metin": "Kürek."
+      },
+      {
+       "bas": 1653.3,
+       "bit": 1654.66,
+       "metin": "Item var bunlar abi."
+      },
+      {
+       "bas": 1654.92,
+       "bit": 1655.8,
+       "metin": "Ayakkabı var."
+      },
+      {
+       "bas": 1656.34,
+       "bit": 1656.82,
+       "metin": "Giyemiyoruz ki."
+      },
+      {
+       "bas": 1656.82,
+       "bit": 1657.88,
+       "metin": "Göz boyamak için vermiş."
+      },
+      {
+       "bas": 1658.0,
+       "bit": 1659.18,
+       "metin": "Bilmiyon ya itemleri."
+      },
+      {
+       "bas": 1659.76,
+       "bit": 1660.7,
+       "metin": "Şu yeşili bak."
+      },
+      {
+       "bas": 1660.8,
+       "bit": 1661.58,
+       "metin": "Yeşil üçgen var."
+      },
+      {
+       "bas": 1661.68,
+       "bit": 1662.48,
+       "metin": "Sen göremiyorsun galiba."
+      },
+      {
+       "bas": 1662.84,
+       "bit": 1664.64,
+       "metin": "Bakın eldiveni nereye giyeceğiz?"
+      }
+     ],
+     "dokum_metni": "Şunu çıkartacaksın adama bak. Neyi? Muzan bu slotu s*****gim seni ha. Şunu çıkartacaksın gördün mü? Şapa şapa şupa. Bak çöktüm slota çöktüm. Kanka bu slot. Bu slot Jagoria'nın slotu s**tlendim haa. Oraya baka. Pisiklena pisiklena. Selamünaleyküm reis. Ne diyorsun? Ne? Ne var? Ben mi? Eşyamız ne var abi? Abi bize çok item vermişler. Bu ne? Kürek. Item var bunlar abi. Ayakkabı var. Giyemiyoruz ki. Göz boyamak için vermiş. Bilmiyon ya itemleri. Şu yeşili bak. Yeşil üçgen var. Sen göremiyorsun galiba. Bakın eldiveni nereye giyeceğiz?",
+     "klip_baslangic_sn": 1618.33,
+     "klip_bitis_sn": 1664.99
+    },
+    "neden": "komedi_puani_dusuk",
+    "onay": false,
+    "paket_imza": "ae28f5f7f5f7f5eaced6d54ee2dae247cd57bd0ab79261f23d9269c2d1fdf510",
+    "puan": 30.5,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "komedi_puani_dusuk",
+    "zaman": "2026-12-12T16:33:00Z"
+   },
+   "paket": "cikti/jahrein-20261212-hSfUZBuR/klip-01.json",
+   "tur": "klip"
+  },
+  "jahrein-20261212-hSfUZBuR-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "elle_kutu",
+     "kare": 89,
+     "medyan_yuz_alani": 0.016187,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "ecd2c2b41a31a6766801d3133e99d686ab23b3d4c2b12929f888a2db855ba470",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 89
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "gpt",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 3,
+     "imza": "dfb08a28d90a967df971eaa2e86c9375d3bcb5bc6d7b79e3843fff3d0ab31ffb",
+     "neden": "komedi_puani_dusuk",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "step",
+       "alinti": "Yok abi şirketi Türkiye'ye açar.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1853.05,
+       "gerekce": "Kesit teknik/oyun içi konuşma ağırlıklı; Steam ve dijital item üzerinden vergi planı anlatımı bağlam bilmeyen izleyiciye açık, kendi başına komik bir kurulum ve net sonuç sunmuyor. 'Deli bir adam' ve 'şirketi Türkiye'ye açar' absürtlükleri teknik detaylar arasında kayboluyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Ama hesaba katmadığın şey Steam'in başında deli bir adam var.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1845.61,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 181.1
+      },
+      {
+       "aile": "inkling",
+       "hata": "python.exe: 240 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "claude",
+       "alinti": "İçtihat bilen adamlarız biz.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1885.31,
+       "gerekce": "Espri, dijital item vergisi konuşmasının sonunda gelen deadpan kapanış: 'Biliyoruz kardeşim bu işleri yani' ardından 'İçtihat bilen adamlarız biz' ironik bir tokat olarak çalışıyor. Kurulum 2,5. saniyede 'Steam'in başında deli bir adam var' cümlesiyle başlıyor, ilk 3 saniye içinde. Ancak espri Steam item ticareti ve Türk vergi/FC kimlik bağlamına biraz yaslanıyor, bağlam bilmeyen izleyiciye tam açık değil. Kesit ayrıca uzun ve dağınık, komedi yoğunluğu sadece sondaki iki cümlede toplanıyor. Bu yüzden 7 değil, hafif-orta komik 6.",
+       "kanitli": true,
+       "kurulum_alintisi": "Ama hesaba katmadığın şey Steam'in başında deli bir adam var.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1845.61,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 6,
+       "sure_sn": 22.2
+      },
+      {
+       "aile": "gpt",
+       "alinti": "İçtihat bilen adamlarız biz.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1885.31,
+       "gerekce": "Konuşma ağırlıklı olarak teknik; son söz kendi başına net bir espri oluşturmuyor ve başlangıçtaki sözle belirgin bir komedi kurulumu kurmuyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Real söylüyorum yapmadıysan salaksın.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1843.51,
+       "model": "codex/gpt-6.1-terra",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 11.8
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Real söylüyorum yapmadıysan salaksın.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1843.51,
+       "gerekce": "Dökümde teknik bir tartışma ve sohbet mevcuttur. Kurulum ilk 3 saniyede başlamamakta ve kesit içinde net bir espri, komik bir sonuç veya bağlam bilmeyen izleyiciye açık bir mizah yoktur. Yalnız tepki ve teknik konuşma olduğu için puan 0-3 aralığındadır.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 8.6
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA HTTP 503: {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      }
+     ],
+     "puan": 3,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 1843.51,
+       "bit": 1845.29,
+       "metin": "Real söylüyorum yapmadıysan salaksın."
+      },
+      {
+       "bas": 1845.61,
+       "bit": 1849.09,
+       "metin": "Ama hesaba katmadığın şey Steam'in başında deli bir adam var."
+      },
+      {
+       "bas": 1849.47,
+       "bit": 1850.21,
+       "metin": "Yok bu adam."
+      },
+      {
+       "bas": 1850.77,
+       "bit": 1851.77,
+       "metin": "Bu yapılmalı ya."
+      },
+      {
+       "bas": 1852.15,
+       "bit": 1852.81,
+       "metin": "Bu yapılmalı."
+      },
+      {
+       "bas": 1853.05,
+       "bit": 1854.75,
+       "metin": "Yok abi şirketi Türkiye'ye açar."
+      },
+      {
+       "bas": 1854.87,
+       "bit": 1856.13,
+       "metin": "Dijital item satıyorum der."
+      },
+      {
+       "bas": 1856.29,
+       "bit": 1857.41,
+       "metin": "Yalan bir şey yapmıyor ki adam."
+      },
+      {
+       "bas": 1857.79,
+       "bit": 1860.33,
+       "metin": "İki oyuncu arasındaki transakşından yüzde alır."
+      },
+      {
+       "bas": 1860.87,
+       "bit": 1863.01,
+       "metin": "Commissioning yapıyorum der dijital item üzerinden."
+      },
+      {
+       "bas": 1863.15,
+       "bit": 1863.57,
+       "metin": "Bitti gitti."
+      },
+      {
+       "bas": 1863.99,
+       "bit": 1868.95,
+       "metin": "Oradan satın alım satış yapan adamlara da gider pusulası keser."
+      },
+      {
+       "bas": 1869.09,
+       "bit": 1875.19,
+       "metin": "Oradaki adamın kendisi Eğer vergiye tabi olursa vergiyi o ödeyecek abi senin bir suçun yok."
+      },
+      {
+       "bas": 1876.25,
+       "bit": 1877.85,
+       "metin": "FC kimlik numarasını alırsın."
+      },
+      {
+       "bas": 1877.99,
+       "bit": 1878.85,
+       "metin": "Hadi eyvallah."
+      },
+      {
+       "bas": 1879.07,
+       "bit": 1880.97,
+       "metin": "Onu da devletimiz takip etsin."
+      },
+      {
+       "bas": 1881.55,
+       "bit": 1881.95,
+       "metin": "Aynen."
+      },
+      {
+       "bas": 1882.59,
+       "bit": 1884.41,
+       "metin": "Biliyoruz kardeşim bu işleri yani."
+      },
+      {
+       "bas": 1885.31,
+       "bit": 1887.25,
+       "metin": "İçtihat bilen adamlarız biz."
+      }
+     ],
+     "dokum_metni": "Real söylüyorum yapmadıysan salaksın. Ama hesaba katmadığın şey Steam'in başında deli bir adam var. Yok bu adam. Bu yapılmalı ya. Bu yapılmalı. Yok abi şirketi Türkiye'ye açar. Dijital item satıyorum der. Yalan bir şey yapmıyor ki adam. İki oyuncu arasındaki transakşından yüzde alır. Commissioning yapıyorum der dijital item üzerinden. Bitti gitti. Oradan satın alım satış yapan adamlara da gider pusulası keser. Oradaki adamın kendisi Eğer vergiye tabi olursa vergiyi o ödeyecek abi senin bir suçun yok. FC kimlik numarasını alırsın. Hadi eyvallah. Onu da devletimiz takip etsin. Aynen. Biliyoruz kardeşim bu işleri yani. İçtihat bilen adamlarız biz.",
+     "klip_baslangic_sn": 1843.16,
+     "klip_bitis_sn": 1887.6
+    },
+    "neden": "komedi_puani_dusuk",
+    "onay": false,
+    "paket_imza": "dfb08a28d90a967df971eaa2e86c9375d3bcb5bc6d7b79e3843fff3d0ab31ffb",
+    "puan": 40.5,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "komedi_puani_dusuk",
+    "zaman": "2026-12-12T16:37:06Z"
+   },
+   "paket": "cikti/jahrein-20261212-hSfUZBuR/klip-02.json",
+   "tur": "klip"
+  },
   "kemalcan-parlak-20261115-9ae47b40-klip-01": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/kendinemuzisyen",
