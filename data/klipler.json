@@ -1380,6 +1380,522 @@
    },
    "youtube": "https://www.youtube.com/shorts/zdGQXRzihFw"
   },
+  "eraycan-20261211-01a265fa-klip-01": {
+   "hesap": "klip",
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 45,
+     "medyan_yuz_alani": 0.013622,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "4f966dcb2af1d0bc3331d967dfb39dae91fb6dc777776de7e8f9498a3d39272a",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 45
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "inkling",
+      "kimi",
+      "nemotron",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 5,
+     "imza": "5aa2f4cfdc72f7521f5b7fdce07baa5325470da45e0e826de06eb5d55b6db713",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "step",
+       "alinti": "Bize niye soruyor o zaman görüyorsunuz?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5893.28,
+       "gerekce": "Dökümde görsel olmadan 'mavi yok' ve 'bu elbise' ifadeleri bağlam bilmeyen izleyici için belirsiz kalıyor. Son cümledeki 'O da görmüyor ki' ile 'Bize niye soruyor o zaman görüyorsunuz?' arasındaki mantık çelişkisi hafif komik ama tek başına yeterince güçlü değil.",
+       "kanitli": true,
+       "kurulum_alintisi": "Oğlum burada mavi yok.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5872.66,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 105.4
+      },
+      {
+       "aile": "inkling",
+       "alinti": "O da görmüyor ki.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5892.06,
+       "gerekce": "Mavi/siyah elbise illüzyonuna gönderme yapan, bağlamı bilen izleyiciye gülümseten hafif bir espri; kurulum ilk 3 saniyede başlıyor ve üretici iddiasıyla 'O da görmüyor ki' dönüşü kesit içinde tamamlanıyor. Ancak espri dağınık, 'Malka affet' gibi belirsiz ifadeler ve uzayan giriş komik etkiyi zayıflatıyor; güçlü bir punchline yerine sıradan bir yorum havasında kalıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Oğlum burada mavi yok.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5872.66,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 63.4
+      },
+      {
+       "aile": "kimi",
+       "alinti": "Değerli dostlarım bu elbisenin üreticisi Roman Originals demiş ki bu elbise mavi ve siyah.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5882.1,
+       "gerekce": "Baştaki kesin 'mavi yok' iddiasının üretici açıklamasıyla çelişmesi ve ciddi duyuru üslubu hafif bir gülümseme yaratabilir. Ancak espri elbiseyi görme bağlamına dayanıyor; son sözler de bağımsız, net bir komedi sonucu oluşturmuyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Oğlum burada mavi yok.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5872.66,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 4,
+       "sure_sn": 70.2
+      },
+      {
+       "aile": "claude",
+       "alinti": "Bize niye soruyor o zaman görüyorsunuz?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5893.28,
+       "gerekce": "Kurulum ilk 3 saniyede geliyor ve tek başına bir çelişki kuruyor. Ama 'mavi yok' sözünün tam anlamı, bağlam bilmeyen izleyici için elbise meme'sine bağlı; görsel de dökümde yok. Espri, 'O da görmüyor ki' sonrasında gelen ters mantıklı soruda toplanıyor ve kısa bir gülümseme veriyor. 'Değerli dostlarım... Roman Originals' kısmı bağlamı destekliyor ama espriyi taşımıyor. Bu yüzden 7 değil, 6.",
+       "kanitli": true,
+       "kurulum_alintisi": "Oğlum burada mavi yok.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5872.66,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 6,
+       "sure_sn": 19.8
+      },
+      {
+       "aile": "gpt",
+       "hata": "ttps://chatgpt.com/settings/usage to purchase more credits or try again at 6:38 AM.\"}\n{\"type\":\"turn.failed\",\"error\":{\"message\":\"You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:38 AM.\"}}",
+       "kanitli": false,
+       "model": "codex/gpt-6.1-terra",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Değerli dostlarım bu elbisenin üreticisi Roman Originals demiş ki bu elbise mavi ve siyah.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5882.1,
+       "gerekce": "Sözler bir elbisenin rengi hakkında bilgi veriyor ancak bağlam bilmeyen izleyiciye açık ve kendi başına komik bir kurulum-sonuç yapısı yok. İçeriğin komikliği dışarıdan gelen tepkilere veya bilinen bir internet şakasına (mavi/siyah elbese tartışması) bağlı görünüyor; dökümdeki sözler yalnız teknik açıklama ve tepki içeriyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Oğlum burada mavi yok.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5872.66,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 2.6
+      }
+     ],
+     "puan": 5,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 5872.66,
+       "bit": 5874.34,
+       "metin": "Oğlum burada mavi yok."
+      },
+      {
+       "bas": 5875.06,
+       "bit": 5876.0,
+       "metin": "Mavi yok mu?"
+      },
+      {
+       "bas": 5876.38,
+       "bit": 5878.3,
+       "metin": "Bir şey diyeceğim."
+      },
+      {
+       "bas": 5878.42,
+       "bit": 5878.6,
+       "metin": "Bir dakika."
+      },
+      {
+       "bas": 5879.28,
+       "bit": 5881.08,
+       "metin": "Bir şey diyeceğim."
+      },
+      {
+       "bas": 5882.1,
+       "bit": 5889.58,
+       "metin": "Değerli dostlarım bu elbisenin üreticisi Roman Originals demiş ki bu elbise mavi ve siyah."
+      },
+      {
+       "bas": 5890.34,
+       "bit": 5890.66,
+       "metin": "E tamam."
+      },
+      {
+       "bas": 5890.96,
+       "bit": 5891.44,
+       "metin": "Malka affet."
+      },
+      {
+       "bas": 5892.06,
+       "bit": 5893.12,
+       "metin": "O da görmüyor ki."
+      },
+      {
+       "bas": 5893.28,
+       "bit": 5894.42,
+       "metin": "Bize niye soruyor o zaman görüyorsunuz?"
+      }
+     ],
+     "dokum_metni": "Oğlum burada mavi yok. Mavi yok mu? Bir şey diyeceğim. Bir dakika. Bir şey diyeceğim. Değerli dostlarım bu elbisenin üreticisi Roman Originals demiş ki bu elbise mavi ve siyah. E tamam. Malka affet. O da görmüyor ki. Bize niye soruyor o zaman görüyorsunuz?",
+     "klip_baslangic_sn": 5872.31,
+     "klip_bitis_sn": 5894.77
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "eadc5a2e9134b063a1bc8dd4b5a69b2101fc63c27bae739b49d4365a2e1e5cb5",
+    "paket_imza": "5aa2f4cfdc72f7521f5b7fdce07baa5325470da45e0e826de06eb5d55b6db713",
+    "puan": 60.92,
+    "surum": 1
+   },
+   "kanal_url": "https://kick.com/eray",
+   "kaynak": {
+    "dokum_metni": "Oğlum burada mavi yok. Mavi yok mu? Bir şey diyeceğim. Bir dakika. Bir şey diyeceğim. Değerli dostlarım bu elbisenin üreticisi Roman Originals demiş ki bu elbise mavi ve siyah. E tamam. Malka affet. O da görmüyor ki. Bize niye soruyor o zaman görüyorsunuz?",
+    "kanal_url": "https://kick.com/eray",
+    "klip_baslangic_sn": 5872.31,
+    "klip_bitis_sn": 5894.77,
+    "vod_url": "https://kick.com/eray/videos/01a265fa-cce8-70c2-9b53-e18cd268c8fc",
+    "yayin_tarihi": "2026-12-11"
+   },
+   "metin": {
+    "aciklama": "Chat elbisenin rengini tartışıyor, üretici mavi-siyah diyor.\nKaynak: https://kick.com/eray\nKomixsi",
+    "baslik": "Eray elbise rengi tartışıyor",
+    "etiketler": [
+     "#Eray",
+     "#Kick",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "466d3d671ca0df1dd80b62a73ec519efa7afc6b8bc2c54a08393eba0f0174e57",
+    "otomatik": true,
+    "ozet": "eadc5a2e9134b063a1bc8dd4b5a69b2101fc63c27bae739b49d4365a2e1e5cb5",
+    "zaman": "2026-12-12T02:11:51Z"
+   },
+   "otomatik": true,
+   "oyun": "",
+   "paket": "cikti/eraycan-20261211-01a265fa/klip-01.json",
+   "sure": 22.47,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-11",
+   "yayinci": "Eraycan",
+   "yayinda": {
+    "kapak": "klip-eraycan-20261211-01a265fa-klip-01-kapak.jpg",
+    "mp4_1080": "klip-eraycan-20261211-01a265fa-klip-01-1080.mp4",
+    "mp4_540": "klip-eraycan-20261211-01a265fa-klip-01-540.mp4",
+    "mp4_720": "klip-eraycan-20261211-01a265fa-klip-01-720.mp4",
+    "sure": 22.47,
+    "yuklenen_ozet": "eadc5a2e9134b063a1bc8dd4b5a69b2101fc63c27bae739b49d4365a2e1e5cb5",
+    "zaman": "2026-12-12T02:12:10Z"
+   }
+  },
+  "eraycan-20261211-01a265fa-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: cok_yuz)",
+     "duzen": "tek",
+     "duzen_nedeni": "cok_yuz",
+     "kare": 36,
+     "medyan_yuz_alani": 0.010334,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "3a6480b812c95f571bd886ed31255f60b6d61ba7ee74868eb970ca1939766669",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.694444,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 36
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 9560.17,
+       "bit": 9563.75,
+       "metin": "Zamanında 30.000 izlendiğimi biliyorum ama chat yine böyle akmıyordu benim."
+      },
+      {
+       "bas": 9565.81,
+       "bit": 9566.85,
+       "metin": "Çok enteresanmış."
+      },
+      {
+       "bas": 9567.03,
+       "bit": 9568.73,
+       "metin": "Yani keşke ben de 30.000 izlenebilsem."
+      },
+      {
+       "bas": 9570.43,
+       "bit": 9572.37,
+       "metin": "4K izleniyorsun, daha ne istiyorsun Allah'tan?"
+      },
+      {
+       "bas": 9572.37,
+       "bit": 9574.05,
+       "metin": "Yok 30.000 ile izlenmek isterdim ama."
+      },
+      {
+       "bas": 9575.19,
+       "bit": 9578.65,
+       "metin": "Ama o bir günlük bir şey, her gün 4K izlenmek daha mantıklı değil mi?"
+      }
+     ],
+     "dokum_metni": "Zamanında 30.000 izlendiğimi biliyorum ama chat yine böyle akmıyordu benim. Çok enteresanmış. Yani keşke ben de 30.000 izlenebilsem. 4K izleniyorsun, daha ne istiyorsun Allah'tan? Yok 30.000 ile izlenmek isterdim ama. Ama o bir günlük bir şey, her gün 4K izlenmek daha mantıklı değil mi?",
+     "klip_baslangic_sn": 9559.82,
+     "klip_bitis_sn": 9579.0
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "a4001c2b275c49e52ff4a609f8123acb8a42919263999a5ea5b5c502225215a3",
+    "puan": 29.365,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-12T02:10:30Z"
+   },
+   "paket": "cikti/eraycan-20261211-01a265fa/klip-02.json",
+   "tur": "klip"
+  },
+  "eraycan-20261211-01a265fa-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 48,
+     "medyan_yuz_alani": 0.011286,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "82fd79cf45b2eba692c613e2351296f8d685e8f1a8e6b8d02385f6e2ed015bc4",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.729167,
+     "surum": 2,
+     "yuz_orani": 0.875,
+     "yuzlu_kare": 42
+    },
+    "juri": {
+     "aileler": [
+      "inkling"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 1,
+     "imza": "bbbb804adcd75c91d3b1af9f7b5ddebc286fe7b244138cc4e5dba25d44ee21a7",
+     "neden": "juri_yetersiz",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "step",
+       "alinti": "Bahanemiz var mı? Yok. Kötü oynadık. Bu kadar basit.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 20067.12,
+       "gerekce": "Kesit tamamen teknik oyun değerlendirmesidir; bağlam bilmeyen izleyici için anlaşılır, kendi başına komik bir kurulum ve net sonuç içermez. İlk 3 saniyede komik kurulum yoktur. Sözdeki küçük öz eleştiri hafif gülümsetse de yalnızca teknik konuşma kapsamında kalır.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 80.0
+      },
+      {
+       "aile": "kimi",
+       "alinti": "",
+       "espri_sn": 0,
+       "gerekce": "Döküm büyük ölçüde maç değerlendirmesi ve sıradan konuşmadan oluşuyor. 'Bahanemiz var mı? Yok.' kısa bir öz eleştiri olsa da bağlamsız izleyiciyi güldüren bağımsız bir kurulum ve net espri sonucu yaratmıyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 1,
+       "sure_sn": 51.8
+      },
+      {
+       "aile": "inkling",
+       "alinti": "Bu kadar basit.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 20070.6,
+       "gerekce": "Kesit ağırlıklı olarak maç sonu teknik/özeleştiri konuşması; ilk 3 saniyede komik kurulum yok. 'Bahanemiz var mı? Yok.' ölüpan ritmi hafif bir gülümseme yaratabilir ama bağlam bilmeyen izleyiciye kendi başına kurulup sonuçlanan bir espri değil.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bak kanka 10 saat 10 ile uğraşırım büyük ihtimalle ya.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 20048.86,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 31.4
+      },
+      {
+       "aile": "claude",
+       "alinti": "Kötü oynadık. Bu kadar basit.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 20069.62,
+       "gerekce": "Ters köşe hafif gülümsetiyor: takım kaybedince bahane sorulup 'Yok' cevabı ve düz 'Kötü oynadık. Bu kadar basit.' kapanışı. Ancak kurulum kesitin ilk 3 saniyesinde değil, yaklaşık 19. saniyede başlıyor. Espri 'Müneş' ve maç bağlamına dayanıyor; bağlam bilmeyen izleyici için kendi başına yeterince açık değil. İlk saniyelerdeki 'Bele bele bele' ve '10 saat 10 ile uğraşırım' kısmı espriye bağlanmıyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Bahanemiz var mı?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 20067.12,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 15.1
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "",
+       "espri_sn": 0,
+       "gerekce": "Dökümde bir komik kurulum ve net sonuç yok; sözler sadece bir oyun sonrası değerlendirme ve planlama içeriyor. Yalnız tepki veya teknik konuşma 0-3 aralığındadır.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 0,
+       "sure_sn": 1.5
+      }
+     ],
+     "puan": 2,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 20047.9,
+       "bit": 20048.86,
+       "metin": "Bele bele bele."
+      },
+      {
+       "bas": 20048.86,
+       "bit": 20051.14,
+       "metin": "Bak kanka 10 saat 10 ile uğraşırım büyük ihtimalle ya."
+      },
+      {
+       "bas": 20051.38,
+       "bit": 20051.9,
+       "metin": "Sonra bakarım."
+      },
+      {
+       "bas": 20052.26,
+       "bit": 20052.9,
+       "metin": "Yani yarın atarım."
+      },
+      {
+       "bas": 20053.02,
+       "bit": 20054.18,
+       "metin": "Şimdi X'e giriyorum."
+      },
+      {
+       "bas": 20055.12,
+       "bit": 20055.34,
+       "metin": "Off."
+      },
+      {
+       "bas": 20057.02,
+       "bit": 20058.4,
+       "metin": "Şimdi şöyle bir şey var."
+      },
+      {
+       "bas": 20058.66,
+       "bit": 20059.82,
+       "metin": "Arkadaşlar iyi mücadele ettik."
+      },
+      {
+       "bas": 20059.88,
+       "bit": 20061.12,
+       "metin": "İlk maçı da kazanabilirdik."
+      },
+      {
+       "bas": 20061.32,
+       "bit": 20061.88,
+       "metin": "Olmadı."
+      },
+      {
+       "bas": 20062.12,
+       "bit": 20064.14,
+       "metin": "İkinci maçı adamların mapinde kazandık."
+      },
+      {
+       "bas": 20064.42,
+       "bit": 20065.48,
+       "metin": "Müneş'i çok kötü oynadık."
+      },
+      {
+       "bas": 20065.66,
+       "bit": 20066.06,
+       "metin": "Kabul ediyorum."
+      },
+      {
+       "bas": 20067.12,
+       "bit": 20068.0,
+       "metin": "Bahanemiz var mı?"
+      },
+      {
+       "bas": 20068.22,
+       "bit": 20068.6,
+       "metin": "Yok."
+      },
+      {
+       "bas": 20069.62,
+       "bit": 20070.48,
+       "metin": "Kötü oynadık."
+      },
+      {
+       "bas": 20070.6,
+       "bit": 20071.04,
+       "metin": "Bu kadar basit."
+      }
+     ],
+     "dokum_metni": "Bele bele bele. Bak kanka 10 saat 10 ile uğraşırım büyük ihtimalle ya. Sonra bakarım. Yani yarın atarım. Şimdi X'e giriyorum. Off. Şimdi şöyle bir şey var. Arkadaşlar iyi mücadele ettik. İlk maçı da kazanabilirdik. Olmadı. İkinci maçı adamların mapinde kazandık. Müneş'i çok kötü oynadık. Kabul ediyorum. Bahanemiz var mı? Yok. Kötü oynadık. Bu kadar basit.",
+     "klip_baslangic_sn": 20047.55,
+     "klip_bitis_sn": 20071.39
+    },
+    "neden": "juri_yetersiz",
+    "onay": false,
+    "paket_imza": "bbbb804adcd75c91d3b1af9f7b5ddebc286fe7b244138cc4e5dba25d44ee21a7",
+    "puan": 41.91,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "juri_yetersiz",
+    "zaman": "2026-12-12T02:11:51Z"
+   },
+   "paket": "cikti/eraycan-20261211-01a265fa/klip-03.json",
+   "tur": "klip"
+  },
   "eraycan-20261211-AqsRa8OM-klip-01": {
    "hesap": "klip",
    "kalite": {
