@@ -3664,6 +3664,556 @@
    "paket": "cikti/hype-20261209-01a25bd2/klip-03.json",
    "tur": "klip"
   },
+  "hype-20261211-01a26669-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: yuz_ortada)",
+     "duzen": "tek",
+     "duzen_nedeni": "yuz_ortada",
+     "kare": 40,
+     "medyan_yuz_alani": 0.014409,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "2c8ba46e205aa55086f6378e0839716f1a8eee54c0f2db2a58588e2026ac556f",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 40
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 2696.3,
+       "bit": 2697.42,
+       "metin": "Bunu şöyle yaptım."
+      },
+      {
+       "bas": 2698.34,
+       "bit": 2698.78,
+       "metin": "Bir dakika."
+      },
+      {
+       "bas": 2700.02,
+       "bit": 2701.2,
+       "metin": "Şunu şöyle yaptım."
+      },
+      {
+       "bas": 2701.38,
+       "bit": 2702.14,
+       "metin": "Bu ne ya?"
+      },
+      {
+       "bas": 2702.44,
+       "bit": 2702.54,
+       "metin": "Alo?"
+      },
+      {
+       "bas": 2702.9,
+       "bit": 2703.3,
+       "metin": "Bu ne ya?"
+      },
+      {
+       "bas": 2703.5,
+       "bit": 2704.14,
+       "metin": "Yağmur ne oluyor?"
+      },
+      {
+       "bas": 2705.26,
+       "bit": 2708.26,
+       "metin": "Abi Yağmur geceleri catwoman oluyor siz bilmiyorsunuz mu?"
+      },
+      {
+       "bas": 2708.46,
+       "bit": 2709.38,
+       "metin": "Yağmur niye miyavluyorsun?"
+      },
+      {
+       "bas": 2711.46,
+       "bit": 2712.26,
+       "metin": "Mikrofonun açık."
+      },
+      {
+       "bas": 2712.72,
+       "bit": 2713.74,
+       "metin": "Telefonda mı ya Yağmur?"
+      },
+      {
+       "bas": 2713.92,
+       "bit": 2715.1,
+       "metin": "Yağmur miyav."
+      }
+     ],
+     "dokum_metni": "Bunu şöyle yaptım. Bir dakika. Şunu şöyle yaptım. Bu ne ya? Alo? Bu ne ya? Yağmur ne oluyor? Abi Yağmur geceleri catwoman oluyor siz bilmiyorsunuz mu? Yağmur niye miyavluyorsun? Mikrofonun açık. Telefonda mı ya Yağmur? Yağmur miyav.",
+     "klip_baslangic_sn": 2695.95,
+     "klip_bitis_sn": 2718.0
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "5263f31a96486103b0a12727f6ea50ff1c0d774a658f0afc70ff92002b64dd0a",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-12T10:12:27Z"
+   },
+   "paket": "cikti/hype-20261211-01a26669/klip-01.json",
+   "tur": "klip"
+  },
+  "hype-20261211-01a26669-klip-02": {
+   "hesap": "klip",
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 49,
+     "medyan_yuz_alani": 0.014448,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "2313ba98c911133df972ca76dd1f7a6237546e1639a4b22074f986130ad88049",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 49
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "gpt",
+      "inkling",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 4,
+     "imza": "6ce142808efd558f1557218a866bf987ad5e5afc3a4544a9f245d53e8ee3665f",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "step",
+       "alinti": "Ben şamanım zaten.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 8343.91,
+       "gerekce": "Döküm oyun içi karakter sınıfı tanıtımları ve rol geçişi üzerine teknik konuşmadan ibaret. 'Ben şamanım zaten' sözü bağlam bilmeyen izleyiciye açık, kendi başına komik bir kurulum ve net sonuç sunmuyor; espri öncesi tanıtım ile espri arasında bağlam dışı izleyici için anlaşılır bir komik bağ kurulmamış.",
+       "kanitli": true,
+       "kurulum_alintisi": "Ninja Gölgelerden saldıran Ölümcül kombolarıyla rakibini hazırlıksız yakalan Çevik savaşçı Oğlum beni tarif etmiş",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 8315.49,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 149.7
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe: 180 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "inkling",
+       "alinti": "Ben şamanım zaten.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 8343.91,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor: çelişkili iki sınıf tarifini (çevik ninja / ağır zırhlı savaşçı) okuyup ikisinin de kendisini tarif ettiğini iddia ediyor; finalde 'Ben şamanım zaten' ile ikisini de boşa çıkarıyor. Bağlamsız izleyici için anlaşılır, kendi başına duran hafif ironik bir ters köşe; ancak espri zayıf ve teslimat sıradan, 7 eşiğini geçmiyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Oğlum beni tarif etmiş",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 8315.49,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 6,
+       "sure_sn": 76.0
+      },
+      {
+       "aile": "claude",
+       "alinti": "Ben şamanım zaten.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 8343.91,
+       "gerekce": "Kurulum ilk 3 saniyede ve net: ninja/savaşçı tarifi. 'Ben şamanım zaten' beklenen savaşçı etiketini ters çevirip hafif bir sürpriz yaratıyor. Ancak 'Ver ver de şaman oynar' ifadesi bağlam bilmeyen izleyiciye tam açık değil ve espri kendi başına 7 seviyesine ulaşmıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Ninja Gölgelerden saldıran Ölümcül kombolarıyla rakibini hazırlıksız yakalan Çevik savaşçı Oğlum beni tarif etmiş",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 8315.49,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 6,
+       "sure_sn": 13.5
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "",
+       "espri_sn": 0,
+       "gerekce": "Dökümde oyun içi sınıf tanıtımları ve sıradan oyun konuşması dışında komik bir kurulum veya espri bulunmamaktadır. Sözler yalnız tepki ve teknik açıklamadan oluşuyor; bağlam bilmeyen izleyiciye açık, kendi başına komik bir yapı yoktur.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 0,
+       "sure_sn": 1.9
+      },
+      {
+       "aile": "gpt",
+       "alinti": "Oğlum beni tarif etmiş",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 8315.49,
+       "gerekce": "Ninja tarifini kendisine yakıştırması hafif komik; sonuç tek başına güçlü bir espri oluşturmuyor. Saniye, cümlenin dökümdeki başlangıcıdır.",
+       "kanitli": true,
+       "kurulum_alintisi": "Ninja Gölgelerden saldıran Ölümcül kombolarıyla rakibini hazırlıksız yakalan Çevik savaşçı",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 8315.49,
+       "model": "codex/gpt-6.1-terra",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 4,
+       "sure_sn": 6.0
+      }
+     ],
+     "puan": 5.0,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 8315.49,
+       "bit": 8324.13,
+       "metin": "Ninja Gölgelerden saldıran Ölümcül kombolarıyla rakibini hazırlıksız yakalan Çevik savaşçı Oğlum beni tarif etmiş"
+      },
+      {
+       "bas": 8326.17,
+       "bit": 8335.48,
+       "metin": "Hakikaten beni tarif etmiş Beni bulamazsanız bu oyunda bulacaksınız Haberiniz olsun Ağır zırhı ve dev kılıcıyla ön safların yıkılmaz gücü."
+      },
+      {
+       "bas": 8335.72,
+       "bit": 8336.38,
+       "metin": "Savaşçı."
+      },
+      {
+       "bas": 8340.99,
+       "bit": 8342.73,
+       "metin": "Ver ver de şaman oynar."
+      },
+      {
+       "bas": 8343.91,
+       "bit": 8344.71,
+       "metin": "Ben şamanım zaten."
+      }
+     ],
+     "dokum_metni": "Ninja Gölgelerden saldıran Ölümcül kombolarıyla rakibini hazırlıksız yakalan Çevik savaşçı Oğlum beni tarif etmiş Hakikaten beni tarif etmiş Beni bulamazsanız bu oyunda bulacaksınız Haberiniz olsun Ağır zırhı ve dev kılıcıyla ön safların yıkılmaz gücü. Savaşçı. Ver ver de şaman oynar. Ben şamanım zaten.",
+     "klip_baslangic_sn": 8315.14,
+     "klip_bitis_sn": 8345.06
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "4a27f34a551dfcd196582fdea9762d4b9a5bcac4094174855aff8bed1039728f",
+    "paket_imza": "6ce142808efd558f1557218a866bf987ad5e5afc3a4544a9f245d53e8ee3665f",
+    "puan": 60.675,
+    "surum": 1
+   },
+   "kanal_url": "https://kick.com/hype",
+   "kaynak": {
+    "dokum_metni": "Ninja Gölgelerden saldıran Ölümcül kombolarıyla rakibini hazırlıksız yakalan Çevik savaşçı Oğlum beni tarif etmiş Hakikaten beni tarif etmiş Beni bulamazsanız bu oyunda bulacaksınız Haberiniz olsun Ağır zırhı ve dev kılıcıyla ön safların yıkılmaz gücü. Savaşçı. Ver ver de şaman oynar. Ben şamanım zaten.",
+    "kanal_url": "https://kick.com/hype",
+    "klip_baslangic_sn": 8315.14,
+    "klip_bitis_sn": 8345.06,
+    "vod_url": "https://kick.com/hype/videos/01a26669-a000-752d-b726-773ae715beb3",
+    "yayin_tarihi": "2026-12-11"
+   },
+   "metin": {
+    "aciklama": "Sınıf tarifleri okunurken oyuncu şaman olduğunu söylüyor.\nKaynak: https://kick.com/hype\nKomixsi",
+    "baslik": "Sınıf tarifleri okunurken oyuncu şaman olduğunu söylüyor. | Hype",
+    "etiketler": [
+     "#Hype",
+     "#Kick",
+     "#AionOnline",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "18d0252b9b372f18025fee53311082ae7ea66a213728b7d65ce426e9714961e4",
+    "otomatik": true,
+    "ozet": "4a27f34a551dfcd196582fdea9762d4b9a5bcac4094174855aff8bed1039728f",
+    "zaman": "2026-12-12T10:18:33Z"
+   },
+   "otomatik": true,
+   "oyun": "Aion Online",
+   "paket": "cikti/hype-20261211-01a26669/klip-02.json",
+   "sure": 24.37,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-11",
+   "yayinci": "Hype",
+   "yayinda": {
+    "kapak": "klip-hype-20261211-01a26669-klip-02-kapak.jpg",
+    "mp4_1080": "klip-hype-20261211-01a26669-klip-02-1080.mp4",
+    "mp4_540": "klip-hype-20261211-01a26669-klip-02-540.mp4",
+    "mp4_720": "klip-hype-20261211-01a26669-klip-02-720.mp4",
+    "sure": 24.37,
+    "yuklenen_ozet": "4a27f34a551dfcd196582fdea9762d4b9a5bcac4094174855aff8bed1039728f",
+    "zaman": "2026-12-12T10:18:50Z"
+   }
+  },
+  "hype-20261211-01a26669-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 106,
+     "medyan_yuz_alani": 0.013789,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "fba156df178b8cfbbefad3309370adeb8968a1f189a13ddec1f7844eb1b1efee",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 106
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "gpt",
+      "inkling",
+      "nemotron"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 4,
+     "imza": "8a7a7e61482b098c63e13fb45e94d7ec5c8b55c6f7c5f42ba72573af61ade1eb",
+     "neden": "komedi_puani_dusuk",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "step",
+       "hata": "python.exe (1): NVIDIA çağrısı başarısız: NVIDIA çıktısı token sınırında kesildi",
+       "kanitli": false,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "inkling",
+       "alinti": "Fotoğrafta dümdüz yuvarlak patates vardı.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 20139.89,
+       "gerekce": "Kesit, sıcaklık sorusuyla açılıyor ve patates/bitki/canlı tartışmasına evriliyor; 'Bitki mi abi patates Allah aşkına ya' ve 'Fotoğrafta dümdüz yuvarlak patates vardı' satırları absürt ve gülümseten bir an yaratıyor. Ancak oyun bağlamı (patates fotoğrafına bakarak yorum yapma) bilinmeden mantık zinciri tam oturmuyor; espri net bir kurulum-sonuç yapısından çok dağınık bir absürtlük olarak kalıyor. Bu yüzden 7+ değil, hafif komik bandında.",
+       "kanitli": true,
+       "kurulum_alintisi": "Ben sıcaklıktan etkileniyor muyum?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 20091.3,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 167.0
+      },
+      {
+       "aile": "claude",
+       "alinti": "Abi ben fotoğrafa göre yorumladım.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 20138.11,
+       "gerekce": "Kesit bir canlılık oyununun ortasında başlıyor; kurulum ilk 3 saniyede ('Ben sıcaklıktan etkileniyor muyum?') ama oyunun kuralı açık değil, bu yüzden bağlamı bilmeyen izleyici için kurulum zayıf. Asıl espri 'Abi ben fotoğrafa göre yorumladım' savunmasıdır; absürt bir gerekçe olarak gülümsetir ama 8 seviyesindeki kendi başına anlaşılır bir kurulum-sonuç yapısına sahip değildir. Patates sorusu kurulumdan yaklaşık 40 saniye sonra geldiği için espriyle bağı dağınık kalıyor. Chat, tepki ve iç bağlam puanı yükseltmediği için 5 veriyorum.",
+       "kanitli": true,
+       "kurulum_alintisi": "Ben sıcaklıktan etkileniyor muyum?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 20091.3,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 17.6
+      },
+      {
+       "aile": "gpt",
+       "alinti": "Bitki mi abi patates Allah aşkına ya.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 20135.67,
+       "gerekce": "Patates tartışması hafif gülümsetebilir, ancak kesitin başındaki sözle açık bir bağlantısı yok; bağımsız bir kurulum ve net bir espri sonucu oluşmuyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Kegrişko soruyor Çağrı abi sende.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 20089.2,
+       "model": "codex/gpt-6.1-terra",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 5.0
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Patatesi ben bir canlı mıyım dediğimde bitkiler de canlı değil midir?",
+       "alinti_eslesme": 0.9128,
+       "espri_sn": 20130,
+       "gerekce": "İçerik, bir canlıyla bitki arasındaki mantık karışıklığı üzerine bir tartışma içeriyor ancak bağlam bilmeyen izleyiciye açık, kendi başına komik bir kurulum ve net bir sonuç sunmuyor. Sözler yalnız tepki ve teknik konuşma niteliğinde olup komedi puanı yükseltmez.",
+       "kanitli": true,
+       "kurulum_alintisi": "Kegrişko soruyor Çağrı abi sende.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 20089,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 1.9
+      },
+      {
+       "aile": "kimi",
+       "alinti": "Fotoğrafta dümdüz yuvarlak patates vardı.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 20139.89,
+       "gerekce": "Patatesi fotoğraftaki yuvarlak hâline bakarak yorumlaması hafif gülümsetebilir; ancak kurulum kesitin ilk 3 saniyesinde değil 20130.85'te başlıyor. Önceki sıcaklık ve 'kafam patladı' sözleri bu espriyi kurmuyor; oyun bağlamı olmadan güçlü ve net bir komedi sonucu oluşmuyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Patatesi ben bir canlı mıyım dediğimde bitkiler de canlı değil midir?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 20130.85,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 152.2
+      }
+     ],
+     "puan": 3.5,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 20089.2,
+       "bit": 20090.88,
+       "metin": "Kegrişko soruyor Çağrı abi sende."
+      },
+      {
+       "bas": 20091.3,
+       "bit": 20093.68,
+       "metin": "Ben sıcaklıktan etkileniyor muyum?"
+      },
+      {
+       "bas": 20095.32,
+       "bit": 20096.64,
+       "metin": "Ya etkileşimim var mı?"
+      },
+      {
+       "bas": 20096.94,
+       "bit": 20097.26,
+       "metin": "Yani."
+      },
+      {
+       "bas": 20097.62,
+       "bit": 20097.96,
+       "metin": "Evet."
+      },
+      {
+       "bas": 20098.36,
+       "bit": 20099.08,
+       "metin": "Yani var."
+      },
+      {
+       "bas": 20105.02,
+       "bit": 20106.78,
+       "metin": "Bir iklimay patlayacak abi de."
+      },
+      {
+       "bas": 20110.62,
+       "bit": 20112.08,
+       "metin": "Hadi kağıtlarım bitti."
+      },
+      {
+       "bas": 20112.2,
+       "bit": 20112.3,
+       "metin": "Hadi."
+      },
+      {
+       "bas": 20119.07,
+       "bit": 20120.85,
+       "metin": "Abi yine kafam patladı."
+      },
+      {
+       "bas": 20121.05,
+       "bit": 20122.15,
+       "metin": "Abi yok abi."
+      },
+      {
+       "bas": 20122.15,
+       "bit": 20123.19,
+       "metin": "Yine kafam patladı."
+      },
+      {
+       "bas": 20124.43,
+       "bit": 20125.53,
+       "metin": "Yok abi."
+      },
+      {
+       "bas": 20125.75,
+       "bit": 20126.63,
+       "metin": "Bunlarla oynanmaz abi."
+      },
+      {
+       "bas": 20127.41,
+       "bit": 20128.19,
+       "metin": "Abi nasıl?"
+      },
+      {
+       "bas": 20128.97,
+       "bit": 20129.97,
+       "metin": "Oynanmaz abi."
+      },
+      {
+       "bas": 20130.85,
+       "bit": 20134.71,
+       "metin": "Patatesi ben bir canlı mıyım dediğimde bitkiler de canlı değil midir?"
+      },
+      {
+       "bas": 20135.67,
+       "bit": 20137.65,
+       "metin": "Bitki mi abi patates Allah aşkına ya."
+      },
+      {
+       "bas": 20138.11,
+       "bit": 20139.69,
+       "metin": "Abi ben fotoğrafa göre yorumladım."
+      },
+      {
+       "bas": 20139.89,
+       "bit": 20142.43,
+       "metin": "Fotoğrafta dümdüz yuvarlak patates vardı."
+      }
+     ],
+     "dokum_metni": "Kegrişko soruyor Çağrı abi sende. Ben sıcaklıktan etkileniyor muyum? Ya etkileşimim var mı? Yani. Evet. Yani var. Bir iklimay patlayacak abi de. Hadi kağıtlarım bitti. Hadi. Abi yine kafam patladı. Abi yok abi. Yine kafam patladı. Yok abi. Bunlarla oynanmaz abi. Abi nasıl? Oynanmaz abi. Patatesi ben bir canlı mıyım dediğimde bitkiler de canlı değil midir? Bitki mi abi patates Allah aşkına ya. Abi ben fotoğrafa göre yorumladım. Fotoğrafta dümdüz yuvarlak patates vardı.",
+     "klip_baslangic_sn": 20088.85,
+     "klip_bitis_sn": 20142.78
+    },
+    "neden": "komedi_puani_dusuk",
+    "onay": false,
+    "paket_imza": "8a7a7e61482b098c63e13fb45e94d7ec5c8b55c6f7c5f42ba72573af61ade1eb",
+    "puan": 53.655,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "komedi_puani_dusuk",
+    "zaman": "2026-12-12T10:18:33Z"
+   },
+   "paket": "cikti/hype-20261211-01a26669/klip-03.json",
+   "tur": "klip"
+  },
   "jahrein-20261116-82e22279-klip-02": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/jahrein",
