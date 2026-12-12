@@ -1,0 +1,112 @@
+{
+ "id": "stage-tour-guncelleme-hatalar-ve-yayin-2026-12-12",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Hata düzeltmeleri ve yayına dair yeni güncelleme geldi.",
+   "veri": {
+    "ust_etiket": "Stage Tour",
+    "baslik": "Stage Tour güncellemesi hataları ve yayıni açıkladı",
+    "vurgu": [
+     "hata",
+     "güncelleme"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Stage Tour Güncellemesi",
+    "alt": "Hatalar ve yayına dair detaylar"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Steam duyurusu, hataların incelendiğini ve düzeltileceğini belirtiyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "Hataları ciddiye alıyoruz ve düzeltmeye çalışıyoruz."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Steam Duyurusu",
+    "alt": "Geliştirici ekibi açıkladı"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Güncellemede Tur Modu hataları, kalibrasyon sorunu ve çevrimiçi oynanış kararsızlığı giderilecek.",
+   "veri": {
+    "baslik": "Düzeltilen Hatalar",
+    "maddeler": [
+     {
+      "metin": "Tur Modu hataları gideriliyor"
+     },
+     {
+      "metin": "Kalibrasyon kaydetme sorunu çözülecek"
+     },
+     {
+      "metin": "Çevrimiçi oynanış kararsızlığı düzeltilecek"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Hata Listesi",
+    "alt": "Kaynaktan doğrulanmış detaylar"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Oyun Steam platformunda PC için mevcut.",
+   "veri": {
+    "baslik": "Platform",
+    "platformlar": [
+     "PC"
+    ],
+    "sayilar": [],
+    "not": "Steam üzerinden yayımlanmıştır"
+   },
+   "alt_kart": {
+    "simge": "platform",
+    "baslik": "Steam PC",
+    "alt": "12 Aralık 2026"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "İlk gün alır mısın, indirimi mi beklersin? Tamamı sitemizde, Control A Game'de.",
+   "veri": {
+    "cagri": "İlk gün alır mısın, indirimi mi beklersin?",
+    "alt": "Tamamı sitemizde, Control A Game'de."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Tamamı sitemizde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "id": "stage-tour-guncelleme-hatalar-ve-yayin-2026-12-12",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Correcciones de errores y actualización de envío ya están disponibles.",
+   "veri": {
+    "ust_etiket": "Stage Tour",
+    "baslik": "Stage Tour anuncia actualización para errores y envíos",
+    "vurgu": [
+     "errores",
+     "actualización"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Actualización Stage Tour",
+    "alt": "Correcciones y detalles de envío"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "El anuncio de Steam indica que los problemas se están investigando y corrigiendo.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "Estamos tomando estos informes extremadamente en serio."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Anuncio de Steam",
+    "alt": "El equipo de desarrollo explicó"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "La actualización corregirá errores del modo Tour, calibración que no se guarda e inestabilidad del juego en línea.",
+   "veri": {
+    "baslik": "Problemas corregidos",
+    "maddeler": [
+     {
+      "metin": "Errores del modo Tour en proceso de corrección"
+     },
+     {
+      "metin": "Problema de guardado de calibración resuelto"
+     },
+     {
+      "metin": "Inestabilidad del juego en línea corregida"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Lista de problemas",
+    "alt": "Detalles verificados de la fuente"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "El juego está disponible en PC a través de Steam.",
+   "veri": {
+    "baslik": "Plataforma",
+    "platformlar": [
+     "PC"
+    ],
+    "sayilar": [],
+    "not": "Publicado en Steam"
+   },
+   "alt_kart": {
+    "simge": "platform",
+    "baslik": "Steam PC",
+    "alt": "CTRL+A GAME"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "¿Compras el primer día o esperas un descuento? Todos los detalles en nuestra web, Control A Game.",
+   "veri": {
+    "cagri": "¿Compras el primer día o esperas un descuento?",
+    "alt": "Todos los detalles en nuestra web, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Todos los detalles en nuestra web"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

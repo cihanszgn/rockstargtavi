@@ -1,0 +1,112 @@
+{
+ "id": "stage-tour-guncelleme-hatalar-ve-yayin-2026-12-12",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Bug fixes and shipping update are here.",
+   "veri": {
+    "ust_etiket": "Stage Tour",
+    "baslik": "Stage Tour update addresses bugs and shipping",
+    "vurgu": [
+     "bugs",
+     "update"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Stage Tour Update",
+    "alt": "Bug fixes and shipping details"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Steam announcement states issues are being investigated and fixed.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "We are taking these reports extremely seriously."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Steam Announcement",
+    "alt": "Developer team explained"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The update will fix Tour Mode bugs, calibration not saving, and online play instability.",
+   "veri": {
+    "baslik": "Fixed Issues",
+    "maddeler": [
+     {
+      "metin": "Tour Mode bugs being fixed"
+     },
+     {
+      "metin": "Calibration saving issue resolved"
+     },
+     {
+      "metin": "Online play instability fixed"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Issue List",
+    "alt": "Verified details from source"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "The game is available on PC via Steam.",
+   "veri": {
+    "baslik": "Platform",
+    "platformlar": [
+     "PC"
+    ],
+    "sayilar": [],
+    "not": "Published on Steam"
+   },
+   "alt_kart": {
+    "simge": "platform",
+    "baslik": "Steam PC",
+    "alt": "CTRL+A GAME"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Will you buy on day one or wait for a discount? Read the full story on our site, Control A Game.",
+   "veri": {
+    "cagri": "Will you buy on day one or wait for a discount?",
+    "alt": "Read the full story on our site, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Full story on our site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

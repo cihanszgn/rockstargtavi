@@ -1,5 +1,110 @@
 [
  {
+  "id": "stage-tour-guncelleme-hatalar-ve-yayin-2026-12-12",
+  "oyun": "Stage Tour",
+  "tarih": "2026-12-12",
+  "tur": "guncelleme",
+  "platform": [
+   "PC"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Steam",
+    "url": "https://store.steampowered.com/news/app/4452700/view/676265773337937471"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Stage Tour güncellemesi hataları ve yayıni açıkladı",
+    "ozet": "Stage Tour, 12 Aralık 2026'da Steam'de yayımlanan oyun için hata düzeltme ve yama çalışmalarını duyurdu.",
+    "metin": "Stage Tour, 12 Aralık 2026 tarihinde Steam'de yayımlanan oyun için yeni bir güncelleme duyurdu. Oyuncuların oyun başlangıcında yaşadığı hatalar ve yayına ilgili sorunlar ele alınmaktadır. Geliştirici ekibi, raporlanan sorunları incelemek ve düzeltmek için yoğun bir şekilde çalışıyor.\n\nGüncellemede Tur Modu hataları, kalibrasyonun kaydedilmemesi ve çevrimiçi oynanış kararsızlığı gibi sorunlar giderilecek. Ayrıca Linux'ta araç desteğinin güvenilirlik sorunları da çözülemeye çalışılıyor. Özel düğme bağlama özelliği gelecek bir yama ile oyuna eklenecek.\n\nFiziksel ön sipariş kargolarının gönderilmesi hakkında da detaylı bilgi verildi. Oyuncular, geri bildirimlerini Backstage Hub üzerinden paylaşabilirler. Bu güncelleme, oyuncuların daha sorunsuz bir deneyim yaşamalarını sağlamayı hedefliyor.",
+    "etiketler": [
+     "#StageTour",
+     "#Steam",
+     "#Guncelleme"
+    ]
+   },
+   "en": {
+    "baslik": "Stage Tour update addresses bugs and shipping",
+    "ozet": "Stage Tour announced bug fixes and shipping updates for the game released on Steam on December 12, 2026.",
+    "metin": "Stage Tour announced a new update for the game released on Steam on December 12, 2026. The update addresses bugs and shipping issues players experienced at launch. The development team is working hard to investigate and fix reported problems.\n\nThe patch will fix Tour Mode bugs, calibration not saving, and online play instability. Instrument support reliability on Linux will also be improved. Custom button bindings will be added in a future update patch.\n\nPhysical pre-order shipping details were also shared. Players can send feedback through the official Backstage Hub. This update aims to provide players with a smoother experience.",
+    "etiketler": [
+     "#StageTour",
+     "#Steam",
+     "#Guncelleme"
+    ]
+   },
+   "fr": {
+    "baslik": "Stage Tour annonce une mise à jour pour les bugs et l'expédition",
+    "ozet": "Stage Tour a annoncé des correctifs de bugs et des mises à jour d'expédition pour le jeu sorti sur Steam le 12 décembre 2026.",
+    "metin": "Stage Tour a annoncé une nouvelle mise à jour pour le jeu sorti sur Steam le 12 décembre 2026. Cette mise à jour corrige les bugs et les problèmes d'expédition rencontrés par les joueurs au lancement. L'équipe de développement travaille dur pour enquêter et corriger les problèmes signalés.\n\nLe correctif corrigera les bugs du mode Tour, la calibration qui n'est pas enregistrée et l'instabilité du jeu en ligne. La fiabilité du support des instruments sur Linux sera également améliorée. Les liaisons de boutons personnalisés seront ajoutées dans un futur correctif.\n\nLes détails de l'expédition des précommandes physiques ont également été partagés. Les joueurs peuvent envoyer leurs commentaires via le Backstage Hub officiel. Cette mise à jour vise à offrir aux joueurs une expérience plus fluide.",
+    "etiketler": [
+     "#StageTour",
+     "#Steam",
+     "#Guncelleme"
+    ]
+   },
+   "es": {
+    "baslik": "Stage Tour anuncia actualización para errores y envíos",
+    "ozet": "Stage Tour anunció correcciones de errores y actualizaciones de envío para el juego lanzado en Steam el 12 de diciembre de 2026.",
+    "metin": "Stage Tour anunció una nueva actualización para el juego lanzado en Steam el 12 de diciembre de 2026. Esta actualización corrige errores y problemas de envío que los jugadores experimentaron en el lanzamiento. El equipo de desarrollo está trabajando arduamente para investigar y corregir los problemas reportados.\n\nEl parche corregirá errores del modo Tour, la calibración que no se guarda y la inestabilidad del juego en línea. También se mejorará la confiabilidad del soporte de instrumentos en Linux. Las vinculaciones de botones personalizadas se agregarán en un futuro parche.\n\nTambién se compartieron detalles del envío de pedidos físicos anticipados. Los jugadores pueden enviar sus comentarios a través del Backstage Hub oficial. Esta actualización tiene como objetivo brindar a los jugadores una experiencia más fluida.",
+    "etiketler": [
+     "#StageTour",
+     "#Steam",
+     "#Guncelleme"
+    ]
+   },
+   "de": {
+    "baslik": "Stage Tour kündigt Update für Fehler und Versand an",
+    "ozet": "Stage Tour kündigte Fehlerbehebungen und Versandaktualisierungen für das am 12. Dezember 2026 auf Steam erschienene Spiel an.",
+    "metin": "Stage Tour kündigte ein neues Update für das am 12. Dezember 2026 auf Steam erschienene Spiel an. Dieses Update behebt Fehler und Versandprobleme, die Spieler beim Start erlebten. Das Entwicklungsteam arbeitet intensiv daran, gemeldete Probleme zu untersuchen und zu beheben.\n\nDer Patch wird Tour-Modus-Fehler, nicht gespeicherte Kalibrierung und Instabilität beim Online-Spiel beheben. Auch die Zuverlässigkeit der Instrumentenunterstützung unter Linux wird verbessert. Benutzerdefinierte Tastenbelegungen werden in einem zukünftigen Patch hinzugefügt.\n\nAuch Details zum Versand physischer Vorbestellungen wurden geteilt. Spieler können ihr Feedback über das offizielle Backstage Hub senden. Dieses Update zielt darauf ab, den Spielern ein reibungsloseres Erlebnis zu bieten.",
+    "etiketler": [
+     "#StageTour",
+     "#Steam",
+     "#Guncelleme"
+    ]
+   },
+   "nl": {
+    "baslik": "Stage Tour kondigt update voor fouten en verzending aan",
+    "ozet": "Stage Tour kondigde foutoplossingen en verzendupdates aan voor het spel dat op 12 december 2026 op Steam is uitgebracht.",
+    "metin": "Stage Tour kondigde een nieuwe update aan voor het spel dat op 12 december 2026 op Steam is uitgebracht. Deze update lost fouten en verzendproblemen op die spelers bij de lancering ervoeren. Het ontwikkelingsteam werkt hard om gemelde problemen te onderzoeken en op te lossen.\n\nDe patch lost Tour Mode-fouten op, kalibratie die niet wordt opgeslagen en instabiliteit bij online spelen. Ook de betrouwbaarheid van instrumentondersteuning op Linux wordt verbeterd. Aangepaste knopbindingen worden toegevoegd in een toekomstige patch.\n\nOok details over de verzending van fysieke voorbestellingen werden gedeeld. Spelers kunnen feedback sturen via het officiële Backstage Hub. Deze update heeft tot doel spelers een soepelere ervaring te bieden.",
+    "etiketler": [
+     "#StageTour",
+     "#Steam",
+     "#Guncelleme"
+    ]
+   },
+   "zh": {
+    "baslik": "Stage Tour 发布更新修复错误和发货问题",
+    "ozet": "Stage Tour 为 2026 年 12 月 12 日在 Steam 上发布的游戏宣布了错误修复和发货更新。",
+    "metin": "Stage Tour 为 2026 年 12 月 12 日在 Steam 上发布的游戏宣布了新更新。\n\n此次更新修复了玩家在发布时遇到的错误和发货问题。 开发团队正在努力调查和修复报告的问题。 补丁将修复巡回模式错误、校准无法保存以及在线游戏不稳定等问题。 Linux 上的乐器支持可靠性也将得到改善。\n\n自定义按键绑定将在未来的补丁中添加。 还分享了实体预购发货的详细信息。 玩家可以通过官方 Backstage Hub 提供反馈。 此次更新旨在为玩家提供更流畅的体验。",
+    "etiketler": [
+     "#StageTour",
+     "#Steam",
+     "#Guncelleme"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "stage-tour-guncelleme-hatalar-ve-yayin-2026-12-12",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/4452700/view/676265773337937471",
+   "teyit_zamani": "2026-12-12T05:10:50.172997+00:00",
+   "oyuncuya_fayda": "Oyuncular, raporlanan hataların düzeltilmesi ve gelecek yamada özel düğme bağlama özelliğinin eklenmesiyle daha sorunsuz bir oyun deneyimi yaşayabilirler.",
+   "hype": 4,
+   "senaryo_onarim": {
+    "tr": "sahne 4: sayı kutusu (12 Aralık) haber metninde yok ya da sığmıyor, çıkarıldı",
+    "en": "sahne 4: alt_kart.alt ölçüye uymuyor, \"CTRL+A GAME\" kullanıldı; sahne 4: sayı kutusu (December 1) haber metninde yok ya da sığmıyor, çıkarıldı",
+    "fr": "sahne 4: alt_kart.alt ölçüye uymuyor, \"CTRL+A GAME\" kullanıldı; sahne 4: sayı kutusu (1er décembre) haber metninde yok ya da sığmıyor, çıkarıldı",
+    "es": "sahne 4: alt_kart.alt ölçüye uymuyor, \"CTRL+A GAME\" kullanıldı; sahne 4: sayı kutusu (1 de diciembre) haber metninde yok ya da sığmıyor, çıkarıldı"
+   },
+   "senaryo_atlanan": {
+    "fr": "Düzeltme hakkı kalmadı: sahneler[0].veri.baslik: 4 satıra taşıyor (en çok 3); sahneler[4].veri.cagri: en çok 60 karakter (65); sahneler[4].veri.cagri: 3 satıra taşıyor (en çok 2)"
+   },
+   "eklenme": "2026-12-12T08:14:57.991548+03:00"
+  }
+ },
+ {
   "id": "until-dawn-2-muzik-ve-blank-mass-2026-12-12",
   "oyun": "Until Dawn 2",
   "tarih": "2026-12-12",
