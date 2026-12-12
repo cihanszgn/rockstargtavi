@@ -1,12 +1,12 @@
 # Sosyal ölçüm özeti
 
-Son ölçüm: 2026-12-11 20:04 UTC. Ham veri: `sosyal/olcum.json`.
+Son ölçüm: 2026-12-12 18:53 UTC. Ham veri: `sosyal/olcum.json`.
 
 ## Hesaplar
 
-- instagram / tr: takipçi 13, önceki günden +0, ilk ölçümden +11, medya 178, son gün reach 612, son gün views 714
-- youtube / klip: abone 7, önceki günden +0, ilk ölçümden +3, toplam izlenme 26618, video 24
-- youtube / tr: abone 6, önceki günden +0, ilk ölçümden +5, toplam izlenme 16355, video 56
+- instagram / tr: takipçi 13, önceki günden +0, ilk ölçümden +11, medya 184, son gün reach 406, son gün views 488
+- youtube / klip: abone 7, önceki günden +0, ilk ölçümden +3, toplam izlenme 26640, video 24
+- youtube / tr: abone 6, önceki günden +0, ilk ölçümden +5, toplam izlenme 16703, video 56
 
 ## En çok izlenen 10 içerik
 
@@ -27,24 +27,25 @@ Son ölçüm: 2026-12-11 20:04 UTC. Ham veri: `sosyal/olcum.json`.
 
 | Platform / biçim | Gönderi | Ort. izlenme | Ort. etkileşim |
 |---|---|---|---|
-| instagram / gorsel | 95 | 4.9 | 0.2 |
-| instagram / reel | 66 | 197.8 | 1.8 |
-| youtube / short | 86 | 502.9 | 3.6 |
+| instagram / gorsel | 99 | 4.9 | 0.2 |
+| instagram / reel | 68 | 196.6 | 1.7 |
+| youtube / short | 86 | 504.4 | 3.7 |
 
 ## Yayın saatine göre (Türkiye saati)
 
 | Saat dilimi | Gönderi | Ort. izlenme |
 |---|---|---|
-| 00-03 | 23 | 166.3 |
-| 04-07 | 37 | 184.0 |
-| 08-11 | 50 | 110.0 |
-| 12-15 | 52 | 248.9 |
-| 16-19 | 50 | 278.5 |
-| 20-23 | 35 | 393.6 |
+| 00-03 | 24 | 159.6 |
+| 04-07 | 39 | 174.8 |
+| 08-11 | 51 | 108.0 |
+| 12-15 | 52 | 250.8 |
+| 16-19 | 51 | 275.3 |
+| 20-23 | 36 | 388.8 |
 
 Not: Instagram izlenmesi `views` (yoksa `reach`; alınamazsa tabloda eksik; etkileşim beğeni+yorum'a düşer), YouTube izlenmesi `viewCount`. Yeni gönderide sayılar henüz küçüktür; yaşa dikkat.
 
 ## Alınamayanlar
 
-- youtube/klip video bulunamadı (silinmiş/gizli olabilir) (1x): 23 video
+- youtube/klip video bulunamadı (silinmiş/gizli olabilir) (1x): 2 video
+- youtube/klip video bulunamadı (silinmiş/gizli olabilir) (1x): 28 video
 
