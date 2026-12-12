@@ -1,0 +1,108 @@
+{
+ "id": "path-of-exile-2-conquerors-of-wraeclast-mystery-box-2026-12-11",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Path of Exile 2 için yeni estetik paket çıktı.",
+   "veri": {
+    "ust_etiket": "Path of Exile 2",
+    "baslik": "Path of Exile 2 Mystery Box Çıktı",
+    "vurgu": [
+     "Mystery Box"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Yeni Paket",
+    "alt": "50 puanlık estetik öğeler"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Steam duyurusu bu detayı onayladı.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "Her Mystery Box 50 puana satılıyor."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Steam Duyurusu",
+    "alt": "Resmi kaynaktan onaylandı"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Paket içeriği şunları içeriyor:",
+   "veri": {
+    "baslik": "Mystery Box Detayları",
+    "maddeler": [
+     {
+      "metin": "60 mikro işlemci içeriyor"
+     },
+     {
+      "metin": "Her kutu 50 puana satılıyor"
+     },
+     {
+      "metin": "Yinelenen varyant yok"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Paket İçeriği",
+    "alt": "60 estetik öğe"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Bu paket 11 Aralık'ta yayınlandı.",
+   "veri": {
+    "etiket": "Yayın Tarihi",
+    "tarih": "11 Aralık",
+    "not": "2026 yılı"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "11 Aralık",
+    "alt": "2026"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Hangi öğeyi almak istersiniz? Yorumlarda belirtin. Tamamı sitemizde, Control A Game'de.",
+   "veri": {
+    "cagri": "Yorumlarda paylaşın",
+    "alt": "Tamamı sitemizde, Control A Game'de."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Tamamı sitemizde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

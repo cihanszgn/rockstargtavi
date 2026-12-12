@@ -1,0 +1,108 @@
+{
+ "id": "path-of-exile-2-conquerors-of-wraeclast-mystery-box-2026-12-11",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Nuevo paquete estético para Path of Exile 2 está disponible.",
+   "veri": {
+    "ust_etiket": "Path of Exile 2",
+    "baslik": "Path of Exile 2 Mystery Box Lanzado",
+    "vurgu": [
+     "Mystery Box"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Nuevo Paquete",
+    "alt": "Objetos estéticos 50 puntos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "El anuncio de Steam confirma este detalle.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "Cada Mystery Box cuesta 50 puntos."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Anuncio de Steam",
+    "alt": "Confirmado por fuente oficial"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "El paquete incluye:",
+   "veri": {
+    "baslik": "Detalles del Mystery Box",
+    "maddeler": [
+     {
+      "metin": "60 microtransacciones"
+     },
+     {
+      "metin": "Cada caja cuesta 50 puntos"
+     },
+     {
+      "metin": "Sin variaciones duplicadas"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Contenido del Paquete",
+    "alt": "60 objetos estéticos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Este paquete se lanzó el 11 de diciembre.",
+   "veri": {
+    "etiket": "Fecha de Lanzamiento",
+    "tarih": "11 de diciembre",
+    "not": "2026"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "11 de diciembre",
+    "alt": "2026"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "¿Qué objeto comprarías? Dínoslo en los comentarios. Todos los detalles en nuestra web, Control A Game.",
+   "veri": {
+    "cagri": "Comenta abajo",
+    "alt": "Todos los detalles en nuestra web, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Todos los detalles en nuestra web"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

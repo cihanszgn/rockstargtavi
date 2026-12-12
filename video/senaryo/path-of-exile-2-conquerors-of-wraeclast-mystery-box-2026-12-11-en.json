@@ -1,0 +1,108 @@
+{
+ "id": "path-of-exile-2-conquerors-of-wraeclast-mystery-box-2026-12-11",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "New cosmetic package for Path of Exile 2 is out.",
+   "veri": {
+    "ust_etiket": "Path of Exile 2",
+    "baslik": "Path of Exile 2 Mystery Box Released",
+    "vurgu": [
+     "Mystery Box"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "New Package",
+    "alt": "50 point cosmetic items"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Steam announcement confirms this detail.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "Each Mystery Box costs 50 points."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Steam Announcement",
+    "alt": "Confirmed by official source"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The package includes:",
+   "veri": {
+    "baslik": "Mystery Box Details",
+    "maddeler": [
+     {
+      "metin": "60 microtransactions"
+     },
+     {
+      "metin": "Each box costs 50 points"
+     },
+     {
+      "metin": "No duplicate variations"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Package Content",
+    "alt": "60 cosmetic items"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "This package was released on December 11.",
+   "veri": {
+    "etiket": "Release Date",
+    "tarih": "December 11",
+    "not": "2026"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "December 11",
+    "alt": "2026"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Which item would you buy? Tell us in the comments. Read the full story on our site, Control A Game.",
+   "veri": {
+    "cagri": "Comment below",
+    "alt": "Read the full story on our site, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Full story on our site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

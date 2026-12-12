@@ -1,0 +1,108 @@
+{
+ "id": "path-of-exile-2-conquerors-of-wraeclast-mystery-box-2026-12-11",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Nouveau paquet esthétique pour Path of Exile 2 est sorti.",
+   "veri": {
+    "ust_etiket": "Path of Exile 2",
+    "baslik": "Path of Exile 2 Mystery Box Sorti",
+    "vurgu": [
+     "Mystery Box"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Nouveau Paquet",
+    "alt": "Objets esthétiques 50 points"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "L'annonce Steam confirme ce détail.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "Chaque Mystery Box coûte 50 points."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Annonce Steam",
+    "alt": "Confirmé par la source officielle"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Le paquet comprend:",
+   "veri": {
+    "baslik": "Détails du Mystery Box",
+    "maddeler": [
+     {
+      "metin": "60 microtransactions"
+     },
+     {
+      "metin": "Chaque boîte coûte 50 points"
+     },
+     {
+      "metin": "Aucune variation en double"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Contenu du Paquet",
+    "alt": "60 objets esthétiques"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Ce paquet est sorti le 11 décembre.",
+   "veri": {
+    "etiket": "Date de Sortie",
+    "tarih": "11 décembre",
+    "not": "2026"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "11 décembre",
+    "alt": "2026"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Quel objet achèteriez-vous ? Dites-nous en commentaires. Tout est sur notre site, Control A Game.",
+   "veri": {
+    "cagri": "Commentez ci-dessous",
+    "alt": "Tout est sur notre site, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Tout sur notre site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
