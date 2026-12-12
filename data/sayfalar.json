@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"f5ad61cce894",
+"8972e4b913e6",
 "2026-12-12"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"2e393a63634f",
+"a58dbf4b80f1",
 "2026-12-12"
 ],
 "de/spiele/apex-legends.html": [
@@ -146,6 +146,10 @@
 "de/spiele/counter-strike-2.html": [
 "2ea42d06998c",
 "2026-11-24"
+],
+"de/spiele/cyberpunk-2077.html": [
+"52874ce299b1",
+"2026-12-12"
 ],
 "de/spiele/dead-by-daylight.html": [
 "4a87c9c64542",
@@ -204,7 +208,7 @@
 "2026-12-08"
 ],
 "de/spiele/index.html": [
-"55c22e6789fd",
+"4c5212e3f9ee",
 "2026-12-12"
 ],
 "de/spiele/knight-online.html": [
@@ -436,7 +440,7 @@
 "2026-12-12"
 ],
 "de/thema/tur-guncelleme.html": [
-"c3cd87e44613",
+"c65b7962f3fc",
 "2026-12-12"
 ],
 "de/thema/tur-haber.html": [
@@ -520,7 +524,7 @@
 "2026-12-12"
 ],
 "en/game-news.html": [
-"b31f2ea53784",
+"c83148d8a248",
 "2026-12-12"
 ],
 "en/game/apex-legends.html": [
@@ -546,6 +550,10 @@
 "en/game/counter-strike-2.html": [
 "333b8a776737",
 "2026-11-24"
+],
+"en/game/cyberpunk-2077.html": [
+"f4878b0cb9aa",
+"2026-12-12"
 ],
 "en/game/dead-by-daylight.html": [
 "ca53008259b3",
@@ -604,7 +612,7 @@
 "2026-12-08"
 ],
 "en/game/index.html": [
-"6966f5c57965",
+"150b8b9c2144",
 "2026-12-12"
 ],
 "en/game/knight-online.html": [
@@ -780,7 +788,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"aa25b79f9c52",
+"8dbfd30f97f1",
 "2026-12-12"
 ],
 "en/languages.html": [
@@ -940,7 +948,7 @@
 "2026-12-12"
 ],
 "en/tag/tur-guncelleme.html": [
-"a11c5b0256b7",
+"bb340abb4947",
 "2026-12-12"
 ],
 "en/tag/tur-haber.html": [
@@ -1088,7 +1096,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"a8c7db51a050",
+"8ab045462ce5",
 "2026-12-12"
 ],
 "es/juego/apex-legends.html": [
@@ -1114,6 +1122,10 @@
 "es/juego/counter-strike-2.html": [
 "4674d6bc0633",
 "2026-11-24"
+],
+"es/juego/cyberpunk-2077.html": [
+"12879b7539a2",
+"2026-12-12"
 ],
 "es/juego/dead-by-daylight.html": [
 "242c8760d740",
@@ -1172,7 +1184,7 @@
 "2026-12-08"
 ],
 "es/juego/index.html": [
-"b2ac16027359",
+"b047301c24c3",
 "2026-12-12"
 ],
 "es/juego/knight-online.html": [
@@ -1280,7 +1292,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"dc7df515e858",
+"d87f9c51e9a1",
 "2026-12-12"
 ],
 "es/ofertas.html": [
@@ -1432,7 +1444,7 @@
 "2026-12-12"
 ],
 "es/tema/tur-guncelleme.html": [
-"3f94ed568f37",
+"821db0358e4e",
 "2026-12-12"
 ],
 "es/tema/tur-haber.html": [
@@ -1624,7 +1636,7 @@
 "2026-12-12"
 ],
 "etiket/tur-guncelleme.html": [
-"101ff739886d",
+"0625ffd17bfc",
 "2026-12-12"
 ],
 "etiket/tur-haber.html": [
@@ -1688,7 +1700,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"75472946dc10",
+"ce5109aab6bb",
 "2026-12-12"
 ],
 "fr/calendrier-sorties.html": [
@@ -1776,7 +1788,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"2d9e1bc9ed2f",
+"ef0b0b60731a",
 "2026-12-12"
 ],
 "fr/jeu/apex-legends.html": [
@@ -1802,6 +1814,10 @@
 "fr/jeu/counter-strike-2.html": [
 "64233147a2dc",
 "2026-11-24"
+],
+"fr/jeu/cyberpunk-2077.html": [
+"bb9f3a5ff34b",
+"2026-12-12"
 ],
 "fr/jeu/dead-by-daylight.html": [
 "7d0a81a267b0",
@@ -1860,7 +1876,7 @@
 "2026-12-08"
 ],
 "fr/jeu/index.html": [
-"d6f6d19bb936",
+"4a8b45f5610a",
 "2026-12-12"
 ],
 "fr/jeu/knight-online.html": [
@@ -2116,7 +2132,7 @@
 "2026-12-12"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"414faf55c430",
+"91412d586524",
 "2026-12-12"
 ],
 "fr/sujet/tur-haber.html": [
@@ -2212,7 +2228,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"fdd7c13a3065",
+"d6205221b927",
 "2026-12-12"
 ],
 "indirimler.html": [
@@ -2232,7 +2248,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"9317d1296e15",
+"c7d74150fa63",
 "2026-12-12"
 ],
 "nl/games/apex-legends.html": [
@@ -2258,6 +2274,10 @@
 "nl/games/counter-strike-2.html": [
 "67e641711493",
 "2026-11-24"
+],
+"nl/games/cyberpunk-2077.html": [
+"7e6d0af38971",
+"2026-12-12"
 ],
 "nl/games/dead-by-daylight.html": [
 "47cda0ca4667",
@@ -2316,7 +2336,7 @@
 "2026-12-08"
 ],
 "nl/games/index.html": [
-"32b4b24eafa5",
+"6546b382eb21",
 "2026-12-12"
 ],
 "nl/games/knight-online.html": [
@@ -2496,7 +2516,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"9b741c49175d",
+"1c186f3bc518",
 "2026-12-12"
 ],
 "nl/nieuws.html": [
@@ -2636,7 +2656,7 @@
 "2026-12-12"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"c8a65021016b",
+"f357fd217212",
 "2026-12-12"
 ],
 "nl/onderwerp/tur-haber.html": [
@@ -2716,7 +2736,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"3344217b45c3",
+"39fdc6f57452",
 "2026-12-12"
 ],
 "oyun/apex-legends.html": [
@@ -2742,6 +2762,10 @@
 "oyun/counter-strike-2.html": [
 "f5f689fec758",
 "2026-11-24"
+],
+"oyun/cyberpunk-2077.html": [
+"f099b0e980d9",
+"2026-12-12"
 ],
 "oyun/dead-by-daylight.html": [
 "1705da6c0c00",
@@ -2800,7 +2824,7 @@
 "2026-12-08"
 ],
 "oyun/index.html": [
-"e424271b7119",
+"a30f65cc517e",
 "2026-12-12"
 ],
 "oyun/knight-online.html": [
@@ -3212,7 +3236,7 @@
 "2026-12-12"
 ],
 "zh/huati/tur-guncelleme.html": [
-"b7e3f7d0006d",
+"f1909b335ec3",
 "2026-12-12"
 ],
 "zh/huati/tur-haber.html": [
@@ -3272,7 +3296,7 @@
 "2026-12-12"
 ],
 "zh/index.html": [
-"dbe55db2eb81",
+"7964686de21a",
 "2026-12-12"
 ],
 "zh/laiyuan.html": [
@@ -3296,7 +3320,7 @@
 "2026-12-12"
 ],
 "zh/youxi-xinwen.html": [
-"0025d76877e8",
+"12c962776b50",
 "2026-12-12"
 ],
 "zh/youxi/apex-legends.html": [
@@ -3322,6 +3346,10 @@
 "zh/youxi/counter-strike-2.html": [
 "1dd422ef0378",
 "2026-11-24"
+],
+"zh/youxi/cyberpunk-2077.html": [
+"8796913b151c",
+"2026-12-12"
 ],
 "zh/youxi/dead-by-daylight.html": [
 "d49519f01f49",
@@ -3380,7 +3408,7 @@
 "2026-12-08"
 ],
 "zh/youxi/index.html": [
-"be712ebd97d6",
+"abd506a43fe8",
 "2026-12-12"
 ],
 "zh/youxi/knight-online.html": [
