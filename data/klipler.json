@@ -8575,6 +8575,629 @@
    "paket": "cikti/tolunay-oren-20261211-01a266e0/klip-03.json",
    "tur": "klip"
   },
+  "tolunay-oren-20261211-01a26713-klip-01": {
+   "hesap": "klip",
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 42,
+     "medyan_yuz_alani": 0.012297,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "0ed4f23658add8e619878bc70fe64a2ddad1be92677eb1e7b1997a1bf0635403",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 42
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "inkling"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 2,
+     "imza": "378314585b6833e28ad874d7577549b81e4ba790a5874c65656d57ebaba0d7b0",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "step",
+       "alinti": "Ne oldu da araba taklattı lan?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5744.65,
+       "gerekce": "Kesitte bağlamdan bağımsız, net bir komedi kurulumu ve sonucu yok; oyun içi olaya yönelik tepki ve şaşkma öne çıkıyor. 'Araba taklattı' ifadesi hafif gülümsese de bağımsız izleyici için güçlü ve açık bir espri sunmuyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Mecbur ezdim seni.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5732.53,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 102.7
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15000,\"limit\":15000}}",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "inkling",
+       "alinti": "Mecbur ezdim seni.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5732.53,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor ve 'mecbur' kelimesinin tekrarıyla ölüpan bir 'mecburiyet' bahanesi kuruluyor; bu kendi başına hafif gülümseten absürt bir an. Ancak espri ince, oyun/görsel bağlamına yaslanıyor ve 5733-5742 arası 9 saniyelik boşluktan sonra gelen 'araba taklattı' beat'i dökümde tek başına güçlü bir punchline üretmiyor; bağlam bilmeyen izleyici için komiklik sınırlı kalıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Şurada mecbur ezeceğim sizi beyler.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5729.19,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 96.8
+      },
+      {
+       "aile": "claude",
+       "alinti": "Mecbur ezdim seni.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5732.53,
+       "gerekce": "Kurulum ilk 0.4 saniyede geliyor. 'Mecbur ezeceğim' ifadesi kasıtlı bir kabalıkla çelişen bir özür tonu taşıyor, 'Kusura basın dayı, kusura bakma' ile devam edip 'Mecbur ezdim seni' ile net bir sonuca bağlanıyor. Yine de espri, dökümdeki iki satırlık bir kurgu üzerinde duruyor ve izleyici sahnenin ne olduğunu bilmeden tam olarak anlaşılmıyor. 'Var mı bir açıklaması?' gibi sonraki satırlar kesitte öfkeli bir tepki olarak kalıyor ama ana espriyi güçlendirmiyor. Bu yüzden 7 değil, hafif komik 5.",
+       "kanitli": true,
+       "kurulum_alintisi": "Şurada mecbur ezeceğim sizi beyler.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5729.19,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 11.6
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Ne oldu da araba taklattı lan?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5744.65,
+       "gerekce": "Sözler yalnız bir arabanın taklatılması üzerine tepki ve teknik soru içeriyor; bağlam bilmeyen izleyiciye açık, kendi başına komik bir kurulum ve net sonuç yok. Dolayısıyla 0-3 aralığında kalıyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Yani ne oldu amana koyim ya ne oldu?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5742.23,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 2.1
+      }
+     ],
+     "puan": 5.0,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 5729.19,
+       "bit": 5730.85,
+       "metin": "Şurada mecbur ezeceğim sizi beyler."
+      },
+      {
+       "bas": 5730.97,
+       "bit": 5732.23,
+       "metin": "Kusura basın dayı sen kusura bakma."
+      },
+      {
+       "bas": 5732.53,
+       "bit": 5733.31,
+       "metin": "Mecbur ezdim seni."
+      },
+      {
+       "bas": 5742.23,
+       "bit": 5744.55,
+       "metin": "Yani ne oldu amana koyim ya ne oldu?"
+      },
+      {
+       "bas": 5744.65,
+       "bit": 5746.23,
+       "metin": "Ne oldu da araba taklattı lan?"
+      },
+      {
+       "bas": 5748.44,
+       "bit": 5749.72,
+       "metin": "Var mı bir açıklaması?"
+      }
+     ],
+     "dokum_metni": "Şurada mecbur ezeceğim sizi beyler. Kusura basın dayı sen kusura bakma. Mecbur ezdim seni. Yani ne oldu amana koyim ya ne oldu? Ne oldu da araba taklattı lan? Var mı bir açıklaması?",
+     "klip_baslangic_sn": 5728.84,
+     "klip_bitis_sn": 5750.07
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "268771f571540d81b80645b48b4a6dc157633e70c7215a0fd253cc6da93df842",
+    "paket_imza": "378314585b6833e28ad874d7577549b81e4ba790a5874c65656d57ebaba0d7b0",
+    "puan": 32.5,
+    "surum": 1
+   },
+   "kanal_url": "https://kick.com/tolunayoren",
+   "kaynak": {
+    "dokum_metni": "Şurada mecbur ezeceğim sizi beyler. Kusura basın dayı sen kusura bakma. Mecbur ezdim seni. Yani ne oldu amana koyim ya ne oldu? Ne oldu da araba taklattı lan? Var mı bir açıklaması?",
+    "kanal_url": "https://kick.com/tolunayoren",
+    "klip_baslangic_sn": 5728.84,
+    "klip_bitis_sn": 5750.07,
+    "vod_url": "https://kick.com/tolunayoren/videos/01a26713-70a8-7432-be27-760e948b0d7d",
+    "yayin_tarihi": "2026-12-11"
+   },
+   "metin": {
+    "aciklama": "Araba bir adamı ezince Tolunay özür dileyip olayın açıklamasını soruyor.\nKaynak: https://kick.com/tolunayoren\nKomixsi",
+    "baslik": "Tolunay araba taklattığını sorguluyor",
+    "etiketler": [
+     "#Tolunay",
+     "#Kick",
+     "#GrandTheftAutoV",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "2e4f223a64d6fd850508947157b1ff540ef3f6cb5bc1a675ec8179d76fccd71f",
+    "otomatik": true,
+    "ozet": "268771f571540d81b80645b48b4a6dc157633e70c7215a0fd253cc6da93df842",
+    "zaman": "2026-12-12T05:36:13Z"
+   },
+   "otomatik": true,
+   "oyun": "Grand Theft Auto V",
+   "paket": "cikti/tolunay-oren-20261211-01a26713/klip-01.json",
+   "sure": 21.23,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-11",
+   "yayinci": "Tolunay Ören",
+   "yayinda": {
+    "kapak": "klip-tolunay-oren-20261211-01a26713-klip-01-kapak.jpg",
+    "mp4_1080": "klip-tolunay-oren-20261211-01a26713-klip-01-1080.mp4",
+    "mp4_540": "klip-tolunay-oren-20261211-01a26713-klip-01-540.mp4",
+    "mp4_720": "klip-tolunay-oren-20261211-01a26713-klip-01-720.mp4",
+    "sure": 21.23,
+    "yuklenen_ozet": "268771f571540d81b80645b48b4a6dc157633e70c7215a0fd253cc6da93df842",
+    "zaman": "2026-12-12T05:37:12Z"
+   }
+  },
+  "tolunay-oren-20261211-01a26713-klip-02": {
+   "hesap": "klip",
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 47,
+     "medyan_yuz_alani": 0.016826,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "8039c2f2a55c597f6cb069f6cde119b3d0db932300ee897036ffa970768c6369",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.914894,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 47
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "inkling",
+      "nemotron",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 4,
+     "imza": "bfe1aa956033866e1822896022b188f131412ce329f362141cb62cd877b99701",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "step",
+       "alinti": "Yaşım geçtiği için beyler cross'umu göremiyorum.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 6603.82,
+       "gerekce": "Yaşlılık bahanesiyle crosshair görememe absürtlüğü hafif komik; ancak 'cross' terimi ve 'Cahit Galaxy' referansı bağlam bilmeyen izleyiciye açık değil, teknik oyun konuşması ağırlıkta.",
+       "kanitli": true,
+       "kurulum_alintisi": "Ağabey şimdi ne sıkıntı biliyorsunuz beyler ben şimdi yaşım geç olduğu için yaşım geçiyor.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 6596.34,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 84.2
+      },
+      {
+       "aile": "inkling",
+       "alinti": "Yaşım geçtiği için beyler cross'umu göremiyorum.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 6603.82,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor ve 'yaşım geçtiği için cross'u göremiyorum' absürt bahanesi ile 'dış çizgi' çözümü hafif gülümseten, kendi kendini küçümseyen bir oyun şakası. Ancak espri büyük ölçüde CS crosshair bağlamına dayanıyor; bağlam bilmeyen izleyici için tam oturmuyor ve net, güçlü bir punchline yerine tekrarlara yaslanıyor. Bu yüzden 7 eşiğini geçmez, hafif komik bandında kalır.",
+       "kanitli": true,
+       "kurulum_alintisi": "Ağabey şimdi ne sıkıntı biliyorsunuz beyler ben şimdi yaşım geç olduğu için yaşım geçiyor.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 6596.34,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 40.0
+      },
+      {
+       "aile": "claude",
+       "alinti": "Yaşım geçiyor oğlum yaşım geçiyor.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 6617.36,
+       "gerekce": "Kurulum ilk üç saniyede başlıyor ve yaş bahanesi kendi başına anlaşılır. Gerçek espri 'Yaşım geçiyor' tekrarında; yaşlanma şakası hafif ama gülümseten. Ancak 'cross' ve 'Cahit Galaxy CS cross' gibi ürün/topluluk göndermeleri bağlam bilmeyen izleyiciyi biraz dışarıda bırakıyor, bu yüzden 6 yerine 5 verildi.",
+       "kanitli": true,
+       "kurulum_alintisi": "Ağabey şimdi ne sıkıntı biliyorsunuz beyler ben şimdi yaşım geç olduğu için yaşım geçiyor.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 6596.34,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 12.6
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Yaşım geçtiği için cross'umu göremiyorum.",
+       "alinti_eslesme": 0.9195,
+       "espri_sn": 6603.82,
+       "gerekce": "Sözler teknik bir oyun sorununu (crosshair görünmemesi) yaş ile açıklamaya çalışıyor, ancak bu bir espri yapısı değil, yalnızca tekrarlanan bir şikayettir. Kurulum ilk 3 saniyede başlıyor ancak kesit içinde net bir sonuç veya komik bir kuyruk yok.",
+       "kanitli": true,
+       "kurulum_alintisi": "Ağabey şimdi ne sıkıntı biliyorsunuz beyler ben şimdi yaşım geç olduğu için yaşım geçiyor.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 6596.34,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 2.4
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15001,\"limit\":15000}}",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      }
+     ],
+     "puan": 5.0,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 6596.34,
+       "bit": 6601.6,
+       "metin": "Ağabey şimdi ne sıkıntı biliyorsunuz beyler ben şimdi yaşım geç olduğu için yaşım geçiyor."
+      },
+      {
+       "bas": 6601.74,
+       "bit": 6603.42,
+       "metin": "Elimde ne zanaat var ne bir şey var."
+      },
+      {
+       "bas": 6603.82,
+       "bit": 6605.98,
+       "metin": "Yaşım geçtiği için beyler cross'umu göremiyorum."
+      },
+      {
+       "bas": 6606.44,
+       "bit": 6607.62,
+       "metin": "Bak ciddi samimi söylüyorum."
+      },
+      {
+       "bas": 6607.98,
+       "bit": 6609.78,
+       "metin": "Yaşım geçtiği için cross'u göremiyorum."
+      },
+      {
+       "bas": 6610.24,
+       "bit": 6615.44,
+       "metin": "O yüzden cross'u birazcık Cahit Galaxy CS cross'u tarzı yapıp dış çizgi."
+      },
+      {
+       "bas": 6615.58,
+       "bit": 6616.54,
+       "metin": "Tam dış çizgi."
+      },
+      {
+       "bas": 6616.68,
+       "bit": 6617.36,
+       "metin": "Ha bu işte."
+      },
+      {
+       "bas": 6617.36,
+       "bit": 6619.12,
+       "metin": "Yaşım geçiyor oğlum yaşım geçiyor."
+      }
+     ],
+     "dokum_metni": "Ağabey şimdi ne sıkıntı biliyorsunuz beyler ben şimdi yaşım geç olduğu için yaşım geçiyor. Elimde ne zanaat var ne bir şey var. Yaşım geçtiği için beyler cross'umu göremiyorum. Bak ciddi samimi söylüyorum. Yaşım geçtiği için cross'u göremiyorum. O yüzden cross'u birazcık Cahit Galaxy CS cross'u tarzı yapıp dış çizgi. Tam dış çizgi. Ha bu işte. Yaşım geçiyor oğlum yaşım geçiyor.",
+     "klip_baslangic_sn": 6595.99,
+     "klip_bitis_sn": 6619.47
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "0a9b7f24af15a2e708099ae49083eb077a58c496faeec504e3ca995a555e65b9",
+    "paket_imza": "bfe1aa956033866e1822896022b188f131412ce329f362141cb62cd877b99701",
+    "puan": 32.5,
+    "surum": 1
+   },
+   "kanal_url": "https://kick.com/tolunayoren",
+   "kaynak": {
+    "dokum_metni": "Ağabey şimdi ne sıkıntı biliyorsunuz beyler ben şimdi yaşım geç olduğu için yaşım geçiyor. Elimde ne zanaat var ne bir şey var. Yaşım geçtiği için beyler cross'umu göremiyorum. Bak ciddi samimi söylüyorum. Yaşım geçtiği için cross'u göremiyorum. O yüzden cross'u birazcık Cahit Galaxy CS cross'u tarzı yapıp dış çizgi. Tam dış çizgi. Ha bu işte. Yaşım geçiyor oğlum yaşım geçiyor.",
+    "kanal_url": "https://kick.com/tolunayoren",
+    "klip_baslangic_sn": 6595.99,
+    "klip_bitis_sn": 6619.47,
+    "vod_url": "https://kick.com/tolunayoren/videos/01a26713-70a8-7432-be27-760e948b0d7d",
+    "yayin_tarihi": "2026-12-11"
+   },
+   "metin": {
+    "aciklama": "Kaynak: https://kick.com/tolunayoren\nKomixsi",
+    "baslik": "Tolunay yaşı yüzünden nişanı göremediğini söyleyip bunu şakayla anlatıyor.",
+    "etiketler": [
+     "#Tolunay",
+     "#Kick",
+     "#CounterStrike",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "b1c4976821bad9adf152e445abdfcd2c06398c4df18ecc57d7ea4cdeb32752f0",
+    "otomatik": true,
+    "ozet": "0a9b7f24af15a2e708099ae49083eb077a58c496faeec504e3ca995a555e65b9",
+    "zaman": "2026-12-12T05:36:13Z"
+   },
+   "otomatik": true,
+   "oyun": "Counter-Strike",
+   "paket": "cikti/tolunay-oren-20261211-01a26713/klip-02.json",
+   "sure": 23.48,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-11",
+   "yayinci": "Tolunay Ören",
+   "yayinda": {
+    "kapak": "klip-tolunay-oren-20261211-01a26713-klip-02-kapak.jpg",
+    "mp4_1080": "klip-tolunay-oren-20261211-01a26713-klip-02-1080.mp4",
+    "mp4_540": "klip-tolunay-oren-20261211-01a26713-klip-02-540.mp4",
+    "mp4_720": "klip-tolunay-oren-20261211-01a26713-klip-02-720.mp4",
+    "sure": 23.48,
+    "yuklenen_ozet": "0a9b7f24af15a2e708099ae49083eb077a58c496faeec504e3ca995a555e65b9",
+    "zaman": "2026-12-12T05:37:36Z"
+   }
+  },
+  "tolunay-oren-20261211-01a26713-klip-03": {
+   "hesap": "klip",
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 38,
+     "medyan_yuz_alani": 0.014989,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "466ef0ffb4ddd8f450ab72e0f9bcff00c20a11da6e4ffc32f0288c7274a50748",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 38
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "nemotron"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 2,
+     "imza": "95b0626bac730bab9ac81cbfe8721a7ce7986dd1357a9497644834198dd8ef28",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "step",
+       "alinti": "Annenin ne suçu var ya masum kadın.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 6895.54,
+       "gerekce": "Kesitin ilk 3 saniyesinde komik bir kurulum yok; 'Smok atma' ve 'Götümde patladı 57 can' oyun içi/absürt ifadeler olup bağlam bilmeyen izleyiciye net komedi temeli sunmuyor. 'Ananı yakarım' tekrarları bağırma/sıradan oyun olarak kalıyor. 'Annenin ne suçu var ya masum kadın' cümlesi absürt bir çelişki yaratsa da yalnızca hafif gülümseten bir an olup 7+ için yeterli net sonuç ve kurulum eksik.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 88.5
+      },
+      {
+       "aile": "inkling",
+       "alinti": "Annenin ne suçu var ya masum kadın.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 6895.54,
+       "gerekce": "“yak/yakarım” çağrışımı ve masum anne çıkışı gülümsetir; ancak kurulum ilk 3 saniyede değil, oyun içi duman/flaş konuşmasından sonra gelir ve bağlam bilmeyen izleyici için tam bağımsız değildir. Tekrarlar hafif komik ama 7+ eşiğini geçmez.",
+       "kanitli": false,
+       "kurulum_alintisi": "Alt köşeye yak orayı.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 6887.3,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 5,
+       "sure_sn": 32.6
+      },
+      {
+       "aile": "claude",
+       "alinti": "Annenin ne suçu var ya masum kadın.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 6895.54,
+       "gerekce": "Kesit, tekrarlanan 'Ananı yakarım' tehdidini absürd bir 'masum kadın' savunmasıyla bozarak gülümsetiyor. 'Götümde patladı 57 can' da ayrı bir hafif espri. Ama tehdit zincirinin tadı oyun bağlamına bağlı, bu yüzden 7 değil 6.",
+       "kanitli": true,
+       "kurulum_alintisi": "Smok atma işte, yerini belli etme ya.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 6880.0,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 6,
+       "sure_sn": 12.7
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Götümde patladı 57 can.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 6881.68,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor ancak espri, bir oyun içi olayın sıradan bir yorumu kalıyor. Bağlam bilmeyen izleyiciye açık ve kendi başına komik bir kurulum-sonuç yapısı yok; yalnız tepki ve teknik oyun konuşması olduğu için 0-3 aralığında düşük puan verildi.",
+       "kanitli": true,
+       "kurulum_alintisi": "Smok atma işte, yerini belli etme ya.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 6880.0,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 1.9
+      },
+      {
+       "aile": "kimi",
+       "alinti": "Annenin ne suçu var ya masum kadın.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 6895.54,
+       "gerekce": "Yakma talimatının ardından gelen Ananı yakarım tekrarlarına masum kadın savunmasıyla karşılık verilmesi hafif gülümseten bir sonuç yaratıyor. Ancak kurulum kesitin ilk 3 saniyesinde başlamıyor; önceki sözler sıradan oyun ve tepki düzeyinde.",
+       "kanitli": false,
+       "kurulum_alintisi": "Alt köşeye yak orayı.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 6887.3,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 81.9
+      }
+     ],
+     "puan": 4.0,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 6880.0,
+       "bit": 6881.68,
+       "metin": "Smok atma işte, yerini belli etme ya."
+      },
+      {
+       "bas": 6881.68,
+       "bit": 6884.1,
+       "metin": "Götümde patladı 57 can."
+      },
+      {
+       "bas": 6884.46,
+       "bit": 6885.82,
+       "metin": "Eyvay ooo."
+      },
+      {
+       "bas": 6885.84,
+       "bit": 6886.9,
+       "metin": "Birbirlerine flaş atıyorlar."
+      },
+      {
+       "bas": 6887.3,
+       "bit": 6888.9,
+       "metin": "Alt köşeye yak orayı."
+      },
+      {
+       "bas": 6889.28,
+       "bit": 6890.34,
+       "metin": "Ananı yakarım."
+      },
+      {
+       "bas": 6891.4,
+       "bit": 6892.2,
+       "metin": "Ananı yakarım."
+      },
+      {
+       "bas": 6893.2,
+       "bit": 6894.38,
+       "metin": "Ananı yakarım."
+      },
+      {
+       "bas": 6895.54,
+       "bit": 6897.06,
+       "metin": "Annenin ne suçu var ya masum kadın."
+      },
+      {
+       "bas": 6897.4,
+       "bit": 6898.26,
+       "metin": "Ananı yakarım."
+      }
+     ],
+     "dokum_metni": "Smok atma işte, yerini belli etme ya. Götümde patladı 57 can. Eyvay ooo. Birbirlerine flaş atıyorlar. Alt köşeye yak orayı. Ananı yakarım. Ananı yakarım. Ananı yakarım. Annenin ne suçu var ya masum kadın. Ananı yakarım.",
+     "klip_baslangic_sn": 6879.65,
+     "klip_bitis_sn": 6898.61
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "c0f5ef20b6fed8fa65539858427e0d4d10f2d304935c1fe4a23087e41ffa48e4",
+    "paket_imza": "95b0626bac730bab9ac81cbfe8721a7ce7986dd1357a9497644834198dd8ef28",
+    "puan": 26.0,
+    "surum": 1
+   },
+   "kanal_url": "https://kick.com/tolunayoren",
+   "kaynak": {
+    "dokum_metni": "Smok atma işte, yerini belli etme ya. Götümde patladı 57 can. Eyvay ooo. Birbirlerine flaş atıyorlar. Alt köşeye yak orayı. Ananı yakarım. Ananı yakarım. Ananı yakarım. Annenin ne suçu var ya masum kadın. Ananı yakarım.",
+    "kanal_url": "https://kick.com/tolunayoren",
+    "klip_baslangic_sn": 6879.65,
+    "klip_bitis_sn": 6898.61,
+    "vod_url": "https://kick.com/tolunayoren/videos/01a26713-70a8-7432-be27-760e948b0d7d",
+    "yayin_tarihi": "2026-12-11"
+   },
+   "metin": {
+    "aciklama": "Yangın bombası atılırken tekrarlanan tehdit masum kadın lafıyla bitiyor.\nKaynak: https://kick.com/tolunayoren\nKomixsi",
+    "baslik": "Tolunay yayında küfür ederek sinirleniyor",
+    "etiketler": [
+     "#Tolunay",
+     "#Kick",
+     "#CounterStrike",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "badde2ec97ff8b235a13ad175016ea0a230d080b67b915a0097ea670efb70dd8",
+    "otomatik": true,
+    "ozet": "c0f5ef20b6fed8fa65539858427e0d4d10f2d304935c1fe4a23087e41ffa48e4",
+    "zaman": "2026-12-12T05:36:13Z"
+   },
+   "otomatik": true,
+   "oyun": "Counter-Strike",
+   "paket": "cikti/tolunay-oren-20261211-01a26713/klip-03.json",
+   "sure": 18.97,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-11",
+   "yayinci": "Tolunay Ören",
+   "yayinda": {
+    "kapak": "klip-tolunay-oren-20261211-01a26713-klip-03-kapak.jpg",
+    "mp4_1080": "klip-tolunay-oren-20261211-01a26713-klip-03-1080.mp4",
+    "mp4_540": "klip-tolunay-oren-20261211-01a26713-klip-03-540.mp4",
+    "mp4_720": "klip-tolunay-oren-20261211-01a26713-klip-03-720.mp4",
+    "sure": 18.97,
+    "yuklenen_ozet": "c0f5ef20b6fed8fa65539858427e0d4d10f2d304935c1fe4a23087e41ffa48e4",
+    "zaman": "2026-12-12T05:38:10Z"
+   }
+  },
   "wtcn-20261117-6bbe5c53-klip-02": {
    "kanal_url": "https://kick.com/wtcn",
    "metin": {
