@@ -6089,6 +6089,224 @@
    "paket": "cikti/kemalcan-parlak-20261204-01a2415e/klip-03.json",
    "tur": "klip"
   },
+  "kemalcan-parlak-20261212-01a26a9d-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
+     "duzen": "tek",
+     "duzen_nedeni": "yuz_yok",
+     "kare": 52,
+     "medyan_yuz_alani": 0,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "2becf4ed0475335085fe719285cb82919df63f2e85dd93017b43fe474c9747cd",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0,
+     "surum": 2,
+     "yuz_orani": 0.0,
+     "yuzlu_kare": 0
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 315.65,
+       "bit": 322.27,
+       "metin": "Uyy şarkı nasıl girdi lan neler oldu bu parlak hayatımda sır gibi bak bunu planlaşmadım abi bir dakika"
+      },
+      {
+       "bas": 325.69,
+       "bit": 340.73,
+       "metin": "Neler oldu bu parlak hayatımda sır gibi sakladım başıma gelenleri ah bu sözler eğer olmasaydı ne yapabilirdim insanlar içinde İstanbul dışında mutluluk bilirdim Ne?"
+      }
+     ],
+     "dokum_metni": "Uyy şarkı nasıl girdi lan neler oldu bu parlak hayatımda sır gibi bak bunu planlaşmadım abi bir dakika Neler oldu bu parlak hayatımda sır gibi sakladım başıma gelenleri ah bu sözler eğer olmasaydı ne yapabilirdim insanlar içinde İstanbul dışında mutluluk bilirdim Ne?",
+     "klip_baslangic_sn": 315.3,
+     "klip_bitis_sn": 341.08
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "b79d8b7d84446f5af3bfe06ae608f59447e54d96b842ba49f47b25f8c3b22e97",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-12T17:24:57Z"
+   },
+   "paket": "cikti/kemalcan-parlak-20261212-01a26a9d/klip-01.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261212-01a26a9d-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
+     "duzen": "tek",
+     "duzen_nedeni": "yuz_yok",
+     "kare": 40,
+     "medyan_yuz_alani": 0,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "84d20554a922f884488dfc5c3b2626525127ef9d789b06c271dccfe95346760b",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0,
+     "surum": 2,
+     "yuz_orani": 0.0,
+     "yuzlu_kare": 0
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 567.9,
+       "bit": 569.28,
+       "metin": "Kumar kısmına mı güliniyor şu anda?"
+      },
+      {
+       "bas": 570.76,
+       "bit": 573.94,
+       "metin": "Hayır kızgınların arasında ben gülenleri gördüm yani anladın mı?"
+      },
+      {
+       "bas": 574.08,
+       "bit": 575.3,
+       "metin": "O gülenler..."
+      },
+      {
+       "bas": 575.3,
+       "bit": 576.6,
+       "metin": "...görmem lazımdı."
+      },
+      {
+       "bas": 576.72,
+       "bit": 577.96,
+       "metin": "Eskiyi hatırladım."
+      },
+      {
+       "bas": 578.1,
+       "bit": 579.44,
+       "metin": "Çoktan ölmem lazımdı."
+      },
+      {
+       "bas": 579.66,
+       "bit": 582.02,
+       "metin": "Kumara düşemem zamanında çok oynadım."
+      },
+      {
+       "bas": 582.02,
+       "bit": 582.98,
+       "metin": "Zamanında çok oynadım."
+      },
+      {
+       "bas": 582.98,
+       "bit": 584.9,
+       "metin": "Kumara düşemem zamanında çok oynadım diyor."
+      },
+      {
+       "bas": 585.3,
+       "bit": 588.06,
+       "metin": "Ekranlarda değil hayır sağlığına çok oynadım."
+      }
+     ],
+     "dokum_metni": "Kumar kısmına mı güliniyor şu anda? Hayır kızgınların arasında ben gülenleri gördüm yani anladın mı? O gülenler... ...görmem lazımdı. Eskiyi hatırladım. Çoktan ölmem lazımdı. Kumara düşemem zamanında çok oynadım. Zamanında çok oynadım. Kumara düşemem zamanında çok oynadım diyor. Ekranlarda değil hayır sağlığına çok oynadım.",
+     "klip_baslangic_sn": 567.55,
+     "klip_bitis_sn": 588.41
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "0d68d64fe851b925081ca23059b3aa33fe310875e50745e4e0264e1671f078f5",
+    "puan": 19.775,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-12T17:24:59Z"
+   },
+   "paket": "cikti/kemalcan-parlak-20261212-01a26a9d/klip-02.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261212-01a26a9d-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: cok_yuz)",
+     "duzen": "tek",
+     "duzen_nedeni": "cok_yuz",
+     "kare": 41,
+     "medyan_yuz_alani": 0.003318,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "27fcba85f53f225d4fa92e35acc16551e7130011fadd30b43149d1676c65499a",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.902439,
+     "surum": 2,
+     "yuz_orani": 0.926829,
+     "yuzlu_kare": 38
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 1747.09,
+       "bit": 1748.09,
+       "metin": "Selam arkadaşlar."
+      },
+      {
+       "bas": 1750.69,
+       "bit": 1752.77,
+       "metin": "Bakalım sana ne yumurt atacaklar."
+      },
+      {
+       "bas": 1752.99,
+       "bit": 1754.95,
+       "metin": "Kanka benim bak kalpler geldi kalpler."
+      },
+      {
+       "bas": 1755.35,
+       "bit": 1756.57,
+       "metin": "Kalpler geliyor oğlum."
+      },
+      {
+       "bas": 1757.05,
+       "bit": 1757.95,
+       "metin": "Hepsi kalp."
+      },
+      {
+       "bas": 1758.99,
+       "bit": 1760.79,
+       "metin": "Bu senin için bir sevinç göstergesi."
+      },
+      {
+       "bas": 1762.17,
+       "bit": 1766.91,
+       "metin": "Abi dediğim gibi kızanlar olacak şu an bize böyle bakanlar olacak."
+      }
+     ],
+     "dokum_metni": "Selam arkadaşlar. Bakalım sana ne yumurt atacaklar. Kanka benim bak kalpler geldi kalpler. Kalpler geliyor oğlum. Hepsi kalp. Bu senin için bir sevinç göstergesi. Abi dediğim gibi kızanlar olacak şu an bize böyle bakanlar olacak.",
+     "klip_baslangic_sn": 1746.74,
+     "klip_bitis_sn": 1767.26
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "da0c052906544f7425c8295b4e3c0c55aa2bc52e99fae41d4b417e2f740de013",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-12T17:25:02Z"
+   },
+   "paket": "cikti/kemalcan-parlak-20261212-01a26a9d/klip-03.json",
+   "tur": "klip"
+  },
   "rraenee-20261118-13c4146d-klip-03": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/rraenee",
