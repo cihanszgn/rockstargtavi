@@ -1,12 +1,12 @@
 # Sosyal ölçüm özeti
 
-Son ölçüm: 2026-12-12 18:53 UTC. Ham veri: `sosyal/olcum.json`.
+Son ölçüm: 2026-12-13 18:24 UTC. Ham veri: `sosyal/olcum.json`.
 
 ## Hesaplar
 
-- instagram / tr: takipçi 13, önceki günden +0, ilk ölçümden +11, medya 184, son gün reach 406, son gün views 488
-- youtube / klip: abone 7, önceki günden +0, ilk ölçümden +3, toplam izlenme 26640, video 24
-- youtube / tr: abone 6, önceki günden +0, ilk ölçümden +5, toplam izlenme 16703, video 56
+- instagram / tr: takipçi 14, önceki günden +1, ilk ölçümden +12, medya 189, son gün reach 301, son gün views 394
+- youtube / klip: abone 7, önceki günden +0, ilk ölçümden +3, toplam izlenme 26671, video 24
+- youtube / tr: abone 6, önceki günden +0, ilk ölçümden +5, toplam izlenme 16755, video 56
 
 ## En çok izlenen 10 içerik
 
@@ -27,25 +27,25 @@ Son ölçüm: 2026-12-12 18:53 UTC. Ham veri: `sosyal/olcum.json`.
 
 | Platform / biçim | Gönderi | Ort. izlenme | Ort. etkileşim |
 |---|---|---|---|
-| instagram / gorsel | 99 | 4.9 | 0.2 |
-| instagram / reel | 68 | 196.6 | 1.7 |
-| youtube / short | 86 | 504.4 | 3.7 |
+| instagram / gorsel | 103 | 4.8 | 0.2 |
+| instagram / reel | 69 | 197.3 | 1.7 |
+| youtube / short | 91 | 477.6 | 3.5 |
 
 ## Yayın saatine göre (Türkiye saati)
 
 | Saat dilimi | Gönderi | Ort. izlenme |
 |---|---|---|
-| 00-03 | 24 | 159.6 |
-| 04-07 | 39 | 174.8 |
-| 08-11 | 51 | 108.0 |
-| 12-15 | 52 | 250.8 |
-| 16-19 | 51 | 275.3 |
-| 20-23 | 36 | 388.8 |
+| 00-03 | 25 | 153.4 |
+| 04-07 | 42 | 162.4 |
+| 08-11 | 54 | 102.1 |
+| 12-15 | 52 | 251.6 |
+| 16-19 | 53 | 265.8 |
+| 20-23 | 37 | 384.8 |
 
 Not: Instagram izlenmesi `views` (yoksa `reach`; alınamazsa tabloda eksik; etkileşim beğeni+yorum'a düşer), YouTube izlenmesi `viewCount`. Yeni gönderide sayılar henüz küçüktür; yaşa dikkat.
 
 ## Alınamayanlar
 
-- youtube/klip video bulunamadı (silinmiş/gizli olabilir) (1x): 2 video
-- youtube/klip video bulunamadı (silinmiş/gizli olabilir) (1x): 28 video
+- youtube/klip video bulunamadı (silinmiş/gizli olabilir) (1x): 24 video
+- youtube/klip video bulunamadı (silinmiş/gizli olabilir) (1x): 6 video
 
