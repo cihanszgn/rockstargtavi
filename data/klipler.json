@@ -6825,6 +6825,369 @@
    "paket": "cikti/jahrein-20261212-hSfUZBuR/klip-02.json",
    "tur": "klip"
   },
+  "jahrein-20261213-01a26eb4-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "yüz karelerin çoğunda yok",
+     "duzen": "kamera",
+     "duzen_nedeni": "elle_kutu",
+     "kare": 89,
+     "medyan_yuz_alani": 0,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "e5a244b2e0c134bd1a0badc75a8601e4f286ec3839174919a221509c50aa146b",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0,
+     "surum": 2,
+     "yuz_orani": 0.0,
+     "yuzlu_kare": 0
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 941.46,
+       "bit": 943.2,
+       "metin": "Dün Dune'u izliyoruz."
+      },
+      {
+       "bas": 945.54,
+       "bit": 947.14,
+       "metin": "Yanımda da böcek oturuyor."
+      },
+      {
+       "bas": 947.98,
+       "bit": 950.04,
+       "metin": "Millet Mehdi Mehdi diyor ya şeye."
+      },
+      {
+       "bas": 950.94,
+       "bit": 951.74,
+       "metin": "Paul Atreydis'e."
+      },
+      {
+       "bas": 952.98,
+       "bit": 953.72,
+       "metin": "Abi adam ölüyor."
+      },
+      {
+       "bas": 954.89,
+       "bit": 956.22,
+       "metin": "Adam yeniden canlanıyor."
+      },
+      {
+       "bas": 958.13,
+       "bit": 961.68,
+       "metin": "Sonra sevgilisi Çani bir tane koyuyor buna."
+      },
+      {
+       "bas": 961.8,
+       "bit": 962.56,
+       "metin": "Patlatıyor tokadı."
+      },
+      {
+       "bas": 963.42,
+       "bit": 965.36,
+       "metin": "Yarımda da böcek var, böcek şey diyor."
+      },
+      {
+       "bas": 966.36,
+       "bit": 968.26,
+       "metin": "Lan kadın peygamberi vurdu."
+      },
+      {
+       "bas": 972.47,
+       "bit": 976.13,
+       "metin": "Doğru yani o evren için Mehdi de diyorlar bu arada yani."
+      },
+      {
+       "bas": 976.63,
+       "bit": 978.85,
+       "metin": "Ölüyor, diriliyor, millet böyle tapmaya falan başlıyor."
+      },
+      {
+       "bas": 979.49,
+       "bit": 980.97,
+       "metin": "Bir tane koyuyor kadın böyle."
+      },
+      {
+       "bas": 984.5,
+       "bit": 987.22,
+       "metin": "Jagore sineması harikaydı ya, harikaydı."
+      },
+      {
+       "bas": 991.14,
+       "bit": 993.3,
+       "metin": "Abi maşallah, maşallah."
+      },
+      {
+       "bas": 995.1,
+       "bit": 997.64,
+       "metin": "Ne spoiler oğlum, ikinci film bu, salak mısınız?"
+      }
+     ],
+     "dokum_metni": "Dün Dune'u izliyoruz. Yanımda da böcek oturuyor. Millet Mehdi Mehdi diyor ya şeye. Paul Atreydis'e. Abi adam ölüyor. Adam yeniden canlanıyor. Sonra sevgilisi Çani bir tane koyuyor buna. Patlatıyor tokadı. Yarımda da böcek var, böcek şey diyor. Lan kadın peygamberi vurdu. Doğru yani o evren için Mehdi de diyorlar bu arada yani. Ölüyor, diriliyor, millet böyle tapmaya falan başlıyor. Bir tane koyuyor kadın böyle. Jagore sineması harikaydı ya, harikaydı. Abi maşallah, maşallah. Ne spoiler oğlum, ikinci film bu, salak mısınız?",
+     "klip_baslangic_sn": 941.11,
+     "klip_bitis_sn": 998.74
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "894602bf4842af65cb76c589cf2cbc8da1dbf6b0b2cb647785d09e4cd2498fc2",
+    "puan": 20.16,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-13T14:30:27Z"
+   },
+   "paket": "cikti/jahrein-20261213-01a26eb4/klip-01.json",
+   "tur": "klip"
+  },
+  "jahrein-20261213-01a26eb4-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "yüz karelerin çoğunda yok",
+     "duzen": "kamera",
+     "duzen_nedeni": "elle_kutu",
+     "kare": 65,
+     "medyan_yuz_alani": 0,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "1950ce7cdbfd420028b4684a592014c61fbfcea62d4e99d57b63a94fed148cb0",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0,
+     "surum": 2,
+     "yuz_orani": 0.0,
+     "yuzlu_kare": 0
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 9310.4,
+       "bit": 9311.66,
+       "metin": "Fakir Terli kimden çıktı?"
+      },
+      {
+       "bas": 9312.04,
+       "bit": 9313.26,
+       "metin": "Başkasından da o benden değil."
+      },
+      {
+       "bas": 9313.64,
+       "bit": 9314.92,
+       "metin": "Ben o kadar abartmadım."
+      },
+      {
+       "bas": 9315.0,
+       "bit": 9316.76,
+       "metin": "Fakir terliği giriyor."
+      },
+      {
+       "bas": 9319.82,
+       "bit": 9325.62,
+       "metin": "Bir şey yazıyor ki senden çıktı abi diyor."
+      },
+      {
+       "bas": 9326.16,
+       "bit": 9327.76,
+       "metin": "Senden çıktı oğlum fakir terliği."
+      },
+      {
+       "bas": 9327.84,
+       "bit": 9329.6,
+       "metin": "Abi benden çıkmadı Allah Kur'an çarpsın ya."
+      },
+      {
+       "bas": 9330.2,
+       "bit": 9332.4,
+       "metin": "Tamam peki ben çıkarttım onu bu arada arkadaşlar."
+      },
+      {
+       "bas": 9332.56,
+       "bit": 9333.2,
+       "metin": "İtiraf edeyim mi?"
+      },
+      {
+       "bas": 9334.36,
+       "bit": 9336.72,
+       "metin": "Chatten kimse öyle bir şey yazmadı onu ben çıkarttım."
+      },
+      {
+       "bas": 9339.74,
+       "bit": 9341.34,
+       "metin": "Yemin ediyorum onu ben çıkarttım."
+      },
+      {
+       "bas": 9341.4,
+       "bit": 9342.98,
+       "metin": "Çok komik olacağını düşündüğüm için."
+      }
+     ],
+     "dokum_metni": "Fakir Terli kimden çıktı? Başkasından da o benden değil. Ben o kadar abartmadım. Fakir terliği giriyor. Bir şey yazıyor ki senden çıktı abi diyor. Senden çıktı oğlum fakir terliği. Abi benden çıkmadı Allah Kur'an çarpsın ya. Tamam peki ben çıkarttım onu bu arada arkadaşlar. İtiraf edeyim mi? Chatten kimse öyle bir şey yazmadı onu ben çıkarttım. Yemin ediyorum onu ben çıkarttım. Çok komik olacağını düşündüğüm için.",
+     "klip_baslangic_sn": 9310.05,
+     "klip_bitis_sn": 9343.33
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "578d574bcc4f00ebcad810aeb86057909d1a5fa20dbec58894ffe49b9d31567e",
+    "puan": 20.475,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-13T14:30:29Z"
+   },
+   "paket": "cikti/jahrein-20261213-01a26eb4/klip-02.json",
+   "tur": "klip"
+  },
+  "jahrein-20261213-01a26eb4-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "yüz karelerin çoğunda yok",
+     "duzen": "kamera",
+     "duzen_nedeni": "elle_kutu",
+     "kare": 45,
+     "medyan_yuz_alani": 0,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "4c401b0738ee83083ae9fcb590c3cacae99c4ae50517da43d7ade11f0ad73d4f",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0,
+     "surum": 2,
+     "yuz_orani": 0.0,
+     "yuzlu_kare": 0
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 9717.34,
+       "bit": 9718.8,
+       "metin": "Evet arkadaşlar yaş 12."
+      },
+      {
+       "bas": 9719.56,
+       "bit": 9720.28,
+       "metin": "Yirmi altı."
+      },
+      {
+       "bas": 9720.4,
+       "bit": 9721.32,
+       "metin": "Bir de malzı."
+      },
+      {
+       "bas": 9721.42,
+       "bit": 9721.5,
+       "metin": "Evet."
+      },
+      {
+       "bas": 9722.5,
+       "bit": 9724.24,
+       "metin": "Abi saçlara ne zaman güle güle dedik?"
+      },
+      {
+       "bas": 9724.68,
+       "bit": 9725.48,
+       "metin": "Yirmi yaşında."
+      },
+      {
+       "bas": 9725.68,
+       "bit": 9725.98,
+       "metin": "Niye?"
+      },
+      {
+       "bas": 9726.14,
+       "bit": 9726.3,
+       "metin": "Niye?"
+      },
+      {
+       "bas": 9726.48,
+       "bit": 9726.64,
+       "metin": "Ne oldu?"
+      },
+      {
+       "bas": 9727.18,
+       "bit": 9727.82,
+       "metin": "Bilmiyorum baba."
+      },
+      {
+       "bas": 9727.9,
+       "bit": 9728.42,
+       "metin": "Var mı bir sebebi?"
+      },
+      {
+       "bas": 9728.66,
+       "bit": 9729.32,
+       "metin": "Yok baba gel."
+      },
+      {
+       "bas": 9730.04,
+       "bit": 9730.7,
+       "metin": "Genetik bir tık."
+      },
+      {
+       "bas": 9731.06,
+       "bit": 9731.16,
+       "metin": "Evet."
+      },
+      {
+       "bas": 9731.32,
+       "bit": 9732.14,
+       "metin": "Biraz da stres."
+      },
+      {
+       "bas": 9733.12,
+       "bit": 9734.8,
+       "metin": "Türkiye hiç stresli bir ülke değil ki."
+      },
+      {
+       "bas": 9735.1,
+       "bit": 9736.12,
+       "metin": "On iki yaşındayım diyorum ya."
+      },
+      {
+       "bas": 9736.16,
+       "bit": 9736.98,
+       "metin": "Niye öyle olduk abi?"
+      },
+      {
+       "bas": 9737.22,
+       "bit": 9738.64,
+       "metin": "Türkiye'den ne yaşayabilirsin ki?"
+      },
+      {
+       "bas": 9738.74,
+       "bit": 9739.1,
+       "metin": "Aynen öyle."
+      }
+     ],
+     "dokum_metni": "Evet arkadaşlar yaş 12. Yirmi altı. Bir de malzı. Evet. Abi saçlara ne zaman güle güle dedik? Yirmi yaşında. Niye? Niye? Ne oldu? Bilmiyorum baba. Var mı bir sebebi? Yok baba gel. Genetik bir tık. Evet. Biraz da stres. Türkiye hiç stresli bir ülke değil ki. On iki yaşındayım diyorum ya. Niye öyle olduk abi? Türkiye'den ne yaşayabilirsin ki? Aynen öyle.",
+     "klip_baslangic_sn": 9716.99,
+     "klip_bitis_sn": 9739.45
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "95025e6e770c781f4f0d54968d2f751b66efd25508cc06e181d69a3c5534c45c",
+    "puan": 22.575,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-13T14:30:30Z"
+   },
+   "paket": "cikti/jahrein-20261213-01a26eb4/klip-03.json",
+   "tur": "klip"
+  },
   "kemalcan-parlak-20261115-9ae47b40-klip-01": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/kendinemuzisyen",
