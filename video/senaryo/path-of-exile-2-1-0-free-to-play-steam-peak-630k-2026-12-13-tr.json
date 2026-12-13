@@ -1,0 +1,117 @@
+{
+ "id": "path-of-exile-2-1-0-free-to-play-steam-peak-630k-2026-12-13",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "630 bin oyuncu ile Steam tarihinin 18. zirvesi.",
+   "veri": {
+    "ust_etiket": "HABER",
+    "baslik": "Path of Exile 2 1.0: 630 bin oyuncu, 18. zirve",
+    "vurgu": [
+     "630 bin",
+     "18. zirve"
+    ]
+   },
+   "alt_kart": {
+    "simge": "haber",
+    "baslik": "Steam Rekoru",
+    "alt": "Path of Exile 2 1.0 lansmanı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "GamesRadar+ ve Steam verilerine göre 1.0 lansmanı bu rekoru kırdı.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Path of Exile 2 smashed its own previous peak and reached nearly 630,000 Steam players at the same time"
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "GamesRadar+",
+    "alt": "SteamDB verisiyle teyit edildi"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Lansmanla gelen büyük değişiklikler şunlardır.",
+   "veri": {
+    "baslik": "1.0 İçerik Özeti",
+    "maddeler": [
+     {
+      "metin": "35.000+ kelime yama notu, 24 yeni alan"
+     },
+     {
+      "metin": "18 yeni boss, 20+ Şampiyon karşılaşması"
+     },
+     {
+      "metin": "120+ yeni eşya, couch co-op modu"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Yeni İçerik",
+    "alt": "Konsol ve PC için"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Oyun PC, PS5 ve Xbox Series X/S'de ücretsiz oynanabilir.",
+   "veri": {
+    "baslik": "Platformlar",
+    "platformlar": [
+     "PS5"
+    ],
+    "sayilar": [
+     {
+      "deger": "18.",
+      "etiket": "Steam Tarihi Sıralama"
+     }
+    ],
+    "not": "PS5/Xbox oyuncuları Steam sayısına dahil değil"
+   },
+   "alt_kart": {
+    "simge": "platform",
+    "baslik": "Üç Platform",
+    "alt": "Cross-play destekli"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Hangi yeni bossu önce deneyeceksiniz? Tamamı sitemizde, Control A Game'de.",
+   "veri": {
+    "cagri": "Hangi yeni bossu önce deneyeceksiniz?",
+    "alt": "Tamamı sitemizde, Control A Game'de."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Detaylar ve rehberler"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

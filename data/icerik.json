@@ -1,5 +1,222 @@
 [
  {
+  "id": "datacenter-tycoon-update-1-0-1-2026-12-13",
+  "oyun": "DataCenter Tycoon",
+  "tarih": "2026-12-13",
+  "tur": "guncelleme",
+  "platform": [
+   "PC"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Steam",
+    "url": "https://store.steampowered.com/news/app/5458740/view/739316257306707450"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "DataCenter Tycoon Update 1.0.1 Yayınlandı",
+    "ozet": "DataCenter Tycoon için Update 1.0.1, 13 Aralık 2026'de Steam'de yayınlandı.",
+    "metin": "DataCenter Tycoon için Update 1.0.1, 13 Aralık 2026'de Steam'de yayınlandı. Geliştirici, oyuncuların incelemeler, hata raporları ve Discord mesajlarından yararlanarak bu güncellemeyi hazırladı. Güncelleme, garajdan Project AGI'ye kadar uzanan hedeflerin tek bir satırda görünmesini sağlayan yeni bir eğitim sistemiyle geliyor. Su soğutma sistemi, gaz turbinleri ve reaktörler için yeni dersler eklendi.\n\nDuvar raflarına hat tekrarlayıcı rafları ve 12 çıkışlı yeni bir dağıtıcı eklendi. Çalışanlara H tuşuna basarak bir dakika boyunca %20 daha hızlı çalıştırılabiliyor. Garajda yeni ürünler ve güncellemeler %60 daha fazla kazanç ve %25 daha hızlı bitiş sağlıyor. Menüler 60 FPS'te çalışıyor ve Steam bağlantısı kesildiğinde oyun çevrimdışı modda devam ediyor.\n\nTuş atamaları yeniden başlatmada kalıyor ve duraklatma menüsü (P), zaman durdurma (.) ve kodx (F1) için yeni bağlamalar eklendi. Oyuncular, hata bildirimleri için Windows sürüm ve ekran kartı bilgilerini paylaşabilir. Kayıtlar devam ediyor ve oyuncular Steam'de inceleme yapabilir.",
+    "etiketler": [
+     "#DataCenterTycoon",
+     "#Guncelleme",
+     "#Steam"
+    ]
+   },
+   "en": {
+    "baslik": "DataCenter Tycoon Update 1.0.1 Released",
+    "ozet": "DataCenter Tycoon Update 1.0.1 was released on Steam on December 13, 2026.",
+    "metin": "DataCenter Tycoon Update 1.0.1 was released on Steam on December 13, 2026. The developer built this update based on player reviews, bug reports, and Discord messages. The update introduces a new tutorial system where goals appear in one clear line from the garage to Project AGI. New lessons for gas turbines, transformers, reactors, and water cooling have been added.\n\nWall shelves now support line repeater shelves, and a new 12-output distributor for power, network, air, water, and drain is available. Pressing H in front of an employee makes them work 20 percent faster for one minute. In the garage, new products and updates earn 60 percent more and finish 25 percent faster.\n\nMenus run at up to 60 FPS, and the game continues offline if Steam does not respond. Key bindings persist after restart, and new bindings for the pause menu (P), stop time (.), and codex (F1) are added. Players can report issues with their Windows version and graphics card. Steam reviews are appreciated by the developer.",
+    "etiketler": [
+     "#DataCenterTycoon",
+     "#Guncelleme",
+     "#Steam"
+    ]
+   },
+   "es": {
+    "baslik": "DataCenter Tycoon Update 1.0.1 Publicado",
+    "ozet": "DataCenter Tycoon Update 1.0.1 se publicó en Steam el 13 de diciembre de 2026.",
+    "metin": "DataCenter Tycoon Update 1.0.1 se publicó en Steam el 13 de diciembre de 2026. El desarrollador creó esta actualización basándose en reseñas, informes de errores y mensajes de Discord de los jugadores. La actualización incluye un nuevo sistema de tutoriales donde los objetivos aparecen en una línea clara desde el garaje hasta Project AGI. Se agregaron nuevas lecciones para turbinas de gas, transformadores, reactores y refrigeración por agua.\n\nLos estantes de pared ahora admiten estantes repetidores de línea, y hay un nuevo distribuidor de 12 salidas para energía, red, aire, agua y drenaje. Presionar H frente a un empleado lo hace trabajar un 20 por ciento más rápido durante un minuto. En el garaje, los productos y actualizaciones nuevas generan un 60 por ciento más de ganancias y terminan un 25 por ciento más rápido.\n\nLos menús funcionan a hasta 60 FPS, y el juego continúa sin conexión si Steam no responde. Las asignaciones de teclas se mantienen después de reiniciar, y se agregaron nuevas asignaciones para el menú de pausa (P), detener tiempo (.) y codex (F1). Los jugadores pueden reportar problemas indicando su versión de Windows y tarjeta gráfica. Se agradecen las reseñas en Steam.",
+    "etiketler": [
+     "#DataCenterTycoon",
+     "#Guncelleme",
+     "#Steam"
+    ]
+   },
+   "fr": {
+    "baslik": "DataCenter Tycoon Mise à jour 1.0.1 Disponible",
+    "ozet": "DataCenter Tycoon Mise à jour 1.0.1 est disponible sur Steam depuis le 13 décembre 2026.",
+    "metin": "DataCenter Tycoon Mise à jour 1.0.1 est disponible sur Steam depuis le 13 décembre 2026. Le développeur a créé cette mise à jour en se basant sur les avis, rapports de bugs et messages Discord des joueurs. La mise à jour introduit un nouveau système de tutoriel où les objectifs apparaissent sur une ligne claire, du garage jusqu'à Project AGI. De nouvelles leçons pour les turbines à gaz, transformateurs, réacteurs et le refroidissement par eau ont été ajoutées.\n\nLes étagères murales prennent désormais en charge les étagères répéteurs de ligne, et un nouveau distributeur 12 sorties pour l'alimentation, le réseau, l'air, l'eau et le drainage est disponible. Appuyer sur H devant un employé le fait travailler 20 pour cent plus vite pendant une minute. Dans le garage, les nouveaux produits et mises à jour rapportent 60 pour cent de plus et se terminent 25 pour cent plus vite.\n\nLes menus tournent jusqu'à 60 FPS, et le jeu continue hors ligne si Steam ne répond pas. Les raccourcis clavier sont conservés après redémarrage, et de nouveaux raccourcis pour le menu pause (P), arrêt du temps (.) et codex (F1) sont ajoutés. Les joueurs peuvent signaler des problèmes avec leur version de Windows et carte graphique. Les avis Steam sont appréciés par le développeur.",
+    "etiketler": [
+     "#DataCenterTycoon",
+     "#Guncelleme",
+     "#Steam"
+    ]
+   },
+   "de": {
+    "baslik": "DataCenter Tycoon Update 1.0.1 Veröffentlicht",
+    "ozet": "DataCenter Tycoon Update 1.0.1 wurde am 13. Dezember 2026 auf Steam veröffentlicht.",
+    "metin": "DataCenter Tycoon Update 1.0.1 wurde am 13. Dezember 2026 auf Steam veröffentlicht. Der Entwickler hat dieses Update basierend auf Spielerbewertungen, Fehlerberichten und Discord-Nachrichten erstellt. Das Update führt ein neues Tutorialsystem ein, bei dem Ziele in einer klaren Linie von der Garage bis Project AGI erscheinen. Neue Lektionen für Gasturbinen, Transformatoren, Reaktoren und Wasserkühlung wurden hinzugefügt.\n\nWandregale unterstützen nun Wiederholerregale, und ein neuer 12-Ausgangsverteiler für Strom, Netzwerk, Luft, Wasser und Abfluss ist verfügbar. Drücken Sie H vor einem Mitarbeiter, damit er eine Minute lang 20 Prozent schneller arbeitet. In der Garage verdienen neue Produkte und Updates 60 Prozent mehr und werden 25 Prozent schneller abgeschlossen.\n\nDie Menüs laufen mit bis zu 60 FPS, und das Spiel läuft offline weiter, wenn Steam nicht antwortet. Tastenbelegungen bleiben nach einem Neustart erhalten, und neue Belegungen für das Pause-Menü (P), Zeitstopp (.) und Codex (F1) wurden hinzugefügt. Spieler können Probleme mit ihrer Windows-Version und Grafikkarte melden. Steam-Bewertungen werden vom Entwickler geschätzt.",
+    "etiketler": [
+     "#DataCenterTycoon",
+     "#Guncelleme",
+     "#Steam"
+    ]
+   },
+   "nl": {
+    "baslik": "DataCenter Tycoon Update 1.0.1 Uitgebracht",
+    "ozet": "DataCenter Tycoon Update 1.0.1 is op 13 december 2026 uitgebracht op Steam.",
+    "metin": "DataCenter Tycoon Update 1.0.1 is op 13 december 2026 uitgebracht op Steam. De ontwikkelaar heeft deze update gemaakt op basis van spelerbeoordelingen, bugrapporten en Discord-berichten. De update introduceert een nieuw tutorialsysteem waarbij doelen in één duidelijke lijn verschijnen, van de garage tot Project AGI. Nieuwe lessen voor gasturbines, transformatoren, reactoren en waterkoeling zijn toegevoegd.\n\nMuurplanken ondersteunen nu lijnherhalerplanken, en er is een nieuwe 12-uitgangsverdeler voor stroom, netwerk, lucht, water en afvoer beschikbaar. Druk op H voor een werknemer om hem een minuut lang 20 procent sneller te laten werken. In de garage verdienen nieuwe producten en updates 60 procent meer en worden ze 25 procent sneller afgerond.\n\nMenu's draaien met maximaal 60 FPS, en het spel gaat offline verder als Steam niet reageert. Toetsenbindingen blijven behouden na een herstart, en er zijn nieuwe bindingen voor het pausemenu (P), tijd stoppen (.) en codex (F1). Spelers kunnen problemen melden met hun Windows-versie en videokaart. Steam-recensies worden gewaardeerd door de ontwikkelaar.",
+    "etiketler": [
+     "#DataCenterTycoon",
+     "#Guncelleme",
+     "#Steam"
+    ]
+   },
+   "zh": {
+    "baslik": "DataCenter Tycoon 更新 1.0.1 发布",
+    "ozet": "DataCenter Tycoon 更新 1.0.1 于 2026 年 12 月 13 日在 Steam 发布。",
+    "metin": "DataCenter Tycoon 更新 1.0.1 于 2026 年 12 月 13 日在 Steam 发布。 开发者根据玩家的评论、错误报告和 Discord 消息制作了此次更新。 更新引入了新的教程系统，目标从车库到 Project AGI 以一行清晰的形式显示。\n\n新增了燃气涡轮、变压器、反应堆和水冷系统的课程。 墙壁架现在支持线路中继架，并且有新的 12 路分配器，用于电源、网络、空气、水和排水。 在员工面前按 H 键，可让其在一分钟内工作速度提高 20%。 在车库中，新产品和更新收益提高 60%，完成速度加快 25%。 菜单最高运行 60 帧每秒，如果 Steam 无响应，游戏将继续离线运行。\n\n按键绑定在重启后保留，并新增了暂停菜单 (P)、停止时间 (. 和 代码 (F1) 的绑定。 玩家可以提供 Windows 版本和显卡信息来报告问题。 开发者感谢 Steam 评论。",
+    "etiketler": [
+     "#DataCenterTycoon",
+     "#Guncelleme",
+     "#Steam"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "datacenter-tycoon-update-1-0-1-2026-12-13",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/5458740/view/739316257306707450",
+   "teyit_zamani": "2026-12-13T15:10:03.023883+00:00",
+   "oyuncuya_fayda": "Yeni eğitim sistemi, su soğutma ve performans iyileştirmeleriyle oyun deneyimini geliştirir.",
+   "hype": 3,
+   "eklenme": "2026-12-13T18:29:58.247521+03:00"
+  }
+ },
+ {
+  "id": "path-of-exile-2-1-0-free-to-play-steam-peak-630k-2026-12-13",
+  "oyun": "Path of Exile 2",
+  "tarih": "2026-12-13",
+  "tur": "haber",
+  "platform": [
+   "PS5",
+   "Xbox Series X/S"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "GamesRadar+",
+    "url": "https://www.gamesradar.com/games/action-rpg/path-of-exile-2s-1-0-free-to-play-launch-reaches-almost-630-000-concurrent-players-on-steam-the-18th-highest-all-time-peak-of-any-game/"
+   },
+   {
+    "ad": "Steam",
+    "url": "https://store.steampowered.com/news/group/38509069/view/692028372031637478"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "İddia: Path of Exile 2 1.0: 630.000 eşzamanlı oyuncu ile Steam tarihinin 18. zirvesi",
+    "ozet": "Ücretsiz oynanış modeline geçen Path of Exile 2, 1.0 lansmanında Steam'de 630.000 eşzamanlı oyuncuya ulaştı ve platform tarihinin 18. en yüksek zirvesini kırdı.",
+    "metin": "GamesRadar+ iddiasına göre bu bilgi resmî olarak doğrulanmış değil. Path of Exile 2, erken erişim sürecini sonlandırarak bu hafta ücretsiz oynanış modeline geçti ve hikayesini iki yeni aktla tamamladı. Bu değişiklik Grinding Gear Games'in ARPG'sini, Hollow Knight: Silksong ve Apex Legends gibi öne çıkan oyunların Steam zirvelerinin ötesine taşıdı. Dün Path of Exile 2, kendi önceki rekorunu kırarak neredeyse 630.000 eşzamanlı Steam oyuncusuna ulaştı; bu sayı PS5 ve Xbox Series X/S oyuncularını içermekmemektedir.\n\nOyunun eski eşzamanlı rekoru, neredeyse iki yıl önce erken erişime çıktığında yakında 580.000 seviyesindeydi. Yeni zirve, Steam'in tüm tarihindeki 18. en yüksek konumda yer alarak Apex Legends, Hollow Knight: Silksong, Slay the Spire 2, Fallout 4, ARC Raiders ve Terraria gibi oyunları geride bıraktı. Yine de ücretsiz oynanış başarısı Marvel Rivals'in biraz önde kaldığını, PUBG'nin ise 3,2 milyonla erişilemez bir rekor tuttuğunu belirtmek gerekir. 1.0 lansmanı 35.000 kelimeden fazla yama notu, 24 yeni alan, 18 yeni boss, 20'den fazla Şampiyon karşılaşması ve 120'den fazla yeni eşya getirdi. Konsol lansmanıyla birlikte yerel çok oyunculu \"couch co-op\" modu da eklendi.",
+    "etiketler": [
+     "#PathOfExile2",
+     "#GrindingGearGames",
+     "#Steam"
+    ]
+   },
+   "en": {
+    "baslik": "Rumor: Path of Exile 2 1.0 Hits 630K Concurrent Players, 18th Highest Steam Peak Ever",
+    "ozet": "Transitioning to free-to-play, Path of Exile 2's 1.0 launch peaked at nearly 630,000 concurrent Steam players, marking the 18th highest all-time peak on the platform.",
+    "metin": "According to GamesRadar+, this report has not been officially confirmed. Path of Exile 2 ended its early access tenure this past week, transitioning to a free-to-play model and concluding its story with two new acts. This one-two punch propelled Grinding Gear Games' ARPG past the Steam peaks of several high-profile titles, including Hollow Knight: Silksong and Apex Legends. Just yesterday, Path of Exile 2 shattered its own previous record, reaching nearly 630,000 concurrent players on Steam alone, not counting those on PS5 and Xbox Series X/S.\n\nThe game's previous concurrent peak hovered around 580,000 back when it first launched in early access nearly two years ago. This new milestone places it as the 18th highest peak in Steam's entire history, surpassing concurrent counts for Apex Legends, Hollow Knight: Silksong, Slay the Spire 2, Fallout 4, ARC Raiders, and Terraria. It still trails slightly behind fellow free-to-play hit Marvel Rivals, while PUBG holds the untouchable all-time record at 3.2 million. The 1.0 launch brought a novella's worth of changes, with patch notes exceeding 35,000 words detailing 24 new areas, 18 new bosses, over 20 Champion encounters, and more than 120 fresh items. Alongside the console release, a welcome couch co-op mode was also added.",
+    "etiketler": [
+     "#PathOfExile2",
+     "#GrindingGearGames",
+     "#Steam"
+    ]
+   },
+   "es": {
+    "baslik": "Rumor: Path of Exile 2 1.0 alcanza 630.000 jugadores concurrentes, 18º pico histórico en Steam",
+    "ozet": "Al pasar a free-to-play, el lanzamiento 1.0 de Path of Exile 2 alcanzó casi 630.000 jugadores simultáneos en Steam, marcando el 18º pico más alto de la historia de la plataforma.",
+    "metin": "Según GamesRadar+, esta información aún no ha sido confirmada oficialmente. Path of Exile 2 puso fin a su periodo de acceso anticipado esta semana, cambiando a un modelo free-to-play y cerrando su historia con dos nuevos actos. Este doble golpe impulsó el ARPG de Grinding Gear Games por encima de los picos de Steam de títulos de alto perfil como Hollow Knight: Silksong y Apex Legends. Ayer mismo, Path of Exile 2 rompió su propio récord anterior alcanzando casi 630.000 jugadores concurrentes en Steam, sin contar a los de PS5 y Xbox Series X/S.\n\nEl anterior pico concurrente del juego rondaba los 580.000 cuando se lanzó en acceso anticipado hace casi dos años. Este nuevo hito lo sitúa como el 18º pico más alto en la historia de Steam, superando las cifras concurrentes de Apex Legends, Hollow Knight: Silksong, Slay the Spire 2, Fallout 4, ARC Raiders y Terraria. Aún queda ligeramente por detrás del éxito free-to-play Marvel Rivals, mientras que PUBG mantiene el récord histórico inalcanzable de 3,2 millones. El lanzamiento 1.0 trajo cambios equivalentes a una novela, con notas de parche de más de 35.000 palabras que detallan 24 nuevas áreas, 18 nuevos jefes, más de 20 encuentros de Campeón y más de 120 objetos nuevos. Junto al lanzamiento en consolas, también se añadió un bienvenido modo cooperativo local.",
+    "etiketler": [
+     "#PathOfExile2",
+     "#GrindingGearGames",
+     "#Steam"
+    ]
+   },
+   "fr": {
+    "baslik": "Rumeur : Path of Exile 2 1.0 : 630 000 joueurs simultanés, 18e pic historique sur Steam",
+    "ozet": "En passant en free-to-play, le lancement 1.0 de Path of Exile 2 a culminé à près de 630 000 joueurs simultanés sur Steam, signant le 18e plus haut pic de l'histoire de la plateforme.",
+    "metin": "Selon GamesRadar+, cette information n’a pas été confirmée officiellement. Path of Exile 2 a mis fin à sa période d'accès anticipé cette semaine, basculant vers un modèle free-to-play et concluant son histoire avec deux nouveaux actes. Cette double offensive a propulsé l'ARPG de Grinding Gear Games au-delà des pics Steam de plusieurs titres majeurs, dont Hollow Knight: Silksong et Apex Legends. Hier, Path of Exile 2 a pulvérisé son propre record précédent en atteignant près de 630 000 joueurs simultanés sur Steam seulement, sans compter ceux sur PS5 et Xbox Series X/S.\n\nL'ancien pic concurrentiel du jeu culminait autour de 580 000 lors de son lancement en accès anticipé il y a près de deux ans. Cette nouvelle étape le place au 18e rang des plus hauts pics de l'histoire de Steam, dépassant les scores d'Apex Legends, Hollow Knight: Silksong, Slay the Spire 2, Fallout 4, ARC Raiders et Terraria. Il reste légèrement derrière le hit free-to-play Marvel Rivals, tandis que PUBG détient le record absolu inatteignable de 3,2 millions. Le lancement 1.0 a apporté des changements dignes d'un roman, avec des notes de patch de plus de 35 000 mots détaillant 24 nouvelles zones, 18 nouveaux boss, plus de 20 rencontres de Champion et plus de 120 nouveaux objets. Aux côtés de la sortie sur consoles, un mode coopératif local bienvenu a également été ajouté.",
+    "etiketler": [
+     "#PathOfExile2",
+     "#GrindingGearGames",
+     "#Steam"
+    ]
+   },
+   "de": {
+    "baslik": "Gerücht: Path of Exile 2 1.0 erreicht 630.000 gleichzeitige Spieler, 18. höchster Steam-Peak aller",
+    "ozet": "Durch den Wechsel zu Free-to-Play erreichte der 1.0-Start von Path of Exile 2 fast 630.000 gleichzeitige Steam-Spieler und markiert den 18. höchsten Peak in der Plattform-Geschichte.",
+    "metin": "Laut GamesRadar+ ist diese Meldung offiziell noch nicht bestätigt. Path of Exile 2 beendete diese Woche seine Early-Access-Phase, wechselte zu einem Free-to-Play-Modell und schloss seine Geschichte mit zwei neuen Akten ab. Dieser Doppelschlag katapultierte Grinding Gear Games' ARPG an die Steam-Spitzen mehrerer hochkarätiger Titel, darunter Hollow Knight: Silksong und Apex Legends. Gestern brach Path of Exile 2 seinen eigenen bisherigen Rekord und erreichte fast 630.000 gleichzeitige Spieler auf Steam allein, ohne die Spieler auf PS5 und Xbox Series X/S mitzuzählen.\n\nDer vorherige gleichzeitige Peak des Spiels lag bei rund 580.000, als es vor fast zwei Jahren in den Early Access startete. Dieser neue Meilenstein platziert es als 18. höchsten Peak in der gesamten Steam-Geschichte, wobei es Apex Legends, Hollow Knight: Silksong, Slay the Spire 2, Fallout 4, ARC Raiders und Terraria übertrifft. Es liegt immer noch leicht hinter dem Free-to-Play-Hit Marvel Rivals zurück, während PUBG mit 3,2 Millionen den unantastbaren Allzeit-Rekord hält. Der 1.0-Start brachte romanhafte Änderungen mit sich: Patchnotes mit über 35.000 Wörtern beschreiben 24 neue Gebiete, 18 neue Bosse, über 20 Champion-Begegnungen und mehr als 120 neue Gegenstände. Neben dem Konsolen-Release wurde auch ein willkommener Couch-Coop-Modus hinzugefügt.",
+    "etiketler": [
+     "#PathOfExile2",
+     "#GrindingGearGames",
+     "#Steam"
+    ]
+   },
+   "nl": {
+    "baslik": "Gerucht: Path of Exile 2 1.0 haalt 630.000 gelijktijdige spelers, 18e hoogste Steam-piek ooit",
+    "ozet": "Door de overstap naar free-to-play bereikte de 1.0-lancering van Path of Exile 2 bijna 630.000 gelijktijdige Steam-spelers, de 18e hoogste piek in het platformgeschiedenis.",
+    "metin": "Volgens GamesRadar+ is dit bericht nog niet officieel bevestigd. Path of Exile 2 beëindigde deze week zijn early-access-periode, schakelde over naar een free-to-play-model en afsluit zijn verhaal met twee nieuwe akten. Deze dubbele slag dreef Grinding Gear Games' ARPG voorbij de Steam-pieken van diverse high-profile games, waaronder Hollow Knight: Silksong en Apex Legends. Gisteren brak Path of Exile 2 zijn eigen vorige record en bereikte bijna 630.000 gelijktijdige spelers op Steam alleen, niet meetellend de spelers op PS5 en Xbox Series X/S.\n\nDe oude gelijktijdige piek van de game zat rond de 580.000 toen het bijna twee jaar geleden in early access kwam. Deze nieuwe mijlpaal plaatst het op de 18e hoogste piek in de gehele Steam-geschiedenis, hoger dan Apex Legends, Hollow Knight: Silksong, Slay the Spire 2, Fallout 4, ARC Raiders en Terraria. Het blijft iets achter de free-to-play-hit Marvel Rivals, terwijl PUBG de onbereikbare all-time record houdt met 3,2 miljoen. De 1.0-lancering bracht een novella aan veranderingen: patchnotes van meer dan 35.000 woorden detailleren 24 nieuwe gebieden, 18 nieuwe bosses, meer dan 20 Champion-gevechten en meer dan 120 nieuwe items. Naast de console-release werd ook een welkome couch-co-op-modus toegevoegd.",
+    "etiketler": [
+     "#PathOfExile2",
+     "#GrindingGearGames",
+     "#Steam"
+    ]
+   },
+   "zh": {
+    "baslik": "传闻：《流放之路2》1.0版峰值63万在线 登Steam史上第18高",
+    "ozet": "转为免费游玩后，《流放之路2》1.0版上线峰值近63万Steam同屏玩家，刷新平台史上第18高纪录。",
+    "metin": "据 GamesRadar+ 报道，该消息尚未得到官方证实。《流放之路2》本周结束抢先体验，转为免费游玩模式，并以两个新章节完结剧情。这一举措让Grinding Gear Games的ARPG超越《空洞骑士：丝之歌》《Apex英雄》等大作的Steam峰值。昨日该作峰值近63万同屏玩家（未含PS5/Xbox Series X/S），打破抢先体验初期约58万的旧纪录。\n\n新峰值跻身Steam史上第18位，超越《Apex英雄》《空洞骑士：丝之歌》《杀戮尖塔2》《辐射4》《ARC Raiders》《泰拉瑞亚》等作，略逊于免费大作《漫威争锋》，而《PUBG》的320万纪录依然遥不可及。1.0版更新超3.5万字补丁日志，新增24区域、18首领、20+冠军遭遇战、120+新物品，并同步上线主机版与本地合作模式。",
+    "etiketler": [
+     "#PathOfExile2",
+     "#GrindingGearGames",
+     "#Steam"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "path-of-exile-2-1-0-free-to-play-steam-peak-630k",
+   "teyit_turu": "tek_kaynak",
+   "resmi_url": "",
+   "teyit_zamani": "2026-12-13T15:10:03.023883+00:00",
+   "oyuncuya_fayda": "Oyuncular artık Path of Exile 2'yi ücretsiz oynayabilir, iki yeni aktla tamamlanan hikayeyi deneyimleyebilir ve 24 yeni alan, 18 yeni boss, 120+ yeni eşya ile genişletilmiş içeriğe erişebilir; konsol oyuncuları yerel çok oyunculu moduyla birlikte oynayabilir.",
+   "hype": 8,
+   "dogrulanmamis": true,
+   "tek_kaynak": {
+    "ad": "GamesRadar+",
+    "url": "https://www.gamesradar.com/games/action-rpg/path-of-exile-2s-1-0-free-to-play-launch-reaches-almost-630-000-concurrent-players-on-steam-the-18th-highest-all-time-peak-of-any-game",
+    "iddia": "Path of Exile 2's 1.0 free to play launch reaches almost 630,000 concurrent players on Steam"
+   },
+   "platform_cikarilan": [
+    "PC"
+   ],
+   "senaryo_onarim": {
+    "tr": "sahne 4: PC haberin platformlarında yok, çıkarıldı; sahne 4: Xbox Series X/S alana sığmıyor, çıkarıldı; sahne 4: sayı kutusu (630.000) haber metninde yok ya da sığmıyor, çıkarıldı",
+    "en": "sahne 4: PC haberin platformlarında yok, çıkarıldı; sahne 4: Xbox Series X/S alana sığmıyor, çıkarıldı; sahne 4: sayı kutusu (630,000) haber metninde yok ya da sığmıyor, çıkarıldı; sahne 4: sayı kutusu (18th) haber metninde yok ya da sığmıyor, çıkarıldı",
+    "fr": "sahne 4: PC haberin platformlarında yok, çıkarıldı; sahne 4: Xbox Series X/S alana sığmıyor, çıkarıldı; sahne 4: sayı kutusu (630 000) haber metninde yok ya da sığmıyor, çıkarıldı; sahne 4: sayı kutusu (18e) haber metninde yok ya da sığmıyor, çıkarıldı",
+    "es": "sahne 4: PC haberin platformlarında yok, çıkarıldı; sahne 4: Xbox Series X/S alana sığmıyor, çıkarıldı; sahne 4: sayı kutusu (630.000) haber metninde yok ya da sığmıyor, çıkarıldı; sahne 4: sayı kutusu (18º) haber metninde yok ya da sığmıyor, çıkarıldı"
+   },
+   "senaryo_atlanan": {
+    "en": "Tek düzeltme sonrası: sahneler[0].veri.vurgu[1]: başlıkta aynen geçen bir parça olmalı",
+    "fr": "Tek düzeltme sonrası: sahneler[0].veri.vurgu[0]: başlıkta aynen geçen bir parça olmalı; sahneler[1].veri.alinti: \"630,000\" sayısı haber metninde yok",
+    "es": "Tek düzeltme sonrası: sahneler[0].veri.vurgu[0]: başlıkta aynen geçen bir parça olmalı"
+   },
+   "eklenme": "2026-12-13T18:29:58.247521+03:00"
+  }
+ },
+ {
   "id": "path-of-exile-2-refer-a-friend-kampanyasi-2026-12-12",
   "oyun": "Path of Exile 2",
   "tarih": "2026-12-12",
