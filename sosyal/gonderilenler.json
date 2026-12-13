@@ -2920,6 +2920,22 @@
   "url": "https://www.youtube.com/shorts/09h8mGeRF1M",
   "zaman": "2026-11-23T19:21:28+00:00"
  },
+ "rraenee-20261212-01a26a8d-klip-01|klip|youtube|short": {
+  "bicim": "short",
+  "boyut": 12097388,
+  "dil": "klip",
+  "durum": "tamam",
+  "gizli": true,
+  "hesap": "klip",
+  "id": "rraenee-20261212-01a26a8d-klip-01",
+  "kimlik": "JtqtSzUieZA",
+  "niyet_zamani": "2026-12-13T03:43:06+00:00",
+  "oturum": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&upload_id=AEM5jnFEj95sFR6bChyJ1cbVQ9in5JszaovE4ReHViHRn5GOUIdgdircd3XwTsc15cENWQ9zHM4bcotdh-hEYHoCpQFoR1OhWIys3RkyhGYXjQ",
+  "platform": "youtube",
+  "sosyal_tur": "klip",
+  "url": "https://www.youtube.com/shorts/JtqtSzUieZA",
+  "zaman": "2026-12-13T03:43:06+00:00"
+ },
  "saros-arjun-devraj-karakter-gelisimi-2026-12-04|tr|instagram|gorsel": {
   "bicim": "gorsel",
   "dil": "tr",
