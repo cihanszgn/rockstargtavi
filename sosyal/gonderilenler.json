@@ -1026,6 +1026,22 @@
   "url": "https://www.youtube.com/shorts/k8eh46qS9UM",
   "zaman": "2026-12-11T17:18:12+00:00"
  },
+ "eraycan-20261212-01a26b26-klip-02|klip|youtube|short": {
+  "bicim": "short",
+  "boyut": 4907551,
+  "dil": "klip",
+  "durum": "tamam",
+  "gizli": true,
+  "hesap": "klip",
+  "id": "eraycan-20261212-01a26b26-klip-02",
+  "kimlik": "767PO5Rnmks",
+  "niyet_zamani": "2026-12-13T05:59:06+00:00",
+  "oturum": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&upload_id=AEM5jnFGxIxMh7tV-_EWo6xz8iaGq6J9AAPksrx_WUpFziP18FsAFOu4p6_5Q0MNNp83CkM5iiejzLRG4scNPK3Rv6osJnYZ4T1IsdQnHnJTHA",
+  "platform": "youtube",
+  "sosyal_tur": "klip",
+  "url": "https://www.youtube.com/shorts/767PO5Rnmks",
+  "zaman": "2026-12-13T05:59:06+00:00"
+ },
  "escape-from-tarkov-1-3-5-0-teknik-guncelleme|tr|instagram|gorsel": {
   "bicim": "gorsel",
   "dil": "tr",
