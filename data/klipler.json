@@ -12196,6 +12196,278 @@
    },
    "youtube": "https://www.youtube.com/shorts/3HQFBHSIMjM"
   },
+  "tolunay-oren-20261213-Miaxm4sp-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "yüz karelerin çoğunda yok",
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 75,
+     "medyan_yuz_alani": 0.016818,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "136ecb9541e7d9a1652f029520d9957fcd11d157348e205e15a3aab56d0f081a",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.626667,
+     "surum": 2,
+     "yuz_orani": 0.626667,
+     "yuzlu_kare": 47
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 164.36,
+       "bit": 173.62,
+       "metin": "Reflex amanı sikiyim Flash patladı diye döndü Teslim olursak muhalefet sayılacaksa ben niye teslim olayım ki Ne salak bir şey soru Teslim olacaksan muhalefet sayılacaksa Sayacak tabi canımsa ben niye f2 vereyim ki"
+      },
+      {
+       "bas": 175.4,
+       "bit": 184.2,
+       "metin": "Baksana lüşe vuramamış çıkmış Bari durup hafife atsaydım ben sana round getirdim Ananın ama vuramaz Ben longa çıkamam ya USP ile sıçarlar ağzıma"
+      },
+      {
+       "bas": 186.44,
+       "bit": 193.54,
+       "metin": "Şimdi beyler ben bu round yani yaklaşık 12 round boyunca 5 vursam 60 kill alsam maçı kazanırız."
+      },
+      {
+       "bas": 193.6,
+       "bit": 195.2,
+       "metin": "68 kill olursam maç kazanırız."
+      },
+      {
+       "bas": 195.36,
+       "bit": 195.96,
+       "metin": "Onun dışında zor gibi."
+      },
+      {
+       "bas": 196.06,
+       "bit": 197.1,
+       "metin": "Bağlantım mı gitti dedi ya?"
+      },
+      {
+       "bas": 197.1,
+       "bit": 197.68,
+       "metin": "Ne da yalan işte."
+      },
+      {
+       "bas": 197.74,
+       "bit": 198.6,
+       "metin": "İnternette gitmez ki."
+      },
+      {
+       "bas": 199.22,
+       "bit": 200.96,
+       "metin": "Oğlum yurt dışında internet de gitmiyor."
+      }
+     ],
+     "dokum_metni": "Reflex amanı sikiyim Flash patladı diye döndü Teslim olursak muhalefet sayılacaksa ben niye teslim olayım ki Ne salak bir şey soru Teslim olacaksan muhalefet sayılacaksa Sayacak tabi canımsa ben niye f2 vereyim ki Baksana lüşe vuramamış çıkmış Bari durup hafife atsaydım ben sana round getirdim Ananın ama vuramaz Ben longa çıkamam ya USP ile sıçarlar ağzıma Şimdi beyler ben bu round yani yaklaşık 12 round boyunca 5 vursam 60 kill alsam maçı kazanırız. 68 kill olursam maç kazanırız. Onun dışında zor gibi. Bağlantım mı gitti dedi ya? Ne da yalan işte. İnternette gitmez ki. Oğlum yurt dışında internet de gitmiyor.",
+     "klip_baslangic_sn": 164.01,
+     "klip_bitis_sn": 201.31
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "40e73fc58f38e640e2a3a2f4b6b8f4d2943373299331cb8e2a9ca36ddca5c64e",
+    "puan": 21.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-13T13:11:33Z"
+   },
+   "paket": "cikti/tolunay-oren-20261213-Miaxm4sp/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261213-Miaxm4sp-klip-02": {
+   "hesap": "klip",
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 36,
+     "medyan_yuz_alani": 0.015766,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "f634906e565d8527d1417f2a25bca41bbb45297d33606aa314d8652f811daa5e",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.888889,
+     "surum": 2,
+     "yuz_orani": 0.888889,
+     "yuzlu_kare": 32
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "kimi",
+      "nemotron",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 4,
+     "imza": "e2620ba83af3bc56f01b3a701c97ea5f53bfafe5342bd0ba98b7f9c81423e744",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "kimi",
+       "alinti": "Biri şu an avukat biri savcı.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 336.94,
+       "gerekce": "Çocukken dizi rollerini paylaşan kuzenlerin şimdi avukat ve savcı olması, anlatıcının da küçük olduğu için rol seçememesiyle hafif gülümseten bir anı oluşturuyor. Ancak 'onu' ile kastedilen yapım açıklanmadığından kurulum tam bağımsız değil ve espri net bir sonuçla kapanmıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Eskiden kuzenlerle onu izleyip rolleniyorduk ya.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 331.92,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 89.6
+      },
+      {
+       "aile": "claude",
+       "alinti": "İkisi büyük olduğu için benim lafım geçmiyordu O ne?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 342.8,
+       "gerekce": "Kurulum ilk saniyede başlıyor ve bağlamı olmayan izleyici için de anlaşılır: çocukluk oyununda büyük kuzenler iyi rolü alıyor, anlatıcı kötü rolde kalıyor. Espri 'lafım geçmiyordu' sözüyle geliyor ve hafif gülümseten bir an sağlıyor, ama 'Abdülay' ve 'O ne?' kısmı tek başına güçlü bir kapanış kurmuyor. Dökümdeki cümle karışık olduğu için sonuç 8'den düşük kalıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Eskiden kuzenlerle onu izleyip rolleniyorduk ya.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 331.92,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 11.5
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Biri Polat'tı.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 339.14,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor ancak espri sadece bir karakter ismiyle sınırlı ve bağlam bilmeyen izleyiciye açık değil. Teknik/rol anlatımıdır, komik kurulum ve net sonuç yok.",
+       "kanitli": true,
+       "kurulum_alintisi": "Eskiden kuzenlerle onu izleyip rolleniyorduk ya.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 331.92,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 2.1
+      },
+      {
+       "aile": "step",
+       "alinti": "Biri Polat'tı. Biri Mehmet'i ben Abdülay'e olabiliyordum abi İkisi büyük olduğu için benim lafım geçmiyordu O ne?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 340.28,
+       "gerekce": "Kurtlar Vadisi karakterlerine ve aile içi rol yapma anısına dayalı, bağlam bilmeyen izleyici için anlaşılırlığı düşük bir hatıra anlatımı. 'Benim lafım geçmiyordu' çocukluk hiyerarşisi ve dizinin ciddiyeti arasındaki uyumsuzluktan gülümsetiyor; ancak net ve güçlü bir komedi sonucu yok.",
+       "kanitli": true,
+       "kurulum_alintisi": "Eskiden kuzenlerle onu izleyip rolleniyorduk ya.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 331.92,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 68.2
+      }
+     ],
+     "puan": 5.0,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 331.92,
+       "bit": 333.86,
+       "metin": "Eskiden kuzenlerle onu izleyip rolleniyorduk ya."
+      },
+      {
+       "bas": 334.12,
+       "bit": 335.18,
+       "metin": "Ben Abdüleydim beyler ya."
+      },
+      {
+       "bas": 335.3,
+       "bit": 336.48,
+       "metin": "İki kuzenim büyük olduğu için."
+      },
+      {
+       "bas": 336.94,
+       "bit": 338.26,
+       "metin": "Biri şu an avukat biri savcı."
+      },
+      {
+       "bas": 339.14,
+       "bit": 340.28,
+       "metin": "Biri Polat'tı."
+      },
+      {
+       "bas": 340.28,
+       "bit": 345.08,
+       "metin": "Biri Mehmet'i ben Abdülay'e olabiliyordum abi İkisi büyük olduğu için benim lafım geçmiyordu O ne?"
+      }
+     ],
+     "dokum_metni": "Eskiden kuzenlerle onu izleyip rolleniyorduk ya. Ben Abdüleydim beyler ya. İki kuzenim büyük olduğu için. Biri şu an avukat biri savcı. Biri Polat'tı. Biri Mehmet'i ben Abdülay'e olabiliyordum abi İkisi büyük olduğu için benim lafım geçmiyordu O ne?",
+     "klip_baslangic_sn": 331.42,
+     "klip_bitis_sn": 349.42
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "766678294d20d9a91715b1ad6127116ab57d76ae50fdd4cf6666114260512bdd",
+    "paket_imza": "e2620ba83af3bc56f01b3a701c97ea5f53bfafe5342bd0ba98b7f9c81423e744",
+    "puan": 50.0,
+    "surum": 1
+   },
+   "kanal_url": "https://www.youtube.com/@TolunayOren",
+   "kaynak": {
+    "dokum_metni": "Eskiden kuzenlerle onu izleyip rolleniyorduk ya. Ben Abdüleydim beyler ya. İki kuzenim büyük olduğu için. Biri şu an avukat biri savcı. Biri Polat'tı. Biri Mehmet'i ben Abdülay'e olabiliyordum abi İkisi büyük olduğu için benim lafım geçmiyordu O ne?",
+    "kanal_url": "https://www.youtube.com/@TolunayOren",
+    "klip_baslangic_sn": 331.42,
+    "klip_bitis_sn": 349.42,
+    "vod_url": "https://www.youtube.com/watch?v=Miaxm4spVAA",
+    "yayin_tarihi": "2026-12-13"
+   },
+   "metin": {
+    "aciklama": "Tolunay kuzenleriyle rol paylaşımını anlatıyor.\nKaynak: https://www.youtube.com/@TolunayOren\nYayının bu anı: https://youtu.be/Miaxm4spVAA?t=324\nKomixsi",
+    "baslik": "Tolunay FIFA 20 eleştirip çocukluk anlatıyor",
+    "etiketler": [
+     "#Tolunay",
+     "#Youtube",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "1993351af55a6be80fc57150e9ae5f8e3bd678fde1106d90b2eb3e42f00de4b4",
+    "otomatik": true,
+    "ozet": "766678294d20d9a91715b1ad6127116ab57d76ae50fdd4cf6666114260512bdd",
+    "zaman": "2026-12-13T13:18:36Z"
+   },
+   "otomatik": true,
+   "oyun": "",
+   "paket": "cikti/tolunay-oren-20261213-Miaxm4sp/klip-02.json",
+   "sure": 18.0,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-13",
+   "yayinci": "Tolunay Ören",
+   "yayinda": {
+    "kapak": "klip-tolunay-oren-20261213-Miaxm4sp-klip-02-kapak.jpg",
+    "mp4_1080": "klip-tolunay-oren-20261213-Miaxm4sp-klip-02-1080.mp4",
+    "mp4_540": "klip-tolunay-oren-20261213-Miaxm4sp-klip-02-540.mp4",
+    "mp4_720": "klip-tolunay-oren-20261213-Miaxm4sp-klip-02-720.mp4",
+    "sure": 18.0,
+    "yuklenen_ozet": "766678294d20d9a91715b1ad6127116ab57d76ae50fdd4cf6666114260512bdd",
+    "zaman": "2026-12-13T13:19:14Z"
+   }
+  },
   "wtcn-20261117-6bbe5c53-klip-02": {
    "kanal_url": "https://kick.com/wtcn",
    "metin": {
