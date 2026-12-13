@@ -1866,6 +1866,22 @@
   "url": "https://www.youtube.com/shorts/BNe2TYvtxko",
   "zaman": "2026-12-12T10:23:01+00:00"
  },
+ "hype-20261212-01a26ba3-klip-02|klip|youtube|short": {
+  "bicim": "short",
+  "boyut": 8287930,
+  "dil": "klip",
+  "durum": "tamam",
+  "gizli": true,
+  "hesap": "klip",
+  "id": "hype-20261212-01a26ba3-klip-02",
+  "kimlik": "beU_XP_iVH8",
+  "niyet_zamani": "2026-12-13T08:25:54+00:00",
+  "oturum": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&upload_id=AEM5jnGTi9sSegbROkv8bYVt54FnnykkN1KSl5K5cNwG98fsNAKs96XvXKjncMHUxKV4O8_rc4Q4kjU3VP7plPu6wJv7Vyka7v-1Gj_IYwL5eA",
+  "platform": "youtube",
+  "sosyal_tur": "klip",
+  "url": "https://www.youtube.com/shorts/beU_XP_iVH8",
+  "zaman": "2026-12-13T08:25:54+00:00"
+ },
  "invincible-vs-agent-spider-sezon-3-8-aralik-2026|tr|instagram|reel": {
   "bicim": "reel",
   "dil": "tr",
