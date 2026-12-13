@@ -4756,6 +4756,626 @@
    "paket": "cikti/hype-20261211-01a26669/klip-03.json",
    "tur": "klip"
   },
+  "hype-20261212-01a26ba3-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 90,
+     "medyan_yuz_alani": 0.015221,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "79c987d3d0ac617eed4c7252ac903e931c4b5e821fb38f49eb151680f787d176",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.977778,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 90
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "gpt"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 2,
+     "imza": "193490fbd7a323a344f1a2e585920177a103f14d12f5a14e974686ed2f53b1ae",
+     "neden": "komedi_puani_dusuk",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "claude",
+       "alinti": "Onu kuşlar, onu ekmek zannedip büyüyoruz.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1594.86,
+       "gerekce": "Kurulum net ve ilk 3 saniyede başlıyor, ama 'ko yayını', 'haftanın yayını açılmayan günü' ve 'yayın düştüğü' gibi sözler dökümdeki sohbet bağlamına bağlı; bağlam bilmeyen izleyici tam olarak neyin kastedildiğini çözemez. Son espri (kuşların yayın düşüşünü ekmek zannederek büyümesi) özgün ve gülümseten, ama bağımsız olarak güçlü bir sonuç değil. Hafif komik, 5.",
+       "kanitli": true,
+       "kurulum_alintisi": "Daha fazla ko yayını istiyoruz'u kabul etmiyorum abi.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1552.66,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 15.7
+      },
+      {
+       "aile": "gpt",
+       "alinti": "Onu kuşlar, onu ekmek zannedip büyüyoruz.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1594.86,
+       "gerekce": "Son söz dökümde belirsiz; ilk sözle arasında açık bir komedi bağlantısı kurulamıyor. Kaynak: Cio'nun dökümü.",
+       "kanitli": true,
+       "kurulum_alintisi": "Daha fazla ko yayını istiyoruz'u kabul etmiyorum abi.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1552.66,
+       "model": "codex/gpt-6.1-terra",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 7.5
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "haftanın yayını açmayacağım bir günü üzerine anlaştık zaten ya onu.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1560,
+       "gerekce": "İçerik, yayın planı ve 'ters psikoloji' üzerine teknik bir tartışmadır. İzleyiciye açık ve kendi başına komik bir kurulum-sonuç yapısı yoktur; yalnızca bir yayıncının programını açıklamasıdır. Bu nedenle puan 0-3 aralığında kalır.",
+       "kanitli": false,
+       "kurulum_alintisi": "haftanın yayını açmayacağım bir günü üzerine anlaştık zaten ya onu.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1560,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 4.0
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function id 'b79234a1-64e1-479e-87e7-1c8e3af74262' version 'null': Specified function in account 'ocJ1aQt77AFyt4UdTqlWD69j5e4t77DfcH9-8PYUhqQ' is not found\"}",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "inkling",
+       "hata": "python.exe: 240 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "step",
+       "hata": "python.exe (1): NVIDIA HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function id 'd64c848d-0a4b-400a-b780-75d603c6bc3a' version 'null': Specified function in account 'ocJ1aQt77AFyt4UdTqlWD69j5e4t77DfcH9-8PYUhqQ' is not found\"}",
+       "kanitli": false,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "cagri_hatasi",
+       "onay": false
+      }
+     ],
+     "puan": 3.5,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 1552.66,
+       "bit": 1555.38,
+       "metin": "Daha fazla ko yayını istiyoruz'u kabul etmiyorum abi."
+      },
+      {
+       "bas": 1555.52,
+       "bit": 1555.66,
+       "metin": "Hayır."
+      },
+      {
+       "bas": 1557.34,
+       "bit": 1558.28,
+       "metin": "Ters bir psikoloji."
+      },
+      {
+       "bas": 1558.36,
+       "bit": 1558.7,
+       "metin": "Yok yok."
+      },
+      {
+       "bas": 1559.26,
+       "bit": 1559.78,
+       "metin": "Ya şöyle."
+      },
+      {
+       "bas": 1559.78,
+       "bit": 1563.72,
+       "metin": "haftanın yayını açmayacağım bir günü üzerine anlaştık zaten ya onu."
+      },
+      {
+       "bas": 1564.0,
+       "bit": 1565.0,
+       "metin": "O gün yayın yok."
+      },
+      {
+       "bas": 1565.12,
+       "bit": 1566.58,
+       "metin": "Abi dur alarmat bir şey anlatıyorum."
+      },
+      {
+       "bas": 1567.62,
+       "bit": 1568.3,
+       "metin": "Resmen."
+      },
+      {
+       "bas": 1569.06,
+       "bit": 1577.04,
+       "metin": "Diyorum ki haftanın ismi lazım olmayan oyununu haftanın yayını açılmayan bir gününde zaten yok o gün yayın."
+      },
+      {
+       "bas": 1577.1,
+       "bit": 1578.26,
+       "metin": "O gün story de atmayacağım."
+      },
+      {
+       "bas": 1578.74,
+       "bit": 1579.48,
+       "metin": "Şeyi de yapmayacağım."
+      },
+      {
+       "bas": 1580.3,
+       "bit": 1580.98,
+       "metin": "Yayındayım."
+      },
+      {
+       "bas": 1581.42,
+       "bit": 1583.26,
+       "metin": "Nokta nokta oynuyorum da demeyeceğim."
+      },
+      {
+       "bas": 1585.32,
+       "bit": 1586.18,
+       "metin": "Manyak ya."
+      },
+      {
+       "bas": 1590.82,
+       "bit": 1593.56,
+       "metin": "Hayır sen onu attığın zaman yayın düştüğü zannediyoruz."
+      },
+      {
+       "bas": 1594.86,
+       "bit": 1597.06,
+       "metin": "Onu kuşlar, onu ekmek zannedip büyüyoruz."
+      }
+     ],
+     "dokum_metni": "Daha fazla ko yayını istiyoruz'u kabul etmiyorum abi. Hayır. Ters bir psikoloji. Yok yok. Ya şöyle. haftanın yayını açmayacağım bir günü üzerine anlaştık zaten ya onu. O gün yayın yok. Abi dur alarmat bir şey anlatıyorum. Resmen. Diyorum ki haftanın ismi lazım olmayan oyununu haftanın yayını açılmayan bir gününde zaten yok o gün yayın. O gün story de atmayacağım. Şeyi de yapmayacağım. Yayındayım. Nokta nokta oynuyorum da demeyeceğim. Manyak ya. Hayır sen onu attığın zaman yayın düştüğü zannediyoruz. Onu kuşlar, onu ekmek zannedip büyüyoruz.",
+     "klip_baslangic_sn": 1552.31,
+     "klip_bitis_sn": 1597.41
+    },
+    "neden": "komedi_puani_dusuk",
+    "onay": false,
+    "paket_imza": "193490fbd7a323a344f1a2e585920177a103f14d12f5a14e974686ed2f53b1ae",
+    "puan": 48.93,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "komedi_puani_dusuk",
+    "zaman": "2026-12-13T08:16:27Z"
+   },
+   "paket": "cikti/hype-20261212-01a26ba3/klip-01.json",
+   "tur": "klip"
+  },
+  "hype-20261212-01a26ba3-klip-02": {
+   "hesap": "klip",
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "bilinen_kutu",
+     "kare": 94,
+     "medyan_yuz_alani": 0.013918,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "f7eb976dd5cb3331ea9b0a41bb9a213b71fb52ae1fba01c2eb683dcaa52b6a0e",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 94
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "gpt"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 2,
+     "imza": "3256abfdfa0377f3a01f547779d0e3b1e28246dda49166caeb53aafbd14e7598",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "claude",
+       "alinti": "Sevişirken.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2697.16,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor ve izleyiciye 'her soruya seks cevabı' kalıbını açıkça veriyor. Kesitte altı soruda aynı 'Seks.' cevabı tekrarlanıyor, son soruda 'Sevişirken.' ile kalıp kırılıp aynı konuda devam ediyor. Bağlam bilmeyen izleyici için kendi başına anlaşılır ve net bir sonucu var. Tepki ve dolgu sözler puana katılmadı.",
+       "kanitli": true,
+       "kurulum_alintisi": "herhangi bir program olarak yazılmışsınız ya üzüldüm valla okan neyse biz şey yapalım okan bayılgenin katıldığı aram armanın sunduğu hit makers programında kendisine yönetilen sorulara seks cevabı verdiği anlar tek",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2643.24,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 8,
+       "sure_sn": 14.2
+      },
+      {
+       "aile": "gpt",
+       "alinti": "Sevişirken.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2697.16,
+       "gerekce": "İlk cümle tekrar eden cevabı önceden söylüyor; asıl soru-cevap dizisi geç başlıyor ve bağımsız, güçlü bir sonuç oluşturmuyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "herhangi bir program olarak yazılmışsınız ya üzüldüm valla okan neyse biz şey yapalım okan bayılgenin katıldığı aram armanın sunduğu hit makers programında kendisine yönetilen sorulara seks cevabı verdiği anlar tek",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2643.24,
+       "model": "codex/gpt-6.1-terra",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 5.5
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Seks.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2680.72,
+       "gerekce": "Sadece tek kelimelik tekrarlayan yanıtlar var; bağlam bilmeyen izleyiciye açık ve kendi başına komik bir kurulum-sonuç yapısı yok.",
+       "kanitli": false,
+       "kurulum_alintisi": "En büyük korkunuz.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2681.4,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 1.8
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function id 'b79234a1-64e1-479e-87e7-1c8e3af74262' version 'null': Specified function in account 'ocJ1aQt77AFyt4UdTqlWD69j5e4t77DfcH9-8PYUhqQ' is not found\"}",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "inkling",
+       "hata": "python.exe: 240 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "cagri_hatasi",
+       "onay": false
+      }
+     ],
+     "puan": 5.5,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 2643.24,
+       "bit": 2660.58,
+       "metin": "herhangi bir program olarak yazılmışsınız ya üzüldüm valla okan neyse biz şey yapalım okan bayılgenin katıldığı aram armanın sunduğu hit makers programında kendisine yönetilen sorulara seks cevabı verdiği anlar tek"
+      },
+      {
+       "bas": 2664.61,
+       "bit": 2670.43,
+       "metin": "kelimeyle cevap veriyoruz aramcığım şimdi tişörtü bir değiştirelim artık ya her bölüm aynı tişörtü giyiyoruz ya"
+      },
+      {
+       "bas": 2672.64,
+       "bit": 2676.48,
+       "metin": "normalde ben hiç laf etmem bu tarz olaylara bana da laf edildiği için"
+      },
+      {
+       "bas": 2679.5,
+       "bit": 2680.44,
+       "metin": "Büyük takıntınız."
+      },
+      {
+       "bas": 2680.72,
+       "bit": 2681.12,
+       "metin": "Seks."
+      },
+      {
+       "bas": 2681.4,
+       "bit": 2684.7,
+       "metin": "En büyük korkunuz."
+      },
+      {
+       "bas": 2685.04,
+       "bit": 2685.48,
+       "metin": "Seks."
+      },
+      {
+       "bas": 2685.6,
+       "bit": 2687.4,
+       "metin": "En sevmediğiniz insan özelliği."
+      },
+      {
+       "bas": 2687.58,
+       "bit": 2688.02,
+       "metin": "Seks."
+      },
+      {
+       "bas": 2688.24,
+       "bit": 2690.4,
+       "metin": "Asla bir daha yapmam dediğiniz şey."
+      },
+      {
+       "bas": 2690.58,
+       "bit": 2691.0,
+       "metin": "Seks."
+      },
+      {
+       "bas": 2693.04,
+       "bit": 2694.76,
+       "metin": "Hayatınızın en büyük pişmanlığı."
+      },
+      {
+       "bas": 2694.98,
+       "bit": 2695.42,
+       "metin": "Seks."
+      },
+      {
+       "bas": 2695.6,
+       "bit": 2697.02,
+       "metin": "En son neye çok güldünüz?"
+      },
+      {
+       "bas": 2697.16,
+       "bit": 2697.82,
+       "metin": "Sevişirken."
+      }
+     ],
+     "dokum_metni": "herhangi bir program olarak yazılmışsınız ya üzüldüm valla okan neyse biz şey yapalım okan bayılgenin katıldığı aram armanın sunduğu hit makers programında kendisine yönetilen sorulara seks cevabı verdiği anlar tek kelimeyle cevap veriyoruz aramcığım şimdi tişörtü bir değiştirelim artık ya her bölüm aynı tişörtü giyiyoruz ya normalde ben hiç laf etmem bu tarz olaylara bana da laf edildiği için Büyük takıntınız. Seks. En büyük korkunuz. Seks. En sevmediğiniz insan özelliği. Seks. Asla bir daha yapmam dediğiniz şey. Seks. Hayatınızın en büyük pişmanlığı. Seks. En son neye çok güldünüz? Sevişirken.",
+     "klip_baslangic_sn": 2643.03,
+     "klip_bitis_sn": 2698.03
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "ce228b353778ece8dec5c1ca7e670b630c72664396ab99b2f62ade0e1a1c4138",
+    "paket_imza": "3256abfdfa0377f3a01f547779d0e3b1e28246dda49166caeb53aafbd14e7598",
+    "puan": 61.055,
+    "surum": 1
+   },
+   "kanal_url": "https://kick.com/hype",
+   "kaynak": {
+    "dokum_metni": "herhangi bir program olarak yazılmışsınız ya üzüldüm valla okan neyse biz şey yapalım okan bayılgenin katıldığı aram armanın sunduğu hit makers programında kendisine yönetilen sorulara seks cevabı verdiği anlar tek kelimeyle cevap veriyoruz aramcığım şimdi tişörtü bir değiştirelim artık ya her bölüm aynı tişörtü giyiyoruz ya normalde ben hiç laf etmem bu tarz olaylara bana da laf edildiği için Büyük takıntınız. Seks. En büyük korkunuz. Seks. En sevmediğiniz insan özelliği. Seks. Asla bir daha yapmam dediğiniz şey. Seks. Hayatınızın en büyük pişmanlığı. Seks. En son neye çok güldünüz? Sevişirken.",
+    "kanal_url": "https://kick.com/hype",
+    "klip_baslangic_sn": 2643.03,
+    "klip_bitis_sn": 2698.03,
+    "vod_url": "https://kick.com/hype/videos/01a26ba3-c280-7755-ae2f-d27013c6cd33",
+    "yayin_tarihi": "2026-12-12"
+   },
+   "metin": {
+    "aciklama": "Hype bir programda her soruya seks diye cevap veriyor.\nKaynak: https://kick.com/hype\nKomixsi",
+    "baslik": "Hype seks sorularına tek kelime cevaplıyor",
+    "etiketler": [
+     "#Hype",
+     "#Kick",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "36cae6184407225fe741fffbaddc65d3d90819a88569f920db250e8de8ac8e41",
+    "otomatik": true,
+    "ozet": "ce228b353778ece8dec5c1ca7e670b630c72664396ab99b2f62ade0e1a1c4138",
+    "zaman": "2026-12-13T08:20:42Z"
+   },
+   "otomatik": true,
+   "oyun": "",
+   "paket": "cikti/hype-20261212-01a26ba3/klip-02.json",
+   "sure": 47.13,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-12",
+   "yayinci": "Hype",
+   "yayinda": {
+    "kapak": "klip-hype-20261212-01a26ba3-klip-02-kapak.jpg",
+    "mp4_1080": "klip-hype-20261212-01a26ba3-klip-02-1080.mp4",
+    "mp4_540": "klip-hype-20261212-01a26ba3-klip-02-540.mp4",
+    "mp4_720": "klip-hype-20261212-01a26ba3-klip-02-720.mp4",
+    "sure": 47.13,
+    "yuklenen_ozet": "ce228b353778ece8dec5c1ca7e670b630c72664396ab99b2f62ade0e1a1c4138",
+    "zaman": "2026-12-13T08:21:25Z"
+   }
+  },
+  "hype-20261212-01a26ba3-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 47,
+     "medyan_yuz_alani": 0.014157,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "af7fa439fec918345a887b7524edca55f5bb4a44532633e98ee5770ba86bb03e",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 47
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "gpt",
+      "nemotron"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 3,
+     "imza": "3ee180affcf4eb4cfdd00414c82637197e221ff345ca1766257d28500ec73934",
+     "neden": "komedi_puani_dusuk",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "claude",
+       "alinti": "Tek dürüm haline.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 17475.88,
+       "gerekce": "Kurulum ilk 0,4 saniyede başlıyor ve 'Karaman beyti' ile 'yemedin' çelişkisi bağlam bilmeyene de anlaşılır. Espri, 'et döner ve tavuk döneri karıştırıp yedin mi?' sorusuna verilen 'Tek dürüm haline.' cevabında: karıştırılan iki döner tek dürüme dönüşüyor. Mantık kayması hafif komik ama net bir sürpriz değil. 'Yemedim yok' ve 'Bu adam daha ne yapa?' gibi tekrarlar ritmi taşıyor, espriyi yükseltmiyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Karaman beyti nasıl yemedin sen?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 17455.08,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 12.0
+      },
+      {
+       "aile": "gpt",
+       "alinti": "Yemedim yok.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 17478.1,
+       "gerekce": "Yemek üzerine karışık bir konuşma var; kesitte açık bir espri ve komik sonuç duyulmuyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Karaman beyti nasıl yemedin sen?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 17455.08,
+       "model": "codex/gpt-6.1-terra",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 4.8
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Et döner ve tavuk döneri karıştırıp yedin mi?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 17473.24,
+       "gerekce": "Kurulum ilk 3 saniyede başlamamış ve espri sadece bir teknik soru ile sınırlı; bağlam bilmeyen izleyiciye açık bir komik kurulum ve net sonuç yok.",
+       "kanitli": true,
+       "kurulum_alintisi": "Karaman beyti nasıl yemedin sen?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 17455.08,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 2.1
+      }
+     ],
+     "puan": 2,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 17455.08,
+       "bit": 17456.7,
+       "metin": "Karaman beyti nasıl yemedin sen?"
+      },
+      {
+       "bas": 17457.24,
+       "bit": 17457.82,
+       "metin": "Hayır beyti yedim."
+      },
+      {
+       "bas": 17457.82,
+       "bit": 17458.54,
+       "metin": "Bu adam daha ne yapa?"
+      },
+      {
+       "bas": 17459.26,
+       "bit": 17460.04,
+       "metin": "Beyti yedim."
+      },
+      {
+       "bas": 17460.18,
+       "bit": 17460.62,
+       "metin": "Beyti yedim."
+      },
+      {
+       "bas": 17461.66,
+       "bit": 17462.5,
+       "metin": "Nasıl yedim?"
+      },
+      {
+       "bas": 17462.56,
+       "bit": 17463.58,
+       "metin": "Artıkça yemedim dedin ya oğlum."
+      },
+      {
+       "bas": 17463.76,
+       "bit": 17464.36,
+       "metin": "Yemedim dedin."
+      },
+      {
+       "bas": 17464.48,
+       "bit": 17466.04,
+       "metin": "Dur bir Mami."
+      },
+      {
+       "bas": 17467.58,
+       "bit": 17468.14,
+       "metin": "Evet."
+      },
+      {
+       "bas": 17468.38,
+       "bit": 17471.48,
+       "metin": "Sen et döner ve tavuk Konuş artık ama konuş ya."
+      },
+      {
+       "bas": 17472.0,
+       "bit": 17472.72,
+       "metin": "Söyle artık."
+      },
+      {
+       "bas": 17473.24,
+       "bit": 17475.64,
+       "metin": "Et döner ve tavuk döneri karıştırıp yedin mi?"
+      },
+      {
+       "bas": 17475.88,
+       "bit": 17477.02,
+       "metin": "Tek dürüm haline."
+      },
+      {
+       "bas": 17478.1,
+       "bit": 17478.72,
+       "metin": "Yemedim yok."
+      }
+     ],
+     "dokum_metni": "Karaman beyti nasıl yemedin sen? Hayır beyti yedim. Bu adam daha ne yapa? Beyti yedim. Beyti yedim. Nasıl yedim? Artıkça yemedim dedin ya oğlum. Yemedim dedin. Dur bir Mami. Evet. Sen et döner ve tavuk Konuş artık ama konuş ya. Söyle artık. Et döner ve tavuk döneri karıştırıp yedin mi? Tek dürüm haline. Yemedim yok.",
+     "klip_baslangic_sn": 17454.73,
+     "klip_bitis_sn": 17479.07
+    },
+    "neden": "komedi_puani_dusuk",
+    "onay": false,
+    "paket_imza": "3ee180affcf4eb4cfdd00414c82637197e221ff345ca1766257d28500ec73934",
+    "puan": 42.12,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "komedi_puani_dusuk",
+    "zaman": "2026-12-13T08:20:42Z"
+   },
+   "paket": "cikti/hype-20261212-01a26ba3/klip-03.json",
+   "tur": "klip"
+  },
   "jahrein-20261116-82e22279-klip-02": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/jahrein",
