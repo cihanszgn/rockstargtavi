@@ -7347,6 +7347,556 @@
    "paket": "cikti/rraenee-20261208-01a25699/klip-03.json",
    "tur": "klip"
   },
+  "rraenee-20261212-01a26a8d-klip-01": {
+   "hesap": "klip",
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 42,
+     "medyan_yuz_alani": 0.015096,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "abf24b5d63c7940882553ec3682d826cdcdefc054b486a4ab338dc9bca58f734",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.97619,
+     "surum": 2,
+     "yuz_orani": 0.97619,
+     "yuzlu_kare": 41
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "gpt"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 2,
+     "imza": "a390efa7ad58aaa8611ad0742ba3b27872c8bf1db35413bb44cf8af839f3be8a",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "step",
+       "hata": "python.exe (1): NVIDIA HTTP 400: {\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id 'd64c848d-0a4b-400a-b780-75d603c6bc3a': DEGRADED function cannot be invoked\"}",
+       "kanitli": false,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "claude",
+       "alinti": "Korkudan 14 tane okudum amına koyum.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 16223.21,
+       "gerekce": "Son cümle, Mert'in korkudan Ayetel Kürsi'yi 14 kez okuduğunu söyleyen net bir sonuç ve kendine gülme içerir. Ancak kurulum, Başak'ın teyzesine gelen haber ve Mert'in yayına girmeden okuması gibi döküme dayanan bir olay örgüsüne bağlı; bağlam bilmeyen izleyici tam kurulamayabilir. Açılış cümlesi 0,35. saniyede başlıyor, fakat asıl kurulum cümlesi (\"Mert yayına girmeden Ayetel Kürsi okusun diye\", 16212.74) kesitin 14. saniyesinde geliyor, bu yüzden kurulum kesit başında değil. Espri hafif-orta düzeyde komik, güçlü değil.",
+       "kanitli": true,
+       "kurulum_alintisi": "Kanka bugün ne oldu biliyor musunuz?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 16199.0,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 6,
+       "sure_sn": 11.3
+      },
+      {
+       "aile": "gpt",
+       "alinti": "Korkudan 14 tane okudum amına koyum.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 16223.21,
+       "gerekce": "Yayından önce dua etmesi önerisine korkup 14 kez okuduğunu söylemesi, bağlam bilmeyen izleyicinin de anlayabileceği abartılı bir sonuç oluşturuyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Kanka bugün ne oldu biliyor musunuz?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 16199.0,
+       "model": "codex/gpt-6.1-terra",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 7,
+       "sure_sn": 5.6
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "",
+       "espri_sn": 0,
+       "gerekce": "Dökümde bir komik kurulum ve net sonuç yok; yalnız sıradan bir oyun/sohbet anlatısı ve tepki sözü var.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 0,
+       "sure_sn": 3.9
+      },
+      {
+       "aile": "inkling",
+       "alinti": "Korkudan 14 tane okudum amına koyum.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 16223.21,
+       "gerekce": "İlk 3 saniyedeki cümle yalnız genel bir kanca; asıl kurulum geç ve Mert/Başak/teyze bağlamına yaslanıyor. Yine de 'Ayetel Kürsi okusun' talimatı ile 'Korkudan 14 tane okudum' sonucu arasında anlaşılır, abartılı ve gülümseten bir bağ var. Bağlam bilmeyen izleyici için tam kendi başına güçlü bir kurulum değil; küfür ve içerikçi göndermesi puanı 7 üstüne taşımıyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Mert yayına girmeden Ayetel Kürsi okusun diye.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 16212.74,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 6,
+       "sure_sn": 159.9
+      },
+      {
+       "aile": "kimi",
+       "alinti": "Korkudan 14 tane okudum amına koyum.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 16223.21,
+       "gerekce": "Yayın öncesi Ayetel Kürsi okuması istenmesi, korkudan 14 kez okuduğunu söyleyen abartılı sözle anlaşılır ve gülümseten bir sonuca bağlanıyor. Ancak asıl komedi kurulumu ilk 3 saniyeden sonra başlıyor; olayın ayrıntılarının açıklanmaması da anlatıyı kısmen belirsiz bırakıyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Mert yayına girmeden Ayetel Kürsi okusun diye.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 16212.74,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 6,
+       "sure_sn": 186.7
+      }
+     ],
+     "puan": 6.5,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 16199.0,
+       "bit": 16200.65,
+       "metin": "Kanka bugün ne oldu biliyor musunuz?"
+      },
+      {
+       "bas": 16203.89,
+       "bit": 16206.21,
+       "metin": "Şimdi onun mesajını atmış da Başak onu gördüm."
+      },
+      {
+       "bas": 16206.57,
+       "bit": 16208.69,
+       "metin": "Başak'ın teyzesine bir"
+      },
+      {
+       "bas": 16210.58,
+       "bit": 16211.56,
+       "metin": "yerden haber gelmiş."
+      },
+      {
+       "bas": 16212.74,
+       "bit": 16217.3,
+       "metin": "Mert yayına girmeden Ayetel Kürsi okusun diye."
+      },
+      {
+       "bas": 16219.31,
+       "bit": 16220.59,
+       "metin": "Detaylarını paylaşmayacağım."
+      },
+      {
+       "bas": 16223.21,
+       "bit": 16225.15,
+       "metin": "Korkudan 14 tane okudum amına koyum."
+      }
+     ],
+     "dokum_metni": "Kanka bugün ne oldu biliyor musunuz? Şimdi onun mesajını atmış da Başak onu gördüm. Başak'ın teyzesine bir yerden haber gelmiş. Mert yayına girmeden Ayetel Kürsi okusun diye. Detaylarını paylaşmayacağım. Korkudan 14 tane okudum amına koyum.",
+     "klip_baslangic_sn": 16198.65,
+     "klip_bitis_sn": 16226.31
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "30876287dd8a80ff5521c0fa300f40a0f845f484d432cc1a4756a72a005c3b96",
+    "paket_imza": "a390efa7ad58aaa8611ad0742ba3b27872c8bf1db35413bb44cf8af839f3be8a",
+    "puan": 68.115,
+    "surum": 1
+   },
+   "kanal_url": "https://kick.com/rraenee",
+   "kaynak": {
+    "dokum_metni": "Kanka bugün ne oldu biliyor musunuz? Şimdi onun mesajını atmış da Başak onu gördüm. Başak'ın teyzesine bir yerden haber gelmiş. Mert yayına girmeden Ayetel Kürsi okusun diye. Detaylarını paylaşmayacağım. Korkudan 14 tane okudum amına koyum.",
+    "kanal_url": "https://kick.com/rraenee",
+    "klip_baslangic_sn": 16198.65,
+    "klip_bitis_sn": 16226.31,
+    "vod_url": "https://kick.com/rraenee/videos/01a26a8d-d610-729e-81b8-f80822203c53",
+    "yayin_tarihi": "2026-12-12"
+   },
+   "metin": {
+    "aciklama": "RRaenee korkudan 14 kez Ayetel Kürsi okuduğunu anlatıyor.\nKaynak: https://kick.com/rraenee\nKomixsi",
+    "baslik": "RRaenee korkudan 14 Ayetel Kürsi okudu",
+    "etiketler": [
+     "#RRaenee",
+     "#Kick",
+     "#Fortnite",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "b03da00ca9d1b739c850ecba4fcb5e163fe185be8b9d76dd40aeae3c9372561e",
+    "otomatik": true,
+    "ozet": "30876287dd8a80ff5521c0fa300f40a0f845f484d432cc1a4756a72a005c3b96",
+    "zaman": "2026-12-13T03:38:23Z"
+   },
+   "otomatik": true,
+   "oyun": "Fortnite",
+   "paket": "cikti/rraenee-20261212-01a26a8d/klip-01.json",
+   "sure": 21.07,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-12",
+   "yayinci": "RRaenee",
+   "yayinda": {
+    "kapak": "klip-rraenee-20261212-01a26a8d-klip-01-kapak.jpg",
+    "mp4_1080": "klip-rraenee-20261212-01a26a8d-klip-01-1080.mp4",
+    "mp4_540": "klip-rraenee-20261212-01a26a8d-klip-01-540.mp4",
+    "mp4_720": "klip-rraenee-20261212-01a26a8d-klip-01-720.mp4",
+    "sure": 21.07,
+    "yuklenen_ozet": "30876287dd8a80ff5521c0fa300f40a0f845f484d432cc1a4756a72a005c3b96",
+    "zaman": "2026-12-13T03:38:51Z"
+   }
+  },
+  "rraenee-20261212-01a26a8d-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: celiskili_yuz)",
+     "duzen": "tek",
+     "duzen_nedeni": "celiskili_yuz",
+     "kare": 45,
+     "medyan_yuz_alani": 0.000511,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "b13ec9614b10b467c8b8898a7c723da8c0c13c007198ed53accc54e8b68ba09f",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.644444,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 45
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 22416.03,
+       "bit": 22416.23,
+       "metin": "Ne?"
+      },
+      {
+       "bas": 22416.33,
+       "bit": 22417.31,
+       "metin": "Lola senin sevgilim mi?"
+      },
+      {
+       "bas": 22417.87,
+       "bit": 22418.75,
+       "metin": "Biliyorduk işte."
+      },
+      {
+       "bas": 22419.05,
+       "bit": 22420.75,
+       "metin": "Anlamıştık biz artık tezcanları."
+      },
+      {
+       "bas": 22421.15,
+       "bit": 22421.91,
+       "metin": "Evet anlamıştım."
+      },
+      {
+       "bas": 22423.11,
+       "bit": 22424.01,
+       "metin": "Bey ne yapayım?"
+      },
+      {
+       "bas": 22424.31,
+       "bit": 22424.91,
+       "metin": "Kıskandım."
+      },
+      {
+       "bas": 22425.17,
+       "bit": 22426.37,
+       "metin": "O yüzden öyle davrandım."
+      },
+      {
+       "bas": 22426.77,
+       "bit": 22428.93,
+       "metin": "Neyse iyi söyleyebilmişsin herhalde."
+      },
+      {
+       "bas": 22429.75,
+       "bit": 22430.03,
+       "metin": "Evet."
+      },
+      {
+       "bas": 22430.35,
+       "bit": 22430.95,
+       "metin": "Söyledim."
+      },
+      {
+       "bas": 22431.29,
+       "bit": 22434.01,
+       "metin": "Suratına karşı ve sonrasında onu dudaklarından öptüm."
+      },
+      {
+       "bas": 22434.39,
+       "bit": 22436.27,
+       "metin": "Tamam bu kadar detaya ihtiyaçımız yoksa."
+      },
+      {
+       "bas": 22436.35,
+       "bit": 22436.35,
+       "metin": "Ne?"
+      },
+      {
+       "bas": 22436.43,
+       "bit": 22436.43,
+       "metin": "Ne?"
+      },
+      {
+       "bas": 22436.53,
+       "bit": 22438.15,
+       "metin": "Suratına karşı söylemedi."
+      }
+     ],
+     "dokum_metni": "Ne? Lola senin sevgilim mi? Biliyorduk işte. Anlamıştık biz artık tezcanları. Evet anlamıştım. Bey ne yapayım? Kıskandım. O yüzden öyle davrandım. Neyse iyi söyleyebilmişsin herhalde. Evet. Söyledim. Suratına karşı ve sonrasında onu dudaklarından öptüm. Tamam bu kadar detaya ihtiyaçımız yoksa. Ne? Ne? Suratına karşı söylemedi.",
+     "klip_baslangic_sn": 22415.98,
+     "klip_bitis_sn": 22438.23
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "4fbbf3ee5e40ea044f636a258ec7136ec6175c83aa396853056c3ba030e14172",
+    "puan": 19.53,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-13T03:36:37Z"
+   },
+   "paket": "cikti/rraenee-20261212-01a26a8d/klip-02.json",
+   "tur": "klip"
+  },
+  "rraenee-20261212-01a26a8d-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 57,
+     "medyan_yuz_alani": 0.014162,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "456e00fd9642164246b1c372519f943ed8018a310ed9c05522e4214dd9dd3542",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.964912,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 57
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "gpt",
+      "inkling",
+      "nemotron"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 4,
+     "imza": "c7c8421aaa2c2d3b8abda6cb12ac646a82705a904597e82408b5a74565bb174c",
+     "neden": "komedi_puani_dusuk",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15000,\"limit\":15000}}",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "inkling",
+       "alinti": "Hemen sinerjimiz değişti.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 29234.7,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor ve kozmetik/drop sohbeti kuruluyor; finalde iltifat üzerine 'sinerjimiz değişti' ve 'Biz koop oyunu oynayan adamlarız arkadaşlar' ironisi var. Ancak espri bağlama (oyun kozmetiği, drop kültürü) yaslanıyor, kurulum ile sonuç arasındaki bağ gevşek; bağlam bilmeyen izleyici için ancak gülümseten, kendi başına güçlü bir komedi değil. Tepki/teknik konuşma ağırlıklı bölüm puanı yükseltmiyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Abi kozmetik oğlum sen bu nasıl bir kozmetik ya?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 29210.9,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 104.7
+      },
+      {
+       "aile": "claude",
+       "alinti": "Hemen sinerjimiz değişti.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 29234.7,
+       "gerekce": "Kozmetik sorusu kesitin ilk saniyelerinde kurulur ve 'Nasıl kozmetiklerim?' / 'Çok güzel' hattıyla sürer. 'Bak görüyor musun? Hemen sinerjimiz değişti.' sözü, görünüşün oyun sinerjisini değiştirmesi üzerinden hafif bir ters köşe kurar. Co-op bağlamı bilinmeyen izleyici için biraz eksik kalıyor, bu yüzden espri gülümsetiyor ama güçlü değil.",
+       "kanitli": true,
+       "kurulum_alintisi": "Abi kozmetik oğlum sen bu nasıl bir kozmetik ya?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 29210.9,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 13.5
+      },
+      {
+       "aile": "gpt",
+       "alinti": "Hemen sinerjimiz değişti.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 29234.7,
+       "gerekce": "Kozmetik üzerine sıradan oyun sohbeti; bağımsız ve net bir espri sonucu yok. Kaynak: Cio'nun dökümü.",
+       "kanitli": true,
+       "kurulum_alintisi": "Abi kozmetik oğlum sen bu nasıl bir kozmetik ya?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 29210.9,
+       "model": "codex/gpt-6.1-terra",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 4.4
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Abi kozmetik oğlum sen bu nasıl bir kozmetik ya?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 29210.9,
+       "gerekce": "Dökümde bağlam bilmeyen izleyiciye açık, kendi başına komik kurulum ve net sonuç içeren bir espri yok. Sözler sıradan bir oyun sohbeti ve tepki içeriyor; iç şaka veya bağlama dayalı anı dışında komik bir yapı yok.",
+       "kanitli": true,
+       "kurulum_alintisi": "Abi kozmetik oğlum sen bu nasıl bir kozmetik ya?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 29210.9,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 4.1
+      },
+      {
+       "aile": "step",
+       "hata": "python.exe (1): NVIDIA HTTP 400: {\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id 'd64c848d-0a4b-400a-b780-75d603c6bc3a': DEGRADED function cannot be invoked\"}",
+       "kanitli": false,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "cagri_hatasi",
+       "onay": false
+      }
+     ],
+     "puan": 3.5,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 29210.9,
+       "bit": 29213.88,
+       "metin": "Abi kozmetik oğlum sen bu nasıl bir kozmetik ya?"
+      },
+      {
+       "bas": 29214.08,
+       "bit": 29215.06,
+       "metin": "Vallahi hepsi kozmetik."
+      },
+      {
+       "bas": 29215.06,
+       "bit": 29217.56,
+       "metin": "O zaman bütün bu twitch dropları ve ne?"
+      },
+      {
+       "bas": 29224.1,
+       "bit": 29225.3,
+       "metin": "Kik drop yok mu ya?"
+      },
+      {
+       "bas": 29225.96,
+       "bit": 29226.68,
+       "metin": "Kik de yok abi."
+      },
+      {
+       "bas": 29226.84,
+       "bit": 29227.18,
+       "metin": "Kik de yok."
+      },
+      {
+       "bas": 29227.32,
+       "bit": 29227.82,
+       "metin": "Yok mu?"
+      },
+      {
+       "bas": 29227.96,
+       "bit": 29228.34,
+       "metin": "Hadi ya."
+      },
+      {
+       "bas": 29228.58,
+       "bit": 29228.9,
+       "metin": "Neyse."
+      },
+      {
+       "bas": 29229.02,
+       "bit": 29229.52,
+       "metin": "Sağlık olsun."
+      },
+      {
+       "bas": 29229.72,
+       "bit": 29229.72,
+       "metin": "Evet."
+      },
+      {
+       "bas": 29229.98,
+       "bit": 29231.06,
+       "metin": "Nasıl kozmetiklerim?"
+      },
+      {
+       "bas": 29231.68,
+       "bit": 29232.82,
+       "metin": "Çok güzel bu arada."
+      },
+      {
+       "bas": 29233.7,
+       "bit": 29234.56,
+       "metin": "Bak görüyor musun?"
+      },
+      {
+       "bas": 29234.7,
+       "bit": 29236.0,
+       "metin": "Hemen sinerjimiz değişti."
+      },
+      {
+       "bas": 29236.1,
+       "bit": 29238.4,
+       "metin": "Biz koop oyunu oynayan adamlarız arkadaşlar."
+      }
+     ],
+     "dokum_metni": "Abi kozmetik oğlum sen bu nasıl bir kozmetik ya? Vallahi hepsi kozmetik. O zaman bütün bu twitch dropları ve ne? Kik drop yok mu ya? Kik de yok abi. Kik de yok. Yok mu? Hadi ya. Neyse. Sağlık olsun. Evet. Nasıl kozmetiklerim? Çok güzel bu arada. Bak görüyor musun? Hemen sinerjimiz değişti. Biz koop oyunu oynayan adamlarız arkadaşlar.",
+     "klip_baslangic_sn": 29210.55,
+     "klip_bitis_sn": 29239.0
+    },
+    "neden": "komedi_puani_dusuk",
+    "onay": false,
+    "paket_imza": "c7c8421aaa2c2d3b8abda6cb12ac646a82705a904597e82408b5a74565bb174c",
+    "puan": 42.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "komedi_puani_dusuk",
+    "zaman": "2026-12-13T03:38:23Z"
+   },
+   "paket": "cikti/rraenee-20261212-01a26a8d/klip-03.json",
+   "tur": "klip"
+  },
   "tolunay-oren-20261123-sK6cOjVt-klip-02": {
    "hesap": "klip",
    "kanal_url": "https://www.youtube.com/@TolunayOren",
