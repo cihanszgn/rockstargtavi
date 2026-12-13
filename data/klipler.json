@@ -5893,6 +5893,451 @@
    "paket": "cikti/hype-20261212-01a26ba3/klip-03.json",
    "tur": "klip"
   },
+  "hype-20261213-01a26eec-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: cok_yuz)",
+     "duzen": "tek",
+     "duzen_nedeni": "cok_yuz",
+     "kare": 58,
+     "medyan_yuz_alani": 0.002414,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "d776f4523f3f4cf74cc1ad31fbad03e426730cccfa635377f2e1214866be8ccd",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.758621,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 58
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 4653.47,
+       "bit": 4654.35,
+       "metin": "Kapağı almam lazım."
+      },
+      {
+       "bas": 4657.15,
+       "bit": 4657.71,
+       "metin": "Tamam kızım."
+      },
+      {
+       "bas": 4660.27,
+       "bit": 4661.27,
+       "metin": "Tamam kızım."
+      },
+      {
+       "bas": 4661.47,
+       "bit": 4662.29,
+       "metin": "Kapa kalacağım sadece."
+      },
+      {
+       "bas": 4663.67,
+       "bit": 4665.05,
+       "metin": "Kızım manyak mısın sen?"
+      },
+      {
+       "bas": 4666.35,
+       "bit": 4667.25,
+       "metin": "Oyuncak değil ki bu ama."
+      },
+      {
+       "bas": 4667.47,
+       "bit": 4668.65,
+       "metin": "Bak boğazına falan kaçardı."
+      },
+      {
+       "bas": 4669.19,
+       "bit": 4670.25,
+       "metin": "Tamam kızım."
+      },
+      {
+       "bas": 4670.47,
+       "bit": 4672.39,
+       "metin": "Tamam Dobii."
+      },
+      {
+       "bas": 4673.21,
+       "bit": 4673.59,
+       "metin": "Dobii."
+      },
+      {
+       "bas": 4675.71,
+       "bit": 4676.95,
+       "metin": "Ya niye hırlıyorum?"
+      },
+      {
+       "bas": 4677.03,
+       "bit": 4677.75,
+       "metin": "Bıraksana şu kapağı."
+      },
+      {
+       "bas": 4679.29,
+       "bit": 4679.95,
+       "metin": "Aa!"
+      },
+      {
+       "bas": 4681.25,
+       "bit": 4681.59,
+       "metin": "Elim!"
+      }
+     ],
+     "dokum_metni": "Kapağı almam lazım. Tamam kızım. Tamam kızım. Kapa kalacağım sadece. Kızım manyak mısın sen? Oyuncak değil ki bu ama. Bak boğazına falan kaçardı. Tamam kızım. Tamam Dobii. Dobii. Ya niye hırlıyorum? Bıraksana şu kapağı. Aa! Elim!",
+     "klip_baslangic_sn": 4653.12,
+     "klip_bitis_sn": 4681.94
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "3039c5f837147f766fc8032cb86372c52843ecf169e912267c0cbf736c2987be",
+    "puan": 22.05,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-13T17:47:21Z"
+   },
+   "paket": "cikti/hype-20261213-01a26eec/klip-01.json",
+   "tur": "klip"
+  },
+  "hype-20261213-01a26eec-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: cok_yuz)",
+     "duzen": "tek",
+     "duzen_nedeni": "cok_yuz",
+     "kare": 71,
+     "medyan_yuz_alani": 0.007218,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "2303477332e4e1d04346b68d393d53a6e9c661b9ebfb3b9c75b7b8b16c0a094b",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.267606,
+     "surum": 2,
+     "yuz_orani": 0.985915,
+     "yuzlu_kare": 70
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 6293.1,
+       "bit": 6294.6,
+       "metin": "Size ben çok kritik bir bilgi vereyim mi?"
+      },
+      {
+       "bas": 6294.6,
+       "bit": 6296.9,
+       "metin": "S3C'nin ilk formasını tasarlayan kişi kimdir?"
+      },
+      {
+       "bas": 6297.18,
+       "bit": 6297.74,
+       "metin": "Kimdir?"
+      },
+      {
+       "bas": 6297.86,
+       "bit": 6298.64,
+       "metin": "Karaman grafik."
+      },
+      {
+       "bas": 6298.94,
+       "bit": 6300.89,
+       "metin": "Yok artık şaka yapmıyorum"
+      },
+      {
+       "bas": 6302.55,
+       "bit": 6305.17,
+       "metin": "Barış diye ki o kadar kötü bir formaydı ki diye"
+      },
+      {
+       "bas": 6307.89,
+       "bit": 6315.37,
+       "metin": "Ya bir taşın altından da çıkma be çocuk Adamın eli her yerde ya Vallahi Çok kötü forma tasarlanmayacağım öyle değil"
+      },
+      {
+       "bas": 6317.83,
+       "bit": 6321.01,
+       "metin": "Apar topar hızlı ve bir forma tasarlanması gerekiyormuş."
+      },
+      {
+       "bas": 6324.71,
+       "bit": 6325.51,
+       "metin": "Var."
+      },
+      {
+       "bas": 6325.81,
+       "bit": 6326.59,
+       "metin": "Var."
+      },
+      {
+       "bas": 6327.15,
+       "bit": 6327.89,
+       "metin": "Çok merak ettim."
+      },
+      {
+       "bas": 6327.95,
+       "bit": 6328.47,
+       "metin": "Onu isteriz."
+      },
+      {
+       "bas": 6328.55,
+       "bit": 6329.17,
+       "metin": "Karaman'da vardır."
+      }
+     ],
+     "dokum_metni": "Size ben çok kritik bir bilgi vereyim mi? S3C'nin ilk formasını tasarlayan kişi kimdir? Kimdir? Karaman grafik. Yok artık şaka yapmıyorum Barış diye ki o kadar kötü bir formaydı ki diye Ya bir taşın altından da çıkma be çocuk Adamın eli her yerde ya Vallahi Çok kötü forma tasarlanmayacağım öyle değil Apar topar hızlı ve bir forma tasarlanması gerekiyormuş. Var. Var. Çok merak ettim. Onu isteriz. Karaman'da vardır.",
+     "klip_baslangic_sn": 6292.75,
+     "klip_bitis_sn": 6329.52
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "3f021b00faa4da9e7d5259d15776d67596b6fffceced71714e971dd70ecb1455",
+    "puan": 23.275,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-13T17:47:30Z"
+   },
+   "paket": "cikti/hype-20261213-01a26eec/klip-02.json",
+   "tur": "klip"
+  },
+  "hype-20261213-01a26eec-klip-03": {
+   "hesap": "klip",
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 77,
+     "medyan_yuz_alani": 0.010779,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "ab4bf9ba30bc31ad0b40e2009411dd96986b4e879fe19267d1fb9c46cc60c4cb",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.688312,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 77
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "inkling",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 3,
+     "imza": "38ebe4fb38fe6d4ee299fbcd6f4a8dfdb2aa8327da3c60c72159a5ac05e8a790",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "claude",
+       "alinti": "Hocam dedim benden bunun yemediğim iş yok ki.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 6814.24,
+       "gerekce": "Kurulum ilk 3 saniyede var: köpeğe insan yemeği yasak. Veterinerin 'damak tadı gelişmiş' demesi ve sahibin deadpan itirafı (benden yemediği iş yok) hafif komik bir an. Bağlam bilmeyen izleyici için Dobby'nin kim olduğu net değil, bu yüzden 7'ye çıkmıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Dobby yasak abi.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 6780.44,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 6,
+       "sure_sn": 15.8
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Damak tadı gelişmiş bunun dedi.",
+       "alinti_eslesme": 0.4118,
+       "espri_sn": 6813,
+       "gerekce": "Kesitte kurulum ve espri arasındaki bağlantı zayıftır; sözler yalnız gülümsetici bir anekdot sunar, bağımsız izleyiciye açık ve net bir komik sonuç içermiyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Dobby yasak abi.",
+       "kurulum_sn": 6780,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "alinti_dokumde_yok",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 7.5
+      },
+      {
+       "aile": "step",
+       "alinti": "Hocam dedim benden bunun yemediği iş yok ki.",
+       "alinti_eslesme": 0.9885,
+       "espri_sn": 6814.24,
+       "gerekce": "Kesit bir olay anlatısından ibaret; net komedi kurulumu ve bağlamdan bağımsız bir sonuç içermiyor. Son cümledeki 'benden bunun yemediği iş yok ki' ifadesi belirsiz ve zayıf bir espri denemesi olup, bağlam bilmeyen izleyici için anlaşılır bir komedi taşımıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Dobby yasak abi.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 6780.44,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 89.2
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15000,\"limit\":15000}}",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "inkling",
+       "alinti": "Hocam dedim benden bunun yemediğim iş yok ki.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 6814.24,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor: Dobby adlı mamanın yasaklanması ve veterinerin 'damak tadı gelişmiş' yorumu, sahibinin 'benden bunun yemediği iş yok ki' cevabıyla hafif bir ironiye bağlanıyor (köpek aslında seçici değil, her şeyi yiyor). Ancak espri bağlamdan kopuk izleyiciye tam net değil, teslimat düz ve punchline zayıf; güçlü bir kahkaha değil, gülümseten bir an. Tepki/teknik konuşma değil ama 7 eşiğini geçmiyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Dobby yasak abi.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 6780.44,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 155.5
+      }
+     ],
+     "puan": 5,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 6780.44,
+       "bit": 6781.88,
+       "metin": "Dobby yasak abi."
+      },
+      {
+       "bas": 6782.3,
+       "bit": 6783.9,
+       "metin": "Ben buna normalde hep veriyordum böyle."
+      },
+      {
+       "bas": 6784.56,
+       "bit": 6786.32,
+       "metin": "Sonra doktorun dedi ki senin Dobby."
+      },
+      {
+       "bas": 6786.8,
+       "bit": 6790.22,
+       "metin": "Senin miden çok hassasmış bu dışarıdan aldığın gıdalara."
+      },
+      {
+       "bas": 6791.38,
+       "bit": 6792.54,
+       "metin": "Alerjenikmişsin zaten sen."
+      },
+      {
+       "bas": 6793.14,
+       "bit": 6795.78,
+       "metin": "O yüzden sana alerjinik mama verdiler."
+      },
+      {
+       "bas": 6796.5,
+       "bit": 6798.52,
+       "metin": "Ve sen o mamaları yemek zorundasın."
+      },
+      {
+       "bas": 6802.62,
+       "bit": 6804.08,
+       "metin": "Veteriner ne dedi biliyor musun bu dobu ya?"
+      },
+      {
+       "bas": 6804.44,
+       "bit": 6808.42,
+       "metin": "Bu dedi yetişkin bir neredeyse yetişkin bir çocuk kadar dedi."
+      },
+      {
+       "bas": 6809.06,
+       "bit": 6810.5,
+       "metin": "Yetişkin bir insan kadar dedi."
+      },
+      {
+       "bas": 6810.76,
+       "bit": 6811.8,
+       "metin": "Damak tadı gelişmiş bunun dedi."
+      },
+      {
+       "bas": 6813.04,
+       "bit": 6813.94,
+       "metin": "Oo dedim yani."
+      },
+      {
+       "bas": 6814.24,
+       "bit": 6816.22,
+       "metin": "Hocam dedim benden bunun yemediğim iş yok ki."
+      }
+     ],
+     "dokum_metni": "Dobby yasak abi. Ben buna normalde hep veriyordum böyle. Sonra doktorun dedi ki senin Dobby. Senin miden çok hassasmış bu dışarıdan aldığın gıdalara. Alerjenikmişsin zaten sen. O yüzden sana alerjinik mama verdiler. Ve sen o mamaları yemek zorundasın. Veteriner ne dedi biliyor musun bu dobu ya? Bu dedi yetişkin bir neredeyse yetişkin bir çocuk kadar dedi. Yetişkin bir insan kadar dedi. Damak tadı gelişmiş bunun dedi. Oo dedim yani. Hocam dedim benden bunun yemediğim iş yok ki.",
+     "klip_baslangic_sn": 6780.09,
+     "klip_bitis_sn": 6818.62
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "395463101c032defef547321938c60ec3b395eb6fe99645239ec4fb27ed4c9c0",
+    "paket_imza": "38ebe4fb38fe6d4ee299fbcd6f4a8dfdb2aa8327da3c60c72159a5ac05e8a790",
+    "puan": 32.5,
+    "surum": 1
+   },
+   "kanal_url": "https://kick.com/hype",
+   "kaynak": {
+    "dokum_metni": "Dobby yasak abi. Ben buna normalde hep veriyordum böyle. Sonra doktorun dedi ki senin Dobby. Senin miden çok hassasmış bu dışarıdan aldığın gıdalara. Alerjenikmişsin zaten sen. O yüzden sana alerjinik mama verdiler. Ve sen o mamaları yemek zorundasın. Veteriner ne dedi biliyor musun bu dobu ya? Bu dedi yetişkin bir neredeyse yetişkin bir çocuk kadar dedi. Yetişkin bir insan kadar dedi. Damak tadı gelişmiş bunun dedi. Oo dedim yani. Hocam dedim benden bunun yemediğim iş yok ki.",
+    "kanal_url": "https://kick.com/hype",
+    "klip_baslangic_sn": 6780.09,
+    "klip_bitis_sn": 6818.62,
+    "vod_url": "https://kick.com/hype/videos/01a26eec-8cb0-74ca-8d05-44af332fb664",
+    "yayin_tarihi": "2026-12-13"
+   },
+   "metin": {
+    "aciklama": "Veteriner köpeğin damak tadının geliştiğini söylemiş.\nKaynak: https://kick.com/hype\nKomixsi",
+    "baslik": "Hype Dobby'nin diyetini anlatıyor",
+    "etiketler": [
+     "#Hype",
+     "#Kick",
+     "#PUBGMobile",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "6e89abe404fa9f4e5ffc43b584779d60e01958330290468846602491806f63be",
+    "otomatik": true,
+    "ozet": "395463101c032defef547321938c60ec3b395eb6fe99645239ec4fb27ed4c9c0",
+    "zaman": "2026-12-13T17:50:08Z"
+   },
+   "otomatik": true,
+   "oyun": "PUBG Mobile",
+   "paket": "cikti/hype-20261213-01a26eec/klip-03.json",
+   "sure": 38.53,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-13",
+   "yayinci": "Hype",
+   "yayinda": {
+    "kapak": "klip-hype-20261213-01a26eec-klip-03-kapak.jpg",
+    "mp4_1080": "klip-hype-20261213-01a26eec-klip-03-1080.mp4",
+    "mp4_540": "klip-hype-20261213-01a26eec-klip-03-540.mp4",
+    "mp4_720": "klip-hype-20261213-01a26eec-klip-03-720.mp4",
+    "sure": 38.53,
+    "yuklenen_ozet": "395463101c032defef547321938c60ec3b395eb6fe99645239ec4fb27ed4c9c0",
+    "zaman": "2026-12-13T17:51:45Z"
+   }
+  },
   "jahrein-20261116-82e22279-klip-02": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/jahrein",
