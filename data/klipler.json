@@ -2327,6 +2327,546 @@
    "paket": "cikti/eraycan-20261211-AqsRa8OM/klip-03.json",
    "tur": "klip"
   },
+  "eraycan-20261212-01a26b26-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 38,
+     "medyan_yuz_alani": 0.012821,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "e65658ad3567dcf59fba457481d9ed1b4685badd0a1a8e5ea5f603355e480459",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 38
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "gpt",
+      "inkling",
+      "nemotron"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 4,
+     "imza": "0070af61c33d2c43588730ae488519e2ba9569c8fab037832ba1ef1dd29ac33c",
+     "neden": "komedi_puani_dusuk",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "inkling",
+       "alinti": "Asıl deli benim ya.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1252.02,
+       "gerekce": "Paranoyakça herkesi kovma ve 'deli mi oluyorum' sorusuna 'asıl deli benim' öz-farkındalığı hafif gülümseten bir an; ancak 'Tümel abi' iç şaka sayılmaz, çoğu bağırma ve sıradan sohbet, net bir sürpriz/twist yok. Bağlamsız izleyiciye açık ama güçlü bir kurulum-sonuç yapısı değil.",
+       "kanitli": true,
+       "kurulum_alintisi": "Herkes Herkes çıksın lan buradan.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1243.22,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 105.3
+      },
+      {
+       "aile": "claude",
+       "alinti": "Asıl deli benim ya.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1252.02,
+       "gerekce": "Kurulum 'Çıkın lan bana' ile ilk 3 saniyede başlıyor ve paranoya temasını açıyor. Esprinin çekirdeği 'Deli mi oluyorum oğlum ben ya?' sorusuna 'Asıl deli benim ya.' diye verilen kendini küçümseyen yanıt; bağlam bilmeyen izleyici için de anlaşılır. Ancak kurulumun asıl dayanağı (paranoya/deli sorusu) ilk 3 saniyede tam değil, 1249 civarında ortaya çıkıyor. 'Amunakoyim Tümel abi gibi oldum ya şeyde gibi.' cümlesi anlaşılmaz, 'Oğlum sen hastasın / Sen zaten delisin / Neyse bir normal değilsin' zinciri hafif bir ek espri, 'Bir rest atalım yayınımıza' ise komik değil. Güçlü bir gülümseme anı var ama 7 için yeterince temiz kurulmuş değil.",
+       "kanitli": true,
+       "kurulum_alintisi": "Çıkın lan bana.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1242.36,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 16.0
+      },
+      {
+       "aile": "gpt",
+       "alinti": "Asıl deli benim ya.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1252.02,
+       "gerekce": "Konuşma ağırlıkla tepki ve iç bağlama dayanıyor; bağımsız, net bir komik sonuç yok.",
+       "kanitli": true,
+       "kurulum_alintisi": "Herkes Herkes çıksın lan buradan.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1243.22,
+       "model": "codex/gpt-6.1-terra",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 5.2
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Ben paranoyak oldum.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1245.62,
+       "gerekce": "Sözler yalnız tepki ve teknik konuşma içeriyor; bağlam bilmeyen izleyiciye açık, kendi başına komik bir kurulum ve net sonuç yok.",
+       "kanitli": true,
+       "kurulum_alintisi": "Çıkın lan bana.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1242.36,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 1.6
+      },
+      {
+       "aile": "kimi",
+       "alinti": "Sen zaten delisin.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1254.48,
+       "gerekce": "Delilik üzerine karşılıklı takılma hafif bir karşılık içerse de asıl kurulum kesitin ilk üç saniyesinden sonra geliyor. Bağlam bilmeyen izleyici için bağımsız ve net bir komedi sonucu oluşmuyor; ağırlık bağırma ile tepki diyaloğunda.",
+       "kanitli": false,
+       "kurulum_alintisi": "Deli mi oluyorum oğlum ben ya?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1249.6,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 106.3
+      },
+      {
+       "aile": "step",
+       "hata": "python.exe (1): NVIDIA HTTP 400: {\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id 'd64c848d-0a4b-400a-b780-75d603c6bc3a': DEGRADED function cannot be invoked\"}",
+       "kanitli": false,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "cagri_hatasi",
+       "onay": false
+      }
+     ],
+     "puan": 3.5,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 1242.36,
+       "bit": 1243.12,
+       "metin": "Çıkın lan bana."
+      },
+      {
+       "bas": 1243.22,
+       "bit": 1245.5,
+       "metin": "Herkes Herkes çıksın lan buradan."
+      },
+      {
+       "bas": 1245.62,
+       "bit": 1246.68,
+       "metin": "Ben paranoyak oldum."
+      },
+      {
+       "bas": 1247.58,
+       "bit": 1249.48,
+       "metin": "Amunakoyim Tümel abi gibi oldum ya şeyde gibi."
+      },
+      {
+       "bas": 1249.6,
+       "bit": 1250.78,
+       "metin": "Deli mi oluyorum oğlum ben ya?"
+      },
+      {
+       "bas": 1251.06,
+       "bit": 1251.94,
+       "metin": "Abi demeyelim ya."
+      },
+      {
+       "bas": 1252.02,
+       "bit": 1252.94,
+       "metin": "Asıl deli benim ya."
+      },
+      {
+       "bas": 1253.08,
+       "bit": 1253.6,
+       "metin": "Ya çıkın ya."
+      },
+      {
+       "bas": 1253.76,
+       "bit": 1254.36,
+       "metin": "Oğlum sen hastasın."
+      },
+      {
+       "bas": 1254.48,
+       "bit": 1255.34,
+       "metin": "Sen zaten delisin."
+      },
+      {
+       "bas": 1257.12,
+       "bit": 1258.64,
+       "metin": "Neyse bir normal değilsin."
+      },
+      {
+       "bas": 1259.06,
+       "bit": 1260.62,
+       "metin": "Bir rest atalım yayınımıza."
+      }
+     ],
+     "dokum_metni": "Çıkın lan bana. Herkes Herkes çıksın lan buradan. Ben paranoyak oldum. Amunakoyim Tümel abi gibi oldum ya şeyde gibi. Deli mi oluyorum oğlum ben ya? Abi demeyelim ya. Asıl deli benim ya. Ya çıkın ya. Oğlum sen hastasın. Sen zaten delisin. Neyse bir normal değilsin. Bir rest atalım yayınımıza.",
+     "klip_baslangic_sn": 1242.01,
+     "klip_bitis_sn": 1260.97
+    },
+    "neden": "komedi_puani_dusuk",
+    "onay": false,
+    "paket_imza": "0070af61c33d2c43588730ae488519e2ba9569c8fab037832ba1ef1dd29ac33c",
+    "puan": 50.365,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "komedi_puani_dusuk",
+    "zaman": "2026-12-13T05:50:04Z"
+   },
+   "paket": "cikti/eraycan-20261212-01a26b26/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261212-01a26b26-klip-02": {
+   "hesap": "klip",
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 76,
+     "medyan_yuz_alani": 0.015615,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "fbde09f7381c4e4e0f7a1013df207398e17566d25bb0d1b977bdea4d13f47582",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 76
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "gpt"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 2,
+     "imza": "49359af677a2bd946c8c03bbc1a78f36bfffa528328a2d0fc5e9fb3d071f88d3",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15000,\"limit\":15000}}",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "inkling",
+       "hata": "python.exe: 240 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "claude",
+       "alinti": "sıcak hava dalgası, bilgisayar aşırı ısınıyor, elektrik kesin herkes tekrar bisiklete koşuyor.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 8294.22,
+       "gerekce": "Kurulum kesitin ilk cümlesinde, 8253.12 saniyesinde başlıyor. Ardından pedal ile elektrik üretme sahnesi (8260.64) gelip sonda bisiklete dönüşle geri çağrılıyor. 144p yayından 8K yayına, veri merkezinden tek bilgisayara ve sıcak hava dalgasına kadar artan abartı zinciri net bir sonuca bağlanıyor: elektrik kesiliyor ve herkes bisiklete dönüyor. Bağlam bilmeyen izleyici de sonucu anlar. Zayıf yanlar: 'Streamer Live' referansı ve PZM ismi bağlam gerektiriyor, ara cümleler biraz uzun ve espri tek bir vuruşta değil zincirle kuruluyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "ekip olarak dünyanın en büyük yayını yapmaya çalışıyorsunuz.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 8253.12,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 7,
+       "sure_sn": 16.0
+      },
+      {
+       "aile": "gpt",
+       "alinti": "sıcak hava dalgası, bilgisayar aşırı ısınıyor, elektrik kesin herkes tekrar bisiklete koşuyor.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 8294.22,
+       "gerekce": "Kurulum ilk üç saniyede başlıyor; ancak anlatım çoğunlukla oyun mekaniğini açıklıyor ve net bir espri sonucu oluşturmuyor. Kaynak: Cio'nun dökümü.",
+       "kanitli": true,
+       "kurulum_alintisi": "ekip olarak dünyanın en büyük yayını yapmaya çalışıyorsunuz.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 8253.12,
+       "model": "codex/gpt-6.1-terra",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 5.2
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Oğlum mantıklar hep güzel var.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 8263.4,
+       "gerekce": "İçerik, bir oyun mekaniğini anlatır ve buna 'mantıklı' diyerek yorum yapar. Ancak bu, bir espri değil, yalnızca bir yorumdur. Kurulum ve sonuç ilişkisi zayıftır; bağlam bilmeyen izleyici için açık bir komik kurulum ve net sonuç yoktur. Tepki veya teknik konuşma kategorisine girer.",
+       "kanitli": false,
+       "kurulum_alintisi": "Biraz pedal çevirerek elektrik üretiyor.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 8260.64,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 3.0
+      }
+     ],
+     "puan": 4.5,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 8253.12,
+       "bit": 8256.06,
+       "metin": "ekip olarak dünyanın en büyük yayını yapmaya çalışıyorsunuz."
+      },
+      {
+       "bas": 8256.16,
+       "bit": 8258.26,
+       "metin": "Ancak elektriğiniz yok, internetiniz yok, paranız yok."
+      },
+      {
+       "bas": 8258.98,
+       "bit": 8259.2,
+       "metin": "Bak."
+      },
+      {
+       "bas": 8260.64,
+       "bit": 8262.88,
+       "metin": "Biraz pedal çevirerek elektrik üretiyor."
+      },
+      {
+       "bas": 8263.4,
+       "bit": 8264.9,
+       "metin": "Oğlum mantıklar hep güzel var."
+      },
+      {
+       "bas": 8265.12,
+       "bit": 8266.8,
+       "metin": "Mantıklı sunuyor ha PZM Inc."
+      },
+      {
+       "bas": 8268.58,
+       "bit": 8273.4,
+       "metin": "Diyor ki, biriniz pedal çevirken elektrik üretiyor, biriniz anteni çevirerek internet çekmeye çalışıyor."
+      },
+      {
+       "bas": 8273.48,
+       "bit": 8276.42,
+       "metin": "Biriniz bilgisayar ventilatörü soğutuyor, biriniz yayın yaparak izleyici topluyor."
+      },
+      {
+       "bas": 8276.9,
+       "bit": 8277.94,
+       "metin": "Bu şeye benziyor bu arada."
+      },
+      {
+       "bas": 8278.06,
+       "bit": 8279.22,
+       "metin": "Streamer Live gibi birazcık."
+      },
+      {
+       "bas": 8279.4,
+       "bit": 8279.94,
+       "metin": "O tarzda."
+      },
+      {
+       "bas": 8281.38,
+       "bit": 8284.22,
+       "metin": "İzleyici artıkça para kazanıyorsa ancak sisteme ihtiyaçları da artıyor."
+      },
+      {
+       "bas": 8286.28,
+       "bit": 8290.54,
+       "metin": "144p yayın, 8k yayın oyun sonu, devasa veri merkezi, tek bilgisayar,"
+      },
+      {
+       "bas": 8294.22,
+       "bit": 8297.96,
+       "metin": "sıcak hava dalgası, bilgisayar aşırı ısınıyor, elektrik kesin herkes tekrar bisiklete koşuyor."
+      }
+     ],
+     "dokum_metni": "ekip olarak dünyanın en büyük yayını yapmaya çalışıyorsunuz. Ancak elektriğiniz yok, internetiniz yok, paranız yok. Bak. Biraz pedal çevirerek elektrik üretiyor. Oğlum mantıklar hep güzel var. Mantıklı sunuyor ha PZM Inc. Diyor ki, biriniz pedal çevirken elektrik üretiyor, biriniz anteni çevirerek internet çekmeye çalışıyor. Biriniz bilgisayar ventilatörü soğutuyor, biriniz yayın yaparak izleyici topluyor. Bu şeye benziyor bu arada. Streamer Live gibi birazcık. O tarzda. İzleyici artıkça para kazanıyorsa ancak sisteme ihtiyaçları da artıyor. 144p yayın, 8k yayın oyun sonu, devasa veri merkezi, tek bilgisayar, sıcak hava dalgası, bilgisayar aşırı ısınıyor, elektrik kesin herkes tekrar bisiklete koşuyor.",
+     "klip_baslangic_sn": 8252.77,
+     "klip_bitis_sn": 8298.31
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "447ef3d2011b2829ab67941b07443964221885125c59ade9bd1a3ff9749dc752",
+    "paket_imza": "49359af677a2bd946c8c03bbc1a78f36bfffa528328a2d0fc5e9fb3d071f88d3",
+    "puan": 29.25,
+    "surum": 1
+   },
+   "kanal_url": "https://kick.com/eray",
+   "kaynak": {
+    "dokum_metni": "ekip olarak dünyanın en büyük yayını yapmaya çalışıyorsunuz. Ancak elektriğiniz yok, internetiniz yok, paranız yok. Bak. Biraz pedal çevirerek elektrik üretiyor. Oğlum mantıklar hep güzel var. Mantıklı sunuyor ha PZM Inc. Diyor ki, biriniz pedal çevirken elektrik üretiyor, biriniz anteni çevirerek internet çekmeye çalışıyor. Biriniz bilgisayar ventilatörü soğutuyor, biriniz yayın yaparak izleyici topluyor. Bu şeye benziyor bu arada. Streamer Live gibi birazcık. O tarzda. İzleyici artıkça para kazanıyorsa ancak sisteme ihtiyaçları da artıyor. 144p yayın, 8k yayın oyun sonu, devasa veri merkezi, tek bilgisayar, sıcak hava dalgası, bilgisayar aşırı ısınıyor, elektrik kesin herkes tekrar bisiklete koşuyor.",
+    "kanal_url": "https://kick.com/eray",
+    "klip_baslangic_sn": 8252.77,
+    "klip_bitis_sn": 8298.31,
+    "vod_url": "https://kick.com/eray/videos/01a26b26-ce38-7fe8-8a6c-b7a57ad5c069",
+    "yayin_tarihi": "2026-12-12"
+   },
+   "metin": {
+    "aciklama": "Yapay zeka yayın ekibinin elektrik ve internet durumunu eleştiriyor.\nKaynak: https://kick.com/eray\nKomixsi",
+    "baslik": "Eray bisikletle yayın senaryosu anlatıyor",
+    "etiketler": [
+     "#Eray",
+     "#Kick",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "4f69155cb113f122aeb7e3b7c584d837d3600eb1f8a7941b7030c21c5b048757",
+    "otomatik": true,
+    "ozet": "447ef3d2011b2829ab67941b07443964221885125c59ade9bd1a3ff9749dc752",
+    "zaman": "2026-12-13T05:54:08Z"
+   },
+   "otomatik": true,
+   "oyun": "",
+   "paket": "cikti/eraycan-20261212-01a26b26/klip-02.json",
+   "sure": 38.23,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-12",
+   "yayinci": "Eraycan",
+   "yayinda": {
+    "kapak": "klip-eraycan-20261212-01a26b26-klip-02-kapak.jpg",
+    "mp4_1080": "klip-eraycan-20261212-01a26b26-klip-02-1080.mp4",
+    "mp4_540": "klip-eraycan-20261212-01a26b26-klip-02-540.mp4",
+    "mp4_720": "klip-eraycan-20261212-01a26b26-klip-02-720.mp4",
+    "sure": 38.23,
+    "yuklenen_ozet": "447ef3d2011b2829ab67941b07443964221885125c59ade9bd1a3ff9749dc752",
+    "zaman": "2026-12-13T05:54:28Z"
+   }
+  },
+  "eraycan-20261212-01a26b26-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: yuz_ortada)",
+     "duzen": "tek",
+     "duzen_nedeni": "yuz_ortada",
+     "kare": 82,
+     "medyan_yuz_alani": 0.010558,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "a300f03a27212ec150f66d2f4f4898796ba1a15de66c5fb41d4f3619ce4a32ef",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.926829,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 82
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 27886.14,
+       "bit": 27890.96,
+       "metin": "İki sene önce bir günde seksen bin TL para harcadım."
+      },
+      {
+       "bas": 27891.12,
+       "bit": 27892.32,
+       "metin": "İki sene öncenin?"
+      },
+      {
+       "bas": 27892.78,
+       "bit": 27893.84,
+       "metin": "Evet, dürüst."
+      },
+      {
+       "bas": 27894.7,
+       "bit": 27895.78,
+       "metin": "Ne yaptın ya?"
+      },
+      {
+       "bas": 27898.84,
+       "bit": 27899.92,
+       "metin": "Hatunla yedin parayı."
+      },
+      {
+       "bas": 27902.66,
+       "bit": 27903.44,
+       "metin": "Nasıl yedin baba?"
+      },
+      {
+       "bas": 27903.84,
+       "bit": 27904.78,
+       "metin": "Ne yediniz belki?"
+      },
+      {
+       "bas": 27905.7,
+       "bit": 27908.48,
+       "metin": "Orta köyde klub'a gittim, loja kiraladım."
+      },
+      {
+       "bas": 27908.94,
+       "bit": 27910.68,
+       "metin": "Bir şampanya geldi, öbür şampanya gitti."
+      },
+      {
+       "bas": 27910.8,
+       "bit": 27912.24,
+       "metin": "Bir şampanya geldi, öbür şampanya gitti."
+      },
+      {
+       "bas": 27912.36,
+       "bit": 27922.68,
+       "metin": "Whiskey, konfetiler patlatmalar, yanarlı dönerli maytaplar yaktırmalar falan derken cebimde sadece bir geri dönüş yol parası kaldı."
+      },
+      {
+       "bas": 27922.68,
+       "bit": 27927.6,
+       "metin": "Hatun'la zaten kulübün tuvaletinde siktim zaten."
+      },
+      {
+       "bas": 27927.8,
+       "bit": 27928.26,
+       "metin": "Sıkıntı yok."
+      },
+      {
+       "bas": 27931.82,
+       "bit": 27933.76,
+       "metin": "Oten parası da bedavaya geldi zaten."
+      }
+     ],
+     "dokum_metni": "İki sene önce bir günde seksen bin TL para harcadım. İki sene öncenin? Evet, dürüst. Ne yaptın ya? Hatunla yedin parayı. Nasıl yedin baba? Ne yediniz belki? Orta köyde klub'a gittim, loja kiraladım. Bir şampanya geldi, öbür şampanya gitti. Bir şampanya geldi, öbür şampanya gitti. Whiskey, konfetiler patlatmalar, yanarlı dönerli maytaplar yaktırmalar falan derken cebimde sadece bir geri dönüş yol parası kaldı. Hatun'la zaten kulübün tuvaletinde siktim zaten. Sıkıntı yok. Oten parası da bedavaya geldi zaten.",
+     "klip_baslangic_sn": 27885.79,
+     "klip_bitis_sn": 27934.11
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "d29caf583b29799ae4ee97ed913f40cd0c40ac63ff4abebb30fca6bd767b0fa2",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-13T05:54:08Z"
+   },
+   "paket": "cikti/eraycan-20261212-01a26b26/klip-03.json",
+   "tur": "klip"
+  },
   "hype-20261118-bb86dc1f-klip-01": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/hype",
