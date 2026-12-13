@@ -1,5 +1,5 @@
 {
- "guncel": "2026-12-12T19:54:26Z",
+ "guncel": "2026-12-13T19:18:40Z",
  "kaynak": "https://www.cheapshark.com",
  "magazalar": [
   {
@@ -796,7 +796,7 @@
    "steamRatingPercent": 93,
    "steamAppID": "7670",
    "releaseDate": 1187654400,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/7670/capsule_231x87.jpg?t=1730172622",
    "enDusuk": 3.5
   },
@@ -813,7 +813,7 @@
    "steamRatingPercent": 92,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://images.greenmangaming.com/ac189c727a6841728b830a6cb60bc9e1/6d1f9fd5e59943f69f879bcbd27b0041.jpg",
    "enDusuk": 5.69
   },
@@ -830,7 +830,7 @@
    "steamRatingPercent": 83,
    "steamAppID": "2610650",
    "releaseDate": 1769644800,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2610650/57a9f10795c7e7c439c8bc57c3bddcdfa91d9bbc/capsule_231x87.jpg?t=1789141970",
    "enDusuk": 1.58
   },
@@ -847,7 +847,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://images.greenmangaming.com/e6797d37de1243a1a79b5fede824bda3/da9b336eecab4f57b33543893d426051.jpg",
    "enDusuk": 8.8
   }
