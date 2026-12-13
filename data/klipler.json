@@ -2868,6 +2868,522 @@
    "paket": "cikti/eraycan-20261212-01a26b26/klip-03.json",
    "tur": "klip"
   },
+  "eraycan-20261213-Wef-oA5N-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 45,
+     "medyan_yuz_alani": 0.012661,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "fd4d3668262fa98676800ac5b8a6afa7797ce757c3148f37c72ba7ace6104c90",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 45
+    },
+    "juri": {
+     "aileler": [
+      "nemotron"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 1,
+     "imza": "79b918dcdcb02599574b17076cf0c4a3ea6c7393547e3dc3dd0a6c2be29428cf",
+     "neden": "juri_yetersiz",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "kimi",
+       "alinti": "E kör.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2611.75,
+       "gerekce": "Göremediğini söyleyen oyuncuya verilen kısa bir tepki var; ancak oyun bağlamından bağımsız, kendi başına komik bir kurulum ve net sonuç oluşmuyor. Kurulum niteliğindeki söz de kesitin ilk üç saniyesinde başlamıyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Oğlum yemin ederim görmüyorum ya, yemin ederim görmüyorum ya.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2607.85,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 121.6
+      },
+      {
+       "aile": "step",
+       "alinti": "",
+       "espri_sn": 0,
+       "gerekce": "Dökümde bağlamdan kopuk, parçalı konuşmalar ve tepkiler hakim. Net bir kurulum ve sonuç yok. 'E kör' gibi ifadeler bağlam bilmeden anlamsız kalıyor. Komedi unsuru yok.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 93.4
+      },
+      {
+       "aile": "claude",
+       "alinti": "E kör.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2611.75,
+       "gerekce": "Espri 'görmüyorum' tekrarının 'E kör.' ile bozulmasında: kısa, net ve bağlam bilmeyen izleyicinin de anlayabileceği bir karşılık. Ama kurulum kesitin ilk 3 saniyesinde başlamıyor; ilk üç saniye (2590.2-2593.2) 'Beyler, arkadaşlar' ve 'Erayiz' gibi bağlamsız selamlaşma. Olay ('bu sayılmaz' itirazı) ancak 2603 civarında netleşiyor ve Sercan/Erayiz gibi bilinmeyen isimlere dayanıyor. Bu yüzden 7+ yerine 5.",
+       "kanitli": false,
+       "kurulum_alintisi": "Oğlum yemin ederim görmüyorum ya, yemin ederim görmüyorum ya.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2607.85,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 5,
+       "sure_sn": 15.2
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Oğlum yemin ederim görmüyorum ya, yemin ederim görmüyorum ya.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2607.85,
+       "gerekce": "Dökümde net bir komedi kurulumu ve sonuç yok; yalnız tepki ve teknik konuşma var.",
+       "kanitli": true,
+       "kurulum_alintisi": "Beyler, arkadaşlar.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2590.55,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 2.0
+      },
+      {
+       "aile": "inkling",
+       "hata": "python.exe: 240 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "cagri_hatasi",
+       "onay": false
+      }
+     ],
+     "puan": 2,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 2590.55,
+       "bit": 2591.93,
+       "metin": "Beyler, arkadaşlar."
+      },
+      {
+       "bas": 2593.13,
+       "bit": 2593.61,
+       "metin": "Erayiz."
+      },
+      {
+       "bas": 2593.63,
+       "bit": 2595.05,
+       "metin": "O, o."
+      },
+      {
+       "bas": 2595.97,
+       "bit": 2597.61,
+       "metin": "Abi adam renk..."
+      },
+      {
+       "bas": 2600.09,
+       "bit": 2602.31,
+       "metin": "Sercan, Sercan, Sercan, Sercan!"
+      },
+      {
+       "bas": 2603.61,
+       "bit": 2606.15,
+       "metin": "Kanka bu sayılmaz canına koyayım ya."
+      },
+      {
+       "bas": 2607.85,
+       "bit": 2610.91,
+       "metin": "Oğlum yemin ederim görmüyorum ya, yemin ederim görmüyorum ya."
+      },
+      {
+       "bas": 2611.75,
+       "bit": 2612.27,
+       "metin": "E kör."
+      }
+     ],
+     "dokum_metni": "Beyler, arkadaşlar. Erayiz. O, o. Abi adam renk... Sercan, Sercan, Sercan, Sercan! Kanka bu sayılmaz canına koyayım ya. Oğlum yemin ederim görmüyorum ya, yemin ederim görmüyorum ya. E kör.",
+     "klip_baslangic_sn": 2590.2,
+     "klip_bitis_sn": 2612.62
+    },
+    "neden": "juri_yetersiz",
+    "onay": false,
+    "paket_imza": "79b918dcdcb02599574b17076cf0c4a3ea6c7393547e3dc3dd0a6c2be29428cf",
+    "puan": 34.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "juri_yetersiz",
+    "zaman": "2026-12-13T16:34:44Z"
+   },
+   "paket": "cikti/eraycan-20261213-Wef-oA5N/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261213-Wef-oA5N-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 46,
+     "medyan_yuz_alani": 0.012303,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "f8ffc55be3e1b3ee6e9062f9bc410ecd4c143124fc657072f381b607bfaf8dfa",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 46
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "nemotron",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 3,
+     "imza": "02306908ad68240d08c494c7bb1defc21e7dbe4da8a22aa68b8b7260afdbc6c5",
+     "neden": "komedi_puani_dusuk",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "kimi",
+       "alinti": "Kanka kaybedersen biz bir şey kaybetmeyizsen Ömer'e kaybetmiş olursun öyle düşün.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2715.47,
+       "gerekce": "Espri adayı kurulumdan bağımsız anlaşılmıyor; Ömer bağlamı açıklanmıyor ve sonuç yalnızca oyun tepkileriyle bitiyor. Ayrıca kurulum kesitin ilk 3 saniyesinde değil, 2709.41'de başlıyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Kaybeden amona koyarım.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2709.41,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 91.4
+      },
+      {
+       "aile": "step",
+       "alinti": "Ömer aldı bu arada ciddiyle aldı Ömer.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2719.15,
+       "gerekce": "Oyun içi diyalog, argo ve tepkilerden oluşuyor; bağlamı olmayan izleyici için anlaşılır, bağımsız komik bir kurulum ve net sonuç sunmuyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Göz göre göre düşer anladın mı?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2700.89,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 97.4
+      },
+      {
+       "aile": "claude",
+       "alinti": "Kanka kaybedersen biz bir şey kaybetmeyizsen Ömer'e kaybetmiş olursun öyle düşün.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2715.47,
+       "gerekce": "Bahis mantığının ters çevrilmesi ('kaybedersen Ömer'e kaybetmiş olursun') hafif komik bir an. Ömer'in ciddiye alması küçük bir ek gülümseme. Bağlam bilinmeyen izleyici için kurulum net değil ('göz göre göre düşer' ne demek belli değil), bu yüzden 6 değil 5.",
+       "kanitli": true,
+       "kurulum_alintisi": "Göz göre göre düşer anladın mı?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2700.89,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 12.5
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Kanka kaybedersen biz bir şey kaybetmeyizsen Ömer'e kaybetmiş olursun öyle düşün.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2715.47,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor ancak kesitte net bir komik kurulum ve sonuç yok. Sözler sıradan oyun/tepki seviyesinde; bağımsız izleyiciye açık bir espri taşıyamaz.",
+       "kanitli": true,
+       "kurulum_alintisi": "Göz göre göre düşer anladın mı?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2700.89,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 2.1
+      }
+     ],
+     "puan": 2,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 2700.89,
+       "bit": 2702.57,
+       "metin": "Göz göre göre düşer anladın mı?"
+      },
+      {
+       "bas": 2702.71,
+       "bit": 2703.21,
+       "metin": "Hani şey..."
+      },
+      {
+       "bas": 2703.21,
+       "bit": 2705.21,
+       "metin": "Gitti yani düşmek istiyordu ya."
+      },
+      {
+       "bas": 2705.79,
+       "bit": 2706.95,
+       "metin": "Ya oğlum bekle."
+      },
+      {
+       "bas": 2709.41,
+       "bit": 2710.65,
+       "metin": "Kaybeden amona koyarım."
+      },
+      {
+       "bas": 2711.27,
+       "bit": 2712.05,
+       "metin": "Niye oğlum ne olacak ki?"
+      },
+      {
+       "bas": 2712.81,
+       "bit": 2713.69,
+       "metin": "Nasıl ne olacak ya?"
+      },
+      {
+       "bas": 2715.47,
+       "bit": 2718.97,
+       "metin": "Kanka kaybedersen biz bir şey kaybetmeyizsen Ömer'e kaybetmiş olursun öyle düşün."
+      },
+      {
+       "bas": 2719.15,
+       "bit": 2720.73,
+       "metin": "Ömer aldı bu arada ciddiyle aldı Ömer."
+      },
+      {
+       "bas": 2721.29,
+       "bit": 2722.09,
+       "metin": "Oo harbi alıyor lan."
+      },
+      {
+       "bas": 2722.15,
+       "bit": 2723.11,
+       "metin": "Harbi aldı."
+      }
+     ],
+     "dokum_metni": "Göz göre göre düşer anladın mı? Hani şey... Gitti yani düşmek istiyordu ya. Ya oğlum bekle. Kaybeden amona koyarım. Niye oğlum ne olacak ki? Nasıl ne olacak ya? Kanka kaybedersen biz bir şey kaybetmeyizsen Ömer'e kaybetmiş olursun öyle düşün. Ömer aldı bu arada ciddiyle aldı Ömer. Oo harbi alıyor lan. Harbi aldı.",
+     "klip_baslangic_sn": 2700.54,
+     "klip_bitis_sn": 2723.46
+    },
+    "neden": "komedi_puani_dusuk",
+    "onay": false,
+    "paket_imza": "02306908ad68240d08c494c7bb1defc21e7dbe4da8a22aa68b8b7260afdbc6c5",
+    "puan": 30.5,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "komedi_puani_dusuk",
+    "zaman": "2026-12-13T16:36:23Z"
+   },
+   "paket": "cikti/eraycan-20261213-Wef-oA5N/klip-02.json",
+   "tur": "klip"
+  },
+  "eraycan-20261213-Wef-oA5N-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 55,
+     "medyan_yuz_alani": 0.012364,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "e0c5f2f3cb7cded0c3b73e8e7208932acd489cddac1973c14c2a0f457ca40549",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 55
+    },
+    "juri": {
+     "aileler": [
+      "claude"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 1,
+     "imza": "6e9c0e23c8f50f543ee35e4a06f70d8ce645ee8e25f470828b697fd5422f2a31",
+     "neden": "juri_yetersiz",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "step",
+       "hata": "python.exe (1): NVIDIA çağrısı başarısız: NVIDIA çıktısı token sınırında kesildi",
+       "kanitli": false,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15000,\"limit\":15000}}",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "claude",
+       "alinti": "Ben sonuncu değilim.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3032.91,
+       "gerekce": "Sıralamadaki sonuncu-üçüncü geçişi kurulumla anlaşılır ve espri kesit içinde. Ama espri yalnız bir oyun sıralamasına bağlı, bağlamsız izleyiciye tam çalışmıyor. Ayrıca 'Ananı sikir' gibi küfür ve 'Ha yıldızlar verdi' gibi dağınık sözler komik yükü azaltıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "eray sonuncu eray sonuncu eray sonuncu Üçüncü olduk yaa.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3007.95,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 4,
+       "sure_sn": 12.3
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Eksi bin yedi.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3024.49,
+       "gerekce": "Kurulum ilk 3 saniyede başlamıyor ve espri yalnızca negatif bir puan (eksi bin yedi) üzerine kurulu; bağlam bilmeyen izleyiciye açık bir komik kurulum ve net sonuç yok. Diğer cümleler sıradan oyun/tepki veya hakeme göre puanı yükseltmeyen içeriklerdir.",
+       "kanitli": false,
+       "kurulum_alintisi": "Yıldızlar mı gidecek?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3022.93,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 3.0
+      }
+     ],
+     "puan": 4,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 3007.95,
+       "bit": 3015.47,
+       "metin": "eray sonuncu eray sonuncu eray sonuncu Üçüncü olduk yaa."
+      },
+      {
+       "bas": 3015.47,
+       "bit": 3016.41,
+       "metin": "Herhalde ben evim dalga aldım."
+      },
+      {
+       "bas": 3016.55,
+       "bit": 3016.91,
+       "metin": "Bir tövün."
+      },
+      {
+       "bas": 3019.03,
+       "bit": 3019.77,
+       "metin": "Abi borçlar siniyor."
+      },
+      {
+       "bas": 3019.99,
+       "bit": 3021.03,
+       "metin": "Abi bir de borçlar var."
+      },
+      {
+       "bas": 3021.61,
+       "bit": 3022.53,
+       "metin": "Öyle bir şey varmışlar."
+      },
+      {
+       "bas": 3022.93,
+       "bit": 3023.95,
+       "metin": "Yıldızlar mı gidecek?"
+      },
+      {
+       "bas": 3024.49,
+       "bit": 3025.05,
+       "metin": "Eksi bin yedi."
+      },
+      {
+       "bas": 3025.75,
+       "bit": 3026.85,
+       "metin": "Eee sıralama değişti mi?"
+      },
+      {
+       "bas": 3027.99,
+       "bit": 3028.93,
+       "metin": "Ha yıldızlar verdi."
+      },
+      {
+       "bas": 3029.17,
+       "bit": 3030.17,
+       "metin": "Utanmaz, utanmaz."
+      },
+      {
+       "bas": 3031.13,
+       "bit": 3032.25,
+       "metin": "Aa üçüncü olduk."
+      },
+      {
+       "bas": 3032.65,
+       "bit": 3032.91,
+       "metin": "Ananı sikir."
+      },
+      {
+       "bas": 3032.91,
+       "bit": 3033.91,
+       "metin": "Ben sonuncu değilim."
+      },
+      {
+       "bas": 3034.23,
+       "bit": 3034.73,
+       "metin": "Üçüncü oldu."
+      }
+     ],
+     "dokum_metni": "eray sonuncu eray sonuncu eray sonuncu Üçüncü olduk yaa. Herhalde ben evim dalga aldım. Bir tövün. Abi borçlar siniyor. Abi bir de borçlar var. Öyle bir şey varmışlar. Yıldızlar mı gidecek? Eksi bin yedi. Eee sıralama değişti mi? Ha yıldızlar verdi. Utanmaz, utanmaz. Aa üçüncü olduk. Ananı sikir. Ben sonuncu değilim. Üçüncü oldu.",
+     "klip_baslangic_sn": 3007.6,
+     "klip_bitis_sn": 3035.08
+    },
+    "neden": "juri_yetersiz",
+    "onay": false,
+    "paket_imza": "6e9c0e23c8f50f543ee35e4a06f70d8ce645ee8e25f470828b697fd5422f2a31",
+    "puan": 40.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "juri_yetersiz",
+    "zaman": "2026-12-13T16:38:42Z"
+   },
+   "paket": "cikti/eraycan-20261213-Wef-oA5N/klip-03.json",
+   "tur": "klip"
+  },
   "hype-20261118-bb86dc1f-klip-01": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/hype",
