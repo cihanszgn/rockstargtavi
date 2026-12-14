@@ -16340,6 +16340,7 @@
    "youtube": "https://www.youtube.com/shorts/MWShgYPX8-I"
   },
   "tolunay-oren-20261214-MfHJip4r-klip-02": {
+   "hesap": "klip",
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -16606,17 +16607,51 @@
     },
     "neden": "kanitli_juri",
     "onay": true,
+    "onay_ozeti": "631a3eb5b5f6e5ff51287834ca336a349a7797c8a5290e7759d9a2257b7d1ea0",
     "paket_imza": "ae0bf1ce3adeb4e98ede417cb431db9c7137380a8df79e681cd81b04cd7f3e36",
     "puan": 60.0,
     "surum": 1
    },
-   "kuyruk": {
-    "puan": 60.0,
-    "zaman": "2026-12-14T19:42:17Z"
+   "kanal_url": "https://www.youtube.com/@TolunayOren",
+   "kaynak": {
+    "dokum_metni": "Bir gün dinleneceksin eşek kas çıksın diye. Manyak mısın sen? Dinlenme diye bir şey yok oğlum. Basacaksın. Her daim basacaksın. Curse atalım. Curse. İyi bu daha hızlı oluyormuş. Bunu yapabiliriz. Diğerlerinden daha hızlı. Hayır dinlenmeli. Oğlum siz hiç hayatınızda spora gittiniz mi? benim ömrümün yarısı sporda geçti beyler. Ne anlatıyorsunuz da siz? Dinlenmeyeceksin oğlum. Kaslar bir anda gevşemeyecek anladın mı? Kas diyecek ki bu adam sporu bıraktı. He bu adam sporu bıraktı diyecek. O zaman diyecek ben şey yapmayayım diyecek yani. O zaman niye ben duruyorum ki kasım ki diyecek yani anladın mı? O yüzden bırakmayacaksın sporu. Ne sporu tam olarak? Ney ney spor hocam? Ne anlatıyorduk? Kas nereden biliyor? Oğlum kasın hafızası bile var hafızası. Beyni yok mu sanıyorsun? Adamın hafızası var mı? Sen diyorsun ki beyni yok. Kas beyni diye bir şey de var.",
+    "kanal_url": "https://www.youtube.com/@TolunayOren",
+    "klip_baslangic_sn": 2580.92,
+    "klip_bitis_sn": 2638.38,
+    "vod_url": "https://www.youtube.com/watch?v=MfHJip4rb9E",
+    "yayin_tarihi": "2026-12-14"
+   },
+   "metin": {
+    "aciklama": "Kasın hafızası ve beyni olduğunu absürt biçimde savunuyorlar.\nKaynak: https://www.youtube.com/@TolunayOren\nYayının bu anı: https://youtu.be/MfHJip4rb9E?t=2580\nKomixsi",
+    "baslik": "Tolunay kas hafızası ve spor anlatıyor",
+    "etiketler": [
+     "#Tolunay",
+     "#Youtube",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "065579893687e970e2d0a3b9f008399be75347c4637bcf326bf6605fb85fd958",
+    "otomatik": true,
+    "ozet": "631a3eb5b5f6e5ff51287834ca336a349a7797c8a5290e7759d9a2257b7d1ea0",
+    "zaman": "2026-12-14T21:01:21Z"
    },
    "otomatik": true,
+   "oyun": "",
    "paket": "cikti/tolunay-oren-20261214-MfHJip4r/klip-02.json",
-   "tur": "klip"
+   "sure": 57.47,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-14",
+   "yayinci": "Tolunay Ören",
+   "yayinda": {
+    "kapak": "klip-tolunay-oren-20261214-MfHJip4r-klip-02-kapak.jpg",
+    "mp4_1080": "klip-tolunay-oren-20261214-MfHJip4r-klip-02-1080.mp4",
+    "mp4_540": "klip-tolunay-oren-20261214-MfHJip4r-klip-02-540.mp4",
+    "mp4_720": "klip-tolunay-oren-20261214-MfHJip4r-klip-02-720.mp4",
+    "sure": 57.47,
+    "yuklenen_ozet": "631a3eb5b5f6e5ff51287834ca336a349a7797c8a5290e7759d9a2257b7d1ea0",
+    "zaman": "2026-12-14T21:02:37Z"
+   }
   },
   "tolunay-oren-20261214-MfHJip4r-klip-03": {
    "kalite": {
