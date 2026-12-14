@@ -2869,6 +2869,7 @@
    "tur": "klip"
   },
   "eraycan-20261213-01a2708e-klip-01": {
+   "hesap": "klip",
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -3019,17 +3020,51 @@
     },
     "neden": "kanitli_juri",
     "onay": true,
+    "onay_ozeti": "9ea0fe17649c8c0e02e6b1d7e4dbbe34832e2302333005232a785f9dc37b209a",
     "paket_imza": "e41514eb9e59d1bc06951fb0ee43a4e5d7cbb5603b6be5086a31780b615b0008",
     "puan": 54.84,
     "surum": 1
    },
-   "kuyruk": {
-    "puan": 54.84,
-    "zaman": "2026-12-14T09:22:38Z"
+   "kanal_url": "https://kick.com/eray",
+   "kaynak": {
+    "dokum_metni": "Selam Aleyküm selam Aleyküm selam kralım Aleyküm selam Vekir Biremeer Lig'den takım almaya çalışıyoruz Yatırımcı lazım Bize seni arabayı satıyoruz Benim arabayı satıp yenisini alıcaz evet doğru. Yok işte 150 takım yapcaz. Kanka bu teminat olarak kullanamayız arabayı. Abi vizyon yok yok valla vizyon yok. Benim arabayı kullandık ama bunu.",
+    "kanal_url": "https://kick.com/eray",
+    "klip_baslangic_sn": 3063.57,
+    "klip_bitis_sn": 3093.58,
+    "vod_url": "https://kick.com/eray/videos/01a2708e-ee28-7558-a629-594319ce91c2",
+    "yayin_tarihi": "2026-12-13"
+   },
+   "metin": {
+    "aciklama": "Kaynak: https://kick.com/eray\nKomixsi",
+    "baslik": "Eray arabasını satıp takım kurmak istediğini söylüyor",
+    "etiketler": [
+     "#Eray",
+     "#Kick",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "b7d4955646c19948ee1e956428513d784710e9a9c130c3e0e0e36d32c5806de1",
+    "otomatik": true,
+    "ozet": "9ea0fe17649c8c0e02e6b1d7e4dbbe34832e2302333005232a785f9dc37b209a",
+    "zaman": "2026-12-14T09:28:39Z"
    },
    "otomatik": true,
+   "oyun": "",
    "paket": "cikti/eraycan-20261213-01a2708e/klip-01.json",
-   "tur": "klip"
+   "sure": 29.26,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-13",
+   "yayinci": "Eraycan",
+   "yayinda": {
+    "kapak": "klip-eraycan-20261213-01a2708e-klip-01-kapak.jpg",
+    "mp4_1080": "klip-eraycan-20261213-01a2708e-klip-01-1080.mp4",
+    "mp4_540": "klip-eraycan-20261213-01a2708e-klip-01-540.mp4",
+    "mp4_720": "klip-eraycan-20261213-01a2708e-klip-01-720.mp4",
+    "sure": 29.26,
+    "yuklenen_ozet": "9ea0fe17649c8c0e02e6b1d7e4dbbe34832e2302333005232a785f9dc37b209a",
+    "zaman": "2026-12-14T09:29:11Z"
+   }
   },
   "eraycan-20261213-01a2708e-klip-02": {
    "kalite": {
