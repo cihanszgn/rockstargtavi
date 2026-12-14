@@ -2637,10 +2637,11 @@
  "path-of-exile-2-958-bin-eszamani-oyuncu-14-aralik-2026|tr|instagram|gorsel": {
   "bicim": "gorsel",
   "dil": "tr",
-  "durum": "niyet",
+  "durum": "elle_bak",
   "icerik_dili": "tr",
   "id": "path-of-exile-2-958-bin-eszamani-oyuncu-14-aralik-2026",
   "niyet_zamani": "2026-12-14T05:44:56+00:00",
+  "not": "yanıt kaybolmuş olabilir ve platformdan doğrulanamıyor; platformda gönderiye bakın, yoksa kaydı silin",
   "platform": "instagram",
   "sosyal_tur": "haber"
  },
@@ -3049,6 +3050,22 @@
   "sosyal_tur": "klip",
   "url": "https://www.youtube.com/shorts/JtqtSzUieZA",
   "zaman": "2026-12-13T03:43:06+00:00"
+ },
+ "rraenee-20261213-01a27059-klip-02|klip|youtube|short": {
+  "bicim": "short",
+  "boyut": 17287830,
+  "dil": "klip",
+  "durum": "tamam",
+  "gizli": true,
+  "hesap": "klip",
+  "id": "rraenee-20261213-01a27059-klip-02",
+  "kimlik": "0zcJPiFZGLU",
+  "niyet_zamani": "2026-12-14T05:56:42+00:00",
+  "oturum": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&upload_id=AEM5jnFYqWxqFnHTK0_r2dfqMAJUm4X3kw8zgAiTaUwPghx1UYZLpQoHgk4WRVov0ACHr6-d2LseCtJJj8vYyVHqbYXRGhQzYhZzS0dB8ePGcw",
+  "platform": "youtube",
+  "sosyal_tur": "klip",
+  "url": "https://www.youtube.com/shorts/0zcJPiFZGLU",
+  "zaman": "2026-12-14T05:56:42+00:00"
  },
  "saros-arjun-devraj-karakter-gelisimi-2026-12-04|tr|instagram|gorsel": {
   "bicim": "gorsel",
