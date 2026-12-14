@@ -1070,6 +1070,22 @@
   "url": "https://www.youtube.com/shorts/767PO5Rnmks",
   "zaman": "2026-12-13T05:59:06+00:00"
  },
+ "eraycan-20261213-01a2708e-klip-01|klip|youtube|short": {
+  "bicim": "short",
+  "boyut": 3992366,
+  "dil": "klip",
+  "durum": "tamam",
+  "gizli": true,
+  "hesap": "klip",
+  "id": "eraycan-20261213-01a2708e-klip-01",
+  "kimlik": "s5dvuUbfnxU",
+  "niyet_zamani": "2026-12-14T09:34:41+00:00",
+  "oturum": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&upload_id=AEM5jnFlABH5T-a9BXVGREMh4F5RpwE3fqqzwrK4GzG4sjduQ1zLyg-9C-Zfg7ShAWzVaVeUPDTOdMiu7W--z7H8h5F13K5BxH0bp9-wEUK_Ew",
+  "platform": "youtube",
+  "sosyal_tur": "klip",
+  "url": "https://www.youtube.com/shorts/s5dvuUbfnxU",
+  "zaman": "2026-12-14T09:34:41+00:00"
+ },
  "eraycan-20261213-01a2708e-klip-03|klip|youtube|short": {
   "bicim": "short",
   "boyut": 4228278,
