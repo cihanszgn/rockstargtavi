@@ -10385,6 +10385,455 @@
    "paket": "cikti/rraenee-20261212-01a26a8d/klip-03.json",
    "tur": "klip"
   },
+  "rraenee-20261213-01a27059-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: cok_yuz)",
+     "duzen": "tek",
+     "duzen_nedeni": "cok_yuz",
+     "kare": 36,
+     "medyan_yuz_alani": 0.003375,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "9ffdf6ccd9cf725765ee62ee684bfd4a4993cb4f8b8af559b91797825f69ff53",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.777778,
+     "surum": 2,
+     "yuz_orani": 0.972222,
+     "yuzlu_kare": 35
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 532.52,
+       "bit": 534.48,
+       "metin": "Daistanların en büyük düşmanını getirdik!"
+      },
+      {
+       "bas": 534.68,
+       "bit": 535.4,
+       "metin": "Özür dile lan!"
+      },
+      {
+       "bas": 538.66,
+       "bit": 540.08,
+       "metin": "Başlıyorum şimdi bekle!"
+      },
+      {
+       "bas": 540.44,
+       "bit": 541.24,
+       "metin": "Başlıyorum!"
+      },
+      {
+       "bas": 541.38,
+       "bit": 542.36,
+       "metin": "Sayın izleyenler!"
+      },
+      {
+       "bas": 542.52,
+       "bit": 543.66,
+       "metin": "Şimdi de söz!"
+      },
+      {
+       "bas": 545.52,
+       "bit": 547.3,
+       "metin": "Ulan Daistan ne?"
+      },
+      {
+       "bas": 547.7,
+       "bit": 548.38,
+       "metin": "Oğlum!"
+      }
+     ],
+     "dokum_metni": "Daistanların en büyük düşmanını getirdik! Özür dile lan! Başlıyorum şimdi bekle! Başlıyorum! Sayın izleyenler! Şimdi de söz! Ulan Daistan ne? Oğlum!",
+     "klip_baslangic_sn": 532.02,
+     "klip_bitis_sn": 550.02
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "23b8a5d0f44926ae9f8dea635584383439cff87390d1d982a3def643507de933",
+    "puan": 18.795,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-14T05:48:10Z"
+   },
+   "paket": "cikti/rraenee-20261213-01a27059/klip-01.json",
+   "tur": "klip"
+  },
+  "rraenee-20261213-01a27059-klip-02": {
+   "hesap": "klip",
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 85,
+     "medyan_yuz_alani": 0.014015,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "88ee594f76e518e1e54aa596a999196c25b9c3786d10a5c8b7052704638c41b5",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.929412,
+     "surum": 2,
+     "yuz_orani": 0.988235,
+     "yuzlu_kare": 84
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "inkling",
+      "kimi",
+      "nemotron",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 5,
+     "imza": "aadd7cbad14970b5e1c752d4e40945d087b3ccda241c96ccc47db95a1cb16536",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "step",
+       "alinti": "Götünüze bıçak sokamayacağız.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 771.3,
+       "gerekce": "Absürt güvenlik prosedürü hafif gülümsetse de net kurulum-sonuç yapısı zayıf; bağlam belirsiz, iç şaka ve tepki ağırlıklı. Bağlam bilmeyen izleyici için yeterince açık değil.",
+       "kanitli": true,
+       "kurulum_alintisi": "Şuradaki kızlardan birinin götünde bıçak varmış.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 758.54,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 4,
+       "sure_sn": 83.4
+      },
+      {
+       "aile": "inkling",
+       "alinti": "Götünüze bıçak sokamayacağız.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 771.3,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor ve 'götünde bıçak' absürtlüğü üzerinden ilerliyor; 'Götünüze bıçak sokamayacağız' ve 'Kızlar koridora gidin bıçakları sallayın' satırları gülümseten absürt anlar. Ancak kesitin sonundaki özür/'uruslu çocuğu' bölümü bağlamsız izleyici için dağınık ve anlaşılması zor; espri net bir final vuruşu yerine kaotik bir akışa yayılıyor. Kaba ve rastgele mizah, 7 eşiğini geçmiyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Şuradaki kızlardan birinin götünde bıçak varmış.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 758.54,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 6,
+       "sure_sn": 205.7
+      },
+      {
+       "aile": "kimi",
+       "alinti": "Götünüze bıçak sokamayacağız.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 771.3,
+       "gerekce": "Absürt bıçak iddiası ilk üç saniyede kuruluyor ve seçilen söz buna doğrudan, kaba-absürt bir karşılık veriyor. Ancak güvenlik rolü ve konuşanların ilişkisi bilinmeden olayın sonucu tam anlaşılmıyor; bağımsız ve net bir espriden çok hafif gülümseten bir diyalog.",
+       "kanitli": true,
+       "kurulum_alintisi": "Şuradaki kızlardan birinin götünde bıçak varmış.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 758.54,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 141.6
+      },
+      {
+       "aile": "claude",
+       "alinti": "Götünüze bıçak sokamayacağız.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 771.3,
+       "gerekce": "Kurulum ilk 0.35 sn içinde açık. Bıçak yanlış anlaşılması kısa sürede absürt bir güvenlik kontrolüne ve ardından 'götünüze bıçak sokamayacağız' sözüne dönüyor; bu söz kesitin en net espri anı. Ancak Hüseyin, Beğenur Bey ve güvenlik şefi sahnesi bağlam bilmeyen izleyici için biraz dağınık; sonunda tehdit ve 'uruslu çocuk' kısmı güçlü bir kapanış vermiyor. Hafif komik ve sıcak bir kaos, 7 eşiğine ulaşmıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Şuradaki kızlardan birinin götünde bıçak varmış.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 758.54,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 6,
+       "sure_sn": 14.8
+      },
+      {
+       "aile": "gpt",
+       "hata": "ps://chatgpt.com/settings/usage to purchase more credits or try again at 11:39 AM.\"}\n{\"type\":\"turn.failed\",\"error\":{\"message\":\"You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 11:39 AM.\"}}",
+       "kanitli": false,
+       "model": "codex/gpt-6.1-terra",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Geri zekalı güvenlik anlamıyor mu fırça kafa?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 772.66,
+       "gerekce": "İçeriğin bir kısmı saldırgan ve hakarete dayanıyor; komedi yapısı zayıf. Kurulum ilk 3 saniyede başlıyor ancak net bir espri ve sonuç oluşturmuyor. Sözler yalnız tepki ve teknik tartışma niteliğinde olduğu için 0-3 aralığında kalıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Şuradaki kızlardan birinin götünde bıçak varmış.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 758.54,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 2.0
+      }
+     ],
+     "puan": 5,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 758.54,
+       "bit": 761.0,
+       "metin": "Şuradaki kızlardan birinin götünde bıçak varmış."
+      },
+      {
+       "bas": 761.1,
+       "bit": 761.9,
+       "metin": "Dikkat et ha öyle bir duyuyor."
+      },
+      {
+       "bas": 761.9,
+       "bit": 763.12,
+       "metin": "Ha her şey burada başladı."
+      },
+      {
+       "bas": 763.12,
+       "bit": 763.64,
+       "metin": "her şeyi."
+      },
+      {
+       "bas": 765.72,
+       "bit": 768.14,
+       "metin": "Hüseyin götünde bıçak var dedin bana."
+      },
+      {
+       "bas": 768.38,
+       "bit": 768.58,
+       "metin": "Evet."
+      },
+      {
+       "bas": 769.22,
+       "bit": 770.58,
+       "metin": "Bak işte bıçaklar var dedin efendim."
+      },
+      {
+       "bas": 771.3,
+       "bit": 772.48,
+       "metin": "Götünüze bıçak sokamayacağız."
+      },
+      {
+       "bas": 772.66,
+       "bit": 774.58,
+       "metin": "Geri zekalı güvenlik anlamıyor mu fırça kafa?"
+      },
+      {
+       "bas": 775.66,
+       "bit": 776.3,
+       "metin": "Hüseyin!"
+      },
+      {
+       "bas": 778.3,
+       "bit": 781.1,
+       "metin": "Kızlar koridora gidin bıçakları sallayın kızlar."
+      },
+      {
+       "bas": 781.4,
+       "bit": 782.1,
+       "metin": "Hüseyin ne oldu?"
+      },
+      {
+       "bas": 782.16,
+       "bit": 782.92,
+       "metin": "Sevgili Beğenur Bey."
+      },
+      {
+       "bas": 783.14,
+       "bit": 783.66,
+       "metin": "Buyurun beyefendi."
+      },
+      {
+       "bas": 783.84,
+       "bit": 784.26,
+       "metin": "Buyurun."
+      },
+      {
+       "bas": 784.26,
+       "bit": 786.88,
+       "metin": "Güvenlik şefi güvenlik şefi beni dövmekle tehdit etti."
+      },
+      {
+       "bas": 787.3,
+       "bit": 793.04,
+       "metin": "Herkesin huzurunda sana küfür ettiğim için özür diliyorum."
+      },
+      {
+       "bas": 793.12,
+       "bit": 797.34,
+       "metin": "Üstüne ekleyip senin tamamıyla bir uruslu çocuğu olduğunu söyledi."
+      }
+     ],
+     "dokum_metni": "Şuradaki kızlardan birinin götünde bıçak varmış. Dikkat et ha öyle bir duyuyor. Ha her şey burada başladı. her şeyi. Hüseyin götünde bıçak var dedin bana. Evet. Bak işte bıçaklar var dedin efendim. Götünüze bıçak sokamayacağız. Geri zekalı güvenlik anlamıyor mu fırça kafa? Hüseyin! Kızlar koridora gidin bıçakları sallayın kızlar. Hüseyin ne oldu? Sevgili Beğenur Bey. Buyurun beyefendi. Buyurun. Güvenlik şefi güvenlik şefi beni dövmekle tehdit etti. Herkesin huzurunda sana küfür ettiğim için özür diliyorum. Üstüne ekleyip senin tamamıyla bir uruslu çocuğu olduğunu söyledi.",
+     "klip_baslangic_sn": 758.19,
+     "klip_bitis_sn": 800.5
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "6121f6daf2530361e7593c23b9d91bdd7da7946eeb4bd44bfba7e8bc3ebd0783",
+    "paket_imza": "aadd7cbad14970b5e1c752d4e40945d087b3ccda241c96ccc47db95a1cb16536",
+    "puan": 62.81,
+    "surum": 1
+   },
+   "kanal_url": "https://kick.com/rraenee",
+   "kaynak": {
+    "dokum_metni": "Şuradaki kızlardan birinin götünde bıçak varmış. Dikkat et ha öyle bir duyuyor. Ha her şey burada başladı. her şeyi. Hüseyin götünde bıçak var dedin bana. Evet. Bak işte bıçaklar var dedin efendim. Götünüze bıçak sokamayacağız. Geri zekalı güvenlik anlamıyor mu fırça kafa? Hüseyin! Kızlar koridora gidin bıçakları sallayın kızlar. Hüseyin ne oldu? Sevgili Beğenur Bey. Buyurun beyefendi. Buyurun. Güvenlik şefi güvenlik şefi beni dövmekle tehdit etti. Herkesin huzurunda sana küfür ettiğim için özür diliyorum. Üstüne ekleyip senin tamamıyla bir uruslu çocuğu olduğunu söyledi.",
+    "kanal_url": "https://kick.com/rraenee",
+    "klip_baslangic_sn": 758.19,
+    "klip_bitis_sn": 800.5,
+    "vod_url": "https://kick.com/rraenee/videos/01a27059-76a8-7b59-b23e-3fa93459073d",
+    "yayin_tarihi": "2026-12-13"
+   },
+   "metin": {
+    "aciklama": "Bıçak sözü yanlış anlaşılınca güvenlik tehdidi çıkıyor.\nKaynak: https://kick.com/rraenee\nKomixsi",
+    "baslik": "RRaenee götünde bıçak diyalogunu anlatıyor",
+    "etiketler": [
+     "#RRaenee",
+     "#Kick",
+     "#GrandTheftAutoV",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "d4dbc33c411114fe02b548e0df2ed12827952824a49209773fe54c08a5e1ac0b",
+    "otomatik": true,
+    "ozet": "6121f6daf2530361e7593c23b9d91bdd7da7946eeb4bd44bfba7e8bc3ebd0783",
+    "zaman": "2026-12-14T05:51:39Z"
+   },
+   "otomatik": true,
+   "oyun": "Grand Theft Auto V",
+   "paket": "cikti/rraenee-20261213-01a27059/klip-02.json",
+   "sure": 42.31,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-13",
+   "yayinci": "RRaenee",
+   "yayinda": {
+    "kapak": "klip-rraenee-20261213-01a27059-klip-02-kapak.jpg",
+    "mp4_1080": "klip-rraenee-20261213-01a27059-klip-02-1080.mp4",
+    "mp4_540": "klip-rraenee-20261213-01a27059-klip-02-540.mp4",
+    "mp4_720": "klip-rraenee-20261213-01a27059-klip-02-720.mp4",
+    "sure": 42.31,
+    "yuklenen_ozet": "6121f6daf2530361e7593c23b9d91bdd7da7946eeb4bd44bfba7e8bc3ebd0783",
+    "zaman": "2026-12-14T05:52:12Z"
+   }
+  },
+  "rraenee-20261213-01a27059-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: celiskili_yuz)",
+     "duzen": "tek",
+     "duzen_nedeni": "celiskili_yuz",
+     "kare": 38,
+     "medyan_yuz_alani": 0.014675,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "070b0de45849736472fff0ee777b2ba407f7f030b9a942bb0fd36537babb4a59",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.631579,
+     "surum": 2,
+     "yuz_orani": 0.894737,
+     "yuzlu_kare": 34
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 1811.63,
+       "bit": 1812.25,
+       "metin": "Ne?"
+      },
+      {
+       "bas": 1812.35,
+       "bit": 1814.43,
+       "metin": "Evet arkadaşlar, adam ölmüş."
+      },
+      {
+       "bas": 1814.87,
+       "bit": 1815.09,
+       "metin": "Ne?"
+      },
+      {
+       "bas": 1816.07,
+       "bit": 1817.87,
+       "metin": "Benim merak ettiğim bir konu var."
+      },
+      {
+       "bas": 1817.95,
+       "bit": 1819.25,
+       "metin": "Acaba kaçınız tutuklanacak?"
+      },
+      {
+       "bas": 1819.39,
+       "bit": 1820.41,
+       "metin": "Onu çok merak ediyorum."
+      },
+      {
+       "bas": 1820.41,
+       "bit": 1823.21,
+       "metin": "Arkadaşlar, adam ölmüş."
+      },
+      {
+       "bas": 1823.57,
+       "bit": 1825.29,
+       "metin": "Şimdi bana bak velet, özüm üstünde."
+      },
+      {
+       "bas": 1825.57,
+       "bit": 1826.79,
+       "metin": "Arkadaşlarının da üstünde."
+      },
+      {
+       "bas": 1826.95,
+       "bit": 1828.71,
+       "metin": "Gerçekten biz bir şey yapmadık abi, gerçekten."
+      },
+      {
+       "bas": 1828.93,
+       "bit": 1829.75,
+       "metin": "Bunu göreceğiz."
+      }
+     ],
+     "dokum_metni": "Ne? Evet arkadaşlar, adam ölmüş. Ne? Benim merak ettiğim bir konu var. Acaba kaçınız tutuklanacak? Onu çok merak ediyorum. Arkadaşlar, adam ölmüş. Şimdi bana bak velet, özüm üstünde. Arkadaşlarının da üstünde. Gerçekten biz bir şey yapmadık abi, gerçekten. Bunu göreceğiz.",
+     "klip_baslangic_sn": 1811.28,
+     "klip_bitis_sn": 1830.1
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "b6c2dd32937c662f172ba357315c4047ea38719dbacf30d65ae6f4ba0e8c8157",
+    "puan": 23.555,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-14T05:51:39Z"
+   },
+   "paket": "cikti/rraenee-20261213-01a27059/klip-03.json",
+   "tur": "klip"
+  },
   "tolunay-oren-20261123-sK6cOjVt-klip-02": {
    "hesap": "klip",
    "kanal_url": "https://www.youtube.com/@TolunayOren",
