@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"038b0e63554d",
+"5fcc289e28a7",
 "2026-12-14"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,11 +120,11 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"cb744f394617",
+"17f636399107",
 "2026-12-14"
 ],
 "de/spiele/apex-legends.html": [
-"d298237f4073",
+"102e6aab79d5",
 "2026-12-14"
 ],
 "de/spiele/arc-raiders.html": [
@@ -208,7 +208,7 @@
 "2026-12-08"
 ],
 "de/spiele/index.html": [
-"cd0e9c4d837f",
+"7ae9208fe965",
 "2026-12-14"
 ],
 "de/spiele/knight-online.html": [
@@ -284,8 +284,8 @@
 "2026-12-14"
 ],
 "de/spiele/warframe.html": [
-"443a9255c102",
-"2026-12-01"
+"f82409264184",
+"2026-12-14"
 ],
 "de/spiele/world-of-tanks.html": [
 "b156c861c042",
@@ -316,7 +316,7 @@
 "2026-12-04"
 ],
 "de/thema/apexlegends.html": [
-"2d5fb57e811c",
+"f01424566d6d",
 "2026-12-14"
 ],
 "de/thema/blizzard.html": [
@@ -332,8 +332,8 @@
 "2026-12-13"
 ],
 "de/thema/ea.html": [
-"03051a72bda5",
-"2026-12-07"
+"d857323bbb0a",
+"2026-12-14"
 ],
 "de/thema/epicgames.html": [
 "47dc81c08e7b",
@@ -420,7 +420,7 @@
 "2026-12-12"
 ],
 "de/thema/steam.html": [
-"30a8937b823f",
+"5a8b881fb613",
 "2026-12-14"
 ],
 "de/thema/steamawards.html": [
@@ -431,6 +431,10 @@
 "f1c810035159",
 "2026-12-12"
 ],
+"de/thema/tau.html": [
+"5d48bace4eea",
+"2026-12-14"
+],
 "de/thema/thegameawards.html": [
 "50d8193c177a",
 "2026-12-04"
@@ -440,11 +444,11 @@
 "2026-12-14"
 ],
 "de/thema/tur-guncelleme.html": [
-"239cac15885e",
+"3610eaee7424",
 "2026-12-14"
 ],
 "de/thema/tur-haber.html": [
-"2bdfd3363b3f",
+"6e7a0fdea21d",
 "2026-12-14"
 ],
 "de/thema/tur-indirim.html": [
@@ -464,8 +468,8 @@
 "2026-12-13"
 ],
 "de/thema/warframe.html": [
-"2ac95a1bbfbe",
-"2026-12-04"
+"1259bf5c5aa8",
+"2026-12-14"
 ],
 "de/thema/warthunder.html": [
 "d036df10deb1",
@@ -528,11 +532,11 @@
 "2026-12-14"
 ],
 "en/game-news.html": [
-"2c99468d24ce",
+"ddcec8dea29f",
 "2026-12-14"
 ],
 "en/game/apex-legends.html": [
-"2d925e415cf6",
+"4048da9801e0",
 "2026-12-14"
 ],
 "en/game/arc-raiders.html": [
@@ -616,7 +620,7 @@
 "2026-12-08"
 ],
 "en/game/index.html": [
-"3609975bf0a8",
+"257be89d0662",
 "2026-12-14"
 ],
 "en/game/knight-online.html": [
@@ -692,8 +696,8 @@
 "2026-12-14"
 ],
 "en/game/warframe.html": [
-"e614e4c2610a",
-"2026-12-01"
+"162f7f6b2cbd",
+"2026-12-14"
 ],
 "en/game/world-of-tanks.html": [
 "5e7f4cdd6e9a",
@@ -792,7 +796,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"d1f8749c1816",
+"f3876d43bc87",
 "2026-12-14"
 ],
 "en/languages.html": [
@@ -828,7 +832,7 @@
 "2026-12-04"
 ],
 "en/tag/apexlegends.html": [
-"a674a4c6607d",
+"d01d98b1fe90",
 "2026-12-14"
 ],
 "en/tag/blizzard.html": [
@@ -844,8 +848,8 @@
 "2026-12-13"
 ],
 "en/tag/ea.html": [
-"d8ef2bf43f56",
-"2026-12-07"
+"a5e02c88cb10",
+"2026-12-14"
 ],
 "en/tag/epicgames.html": [
 "0c312b941ab1",
@@ -932,7 +936,7 @@
 "2026-12-12"
 ],
 "en/tag/steam.html": [
-"4becaf633772",
+"02a3db9694a5",
 "2026-12-14"
 ],
 "en/tag/steamawards.html": [
@@ -943,6 +947,10 @@
 "e584c25eb7cf",
 "2026-12-12"
 ],
+"en/tag/tau.html": [
+"2c94d458a2eb",
+"2026-12-14"
+],
 "en/tag/thegameawards.html": [
 "0dd306c5470b",
 "2026-12-04"
@@ -952,11 +960,11 @@
 "2026-12-14"
 ],
 "en/tag/tur-guncelleme.html": [
-"fec97cc8f364",
+"6d46d0a509da",
 "2026-12-14"
 ],
 "en/tag/tur-haber.html": [
-"1110f367e570",
+"28e15f819fa9",
 "2026-12-14"
 ],
 "en/tag/tur-indirim.html": [
@@ -976,8 +984,8 @@
 "2026-12-13"
 ],
 "en/tag/warframe.html": [
-"f87819c833ae",
-"2026-12-08"
+"f02bee0ebb9b",
+"2026-12-14"
 ],
 "en/tag/warthunder.html": [
 "42dcde2d6ea6",
@@ -1104,11 +1112,11 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"728950c70d6e",
+"788abc66548b",
 "2026-12-14"
 ],
 "es/juego/apex-legends.html": [
-"b28ac4c5f340",
+"6fb86ae17547",
 "2026-12-14"
 ],
 "es/juego/arc-raiders.html": [
@@ -1192,7 +1200,7 @@
 "2026-12-08"
 ],
 "es/juego/index.html": [
-"84290c05ff53",
+"05b5bf26ea0e",
 "2026-12-14"
 ],
 "es/juego/knight-online.html": [
@@ -1268,8 +1276,8 @@
 "2026-12-14"
 ],
 "es/juego/warframe.html": [
-"561c5474b2be",
-"2026-12-01"
+"3473f151b6f1",
+"2026-12-14"
 ],
 "es/juego/world-of-tanks.html": [
 "8e4cca619ba6",
@@ -1300,7 +1308,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"1e45abdde24a",
+"04b7b3fa1a45",
 "2026-12-14"
 ],
 "es/ofertas.html": [
@@ -1328,7 +1336,7 @@
 "2026-12-04"
 ],
 "es/tema/apexlegends.html": [
-"a2187739f41a",
+"2ad6c2f5eaec",
 "2026-12-14"
 ],
 "es/tema/blizzard.html": [
@@ -1344,8 +1352,8 @@
 "2026-12-13"
 ],
 "es/tema/ea.html": [
-"192d4721eacd",
-"2026-12-07"
+"30f68f9f5de6",
+"2026-12-14"
 ],
 "es/tema/epicgames.html": [
 "cab923339926",
@@ -1432,7 +1440,7 @@
 "2026-12-12"
 ],
 "es/tema/steam.html": [
-"d55499a9143d",
+"75aa2ec38224",
 "2026-12-14"
 ],
 "es/tema/steamawards.html": [
@@ -1443,6 +1451,10 @@
 "a2e2c743b3b7",
 "2026-12-12"
 ],
+"es/tema/tau.html": [
+"ab2d65bb76dd",
+"2026-12-14"
+],
 "es/tema/thegameawards.html": [
 "db29a54c4a8f",
 "2026-12-04"
@@ -1452,11 +1464,11 @@
 "2026-12-14"
 ],
 "es/tema/tur-guncelleme.html": [
-"c5f51b0b2284",
+"9fe9b4a36dd9",
 "2026-12-14"
 ],
 "es/tema/tur-haber.html": [
-"6aae5a1bfed6",
+"639de8d9c084",
 "2026-12-14"
 ],
 "es/tema/tur-indirim.html": [
@@ -1476,8 +1488,8 @@
 "2026-12-13"
 ],
 "es/tema/warframe.html": [
-"1479af3d8ef0",
-"2026-12-08"
+"4b5330a546ec",
+"2026-12-14"
 ],
 "es/tema/warthunder.html": [
 "96c357998227",
@@ -1524,7 +1536,7 @@
 "2026-12-04"
 ],
 "etiket/apexlegends.html": [
-"6528cff2df6a",
+"3b882f6e4e27",
 "2026-12-14"
 ],
 "etiket/blizzard.html": [
@@ -1540,8 +1552,8 @@
 "2026-12-13"
 ],
 "etiket/ea.html": [
-"9f2d121c9b1f",
-"2026-12-07"
+"bd2661e486ae",
+"2026-12-14"
 ],
 "etiket/epicgames.html": [
 "ae6e73a943f1",
@@ -1628,7 +1640,7 @@
 "2026-12-12"
 ],
 "etiket/steam.html": [
-"7e09dd3e865b",
+"e428fbb296f3",
 "2026-12-14"
 ],
 "etiket/steamawards.html": [
@@ -1639,6 +1651,10 @@
 "5d88a17d633c",
 "2026-12-12"
 ],
+"etiket/tau.html": [
+"b915f2bbf8d5",
+"2026-12-14"
+],
 "etiket/thegameawards.html": [
 "cee75e465b01",
 "2026-12-04"
@@ -1648,11 +1664,11 @@
 "2026-12-14"
 ],
 "etiket/tur-guncelleme.html": [
-"c75f345855b8",
+"57ce4eeb8ea2",
 "2026-12-14"
 ],
 "etiket/tur-haber.html": [
-"e332cf9babfe",
+"b1691c998537",
 "2026-12-14"
 ],
 "etiket/tur-indirim.html": [
@@ -1672,8 +1688,8 @@
 "2026-12-13"
 ],
 "etiket/warframe.html": [
-"0f3c8b9f2e59",
-"2026-12-08"
+"f1080c704a97",
+"2026-12-14"
 ],
 "etiket/warthunder.html": [
 "7161524840ef",
@@ -1716,7 +1732,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"57d5503ecd64",
+"c88302f6ecf9",
 "2026-12-14"
 ],
 "fr/calendrier-sorties.html": [
@@ -1804,11 +1820,11 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"5ad3dc7989e8",
+"03d6a595ffb2",
 "2026-12-14"
 ],
 "fr/jeu/apex-legends.html": [
-"6fc9e18cb65c",
+"4b25582c5820",
 "2026-12-14"
 ],
 "fr/jeu/arc-raiders.html": [
@@ -1892,7 +1908,7 @@
 "2026-12-08"
 ],
 "fr/jeu/index.html": [
-"6016af438fb2",
+"5e3a54aace55",
 "2026-12-14"
 ],
 "fr/jeu/knight-online.html": [
@@ -1968,8 +1984,8 @@
 "2026-12-14"
 ],
 "fr/jeu/warframe.html": [
-"abe2dafb017c",
-"2026-12-01"
+"e4668721b1b4",
+"2026-12-14"
 ],
 "fr/jeu/world-of-tanks.html": [
 "03b26d2a065f",
@@ -2024,7 +2040,7 @@
 "2026-12-04"
 ],
 "fr/sujet/apexlegends.html": [
-"ca936f6a57a3",
+"6e6e6e52c998",
 "2026-12-14"
 ],
 "fr/sujet/blizzard.html": [
@@ -2040,8 +2056,8 @@
 "2026-12-13"
 ],
 "fr/sujet/ea.html": [
-"5cf8b5efaed7",
-"2026-12-07"
+"bd008c828509",
+"2026-12-14"
 ],
 "fr/sujet/epicgames.html": [
 "76882d65281a",
@@ -2128,7 +2144,7 @@
 "2026-12-12"
 ],
 "fr/sujet/steam.html": [
-"4a966b11cc21",
+"432d082da9d1",
 "2026-12-14"
 ],
 "fr/sujet/steamawards.html": [
@@ -2139,6 +2155,10 @@
 "a6b3d23848c2",
 "2026-12-12"
 ],
+"fr/sujet/tau.html": [
+"f1e3bd13350b",
+"2026-12-14"
+],
 "fr/sujet/thegameawards.html": [
 "3398c00fc20e",
 "2026-12-04"
@@ -2148,11 +2168,11 @@
 "2026-12-14"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"c2d32b161641",
+"6df8c7cd93da",
 "2026-12-14"
 ],
 "fr/sujet/tur-haber.html": [
-"7704cbbe2fb0",
+"e03312117f58",
 "2026-12-14"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -2172,8 +2192,8 @@
 "2026-12-13"
 ],
 "fr/sujet/warframe.html": [
-"eec70f0dd111",
-"2026-12-08"
+"f258b2fd5de0",
+"2026-12-14"
 ],
 "fr/sujet/warthunder.html": [
 "8b4304d82de4",
@@ -2248,7 +2268,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"c4a025479e06",
+"cb3ec40fe436",
 "2026-12-14"
 ],
 "indirimler.html": [
@@ -2268,11 +2288,11 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"b81d1b275bc9",
+"68cc21e6f21d",
 "2026-12-14"
 ],
 "nl/games/apex-legends.html": [
-"23578dbd1af0",
+"037f0c654ff8",
 "2026-12-14"
 ],
 "nl/games/arc-raiders.html": [
@@ -2356,7 +2376,7 @@
 "2026-12-08"
 ],
 "nl/games/index.html": [
-"df77e0d6f0cf",
+"3ad2f67f2c4c",
 "2026-12-14"
 ],
 "nl/games/knight-online.html": [
@@ -2432,8 +2452,8 @@
 "2026-12-14"
 ],
 "nl/games/warframe.html": [
-"5a43ae3c8949",
-"2026-12-01"
+"a2be18a4fff2",
+"2026-12-14"
 ],
 "nl/games/world-of-tanks.html": [
 "cb7847ec734d",
@@ -2536,7 +2556,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"20d4fa2a6c90",
+"13e081fee183",
 "2026-12-14"
 ],
 "nl/nieuws.html": [
@@ -2552,7 +2572,7 @@
 "2026-12-04"
 ],
 "nl/onderwerp/apexlegends.html": [
-"9c7fc4a37c30",
+"f883214b2fec",
 "2026-12-14"
 ],
 "nl/onderwerp/blizzard.html": [
@@ -2568,8 +2588,8 @@
 "2026-12-13"
 ],
 "nl/onderwerp/ea.html": [
-"f36bb8b8b86a",
-"2026-12-07"
+"cf476041a3ad",
+"2026-12-14"
 ],
 "nl/onderwerp/epicgames.html": [
 "7ec4217f6f9d",
@@ -2656,7 +2676,7 @@
 "2026-12-12"
 ],
 "nl/onderwerp/steam.html": [
-"2dc2b5e163bc",
+"932716daec35",
 "2026-12-14"
 ],
 "nl/onderwerp/steamawards.html": [
@@ -2667,6 +2687,10 @@
 "afdf55a6ade2",
 "2026-12-12"
 ],
+"nl/onderwerp/tau.html": [
+"46924426b2fc",
+"2026-12-14"
+],
 "nl/onderwerp/thegameawards.html": [
 "c9c532d26ded",
 "2026-12-04"
@@ -2676,11 +2700,11 @@
 "2026-12-14"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"fddd53fa0f06",
+"8565b0cd1559",
 "2026-12-14"
 ],
 "nl/onderwerp/tur-haber.html": [
-"a84ee9049542",
+"29f9d3ca5631",
 "2026-12-14"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -2700,8 +2724,8 @@
 "2026-12-13"
 ],
 "nl/onderwerp/warframe.html": [
-"66d76dd6cfdb",
-"2026-12-04"
+"9e66bbe61365",
+"2026-12-14"
 ],
 "nl/onderwerp/warthunder.html": [
 "6f01683ca01f",
@@ -2760,11 +2784,11 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"780604114aa1",
+"193d60a11787",
 "2026-12-14"
 ],
 "oyun/apex-legends.html": [
-"5950734452ff",
+"1719d26b047a",
 "2026-12-14"
 ],
 "oyun/arc-raiders.html": [
@@ -2848,7 +2872,7 @@
 "2026-12-08"
 ],
 "oyun/index.html": [
-"e04d17022723",
+"eb130fe1ae12",
 "2026-12-14"
 ],
 "oyun/knight-online.html": [
@@ -2924,8 +2948,8 @@
 "2026-12-14"
 ],
 "oyun/warframe.html": [
-"deb51e77f729",
-"2026-12-01"
+"608ecf784436",
+"2026-12-14"
 ],
 "oyun/world-of-tanks.html": [
 "d968b8fb6cdf",
@@ -3136,7 +3160,7 @@
 "2026-12-04"
 ],
 "zh/huati/apexlegends.html": [
-"9820663b7a9f",
+"b61937786fbb",
 "2026-12-14"
 ],
 "zh/huati/blizzard.html": [
@@ -3152,8 +3176,8 @@
 "2026-12-13"
 ],
 "zh/huati/ea.html": [
-"61e5cf644139",
-"2026-12-07"
+"8c70b00439cc",
+"2026-12-14"
 ],
 "zh/huati/epicgames.html": [
 "ba1d1a047064",
@@ -3240,7 +3264,7 @@
 "2026-12-12"
 ],
 "zh/huati/steam.html": [
-"be9fee8ced0a",
+"2dbadbb6fd9a",
 "2026-12-14"
 ],
 "zh/huati/steamawards.html": [
@@ -3251,6 +3275,10 @@
 "88b946aad890",
 "2026-12-12"
 ],
+"zh/huati/tau.html": [
+"97ce896a2545",
+"2026-12-14"
+],
 "zh/huati/thegameawards.html": [
 "90d4bb39af5e",
 "2026-12-04"
@@ -3260,11 +3288,11 @@
 "2026-12-14"
 ],
 "zh/huati/tur-guncelleme.html": [
-"76150dfcc721",
+"b6f1cf09137b",
 "2026-12-14"
 ],
 "zh/huati/tur-haber.html": [
-"393532557889",
+"a7db06faca64",
 "2026-12-14"
 ],
 "zh/huati/tur-indirim.html": [
@@ -3284,8 +3312,8 @@
 "2026-12-13"
 ],
 "zh/huati/warframe.html": [
-"c23adff27010",
-"2026-12-04"
+"0d8153eedd58",
+"2026-12-14"
 ],
 "zh/huati/warthunder.html": [
 "f145e6b16299",
@@ -3324,7 +3352,7 @@
 "2026-12-14"
 ],
 "zh/index.html": [
-"4472bc5bd77d",
+"e160fe25f308",
 "2026-12-14"
 ],
 "zh/laiyuan.html": [
@@ -3348,11 +3376,11 @@
 "2026-12-13"
 ],
 "zh/youxi-xinwen.html": [
-"6d2899d4e990",
+"2d35fa7fd3c9",
 "2026-12-14"
 ],
 "zh/youxi/apex-legends.html": [
-"c075b54f8930",
+"679ca23f07be",
 "2026-12-14"
 ],
 "zh/youxi/arc-raiders.html": [
@@ -3436,7 +3464,7 @@
 "2026-12-08"
 ],
 "zh/youxi/index.html": [
-"7ae21ea2be38",
+"0e03ccb3c601",
 "2026-12-14"
 ],
 "zh/youxi/knight-online.html": [
@@ -3512,8 +3540,8 @@
 "2026-12-14"
 ],
 "zh/youxi/warframe.html": [
-"237b1d54f8b9",
-"2026-12-01"
+"c6a31853f2dc",
+"2026-12-14"
 ],
 "zh/youxi/world-of-tanks.html": [
 "1a1037463bb9",
