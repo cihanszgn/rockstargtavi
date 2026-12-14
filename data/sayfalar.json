@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"2708a94d787c",
+"3ceba35d2681",
 "2026-12-14"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"4211683b3f3c",
+"a47339e6afec",
 "2026-12-14"
 ],
 "de/spiele/apex-legends.html": [
@@ -172,8 +172,8 @@
 "2026-11-16"
 ],
 "de/spiele/escape-from-tarkov.html": [
-"6077c9ef8166",
-"2026-11-18"
+"f86b0bda071f",
+"2026-12-14"
 ],
 "de/spiele/euro-truck-simulator-2.html": [
 "e2e622bc9082",
@@ -208,7 +208,7 @@
 "2026-12-08"
 ],
 "de/spiele/index.html": [
-"345715b77348",
+"47fb39cf95c9",
 "2026-12-14"
 ],
 "de/spiele/knight-online.html": [
@@ -384,7 +384,7 @@
 "2026-12-14"
 ],
 "de/thema/pc.html": [
-"3a5f481352ad",
+"a627449870da",
 "2026-12-14"
 ],
 "de/thema/pcstoretogether.html": [
@@ -440,7 +440,7 @@
 "2026-12-14"
 ],
 "de/thema/tur-guncelleme.html": [
-"95c234425262",
+"ef85b54100b3",
 "2026-12-14"
 ],
 "de/thema/tur-haber.html": [
@@ -524,7 +524,7 @@
 "2026-12-14"
 ],
 "en/game-news.html": [
-"5d3a6cee5562",
+"95c94fd742d6",
 "2026-12-14"
 ],
 "en/game/apex-legends.html": [
@@ -576,8 +576,8 @@
 "2026-11-16"
 ],
 "en/game/escape-from-tarkov.html": [
-"d97c49a78aaa",
-"2026-11-18"
+"cbbff4c7965c",
+"2026-12-14"
 ],
 "en/game/euro-truck-simulator-2.html": [
 "c9ada5aa8b3a",
@@ -612,7 +612,7 @@
 "2026-12-08"
 ],
 "en/game/index.html": [
-"2e50760dbb0c",
+"a77420acede8",
 "2026-12-14"
 ],
 "en/game/knight-online.html": [
@@ -788,7 +788,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"b10948d5c973",
+"646656529088",
 "2026-12-14"
 ],
 "en/languages.html": [
@@ -892,7 +892,7 @@
 "2026-12-14"
 ],
 "en/tag/pc.html": [
-"fa94a805c3f8",
+"918570dc92b9",
 "2026-12-14"
 ],
 "en/tag/pcstoretogether.html": [
@@ -948,7 +948,7 @@
 "2026-12-14"
 ],
 "en/tag/tur-guncelleme.html": [
-"11342f8fc66e",
+"447bf16800d9",
 "2026-12-14"
 ],
 "en/tag/tur-haber.html": [
@@ -1096,7 +1096,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"b65c1d6a516f",
+"4f66ad639eb8",
 "2026-12-14"
 ],
 "es/juego/apex-legends.html": [
@@ -1148,8 +1148,8 @@
 "2026-11-16"
 ],
 "es/juego/escape-from-tarkov.html": [
-"d7844583ef38",
-"2026-11-19"
+"44b7e641656e",
+"2026-12-14"
 ],
 "es/juego/euro-truck-simulator-2.html": [
 "ada5b748067e",
@@ -1184,7 +1184,7 @@
 "2026-12-08"
 ],
 "es/juego/index.html": [
-"650334160a33",
+"48671b1aa3b2",
 "2026-12-14"
 ],
 "es/juego/knight-online.html": [
@@ -1292,7 +1292,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"9166330d3782",
+"ed476484a62d",
 "2026-12-14"
 ],
 "es/ofertas.html": [
@@ -1388,7 +1388,7 @@
 "2026-12-14"
 ],
 "es/tema/pc.html": [
-"b28702779a81",
+"ffb9c964d598",
 "2026-12-14"
 ],
 "es/tema/pcstoretogether.html": [
@@ -1444,7 +1444,7 @@
 "2026-12-14"
 ],
 "es/tema/tur-guncelleme.html": [
-"93001d310533",
+"4249eb8ca609",
 "2026-12-14"
 ],
 "es/tema/tur-haber.html": [
@@ -1580,7 +1580,7 @@
 "2026-12-14"
 ],
 "etiket/pc.html": [
-"d1de1ea47397",
+"a9c986a81eaa",
 "2026-12-14"
 ],
 "etiket/pcstoretogether.html": [
@@ -1636,7 +1636,7 @@
 "2026-12-14"
 ],
 "etiket/tur-guncelleme.html": [
-"eee97756b7fb",
+"fde68ed55982",
 "2026-12-14"
 ],
 "etiket/tur-haber.html": [
@@ -1700,7 +1700,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"6bd5b18f20fb",
+"8ddeb0822f48",
 "2026-12-14"
 ],
 "fr/calendrier-sorties.html": [
@@ -1788,7 +1788,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"50f77b6ee7cb",
+"4c1a0a072db7",
 "2026-12-14"
 ],
 "fr/jeu/apex-legends.html": [
@@ -1840,8 +1840,8 @@
 "2026-11-16"
 ],
 "fr/jeu/escape-from-tarkov.html": [
-"c57db6a1090f",
-"2026-11-19"
+"5901af74940c",
+"2026-12-14"
 ],
 "fr/jeu/euro-truck-simulator-2.html": [
 "3c41d98e13a6",
@@ -1876,7 +1876,7 @@
 "2026-12-08"
 ],
 "fr/jeu/index.html": [
-"2b7fe02fc8fc",
+"7b389a75dbae",
 "2026-12-14"
 ],
 "fr/jeu/knight-online.html": [
@@ -2076,7 +2076,7 @@
 "2026-12-14"
 ],
 "fr/sujet/pc.html": [
-"afd0843d39c9",
+"1085f83588f1",
 "2026-12-14"
 ],
 "fr/sujet/pcstoretogether.html": [
@@ -2132,7 +2132,7 @@
 "2026-12-14"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"d374dc929607",
+"56520cf419f6",
 "2026-12-14"
 ],
 "fr/sujet/tur-haber.html": [
@@ -2228,7 +2228,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"482bc421fb97",
+"da33171c8e71",
 "2026-12-14"
 ],
 "indirimler.html": [
@@ -2248,7 +2248,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"7c725f9c323f",
+"79f3fa84468e",
 "2026-12-14"
 ],
 "nl/games/apex-legends.html": [
@@ -2300,8 +2300,8 @@
 "2026-11-16"
 ],
 "nl/games/escape-from-tarkov.html": [
-"f3d11312472e",
-"2026-11-18"
+"d06d2a5e13a5",
+"2026-12-14"
 ],
 "nl/games/euro-truck-simulator-2.html": [
 "e337bb0eccca",
@@ -2336,7 +2336,7 @@
 "2026-12-08"
 ],
 "nl/games/index.html": [
-"5727a4b31827",
+"df7b38f5d579",
 "2026-12-14"
 ],
 "nl/games/knight-online.html": [
@@ -2516,7 +2516,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"fd8746e92a87",
+"3271695389bc",
 "2026-12-14"
 ],
 "nl/nieuws.html": [
@@ -2600,7 +2600,7 @@
 "2026-12-14"
 ],
 "nl/onderwerp/pc.html": [
-"5d1e0e78957d",
+"616b3df100dd",
 "2026-12-14"
 ],
 "nl/onderwerp/pcstoretogether.html": [
@@ -2656,7 +2656,7 @@
 "2026-12-14"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"f86ddd201956",
+"600ed49c7fb4",
 "2026-12-14"
 ],
 "nl/onderwerp/tur-haber.html": [
@@ -2736,7 +2736,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"54557dd4a666",
+"c7b0a4ec035c",
 "2026-12-14"
 ],
 "oyun/apex-legends.html": [
@@ -2788,8 +2788,8 @@
 "2026-11-16"
 ],
 "oyun/escape-from-tarkov.html": [
-"e8ad4ecd794e",
-"2026-11-19"
+"c90b86d1f773",
+"2026-12-14"
 ],
 "oyun/euro-truck-simulator-2.html": [
 "923e7133058d",
@@ -2824,7 +2824,7 @@
 "2026-12-08"
 ],
 "oyun/index.html": [
-"7fafb8e25156",
+"27f2fe41dd5b",
 "2026-12-14"
 ],
 "oyun/knight-online.html": [
@@ -3180,7 +3180,7 @@
 "2026-12-14"
 ],
 "zh/huati/pc.html": [
-"093dbb5df516",
+"cee52e505b6b",
 "2026-12-14"
 ],
 "zh/huati/pcstoretogether.html": [
@@ -3236,7 +3236,7 @@
 "2026-12-14"
 ],
 "zh/huati/tur-guncelleme.html": [
-"de2c15ac884a",
+"d8d9dbf180c3",
 "2026-12-14"
 ],
 "zh/huati/tur-haber.html": [
@@ -3296,7 +3296,7 @@
 "2026-12-14"
 ],
 "zh/index.html": [
-"dbf59842bad3",
+"d292482c6b8f",
 "2026-12-14"
 ],
 "zh/laiyuan.html": [
@@ -3320,7 +3320,7 @@
 "2026-12-13"
 ],
 "zh/youxi-xinwen.html": [
-"95994b72270c",
+"47257ae47fca",
 "2026-12-14"
 ],
 "zh/youxi/apex-legends.html": [
@@ -3372,8 +3372,8 @@
 "2026-11-16"
 ],
 "zh/youxi/escape-from-tarkov.html": [
-"995605dd9fd1",
-"2026-11-18"
+"4767393b47b1",
+"2026-12-14"
 ],
 "zh/youxi/euro-truck-simulator-2.html": [
 "17fdf5051f50",
@@ -3408,7 +3408,7 @@
 "2026-12-08"
 ],
 "zh/youxi/index.html": [
-"0417af4e5f04",
+"ccbb6e3f4bfa",
 "2026-12-14"
 ],
 "zh/youxi/knight-online.html": [

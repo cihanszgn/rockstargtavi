@@ -1,0 +1,91 @@
+{
+ "id": "escape-from-tarkov-sunucular-suresiz-kapali-2026-12-14",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Escape from Tarkov sunucuları süresiz kapalı.",
+   "veri": {
+    "ust_etiket": "İddia: ",
+    "baslik": "İddia: Escape from Tarkov sunucuları süresiz kapalı",
+    "vurgu": [
+     "süresiz kapalı"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SUNUCU DURUMU",
+    "alt": "SÜRESİZ BAKIM"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "PC Gamer, Battlestate Games'in sunucuları süresiz kapattığını aktardı.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "PC Gamer",
+    "alinti": "Sunucular süresiz olarak kapatıldı."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "KAYNAK",
+    "alt": "PC GAMER"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Bakım 13 Aralık'ta başladı ve 12 saatten uzun sürdü.",
+   "veri": {
+    "baslik": "OLUŞAN DURUM",
+    "maddeler": [
+     {
+      "metin": "Sunucular süresiz olarak kapalı."
+     },
+     {
+      "metin": "Oyunculara tazminat vaat edildi."
+     },
+     {
+      "metin": "Profiller güvenli olarak korundu."
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DETAYLAR",
+    "alt": "BATTLESTATE GAMES"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Sunucu açılmasını bekliyor musunuz, yoksa tazminatı mı takip ediyorsunuz? Tamamı sitemizde, Control A Game'de.",
+   "veri": {
+    "cagri": "Yorumlarınızı bekliyoruz",
+    "alt": "Tamamı sitemizde, Control A Game'de."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "KONTROL A GAME",
+    "alt": "TAM HABER BURADA"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

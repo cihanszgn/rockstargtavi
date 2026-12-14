@@ -1,0 +1,91 @@
+{
+ "id": "escape-from-tarkov-sunucular-suresiz-kapali-2026-12-14",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Escape from Tarkov servers are down indefinitely.",
+   "veri": {
+    "ust_etiket": "Claim: ",
+    "baslik": "Claim: Escape from Tarkov servers down indefinitely",
+    "vurgu": [
+     "down indefinitely"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SERVER STATUS",
+    "alt": "INDEFINITE MAINTENANCE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "PC Gamer reported that Battlestate Games took servers offline indefinitely.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "PC Gamer",
+    "alinti": "Servers taken offline indefinitely."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE",
+    "alt": "PC GAMER"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Maintenance started on December 13 and lasted over 12 hours.",
+   "veri": {
+    "baslik": "CURRENT SITUATION",
+    "maddeler": [
+     {
+      "metin": "Servers are offline indefinitely."
+     },
+     {
+      "metin": "Compensation promised to players."
+     },
+     {
+      "metin": "Player profiles remain secured."
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DETAILS",
+    "alt": "BATTLESTATE GAMES"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Are you waiting for servers to return or tracking compensation? Read the full story on our site, Control A Game.",
+   "veri": {
+    "cagri": "Share your thoughts",
+    "alt": "Read the full story on our site, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "FULL STORY HERE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
