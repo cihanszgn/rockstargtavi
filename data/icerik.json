@@ -1,5 +1,222 @@
 [
  {
+  "id": "apex-legends-nemesis-car-nerf-aciklamasi-2026-12-14",
+  "oyun": "Apex Legends",
+  "tarih": "2026-12-14",
+  "tur": "guncelleme",
+  "platform": [],
+  "kaynaklar": [
+   {
+    "ad": "Steam",
+    "url": "https://store.steampowered.com/news/app/1172470/view/737064457493022634"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Apex Legends Nemesis ve C.A.R. zayıflatma açıklaması yayınlandı",
+    "ozet": "Apex Legends'ta Nemesis ve C.A.R. silahlarının zayıflatılması 14 Aralık 2026 tarihinde açıklanmıştır.",
+    "metin": "Apex Legends, Nemesis ve C.A.R. silahlarına yönelik yapılan zayıflatmaların nedenlerini 14 Aralık 2026 tarihinde açıkladı. Geliştirici ekibi, bu iki silahın oyun içi meta üzerindeki etkisini ve oyuncu kullanım oranlarını değerlendirdi.\n\nGüncellemeden önce Nemesis ve C.A.R. kombinasyonu yaklaşık %14'luk bir oyuncu oranıyla kullanılıyordu. Bu durumun sağlıksız bir silah dengeleyici olduğunu ve acil bir müdahale gerektirdiğini ekibe gösterdi. Değişiklikten sonra bu iki silaha olan bağımlılık azaldı ve diğer tüm silahların kullanım oranında artış gözlemlendi.\n\nSilah meta ekibi, tüm silahların kullanım sayılarını birbirine daha yakın tutmayı temel hedef olarak belirledi. Oyunculara bu bilgiyi değişiklik yaparken daha etkin bir şekilde sunmayı hedefliyorlar. Bu güncelleme, oyunculara daha çeşitliliğe dayalı bir silah deneyimi sunmayı amaçlamaktadır.",
+    "etiketler": [
+     "#ApexLegends",
+     "#RespawnEntertainment",
+     "#SilahGuncellemesi"
+    ]
+   },
+   "en": {
+    "baslik": "Apex Legends Nemesis and C.A.R. nerf explanation published",
+    "ozet": "The explanation for the Nemesis and C.A.R. nerfs in Apex Legends was published on December 14, 2026.",
+    "metin": "Apex Legends published an explanation regarding the recent nerfs to the Nemesis and C.A.R. weapons on December 14, 2026. The development team provided insight into why these changes were deemed necessary.\n\nPrior to the changes, the Nemesis/CAR combo was used by approximately 14% of all players. This reliance on two specific weapons indicated unhealthy weapon balance and necessitated an urgent change. Since the update, reliance on these two weapons has fallen off, and usage of all other weapons has increased across the board.\n\nThe weapons meta team is focusing on managing these peaks and keeping usage numbers for all weapons closer together. They aim to proactively present this information to players when changes are made, supporting a healthier meta with more variety rather than one or two \"must pick\" weapons.",
+    "etiketler": [
+     "#ApexLegends",
+     "#RespawnEntertainment",
+     "#SilahGuncellemesi"
+    ]
+   },
+   "fr": {
+    "baslik": "Explication du nerf Nemesis et C.A.R. d'Apex Legends publiée",
+    "ozet": "L'explication du nerf des Nemesis et C.A.R. dans Apex Legends a été publiée le 14 décembre 2026.",
+    "metin": "Apex Legends a publié une explication concernant les récents nerfs des armes Nemesis et C.A.R. le 14 décembre 2026. L'équipe de développement a expliqué pourquoi ces changements étaient nécessaires.\n\nAvant les changements, la combinaison Nemesis/CAR était utilisée par environ 14 % de tous les joueurs. Cette dépendance à deux armes spécifiques indiquait un déséquilibre d'arme malsain et nécessitait un changement urgent. Depuis la mise à jour, la dépendance à ces deux armes a diminué et l'utilisation de toutes les autres armes a augmenté.\n\nL'équipe des armes méta se concentre sur la gestion de ces pics et le maintien des chiffres d'utilisation de toutes les armes plus proches les uns des autres. Ils visent à présenter ces informations de manière proactive aux joueurs lors des changements, soutenant un méta plus sain avec plus de variété.",
+    "etiketler": [
+     "#ApexLegends",
+     "#RespawnEntertainment",
+     "#SilahGuncellemesi"
+    ]
+   },
+   "es": {
+    "baslik": "Publicada explicación del nerf de Nemesis y C.A.R. de Apex Legends",
+    "ozet": "La explicación del nerf de Nemesis y C.A.R. en Apex Legends se publicó el 14 de diciembre de 2026.",
+    "metin": "Apex Legends publicó una explicación sobre los recientes nerfs a las armas Nemesis y C.A.R. el 14 de diciembre de 2026. El equipo de desarrollo proporcionó información sobre por qué estos cambios eran necesarios.\n\nAntes de los cambios, la combinación Nemesis/CAR era utilizada por aproximadamente el 14 % de todos los jugadores. Esta dependencia de dos armas específicas indicaba un equilibrio de armas poco saludable y requería un cambio urgente. Desde la actualización, la dependencia de estas dos armas ha disminuido y el uso de todas las demás armas ha aumentado.\n\nEl equipo de armas meta se centra en gestionar estos picos y mantener los números de uso de todas las armas más cercanos entre sí. Buscan presentar esta información de manera proactiva a los jugadores cuando se realicen cambios, apoyando un meta más saludable con más variedad.",
+    "etiketler": [
+     "#ApexLegends",
+     "#RespawnEntertainment",
+     "#SilahGuncellemesi"
+    ]
+   },
+   "de": {
+    "baslik": "Erklärung zum Nemesis- und C.A.R.-Nerf in Apex Legends veröffentlicht",
+    "ozet": "Die Erklärung zum Nerf von Nemesis und C.A.R. in Apex Legends wurde am 14. Dezember 2026 veröffentlicht.",
+    "metin": "Apex Legends hat am 14. Dezember 2026 eine Erklärung zu den jüngsten Nerfs der Waffen Nemesis und C.A.R. veröffentlicht. Das Entwicklungsteam gab Einblick, warum diese Änderungen notwendig waren.\n\nVor den Änderungen wurde die Nemesis/CAR-Kombination von etwa 14 % aller Spieler genutzt. Diese Abhängigkeit von zwei bestimmten Waffen deutete auf ein ungesundes Waffen-Gleichgewicht hin und erforderte eine dringende Änderung. Seit dem Update ist die Abhängigkeit von diesen beiden Waffen gesunken und die Nutzung aller anderen Waffen ist insgesamt gestiegen.\n\nDas Waffen-Meta-Team konzentriert sich darauf, diese Spitzen zu managen und die Nutzungszahlen aller Waffen näher beieinander zu halten. Sie wollen diese Informationen proaktiv den Spielern präsentieren, wenn Änderungen vorgenommen werden, und unterstützen so ein gesünderes Meta mit mehr Vielfalt.",
+    "etiketler": [
+     "#ApexLegends",
+     "#RespawnEntertainment",
+     "#SilahGuncellemesi"
+    ]
+   },
+   "nl": {
+    "baslik": "Uitleg over Nemesis- en C.A.R.-nerf in Apex Legends gepubliceerd",
+    "ozet": "De uitleg over de Nemesis- en C.A.R.-nerf in Apex Legends is gepubliceerd op 14 december 2026.",
+    "metin": "Apex Legends heeft op 14 december 2026 een uitleg gepubliceerd over de recente nerfs aan de Nemesis- en C.A.R.-wapens. Het ontwikkelingsteam gaf inzicht in waarom deze wijzigingen nodig waren.\n\nVoor de wijzigingen werd de Nemesis/CAR-combinatie door ongeveer 14% van alle spelers gebruikt. Deze afhankelijkheid van twee specifieke wapens wees op een ongezond wapenbalans en vereiste een dringende wijziging. Sinds de update is de afhankelijkheid van deze twee wapens afgenomen en is het gebruik van alle andere wapens toegenomen.\n\nHet wapen-meta team richt zich op het beheersen van deze pieken en het dichter bij elkaar brengen van de gebruikscijfers van alle wapens. Ze willen deze informatie proactief aan spelers presenteren wanneer wijzigingen worden doorgevoerd, wat bijdraagt aan een gezonder meta met meer variatie.",
+    "etiketler": [
+     "#ApexLegends",
+     "#RespawnEntertainment",
+     "#SilahGuncellemesi"
+    ]
+   },
+   "zh": {
+    "baslik": "Apex Legends Nemesis 和 C.A.R. 削弱说明已发布",
+    "ozet": "Apex Legends 中 Nemesis 和 C.A.R. 削弱的说明于 2026 年 12 月 14 日发布。",
+    "metin": "Apex Legends 于 2026 年 12 月 14 日发布了关于 Nemesis 和 C.A.R. 武器近期削弱的说明。开发团队解释了为何需要这些更改。\n\n在更改之前，Nemesis/CAR 组合被大约 14% 的所有玩家使用。这种对两种特定武器的依赖表明武器平衡不健康，需要紧急更改。自更新以来，对这两种武器的依赖有所下降，所有其他武器的使用率都有所提升。\n\n武器元团队专注于管理这些峰值，并使所有武器的使用率更加接近。他们旨在在进行更改时主动向玩家展示这些信息，支持一个拥有更多多样性而非一两种“必选”武器的健康元。",
+    "etiketler": [
+     "#ApexLegends",
+     "#RespawnEntertainment",
+     "#SilahGuncellemesi"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "apex-legends-nemesis-car-nerf-aciklamasi-2026-12-14",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/1172470/view/737064457493022634",
+   "teyit_zamani": "2026-12-14T18:14:20.670778+00:00",
+   "oyuncuya_fayda": "Nemesis ve C.A.R. silahlarının dengeleme değişikliklerinin nedenlerini öğrenir ve meta üzerindeki etkisini anlar.",
+   "hype": 3,
+   "platform_cikarilan": [
+    "PC"
+   ],
+   "senaryo_onarim": {
+    "tr": "sahne 4: PC haberin platformlarında yok, çıkarıldı; sahne 4: sayı kutusu (14 Aralık) haber metninde yok ya da sığmıyor, çıkarıldı",
+    "en": "sahne 4: PC haberin platformlarında yok, çıkarıldı; sahne 4: sayı kutusu (December 1) haber metninde yok ya da sığmıyor, çıkarıldı",
+    "fr": "sahne 4: PC haberin platformlarında yok, çıkarıldı; sahne 4: sayı kutusu (1er décembre) haber metninde yok ya da sığmıyor, çıkarıldı",
+    "es": "sahne 4: PC haberin platformlarında yok, çıkarıldı; sahne 4: sayı kutusu (1 de diciembre) haber metninde yok ya da sığmıyor, çıkarıldı"
+   },
+   "senaryo_atlanan": {
+    "tr": "Tek düzeltme sonrası: sahneler[0].veri.vurgu[1]: başlıkta aynen geçen bir parça olmalı; sahneler[3].veri: platform rozeti ya da sayı kutusu olmalı (ikisi birden boş)",
+    "en": "Tek düzeltme sonrası: sahneler[0].veri.vurgu[1]: başlıkta aynen geçen bir parça olmalı; sahneler[3].veri: platform rozeti ya da sayı kutusu olmalı (ikisi birden boş)",
+    "fr": "Tek düzeltme sonrası: sahneler[0].veri.vurgu[1]: başlıkta aynen geçen bir parça olmalı; sahneler[3].veri: platform rozeti ya da sayı kutusu olmalı (ikisi birden boş)",
+    "es": "Tek düzeltme sonrası: sahneler[0].veri.vurgu[1]: başlıkta aynen geçen bir parça olmalı; sahneler[3].veri: platform rozeti ya da sayı kutusu olmalı (ikisi birden boş)"
+   },
+   "eklenme": "2026-12-14T21:17:15.186804+03:00"
+  }
+ },
+ {
+  "id": "star-wars-knights-of-the-old-republic-jennifer-hale-remake-2026-12-14",
+  "oyun": "Star Wars: Knights of the Old Republic",
+  "tarih": "2026-12-14",
+  "tur": "guncelleme",
+  "platform": [
+   "Xbox"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Xbox Wire",
+    "url": "https://news.xbox.com/en-us/2026/12/14/star-wars-knights-of-the-old-republic-jennifer-hale-returns/"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Star Wars: Knights of the Old Republic remake için Jennifer Hale dönüyor",
+    "ozet": "Jennifer Hale, 14 Aralık 2026 tarihinde Star Wars: Knights of the Old Republic remake'de Bastila Shan'ı tekrar seslendirecek.",
+    "metin": "Star Wars: Knights of the Old Republic, 14 Aralık 2026 tarihinde Xbox Wire'da paylaşılan bir haberle yeniden gündeme geldi. Bu klasik oyun, Jennifer Hale'ın Bastila Shan karakterini yeniden seslendireceği bir remake için geliştiriliyor. Jennifer Hale, karakteri daha önce de seslendirmiş ve eski oyunun en önemli isimlerinden biri olarak tanımlanmıştı.\n\nXbox Wire'ın resmi sayfasında, Jennifer Hale ve Geliştirici Lider Ivan Zorkic arasındaki görüşme yer alıyor. Zorkic, Bastila'nın orijinal oyunun temel parçası olduğunu ve remake'de de core bir rol oynadığını belirtti. Oyuncuların karakteri anımsayabileceği şekilde authentic bir şekilde sunulması hedefleniyor. Jennifer Hale'ın sesi, kişiliği ve karakteri güncellenmeden orijinal kalitesiyle korunduğu ifade edildi.\n\nOyuncular için bu haber, KOTOR remake'sinin orijinal ruhuna sadık kalacağına dair güçlü bir işaret niteliğindedir. Jennifer Hale'ın dönüşü, eski oyunculara nostalji yaşatırken yeni oyunculara da karakterin derinliğini kefetme fırsatı sunuyor. Remake, orijinal hikayenin niyetini koruyarak bağlamı genişletmeyi amaçlıyor.",
+    "etiketler": [
+     "#StarWarsKnightsOfTheOldRepublic",
+     "#XboxWire",
+     "#KOTORRemake"
+    ]
+   },
+   "en": {
+    "baslik": "Jennifer Hale returns for Star Wars: Knights of the Old Republic remake",
+    "ozet": "Jennifer Hale will voice Bastila Shan again in the Star Wars: Knights of the Old Republic remake on December 14, 2026.",
+    "metin": "Star Wars: Knights of the Old Republic is back in the news with an Xbox Wire article published on December 14, 2026. The upcoming remake will feature Jennifer Hale reprising her role as Bastila Shan, one of the most memorable characters from the original game.\n\nAccording to the official Xbox Wire page, Jennifer Hale and Lead Developer Ivan Zorkic discussed bringing Bastila back. Zorkic explained that Bastila is essential to the original game and remains core to the remake. The goal is to preserve the intent of the original story while strengthening its context. Her personality and identity are not being changed; instead, her existing role is being reinforced.\n\nFor players, this confirms that the remake will stay authentic to the original character. Jennifer Hale's voice and personality remain unchanged, offering nostalgia for longtime fans and a strong introduction for new players. The remake aims to tell the same story with a different storyteller while keeping Bastila's journey intact.",
+    "etiketler": [
+     "#StarWarsKnightsOfTheOldRepublic",
+     "#XboxWire",
+     "#KOTORRemake"
+    ]
+   },
+   "fr": {
+    "baslik": "Jennifer Hale revient pour le remake de Star Wars: Knights of the Old Republic",
+    "ozet": "Jennifer Hale doublera à nouveau Bastila Shan dans le remake de Star Wars: Knights of the Old Republic le 14 décembre 2026.",
+    "metin": "Star Wars: Knights of the Old Republic fait à nouveau l'actualité avec un article Xbox Wire publié le 14 décembre 2026. Le remake à venir proposera Jennifer Hale reprenant son rôle de Bastila Shan, l'un des personnages les plus mémorables du jeu original.\n\nSelon la page officielle Xbox Wire, Jennifer Hale et le développeur principal Ivan Zorkic ont discuté du retour de Bastila. Zorkic a expliqué que Bastila est essentielle au jeu original et reste centrale dans le remake. L'objectif est de préserver l'intention de l'histoire originale tout en renforçant son contexte. Sa personnalité et son identité ne sont pas modifiées ; son rôle existant est plutôt renforcé.\n\nPour les joueurs, cela confirme que le remake restera fidèle au personnage original. La voix et la personnalité de Jennifer Hale demeurent inchangées, offrant nostalgie aux fans de longue date et une forte introduction aux nouveaux joueurs. Le remake raconte la même histoire avec un conteur différent tout en conservant le parcours de Bastila.",
+    "etiketler": [
+     "#StarWarsKnightsOfTheOldRepublic",
+     "#XboxWire",
+     "#KOTORRemake"
+    ]
+   },
+   "es": {
+    "baslik": "Jennifer Hale regresa para el remake de Star Wars: Knights of the Old Republic",
+    "ozet": "Jennifer Hale volverá a dar voz a Bastila Shan en el remake de Star Wars: Knights of the Old Republic el 14 de diciembre de 2026.",
+    "metin": "Star Wars: Knights of the Old Republic vuelve a la noticia con un artículo de Xbox Wire publicado el 14 de diciembre de 2026. El próximo remake contará con Jennifer Hale retomando su papel como Bastila Shan, uno de los personajes más memorables del juego original.\n\nSegún la página oficial de Xbox Wire, Jennifer Hale y el desarrollador principal Ivan Zorkic hablaron sobre el regreso de Bastila. Zorkic explicó que Bastila es esencial para el juego original y sigue siendo central en el remake. El objetivo es preservar la intención de la historia original mientras se fortalece su contexto. Su personalidad e identidad no cambian; su rol existente se refuerza.\n\nPara los jugadores, esto confirma que el remake se mantendrá fiel al personaje original. La voz y personalidad de Jennifer Hale permanecen sin cambios, ofreciendo nostalgia a los fanáticos de larga data y una fuerte introducción a los nuevos jugadores. El remake cuenta la misma historia con un narrador diferente mientras conserva el viaje de Bastila.",
+    "etiketler": [
+     "#StarWarsKnightsOfTheOldRepublic",
+     "#XboxWire",
+     "#KOTORRemake"
+    ]
+   },
+   "de": {
+    "baslik": "Jennifer Hale kehrt für das Star Wars: Knights of the Old Republic Remake zurück",
+    "ozet": "Jennifer Hale spricht Bastila Shan erneut im Star Wars: Knights of the Old Republic Remake am 14. Dezember 2026.",
+    "metin": "Star Wars: Knights of the Old Republic ist wieder in den Nachrichten mit einem Xbox Wire Artikel, der am 14. Dezember 2026 veröffentlicht wurde. Das kommende Remake wird Jennifer Hale enthalten, die ihre Rolle als Bastila Shan wieder aufnimmt, eine der denkwürdigsten Figuren des Originalspiels.\n\nLaut der offiziellen Xbox Wire Seite haben Jennifer Hale und Lead Developer Ivan Zorkic über die Rückkehr von Bastila gesprochen. Zorkic erklärte, dass Bastila wesentlich für das Originalspiel ist und auch im Remake zentral bleibt. Das Ziel ist, die Absicht der Originalgeschichte zu bewahren und gleichzeitig den Kontext zu stärken. Ihre Persönlichkeit und Identität werden nicht geändert; stattdessen wird ihre bestehende Rolle verstärkt.\n\nFür Spieler bestätigt dies, dass das Remake dem Originalcharakter treu bleibt. Jennifer Hales Stimme und Persönlichkeit bleiben unverändert und bieten Nostalgie für langjährige Fans sowie eine starke Einführung für neue Spieler. Das Remake erzählt dieselbe Geschichte mit einem anderen Erzähler, behält aber Bastilas Reise bei.",
+    "etiketler": [
+     "#StarWarsKnightsOfTheOldRepublic",
+     "#XboxWire",
+     "#KOTORRemake"
+    ]
+   },
+   "nl": {
+    "baslik": "Jennifer Hale keert terug voor Star Wars: Knights of the Old Republic remake",
+    "ozet": "Jennifer Hale spreekt Bastila Shan opnieuw in de Star Wars: Knights of the Old Republic remake op 14 december 2026.",
+    "metin": "Star Wars: Knights of the Old Republic is weer in het nieuws met een Xbox Wire artikel gepubliceerd op 14 december 2026. De komende remake zal Jennifer Hale bevatten die haar rol als Bastila Shan opnieuw opneemt, een van de meest gedenkwaardige personages uit het originele spel.\n\nVolgens de officiële Xbox Wire pagina hebben Jennifer Hale en Lead Developer Ivan Zorkic gesproken over het terugbrengen van Bastila. Zorkic legde uit dat Bastila essentieel is voor het originele spel en ook in de remake centraal blijft. Het doel is om de intentie van het originele verhaal te behouden terwijl de context wordt versterkt. Haar persoonlijkheid en identiteit worden niet veranderd; in plaats daarvan wordt haar bestaande rol versterkt.\n\nVoor spelers bevestigt dit dat de remake trouw blijft aan het originele personage. Jennifer Hales stem en persoonlijkheid blijven ongewijzigd en bieden nostalgie voor langetermijnfans en een sterke introductie voor nieuwe spelers. De remake vertelt hetzelfde verhaal met een andere verteller, maar houdt Bastila's reis intact.",
+    "etiketler": [
+     "#StarWarsKnightsOfTheOldRepublic",
+     "#XboxWire",
+     "#KOTORRemake"
+    ]
+   },
+   "zh": {
+    "baslik": "Jennifer Hale将回归《星球大战：旧共和国武士》重制版",
+    "ozet": "Jennifer Hale将于2026年12月14日再次为《星球大战：旧共和国武士》重制版中的巴斯蒂拉·尚配音。",
+    "metin": "《星球大战：旧共和国武士》再次成为新闻焦点，Xbox Wire于2026年12月14日发布了一篇文章。即将推出的重制版将由Jennifer Hale重新为巴斯蒂拉·尚配音，她是原版游戏中最令人难忘的角色之一。\n\n根据Xbox Wire官方页面，Jennifer Hale和首席开发人员Ivan Zorkic讨论了让巴斯蒂拉回归的事宜。Zorkic表示，巴斯蒂拉是原版游戏的重要组成部分，在重制版中依然是核心角色。目标是保留原版故事的意图，同时加强其背景。她的性格和身份不会改变，而是强化她现有的角色。\n\n对玩家来说，这证实了重制版将忠实于原版角色。Jennifer Hale的声音和个性保持不变，为老玩家带来怀旧情怀，也为新玩家提供了深入了解该角色的机会。重制版以不同讲述者讲述同一个故事，同时保留巴斯蒂拉的旅程。",
+    "etiketler": [
+     "#StarWarsKnightsOfTheOldRepublic",
+     "#XboxWire",
+     "#KOTORRemake"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "star-wars-knights-of-the-old-republic-jennifer-hale-remake-2026-12-14",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://news.xbox.com/en-us/2026/12/14/star-wars-knights-of-the-old-republic-jennifer-hale-returns/",
+   "teyit_zamani": "2026-12-14T18:10:03.201414+00:00",
+   "oyuncuya_fayda": "KOTOR remake'sinde Jennifer Hale'ın dönüşüyle orijinal karakter sesi ve hikaye sadakati korunuyor.",
+   "hype": 3,
+   "senaryo_onarim": {
+    "tr": "sahne 1: alt_kart.baslik ölçüye uymuyor, \"CTRL+A GAME\" kullanıldı; sahne 4: sayı kutusu (14 Aralık) haber metninde yok ya da sığmıyor, çıkarıldı; sahne 5: kapanış anlatımında site adı yoktu, dilin kapanış cümlesi eklendi",
+    "en": "sahne 1: alt_kart.baslik ölçüye uymuyor, \"CTRL+A GAME\" kullanıldı; sahne 4: sayı kutusu (December 14) haber metninde yok ya da sığmıyor, çıkarıldı; sahne 5: kapanış anlatımında site adı yoktu, dilin kapanış cümlesi eklendi",
+    "fr": "sahne 1: alt_kart.baslik ölçüye uymuyor, \"CTRL+A GAME\" kullanıldı; sahne 2: alt_kart.alt ölçüye uymuyor, \"CTRL+A GAME\" kullanıldı; sahne 4: alt_kart.alt ölçüye uymuyor, \"CTRL+A GAME\" kullanıldı; sahne 4: sayı kutusu (1er décembre) haber metninde yok ya da sığmıyor, çıkarıldı; sahne 5: kapanış anlatımında site adı yoktu, dilin kapanış cümlesi eklendi",
+    "es": "sahne 1: alt_kart.baslik ölçüye uymuyor, \"CTRL+A GAME\" kullanıldı; sahne 3: alt_kart.alt ölçüye uymuyor, \"CTRL+A GAME\" kullanıldı; sahne 4: alt_kart.alt ölçüye uymuyor, \"CTRL+A GAME\" kullanıldı; sahne 4: sayı kutusu (1 de diciembre) haber metninde yok ya da sığmıyor, çıkarıldı; sahne 5: alt_kart.baslik ölçüye uymuyor, \"CTRL+A GAME\" kullanıldı; sahne 5: kapanış anlatımında site adı yoktu, dilin kapanış cümlesi eklendi"
+   },
+   "senaryo_atlanan": {
+    "tr": "Düzeltme hakkı kalmadı: sahneler[0].veri.vurgu[1]: başlıkta aynen geçen bir parça olmalı",
+    "en": "Düzeltme hakkı kalmadı: sahneler[0].veri.vurgu[1]: başlıkta aynen geçen bir parça olmalı",
+    "fr": "Düzeltme hakkı kalmadı: sahneler[0].veri.vurgu[1]: başlıkta aynen geçen bir parça olmalı",
+    "es": "Düzeltme hakkı kalmadı: sahneler[0].veri.vurgu[1]: başlıkta aynen geçen bir parça olmalı"
+   },
+   "eklenme": "2026-12-14T21:17:15.186804+03:00"
+  }
+ },
+ {
   "id": "outbound-meet-the-locals-guncellemesi-ps5-2026-12-14",
   "oyun": "Outbound",
   "tarih": "2026-12-14",

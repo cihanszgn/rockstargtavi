@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"d6216acbc5c6",
+"038b0e63554d",
 "2026-12-14"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,12 +120,12 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"ad841943ef2e",
+"cb744f394617",
 "2026-12-14"
 ],
 "de/spiele/apex-legends.html": [
-"a8cfec50fb5e",
-"2026-12-11"
+"d298237f4073",
+"2026-12-14"
 ],
 "de/spiele/arc-raiders.html": [
 "baf57533aabf",
@@ -208,7 +208,7 @@
 "2026-12-08"
 ],
 "de/spiele/index.html": [
-"ef62144ada91",
+"cd0e9c4d837f",
 "2026-12-14"
 ],
 "de/spiele/knight-online.html": [
@@ -316,8 +316,8 @@
 "2026-12-04"
 ],
 "de/thema/apexlegends.html": [
-"deee16a80ecc",
-"2026-12-13"
+"2d5fb57e811c",
+"2026-12-14"
 ],
 "de/thema/blizzard.html": [
 "7d121d2bb74b",
@@ -440,7 +440,7 @@
 "2026-12-14"
 ],
 "de/thema/tur-guncelleme.html": [
-"d4345ee76eae",
+"239cac15885e",
 "2026-12-14"
 ],
 "de/thema/tur-haber.html": [
@@ -480,7 +480,7 @@
 "2026-11-22"
 ],
 "de/thema/xbox.html": [
-"f44d5f6100b0",
+"593dfaec9c13",
 "2026-12-14"
 ],
 "de/thema/xboxgamepass.html": [
@@ -497,6 +497,10 @@
 ],
 "de/thema/xboxseriesxs.html": [
 "8eb7e600980d",
+"2026-12-14"
+],
+"de/thema/xboxwire.html": [
+"f8c7ca2057de",
 "2026-12-14"
 ],
 "de/ueber-uns.html": [
@@ -524,12 +528,12 @@
 "2026-12-14"
 ],
 "en/game-news.html": [
-"f8343797f475",
+"2c99468d24ce",
 "2026-12-14"
 ],
 "en/game/apex-legends.html": [
-"0a6cab62a7a7",
-"2026-12-11"
+"2d925e415cf6",
+"2026-12-14"
 ],
 "en/game/arc-raiders.html": [
 "662d96fc28ae",
@@ -612,7 +616,7 @@
 "2026-12-08"
 ],
 "en/game/index.html": [
-"9f1872740d9d",
+"3609975bf0a8",
 "2026-12-14"
 ],
 "en/game/knight-online.html": [
@@ -788,7 +792,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"3893c5886104",
+"d1f8749c1816",
 "2026-12-14"
 ],
 "en/languages.html": [
@@ -824,8 +828,8 @@
 "2026-12-04"
 ],
 "en/tag/apexlegends.html": [
-"0c03ad26b748",
-"2026-12-13"
+"a674a4c6607d",
+"2026-12-14"
 ],
 "en/tag/blizzard.html": [
 "a16720c7e996",
@@ -948,7 +952,7 @@
 "2026-12-14"
 ],
 "en/tag/tur-guncelleme.html": [
-"cf87bc061d38",
+"fec97cc8f364",
 "2026-12-14"
 ],
 "en/tag/tur-haber.html": [
@@ -988,7 +992,7 @@
 "2026-11-22"
 ],
 "en/tag/xbox.html": [
-"e82f2378ce0b",
+"c41e5e5621a2",
 "2026-12-14"
 ],
 "en/tag/xboxgamepass.html": [
@@ -1005,6 +1009,10 @@
 ],
 "en/tag/xboxseriesxs.html": [
 "fb6886f83d23",
+"2026-12-14"
+],
+"en/tag/xboxwire.html": [
+"7b27b528bc3d",
 "2026-12-14"
 ],
 "es/about.html": [
@@ -1096,12 +1104,12 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"191807f78c5c",
+"728950c70d6e",
 "2026-12-14"
 ],
 "es/juego/apex-legends.html": [
-"1f8884383424",
-"2026-12-11"
+"b28ac4c5f340",
+"2026-12-14"
 ],
 "es/juego/arc-raiders.html": [
 "126e476102d7",
@@ -1184,7 +1192,7 @@
 "2026-12-08"
 ],
 "es/juego/index.html": [
-"e3035377d0d1",
+"84290c05ff53",
 "2026-12-14"
 ],
 "es/juego/knight-online.html": [
@@ -1292,7 +1300,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"51a2c66354cc",
+"1e45abdde24a",
 "2026-12-14"
 ],
 "es/ofertas.html": [
@@ -1320,8 +1328,8 @@
 "2026-12-04"
 ],
 "es/tema/apexlegends.html": [
-"3ef0cd4276c4",
-"2026-12-13"
+"a2187739f41a",
+"2026-12-14"
 ],
 "es/tema/blizzard.html": [
 "db2fea07b9c2",
@@ -1444,7 +1452,7 @@
 "2026-12-14"
 ],
 "es/tema/tur-guncelleme.html": [
-"3e70f4d67296",
+"c5f51b0b2284",
 "2026-12-14"
 ],
 "es/tema/tur-haber.html": [
@@ -1484,7 +1492,7 @@
 "2026-11-22"
 ],
 "es/tema/xbox.html": [
-"23bf8e4300e1",
+"51b7b4383266",
 "2026-12-14"
 ],
 "es/tema/xboxgamepass.html": [
@@ -1503,6 +1511,10 @@
 "514071744679",
 "2026-12-14"
 ],
+"es/tema/xboxwire.html": [
+"834c40d3eba7",
+"2026-12-14"
+],
 "etiket/aion2.html": [
 "f1b6d7a43adb",
 "2026-12-13"
@@ -1512,8 +1524,8 @@
 "2026-12-04"
 ],
 "etiket/apexlegends.html": [
-"d66e3f404523",
-"2026-12-13"
+"6528cff2df6a",
+"2026-12-14"
 ],
 "etiket/blizzard.html": [
 "24c5c4830620",
@@ -1636,7 +1648,7 @@
 "2026-12-14"
 ],
 "etiket/tur-guncelleme.html": [
-"d209bcccf2f8",
+"c75f345855b8",
 "2026-12-14"
 ],
 "etiket/tur-haber.html": [
@@ -1676,7 +1688,7 @@
 "2026-11-22"
 ],
 "etiket/xbox.html": [
-"26f924b51bbf",
+"0c6439407b66",
 "2026-12-14"
 ],
 "etiket/xboxgamepass.html": [
@@ -1695,12 +1707,16 @@
 "0d9287f16619",
 "2026-12-14"
 ],
+"etiket/xboxwire.html": [
+"922f9b4a3c20",
+"2026-12-14"
+],
 "fr/about.html": [
 "68d9cde433e6",
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"48864dbc9aaa",
+"57d5503ecd64",
 "2026-12-14"
 ],
 "fr/calendrier-sorties.html": [
@@ -1788,12 +1804,12 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"8dccb496ad6b",
+"5ad3dc7989e8",
 "2026-12-14"
 ],
 "fr/jeu/apex-legends.html": [
-"b35c849e3534",
-"2026-12-11"
+"6fc9e18cb65c",
+"2026-12-14"
 ],
 "fr/jeu/arc-raiders.html": [
 "656a8d1e292a",
@@ -1876,7 +1892,7 @@
 "2026-12-08"
 ],
 "fr/jeu/index.html": [
-"7b4988c2b982",
+"6016af438fb2",
 "2026-12-14"
 ],
 "fr/jeu/knight-online.html": [
@@ -2008,8 +2024,8 @@
 "2026-12-04"
 ],
 "fr/sujet/apexlegends.html": [
-"8d2ecd5273ee",
-"2026-12-13"
+"ca936f6a57a3",
+"2026-12-14"
 ],
 "fr/sujet/blizzard.html": [
 "4b955e20ca0c",
@@ -2132,7 +2148,7 @@
 "2026-12-14"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"e864b5aebc83",
+"c2d32b161641",
 "2026-12-14"
 ],
 "fr/sujet/tur-haber.html": [
@@ -2172,7 +2188,7 @@
 "2026-11-22"
 ],
 "fr/sujet/xbox.html": [
-"4020e3473102",
+"e5205529a53b",
 "2026-12-14"
 ],
 "fr/sujet/xboxgamepass.html": [
@@ -2189,6 +2205,10 @@
 ],
 "fr/sujet/xboxseriesxs.html": [
 "7c3468c1d50d",
+"2026-12-14"
+],
+"fr/sujet/xboxwire.html": [
+"68ccba629f57",
 "2026-12-14"
 ],
 "gizlilik.html": [
@@ -2228,7 +2248,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"49f0156d5373",
+"c4a025479e06",
 "2026-12-14"
 ],
 "indirimler.html": [
@@ -2248,12 +2268,12 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"29bc3a4193eb",
+"b81d1b275bc9",
 "2026-12-14"
 ],
 "nl/games/apex-legends.html": [
-"4c7fd638d903",
-"2026-12-11"
+"23578dbd1af0",
+"2026-12-14"
 ],
 "nl/games/arc-raiders.html": [
 "4f3c6b40b93b",
@@ -2336,7 +2356,7 @@
 "2026-12-08"
 ],
 "nl/games/index.html": [
-"3d478157a463",
+"df77e0d6f0cf",
 "2026-12-14"
 ],
 "nl/games/knight-online.html": [
@@ -2516,7 +2536,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"03d0f8b651e3",
+"20d4fa2a6c90",
 "2026-12-14"
 ],
 "nl/nieuws.html": [
@@ -2532,8 +2552,8 @@
 "2026-12-04"
 ],
 "nl/onderwerp/apexlegends.html": [
-"975a641d48d6",
-"2026-12-13"
+"9c7fc4a37c30",
+"2026-12-14"
 ],
 "nl/onderwerp/blizzard.html": [
 "8346c0ce643d",
@@ -2656,7 +2676,7 @@
 "2026-12-14"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"2f21defbc7ce",
+"fddd53fa0f06",
 "2026-12-14"
 ],
 "nl/onderwerp/tur-haber.html": [
@@ -2696,7 +2716,7 @@
 "2026-11-22"
 ],
 "nl/onderwerp/xbox.html": [
-"249e2a6cf360",
+"9ed63d1e0068",
 "2026-12-14"
 ],
 "nl/onderwerp/xboxgamepass.html": [
@@ -2713,6 +2733,10 @@
 ],
 "nl/onderwerp/xboxseriesxs.html": [
 "bec236e049f5",
+"2026-12-14"
+],
+"nl/onderwerp/xboxwire.html": [
+"307a8bbeb000",
 "2026-12-14"
 ],
 "nl/over-ons.html": [
@@ -2736,12 +2760,12 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"6c25a4a14cd1",
+"780604114aa1",
 "2026-12-14"
 ],
 "oyun/apex-legends.html": [
-"305e7189fcae",
-"2026-12-11"
+"5950734452ff",
+"2026-12-14"
 ],
 "oyun/arc-raiders.html": [
 "455e0bc4dfd4",
@@ -2824,7 +2848,7 @@
 "2026-12-08"
 ],
 "oyun/index.html": [
-"6a3edc6d2848",
+"e04d17022723",
 "2026-12-14"
 ],
 "oyun/knight-online.html": [
@@ -3112,8 +3136,8 @@
 "2026-12-04"
 ],
 "zh/huati/apexlegends.html": [
-"b8fe1063cb81",
-"2026-12-13"
+"9820663b7a9f",
+"2026-12-14"
 ],
 "zh/huati/blizzard.html": [
 "e26a8b950e65",
@@ -3236,7 +3260,7 @@
 "2026-12-14"
 ],
 "zh/huati/tur-guncelleme.html": [
-"5177b0b0e3aa",
+"76150dfcc721",
 "2026-12-14"
 ],
 "zh/huati/tur-haber.html": [
@@ -3276,7 +3300,7 @@
 "2026-11-22"
 ],
 "zh/huati/xbox.html": [
-"bf822f2fcf45",
+"afec2c542d2d",
 "2026-12-14"
 ],
 "zh/huati/xboxgamepass.html": [
@@ -3295,8 +3319,12 @@
 "b4daa8305f2b",
 "2026-12-14"
 ],
+"zh/huati/xboxwire.html": [
+"0a2f19509973",
+"2026-12-14"
+],
 "zh/index.html": [
-"864611c694a9",
+"4472bc5bd77d",
 "2026-12-14"
 ],
 "zh/laiyuan.html": [
@@ -3320,12 +3348,12 @@
 "2026-12-13"
 ],
 "zh/youxi-xinwen.html": [
-"d73c73cff26d",
+"6d2899d4e990",
 "2026-12-14"
 ],
 "zh/youxi/apex-legends.html": [
-"3dab783c37c3",
-"2026-12-11"
+"c075b54f8930",
+"2026-12-14"
 ],
 "zh/youxi/arc-raiders.html": [
 "3672b0e28f41",
@@ -3408,7 +3436,7 @@
 "2026-12-08"
 ],
 "zh/youxi/index.html": [
-"96d2593986f8",
+"7ae21ea2be38",
 "2026-12-14"
 ],
 "zh/youxi/knight-online.html": [
