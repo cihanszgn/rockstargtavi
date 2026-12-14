@@ -15453,6 +15453,738 @@
    },
    "youtube": "https://www.youtube.com/shorts/m_wohqo0gxo"
   },
+  "tolunay-oren-20261214-MfHJip4r-klip-01": {
+   "hesap": "klip",
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "bilinen_kutu",
+     "kare": 43,
+     "medyan_yuz_alani": 0.039879,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "6508c34ed0209852f3aaf942a376e070331b1deaaa07752b350bf7b58eccdf29",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 43
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "inkling",
+      "nemotron",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 4,
+     "imza": "0c2cf0eed051b6ebadc1b112f6b4b63c3dac8808b86467a208cbf58078604c0f",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "inkling",
+       "alinti": "Onlar öğrensin Türkçe'yi.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2423.03,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor ve bağlamsız izleyiciye açık: Amerika'da Türkçe gezdiğini söyleyen kişinin 'Onlar öğrensin Türkçe'yi' cevabı absürt bir özgüven/kibir esprisi taşıyor. Ancak espri tek hamlelik, basit bir gülümseten an; 'Ben de İngilizce öğreneyim' satırı punchline'ı biraz dağıtıyor ve 7+ için gereken güçlü, net sonuç etkisini tam vermiyor. Sonrasındaki spor/kalkışma kısmı espriye katkısız, sıradan konuşma.",
+       "kanitli": true,
+       "kurulum_alintisi": "Sen Amerika'da Türkçe mi gezdin?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2418.45,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 6,
+       "sure_sn": 167.3
+      },
+      {
+       "aile": "step",
+       "alinti": "Onlar öğrensin Türkçe'yi.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2423.03,
+       "gerekce": "Amerika'da Türkçe konuşulmasına karşı 'İngilizceye gerek yok, onlar Türkçe öğrensin' absürtlüğü bağlam bilmeyene açık, net ve kendi başına komik.",
+       "kanitli": true,
+       "kurulum_alintisi": "Sen Amerika'da Türkçe mi gezdin?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2418.45,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 7,
+       "sure_sn": 103.4
+      },
+      {
+       "aile": "claude",
+       "alinti": "Ben de İngilizce öğreneyim.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2424.41,
+       "gerekce": "Kurulum ilk saniyede başlıyor ve bağlam bilmeyen izleyici sorunun ne ima ettiğini anlayabiliyor. Espri, 'Onlar öğrensin Türkçe'yi' ile kurulan 'herkes Türkçe öğrensin, ben İngilizce' tersine dönüşüyle geliyor; kendini merkeze koyan bir mantık, hafif ve gülümseten. Ancak sözün kendisi sıradan, kurulumla aralarındaki bağ zayıf ve kesitin geri kalanı (spor, 'head out', 'kalk') espriye katkı yapmıyor. Güçlü bir sonuç ya da beklenmedik bir kırılma yok, bu yüzden 8'in altında kalıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Sen Amerika'da Türkçe mi gezdin?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2418.45,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 29.2
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Oğlum İngilizceye ne gerek var?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2421.91,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor ancak espri zayıf ve sadece bir tepki/tepkisel konuşma niteliğinde. Bağlam bilmeyen izleyiciye açık ve kendi başına komik bir kurulum-sonuç yapısı yok.",
+       "kanitli": true,
+       "kurulum_alintisi": "Sen Amerika'da Türkçe mi gezdin?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2418.45,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 8.2
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15001,\"limit\":15000}}",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "gpt",
+       "hata": "age to purchase more credits or try again at Dec 19th, 2026 7:42 AM.\"}\n{\"type\":\"turn.failed\",\"error\":{\"message\":\"You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 19th, 2026 7:42 AM.\"}}",
+       "kanitli": false,
+       "model": "codex/gpt-6.1-terra",
+       "neden": "cagri_hatasi",
+       "onay": false
+      }
+     ],
+     "puan": 5.5,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 2418.45,
+       "bit": 2420.19,
+       "metin": "Sen Amerika'da Türkçe mi gezdin?"
+      },
+      {
+       "bas": 2420.25,
+       "bit": 2421.03,
+       "metin": "He Türkçe gezdim."
+      },
+      {
+       "bas": 2421.91,
+       "bit": 2422.91,
+       "metin": "Oğlum İngilizceye ne gerek var?"
+      },
+      {
+       "bas": 2423.03,
+       "bit": 2424.29,
+       "metin": "Onlar öğrensin Türkçe'yi."
+      },
+      {
+       "bas": 2424.41,
+       "bit": 2425.23,
+       "metin": "Ben de İngilizce öğreneyim."
+      },
+      {
+       "bas": 2426.99,
+       "bit": 2427.47,
+       "metin": "İçerideyiz."
+      },
+      {
+       "bas": 2427.57,
+       "bit": 2428.75,
+       "metin": "Abla hadi kalk sporla."
+      },
+      {
+       "bas": 2434.72,
+       "bit": 2435.52,
+       "metin": "Head out hadi."
+      },
+      {
+       "bas": 2436.6,
+       "bit": 2437.32,
+       "metin": "Kalk kalk kalk kalk."
+      },
+      {
+       "bas": 2437.98,
+       "bit": 2439.2,
+       "metin": "Kalk spora gidiyoruz karı kalk."
+      }
+     ],
+     "dokum_metni": "Sen Amerika'da Türkçe mi gezdin? He Türkçe gezdim. Oğlum İngilizceye ne gerek var? Onlar öğrensin Türkçe'yi. Ben de İngilizce öğreneyim. İçerideyiz. Abla hadi kalk sporla. Head out hadi. Kalk kalk kalk kalk. Kalk spora gidiyoruz karı kalk.",
+     "klip_baslangic_sn": 2418.1,
+     "klip_bitis_sn": 2439.55
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "b9fa66cf00b801743e6e039c8a0caad58607d5ad42cb2c1e4e6d23373c3e55d7",
+    "paket_imza": "0c2cf0eed051b6ebadc1b112f6b4b63c3dac8808b86467a208cbf58078604c0f",
+    "puan": 60.25,
+    "surum": 1
+   },
+   "kanal_url": "https://www.youtube.com/@TolunayOren",
+   "kaynak": {
+    "dokum_metni": "Sen Amerika'da Türkçe mi gezdin? He Türkçe gezdim. Oğlum İngilizceye ne gerek var? Onlar öğrensin Türkçe'yi. Ben de İngilizce öğreneyim. İçerideyiz. Abla hadi kalk sporla. Head out hadi. Kalk kalk kalk kalk. Kalk spora gidiyoruz karı kalk.",
+    "kanal_url": "https://www.youtube.com/@TolunayOren",
+    "klip_baslangic_sn": 2418.1,
+    "klip_bitis_sn": 2439.55,
+    "vod_url": "https://www.youtube.com/watch?v=MfHJip4rb9E",
+    "yayin_tarihi": "2026-12-14"
+   },
+   "metin": {
+    "aciklama": "Amerika'da Türkçe gezdiğini ve İngilizceye gerek olmadığını söylüyor.\nKaynak: https://www.youtube.com/@TolunayOren\nYayının bu anı: https://youtu.be/MfHJip4rb9E?t=2418\nKomixsi",
+    "baslik": "Tolunay İngilizce gereksiz diyor",
+    "etiketler": [
+     "#Tolunay",
+     "#Youtube",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "50746bd34ee3275c01a9a34204ca41c1c29420ad1f7291abb38da815fbe3e650",
+    "otomatik": true,
+    "ozet": "b9fa66cf00b801743e6e039c8a0caad58607d5ad42cb2c1e4e6d23373c3e55d7",
+    "zaman": "2026-12-14T19:42:17Z"
+   },
+   "otomatik": true,
+   "oyun": "",
+   "paket": "cikti/tolunay-oren-20261214-MfHJip4r/klip-01.json",
+   "sure": 21.47,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-14",
+   "yayinci": "Tolunay Ören",
+   "yayinda": {
+    "kapak": "klip-tolunay-oren-20261214-MfHJip4r-klip-01-kapak.jpg",
+    "mp4_1080": "klip-tolunay-oren-20261214-MfHJip4r-klip-01-1080.mp4",
+    "mp4_540": "klip-tolunay-oren-20261214-MfHJip4r-klip-01-540.mp4",
+    "mp4_720": "klip-tolunay-oren-20261214-MfHJip4r-klip-01-720.mp4",
+    "sure": 21.47,
+    "yuklenen_ozet": "b9fa66cf00b801743e6e039c8a0caad58607d5ad42cb2c1e4e6d23373c3e55d7",
+    "zaman": "2026-12-14T19:42:44Z"
+   }
+  },
+  "tolunay-oren-20261214-MfHJip4r-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 115,
+     "medyan_yuz_alani": 0.018025,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "9871898bee5a988c4c3c24f63dc901c5ec83402bdccba4dcdc74b13837d83900",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 115
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "inkling",
+      "nemotron",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 4,
+     "imza": "ae0bf1ce3adeb4e98ede417cb431db9c7137380a8df79e681cd81b04cd7f3e36",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "inkling",
+       "alinti": "Kas beyni diye bir şey de var.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2636.71,
+       "gerekce": "Bağlam gerektirmeyen, kendi içinde tutarlı absürt bir bit: dinlenme karşıtı kişi kaslara beyin ve hafıza atfederek 'kas sporu bıraktığını sanıp büyümez' diye mantık yürütüyor; kasın varoluşsal sorgulaması ('niye ben duruyorum ki') ve 'Kas beyni diye bir şey de var' düğümü net bir sonuç veriyor. Kurulum ilk 3 saniyede başlıyor. Ancak aradaki oyun/teknik konuşmaları (Curse, hız) ve uzayan 'diyecek yani' tekrarları tempoyu dağıtıyor; bu yüzden 8 değil, 7.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bir gün dinleneceksin eşek kas çıksın diye.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2581.27,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 7,
+       "sure_sn": 117.5
+      },
+      {
+       "aile": "step",
+       "alinti": "Kas beyni diye bir şey de var.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2636.71,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor ve absürt sonuç var; ancak aradaki oyun/teknik konuşmalar komedi akışını zayıflatıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bir gün dinleneceksin eşek kas çıksın diye.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2581.27,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 6,
+       "sure_sn": 142.9
+      },
+      {
+       "aile": "claude",
+       "alinti": "Kas beyni diye bir şey de var.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2636.71,
+       "gerekce": "Kurulum ilk 3 saniyede ve net: dinlenme yok, kas çıksın diye. Kas hafızası ve beyni üzerine artan absürtlük gülümsetiyor, ama asıl vuruş önceki 'kasın hafızası' zincirine bağlı ve tek başına izleyiciye tam açık değil. Bu yüzden 7 değil 6.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bir gün dinleneceksin eşek kas çıksın diye.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2581.27,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 6,
+       "sure_sn": 28.7
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Bir gün dinleneceksin eşek kas çıksın diye.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2581,
+       "gerekce": "İlk 3 saniyede kurulum var ancak dökümde net bir espri sonucu yok; sadece teknik spor konuşması ve tekrarlayan cümleler mevcut.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bir gün dinleneceksin eşek kas çıksın diye.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2581,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 7.1
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15001,\"limit\":15000}}",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      }
+     ],
+     "puan": 6.0,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 2581.27,
+       "bit": 2583.49,
+       "metin": "Bir gün dinleneceksin eşek kas çıksın diye."
+      },
+      {
+       "bas": 2583.77,
+       "bit": 2584.33,
+       "metin": "Manyak mısın sen?"
+      },
+      {
+       "bas": 2584.61,
+       "bit": 2585.61,
+       "metin": "Dinlenme diye bir şey yok oğlum."
+      },
+      {
+       "bas": 2585.75,
+       "bit": 2586.19,
+       "metin": "Basacaksın."
+      },
+      {
+       "bas": 2586.73,
+       "bit": 2587.95,
+       "metin": "Her daim basacaksın."
+      },
+      {
+       "bas": 2588.13,
+       "bit": 2588.63,
+       "metin": "Curse atalım."
+      },
+      {
+       "bas": 2588.85,
+       "bit": 2589.03,
+       "metin": "Curse."
+      },
+      {
+       "bas": 2598.01,
+       "bit": 2599.39,
+       "metin": "İyi bu daha hızlı oluyormuş."
+      },
+      {
+       "bas": 2599.49,
+       "bit": 2600.25,
+       "metin": "Bunu yapabiliriz."
+      },
+      {
+       "bas": 2600.41,
+       "bit": 2601.31,
+       "metin": "Diğerlerinden daha hızlı."
+      },
+      {
+       "bas": 2602.37,
+       "bit": 2603.25,
+       "metin": "Hayır dinlenmeli."
+      },
+      {
+       "bas": 2603.35,
+       "bit": 2605.13,
+       "metin": "Oğlum siz hiç hayatınızda spora gittiniz mi?"
+      },
+      {
+       "bas": 2605.13,
+       "bit": 2606.93,
+       "metin": "benim ömrümün yarısı sporda geçti beyler."
+      },
+      {
+       "bas": 2607.07,
+       "bit": 2607.95,
+       "metin": "Ne anlatıyorsunuz da siz?"
+      },
+      {
+       "bas": 2608.69,
+       "bit": 2609.33,
+       "metin": "Dinlenmeyeceksin oğlum."
+      },
+      {
+       "bas": 2609.43,
+       "bit": 2611.11,
+       "metin": "Kaslar bir anda gevşemeyecek anladın mı?"
+      },
+      {
+       "bas": 2611.45,
+       "bit": 2613.41,
+       "metin": "Kas diyecek ki bu adam sporu bıraktı."
+      },
+      {
+       "bas": 2613.91,
+       "bit": 2615.37,
+       "metin": "He bu adam sporu bıraktı diyecek."
+      },
+      {
+       "bas": 2615.53,
+       "bit": 2617.47,
+       "metin": "O zaman diyecek ben şey yapmayayım diyecek yani."
+      },
+      {
+       "bas": 2617.57,
+       "bit": 2620.07,
+       "metin": "O zaman niye ben duruyorum ki kasım ki diyecek yani anladın mı?"
+      },
+      {
+       "bas": 2620.29,
+       "bit": 2621.71,
+       "metin": "O yüzden bırakmayacaksın sporu."
+      },
+      {
+       "bas": 2622.67,
+       "bit": 2623.69,
+       "metin": "Ne sporu tam olarak?"
+      },
+      {
+       "bas": 2624.55,
+       "bit": 2625.73,
+       "metin": "Ney ney spor hocam?"
+      },
+      {
+       "bas": 2625.77,
+       "bit": 2626.37,
+       "metin": "Ne anlatıyorduk?"
+      },
+      {
+       "bas": 2628.95,
+       "bit": 2629.91,
+       "metin": "Kas nereden biliyor?"
+      },
+      {
+       "bas": 2629.99,
+       "bit": 2631.99,
+       "metin": "Oğlum kasın hafızası bile var hafızası."
+      },
+      {
+       "bas": 2632.21,
+       "bit": 2632.99,
+       "metin": "Beyni yok mu sanıyorsun?"
+      },
+      {
+       "bas": 2633.11,
+       "bit": 2634.09,
+       "metin": "Adamın hafızası var mı?"
+      },
+      {
+       "bas": 2634.47,
+       "bit": 2635.89,
+       "metin": "Sen diyorsun ki beyni yok."
+      },
+      {
+       "bas": 2636.71,
+       "bit": 2638.03,
+       "metin": "Kas beyni diye bir şey de var."
+      }
+     ],
+     "dokum_metni": "Bir gün dinleneceksin eşek kas çıksın diye. Manyak mısın sen? Dinlenme diye bir şey yok oğlum. Basacaksın. Her daim basacaksın. Curse atalım. Curse. İyi bu daha hızlı oluyormuş. Bunu yapabiliriz. Diğerlerinden daha hızlı. Hayır dinlenmeli. Oğlum siz hiç hayatınızda spora gittiniz mi? benim ömrümün yarısı sporda geçti beyler. Ne anlatıyorsunuz da siz? Dinlenmeyeceksin oğlum. Kaslar bir anda gevşemeyecek anladın mı? Kas diyecek ki bu adam sporu bıraktı. He bu adam sporu bıraktı diyecek. O zaman diyecek ben şey yapmayayım diyecek yani. O zaman niye ben duruyorum ki kasım ki diyecek yani anladın mı? O yüzden bırakmayacaksın sporu. Ne sporu tam olarak? Ney ney spor hocam? Ne anlatıyorduk? Kas nereden biliyor? Oğlum kasın hafızası bile var hafızası. Beyni yok mu sanıyorsun? Adamın hafızası var mı? Sen diyorsun ki beyni yok. Kas beyni diye bir şey de var.",
+     "klip_baslangic_sn": 2580.92,
+     "klip_bitis_sn": 2638.38
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "paket_imza": "ae0bf1ce3adeb4e98ede417cb431db9c7137380a8df79e681cd81b04cd7f3e36",
+    "puan": 60.0,
+    "surum": 1
+   },
+   "kuyruk": {
+    "puan": 60.0,
+    "zaman": "2026-12-14T19:42:17Z"
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261214-MfHJip4r/klip-02.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261214-MfHJip4r-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 101,
+     "medyan_yuz_alani": 0.015287,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "0fcd1b3e76e99a78c29a8357b255e1b7d78561430b1c4fe08342d75252440008",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 101
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "inkling",
+      "nemotron",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 4,
+     "imza": "dfc13ee73fbeb238efa21af800cd0355fe4c96d075fd66e31138b782ed517451",
+     "neden": "komedi_puani_dusuk",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "step",
+       "alinti": "Kafaya sıktık yanlışlıkla.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 4745.91,
+       "gerekce": "Kesit tamamen oyun içi diyalog ve tepkilerden oluşuyor. Bağlam bilmeyen izleyici için net bir kurulum ve bağımsız komik sonuç yok; 'hangi araba istiyor', 'adrenalin basalım', 'overpowered' gibi ifadeler teknik/oyun jargonu. 'Kafaya sıktık yanlışlıkla' gibi cümleler bağlama bağlı kalıyor, açık ve kendi başına komik bir yapı kurulmuyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Oğlum içeride insan var.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 4697.47,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 82.0
+      },
+      {
+       "aile": "inkling",
+       "alinti": "Kafaya sıktık yanlışlıkla.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 4745.91,
+       "gerekce": "İlk 3 saniyedeki 'Oğlum içeride insan var.' kurulumu ile kesit sonundaki 'Kafaya sıktık yanlışlıkla.' arasında karanlık bir ironi var; bağlam bilmeyen izleyici de 'içeride insan var' denmesine rağmen kafaya sıktıklarını anlayabilir. Ancak espri iki uzak satır arasında kuruluyor, arada uzun boşluk ve dolgu (adrenalin, overpowered, araba muhabbeti) var; teslimat düz ve tepki ağırlıklı. Gülümseten ama güçlü bir punchline değil, 7 eşiğini geçmez.",
+       "kanitli": true,
+       "kurulum_alintisi": "Oğlum içeride insan var.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 4697.47,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 110.1
+      },
+      {
+       "aile": "claude",
+       "alinti": "Kafaya sıktık yanlışlıkla.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 4745.91,
+       "gerekce": "Esprinin asıl gerilimi 'sessiz sakin görev' fikrinin tersine dönmesi: bir gecede ciddi bir olay beklenirken 'Kafaya sıktık yanlışlıkla' ani ve kuru bir kırılma yaratıyor. Ancak kurulum dağınık; sessiz görev planı kesitin içinde geç geliyor ve arada ilgisiz sözler gülmeyi zayıflatıyor. Bağlam bilmeyen izleyici için net bir komik kurulum yok, bu yüzden 5.",
+       "kanitli": true,
+       "kurulum_alintisi": "Oğlum içeride insan var.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 4697.47,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 31.9
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Sessiz sakin yapacaktık sikliğimin görevini.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 4719.53,
+       "gerekce": "Dökümde net bir komedi kurulumu ve sonuç yok; sözler sıradan oyun ve tepki içeriyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Oğlum içeride insan var.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 4697.47,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 9.4
+      }
+     ],
+     "puan": 3.5,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 4697.47,
+       "bit": 4698.79,
+       "metin": "Oğlum içeride insan var."
+      },
+      {
+       "bas": 4698.91,
+       "bit": 4699.41,
+       "metin": "Şaka mı bu?"
+      },
+      {
+       "bas": 4699.55,
+       "bit": 4699.79,
+       "metin": "O ne?"
+      },
+      {
+       "bas": 4701.05,
+       "bit": 4702.25,
+       "metin": "Oğlum şaka mıydı o?"
+      },
+      {
+       "bas": 4715.99,
+       "bit": 4717.27,
+       "metin": "Oğlum nereden duydunuz?"
+      },
+      {
+       "bas": 4717.37,
+       "bit": 4718.03,
+       "metin": "Nereden gördünüz?"
+      },
+      {
+       "bas": 4718.17,
+       "bit": 4719.23,
+       "metin": "Aman akoyim ya kanka."
+      },
+      {
+       "bas": 4719.53,
+       "bit": 4721.73,
+       "metin": "Sessiz sakin yapacaktık sikliğimin görevini."
+      },
+      {
+       "bas": 4722.95,
+       "bit": 4724.27,
+       "metin": "Ya eğimme sokayım."
+      },
+      {
+       "bas": 4724.37,
+       "bit": 4725.19,
+       "metin": "Eğimme sokayım ya."
+      },
+      {
+       "bas": 4725.75,
+       "bit": 4727.31,
+       "metin": "Sessiz sakin görev yapalım dedik."
+      },
+      {
+       "bas": 4727.43,
+       "bit": 4728.35,
+       "metin": "Olana baksana kanka."
+      },
+      {
+       "bas": 4728.69,
+       "bit": 4730.21,
+       "metin": "Buradan acaba hangi araba istiyor çocuk?"
+      },
+      {
+       "bas": 4731.29,
+       "bit": 4733.19,
+       "metin": "Bir de telefonla bakılmam lazım şimdi."
+      },
+      {
+       "bas": 4735.01,
+       "bit": 4736.31,
+       "metin": "Olaylara gelsene abi ya."
+      },
+      {
+       "bas": 4736.55,
+       "bit": 4736.85,
+       "metin": "Bokeyim."
+      },
+      {
+       "bas": 4737.03,
+       "bit": 4737.91,
+       "metin": "Arada olacak tabi canım."
+      },
+      {
+       "bas": 4738.09,
+       "bit": 4739.11,
+       "metin": "Adrenalin basalım abi."
+      },
+      {
+       "bas": 4739.63,
+       "bit": 4740.65,
+       "metin": "Savaşalım serisinden."
+      },
+      {
+       "bas": 4741.13,
+       "bit": 4741.65,
+       "metin": "Overpowered."
+      },
+      {
+       "bas": 4743.69,
+       "bit": 4745.05,
+       "metin": "Çocuk hangi araba istiyor ki?"
+      },
+      {
+       "bas": 4745.91,
+       "bit": 4747.17,
+       "metin": "Kafaya sıktık yanlışlıkla."
+      }
+     ],
+     "dokum_metni": "Oğlum içeride insan var. Şaka mı bu? O ne? Oğlum şaka mıydı o? Oğlum nereden duydunuz? Nereden gördünüz? Aman akoyim ya kanka. Sessiz sakin yapacaktık sikliğimin görevini. Ya eğimme sokayım. Eğimme sokayım ya. Sessiz sakin görev yapalım dedik. Olana baksana kanka. Buradan acaba hangi araba istiyor çocuk? Bir de telefonla bakılmam lazım şimdi. Olaylara gelsene abi ya. Bokeyim. Arada olacak tabi canım. Adrenalin basalım abi. Savaşalım serisinden. Overpowered. Çocuk hangi araba istiyor ki? Kafaya sıktık yanlışlıkla.",
+     "klip_baslangic_sn": 4697.12,
+     "klip_bitis_sn": 4747.52
+    },
+    "neden": "komedi_puani_dusuk",
+    "onay": false,
+    "paket_imza": "dfc13ee73fbeb238efa21af800cd0355fe4c96d075fd66e31138b782ed517451",
+    "puan": 43.75,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "komedi_puani_dusuk",
+    "zaman": "2026-12-14T19:42:17Z"
+   },
+   "paket": "cikti/tolunay-oren-20261214-MfHJip4r/klip-03.json",
+   "tur": "klip"
+  },
   "wtcn-20261117-6bbe5c53-klip-02": {
    "kanal_url": "https://kick.com/wtcn",
    "metin": {
