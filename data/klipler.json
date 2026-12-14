@@ -2868,6 +2868,575 @@
    "paket": "cikti/eraycan-20261212-01a26b26/klip-03.json",
    "tur": "klip"
   },
+  "eraycan-20261213-01a2708e-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 58,
+     "medyan_yuz_alani": 0.011953,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "ed1ec9c981510607114218d9263a5843a9bdb57d9fc7574f50a26028790b5eeb",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 58
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "inkling",
+      "kimi",
+      "nemotron",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 5,
+     "imza": "e41514eb9e59d1bc06951fb0ee43a4e5d7cbb5603b6be5086a31780b615b0008",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "step",
+       "alinti": "Kanka bu teminat olarak kullanamayız arabayı.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3085.54,
+       "gerekce": "Kurulum ilk saniyelerde başlıyor ve araba teminat olamaz çelişkisi hafif komik. Ancak oyun/iç şaka referansları ve belirsiz sonuç nedeniyle bağlam bilmeyen izleyiciye yeterince açık değil.",
+       "kanitli": true,
+       "kurulum_alintisi": "Selam Aleyküm selam Aleyküm selam kralım Aleyküm selam Vekir Biremeer Lig'den takım almaya çalışıyoruz Yatırımcı lazım Bize seni arabayı satıyoruz Benim arabayı satıp yenisini alıcaz evet doğru.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3063.92,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 4,
+       "sure_sn": 87.9
+      },
+      {
+       "aile": "kimi",
+       "alinti": "Kanka bu teminat olarak kullanamayız arabayı.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3085.54,
+       "gerekce": "Takım almak için yatırımcı arama ve arabayı satma üzerine sıradan bir konuşma var. Teminat ifadesi hafif bir gülümseme yaratabilir ancak bağlam bilmeyen izleyiciye açık, kendi başına komik bir kurulum ve net bir espri sonucu oluşmuyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Selam Aleyküm selam Aleyküm selam kralım Aleyküm selam Vekir Biremeer Lig'den takım almaya çalışıyoruz Yatırımcı lazım Bize seni arabayı satıyoruz Benim arabayı satıp yenisini alıcaz evet doğru.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3063.92,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 91.5
+      },
+      {
+       "aile": "claude",
+       "alinti": "Yok işte 150 takım yapcaz.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3083.0,
+       "gerekce": "Kurulum ilk cümlede (3063.92) başlıyor: takım için yatırımcı aranıyor ve araba satılıp yenisi alınacak. Espri '150 takım yapcaz' sözünde; tek bir takımdan 150 takıma sıçrama, kurulumdaki küçük ölçekli planla çelişerek mizah üretiyor. Ancak döküm gürültülü ve 'Vekir Biremeer' gibi ad net değil, 'teminat' ve 'vizyon yok' satırları da bu sözü taşıyacak kadar güçlü bir ikinci vuruş kurmuyor. Bağlam bilmeyen izleyici için komedi var ama sınırlı; hafif komik, gülümseten düzeyde.",
+       "kanitli": true,
+       "kurulum_alintisi": "Selam Aleyküm selam Aleyküm selam kralım Aleyküm selam Vekir Biremeer Lig'den takım almaya çalışıyoruz Yatırımcı lazım Bize seni arabayı satıyoruz Benim arabayı satıp yenisini alıcaz evet doğru.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3063.92,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 22.3
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Abi vizyon yok yok valla vizyon yok.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3088.24,
+       "gerekce": "Dökümde bağlam bilmeyen izleyiciye açık, kendi başına komik bir kurulum ve net bir sonuç yoktur. Konuşma sıradan bir tartışma ve tepki içermektedir; 'vizyon yok' ifadesi yalnızca bir tepki olarak nitelendirilebilir ve komik bir espri yapısı taşımamaktadır.",
+       "kanitli": true,
+       "kurulum_alintisi": "Selam Aleyküm selam Aleyküm selam kralım Aleyküm selam Vekir Biremeer Lig'den takım almaya çalışıyoruz Yatırımcı lazım Bize seni arabayı satıyoruz Benim arabayı satıp yenisini alıcaz evet doğru.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3063.92,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 4.3
+      },
+      {
+       "aile": "inkling",
+       "alinti": "Kanka bu teminat olarak kullanamayız arabayı.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3085.54,
+       "gerekce": "Kurulum ilk saniyelerde var: oyun ligi için yatırımcı arayıp arabayı satma/teminat gösterme fikri absürt ama dağınık. 'Kanka bu teminat olarak kullanamayız arabayı.' kuru bir itiraz olarak hafif gülümsetir; ancak diyalog çoğunlukla sıradan oyun/iş muhabbeti, net bir kurulum-sonuç bağı ve bağlamsız izleyiciye güçlü bir punchline yok. 'Vizyon yok' tepkisi de tek başına espriyi taşımıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Vekir Biremeer Lig'den takım almaya çalışıyoruz Yatırımcı lazım Bize seni arabayı satıyoruz",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3063.92,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 4,
+       "sure_sn": 196.7
+      }
+     ],
+     "puan": 4,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 3063.92,
+       "bit": 3082.48,
+       "metin": "Selam Aleyküm selam Aleyküm selam kralım Aleyküm selam Vekir Biremeer Lig'den takım almaya çalışıyoruz Yatırımcı lazım Bize seni arabayı satıyoruz Benim arabayı satıp yenisini alıcaz evet doğru."
+      },
+      {
+       "bas": 3083.0,
+       "bit": 3085.0,
+       "metin": "Yok işte 150 takım yapcaz."
+      },
+      {
+       "bas": 3085.54,
+       "bit": 3088.24,
+       "metin": "Kanka bu teminat olarak kullanamayız arabayı."
+      },
+      {
+       "bas": 3088.24,
+       "bit": 3090.3,
+       "metin": "Abi vizyon yok yok valla vizyon yok."
+      },
+      {
+       "bas": 3090.52,
+       "bit": 3091.64,
+       "metin": "Benim arabayı kullandık ama bunu."
+      }
+     ],
+     "dokum_metni": "Selam Aleyküm selam Aleyküm selam kralım Aleyküm selam Vekir Biremeer Lig'den takım almaya çalışıyoruz Yatırımcı lazım Bize seni arabayı satıyoruz Benim arabayı satıp yenisini alıcaz evet doğru. Yok işte 150 takım yapcaz. Kanka bu teminat olarak kullanamayız arabayı. Abi vizyon yok yok valla vizyon yok. Benim arabayı kullandık ama bunu.",
+     "klip_baslangic_sn": 3063.57,
+     "klip_bitis_sn": 3093.58
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "paket_imza": "e41514eb9e59d1bc06951fb0ee43a4e5d7cbb5603b6be5086a31780b615b0008",
+    "puan": 54.84,
+    "surum": 1
+   },
+   "kuyruk": {
+    "puan": 54.84,
+    "zaman": "2026-12-14T09:22:38Z"
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261213-01a2708e/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261213-01a2708e-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "yüz karelerin çoğunda yok",
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 114,
+     "medyan_yuz_alani": 0.013987,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "243d7e927eaebd3e54d566472dd8bbdf3d10db525561b4c599e40200ee11caa7",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.438596,
+     "surum": 2,
+     "yuz_orani": 0.438596,
+     "yuzlu_kare": 50
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 4757.66,
+       "bit": 4758.5,
+       "metin": "Şimdi şöyle oldu."
+      },
+      {
+       "bas": 4758.62,
+       "bit": 4759.72,
+       "metin": "Biz orada konserdeydik."
+      },
+      {
+       "bas": 4759.78,
+       "bit": 4760.88,
+       "metin": "Motive geldi aramıza girdi."
+      },
+      {
+       "bas": 4761.24,
+       "bit": 4761.94,
+       "metin": "İşte konser yapıldı."
+      },
+      {
+       "bas": 4762.1,
+       "bit": 4763.36,
+       "metin": "Biz Bushido tişörtü verdik Tankut Hoca."
+      },
+      {
+       "bas": 4763.54,
+       "bit": 4767.32,
+       "metin": "Biz Tankut Hoca'ya Bushido tişörtü verdikten sonra da Bushido tezahüratı yapmaya başladık."
+      },
+      {
+       "bas": 4767.78,
+       "bit": 4770.02,
+       "metin": "Tezahürattan sonra Bushido ilk ortam aramak kaldırdı."
+      },
+      {
+       "bas": 4770.12,
+       "bit": 4770.74,
+       "metin": "Videoda görünüyor."
+      },
+      {
+       "bas": 4771.08,
+       "bit": 4772.98,
+       "metin": "Sonra işte F-word kullandı."
+      },
+      {
+       "bas": 4773.06,
+       "bit": 4774.84,
+       "metin": "Fuck Bushido skim carayini falan yaptı."
+      },
+      {
+       "bas": 4774.92,
+       "bit": 4775.26,
+       "metin": "Ben de."
+      },
+      {
+       "bas": 4775.26,
+       "bit": 4775.62,
+       "metin": "Ne oluyor ya?"
+      },
+      {
+       "bas": 4775.68,
+       "bit": 4776.6,
+       "metin": "Ben de geliyorsan falan yaptım."
+      },
+      {
+       "bas": 4776.98,
+       "bit": 4778.92,
+       "metin": "Ondan sonra korumaları vardı."
+      },
+      {
+       "bas": 4779.08,
+       "bit": 4781.14,
+       "metin": "Böyle döndü yere baktı üzüldü gitti."
+      },
+      {
+       "bas": 4781.14,
+       "bit": 4782.9,
+       "metin": "Ne yapıyorsun?"
+      },
+      {
+       "bas": 4783.44,
+       "bit": 4784.32,
+       "metin": "Böyle mi yaptı?"
+      },
+      {
+       "bas": 4785.6,
+       "bit": 4786.16,
+       "metin": "Baktı bana."
+      },
+      {
+       "bas": 4787.96,
+       "bit": 4788.96,
+       "metin": "Niye öyle yaptı?"
+      },
+      {
+       "bas": 4789.1,
+       "bit": 4789.58,
+       "metin": "Çocuk mu ya?"
+      },
+      {
+       "bas": 4790.7,
+       "bit": 4791.22,
+       "metin": "Oooo."
+      },
+      {
+       "bas": 4793.48,
+       "bit": 4794.28,
+       "metin": "He adamlar yapıyormuş."
+      },
+      {
+       "bas": 4795.48,
+       "bit": 4796.36,
+       "metin": "Tavga için yapıyormuş."
+      },
+      {
+       "bas": 4796.56,
+       "bit": 4798.12,
+       "metin": "Tişörtlerini satmak için standta duruyordu."
+      },
+      {
+       "bas": 4798.56,
+       "bit": 4799.04,
+       "metin": "Motive gelmiş."
+      },
+      {
+       "bas": 4799.36,
+       "bit": 4802.82,
+       "metin": "İngilizce mi konuşarak bir şey şekilde gelmiş, herhalde birazcık da alkolün etkisi varmış."
+      },
+      {
+       "bas": 4803.42,
+       "bit": 4806.62,
+       "metin": "Çocuktan tişört istemiş, çocuk da demiş ki işte şu kadar parası buyurun demiş."
+      },
+      {
+       "bas": 4806.84,
+       "bit": 4807.5,
+       "metin": "Motiveyi tanımıyor çocuk."
+      },
+      {
+       "bas": 4807.68,
+       "bit": 4808.82,
+       "metin": "Alakası yok rap sektörüyle."
+      },
+      {
+       "bas": 4809.34,
+       "bit": 4810.66,
+       "metin": "Çocuk sıfır motiveyi tanımıyor yani."
+      },
+      {
+       "bas": 4811.16,
+       "bit": 4813.84,
+       "metin": "Sonra motive tişörtü almış, geri bırakmış, gitmiş."
+      }
+     ],
+     "dokum_metni": "Şimdi şöyle oldu. Biz orada konserdeydik. Motive geldi aramıza girdi. İşte konser yapıldı. Biz Bushido tişörtü verdik Tankut Hoca. Biz Tankut Hoca'ya Bushido tişörtü verdikten sonra da Bushido tezahüratı yapmaya başladık. Tezahürattan sonra Bushido ilk ortam aramak kaldırdı. Videoda görünüyor. Sonra işte F-word kullandı. Fuck Bushido skim carayini falan yaptı. Ben de. Ne oluyor ya? Ben de geliyorsan falan yaptım. Ondan sonra korumaları vardı. Böyle döndü yere baktı üzüldü gitti. Ne yapıyorsun? Böyle mi yaptı? Baktı bana. Niye öyle yaptı? Çocuk mu ya? Oooo. He adamlar yapıyormuş. Tavga için yapıyormuş. Tişörtlerini satmak için standta duruyordu. Motive gelmiş. İngilizce mi konuşarak bir şey şekilde gelmiş, herhalde birazcık da alkolün etkisi varmış. Çocuktan tişört istemiş, çocuk da demiş ki işte şu kadar parası buyurun demiş. Motiveyi tanımıyor çocuk. Alakası yok rap sektörüyle. Çocuk sıfır motiveyi tanımıyor yani. Sonra motive tişörtü almış, geri bırakmış, gitmiş.",
+     "klip_baslangic_sn": 4757.31,
+     "klip_bitis_sn": 4814.19
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "421e37958349e1f7e0c3aa367a5774515e3e8a2abe6a6dd3c0b5a649795a964f",
+    "puan": 26.565,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-14T09:20:22Z"
+   },
+   "paket": "cikti/eraycan-20261213-01a2708e/klip-02.json",
+   "tur": "klip"
+  },
+  "eraycan-20261213-01a2708e-klip-03": {
+   "hesap": "klip",
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "bilinen_kutu",
+     "kare": 49,
+     "medyan_yuz_alani": 0.012925,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "9e531c18a1177ebb0f75008334f868397248e8bb35fdad07ec08247ffbd48a61",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.877551,
+     "surum": 2,
+     "yuz_orani": 0.979592,
+     "yuzlu_kare": 48
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "inkling",
+      "nemotron",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 4,
+     "imza": "ede231239440d75fe50e8f27f699c5c9592b682a00a0732b4901eab7c354eacc",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "inkling",
+       "alinti": "Korkudan beğendim",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5244.34,
+       "gerekce": "Kurulum ilk 3 saniyede TikTok bağlamını kuruyor; korku ile yanlışlıkla beğenme arasındaki absürt nedensellik ('Korkudan beğendim') kendi başına anlaşılır ve gülümseten bir sonuç. Ancak korkutan içeriğin ne olduğu dökümde yok, bu yüzden etki sınırlı; tekrar ve küfür vurguyu artırsa da güçlü bir 8+ değil.",
+       "kanitli": true,
+       "kurulum_alintisi": "Dur bir TikTok bakayım harbiden.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5216.16,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 6,
+       "sure_sn": 133.9
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA HTTP 503: {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "step",
+       "alinti": "Korkudan beğendim amına koyayım.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5245.42,
+       "gerekce": "TikTok'ta korkunç bir an izlerken yanlışlıkla beğeni yapma ve farkına varma anı; bağlam bilmeyen izleyiciye açık, net kurulum ve sonuç var. Espriyi taşıyan çıkış doğal ve güçlü.",
+       "kanitli": true,
+       "kurulum_alintisi": "Dur bir TikTok bakayım harbiden.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5216.16,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 8,
+       "sure_sn": 50.2
+      },
+      {
+       "aile": "claude",
+       "alinti": "Korkudan beğendim.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5244.34,
+       "gerekce": "Esprinin çekirdeği, korkup yanlışlıkla beğenilen bir videoyu 'korkudan beğendim' diye itiraf etmek; absürt bir itiraf olarak hafif komik. Ancak izleyicinin bağlam bilmeden gülmesi için yeterli kurulum yok: ne tür bir video olduğu ve beğeninin nasıl yanlışlıkla olduğu kesitte net değil. Tekrar ve küfür tek başına puanı yükseltmiyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Dur bir TikTok bakayım harbiden.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5216.16,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 32.5
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Korkudan beğendim amına koyayım.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 5245.42,
+       "gerekce": "Sadece tepki ve teknik konuşma var; bağlam bilmeyen izleyiciye açık, kendi başına komik kurulum ve net sonuç yok.",
+       "kanitli": true,
+       "kurulum_alintisi": "Dur bir TikTok bakayım harbiden.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 5216.16,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 4.0
+      }
+     ],
+     "puan": 5.5,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 5216.16,
+       "bit": 5217.3,
+       "metin": "Dur bir TikTok bakayım harbiden."
+      },
+      {
+       "bas": 5218.02,
+       "bit": 5219.0,
+       "metin": "Orada ne olay var?"
+      },
+      {
+       "bas": 5225.9,
+       "bit": 5227.84,
+       "metin": "Oğlum ben bunu iyi yapmaya başladım artık he."
+      },
+      {
+       "bas": 5231.9,
+       "bit": 5233.64,
+       "metin": "Kanka korktum yemin ederim."
+      },
+      {
+       "bas": 5233.8,
+       "bit": 5236.02,
+       "metin": "Yemin ederim korktum."
+      },
+      {
+       "bas": 5237.84,
+       "bit": 5240.4,
+       "metin": "Kanka aklım çıktı kanka, aklım çıktı."
+      },
+      {
+       "bas": 5240.52,
+       "bit": 5242.0,
+       "metin": "Bir de beğendim kanka yanlışlıkla."
+      },
+      {
+       "bas": 5244.34,
+       "bit": 5245.32,
+       "metin": "Korkudan beğendim."
+      },
+      {
+       "bas": 5245.42,
+       "bit": 5247.02,
+       "metin": "Korkudan beğendim amına koyayım."
+      }
+     ],
+     "dokum_metni": "Dur bir TikTok bakayım harbiden. Orada ne olay var? Oğlum ben bunu iyi yapmaya başladım artık he. Kanka korktum yemin ederim. Yemin ederim korktum. Kanka aklım çıktı kanka, aklım çıktı. Bir de beğendim kanka yanlışlıkla. Korkudan beğendim. Korkudan beğendim amına koyayım.",
+     "klip_baslangic_sn": 5215.81,
+     "klip_bitis_sn": 5247.96
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "cb404d784c19b4f2cfc1eff00d7861ad76e36b5d7c9cd243cf8fa701d0bfbec4",
+    "paket_imza": "ede231239440d75fe50e8f27f699c5c9592b682a00a0732b4901eab7c354eacc",
+    "puan": 62.875,
+    "surum": 1
+   },
+   "kanal_url": "https://kick.com/eray",
+   "kaynak": {
+    "dokum_metni": "Dur bir TikTok bakayım harbiden. Orada ne olay var? Oğlum ben bunu iyi yapmaya başladım artık he. Kanka korktum yemin ederim. Yemin ederim korktum. Kanka aklım çıktı kanka, aklım çıktı. Bir de beğendim kanka yanlışlıkla. Korkudan beğendim. Korkudan beğendim amına koyayım.",
+    "kanal_url": "https://kick.com/eray",
+    "klip_baslangic_sn": 5215.81,
+    "klip_bitis_sn": 5247.96,
+    "vod_url": "https://kick.com/eray/videos/01a2708e-ee28-7558-a629-594319ce91c2",
+    "yayin_tarihi": "2026-12-13"
+   },
+   "metin": {
+    "aciklama": "TikTok videosunda korkan Eray videoyu yanlışlıkla beğeniyor.\nKaynak: https://kick.com/eray\nKomixsi",
+    "baslik": "Eray TikTok videodan korkup beğeniyor",
+    "etiketler": [
+     "#Eray",
+     "#Kick",
+     "#GrandTheftAutoV",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "2f7c041b3f56658615ab420f582db0dfd0e98014e7d5e0e7b2d2ff45366282a4",
+    "otomatik": true,
+    "ozet": "cb404d784c19b4f2cfc1eff00d7861ad76e36b5d7c9cd243cf8fa701d0bfbec4",
+    "zaman": "2026-12-14T09:22:38Z"
+   },
+   "otomatik": true,
+   "oyun": "Grand Theft Auto V",
+   "paket": "cikti/eraycan-20261213-01a2708e/klip-03.json",
+   "sure": 24.67,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-13",
+   "yayinci": "Eraycan",
+   "yayinda": {
+    "kapak": "klip-eraycan-20261213-01a2708e-klip-03-kapak.jpg",
+    "mp4_1080": "klip-eraycan-20261213-01a2708e-klip-03-1080.mp4",
+    "mp4_540": "klip-eraycan-20261213-01a2708e-klip-03-540.mp4",
+    "mp4_720": "klip-eraycan-20261213-01a2708e-klip-03-720.mp4",
+    "sure": 24.67,
+    "yuklenen_ozet": "cb404d784c19b4f2cfc1eff00d7861ad76e36b5d7c9cd243cf8fa701d0bfbec4",
+    "zaman": "2026-12-14T09:23:07Z"
+   }
+  },
   "eraycan-20261213-Wef-oA5N-klip-01": {
    "kalite": {
     "gorunurluk": {
