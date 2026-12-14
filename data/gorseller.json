@@ -475,6 +475,12 @@
   "en": 1920,
   "boy": 1080
  },
+ "halo-campaign-evolved-firefight-kullanimda-15-aralik-2026": {
+  "url": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/HCE_Firefight_Update_VisID-795185ffb11c30171f3e.jpg",
+  "kaynak": "Xbox Wire",
+  "en": 1920,
+  "boy": 1080
+ },
  "hela-of-mice-and-magic-xbox-cikis-2026-12-01": {
   "url": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/11/Hela_OMM_TitledHeroArt_1920x1080-7f12182717db44751a00.jpg",
   "kaynak": "Xbox Wire",
@@ -1078,6 +1084,12 @@
  "war-thunder-community-update-14-2026-11-27": {
   "url": "https://clan.akamai.steamstatic.com/images/4649813/3a8971c81c42e4c7757be8d28c831a740307f762.png",
   "kaynak": "Steam resmî duyurusu",
+  "en": 800,
+  "boy": 450
+ },
+ "war-thunder-j-35-blue-shark-spectre-35-guncellemesi-2026-12-14": {
+  "url": "https://clan.fastly.steamstatic.com/images/4649813/a979f7d095ea3cc56c80acdc833efd2edceb7cd4.png",
+  "kaynak": "Steam",
   "en": 800,
   "boy": 450
  },
