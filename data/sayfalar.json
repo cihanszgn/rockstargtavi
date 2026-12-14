@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"032ad45e26c3",
+"47de1be133c1",
 "2026-12-15"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"92ce8a68c605",
+"cf8cb85aa92f",
 "2026-12-15"
 ],
 "de/spiele/apex-legends.html": [
@@ -420,7 +420,7 @@
 "2026-12-15"
 ],
 "de/thema/steam.html": [
-"a6716aeb7695",
+"8f2dc9c88547",
 "2026-12-15"
 ],
 "de/thema/steamawards.html": [
@@ -439,8 +439,12 @@
 "50d8193c177a",
 "2026-12-04"
 ],
+"de/thema/thewitcher4.html": [
+"1be5476f27e0",
+"2026-12-15"
+],
 "de/thema/tur-cikis.html": [
-"aa903a0375eb",
+"3a2f6d3e621b",
 "2026-12-15"
 ],
 "de/thema/tur-guncelleme.html": [
@@ -448,7 +452,7 @@
 "2026-12-15"
 ],
 "de/thema/tur-haber.html": [
-"6397cf31e7ea",
+"60d29fb2c69c",
 "2026-12-15"
 ],
 "de/thema/tur-indirim.html": [
@@ -500,7 +504,7 @@
 "2026-12-15"
 ],
 "de/thema/xboxseriesxs.html": [
-"f6f194a3a1a8",
+"d1bcb0cc3584",
 "2026-12-15"
 ],
 "de/thema/xboxwire.html": [
@@ -532,7 +536,7 @@
 "2026-12-15"
 ],
 "en/game-news.html": [
-"615121b61ef6",
+"a160149e74bc",
 "2026-12-15"
 ],
 "en/game/apex-legends.html": [
@@ -796,7 +800,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"4d6c393710cb",
+"d52c4e7e4c10",
 "2026-12-15"
 ],
 "en/languages.html": [
@@ -936,7 +940,7 @@
 "2026-12-15"
 ],
 "en/tag/steam.html": [
-"4dfc8b85c02d",
+"7ffbe1540fd4",
 "2026-12-15"
 ],
 "en/tag/steamawards.html": [
@@ -955,8 +959,12 @@
 "0dd306c5470b",
 "2026-12-04"
 ],
+"en/tag/thewitcher4.html": [
+"444a218a5e59",
+"2026-12-15"
+],
 "en/tag/tur-cikis.html": [
-"2deced9701fd",
+"e2daa95a359d",
 "2026-12-15"
 ],
 "en/tag/tur-guncelleme.html": [
@@ -964,7 +972,7 @@
 "2026-12-15"
 ],
 "en/tag/tur-haber.html": [
-"1cb1db083ba0",
+"32cfa6284180",
 "2026-12-15"
 ],
 "en/tag/tur-indirim.html": [
@@ -1016,7 +1024,7 @@
 "2026-12-15"
 ],
 "en/tag/xboxseriesxs.html": [
-"d2e772937a1f",
+"9bc65c5ef693",
 "2026-12-15"
 ],
 "en/tag/xboxwire.html": [
@@ -1112,7 +1120,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"b4622fc6be45",
+"9c1027f1298c",
 "2026-12-15"
 ],
 "es/juego/apex-legends.html": [
@@ -1308,7 +1316,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"5f371c3ea754",
+"49c2c973d0cf",
 "2026-12-15"
 ],
 "es/ofertas.html": [
@@ -1440,7 +1448,7 @@
 "2026-12-15"
 ],
 "es/tema/steam.html": [
-"ffa6a4fb48c8",
+"634b64c2fff1",
 "2026-12-15"
 ],
 "es/tema/steamawards.html": [
@@ -1459,8 +1467,12 @@
 "db29a54c4a8f",
 "2026-12-04"
 ],
+"es/tema/thewitcher4.html": [
+"38ede5235348",
+"2026-12-15"
+],
 "es/tema/tur-cikis.html": [
-"7465385f979c",
+"b2d3f7d31991",
 "2026-12-15"
 ],
 "es/tema/tur-guncelleme.html": [
@@ -1468,7 +1480,7 @@
 "2026-12-15"
 ],
 "es/tema/tur-haber.html": [
-"ab386fca0a85",
+"13e1802ee25b",
 "2026-12-15"
 ],
 "es/tema/tur-indirim.html": [
@@ -1520,7 +1532,7 @@
 "2026-12-15"
 ],
 "es/tema/xboxseriesxs.html": [
-"51dbed70ec08",
+"fcfd2e48a21b",
 "2026-12-15"
 ],
 "es/tema/xboxwire.html": [
@@ -1640,7 +1652,7 @@
 "2026-12-15"
 ],
 "etiket/steam.html": [
-"461c7821569e",
+"f7b3db1afaaf",
 "2026-12-15"
 ],
 "etiket/steamawards.html": [
@@ -1659,8 +1671,12 @@
 "cee75e465b01",
 "2026-12-04"
 ],
+"etiket/thewitcher4.html": [
+"4a9535ea5bcb",
+"2026-12-15"
+],
 "etiket/tur-cikis.html": [
-"1a2b68d94361",
+"bdd2421da307",
 "2026-12-15"
 ],
 "etiket/tur-guncelleme.html": [
@@ -1668,7 +1684,7 @@
 "2026-12-15"
 ],
 "etiket/tur-haber.html": [
-"ec6d900e8c4e",
+"6dcf2bea0739",
 "2026-12-15"
 ],
 "etiket/tur-indirim.html": [
@@ -1720,7 +1736,7 @@
 "2026-12-15"
 ],
 "etiket/xboxseriesxs.html": [
-"d2b125da69d4",
+"be2772a03592",
 "2026-12-15"
 ],
 "etiket/xboxwire.html": [
@@ -1732,7 +1748,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"3da695332a5c",
+"f6e0d9858924",
 "2026-12-15"
 ],
 "fr/calendrier-sorties.html": [
@@ -1820,7 +1836,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"2f7d8c7d8404",
+"fd346e0c569f",
 "2026-12-15"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2144,7 +2160,7 @@
 "2026-12-15"
 ],
 "fr/sujet/steam.html": [
-"6ec52f967a9e",
+"8a9794b7087e",
 "2026-12-15"
 ],
 "fr/sujet/steamawards.html": [
@@ -2163,8 +2179,12 @@
 "3398c00fc20e",
 "2026-12-04"
 ],
+"fr/sujet/thewitcher4.html": [
+"4af00b62e7d1",
+"2026-12-15"
+],
 "fr/sujet/tur-cikis.html": [
-"7f5f7dce9f48",
+"2ec67cfe7584",
 "2026-12-15"
 ],
 "fr/sujet/tur-guncelleme.html": [
@@ -2172,7 +2192,7 @@
 "2026-12-15"
 ],
 "fr/sujet/tur-haber.html": [
-"6b2a99922dc6",
+"c864e838353e",
 "2026-12-15"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -2224,7 +2244,7 @@
 "2026-12-15"
 ],
 "fr/sujet/xboxseriesxs.html": [
-"69ef546eecc7",
+"4d75d22c6d8f",
 "2026-12-15"
 ],
 "fr/sujet/xboxwire.html": [
@@ -2268,7 +2288,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"e5ac948e2506",
+"2363b5eb9122",
 "2026-12-15"
 ],
 "indirimler.html": [
@@ -2288,7 +2308,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"a21701ac414a",
+"6c7c895d8070",
 "2026-12-15"
 ],
 "nl/games/apex-legends.html": [
@@ -2556,7 +2576,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"07b729a79340",
+"3c6b63c18dd6",
 "2026-12-15"
 ],
 "nl/nieuws.html": [
@@ -2676,7 +2696,7 @@
 "2026-12-15"
 ],
 "nl/onderwerp/steam.html": [
-"fd1eb9debaaa",
+"bbbc0ae365c1",
 "2026-12-15"
 ],
 "nl/onderwerp/steamawards.html": [
@@ -2695,8 +2715,12 @@
 "c9c532d26ded",
 "2026-12-04"
 ],
+"nl/onderwerp/thewitcher4.html": [
+"b0fab28a6a8a",
+"2026-12-15"
+],
 "nl/onderwerp/tur-cikis.html": [
-"ffd1a55182bb",
+"8469ff4f023c",
 "2026-12-15"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
@@ -2704,7 +2728,7 @@
 "2026-12-15"
 ],
 "nl/onderwerp/tur-haber.html": [
-"37bb0eed0948",
+"b0f5f74a51af",
 "2026-12-15"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -2756,7 +2780,7 @@
 "2026-12-15"
 ],
 "nl/onderwerp/xboxseriesxs.html": [
-"7b239b09d7a2",
+"19fbbb6f7f78",
 "2026-12-15"
 ],
 "nl/onderwerp/xboxwire.html": [
@@ -2784,7 +2808,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"949d1ed353fc",
+"cf1cd000127e",
 "2026-12-15"
 ],
 "oyun/apex-legends.html": [
@@ -3264,7 +3288,7 @@
 "2026-12-15"
 ],
 "zh/huati/steam.html": [
-"4dce7578a090",
+"2820ef31a737",
 "2026-12-15"
 ],
 "zh/huati/steamawards.html": [
@@ -3283,8 +3307,12 @@
 "90d4bb39af5e",
 "2026-12-04"
 ],
+"zh/huati/thewitcher4.html": [
+"760fba737886",
+"2026-12-15"
+],
 "zh/huati/tur-cikis.html": [
-"d2938d3ce588",
+"1426035c7222",
 "2026-12-15"
 ],
 "zh/huati/tur-guncelleme.html": [
@@ -3292,7 +3320,7 @@
 "2026-12-15"
 ],
 "zh/huati/tur-haber.html": [
-"e886109d1570",
+"e2751935320d",
 "2026-12-15"
 ],
 "zh/huati/tur-indirim.html": [
@@ -3344,7 +3372,7 @@
 "2026-12-15"
 ],
 "zh/huati/xboxseriesxs.html": [
-"12741dd81597",
+"62c154a14543",
 "2026-12-15"
 ],
 "zh/huati/xboxwire.html": [
@@ -3352,7 +3380,7 @@
 "2026-12-15"
 ],
 "zh/index.html": [
-"875da43fc3f1",
+"e2ad485012e1",
 "2026-12-15"
 ],
 "zh/laiyuan.html": [
@@ -3376,7 +3404,7 @@
 "2026-12-15"
 ],
 "zh/youxi-xinwen.html": [
-"0d7f07d63d97",
+"aee66162dc07",
 "2026-12-15"
 ],
 "zh/youxi/apex-legends.html": [
