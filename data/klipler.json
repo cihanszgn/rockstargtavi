@@ -3990,6 +3990,669 @@
    "paket": "cikti/eraycan-20261213-Wef-oA5N/klip-03.json",
    "tur": "klip"
   },
+  "eraycan-20261214-0evNnl0A-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 89,
+     "medyan_yuz_alani": 0.013632,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "3410d83f1b963bcd9bb99ab7da63391979c51582833c4a4da5a41d2417213229",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 89
+    },
+    "juri": {
+     "aileler": [],
+     "esik": 4.0,
+     "gecerli_oy": 0,
+     "imza": "4605f52280a83f6a514978316503817733a9e57940fcbb123e5da5997634633b",
+     "neden": "juri_yetersiz",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "inkling",
+       "hata": "python.exe: 240 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "step",
+       "alinti": "",
+       "espri_sn": 0,
+       "gerekce": "Kesit yalnızca oyun içi diyalog ve tepkilerden oluşuyor. İlk saniyedeki uzun 'Eeee' çekmesi ve 'niye rol soruyor' tekrarı bağırma/tekrar olarak değerlendirilir, komedi kurulumu taşımaz. 'intikamcı' rolüne dair konuşmalar bağlam bilmeyen izleyici için anlamsızdır ve net komik bir sonuç yoktur. Bağımsız, kendi başına komik bir kurulum-espri yapısı bulunmamaktadır.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 1,
+       "sure_sn": 170.4
+      },
+      {
+       "aile": "claude",
+       "alinti": "Mehmet intikamcı olduğunu iddia ediyor.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 620.25,
+       "gerekce": "Dökümde 'intikamcı' üzerine kurulan bir geri dönüş var, ama kurulum cümlesi karmaşık ve bağlam bilmeyen izleyici için net değil. Kesit 'Nesin sen?' ve 'Ünlü Ne?' ile sonuçlanmadan bitiyor, yani espri tam kapanmıyor. Konuşma çoğunlukla dolgu ve tekrar ağırlıklı, bu yüzden düşük puan veriyorum.",
+       "kanitli": false,
+       "kurulum_alintisi": "Eğer tatil biri varsa ben intikamcıyım onunla dolaşacak.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 602.87,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 39.7
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Ünlü Ne?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 638.66,
+       "gerekce": "Kesitte kurulum 3. saniyede başlamamıyor ve espri kesit içinde tamamlanmıyor. Sözler sıradan bir oyun diyalogu, bağlam bilmeyen izleyiciye açık bir komik kurulum ve net sonuç yok.",
+       "kanitli": false,
+       "kurulum_alintisi": "Ben söylemiyim bence şu an.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 631.18,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 10.7
+      },
+      {
+       "aile": "kimi",
+       "alinti": "",
+       "espri_sn": 0,
+       "gerekce": "Rol sorma ve intikamcı iddiası etrafındaki sıradan oyun içi konuşma; bağlam bilmeyen izleyici için kendi başına komik bir kurulum ve net bir espri sonucu yok. Bağırma ve tekrarlar puanı yükseltmez.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 73.4
+      }
+     ],
+     "puan": 0,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 596.42,
+       "bit": 601.47,
+       "metin": "Niye rol soruyor, niye rol soruyor, Eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee niye rol Niye rol soruyon?"
+      },
+      {
+       "bas": 602.87,
+       "bit": 606.01,
+       "metin": "Eğer tatil biri varsa ben intikamcıyım onunla dolaşacak."
+      },
+      {
+       "bas": 606.07,
+       "bit": 608.09,
+       "metin": "O zaman sana baayy."
+      },
+      {
+       "bas": 608.65,
+       "bit": 610.09,
+       "metin": "Ben de intikamcıyım."
+      },
+      {
+       "bas": 614.57,
+       "bit": 615.13,
+       "metin": "Minik."
+      },
+      {
+       "bas": 616.31,
+       "bit": 617.67,
+       "metin": "Gel bir şey diycem sana."
+      },
+      {
+       "bas": 618.11,
+       "bit": 618.37,
+       "metin": "Gel."
+      },
+      {
+       "bas": 620.25,
+       "bit": 622.15,
+       "metin": "Mehmet intikamcı olduğunu iddia ediyor."
+      },
+      {
+       "bas": 626.92,
+       "bit": 627.82,
+       "metin": "Nesin sen?"
+      },
+      {
+       "bas": 629.54,
+       "bit": 630.44,
+       "metin": "Kanka sen nesin?"
+      },
+      {
+       "bas": 631.18,
+       "bit": 632.76,
+       "metin": "Ben söylemiyim bence şu an."
+      },
+      {
+       "bas": 632.76,
+       "bit": 634.56,
+       "metin": "Aynen aynen aynen aynen Tamam gel"
+      },
+      {
+       "bas": 636.47,
+       "bit": 637.14,
+       "metin": "Tamam söyle"
+      },
+      {
+       "bas": 638.66,
+       "bit": 640.46,
+       "metin": "Ünlü Ne?"
+      }
+     ],
+     "dokum_metni": "Niye rol soruyor, niye rol soruyor, Eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee niye rol Niye rol soruyon? Eğer tatil biri varsa ben intikamcıyım onunla dolaşacak. O zaman sana baayy. Ben de intikamcıyım. Minik. Gel bir şey diycem sana. Gel. Mehmet intikamcı olduğunu iddia ediyor. Nesin sen? Kanka sen nesin? Ben söylemiyim bence şu an. Aynen aynen aynen aynen Tamam gel Tamam söyle Ünlü Ne?",
+     "klip_baslangic_sn": 596.07,
+     "klip_bitis_sn": 640.81
+    },
+    "neden": "juri_yetersiz",
+    "onay": false,
+    "paket_imza": "4605f52280a83f6a514978316503817733a9e57940fcbb123e5da5997634633b",
+    "puan": 17.5,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "juri_yetersiz",
+    "zaman": "2026-12-14T20:49:58Z"
+   },
+   "paket": "cikti/eraycan-20261214-0evNnl0A/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261214-0evNnl0A-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 85,
+     "medyan_yuz_alani": 0.014073,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 85
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "inkling",
+      "nemotron",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 4,
+     "imza": "9150c3a61342f452e17fa3ac5e9e75ee615068b27421a8b5864f1fbc7c9c63fe",
+     "neden": "komedi_puani_dusuk",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "step",
+       "alinti": "Domuz mu?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1471.38,
+       "gerekce": "Dökümde bağlam bilmeyen izleyiciye açık, net sonuçlu komik bir kurulum yok; dağınık diyalog ve teknik/tepki konuşması ağırlıkta. Kelime oyunu belirsiz ve geliştirilmemiş.",
+       "kanitli": true,
+       "kurulum_alintisi": "Humus sağlıklı mı?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1467.6,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 77.1
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15000,\"limit\":15000}}",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "claude",
+       "alinti": "Domuz olarak algıladı Senin kafa oraya gidiyor çünkü Algıda seçicilik",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1477.3,
+       "gerekce": "Humus ile domuz arasındaki yanlış duyma kurulumu net ve kesitin ilk saniyelerinde başlıyor. Espri ise geç geliyor ve konuşmalar üst üste binip karıştığı için bağlam bilmeyen izleyici için kolay takip edilmiyor. Algıda seçicilik sözü hafif bir oyun içeriyor ama gürültünün içinde kayboluyor. Son Humus mi geri dönüşü de tek başına anlaşılır değil. Hafif komik.",
+       "kanitli": true,
+       "kurulum_alintisi": "Humus sağlıklı mı?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1467.6,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 4,
+       "sure_sn": 44.3
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Humus sağlıklı mı?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1467.6,
+       "gerekce": "Dökümde bağlam bilmeyen izleyiciye açık, kendi başına komik bir kurulum ve net bir sonuç yoktur. Sözler tekrarlayıcı ve parçacık gibidir; yalnız tepki veya teknik konuşma olduğu için 0-3 aralığında düşük puan verilmiştir.",
+       "kanitli": true,
+       "kurulum_alintisi": "Humus sağlıklı mı?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1467.6,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 12.4
+      },
+      {
+       "aile": "inkling",
+       "alinti": "Domuz mu?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 1471.38,
+       "gerekce": "Kurulum ilk 3 saniyede var ve 'Humus sağlıklı mı?' sorusuna 'Domuz mu?' tepkisi absürt bir sapma yaratıyor; ancak humus-domuz benzerliği fonetik olarak desteklenmiyor, espri 'Algıda seçicilik' diye açıklanarak öldürülüyor ve finaldeki 'Humus mi?' callback'i zayıf kalıyor. Bağlamsız izleyiciye açık, kendi başına güçlü bir sonuç değil; en fazla hafif gülümseten, dağınık bir an.",
+       "kanitli": true,
+       "kurulum_alintisi": "Humus sağlıklı mı?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 1467.6,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 4,
+       "sure_sn": 132.7
+      }
+     ],
+     "puan": 3.0,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 1467.6,
+       "bit": 1469.02,
+       "metin": "Humus sağlıklı mı?"
+      },
+      {
+       "bas": 1471.38,
+       "bit": 1472.26,
+       "metin": "Domuz mu?"
+      },
+      {
+       "bas": 1472.48,
+       "bit": 1475.56,
+       "metin": "Humus humus Yalnızca"
+      },
+      {
+       "bas": 1477.3,
+       "bit": 1489.1,
+       "metin": "Domuz olarak algıladı Senin kafa oraya gidiyor çünkü Algıda seçicilik algıda seçicilik Humus humus Ağzını kapa kapa Sağ açlanmak ne olur"
+      },
+      {
+       "bas": 1490.76,
+       "bit": 1499.58,
+       "metin": "Humus sağlıklı Ama çok değil mi Sana bir şey söyleyeyim mi ben Karbonhidrat evet Tamam gel benimle Geldim gel"
+      },
+      {
+       "bas": 1501.67,
+       "bit": 1504.71,
+       "metin": "Geldim Hayır Evet"
+      },
+      {
+       "bas": 1506.33,
+       "bit": 1506.71,
+       "metin": "Dur"
+      },
+      {
+       "bas": 1508.27,
+       "bit": 1509.15,
+       "metin": "Humus mi?"
+      }
+     ],
+     "dokum_metni": "Humus sağlıklı mı? Domuz mu? Humus humus Yalnızca Domuz olarak algıladı Senin kafa oraya gidiyor çünkü Algıda seçicilik algıda seçicilik Humus humus Ağzını kapa kapa Sağ açlanmak ne olur Humus sağlıklı Ama çok değil mi Sana bir şey söyleyeyim mi ben Karbonhidrat evet Tamam gel benimle Geldim gel Geldim Hayır Evet Dur Humus mi?",
+     "klip_baslangic_sn": 1467.25,
+     "klip_bitis_sn": 1509.5
+    },
+    "neden": "komedi_puani_dusuk",
+    "onay": false,
+    "paket_imza": "9150c3a61342f452e17fa3ac5e9e75ee615068b27421a8b5864f1fbc7c9c63fe",
+    "puan": 40.5,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "komedi_puani_dusuk",
+    "zaman": "2026-12-14T20:52:16Z"
+   },
+   "paket": "cikti/eraycan-20261214-0evNnl0A/klip-02.json",
+   "tur": "klip"
+  },
+  "eraycan-20261214-0evNnl0A-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 93,
+     "medyan_yuz_alani": 0.014194,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "279e63ce45aaf723d46a555098d6e3ab0b141bd063c5508feb34685bf3676bd6",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 93
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "inkling",
+      "kimi",
+      "nemotron"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 4,
+     "imza": "c308f659d342eaac29ab144078d232f34724349eb1d10037cf746d7b887cd26b",
+     "neden": "komedi_puani_dusuk",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "inkling",
+       "alinti": "Abi Kanadalı çıkıyor vurduğumda ya.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2748.4,
+       "gerekce": "Kesit tekrarlanan 'Bir kişi öldü şu an' ile açılıyor; oyun içi ölümü cenaze/undertaker diliyle ('cenazeci varsa gelsin') ve 'Niyazi içimde misin?' gibi absürt çıkışlarla işliyor. Finaldeki 'Abi Kanadalı çıkıyor vurduğumda ya' bağlamsız izleyiciye bile absürt ve gülümseten bir non-sequitur; ancak kurulum-sonuç bağı zayıf, kesitin büyük kısmı kaotik oyun içi çağrı ve bağırma, net bir komedi yapısı kurmuyor. Bu yüzden 7 eşiğini geçmez, hafif komik bandında kalır.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bir kişi öldü şu an.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2706.69,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 6,
+       "sure_sn": 182.2
+      },
+      {
+       "aile": "step",
+       "hata": "python.exe (1): NVIDIA çağrısı başarısız: NVIDIA çıktısı token sınırında kesildi",
+       "kanitli": false,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "claude",
+       "alinti": "Bizecik bir şey öldürdü.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2724.79,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor. 'Bir kişi öldü' cümlesi 'bizecik bir şey öldürdü' ile yer değiştirip hafif bir sürpriz yaratıyor. Esprinin tutması oyun bağlamına bağlı, Falcon ve Kanadalı gibi göndermeler bağlam bilmeyen izleyiciye kapalı. Kesitin büyük kısmı bağırma ve tepki olduğu için puan 4'te kaldı.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bir kişi öldü şu an.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2706.69,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 4,
+       "sure_sn": 48.9
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Bizecik bir şey öldürdü.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2724.79,
+       "gerekce": "Kurulum ilk 3 saniyede başlamıyor ve espri sadece bir oyun içi ölüm bildirimi; bağlam bilmeyen izleyiciye açık, kendi başına komik bir kurulum ve net sonuç yok. Yalnız tepki ve teknik oyun konuşması olduğu için 0-3 aralığında.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bir kişi öldü şu an.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2706.69,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 15.7
+      },
+      {
+       "aile": "kimi",
+       "alinti": "Tamam cenazeci varsa gelsin hemen raportlamayın bence.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 2710.89,
+       "gerekce": "Ölüm haberinin ardından cenazeci çağırma sözü küçük bir espri denemesi; ancak raporlama göndermesi oyun bağlamına bağlı ve bağımsız izleyici için net bir komik sonuç oluşmuyor. Kesitin geri kalanı ağırlıklı olarak tekrar, bağırma ve oyun yönlendirmesi.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bir kişi öldü şu an.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 2706.69,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 55.4
+      }
+     ],
+     "puan": 3.5,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 2706.69,
+       "bit": 2707.47,
+       "metin": "Bir kişi öldü şu an."
+      },
+      {
+       "bas": 2707.59,
+       "bit": 2708.17,
+       "metin": "Bir kişi öldü şu an."
+      },
+      {
+       "bas": 2708.29,
+       "bit": 2709.27,
+       "metin": "Bir kişi öldü şu an."
+      },
+      {
+       "bas": 2709.33,
+       "bit": 2709.93,
+       "metin": "Öldü şu an."
+      },
+      {
+       "bas": 2710.05,
+       "bit": 2710.65,
+       "metin": "Ooo olay var."
+      },
+      {
+       "bas": 2710.89,
+       "bit": 2713.37,
+       "metin": "Tamam cenazeci varsa gelsin hemen raportlamayın bence."
+      },
+      {
+       "bas": 2713.93,
+       "bit": 2714.69,
+       "metin": "Bekle dur aşağıda çağır."
+      },
+      {
+       "bas": 2714.79,
+       "bit": 2715.31,
+       "metin": "Aşağıda çağır."
+      },
+      {
+       "bas": 2715.33,
+       "bit": 2715.89,
+       "metin": "Aşağıda çağır."
+      },
+      {
+       "bas": 2718.69,
+       "bit": 2719.41,
+       "metin": "Ooo hobi."
+      },
+      {
+       "bas": 2719.77,
+       "bit": 2720.25,
+       "metin": "Mehmet de öldü."
+      },
+      {
+       "bas": 2720.65,
+       "bit": 2721.45,
+       "metin": "Mehmet de öldü."
+      },
+      {
+       "bas": 2722.01,
+       "bit": 2722.03,
+       "metin": "Mehmet de öldü."
+      },
+      {
+       "bas": 2722.03,
+       "bit": 2722.75,
+       "metin": "Bu nasıl öldü?"
+      },
+      {
+       "bas": 2722.83,
+       "bit": 2723.11,
+       "metin": "Mehmet de öldü."
+      },
+      {
+       "bas": 2723.19,
+       "bit": 2723.69,
+       "metin": "Bu nasıl öldü?"
+      },
+      {
+       "bas": 2724.79,
+       "bit": 2725.81,
+       "metin": "Bizecik bir şey öldürdü."
+      },
+      {
+       "bas": 2725.81,
+       "bit": 2727.93,
+       "metin": "Ya ben Falcon'a güvenmiyorum ya şu an."
+      },
+      {
+       "bas": 2728.83,
+       "bit": 2729.85,
+       "metin": "Ben ölü var diyordum."
+      },
+      {
+       "bas": 2730.59,
+       "bit": 2731.15,
+       "metin": "AAAAAA!"
+      },
+      {
+       "bas": 2732.21,
+       "bit": 2732.77,
+       "metin": "OOOOOO!"
+      },
+      {
+       "bas": 2733.21,
+       "bit": 2733.69,
+       "metin": "Gel gel."
+      },
+      {
+       "bas": 2734.41,
+       "bit": 2735.03,
+       "metin": "Aşağıya gel."
+      },
+      {
+       "bas": 2735.05,
+       "bit": 2735.51,
+       "metin": "Aşağıya gel."
+      },
+      {
+       "bas": 2735.59,
+       "bit": 2736.27,
+       "metin": "Baskın, baskın."
+      },
+      {
+       "bas": 2736.35,
+       "bit": 2736.97,
+       "metin": "Gel gel gel gel."
+      },
+      {
+       "bas": 2737.29,
+       "bit": 2738.05,
+       "metin": "Sikeye girsin gel."
+      },
+      {
+       "bas": 2738.27,
+       "bit": 2738.91,
+       "metin": "Aşağıdalar da."
+      },
+      {
+       "bas": 2739.69,
+       "bit": 2740.67,
+       "metin": "Niyazi burda mısın?"
+      },
+      {
+       "bas": 2740.77,
+       "bit": 2741.35,
+       "metin": "Niyazi içimde misin?"
+      },
+      {
+       "bas": 2742.31,
+       "bit": 2742.61,
+       "metin": "Oğlum."
+      },
+      {
+       "bas": 2743.11,
+       "bit": 2743.39,
+       "metin": "Yok."
+      },
+      {
+       "bas": 2743.85,
+       "bit": 2744.31,
+       "metin": "Ben içineyim."
+      },
+      {
+       "bas": 2748.4,
+       "bit": 2750.74,
+       "metin": "Abi Kanadalı çıkıyor vurduğumda ya."
+      },
+      {
+       "bas": 2751.22,
+       "bit": 2752.7,
+       "metin": "Allah kahretsin ya."
+      }
+     ],
+     "dokum_metni": "Bir kişi öldü şu an. Bir kişi öldü şu an. Bir kişi öldü şu an. Öldü şu an. Ooo olay var. Tamam cenazeci varsa gelsin hemen raportlamayın bence. Bekle dur aşağıda çağır. Aşağıda çağır. Aşağıda çağır. Ooo hobi. Mehmet de öldü. Mehmet de öldü. Mehmet de öldü. Bu nasıl öldü? Mehmet de öldü. Bu nasıl öldü? Bizecik bir şey öldürdü. Ya ben Falcon'a güvenmiyorum ya şu an. Ben ölü var diyordum. AAAAAA! OOOOOO! Gel gel. Aşağıya gel. Aşağıya gel. Baskın, baskın. Gel gel gel gel. Sikeye girsin gel. Aşağıdalar da. Niyazi burda mısın? Niyazi içimde misin? Oğlum. Yok. Ben içineyim. Abi Kanadalı çıkıyor vurduğumda ya. Allah kahretsin ya.",
+     "klip_baslangic_sn": 2706.34,
+     "klip_bitis_sn": 2753.05
+    },
+    "neden": "komedi_puani_dusuk",
+    "onay": false,
+    "paket_imza": "c308f659d342eaac29ab144078d232f34724349eb1d10037cf746d7b887cd26b",
+    "puan": 43.75,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "komedi_puani_dusuk",
+    "zaman": "2026-12-14T20:55:34Z"
+   },
+   "paket": "cikti/eraycan-20261214-0evNnl0A/klip-03.json",
+   "tur": "klip"
+  },
   "hype-20261118-bb86dc1f-klip-01": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/hype",
