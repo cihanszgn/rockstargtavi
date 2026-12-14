@@ -1,0 +1,108 @@
+{
+ "id": "project-zomboid-build-42-23-guncelleme-2026-12-14",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Project Zomboid Build 42.23 update released.",
+   "veri": {
+    "ust_etiket": "UPDATE",
+    "baslik": "Project Zomboid Build 42.23 Update",
+    "vurgu": [
+     "Build 42.23"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "UPDATE",
+    "alt": "PROJECT ZOMBOID"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Steam announcement adds two new challenge modes.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "Two new Challenge modes have been added."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE",
+    "alt": "STEAM ANNOUNCEMENT"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "New features and improvements detailed.",
+   "veri": {
+    "baslik": "NEW FEATURES",
+    "maddeler": [
+     {
+      "metin": "In the Woods and The Bunker challenge modes added."
+     },
+     {
+      "metin": "Manual round chambering added for firearms."
+     },
+     {
+      "metin": "Fridges and freezers disconnected from generators."
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DETAILS",
+    "alt": "UPDATE CONTENT"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Update released on December 14, 2026.",
+   "veri": {
+    "etiket": "DATE",
+    "tarih": "December 1",
+    "not": "Steam announcement"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "DATE",
+    "alt": "DECEMBER 14, 2026"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Will you buy on day one or wait for a discount?",
+   "veri": {
+    "cagri": "Will you buy on day one or wait for a discount?",
+    "alt": "Read the full story on our site, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "FULL STORY ON OUR SITE",
+    "alt": "CONTROL A GAME"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

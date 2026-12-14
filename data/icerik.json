@@ -1,5 +1,211 @@
 [
  {
+  "id": "outbound-meet-the-locals-guncellemesi-ps5-2026-12-14",
+  "oyun": "Outbound",
+  "tarih": "2026-12-14",
+  "tur": "guncelleme",
+  "platform": [
+   "PS5"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "PlayStation Blog",
+    "url": "https://blog.playstation.com/2026/12/14/behind-the-scenes-of-outbounds-meet-the-locals-update-out-today-on-ps5/"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Outbound Meet the Locals güncellemesi PS5'de çıktı",
+    "ozet": "Outbound'un Meet the Locals güncellemesi 14 Aralık'ta PS5'de yayınlandı.",
+    "metin": "Outbound'un en büyük güncellemesi olan Meet the Locals, 14 Aralık 2026 tarihinde PS5 platformunda yayınlandı. Bu güncelleme, oyuncuların açık yolda daha fazla canlılık istemesi üzerine geliştirildi ve oyun dünyasına yeni karakterler ekledi.\n\nGüncelleme ile yürüyenler ve biyomlar arasında gezen gezginler gibi çeşitli NPC'ler eklendi. Tüm karakterler sıfırdan tasarlandı ve konuşmaları günün saati, hava durumu ve koşan landmarklar gibi etkilere göre değişiyor. Ayrıca mevcut kayıt dosyalarıyla uyumlu olan bu güncelleme, yeni ve eski kayıtlarda çalışmaktadır.\n\nOyuncular, artık dünyada karşılaştıkları herkesi takip etmek için menüde yeni bir Journal sekmesi kullanabilirler. Güncelleme, oyunculara yolda daha anlamlı bir arkadaşlık deneyimi sunmayı hedeflemektedir.",
+    "etiketler": [
+     "#Outbound",
+     "#PlayStation",
+     "#MeetTheLocals"
+    ]
+   },
+   "en": {
+    "baslik": "Outbound Meet the Locals update out now on PS5",
+    "ozet": "Outbound's Meet the Locals update was released on December 14 for PS5.",
+    "metin": "Outbound's biggest update yet, Meet the Locals, was released on December 14, 2026 for PS5. This update was developed based on player feedback requesting more life in the open world and adds new characters to the game.\n\nThe update introduces various NPCs such as hikers and travelers roaming between biomes. All characters were designed from scratch, and their dialogues change depending on factors like time of day, weather, and landmarks interacted with. The update is retroactive and works on both new and existing save files.\n\nPlayers can now track everyone they encounter using a new Journal tab in the menu. The update aims to provide players with a more meaningful companionship experience on the road.",
+    "etiketler": [
+     "#Outbound",
+     "#PlayStation",
+     "#MeetTheLocals"
+    ]
+   },
+   "es": {
+    "baslik": "Actualización Meet the Locals de Outbound ya disponible en PS5",
+    "ozet": "La actualización Meet the Locals de Outbound se lanzó el 14 de diciembre para PS5.",
+    "metin": "La actualización más grande de Outbound hasta ahora, Meet the Locals, se lanzó el 14 de diciembre de 2026 para PS5. Esta actualización se desarrolló según los comentarios de los jugadores que solicitaban más vida en el mundo abierto y añade nuevos personajes al juego.\n\nLa actualización introduce varios NPC, como excursionistas y viajeros que deambulan entre biomas. Todos los personajes fueron diseñados desde cero, y sus diálogos cambian según factores como la hora del día, el clima y los puntos de referencia con los que se ha interactuado. La actualización es retroactiva y funciona tanto en archivos de guardado nuevos como existentes.\n\nLos jugadores ahora pueden rastrear a todos los que se encuentran usando una nueva pestaña de Diario en el menú. La actualización tiene como objetivo brindar a los jugadores una experiencia de compañía más significativa en el camino.",
+    "etiketler": [
+     "#Outbound",
+     "#PlayStation",
+     "#MeetTheLocals"
+    ]
+   },
+   "fr": {
+    "baslik": "Mise à jour Meet the Locals d'Outbound disponible sur PS5",
+    "ozet": "La mise à jour Meet the Locals d'Outbound est sortie le 14 décembre pour PS5.",
+    "metin": "La plus grande mise à jour d'Outbound à ce jour, Meet the Locals, est sortie le 14 décembre 2026 sur PS5. Cette mise à jour a été développée en fonction des retours des joueurs demandant plus de vie dans le monde ouvert et ajoute de nouveaux personnages au jeu.\n\nLa mise à jour introduit divers PNJ, tels que des randonneurs et des voyageurs se déplaçant entre les biomes. Tous les personnages ont été conçus depuis le début, et leurs dialogues changent en fonction de facteurs tels que l'heure de la journée, la météo et les points de référence avec lesquels on a interagi. La mise à jour est rétroactive et fonctionne sur les fichiers de sauvegarde nouveaux et existants.\n\nLes joueurs peuvent désormais suivre tous ceux qu'ils rencontrent grâce à un nouvel onglet Journal dans le menu. La mise à jour vise à offrir aux joueurs une expérience de compagnie plus significative sur la route.",
+    "etiketler": [
+     "#Outbound",
+     "#PlayStation",
+     "#MeetTheLocals"
+    ]
+   },
+   "de": {
+    "baslik": "Outbound Meet the Locals Update jetzt für PS5 erhältlich",
+    "ozet": "Das Outbound Meet the Locals Update wurde am 14. Dezember für PS5 veröffentlicht.",
+    "metin": "Das bisher größte Update von Outbound, Meet the Locals, wurde am 14. Dezember 2026 für PS5 veröffentlicht. Dieses Update wurde basierend auf Spielerfeedback entwickelt, das mehr Leben in der offenen Welt wünschte, und fügt neue Charaktere zum Spiel hinzu.\n\nDas Update führt verschiedene NPCs ein, wie Wanderer und Reisende, die zwischen Biomen reisen. Alle Charaktere wurden von Grund auf neu gestaltet, und ihre Dialoge ändern sich je nach Faktoren wie Tageszeit, Wetter und interagierten Wahrzeichen. Das Update ist rückwirkend und funktioniert sowohl mit neuen als auch bestehenden Spielständen.\n\nSpieler können nun alle, denen sie begegnen, über einen neuen Journal-Tab im Menü verfolgen. Das Update zielt darauf ab, den Spielern eine bedeutungsvollere Begleiterfahrung auf der Straße zu bieten.",
+    "etiketler": [
+     "#Outbound",
+     "#PlayStation",
+     "#MeetTheLocals"
+    ]
+   },
+   "nl": {
+    "baslik": "Outbound Meet the Locals update nu uit op PS5",
+    "ozet": "De Outbound Meet the Locals update is uitgebracht op 14 december voor PS5.",
+    "metin": "Het grootste update van Outbound tot nu toe, Meet the Locals, is uitgebracht op 14 december 2026 voor PS5. Dit update is ontwikkeld op basis van spelerfeedback waarin meer leven in de open wereld werd gevraagd en voegt nieuwe personages toe aan het spel.\n\nHet update introduceert verschillende NPC's, zoals wandelaars en reizigers die tussen biomen reizen. Alle personages zijn vanaf nul ontworpen, en hun dialogen veranderen afhankelijk van factoren zoals tijdstip, weer en bezienswaardigheden waarmee is geïnterageerd. Het update is retroactief en werkt zowel op nieuwe als bestaande opslagbestanden.\n\nSpelers kunnen nu iedereen die ze tegenkomen bijhouden via een nieuw Journal-tabblad in het menu. Het update heeft als doel spelers een betekenisvollere gezelschapservaring op de weg te bieden.",
+    "etiketler": [
+     "#Outbound",
+     "#PlayStation",
+     "#MeetTheLocals"
+    ]
+   },
+   "zh": {
+    "baslik": "Outbound“遇见当地人”更新现已登陆PS5",
+    "ozet": "Outbound的“遇见当地人”更新于12月14日在PS5上发布。",
+    "metin": "Outbound迄今为止最大的更新“遇见当地人”，于2026年12月14日在PS5平台发布。此次更新根据玩家反馈开发，旨在为开放世界增添更多生机，并向游戏中加入新角色。\n\n更新引入了多种NPC，例如在林间小径上活动的徒步旅行者，以及在不同生物群落之间穿梭的旅行者。所有角色均从零开始设计，他们的对话会根据一天中的时间、天气状况以及玩家互动过的地标等因素发生变化。此外，该更新支持新旧存档文件，意味着新玩家和老玩家都能体验新内容。\n\n玩家现在可以通过菜单中的全新“日记”标签页，追踪在旅途中遇到的每一位角色。此次更新致力于为玩家在旅途中提供更有意义的陪伴体验。",
+    "etiketler": [
+     "#Outbound",
+     "#PlayStation",
+     "#MeetTheLocals"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "outbound-meet-the-locals-guncellemesi-ps5-2026-12-14",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://blog.playstation.com/2026/12/14/behind-the-scenes-of-outbounds-meet-the-locals-update-out-today-on-ps5/",
+   "teyit_zamani": "2026-12-14T15:10:04.047512+00:00",
+   "oyuncuya_fayda": "Yeni NPC'ler ve Journal sekmesi ile oyun deneyimi zenginleşir ve mevcut kayıtlarla uyumludur.",
+   "hype": 3,
+   "senaryo_atlanan": {
+    "tr": "Düzeltme hakkı kalmadı: senaryo eksik/nesne değil",
+    "en": "Düzeltme hakkı kalmadı: senaryo eksik/nesne değil",
+    "fr": "Düzeltme hakkı kalmadı: senaryo eksik/nesne değil",
+    "es": "Düzeltme hakkı kalmadı: senaryo eksik/nesne değil"
+   },
+   "eklenme": "2026-12-14T18:26:27.567436+03:00"
+  }
+ },
+ {
+  "id": "project-zomboid-build-42-23-guncelleme-2026-12-14",
+  "oyun": "Project Zomboid",
+  "tarih": "2026-12-14",
+  "tur": "guncelleme",
+  "platform": [],
+  "kaynaklar": [
+   {
+    "ad": "Steam",
+    "url": "https://store.steampowered.com/news/app/108600/view/711168758665709393"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Project Zomboid Build 42.23 güncellemesi 14 Aralık'ta yayınlandı",
+    "ozet": "Project Zomboid Build 42.23 güncellemesi, 14 Aralık 2026 tarihinde Steam üzerinden yayına açıldı.",
+    "metin": "Project Zomboid Build 42.23 güncellemesi, 14 Aralık 2026 tarihinde Steam üzerinden yayına açıldı. Bu güncelleme, Build 42'nin 2026'nın son büyük güncellemesi olmayı hedeflemektedir.\n\nGüncelleme ile birlikte 'In the Woods' ve 'The Bunker' adlı iki yeni Challenge modu eklendi. Uyumlu silahlarda manuel olarak mermi kamera alınabilme, buz dolaplarının ve dondurucuların jeneratörlerden ayrılarak güç tüketiminin engellenmesi ve kemerine takılan Walkie Talkies'in ellerinde olmadan kullanılabilmesi gibi özellikler getirildi. 'Eating Well' adlı Nutritionist Magazine eklendi ve Nutritionist Trait'in Cooking becerisine +1 bonusu sağlayarak güncellendi.\n\nOyuncular için mevcut kayıtların uyumluluğu test edilmiş olup, ilk yüklemede otomatik yedekleme oluşturulmaktadır. Ayrıca güvenlik açıkları nedeniyle Build 42.22 yedekleme dalı kapatılmıştır. Bu değişiklikler, oyuncuların daha güvenli ve zengin bir hayatta kalma deneyimi yaşamalarını sağlayacaktır.",
+    "etiketler": [
+     "#ProjectZomboid",
+     "#TheIndieStone",
+     "#Guncelleme"
+    ]
+   },
+   "en": {
+    "baslik": "Project Zomboid Build 42.23 update released on December 14",
+    "ozet": "Project Zomboid Build 42.23 update was released on Steam on December 14, 2026.",
+    "metin": "Project Zomboid Build 42.23 update was released on Steam on December 14, 2026. This update aims to be the last major update of Build 42 in 2026.\n\nThe update adds two new Challenge modes: 'In the Woods' and 'The Bunker'. It introduces the ability to manually chamber a round in compatible firearms, disconnect fridges and freezers from generators to prevent power drain, and use Walkie Talkies attached to the belt without holding them. A new Nutritionist Magazine called 'Eating Well' was added, and the Nutritionist Trait now provides a +1 bonus to Cooking skill.\n\nExisting saves are compatible, with automatic backups created on first load. Due to security vulnerabilities, the Build 42.22 backup branch has been removed. These changes provide players with a safer and richer survival experience.",
+    "etiketler": [
+     "#ProjectZomboid",
+     "#TheIndieStone",
+     "#Guncelleme"
+    ]
+   },
+   "fr": {
+    "baslik": "Mise à jour Project Zomboid Build 42.23 publiée le 14 décembre",
+    "ozet": "La mise à jour Project Zomboid Build 42.23 a été publiée sur Steam le 14 décembre 2026.",
+    "metin": "La mise à jour Project Zomboid Build 42.23 a été publiée sur Steam le 14 décembre 2026. Cette mise à jour vise à être la dernière mise à jour majeure de Build 42 en 2026.\n\nLa mise à jour ajoute deux nouveaux modes Challenge : 'In the Woods' et 'The Bunker'. Elle introduit la possibilité de chambrer manuellement une cartouche dans les armes à feu compatibles, de déconnecter les réfrigérateurs et congélateurs des générateurs pour éviter la consommation d'énergie, et d'utiliser les talkies-walkies attachés à la ceinture sans les tenir. Un nouveau magazine Nutritionist intitulé 'Eating Well' a été ajouté, et le trait Nutritionist offre désormais un bonus de +1 à la compétence Cuisine.\n\nLes sauvegardes existantes sont compatibles, avec des sauvegardes automatiques créées lors du premier chargement. En raison de vulnérabilités de sécurité, la branche de sauvegarde de Build 42.22 a été supprimée. Ces changements offrent aux joueurs une expérience de survie plus sûre et plus riche.",
+    "etiketler": [
+     "#ProjectZomboid",
+     "#TheIndieStone",
+     "#Guncelleme"
+    ]
+   },
+   "es": {
+    "baslik": "Actualización Project Zomboid Build 42.23 publicada el 14 de diciembre",
+    "ozet": "La actualización Project Zomboid Build 42.23 se publicó en Steam el 14 de diciembre de 2026.",
+    "metin": "La actualización Project Zomboid Build 42.23 se publicó en Steam el 14 de diciembre de 2026. Esta actualización pretende ser la última actualización importante de Build 42 en 2026.\n\nLa actualización añade dos nuevos modos de desafío: 'In the Woods' y 'The Bunker'. Introduce la capacidad de recamar manualmente en armas de fuego compatibles, desconectar neveras y congeladores de los generadores para evitar el drenaje de energía, y usar Walkie Talkies sujetos al cinturón sin tenerlos en las manos. Se añadió una nueva revista Nutritionist llamada 'Eating Well', y el rasgo Nutritionist ahora proporciona un bono de +1 en la habilidad de Cocina.\n\nLas partidas guardadas existentes son compatibles, con copias de seguridad automáticas creadas en la primera carga. Debido a vulnerabilidades de seguridad, la rama de copia de seguridad de Build 42.22 ha sido eliminada. Estos cambios brindan a los jugadores una experiencia de supervivencia más segura y enriquecida.",
+    "etiketler": [
+     "#ProjectZomboid",
+     "#TheIndieStone",
+     "#Guncelleme"
+    ]
+   },
+   "de": {
+    "baslik": "Project Zomboid Build 42.23-Update am 14. Dezember veröffentlicht",
+    "ozet": "Das Project Zomboid Build 42.23-Update wurde am 14. Dezember 2026 auf Steam veröffentlicht.",
+    "metin": "Das Project Zomboid Build 42.23-Update wurde am 14. Dezember 2026 auf Steam veröffentlicht. Dieses Update soll das letzte große Update von Build 42 im Jahr 2026 sein.\n\nDas Update fügt zwei neue Challenge-Modi hinzu: 'In the Woods' und 'The Bunker'. Es führt die Möglichkeit ein, bei kompatiblen Schusswaffen manuell eine Patrone ins Patronenlager zu schieben, Kühlschränke und Gefrierschränke von Generatoren zu trennen, um den Stromverbrauch zu verhindern, und Walkie-Talkies am Gürtel zu benutzen, ohne sie in der Hand zu halten. Ein neues Nutritionist-Magazin namens 'Eating Well' wurde hinzugefügt, und der Nutritionist-Trait bietet nun einen Bonus von +1 auf die Kochfertigkeit.\n\nBestehende Spielstände sind kompatibel, beim ersten Laden wird automatisch eine Sicherung erstellt. Aufgrund von Sicherheitslücken wurde der Backup-Zweig von Build 42.22 entfernt. Diese Änderungen bieten den Spielern ein sichereres und reichhaltigeres Überlebenserlebnis.",
+    "etiketler": [
+     "#ProjectZomboid",
+     "#TheIndieStone",
+     "#Guncelleme"
+    ]
+   },
+   "nl": {
+    "baslik": "Project Zomboid Build 42.23-update uitgebracht op 14 december",
+    "ozet": "De Project Zomboid Build 42.23-update is op 14 december 2026 uitgebracht op Steam.",
+    "metin": "De Project Zomboid Build 42.23-update is op 14 december 2026 uitgebracht op Steam. Deze update moet de laatste grote update van Build 42 in 2026 zijn.\n\nDe update voegt twee nieuwe Challenge-modus toe: 'In the Woods' en 'The Bunker'. Er wordt de mogelijkheid toegevoegd om handmatig een patroon in de kamer te laden bij compatibele vuurwapens, koelkasten en vriezers van generatoren los te koppelen om stroomafvoer te voorkomen, en Walkie Talkies aan de riem te gebruiken zonder ze in de hand te houden. Een nieuw Nutritionist Magazine genaamd 'Eating Well' is toegevoegd, en de Nutritionist Trait biedt nu een bonus van +1 op de Koken-vaardigheid.\n\nBestaande opslagen zijn compatibel, met automatische back-ups bij het eerste laden. Vanwege beveiligingskwetsbaarheden is de back-up-branch van Build 42.22 verwijderd. Deze veranderingen bieden spelers een veiliger en rijker overlevingservaring.",
+    "etiketler": [
+     "#ProjectZomboid",
+     "#TheIndieStone",
+     "#Guncelleme"
+    ]
+   },
+   "zh": {
+    "baslik": "Project Zomboid Build 42.23更新于12月14日发布",
+    "ozet": "Project Zomboid Build 42.23更新于2026年12月14日在Steam发布。",
+    "metin": "Project Zomboid Build 42.23更新于2026年12月14日在Steam发布。此次更新旨在成为2026年Build 42的最后一次重大更新。\n\n更新新增了两个新的挑战模式：“In the Woods”和“The Bunker”。它引入了在兼容枪支中手动上膛的功能，可以将冰箱和冷冻柜从发电机断开以防止耗电，以及腰带上挂着的对讲机无需拿在手中即可使用。新增了一本名为“Eating Well”的营养学家杂志，营养学家特质现在为烹饪技能提供+1加成。\n\n现有存档兼容，首次加载时会自动创建备份。由于安全漏洞，Build 42.22的备份分支已被移除。这些变化为玩家提供了更安全、更丰富的生存体验。",
+    "etiketler": [
+     "#ProjectZomboid",
+     "#TheIndieStone",
+     "#Guncelleme"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "project-zomboid-build-42-23-guncelleme-2026-12-14",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/108600/view/711168758665709393",
+   "teyit_zamani": "2026-12-14T15:10:04.047512+00:00",
+   "oyuncuya_fayda": "Yeni challenge modları, güvenlik düzeltmeleri ve oyun içi iyileştirmelerle daha stabil ve zengin bir hayatta kalma deneyimi sunar.",
+   "hype": 4,
+   "platform_cikarilan": [
+    "PC"
+   ],
+   "senaryo_atlanan": {
+    "fr": "Düzeltme hakkı kalmadı: sahneler[3].veri.tarih: \"1er décembre\" haber metninde aynen geçmiyor; sahneler[4].veri.cagri: en çok 60 karakter (66); sahneler[4].veri.cagri: 3 satıra taşıyor (en çok 2)",
+    "es": "Düzeltme hakkı kalmadı: sahneler[2].veri.maddeler[2].metin: 3 satıra taşıyor (en çok 2); sahneler[3].veri.tarih: \"1 de diciembre\" haber metninde aynen geçmiyor"
+   },
+   "senaryo_onarim": {
+    "es": "sahne 5: alt_kart.baslik ölçüye uymuyor, \"PROJECT ZOMBOID\" kullanıldı"
+   },
+   "eklenme": "2026-12-14T18:26:27.567436+03:00"
+  }
+ },
+ {
   "id": "halo-campaign-evolved-firefight-kullanimda-15-aralik-2026",
   "oyun": "Halo: Campaign Evolved",
   "tarih": "2026-12-14",

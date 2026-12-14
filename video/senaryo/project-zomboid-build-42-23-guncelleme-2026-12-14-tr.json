@@ -1,0 +1,108 @@
+{
+ "id": "project-zomboid-build-42-23-guncelleme-2026-12-14",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Project Zomboid Build 42.23 güncellemesi çıktı.",
+   "veri": {
+    "ust_etiket": "GÜNCELLEME",
+    "baslik": "Project Zomboid Build 42.23 Güncellemesi",
+    "vurgu": [
+     "Build 42.23"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GÜNCELLEME",
+    "alt": "PROJECT ZOMBOID"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Steam duyurusu iki yeni challenge modu getirdi.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "Two new Challenge modes have been added."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "KAYNAK",
+    "alt": "STEAM DUYURUSU"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Yeni özellikler ve iyileştirmeler detaylandı.",
+   "veri": {
+    "baslik": "YENİ ÖZELLİKLER",
+    "maddeler": [
+     {
+      "metin": "In the Woods ve The Bunker challenge modları eklendi."
+     },
+     {
+      "metin": "Silahlarda manuel mermi kamera alma eklendi."
+     },
+     {
+      "metin": "Jeneratörlerden buz dolapları ayrılandırıldı."
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DETAYLAR",
+    "alt": "GÜNCELLEME İÇERİĞİ"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Güncelleme 14 Aralık 2026 tarihinde yayınlandı.",
+   "veri": {
+    "etiket": "TARİH",
+    "tarih": "14 Aralık",
+    "not": "Steam duyurusu"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "TARİH",
+    "alt": "14 ARALIK 2026"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. İlk gün alır mısın, indirimi mi beklersin?",
+   "veri": {
+    "cagri": "İlk gün alır mısın, indirimi mi beklersin?",
+    "alt": "Tamamı sitemizde, Control A Game'de."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "TAMAMI SITEMIZDE",
+    "alt": "CONTROL A GAME"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
