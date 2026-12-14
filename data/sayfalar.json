@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"47de1be133c1",
+"2b5d2c01d590",
 "2026-12-15"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"cf8cb85aa92f",
+"d10617f3c57a",
 "2026-12-15"
 ],
 "de/spiele/apex-legends.html": [
@@ -171,6 +171,10 @@
 "313734d977e8",
 "2026-11-16"
 ],
+"de/spiele/elden-ring.html": [
+"4e46c3add988",
+"2026-12-15"
+],
 "de/spiele/escape-from-tarkov.html": [
 "f86b0bda071f",
 "2026-12-14"
@@ -208,8 +212,8 @@
 "2026-12-08"
 ],
 "de/spiele/index.html": [
-"7ae9208fe965",
-"2026-12-14"
+"8a336f16507a",
+"2026-12-15"
 ],
 "de/spiele/knight-online.html": [
 "060ffcc8781a",
@@ -296,8 +300,8 @@
 "2026-11-16"
 ],
 "de/spiele/wuthering-waves.html": [
-"d6ab82e0b469",
-"2026-11-18"
+"dde588ca47a5",
+"2026-12-15"
 ],
 "de/spiele/zenless-zone-zero.html": [
 "6a8ec20683aa",
@@ -322,6 +326,10 @@
 "de/thema/blizzard.html": [
 "7d121d2bb74b",
 "2026-11-22"
+],
+"de/thema/cdprojektred.html": [
+"c9122574abaa",
+"2026-12-15"
 ],
 "de/thema/counterstrike2.html": [
 "51dc22cc559e",
@@ -356,7 +364,7 @@
 "2026-12-13"
 ],
 "de/thema/guncelleme.html": [
-"0f9ab8bea821",
+"bb3622957483",
 "2026-12-15"
 ],
 "de/thema/marathon.html": [
@@ -364,8 +372,8 @@
 "2026-12-13"
 ],
 "de/thema/mobil.html": [
-"3dd5bae0dfd9",
-"2026-12-12"
+"e9e9ef496193",
+"2026-12-15"
 ],
 "de/thema/nightmarestudios.html": [
 "cd7ac908b627",
@@ -384,7 +392,7 @@
 "2026-12-15"
 ],
 "de/thema/pc.html": [
-"114e00de692a",
+"a4a5a6396e85",
 "2026-12-15"
 ],
 "de/thema/pcstoretogether.html": [
@@ -440,7 +448,7 @@
 "2026-12-04"
 ],
 "de/thema/thewitcher4.html": [
-"1be5476f27e0",
+"2912a1a64501",
 "2026-12-15"
 ],
 "de/thema/tur-cikis.html": [
@@ -448,11 +456,11 @@
 "2026-12-15"
 ],
 "de/thema/tur-guncelleme.html": [
-"6e501f090db6",
+"1ea8393636ba",
 "2026-12-15"
 ],
 "de/thema/tur-haber.html": [
-"60d29fb2c69c",
+"838b40f30096",
 "2026-12-15"
 ],
 "de/thema/tur-indirim.html": [
@@ -488,7 +496,7 @@
 "2026-11-22"
 ],
 "de/thema/xbox.html": [
-"52520560c145",
+"1c0182f77927",
 "2026-12-15"
 ],
 "de/thema/xboxgamepass.html": [
@@ -504,7 +512,7 @@
 "2026-12-15"
 ],
 "de/thema/xboxseriesxs.html": [
-"d1bcb0cc3584",
+"0f01c95b13df",
 "2026-12-15"
 ],
 "de/thema/xboxwire.html": [
@@ -536,7 +544,7 @@
 "2026-12-15"
 ],
 "en/game-news.html": [
-"a160149e74bc",
+"cf48ac8bbdee",
 "2026-12-15"
 ],
 "en/game/apex-legends.html": [
@@ -587,6 +595,10 @@
 "fa7d07b18e02",
 "2026-11-16"
 ],
+"en/game/elden-ring.html": [
+"180c5aaf072d",
+"2026-12-15"
+],
 "en/game/escape-from-tarkov.html": [
 "cbbff4c7965c",
 "2026-12-14"
@@ -624,8 +636,8 @@
 "2026-12-08"
 ],
 "en/game/index.html": [
-"257be89d0662",
-"2026-12-14"
+"062938cf6a72",
+"2026-12-15"
 ],
 "en/game/knight-online.html": [
 "7459042a3f7d",
@@ -712,8 +724,8 @@
 "2026-11-16"
 ],
 "en/game/wuthering-waves.html": [
-"f3ae529fec97",
-"2026-11-18"
+"afb49614c7d5",
+"2026-12-15"
 ],
 "en/game/zenless-zone-zero.html": [
 "a47abda1c54d",
@@ -800,7 +812,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"d52c4e7e4c10",
+"f77c0f24922c",
 "2026-12-15"
 ],
 "en/languages.html": [
@@ -843,6 +855,10 @@
 "a16720c7e996",
 "2026-11-22"
 ],
+"en/tag/cdprojektred.html": [
+"7f9d483e59cc",
+"2026-12-15"
+],
 "en/tag/counterstrike2.html": [
 "a295ed43c4c8",
 "2026-12-05"
@@ -876,7 +892,7 @@
 "2026-12-13"
 ],
 "en/tag/guncelleme.html": [
-"acf7087e751f",
+"4df0ca2079a2",
 "2026-12-15"
 ],
 "en/tag/marathon.html": [
@@ -884,8 +900,8 @@
 "2026-12-13"
 ],
 "en/tag/mobil.html": [
-"c00a04fd8795",
-"2026-12-12"
+"c0b5d459d141",
+"2026-12-15"
 ],
 "en/tag/nightmarestudios.html": [
 "c0e56e10d365",
@@ -904,7 +920,7 @@
 "2026-12-15"
 ],
 "en/tag/pc.html": [
-"a4ca7adf7827",
+"934e6a171672",
 "2026-12-15"
 ],
 "en/tag/pcstoretogether.html": [
@@ -960,7 +976,7 @@
 "2026-12-04"
 ],
 "en/tag/thewitcher4.html": [
-"444a218a5e59",
+"26f4389d90f2",
 "2026-12-15"
 ],
 "en/tag/tur-cikis.html": [
@@ -968,11 +984,11 @@
 "2026-12-15"
 ],
 "en/tag/tur-guncelleme.html": [
-"92cbc16c5f41",
+"0b79b8916344",
 "2026-12-15"
 ],
 "en/tag/tur-haber.html": [
-"32cfa6284180",
+"7329399e6fee",
 "2026-12-15"
 ],
 "en/tag/tur-indirim.html": [
@@ -1008,7 +1024,7 @@
 "2026-11-22"
 ],
 "en/tag/xbox.html": [
-"a13c8f8d1006",
+"ea2acffab594",
 "2026-12-15"
 ],
 "en/tag/xboxgamepass.html": [
@@ -1024,7 +1040,7 @@
 "2026-12-15"
 ],
 "en/tag/xboxseriesxs.html": [
-"9bc65c5ef693",
+"29f25c66a465",
 "2026-12-15"
 ],
 "en/tag/xboxwire.html": [
@@ -1120,7 +1136,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"9c1027f1298c",
+"c937f6b43344",
 "2026-12-15"
 ],
 "es/juego/apex-legends.html": [
@@ -1171,6 +1187,10 @@
 "ab0c8d69871c",
 "2026-11-16"
 ],
+"es/juego/elden-ring.html": [
+"7a51170d9ac1",
+"2026-12-15"
+],
 "es/juego/escape-from-tarkov.html": [
 "44b7e641656e",
 "2026-12-14"
@@ -1208,8 +1228,8 @@
 "2026-12-08"
 ],
 "es/juego/index.html": [
-"05b5bf26ea0e",
-"2026-12-14"
+"74db0458f706",
+"2026-12-15"
 ],
 "es/juego/knight-online.html": [
 "ddcfe4f0d44b",
@@ -1296,8 +1316,8 @@
 "2026-11-16"
 ],
 "es/juego/wuthering-waves.html": [
-"e95a774fca1b",
-"2026-11-19"
+"b022a5f9a84e",
+"2026-12-15"
 ],
 "es/juego/zenless-zone-zero.html": [
 "d8c332d16f63",
@@ -1316,7 +1336,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"49c2c973d0cf",
+"eff8d20a1162",
 "2026-12-15"
 ],
 "es/ofertas.html": [
@@ -1351,6 +1371,10 @@
 "db2fea07b9c2",
 "2026-11-22"
 ],
+"es/tema/cdprojektred.html": [
+"b1ff6259e132",
+"2026-12-15"
+],
 "es/tema/counterstrike2.html": [
 "3c09e014eafe",
 "2026-12-05"
@@ -1384,7 +1408,7 @@
 "2026-12-13"
 ],
 "es/tema/guncelleme.html": [
-"68d5ba32db94",
+"25bae5fa870b",
 "2026-12-15"
 ],
 "es/tema/marathon.html": [
@@ -1392,8 +1416,8 @@
 "2026-12-13"
 ],
 "es/tema/mobil.html": [
-"e75ffeb9e2c0",
-"2026-12-12"
+"54fd7953e61f",
+"2026-12-15"
 ],
 "es/tema/nightmarestudios.html": [
 "3867751737f8",
@@ -1412,7 +1436,7 @@
 "2026-12-15"
 ],
 "es/tema/pc.html": [
-"9d2e138b054a",
+"0ec5c5bd40e0",
 "2026-12-15"
 ],
 "es/tema/pcstoretogether.html": [
@@ -1468,7 +1492,7 @@
 "2026-12-04"
 ],
 "es/tema/thewitcher4.html": [
-"38ede5235348",
+"0939d14de88d",
 "2026-12-15"
 ],
 "es/tema/tur-cikis.html": [
@@ -1476,11 +1500,11 @@
 "2026-12-15"
 ],
 "es/tema/tur-guncelleme.html": [
-"662ef283888c",
+"9813940fcb3e",
 "2026-12-15"
 ],
 "es/tema/tur-haber.html": [
-"13e1802ee25b",
+"b0a60cbb751b",
 "2026-12-15"
 ],
 "es/tema/tur-indirim.html": [
@@ -1516,7 +1540,7 @@
 "2026-11-22"
 ],
 "es/tema/xbox.html": [
-"2ee0db9ce75f",
+"5f6fc786a04c",
 "2026-12-15"
 ],
 "es/tema/xboxgamepass.html": [
@@ -1532,7 +1556,7 @@
 "2026-12-15"
 ],
 "es/tema/xboxseriesxs.html": [
-"fcfd2e48a21b",
+"0163d656f6d2",
 "2026-12-15"
 ],
 "es/tema/xboxwire.html": [
@@ -1554,6 +1578,10 @@
 "etiket/blizzard.html": [
 "24c5c4830620",
 "2026-11-22"
+],
+"etiket/cdprojektred.html": [
+"7dbabb67a881",
+"2026-12-15"
 ],
 "etiket/counterstrike2.html": [
 "c4f2501e5b2f",
@@ -1588,7 +1616,7 @@
 "2026-12-13"
 ],
 "etiket/guncelleme.html": [
-"611e7ab473fa",
+"64c65e98eef8",
 "2026-12-15"
 ],
 "etiket/marathon.html": [
@@ -1596,8 +1624,8 @@
 "2026-12-13"
 ],
 "etiket/mobil.html": [
-"68c9492a30ec",
-"2026-12-12"
+"94192281cdf3",
+"2026-12-15"
 ],
 "etiket/nightmarestudios.html": [
 "b1f25e24904e",
@@ -1616,7 +1644,7 @@
 "2026-12-15"
 ],
 "etiket/pc.html": [
-"bc65bfbe742f",
+"f89ead0a86a8",
 "2026-12-15"
 ],
 "etiket/pcstoretogether.html": [
@@ -1672,7 +1700,7 @@
 "2026-12-04"
 ],
 "etiket/thewitcher4.html": [
-"4a9535ea5bcb",
+"9ccf99cffdb9",
 "2026-12-15"
 ],
 "etiket/tur-cikis.html": [
@@ -1680,11 +1708,11 @@
 "2026-12-15"
 ],
 "etiket/tur-guncelleme.html": [
-"3beac205a2c4",
+"cdb36dd7bc0a",
 "2026-12-15"
 ],
 "etiket/tur-haber.html": [
-"6dcf2bea0739",
+"429966cfdf9a",
 "2026-12-15"
 ],
 "etiket/tur-indirim.html": [
@@ -1720,7 +1748,7 @@
 "2026-11-22"
 ],
 "etiket/xbox.html": [
-"63e992f8905a",
+"6f5d2a127911",
 "2026-12-15"
 ],
 "etiket/xboxgamepass.html": [
@@ -1736,7 +1764,7 @@
 "2026-12-15"
 ],
 "etiket/xboxseriesxs.html": [
-"be2772a03592",
+"f348b2bbde95",
 "2026-12-15"
 ],
 "etiket/xboxwire.html": [
@@ -1748,7 +1776,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"f6e0d9858924",
+"0f2b73e5d7ba",
 "2026-12-15"
 ],
 "fr/calendrier-sorties.html": [
@@ -1836,7 +1864,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"fd346e0c569f",
+"2a3eb015eac2",
 "2026-12-15"
 ],
 "fr/jeu/apex-legends.html": [
@@ -1887,6 +1915,10 @@
 "67d7ae12f1ba",
 "2026-11-16"
 ],
+"fr/jeu/elden-ring.html": [
+"a569f9ae7b6c",
+"2026-12-15"
+],
 "fr/jeu/escape-from-tarkov.html": [
 "5901af74940c",
 "2026-12-14"
@@ -1924,8 +1956,8 @@
 "2026-12-08"
 ],
 "fr/jeu/index.html": [
-"5e3a54aace55",
-"2026-12-14"
+"21e4a447226a",
+"2026-12-15"
 ],
 "fr/jeu/knight-online.html": [
 "8be189bb5bf2",
@@ -2012,8 +2044,8 @@
 "2026-11-16"
 ],
 "fr/jeu/wuthering-waves.html": [
-"3046ebdfccab",
-"2026-11-19"
+"eb9b628053f7",
+"2026-12-15"
 ],
 "fr/jeu/zenless-zone-zero.html": [
 "986035664497",
@@ -2063,6 +2095,10 @@
 "4b955e20ca0c",
 "2026-11-22"
 ],
+"fr/sujet/cdprojektred.html": [
+"744daa7a64ae",
+"2026-12-15"
+],
 "fr/sujet/counterstrike2.html": [
 "f7525de2e018",
 "2026-12-05"
@@ -2096,7 +2132,7 @@
 "2026-12-13"
 ],
 "fr/sujet/guncelleme.html": [
-"b08a07ac8fc5",
+"c9b632620805",
 "2026-12-15"
 ],
 "fr/sujet/marathon.html": [
@@ -2104,8 +2140,8 @@
 "2026-12-13"
 ],
 "fr/sujet/mobil.html": [
-"c9991485ff3f",
-"2026-12-12"
+"8ad2523639dc",
+"2026-12-15"
 ],
 "fr/sujet/nightmarestudios.html": [
 "e3fd03743dbe",
@@ -2124,7 +2160,7 @@
 "2026-12-15"
 ],
 "fr/sujet/pc.html": [
-"5bd9f8dd6555",
+"d50e975159d7",
 "2026-12-15"
 ],
 "fr/sujet/pcstoretogether.html": [
@@ -2180,7 +2216,7 @@
 "2026-12-04"
 ],
 "fr/sujet/thewitcher4.html": [
-"4af00b62e7d1",
+"803b9af78d5d",
 "2026-12-15"
 ],
 "fr/sujet/tur-cikis.html": [
@@ -2188,11 +2224,11 @@
 "2026-12-15"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"db73cf8e1558",
+"d1fed1139f51",
 "2026-12-15"
 ],
 "fr/sujet/tur-haber.html": [
-"c864e838353e",
+"9233c9111ec3",
 "2026-12-15"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -2228,7 +2264,7 @@
 "2026-11-22"
 ],
 "fr/sujet/xbox.html": [
-"20f7dea6f4b0",
+"28eef3490743",
 "2026-12-15"
 ],
 "fr/sujet/xboxgamepass.html": [
@@ -2244,7 +2280,7 @@
 "2026-12-15"
 ],
 "fr/sujet/xboxseriesxs.html": [
-"4d75d22c6d8f",
+"1ce1d72e62a5",
 "2026-12-15"
 ],
 "fr/sujet/xboxwire.html": [
@@ -2288,7 +2324,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"2363b5eb9122",
+"407d39d0049c",
 "2026-12-15"
 ],
 "indirimler.html": [
@@ -2308,7 +2344,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"6c7c895d8070",
+"d250c26d874c",
 "2026-12-15"
 ],
 "nl/games/apex-legends.html": [
@@ -2359,6 +2395,10 @@
 "b1621a9a51a2",
 "2026-11-16"
 ],
+"nl/games/elden-ring.html": [
+"746d0cc7a230",
+"2026-12-15"
+],
 "nl/games/escape-from-tarkov.html": [
 "d06d2a5e13a5",
 "2026-12-14"
@@ -2396,8 +2436,8 @@
 "2026-12-08"
 ],
 "nl/games/index.html": [
-"3ad2f67f2c4c",
-"2026-12-14"
+"bd12671e90e7",
+"2026-12-15"
 ],
 "nl/games/knight-online.html": [
 "038174e91975",
@@ -2484,8 +2524,8 @@
 "2026-11-16"
 ],
 "nl/games/wuthering-waves.html": [
-"4455050ec935",
-"2026-11-18"
+"6e4312d6cb66",
+"2026-12-15"
 ],
 "nl/games/zenless-zone-zero.html": [
 "2c8c320e3c2b",
@@ -2576,7 +2616,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"3c6b63c18dd6",
+"43e052f7fe78",
 "2026-12-15"
 ],
 "nl/nieuws.html": [
@@ -2598,6 +2638,10 @@
 "nl/onderwerp/blizzard.html": [
 "8346c0ce643d",
 "2026-11-22"
+],
+"nl/onderwerp/cdprojektred.html": [
+"f4c39b42dc4a",
+"2026-12-15"
 ],
 "nl/onderwerp/counterstrike2.html": [
 "cc762e56b0ae",
@@ -2632,7 +2676,7 @@
 "2026-12-13"
 ],
 "nl/onderwerp/guncelleme.html": [
-"c61f7b89868c",
+"3d304da9f28f",
 "2026-12-15"
 ],
 "nl/onderwerp/marathon.html": [
@@ -2640,8 +2684,8 @@
 "2026-12-13"
 ],
 "nl/onderwerp/mobil.html": [
-"c698fb40a1b5",
-"2026-12-12"
+"e6f9bd1fd56c",
+"2026-12-15"
 ],
 "nl/onderwerp/nightmarestudios.html": [
 "eb0b81d7d369",
@@ -2660,7 +2704,7 @@
 "2026-12-15"
 ],
 "nl/onderwerp/pc.html": [
-"a7c97a31e506",
+"578a791b21f7",
 "2026-12-15"
 ],
 "nl/onderwerp/pcstoretogether.html": [
@@ -2716,7 +2760,7 @@
 "2026-12-04"
 ],
 "nl/onderwerp/thewitcher4.html": [
-"b0fab28a6a8a",
+"185695b373d3",
 "2026-12-15"
 ],
 "nl/onderwerp/tur-cikis.html": [
@@ -2724,11 +2768,11 @@
 "2026-12-15"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"d6977c501765",
+"17d32183bd1e",
 "2026-12-15"
 ],
 "nl/onderwerp/tur-haber.html": [
-"b0f5f74a51af",
+"fedfe70a63a4",
 "2026-12-15"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -2764,7 +2808,7 @@
 "2026-11-22"
 ],
 "nl/onderwerp/xbox.html": [
-"0f3c89cb2881",
+"9adb8f22b50d",
 "2026-12-15"
 ],
 "nl/onderwerp/xboxgamepass.html": [
@@ -2780,7 +2824,7 @@
 "2026-12-15"
 ],
 "nl/onderwerp/xboxseriesxs.html": [
-"19fbbb6f7f78",
+"d898a2a5f934",
 "2026-12-15"
 ],
 "nl/onderwerp/xboxwire.html": [
@@ -2808,7 +2852,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"cf1cd000127e",
+"1eedb35271e7",
 "2026-12-15"
 ],
 "oyun/apex-legends.html": [
@@ -2859,6 +2903,10 @@
 "5803eed2215b",
 "2026-11-16"
 ],
+"oyun/elden-ring.html": [
+"086ee7fad6cd",
+"2026-12-15"
+],
 "oyun/escape-from-tarkov.html": [
 "c90b86d1f773",
 "2026-12-14"
@@ -2896,8 +2944,8 @@
 "2026-12-08"
 ],
 "oyun/index.html": [
-"eb130fe1ae12",
-"2026-12-14"
+"0490a5c3e6ee",
+"2026-12-15"
 ],
 "oyun/knight-online.html": [
 "41fccc577cd1",
@@ -2984,8 +3032,8 @@
 "2026-11-16"
 ],
 "oyun/wuthering-waves.html": [
-"288f317f4428",
-"2026-11-19"
+"5aaaca8ab587",
+"2026-12-15"
 ],
 "oyun/zenless-zone-zero.html": [
 "2d0afc47984c",
@@ -3191,6 +3239,10 @@
 "e26a8b950e65",
 "2026-11-22"
 ],
+"zh/huati/cdprojektred.html": [
+"d364594683ce",
+"2026-12-15"
+],
 "zh/huati/counterstrike2.html": [
 "d6381d710081",
 "2026-11-30"
@@ -3224,7 +3276,7 @@
 "2026-12-13"
 ],
 "zh/huati/guncelleme.html": [
-"164cc6d23f07",
+"ead83730d217",
 "2026-12-15"
 ],
 "zh/huati/marathon.html": [
@@ -3232,8 +3284,8 @@
 "2026-12-13"
 ],
 "zh/huati/mobil.html": [
-"8aed676bf1bd",
-"2026-12-12"
+"84f369c2908f",
+"2026-12-15"
 ],
 "zh/huati/nightmarestudios.html": [
 "3652910fdabd",
@@ -3252,7 +3304,7 @@
 "2026-12-15"
 ],
 "zh/huati/pc.html": [
-"fed94d03dca0",
+"1961254e6b40",
 "2026-12-15"
 ],
 "zh/huati/pcstoretogether.html": [
@@ -3308,7 +3360,7 @@
 "2026-12-04"
 ],
 "zh/huati/thewitcher4.html": [
-"760fba737886",
+"86a8c65bdb8e",
 "2026-12-15"
 ],
 "zh/huati/tur-cikis.html": [
@@ -3316,11 +3368,11 @@
 "2026-12-15"
 ],
 "zh/huati/tur-guncelleme.html": [
-"9019d2ecc260",
+"ae84d84e1c61",
 "2026-12-15"
 ],
 "zh/huati/tur-haber.html": [
-"e2751935320d",
+"c92c358fb27d",
 "2026-12-15"
 ],
 "zh/huati/tur-indirim.html": [
@@ -3356,7 +3408,7 @@
 "2026-11-22"
 ],
 "zh/huati/xbox.html": [
-"9938e35be7c7",
+"2e9e3e3bcda6",
 "2026-12-15"
 ],
 "zh/huati/xboxgamepass.html": [
@@ -3372,7 +3424,7 @@
 "2026-12-15"
 ],
 "zh/huati/xboxseriesxs.html": [
-"62c154a14543",
+"091530cb11af",
 "2026-12-15"
 ],
 "zh/huati/xboxwire.html": [
@@ -3380,7 +3432,7 @@
 "2026-12-15"
 ],
 "zh/index.html": [
-"e2ad485012e1",
+"4de85bc02f94",
 "2026-12-15"
 ],
 "zh/laiyuan.html": [
@@ -3404,7 +3456,7 @@
 "2026-12-15"
 ],
 "zh/youxi-xinwen.html": [
-"aee66162dc07",
+"58e1d3c20a86",
 "2026-12-15"
 ],
 "zh/youxi/apex-legends.html": [
@@ -3455,6 +3507,10 @@
 "1c6c9c60ebb0",
 "2026-11-16"
 ],
+"zh/youxi/elden-ring.html": [
+"a83209b2c5b5",
+"2026-12-15"
+],
 "zh/youxi/escape-from-tarkov.html": [
 "4767393b47b1",
 "2026-12-14"
@@ -3492,8 +3548,8 @@
 "2026-12-08"
 ],
 "zh/youxi/index.html": [
-"0e03ccb3c601",
-"2026-12-14"
+"03fa73c7f475",
+"2026-12-15"
 ],
 "zh/youxi/knight-online.html": [
 "58e368b9bbf6",
@@ -3580,8 +3636,8 @@
 "2026-11-16"
 ],
 "zh/youxi/wuthering-waves.html": [
-"b125c0174a5e",
-"2026-11-18"
+"2fbdb890812f",
+"2026-12-15"
 ],
 "zh/youxi/zenless-zone-zero.html": [
 "338ae099e1f3",

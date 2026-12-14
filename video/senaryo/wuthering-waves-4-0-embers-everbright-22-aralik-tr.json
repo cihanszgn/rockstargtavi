@@ -1,0 +1,139 @@
+{
+ "id": "wuthering-waves-4-0-embers-everbright-22-aralik",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Ücretsiz 4.0 güncellemesi 22 Aralık'ta geliyor.",
+   "veri": {
+    "ust_etiket": "GÜNCELLEME",
+    "baslik": "Ücretsiz 4.0 güncellemesi 22 Aralık'ta geliyor",
+    "vurgu": [
+     "Ücretsiz",
+     "22 Aralık"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Wuthering Waves 4.0",
+    "alt": "Embers of the Everbright"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "PC Gamer'ın ön izlemesine göre yeni bölge ve mek kostümü ekleniyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "PC Gamer",
+    "alinti": "Essentially a WoW-sized expansion that arrives free to all players"
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "PC Gamer Ön İzleme",
+    "alt": "WoW boyutunda ücretsiz genişleme"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Yeni Sierra Buffalo bölgesi, iki resonatör ve su altı keşfi geliyor.",
+   "veri": {
+    "baslik": "YENİ İÇERİKLER",
+    "maddeler": [
+     {
+      "metin": "Sierra Buffalo: 20 km² Wild West bölgesi"
+     },
+     {
+      "metin": "İki yeni resonatör (karakter)"
+     },
+     {
+      "metin": "Su altı keşfi ve eşleştirme bulmacaları"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "4.0 İÇERİKLERİ",
+    "alt": "Bölge, karakter, su altı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Strider mek kostümü uçuş ve savaş yetenekleriyle geliyor.",
+   "veri": {
+    "baslik": "STRIDER MEK KOSTÜMÜ",
+    "maddeler": [
+     {
+      "metin": "Anthem benzeri uçuş kontrolleri"
+     },
+     {
+      "metin": "Yakıt sistemi, saniyelerde şarj"
+     },
+     {
+      "metin": "Füzeler, makineli tüfek, yumruk, dalış bombalama"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "MEK YETENEKLERİ",
+    "alt": "Uçuş ve savaş modülleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "PC ve mobilde ücretsiz, gacha modeli devam ediyor.",
+   "veri": {
+    "baslik": "PLATFORM VE ERİŞİM",
+    "platformlar": [
+     "PC",
+     "Mobile"
+    ],
+    "sayilar": [],
+    "not": "Tüm yeni içerik ücretsiz erişilebilir"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PC VE MOBİL",
+    "alt": "Ücretsiz, gacha modeli"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Yeni mek kostümünü denemek için 22 Aralık'ı bekliyor musun? Tamamı sitemizde, Control A Game'de.",
+   "veri": {
+    "cagri": "Yeni mek kostümünü denemek için 22 Aralık'ı bekliyor musun?",
+    "alt": "Tamamı sitemizde, Control A Game'de."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Detaylar sitemizde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "id": "elden-ring-xbox-disc-to-digital-program-2026-12-14",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "El disco de Elden Ring ahora otorga licencia digital.",
+   "veri": {
+    "ust_etiket": "Xbox Disc to Digital",
+    "baslik": "El disco de Elden Ring ahora otorga licencia digital",
+    "vurgu": [
+     "licencia digital"
+    ]
+   },
+   "alt_kart": {
+    "simge": "haber",
+    "baslik": "Disc to Digital",
+    "alt": "Elden Ring añadido"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Según IGN, Jason Ronald confirmó la adición de Elden Ring mediante colaboración con Bandai Namco y FromSoftware.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "thanks to our friends at Bandai Namco and FromSoftware"
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "IGN Reportó",
+    "alt": "Jason Ronald anunció"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Otros juegos soportados: Blood of Dawnwalker, Dark Souls II, Dark Souls III, Little Nightmares.",
+   "veri": {
+    "baslik": "Juegos Añadidos",
+    "maddeler": [
+     {
+      "metin": "Blood of Dawnwalker"
+     },
+     {
+      "metin": "Dark Souls II"
+     },
+     {
+      "metin": "Dark Souls III"
+     },
+     {
+      "metin": "Little Nightmares"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Nuevas Adiciones",
+    "alt": "CTRL+A GAME"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "La licencia queda ligada al disco; vender la copia física elimina el acceso digital. Scarlet Nexus y Tales of Arise no soportados.",
+   "veri": {
+    "baslik": "Detalles Clave",
+    "maddeler": [
+     {
+      "metin": "Licencia ligada al disco"
+     },
+     {
+      "metin": "Digital perdido si físico vendido"
+     },
+     {
+      "metin": "Scarlet Nexus y Tales of Arise no soportados"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Limitaciones",
+    "alt": "Según datos XCT.Live"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "El programa está activo en consolas Xbox Series X|S.",
+   "veri": {
+    "baslik": "Plataforma",
+    "platformlar": [],
+    "sayilar": [
+     {
+      "deger": "2027",
+      "etiket": "Fin Discos Sony"
+     }
+    ],
+    "not": "Microsoft ofrece alternativa de disco para next-gen"
+   },
+   "alt_kart": {
+    "simge": "platform",
+    "baslik": "Xbox Series",
+    "alt": "Disc to Digital activo"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "¿Has reclamado tu respaldo digital? Todos los detalles en nuestra web, Control A Game.",
+   "veri": {
+    "cagri": "¿Has reclamado tu respaldo digital?",
+    "alt": "Todos los detalles en nuestra web, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Detalles en nuestra web"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

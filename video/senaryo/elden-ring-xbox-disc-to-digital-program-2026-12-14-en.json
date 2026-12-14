@@ -1,0 +1,143 @@
+{
+ "id": "elden-ring-xbox-disc-to-digital-program-2026-12-14",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Elden Ring disc now grants a digital license.",
+   "veri": {
+    "ust_etiket": "Xbox Disc to Digital",
+    "baslik": "Elden Ring disc now grants a digital license",
+    "vurgu": [
+     "digital license"
+    ]
+   },
+   "alt_kart": {
+    "simge": "haber",
+    "baslik": "Disc to Digital",
+    "alt": "Elden Ring added"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "According to IGN, Jason Ronald confirmed Elden Ring's addition through Bandai Namco and FromSoftware collaboration.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "thanks to our friends at Bandai Namco and FromSoftware"
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "IGN Reported",
+    "alt": "Jason Ronald announced"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Other supported games: Blood of Dawnwalker, Dark Souls II, Dark Souls III, Little Nightmares.",
+   "veri": {
+    "baslik": "Games Added",
+    "maddeler": [
+     {
+      "metin": "Blood of Dawnwalker"
+     },
+     {
+      "metin": "Dark Souls II"
+     },
+     {
+      "metin": "Dark Souls III"
+     },
+     {
+      "metin": "Little Nightmares"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "New Additions",
+    "alt": "CTRL+A GAME"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "License stays tied to disc; selling physical copy removes digital access. Scarlet Nexus and Tales of Arise not yet supported.",
+   "veri": {
+    "baslik": "Key Details",
+    "maddeler": [
+     {
+      "metin": "License remains disc-bound"
+     },
+     {
+      "metin": "Digital lost if physical sold"
+     },
+     {
+      "metin": "Scarlet Nexus and Tales of Arise unsupported"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Limitations",
+    "alt": "Per XCT.Live data"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Program is active on Xbox Series X|S consoles.",
+   "veri": {
+    "baslik": "Platform",
+    "platformlar": [],
+    "sayilar": [
+     {
+      "deger": "2027",
+      "etiket": "Sony Disc End"
+     }
+    ],
+    "not": "Microsoft offers disc alternative for next-gen"
+   },
+   "alt_kart": {
+    "simge": "platform",
+    "baslik": "Xbox Series",
+    "alt": "Disc to Digital active"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Have you claimed your digital backup? Read the full story on our site, Control A Game.",
+   "veri": {
+    "cagri": "Have you claimed your digital backup?",
+    "alt": "Read the full story on our site, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Details on our site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

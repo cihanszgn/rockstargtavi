@@ -1,0 +1,143 @@
+{
+ "id": "elden-ring-xbox-disc-to-digital-program-2026-12-14",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Elden Ring diskiniz artık dijital lisans veriyor.",
+   "veri": {
+    "ust_etiket": "Xbox Disc to Digital",
+    "baslik": "Elden Ring diskiniz artık dijital lisans veriyor",
+    "vurgu": [
+     "dijital lisans"
+    ]
+   },
+   "alt_kart": {
+    "simge": "haber",
+    "baslik": "Disc to Digital",
+    "alt": "Elden Ring eklendi"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "IGN'e göre Jason Ronald, Bandai Namco ve FromSoftware işbirliğiyle Elden Ring'in programa girdiğini onayladı.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "thanks to our friends at Bandai Namco and FromSoftware"
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "IGN Aktardı",
+    "alt": "Jason Ronald duyurdu"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Desteklenen diğer oyunlar: Blood of Dawnwalker, Dark Souls II, Dark Souls III, Little Nightmares.",
+   "veri": {
+    "baslik": "Programa Eklenen Oyunlar",
+    "maddeler": [
+     {
+      "metin": "Blood of Dawnwalker"
+     },
+     {
+      "metin": "Dark Souls II"
+     },
+     {
+      "metin": "Dark Souls III"
+     },
+     {
+      "metin": "Little Nightmares"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Yeni Eklenenler",
+    "alt": "CTRL+A GAME"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Lisans diske bağlı; fiziksel kopya satılırsa dijital erişim de kaybolur. Scarlet Nexus ve Tales of Arise henüz desteklenmiyor.",
+   "veri": {
+    "baslik": "Önemli Detaylar",
+    "maddeler": [
+     {
+      "metin": "Lisans diske bağlı kalır"
+     },
+     {
+      "metin": "Fiziksel kopya giderse dijital silinir"
+     },
+     {
+      "metin": "Scarlet Nexus ve Tales of Arise desteklenmiyor"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Kısıtlamalar",
+    "alt": "XCT.Live verisine göre"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Program Xbox Series X|S konsollarında aktif.",
+   "veri": {
+    "baslik": "Platform",
+    "platformlar": [],
+    "sayilar": [
+     {
+      "deger": "2027",
+      "etiket": "Sony Disk Bitimi"
+     }
+    ],
+    "not": "Microsoft gelecek nesil için disk alternatifi sunuyor"
+   },
+   "alt_kart": {
+    "simge": "platform",
+    "baslik": "Xbox Series",
+    "alt": "Disc to Digital aktif"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Fiziksel oyununuzun dijital yedeğini aldınız mı? Tamamı sitemizde, Control A Game'de.",
+   "veri": {
+    "cagri": "Fiziksel oyununuzun dijital yedeğini aldınız mı?",
+    "alt": "Tamamı sitemizde, Control A Game'de."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Detaylar sitemizde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

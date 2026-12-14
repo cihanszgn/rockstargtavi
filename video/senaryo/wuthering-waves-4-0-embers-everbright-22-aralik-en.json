@@ -1,0 +1,144 @@
+{
+ "id": "wuthering-waves-4-0-embers-everbright-22-aralik",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Free 4.0 update launches December 22.",
+   "veri": {
+    "ust_etiket": "UPDATE",
+    "baslik": "Free 4.0 update launches December 22",
+    "vurgu": [
+     "Free",
+     "December 22"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Wuthering Waves 4.0",
+    "alt": "Embers of the Everbright"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "PC Gamer preview confirms new region and mech suit Strider.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "PC Gamer",
+    "alinti": "Essentially a WoW-sized expansion that arrives free to all players"
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "PC Gamer Preview",
+    "alt": "WoW-sized free expansion"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "New Sierra Buffalo region, two resonators, and underwater exploration arrive.",
+   "veri": {
+    "baslik": "NEW CONTENT",
+    "maddeler": [
+     {
+      "metin": "Sierra Buffalo: 20+ km Wild West region"
+     },
+     {
+      "metin": "Two new resonators (characters)"
+     },
+     {
+      "metin": "Underwater exploration with puzzles"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "4.0 CONTENT",
+    "alt": "Region, characters, underwater"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Strider mech suit brings flight and combat abilities.",
+   "veri": {
+    "baslik": "STRIDER MECH SUIT",
+    "maddeler": [
+     {
+      "metin": "Anthem-like flight controls"
+     },
+     {
+      "metin": "Fuel system, recharges in seconds"
+     },
+     {
+      "metin": "Missiles, machine gun, punches, dive bomb"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "MECH ABILITIES",
+    "alt": "Flight and combat modules"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Free on PC and mobile, gacha monetization continues.",
+   "veri": {
+    "baslik": "PLATFORM & ACCESS",
+    "platformlar": [
+     "PC",
+     "Mobile"
+    ],
+    "sayilar": [
+     {
+      "deger": "Free",
+      "etiket": "Price"
+     }
+    ],
+    "not": "All new content free to access"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PC AND MOBILE",
+    "alt": "Free, gacha model"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Will you try the new mech suit on December 22? Read the full story on our site, Control A Game.",
+   "veri": {
+    "cagri": "Will you try the new mech suit on December 22?",
+    "alt": "Read the full story on our site, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Details on our site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
