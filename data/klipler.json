@@ -13971,6 +13971,607 @@
    },
    "youtube": "https://www.youtube.com/shorts/3HQFBHSIMjM"
   },
+  "tolunay-oren-20261213-01a270ce-klip-01": {
+   "hesap": "klip",
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 61,
+     "medyan_yuz_alani": 0.011945,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "f50b1bfc02527f403f0e2d91938e5b3c732cb28c68b2e56bf22286cf609126aa",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.934426,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 61
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "inkling",
+      "kimi",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 4,
+     "imza": "85f5c4349d6ad336eab6b1dd2b032571b322eb4eee9d450f73cd8553140f9433",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "inkling",
+       "alinti": "Yediğimden daha fazla gol atabilmek benim amacım.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 7222.58,
+       "gerekce": "Kurulum ilk 3 saniyede: gol yiyeceğini açıkça kabul ediyor. Espri, savunma yapamadığını itiraf edip tek stratejisinin yediğinden fazla gol atmak olduğunu söylemesi; bağlamsız izleyiciye de anlaşılır, kendini küçümseyen kuru bir mizah. Ancak tekrarlar ve dağınık anlatım espriyi zayıflatıyor, net bir 'patlama' anı yok; gülümseten ama güçlü değil.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bugün yani bugün defansta gol yememe ihtimalimiz yok anladınız mı?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 7194.9,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 6,
+       "sure_sn": 202.9
+      },
+      {
+       "aile": "kimi",
+       "alinti": "Yediğimden daha fazla gol atabilmek benim amacım.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 7222.58,
+       "gerekce": "Gol yemeyi kaçınılmaz ilan eden kurulum, defans yapamadığını kabul ettikten sonra çözümü yediğinden fazla gol atmak olarak açıklamasıyla hafif bir öz-dalgaya dönüşüyor. Bağlam bilmeden anlaşılır ancak espri tanıdık ve vuruculuğu düşük; kesitin büyük bölümü sıradan oyun konuşması.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bugün yani bugün defansta gol yememe ihtimalimiz yok anladınız mı?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 7194.9,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 4,
+       "sure_sn": 92.1
+      },
+      {
+       "aile": "step",
+       "alinti": "Yediğimden daha fazla gol atabilmek benim amacım.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 7222.58,
+       "gerekce": "Sıradan oyun içi konuşma ve tepki. Bağımsız komedi kurulumu ile net sonuç yok; bağlam bilmeyen izleyiciye açık, kendi başına komik bir yapı sunmuyor. Yalnızca hafif teslimiyet içeriyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bugün yani bugün defansta gol yememe ihtimalimiz yok anladınız mı?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 7194.9,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 76.7
+      },
+      {
+       "aile": "claude",
+       "alinti": "Yediğimden daha fazla gol atabilmek benim amacım.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 7222.58,
+       "gerekce": "Kurulum: 'gol yememe ihtimalimiz yok' sözü kesitin ilk 3 saniyesinde (7194.9) geliyor. Espri: konuşmacının önce savunmayı kabul edip ('Defans yapamıyorum oğlum') sonra amacını 'daha fazla gol atmak' diye hücum tarafına çevirmesi. Kurulum sözü 'gol yemeyeceğiz' vaadi, 'O golü sike sike yiyeceğiz' ile bozuluyor, sonra savunma itirafı geliyor. Bu ters çevirme hafif komik ve gülümsetiyor, ama tam bir sonuç değil ve futbol muhabbetine bağlı; bağlam bilmeyen izleyiciye güçlü bir kahkaha bırakmıyor. Chat/tepki içeren bir an değil, dökümdeki söze dayanıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bugün yani bugün defansta gol yememe ihtimalimiz yok anladınız mı?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 7194.9,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 15.5
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "",
+       "espri_sn": 0,
+       "gerekce": "Dökümde teknik futbol konuşması ve tekrarlayan cümleler mevcuttur. Ancak bağlam bilmeyen bir izleyiciye açık, kendi başına komik bir kurulum ve net bir espri sonucu bulunmamaktadır. Sadece teknik konuşma ve tepki içerdiği için puan 0-3 aralığındadır.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 0,
+       "sure_sn": 1.7
+      }
+     ],
+     "puan": 4.5,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 7194.9,
+       "bit": 7198.2,
+       "metin": "Bugün yani bugün defansta gol yememe ihtimalimiz yok anladınız mı?"
+      },
+      {
+       "bas": 7198.24,
+       "bit": 7198.86,
+       "metin": "Gol yiyeceğiz yani."
+      },
+      {
+       "bas": 7198.96,
+       "bit": 7200.02,
+       "metin": "O golü sike sike yiyeceğiz."
+      },
+      {
+       "bas": 7200.68,
+       "bit": 7202.6,
+       "metin": "Ya at o pası tekte de atalım golü amana."
+      },
+      {
+       "bas": 7203.44,
+       "bit": 7204.32,
+       "metin": "Einti maç bitti."
+      },
+      {
+       "bas": 7204.42,
+       "bit": 7204.78,
+       "metin": "İki kere bitti."
+      },
+      {
+       "bas": 7205.74,
+       "bit": 7206.74,
+       "metin": "Sen ne zaman defans..."
+      },
+      {
+       "bas": 7206.74,
+       "bit": 7207.22,
+       "metin": "Çok zor ya."
+      },
+      {
+       "bas": 7207.3,
+       "bit": 7208.24,
+       "metin": "Defans yapma işi çok zor."
+      },
+      {
+       "bas": 7208.34,
+       "bit": 7209.04,
+       "metin": "Ne yalan söyleyeyim şimdi."
+      },
+      {
+       "bas": 7209.14,
+       "bit": 7209.46,
+       "metin": "Çok zor."
+      },
+      {
+       "bas": 7212.78,
+       "bit": 7213.76,
+       "metin": "Defans yapamıyorum oğlum."
+      },
+      {
+       "bas": 7213.86,
+       "bit": 7214.34,
+       "metin": "Ben de söyleyeyim."
+      },
+      {
+       "bas": 7214.42,
+       "bit": 7214.98,
+       "metin": "Defans yapamıyorum."
+      },
+      {
+       "bas": 7215.18,
+       "bit": 7218.4,
+       "metin": "Benim bir amacım attığım..."
+      },
+      {
+       "bas": 7218.4,
+       "bit": 7220.3,
+       "metin": "Yani gol daha fazla gol atmak."
+      },
+      {
+       "bas": 7220.3,
+       "bit": 7221.08,
+       "metin": "Benim amacım bu."
+      },
+      {
+       "bas": 7222.58,
+       "bit": 7224.78,
+       "metin": "Yediğimden daha fazla gol atabilmek benim amacım."
+      }
+     ],
+     "dokum_metni": "Bugün yani bugün defansta gol yememe ihtimalimiz yok anladınız mı? Gol yiyeceğiz yani. O golü sike sike yiyeceğiz. Ya at o pası tekte de atalım golü amana. Einti maç bitti. İki kere bitti. Sen ne zaman defans... Çok zor ya. Defans yapma işi çok zor. Ne yalan söyleyeyim şimdi. Çok zor. Defans yapamıyorum oğlum. Ben de söyleyeyim. Defans yapamıyorum. Benim bir amacım attığım... Yani gol daha fazla gol atmak. Benim amacım bu. Yediğimden daha fazla gol atabilmek benim amacım.",
+     "klip_baslangic_sn": 7194.55,
+     "klip_bitis_sn": 7225.13
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "3d78b64f3ad5812245275834efdbcf5bc858d00a64b9d37364838af0450ec991",
+    "paket_imza": "85f5c4349d6ad336eab6b1dd2b032571b322eb4eee9d450f73cd8553140f9433",
+    "puan": 29.25,
+    "surum": 1
+   },
+   "kanal_url": "https://kick.com/tolunayoren",
+   "kaynak": {
+    "dokum_metni": "Bugün yani bugün defansta gol yememe ihtimalimiz yok anladınız mı? Gol yiyeceğiz yani. O golü sike sike yiyeceğiz. Ya at o pası tekte de atalım golü amana. Einti maç bitti. İki kere bitti. Sen ne zaman defans... Çok zor ya. Defans yapma işi çok zor. Ne yalan söyleyeyim şimdi. Çok zor. Defans yapamıyorum oğlum. Ben de söyleyeyim. Defans yapamıyorum. Benim bir amacım attığım... Yani gol daha fazla gol atmak. Benim amacım bu. Yediğimden daha fazla gol atabilmek benim amacım.",
+    "kanal_url": "https://kick.com/tolunayoren",
+    "klip_baslangic_sn": 7194.55,
+    "klip_bitis_sn": 7225.13,
+    "vod_url": "https://kick.com/tolunayoren/videos/01a270ce-d970-722a-ba47-216d483b2be8",
+    "yayin_tarihi": "2026-12-13"
+   },
+   "metin": {
+    "aciklama": "Tolunay defansta gol yiyeceklerini ama onlardan çok atacaklarını söylüyor.\nKaynak: https://kick.com/tolunayoren\nKomixsi",
+    "baslik": "Tolunay defans yapamayacağını anlatıyor",
+    "etiketler": [
+     "#Tolunay",
+     "#Kick",
+     "#EASportsFC27",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "df778e89122beae7d942b772efdff6e1527fe2b67bd80eb1e2a73c5d0ddf5822",
+    "otomatik": true,
+    "ozet": "3d78b64f3ad5812245275834efdbcf5bc858d00a64b9d37364838af0450ec991",
+    "zaman": "2026-12-14T07:46:09Z"
+   },
+   "otomatik": true,
+   "oyun": "EA Sports FC 27",
+   "paket": "cikti/tolunay-oren-20261213-01a270ce/klip-01.json",
+   "sure": 30.58,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-13",
+   "yayinci": "Tolunay Ören",
+   "yayinda": {
+    "kapak": "klip-tolunay-oren-20261213-01a270ce-klip-01-kapak.jpg",
+    "mp4_1080": "klip-tolunay-oren-20261213-01a270ce-klip-01-1080.mp4",
+    "mp4_540": "klip-tolunay-oren-20261213-01a270ce-klip-01-540.mp4",
+    "mp4_720": "klip-tolunay-oren-20261213-01a270ce-klip-01-720.mp4",
+    "sure": 30.58,
+    "yuklenen_ozet": "3d78b64f3ad5812245275834efdbcf5bc858d00a64b9d37364838af0450ec991",
+    "zaman": "2026-12-14T07:47:20Z"
+   }
+  },
+  "tolunay-oren-20261213-01a270ce-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: cok_yuz)",
+     "duzen": "tek",
+     "duzen_nedeni": "cok_yuz",
+     "kare": 68,
+     "medyan_yuz_alani": 0.001346,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "6092d6bb96d7f25d4e6bbcc853a9eefb3ef119c15b8cf11685570b011180f872",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.0,
+     "surum": 2,
+     "yuz_orani": 0.808824,
+     "yuzlu_kare": 55
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 18444.54,
+       "bit": 18446.74,
+       "metin": "Batıyor gözüme bir şey batıyor amanakoyim batıyor."
+      },
+      {
+       "bas": 18451.36,
+       "bit": 18452.08,
+       "metin": "Dik dur lordum."
+      },
+      {
+       "bas": 18452.34,
+       "bit": 18453.38,
+       "metin": "Canım yanıyor canım."
+      },
+      {
+       "bas": 18453.98,
+       "bit": 18455.4,
+       "metin": "Solo şişini mustini altına koyu."
+      },
+      {
+       "bas": 18455.48,
+       "bit": 18457.12,
+       "metin": "Gözünü sok aç kafa yap yıkanır harbi diyorum."
+      },
+      {
+       "bas": 18457.24,
+       "bit": 18458.74,
+       "metin": "Tamam yapacağım onu yayından sonra yapacağım."
+      },
+      {
+       "bas": 18464.13,
+       "bit": 18465.63,
+       "metin": "Ege Arseven değil mi hocam son rakip?"
+      },
+      {
+       "bas": 18465.75,
+       "bit": 18466.27,
+       "metin": "Zantiye."
+      },
+      {
+       "bas": 18466.61,
+       "bit": 18467.65,
+       "metin": "Bakalım abi kimmiş?"
+      },
+      {
+       "bas": 18467.87,
+       "bit": 18468.79,
+       "metin": "Abi hayırlı gecelerdi."
+      },
+      {
+       "bas": 18469.41,
+       "bit": 18470.43,
+       "metin": "Pamuğa ılık çay."
+      },
+      {
+       "bas": 18471.49,
+       "bit": 18473.27,
+       "metin": "Ilık çay batır gözüne koy."
+      },
+      {
+       "bas": 18473.27,
+       "bit": 18474.59,
+       "metin": "Bu daha mantıklı geldi bana."
+      },
+      {
+       "bas": 18474.69,
+       "bit": 18475.41,
+       "metin": "Çay yapabilirim la."
+      },
+      {
+       "bas": 18475.55,
+       "bit": 18479.21,
+       "metin": "Çay içerim hem çayı içeyim sonra çayın torbasını gözüme koyayım amana."
+      }
+     ],
+     "dokum_metni": "Batıyor gözüme bir şey batıyor amanakoyim batıyor. Dik dur lordum. Canım yanıyor canım. Solo şişini mustini altına koyu. Gözünü sok aç kafa yap yıkanır harbi diyorum. Tamam yapacağım onu yayından sonra yapacağım. Ege Arseven değil mi hocam son rakip? Zantiye. Bakalım abi kimmiş? Abi hayırlı gecelerdi. Pamuğa ılık çay. Ilık çay batır gözüne koy. Bu daha mantıklı geldi bana. Çay yapabilirim la. Çay içerim hem çayı içeyim sonra çayın torbasını gözüme koyayım amana.",
+     "klip_baslangic_sn": 18444.19,
+     "klip_bitis_sn": 18479.56
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "9f199319493cff2e5b2c9b00b283677957c2c8e989ae39011c39429715f85387",
+    "puan": 0.0,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-14T07:42:07Z"
+   },
+   "paket": "cikti/tolunay-oren-20261213-01a270ce/klip-02.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261213-01a270ce-klip-03": {
+   "hesap": "klip",
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 39,
+     "medyan_yuz_alani": 0.015562,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "fc36615619fb2c0e56a0bffa6e946c5bb77627fb6d1789bd120f064c62189474",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.974359,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 39
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "kimi",
+      "step"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 3,
+     "imza": "91967c25a52c99dccf8dda0a32be8f9b0894a026e199fc8617db15fbdfa62398",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "inkling",
+       "hata": "python.exe: 240 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "kimi",
+       "alinti": "Çamaşır suyu.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 19537.0,
+       "gerekce": "Gözünü yıkaması gereken kişinin lens suyunu kendince mantıklı bulmaya çalışması, çamaşır suyu önerisiyle absürt ve anlaşılır bir sonuca bağlanıyor. Bağlam bilmeyen izleyici espriyi takip edebilir; ancak karşılıklı konuşma güçlü bir güldürüden çok kısa, hafif bir kara mizah anı yaratıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Abi bol suyla yıka şunu acile gitsen de serum fizyolojik diye yıkayacaklar.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 19517.04,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 6,
+       "sure_sn": 71.0
+      },
+      {
+       "aile": "step",
+       "alinti": "Lensi yıkayıp gözümüze takıyoruz sonuçta.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 19531.06,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor. Göz yıkama konusundaki absürt mantık zinciri (lens suyu, lensi takma gerekçesi, çamaşır suyu) bağlam bilmeyen izleyiciye açık ve net sonuç içeriyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Abi bol suyla yıka şunu acile gitsen de serum fizyolojik diye yıkayacaklar.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 19517.04,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 7,
+       "sure_sn": 96.3
+      },
+      {
+       "aile": "claude",
+       "alinti": "O kör edebilir o.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 19537.9,
+       "gerekce": "Göz yaralanması ve yanlış sıvıyla yıkama fikri, lens suyundan çamaşır suyuna doğru tırmanan bir önerme dizisiyle kuruluyor. Son söz kuru bir tespitle bitiyor: 'O kör edebilir o.' Kurulum yeterince açık, espri net, ama konu karanlık ve kesitte tek bir kahkaha anı yok, bu yüzden orta düzeyde kalıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Abi bol suyla yıka şunu acile gitsen de serum fizyolojik diye yıkayacaklar.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 19517.04,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 6,
+       "sure_sn": 16.2
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Lens suyuyla gözümü yıkasam olur mu?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 19528.98,
+       "gerekce": "Dökümde bir kurulum ve net bir sonuç yok. Sözler yalnız bir soru ve bir cevaptan oluşmakta; bağlam bilmeyen izleyiciye açık ve kendi başına komik bir yapı yoktur. Yalnız tepki ve teknik konuşma olduğu için 0-3 aralığında kalır.",
+       "kanitli": false,
+       "kurulum_alintisi": "Lens suyu var olur mu?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 19525.7,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 2.1
+      }
+     ],
+     "puan": 6,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 19517.04,
+       "bit": 19521.0,
+       "metin": "Abi bol suyla yıka şunu acile gitsen de serum fizyolojik diye yıkayacaklar."
+      },
+      {
+       "bas": 19521.14,
+       "bit": 19521.8,
+       "metin": "Bol suyla yıkayacaklar."
+      },
+      {
+       "bas": 19521.88,
+       "bit": 19522.48,
+       "metin": "Yıkayacağım yıkayacağım."
+      },
+      {
+       "bas": 19522.62,
+       "bit": 19523.46,
+       "metin": "Yayın bitince yıkayacağım."
+      },
+      {
+       "bas": 19523.62,
+       "bit": 19524.5,
+       "metin": "Göz damlam yok ya."
+      },
+      {
+       "bas": 19525.7,
+       "bit": 19526.86,
+       "metin": "Lens suyu var olur mu?"
+      },
+      {
+       "bas": 19528.98,
+       "bit": 19530.8,
+       "metin": "Lens suyuyla gözümü yıkasam olur mu?"
+      },
+      {
+       "bas": 19531.06,
+       "bit": 19533.36,
+       "metin": "Lensi yıkayıp gözümüze takıyoruz sonuçta."
+      },
+      {
+       "bas": 19533.42,
+       "bit": 19534.32,
+       "metin": "Lens suyla yıkanmaz mı?"
+      },
+      {
+       "bas": 19534.84,
+       "bit": 19535.5,
+       "metin": "Yıka yıka."
+      },
+      {
+       "bas": 19537.0,
+       "bit": 19537.76,
+       "metin": "Çamaşır suyu."
+      },
+      {
+       "bas": 19537.9,
+       "bit": 19538.92,
+       "metin": "O kör edebilir o."
+      }
+     ],
+     "dokum_metni": "Abi bol suyla yıka şunu acile gitsen de serum fizyolojik diye yıkayacaklar. Bol suyla yıkayacaklar. Yıkayacağım yıkayacağım. Yayın bitince yıkayacağım. Göz damlam yok ya. Lens suyu var olur mu? Lens suyuyla gözümü yıkasam olur mu? Lensi yıkayıp gözümüze takıyoruz sonuçta. Lens suyla yıkanmaz mı? Yıka yıka. Çamaşır suyu. O kör edebilir o.",
+     "klip_baslangic_sn": 19516.69,
+     "klip_bitis_sn": 19539.27
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "1795f7be5895020c538d44a01d286cf302dd0e28ce52e7cdfb18104b036f801b",
+    "paket_imza": "91967c25a52c99dccf8dda0a32be8f9b0894a026e199fc8617db15fbdfa62398",
+    "puan": 39.0,
+    "surum": 1
+   },
+   "kanal_url": "https://kick.com/tolunayoren",
+   "kaynak": {
+    "dokum_metni": "Abi bol suyla yıka şunu acile gitsen de serum fizyolojik diye yıkayacaklar. Bol suyla yıkayacaklar. Yıkayacağım yıkayacağım. Yayın bitince yıkayacağım. Göz damlam yok ya. Lens suyu var olur mu? Lens suyuyla gözümü yıkasam olur mu? Lensi yıkayıp gözümüze takıyoruz sonuçta. Lens suyla yıkanmaz mı? Yıka yıka. Çamaşır suyu. O kör edebilir o.",
+    "kanal_url": "https://kick.com/tolunayoren",
+    "klip_baslangic_sn": 19516.69,
+    "klip_bitis_sn": 19539.27,
+    "vod_url": "https://kick.com/tolunayoren/videos/01a270ce-d970-722a-ba47-216d483b2be8",
+    "yayin_tarihi": "2026-12-13"
+   },
+   "metin": {
+    "aciklama": "Tolunay gözünü lens suyuyla yıkamayı düşünüyor, çamaşır suyu cevabı geliyor.\nKaynak: https://kick.com/tolunayoren\nKomixsi",
+    "baslik": "Tolunay göz yıkama yöntemleri tartışıyor",
+    "etiketler": [
+     "#Tolunay",
+     "#Kick",
+     "#EASportsFC27",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "79b9aac0d7c02de7bfa414a59c1cbf1817b8f220310a30deec70bfec21b89e86",
+    "otomatik": true,
+    "ozet": "1795f7be5895020c538d44a01d286cf302dd0e28ce52e7cdfb18104b036f801b",
+    "zaman": "2026-12-14T07:46:09Z"
+   },
+   "otomatik": true,
+   "oyun": "EA Sports FC 27",
+   "paket": "cikti/tolunay-oren-20261213-01a270ce/klip-03.json",
+   "sure": 19.41,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-13",
+   "yayinci": "Tolunay Ören",
+   "yayinda": {
+    "kapak": "klip-tolunay-oren-20261213-01a270ce-klip-03-kapak.jpg",
+    "mp4_1080": "klip-tolunay-oren-20261213-01a270ce-klip-03-1080.mp4",
+    "mp4_540": "klip-tolunay-oren-20261213-01a270ce-klip-03-540.mp4",
+    "mp4_720": "klip-tolunay-oren-20261213-01a270ce-klip-03-720.mp4",
+    "sure": 19.41,
+    "yuklenen_ozet": "1795f7be5895020c538d44a01d286cf302dd0e28ce52e7cdfb18104b036f801b",
+    "zaman": "2026-12-14T07:47:36Z"
+   }
+  },
   "tolunay-oren-20261213-Miaxm4sp-klip-01": {
    "kalite": {
     "gorunurluk": {
