@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"0d517a680c43",
+"2708a94d787c",
 "2026-12-14"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"c868b1e28827",
+"4211683b3f3c",
 "2026-12-14"
 ],
 "de/spiele/apex-legends.html": [
@@ -208,8 +208,8 @@
 "2026-12-08"
 ],
 "de/spiele/index.html": [
-"f199d86b574c",
-"2026-12-13"
+"345715b77348",
+"2026-12-14"
 ],
 "de/spiele/knight-online.html": [
 "060ffcc8781a",
@@ -248,8 +248,8 @@
 "2026-11-16"
 ],
 "de/spiele/path-of-exile-2.html": [
-"f413f782455a",
-"2026-12-13"
+"63168abfcce7",
+"2026-12-14"
 ],
 "de/spiele/path-of-exile.html": [
 "882fd3a41636",
@@ -348,7 +348,7 @@
 "2026-12-12"
 ],
 "de/thema/grindinggeargames.html": [
-"0eb0457c3e28",
+"cdada2fda930",
 "2026-12-14"
 ],
 "de/thema/gtavi.html": [
@@ -380,7 +380,7 @@
 "2026-12-04"
 ],
 "de/thema/pathofexile2.html": [
-"2d76ac79ee49",
+"3fa8794cc1e6",
 "2026-12-14"
 ],
 "de/thema/pc.html": [
@@ -420,7 +420,7 @@
 "2026-12-12"
 ],
 "de/thema/steam.html": [
-"f276ae4c677b",
+"534c80999ecf",
 "2026-12-14"
 ],
 "de/thema/steamawards.html": [
@@ -436,8 +436,8 @@
 "2026-12-04"
 ],
 "de/thema/tur-cikis.html": [
-"56949a0c346a",
-"2026-12-12"
+"1d5535637d2d",
+"2026-12-14"
 ],
 "de/thema/tur-guncelleme.html": [
 "95c234425262",
@@ -524,7 +524,7 @@
 "2026-12-14"
 ],
 "en/game-news.html": [
-"7f4e61b3e15e",
+"5d3a6cee5562",
 "2026-12-14"
 ],
 "en/game/apex-legends.html": [
@@ -612,8 +612,8 @@
 "2026-12-08"
 ],
 "en/game/index.html": [
-"ab3c1c620459",
-"2026-12-13"
+"2e50760dbb0c",
+"2026-12-14"
 ],
 "en/game/knight-online.html": [
 "7459042a3f7d",
@@ -652,8 +652,8 @@
 "2026-11-16"
 ],
 "en/game/path-of-exile-2.html": [
-"7caff96baf0a",
-"2026-12-13"
+"bcbe6965e011",
+"2026-12-14"
 ],
 "en/game/path-of-exile.html": [
 "e158ccba289a",
@@ -788,7 +788,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"1c4f20586582",
+"b10948d5c973",
 "2026-12-14"
 ],
 "en/languages.html": [
@@ -856,7 +856,7 @@
 "2026-12-12"
 ],
 "en/tag/grindinggeargames.html": [
-"f0d895cbd97f",
+"474da40d4ed3",
 "2026-12-14"
 ],
 "en/tag/gtavi.html": [
@@ -888,7 +888,7 @@
 "2026-12-04"
 ],
 "en/tag/pathofexile2.html": [
-"6e56d69f0f8d",
+"30c3f5d8d406",
 "2026-12-14"
 ],
 "en/tag/pc.html": [
@@ -928,7 +928,7 @@
 "2026-12-12"
 ],
 "en/tag/steam.html": [
-"58501afca028",
+"3d5e1aa51322",
 "2026-12-14"
 ],
 "en/tag/steamawards.html": [
@@ -944,8 +944,8 @@
 "2026-12-04"
 ],
 "en/tag/tur-cikis.html": [
-"e4499f46e011",
-"2026-12-12"
+"43c3a8f94b5e",
+"2026-12-14"
 ],
 "en/tag/tur-guncelleme.html": [
 "11342f8fc66e",
@@ -1096,7 +1096,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"4f3dfce554d5",
+"b65c1d6a516f",
 "2026-12-14"
 ],
 "es/juego/apex-legends.html": [
@@ -1184,8 +1184,8 @@
 "2026-12-08"
 ],
 "es/juego/index.html": [
-"e58dd891190f",
-"2026-12-13"
+"650334160a33",
+"2026-12-14"
 ],
 "es/juego/knight-online.html": [
 "ddcfe4f0d44b",
@@ -1224,8 +1224,8 @@
 "2026-11-16"
 ],
 "es/juego/path-of-exile-2.html": [
-"45b036539bff",
-"2026-12-13"
+"41ee92d7e514",
+"2026-12-14"
 ],
 "es/juego/path-of-exile.html": [
 "2cf8bc2455fa",
@@ -1292,7 +1292,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"b8e10ce6cc7f",
+"9166330d3782",
 "2026-12-14"
 ],
 "es/ofertas.html": [
@@ -1352,7 +1352,7 @@
 "2026-12-12"
 ],
 "es/tema/grindinggeargames.html": [
-"8ded2b5abf45",
+"19a5006b8e85",
 "2026-12-14"
 ],
 "es/tema/gtavi.html": [
@@ -1384,7 +1384,7 @@
 "2026-12-04"
 ],
 "es/tema/pathofexile2.html": [
-"2bfd2acea151",
+"c20ea695e67f",
 "2026-12-14"
 ],
 "es/tema/pc.html": [
@@ -1424,7 +1424,7 @@
 "2026-12-12"
 ],
 "es/tema/steam.html": [
-"7dbd5f49894b",
+"debc9b429d6a",
 "2026-12-14"
 ],
 "es/tema/steamawards.html": [
@@ -1440,8 +1440,8 @@
 "2026-12-04"
 ],
 "es/tema/tur-cikis.html": [
-"343305a032d2",
-"2026-12-12"
+"5ac168ffa14c",
+"2026-12-14"
 ],
 "es/tema/tur-guncelleme.html": [
 "93001d310533",
@@ -1544,7 +1544,7 @@
 "2026-12-12"
 ],
 "etiket/grindinggeargames.html": [
-"aa752188b18a",
+"d5f1e5eff8e2",
 "2026-12-14"
 ],
 "etiket/gtavi.html": [
@@ -1576,7 +1576,7 @@
 "2026-12-04"
 ],
 "etiket/pathofexile2.html": [
-"9513f588ca73",
+"ce50993451b8",
 "2026-12-14"
 ],
 "etiket/pc.html": [
@@ -1616,7 +1616,7 @@
 "2026-12-12"
 ],
 "etiket/steam.html": [
-"dd83c4a07429",
+"8522f71b35c0",
 "2026-12-14"
 ],
 "etiket/steamawards.html": [
@@ -1632,8 +1632,8 @@
 "2026-12-04"
 ],
 "etiket/tur-cikis.html": [
-"abfb6c4f7de7",
-"2026-12-12"
+"5414f47567b9",
+"2026-12-14"
 ],
 "etiket/tur-guncelleme.html": [
 "eee97756b7fb",
@@ -1700,7 +1700,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"b73fe9c0c1dd",
+"6bd5b18f20fb",
 "2026-12-14"
 ],
 "fr/calendrier-sorties.html": [
@@ -1788,7 +1788,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"5ecf3a9f1ff7",
+"50f77b6ee7cb",
 "2026-12-14"
 ],
 "fr/jeu/apex-legends.html": [
@@ -1876,8 +1876,8 @@
 "2026-12-08"
 ],
 "fr/jeu/index.html": [
-"0613be13cf1f",
-"2026-12-13"
+"2b7fe02fc8fc",
+"2026-12-14"
 ],
 "fr/jeu/knight-online.html": [
 "8be189bb5bf2",
@@ -1916,8 +1916,8 @@
 "2026-11-16"
 ],
 "fr/jeu/path-of-exile-2.html": [
-"3ed2fca0bcb6",
-"2026-12-13"
+"0eba2fadf908",
+"2026-12-14"
 ],
 "fr/jeu/path-of-exile.html": [
 "2e8a5ebd63c9",
@@ -2040,7 +2040,7 @@
 "2026-12-12"
 ],
 "fr/sujet/grindinggeargames.html": [
-"902d0eef99ae",
+"ccc064db25f1",
 "2026-12-14"
 ],
 "fr/sujet/gtavi.html": [
@@ -2072,7 +2072,7 @@
 "2026-12-04"
 ],
 "fr/sujet/pathofexile2.html": [
-"758b19dac120",
+"375cd95f48df",
 "2026-12-14"
 ],
 "fr/sujet/pc.html": [
@@ -2112,7 +2112,7 @@
 "2026-12-12"
 ],
 "fr/sujet/steam.html": [
-"c0f76985a965",
+"e561cbb9a3cd",
 "2026-12-14"
 ],
 "fr/sujet/steamawards.html": [
@@ -2128,8 +2128,8 @@
 "2026-12-04"
 ],
 "fr/sujet/tur-cikis.html": [
-"e7f865875cc0",
-"2026-12-12"
+"ec70f3f1f99b",
+"2026-12-14"
 ],
 "fr/sujet/tur-guncelleme.html": [
 "d374dc929607",
@@ -2228,7 +2228,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"9dd6c796f20f",
+"482bc421fb97",
 "2026-12-14"
 ],
 "indirimler.html": [
@@ -2248,7 +2248,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"b8993b8ef0d9",
+"7c725f9c323f",
 "2026-12-14"
 ],
 "nl/games/apex-legends.html": [
@@ -2336,8 +2336,8 @@
 "2026-12-08"
 ],
 "nl/games/index.html": [
-"018506e6204a",
-"2026-12-13"
+"5727a4b31827",
+"2026-12-14"
 ],
 "nl/games/knight-online.html": [
 "038174e91975",
@@ -2376,8 +2376,8 @@
 "2026-11-16"
 ],
 "nl/games/path-of-exile-2.html": [
-"2081acdd5651",
-"2026-12-13"
+"094c5de323cc",
+"2026-12-14"
 ],
 "nl/games/path-of-exile.html": [
 "f8454e74f1b2",
@@ -2516,7 +2516,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"9aa9b62e5d59",
+"fd8746e92a87",
 "2026-12-14"
 ],
 "nl/nieuws.html": [
@@ -2564,7 +2564,7 @@
 "2026-12-12"
 ],
 "nl/onderwerp/grindinggeargames.html": [
-"df9685cd8851",
+"73c2090f6827",
 "2026-12-14"
 ],
 "nl/onderwerp/gtavi.html": [
@@ -2596,7 +2596,7 @@
 "2026-12-04"
 ],
 "nl/onderwerp/pathofexile2.html": [
-"c5d501e8ac01",
+"cd93ffc805fc",
 "2026-12-14"
 ],
 "nl/onderwerp/pc.html": [
@@ -2636,7 +2636,7 @@
 "2026-12-12"
 ],
 "nl/onderwerp/steam.html": [
-"df5fce6c7978",
+"1615bb05b0ba",
 "2026-12-14"
 ],
 "nl/onderwerp/steamawards.html": [
@@ -2652,8 +2652,8 @@
 "2026-12-04"
 ],
 "nl/onderwerp/tur-cikis.html": [
-"f1f6b8adc78c",
-"2026-12-12"
+"e7e5ad9974a6",
+"2026-12-14"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
 "f86ddd201956",
@@ -2736,7 +2736,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"5a53da14fafa",
+"54557dd4a666",
 "2026-12-14"
 ],
 "oyun/apex-legends.html": [
@@ -2824,8 +2824,8 @@
 "2026-12-08"
 ],
 "oyun/index.html": [
-"7aa0657c621c",
-"2026-12-13"
+"7fafb8e25156",
+"2026-12-14"
 ],
 "oyun/knight-online.html": [
 "41fccc577cd1",
@@ -2864,8 +2864,8 @@
 "2026-11-16"
 ],
 "oyun/path-of-exile-2.html": [
-"75b85b890682",
-"2026-12-13"
+"08ea7ec4944c",
+"2026-12-14"
 ],
 "oyun/path-of-exile.html": [
 "e9c0cb3fbca7",
@@ -3144,7 +3144,7 @@
 "2026-12-12"
 ],
 "zh/huati/grindinggeargames.html": [
-"be3725cb56c5",
+"a6610d2e52c6",
 "2026-12-14"
 ],
 "zh/huati/gtavi.html": [
@@ -3176,7 +3176,7 @@
 "2026-12-04"
 ],
 "zh/huati/pathofexile2.html": [
-"02f7c7190602",
+"c7736b2519d7",
 "2026-12-14"
 ],
 "zh/huati/pc.html": [
@@ -3216,7 +3216,7 @@
 "2026-12-12"
 ],
 "zh/huati/steam.html": [
-"5d9f87c9a95d",
+"b8af32897203",
 "2026-12-14"
 ],
 "zh/huati/steamawards.html": [
@@ -3232,8 +3232,8 @@
 "2026-12-04"
 ],
 "zh/huati/tur-cikis.html": [
-"9747bd263343",
-"2026-12-12"
+"190d4e21f8f7",
+"2026-12-14"
 ],
 "zh/huati/tur-guncelleme.html": [
 "de2c15ac884a",
@@ -3296,7 +3296,7 @@
 "2026-12-14"
 ],
 "zh/index.html": [
-"3f20f88cb412",
+"dbf59842bad3",
 "2026-12-14"
 ],
 "zh/laiyuan.html": [
@@ -3320,7 +3320,7 @@
 "2026-12-13"
 ],
 "zh/youxi-xinwen.html": [
-"d85447857f18",
+"95994b72270c",
 "2026-12-14"
 ],
 "zh/youxi/apex-legends.html": [
@@ -3408,8 +3408,8 @@
 "2026-12-08"
 ],
 "zh/youxi/index.html": [
-"349b49a1f822",
-"2026-12-13"
+"0417af4e5f04",
+"2026-12-14"
 ],
 "zh/youxi/knight-online.html": [
 "58e368b9bbf6",
@@ -3448,8 +3448,8 @@
 "2026-11-16"
 ],
 "zh/youxi/path-of-exile-2.html": [
-"1a08b5eb937b",
-"2026-12-13"
+"76e601af00f6",
+"2026-12-14"
 ],
 "zh/youxi/path-of-exile.html": [
 "f631e15ba530",
