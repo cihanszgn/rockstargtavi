@@ -5,15 +5,20 @@ services:
     image: icerik-paneli:yerel
     container_name: icerik-paneli
     restart: unless-stopped
+    init: true                     # git'in yetim alt süreçlerini toplar (yoksa zombiler pids_limit'i doldurur)
     user: "${PANEL_UID}:${PANEL_GID}"
+    group_add:
+      - "${PANEL_KUYRUK_GID}"      # yazıcı kuyruğuna istek bırakabilmek için (panelkuyruk grubu)
     env_file: .env
     environment:
       PANEL_VERI: /data
       PANEL_GUVENLI_CEREZ: "1"
+      PANEL_YAZICI_KUYRUK: /yazici
     ports:
       - "127.0.0.1:8798:8798"
     volumes:
       - ./veri:/data
+      - /var/lib/panel-yazici/kuyruk:/yazici   # yalnız kuyruk; yazma anahtarı ve depo kopyası konteynerde yok
     read_only: true
     tmpfs:
       - /tmp:size=64m

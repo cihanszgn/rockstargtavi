@@ -1,0 +1,35 @@
+# /etc/systemd/system/panel-yazici.service — içerik paneli yazıcısı (kurulum: yazici_kur.sh)
+# Tek yazma yetkisi bu süreçtedir: yalnız panel/dogrula.py izin listesindeki dosyalara commit/push.
+[Unit]
+Description=Icerik paneli yazicisi (izinli dosyalara commit/push)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=panelyazici
+Group=panelyazici
+SupplementaryGroups=panelkuyruk
+WorkingDirectory=/opt/panel-yazici
+ExecStart=/usr/bin/python3 -m panel.yazici --depo /var/lib/panel-yazici/depo --kuyruk /var/lib/panel-yazici/kuyruk
+Restart=always
+RestartSec=5
+UMask=0027
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/panel-yazici
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=256M
+CPUQuota=50%
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target
