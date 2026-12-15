@@ -376,6 +376,21 @@ def _izole_gemini_home(sahip_home: pathlib.Path | None = None):
         work.mkdir(parents=True, exist_ok=True)
         min_settings = {
             "security": {"auth": {"selectedType": auth_type}},
+            "tools": {
+                "exclude": [
+                    "google_web_search",
+                    "web_fetch",
+                    "run_shell_command",
+                    "write_file",
+                    "replace",
+                    "save_memory",
+                    "codebase_investigator",
+                    "cli_help",
+                    "list_directory",
+                    "glob",
+                    "grep_search",
+                ]
+            },
         }
         ayar_yolu = gdir / "settings.json"
         ayar_yolu.write_text(json.dumps(min_settings, indent=2), encoding="utf-8")
@@ -449,20 +464,19 @@ def medya_proxy_hazirla(
     if ext in VIDEO_UZANTI:
         hedef = hedef_dizin / f"{ad_onek}.mp4"
         h = max(144, int(max_yukseklik))
-        # Cap the shorter dimension to max_yukseklik (480p for both 16:9 and 9:16) with even width/height.
+        hedef_fps = 15 if fps is None else fps
         vf_parts = [
-            f"scale='if(gt(iw,ih),-2,min({h},iw))':'if(gt(iw,ih),min({h},ih),-2)'",
+            f"fps={hedef_fps:g}",
+            f"scale=-2:'min({h},ih)'",
             "scale=trunc(iw/2)*2:trunc(ih/2)*2",
         ]
-        if fps is not None and fps > 0:
-            vf_parts.insert(0, f"fps={fps:g}")
         cmd = [
             ff_bin, "-hide_banner", "-loglevel", "error", "-y",
             "-i", str(kaynak),
             "-map", "0:v:0", "-map", "0:a:0?",
             "-vf", ",".join(vf_parts),
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "28", "-pix_fmt", "yuv420p",
-            "-ac", "1", "-ar", "24000", "-c:a", "aac", "-b:a", "64k",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "30", "-pix_fmt", "yuv420p",
+            "-ac", "1", "-ar", "24000", "-c:a", "aac", "-b:a", "48k",
             "-movflags", "+faststart",
             str(hedef),
         ]

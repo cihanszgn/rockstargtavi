@@ -58,6 +58,7 @@ def test_izole_gemini_home_kanca_ve_gemini_md_yuklemez(tmp_path):
             s = json.loads((iso_g / "settings.json").read_text(encoding="utf-8"))
             assert "hooks" not in s
             assert "mcpServers" not in s
+            assert "google_web_search" in s["tools"]["exclude"]
             assert s["security"]["auth"]["selectedType"] == "gemini-api-key"
             assert (iso_g / "google_accounts.json").exists()
             assert work_dir.is_dir()
