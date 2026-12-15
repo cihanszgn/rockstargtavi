@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"2b5d2c01d590",
+"90127704c01c",
 "2026-12-15"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"d10617f3c57a",
+"4ffa3286004f",
 "2026-12-15"
 ],
 "de/spiele/apex-legends.html": [
@@ -212,7 +212,7 @@
 "2026-12-08"
 ],
 "de/spiele/index.html": [
-"8a336f16507a",
+"d3580410c2a3",
 "2026-12-15"
 ],
 "de/spiele/knight-online.html": [
@@ -250,6 +250,10 @@
 "de/spiele/overwatch.html": [
 "e86bb5d9c09f",
 "2026-11-16"
+],
+"de/spiele/palworld.html": [
+"cde2e84f8efc",
+"2026-12-15"
 ],
 "de/spiele/path-of-exile-2.html": [
 "63168abfcce7",
@@ -364,7 +368,7 @@
 "2026-12-13"
 ],
 "de/thema/guncelleme.html": [
-"bb3622957483",
+"8e06603825cd",
 "2026-12-15"
 ],
 "de/thema/marathon.html": [
@@ -456,7 +460,7 @@
 "2026-12-15"
 ],
 "de/thema/tur-guncelleme.html": [
-"1ea8393636ba",
+"df7edf0c66c9",
 "2026-12-15"
 ],
 "de/thema/tur-haber.html": [
@@ -544,7 +548,7 @@
 "2026-12-15"
 ],
 "en/game-news.html": [
-"38cb2b6bc04a",
+"76cfb7dd84a4",
 "2026-12-15"
 ],
 "en/game/apex-legends.html": [
@@ -636,7 +640,7 @@
 "2026-12-08"
 ],
 "en/game/index.html": [
-"062938cf6a72",
+"dbc5a423ed44",
 "2026-12-15"
 ],
 "en/game/knight-online.html": [
@@ -674,6 +678,10 @@
 "en/game/overwatch.html": [
 "daf68340070f",
 "2026-11-16"
+],
+"en/game/palworld.html": [
+"38d87c6eef54",
+"2026-12-15"
 ],
 "en/game/path-of-exile-2.html": [
 "bcbe6965e011",
@@ -812,7 +820,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"35d96a4ce8e1",
+"1dd266bcb30d",
 "2026-12-15"
 ],
 "en/languages.html": [
@@ -892,7 +900,7 @@
 "2026-12-13"
 ],
 "en/tag/guncelleme.html": [
-"846c1707ae87",
+"be165ff812d3",
 "2026-12-15"
 ],
 "en/tag/marathon.html": [
@@ -984,7 +992,7 @@
 "2026-12-15"
 ],
 "en/tag/tur-guncelleme.html": [
-"d900741edf26",
+"9fbd56bc1921",
 "2026-12-15"
 ],
 "en/tag/tur-haber.html": [
@@ -1136,7 +1144,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"8082e2d3cba1",
+"218ad6c148e5",
 "2026-12-15"
 ],
 "es/juego/apex-legends.html": [
@@ -1228,7 +1236,7 @@
 "2026-12-08"
 ],
 "es/juego/index.html": [
-"74db0458f706",
+"f2b552bac93e",
 "2026-12-15"
 ],
 "es/juego/knight-online.html": [
@@ -1266,6 +1274,10 @@
 "es/juego/overwatch.html": [
 "22cde5825e73",
 "2026-11-16"
+],
+"es/juego/palworld.html": [
+"741c75626081",
+"2026-12-15"
 ],
 "es/juego/path-of-exile-2.html": [
 "41ee92d7e514",
@@ -1336,7 +1348,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"40d3229ed2c3",
+"d3379c8ac03e",
 "2026-12-15"
 ],
 "es/ofertas.html": [
@@ -1408,7 +1420,7 @@
 "2026-12-13"
 ],
 "es/tema/guncelleme.html": [
-"25bae5fa870b",
+"df0cfaa727ed",
 "2026-12-15"
 ],
 "es/tema/marathon.html": [
@@ -1500,7 +1512,7 @@
 "2026-12-15"
 ],
 "es/tema/tur-guncelleme.html": [
-"9813940fcb3e",
+"c778665b2768",
 "2026-12-15"
 ],
 "es/tema/tur-haber.html": [
@@ -1616,7 +1628,7 @@
 "2026-12-13"
 ],
 "etiket/guncelleme.html": [
-"6220577c0860",
+"ff09ca866fe0",
 "2026-12-15"
 ],
 "etiket/marathon.html": [
@@ -1708,7 +1720,7 @@
 "2026-12-15"
 ],
 "etiket/tur-guncelleme.html": [
-"815edfa53146",
+"da7d3df9ac2c",
 "2026-12-15"
 ],
 "etiket/tur-haber.html": [
@@ -1776,7 +1788,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"5c51bde55f71",
+"691b484f889e",
 "2026-12-15"
 ],
 "fr/calendrier-sorties.html": [
@@ -1864,7 +1876,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"ff1cab5eb14f",
+"746d0a3f9b88",
 "2026-12-15"
 ],
 "fr/jeu/apex-legends.html": [
@@ -1956,7 +1968,7 @@
 "2026-12-08"
 ],
 "fr/jeu/index.html": [
-"21e4a447226a",
+"bdf311f283a2",
 "2026-12-15"
 ],
 "fr/jeu/knight-online.html": [
@@ -1994,6 +2006,10 @@
 "fr/jeu/overwatch.html": [
 "93ba8ed260b1",
 "2026-11-16"
+],
+"fr/jeu/palworld.html": [
+"acb815ffa51b",
+"2026-12-15"
 ],
 "fr/jeu/path-of-exile-2.html": [
 "0eba2fadf908",
@@ -2132,7 +2148,7 @@
 "2026-12-13"
 ],
 "fr/sujet/guncelleme.html": [
-"c9b632620805",
+"494a3726a630",
 "2026-12-15"
 ],
 "fr/sujet/marathon.html": [
@@ -2224,7 +2240,7 @@
 "2026-12-15"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"d1fed1139f51",
+"a80154bd2ada",
 "2026-12-15"
 ],
 "fr/sujet/tur-haber.html": [
@@ -2324,7 +2340,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"4520ab54c8c0",
+"e56995e8511d",
 "2026-12-15"
 ],
 "indirimler.html": [
@@ -2344,7 +2360,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"d250c26d874c",
+"073d6e02c333",
 "2026-12-15"
 ],
 "nl/games/apex-legends.html": [
@@ -2436,7 +2452,7 @@
 "2026-12-08"
 ],
 "nl/games/index.html": [
-"bd12671e90e7",
+"a2fdf0aa0e33",
 "2026-12-15"
 ],
 "nl/games/knight-online.html": [
@@ -2474,6 +2490,10 @@
 "nl/games/overwatch.html": [
 "2e20b674cb72",
 "2026-11-16"
+],
+"nl/games/palworld.html": [
+"975ba13a08ec",
+"2026-12-15"
 ],
 "nl/games/path-of-exile-2.html": [
 "094c5de323cc",
@@ -2616,7 +2636,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"43e052f7fe78",
+"cfd2faa8ca38",
 "2026-12-15"
 ],
 "nl/nieuws.html": [
@@ -2676,7 +2696,7 @@
 "2026-12-13"
 ],
 "nl/onderwerp/guncelleme.html": [
-"3d304da9f28f",
+"e5f678a00077",
 "2026-12-15"
 ],
 "nl/onderwerp/marathon.html": [
@@ -2768,7 +2788,7 @@
 "2026-12-15"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"17d32183bd1e",
+"8a930ec0e9b2",
 "2026-12-15"
 ],
 "nl/onderwerp/tur-haber.html": [
@@ -2852,7 +2872,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"acb40f603411",
+"24fb151b404f",
 "2026-12-15"
 ],
 "oyun/apex-legends.html": [
@@ -2944,7 +2964,7 @@
 "2026-12-08"
 ],
 "oyun/index.html": [
-"0490a5c3e6ee",
+"0b7edfe92ff1",
 "2026-12-15"
 ],
 "oyun/knight-online.html": [
@@ -2982,6 +3002,10 @@
 "oyun/overwatch.html": [
 "4c60b197fcc4",
 "2026-11-16"
+],
+"oyun/palworld.html": [
+"6cbfb5eeb257",
+"2026-12-15"
 ],
 "oyun/path-of-exile-2.html": [
 "08ea7ec4944c",
@@ -3276,7 +3300,7 @@
 "2026-12-13"
 ],
 "zh/huati/guncelleme.html": [
-"ead83730d217",
+"beadbe43cf0b",
 "2026-12-15"
 ],
 "zh/huati/marathon.html": [
@@ -3368,7 +3392,7 @@
 "2026-12-15"
 ],
 "zh/huati/tur-guncelleme.html": [
-"ae84d84e1c61",
+"20da0591e038",
 "2026-12-15"
 ],
 "zh/huati/tur-haber.html": [
@@ -3432,7 +3456,7 @@
 "2026-12-15"
 ],
 "zh/index.html": [
-"4de85bc02f94",
+"89b80ae8f119",
 "2026-12-15"
 ],
 "zh/laiyuan.html": [
@@ -3456,7 +3480,7 @@
 "2026-12-15"
 ],
 "zh/youxi-xinwen.html": [
-"58e1d3c20a86",
+"f0b9dbfb704b",
 "2026-12-15"
 ],
 "zh/youxi/apex-legends.html": [
@@ -3548,7 +3572,7 @@
 "2026-12-08"
 ],
 "zh/youxi/index.html": [
-"03fa73c7f475",
+"c6a38ee979b3",
 "2026-12-15"
 ],
 "zh/youxi/knight-online.html": [
@@ -3586,6 +3610,10 @@
 "zh/youxi/overwatch.html": [
 "f77c2a684378",
 "2026-11-16"
+],
+"zh/youxi/palworld.html": [
+"0ed593f5efeb",
+"2026-12-15"
 ],
 "zh/youxi/path-of-exile-2.html": [
 "76e601af00f6",
