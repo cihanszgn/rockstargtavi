@@ -173,8 +173,8 @@ def test_girissiz_yazma_yollari_kapali(ortam):
     for yol in ("/ayarlar/onizle", "/onay", "/kaynaklar/ac-kapa", "/ctrl-agame/oge/islem", "/ctrl-agame/oge/onizle",
                 "/gecmis/" + "a" * 32 + "/geri-al"):
         r = c.post(yol, data={"x": "1"}, follow_redirects=False)
-        assert r.status_code in (303, 401, 403), yol
-        assert r.headers.get("location", "/giris").startswith("/giris")
+        assert r.status_code == 401, (yol, r.status_code)
+        assert "location" not in r.headers
     r = c.post("/api/settings", json={"degisiklikler": {"en_eski_gun": 4}})
     assert r.status_code == 401
     assert bas(origin) == once

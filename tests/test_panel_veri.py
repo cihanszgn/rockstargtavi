@@ -220,3 +220,13 @@ def test_kapak_onbellegi_anahtar_ve_tur(tmp_path):
     assert onb.oku(k) is not None and onb.oku(k)[1] == "image/jpeg"
     assert onb.oku(thumbs.anahtar("https://kotu.example/b.jpg")) is None   # izinli olmayan sunucuya gidilmez
     assert indirilen == ["https://i.ytimg.com/a.jpg"]                     # ikinci okuma diskten
+
+
+def test_yt_olcum_kodu_eslemesi():
+    """oEmbed yanıtı → görünürlük: belirsiz kod asla 'silinmiş' sayılmaz."""
+    from panel import data_loader as dl
+    assert dl.yt_olcum_kodu(200) == "acik"
+    assert dl.yt_olcum_kodu(401) == dl.yt_olcum_kodu(403) == "gizli"
+    assert dl.yt_olcum_kodu(404) == dl.yt_olcum_kodu(400) == "silinmis"
+    for k in (429, 500, 503, 0):
+        assert dl.yt_olcum_kodu(k) == ""

@@ -300,6 +300,11 @@ def girisli(api: bool = False):
             if not csrf:
                 if api:
                     return JSONResponse({"hata": "giriş gerekli"}, status_code=401)
+                if request.method not in ("GET", "HEAD"):
+                    # girişsiz yazma isteği yönlendirilmez, açıkça reddedilir (hiçbir şey yazılmaz)
+                    return HTMLResponse('<!doctype html><meta charset="utf-8"><title>Giriş gerekli</title>'
+                                        '<p>Oturum yok ya da süresi doldu; hiçbir şey kaydedilmedi. '
+                                        '<a href="/giris">Giriş yap</a></p>', status_code=401)
                 return RedirectResponse("/giris", status_code=303)
             request.state.csrf = csrf
             return await f(request)
