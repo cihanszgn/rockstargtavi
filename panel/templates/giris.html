@@ -1,0 +1,31 @@
+{% from "_ortak.html" import simge %}
+<!doctype html>
+<html lang="tr" data-tema="{{ 'acik' if istek.cookies.get('tema') == 'acik' else 'koyu' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Giriş · İçerik paneli</title>
+<link rel="preload" href="/static/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<main class="giris-govde">
+  <div class="giris-kutu">
+    <p class="marka"><b>İP</b>İçerik paneli</p>
+    <h1>Giriş</h1>
+    {% if bekle %}
+    <p class="hata-kutu" role="alert">{{ simge("uyari") }}<span>Çok fazla hatalı deneme. {{ (bekle // 60) + 1 }} dakika sonra yeniden deneyin.</span></p>
+    {% elif hata %}
+    <p class="hata-kutu" role="alert">{{ simge("uyari") }}<span>{{ hata }}</span></p>
+    {% endif %}
+    <form class="form blok" method="post" action="/giris">
+      <input type="hidden" name="csrf" value="{{ jeton }}">
+      <label>Parola<input type="password" name="parola" autocomplete="current-password" required maxlength="256" autofocus></label>
+      <button class="dugme" type="submit">{{ simge("kilit") }}Giriş yap</button>
+    </form>
+    <p class="ara-bilgi">Parolayı unuttuysanız sunucudaki ilk parola dosyasına bakın ya da yeni parola ürettirin.</p>
+  </div>
+</main>
+</body>
+</html>

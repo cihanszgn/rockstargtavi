@@ -1,0 +1,31 @@
+# ~/servisler/icerik-paneli/docker-compose.yml — yalnız 127.0.0.1:8798; dışarıya `tailscale serve --https=8448` açar.
+services:
+  icerik-paneli:
+    build: .
+    image: icerik-paneli:yerel
+    container_name: icerik-paneli
+    restart: unless-stopped
+    user: "${PANEL_UID}:${PANEL_GID}"
+    env_file: .env
+    environment:
+      PANEL_VERI: /data
+      PANEL_GUVENLI_CEREZ: "1"
+    ports:
+      - "127.0.0.1:8798:8798"
+    volumes:
+      - ./veri:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 384m
+    cpus: 1.0
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"

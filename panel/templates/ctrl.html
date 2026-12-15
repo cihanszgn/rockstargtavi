@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_ortak.html" import simge, gonderi, sayfalar %}
+{% block baslik %}ctrl-agame{% endblock %}
+{% block icerik %}
+<div class="bas">
+  <h1>ctrl-agame</h1>
+  <p>Instagram ve YouTube hesaplarındaki gönderiler, sayılarıyla. Sıradaki paylaşımlar ikinci sekmede.</p>
+</div>
+<nav class="sekmeler" aria-label="Bölümler">
+  <a href="/ctrl-agame"{% if bolum == "gonderiler" %} aria-current="page"{% endif %}>Gönderiler <span class="sayi">{{ toplam }}</span></a>
+  <a href="/ctrl-agame?bolum=sira"{% if bolum == "sira" %} aria-current="page"{% endif %}>Sıradakiler <span class="sayi">{{ sira.ogeler|length }}</span></a>
+</nav>
+
+{% if bolum == "sira" %}
+  <p class="ara-bilgi">Paylaşım aracının önümüzdeki 24 saat için kuru çalıştırma tahmini (yalnız Türkçe ctrl-agame hesapları). Gerçek paylaşım saatleri birkaç dakika kayabilir.{% if sira.zaman_hesap %} Hesaplandı: {{ once(sira.zaman_hesap) }}.{% endif %}</p>
+  {% if sira.hata %}
+    <p class="not">{{ simge("uyari") }}{{ sira.hata }}</p>
+  {% elif sira.ogeler %}
+    <ol class="sira bolum">
+      {% for o in sira.ogeler %}
+      <li><span class="saat"><time datetime="{{ o.zaman.isoformat() }}">{{ o.zaman|tr }}</time></span> · {{ "Instagram" if o.platform == "instagram" else "YouTube" }} · {{ o.bicim_ad or o.tur_ad }}
+        <span class="baslik">{{ o.baslik or "Başlık bulunamadı" }}</span></li>
+      {% endfor %}
+    </ol>
+    <p class="ara-bilgi">Önümüzdeki 24 saatte {{ sira.bos }} paylaşım dilimi boş kalıyor (sırada uygun içerik yok).</p>
+  {% else %}
+    <p class="bos">Önümüzdeki 24 saatte sırada paylaşım yok.</p>
+  {% endif %}
+{% else %}
+  {% set platform_secimi = true %}{% set gizli_bolum = "" %}
+  {% include "_suzgec.html" %}
+  {% if liste %}
+  <ul class="liste">{% for g in liste %}{{ gonderi(g, once) }}{% endfor %}</ul>
+  {{ sayfalar(sayfa, toplam_sayfa, bag) }}
+  {% else %}
+  <p class="bos">Bu süzgeçle eşleşen gönderi yok.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

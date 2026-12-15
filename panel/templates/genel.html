@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% from "_ortak.html" import simge, rozet_durum %}
+{% block baslik %}Genel bakış{% endblock %}
+{% block icerik %}
+<div class="bas">
+  <h1>Genel bakış</h1>
+  <p>Hesapların son durumu, son 14 günün paylaşımları ve otomatik işlerin sağlığı.{% if panel.depo.durum.commit_zaman %} Veri {{ once(panel.depo.durum.commit_zaman) }} güncellendi.{% endif %}</p>
+</div>
+
+{% if uyarilar %}
+<ul class="uyarilar" aria-label="Dikkat edilecekler">
+  {% for u in uyarilar %}<li>{{ simge("uyari") }}<span>{{ u }}</span></li>{% endfor %}
+</ul>
+{% else %}
+<p class="temiz">{{ simge("tamam") }}Her şey yolunda: veri güncel, son işler hatasız bitti.</p>
+{% endif %}
+
+<section class="hesaplar" aria-label="Hesaplar">
+  {% for h in ozet.hesaplar %}
+  <article class="blok hesap">
+    <div class="hesap-ust">
+      <h2>{{ h.ad }}</h2>
+      {% if h.liste_durum == "tamam" %}{{ rozet_durum("iyi", "Liste tam") }}
+      {% elif h.liste_durum == "kismi" %}{{ rozet_durum("uyari", "Liste eksik") }}
+      {% else %}{{ rozet_durum("kotu", "Liste alınamadı") }}{% endif %}
+    </div>
+    <p class="hesap-sayi">{{ h.toplam|sayi }}<small>gönderi</small></p>
+    <dl class="ozellik">
+      <dt>Son paylaşım</dt><dd>{% if h.son %}{{ h.son_tr }} <span class="ara-bilgi">({{ h.son_once }})</span>{% else %}Yok{% endif %}</dd>
+      <dt>Son 7 gün</dt><dd>{{ h.son_7_gun }} paylaşım</dd>
+      {% if h.takipci is not none %}<dt>{{ "Takipçi" if "instagram" in h.anahtar else "Abone" }}</dt><dd>{{ h.takipci|sayi }}</dd>{% endif %}
+      <dt>Türler</dt><dd>{% for ad, n in h.turler|dictsort(by="value", reverse=true) %}{{ ad }} {{ n }}{% if not loop.last %} · {% endif %}{% else %}—{% endfor %}</dd>
+      {% if h.gorunurluk|length > 1 %}<dt>Görünürlük</dt><dd>{% for ad, n in h.gorunurluk|dictsort(by="value", reverse=true) %}{{ ad }} {{ n }}{% if not loop.last %} · {% endif %}{% endfor %}</dd>{% endif %}
+    </dl>
+    {% if h.defter_yalniz %}<p class="not">{{ simge("uyari") }}{{ h.defter_yalniz }} kayıt paylaşım defterinde var ama kanalda bulunamadı (silinmiş ya da gizlenmiş olabilir).</p>{% endif %}
+  </article>
+  {% endfor %}
+</section>
+
+<section class="bolum blok" aria-labelledby="serit-baslik">
+  <h2 id="serit-baslik">Yayın şeridi</h2>
+  <p class="ara-bilgi">Son 14 günde her hesaptan günde kaç paylaşım çıktı. Koyu kutu = o gün çok paylaşım.</p>
+  <div class="serit">
+    <table>
+      <thead><tr>
+        <th class="sol ad-sutun" scope="col"><span class="gizli">Hesap</span></th>
+        {% for g in serit.gunler %}<th scope="col"><abbr title="{{ g.day }}.{{ '%02d'|format(g.month) }}">{{ g|gun_kisa }}</abbr><br>{{ g.day }}</th>{% endfor %}
+      </tr></thead>
+      <tbody>
+      {% for s in serit.satirlar %}
+        <tr class="ad-satir"><td colspan="{{ serit.gunler|length }}" class="ad">{{ s.ad }} · {{ s.toplam }}</td></tr>
+        <tr>
+          <th scope="row" class="ad ad-sutun sol">{{ s.ad }} <span class="ara-bilgi">{{ s.toplam }}</span></th>
+          {% for n in s.sayilar %}
+          {% set seviye = 0 if n == 0 else ((n * 4 / (serit.en_cok or 1))|round(0, "ceil")|int) %}
+          <td><span class="hucre i{{ seviye }}{% if loop.last %} bugun{% endif %}" title="{{ serit.gunler[loop.index0].day }}.{{ '%02d'|format(serit.gunler[loop.index0].month) }}: {{ n }} paylaşım">{{ n if n else "" }}<span class="gizli">{% if not n %}0{% endif %} paylaşım</span></span></td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="lejant" aria-hidden="true">Az <span class="hucre i0"></span><span class="hucre i1"></span><span class="hucre i2"></span><span class="hucre i3"></span><span class="hucre i4"></span> Çok · çerçeveli kutu bugün</p>
+</section>
+
+<div class="hesaplar bolum">
+  <section class="blok" aria-labelledby="sira-baslik">
+    <h2 id="sira-baslik">Sıradaki paylaşımlar</h2>
+    {% if sira.hata %}
+      <p class="not">{{ simge("uyari") }}{{ sira.hata }}</p>
+    {% elif sira.ogeler %}
+      <ul class="ozet-satirlar">
+        {% for o in sira.ogeler[:4] %}
+        <li><span>{{ o.baslik|kirp(70) }}<br><span class="ara-bilgi">{{ "Instagram" if o.platform == "instagram" else "YouTube" }} · {{ o.bicim_ad or o.tur_ad }}</span></span><b class="zaman-kisa">{{ o.zaman|kisa }}</b></li>
+        {% endfor %}
+      </ul>
+      <p><a href="/ctrl-agame?bolum=sira">Sıranın tamamını gör ({{ sira.ogeler|length }})</a></p>
+    {% else %}
+      <p class="ara-bilgi">Önümüzdeki 24 saatte sırada paylaşım yok.</p>
+    {% endif %}
+  </section>
+
+  <section class="blok" aria-labelledby="klip-baslik">
+    <h2 id="klip-baslik">Komixi klipleri</h2>
+    <ul class="ozet-satirlar">
+      {% for kod in ["yayinda", "hazir", "bekliyor", "elendi"] %}
+      <li><a href="/komixi?bolum=klipler&amp;durum={{ kod }}">{{ KLIP_DURUM[kod] }}</a><b>{{ ozet.klip_say.get(kod, 0) }}</b></li>
+      {% endfor %}
+      <li><span>Toplam</span><b>{{ ozet.klip_toplam }}</b></li>
+    </ul>
+  </section>
+
+  <section class="blok" aria-labelledby="is-baslik">
+    <h2 id="is-baslik">Otomatik işler</h2>
+    {% if gh.isler %}
+    <ul class="ozet-satirlar">
+      {% for i in gh.isler %}
+      <li><span>{{ i.ad }}<br><span class="ara-bilgi">{{ i.zaman|tr if i.zaman else "" }}</span></span>
+        {% if i.durum != "completed" %}{{ rozet_durum("notr", "Çalışıyor") }}
+        {% elif i.sonuc == "success" %}{{ rozet_durum("iyi", "Başarılı") }}
+        {% elif i.sonuc in ("failure", "timed_out") %}{{ rozet_durum("kotu", "Hata") }}
+        {% else %}{{ rozet_durum("notr", "Atlandı") }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="ara-bilgi">{{ "GitHub'dan iş durumu alınamadı." if gh.hata else "İş durumu henüz okunmadı." }}</p>
+    {% endif %}
+    {% if disk %}<p class="ara-bilgi">Sunucu diski %{{ disk.dolu_yuzde }} dolu, {{ disk.bos|boyut }} boş.</p>{% endif %}
+    <p><a href="/saglik">Ayrıntılar: İşler ve sağlık</a></p>
+  </section>
+</div>
+{% endblock %}

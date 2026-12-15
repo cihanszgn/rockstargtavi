@@ -1,0 +1,20 @@
+{% from "_ortak.html" import simge %}
+<!doctype html>
+<html lang="tr" data-tema="{{ 'acik' if istek.cookies.get('tema') == 'acik' else 'koyu' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ baslik }} · İçerik paneli</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<main class="giris-govde">
+  <div class="giris-kutu">
+    <h1>{{ baslik }}</h1>
+    <p class="hata-kutu">{{ simge("uyari") }}<span>{{ mesaj }}</span></p>
+    <p><a class="dugme ikincil" href="/">Genel bakışa dön</a></p>
+  </div>
+</main>
+</body>
+</html>

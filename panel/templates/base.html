@@ -1,0 +1,32 @@
+{% from "_ortak.html" import simge, gezinti %}
+<!doctype html>
+<html lang="tr" data-tema="{{ 'acik' if istek.cookies.get('tema') == 'acik' else 'koyu' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{% block baslik %}{% endblock %} · İçerik paneli</title>
+<link rel="preload" href="/static/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <a class="marka" href="/"><b>İP</b>İçerik paneli</a>
+  <button type="button" class="dugme-ikon" data-tema-degistir hidden aria-label="Açık ya da koyu görünüme geç">
+    {{ simge("gunes", "s tema-ac") }}{{ simge("ay", "s tema-koyu") }}
+  </button>
+  <details class="menu">
+    <summary class="dugme-ikon" aria-label="Menüyü aç">{{ simge("menu") }}<span>Menü</span></summary>
+    <nav aria-label="Ana menü">{{ gezinti(aktif, istek.state.csrf) }}</nav>
+  </details>
+</header>
+<div class="duzen">
+  <aside class="yan"><nav aria-label="Ana menü">{{ gezinti(aktif, istek.state.csrf) }}</nav></aside>
+  <main id="icerik" tabindex="-1">
+    {% block icerik %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

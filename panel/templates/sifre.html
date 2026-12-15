@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_ortak.html" import simge %}
+{% block baslik %}Parolayı değiştir{% endblock %}
+{% block icerik %}
+<div class="bas dar">
+  <h1>Parolayı değiştir</h1>
+  <p>Yeni parola en az 12 karakter olsun. Değişince bu cihaz dışındaki bütün oturumlar kapanır.</p>
+</div>
+<div class="dar">
+{% if tamam %}<p class="tamam-kutu">{{ simge("tamam") }}<span>Parola değişti. Diğer cihazlarda yeniden giriş yapmanız gerekecek.</span></p>{% endif %}
+{% if hata %}<p class="hata-kutu" role="alert">{{ simge("uyari") }}<span>{{ hata }}</span></p>{% endif %}
+<form class="form blok bolum" method="post" action="/sifre">
+  <input type="hidden" name="csrf" value="{{ istek.state.csrf }}">
+  <label>Şu anki parola<input type="password" name="eski" autocomplete="current-password" required maxlength="256"></label>
+  <label>Yeni parola<input type="password" name="yeni" autocomplete="new-password" required minlength="12" maxlength="256"><span class="ipucu">En az 12 karakter. Birkaç kelimeden oluşan uzun bir cümle iyi bir seçimdir.</span></label>
+  <label>Yeni parola (tekrar)<input type="password" name="tekrar" autocomplete="new-password" required minlength="12" maxlength="256"></label>
+  <button class="dugme" type="submit">{{ simge("kilit") }}Parolayı değiştir</button>
+</form>
+</div>
+{% endblock %}
