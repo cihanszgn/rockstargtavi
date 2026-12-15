@@ -137,7 +137,12 @@ def test_da5_ve_da8_katman_tavanlari_ve_engelli_bekliyor_vod_gorunur(tmp_path, m
     assert ozet["butce"]["oncelikler"]["komixi"]["neon_tavan"] == 58
     assert len(ozet["engelli_vodlar"]) == 1
     metin = go.ozet_metni(ozet)
-    assert "komixi 4/58" in metin
-    assert "voice 0/90" in metin
+    # DA-b R2 C3: Turkish tier labels + effective remaining (other tiers' unused floors deducted).
+    assert ozet["butce"]["oncelikler"]["voice"]["neon_kalan"] == 55
+    assert ozet["butce"]["oncelikler"]["komixi"]["neon_kalan"] == 54
+    assert "Neon katmanları: ses 0 kullanıldı, 55 kaldı · haber 0 kullanıldı, " in metin
+    assert "komixi 4 kullanıldı, 54 kaldı" in metin
+    assert "geri dolgu 0 kullanıldı, " in metin
+    assert "voice" not in metin and "backfill" not in metin
     assert "Engelli bekleyen VOD (1): Eray (sıfırlanma: 2026-12-16 09:00)" in metin
 

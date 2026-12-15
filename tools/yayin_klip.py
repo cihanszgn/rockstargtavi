@@ -2118,6 +2118,88 @@ def _neon_kirpma_uygula(
     }
 
 
+def _gorsel_kanitli_mi(klip: dict, bas: float, sure: float, ayar: dict | None) -> bool:
+    """True when the Neon jury evidence on [bas, bas+sure] is the no-speech visual path (kanit_turu='gorsel')."""
+    inc = klip.get('neon_inceleme')
+    if not isinstance(inc, dict) or not isinstance(inc.get('juri_oyu'), dict):
+        return False
+    import klip_juri as _kj
+    dog = _kj._neon_oy_dogrula(
+        inc['juri_oyu'],
+        {**klip, 'klip_baslangic_sn': round(bas, 3), 'klip_bitis_sn': round(bas + sure, 3)},
+        _kj.esik_oku(ayar),
+    )
+    return dog.get('kanit_turu') == 'gorsel' and bool(dog.get('kanitli'))
+
+
+def _son_dosya_dogrula(klip: dict, bas: float, sure: float, ayar: dict | None,
+                       dosya_sure_sn, kurgu: dict | None = None) -> dict:
+    """DA-b R2 S1: final-file evidence check on what is actually in the rendered mp4.
+
+    Re-runs oy_dogrula on the final [bas, bas+sure] range, then maps the evidence times (setup/punchline or
+    the clip-relative visual events) through the silence-cut kurgu map (`korunan_araliklar`). Evidence is lost
+    (kanitli=False) if a time was cut out, lands after the file end, or the setup moved past 3 s.
+    """
+    import klip_juri as _kj
+    inc = klip.get('neon_inceleme') if isinstance(klip.get('neon_inceleme'), dict) else {}
+    son_oy = inc.get('juri_oyu') if isinstance(inc.get('juri_oyu'), dict) else {}
+    son_dog = _kj._neon_oy_dogrula(
+        son_oy,
+        {**klip, 'klip_baslangic_sn': round(bas, 3), 'klip_bitis_sn': round(bas + sure, 3)},
+        _kj.esik_oku(ayar),
+    )
+    kanitli = bool(son_dog.get('kanitli'))
+    neden = son_dog.get('neden')
+    araliklar = (kurgu or {}).get('korunan_araliklar') or None
+    dsure = float(dosya_sure_sn) if _kj.sonlu(dosya_sure_sn) else float(sure)
+    tol = 0.05
+
+    def _esle(goreli: float):
+        return klip_kurgu.zaman_cevir(goreli, araliklar) if araliklar else goreli
+
+    eslenen: dict = {}
+    if kanitli:
+        if son_dog.get('kanit_turu') == 'gorsel':
+            olay_sn = [float(o['sn']) for o in (son_oy.get('gorsel_olaylar') or [])
+                       if isinstance(o, dict) and _kj.sonlu(o.get('sn'))]
+            gecen = [t for t in (_esle(x) for x in olay_sn) if t is not None and 0 <= t <= dsure + tol]
+            eslenen['gorsel_olaylar_sn'] = [round(t, 3) for t in gecen]
+            if not gecen:
+                kanitli, neden = False, 'gorsel_olay_dosyada_yok'
+        else:
+            def _mutlak(ad: str):
+                if _kj.sonlu(son_dog.get(f'{ad}_sn')):
+                    return float(son_dog[f'{ad}_sn'])
+                if _kj.sonlu(son_oy.get(f'{ad}_goreli_sn')):
+                    return bas + float(son_oy[f'{ad}_goreli_sn'])
+                return None
+            for ad in ('kurulum', 'espri'):
+                m = _mutlak(ad)
+                t = _esle(m - bas) if m is not None else None
+                eslenen[f'{ad}_dosya_sn'] = None if t is None else round(t, 3)
+                if m is None or t is None:
+                    kanitli, neden = False, f'{ad}_kurguda_kesildi' if m is not None else f'{ad}_zamani_yok'
+                    break
+                if t > dsure + tol:
+                    kanitli, neden = False, f'{ad}_dosya_sonundan_sonra'
+                    break
+                if ad == 'kurulum' and t > 3.0 + tol:
+                    kanitli, neden = False, 'kurulum_ilk_3_sn_disinda'
+                    break
+    return {
+        'yontem': 'oy_dogrula+kurgu_haritasi',
+        'kanitli': kanitli,
+        'onay': bool(kanitli and son_dog.get('onay')),
+        'neden': neden,
+        'kanit_turu': son_dog.get('kanit_turu'),
+        'aralik': [round(bas, 3), round(bas + sure, 3)],
+        'dosya_sure_sn': dosya_sure_sn,
+        'kurgu_uygulandi': bool(araliklar),
+        'eslenen': eslenen,
+        'kirpma_uygulandi': bool((inc.get('kirpma_uygulama') or {}).get('uygulandi')),
+    }
+
+
 def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, ayar: dict | None = None) -> dict:
     """Yalnız klip aralığını HLS'ten çeker ve 1080x1920 H.264+AAC olarak yazar. ayar: duzen, kadraj_oran."""
     kaynak = vod.get('hls') or vod['kaynak']
@@ -2280,6 +2362,10 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
             content = layout.get('paneller', {}).get('icerik')
             caption_bottom = (content['y']+content['h'] if content else layout['gorsel_y']+layout['gorsel_h'])-55
             kurgu_ayar = {**(ayar or {}), '_altyazi_alt_pay': DUZEN['yukseklik']-caption_bottom}
+            if buyuk_mod and _gorsel_kanitli_mi(klip, bas, sure, ayar):
+                # DA-b R2 S1: a visual (no-speech) gag must not be cut by the speech-protecting silence cut.
+                kurgu_ayar['klip_kurgu'] = False
+                klip['neon_inceleme']['kurgu_atlandi'] = 'gorsel_kanit'
             kurgu = klip_kurgu.uygula(ff, gecici, tmp_yol/'kurgu.mp4', klip, bas, sure, kurgu_ayar)
         except (OSError, RuntimeError, subprocess.SubprocessError) as e:
             raise KlipHatasi(f'klip kurgu: {e}') from e
@@ -2292,23 +2378,9 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
         shutil.move(str(gecici), str(hedef))
     bilgi = klip_dogrula(ff, hedef)
     if buyuk_mod and isinstance(klip.get('neon_inceleme'), dict):
-        import klip_juri as _kj
-        son_oy = klip['neon_inceleme'].get('juri_oyu') or {}
-        son_dog = _kj._neon_oy_dogrula(
-            son_oy,
-            {**klip, 'klip_baslangic_sn': round(bas, 3), 'klip_bitis_sn': round(bas + sure, 3)},
-            _kj.esik_oku(ayar),
-        )
-        klip['neon_inceleme']['son_dosya_dogrulama'] = {
-            'yontem': 'oy_dogrula',
-            'kanitli': son_dog['kanitli'],
-            'onay': son_dog['onay'],
-            'neden': son_dog.get('neden'),
-            'kanit_turu': son_dog.get('kanit_turu'),
-            'aralik': [round(bas, 3), round(bas + sure, 3)],
-            'dosya_sure_sn': bilgi.get('sure_sn'),
-            'kirpma_uygulandi': bool((klip['neon_inceleme'].get('kirpma_uygulama') or {}).get('uygulandi')),
-        }
+        # DA-b R2 S1: no longer write-only -> klip_juri.buyuk_model_denetle holds the clip (gecici) when False.
+        klip['neon_inceleme']['son_dosya_dogrulama'] = _son_dosya_dogrula(
+            klip, bas, sure, ayar, bilgi.get('sure_sn'), kurgu)
     if kurgu:
         bilgi['kurgu'] = kurgu
     if hizalar:

@@ -446,3 +446,65 @@ def test_da7d_basarisiz_zaman_asimi_ve_tekrar_denemeler_sayilir_on_hata_iade(tmp
         )
     assert bm.butce_ozeti(veri_dizin=tmp_path, ayar=ayar, simdi=ts)["toplam"]["neon"] == 4
 
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# DA-b round 2 regressions (S2, C1)
+# ---------------------------------------------------------------------------------------------------------------
+def _ist_simdi():
+    return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3)))
+
+
+def test_dab_s2_kilit_zaman_asimi_gece_yarisi_degil_bes_dakika_sonra_dener(tmp_path, monkeypatch):
+    """S2: a lock held by a LIVE process times out as a transient busy error, reset ~now+5 min (not 00:00)."""
+    import socket
+    monkeypatch.setenv("KOTA_DURUMU_YOLU", str(tmp_path / "bos.json"))
+    monkeypatch.setattr(bm, "KILIT_BEKLE_SN", 0.08)
+    makine = (socket.gethostname() or "bilinmeyen").replace(" ", "_")
+    (tmp_path / "butce.lock").write_text(f"{os.getpid()} {makine}\n", encoding="ascii")
+    once = _ist_simdi()
+    with pytest.raises(bm.BuyukModelButceDoldu) as hata:
+        bm.neon_metin(
+            "kilitli", SCHEMA_SIMPLE, yedek_izin=False, onbellek=False,
+            veri_dizin=tmp_path, calistirici=lambda **kw: ('{"ok": true, "puan": 5}', {}),
+            retry_bekle_sn=0,
+        )
+    sifirlama = datetime.datetime.strptime(hata.value.en_erken_sifirlama, "%Y-%m-%d %H:%M").replace(
+        tzinfo=once.tzinfo)
+    fark = (sifirlama - once).total_seconds()
+    assert 240 <= fark <= 370, (hata.value.en_erken_sifirlama, once.isoformat())
+    assert (tmp_path / "butce.lock").exists()  # a live owner's lock is never stolen
+
+
+def test_dab_s2_olu_pid_kilidi_hemen_temizlenir(tmp_path, monkeypatch):
+    """S2: a fresh lock left by a DEAD process on this host is cleared at once (old code waited 60 s)."""
+    import socket
+    import subprocess
+    monkeypatch.setenv("KOTA_DURUMU_YOLU", str(tmp_path / "bos.json"))
+    monkeypatch.setattr(bm, "KILIT_BEKLE_SN", 0.5)
+    p = subprocess.Popen([sys.executable, "-c", "pass"])
+    p.wait(timeout=30)
+    makine = (socket.gethostname() or "bilinmeyen").replace(" ", "_")
+    (tmp_path / "butce.lock").write_text(f"{p.pid} {makine}\n", encoding="ascii")
+    r = bm.neon_metin(
+        "olu kilit", SCHEMA_SIMPLE, yedek_izin=False, onbellek=False,
+        veri_dizin=tmp_path, calistirici=lambda **kw: ('{"ok": true, "puan": 5}', {}),
+        retry_bekle_sn=0,
+    )
+    assert r["veri"]["puan"] == 5
+    assert not (tmp_path / "butce.lock").exists()
+
+
+def test_dab_c1_bilinmeyen_katman_komixi_kullanimini_okur_ve_yazar(tmp_path):
+    """C1: an unknown tier is read AND charged as 'komixi' (it cannot bypass the komixi ceiling)."""
+    tavan, paylar, tabanlar = bm._tavan_pay_ve_tabanlar(None)
+    tavan_map, _ = bm._oncelik_limitleri(tavan, paylar, tabanlar)
+    komixi_tavan = tavan_map["komixi"]["neon"]
+    for _ in range(komixi_tavan - 1):
+        assert bm._butce_kontrol_ve_ayir("neon", "komixi", veri_dizin=tmp_path, tuket=True)[0]
+    assert bm._butce_kontrol_ve_ayir("neon", "bilinmeyen_katman", veri_dizin=tmp_path, tuket=True)[0]
+    veri = json.loads((tmp_path / "butce.json").read_text(encoding="utf-8"))
+    assert veri["oncelikler"]["komixi"]["neon"] == komixi_tavan
+    assert "bilinmeyen_katman" not in veri["oncelikler"]
+    izin, neden = bm._butce_kontrol_ve_ayir("neon", "bilinmeyen_katman", veri_dizin=tmp_path, tuket=True)
+    assert izin is False and "katman sınırı" in neden

@@ -1004,8 +1004,11 @@ class PanelDuzenleme(KlipYayinTemel):
         except (ConnectionAbortedError, ConnectionResetError, BrokenPipeError, http.client.RemoteDisconnected):
             # Sunucu Content-Length sınırını aşınca 400 yazıp gövdeyi okumadan bağlantıyı kapatır;
             # Windows TCP yığını bu durumda gövde yazarken WinError 10053/10054 verebilir.
+            # DA-b R2 C2: the abort must not take the server down -> the next request is served normally.
+            self.assertEqual(self.istek("GET", "/api/durum")[0], 200, yol)
             return
         self.assertEqual(kod, 400, yol)
+        self.assertEqual(self.istek("GET", "/api/durum")[0], 200, yol)
 
     def test_govde_sinirlari_ve_gecersiz_numara(self):
         self._asiri_govde_reddi("/api/metin-sifirla", {"no": "1", "x": "y" * 5000})

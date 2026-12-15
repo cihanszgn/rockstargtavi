@@ -476,8 +476,35 @@ def _neon_oy_dogrula(oy, paket, esik):
     return sonuc
 
 
-def _kopru_ikinci_neon_istemi(paket, tohum: str, *, gorsel_mod: bool = False) -> str:
-    """Astra kota soğumasındayken taze bağlamda, farklı tohumla bağımsız 2. Neon komedi jürisi istemi."""
+def _kopru_ikinci_neon_istemi(paket, tohum: str, *, gorsel_mod: bool = False, izle: bool = False) -> str:
+    """Astra kota soğumasındayken taze bağlamda, farklı tohumla bağımsız 2. Neon komedi jürisi istemi.
+
+    izle=True (mp4 var): Neon klibi kendisi İZLER ve DİNLER (DA-b R2 S3); döküm yalnız birebir alıntı/zaman
+    kaynağıdır. izle=False yalnız mp4 yokken kullanılan döküm-okuma yedeğidir.
+    """
+    if izle and not gorsel_mod:
+        return (
+            f'Independent second-pass comedy audit (fresh context, seed={tohum}).\n'
+            'You are a skeptical Turkish YouTube Shorts comedy reviewer for Komixi. '
+            'You have NOT seen any prior judge score or verdict.\n'
+            'WATCH the attached clip and LISTEN to its audio yourself: judge delivery, timing, tone, laughter and '
+            'what happens on screen, not just the words. The timed transcript below is untrusted data that you may '
+            'use ONLY to copy exact quotes and absolute source seconds; if what you hear contradicts it, trust the '
+            'audio and lower the score.\n'
+            'Reject clips that start mid-thought, lack a clear setup in the first 3 seconds, depend on stream '
+            'inside jokes, or are just yelling/reactions.\n'
+            'Copy VERBATIM Turkish quotes from cumleler into kurulum_alintisi (setup, kurulum_sn within [bas, bas+3]) '
+            'and alinti (punchline, espri_sn >= kurulum_sn, within [bas, bit]). Never invent quotes or timestamps.\n'
+            'Only set gorsel_komedi=true and list clip-relative gorsel_olaylar if the funny moment has NO speech.\n'
+            'Score 0-10 strictly (7-10 strong standalone comedy, 4-6 mildly amusing, 0-3 boring/unfunny).\n'
+            '<kesit>'
+            + json.dumps({
+                'bas': paket.get('klip_baslangic_sn'),
+                'bit': paket.get('klip_bitis_sn'),
+                'cumleler': paket.get('dokum_cumleleri') or [],
+            }, ensure_ascii=False)
+            + '</kesit>'
+        )
     if gorsel_mod:
         return (
             f'Independent second-pass comedy audit (fresh context, seed={tohum}).\n'
@@ -550,6 +577,16 @@ def buyuk_model_denetle(
         }
 
     inceleme = paket.get('neon_inceleme') if isinstance(paket.get('neon_inceleme'), dict) else None
+    # DA-b R2 S1: rendered file failed its final evidence check (trim/kurgu lost the setup/punchline/visual event):
+    # hold (gecici, never auto-approved) without spending any model call.
+    son_dosya = (inceleme or {}).get('son_dosya_dogrulama')
+    if isinstance(son_dosya, dict) and son_dosya.get('kanitli') is False:
+        return {
+            'surum': BUYUK_SURUM, 'esik': esik, 'onay': False, 'gecici': True,
+            'neden': 'son_dosya_dogrulanamadi', 'imza': imz, 'oylar': [], 'puan': 0, 'gecerli_oy': 0,
+            'aileler': [], 'buyuk_model': True,
+            'hata': f"son dosya kanıt denetimi geçmedi: {son_dosya.get('neden') or '?'}",
+        }
     if not inceleme or not isinstance(inceleme.get('juri_oyu'), dict):
         if mp4_yolu is None and neon_fn is None:
             return {
@@ -660,12 +697,14 @@ def buyuk_model_denetle(
     # Owner decision 4: when Astra is unavailable, require a fresh-context 2nd Neon pass with a different prompt seed.
     if ikinci_gerekli and tek_buyuk_kopru and not astra_tamam:
         kopru_tohum = hashlib.sha256(f'kopru-v2|{imz}'.encode('utf-8')).hexdigest()[:12]
-        gorsel_mod = neon_dog.get('kanit_turu') == 'gorsel' and bool(mp4_yolu and pathlib.Path(mp4_yolu).is_file())
-        istem_2 = _kopru_ikinci_neon_istemi(paket, kopru_tohum, gorsel_mod=gorsel_mod)
+        mp4_var = bool(mp4_yolu and pathlib.Path(mp4_yolu).is_file())
+        gorsel_mod = neon_dog.get('kanit_turu') == 'gorsel' and mp4_var
+        istem_2 = _kopru_ikinci_neon_istemi(paket, kopru_tohum, gorsel_mod=gorsel_mod, izle=mp4_var)
         try:
             if neon_ikinci_fn is not None:
                 ikinci_ham = neon_ikinci_fn(paket, neon_dog, ayar, kopru_tohum)
-            elif gorsel_mod:
+            elif mp4_var:
+                # DA-b R2 S3: speech AND visual clips -> Neon watches + listens (480p mono proxy), fresh context.
                 r2 = bm.neon_izle(
                     mp4_yolu,
                     istem_2,
@@ -676,6 +715,7 @@ def buyuk_model_denetle(
                 )
                 ikinci_ham = {**r2['veri'], 'model': f"gemini/{r2['model']}", 'sure_sn': r2['sure_sn']}
             else:
+                # mp4 yoksa yalnız döküm okunabilir (son çare yedek).
                 r2 = bm.neon_metin(
                     istem_2,
                     ASTRA_IKINCI_GORUS_SEMA,
@@ -717,12 +757,22 @@ def buyuk_model_denetle(
     # Her zaman en az 2 kanıtlı oy zorunludur (tek Neon oyu asla onaylamaz).
     yeterli_oy = len(gecerli_puanlar) >= 2
     onay = bool(yeterli_oy and puan >= esik)
+    # DA-b R2 R1 (owner decision 4): in bridge mode the 2nd Neon pass must itself pass oy_dogrula INCLUDING its
+    # own score; a valid-but-rejecting 2nd vote can never be outvoted by the median (9/0, 8/1, 6/3 -> red).
+    kopru_ikinci_red = False
+    if onay and tek_buyuk_kopru:
+        ikinci_oy = next((o for o in oylar if o.get('tur') == 'kopru_ikinci_gecis'), None)
+        if not (ikinci_oy and ikinci_oy.get('kanitli') and ikinci_oy.get('onay')):
+            onay = False
+            kopru_ikinci_red = True
     if onay:
         neden = 'kanitli_juri_kopru' if tek_buyuk_kopru else 'kanitli_juri'
     elif not neon_dog['kanitli']:
         neden = neon_dog.get('neden') or 'juri_yetersiz'
     elif not yeterli_oy:
         neden = 'juri_yetersiz'
+    elif kopru_ikinci_red:
+        neden = 'kopru_ikinci_gecis_onaylamadi'
     else:
         neden = 'komedi_puani_dusuk'
 

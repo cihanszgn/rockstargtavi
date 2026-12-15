@@ -274,12 +274,14 @@ def ozet_hesapla(
     onc_tavanlar = butce.get("oncelik_tavanlari") or {}
     onc_tabanlar = butce.get("oncelik_tabanlari_adet") or {}
     onc_kullanim = butce.get("oncelikler") or {}
+    onc_kalan = butce.get("oncelik_kalan") or {}
     katman_sirasi = ("voice", "news", "komixi", "backfill")
     katman_ozet: dict[str, dict[str, int]] = {}
     for kt in katman_sirasi:
         k_kul = onc_kullanim.get(kt) if isinstance(onc_kullanim.get(kt), dict) else {}
         k_tav = onc_tavanlar.get(kt) if isinstance(onc_tavanlar.get(kt), dict) else {}
         k_tab = onc_tabanlar.get(kt) if isinstance(onc_tabanlar.get(kt), dict) else {}
+        k_kal = onc_kalan.get(kt) if isinstance(onc_kalan.get(kt), dict) else {}
         katman_ozet[kt] = {
             "neon": int(k_kul.get("neon", 0)),
             "neon_tavan": int(k_tav.get("neon", 0)),
@@ -287,6 +289,8 @@ def ozet_hesapla(
             "astra": int(k_kul.get("astra", 0)),
             "astra_tavan": int(k_tav.get("astra", 0)),
             "astra_taban": int(k_tab.get("astra", 0)),
+            "neon_kalan": int(k_kal.get("neon", max(0, int(k_tav.get("neon", 0)) - int(k_kul.get("neon", 0))))),
+            "astra_kalan": int(k_kal.get("astra", max(0, int(k_tav.get("astra", 0)) - int(k_kul.get("astra", 0))))),
         }
 
     return {
@@ -309,6 +313,9 @@ def ozet_hesapla(
     }
 
 
+KATMAN_ETIKETI = {"voice": "ses", "news": "haber", "komixi": "komixi", "backfill": "geri dolgu"}
+
+
 def ozet_metni(ozet: dict[str, Any]) -> str:
     """Format daily summary into a concise Turkish Telegram message."""
     baslik = (
@@ -327,10 +334,13 @@ def ozet_metni(ozet: dict[str, Any]) -> str:
     satirlar.append(f"Büyük model bütçe: Neon {b['neon']}/{b['neon_tavan']} · Astra {b['astra']}/{b['astra_tavan']}")
     onc = b.get("oncelikler") or {}
     if onc:
-        neon_kat = " · ".join(f"{kt} {v['neon']}/{v['neon_tavan']}" for kt, v in onc.items())
-        astra_kat = " · ".join(f"{kt} {v['astra']}/{v['astra_tavan']}" for kt, v in onc.items())
-        satirlar.append(f"  Neon katmanlar: {neon_kat}")
-        satirlar.append(f"  Astra katmanlar: {astra_kat}")
+        # Kullanılan ve bugün gerçekten kalan çağrı (diğer katmanların ayrılmış tabanı düşülmüş hâli).
+        for ad, m in (("Neon", "neon"), ("Astra", "astra")):
+            parcalar = " · ".join(
+                f"{KATMAN_ETIKETI.get(kt, kt)} {v.get(m, 0)} kullanıldı, {v.get(m + '_kalan', 0)} kaldı"
+                for kt, v in onc.items()
+            )
+            satirlar.append(f"  {ad} katmanları: {parcalar}")
     if b.get("bozuk"):
         satirlar.append("UYARI: Bütçe defteri okunamadı/bozuk (kapalı-güvenli engelli)")
     if ozet.get("engelli"):

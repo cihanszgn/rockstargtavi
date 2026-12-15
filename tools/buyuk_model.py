@@ -63,6 +63,8 @@ ONCELIK_TABANLARI = {
     "backfill": 0.0,
 }
 KILIT_BEKLE_SN = 10.0
+# Lock-busy (transient) waits retry after this many seconds instead of blocking the VOD until midnight (DA-b R2 S2).
+KILIT_MESGUL_SIFIRLAMA_SN = 300
 
 IST_TZ = datetime.timezone(datetime.timedelta(hours=3))
 CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
@@ -117,6 +119,10 @@ class BuyukModelButceDoldu(BuyukModelEngelli):
         super().__init__(neden, en_erken_sifirlama=en_erken_sifirlama, saglayicilar=saglayicilar, butce_siniri=True)
 
 
+class BuyukModelKilitMesgul(BuyukModelButceDoldu):
+    """Budget ledger lock could not be taken in time (transient, fail-closed): reset is now + 5 min, never midnight."""
+
+
 def _temiz_metin(metin: str, azami: int = 400) -> str:
     s = _SIR_DESEN.sub(lambda m: (m.group(1) + "***@") if m.group(1) else m.group(2) + "=***", str(metin or ""))
     return " ".join(s.split())[:azami]
@@ -135,6 +141,14 @@ def _simdi_ist(simdi: float | None = None) -> datetime.datetime:
 
 def _ist_gun(simdi: float | None = None) -> str:
     return _simdi_ist(simdi).strftime("%Y-%m-%d")
+
+
+def _ist_sonra_str(saniye: float, simdi: float | None = None) -> str:
+    """IST wall-clock time `saniye` seconds from now, rounded UP to the minute ("%Y-%m-%d %H:%M")."""
+    dt = _simdi_ist(simdi) + datetime.timedelta(seconds=max(0.0, float(saniye)))
+    if dt.second or dt.microsecond:
+        dt = (dt + datetime.timedelta(minutes=1)).replace(second=0, microsecond=0)
+    return dt.strftime("%Y-%m-%d %H:%M")
 
 
 def _ist_yarin_gece_yarisi_str(simdi: float | None = None) -> str:
@@ -163,22 +177,85 @@ def _json_oku(yol: pathlib.Path, varsayilan: Any = None) -> Any:
         return varsayilan
 
 
+def _makine_adi() -> str:
+    return (socket.gethostname() or "bilinmeyen").replace(" ", "_")
+
+
+def _pid_canli(pid: int) -> bool:
+    """True if `pid` is a live process on THIS host (never signals or kills it; unknown -> True)."""
+    if pid <= 0:
+        return False
+    if pid == os.getpid():
+        return True
+    if os.name == "nt":
+        try:
+            import ctypes
+            from ctypes import wintypes
+
+            k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+            k32.OpenProcess.restype = wintypes.HANDLE
+            k32.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+            k32.GetExitCodeProcess.argtypes = (wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD))
+            k32.CloseHandle.argtypes = (wintypes.HANDLE,)
+            h = k32.OpenProcess(0x1000, False, int(pid))  # PROCESS_QUERY_LIMITED_INFORMATION
+            if not h:
+                return ctypes.get_last_error() == 5  # ERROR_ACCESS_DENIED: exists, not ours
+            try:
+                kod = wintypes.DWORD()
+                if not k32.GetExitCodeProcess(h, ctypes.byref(kod)):
+                    return True
+                return kod.value == 259  # STILL_ACTIVE
+            finally:
+                k32.CloseHandle(h)
+        except (OSError, AttributeError, ValueError):
+            return True
+    try:
+        os.kill(int(pid), 0)  # POSIX signal 0 = existence check only
+    except ProcessLookupError:
+        return False
+    except OSError:
+        return True
+    return True
+
+
+def _kilit_sahibi(kilit_yolu: pathlib.Path) -> tuple[int | None, str | None]:
+    try:
+        parcalar = kilit_yolu.read_text(encoding="ascii", errors="replace").split()
+    except OSError:
+        return None, None
+    pid = int(parcalar[0]) if parcalar and parcalar[0].isdigit() else None
+    makine = parcalar[1] if len(parcalar) > 1 else None
+    return pid, makine
+
+
 @contextlib.contextmanager
 def _dosya_kilidi(kilit_yolu: pathlib.Path, bekle_sn: float | None = None):
-    """Cross-platform advisory lock file with stale-lock cleanup (stdlib only, fail-closed on timeout)."""
+    """Cross-platform advisory lock file with stale-lock cleanup (stdlib only, fail-closed on timeout).
+
+    The lock file stores "<pid> <host>". A lock is stale (and removed) when its owner PID is dead on this host,
+    or when it is older than the wait time (holders keep it for milliseconds), so a crash-left lock never
+    outlives a waiter's patience (DA-b R2 S2).
+    """
     kilit_yolu.parent.mkdir(parents=True, exist_ok=True)
     sure = KILIT_BEKLE_SN if bekle_sn is None else float(bekle_sn)
+    bayat_sn = max(2.0, min(60.0, sure))
     son = time.monotonic() + max(0.0, sure)
     fd = None
     while True:
         try:
             fd = os.open(str(kilit_yolu), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-            os.write(fd, f"{os.getpid()}\n".encode("ascii"))
+            os.write(fd, f"{os.getpid()} {_makine_adi()}\n".encode("ascii", errors="replace"))
             break
         except FileExistsError:
             try:
-                if time.time() - kilit_yolu.stat().st_mtime > 60:
-                    kilit_yolu.unlink(missing_ok=True)
+                st = kilit_yolu.stat()
+                pid, makine = _kilit_sahibi(kilit_yolu)
+                olu = pid is not None and makine == _makine_adi() and not _pid_canli(pid)
+                if olu or time.time() - st.st_mtime > bayat_sn:
+                    st2 = kilit_yolu.stat()
+                    # Re-stat: never remove a lock another waiter has just re-created.
+                    if (st2.st_mtime_ns, st2.st_ino) == (st.st_mtime_ns, st.st_ino):
+                        kilit_yolu.unlink(missing_ok=True)
                     continue
             except OSError:
                 pass
@@ -834,6 +911,41 @@ def _butce_oku_sikica(
     return veri
 
 
+def _katman_kullanim(veri: dict[str, Any], katman: str, model_kisa: str) -> int:
+    k = (veri.get("oncelikler") or {}).get(katman)
+    if not isinstance(k, dict):
+        return 0
+    try:
+        return max(0, int(k.get(model_kisa, 0)))
+    except (TypeError, ValueError):
+        return 0
+
+
+def _katman_kalan(
+    veri: dict[str, Any],
+    maks: int,
+    tavan_map: dict[str, dict[str, int]],
+    taban_map: dict[str, dict[str, int]],
+    model_kisa: str,
+    katman: str,
+) -> int:
+    """Calls `katman` can still make today if no other tier spends (same rules as _butce_kontrol_ve_ayir)."""
+    mevcut_toplam = int((veri.get("toplam") or {}).get(model_kisa, 0) or 0)
+    kendi_tavan = tavan_map[katman][model_kisa]
+    diger_rezerv = sum(
+        max(0, taban_map[k][model_kisa] - _katman_kullanim(veri, k, model_kisa))
+        for k in taban_map
+        if k != katman
+    )
+    kalan = min(
+        kendi_tavan - _katman_kullanim(veri, katman, model_kisa),
+        max(0, maks - diger_rezerv) - mevcut_toplam,
+    )
+    if taban_map[katman][model_kisa] == 0:
+        kalan = min(kalan, kendi_tavan - mevcut_toplam)
+    return max(0, kalan)
+
+
 def butce_ozeti(
     *,
     veri_dizin: pathlib.Path | None = None,
@@ -853,9 +965,17 @@ def butce_ozeti(
         bozuk_hata = str(e)
         veri = _bos_butce(gun, tavan)
         veri["toplam"] = dict(tavan)
+    kalan_map = {
+        k: {
+            m: 0 if bozuk else _katman_kalan(veri, int(tavan.get(m, 0)), tavan_map, taban_map, m, k)
+            for m in ("neon", "astra")
+        }
+        for k in tavan_map
+    }
     return {
         **veri,
         "bozuk": bozuk,
+        "oncelik_kalan": kalan_map,
         **({"hata": bozuk_hata} if bozuk_hata else {}),
         "oncelik_paylari": paylar,
         "oncelik_tabanlari": tabanlar,
@@ -888,12 +1008,11 @@ def _butce_kontrol_ve_ayir(
     kendi_taban = taban_map[etkin_onc][model_kisa]
     makine = socket.gethostname() or "bilinmeyen"
     yol = veri_dizin / "butce.json"
-    yarin = _ist_yarin_gece_yarisi_str(simdi)
     try:
         with _KILIT, _dosya_kilidi(veri_dizin / "butce.lock"):
             veri = _butce_oku_sikica(veri_dizin, gun, tavan, simdi=simdi)
             mevcut_toplam = int(veri["toplam"].get(model_kisa, 0))
-            kendi_kullanim = int((veri["oncelikler"].get(oncelik) or {}).get(model_kisa, 0))
+            kendi_kullanim = int((veri["oncelikler"].get(etkin_onc) or {}).get(model_kisa, 0))
             diger_rezerv = sum(
                 max(0, taban_map[k][model_kisa] - int((veri["oncelikler"].get(k) or {}).get(model_kisa, 0)))
                 for k in taban_map
@@ -917,7 +1036,7 @@ def _butce_kontrol_ve_ayir(
                 )
             if tuket:
                 veri["toplam"][model_kisa] = mevcut_toplam + 1
-                onc = veri["oncelikler"].setdefault(oncelik, {"neon": 0, "astra": 0})
+                onc = veri["oncelikler"].setdefault(etkin_onc, {"neon": 0, "astra": 0})
                 onc[model_kisa] = int(onc.get(model_kisa, 0)) + 1
                 mak = veri["makineler"].setdefault(makine, {"neon": 0, "astra": 0})
                 mak[model_kisa] = int(mak.get(model_kisa, 0)) + 1
@@ -925,7 +1044,10 @@ def _butce_kontrol_ve_ayir(
                 _atomik_json_yaz(yol, veri)
             return True, ""
     except TimeoutError as e:
-        raise BuyukModelButceDoldu(str(e), en_erken_sifirlama=yarin) from e
+        # Transient lock contention is NOT budget exhaustion: retry in ~5 min, never block the VOD until midnight.
+        raise BuyukModelKilitMesgul(
+            str(e), en_erken_sifirlama=_ist_sonra_str(KILIT_MESGUL_SIFIRLAMA_SN, simdi),
+        ) from e
 
 
 def _butce_iade_et(
@@ -937,7 +1059,8 @@ def _butce_iade_et(
     simdi: float | None = None,
 ) -> None:
     """Refund 1 unit ONLY on pre-send failure (before subprocess execution)."""
-    tavan, _, _ = _tavan_pay_ve_tabanlar(ayar)
+    tavan, paylar, _ = _tavan_pay_ve_tabanlar(ayar)
+    oncelik = oncelik if oncelik in paylar else "komixi"  # same tier key the reservation used (C1)
     gun = _ist_gun(simdi)
     makine = socket.gethostname() or "bilinmeyen"
     yol = veri_dizin / "butce.json"
@@ -1550,7 +1673,7 @@ def cagir(
         except BuyukModelButceDoldu as be:
             yarin_str = be.en_erken_sifirlama or _ist_yarin_gece_yarisi_str(simdi)
             durumlar[f"{saglayici}/{model}"] = {
-                "durum": "butce_doldu",
+                "durum": "butce_kilidi_mesgul" if isinstance(be, BuyukModelKilitMesgul) else "butce_doldu",
                 "sifirlama": yarin_str,
                 "neden": _temiz_metin(be.neden, 200),
             }

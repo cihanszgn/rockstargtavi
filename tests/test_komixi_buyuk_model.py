@@ -553,3 +553,127 @@ def test_da8_analiz_ve_kes_buyuk_model_engelli_yakalar(tmp_path):
     assert rec["en_erken_sifirlama"] == "2026-12-16 09:00"
 
 
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# DA-b round 2 regressions (R1, S1, S3)
+# ---------------------------------------------------------------------------------------------------------------
+def _kopru_paketi(tmp_path, ilk_puan):
+    mp4 = tmp_path / "k.mp4"
+    mp4.write_bytes(b"mp4")
+    paket = _ornek_paket()
+    paket["neon_inceleme"] = ko.neon_klip_incele(
+        mp4, paket, paket,
+        cagir=lambda y, i, s: {"veri": _ornek_neon_ham(puan=ilk_puan), "model": "gemini-4-neon",
+                               "sure_sn": 1.0, "onbellek": False},
+    )
+    return mp4, paket
+
+
+def _gecerli_ikinci_oy(puan):
+    return {
+        "model": "gemini/gemini-4-neon",
+        "puan": puan,
+        "onay": puan >= 4,
+        "alinti": "Abi kendi bombama öldüm ya.",
+        "espri_sn": 112.0,
+        "kurulum_alintisi": "Bak şimdi profesyonel atış geliyor.",
+        "kurulum_sn": 100.5,
+        "gerekce": "Bağımsız ikinci geçiş.",
+    }
+
+
+@pytest.mark.parametrize("ilk,ikinci", [(9.0, 0.0), (8.0, 1.0), (6.0, 3.0)])
+def test_dab_r1_kopru_ikinci_gecis_kendi_onayi_olmadan_medyan_onaylamaz(tmp_path, ilk, ikinci):
+    """R1 / owner decision 4: median 4.5 >= threshold 4, but the 2nd Neon pass itself rejects -> no approval."""
+    mp4, paket = _kopru_paketi(tmp_path, ilk)
+    with mock.patch.object(bm, "saglayici_musait", return_value=False):
+        sonuc = kj.buyuk_model_denetle(
+            paket, mp4_yolu=mp4, ayar={"juri_min_puan": 4},
+            neon_ikinci_fn=lambda p, n, a, t: _gecerli_ikinci_oy(ikinci),
+        )
+    assert sonuc["gecerli_oy"] == 2
+    assert sonuc["puan"] == 4.5
+    assert sonuc["onay"] is False
+    assert sonuc["neden"] == "kopru_ikinci_gecis_onaylamadi"
+
+
+def test_dab_r1_astra_modunda_medyan_kurali_degismez(tmp_path):
+    """R1 is bridge-only: with Astra available the ordinary 2-vote median still decides."""
+    mp4, paket = _kopru_paketi(tmp_path, 9.0)
+    astra = lambda *a, **k: {**_gecerli_ikinci_oy(0.0), "model": "openai/gpt-6.3-astra"}  # noqa: E731
+    with mock.patch.object(bm, "saglayici_musait", return_value=True):
+        sonuc = kj.buyuk_model_denetle(paket, mp4_yolu=mp4, ayar={"juri_min_puan": 4}, astra_fn=astra)
+    assert sonuc.get("tek_buyuk_saglayici") is not True
+    assert sonuc["onay"] is True and sonuc["puan"] == 4.5
+
+
+def test_dab_s3_kopru_konusma_klibi_mp4_varken_neon_izler_ve_dinler(tmp_path):
+    """S3: the bridge 2nd pass on a SPEECH clip must watch+listen the mp4 (neon_izle, onbellek=False), never
+    read the transcript only (neon_metin)."""
+    mp4, paket = _kopru_paketi(tmp_path, 7.0)
+    izle = mock.Mock(return_value={"veri": _gecerli_ikinci_oy(6.0), "model": "gemini-4-neon", "sure_sn": 1.0})
+    metin = mock.Mock(side_effect=AssertionError("neon_metin must not be used when the mp4 exists"))
+    with mock.patch.object(bm, "saglayici_musait", return_value=False), \
+            mock.patch.object(bm, "neon_izle", izle), mock.patch.object(bm, "neon_metin", metin):
+        sonuc = kj.buyuk_model_denetle(paket, mp4_yolu=mp4, ayar={"juri_min_puan": 4})
+    assert izle.call_count == 1 and metin.call_count == 0
+    args, kwargs = izle.call_args
+    assert pathlib.Path(args[0]) == mp4
+    assert kwargs["onbellek"] is False
+    assert "WATCH" in args[1] and "LISTEN" in args[1]
+    assert sonuc["kopru_ikinci_gecis"] is True and sonuc["onay"] is True
+
+
+def test_dab_s1_son_dosya_kanitsizsa_juri_bekletir_model_cagirmaz(tmp_path):
+    """S1: son_dosya_dogrulama.kanitli False -> gecici hold, no model call, never auto-approved."""
+    mp4, paket = _kopru_paketi(tmp_path, 9.0)
+    paket["neon_inceleme"]["son_dosya_dogrulama"] = {"kanitli": False, "neden": "espri_kurguda_kesildi"}
+    ikinci = mock.Mock(return_value=_gecerli_ikinci_oy(9.0))
+    with mock.patch.object(bm, "saglayici_musait", return_value=False):
+        sonuc = kj.buyuk_model_denetle(paket, mp4_yolu=mp4, ayar={"juri_min_puan": 4}, neon_ikinci_fn=ikinci)
+    assert sonuc["onay"] is False and sonuc["gecici"] is True
+    assert sonuc["neden"] == "son_dosya_dogrulanamadi"
+    assert ikinci.call_count == 0
+
+
+def _son_klip(tmp_path):
+    _mp4, paket = _kopru_paketi(tmp_path, 7.0)
+    return paket
+
+
+def test_dab_s1_son_dosya_kurgu_haritasi_espriyi_kesince_kanitsiz(tmp_path):
+    import yayin_klip as yk
+    klip = _son_klip(tmp_path)
+    # kurgu dropped 5..14 s of the raw clip -> punchline at relative 12 s is gone
+    r = yk._son_dosya_dogrula(klip, 100.0, 30.0, {"juri_min_puan": 4}, 21.0,
+                              {"korunan_araliklar": [[0.0, 5.0], [14.0, 30.0]]})
+    assert r["kanitli"] is False and r["neden"] == "espri_kurguda_kesildi"
+    # a cut that keeps both moments maps them into the edited file
+    r = yk._son_dosya_dogrula(klip, 100.0, 30.0, {"juri_min_puan": 4}, 29.0,
+                              {"korunan_araliklar": [[0.0, 5.0], [6.0, 30.0]]})
+    assert r["kanitli"] is True and r["eslenen"]["espri_dosya_sn"] == 11.0
+    assert r["eslenen"]["kurulum_dosya_sn"] == 0.5
+    # no kurgu, but the rendered file is shorter than the punchline time
+    r = yk._son_dosya_dogrula(klip, 100.0, 30.0, {"juri_min_puan": 4}, 10.0, None)
+    assert r["kanitli"] is False and r["neden"] == "espri_dosya_sonundan_sonra"
+    r = yk._son_dosya_dogrula(klip, 100.0, 30.0, {"juri_min_puan": 4}, 30.0, None)
+    assert r["kanitli"] is True
+
+
+def test_dab_s1_gorsel_kanitta_kurgu_atlanir_ve_olay_haritalanir():
+    import yayin_klip as yk
+    klip = {
+        "klip_baslangic_sn": 100.0, "klip_bitis_sn": 130.0, "dokum_cumleleri": [],
+        "neon_inceleme": {"juri_oyu": {"puan": 7.0, "gorsel_komedi": True,
+                                       "gorsel_olaylar": [{"sn": 11.5, "olay": "Bomba sekip geri geliyor"}]}},
+    }
+    assert yk._gorsel_kanitli_mi(klip, 100.0, 30.0, {"juri_min_puan": 4}) is True
+    konusma = _ornek_paket()
+    konusma["neon_inceleme"] = {"juri_oyu": {**_gecerli_ikinci_oy(7.0)}}
+    assert yk._gorsel_kanitli_mi(konusma, 100.0, 30.0, {"juri_min_puan": 4}) is False
+    r = yk._son_dosya_dogrula(klip, 100.0, 30.0, {"juri_min_puan": 4}, 20.0,
+                              {"korunan_araliklar": [[0.0, 10.0], [20.0, 30.0]]})
+    assert r["kanitli"] is False and r["neden"] == "gorsel_olay_dosyada_yok"
+    r = yk._son_dosya_dogrula(klip, 100.0, 30.0, {"juri_min_puan": 4}, 30.0, None)
+    assert r["kanitli"] is True and r["eslenen"]["gorsel_olaylar_sn"] == [11.5]
