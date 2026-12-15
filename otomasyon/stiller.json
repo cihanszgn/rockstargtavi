@@ -1,0 +1,16 @@
+{
+  "_not": "Klip yazı stilleri (Faz C, 2026-12-15). Okuyan kod: tools/klip_stil.py -> yayin_klip.py (açıklama ve alt satır katmanı), klip_kurgu.py (altyazı), klip_yeniden.py (panelden yeniden işleme). Panelin Stiller ekranı bu dosyayı yazıcı üzerinden değiştirir. Renkler #RRGGBB. Yazı tipi yalnız 'yazi_tipleri' listesinden seçilir; her birinin lisansı yazılıdır. A/B/C eski klip_aciklama_stil görünümleriyle piksel piksel aynıdır (tests/test_klip_stil.py).",
+  "surum": 1,
+  "yazi_tipleri": [
+    {"kimlik": "anton", "ad": "Anton", "dosya": "otomasyon/fontlar/Anton-Regular.ttf", "lisans": "SIL Open Font License 1.1", "lisans_dosyasi": "otomasyon/fontlar/Anton-OFL.txt"},
+    {"kimlik": "archivo-genis", "ad": "Archivo Expanded ExtraBold", "dosya": "tools/yazi/Archivo-ExpandedExtraBold.ttf", "lisans": "SIL Open Font License 1.1", "lisans_dosyasi": "otomasyon/fontlar/Archivo-OFL.txt"},
+    {"kimlik": "archivo-yari", "ad": "Archivo SemiBold", "dosya": "tools/yazi/Archivo-SemiBold.ttf", "lisans": "SIL Open Font License 1.1", "lisans_dosyasi": "otomasyon/fontlar/Archivo-OFL.txt"},
+    {"kimlik": "arial-kalin", "ad": "Arial Bold", "dosya": "", "sistem": "Arial", "lisans": "Windows sistem yazı tipi: yalnız videoya işlenir, yazı tipi dosyası depoya konmaz ve dağıtılmaz", "lisans_dosyasi": ""}
+  ],
+  "stiller": [
+    {"kimlik": "A", "ad": "Sarı etiket", "aciklama": {"yazi_tipi": "anton", "kutu": "dolu", "kutu_renk": "#FFD54A", "kutu_opaklik": 255, "cerceve_renk": "", "kutu_golge": true, "yazi_renk": "#0B0D17", "vurgu_renk": "", "kontur": 0, "golge": 0}, "alt": {"yazi_tipi": "anton", "yazi_renk": "#FFFFFF", "oyun_renk": "#FFD54A", "soluk_renk": "#CCCCCC", "kontur": 5}, "altyazi": {"yazi_tipi": "arial-kalin", "boyut": 56, "renk": "#FFFFFF", "vurgu_renk": "#FFDF00", "kontur": 4}},
+    {"kimlik": "B", "ad": "Koyu etiket", "aciklama": {"yazi_tipi": "anton", "kutu": "dolu", "kutu_renk": "#0B0D17", "kutu_opaklik": 214, "cerceve_renk": "#FFD54A", "kutu_golge": true, "yazi_renk": "#FFFFFF", "vurgu_renk": "#FFD54A", "kontur": 0, "golge": 0}, "alt": {"yazi_tipi": "anton", "yazi_renk": "#FFFFFF", "oyun_renk": "#FFD54A", "soluk_renk": "#CCCCCC", "kontur": 5}, "altyazi": {"yazi_tipi": "arial-kalin", "boyut": 56, "renk": "#FFFFFF", "vurgu_renk": "#FFDF00", "kontur": 4}},
+    {"kimlik": "C", "ad": "Zeminsiz kontur", "aciklama": {"yazi_tipi": "anton", "kutu": "yok", "kutu_renk": "#000000", "kutu_opaklik": 0, "cerceve_renk": "", "kutu_golge": false, "yazi_renk": "#FFFFFF", "vurgu_renk": "#FFD54A", "kontur": 9, "golge": 8}, "alt": {"yazi_tipi": "anton", "yazi_renk": "#FFFFFF", "oyun_renk": "#FFD54A", "soluk_renk": "#CCCCCC", "kontur": 5}, "altyazi": {"yazi_tipi": "arial-kalin", "boyut": 56, "renk": "#FFFFFF", "vurgu_renk": "#FFDF00", "kontur": 4}}
+  ],
+  "varsayilan": {"komixi": "B"}
+}

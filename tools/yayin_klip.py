@@ -30,6 +30,7 @@ from datetime import datetime, timedelta, timezone
 import klip_kamera
 import klip_konusma
 import klip_kurgu
+import klip_stil
 import klip_oyun
 import klip_youtube
 
@@ -115,8 +116,9 @@ AYAR_VARSAYILAN = {
 # Kısa olay açıklaması ayarları (konuşma yargısındaki kisa_aciklama; dikey klipte üst bölgeye büyük yazılır):
 #   klip_aciklama_yazi      true (varsayılan) | false  -> false ya da --aciklamasiz: yazısız eski görünüm
 #   aciklama_yasak_kelimeler  listeyi genişletir (klip_konusma.ACIKLAMA_YASAK_VARSAYILAN'a eklenir)
-#   klip_aciklama_stil      A | B | C (varsayılan ACIKLAMA_STIL_VARSAYILAN): A dolu sarı etiket, B koyu etiket + sarı ad,
-#                           C zeminsiz kalın kontur. Ayrıntı: otomasyon/KLIP-HATTI.md "Açıklama görünümü".
+#   klip_aciklama_stil      otomasyon/stiller.json'daki bir stil kimliği (A sarı etiket, B koyu etiket, C zeminsiz kontur
+#                           ya da panelde çoğaltılan stiller). Ayarda YOKSA stiller.json 'varsayilan.komixi' kullanılır
+#                           (panelin Stiller ekranındaki 'varsayılan yap'). Ayrıntı: otomasyon/KLIP-HATTI.md "Açıklama görünümü".
 # Bunlar AYAR_VARSAYILAN'a GİRMEZ ve analiz önbelleği karşılaştırmasında yok sayılır: yalnız görünümü etkiler,
 # yoksa her ayar değişikliği (pahalı) sohbet/yargı analizini geçersiz kılardı.
 # Kesim aşaması ayarları (düzen, kadraj oranı, kamera eşikleri) da burada: yalnız KESİMİ etkiler, analiz önbelleğini bozmaz.
@@ -130,8 +132,8 @@ MARKA_YAZI_VARSAYILAN = 'CTRL+A GAME  ·  ctrl-agame.com'
 PAYLASIM_IMZA_VARSAYILAN = 'CTRL+A GAME · ctrl-agame.com'
 EK_ETIKET_VARSAYILAN = ('#CTRLAGAME',)
 MARKA_AZAMI = 40
-ACIKLAMA_STILLERI = ('A', 'B', 'C')
-ACIKLAMA_STIL_VARSAYILAN = 'A'
+ACIKLAMA_STILLERI = ('A', 'B', 'C')   # yerleşik stiller (stiller.json okunamazsa klip_stil.YEDEK); tam liste klip_stil.kimlikler()
+ACIKLAMA_STIL_VARSAYILAN = 'A'        # stiller.json'da kanal varsayılanı yoksa
 ACIKLAMA_TASARIM_SURUMU = 2   # düzen imzasına girer: tasarım değişince açıklamalı klipler 'güncel değil' olur
 ACIKLAMA_FONT_DOSYASI = ROOT / 'otomasyon' / 'fontlar' / 'Anton-Regular.ttf'   # SIL OFL 1.1, lisans yanında (Anton-OFL.txt)
 MARKA_SARI = (255, 213, 74)      # derleme giriş kartıyla aynı: 0xFFD54A
@@ -1547,18 +1549,45 @@ def aciklama_satirlari(metin: str, font: str, boyut: int, azami_px: float, kenar
     return en_iyi[1] if en_iyi else None
 
 
+def _stil_belgesi() -> dict:
+    try:
+        return klip_stil.yukle()
+    except klip_stil.StilHatasi as e:
+        raise KlipHatasi(str(e)) from e
+
+
 def aciklama_stili(ayar: dict | None = None) -> str:
-    """Ayardaki klip_aciklama_stil (A|B|C); yoksa varsayılan. Geçersiz değer sessizce yutulmaz."""
-    s = str((ayar or {}).get('klip_aciklama_stil') or ACIKLAMA_STIL_VARSAYILAN).strip().upper()
-    if s not in ACIKLAMA_STILLERI:
-        raise KlipHatasi(f"klip_aciklama_stil {'/'.join(ACIKLAMA_STILLERI)} olmalı: {s!r}")
-    return s
+    """Açıklama stili kimliği: ayardaki klip_aciklama_stil, yoksa stiller.json'daki kanal varsayılanı.
+    Tanımsız stil sessizce yutulmaz (KlipHatasi). Tek harfli kimlik büyük/küçük harf duyarsız."""
+    belge = _stil_belgesi()
+    s = str((ayar or {}).get('klip_aciklama_stil') or belge.get('varsayilan', {}).get('komixi')
+            or ACIKLAMA_STIL_VARSAYILAN).strip()
+    gecerli = klip_stil.kimlikler(belge)
+    if s in gecerli:
+        return s
+    if len(s) == 1 and s.upper() in gecerli:
+        return s.upper()
+    raise KlipHatasi(f"klip_aciklama_stil {'/'.join(gecerli)} olmalı: {s!r}")
 
 
-def aciklama_fontu() -> str:
-    """Açıklama yazı tipi: KLIP_ACIKLAMA_FONT, depodaki Anton (OFL), yoksa sistemin kalın yazı tipi."""
+def aciklama_stil_tanimi(ayar: dict | None = None) -> dict:
+    """Seçili stilin tanımı (stiller.json); panelden gelen klibe özel tanım ayar['_stil_tanim'] ile verilir."""
+    ozel = (ayar or {}).get('_stil_tanim')
+    if isinstance(ozel, dict):
+        return ozel
+    return klip_stil.stil_bul(aciklama_stili(ayar), _stil_belgesi())
+
+
+def aciklama_fontu(ayar: dict | None = None) -> str:
+    """Açıklama yazı tipi: KLIP_ACIKLAMA_FONT, seçili stilin yazı tipi (stiller.json, lisanslı), depodaki Anton (OFL),
+    yoksa sistemin kalın yazı tipi."""
     env = os.environ.get('KLIP_ACIKLAMA_FONT', '')
-    for a in (env, str(ACIKLAMA_FONT_DOSYASI)):
+    stil_font = ''
+    try:
+        stil_font = klip_stil.yazi_tipi_yolu(aciklama_stil_tanimi(ayar)['aciklama']['yazi_tipi'], _stil_belgesi())
+    except (KlipHatasi, klip_stil.StilHatasi, KeyError):
+        pass
+    for a in (env, stil_font, str(ACIKLAMA_FONT_DOSYASI)):
         if a and pathlib.Path(a).is_file():
             return a
     return font_bul()
@@ -1621,6 +1650,7 @@ def aciklama_duzeni(metin: str | None, font: str, ayar: dict | None = None, duze
             y_alt += _alt_satir_yuksekligi(b) + c['alt_satir_arasi']
         return {'satirlar': satirlar, 'boyut': boyut, 'y': ys, 'kutu_h': kutu_h, 'kutular': kutular,
                 'taban': [y + c['pad_y'] - ust_m for y in ys], 'ust': ust, 'alt': alt, 'stil': stil, 'font': font,
+                'stil_tanim': aciklama_stil_tanimi(ayar),
                 'alt_satirlar': alt_satirlar, 'oyun_var': bool(oyun_var), 'alt_son': y_alt - c['alt_satir_arasi']}
     return None
 
@@ -1665,31 +1695,40 @@ def yerlesim(ayar: dict | None = None, duzen: dict = DUZEN, aciklama: dict | Non
                                    'alt_marka': marka_y}}, aciklama)
 
 
-def aciklama_katmani(aciklama: dict, metinler: dict[str, str], duzen: dict = DUZEN):
-    """Açıklamalı klibin TÜM yazılarını (açıklama etiketi, yayıncı adı · oyun, kaynak, marka) tek şeffaf RGBA katmanına
-    çizer (1080x1920, PIL; ffmpeg yazı tipi/drawtext kaçışı gerekmez, Linux'ta da aynı). Etiket ve metin 2x çizilip
-    küçültülür (yumuşak kenar); gölge 1x çizilip bulanıklaştırılır. Stil: A dolu sarı etiket + lacivert yazı,
-    B koyu yarı saydam etiket + sarı çerçeve, beyaz yazı + sarı ad, C zeminsiz: kalın siyah kontur + gölge, beyaz/sarı."""
+def aciklama_katmani(aciklama: dict, metinler: dict[str, str], duzen: dict = DUZEN, bolumler=('aciklama', 'alt')):
+    """Açıklamalı klibin yazılarını (açıklama etiketi, yayıncı adı · oyun, kaynak, marka) şeffaf RGBA katmana çizer
+    (1080x1920, PIL; ffmpeg yazı tipi/drawtext kaçışı gerekmez, Linux'ta da aynı). Etiket ve metin 2x çizilip
+    küçültülür (yumuşak kenar); gölge 1x çizilip bulanıklaştırılır. Görünüm stil tanımından gelir (stiller.json:
+    kutu dolu/yok, kutu/çerçeve/yazı/vurgu rengi, kontur, gölge; alt satır renkleri ve yazı tipi). A/B/C eski sabit
+    görünümle piksel piksel aynıdır (tests/test_klip_stil.py). bolumler: panelden yeniden işlemede açıklama ve alt
+    satırlar ayrı katmanlara çizilir (açıklama yalnız seçilen saniyelerde görünsün)."""
     try:
         from PIL import Image, ImageDraw, ImageFilter, ImageFont
     except ImportError as e:
         raise KlipHatasi('açıklama yazısı için Pillow gerekli: py -m pip install --user pillow') from e
     c = duzen['aciklama']
     W, H, k = duzen['genislik'], duzen['yukseklik'], 2
-    stil, fyol = aciklama['stil'], aciklama['font']
-    beyaz, gri = (255, 255, 255, 255), (204, 204, 204, 255)
-    sari, lacivert = (*MARKA_SARI, 255), (*MARKA_LACIVERT, 255)
+    fyol = aciklama['font']
+    tanim = aciklama.get('stil_tanim') or klip_stil.stil_bul(aciklama['stil'], _stil_belgesi())
+    ta, tl = tanim['aciklama'], tanim['alt']
+    alt_fyol = fyol
+    if tl.get('yazi_tipi') != ta.get('yazi_tipi'):
+        try:
+            alt_fyol = klip_stil.yazi_tipi_yolu(tl['yazi_tipi'], _stil_belgesi())
+        except klip_stil.StilHatasi as e:
+            raise KlipHatasi(str(e)) from e
+    R = klip_stil.renk
     golge = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     ust = Image.new('RGBA', (W * k, H * k), (0, 0, 0, 0))
     dg, du = ImageDraw.Draw(golge), ImageDraw.Draw(ust)
 
-    def font(boyut: int, kat: int = k):
-        return ImageFont.truetype(fyol, boyut * kat)
+    def font(boyut: int, kat: int = k, yol: str = fyol):
+        return ImageFont.truetype(yol, boyut * kat)
 
     def yaz(x: float, taban: float, parca: list, boyut: int, kontur: int, golge_oteleme: int,
-            golge_alfa: int = 190) -> None:
+            golge_alfa: int = 190, yol: str = fyol) -> None:
         """parca = [(metin, renk)] soldan sağa; x = ilk parçanın sol kenarı, taban = taban çizgisi (1x px)."""
-        f1, f2 = font(boyut, 1), font(boyut)
+        f1, f2 = font(boyut, 1, yol), font(boyut, k, yol)
         for metin, renk in parca:
             if kontur or golge_oteleme:
                 dg.text((x, taban + golge_oteleme), metin, font=f1, fill=(0, 0, 0, golge_alfa), anchor='ls',
@@ -1699,41 +1738,43 @@ def aciklama_katmani(aciklama: dict, metinler: dict[str, str], duzen: dict = DUZ
             x += f2.getlength(metin) / k
 
     # -- açıklama etiketleri
+    yazi, vurgu = R(ta['yazi_renk'], 255), (R(ta['vurgu_renk'], 255) if ta.get('vurgu_renk') else None)
     for i, (satir, (x0, y0, x1, y1), taban) in enumerate(zip(aciklama['satirlar'], aciklama['kutular'], aciklama['taban'])):
-        if stil == 'A':
-            dg.rounded_rectangle((x0, y0 + 8, x1, y1 + 8), radius=c['yaricap'], fill=(0, 0, 0, 150))
-            du.rounded_rectangle((x0 * k, y0 * k, x1 * k, y1 * k), radius=c['yaricap'] * k, fill=sari)
-            parca = [(satir, lacivert)]
-        elif stil == 'B':
-            dg.rounded_rectangle((x0, y0 + 8, x1, y1 + 8), radius=c['yaricap'], fill=(0, 0, 0, 150))
-            du.rounded_rectangle((x0 * k, y0 * k, x1 * k, y1 * k), radius=c['yaricap'] * k, fill=(*MARKA_LACIVERT, 214),
-                                 outline=sari, width=3 * k)
-            parca = [(satir, beyaz)]
-        else:
-            parca = [(satir, beyaz)]
-        if stil != 'A' and i == 0:   # ilk kelime (açıklamanın öznesi) sarı
+        if 'aciklama' not in bolumler:
+            break
+        if ta['kutu'] == 'dolu':
+            if ta.get('kutu_golge'):
+                dg.rounded_rectangle((x0, y0 + 8, x1, y1 + 8), radius=c['yaricap'], fill=(0, 0, 0, 150))
+            ek = {'outline': R(ta['cerceve_renk'], 255), 'width': 3 * k} if ta.get('cerceve_renk') else {}
+            du.rounded_rectangle((x0 * k, y0 * k, x1 * k, y1 * k), radius=c['yaricap'] * k,
+                                 fill=R(ta['kutu_renk'], int(ta['kutu_opaklik'])), **ek)
+        parca = [(satir, yazi)]
+        if vurgu and i == 0:   # ilk kelime (açıklamanın öznesi) vurgu renginde
             ilk, _, kalan = satir.partition(' ')
-            parca = [(ilk + ' ', sari)] + ([(kalan, beyaz)] if kalan else [])
-        yaz(x0 + c['pad_x'], taban, parca, aciklama['boyut'], kontur=9 if stil == 'C' else 0,
-            golge_oteleme=8 if stil == 'C' else 0, golge_alfa=215)
+            parca = [(ilk + ' ', vurgu)] + ([(kalan, yazi)] if kalan else [])
+        yaz(x0 + c['pad_x'], taban, parca, aciklama['boyut'], kontur=int(ta['kontur']),
+            golge_oteleme=int(ta['golge']), golge_alfa=215)
 
     # -- altta: yayıncı adı · oyun, kaynak, marka (kontur + gölge, zeminsiz)
     azami = duzen['metin_azami_px']
+    beyaz, gri, sari = R(tl['yazi_renk'], 255), R(tl['soluk_renk'], 255), R(tl['oyun_renk'], 255)
 
     def alt_satir(ad: str, parcalar: list) -> None:
         a = aciklama['alt_satirlar'][ad]
         boyut = a['boyut']
-        while boyut > 20 and sum(font(boyut, 1).getlength(m) for m, _ in parcalar) > azami:
+        while boyut > 20 and sum(font(boyut, 1, alt_fyol).getlength(m) for m, _ in parcalar) > azami:
             boyut -= 2
-        w = sum(font(boyut, 1).getlength(m) for m, _ in parcalar)
-        yaz((W - w) / 2, a['y'] + int(boyut * 1.1), parcalar, boyut, kontur=5, golge_oteleme=4, golge_alfa=170)
+        w = sum(font(boyut, 1, alt_fyol).getlength(m) for m, _ in parcalar)
+        yaz((W - w) / 2, a['y'] + int(boyut * 1.1), parcalar, boyut, kontur=int(tl['kontur']), golge_oteleme=4,
+            golge_alfa=170, yol=alt_fyol)
 
-    ad_parca = [(metinler['ad'], beyaz)]
-    if aciklama['oyun_var'] and metinler.get('oyun'):
-        ad_parca += [('  \u00b7  ', gri), (metinler['oyun'], sari)]
-    alt_satir('ad_oyun', ad_parca)
-    alt_satir('kaynak', [(metinler['kaynak'], beyaz)])
-    alt_satir('marka', [(metinler['marka'], gri)])
+    if 'alt' in bolumler:
+        ad_parca = [(metinler['ad'], beyaz)]
+        if aciklama['oyun_var'] and metinler.get('oyun'):
+            ad_parca += [('  \u00b7  ', gri), (metinler['oyun'], sari)]
+        alt_satir('ad_oyun', ad_parca)
+        alt_satir('kaynak', [(metinler['kaynak'], beyaz)])
+        alt_satir('marka', [(metinler['marka'], gri)])
 
     golge = golge.filter(ImageFilter.GaussianBlur(6))
     ust = ust.resize((W, H), Image.LANCZOS)
@@ -1741,14 +1782,15 @@ def aciklama_katmani(aciklama: dict, metinler: dict[str, str], duzen: dict = DUZ
 
 
 def filtre_yaz(font: str, metinler: dict[str, str], duzen: dict = DUZEN, ayar: dict | None = None,
-               aciklama: dict | None = None) -> str:
-    """filter_complex betiği. Metinler çalışma klasöründe t_<ad>.txt dosyalarından okunur (kaçış derdi yok)."""
+               aciklama: dict | None = None, temiz: bool = False) -> str:
+    """filter_complex betiği. Metinler çalışma klasöründe t_<ad>.txt dosyalarından okunur (kaçış derdi yok).
+    temiz: ikinci çıkış [t] = aynı görüntü yazısız (temiz kesim; panelden yeniden yazı işlemenin kaynağı)."""
     w, h = duzen['genislik'], duzen['yukseklik']
     kucuk_w = w // 4
     kucuk_h = h // 4
     yz = yerlesim(ayar, duzen, aciklama)
     if yz['mod'] == 'kamera':
-        return _kamera_filtresi(font, metinler, duzen, ayar, aciklama, yz)
+        return _kamera_filtresi(font, metinler, duzen, ayar, aciklama, yz, temiz)
     if yz['mod'] == 'serit':
         on = f"scale={w}:-2:flags=lanczos"
     else:
@@ -1766,12 +1808,17 @@ def filtre_yaz(font: str, metinler: dict[str, str], duzen: dict = DUZEN, ayar: d
         f"[b]{on}[fg]",
         f"[bg][fg]overlay=0:{yz['gorsel_y']}[v0]",
     ]
-    return _yazilari_ekle(satirlar, font, metinler, duzen, aciklama, yz)
+    return _yazilari_ekle(satirlar, font, metinler, duzen, aciklama, yz, temiz)
 
 
 def _yazilari_ekle(satirlar: list[str], font: str, metinler: dict[str, str], duzen: dict, aciklama: dict | None,
-                   yz: dict) -> str:
-    """Süzgeç zincirinin sonu: [v0] üstüne yazılar (PNG katmanı ya da drawtext) ve [v] çıkışı."""
+                   yz: dict, temiz: bool = False) -> str:
+    """Süzgeç zincirinin sonu: [v0] üstüne yazılar (PNG katmanı ya da drawtext) ve [v] çıkışı.
+    temiz: [v0] ikiye bölünür, yazısız kopya [t] çıkışına gider (temiz=False'ta süzgeç eskisiyle bayt bayt aynı)."""
+    if temiz:
+        satirlar = [*satirlar, '[v0]split=2[v0y][t0]', '[t0]setsar=1,format=yuv420p[t]']
+        sonuc = _yazilari_ekle(satirlar, font, metinler, duzen, aciklama, yz, False)
+        return sonuc.replace("[v0][1:v:0]overlay", "[v0y][1:v:0]overlay").replace("\n[v0]drawtext", "\n[v0y]drawtext")
     if aciklama:   # tüm yazılar ikinci girdideki PNG katmanında (aciklama_katmani); drawtext yok
         satirlar.append('[v0][1:v:0]overlay=0:0:format=auto,setsar=1,format=yuv420p[v]')
         return ';\n'.join(satirlar) + '\n'
@@ -1795,7 +1842,7 @@ def _kirpma_ifadesi(k: tuple, w: int, h: int) -> str:
 
 
 def _kamera_filtresi(font: str, metinler: dict[str, str], duzen: dict, ayar: dict | None, aciklama: dict | None,
-                     yz: dict) -> str:
+                     yz: dict, temiz: bool = False) -> str:
     """'kamera' düzeni: kaynak üçe bölünür (bulanık arka plan, içerik paneli, kamera paneli)."""
     w, h = duzen['genislik'], duzen['yukseklik']
     plan = (ayar or {}).get('_kamera_plan')
@@ -1811,7 +1858,7 @@ def _kamera_filtresi(font: str, metinler: dict[str, str], duzen: dict, ayar: dic
         f"[bg][ic]overlay=0:{ic['y']}[v1]",
         f"[v1][km]overlay=0:{km['y']}[v0]",
     ]
-    return _yazilari_ekle(satirlar, font, metinler, duzen, aciklama, yz)
+    return _yazilari_ekle(satirlar, font, metinler, duzen, aciklama, yz, temiz)
 
 
 def klip_metinleri(vod: dict, aciklama: dict | None = None, ayar: dict | None = None) -> dict[str, str]:
@@ -1828,8 +1875,16 @@ def klip_metinleri(vod: dict, aciklama: dict | None = None, ayar: dict | None = 
 
 
 def ffmpeg_komutu(ff: str, kaynak: str, bas: float, sure: float, cikti: str, filtre: str,
-                  yerel_hls: bool = False, katman: str | None = None) -> list[str]:
+                  yerel_hls: bool = False, katman: str | None = None, temiz_cikti: str | None = None) -> list[str]:
     # -filter_complex_script ffmpeg 7+'da kalktı, -/filter_complex 6'da yok: süzgeç (~1 KB) argüman olarak verilir.
+    # temiz_cikti: süzgecin [t] çıkışı (yazısız) ilk dosyaya, aynı kodlayıcı ve sesle; yazılı klip her zaman son çıktıdır
+    # (çıkış seçenekleri her çıktıda yinelenir; yerel_hls'te girişlerden sonraki -ss ilk çıktıya aittir).
+    kod = ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p',
+           '-r', str(DUZEN['fps']), '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart']
+    ilk, ek = ('[v]', cikti), []
+    if temiz_cikti:
+        ilk = ('[t]', temiz_cikti)
+        ek = [*(['-ss', f'{bas:.3f}'] if yerel_hls else []), '-t', f'{sure:.3f}', '-map', '[v]', '-map', '0:a:0', *kod, cikti]
     return [ff, '-hide_banner', '-loglevel', 'error', '-y',
             *(['-protocol_whitelist', 'file,http,https,tcp,tls,crypto'] if yerel_hls else []),
             # katman (PNG) kaynağın hemen ardından gelir: yerel_hls'te sonraki -ss çıkış seçeneği kalır, PNG'yi kaydırmaz
@@ -1837,10 +1892,7 @@ def ffmpeg_komutu(ff: str, kaynak: str, bas: float, sure: float, cikti: str, fil
               ['-ss', f'{bas:.3f}', '-i', kaynak, *(['-i', katman] if katman else [])]),
             '-t', f'{sure:.3f}',
             '-filter_complex', filtre.replace('\n', ''),
-            '-map', '[v]', '-map', '0:a:0',
-            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p',
-            '-r', str(DUZEN['fps']), '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-ac', '2',
-            '-movflags', '+faststart', cikti]
+            '-map', ilk[0], '-map', '0:a:0', *kod, ilk[1], *ek]
 
 
 def klip_dogrula(ff: str, mp4: pathlib.Path) -> dict:
@@ -2248,6 +2300,50 @@ def _son_dosya_dogrula(klip: dict, bas: float, sure: float, ayar: dict | None,
     }
 
 
+TEMIZ_SURUM = 1
+TEMIZ_AYAR = ('duzen', 'kadraj_oran', 'klip_aciklama_stil', 'marka_yazi', '_kamera_plan', '_kamera_merkez_x')
+
+
+def temiz_yolu(klip_mp4: pathlib.Path) -> pathlib.Path:
+    """klip-03.mp4 -> klip-03.temiz.mp4 (yazısız kesim; yanında klip-03.temiz.json)."""
+    return klip_mp4.with_name(klip_mp4.stem + '.temiz.mp4')
+
+
+def dosya_sha256(yol: pathlib.Path) -> str:
+    h = hashlib.sha256()
+    with open(yol, 'rb') as f:
+        for parca in iter(lambda: f.read(1 << 20), b''):
+            h.update(parca)
+    return h.hexdigest()
+
+
+def temiz_yan_kaydi(*, metinler: dict, aciklama_metni: str | None, stil: str, ayar_k: dict | None, oyun_var: bool,
+                    olaylar: list | None, alt_pay: int | None, sure_sn: float) -> dict:
+    """Temiz kesimden aynı klibi yeniden yazmak için gereken her şey (model çağırmadan, kaynak video olmadan)."""
+    ayar_k = ayar_k or {}
+    yerlesim_ayar = {k: ayar_k[k] for k in TEMIZ_AYAR if k in ayar_k}
+    json.dumps(yerlesim_ayar)   # serileşmeyen değer varsa burada patlasın (KlipHatasi değil: hata kodda)
+    return {'surum': TEMIZ_SURUM, 'sure_sn': sure_sn,
+            'metinler': {k: metinler.get(k, '') for k in ('ad', 'oyun', 'kaynak', 'marka')},
+            'aciklama': {'metin': aciklama_metni, 'stil': stil, 'oyun_var': oyun_var},
+            'yerlesim_ayar': yerlesim_ayar,
+            'altyazi': {'olaylar': olaylar, 'alt_pay': alt_pay} if olaylar else None}
+
+
+def temiz_kaydet(temiz_mp4: pathlib.Path, klip_mp4: pathlib.Path, kayit: dict) -> pathlib.Path:
+    """Temiz kesimi klibin yanına taşır, yan kaydı (iki dosyanın sha256'sıyla) yazar. Önce video, sonra JSON
+    (JSON varsa video tamdır); JSON geçici dosyadan os.replace ile atomik."""
+    hedef = temiz_yolu(klip_mp4)
+    shutil.move(str(temiz_mp4), str(hedef))
+    kayit = {**kayit, 'temiz_sha256': dosya_sha256(hedef), 'yazili_sha256': dosya_sha256(klip_mp4),
+             'olusturma': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+    yan = hedef.with_suffix('.json')
+    gecici = yan.with_name(yan.name + '.tmp')
+    gecici.write_text(json.dumps(kayit, ensure_ascii=False, indent=1), encoding='utf-8')
+    os.replace(gecici, yan)
+    return hedef
+
+
 def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, ayar: dict | None = None) -> dict:
     """Yalnız klip aralığını HLS'ten çeker ve 1080x1920 H.264+AAC olarak yazar. ayar: duzen, kadraj_oran."""
     kaynak = vod.get('hls') or vod['kaynak']
@@ -2335,7 +2431,7 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
             # (A) oyun adı doğrulaması ve (B) dökümsüz klibin kendi sesinden metin: kesimden önce (yazı videoya yanar).
             vod = klip_zenginlestir(vod, klip, ayar, ff, kaynak, bas-origin if yerel else bas, sure, yerel, tmp_yol)
         aciklama_metni = klip_aciklamasi(klip, ayar)
-        aciklama = aciklama_duzeni(aciklama_metni, aciklama_fontu(), ayar_k, oyun_var=bool(vod.get('oyun')))
+        aciklama = aciklama_duzeni(aciklama_metni, aciklama_fontu(ayar_k), ayar_k, oyun_var=bool(vod.get('oyun')))
         metinler = klip_metinleri(vod, aciklama, ayar)
         for ad, m in metinler.items():
             (tmp_yol / f't_{ad}.txt').write_text(m or ' ', encoding='utf-8')
@@ -2344,6 +2440,7 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
             aciklama_katmani(aciklama, metinler).save(tmp_yol / 'katman.png')
             katman = 'katman.png'
         aligned = False
+        temiz_gecici = tmp_yol / 'temiz-ham.mp4'
 
         def _kes():
             if bas < 0 or bas+sure > vod['sure_sn']+.01:
@@ -2354,7 +2451,8 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
                 except RuntimeError as e:
                     raise KlipHatasi(str(e)) from e
             r = subprocess.run(ffmpeg_komutu(ff, kaynak, bas-origin if yerel else bas, sure, gecici.name,
-                                             filtre_yaz(font, metinler, ayar=ayar_k, aciklama=aciklama), yerel, katman),
+                                             filtre_yaz(font, metinler, ayar=ayar_k, aciklama=aciklama, temiz=True),
+                                             yerel, katman, temiz_cikti=temiz_gecici.name),
                                cwd=tmp, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=1200)
             if r.returncode != 0 or not gecici.exists():
                 raise KlipHatasi(f'ffmpeg başarısız ({r.returncode}): {r.stderr[-800:]}')
@@ -2426,7 +2524,7 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
                 if araliklar_orter(bas, bas+sure, klip.get('_engelli')):
                     raise KlipHatasi('kırpılmış klip daha önce kesilmiş aralıkla örtüşüyor')
                 _kes()
-        kurgu = None
+        kurgu = olaylar = None
         try:
             layout = yerlesim(ayar_k, aciklama=aciklama)
             content = layout.get('paneller', {}).get('icerik')
@@ -2436,7 +2534,15 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
                 # DA-b R2 S1: a visual (no-speech) gag must not be cut by the speech-protecting silence cut.
                 kurgu_ayar['klip_kurgu'] = False
                 klip['neon_inceleme']['kurgu_atlandi'] = 'gorsel_kanit'
+            try:
+                kurgu_ayar['_altyazi_stil'] = aciklama_stil_tanimi(ayar_k)['altyazi']
+            except (KlipHatasi, klip_stil.StilHatasi, KeyError):
+                pass
             kurgu = klip_kurgu.uygula(ff, gecici, tmp_yol/'kurgu.mp4', klip, bas, sure, kurgu_ayar)
+            olaylar = (kurgu or {}).pop('_olaylar', None)
+            if kurgu and temiz_gecici.exists():   # temiz kesim aynı kurguyla (altyazısız); altyazı olaylardan yeniden yazılır
+                klip_kurgu.kes_uygula(ff, temiz_gecici, tmp_yol/'temiz-kurgu.mp4', kurgu['korunan_araliklar'])
+                temiz_gecici = tmp_yol/'temiz-kurgu.mp4'
         except (OSError, RuntimeError, subprocess.SubprocessError) as e:
             raise KlipHatasi(f'klip kurgu: {e}') from e
         if kurgu:
@@ -2445,7 +2551,22 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
             if abs(edited['sure_sn']-beklenen) > .15:
                 raise KlipHatasi('kurgu ses/görüntü süresi kesim haritasına uymuyor')
             gecici = tmp_yol/'kurgu.mp4'
+        temiz_kayit = None
+        try:   # temiz kesim isteğe bağlı: sorun çıkarsa yazılı klip yine teslim edilir, panelde 'yalnız yazılı sürüm var'
+            if not temiz_gecici.exists():
+                raise KlipHatasi('temiz çıktı oluşmadı')
+            temiz_bilgi = klip_dogrula(ff, temiz_gecici)
+            if abs(temiz_bilgi['sure_sn'] - klip_dogrula(ff, gecici)['sure_sn']) <= .15:
+                temiz_kayit = temiz_yan_kaydi(
+                    metinler=metinler, aciklama_metni=aciklama_metni if aciklama else None,
+                    stil=aciklama['stil'] if aciklama else aciklama_stili(ayar_k), ayar_k=ayar_k,
+                    oyun_var=bool(vod.get('oyun')), olaylar=olaylar if kurgu else None,
+                    alt_pay=(kurgu or {}).get('altyazi_alt_pay'), sure_sn=temiz_bilgi['sure_sn'])
+        except KlipHatasi as e:
+            print(f'  temiz kesim yazılmadı: {e}', file=sys.stderr)
         shutil.move(str(gecici), str(hedef))
+        if temiz_kayit is not None:
+            temiz_kaydet(temiz_gecici, hedef, temiz_kayit)
     bilgi = klip_dogrula(ff, hedef)
     if buyuk_mod and isinstance(klip.get('neon_inceleme'), dict):
         # DA-b R2 S1: no longer write-only -> klip_juri.buyuk_model_denetle holds the clip (gecici) when False.
@@ -2704,10 +2825,13 @@ def kes_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict | N
         canli_engel.append((klip['klip_baslangic_sn'], klip['klip_bitis_sn']))
     # Yeni analiz daha az klip verdiyse eski numaralı artıkları sil değil, eski/ klasörüne taşı.
     for artik in sorted(cikti_dizini.glob('klip-*.*')) if cikti_dizini.exists() else []:
-        m = re.match(r'klip-(\d+)\.(mp4|json)$', artik.name)
-        if m and int(m.group(1)) > len(sonuc['klipler']):
+        m = re.match(r'klip-(\d+)(?:\.temiz)?\.(mp4|json)$|klip-(\d+)\.onceki$', artik.name)
+        if m and int(m.group(1) or m.group(3)) > len(sonuc['klipler']):
             (cikti_dizini / 'eski').mkdir(exist_ok=True)
-            artik.replace(cikti_dizini / 'eski' / artik.name)
+            hedef = cikti_dizini / 'eski' / artik.name
+            if artik.is_dir() and hedef.exists():
+                hedef = hedef.with_name(f'{artik.name}-{int(time.time())}')
+            artik.replace(hedef)
     if not engelli_oldu:
         durum_isaretle(dizin, vod['anahtar'], durum=('kesim_hatasi' if not uretilen and sonuc.get('kesimde_elenen') else 'islendi'),
                        yayinci=vod['yayinci'], klip=len(uretilen),
@@ -3050,10 +3174,16 @@ def canli_komutu(ayar: dict, dizin: pathlib.Path, kanal: str | None = None, en_c
 
 # ---------------------------------------------------------------- kısa açıklama: geri doldurma ve yeniden üretim
 
+def yan_dosya_mi(yol: pathlib.Path) -> bool:
+    """Klibin yan dosyası mı (paket değil): yazısız kesim `klip-NN.temiz.*` ve sürüm klasörü `klip-NN.onceki/`."""
+    yol = pathlib.Path(yol)
+    return '.temiz.' in yol.name or any(x.endswith('.onceki') for x in yol.parts[:-1])
+
+
 def paket_yollari(dizin: pathlib.Path, klasor: pathlib.Path | None = None) -> list[pathlib.Path]:
     kok = klasor or (dizin / 'cikti')
     return sorted(y for y in kok.rglob('*.json') if not {'eski', '_kirpma_yedek'} & {x.lower() for x in y.parts}
-                  and not y.name.startswith('_') and y.with_suffix('.mp4').exists())
+                  and not y.name.startswith('_') and not yan_dosya_mi(y) and y.with_suffix('.mp4').exists())
 
 
 def yayinci_kisa_ad(ayar: dict, paket: dict) -> str:

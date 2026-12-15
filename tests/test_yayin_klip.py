@@ -1593,7 +1593,8 @@ class AciklamaKonumTesti(unittest.TestCase):
         self.assertEqual(eksik, [])
 
     def test_stil_dogrulanir(self):
-        self.assertEqual(yk.aciklama_stili({}), yk.ACIKLAMA_STIL_VARSAYILAN)
+        # ayarda yoksa stiller.json'daki kanal varsayılanı (panelin Stiller ekranı 'varsayılan yap')
+        self.assertEqual(yk.aciklama_stili({}), yk.klip_stil.varsayilan('komixi'))
         self.assertEqual(yk.aciklama_stili({'klip_aciklama_stil': 'b'}), 'B')
         with self.assertRaises(yk.KlipHatasi):
             yk.aciklama_stili({'klip_aciklama_stil': 'D'})
@@ -1615,8 +1616,10 @@ class AciklamaAyariVeImzaTesti(unittest.TestCase):
     def test_aciklama_imzaya_girer_ve_degisince_guncel_degil(self):
         a = 'Ferit saçlarını yayında boyatıyor'
         self.assertEqual(yk.duzen_imzasi({}, a)['aciklama'], a)
-        self.assertEqual(yk.duzen_imzasi({}, a)['aciklama_stil'], 'A')
-        self.assertNotEqual(yk.duzen_imzasi({}, a), yk.duzen_imzasi({'klip_aciklama_stil': 'B'}, a))   # stil değişince yeniden üretilir
+        varsayilan = yk.klip_stil.varsayilan('komixi')
+        baska = next(k for k in 'ABC' if k != varsayilan)
+        self.assertEqual(yk.duzen_imzasi({}, a)['aciklama_stil'], varsayilan)
+        self.assertNotEqual(yk.duzen_imzasi({}, a), yk.duzen_imzasi({'klip_aciklama_stil': baska}, a))   # stil değişince yeniden üretilir
         self.assertNotIn('aciklama_stil', yk.duzen_imzasi({'klip_aciklama_stil': 'B'}, None))      # açıklamasızda imza aynı
         self.assertNotEqual(yk.duzen_imzasi({}, a), yk.duzen_imzasi({}, 'Başka cümle burada'))
         self.assertNotEqual(yk.duzen_imzasi({}, a), yk.duzen_imzasi({}, None))
@@ -1639,7 +1642,9 @@ class AciklamaAyariVeImzaTesti(unittest.TestCase):
 
     def test_stil_ayari_dosyadan_yayinci_ayarina_gecer(self):
         ham = json.loads(yk.YAYINCI_DOSYASI.read_text(encoding='utf-8'))
-        self.assertIn(ham['ayar']['klip_aciklama_stil'], yk.ACIKLAMA_STILLERI)
+        # varsayılan stil tek yerde: otomasyon/stiller.json 'varsayilan'; yayıncı dosyasında anahtar varsa onu ezer
+        self.assertNotIn('klip_aciklama_stil', ham['ayar'])
+        self.assertIn(yk.aciklama_stili(yk.ayar_yukle()['ayar']), yk.klip_stil.kimlikler())
         with tempfile.TemporaryDirectory() as t:
             yol = pathlib.Path(t) / 'y.json'
             ham['ayar']['klip_aciklama_stil'] = 'C'

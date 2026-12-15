@@ -198,7 +198,16 @@ def _saat(value):
     return f'{ticks//360000}:{ticks//6000%60:02d}:{ticks//100%60:02d}.{ticks%100:02d}'
 
 
-def ass_yaz(events, alt_pay=955):
+def ass_yaz(events, alt_pay=955, altyazi=None):
+    """Kelime kelime renklenen ASS altyazı. altyazi: stiller.json stilinin 'altyazi' bölümü (yazı tipi, boyut,
+    renk, vurgu rengi, kontur); None = eski sabit görünüm (Arial 56, beyaz + sarı etkin kelime), bayt bayt aynı."""
+    if altyazi:
+        import klip_stil
+        satir, _ = klip_stil.ass_stil_satiri(altyazi, alt_pay)
+        etkin = '{\\c&H' + klip_stil.ass_renk(altyazi['vurgu_renk'])[4:] + '&}'
+        diger = '{\\c&H' + klip_stil.ass_renk(altyazi['renk'])[4:] + '&}'
+    else:
+        satir, etkin, diger = None, r'{\c&H00DFFF&}', r'{\c&HFFFFFF&}'
     header = '''[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -220,10 +229,44 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                     line = w['satir']
                 elif fragments:
                     fragments.append(' ')
-                color = r'{\c&H00DFFF&}' if w is active else r'{\c&HFFFFFF&}'
+                color = etkin if w is active else diger
                 fragments.append(color+w['metin'])
             rows.append(f"Dialogue: 0,{_saat(active['bas'])},{_saat(active['bit'])},Default,,0,0,0,,{''.join(fragments)}")
-    return header.replace('{ALT_PAY}', str(int(alt_pay)))+'\n'.join(rows)+'\n'
+    header = header.replace('{ALT_PAY}', str(int(alt_pay)))
+    if satir:
+        header = re.sub(r'^Style: Default,.*$', lambda _: satir, header, count=1, flags=re.M)
+    return header+'\n'.join(rows)+'\n'
+
+
+def ass_filtresi(ass_adi, altyazi, hedef_klasor):
+    """ffmpeg ass süzgeci; depodaki yazı tipiyse hedef klasöre _yazi/ altına kopyalanır (libass fontsdir)."""
+    if altyazi:
+        import shutil
+        import klip_stil
+        _, font = klip_stil.ass_stil_satiri(altyazi, 955)
+        if font:
+            d = pathlib.Path(hedef_klasor) / '_yazi'
+            d.mkdir(exist_ok=True)
+            shutil.copyfile(font, d / pathlib.Path(font).name)
+            return f'ass={ass_adi}:fontsdir=_yazi'
+    return f'ass={ass_adi}'
+
+
+def kes_uygula(ff, source, target, keep, timeout=1200):
+    """Altyazısız aynı kurgu: korunan aralıkları birleştirir (temiz kesim, panelden yeniden işleme kaynağı)."""
+    parts, inputs = [], []
+    for i, (a, b) in enumerate(keep):
+        parts.extend([f'[0:v]trim=start={a:.6f}:end={b:.6f},setpts=PTS-STARTPTS[v{i}]',
+                      f'[0:a]atrim=start={a:.6f}:end={b:.6f},asetpts=PTS-STARTPTS[a{i}]'])
+        inputs.append(f'[v{i}][a{i}]')
+    parts.append(''.join(inputs)+f'concat=n={len(keep)}:v=1:a=1[v][a]')
+    r = subprocess.run([ff, '-hide_banner', '-nostdin', '-loglevel', 'error', '-y', '-i', str(source),
+                        '-filter_complex', ';'.join(parts), '-map', '[v]', '-map', '[a]',
+                        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p',
+                        '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', str(target)],
+                       capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=timeout)
+    if r.returncode or not pathlib.Path(target).exists():
+        raise RuntimeError('temiz kurgu render başarısız: '+r.stderr[-800:])
 
 
 def uygula(ff, source, target, clip, bas, sure, ayar=None):
@@ -253,7 +296,8 @@ def uygula(ff, source, target, clip, bas, sure, ayar=None):
         return None
     ass = pathlib.Path(target).with_suffix('.ass')
     alt_pay = max(200, min(1600, int(cfg.get('_altyazi_alt_pay', 955))))
-    ass.write_text(ass_yaz(events, alt_pay), encoding='utf-8-sig')
+    altyazi = cfg.get('_altyazi_stil')
+    ass.write_text(ass_yaz(events, alt_pay, altyazi), encoding='utf-8-sig')
     parts, inputs = [], []
     for i, (a, b) in enumerate(keep):
         parts.extend([f'[0:v]trim=start={a:.6f}:end={b:.6f},setpts=PTS-STARTPTS[v{i}]',
@@ -261,7 +305,7 @@ def uygula(ff, source, target, clip, bas, sure, ayar=None):
         inputs.append(f'[v{i}][a{i}]')
     parts.append(''.join(inputs)+f'concat=n={len(keep)}:v=1:a=1[v][a]')
     # cwd avoids escaping Windows drive letters in libass filter paths.
-    parts.append(f'[v]ass={ass.name}[out]')
+    parts.append(f'[v]{ass_filtresi(ass.name, altyazi, pathlib.Path(target).parent)}[out]')
     r = subprocess.run([ff, '-hide_banner', '-nostdin', '-loglevel', 'error', '-y', '-i', str(source),
                         '-filter_complex', ';'.join(parts), '-map', '[out]', '-map', '[a]',
                         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p',
@@ -274,4 +318,5 @@ def uygula(ff, source, target, clip, bas, sure, ayar=None):
             'korunan_araliklar': [[round(a, 4), round(b, 4)] for a, b in keep],
             'cikarilan_sn': round(sure-sum(b-a for a, b in keep), 4),
             'altyazi_olay': len(events), 'altyazi_kelime': sum(len(e['kelimeler']) for e in events),
-            'altyazi_boyut': 56, 'altyazi_azami_satir': 2, 'altyazi_alt_pay': alt_pay}
+            'altyazi_boyut': int((altyazi or {}).get('boyut', 56)), 'altyazi_azami_satir': 2, 'altyazi_alt_pay': alt_pay,
+            '_olaylar': events}

@@ -799,9 +799,9 @@ def paket_dosyalari(dizin: pathlib.Path, ayar: dict) -> tuple[list[pathlib.Path]
     oneks = tuple(ayar.get('paket_klasor_haric') or ())
     for klasor in sorted(p for p in kok.iterdir() if p.is_dir()):
         if oneks and klasor.name.startswith(oneks):
-            haric += len({y for d in PAKET_DESENLERI for y in klasor.glob(d)})
+            haric += len({y for d in PAKET_DESENLERI for y in klasor.glob(d) if '.temiz.' not in y.name})
             continue
-        dosyalar += sorted({y for d in PAKET_DESENLERI for y in klasor.glob(d)})
+        dosyalar += sorted({y for d in PAKET_DESENLERI for y in klasor.glob(d) if '.temiz.' not in y.name})
     return dosyalar, haric
 
 
