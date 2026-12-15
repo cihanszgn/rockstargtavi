@@ -103,3 +103,41 @@ def test_kuru_mod_telegram_gondermez(capsys):
     out = capsys.readouterr().out
     assert "Komixi YT Shorts" in out
     assert "CTRL IG Kartlar" in out
+
+
+def test_da5_ve_da8_katman_tavanlari_ve_engelli_bekliyor_vod_gorunur(tmp_path, monkeypatch):
+    """DA items 5 & 8: gunluk_ozet prints per-tier usage/ceiling (e.g. komixi 4/58) and engelli_bekliyor VODs."""
+    monkeypatch.setenv("KOTA_DURUMU_YOLU", str(tmp_path / "bos.json"))
+    simdi = datetime.datetime(2026, 12, 15, 16, 0, tzinfo=go.IST_TZ)
+    for i in range(4):
+        bm._butce_kontrol_ve_ayir("neon", "komixi", veri_dizin=tmp_path, ayar=_temel_ayar()["buyuk_model"],
+                                  simdi=simdi.timestamp(), tuket=True)
+    yayin_durum = {
+        "vod": {
+            "kick:vod999": {
+                "durum": "engelli_bekliyor",
+                "yayinci": "Eray",
+                "en_erken_sifirlama": "2026-12-16 09:00",
+                "engelli_nedeni": "Neon kota dolu",
+            }
+        }
+    }
+    ozet = go.ozet_hesapla(
+        simdi=simdi,
+        alarm_saat=18,
+        veri_dizin=tmp_path,
+        gonderilenler={},
+        klipler={"ogeler": {}},
+        videolar={"videolar": {}},
+        icerik={"haberler": []},
+        ayarlar=_temel_ayar(),
+        yayin_durum=yayin_durum,
+    )
+    assert ozet["butce"]["oncelikler"]["komixi"]["neon"] == 4
+    assert ozet["butce"]["oncelikler"]["komixi"]["neon_tavan"] == 58
+    assert len(ozet["engelli_vodlar"]) == 1
+    metin = go.ozet_metni(ozet)
+    assert "komixi 4/58" in metin
+    assert "voice 0/90" in metin
+    assert "Engelli bekleyen VOD (1): Eray (sıfırlanma: 2026-12-16 09:00)" in metin
+

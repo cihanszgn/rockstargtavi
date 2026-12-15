@@ -998,11 +998,20 @@ class PanelDuzenleme(KlipYayinTemel):
         kod, _, _ = self.istek("POST", "/api/metin-kaydet", baslik={"Content-Type": "text/plain"}, ham=b"{}")
         self.assertEqual(kod, 415)
 
+    def _asiri_govde_reddi(self, yol, veri):
+        try:
+            kod = self.istek("POST", yol, veri)[0]
+        except (ConnectionAbortedError, ConnectionResetError, BrokenPipeError, http.client.RemoteDisconnected):
+            # Sunucu Content-Length sınırını aşınca 400 yazıp gövdeyi okumadan bağlantıyı kapatır;
+            # Windows TCP yığını bu durumda gövde yazarken WinError 10053/10054 verebilir.
+            return
+        self.assertEqual(kod, 400, yol)
+
     def test_govde_sinirlari_ve_gecersiz_numara(self):
-        self.assertEqual(self.istek("POST", "/api/metin-sifirla", {"no": "1", "x": "y" * 5000})[0], 400)
-        self.assertEqual(self.istek("POST", "/api/kaldir", {"no": "1", "x": "y" * 5000})[0], 400)
-        self.assertEqual(self.istek("POST", "/api/kesim", {"no": "1", "x": "y" * 20000})[0], 400)
-        self.assertEqual(self.istek("POST", "/api/metin-kaydet", {"no": "1", "x": "y" * 140000})[0], 400)
+        self._asiri_govde_reddi("/api/metin-sifirla", {"no": "1", "x": "y" * 5000})
+        self._asiri_govde_reddi("/api/kaldir", {"no": "1", "x": "y" * 5000})
+        self._asiri_govde_reddi("/api/kesim", {"no": "1", "x": "y" * 20000})
+        self._asiri_govde_reddi("/api/metin-kaydet", {"no": "1", "x": "y" * 140000})
         for yol in ("/api/metin-kaydet", "/api/metin-sifirla", "/api/kesim", "/api/kucuk-resim", "/api/kaldir"):
             for no in ("../x", "abc", None, 1, "99"):
                 self.assertEqual(self.post(yol, {"no": no})[0], 409, (yol, no))

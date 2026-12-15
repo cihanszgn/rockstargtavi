@@ -1359,43 +1359,99 @@ NEON_VOD_SEMA = {
 
 
 def _zirve_proxy_cikar(vod, pencere_bas, pencere_bit, hedef, ff, zaman_asimi=180):
-    """DA 4: Sohbet/kahkaha zirvesi +-60 sn için ucuz 360p 1 fps + mono AAC proxy çıkarır."""
+    """DA 4: Sohbet/kahkaha zirvesi +-60 sn için ucuz 360p 1 fps + mono AAC proxy çıkarır (Kick HLS ve YouTube)."""
     kaynak = vod.get('hls') or vod.get('kaynak')
     if not kaynak or not ff:
         return None
-    sure = max(5.0, min(140.0, float(pencere_bit) - float(pencere_bas)))
-    cmd = [
-        ff, '-hide_banner', '-loglevel', 'error', '-y',
-        '-ss', f'{max(0.0, float(pencere_bas)):.2f}',
-        '-i', str(kaynak),
-        '-t', f'{sure:.2f}',
-        '-map', '0:v:0?', '-map', '0:a:0?',
-        '-vf', 'fps=1,scale=-2:360,scale=trunc(iw/2)*2:trunc(ih/2)*2',
-        '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '32', '-pix_fmt', 'yuv420p',
-        '-ac', '1', '-ar', '24000', '-c:a', 'aac', '-b:a', '48k',
-        '-movflags', '+faststart',
-        str(hedef),
-    ]
-    try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=zaman_asimi,
-                           creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0) if os.name == 'nt' else 0)
+    p_bas = max(0.0, float(pencere_bas))
+    p_bit = max(p_bas + 5.0, float(pencere_bit))
+    sure = max(5.0, min(140.0, p_bit - p_bas))
+    p_bit = p_bas + sure
+    flags = getattr(subprocess, 'CREATE_NO_WINDOW', 0) if os.name == 'nt' else 0
+
+    def _kodla(girdi, ss_sn):
+        cmd = [ff, '-hide_banner', '-loglevel', 'error', '-y']
+        if ss_sn is not None:
+            cmd.extend(['-ss', f'{ss_sn:.2f}'])
+        cmd.extend([
+            '-i', str(girdi),
+            '-t', f'{sure:.2f}',
+            '-map', '0:v:0?', '-map', '0:a:0?',
+            '-vf', 'fps=1,scale=-2:360,scale=trunc(iw/2)*2:trunc(ih/2)*2',
+            '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '32', '-pix_fmt', 'yuv420p',
+            '-ac', '1', '-ar', '24000', '-c:a', 'aac', '-b:a', '48k',
+            '-movflags', '+faststart',
+            str(hedef),
+        ])
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=zaman_asimi, creationflags=flags)
         return hedef if r.returncode == 0 and pathlib.Path(hedef).is_file() and pathlib.Path(hedef).stat().st_size > 1024 else None
-    except (OSError, subprocess.SubprocessError):
+
+    try:
+        if vod.get('platform') == 'youtube' and not vod.get('hls'):
+            import klip_youtube
+            with tempfile.TemporaryDirectory(prefix='yt-zirve-') as ytd:
+                ham_yt = pathlib.Path(ytd) / 'pencere.mkv'
+                medya, _ = klip_youtube.bolum_indir(vod, p_bas, p_bit, ham_yt, ff)
+                return _kodla(medya, None)
+        return _kodla(kaynak, p_bas)
+    except (OSError, RuntimeError, ValueError, subprocess.SubprocessError):
         return None
 
 
-def _neon_vod_cevaplari_cevir(anlar, vod_sure, cfg, kaynak_etiketi='neon_vod'):
+def _aralikta_konusma_var(cumleler, bas: float, bit: float) -> bool:
+    """[bas, bit] aralığıyla örtüşen en az bir boş olmayan döküm cümlesi var mı?"""
+    for s in cumleler or []:
+        if not isinstance(s, dict):
+            continue
+        if not str(s.get('metin') or '').strip():
+            continue
+        try:
+            sb, st = float(s['bas']), float(s['bit'])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if sb < bit and st > bas:
+            return True
+    return False
+
+
+def _neon_vod_cevaplari_cevir(
+    anlar,
+    vod_sure,
+    cfg,
+    kaynak_etiketi='neon_vod',
+    *,
+    ofset_sn: float = 0.0,
+    pencere_aralik: tuple[float, float] | None = None,
+    cumleler=None,
+):
     out = []
+    vs = float(vod_sure)
+    min_sn, max_sn = (float(pencere_aralik[0]), float(pencere_aralik[1])) if pencere_aralik is not None else (0.0, vs)
     for a in anlar or []:
         if not isinstance(a, dict):
             continue
         try:
-            bas = max(0.0, float(a['bas_sn']))
-            bit = min(float(vod_sure), float(a['bit_sn']))
+            ham_bas = float(a['bas_sn'])
+            ham_bit = float(a['bit_sn'])
             puan = float(a['puan'])
         except (KeyError, TypeError, ValueError):
             continue
+        if not (math.isfinite(ham_bas) and math.isfinite(ham_bit) and math.isfinite(puan)):
+            continue
+        if ham_bas < -0.5 or ham_bit <= ham_bas:
+            continue
+        bas = ham_bas + float(ofset_sn)
+        bit = ham_bit + float(ofset_sn)
+        # Sınır dışı (ör. mutlak/göreli karışmış veya pencere dışı) adayları sessizce kırpmak yerine reddet.
+        if bas < min_sn - 0.5 or bit > max_sn + 0.5 or bas < -0.5 or bit > vs + 0.5:
+            continue
+        bas = max(min_sn, min(vs, bas))
+        bit = max(bas, min(max_sn, vs, bit))
         if bit <= bas + 4.0 or not 0 <= puan <= 10:
+            continue
+        gorsel = bool(a.get('gorsel_komedi', False))
+        # Konuşma adayında [bas, bit] aralığında en az bir döküm cümlesi bulunmak zorunda.
+        if not gorsel and cumleler is not None and not _aralikta_konusma_var(cumleler, bas, bit):
             continue
         kisa = kisa_aciklama_dogrula(a.get('kisa_aciklama'), cfg) if a.get('kisa_aciklama') else None
         baslik = re.sub(r'\s+', ' ', str(a.get('baslik') or '')).strip()[:90]
@@ -1407,7 +1463,7 @@ def _neon_vod_cevaplari_cevir(anlar, vod_sure, cfg, kaynak_etiketi='neon_vod'):
             'bit_sn': round(bit, 2),
             'puan': puan,
             'anlasilir': bool(a.get('anlasilir', True)),
-            'gorsel_komedi': bool(a.get('gorsel_komedi', False)),
+            'gorsel_komedi': gorsel,
             'gerekce': str(a.get('gerekce') or '').strip()[:300],
             'baslik': baslik,
             'kisa_aciklama': kisa,
@@ -1427,8 +1483,25 @@ def _neon_vod_cevaplari_cevir(anlar, vod_sure, cfg, kaynak_etiketi='neon_vod'):
     return out
 
 
-def neon_vod_tara(vod, sentences, adaylar, dizin, cfg, ff, *, ses=None, cagir_metin=None, cagir_izle=None):
-    """Tek büyük-model VOD taraması (Neon 1M bağlam) + DA 4: sohbet/kahkaha zirvelerinin +-60 sn proxy incelemesi."""
+def neon_vod_tara(
+    vod,
+    sentences,
+    adaylar,
+    dizin,
+    cfg,
+    ff,
+    *,
+    ses=None,
+    canli: bool = False,
+    cagir_metin=None,
+    cagir_izle=None,
+):
+    """Tek büyük-model VOD taraması (Neon 1M bağlam) + DA 4: sohbet/kahkaha zirvelerinin +-60 sn proxy incelemesi.
+
+    Canlı turlarda (`canli=True`) büyüyen dökümü her tur yeniden taramamak için atlanır (DA 4 / bütçe koruması).
+    """
+    if canli:
+        return [], {'olcum': [], 'parca_sayisi': 0, 'atlandi': 'canli_tur'}
     import buyuk_model as bm
     ad = cfg.get('kisa_ad') or vod.get('yayinci') or 'Yayıncı'
     satirlar = [f"[{s['bas']:.1f}-{s['bit']:.1f}] {s['metin']}" for s in sentences]
@@ -1464,7 +1537,15 @@ def neon_vod_tara(vod, sentences, adaylar, dizin, cfg, ff, *, ses=None, cagir_me
                else bm.neon_metin(istem, NEON_VOD_SEMA, rol='komixi_vod_tara', oncelik='komixi', yedek_izin=True))
         olcum.append({'model': res.get('model', bm.NEON_MODEL), 'sure_sn': res.get('sure_sn', 0),
                       'ok': True, 'onbellek': bool(res.get('onbellek')), 'tur': 'vod_dokum'})
-        judged.extend(_neon_vod_cevaplari_cevir((res.get('veri') or {}).get('anlar'), vod['sure_sn'], cfg, 'neon_vod'))
+        judged.extend(_neon_vod_cevaplari_cevir(
+            (res.get('veri') or {}).get('anlar'),
+            vod['sure_sn'],
+            cfg,
+            'neon_vod',
+            ofset_sn=0.0,
+            pencere_aralik=(0.0, float(vod['sure_sn'])),
+            cumleler=sentences,
+        ))
 
     # DA 4: Sohbet/kahkaha zirve pencerelerinde (+-60 sn) konuşmasız komik anlar için 360p 1 fps + ses proxy incelemesi.
     if cfg.get('konusma_zirve_proxy', True) and adaylar and (cagir_izle is not None or (vod.get('hls') or vod.get('kaynak'))):
@@ -1474,6 +1555,9 @@ def neon_vod_tara(vod, sentences, adaylar, dizin, cfg, ff, *, ses=None, cagir_me
                 z_sn = float(zk['zirve_sn'])
                 p_bas = max(0.0, z_sn - 60.0)
                 p_bit = min(float(vod['sure_sn']), z_sn + 60.0)
+                proxy_sure = round(p_bit - p_bas, 1)
+                if proxy_sure < 5.0:
+                    continue
                 proxy_yol = (
                     pathlib.Path(td) / f'zirve-{zi}.mp4'
                     if cagir_izle is not None
@@ -1485,10 +1569,12 @@ def neon_vod_tara(vod, sentences, adaylar, dizin, cfg, ff, *, ses=None, cagir_me
                     proxy_yol.write_bytes(b'proxy')
                 z_istem = (
                     f'Watch and listen to this low-fps proxy around a chat/laughter peak for streamer "{ad}" '
-                    f'(proxy t=0 corresponds to VOD source second {p_bas:.1f}, duration {p_bit - p_bas:.1f}s).\n'
+                    f'(proxy duration {proxy_sure:.1f}s, from t=0.0 to t={proxy_sure:.1f}).\n'
                     'Specifically look for NON-SPEECH funny moments (visual fails, jump scares, laughs, reactions, comedic silence) '
-                    'that a text-only transcript would miss! Return timestamps in ABSOLUTE VOD seconds '
-                    f'(between {p_bas:.1f} and {p_bit:.1f}), with gorsel_komedi=true for non-speech comedy.'
+                    'that a text-only transcript would miss!\n'
+                    f'IMPORTANT: Return bas_sn and bit_sn in PROXY-RELATIVE seconds ONLY (between 0.0 and {proxy_sure:.1f}). '
+                    'Do NOT add any VOD offset yourself; the caller adds the VOD start offset in code. '
+                    'Set gorsel_komedi=true for non-speech comedy.'
                 )
                 try:
                     z_res = (
@@ -1499,7 +1585,15 @@ def neon_vod_tara(vod, sentences, adaylar, dizin, cfg, ff, *, ses=None, cagir_me
                     )
                     olcum.append({'model': z_res.get('model', bm.NEON_MODEL), 'sure_sn': z_res.get('sure_sn', 0),
                                   'ok': True, 'onbellek': bool(z_res.get('onbellek')), 'tur': 'zirve_proxy'})
-                    judged.extend(_neon_vod_cevaplari_cevir((z_res.get('veri') or {}).get('anlar'), vod['sure_sn'], cfg, 'neon_zirve_proxy'))
+                    judged.extend(_neon_vod_cevaplari_cevir(
+                        (z_res.get('veri') or {}).get('anlar'),
+                        vod['sure_sn'],
+                        cfg,
+                        'neon_zirve_proxy',
+                        ofset_sn=p_bas,
+                        pencere_aralik=(p_bas, p_bit),
+                        cumleler=sentences,
+                    ))
                 except bm.BuyukModelEngelli:
                     raise
                 except (OSError, RuntimeError, ValueError):
@@ -1550,8 +1644,9 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
                 buyuk_mod = _bm.komixi_etkin_mi()
             except ImportError:
                 buyuk_mod = False
-        if buyuk_mod and model is None:
-            judged, vod_rapor = neon_vod_tara(vod, sentences, adaylar, dizin, cfg, ff, ses=ses)
+        buyuk_vod_tarandi = bool(buyuk_mod and model is None and not canli)
+        if buyuk_vod_tarandi:
+            judged, vod_rapor = neon_vod_tara(vod, sentences, adaylar, dizin, cfg, ff, ses=ses, canli=canli)
             valid_count = len(judged)
             covered = [(0, vod['sure_sn'])]
             report['tarama_anlari'] = [a for _, a in judged]
@@ -1647,7 +1742,7 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
                 if not answer['anlasilir'] or answer['puan'] < cfg['konusma_min_puan']:
                     report['kararlar'].append({**decision, 'sonuc': 'içerik vetosu', 'yargi': answer})
                     continue
-                if cfg['konusma_kaynak_denetimi'] and not (buyuk_mod and model is None):
+                if cfg['konusma_kaynak_denetimi'] and not buyuk_vod_tarandi:
                     check = checks[str(i)]
                     if not check['onay']:
                         report['kararlar'].append({**decision, 'sonuc': 'kaynak vetosu', 'yargi': answer, 'denetim': check})

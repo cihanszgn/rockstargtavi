@@ -236,6 +236,9 @@ def tara(ayar, dizin, yayinci_filtresi=None, hepsi=False, simdi=None, getir=bilg
                         if yk.islendi_mi(durum, f'youtube:{vid}') and not hepsi:
                             reason = 'islenmis'
                             result['atlanan_islenmis'].append(f'youtube:{vid}')
+                        elif yk.engelli_bekliyor_mu(durum, f'youtube:{vid}', simdi) and not hepsi:
+                            reason = 'engelli_bekliyor'
+                            result['atlanan_islenmis'].append(f'youtube:{vid}')
                         else:
                             try:
                                 info = getir(f'https://www.youtube.com/watch?v={vid}')

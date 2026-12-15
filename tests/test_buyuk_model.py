@@ -307,3 +307,142 @@ def test_gemini_cli_kisa_prompt_devnull_stdin_ve_uzun_prompt_medya_p_de(tmp_path
     assert "@girdi_0.jpg" in calls[0][0][-1]
     assert "input" in calls[1][1] and len(calls[1][1]["input"]) == 7000
     assert "@girdi_0.jpg" in calls[1][0][-1]
+
+
+def test_da4_katman_taban_rezervi_komixiyi_ac_birakmaz(tmp_path, monkeypatch):
+    """DA item 4: news (0.80 ceiling) cannot consume komixi (0.25 floor=22) or voice (0.10 floor=9)."""
+    monkeypatch.setenv("KOTA_DURUMU_YOLU", str(tmp_path / "bos.json"))
+    ayar = {"neon_gunluk_tavan": 90, "astra_gunluk_tavan": 60}
+    ts = datetime.datetime(2026, 12, 15, 12, 0).timestamp()
+
+    def sahte(**kw):
+        return '{"ok": true, "puan": 7}', {}
+
+    news_ok = 0
+    for i in range(75):
+        try:
+            bm.neon_metin(f"n{i}", SCHEMA_SIMPLE, oncelik="news", yedek_izin=False, onbellek=False,
+                          ayar=ayar, veri_dizin=tmp_path, simdi=ts, calistirici=sahte, retry_bekle_sn=0)
+            news_ok += 1
+        except bm.BuyukModelButceDoldu:
+            break
+    # 90 total - 9 (voice floor) - 22 (komixi floor) = 59 max for news before others spend
+    assert news_ok == 59
+
+    komixi_ok = 0
+    for i in range(30):
+        try:
+            bm.neon_metin(f"k{i}", SCHEMA_SIMPLE, oncelik="komixi", yedek_izin=False, onbellek=False,
+                          ayar=ayar, veri_dizin=tmp_path, simdi=ts, calistirici=sahte, retry_bekle_sn=0)
+            komixi_ok += 1
+        except bm.BuyukModelButceDoldu:
+            break
+    assert komixi_ok == 22
+
+    voice_ok = 0
+    for i in range(15):
+        try:
+            bm.neon_metin(f"v{i}", SCHEMA_SIMPLE, oncelik="voice", yedek_izin=False, onbellek=False,
+                          ayar=ayar, veri_dizin=tmp_path, simdi=ts, calistirici=sahte, retry_bekle_sn=0)
+            voice_ok += 1
+        except bm.BuyukModelButceDoldu:
+            break
+    assert voice_ok == 9
+    assert bm.butce_ozeti(veri_dizin=tmp_path, ayar=ayar, simdi=ts)["toplam"]["neon"] == 90
+
+
+def test_da7a_dosya_kilidi_zaman_asimi_butce_doldu_verir(tmp_path, monkeypatch):
+    """DA item 7(a): lock timeout fails closed with BuyukModelButceDoldu instead of yielding unlocked."""
+    monkeypatch.setenv("KOTA_DURUMU_YOLU", str(tmp_path / "bos.json"))
+    monkeypatch.setattr(bm, "KILIT_BEKLE_SN", 0.08)
+    kilit = tmp_path / "butce.lock"
+    kilit.write_text("99999\n", encoding="utf-8")
+
+    with pytest.raises(bm.BuyukModelButceDoldu):
+        bm.neon_metin(
+            "kilitli", SCHEMA_SIMPLE, yedek_izin=False, onbellek=False,
+            veri_dizin=tmp_path, calistirici=lambda **kw: ('{"ok": true, "puan": 5}', {}),
+            retry_bekle_sn=0,
+        )
+
+
+def test_da7b_bozuk_butce_json_sifir_sayilmaz_kapali_guvenli(tmp_path, monkeypatch):
+    """DA item 7(b): corrupt butce.json raises BuyukModelButceDoldu; missing ledger on new day starts at 0."""
+    monkeypatch.setenv("KOTA_DURUMU_YOLU", str(tmp_path / "bos.json"))
+    (tmp_path / "butce.json").write_text("{bozuk json", encoding="utf-8")
+
+    with pytest.raises(bm.BuyukModelButceDoldu):
+        bm.neon_metin(
+            "bozuk", SCHEMA_SIMPLE, yedek_izin=False, onbellek=False,
+            veri_dizin=tmp_path, calistirici=lambda **kw: ('{"ok": true, "puan": 5}', {}),
+            retry_bekle_sn=0,
+        )
+    oz = bm.butce_ozeti(veri_dizin=tmp_path)
+    assert oz["bozuk"] is True
+
+
+def test_da7c_paralel_cagrilar_tavan_asmaz(tmp_path, monkeypatch):
+    """DA item 7(c): concurrent calls reserve budget under lock BEFORE CLI call -> zero overshoot."""
+    import concurrent.futures
+    import time as _time
+
+    monkeypatch.setenv("KOTA_DURUMU_YOLU", str(tmp_path / "bos.json"))
+    ayar = {"neon_gunluk_tavan": 3, "astra_gunluk_tavan": 3,
+            "oncelik_tabanlari": {"voice": 0.0, "news": 0.0, "komixi": 0.0, "backfill": 0.0}}
+    ts = datetime.datetime(2026, 12, 15, 12, 0).timestamp()
+
+    def yavas_cagir(**kw):
+        _time.sleep(0.05)
+        return '{"ok": true, "puan": 7}', {}
+
+    def bir_is(i):
+        try:
+            bm.neon_metin(f"p{i}", SCHEMA_SIMPLE, oncelik="voice", yedek_izin=False, onbellek=False,
+                          ayar=ayar, veri_dizin=tmp_path, simdi=ts, calistirici=yavas_cagir, retry_bekle_sn=0)
+            return "ok"
+        except bm.BuyukModelButceDoldu:
+            return "doldu"
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+        sonuclar = list(ex.map(bir_is, range(6)))
+
+    assert sonuclar.count("ok") == 3
+    assert sonuclar.count("doldu") == 3
+    assert bm.butce_ozeti(veri_dizin=tmp_path, ayar=ayar, simdi=ts)["toplam"]["neon"] == 3
+
+
+def test_da7d_basarisiz_zaman_asimi_ve_tekrar_denemeler_sayilir_on_hata_iade(tmp_path, monkeypatch):
+    """DA item 7(d): every subprocess attempt (retries, failures, timeouts) is counted; pre-send failures refund."""
+    monkeypatch.setenv("KOTA_DURUMU_YOLU", str(tmp_path / "bos.json"))
+    ayar = {"neon_gunluk_tavan": 20, "astra_gunluk_tavan": 10}
+    ts = datetime.datetime(2026, 12, 15, 12, 0).timestamp()
+
+    # 1. Transient 503 + retry success = 2 counted calls
+    n1 = {"c": 0}
+    def flakey(**kw):
+        n1["c"] += 1
+        if n1["c"] == 1:
+            raise bm.BuyukModelHatasi("HTTP 503 Service Unavailable")
+        return '{"ok": true, "puan": 6}', {}
+
+    bm.neon_metin("retry1", SCHEMA_SIMPLE, oncelik="voice", yedek_izin=False, onbellek=False,
+                  ayar=ayar, veri_dizin=tmp_path, simdi=ts, calistirici=flakey, retry_bekle_sn=0)
+    assert bm.butce_ozeti(veri_dizin=tmp_path, ayar=ayar, simdi=ts)["toplam"]["neon"] == 2
+
+    # 2. Timeout twice -> fails and BOTH attempts stay counted (+2 -> 4)
+    def timeout_fn(**kw):
+        raise bm.subprocess.TimeoutExpired(cmd=["gemini"], timeout=1)
+
+    with pytest.raises(bm.BuyukModelEngelli):
+        bm.neon_metin("to1", SCHEMA_SIMPLE, oncelik="voice", yedek_izin=False, onbellek=False,
+                      ayar=ayar, veri_dizin=tmp_path, simdi=ts, calistirici=timeout_fn, retry_bekle_sn=0)
+    assert bm.butce_ozeti(veri_dizin=tmp_path, ayar=ayar, simdi=ts)["toplam"]["neon"] == 4
+
+    # 3. Pre-send failure (missing media file before subprocess) -> refunded (stays 4)
+    with pytest.raises(bm.BuyukModelEngelli):
+        bm.neon_izle(
+            tmp_path / "olmayan.mp4", "izle", SCHEMA_SIMPLE,
+            oncelik="voice", onbellek=False, ayar=ayar, veri_dizin=tmp_path, simdi=ts, retry_bekle_sn=0,
+        )
+    assert bm.butce_ozeti(veri_dizin=tmp_path, ayar=ayar, simdi=ts)["toplam"]["neon"] == 4
+

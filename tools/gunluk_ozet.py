@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import os
 import pathlib
 import sys
 from typing import Any
@@ -69,11 +70,13 @@ def ozet_hesapla(
     simdi: datetime.datetime | None = None,
     alarm_saat: int = VARSAYILAN_ALARM_SAAT,
     veri_dizin: pathlib.Path | None = None,
+    yayin_dizin: pathlib.Path | None = None,
     gonderilenler: dict[str, Any] | None = None,
     klipler: dict[str, Any] | None = None,
     videolar: dict[str, Any] | None = None,
     icerik: dict[str, Any] | list[Any] | None = None,
     ayarlar: dict[str, Any] | None = None,
+    yayin_durum: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build structured daily summary across all 4 channels + big-model budget/blocked status."""
     now_ist = (simdi.astimezone(IST_TZ) if simdi and simdi.tzinfo else
@@ -170,11 +173,25 @@ def ozet_hesapla(
         if g_anahtar not in gond:
             kart_bekleyen += 1
 
-    # 3. Büyük model bütçe ve engelli durumu
+    # 3. Büyük model bütçe, katman tavanları ve engelli durumu (+ engelli_bekliyor VOD'lar)
     vd = veri_dizin or bm.veri_dizini()
     butce = bm.butce_ozeti(veri_dizin=vd, ayar=bm.buyuk_model_ayari(ayar), simdi=now_ist.timestamp())
     engelli = bm.engelli_oku(vd)
     aktif_engelli = engelli if (isinstance(engelli, dict) and engelli.get("tarih_ist") == gun) else None
+
+    if yayin_durum is None:
+        yd = yayin_dizin or pathlib.Path(os.environ.get("YAYIN_KLIP_DIZIN", r"C:\Cihan.Ai\.scratch\yayin-klip"))
+        yayin_durum = _json_oku(yd / "durum.json", {})
+    engelli_vodlar: list[dict[str, Any]] = []
+    vod_harita = yayin_durum.get("vod") if isinstance(yayin_durum, dict) and isinstance(yayin_durum.get("vod"), dict) else {}
+    for anahtar, rec in sorted(vod_harita.items()):
+        if isinstance(rec, dict) and rec.get("durum") == "engelli_bekliyor":
+            engelli_vodlar.append({
+                "anahtar": anahtar,
+                "yayinci": rec.get("yayinci") or anahtar,
+                "en_erken_sifirlama": rec.get("en_erken_sifirlama"),
+                "neden": rec.get("engelli_nedeni"),
+            })
 
     video_sessiz = _sessiz_saat_icinde_mi(now_utc.hour, ayar.get("video_sessiz_saat_utc"))
     klip_ayar = ayar.get("klip") if isinstance(ayar.get("klip"), dict) else {}
@@ -183,6 +200,10 @@ def ozet_hesapla(
     def _komixi_neden() -> str:
         if komixi_yt > 0:
             return f"normal ({komixi_gizli} gizli)" if komixi_gizli else "normal"
+        if engelli_vodlar:
+            sifir = sorted(str(v["en_erken_sifirlama"]) for v in engelli_vodlar if v.get("en_erken_sifirlama"))
+            ilk = sifir[0] if sifir else "?"
+            return f"{len(engelli_vodlar)} VOD engelli bekliyor (sıfırlanma: {ilk})"
         if aktif_engelli and "komixi" in str(aktif_engelli.get("hat", "")):
             return f"büyük model engelli (sıfırlanma: {aktif_engelli.get('en_erken_sifirlama') or '?'})"
         if komixi_gecici_nedenler:
@@ -250,6 +271,24 @@ def ozet_hesapla(
         if k["etkin"] and k["paylasilan"] == 0 and saat_ist >= alarm_saat
     ]
 
+    onc_tavanlar = butce.get("oncelik_tavanlari") or {}
+    onc_tabanlar = butce.get("oncelik_tabanlari_adet") or {}
+    onc_kullanim = butce.get("oncelikler") or {}
+    katman_sirasi = ("voice", "news", "komixi", "backfill")
+    katman_ozet: dict[str, dict[str, int]] = {}
+    for kt in katman_sirasi:
+        k_kul = onc_kullanim.get(kt) if isinstance(onc_kullanim.get(kt), dict) else {}
+        k_tav = onc_tavanlar.get(kt) if isinstance(onc_tavanlar.get(kt), dict) else {}
+        k_tab = onc_tabanlar.get(kt) if isinstance(onc_tabanlar.get(kt), dict) else {}
+        katman_ozet[kt] = {
+            "neon": int(k_kul.get("neon", 0)),
+            "neon_tavan": int(k_tav.get("neon", 0)),
+            "neon_taban": int(k_tab.get("neon", 0)),
+            "astra": int(k_kul.get("astra", 0)),
+            "astra_tavan": int(k_tav.get("astra", 0)),
+            "astra_taban": int(k_tab.get("astra", 0)),
+        }
+
     return {
         "tarih_ist": gun,
         "saat_ist": now_ist.strftime("%H:%M"),
@@ -262,8 +301,11 @@ def ozet_hesapla(
             "neon_tavan": butce["tavan"].get("neon", 90),
             "astra": butce["toplam"].get("astra", 0),
             "astra_tavan": butce["tavan"].get("astra", 60),
+            "bozuk": bool(butce.get("bozuk")),
+            "oncelikler": katman_ozet,
         },
         "engelli": aktif_engelli,
+        "engelli_vodlar": engelli_vodlar,
     }
 
 
@@ -283,9 +325,23 @@ def ozet_metni(ozet: dict[str, Any]) -> str:
     b = ozet["butce"]
     satirlar.append("")
     satirlar.append(f"Büyük model bütçe: Neon {b['neon']}/{b['neon_tavan']} · Astra {b['astra']}/{b['astra_tavan']}")
+    onc = b.get("oncelikler") or {}
+    if onc:
+        neon_kat = " · ".join(f"{kt} {v['neon']}/{v['neon_tavan']}" for kt, v in onc.items())
+        astra_kat = " · ".join(f"{kt} {v['astra']}/{v['astra_tavan']}" for kt, v in onc.items())
+        satirlar.append(f"  Neon katmanlar: {neon_kat}")
+        satirlar.append(f"  Astra katmanlar: {astra_kat}")
+    if b.get("bozuk"):
+        satirlar.append("UYARI: Bütçe defteri okunamadı/bozuk (kapalı-güvenli engelli)")
     if ozet.get("engelli"):
         e = ozet["engelli"]
         satirlar.append(f"Engelli: {e.get('neden', '?')} (sıfırlanma: {e.get('en_erken_sifirlama') or '?'})")
+    if ozet.get("engelli_vodlar"):
+        vod_ozet = ", ".join(
+            f"{v.get('yayinci') or v.get('anahtar')} (sıfırlanma: {v.get('en_erken_sifirlama') or '?'})"
+            for v in ozet["engelli_vodlar"][:6]
+        )
+        satirlar.append(f"Engelli bekleyen VOD ({len(ozet['engelli_vodlar'])}): {vod_ozet}")
     if ozet["alarm_var"]:
         satirlar.append(f"ALARM (saat ≥ {ozet['alarm_saat']:02d}:00, 0 paylaşım): {', '.join(ozet['alarmlar'])}")
     return "\n".join(satirlar)

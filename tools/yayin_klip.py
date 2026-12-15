@@ -225,6 +225,41 @@ def islendi_mi(durum: dict, vod_anahtar: str) -> bool:
     return durum.get('vod', {}).get(vod_anahtar, {}).get('durum') == 'islendi'
 
 
+def engelli_bekliyor_mu(durum: dict, vod_anahtar: str, simdi: float | None = None) -> bool:
+    """VOD büyük-model engeli yüzünden bekliyorsa ve sıfırlanma saati henüz gelmediyse True döner.
+    Sıfırlanma saati geçtiyse (veya kayıt yoksa) False döner -> sonraki turda kendiliğinden yeniden denenir."""
+    rec = durum.get('vod', {}).get(vod_anahtar, {})
+    if not isinstance(rec, dict) or rec.get('durum') != 'engelli_bekliyor':
+        return False
+    ep = rec.get('sifirlama_epoch')
+    if not isinstance(ep, (int, float)):
+        try:
+            import buyuk_model as _bm
+            ep = _bm._tarih_epoch(rec.get('en_erken_sifirlama') or '')
+        except ImportError:
+            ep = None
+    if ep is None:
+        return False
+    now = time.time() if simdi is None else float(simdi)
+    return now < float(ep)
+
+
+def vod_engelli_isaretle(dizin: pathlib.Path, vod: dict, exc: Exception) -> dict:
+    """BuyukModelEngelli yakalanınca VOD'u durum.json'da engelli_bekliyor olarak işaretle."""
+    import buyuk_model as _bm
+    sifirlama = getattr(exc, 'en_erken_sifirlama', None)
+    ep = _bm._tarih_epoch(sifirlama) if sifirlama else None
+    bilgi = {
+        'durum': 'engelli_bekliyor',
+        'yayinci': vod.get('yayinci'),
+        'en_erken_sifirlama': sifirlama,
+        'sifirlama_epoch': ep,
+        'engelli_nedeni': ' '.join(str(exc).split())[:300],
+    }
+    durum_isaretle(dizin, vod['anahtar'], **bilgi)
+    return bilgi
+
+
 # ---------------------------------------------------------------- ayar
 
 def ayar_yukle(yol: pathlib.Path | None = None) -> dict:
@@ -1958,6 +1993,131 @@ def sosyal_aciklama_uret(vod, klip, ayar):
                 klip['sosyal_model_cagrilari'] = sosyal.olcum
 
 
+def _neon_kirpma_uygula(
+    klip: dict,
+    inceleme: dict,
+    bas: float,
+    sure: float,
+    vod_sure: float,
+    ayar: dict | None = None,
+) -> tuple[float, float, dict]:
+    """Neon kırpma önerisini kurulumu (kurulum_sn / kurulum_alintisi) kesmeyecek şekilde sınırlar ve
+    kırpılmış aralıkta `klip_juri._neon_oy_dogrula` (oy_dogrula) yeniden çalıştırır; bozuluyorsa kırpmayı düşürür."""
+    import klip_juri as _kj
+
+    ob = float(inceleme.get('onerilen_bas_kaydir_sn') or 0.0)
+    os_ = float(inceleme.get('onerilen_son_kaydir_sn') or 0.0)
+    if ob <= 0.5 and abs(os_) <= 0.5:
+        return bas, sure, {'uygulandi': False, 'neden': 'kaydirma_yok'}
+
+    juri_oyu = inceleme.get('juri_oyu') if isinstance(inceleme.get('juri_oyu'), dict) else {}
+    cumleler = klip.get('dokum_cumleleri') or []
+    eski_bit = bas + sure
+
+    # Kurulum konumunu bul (kurulum_goreli_sn / kurulum_sn ve varsa eşleşen kurulum_alintisi cümlesinin başı).
+    kurulum_goreli: float | None = None
+    if _kj.sonlu(juri_oyu.get('kurulum_goreli_sn')) and float(juri_oyu['kurulum_goreli_sn']) >= 0:
+        kurulum_goreli = float(juri_oyu['kurulum_goreli_sn'])
+    elif _kj.sonlu(juri_oyu.get('kurulum_sn')):
+        kurulum_goreli = max(0.0, float(juri_oyu['kurulum_sn']) - bas)
+
+    kurulum_sn: float | None = float(juri_oyu['kurulum_sn']) if _kj.sonlu(juri_oyu.get('kurulum_sn')) else (
+        bas + kurulum_goreli if kurulum_goreli is not None else None
+    )
+    espri_sn: float | None = float(juri_oyu['espri_sn']) if _kj.sonlu(juri_oyu.get('espri_sn')) else (
+        bas + float(juri_oyu['espri_goreli_sn']) if _kj.sonlu(juri_oyu.get('espri_goreli_sn')) else None
+    )
+
+    kurulum_alintisi = str(juri_oyu.get('kurulum_alintisi') or '').strip()
+    if kurulum_alintisi and cumleler:
+        # Eşleşen kurulum cümlesi daha erken başlıyorsa kurulum_goreli'yi oraya çek (cümle ortasından kesilmesin).
+        for s in cumleler:
+            if not isinstance(s, dict) or not (_kj.sonlu(s.get('bas')) and _kj.sonlu(s.get('bit'))):
+                continue
+            if float(s['bas']) >= bas and float(s['bit']) <= eski_bit:
+                if _kj.benzerlik(kurulum_alintisi, s.get('metin', '')) >= 0.85:
+                    s_goreli = max(0.0, float(s['bas']) - bas)
+                    kurulum_goreli = s_goreli if kurulum_goreli is None else min(kurulum_goreli, s_goreli)
+                    break
+
+    # Başlangıç kaydırmasını kurulum_goreli_sn - 1.5 ile sınırla (kurulum bilgisizse başı ileri alma).
+    if kurulum_goreli is not None:
+        maks_ob = max(0.0, kurulum_goreli - 1.5)
+        ob_sinirli = min(max(0.0, ob), maks_ob)
+    else:
+        ob_sinirli = 0.0
+
+    yeni_bas = round(max(0.0, bas + ob_sinirli), 3)
+    yeni_bit = round(min(float(vod_sure), eski_bit + os_), 3)
+    # Bitiş kaydırması espriyi kesmesin (en az espri_sn + 1.5 sn koru).
+    if espri_sn is not None and yeni_bit < espri_sn + 1.5:
+        yeni_bit = round(min(float(vod_sure), max(yeni_bit, espri_sn + 1.5)), 3)
+
+    if abs(yeni_bas - bas) <= 0.5 and abs(yeni_bit - eski_bit) <= 0.5:
+        return bas, sure, {
+            'uygulandi': False,
+            'neden': 'kurulum_koruma_sinirina_takildi',
+            'istenen_bas_kaydir_sn': round(ob, 3),
+            'sinirli_bas_kaydir_sn': round(ob_sinirli, 3),
+        }
+
+    yeni_sure = round(yeni_bit - yeni_bas, 3)
+    klip_min_sn = max(klip_konusma.KLIP_MIN_SN, (ayar or {}).get('klip_min_sn', klip_konusma.KLIP_MIN_SN))
+    if not (klip_min_sn <= yeni_sure <= 59.0):
+        return bas, sure, {'uygulandi': False, 'neden': 'sure_sinir_disi', 'yeni_sure_sn': yeni_sure}
+
+    if kurulum_sn is not None and not (yeni_bas <= kurulum_sn < yeni_bit):
+        return bas, sure, {'uygulandi': False, 'neden': 'kurulum_aralik_disinda'}
+    if espri_sn is not None and not (yeni_bas <= espri_sn < yeni_bit):
+        return bas, sure, {'uygulandi': False, 'neden': 'espri_aralik_disinda'}
+
+    # Kırpılmış aralıkta görsel olay göreli zamanlarını kaydır ve oy_dogrula ile yeniden denetle.
+    kayma = yeni_bas - bas
+    yeni_oy = dict(juri_oyu)
+    if kurulum_sn is not None:
+        yeni_oy['kurulum_goreli_sn'] = round(max(0.0, kurulum_sn - yeni_bas), 2)
+    if espri_sn is not None:
+        yeni_oy['espri_goreli_sn'] = round(max(0.0, espri_sn - yeni_bas), 2)
+    kaymis_olaylar = []
+    for o in juri_oyu.get('gorsel_olaylar') or []:
+        if isinstance(o, dict) and _kj.sonlu(o.get('sn')):
+            ns = round(float(o['sn']) - kayma, 2)
+            if 0.0 <= ns <= yeni_sure + 0.5:
+                kaymis_olaylar.append({**o, 'sn': ns})
+    yeni_oy['gorsel_olaylar'] = kaymis_olaylar
+
+    esik = _kj.esik_oku(ayar)
+    onceki_dog = _kj._neon_oy_dogrula(
+        juri_oyu, {**klip, 'klip_baslangic_sn': bas, 'klip_bitis_sn': round(eski_bit, 3)}, esik
+    )
+    yeni_dog = _kj._neon_oy_dogrula(
+        yeni_oy, {**klip, 'klip_baslangic_sn': yeni_bas, 'klip_bitis_sn': yeni_bit}, esik
+    )
+    if (cumleler and not yeni_dog['kanitli']) or (onceki_dog['kanitli'] and not yeni_dog['kanitli']):
+        return bas, sure, {
+            'uygulandi': False,
+            'neden': f"kirpma_sonrasi_dogrulama_kaldi:{yeni_dog.get('neden')}",
+            'dogrulama': {'kanitli': yeni_dog['kanitli'], 'neden': yeni_dog.get('neden')},
+        }
+
+    # Kırpma güvenli: klip ve inceleme alanlarını güncelle.
+    klip['klip_baslangic_sn'] = yeni_bas
+    klip['klip_bitis_sn'] = yeni_bit
+    klip['sure_sn'] = yeni_sure
+    inceleme['aralik'] = [yeni_bas, yeni_bit]
+    inceleme['juri_oyu'] = yeni_oy
+    inceleme['gorsel_olaylar'] = kaymis_olaylar
+    return yeni_bas, yeni_sure, {
+        'uygulandi': True,
+        'eski_aralik': [round(bas, 3), round(eski_bit, 3)],
+        'yeni_aralik': [yeni_bas, yeni_bit],
+        'istenen_bas_kaydir_sn': round(ob, 3),
+        'uygulanan_bas_kaydir_sn': round(yeni_bas - bas, 3),
+        'uygulanan_son_kaydir_sn': round(yeni_bit - eski_bit, 3),
+        'dogrulama': {'kanitli': yeni_dog['kanitli'], 'onay': yeni_dog['onay'], 'neden': yeni_dog.get('neden')},
+    }
+
+
 def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, ayar: dict | None = None) -> dict:
     """Yalnız klip aralığını HLS'ten çeker ve 1080x1920 H.264+AAC olarak yazar. ayar: duzen, kadraj_oran."""
     kaynak = vod.get('hls') or vod['kaynak']
@@ -2030,19 +2190,9 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
                 klip['konusma_baslik'] = inceleme['baslik']
             klip['konusma_kaynak_denetimi'] = inceleme['konusma_kaynak_denetimi']
             klip['sosyal_kaynak_denetimi'] = inceleme['sosyal_kaynak_denetimi']
-            # Neon kırpma önerisi varsa güvenli aralıkta uygula (en az KLIP_MIN_SN, en çok 59 sn).
-            ob = float(inceleme.get('onerilen_bas_kaydir_sn') or 0.0)
-            os_ = float(inceleme.get('onerilen_son_kaydir_sn') or 0.0)
-            if ob > 0.5 or abs(os_) > 0.5:
-                yeni_bas = max(0.0, bas + max(0.0, ob))
-                yeni_bit = min(float(vod['sure_sn']), bas + sure + os_)
-                yeni_sure = round(yeni_bit - yeni_bas, 3)
-                klip_min_sn = max(klip_konusma.KLIP_MIN_SN, (ayar or {}).get('klip_min_sn', klip_konusma.KLIP_MIN_SN))
-                if klip_min_sn <= yeni_sure <= 59.0:
-                    bas, sure = round(yeni_bas, 3), yeni_sure
-                    klip['klip_baslangic_sn'] = bas
-                    klip['klip_bitis_sn'] = round(bas + sure, 3)
-                    klip['sure_sn'] = sure
+            # Neon kırpma önerisini kurulumu koruyarak uygula ve kırpılmış aralıkta oy_dogrula yeniden çalıştır.
+            bas, sure, kirpma_raporu = _neon_kirpma_uygula(klip, inceleme, bas, sure, float(vod['sure_sn']), ayar)
+            inceleme['kirpma_uygulama'] = kirpma_raporu
         else:
             # (A) oyun adı doğrulaması ve (B) dökümsüz klibin kendi sesinden metin: kesimden önce (yazı videoya yanar).
             vod = klip_zenginlestir(vod, klip, ayar, ff, kaynak, bas-origin if yerel else bas, sure, yerel, tmp_yol)
@@ -2141,6 +2291,24 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
             gecici = tmp_yol/'kurgu.mp4'
         shutil.move(str(gecici), str(hedef))
     bilgi = klip_dogrula(ff, hedef)
+    if buyuk_mod and isinstance(klip.get('neon_inceleme'), dict):
+        import klip_juri as _kj
+        son_oy = klip['neon_inceleme'].get('juri_oyu') or {}
+        son_dog = _kj._neon_oy_dogrula(
+            son_oy,
+            {**klip, 'klip_baslangic_sn': round(bas, 3), 'klip_bitis_sn': round(bas + sure, 3)},
+            _kj.esik_oku(ayar),
+        )
+        klip['neon_inceleme']['son_dosya_dogrulama'] = {
+            'yontem': 'oy_dogrula',
+            'kanitli': son_dog['kanitli'],
+            'onay': son_dog['onay'],
+            'neden': son_dog.get('neden'),
+            'kanit_turu': son_dog.get('kanit_turu'),
+            'aralik': [round(bas, 3), round(bas + sure, 3)],
+            'dosya_sure_sn': bilgi.get('sure_sn'),
+            'kirpma_uygulandi': bool((klip['neon_inceleme'].get('kirpma_uygulama') or {}).get('uygulandi')),
+        }
     if kurgu:
         bilgi['kurgu'] = kurgu
     if hizalar:
@@ -2234,9 +2402,18 @@ def analiz_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict 
     sonuc = analiz_et(vod, mesajlar, {**vayar, 'azami_klip': max(vayar['azami_klip'],
                         vayar['konusma_aday_sayisi'])} if konusma_acik else vayar)
     if konusma_acik:
+        import buyuk_model as _bm
         try:
             sonuc['klipler'], sonuc['konusma'] = klip_konusma.katman(
                 vod, sonuc['klipler'], dizin, vayar, ffmpeg_bul(), http_metin)
+        except _bm.BuyukModelEngelli as e:
+            vod_engelli_isaretle(dizin, vod, e)
+            sonuc['klipler'] = []
+            sonuc['konusma'] = {
+                'durum': 'engelli_bekliyor',
+                'neden': str(e),
+                'en_erken_sifirlama': e.en_erken_sifirlama,
+            }
         except (KlipHatasi, klip_konusma.ModelKotasi) as e:
             sonuc['klipler'] = klip_konusma.son_secim(sonuc['klipler'], vayar)
             sonuc['konusma'] = {'durum': 'konuşma katmanı kapalı', 'neden': str(e)}
@@ -2245,9 +2422,10 @@ def analiz_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict 
         sonuc['konusma'] = {'durum': 'konuşma katmanı kapalı'}
     sonuc['ayar'] = vayar
     sonuc['konusma_surumu'] = klip_konusma.SURUM
-    yol.parent.mkdir(parents=True, exist_ok=True)
-    yol.write_text(json.dumps(sonuc, ensure_ascii=False, indent=1), encoding='utf-8')
-    durum_isaretle(dizin, vod['anahtar'], durum='analiz', yayinci=vod['yayinci'], klip=len(sonuc['klipler']))
+    if sonuc.get('konusma', {}).get('durum') != 'engelli_bekliyor':
+        yol.parent.mkdir(parents=True, exist_ok=True)
+        yol.write_text(json.dumps(sonuc, ensure_ascii=False, indent=1), encoding='utf-8')
+        durum_isaretle(dizin, vod['anahtar'], durum='analiz', yayinci=vod['yayinci'], klip=len(sonuc['klipler']))
     return vod, sonuc
 
 
@@ -2300,14 +2478,21 @@ def paket_guncel(paket: pathlib.Path, klip: dict, ayar: dict) -> bool:
 
 def kes_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict | None = None,
                zorla: bool = False, yeniden: bool = False, suzgecsiz: bool = False) -> list[pathlib.Path]:
+    import buyuk_model as _bm
     vod, sonuc = analiz_komutu(arguman, dizin, ayar, gecersiz, yeniden, suzgecsiz)
     vayar = sonuc['ayar']
+    if sonuc.get('konusma', {}).get('durum') == 'engelli_bekliyor':
+        sifirlama = sonuc['konusma'].get('en_erken_sifirlama') or '?'
+        print(f"  engelli_bekliyor (en erken sıfırlanma: {sifirlama}): {sonuc['konusma'].get('neden', '')}",
+              file=sys.stderr, flush=True)
+        return []
     if vayar.get('konusma') and sonuc.get('konusma', {}).get('durum') != 'açık':
         neden = sonuc.get('konusma', {}).get('neden') or 'geçerli içerik yargısı alınamadı'
         raise KlipHatasi(f'konuşma denetimi tamamlanmadı: {neden}')
     ff, font = ffmpeg_bul(), font_bul()
     cikti_dizini = dizin / 'cikti' / f"{dosya_adi(vod['yayinci'])}-{vod['tarih'].replace('-', '')}-{vod['vod_id'][:8]}"
     uretilen = []
+    engelli_oldu = False
     canli_engel = canli_aralik_listesi(durum_oku(dizin)['vod'].get(vod['anahtar'], {}), vod['t0_epoch'])
     for klip in sonuc['klipler']:
         tekrar = klip_youtube.metin_tekrar(klip, vod, dizin)
@@ -2342,6 +2527,12 @@ def kes_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict | N
         klip['_engelli'] = canli_engel
         try:
             bilgi = klip_kes(vod, klip, mp4, ff, font, vayar)
+        except _bm.BuyukModelEngelli as e:
+            vod_engelli_isaretle(dizin, vod, e)
+            print(f"  klip {klip['no']} ertelendi (engelli_bekliyor, sıfırlanma: {e.en_erken_sifirlama or '?'}): {e}",
+                  file=sys.stderr, flush=True)
+            engelli_oldu = True
+            break
         except KlipHatasi as e:
             if not vayar.get('konusma'):
                 raise
@@ -2357,9 +2548,10 @@ def kes_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict | N
         if m and int(m.group(1)) > len(sonuc['klipler']):
             (cikti_dizini / 'eski').mkdir(exist_ok=True)
             artik.replace(cikti_dizini / 'eski' / artik.name)
-    durum_isaretle(dizin, vod['anahtar'], durum=('kesim_hatasi' if not uretilen and sonuc.get('kesimde_elenen') else 'islendi'),
-                   yayinci=vod['yayinci'], klip=len(uretilen),
-                   cikti=str(cikti_dizini))
+    if not engelli_oldu:
+        durum_isaretle(dizin, vod['anahtar'], durum=('kesim_hatasi' if not uretilen and sonuc.get('kesimde_elenen') else 'islendi'),
+                       yayinci=vod['yayinci'], klip=len(uretilen),
+                       cikti=str(cikti_dizini))
     if vayar.get('konusma'):
         for k in sonuc['klipler']:
             k.pop('_engelli', None)
@@ -2402,6 +2594,8 @@ def tara(ayar: dict, dizin: pathlib.Path, yayinci: str | None = None, hepsi: boo
             if eslesen:
                 satir['eslesen_oyun'] = eslesen
             if islendi_mi(durum, v['anahtar']) and not hepsi:
+                atlanan.append(v['anahtar'])
+            elif engelli_bekliyor_mu(durum, v['anahtar'], simdi) and not hepsi:
                 atlanan.append(v['anahtar'])
             else:
                 bulunan.append(satir)
@@ -2608,11 +2802,22 @@ def canli_komutu(ayar: dict, dizin: pathlib.Path, kanal: str | None = None, en_c
                                     if vayar.get('konusma') else vayar['canli_azami_klip'] - len(kesilmis))
             acik_zirve = len(sonuc['klipler']) - len(adaylar)
             if vayar.get('konusma') and adaylar:
+                import buyuk_model as _bm
                 try:
                     adaylar, satir['konusma'] = klip_konusma.katman(
                         {**vod, 'sure_sn': toplam}, adaylar, dizin,
                         {**vayar, 'son_dislama_sn': 0, 'azami_klip': vayar['canli_azami_klip'] - len(kesilmis)},
                         ffmpeg_bul(), http_text, canli=True, engelli=engelli)
+                except _bm.BuyukModelEngelli as e:
+                    vod_engelli_isaretle(dizin, vod, e)
+                    satir['durum'] = 'engelli_bekliyor'
+                    satir['en_erken_sifirlama'] = e.en_erken_sifirlama
+                    satir['konusma'] = {
+                        'durum': 'engelli_bekliyor',
+                        'neden': str(e),
+                        'en_erken_sifirlama': e.en_erken_sifirlama,
+                    }
+                    continue
                 except (KlipHatasi, klip_konusma.ModelKotasi) as e:
                     satir['konusma'] = {'durum': 'konuşma katmanı kapalı', 'neden': str(e)}
                 if not kuru:
@@ -2639,6 +2844,7 @@ def canli_komutu(ayar: dict, dizin: pathlib.Path, kanal: str | None = None, en_c
                 print(f"  {y['ad']} canlı klip {no}: {zaman_metni(k['klip_baslangic_sn'])}–{zaman_metni(k['klip_bitis_sn'])}",
                       file=sys.stderr, flush=True)
                 try:
+                    import buyuk_model as _bm
                     vod_kes = {**vod, 'sure_sn': toplam}
                     k['_engelli'] = engelli
                     bilgi = kesici(vod_kes, k, mp4, vayar)
@@ -2647,6 +2853,13 @@ def canli_komutu(ayar: dict, dizin: pathlib.Path, kanal: str | None = None, en_c
                         ekstra={'canli_kesim': True, 'kesimde_video_sn': round(vod['video_sn']),
                                 'kesimde_sohbet_sn': hazir, 'hiz_kaymasi_sn': vod['kayma_sn']}),
                         ensure_ascii=False, indent=2), encoding='utf-8')
+                except _bm.BuyukModelEngelli as e:
+                    vod_engelli_isaretle(dizin, vod, e)
+                    bilgi_satiri['durum'] = 'engelli_bekliyor'
+                    bilgi_satiri['en_erken_sifirlama'] = e.en_erken_sifirlama
+                    satir['durum'] = 'engelli_bekliyor'
+                    satir['en_erken_sifirlama'] = e.en_erken_sifirlama
+                    break
                 except KlipHatasi as e:
                     bilgi_satiri['hata'] = str(e)
                     continue
@@ -2948,7 +3161,11 @@ def paketten_uret(paket_yolu: pathlib.Path, ayar: dict, dizin: pathlib.Path, yed
             **({'oyun_elle': ''} if dz.get('oyunsuz') else {'oyun_elle': dz['oyun']} if dz.get('oyun') else {})}
     if not klip['dokum_kelimeleri']:
         klip['dokum_kelimeleri'] = klip_kurgu.onbellekten_kelimeler(dizin, vod, bas, bit)
-    bilgi = klip_kes(vod, klip, paket_yolu.with_suffix('.mp4'), ffmpeg_bul(), font_bul(), vayar)
+    import buyuk_model as _bm
+    try:
+        bilgi = klip_kes(vod, klip, paket_yolu.with_suffix('.mp4'), ffmpeg_bul(), font_bul(), vayar)
+    except _bm.BuyukModelEngelli as e:
+        raise KlipHatasi(f'büyük model engelli (sıfırlanma: {e.en_erken_sifirlama or "?"}): {e}') from e
     if klip['dokum_kelimeleri']:
         d['dokum_kelimeleri'] = klip['dokum_kelimeleri']
     d['dokum_cumleleri'] = klip['dokum_cumleleri']
@@ -3188,6 +3405,13 @@ def main(argv=None) -> int:
     except KlipHatasi as e:
         print('HATA: ' + ' '.join(str(e).split()), file=sys.stderr)
         return 1
+    except Exception as e:
+        import buyuk_model as _bm
+        if isinstance(e, _bm.BuyukModelEngelli):
+            print(f"engelli_bekliyor (en erken sıfırlanma: {e.en_erken_sifirlama or '?'}): {' '.join(str(e).split())}",
+                  file=sys.stderr)
+            return 0
+        raise
     return 0
 
 

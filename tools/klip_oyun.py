@@ -11,6 +11,7 @@ mevcut yargı çağrısıyla kisa_aciklama + uzun başlık üretilir. Anlamsız/
 from __future__ import annotations
 
 import json
+import math
 import os
 import pathlib
 import re
@@ -427,14 +428,14 @@ def _inceleme_paketi_kur(
     else:
         baslik = None
 
-    # Göreli saniyeyi mutlak kaynak saniyesine çevir (model mutlak verdiyse aralığa bakarak koru).
+    # İstem göreli (CLIP-RELATIVE) saniye ister; her zaman klip başlangıcı `bas` eklenir (tahmin yapılmaz).
     def _mutlak_sn(v) -> float:
         try:
             x = float(v)
         except (TypeError, ValueError):
             return bas
-        if bas <= x < bit:
-            return round(x, 2)
+        if not math.isfinite(x):
+            return bas
         return round(min(max(bas, bas + x), max(bas, bit - 0.05)), 2)
 
     espri_mutlak = _mutlak_sn(ham.get('espri_sn', 0))
@@ -510,6 +511,31 @@ def _sure_olcum(mp4_yolu: pathlib.Path, klip: dict) -> float:
     return float(klip.get('sure_sn') or 30.0)
 
 
+def kolaj_olustur(
+    mp4_yolu: pathlib.Path | str,
+    hedef_yolu: pathlib.Path | str,
+    sure_sn: float,
+    *,
+    ff: str | None = None,
+) -> pathlib.Path:
+    """Klip boyunca 6 karelik 3x2 görsel kolaj (JPG) üretir (Astra görsel inceleme ve 2. görüş için)."""
+    import buyuk_model as bm
+    mp4 = pathlib.Path(mp4_yolu)
+    kolaj = pathlib.Path(hedef_yolu)
+    kolaj.parent.mkdir(parents=True, exist_ok=True)
+    ff_bin = ff or bm.ffmpeg_yolu()
+    cmd = [
+        ff_bin, '-hide_banner', '-loglevel', 'error', '-y', '-i', str(mp4),
+        '-vf', f"fps={max(0.05, 6.0 / max(1.0, float(sure_sn))):.4f},scale=360:-2,tile=3x2",
+        '-frames:v', '1', str(kolaj),
+    ]
+    r_ff = subprocess.run(cmd, capture_output=True, text=True, timeout=60,
+                          creationflags=bm.CREATE_NO_WINDOW)
+    if r_ff.returncode != 0 or not kolaj.is_file():
+        raise OyunHatasi(f'Astra kolajı üretilemedi: {r_ff.stderr[-200:]}')
+    return kolaj
+
+
 def astra_kolaj_incele(
     mp4_yolu: pathlib.Path | str,
     vod: dict,
@@ -531,16 +557,7 @@ def astra_kolaj_incele(
     with _gecici(None) as tmp:
         kolaj = tmp / 'kolaj6.jpg'
         if cagir is None:
-            ff = bm.ffmpeg_yolu()
-            cmd = [
-                ff, '-hide_banner', '-loglevel', 'error', '-y', '-i', str(mp4),
-                '-vf', f"fps={max(0.05, 6.0 / max(1.0, sure)):.4f},scale=360:-2,tile=3x2",
-                '-frames:v', '1', str(kolaj),
-            ]
-            r_ff = subprocess.run(cmd, capture_output=True, text=True, timeout=60,
-                                  creationflags=bm.CREATE_NO_WINDOW)
-            if r_ff.returncode != 0 or not kolaj.is_file():
-                raise OyunHatasi(f'Astra kolajı üretilemedi: {r_ff.stderr[-200:]}')
+            kolaj_olustur(mp4, kolaj, sure)
             res = bm.astra_yaz(istem, images=[kolaj], schema=NEON_KLIP_SEMA, rol='komixi_astra_kolaj',
                                oncelik=oncelik, yedek_izin=False)
         else:

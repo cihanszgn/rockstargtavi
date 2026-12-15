@@ -53,6 +53,16 @@ ONCELIK_PAYLARI = {
     "komixi": 0.65,
     "backfill": 0.50,
 }
+# Her katmanın başka katmanlarca tüketilemeyen ayrılmış günlük taban payı (toplam <= 1.0).
+# voice 0.10 (9 Neon/6 Astra) + news 0.15 (13/9) + komixi 0.25 (22/15) + backfill 0.0 = 0.50;
+# kalan %50 ortak havuzdur, katmanlar kendi tavanına kadar ortak havuzu paylaşır.
+ONCELIK_TABANLARI = {
+    "voice": 0.10,
+    "news": 0.15,
+    "komixi": 0.25,
+    "backfill": 0.0,
+}
+KILIT_BEKLE_SN = 10.0
 
 IST_TZ = datetime.timezone(datetime.timedelta(hours=3))
 CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
@@ -69,6 +79,10 @@ _SIR_DESEN = re.compile(r"(https?://)[^/@\s]+@|(?i:(api[_-]?key|token|secret|pas
 
 class BuyukModelHatasi(RuntimeError):
     """Base error for big-model invocation failures."""
+
+
+class _GonderimOncesiHata(BuyukModelHatasi):
+    """Pre-send setup failure before any CLI subprocess is spawned (safe to refund reserved budget)."""
 
 
 class BuyukModelEngelli(BuyukModelHatasi):
@@ -150,10 +164,11 @@ def _json_oku(yol: pathlib.Path, varsayilan: Any = None) -> Any:
 
 
 @contextlib.contextmanager
-def _dosya_kilidi(kilit_yolu: pathlib.Path, bekle_sn: float = 10.0):
-    """Cross-platform advisory lock file with stale-lock cleanup (stdlib only)."""
+def _dosya_kilidi(kilit_yolu: pathlib.Path, bekle_sn: float | None = None):
+    """Cross-platform advisory lock file with stale-lock cleanup (stdlib only, fail-closed on timeout)."""
     kilit_yolu.parent.mkdir(parents=True, exist_ok=True)
-    son = time.monotonic() + bekle_sn
+    sure = KILIT_BEKLE_SN if bekle_sn is None else float(bekle_sn)
+    son = time.monotonic() + max(0.0, sure)
     fd = None
     while True:
         try:
@@ -168,8 +183,8 @@ def _dosya_kilidi(kilit_yolu: pathlib.Path, bekle_sn: float = 10.0):
             except OSError:
                 pass
             if time.monotonic() >= son:
-                break
-            time.sleep(0.05)
+                raise TimeoutError(f"dosya kilidi zaman aşımı ({sure:.2f} sn): {kilit_yolu}")
+            time.sleep(min(0.05, max(0.005, son - time.monotonic())))
     try:
         yield
     finally:
@@ -695,7 +710,9 @@ def gercek_kota_kaydet(
 
 # ---------------------------------------------------------------- Shared Priority Budget Ledger (DA 3)
 
-def _tavan_ve_paylar(ayar: dict[str, Any] | None = None) -> tuple[dict[str, int], dict[str, float]]:
+def _tavan_pay_ve_tabanlar(
+    ayar: dict[str, Any] | None = None,
+) -> tuple[dict[str, int], dict[str, float], dict[str, float]]:
     bm = {**buyuk_model_ayari(), **(ayar or {})}
     tavan = dict(VARSAYILAN_TAVAN)
     if isinstance(bm.get("neon_gunluk_tavan"), (int, float)) and not isinstance(bm.get("neon_gunluk_tavan"), bool):
@@ -715,7 +732,45 @@ def _tavan_ve_paylar(ayar: dict[str, Any] | None = None) -> tuple[dict[str, int]
                     paylar[str(k)] = f
             except (TypeError, ValueError):
                 pass
+    tabanlar = {k: float(ONCELIK_TABANLARI.get(k, 0.0)) for k in paylar}
+    if isinstance(bm.get("oncelik_tabanlari"), dict):
+        for k, v in bm["oncelik_tabanlari"].items():
+            try:
+                f = float(v)
+                if 0.0 <= f <= 1.0:
+                    tabanlar[str(k)] = f
+            except (TypeError, ValueError):
+                pass
+    return tavan, paylar, tabanlar
+
+
+def _tavan_ve_paylar(ayar: dict[str, Any] | None = None) -> tuple[dict[str, int], dict[str, float]]:
+    tavan, paylar, _ = _tavan_pay_ve_tabanlar(ayar)
     return tavan, paylar
+
+
+def _oncelik_limitleri(
+    tavan: dict[str, int],
+    paylar: dict[str, float],
+    tabanlar: dict[str, float],
+) -> tuple[dict[str, dict[str, int]], dict[str, dict[str, int]]]:
+    """Compute integer per-tier ceilings and reserved floors for neon & astra."""
+    tavan_map: dict[str, dict[str, int]] = {k: {"neon": 0, "astra": 0} for k in paylar}
+    taban_map: dict[str, dict[str, int]] = {k: {"neon": 0, "astra": 0} for k in paylar}
+    for m in ("neon", "astra"):
+        maks = max(0, int(tavan.get(m, 0)))
+        for k, pay in paylar.items():
+            t_pay = 0 if (maks <= 0 or pay <= 0.0) else max(1, int(math.floor(maks * pay)))
+            f_pay = 0 if maks <= 0 else int(math.floor(maks * tabanlar.get(k, 0.0)))
+            tavan_map[k][m] = min(maks, t_pay)
+            taban_map[k][m] = min(tavan_map[k][m], max(0, f_pay))
+        # Ensure sum of floors never exceeds daily total cap
+        toplam_taban = sum(taban_map[k][m] for k in taban_map)
+        if toplam_taban > maks and toplam_taban > 0:
+            olcek = maks / float(toplam_taban)
+            for k in taban_map:
+                taban_map[k][m] = int(math.floor(taban_map[k][m] * olcek))
+    return tavan_map, taban_map
 
 
 def _bos_butce(gun: str, tavan: dict[str, int]) -> dict[str, Any]:
@@ -729,12 +784,51 @@ def _bos_butce(gun: str, tavan: dict[str, int]) -> dict[str, Any]:
     }
 
 
-def _butce_oku_kilitsiz(vd: pathlib.Path, gun: str, tavan: dict[str, int]) -> dict[str, Any]:
-    veri = _json_oku(vd / "butce.json", None)
-    if not isinstance(veri, dict) or veri.get("tarih") != gun:
+def _butce_oku_sikica(
+    vd: pathlib.Path,
+    gun: str,
+    tavan: dict[str, int],
+    *,
+    simdi: float | None = None,
+) -> dict[str, Any]:
+    """Fail-closed budget reader: missing file starts at 0, corrupt/unreadable file raises BuyukModelButceDoldu."""
+    yol = vd / "butce.json"
+    if not yol.exists():
         return _bos_butce(gun, tavan)
-    veri.setdefault("toplam", {"neon": 0, "astra": 0})
-    veri.setdefault("oncelikler", {})
+    yarin = _ist_yarin_gece_yarisi_str(simdi)
+    try:
+        ham = yol.read_text(encoding="utf-8")
+        veri = json.loads(ham)
+    except (OSError, ValueError) as e:
+        raise BuyukModelButceDoldu(
+            f"bütçe defteri okunamadı/bozuk ({yol.name}): {_temiz_metin(str(e), 120)}",
+            en_erken_sifirlama=yarin,
+        ) from e
+    if not isinstance(veri, dict) or not isinstance(veri.get("tarih"), str) or not isinstance(veri.get("toplam"), dict):
+        raise BuyukModelButceDoldu(
+            f"bütçe defteri şeması bozuk ({yol.name})",
+            en_erken_sifirlama=yarin,
+        )
+    if veri.get("tarih") != gun:
+        return _bos_butce(gun, tavan)
+    for m in ("neon", "astra"):
+        val = veri["toplam"].get(m, 0)
+        if isinstance(val, bool) or not isinstance(val, int) or val < 0:
+            raise BuyukModelButceDoldu(
+                f"bütçe defteri toplam.{m} değeri geçersiz ({yol.name})",
+                en_erken_sifirlama=yarin,
+            )
+    if "oncelikler" in veri and not isinstance(veri["oncelikler"], dict):
+        raise BuyukModelButceDoldu(
+            f"bütçe defteri oncelikler alanı bozuk ({yol.name})",
+            en_erken_sifirlama=yarin,
+        )
+    if "makineler" in veri and not isinstance(veri["makineler"], dict):
+        raise BuyukModelButceDoldu(
+            f"bütçe defteri makineler alanı bozuk ({yol.name})",
+            en_erken_sifirlama=yarin,
+        )
+    veri.setdefault("oncelikler", {p: {"neon": 0, "astra": 0} for p in ONCELIK_PAYLARI})
     veri.setdefault("makineler", {})
     veri["tavan"] = dict(tavan)
     return veri
@@ -747,10 +841,27 @@ def butce_ozeti(
     simdi: float | None = None,
 ) -> dict[str, Any]:
     vd = veri_dizin or veri_dizini(ayar)
-    tavan, paylar = _tavan_ve_paylar(ayar)
+    tavan, paylar, tabanlar = _tavan_pay_ve_tabanlar(ayar)
+    tavan_map, taban_map = _oncelik_limitleri(tavan, paylar, tabanlar)
     gun = _ist_gun(simdi)
-    veri = _butce_oku_kilitsiz(vd, gun, tavan)
-    return {**veri, "oncelik_paylari": paylar}
+    bozuk = False
+    bozuk_hata = None
+    try:
+        veri = _butce_oku_sikica(vd, gun, tavan, simdi=simdi)
+    except BuyukModelButceDoldu as e:
+        bozuk = True
+        bozuk_hata = str(e)
+        veri = _bos_butce(gun, tavan)
+        veri["toplam"] = dict(tavan)
+    return {
+        **veri,
+        "bozuk": bozuk,
+        **({"hata": bozuk_hata} if bozuk_hata else {}),
+        "oncelik_paylari": paylar,
+        "oncelik_tabanlari": tabanlar,
+        "oncelik_tavanlari": tavan_map,
+        "oncelik_tabanlari_adet": taban_map,
+    }
 
 
 def _butce_kontrol_ve_ayir(
@@ -762,30 +873,88 @@ def _butce_kontrol_ve_ayir(
     simdi: float | None = None,
     tuket: bool = False,
 ) -> tuple[bool, str]:
-    """Check if priority tier has budget remaining; if tuket=True, atomically increment counter."""
-    tavan, paylar = _tavan_ve_paylar(ayar)
+    """Fail-closed priority budget check/reservation with per-tier reserved floors.
+
+    - Lock timeout or corrupt/unreadable butce.json raises BuyukModelButceDoldu.
+    - Each tier gets its own reserved floor that other tiers cannot consume.
+    - When tuket=True, increments atomically under lock BEFORE the subprocess executes.
+    """
+    tavan, paylar, tabanlar = _tavan_pay_ve_tabanlar(ayar)
+    tavan_map, taban_map = _oncelik_limitleri(tavan, paylar, tabanlar)
     gun = _ist_gun(simdi)
     maks = tavan.get(model_kisa, 0)
-    pay = paylar.get(oncelik, paylar.get("komixi", 0.65))
-    izinli = 0 if maks <= 0 else max(1, int(math.floor(maks * pay)))
+    etkin_onc = oncelik if oncelik in tavan_map else "komixi"
+    kendi_tavan = tavan_map[etkin_onc][model_kisa]
+    kendi_taban = taban_map[etkin_onc][model_kisa]
     makine = socket.gethostname() or "bilinmeyen"
     yol = veri_dizin / "butce.json"
-    with _KILIT, _dosya_kilidi(veri_dizin / "butce.lock"):
-        veri = _butce_oku_kilitsiz(veri_dizin, gun, tavan)
-        mevcut = int(veri["toplam"].get(model_kisa, 0))
-        if mevcut >= izinli:
-            return False, (
-                f"günlük bütçe sınırı ({model_kisa} {mevcut}/{izinli}, toplam tavan {maks}, öncelik={oncelik})"
+    yarin = _ist_yarin_gece_yarisi_str(simdi)
+    try:
+        with _KILIT, _dosya_kilidi(veri_dizin / "butce.lock"):
+            veri = _butce_oku_sikica(veri_dizin, gun, tavan, simdi=simdi)
+            mevcut_toplam = int(veri["toplam"].get(model_kisa, 0))
+            kendi_kullanim = int((veri["oncelikler"].get(oncelik) or {}).get(model_kisa, 0))
+            diger_rezerv = sum(
+                max(0, taban_map[k][model_kisa] - int((veri["oncelikler"].get(k) or {}).get(model_kisa, 0)))
+                for k in taban_map
+                if k != etkin_onc
             )
-        if tuket:
-            veri["toplam"][model_kisa] = mevcut + 1
-            onc = veri["oncelikler"].setdefault(oncelik, {"neon": 0, "astra": 0})
-            onc[model_kisa] = int(onc.get(model_kisa, 0)) + 1
-            mak = veri["makineler"].setdefault(makine, {"neon": 0, "astra": 0})
-            mak[model_kisa] = int(mak.get(model_kisa, 0)) + 1
+            toplam_izin = max(0, maks - diger_rezerv)
+            if kendi_kullanim >= kendi_tavan:
+                return False, (
+                    f"günlük katman sınırı ({oncelik} {model_kisa} {kendi_kullanim}/{kendi_tavan}, "
+                    f"toplam {mevcut_toplam}/{maks})"
+                )
+            if mevcut_toplam >= toplam_izin:
+                return False, (
+                    f"günlük bütçe sınırı ({model_kisa} toplam {mevcut_toplam}/{toplam_izin}, "
+                    f"diğer katman rezervi {diger_rezerv}, tavan {maks}, öncelik={oncelik})"
+                )
+            if kendi_taban == 0 and mevcut_toplam >= kendi_tavan:
+                return False, (
+                    f"günlük bütçe sınırı ({model_kisa} {mevcut_toplam}/{kendi_tavan}, "
+                    f"toplam tavan {maks}, öncelik={oncelik})"
+                )
+            if tuket:
+                veri["toplam"][model_kisa] = mevcut_toplam + 1
+                onc = veri["oncelikler"].setdefault(oncelik, {"neon": 0, "astra": 0})
+                onc[model_kisa] = int(onc.get(model_kisa, 0)) + 1
+                mak = veri["makineler"].setdefault(makine, {"neon": 0, "astra": 0})
+                mak[model_kisa] = int(mak.get(model_kisa, 0)) + 1
+                veri["son_guncelleme_utc"] = _utc_iso(simdi)
+                _atomik_json_yaz(yol, veri)
+            return True, ""
+    except TimeoutError as e:
+        raise BuyukModelButceDoldu(str(e), en_erken_sifirlama=yarin) from e
+
+
+def _butce_iade_et(
+    model_kisa: str,
+    oncelik: str,
+    *,
+    veri_dizin: pathlib.Path,
+    ayar: dict[str, Any] | None = None,
+    simdi: float | None = None,
+) -> None:
+    """Refund 1 unit ONLY on pre-send failure (before subprocess execution)."""
+    tavan, _, _ = _tavan_pay_ve_tabanlar(ayar)
+    gun = _ist_gun(simdi)
+    makine = socket.gethostname() or "bilinmeyen"
+    yol = veri_dizin / "butce.json"
+    try:
+        with _KILIT, _dosya_kilidi(veri_dizin / "butce.lock"):
+            veri = _butce_oku_sikica(veri_dizin, gun, tavan, simdi=simdi)
+            veri["toplam"][model_kisa] = max(0, int(veri["toplam"].get(model_kisa, 0)) - 1)
+            onc = veri["oncelikler"].get(oncelik)
+            if isinstance(onc, dict):
+                onc[model_kisa] = max(0, int(onc.get(model_kisa, 0)) - 1)
+            mak = veri["makineler"].get(makine)
+            if isinstance(mak, dict):
+                mak[model_kisa] = max(0, int(mak.get(model_kisa, 0)) - 1)
             veri["son_guncelleme_utc"] = _utc_iso(simdi)
             _atomik_json_yaz(yol, veri)
-        return True, ""
+    except (TimeoutError, BuyukModelButceDoldu, OSError):
+        pass
 
 
 def engelli_kaydet(
@@ -969,26 +1138,36 @@ def _gemini_cli_calistir(
 ) -> tuple[str, dict[str, Any]]:
     """Run headless Gemini CLI in an isolated GEMINI_CLI_HOME with optional staged media proxies."""
     _model_yasak_kontrol(model)
-    cmd_base = gemini_komutu()
+    try:
+        cmd_base = gemini_komutu()
+    except BuyukModelHatasi as e:
+        raise _GonderimOncesiHata(str(e)) from e
     with _izole_gemini_home() as (iso_home, work_dir):
         at_refs: list[str] = []
         proxy_bilgileri: list[dict[str, Any]] = []
-        for idx, m_yol in enumerate(medya_dosyalari or []):
-            p = pathlib.Path(m_yol)
-            if proxy and (p.suffix.lower() in VIDEO_UZANTI or p.suffix.lower() in SES_UZANTI or sadece_ses):
-                staged = medya_proxy_hazirla(
-                    p,
-                    work_dir,
-                    ad_onek=f"girdi_{idx}",
-                    max_yukseklik=proxy_yukseklik,
-                    fps=proxy_fps,
-                    sadece_ses=sadece_ses,
-                )
-            else:
-                staged = work_dir / f"girdi_{idx}{p.suffix.lower() or '.bin'}"
-                shutil.copy2(p, staged)
-            at_refs.append(f"@{staged.name}")
-            proxy_bilgileri.append({"ad": staged.name, "boyut_bayt": staged.stat().st_size})
+        try:
+            for idx, m_yol in enumerate(medya_dosyalari or []):
+                p = pathlib.Path(m_yol)
+                if not p.is_file():
+                    raise _GonderimOncesiHata(f"Medya dosyası bulunamadı: {p}")
+                if proxy and (p.suffix.lower() in VIDEO_UZANTI or p.suffix.lower() in SES_UZANTI or sadece_ses):
+                    staged = medya_proxy_hazirla(
+                        p,
+                        work_dir,
+                        ad_onek=f"girdi_{idx}",
+                        max_yukseklik=proxy_yukseklik,
+                        fps=proxy_fps,
+                        sadece_ses=sadece_ses,
+                    )
+                else:
+                    staged = work_dir / f"girdi_{idx}{p.suffix.lower() or '.bin'}"
+                    shutil.copy2(p, staged)
+                at_refs.append(f"@{staged.name}")
+                proxy_bilgileri.append({"ad": staged.name, "boyut_bayt": staged.stat().st_size})
+        except _GonderimOncesiHata:
+            raise
+        except (BuyukModelHatasi, OSError) as e:
+            raise _GonderimOncesiHata(str(e)) from e
 
         tam_prompt = (" ".join(at_refs) + "\n\n" + prompt) if at_refs else prompt
         env = os.environ.copy()
@@ -1012,18 +1191,21 @@ def _gemini_cli_calistir(
             cmd = [*cmd_base, "-m", model, "-o", "json", "--skip-trust", "-p", tam_prompt]
             run_kwargs = {"stdin": subprocess.DEVNULL}
 
-        r = subprocess.run(
-            cmd,
-            cwd=str(work_dir),
-            env=env,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=timeout,
-            creationflags=CREATE_NO_WINDOW,
-            **run_kwargs,
-        )
+        try:
+            r = subprocess.run(
+                cmd,
+                cwd=str(work_dir),
+                env=env,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=timeout,
+                creationflags=CREATE_NO_WINDOW,
+                **run_kwargs,
+            )
+        except (FileNotFoundError, PermissionError) as e:
+            raise _GonderimOncesiHata(f"Gemini CLI başlatılamadı: {e}") from e
         birlesik_hata = ((r.stderr or "") + "\n" + (r.stdout or "")).strip()
         if r.returncode != 0:
             raise BuyukModelHatasi(f"Gemini CLI çıkış {r.returncode}: {_temiz_metin(birlesik_hata, 350)}")
@@ -1057,7 +1239,10 @@ def _codex_cli_calistir(
 ) -> tuple[str, dict[str, Any]]:
     """Run headless Codex CLI isolated from user config/rules, prompt on stdin."""
     _model_yasak_kontrol(model)
-    cmd_base = codex_komutu()
+    try:
+        cmd_base = codex_komutu()
+    except BuyukModelHatasi as e:
+        raise _GonderimOncesiHata(str(e)) from e
     with tempfile.TemporaryDirectory(prefix="codex-iso-") as td:
         tdp = pathlib.Path(td)
         cmd = [
@@ -1082,24 +1267,27 @@ def _codex_cli_calistir(
         for img in gorseller or []:
             p = pathlib.Path(img)
             if not p.is_file():
-                raise BuyukModelHatasi(f"Görsel dosyası bulunamadı: {p}")
+                raise _GonderimOncesiHata(f"Görsel dosyası bulunamadı: {p}")
             cmd.extend(["-i", str(p)])
         cmd.append("-")
 
         env = os.environ.copy()
         env["PYTHONUTF8"] = "1"
-        r = subprocess.run(
-            cmd,
-            cwd=str(tdp),
-            env=env,
-            input=prompt,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=timeout,
-            creationflags=CREATE_NO_WINDOW,
-        )
+        try:
+            r = subprocess.run(
+                cmd,
+                cwd=str(tdp),
+                env=env,
+                input=prompt,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=timeout,
+                creationflags=CREATE_NO_WINDOW,
+            )
+        except (FileNotFoundError, PermissionError) as e:
+            raise _GonderimOncesiHata(f"Codex CLI başlatılamadı: {e}") from e
         son_mesaj = ""
         hata_metinleri: list[str] = []
         for line in (r.stdout or "").splitlines():
@@ -1153,8 +1341,14 @@ def _tek_saglayici_cagir(
     sadece_ses: bool,
     retry_bekle_sn: float,
     calistirici=None,
+    butce_ayir=None,
+    butce_iade=None,
 ) -> tuple[Any, dict[str, Any]]:
-    """Invoke one provider with 1x retry on JSON/schema error and 1x retry on transient 5xx."""
+    """Invoke one provider with 1x retry on JSON/schema error and 1x retry on transient 5xx.
+
+    Every subprocess attempt reserves 1 budget unit BEFORE execution (fail-closed); only pre-send
+    setup failures refund the unit. Retries, timeouts, and failed CLI runs stay counted.
+    """
     istenen_prompt = prompt + _sema_talimati(sema) if (sema and saglayici == "gemini") else prompt
     gecici_denendi = False
     sema_denendi = False
@@ -1190,11 +1384,17 @@ def _tek_saglayici_cagir(
                 sema=sema,
                 timeout=timeout,
             )
-        raise ValueError(f"Desteklenmeyen sağlayıcı: {saglayici}")
+        raise _GonderimOncesiHata(f"Desteklenmeyen sağlayıcı: {saglayici}")
 
     while True:
+        if butce_ayir is not None:
+            butce_ayir()
         try:
             ham, meta = _kos(istenen_prompt)
+        except _GonderimOncesiHata as e:
+            if butce_iade is not None:
+                butce_iade()
+            raise BuyukModelHatasi(str(e)) from e
         except (BuyukModelHatasi, subprocess.TimeoutExpired, OSError) as e:
             hata_str = str(e)
             if kota_hatasi_mi(hata_str):
@@ -1312,18 +1512,21 @@ def cagir(
             sifirlamalar.append((soguma_ep, s_str))
             continue
 
-        # b) Check self-imposed daily priority budget (NEVER written to kota.py)
-        ok_butce, butce_neden = _butce_kontrol_ve_ayir(
-            model_kisa, oncelik, veri_dizin=vd, ayar=ayar, simdi=simdi, tuket=False
-        )
-        if not ok_butce:
-            yarin_str = _ist_yarin_gece_yarisi_str(simdi)
-            durumlar[f"{saglayici}/{model}"] = {"durum": "butce_doldu", "sifirlama": yarin_str, "neden": butce_neden}
-            yarin_ep = _tarih_epoch(yarin_str) or ((time.time() if simdi is None else simdi) + 3600)
-            sifirlamalar.append((yarin_ep, yarin_str))
-            continue
+        # b) Prepare atomic pre-call budget reservation & pre-send refund callbacks
+        def _ayir(mk=model_kisa):
+            ok_b, b_neden = _butce_kontrol_ve_ayir(
+                mk, oncelik, veri_dizin=vd, ayar=ayar, simdi=simdi, tuket=True
+            )
+            if not ok_b:
+                raise BuyukModelButceDoldu(
+                    b_neden,
+                    en_erken_sifirlama=_ist_yarin_gece_yarisi_str(simdi),
+                )
 
-        # c) Execute CLI call
+        def _iade(mk=model_kisa):
+            _butce_iade_et(mk, oncelik, veri_dizin=vd, ayar=ayar, simdi=simdi)
+
+        # c) Execute CLI call (reserves budget atomically BEFORE every subprocess attempt)
         t0 = time.monotonic()
         try:
             veri, meta = _tek_saglayici_cagir(
@@ -1340,8 +1543,20 @@ def cagir(
                 sadece_ses=sadece_ses,
                 retry_bekle_sn=retry_bekle_sn,
                 calistirici=calistirici,
+                butce_ayir=_ayir,
+                butce_iade=_iade,
             )
             sure_sn = round(time.monotonic() - t0, 2)
+        except BuyukModelButceDoldu as be:
+            yarin_str = be.en_erken_sifirlama or _ist_yarin_gece_yarisi_str(simdi)
+            durumlar[f"{saglayici}/{model}"] = {
+                "durum": "butce_doldu",
+                "sifirlama": yarin_str,
+                "neden": _temiz_metin(be.neden, 200),
+            }
+            yarin_ep = _tarih_epoch(yarin_str) or ((time.time() if simdi is None else simdi) + 3600)
+            sifirlamalar.append((yarin_ep, yarin_str))
+            continue
         except Exception as e:
             sure_sn = round(time.monotonic() - t0, 2)
             hata_str = str(e)
@@ -1367,8 +1582,7 @@ def cagir(
             durumlar[f"{saglayici}/{model}"] = {"durum": "hata", "neden": _temiz_metin(hata_str, 200)}
             continue
 
-        # Success: increment daily budget ledger & persist cache
-        _butce_kontrol_ve_ayir(model_kisa, oncelik, veri_dizin=vd, ayar=ayar, simdi=simdi, tuket=True)
+        # Success: budget already reserved atomically before call; persist cache
         if onbellek:
             anahtar = _onbellek_anahtari(
                 rol=rol,
