@@ -4390,6 +4390,20 @@
   "url": "https://www.youtube.com/shorts/MTE5pWI5EHs",
   "zaman": "2026-12-01T07:29:11+00:00"
  },
+ "wuthering-waves-4-0-embers-everbright-22-aralik|tr|youtube|short": {
+  "bicim": "short",
+  "boyut": 6207444,
+  "dil": "tr",
+  "durum": "tamam",
+  "id": "wuthering-waves-4-0-embers-everbright-22-aralik",
+  "kimlik": "2pru6EyyXAk",
+  "niyet_zamani": "2026-12-15T11:44:36+00:00",
+  "oturum": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,localizations&upload_id=AEM5jnHPbXQFcyvhx6j4c5xY052Nr1le7SvV5HsJUYE5wYsimz2LHVJxhVNLzKM0NvH-UIxrYoXnDKZ5y2bsBBLgNw1ov5FVwaX_WrcWd8TEGg",
+  "platform": "youtube",
+  "sosyal_tur": "haber",
+  "url": "https://www.youtube.com/shorts/2pru6EyyXAk",
+  "zaman": "2026-12-15T11:44:36+00:00"
+ },
  "wuthering-waves-steam-fullpackage-modu-2026-11-18|tr|instagram|gorsel": {
   "bicim": "gorsel",
   "dil": "tr",
