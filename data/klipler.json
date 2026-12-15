@@ -7608,6 +7608,694 @@
    },
    "youtube": "https://www.youtube.com/shorts/f75uLH7UlhM"
   },
+  "hype-20261214-01a275e0-klip-01": {
+   "hesap": "klip",
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 81,
+     "medyan_yuz_alani": 0.014767,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "33b5cb78ed05877cd07fc099b9c1614127407192f02afde4c628ec74ab7e0d95",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 81
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "inkling",
+      "kimi"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 3,
+     "imza": "3c6486e1b8dc40a2b73a63e491d4a2b029a1e4dfe05ec91cd2f193c1cb970f81",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "inkling",
+       "alinti": "Piton ne dersem kadının boyunu ölçüyormuş. Yemek için.",
+       "alinti_eslesme": 0.8817,
+       "espri_sn": 3912.29,
+       "gerekce": "Bağlamsız izleyiciye açık, kendi başına ilerleyen bir hikâye: kadın bebek piton sahiplenir, 20 yıl birlikte yaşarlar, piton büyür ve sonunda kadının boyunu 'yemek için' ölçer. Karanlık/absürt bir final twist'i net ve anlaşılır; kurulum ilk saniyelerde başlıyor. Ancak kurulum uzun ve dağınık, espri düz bir anlatımla geliyor, bu yüzden 8 değil; yine de kendi başına komik ve sonuç net olduğu için 7.",
+       "kanitli": true,
+       "kurulum_alintisi": "koparttı ya hikayesini anlatayım size bir tane kadın varmış",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3874.36,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 7,
+       "sure_sn": 148.6
+      },
+      {
+       "aile": "step",
+       "hata": "python.exe (1): NVIDIA çağrısı başarısız: NVIDIA çıktısı token sınırında kesildi",
+       "kanitli": false,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "kimi",
+       "alinti": "Piton ne dersem kadının boyunu ölçüyormuş. Yemek için.",
+       "alinti_eslesme": 0.8817,
+       "espri_sn": 3912.29,
+       "gerekce": "Hikâye hemen başlıyor ve pitonun kadının yanında uzanması, onun boyunu yemek için ölçtüğü sonucuna bağlanıyor. Bağlam gerektirmeyen net bir kara mizah twisti var; ancak anlatım uzun ve dağınık, espri de güçlü bir kahkahadan çok gülümseten düzeyde.",
+       "kanitli": true,
+       "kurulum_alintisi": "koparttı ya hikayesini anlatayım size bir tane kadın varmış",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3874.36,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 6,
+       "sure_sn": 142.0
+      },
+      {
+       "aile": "claude",
+       "alinti": "Piton ne dersem kadının boyunu ölçüyormuş. Yemek için.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 3914.53,
+       "gerekce": "Kurulum kesitin ilk 3 saniyesinde başlıyor ve bağlam gerektirmiyor: evcil yılan sahiplenen bir kadın. Sonra yıllar süren ortak yaşam, pitonun büyümesi ve yanına yatması kurulur; 'boyunu ölçüyormuş' ters bir sonuç veriyor, 'Yemek için' ise net bir ikinci vuruş yapıyor. Espri kesitin içinde ve net. Kurulum biraz uzun ve dağınık, bu yüzden 8 yerine 7 verildi.",
+       "kanitli": true,
+       "kurulum_alintisi": "koparttı ya hikayesini anlatayım size bir tane kadın varmış Arkadaşı varmış yılanlardan korkuyormuş Kadın demiş ki yılanlar öyle hayvanlar değil yani Algı var yılanlar üzerine Yılanlardan korkmayın yalanlardan daha çok korkun Kalan gibisinden Son arkadaşları demiş ki yılan çok tehlikeli zehirli bir hayvan yani Evde beslenmez Kadın da demiş ki ben demiş evime yılan alayım mı Görün o zaman demiş Gitmiş bir tane bebek piton yılan sahiplenmiş Piton yılanıyla beraber yaşamaya başlamış kadın.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3874.36,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 7,
+       "sure_sn": 18.5
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Piton ne dersem kadının boyunu ölçüyormuş. Yemek için.",
+       "alinti_eslesme": 0.8817,
+       "espri_sn": 3912.29,
+       "gerekce": "Kurulum ilk 3 saniyede başlıyor ve espri kesitin içinde yer alıyor. Yılanın sahibinin boyunu ölçmesinin 'yemek için' olduğu sonucu, bağlam bilmeyen izleyiciye açık ve net bir komik kurulum-sonuç yapısı sunuyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Sonunda soru ne olmuş biliyor musun arkadaşlar?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 3910.19,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 8,
+       "sure_sn": 2.2
+      }
+     ],
+     "puan": 7,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 3874.36,
+       "bit": 3901.81,
+       "metin": "koparttı ya hikayesini anlatayım size bir tane kadın varmış Arkadaşı varmış yılanlardan korkuyormuş Kadın demiş ki yılanlar öyle hayvanlar değil yani Algı var yılanlar üzerine Yılanlardan korkmayın yalanlardan daha çok korkun Kalan gibisinden Son arkadaşları demiş ki yılan çok tehlikeli zehirli bir hayvan yani Evde beslenmez Kadın da demiş ki ben demiş evime yılan alayım mı Görün o zaman demiş Gitmiş bir tane bebek piton yılan sahiplenmiş Piton yılanıyla beraber yaşamaya başlamış kadın."
+      },
+      {
+       "bas": 3901.99,
+       "bit": 3903.91,
+       "metin": "Yıllarca, 20 sene falan yaşamışlar."
+      },
+      {
+       "bas": 3904.07,
+       "bit": 3905.25,
+       "metin": "Piton büyümüş tabii ki."
+      },
+      {
+       "bas": 3905.47,
+       "bit": 3908.25,
+       "metin": "Son günlerde kadın yatıyormuş, piton da yanına yatıyormuş."
+      },
+      {
+       "bas": 3908.57,
+       "bit": 3909.85,
+       "metin": "Dümlük yatıyormuş, uzanıyormuş."
+      },
+      {
+       "bas": 3910.19,
+       "bit": 3911.83,
+       "metin": "Sonunda soru ne olmuş biliyor musun arkadaşlar?"
+      },
+      {
+       "bas": 3912.29,
+       "bit": 3914.53,
+       "metin": "Piton ne dersem kadının boyunu ölçüyormuş."
+      },
+      {
+       "bas": 3914.53,
+       "bit": 3915.23,
+       "metin": "Yemek için."
+      }
+     ],
+     "dokum_metni": "koparttı ya hikayesini anlatayım size bir tane kadın varmış Arkadaşı varmış yılanlardan korkuyormuş Kadın demiş ki yılanlar öyle hayvanlar değil yani Algı var yılanlar üzerine Yılanlardan korkmayın yalanlardan daha çok korkun Kalan gibisinden Son arkadaşları demiş ki yılan çok tehlikeli zehirli bir hayvan yani Evde beslenmez Kadın da demiş ki ben demiş evime yılan alayım mı Görün o zaman demiş Gitmiş bir tane bebek piton yılan sahiplenmiş Piton yılanıyla beraber yaşamaya başlamış kadın. Yıllarca, 20 sene falan yaşamışlar. Piton büyümüş tabii ki. Son günlerde kadın yatıyormuş, piton da yanına yatıyormuş. Dümlük yatıyormuş, uzanıyormuş. Sonunda soru ne olmuş biliyor musun arkadaşlar? Piton ne dersem kadının boyunu ölçüyormuş. Yemek için.",
+     "klip_baslangic_sn": 3874.01,
+     "klip_bitis_sn": 3915.58
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "71e646b54a66fae9cc809044ac2b157b2841c00ccdb827e3ce77fbda0e4f3fe0",
+    "paket_imza": "3c6486e1b8dc40a2b73a63e491d4a2b029a1e4dfe05ec91cd2f193c1cb970f81",
+    "puan": 45.5,
+    "surum": 1
+   },
+   "kanal_url": "https://kick.com/hype",
+   "kaynak": {
+    "dokum_metni": "koparttı ya hikayesini anlatayım size bir tane kadın varmış Arkadaşı varmış yılanlardan korkuyormuş Kadın demiş ki yılanlar öyle hayvanlar değil yani Algı var yılanlar üzerine Yılanlardan korkmayın yalanlardan daha çok korkun Kalan gibisinden Son arkadaşları demiş ki yılan çok tehlikeli zehirli bir hayvan yani Evde beslenmez Kadın da demiş ki ben demiş evime yılan alayım mı Görün o zaman demiş Gitmiş bir tane bebek piton yılan sahiplenmiş Piton yılanıyla beraber yaşamaya başlamış kadın. Yıllarca, 20 sene falan yaşamışlar. Piton büyümüş tabii ki. Son günlerde kadın yatıyormuş, piton da yanına yatıyormuş. Dümlük yatıyormuş, uzanıyormuş. Sonunda soru ne olmuş biliyor musun arkadaşlar? Piton ne dersem kadının boyunu ölçüyormuş. Yemek için.",
+    "kanal_url": "https://kick.com/hype",
+    "klip_baslangic_sn": 3874.01,
+    "klip_bitis_sn": 3915.58,
+    "vod_url": "https://kick.com/hype/videos/01a275e0-6d20-77c2-9612-e1074ce2d438",
+    "yayin_tarihi": "2026-12-14"
+   },
+   "metin": {
+    "aciklama": "Piton yıllarca beslediği kadının boyunu yemek için ölçüyormuş.\nKaynak: https://kick.com/hype\nKomixsi",
+    "baslik": "Hype yılan hikayesi anlatıyor",
+    "etiketler": [
+     "#Hype",
+     "#Kick",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "31758dec31324b5d1bdb6f88123fa9ed813bfb321beabe4f3e36cd458c47027c",
+    "otomatik": true,
+    "ozet": "71e646b54a66fae9cc809044ac2b157b2841c00ccdb827e3ce77fbda0e4f3fe0",
+    "zaman": "2026-12-15T07:32:49Z"
+   },
+   "otomatik": true,
+   "oyun": "",
+   "paket": "cikti/hype-20261214-01a275e0/klip-01.json",
+   "sure": 40.68,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-14",
+   "yayinci": "Hype",
+   "yayinda": {
+    "kapak": "klip-hype-20261214-01a275e0-klip-01-kapak.jpg",
+    "mp4_1080": "klip-hype-20261214-01a275e0-klip-01-1080.mp4",
+    "mp4_540": "klip-hype-20261214-01a275e0-klip-01-540.mp4",
+    "mp4_720": "klip-hype-20261214-01a275e0-klip-01-720.mp4",
+    "sure": 40.68,
+    "yuklenen_ozet": "71e646b54a66fae9cc809044ac2b157b2841c00ccdb827e3ce77fbda0e4f3fe0",
+    "zaman": "2026-12-15T07:33:12Z"
+   }
+  },
+  "hype-20261214-01a275e0-klip-02": {
+   "hesap": "klip",
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "bilinen_kutu",
+     "kare": 84,
+     "medyan_yuz_alani": 0.04033,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "8c8fe62a739db64ac0bcbd3b71af567acedc9f225841160f84bb648caf7fb2e1",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 84
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "inkling"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 2,
+     "imza": "51a16d619a30675cb04f861cdf29935dda3c984226235f55aa3bcfe195b07ba6",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "inkling",
+       "alinti": "...biraz meşakkatli bir yol ama bence sen ünlü ol.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 7348.59,
+       "gerekce": "Bağlam bilmeyen izleyici için de çalışan, kendi başına anlaşılır bir kurulum-sonuç yapısı var: içeri girmek isteyen kişiye 'ya kız arkadaş bul ya ünlü ol' denip, kız arkadaş bulmasının zor olduğu ima edilerek 'ünlü ol' denmesi net bir iğneleme. Sonundaki '13-14 tane kız arkadaşım var içeride' cevabı da iğnelemeyi tersine çeviren hoş bir geri dönüş. Ancak espri daha çok hafif-orta düzeyde, çok katmanlı veya istisnai değil; bağırma/tepki değil söz üzerinden kuruluyor ama zirve etkisi sınırlı.",
+       "kanitli": true,
+       "kurulum_alintisi": "Beni de içeri alsın abi.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 7320.83,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 7,
+       "sure_sn": 71.2
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe: 180 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "claude",
+       "alinti": "13-14 tane kız arkadaşım var içeride abi ya.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 7357.43,
+       "gerekce": "Kurulum ilk saniyede var: biri içeri alınmak istiyor, karşısındakiler kız arkadaş bulmasını ya da ünlü olmasını öneriyor. Espri bu talebin tersine dönmesi: 'Ben zaten içeride 13-14 kız arkadaşım var' diyerek hem iddiayı hem de bahane arayışını komik kılıyor. Mekanın içeri olduğu sosyal/gerçeklik şovu ima ediliyor ama tam açıklanmıyor; bu yüzden bağlamı bilmeyen izleyici için puan 8'e çıkmıyor.",
+       "kanitli": true,
+       "kurulum_alintisi": "Beni de içeri alsın abi.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 7320.83,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 7,
+       "sure_sn": 14.6
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Ya bir kız arkadaş bulacaksın, ya ünlü olacaksın.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 7342,
+       "gerekce": "Kurulum ilk 3 saniyede başlamıyor ve espri zayıf bir gülümstür.",
+       "kanitli": false,
+       "kurulum_alintisi": "Abi bak, bence senin iki yolun var içeri girmek için.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 7341,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 2.0
+      },
+      {
+       "aile": "step",
+       "hata": "python.exe: 240 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "cagri_hatasi",
+       "onay": false
+      }
+     ],
+     "puan": 7.0,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 7320.83,
+       "bit": 7321.79,
+       "metin": "Beni de içeri alsın abi."
+      },
+      {
+       "bas": 7321.81,
+       "bit": 7322.31,
+       "metin": "Niye abi?"
+      },
+      {
+       "bas": 7324.69,
+       "bit": 7327.03,
+       "metin": "Sende o karizma var diye düşünüyorum abi, beni de alsana içeri."
+      },
+      {
+       "bas": 7327.21,
+       "bit": 7328.35,
+       "metin": "Sen mi düşünüyorsun abi?"
+      },
+      {
+       "bas": 7328.45,
+       "bit": 7329.15,
+       "metin": "Ben düşünüyorum abi."
+      },
+      {
+       "bas": 7329.39,
+       "bit": 7331.01,
+       "metin": "Niye abi alıyorsun sen içeriye?"
+      },
+      {
+       "bas": 7331.05,
+       "bit": 7332.73,
+       "metin": "Abi beni de içeri alsana, bunlar içeri almıyor ya."
+      },
+      {
+       "bas": 7332.79,
+       "bit": 7335.09,
+       "metin": "Akrabam geldi dersen, Bursa'dan yeni geldi dersen."
+      },
+      {
+       "bas": 7335.29,
+       "bit": 7336.65,
+       "metin": "Pazar günü düğünümüz var dersen."
+      },
+      {
+       "bas": 7336.81,
+       "bit": 7338.55,
+       "metin": "Bir şeyler uydurursun abi, bir bahane uydurursun."
+      },
+      {
+       "bas": 7338.67,
+       "bit": 7339.41,
+       "metin": "Bir bahane uydurursun?"
+      },
+      {
+       "bas": 7339.49,
+       "bit": 7341.97,
+       "metin": "Abi bak, bence senin iki yolun var içeri girmek için."
+      },
+      {
+       "bas": 7342.05,
+       "bit": 7344.65,
+       "metin": "Ya bir kız arkadaş bulacaksın, ya ünlü olacaksın."
+      },
+      {
+       "bas": 7345.37,
+       "bit": 7347.71,
+       "metin": "Şimdi senin bir kız arkadaş bulman zor olduğu için..."
+      },
+      {
+       "bas": 7348.59,
+       "bit": 7350.73,
+       "metin": "...biraz meşakkatli bir yol ama bence sen ünlü ol."
+      },
+      {
+       "bas": 7350.85,
+       "bit": 7352.43,
+       "metin": "Ama bir zamanın var yani, zamanı var daha."
+      },
+      {
+       "bas": 7352.47,
+       "bit": 7353.25,
+       "metin": "Hadi bakalım, hadi."
+      },
+      {
+       "bas": 7355.17,
+       "bit": 7356.23,
+       "metin": "Öyle yani değil mi?"
+      },
+      {
+       "bas": 7357.43,
+       "bit": 7359.87,
+       "metin": "13-14 tane kız arkadaşım var içeride abi ya."
+      },
+      {
+       "bas": 7360.11,
+       "bit": 7362.03,
+       "metin": "Abi başka bir bahane yok mu başka bir bahane?"
+      }
+     ],
+     "dokum_metni": "Beni de içeri alsın abi. Niye abi? Sende o karizma var diye düşünüyorum abi, beni de alsana içeri. Sen mi düşünüyorsun abi? Ben düşünüyorum abi. Niye abi alıyorsun sen içeriye? Abi beni de içeri alsana, bunlar içeri almıyor ya. Akrabam geldi dersen, Bursa'dan yeni geldi dersen. Pazar günü düğünümüz var dersen. Bir şeyler uydurursun abi, bir bahane uydurursun. Bir bahane uydurursun? Abi bak, bence senin iki yolun var içeri girmek için. Ya bir kız arkadaş bulacaksın, ya ünlü olacaksın. Şimdi senin bir kız arkadaş bulman zor olduğu için... ...biraz meşakkatli bir yol ama bence sen ünlü ol. Ama bir zamanın var yani, zamanı var daha. Hadi bakalım, hadi. Öyle yani değil mi? 13-14 tane kız arkadaşım var içeride abi ya. Abi başka bir bahane yok mu başka bir bahane?",
+     "klip_baslangic_sn": 7320.48,
+     "klip_bitis_sn": 7362.35
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "c5d7730a036ae791ea1f73d8b71d7c4b1688fd1dbcc0872ad138fdeccbb95233",
+    "paket_imza": "51a16d619a30675cb04f861cdf29935dda3c984226235f55aa3bcfe195b07ba6",
+    "puan": 45.5,
+    "surum": 1
+   },
+   "kanal_url": "https://kick.com/hype",
+   "kaynak": {
+    "dokum_metni": "Beni de içeri alsın abi. Niye abi? Sende o karizma var diye düşünüyorum abi, beni de alsana içeri. Sen mi düşünüyorsun abi? Ben düşünüyorum abi. Niye abi alıyorsun sen içeriye? Abi beni de içeri alsana, bunlar içeri almıyor ya. Akrabam geldi dersen, Bursa'dan yeni geldi dersen. Pazar günü düğünümüz var dersen. Bir şeyler uydurursun abi, bir bahane uydurursun. Bir bahane uydurursun? Abi bak, bence senin iki yolun var içeri girmek için. Ya bir kız arkadaş bulacaksın, ya ünlü olacaksın. Şimdi senin bir kız arkadaş bulman zor olduğu için... ...biraz meşakkatli bir yol ama bence sen ünlü ol. Ama bir zamanın var yani, zamanı var daha. Hadi bakalım, hadi. Öyle yani değil mi? 13-14 tane kız arkadaşım var içeride abi ya. Abi başka bir bahane yok mu başka bir bahane?",
+    "kanal_url": "https://kick.com/hype",
+    "klip_baslangic_sn": 7320.48,
+    "klip_bitis_sn": 7362.35,
+    "vod_url": "https://kick.com/hype/videos/01a275e0-6d20-77c2-9612-e1074ce2d438",
+    "yayin_tarihi": "2026-12-14"
+   },
+   "metin": {
+    "aciklama": "Kapıda reddedilen Hype, 13-14 kız arkadaşı olduğunu söyleyerek bahane uyduruyor.\nKaynak: https://kick.com/hype\nKomixsi",
+    "baslik": "Hype içeri girmek için bahane uyduruyor",
+    "etiketler": [
+     "#Hype",
+     "#Kick",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "17c944d0a289093b47c8123c091333d31c5df0dd0900a9f9b078190c175bb95b",
+    "otomatik": true,
+    "ozet": "c5d7730a036ae791ea1f73d8b71d7c4b1688fd1dbcc0872ad138fdeccbb95233",
+    "zaman": "2026-12-15T07:32:49Z"
+   },
+   "otomatik": true,
+   "oyun": "",
+   "paket": "cikti/hype-20261214-01a275e0/klip-02.json",
+   "sure": 41.87,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-14",
+   "yayinci": "Hype",
+   "yayinda": {
+    "kapak": "klip-hype-20261214-01a275e0-klip-02-kapak.jpg",
+    "mp4_1080": "klip-hype-20261214-01a275e0-klip-02-1080.mp4",
+    "mp4_540": "klip-hype-20261214-01a275e0-klip-02-540.mp4",
+    "mp4_720": "klip-hype-20261214-01a275e0-klip-02-720.mp4",
+    "sure": 41.87,
+    "yuklenen_ozet": "c5d7730a036ae791ea1f73d8b71d7c4b1688fd1dbcc0872ad138fdeccbb95233",
+    "zaman": "2026-12-15T07:33:58Z"
+   }
+  },
+  "hype-20261214-01a275e0-klip-03": {
+   "hesap": "klip",
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 80,
+     "medyan_yuz_alani": 0.013599,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "ed64fa6392f257062495c452d8dad6cac6d36938e787823ceba66c06674c45e4",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.975,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 80
+    },
+    "juri": {
+     "aileler": [
+      "claude",
+      "inkling"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 2,
+     "imza": "ae410aba4ff3164746cf9ad90bcb15396b794e66d6375d2f361006cad6daaf3f",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "oylar": [
+      {
+       "aile": "inkling",
+       "alinti": "Abi kapatsana Başkası girdi Bu kim Ya kardeşim senin ne işin var burada",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 14754.7,
+       "gerekce": "Bağlam bilmeyen izleyici için olay örgüsü dağınık: çökme, atılma, geri gelme ve yabancının girmesi arka arkaya sıralanıyor. Yine de 'senin ne işin var burada' çıkışı ve linkin kamera ayarlanırken yanlışlıkla gösterilmiş olabileceği açıklaması, yabancının içeri sızması gibi hafif absürt bir an yaratıyor; gülümsetir ama net bir kurulum-sonuç esprisi değil, çoğunlukla teknik/oyun içi karmaşa.",
+       "kanitli": true,
+       "kurulum_alintisi": "Step çöktü.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 14737.54,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 5,
+       "sure_sn": 84.0
+      },
+      {
+       "aile": "claude",
+       "alinti": "Okuyordum ya resmen attı beni",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 14747.36,
+       "gerekce": "Kesit çoğunlukla tepki ve teknik konuşma: yayın kopması, birinin yayına girmesi, bağlantı tıklaması. Tek hafif espri 'Okuyordum ya resmen attı beni' ve bağlam bilmeyen izleyiciye açık bir kurulum yok. 'Step çöktü' bir olay bildirimi, gülümseten bir kurulum değil. Bu yüzden 0–3 aralığında, düşük puan.",
+       "kanitli": true,
+       "kurulum_alintisi": "Step çöktü.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 14737.54,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "puan": 3,
+       "sure_sn": 11.2
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Link mi gösterdin Linki gösterdik gösterdik mi",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 14767.95,
+       "gerekce": "İçerik, bir oyun ortamında rastgele bir kişinin girmesi üzerine ortaya çıkan kafa karışıklığı ve panikli tepkilere dayanmaktadır. Dökümde bir kurulum ve net bir espri sonucu yoktur; yalnızca teknik bir sorun ve buna verilen tepki mevcuttur. Bu nedenle puan 0-3 aralığındadır.",
+       "kanitli": false,
+       "kurulum_alintisi": "Abi kapatsana Başkası girdi Bu kim Ya kardeşim senin ne işin var burada",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 14754.7,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 2.6
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15001,\"limit\":15000}}",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "step",
+       "alinti": "",
+       "espri_sn": 0,
+       "gerekce": "Kesit, oyun/stream içi teknik bir olayın anlatımı ve tepkisel cümlelerden oluşuyor. Bağlam bilmeyen izleyici için anlamlı, bağımsız bir komik kurulum ve net sonuç içermiyor. Yalnızca durum açıklamaları ve tepkeler var.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 85.1
+      }
+     ],
+     "puan": 4.0,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 14735.44,
+       "bit": 14736.2,
+       "metin": "Ne oldu lan?"
+      },
+      {
+       "bas": 14736.4,
+       "bit": 14737.3,
+       "metin": "Ne oldu lan?"
+      },
+      {
+       "bas": 14737.54,
+       "bit": 14738.04,
+       "metin": "Step çöktü."
+      },
+      {
+       "bas": 14738.26,
+       "bit": 14738.9,
+       "metin": "Lan düştüm."
+      },
+      {
+       "bas": 14739.7,
+       "bit": 14740.46,
+       "metin": "Adam gidiyor ya."
+      },
+      {
+       "bas": 14741.54,
+       "bit": 14742.46,
+       "metin": "Gidiyor ya."
+      },
+      {
+       "bas": 14742.62,
+       "bit": 14743.14,
+       "metin": "Çıktı."
+      },
+      {
+       "bas": 14743.48,
+       "bit": 14744.16,
+       "metin": "Çıktı."
+      },
+      {
+       "bas": 14744.24,
+       "bit": 14744.42,
+       "metin": "Gidiyor."
+      },
+      {
+       "bas": 14747.36,
+       "bit": 14749.36,
+       "metin": "Okuyordum ya resmen attı beni"
+      },
+      {
+       "bas": 14750.94,
+       "bit": 14751.92,
+       "metin": "Geri geliyor"
+      },
+      {
+       "bas": 14754.7,
+       "bit": 14761.66,
+       "metin": "Abi kapatsana Başkası girdi Bu kim Ya kardeşim senin ne işin var burada"
+      },
+      {
+       "bas": 14764.13,
+       "bit": 14766.17,
+       "metin": "Nasıl girdi hocam buraya"
+      },
+      {
+       "bas": 14767.95,
+       "bit": 14777.45,
+       "metin": "Link mi gösterdin Linki gösterdik gösterdik mi Nuri'nin kamerasını ayarlarken orada bir şeylere tıklandı ya orada link gözükmüş olabilir."
+      }
+     ],
+     "dokum_metni": "Ne oldu lan? Ne oldu lan? Step çöktü. Lan düştüm. Adam gidiyor ya. Gidiyor ya. Çıktı. Çıktı. Gidiyor. Okuyordum ya resmen attı beni Geri geliyor Abi kapatsana Başkası girdi Bu kim Ya kardeşim senin ne işin var burada Nasıl girdi hocam buraya Link mi gösterdin Linki gösterdik gösterdik mi Nuri'nin kamerasını ayarlarken orada bir şeylere tıklandı ya orada link gözükmüş olabilir.",
+     "klip_baslangic_sn": 14735.09,
+     "klip_bitis_sn": 14777.8
+    },
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "f4dfe7cdc7222da5752491a536427ea00f7ef43978e668b0a4f37671cc73fbf4",
+    "paket_imza": "ae410aba4ff3164746cf9ad90bcb15396b794e66d6375d2f361006cad6daaf3f",
+    "puan": 61.0,
+    "surum": 1
+   },
+   "kanal_url": "https://kick.com/hype",
+   "kaynak": {
+    "dokum_metni": "Ne oldu lan? Ne oldu lan? Step çöktü. Lan düştüm. Adam gidiyor ya. Gidiyor ya. Çıktı. Çıktı. Gidiyor. Okuyordum ya resmen attı beni Geri geliyor Abi kapatsana Başkası girdi Bu kim Ya kardeşim senin ne işin var burada Nasıl girdi hocam buraya Link mi gösterdin Linki gösterdik gösterdik mi Nuri'nin kamerasını ayarlarken orada bir şeylere tıklandı ya orada link gözükmüş olabilir.",
+    "kanal_url": "https://kick.com/hype",
+    "klip_baslangic_sn": 14735.09,
+    "klip_bitis_sn": 14777.8,
+    "vod_url": "https://kick.com/hype/videos/01a275e0-6d20-77c2-9612-e1074ce2d438",
+    "yayin_tarihi": "2026-12-14"
+   },
+   "metin": {
+    "aciklama": "Yayıncı oyunda merdiven çökünce düşüyor.\nKaynak: https://kick.com/hype\nKomixsi",
+    "baslik": "Hype Step çöküp düşüyor",
+    "etiketler": [
+     "#Hype",
+     "#Kick",
+     "#VRChat",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "metin_ozeti": "7f01b0a9fd80740789332937c6bed33ee54d00bf69c4965e00013116e7abc5fc",
+    "otomatik": true,
+    "ozet": "f4dfe7cdc7222da5752491a536427ea00f7ef43978e668b0a4f37671cc73fbf4",
+    "zaman": "2026-12-15T07:32:49Z"
+   },
+   "otomatik": true,
+   "oyun": "VRChat",
+   "paket": "cikti/hype-20261214-01a275e0/klip-03.json",
+   "sure": 39.91,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-14",
+   "yayinci": "Hype",
+   "yayinda": {
+    "kapak": "klip-hype-20261214-01a275e0-klip-03-kapak.jpg",
+    "mp4_1080": "klip-hype-20261214-01a275e0-klip-03-1080.mp4",
+    "mp4_540": "klip-hype-20261214-01a275e0-klip-03-540.mp4",
+    "mp4_720": "klip-hype-20261214-01a275e0-klip-03-720.mp4",
+    "sure": 39.91,
+    "yuklenen_ozet": "f4dfe7cdc7222da5752491a536427ea00f7ef43978e668b0a4f37671cc73fbf4",
+    "zaman": "2026-12-15T07:34:35Z"
+   }
+  },
   "jahrein-20261116-82e22279-klip-02": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/jahrein",
