@@ -1,0 +1,324 @@
+"""Günlük kanal paylaşım özeti ve sessiz durma alarmı (DA 1).
+
+4 kanalı tek Telegram mesajında özetler (İstanbul günü):
+  1. Komixi YouTube Shorts (gizli + açık)
+  2. CTRL+A GAME Instagram Kartlar
+  3. CTRL+A GAME Instagram Reels
+  4. CTRL+A GAME YouTube Video/Shorts
+
+Her kanal için: paylaşılan / bekleyen / neden (kuyruk boş, sessiz saat, büyük model engelli, degraded_no_audio, vb.)
+ve belirlenen saatten sonra 0 paylaşım varsa ALARM satırı üretir.
+`--kuru`: yalnız ekrana yazdırır (Telegram göndermez).
+`--gonder`: mevcut `klip_yayin.telegram_gonder` + `klip_sosyal._telegram_kacis` ile yollar.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import json
+import pathlib
+import sys
+from typing import Any
+
+KOK = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(KOK / "tools"))
+
+import buyuk_model as bm  # noqa: E402
+import klip_sosyal as ks  # noqa: E402
+
+IST_TZ = datetime.timezone(datetime.timedelta(hours=3))
+VARSAYILAN_ALARM_SAAT = 18
+
+
+def _json_oku(yol: pathlib.Path, varsayilan: Any) -> Any:
+    try:
+        return json.loads(pathlib.Path(yol).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return varsayilan
+
+
+def _ist_gun_tarihi(zaman_str: str) -> str | None:
+    s = str(zaman_str or "").strip()
+    if not s:
+        return None
+    try:
+        dt = datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=datetime.timezone.utc)
+        return dt.astimezone(IST_TZ).strftime("%Y-%m-%d")
+    except ValueError:
+        return s[:10] if len(s) >= 10 else None
+
+
+def _sessiz_saat_icinde_mi(utc_saat: int, aralik: dict[str, Any] | None) -> bool:
+    if not isinstance(aralik, dict):
+        return False
+    bas, son = aralik.get("bas"), aralik.get("son")
+    if not isinstance(bas, int) or not isinstance(son, int):
+        return False
+    if bas == son:
+        return False
+    if bas < son:
+        return bas <= utc_saat < son
+    return utc_saat >= bas or utc_saat < son
+
+
+def ozet_hesapla(
+    *,
+    kok: pathlib.Path = KOK,
+    simdi: datetime.datetime | None = None,
+    alarm_saat: int = VARSAYILAN_ALARM_SAAT,
+    veri_dizin: pathlib.Path | None = None,
+    gonderilenler: dict[str, Any] | None = None,
+    klipler: dict[str, Any] | None = None,
+    videolar: dict[str, Any] | None = None,
+    icerik: dict[str, Any] | list[Any] | None = None,
+    ayarlar: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Build structured daily summary across all 4 channels + big-model budget/blocked status."""
+    now_ist = (simdi.astimezone(IST_TZ) if simdi and simdi.tzinfo else
+               simdi.replace(tzinfo=IST_TZ) if simdi else datetime.datetime.now(IST_TZ))
+    now_utc = now_ist.astimezone(datetime.timezone.utc)
+    gun = now_ist.strftime("%Y-%m-%d")
+    saat_ist = now_ist.hour
+
+    ayar = ayarlar if isinstance(ayarlar, dict) else _json_oku(kok / "sosyal" / "ayarlar.json", {})
+    gond = gonderilenler if isinstance(gonderilenler, dict) else _json_oku(kok / "sosyal" / "gonderilenler.json", {})
+    klip_m = klipler if isinstance(klipler, dict) else _json_oku(kok / "data" / "klipler.json", {})
+    vid_m = videolar if isinstance(videolar, dict) else _json_oku(kok / "data" / "videolar.json", {})
+    ic_ham = icerik if icerik is not None else _json_oku(kok / "data" / "icerik.json", {})
+
+    # 1. Bugün paylaşılanlar (İstanbul günü)
+    komixi_yt = 0
+    komixi_gizli = 0
+    ctrl_ig_kart = 0
+    ctrl_ig_reel = 0
+    ctrl_yt = 0
+
+    for anahtar, kayit in gond.items():
+        if not isinstance(kayit, dict) or kayit.get("durum") != "tamam":
+            continue
+        k_gun = _ist_gun_tarihi(kayit.get("zaman") or kayit.get("niyet_zamani") or "")
+        if k_gun != gun:
+            continue
+        parcalar = str(anahtar).split("|")
+        bicim = parcalar[3] if len(parcalar) == 4 else ""
+        platform = kayit.get("platform") or (parcalar[2] if len(parcalar) == 4 else "")
+        tur = kayit.get("sosyal_tur") or ""
+        if tur in ("klip", "derleme") or (len(parcalar) == 4 and parcalar[1] in ("klip", "derleme")):
+            if platform == "youtube":
+                komixi_yt += 1
+                if kayit.get("gizli"):
+                    komixi_gizli += 1
+        else:
+            if platform == "instagram" and bicim == "gorsel":
+                ctrl_ig_kart += 1
+            elif platform == "instagram" and bicim == "reel":
+                ctrl_ig_reel += 1
+            elif platform == "youtube":
+                ctrl_yt += 1
+
+    # 2. Bekleyenler ve nedenler
+    # a) Komixi YT Shorts
+    klip_ogeler = klip_m.get("ogeler") if isinstance(klip_m.get("ogeler"), dict) else {}
+    komixi_bekleyen_onayli = 0
+    komixi_kuyrukta = 0
+    komixi_gecici_nedenler: dict[str, int] = {}
+    for _, e in klip_ogeler.items():
+        if not isinstance(e, dict) or e.get("youtube"):
+            continue
+        if ks.onay_gecerli(e):
+            komixi_bekleyen_onayli += 1
+        elif isinstance(e.get("kuyruk"), dict):
+            komixi_kuyrukta += 1
+        red = e.get("otomatik_red")
+        if isinstance(red, dict) and red.get("gecici") is True:
+            n = str(red.get("neden") or "gecici")
+            komixi_gecici_nedenler[n] = komixi_gecici_nedenler.get(n, 0) + 1
+
+    # b) CTRL+A GAME videolar (IG Reels & YT Shorts bekleyenler)
+    vid_map = vid_m.get("videolar") if isinstance(vid_m.get("videolar"), dict) else {}
+    en_eski_gun = int(ayar.get("en_eski_gun", 5) or 5)
+    sinir_tarih = (now_ist - datetime.timedelta(days=en_eski_gun)).strftime("%Y-%m-%d")
+    reel_bekleyen = 0
+    yt_bekleyen = 0
+    for _, diller in vid_map.items():
+        if not isinstance(diller, dict):
+            continue
+        for _, v in diller.items():
+            if not isinstance(v, dict):
+                continue
+            ug = _ist_gun_tarihi(v.get("uretildi") or "") or ""
+            if ug and ug < sinir_tarih:
+                continue
+            if not v.get("instagram"):
+                reel_bekleyen += 1
+            if not v.get("youtube"):
+                yt_bekleyen += 1
+
+    # c) CTRL+A GAME IG Kartlar (son en_eski_gun haberlerinden henüz gorsel paylaşılmayanlar)
+    haberler = ic_ham.get("haberler") if isinstance(ic_ham, dict) else (ic_ham if isinstance(ic_ham, list) else [])
+    kart_bekleyen = 0
+    for h in haberler or []:
+        if not isinstance(h, dict):
+            continue
+        hid = str(h.get("id") or "")
+        htarih = str(h.get("tarih") or "")[:10]
+        if not hid or (htarih and htarih < sinir_tarih):
+            continue
+        g_anahtar = f"{hid}|tr|instagram|gorsel"
+        if g_anahtar not in gond:
+            kart_bekleyen += 1
+
+    # 3. Büyük model bütçe ve engelli durumu
+    vd = veri_dizin or bm.veri_dizini()
+    butce = bm.butce_ozeti(veri_dizin=vd, ayar=bm.buyuk_model_ayari(ayar), simdi=now_ist.timestamp())
+    engelli = bm.engelli_oku(vd)
+    aktif_engelli = engelli if (isinstance(engelli, dict) and engelli.get("tarih_ist") == gun) else None
+
+    video_sessiz = _sessiz_saat_icinde_mi(now_utc.hour, ayar.get("video_sessiz_saat_utc"))
+    klip_ayar = ayar.get("klip") if isinstance(ayar.get("klip"), dict) else {}
+    klip_sessiz = _sessiz_saat_icinde_mi(now_utc.hour, klip_ayar.get("sessiz_saat_utc"))
+
+    def _komixi_neden() -> str:
+        if komixi_yt > 0:
+            return f"normal ({komixi_gizli} gizli)" if komixi_gizli else "normal"
+        if aktif_engelli and "komixi" in str(aktif_engelli.get("hat", "")):
+            return f"büyük model engelli (sıfırlanma: {aktif_engelli.get('en_erken_sifirlama') or '?'})"
+        if komixi_gecici_nedenler:
+            oz = ", ".join(f"{k}={v}" for k, v in sorted(komixi_gecici_nedenler.items()))
+            return f"geçici beklemede ({oz})"
+        if komixi_bekleyen_onayli > 0:
+            return "onaylı klip sosyal.yml turunu bekliyor"
+        if klip_sessiz:
+            return "sessiz saat (UTC)"
+        return "bugün uygun klip çıkmadı"
+
+    def _ctrl_neden(paylasilan: int, bekleyen: int, sessiz: bool, kapali: bool) -> str:
+        if kapali:
+            return "ayarlarda kapalı"
+        if paylasilan > 0:
+            return "normal"
+        if aktif_engelli:
+            return f"büyük model engelli (sıfırlanma: {aktif_engelli.get('en_erken_sifirlama') or '?'})"
+        if sessiz:
+            return "sessiz saat (UTC)"
+        if bekleyen > 0:
+            return "tercih saati veya sonraki sosyal.yml turu bekleniyor"
+        return "kuyrukta yeni aday yok"
+
+    gunluk_max = ayar.get("gunluk_en_fazla") if isinstance(ayar.get("gunluk_en_fazla"), dict) else {}
+    tr_hesap = (ayar.get("hesaplar") or {}).get("tr") if isinstance(ayar.get("hesaplar"), dict) else {}
+    tr_hesap = tr_hesap if isinstance(tr_hesap, dict) else {}
+
+    kanallar = [
+        {
+            "ad": "Komixi YT Shorts",
+            "etkin": bool(klip_ayar.get("youtube", True)),
+            "paylasilan": komixi_yt,
+            "bekleyen": komixi_bekleyen_onayli + komixi_kuyrukta,
+            "neden": _komixi_neden(),
+        },
+        {
+            "ad": "CTRL IG Kartlar",
+            "etkin": bool(tr_hesap.get("instagram", True)) and int(gunluk_max.get("instagram", 4) or 0) > 0,
+            "paylasilan": ctrl_ig_kart,
+            "bekleyen": kart_bekleyen,
+            "neden": _ctrl_neden(ctrl_ig_kart, kart_bekleyen, False,
+                                 not (tr_hesap.get("instagram", True) and int(gunluk_max.get("instagram", 4) or 0) > 0)),
+        },
+        {
+            "ad": "CTRL IG Reels",
+            "etkin": bool(tr_hesap.get("instagram_reel", True)) and int(gunluk_max.get("instagram_reel", 3) or 0) > 0,
+            "paylasilan": ctrl_ig_reel,
+            "bekleyen": reel_bekleyen,
+            "neden": _ctrl_neden(ctrl_ig_reel, reel_bekleyen, video_sessiz,
+                                 not (tr_hesap.get("instagram_reel", True) and int(gunluk_max.get("instagram_reel", 3) or 0) > 0)),
+        },
+        {
+            "ad": "CTRL YT Video/Shorts",
+            "etkin": bool(tr_hesap.get("youtube", True)) and int(gunluk_max.get("youtube", 4) or 0) > 0,
+            "paylasilan": ctrl_yt,
+            "bekleyen": yt_bekleyen,
+            "neden": _ctrl_neden(ctrl_yt, yt_bekleyen, video_sessiz,
+                                 not (tr_hesap.get("youtube", True) and int(gunluk_max.get("youtube", 4) or 0) > 0)),
+        },
+    ]
+
+    alarmlar = [
+        k["ad"] for k in kanallar
+        if k["etkin"] and k["paylasilan"] == 0 and saat_ist >= alarm_saat
+    ]
+
+    return {
+        "tarih_ist": gun,
+        "saat_ist": now_ist.strftime("%H:%M"),
+        "alarm_saat": alarm_saat,
+        "alarm_var": bool(alarmlar),
+        "alarmlar": alarmlar,
+        "kanallar": kanallar,
+        "butce": {
+            "neon": butce["toplam"].get("neon", 0),
+            "neon_tavan": butce["tavan"].get("neon", 90),
+            "astra": butce["toplam"].get("astra", 0),
+            "astra_tavan": butce["tavan"].get("astra", 60),
+        },
+        "engelli": aktif_engelli,
+    }
+
+
+def ozet_metni(ozet: dict[str, Any]) -> str:
+    """Format daily summary into a concise Turkish Telegram message."""
+    baslik = (
+        f"ALARM · Günlük Paylaşım Özeti ({ozet['tarih_ist']} {ozet['saat_ist']} TR)"
+        if ozet["alarm_var"]
+        else f"Günlük Paylaşım Özeti ({ozet['tarih_ist']} {ozet['saat_ist']} TR)"
+    )
+    satirlar = [baslik, ""]
+    for k in ozet["kanallar"]:
+        durum_isaret = "!" if (k["ad"] in ozet["alarmlar"]) else "•"
+        satirlar.append(
+            f"{durum_isaret} {k['ad']}: {k['paylasilan']} paylaşıldı, {k['bekleyen']} bekliyor ({k['neden']})"
+        )
+    b = ozet["butce"]
+    satirlar.append("")
+    satirlar.append(f"Büyük model bütçe: Neon {b['neon']}/{b['neon_tavan']} · Astra {b['astra']}/{b['astra_tavan']}")
+    if ozet.get("engelli"):
+        e = ozet["engelli"]
+        satirlar.append(f"Engelli: {e.get('neden', '?')} (sıfırlanma: {e.get('en_erken_sifirlama') or '?'})")
+    if ozet["alarm_var"]:
+        satirlar.append(f"ALARM (saat ≥ {ozet['alarm_saat']:02d}:00, 0 paylaşım): {', '.join(ozet['alarmlar'])}")
+    return "\n".join(satirlar)
+
+
+def main(argv: list[str] | None = None) -> int:
+    for akis in (sys.stdout, sys.stderr):
+        try:
+            akis.reconfigure(encoding="utf-8")
+        except (AttributeError, OSError):
+            pass
+    ap = argparse.ArgumentParser(description="Günlük 4 kanal Telegram paylaşım özeti (DA 1).")
+    ap.add_argument("--kuru", action="store_true", help="Telegram göndermez, yalnız özeti ekrana yazar")
+    ap.add_argument("--gonder", action="store_true", help="Mevcut Telegram göndericisiyle (klip_yayin.telegram_gonder) yollar")
+    ap.add_argument("--json", action="store_true", help="Yapısal JSON çıktısı ver")
+    ap.add_argument("--alarm-saat", type=int, default=VARSAYILAN_ALARM_SAAT,
+                    help=f"Bu İstanbul saatinden itibaren 0 paylaşımda ALARM verir (varsayılan {VARSAYILAN_ALARM_SAAT})")
+    args = ap.parse_args(argv)
+
+    ozet = ozet_hesapla(alarm_saat=args.alarm_saat)
+    metin = ozet_metni(ozet)
+    if args.json:
+        print(json.dumps(ozet, ensure_ascii=False, indent=2))
+    else:
+        print(metin)
+    if args.gonder and not args.kuru:
+        import klip_yayin as ky
+        ok = ky.telegram_gonder(ks._telegram_kacis(metin))
+        if not ok:
+            print("UYARI: Telegram gönderimi başarısız oldu", file=sys.stderr)
+            return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
