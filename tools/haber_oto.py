@@ -419,7 +419,8 @@ def kaynak_tara(source, now):
 def tara(now=None):
     now = now or simdi()
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-        results = list(pool.map(lambda s: kaynak_tara(s, now), CONFIG['kaynaklar']))
+        # Panelden kapatılan kaynak ("kapali": true) taranmaz; kaydı dosyada kalır, yeniden açılabilir.
+        results = list(pool.map(lambda s: kaynak_tara(s, now), [s for s in CONFIG['kaynaklar'] if not s.get('kapali')]))
     return {'zaman': now.isoformat(), 'kaynaklar': [s for s, _ in results],
             'adaylar': [item for _, items in results for item in items]}
 

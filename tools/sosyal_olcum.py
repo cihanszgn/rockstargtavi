@@ -151,6 +151,18 @@ def kanal_anahtari(platform: str, dil: str) -> tuple[str, str]:
     return f"{dil}_{platform}", dil
 
 
+def kanal_birlestir(yeni: list[dict], durum: str, onceki: list[dict]) -> list[dict]:
+    """Hata/kısmi listede önceki öğeler kaybolmasın: tamamsa yeni liste, değilse kimliğe göre birleşim (yeni önde)."""
+    if durum == "tamam" or not onceki:
+        return yeni
+    if not yeni:
+        return list(onceki)
+    gorulen = {str(x.get("kimlik")) for x in yeni}
+    birlesik = list(yeni) + [x for x in onceki if str(x.get("kimlik")) not in gorulen]
+    birlesik.sort(key=lambda x: x.get("zaman") or "", reverse=True)
+    return birlesik
+
+
 def youtube_kanal_listele(ag, sir: dict, dil: str, gunluk: Gunluk, hatalar: list) -> tuple[list[dict], str, str]:
     """Kanalın tüm videolarını (gizli/liste dışı dahil) sayfalı listeler -> (ogeler, durum, hata)."""
     try:
@@ -195,6 +207,8 @@ def youtube_kanal_listele(ag, sir: dict, dil: str, gunluk: Gunluk, hatalar: list
         if not nxt or nxt == page_token:
             break
         page_token = nxt
+    else:
+        hata_notu = f"sayfa sınırı ({MAX_SAYFA_YT}) doldu, liste eksik olabilir"
 
     ogeler: list[dict] = []
     for i in range(0, len(vid_ids), 50):
@@ -236,6 +250,7 @@ def youtube_kanal_listele(ag, sir: dict, dil: str, gunluk: Gunluk, hatalar: list
                 "kucuk_resim": kapak,
                 "zaman": str(sn.get("publishedAt") or ""),
                 "gorunurluk": str(st.get("privacyStatus") or "unknown"),
+                "planli": str(st.get("publishAt") or ""),
                 "sure_sn": sure_sn,
                 "izlenme": sayi(stat.get("viewCount")),
                 "begeni": sayi(stat.get("likeCount")),
@@ -300,6 +315,8 @@ def instagram_kanal_listele(ag, sir: dict, dil: str, surum: str, gunluk: Gunluk,
         if not data or not nxt_cursor or nxt_cursor == after:
             break
         after = nxt_cursor
+    else:
+        hata_notu = f"sayfa sınırı ({MAX_SAYFA_IG}) doldu, liste eksik olabilir"
     ogeler.sort(key=lambda x: x.get("zaman") or "", reverse=True)
     durum = "tamam" if not hata_notu else ("kismi" if ogeler else "hata")
     return ogeler, durum, hata_notu
@@ -631,8 +648,7 @@ def calistir(*, kayit_yolu=KAYIT, manifest_yolu=MANIFEST, ayar_yolu=AYAR, olcum_
                 hatalar.append({"platform": platform, "dil": dil, "ne": "kanal listesi", "neden": k_hata})
             k_anahtar, k_hesap = kanal_anahtari(platform, dil)
             onceki_ogeler = ((eski_liste.get("hesaplar") or {}).get(k_anahtar) or {}).get("ogeler") or []
-            if k_durum == "hata" and not k_ogeler and onceki_ogeler:
-                k_ogeler = onceki_ogeler
+            k_ogeler = kanal_birlestir(k_ogeler, k_durum, onceki_ogeler)
             kanal_hesaplar[k_anahtar] = {
                 "platform": platform,
                 "hesap": k_hesap,

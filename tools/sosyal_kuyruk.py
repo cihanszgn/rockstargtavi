@@ -11,6 +11,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import oyun_adi
+import panel_komut
 from site_metin import SAYFA, REHBER_KLASOR
 
 DILLER = ("tr", "en", "fr", "es", "de", "nl", "zh")
@@ -236,7 +237,8 @@ def adaylar(veri, kok: Path, ayar, bugun: date, simdi: datetime):
         for x in sonuc:
             if x["sosyal_tur"] != "arsiv" and gta_mi(x):
                 x["gta_oncelik"] = True
-    return sonuc
+    # İçerik panelinin sıra düzeltmeleri (iptal, erteleme, öncelik, metin): sosyal/kuyruk-ozel.json
+    return panel_komut.ozel_uygula(sonuc, panel_komut.ozel_oku(kok / "sosyal"), simdi or datetime.now(timezone.utc))
 
 
 GTA_ID = "gta-vi"

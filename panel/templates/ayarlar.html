@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_ortak.html" import simge %}
+{% block baslik %}Ayarlar{% endblock %}
+{% block icerik %}
+<div class="bas">
+  <h1>Ayarlar</h1>
+  <p>Paylaşım hattının bütün ayarları, ne işe yaradıklarıyla. Bu aşamada yalnız okunur; değiştirme sonraki aşamada gelecek.</p>
+</div>
+{% if not gruplar %}<p class="bos">Ayar dosyası okunamadı.</p>{% endif %}
+{% for g in gruplar %}
+<section class="bolum blok" aria-labelledby="g{{ loop.index }}">
+  <h2 id="g{{ loop.index }}">{{ g.ad }}</h2>
+  <dl class="ayar-liste">
+    {% for s in g.satirlar %}
+    <div class="ayar">
+      <dt><span class="etiket">{{ s.etiket }}</span><span class="deger">{{ s.deger }}</span></dt>
+      <dd>{% if s.bilinmiyor %}<span class="metin-soluk">Bu ayarın açıklaması henüz yazılmadı.</span>{% else %}{{ s.aciklama }}{% endif %}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+</section>
+{% if loop.first and matris and matris.diller %}
+<section class="bolum blok" aria-labelledby="matris-baslik">
+  <h2 id="matris-baslik">Hangi dilde hangi platform açık</h2>
+  <p class="ara-bilgi">{{ matris.aciklama }}</p>
+  <div class="matris">
+    <table class="tablo">
+      <thead><tr><th scope="col">Dil</th>{% for pl in matris.platformlar %}<th scope="col">{{ pl }}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {% for d in matris.diller %}
+        <tr><th scope="row">{{ d.ad }}</th>
+        {% for v in d.degerler %}<td>{% if v %}<span class="acik-kapali evet">{{ simge("tamam") }}Açık</span>{% else %}<span class="acik-kapali hayir">{{ simge("carpi") }}Kapalı</span>{% endif %}</td>{% endfor %}
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endfor %}
+{% if notlar %}
+<section class="bolum blok" aria-labelledby="not-baslik">
+  <h2 id="not-baslik">Ayar dosyasındaki notlar</h2>
+  <dl class="ayar-liste">
+    {% for n in notlar %}<div class="ayar"><dt><span class="etiket">{{ n.baslik }}</span></dt><dd>{{ n.metin }}</dd></div>{% endfor %}
+  </dl>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,90 @@
+{% macro simge(ad, sinif="s") %}<svg class="{{ sinif }}" aria-hidden="true" focusable="false"><use href="/static/simge.svg#{{ ad }}"></use></svg>{% endmacro %}
+
+{% macro gezinti(aktif, csrf) %}
+<ul class="gez">
+  {% for anahtar, adres, ad, ikon in [
+      ("genel", "/", "Genel bakış", "genel"),
+      ("ctrl", "/ctrl-agame", "ctrl-agame", "ctrl"),
+      ("komixi", "/komixi", "Komixi", "komixi"),
+      ("kaynaklar", "/kaynaklar", "Haber kaynakları", "kaynak"),
+      ("ayarlar", "/ayarlar", "Ayarlar", "ayar"),
+      ("saglik", "/saglik", "İşler ve sağlık", "saglik")] %}
+  <li><a href="{{ adres }}"{% if aktif == anahtar %} aria-current="page"{% endif %}>{{ simge(ikon) }}{{ ad }}</a></li>
+  {% endfor %}
+</ul>
+<div class="gez-baslik" aria-hidden="true">Sonraki aşamalar</div>
+<ul class="gez" aria-label="Sonraki aşamalar">
+  {% for ad in ["Ayarları düzenleme", "Klip bekleme odası", "Video yükle, Shorts ve Reels", "Paylaşılanı düzenleme"] %}
+  <li><span class="pasif" aria-disabled="true">{{ simge("yakinda") }}{{ ad }}<span class="etiket-yakinda">Yakında</span></span></li>
+  {% endfor %}
+</ul>
+<div class="gez-ayrac"></div>
+<ul class="gez">
+  <li><a href="/sifre"{% if aktif == "sifre" %} aria-current="page"{% endif %}>{{ simge("sifre") }}Parolayı değiştir</a></li>
+  <li><form method="post" action="/cikis"><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit">{{ simge("cikis") }}Çıkış yap</button></form></li>
+</ul>
+{% endmacro %}
+
+{% macro rozet_durum(durum, metin) %}
+{% set ikon = {"iyi": "tamam", "uyari": "uyari", "kotu": "carpi"}.get(durum, "nokta") %}
+<span class="rozet {{ durum }}">{{ simge(ikon) }}{{ metin }}</span>
+{% endmacro %}
+
+{% macro gorunurluk(g) %}
+{% if g.kaynak == "defter" %}<span class="rozet uyari">{{ simge("uyari") }}Kanalda bulunamadı</span>
+{% elif g.gorunurluk == "public" %}<span class="rozet iyi">{{ simge("acik") }}{{ g.gorunurluk_ad }}</span>
+{% elif g.gorunurluk == "private" %}<span class="rozet kotu">{{ simge("kilit") }}{{ g.gorunurluk_ad }}</span>
+{% elif g.gorunurluk == "unlisted" %}<span class="rozet uyari">{{ simge("goz") }}{{ g.gorunurluk_ad }}</span>
+{% elif g.gorunurluk and g.gorunurluk != "unknown" %}<span class="rozet">{{ simge("nokta") }}{{ g.gorunurluk_ad }}</span>
+{% endif %}
+{% endmacro %}
+
+{% macro sayfalar(sayfa, toplam_sayfa, bag) %}
+{% if toplam_sayfa > 1 %}
+<nav class="sayfalar" aria-label="Sayfalar">
+  {% if sayfa > 1 %}<a class="dugme ikincil" href="{{ bag(sayfa=sayfa - 1) }}" rel="prev">{{ simge("geri") }}Önceki</a>{% else %}<span class="bosluk"></span>{% endif %}
+  <span class="orta">Sayfa {{ sayfa }} / {{ toplam_sayfa }}</span>
+  {% if sayfa < toplam_sayfa %}<a class="dugme ikincil" href="{{ bag(sayfa=sayfa + 1) }}" rel="next">Sonraki{{ simge("ileri") }}</a>{% else %}<span class="bosluk"></span>{% endif %}
+</nav>
+{% endif %}
+{% endmacro %}
+
+{% macro gonderi(g, once) %}
+<li class="oge">
+  <div class="kapak-kutu">
+    {% set k = g.kapak|kapak %}
+    <img class="kapak" src="{{ k or '/static/kapak-yok.svg' }}" alt="" width="120" height="160" loading="lazy" decoding="async">
+    {% if g.sure_sn %}<span class="rozet">{{ g.sure_sn|sure }}</span>{% endif %}
+  </div>
+  <div class="oge-govde">
+    <div class="oge-ust">
+      <span class="rozet">{{ "Instagram" if g.platform == "instagram" else "YouTube" }} · {{ g.tur_ad }}</span>
+      {{ gorunurluk(g) }}
+      {% if g.planli %}<span class="rozet uyari">{{ simge("saat") }}Planlı: {{ g.planli|tr }}</span>{% endif %}
+    </div>
+    {% set baslik = g.baslik or g.metin.split("\n")[0] %}
+    <h3>{{ baslik|kirp(140) if baslik else "Başlıksız" }}</h3>
+    <p class="zaman"><time datetime="{{ g.zaman.isoformat() if g.zaman else '' }}">{{ g.zaman|tr if g.zaman else "Tarih yok" }}</time>{% if g.zaman %} · {{ once(g.zaman) }}{% endif %}</p>
+    {% set govde = g.metin if g.baslik else g.metin[baslik|length:]|trim %}
+    {% if govde %}
+      {% if govde|length > 220 %}
+      <details class="tam"><summary><span class="metin metin-soluk kisa">{{ govde|kirp(220) }}</span><span class="ac">Tamamını göster</span><span class="kapa">Kısalt</span></summary><p class="metin metin-soluk">{{ govde }}</p></details>
+      {% else %}
+      <p class="metin metin-soluk">{{ govde }}</p>
+      {% endif %}
+    {% endif %}
+    {% if g.durum %}<p class="not">{{ simge("uyari") }}{{ g.durum }}</p>{% endif %}
+    <ul class="sayilar" aria-label="Etkileşim">
+      {% if g.izlenme is not none %}<li>{{ simge("goz") }}<span><b>{{ g.izlenme|sayi }}</b> izlenme</span></li>{% endif %}
+      {% if g.erisim is not none %}<li>{{ simge("acik") }}<span><b>{{ g.erisim|sayi }}</b> erişim</span></li>{% endif %}
+      {% if g.begeni is not none %}<li>{{ simge("kalp") }}<span><b>{{ g.begeni|sayi }}</b> beğeni</span></li>{% endif %}
+      {% if g.yorum is not none %}<li>{{ simge("yorum") }}<span><b>{{ g.yorum|sayi }}</b> yorum</span></li>{% endif %}
+      {% if g.kaydet is not none %}<li>{{ simge("kaydet") }}<span><b>{{ g.kaydet|sayi }}</b> kayıt</span></li>{% endif %}
+      {% if g.paylas is not none %}<li>{{ simge("paylas") }}<span><b>{{ g.paylas|sayi }}</b> paylaşım</span></li>{% endif %}
+    </ul>
+    <div class="oge-alt">
+      {% if g.url %}<a class="dis-bag" href="{{ g.url }}" target="_blank" rel="noopener noreferrer">{{ "Instagram'da aç" if g.platform == "instagram" else "YouTube'da aç" }}{{ simge("dis") }}</a>{% endif %}
+    </div>
+  </div>
+</li>
+{% endmacro %}

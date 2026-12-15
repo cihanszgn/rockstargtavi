@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% from "_ortak.html" import simge, rozet_durum %}
+{% block baslik %}İşler ve sağlık{% endblock %}
+{% block icerik %}
+<div class="bas">
+  <h1>İşler ve sağlık</h1>
+  <p>Verinin ne kadar taze olduğu, otomatik işlerin son sonucu ve panelin kendi durumu.</p>
+</div>
+{% if uyarilar %}
+<ul class="uyarilar" aria-label="Dikkat edilecekler">{% for u in uyarilar %}<li>{{ simge("uyari") }}<span>{{ u }}</span></li>{% endfor %}</ul>
+{% else %}
+<p class="temiz">{{ simge("tamam") }}Sorun görünmüyor.</p>
+{% endif %}
+
+<section class="blok" aria-labelledby="t-baslik">
+  <h2 id="t-baslik">Veri tazeliği</h2>
+  <table class="tablo yigin">
+    <thead><tr><th scope="col">Ne</th><th scope="col">Zaman</th><th scope="col">Durum</th></tr></thead>
+    <tbody>
+    {% for t in tazelik %}
+      <tr><td class="genis"><b>{{ t.ad }}</b></td>
+        <td data-ad="Zaman">{% if t.zaman %}{{ t.zaman|tr }} <span class="ara-bilgi">({{ once(t.zaman) }})</span>{% else %}Hiç{% endif %}</td>
+        <td data-ad="Durum">{% if t.durum == "iyi" %}{{ rozet_durum("iyi", "Güncel") }}{% elif t.durum == "uyari" %}{{ rozet_durum("uyari", "Eski") }}{% elif t.durum == "kotu" %}{{ rozet_durum("kotu", "Yok") }}{% else %}<span class="ara-bilgi">Bilgi</span>{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="bolum blok" aria-labelledby="h-baslik">
+  <h2 id="h-baslik">Hesap listeleri</h2>
+  <p class="ara-bilgi">Günlük ölçüm her hesabın gönderi listesini ayrı çeker; biri başarısız olsa öbürleri etkilenmez.</p>
+  <table class="tablo yigin">
+    <thead><tr><th scope="col">Hesap</th><th scope="col">Durum</th><th scope="col">Gönderi</th><th scope="col">Not</th></tr></thead>
+    <tbody>
+    {% for anahtar, hd in hesap_durum|dictsort %}
+      <tr><td class="genis"><b>{{ HESAP_AD.get(anahtar, anahtar) }}</b></td>
+        <td data-ad="Durum">{% if hd.durum == "tamam" %}{{ rozet_durum("iyi", "Tam") }}{% elif hd.durum == "kismi" %}{{ rozet_durum("uyari", "Eksik") }}{% else %}{{ rozet_durum("kotu", "Alınamadı") }}{% endif %}</td>
+        <td data-ad="Gönderi">{{ hd.toplam|sayi if hd.toplam is not none else "—" }}</td>
+        <td class="genis" data-ad="Not">{{ hd.hata or "—" }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="bolum blok" aria-labelledby="i-baslik">
+  <h2 id="i-baslik">Otomatik işler (GitHub)</h2>
+  {% if gh.isler %}
+  <table class="tablo yigin">
+    <thead><tr><th scope="col">İş</th><th scope="col">Son çalışma</th><th scope="col">Sonuç</th></tr></thead>
+    <tbody>
+    {% for i in gh.isler %}
+      <tr><td class="genis"><b>{{ i.ad }}</b> <span class="kimlik">{{ i.dosya }}</span></td>
+        <td data-ad="Son çalışma">{% if i.url %}<a href="{{ i.url }}" target="_blank" rel="noopener noreferrer">{{ i.zaman|tr if i.zaman else "Aç" }}</a>{% else %}{{ i.zaman|tr if i.zaman else "—" }}{% endif %}</td>
+        <td data-ad="Sonuç">{% if i.durum != "completed" %}{{ rozet_durum("notr", "Çalışıyor") }}{% elif i.sonuc == "success" %}{{ rozet_durum("iyi", "Başarılı") }}{% elif i.sonuc in ("failure", "timed_out") %}{{ rozet_durum("kotu", "Hata") }}{% else %}{{ rozet_durum("notr", "Atlandı ya da iptal") }}{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+  <p class="ara-bilgi">{% if gh.hata %}Son okuma başarısız: {{ gh.hata }}{% elif gh.zaman %}GitHub'dan {{ once(gh.zaman) }} okundu.{% else %}Henüz okunmadı.{% endif %}</p>
+</section>
+
+<section class="bolum blok" aria-labelledby="p-baslik">
+  <h2 id="p-baslik">Panelin kendisi</h2>
+  <dl class="ozellik">
+    <dt>Depo kopyası</dt><dd>{% if sabit %}Yerel klasör (deneme){% else %}{{ depo.sha[:10] or "Henüz yok" }}{% if depo.son_basari %} · {{ once(depo.son_basari) }} eşitlendi{% endif %}{% endif %}</dd>
+    {% if depo.hata %}<dt>Son eşitleme hatası</dt><dd class="durum-yazi kotu">{{ depo.hata }}</dd>{% endif %}
+    <dt>Sıra tahmini</dt><dd>{% if sira.hata %}<span class="durum-yazi kotu">{{ sira.hata }}</span>{% elif sira.zaman_hesap %}{{ once(sira.zaman_hesap) }} hesaplandı, {{ sira.ogeler|length }} dolu dilim{% else %}Henüz hesaplanmadı{% endif %}</dd>
+    <dt>Kapak önbelleği</dt><dd>{{ kapak.dosya }} resim, {{ kapak.boyut|boyut }}{% if kapak.olumsuz %} · {{ kapak.olumsuz }} adres alınamadı{% endif %}</dd>
+    {% if disk %}<dt>Sunucu diski</dt><dd{% if disk.dolu_yuzde >= 90 %} class="durum-yazi kotu"{% endif %}>%{{ disk.dolu_yuzde }} dolu, {{ disk.bos|boyut }} boş</dd>{% endif %}
+    <dt>Açık oturum</dt><dd>{{ oturum_say }}</dd>
+  </dl>
+  {% if depo.gecmis %}
+  <details class="tam bolum"><summary>Son eşitlemeler</summary>
+    <ul class="ozet-satirlar">{% for z, d, n in depo.gecmis|reverse %}<li><span>{{ z|tr }}{% if n %} · {{ n }}{% endif %}</span><b class="durum-yazi {{ 'iyi' if d == 'tamam' else 'kotu' }}">{{ "Tamam" if d == "tamam" else "Hata" }}</b></li>{% endfor %}</ul>
+  </details>
+  {% endif %}
+</section>
+{% endblock %}

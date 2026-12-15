@@ -1,0 +1,5 @@
+{
+ "surum": 1,
+ "_aciklama": "Panelin 'Şimdi paylaş' komutları (yalnız eklenir). sosyal_yayinla.py işler, sonucu panel-komut-sonuc.json'a yazar.",
+ "komutlar": []
+}

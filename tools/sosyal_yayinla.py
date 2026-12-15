@@ -60,6 +60,7 @@ import video_site as vs  # noqa: E402
 import sosyal_kuyruk as sk  # noqa: E402
 import sosyal_etiket as se  # noqa: E402
 import klip_sosyal as ks  # noqa: E402
+import panel_komut  # noqa: E402
 from oyun_adi import takma_adlar  # noqa: E402
 
 KAYIT = KOK / "sosyal" / "gonderilenler.json"
@@ -1192,7 +1193,8 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
         onceki = set()
     kullanilan = {(kayit_hesabi(k, kayit[k]), k.split('|')[2]) for k in onceki if k in kayit and kayit[k].get('durum') == 'tamam'}
     esik = video_esigi(ayar)
-    video_kuyrugu = sorted(kuyruk, key=lambda x: (sk.video_hype(x, esik), x.get("tarih", "")), reverse=True)
+    video_kuyrugu = sorted(kuyruk, key=lambda x: (panel_komut.panel_onceligi(x), sk.video_hype(x, esik), x.get("tarih", "")),
+                           reverse=True)  # panelin "öne al / sona at" düzeltmesi önce gelir
     takma, oyun_gonderileri = {}, {}
     if sk.oyun_bekleme_saati(ayar, "") or sk.oyun_bekleme_saati(ayar, sk.GTA_ID):
         takma = takma_adlar(kayit_yolu.parent.parent)
@@ -1780,6 +1782,11 @@ def main(argv=None) -> int:
     veri = json.loads(ICERIK.read_text(encoding="utf-8"))
     simdi = datetime.now(timezone.utc)
     kuyruk = sk.adaylar(veri, KOK, ayar, simdi.date(), simdi)
+    # İçerik panelinin "Şimdi paylaş" komutları normal turdan önce, kendi gevşetilmiş ayarıyla işlenir.
+    komut_hatalari: list = []
+    panel_komut.komutlari_isle(KOK / "sosyal", simdi, lambda k: panel_paylas(
+        k, ayar, veri, kuyruk, kayit_yolu=KAYIT, manifest_yolu=vs.MANIFEST_YOLU, tum=sirlari_oku(), ag=Ag(),
+        dry_run=a.dry_run, simdi=simdi, hatalar=komut_hatalari), dry_run=a.dry_run)
     gizli_yuklenen: list = []
     gonderilen, hatalar, atlanan = calistir(ayar, veri, kayit_yolu=KAYIT, manifest_yolu=vs.MANIFEST_YOLU, tum=sirlari_oku(), ag=Ag(),
                                             dry_run=a.dry_run, bugun=simdi.date(), simdi=simdi,
@@ -1798,10 +1805,49 @@ def main(argv=None) -> int:
                                   yalniz_eksik=True, azami=YT_KAPAK_ONARIM_AZAMI)
         except Exception as h:  # noqa: BLE001 - kapak onarımı paylaşım turunu düşürmemeli
             print(f"Kapak onarımı atlandı: {h}")
+    hatalar = komut_hatalari + hatalar
     if hatalar:
         print("HATALAR:\n  " + "\n  ".join(hatalar))
         return 1
     return 0
+
+
+def panel_paylas(komut: dict, ayar: dict, veri: list, kuyruk: list, *, kayit_yolu, manifest_yolu, tum, ag,
+                 dry_run: bool, simdi: datetime, hatalar: list | None = None, cikti=print) -> tuple[str, str]:
+    """Panelin "Şimdi paylaş" komutu: tek öğeyi tek hedefe (dil + platform) normal paylaşım yoluyla gönderir.
+    Saat penceresi ve aralık kuralları gevşer; günlük sınır, gönderi defteri (aynı gönderi iki kez gitmez),
+    platform engeli molası ve sayfa-yayında denetimi aynen geçerlidir. -> (durum, ayrıntı)"""
+    ad, dil = komut["ad"], komut["dil"]
+    platform, bicim = panel_komut.HEDEF[ad]
+    x = next((o for o in kuyruk if o.get("id") == komut["oge"]), None)
+    if x is None:
+        return "atlandi", "Öğe artık kuyrukta değil (yayımlanmış, iptal edilmiş, ertelenmiş ya da süresi geçmiş)."
+    if x.get("sosyal_tur") in KLIP_TURLERI:
+        return "atlandi", "Klip/derleme panelin bu ekranından paylaşılmaz."
+    if not (ayar.get("hesaplar") or {}).get(dil, {}).get(ad):
+        return "atlandi", f"{ad}/{dil} hesabı ayarlarda kapalı."
+    ham = json.loads(kayit_yolu.read_text(encoding="utf-8")) if kayit_yolu.exists() else {}
+    if anahtar(x, dil, platform, bicim) in ham:
+        return "atlandi", "Bu öğe bu hesapta zaten paylaşılmış (gönderi defterinde kayıtlı)."
+    satirlar: list[str] = []
+
+    def yaz(s=""):
+        satirlar.append(str(s))
+        cikti(s)
+    gonderilen, h, atlanan = calistir(panel_komut.paylas_ayari(ayar, dil, ad), veri, kayit_yolu=kayit_yolu,
+                                      manifest_yolu=manifest_yolu, tum=tum, ag=ag, dry_run=dry_run, bugun=simdi.date(),
+                                      simdi=simdi, cikti=yaz, kuyruk=[x])
+    if h:
+        if hatalar is not None:
+            hatalar.extend(h)
+        return "hata", h[0][:300]
+    if gonderilen or (dry_run and any(s.startswith(("[DENEME]", "\n[DENEME]")) and x["id"] in s for s in satirlar)):
+        return "tamam", ("Denemede seçildi (gönderilmedi)." if dry_run else
+                         next((s for s in satirlar if s.startswith("Paylaşıldı:")), "Paylaşıldı."))
+    if atlanan:
+        return "atlandi", "Hesap anahtarı yok: " + ", ".join(atlanan)
+    neden = next((s for s in reversed(satirlar) if s.strip()), "")
+    return "atlandi", (neden or "Uygun değil: günlük sınır dolu, video hazır değil ya da sayfa henüz yayında değil.")[:300]
 
 
 BILDIRIM_SIRRI = "KLIP_BILDIRIM_ADRESI"

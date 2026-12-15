@@ -5,6 +5,7 @@ exclude:
   - sosyal
   - otomasyon
   - tests
+  - panel
   - README.md
   - video
   - video-hf

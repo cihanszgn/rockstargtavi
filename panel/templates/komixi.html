@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% from "_ortak.html" import simge, gonderi, sayfalar, rozet_durum %}
+{% block baslik %}Komixi{% endblock %}
+{% block icerik %}
+<div class="bas">
+  <h1>Komixi</h1>
+  <p>Klip kanalındaki bütün videolar (gizliler dahil) ve klip hattındaki adayların durumu.</p>
+</div>
+<nav class="sekmeler" aria-label="Bölümler">
+  <a href="/komixi"{% if bolum == "kanal" %} aria-current="page"{% endif %}>Kanal videoları</a>
+  <a href="/komixi?bolum=klipler"{% if bolum == "klipler" %} aria-current="page"{% endif %}>Klipler</a>
+</nav>
+
+{% if bolum == "kanal" %}
+  {% if not kanal_var %}
+  <p class="bos">Kanal listesi henüz yok. Günlük ölçüm çalışınca dolacak.</p>
+  {% else %}
+  <p class="ara-bilgi gor-ozet">Herkese açık {{ gor_say.public }} · Gizli {{ gor_say.private }} · Liste dışı {{ gor_say.unlisted }}{% if gor_say.yok %} · Kanalda bulunamayan {{ gor_say.yok }}{% endif %}</p>
+  {% set platform_secimi = false %}{% set gizli_bolum = "" %}
+  {% include "_suzgec.html" %}
+  {% if liste %}
+  <ul class="liste">{% for g in liste %}{{ gonderi(g, once) }}{% endfor %}</ul>
+  {{ sayfalar(sayfa, toplam_sayfa, bag) }}
+  {% else %}
+  <p class="bos">Bu süzgeçle eşleşen video yok.</p>
+  {% endif %}
+  {% endif %}
+{% else %}
+  <form class="suzgec" method="get" role="search" data-otomatik-gonder>
+    <input type="hidden" name="bolum" value="klipler">
+    <label class="ara-alan">Ara
+      <input type="search" name="ara" value="{{ secim.ara }}" placeholder="Başlık, yayıncı ya da oyun" maxlength="100" autocomplete="off">
+    </label>
+    <label>Durum
+      <select name="durum">
+        <option value="">Hepsi ({{ toplam }})</option>
+        {% for kod in ["yayinda", "hazir", "bekliyor", "elendi"] %}
+        <option value="{{ kod }}"{% if secim.durum == kod %} selected{% endif %}>{{ KLIP_DURUM[kod] }} ({{ say.get(kod, 0) }})</option>
+        {% endfor %}
+      </select>
+    </label>
+    <div class="suzgec-dugmeler">
+      <button class="dugme" type="submit">{{ simge("ara") }}Uygula</button>
+      {% if filtreli %}<a class="dugme ikincil" href="?bolum=klipler">Temizle</a>{% endif %}
+    </div>
+  </form>
+  <p class="sonuc" aria-live="polite" role="status">{% if filtreli %}{{ toplam }} klipten {{ eslesen }} tanesi eşleşti.{% else %}{{ toplam }} klip.{% endif %}</p>
+  {% if liste %}
+  <ul class="liste">
+    {% for k in liste %}
+    <li class="oge">
+      <div class="kapak-kutu">
+        {% set kp = k.kapak|kapak %}
+        <img class="kapak" src="{{ kp or '/static/kapak-yok.svg' }}" alt="" width="120" height="160" loading="lazy" decoding="async">
+        {% if k.sure_sn %}<span class="rozet">{{ k.sure_sn|sure }}</span>{% endif %}
+      </div>
+      <div class="oge-govde">
+        <div class="oge-ust">
+          {% if k.durum == "yayinda" %}{{ rozet_durum("iyi", k.durum_ad) }}
+          {% elif k.durum == "hazir" %}{{ rozet_durum("uyari", k.durum_ad) }}
+          {% elif k.durum == "elendi" %}{{ rozet_durum("kotu", k.durum_ad) }}
+          {% else %}{{ rozet_durum("notr", k.durum_ad) }}{% endif %}
+          {% if k.kanal_gorunurluk == "private" %}<span class="rozet kotu">{{ simge("kilit") }}Kanalda gizli</span>
+          {% elif k.kanal_gorunurluk == "unlisted" %}<span class="rozet uyari">{{ simge("goz") }}Kanalda liste dışı</span>
+          {% elif k.kanal_gorunurluk == "public" %}<span class="rozet iyi">{{ simge("acik") }}Kanalda açık</span>{% endif %}
+        </div>
+        <h3>{{ k.baslik|kirp(140) if k.baslik else "Başlıksız" }}</h3>
+        <p class="zaman">{{ k.yayinci or "Yayıncı bilinmiyor" }}{% if k.oyun %} · {{ k.oyun }}{% endif %}{% if k.tarih %} · <time datetime="{{ k.tarih.isoformat() }}">{{ k.tarih|tr }}</time>{% endif %}</p>
+        {% if k.neden %}<p class="metin metin-soluk">{{ k.neden }}</p>{% endif %}
+        <div class="oge-alt">
+          {% if k.youtube_url %}<a class="dis-bag" href="{{ k.youtube_url }}" target="_blank" rel="noopener noreferrer">YouTube'da aç{{ simge("dis") }}</a>{% endif %}
+          <span class="kimlik">{{ k.kimlik }}</span>
+        </div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {{ sayfalar(sayfa, toplam_sayfa, bag) }}
+  {% else %}
+  <p class="bos">Bu süzgeçle eşleşen klip yok.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

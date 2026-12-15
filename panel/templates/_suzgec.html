@@ -1,0 +1,52 @@
+{% from "_ortak.html" import simge %}
+<form class="suzgec" method="get" role="search" data-otomatik-gonder>
+  {% if gizli_bolum %}<input type="hidden" name="bolum" value="{{ gizli_bolum }}">{% endif %}
+  <label class="ara-alan">Ara
+    <input type="search" name="ara" value="{{ secim.ara }}" placeholder="Başlık, metin ya da kimlik" maxlength="100" autocomplete="off">
+  </label>
+  {% if platform_secimi %}
+  <label>Platform
+    <select name="platform">
+      <option value="">Hepsi</option>
+      <option value="instagram"{% if secim.platform == "instagram" %} selected{% endif %}>Instagram</option>
+      <option value="youtube"{% if secim.platform == "youtube" %} selected{% endif %}>YouTube</option>
+    </select>
+  </label>
+  <label>Tür
+    <select name="tur">
+      <option value="">Hepsi</option>
+      {% for t in turler %}<option value="{{ t }}"{% if secim.tur == t %} selected{% endif %}>{{ TUR_AD.get(t, t) }}</option>{% endfor %}
+    </select>
+  </label>
+  {% else %}
+  <label>Görünürlük
+    <select name="gorunurluk">
+      <option value="">Hepsi</option>
+      <option value="public"{% if secim.gorunurluk == "public" %} selected{% endif %}>Herkese açık</option>
+      <option value="private"{% if secim.gorunurluk == "private" %} selected{% endif %}>Gizli</option>
+      <option value="unlisted"{% if secim.gorunurluk == "unlisted" %} selected{% endif %}>Liste dışı</option>
+      <option value="yok"{% if secim.gorunurluk == "yok" %} selected{% endif %}>Kanalda bulunamadı</option>
+    </select>
+  </label>
+  {% endif %}
+  <label>Tarih
+    <select name="gun">
+      <option value="">Tüm zamanlar</option>
+      {% for g, ad in [(7, "Son 7 gün"), (30, "Son 30 gün"), (90, "Son 3 ay"), (365, "Son 1 yıl")] %}
+      <option value="{{ g }}"{% if secim.gun == g %} selected{% endif %}>{{ ad }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Sıralama
+    <select name="sirala">
+      <option value="">En yeni önce</option>
+      <option value="eski"{% if secim.sirala == "eski" %} selected{% endif %}>En eski önce</option>
+      <option value="izlenme"{% if secim.sirala == "izlenme" %} selected{% endif %}>En çok izlenen</option>
+    </select>
+  </label>
+  <div class="suzgec-dugmeler">
+    <button class="dugme" type="submit">{{ simge("ara") }}Uygula</button>
+    {% if filtreli %}<a class="dugme ikincil" href="?{{ 'bolum=' ~ gizli_bolum if gizli_bolum else '' }}">Temizle</a>{% endif %}
+  </div>
+</form>
+<p class="sonuc" aria-live="polite" role="status">{% if filtreli %}{{ toplam }} gönderiden {{ eslesen }} tanesi eşleşti.{% else %}{{ toplam }} gönderi.{% endif %}</p>
