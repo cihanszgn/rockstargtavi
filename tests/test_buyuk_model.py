@@ -287,3 +287,22 @@ def test_komixi_etkin_anahtari_varsayilan_kapali(monkeypatch):
     assert bm.komixi_etkin_mi({"buyuk_model": {"komixi_etkin": False}}) is True
     monkeypatch.setenv("BUYUK_MODEL_KOMIXI", "0")
     assert bm.komixi_etkin_mi({"buyuk_model": {"komixi_etkin": True}}) is False
+
+
+def test_gemini_cli_kisa_prompt_devnull_stdin_ve_uzun_prompt_medya_p_de(tmp_path):
+    img = tmp_path / "k.jpg"
+    img.write_bytes(b"jpg")
+    calls = []
+
+    def fake_run(cmd, **kw):
+        calls.append((cmd, kw))
+        return mock.Mock(returncode=0, stdout='{"response":"{\\"ok\\":true}"}', stderr="")
+
+    with mock.patch.object(bm, "gemini_komutu", return_value=["gemini"]), mock.patch.object(bm.subprocess, "run", side_effect=fake_run):
+        bm._gemini_cli_calistir("kisa prompt", medya_dosyalari=[img], proxy=False)
+        bm._gemini_cli_calistir("x" * 7000, medya_dosyalari=[img], proxy=False)
+
+    assert calls[0][1].get("stdin") is bm.subprocess.DEVNULL
+    assert "@girdi_0.jpg" in calls[0][0][-1]
+    assert "input" in calls[1][1] and len(calls[1][1]["input"]) == 7000
+    assert "@girdi_0.jpg" in calls[1][0][-1]

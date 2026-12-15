@@ -983,25 +983,32 @@ def _gemini_cli_calistir(
         env["PYTHONUTF8"] = "1"
         env.setdefault("NO_COLOR", "1")
 
-        # Pass long prompts via stdin to avoid OS argv limits (32 KB on Windows).
+        # Pass long prompts via stdin to avoid OS argv limits (32 KB on Windows),
+        # while keeping @media references in -p so Gemini CLI always attaches media.
+        # For short prompts, explicitly close stdin (DEVNULL) so Gemini CLI never blocks waiting for pipe EOF.
         if len(tam_prompt) > 6000:
-            cmd = [*cmd_base, "-m", model, "-o", "json", "--skip-trust", "-p", "Process the full instructions on stdin and reply strictly as requested."]
-            stdin_text = tam_prompt
+            p_kisa = (
+                " ".join(at_refs) + " Process the full instructions on stdin and reply strictly as requested."
+                if at_refs
+                else "Process the full instructions on stdin and reply strictly as requested."
+            )
+            cmd = [*cmd_base, "-m", model, "-o", "json", "--skip-trust", "-p", p_kisa]
+            run_kwargs: dict[str, Any] = {"input": prompt}
         else:
             cmd = [*cmd_base, "-m", model, "-o", "json", "--skip-trust", "-p", tam_prompt]
-            stdin_text = None
+            run_kwargs = {"stdin": subprocess.DEVNULL}
 
         r = subprocess.run(
             cmd,
             cwd=str(work_dir),
             env=env,
-            input=stdin_text,
             capture_output=True,
             text=True,
             encoding="utf-8",
             errors="replace",
             timeout=timeout,
             creationflags=CREATE_NO_WINDOW,
+            **run_kwargs,
         )
         birlesik_hata = ((r.stderr or "") + "\n" + (r.stdout or "")).strip()
         if r.returncode != 0:
