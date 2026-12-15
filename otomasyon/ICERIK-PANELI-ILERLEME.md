@@ -38,3 +38,4 @@
 10. video.yml 2026-12-15 hatası (es başlığı güvenli alana sığmadı) düzeltilmedi; şablon metin sığdırma işi Göz/video işi ve küçük değil, yalnız raporlandı. Aynı hata uzun İspanyolca başlıklarda tekrar edecek.
 11. Faz A'daki zombi süreç hatası testlerde görünmüyordu (testler PID 1 değil); konteyner sağlık durumu dağıtımdan sonra en az bir sağlık turu izlenerek ölçülmeli, yalnız `/giris` 200'e bakmak yetmez.
 12. `film-ozet.json` BOM'u (benim olmayan, izlenmeyen dosya) testleri kırdığı için temizlendi; yedeği `_yedek\icerik-paneli-2026-12-15` altında. Kaynağı (BOM yazan araç) düzeltilmedi; dosya yeniden üretilirse test yine kırılabilir.
+- 2026-12-15 18:40 Faz B: sunucuya dağıtıldı (geri dönüş: panel.faz-a-20261215-1511 + icerik-paneli:faz-a-20261215-1511 imajı); konteyner healthy, 4 süreç; girişsiz yazma 401, CSRF'siz 403; gerçek uçtan uca yazma fdaccfc7f5 ve geri alma 29bf7b5aac; izin dışı istek red, commit yok. Tam test 2046 geçti, çıkış 0.
