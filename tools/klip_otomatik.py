@@ -4,11 +4,11 @@ Tur çakışmaz: görev "IgnoreNew" (önceki tur sürüyorsa yenisi başlamaz) +
 döner (`klip-otomatik-sira.json`): yarıda kalan turdan sonra sıradaki tur kalan yayıncıdan başlar, baştakiler kayırılmaz.
 
 Etkin her yayıncı için `yayin_klip.py otomatik --yayinci <ad> --en-cok 2 --konusma` çalıştırır; işlenmiş yayınları o komut
-zaten atlar. Klip üretimi onaylamaz, yüklemez, paylaşmaz, push yapmaz. Her yayıncının üretiminden SONRA (kilit bırakıldığında) tek istisna:
-`sosyal/ayarlar.json` klip.otomatik_gizli açıksa `klip_yayin.py otomatik-gizli` çalışır (2026-11-22, Cio): yeni klipleri onay.otomatik ile
-onaylar, sunucuya yükler, klipler.json'ı push eder, sosyal.yml turunu başlatır; YouTube'a YALNIZ GİZLİ (private) gider, Telegram'a tek mesaj atılır.
-Hazır klipler diğer yayıncıların taramasını beklemez; tur sonunda bekleyen yüklemeler de yeniden denenir.
-Herkese açmak Cio'nun işidir (YouTube Studio). Bu adımın hatası üretilen klipleri korur; loga ve başarısız çıkış koduna yansır.
+zaten atlar. Klip üretimi onaylamaz, yüklemez, paylaşmaz, push yapmaz. Hat "panelde hazır"da DURUR (Faz C, 2026-12-15, Cio):
+her yayıncıdan sonra ve tur sonunda Komixi kütüphanesi (`komixi_kutuphane.py`) yeniden yazılır; PC ajanı (`panel_ajan.py`)
+onu içerik paneline gönderir. YouTube'a yükleme YALNIZ panelden "Paylaş/Zamanla" komutuyla olur (komut kuyruğu ->
+sosyal.yml). Eski "otomatik gizli" adımı emekli: gizli/özel otomatik yükleme yapılmaz.
+`--kuru`: üretim komutları çalıştırılmaz, yalnız sıra ve kütüphane özeti loga yazılır (yükleme çağrısı yok).
 Panelden başlatılan klip işiyle aynı anda çalışmaz (çalışma dizinindeki `klip-cikar.kilit`): kilit doluysa en çok
 BEKLEME_SN bekler, olmazsa bu tur atlanır ("0 yeni klip onay bekliyor"; sonraki turda tekrar denenir).
 Log: C:\\Cihan.Ai\\.scratch\\yayin-klip\\gunluk\\klip-YYYY-MM-DD.log, son satır "N yeni klip onay bekliyor"."""
@@ -34,7 +34,6 @@ SIRA_ADI = "klip-otomatik-sira.json"   # CALISMA altında; yol çağrı anında 
 BEKLEME_ARALIK = 30
 YAYINCI_ZAMAN_ASIMI = 3 * 3600     # bir yayıncı için üst sınır; aşarsa o yayıncı atlanır, diğerleri sürer
 EN_COK_YAYIN = "2"
-OTOMATIK_GIZLI_ZAMAN_ASIMI = 2 * 3600   # onay + yükleme + GitHub turu beklemesi için üst sınır
 
 _SIR = re.compile(r"(https?://)[^/@\s]+@|(?i:(token|belirte[cç]|key|secret|password)\s*[=:]\s*)\S+")
 
@@ -133,22 +132,28 @@ def yayinci_calistir(ad: str, log: Gunluk) -> int:
     return n if rc == 0 else -n - 1000      # hata işareti: negatif
 
 
-def otomatik_gizli_calistir(log: Gunluk) -> int:
-    """`klip_yayin.py otomatik-gizli` (ana anahtar kapalıysa komut kendiliğinden bir şey yapmaz). Çıktıyı loga yazar. -> çıkış kodu"""
-    log.yaz(f'  kalite: {kalite_ozeti()}')
-    komut = [sys.executable, str(KOK / "tools" / "klip_yayin.py"), "otomatik-gizli"]
-    env = {**os.environ, "PYTHONUTF8": "1", "PYTHONUNBUFFERED": "1", "YAYIN_KLIP_DIZIN": str(CALISMA)}
-    kos = subprocess.run(komut, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env, cwd=str(KOK),
-                         stdin=subprocess.DEVNULL, timeout=OTOMATIK_GIZLI_ZAMAN_ASIMI,
-                         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-    for ham in ((kos.stdout or "") + "\n" + (kos.stderr or "")).splitlines():
-        s = " ".join(ham.split())[:400]
-        if s:
-            log.yaz(f"  otomatik gizli: {s}")
-    return kos.returncode
+def panel_hazir_adimi(log: Gunluk, kuru: bool = False) -> dict | None:
+    """Kütüphaneyi yeniden yazar (panel_ajan.py panele taşır). Yükleme/paylaşım YOK. Hata üretimi bozmaz. -> sayım"""
+    try:
+        import komixi_kutuphane as kk_
+        belge = kk_.kur()
+        if not kuru:
+            kk_.yaz(belge)
+        s = belge["sayim"]
+        log.yaz(f"panelde hazır: kütüphane {len(belge['ogeler'])} klip (bekliyor {s['bekliyor']}, paylaşıma hazır {s['hazir']}, "
+                f"yayında {s['yayinda']}, elendi {s['elendi']}, kaldırıldı {s['kaldirildi']})"
+                + (" [kuru: dosya yazılmadı]" if kuru else ""))
+        return s
+    except Exception as e:  # noqa: BLE001 - üretim korunur
+        log.yaz(f"UYARI: kütüphane yazılamadı: {type(e).__name__}: {e}")
+        return None
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="Komixi klip çıkarma turu (paylaşım yok; hat panelde durur)")
+    ap.add_argument("--kuru", action="store_true", help="üretim çalıştırılmaz; sıra ve kütüphane özeti loga")
+    kuru = ap.parse_args([] if argv is None else argv).kuru
     log = Gunluk(GUNLUK / f"klip-{time.strftime('%Y-%m-%d')}.log")
     toplam, hatali = 0, 0
     try:
@@ -161,18 +166,10 @@ def main() -> int:
             hatali += 1
         adlar = sirala_doner(adlar)
         log.yaz(f"Etkin yayıncı (bu tur sırası): {', '.join(adlar) or '(yok)'}")
-        def gizli_adimi() -> None:
-            nonlocal hatali
-            try:
-                rc = otomatik_gizli_calistir(log)
-                log.yaz(f"otomatik gizli adımı bitti (çıkış kodu {rc})")
-                if rc != 0:
-                    hatali += 1
-            except Exception as e:  # üretim korunur, sonraki yayıncı devam eder
-                log.yaz(f"UYARI: otomatik gizli adımı tamamlanamadı: {type(e).__name__}: {e}")
-                hatali += 1
-
         for ad in adlar:
+            if kuru:
+                log.yaz(f"[kuru] {ad}: yayin_klip otomatik çalıştırılmadı (sıra kaydı değişmez)")
+                continue
             kilit = kk.Kilit(CALISMA, "günlük otomatik")
             bitis = time.monotonic() + BEKLEME_SN
             while True:
@@ -203,9 +200,9 @@ def main() -> int:
                 kilit.birak()
                 sira_yaz(ad)
             if n:
-                gizli_adimi()
-        # Önceki turdan kalan veya üretim sayacına yansımayan paketleri de dene.
-        gizli_adimi()
+                panel_hazir_adimi(log, kuru)
+        panel_hazir_adimi(log, kuru)
+        log.yaz("Klip hattı panelde durdu: paylaşım yalnız içerik panelinden 'Paylaş' komutuyla (bu tur yükleme yok)")
         if hatali:
             log.yaz(f"Uyarı: {hatali} adımda hata oldu (ayrıntı yukarıda)")
         log.yaz(f"{toplam} yeni klip onay bekliyor")
@@ -215,4 +212,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

@@ -615,6 +615,7 @@ def html_uret(ogeler: list[dict], manifest: dict, zaman: str, etk: dict | None =
 <title>Klip onay listesi</title>
 <style>{css}</style>{betik}</head><body><main>
 <h1>Klip onay listesi</h1>
+{('<p class="uyari" role="status" style="border:2px solid #b45309;padding:.6em;border-radius:8px"><b>' + esc(ESKI_SAYFA_NOTU) + '</b></p>') if ESKI_SAYFA_SALT_OKUNUR else ''}
 {klip_hesabi_kutusu(hesap)}
 {icerik}
 </main></body></html>
@@ -779,7 +780,8 @@ def kalite_reddi(o: dict, manifest: dict, kalite: dict, otomatik=False):
     kayit.pop('onay', None)
 
 
-def onayla_bir(o: dict, ogeler: list[dict], manifest: dict, kucuk_no: int | None, ayar: dict, otomatik: bool = False) -> str:
+def onayla_bir(o: dict, ogeler: list[dict], manifest: dict, kucuk_no: int | None, ayar: dict, otomatik: bool = False,
+               elle_kurtar: bool = False) -> str:
     """otomatik=True: Cio'nun elle onayı yerine `onay.otomatik` işaretli onay (YouTube'a yalnız GİZLİ yüklenir; bkz. otomatik_gizli)."""
     if o["tur"] == "derleme":
         kucuk = kucuk_resim_sec(o, kucuk_no)
@@ -801,7 +803,10 @@ def onayla_bir(o: dict, ogeler: list[dict], manifest: dict, kucuk_no: int | None
     kalite = None
     if o['tur'] == 'klip':
         kalite = kalite_denetle(o, ayar)
-        if not kalite['onay']:
+        if not kalite['onay'] and elle_kurtar and not otomatik:
+            # İçerik panelinde Cio "Kurtar" dedi: jüri/kamera kararı Cio adına geçersiz sayılır (küfür ve örtüşme denetimi sürer).
+            kalite = {**kalite, 'elle_kurtarma': {'zaman': ks.simdi_iso(), 'red_nedeni': kalite['neden']}}
+        elif not kalite['onay']:
             kalite_reddi(o, manifest, kalite, otomatik)
             raise Hata(f"{o['id']}: {kalite['neden']}; onaylanmadı")
     ozet = ozet_onay(o, kucuk)
@@ -929,6 +934,14 @@ def aralik_coz(baslik: str | None, boyut: int):
     if bas >= boyut or son < bas:
         return "yok"
     return (bas, min(son, boyut - 1))
+
+
+# Faz C (2026-12-15, Cio): klipler artık içerik panelinden yönetilir. Eski yerel onay sayfası yalnız okunur kalır.
+ESKI_SAYFA_SALT_OKUNUR = True
+ESKI_SAYFA_NOTU = ("Bu sayfa emekli, yalnız okunur. Klipleri onaylamak, düzenlemek ve paylaşmak için içerik panelinde "
+                   "Komixi → Kütüphane bölümünü kullan.")
+# Faz C: gizli/özel otomatik yükleme yok; klip yalnız panelden "Paylaş" ile çıkar (sosyal komut kuyruğu).
+OTOMATIK_GIZLI_EMEKLI = True
 
 
 class OnaySunucusu(http.server.ThreadingHTTPServer):
@@ -1122,6 +1135,8 @@ class OnayIstegi(http.server.BaseHTTPRequestHandler):
     def _yaz(self):
         if not self._host_tamam():
             return self._json(403, {"ok": False, "mesaj": "Geçersiz Host başlığı."})
+        if ESKI_SAYFA_SALT_OKUNUR:
+            return self._json(410, {"ok": False, "mesaj": ESKI_SAYFA_NOTU})
         if (self.headers.get("Origin") or "") not in self.server.izinli_origin:
             return self._json(403, {"ok": False, "mesaj": "İstek bu sayfadan gelmedi (Origin reddedildi)."})
         if not hmac.compare_digest((self.headers.get("X-Belirtec") or "").encode("utf-8"), self.server.belirtec.encode("utf-8")):
@@ -1580,7 +1595,7 @@ def ffmpeg_kos(ff: str, *arg: str) -> None:
 
 def klip_dosyalari(o: dict, kayit: dict, ff: str, hazir: pathlib.Path) -> dict:
     """Yüklenecek {ad: yerel yol}: 1080 aynen, 720/540 küçültülmüş, kapak karesi. Üretilenler `hazir` klasörüne."""
-    adlar = ks.dosya_adlari(o["id"], "klip")
+    adlar = ks.dosya_adlari(o["id"], "klip", ks.medya_surumu(kayit))
     boyut = {"mp4_720": ("720:1280", "24", "96k"), "mp4_540": ("540:960", "26", "80k")}
     dosyalar = {adlar["mp4_1080"]: o["mp4"]}
     for anahtar, (olcu, crf, ses) in boyut.items():
@@ -1596,7 +1611,7 @@ def klip_dosyalari(o: dict, kayit: dict, ff: str, hazir: pathlib.Path) -> dict:
 
 
 def derleme_dosyalari(o: dict, kayit: dict, ff: str, hazir: pathlib.Path) -> dict:
-    adlar = ks.dosya_adlari(o["id"], "derleme")
+    adlar = ks.dosya_adlari(o["id"], "derleme", ks.medya_surumu(kayit))
     ad = (kayit.get("onay") or {}).get("kucuk_resim")
     kaynak = o["json"].parent / ad if ad else None
     if not kaynak or not kaynak.exists():
@@ -1673,7 +1688,10 @@ def komut_yukle(args) -> int:
         if o['tur'] == 'klip':
             o['_kalite'] = kayit.get('kalite') or {}
             kalite = kalite_denetle(o, ayar_oku(), tekrar=True)
-            if not kalite['onay']:
+            kurtarma = (kayit.get('kalite') or {}).get('elle_kurtarma')
+            if not kalite['onay'] and isinstance(kurtarma, dict):
+                kalite = {**kalite, 'elle_kurtarma': kurtarma}
+            elif not kalite['onay']:
                 print(f"RED {oge_id}: {kalite['neden']}; yüklenmedi")
                 if not args.kuru:
                     kalite_reddi(o, manifest, kalite, bool(kayit.get('otomatik')))
@@ -1681,7 +1699,7 @@ def komut_yukle(args) -> int:
                 continue
             if not args.kuru:
                 kayit['kalite'] = {**kalite, 'onay_ozeti': guncel}
-        adlar = ks.dosya_adlari(oge_id, o["tur"])
+        adlar = ks.dosya_adlari(oge_id, o["tur"], ks.medya_surumu(kayit))
         if args.kuru:
             print(f"[kuru] {oge_id} ({o['tur']})  hedef hesap: {ks.KLIP_HESABI}")
             print(f"  {adlar['mp4_1080']}  <- {o['mp4']}")
@@ -2280,6 +2298,9 @@ def eksik_kaynak_denetimi_tamamla(ogeler: list[dict], manifest: dict, sosyal: di
 def komut_otomatik_gizli(args) -> int:
     """Cio onayını beklemeden: yeni klipleri otomatik onayla -> medya sunucusuna yükle -> klipler.json commit+push -> sosyal.yml turu
     (YouTube'a HER ZAMAN gizli) -> tur sonunda tek Telegram mesajı. Yalnız `sosyal/ayarlar.json` klip.otomatik_gizli açıkken."""
+    if OTOMATIK_GIZLI_EMEKLI:
+        print("otomatik gizli emekli (Faz C): klipler yalnız içerik panelinden 'Paylaş' ile yüklenir; bir şey yapılmadı")
+        return 0
     if getattr(args, "buyuk_model", False):
         os.environ["BUYUK_MODEL_KOMIXI"] = "1"
     sosyal = sosyal_ayar_oku()

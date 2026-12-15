@@ -63,6 +63,10 @@ def oku(json_yol: pathlib.Path) -> dict:
         sonuc["video"] = {k: x for k, x in v.items() if k in ("oyun", "aciklama_metni", "yayinci_adi", "duzen", "kamera_kutu")}
     if ham.get("gizli") is True:
         sonuc["gizli"] = True
+    # İçerik paneli (Faz C): Kaldır = bekleyenlerden çıkar (silinmez); Kurtar = elendi kararını Cio adına geri al.
+    for alan in ("panel_kaldir", "panel_kurtar"):
+        if ham.get(alan) is True:
+            sonuc[alan] = True
     return sonuc
 
 

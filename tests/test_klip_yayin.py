@@ -67,6 +67,11 @@ class KlipYayinTemel(unittest.TestCase):
         kapisi = mock.patch.object(ky, "kalite_denetle", side_effect=sahte_kalite)
         kapisi.start()
         self.addCleanup(kapisi.stop)
+        # Eski sayfanın/otomatik gizlinin iç davranışı korunuyor mu diye test edilir; emeklilik ayrı sınıfta (EskiSayfaEmekli).
+        for ad in ("ESKI_SAYFA_SALT_OKUNUR", "OTOMATIK_GIZLI_EMEKLI"):
+            m = mock.patch.object(ky, ad, False)
+            m.start()
+            self.addCleanup(m.stop)
         self.gecici = tempfile.TemporaryDirectory()
         self.kok = pathlib.Path(self.gecici.name)
         self.dizin = self.kok / "calisma"
@@ -309,7 +314,8 @@ class OnayKapisi(KlipYayinTemel):
         with mock.patch.object(subprocess, "run", side_effect=AssertionError("kuru çalıştırmada komut koştu")):
             kod, cikti = self.cli("yukle", "--kuru")
         self.assertEqual(kod, 0)
-        self.assertIn("klip-eraycan-20261112-aaa-klip-01-1080.mp4", cikti)
+        # yeni yüklemeler onay özetini ada katar (değişmez önbellekte eski video görünmesin)
+        self.assertRegex(cikti, r"klip-eraycan-20261112-aaa-klip-01-[0-9a-f]{12}-1080\.mp4")
         self.assertIn("oracle:/var/www/medya/v/", cikti)
         self.assertEqual(self.manifest.read_text(encoding="utf-8"), once)
 
@@ -566,6 +572,45 @@ with (d / "log.jsonl").open("a", encoding="utf-8") as f:
     f.write(json.dumps({"olay": "bitti", "t": time.time()}) + "\\n")
 print(json.dumps({"ok": True}))
 '''
+
+
+class EskiSayfaEmekli(KlipYayinTemel):
+    """Faz C: eski yerel onay sayfası yalnız okunur (410 + not), otomatik gizli yükleme emekli."""
+
+    _kapat = SayfaSunucusu._kapat
+    istek = SayfaSunucusu.istek
+    MP4 = SayfaSunucusu.MP4
+
+    def setUp(self):
+        super().setUp()
+        for ad in ("ESKI_SAYFA_SALT_OKUNUR", "OTOMATIK_GIZLI_EMEKLI"):
+            m = mock.patch.object(ky, ad, True)
+            m.start()
+            self.addCleanup(m.stop)
+        self.paket_yaz(mp4=self.MP4)
+        self.sunucu = ky.sunucu_baslat(0, str(self.manifest))
+        self.port = self.sunucu.port
+        self.is_parcasi = threading.Thread(target=self.sunucu.serve_forever, daemon=True)
+        self.is_parcasi.start()
+        self.addCleanup(self._kapat)
+
+    def test_her_yazma_410_ve_not(self):
+        once = self.manifest.read_text(encoding="utf-8") if self.manifest.exists() else ""
+        for yol in ("/api/onayla", "/api/geri-al", *ky.DUZENLE_YOLLARI, *ky.YAYINCI_POST):
+            kod, _b, govde = self.istek("POST", yol, {"no": "1"})
+            self.assertEqual(kod, 410, yol)
+            self.assertIn("içerik panelinde", json.loads(govde)["mesaj"])
+        self.assertEqual(once, self.manifest.read_text(encoding="utf-8") if self.manifest.exists() else "")
+
+    def test_sayfa_acilir_ve_emekli_notu_gorunur(self):
+        kod, _b, govde = self.istek("GET", "/")
+        self.assertEqual(kod, 200)
+        self.assertIn("Bu sayfa emekli", govde.decode("utf-8"))
+
+    def test_otomatik_gizli_hicbir_sey_yapmaz(self):
+        with mock.patch.object(ky, "sosyal_ayar_oku", side_effect=AssertionError("ayar okundu")), \
+                mock.patch.object(subprocess, "run", side_effect=AssertionError("komut koştu")):
+            self.assertEqual(ky.komut_otomatik_gizli(mock.Mock(buyuk_model=False, en_cok=None, kuru=False)), 0)
 
 
 class PanelDuzenleme(KlipYayinTemel):

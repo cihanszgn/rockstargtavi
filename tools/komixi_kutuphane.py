@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""Komixi klip kütüphanesi: bilgisayardaki bütün klip paketlerinin panel için özeti (model çağırmaz, ağ kullanmaz).
+
+Her klip paketinin (cikti/<klasör>/klip-NN.json + .mp4) durumu tek yerden hesaplanır:
+  elendi     otomatik jüri ya da hat reddetti (neden sade Türkçe), aynı anın başka sürümü var, Shorts'a uymuyor
+  bekliyor   panelde Cio'nun kararını bekliyor (paylaşılmadı)
+  hazir      onaylı ve medya sunucusunda; "Paylaş" ile hemen sıraya girer
+  yayinda    YouTube bağlantısı var
+  kaldirildi Cio panelden kaldırdı (silinmez; geri alınabilir)
+
+Çıktı `~/.icerik-paneli/kutuphane.json` (KOMIXI_PANEL_DIZIN ile değişir); panel_ajan.py bunu panele gönderir.
+`py tools/komixi_kutuphane.py` -> özet sayılar; `--json` tam belge.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import os
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
+import klip_duzenle as kd  # noqa: E402
+import klip_sosyal as ks  # noqa: E402
+import klip_yayin as ky  # noqa: E402
+import klip_yeniden as kyn  # noqa: E402
+import yayin_klip as yk  # noqa: E402
+
+SURUM = 1
+SHORTS_AZAMI_SN = 180          # sosyal_yayinla.SHORTS_AZAMI_SN ile aynı (YouTube Shorts üst sınırı)
+BEKLEME_SAKLAMA_GUN = 14       # bekleyen klip: bu kadar gün sonra panel silmeyi ÖNERİR (Cio onaylar)
+YAYIN_SAKLAMA_GUN = 30         # paylaşılmış klibin dosyaları
+DURUMLAR = ("bekliyor", "hazir", "yayinda", "elendi", "kaldirildi")
+DURUM_AD = {"bekliyor": "Panelde bekliyor", "hazir": "Paylaşıma hazır", "yayinda": "YouTube'da yayında",
+            "elendi": "Elendi", "kaldirildi": "Kaldırıldı"}
+RED_NEDENI = {
+    "kamera_yok": "Yayıncının kamerası klipte yeterince görünmüyor.",
+    "komedi_puani_dusuk": "Jüri klibi yeterince komik bulmadı (puan eşiğin altında).",
+    "juri_yetersiz": "Jüri değerlendirmesi tamamlanamadı (model cevap vermedi ya da kanıt eksik).",
+    "degraded_no_audio": "Klipte ses sorunu var (ses yok ya da bozuk).",
+}
+
+
+def panel_dizini() -> pathlib.Path:
+    return pathlib.Path(os.environ.get("KOMIXI_PANEL_DIZIN") or (pathlib.Path.home() / ".icerik-paneli"))
+
+
+def kutuphane_yolu() -> pathlib.Path:
+    return panel_dizini() / "kutuphane.json"
+
+
+def red_metni(neden) -> str:
+    n = str(neden or "").strip()
+    return RED_NEDENI.get(n, f"Otomatik denetim reddetti ({n})." if n else "Otomatik denetim reddetti.")
+
+
+def _zaman(epoch: float) -> str:
+    return dt.datetime.fromtimestamp(epoch, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def imza(o: dict) -> str:
+    """Paket + video değişince değişen ucuz imza (boyut + değişim zamanı; içerik özeti yalnız onay için)."""
+    h = hashlib.sha256()
+    for y in (o["json"], o["mp4"]):
+        st = os.stat(y)
+        h.update(f"{pathlib.Path(y).name}:{st.st_size}:{st.st_mtime_ns};".encode())
+    duz = kd.duzenleme_yolu(o["json"])
+    if duz.exists():
+        st = duz.stat()
+        h.update(f"d:{st.st_size}:{st.st_mtime_ns}".encode())
+    return h.hexdigest()[:16]
+
+
+def _juri_puani(paket: dict, kayit: dict) -> float | None:
+    for kaynak in (((kayit.get("kalite") or {}).get("juri") or {}), (paket.get("juri") or {})):
+        p = kaynak.get("puan")
+        if isinstance(p, (int, float)) and not isinstance(p, bool):
+            return round(float(p), 1)
+    return None
+
+
+def oge_ozeti(o: dict, manifest: dict, simdi: float | None = None) -> dict:
+    simdi = simdi if simdi is not None else dt.datetime.now(dt.timezone.utc).timestamp()
+    kayit = (manifest.get("ogeler") or {}).get(o["id"]) or {}
+    paket = o["paket"]
+    duz = kd.oku(o["json"])
+    v = paket.get("video") or {}
+    gen, yuk = int(v.get("genislik") or 0), int(v.get("yukseklik") or 0)
+    sure = float(o.get("sure") or v.get("sure_sn") or 0)
+    dikey = gen > 0 and yuk > gen
+    uretim = os.stat(o["mp4"]).st_mtime
+    yan = kyn.yan_kayit_oku(o["mp4"])
+    temiz_neden = "" if yan else (kyn.temiz_uret_uygun(paket) or "eski klip: temiz kesim üretilebilir (bilgisayarda)")
+    etiket, sinif = ky.durum_metni(o, manifest)
+    yt = kayit.get("youtube") if isinstance(kayit.get("youtube"), str) and kayit["youtube"].startswith("https://") else ""
+    red = kayit.get("otomatik_red")
+    kurtar = duz.get("panel_kurtar") is True
+    neden = ""
+    if yt:
+        durum = "yayinda"
+    elif duz.get("panel_kaldir") is True:
+        durum, neden = "kaldirildi", "Cio panelden kaldırdı; dosyalar duruyor."
+    elif sure > SHORTS_AZAMI_SN:
+        durum, neden = "elendi", f"Klip {sure:.0f} sn; YouTube Shorts en çok {SHORTS_AZAMI_SN} sn olabilir."
+    elif gen and yuk and not dikey:
+        durum, neden = "elendi", f"Video dikey değil ({gen}x{yuk}); Shorts dikey olmalı."
+    elif o.get("yok_notu"):
+        durum, neden = "elendi", "Aynı anın daha iyi bir sürümü kütüphanede var."
+    elif isinstance(red, dict) and not kurtar:
+        durum, neden = "elendi", red_metni(red.get("neden"))
+    elif red is True and not kurtar:
+        durum, neden = "elendi", "Cio daha önce paylaşımdan geri çekti."
+    elif sinif in ("yayinda",) and ks.kalite_gecerli(kayit):
+        durum = "hazir"
+    else:
+        durum = "bekliyor"
+        if sinif == "dustu":
+            neden = "Önceki onay geçersiz: klip sonradan değişti; Paylaş'ta yeniden denetlenir."
+        elif kurtar:
+            neden = "Cio elendi kararını geri aldı; Paylaş'ta jüri kararı Cio adına geçersiz sayılır."
+    yas_gun = (simdi - uretim) / 86400
+    saklama = YAYIN_SAKLAMA_GUN if durum == "yayinda" else BEKLEME_SAKLAMA_GUN
+    yayinda = kayit.get("yayinda") if isinstance(kayit.get("yayinda"), dict) else {}
+    taban = str(manifest.get("taban") or "")
+    taban = taban if not taban or taban.endswith("/") else taban + "/"
+    onizleme_url = (taban + yayinda["mp4_540"]) if taban and yayinda.get("mp4_540") and ks.yayinda_gecerli(kayit) else ""
+    aciklama = (yan or {}).get("aciklama") or {}
+    return {
+        "kimlik": o["id"], "goreli": o["goreli"], "imza": imza(o),
+        "yayinci": o.get("yayinci") or "", "kisa_ad": o.get("kisa_ad") or "", "oyun": o.get("oyun") or "",
+        "kanal_url": o.get("kanal_url") or "", "vod_url": str(paket.get("vod_url") or ""),
+        "yayin_tarihi": o.get("yayin_tarihi") or "", "uretim": _zaman(uretim),
+        "baslik": o["metin"]["baslik"], "aciklama": o["metin"]["aciklama"], "etiketler": list(o["metin"]["etiketler"]),
+        "elle_metin": "metin" in (o.get("elle") or {}),
+        "sure_sn": round(sure, 1), "boyut": [gen, yuk], "dikey": dikey,
+        "juri_puani": _juri_puani(paket, kayit),
+        "durum": durum, "durum_ad": DURUM_AD[durum], "neden": neden, "onay_durumu": etiket,
+        "kurtarildi": kurtar,
+        "temiz": bool(yan), "temiz_neden": temiz_neden,
+        "yazi": {"metin": aciklama.get("metin") or "", "stil": aciklama.get("stil") or "",
+                 "bas_sn": aciklama.get("bas_sn"), "bit_sn": aciklama.get("bit_sn")} if yan else None,
+        "youtube_url": yt, "onizleme_url": onizleme_url,
+        "uyarilar": list(dict.fromkeys(o.get("uyarilar") or []))[:6],
+        "surumler": kyn.surumler(o["json"])[:10],
+        "yas_gun": round(yas_gun, 1), "silme_onerisi": yas_gun > saklama and durum in ("bekliyor", "elendi", "kaldirildi", "yayinda"),
+    }
+
+
+def kur(d: pathlib.Path | None = None, manifest_yolu: pathlib.Path | None = None) -> dict:
+    d = d or yk.calisma_dizini()
+    manifest = ks.yukle(manifest_yolu or ky.manifest_yolu())
+    ogeler = [o for o in ky.tara(d) if o["tur"] == "klip"]
+    simdi = dt.datetime.now(dt.timezone.utc).timestamp()
+    ozet = []
+    hatalar = []
+    for o in ogeler:
+        try:
+            ozet.append(oge_ozeti(o, manifest, simdi))
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            hatalar.append(f"{o['id']}: {type(e).__name__}")
+    sayim = {k: sum(1 for x in ozet if x["durum"] == k) for k in DURUMLAR}
+    return {"surum": SURUM, "olusturma": _zaman(simdi), "paket_sayisi": len(ogeler), "sayim": sayim,
+            "ogeler": ozet, "hatalar": hatalar[:20]}
+
+
+def yaz(belge: dict, yol: pathlib.Path | None = None) -> pathlib.Path:
+    yol = yol or kutuphane_yolu()
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    gecici = yol.with_name(yol.name + ".tmp")
+    gecici.write_text(json.dumps(belge, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    os.replace(gecici, yol)
+    return yol
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--json", action="store_true", help="tam belgeyi yazdır")
+    ap.add_argument("--yazma", action="store_true", help="kutuphane.json yazılmaz")
+    a = ap.parse_args(argv)
+    belge = kur()
+    if not a.yazma:
+        yaz(belge)
+    if a.json:
+        print(json.dumps(belge, ensure_ascii=False, indent=1))
+    else:
+        print(f"paket {belge['paket_sayisi']}, kütüphane {len(belge['ogeler'])}: "
+              + ", ".join(f"{DURUM_AD[k]} {v}" for k, v in belge["sayim"].items()))
+        for h in belge["hatalar"]:
+            print("UYARI", h)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -21,8 +21,9 @@ class Otomatik(unittest.TestCase):
                   mock.patch.object(ko, "CALISMA", self.kok / "calisma")):
             m.start()
             self.addCleanup(m.stop)
-        # gerçek otomatik gizli adımı (yükleme/push) hiçbir testte çalışmasın
-        self.gizli = mock.patch.object(ko, "otomatik_gizli_calistir", return_value=0).start()
+        self.gercek_hazir = ko.panel_hazir_adimi
+        # gerçek kütüphane yazımı hiçbir testte çalışmasın (kullanıcının ~/.icerik-paneli'sine dokunulmaz)
+        self.hazir = mock.patch.object(ko, "panel_hazir_adimi", return_value={}).start()
         self.addCleanup(mock.patch.stopall)
 
     def log_son(self):
@@ -50,20 +51,9 @@ class Otomatik(unittest.TestCase):
         self.assertTrue(son[-1].endswith("0 yeni klip onay bekliyor"))
         self.assertTrue(any("atlandı" in s for s in son))
 
-    def test_gizli_adim_uretimden_sonra_kilit_birakilinca_calisir(self):
-        durum = {}
-
-        def gizli(log):
-            durum["kilit_var"] = (self.kok / "calisma" / kk.KILIT_ADI).exists()
-            return 0
-        with mock.patch.object(ko, "yayinci_calistir", lambda ad, log: 1), mock.patch.object(ko, "otomatik_gizli_calistir", gizli):
-            self.assertEqual(ko.main(), 0)
-        self.assertEqual(durum, {"kilit_var": False})
-        son = self.log_son()
-        self.assertTrue(any("otomatik gizli adımı bitti (çıkış kodu 0)" in s for s in son))
-        self.assertTrue(son[-1].endswith("2 yeni klip onay bekliyor"))
-
-    def test_hazir_klip_diger_yayinciyi_beklemez_ve_uretim_kilitlidir(self):
+    def test_hat_panelde_durur_yukleme_adimi_yok(self):
+        """Faz C: eski otomatik gizli yükleme emekli; üretimden sonra yalnız kütüphane yazılır, kilit bırakılmışken."""
+        self.assertFalse(hasattr(ko, "otomatik_gizli_calistir"))
         sira = []
 
         def uret(ad, log):
@@ -71,29 +61,34 @@ class Otomatik(unittest.TestCase):
             sira.append(ad)
             return 1 if ad == "A" else 0
 
-        def gizli(log):
+        def hazir(log, kuru=False):
             self.assertFalse((self.kok / "calisma" / kk.KILIT_ADI).exists())
-            sira.append("gizli")
-            return 0
+            sira.append("panel")
+            return {}
 
-        with mock.patch.object(ko, "yayinci_calistir", uret), mock.patch.object(ko, "otomatik_gizli_calistir", gizli):
+        with mock.patch.object(ko, "yayinci_calistir", uret), mock.patch.object(ko, "panel_hazir_adimi", hazir), \
+                mock.patch.object(ko.subprocess, "run", side_effect=AssertionError("yükleme/push komutu çalıştı")):
             self.assertEqual(ko.main(), 0)
-        self.assertEqual(sira, ["A", "gizli", "C", "gizli"])
+        self.assertEqual(sira, ["A", "panel", "C", "panel"])
+        son = self.log_son()
+        self.assertTrue(any("Klip hattı panelde durdu" in s for s in son))
+        self.assertTrue(son[-1].endswith("1 yeni klip onay bekliyor"))
 
-    def test_kismi_uretim_hatasi_hazir_klipleri_bekletmez(self):
-        sira = []
+    def test_kuru_uretim_calistirmaz_sira_yazmaz(self):
+        with mock.patch.object(ko, "yayinci_calistir", side_effect=AssertionError("kuru turda üretim")):
+            self.assertEqual(ko.main(["--kuru"]), 0)
+        self.hazir.assert_called_with(mock.ANY, True)
+        self.assertFalse((self.kok / "calisma" / ko.SIRA_ADI).exists())
+        self.assertTrue(any("[kuru] A" in s for s in self.log_son()))
 
-        def uret(ad, log):
-            sira.append(ad)
-            return -1001 if ad == "A" else 0
-
-        def gizli(log):
-            sira.append("gizli")
-            return 0
-
-        with mock.patch.object(ko, "yayinci_calistir", uret), mock.patch.object(ko, "otomatik_gizli_calistir", gizli):
-            self.assertEqual(ko.main(), 1)
-        self.assertEqual(sira, ["A", "gizli", "C", "gizli"])
+    def test_kutuphane_adimi_patlarsa_uretim_korunur(self):
+        log = ko.Gunluk(self.kok / "gunluk" / "klip-x.log")
+        try:
+            with mock.patch("komixi_kutuphane.kur", side_effect=RuntimeError("disk")):
+                self.assertIsNone(self.gercek_hazir(log))
+        finally:
+            log.kapat()
+        self.assertIn("UYARI: kütüphane yazılamadı", (self.kok / "gunluk" / "klip-x.log").read_text(encoding="utf-8"))
 
     def test_yuvarlak_sira_sonraki_turda_kaldigi_yerden_baslar(self):
         sira = []
@@ -112,34 +107,6 @@ class Otomatik(unittest.TestCase):
         ko.sira_yaz("A", yol)
         self.assertEqual(ko.sirala_doner(["A", "C"], yol), ["C", "A"])
         self.assertEqual(ko.sirala_doner(["X", "Y"], yol), ["X", "Y"])
-
-    def test_gizli_sonrasi_baska_is_kilidi_alirsa_ikinci_uretim_baslamaz(self):
-        diger = kk.Kilit(self.kok / "calisma", "panel")
-        self.addCleanup(diger.birak)
-
-        def gizli(log):
-            if not diger.elde:
-                diger.al()
-            return 0
-
-        with mock.patch.object(ko, "yayinci_calistir", return_value=1) as uret, \
-                mock.patch.object(ko, "otomatik_gizli_calistir", gizli), mock.patch.object(ko, "BEKLEME_SN", 0):
-            self.assertEqual(ko.main(), 0)
-        self.assertEqual(uret.call_count, 1)
-        self.assertTrue(diger.elde)
-
-    def test_gizli_adim_patlarsa_uretim_korunur_gorev_hatali_biter(self):
-        with mock.patch.object(ko, "yayinci_calistir", lambda ad, log: 1), \
-                mock.patch.object(ko, "otomatik_gizli_calistir", side_effect=RuntimeError("ssh yok")):
-            self.assertEqual(ko.main(), 1)
-        son = self.log_son()
-        self.assertTrue(any("UYARI: otomatik gizli adımı tamamlanamadı" in s for s in son))
-        self.assertTrue(son[-1].endswith("2 yeni klip onay bekliyor"))
-
-    def test_gizli_adim_hata_kodu_goreve_yansir(self):
-        with mock.patch.object(ko, "yayinci_calistir", lambda ad, log: 1), \
-                mock.patch.object(ko, "otomatik_gizli_calistir", return_value=1):
-            self.assertEqual(ko.main(), 1)
 
     def test_bir_yayinci_patlarsa_digeri_surer(self):
         def f(ad, log):

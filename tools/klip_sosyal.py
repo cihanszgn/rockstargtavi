@@ -113,11 +113,20 @@ def derleme_id(klasor: pathlib.Path) -> str:
     return guvenli(f"derleme-{pathlib.Path(klasor).name}")
 
 
-def dosya_adlari(oge_id: str, tur: str) -> dict:
+def medya_surumu(kayit: dict) -> str | None:
+    """Medya sunucusu bir yıllık değişmez önbellekle sunar: aynı ad yeniden kullanılırsa eski video görünür (ya da paylaşılır).
+    Yeni yüklemeler onay özetinin ilk 12 hanesini ada katar; yeniden işlenen klip böylece hep yeni adla gider."""
+    ozet = str(((kayit or {}).get("onay") or {}).get("ozet") or "")
+    return ozet[:12] if re.fullmatch(r"[0-9a-f]{12,}", ozet) else None
+
+
+def dosya_adlari(oge_id: str, tur: str, surum: str | None = None) -> dict:
+    """surum yoksa eski adlar (önceden yüklenmiş kayıtlar `yayinda` içinde kendi adlarını taşır)."""
+    ek = f"-{surum}" if surum else ""
     if tur == "derleme":
-        return {"mp4_1080": f"{oge_id}.mp4", "kapak": f"{oge_id}-kapak.jpg"}
-    return {"mp4_1080": f"klip-{oge_id}-1080.mp4", "mp4_720": f"klip-{oge_id}-720.mp4",
-            "mp4_540": f"klip-{oge_id}-540.mp4", "kapak": f"klip-{oge_id}-kapak.jpg"}
+        return {"mp4_1080": f"{oge_id}{ek}.mp4", "kapak": f"{oge_id}{ek}-kapak.jpg"}
+    return {"mp4_1080": f"klip-{oge_id}{ek}-1080.mp4", "mp4_720": f"klip-{oge_id}{ek}-720.mp4",
+            "mp4_540": f"klip-{oge_id}{ek}-540.mp4", "kapak": f"klip-{oge_id}{ek}-kapak.jpg"}
 
 
 # ---------------------------------------------------------------- küfür
@@ -314,6 +323,11 @@ def kalite_gecerli(oge: dict) -> bool:
         return True
     import klip_juri as kj
     k = oge.get('kalite') or {}
+    onay = oge.get('onay') or {}
+    kurtarma = k.get('elle_kurtarma')
+    if (isinstance(kurtarma, dict) and kurtarma.get('zaman') and onay.get('otomatik') is not True
+            and k.get('onay_ozeti') and k.get('onay_ozeti') == onay.get('ozet')):
+        return True   # Cio içerik panelinden elle kurtardı (otomatik onayla birleşmez; özet tutmalı)
     g = k.get('gorunurluk') or {}
     kanit = {**(k.get('kanit') or {}), 'juri': k.get('juri') or {}}
     return (k.get('onay') is True and k.get('onay_ozeti') == (oge.get('onay') or {}).get('ozet')
