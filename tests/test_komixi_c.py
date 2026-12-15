@@ -140,14 +140,60 @@ def test_ayni_is_iki_kez_sira_almaz_onbellek_medya_ister(tmp_path):
     m.is_al(False)
     png = b"\x89PNG deneme"
     ad = hashlib.sha256(png).hexdigest() + ".png"
-    m.is_bitti(a["id"], {"png": ad})
-    c = m.is_ekle("stil_kare", {"stil": {"kimlik": "A"}}, anahtar="stil_kare:x", onbellek=True)
-    assert c["id"] != a["id"]                                       # medya yok: yeniden üret
-    m.is_al(False)
-    m.is_bitti(c["id"], {"png": ad})
     assert m.medya_kaydet(ad, png)[0] == 201
+    m.is_bitti(a["id"], {"png": ad})
+    assert m.is_bul(a["id"])["durum"] == "tamam"
     d = m.is_ekle("stil_kare", {"stil": {"kimlik": "A"}}, anahtar="stil_kare:x", onbellek=True)
-    assert d["id"] == c["id"]                                       # medya duruyor: önbellekten
+    assert d["id"] == a["id"]                                       # medya duruyor: önbellekten
+    (m.medya / ad).unlink()
+    e = m.is_ekle("stil_kare", {"stil": {"kimlik": "A"}}, anahtar="stil_kare:x", onbellek=True)
+    assert e["id"] != a["id"]                                       # medya gitmiş: yeniden üret
+
+
+def test_stil_sonucu_medya_adi_tasimali(tmp_path):
+    """(c) Bitti raporu PNG adı taşımıyorsa ya da PNG sunucuda yoksa iş 'tamam' sayılmaz; boş sonuç önbelleğe girmez."""
+    m = komixi_c.Merkez(tmp_path, "")
+    for sonuc in ({}, {"png": "yok.png"}, {"png": "a" * 64 + ".png"}):
+        i = m.is_ekle("stil_kare", {"stil": {"kimlik": "A"}, "n": repr(sonuc)})
+        m.is_al(False)
+        m.is_bitti(i["id"], sonuc)
+        assert m.is_bul(i["id"])["durum"] == "hata", sonuc
+    i = m.is_ekle("esitle", {})                                     # medyası olmayan iş türü etkilenmez
+    m.is_al(False)
+    m.is_bitti(i["id"], {"sayi": 3})
+    assert m.is_bul(i["id"])["durum"] == "tamam"
+
+
+def test_hatali_onizleme_her_acilista_yeniden_kurulmaz(tmp_path, monkeypatch):
+    """(a) Sayfa açılışı önbellekli iş ister; bir saat içinde hata vermiş iş yeniden sıraya girmez, sonra girer."""
+    m = komixi_c.Merkez(tmp_path, "")
+    a = m.is_ekle("stil_kare", {"stil": {"kimlik": "A"}}, anahtar="stil_kare:h", onbellek=True)
+    m.is_al(False)
+    m.is_hata(a["id"], "yazı tipi yok", kalici=True)
+    for _ in range(5):
+        assert m.is_ekle("stil_kare", {"stil": {"kimlik": "A"}}, anahtar="stil_kare:h", onbellek=True)["id"] == a["id"]
+    assert len(m.isler()) == 1
+    gercek = komixi_c._simdi
+    monkeypatch.setattr(komixi_c, "_simdi", lambda: gercek() + komixi_c.HATA_BEKLE_SN + 5)
+    assert m.is_ekle("stil_kare", {"stil": {"kimlik": "A"}}, anahtar="stil_kare:h", onbellek=True)["id"] != a["id"]
+
+
+def test_eski_onizleme_silinmez_cope_tasinir(tmp_path):
+    """(b) temizle() kalıcı silmez: kullanılmayan eski kopyayı cop/<gün>/ altına taşır, kullanılanı bırakır."""
+    import os
+    m = komixi_c.Merkez(tmp_path, "")
+    eski, kullanilan = b"eski", b"kullanilan"
+    ae, ak = (hashlib.sha256(x).hexdigest() + ".jpg" for x in (eski, kullanilan))
+    m.medya_kaydet(ae, eski)
+    m.medya_kaydet(ak, kullanilan)
+    for ad in (ae, ak):
+        os.utime(m.medya / ad, (1, 1))
+    m.kutuphane_yaz({"ogeler": [{"kimlik": "kl1", "medya": {"poster": ak}}], "sayim": {}})
+    assert m.temizle() == 1
+    assert not (m.medya / ae).exists() and (m.medya / ak).exists()
+    tasinan = list((tmp_path / "cop").rglob(ae))
+    assert len(tasinan) == 1 and tasinan[0].read_bytes() == eski
+    assert m.kullanim()["cop"] == len(eski)
 
 
 def test_hafif_ve_agir_ayri_sira_paylasim_hazirlama_one_gecer(tmp_path):
@@ -363,3 +409,14 @@ def test_sablonlarda_satir_ici_stil_ve_betik_yok():
     for p in (ROOT / "panel" / "templates").glob("komixi*.html"):
         metin = p.read_text(encoding="utf-8")
         assert not re.search(r"\sstyle=|<script(?![^>]*\ssrc=)|\son(click|load|error|submit|input|change|focus|blur|mouse[a-z]*)=", metin), p.name
+
+
+def test_stiller_sayfasi_her_acilista_yeni_is_kurmaz(kortam, tmp_path):
+    """(a) Stil sayfası her açılışta yeni önizleme işi kurmaz: stil başına tek bekleyen iş."""
+    c, _, klon = kortam
+    giris(c)
+    for _ in range(4):
+        assert c.get("/komixi/stiller").status_code == 200
+    stil_sayisi = len(json.loads((pathlib.Path(klon) / dogrula.STIL).read_text(encoding="utf-8"))["stiller"])
+    isler = json.loads((tmp_path / "veri" / "komixi" / "isler.json").read_text(encoding="utf-8"))["isler"]
+    assert stil_sayisi >= 1 and len([i for i in isler if i["tur"] == "stil_kare"]) == stil_sayisi

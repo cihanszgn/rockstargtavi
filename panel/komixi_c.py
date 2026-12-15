@@ -49,6 +49,9 @@ AZAMI_MEDYA = 200 * 1024 * 1024
 AZAMI_KUTUPHANE = 8 * 1024 * 1024
 AZAMI_WS_MESAJ = 256 * 1024
 SAKLA_IS = 400
+# Sonucu bir medya dosyası olan işler: bitti raporunda bu anahtarlar sunucuda var olan bir medya adı taşımalı.
+MEDYA_SONUC = {"stil_kare": ("png",), "yazi_onizle": ("png",)}
+HATA_BEKLE_SN = 3600  # önbellekli istekte yakın zamanda hata veren iş her sayfa açılışında yeniden kurulmaz
 MEDYA_AD = re.compile(r"^[0-9a-f]{64}\.(mp4|jpg|png)$")
 KLIP_KIMLIK = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{2,120}$")
 RENK = re.compile(r"^#[0-9A-Fa-f]{6}$")
@@ -142,7 +145,11 @@ class Merkez:
                     continue
                 if i["durum"] in ("bekliyor", "calisiyor"):
                     return i
-                if onbellek and i["durum"] == "tamam" and all(self.medya_yol(a) for a in _medya_adlari(i.get("sonuc"))):
+                if onbellek and i["durum"] == "tamam":
+                    adlar = _medya_adlari(i.get("sonuc"))
+                    if (adlar or tur not in MEDYA_SONUC) and all(self.medya_yol(a) for a in adlar):
+                        return i
+                if onbellek and i["durum"] == "hata" and _simdi() - i["guncelleme"] < HATA_BEKLE_SN:
                     return i
                 break
             an = _simdi()
@@ -194,6 +201,13 @@ class Merkez:
             if i is None or i["durum"] != "calisiyor":
                 return False
             temiz = sonuc if isinstance(sonuc, dict) else {}
+            eksik = [k for k in MEDYA_SONUC.get(i["tur"], ())
+                     if not (isinstance(temiz.get(k), str) and self.medya_yol(temiz[k]))]
+            if eksik:
+                i.update(durum="hata", hata="Bilgisayar sonucu bildirdi ama önizleme dosyası sunucuya ulaşmadı.",
+                         guncelleme=_simdi())
+                self._kaydet()
+                return True
             i.update(durum="tamam", sonuc=json.loads(json.dumps(temiz)[:20000]) if len(json.dumps(temiz)) <= 20000 else
                      {"not": "sonuç çok büyük"}, hata="", guncelleme=_simdi())
             self._kaydet()
@@ -280,8 +294,10 @@ class Merkez:
 
     def kullanim(self) -> dict:
         toplam = sum(f.stat().st_size for f in self.medya.iterdir() if f.is_file())
+        cop = self.kok / "cop"
+        cop_b = sum(f.stat().st_size for f in cop.rglob("*") if f.is_file()) if cop.is_dir() else 0
         bos = shutil.disk_usage(self.medya).free
-        return {"medya": toplam, "kota": KOTA, "disk_bos": bos, "taban": DISK_TABAN,
+        return {"medya": toplam, "kota": KOTA, "disk_bos": bos, "taban": DISK_TABAN, "cop": cop_b,
                 "yuzde": min(100, round(100 * toplam / KOTA)) if KOTA else 0}
 
     def medya_kaydet(self, ad: str, govde: bytes) -> tuple[int, str]:
@@ -305,8 +321,8 @@ class Merkez:
         return 201, "kaydedildi"
 
     def temizle(self, yas_sn: float = 2 * 86400) -> int:
-        """Kütüphanede ve son işlerde adı geçmeyen, 2 günden eski ÖNİZLEME kopyalarını kaldırır. Bunlar PC'deki
-        kliplerin türetilmiş küçük kopyalarıdır (asıl dosya bilgisayarda kalır, gerekirse yeniden üretilir)."""
+        """Kütüphanede ve son işlerde adı geçmeyen, 2 günden eski önizleme kopyalarını `cop/<gün>/` klasörüne TAŞIR
+        (kalıcı silme yok; çöpü boşaltmak Cio'nun onayıyla elle yapılır). Kota yalnız `medya/` klasörünü sayar."""
         kullanilan = set()
         for o in (self.kutuphane() or {}).get("ogeler", []):
             kullanilan.update(_medya_adlari(o.get("medya")))
@@ -314,12 +330,14 @@ class Merkez:
             for i in self._isler:
                 kullanilan.update(_medya_adlari(i.get("sonuc")))
         sinir = _simdi() - yas_sn
-        silinen = 0
+        hedef = self.kok / "cop" / datetime.now(timezone.utc).strftime("%Y%m%d")
+        tasinan = 0
         for f in self.medya.iterdir():
             if f.is_file() and f.name not in kullanilan and f.stat().st_mtime < sinir:
-                f.unlink(missing_ok=True)
-                silinen += 1
-        return silinen
+                hedef.mkdir(parents=True, exist_ok=True)
+                os.replace(f, hedef / f.name)
+                tasinan += 1
+        return tasinan
 
 
 def _medya_adlari(d) -> list[str]:

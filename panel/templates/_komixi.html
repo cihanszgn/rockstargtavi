@@ -35,6 +35,7 @@
     <div><dt>Sırada</dt><dd>{{ sira_ozet.bekliyor }}</dd></div>
     <div><dt>Çalışıyor</dt><dd>{{ sira_ozet.calisiyor }}</dd></div>
     <div><dt>Önizleme deposu</dt><dd>{{ kullanim.medya|boyut }} / {{ kullanim.kota|boyut }}</dd></div>
+    {% if kullanim.cop %}<div><dt>Çöpe taşınan eski önizlemeler</dt><dd>{{ kullanim.cop|boyut }} <span class="ipucu">silinmedi; boşaltmak senin onayınla</span></dd></div>{% endif %}
     <div><dt>Sunucu boş disk</dt><dd{% if kullanim.disk_bos < kullanim.taban %} class="durum-yazi kotu"{% endif %}>{{ kullanim.disk_bos|boyut }}</dd></div>
   </dl>
   <meter class="olcek" min="0" max="100" low="70" high="90" optimum="10" value="{{ kullanim.yuzde }}" aria-label="Önizleme deposu doluluğu">yüzde {{ kullanim.yuzde }}</meter>
