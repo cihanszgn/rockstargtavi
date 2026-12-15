@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"fbc1229a6e34",
+"12d60f2fe077",
 "2026-12-15"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"7f2596d0d853",
+"44a720f8ce44",
 "2026-12-15"
 ],
 "de/spiele/apex-legends.html": [
@@ -355,6 +355,10 @@
 "42bcdbc2399a",
 "2026-12-11"
 ],
+"de/thema/forzahorizon6.html": [
+"5c79510fbecd",
+"2026-12-15"
+],
 "de/thema/gamepass.html": [
 "e3bbccdb697e",
 "2026-12-15"
@@ -460,7 +464,7 @@
 "2026-12-15"
 ],
 "de/thema/tur-guncelleme.html": [
-"44d1b5e49503",
+"d8bf7adde749",
 "2026-12-15"
 ],
 "de/thema/tur-haber.html": [
@@ -548,7 +552,7 @@
 "2026-12-15"
 ],
 "en/game-news.html": [
-"fbf2494b3be5",
+"808afe085843",
 "2026-12-15"
 ],
 "en/game/apex-legends.html": [
@@ -820,7 +824,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"bcbc55b38de8",
+"5e46f0c800c0",
 "2026-12-15"
 ],
 "en/languages.html": [
@@ -886,6 +890,10 @@
 "en/tag/finalfantasyxiv.html": [
 "1ce1ef5af890",
 "2026-12-11"
+],
+"en/tag/forzahorizon6.html": [
+"3b285cf76d31",
+"2026-12-15"
 ],
 "en/tag/gamepass.html": [
 "5156a59b837c",
@@ -992,7 +1000,7 @@
 "2026-12-15"
 ],
 "en/tag/tur-guncelleme.html": [
-"b74e94de393d",
+"9a1c119675cb",
 "2026-12-15"
 ],
 "en/tag/tur-haber.html": [
@@ -1144,7 +1152,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"b31a842e6415",
+"2974930c3b73",
 "2026-12-15"
 ],
 "es/juego/apex-legends.html": [
@@ -1348,7 +1356,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"1238ef1f4de4",
+"7c28b3861ed3",
 "2026-12-15"
 ],
 "es/ofertas.html": [
@@ -1406,6 +1414,10 @@
 "es/tema/finalfantasyxiv.html": [
 "30ebdfaddf02",
 "2026-12-11"
+],
+"es/tema/forzahorizon6.html": [
+"fb3debc007c4",
+"2026-12-15"
 ],
 "es/tema/gamepass.html": [
 "d34401f6362c",
@@ -1512,7 +1524,7 @@
 "2026-12-15"
 ],
 "es/tema/tur-guncelleme.html": [
-"a05f2927d3b3",
+"c7f36fb7bb10",
 "2026-12-15"
 ],
 "es/tema/tur-haber.html": [
@@ -1614,6 +1626,10 @@
 "etiket/finalfantasyxiv.html": [
 "fb65c365a267",
 "2026-12-11"
+],
+"etiket/forzahorizon6.html": [
+"86dbb61c8992",
+"2026-12-15"
 ],
 "etiket/gamepass.html": [
 "ce8c8a532b84",
@@ -1720,7 +1736,7 @@
 "2026-12-15"
 ],
 "etiket/tur-guncelleme.html": [
-"8a42fde078d7",
+"d7d478e6c9b9",
 "2026-12-15"
 ],
 "etiket/tur-haber.html": [
@@ -1788,7 +1804,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"4160617cd743",
+"6c5f8de44734",
 "2026-12-15"
 ],
 "fr/calendrier-sorties.html": [
@@ -1876,7 +1892,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"f9ef1c28ae9a",
+"dc70e799ab68",
 "2026-12-15"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2135,6 +2151,10 @@
 "a03f88f16519",
 "2026-12-11"
 ],
+"fr/sujet/forzahorizon6.html": [
+"4424d8ea4473",
+"2026-12-15"
+],
 "fr/sujet/gamepass.html": [
 "abd05035d588",
 "2026-12-15"
@@ -2240,7 +2260,7 @@
 "2026-12-15"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"2e0f429a3296",
+"824a462dfe91",
 "2026-12-15"
 ],
 "fr/sujet/tur-haber.html": [
@@ -2340,7 +2360,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"0b331d1c0380",
+"3f14894df006",
 "2026-12-15"
 ],
 "indirimler.html": [
@@ -2360,7 +2380,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"58b9546c9b9e",
+"fd7a482b93ab",
 "2026-12-15"
 ],
 "nl/games/apex-legends.html": [
@@ -2636,7 +2656,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"40ec27634fc8",
+"23b7377c48ec",
 "2026-12-15"
 ],
 "nl/nieuws.html": [
@@ -2682,6 +2702,10 @@
 "nl/onderwerp/finalfantasyxiv.html": [
 "f43abbc408fd",
 "2026-12-11"
+],
+"nl/onderwerp/forzahorizon6.html": [
+"851b94be3a59",
+"2026-12-15"
 ],
 "nl/onderwerp/gamepass.html": [
 "ce64bb127f5e",
@@ -2788,7 +2812,7 @@
 "2026-12-15"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"3e33de56c9dc",
+"ea78d3bfa23f",
 "2026-12-15"
 ],
 "nl/onderwerp/tur-haber.html": [
@@ -2872,7 +2896,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"c156b1b1f286",
+"29fe819e394f",
 "2026-12-15"
 ],
 "oyun/apex-legends.html": [
@@ -3287,6 +3311,10 @@
 "c403231c1542",
 "2026-12-11"
 ],
+"zh/huati/forzahorizon6.html": [
+"6e8a65fdaa0e",
+"2026-12-15"
+],
 "zh/huati/gamepass.html": [
 "5d1f1a44b2b5",
 "2026-12-15"
@@ -3392,7 +3420,7 @@
 "2026-12-15"
 ],
 "zh/huati/tur-guncelleme.html": [
-"c124371db355",
+"46546e9d997c",
 "2026-12-15"
 ],
 "zh/huati/tur-haber.html": [
@@ -3456,7 +3484,7 @@
 "2026-12-15"
 ],
 "zh/index.html": [
-"a98efe69a6cb",
+"0f0e88a9159a",
 "2026-12-15"
 ],
 "zh/laiyuan.html": [
@@ -3480,7 +3508,7 @@
 "2026-12-15"
 ],
 "zh/youxi-xinwen.html": [
-"d1d8df06d6b9",
+"9ea8b4d447ad",
 "2026-12-15"
 ],
 "zh/youxi/apex-legends.html": [
