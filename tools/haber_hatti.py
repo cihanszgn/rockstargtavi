@@ -1766,7 +1766,7 @@ class Hat:
         data = {'aday': candidate, 'simdi': datetime.now(timezone.utc).isoformat(),
                 'hype_esigi': oto.hype_esigi(), 'resmi_alanlar': oto.CONFIG['resmi_alanlar'],
                 'takipli_oyunlar': getattr(self, 'games', []),
-                'kesif_kaynaklari': [x for x in oto.CONFIG['kaynaklar'] if x['rol'] == 'kesif'],
+                'kesif_kaynaklari': [x for x in oto.CONFIG['kaynaklar'] if x['rol'] == 'kesif' and not x.get('kapali')],
                 'mevcut_haberler': [{'baslik': x.get('diller', {}).get('tr', {}).get('baslik'), 'konu': x.get('otomasyon', {}).get('konu')} for x in oku(self.root / 'data/icerik.json') + self.tur_onayli],
                 'cikti': str(self.state / 'yazar.json')}
         if not resmi_aday(candidate):
@@ -2011,7 +2011,7 @@ class Hat:
                      if (p := self.root / 'video/senaryo' / f"{x['id']}-{lang}.json").exists()} for x in articles}
         prompt = self.prompt('denetci-gorev.txt', {'paket': articles, 'senaryolar': scenarios,
                               'aday_kanitlari': {x['id']: self.haber_aday.get(x['id'], {}) for x in articles},
-                              'kesif_kaynaklari': [x for x in oto.CONFIG['kaynaklar'] if x['rol'] == 'kesif'],
+                              'kesif_kaynaklari': [x for x in oto.CONFIG['kaynaklar'] if x['rol'] == 'kesif' and not x.get('kapali')],
                               'hype_esigi': oto.hype_esigi(), 'simdi': datetime.now(timezone.utc).isoformat(),
                               'mevcut_haberler': [{'id': x['id'], 'baslik': x.get('diller', {}).get('tr', {}).get('baslik'),
                                                   'konu': x.get('otomasyon', {}).get('konu'),

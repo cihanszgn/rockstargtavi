@@ -1,0 +1,231 @@
+"""İçerik panelinin yayın akışına bıraktığı iki dosyayı işler (ağsız; model çağırmaz).
+
+* ``sosyal/kuyruk-ozel.json``: Cio'nun panelden yaptığı sıra düzeltmeleri. Öğe kimliğine göre:
+  ``iptal`` (kuyruktan çıkar), ``ertele_kadar`` (o zamana dek bekler), ``oncelik`` (öne al / sona at),
+  ``metin`` (dil başına başlık/özet düzeltmesi). ``sosyal_kuyruk.adaylar`` sonunda uygulanır.
+* ``sosyal/panel-komut-kuyruk.json``: "Şimdi paylaş" komutları (yalnız eklenir). Her komut bir kez işlenir;
+  sonuç ``sosyal/panel-komut-sonuc.json`` defterine yazılır. Defterde kaydı olan komut bir daha işlenmez,
+  süresi dolmuş komut paylaşılmaz (``suresi_doldu`` yazılır). İki tur aynı anda çalışırsa kilit dosyası
+  yalnız birinin işlemesine izin verir (GitHub'da ayrıca ``sosyal-paylasim`` eşzamanlılık grubu var).
+"""
+from __future__ import annotations
+
+import copy
+import json
+import os
+import re
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+OZEL_AD = "kuyruk-ozel.json"
+KOMUT_AD = "panel-komut-kuyruk.json"
+SONUC_AD = "panel-komut-sonuc.json"
+KILIT_AD = ".panel-komut.kilit"
+KILIT_BAYAT = timedelta(minutes=45)
+SONUC_SAKLAMA = timedelta(days=14)
+HEX32 = re.compile(r"^[0-9a-f]{32}$")
+# Panelin hedef adı -> (platform, biçim); sosyal_yayinla.HEDEFLER ile aynı.
+HEDEF = {"x": ("x", "gorsel"), "reddit": ("reddit", "gorsel"), "instagram": ("instagram", "gorsel"),
+         "instagram_reel": ("instagram", "reel"), "youtube": ("youtube", "short")}
+DILLER = ("tr", "en", "fr", "es", "de", "nl", "zh")
+
+
+def zaman(s) -> datetime | None:
+    try:
+        dt = datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    except (ValueError, TypeError):
+        return None
+    return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt
+
+
+def _oku(yol: Path, varsayilan):
+    try:
+        b = json.loads(yol.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return varsayilan
+    return b if isinstance(b, type(varsayilan)) else varsayilan
+
+
+def _yaz(yol: Path, veri) -> None:
+    gecici = yol.with_name(yol.name + ".yaziliyor")
+    gecici.write_text(json.dumps(veri, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    os.replace(gecici, yol)
+
+
+# ------------------------------------------------------------------ sıra düzeltmeleri
+def ozel_oku(sosyal: Path) -> dict:
+    og = _oku(Path(sosyal) / OZEL_AD, {}).get("ogeler")
+    return og if isinstance(og, dict) else {}
+
+
+def _tam(v) -> int | None:
+    return v if isinstance(v, int) and not isinstance(v, bool) and -1000 <= v <= 1000 else None
+
+
+def ozel_uygula(adaylar: list, ogeler: dict, simdi: datetime) -> list:
+    """Panel düzeltmelerini aday listesine uygular. Girdi listesi ve öğeleri değişmez (gerekirse kopya alınır).
+    Bozuk düzeltme sessizce yok sayılır: panel dosyası yayını hiçbir zaman durduramaz."""
+    if not ogeler:
+        return adaylar
+    sonuc = []
+    for x in adaylar:
+        o = ogeler.get(x.get("id"))
+        if not isinstance(o, dict):
+            sonuc.append(x)
+            continue
+        if o.get("iptal") is True:
+            continue
+        ek = zaman(o.get("ertele_kadar"))
+        if ek and ek > simdi:
+            continue
+        oncelik = _tam(o.get("oncelik"))
+        metin = o.get("metin") if isinstance(o.get("metin"), dict) else {}
+        if not oncelik and not metin:
+            sonuc.append(x)
+            continue
+        x = copy.deepcopy(x)
+        if oncelik:
+            x["panel_oncelik"] = oncelik
+        for dil, d in metin.items():
+            t = (x.get("diller") or {}).get(dil)
+            if not isinstance(t, dict) or not isinstance(d, dict):
+                continue
+            if isinstance(d.get("baslik"), str) and d["baslik"].strip():
+                t["baslik"] = d["baslik"].strip()
+            if isinstance(d.get("ozet"), str) and d["ozet"].strip():
+                # Açıklamalar özet + metinden cümle ekler; düzeltilmiş özetin yanına eski metin karışmasın.
+                t["ozet"] = t["metin"] = d["ozet"].strip()
+            x["panel_metin"] = True
+        sonuc.append(x)
+    # Kararlı sıralama: öne alınan başa, sona atılan sona; diğerlerinin kendi sırası korunur.
+    return sorted(sonuc, key=lambda a: -(a.get("panel_oncelik") or 0))
+
+
+def panel_onceligi(x: dict) -> int:
+    return _tam(x.get("panel_oncelik")) or 0
+
+
+# ------------------------------------------------------------------ "Şimdi paylaş" komutları
+def komut_gecerli(k) -> bool:
+    return (isinstance(k, dict) and isinstance(k.get("id"), str) and bool(HEX32.match(k["id"]))
+            and k.get("tur") == "simdi_paylas" and isinstance(k.get("oge"), str) and k.get("dil") in DILLER
+            and k.get("ad") in HEDEF and zaman(k.get("son")) is not None)
+
+
+def sonuclari_oku(sosyal: Path) -> dict:
+    b = _oku(Path(sosyal) / SONUC_AD, {})
+    s = b.get("sonuclar")
+    return s if isinstance(s, dict) else {}
+
+
+def _sonuc_yaz(sosyal: Path, sonuclar: dict, simdi: datetime) -> None:
+    esik = simdi - SONUC_SAKLAMA
+    tut = {k: v for k, v in sonuclar.items() if (zaman(v.get("zaman")) or simdi) >= esik}
+    _yaz(Path(sosyal) / SONUC_AD, {"surum": 1, "_aciklama": "Panel komutlarının sonucu (yayın akışı yazar, panel okur).",
+                                    "sonuclar": dict(sorted(tut.items(), key=lambda kv: kv[1].get("zaman", "")))})
+
+
+class Kilit:
+    """Dosya kilidi (O_EXCL). Alınamazsa ``alindi`` False olur; 45 dakikadan eski kilit bayat sayılıp devralınır."""
+
+    def __init__(self, yol: Path):
+        self.yol = Path(yol)
+        self.alindi = False
+
+    def __enter__(self):
+        for _ in range(2):
+            try:
+                fd = os.open(self.yol, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+            except FileExistsError:
+                try:
+                    yas = time.time() - self.yol.stat().st_mtime
+                except OSError:
+                    continue
+                if yas > KILIT_BAYAT.total_seconds():
+                    try:
+                        self.yol.unlink()
+                    except OSError:
+                        pass
+                    continue
+                return self
+            with os.fdopen(fd, "w") as f:
+                f.write(str(os.getpid()))
+            self.alindi = True
+            return self
+        return self
+
+    def __exit__(self, *_):
+        if self.alindi:
+            try:
+                self.yol.unlink()
+            except OSError:
+                pass
+
+
+def komutlari_isle(sosyal: Path, simdi: datetime, yurut, *, dry_run: bool, cikti=print) -> list[dict]:
+    """Bekleyen komutları sırayla işler. ``yurut(komut) -> (durum, ayrinti)``; durum ``tamam|atlandi|hata``.
+    Her komut için sonuç defterine önce ``isleniyor`` yazılır (çökse bile ikinci kez denenmez), sonra sonucu.
+    Deneme (dry_run) hiçbir dosyaya yazmaz. -> işlenen komutların sonuç kayıtları"""
+    sosyal = Path(sosyal)
+    komutlar = _oku(sosyal / KOMUT_AD, {}).get("komutlar")
+    if not isinstance(komutlar, list) or not komutlar:
+        return []
+    islenen = []
+    with Kilit(sosyal / KILIT_AD) as kilit:
+        if not kilit.alindi:
+            cikti("Panel komutları: başka bir tur işliyor, bu tur atlıyor.")
+            return []
+        sonuclar = sonuclari_oku(sosyal)
+        for k in komutlar:
+            if not komut_gecerli(k):
+                cikti("Panel komutu bozuk, atlandı.")
+                continue
+            if k["id"] in sonuclar:
+                continue  # daha önce işlendi (aynı komut ikinci kez etki etmez)
+            kayit = {"oge": k["oge"], "dil": k["dil"], "ad": k["ad"], "kim": str(k.get("kim", ""))[:60]}
+            if zaman(k["son"]) < simdi:
+                kayit.update(durum="suresi_doldu", zaman=simdi.isoformat(timespec="seconds"),
+                             ayrinti="Komutun süresi dolmuş; paylaşılmadı.")
+                cikti(f"Panel komutu {k['id'][:8]}: süresi dolmuş, paylaşılmadı.")
+            else:
+                if not dry_run:
+                    sonuclar[k["id"]] = {**kayit, "durum": "isleniyor", "zaman": simdi.isoformat(timespec="seconds")}
+                    _sonuc_yaz(sosyal, sonuclar, simdi)
+                try:
+                    durum, ayrinti = yurut(k)
+                except Exception as h:  # noqa: BLE001 — komut hatası normal turu düşürmez; sonuç deftere yazılır
+                    durum, ayrinti = "hata", f"{type(h).__name__}: {str(h)[:300]}"
+                kayit.update(durum=durum, zaman=simdi.isoformat(timespec="seconds"), ayrinti=str(ayrinti)[:500])
+                cikti(f"Panel komutu {k['id'][:8]} ({k['ad']}/{k['dil']} {k['oge']}): {durum} — {ayrinti}")
+            islenen.append({"id": k["id"], **kayit})
+            if not dry_run:
+                sonuclar[k["id"]] = kayit
+                _sonuc_yaz(sosyal, sonuclar, simdi)
+    return islenen
+
+
+def paylas_ayari(ayar: dict, dil: str, ad: str) -> dict:
+    """"Şimdi paylaş" için ayar kopyası: yalnız hedef dil/platform açık; saat pencereleri ve aralık kuralları
+    gevşetilir, GÜNLÜK SINIRLAR KORUNUR (hesap güvenliği). Klip hesabı bu turda hiç çalışmaz."""
+    a = copy.deepcopy(ayar)
+    for d, h in (a.get("hesaplar") or {}).items():
+        if isinstance(h, dict):
+            for p in HEDEF:
+                if p in h:
+                    h[p] = bool(h[p]) and d == dil and p == ad
+    for alan in ("instagram_en_az_ara_saat", "video_en_az_ara_saat", "ayni_konu_ara_saat",
+                 "ayni_oyun_ara_saat", "ayni_oyun_ara_saat_ana_konu"):
+        if alan in a:
+            a[alan] = 0
+    a.pop("video_sessiz_saat_utc", None)
+    a["tercih_saat"] = {}
+    a["haber_disi_gunluk_en_fazla"] = {}
+    a["ana_dil_en_az"] = {}
+    k = dict(a.get("klip") or {})
+    k.update(youtube=False, instagram=False, otomatik_gizli=False)
+    a["klip"] = k
+    t = dict(a.get("turler") or {})
+    t.update(klip=False, derleme=False)
+    a["turler"] = t
+    return a

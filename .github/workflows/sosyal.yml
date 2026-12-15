@@ -8,7 +8,8 @@ on:
     branches: [main]
     # sosyal/tetik.txt: sunucudaki saatlik zamanlayıcı (sosyal-tetik.timer) bu dosyayı günceller; GitHub'ın kendi
     # zamanlaması (schedule) saatlerce gecikip tur atladığı için güvenilir saat başı tetik budur.
-    paths: [data/icerik.json, sosyal/tetik.txt]
+    # sosyal/panel-komut-kuyruk.json: içerik panelinin "Şimdi paylaş" komutu (sunucudaki panel yazıcısı ekler).
+    paths: [data/icerik.json, sosyal/tetik.txt, sosyal/panel-komut-kuyruk.json]
   workflow_run:
     # GITHUB_TOKEN ile yapılan push başka iş akışını tetiklemez; video hazır olunca bu iş akışı böyle uyanır
     workflows: ["Haber videosu"]
@@ -214,6 +215,8 @@ jobs:
           git add sosyal/gonderilenler.json 2>/dev/null || true
           # Platform engeli molası (Instagram "eylem engellendi"): commitlenmezse her tur yeniden dener, engel uzar
           git add sosyal/engel.json 2>/dev/null || true
+          # Panel komutlarının sonucu: commitlenmezse komut sonraki turda yeniden denenir (gönderi defteri çift paylaşımı yine engeller)
+          git add sosyal/panel-komut-sonuc.json 2>/dev/null || true
           # Klip/derleme paylaşım bağlantıları data/klipler.json'a yazılır; commitlenmezse sonraki tur aynı klibi yeniden paylaşır
           git add data/klipler.json 2>/dev/null || true
           if ! git diff --quiet data/videolar.json 2>/dev/null; then
