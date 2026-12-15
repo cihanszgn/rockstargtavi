@@ -1,0 +1,1521 @@
+"""Shared big-model runner (Gemini 4 Neon & GPT-6.3 Astra) — cross-platform, isolated, fail-closed.
+
+Public API:
+  - neon_izle(media_paths, prompt, schema=None, ...)
+  - neon_metin(prompt, schema=None, ...)
+  - astra_yaz(prompt, images=None, schema=None, ...)
+  - cagir(...)
+  - komixi_etkin_mi(sosyal_ayar=None) -> bool
+  - medya_proxy_hazirla(medya_yolu, hedef_dizin, ...) -> Path
+  - butce_ozeti(...) -> dict
+  - engelli_oku(...) -> dict | None
+
+Guarantees:
+  - Banned models (gpt-6.2-astra, gpt-6.2-sol) are rejected unconditionally.
+  - Headless Gemini CLI runs in an isolated ephemeral GEMINI_CLI_HOME (no ~/.gemini/GEMINI.md, no hooks, no MCP).
+  - Codex CLI runs with --ignore-user-config --ignore-rules --ephemeral --sandbox read-only.
+  - Astra -> Neon automatic routing while Astra is in real quota cooldown (auto switch-back after reset time).
+  - Self-imposed daily budget caps raise BuyukModelButceDoldu (subclass of BuyukModelEngelli) and NEVER write to kota.py.
+  - Only real usage-limit / 429 / RESOURCE_EXHAUSTED errors write cooldowns to kota-soguma.json + kota.py yaz.
+  - Zero third-party dependencies (Python stdlib only).
+"""
+from __future__ import annotations
+
+import contextlib
+import datetime
+import fnmatch
+import hashlib
+import json
+import math
+import os
+import pathlib
+import platform
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from typing import Any
+
+KOK = pathlib.Path(__file__).resolve().parent.parent
+API_SURUM = 1
+NEON_MODEL = "gemini-4-neon"
+ASTRA_MODEL = "gpt-6.3-astra"
+YASAK_MODELLER = ("gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.2")
+
+VARSAYILAN_TAVAN = {"neon": 90, "astra": 60}
+ONCELIK_PAYLARI = {
+    "voice": 1.0,
+    "news": 0.80,
+    "komixi": 0.65,
+    "backfill": 0.50,
+}
+
+IST_TZ = datetime.timezone(datetime.timedelta(hours=3))
+CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
+_KILIT = threading.RLock()
+
+VIDEO_UZANTI = {".mp4", ".mkv", ".mov", ".webm", ".avi", ".ts", ".m4v"}
+SES_UZANTI = {".wav", ".mp3", ".m4a", ".aac", ".ogg", ".flac", ".opus"}
+GORSEL_UZANTI = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp"}
+GEMINI_AUTH_DOSYALARI = ("oauth_creds.json", "google_accounts.json", "gemini-credentials.json")
+
+AYLAR = {a: i for i, a in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
+_SIR_DESEN = re.compile(r"(https?://)[^/@\s]+@|(?i:(api[_-]?key|token|secret|password|authorization|bearer)\s*[=:]\s*)\S+")
+
+
+class BuyukModelHatasi(RuntimeError):
+    """Base error for big-model invocation failures."""
+
+
+class BuyukModelEngelli(BuyukModelHatasi):
+    """Raised fail-closed when no authorized big model is available (quota, cooldown, or budget)."""
+
+    def __init__(
+        self,
+        neden: str,
+        *,
+        en_erken_sifirlama: str | None = None,
+        saglayicilar: dict[str, Any] | None = None,
+        butce_siniri: bool = False,
+    ) -> None:
+        self.neden = neden
+        self.en_erken_sifirlama = en_erken_sifirlama
+        self.saglayicilar = saglayicilar or {}
+        self.butce_siniri = butce_siniri
+        ek = f" (en erken sıfırlanma: {en_erken_sifirlama})" if en_erken_sifirlama else ""
+        super().__init__(f"{neden}{ek}")
+
+
+class BuyukModelButceDoldu(BuyukModelEngelli):
+    """Self-imposed daily pipeline budget ceiling reached — NEVER written to kota.py."""
+
+    def __init__(
+        self,
+        neden: str,
+        *,
+        en_erken_sifirlama: str | None = None,
+        saglayicilar: dict[str, Any] | None = None,
+    ) -> None:
+        super().__init__(neden, en_erken_sifirlama=en_erken_sifirlama, saglayicilar=saglayicilar, butce_siniri=True)
+
+
+def _temiz_metin(metin: str, azami: int = 400) -> str:
+    s = _SIR_DESEN.sub(lambda m: (m.group(1) + "***@") if m.group(1) else m.group(2) + "=***", str(metin or ""))
+    return " ".join(s.split())[:azami]
+
+
+def _model_yasak_kontrol(model: str) -> None:
+    m = str(model or "").strip().lower()
+    if any(y in m for y in YASAK_MODELLER):
+        raise ValueError(f"Yasak model kullanılamaz: {model}")
+
+
+def _simdi_ist(simdi: float | None = None) -> datetime.datetime:
+    ts = time.time() if simdi is None else float(simdi)
+    return datetime.datetime.fromtimestamp(ts, tz=IST_TZ)
+
+
+def _ist_gun(simdi: float | None = None) -> str:
+    return _simdi_ist(simdi).strftime("%Y-%m-%d")
+
+
+def _ist_yarin_gece_yarisi_str(simdi: float | None = None) -> str:
+    dt = _simdi_ist(simdi)
+    yarin = (dt + datetime.timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+    return yarin.strftime("%Y-%m-%d %H:%M")
+
+
+def _utc_iso(simdi: float | None = None) -> str:
+    ts = time.time() if simdi is None else float(simdi)
+    return datetime.datetime.fromtimestamp(ts, tz=datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _atomik_json_yaz(yol: pathlib.Path, veri: Any) -> None:
+    yol = pathlib.Path(yol)
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    tmp = yol.with_name(f"{yol.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    tmp.write_text(json.dumps(veri, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp, yol)
+
+
+def _json_oku(yol: pathlib.Path, varsayilan: Any = None) -> Any:
+    try:
+        return json.loads(pathlib.Path(yol).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return varsayilan
+
+
+@contextlib.contextmanager
+def _dosya_kilidi(kilit_yolu: pathlib.Path, bekle_sn: float = 10.0):
+    """Cross-platform advisory lock file with stale-lock cleanup (stdlib only)."""
+    kilit_yolu.parent.mkdir(parents=True, exist_ok=True)
+    son = time.monotonic() + bekle_sn
+    fd = None
+    while True:
+        try:
+            fd = os.open(str(kilit_yolu), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, f"{os.getpid()}\n".encode("ascii"))
+            break
+        except FileExistsError:
+            try:
+                if time.time() - kilit_yolu.stat().st_mtime > 60:
+                    kilit_yolu.unlink(missing_ok=True)
+                    continue
+            except OSError:
+                pass
+            if time.monotonic() >= son:
+                break
+            time.sleep(0.05)
+    try:
+        yield
+    finally:
+        if fd is not None:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+            try:
+                kilit_yolu.unlink(missing_ok=True)
+            except OSError:
+                pass
+
+
+def sosyal_ayar_oku(kok: pathlib.Path = KOK) -> dict[str, Any]:
+    veri = _json_oku(pathlib.Path(kok) / "sosyal" / "ayarlar.json", {})
+    return veri if isinstance(veri, dict) else {}
+
+
+def buyuk_model_ayari(sosyal_ayar: dict[str, Any] | None = None) -> dict[str, Any]:
+    kaynak = sosyal_ayar if isinstance(sosyal_ayar, dict) else sosyal_ayar_oku()
+    bm = kaynak.get("buyuk_model") if isinstance(kaynak.get("buyuk_model"), dict) else {}
+    return dict(bm)
+
+
+def komixi_etkin_mi(sosyal_ayar: dict[str, Any] | None = None) -> bool:
+    """Single switch for Komixi big-model mode. Env BUYUK_MODEL_KOMIXI overrides sosyal/ayarlar.json."""
+    ortam = os.environ.get("BUYUK_MODEL_KOMIXI")
+    if ortam is not None and ortam.strip() != "":
+        v = ortam.strip().lower()
+        if v in ("1", "true", "evet", "yes", "on"):
+            return True
+        if v in ("0", "false", "hayir", "no", "off"):
+            return False
+    return buyuk_model_ayari(sosyal_ayar).get("komixi_etkin") is True
+
+
+def veri_dizini(ayar: dict[str, Any] | None = None) -> pathlib.Path:
+    """Durable production data directory (NOT .scratch). Configurable via BUYUK_MODEL_VERI_DIZINI."""
+    ortam = os.environ.get("BUYUK_MODEL_VERI_DIZINI")
+    if ortam and ortam.strip():
+        return pathlib.Path(ortam.strip()).expanduser()
+    if isinstance(ayar, dict) and ayar.get("veri_dizini"):
+        return pathlib.Path(str(ayar["veri_dizini"])).expanduser()
+    bm = buyuk_model_ayari()
+    if bm.get("veri_dizini"):
+        return pathlib.Path(str(bm["veri_dizini"])).expanduser()
+    return KOK / "otomasyon" / "buyuk-model"
+
+
+def kota_durumu_yolu() -> pathlib.Path:
+    ortam = os.environ.get("KOTA_DURUMU_YOLU")
+    if ortam and ortam.strip():
+        return pathlib.Path(ortam.strip()).expanduser()
+    if os.name == "nt":
+        return pathlib.Path(r"C:\Cihan.Ai\skills\orkestrasyon\kota_durumu.json")
+    return pathlib.Path.home() / ".cio" / "kota_durumu.json"
+
+
+def kota_py_yolu() -> pathlib.Path | None:
+    ortam = os.environ.get("KOTA_PY_YOLU")
+    if ortam and ortam.strip():
+        p = pathlib.Path(ortam.strip()).expanduser()
+        return p if p.exists() else None
+    if os.name == "nt":
+        p = pathlib.Path(r"C:\Cihan.Ai\skills\orkestrasyon\kota.py")
+        return p if p.exists() else None
+    p = pathlib.Path.home() / ".cio" / "kota.py"
+    return p if p.exists() else None
+
+
+# ---------------------------------------------------------------- Cross-platform CLI resolution
+
+def gemini_komutu(env: dict[str, str] | None = None) -> list[str]:
+    """Resolve Gemini CLI entrypoint without shell wrappers across Windows/Linux/macOS."""
+    e = os.environ if env is None else env
+    override = e.get("BUYUK_MODEL_GEMINI_BIN")
+    if override and override.strip():
+        p = pathlib.Path(override.strip())
+        if p.suffix.lower() in (".js", ".mjs", ".cjs"):
+            node = shutil.which("node") or "node"
+            return [node, str(p)]
+        return [str(p)]
+    if os.name == "nt":
+        appdata = e.get("APPDATA") or str(pathlib.Path.home() / "AppData" / "Roaming")
+        bundle = pathlib.Path(appdata) / "npm" / "node_modules" / "@google" / "gemini-cli" / "bundle" / "gemini.js"
+        node = shutil.which("node")
+        if bundle.exists() and node:
+            return [node, str(bundle)]
+        exe = shutil.which("gemini.exe") or shutil.which("gemini")
+        if exe:
+            return [exe]
+    else:
+        for cand in (
+            shutil.which("gemini"),
+            str(pathlib.Path.home() / ".npm-global" / "bin" / "gemini"),
+            str(pathlib.Path.home() / ".local" / "bin" / "gemini"),
+            "/usr/local/bin/gemini",
+            "/usr/bin/gemini",
+        ):
+            if cand and pathlib.Path(cand).exists():
+                return [cand]
+        node = shutil.which("node")
+        if node:
+            for base in (
+                pathlib.Path.home() / ".npm-global" / "lib" / "node_modules",
+                pathlib.Path("/usr/local/lib/node_modules"),
+                pathlib.Path("/usr/lib/node_modules"),
+            ):
+                bundle = base / "@google" / "gemini-cli" / "bundle" / "gemini.js"
+                if bundle.exists():
+                    return [node, str(bundle)]
+    raise BuyukModelHatasi("Gemini CLI bulunamadı (gemini veya @google/gemini-cli/bundle/gemini.js)")
+
+
+def codex_komutu(env: dict[str, str] | None = None) -> list[str]:
+    """Resolve native Codex CLI entrypoint across Windows/Linux(x64,arm64)/macOS."""
+    e = os.environ if env is None else env
+    override = e.get("BUYUK_MODEL_CODEX_BIN")
+    if override and override.strip():
+        return [override.strip()]
+    if os.name == "nt":
+        appdata = e.get("APPDATA") or str(pathlib.Path.home() / "AppData" / "Roaming")
+        mach = platform.machine().lower()
+        arch_candidates = (
+            [("codex-win32-arm64", "aarch64-pc-windows-msvc"), ("codex-win32-x64", "x86_64-pc-windows-msvc")]
+            if "arm" in mach or "aarch64" in mach
+            else [("codex-win32-x64", "x86_64-pc-windows-msvc"), ("codex-win32-arm64", "aarch64-pc-windows-msvc")]
+        )
+        bases = [
+            pathlib.Path(appdata) / "npm" / "node_modules" / "@openai",
+            pathlib.Path.home() / ".local" / "lib" / "node_modules" / "@openai",
+        ]
+        for base in bases:
+            for pkg, triple in arch_candidates:
+                cand = base / pkg / "vendor" / triple / "bin" / "codex.exe"
+                if cand.exists():
+                    return [str(cand)]
+            # Also check nested under @openai/codex/node_modules/@openai/
+            for pkg, triple in arch_candidates:
+                cand = base / "codex" / "node_modules" / "@openai" / pkg / "vendor" / triple / "bin" / "codex.exe"
+                if cand.exists():
+                    return [str(cand)]
+        exe = shutil.which("codex.exe") or shutil.which("codex")
+        if exe:
+            return [exe]
+    else:
+        for cand in (
+            shutil.which("codex"),
+            str(pathlib.Path.home() / ".local" / "bin" / "codex"),
+            str(pathlib.Path.home() / ".npm-global" / "bin" / "codex"),
+            "/usr/local/bin/codex",
+            "/usr/bin/codex",
+        ):
+            if cand and pathlib.Path(cand).exists():
+                return [cand]
+    raise BuyukModelHatasi("Codex CLI bulunamadı (codex)")
+
+
+def ffmpeg_yolu() -> str:
+    override = os.environ.get("BUYUK_MODEL_FFMPEG_BIN")
+    if override and override.strip():
+        return override.strip()
+    found = shutil.which("ffmpeg")
+    if found:
+        return found
+    if os.name == "nt":
+        for cand in (
+            pathlib.Path(r"C:\ffmpeg\bin\ffmpeg.exe"),
+            pathlib.Path.home() / "scoop" / "shims" / "ffmpeg.exe",
+            KOK / "tools" / "ffmpeg.exe",
+        ):
+            if cand.exists():
+                return str(cand)
+    raise BuyukModelHatasi("ffmpeg bulunamadı")
+
+
+# ---------------------------------------------------------------- Gemini CLI Isolation (DA 7)
+
+@contextlib.contextmanager
+def _izole_gemini_home(sahip_home: pathlib.Path | None = None):
+    """Create an ephemeral isolated GEMINI_CLI_HOME with NO GEMINI.md, NO hooks, NO MCP servers.
+
+    Auth stays intact without touching or editing the owner's real ~/.gemini directory:
+    - GEMINI_API_KEY env var works directly.
+    - On Windows with selectedType='gemini-api-key', HybridTokenStorage reads OS Credential Manager directly.
+    - If OAuth / file-based credentials exist in ~/.gemini, only auth files are copied into the ephemeral
+      dir (outside git, chmod 0600 on POSIX) and removed immediately on exit.
+    """
+    gercek_gemini = (sahip_home or pathlib.Path.home()) / ".gemini"
+    auth_type = "gemini-api-key"
+    if not os.environ.get("GEMINI_API_KEY"):
+        sahip_ayar = _json_oku(gercek_gemini / "settings.json", {})
+        if isinstance(sahip_ayar, dict):
+            sec = sahip_ayar.get("security") or {}
+            auth = sec.get("auth") if isinstance(sec, dict) else {}
+            if isinstance(auth, dict) and auth.get("selectedType"):
+                auth_type = str(auth["selectedType"])
+    with tempfile.TemporaryDirectory(prefix="gemini-iso-") as td:
+        tdp = pathlib.Path(td)
+        gdir = tdp / ".gemini"
+        work = tdp / "work"
+        gdir.mkdir(parents=True, exist_ok=True)
+        work.mkdir(parents=True, exist_ok=True)
+        min_settings = {
+            "security": {"auth": {"selectedType": auth_type}},
+        }
+        ayar_yolu = gdir / "settings.json"
+        ayar_yolu.write_text(json.dumps(min_settings, indent=2), encoding="utf-8")
+        if os.name != "nt":
+            try:
+                os.chmod(gdir, 0o700)
+                os.chmod(ayar_yolu, 0o600)
+            except OSError:
+                pass
+        # Copy only auth files if present (needed for OAuth or Linux file-backed credentials).
+        for ad in GEMINI_AUTH_DOSYALARI:
+            src = gercek_gemini / ad
+            if src.is_file():
+                dst = gdir / ad
+                shutil.copy2(src, dst)
+                if os.name != "nt":
+                    try:
+                        os.chmod(dst, 0o600)
+                    except OSError:
+                        pass
+        yield tdp, work
+
+
+# ---------------------------------------------------------------- Media Proxy (DA 10)
+
+def medya_proxy_hazirla(
+    medya_yolu: pathlib.Path | str,
+    hedef_dizin: pathlib.Path,
+    *,
+    ad_onek: str = "medya",
+    max_yukseklik: int = 480,
+    fps: int | None = None,
+    sadece_ses: bool = False,
+    ff: str | None = None,
+    zaman_asimi: int = 300,
+) -> pathlib.Path:
+    """Create a compact 480p mono-AAC proxy for Neon video/audio watching & listening."""
+    kaynak = pathlib.Path(medya_yolu)
+    if not kaynak.is_file():
+        raise BuyukModelHatasi(f"Medya dosyası bulunamadı: {kaynak}")
+    hedef_dizin = pathlib.Path(hedef_dizin)
+    hedef_dizin.mkdir(parents=True, exist_ok=True)
+    ext = kaynak.suffix.lower()
+
+    if ext in GORSEL_UZANTI:
+        hedef = hedef_dizin / f"{ad_onek}{ext}"
+        shutil.copy2(kaynak, hedef)
+        return hedef
+
+    ff_bin = ff or ffmpeg_yolu()
+    if ext in SES_UZANTI or sadece_ses:
+        # Wrap audio in tiny 1-fps black-frame MP4 so Gemini CLI @file handles it reliably across versions.
+        hedef = hedef_dizin / f"{ad_onek}.mp4"
+        cmd = [
+            ff_bin, "-hide_banner", "-loglevel", "error", "-y",
+            "-f", "lavfi", "-i", "color=c=black:s=160x90:r=1",
+            "-i", str(kaynak),
+            "-map", "0:v:0", "-map", "1:a:0",
+            "-shortest",
+            "-c:v", "libx264", "-preset", "ultrafast", "-tune", "stillimage", "-crf", "35", "-pix_fmt", "yuv420p",
+            "-ac", "1", "-ar", "24000", "-c:a", "aac", "-b:a", "64k",
+            "-movflags", "+faststart",
+            str(hedef),
+        ]
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           timeout=zaman_asimi, creationflags=CREATE_NO_WINDOW)
+        if r.returncode != 0 or not hedef.is_file():
+            raise BuyukModelHatasi(f"Ses proxy üretilemedi ({r.returncode}): {_temiz_metin(r.stderr)}")
+        return hedef
+
+    if ext in VIDEO_UZANTI:
+        hedef = hedef_dizin / f"{ad_onek}.mp4"
+        h = max(144, int(max_yukseklik))
+        # Cap the shorter dimension to max_yukseklik (480p for both 16:9 and 9:16) with even width/height.
+        vf_parts = [
+            f"scale='if(gt(iw,ih),-2,min({h},iw))':'if(gt(iw,ih),min({h},ih),-2)'",
+            "scale=trunc(iw/2)*2:trunc(ih/2)*2",
+        ]
+        if fps is not None and fps > 0:
+            vf_parts.insert(0, f"fps={fps:g}")
+        cmd = [
+            ff_bin, "-hide_banner", "-loglevel", "error", "-y",
+            "-i", str(kaynak),
+            "-map", "0:v:0", "-map", "0:a:0?",
+            "-vf", ",".join(vf_parts),
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "28", "-pix_fmt", "yuv420p",
+            "-ac", "1", "-ar", "24000", "-c:a", "aac", "-b:a", "64k",
+            "-movflags", "+faststart",
+            str(hedef),
+        ]
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           timeout=zaman_asimi, creationflags=CREATE_NO_WINDOW)
+        if r.returncode != 0 or not hedef.is_file():
+            raise BuyukModelHatasi(f"Video proxy üretilemedi ({r.returncode}): {_temiz_metin(r.stderr)}")
+        return hedef
+
+    hedef = hedef_dizin / f"{ad_onek}{ext}"
+    shutil.copy2(kaynak, hedef)
+    return hedef
+
+
+# ---------------------------------------------------------------- Quota Board & Cooldowns
+
+def kota_hatasi_mi(metin: str) -> bool:
+    s = str(metin or "").lower()
+    if not s:
+        return False
+    return bool(re.search(
+        r"\b429\b|resource_exhausted|quota|usage[\s_-]*limit|rate[\s_-]*limit|too many requests|"
+        r"you've hit your limit|exhausted your capacity|capacity exceeded|freeusagelimit",
+        s,
+    ))
+
+
+def gecici_hata_mi(metin: str) -> bool:
+    s = str(metin or "").lower()
+    return bool(re.search(
+        r"\b50[0234]\b|internal error|service unavailable|bad gateway|overloaded|timed out|timeout|econnreset|etimedout",
+        s,
+    ))
+
+
+def kota_bitisi_coz(metin: str, simdi: float | None = None) -> float | None:
+    """Parse reset timestamp from Codex/Gemini usage-limit errors -> epoch seconds."""
+    now = time.time() if simdi is None else float(simdi)
+    s = str(metin or "")
+    # 1. Codex: "try again at Dec 19th, 2026 7:42 AM"
+    m = re.search(
+        r"try again at ([A-Za-z]{3})[a-z]* (\d{1,2})(?:st|nd|rd|th)?,? (\d{4}),? (\d{1,2}):(\d{2})\s*([AP]M)?",
+        s,
+        re.I,
+    )
+    if m and m.group(1).lower() in AYLAR:
+        saat = int(m.group(4))
+        if m.group(6):
+            saat = saat % 12 + (12 if m.group(6).upper() == "PM" else 0)
+        try:
+            an = datetime.datetime(int(m.group(3)), AYLAR[m.group(1).lower()], int(m.group(2)), saat, int(m.group(5))).timestamp()
+            if now < an <= now + 14 * 86400:
+                return an
+        except ValueError:
+            pass
+    # 2. Relative duration: "Resets in 83h36m56s", "4h58m", "retry after 60s"
+    m2 = re.search(r"(?:resets?\s+in|try\s+again\s+in|retry\s+after)\s+(?:(\d+)d\s*)?(?:(\d+)h\s*)?(?:(\d+)m\s*)?(?:(\d+)s)?", s, re.I)
+    if m2 and any(m2.groups()):
+        sn = (
+            int(m2.group(1) or 0) * 86400
+            + int(m2.group(2) or 0) * 3600
+            + int(m2.group(3) or 0) * 60
+            + int(m2.group(4) or 0)
+        )
+        if 0 < sn <= 14 * 86400:
+            return now + sn
+    # 3. ISO or local YYYY-MM-DD HH:MM
+    m3 = re.search(r"(20\d{2}-\d{2}-\d{2})[T ](\d{2}:\d{2})(?::(\d{2}))?(Z)?", s)
+    if m3:
+        try:
+            dt = datetime.datetime.strptime(f"{m3.group(1)} {m3.group(2)}:{m3.group(3) or '00'}", "%Y-%m-%d %H:%M:%S")
+            if m3.group(4) == "Z":
+                dt = dt.replace(tzinfo=datetime.timezone.utc)
+            an = dt.timestamp()
+            if now < an <= now + 14 * 86400:
+                return an
+        except ValueError:
+            pass
+    return None
+
+
+def _tarih_epoch(deger: str) -> float | None:
+    s = str(deger or "").strip()
+    if not s:
+        return None
+    for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%d %H:%M:%S"):
+        try:
+            return datetime.datetime.strptime(s, fmt).timestamp()
+        except ValueError:
+            pass
+    try:
+        dt = datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            return dt.timestamp()
+        return dt.timestamp()
+    except ValueError:
+        return None
+
+
+def _yerel_zaman_str(epoch: float) -> str:
+    return datetime.datetime.fromtimestamp(epoch).strftime("%Y-%m-%d %H:%M")
+
+
+def _kota_eslesir_mi(kayit_sag: str, kayit_mod: str, saglayici: str, model: str) -> bool:
+    ks, km = str(kayit_sag or "").lower(), str(kayit_mod or "").lower()
+    s, m = str(saglayici or "").lower(), str(model or "").lower()
+    if ks != s and not (ks == "google" and s == "gemini"):
+        return False
+    return km == m or fnmatch.fnmatch(m, km)
+
+
+def saglayici_soguma_bitisi(
+    saglayici: str,
+    model: str,
+    *,
+    veri_dizin: pathlib.Path | None = None,
+    simdi: float | None = None,
+) -> tuple[float | None, str | None]:
+    """Check shared ecosystem kota_durumu.json AND pipeline kota-soguma.json for active cooldown."""
+    now = time.time() if simdi is None else float(simdi)
+    en_gec: float | None = None
+    neden: str | None = None
+
+    # 1. Shared ecosystem quota board (read-only)
+    pano = _json_oku(kota_durumu_yolu(), [])
+    if isinstance(pano, list):
+        for rec in pano:
+            if not isinstance(rec, dict):
+                continue
+            if not _kota_eslesir_mi(rec.get("provider", ""), rec.get("model", ""), saglayici, model):
+                continue
+            ep = _tarih_epoch(rec.get("until", ""))
+            if ep and ep > now and (en_gec is None or ep > en_gec):
+                en_gec = ep
+                neden = f"kota_durumu.json: {rec.get('note') or rec.get('until')}"
+
+    # 2. Local pipeline cooldowns (real usage-limit errors only)
+    vd = veri_dizin or veri_dizini()
+    yerel = _json_oku(vd / "kota-soguma.json", {})
+    if isinstance(yerel, dict):
+        anahtar = f"{saglayici}/{model}"
+        rec = yerel.get(anahtar)
+        if isinstance(rec, dict):
+            ep = _tarih_epoch(rec.get("bitis_utc", "")) or rec.get("bitis_epoch")
+            if isinstance(ep, (int, float)) and ep > now and (en_gec is None or ep > en_gec):
+                en_gec = float(ep)
+                neden = f"kota-soguma: {rec.get('neden') or rec.get('bitis_yerel')}"
+
+    return en_gec, neden
+
+
+def saglayici_musait(
+    saglayici: str,
+    model: str,
+    *,
+    veri_dizin: pathlib.Path | None = None,
+    simdi: float | None = None,
+) -> bool:
+    ep, _ = saglayici_soguma_bitisi(saglayici, model, veri_dizin=veri_dizin, simdi=simdi)
+    return ep is None
+
+
+def gercek_kota_kaydet(
+    saglayici: str,
+    model: str,
+    hata_metni: str,
+    *,
+    veri_dizin: pathlib.Path | None = None,
+    simdi: float | None = None,
+    varsayilan_saat: float = 2.0,
+    pano_yaz: bool = True,
+) -> str:
+    """Record a REAL usage-limit error to kota-soguma.json and shared kota.py yaz (with KOTA_YAZAN).
+
+    NEVER call this for self-imposed daily budget caps (DA 3).
+    """
+    now = time.time() if simdi is None else float(simdi)
+    bitis = kota_bitisi_coz(hata_metni, now) or (now + varsayilan_saat * 3600)
+    bitis_yerel = _yerel_zaman_str(bitis)
+    bitis_utc = _utc_iso(bitis)
+    temiz = _temiz_metin(hata_metni, 220)
+    vd = veri_dizin or veri_dizini()
+    yol = vd / "kota-soguma.json"
+    with _KILIT, _dosya_kilidi(vd / "kota-soguma.lock"):
+        mevcut = _json_oku(yol, {})
+        if not isinstance(mevcut, dict):
+            mevcut = {}
+        mevcut[f"{saglayici}/{model}"] = {
+            "saglayici": saglayici,
+            "model": model,
+            "bitis_epoch": round(bitis, 1),
+            "bitis_utc": bitis_utc,
+            "bitis_yerel": bitis_yerel,
+            "kayit_utc": _utc_iso(now),
+            "neden": temiz,
+        }
+        _atomik_json_yaz(yol, mevcut)
+
+    if pano_yaz:
+        kpy = kota_py_yolu()
+        if kpy is not None:
+            env = {**os.environ, "KOTA_YAZAN": "buyuk-model-hat", "PYTHONUTF8": "1"}
+            try:
+                subprocess.run(
+                    [sys.executable, str(kpy), "yaz", saglayici, model, bitis_yerel, f"buyuk_model: {temiz[:140]}"],
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    timeout=15,
+                    creationflags=CREATE_NO_WINDOW,
+                )
+            except (OSError, subprocess.SubprocessError):
+                pass
+    return bitis_yerel
+
+
+# ---------------------------------------------------------------- Shared Priority Budget Ledger (DA 3)
+
+def _tavan_ve_paylar(ayar: dict[str, Any] | None = None) -> tuple[dict[str, int], dict[str, float]]:
+    bm = {**buyuk_model_ayari(), **(ayar or {})}
+    tavan = dict(VARSAYILAN_TAVAN)
+    if isinstance(bm.get("neon_gunluk_tavan"), (int, float)) and not isinstance(bm.get("neon_gunluk_tavan"), bool):
+        tavan["neon"] = max(0, int(bm["neon_gunluk_tavan"]))
+    if isinstance(bm.get("astra_gunluk_tavan"), (int, float)) and not isinstance(bm.get("astra_gunluk_tavan"), bool):
+        tavan["astra"] = max(0, int(bm["astra_gunluk_tavan"]))
+    for k, env_ad in (("neon", "BUYUK_MODEL_NEON_TAVAN"), ("astra", "BUYUK_MODEL_ASTRA_TAVAN")):
+        v = os.environ.get(env_ad)
+        if v is not None and v.strip().isdigit():
+            tavan[k] = int(v.strip())
+    paylar = dict(ONCELIK_PAYLARI)
+    if isinstance(bm.get("oncelik_paylari"), dict):
+        for k, v in bm["oncelik_paylari"].items():
+            try:
+                f = float(v)
+                if 0.0 <= f <= 1.0:
+                    paylar[str(k)] = f
+            except (TypeError, ValueError):
+                pass
+    return tavan, paylar
+
+
+def _bos_butce(gun: str, tavan: dict[str, int]) -> dict[str, Any]:
+    return {
+        "surum": 1,
+        "tarih": gun,
+        "tavan": dict(tavan),
+        "toplam": {"neon": 0, "astra": 0},
+        "oncelikler": {p: {"neon": 0, "astra": 0} for p in ONCELIK_PAYLARI},
+        "makineler": {},
+    }
+
+
+def _butce_oku_kilitsiz(vd: pathlib.Path, gun: str, tavan: dict[str, int]) -> dict[str, Any]:
+    veri = _json_oku(vd / "butce.json", None)
+    if not isinstance(veri, dict) or veri.get("tarih") != gun:
+        return _bos_butce(gun, tavan)
+    veri.setdefault("toplam", {"neon": 0, "astra": 0})
+    veri.setdefault("oncelikler", {})
+    veri.setdefault("makineler", {})
+    veri["tavan"] = dict(tavan)
+    return veri
+
+
+def butce_ozeti(
+    *,
+    veri_dizin: pathlib.Path | None = None,
+    ayar: dict[str, Any] | None = None,
+    simdi: float | None = None,
+) -> dict[str, Any]:
+    vd = veri_dizin or veri_dizini(ayar)
+    tavan, paylar = _tavan_ve_paylar(ayar)
+    gun = _ist_gun(simdi)
+    veri = _butce_oku_kilitsiz(vd, gun, tavan)
+    return {**veri, "oncelik_paylari": paylar}
+
+
+def _butce_kontrol_ve_ayir(
+    model_kisa: str,
+    oncelik: str,
+    *,
+    veri_dizin: pathlib.Path,
+    ayar: dict[str, Any] | None = None,
+    simdi: float | None = None,
+    tuket: bool = False,
+) -> tuple[bool, str]:
+    """Check if priority tier has budget remaining; if tuket=True, atomically increment counter."""
+    tavan, paylar = _tavan_ve_paylar(ayar)
+    gun = _ist_gun(simdi)
+    maks = tavan.get(model_kisa, 0)
+    pay = paylar.get(oncelik, paylar.get("komixi", 0.65))
+    izinli = 0 if maks <= 0 else max(1, int(math.floor(maks * pay)))
+    makine = socket.gethostname() or "bilinmeyen"
+    yol = veri_dizin / "butce.json"
+    with _KILIT, _dosya_kilidi(veri_dizin / "butce.lock"):
+        veri = _butce_oku_kilitsiz(veri_dizin, gun, tavan)
+        mevcut = int(veri["toplam"].get(model_kisa, 0))
+        if mevcut >= izinli:
+            return False, (
+                f"günlük bütçe sınırı ({model_kisa} {mevcut}/{izinli}, toplam tavan {maks}, öncelik={oncelik})"
+            )
+        if tuket:
+            veri["toplam"][model_kisa] = mevcut + 1
+            onc = veri["oncelikler"].setdefault(oncelik, {"neon": 0, "astra": 0})
+            onc[model_kisa] = int(onc.get(model_kisa, 0)) + 1
+            mak = veri["makineler"].setdefault(makine, {"neon": 0, "astra": 0})
+            mak[model_kisa] = int(mak.get(model_kisa, 0)) + 1
+            veri["son_guncelleme_utc"] = _utc_iso(simdi)
+            _atomik_json_yaz(yol, veri)
+        return True, ""
+
+
+def engelli_kaydet(
+    hat: str,
+    neden: str,
+    *,
+    en_erken_sifirlama: str | None = None,
+    saglayicilar: dict[str, Any] | None = None,
+    butce_siniri: bool = False,
+    veri_dizin: pathlib.Path | None = None,
+    simdi: float | None = None,
+) -> None:
+    vd = veri_dizin or veri_dizini()
+    kayit = {
+        "zaman_utc": _utc_iso(simdi),
+        "tarih_ist": _ist_gun(simdi),
+        "hat": hat,
+        "neden": _temiz_metin(neden, 300),
+        "en_erken_sifirlama": en_erken_sifirlama,
+        "butce_siniri": butce_siniri,
+        "saglayicilar": saglayicilar or {},
+    }
+    try:
+        _atomik_json_yaz(vd / "engelli.json", kayit)
+    except OSError:
+        pass
+
+
+def engelli_oku(veri_dizin: pathlib.Path | None = None) -> dict[str, Any] | None:
+    vd = veri_dizin or veri_dizini()
+    veri = _json_oku(vd / "engelli.json", None)
+    return veri if isinstance(veri, dict) else None
+
+
+def _gunluk_yaz(veri_dizin: pathlib.Path, kayit: dict[str, Any]) -> None:
+    try:
+        veri_dizin.mkdir(parents=True, exist_ok=True)
+        yol = veri_dizin / "cagri-gunluk.jsonl"
+        with _KILIT:
+            with open(yol, "a", encoding="utf-8") as f:
+                f.write(json.dumps(kayit, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
+
+
+# ---------------------------------------------------------------- JSON & Schema Validation
+
+def json_cikar(ham: str) -> Any:
+    """Extract strict JSON object/array from raw model text (strips markdown fences if present)."""
+    s = str(ham or "").strip()
+    if not s:
+        raise ValueError("boş yanıt")
+    s = re.sub(r"^```(?:json)?\s*|\s*```$", "", s, flags=re.I | re.S).strip()
+    try:
+        return json.loads(s)
+    except ValueError:
+        pass
+    # Fallback: outermost JSON object or array
+    for ac, kapa in (("{", "}"), ("[", "]")):
+        i = s.find(ac)
+        j = s.rfind(kapa)
+        if i != -1 and j > i:
+            try:
+                return json.loads(s[i : j + 1])
+            except ValueError:
+                pass
+    raise ValueError(f"geçersiz JSON: {_temiz_metin(s, 180)}")
+
+
+def _tip_uygun_mu(deger: Any, tip: str) -> bool:
+    if tip == "null":
+        return deger is None
+    if tip == "boolean":
+        return isinstance(deger, bool)
+    if tip == "integer":
+        return isinstance(deger, int) and not isinstance(deger, bool)
+    if tip == "number":
+        return isinstance(deger, (int, float)) and not isinstance(deger, bool) and math.isfinite(deger)
+    if tip == "string":
+        return isinstance(deger, str)
+    if tip == "array":
+        return isinstance(deger, list)
+    if tip == "object":
+        return isinstance(deger, dict)
+    return True
+
+
+def sema_dogrula(veri: Any, sema: dict[str, Any], yol: str = "$") -> list[str]:
+    """Validate parsed JSON against a lightweight JSON Schema subset -> list of error strings."""
+    if not isinstance(sema, dict):
+        return []
+    hatalar: list[str] = []
+    if "type" in sema:
+        tipler = sema["type"] if isinstance(sema["type"], list) else [sema["type"]]
+        if not any(_tip_uygun_mu(veri, t) for t in tipler):
+            hatalar.append(f"{yol}: beklenen tip {tipler}, gelen {type(veri).__name__}")
+            return hatalar
+    if "enum" in sema and veri not in sema["enum"]:
+        hatalar.append(f"{yol}: değer izinli listede değil ({sema['enum']})")
+    if isinstance(veri, (int, float)) and not isinstance(veri, bool):
+        if "minimum" in sema and veri < sema["minimum"]:
+            hatalar.append(f"{yol}: {veri} < minimum {sema['minimum']}")
+        if "maximum" in sema and veri > sema["maximum"]:
+            hatalar.append(f"{yol}: {veri} > maximum {sema['maximum']}")
+    if isinstance(veri, str):
+        if "minLength" in sema and len(veri) < sema["minLength"]:
+            hatalar.append(f"{yol}: uzunluk < {sema['minLength']}")
+        if "maxLength" in sema and len(veri) > sema["maxLength"]:
+            hatalar.append(f"{yol}: uzunluk > {sema['maxLength']}")
+    if isinstance(veri, dict):
+        for req in sema.get("required") or []:
+            if req not in veri:
+                hatalar.append(f"{yol}.{req}: zorunlu alan eksik")
+        props = sema.get("properties") or {}
+        if sema.get("additionalProperties") is False:
+            for k in veri:
+                if k not in props:
+                    hatalar.append(f"{yol}.{k}: tanımsız alan")
+        for k, sub in props.items():
+            if k in veri:
+                hatalar.extend(sema_dogrula(veri[k], sub, f"{yol}.{k}"))
+    if isinstance(veri, list):
+        if "minItems" in sema and len(veri) < sema["minItems"]:
+            hatalar.append(f"{yol}: öğe sayısı < {sema['minItems']}")
+        if "maxItems" in sema and len(veri) > sema["maxItems"]:
+            hatalar.append(f"{yol}: öğe sayısı > {sema['maxItems']}")
+        if isinstance(sema.get("items"), dict):
+            for idx, item in enumerate(veri):
+                hatalar.extend(sema_dogrula(item, sema["items"], f"{yol}[{idx}]"))
+    return hatalar
+
+
+# ---------------------------------------------------------------- SHA-256 Content Cache
+
+def _dosya_sha256(yol: pathlib.Path) -> str:
+    h = hashlib.sha256()
+    with open(yol, "rb") as f:
+        while True:
+            parca = f.read(1 << 20)
+            if not parca:
+                break
+            h.update(parca)
+    return h.hexdigest()
+
+
+def _onbellek_anahtari(
+    *,
+    rol: str,
+    model: str,
+    prompt: str,
+    medyalar: list[pathlib.Path],
+    gorseller: list[pathlib.Path],
+    sema: dict[str, Any] | None,
+    proxy_bilgi: tuple[Any, ...],
+) -> str:
+    payload = {
+        "v": API_SURUM,
+        "rol": rol,
+        "model": model,
+        "prompt": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
+        "medyalar": [_dosya_sha256(p) for p in medyalar],
+        "gorseller": [_dosya_sha256(p) for p in gorseller],
+        "sema": hashlib.sha256(json.dumps(sema, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest() if sema else None,
+        "proxy": list(proxy_bilgi),
+    }
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+# ---------------------------------------------------------------- CLI Execution
+
+def _gemini_cli_calistir(
+    prompt: str,
+    *,
+    model: str = NEON_MODEL,
+    medya_dosyalari: list[pathlib.Path] | None = None,
+    timeout: int = 240,
+    proxy: bool = True,
+    proxy_yukseklik: int = 480,
+    proxy_fps: int | None = None,
+    sadece_ses: bool = False,
+) -> tuple[str, dict[str, Any]]:
+    """Run headless Gemini CLI in an isolated GEMINI_CLI_HOME with optional staged media proxies."""
+    _model_yasak_kontrol(model)
+    cmd_base = gemini_komutu()
+    with _izole_gemini_home() as (iso_home, work_dir):
+        at_refs: list[str] = []
+        proxy_bilgileri: list[dict[str, Any]] = []
+        for idx, m_yol in enumerate(medya_dosyalari or []):
+            p = pathlib.Path(m_yol)
+            if proxy and (p.suffix.lower() in VIDEO_UZANTI or p.suffix.lower() in SES_UZANTI or sadece_ses):
+                staged = medya_proxy_hazirla(
+                    p,
+                    work_dir,
+                    ad_onek=f"girdi_{idx}",
+                    max_yukseklik=proxy_yukseklik,
+                    fps=proxy_fps,
+                    sadece_ses=sadece_ses,
+                )
+            else:
+                staged = work_dir / f"girdi_{idx}{p.suffix.lower() or '.bin'}"
+                shutil.copy2(p, staged)
+            at_refs.append(f"@{staged.name}")
+            proxy_bilgileri.append({"ad": staged.name, "boyut_bayt": staged.stat().st_size})
+
+        tam_prompt = (" ".join(at_refs) + "\n\n" + prompt) if at_refs else prompt
+        env = os.environ.copy()
+        env["GEMINI_CLI_HOME"] = str(iso_home)
+        env["GEMINI_CLI_TRUST_WORKSPACE"] = "true"
+        env["PYTHONUTF8"] = "1"
+        env.setdefault("NO_COLOR", "1")
+
+        # Pass long prompts via stdin to avoid OS argv limits (32 KB on Windows).
+        if len(tam_prompt) > 6000:
+            cmd = [*cmd_base, "-m", model, "-o", "json", "--skip-trust", "-p", "Process the full instructions on stdin and reply strictly as requested."]
+            stdin_text = tam_prompt
+        else:
+            cmd = [*cmd_base, "-m", model, "-o", "json", "--skip-trust", "-p", tam_prompt]
+            stdin_text = None
+
+        r = subprocess.run(
+            cmd,
+            cwd=str(work_dir),
+            env=env,
+            input=stdin_text,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout,
+            creationflags=CREATE_NO_WINDOW,
+        )
+        birlesik_hata = ((r.stderr or "") + "\n" + (r.stdout or "")).strip()
+        if r.returncode != 0:
+            raise BuyukModelHatasi(f"Gemini CLI çıkış {r.returncode}: {_temiz_metin(birlesik_hata, 350)}")
+        stdout = (r.stdout or "").strip()
+        try:
+            zarf = json.loads(stdout)
+        except ValueError:
+            # Some CLI versions print noise lines before JSON object
+            zarf = json_cikar(stdout)
+        if not isinstance(zarf, dict):
+            raise BuyukModelHatasi("Gemini CLI JSON zarfı nesne değil")
+        if zarf.get("error"):
+            raise BuyukModelHatasi(f"Gemini CLI hata: {_temiz_metin(str(zarf['error']), 350)}")
+        yanit = zarf.get("response")
+        if not isinstance(yanit, str) or not yanit.strip():
+            raise BuyukModelHatasi("Gemini CLI boş response döndürdü")
+        meta = {
+            "session_id": zarf.get("session_id"),
+            "proxy": proxy_bilgileri,
+        }
+        return yanit.strip(), meta
+
+
+def _codex_cli_calistir(
+    prompt: str,
+    *,
+    model: str = ASTRA_MODEL,
+    gorseller: list[pathlib.Path] | None = None,
+    sema: dict[str, Any] | None = None,
+    timeout: int = 300,
+) -> tuple[str, dict[str, Any]]:
+    """Run headless Codex CLI isolated from user config/rules, prompt on stdin."""
+    _model_yasak_kontrol(model)
+    cmd_base = codex_komutu()
+    with tempfile.TemporaryDirectory(prefix="codex-iso-") as td:
+        tdp = pathlib.Path(td)
+        cmd = [
+            *cmd_base,
+            "exec",
+            "--model",
+            model,
+            "--ignore-user-config",
+            "--ignore-rules",
+            "--skip-git-repo-check",
+            "--ephemeral",
+            "--sandbox",
+            "read-only",
+            "--json",
+            "-C",
+            str(tdp),
+        ]
+        if sema is not None:
+            sema_yolu = tdp / "schema.json"
+            sema_yolu.write_text(json.dumps(sema, ensure_ascii=False, indent=2), encoding="utf-8")
+            cmd.extend(["--output-schema", str(sema_yolu)])
+        for img in gorseller or []:
+            p = pathlib.Path(img)
+            if not p.is_file():
+                raise BuyukModelHatasi(f"Görsel dosyası bulunamadı: {p}")
+            cmd.extend(["-i", str(p)])
+        cmd.append("-")
+
+        env = os.environ.copy()
+        env["PYTHONUTF8"] = "1"
+        r = subprocess.run(
+            cmd,
+            cwd=str(tdp),
+            env=env,
+            input=prompt,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout,
+            creationflags=CREATE_NO_WINDOW,
+        )
+        son_mesaj = ""
+        hata_metinleri: list[str] = []
+        for line in (r.stdout or "").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                ev = json.loads(line)
+            except ValueError:
+                continue
+            if not isinstance(ev, dict):
+                continue
+            if ev.get("type") == "item.completed":
+                item = ev.get("item") or {}
+                if item.get("type") == "agent_message" and item.get("text"):
+                    son_mesaj = str(item["text"])
+            elif ev.get("type") in ("error", "turn.failed"):
+                msg = ev.get("message") or (ev.get("error") or {}).get("message") or str(ev)
+                hata_metinleri.append(str(msg))
+        if r.returncode != 0 or (not son_mesaj and hata_metinleri):
+            detay = " | ".join(hata_metinleri) or (r.stderr or "") or (r.stdout or "")
+            raise BuyukModelHatasi(f"Codex CLI çıkış {r.returncode}: {_temiz_metin(detay, 350)}")
+        if not son_mesaj.strip():
+            raise BuyukModelHatasi("Codex CLI boş yanıt döndürdü")
+        return son_mesaj.strip(), {}
+
+
+# ---------------------------------------------------------------- Unified Orchestration
+
+def _sema_talimati(sema: dict[str, Any] | None) -> str:
+    if not sema:
+        return ""
+    return (
+        "\n\nReturn ONLY a single valid JSON value matching this JSON Schema (no markdown fences, no commentary):\n"
+        + json.dumps(sema, ensure_ascii=False)
+    )
+
+
+def _tek_saglayici_cagir(
+    saglayici: str,
+    model: str,
+    prompt: str,
+    *,
+    medyalar: list[pathlib.Path],
+    gorseller: list[pathlib.Path],
+    sema: dict[str, Any] | None,
+    timeout: int,
+    proxy: bool,
+    proxy_yukseklik: int,
+    proxy_fps: int | None,
+    sadece_ses: bool,
+    retry_bekle_sn: float,
+    calistirici=None,
+) -> tuple[Any, dict[str, Any]]:
+    """Invoke one provider with 1x retry on JSON/schema error and 1x retry on transient 5xx."""
+    istenen_prompt = prompt + _sema_talimati(sema) if (sema and saglayici == "gemini") else prompt
+    gecici_denendi = False
+    sema_denendi = False
+
+    def _kos(p_metin: str) -> tuple[str, dict[str, Any]]:
+        if calistirici is not None:
+            return calistirici(
+                saglayici=saglayici,
+                model=model,
+                prompt=p_metin,
+                medyalar=medyalar,
+                gorseller=gorseller,
+                sema=sema,
+                timeout=timeout,
+            )
+        if saglayici == "gemini":
+            tum_medya = [*medyalar, *gorseller]
+            return _gemini_cli_calistir(
+                p_metin,
+                model=model,
+                medya_dosyalari=tum_medya,
+                timeout=timeout,
+                proxy=proxy,
+                proxy_yukseklik=proxy_yukseklik,
+                proxy_fps=proxy_fps,
+                sadece_ses=sadece_ses,
+            )
+        if saglayici == "codex":
+            return _codex_cli_calistir(
+                p_metin,
+                model=model,
+                gorseller=gorseller,
+                sema=sema,
+                timeout=timeout,
+            )
+        raise ValueError(f"Desteklenmeyen sağlayıcı: {saglayici}")
+
+    while True:
+        try:
+            ham, meta = _kos(istenen_prompt)
+        except (BuyukModelHatasi, subprocess.TimeoutExpired, OSError) as e:
+            hata_str = str(e)
+            if kota_hatasi_mi(hata_str):
+                raise
+            if not gecici_denendi and (isinstance(e, subprocess.TimeoutExpired) or gecici_hata_mi(hata_str)):
+                gecici_denendi = True
+                if retry_bekle_sn > 0:
+                    time.sleep(retry_bekle_sn)
+                continue
+            raise BuyukModelHatasi(hata_str) from e
+
+        if sema is None:
+            return ham, meta
+        try:
+            veri = json_cikar(ham)
+            hatalar = sema_dogrula(veri, sema)
+            if hatalar:
+                raise ValueError("; ".join(hatalar[:6]))
+            return veri, meta
+        except ValueError as ve:
+            if not sema_denendi:
+                sema_denendi = True
+                istenen_prompt = (
+                    f"{prompt}{_sema_talimati(sema)}\n\n"
+                    f"PREVIOUS OUTPUT FAILED VALIDATION ({ve}). Return ONLY corrected valid JSON."
+                )
+                continue
+            raise BuyukModelHatasi(f"JSON/şema doğrulama hatası ({saglayici}/{model}): {ve}") from ve
+
+
+def cagir(
+    rol: str,
+    prompt: str,
+    *,
+    medya: pathlib.Path | str | list[pathlib.Path | str] | None = None,
+    gorseller: list[pathlib.Path | str] | None = None,
+    sema: dict[str, Any] | None = None,
+    tercih: str = "neon",
+    yedek_izin: bool = True,
+    oncelik: str = "komixi",
+    timeout: int = 240,
+    onbellek: bool = True,
+    proxy: bool = True,
+    proxy_yukseklik: int = 480,
+    proxy_fps: int | None = None,
+    sadece_ses: bool = False,
+    ayar: dict[str, Any] | None = None,
+    veri_dizin: pathlib.Path | None = None,
+    simdi: float | None = None,
+    retry_bekle_sn: float = 3.0,
+    calistirici=None,
+) -> dict[str, Any]:
+    """Unified big-model call with caching, priority daily budget, quota failover, and fail-closed errors."""
+    medyalar: list[pathlib.Path] = []
+    if medya is not None:
+        ham_liste = medya if isinstance(medya, (list, tuple)) else [medya]
+        medyalar = [pathlib.Path(x) for x in ham_liste]
+    gorsel_yollar = [pathlib.Path(x) for x in (gorseller or [])]
+
+    vd = veri_dizin or veri_dizini(ayar)
+    proxy_bilgi = (bool(proxy), int(proxy_yukseklik), proxy_fps, bool(sadece_ses))
+
+    # Media containing video/audio requires Neon native watch+listen; Codex CLI cannot ingest video/audio.
+    video_veya_ses_var = any(p.suffix.lower() in (VIDEO_UZANTI | SES_UZANTI) for p in medyalar)
+    if video_veya_ses_var:
+        adaylar = [("gemini", NEON_MODEL, "neon")]
+    elif tercih == "astra":
+        adaylar = [("codex", ASTRA_MODEL, "astra")]
+        if yedek_izin:
+            adaylar.append(("gemini", NEON_MODEL, "neon"))
+    else:
+        adaylar = [("gemini", NEON_MODEL, "neon")]
+        if yedek_izin:
+            adaylar.append(("codex", ASTRA_MODEL, "astra"))
+
+    # 1. Check SHA-256 content cache for primary (or fallback if primary is in cooldown)
+    if onbellek:
+        for saglayici, model, _ in adaylar:
+            anahtar = _onbellek_anahtari(
+                rol=rol,
+                model=model,
+                prompt=prompt,
+                medyalar=medyalar,
+                gorseller=gorsel_yollar,
+                sema=sema,
+                proxy_bilgi=proxy_bilgi,
+            )
+            cache_yolu = vd / "onbellek" / f"{anahtar}.json"
+            cached = _json_oku(cache_yolu, None)
+            if isinstance(cached, dict) and "veri" in cached:
+                if sema is None or not sema_dogrula(cached["veri"], sema):
+                    return {
+                        "veri": cached["veri"],
+                        "model": cached.get("model", model),
+                        "saglayici": cached.get("saglayici", saglayici),
+                        "onbellek": True,
+                        "sure_sn": 0.0,
+                        "degraded": False,
+                        "yonlendirildi": model != adaylar[0][1],
+                    }
+
+    # 2. Try authorized big providers in priority order
+    durumlar: dict[str, Any] = {}
+    sifirlamalar: list[tuple[float, str]] = []
+    hepsi_butce = True
+
+    for saglayici, model, model_kisa in adaylar:
+        _model_yasak_kontrol(model)
+        # a) Check shared quota board & local real-quota cooldowns
+        soguma_ep, soguma_nedeni = saglayici_soguma_bitisi(saglayici, model, veri_dizin=vd, simdi=simdi)
+        if soguma_ep is not None:
+            hepsi_butce = False
+            s_str = _yerel_zaman_str(soguma_ep)
+            durumlar[f"{saglayici}/{model}"] = {"durum": "kota_soguma", "sifirlama": s_str, "neden": soguma_nedeni}
+            sifirlamalar.append((soguma_ep, s_str))
+            continue
+
+        # b) Check self-imposed daily priority budget (NEVER written to kota.py)
+        ok_butce, butce_neden = _butce_kontrol_ve_ayir(
+            model_kisa, oncelik, veri_dizin=vd, ayar=ayar, simdi=simdi, tuket=False
+        )
+        if not ok_butce:
+            yarin_str = _ist_yarin_gece_yarisi_str(simdi)
+            durumlar[f"{saglayici}/{model}"] = {"durum": "butce_doldu", "sifirlama": yarin_str, "neden": butce_neden}
+            yarin_ep = _tarih_epoch(yarin_str) or ((time.time() if simdi is None else simdi) + 3600)
+            sifirlamalar.append((yarin_ep, yarin_str))
+            continue
+
+        # c) Execute CLI call
+        t0 = time.monotonic()
+        try:
+            veri, meta = _tek_saglayici_cagir(
+                saglayici,
+                model,
+                prompt,
+                medyalar=medyalar,
+                gorseller=gorsel_yollar,
+                sema=sema,
+                timeout=timeout,
+                proxy=proxy,
+                proxy_yukseklik=proxy_yukseklik,
+                proxy_fps=proxy_fps,
+                sadece_ses=sadece_ses,
+                retry_bekle_sn=retry_bekle_sn,
+                calistirici=calistirici,
+            )
+            sure_sn = round(time.monotonic() - t0, 2)
+        except Exception as e:
+            sure_sn = round(time.monotonic() - t0, 2)
+            hata_str = str(e)
+            _gunluk_yaz(vd, {
+                "zaman_utc": _utc_iso(simdi),
+                "rol": rol,
+                "oncelik": oncelik,
+                "saglayici": saglayici,
+                "model": model,
+                "ok": False,
+                "sure_sn": sure_sn,
+                "kota": kota_hatasi_mi(hata_str),
+                "hata": _temiz_metin(hata_str, 240),
+            })
+            if kota_hatasi_mi(hata_str):
+                hepsi_butce = False
+                s_str = gercek_kota_kaydet(saglayici, model, hata_str, veri_dizin=vd, simdi=simdi)
+                ep = _tarih_epoch(s_str) or ((time.time() if simdi is None else simdi) + 7200)
+                durumlar[f"{saglayici}/{model}"] = {"durum": "kota_hatasi", "sifirlama": s_str, "neden": _temiz_metin(hata_str, 200)}
+                sifirlamalar.append((ep, s_str))
+                continue
+            hepsi_butce = False
+            durumlar[f"{saglayici}/{model}"] = {"durum": "hata", "neden": _temiz_metin(hata_str, 200)}
+            continue
+
+        # Success: increment daily budget ledger & persist cache
+        _butce_kontrol_ve_ayir(model_kisa, oncelik, veri_dizin=vd, ayar=ayar, simdi=simdi, tuket=True)
+        if onbellek:
+            anahtar = _onbellek_anahtari(
+                rol=rol,
+                model=model,
+                prompt=prompt,
+                medyalar=medyalar,
+                gorseller=gorsel_yollar,
+                sema=sema,
+                proxy_bilgi=proxy_bilgi,
+            )
+            try:
+                _atomik_json_yaz(
+                    vd / "onbellek" / f"{anahtar}.json",
+                    {
+                        "surum": API_SURUM,
+                        "rol": rol,
+                        "saglayici": saglayici,
+                        "model": model,
+                        "zaman_utc": _utc_iso(simdi),
+                        "veri": veri,
+                    },
+                )
+            except OSError:
+                pass
+        _gunluk_yaz(vd, {
+            "zaman_utc": _utc_iso(simdi),
+            "rol": rol,
+            "oncelik": oncelik,
+            "saglayici": saglayici,
+            "model": model,
+            "ok": True,
+            "onbellek": False,
+            "sure_sn": sure_sn,
+        })
+        return {
+            "veri": veri,
+            "model": model,
+            "saglayici": saglayici,
+            "onbellek": False,
+            "sure_sn": sure_sn,
+            "degraded": False,
+            "yonlendirildi": model != adaylar[0][1],
+            "meta": meta,
+        }
+
+    # 3. Fail-closed: no big model succeeded
+    en_erken = min(sifirlamalar, key=lambda x: x[0])[1] if sifirlamalar else None
+    neden_parcalari = [f"{k}={v.get('durum')}({v.get('neden', '')[:80]})" for k, v in durumlar.items()]
+    neden = f"Büyük model kullanılamıyor ({rol}): " + "; ".join(neden_parcalari)
+    engelli_kaydet(
+        rol,
+        neden,
+        en_erken_sifirlama=en_erken,
+        saglayicilar=durumlar,
+        butce_siniri=hepsi_butce and bool(durumlar),
+        veri_dizin=vd,
+        simdi=simdi,
+    )
+    if hepsi_butce and durumlar:
+        raise BuyukModelButceDoldu(neden, en_erken_sifirlama=en_erken, saglayicilar=durumlar)
+    raise BuyukModelEngelli(neden, en_erken_sifirlama=en_erken, saglayicilar=durumlar, butce_siniri=False)
+
+
+def neon_izle(
+    media_paths: pathlib.Path | str | list[pathlib.Path | str],
+    prompt: str,
+    schema: dict[str, Any] | None = None,
+    *,
+    rol: str = "izle",
+    oncelik: str = "komixi",
+    timeout: int = 240,
+    onbellek: bool = True,
+    proxy: bool = True,
+    proxy_yukseklik: int = 480,
+    proxy_fps: int | None = None,
+    sadece_ses: bool = False,
+    ayar: dict[str, Any] | None = None,
+    veri_dizin: pathlib.Path | None = None,
+    simdi: float | None = None,
+    retry_bekle_sn: float = 3.0,
+    calistirici=None,
+) -> dict[str, Any]:
+    """Watch video and/or listen to audio natively via Gemini 4 Neon (480p mono-AAC proxy by default)."""
+    return cagir(
+        rol=rol,
+        prompt=prompt,
+        medya=media_paths,
+        sema=schema,
+        tercih="neon",
+        yedek_izin=False,
+        oncelik=oncelik,
+        timeout=timeout,
+        onbellek=onbellek,
+        proxy=proxy,
+        proxy_yukseklik=proxy_yukseklik,
+        proxy_fps=proxy_fps,
+        sadece_ses=sadece_ses,
+        ayar=ayar,
+        veri_dizin=veri_dizin,
+        simdi=simdi,
+        retry_bekle_sn=retry_bekle_sn,
+        calistirici=calistirici,
+    )
+
+
+def neon_metin(
+    prompt: str,
+    schema: dict[str, Any] | None = None,
+    *,
+    rol: str = "metin",
+    oncelik: str = "komixi",
+    timeout: int = 240,
+    onbellek: bool = True,
+    yedek_izin: bool = True,
+    ayar: dict[str, Any] | None = None,
+    veri_dizin: pathlib.Path | None = None,
+    simdi: float | None = None,
+    retry_bekle_sn: float = 3.0,
+    calistirici=None,
+) -> dict[str, Any]:
+    """Text call preferring Gemini 4 Neon (falls back to GPT-6.3 Astra if available and yedek_izin=True)."""
+    return cagir(
+        rol=rol,
+        prompt=prompt,
+        sema=schema,
+        tercih="neon",
+        yedek_izin=yedek_izin,
+        oncelik=oncelik,
+        timeout=timeout,
+        onbellek=onbellek,
+        ayar=ayar,
+        veri_dizin=veri_dizin,
+        simdi=simdi,
+        retry_bekle_sn=retry_bekle_sn,
+        calistirici=calistirici,
+    )
+
+
+def astra_yaz(
+    prompt: str,
+    images: list[pathlib.Path | str] | None = None,
+    schema: dict[str, Any] | None = None,
+    *,
+    rol: str = "yaz",
+    oncelik: str = "komixi",
+    timeout: int = 300,
+    onbellek: bool = True,
+    yedek_izin: bool = True,
+    ayar: dict[str, Any] | None = None,
+    veri_dizin: pathlib.Path | None = None,
+    simdi: float | None = None,
+    retry_bekle_sn: float = 3.0,
+    calistirici=None,
+) -> dict[str, Any]:
+    """Text + optional image call preferring GPT-6.3 Astra; auto-routes to Neon during Astra cooldown."""
+    return cagir(
+        rol=rol,
+        prompt=prompt,
+        gorseller=images,
+        sema=schema,
+        tercih="astra",
+        yedek_izin=yedek_izin,
+        oncelik=oncelik,
+        timeout=timeout,
+        onbellek=onbellek,
+        ayar=ayar,
+        veri_dizin=veri_dizin,
+        simdi=simdi,
+        retry_bekle_sn=retry_bekle_sn,
+        calistirici=calistirici,
+    )

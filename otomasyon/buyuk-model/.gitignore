@@ -1,0 +1,8 @@
+# Production runtime state for buyuk_model.py (never commit cache or host ledgers)
+onbellek/
+butce.json
+kota-soguma.json
+engelli.json
+cagri-gunluk.jsonl
+*.tmp
+*.lock
