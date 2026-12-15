@@ -1,0 +1,365 @@
+"""Faz C sunucu tarafı (panel/komixi_c.py): bilgisayar ajanı bağlantısı (Bearer + WebSocket), iş sırası (kira, yeniden
+deneme, tekilleştirme, önbellek), medya yükleme (özet, kota, disk tabanı), kütüphane eşitleme, ekranlar, klip işlemleri,
+paylaşım onayı ve stil düzenleme. Gerçek hesap, ağ ve gerçek bilgisayar yok; yazıcı geçici depoya yazar."""
+import hashlib
+import json
+import pathlib
+import re
+import sys
+
+import pytest
+
+pytest.importorskip("starlette")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tests"))
+
+from starlette.websockets import WebSocketDisconnect  # noqa: E402
+
+from panel import dogrula, komixi_c  # noqa: E402
+from test_panel_yazma import bas, giris, git, jeton, ortam  # noqa: E402,F401
+
+ANAHTAR = "deneme-ajan-anahtari-" + "x" * 30
+YETKI = {"Authorization": "Bearer " + ANAHTAR}
+
+
+def oge(kimlik, durum="bekliyor", **ek):
+    o = {"kimlik": kimlik, "goreli": f"klipler/{kimlik}.mp4", "imza": "i-" + kimlik, "yayinci": "Eray", "oyun": "GTA V",
+         "baslik": f"Başlık {kimlik}", "aciklama": "Açıklama", "etiketler": ["#Eray"], "sure_sn": 42.0,
+         "boyut": [1080, 1920], "dikey": True, "juri_puani": 5.5, "durum": durum, "neden": "", "temiz": True,
+         "temiz_neden": "", "temiz_uretilebilir": False, "yazi": {"metin": "Vay be", "stil": "B", "bas_sn": 0, "bit_sn": 3},
+         "uretim": "2026-12-14T10:00:00Z", "surumler": [], "uyarilar": [], "medya": {}}
+    o.update(ek)
+    return o
+
+
+def kutuphane(*ogeler):
+    sayim = {}
+    for o in ogeler:
+        sayim[o["durum"]] = sayim.get(o["durum"], 0) + 1
+    return {"ogeler": list(ogeler), "sayim": sayim, "paket_sayisi": len(ogeler), "olusturma": "2026-12-15T10:00:00Z"}
+
+
+@pytest.fixture()
+def kortam(tmp_path, monkeypatch, request):
+    monkeypatch.setenv("KOMIXI_AJAN_OZET", hashlib.sha256(ANAHTAR.encode()).hexdigest())
+    c, origin, klon = request.getfixturevalue("ortam")
+    return c, origin, klon
+
+
+def esitle(c, *ogeler):
+    r = c.post("/ajan/kutuphane", content=json.dumps(kutuphane(*ogeler)), headers=YETKI)
+    assert r.status_code == 200, r.text
+    return r
+
+
+def csrf_al(c, adres="/komixi/kutuphane"):
+    return jeton(c.get(adres).text)
+
+
+# ---------------------------------------------------------------- ajan yetkisi ve WebSocket
+def test_ajan_uclari_anahtarsiz_reddedilir(kortam):
+    c, _, _ = kortam
+    assert c.post("/ajan/kutuphane", content="{}").status_code == 401
+    assert c.post("/ajan/kutuphane", content="{}", headers={"Authorization": "Bearer yanlis"}).status_code == 401
+    assert c.put("/ajan/medya/" + "0" * 64 + ".jpg", content=b"x").status_code == 401
+    assert c.get("/ajan/medya-var?adlar=a").status_code == 401
+    with pytest.raises(WebSocketDisconnect) as e:
+        with c.websocket_connect("/ajan/ws", headers={"Authorization": "Bearer yanlis"}) as ws:
+            ws.receive_text()
+    assert e.value.code == 4401
+
+
+def test_ozet_yoksa_hicbir_anahtar_gecmez(tmp_path):
+    m = komixi_c.Merkez(tmp_path, "")
+    assert not m.anahtar_dogru("Bearer " + ANAHTAR)
+    m = komixi_c.Merkez(tmp_path, "kisa")
+    assert not m.anahtar_dogru("Bearer kisa")
+
+
+def test_ws_merhaba_durum_is_al_bitir(kortam):
+    c, _, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1"))
+    j = csrf_al(c)
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "onizleme"}, follow_redirects=False)
+    assert r.status_code == 303 and "is=" in r.headers["location"]
+    with c.websocket_connect("/ajan/ws", headers=YETKI) as ws:
+        ws.send_text(json.dumps({"t": "merhaba", "surum": "test", "calisan": []}))
+        ws.send_text(json.dumps({"t": "durum", "veri": {"agir_is": "", "hafif_is": "", "disk_bos_gb": 120.5}}))
+        ws.send_text(json.dumps({"t": "is_iste", "agir": True}))
+        cevap = json.loads(ws.receive_text())
+        while cevap.get("t") != "is":
+            cevap = json.loads(ws.receive_text())
+        assert cevap["is"]["tur"] == "onizleme" and cevap["is"]["veri"]["oge"] == "kl1"
+        a = c.get("/api/komixi/ajan").json()
+        assert a["ajan"]["acik"] is True and a["sira"]["calisiyor"] == 1
+        ws.send_text(json.dumps({"t": "is_bitti", "id": cevap["is"]["id"], "sonuc": {"poster": "a" * 64 + ".jpg"}}))
+        ws.send_text(json.dumps({"t": "is_iste", "agir": True}))
+        bos = json.loads(ws.receive_text())
+        while bos.get("t") != "is":
+            bos = json.loads(ws.receive_text())
+        assert bos["is"] is None
+    assert c.get("/api/komixi/is/" + cevap["is"]["id"]).json()["durum"] == "tamam"
+    assert c.get("/api/komixi/ajan").json()["ajan"]["acik"] is False      # bağlantı kapandı = kapalı
+
+
+# ---------------------------------------------------------------- iş sırası (birim)
+def test_kira_dolunca_is_siraya_doner_ve_3_denemede_hata(tmp_path, monkeypatch):
+    an = [1000.0]
+    monkeypatch.setattr(komixi_c, "_simdi", lambda: an[0])
+    m = komixi_c.Merkez(tmp_path, "")
+    i = m.is_ekle("yeniden_isle", {"oge": "kl1"})
+    for deneme in range(1, 4):
+        alinan = m.is_al(True)
+        assert alinan["id"] == i["id"] and alinan["deneme"] == deneme
+        an[0] += komixi_c.KIRA_SN[True] + 1                         # bilgisayar kapandı / uyudu
+        m.kira_tara()
+    assert m.is_bul(i["id"])["durum"] == "hata"
+    assert m.is_al(True) is None
+
+
+def test_ajan_yeniden_baslarsa_yarim_is_kira_beklemeden_doner(tmp_path):
+    m = komixi_c.Merkez(tmp_path, "")
+    i = m.is_ekle("temiz_uret", {"oge": "kl1"})
+    m.is_al(True)
+    m.yeniden_baglandi([])
+    assert m.is_bul(i["id"])["durum"] == "bekliyor"
+    j = m.is_ekle("onizleme", {"oge": "kl2"})
+    m.is_al(True)
+    m.is_al(True)
+    m.yeniden_baglandi([i["id"]])                                   # elinde olan iş kalır
+    assert m.is_bul(i["id"])["durum"] == "calisiyor"
+
+
+def test_ayni_is_iki_kez_sira_almaz_onbellek_medya_ister(tmp_path):
+    m = komixi_c.Merkez(tmp_path, "")
+    a = m.is_ekle("stil_kare", {"stil": {"kimlik": "A"}}, anahtar="stil_kare:x", onbellek=True)
+    b = m.is_ekle("stil_kare", {"stil": {"kimlik": "A"}}, anahtar="stil_kare:x", onbellek=True)
+    assert a["id"] == b["id"]
+    m.is_al(False)
+    png = b"\x89PNG deneme"
+    ad = hashlib.sha256(png).hexdigest() + ".png"
+    m.is_bitti(a["id"], {"png": ad})
+    c = m.is_ekle("stil_kare", {"stil": {"kimlik": "A"}}, anahtar="stil_kare:x", onbellek=True)
+    assert c["id"] != a["id"]                                       # medya yok: yeniden üret
+    m.is_al(False)
+    m.is_bitti(c["id"], {"png": ad})
+    assert m.medya_kaydet(ad, png)[0] == 201
+    d = m.is_ekle("stil_kare", {"stil": {"kimlik": "A"}}, anahtar="stil_kare:x", onbellek=True)
+    assert d["id"] == c["id"]                                       # medya duruyor: önbellekten
+
+
+def test_hafif_ve_agir_ayri_sira_paylasim_hazirlama_one_gecer(tmp_path):
+    m = komixi_c.Merkez(tmp_path, "")
+    m.is_ekle("temiz_uret", {"oge": "kl1"})
+    p = m.is_ekle("paylas_hazirla", {"oge": "kl2", "komut": "c" * 32})
+    m.is_ekle("yazi_onizle", {"oge": "kl3"})
+    assert m.is_al(True)["id"] == p["id"]
+    assert m.is_al(False)["tur"] == "yazi_onizle"
+    with pytest.raises(ValueError):
+        m.is_ekle("rm_rf", {})
+
+
+# ---------------------------------------------------------------- medya
+def test_medya_ozet_kota_disk_tabani(kortam, monkeypatch):
+    c, _, _ = kortam
+    veri = b"jpeg-govde"
+    ad = hashlib.sha256(veri).hexdigest() + ".jpg"
+    assert c.put("/ajan/medya/" + "0" * 64 + ".jpg", content=veri, headers=YETKI).status_code == 400   # yarım/bozuk
+    assert c.put("/ajan/medya/../../x.jpg", content=veri, headers=YETKI).status_code in (400, 404)
+    assert c.put("/ajan/medya/" + ad, content=veri, headers=YETKI).status_code == 201
+    assert c.put("/ajan/medya/" + ad, content=veri, headers=YETKI).status_code == 200                  # tekrar: zaten var
+    assert c.get("/ajan/medya-var?adlar=" + ad + ",yok", headers=YETKI).json()["var"] == [ad]
+    v2 = b"ikinci"
+    monkeypatch.setattr(komixi_c, "KOTA", len(veri) + 2)
+    assert c.put("/ajan/medya/" + hashlib.sha256(v2).hexdigest() + ".jpg", content=v2, headers=YETKI).status_code == 507
+    monkeypatch.setattr(komixi_c, "KOTA", 10 ** 12)
+    monkeypatch.setattr(komixi_c, "DISK_TABAN", 10 ** 15)
+    assert c.put("/ajan/medya/" + hashlib.sha256(v2).hexdigest() + ".jpg", content=v2, headers=YETKI).status_code == 507
+
+
+def test_medya_giris_ister_degismez_onbellek_ve_aralik(kortam):
+    c, _, _ = kortam
+    veri = bytes(range(256)) * 8
+    ad = hashlib.sha256(veri).hexdigest() + ".mp4"
+    c.put("/ajan/medya/" + ad, content=veri, headers=YETKI)
+    r = c.get("/komixi/medya/" + ad, follow_redirects=False)
+    assert r.status_code in (303, 401)
+    giris(c)
+    r = c.get("/komixi/medya/" + ad)
+    assert r.status_code == 200 and r.content == veri
+    assert "immutable" in r.headers["cache-control"] and r.headers["content-type"].startswith("video/mp4")
+    r = c.get("/komixi/medya/" + ad, headers={"Range": "bytes=0-99"})
+    assert r.status_code == 206 and len(r.content) == 100
+    assert c.get("/komixi/medya/" + "f" * 64 + ".mp4").status_code == 404
+
+
+# ---------------------------------------------------------------- kütüphane ve ekranlar
+def test_kutuphane_esitleme_ve_sayim_api(kortam):
+    c, _, _ = kortam
+    assert c.post("/ajan/kutuphane", content=json.dumps({"ogeler": [{"kimlik": "../x"}], "sayim": {}}),
+                  headers=YETKI).status_code == 400
+    assert c.post("/ajan/kutuphane", content="yok", headers=YETKI).status_code == 400
+    esitle(c, oge("kl1"), oge("kl2", "yayinda", youtube_url="https://youtube.com/shorts/x"), oge("kl3", "elendi", neden="Jüri: zayıf"))
+    assert c.get("/api/komixi/kutuphane").status_code == 401
+    giris(c)
+    a = c.get("/api/komixi/kutuphane").json()
+    assert a["sayi"] == 3 and a["sayim"] == {"bekliyor": 1, "yayinda": 1, "elendi": 1} and a["pc_sayim"] == a["sayim"]
+
+
+def test_ekranlar_aciliyor_ve_suzgec(kortam):
+    c, _, _ = kortam
+    assert c.get("/komixi/kutuphane", follow_redirects=False).status_code == 303
+    giris(c)
+    r = c.get("/komixi/kutuphane")
+    assert r.status_code == 200 and "Bilgisayar" in r.text                       # kütüphane yokken boş durum
+    esitle(c, oge("kl1"), oge("kl2", "elendi", neden="Jüri: konu belirsiz", temiz=False,
+                             temiz_neden="Kaynak yayın silinmiş."), oge("kl3", "yayinda"))
+    assert c.get("/komixi?bolum=klipler", follow_redirects=False).headers["location"] == "/komixi/kutuphane"
+    r = c.get("/komixi/kutuphane")
+    assert r.status_code == 200 and "Başlık kl1" in r.text and "Başlık kl2" in r.text and "{{" not in r.text
+    assert "Jüri: konu belirsiz" in r.text and "Yalnız yazılı sürüm var" in r.text
+    r = c.get("/komixi/kutuphane?durum=elendi")
+    assert "Başlık kl2" in r.text and "Başlık kl1" not in r.text
+    r = c.get("/komixi/kutuphane?ara=kl3")
+    assert "Başlık kl3" in r.text and "Başlık kl1" not in r.text
+    for adres in ("/komixi/klip/kl1", "/komixi/klip/kl2", "/komixi/klip/kl3", "/komixi/stiller", "/komixi"):
+        r = c.get(adres)
+        assert r.status_code == 200, adres
+        assert "{{" not in r.text and "style=" not in r.text, adres                # CSP: satır içi stil yok
+    assert "Kurtar" in c.get("/komixi/klip/kl2").text
+    assert "değiştirilemez" in c.get("/komixi/klip/kl3").text                      # yayındaki klip kilitli
+    assert c.get("/komixi/klip/yok-boyle").status_code == 404
+    assert c.get("/komixi/klip/..%2Fetc").status_code == 404
+
+
+# ---------------------------------------------------------------- klip işlemleri
+def test_klip_islemleri_csrf_ve_dogrulama(kortam):
+    c, _, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1"), oge("kl2", temiz=False, temiz_uretilebilir=True))
+    assert c.post("/komixi/klip/kl1/islem", data={"islem": "kaldir"}).status_code == 403
+    j = csrf_al(c)
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "metin", "baslik": "", "aciklama": ""})
+    assert r.status_code == 400 and "Başlık 1–100" in r.text
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "yazi_onizle", "metin": "Türkçe ŞĞÜİÖÇ", "stil": "Z",
+                                              "yazi_renk": "kırmızı"})
+    assert r.status_code == 400
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "yeniden_isle", "metin": "İyi oyun", "stil": "A"},
+               follow_redirects=False)
+    assert r.status_code == 303
+    isler = c.get("/api/komixi/ajan").json()["isler"]
+    assert isler[0]["tur"] == "yeniden_isle"
+    r = c.post("/komixi/klip/kl2/islem", data={"csrf": j, "islem": "yazi_onizle", "metin": "x"}, follow_redirects=False)
+    assert "yaz%C4%B1s%C4%B1z" in r.headers["location"].lower() or "uyari" in r.headers["location"]
+    c.post("/komixi/klip/kl2/islem", data={"csrf": j, "islem": "temiz_uret"})
+    c.post("/komixi/klip/kl2/islem", data={"csrf": j, "islem": "temiz_uret"})
+    assert sum(1 for i in c.get("/api/komixi/ajan").json()["isler"] if i["tur"] == "temiz_uret") == 1   # tek iş
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "kaldir"}, follow_redirects=False)
+    assert r.status_code == 303
+    bekleyen = [i for i in c.get("/api/komixi/ajan").json()["isler"] if i["tur"] == "kaldir"]
+    assert bekleyen and c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "iptal", "is": bekleyen[0]["id"]},
+                               follow_redirects=False).status_code == 303
+    assert c.get("/api/komixi/is/" + bekleyen[0]["id"]).json()["durum"] == "iptal"
+
+
+def test_yayindaki_klip_degistirilemez_ve_paylasilamaz(kortam):
+    c, _, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1", "yayinda"), oge("kl2", boyut=[1920, 1080], dikey=False), oge("kl3", sure_sn=200.0))
+    j = csrf_al(c)
+    c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "metin", "baslik": "Yeni"})
+    assert not [i for i in c.get("/api/komixi/ajan").json()["isler"] if i["tur"] == "metin_kaydet"]
+    for k in ("kl1", "kl2", "kl3"):
+        r = c.post(f"/komixi/klip/{k}/paylas", data={"csrf": j, "kip": "paylas"}, follow_redirects=False)
+        assert r.status_code == 303, k                                    # onay sayfası yok, geri yönlendirme
+
+
+def test_paylas_onayi_tek_komut_ve_hazirlama_isi(kortam):
+    c, origin, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1"))
+    j = csrf_al(c)
+    r = c.post("/komixi/klip/kl1/paylas", data={"csrf": j, "kip": "paylas"})
+    assert r.status_code == 200 and "herkese açık" in r.text
+    once = bas(origin)
+    r2 = c.post("/onay", data={"csrf": j, "jeton": jeton(r.text, "jeton")}, follow_redirects=False)
+    assert r2.status_code == 303
+    assert bas(origin) != once
+    komutlar = json.loads(git(origin, "show", f"main:{dogrula.KOMUT}"))
+    liste = komutlar.get("komutlar") if isinstance(komutlar, dict) else komutlar
+    pk = [k for k in liste if k.get("tur") == "komixi_paylas" and k.get("oge") == "kl1"]
+    assert len(pk) == 1 and pk[0]["kip"] == "paylas" and pk[0]["ad"] == "youtube"
+    hazirla = [i for i in c.get("/api/komixi/ajan").json()["isler"] if i["tur"] == "paylas_hazirla"]
+    assert len(hazirla) == 1
+    # aynı onay jetonu ikinci kez: ikinci komut yok
+    c.post("/onay", data={"csrf": j, "jeton": jeton(r.text, "jeton")}, follow_redirects=False)
+    # aynı klip için yeni paylaşım: bekleyen komut varken onay sayfası açılmaz
+    r3 = c.post("/komixi/klip/kl1/paylas", data={"csrf": j, "kip": "simdi"}, follow_redirects=False)
+    assert r3.status_code == 303
+    komutlar = json.loads(git(origin, "show", f"main:{dogrula.KOMUT}"))
+    liste = komutlar.get("komutlar") if isinstance(komutlar, dict) else komutlar
+    assert len([k for k in liste if k.get("tur") == "komixi_paylas"]) == 1
+    assert "Paylaşım komutu bekliyor" in c.get("/komixi/klip/kl1").text
+
+
+def test_zamanla_sinirlari(kortam):
+    c, _, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1"))
+    j = csrf_al(c)
+    for zaman in ("", "2020-01-01T10:00", "2099-01-01T10:00"):
+        r = c.post("/komixi/klip/kl1/paylas", data={"csrf": j, "kip": "zamanla", "zaman": zaman}, follow_redirects=False)
+        assert r.status_code == 303, zaman
+
+
+# ---------------------------------------------------------------- stiller
+def test_stil_duzenleme_onay_surum_artar_ve_hatali_renk_reddedilir(kortam):
+    c, origin, _ = kortam
+    giris(c)
+    r = c.get("/komixi/stiller?duzenle=A")
+    assert r.status_code == 200 and 'data-canli-onizleme="A"' in r.text and "SIL Open Font License" in r.text
+    j = jeton(r.text)
+    eski = json.loads(git(origin, "show", f"main:{dogrula.STIL}"))
+    a = next(s for s in eski["stiller"] if s["kimlik"] == "A")["aciklama"]
+    form = {"csrf": j, "kimlik": "A", "islem": "duzenle", "ad": "Sarı etiket 2", "yazi_tipi": a["yazi_tipi"],
+            "kutu": "dolu", "kutu_golge": "1", "yazi_renk": "#112233", "kutu_renk": a["kutu_renk"],
+            "vurgu_renk": "", "cerceve_renk": "", "kutu_opaklik": "255", "kontur": "2", "golge": "0"}
+    bozuk = dict(form, yazi_renk="sarı", kontur="99")
+    r = c.post("/komixi/stiller/islem", data=bozuk)
+    assert r.status_code == 400 and "#RRGGBB" in r.text
+    r = c.post("/komixi/stiller/islem", data=form)
+    assert r.status_code == 200
+    r2 = c.post("/onay", data={"csrf": j, "jeton": jeton(r.text, "jeton")}, follow_redirects=False)
+    assert r2.status_code == 303
+    yeni = json.loads(git(origin, "show", f"main:{dogrula.STIL}"))
+    assert yeni["surum"] == eski["surum"] + 1
+    ya = next(s for s in yeni["stiller"] if s["kimlik"] == "A")
+    assert ya["ad"] == "Sarı etiket 2" and ya["aciklama"]["yazi_renk"] == "#112233" and ya["aciklama"]["kontur"] == 2
+
+
+def test_stil_kopyala_ve_canli_kare_api(kortam):
+    c, origin, _ = kortam
+    giris(c)
+    j = csrf_al(c, "/komixi/stiller")
+    r = c.post("/komixi/stiller/islem", data={"csrf": j, "kimlik": "B", "islem": "kopyala"})
+    assert r.status_code == 200
+    c.post("/onay", data={"csrf": j, "jeton": jeton(r.text, "jeton")})
+    yeni = json.loads(git(origin, "show", f"main:{dogrula.STIL}"))
+    assert any(s["kimlik"] == "B2" and s["ad"].endswith("(kopya)") for s in yeni["stiller"])
+    assert c.post("/api/komixi/kare", json={"kimlik": "A"}).status_code == 403          # CSRF başlığı yok
+    b = next(s for s in yeni["stiller"] if s["kimlik"] == "A")["aciklama"]
+    veri = {"kimlik": "A", "ad": "Deneme", "yazi_tipi": b["yazi_tipi"], "kutu": "dolu", "yazi_renk": "#FFFFFF",
+            "kutu_renk": "#000000", "vurgu_renk": "", "cerceve_renk": "", "kutu_opaklik": "200", "kontur": "3", "golge": "2"}
+    r = c.post("/api/komixi/kare", json=veri, headers={"x-csrf-token": j})
+    assert r.status_code == 200 and r.json()["is"]["tur"] == "stil_kare" and r.json()["pc_acik"] is False
+    r2 = c.post("/api/komixi/kare", json=veri, headers={"x-csrf-token": j})
+    assert r2.json()["is"]["id"] == r.json()["is"]["id"]                                  # aynı stil: tek iş
+    assert c.post("/api/komixi/kare", json=dict(veri, kontur="x"), headers={"x-csrf-token": j}).status_code == 400
+
+
+def test_sablonlarda_satir_ici_stil_ve_betik_yok():
+    for p in (ROOT / "panel" / "templates").glob("komixi*.html"):
+        metin = p.read_text(encoding="utf-8")
+        assert not re.search(r"\sstyle=|<script(?![^>]*\ssrc=)|\son(click|load|error|submit|input|change|focus|blur|mouse[a-z]*)=", metin), p.name

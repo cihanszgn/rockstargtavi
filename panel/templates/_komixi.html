@@ -1,0 +1,68 @@
+{% from "_ortak.html" import simge, rozet_durum %}
+
+{% macro sekmeler(bolum, kutuphane_var=true) %}
+<nav class="sekmeler" aria-label="Komixi bölümleri">
+  <a href="/komixi"{% if bolum == "kanal" %} aria-current="page"{% endif %}>Kanal videoları</a>
+  {% if kutuphane_var %}
+  <a href="/komixi/kutuphane"{% if bolum == "kutuphane" %} aria-current="page"{% endif %}>Klip kütüphanesi</a>
+  {% else %}
+  <a href="/komixi?bolum=klipler"{% if bolum == "klipler" %} aria-current="page"{% endif %}>Klipler</a>
+  {% endif %}
+  <a href="/komixi/stiller"{% if bolum == "stiller" %} aria-current="page"{% endif %}>Yazı stilleri</a>
+</nav>
+{% endmacro %}
+
+{# Bilgisayar ajanı (ağır işleri yapan Cio'nun PC'si), iş sırası ve medya kullanımı. #}
+{% macro pc_durumu(ajan, sira_ozet, kullanim) %}
+<section class="pc-durum blok" aria-labelledby="pc-baslik" data-pc-durum>
+  <div class="pc-ust">
+    <h2 id="pc-baslik" class="gizli">Bilgisayar durumu</h2>
+    {% if not ajan.yapilandirildi %}
+      {{ rozet_durum("kotu", "Bilgisayar bağlantısı kurulmadı") }}
+    {% elif ajan.acik %}
+      {{ rozet_durum("iyi", "Bilgisayar açık") }}
+    {% else %}
+      {{ rozet_durum("notr", "Bilgisayar kapalı") }}
+    {% endif %}
+    <span class="metin-soluk pc-not">
+      {% if ajan.acik %}
+        {% if ajan.agir_is %}Şu an: {{ ajan.agir_is }}.{% else %}Boşta, iş bekliyor.{% endif %}
+      {% elif ajan.son_gorulme %}Son görülme {{ ajan.son_gorulme|iso|kisa }}. İşler sırada bekler, açılınca yapılır.
+      {% else %}Henüz hiç bağlanmadı.{% endif %}
+    </span>
+  </div>
+  <dl class="pc-sayilar">
+    <div><dt>Sırada</dt><dd>{{ sira_ozet.bekliyor }}</dd></div>
+    <div><dt>Çalışıyor</dt><dd>{{ sira_ozet.calisiyor }}</dd></div>
+    <div><dt>Önizleme deposu</dt><dd>{{ kullanim.medya|boyut }} / {{ kullanim.kota|boyut }}</dd></div>
+    <div><dt>Sunucu boş disk</dt><dd{% if kullanim.disk_bos < kullanim.taban %} class="durum-yazi kotu"{% endif %}>{{ kullanim.disk_bos|boyut }}</dd></div>
+  </dl>
+  <meter class="olcek" min="0" max="100" low="70" high="90" optimum="10" value="{{ kullanim.yuzde }}" aria-label="Önizleme deposu doluluğu">yüzde {{ kullanim.yuzde }}</meter>
+</section>
+{% endmacro %}
+
+{% macro klip_rozet(o) %}
+{% set sinif = {"yayinda": "iyi", "hazir": "uyari", "elendi": "kotu"}.get(o.durum, "notr") %}
+{{ rozet_durum(sinif, o.durum_ad or o.durum) }}
+{% endmacro %}
+
+{% macro poster(o, genislik=120, yukseklik=213) %}
+{% set m = o.medya or {} %}
+<img class="kapak dikey" src="{{ ('/komixi/medya/' ~ m.poster) if m.poster else '/static/kapak-yok.svg' }}" alt="" width="{{ genislik }}" height="{{ yukseklik }}" loading="lazy" decoding="async">
+{% endmacro %}
+
+{# Tek iş satırı; sürerken data-is ile kendini yeniler (JS). #}
+{% macro is_satiri(i, csrf, kimlik="") %}
+<li{% if i.durum in ("bekliyor", "calisiyor") %} data-is="{{ i.id }}" data-is-durum="{{ i.durum }}"{% endif %}>
+  {{ rozet_durum(i.sinif, i.durum_ad) }}
+  <span class="is-ad"><b>{{ i.tur_ad }}</b>{% if i.oge and not kimlik %} · <a href="/komixi/klip/{{ i.oge }}">{{ i.oge|kirp(40) }}</a>{% endif %}</span>
+  <time class="metin-soluk" datetime="{{ i.guncelleme }}">{{ i.guncelleme|iso|kisa }}</time>
+  {% if i.hata %}<p class="is-hata{% if i.durum == 'hata' %} durum-yazi kotu{% else %} metin-soluk{% endif %}">{{ i.hata }}</p>{% endif %}
+  {% if i.durum == "bekliyor" and kimlik %}
+  <form method="post" action="/komixi/klip/{{ kimlik }}/islem">
+    <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="islem" value="iptal"><input type="hidden" name="is" value="{{ i.id }}">
+    <button type="submit" class="dugme ikincil kucuk">{{ simge("carpi") }}İptal et</button>
+  </form>
+  {% endif %}
+</li>
+{% endmacro %}

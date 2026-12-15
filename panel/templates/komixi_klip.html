@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% from "_ortak.html" import simge, rozet_durum, islem_bandi, yazma_uyarisi %}
+{% from "_komixi.html" import pc_durumu, klip_rozet, is_satiri %}
+{% block baslik %}{{ o.baslik|kirp(60) or o.kimlik }} · Komixi{% endblock %}
+{% set csrf = istek.state.csrf %}
+{% set m = o.medya or {} %}
+{% set degisebilir = not kilitli %}
+{% set paylasilabilir = o.durum in ("bekliyor", "hazir") and not kilitli and o.dikey and o.sure_sn <= 180 %}
+{% macro islem_dugmesi(islem, etiket, ikon, sinif="dugme ikincil", onay="") %}
+<form method="post" action="/komixi/klip/{{ o.kimlik }}/islem"{% if onay %} data-onay="{{ onay }}"{% endif %}>
+  <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="islem" value="{{ islem }}">
+  <button type="submit" class="{{ sinif }}">{{ simge(ikon) }}{{ etiket }}</button>
+</form>
+{% endmacro %}
+{% block icerik %}
+<div class="bas">
+  <p class="geri-bag"><a href="/komixi/kutuphane">{{ simge("geri") }}Klip kütüphanesi</a></p>
+  <h1>{{ o.baslik or "Başlıksız klip" }}</h1>
+  <div class="oge-ust">
+    {{ klip_rozet(o) }}
+    {% if not o.temiz %}<span class="rozet">{{ simge("uyari") }}Yalnız yazılı sürüm var</span>{% endif %}
+    {% if o.kurtarildi %}<span class="rozet uyari">{{ simge("geri") }}Kurtarıldı</span>{% endif %}
+  </div>
+</div>
+{{ islem_bandi(islem, uyari, commit_bag) }}
+{{ yazma_uyarisi(yazma_acik, yazma_neden) }}
+{% if hatalar %}
+<div class="hata-kutu" role="alert">{{ simge("carpi") }}<div><b>Kaydedilmedi, şunları düzelt:</b>
+  <ul class="hata-liste">{% for h in hatalar %}<li>{{ h }}</li>{% endfor %}</ul></div></div>
+{% endif %}
+{% if kilitli %}<div class="bilgi-kutu uyari-kutu" role="status">{{ simge("kilit") }}<div><b>{{ kilitli }}</b></div></div>{% endif %}
+{% if acik_is %}
+<div class="bilgi-kutu" role="status" aria-live="polite" data-is="{{ acik_is.id }}" data-is-durum="{{ acik_is.durum }}">{{ simge("saat") }}<div><b>{{ acik_is.tur_ad }}: {{ acik_is.durum_ad|lower }}.</b>
+  <p>{% if ajan.acik %}Bilgisayar bu işi yapıyor; bitince sayfa kendiliğinden yenilenir.{% else %}Bilgisayar kapalı: iş sırada bekliyor, bilgisayar açılınca yapılır.{% endif %}</p></div></div>
+{% endif %}
+
+<div class="klip-duzen">
+  <div class="klip-sol">
+    <section class="blok telefon-blok" aria-labelledby="onizleme-baslik">
+      <h2 id="onizleme-baslik" class="gizli">Telefonda önizleme</h2>
+      {% if m.onizleme %}
+      <video class="telefon" controls playsinline preload="none" width="360" height="640"{% if m.poster %} poster="/komixi/medya/{{ m.poster }}"{% endif %} src="/komixi/medya/{{ m.onizleme }}"></video>
+      {% elif o.onizleme_url %}
+      <video class="telefon" controls playsinline preload="none" width="360" height="640"{% if m.poster %} poster="/komixi/medya/{{ m.poster }}"{% endif %} src="{{ o.onizleme_url }}"></video>
+      {% elif m.poster %}
+      <img class="telefon" src="/komixi/medya/{{ m.poster }}" alt="Klibin ilk karesi" width="360" height="640">
+      {% else %}
+      <div class="telefon telefon-bos"><p>Önizleme henüz yok.</p></div>
+      {% endif %}
+      <p class="ara-bilgi">{% if m.onizleme or o.onizleme_url %}Telefonda görüneceği gibi, küçültülmüş kopya. Ses değişmez.{% else %}Bilgisayar açıkken “Telefon önizlemesi üret” ile hazırlanır.{% endif %}</p>
+      {% if not (m.onizleme or o.onizleme_url) %}{{ islem_dugmesi("onizleme", "Telefon önizlemesi üret", "goz") }}{% endif %}
+    </section>
+    {% if son_kare %}
+    <figure class="blok kare-blok">
+      <img class="telefon" src="/komixi/medya/{{ son_kare.sonuc.png }}" alt="Yazı önizleme karesi" width="360" height="640">
+      <figcaption class="ara-bilgi">Son yazı önizleme karesi ({{ son_kare.guncelleme|iso|kisa }}). Henüz klibe basılmadı.</figcaption>
+    </figure>
+    {% endif %}
+  </div>
+
+  <div class="klip-sag">
+    <section class="blok" aria-labelledby="bilgi-baslik">
+      <h2 id="bilgi-baslik">Bilgiler</h2>
+      <dl class="ozellik">
+        <dt>Durum</dt><dd>{{ DURUM_AD.get(o.durum, o.durum) }}{% if o.onay_durumu and o.onay_durumu != DURUM_AD.get(o.durum) %} <span class="metin-soluk">({{ o.onay_durumu }})</span>{% endif %}</dd>
+        {% if o.neden %}<dt>Neden</dt><dd>{{ o.neden }}</dd>{% endif %}
+        <dt>Süre</dt><dd>{{ o.sure_sn|sure }}{% if o.sure_sn > 180 %} <span class="durum-yazi kotu">Shorts sınırı 3 dakika: paylaşılamaz</span>{% endif %}</dd>
+        <dt>Görüntü</dt><dd>{{ o.boyut[0] }}×{{ o.boyut[1] }}{% if not o.dikey %} <span class="durum-yazi kotu">dikey değil: Shorts olarak paylaşılamaz</span>{% endif %}</dd>
+        <dt>Jüri puanı</dt><dd>{{ ("%.1f"|format(o.juri_puani))|replace(".", ",") if o.juri_puani is not none else "Yok" }}</dd>
+        <dt>Yayıncı</dt><dd>{% if o.kanal_url %}<a href="{{ o.kanal_url }}" target="_blank" rel="noopener noreferrer">{{ o.yayinci or "Kanal" }}</a>{% else %}{{ o.yayinci or "Bilinmiyor" }}{% endif %}{% if o.oyun %} · {{ o.oyun }}{% endif %}</dd>
+        {% if o.vod_url %}<dt>Kaynak yayın</dt><dd><a class="dis-bag" href="{{ o.vod_url }}" target="_blank" rel="noopener noreferrer">{{ o.yayin_tarihi or "Yayını aç" }}{{ simge("dis") }}</a></dd>{% endif %}
+        <dt>Üretim</dt><dd>{{ o.uretim|iso|kisa }}</dd>
+        <dt>Yazısız kesim</dt><dd>{% if o.temiz %}Var: yazı her an yeniden basılabilir.{% else %}Yok. {{ o.temiz_neden }}{% endif %}</dd>
+        {% if o.youtube_url %}<dt>YouTube</dt><dd><a class="dis-bag" href="{{ o.youtube_url }}" target="_blank" rel="noopener noreferrer">Videoyu aç{{ simge("dis") }}</a></dd>{% endif %}
+      </dl>
+      {% if o.uyarilar %}<ul class="hata-liste metin-soluk">{% for u in o.uyarilar %}<li>{{ u }}</li>{% endfor %}</ul>{% endif %}
+    </section>
+
+    <section class="blok" aria-labelledby="paylas-baslik">
+      <h2 id="paylas-baslik">Paylaş</h2>
+      {% if pay %}
+      <div class="{{ 'tamam-kutu' if pay.sonuc.durum == 'tamam' else ('hata-kutu' if pay.sonuc.durum in ('hata', 'suresi_doldu') else 'bilgi-kutu') }}" role="status">
+        {{ simge("tamam" if pay.sonuc.durum == "tamam" else ("carpi" if pay.sonuc.durum in ("hata", "suresi_doldu") else "saat")) }}
+        <div><b>{% if not pay.bitti %}Paylaşım komutu bekliyor{% if pay.komut.kip == "zamanla" %} ({{ pay.komut.zaman|iso|kisa }} sonrası){% endif %}.{% elif pay.sonuc.durum == "tamam" %}Paylaşıldı.{% elif pay.sonuc.durum == "atlandi" %}Paylaşım atlandı.{% elif pay.sonuc.durum == "suresi_doldu" %}Komutun süresi doldu, paylaşılmadı.{% else %}Paylaşım başarısız.{% endif %}</b>
+          {% if pay.sonuc.mesaj %}<p>{{ pay.sonuc.mesaj }}</p>{% endif %}
+          {% if not pay.bitti %}<p>GitHub akışı her turda komutu dener; bilgisayar klibi hazırlayınca yükler. Genelde 5–15 dakika sürer.</p>{% endif %}
+        </div>
+      </div>
+      {% endif %}
+      {% if paylasilabilir %}
+      <p class="ara-bilgi">Klip Komixi YouTube kanalına herkese açık Short olarak gider. Her düğme önce onay sayfası açar; aynı klip iki kez gitmez.</p>
+      <div class="paylas-secenek">
+        <form method="post" action="/komixi/klip/{{ o.kimlik }}/paylas">
+          <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="kip" value="paylas">
+          <button type="submit" class="dugme">{{ simge("paylas") }}Paylaş</button>
+          <p class="ipucu">Sıradaki uygun saatte gider; sessiz saatler ve günlük sınır korunur.</p>
+        </form>
+        <form method="post" action="/komixi/klip/{{ o.kimlik }}/paylas" class="zamanla-formu">
+          <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="kip" value="zamanla">
+          <label for="zaman">Zaman (Türkiye saati)</label>
+          <div class="islem-satiri">
+            <input type="datetime-local" id="zaman" name="zaman" min="{{ simdi_tr }}" required>
+            <button type="submit" class="dugme ikincil">{{ simge("saat") }}Zamanla</button>
+          </div>
+          <p class="ipucu">En erken 10 dakika, en geç 6 gün sonrası.</p>
+        </form>
+        <form method="post" action="/komixi/klip/{{ o.kimlik }}/paylas">
+          <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="kip" value="simdi">
+          <button type="submit" class="dugme ikincil tehlikeli-cizgi">{{ simge("uyari") }}Şimdi paylaş</button>
+          <p class="ipucu">Sessiz saati ve paylaşım aralığını beklemez. Günlük toplam sınır yine geçerli.</p>
+        </form>
+      </div>
+      {% elif not pay %}
+      <p class="ara-bilgi">{% if o.durum == "yayinda" %}Bu klip zaten yayında.{% elif o.durum == "elendi" %}Elenen klip paylaşılamaz. Paylaşmak istersen önce aşağıdan “Kurtar”a bas.{% elif o.durum == "kaldirildi" %}Kaldırılan klip paylaşılamaz. Önce “Bekleyenlere geri getir”.{% elif not o.dikey or o.sure_sn > 180 %}Shorts için klip dikey ve en çok 3 dakika olmalı.{% else %}Şu an paylaşılamaz.{% endif %}</p>
+      {% endif %}
+    </section>
+
+    <section class="blok" aria-labelledby="metin-baslik">
+      <h2 id="metin-baslik">Başlık, açıklama, etiketler</h2>
+      <p class="ara-bilgi">YouTube'da görünen yazılar. Videoya dokunmaz. {% if o.elle_metin %}Bu metin elle düzenlenmiş.{% endif %}</p>
+      <form method="post" action="/komixi/klip/{{ o.kimlik }}/islem" class="form">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="islem" value="metin">
+        <label>Başlık
+          <input type="text" name="baslik" value="{{ form.baslik if form.baslik is defined else o.baslik }}" maxlength="100" required{% if not degisebilir %} disabled{% endif %}>
+        </label>
+        <span class="ipucu">En çok 100 karakter.</span>
+        <label>Açıklama
+          <textarea name="aciklama" rows="5" maxlength="4500"{% if not degisebilir %} disabled{% endif %}>{{ form.aciklama if form.aciklama is defined else o.aciklama }}</textarea>
+        </label>
+        <label>Etiketler
+          <input type="text" name="etiketler" value="{{ form.etiketler if form.etiketler is defined else o.etiketler|join(' ') }}" maxlength="500"{% if not degisebilir %} disabled{% endif %}>
+        </label>
+        <span class="ipucu">Boşlukla ayır, örnek: #Eray #Komixsi. Küfür ve yasaklı kelime denetimi kayıtta yapılır.</span>
+        <div class="form-alt"><button type="submit" class="dugme"{% if not degisebilir %} disabled{% endif %}>{{ simge("kaydet") }}Metni kaydet</button></div>
+      </form>
+    </section>
+
+    <section class="blok" aria-labelledby="yazi-baslik">
+      <h2 id="yazi-baslik">Video üstü yazı</h2>
+      {% if not o.temiz %}
+      <p class="ara-bilgi">Bu klibin yazısız kesimi yok, bu yüzden yazı yeniden basılamaz. {{ o.temiz_neden }}</p>
+      {% if o.temiz_uretilebilir and degisebilir %}<div class="form-alt">{{ islem_dugmesi("temiz_uret", "Yazısız kesim üret", "kaydet") }}</div>{% endif %}
+      {% else %}
+      {% set y = o.yazi or {} %}
+      <p class="ara-bilgi">Yazı yazısız kesimin üstüne yeniden basılır ve yeni bir dosya olur; eski sürüm aşağıda durur. Ses değişmez.</p>
+      <form method="post" action="/komixi/klip/{{ o.kimlik }}/islem" class="form yazi-formu">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <label>Yazı
+          <input type="text" name="metin" value="{{ form.metin if form.metin is defined else y.metin }}" maxlength="45"{% if not degisebilir %} disabled{% endif %}>
+        </label>
+        <span class="ipucu">En çok 45 karakter. Türkçe harfler olur; emoji ve desteklenmeyen işaretler bilgisayarda reddedilir.</span>
+        <label>Stil
+          <select name="stil"{% if not degisebilir %} disabled{% endif %}>
+            <option value="">Klibin şimdiki stili{% if y.stil %} ({{ y.stil }}){% endif %}</option>
+            {% for s in stiller %}<option value="{{ s.kimlik }}"{% if (form.stil if form.stil is defined else '') == s.kimlik %} selected{% endif %}>{{ s.kimlik }} · {{ s.ad }}</option>{% endfor %}
+          </select>
+        </label>
+        <details class="ek-alanlar"{% if form.yazi_renk or form.kontur or form.boyut_carpan or form.dikey_kayma %} open{% endif %}>
+          <summary>Renk, boyut, konum ve zaman</summary>
+          <p class="ipucu">Boş bırakılan alan stildeki değeri kullanır.</p>
+          <div class="alanlar-sik alanlar">
+            <label>Yazı rengi<input type="text" name="yazi_renk" value="{{ form.yazi_renk }}" pattern="#[0-9A-Fa-f]{6}" placeholder="#FFFFFF" maxlength="7" autocomplete="off"></label>
+            <label>Kutu rengi<input type="text" name="kutu_renk" value="{{ form.kutu_renk }}" pattern="#[0-9A-Fa-f]{6}" placeholder="#FFD54A" maxlength="7" autocomplete="off"></label>
+            <label>Vurgu rengi<input type="text" name="vurgu_renk" value="{{ form.vurgu_renk }}" pattern="#[0-9A-Fa-f]{6}" placeholder="#FFDF00" maxlength="7" autocomplete="off"></label>
+            <label>Kontur (0–14)<input type="number" name="kontur" value="{{ form.kontur }}" min="0" max="14" step="1" inputmode="numeric"></label>
+            <label>Gölge (0–12)<input type="number" name="golge" value="{{ form.golge }}" min="0" max="12" step="1" inputmode="numeric"></label>
+            <label>Boyut (0,7–1,3)<input type="number" name="boyut_carpan" value="{{ form.boyut_carpan }}" min="0.7" max="1.3" step="0.05" inputmode="decimal"></label>
+            <label>Dikey kayma, piksel<input type="number" name="dikey_kayma" value="{{ form.dikey_kayma }}" min="-400" max="400" step="10" inputmode="numeric"></label>
+            <label>Başlangıç, sn<input type="number" name="bas_sn" value="{{ form.bas_sn if form.bas_sn is defined else (y.bas_sn if y.bas_sn is not none else '') }}" min="0" max="180" step="0.1" inputmode="decimal"></label>
+            <label>Bitiş, sn<input type="number" name="bit_sn" value="{{ form.bit_sn if form.bit_sn is defined else (y.bit_sn if y.bit_sn is not none else '') }}" min="0" max="180" step="0.1" inputmode="decimal"></label>
+            <label>Önizleme saniyesi<input type="number" name="saniye" value="{{ form.saniye or '1.5' }}" min="0" max="180" step="0.5" inputmode="decimal"></label>
+          </div>
+        </details>
+        <div class="form-alt">
+          <button type="submit" name="islem" value="yazi_onizle" class="dugme ikincil">{{ simge("goz") }}Kareyi önizle</button>
+          <button type="submit" name="islem" value="yeniden_isle" class="dugme"{% if not degisebilir %} disabled{% endif %}>{{ simge("kaydet") }}Yeni sürümü bas</button>
+          <p class="ara-bilgi">Önizleme tek kare üretir, klibi değiştirmez. “Yeni sürümü bas” klibi yeniden basar; paylaşmadan önce yukarıdaki önizlemeden izle.</p>
+        </div>
+      </form>
+      {% endif %}
+    </section>
+
+    {% if o.surumler %}
+    <section class="blok" aria-labelledby="surum-baslik">
+      <h2 id="surum-baslik">Önceki sürümler</h2>
+      <p class="ara-bilgi">Yeniden basınca eski dosya silinmez, burada durur. Birine dönersen şimdiki de listeye eklenir.</p>
+      <ul class="duz-liste">
+        {% for s in o.surumler %}
+        <li><b class="kimlik">{{ s.sha12 }}</b><span class="metin-soluk">{{ s.boyut|boyut }}{% if s.zaman %} · {{ s.zaman|iso|kisa }}{% endif %}</span>
+          {% if degisebilir %}
+          <form method="post" action="/komixi/klip/{{ o.kimlik }}/islem" data-onay="Klip bu sürüme dönsün mü? Şimdiki sürüm silinmez, listeye eklenir.">
+            <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="islem" value="surum_geri"><input type="hidden" name="sha" value="{{ s.sha12 }}">
+            <button type="submit" class="dugme ikincil kucuk">{{ simge("geri") }}Bu sürüme dön</button>
+          </form>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    <section class="blok" aria-labelledby="diger-baslik">
+      <h2 id="diger-baslik">Diğer işlemler</h2>
+      <div class="islem-satiri">
+        {% if m.onizleme or o.onizleme_url %}{{ islem_dugmesi("onizleme", "Önizlemeyi yenile", "goz") }}{% endif %}
+        {% if o.durum in ("bekliyor", "hazir") and degisebilir %}{{ islem_dugmesi("kaldir", "Bekleyenlerden kaldır", "carpi", "dugme ikincil tehlikeli-cizgi", "Klip bekleyenler listesinden çıkarılsın mı? Dosya silinmez; istersen geri getirebilirsin.") }}{% endif %}
+        {% if o.durum == "elendi" %}{{ islem_dugmesi("kurtar", "Kurtar", "geri", "dugme ikincil", "Elenen klip bekleyenlere alınsın mı? Paylaşırsan jüri kararı senin adına geçersiz sayılır.") }}{% endif %}
+        {% if o.durum == "kaldirildi" %}{{ islem_dugmesi("geri_getir", "Bekleyenlere geri getir", "geri") }}{% endif %}
+      </div>
+      <p class="ara-bilgi">Hiçbir işlem dosya silmez. Yayındaki YouTube videosu panelden değişmez.</p>
+    </section>
+
+    {% if isler %}
+    <section class="blok" aria-labelledby="is-baslik">
+      <h2 id="is-baslik">Bu klibin işleri</h2>
+      <ul class="durum-liste is-liste">{% for i in isler %}{{ is_satiri(i, csrf, o.kimlik) }}{% endfor %}</ul>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{{ pc_durumu(ajan, sira_ozet, kullanim) }}
+<p class="kimlik">{{ o.kimlik }}</p>
+{% endblock %}

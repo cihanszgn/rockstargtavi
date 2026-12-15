@@ -334,3 +334,61 @@ details.ek-alanlar label{display:grid;gap:6px;font-weight:650}
 .islem-bag svg{width:16px;height:16px}
 .gecmis-tablo td:first-child{white-space:nowrap}
 .gecmis-tablo td.islemler:empty{display:none}
+
+/* Faz C: Komixi klip kütüphanesi, klip sayfası, yazı stilleri */
+.kapak.dikey{aspect-ratio:9/16}
+.hizli-suzgec{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}
+.hizli-suzgec a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--cizgi2);border-radius:999px;color:var(--metin);text-decoration:none;font-weight:650;white-space:nowrap;background:var(--yuzey)}
+.hizli-suzgec a[aria-current=true]{background:var(--ana);border-color:var(--ana);color:var(--ana-metin)}
+.hizli-suzgec .sayi{font-size:.8rem;font-variant-numeric:tabular-nums;opacity:.85}
+.klip-oge .oge-govde{gap:4px}
+.klip-bag{color:var(--metin);text-decoration:none}
+.klip-bag:hover{text-decoration:underline}
+.klip-bag::after{content:"";position:absolute;inset:0}
+.klip-oge{position:relative}
+.klip-oge form,.klip-oge .dis-bag{position:relative;z-index:1}
+.pc-durum{display:grid;gap:10px;margin-top:16px}
+.pc-ust{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.pc-ust h2{font-size:1rem}
+.pc-not{color:var(--soluk);font-size:.9rem}
+.pc-sayilar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+@media (min-width:760px){.pc-sayilar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pc-sayilar div{background:var(--yuzey2);border-radius:6px;padding:8px 10px}
+.pc-sayilar dt{color:var(--soluk);font-size:.8rem}
+.pc-sayilar dd{margin:2px 0 0;font-weight:700;font-variant-numeric:tabular-nums}
+.pc-sayilar dd.kotu{color:var(--kotu)}
+.olcek{width:100%;height:10px}
+.is-liste{display:grid;gap:8px;padding:0;margin:8px 0 0;list-style:none}
+.is-liste li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--cizgi)}
+.is-liste li:last-child{border-bottom:0}
+.is-ad{font-weight:650}
+.is-ozet{color:var(--soluk);font-size:.85rem}
+.is-hata{flex:1 1 100%;color:var(--kotu);font-size:.88rem}
+.is-liste form{margin-left:auto}
+.klip-duzen{display:grid;gap:16px}
+.klip-sol,.klip-sag{display:grid;gap:16px;align-content:start;min-width:0}
+.klip-sag>.blok+.blok,.klip-sol>.blok+.blok{margin-top:0}
+@media (min-width:900px){.klip-duzen{grid-template-columns:minmax(260px,360px) minmax(0,1fr);align-items:start}.klip-sol{position:sticky;top:16px}}
+.telefon{display:block;width:100%;max-width:360px;aspect-ratio:9/16;height:auto;margin:0 auto;border-radius:12px;background:#000;object-fit:contain}
+.telefon-bos{display:grid;place-items:center;background:var(--yuzey2);color:var(--soluk);text-align:center;padding:16px}
+.telefon-blok{display:grid;gap:10px;justify-items:center}
+.telefon-blok .ara-bilgi{text-align:center}
+.kare-blok{margin:0;display:grid;gap:8px}
+.paylas-secenek{display:grid;gap:14px;margin-top:10px}
+.paylas-secenek form{display:grid;gap:6px;justify-items:start}
+.paylas-secenek .ipucu{font-size:.85rem;color:var(--soluk)}
+.zamanla-formu label{font-weight:650}
+.zamanla-formu .islem-satiri{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.zamanla-formu input{font:inherit;color:var(--metin);background:var(--yuzey);border:1px solid var(--cizgi2);border-radius:6px;min-height:46px;padding:0 12px;flex:1 1 200px;min-width:0}
+.yazi-formu .form-alt{margin:4px 0 0}
+.stil-liste{display:grid;gap:16px;padding:0;margin:0;list-style:none}
+.stil-kart{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:start}
+@media (min-width:700px){.stil-kart{grid-template-columns:160px minmax(0,1fr)}}
+.stil-kart+.stil-kart{margin-top:0}
+.stil-kart h2{font-size:1.05rem}
+.stil-govde{display:grid;gap:10px;min-width:0}
+.stil-kare{display:block;width:100%;aspect-ratio:9/16;height:auto;border-radius:6px;background:var(--yuzey2);object-fit:cover}
+.stil-kare-bos{display:grid;place-items:center;padding:8px;color:var(--soluk);font-size:.8rem;text-align:center}
+.stil-duzen{grid-column:1/-1;border-top:1px solid var(--cizgi);padding-top:14px}
+.stil-duzen h3{font-size:1rem}
+.form input[type=color]{padding:4px;min-height:46px;cursor:pointer}

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% from "_ortak.html" import simge, rozet_durum, islem_bandi, yazma_uyarisi, geri_al %}
+{% from "_komixi.html" import sekmeler, pc_durumu %}
+{% block baslik %}Yazı stilleri · Komixi{% endblock %}
+{% set csrf = istek.state.csrf %}
+{% set varsayilan = (belge.varsayilan or {}).get("komixi", "") %}
+{% macro kare(k, kimlik, ad) %}
+{% if k and k.durum == "tamam" and k.sonuc.png %}
+<img class="stil-kare" src="/komixi/medya/{{ k.sonuc.png }}" alt="{{ ad }} stiliyle örnek yazı" width="270" height="480" data-kare="{{ kimlik }}">
+{% else %}
+<div class="stil-kare stil-kare-bos" data-kare="{{ kimlik }}"{% if k and k.durum in ("bekliyor", "calisiyor") %} data-is="{{ k.id }}" data-is-durum="{{ k.durum }}"{% endif %}>
+  <p>{% if not k %}Önizleme yok.{% elif k.durum == "hata" %}Kare üretilemedi: {{ k.hata }}{% elif ajan.acik %}Bilgisayar kareyi hazırlıyor…{% else %}Bilgisayar açılınca kare hazırlanır.{% endif %}</p>
+</div>
+{% endif %}
+{% endmacro %}
+{% block icerik %}
+<div class="bas">
+  <h1>Komixi</h1>
+  <p>Kliplerin üstüne basılan yazının görünüşü. Değişiklik yalnız bundan sonra basılan kliplerde kullanılır.</p>
+</div>
+{{ sekmeler("stiller") }}
+{{ islem_bandi(islem, uyari, commit_bag) }}
+{{ yazma_uyarisi(yazma_acik, yazma_neden) }}
+{{ geri_al(geri, csrf, "/komixi/stiller") }}
+{% if hatalar %}
+<div class="hata-kutu" role="alert">{{ simge("carpi") }}<div><b>Kaydedilmedi, şunları düzelt:</b>
+  <ul class="hata-liste">{% for h in hatalar %}<li>{{ h }}</li>{% endfor %}</ul></div></div>
+{% endif %}
+
+<ul class="stil-liste">
+{% for s in belge.stiller if s.kimlik is defined %}
+{% set a = s.aciklama or {} %}
+<li class="blok stil-kart" id="stil-{{ s.kimlik }}">
+  <div class="stil-onizleme">{{ kare(kareler.get(s.kimlik), s.kimlik, s.ad) }}</div>
+  <div class="stil-govde">
+    <div class="oge-ust">
+      <h2>{{ s.kimlik }} · {{ s.ad }}</h2>
+      {% if s.kimlik == varsayilan %}{{ rozet_durum("iyi", "Komixi varsayılanı") }}{% endif %}
+    </div>
+    <dl class="ozellik">
+      <dt>Yazı tipi</dt><dd>{{ (yazi_tipleri|selectattr("kimlik", "equalto", a.yazi_tipi)|map(attribute="ad")|first) or a.yazi_tipi }}</dd>
+      <dt>Kutu</dt><dd>{% if a.kutu == "dolu" %}Dolu, {{ a.kutu_renk }}{% if a.kutu_golge %}, gölgeli{% endif %}{% else %}Yok{% endif %}</dd>
+      <dt>Yazı rengi</dt><dd>{{ a.yazi_renk }}{% if a.vurgu_renk %} · vurgu {{ a.vurgu_renk }}{% endif %}</dd>
+      <dt>Kontur, gölge</dt><dd>{{ a.kontur }} · {{ a.golge }}</dd>
+    </dl>
+    <div class="islem-satiri">
+      {% if duzenle != s.kimlik %}<a class="dugme ikincil" href="/komixi/stiller?duzenle={{ s.kimlik }}#duzen-{{ s.kimlik }}">{{ simge("kaydet") }}Düzenle</a>{% endif %}
+      <form method="post" action="/komixi/stiller/islem">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="kimlik" value="{{ s.kimlik }}"><input type="hidden" name="islem" value="kopyala">
+        <button type="submit" class="dugme ikincil"{% if not yazma_acik %} disabled{% endif %}>{{ simge("paylas") }}Kopyasını yap</button>
+      </form>
+      {% if s.kimlik != varsayilan %}
+      <form method="post" action="/komixi/stiller/islem">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="kimlik" value="{{ s.kimlik }}"><input type="hidden" name="islem" value="varsayilan">
+        <button type="submit" class="dugme ikincil"{% if not yazma_acik %} disabled{% endif %}>{{ simge("tamam") }}Varsayılan yap</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+  {% if duzenle == s.kimlik %}
+  <form method="post" action="/komixi/stiller/islem" class="form stil-duzen" id="duzen-{{ s.kimlik }}" data-canli-onizleme="{{ s.kimlik }}">
+    <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="kimlik" value="{{ s.kimlik }}"><input type="hidden" name="islem" value="duzenle">
+    <h3>{{ s.kimlik }} stilini düzenle</h3>
+    <div class="alanlar-sik alanlar">
+      <label>Ad<input type="text" name="ad" value="{{ s.ad }}" maxlength="40" required></label>
+      <label>Yazı tipi
+        <select name="yazi_tipi">{% for t in yazi_tipleri %}<option value="{{ t.kimlik }}"{% if t.kimlik == a.yazi_tipi %} selected{% endif %}>{{ t.ad }}</option>{% endfor %}</select>
+      </label>
+      <label>Yazı rengi<input type="color" name="yazi_renk" value="{{ (a.yazi_renk or '#FFFFFF')|lower }}"></label>
+      <label>Kutu rengi<input type="color" name="kutu_renk" value="{{ (a.kutu_renk or '#000000')|lower }}"></label>
+      <label>Vurgu rengi<input type="text" name="vurgu_renk" value="{{ a.vurgu_renk }}" pattern="#[0-9A-Fa-f]{6}" placeholder="Boş: yok" maxlength="7" autocomplete="off"></label>
+      <label>Çerçeve rengi<input type="text" name="cerceve_renk" value="{{ a.cerceve_renk }}" pattern="#[0-9A-Fa-f]{6}" placeholder="Boş: yok" maxlength="7" autocomplete="off"></label>
+      <label>Kutu saydamlığı (0–255)<input type="number" name="kutu_opaklik" value="{{ a.kutu_opaklik }}" min="0" max="255" step="5" inputmode="numeric"></label>
+      <label>Kontur (0–16)<input type="number" name="kontur" value="{{ a.kontur }}" min="0" max="16" step="1" inputmode="numeric"></label>
+      <label>Gölge (0–16)<input type="number" name="golge" value="{{ a.golge }}" min="0" max="16" step="1" inputmode="numeric"></label>
+    </div>
+    <label class="anahtar"><input type="checkbox" name="kutu" value="dolu"{% if a.kutu == "dolu" %} checked{% endif %}><span class="anahtar-iz"></span>Yazının arkasında kutu olsun</label>
+    <label class="anahtar"><input type="checkbox" name="kutu_golge" value="1"{% if a.kutu_golge %} checked{% endif %}><span class="anahtar-iz"></span>Kutunun gölgesi olsun</label>
+    <p class="ipucu" data-canli-durum aria-live="polite">Bir değeri değiştirince bilgisayar yukarıdaki kareyi yeniden çizer (bilgisayar açıksa birkaç saniye).</p>
+    <div class="form-alt">
+      <button type="submit" class="dugme"{% if not yazma_acik %} disabled{% endif %}>{{ simge("kaydet") }}Kaydet</button>
+      <a class="dugme ikincil" href="/komixi/stiller#stil-{{ s.kimlik }}">Vazgeç</a>
+    </div>
+  </form>
+  {% endif %}
+</li>
+{% endfor %}
+</ul>
+
+<section class="blok" aria-labelledby="font-baslik">
+  <h2 id="font-baslik">Yazı tipleri ve lisansları</h2>
+  <p class="ara-bilgi">Yalnız lisansı kayıtlı yazı tipleri seçilebilir. Lisans metni depoda yazı tipinin yanında durur.</p>
+  <table class="tablo">
+    <thead><tr><th scope="col">Yazı tipi</th><th scope="col">Lisans</th><th scope="col">Lisans dosyası</th></tr></thead>
+    <tbody>{% for t in yazi_tipleri %}<tr><td>{{ t.ad }}</td><td>{{ t.lisans }}</td><td class="kimlik">{{ t.lisans_dosyasi }}</td></tr>{% endfor %}</tbody>
+  </table>
+</section>
+{{ pc_durumu(ajan, sira_ozet, kullanim) }}
+{% endblock %}

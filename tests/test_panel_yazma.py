@@ -40,7 +40,8 @@ def git(depo, *arg):
 
 def _depo_kur(tmp_path):
     tohum = ornek_depo(tmp_path / "tohum")
-    for d in (dogrula.AYAR, dogrula.KAYNAK):            # gerçek ayar ve kaynak dosyaları (LF)
+    for d in (dogrula.AYAR, dogrula.KAYNAK, dogrula.STIL):   # gerçek ayar, kaynak ve stil dosyaları (LF)
+        (tohum / d).parent.mkdir(parents=True, exist_ok=True)
         (tohum / d).write_bytes((ROOT / d).read_bytes().replace(b"\r\n", b"\n"))
     yaz(tohum / "data" / "icerik.json", [{"id": OGE, "baslik": "Deneme yaması", "tarih": "2026-12-15",
                                            "tur": "haber", "ozet": "Deneme"}])

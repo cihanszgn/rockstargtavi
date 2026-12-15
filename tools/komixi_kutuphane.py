@@ -93,7 +93,8 @@ def oge_ozeti(o: dict, manifest: dict, simdi: float | None = None) -> dict:
     dikey = gen > 0 and yuk > gen
     uretim = os.stat(o["mp4"]).st_mtime
     yan = kyn.yan_kayit_oku(o["mp4"])
-    temiz_neden = "" if yan else (kyn.temiz_uret_uygun(paket) or "eski klip: temiz kesim üretilebilir (bilgisayarda)")
+    engel = None if yan else kyn.temiz_uret_uygun(paket)
+    temiz_neden = "" if yan else (engel or "Yazısız kesim henüz yok; bilgisayar kaynaktan üretebilir.")
     etiket, sinif = ky.durum_metni(o, manifest)
     yt = kayit.get("youtube") if isinstance(kayit.get("youtube"), str) and kayit["youtube"].startswith("https://") else ""
     red = kayit.get("otomatik_red")
@@ -139,7 +140,7 @@ def oge_ozeti(o: dict, manifest: dict, simdi: float | None = None) -> dict:
         "juri_puani": _juri_puani(paket, kayit),
         "durum": durum, "durum_ad": DURUM_AD[durum], "neden": neden, "onay_durumu": etiket,
         "kurtarildi": kurtar,
-        "temiz": bool(yan), "temiz_neden": temiz_neden,
+        "temiz": bool(yan), "temiz_neden": temiz_neden, "temiz_uretilebilir": not yan and not engel,
         "yazi": {"metin": aciklama.get("metin") or "", "stil": aciklama.get("stil") or "",
                  "bas_sn": aciklama.get("bas_sn"), "bit_sn": aciklama.get("bit_sn")} if yan else None,
         "youtube_url": yt, "onizleme_url": onizleme_url,

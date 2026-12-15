@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% from "_ortak.html" import simge, sayfalar, islem_bandi, yazma_uyarisi %}
+{% from "_komixi.html" import sekmeler, pc_durumu, klip_rozet, poster, is_satiri %}
+{% block baslik %}Klip kütüphanesi · Komixi{% endblock %}
+{% block icerik %}
+<div class="bas">
+  <h1>Komixi</h1>
+  <p>Hattın ürettiği bütün klipler. Bir klibi aç: başlığını ve video üstü yazısını düzenle, telefonda nasıl görüneceğine bak, hazırsa paylaş.</p>
+</div>
+{{ sekmeler("kutuphane") }}
+{{ islem_bandi(islem, uyari, commit_bag) }}
+{{ yazma_uyarisi(yazma_acik, yazma_neden) }}
+{{ pc_durumu(ajan, sira_ozet, kullanim) }}
+
+{% if not kut %}
+<p class="bos">Kütüphane henüz gelmedi. Bilgisayar açılıp klip ajanı çalışınca birkaç dakika içinde dolar.</p>
+{% else %}
+<nav class="hizli-suzgec" aria-label="Duruma göre">
+  <a href="{{ bag(durum='', sayfa=None) }}"{% if not secim.durum %} aria-current="true"{% endif %}>Hepsi <span class="sayi">{{ toplam }}</span></a>
+  {% for kod in ["bekliyor", "hazir", "yayinda", "elendi", "kaldirildi"] %}
+  <a href="{{ bag(durum=kod, sayfa=None) }}"{% if secim.durum == kod %} aria-current="true"{% endif %}>{{ DURUM_AD[kod] }} <span class="sayi">{{ sayim.get(kod, 0) }}</span></a>
+  {% endfor %}
+</nav>
+
+<form class="suzgec" method="get" role="search" data-otomatik-gonder>
+  <label class="ara-alan">Ara
+    <input type="search" name="ara" value="{{ secim.ara }}" placeholder="Başlık, yayıncı, oyun, etiket ya da eleme nedeni" maxlength="100" autocomplete="off">
+  </label>
+  <label>Durum
+    <select name="durum">
+      <option value="">Hepsi</option>
+      {% for kod, ad in DURUM_AD.items() %}<option value="{{ kod }}"{% if secim.durum == kod %} selected{% endif %}>{{ ad }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Yayıncı
+    <select name="yayinci">
+      <option value="">Hepsi</option>
+      {% for y in yayincilar %}<option value="{{ y }}"{% if secim.yayinci == y %} selected{% endif %}>{{ y }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Sırala
+    <select name="sirala">
+      {% for kod, ad in SIRALAR.items() %}<option value="{{ kod }}"{% if secim.sirala == kod %} selected{% endif %}>{{ ad }}</option>{% endfor %}
+    </select>
+  </label>
+  <div class="suzgec-dugmeler">
+    <button class="dugme" type="submit">{{ simge("ara") }}Uygula</button>
+    {% if filtreli %}<a class="dugme ikincil" href="/komixi/kutuphane">Süzgeci temizle</a>{% endif %}
+  </div>
+</form>
+<p class="sonuc" aria-live="polite" role="status">{% if filtreli %}{{ toplam }} klipten {{ eslesen }} tanesi eşleşti.{% else %}{{ toplam }} klip.{% endif %}{% if kut.olusturma %} Bilgisayardan son eşitleme: {{ kut.olusturma|iso|kisa }}.{% endif %}</p>
+{% if silme_sayi %}
+<div class="bilgi-kutu" role="note">{{ simge("saat") }}<div><b>{{ silme_sayi }} klip saklama süresini doldurdu.</b><p>Bekleyen klipler 14 gün, yayındakilerin dosyası 30 gün tutulur. Süresi dolanlar yalnız silme önerisi olarak işaretlenir; hiçbir dosya kendiliğinden silinmez.</p></div></div>
+{% endif %}
+
+{% if liste %}
+<ul class="liste">
+  {% for o in liste %}
+  <li class="oge klip-oge">
+    <a class="kapak-kutu" href="/komixi/klip/{{ o.kimlik }}" tabindex="-1" aria-hidden="true">
+      {{ poster(o) }}
+      {% if o.sure_sn %}<span class="rozet">{{ o.sure_sn|sure }}</span>{% endif %}
+    </a>
+    <div class="oge-govde">
+      <div class="oge-ust">
+        {{ klip_rozet(o) }}
+        {% if not o.temiz %}<span class="rozet">{{ simge("uyari") }}Yalnız yazılı sürüm var</span>{% endif %}
+        {% if o.kurtarildi %}<span class="rozet uyari">{{ simge("geri") }}Kurtarıldı</span>{% endif %}
+        {% if o.silme_onerisi %}<span class="rozet">{{ simge("saat") }}Silme önerisi</span>{% endif %}
+        {% if o.juri_puani %}<span class="rozet">Jüri {{ "%.1f"|format(o.juri_puani)|replace(".", ",") }}</span>{% endif %}
+      </div>
+      <h3><a class="klip-bag" href="/komixi/klip/{{ o.kimlik }}">{{ o.baslik|kirp(140) if o.baslik else "Başlıksız klip" }}</a></h3>
+      <p class="zaman">{{ o.yayinci or "Yayıncı bilinmiyor" }}{% if o.oyun %} · {{ o.oyun }}{% endif %}{% if o.uretim %} · <time datetime="{{ o.uretim }}">{{ o.uretim|iso|kisa }}</time>{% endif %}</p>
+      {% if o.durum == "elendi" and o.neden %}<p class="metin metin-soluk">{{ o.neden }}</p>{% endif %}
+      <div class="oge-alt">
+        {% if o.youtube_url %}<a class="dis-bag" href="{{ o.youtube_url }}" target="_blank" rel="noopener noreferrer">YouTube'da aç{{ simge("dis") }}</a>{% endif %}
+        <span class="kimlik">{{ o.kimlik }}</span>
+      </div>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{{ sayfalar(sayfa, toplam_sayfa, bag) }}
+{% else %}
+<p class="bos">Bu süzgeçle eşleşen klip yok. <a href="/komixi/kutuphane">Süzgeci temizle</a></p>
+{% endif %}
+{% endif %}
+
+{% if isler %}
+<details class="bolum blok ek-alanlar is-ozet">
+  <summary><h2>Son işler</h2></summary>
+  <ul class="durum-liste is-liste">{% for i in isler %}{{ is_satiri(i, istek.state.csrf) }}{% endfor %}</ul>
+</details>
+{% endif %}
+{% endblock %}

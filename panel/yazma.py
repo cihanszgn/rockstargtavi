@@ -25,7 +25,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, RedirectResponse
 
 from . import app as A
-from . import auth, denetim, dogrula, jsonmetin, settings_tr
+from . import auth, denetim, dogrula, jsonmetin, komixi_c, settings_tr
 from .yazici_istemci import yeni_istek
 
 GITHUB_COMMIT = "https://github.com/cihanszgn/rockstargtavi/commit/"
@@ -208,9 +208,14 @@ async def onay(request: Request):
     if o["komut"] is not None:
         o["komut"] = {**o["komut"]}
         an = datetime.now(timezone.utc)
-        o["komut"].update(olusturma=dogrula.iso(an), son=dogrula.iso(an + dogrula.KOMUT_SURESI), kim=_kim(request))
+        son = komixi_c.komut_son(o["komut"], an) if o["komut"].get("tur") == "komixi_paylas" else an + dogrula.KOMUT_SURESI
+        o["komut"].update(olusturma=dogrula.iso(an), son=dogrula.iso(son), kim=_kim(request))
     sonuc = await _yaz(request, dosya=o["dosya"], eylem=o["eylem"], ozet=o["ozet"], mesaj=o["mesaj"],
                        yamalar=o["yamalar"], komut=o["komut"], istek_id=(o["komut"] or {}).get("id", ""))
+    if o["komut"] is not None and o["komut"].get("tur") == "komixi_paylas":
+        # Bilgisayar klibi son kez denetleyip medyayı koysun ve manifesti göndersin (kapalıysa açılınca).
+        await run_in_threadpool(komixi_c.paylasim_onaylandi, p, o["komut"], _kim(request), sonuc)
+        await p.komixi.uyar()
     return _yonlendir(o["geri"], sonuc)
 
 

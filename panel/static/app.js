@@ -43,4 +43,76 @@
     var btn = form.querySelector("button[type=submit]");
     if (btn) setTimeout(function () { btn.disabled = true; btn.setAttribute("aria-busy", "true"); }, 0);
   });
+  // Komixi: bilgisayarda bekleyen/çalışan işi yokla; bitince sayfayı yenile (iş sonucu sunucuda yazılı).
+  var bekleyen = document.querySelectorAll("[data-is]");
+  if (bekleyen.length && window.fetch) {
+    var kimlikler = [];
+    bekleyen.forEach(function (el) { var k = el.getAttribute("data-is"); if (k && kimlikler.indexOf(k) < 0) kimlikler.push(k); });
+    var tur = 0;
+    var yokla = function () {
+      tur += 1;
+      Promise.all(kimlikler.map(function (k) {
+        return fetch("/api/komixi/is/" + encodeURIComponent(k), { credentials: "same-origin", cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      })).then(function (sonuclar) {
+        var bitti = sonuclar.some(function (s) { return s && (s.durum === "tamam" || s.durum === "hata" || s.durum === "iptal"); });
+        if (bitti && !document.querySelector("form [data-degisti]")) { location.reload(); return; }
+        if (tur < 120) setTimeout(yokla, tur < 20 ? 3000 : 10000);
+      });
+    };
+    setTimeout(yokla, 3000);
+  }
+  // Stil düzenleme: değer değişince (bekleyerek) bilgisayardan tek önizleme karesi iste.
+  var canli = document.querySelector("form[data-canli-onizleme]");
+  if (canli && window.fetch) {
+    var kimlik = canli.getAttribute("data-canli-onizleme");
+    var durumYazi = canli.querySelector("[data-canli-durum]");
+    var kareYeri = document.querySelector("[data-kare='" + kimlik + "']");
+    var csrf = (canli.querySelector("input[name=csrf]") || {}).value || "";
+    var zamanlayici = null, istekNo = 0;
+    var yazDurum = function (m) { if (durumYazi) durumYazi.textContent = m; };
+    var kareGoster = function (png) {
+      if (!kareYeri) return;
+      var img = document.createElement("img");
+      img.className = "stil-kare"; img.width = 270; img.height = 480;
+      img.alt = "Kaydedilmemiş stil önizlemesi"; img.src = "/komixi/medya/" + png;
+      img.setAttribute("data-kare", kimlik);
+      kareYeri.replaceWith(img); kareYeri = img;
+    };
+    var bekle = function (isKimlik, no, deneme) {
+      if (no !== istekNo) return;
+      fetch("/api/komixi/is/" + encodeURIComponent(isKimlik), { credentials: "same-origin", cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (s) {
+          if (no !== istekNo || !s) return;
+          if (s.durum === "tamam" && s.sonuc && s.sonuc.png) { kareGoster(s.sonuc.png); yazDurum("Önizleme güncel. Beğendiysen Kaydet'e bas."); }
+          else if (s.durum === "hata") yazDurum("Kare üretilemedi: " + (s.hata || "bilinmeyen hata"));
+          else if (deneme < 60) setTimeout(function () { bekle(isKimlik, no, deneme + 1); }, 2000);
+          else yazDurum("Bilgisayar yanıt vermedi; kare sırada bekliyor.");
+        }).catch(function () { yazDurum("Bağlantı kesildi; sayfayı yenileyip yeniden dene."); });
+    };
+    var iste = function () {
+      if (!canli.checkValidity()) { yazDurum("Önce kırmızı alanları düzelt."); return; }
+      var veri = { kimlik: kimlik };
+      new FormData(canli).forEach(function (v, k) { if (k !== "csrf" && k !== "islem") veri[k] = String(v); });
+      var no = ++istekNo;
+      yazDurum("Önizleme isteniyor…");
+      fetch("/api/komixi/kare", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json", "x-csrf-token": csrf }, body: JSON.stringify(veri) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (c) {
+          if (no !== istekNo) return;
+          if (!c.ok || c.j.durum !== "tamam") { yazDurum(c.j.mesaj || "Önizleme istenemedi."); return; }
+          var s = c.j.is;
+          if (s.durum === "tamam" && s.sonuc && s.sonuc.png) { kareGoster(s.sonuc.png); yazDurum("Önizleme güncel. Beğendiysen Kaydet'e bas."); return; }
+          yazDurum(c.j.pc_acik ? "Bilgisayar kareyi çiziyor…" : "Bilgisayar kapalı: kare, bilgisayar açılınca çizilir.");
+          if (c.j.pc_acik) bekle(s.id, no, 0);
+        }).catch(function () { yazDurum("Bağlantı kesildi; sayfayı yenileyip yeniden dene."); });
+    };
+    var degisti = function (e) {
+      if (e.target && e.target.name) e.target.setAttribute("data-degisti", "1");
+      clearTimeout(zamanlayici); zamanlayici = setTimeout(iste, 700);
+    };
+    canli.addEventListener("input", degisti);
+    canli.addEventListener("change", degisti);
+  }
 })();

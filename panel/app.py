@@ -33,7 +33,7 @@ from starlette.responses import HTMLResponse, JSONResponse, RedirectResponse, Re
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from . import auth, data_loader as dl, denetim, kuyruk, repo, settings_tr, thumbs, yazici_istemci
+from . import auth, data_loader as dl, denetim, komixi_c, kuyruk, repo, settings_tr, thumbs, yazici_istemci
 
 BURASI = Path(__file__).resolve().parent
 CEREZ = "panel_oturum"
@@ -52,7 +52,7 @@ SONUC_AD = {"success": ("Başarılı", "iyi"), "failure": ("Hata", "kotu"), "can
             None: ("Sürüyor", "notr"), "": ("Sürüyor", "notr")}
 
 CSP = ("default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; "
-       "connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'")
+       "media-src 'self' https://medya.ctrl-agame.com; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'")
 
 
 # ======================================================================= durum
@@ -79,6 +79,7 @@ class Panel:
         self._sira_zaman = 0.0
         self.yt_olcum_yol = veri / "yt-olcum.json"
         self.yt_olcum: dict[str, dict] = self._yt_olcum_oku()
+        self.komixi = komixi_c.Merkez(veri / "komixi", os.environ.get("KOMIXI_AJAN_OZET", ""))
 
     @property
     def kok(self) -> Path:
@@ -232,6 +233,17 @@ def _kirp(metin: str, n: int = 220) -> str:
     return kes.rstrip(" ,.;:-") + "…"
 
 
+def _iso_dt(s):
+    """'2026-12-14T20:40:04Z' -> datetime (UTC); bozuksa None."""
+    if isinstance(s, datetime):
+        return s
+    try:
+        d = datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+
+
 def _kisa(d) -> str:
     """'15 Ara 2026, 13:00' -> '15 Ara, 13:00' (yıl olmadan)."""
     if not d:
@@ -245,7 +257,7 @@ GUN_KISA = ("Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz")
 sablon = Environment(loader=FileSystemLoader(BURASI / "templates"), autoescape=select_autoescape(["html"]),
                      trim_blocks=True, lstrip_blocks=True)
 sablon.filters.update({"sayi": _sayi, "tr": dl.tr_zaman, "sure": _sure, "boyut": _boyut, "alan": _alan,
-                       "kirp": _kirp, "gun_kisa": lambda d: GUN_KISA[d.weekday()], "kisa": _kisa, "kapak": lambda u: f"/kapak/{thumbs.anahtar(u)}" if u and thumbs.izinli(u) else ""})
+                       "kirp": _kirp, "iso": _iso_dt, "gun_kisa": lambda d: GUN_KISA[d.weekday()], "kisa": _kisa, "kapak": lambda u: f"/kapak/{thumbs.anahtar(u)}" if u and thumbs.izinli(u) else ""})
 
 sablon.globals.update({"KLIP_DURUM": dl.KLIP_DURUM_AD, "HESAP_AD": dl.HESAP_AD, "TUR_AD": dl.TUR_AD})
 
@@ -526,7 +538,9 @@ async def komixi(request: Request):
     q = request.query_params
     bolum = q.get("bolum", "kanal")
     bolum = bolum if bolum in ("kanal", "klipler") else "kanal"
-    baglam: dict = {"aktif": "komixi", "bolum": bolum}
+    baglam: dict = {"aktif": "komixi", "bolum": bolum, "kutuphane_var": p.komixi.kutuphane() is not None}
+    if bolum == "klipler" and baglam["kutuphane_var"]:
+        return RedirectResponse("/komixi/kutuphane", status_code=303)   # Faz C: bilgisayardaki tam kütüphane
     if bolum == "kanal":
         gonderiler = [g for g in p.veri.gonderiler if g.marka == "komixi"]
         say = {"public": 0, "private": 0, "unlisted": 0, "yok": 0}
@@ -688,7 +702,7 @@ class GuvenlikBasliklari:
                     (b"permissions-policy", b"camera=(), microphone=(), geolocation=(), payment=(), usb=()"),
                     (b"strict-transport-security", b"max-age=31536000"),
                 ]
-                if not yol.startswith(("/static/", "/kapak/")):
+                if not yol.startswith(("/static/", "/kapak/", "/komixi/medya/")):
                     h.append((b"cache-control", b"no-store"))
                 mesaj = {**mesaj, "headers": h}
             await send(mesaj)
@@ -754,6 +768,7 @@ def uygulama(panel: Panel | None = None) -> Starlette:
         Route("/api/history", y.api_history),
         Route("/api/history/{kimlik}/revert", y.api_history_revert, methods=["POST"]),
         Route("/yoklama", saglik_yoklama),
+        *komixi_c.rotalar(girisli),
         Mount("/static", StaticFiles(directory=BURASI / "static"), name="static"),
     ]
     app = Starlette(routes=rotalar, lifespan=omur,

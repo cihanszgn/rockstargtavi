@@ -1,15 +1,13 @@
 {% extends "base.html" %}
 {% from "_ortak.html" import simge, gonderi, sayfalar, rozet_durum %}
+{% from "_komixi.html" import sekmeler %}
 {% block baslik %}Komixi{% endblock %}
 {% block icerik %}
 <div class="bas">
   <h1>Komixi</h1>
   <p>Klip kanalındaki bütün videolar (gizliler dahil) ve klip hattındaki adayların durumu.</p>
 </div>
-<nav class="sekmeler" aria-label="Bölümler">
-  <a href="/komixi"{% if bolum == "kanal" %} aria-current="page"{% endif %}>Kanal videoları</a>
-  <a href="/komixi?bolum=klipler"{% if bolum == "klipler" %} aria-current="page"{% endif %}>Klipler</a>
-</nav>
+{{ sekmeler(bolum, kutuphane_var) }}
 
 {% if bolum == "kanal" %}
   {% if not kanal_var %}
