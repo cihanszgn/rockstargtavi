@@ -2118,6 +2118,41 @@ def _neon_kirpma_uygula(
     }
 
 
+def _neon_oy_saat_esle(inceleme: dict, eski_bas: float, eski_sure: float, yeni_bas: float, yeni_sure: float) -> None:
+    """Heyet-1 F1: move the Neon vote with the transcript when audio alignment moves the cut.
+
+    Same affine map as klip_kurgu.dokum_saat_esle (t -> yeni_bas + (t - eski_bas) * yeni_sure / eski_sure), applied
+    to every time the vote carries: absolute kurulum_sn/espri_sn, the clip-relative *_goreli_sn, the clip-relative
+    gorsel_olaylar[].sn (vote and review copy) and `aralik`. Without this the vote stays on the plan clock while
+    the sentences move to the aligned clock, and the final-file check rejects a valid speech clip.
+    """
+    if not isinstance(inceleme, dict) or eski_sure <= 0:
+        return
+    import klip_juri as _kj
+    olcek = yeni_sure / eski_sure
+
+    def _olaylar(liste):
+        if not isinstance(liste, list):
+            return liste
+        return [{**o, 'sn': round(float(o['sn']) * olcek, 3)} if isinstance(o, dict) and _kj.sonlu(o.get('sn')) else o
+                for o in liste]
+
+    oy = inceleme.get('juri_oyu')
+    if isinstance(oy, dict):
+        yeni = dict(oy)
+        for ad in ('kurulum', 'espri'):
+            if _kj.sonlu(oy.get(f'{ad}_sn')):
+                yeni[f'{ad}_sn'] = round(yeni_bas + (float(oy[f'{ad}_sn']) - eski_bas) * olcek, 3)
+            if _kj.sonlu(oy.get(f'{ad}_goreli_sn')):
+                yeni[f'{ad}_goreli_sn'] = round(float(oy[f'{ad}_goreli_sn']) * olcek, 3)
+        if 'gorsel_olaylar' in oy:
+            yeni['gorsel_olaylar'] = _olaylar(oy['gorsel_olaylar'])
+        inceleme['juri_oyu'] = yeni
+    if 'gorsel_olaylar' in inceleme:
+        inceleme['gorsel_olaylar'] = _olaylar(inceleme['gorsel_olaylar'])
+    inceleme['aralik'] = [round(yeni_bas, 3), round(yeni_bas + yeni_sure, 3)]
+
+
 def _gorsel_kanitli_mi(klip: dict, bas: float, sure: float, ayar: dict | None) -> bool:
     """True when the Neon jury evidence on [bas, bas+sure] is the no-speech visual path (kanit_turu='gorsel')."""
     inc = klip.get('neon_inceleme')
@@ -2153,15 +2188,24 @@ def _son_dosya_dogrula(klip: dict, bas: float, sure: float, ayar: dict | None,
     araliklar = (kurgu or {}).get('korunan_araliklar') or None
     dsure = float(dosya_sure_sn) if _kj.sonlu(dosya_sure_sn) else float(sure)
     tol = 0.05
+    # Heyet-1 F11: the vote is validated on the 3-decimal range above, the cut start can carry 4 decimals
+    # (audio alignment). Measure evidence from the same rounded start, so a setup at 0 s is not read as
+    # "cut by kurgu" because of a sub-millisecond negative offset.
+    bas_r = round(bas, 3)
 
     def _esle(goreli: float):
+        if -tol <= goreli < 0:
+            goreli = 0.0
         return klip_kurgu.zaman_cevir(goreli, araliklar) if araliklar else goreli
 
     eslenen: dict = {}
     if kanitli:
         if son_dog.get('kanit_turu') == 'gorsel':
+            # Heyet-1 F10: only events the validator itself accepts as visual evidence count here (inside the
+            # range, described, no speech within +-2 s) - the same filter as the speech branch gets from oy_dogrula.
+            cumleler = klip.get('dokum_cumleleri') or []
             olay_sn = [float(o['sn']) for o in (son_oy.get('gorsel_olaylar') or [])
-                       if isinstance(o, dict) and _kj.sonlu(o.get('sn'))]
+                       if _kj._gecerli_gorsel_olay_var([o], bas_r, float(sure), cumleler, 2.0)]
             gecen = [t for t in (_esle(x) for x in olay_sn) if t is not None and 0 <= t <= dsure + tol]
             eslenen['gorsel_olaylar_sn'] = [round(t, 3) for t in gecen]
             if not gecen:
@@ -2171,11 +2215,11 @@ def _son_dosya_dogrula(klip: dict, bas: float, sure: float, ayar: dict | None,
                 if _kj.sonlu(son_dog.get(f'{ad}_sn')):
                     return float(son_dog[f'{ad}_sn'])
                 if _kj.sonlu(son_oy.get(f'{ad}_goreli_sn')):
-                    return bas + float(son_oy[f'{ad}_goreli_sn'])
+                    return bas_r + float(son_oy[f'{ad}_goreli_sn'])
                 return None
             for ad in ('kurulum', 'espri'):
                 m = _mutlak(ad)
-                t = _esle(m - bas) if m is not None else None
+                t = _esle(m - bas_r) if m is not None else None
                 eslenen[f'{ad}_dosya_sn'] = None if t is None else round(t, 3)
                 if m is None or t is None:
                     kanitli, neden = False, f'{ad}_kurguda_kesildi' if m is not None else f'{ad}_zamani_yok'
@@ -2247,6 +2291,7 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
             ayar_k, kamera_bilgisi = kamera_karari(vod, ayar or {}, ff, kaynak, bas-origin if yerel else bas, sure, yerel)
         import buyuk_model as _bm
         buyuk_mod = _bm.komixi_etkin_mi() and not (ayar or {}).get('_oyun_sor')
+        kirpma_ertelendi = False
         if buyuk_mod:
             # Büyük model modu: önce yazısız temiz ham kesim üret, Neon 1 çağrıda video+ses izlesin,
             # sonra doğrulanmış oyun + kısa açıklama + başlık ile nihai dosya tek seferde basılsın.
@@ -2272,9 +2317,16 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
                 klip['konusma_baslik'] = inceleme['baslik']
             klip['konusma_kaynak_denetimi'] = inceleme['konusma_kaynak_denetimi']
             klip['sosyal_kaynak_denetimi'] = inceleme['sosyal_kaynak_denetimi']
-            # Neon kırpma önerisini kurulumu koruyarak uygula ve kırpılmış aralıkta oy_dogrula yeniden çalıştır.
-            bas, sure, kirpma_raporu = _neon_kirpma_uygula(klip, inceleme, bas, sure, float(vod['sure_sn']), ayar)
-            inceleme['kirpma_uygulama'] = kirpma_raporu
+            if klip.get('konusma_ses_referansi'):
+                # Heyet-1 F1: the audio alignment below targets the untrimmed plan start and rewrites the
+                # transcript clock. Trimming first made alignment undo/distort the trim and left the vote on
+                # another clock than the sentences -> trim only after alignment, on the aligned clock.
+                kirpma_ertelendi = True
+                inceleme['kirpma_uygulama'] = {'uygulandi': False, 'neden': 'ses_hizasi_bekleniyor'}
+            else:
+                # Neon kırpma önerisini kurulumu koruyarak uygula ve kırpılmış aralıkta oy_dogrula yeniden çalıştır.
+                bas, sure, kirpma_raporu = _neon_kirpma_uygula(klip, inceleme, bas, sure, float(vod['sure_sn']), ayar)
+                inceleme['kirpma_uygulama'] = kirpma_raporu
         else:
             # (A) oyun adı doğrulaması ve (B) dökümsüz klibin kendi sesinden metin: kesimden önce (yazı videoya yanar).
             vod = klip_zenginlestir(vod, klip, ayar, ff, kaynak, bas-origin if yerel else bas, sure, yerel, tmp_yol)
@@ -2288,7 +2340,8 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
             aciklama_katmani(aciklama, metinler).save(tmp_yol / 'katman.png')
             katman = 'katman.png'
         aligned = False
-        for attempt in range(4):
+
+        def _kes():
             if bas < 0 or bas+sure > vod['sure_sn']+.01:
                 raise KlipHatasi('ses hizası düzeltmesi videonun dışına taşıyor')
             if bolumler:
@@ -2304,6 +2357,9 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
             temp_info = klip_dogrula(ff, gecici)
             if abs(temp_info['sure_sn']-sure) > .15:
                 raise KlipHatasi(f"yarım klip reddedildi: {temp_info['sure_sn']}/{sure:.3f} sn")
+
+        for attempt in range(4):
+            _kes()
             ref = klip.get('konusma_ses_referansi')
             if not ref:
                 aligned = True
@@ -2356,6 +2412,16 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
             klip['konusma_plan_araligi'] = klip.get('konusma_plan_araligi', [plan_bas, plan_bas+plan_sure])
             klip['klip_baslangic_sn'], klip['klip_bitis_sn'] = round(bas,3), round(bas+sure,3)
             klip['sure_sn'] = round(sure,3)
+        hiza_kaydirma = round(bas-plan_bas, 4)
+        if kirpma_ertelendi:
+            # Heyet-1 F1: vote, transcript and cut now share the aligned source clock; trim there and render once more.
+            _neon_oy_saat_esle(inceleme, plan_bas, plan_sure, bas, sure)
+            bas, sure, kirpma_raporu = _neon_kirpma_uygula(klip, inceleme, bas, sure, float(vod['sure_sn']), ayar)
+            inceleme['kirpma_uygulama'] = kirpma_raporu
+            if kirpma_raporu.get('uygulandi'):
+                if araliklar_orter(bas, bas+sure, klip.get('_engelli')):
+                    raise KlipHatasi('kırpılmış klip daha önce kesilmiş aralıkla örtüşüyor')
+                _kes()
         kurgu = None
         try:
             layout = yerlesim(ayar_k, aciklama=aciklama)
@@ -2384,7 +2450,7 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
     if kurgu:
         bilgi['kurgu'] = kurgu
     if hizalar:
-        bilgi['ses_hizasi'] = {'denemeler': hizalar, 'kaydirma_sn': round(bas-plan_bas,4)}
+        bilgi['ses_hizasi'] = {'denemeler': hizalar, 'kaydirma_sn': hiza_kaydirma}
     if youtube_indirme:
         bilgi['youtube_indirme'] = youtube_indirme
     if kamera_bilgisi:
@@ -2590,6 +2656,14 @@ def kes_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict | N
                 for anahtar in ('oyun_dogrulama', 'ses_yargisi'):
                     if isinstance(eski.get(anahtar), dict):
                         klip[anahtar] = eski[anahtar]
+                if isinstance(eski.get('neon_inceleme'), dict):
+                    # Heyet-1 F6: the mp4 is not re-cut, so its big-model review (incl. son_dosya_dogrulama), the
+                    # audio flag and the transcript on the same clock as the stored vote stay with the package.
+                    klip['neon_inceleme'] = eski['neon_inceleme']
+                    klip['degraded_no_audio'] = bool(eski.get('degraded_no_audio'))
+                    for anahtar in ('dokum_cumleleri', 'dokum_kelimeleri'):
+                        if isinstance(eski.get(anahtar), list):
+                            klip[anahtar] = eski[anahtar]
                 paket.write_text(json.dumps(paket_json(vod, klip, mp4, bilgi, vayar),
                                              ensure_ascii=False, indent=2), encoding='utf-8')
             uretilen.append(mp4)
@@ -3260,6 +3334,18 @@ def paketten_uret(paket_yolu: pathlib.Path, ayar: dict, dizin: pathlib.Path, yed
     if kaydirildi:
         d['klip_baslangic_sn'], d['klip_bitis_sn'] = bas, bit
         d['vod_zaman_damgali_url'], d['vod_zaman_damgali_url_dogrulandi'] = zaman_damgali_baglanti(vod, bas)
+    if isinstance(klip.get('neon_inceleme'), dict):
+        # Heyet-1 F6: this re-cut was reviewed again (big-model mode) -> the package must carry THIS file's
+        # review, final-file check and audio flag, and the range Neon's trim actually produced.
+        d['neon_inceleme'] = klip['neon_inceleme']
+        if klip.get('degraded_no_audio'):
+            d['degraded_no_audio'] = True
+        else:
+            d.pop('degraded_no_audio', None)
+        kesilen = (klip['klip_baslangic_sn'], klip['klip_bitis_sn'])
+        if kesilen != (d.get('klip_baslangic_sn'), d.get('klip_bitis_sn')):
+            d['klip_baslangic_sn'], d['klip_bitis_sn'] = kesilen
+            d['vod_zaman_damgali_url'], d['vod_zaman_damgali_url_dogrulandi'] = zaman_damgali_baglanti(vod, kesilen[0])
     d['oyun'] = yeni_oyun
     if isinstance(ok, dict):
         d['oyun_dogrulama'] = ok
