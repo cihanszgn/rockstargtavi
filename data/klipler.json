@@ -17693,6 +17693,409 @@
    },
    "paket": "cikti/wtcn-20261206-01a24c8e/klip-02.json",
    "tur": "klip"
+  },
+  "wtcn-20261214-01a275dc-klip-01": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
+     "duzen": "tek",
+     "duzen_nedeni": "yuz_yok",
+     "kare": 42,
+     "medyan_yuz_alani": 0,
+     "min_yuz_alani": 0.03,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "c4121ece72bd10ef79a04b92f834922dd5c9d8909e8185779d25da50083c5b8c",
+     "neden": "kamera_yok",
+     "onay": false,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0,
+     "surum": 2,
+     "yuz_orani": 0.0,
+     "yuzlu_kare": 0
+    },
+    "juri": {},
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 2118.77,
+       "bit": 2119.05,
+       "metin": "Ne oluyor?"
+      },
+      {
+       "bas": 2119.05,
+       "bit": 2120.09,
+       "metin": "Ne amana koyayım kanka?"
+      },
+      {
+       "bas": 2120.97,
+       "bit": 2121.57,
+       "metin": "Alo?"
+      },
+      {
+       "bas": 2121.85,
+       "bit": 2123.47,
+       "metin": "Tökertiyor abi bilgisayarı bir öncelikle."
+      },
+      {
+       "bas": 2123.81,
+       "bit": 2123.95,
+       "metin": "Alo?"
+      },
+      {
+       "bas": 2124.55,
+       "bit": 2125.75,
+       "metin": "Ya senin anın..."
+      },
+      {
+       "bas": 2126.25,
+       "bit": 2127.17,
+       "metin": "Ya Shizo bu ne?"
+      },
+      {
+       "bas": 2127.53,
+       "bit": 2128.67,
+       "metin": "Lan bilgisayar gitti."
+      },
+      {
+       "bas": 2129.97,
+       "bit": 2131.03,
+       "metin": "Lan ben ne yapayım?"
+      },
+      {
+       "bas": 2131.87,
+       "bit": 2133.77,
+       "metin": "Lan monitörler kapandı oğlum."
+      },
+      {
+       "bas": 2136.21,
+       "bit": 2137.33,
+       "metin": "Nasıl yani kanka?"
+      },
+      {
+       "bas": 2137.35,
+       "bit": 2138.87,
+       "metin": "Baya iki monitör de kapalı şu an."
+      }
+     ],
+     "dokum_metni": "Ne oluyor? Ne amana koyayım kanka? Alo? Tökertiyor abi bilgisayarı bir öncelikle. Alo? Ya senin anın... Ya Shizo bu ne? Lan bilgisayar gitti. Lan ben ne yapayım? Lan monitörler kapandı oğlum. Nasıl yani kanka? Baya iki monitör de kapalı şu an.",
+     "klip_baslangic_sn": 2118.42,
+     "klip_bitis_sn": 2139.22
+    },
+    "neden": "kamera_yok",
+    "onay": false,
+    "paket_imza": "9276b239f1e36ee1426f0db29f50b34b89cfdac34424e75a00fad94e5d21fb5b",
+    "puan": 24.22,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "kamera_yok",
+    "zaman": "2026-12-15T05:21:13Z"
+   },
+   "paket": "cikti/wtcn-20261214-01a275dc/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261214-01a275dc-klip-02": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 43,
+     "medyan_yuz_alani": 0.012578,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "ea4a09c278fe573cdf0542eac3cac95e069096a27555ed734bc419908716307d",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.906977,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 43
+    },
+    "juri": {
+     "aileler": [],
+     "esik": 4.0,
+     "gecerli_oy": 0,
+     "imza": "5066e7b331b9e801b06e60f1a488eb8355260fd0d2614415bdff8aeec285319e",
+     "neden": "juri_yetersiz",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "inkling",
+       "hata": "python.exe: 240 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe: 180 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "claude",
+       "alinti": "Enayi bıçağı.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 10935.38,
+       "gerekce": "Kurulum kesitin ilk 3 saniyesinde değil, yaklaşık 6,5. saniyede başlıyor. Espri 'enayi bıçağı' kelime oyunu, ama bağlam bilmeyen izleyici için kurulumla bağı zayıf. 'Kollar ne dondurma çubuğu bu' hafif gülümseten bir an. Kanıt en fazla hafif komik seviyesini destekliyor.",
+       "kanitli": false,
+       "kurulum_alintisi": "Bıçak görüyor musun bu bıçak?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 10932.28,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 4,
+       "sure_sn": 11.1
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Bıçak görüyor musun bu bıçak?",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 10932.28,
+       "gerekce": "Dökümde bağlam bilmeyen izleyiciye açık bir komik kurulum ve net sonuç yok. Sözler sıradan oyun içi diyalog ve tepki niteliğindedir; espri taşıyan net bir cümle ve ilk 3 saniyede başlayan kurulum tanımlanamadı.",
+       "kanitli": false,
+       "kurulum_alintisi": "",
+       "kurulum_sn": 0,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "zaman_kesit_disinda",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 2.2
+      },
+      {
+       "aile": "step",
+       "hata": "python.exe (1): NVIDIA çağrısı başarısız: NVIDIA çıktısı token sınırında kesildi",
+       "kanitli": false,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "cagri_hatasi",
+       "onay": false
+      }
+     ],
+     "puan": 0,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 10926.06,
+       "bit": 10928.22,
+       "metin": "Bilerek yalandan gildim zaten duymadın mı Kamil?"
+      },
+      {
+       "bas": 10929.68,
+       "bit": 10932.04,
+       "metin": "Oğlum elbemlerim var ya çok güzel elbemlerim ya."
+      },
+      {
+       "bas": 10932.28,
+       "bit": 10935.3,
+       "metin": "Bıçak görüyor musun bu bıçak?"
+      },
+      {
+       "bas": 10935.38,
+       "bit": 10936.04,
+       "metin": "Enayi bıçağı."
+      },
+      {
+       "bas": 10936.1,
+       "bit": 10937.64,
+       "metin": "Ben niye burayı endört attım ya ayrıca?"
+      },
+      {
+       "bas": 10938.3,
+       "bit": 10938.86,
+       "metin": "Maltsın diye."
+      },
+      {
+       "bas": 10940.68,
+       "bit": 10942.4,
+       "metin": "Atarız lan bir takım arkadaşımıza man olma."
+      },
+      {
+       "bas": 10945.0,
+       "bit": 10946.84,
+       "metin": "Kollar ne dondurma çubuğu bu."
+      }
+     ],
+     "dokum_metni": "Bilerek yalandan gildim zaten duymadın mı Kamil? Oğlum elbemlerim var ya çok güzel elbemlerim ya. Bıçak görüyor musun bu bıçak? Enayi bıçağı. Ben niye burayı endört attım ya ayrıca? Maltsın diye. Atarız lan bir takım arkadaşımıza man olma. Kollar ne dondurma çubuğu bu.",
+     "klip_baslangic_sn": 10925.71,
+     "klip_bitis_sn": 10948.1
+    },
+    "neden": "juri_yetersiz",
+    "onay": false,
+    "paket_imza": "5066e7b331b9e801b06e60f1a488eb8355260fd0d2614415bdff8aeec285319e",
+    "puan": 21.21,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "juri_yetersiz",
+    "zaman": "2026-12-15T05:25:16Z"
+   },
+   "paket": "cikti/wtcn-20261214-01a275dc/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261214-01a275dc-klip-03": {
+   "kalite": {
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 64,
+     "medyan_yuz_alani": 0.014034,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "acae92e0189f3772374eac9de5743e69589e671d4aee38debcbfaf61a68ee5ea",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 64
+    },
+    "juri": {
+     "aileler": [
+      "claude"
+     ],
+     "esik": 4.0,
+     "gecerli_oy": 1,
+     "imza": "c3f4ca83c577846d4f9f9e7dbb2e7615d99e5504e4de1a3036bd6ccdf254bfa2",
+     "neden": "juri_yetersiz",
+     "onay": false,
+     "oylar": [
+      {
+       "aile": "step",
+       "hata": "python.exe (1): NVIDIA çağrısı başarısız: NVIDIA çıktısı token sınırında kesildi",
+       "kanitli": false,
+       "model": "nvidia/stepfun-ai/step-5-preview",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "claude",
+       "alinti": "Espor varsa ayrılır abi bu ekip.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 17126.98,
+       "gerekce": "Kurulum ilk saniyede başlıyor: takımın birlikte kalması gerektiği ciddi bir tonla anlatılıyor. Aynı üniversite ve beraber eve çıkma gibi abartılı istekler tırmanışı kuruyor. Espor sorusundan sonra 'Espor varsa ayrılır abi bu ekip' sözü beklentiyi tersine çeviriyor ve net sonuç veriyor. 'Espor direkt bozar mısın?' ve 'Doğru dedin abi' sözleri dönüşü pekiştiriyor. Espriyi tam anlamak için espor takımlarının sık dağıldığını bilmek gerekiyor, bu yüzden 8 yerine 7 verdim.",
+       "kanitli": true,
+       "kurulum_alintisi": "Bu takımın Sinerjisi bir maça baktı Bir maçta yenildik Hatalarımızı anladık Birbirimize olan iletişimimizi güçlendirdik Ve sonuç Doğru Bu takım Bu ekip hiç ayrılmasın.",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 17100.16,
+       "model": "claude/claude-haiku-5-5",
+       "neden": "kanitli",
+       "onay": true,
+       "puan": 7,
+       "sure_sn": 14.8
+      },
+      {
+       "aile": "nemotron",
+       "alinti": "Espor yok abi.",
+       "alinti_eslesme": 1.0,
+       "espri_sn": 17124.32,
+       "gerekce": "Kesit, bir takımın birbirine bağlılığını anlatan cümlelerle başlar ve ardından 'e-sport yoksa ayrılmaz, varsa ayrılır' mantığıyla biten bir diyalog içerir. Ancak bu diyalog, bağlam bilmeyen bir izleyiciye açık ve kendi başına komik bir kurulum-sonuç yapısı oluşturmamaktadır. Sözler yalnız bir reaksiyon ve teknik bir tartışma niteliğindedir; komik bir espri veya net bir sonuç bulunmamaktadır.",
+       "kanitli": false,
+       "kurulum_alintisi": "Espor var mı abi?",
+       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_sn": 17122.86,
+       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+       "neden": "kurulum_ilk_uc_saniyede_degil",
+       "onay": false,
+       "puan": 2,
+       "sure_sn": 3.2
+      },
+      {
+       "aile": "inkling",
+       "hata": "python.exe: 240 sn zaman aşımı",
+       "kanitli": false,
+       "model": "nvidia/thinkingmachines/inkling-2-small",
+       "neden": "cagri_hatasi",
+       "onay": false
+      },
+      {
+       "aile": "kimi",
+       "hata": "python.exe (1): NVIDIA boş metin yanıtı döndürdü",
+       "kanitli": false,
+       "model": "nvidia/moonshotai/kimi-k3.1-pro",
+       "neden": "cagri_hatasi",
+       "onay": false
+      }
+     ],
+     "puan": 7,
+     "surum": 2
+    },
+    "kanit": {
+     "dokum_cumleleri": [
+      {
+       "bas": 17100.16,
+       "bit": 17116.7,
+       "metin": "Bu takımın Sinerjisi bir maça baktı Bir maçta yenildik Hatalarımızı anladık Birbirimize olan iletişimimizi güçlendirdik Ve sonuç Doğru Bu takım Bu ekip hiç ayrılmasın."
+      },
+      {
+       "bas": 17116.88,
+       "bit": 17118.52,
+       "metin": "Bu ekip aynı üniversiteye gitsin."
+      },
+      {
+       "bas": 17118.66,
+       "bit": 17120.16,
+       "metin": "Bu ekip beraber eve çıksın."
+      },
+      {
+       "bas": 17121.1,
+       "bit": 17121.52,
+       "metin": "Aynen."
+      },
+      {
+       "bas": 17122.86,
+       "bit": 17123.96,
+       "metin": "Espor var mı abi?"
+      },
+      {
+       "bas": 17124.32,
+       "bit": 17125.1,
+       "metin": "Espor yok abi."
+      },
+      {
+       "bas": 17126.98,
+       "bit": 17129.1,
+       "metin": "Espor varsa ayrılır abi bu ekip."
+      },
+      {
+       "bas": 17129.62,
+       "bit": 17130.9,
+       "metin": "Espor direkt bozar mısın?"
+      },
+      {
+       "bas": 17130.9,
+       "bit": 17131.66,
+       "metin": "Doğru dedin abi."
+      }
+     ],
+     "dokum_metni": "Bu takımın Sinerjisi bir maça baktı Bir maçta yenildik Hatalarımızı anladık Birbirimize olan iletişimimizi güçlendirdik Ve sonuç Doğru Bu takım Bu ekip hiç ayrılmasın. Bu ekip aynı üniversiteye gitsin. Bu ekip beraber eve çıksın. Aynen. Espor var mı abi? Espor yok abi. Espor varsa ayrılır abi bu ekip. Espor direkt bozar mısın? Doğru dedin abi.",
+     "klip_baslangic_sn": 17099.81,
+     "klip_bitis_sn": 17132.01
+    },
+    "neden": "juri_yetersiz",
+    "onay": false,
+    "paket_imza": "c3f4ca83c577846d4f9f9e7dbb2e7615d99e5504e4de1a3036bd6ccdf254bfa2",
+    "puan": 66.115,
+    "surum": 1
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "neden": "juri_yetersiz",
+    "zaman": "2026-12-15T05:29:18Z"
+   },
+   "paket": "cikti/wtcn-20261214-01a275dc/klip-03.json",
+   "tur": "klip"
   }
  },
  "surum": 1,
