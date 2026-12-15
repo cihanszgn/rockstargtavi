@@ -1,4 +1,4 @@
-"""İçerik paneli — Faz A (salt okunur). Starlette + Jinja2.
+"""İçerik paneli — Faz A (okuma) + Faz B (düzenleme). Starlette + Jinja2.
 
 Ortam değişkenleri:
   PANEL_VERI            veri klasörü (/data): repo kopyası, panel.db, kapak önbelleği, sifre
@@ -7,16 +7,19 @@ Ortam değişkenleri:
   PANEL_GUVENLI_CEREZ   1 = çerezler yalnız HTTPS (varsayılan 1)
   PANEL_ARKA_PLAN       0 = arka plan işlerini başlatma (testler)
   PANEL_REPO_KOK        verilirse eşitleme yapılmaz, bu klasör okunur (yerel deneme / test)
+  PANEL_YAZICI_KUYRUK   sunucudaki yazıcının klasör kuyruğu; yoksa yazma kapalı (yalnız okuma)
 """
 from __future__ import annotations
 
 import contextlib
 import json
 import os
+import re
 import secrets
 import shutil
 import threading
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -30,7 +33,7 @@ from starlette.responses import HTMLResponse, JSONResponse, RedirectResponse, Re
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from . import auth, data_loader as dl, kuyruk, repo, settings_tr, thumbs
+from . import auth, data_loader as dl, denetim, kuyruk, repo, settings_tr, thumbs, yazici_istemci
 
 BURASI = Path(__file__).resolve().parent
 CEREZ = "panel_oturum"
@@ -65,11 +68,17 @@ class Panel:
         self.guvenli = guvenli
         self.veri = dl.Veri()
         self.sira = kuyruk.Sira()
+        self.denetim = denetim.Denetim(veri)
+        kuyruk_yolu = os.environ.get("PANEL_YAZICI_KUYRUK", "")
+        self.yazici = yazici_istemci.Istemci(Path(kuyruk_yolu) if kuyruk_yolu else None)
+        self.onizlemeler: dict[str, dict] = {}
         self.gh: dict = {"zaman": None, "hata": "", "isler": []}
         self.yukleme_zaman: datetime | None = None
         self._kilit = threading.Lock()
         self._dur = threading.Event()
         self._sira_zaman = 0.0
+        self.yt_olcum_yol = veri / "yt-olcum.json"
+        self.yt_olcum: dict[str, dict] = self._yt_olcum_oku()
 
     @property
     def kok(self) -> Path:
@@ -77,6 +86,7 @@ class Panel:
 
     def yeniden_yukle(self):
         v = dl.yukle(self.kok, self.depo.durum.sha)
+        dl.yt_olcum_uygula(v, self.yt_olcum)
         with self._kilit:
             self.veri = v
             self.yukleme_zaman = datetime.now(timezone.utc)
@@ -109,6 +119,47 @@ class Panel:
         except Exception as e:
             self.gh = {**self.gh, "zaman": datetime.now(timezone.utc), "hata": repo.hata_temizle(str(e))}
 
+    def _yt_olcum_oku(self) -> dict:
+        try:
+            d = json.loads(self.yt_olcum_yol.read_text(encoding="utf-8"))
+            return {k: v for k, v in d.items() if isinstance(v, dict)} if isinstance(d, dict) else {}
+        except (OSError, ValueError):
+            return {}
+
+    def yt_yokla(self, sinir: int = 60, tazelik: int = 6 * 3600) -> int:
+        """Kanal listesinde görünmeyen YouTube videolarını herkese açık oEmbed ile ölçer (hesap ve çerez yok).
+        Her video en çok 6 saatte bir, tur başına en çok `sinir` video. Ölçülen sayıyı döndürür."""
+        simdi = datetime.now(timezone.utc)
+        adaylar = sorted(dl.yt_olcum_adaylari(self.veri))
+        eski = [k for k in adaylar if not (z := dl.zaman_coz((self.yt_olcum.get(k) or {}).get("zaman")))
+                or (simdi - z).total_seconds() > tazelik][:sinir]
+        olculen = 0
+        for kimlik in eski:
+            if self._dur.is_set() or not re.fullmatch(r"[A-Za-z0-9_-]{6,20}", kimlik):
+                continue
+            adres = "https://www.youtube.com/oembed?" + urlencode(
+                {"url": f"https://www.youtube.com/watch?v={kimlik}", "format": "json"})
+            try:
+                with urllib.request.urlopen(urllib.request.Request(adres, headers={"User-Agent": "icerik-paneli/1.0"}),
+                                            timeout=15) as r:
+                    kod = r.status
+            except urllib.error.HTTPError as e:
+                kod = e.code
+            except Exception:
+                continue
+            durum = dl.yt_olcum_kodu(kod)
+            if durum:
+                self.yt_olcum[kimlik] = {"durum": durum, "zaman": simdi.isoformat(timespec="seconds"), "http": kod}
+                olculen += 1
+            self._dur.wait(0.5)
+        if olculen:
+            gecici = self.yt_olcum_yol.with_suffix(".tmp")
+            gecici.write_text(json.dumps(self.yt_olcum, ensure_ascii=False, indent=1), encoding="utf-8")
+            os.replace(gecici, self.yt_olcum_yol)
+            with self._kilit:
+                dl.yt_olcum_uygula(self.veri, self.yt_olcum)
+        return olculen
+
     # ---------------------------------------------------------------- arka plan
     def baslat(self):
         if self.sabit_kok:
@@ -130,6 +181,8 @@ class Panel:
         def gh_dongu():
             while not self._dur.is_set():
                 self.github_yokla()
+                with contextlib.suppress(Exception):
+                    self.yt_yokla()
                 self._dur.wait(600)
 
         threading.Thread(target=gh_dongu, daemon=True).start()
@@ -455,7 +508,10 @@ async def ctrl(request: Request):
     bolum = bolum if bolum in ("gonderiler", "sira") else "gonderiler"
     gonderiler = [g for g in p.veri.gonderiler if g.marka == "ctrl"]
     turler = sorted({g.tur for g in gonderiler if g.tur}, key=lambda t: dl.TUR_AD.get(t, t))
-    return sayfa(request, "ctrl.html", {"aktif": "ctrl", "bolum": bolum, "sira": p.sira, "turler": turler,
+    from . import yazma
+    ek = yazma.sira_baglami(p) if bolum == "sira" else {}
+    return sayfa(request, "ctrl.html", {"aktif": "ctrl", "bolum": bolum, "sira": p.sira, "turler": turler, **ek,
+                                        **yazma._ortak_baglam(request, yazma.dogrula.OZEL),
                                         **_filtre_baglam(request, gonderiler)})
 
 
@@ -506,43 +562,6 @@ SINIR_AD = {
     "yazim_deneme": ("Yazım denemesi", "Resmî kaynaklardan bir çalışmada en çok kaç haber yazılmaya çalışılır."),
     "kesif_yazim_deneme": ("Keşif yazım denemesi", "Keşif (söylenti, sızıntı) kaynaklarından en çok kaç deneme yapılır."),
 }
-
-
-@girisli()
-async def kaynaklar(request: Request):
-    p: Panel = request.app.state.panel
-    k = p.veri.kaynaklar if isinstance(p.veri.kaynaklar, dict) else {}
-    liste = []
-    for x in k.get("kaynaklar") or []:
-        if not isinstance(x, dict):
-            continue
-        if x.get("bicim") == "steam":
-            tur = "Steam haberleri"
-        elif x.get("api"):
-            tur = "Mağaza arayüzü"
-        elif x.get("rss"):
-            tur = "RSS akışı"
-        else:
-            tur = "Sayfa"
-        adres = str(x.get("url") or "")
-        liste.append({"ad": str(x.get("ad") or x.get("id") or ""), "rol": ROL_AD.get(str(x.get("rol")), str(x.get("rol") or "")),
-                      "rol_anahtar": str(x.get("rol") or ""), "tur": tur,
-                      "adres": adres if adres.startswith(("https://", "http://")) else "",
-                      "grup": str(x.get("yayin_grubu") or "")})
-    sinirlar = [{"ad": SINIR_AD.get(a, (a, ""))[0], "aciklama": SINIR_AD.get(a, ("", "Açıklama yok."))[1], "deger": d}
-                for a, d in (k.get("sinirlar") or {}).items()]
-    roller: dict[str, int] = {}
-    for x in liste:
-        roller[x["rol"]] = roller.get(x["rol"], 0) + 1
-    return sayfa(request, "kaynaklar.html", {"aktif": "kaynaklar", "kaynaklar": liste, "sinirlar": sinirlar,
-                                             "alanlar": [str(a) for a in k.get("resmi_alanlar") or []], "roller": roller})
-
-
-@girisli()
-async def ayarlar(request: Request):
-    p: Panel = request.app.state.panel
-    gruplar, notlar, matris = settings_tr.satirlar(p.veri.ayarlar if isinstance(p.veri.ayarlar, dict) else {})
-    return sayfa(request, "ayarlar.html", {"aktif": "ayarlar", "gruplar": gruplar, "notlar": notlar, "matris": matris})
 
 
 @girisli()
@@ -697,6 +716,8 @@ def uygulama(panel: Panel | None = None) -> Starlette:
         yield
         p.durdur()
 
+    from . import yazma as y      # döngüsel içe aktarmayı önlemek için burada
+
     rotalar = [
         Route("/giris", giris, methods=["GET", "POST"]),
         Route("/cikis", cikis, methods=["POST"]),
@@ -704,8 +725,19 @@ def uygulama(panel: Panel | None = None) -> Starlette:
         Route("/", genel),
         Route("/ctrl-agame", ctrl),
         Route("/komixi", komixi),
-        Route("/kaynaklar", kaynaklar),
-        Route("/ayarlar", ayarlar),
+        Route("/kaynaklar", y.kaynaklar),
+        Route("/kaynaklar/duzenle", y.kaynak_formu),
+        Route("/kaynaklar/onizle", y.kaynak_onizle, methods=["POST"]),
+        Route("/kaynaklar/ac-kapa", y.kaynak_ac_kapa, methods=["POST"]),
+        Route("/kaynaklar/sinirlar", y.sinir_onizle, methods=["POST"]),
+        Route("/ayarlar", y.ayarlar),
+        Route("/ayarlar/onizle", y.ayarlar_onizle, methods=["POST"]),
+        Route("/ctrl-agame/oge", y.oge_sayfasi),
+        Route("/ctrl-agame/oge/islem", y.oge_islem, methods=["POST"]),
+        Route("/ctrl-agame/oge/onizle", y.oge_onizle, methods=["POST"]),
+        Route("/onay", y.onay, methods=["POST"]),
+        Route("/gecmis", y.gecmis),
+        Route("/gecmis/{kimlik}/geri-al", y.geri_al, methods=["POST"]),
         Route("/saglik", saglik),
         Route("/kapak/{anahtar}", kapak),
         Route("/api/overview", api_overview),
@@ -713,6 +745,9 @@ def uygulama(panel: Panel | None = None) -> Starlette:
         Route("/api/komixi/channel", api_komixi_channel),
         Route("/api/komixi/clips", api_komixi_clips),
         Route("/api/health", api_health),
+        Route("/api/settings", y.api_settings, methods=["GET", "POST"]),
+        Route("/api/history", y.api_history),
+        Route("/api/history/{kimlik}/revert", y.api_history_revert, methods=["POST"]),
         Route("/yoklama", saglik_yoklama),
         Mount("/static", StaticFiles(directory=BURASI / "static"), name="static"),
     ]

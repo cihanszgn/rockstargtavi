@@ -62,7 +62,8 @@
           {% else %}{{ rozet_durum("notr", k.durum_ad) }}{% endif %}
           {% if k.kanal_gorunurluk == "private" %}<span class="rozet kotu">{{ simge("kilit") }}Kanalda gizli</span>
           {% elif k.kanal_gorunurluk == "unlisted" %}<span class="rozet uyari">{{ simge("goz") }}Kanalda liste dışı</span>
-          {% elif k.kanal_gorunurluk == "public" %}<span class="rozet iyi">{{ simge("acik") }}Kanalda açık</span>{% endif %}
+          {% elif k.kanal_gorunurluk == "public" %}<span class="rozet iyi">{{ simge("acik") }}Kanalda açık</span>
+          {% elif k.kanal_gorunurluk == "silinmis" %}<span class="rozet kotu">{{ simge("carpi") }}YouTube'da yok</span>{% endif %}
         </div>
         <h3>{{ k.baslik|kirp(140) if k.baslik else "Başlıksız" }}</h3>
         <p class="zaman">{{ k.yayinci or "Yayıncı bilinmiyor" }}{% if k.oyun %} · {{ k.oyun }}{% endif %}{% if k.tarih %} · <time datetime="{{ k.tarih.isoformat() }}">{{ k.tarih|tr }}</time>{% endif %}</p>

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_ortak.html" import simge, gonderi, sayfalar %}
+{% from "_ortak.html" import simge, gonderi, sayfalar, yazma_uyarisi, islem_bandi, geri_al %}
 {% block baslik %}ctrl-agame{% endblock %}
 {% block icerik %}
 <div class="bas">
@@ -8,23 +8,66 @@
 </div>
 <nav class="sekmeler" aria-label="Bölümler">
   <a href="/ctrl-agame"{% if bolum == "gonderiler" %} aria-current="page"{% endif %}>Gönderiler <span class="sayi">{{ toplam }}</span></a>
-  <a href="/ctrl-agame?bolum=sira"{% if bolum == "sira" %} aria-current="page"{% endif %}>Sıradakiler <span class="sayi">{{ sira.ogeler|length }}</span></a>
-</nav>
-
-{% if bolum == "sira" %}
-  <p class="ara-bilgi">Paylaşım aracının önümüzdeki 24 saat için kuru çalıştırma tahmini (yalnız Türkçe ctrl-agame hesapları). Gerçek paylaşım saatleri birkaç dakika kayabilir.{% if sira.zaman_hesap %} Hesaplandı: {{ once(sira.zaman_hesap) }}.{% endif %}</p>
+  <a href="/ctrl-agame?bolum=sira"{% if bolum == "sira" %}
+  {{ islem_bandi(islem, uyari, commit_bag) }}
+  {{ yazma_uyarisi(yazma_acik, yazma_neden) }}
+  {{ geri_al(geri, istek.state.csrf, "/ctrl-agame?bolum=sira") }}
+  <p class="ara-bilgi">Paylaşım aracının önümüzdeki 24 saat için kuru çalıştırma tahmini (yalnız Türkçe ctrl-agame hesapları). Gerçek paylaşım saatleri birkaç dakika kayabilir.{% if sira.zaman_hesap %} Hesaplandı: {{ once(sira.zaman_hesap) }}.{% endif %} Öne alma, erteleme, iptal, metin ve “Şimdi paylaş” için içeriğin “İşlemler” bağlantısını aç.</p>
   {% if sira.hata %}
     <p class="not">{{ simge("uyari") }}{{ sira.hata }}</p>
   {% elif sira.ogeler %}
     <ol class="sira bolum">
       {% for o in sira.ogeler %}
       <li><span class="saat"><time datetime="{{ o.zaman.isoformat() }}">{{ o.zaman|tr }}</time></span> · {{ "Instagram" if o.platform == "instagram" else "YouTube" }} · {{ o.bicim_ad or o.tur_ad }}
-        <span class="baslik">{{ o.baslik or "Başlık bulunamadı" }}</span></li>
+        <span class="baslik">{{ o.baslik or "Başlık bulunamadı" }}</span>
+        {% if o.kimlik %}<a class="islem-bag" href="/ctrl-agame/oge?id={{ o.kimlik|urlencode }}" aria-label="{{ o.baslik or o.kimlik }}: işlemler">İşlemler {{ simge("ileri") }}</a>{% endif %}</li>
       {% endfor %}
     </ol>
     <p class="ara-bilgi">Önümüzdeki 24 saatte {{ sira.bos }} paylaşım dilimi boş kalıyor (sırada uygun içerik yok).</p>
   {% else %}
     <p class="bos">Önümüzdeki 24 saatte sırada paylaşım yok.</p>
+  {% endif %}
+  <section class="bolum blok" aria-labelledby="dz-baslik">
+    <h2 id="dz-baslik">Panel düzeltmeleri</h2>
+    {% if duzeltmeler %}
+    <ul class="duz-liste">
+      {% for d in duzeltmeler %}
+      <li><a href="/ctrl-agame/oge?id={{ d.id|urlencode }}"><b>{{ d.baslik }}</b></a>
+        <span class="metin-soluk">{{ d.neler|join(" · ") or "Düzeltme yok" }}</span>
+        <form method="post" action="/ctrl-agame/oge/islem" data-onay="Bu içerikteki bütün panel düzeltmeleri kaldırılsın mı?">
+          <input type="hidden" name="csrf" value="{{ istek.state.csrf }}"><input type="hidden" name="id" value="{{ d.id }}">
+          <input type="hidden" name="islem" value="kaldir"><input type="hidden" name="geri" value="sira">
+          <button type="submit" class="dugme ikincil kucuk"{% if not yazma_acik %} disabled{% endif %} aria-label="{{ d.baslik }}: düzeltmeyi kaldır">Kaldır</button>
+        </form></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="bos">Panelden sıraya müdahale edilmedi; paylaşım aracı kendi sırasını izliyor.</p>
+    {% endif %}
+  </section>
+  <section class="bolum blok" aria-labelledby="km-baslik">
+    <h2 id="km-baslik">“Şimdi paylaş” komutları</h2>
+    {% if komutlar %}
+    <ul class="duz-liste">
+      {% for k in komutlar %}
+      <li><b>{{ k.baslik }}</b> <span class="metin-soluk">→ {{ k.hedef }}{% if k.zaman %} · {{ k.zaman|kisa }}{% endif %}</span>
+        <span class="rozet {{ k.sinif }}">{{ k.durum }}</span>{% if k.ayrinti %}<br><span class="metin-soluk">{{ k.ayrinti }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="bos">Henüz “Şimdi paylaş” komutu verilmedi.</p>
+    {% endif %}
+  </section>
+  {% if diger_ogeler %}
+  <details class="bolum blok">
+    <summary>Tahminde olmayan son içerikler ({{ diger_ogeler|length }})</summary>
+    <p class="ara-bilgi">Önümüzdeki 24 saatin tahmininde yer almayan son haberler. Öne alabilir ya da hemen paylaşabilirsin.</p>
+    <ul class="duz-liste">
+      {% for o in diger_ogeler %}
+      <li><a href="/ctrl-agame/oge?id={{ o.id|urlencode }}">{{ o.baslik }}</a> <span class="metin-soluk">{{ o.tarih[:10] }}</span></li>
+      {% endfor %}
+    </ul>
+  </details>
   {% endif %}
 {% else %}
   {% set platform_secimi = true %}{% set gizli_bolum = "" %}

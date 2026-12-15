@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% from "_ortak.html" import simge, yazma_uyarisi %}
+{% block baslik %}{{ baslik }}{% endblock %}
+{% block icerik %}
+<div class="bas">
+  <p class="geri-bag"><a href="{{ geri }}">{{ simge("geri") }}Geri dön</a></p>
+  <h1>{{ baslik }}</h1>
+  <p>{{ aciklama }}</p>
+</div>
+{% if hatalar %}
+<div class="hata-kutu" role="alert">{{ simge("carpi") }}<div><b>Bu değişiklik kaydedilemez:</b>
+  <ul class="hata-liste">{% for h in hatalar %}<li>{{ h }}</li>{% endfor %}</ul>
+  <p><a href="{{ geri }}">Geri dönüp düzeltin.</a> Hiçbir şey kaydedilmedi.</p></div></div>
+{% else %}
+{{ yazma_uyarisi(yazma_acik, yazma_neden) }}
+{% endif %}
+{% if ek.deneme %}
+<section class="bolum blok" aria-labelledby="deneme-baslik">
+  <h2 id="deneme-baslik">Kaynak denendi</h2>
+  <p class="tamam-kutu">{{ simge("tamam") }}<span>{{ ek.deneme.ayrinti }}{% if ek.deneme.son_adres %} Yönlendirilen adres: {{ ek.deneme.son_adres|alan }}.{% endif %}</span></p>
+  {% if ek.deneme.ornekler %}
+  <p class="ara-bilgi">Son başlıklar:</p>
+  <ul class="ornekler">{% for o in ek.deneme.ornekler %}<li>{{ o }}</li>{% endfor %}</ul>
+  {% endif %}
+</section>
+{% endif %}
+{% if satirlar %}
+<section class="bolum blok" aria-labelledby="degisim-baslik">
+  <h2 id="degisim-baslik">Ne değişecek</h2>
+  <table class="tablo yigin fark-tablo">
+    <thead><tr><th scope="col">Ne</th><th scope="col">Şu an</th><th scope="col">Kaydedince</th></tr></thead>
+    <tbody>
+    {% for s in satirlar %}
+      <tr><td class="genis"><b>{{ s.ad }}</b></td><td data-ad="Şu an"><span class="eski">{{ s.eski or "—" }}</span></td><td data-ad="Kaydedince"><span class="yeni">{{ s.yeni }}</span></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+{% if fark %}
+<details class="bolum blok fark-ayrinti">
+  <summary>Dosyadaki satır satır fark ({{ dosya }})</summary>
+  <pre class="fark" tabindex="0">{% for satir in fark.split("\n") %}<span class="{{ 'ek' if satir[:1] == '+' and satir[:3] != '+++' else ('cik' if satir[:1] == '-' and satir[:3] != '---' else ('hunk' if satir[:2] == '@@' else '')) }}">{{ satir }}</span>
+{% endfor %}</pre>
+</details>
+{% endif %}
+{% if not hatalar %}
+<form method="post" action="/onay" class="form-alt onay-formu">
+  <input type="hidden" name="csrf" value="{{ istek.state.csrf }}">
+  <input type="hidden" name="jeton" value="{{ jeton }}">
+  <button type="submit" class="dugme{% if tehlikeli %} tehlikeli{% endif %}"{% if not yazma_acik %} disabled aria-describedby="kapali-not"{% endif %}>{{ simge("tamam") }}{{ dugme }}</button>
+  <a class="dugme ikincil" href="{{ geri }}">Vazgeç</a>
+  {% if not yazma_acik %}<p class="ara-bilgi" id="kapali-not">Yazma kapalı olduğu için kaydedilemez.</p>
+  {% else %}<p class="ara-bilgi">Bu önizleme 15 dakika geçerli.</p>{% endif %}
+</form>
+{% endif %}
+{% endblock %}

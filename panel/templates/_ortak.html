@@ -8,13 +8,14 @@
       ("komixi", "/komixi", "Komixi", "komixi"),
       ("kaynaklar", "/kaynaklar", "Haber kaynakları", "kaynak"),
       ("ayarlar", "/ayarlar", "Ayarlar", "ayar"),
+      ("gecmis", "/gecmis", "Değişiklik geçmişi", "saat"),
       ("saglik", "/saglik", "İşler ve sağlık", "saglik")] %}
   <li><a href="{{ adres }}"{% if aktif == anahtar %} aria-current="page"{% endif %}>{{ simge(ikon) }}{{ ad }}</a></li>
   {% endfor %}
 </ul>
 <div class="gez-baslik" aria-hidden="true">Sonraki aşamalar</div>
 <ul class="gez" aria-label="Sonraki aşamalar">
-  {% for ad in ["Ayarları düzenleme", "Klip bekleme odası", "Video yükle, Shorts ve Reels", "Paylaşılanı düzenleme"] %}
+  {% for ad in ["Klip bekleme odası", "Video yükle, Shorts ve Reels", "Paylaşılanı düzenleme"] %}
   <li><span class="pasif" aria-disabled="true">{{ simge("yakinda") }}{{ ad }}<span class="etiket-yakinda">Yakında</span></span></li>
   {% endfor %}
 </ul>
@@ -31,7 +32,12 @@
 {% endmacro %}
 
 {% macro gorunurluk(g) %}
-{% if g.kaynak == "defter" %}<span class="rozet uyari">{{ simge("uyari") }}Kanalda bulunamadı</span>
+{% if g.kaynak == "defter" %}{% if g.yt_olcum == "gizli" %}<span class="rozet kotu">{{ simge("kilit") }}Gizli, listede yok</span>
+{% elif g.yt_olcum == "silinmis" %}<span class="rozet kotu">{{ simge("carpi") }}YouTube'da yok</span>
+{% elif g.yt_olcum == "acik" %}<span class="rozet iyi">{{ simge("acik") }}Açık, liste eski</span>
+{% elif g.durum.startswith("Yeni") %}<span class="rozet">{{ simge("saat") }}Yeni, listede değil</span>
+{% elif g.gorunurluk == "private" %}<span class="rozet kotu">{{ simge("kilit") }}Gizli yüklendi</span>
+{% else %}<span class="rozet uyari">{{ simge("uyari") }}Kanalda bulunamadı</span>{% endif %}
 {% elif g.gorunurluk == "public" %}<span class="rozet iyi">{{ simge("acik") }}{{ g.gorunurluk_ad }}</span>
 {% elif g.gorunurluk == "private" %}<span class="rozet kotu">{{ simge("kilit") }}{{ g.gorunurluk_ad }}</span>
 {% elif g.gorunurluk == "unlisted" %}<span class="rozet uyari">{{ simge("goz") }}{{ g.gorunurluk_ad }}</span>
@@ -87,4 +93,42 @@
     </div>
   </div>
 </li>
+{% endmacro %}
+
+
+{# Yazma kapalıysa ekranın başında tek, açık bir uyarı. #}
+{% macro yazma_uyarisi(acik, neden) %}
+{% if not acik %}
+<div class="bilgi-kutu uyari-kutu" role="status">{{ simge("kilit") }}<div><b>{{ neden }}</b><p>Her şey okunur ve önizlenir; kaydetme ve doğrudan işlemler yazıcı yeniden açılınca çalışır. Bu sırada hiçbir dosya değişmez.</p></div></div>
+{% endif %}
+{% endmacro %}
+
+{# Son yazma işleminin sonucu (?islem=…) ve sayfa uyarısı (?uyari=…). #}
+{% macro islem_bandi(islem, uyari, commit_bag) %}
+{% if islem %}
+{% set sinif = {"iyi": "tamam-kutu", "uyari": "bilgi-kutu uyari-kutu", "kotu": "hata-kutu"}.get(islem.durum_sinif, "bilgi-kutu") %}
+<div class="{{ sinif }}" role="status">
+  {{ simge({"iyi": "tamam", "uyari": "uyari", "kotu": "carpi"}.get(islem.durum_sinif, "saat")) }}
+  <div>
+    <b>{{ islem.durum_ad }}: {{ islem.ozet }}</b>
+    {% if islem.durum == "tamam" %}<p>Depoya yazıldı{% if islem.commit_sha %} (<a href="{{ commit_bag }}{{ islem.commit_sha }}" target="_blank" rel="noopener noreferrer"><span class="kimlik">{{ islem.commit_sha[:10] }}</span></a>){% endif %}. Hat bir sonraki çalışmasında kullanır.</p>
+    {% elif islem.durum == "bekliyor" %}<p>Yazıcı isteği aldı ama henüz yanıt vermedi. Sonuç birkaç dakika içinde <a href="/gecmis">değişiklik geçmişinde</a> görünür.</p>
+    {% elif islem.mesaj %}<p>{{ islem.mesaj }}</p>{% endif %}
+    {% if islem.durum == "cakisma" %}<p>Dosya bu arada başka bir yerden değişmiş. Sayfayı yenileyip yeniden deneyin.</p>{% endif %}
+  </div>
+</div>
+{% elif uyari %}
+<div class="bilgi-kutu" role="status">{{ simge("nokta") }}<div><b>{{ uyari }}</b></div></div>
+{% endif %}
+{% endmacro %}
+
+{# Bir dosyanın panelden yapılmış son değişikliğini geri alma düğmesi. #}
+{% macro geri_al(geri, csrf, sayfa) %}
+{% if geri %}
+<form class="geri-al" method="post" action="/gecmis/{{ geri.id }}/geri-al" data-onay="Bu değişiklik geri alınsın mı? Dosya önceki değerlerine döner ve yeni bir commit yazılır.">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="geri" value="{{ sayfa }}">
+  <p><span class="metin-soluk">Son panel değişikliği ({{ geri.zaman_dt|kisa }}):</span> {{ geri.ozet }}</p>
+  <button type="submit" class="dugme ikincil">{{ simge("geri") }}Geri al</button>
+</form>
+{% endif %}
 {% endmacro %}

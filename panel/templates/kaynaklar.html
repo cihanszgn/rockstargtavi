@@ -1,27 +1,41 @@
 {% extends "base.html" %}
+{% from "_ortak.html" import simge, yazma_uyarisi, islem_bandi, geri_al %}
 {% block baslik %}Haber kaynakları{% endblock %}
 {% block icerik %}
 <div class="bas">
   <h1>Haber kaynakları</h1>
-  <p>Haber hattının taradığı {{ kaynaklar|length }} kaynak ve uyduğu sınırlar. Bu aşamada yalnız okunur.</p>
+  <p>Haber hattının taradığı kaynaklar: {{ acik_say }} açık, {{ kaynaklar|length - acik_say }} kapalı. Kapatılan kaynak silinmez, taranmaz; istediğin an yeniden açabilirsin.</p>
 </div>
-<p class="ara-bilgi">{% for ad, n in roller|dictsort %}{{ ad }}: {{ n }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+{{ islem_bandi(islem, uyari, commit_bag) }}
+{{ yazma_uyarisi(yazma_acik, yazma_neden) }}
+{{ geri_al(geri, istek.state.csrf, "/kaynaklar") }}
 <section class="bolum blok" aria-labelledby="k-baslik">
-  <h2 id="k-baslik">Kaynaklar</h2>
+  <div class="bolum-bas">
+    <h2 id="k-baslik">Kaynaklar</h2>
+    <a class="dugme" href="/kaynaklar/duzenle">{{ simge("ara") }}Yeni kaynak ekle</a>
+  </div>
   <p class="ara-bilgi">Resmî: yayıncının kendi duyurusu. Keşif: söylenti ve sızıntı izlenen yerler. Karma: ikisi birden.</p>
-  <table class="tablo yigin">
-    <thead><tr><th scope="col">Kaynak</th><th scope="col">Rol</th><th scope="col">Okuma biçimi</th><th scope="col">Yayın grubu</th><th scope="col">Adres</th></tr></thead>
+  <table class="tablo yigin kaynak-tablo">
+    <thead><tr><th scope="col">Kaynak</th><th scope="col">Durum</th><th scope="col">Rol</th><th scope="col">Okuma biçimi</th><th scope="col">Adres</th><th scope="col"><span class="gizli">İşlemler</span></th></tr></thead>
     <tbody>
     {% for k in kaynaklar %}
-      <tr>
-        <td class="genis"><b>{{ k.ad }}</b></td>
+      <tr{% if k.kapali %} class="kapali"{% endif %}>
+        <td class="genis"><b>{{ k.ad }}</b>{% if k.grup %} <span class="metin-soluk">· {{ k.grup }}</span>{% endif %}</td>
+        <td data-ad="Durum">{% if k.kapali %}<span class="rozet uyari">Kapalı</span>{% else %}<span class="rozet iyi">Açık</span>{% endif %}</td>
         <td data-ad="Rol">{{ k.rol or "—" }}</td>
         <td data-ad="Okuma biçimi">{{ k.tur }}</td>
-        <td data-ad="Yayın grubu">{{ k.grup or "—" }}</td>
         <td class="genis" data-ad="Adres">{% if k.adres %}<a href="{{ k.adres }}" target="_blank" rel="noopener noreferrer">{{ k.adres|alan }}</a>{% else %}—{% endif %}</td>
+        <td class="genis islemler" data-ad="İşlemler">
+          <a class="dugme ikincil kucuk" href="/kaynaklar/duzenle?id={{ k.id|urlencode }}" aria-label="{{ k.ad }} kaynağını düzenle">Düzenle</a>
+          <form method="post" action="/kaynaklar/ac-kapa"{% if not k.kapali %} data-onay="{{ k.ad }} kapatılsın mı? Haber hattı bu kaynağı taramayı bırakır; kayıt silinmez."{% endif %}>
+            <input type="hidden" name="csrf" value="{{ istek.state.csrf }}"><input type="hidden" name="id" value="{{ k.id }}">
+            <input type="hidden" name="islem" value="{{ 'ac' if k.kapali else 'kapat' }}">
+            <button type="submit" class="dugme ikincil kucuk"{% if not yazma_acik %} disabled{% endif %} aria-label="{{ k.ad }} kaynağını {{ 'aç' if k.kapali else 'kapat' }}">{{ "Aç" if k.kapali else "Kapat" }}</button>
+          </form>
+        </td>
       </tr>
     {% else %}
-      <tr><td colspan="5">Kaynak listesi okunamadı.</td></tr>
+      <tr><td colspan="6">Kaynak listesi okunamadı.</td></tr>
     {% endfor %}
     </tbody>
   </table>
@@ -29,17 +43,32 @@
 {% if sinirlar %}
 <section class="bolum blok" aria-labelledby="s-baslik">
   <h2 id="s-baslik">Sınırlar</h2>
-  <dl class="ayar-liste">
+  <form method="post" action="/kaynaklar/sinirlar" class="ayar-formu">
+    <input type="hidden" name="csrf" value="{{ istek.state.csrf }}">
+    <div class="alanlar">
     {% for s in sinirlar %}
-    <div class="ayar"><dt><span class="deger">{{ s.ad }}: {{ s.deger }}</span></dt><dd>{{ s.aciklama }}</dd></div>
+      <div class="alan">
+        <label class="alan-ad" for="s-{{ s.anahtar }}">{{ s.ad }}</label>
+        {% if s.duzenlenir %}
+        <span class="sayi-giris"><input type="number" id="s-{{ s.anahtar }}" name="{{ s.anahtar }}" value="{{ s.deger }}" min="{{ s.en_az }}" max="{{ s.en_cok }}" step="1" inputmode="numeric" aria-describedby="s-{{ s.anahtar }}-y"><span class="sinir">{{ s.en_az }}–{{ s.en_cok }}</span></span>
+        {% else %}
+        <span class="deger">{{ s.deger }}</span>
+        {% endif %}
+        <p class="ipucu" id="s-{{ s.anahtar }}-y">{{ s.aciklama }}</p>
+      </div>
     {% endfor %}
-  </dl>
+    </div>
+    <div class="form-alt">
+      <button type="submit" class="dugme">{{ simge("goz") }}Önizle</button>
+      <span class="ara-bilgi">Kaydetmeden önce neyin değişeceği gösterilir.</span>
+    </div>
+  </form>
 </section>
 {% endif %}
 {% if alanlar %}
 <section class="bolum blok" aria-labelledby="a-baslik">
   <h2 id="a-baslik">Resmî sayılan alan adları</h2>
-  <p class="ara-bilgi">Bu adreslerden gelen haber resmî duyuru kabul edilir.</p>
+  <p class="ara-bilgi">Bu adreslerden gelen haber resmî duyuru kabul edilir. Bu liste panelden değişmez.</p>
   <p>{{ alanlar|join(" · ") }}</p>
 </section>
 {% endif %}

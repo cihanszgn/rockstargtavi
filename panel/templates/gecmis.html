@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "_ortak.html" import simge, yazma_uyarisi, islem_bandi %}
+{% block baslik %}Değişiklik geçmişi{% endblock %}
+{% block icerik %}
+<div class="bas">
+  <h1>Değişiklik geçmişi</h1>
+  <p>Panelden yapılan her değişiklik: kim, ne, ne zaman ve GitHub'daki commit'i. Bir dosyanın yalnız son değişikliği geri alınabilir.</p>
+</div>
+{{ islem_bandi(islem, uyari, commit_bag) }}
+{{ yazma_uyarisi(yazma_acik, yazma_neden) }}
+<p class="ara-bilgi">Yazıcı: {% if yazma_acik %}<span class="rozet iyi">çalışıyor</span>{% else %}<span class="rozet uyari">kapalı</span>{% endif %}
+{% if yazici.zaman %} · son yoklama {{ once(yazici.zaman) }}{% endif %}{% if yazici.saatlik_sinir %} · son bir saatte {{ yazici.saatlik }}/{{ yazici.saatlik_sinir }} commit{% endif %}</p>
+<form class="suzgec" method="get" action="/gecmis" data-otomatik-gonder>
+  <label for="dosya">Dosya</label>
+  <select id="dosya" name="dosya">
+    <option value="">Hepsi</option>
+    {% for d, ad in dosya_ad.items() %}<option value="{{ d }}"{% if d == dosya %} selected{% endif %}>{{ ad }}</option>{% endfor %}
+  </select>
+  <noscript><button class="dugme ikincil" type="submit">Süz</button></noscript>
+</form>
+{% if kayitlar %}
+<table class="tablo yigin gecmis-tablo">
+  <thead><tr><th scope="col">Ne zaman</th><th scope="col">Ne</th><th scope="col">Durum</th><th scope="col">Kim</th><th scope="col">Commit</th><th scope="col"><span class="gizli">Geri al</span></th></tr></thead>
+  <tbody>
+  {% for k in kayitlar %}
+    <tr>
+      <td data-ad="Ne zaman">{% if k.zaman_dt %}<time datetime="{{ k.zaman }}">{{ k.zaman_dt|kisa }}</time>{% else %}—{% endif %}</td>
+      <td class="genis"><b>{{ k.eylem_ad }}</b> · {{ dosya_ad.get(k.dosya, k.dosya) }}<br>{{ k.ozet }}{% if k.geri_alan %} <span class="rozet">geri alındı</span>{% endif %}{% if k.mesaj and k.durum != "tamam" %}<br><span class="metin-soluk">{{ k.mesaj }}</span>{% endif %}</td>
+      <td data-ad="Durum"><span class="rozet {{ k.durum_sinif }}">{{ k.durum_ad }}</span></td>
+      <td data-ad="Kim">{{ k.kim }}</td>
+      <td data-ad="Commit">{% if k.commit_sha %}<a class="kimlik" href="{{ commit_bag }}{{ k.commit_sha }}" target="_blank" rel="noopener noreferrer">{{ k.commit_sha[:10] }}</a>{% else %}—{% endif %}</td>
+      <td class="genis islemler"{% if k.geri_alinabilir %} data-ad="Geri al">
+        <form method="post" action="/gecmis/{{ k.id }}/geri-al" data-onay="“{{ k.ozet }}” geri alınsın mı? Dosya önceki değerlerine döner ve yeni bir commit yazılır.">
+          <input type="hidden" name="csrf" value="{{ istek.state.csrf }}"><input type="hidden" name="geri" value="/gecmis">
+          <button type="submit" class="dugme ikincil kucuk"{% if not yazma_acik %} disabled{% endif %}>{{ simge("geri") }}Geri al</button>
+        </form>{% else %}>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="bos">Henüz panelden yapılmış bir değişiklik yok.</p>
+{% endif %}
+{% endblock %}

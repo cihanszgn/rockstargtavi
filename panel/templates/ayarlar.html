@@ -1,15 +1,101 @@
 {% extends "base.html" %}
-{% from "_ortak.html" import simge %}
+{% from "_ortak.html" import simge, yazma_uyarisi, islem_bandi, geri_al %}
 {% block baslik %}Ayarlar{% endblock %}
+{% macro saat_secimi(ad, kimlik, secili, bos_metin="") %}
+<select name="{{ ad }}" id="{{ kimlik }}">
+  {% if bos_metin %}<option value=""{% if secili == "" %} selected{% endif %}>{{ bos_metin }}</option>{% endif %}
+  {% for h in range(24) %}<option value="{{ h }}"{% if secili != "" and secili == h %} selected{% endif %}>{{ "%02d:00"|format(h) }}</option>{% endfor %}
+</select>
+{% endmacro %}
+{% macro alan(a) %}
+{% set kimlik = "a-" ~ a.ad|replace(".", "-") %}
+<div class="alan{% if a.tur == 'bool' %} alan-anahtar{% endif %}">
+  {% if a.tur == "bool" %}
+    <input type="hidden" name="var:{{ a.ad }}" value="1">
+    <label class="anahtar" for="{{ kimlik }}">
+      <input type="checkbox" role="switch" name="{{ a.ad }}" id="{{ kimlik }}" value="1"{% if a.deger is sameas true %} checked{% endif %}{% if a.yardim %} aria-describedby="{{ kimlik }}-y"{% endif %}>
+      <span class="anahtar-iz" aria-hidden="true"></span><span class="alan-ad">{{ a.etiket }}</span>
+    </label>
+  {% else %}
+    <label class="alan-ad" for="{{ kimlik }}{% if a.tur == 'aralik' %}-0{% endif %}">{{ a.etiket }}</label>
+  {% endif %}
+  {% if a.yardim %}<p class="ipucu" id="{{ kimlik }}-y">{{ a.yardim }}</p>{% endif %}
+  {% if a.tur in ("tam", "ondalik") %}
+    <div class="sayi-giris">
+      <input type="number" name="{{ a.ad }}" id="{{ kimlik }}" value="{{ a.deger }}" min="{{ a.en_az }}" max="{{ a.en_cok }}"
+             step="{{ '1' if a.tur == 'tam' else '0.5' }}" inputmode="{{ 'numeric' if a.tur == 'tam' else 'decimal' }}"{% if a.yardim %} aria-describedby="{{ kimlik }}-y"{% endif %}>
+      {% if a.birim %}<span class="birim">{{ a.birim }}</span>{% endif %}
+      <span class="sinir">{{ a.en_az|int }}–{{ a.en_cok|int }}</span>
+    </div>
+    {% if a.yok %}<p class="ipucu">Dosyada yok; boş bırakırsan eklenmez.</p>{% endif %}
+  {% elif a.tur == "saat" %}
+    <div class="sayi-giris">{{ saat_secimi(a.ad, kimlik, a.deger) }}<span class="birim">Türkiye</span></div>
+  {% elif a.tur == "aralik" %}
+    <div class="aralik">
+      <label class="gizli" for="{{ kimlik }}-0">Başlangıç</label>{{ saat_secimi(a.ad ~ ".0", kimlik ~ "-0", a.deger[0], "Sınır yok") }}
+      <span aria-hidden="true">–</span>
+      <label class="gizli" for="{{ kimlik }}-1">Bitiş</label>{{ saat_secimi(a.ad ~ ".1", kimlik ~ "-1", a.deger[1], "Sınır yok") }}
+    </div>
+  {% endif %}
+</div>
+{% endmacro %}
 {% block icerik %}
 <div class="bas">
   <h1>Ayarlar</h1>
-  <p>Paylaşım hattının bütün ayarları, ne işe yaradıklarıyla. Bu aşamada yalnız okunur; değiştirme sonraki aşamada gelecek.</p>
+  <p>Paylaşım hattının ayarları. Değiştir, sonra “Önizle”ye bas: kaydetmeden önce neyin değişeceğini görürsün.</p>
 </div>
-{% if not gruplar %}<p class="bos">Ayar dosyası okunamadı.</p>{% endif %}
-{% for g in gruplar %}
-<section class="bolum blok" aria-labelledby="g{{ loop.index }}">
-  <h2 id="g{{ loop.index }}">{{ g.ad }}</h2>
+{{ islem_bandi(islem, uyari, commit_bag) }}
+{{ yazma_uyarisi(yazma_acik, yazma_neden) }}
+{{ geri_al(geri, istek.state.csrf, "/ayarlar") }}
+{% if okunamadi %}
+<p class="bos">Ayar dosyası okunamadı. Biraz sonra sayfayı yenileyin.</p>
+{% else %}
+<form method="post" action="/ayarlar/onizle" class="ayar-formu">
+  <input type="hidden" name="csrf" value="{{ istek.state.csrf }}">
+  {% for b in bolumler %}
+  <section class="bolum blok" aria-labelledby="b-{{ b.anahtar }}">
+    <h2 id="b-{{ b.anahtar }}">{{ b.ad }}</h2>
+    <p class="ara-bilgi">{{ b.aciklama }}</p>
+    <div class="alanlar{% if b.anahtar == 'tur' %} alanlar-sik{% endif %}">
+      {% for a in b.alanlar %}{{ alan(a) }}{% endfor %}
+    </div>
+    {% if b.anahtar == "klip" %}
+    <ul class="kilitli" aria-label="Kilitli ayarlar">
+      {% for k in kilitli %}<li>{{ simge("kilit") }}<span><b>{{ k.etiket }}:</b> {{ k.deger }}</span></li>{% endfor %}
+      <li class="metin-soluk">Komixi yalnız YouTube Shorts'a çıkar; Instagram ve gizli otomatik yükleme panelden açılamaz (Cio'nun kararı, 15 Aralık 2026).</li>
+    </ul>
+    {% endif %}
+  </section>
+  {% if b.anahtar == "sinir" %}
+  <section class="bolum blok" aria-labelledby="matris-baslik">
+    <h2 id="matris-baslik">Hangi dilde hangi platform açık</h2>
+    <p class="ara-bilgi">Kapalı hesaba hiçbir şey gönderilmez. Açmadan önce o hesabın giriş bilgisi GitHub'da tanımlı olmalı.</p>
+    <div class="matris">
+      <table class="tablo">
+        <thead><tr><th scope="col">Dil</th>{% for pl in matris.platformlar %}<th scope="col">{{ pl.ad }}</th>{% endfor %}</tr></thead>
+        <tbody>
+        {% for d in matris.diller %}
+          <tr><th scope="row">{{ d.ad }}</th>
+          {% for v in d.degerler %}<td><input type="hidden" name="var:{{ v.ad }}" value="1"><label class="kutu"><input type="checkbox" name="{{ v.ad }}" value="1"{% if v.deger %} checked{% endif %}><span class="gizli">{{ v.etiket }}</span></label></td>{% endfor %}
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% endif %}
+  {% endfor %}
+  <div class="form-alt">
+    <button type="submit" class="dugme">{{ simge("goz") }}Önizle</button>
+    <a class="dugme ikincil" href="/ayarlar">Vazgeç</a>
+    <p class="ara-bilgi">Önizlemede onaylamadıkça hiçbir şey kaydedilmez.</p>
+  </div>
+</form>
+{% if diger %}
+<details class="bolum blok yalniz-okunur">
+  <summary><h2>Diğer ayarlar (yalnız okunur)</h2></summary>
+  {% for g in diger %}
+  <h3>{{ g.ad }}</h3>
   <dl class="ayar-liste">
     {% for s in g.satirlar %}
     <div class="ayar">
@@ -18,32 +104,16 @@
     </div>
     {% endfor %}
   </dl>
-</section>
-{% if loop.first and matris and matris.diller %}
-<section class="bolum blok" aria-labelledby="matris-baslik">
-  <h2 id="matris-baslik">Hangi dilde hangi platform açık</h2>
-  <p class="ara-bilgi">{{ matris.aciklama }}</p>
-  <div class="matris">
-    <table class="tablo">
-      <thead><tr><th scope="col">Dil</th>{% for pl in matris.platformlar %}<th scope="col">{{ pl }}</th>{% endfor %}</tr></thead>
-      <tbody>
-      {% for d in matris.diller %}
-        <tr><th scope="row">{{ d.ad }}</th>
-        {% for v in d.degerler %}<td>{% if v %}<span class="acik-kapali evet">{{ simge("tamam") }}Açık</span>{% else %}<span class="acik-kapali hayir">{{ simge("carpi") }}Kapalı</span>{% endif %}</td>{% endfor %}
-        </tr>
-      {% endfor %}
-      </tbody>
-    </table>
-  </div>
-</section>
+  {% endfor %}
+</details>
 {% endif %}
-{% endfor %}
 {% if notlar %}
-<section class="bolum blok" aria-labelledby="not-baslik">
-  <h2 id="not-baslik">Ayar dosyasındaki notlar</h2>
+<details class="bolum blok yalniz-okunur">
+  <summary><h2>Ayar dosyasındaki notlar</h2></summary>
   <dl class="ayar-liste">
     {% for n in notlar %}<div class="ayar"><dt><span class="etiket">{{ n.baslik }}</span></dt><dd>{{ n.metin }}</dd></div>{% endfor %}
   </dl>
-</section>
+</details>
+{% endif %}
 {% endif %}
 {% endblock %}

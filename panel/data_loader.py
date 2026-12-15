@@ -153,6 +153,8 @@ class Gonderi:
     dil: str = ""
     sosyal_tur: str = ""
     klip_id: str = ""
+    yt_olcum: str = ""             # defter-yalnız YouTube öğesinin herkese açık ölçümü: acik | gizli | silinmis
+    yt_olcum_zaman: datetime | None = None
 
     @property
     def tur_ad(self) -> str:
@@ -169,7 +171,7 @@ class Gonderi:
             "zaman": self.zaman.isoformat() if self.zaman else None, "gorunurluk": self.gorunurluk,
             "izlenme": self.izlenme, "begeni": self.begeni, "yorum": self.yorum, "kaynak": self.kaynak,
             "durum": self.durum, "konu_id": self.konu_id, "dil": self.dil, "sosyal_tur": self.sosyal_tur,
-            "planli": self.planli.isoformat() if self.planli else None,
+            "planli": self.planli.isoformat() if self.planli else None, "yt_olcum": self.yt_olcum or None,
         }
 
 
@@ -328,6 +330,8 @@ def yukle(kok: Path, sha: str = "") -> Veri:
             durum = "Elle kontrol gerekiyor"
         elif z and v.kanal_guncelleme and z > v.kanal_guncelleme:
             durum = "Yeni — kanal listesine henüz girmedi"
+        elif d.get("gizli"):
+            durum = "Gizli yüklendi — herkese açık kanal listesinde görünmez"
         else:
             durum = "Kanalda bulunamadı (silinmiş olabilir)"
         marka, _ = HESAPLAR[anahtar]
@@ -355,6 +359,43 @@ def yukle(kok: Path, sha: str = "") -> Veri:
         v.klipler.append(klip_coz(str(kid), k, taban, kanal_gor, "komixi_youtube" in v.hesap_durum))
     v.klipler.sort(key=lambda k: (k.tarih or datetime.min.replace(tzinfo=timezone.utc), k.kimlik), reverse=True)
     return v
+
+
+# Defterde olup kanal listesinde olmayan YouTube videolarının herkese açık ölçümü (oEmbed, hesap/çerez yok):
+# 200 = herkese açık ya da liste dışı, 401/403 = gizli (video var), 404/400 = YouTube'da yok.
+YT_OLCUM_DURUM = {
+    "acik": "YouTube'da açık — kanal listesi henüz yenilenmedi",
+    "gizli": "Gizli — video var ama herkese açık kanal listesinde görünmez",
+    "silinmis": "YouTube'da yok — silinmiş ya da kaldırılmış",
+}
+YT_OLCUM_GORUNURLUK = {"acik": "public", "gizli": "private", "silinmis": "silinmis"}
+
+
+def yt_olcum_kodu(http_kodu: int) -> str:
+    return {200: "acik", 401: "gizli", 403: "gizli", 400: "silinmis", 404: "silinmis"}.get(http_kodu, "")
+
+
+def yt_olcum_adaylari(v: "Veri") -> set[str]:
+    """Kanal listesinde görünmeyen, ölçülmesi gereken YouTube video kimlikleri."""
+    ad = {g.kimlik for g in v.gonderiler if g.kaynak == "defter" and g.platform == "youtube" and g.kimlik}
+    ad |= {k.youtube_kimlik for k in v.klipler if k.kanal_gorunurluk == "yok" and k.youtube_kimlik}
+    return ad
+
+
+def yt_olcum_uygula(v: "Veri", olcum: dict) -> None:
+    """olcum: {kimlik: {"durum": acik|gizli|silinmis, "zaman": iso}}. Yalnız defter-yalnız öğeleri ve
+    kanalda görünmeyen klipleri günceller; kanal listesinden gelen bilgi her zaman önce gelir."""
+    for g in v.gonderiler:
+        o = olcum.get(g.kimlik) if g.kaynak == "defter" and g.platform == "youtube" else None
+        if not o or o.get("durum") not in YT_OLCUM_DURUM:
+            continue
+        g.yt_olcum, g.yt_olcum_zaman = o["durum"], zaman_coz(o.get("zaman"))
+        g.durum = YT_OLCUM_DURUM[o["durum"]]
+        g.gorunurluk = {"acik": "public", "gizli": "private"}.get(o["durum"], g.gorunurluk)
+    for k in v.klipler:
+        o = olcum.get(k.youtube_kimlik) if k.kanal_gorunurluk == "yok" else None
+        if o and o.get("durum") in YT_OLCUM_GORUNURLUK:
+            k.kanal_gorunurluk = YT_OLCUM_GORUNURLUK[o["durum"]]
 
 
 def klip_coz(kid: str, k: dict, taban: str, kanal_gor: dict[str, str], kanal_var: bool) -> Klip:

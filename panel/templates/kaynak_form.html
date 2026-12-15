@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "_ortak.html" import simge, yazma_uyarisi %}
+{% block baslik %}{{ "Yeni kaynak" if yeni else "Kaynağı düzenle" }}{% endblock %}
+{% block icerik %}
+<div class="bas">
+  <p class="geri-bag"><a href="/kaynaklar">{{ simge("geri") }}Haber kaynakları</a></p>
+  <h1>{{ "Yeni kaynak" if yeni else k.ad }}</h1>
+  <p>{% if yeni %}Kaydetmeden önce adres denenir: açılmıyorsa ya da haber okunamıyorsa kaynak eklenmez.{% else %}Adresi değiştirirsen yeni adres kaydetmeden önce denenir.{% endif %}</p>
+</div>
+{{ yazma_uyarisi(yazma_acik, yazma_neden) }}
+{% if hatalar %}
+<div class="hata-kutu" role="alert">{{ simge("carpi") }}<div><b>Kaydedilemedi:</b>
+  <ul class="hata-liste">{% for h in hatalar %}<li>{{ h }}</li>{% endfor %}</ul></div></div>
+{% endif %}
+{% if deneme and deneme.ornekler %}
+<p class="ara-bilgi">Denemede bulunan başlıklar: {{ deneme.ornekler|join(" · ") }}</p>
+{% endif %}
+<form method="post" action="/kaynaklar/onizle" class="form ayar-formu blok">
+  <input type="hidden" name="csrf" value="{{ istek.state.csrf }}">
+  {% if not yeni %}<input type="hidden" name="eski_id" value="{{ k.id }}">{% endif %}
+  <label for="f-ad">Görünen ad</label>
+  <input id="f-ad" name="ad" value="{{ k.ad or '' }}" maxlength="60" required autocomplete="off">
+  <p class="ipucu">Panelde ve kayıtlarda görünen ad. Örnek: Rockstar Newswire.</p>
+
+  <label for="f-id">Kısa ad</label>
+  {% if yeni %}
+  <input id="f-id" name="id" value="{{ k.id or '' }}" maxlength="40" required minlength="2" pattern="[a-z0-9][a-z0-9-]*" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <p class="ipucu">Küçük harf, rakam, tire. Sonradan değişmez. Örnek: rockstar-newswire.</p>
+  {% else %}
+  <input id="f-id" value="{{ k.id }}" disabled>
+  <p class="ipucu">Kısa ad sonradan değişmez.</p>
+  {% endif %}
+
+  <label for="f-url">Sayfa adresi</label>
+  <input id="f-url" name="url" type="url" required value="{{ k.url or '' }}" maxlength="500" inputmode="url" placeholder="https://" spellcheck="false">
+  <p class="ipucu">Haberlerin listelendiği sayfa. Yalnız https:// adresi kabul edilir.</p>
+
+  <label for="f-rss">RSS akışı (isteğe bağlı)</label>
+  <input id="f-rss" name="rss" type="url" value="{{ k.rss or '' }}" maxlength="500" inputmode="url" placeholder="https://" spellcheck="false">
+  <p class="ipucu">Varsa en güvenilir okuma yolu budur. RSS, arayüz adresi ya da bağlantı yolundan en az biri gerekli.</p>
+
+  <details class="ek-alanlar"{% if k.api or k.yol %} open{% endif %}>
+    <summary>Gelişmiş alanlar</summary>
+    <label for="f-api">Mağaza arayüzü adresi</label>
+    <input id="f-api" name="api" type="url" value="{{ k.api or '' }}" maxlength="500" inputmode="url" placeholder="https://" spellcheck="false">
+    <p class="ipucu">Yalnız JSON veren mağaza/duyuru arayüzleri için.</p>
+    <label for="f-yol">Sayfada haber bağlantısı yolu</label>
+    <input id="f-yol" name="yol" value="{{ k.yol or '' }}" maxlength="200" spellcheck="false">
+    <p class="ipucu">Örnek: /news/. Sayfadaki bağlantılardan yalnız bunu içerenler haber sayılır.</p>
+  </details>
+
+  <label for="f-rol">Rol</label>
+  <select id="f-rol" name="rol">
+    {% for d, ad in [("resmi", "Resmî: yayıncının kendi duyurusu"), ("kesif", "Keşif: söylenti ve sızıntı"), ("karma", "Karma: ikisi birden")] %}
+    <option value="{{ d }}"{% if k.rol == d %} selected{% endif %}>{{ ad }}</option>
+    {% endfor %}
+  </select>
+
+  <label for="f-grup">Yayın grubu (isteğe bağlı)</label>
+  <input id="f-grup" name="yayin_grubu" value="{{ k.yayin_grubu or '' }}" maxlength="40" autocomplete="off">
+  <p class="ipucu">Küçük harf ve tire. Aynı yayıncının birkaç kaynağı varsa hepsine aynı adı ver; aynı haber iki kez sayılmaz.</p>
+
+  <div class="form-alt">
+    <button type="submit" class="dugme">{{ simge("goz") }}Dene ve önizle</button>
+    <a class="dugme ikincil" href="/kaynaklar">Vazgeç</a>
+  </div>
+</form>
+{% endblock %}

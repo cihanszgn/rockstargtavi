@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% from "_ortak.html" import simge, yazma_uyarisi, islem_bandi, geri_al %}
+{% block baslik %}{{ oge.baslik }}{% endblock %}
+{% macro islem_dugmesi(ad, etiket, ek="", onay="") %}
+<form method="post" action="/ctrl-agame/oge/islem"{% if onay %} data-onay="{{ onay }}"{% endif %}>
+  <input type="hidden" name="csrf" value="{{ istek.state.csrf }}"><input type="hidden" name="id" value="{{ oge.id }}">
+  <input type="hidden" name="islem" value="{{ ad }}">{{ ek }}
+  <button type="submit" class="dugme ikincil"{% if not yazma_acik %} disabled{% endif %}>{{ etiket }}</button>
+</form>
+{% endmacro %}
+{% block icerik %}
+<div class="bas">
+  <p class="geri-bag"><a href="/ctrl-agame?bolum=sira">{{ simge("geri") }}Sıradakiler</a></p>
+  <h1>{{ oge.baslik }}</h1>
+  <p class="ara-bilgi">{{ oge.tarih[:10] }}{% if oge.oyun %} · {{ oge.oyun }}{% endif %} · <span class="kimlik">{{ oge.id }}</span></p>
+</div>
+{{ islem_bandi(islem, uyari, commit_bag) }}
+{{ yazma_uyarisi(yazma_acik, yazma_neden) }}
+{{ geri_al(geri, istek.state.csrf, "/ctrl-agame?bolum=sira") }}
+
+<section class="bolum blok" aria-labelledby="d-baslik">
+  <h2 id="d-baslik">Durum</h2>
+  <ul class="durum-liste">
+    {% if ozel.iptal %}<li><span class="rozet kotu">İptal edildi</span> Hiçbir hesapta paylaşılmayacak.</li>{% endif %}
+    {% if ertele %}<li><span class="rozet uyari">Ertelendi</span> {{ ertele|tr }} saatine kadar paylaşılmaz.</li>{% endif %}
+    {% if ozel.oncelik and ozel.oncelik > 0 %}<li><span class="rozet iyi">Öne alındı</span> Sıradaki ilk uygun dilimde paylaşılır.</li>
+    {% elif ozel.oncelik and ozel.oncelik < 0 %}<li><span class="rozet uyari">Sona atıldı</span> Başka uygun içerik kalmayınca paylaşılır.</li>{% endif %}
+    {% if ozel.metin %}<li><span class="rozet iyi">Metni düzenlendi</span> Paylaşımda panelde yazılan metin kullanılır.</li>{% endif %}
+    {% for y in yuvalar %}<li><span class="rozet">{{ "Instagram" if y.platform == "instagram" else "YouTube" }}</span> Tahmini paylaşım: {{ y.zaman|tr }}</li>{% endfor %}
+    {% if not (ozel.iptal or ertele or ozel.oncelik or ozel.metin or yuvalar) %}<li class="metin-soluk">Önümüzdeki 24 saatin tahmininde yok ve bu içerikte panel düzeltmesi yok.</li>{% endif %}
+  </ul>
+</section>
+
+<section class="bolum blok" aria-labelledby="s-baslik">
+  <h2 id="s-baslik">Sıra</h2>
+  <p class="ara-bilgi">Bu işlemler hemen kaydedilir ve “Geri al” ile geri döner. Paylaşım akışı bir sonraki turda uygular.</p>
+  <div class="islem-satiri">
+    {% if not (ozel.oncelik and ozel.oncelik > 0) %}{{ islem_dugmesi("one", "Öne al") }}{% endif %}
+    {% if not (ozel.oncelik and ozel.oncelik < 0) %}{{ islem_dugmesi("sona", "Sona at") }}{% endif %}
+    {% if ozel.oncelik %}{{ islem_dugmesi("normal", "Normal sıraya döndür") }}{% endif %}
+  </div>
+  <form method="post" action="/ctrl-agame/oge/islem" class="ertele-formu">
+    <input type="hidden" name="csrf" value="{{ istek.state.csrf }}"><input type="hidden" name="id" value="{{ oge.id }}">
+    <input type="hidden" name="islem" value="ertele">
+    <label for="ertele-saat">Ertele</label>
+    <select id="ertele-saat" name="saat"><option value="2">2 saat</option><option value="6">6 saat</option><option value="24">24 saat</option></select>
+    <button type="submit" class="dugme ikincil"{% if not yazma_acik %} disabled{% endif %}>{{ simge("saat") }}Ertele</button>
+  </form>
+  <div class="islem-satiri">
+    {% if ertele %}{{ islem_dugmesi("ertele_kaldir", "Ertelemeyi kaldır") }}{% endif %}
+    {% if ozel.iptal %}{{ islem_dugmesi("iptal_kaldir", "İptali kaldır") }}{% endif %}
+    {% if ozel %}{{ islem_dugmesi("kaldir", "Bütün düzeltmeleri kaldır", onay="Bu içerikteki öne alma, erteleme, iptal ve metin düzeltmelerinin hepsi kaldırılsın mı?") }}{% endif %}
+  </div>
+</section>
+
+<section class="bolum blok" aria-labelledby="m-baslik">
+  <h2 id="m-baslik">Paylaşım metni</h2>
+  <p class="ara-bilgi">Sosyal medya gönderisinde kullanılan başlık ve özet. Sitedeki haber değişmez. Boş bırakılan alan özgün metinde kalır.</p>
+  <form method="post" action="/ctrl-agame/oge/onizle" class="form">
+    <input type="hidden" name="csrf" value="{{ istek.state.csrf }}"><input type="hidden" name="id" value="{{ oge.id }}">
+    <input type="hidden" name="islem" value="metin">
+    {% for m in metinler %}
+    <fieldset class="metin-dil">
+      <legend>{{ m.ad }}{% if m.degisti %} <span class="rozet iyi">düzenlendi</span>{% endif %}</legend>
+      <label for="b-{{ m.dil }}">Başlık</label>
+      <input id="b-{{ m.dil }}" name="baslik.{{ m.dil }}" value="{{ m.baslik }}" maxlength="200" lang="{{ m.dil }}">
+      <label for="o-{{ m.dil }}">Özet</label>
+      <textarea id="o-{{ m.dil }}" name="ozet.{{ m.dil }}" rows="5" maxlength="2000" lang="{{ m.dil }}">{{ m.ozet }}</textarea>
+    </fieldset>
+    {% endfor %}
+    <div class="form-alt">
+      <button type="submit" class="dugme">{{ simge("goz") }}Önizle</button>
+    </div>
+  </form>
+</section>
+
+<section class="bolum blok tehlike-bolum" aria-labelledby="p-baslik">
+  <h2 id="p-baslik">Şimdi paylaş ya da iptal et</h2>
+  {% if hedefler and not ozel.iptal %}
+  <form method="post" action="/ctrl-agame/oge/onizle" class="ertele-formu">
+    <input type="hidden" name="csrf" value="{{ istek.state.csrf }}"><input type="hidden" name="id" value="{{ oge.id }}">
+    <input type="hidden" name="islem" value="paylas">
+    <label for="hedef">Hesap</label>
+    <select id="hedef" name="hedef">{% for h in hedefler %}<option value="{{ h.deger }}">{{ h.ad }}</option>{% endfor %}</select>
+    <button type="submit" class="dugme">{{ simge("paylas") }}Şimdi paylaş…</button>
+  </form>
+  <p class="ara-bilgi">Bir sonraki adımda onay istenir. Paylaşım birkaç dakika içinde GitHub'daki akışla yapılır.</p>
+  {% elif ozel.iptal %}
+  <p class="ara-bilgi">İptal edilmiş içerik paylaşılamaz. Önce iptali kaldır.</p>
+  {% else %}
+  <p class="ara-bilgi">Bu içeriğin dili için açık hesap yok (Ayarlar → Hesaplar).</p>
+  {% endif %}
+  {% if not ozel.iptal %}
+  <form method="post" action="/ctrl-agame/oge/onizle">
+    <input type="hidden" name="csrf" value="{{ istek.state.csrf }}"><input type="hidden" name="id" value="{{ oge.id }}">
+    <input type="hidden" name="islem" value="iptal">
+    <button type="submit" class="dugme ikincil tehlikeli-cizgi">{{ simge("carpi") }}Paylaşımı iptal et…</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}
