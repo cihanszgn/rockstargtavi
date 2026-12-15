@@ -32,12 +32,27 @@ Kanıt yoksa düşük puan ver; olmayan söz/zaman uydurma. Başka hakemin karar
 '''
 
 
-# Onaylı jüri aileleri (2026-12-07, Cio: komik an seçen ekip genişledi). Listede olmayan model oy kullanamaz.
-# gpt-6.2-sol / gpt-6.2-astra kesin yasak; GPT ailesinden yalnız gpt-6.1-terra, Claude ailesinden yalnız haiku.
-YASAK = ('gpt-6.2', 'astra', 'cliproxy', 'anthropic/')
-AILELER = (('nemotron', 'nemotron'), ('deepseek', 'deepseek'), ('kimi', 'kimi'), ('moonshot', 'kimi'),
-           ('mistral', 'mistral'), ('glm', 'glm'), ('minimax', 'minimax'), ('stepfun', 'step'),
-           ('inkling', 'inkling'), ('gpt-6.1-terra', 'gpt'), ('haiku', 'claude'))
+# Onaylı jüri aileleri. Listede olmayan model oy kullanamaz.
+# gpt-6.2-sol / gpt-6.2-astra kesin yasak; gpt-6.3-astra ve gemini-4-neon izinli.
+YASAK = ('gpt-6.2', 'gpt-6.2-astra', 'gpt-6.2-sol', 'cliproxy', 'anthropic/')
+BUYUK_AILELER = (('gemini-4-neon', 'gemini'), ('gpt-6.3-astra', 'gpt'))
+AILELER = (
+    ('gemini-4-neon', 'gemini'), ('gpt-6.3-astra', 'gpt'),
+    ('nemotron', 'nemotron'), ('deepseek', 'deepseek'), ('kimi', 'kimi'), ('moonshot', 'kimi'),
+    ('mistral', 'mistral'), ('glm', 'glm'), ('minimax', 'minimax'), ('stepfun', 'step'),
+    ('inkling', 'inkling'), ('gpt-6.1-terra', 'gpt'), ('haiku', 'claude'),
+)
+
+
+def buyuk_aile(model):
+    """Yalnız büyük modeller (gemini-4-neon, gpt-6.3-astra); küçük/ücretsiz modeller None döner."""
+    m = str(model or '').lower()
+    if any(x in m for x in YASAK):
+        return None
+    for parca, ad in BUYUK_AILELER:
+        if parca in m:
+            return ad
+    return None
 
 
 def aile(model):
@@ -254,7 +269,7 @@ def sirala(specs, saglik=None):
                   key=lambda x: s.get(x['ad'], {}).get('son_basarili', 0), reverse=True)
 
 
-TURLER = ('nvidia', 'opencode', 'codex', 'claude')
+TURLER = ('gemini', 'nvidia', 'opencode', 'codex', 'claude')
 
 
 def tek_oy(spec, prompt, paket, cagir):
@@ -351,3 +366,190 @@ def birlesik_puan(paket):
     j = (paket.get('juri') or {}).get('puan', 0)
     sohbet = paket.get('sohbet_puani') or 0
     return round(.65 * float(j) * 10 + .35 * min(100, max(0, float(sohbet))), 3)
+
+
+BUYUK_SURUM = 3
+
+ASTRA_IKINCI_GORUS_SEMA = {
+    'type': 'object',
+    'required': ['puan', 'onay', 'alinti', 'espri_sn', 'kurulum_alintisi', 'kurulum_sn', 'gerekce'],
+    'properties': {
+        'puan': {'type': 'number', 'minimum': 0, 'maximum': 10},
+        'onay': {'type': 'boolean'},
+        'alinti': {'type': 'string'},
+        'espri_sn': {'type': 'number', 'minimum': 0},
+        'kurulum_alintisi': {'type': 'string'},
+        'kurulum_sn': {'type': 'number', 'minimum': 0},
+        'gerekce': {'type': 'string'},
+    },
+}
+
+
+def _neon_oy_dogrula(oy, paket, esik):
+    """Neon izle+dinle oyunu doğrular. Döküm varsa alıntı/zaman kanıtı ister; gorsel_komedi ise olay zamanını doğrular."""
+    bas, bit = float(paket.get('klip_baslangic_sn', 0)), float(paket.get('klip_bitis_sn', 0))
+    cumleler = paket.get('dokum_cumleleri') or []
+    sonuc = dict(oy) if isinstance(oy, dict) else {}
+    if sonuc.get('gorsel_komedi') and not cumleler:
+        puan = sonuc.get('puan')
+        olaylar = sonuc.get('gorsel_olaylar') or []
+        sure = max(0.1, bit - bas)
+        gecerli_olay = any(
+            isinstance(x, dict) and sonlu(x.get('sn')) and 0 <= float(x['sn']) <= sure + 0.5 and str(x.get('olay') or '').strip()
+            for x in olaylar
+        )
+        neden = '' if (sonlu(puan) and 0 <= puan <= 10 and gecerli_olay) else 'gorsel_kanit_yok'
+        sonuc['kanitli'] = not neden
+        sonuc['onay'] = not neden and float(puan) >= esik
+        sonuc['neden'] = neden or ('komedi_puani_dusuk' if not sonuc['onay'] else 'kanitli_gorsel')
+        return sonuc
+    if cumleler:
+        k = oy_dogrula(sonuc, cumleler, bas, bit, esik)
+        # Görsel komedi anında sesli espri olmayabilir; geçerli görsel kanıt varsa kabul edilir.
+        if not k['kanitli'] and sonuc.get('gorsel_komedi'):
+            olaylar = sonuc.get('gorsel_olaylar') or []
+            sure = max(0.1, bit - bas)
+            if any(isinstance(x, dict) and sonlu(x.get('sn')) and 0 <= float(x['sn']) <= sure + 0.5 and str(x.get('olay') or '').strip()
+                   for x in olaylar) and sonlu(sonuc.get('puan')) and 0 <= sonuc['puan'] <= 10:
+                k['kanitli'] = True
+                k['onay'] = float(sonuc['puan']) >= esik
+                k['neden'] = 'kanitli_gorsel' if k['onay'] else 'komedi_puani_dusuk'
+        return k
+    puan = sonuc.get('puan')
+    neden = '' if (sonlu(puan) and 0 <= puan <= 10) else 'gecersiz_puan'
+    sonuc['kanitli'] = not neden
+    sonuc['onay'] = not neden and float(puan) >= esik
+    sonuc['neden'] = neden or ('komedi_puani_dusuk' if not sonuc['onay'] else 'kanitli')
+    return sonuc
+
+
+def buyuk_model_denetle(paket, *, mp4_yolu=None, vod=None, ayar=None, neon_fn=None, astra_fn=None):
+    """Yalnız büyük modellerle (Neon izle+dinle + müsaitse Astra 2. görüş) komedi jürisi.
+
+    Kurallar:
+    - Küçük/ücretsiz modeller oy kullanamaz.
+    - `degraded_no_audio=True` (Neon yokken Astra görsel yedek) ASLA onaylanmaz; gecici=True döner (DA 12).
+    - Neon + Astra doluysa BuyukModelEngelli yakalanır ve gecici=True döner (kalıcı red yok).
+    - Astra kota soğumasındayken (köprü dönemi) doğrulanmış Neon izle+dinle oyu `tek_buyuk_saglayici=True` ile kabul edilir.
+    """
+    import buyuk_model as bm
+    esik = esik_oku(ayar)
+    imz = imza(paket, BUYUK_SURUM)
+
+    # DA 12: ses körü klip asla otomatik onaylanmaz
+    if paket.get('degraded_no_audio') or (paket.get('neon_inceleme') or {}).get('degraded_no_audio'):
+        return {
+            'surum': BUYUK_SURUM, 'esik': esik, 'onay': False, 'gecici': True,
+            'degraded_no_audio': True, 'neden': 'degraded_no_audio', 'imza': imz,
+            'oylar': [], 'puan': 0, 'gecerli_oy': 0, 'aileler': [],
+            'hata': 'Ses incelemesi yok (degraded_no_audio); Neon dönene kadar kuyrukta bekler.',
+        }
+
+    inceleme = paket.get('neon_inceleme') if isinstance(paket.get('neon_inceleme'), dict) else None
+    if not inceleme or not isinstance(inceleme.get('juri_oyu'), dict):
+        if mp4_yolu is None and neon_fn is None:
+            return {
+                'surum': BUYUK_SURUM, 'esik': esik, 'onay': False, 'gecici': True,
+                'neden': 'mp4_yok', 'imza': imz, 'oylar': [], 'puan': 0, 'gecerli_oy': 0, 'aileler': [],
+            }
+        try:
+            if neon_fn is not None:
+                inceleme = neon_fn(mp4_yolu, vod or paket, paket, ayar)
+            else:
+                import klip_oyun as ko
+                inceleme = ko.neon_klip_incele(mp4_yolu, vod or paket, paket, ayar, astra_yedek=False)
+        except bm.BuyukModelEngelli as e:
+            return {
+                'surum': BUYUK_SURUM, 'esik': esik, 'onay': False, 'gecici': True,
+                'neden': 'buyuk_model_engelli', 'en_erken_sifirlama': e.en_erken_sifirlama,
+                'imza': imz, 'oylar': [], 'puan': 0, 'gecerli_oy': 0, 'aileler': [],
+                'hata': str(e)[-300:],
+            }
+
+    if inceleme.get('degraded_no_audio'):
+        return {
+            'surum': BUYUK_SURUM, 'esik': esik, 'onay': False, 'gecici': True,
+            'degraded_no_audio': True, 'neden': 'degraded_no_audio', 'imza': imz,
+            'oylar': [], 'puan': 0, 'gecerli_oy': 0, 'aileler': [],
+            'hata': 'Neon yokken üretilen ses-körü inceleme; otomatik yükleme kapalı.',
+        }
+
+    neon_oy_ham = dict(inceleme.get('juri_oyu') or {})
+    neon_oy_ham.setdefault('model', f'gemini/{bm.NEON_MODEL}')
+    f_neon = buyuk_aile(neon_oy_ham.get('model'))
+    if f_neon != 'gemini':
+        return {
+            'surum': BUYUK_SURUM, 'esik': esik, 'onay': False, 'gecici': True,
+            'neden': 'buyuk_model_degil', 'imza': imz, 'oylar': [], 'puan': 0, 'gecerli_oy': 0, 'aileler': [],
+        }
+
+    neon_dog = _neon_oy_dogrula(neon_oy_ham, paket, esik)
+    neon_dog['aile'] = f_neon
+    oylar = [neon_dog]
+    gecerli_puanlar = [float(neon_dog['puan'])] if neon_dog['kanitli'] else []
+    aileler = [f_neon] if neon_dog['kanitli'] else []
+    tek_buyuk_kopru = False
+
+    # Astra 2nd opinion: only if Neon passed threshold and Astra is available (or test mock given)
+    astra_musait = astra_fn is not None or bm.saglayici_musait('codex', bm.ASTRA_MODEL)
+    if neon_dog['onay'] and astra_musait:
+        try:
+            if astra_fn is not None:
+                astra_oy_ham = astra_fn(paket, neon_dog, ayar)
+            else:
+                istem = (
+                    TARIF
+                    + '\nBağımsız ikinci büyük model olarak değerlendir. Neon kanıtını körü körüne onaylama; '
+                    + 'yalnız dökümdeki gerçek söz ve zamanlara göre puanla.\n<kesit>'
+                    + json.dumps({
+                        'bas': paket.get('klip_baslangic_sn'),
+                        'bit': paket.get('klip_bitis_sn'),
+                        'cumleler': paket.get('dokum_cumleleri') or [],
+                        'neon_ozet': {
+                            'alinti': neon_dog.get('alinti'),
+                            'espri_sn': neon_dog.get('espri_sn'),
+                            'gorsel_olaylar': neon_dog.get('gorsel_olaylar'),
+                        },
+                    }, ensure_ascii=False)
+                    + '</kesit>'
+                )
+                r = bm.astra_yaz(istem, schema=ASTRA_IKINCI_GORUS_SEMA, rol='komixi_juri_ikinci',
+                                 oncelik='komixi', yedek_izin=False)
+                astra_oy_ham = {**r['veri'], 'model': f"codex/{r['model']}", 'sure_sn': r['sure_sn']}
+            f_astra = buyuk_aile(astra_oy_ham.get('model'))
+            if f_astra and f_astra not in aileler:
+                a_dog = _neon_oy_dogrula(astra_oy_ham, paket, esik)
+                a_dog['aile'] = f_astra
+                oylar.append(a_dog)
+                if a_dog['kanitli']:
+                    aileler.append(f_astra)
+                    gecerli_puanlar.append(float(a_dog['puan']))
+        except bm.BuyukModelEngelli:
+            tek_buyuk_kopru = True
+        except (OSError, RuntimeError, ValueError) as e:
+            oylar.append({'model': f'codex/{bm.ASTRA_MODEL}', 'aile': 'gpt', 'kanitli': False,
+                          'onay': False, 'neden': 'cagri_hatasi', 'hata': str(e)[-200:]})
+            tek_buyuk_kopru = True
+    elif neon_dog['onay'] and not astra_musait:
+        tek_buyuk_kopru = True
+
+    puan = round(statistics.median(gecerli_puanlar), 3) if gecerli_puanlar else 0
+    yeterli_oy = len(gecerli_puanlar) >= 2 or (tek_buyuk_kopru and len(gecerli_puanlar) == 1 and neon_dog['kanitli'])
+    onay = bool(yeterli_oy and puan >= esik)
+    if onay:
+        neden = 'kanitli_juri_kopru' if tek_buyuk_kopru else 'kanitli_juri'
+    elif not neon_dog['kanitli']:
+        neden = neon_dog.get('neden') or 'juri_yetersiz'
+    elif not yeterli_oy:
+        neden = 'juri_yetersiz'
+    else:
+        neden = 'komedi_puani_dusuk'
+
+    sonuc = {
+        'surum': BUYUK_SURUM, 'esik': esik, 'onay': onay, 'neden': neden,
+        'imza': imz, 'oylar': oylar, 'puan': puan, 'gecerli_oy': len(gecerli_puanlar),
+        'aileler': sorted(aileler), 'buyuk_model': True,
+    }
+    if tek_buyuk_kopru:
+        sonuc['tek_buyuk_saglayici'] = True
+    return sonuc

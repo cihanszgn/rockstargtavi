@@ -1414,6 +1414,8 @@ def paket_json(vod: dict, klip: dict, mp4: pathlib.Path, dogrulama: dict, ayar: 
         'duzen': duzen_imzasi(ayar or AYAR_VARSAYILAN, klip_aciklamasi(klip, ayar)),
         **({'oyun_dogrulama': ok} if isinstance(ok, dict) else {}),
         **({'ses_yargisi': klip['ses_yargisi']} if isinstance(klip.get('ses_yargisi'), dict) else {}),
+        **({'neon_inceleme': klip['neon_inceleme']} if isinstance(klip.get('neon_inceleme'), dict) else {}),
+        **({'degraded_no_audio': True} if klip.get('degraded_no_audio') else {}),
         **({'sosyal_model_cagrilari': klip['sosyal_model_cagrilari']} if klip.get('sosyal_model_cagrilari') else {}),
         **({k: klip[k] for k in ('sosyal_kaynak_denetimi', 'sosyal_kaynak_yanitlari', 'sosyal_kaynak_model_cagrilari') if k in klip}),
         **({'sosyal_hata': klip['sosyal_hata']} if klip.get('sosyal_hata') else {}),
@@ -2001,8 +2003,49 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
         ayar_k = ayar
         if (ayar or {}).get('duzen', AYAR_VARSAYILAN['duzen']) == 'kamera':
             ayar_k, kamera_bilgisi = kamera_karari(vod, ayar or {}, ff, kaynak, bas-origin if yerel else bas, sure, yerel)
-        # (A) oyun adı doğrulaması ve (B) dökümsüz klibin kendi sesinden metin: kesimden önce (yazı videoya yanar).
-        vod = klip_zenginlestir(vod, klip, ayar, ff, kaynak, bas-origin if yerel else bas, sure, yerel, tmp_yol)
+        import buyuk_model as _bm
+        buyuk_mod = _bm.komixi_etkin_mi() and not (ayar or {}).get('_oyun_sor')
+        if buyuk_mod:
+            # Büyük model modu: önce yazısız temiz ham kesim üret, Neon 1 çağrıda video+ses izlesin,
+            # sonra doğrulanmış oyun + kısa açıklama + başlık ile nihai dosya tek seferde basılsın.
+            ham_mp4 = tmp_yol / 'ham_klip.mp4'
+            ham_ayar = {**(ayar_k or {}), 'klip_aciklama_yazi': False}
+            ham_metinler = klip_metinleri({**vod, 'oyun': None}, None, ham_ayar)
+            for ad_m, m_val in ham_metinler.items():
+                (tmp_yol / f't_{ad_m}.txt').write_text(m_val or ' ', encoding='utf-8')
+            r_ham = subprocess.run(
+                ffmpeg_komutu(ff, kaynak, bas-origin if yerel else bas, sure, ham_mp4.name,
+                              filtre_yaz(font, ham_metinler, ayar=ham_ayar, aciklama=None), yerel, None),
+                cwd=tmp, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=1200)
+            if r_ham.returncode != 0 or not ham_mp4.exists():
+                raise KlipHatasi(f'ham klip üretilemedi ({r_ham.returncode}): {r_ham.stderr[-600:]}')
+            inceleme = klip_oyun.neon_klip_incele(ham_mp4, vod, klip, ayar, astra_yedek=False)
+            klip['neon_inceleme'] = inceleme
+            klip['degraded_no_audio'] = bool(inceleme.get('degraded_no_audio'))
+            klip['oyun_dogrulama'] = inceleme['oyun_dogrulama']
+            vod = {**vod, 'oyun': inceleme['oyun_dogrulama'].get('oyun')}
+            if not klip.get('aciklama_elle') and inceleme.get('kisa_aciklama'):
+                klip['konusma_kisa_aciklama'] = inceleme['kisa_aciklama']
+            if inceleme.get('baslik'):
+                klip['konusma_baslik'] = inceleme['baslik']
+            klip['konusma_kaynak_denetimi'] = inceleme['konusma_kaynak_denetimi']
+            klip['sosyal_kaynak_denetimi'] = inceleme['sosyal_kaynak_denetimi']
+            # Neon kırpma önerisi varsa güvenli aralıkta uygula (en az KLIP_MIN_SN, en çok 59 sn).
+            ob = float(inceleme.get('onerilen_bas_kaydir_sn') or 0.0)
+            os_ = float(inceleme.get('onerilen_son_kaydir_sn') or 0.0)
+            if ob > 0.5 or abs(os_) > 0.5:
+                yeni_bas = max(0.0, bas + max(0.0, ob))
+                yeni_bit = min(float(vod['sure_sn']), bas + sure + os_)
+                yeni_sure = round(yeni_bit - yeni_bas, 3)
+                klip_min_sn = max(klip_konusma.KLIP_MIN_SN, (ayar or {}).get('klip_min_sn', klip_konusma.KLIP_MIN_SN))
+                if klip_min_sn <= yeni_sure <= 59.0:
+                    bas, sure = round(yeni_bas, 3), yeni_sure
+                    klip['klip_baslangic_sn'] = bas
+                    klip['klip_bitis_sn'] = round(bas + sure, 3)
+                    klip['sure_sn'] = sure
+        else:
+            # (A) oyun adı doğrulaması ve (B) dökümsüz klibin kendi sesinden metin: kesimden önce (yazı videoya yanar).
+            vod = klip_zenginlestir(vod, klip, ayar, ff, kaynak, bas-origin if yerel else bas, sure, yerel, tmp_yol)
         aciklama_metni = klip_aciklamasi(klip, ayar)
         aciklama = aciklama_duzeni(aciklama_metni, aciklama_fontu(), ayar_k, oyun_var=bool(vod.get('oyun')))
         metinler = klip_metinleri(vod, aciklama, ayar)
@@ -2691,6 +2734,30 @@ def aciklama_doldur(ayar: dict, dizin: pathlib.Path, klasor: pathlib.Path | None
     sayac = {'n': 0}
     if not aday or kuru:
         return rapor
+    import buyuk_model as _bm
+    if model is None and _bm.komixi_etkin_mi():
+        cfg = {**AYAR_VARSAYILAN, **(ayar.get('ayar') or {})}
+        for yol, d in aday:
+            d.pop('_tamirlik', None)
+            mp4 = yol.with_suffix('.mp4')
+            if mp4.is_file():
+                sayac['n'] += 1
+                rapor['model_cagrisi'] = sayac['n']
+                inc = klip_oyun.neon_klip_incele(mp4, {'yayinci': d.get('yayinci'), 'kisa_ad': yayinci_kisa_ad(ayar, d),
+                                                       'oyun': d.get('oyun')}, d, cfg, oncelik='backfill')
+                d['neon_inceleme'] = inc
+                d['kisa_aciklama'] = inc.get('kisa_aciklama')
+                d['kisa_aciklama_ham'] = inc.get('kisa_aciklama_ham')
+                if inc.get('baslik'):
+                    d['baslik'] = inc['baslik']
+                d['oyun_dogrulama'] = inc['oyun_dogrulama']
+                d['konusma_kaynak_denetimi'] = inc['konusma_kaynak_denetimi']
+                d['sosyal_kaynak_denetimi'] = inc['sosyal_kaynak_denetimi']
+                yol.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding='utf-8')
+                analiz_onbellegine_isle(dizin, d, d['kisa_aciklama'])
+                rapor['paketler'].append({'paket': str(yol), 'yayinci': d.get('yayinci'),
+                                          'kisa_aciklama': d['kisa_aciklama'], 'ham': d['kisa_aciklama_ham'], 'tamir': False})
+        return rapor
     if model is None:
         model = klip_konusma.ButceliModel(
             klip_konusma.ModelYolu({**klip_konusma.AYAR, **(ayar.get('ayar') or {})}, rol='sosyal'), 4)
@@ -2982,6 +3049,8 @@ def main(argv=None) -> int:
     p = _TrParser(description='Yayın klip hattı (yayın yapmaz).')
     p.add_argument('--ayar', help='yayıncı ayar dosyası (varsayılan otomasyon/klip-yayincilar.json)')
     p.add_argument('--dizin', help='çalışma dizini (YAYIN_KLIP_DIZIN)')
+    p.add_argument('--buyuk-model', dest='buyuk_model', action='store_true',
+                   help='bu çalıştırmada büyük model (Neon/Astra) modunu zorla aç (sosyal/ayarlar.json değişmez)')
     s = p.add_subparsers(dest='komut', required=True)
     t = s.add_parser('tara', help='son biten yayınları listele')
     t.add_argument('--yayinci')
@@ -3044,6 +3113,8 @@ def main(argv=None) -> int:
     c.add_argument('--azami-klip', dest='canli_azami_klip', type=int, help='yayın başına en çok canlı klip (ayar: canli_azami_klip)')
     c.add_argument('--suzgecsiz', action='store_true', help='oyun süzgecine uymasa da işle')
     a = p.parse_args(argv)
+    if getattr(a, 'buyuk_model', False):
+        os.environ['BUYUK_MODEL_KOMIXI'] = '1'
 
     ayar = ayar_yukle(a.ayar)
     dizin = pathlib.Path(a.dizin) if a.dizin else calisma_dizini()

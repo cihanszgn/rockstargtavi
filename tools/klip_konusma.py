@@ -497,7 +497,19 @@ class ModelYolu:
         self.hat.deadline = time.monotonic() + 36000
         local = config.get('eleme', [])
         preferred = ayar['konusma_yargi_model']
-        if 'roller' in config:
+        self.buyuk_model_modu = bool(ayar.get('buyuk_model_etkin'))
+        if not self.buyuk_model_modu:
+            try:
+                import buyuk_model as bm
+                self.buyuk_model_modu = bm.komixi_etkin_mi()
+            except ImportError:
+                self.buyuk_model_modu = False
+        if self.buyuk_model_modu:
+            self.specs = [
+                {'ad': 'gemini/gemini-4-neon', 'tur': 'gemini', 'aile': 'gemini', 'zaman_asimi': 240, 'ag_denemesi': 1},
+                {'ad': 'codex/gpt-6.3-astra', 'tur': 'codex_buyuk', 'aile': 'gpt', 'zaman_asimi': 300, 'ag_denemesi': 1},
+            ]
+        elif 'roller' in config:
             if not ayar.get('konusma_bulut'):
                 raise RuntimeError('NVIDIA klip rolleri için bulut erişimi gerekli')
             # Yalnız bu rolde ölçülüp onaylanan modeller; haber yazarı klip yargıcına dönüşmez.
@@ -574,12 +586,26 @@ class ModelYolu:
         return sorted(hazir, key=kalite_hatasi)
 
     def __call__(self, prompt):
+        if self.buyuk_model_modu:
+            import buyuk_model as bm
+            t = time.monotonic()
+            res = bm.neon_metin(prompt, rol=f'komixi_{self.rol}', oncelik='komixi', yedek_izin=True)
+            ad = f"{res['saglayici']}/{res['model']}"
+            self.son_model = ad
+            self.olcum.append({'model': ad, 'sure_sn': round(time.monotonic() - t, 3), 'ok': True, 'onbellek': res['onbellek']})
+            print(f"  konuşma yargısı {ad}: {len(self.olcum)} çağrı", file=sys.stderr, flush=True)
+            return res['veri'] if isinstance(res['veri'], str) else json.dumps(res['veri'], ensure_ascii=False)
         for spec in self.sirali():
             for attempt in range(max(1, min(2, int(spec.get('ag_denemesi', 1))))):
                 t = time.monotonic()
                 try:
                     self.istek_bekle(spec)
-                    raw = self.hat.model(spec, prompt)
+                    if spec.get('tur') == 'gemini':
+                        import buyuk_model as bm
+                        r_bm = bm.neon_metin(prompt, rol=f'komixi_{self.rol}', oncelik='komixi', yedek_izin=False)
+                        raw = r_bm['veri'] if isinstance(r_bm['veri'], str) else json.dumps(r_bm['veri'], ensure_ascii=False)
+                    else:
+                        raw = self.hat.model(spec, prompt)
                     self.son_model = spec['ad']
                     self.ust_uste[spec['ad']] = 0
                     self.olcum.append({'model': spec['ad'], 'sure_sn': round(time.monotonic()-t, 3), 'ok': True})
@@ -1307,6 +1333,180 @@ def ses_birlestir(item, ses, cfg):
     return item
 
 
+NEON_VOD_SEMA = {
+    'type': 'object',
+    'required': ['anlar'],
+    'properties': {
+        'anlar': {
+            'type': 'array',
+            'items': {
+                'type': 'object',
+                'required': ['bas_sn', 'bit_sn', 'puan', 'anlasilir', 'gerekce', 'baslik'],
+                'properties': {
+                    'bas_sn': {'type': 'number', 'minimum': 0},
+                    'bit_sn': {'type': 'number', 'minimum': 0},
+                    'puan': {'type': 'number', 'minimum': 0, 'maximum': 10},
+                    'anlasilir': {'type': 'boolean'},
+                    'gorsel_komedi': {'type': 'boolean'},
+                    'gerekce': {'type': 'string'},
+                    'baslik': {'type': 'string'},
+                    'kisa_aciklama': {'type': ['string', 'null']},
+                },
+            },
+        },
+    },
+}
+
+
+def _zirve_proxy_cikar(vod, pencere_bas, pencere_bit, hedef, ff, zaman_asimi=180):
+    """DA 4: Sohbet/kahkaha zirvesi +-60 sn için ucuz 360p 1 fps + mono AAC proxy çıkarır."""
+    kaynak = vod.get('hls') or vod.get('kaynak')
+    if not kaynak or not ff:
+        return None
+    sure = max(5.0, min(140.0, float(pencere_bit) - float(pencere_bas)))
+    cmd = [
+        ff, '-hide_banner', '-loglevel', 'error', '-y',
+        '-ss', f'{max(0.0, float(pencere_bas)):.2f}',
+        '-i', str(kaynak),
+        '-t', f'{sure:.2f}',
+        '-map', '0:v:0?', '-map', '0:a:0?',
+        '-vf', 'fps=1,scale=-2:360,scale=trunc(iw/2)*2:trunc(ih/2)*2',
+        '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '32', '-pix_fmt', 'yuv420p',
+        '-ac', '1', '-ar', '24000', '-c:a', 'aac', '-b:a', '48k',
+        '-movflags', '+faststart',
+        str(hedef),
+    ]
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=zaman_asimi,
+                           creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0) if os.name == 'nt' else 0)
+        return hedef if r.returncode == 0 and pathlib.Path(hedef).is_file() and pathlib.Path(hedef).stat().st_size > 1024 else None
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def _neon_vod_cevaplari_cevir(anlar, vod_sure, cfg, kaynak_etiketi='neon_vod'):
+    out = []
+    for a in anlar or []:
+        if not isinstance(a, dict):
+            continue
+        try:
+            bas = max(0.0, float(a['bas_sn']))
+            bit = min(float(vod_sure), float(a['bit_sn']))
+            puan = float(a['puan'])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if bit <= bas + 4.0 or not 0 <= puan <= 10:
+            continue
+        kisa = kisa_aciklama_dogrula(a.get('kisa_aciklama'), cfg) if a.get('kisa_aciklama') else None
+        baslik = re.sub(r'\s+', ' ', str(a.get('baslik') or '')).strip()[:90]
+        if not baslik or yasak_kelime_var(baslik):
+            continue
+        peak = round((bas + bit) / 2.0, 2)
+        ans = {
+            'bas_sn': round(bas, 2),
+            'bit_sn': round(bit, 2),
+            'puan': puan,
+            'anlasilir': bool(a.get('anlasilir', True)),
+            'gorsel_komedi': bool(a.get('gorsel_komedi', False)),
+            'gerekce': str(a.get('gerekce') or '').strip()[:300],
+            'baslik': baslik,
+            'kisa_aciklama': kisa,
+        }
+        out.append((
+            {
+                'zirve_sn': peak,
+                'zirve_dilimleri': [peak],
+                'puan': 0,
+                'klip_baslangic_sn': ans['bas_sn'],
+                'klip_bitis_sn': ans['bit_sn'],
+                'baskin': 'konusma' if not ans['gorsel_komedi'] else 'gorsel',
+                'kaynaklar': [kaynak_etiketi],
+            },
+            ans,
+        ))
+    return out
+
+
+def neon_vod_tara(vod, sentences, adaylar, dizin, cfg, ff, *, ses=None, cagir_metin=None, cagir_izle=None):
+    """Tek büyük-model VOD taraması (Neon 1M bağlam) + DA 4: sohbet/kahkaha zirvelerinin +-60 sn proxy incelemesi."""
+    import buyuk_model as bm
+    ad = cfg.get('kisa_ad') or vod.get('yayinci') or 'Yayıncı'
+    satirlar = [f"[{s['bas']:.1f}-{s['bit']:.1f}] {s['metin']}" for s in sentences]
+    zirveler = sorted(
+        [{'sn': round(float(k['zirve_sn']), 1), 'puan': round(float(k.get('puan', 0)), 1),
+          'kaynak': k.get('baskin', 'sohbet')} for k in adaylar],
+        key=lambda x: x['puan'], reverse=True,
+    )[:12]
+    # 250k karakter tavanı: çoğu 2-4 saatlik VOD tek çağrıya sığar; daha uzunsa parçalara bölünür.
+    parcalar, cur, cur_len = [], [], 0
+    for s in satirlar:
+        if cur and cur_len + len(s) + 1 > 240000:
+            parcalar.append('\n'.join(cur))
+            cur, cur_len = [], 0
+        cur.append(s)
+        cur_len += len(s) + 1
+    if cur:
+        parcalar.append('\n'.join(cur))
+
+    judged, olcum = [], []
+    for idx, metin in enumerate(parcalar):
+        istem = (
+            f'You are a strict Turkish YouTube Shorts clip scout for streamer "{ad}" (Komixi).\n'
+            'Find the funniest, standalone 18-55 second moments in this livestream transcript.\n'
+            'Prefer sharp punchlines, comedic timing, fails, or surprising moments that make sense without stream context.\n'
+            'Chat/laughter peak hints (seconds) are provided; use them as clues, not automatic wins.\n'
+            'Return up to 10 best moments (puan >= 4) with exact source seconds [bas_sn, bit_sn], natural Turkish baslik (<=90 chars), '
+            'and optional kisa_aciklama (<=45 chars, no profanity/clickbait/hashtags).\n'
+            f'<zirveler>{json.dumps(zirveler, ensure_ascii=False)}</zirveler>\n'
+            f'<dokum parca="{idx + 1}/{len(parcalar)}">\n{metin}\n</dokum>'
+        )
+        res = (cagir_metin(istem, NEON_VOD_SEMA) if cagir_metin is not None
+               else bm.neon_metin(istem, NEON_VOD_SEMA, rol='komixi_vod_tara', oncelik='komixi', yedek_izin=True))
+        olcum.append({'model': res.get('model', bm.NEON_MODEL), 'sure_sn': res.get('sure_sn', 0),
+                      'ok': True, 'onbellek': bool(res.get('onbellek')), 'tur': 'vod_dokum'})
+        judged.extend(_neon_vod_cevaplari_cevir((res.get('veri') or {}).get('anlar'), vod['sure_sn'], cfg, 'neon_vod'))
+
+    # DA 4: Sohbet/kahkaha zirve pencerelerinde (+-60 sn) konuşmasız komik anlar için 360p 1 fps + ses proxy incelemesi.
+    if cfg.get('konusma_zirve_proxy', True) and adaylar and (cagir_izle is not None or (vod.get('hls') or vod.get('kaynak'))):
+        en_iyi_zirveler = sorted(adaylar, key=lambda k: float(k.get('puan', 0)), reverse=True)[:int(cfg.get('konusma_zirve_proxy_adet', 2))]
+        with tempfile.TemporaryDirectory(prefix='neon-zirve-') as td:
+            for zi, zk in enumerate(en_iyi_zirveler):
+                z_sn = float(zk['zirve_sn'])
+                p_bas = max(0.0, z_sn - 60.0)
+                p_bit = min(float(vod['sure_sn']), z_sn + 60.0)
+                proxy_yol = (
+                    pathlib.Path(td) / f'zirve-{zi}.mp4'
+                    if cagir_izle is not None
+                    else _zirve_proxy_cikar(vod, p_bas, p_bit, pathlib.Path(td) / f'zirve-{zi}.mp4', ff)
+                )
+                if proxy_yol is None:
+                    continue
+                if cagir_izle is not None and not proxy_yol.exists():
+                    proxy_yol.write_bytes(b'proxy')
+                z_istem = (
+                    f'Watch and listen to this low-fps proxy around a chat/laughter peak for streamer "{ad}" '
+                    f'(proxy t=0 corresponds to VOD source second {p_bas:.1f}, duration {p_bit - p_bas:.1f}s).\n'
+                    'Specifically look for NON-SPEECH funny moments (visual fails, jump scares, laughs, reactions, comedic silence) '
+                    'that a text-only transcript would miss! Return timestamps in ABSOLUTE VOD seconds '
+                    f'(between {p_bas:.1f} and {p_bit:.1f}), with gorsel_komedi=true for non-speech comedy.'
+                )
+                try:
+                    z_res = (
+                        cagir_izle(proxy_yol, z_istem, NEON_VOD_SEMA)
+                        if cagir_izle is not None
+                        else bm.neon_izle(proxy_yol, z_istem, NEON_VOD_SEMA, rol='komixi_zirve_proxy',
+                                          oncelik='komixi', proxy=False)
+                    )
+                    olcum.append({'model': z_res.get('model', bm.NEON_MODEL), 'sure_sn': z_res.get('sure_sn', 0),
+                                  'ok': True, 'onbellek': bool(z_res.get('onbellek')), 'tur': 'zirve_proxy'})
+                    judged.extend(_neon_vod_cevaplari_cevir((z_res.get('veri') or {}).get('anlar'), vod['sure_sn'], cfg, 'neon_zirve_proxy'))
+                except bm.BuyukModelEngelli:
+                    raise
+                except (OSError, RuntimeError, ValueError):
+                    pass
+    return judged, {'olcum': olcum, 'parca_sayisi': len(parcalar)}
+
+
 def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
            model=None, dokumcu=dokum_al):
     """Önce bütün ASR, sonra bütün LLM: VRAM'de aynı anda tutulmazlar."""
@@ -1343,74 +1543,90 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
             extra = ses_adaylari(ses, adaylar, vod, cfg)
             report['ses_olay']['aday'] = [x['zirve_sn'] for x in extra]
             adaylar = list(adaylar) + extra
-        if model is None:
-            model = ModelYolu(cfg)
-        model = ButceliModel(model, cfg['konusma_cagri_butcesi'] * max(1, math.ceil(vod['sure_sn']/7200)))
-        folder = pathlib.Path(dizin) / 'dokum' / vod['anahtar'].replace(':', '-')
-        judged, valid_count, covered = [], 0, []
-        windows = []
-        for k in adaylar:
-            a = max(0, min(k['klip_baslangic_sn'] - 15, k['zirve_sn'] - 40))
-            b = min(vod['sure_sn'], max(k['klip_bitis_sn'] + 15, k['zirve_sn'] + 20))
-            window = [s for s in sentences if s['bas'] >= a and s['bit'] <= b]
-            windows.append(window)
-        batch = None
-        if cfg['konusma_toplu'] and len(windows) > 1:
-            batch = []
-            for group in pencere_gruplari(windows, cfg['konusma_aday_toplu'], cfg['konusma_toplu_karakter']):
-                batch.extend(toplu_yargi(group, model, folder, cfg))
-        for i, (k, window) in enumerate(zip(adaylar, windows)):
-            if batch is not None:
-                answer = batch[i][0] if batch[i] else ({'puan': 0, 'anlasilir': False,
-                    'gerekce': 'Toplu yargıda bağımsız olay bulunmadı.'} if batch[i] == [] else None)
-            else:
-                answer = yargi_onbellek(window, model, folder, False, cfg) if window else None
-            report['adaylar'].append({'zirve_sn': k['zirve_sn'], 'yargi': answer})
-            if answer is not None:
-                valid_count += 1
-            judged.append((k, answer))
-        if full:
-            size, overlap = cfg['konusma_pencere_sn'], cfg['konusma_ortusme_sn']
-            if not 0 <= overlap < size:
-                raise ValueError('tarama örtüşmesi pencere boyundan küçük olmalı')
-            scan = []
-            for a in range(0, math.ceil(vod['sure_sn']), int(size-overlap)):
-                window = [s for s in sentences if a <= s['bas'] and s['bit'] <= a + size]
-                if window:
-                    scan.append((a, window))
-            scan_answers = []
-            if cfg['konusma_toplu']:
-                for group in pencere_gruplari([w for _, w in scan], cfg['konusma_tarama_toplu'], cfg['konusma_toplu_karakter']):
-                    scan_answers.extend(toplu_yargi(group, model, folder, cfg, True))
-            else:
-                scan_answers = [yargi_onbellek(w, model, folder, True, cfg) for _, w in scan]
-            report['tarama_pencereleri'] = {'planlanan': len(scan), 'gecerli': sum(x is not None for x in scan_answers)}
-            for (a, window), answers in zip(scan, scan_answers):
-                if answers is None:
-                    continue
-                valid_count += 1
-                covered.append((a, a + size))
-                report['tarama_anlari'].extend(answers)
-                for answer in answers:
-                    peak = (answer['bas_sn'] + answer['bit_sn']) / 2
-                    judged.append(({'zirve_sn': peak, 'zirve_dilimleri': [peak], 'puan': 0,
-                                    'klip_baslangic_sn': answer['bas_sn'], 'klip_bitis_sn': answer['bit_sn'],
-                                    'baskin': 'konusma', 'kaynaklar': ['tarama']}, answer))
-        if not valid_count:
-            raise RuntimeError('dil modeli geçerli yargı veremedi: ' + hata_ozeti(getattr(model, 'olcum', [])))
-        checks = {}
-        if cfg['konusma_kaynak_denetimi']:
-            claims = [{'id': str(i), 'dokum': [s for s in sentences
-                       if a['bas_sn'] <= s['bas'] and s['bit'] <= a['bit_sn']], 'yargi': a}
-                      for i, (_, a) in enumerate(judged)
-                      if a and a['anlasilir'] and a['puan'] >= cfg['konusma_min_puan']]
-            if claims:
-                verifier = ModelYolu(cfg, rol='dogrulama')
-                try:
-                    checks = kaynak_denetimi(claims, verifier, report.setdefault('kaynak_yanitlari', []))
-                    report['kaynak_denetimleri'] = checks
-                finally:
-                    report['kaynak_model_cagrilari'] = verifier.olcum
+        buyuk_mod = bool(cfg.get('buyuk_model_etkin'))
+        if not buyuk_mod:
+            try:
+                import buyuk_model as _bm
+                buyuk_mod = _bm.komixi_etkin_mi()
+            except ImportError:
+                buyuk_mod = False
+        if buyuk_mod and model is None:
+            judged, vod_rapor = neon_vod_tara(vod, sentences, adaylar, dizin, cfg, ff, ses=ses)
+            valid_count = len(judged)
+            covered = [(0, vod['sure_sn'])]
+            report['tarama_anlari'] = [a for _, a in judged]
+            report['model_cagrilari'] = vod_rapor['olcum']
+            report['buyuk_model_vod'] = True
+            checks = {}
+        else:
+            if model is None:
+                model = ModelYolu(cfg)
+            model = ButceliModel(model, cfg['konusma_cagri_butcesi'] * max(1, math.ceil(vod['sure_sn']/7200)))
+            folder = pathlib.Path(dizin) / 'dokum' / vod['anahtar'].replace(':', '-')
+            judged, valid_count, covered = [], 0, []
+            windows = []
+            for k in adaylar:
+                a = max(0, min(k['klip_baslangic_sn'] - 15, k['zirve_sn'] - 40))
+                b = min(vod['sure_sn'], max(k['klip_bitis_sn'] + 15, k['zirve_sn'] + 20))
+                window = [s for s in sentences if s['bas'] >= a and s['bit'] <= b]
+                windows.append(window)
+            batch = None
+            if cfg['konusma_toplu'] and len(windows) > 1:
+                batch = []
+                for group in pencere_gruplari(windows, cfg['konusma_aday_toplu'], cfg['konusma_toplu_karakter']):
+                    batch.extend(toplu_yargi(group, model, folder, cfg))
+            for i, (k, window) in enumerate(zip(adaylar, windows)):
+                if batch is not None:
+                    answer = batch[i][0] if batch[i] else ({'puan': 0, 'anlasilir': False,
+                        'gerekce': 'Toplu yargıda bağımsız olay bulunmadı.'} if batch[i] == [] else None)
+                else:
+                    answer = yargi_onbellek(window, model, folder, False, cfg) if window else None
+                report['adaylar'].append({'zirve_sn': k['zirve_sn'], 'yargi': answer})
+                if answer is not None:
+                    valid_count += 1
+                judged.append((k, answer))
+            if full:
+                size, overlap = cfg['konusma_pencere_sn'], cfg['konusma_ortusme_sn']
+                if not 0 <= overlap < size:
+                    raise ValueError('tarama örtüşmesi pencere boyundan küçük olmalı')
+                scan = []
+                for a in range(0, math.ceil(vod['sure_sn']), int(size-overlap)):
+                    window = [s for s in sentences if a <= s['bas'] and s['bit'] <= a + size]
+                    if window:
+                        scan.append((a, window))
+                scan_answers = []
+                if cfg['konusma_toplu']:
+                    for group in pencere_gruplari([w for _, w in scan], cfg['konusma_tarama_toplu'], cfg['konusma_toplu_karakter']):
+                        scan_answers.extend(toplu_yargi(group, model, folder, cfg, True))
+                else:
+                    scan_answers = [yargi_onbellek(w, model, folder, True, cfg) for _, w in scan]
+                report['tarama_pencereleri'] = {'planlanan': len(scan), 'gecerli': sum(x is not None for x in scan_answers)}
+                for (a, window), answers in zip(scan, scan_answers):
+                    if answers is None:
+                        continue
+                    valid_count += 1
+                    covered.append((a, a + size))
+                    report['tarama_anlari'].extend(answers)
+                    for answer in answers:
+                        peak = (answer['bas_sn'] + answer['bit_sn']) / 2
+                        judged.append(({'zirve_sn': peak, 'zirve_dilimleri': [peak], 'puan': 0,
+                                        'klip_baslangic_sn': answer['bas_sn'], 'klip_bitis_sn': answer['bit_sn'],
+                                        'baskin': 'konusma', 'kaynaklar': ['tarama']}, answer))
+            if not valid_count:
+                raise RuntimeError('dil modeli geçerli yargı veremedi: ' + hata_ozeti(getattr(model, 'olcum', [])))
+            checks = {}
+            if cfg['konusma_kaynak_denetimi']:
+                claims = [{'id': str(i), 'dokum': [s for s in sentences
+                           if a['bas_sn'] <= s['bas'] and s['bit'] <= a['bit_sn']], 'yargi': a}
+                          for i, (_, a) in enumerate(judged)
+                          if a and a['anlasilir'] and a['puan'] >= cfg['konusma_min_puan']]
+                if claims:
+                    verifier = ModelYolu(cfg, rol='dogrulama')
+                    try:
+                        checks = kaynak_denetimi(claims, verifier, report.setdefault('kaynak_yanitlari', []))
+                        report['kaynak_denetimleri'] = checks
+                    finally:
+                        report['kaynak_model_cagrilari'] = verifier.olcum
         combined = []
         klip_min_sn = max(KLIP_MIN_SN, cfg['klip_min_sn'])
         klip_azami_sn = cfg.get('klip_azami_sn', 55)
@@ -1431,7 +1647,7 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
                 if not answer['anlasilir'] or answer['puan'] < cfg['konusma_min_puan']:
                     report['kararlar'].append({**decision, 'sonuc': 'içerik vetosu', 'yargi': answer})
                     continue
-                if cfg['konusma_kaynak_denetimi']:
+                if cfg['konusma_kaynak_denetimi'] and not (buyuk_mod and model is None):
                     check = checks[str(i)]
                     if not check['onay']:
                         report['kararlar'].append({**decision, 'sonuc': 'kaynak vetosu', 'yargi': answer, 'denetim': check})
@@ -1487,12 +1703,22 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
                 ses_birlestir(item, ses, cfg)
             seconds = int(item['zirve_sn'])
             item['zirve_zaman'] = f'{seconds//60}:{seconds%60:02d}'
-        report.update(durum='açık', model_cagrilari=getattr(model, 'olcum', []),
-                      cagrilar=model.sayac, cagri_tavani=model.limit)
+        report.update(durum='açık',
+                      model_cagrilari=report.get('model_cagrilari') or getattr(model, 'olcum', []),
+                      cagrilar=getattr(model, 'sayac', len(report.get('model_cagrilari') or [])),
+                      cagri_tavani=getattr(model, 'limit', 0))
         return son_secim(merged, cfg, engelli), report
     except ModelKotasi:
         raise
-    except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as e:
+    except Exception as e:
+        try:
+            import buyuk_model as _bm
+            if isinstance(e, _bm.BuyukModelEngelli):
+                raise
+        except ImportError:
+            pass
+        if not isinstance(e, (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired)):
+            raise
         report['neden'] = str(e)[-1000:]
         return son_secim(adaylar, cfg, engelli), report
     finally:

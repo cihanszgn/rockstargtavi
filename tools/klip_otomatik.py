@@ -64,8 +64,13 @@ def yayincilar() -> list[str]:
 def kalite_ozeti() -> str:
     """Log satırı: kurallar sosyal/ayarlar.json'dan okunur (sabit sayı yazılmaz)."""
     try:
+        import buyuk_model as bm
         import sosyal_yayinla as sy
-        k = sy.klip_ayari(json.loads((KOK / "sosyal" / "ayarlar.json").read_text(encoding="utf-8")))
+        ayar = json.loads((KOK / "sosyal" / "ayarlar.json").read_text(encoding="utf-8"))
+        k = sy.klip_ayari(ayar)
+        if bm.komixi_etkin_mi(ayar):
+            return (f"büyük model etkin (Neon izle+dinle + müsaitse Astra 2. görüş, eşik ≥ {k['juri_min_puan']:g}); "
+                    f"günlük en çok {k['gizli_gunluk_en_fazla']} gizli Shorts, degraded_no_audio yüklenmez.")
         return (f"son MP4'te yayıncı kamerası ve en az iki bağımsız aileden kanıtlı jüri zorunlu (medyan ≥ {k['juri_min_puan']:g}); "
                 f"günlük en çok {k['gizli_gunluk_en_fazla']} gizli Shorts, fazlası puan sırasıyla kuyruğa.")
     except (OSError, ValueError, KeyError, ImportError) as e:
