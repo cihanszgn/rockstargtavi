@@ -156,7 +156,7 @@ class KomixiPaylas(KlipPaylasim):
         self.assertEqual(durum, "atlandi")
         self.assertIn("Shorts", ayrinti)
         durum, ayrinti = self.paylas(kkomut(oge_id="k2"), self.ayar_(), YasakAg())
-        self.assertEqual(durum, "atlandi")
+        self.assertEqual(durum, "bekle")   # PC medyayı hazırlayana dek komut süresince bekler, ağa çıkılmaz
         self.assertIn("hazır değil", ayrinti)
         durum, _ = self.paylas(kkomut(oge_id="yok"), self.ayar_(), YasakAg())
         self.assertEqual(durum, "atlandi")

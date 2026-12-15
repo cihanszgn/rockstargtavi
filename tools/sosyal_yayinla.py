@@ -1903,7 +1903,8 @@ def komixi_paylas(komut: dict, ayar: dict, veri: list, *, kayit_yolu, manifest_y
         return "atlandi", "Klip bulunamadı ya da Komixi klibi değil."
     video = ks.bul(manifest, komut["oge"])
     if video is None:
-        return "atlandi", "Klip paylaşıma hazır değil (onay, jüri ya da medya sunucusu yüklemesi eksik)."
+        # PC ajanı (panel_ajan.py, paylas_hazirla) onayı ve medya yüklemesini bitirene dek komut bekler; süresi dolarsa düşer.
+        return "bekle", "Klip henüz paylaşıma hazır değil: bilgisayar onayı ve medya yüklemesini bitirince gönderilir."
     if video.get("youtube"):
         return "atlandi", "Bu klip YouTube'da zaten var: " + video["youtube"]
     if video["sure"] > SHORTS_AZAMI_SN:

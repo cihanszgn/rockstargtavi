@@ -30,9 +30,10 @@ KAYNAK = "otomasyon/kaynaklar.json"
 OZEL = "sosyal/kuyruk-ozel.json"
 KOMUT = "sosyal/panel-komut-kuyruk.json"
 SONUC = "sosyal/panel-komut-sonuc.json"     # yayın akışı yazar; panel yalnız okur
+STIL = "otomasyon/stiller.json"             # Komixi yazı stilleri (Faz C); PC render kodu okur
 
 # dosya -> geri alınabilir mi (komut kuyruğu yalnız eklenir, geri alınmaz)
-DOSYALAR = {AYAR: True, KAYNAK: True, OZEL: True, KOMUT: False}
+DOSYALAR = {AYAR: True, KAYNAK: True, OZEL: True, KOMUT: False, STIL: True}
 
 PLATFORMLAR = ("x", "reddit", "instagram", "instagram_reel", "youtube")
 DILLER = ("tr", "en", "fr", "es", "de", "nl", "zh")
@@ -429,7 +430,14 @@ def komutlar_dogrula(b) -> list[str]:
     return h
 
 
-SEMA = {AYAR: ayar_dogrula, KAYNAK: kaynaklar_dogrula, OZEL: ozel_dogrula, KOMUT: komutlar_dogrula}
+def stiller_dogrula(b) -> list[str]:
+    """Render kodunun kullandığı doğrulayıcının aynısı (panel/stil_kurallari.py)."""
+    from .stil_kurallari import dogrula as _stil
+    return _stil(b)
+
+
+STIL_YOLLARI = {("stiller",), ("varsayilan",), ("surum",)}
+SEMA = {AYAR: ayar_dogrula, KAYNAK: kaynaklar_dogrula, OZEL: ozel_dogrula, KOMUT: komutlar_dogrula, STIL: stiller_dogrula}
 BOS_BELGE = {OZEL: {"surum": 1, "_aciklama": "Panelin sıra düzeltmeleri (iptal, erteleme, öncelik, metin). "
                                               "Elle değiştirme; panel yazar, sosyal_kuyruk.py okur.", "ogeler": {}},
              KOMUT: {"surum": 1, "_aciklama": "Panelin 'Şimdi paylaş' ve Komixi paylaşım komutları (yalnız eklenir). "
@@ -447,6 +455,8 @@ def yama_izinli(dosya: str, yol: list) -> bool:
                 and bool(KIMLIK.match(t[1][1:]))) or (len(t) == 2 and t[0] == "sinirlar" and t[1] in SINIR_ALANLARI)
     if dosya == OZEL:
         return len(t) == 2 and t[0] == "ogeler" and isinstance(t[1], str) and bool(OGE_KIMLIK.match(t[1]))
+    if dosya == STIL:
+        return t in STIL_YOLLARI
     return False
 
 
