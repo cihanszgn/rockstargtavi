@@ -6,6 +6,7 @@ import json
 import os
 import pathlib
 import sys
+import time
 from unittest import mock
 
 import pytest
@@ -256,9 +257,13 @@ def test_iki_saglayici_da_doluysa_fail_closed_engelli(tmp_path, monkeypatch):
 
     with pytest.raises(bm.BuyukModelEngelli) as exc:
         bm.astra_yaz("test", veri_dizin=tmp_path, simdi=ts, onbellek=False)
-    assert exc.value.en_erken_sifirlama == "2026-12-16 09:00"
+    # The board's `until` is HOST-LOCAL (kota.py convention); en_erken_sifirlama is always IST (heyet-1 F2).
+    # On the owner's +03:00 machine both are "2026-12-16 09:00"; on any other host the same instant is asserted.
+    beklenen = datetime.datetime.fromtimestamp(
+        datetime.datetime(2026, 12, 16, 9, 0).timestamp(), bm.IST_TZ).strftime("%Y-%m-%d %H:%M")
+    assert exc.value.en_erken_sifirlama == beklenen
     engelli = bm.engelli_oku(tmp_path)
-    assert engelli is not None and engelli["en_erken_sifirlama"] == "2026-12-16 09:00"
+    assert engelli is not None and engelli["en_erken_sifirlama"] == beklenen
 
 
 def test_medya_proxy_komutu_480p_mono_aac(tmp_path):
@@ -355,15 +360,22 @@ def test_da7a_dosya_kilidi_zaman_asimi_butce_doldu_verir(tmp_path, monkeypatch):
     """DA item 7(a): lock timeout fails closed with BuyukModelButceDoldu instead of yielding unlocked."""
     monkeypatch.setenv("KOTA_DURUMU_YOLU", str(tmp_path / "bos.json"))
     monkeypatch.setattr(bm, "KILIT_BEKLE_SN", 0.08)
-    kilit = tmp_path / "butce.lock"
-    kilit.write_text("99999\n", encoding="utf-8")
+    cagrilar = []
 
-    with pytest.raises(bm.BuyukModelButceDoldu):
-        bm.neon_metin(
-            "kilitli", SCHEMA_SIMPLE, yedek_izin=False, onbellek=False,
-            veri_dizin=tmp_path, calistirici=lambda **kw: ('{"ok": true, "puan": 5}', {}),
-            retry_bekle_sn=0,
-        )
+    def sahte(**kw):
+        cagrilar.append(kw["saglayici"])
+        return '{"ok": true, "puan": 5}', {}
+
+    # heyet-1 F3: the lock is a kernel lock on a persistent file, so "held" means really held (a leftover lock
+    # FILE no longer blocks anyone - see test_dab_s2_olu_pid_kilidi_hemen_temizlenir).
+    with bm._dosya_kilidi(tmp_path / "butce.lock"):
+        with pytest.raises(bm.BuyukModelButceDoldu):
+            bm.neon_metin(
+                "kilitli", SCHEMA_SIMPLE, yedek_izin=False, onbellek=False,
+                veri_dizin=tmp_path, calistirici=sahte, retry_bekle_sn=0,
+            )
+    assert cagrilar == []  # fail closed: no provider call without a reservation
+    assert not (tmp_path / "butce.json").exists()
 
 
 def test_da7b_bozuk_butce_json_sifir_sayilmaz_kapali_guvenli(tmp_path, monkeypatch):
@@ -456,24 +468,26 @@ def _ist_simdi():
 
 
 def test_dab_s2_kilit_zaman_asimi_gece_yarisi_degil_bes_dakika_sonra_dener(tmp_path, monkeypatch):
-    """S2: a lock held by a LIVE process times out as a transient busy error, reset ~now+5 min (not 00:00)."""
-    import socket
+    """S2: a lock held by a LIVE owner times out as a transient busy error, reset ~now+5 min (not 00:00)."""
     monkeypatch.setenv("KOTA_DURUMU_YOLU", str(tmp_path / "bos.json"))
     monkeypatch.setattr(bm, "KILIT_BEKLE_SN", 0.08)
-    makine = (socket.gethostname() or "bilinmeyen").replace(" ", "_")
-    (tmp_path / "butce.lock").write_text(f"{os.getpid()} {makine}\n", encoding="ascii")
     once = _ist_simdi()
-    with pytest.raises(bm.BuyukModelButceDoldu) as hata:
-        bm.neon_metin(
-            "kilitli", SCHEMA_SIMPLE, yedek_izin=False, onbellek=False,
-            veri_dizin=tmp_path, calistirici=lambda **kw: ('{"ok": true, "puan": 5}', {}),
-            retry_bekle_sn=0,
-        )
+    with bm._dosya_kilidi(tmp_path / "butce.lock"):  # the live owner (heyet-1 F3: a real kernel lock)
+        with pytest.raises(bm.BuyukModelButceDoldu) as hata:
+            bm.neon_metin(
+                "kilitli", SCHEMA_SIMPLE, yedek_izin=False, onbellek=False,
+                veri_dizin=tmp_path, calistirici=lambda **kw: ('{"ok": true, "puan": 5}', {}),
+                retry_bekle_sn=0,
+            )
+        # a live owner's lock is never stolen: it is still held, so a second attempt times out too
+        with pytest.raises(TimeoutError):
+            with bm._dosya_kilidi(tmp_path / "butce.lock", bekle_sn=0.05):
+                pass
     sifirlama = datetime.datetime.strptime(hata.value.en_erken_sifirlama, "%Y-%m-%d %H:%M").replace(
         tzinfo=once.tzinfo)
     fark = (sifirlama - once).total_seconds()
     assert 240 <= fark <= 370, (hata.value.en_erken_sifirlama, once.isoformat())
-    assert (tmp_path / "butce.lock").exists()  # a live owner's lock is never stolen
+    assert not (tmp_path / "butce.json").exists()  # nothing was reserved behind the owner's back
 
 
 def test_dab_s2_olu_pid_kilidi_hemen_temizlenir(tmp_path, monkeypatch):
@@ -492,7 +506,12 @@ def test_dab_s2_olu_pid_kilidi_hemen_temizlenir(tmp_path, monkeypatch):
         retry_bekle_sn=0,
     )
     assert r["veri"]["puan"] == 5
-    assert not (tmp_path / "butce.lock").exists()
+    # heyet-1 F3: the lock file itself is persistent now (never unlinked, so no WinError 32 race); what must
+    # hold is that the dead owner's leftover blocks nobody - the lock is free again right after the call.
+    t0 = time.monotonic()
+    with bm._dosya_kilidi(tmp_path / "butce.lock", bekle_sn=0.5):
+        pass
+    assert time.monotonic() - t0 < 0.3
 
 
 def test_dab_c1_bilinmeyen_katman_komixi_kullanimini_okur_ve_yazar(tmp_path):

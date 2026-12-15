@@ -30,6 +30,7 @@ import math
 import os
 import pathlib
 import platform
+import random
 import re
 import shutil
 import socket
@@ -65,6 +66,10 @@ ONCELIK_TABANLARI = {
 KILIT_BEKLE_SN = 10.0
 # Lock-busy (transient) waits retry after this many seconds instead of blocking the VOD until midnight (DA-b R2 S2).
 KILIT_MESGUL_SIFIRLAMA_SN = 300
+# Windows: os.replace / open fail with PermissionError while another process holds the target open (readers
+# open without FILE_SHARE_DELETE). Those collisions last milliseconds: retry briefly before failing closed (F3).
+YAZMA_TEKRAR_SN = 2.0
+OKUMA_TEKRAR_SN = 0.5
 
 IST_TZ = datetime.timezone(datetime.timedelta(hours=3))
 CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
@@ -85,6 +90,20 @@ class BuyukModelHatasi(RuntimeError):
 
 class _GonderimOncesiHata(BuyukModelHatasi):
     """Pre-send setup failure before any CLI subprocess is spawned (safe to refund reserved budget)."""
+
+
+class BuyukModelCliHatasi(BuyukModelHatasi):
+    """A CLI run failed. `cli_metni` is ONLY the CLI's own error text (its stderr, its error envelope or its
+    error events) — never the command line, the prompt or the model's reply. Quota and transient detection read
+    this field alone, so text the streamer/chat/model produced can never start a quota cooldown (heyet-1 F8)."""
+
+    def __init__(self, mesaj: str, *, cli_metni: str = "") -> None:
+        super().__init__(mesaj)
+        self.cli_metni = str(cli_metni or "")
+
+
+class _KotaHatasi(BuyukModelCliHatasi):
+    """Internal marker: the provider itself reported a usage limit (decided once, on the CLI's own text)."""
 
 
 class BuyukModelEngelli(BuyukModelHatasi):
@@ -166,8 +185,25 @@ def _atomik_json_yaz(yol: pathlib.Path, veri: Any) -> None:
     yol = pathlib.Path(yol)
     yol.parent.mkdir(parents=True, exist_ok=True)
     tmp = yol.with_name(f"{yol.name}.{os.getpid()}.{threading.get_ident()}.tmp")
-    tmp.write_text(json.dumps(veri, ensure_ascii=False, indent=2), encoding="utf-8")
-    os.replace(tmp, yol)
+    son = time.monotonic() + max(0.0, float(YAZMA_TEKRAR_SN))
+    try:
+        tmp.write_text(json.dumps(veri, ensure_ascii=False, indent=2), encoding="utf-8")
+        while True:
+            try:
+                os.replace(tmp, yol)
+                return
+            except PermissionError:
+                # Windows: a reader has the target open right now. Transient; never leave the caller with a
+                # raw PermissionError on the first collision (F3).
+                if time.monotonic() >= son:
+                    raise
+                time.sleep(0.002 + random.random() * 0.008)
+    except BaseException:
+        try:
+            tmp.unlink(missing_ok=True)  # a failed write never leaves "<name>.<pid>.<tid>.tmp" behind
+        except OSError:
+            pass
+        raise
 
 
 def _json_oku(yol: pathlib.Path, varsayilan: Any = None) -> Any:
@@ -177,103 +213,90 @@ def _json_oku(yol: pathlib.Path, varsayilan: Any = None) -> Any:
         return varsayilan
 
 
-def _makine_adi() -> str:
-    return (socket.gethostname() or "bilinmeyen").replace(" ", "_")
-
-
-def _pid_canli(pid: int) -> bool:
-    """True if `pid` is a live process on THIS host (never signals or kills it; unknown -> True)."""
-    if pid <= 0:
-        return False
-    if pid == os.getpid():
-        return True
-    if os.name == "nt":
-        try:
-            import ctypes
-            from ctypes import wintypes
-
-            k32 = ctypes.WinDLL("kernel32", use_last_error=True)
-            k32.OpenProcess.restype = wintypes.HANDLE
-            k32.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
-            k32.GetExitCodeProcess.argtypes = (wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD))
-            k32.CloseHandle.argtypes = (wintypes.HANDLE,)
-            h = k32.OpenProcess(0x1000, False, int(pid))  # PROCESS_QUERY_LIMITED_INFORMATION
-            if not h:
-                return ctypes.get_last_error() == 5  # ERROR_ACCESS_DENIED: exists, not ours
-            try:
-                kod = wintypes.DWORD()
-                if not k32.GetExitCodeProcess(h, ctypes.byref(kod)):
-                    return True
-                return kod.value == 259  # STILL_ACTIVE
-            finally:
-                k32.CloseHandle(h)
-        except (OSError, AttributeError, ValueError):
-            return True
+def _cekirdek_kilidi_al(fd: int) -> bool:
+    """Try to take an exclusive OS lock on an open descriptor without blocking. False = someone else holds it."""
     try:
-        os.kill(int(pid), 0)  # POSIX signal 0 = existence check only
-    except ProcessLookupError:
-        return False
-    except OSError:
+        if os.name == "nt":
+            import msvcrt
+
+            os.lseek(fd, 0, os.SEEK_SET)
+            msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
         return True
-    return True
-
-
-def _kilit_sahibi(kilit_yolu: pathlib.Path) -> tuple[int | None, str | None]:
-    try:
-        parcalar = kilit_yolu.read_text(encoding="ascii", errors="replace").split()
     except OSError:
-        return None, None
-    pid = int(parcalar[0]) if parcalar and parcalar[0].isdigit() else None
-    makine = parcalar[1] if len(parcalar) > 1 else None
-    return pid, makine
+        return False
+
+
+def _cekirdek_kilidi_birak(fd: int) -> None:
+    try:
+        if os.name == "nt":
+            import msvcrt
+
+            os.lseek(fd, 0, os.SEEK_SET)
+            msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+
+            fcntl.flock(fd, fcntl.LOCK_UN)
+    except OSError:
+        pass  # closing the descriptor releases the lock anyway
 
 
 @contextlib.contextmanager
 def _dosya_kilidi(kilit_yolu: pathlib.Path, bekle_sn: float | None = None):
-    """Cross-platform advisory lock file with stale-lock cleanup (stdlib only, fail-closed on timeout).
+    """Cross-process mutex: an OS-level exclusive lock on a persistent lock file (stdlib only, fail-closed).
 
-    The lock file stores "<pid> <host>". A lock is stale (and removed) when its owner PID is dead on this host,
-    or when it is older than the wait time (holders keep it for milliseconds), so a crash-left lock never
-    outlives a waiter's patience (DA-b R2 S2).
+    The lock is the kernel lock on the open handle (msvcrt.locking on Windows, flock on POSIX), NOT the existence
+    of the file. Consequences (heyet-1 F3):
+    - Only the holder can release it; the OS releases it the instant the holder's handle closes or its process
+      dies, so there is no orphaned lock, no PID/hostname bookkeeping and no stale-age stealing of a live owner.
+    - The file is never deleted, so nothing depends on unlink succeeding while another handle is open (WinError 32)
+      and nobody can remove a lock a newer owner has just taken. A leftover file from any version is harmless.
+    - Any OSError while opening/locking (sharing violation, delete-pending, AV scanner) means "busy": retry until
+      the deadline, then raise TimeoutError. A raw PermissionError never escapes.
     """
+    kilit_yolu = pathlib.Path(kilit_yolu)
     kilit_yolu.parent.mkdir(parents=True, exist_ok=True)
     sure = KILIT_BEKLE_SN if bekle_sn is None else float(bekle_sn)
-    bayat_sn = max(2.0, min(60.0, sure))
     son = time.monotonic() + max(0.0, sure)
-    fd = None
+    fd: int | None = None
     while True:
+        aday: int | None = None
         try:
-            fd = os.open(str(kilit_yolu), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-            os.write(fd, f"{os.getpid()} {_makine_adi()}\n".encode("ascii", errors="replace"))
-            break
-        except FileExistsError:
-            try:
-                st = kilit_yolu.stat()
-                pid, makine = _kilit_sahibi(kilit_yolu)
-                olu = pid is not None and makine == _makine_adi() and not _pid_canli(pid)
-                if olu or time.time() - st.st_mtime > bayat_sn:
-                    st2 = kilit_yolu.stat()
-                    # Re-stat: never remove a lock another waiter has just re-created.
-                    if (st2.st_mtime_ns, st2.st_ino) == (st.st_mtime_ns, st.st_ino):
-                        kilit_yolu.unlink(missing_ok=True)
-                    continue
-            except OSError:
-                pass
-            if time.monotonic() >= son:
-                raise TimeoutError(f"dosya kilidi zaman aşımı ({sure:.2f} sn): {kilit_yolu}")
-            time.sleep(min(0.05, max(0.005, son - time.monotonic())))
+            aday = os.open(str(kilit_yolu), os.O_RDWR | os.O_CREAT, 0o644)
+            if _cekirdek_kilidi_al(aday):
+                # Guard against the path having been replaced between open and lock (someone deleted the file by
+                # hand): the lock only counts when it is on the file the path names right now.
+                try:
+                    ayni = os.path.samestat(os.fstat(aday), os.stat(str(kilit_yolu)))
+                except OSError:
+                    ayni = False
+                if ayni:
+                    fd, aday = aday, None
+                    break
+        except OSError:
+            pass
+        finally:
+            if aday is not None:
+                try:
+                    os.close(aday)
+                except OSError:
+                    pass
+        kalan = son - time.monotonic()
+        if kalan <= 0:
+            raise TimeoutError(f"dosya kilidi zaman aşımı ({sure:.2f} sn): {kilit_yolu}")
+        time.sleep(min(kalan, 0.002 + random.random() * 0.010))
     try:
         yield
     finally:
-        if fd is not None:
-            try:
-                os.close(fd)
-            except OSError:
-                pass
-            try:
-                kilit_yolu.unlink(missing_ok=True)
-            except OSError:
-                pass
+        _cekirdek_kilidi_birak(fd)
+        try:
+            os.close(fd)
+        except OSError:
+            pass
 
 
 def sosyal_ayar_oku(kok: pathlib.Path = KOK) -> dict[str, Any]:
@@ -650,22 +673,44 @@ def kota_bitisi_coz(metin: str, simdi: float | None = None) -> float | None:
     return None
 
 
-def _tarih_epoch(deger: str) -> float | None:
+def _zaman_coz(deger: str, naif_tz: datetime.tzinfo | None) -> float | None:
     s = str(deger or "").strip()
     if not s:
         return None
+    dt: datetime.datetime | None = None
     for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%d %H:%M:%S"):
         try:
-            return datetime.datetime.strptime(s, fmt).timestamp()
+            dt = datetime.datetime.strptime(s, fmt)
+            break
         except ValueError:
             pass
+    if dt is None:
+        try:
+            dt = datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    if dt.tzinfo is None and naif_tz is not None:
+        dt = dt.replace(tzinfo=naif_tz)
     try:
-        dt = datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
-        if dt.tzinfo is None:
-            return dt.timestamp()
-        return dt.timestamp()
-    except ValueError:
+        return dt.timestamp()  # still-naive value = host local time
+    except (OverflowError, OSError, ValueError):
         return None
+
+
+def _tarih_epoch(deger: str) -> float | None:
+    """Epoch of a pipeline time string. A naive "YYYY-MM-DD HH:MM" is IST (fixed +03:00) on EVERY host.
+
+    Every `en_erken_sifirlama` this module produces is an IST wall-clock string (_ist_sonra_str,
+    _ist_yarin_gece_yarisi_str). Parsing it in the host's local zone made a 5-minute retry 3 h 5 min on a UTC
+    host (heyet-1 F2). Values that carry their own offset ("...Z", "+01:00") keep it.
+    """
+    return _zaman_coz(deger, IST_TZ)
+
+
+def _pano_tarih_epoch(deger: str) -> float | None:
+    """Epoch of a shared quota-board `until` value. kota.py writes HOST-LOCAL naive time; that format is not ours
+    to change, so it is the one place a naive string is read in the host's zone."""
+    return _zaman_coz(deger, None)
 
 
 def _yerel_zaman_str(epoch: float) -> str:
@@ -700,7 +745,7 @@ def saglayici_soguma_bitisi(
                 continue
             if not _kota_eslesir_mi(rec.get("provider", ""), rec.get("model", ""), saglayici, model):
                 continue
-            ep = _tarih_epoch(rec.get("until", ""))
+            ep = _pano_tarih_epoch(rec.get("until", ""))
             if ep and ep > now and (en_gec is None or ep > en_gec):
                 en_gec = ep
                 neden = f"kota_durumu.json: {rec.get('note') or rec.get('until')}"
@@ -743,8 +788,26 @@ def gercek_kota_kaydet(
 ) -> str:
     """Record a REAL usage-limit error to kota-soguma.json and shared kota.py yaz (with KOTA_YAZAN).
 
-    NEVER call this for self-imposed daily budget caps (DA 3).
+    NEVER call this for self-imposed daily budget caps (DA 3). Returns the reset time as the HOST-LOCAL string
+    written to the board (kota.py's own convention); use _gercek_kota_kaydet_epoch for arithmetic.
     """
+    return _yerel_zaman_str(_gercek_kota_kaydet_epoch(
+        saglayici, model, hata_metni,
+        veri_dizin=veri_dizin, simdi=simdi, varsayilan_saat=varsayilan_saat, pano_yaz=pano_yaz,
+    ))
+
+
+def _gercek_kota_kaydet_epoch(
+    saglayici: str,
+    model: str,
+    hata_metni: str,
+    *,
+    veri_dizin: pathlib.Path | None = None,
+    simdi: float | None = None,
+    varsayilan_saat: float = 2.0,
+    pano_yaz: bool = True,
+) -> float:
+    """Same as gercek_kota_kaydet but returns the reset moment as epoch seconds (zone-free, F2)."""
     now = time.time() if simdi is None else float(simdi)
     bitis = kota_bitisi_coz(hata_metni, now) or (now + varsayilan_saat * 3600)
     bitis_yerel = _yerel_zaman_str(bitis)
@@ -752,20 +815,25 @@ def gercek_kota_kaydet(
     temiz = _temiz_metin(hata_metni, 220)
     vd = veri_dizin or veri_dizini()
     yol = vd / "kota-soguma.json"
-    with _KILIT, _dosya_kilidi(vd / "kota-soguma.lock"):
-        mevcut = _json_oku(yol, {})
-        if not isinstance(mevcut, dict):
-            mevcut = {}
-        mevcut[f"{saglayici}/{model}"] = {
-            "saglayici": saglayici,
-            "model": model,
-            "bitis_epoch": round(bitis, 1),
-            "bitis_utc": bitis_utc,
-            "bitis_yerel": bitis_yerel,
-            "kayit_utc": _utc_iso(now),
-            "neden": temiz,
-        }
-        _atomik_json_yaz(yol, mevcut)
+    try:
+        with _KILIT, _dosya_kilidi(vd / "kota-soguma.lock"):
+            mevcut = _json_oku(yol, {})
+            if not isinstance(mevcut, dict):
+                mevcut = {}
+            mevcut[f"{saglayici}/{model}"] = {
+                "saglayici": saglayici,
+                "model": model,
+                "bitis_epoch": round(bitis, 1),
+                "bitis_utc": bitis_utc,
+                "bitis_yerel": bitis_yerel,
+                "kayit_utc": _utc_iso(now),
+                "neden": temiz,
+            }
+            _atomik_json_yaz(yol, mevcut)
+    except OSError:
+        # Lock timeout / unwritable cooldown file (TimeoutError is an OSError): the caller still fails closed
+        # with this reset time and the shared board below is still written; never a raw error from here.
+        pass
 
     if pano_yaz:
         kpy = kota_py_yolu()
@@ -782,7 +850,7 @@ def gercek_kota_kaydet(
                 )
             except (OSError, subprocess.SubprocessError):
                 pass
-    return bitis_yerel
+    return bitis
 
 
 # ---------------------------------------------------------------- Shared Priority Budget Ledger (DA 3)
@@ -870,11 +938,21 @@ def _butce_oku_sikica(
 ) -> dict[str, Any]:
     """Fail-closed budget reader: missing file starts at 0, corrupt/unreadable file raises BuyukModelButceDoldu."""
     yol = vd / "butce.json"
-    if not yol.exists():
-        return _bos_butce(gun, tavan)
     yarin = _ist_yarin_gece_yarisi_str(simdi)
+    son = time.monotonic() + max(0.0, float(OKUMA_TEKRAR_SN))
     try:
-        ham = yol.read_text(encoding="utf-8")
+        while True:
+            try:
+                ham = yol.read_text(encoding="utf-8")
+                break
+            except FileNotFoundError:
+                return _bos_butce(gun, tavan)
+            except PermissionError:
+                # Windows: a writer is swapping the file in right now (os.replace). A healthy ledger must not be
+                # reported as corrupt for that; retry briefly, then fail closed as before (F3).
+                if time.monotonic() >= son:
+                    raise
+                time.sleep(0.002 + random.random() * 0.008)
         veri = json.loads(ham)
     except (OSError, ValueError) as e:
         raise BuyukModelButceDoldu(
@@ -905,6 +983,21 @@ def _butce_oku_sikica(
             f"bütçe defteri makineler alanı bozuk ({yol.name})",
             en_erken_sifirlama=yarin,
         )
+    # Inner counters (F12): every tier/host entry must be a dict whose neon/astra values, when present, are
+    # non-negative ints. A string/list/None would raise a raw ValueError/AttributeError in the reservation
+    # arithmetic and a negative count would open extra headroom, so both fail closed here instead.
+    for alan in ("oncelikler", "makineler"):
+        for ad, sayac in (veri.get(alan) or {}).items():
+            gecerli = isinstance(sayac, dict) and all(
+                not isinstance(sayac[m], bool) and isinstance(sayac[m], int) and sayac[m] >= 0
+                for m in ("neon", "astra")
+                if m in sayac
+            )
+            if not gecerli:
+                raise BuyukModelButceDoldu(
+                    f"bütçe defteri {alan}.{_temiz_metin(str(ad), 40)} değeri geçersiz ({yol.name})",
+                    en_erken_sifirlama=yarin,
+                )
     veri.setdefault("oncelikler", {p: {"neon": 0, "astra": 0} for p in ONCELIK_PAYLARI})
     veri.setdefault("makineler", {})
     veri["tavan"] = dict(tavan)
@@ -1047,6 +1140,13 @@ def _butce_kontrol_ve_ayir(
         # Transient lock contention is NOT budget exhaustion: retry in ~5 min, never block the VOD until midnight.
         raise BuyukModelKilitMesgul(
             str(e), en_erken_sifirlama=_ist_sonra_str(KILIT_MESGUL_SIFIRLAMA_SN, simdi),
+        ) from e
+    except OSError as e:
+        # The ledger could not be written (e.g. Windows sharing violation that outlived the retry window).
+        # Nothing was reserved; the caller must not send. Same transient, typed, fail-closed answer (F3).
+        raise BuyukModelKilitMesgul(
+            f"bütçe defteri yazılamadı ({yol.name}): {_temiz_metin(str(e), 120)}",
+            en_erken_sifirlama=_ist_sonra_str(KILIT_MESGUL_SIFIRLAMA_SN, simdi),
         ) from e
 
 
@@ -1248,6 +1348,21 @@ def _onbellek_anahtari(
 
 # ---------------------------------------------------------------- CLI Execution
 
+def _yankisiz(metin: str, *yankilar: str) -> str:
+    """`metin` with every echo of `yankilar` (prompt, model reply) removed — whole text first, then line by line —
+    so only the CLI's own words are left for quota/transient detection (F8)."""
+    s = str(metin or "")
+    for y in yankilar:
+        y = str(y or "")
+        if len(y.strip()) >= 8:
+            s = s.replace(y, " ").replace(y.strip(), " ")
+        for satir in y.splitlines():
+            satir = satir.strip()
+            if len(satir) >= 16:
+                s = s.replace(satir, " ")
+    return s
+
+
 def _gemini_cli_calistir(
     prompt: str,
     *,
@@ -1330,18 +1445,38 @@ def _gemini_cli_calistir(
         except (FileNotFoundError, PermissionError) as e:
             raise _GonderimOncesiHata(f"Gemini CLI başlatılamadı: {e}") from e
         birlesik_hata = ((r.stderr or "") + "\n" + (r.stdout or "")).strip()
-        if r.returncode != 0:
-            raise BuyukModelHatasi(f"Gemini CLI çıkış {r.returncode}: {_temiz_metin(birlesik_hata, 350)}")
         stdout = (r.stdout or "").strip()
+        # The CLI's OWN error text: its stderr without any echo of the prompt, plus the `error` field of its
+        # JSON envelope. stdout outside that field is the model's reply and is never scanned for quota (F8).
+        cli_stderr = _yankisiz(r.stderr or "", tam_prompt, prompt)
+        if r.returncode != 0:
+            zarf_hatasi = ""
+            try:
+                z = json.loads(stdout)
+                if isinstance(z, dict) and z.get("error"):
+                    zarf_hatasi = str(z["error"])
+            except ValueError:
+                pass
+            raise BuyukModelCliHatasi(
+                f"Gemini CLI çıkış {r.returncode}: {_temiz_metin(birlesik_hata, 350)}",
+                cli_metni=(cli_stderr + "\n" + zarf_hatasi).strip(),
+            )
         try:
             zarf = json.loads(stdout)
         except ValueError:
             # Some CLI versions print noise lines before JSON object
-            zarf = json_cikar(stdout)
+            try:
+                zarf = json_cikar(stdout)
+            except ValueError as e:
+                raise BuyukModelCliHatasi(
+                    f"Gemini CLI çıktısı JSON değil: {_temiz_metin(str(e), 200)}", cli_metni=cli_stderr.strip(),
+                ) from e
         if not isinstance(zarf, dict):
             raise BuyukModelHatasi("Gemini CLI JSON zarfı nesne değil")
         if zarf.get("error"):
-            raise BuyukModelHatasi(f"Gemini CLI hata: {_temiz_metin(str(zarf['error']), 350)}")
+            raise BuyukModelCliHatasi(
+                f"Gemini CLI hata: {_temiz_metin(str(zarf['error']), 350)}", cli_metni=str(zarf["error"]),
+            )
         yanit = zarf.get("response")
         if not isinstance(yanit, str) or not yanit.strip():
             raise BuyukModelHatasi("Gemini CLI boş response döndürdü")
@@ -1432,7 +1567,12 @@ def _codex_cli_calistir(
                 hata_metinleri.append(str(msg))
         if r.returncode != 0 or (not son_mesaj and hata_metinleri):
             detay = " | ".join(hata_metinleri) or (r.stderr or "") or (r.stdout or "")
-            raise BuyukModelHatasi(f"Codex CLI çıkış {r.returncode}: {_temiz_metin(detay, 350)}")
+            # CLI's own error text: its error/turn.failed events, else its stderr without prompt/reply echoes.
+            # Agent messages on stdout are the model's reply and are never scanned for quota (F8).
+            cli_metni = " | ".join(hata_metinleri) or _yankisiz(r.stderr or "", prompt, son_mesaj)
+            raise BuyukModelCliHatasi(
+                f"Codex CLI çıkış {r.returncode}: {_temiz_metin(detay, 350)}", cli_metni=cli_metni.strip(),
+            )
         if not son_mesaj.strip():
             raise BuyukModelHatasi("Codex CLI boş yanıt döndürdü")
         return son_mesaj.strip(), {}
@@ -1518,11 +1658,23 @@ def _tek_saglayici_cagir(
             if butce_iade is not None:
                 butce_iade()
             raise BuyukModelHatasi(str(e)) from e
-        except (BuyukModelHatasi, subprocess.TimeoutExpired, OSError) as e:
+        except subprocess.TimeoutExpired as e:
+            # str(TimeoutExpired) is the whole command line, i.e. the prompt: never scan it, never echo it (F8).
+            # A timeout is transient: one retry, then a plain error.
+            if not gecici_denendi:
+                gecici_denendi = True
+                if retry_bekle_sn > 0:
+                    time.sleep(retry_bekle_sn)
+                continue
+            raise BuyukModelHatasi(f"{saglayici} CLI zaman aşımı ({timeout} sn, 2 deneme)") from e
+        except (BuyukModelHatasi, OSError) as e:
             hata_str = str(e)
-            if kota_hatasi_mi(hata_str):
-                raise
-            if not gecici_denendi and (isinstance(e, subprocess.TimeoutExpired) or gecici_hata_mi(hata_str)):
+            # Text the CLI itself produced. A plain BuyukModelHatasi (a runner without echo, or a test fake) is
+            # its own message; a CLI error carries the echo-free text separately.
+            cli_metni = e.cli_metni if isinstance(e, BuyukModelCliHatasi) else hata_str
+            if isinstance(e, BuyukModelHatasi) and kota_hatasi_mi(cli_metni):
+                raise _KotaHatasi(hata_str, cli_metni=cli_metni) from e
+            if not gecici_denendi and gecici_hata_mi(cli_metni):
                 gecici_denendi = True
                 if retry_bekle_sn > 0:
                     time.sleep(retry_bekle_sn)
@@ -1630,7 +1782,7 @@ def cagir(
         soguma_ep, soguma_nedeni = saglayici_soguma_bitisi(saglayici, model, veri_dizin=vd, simdi=simdi)
         if soguma_ep is not None:
             hepsi_butce = False
-            s_str = _yerel_zaman_str(soguma_ep)
+            s_str = _ist_sonra_str(0, soguma_ep)  # IST, like every en_erken_sifirlama (F2)
             durumlar[f"{saglayici}/{model}"] = {"durum": "kota_soguma", "sifirlama": s_str, "neden": soguma_nedeni}
             sifirlamalar.append((soguma_ep, s_str))
             continue
@@ -1670,6 +1822,11 @@ def cagir(
                 butce_iade=_iade,
             )
             sure_sn = round(time.monotonic() - t0, 2)
+        except BuyukModelKilitMesgul:
+            # The ledger lock is shared by every provider: trying the fallback would only wait for the same lock
+            # again and then report "budget full until midnight". Surface it as itself — retryable in ~5 min,
+            # one wait (heyet-1 F9).
+            raise
         except BuyukModelButceDoldu as be:
             yarin_str = be.en_erken_sifirlama or _ist_yarin_gece_yarisi_str(simdi)
             durumlar[f"{saglayici}/{model}"] = {
@@ -1683,6 +1840,9 @@ def cagir(
         except Exception as e:
             sure_sn = round(time.monotonic() - t0, 2)
             hata_str = str(e)
+            # Decided once, on the CLI's own error text, inside _tek_saglayici_cagir. Re-scanning str(e) here
+            # would see the model's reply echoed by "invalid JSON"/schema errors (heyet-1 F8).
+            kota_mu = isinstance(e, _KotaHatasi)
             _gunluk_yaz(vd, {
                 "zaman_utc": _utc_iso(simdi),
                 "rol": rol,
@@ -1691,13 +1851,13 @@ def cagir(
                 "model": model,
                 "ok": False,
                 "sure_sn": sure_sn,
-                "kota": kota_hatasi_mi(hata_str),
+                "kota": kota_mu,
                 "hata": _temiz_metin(hata_str, 240),
             })
-            if kota_hatasi_mi(hata_str):
+            if kota_mu:
                 hepsi_butce = False
-                s_str = gercek_kota_kaydet(saglayici, model, hata_str, veri_dizin=vd, simdi=simdi)
-                ep = _tarih_epoch(s_str) or ((time.time() if simdi is None else simdi) + 7200)
+                ep = _gercek_kota_kaydet_epoch(saglayici, model, e.cli_metni, veri_dizin=vd, simdi=simdi)
+                s_str = _ist_sonra_str(0, ep)  # IST for the caller; the board got host-local time (F2)
                 durumlar[f"{saglayici}/{model}"] = {"durum": "kota_hatasi", "sifirlama": s_str, "neden": _temiz_metin(hata_str, 200)}
                 sifirlamalar.append((ep, s_str))
                 continue
