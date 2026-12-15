@@ -902,6 +902,17 @@ def yargi_dogrula(value, sentences, ayar=None):
     return sonuc
 
 
+def engelli_mi(hata):
+    """Büyük model engeli mi (kota, günlük bütçe, defter kilidi)? Bu sınıflar RuntimeError'dan türer; genel
+    "model çağrılamadı" yakalayıcıları onları yutarsa iş "yargı yok" diye açık kalır (heyet-1 F4). Engel hata
+    değil bekleme durumudur: çağıran yukarı taşır, VOD/klip `engelli_bekliyor` olur."""
+    try:
+        import buyuk_model as bm
+    except ImportError:
+        return False
+    return isinstance(hata, bm.BuyukModelEngelli)
+
+
 def yargi_al(sentences, model, tarama=False, cfg=None):
     data = [{'id': i, 'bas_sn': s['bas'], 'bit_sn': s['bit'], 'metin': s['metin'],
              **({'bas_tam': False} if not s.get('bas_tam', True) else {}),
@@ -915,7 +926,9 @@ def yargi_al(sentences, model, tarama=False, cfg=None):
             raw = model(prompt)
         except ModelKotasi:
             raise
-        except (OSError, RuntimeError, subprocess.TimeoutExpired):
+        except (OSError, RuntimeError, subprocess.TimeoutExpired) as e:
+            if engelli_mi(e):
+                raise
             return None
         try:
             # Yalnız tüm yanıt JSON veya tek markdown çiti; serbest metinden nesne avlanmaz.
@@ -1045,7 +1058,9 @@ def toplu_yargi(pencereler, model, folder, cfg, tarama=False):
             raw = model(istek)
         except ModelKotasi:
             raise
-        except (OSError, RuntimeError, subprocess.TimeoutExpired):
+        except (OSError, RuntimeError, subprocess.TimeoutExpired) as e:
+            if engelli_mi(e):
+                raise
             return finish()
         errors = []
         try:

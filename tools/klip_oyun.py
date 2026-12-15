@@ -264,6 +264,8 @@ def ses_yargisi(aralik: list, ad: str, ses_dosyasi: pathlib.Path, tmp: pathlib.P
     except klip_konusma.ModelKotasi:
         raise
     except Exception as e:   # noqa: BLE001
+        if klip_konusma.engelli_mi(e):
+            raise   # büyük model engeli "hata" değildir: şablon metne düşme, klip beklesin
         if y is None:
             return {**taban, 'durum': 'hata', 'hata': f'{type(e).__name__}: {e}'[:300], 'model_cagrisi': cagri['n']}
         kisa = None

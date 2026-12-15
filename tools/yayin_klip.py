@@ -1951,6 +1951,8 @@ def klip_zenginlestir(vod: dict, klip: dict, ayar: dict | None, ff: str, kaynak:
                                           yargi=not elle_metin, model=ayar.get('_ses_yargi_modeli'),
                                           dok=ayar.get('_ses_dok'))
             except Exception as e:   # noqa: BLE001 - metin üretimi yardımcıdır; hata = şablon metin
+                if klip_konusma.engelli_mi(e):
+                    raise   # büyük model engeli: şablon metinle yayına çıkma, çağıran VOD'u bekletir
                 s = {'durum': 'hata', 'kaynak': 'klip-sesi-whisper', 'aralik': aralik, 'hata': f'{type(e).__name__}: {e}'[:300]}
         klip['ses_yargisi'] = s
         if s.get('dokum'):
@@ -1985,6 +1987,8 @@ def sosyal_aciklama_uret(vod, klip, ayar):
                 finally:
                     klip['sosyal_kaynak_model_cagrilari'] = denetci.olcum
         except (OSError, ValueError, RuntimeError) as e:
+            if klip_konusma.engelli_mi(e):
+                raise   # büyük model engeli "denetim tamamlanamadı" reddi değildir; klip beklesin
             klip['sosyal_hata'] = str(e)[-300:]
             if ayar.get('konusma_kaynak_denetimi'):
                 klip['sosyal_kaynak_denetimi'] = {'onay': False, 'neden': 'Sosyal metin denetimi tamamlanamadı.'}
@@ -2527,11 +2531,21 @@ def analiz_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict 
     def ilerleme(a, b):
         print(f'  sohbet: {a}/{b} pencere', file=sys.stderr, flush=True)
     if vod['platform'] == 'youtube':
+        import buyuk_model as _bm
         info = vod.pop('_youtube_bilgi')
         try:
             sonuc = klip_youtube.analiz(vod, info, dizin, vayar, ffmpeg_bul(), http_metin)
+        except _bm.BuyukModelEngelli as e:
+            # Kota/bütçe/kilit engeli hata değildir (Kick yoluyla aynı kural): VOD bekler; analiz dosyası ve
+            # "analiz" durumu yazılmaz ki sıfırlanınca yeniden denensin.
+            vod_engelli_isaretle(dizin, vod, e)
+            return vod, {'vod': vod, 'ayar': vayar, 'klipler': [],
+                         'konusma': {'durum': 'engelli_bekliyor', 'neden': str(e),
+                                     'en_erken_sifirlama': e.en_erken_sifirlama}}
         except (OSError, RuntimeError, ValueError) as e:
             raise KlipHatasi(f'YouTube analiz: {e}') from e
+        if sonuc.get('konusma', {}).get('durum') == klip_youtube.BUYUK_MODEL_VOD_DURUMU:
+            return vod, sonuc   # kapalı yol: analiz edilmiş/işlenmiş sayılmaz, dosya ve durum yazılmaz
         klip_konusma.json_yaz(yol, sonuc)
         durum_isaretle(dizin, vod['anahtar'], durum='analiz', yayinci=vod['yayinci'], klip=len(sonuc['klipler']))
         return vod, sonuc
@@ -2746,7 +2760,14 @@ def tara(ayar: dict, dizin: pathlib.Path, yayinci: str | None = None, hepsi: boo
             else:
                 bulunan.append(satir)
     yt = klip_youtube.tara(ayar, dizin, yayinci, hepsi, simdi)
-    return {'yeni': bulunan + yt['yeni'], 'atlanan_islenmis': atlanan + yt['atlanan_islenmis'],
+    yt_yeni = yt['yeni']
+    if yt_yeni and klip_youtube.buyuk_model_vod_kapali_mi(ayar.get('ayar')):
+        # Büyük model modunda YouTube VOD analizi kapalı (heyet-1 F13): kuyruğa girip `--en-cok` yerini
+        # Kick VOD'larından almasın; neden raporda görünsün.
+        desteksiz += [{'yayinci': v['yayinci'], 'platform': 'youtube', 'anahtar': v['anahtar'],
+                       'neden': klip_youtube.BUYUK_MODEL_VOD_KAPALI} for v in yt_yeni]
+        yt_yeni = []
+    return {'yeni': bulunan + yt_yeni, 'atlanan_islenmis': atlanan + yt['atlanan_islenmis'],
             'suzgece_uymayan': suzgece_uymayan, 'desteksiz': desteksiz, 'hata': hatalar + yt['hata'],
             'youtube_atlanan': yt['youtube_atlanan'], 'youtube_kanallar': yt['youtube_kanallar']}
 

@@ -453,11 +453,35 @@ def metin_tekrar(item, vod, dizin):
     return None
 
 
+BUYUK_MODEL_VOD_DURUMU = 'buyuk_model_vod_kapali'
+BUYUK_MODEL_VOD_KAPALI = ('YouTube VOD analizi büyük model modunda kapalı: bu yol neon_vod_tara ve tepe önizlemesini '
+                          'kullanmıyor, her tarama penceresi için ayrı Neon çağrısı yapıyordu (heyet-1 F13)')
+
+
+def buyuk_model_vod_kapali_mi(cfg=None):
+    """Büyük model modunda YouTube VOD analizi bilerek kapalıdır (heyet-1 F13, belgelenmiş geri çekilme).
+    Sebep: `analiz` kendi altyazı → pencere yargısı → Whisper → yeniden yargı akışını kullanır; büyük modda bu,
+    canlı/Kick yolunun `neon_vod_tara` taraması (az çağrı, video+ses kanıtı) yerine pencere başına bir `neon_metin`
+    çağrısı demektir ve günlük Neon bütçesini yalnız metne bakarak yer. Bu yol VOD taramasına taşınana dek açılmaz.
+    Mod ölçütü klip_konusma.ModelYolu ile aynıdır; anahtar kapalıyken (varsayılan) hiçbir şey değişmez."""
+    if (cfg or {}).get('buyuk_model_etkin'):
+        return True
+    try:
+        import buyuk_model as bm
+    except ImportError:
+        return False
+    return bool(bm.komixi_etkin_mi())
+
+
 def analiz(vod, info, dizin, cfg, ff, http):
     cfg = {**k.AYAR, **AYAR, **cfg}
     yargi_cfg = {**cfg, 'kisa_ad': cfg.get('kisa_ad') or vod.get('kisa_ad') or vod.get('yayinci')}  # ayar kaydına girmez
     if not cfg['konusma']:
         raise RuntimeError('YouTube sohbet içermez; konuşmasız analiz desteklenmiyor')
+    if buyuk_model_vod_kapali_mi(cfg):
+        # İndirme, döküm ve model çağrısından önce: kapalı yol hiçbir bütçe harcamaz.
+        return {'vod': vod, 'ayar': cfg, 'klipler': [],
+                'konusma': {'durum': BUYUK_MODEL_VOD_DURUMU, 'neden': BUYUK_MODEL_VOD_KAPALI}}
     uncertain = cift_kaynak_engeli(vod, dizin)
     if uncertain:
         return {'vod': vod, 'ayar': cfg, 'klipler': [], 'inceleme': uncertain,
