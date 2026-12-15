@@ -38,7 +38,11 @@ PLATFORMLAR = ("x", "reddit", "instagram", "instagram_reel", "youtube")
 DILLER = ("tr", "en", "fr", "es", "de", "nl", "zh")
 TURLER = ("haber", "takvim", "firsat", "ucretsiz", "rehber", "arsiv", "klip", "derleme")
 ROLLER = ("resmi", "kesif", "karma")
-KOMUT_TURLERI = ("simdi_paylas",)
+KOMUT_TURLERI = ("simdi_paylas", "komixi_paylas")
+# Komixi paylaşım kipi: paylas = sınırlar ve sessiz saat geçerli; zamanla = o saatten önce gitmez;
+# simdi = sessiz saat ve aralık/günlük açık sınır atlanır (yalnız Komixi günlük toplam tavanı kalır).
+KOMIXI_KIPLERI = ("paylas", "zamanla", "simdi")
+KOMIXI_KOMUT_SURESI = timedelta(days=8)
 EN_COK_YAMA = 80
 EN_COK_ISTEK_BAYT = 256 * 1024
 KOMUT_SURESI = timedelta(hours=6)
@@ -377,7 +381,9 @@ def komut_hatasi(k) -> list[str]:
     if not isinstance(k, dict):
         return ["Komut bir nesne olmalı."]
     h = []
-    if set(k) - {"id", "tur", "oge", "dil", "ad", "olusturma", "son", "kim"}:
+    komixi = k.get("tur") == "komixi_paylas"
+    izinli = {"id", "tur", "oge", "dil", "ad", "olusturma", "son", "kim"} | ({"kip", "zaman"} if komixi else set())
+    if set(k) - izinli:
         h.append("Komutta bilinmeyen alan.")
     if not (isinstance(k.get("id"), str) and HEX32.match(k["id"])):
         h.append("Komut kimliği geçersiz.")
@@ -390,8 +396,20 @@ def komut_hatasi(k) -> list[str]:
     if k.get("ad") not in PLATFORMLAR:
         h.append("Hedef geçersiz.")
     o, s = zaman(k.get("olusturma")), zaman(k.get("son"))
-    if not o or not s or not timedelta(0) < s - o <= timedelta(hours=24):
+    if not o or not s or not timedelta(0) < s - o <= (KOMIXI_KOMUT_SURESI if komixi else timedelta(hours=24)):
         h.append("Komut süresi geçersiz.")
+    if komixi:
+        # Cio'nun kararı (2026-12-15): Komixi yalnız YouTube Shorts, yalnız Türkçe klip hesabı.
+        if k.get("ad") != "youtube" or k.get("dil") != "tr":
+            h.append("Komixi klibi yalnız YouTube Shorts olarak paylaşılır.")
+        if k.get("kip") not in KOMIXI_KIPLERI:
+            h.append("Paylaşım kipi geçersiz.")
+        z = zaman(k.get("zaman")) if "zaman" in k else None
+        if k.get("kip") == "zamanla":
+            if not z or not o or not s or not o <= z < s:
+                h.append("Zamanlanan saat geçersiz.")
+        elif "zaman" in k:
+            h.append("Zaman yalnız zamanlanmış paylaşımda verilir.")
     return h
 
 
@@ -414,7 +432,7 @@ def komutlar_dogrula(b) -> list[str]:
 SEMA = {AYAR: ayar_dogrula, KAYNAK: kaynaklar_dogrula, OZEL: ozel_dogrula, KOMUT: komutlar_dogrula}
 BOS_BELGE = {OZEL: {"surum": 1, "_aciklama": "Panelin sıra düzeltmeleri (iptal, erteleme, öncelik, metin). "
                                               "Elle değiştirme; panel yazar, sosyal_kuyruk.py okur.", "ogeler": {}},
-             KOMUT: {"surum": 1, "_aciklama": "Panelin 'Şimdi paylaş' komutları (yalnız eklenir). "
+             KOMUT: {"surum": 1, "_aciklama": "Panelin 'Şimdi paylaş' ve Komixi paylaşım komutları (yalnız eklenir). "
                                                "sosyal_yayinla.py işler, sonucu panel-komut-sonuc.json'a yazar.",
                      "komutlar": []}}
 

@@ -3,7 +3,7 @@
 * ``sosyal/kuyruk-ozel.json``: Cio'nun panelden yaptığı sıra düzeltmeleri. Öğe kimliğine göre:
   ``iptal`` (kuyruktan çıkar), ``ertele_kadar`` (o zamana dek bekler), ``oncelik`` (öne al / sona at),
   ``metin`` (dil başına başlık/özet düzeltmesi). ``sosyal_kuyruk.adaylar`` sonunda uygulanır.
-* ``sosyal/panel-komut-kuyruk.json``: "Şimdi paylaş" komutları (yalnız eklenir). Her komut bir kez işlenir;
+* ``sosyal/panel-komut-kuyruk.json``: "Şimdi paylaş" ve Komixi "Paylaş/Zamanla" komutları (yalnız eklenir). Her komut bir kez işlenir;
   sonuç ``sosyal/panel-komut-sonuc.json`` defterine yazılır. Defterde kaydı olan komut bir daha işlenmez,
   süresi dolmuş komut paylaşılmaz (``suresi_doldu`` yazılır). İki tur aynı anda çalışırsa kilit dosyası
   yalnız birinin işlemesine izin verir (GitHub'da ayrıca ``sosyal-paylasim`` eşzamanlılık grubu var).
@@ -107,10 +107,24 @@ def panel_onceligi(x: dict) -> int:
 
 
 # ------------------------------------------------------------------ "Şimdi paylaş" komutları
+KOMIXI_KIPLERI = ("paylas", "zamanla", "simdi")
+
+
 def komut_gecerli(k) -> bool:
-    return (isinstance(k, dict) and isinstance(k.get("id"), str) and bool(HEX32.match(k["id"]))
-            and k.get("tur") == "simdi_paylas" and isinstance(k.get("oge"), str) and k.get("dil") in DILLER
-            and k.get("ad") in HEDEF and zaman(k.get("son")) is not None)
+    if not (isinstance(k, dict) and isinstance(k.get("id"), str) and bool(HEX32.match(k["id"]))
+            and k.get("tur") in ("simdi_paylas", "komixi_paylas") and isinstance(k.get("oge"), str)
+            and k.get("dil") in DILLER and k.get("ad") in HEDEF and zaman(k.get("son")) is not None):
+        return False
+    if k["tur"] == "komixi_paylas":
+        # Komixi yalnız YouTube Shorts (Cio, 2026-12-15); zamanlanan komutun saati okunabilmeli.
+        return (k["ad"] == "youtube" and k["dil"] == "tr" and k.get("kip") in KOMIXI_KIPLERI
+                and (k["kip"] != "zamanla" or zaman(k.get("zaman")) is not None))
+    return True
+
+
+def komut_vakti_geldi(k: dict, simdi: datetime) -> bool:
+    """Zamanlanmış Komixi komutu saatinden önce işlenmez (deftere de yazılmaz; sonraki turda yeniden bakılır)."""
+    return not (k.get("tur") == "komixi_paylas" and k.get("kip") == "zamanla" and zaman(k.get("zaman")) > simdi)
 
 
 def sonuclari_oku(sosyal: Path) -> dict:
@@ -164,8 +178,10 @@ class Kilit:
 
 
 def komutlari_isle(sosyal: Path, simdi: datetime, yurut, *, dry_run: bool, cikti=print) -> list[dict]:
-    """Bekleyen komutları sırayla işler. ``yurut(komut) -> (durum, ayrinti)``; durum ``tamam|atlandi|hata``.
+    """Bekleyen komutları sırayla işler. ``yurut(komut) -> (durum, ayrinti)``; durum ``tamam|atlandi|hata|bekle``.
     Her komut için sonuç defterine önce ``isleniyor`` yazılır (çökse bile ikinci kez denenmez), sonra sonucu.
+    ``bekle`` (sessiz saat / günlük sınır yüzünden bu tur gitmedi) defterden silinir: süresi dolana dek sonraki
+    turlarda yeniden denenir. Çift yüklemeyi asıl önleyen gönderi defteridir (``niyet`` çağrıdan önce yazılır).
     Deneme (dry_run) hiçbir dosyaya yazmaz. -> işlenen komutların sonuç kayıtları"""
     sosyal = Path(sosyal)
     komutlar = _oku(sosyal / KOMUT_AD, {}).get("komutlar")
@@ -184,6 +200,9 @@ def komutlari_isle(sosyal: Path, simdi: datetime, yurut, *, dry_run: bool, cikti
             if k["id"] in sonuclar:
                 continue  # daha önce işlendi (aynı komut ikinci kez etki etmez)
             kayit = {"oge": k["oge"], "dil": k["dil"], "ad": k["ad"], "kim": str(k.get("kim", ""))[:60]}
+            if not komut_vakti_geldi(k, simdi):
+                cikti(f"Panel komutu {k['id'][:8]}: zamanlanmış, saati gelmedi.")
+                continue
             if zaman(k["son"]) < simdi:
                 kayit.update(durum="suresi_doldu", zaman=simdi.isoformat(timespec="seconds"),
                              ayrinti="Komutun süresi dolmuş; paylaşılmadı.")
@@ -198,6 +217,12 @@ def komutlari_isle(sosyal: Path, simdi: datetime, yurut, *, dry_run: bool, cikti
                     durum, ayrinti = "hata", f"{type(h).__name__}: {str(h)[:300]}"
                 kayit.update(durum=durum, zaman=simdi.isoformat(timespec="seconds"), ayrinti=str(ayrinti)[:500])
                 cikti(f"Panel komutu {k['id'][:8]} ({k['ad']}/{k['dil']} {k['oge']}): {durum} — {ayrinti}")
+                if durum == "bekle":
+                    if not dry_run:
+                        sonuclar.pop(k["id"], None)
+                        _sonuc_yaz(sosyal, sonuclar, simdi)
+                    islenen.append({"id": k["id"], **kayit})
+                    continue
             islenen.append({"id": k["id"], **kayit})
             if not dry_run:
                 sonuclar[k["id"]] = kayit

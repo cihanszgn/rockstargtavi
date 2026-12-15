@@ -1159,7 +1159,8 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
 # ---------------------------------------------------------------- akış
 def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu: pathlib.Path, tum: dict, ag, dry_run: bool,
             bugun: date, simdi: datetime, cikti=print, anahtarsiz_goster: bool = False,
-            kuyruk=None, bellek=None, secildi=None, klip_yolu=None, gizli_yuklenen: list | None = None) -> tuple[int, list, list]:
+            kuyruk=None, bellek=None, secildi=None, klip_yolu=None, gizli_yuklenen: list | None = None,
+            klip_yalniz: set | None = None) -> tuple[int, list, list]:
     ham = json.loads(kayit_yolu.read_text(encoding="utf-8")) if kayit_yolu.exists() else {}
     kayit, goc = kayit_goc(ham, veri) if bellek is None else (bellek, False)
     # Kütüphane çağıran eski istemciler yalnız verdikleri haberleri işler.
@@ -1171,6 +1172,10 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
     klip_yolu = pathlib.Path(klip_yolu) if klip_yolu else kayit_yolu.parent.parent / "data" / "klipler.json"
     klip_manifest = ks.yukle(klip_yolu)
     klipler = ks.adaylar(klip_manifest, ayar)  # haber kuyruğuna KATILMAZ: ayrı klip hesabının geçişinde işlenir
+    if klip_yalniz is not None:
+        # Cio'nun kararı (2026-12-15): klip yalnız panelden "Paylaş" komutuyla, HERKESE AÇIK gider; zamanlanmış
+        # turlar (klip_yalniz=boş küme) hiçbir klibi yüklemez, gizli otomatik yükleme yoktur.
+        klipler = [{**x, "otomatik_gizli": False} for x in klipler if x["id"] in klip_yalniz]
     kayar = klip_ayari(ayar)
     gun = simdi.strftime("%Y-%m-%d")
     hatalar, atlanan, gonderilen = [], [], 0
@@ -1784,15 +1789,21 @@ def main(argv=None) -> int:
     kuyruk = sk.adaylar(veri, KOK, ayar, simdi.date(), simdi)
     # İçerik panelinin "Şimdi paylaş" komutları normal turdan önce, kendi gevşetilmiş ayarıyla işlenir.
     komut_hatalari: list = []
-    panel_komut.komutlari_isle(KOK / "sosyal", simdi, lambda k: panel_paylas(
-        k, ayar, veri, kuyruk, kayit_yolu=KAYIT, manifest_yolu=vs.MANIFEST_YOLU, tum=sirlari_oku(), ag=Ag(),
-        dry_run=a.dry_run, simdi=simdi, hatalar=komut_hatalari), dry_run=a.dry_run)
+    klip_yolu = pathlib.Path(a.klip_manifest) if a.klip_manifest else None
+
+    def yurut(k):
+        if k.get("tur") == "komixi_paylas":
+            return komixi_paylas(k, ayar, veri, kayit_yolu=KAYIT, manifest_yolu=vs.MANIFEST_YOLU, tum=sirlari_oku(),
+                                 ag=Ag(), dry_run=a.dry_run, simdi=simdi, hatalar=komut_hatalari, klip_yolu=klip_yolu)
+        return panel_paylas(k, ayar, veri, kuyruk, kayit_yolu=KAYIT, manifest_yolu=vs.MANIFEST_YOLU, tum=sirlari_oku(),
+                            ag=Ag(), dry_run=a.dry_run, simdi=simdi, hatalar=komut_hatalari)
+    panel_komut.komutlari_isle(KOK / "sosyal", simdi, yurut, dry_run=a.dry_run)
     gizli_yuklenen: list = []
     gonderilen, hatalar, atlanan = calistir(ayar, veri, kayit_yolu=KAYIT, manifest_yolu=vs.MANIFEST_YOLU, tum=sirlari_oku(), ag=Ag(),
                                             dry_run=a.dry_run, bugun=simdi.date(), simdi=simdi,
                                             anahtarsiz_goster=a.anahtarsiz_goster, kuyruk=kuyruk,
                                             klip_yolu=pathlib.Path(a.klip_manifest) if a.klip_manifest else None,
-                                            gizli_yuklenen=gizli_yuklenen)
+                                            gizli_yuklenen=gizli_yuklenen, klip_yalniz=set())
     if atlanan and not a.dry_run:
         print("Anahtar yok, atlandı: " + ", ".join(atlanan))
     print(f"Bitti: {gonderilen} gönderi.")
@@ -1848,6 +1859,81 @@ def panel_paylas(komut: dict, ayar: dict, veri: list, kuyruk: list, *, kayit_yol
         return "atlandi", "Hesap anahtarı yok: " + ", ".join(atlanan)
     neden = next((s for s in reversed(satirlar) if s.strip()), "")
     return "atlandi", (neden or "Uygun değil: günlük sınır dolu, video hazır değil ya da sayfa henüz yayında değil.")[:300]
+
+
+SHORTS_AZAMI_SN = 180   # YouTube Shorts üst sınırı (3 dk); daha uzun klip Short olarak paylaşılmaz
+
+
+def komixi_ayari(ayar: dict, simdi_mi: bool) -> dict:
+    """Komixi paylaşım komutu için ayar kopyası: haber hesapları kapalı, yalnız klip hesabının YouTube Shorts'u.
+    ``simdi_mi``: sessiz saat, en az ara ve açık günlük sınır atlanır; Komixi günlük toplam tavanı (YouTube
+    yükleme kotası ve hesap güvenliği) her durumda kalır."""
+    a = copy.deepcopy(ayar)
+    for h in (a.get("hesaplar") or {}).values():
+        if isinstance(h, dict):
+            for p in list(h):
+                h[p] = False
+    k = dict(a.get("klip") or {})
+    k.update(youtube=True, instagram=False, otomatik_gizli=False)
+    if simdi_mi:
+        k["sessiz_saat_utc"] = None
+        k["en_az_ara_saat"] = 0
+        k["gunluk_en_fazla"] = {**(k.get("gunluk_en_fazla") or {}), "youtube": 99}
+    a["klip"] = k
+    # Panelden paylaşılan Komixi klibi her zaman HERKESE AÇIK Short'tur (ortak youtube.gizlilik ayarından bağımsız).
+    a["youtube"] = {**(a.get("youtube") if isinstance(a.get("youtube"), dict) else {}), "gizlilik": "public"}
+    a["calisma_basina_en_fazla"] = max(1, int(a.get("calisma_basina_en_fazla") or 1))
+    t = dict(a.get("turler") or {})
+    t.update(klip=True, derleme=False)
+    a["turler"] = t
+    return a
+
+
+def komixi_paylas(komut: dict, ayar: dict, veri: list, *, kayit_yolu, manifest_yolu, tum, ag, dry_run: bool,
+                  simdi: datetime, hatalar: list | None = None, klip_yolu=None, cikti=print) -> tuple[str, str]:
+    """Panelin Komixi "Paylaş / Zamanla / Şimdi paylaş" komutu: TEK klibi klip hesabına HERKESE AÇIK YouTube Short
+    olarak gönderir (normal klip geçişiyle: gönderi defteri, niyet kaydı, video bağlantısı aynen).
+    -> (durum, ayrıntı); ``bekle`` = sessiz saat ya da sınır yüzünden bu tur gitmedi, sonraki turda yeniden denenir."""
+    if not (ayar.get("klip") or {}).get("youtube", True):
+        return "atlandi", "Komixi YouTube paylaşımı ayarlarda kapalı."
+    klip_yolu = pathlib.Path(klip_yolu) if klip_yolu else kayit_yolu.parent.parent / "data" / "klipler.json"
+    manifest = ks.yukle(klip_yolu)
+    oge = (manifest.get("ogeler") or {}).get(komut["oge"])
+    if not isinstance(oge, dict) or oge.get("tur") != "klip":
+        return "atlandi", "Klip bulunamadı ya da Komixi klibi değil."
+    video = ks.bul(manifest, komut["oge"])
+    if video is None:
+        return "atlandi", "Klip paylaşıma hazır değil (onay, jüri ya da medya sunucusu yüklemesi eksik)."
+    if video.get("youtube"):
+        return "atlandi", "Bu klip YouTube'da zaten var: " + video["youtube"]
+    if video["sure"] > SHORTS_AZAMI_SN:
+        return "atlandi", f"Klip {video['sure']:.0f} sn; YouTube Shorts en çok {SHORTS_AZAMI_SN} sn olabilir."
+    aday = ks.aday_uret(komut["oge"], oge)
+    ham = json.loads(kayit_yolu.read_text(encoding="utf-8")) if kayit_yolu.exists() else {}
+    if anahtar(aday, KLIP_HESABI, "youtube", "short") in ham or anahtar(aday, KLIP_ICERIK_DILI, "youtube", "short") in ham:
+        return "atlandi", "Bu klip zaten paylaşılmış (gönderi defterinde kayıtlı)."
+    satirlar: list[str] = []
+
+    def yaz(s=""):
+        satirlar.append(str(s))
+        cikti(s)
+    gonderilen, h, atlanan = calistir(komixi_ayari(ayar, komut.get("kip") == "simdi"), veri, kayit_yolu=kayit_yolu,
+                                      manifest_yolu=manifest_yolu, tum=tum, ag=ag, dry_run=dry_run, bugun=simdi.date(),
+                                      simdi=simdi, cikti=yaz, kuyruk=[], klip_yolu=klip_yolu,
+                                      klip_yalniz={komut["oge"]})
+    if h:
+        if hatalar is not None:
+            hatalar.extend(h)
+        return "hata", h[0][:300]
+    if gonderilen:
+        return "tamam", next((s for s in satirlar if s.startswith("Paylaşıldı:")), "Paylaşıldı.")
+    if dry_run and any(s.lstrip("\n").startswith("[DENEME]") and komut["oge"] in s and "atlandı" not in s
+                       and "anahtarı yok" not in s for s in satirlar):
+        return "tamam", "Denemede seçildi (gönderilmedi)."
+    if atlanan:
+        return "atlandi", "Klip hesabı anahtarı yok: " + ", ".join(atlanan)
+    neden = next((s for s in reversed(satirlar) if s.strip()), "")
+    return "bekle", (neden or "Sessiz saat ya da günlük sınır: sonraki turda yeniden denenecek.")[:300]
 
 
 BILDIRIM_SIRRI = "KLIP_BILDIRIM_ADRESI"
