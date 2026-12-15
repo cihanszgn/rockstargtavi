@@ -1797,7 +1797,18 @@ def _sohbet_puani(o: dict) -> float | None:
     return _sayi(ham)
 
 
-JURI_REDDI = ('juri_yetersiz', 'komedi_puani_dusuk')
+# Jüri puanına dayanan otomatik retler: jüri sürümü ya da eşiği değişince klip yeniden aday olur. Köprü ikinci
+# geçişinin reddi de jüri kararıdır (klip_juri: kopru_ikinci_gecis_onaylamadi) - heyet-1 F15.
+JURI_REDDI = ('juri_yetersiz', 'komedi_puani_dusuk', 'kopru_ikinci_gecis_onaylamadi')
+
+
+def gecerli_juri_surumu():
+    """Kayıtlı jüri kararının karşılaştırılacağı sürüm; kalite_denetle ile aynı kural. Büyük model modunda kayıtlar
+    kj.BUYUK_SURUM taşır: kj.SURUM ile karşılaştırmak reddedilmiş her klibi her turda yeniden yargılatıp günlük
+    bütçeyi yakıyordu (heyet-1 F5)."""
+    import buyuk_model as bm
+    import klip_juri as kj
+    return kj.BUYUK_SURUM if bm.komixi_etkin_mi() else kj.SURUM
 
 
 def juri_kurali_degisti(e: dict | None, surum: int, esik: float) -> bool:
@@ -1871,12 +1882,13 @@ def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, 
     sablonlar = derleme.sablon_listesi()
     kuyruk_sinir = time.time() - k['otomatik_kuyruk_gun'] * 86400
     yeniden_sayisi = 0
+    juri_surumu = gecerli_juri_surumu()
     for o in ogeler:
         if o["tur"] != "klip" or o["yok_notu"]:
             continue
         e = (manifest.get("ogeler") or {}).get(o["id"])
         gecici_red = isinstance((e or {}).get('otomatik_red'), dict) and e['otomatik_red'].get('gecici') is True
-        yeniden = juri_kurali_degisti(e, kj.SURUM, k['juri_min_puan'])
+        yeniden = juri_kurali_degisti(e, juri_surumu, k['juri_min_puan'])
         kuyruk = (e or {}).get('kuyruk')
         sirada = isinstance(kuyruk, dict) and _zaman_epoch(kuyruk.get('zaman')) >= kuyruk_sinir
         # Taze iken değerlendirilmiş (kuyruktaki ya da jüri kuralı değişen) klip, kayıt zamanından itibaren
@@ -2143,12 +2155,13 @@ def eksik_kaynak_denetimi_tamamla(ogeler: list[dict], manifest: dict, sosyal: di
         kayit.pop('onay', None)
         kayit.pop('kuyruk', None)
 
+    juri_surumu = gecerli_juri_surumu()
     for o in ogeler:
         if o['tur'] != 'klip' or o['yok_notu']:
             continue
         e = (manifest.get('ogeler') or {}).get(o['id'])
         gecici_red = isinstance((e or {}).get('otomatik_red'), dict) and e['otomatik_red'].get('gecici') is True
-        yeniden = juri_kurali_degisti(e, kj.SURUM, k['juri_min_puan'])
+        yeniden = juri_kurali_degisti(e, juri_surumu, k['juri_min_puan'])
         kuyruk = (e or {}).get('kuyruk')
         sirada = isinstance(kuyruk, dict) and _zaman_epoch(kuyruk.get('zaman')) >= kuyruk_sinir
         tazelik_muaf = sirada or (yeniden and _zaman_epoch(e['otomatik_red'].get('zaman')) >= kuyruk_sinir)
