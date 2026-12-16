@@ -219,7 +219,7 @@ def kartlar(veri: list[dict], sosyal=None, *, cikti=None) -> tuple[int, int]:
     kart_dili = 'tr'
     instagram = False
     import klip_stil
-    stil_belgesi = klip_stil.yukle(yol=KOK / 'otomasyon/stiller.json') if (KOK / 'otomasyon/stiller.json').exists() else {}
+    stil_belgesi = klip_stil.yukle(yol=klip_stil.STILLER) if klip_stil.STILLER.exists() else {}   # tek yol: klip_stil.STILLER
     ig_tipler = stil_belgesi.get('instagram', {})
     resimler = {}
 

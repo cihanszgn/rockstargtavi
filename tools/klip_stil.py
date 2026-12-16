@@ -19,7 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from panel.stil_kurallari import AZAMI_STIL, KANALLAR, KIMLIK, RENK, _sayi, dogrula  # noqa: E402,F401  (tek doğrulayıcı)
-STILLER = ROOT / 'otomasyon' / 'stiller.json'
+STILLER = pathlib.Path(os.environ.get('KLIP_STILLER') or (ROOT / 'otomasyon' / 'stiller.json'))  # testler tmp kopyaya yönlendirir
 ONBELLEK = pathlib.Path(os.environ.get('KLIP_STIL_ONBELLEK') or
                         (pathlib.Path.home() / '.icerik-paneli' / 'stiller.json'))
 SISTEM_FONT = {'Arial': ('arialbd.ttf', 'Arial Bold.ttf', 'DejaVuSans-Bold.ttf')}
