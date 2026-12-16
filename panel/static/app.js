@@ -167,4 +167,79 @@
     canli.addEventListener("input", degisti);
     canli.addEventListener("change", degisti);
   }
+
+  // JS kapalıyken tek satırlık özgün alan gönderilmeye devam eder.
+  document.querySelectorAll("input[data-altyazi]").forEach(function (girdi) {
+    var alan = document.createElement("textarea");
+    alan.name = girdi.name;
+    alan.defaultValue = girdi.value;
+    alan.maxLength = girdi.maxLength;
+    alan.disabled = girdi.disabled;
+    alan.autocomplete = "off";
+    alan.rows = 1;
+    girdi.replaceWith(alan);
+    function boyutlandir() {
+      if (!alan.clientWidth) return;
+      alan.style.height = "auto";
+      alan.style.height = (alan.scrollHeight + alan.offsetHeight - alan.clientHeight) + "px";
+    }
+    alan.addEventListener("beforeinput", function (e) {
+      if (e.inputType === "insertLineBreak" || e.inputType === "insertParagraph") e.preventDefault();
+    });
+    alan.addEventListener("input", function () {
+      if (/[\r\n]/.test(alan.value)) alan.value = alan.value.replace(/[\r\n]+/g, " ");
+      boyutlandir();
+    });
+    alan.closest("details").addEventListener("toggle", boyutlandir);
+    window.addEventListener("resize", boyutlandir);
+    boyutlandir();
+  });
+
+  // Sunucu Türkiye saatini gönderir. Takvim hesabında cihazın saat dilimini kullanma.
+  var zaman = document.querySelector(".zamanla-formu #zaman");
+  if (zaman) {
+    var ozet = zaman.form.querySelector(".zaman-ozet");
+    var tarih = new Date(zaman.min.slice(0, 10) + "T00:00:00Z");
+    var bicim = new Intl.DateTimeFormat("tr-TR", {
+      timeZone: "UTC", day: "numeric", month: "long", year: "numeric", weekday: "long"
+    });
+    function secim(ad, adet, ekle) {
+      var liste = document.createElement("select");
+      liste.required = true;
+      liste.setAttribute("aria-label", ad);
+      liste.add(new Option(ad, ""));
+      for (var i = 0; i < adet; i++) {
+        var sayi = String(i).padStart(2, "0");
+        liste.add(ekle ? ekle() : new Option(sayi, sayi));
+      }
+      zaman.before(liste);
+      liste.addEventListener("change", goster);
+      return liste;
+    }
+    var gun = secim("Gün", 7, function () {
+      var secenek = new Option(bicim.format(tarih), tarih.toISOString().slice(0, 10));
+      tarih.setUTCDate(tarih.getUTCDate() + 1);
+      return secenek;
+    });
+    var saat = secim("Saat", 24);
+    var dakika = secim("Dakika", 60);
+    zaman.type = "hidden";
+    zaman.removeAttribute("id");
+    gun.id = "zaman";
+    function goster() {
+      var hazir = gun.value && saat.value && dakika.value;
+      var vakit = saat.value + ":" + dakika.value;
+      zaman.value = hazir ? gun.value + "T" + vakit : "";
+      ozet.textContent = hazir ? gun.selectedOptions[0].text + ", Türkiye saatiyle " + vakit + " sonrası." : "";
+    }
+    goster();
+  }
+
+  document.querySelectorAll("img.kapak").forEach(function (resim) {
+    function yedek() {
+      if (resim.getAttribute("src") !== "/static/kapak-yok.svg") resim.src = "/static/kapak-yok.svg";
+    }
+    resim.addEventListener("error", yedek, {once: true});
+    if (resim.complete && !resim.naturalWidth) yedek();
+  });
 })();

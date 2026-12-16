@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "_ortak.html" import simge, rozet_durum, islem_bandi, yazma_uyarisi %}
-{% from "_komixi.html" import pc_durumu, klip_rozet, is_satiri %}
+{% from "_komixi.html" import yayin_bilgisi, pc_durumu, klip_rozet, is_satiri %}
 {% block baslik %}{{ o.baslik|kirp(60) or o.kimlik }} · Komixi{% endblock %}
 {% set csrf = istek.state.csrf %}
 {% set m = o.medya or {} %}
@@ -91,6 +91,7 @@
 
     <section class="blok" aria-labelledby="paylas-baslik">
       <h2 id="paylas-baslik">Paylaş</h2>
+      {{ yayin_bilgisi(o.sonraki_yayin|default(sonraki_yayin)) }}
       {% if pay %}
       <div class="{{ {'tamam': 'tamam-kutu', 'hata': 'hata-kutu'}.get(pay.sinif, 'bilgi-kutu') }}" role="status">
         {{ simge({"tamam": "tamam", "hata": "carpi"}.get(pay.sinif, "saat")) }}
@@ -116,11 +117,12 @@
         </form>
         <form method="post" action="/komixi/klip/{{ o.kimlik }}/paylas" class="zamanla-formu">
           <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="kip" value="zamanla">
-          <label for="zaman">Zaman (Türkiye saati)</label>
+          <label for="zaman">Tarih ve saat (Türkiye saati)</label>
           <div class="islem-satiri">
             <input type="datetime-local" id="zaman" name="zaman" min="{{ simdi_tr }}" required>
             <button type="submit" class="dugme ikincil">{{ simge("saat") }}Zamanla</button>
           </div>
+          <output class="zaman-ozet" aria-live="polite"></output>
           <p class="ipucu">En erken 10 dakika, en geç 6 gün sonrası.</p>
         </form>
         <form method="post" action="/komixi/klip/{{ o.kimlik }}/paylas">
@@ -211,7 +213,7 @@
         <details class="ek-alanlar"{% if a.degisti or (form['a_metin_' ~ a.i] is defined and form['a_metin_' ~ a.i] != a.ozgun) %} open{% endif %}>
           <summary><b class="satir-no">{{ a.no }}.</b><span class="satir-metin">{{ '%.1f'|format(a.bas) }} sn · {% if a.gizli %}<span class="metin-soluk">gizli</span>{% else %}{{ a.metin }}{% endif %}{% if a.kesik %} <span class="metin-soluk">(kesilen kısımda)</span>{% endif %}</span></summary>
           <label>Yazı
-            <input type="text" name="a_metin_{{ a.i }}" value="{{ a.metin }}" maxlength="{{ ALTYAZI_AZAMI }}" autocomplete="off"{% if not degisebilir %} disabled{% endif %}>
+            <input type="text" data-altyazi name="a_metin_{{ a.i }}" value="{{ a.metin }}" maxlength="{{ ALTYAZI_AZAMI }}" autocomplete="off"{% if not degisebilir %} disabled{% endif %}>
           </label>
           {% if a.metin != a.ozgun %}<span class="ipucu">İlk hâli: {{ a.ozgun }}</span>{% endif %}
           <label class="anahtar"><input type="checkbox" name="a_gizli_{{ a.i }}" value="1"{% if a.gizli %} checked{% endif %}{% if not degisebilir %} disabled{% endif %}><span class="anahtar-iz"></span>Gizle</label>

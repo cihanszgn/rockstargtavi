@@ -68,3 +68,9 @@
   {% endif %}
 </li>
 {% endmacro %}
+
+{% macro yayin_bilgisi(bilgi) %}
+{% if bilgi and (bilgi.zaman or bilgi.neden) %}
+<p class="zaman">Sonraki yayın: {% if bilgi.zaman %}<time datetime="{{ bilgi.zaman }}">{{ bilgi.zaman|iso|tr }}</time> (Türkiye saati){% else %}{{ bilgi.neden }}{% endif %}</p>
+{% endif %}
+{% endmacro %}

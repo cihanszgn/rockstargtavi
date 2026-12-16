@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "_ortak.html" import simge, sayfalar, islem_bandi, yazma_uyarisi %}
-{% from "_komixi.html" import sekmeler, pc_durumu, klip_rozet, poster, is_satiri %}
+{% from "_komixi.html" import yayin_bilgisi, sekmeler, pc_durumu, klip_rozet, poster, is_satiri %}
 {% block baslik %}Klip kütüphanesi · Komixi{% endblock %}
 {% block icerik %}
 <div class="bas">
@@ -71,6 +71,7 @@
       </div>
       <h3><a class="klip-bag" href="/komixi/klip/{{ o.kimlik }}">{{ o.baslik|kirp(140) if o.baslik else "Başlıksız klip" }}</a></h3>
       <p class="zaman">{{ o.yayinci or "Yayıncı bilinmiyor" }}{% if o.oyun %} · {{ o.oyun }}{% endif %}{% if o.uretim %} · <time datetime="{{ o.uretim }}">{{ o.uretim|iso|kisa }}</time>{% endif %}</p>
+      {{ yayin_bilgisi(o.sonraki_yayin|default(sonraki_yayin)) }}
       {% if o.durum == "elendi" and o.neden %}<p class="metin metin-soluk">{{ o.neden }}</p>{% endif %}
       <div class="oge-alt">
         {% if o.youtube_url %}<a class="dis-bag" href="{{ o.youtube_url }}" target="_blank" rel="noopener noreferrer">YouTube'da aç{{ simge("dis") }}</a>{% endif %}

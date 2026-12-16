@@ -1,0 +1,122 @@
+"""Gerçek panel şablonlarını geçici test deposu ile denetle."""
+from html.parser import HTMLParser
+from pathlib import Path
+import sys
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_panel_yazma import OGE, ayar, ayar_formu, giris, ortam  # noqa: E402,F401
+from test_komixi_c import esitle, kortam, oge  # noqa: E402,F401
+from panel import app  # noqa: E402
+
+
+class Yapi(HTMLParser):
+    etiketler = {"nav", "main", "section", "form", "ul", "ol", "li", "dl", "dt", "dd", "a"}
+
+    def __init__(self):
+        super().__init__()
+        self.acik = []
+        self.kart = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.etiketler:
+            if tag in {"form", "a", "main"}:
+                assert tag not in self.acik, self.acik
+            if tag == "ul" and "liste" in dict(attrs).get("class", "").split():
+                assert "nav" not in self.acik, self.acik
+                self.kart += 1
+            self.acik.append(tag)
+
+    def handle_endtag(self, tag):
+        if tag in self.etiketler:
+            assert self.acik and self.acik[-1] == tag, (self.acik, tag)
+            self.acik.pop()
+
+
+@pytest.fixture()
+def sayfalar(kortam):
+    c, origin, _ = kortam
+    sonuc = {"giris": c.get("/giris").text}
+    giris(c)
+    esitle(c, oge("kl1", altyazi=[{"i": 0, "metin": "Uzun bir konuşma satırının tamamı telefonda da okunmalı.",
+                                    "bas": 0.2, "bit": 1.4}]))
+    for ad, yol in {
+        "ctrl": "/ctrl-agame", "sira": "/ctrl-agame?bolum=sira", "genel": "/", "sifre": "/sifre",
+        "komixi": "/komixi", "komixi_klip": "/komixi/klip/kl1", "komixi_stiller": "/komixi/stiller?duzenle=A",
+        "komixi_kutuphane": "/komixi/kutuphane", "kaynaklar": "/kaynaklar", "kaynak_form": "/kaynaklar/duzenle",
+        "ayarlar": "/ayarlar", "gecmis": "/gecmis", "saglik": "/saglik", "oge": "/ctrl-agame/oge?id=" + OGE,
+        "hata": "/kaynaklar/duzenle?id=bilinmeyen",
+    }.items():
+        r = c.get(yol)
+        assert r.status_code == (404 if ad == "hata" else 200), ad
+        sonuc[ad] = r.text
+    form = ayar_formu(sonuc["ayarlar"])
+    form["en_eski_gun"] = "4" if ayar(origin, "en_eski_gun") != 4 else "6"
+    r = c.post("/ayarlar/onizle", data=form)
+    assert r.status_code == 200 and 'name="jeton"' in r.text
+    sonuc["onizleme"] = r.text
+    return sonuc
+
+
+def test_sablon_yapisi(sayfalar):
+    for ad, html in sayfalar.items():
+        denetim = Yapi()
+        denetim.feed(html)
+        denetim.close()
+        assert not denetim.acik, (ad, denetim.acik)
+        if ad == "ctrl":
+            assert denetim.kart
+    assert {p.stem for p in (app.BURASI / "templates").glob("[!_]*.html")} <= set(sayfalar) | {"base"}
+
+
+def test_telefon_genisligi(sayfalar):
+    pw = pytest.importorskip("playwright.sync_api")
+    with pw.sync_playwright() as p:
+        tarayici = p.chromium.launch()
+        try:
+            sayfa = tarayici.new_page(viewport={"width": 390, "height": 844}, locale="en-US")
+            def yanit(route):
+                yol = route.request.url.removeprefix("https://testserver/")
+                if yol in sayfalar:
+                    route.fulfill(content_type="text/html; charset=utf-8", body=sayfalar[yol])
+                elif yol in {"static/app.css", "static/app.js", "static/archivo.woff2",
+                             "static/simge.svg", "static/kapak-yok.svg"}:
+                    route.fulfill(path=app.BURASI / yol)
+                else:
+                    route.abort()
+            sayfa.route("**/*", yanit)
+            for ad in sayfalar:
+                sayfa.goto("https://testserver/" + ad)
+                sayfa.evaluate("document.fonts.ready")
+                assert sayfa.evaluate("document.documentElement.scrollWidth <= innerWidth"), ad
+                if ad == "ctrl":
+                    assert sayfa.locator("main ul.liste > li").count() == 4
+                    assert not sayfa.locator("nav ul.liste").count()
+                if ad == "komixi_klip":
+                    alan = sayfa.locator('textarea[name="a_metin_0"]')
+                    sayfa.locator(".altyazi-formu summary").first.click()
+                    alan.fill("Bir")
+                    kisa = alan.evaluate("e => e.offsetHeight")
+                    alan.fill("Bu uzun satır telefonda da okunmalı. " * 2 + "\nSon.")
+                    alan.press("Enter")
+                    assert alan.evaluate("e => e.scrollHeight <= e.clientHeight && e.offsetHeight") > kisa
+                    assert alan.evaluate("e => new FormData(e.form).get(e.name)") == (
+                        "Bu uzun satır telefonda da okunmalı. " * 2 + " Son.")
+                    gun = sayfa.locator("select#zaman")
+                    gun.select_option(index=2)
+                    sayfa.get_by_label("Saat", exact=True).select_option("19")
+                    sayfa.get_by_label("Dakika", exact=True).select_option("05")
+                    assert gun.evaluate("e => new FormData(e.form).get('zaman')") == gun.input_value() + "T19:05"
+                    assert sayfa.locator(".zaman-ozet").inner_text() == (
+                        gun.locator("option:checked").inner_text() + ", Türkiye saatiyle 19:05 sonrası.")
+                    assert sayfa.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        finally:
+            tarayici.close()
+
+
+def test_sonraki_yayin():
+    bilgi = app.sablon.get_template("_komixi.html").module.yayin_bilgisi
+    assert not bilgi(None).strip()
+    assert "Bekliyor" in bilgi({"zaman": None, "neden": "Bekliyor"})
+    assert "17 Ara 2026, 01:05" in bilgi({"zaman": "2026-12-16T22:05:00Z"})

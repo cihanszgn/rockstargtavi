@@ -399,3 +399,16 @@ details.ek-alanlar label{display:grid;gap:6px;font-weight:650}
 .stil-duzen{grid-column:1/-1;border-top:1px solid var(--cizgi);padding-top:14px}
 .stil-duzen h3{font-size:1rem}
 .form input[type=color]{padding:4px;min-height:46px;cursor:pointer}
+
+.zamanla-formu select{font:inherit;color:var(--metin);background:var(--yuzey);border:1px solid var(--cizgi2);border-radius:6px;min-height:46px;padding:0 8px;min-width:0}
+.zamanla-formu select:first-child{flex:1 1 240px}
+.zaman-ozet{font-weight:650;line-height:1.5}
+.zaman-ozet:empty{display:none}
+.altyazi-formu textarea{resize:none;overflow-wrap:anywhere}
+@media(max-width:600px){.zamanla-formu select:first-child{flex-basis:100%}}
+input::placeholder,textarea::placeholder{color:var(--soluk);opacity:1}
+@media(max-width:600px){
+  .sekmeler,.hizli-suzgec{flex-wrap:wrap}
+  .sekmeler a{flex:1;justify-content:center;white-space:normal;text-align:center;padding:4px 6px;line-height:1.3}
+  .hizli-suzgec a{padding:0 10px}
+}
