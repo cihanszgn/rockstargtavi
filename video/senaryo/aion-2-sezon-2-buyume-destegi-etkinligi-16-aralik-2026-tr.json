@@ -1,0 +1,92 @@
+{
+ "id": "aion-2-sezon-2-buyume-destegi-etkinligi-16-aralik-2026",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "AION 2'nin Sezon 2 Büyüme Desteği etkinliği başladı.",
+   "veri": {
+    "ust_etiket": "Güncelleme",
+    "baslik": "AION 2 Sezon 2 Desteği Başladı",
+    "vurgu": [
+     "Desteği",
+     "Başladı"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "AION 2 Sezon 2",
+    "alt": "Büyüme Desteği Etkinliği"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Üç farklı destek türüyle karakterinizi daha hızlı geliştirebilirsiniz.",
+   "veri": {
+    "baslik": "Destek Türleri",
+    "maddeler": [
+     {
+      "metin": "Heyecanlı İlk Adım: 10. seviye ve üzeri"
+     },
+     {
+      "metin": "Uçuşa Çıkış: 45. seviye ve üzeri"
+     },
+     {
+      "metin": "Yavaş Ama Sabırlı: 45. seviye ve aktif üyelik"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Destek Seçenekleri",
+    "alt": "Seviye gereksinimleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Etkinlik 16 Aralık 2026'da başlayıp 9 Mart 2027'de sona eriyor.",
+   "veri": {
+    "etiket": "Etkinlik Tarihi",
+    "tarih": "16 Aralık",
+    "not": "2026-2027 arası"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "16 Aralık",
+    "alt": "Etkinlik başlangıcı"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Hangi destek türünü seçeceksiniz? Tamamı sitemizde, Control A Game'de.",
+   "veri": {
+    "cagri": "İlk gün alır mısınız, indirimi mi beklersiniz?",
+    "alt": "Detaylar için sitemizi ziyaret edin"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Tamamı sitemizde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

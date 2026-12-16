@@ -1,0 +1,101 @@
+{
+ "id": "apex-legends-guncelleme-16-aralik-2026",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Corrections du matchmaking Ranked et Winter Express, files raccourcies.",
+   "veri": {
+    "ust_etiket": "MISE À JOUR",
+    "baslik": "Ranked et Winter Express corrigés",
+    "vurgu": [
+     "Ranked",
+     "Winter Express"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Apex Legends",
+    "alt": "16 décembre 2026"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Corrigée l'indisponibilité du matchmaking Ranked, le blocage des nouveaux joueurs et la pénalité d'abandon erronée sur Winter Express. Onglets boutique vides résolus.",
+   "veri": {
+    "baslik": "Corrections Principales",
+    "maddeler": [
+     {
+      "metin": "Matchmaking Ranked temporairement indisponible"
+     },
+     {
+      "metin": "Blocage entrée nouveaux joueurs"
+     },
+     {
+      "metin": "Pénalité abandon erronée Winter Express"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Problèmes Corrigés",
+    "alt": "De la section ✅ FIXED"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Matchmaking Winter Express ajusté pour raccourcir les files. Mise à jour mi-saison le 5 janvier, notes le 4 janvier.",
+   "veri": {
+    "baslik": "Ajustements et Rappels",
+    "maddeler": [
+     {
+      "metin": "Files d'attente Winter Express raccourcies"
+     },
+     {
+      "metin": "Mise à jour mi-saison 5 janvier"
+     },
+     {
+      "metin": "Notes de patch 4 janvier"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Notes Développeurs",
+    "alt": "De 🛠️ ADJUSTED / 💡 REMINDER"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Vous pouvez à nouveau faire du Ranked sans souci. Quel mode jouerez-vous en premier ? Tout est sur notre site, Control A Game.",
+   "veri": {
+    "cagri": "Quel mode jouerez-vous en premier ?",
+    "alt": "Tout est sur notre site, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "id": "apex-legends-guncelleme-16-aralik-2026",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Arreglos en emparejamiento Ranked y Winter Express, colas más cortas.",
+   "veri": {
+    "ust_etiket": "ACTUALIZACIÓN",
+    "baslik": "Ranked y Winter Express arreglados",
+    "vurgu": [
+     "Ranked",
+     "Winter Express"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Apex Legends",
+    "alt": "16 de diciembre de 2026"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Corregida la indisponibilidad del emparejamiento Ranked, el bloqueo de nuevos jugadores y la penalización errónea en Winter Express. Pestañas de tienda vacías solucionadas.",
+   "veri": {
+    "baslik": "Correcciones Principales",
+    "maddeler": [
+     {
+      "metin": "Emparejamiento Ranked no disponible temporalmente"
+     },
+     {
+      "metin": "Bloqueo de entrada para nuevos jugadores"
+     },
+     {
+      "metin": "Penalización errónea en Winter Express"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Errores Corregidos",
+    "alt": "De la sección ✅ FIXED"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Emparejamiento de Winter Express ajustado para reducir colas. Actualización de media temporada comienza el 5 de enero, notas el 4.",
+   "veri": {
+    "baslik": "Ajustes y Recordatorios",
+    "maddeler": [
+     {
+      "metin": "Colas de Winter Express reducidas"
+     },
+     {
+      "metin": "Media temporada inicia 5 de enero"
+     },
+     {
+      "metin": "Notas del parche 4 de enero"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Notas de Desarrolladores",
+    "alt": "De 🛠️ ADJUSTED / 💡 REMINDER"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Ya puedes entrar a Ranked sin problemas. ¿Qué modo jugarás primero? Todos los detalles en nuestra web, Control A Game.",
+   "veri": {
+    "cagri": "¿Qué modo jugarás primero?",
+    "alt": "Todos los detalles en nuestra web, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

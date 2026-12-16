@@ -1,0 +1,101 @@
+{
+ "id": "apex-legends-guncelleme-16-aralik-2026",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Ranked matchmaking and Winter Express fixes deployed, queues shortened.",
+   "veri": {
+    "ust_etiket": "UPDATE",
+    "baslik": "Ranked and Winter Express fixes live",
+    "vurgu": [
+     "Ranked",
+     "Winter Express"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Apex Legends",
+    "alt": "December 16, 2026"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Fixed Ranked matchmaking unavailability, new user entry block, and wrong abandonment penalty in Winter Express. Empty shop tabs resolved.",
+   "veri": {
+    "baslik": "Key Fixes",
+    "maddeler": [
+     {
+      "metin": "Ranked matchmaking temporary unavailability"
+     },
+     {
+      "metin": "New user flow match entry block"
+     },
+     {
+      "metin": "Winter Express wrong abandonment penalty"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Fixed Issues",
+    "alt": "From ✅ FIXED section"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Winter Express matchmaking adjusted to shorten queue times. Mid-season update starts January 5th, patch notes January 4th.",
+   "veri": {
+    "baslik": "Adjustments & Reminders",
+    "maddeler": [
+     {
+      "metin": "Winter Express queue times shortened"
+     },
+     {
+      "metin": "Mid-season update begins January 5"
+     },
+     {
+      "metin": "Patch notes arriving January 4"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Developer Notes",
+    "alt": "From 🛠️ ADJUSTED / 💡 REMINDER"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "You can now queue Ranked without issues. Which mode will you play first? Read the full story on our site, Control A Game.",
+   "veri": {
+    "cagri": "Which mode will you play first?",
+    "alt": "Read the full story on our site, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

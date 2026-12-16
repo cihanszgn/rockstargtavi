@@ -1,0 +1,101 @@
+{
+ "id": "aion-2-shugo-festivali-16-aralik-2026-basladi",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Shugo Festivali başladı, özel ödüller kazanın.",
+   "veri": {
+    "ust_etiket": "AION 2 Shugo Festivali",
+    "baslik": "Shugo Festivali başladı, özel ödüller kazanın.",
+    "vurgu": [
+     "ödüller",
+     "kazanın"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "AION 2 Shugo Festivali",
+    "alt": "16 Aralık 2026'da başladı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Etkinlik 16 Aralık'ta başladı ve 5 Ocak'ta biter.",
+   "veri": {
+    "baslik": "Etkinlik Tarihi",
+    "maddeler": [
+     {
+      "metin": "16 Aralık 2026 PT bakımından sonra başlıyor"
+     },
+     {
+      "metin": "5 Ocak 2027 PT bakımından önce sona eriyor"
+     },
+     {
+      "metin": "CT için 6 Ocak 2027'de bitiş"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Süre",
+    "alt": "16 Aralık - 5 Ocak"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Nyerk Shooter ve On Thin Ice oyunlarında Festival Coin kazanın.",
+   "veri": {
+    "baslik": "Yeni Oyunlar",
+    "maddeler": [
+     {
+      "metin": "Nyerk Shooter ile Festival Coin kazanın"
+     },
+     {
+      "metin": "On Thin Ice ile Festival Coin kazanın"
+     },
+     {
+      "metin": "Ödülleri Shugo Festivali Mağazası'nda harcayın"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Ödüller",
+    "alt": "Festival Coin ile eşya alın"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Hangi ödülü ilk alacaksınız? Tamamı sitemizde, Control A Game'de.",
+   "veri": {
+    "cagri": "Hangi ödülü ilk alacaksınız?",
+    "alt": "Tamamı sitemizde, Control A Game'de."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Detaylar",
+    "alt": "Control A Game"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

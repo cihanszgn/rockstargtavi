@@ -1,5 +1,316 @@
 [
  {
+  "id": "apex-legends-guncelleme-16-aralik-2026",
+  "oyun": "Apex Legends",
+  "tarih": "2026-12-16",
+  "tur": "guncelleme",
+  "platform": [],
+  "kaynaklar": [
+   {
+    "ad": "EA Apex Legends",
+    "url": "https://steamcommunity.com/games/1172470/announcements/detail/675140507765047308"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Apex Legends 16 Aralık güncellemesi: Sıralı maç ve Winter Express düzeltmeleri",
+    "ozet": "Ranked eşleştirme hatası, yeni oyuncu engeli ve Winter Express ceza sorunu düzeltildi; eşleştirme süreleri kısaltıldı.",
+    "metin": "Apex Legends, 16 Aralık 2026 tarihinde yayımlanan yeni güncellemeyle Sıralı maç eşleştirmesinin geçici olarak kullanılamamasını sağlayan hatayı giderdi. Yeni kullanıcı akışında oyuncuların maçlara girememesine neden olan sorun ve Winter Express maçlarının sonunda yanlışlıkla terketme cezası verilen hata düzeltildi. Oyuncuların mağaza sekmelerinin boş görünmesi sorunu da çözüldü.\n\nWinter Express modunun eşleştirme sistemi, kuyruk sürelerini kısaltmak üzere ayarlandı. Geliştiriciler, yeni Battle Pass ve Split 2'nin bugün başladığını hatırlattı; ancak resmi orta sezon güncellemesinin 5 Ocak'ta başlayacağını ve Cipher'in Orta Sezon Yaması notlarının 4 Ocak'ta yayınlanacağını belirtti. Bu etkinlikler tatil arası için ayrı tutuluyor.\n\nOyuncular artık Sıralı modda sorunsuz eşleşebilir ve Winter Express'te daha hızlı maç bulabilir. Mağaza erişimi de normale döndü. Orta sezon içeriği için Ocak başında yeni yama bekleniyor.",
+    "etiketler": [
+     "#ApexLegends",
+     "#ElectronicArts",
+     "#Guncelleme"
+    ]
+   },
+   "en": {
+    "baslik": "Apex Legends December 16 Update: Ranked Matchmaking and Winter Express Fixes",
+    "ozet": "Fixed Ranked matchmaking unavailability, new user entry block, Winter Express abandonment penalty; matchmaking shortened.",
+    "metin": "Apex Legends released a new update on December 16, 2026, fixing the issue that caused Ranked matchmaking to be temporarily unavailable. The patch also resolves a bug blocking new users from entering matches and an error granting abandonment penalties at the end of certain Winter Express matches. Empty shop tabs for players have been corrected.\n\nWinter Express matchmaking has been adjusted to shorten queue times. Developers noted that while a new Battle Pass and Split 2 started today, the official mid-season update begins on January 5th, with Cipher's Mid Season Patch Notes arriving January 4th. These events are decoupled to accommodate the holiday break.\n\nPlayers can now queue for Ranked without interruption and find Winter Express matches faster. Shop access is restored. The mid-season content update is expected in early January.",
+    "etiketler": [
+     "#ApexLegends",
+     "#ElectronicArts",
+     "#Guncelleme"
+    ]
+   },
+   "es": {
+    "baslik": "Apex Legends actualización 16 de diciembre: Arreglos en Ranked y Winter Express",
+    "ozet": "Corregido el emparejamiento Ranked, bloqueo de nuevos usuarios y penalización en Winter Express; colas acortadas.",
+    "metin": "Apex Legends lanzó una nueva actualización el 16 de diciembre de 2026 que soluciona la indisponibilidad temporal del emparejamiento Ranked. También corrige el error que impedía a los nuevos jugadores entrar en partidas y la penalización por abandono injustificada al final de ciertas partidas de Winter Express. Las pestañas de la tienda que aparecían vacías ya funcionan.\n\nEl emparejamiento de Winter Express se ha ajustado para reducir los tiempos de cola. Los desarrolladores recordaron que aunque el nuevo Pase de Batalla y la Split 2 comenzaron hoy, la actualización oficial de media temporada empieza el 5 de enero, con las notas del parche de Cipher el 4 de enero. Estos eventos se mantienen separados por el descanso navideño.\n\nLos jugadores ya pueden acceder al modo Ranked sin problemas y encontrar partidas de Winter Express más rápido. El acceso a la tienda se ha restablecido. Se espera la actualización de media temporada para principios de enero.",
+    "etiketler": [
+     "#ApexLegends",
+     "#ElectronicArts",
+     "#Guncelleme"
+    ]
+   },
+   "fr": {
+    "baslik": "Apex Legends mise à jour du 16 décembre : Corrections Ranked et Winter Express",
+    "ozet": "Correction du matchmaking Ranked, blocage nouveaux joueurs, pénalité Winter Express ; files d'attente raccourcies.",
+    "metin": "Apex Legends a déployé une mise à jour le 16 décembre 2026 corrigeant l'indisponibilité temporaire du matchmaking Ranked. Le patch résout aussi le bug bloquant les nouveaux joueurs dans l'entrée en partie et la pénalité d'abandon erronée à la fin de certains matchs Winter Express. Les onglets de boutique vides ont été corrigés.\n\nLe matchmaking de Winter Express a été ajusté pour raccourcir les files d'attente. Les développeurs rappellent que si le nouveau Battle Pass et la Split 2 ont débuté aujourd'hui, la mise à jour officielle de mi-saison commence le 5 janvier, avec les notes de patch de Cipher le 4 janvier. Ces événements sont dissociés pour la pause des fêtes.\n\nLes joueurs peuvent à nouveau faire du Ranked sans interruption et trouvent des parties Winter Express plus vite. L'accès à la boutique est rétabli. La mise à jour de mi-saison est attendue début janvier.",
+    "etiketler": [
+     "#ApexLegends",
+     "#ElectronicArts",
+     "#Guncelleme"
+    ]
+   },
+   "de": {
+    "baslik": "Apex Legends Update 16. Dezember: Ranked-Matchmaking und Winter Express repariert",
+    "ozet": "Ranked-Matchmaking, Neuspieler-Blockade, Winter-Express-Strafe behoben; Warteschlangen verkürzt.",
+    "metin": "Apex Legends veröffentlichte am 16. Dezember 2026 ein Update, das die vorübergehende Nichtverfügbarkeit des Ranked-Matchmakings behebt. Auch der Fehler, der neue Spieler am Betreten von Matches hinderte, und die fälschliche Verlassen-Strafe bei bestimmten Winter-Express-Matches wurden korrigiert. Leere Shop-Reiter funktionieren wieder.\n\nDas Winter-Express-Matchmaking wurde angepasst, um Wartezeiten zu verkürzen. Die Entwickler merkten an, dass zwar neuer Battle Pass und Split 2 heute starteten, das offizielle Mid-Season-Update aber am 5. Januar beginnt, Ciphers Patchnotes am 4. Januar. Diese Events sind wegen der Feiertage entkoppelt.\n\nSpieler können nun wieder problemlos Ranked spielen und finden Winter-Express-Matches schneller. Der Shop-Zugang ist wiederhergestellt. Das Mid-Season-Update folgt Anfang Januar.",
+    "etiketler": [
+     "#ApexLegends",
+     "#ElectronicArts",
+     "#Guncelleme"
+    ]
+   },
+   "nl": {
+    "baslik": "Apex Legends 16 december update: Ranked matchmaking en Winter Express fixes",
+    "ozet": "Ranked matchmaking, nieuwe speler blokkade, Winter Express straf opgelost; wachttijden verkort.",
+    "metin": "Apex Legends bracht op 16 december 2026 een update uit die de tijdelijke onbeschikbaarheid van Ranked matchmaking oplost. De fout die nieuwe spelers tegenhield om matches te joinen en de onterechte afstraffing bij het verlaten van bepaalde Winter Express matches zijn gecorrigeerd. Lege winkel-tabbladen werken weer.\n\nWinter Express matchmaking is aangepast om wachttijden te verkorten. Ontwikkelaars gaven aan dat hoewel de nieuwe Battle Pass en Split 2 vandaag startten, de officiële mid-season update pas op 5 januari begint, met Cipher's patchnotes op 4 januari. Deze events zijn gescheiden voor de feestdagen.\n\nSpelers kunnen nu weer zonder onderbreking Ranked spelen en vinden sneller Winter Express matches. Winkeltoegang is hersteld. De mid-season update volgt begin januari.",
+    "etiketler": [
+     "#ApexLegends",
+     "#ElectronicArts",
+     "#Guncelleme"
+    ]
+   },
+   "zh": {
+    "baslik": "《Apex Legends》12月16日更新：修复排位匹配与冬季特快问题",
+    "ozet": "修复排位赛匹配不可用、新玩家无法入局、冬季特快错误惩罚；缩短排队时间。",
+    "metin": "《Apex Legends》于2026年12月16日发布更新，修复了导致排位赛匹配暂时不可用的问题。同时解决了新玩家流程中无法进入比赛的阻碍，以及冬季特快模式部分比赛结束时错误发放弃赛惩罚的错误。玩家商店标签页显示为空的问题也已修正。\n\n冬季特快的匹配系统已调整以缩短排队时间。开发者提醒，虽然新赛季通行证和第二阶段今日开始，但官方赛中更新将于1月5日启动，Cipher的赛中补丁说明将于1月4日发布。这些活动为假期安排而分离。\n\n玩家现在可以顺利进入排位赛，冬季特快匹配更快。商店访问恢复正常。赛中内容更新预计将在1月初推出。",
+    "etiketler": [
+     "#ApexLegends",
+     "#ElectronicArts",
+     "#Guncelleme"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "apex-legends-guncelleme-16-aralik-2026",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://steamcommunity.com/games/1172470/announcements/detail/675140507765047308",
+   "teyit_zamani": "2026-12-16T08:10:02.759217+00:00",
+   "oyuncuya_fayda": "Sıralı maç eşleştirme hatası, yeni oyuncu girişi engeli ve Winter Express yanlış ceza sorunu düzeltildi; eşleştirme süreleri kısaltıldı.",
+   "hype": 5,
+   "platform_cikarilan": [
+    "PC"
+   ],
+   "senaryo_onarim": {
+    "tr": "sahne 4: kapanış anlatımında site adı yoktu, dilin kapanış cümlesi eklendi",
+    "en": "sahne 4: kapanış anlatımında site adı yoktu, dilin kapanış cümlesi eklendi",
+    "fr": "sahne 4: kapanış anlatımında site adı yoktu, dilin kapanış cümlesi eklendi",
+    "es": "sahne 4: kapanış anlatımında site adı yoktu, dilin kapanış cümlesi eklendi"
+   },
+   "eklenme": "2026-12-16T11:26:09.029076+03:00"
+  }
+ },
+ {
+  "id": "aion-2-shugo-festivali-16-aralik-2026-basladi",
+  "oyun": "AION 2",
+  "tarih": "2026-12-16",
+  "tur": "guncelleme",
+  "platform": [],
+  "kaynaklar": [
+   {
+    "ad": "Steam",
+    "url": "https://store.steampowered.com/news/app/3393110/view/670636273800579411"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "AION 2'de Shugo Festivali 16 Aralık 2026'da başladı",
+    "ozet": "AION 2'de Shugo Festivali 16 Aralık 2026'da başladı ve oyunculara özel ödüller kazandırıyor.",
+    "metin": "AION 2'de Shugo Festivali 16 Aralık 2026'da başladı. Bu etkinlik, Atreia'da oyunculara eğlenceli anlar ve özel ödüller sunmak için düzenleniyor.\n\nEtkinlik, PT saatine göre 16 Aralık 2026 bakımından sonra başlayıp 5 Ocak 2027 bakımından önce sona eriyor. CT saatine göre ise 6 Ocak 2027 bakımından önce bitiyor. Etkinlik sırasında iki yeni Shugo Festivali oyunu, Nyerk Shooter ve On Thin Ice, Festival Coin (Event) ödüllerini içeriyor.\n\nOyuncular, kazandıkları Festival Coin (Event) ile Shugo Festivali Mağazası'ndan Pom-Pom Hat Snowman omurga cildi ve çeşitli eşyalar satın alabilir. Etkinlik bittiğinde Festival Coin (Event) envanterden kaldırılacak. Tüm etkinlik eşyaları takas edilemez ve doğrudan envantere teslim ediliyor.\n\nOyunculara, etkinlik süresince sınırlı sayıda eşya satın alma imkanı ve doğrudan envantere teslim ödüllerle somut bir oyun içi avantaj sunuluyor.",
+    "etiketler": [
+     "#AION2",
+     "#ShugoFestivali",
+     "#Atreia"
+    ]
+   },
+   "en": {
+    "baslik": "AION 2 Shugo Festival starts on December 16, 2026",
+    "ozet": "AION 2 Shugo Festival starts on December 16, 2026 and offers players special rewards.",
+    "metin": "The AION 2 Shugo Festival starts on December 16, 2026. This event brings fun and special rewards to players in Atreia.\n\nThe event begins after maintenance on December 16, 2026 PT and ends before maintenance on January 5, 2027 PT. In CT, it ends before maintenance on January 6, 2027. Two new Shugo Festival games, Nyerk Shooter and On Thin Ice, offer Festival Coin (Event) rewards.\n\nPlayers can use Festival Coin (Event) to buy the Pom-Pom Hat Snowman shoulder skin and other items in the Shugo Festival Shop. Festival Coins (Event) are removed from inventory when the event ends. All event items are untradeable and delivered directly to inventory.\n\nPlayers receive a concrete in-game advantage through limited-time purchases and direct inventory delivery of rewards during the event period.",
+    "etiketler": [
+     "#AION2",
+     "#ShugoFestivali",
+     "#Atreia"
+    ]
+   },
+   "es": {
+    "baslik": "El Shugo Festival de AION 2 comienza el 16 de diciembre de 2026",
+    "ozet": "El Shugo Festival de AION 2 comienza el 16 de diciembre de 2026 y ofrece recompensas especiales a los jugadores.",
+    "metin": "El Shugo Festival de AION 2 comienza el 16 de diciembre de 2026. Este evento trae diversión y recompensas especiales a los jugadores en Atreia.\n\nEl evento comienza después del mantenimiento del 16 de diciembre de 2026 PT y termina antes del mantenimiento del 5 de enero de 2027 PT. En CT, termina antes del mantenimiento del 6 de enero de 2027. Dos nuevos juegos del Shugo Festival, Nyerk Shooter y On Thin Ice, ofrecen recompensas de Festival Coin (Event).\n\nLos jugadores pueden usar Festival Coin (Event) para comprar el Pom-Pom Hat Snowman y otros artículos en la Tienda del Shugo Festival. Los Festival Coin (Event) se eliminan del inventario cuando termina el evento. Todos los artículos del evento no son intercambiables y se entregan directamente al inventario.\n\nLos jugadores reciben una ventaja concreta dentro del juego mediante compras por tiempo limitado y la entrega directa de recompensas al inventario durante el período del evento.",
+    "etiketler": [
+     "#AION2",
+     "#ShugoFestivali",
+     "#Atreia"
+    ]
+   },
+   "fr": {
+    "baslik": "Le Shugo Festival d'AION 2 commence le 16 décembre 2026",
+    "ozet": "Le Shugo Festival d'AION 2 commence le 16 décembre 2026 et offre des récompenses spéciales aux joueurs.",
+    "metin": "Le Shugo Festival d'AION 2 commence le 16 décembre 2026. Cet événement apporte du plaisir et des récompenses spéciales aux joueurs dans Atreia.\n\nL'événement commence après la maintenance du 16 décembre 2026 PT et se termine avant la maintenance du 5 janvier 2027 PT. En CT, il se termine avant la maintenance du 6 janvier 2027. Deux nouveaux jeux du Shugo Festival, Nyerk Shooter et On Thin Ice, offrent des récompenses Festival Coin (Event).\n\nLes joueurs peuvent utiliser Festival Coin (Event) pour acheter le Pom-Pom Hat Snowman et d'autres articles dans la Boutique du Shugo Festival. Les Festival Coin (Event) sont supprimés de l'inventaire à la fin de l'événement. Tous les objets de l'échange sont non échangeables et livrés directement dans l'inventaire.\n\nLes joueurs reçoivent un avantage concret en jeu grâce aux achats à durée limitée et à la livraison directe des récompenses dans l'inventaire pendant la période de l'événement.",
+    "etiketler": [
+     "#AION2",
+     "#ShugoFestivali",
+     "#Atreia"
+    ]
+   },
+   "de": {
+    "baslik": "AION 2 Shugo Festival beginnt am 16. Dezember 2026",
+    "ozet": "Das AION 2 Shugo Festival beginnt am 16. Dezember 2026 und bietet Spielern spezielle Belohnungen.",
+    "metin": "Das AION 2 Shugo Festival beginnt am 16. Dezember 2026. Dieses Event bringt Spaß und spezielle Belohnungen für Spieler in Atreia.\n\nDas Event beginnt nach der Wartung am 16. Dezember 2026 PT und endet vor der Wartung am 5. Januar 2027 PT. In CT endet es vor der Wartung am 6. Januar 2027. Zwei neue Shugo Festival Spiele, Nyerk Shooter und On Thin Ice, bieten Festival Coin (Event) Belohnungen.\n\nSpieler können Festival Coin (Event) verwenden, um den Pom-Pom Hat Snowman und andere Artikel im Shugo Festival Shop zu kaufen. Festival Coins (Event) werden aus dem Inventar entfernt, wenn das Event endet. Alle Event-Items sind nicht handelbar und werden direkt ins Inventar geliefert.\n\nSpieler erhalten einen konkreten In-Game-Vorteil durch zeitlich begrenzte Käufe und die direkte Lieferung von Belohnungen ins Inventar während des Eventzeitraums.",
+    "etiketler": [
+     "#AION2",
+     "#ShugoFestivali",
+     "#Atreia"
+    ]
+   },
+   "nl": {
+    "baslik": "AION 2 Shugo Festival begint op 16 december 2026",
+    "ozet": "Het AION 2 Shugo Festival begint op 16 december 2026 en biedt spelers speciale beloningen.",
+    "metin": "Het AION 2 Shugo Festival begint op 16 december 2026. Dit evenement brengt plezier en speciale beloningen voor spelers in Atreia.\n\nHet evenement begint na onderhoud op 16 december 2026 PT en eindigt voor onderhoud op 5 januari 2027 PT. In CT eindigt het voor onderhoud op 6 januari 2027. Twee nieuwe Shugo Festival spellen, Nyerk Shooter en On Thin Ice, bieden Festival Coin (Event) beloningen.\n\nSpelers kunnen Festival Coin (Event) gebruiken om de Pom-Pom Hat Snowman en andere items te kopen in de Shugo Festival Shop. Festival Coins (Event) worden uit de inventaris verwijderd wanneer het evenement eindigt. Alle event-items zijn niet verhandelbaar en worden direct in de inventaris geleverd.\n\nSpelers krijgen een concreet in-game voordeel door tijdelijke aankopen en directe levering van beloningen in de inventaris tijdens de evenementperiode.",
+    "etiketler": [
+     "#AION2",
+     "#ShugoFestivali",
+     "#Atreia"
+    ]
+   },
+   "zh": {
+    "baslik": "AION 2 守护者节将于2026年12月16日开始",
+    "ozet": "AION 2 守护者节将于2026年12月16日开始，为玩家提供特殊奖励。",
+    "metin": "AION 2 守护者节将于2026年12月16日开始。这个活动为阿特雷亚的玩家带来乐趣和特殊奖励。\n\n活动将于2026年12月16日 PT 维护后开始，并于2027年1月5日 PT 维护前结束。CT 时间将于2027年1月6日维护前结束。两个新的守护者节游戏，Nyerk Shooter 和 On Thin Ice，提供活动节日硬币奖励。\n\n玩家可以使用活动节日硬币在守护者节商店购买可爱的雪人帽子肩部皮肤和各种物品。活动结束时，活动节日硬币将从玩家背包中移除。所有活动物品均不可交易，并直接发放到背包中。\n\n在活动期间，玩家通过限时购买和直接发放到背包的奖励，获得具体的游戏内优势。",
+    "etiketler": [
+     "#AION2",
+     "#ShugoFestivali",
+     "#Atreia"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "aion-2-shugo-festivali-16-aralik-2026-basladi",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/3393110/view/670636273800579411",
+   "teyit_zamani": "2026-12-16T08:10:02.759217+00:00",
+   "oyuncuya_fayda": "Etkinlik süresince sınırlı sayıda eşya satın alma imkanı ve doğrudan envantere teslim ödüllerle somut bir oyun içi avantaj sunuluyor.",
+   "hype": 4,
+   "platform_cikarilan": [
+    "PC"
+   ],
+   "senaryo_atlanan": {
+    "fr": "Tek düzeltme sonrası: sahneler[0].veri.baslik: 4 satıra taşıyor (en çok 3); sahneler[1].veri.maddeler[0].metin: 3 satıra taşıyor (en çok 2); sahneler[1].veri.maddeler[1].metin: 3 satıra taşıyor (en çok 2)",
+    "es": "Tek düzeltme sonrası: sahneler[0].veri.baslik: 4 satıra taşıyor (en çok 3); sahneler[1].veri.maddeler[0].metin: 3 satıra taşıyor (en çok 2); sahneler[1].veri.maddeler[1].metin: 3 satıra taşıyor (en çok 2); sahneler[1].veri.maddeler[2].metin: 3 satıra taşıyor (en çok 2)"
+   },
+   "eklenme": "2026-12-16T11:26:09.029076+03:00"
+  }
+ },
+ {
+  "id": "aion-2-sezon-2-buyume-destegi-etkinligi-16-aralik-2026",
+  "oyun": "AION 2",
+  "tarih": "2026-12-16",
+  "tur": "guncelleme",
+  "platform": [],
+  "kaynaklar": [
+   {
+    "ad": "Steam",
+    "url": "https://store.steampowered.com/news/app/3393110/view/670636273800579419"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "AION 2 Sezon 2 Büyüme Desteği Etkinliği 16 Aralık'ta Başladı",
+    "ozet": "AION 2'nin Sezon 2 Büyüme Desteği etkinliği 16 Aralık 2026'da başlayarak oyunculara çeşitli destek paketleri sunuyor.",
+    "metin": "AION 2'nin Sezon 2 Büyüme Desteği etkinliği 16 Aralık 2026'da başlatıldı. Bu etkinlik, Atreia'yı ilk kez ziyaret eden ve macerasına devam eden Daeva'lar için üç farklı destek türü sunmaktadır.\n\nEtkinlik, 16 Aralık 2026 bakımından sonra başlayarak 9 Mart 2027'ye kadar devam etmektedir. Aktivasyon coinleri ise 10 Mart 2027'ye kadar satın alınabilir. Üç destek türü arasında Heyecanlı İlk Adım, Uçuşa Çıkış ve Yavaş Ama Sabırlı seçenekleri bulunmaktadır.\n\nHeyecanlı İlk Adım 10. seviye ve üzeri karakterler için, Uçuşa Çıkış 45. seviye ve üzeri karakterler içindir. Yavaş Ama Sabırlı ise 45. seviye ve aktif üyelik gerektirir. Aktivasyon coinleri hesap başına bir kez alınabilir ve her birinin premium aktivasyon maliyeti 100.000 Kina'dır.\n\nOyuncular, görevleri tamamlayarak temel ve premium ödüller kazanabilir. Bu destek sistemi, oyuncuların karakterlerini daha hızlı geliştirmelerine ve yeni zorluklara daha iyi hazırlanmalarına yardımcı olmayı hedeflemektedir.",
+    "etiketler": [
+     "#AION2",
+     "#NCSOFT",
+     "#Sezon2"
+    ]
+   },
+   "en": {
+    "baslik": "AION 2 Season 2 Growth Support Event Starts December 16",
+    "ozet": "AION 2's Season 2 Growth Support event launched on December 16, 2026, offering various support packages to players.",
+    "metin": "AION 2's Season 2 Growth Support event was launched on December 16, 2026. This event offers three different types of support for Daevas visiting Atreia for the first time and those continuing their adventures.\n\nThe event starts after maintenance on December 16, 2026 and runs until March 9, 2027. Activation coins can be purchased until March 10, 2027. The three support types are Exciting First Step, Taking Flight, and Slow But Steady.\n\nExciting First Step is for characters level 10 or higher, Taking Flight is for level 45 or higher, and Slow But Steady requires level 45 and an active Membership. Activation coins are limited to once per account, and each premium activation costs 100,000 Kina.\n\nPlayers can earn basic and premium rewards by completing missions. This support system aims to help players develop their characters faster and prepare better for new challenges.",
+    "etiketler": [
+     "#AION2",
+     "#NCSOFT",
+     "#Sezon2"
+    ]
+   },
+   "fr": {
+    "baslik": "L'événement Saison 2 de Soutien à la Croissance d'AION 2 commence le 16 décembre",
+    "ozet": "L'événement Saison 2 de Soutien à la Croissance d'AION 2 a débuté le 16 décembre 2026, proposant divers packs de soutien aux joueurs.",
+    "metin": "L'événement Saison 2 de Soutien à la Croissance d'AION 2 a été lancé le 16 décembre 2026. Cet événement propose trois types de soutien différents pour les Daevas visitant Atreia pour la première fois et ceux poursuivant leurs aventures.\n\nL'événement commence après la maintenance du 16 décembre 2026 et se termine le 9 mars 2027. Les pièces d'activation peuvent être achetées jusqu'au 10 mars 2027. Les trois types de soutien sont Exciting First Step, Taking Flight et Slow But Steady.\n\nExciting First Step est destiné aux personnages de niveau 10 ou plus, Taking Flight au niveau 45 ou plus, et Slow But Steady nécessite le niveau 45 et un abonnement actif. Les pièces d'activation sont limitées à une fois par compte, et chaque activation premium coûte 100 000 Kina.\n\nLes joueurs peuvent gagner des récompenses de base et premium en complétant des missions. Ce système de soutien vise à aider les joueurs à développer leurs personnages plus rapidement et à se préparer aux nouveaux défis.",
+    "etiketler": [
+     "#AION2",
+     "#NCSOFT",
+     "#Sezon2"
+    ]
+   },
+   "es": {
+    "baslik": "El evento Temporada 2 de Apoyo al Crecimiento de AION 2 comienza el 16 de diciembre",
+    "ozet": "El evento Temporada 2 de Apoyo al Crecimiento de AION 2 se lanzó el 16 de diciembre de 2026, ofreciendo varios paquetes de apoyo a los jugadores.",
+    "metin": "El evento Temporada 2 de Apoyo al Crecimiento de AION 2 se lanzó el 16 de diciembre de 2026. Este evento ofrece tres tipos diferentes de apoyo para los Daevas que visitan Atreia por primera vez y aquellos que continúan sus aventuras.\n\nEl evento comienza después del mantenimiento del 16 de diciembre de 2026 y termina el 9 de marzo de 2027. Las monedas de activación se pueden comprar hasta el 10 de marzo de 2027. Los tres tipos de apoyo son Exciting First Step, Taking Flight y Slow But Steady.\n\nExciting First Step es para personajes de nivel 10 o superior, Taking Flight es para nivel 45 o superior, y Slow But Steady requiere nivel 45 y una Membresía activa. Las monedas de activación están limitadas a una vez por cuenta, y cada activación premium cuesta 100.000 Kina.\n\nLos jugadores pueden obtener recompensas básicas y premium completando misiones. Este sistema de apoyo tiene como objetivo ayudar a los jugadores a desarrollar sus personajes más rápido y prepararse mejor para nuevos desafíos.",
+    "etiketler": [
+     "#AION2",
+     "#NCSOFT",
+     "#Sezon2"
+    ]
+   },
+   "de": {
+    "baslik": "AION 2 Saison 2 Wachstumsunterstützung-Event startet am 16. Dezember",
+    "ozet": "Das AION 2 Saison 2 Wachstumsunterstützung-Event wurde am 16. Dezember 2026 gestartet und bietet den Spielern verschiedene Unterstützungspakete.",
+    "metin": "Das AION 2 Saison 2 Wachstumsunterstützung-Event wurde am 16. Dezember 2026 gestartet. Dieses Event bietet drei verschiedene Arten von Unterstützung für Daevas, die Atreia zum ersten Mal besuchen, und für diejenigen, die ihre Abenteuer fortsetzen.\n\nDas Event beginnt nach der Wartung am 16. Dezember 2026 und läuft bis zum 9. März 2027. Aktivierungsmünzen können bis zum 10. März 2027 gekauft werden. Die drei Unterstützungstypen sind Exciting First Step, Taking Flight und Slow But Steady.\n\nExciting First Step ist für Charaktere ab Stufe 10, Taking Flight für Stufe 45 oder höher, und Slow But Steady erfordert Stufe 45 und eine aktive Mitgliedschaft. Aktivierungsmünzen sind auf einmal pro Konto begrenzt, und jede Premium-Aktivierung kostet 100.000 Kina.\n\nSpieler können durch das Abschließen von Missionen Basis- und Premium-Belohnungen verdienen. Dieses Unterstützungssystem soll den Spielern helfen, ihre Charaktere schneller zu entwickeln und sich besser auf neue Herausforderungen vorzubereiten.",
+    "etiketler": [
+     "#AION2",
+     "#NCSOFT",
+     "#Sezon2"
+    ]
+   },
+   "nl": {
+    "baslik": "AION 2 Seizoen 2 Groeiondersteuning-evenement begint op 16 december",
+    "ozet": "Het AION 2 Seizoen 2 Groeiondersteuning-evenement is op 16 december 2026 gestart en biedt spelers verschillende ondersteuningspakketten.",
+    "metin": "Het AION 2 Seizoen 2 Groeiondersteuning-evenement is op 16 december 2026 gestart. Dit evenement biedt drie verschillende soorten ondersteuning voor Daevas die Atreia voor het eerst bezoeken en voor degenen die hun avontuur voortzetten.\n\nHet evenement begint na het onderhoud op 16 december 2026 en duurt tot 9 maart 2027. Activeringsmunten kunnen tot 10 maart 2027 worden gekocht. De drie ondersteuningstypen zijn Exciting First Step, Taking Flight en Slow But Steady.\n\nExciting First Step is voor personages niveau 10 of hoger, Taking Flight is voor niveau 45 of hoger, en Slow But Steady vereist niveau 45 en een actief lidmaatschap. Activeringsmunten zijn beperkt tot één keer per account, en elke premium activering kost 100.000 Kina.\n\nSpelers kunnen basis- en premiumbeloningen verdienen door missies te voltooien. Dit ondersteuningssysteem heeft als doel spelers te helpen hun personages sneller te ontwikkelen en zich beter voor te bereiden op nieuwe uitdagingen.",
+    "etiketler": [
+     "#AION2",
+     "#NCSOFT",
+     "#Sezon2"
+    ]
+   },
+   "zh": {
+    "baslik": "AION 2 第二季成长支持活动于12月16日开始",
+    "ozet": "AION 2 第二季成长支持活动于2026年12月16日启动，为玩家提供多种支持方案。",
+    "metin": "AION 2 第二季成长支持活动于2026年12月16日启动。该活动为首次访问阿特雷亚的戴瓦以及继续冒险的戴瓦提供三种不同类型的支持。\n\n活动自2026年12月16日维护后开始，持续到2027年3月9日。激活币可购买至2027年3月10日。三种支持类型分别是：激动人心的第一步、起飞和稳扎稳打。\n\n激动人心的第一步适用于10级及以上角色，起飞适用于45级及以上角色，稳扎稳打需要45级及活跃会员资格。激活币每个账号限购一次，每次高级激活费用为100,000 Kina。\n\n玩家可以通过完成任务获得基础奖励和高级奖励。该支持系统旨在帮助玩家更快地发展角色，并更好地应对新挑战。",
+    "etiketler": [
+     "#AION2",
+     "#NCSOFT",
+     "#Sezon2"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "aion-2-sezon-2-buyume-destegi-etkinligi-16-aralik-2026",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/3393110/view/670636273800579419",
+   "teyit_zamani": "2026-12-16T08:10:02.759217+00:00",
+   "oyuncuya_fayda": "Karakter seviyesine göre üç farklı destek türü ile hızlı gelişim ve premium ödüller fırsatı sunuluyor.",
+   "hype": 4,
+   "platform_cikarilan": [
+    "PC"
+   ],
+   "senaryo_onarim": {
+    "en": "sahne 3: alt_kart.baslik ölçüye uymuyor, \"AION 2\" kullanıldı",
+    "fr": "sahne 3: alt_kart.baslik ölçüye uymuyor, \"AION 2\" kullanıldı",
+    "es": "sahne 3: alt_kart.baslik ölçüye uymuyor, \"AION 2\" kullanıldı"
+   },
+   "senaryo_atlanan": {
+    "en": "Tek düzeltme sonrası: sahneler[2].veri.tarih: \"1\" sayısı haber metninde yok",
+    "fr": "Tek düzeltme sonrası: sahneler[2].anlatim: \"1\" sayısı haber metninde yok; sahneler[2].veri.tarih: \"1\" sayısı haber metninde yok; sahneler[2].veri.tarih: \"1er décembre\" haber metninde aynen geçmiyor",
+    "es": "Tek düzeltme sonrası: sahneler[2].veri.tarih: \"1\" sayısı haber metninde yok; sahneler[2].veri.tarih: \"1 de diciembre\" haber metninde aynen geçmiyor"
+   },
+   "eklenme": "2026-12-16T11:26:09.029076+03:00"
+  }
+ },
+ {
   "id": "forza-horizon-6-2026-yil-incelemesi-14-aralik-2026",
   "oyun": "Forza Horizon 6",
   "tarih": "2026-12-14",

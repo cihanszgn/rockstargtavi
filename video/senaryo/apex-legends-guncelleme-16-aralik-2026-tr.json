@@ -1,0 +1,101 @@
+{
+ "id": "apex-legends-guncelleme-16-aralik-2026",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Sıralı maç ve Winter Express hataları düzeltildi, kuyruklar kısaldı.",
+   "veri": {
+    "ust_etiket": "GÜNCELLEME",
+    "baslik": "Sıralı maç ve Winter Express hataları düzeltildi",
+    "vurgu": [
+     "Sıralı maç",
+     "Winter Express"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Apex Legends",
+    "alt": "16 Aralık 2026"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Ranked eşleştirme hatası, yeni oyuncu engeli ve yanlış terketme cezası giderildi. Mağaza sekmeleri boş görünme sorunu çözüldü.",
+   "veri": {
+    "baslik": "Ana Düzeltmeler",
+    "maddeler": [
+     {
+      "metin": "Ranked eşleştirme geçici kullanılamama hatası"
+     },
+     {
+      "metin": "Yeni oyuncu akışı maç giriş engeli"
+     },
+     {
+      "metin": "Winter Express yanlış terketme cezası"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Düzeltilen Hatalar",
+    "alt": "✅ FIXED bölümünden"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Winter Express eşleştirmesi kuyruk sürelerini kısaltacak şekilde ayarlandı. Orta sezon güncellemesi 5 Ocak'ta başlayacak.",
+   "veri": {
+    "baslik": "Ayarlar ve Hatırlatmalar",
+    "maddeler": [
+     {
+      "metin": "Winter Express kuyruk süreleri kısaltıldı"
+     },
+     {
+      "metin": "Orta sezon güncellemesi 5 Ocak"
+     },
+     {
+      "metin": "Yaması notları 4 Ocak"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Geliştirici Notları",
+    "alt": "🛠️ ADJUSTED / 💡 REMINDER"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Sıralı maçınıza sorunsuz girebilirsiniz. Hangi modu önce oynayacaksınız? Tamamı sitemizde, Control A Game'de.",
+   "veri": {
+    "cagri": "Hangi modu önce oynayacaksınız?",
+    "alt": "Tamamı sitemizde, Control A Game'de."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
