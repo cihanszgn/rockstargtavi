@@ -43,5 +43,8 @@ def test_kesit_secenek_kutulari_tam_genislik_girdi_bicimini_almaz():
     assert kural, "seçenek kutuları için kural yok"
     govde = kural.group(1)
     assert "width:22px" in govde and "min-height:0" in govde and "padding:0" in govde
-    etiket = re.search(r"\.form \.secenek label\{([^}]*)\}", css)
+    # Yan yana dizilim yalnız radyo/onay etiketine: aynı alandaki sayı kutulu "Başlangıç (sn)" etiketi yan yana
+    # sıkışıp yazısı kırılmasın, ipucu çerçeveye taşmasın.
+    assert not re.search(r"\.form \.secenek label\{", css), "düz etiket kuralı sayı kutulu etiketi de yan yana dizer"
+    etiket = re.search(r"\.form \.secenek label:has\(>input:is\(\[type=radio\],\[type=checkbox\]\)\)\{([^}]*)\}", css)
     assert etiket and "display:flex" in etiket.group(1)

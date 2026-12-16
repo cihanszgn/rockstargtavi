@@ -215,7 +215,7 @@ details.tam>summary{cursor:pointer;color:var(--bag);font-weight:650;font-size:.9
 .form label{display:grid;gap:6px;font-weight:650}
 .form .secenek{border:1px solid var(--cizgi2);border-radius:8px;padding:6px 14px 10px;margin:0;display:grid;gap:2px;min-width:0}
 .form .secenek legend{font-weight:650;padding:0 6px}
-.form .secenek label{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:500;cursor:pointer}
+.form .secenek label:has(>input:is([type=radio],[type=checkbox])){display:flex;align-items:center;gap:12px;min-height:44px;font-weight:500;cursor:pointer}
 .form .secenek input:is([type=radio],[type=checkbox]){width:22px;height:22px;min-height:0;padding:0;margin:0;flex:none;accent-color:var(--ana)}
 .form .ipucu{font-size:.85rem;color:var(--soluk);font-weight:400}
 .hata-kutu{display:flex;gap:10px;align-items:flex-start;background:var(--kotu-zemin);color:var(--metin);border-radius:12px;padding:12px 14px}
