@@ -205,8 +205,14 @@ def test_sessiz_kaynak_da_cikti_verir_ve_dikey_kaynak_kirpilmaz(tmp_path):
                   vurgular=[], olaylar=olay, kanca="Kanca yazısı", stil=None, calisma=tmp_path / "w")
     b = _bilgi(cikti)
     assert (b["genislik"], b["yukseklik"]) == (1080, 1920) and b["ses"]
-    k = _kareler(cikti)[10]
-    assert k[96, 3, 0] > 180 and k[96, 3, 2] < 90         # sol kenardaki kırmızı şerit duruyor: kırpılmadı
+    kareler = _kareler(cikti)
+    # Kart sırasında içeri alınan kırmızı sol şeridin tamamı görünür kalır.
+    satir = kareler[10, 96]
+    kirmizi = np.flatnonzero((satir[:, 0] > 180) & (satir[:, 2] < 90))
+    assert len(kirmizi) >= 5 and 5 <= kirmizi[0] <= 12
+    # Kanca ve geçiş bitince sol kenar yeniden ekranın başında.
+    k = kareler[-1]
+    assert k[96, 3, 0] > 180 and k[96, 3, 2] < 90
 
 
 # ---------------------------------------------------------------- uçtan uca (sahte sunucu, sahte döküm)
