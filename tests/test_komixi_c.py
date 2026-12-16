@@ -636,3 +636,57 @@ def test_paylasim_iptal_girissiz_401_csrfsiz_403(kortam):
     giris(c)
     esitle(c, oge("kl1"))
     assert c.post("/komixi/klip/kl1/paylasim_iptal", data={"csrf": "yanlis"}, follow_redirects=False).status_code == 403
+
+
+# ---------------------------------------------------------------- komut + hazırlık işi uzlaştırması (DA #10)
+def test_hazirlik_isi_olmayan_komut_uzlastirilir_reddedilen_komutun_isi_iptal(tmp_path):
+    import types
+    m = komixi_c.Merkez(tmp_path / "km", "")
+    m.oge = lambda k: oge(k) if k in ("kl1", "kl2") else None
+    A, B, C, D = "a" * 32, "b" * 32, "c" * 32, "d" * 32
+    p = _pay_ortam(tmp_path, [_pkomut(A), _pkomut(B, oge_="kl2"), _pkomut(C, oge_="kl2", tur="komixi_iptal", hedef=B),
+                              _pkomut(D, oge_="kl1")], {D: {"durum": "tamam", "zaman": "z"}})
+    red = {"e" * 32: {"durum": "red"}}
+    p.komixi, p.yazici = m, types.SimpleNamespace(sonuc=lambda k: red.get(k))
+    # A: panel komutu yazıp çöktü, hazırlık işi yok -> açılır. B: iptal edilmiş, D: sonuçlanmış -> açılmaz.
+    s = komixi_c.hazirliklari_uzlastir(p)
+    isler = [i for i in m.isler(adet=100) if i["tur"] == "paylas_hazirla"]
+    assert [i["veri"]["komut"] for i in isler] == [A] and s["eklenen"] == 1
+    v = isler[0]["veri"]
+    assert (v["oge"], v["imza"], v["metin_ozeti"], v["goreli"]) == ("kl1", "0" * 16, "0" * 64, "klipler/kl1.mp4")
+    assert komixi_c.hazirliklari_uzlastir(p)["eklenen"] == 0, "ikinci tur kopya açmaz"
+    # yazıcının reddettiği komutun (kuyrukta yok) bekleyen hazırlık işi iptal edilir; sonucu bilinmeyen dokunulmaz
+    i1 = m.is_ekle("paylas_hazirla", {"oge": "kl2", "komut": "e" * 32}, "cio", anahtar="paylas_hazirla:" + "e" * 32)
+    i2 = m.is_ekle("paylas_hazirla", {"oge": "kl2", "komut": "f" * 32}, "cio", anahtar="paylas_hazirla:" + "f" * 32)
+    assert komixi_c.hazirliklari_uzlastir(p)["iptal"] == 1
+    assert (m.is_bul(i1["id"])["durum"], m.is_bul(i2["id"])["durum"]) == ("iptal", "bekliyor")
+
+
+def test_onay_sonrasi_is_acilmadan_cokse_bile_is_uzlasir(kortam, monkeypatch):
+    c, origin, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1"))
+    j = csrf_al(c)
+    r = c.post("/komixi/klip/kl1/paylas", data={"csrf": j, "kip": "paylas"})
+    monkeypatch.setattr(komixi_c, "paylasim_onaylandi", lambda *a, **k: None)   # komut yazıldı, iş açılmadan "çöktü"
+    c.post("/onay", data={"csrf": j, "jeton": jeton(r.text, "jeton")}, follow_redirects=False)
+    app = c.app
+    while not hasattr(app, "state"):
+        app = app.app
+    p = app.state.panel
+    assert not [i for i in p.komixi.isler(adet=100) if i["tur"] == "paylas_hazirla"]
+    komixi_c.hazirliklari_uzlastir(p)
+    kid = json.loads(git(origin, "show", f"main:{dogrula.KOMUT}"))["komutlar"][0]["id"]
+    assert [i["veri"]["komut"] for i in p.komixi.isler(adet=100) if i["tur"] == "paylas_hazirla"] == [kid]
+
+
+def test_panel_arka_plani_uzlastirmayi_cagirir(monkeypatch):
+    from panel import app as A
+    import inspect
+    kaynak = inspect.getsource(A.Panel.baslat)
+    assert kaynak.count("self.hazirlik_uzlastir()") == 2, "açılış (gh_dongu ilk tur) ve her depo turu"
+    cagri = []
+    monkeypatch.setattr(komixi_c, "hazirliklari_uzlastir", lambda p: cagri.append(p) or 1 / 0)
+    sahte = type("P", (), {})()
+    A.Panel.hazirlik_uzlastir(sahte)   # hata paneli düşürmez
+    assert cagri == [sahte]

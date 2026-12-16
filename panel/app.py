@@ -162,6 +162,12 @@ class Panel:
         return olculen
 
     # ---------------------------------------------------------------- arka plan
+    def hazirlik_uzlastir(self):
+        """Kuyruk komutu ile bilgisayarın hazırlık işi ayrı yazılır; açılışta ve her depo turunda eşlenir."""
+        with contextlib.suppress(Exception):
+            from . import komixi_c
+            komixi_c.hazirliklari_uzlastir(self)
+
     def baslat(self):
         if self.sabit_kok:
             self.yeniden_yukle()
@@ -176,11 +182,13 @@ class Panel:
                     self.yeniden_yukle()
                     threading.Thread(target=self.kapak.on_yukle, daemon=True).start()
                 self.sira_hesapla()
+                self.hazirlik_uzlastir()
 
             threading.Thread(target=repo.dongu, args=(self.depo, 120, sonra, self._dur), daemon=True).start()
 
         def gh_dongu():
             while not self._dur.is_set():
+                self.hazirlik_uzlastir()
                 self.github_yokla()
                 with contextlib.suppress(Exception):
                     self.yt_yokla()

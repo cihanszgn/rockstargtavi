@@ -952,11 +952,56 @@ def paylasim_onaylandi(p, komut: dict, kim: str, sonuc: dict) -> None:
     """yazma.onay çağırır: komut yazıcıya bırakıldıysa bilgisayara 'paylaşıma hazırla' işi açılır."""
     if komut.get("tur") != "komixi_paylas" or sonuc.get("durum") not in ("tamam", "bekliyor"):
         return
+    _hazirlik_isi_ac(p, komut, kim)
+
+
+def _hazirlik_isi_ac(p, komut: dict, kim: str) -> None:
     o = p.komixi.oge(komut["oge"]) or {}
     # Önizlemede dondurulan sürüm (kütüphanenin şimdiki imzası değil): bilgisayar bundan farklı klibi onaylamaz.
     p.komixi.is_ekle("paylas_hazirla", {"oge": komut["oge"], "goreli": o.get("goreli"), "komut": komut["id"],
                                          "imza": komut["imza"], "metin_ozeti": komut["metin_ozeti"]}, kim,
                      anahtar=f"paylas_hazirla:{komut['id']}")
+
+
+YAZICI_RED = ("red", "cakisma", "hata")
+
+
+def hazirliklari_uzlastir(p) -> dict:
+    """Panel kuyruk komutunu (yazıcı) ve bilgisayarın 'paylaşıma hazırla' işini (merkez) ayrı ayrı yazar; arada çökme
+    olursa ikisi ayrışır. Açılışta ve düzenli aralıkla çağrılır:
+    - kuyrukta bekleyen (süresi dolmamış, sonuçlanmamış, iptal edilmemiş) paylaşım komutunun hiç işi yoksa iş açılır
+      (önizlemede dondurulan imza/metin özetiyle; anahtar aynı olduğundan iki tur kopya açmaz);
+    - yazıcının kesin reddettiği (kuyruğa hiç girmemiş) komutun bekleyen işi iptal edilir."""
+    from . import dogrula, yazma
+    m = getattr(p, "komixi", None)
+    sonuc = {"eklenen": 0, "iptal": 0}
+    if m is None:
+        return sonuc
+    komutlar = [k for k in (yazma._belge(p, dogrula.KOMUT) or {}).get("komutlar") or [] if isinstance(k, dict)]
+    sonuclar = yazma.komut_sonuclari(p)
+    iptaller = {k.get("hedef") for k in komutlar if k.get("tur") == "komixi_iptal"}
+    with m._k:
+        isli = {(i.get("veri") or {}).get("komut"): i["durum"] for i in m._isler if i["tur"] == "paylas_hazirla"}
+    an = datetime.now(timezone.utc)
+    kuyrukta = set()
+    for k in komutlar:
+        kid = k.get("id")
+        if k.get("tur") != "komixi_paylas" or not dogrula.HEX32.match(str(kid or "")):
+            continue
+        kuyrukta.add(kid)
+        son = dogrula.zaman(k.get("son"))
+        if kid in isli or kid in iptaller or (sonuclar.get(kid) or {}).get("durum") in PAYLASIM_BITTI \
+                or not (son and son > an) or not (k.get("imza") and k.get("metin_ozeti")) or not m.oge(k.get("oge")):
+            continue
+        _hazirlik_isi_ac(p, k, "uzlastirma")
+        sonuc["eklenen"] += 1
+    yazici = getattr(p, "yazici", None)
+    for kid, durum in isli.items():
+        if durum != "bekliyor" or not kid or kid in kuyrukta or yazici is None:
+            continue
+        if ((yazici.sonuc(kid) or {}).get("durum")) in YAZICI_RED:
+            sonuc["iptal"] += m.komut_isini_iptal(kid)
+    return sonuc
 
 
 async def medya(request: Request):
