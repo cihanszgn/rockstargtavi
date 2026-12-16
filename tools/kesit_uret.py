@@ -218,48 +218,234 @@ def altyazi_olaylari_kur(satirlar: list, kelimeler: list, bas: float, bit: float
     return olaylar
 
 
-# ============================================================ kanca yazısı
-def _kanca_satirlari(metin: str, font: str) -> tuple[list[str], int]:
+# ============================================================ kanca kartı
+# Açılış kancası PIL ile PNG kart olarak çizilir, ffmpeg yalnız bindirir (ölçülen = görünen).
+# Eski yol (drawtext + textfile) kanca.txt'yi Windows'ta metin kipinde CRLF yazıyordu; ffmpeg drawtext '\r'yi
+# de satır sonu sayıp iki satır arasına boş satır koyuyordu (dev boşluk, uzun kutu). Ayrıca satırlar sola
+# yaslıydı, bölüm açgözlüydü (son satırda öksüz kelime) ve kart sabit y=%14'te görüntünün üstüne biniyordu.
+KART = {
+    "ust_sinir": 150,              # Shorts üst çubuğu (yayin_klip DUZEN['aciklama']['ust_sinir'] ile aynı)
+    "alt_sinir": Y - 955 - 150,    # altyazı bloğunun (alt pay 955, en çok 2 satır) üstünde kalır
+    "yan_pay": 60,                 # kutu en çok 960 px
+    "goruntu_boslugu": 24,         # bulanık bantta kartla görüntünün üst kenarı arası
+    "bos_ust": 230,                # bulanık bant yoksa kartın üst kenarı
+    "boyut_en_cok": 84, "boyut_en_az": 40, "bant_en_az": 52,
+    "satir_bosluk": 0.16,          # iki satırın mürekkebi arası (yazı boyunun oranı)
+    "pad_y": 0.26, "pad_x": 0.42, "yaricap": 0.22,
+    "satir_cezasi": 0.92,          # fazladan her satır, boyutu bu oranla az değerli kılar
+    "golge_pay": 16,
+}
+BULANIK_ESIK, KESKIN_ESIK = 1.0, 2.0   # 270x480 gri karede satır başına ortalama |yatay 2. fark|
+# (bulanık alanda düz renk geçişi de ~0'dır; ölçülen: bant ≤0,75, görüntü ≥3,2)
+
+
+def _bulanik_bant_olc(ff: str, kaynak: Path, bas: float, sure: float) -> int | None:
+    """9:16 kaynakta (önceden işlenmiş klip) üstteki bulanık bandın bittiği y (1080x1920 ölçeğinde).
+    Kancanın göründüğü saniyelerden 4 kare; üst kenar keskinse ya da bant yoksa None."""
+    import numpy as np
+    r = subprocess.run([ff, "-v", "error", "-ss", f"{max(0.0, bas):.3f}", "-t", f"{max(0.2, sure):.3f}",
+                        "-i", str(kaynak), "-vf", "fps=1.2,scale=270:480,format=gray", "-frames:v", "4",
+                        "-f", "rawvideo", "-"], capture_output=True, timeout=300)
+    n = len(r.stdout) // (270 * 480)
+    if r.returncode or n == 0:
+        return None
+    a = np.frombuffer(r.stdout[:n * 270 * 480], np.uint8).reshape(n, 480, 270).astype(np.float32)
+    m = np.median(np.abs(a[:, :, 2:] - 2 * a[:, :, 1:-1] + a[:, :, :-2]).mean(axis=2), axis=0)
+    if m[:8].max() > BULANIK_ESIK:
+        return None
+    for yy in range(8, 240):
+        if (m[yy:yy + 6] > KESKIN_ESIK).all():
+            return yy * 4 if m[:yy - 2].max() <= BULANIK_ESIK else None
+    return None
+
+
+def ust_bant(bilgi: dict, yerlesim: str, *, ff: str | None = None, kaynak: Path | None = None,
+             bas: float = 0.0, sure: float = KANCA_SN) -> int | None:
+    """Çıktıda görüntünün üst kenarı (üstü bulanık alan); bulanık alan yoksa None."""
+    g, y = int(bilgi["genislik"]), int(bilgi["yukseklik"])
+    if y > g:
+        if abs(g / y - 9 / 16) < 0.01:
+            return _bulanik_bant_olc(ff or ffmpeg_yolu(), kaynak, bas, sure) if kaynak else None
+        if g / y <= 9 / 16:
+            return None                                   # boydan sığar, üst/alt bant yok
+        return (Y - round(G * y / g)) // 2
+    if yerlesim == "kirp":
+        return None
+    h = int(round(G * y / g / 2) * 2)                     # scale=1080:-2
+    return (Y - h) // 2
+
+
+_UNLU = set("aeıioöuüAEIİOÖUÜâîûÂÎÛ")
+
+
+def _heceler(soz: str) -> list[str]:
+    """Türkçe hece sınırı (yaklaşık): ünsüz+ünlüden önce ve iki ünlü arasında böl. Har-fi böl-mez, me-tin aynen kalır."""
+    kes = [0]
+    for i in range(1, len(soz)):
+        if not any(c in _UNLU for c in soz[kes[-1]:i]):
+            continue
+        sonraki_unlu = i + 1 < len(soz) and soz[i + 1] in _UNLU
+        if (soz[i].isalpha() and soz[i] not in _UNLU and sonraki_unlu) or \
+                (soz[i] in _UNLU and soz[i - 1] in _UNLU):
+            kes.append(i)
+    return [soz[a:b] for a, b in zip(kes, kes[1:] + [len(soz)])]
+
+
+def _parcalar(metin: str, f, azami: float, kir: bool) -> list[tuple[str, bool]]:
+    """Sözcükler (metin, öncesinde boşluk var mı). kir=True ise satıra sığmayan sözcük hece sınırlarından
+    parçalanır (dengeli bölücü satır sonunu bu sınırlardan seçer); tek hece bile sığmazsa harf harf.
+    Tire eklenmez: metin aynen kalır."""
+    out = []
+    for soz in metin.split():
+        if not kir or f.getlength(soz) <= azami:
+            out.append((soz, True))
+            continue
+        ilk = True
+        for hece in _heceler(soz):
+            cur = ""
+            for ch in hece:
+                if cur and f.getlength(cur + ch) > azami:
+                    out.append((cur, ilk))
+                    cur, ilk = ch, False
+                else:
+                    cur += ch
+            out.append((cur, ilk))
+            ilk = False
+    return out
+
+
+def _satir(parca) -> str:
+    return "".join((" " if i and b else "") + m for i, (m, b) in enumerate(parca))
+
+
+def _dengeli(parca, f, azami: float, n: int):
+    """Parçaları sırayla n satıra böler: en geniş satırı en dar, sonra en eşit olan. Sığmazsa None.
+    Adaylar parça genişliklerinin toplamıyla (hızlı, harf aralığı hariç) sıralanır; sıradaki aday
+    gerçek ölçümle doğrulanır, sığan ilk aday seçilir."""
+    from itertools import combinations
+    if n > len(parca):
+        return None
+    pg = [f.getlength(m) for m, _ in parca]
+    bosluk = f.getlength(" ")
+    on = [0.0]
+    for k, (m, b) in enumerate(parca):
+        on.append(on[-1] + pg[k] + (bosluk if k and b else 0.0))
+
+    def yaklasik(i, j):
+        return on[j] - on[i] - (bosluk if i and parca[i][1] else 0.0)
+
+    adaylar = []
+    for kes in combinations(range(1, len(parca)), n - 1):
+        s = (0, *kes, len(parca))
+        g = [yaklasik(a, b) for a, b in zip(s, s[1:])]
+        if max(g) <= azami * 1.03:
+            adaylar.append(((round(max(g)), max(g) - min(g)), s))
+    adaylar.sort()
+    for _, s in adaylar:
+        sat = [_satir(parca[a:b]) for a, b in zip(s, s[1:])]
+        g = [f.getlength(x) for x in sat]
+        if max(g) <= azami:
+            return sat
+    return None
+
+
+def _olcu(satirlar, f, boy, kontur):
+    """Satır mürekkep kutuları (taban çizgisine göre) ve ardışık taban çizgileri: mürekkepler arası eşit boşluk."""
+    kutu = [f.getbbox(s, anchor="ls", stroke_width=kontur) for s in satirlar]
+    bosluk = round(KART["satir_bosluk"] * boy)
+    taban = [0]
+    for a, b in zip(kutu, kutu[1:]):
+        taban.append(taban[-1] + a[3] - b[1] + bosluk)
+    pad_y = round(KART["pad_y"] * boy)
+    ust, alt = taban[0] + kutu[0][1] - pad_y, taban[-1] + kutu[-1][3] + pad_y
+    return kutu, taban, ust, alt
+
+
+def _duzen(metin: str, font_yol: str, kontur: int, yukseklik: int):
+    """(boyut, satırlar) adayları içinden yüksekliğe sığan en iyisi; satır cezası boyuta işlenir."""
     from PIL import ImageFont
-    for boy in (84, 76, 68, 60, 54, 48):
-        f = ImageFont.truetype(font, boy)
-        sozler, satir = metin.split(), [""]
-        for s in sozler:
-            aday = (satir[-1] + " " + s).strip()
-            if f.getlength(aday) <= 940 or not satir[-1]:
-                satir[-1] = aday
-            else:
-                satir.append(s)
-        if len(satir) <= 2 and all(f.getlength(x) <= 940 for x in satir):
-            return satir, boy
-    return [metin[:30]], 48
+    azami_kutu = G - 2 * KART["yan_pay"]
+    for kir in (False, True):
+        en = None
+        for boy in range(KART["boyut_en_cok"], KART["boyut_en_az"] - 1, -2):
+            f = ImageFont.truetype(font_yol, boy)
+            azami = azami_kutu - 2 * round(KART["pad_x"] * boy) - 2 * kontur
+            parca = _parcalar(metin, f, azami, kir)
+            for n in (1, 2, 3):
+                sat = _dengeli(parca, f, azami, n)
+                if not sat:
+                    continue
+                _, _, ust, alt = _olcu(sat, f, boy, kontur)
+                puan = boy * KART["satir_cezasi"] ** (n - 1)
+                if alt - ust <= yukseklik and (en is None or puan > en[0]):
+                    en = (puan, boy, sat)
+        if en:
+            return en[1], en[2]
+    return None
 
 
-def _renk(hex_, alfa=255):
-    return f"0x{hex_.lstrip('#')}@{round(alfa / 255, 2)}"
-
-
-def kanca_filtresi(kanca: str, stil: dict, calisma: Path) -> str | None:
+def kanca_karti(kanca: str, stil: dict, ust_bant: int | None) -> dict | None:
+    """Kanca kartını çizer. ust_bant: çıktıda görüntünün üst kenarı (üstü bulanık alan) ya da None.
+    Dönen: resim (RGBA, kart + gölge payı), x/y (resmin sol üstü), kutu (mutlak), murekkep (satır üst/alt),
+    satirlar, genislikler, boyut, bantta."""
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
     kanca = re.sub(r"\s+", " ", str(kanca or "")).strip()
     if not kanca:
         return None
     ac = stil["aciklama"]
-    kaynak_font = klip_stil.yazi_tipi_yolu(ac["yazi_tipi"])
-    d = calisma / "_yazi"
-    d.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(kaynak_font, d / ("kanca" + Path(kaynak_font).suffix.lower()))
-    font_rel = "_yazi/kanca" + Path(kaynak_font).suffix.lower()
-    satirlar, boy = _kanca_satirlari(kanca, kaynak_font)
-    (calisma / "kanca.txt").write_text("\n".join(satirlar), encoding="utf-8")
-    parca = [f"fontfile={font_rel}", "textfile=kanca.txt", "expansion=none", f"fontsize={boy}",
-             f"fontcolor={_renk(ac.get('yazi_renk', '#FFFFFF'))}", "line_spacing=10",
-             "x=(w-text_w)/2", "y=h*0.14", f"enable='lt(t,{KANCA_SN})'"]
-    if ac.get("kutu") == "dolu":
-        parca += ["box=1", f"boxcolor={_renk(ac.get('kutu_renk', '#000000'), int(ac.get('kutu_opaklik', 200)))}",
-                  "boxborderw=26"]
-    else:
-        parca += [f"borderw={max(3, int(ac.get('kontur') or 4))}", "bordercolor=0x101010"]
-    return "drawtext=" + ":".join(parca)
+    font_yol = klip_stil.yazi_tipi_yolu(ac["yazi_tipi"])
+    kutulu = ac.get("kutu") == "dolu"
+    kontur = 0 if kutulu else max(3, int(ac.get("kontur") or 4))
+    golge = int(ac.get("golge") or 0)
+    secim, bantta = None, False
+    if ust_bant is not None:
+        ust_s, alt_s = KART["ust_sinir"], min(int(ust_bant) - KART["goruntu_boslugu"], KART["alt_sinir"])
+        d = _duzen(kanca, font_yol, kontur, alt_s - ust_s) if alt_s > ust_s else None
+        if d and d[0] >= KART["bant_en_az"]:
+            secim, bantta = d, True
+    if not secim:
+        ust_s, alt_s = KART["bos_ust"], KART["alt_sinir"]
+        secim = _duzen(kanca, font_yol, kontur, alt_s - ust_s)
+    if not secim:
+        raise UretimHatasi("Kanca yazısı karta sığmıyor.")
+    boy, satirlar = secim
+    f = ImageFont.truetype(font_yol, boy)
+    kutu, taban, ust, alt = _olcu(satirlar, f, boy, kontur)
+    h = alt - ust
+    pad_x = round(KART["pad_x"] * boy)
+    genis = [b[2] - b[0] for b in kutu]
+    w = max(genis) + 2 * pad_x
+    ky = ust_s + (alt_s - ust_s - h) // 2 if bantta else ust_s
+    kx = (G - w) // 2
+    p = KART["golge_pay"]
+    k = 2                                                      # 2x çizip küçült: yumuşak kenar
+    W, H = w + 2 * p, h + 2 * p
+    gl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ust_k = Image.new("RGBA", (W * k, H * k), (0, 0, 0, 0))
+    dg, du = ImageDraw.Draw(gl), ImageDraw.Draw(ust_k)
+    R = klip_stil.renk
+    if kutulu:
+        r = round(KART["yaricap"] * boy)
+        if ac.get("kutu_golge"):
+            dg.rounded_rectangle((p, p + 8, p + w, p + h + 8), radius=r, fill=(0, 0, 0, 150))
+        ek = {"outline": R(ac["cerceve_renk"], 255), "width": 3 * k} if ac.get("cerceve_renk") else {}
+        du.rounded_rectangle((p * k, p * k, (p + w) * k - 1, (p + h) * k - 1), radius=r * k,
+                             fill=R(ac.get("kutu_renk", "#000000"), int(ac.get("kutu_opaklik", 200))), **ek)
+    f2 = ImageFont.truetype(font_yol, boy * k)
+    yazi = R(ac.get("yazi_renk", "#FFFFFF"), 255)
+    murekkep = []
+    for s, b, t in zip(satirlar, kutu, taban):
+        x = p + (w - (b[2] - b[0])) / 2 - b[0]                 # mürekkebe göre tam orta
+        yb = p - ust + t
+        if golge:
+            dg.text((x, yb + golge), s, font=f, fill=(0, 0, 0, 200), anchor="ls",
+                    stroke_width=kontur, stroke_fill=(0, 0, 0, 200))
+        du.text((x * k, yb * k), s, font=f2, fill=yazi, anchor="ls", stroke_width=kontur * k,
+                stroke_fill=(16, 16, 16, 255) if kontur else None)
+        murekkep.append((ky + yb - p + b[1], ky + yb - p + b[3]))
+    resim = Image.alpha_composite(gl.filter(ImageFilter.GaussianBlur(6)), ust_k.resize((W, H), Image.LANCZOS))
+    return {"resim": resim, "x": kx - p, "y": ky - p, "kutu": (kx, ky, kx + w, ky + h), "murekkep": murekkep,
+            "satirlar": satirlar, "genislikler": genis, "boyut": boy, "bantta": bantta, "golge_pay": p}
 
 
 # ============================================================ çıktı
@@ -297,11 +483,16 @@ def cikti_uret(kaynak: Path, cikti: Path, *, bilgi: dict, bas: float, bit: float
         (calisma / "altyazi.ass").write_text(klip_kurgu.ass_yaz(olaylar, 955, altyazi=stil["altyazi"]),
                                              encoding="utf-8")
         zincir.append(klip_kurgu.ass_filtresi("altyazi.ass", stil["altyazi"], calisma))
-    kf = kanca_filtresi(kanca, stil, calisma)
-    if kf:
-        zincir.append(kf)
-    zincir.append("format=yuv420p")
-    grafik = "[0:v]" + ",".join(zincir) + "[v]"
+    bant = ust_bant(bilgi, yerlesim, ff=ff, kaynak=Path(kaynak), bas=bas, sure=min(KANCA_SN, dur))
+    if bant is not None:  # nabız/tepki yakınlaşması kartın göründüğü sürede görüntüyü yukarı iter
+        bant = kesit_efekt.ust_kenar(efekt or "sade", bant, Y, min(KANCA_SN, dur), rel)
+    kart = kanca_karti(kanca, stil, bant)
+    if kart:
+        kart["resim"].save(calisma / "kanca.png")
+        grafik = ("[0:v]" + ",".join(zincir) + "[vk];movie=kanca.png,format=rgba[kk];"
+                  f"[vk][kk]overlay=x={kart['x']}:y={kart['y']}:enable='lt(t,{KANCA_SN})',format=yuv420p[v]")
+    else:
+        grafik = "[0:v]" + ",".join(zincir + ["format=yuv420p"]) + "[v]"
     girdi = ["-ss", f"{ss:.3f}", "-i", str(Path(kaynak).resolve())]
     if bilgi.get("ses"):
         grafik += f";[0:a]atrim=start={a}:end={b},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo[a]"

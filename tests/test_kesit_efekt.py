@@ -114,6 +114,15 @@ def test_gece_renk_degistirir():
     assert sum(abs(a - b) for a, b in zip(gece[5], sade[5])) / BOY > 1.5   # parlaklık; asıl değişim renkte
 
 
+@pytest.mark.parametrize("renk", ["0x101010", "0x1c1c1c", "0x2a2a2a", "0x404040"])
+def test_gece_karanlik_ekrani_koyulastirmaz(renk):
+    # Gece "gölgeleri açar": karanlık sohbet ekranı gibi koyu karede ortalama parlaklık düşmemeli.
+    sade = _kareler("sade", kaynak=renk, anlar=())
+    gece = _kareler("gece", kaynak=renk, anlar=())
+    g, s = sum(gece[5]) / BOY, sum(sade[5]) / BOY
+    assert g >= s, (renk, g, s)
+
+
 def _olc(yol):
     veri = json.loads(subprocess.check_output([
         "ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames",
