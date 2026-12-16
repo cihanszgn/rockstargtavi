@@ -1,5 +1,5 @@
 {
- "guncel": "2026-12-16T00:34:40Z",
+ "guncel": "2026-12-16T15:30:46Z",
  "epic": [
   {
    "baslik": "Skull and Bones Deluxe Edition",
@@ -56,6 +56,22 @@
    "thumb": "https://store.ubisoft.com/dw/image/v2/ABBS_PRD/on/demandware.static/-/Sites-masterCatalog/default/dw417c3710/images/large/6729e6c1db0da455b4e9356d.jpg?sw=197&amp;sh=261&amp;sm=fit"
   },
   {
+   "dealID": "FJoR7btl%2Fq4Rnr3MqslNGDgn1eueozeJ0J9lE4lsVps%3D",
+   "gameID": "327966",
+   "title": "Bunnyhop",
+   "storeID": "25",
+   "salePrice": 0.0,
+   "normalPrice": 4.99,
+   "savings": 100.0,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 1785283200,
+   "dealRating": 10.0,
+   "thumb": "https://cdn1.epicgames.com/spt-assets/e28462dbf32e4750b6e0682e49435c2c/bunnyhop-ls3fy.jpg"
+  },
+  {
    "dealID": "QabMy1%2BlvMq4S5CaCFewJAUzS82sNZBR1BaSq0tpAH4%3D",
    "gameID": "336925",
    "title": "Pinlody Midnight Gold",
@@ -86,22 +102,6 @@
    "releaseDate": 1792627200,
    "dealRating": 10.0,
    "thumb": "https://cdn1.epicgames.com/spt-assets/4b4d027289464943a73640029c3a2423/wondering-heart-1q1ft.jpg"
-  },
-  {
-   "dealID": "FJoR7btl%2Fq4Rnr3MqslNGDgn1eueozeJ0J9lE4lsVps%3D",
-   "gameID": "327966",
-   "title": "Bunnyhop",
-   "storeID": "25",
-   "salePrice": 0.0,
-   "normalPrice": 4.99,
-   "savings": 100.0,
-   "metacriticScore": 0,
-   "steamRatingText": null,
-   "steamRatingPercent": 0,
-   "steamAppID": null,
-   "releaseDate": 1609200000,
-   "dealRating": 8.7,
-   "thumb": "https://cdn1.epicgames.com/spt-assets/e28462dbf32e4750b6e0682e49435c2c/bunnyhop-ls3fy.jpg"
   }
  ]
 }

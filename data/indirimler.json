@@ -1,5 +1,5 @@
 {
- "guncel": "2026-12-16T00:34:40Z",
+ "guncel": "2026-12-16T15:30:46Z",
  "kaynak": "https://www.cheapshark.com",
  "magazalar": [
   {
@@ -682,6 +682,40 @@
    "enDusuk": 10.39
   },
   {
+   "dealID": "Y4Ig3TxogTnj2Ny%2F18X5TjWcKlzA3%2FPBuquowYHoMtI%3D",
+   "gameID": "102249",
+   "title": "Deus Ex: Human Revolution - Director's Cut",
+   "storeID": "35",
+   "salePrice": 2.0,
+   "normalPrice": 19.99,
+   "savings": 89.99,
+   "metacriticScore": 91,
+   "steamRatingText": "Very Positive",
+   "steamRatingPercent": 91,
+   "steamAppID": "238010",
+   "releaseDate": 1382400000,
+   "dealRating": 10.0,
+   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/238010/capsule_231x87.jpg?t=1779722099",
+   "enDusuk": 1.49
+  },
+  {
+   "dealID": "FJoR7btl%2Fq4Rnr3MqslNGDgn1eueozeJ0J9lE4lsVps%3D",
+   "gameID": "327966",
+   "title": "Bunnyhop",
+   "storeID": "25",
+   "salePrice": 0.0,
+   "normalPrice": 4.99,
+   "savings": 100.0,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 1785283200,
+   "dealRating": 10.0,
+   "thumb": "https://cdn1.epicgames.com/spt-assets/e28462dbf32e4750b6e0682e49435c2c/bunnyhop-ls3fy.jpg",
+   "enDusuk": 0.0
+  },
+  {
    "dealID": "BfyLP1SjMhSfo62%2FNBNSTyxnUPX6%2BnGYK990MAiT57s%3D",
    "gameID": "221823",
    "title": "Far Cry New Dawn Ultimate Bundle",
@@ -748,40 +782,6 @@
    "dealRating": 10.0,
    "thumb": "https://cdn1.epicgames.com/spt-assets/4b4d027289464943a73640029c3a2423/wondering-heart-1q1ft.jpg",
    "enDusuk": 0.0
-  },
-  {
-   "dealID": "FSIZfaoAvdbfJTWKOuqDFwco0Bp3NhhjF9JlJXwOBjw%3D",
-   "gameID": "233349",
-   "title": "Far Cry New Dawn Ultimate Edition",
-   "storeID": "13",
-   "salePrice": 19.5,
-   "normalPrice": 129.99,
-   "savings": 85.0,
-   "metacriticScore": 0,
-   "steamRatingText": null,
-   "steamRatingPercent": 0,
-   "steamAppID": null,
-   "releaseDate": 0,
-   "dealRating": 10.0,
-   "thumb": "https://store.ubisoft.com/dw/image/v2/ABBS_PRD/on/demandware.static/-/Sites-masterCatalog/en_US/dw4bb6e192/images/large/5c462fff88a7e33b38290e49.jpg?sw=197&amp;sh=261&amp;sm=fit",
-   "enDusuk": 13.0
-  },
-  {
-   "dealID": "pITrgIMsnXV341gHkM9pj96sQIN5gzRh7CKk9j5hdP4%3D",
-   "gameID": "188229",
-   "title": "Assassin's Creed Odyssey - Deluxe Edition",
-   "storeID": "3",
-   "salePrice": 13.92,
-   "normalPrice": 79.99,
-   "savings": 82.6,
-   "metacriticScore": 0,
-   "steamRatingText": null,
-   "steamRatingPercent": 0,
-   "steamAppID": null,
-   "releaseDate": 0,
-   "dealRating": 10.0,
-   "thumb": "https://images.greenmangaming.com/85f64a5bdd2045fcae1dbfaa2b03b28e/18f26e2f95974e6ab4f8181434d4dd00.jpg",
-   "enDusuk": 10.56
   }
  ]
 }
