@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import copy
+import klip_kilit
 import json
 import os
 import re
@@ -172,40 +173,25 @@ def _sonuc_yaz(sosyal: Path, sonuclar: dict, simdi: datetime) -> None:
 
 
 class Kilit:
-    """Dosya kilidi (O_EXCL). Alınamazsa ``alindi`` False olur; 45 dakikadan eski kilit bayat sayılıp devralınır."""
+    """Komut kuyru?u da kliplerle ayn?, s?re? ?l?nce b?rak?lan kilidi kullan?r."""
 
     def __init__(self, yol: Path):
         self.yol = Path(yol)
         self.alindi = False
+        self._kilit = klip_kilit.Kilit(self.yol.parent, 'panel komutlar?',
+                                     KILIT_BAYAT.total_seconds(), self.yol.name)
 
     def __enter__(self):
-        for _ in range(2):
-            try:
-                fd = os.open(self.yol, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
-            except FileExistsError:
-                try:
-                    yas = time.time() - self.yol.stat().st_mtime
-                except OSError:
-                    continue
-                if yas > KILIT_BAYAT.total_seconds():
-                    try:
-                        self.yol.unlink()
-                    except OSError:
-                        pass
-                    continue
-                return self
-            with os.fdopen(fd, "w") as f:
-                f.write(str(os.getpid()))
+        try:
+            self._kilit.al()
             self.alindi = True
-            return self
+        except klip_kilit.KilitDolu:
+            pass
         return self
 
     def __exit__(self, *_):
-        if self.alindi:
-            try:
-                self.yol.unlink()
-            except OSError:
-                pass
+        self._kilit.birak()
+        self.alindi = False
 
 
 def komutlari_isle(sosyal: Path, simdi: datetime, yurut, *, dry_run: bool, cikti=print) -> list[dict]:

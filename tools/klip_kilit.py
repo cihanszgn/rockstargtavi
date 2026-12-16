@@ -72,6 +72,57 @@ def _bayat_mi(yol: pathlib.Path, bayat_sn: float) -> bool:
     return yas > bayat_sn
 
 
+class IsletimKilidi:
+    """Silinmeyen dosya ?zerindeki i?letim sistemi kilidi; s?re? ?l?nce kendili?inden b?rak?l?r.
+
+    Dosya ad?n? silmek yeni bir inode ?zerinde ikinci sahip yarat?r. Bu y?zden bu dosya asla silinmez.
+    """
+
+    def __init__(self, yol: pathlib.Path):
+        self.yol = pathlib.Path(yol)
+        self.f = None
+
+    def al(self):
+        self.yol.parent.mkdir(parents=True, exist_ok=True)
+        f = self.yol.open('a+b')
+        try:
+            if os.name == 'nt':
+                import msvcrt
+                if f.seek(0, 2) == 0:
+                    f.write(b'0')
+                    f.flush()
+                f.seek(0)
+                msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            f.close()
+            raise KilitDolu('ba?ka bir klip ??karma i?i') from None
+        self.f = f
+        return self
+
+    def birak(self):
+        f, self.f = self.f, None
+        if f is not None:
+            try:
+                if os.name == 'nt':
+                    import msvcrt
+                    f.seek(0)
+                    msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+                else:
+                    import fcntl
+                    fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+            finally:
+                f.close()
+
+    def __enter__(self):
+        return self.al()
+
+    def __exit__(self, *args):
+        self.birak()
+
+
 class Kilit:
     """`with Kilit(dizin, "panel") as k:` ya da `k.al()` / `k.birak()`. Dolu ise KilitDolu."""
 
@@ -81,8 +132,19 @@ class Kilit:
         self.sahip = sahip
         self.bayat_sn = bayat_sn
         self.elde = False
+        self._koruma = IsletimKilidi(self.yol.with_name(self.yol.name + ".guard"))
 
     def al(self) -> "Kilit":
+        if self.elde:
+            raise KilitDolu(self.sahip)
+        self._koruma.al()
+        try:
+            return self._al_korumali()
+        except BaseException:
+            self._koruma.birak()
+            raise
+
+    def _al_korumali(self) -> "Kilit":
         self.dizin.mkdir(parents=True, exist_ok=True)
         for _ in range(3):
             try:
@@ -116,6 +178,12 @@ class Kilit:
         return str(_oku(self.yol).get("sahip") or "başka bir klip çıkarma işi")
 
     def birak(self) -> None:
+        try:
+            self._birak_korumali()
+        finally:
+            self._koruma.birak()
+
+    def _birak_korumali(self) -> None:
         if self.elde:
             self.elde = False
             # Windows'ta o an dosyayı okuyan başka iş silmeyi kısa süre reddeder: bırakılmayan kilit, sahibi yaşadıkça
