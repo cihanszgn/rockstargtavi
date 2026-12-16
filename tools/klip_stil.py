@@ -57,9 +57,10 @@ class StilHatasi(ValueError):
 
 # ---------------------------------------------------------------- okuma
 def _oku(yol: pathlib.Path) -> dict | None:
+    from tools import json_guvenli
     try:
-        d = json.loads(yol.read_text(encoding='utf-8-sig'))
-    except (OSError, ValueError):
+        d = json.loads(json_guvenli.oku(yol, encoding='utf-8-sig'))
+    except (FileNotFoundError, ValueError):
         return None
     return d if isinstance(d, dict) else None
 

@@ -25,6 +25,7 @@ sys.path.insert(0, str(KOK / "tools"))
 import klip_duzenle as kd  # noqa: E402
 import klip_kilit as kk  # noqa: E402
 import klip_youtube as kyt  # noqa: E402
+import json_guvenli as jg
 import yayin_klip as yk  # noqa: E402
 
 
@@ -131,10 +132,9 @@ def _degistir_dosya(gecici: pathlib.Path, yol: pathlib.Path) -> None:
 def dosyayi_guncelle(degistir) -> object:
     """`degistir(veri)` ayar sözlüğünü yerinde değiştirir ve bir sonuç döndürür. Dosya yalnız her şey doğrulanırsa değişir."""
     yol = ayar_dosyasi()
-    with _YAZIM_KILIDI:
+    with _YAZIM_KILIDI, jg.kilit(yol):
         try:
-            ham = yol.read_bytes()
-            metin = ham.decode("utf-8")
+            metin = jg.oku(yol)
             veri = json.loads(metin)
         except (OSError, ValueError) as e:
             raise Hata(f"Ayar dosyası okunamadı: {e}") from e
@@ -180,7 +180,7 @@ def dosyayi_guncelle(degistir) -> object:
 def dosyayi_oku() -> dict:
     try:
         with _YAZIM_KILIDI:
-            veri = json.loads(ayar_dosyasi().read_text(encoding="utf-8"))
+            veri = json.loads(jg.oku(ayar_dosyasi()))
     except (OSError, ValueError) as e:
         raise Hata(f"Ayar dosyası okunamadı: {e}") from e
     if not isinstance(veri, dict):

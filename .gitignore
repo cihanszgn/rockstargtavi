@@ -1,3 +1,4 @@
 _plan/
 
 __pycache__/
+*.kilit.guard

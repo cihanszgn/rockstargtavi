@@ -237,17 +237,16 @@ def calisma_dizini() -> pathlib.Path:
 
 
 def durum_oku(dizin: pathlib.Path) -> dict:
+    import json_guvenli
     yol = dizin / 'durum.json'
     if yol.exists():
-        return json.loads(yol.read_text(encoding='utf-8'))
+        return json.loads(json_guvenli.oku(yol))
     return {'vod': {}}
 
 
 def durum_yaz(dizin: pathlib.Path, durum: dict) -> None:
-    dizin.mkdir(parents=True, exist_ok=True)
-    gecici = dizin / 'durum.json.tmp'
-    gecici.write_text(json.dumps(durum, ensure_ascii=False, indent=2), encoding='utf-8')
-    gecici.replace(dizin / 'durum.json')
+    import json_guvenli
+    json_guvenli.yaz(dizin / 'durum.json', json.dumps(durum, ensure_ascii=False, indent=2))
 
 
 def durum_isaretle(dizin: pathlib.Path, vod_anahtar: str, **alanlar) -> None:
@@ -300,8 +299,9 @@ def vod_engelli_isaretle(dizin: pathlib.Path, vod: dict, exc: Exception) -> dict
 # ---------------------------------------------------------------- ayar
 
 def ayar_yukle(yol: pathlib.Path | None = None) -> dict:
+    import json_guvenli
     yol = pathlib.Path(yol or os.environ.get('KLIP_YAYINCILAR') or YAYINCI_DOSYASI)
-    ham = json.loads(yol.read_text(encoding='utf-8'))
+    ham = json.loads(json_guvenli.oku(yol))
     genel = dict(AYAR_VARSAYILAN)
     genel.update(ham.get('ayar') or {})
     yayincilar = []

@@ -222,6 +222,7 @@ def kur(d: pathlib.Path | None = None, manifest_yolu: pathlib.Path | None = None
 
 
 def _yaz_kilitsiz(belge: dict, yol: pathlib.Path) -> None:
+    import json_guvenli
     # Benzersiz geçici ad: günlük tur ve panel ajanı aynı anda yazsa da birbirinin geçici dosyasını ezmez. Windows'ta
     # dosyayı o an açık tutan okuyucu (eski kodlu süreç dahil) os.replace'i kısa süre reddedebilir: birkaç kez denenir.
     gecici = yol.with_name(f"{yol.name}.{os.getpid()}.{id(belge):x}.{os.urandom(3).hex()}.tmp")
@@ -229,7 +230,7 @@ def _yaz_kilitsiz(belge: dict, yol: pathlib.Path) -> None:
         gecici.write_text(json.dumps(belge, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         for deneme in range(40):
             try:
-                os.replace(gecici, yol)
+                json_guvenli.degistir(gecici, yol)
                 return
             except PermissionError:
                 if deneme == 39:
@@ -240,24 +241,27 @@ def _yaz_kilitsiz(belge: dict, yol: pathlib.Path) -> None:
 
 
 def yaz(belge: dict, yol: pathlib.Path | None = None) -> pathlib.Path:
+    import json_guvenli
     """Kütüphaneyi atomik yazar; aynı anda yazanlar kısa kilitle sıraya girer (günlük tur + panel ajanı)."""
     yol = pathlib.Path(yol or kutuphane_yolu())
     yol.parent.mkdir(parents=True, exist_ok=True)
-    with kl.kisa_kilit(yol):
+    with json_guvenli.kilit(yol):
         _yaz_kilitsiz(belge, yol)
     return yol
 
 
 @contextlib.contextmanager
 def guncelle(yol: pathlib.Path | None = None):
+    import json_guvenli
     """Oku-değiştir-yaz tek kilit altında: `with guncelle() as belge: belge[...] = ...` (araya başka yazar giremez)."""
     yol = pathlib.Path(yol or kutuphane_yolu())
     yol.parent.mkdir(parents=True, exist_ok=True)
-    with kl.kisa_kilit(yol):
+    with json_guvenli.kilit(yol):
         belge = None
         for _ in range(40):
             try:
-                belge = json.loads(yol.read_text(encoding="utf-8"))
+                import json_guvenli
+                belge = json.loads(json_guvenli.oku(yol))
                 break
             except FileNotFoundError:
                 belge = {}

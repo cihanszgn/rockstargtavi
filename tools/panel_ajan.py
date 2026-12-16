@@ -54,6 +54,7 @@ import klip_yeniden as kyn  # noqa: E402
 import komixi_kutuphane as kk  # noqa: E402
 import yayin_klip as yk  # noqa: E402
 import uyanik_tut  # noqa: E402
+import json_guvenli as jg
 
 SURUM = "faz-c-1"
 AGIR = frozenset({"temiz_uret", "onizleme", "yeniden_isle", "surum_geri", "paylas_hazirla"})
@@ -126,18 +127,14 @@ class _GunlukAkis:
 
 def _json_oku(yol: pathlib.Path, varsayilan):
     try:
-        v = json.loads(pathlib.Path(yol).read_text(encoding="utf-8"))
+        v = json.loads(jg.oku(yol))
         return v if isinstance(v, type(varsayilan)) else varsayilan
-    except (OSError, ValueError):
+    except (FileNotFoundError, ValueError):
         return varsayilan
 
 
 def _json_yaz(yol: pathlib.Path, veri) -> None:
-    yol = pathlib.Path(yol)
-    yol.parent.mkdir(parents=True, exist_ok=True)
-    gecici = yol.with_name(yol.name + ".tmp")
-    gecici.write_text(json.dumps(veri, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
-    os.replace(gecici, yol)
+    jg.yaz(yol, json.dumps(veri, ensure_ascii=False, indent=1, sort_keys=True))
 
 
 def ayar_yukle() -> dict:
@@ -736,14 +733,11 @@ class Ajan:
         hedef = pathlib.Path(klip_stil.ONBELLEK)
         yeni = json.dumps(b, ensure_ascii=False, indent=1, sort_keys=True)
         try:
-            if hedef.read_text(encoding="utf-8") == yeni:
+            if jg.oku(hedef) == yeni:
                 return
-        except OSError:
+        except FileNotFoundError:
             pass
-        hedef.parent.mkdir(parents=True, exist_ok=True)
-        gecici = hedef.with_name(hedef.name + ".tmp")
-        gecici.write_text(yeni, encoding="utf-8")
-        os.replace(gecici, hedef)
+        jg.yaz(hedef, yeni)
 
     # ---------------------------------------------------------------- arka plan
     def arka_adim(self) -> bool:
