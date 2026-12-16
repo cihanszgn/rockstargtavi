@@ -73,9 +73,9 @@ def _bayat_mi(yol: pathlib.Path, bayat_sn: float) -> bool:
 
 
 class IsletimKilidi:
-    """Silinmeyen dosya ?zerindeki i?letim sistemi kilidi; s?re? ?l?nce kendili?inden b?rak?l?r.
+    """Silinmeyen dosya üzerindeki işletim sistemi kilidi; süreç ölünce kendiliğinden bırakılır.
 
-    Dosya ad?n? silmek yeni bir inode ?zerinde ikinci sahip yarat?r. Bu y?zden bu dosya asla silinmez.
+    Dosya adını silmek yeni bir inode üzerinde ikinci sahip yaratır. Bu yüzden bu dosya asla silinmez.
     """
 
     def __init__(self, yol: pathlib.Path):
@@ -98,7 +98,7 @@ class IsletimKilidi:
                 fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError:
             f.close()
-            raise KilitDolu('ba?ka bir klip ??karma i?i') from None
+            raise KilitDolu('başka bir klip çıkarma işi') from None
         self.f = f
         return self
 

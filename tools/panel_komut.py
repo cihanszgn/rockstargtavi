@@ -173,12 +173,12 @@ def _sonuc_yaz(sosyal: Path, sonuclar: dict, simdi: datetime) -> None:
 
 
 class Kilit:
-    """Komut kuyru?u da kliplerle ayn?, s?re? ?l?nce b?rak?lan kilidi kullan?r."""
+    """Komut kuyruğu da kliplerle aynı, süreç ölünce bırakılan kilidi kullanır."""
 
     def __init__(self, yol: Path):
         self.yol = Path(yol)
         self.alindi = False
-        self._kilit = klip_kilit.Kilit(self.yol.parent, 'panel komutlar?',
+        self._kilit = klip_kilit.Kilit(self.yol.parent, 'panel komutları',
                                      KILIT_BAYAT.total_seconds(), self.yol.name)
 
     def __enter__(self):
