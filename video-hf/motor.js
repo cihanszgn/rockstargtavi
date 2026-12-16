@@ -324,6 +324,12 @@ function sigdir(){
   document.querySelectorAll(".fit").forEach(function(e){
     var mx=parseFloat(e.getAttribute("data-max"))||parseFloat(getComputedStyle(e).fontSize);
     var mn=parseFloat(e.getAttribute("data-min"))||20;
+    var acilis=e.classList.contains("bk-bas"),baslik=acilis||e.matches(".sh,.kp-cagri");
+    // Her ölçümde (özellikle fontlar yüklenince) özgün yerleşimden başla.
+    if(baslik){
+      e.classList.remove("dengeli","dar","hecele");
+      e.style.maxHeight="";
+    }
     var fs=mx;e.style.fontSize=fs+"px";
     var sc=e.closest(".sc");
     var rest=null;
@@ -331,9 +337,31 @@ function sigdir(){
     var n=0;
     var bw=e.querySelectorAll(".bw");
     var tasma=function(){
-      if(bw.length){var h=0,w=0;bw.forEach(function(b){var t=0,l=0,n=b;while(n&&n!==e){t+=n.offsetTop;l+=n.offsetLeft;n=n.offsetParent}h=Math.max(h,t+b.offsetHeight);w=Math.max(w,l+b.offsetWidth)});return h>e.clientHeight+Math.max(3,fs*.14)||w>e.clientWidth+1}
+      if(bw.length){var h=0,w=0;bw.forEach(function(b){var t=0,l=0,n=b;while(n&&n!==e){t+=n.offsetTop;l+=n.offsetLeft;n=n.offsetParent}h=Math.max(h,t+b.offsetHeight);w=Math.max(w,l+b.offsetWidth)});return h>e.clientHeight+1||w>e.clientWidth+1}
+      if(baslik&&e.scrollHeight>e.clientHeight){
+        // Yazı tipinin alt boşluğu yerine gerçek satır yüksekliğini ölç.
+        var boy=e.offsetHeight;
+        e.style.maxHeight="none";
+        var dogalBoy=e.offsetHeight;
+        e.style.maxHeight="";
+        if(dogalBoy>boy)return true;
+      }
       return e.scrollHeight>e.clientHeight+Math.max(3,fs*.14)||e.scrollWidth>e.clientWidth+1};
     while(n++<120&&fs>mn&&tasma()){fs=Math.max(mn,fs-Math.max(1,Math.round(fs*.03)));e.style.fontSize=fs+"px"}
+    if(baslik&&tasma()){
+      // En küçük puntoda hâlâ taşan açılış, üst şeride kadar boş alanı kullanabilir.
+      // Alt kenar sabit kalır. Vitrinlerde ise kartın yüksekliği değişmez.
+      e.classList.add("dengeli");
+      if(acilis){
+        var blok=e.parentElement,ic=blok.parentElement;
+        var pay=ic.clientHeight-$(".bk-ust",ic).offsetHeight-(blok.offsetHeight-e.offsetHeight)-24;
+        e.style.maxHeight=pay+"px";
+      }
+      // Önce sözcükleri bütün tutan dar yazı tipi, son çare olarak yalnız
+      // tek başına satırdan uzun sözcükleri eksiksiz alt satıra devam ettir.
+      if(tasma())e.classList.add("dar");
+      if(tasma())e.classList.add("hecele");
+    }
     if(rest!==null)sc.style.cssText=rest;
   });
   document.querySelectorAll("#sub .part").forEach(function(pt){

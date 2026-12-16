@@ -71,6 +71,10 @@ html[lang=zh] .d,html[lang=zh] .b{letter-spacing:0;text-transform:none}
 .bk-cizgi{width:76px;height:6px;border-radius:99px;background:var(--vurgu)}
 .bk-bas{flex:none;position:relative;isolation:isolate;max-height:460px;overflow:visible;font-size:118px;line-height:1.14;padding:.14em 0 .06em;width:100%;overflow-wrap:break-word;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.65)}
 .bk-bas.fit{overflow:hidden}
+.fit.dengeli{text-wrap:balance}
+.fit.dar{font-family:var(--f-b);font-weight:800;letter-spacing:0}
+.fit.hecele{hyphens:auto;overflow-wrap:anywhere}
+.bk-bas.hecele .bg,.bk-bas.hecele .bw{max-width:100%}
 .bk-bas .bw{display:inline-block;position:relative;z-index:1}
 .bg{position:relative;display:inline-block}
 .bg .hl{position:absolute;left:-.06em;right:-.06em;bottom:.02em;height:.16em;border-radius:6px;z-index:0;background:var(--vurgu);transform:scaleX(0);transform-origin:0 50%}

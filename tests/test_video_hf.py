@@ -492,6 +492,77 @@ const path = require('node:path');
                     self.assertGreater(olcum['t55']['maxHlW'], 20)
 
 
+class BaslikYerlesimTests(unittest.TestCase):
+    def test_her_temada_uzun_basliklar_ve_kisa_baslik(self):
+        from diller import SENARYO_DILLERI
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest('Playwright yok')
+
+        # Gerçek en uzun açılışları arşiv büyüdükçe yeniden seç.
+        basliklar = ['Stage Tour', 'Stage Tour anuncia actualización para errores y envíos',
+                     'İ ı Ş Ğ Ü Ö Ç', 'Çekoslovakyalılaştıramadıklarımızdanmışsınızcasına',
+                     ' '.join(['Nuevo contenido para la actualización'] * 2)]
+        haberler = v.haberler()
+        for dil in SENARYO_DILLERI:
+            basliklar.append(max((h['diller'][dil]['baslik'] for h in haberler if dil in h['diller']), key=len))
+            dosyalar = (ROOT / 'video' / 'senaryo').glob(f'*-{dil}.json')
+            basliklar.append(max((s['veri']['baslik'] for f in dosyalar
+                                  for s in json.loads(f.read_text(encoding='utf-8'))['sahneler']
+                                  if s['sablon'] == 'baslik'), key=len))
+
+        sahneler = [{'sablon': 'baslik', 'veri': {'baslik': b, 'vurgu': [{'metin': b.split()[0]}]}}
+                    for b in basliklar]
+        sahneler.append({'sablon': 'maddeler', 'veri': {'baslik': 'W' * 30}})
+        sahneler.append({'sablon': 'kapanis', 'veri': {'cagri': '¿Compras el primer día o esperas un descuento?'}})
+        for i, s in enumerate(sahneler):
+            s.update(bas=i * 4, bit=i * 4 + 4)
+        props = {'sahneler': sahneler, 'dil': 'tr', 'sure': len(sahneler) * 4, 'haber': {'tur_etiket': 'Haber'},
+                 'kelimeler': [], 'parcalar': []}
+        with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
+            if not pathlib.Path(pw.chromium.executable_path).exists():
+                self.skipTest('Playwright Chromium yok')
+            browser = pw.chromium.launch()
+            page = browser.new_page(viewport={'width': 1080, 'height': 1920})
+            ses = pathlib.Path(tmp) / 'ses.mp3'
+            ses.touch()
+            for paket in hf.PAKETLER:
+                tema = hf.tema_sec(haber(), {'paket': paket}, None)
+                proje = hf.klasor_kur(pathlib.Path(tmp) / paket, props, tema, ses, None)
+                page.goto((proje / 'index.html').as_uri())
+                olcumler = page.evaluate("""async () => {
+                    await document.fonts.ready;
+                    window.__sigdir();
+                    return [...document.querySelectorAll('.bk-bas,.sh,.kp-cagri')].map((e,i) => {
+                        window.__timelines.main.seek(i*4+3,false);
+                        const r=e.getBoundingClientRect();
+                        const ust=e.closest('.ic').querySelector('.bk-ust,.sv-ust').getBoundingClientRect();
+                        const words=[...e.querySelectorAll('.bw')].map(w=>w.getBoundingClientRect());
+                        // Vitrin başlığının doğal satır yüksekliğini kırpılmamış haliyle ölç.
+                        e.style.maxHeight='none';
+                        const dogalBoy=e.getBoundingClientRect().height;
+                        return [e.textContent.trim(),parseFloat(getComputedStyle(e).fontSize),
+                                r.top-ust.bottom,r.bottom,r.width,r.height,
+                                words.length ? Math.max(...words.map(b=>b.right-r.right)) : e.scrollWidth-e.clientWidth,
+                                words.length ? Math.max(...words.map(b=>b.bottom-r.bottom)) : dogalBoy-r.height];
+                    });
+                }""")
+                self.assertEqual(len(olcumler), len(sahneler))
+                for i, (metin, px, bosluk, alt, en, boy, sag_tasma, alt_tasma) in enumerate(olcumler):
+                    with self.subTest(paket=paket, metin=metin):
+                        self.assertEqual(metin, sahneler[i]['veri'].get('baslik', sahneler[i]['veri'].get('cagri')))
+                        self.assertGreaterEqual(px, {'baslik': 96, 'maddeler': 28, 'kapanis': 44}[sahneler[i]['sablon']])
+                        self.assertGreaterEqual(bosluk, 0)
+                        self.assertLessEqual(alt, 1230)
+                        self.assertLessEqual(sag_tasma, 1)
+                        self.assertLessEqual(alt_tasma, 1)
+                        if i == 0:
+                            self.assertEqual((px, en), (122, 876))
+                            self.assertAlmostEqual(boy, 122 * 1.34, delta=1)
+            browser.close()
+
+
 class EskiSenaryoTests(unittest.TestCase):
     def test_depodaki_butun_senaryolar_gecerli(self):
         dosyalar = sorted((ROOT / 'video' / 'senaryo').glob('*.json'))
