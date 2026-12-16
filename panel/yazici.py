@@ -3,11 +3,13 @@
 Depoya yazma anahtarı yalnız bu sürecin kullanıcısındadır. Konteyner git komutu göndermez; yalnız
 `<kuyruk>/istek/<id>.json` dosyasına doğrulanabilir bir değişiklik isteği bırakır. Yazıcı:
 
-  1. isteği okur, dosyayı siler, zarfı `dogrula.istek_dogrula` ile denetler (izinli dosya + izinli alan),
+  1. isteği `isleniyor/` klasörüne taşıyarak üstlenir (çökmede kaybolmaz; açılışta oradan sürdürülür), zarfı `dogrula.istek_dogrula` ile denetler (izinli dosya + izinli alan),
   2. kendi kopyasını origin/main'e eşitler, isteği uygular, sonucu şemadan geçirir,
   3. yalnız o tek dosyayı commit'ler (sahnedeki dosya listesi tam olarak o dosya olmalı),
   4. zorlamadan (force olmadan) gönderir; başkası araya girdiyse en çok 3 kez baştan dener,
-  5. sonucu `<kuyruk>/sonuc/<id>.json` dosyasına, canlılık bilgisini `<kuyruk>/durum.json`a yazar.
+  5. sonucu `<kuyruk>/sonuc/<id>.json` dosyasına, canlılık bilgisini `<kuyruk>/durum.json`a yazar; üstlenilen
+     istek ancak sonuç yazıldıktan sonra kaldırılır. Yarıda kalan istek yeniden işlenirken uzakta aynı
+     `Panel-Istek` izli commit varsa ikinci kez uygulanmaz (DA #2).
 
 Çalıştırma: python3 -m panel.yazici --depo <klon> --kuyruk <klasör> [--tek]
 Yalnız standart kitaplık.
@@ -32,6 +34,7 @@ EN_COK_DENEME = 3
 SAATLIK_SINIR = 40                 # saatte en çok commit (konteyner ele geçse bile depo boğulmasın)
 YAZAR = ("icerik-paneli", "icerik-paneli@noreply.ctrl-agame.com")
 GIT_SURE = 90
+GECMIS_DERINLIK = 200              # yarıda kalan isteğin commit'i uzakta aranırken bakılan derinlik
 
 
 class GitHatasi(RuntimeError):
@@ -69,6 +72,7 @@ class Yazici:
         self.depo, self.kuyruk, self.uzak, self.dal, self.gonder = depo, kuyruk, uzak, dal, gonder
         self.istek_dir = kuyruk / "istek"
         self.sonuc_dir = kuyruk / "sonuc"
+        self.isleniyor_dir = kuyruk / "isleniyor"
         self.commitler: deque[float] = deque()
         self.son_commit = ""
         self.son_hata = ""
@@ -78,6 +82,13 @@ class Yazici:
         # sığ (depth 1) yeterli: yeni commit yalnız uzaktaki son commit'in üstüne kurulur ve uzak o commit'i bilir
         _git(self.depo, "fetch", "--quiet", "--depth", "1", self.uzak, self.dal)
         _git(self.depo, "reset", "--quiet", "--hard", "FETCH_HEAD")
+
+    def onceden_gonderilmis(self, kimlik: str) -> str | None:
+        """Yarıda kalan istek: uzakta bu isteğin izini taşıyan commit varsa sha'sını döndürür."""
+        _git(self.depo, "fetch", "--quiet", "--depth", str(GECMIS_DERINLIK), self.uzak, self.dal)
+        bulunan = _git(self.depo, "log", "FETCH_HEAD", f"-{GECMIS_DERINLIK}", "--format=%H", "--fixed-strings",
+                       f"--grep=Panel-Istek: {kimlik}").split()
+        return bulunan[0] if bulunan else None
 
     def _dosya_metni(self, dosya: str) -> str | None:
         p = self.depo / dosya
@@ -113,8 +124,24 @@ class Yazici:
         return sha
 
     # ---------------------------------------------------------------- iş
-    def isle(self, istek: dict) -> dict:
+    def isle(self, istek: dict, yarim: bool = False) -> dict:
         kimlik = istek.get("id") if isinstance(istek, dict) else None
+        if yarim and isinstance(kimlik, str) and dogrula.HEX32.match(kimlik):
+            for _ in range(EN_COK_DENEME):
+                try:
+                    sha = self.onceden_gonderilmis(kimlik)
+                    break
+                except (GitHatasi, subprocess.TimeoutExpired, OSError) as e:
+                    self.son_hata = str(e)
+                    time.sleep(1.5)
+            else:
+                # Uzak okunamadı: yeniden uygulamak çift kayıt riski taşır; istek üstlenilmiş halde bekler.
+                raise GitHatasi("yarım isteğin durumu uzakta denetlenemedi")
+            if sha:
+                with contextlib.suppress(Exception):
+                    self.esitle()
+                return {"id": kimlik, "durum": "tamam", "commit": sha, "dosya": istek.get("dosya"),
+                        "mesaj": "Kaydedildi (yarıda kalan istek; değişiklik zaten depodaydı)."}
         try:
             dogrula.istek_dogrula(istek)
         except dogrula.Hata as e:
@@ -151,12 +178,35 @@ class Yazici:
         return {"id": kimlik, "durum": "hata", "mesaj": "Depoya gönderilemedi; birazdan yeniden deneyin.",
                 "ayrinti": son_hata[-300:]}
 
+    @staticmethod
+    def _sirali(d: Path) -> list[Path]:
+        def zaman(x: Path) -> float:
+            try:
+                return x.stat().st_mtime
+            except OSError:
+                return 0.0
+        return sorted(d.glob("*.json"), key=zaman)
+
     def tur(self) -> int:
-        """Bekleyen istekleri sırayla işler; işlenen sayısını döndürür."""
+        """Bekleyen istekleri sırayla işler; işlenen sayısını döndürür. Önce bir önceki çalışmada yarıda kalan
+        (üstlenilmiş ama sonucu yazılmamış) istekler sürdürülür."""
         self.istek_dir.mkdir(parents=True, exist_ok=True)
         self.sonuc_dir.mkdir(parents=True, exist_ok=True)
+        self.isleniyor_dir.mkdir(parents=True, exist_ok=True)
         n = 0
-        for p in sorted(self.istek_dir.glob("*.json"), key=lambda x: x.stat().st_mtime):
+        is_listesi = [(p, True) for p in self._sirali(self.isleniyor_dir)]
+        for p in self._sirali(self.istek_dir):
+            ust = self.isleniyor_dir / p.name
+            if ust.exists():            # aynı ad zaten üstlenilmiş: kopya
+                with contextlib.suppress(OSError):
+                    p.unlink()
+                continue
+            try:
+                os.replace(p, ust)      # atomik üstlenme: çökme isteği kaybettirmez
+            except OSError:
+                continue
+            is_listesi.append((ust, False))
+        for p, yarim in is_listesi:
             ad = p.stem
             try:
                 if p.stat().st_size > dogrula.EN_COK_ISTEK_BAYT:
@@ -164,19 +214,28 @@ class Yazici:
                 istek = json.loads(p.read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 istek = None
-            with contextlib.suppress(OSError):
-                p.unlink()
-            if not dogrula.HEX32.match(ad):
-                continue
             hedef = self.sonuc_dir / f"{ad}.json"
-            if hedef.exists():          # aynı istek ikinci kez: yeniden işlenmez
+            if not dogrula.HEX32.match(ad) or hedef.exists():   # geçersiz ad ya da aynı istek ikinci kez
+                with contextlib.suppress(OSError):
+                    p.unlink()
                 continue
             if not isinstance(istek, dict) or istek.get("id") != ad:
                 sonuc = {"id": ad, "durum": "red", "mesaj": "İstek okunamadı."}
             else:
-                sonuc = self.isle(istek)
+                try:
+                    sonuc = self.isle(istek, yarim=yarim)
+                except GitHatasi as e:
+                    if yarim:           # uzak denetlenemedi: istek üstlenilmiş halde bir sonraki tura kalır
+                        self.son_hata = str(e)[-300:]
+                        continue
+                    raise
+                except Exception as e:  # noqa: BLE001 — beklenmeyen hata sonuç olarak yazılır, döngü kilitlenmez
+                    sonuc = {"id": ad, "durum": "hata", "mesaj": "Yazıcıda beklenmeyen hata; yeniden deneyin.",
+                             "ayrinti": f"{type(e).__name__}: {e}"[-300:]}
             sonuc["zaman"] = dogrula.iso(dogrula.simdi())
             _atomik_yaz(hedef, sonuc)
+            with contextlib.suppress(OSError):
+                p.unlink()              # üstlenilen istek ancak sonuç yazıldıktan sonra kalkar
             n += 1
         self.temizle()
         self.durum_yaz()

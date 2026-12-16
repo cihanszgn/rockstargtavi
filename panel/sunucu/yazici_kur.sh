@@ -29,6 +29,7 @@ if [ "$ADIM" = hazirla ]; then
   install -d -o panelyazici -g panelkuyruk -m 2750 "$EV/kuyruk"
   install -d -o panelyazici -g panelkuyruk -m 2770 "$EV/kuyruk/istek"
   install -d -o panelyazici -g panelkuyruk -m 2750 "$EV/kuyruk/sonuc"
+  install -d -o panelyazici -g panelyazici -m 0700 "$EV/kuyruk/isleniyor"   # üstlenilmiş istekler (DA #2)
   kod_kur
   if [ ! -f "$EV/.ssh/id_ed25519" ]; then
     sudo -u panelyazici ssh-keygen -q -t ed25519 -N '' -C 'cio-sunucu icerik-paneli yazici' -f "$EV/.ssh/id_ed25519"

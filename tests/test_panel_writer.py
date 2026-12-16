@@ -289,3 +289,60 @@ def test_seyrek_kopyada_eksik_dosya_yeni_dosya_sanilmaz(ortam):
     s = y.isle(yama_istegi(eski, eski + 1))
     assert s["durum"] != "tamam" and "seyrek" in s["mesaj"], s
     assert bas(origin) == once
+
+
+# ---------------------------------------------------------------- DA #2: çökmede istek kaybolmaz, ikinci kez uygulanmaz
+def test_gonderimden_sonra_cokerse_istek_kaybolmaz_ve_yeniden_uygulanmaz(ortam, monkeypatch):
+    y, origin, kuyruk, tohum = ortam
+    once = bas(origin)
+    eski = ayar_degeri(tohum, "en_eski_gun")
+    i = yama_istegi(eski, 4 if eski != 4 else 7)
+    (kuyruk / "istek" / f"{i['id']}.json").write_text(json.dumps(i), encoding="utf-8")
+    asil = y._commit_gonder
+
+    def gonder_sonra_coz(dosya, metin, istek):
+        asil(dosya, metin, istek)
+        raise KeyboardInterrupt("süreç öldü")            # gönderildi, sonuç yazılmadan çöktü
+
+    monkeypatch.setattr(y, "_commit_gonder", gonder_sonra_coz)
+    with pytest.raises(KeyboardInterrupt):
+        y.tur()
+    assert not (kuyruk / "sonuc" / f"{i['id']}.json").exists()
+    assert (kuyruk / "isleniyor" / f"{i['id']}.json").exists()           # istek kaybolmadı
+    yeni = yazici.Yazici(y.depo, kuyruk)                                   # servis yeniden başladı
+    assert yeni.tur() == 1
+    s = json.loads((kuyruk / "sonuc" / f"{i['id']}.json").read_text(encoding="utf-8"))
+    assert s["durum"] == "tamam" and s["commit"] == bas(origin), s
+    assert len(git(origin, "rev-list", f"{once}..main").splitlines()) == 1  # ikinci kez uygulanmadı
+    assert not list((kuyruk / "isleniyor").glob("*.json"))
+
+
+def test_islemeden_once_cokerse_istek_yeniden_islenir(ortam, monkeypatch):
+    y, origin, kuyruk, tohum = ortam
+    once = bas(origin)
+    eski = ayar_degeri(tohum, "en_eski_gun")
+    i = yama_istegi(eski, 4 if eski != 4 else 7)
+    (kuyruk / "istek" / f"{i['id']}.json").write_text(json.dumps(i), encoding="utf-8")
+
+    def coz(istek, **kw):
+        raise KeyboardInterrupt("süreç öldü")
+
+    monkeypatch.setattr(y, "isle", coz)
+    with pytest.raises(KeyboardInterrupt):
+        y.tur()
+    yeni = yazici.Yazici(y.depo, kuyruk)
+    assert yeni.tur() == 1
+    s = json.loads((kuyruk / "sonuc" / f"{i['id']}.json").read_text(encoding="utf-8"))
+    assert s["durum"] == "tamam", s
+    assert len(git(origin, "rev-list", f"{once}..main").splitlines()) == 1
+
+
+def test_beklenmeyen_hata_sonuc_yazar_dongu_kilitlenmez(ortam, monkeypatch):
+    y, _, kuyruk, tohum = ortam
+    eski = ayar_degeri(tohum, "en_eski_gun")
+    i = yama_istegi(eski, 4 if eski != 4 else 7)
+    (kuyruk / "istek" / f"{i['id']}.json").write_text(json.dumps(i), encoding="utf-8")
+    monkeypatch.setattr(y, "isle", lambda istek, **kw: 1 / 0)
+    assert y.tur() == 1
+    s = json.loads((kuyruk / "sonuc" / f"{i['id']}.json").read_text(encoding="utf-8"))
+    assert s["durum"] == "hata" and not list((kuyruk / "isleniyor").glob("*.json"))
