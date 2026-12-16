@@ -16,6 +16,10 @@ BAYAT_SN = 8 * 3600     # PID okunamazsa en çok bu kadar eski kilit geçerli sa
 # Genel kilit dosyasına yazılır: sahip ve onun başlattığı her yazar paket kilidine uyar. Alan yoksa (bu düzenden önce
 # başlamış süreç) panel işi eskisi gibi genel kilidin boşalmasını bekler (DA ek madde, 2026-12-16).
 PROTOKOL = 1
+# Koruma (işletim sistemi) kilidiyle yazılan dosyaya konur. Korumayı tutan süreç bu alanlı bir dosyayı bayat sayar:
+# sahibi korumayı tutmuyorsa çalışmıyordur (silinemeyen bırakma kalıntısı, PID yeniden kullanımı). `paket_kilidi`
+# tek başına yetmez: 06:03–09:56 (16 Aralık) arası kod onu korumasız yazdı ve hâlâ çalışan süreç olabilir.
+KORUMA = 1
 
 
 class KilitDolu(Exception):
@@ -70,6 +74,12 @@ def _bayat_mi(yol: pathlib.Path, bayat_sn: float) -> bool:
     if isinstance(pid, int):
         return not pid_canli(pid)
     return yas > bayat_sn
+
+
+def _koruma_kalintisi(yol: pathlib.Path) -> bool:
+    """Koruma düzeniyle yazılmış dosya mı? Yalnız korumayı tutan çağırır; o an başka sahip olamaz."""
+    v = _oku(yol).get("koruma")
+    return isinstance(v, int) and not isinstance(v, bool) and v >= KORUMA
 
 
 class IsletimKilidi:
@@ -157,6 +167,17 @@ class Kilit:
                 # Windows: kilit dosyası o an siliniyor (silme beklemede) ya da okunuyor; kısa süreli doluluk.
                 raise KilitDolu(self.sahip_tahmini()) from None
             except FileExistsError:
+                if _koruma_kalintisi(self.yol):
+                    # Korumayı biz tutuyoruz: bu dosyanın sahibi çalışmıyor. Silinemiyorsa (okuyan var) yerine yazılır.
+                    try:
+                        self.yol.unlink()
+                        continue
+                    except FileNotFoundError:
+                        continue
+                    except OSError:
+                        if self._yerine_yaz():
+                            return self
+                        raise KilitDolu(self.sahip_tahmini()) from None
                 if _bayat_mi(self.yol, self.bayat_sn):
                     try:
                         self.yol.unlink()
@@ -165,11 +186,24 @@ class Kilit:
                     continue
                 raise KilitDolu(str(_oku(self.yol).get("sahip") or "başka bir klip çıkarma işi")) from None
             with os.fdopen(fd, "w", encoding="utf-8") as f:
-                json.dump({"pid": os.getpid(), "sahip": self.sahip, "zaman": time.strftime("%Y-%m-%d %H:%M:%S"),
-                           "paket_kilidi": PROTOKOL}, f)
+                json.dump(self._icerik(), f)
             self.elde = True
             return self
         raise KilitDolu("başka bir klip çıkarma işi")
+
+    def _icerik(self) -> dict:
+        return {"pid": os.getpid(), "sahip": self.sahip, "zaman": time.strftime("%Y-%m-%d %H:%M:%S"),
+                "paket_kilidi": PROTOKOL, "koruma": KORUMA}
+
+    def _yerine_yaz(self) -> bool:
+        try:
+            with open(self.yol, "r+", encoding="utf-8") as f:
+                f.truncate(0)
+                json.dump(self._icerik(), f)
+        except OSError:
+            return False
+        self.elde = True
+        return True
 
     def tazele(self) -> None:
         if self.elde:
@@ -190,8 +224,8 @@ class Kilit:
     def _birak_korumali(self) -> None:
         if self.elde:
             self.elde = False
-            # Windows'ta o an dosyayı okuyan başka iş silmeyi kısa süre reddeder: bırakılmayan kilit, sahibi yaşadıkça
-            # herkesi bekletir. Bu yüzden birkaç kez denenir.
+            # Windows'ta o an dosyayı okuyan başka iş silmeyi kısa süre reddeder; birkaç kez denenir. Yine kalırsa
+            # `koruma` alanı sayesinde korumayı sonra alan (bu süreç dahil) onu bayat sayar.
             for _ in range(100):
                 try:
                     v = json.loads(self.yol.read_text(encoding="utf-8"))
