@@ -70,7 +70,7 @@
       <label>Kutu rengi<input type="color" name="kutu_renk" value="{{ (a.kutu_renk or '#000000')|lower }}"></label>
       <label>Vurgu rengi<input type="text" name="vurgu_renk" value="{{ a.vurgu_renk }}" pattern="#[0-9A-Fa-f]{6}" placeholder="Boş: yok" maxlength="7" autocomplete="off"></label>
       <label>Çerçeve rengi<input type="text" name="cerceve_renk" value="{{ a.cerceve_renk }}" pattern="#[0-9A-Fa-f]{6}" placeholder="Boş: yok" maxlength="7" autocomplete="off"></label>
-      <label>Kutu saydamlığı (0–255)<input type="number" name="kutu_opaklik" value="{{ a.kutu_opaklik }}" min="0" max="255" step="5" inputmode="numeric"></label>
+      <label>Kutu saydamlığı (0–255)<input type="number" name="kutu_opaklik" value="{{ a.kutu_opaklik }}" min="0" max="255" step="1" inputmode="numeric"></label>
       <label>Kontur (0–16)<input type="number" name="kontur" value="{{ a.kontur }}" min="0" max="16" step="1" inputmode="numeric"></label>
       <label>Gölge (0–16)<input type="number" name="golge" value="{{ a.golge }}" min="0" max="16" step="1" inputmode="numeric"></label>
     </div>

@@ -183,11 +183,11 @@
             <label>Vurgu rengi<input type="text" name="vurgu_renk" value="{{ form.vurgu_renk }}" pattern="#[0-9A-Fa-f]{6}" placeholder="#FFDF00" maxlength="7" autocomplete="off"></label>
             <label>Kontur (0–14)<input type="number" name="kontur" value="{{ form.kontur }}" min="0" max="14" step="1" inputmode="numeric"></label>
             <label>Gölge (0–12)<input type="number" name="golge" value="{{ form.golge }}" min="0" max="12" step="1" inputmode="numeric"></label>
-            <label>Boyut (0,7–1,3)<input type="number" name="boyut_carpan" value="{{ form.boyut_carpan }}" min="0.7" max="1.3" step="0.05" inputmode="decimal"></label>
-            <label>Dikey kayma, piksel<input type="number" name="dikey_kayma" value="{{ form.dikey_kayma }}" min="-400" max="400" step="10" inputmode="numeric"></label>
-            <label>Başlangıç, sn<input type="number" name="bas_sn" value="{{ form.bas_sn if form.bas_sn is defined else (y.bas_sn if y.bas_sn is not none else '') }}" min="0" max="180" step="0.1" inputmode="decimal"></label>
-            <label>Bitiş, sn<input type="number" name="bit_sn" value="{{ form.bit_sn if form.bit_sn is defined else (y.bit_sn if y.bit_sn is not none else '') }}" min="0" max="180" step="0.1" inputmode="decimal"></label>
-            <label>Önizleme saniyesi<input type="number" name="saniye" value="{{ form.saniye or '1.5' }}" min="0" max="180" step="0.5" inputmode="decimal"></label>
+            <label>Boyut (0,7–1,3)<input type="number" name="boyut_carpan" value="{{ form.boyut_carpan }}" min="0.7" max="1.3" step="any" inputmode="decimal"></label>
+            <label>Dikey kayma, piksel<input type="number" name="dikey_kayma" value="{{ form.dikey_kayma }}" min="-400" max="400" step="1" inputmode="numeric"></label>
+            <label>Başlangıç, sn<input type="number" name="bas_sn" value="{{ form.bas_sn if form.bas_sn is defined else (y.bas_sn if y.bas_sn is not none else '') }}" min="0" max="180" step="any" inputmode="decimal"></label>
+            <label>Bitiş, sn<input type="number" name="bit_sn" value="{{ form.bit_sn if form.bit_sn is defined else (y.bit_sn if y.bit_sn is not none else '') }}" min="0" max="180" step="any" inputmode="decimal"></label>
+            <label>Önizleme saniyesi<input type="number" name="saniye" value="{{ form.saniye or '1.5' }}" min="0" max="180" step="any" inputmode="decimal"></label>
           </div>
         </details>
         <div class="form-alt">
@@ -216,13 +216,13 @@
           {% if a.metin != a.ozgun %}<span class="ipucu">İlk hâli: {{ a.ozgun }}</span>{% endif %}
           <label class="anahtar"><input type="checkbox" name="a_gizli_{{ a.i }}" value="1"{% if a.gizli %} checked{% endif %}{% if not degisebilir %} disabled{% endif %}><span class="anahtar-iz"></span>Gizle</label>
           <label>Kaydır, sn (−1 erken, +1 geç)
-            <input type="number" name="a_kayma_{{ a.i }}" value="{{ a.kayma }}" min="-1" max="1" step="0.1" inputmode="decimal"{% if not degisebilir %} disabled{% endif %}>
+            <input type="number" name="a_kayma_{{ a.i }}" value="{{ a.kayma }}" min="-1" max="1" step="any" inputmode="decimal"{% if not degisebilir %} disabled{% endif %}>
           </label>
           <div class="form-alt"><button type="submit" name="islem" value="altyazi_onizle-{{ a.i }}" class="dugme ikincil kucuk">{{ simge("goz") }}Bu satırı önizle</button></div>
         </details>
         {% endfor %}
         <label>Altyazı yüksekliği, alttan piksel ({{ ALT_PAY[0] }}–{{ ALT_PAY[1] }})
-          <input type="number" name="altyazi_pay" value="{{ form.altyazi_pay if form.altyazi_pay is defined else (y.altyazi_pay or y.alt_pay_ozgun or '') }}" min="{{ ALT_PAY[0] }}" max="{{ ALT_PAY[1] }}" step="10" inputmode="numeric"{% if not degisebilir %} disabled{% endif %}>
+          <input type="number" name="altyazi_pay" value="{{ form.altyazi_pay if form.altyazi_pay is defined else (y.altyazi_pay or y.alt_pay_ozgun or '') }}" min="{{ ALT_PAY[0] }}" max="{{ ALT_PAY[1] }}" step="1" inputmode="numeric"{% if not degisebilir %} disabled{% endif %}>
         </label>
         <span class="ipucu">Büyük sayı altyazıyı yukarı taşır. Kelime sayısı değişirse vurgu satırın süresine yeniden dağıtılır.</span>
         <div class="form-alt">
@@ -238,8 +238,8 @@
       <form method="post" action="/komixi/klip/{{ o.kimlik }}/islem" class="form kesim-formu">
         <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="yazi_rev" value="{{ yazi_rev }}">
         <div class="alanlar-sik alanlar">
-          <label>Baştan kes, sn<input type="number" name="kes_bas" value="{{ form.kes_bas if form.kes_bas is defined else (y.kes_bas or 0) }}" min="0" max="180" step="0.1" inputmode="decimal"{% if not degisebilir %} disabled{% endif %}></label>
-          <label>Sondan kes, sn<input type="number" name="kes_son" value="{{ form.kes_son if form.kes_son is defined else (y.kes_son or 0) }}" min="0" max="180" step="0.1" inputmode="decimal"{% if not degisebilir %} disabled{% endif %}></label>
+          <label>Baştan kes, sn<input type="number" name="kes_bas" value="{{ form.kes_bas if form.kes_bas is defined else (y.kes_bas or 0) }}" min="0" max="180" step="any" inputmode="decimal"{% if not degisebilir %} disabled{% endif %}></label>
+          <label>Sondan kes, sn<input type="number" name="kes_son" value="{{ form.kes_son if form.kes_son is defined else (y.kes_son or 0) }}" min="0" max="180" step="any" inputmode="decimal"{% if not degisebilir %} disabled{% endif %}></label>
         </div>
         <div class="form-alt">
           <button type="submit" name="islem" value="kesim_kaydet" class="dugme"{% if not degisebilir %} disabled{% endif %}>{{ simge("kaydet") }}Kısalt ve bas</button>

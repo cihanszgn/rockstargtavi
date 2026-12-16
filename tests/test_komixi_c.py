@@ -903,3 +903,32 @@ def test_temizlik_surum_kapaklarini_korur(tmp_path):
     os.utime(m.medya / kapak, (1, 1))
     m.kutuphane_yaz(kutuphane(oge("kl1", surumler=[{"sha12": "aaaaaaaaaaaa", "poster": kapak}])))
     assert m.temizle() == 0 and (m.medya / kapak).exists()
+
+
+def _adim_disi(html):
+    """Değeri adımına (min + k*step) oturmayan sayı kutuları: tarayıcı bu formu göndermez (sessizce takılır)."""
+    from decimal import Decimal
+    kotu = []
+    for t in re.findall(r"<input[^>]*type=\"number\"[^>]*>", html):
+        a = dict(re.findall(r'(\w[\w-]*)="([^"]*)"', t))
+        if not a.get("value") or a.get("step", "1") == "any":
+            continue
+        adim, taban = Decimal(a.get("step", "1")), Decimal(a.get("min", "0"))
+        if (Decimal(a["value"]) - taban) % adim != 0:
+            kotu.append((a.get("name"), a["value"], a.get("step")))
+    return kotu
+
+
+def test_sayi_kutulari_kayitli_degerle_formu_kilitlemez(kortam):
+    """Gerçek klipte altyazı yüksekliği 955 gibi adım dışı değerdi: 'Altyazıyı kaydet ve bas' tarayıcıda hiç gitmiyordu."""
+    c, _, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1", sure_ozgun=42.0, yazi={"metin": "Vay be", "stil": "B", "bas_sn": 0.35, "bit_sn": 2.27,
+                                                "boyut_carpan": 1.23, "dikey_kayma": 15, "alt_pay_ozgun": 955,
+                                                "kes_bas": 1.25, "kes_son": 0.33,
+                                                "altyazi": [{"i": 0, "metin": "on dört dedi", "kayma": 0.25}]},
+                  **ALTYAZILI))
+    assert _adim_disi(c.get("/komixi/klip/kl1").text) == []
+    for p in (ROOT / "panel" / "templates").glob("komixi*.html"):
+        for t in re.findall(r"<input[^>]*type=\"number\"[^>]*>", p.read_text(encoding="utf-8")):
+            assert re.search(r'step="(1|any)"', t), (p.name, t[:90])   # kayıtlı değer her zaman adıma oturmayabilir
