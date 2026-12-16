@@ -157,7 +157,7 @@ class Yazici:
             try:
                 self.esitle()
                 eski = self._dosya_metni(dosya)
-                yeni = dogrula.uygula(dosya, eski, istek)
+                yeni = dogrula.uygula(dosya, eski, istek, kok=self.depo)
                 if eski is not None and yeni == eski:
                     return {"id": kimlik, "durum": "degisiklik_yok", "mesaj": "Dosya zaten bu durumda; commit gerekmedi.",
                             "commit": _git(self.depo, "rev-parse", "HEAD").strip()}

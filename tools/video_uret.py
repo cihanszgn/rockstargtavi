@@ -1011,7 +1011,8 @@ def senaryo_oku(haber_id: str, dil: str, klasor: Path | None = None):
     if not yol.exists():
         raise SenaryoHatasi([f"senaryo yok: {yol.relative_to(ROOT) if yol.is_relative_to(ROOT) else yol}"])
     try:
-        return json_oku(yol)
+        from panel_icerik import senaryo
+        return senaryo(ROOT, f"{haber_id}-{dil}", json_oku(yol)) if klasor is None else json_oku(yol)
     except json.JSONDecodeError as e:
         raise SenaryoHatasi([f"{yol.name}: JSON okunamadı ({e})"]) from e
 
@@ -2347,7 +2348,8 @@ def yukle_dosyalar(dosyalar: list[Path], hedef: str, cikti=print) -> bool:
 # ---------------------------------------------------------------- komutlar
 
 def haberler() -> list[dict]:
-    return json_oku(ICERIK)
+    from panel_icerik import haberler as elle_haberler
+    return elle_haberler(ROOT, json_oku(ICERIK))
 
 
 def haber_bul(haber_id: str, icerik: list[dict] | None = None) -> dict:

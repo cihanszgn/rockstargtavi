@@ -519,6 +519,10 @@ class ModelYolu:
             if ayar.get('konusma_bulut'):
                 self.specs += config.get('yazar', [])
             self.specs = [spec for spec in self.specs if spec['ad'] == preferred]
+        from panel_icerik import K as panel_kurallari
+        elle_zincir = panel_kurallari.oku(ROOT, panel_kurallari.MODEL).get('klip', {}).get(rol)
+        if elle_zincir:
+            self.specs = [dict(panel_kurallari.MODELLER[m]) for m in elle_zincir]
         if not self.specs:
             raise RuntimeError(f'{rol} için onaylı model bulunamadı')
         # Süre tavanı yapılandırmadan gelir (ölçümle boyutlandırılır); yalnız saçma değerleri keser.

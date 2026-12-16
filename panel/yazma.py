@@ -98,7 +98,7 @@ async def _yaz(request: Request, *, dosya: str, eylem: str, ozet: str, mesaj: st
     ip = A.istemci_ip(request)
     try:
         dogrula.istek_dogrula(istek)
-        dogrula.uygula(dosya, _dosya_metni(p, dosya), istek)
+        dogrula.uygula(dosya, _dosya_metni(p, dosya), istek, kok=p.kok)
     except dogrula.Cakisma as e:
         p.denetim.ekle(istek, ip=ip, eylem=eylem, ozet=ozet, durum="cakisma", mesaj=str(e), geri_alinan=geri_alinan)
         return {"durum": "cakisma", "mesaj": str(e), "denetim": istek["id"]}
@@ -171,7 +171,7 @@ def _birlesik_fark(p, dosya: str, yamalar: list) -> tuple[str, str]:
     eski = _dosya_metni(p, dosya)
     try:
         istek = {"tur": "yama", "yamalar": yamalar}
-        yeni = dogrula.uygula(dosya, eski, istek)
+        yeni = dogrula.uygula(dosya, eski, istek, kok=p.kok)
     except dogrula.Hata as e:
         return "", str(e)
     satirlar = difflib.unified_diff((eski or "").splitlines(), yeni.splitlines(), fromfile=f"{dosya} (şu an)",
@@ -459,6 +459,7 @@ async def _geri_al(request: Request, kimlik: str) -> dict:
 
 
 GERI_SAYFA = {dogrula.AYAR: "/ayarlar", dogrula.KAYNAK: "/kaynaklar", dogrula.OZEL: "/ctrl-agame?bolum=sira"}
+GERI_SAYFA.update({dogrula.ik.METIN: "/duzenleyiciler/haber", dogrula.ik.MODEL: "/duzenleyiciler/modeller-haber", dogrula.ik.YAYINCI: "/duzenleyiciler/yayincilar"})
 
 
 @A.girisli()
@@ -496,6 +497,7 @@ def _yazici_bilgi(p) -> dict:
 
 DOSYA_AD = {dogrula.AYAR: "Ayarlar", dogrula.KAYNAK: "Haber kaynakları", dogrula.OZEL: "Sıra düzeltmeleri",
             dogrula.KOMUT: "Şimdi paylaş komutları"}
+DOSYA_AD.update({dogrula.ik.METIN: "Elle yazılan metinler", dogrula.ik.MODEL: "Model sırası", dogrula.ik.YAYINCI: "Yayıncılar"})
 
 
 # ======================================================================= kaynaklar

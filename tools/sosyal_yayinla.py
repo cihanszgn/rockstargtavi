@@ -62,6 +62,7 @@ import sosyal_etiket as se  # noqa: E402
 import klip_sosyal as ks  # noqa: E402
 import panel_komut  # noqa: E402
 from oyun_adi import takma_adlar  # noqa: E402
+from panel_icerik import haberler as elle_haberler  # noqa: E402
 
 KAYIT = KOK / "sosyal" / "gonderilenler.json"
 AYAR = KOK / "sosyal" / "ayarlar.json"
@@ -1572,7 +1573,7 @@ def sayfa_bekle(ag, veri=None, deneme=40, aralik=15, diller=None) -> int:
     """GitHub Pages dağıtımı bitince en yeni haberin sayfası 200 verir; paylaşılacak her dilin sayfası beklenir
     (diller verilmezse hepsi, boş liste verilirse beklenecek bir şey yoktur). Süre dolarsa da 0 döner:
     asıl iş her haber için sayfayı yine kendisi sınar, hazır olmayanı sonraki çalışmaya bırakır."""
-    veri = veri if veri is not None else json.loads(ICERIK.read_text(encoding="utf-8"))
+    veri = veri if veri is not None else elle_haberler(KOK, json.loads(ICERIK.read_text(encoding="utf-8")))
     diller = list(DILLER if diller is None else diller)
     if not veri or not diller:
         return 0
@@ -1775,7 +1776,7 @@ def main(argv=None) -> int:
         ap.error('--baslangic yalnız --saat-benzet ile kullanılır')
     ayar = json.loads(AYAR.read_text(encoding="utf-8"))
     if a.saat_benzet is not None:
-        veri = json.loads(ICERIK.read_text(encoding='utf-8'))
+        veri = elle_haberler(KOK, json.loads(ICERIK.read_text(encoding='utf-8')))
         kayit = json.loads(KAYIT.read_text(encoding='utf-8')) if KAYIT.exists() else {}
         simdi = sk.zaman(a.baslangic) if a.baslangic else datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
         if simdi is None:
@@ -1784,7 +1785,7 @@ def main(argv=None) -> int:
         return 0 if len({r['saat'] for r in secimler if r['platform'] == 'instagram'}) == a.saat_benzet else 1
     if a.sayfa_bekle:
         return sayfa_bekle(Ag(), diller=paylasilacak_diller(ayar))
-    veri = json.loads(ICERIK.read_text(encoding="utf-8"))
+    veri = elle_haberler(KOK, json.loads(ICERIK.read_text(encoding="utf-8")))
     simdi = datetime.now(timezone.utc)
     kuyruk = sk.adaylar(veri, KOK, ayar, simdi.date(), simdi)
     # İçerik panelinin "Şimdi paylaş" komutları normal turdan önce, kendi gevşetilmiş ayarıyla işlenir.

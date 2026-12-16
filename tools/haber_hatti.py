@@ -46,7 +46,8 @@ class SenaryoDuzeltmesi(ValueError):
 
 def model_ayari(root, dosya=None):
     path = pathlib.Path(dosya or os.environ.get('HABER_MODELLER', 'otomasyon/modeller.json'))
-    return oku(path if path.is_absolute() else root / path)
+    from panel_icerik import modeller
+    return modeller(root, oku(path if path.is_absolute() else root / path))
 
 
 def nabiz_taze(path, now=None):

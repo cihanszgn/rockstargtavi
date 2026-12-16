@@ -744,6 +744,7 @@ def uygulama(panel: Panel | None = None) -> Starlette:
         p.durdur()
 
     from . import yazma as y      # döngüsel içe aktarmayı önlemek için burada
+    from . import duzenleyici
 
     rotalar = [
         Route("/giris", giris, methods=["GET", "POST"]),
@@ -777,6 +778,7 @@ def uygulama(panel: Panel | None = None) -> Starlette:
         Route("/api/history/{kimlik}/revert", y.api_history_revert, methods=["POST"]),
         Route("/yoklama", saglik_yoklama),
         *komixi_c.rotalar(girisli),
+        *duzenleyici.rotalar(girisli),
         Mount("/static", StaticFiles(directory=BURASI / "static"), name="static"),
     ]
     app = Starlette(routes=rotalar, lifespan=omur,

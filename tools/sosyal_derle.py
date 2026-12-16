@@ -82,6 +82,8 @@ def metni_sar(c, metin, f, gen):
 def yukle() -> list[dict]:
     yol = KOK / "data" / "icerik.json"
     veri = json.loads(yol.read_text(encoding="utf-8"))
+    from panel_icerik import haberler
+    veri = haberler(KOK, veri)
     hatalar, gorulen = [], set()
     for i, x in enumerate(veri):
         k = x.get("id", f"#{i}")

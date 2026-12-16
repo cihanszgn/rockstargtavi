@@ -23,6 +23,7 @@ from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
 from . import jsonmetin
+from . import icerik_kurallari as ik
 
 SURUM = 1
 AYAR = "sosyal/ayarlar.json"
@@ -34,6 +35,7 @@ STIL = "otomasyon/stiller.json"             # Komixi yazı stilleri (Faz C); PC 
 
 # dosya -> geri alınabilir mi (komut kuyruğu yalnız eklenir, geri alınmaz)
 DOSYALAR = {AYAR: True, KAYNAK: True, OZEL: True, KOMUT: False, STIL: True}
+DOSYALAR.update({ik.METIN: True, ik.MODEL: True, ik.YAYINCI: True})
 
 PLATFORMLAR = ("x", "reddit", "instagram", "instagram_reel", "youtube")
 DILLER = ("tr", "en", "fr", "es", "de", "nl", "zh")
@@ -459,6 +461,7 @@ def stiller_dogrula(b) -> list[str]:
 
 STIL_YOLLARI = {("stiller",), ("varsayilan",), ("surum",)}
 SEMA = {AYAR: ayar_dogrula, KAYNAK: kaynaklar_dogrula, OZEL: ozel_dogrula, KOMUT: komutlar_dogrula, STIL: stiller_dogrula}
+SEMA.update({ik.METIN: ik.metinler_dogrula, ik.MODEL: ik.modeller_dogrula, ik.YAYINCI: ik.yayincilar_dogrula})
 BOS_BELGE = {OZEL: {"surum": 1, "_aciklama": "Panelin sıra düzeltmeleri (iptal, erteleme, öncelik, metin). "
                                               "Elle değiştirme; panel yazar, sosyal_kuyruk.py okur.", "ogeler": {}},
              KOMUT: {"surum": 1, "_aciklama": "Panelin 'Şimdi paylaş' ve Komixi paylaşım komutları (yalnız eklenir). "
@@ -466,9 +469,15 @@ BOS_BELGE = {OZEL: {"surum": 1, "_aciklama": "Panelin sıra düzeltmeleri (iptal
                      "komutlar": []}}
 
 
+BOS_BELGE.update({ik.METIN: {"haber": {}, "senaryo": {}}, ik.MODEL: {"haber": {}, "klip": {}}})
+
 # ======================================================================= yama izinleri
 def yama_izinli(dosya: str, yol: list) -> bool:
     t = tuple(yol)
+    if dosya == ik.YAYINCI:
+        return t == ("yayincilar",)
+    if dosya in (ik.METIN, ik.MODEL):
+        return len(t) == 2 and t[0] in BOS_BELGE[dosya] and bool(ik.KIMLIK.fullmatch(t[1]))
     if dosya == AYAR:
         return t in AYAR_YOLLARI
     if dosya == KAYNAK:
@@ -528,7 +537,7 @@ def istek_dogrula(istek, an: datetime | None = None) -> None:
         raise Hata("İstek türü geçersiz.")
 
 
-def uygula(dosya: str, eski_metin: str | None, istek: dict, an: datetime | None = None) -> str:
+def uygula(dosya: str, eski_metin: str | None, istek: dict, an: datetime | None = None, *, kok=None) -> str:
     """İsteği dosyanın o anki metnine uygular; şemayı geçen yeni metni döndürür (biçim korunur)."""
     an = an or simdi()
     if eski_metin is None:
@@ -552,6 +561,11 @@ def uygula(dosya: str, eski_metin: str | None, istek: dict, an: datetime | None 
     hatalar = SEMA[dosya](yeni)
     if hatalar:
         raise Hata("Kaydedilmedi: " + " ".join(hatalar[:3]))
+    if kok is not None:
+        try:
+            ik.baglam_dogrula(kok, dosya, yeni, belge)
+        except (ValueError, KeyError, OSError) as e:
+            raise Hata("Kaydedilmedi: " + str(e)) from e
     metin = jsonmetin.yaz(eski_metin, yeni) if eski_metin is not None else jsonmetin.yeni_dosya(yeni)
     if json.loads(metin) != yeni:
         raise Hata("Yazım denetimi tutmadı.")

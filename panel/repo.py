@@ -21,6 +21,7 @@ SEYREK = [
     "/sosyal/*.md",
     "/otomasyon/*.json",
     "/tools/*.py",
+    "/video/senaryo/*.json",
 ]
 VARSAYILAN_URL = "https://github.com/cihanszgn/rockstargtavi.git"
 GIT_SURE = 180

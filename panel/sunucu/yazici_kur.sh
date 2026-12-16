@@ -14,8 +14,15 @@ GITHUB_ED25519="SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU"   # api.gith
 
 kod_kur() {
   install -d -o root -g root -m 755 "$KOD/panel"
-  for f in __init__.py yazici.py dogrula.py jsonmetin.py stil_kurallari.py; do
+  for f in __init__.py yazici.py dogrula.py jsonmetin.py stil_kurallari.py icerik_kurallari.py; do
     install -o root -g root -m 644 "$KAYNAK/$f" "$KOD/panel/$f"
+  done
+  install -d -o root -g root -m 755 "$KOD/tools" "$KOD/video/src/olcu"
+  for f in video_uret.py video_hf.py; do
+    install -o root -g root -m 644 "$KAYNAK/../tools/$f" "$KOD/tools/$f"
+  done
+  for f in duzen.json genislik.json; do
+    install -o root -g root -m 644 "$KAYNAK/../video/src/olcu/$f" "$KOD/video/src/olcu/$f"
   done
 }
 
@@ -47,6 +54,7 @@ fi
 if [ "$ADIM" = baslat ]; then
   kod_kur
   mapfile -t DOSYALAR < <(cd "$KOD" && python3 -c "from panel import dogrula; print('\n'.join('/' + d for d in dogrula.DOSYALAR))")
+  DOSYALAR+=(/data/icerik.json '/video/senaryo/*.json')
   systemctl stop panel-yazici.service 2>/dev/null || true   # seyrek kopya değişirken yazma olmasın
   if [ ! -d "$EV/depo/.git" ]; then
     sudo -u panelyazici git clone --quiet --depth 1 --filter=blob:none --no-checkout --branch main "$URL" "$EV/depo"
