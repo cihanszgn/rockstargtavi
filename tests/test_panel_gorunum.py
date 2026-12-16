@@ -6,6 +6,7 @@ import sys
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_panel_veri import yaz
 from test_panel_yazma import OGE, ayar, ayar_formu, giris, ortam  # noqa: E402,F401
 from test_komixi_c import esitle, kortam, oge  # noqa: E402,F401
 from panel import app  # noqa: E402
@@ -36,7 +37,9 @@ class Yapi(HTMLParser):
 
 @pytest.fixture()
 def sayfalar(kortam):
-    c, origin, _ = kortam
+    c, origin, depo = kortam
+    yaz(depo / "otomasyon/klip-yayincilar.json", {"yayincilar": [{"kanal": "ornek", "ad": "Örnek yayıncı"}]})
+    yaz(depo / "video/senaryo/ornek.json", {"sahneler": [{"anlatim": "Yeni oyunları tanıyalım."}]})
     sonuc = {"giris": c.get("/giris").text}
     giris(c)
     esitle(c, oge("kl1", altyazi=[{"i": 0, "metin": "Uzun bir konuşma satırının tamamı telefonda da okunmalı.",
@@ -46,6 +49,8 @@ def sayfalar(kortam):
         "komixi": "/komixi", "komixi_klip": "/komixi/klip/kl1", "komixi_stiller": "/komixi/stiller?duzenle=A",
         "komixi_kutuphane": "/komixi/kutuphane", "kaynaklar": "/kaynaklar", "kaynak_form": "/kaynaklar/duzenle",
         "ayarlar": "/ayarlar", "gecmis": "/gecmis", "saglik": "/saglik", "oge": "/ctrl-agame/oge?id=" + OGE,
+        "duzenleyici": "/duzenleyiciler",
+        **{ad: "/duzenleyiciler/" + ad for ad in ("yayincilar", "modeller-haber", "modeller-klip", "haber", "senaryo")},
         "hata": "/kaynaklar/duzenle?id=bilinmeyen",
     }.items():
         r = c.get(yol)
@@ -90,6 +95,9 @@ def test_telefon_genisligi(sayfalar):
                 sayfa.goto("https://testserver/" + ad)
                 sayfa.evaluate("document.fonts.ready")
                 assert sayfa.evaluate("document.documentElement.scrollWidth <= innerWidth"), ad
+                if ad == "duzenleyici":
+                    sayfa.locator(".menu summary").click()
+                    assert sayfa.locator('nav a[href="/duzenleyiciler"]:visible').count() == 1
                 if ad == "ctrl":
                     assert sayfa.locator("main ul.liste > li").count() == 4
                     assert not sayfa.locator("nav ul.liste").count()

@@ -412,3 +412,28 @@ input::placeholder,textarea::placeholder{color:var(--soluk);opacity:1}
   .sekmeler a{flex:1;justify-content:center;white-space:normal;text-align:center;padding:4px 6px;line-height:1.3}
   .hizli-suzgec a{padding:0 10px}
 }
+@media(max-width:520px){
+  .stil-govde .ozellik{grid-template-columns:1fr;gap:0}
+  .stil-govde .ozellik dt:not(:first-child){margin-top:6px}
+  .matris .tablo td,.matris .tablo th{padding:8px 2px}
+}
+@media(max-width:560px){
+  .matris .tablo thead th:not(:first-child){writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;padding:8px 0}
+  .matris .tablo tbody th{white-space:normal;overflow-wrap:anywhere}
+}
+
+/* Düzenleyiciler */
+main nav.blok a{display:flex;align-items:center;min-height:44px}
+main nav.blok p{margin:0}
+.blok.ayar-formu{display:grid;gap:10px;margin:16px 0;grid-template-columns:minmax(0,1fr)}
+.blok.ayar-formu .alan{min-width:0;grid-template-columns:minmax(0,1fr)}
+.blok.ayar-formu .dugme{justify-self:start}
+.blok.ayar-formu label{font-weight:650}
+.blok.ayar-formu :is(textarea,input:not([type]),select){width:100%;min-width:0}
+.blok.ayar-formu :is(textarea,input:not([type])){font:inherit;color:var(--metin);background:var(--yuzey);border:1px solid var(--cizgi2);border-radius:6px;min-height:46px;padding:10px 12px;resize:vertical}
+.blok.ayar-formu .alan:has(input[type=checkbox]){display:flex;align-items:center;gap:12px}
+.blok.ayar-formu input[type=checkbox]{width:22px;height:22px;accent-color:var(--ana)}
+@media(min-width:760px){
+  .blok.ayar-formu[method=get]{grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
+  .blok.ayar-formu[method=get]:has(#dil){grid-template-columns:auto minmax(0,1fr) auto 100px auto}
+}
