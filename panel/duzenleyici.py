@@ -59,7 +59,8 @@ def hazirla(p, tur, q):
                           [("", "Mevcut ayarı koru" if i == 0 else "Yok"), *[(m, m) for m in K.MODELLER]]))
     else:
         haberler = K.oku(p.kok, "data/icerik.json", [])
-        haberler = K.haberleri_uygula(haberler, b)
+        bayat = []          # haberde artık olmayan dilin elle yazısı: sayfa düşmez, uyarı + kaldırma düğmesi
+        haberler = K.haberleri_uygula(haberler, b, atla=lambda kimlik, d: bayat.append((kimlik, d)))
         if tur == "haber":
             secimler = [(h["id"], h.get("diller", {}).get("tr", {}).get("baslik", h["id"])) for h in reversed(haberler)]
         else:
@@ -73,6 +74,9 @@ def hazirla(p, tur, q):
         ek.update(oge=oge, dil=dil)
         if tur == "haber":
             h = next(h for h in haberler if h["id"] == oge)
+            ek["bayat"] = sorted(d for k, d in bayat if k == oge)
+            ek["bayat_diger"] = len({k for k, _ in bayat if k != oge})
+            ek["dil_var"] = dil in h.get("diller", {})
             for k, etiket in (("baslik", "Başlık"), ("ozet", "Kısa özet"), ("metin", "Haber metni")):
                 a.append(alan(k, etiket, h.get("diller", {}).get(dil, {}).get(k, ""), "textarea"))
         else:
@@ -149,7 +153,17 @@ async def duzenle(request):
             else:
                 yeni[ek["alan"]].pop(ek["rol"], None)
             yol = [ek["alan"], ek["rol"]]
+        elif tur == "haber" and form.get("kaldir_dil"):
+            d = str(form.get("kaldir_dil"))
+            if d not in ek["bayat"]:
+                raise ValueError("Kaldırılacak eski yazı bulunamadı; sayfayı yenileyin.")
+            yeni["haber"][ek["oge"]].pop(d)
+            if not yeni["haber"][ek["oge"]]:
+                yeni["haber"].pop(ek["oge"])
+            yol = ["haber", ek["oge"]]
         elif tur == "haber":
+            if not ek["dil_var"]:
+                raise ValueError("Bu haberde bu dil yok; bu dile yazılan metin kaydedilmez.")
             yeni["haber"].setdefault(ek["oge"], {})[ek["dil"]] = {k: str(form.get(k, "")).strip() for k in ("baslik", "ozet", "metin")}
             yol = ["haber", ek["oge"]]
         else:

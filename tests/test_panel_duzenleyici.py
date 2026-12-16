@@ -125,3 +125,63 @@ def test_yeni_editor_girissiz_yazma_401(ortam):
     for tur in ("yayincilar", "modeller-haber", "modeller-klip", "haber", "senaryo"):
         assert c.post(f"/duzenleyiciler/{tur}", data={}).status_code == 401
     assert bas(origin) == once
+
+
+def test_dili_kalmayan_elle_yazi_haber_duzenleyicisini_dusurmez_kaldirilabilir(ortam):
+    """Haberde artık olmayan dilin elle yazısı: sayfa açılır, Türkçe uyarı görünür, yazı kaldırılabilir;
+    olmayan dile yeni yazı ise yine kaydedilmez."""
+    from panel import icerik_kurallari as K
+    from test_video_uret import haber
+    c, origin, klon = ortam
+    h = haber()
+    h["diller"]["tr"]["metin"] += "\n\n" + "Bu güncelleme oyuncular için yeni bilgiler ve önemli ayrıntılar sunuyor. " * 8
+    h["diller"]["en"] = copy.deepcopy(h["diller"]["tr"])
+    bayat = copy.deepcopy(h["diller"]["tr"])
+    belge = {"haber": {h["id"]: {"de": bayat}}, "senaryo": {}}
+    for yol, b in (("data/icerik.json", [h]), (K.METIN, belge)):
+        p = klon / yol
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(b, ensure_ascii=False), encoding="utf-8")
+        git(klon, "add", "--", yol)
+    git(klon, "commit", "-qm", "Bayat elle yazı")
+    git(klon, "push", "-q", "origin", "main")
+    giris(c)
+    r = c.get("/duzenleyiciler/haber")
+    assert r.status_code == 200, r.text
+    assert "artık bu dilde yayımlanmıyor" in r.text and "de" in r.text
+    assert 'name="kaldir_dil" value="de"' in r.text
+    # olmayan dile yazı kaydedilmez (önizlemeye bile geçmez)
+    once = bas(origin)
+    form = form_oku(c.get("/duzenleyiciler/haber?dil=de").text)
+    assert form["dil"] == "de"
+    r = c.post("/duzenleyiciler/haber", data=form)
+    assert r.status_code == 400 and "bu dil yok" in r.text
+    assert bas(origin) == once
+    # var olan dilde düzenleme bayat yazı yüzünden engellenmez
+    form = form_oku(c.get("/duzenleyiciler/haber").text)
+    form["baslik"] = "Ornek Oyun yamasının ayrıntıları"
+    onizle_onayla(c, "/duzenleyiciler/haber", form, origin)
+    sonra = json.loads(git(origin, "show", f"main:{K.METIN}"))
+    assert sonra["haber"][h["id"]]["tr"]["baslik"] == "Ornek Oyun yamasının ayrıntıları"
+    assert sonra["haber"][h["id"]]["de"] == bayat
+    # bayat yazıyı kaldır
+    form = form_oku(c.get("/duzenleyiciler/haber").text)
+    form["kaldir_dil"] = "de"
+    onizle_onayla(c, "/duzenleyiciler/haber", form, origin)
+    sonra = json.loads(git(origin, "show", f"main:{K.METIN}"))
+    assert "de" not in sonra["haber"][h["id"]] and "tr" in sonra["haber"][h["id"]]
+    assert "artık bu dilde yayımlanmıyor" not in c.get("/duzenleyiciler/haber").text
+
+
+def test_yazici_olmayan_dile_yeni_ya_da_degisen_yaziyi_reddeder_bayati_engel_saymaz(tmp_path):
+    from panel import icerik_kurallari as K
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data/icerik.json").write_text(json.dumps([{"id": "ornek", "diller": {"tr": {}}}]), encoding="utf-8")
+    eski = {"haber": {"ornek": {"de": {"baslik": "Alt"}}}, "senaryo": {}}
+    K.baglam_dogrula(tmp_path, K.METIN, copy.deepcopy(eski), eski)                    # bayat, değişmedi: geçer
+    K.baglam_dogrula(tmp_path, K.METIN, {"haber": {}, "senaryo": {}}, eski)           # kaldırma: geçer
+    for yeni in ({"haber": {"ornek": {"de": {"baslik": "Neu"}}}, "senaryo": {}},
+                 {"haber": {"ornek": {"de": {"baslik": "Alt"}, "fr": {"baslik": "X"}}}, "senaryo": {}},
+                 {"haber": {"yok": {"tr": {"baslik": "X"}}}, "senaryo": {}}):
+        with pytest.raises(ValueError, match="artık yok"):
+            K.baglam_dogrula(tmp_path, K.METIN, yeni, eski)

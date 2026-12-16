@@ -174,11 +174,16 @@ def baglam_dogrula(kok, dosya, yeni, eski):
                 raise ValueError("Kamera ve hat ayarları bu formdan değişmez.")
     if dosya != METIN:
         return
-    haberler = haberleri_uygula(oku(kok, "data/icerik.json", []), yeni)
+    # Dili kalmamış eski elle yazı (bayat) kaydı engellemez; yalnız yeni ya da değişen yazı denetlenir.
+    haberler = haberleri_uygula(oku(kok, "data/icerik.json", []), yeni, atla=lambda kimlik, dil: None)
     haberler = {h["id"]: h for h in haberler}
     for kimlik, diller in yeni["haber"].items():
-        if kimlik not in haberler or any(d not in haberler[kimlik].get("diller", {}) for d in diller):
-            raise ValueError("Haber veya dili artık yok; sayfayı yenileyin.")
+        onceki = eski.get("haber", {}).get(kimlik, {})
+        for d, metin in diller.items():
+            if metin == onceki.get(d):
+                continue
+            if kimlik not in haberler or d not in haberler[kimlik].get("diller", {}):
+                raise ValueError("Haber veya dili artık yok; sayfayı yenileyin.")
     # Değişmeyen eski kayıt otomatik yenilenmiş olabilir; yeni kayıt her zaman gerçek motorla sınanır.
     for anahtar, elle in yeni["senaryo"].items():
         if elle == eski.get("senaryo", {}).get(anahtar):
