@@ -468,3 +468,68 @@ def test_sonuc_ve_durum_kira_jetonunu_tasir(dizin):
     assert msj == {"t": "is_bitti", "id": "is-8", "jeton": "ab" * 8, "sonuc": {"tamam": True}}
     yeni = pa.Ajan(SahteIstemci(), arka_plan=False)
     assert yeni.merhaba()["calisan"] == ["is-8." + "ab" * 8]
+
+
+def test_bekleme_kipinden_saat_sicramasiyla_donen_bilgisayar_isi_kaybetmez_iki_kez_calistirmaz(dizin, sunucu, monkeypatch):
+    from panel import komixi_c
+    adres, merkez = sunucu
+    monkeypatch.setattr(pa, "DURUM_ARALIK_SN", 0.2)
+    i = merkez.is_ekle("kurtar", {"oge": "k-003", "goreli": "a/d.json"}, "test")
+    a = pa.Ajan(pa.Istemci(adres, ANAHTAR), arka_plan=False)
+    surer, cagri = threading.Event(), []
+
+    def kurtar(veri):
+        cagri.append(1)
+        assert surer.wait(20)
+        return {"tamam": True}
+
+    a.is_kurtar = kurtar
+    a.baslat()
+    try:
+        assert _bekle(lambda: cagri and _durum(merkez, i["id"]) == "calisiyor")
+        gercek = komixi_c._simdi
+        monkeypatch.setattr(komixi_c, "_simdi", lambda: gercek() + 4 * 3600)   # 4 saat uyku: kira doldu
+        merkez.kira_tara()
+        assert _durum(merkez, i["id"]) in ("bekliyor", "calisiyor")
+        assert _bekle(lambda: _durum(merkez, i["id"]) == "calisiyor", 5)      # uyanınca durum mesajı geri yazar
+        time.sleep(0.6)
+        assert len(cagri) == 1                                                # ikinci kez başlamadı
+        surer.set()
+        assert _bekle(lambda: _durum(merkez, i["id"]) == "tamam")
+        assert len(cagri) == 1
+    finally:
+        surer.set()
+        a.durdur()
+
+
+def test_is_surerken_uyku_engellenir_bitince_ve_hatada_birakilir(dizin, monkeypatch):
+    olay = []
+
+    class Api:
+        def olustur(self, neden):
+            olay.append(("al", neden))
+            return 9
+
+        def ayarla(self, h):
+            pass
+
+        def temizle(self, h):
+            olay.append(("birak", h))
+
+        def kapat(self, h):
+            pass
+
+    monkeypatch.setattr(pa.uyanik_tut, "varsayilan_api", lambda: Api())
+    a = pa.Ajan(SahteIstemci(), arka_plan=False)
+    sirada = []
+    a.is_kurtar = lambda veri: sirada.append(list(olay)) or {"tamam": True}
+    assert a.calistir({"id": "is-1", "tur": "kurtar", "veri": {}, "jeton": "j1"}, agir=False)["t"] == "is_bitti"
+    assert sirada == [[("al", "Komixi panel işi")]] and olay[-1] == ("birak", 9)
+
+    def patla(veri):
+        raise RuntimeError("bozuldu")
+
+    olay.clear()
+    a.is_kurtar = patla
+    assert a.calistir({"id": "is-2", "tur": "kurtar", "veri": {}, "jeton": "j2"}, agir=False)["t"] == "is_hata"
+    assert olay == [("al", "Komixi panel işi"), ("birak", 9)]

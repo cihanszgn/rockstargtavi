@@ -53,6 +53,7 @@ import klip_yayin as ky  # noqa: E402
 import klip_yeniden as kyn  # noqa: E402
 import komixi_kutuphane as kk  # noqa: E402
 import yayin_klip as yk  # noqa: E402
+import uyanik_tut  # noqa: E402
 
 SURUM = "faz-c-1"
 AGIR = frozenset({"temiz_uret", "onizleme", "yeniden_isle", "surum_geri", "paylas_hazirla"})
@@ -572,7 +573,8 @@ class Ajan:
         try:
             if tur not in IZINLI:
                 raise Kalici(f"Bu iş türü bilgisayarda tanımlı değil: {tur[:40]}")
-            sonuc = getattr(self, "is_" + tur)(veri)
+            with uyanik_tut.uyanik("Komixi panel işi", gunluk=gunluk):  # iş sürerken bilgisayar uyumasın
+                sonuc = getattr(self, "is_" + tur)(veri)
             msj = {"t": "is_bitti", "id": kimlik, "jeton": jeton, "sonuc": sonuc if isinstance(sonuc, dict) else {}}
             gunluk(f"iş bitti: {tur} {kimlik} ({time.monotonic() - t0:.0f} sn)")
         except Exception as e:  # noqa: BLE001 — her hata sınıflanıp panele döner

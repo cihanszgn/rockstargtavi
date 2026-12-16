@@ -14,6 +14,7 @@ BEKLEME_SN bekler, olmazsa bu tur atlanır ("0 yeni klip onay bekliyor"; sonraki
 Log: C:\\Cihan.Ai\\.scratch\\yayin-klip\\gunluk\\klip-YYYY-MM-DD.log, son satır "N yeni klip onay bekliyor"."""
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import pathlib
@@ -25,6 +26,7 @@ import time
 KOK = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(KOK / "tools"))
 import klip_kilit as kk  # noqa: E402
+import uyanik_tut  # noqa: E402
 
 GUNLUK = pathlib.Path(r"C:\Cihan.Ai\.scratch\yayin-klip\gunluk")
 CALISMA = pathlib.Path(r"C:\Cihan.Ai\.scratch\yayin-klip")
@@ -156,7 +158,10 @@ def main(argv=None) -> int:
     kuru = ap.parse_args([] if argv is None else argv).kuru
     log = Gunluk(GUNLUK / f"klip-{time.strftime('%Y-%m-%d')}.log")
     toplam, hatali = 0, 0
+    uyku = contextlib.ExitStack()
     try:
+        if not kuru:  # tur sürerken bilgisayar boşta uykuya geçmesin; tur bitince (hata olsa da) bırakılır
+            uyku.enter_context(uyanik_tut.uyanik("Komixi günlük klip üretimi", gunluk=log.yaz))
         log.yaz("Klip çıkarma turu başladı")
         try:
             adlar = yayincilar()
@@ -208,6 +213,7 @@ def main(argv=None) -> int:
         log.yaz(f"{toplam} yeni klip onay bekliyor")
         return 1 if hatali else 0
     finally:
+        uyku.close()
         log.kapat()
 
 

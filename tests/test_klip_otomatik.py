@@ -117,6 +117,45 @@ class Otomatik(unittest.TestCase):
             self.assertEqual(ko.main(), 1)
         self.assertTrue(self.log_son()[-1].endswith("1 yeni klip onay bekliyor"))
 
+    def _sahte_guc(self):
+        olay = []
+
+        class Api:
+            def olustur(self, neden):
+                olay.append(("al", neden))
+                return 5
+
+            def ayarla(self, h):
+                pass
+
+            def temizle(self, h):
+                olay.append(("birak", h))
+
+            def kapat(self, h):
+                pass
+        mock.patch.object(ko.uyanik_tut, "varsayilan_api", lambda: Api()).start()
+        return olay
+
+    def test_tur_suresince_uyku_engellenir_sonda_birakilir(self):
+        olay = self._sahte_guc()
+        sirada = []
+        with mock.patch.object(ko, "yayinci_calistir", lambda ad, log: sirada.append(list(olay)) or 0):
+            self.assertEqual(ko.main(), 0)
+        self.assertEqual(sirada[0], [("al", "Komixi günlük klip üretimi")])   # iş sürerken istek açık
+        self.assertEqual(olay[-1], ("birak", 5))
+
+    def test_tur_patlasa_da_uyku_engeli_birakilir(self):
+        olay = self._sahte_guc()
+        with mock.patch.object(ko, "sirala_doner", side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                ko.main()
+        self.assertEqual(olay, [("al", "Komixi günlük klip üretimi"), ("birak", 5)])
+
+    def test_kuru_turda_uyku_engellenmez(self):
+        olay = self._sahte_guc()
+        self.assertEqual(ko.main(["--kuru"]), 0)
+        self.assertEqual(olay, [])
+
 
 if __name__ == "__main__":
     unittest.main()
