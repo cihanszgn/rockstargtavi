@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"5d02e2701994",
+"a38da3dfaa3e",
 "2026-12-16"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"ad6e46245db9",
+"a2891c11731c",
 "2026-12-16"
 ],
 "de/spiele/apex-legends.html": [
@@ -224,8 +224,8 @@
 "2026-11-16"
 ],
 "de/spiele/marathon.html": [
-"6e248baa6b3e",
-"2026-12-10"
+"8786c5855603",
+"2026-12-16"
 ],
 "de/spiele/marvel-rivals.html": [
 "4ebc92792521",
@@ -331,6 +331,10 @@
 "7d121d2bb74b",
 "2026-11-22"
 ],
+"de/thema/bungie.html": [
+"a8f873209af5",
+"2026-12-16"
+],
 "de/thema/cdprojektred.html": [
 "65d83cf82a1e",
 "2026-12-16"
@@ -372,12 +376,12 @@
 "2026-12-13"
 ],
 "de/thema/guncelleme.html": [
-"629fc12a2091",
+"3fb5c05cf9cc",
 "2026-12-16"
 ],
 "de/thema/marathon.html": [
-"790049d8f7dc",
-"2026-12-13"
+"53e8a06a53e2",
+"2026-12-16"
 ],
 "de/thema/mobil.html": [
 "e9e9ef496193",
@@ -436,7 +440,7 @@
 "2026-12-15"
 ],
 "de/thema/steam.html": [
-"d4887cf9e057",
+"8b8f37dde24e",
 "2026-12-16"
 ],
 "de/thema/steamawards.html": [
@@ -460,11 +464,11 @@
 "2026-12-15"
 ],
 "de/thema/tur-cikis.html": [
-"3a2f6d3e621b",
-"2026-12-15"
+"b4fe1a262b77",
+"2026-12-16"
 ],
 "de/thema/tur-guncelleme.html": [
-"a71d772f747d",
+"c0b8dba8b2d2",
 "2026-12-16"
 ],
 "de/thema/tur-haber.html": [
@@ -476,8 +480,8 @@
 "2026-12-15"
 ],
 "de/thema/tur-ucretsiz.html": [
-"d7c23160c614",
-"2026-11-30"
+"4597ac3387e9",
+"2026-12-16"
 ],
 "de/thema/unruledgames.html": [
 "60f6ecea1198",
@@ -504,8 +508,8 @@
 "2026-11-22"
 ],
 "de/thema/xbox.html": [
-"1c0182f77927",
-"2026-12-15"
+"6f500207a268",
+"2026-12-16"
 ],
 "de/thema/xboxgamepass.html": [
 "59841f0dfcdd",
@@ -552,7 +556,7 @@
 "2026-12-16"
 ],
 "en/game-news.html": [
-"da0a159c503f",
+"8a465538774f",
 "2026-12-16"
 ],
 "en/game/apex-legends.html": [
@@ -656,8 +660,8 @@
 "2026-11-16"
 ],
 "en/game/marathon.html": [
-"d64640ca9e00",
-"2026-12-10"
+"0eee9d1cfd0e",
+"2026-12-16"
 ],
 "en/game/marvel-rivals.html": [
 "add1158a4de8",
@@ -824,7 +828,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"1046cea32b27",
+"f7803f1be0b2",
 "2026-12-16"
 ],
 "en/languages.html": [
@@ -867,6 +871,10 @@
 "a16720c7e996",
 "2026-11-22"
 ],
+"en/tag/bungie.html": [
+"ab99f6036e09",
+"2026-12-16"
+],
 "en/tag/cdprojektred.html": [
 "45287a7d1b17",
 "2026-12-16"
@@ -908,12 +916,12 @@
 "2026-12-13"
 ],
 "en/tag/guncelleme.html": [
-"effdb5d0dbe7",
+"9d9dd1406044",
 "2026-12-16"
 ],
 "en/tag/marathon.html": [
-"7ed9b9053e7f",
-"2026-12-13"
+"0407c74c53f9",
+"2026-12-16"
 ],
 "en/tag/mobil.html": [
 "e02d11a5cce3",
@@ -972,7 +980,7 @@
 "2026-12-15"
 ],
 "en/tag/steam.html": [
-"2ba4093ed098",
+"a5711917da8a",
 "2026-12-16"
 ],
 "en/tag/steamawards.html": [
@@ -996,11 +1004,11 @@
 "2026-12-15"
 ],
 "en/tag/tur-cikis.html": [
-"e2daa95a359d",
-"2026-12-15"
+"4b4c3a3c3513",
+"2026-12-16"
 ],
 "en/tag/tur-guncelleme.html": [
-"6c94b7f58dbe",
+"c6c62a616b63",
 "2026-12-16"
 ],
 "en/tag/tur-haber.html": [
@@ -1012,8 +1020,8 @@
 "2026-12-15"
 ],
 "en/tag/tur-ucretsiz.html": [
-"d5bba57e7188",
-"2026-11-30"
+"48d4391a8774",
+"2026-12-16"
 ],
 "en/tag/unruledgames.html": [
 "d95e559ca807",
@@ -1040,8 +1048,8 @@
 "2026-11-22"
 ],
 "en/tag/xbox.html": [
-"c16c94aaf983",
-"2026-12-15"
+"c784c809bfde",
+"2026-12-16"
 ],
 "en/tag/xboxgamepass.html": [
 "4e4b2d140819",
@@ -1152,7 +1160,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"698312829ca9",
+"d681a05f834c",
 "2026-12-16"
 ],
 "es/juego/apex-legends.html": [
@@ -1256,8 +1264,8 @@
 "2026-11-16"
 ],
 "es/juego/marathon.html": [
-"1dd2bd44f3ce",
-"2026-12-10"
+"67c6d5972dfa",
+"2026-12-16"
 ],
 "es/juego/marvel-rivals.html": [
 "4b7e33627c62",
@@ -1356,7 +1364,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"c734081afbf8",
+"86e4793c41e7",
 "2026-12-16"
 ],
 "es/ofertas.html": [
@@ -1390,6 +1398,10 @@
 "es/tema/blizzard.html": [
 "db2fea07b9c2",
 "2026-11-22"
+],
+"es/tema/bungie.html": [
+"a2fc999d60f1",
+"2026-12-16"
 ],
 "es/tema/cdprojektred.html": [
 "0d1983eb0124",
@@ -1432,12 +1444,12 @@
 "2026-12-13"
 ],
 "es/tema/guncelleme.html": [
-"f63225782e2a",
+"c89aa7c4212c",
 "2026-12-16"
 ],
 "es/tema/marathon.html": [
-"738e40183de8",
-"2026-12-13"
+"41e9e17f9fbd",
+"2026-12-16"
 ],
 "es/tema/mobil.html": [
 "54fd7953e61f",
@@ -1496,7 +1508,7 @@
 "2026-12-15"
 ],
 "es/tema/steam.html": [
-"55b661aa75a7",
+"0fa103d94dd6",
 "2026-12-16"
 ],
 "es/tema/steamawards.html": [
@@ -1520,11 +1532,11 @@
 "2026-12-15"
 ],
 "es/tema/tur-cikis.html": [
-"b2d3f7d31991",
-"2026-12-15"
+"bc000308c436",
+"2026-12-16"
 ],
 "es/tema/tur-guncelleme.html": [
-"edcc119a737b",
+"0b6119c82922",
 "2026-12-16"
 ],
 "es/tema/tur-haber.html": [
@@ -1536,8 +1548,8 @@
 "2026-12-15"
 ],
 "es/tema/tur-ucretsiz.html": [
-"8b24d0359df2",
-"2026-11-30"
+"abdf7ce4bfdf",
+"2026-12-16"
 ],
 "es/tema/unruledgames.html": [
 "8e38648a3d12",
@@ -1564,8 +1576,8 @@
 "2026-11-22"
 ],
 "es/tema/xbox.html": [
-"8ca604d1d9ce",
-"2026-12-15"
+"2374594d0b87",
+"2026-12-16"
 ],
 "es/tema/xboxgamepass.html": [
 "a8347040140c",
@@ -1602,6 +1614,10 @@
 "etiket/blizzard.html": [
 "24c5c4830620",
 "2026-11-22"
+],
+"etiket/bungie.html": [
+"f32a6898ab84",
+"2026-12-16"
 ],
 "etiket/cdprojektred.html": [
 "e60a6f747014",
@@ -1644,12 +1660,12 @@
 "2026-12-13"
 ],
 "etiket/guncelleme.html": [
-"ad49d5f9961c",
+"2983b301b3e7",
 "2026-12-16"
 ],
 "etiket/marathon.html": [
-"8b13330f97b9",
-"2026-12-13"
+"c589d3658093",
+"2026-12-16"
 ],
 "etiket/mobil.html": [
 "8ac84480ad43",
@@ -1708,7 +1724,7 @@
 "2026-12-15"
 ],
 "etiket/steam.html": [
-"79fa560d068c",
+"7c9a2b279085",
 "2026-12-16"
 ],
 "etiket/steamawards.html": [
@@ -1732,11 +1748,11 @@
 "2026-12-15"
 ],
 "etiket/tur-cikis.html": [
-"bdd2421da307",
-"2026-12-15"
+"a86dea4c4a1c",
+"2026-12-16"
 ],
 "etiket/tur-guncelleme.html": [
-"54ff68c60d97",
+"5e64c707aa4e",
 "2026-12-16"
 ],
 "etiket/tur-haber.html": [
@@ -1748,8 +1764,8 @@
 "2026-12-15"
 ],
 "etiket/tur-ucretsiz.html": [
-"aae497528892",
-"2026-11-30"
+"7fedce9aa1d1",
+"2026-12-16"
 ],
 "etiket/unruledgames.html": [
 "347cd59a1cdc",
@@ -1776,8 +1792,8 @@
 "2026-11-22"
 ],
 "etiket/xbox.html": [
-"fb3433f4e46d",
-"2026-12-15"
+"3b944be6d9bf",
+"2026-12-16"
 ],
 "etiket/xboxgamepass.html": [
 "74597711f5f7",
@@ -1804,7 +1820,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"5e2907a51c06",
+"901b5ee9672b",
 "2026-12-16"
 ],
 "fr/calendrier-sorties.html": [
@@ -1892,7 +1908,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"a80c39b59b6f",
+"aadb00b6f9a2",
 "2026-12-16"
 ],
 "fr/jeu/apex-legends.html": [
@@ -1996,8 +2012,8 @@
 "2026-11-16"
 ],
 "fr/jeu/marathon.html": [
-"808d6debefe8",
-"2026-12-10"
+"2b268a9e9a6f",
+"2026-12-16"
 ],
 "fr/jeu/marvel-rivals.html": [
 "d722ffc4bf61",
@@ -2127,6 +2143,10 @@
 "4b955e20ca0c",
 "2026-11-22"
 ],
+"fr/sujet/bungie.html": [
+"3acd774cc755",
+"2026-12-16"
+],
 "fr/sujet/cdprojektred.html": [
 "86e4d9c6ec88",
 "2026-12-16"
@@ -2168,12 +2188,12 @@
 "2026-12-13"
 ],
 "fr/sujet/guncelleme.html": [
-"9c2780354500",
+"5b4323e0ae56",
 "2026-12-16"
 ],
 "fr/sujet/marathon.html": [
-"dcea8461d067",
-"2026-12-13"
+"2613a4bab0a8",
+"2026-12-16"
 ],
 "fr/sujet/mobil.html": [
 "8ad2523639dc",
@@ -2232,7 +2252,7 @@
 "2026-12-15"
 ],
 "fr/sujet/steam.html": [
-"05a6e3d9a144",
+"af413bf1d237",
 "2026-12-16"
 ],
 "fr/sujet/steamawards.html": [
@@ -2256,11 +2276,11 @@
 "2026-12-15"
 ],
 "fr/sujet/tur-cikis.html": [
-"2ec67cfe7584",
-"2026-12-15"
+"5bf2e28801e1",
+"2026-12-16"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"4aa7b1e65d20",
+"c5f74fc4ca9d",
 "2026-12-16"
 ],
 "fr/sujet/tur-haber.html": [
@@ -2272,8 +2292,8 @@
 "2026-12-15"
 ],
 "fr/sujet/tur-ucretsiz.html": [
-"d64e4e9637dc",
-"2026-11-30"
+"30fa2a9917e2",
+"2026-12-16"
 ],
 "fr/sujet/unruledgames.html": [
 "9d988aca42cb",
@@ -2300,8 +2320,8 @@
 "2026-11-22"
 ],
 "fr/sujet/xbox.html": [
-"10b611789f03",
-"2026-12-15"
+"6b95c6a50993",
+"2026-12-16"
 ],
 "fr/sujet/xboxgamepass.html": [
 "47cf26c3d4a8",
@@ -2360,7 +2380,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"7a7d86f66958",
+"089dec2d557a",
 "2026-12-16"
 ],
 "indirimler.html": [
@@ -2380,7 +2400,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"4304cfa612ae",
+"07fde4255c29",
 "2026-12-16"
 ],
 "nl/games/apex-legends.html": [
@@ -2484,8 +2504,8 @@
 "2026-11-16"
 ],
 "nl/games/marathon.html": [
-"486be252b864",
-"2026-12-10"
+"25d72531eb39",
+"2026-12-16"
 ],
 "nl/games/marvel-rivals.html": [
 "a43c7c200f4f",
@@ -2656,7 +2676,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"9425bbe91603",
+"767f49479c89",
 "2026-12-16"
 ],
 "nl/nieuws.html": [
@@ -2678,6 +2698,10 @@
 "nl/onderwerp/blizzard.html": [
 "8346c0ce643d",
 "2026-11-22"
+],
+"nl/onderwerp/bungie.html": [
+"2283ca390c2a",
+"2026-12-16"
 ],
 "nl/onderwerp/cdprojektred.html": [
 "5e4e5dbc6e60",
@@ -2720,12 +2744,12 @@
 "2026-12-13"
 ],
 "nl/onderwerp/guncelleme.html": [
-"127fceb9d998",
+"f2b80b2e0058",
 "2026-12-16"
 ],
 "nl/onderwerp/marathon.html": [
-"1dcfa31367f1",
-"2026-12-13"
+"7a9ab4c30c4f",
+"2026-12-16"
 ],
 "nl/onderwerp/mobil.html": [
 "e6f9bd1fd56c",
@@ -2784,7 +2808,7 @@
 "2026-12-15"
 ],
 "nl/onderwerp/steam.html": [
-"85357d73c659",
+"8882ed244997",
 "2026-12-16"
 ],
 "nl/onderwerp/steamawards.html": [
@@ -2808,11 +2832,11 @@
 "2026-12-15"
 ],
 "nl/onderwerp/tur-cikis.html": [
-"8469ff4f023c",
-"2026-12-15"
+"b58f14c26d3c",
+"2026-12-16"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"f5b582f49664",
+"a25f2258df06",
 "2026-12-16"
 ],
 "nl/onderwerp/tur-haber.html": [
@@ -2824,8 +2848,8 @@
 "2026-12-15"
 ],
 "nl/onderwerp/tur-ucretsiz.html": [
-"6d9df54b01eb",
-"2026-11-30"
+"7354337746a7",
+"2026-12-16"
 ],
 "nl/onderwerp/unruledgames.html": [
 "f9ce9b6b0a6b",
@@ -2852,8 +2876,8 @@
 "2026-11-22"
 ],
 "nl/onderwerp/xbox.html": [
-"9adb8f22b50d",
-"2026-12-15"
+"6dc7764b00d8",
+"2026-12-16"
 ],
 "nl/onderwerp/xboxgamepass.html": [
 "5ee26672cf9f",
@@ -2896,7 +2920,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"b71d4b525052",
+"43034d41770c",
 "2026-12-16"
 ],
 "oyun/apex-legends.html": [
@@ -3000,8 +3024,8 @@
 "2026-11-16"
 ],
 "oyun/marathon.html": [
-"f64be5e0d313",
-"2026-12-10"
+"73f774420c07",
+"2026-12-16"
 ],
 "oyun/marvel-rivals.html": [
 "52dea1cbd6f2",
@@ -3287,6 +3311,10 @@
 "e26a8b950e65",
 "2026-11-22"
 ],
+"zh/huati/bungie.html": [
+"beb9b86bc201",
+"2026-12-16"
+],
 "zh/huati/cdprojektred.html": [
 "a3ed267011dd",
 "2026-12-16"
@@ -3328,12 +3356,12 @@
 "2026-12-13"
 ],
 "zh/huati/guncelleme.html": [
-"65d82ff14bdc",
+"cbba959379e4",
 "2026-12-16"
 ],
 "zh/huati/marathon.html": [
-"f73f5eba6a26",
-"2026-12-13"
+"349ab14de337",
+"2026-12-16"
 ],
 "zh/huati/mobil.html": [
 "84f369c2908f",
@@ -3392,7 +3420,7 @@
 "2026-12-15"
 ],
 "zh/huati/steam.html": [
-"fb6a83305fb1",
+"8c8af61e197e",
 "2026-12-16"
 ],
 "zh/huati/steamawards.html": [
@@ -3416,11 +3444,11 @@
 "2026-12-15"
 ],
 "zh/huati/tur-cikis.html": [
-"1426035c7222",
-"2026-12-15"
+"fc2392c6b0f8",
+"2026-12-16"
 ],
 "zh/huati/tur-guncelleme.html": [
-"b6b9b4fadd90",
+"0c18b97cfaf3",
 "2026-12-16"
 ],
 "zh/huati/tur-haber.html": [
@@ -3432,8 +3460,8 @@
 "2026-12-15"
 ],
 "zh/huati/tur-ucretsiz.html": [
-"94f704bbf950",
-"2026-11-30"
+"3e71aac292dd",
+"2026-12-16"
 ],
 "zh/huati/unruledgames.html": [
 "7e9d96b54285",
@@ -3460,8 +3488,8 @@
 "2026-11-22"
 ],
 "zh/huati/xbox.html": [
-"2e9e3e3bcda6",
-"2026-12-15"
+"a00b65bf7b7a",
+"2026-12-16"
 ],
 "zh/huati/xboxgamepass.html": [
 "f74bb41b127a",
@@ -3484,7 +3512,7 @@
 "2026-12-15"
 ],
 "zh/index.html": [
-"463c6e21bc96",
+"d9a0401b393d",
 "2026-12-16"
 ],
 "zh/laiyuan.html": [
@@ -3508,7 +3536,7 @@
 "2026-12-16"
 ],
 "zh/youxi-xinwen.html": [
-"efca41479e01",
+"3fcb11c9b122",
 "2026-12-16"
 ],
 "zh/youxi/apex-legends.html": [
@@ -3612,8 +3640,8 @@
 "2026-11-16"
 ],
 "zh/youxi/marathon.html": [
-"1b8db26a6cbb",
-"2026-12-10"
+"d0ccd23bbada",
+"2026-12-16"
 ],
 "zh/youxi/marvel-rivals.html": [
 "98996d31e446",

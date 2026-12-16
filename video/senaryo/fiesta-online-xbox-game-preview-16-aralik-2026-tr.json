@@ -1,0 +1,117 @@
+{
+ "id": "fiesta-online-xbox-game-preview-16-aralik-2026",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Fiesta Online XBOX Game Preview'da çıktı. Konsol macerası başladı.",
+   "veri": {
+    "ust_etiket": "GÜNCELLEME",
+    "baslik": "Fiesta Online XBOX'ta",
+    "vurgu": [
+     "Fiesta Online",
+     "XBOX"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "YENİ PLATFORM",
+    "alt": "Fiesta Online XBOX Game Preview'da"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Xbox Wire, 16 Aralık'ta çıkışı duyurdu.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Xbox Wire",
+    "alinti": "Fiesta Online is now available on XBOX through XBOX Game Preview."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "KAYNAK",
+    "alt": "Xbox Wire duyurusu"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Fighter, Cleric, Archer, Mage ve Trickster sınıfları mevcut. 4K çözünürlük desteği var.",
+   "veri": {
+    "baslik": "DETAYLAR",
+    "maddeler": [
+     {
+      "metin": "Fighter, Cleric, Archer, Mage ve Trickster sınıfları"
+     },
+     {
+      "metin": "4K çözünürlük desteği"
+     },
+     {
+      "metin": "XBOX Game Preview sürümü"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "OYUN İÇERİĞİ",
+    "alt": "Sınıflar ve teknik özellikler"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Oyun XBOX konsollarında oynanabilir.",
+   "veri": {
+    "baslik": "PLATFORM",
+    "platformlar": [
+     "XBOX"
+    ],
+    "sayilar": [
+     {
+      "deger": "4K",
+      "etiket": "Çözünürlük"
+     }
+    ],
+    "not": "XBOX Game Preview"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "XBOX",
+    "alt": "Konsol sürümü"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "İlk gün alır mısın, indirimi mi beklersin? Tamamı sitemizde, Control A Game'de.",
+   "veri": {
+    "cagri": "Yorumlarınızı bekliyoruz",
+    "alt": "Tamamı sitemizde, Control A Game'de."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "DETAYLI HABER",
+    "alt": "Control A Game"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
