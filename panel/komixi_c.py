@@ -733,7 +733,70 @@ def _kutuphane_sayfasi(request: Request):
         "silme_sayi": len(silme), "isler": [_is_ozeti(i) for i in m.isler(adet=8)], **_ortak(request)})
 
 
-def _klip_sayfasi(request: Request, kimlik: str, hatalar: list | None = None, form: dict | None = None, durum: int = 200):
+ACIK_IS = ("bekliyor", "calisiyor")
+
+
+def _acik_isler(m, kimlik: str, turler: tuple) -> list[dict]:
+    return [i for i in m.isler(kimlik, 60) if i["tur"] in turler and i["durum"] in ACIK_IS]   # en yeni önce
+
+
+def etkin_metin(m, o: dict) -> dict:
+    """Formda gösterilen metin: sırada bekleyen son metin kaydı varsa o (henüz kütüphaneye yansımadı), yoksa klibinki."""
+    j = next(iter(_acik_isler(m, o["kimlik"], ("metin_kaydet",))), None)
+    if j:
+        v = j.get("veri") or {}
+        return {"baslik": v.get("baslik", ""), "aciklama": v.get("aciklama", ""),
+                "etiketler": str(v.get("etiketler") or "").split()}
+    return {"baslik": o.get("baslik", ""), "aciklama": o.get("aciklama", ""), "etiketler": list(o.get("etiketler") or [])}
+
+
+def metin_rev(m, o: dict) -> str:
+    return metin_ozeti(etkin_metin(m, o))[:16]
+
+
+def yazi_rev(m, o: dict) -> str:
+    """Yazı formunun dayandığı sürüm: video imzası + yazı ayarı + sıradaki basım/sürüm dönüşü işleri."""
+    acik = sorted(i["id"] for i in _acik_isler(m, o["kimlik"], ("yeniden_isle", "surum_geri")))
+    kanon = json.dumps({"imza": o.get("imza"), "yazi": o.get("yazi"), "acik": acik}, ensure_ascii=False, sort_keys=True,
+                       default=str)
+    return hashlib.sha256(kanon.encode("utf-8")).hexdigest()[:16]
+
+
+def _kirp(x, n: int = 300) -> str:
+    x = str(x or "")
+    return x if len(x) <= n else x[:n - 1] + "…"
+
+
+def _metin_catismasi(m, o: dict, form) -> dict:
+    e = etkin_metin(m, o)
+    return {"mesaj": "Bu metin sen sayfayı açtıktan sonra değişti (başka bir sekmeden, telefondan ya da bilgisayardan). "
+                     "Senin yazdığın kaydedilmedi ve aşağıdaki formda duruyor. İkisini karşılaştır; yine de seninki "
+                     "olsun istiyorsan “Metni kaydet”e yeniden bas.",
+            "satirlar": [{"ad": "Başlık", "simdiki": e["baslik"], "senin": str(form.get("baslik") or "")},
+                         {"ad": "Açıklama", "simdiki": _kirp(e["aciklama"]), "senin": _kirp(form.get("aciklama"))},
+                         {"ad": "Etiketler", "simdiki": " ".join(e["etiketler"]), "senin": str(form.get("etiketler") or "")}]}
+
+
+def _yazi_catismasi(m, o: dict, form) -> dict:
+    j = next(iter(_acik_isler(m, o["kimlik"], ("yeniden_isle", "surum_geri"))), None)
+    y = dict(o.get("yazi") or {})
+    if j and j["tur"] == "yeniden_isle":
+        y.update(((j.get("veri") or {}).get("istek") or {}))
+    sira = " Sırada bekleyen bir basım ya da sürüm dönüşü var; o bitince klip yine değişecek." if j else ""
+
+    def zaman(a, b):
+        return f"{a if a not in (None, '') else '—'} – {b if b not in (None, '') else '—'} sn"
+    return {"mesaj": "Bu klibin yazısı ya da videosu sen sayfayı açtıktan sonra değişti." + sira + " Senin ayarların "
+                     "kaydedilmedi ve aşağıdaki formda duruyor. Karşılaştır; yine de basmak istiyorsan “Yeni sürümü "
+                     "bas”a yeniden bas.",
+            "satirlar": [{"ad": "Yazı", "simdiki": y.get("metin") or "—", "senin": str(form.get("metin") or "—")},
+                         {"ad": "Stil", "simdiki": y.get("stil") or "—", "senin": str(form.get("stil") or "Klibin şimdiki stili")},
+                         {"ad": "Zaman", "simdiki": zaman(y.get("bas_sn"), y.get("bit_sn")),
+                          "senin": zaman(form.get("bas_sn"), form.get("bit_sn"))}]}
+
+
+def _klip_sayfasi(request: Request, kimlik: str, hatalar: list | None = None, form: dict | None = None, durum: int = 200,
+                  catisma: dict | None = None):
     from . import app as A
     p, m = request.app.state.panel, merkez(request.app)
     o = m.oge(kimlik)
@@ -753,6 +816,7 @@ def _klip_sayfasi(request: Request, kimlik: str, hatalar: list | None = None, fo
         "aktif": "komixi", "bolum": "kutuphane", "o": o, "pay": pay, "isler": isler, "son_kare": son_kare,
         "acik_is": acik_is, "kilitli": kilitli, "stiller": _stil_belgesi(p)["stiller"], "hatalar": hatalar or [],
         "form": form or {}, "DURUM_AD": DURUM_AD, "simdi_tr": datetime.now(TR).strftime("%Y-%m-%dT%H:%M"),
+        "mt": etkin_metin(m, o), "metin_rev": metin_rev(m, o), "yazi_rev": yazi_rev(m, o), "catisma": catisma,
         **_ortak(request)}, durum)
 
 
@@ -794,6 +858,12 @@ async def klip_islem(request: Request):
     degistiren = islem in ("metin", "yeniden_isle", "surum_geri", "kaldir")
     if degistiren and (o.get("durum") == "yayinda" or (pay and not pay["bitti"])):
         return yazma._yonlendir(_geri(kimlik), {"mesaj": "Bu klip yayında ya da paylaşım sırasında; değiştirilemez."})
+    # Bayat form: sayfa açıldıktan sonra metin/yazı değiştiyse (başka sekme, telefon, bilgisayar) eskisi yazılmaz;
+    # iki sürüm yan yana gösterilir, kullanıcının yazdığı formda kalır.
+    if islem == "metin" and str(form.get("metin_rev") or "") != metin_rev(m, o):
+        return await run_in_threadpool(_klip_sayfasi, request, kimlik, None, dict(form), 409, _metin_catismasi(m, o, form))
+    if islem == "yeniden_isle" and str(form.get("yazi_rev") or "") != yazi_rev(m, o):
+        return await run_in_threadpool(_klip_sayfasi, request, kimlik, None, dict(form), 409, _yazi_catismasi(m, o, form))
     veri: dict = {"oge": kimlik, "goreli": o.get("goreli"), "imza": o.get("imza")}
     if islem in ("metin", "kaldir", "kurtar", "geri_getir") and o.get("duz_imza"):
         veri["duz_imza"] = o["duz_imza"]   # yalnız düzenleme dosyasına yazan iş: yeniden basma çakışma sayılmaz

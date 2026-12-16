@@ -24,6 +24,19 @@
 </div>
 {{ islem_bandi(islem, uyari, commit_bag) }}
 {{ yazma_uyarisi(yazma_acik, yazma_neden) }}
+{% if catisma %}
+<section class="hata-kutu" role="alert" aria-labelledby="catisma-baslik">{{ simge("uyari") }}<div>
+  <b id="catisma-baslik">Kaydedilmedi: bu arada değişti</b>
+  <p>{{ catisma.mesaj }}</p>
+  <table class="tablo yigin fark-tablo">
+    <thead><tr><th scope="col">Ne</th><th scope="col">Şimdiki kayıt</th><th scope="col">Senin yazdığın</th></tr></thead>
+    <tbody>
+    {% for s in catisma.satirlar %}
+      <tr><td class="genis"><b>{{ s.ad }}</b></td><td data-ad="Şimdiki kayıt"><span class="eski">{{ s.simdiki or "—" }}</span></td><td data-ad="Senin yazdığın"><span class="yeni">{{ s.senin or "—" }}</span></td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div></section>
+{% endif %}
 {% if hatalar %}
 <div class="hata-kutu" role="alert">{{ simge("carpi") }}<div><b>Kaydedilmedi, şunları düzelt:</b>
   <ul class="hata-liste">{% for h in hatalar %}<li>{{ h }}</li>{% endfor %}</ul></div></div>
@@ -125,16 +138,16 @@
       <h2 id="metin-baslik">Başlık, açıklama, etiketler</h2>
       <p class="ara-bilgi">YouTube'da görünen yazılar. Videoya dokunmaz. {% if o.elle_metin %}Bu metin elle düzenlenmiş.{% endif %}</p>
       <form method="post" action="/komixi/klip/{{ o.kimlik }}/islem" class="form">
-        <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="islem" value="metin">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="islem" value="metin"><input type="hidden" name="metin_rev" value="{{ metin_rev }}">
         <label>Başlık
-          <input type="text" name="baslik" value="{{ form.baslik if form.baslik is defined else o.baslik }}" maxlength="100" required{% if not degisebilir %} disabled{% endif %}>
+          <input type="text" name="baslik" value="{{ form.baslik if form.baslik is defined else mt.baslik }}" maxlength="100" required{% if not degisebilir %} disabled{% endif %}>
         </label>
         <span class="ipucu">En çok 100 karakter.</span>
         <label>Açıklama
-          <textarea name="aciklama" rows="5" maxlength="4500"{% if not degisebilir %} disabled{% endif %}>{{ form.aciklama if form.aciklama is defined else o.aciklama }}</textarea>
+          <textarea name="aciklama" rows="5" maxlength="4500"{% if not degisebilir %} disabled{% endif %}>{{ form.aciklama if form.aciklama is defined else mt.aciklama }}</textarea>
         </label>
         <label>Etiketler
-          <input type="text" name="etiketler" value="{{ form.etiketler if form.etiketler is defined else o.etiketler|join(' ') }}" maxlength="500"{% if not degisebilir %} disabled{% endif %}>
+          <input type="text" name="etiketler" value="{{ form.etiketler if form.etiketler is defined else mt.etiketler|join(' ') }}" maxlength="500"{% if not degisebilir %} disabled{% endif %}>
         </label>
         <span class="ipucu">Boşlukla ayır, örnek: #Eray #Komixsi. Küfür ve yasaklı kelime denetimi kayıtta yapılır.</span>
         <div class="form-alt"><button type="submit" class="dugme"{% if not degisebilir %} disabled{% endif %}>{{ simge("kaydet") }}Metni kaydet</button></div>
@@ -150,7 +163,7 @@
       {% set y = o.yazi or {} %}
       <p class="ara-bilgi">Yazı yazısız kesimin üstüne yeniden basılır ve yeni bir dosya olur; eski sürüm aşağıda durur. Ses değişmez.</p>
       <form method="post" action="/komixi/klip/{{ o.kimlik }}/islem" class="form yazi-formu">
-        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="yazi_rev" value="{{ yazi_rev }}">
         <label>Yazı
           <input type="text" name="metin" value="{{ form.metin if form.metin is defined else y.metin }}" maxlength="45"{% if not degisebilir %} disabled{% endif %}>
         </label>

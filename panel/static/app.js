@@ -43,7 +43,58 @@
     var btn = form.querySelector("button[type=submit]");
     if (btn) setTimeout(function () { btn.disabled = true; btn.setAttribute("aria-busy", "true"); }, 0);
   });
+  // Kaydedilmemiş yazı: düzenlenebilir her POST formunda alan ilk değerinden farklıysa form "kirli" sayılır.
+  // Kirli sayfa kendiliğinden yenilenmez; sayfadan ayrılırken tarayıcı sorar. Gönderilen form artık kirli değildir.
+  var alanDegisti = function (el) {
+    if (el.type === "checkbox" || el.type === "radio") return el.checked !== el.defaultChecked;
+    if (el.tagName === "SELECT") {
+      return Array.prototype.some.call(el.options, function (o) { return o.selected !== o.defaultSelected; }) &&
+        !(el.selectedIndex === 0 && !Array.prototype.some.call(el.options, function (o) { return o.defaultSelected; }));
+    }
+    return el.value !== el.defaultValue;
+  };
+  var izlenen = function (form) {
+    return form && form.tagName === "FORM" && (form.method || "").toLowerCase() === "post" && !form.hasAttribute("data-otomatik-gonder");
+  };
+  var kirliHesapla = function (form) {
+    var kirli = Array.prototype.some.call(form.elements, function (el) {
+      return el.name && el.name !== "csrf" && el.type !== "hidden" && el.type !== "submit" && el.type !== "button" && alanDegisti(el);
+    });
+    if (kirli) form.setAttribute("data-kirli", "1"); else form.removeAttribute("data-kirli");
+  };
+  var izle = function (e) { var form = e.target && e.target.form; if (izlenen(form)) kirliHesapla(form); };
+  document.addEventListener("input", izle);
+  document.addEventListener("change", izle);
+  document.addEventListener("submit", function (e) {
+    if (!e.defaultPrevented && e.target && e.target.removeAttribute) e.target.removeAttribute("data-kirli");
+  });
+  var kaydedilmemis = function () { return !!document.querySelector("form[data-kirli], form [data-degisti]"); };
+  window.addEventListener("beforeunload", function (e) {
+    if (document.querySelector("form[data-kirli]")) { e.preventDefault(); e.returnValue = ""; }
+  });
   // Komixi: bilgisayarda bekleyen/çalışan işi yokla; bitince sayfayı yenile (iş sonucu sunucuda yazılı).
+  var kirliUyari = function () {
+    if (document.querySelector("[data-kirli-uyari]")) return;
+    var kutu = document.createElement("div");
+    kutu.className = "bilgi-kutu uyari-kutu";
+    kutu.setAttribute("role", "status");
+    kutu.setAttribute("data-kirli-uyari", "1");
+    var p = document.createElement("p");
+    p.textContent = "Bilgisayardaki iş bitti, ama kaydetmediğin yazı var; silinmesin diye sayfa yenilenmedi. Önce kaydet ya da vazgeç, sonra yenile.";
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "dugme ikincil"; btn.textContent = "Sayfayı yenile";
+    btn.addEventListener("click", function () {
+      if (!document.querySelector("form[data-kirli]") || window.confirm("Kaydetmediğin yazı silinecek. Yine de yenilensin mi?")) {
+        document.querySelectorAll("form[data-kirli]").forEach(function (f) { f.removeAttribute("data-kirli"); });
+        location.reload();
+      }
+    });
+    var ic = document.createElement("div");
+    ic.appendChild(p); ic.appendChild(btn);
+    kutu.appendChild(ic);
+    var yer = document.getElementById("icerik") || document.body;
+    yer.insertBefore(kutu, yer.firstChild);
+  };
   var bekleyen = document.querySelectorAll("[data-is]");
   if (bekleyen.length && window.fetch) {
     var kimlikler = [];
@@ -56,7 +107,8 @@
           .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
       })).then(function (sonuclar) {
         var bitti = sonuclar.some(function (s) { return s && (s.durum === "tamam" || s.durum === "hata" || s.durum === "iptal"); });
-        if (bitti && !document.querySelector("form [data-degisti]")) { location.reload(); return; }
+        if (bitti && !kaydedilmemis()) { location.reload(); return; }
+        if (bitti) { kirliUyari(); return; }
         if (tur < 120) setTimeout(yokla, tur < 20 ? 3000 : 10000);
       });
     };

@@ -61,6 +61,13 @@ def csrf_al(c, adres="/komixi/kutuphane"):
     return jeton(c.get(adres).text)
 
 
+def rev_al(c, kimlik, ad):
+    """Klip sayfasındaki formun gösterdiği sürüm (bayat form kaydı reddedilir, DA #8)."""
+    m = re.search(rf'name="{ad}" value="([0-9a-f]+)"', c.get(f"/komixi/klip/{kimlik}").text)
+    assert m, ad
+    return m.group(1)
+
+
 # ---------------------------------------------------------------- ajan yetkisi ve WebSocket
 def test_ajan_uclari_anahtarsiz_reddedilir(kortam):
     c, _, _ = kortam
@@ -316,13 +323,14 @@ def test_klip_islemleri_csrf_ve_dogrulama(kortam):
     esitle(c, oge("kl1"), oge("kl2", temiz=False, temiz_uretilebilir=True))
     assert c.post("/komixi/klip/kl1/islem", data={"islem": "kaldir"}).status_code == 403
     j = csrf_al(c)
-    r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "metin", "baslik": "", "aciklama": ""})
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "metin", "baslik": "", "aciklama": "",
+                                              "metin_rev": rev_al(c, "kl1", "metin_rev")})
     assert r.status_code == 400 and "Başlık 1–100" in r.text
     r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "yazi_onizle", "metin": "Türkçe ŞĞÜİÖÇ", "stil": "Z",
                                               "yazi_renk": "kırmızı"})
     assert r.status_code == 400
-    r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "yeniden_isle", "metin": "İyi oyun", "stil": "A"},
-               follow_redirects=False)
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "yeniden_isle", "metin": "İyi oyun", "stil": "A",
+                                              "yazi_rev": rev_al(c, "kl1", "yazi_rev")}, follow_redirects=False)
     assert r.status_code == 303
     isler = c.get("/api/komixi/ajan").json()["isler"]
     assert isler[0]["tur"] == "yeniden_isle"
@@ -344,8 +352,10 @@ def test_metin_ve_isaret_isleri_duzenleme_imzasini_tasir(kortam):
     giris(c)
     esitle(c, oge("kl1", duz_imza="d-kl1"))
     j = csrf_al(c)
-    c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "metin", "baslik": "Yeni 🎮 ĞÜŞİÖÇ", "aciklama": "x"})
-    c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "yeniden_isle", "metin": "İyi oyun", "stil": "A"})
+    c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "metin", "baslik": "Yeni 🎮 ĞÜŞİÖÇ", "aciklama": "x",
+                                           "metin_rev": rev_al(c, "kl1", "metin_rev")})
+    c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "yeniden_isle", "metin": "İyi oyun", "stil": "A",
+                                           "yazi_rev": rev_al(c, "kl1", "yazi_rev")})
     c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "kaldir"})
     app = c.app
     while not hasattr(app, "state"):                                       # güvenlik ara katmanının içindeki uygulama
@@ -690,3 +700,71 @@ def test_panel_arka_plani_uzlastirmayi_cagirir(monkeypatch):
     sahte = type("P", (), {})()
     A.Panel.hazirlik_uzlastir(sahte)   # hata paneli düşürmez
     assert cagri == [sahte]
+
+
+# ---------------------------------------------------------------- bayat form kaydı (DA #8)
+def _metin_isleri(c):
+    return [i for i in c.get("/api/komixi/ajan").json()["isler"] if i["tur"] == "metin_kaydet"]
+
+
+def test_bayat_metin_formu_eskiyi_yazmaz_karsilastirma_ve_yazilan_korunur(kortam):
+    c, _, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1"))
+    j = csrf_al(c)
+    eski_rev = rev_al(c, "kl1", "metin_rev")                    # telefon sayfayı açtı
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "metin", "baslik": "Bilgisayardan başlık",
+                                              "aciklama": "A", "metin_rev": eski_rev}, follow_redirects=False)
+    assert r.status_code == 303 and len(_metin_isleri(c)) == 1    # bilgisayardan kaydedildi (iş sırada)
+    sayfa = c.get("/komixi/klip/kl1").text
+    assert 'value="Bilgisayardan başlık"' in sayfa, "sırada bekleyen metin formda görünür"
+    # telefon eski sayfadan kaydediyor: reddedilir, iki metin yan yana, yazdığı formda durur
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "metin", "baslik": "Telefondan başlık",
+                                              "aciklama": "B", "etiketler": "#x", "metin_rev": eski_rev})
+    assert r.status_code == 409
+    assert "sen sayfayı açtıktan sonra değişti" in r.text
+    assert "Bilgisayardan başlık" in r.text and 'value="Telefondan başlık"' in r.text
+    assert len(_metin_isleri(c)) == 1, "bayat form iş açmaz"
+    # kullanıcı karşılaştırmayı görüp yine de kaydederse (sayfadaki yeni sürümle) kabul edilir
+    yeni_rev = re.search(r'name="metin_rev" value="([0-9a-f]+)"', r.text).group(1)
+    assert yeni_rev != eski_rev
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "metin", "baslik": "Telefondan başlık",
+                                              "aciklama": "B", "metin_rev": yeni_rev}, follow_redirects=False)
+    assert r.status_code == 303 and len(_metin_isleri(c)) == 2
+
+
+def test_surumsuz_metin_formu_reddedilir(kortam):
+    c, _, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1"))
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": csrf_al(c), "islem": "metin", "baslik": "X"})
+    assert r.status_code == 409 and not _metin_isleri(c)
+
+
+def test_kutuphane_metni_degisince_eski_form_bayat(kortam):
+    c, _, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1"))
+    j, eski_rev = csrf_al(c), rev_al(c, "kl1", "metin_rev")
+    esitle(c, oge("kl1", baslik="Bilgisayarda değişen başlık"))    # bilgisayar kütüphaneyi yeni metinle gönderdi
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "metin", "baslik": "Eski sayfadan",
+                                              "metin_rev": eski_rev})
+    assert r.status_code == 409 and "Bilgisayarda değişen başlık" in r.text
+
+
+def test_bayat_yazi_formu_yeni_surum_basmaz(kortam):
+    c, _, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1"))
+    j, eski_rev = csrf_al(c), rev_al(c, "kl1", "yazi_rev")
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "yeniden_isle", "metin": "Birinci", "stil": "A",
+                                              "yazi_rev": eski_rev}, follow_redirects=False)
+    assert r.status_code == 303
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "yeniden_isle", "metin": "İkinci", "stil": "A",
+                                              "yazi_rev": eski_rev})
+    assert r.status_code == 409 and 'value="İkinci"' in r.text
+    assert sum(1 for i in c.get("/api/komixi/ajan").json()["isler"] if i["tur"] == "yeniden_isle") == 1
+    # önizleme bayat formda da serbest (klibi değiştirmez)
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "yazi_onizle", "metin": "İkinci", "stil": "A",
+                                              "yazi_rev": eski_rev}, follow_redirects=False)
+    assert r.status_code == 303
