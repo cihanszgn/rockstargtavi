@@ -1,0 +1,7 @@
+[
+  {"id":"sade","ad":"Sade","aciklama":"Görüntüyü olduğu gibi bırakır.","varsayilan":false},
+  {"id":"nabiz","ad":"Nabız","aciklama":"Önemli anlarda görüntü hızla yakınlaşıp yumuşakça geri döner, ışık kısa parlar.","varsayilan":true},
+  {"id":"tepki","ad":"Tepki","aciklama":"Önemli anlarda görüntüyü kısa ve belirgin sarsar, kısa bir ışık vuruşu ekler.","varsayilan":false},
+  {"id":"isaret","ad":"İşaret","aciklama":"Önemli anlarda kenarlarda turkuaz bir çerçeve yanıp söner, görüntü kıpırdamaz.","varsayilan":false},
+  {"id":"gece","ad":"Gece","aciklama":"Koyu bölgeleri açar, gölgeleri serin ve ışıkları sıcak tutar, renkleri canlandırır.","varsayilan":false}
+]
