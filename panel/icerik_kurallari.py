@@ -33,12 +33,17 @@ def ozet(belge):
     return hashlib.sha256(json.dumps(belge, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
-def haberleri_uygula(haberler, belge):
+def haberleri_uygula(haberler, belge, atla=None):
+    """atla verilmezse dili kalmayan elle yazı hata verir (kayıt yolu).
+    Derleme yolu atla(kimlik, dil) verir: o tek yazı atlanır, hat durmaz."""
     sonuc = copy.deepcopy(haberler)
     for h in sonuc:
         for dil, metin in belge.get("haber", {}).get(h["id"], {}).items():
             if dil not in h.get("diller", {}):
-                raise ValueError("Elle yazılan haberin dili artık yok; yazıyı denetleyin.")
+                if atla is None:
+                    raise ValueError("Elle yazılan haberin dili artık yok; yazıyı denetleyin.")
+                atla(h["id"], dil)
+                continue
             h["diller"][dil].update(metin)
     return sonuc
 

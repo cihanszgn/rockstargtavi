@@ -8,8 +8,14 @@ if str(ROOT) not in sys.path:
 from panel import icerik_kurallari as K
 
 
+def _dil_yok_uyarisi(kimlik, dil):
+    print(f"UYARI: elle yazılan haber metni atlandı: {kimlik}/{dil} (haberde bu dil artık yok; "
+          "panelden yazıyı denetleyin).", file=sys.stderr, flush=True)
+
+
 def haberler(kok, veri):
-    return K.haberleri_uygula(veri, K.oku(kok, K.METIN))
+    # Derleme yolu: bayat tek yazı yüzünden bütün site/sosyal derlemesi düşmez.
+    return K.haberleri_uygula(veri, K.oku(kok, K.METIN), atla=_dil_yok_uyarisi)
 
 
 def senaryo(kok, kimlik, veri):
