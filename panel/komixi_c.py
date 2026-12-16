@@ -836,6 +836,25 @@ def _geri(kimlik: str) -> str:
 
 
 # ======================================================================= panel sayfaları
+def sonraki_yayin(p, oge: dict) -> dict:
+    """Aynı hattın kuru kuyruk hesabı; eski ya da bulunmayan saat uydurulmaz."""
+    s = getattr(p, "sira", None)
+    an = datetime.now(timezone.utc)
+    neden = "Önümüzdeki 24 saatin paylaşım sırasında yok."
+    if oge.get("youtube_url") or oge.get("durum") == "paylasildi":
+        neden = "YouTube'da paylaşılmış."
+    elif s is None or not s.zaman_hesap or s.hata:
+        neden = "Paylaşım sırası henüz hesaplanamadı."
+    elif an - s.zaman_hesap > timedelta(minutes=15) or s.sha != p.depo.durum.sha:
+        neden = "Güncel paylaşım sırası bekleniyor."
+    else:
+        zamanlar = [x["zaman"] for x in s.ogeler if x.get("kimlik") == oge["kimlik"]
+                    and x.get("platform") == "youtube" and x.get("tur") in ("klip", "derleme") and x["zaman"] > an]
+        if zamanlar:
+            return {"zaman": min(zamanlar).isoformat(), "neden": ""}
+    return {"zaman": None, "neden": neden}
+
+
 def _kutuphane_sayfasi(request: Request):
     from . import app as A
     p, m = request.app.state.panel, merkez(request.app)
@@ -851,6 +870,7 @@ def _kutuphane_sayfasi(request: Request):
     yayincilar = sorted({o.get("yayinci") for o in ogeler if o.get("yayinci")})
     yayinci = yayinci if yayinci in yayincilar else ""
     liste = suz(ogeler, durum, yayinci, ara, sirala)
+    liste = [{**o, "sonraki_yayin": sonraki_yayin(p, o)} for o in liste]
     toplam_sayfa = max(1, -(-len(liste) // SAYFA_BOY))
     no = A._int(q.get("sayfa"), 1, 1, toplam_sayfa)
     from urllib.parse import urlencode
@@ -1398,12 +1418,12 @@ async def stil_islem(request: Request):
 async def api_kutuphane(request: Request):
     m = merkez(request.app)
     kut = m.kutuphane() or {}
-    ogeler = kut.get("ogeler") or []
+    ogeler = [{**o, "sonraki_yayin": sonraki_yayin(request.app.state.panel, o)} for o in kut.get("ogeler") or []]
     sayim: dict = {}
     for o in ogeler:
         sayim[o.get("durum")] = sayim.get(o.get("durum"), 0) + 1
     alanlar = ("kimlik", "durum", "baslik", "yayinci", "oyun", "sure_sn", "juri_puani", "neden", "youtube_url", "temiz",
-               "uretim", "silme_onerisi")
+               "uretim", "silme_onerisi", "sonraki_yayin")
     return JSONResponse({"sayi": len(ogeler), "paket_sayisi": kut.get("paket_sayisi"), "sayim": sayim,
                          "pc_sayim": kut.get("sayim"), "olusturma": kut.get("olusturma"), "alindi": kut.get("alindi"),
                          "ogeler": [{k: o.get(k) for k in alanlar} for o in ogeler]})
