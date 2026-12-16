@@ -582,7 +582,10 @@ class Ajan:
             d = yk.calisma_dizini()
             belge = kk.kur(d)
             onb = self._onbellek()
-            adlar = [a for o in belge["ogeler"] for a in (onb.get(o["imza"]) or {}).values() if isinstance(a, str)]
+            surum_anah = {"surum:" + v["sha12"]: (o, v) for o in belge["ogeler"] for v in (o.get("surumler") or [])
+                          if isinstance(v, dict) and isinstance(v.get("sha12"), str)}
+            adlar = [a for k in [o["imza"] for o in belge["ogeler"]] + list(surum_anah)
+                     for a in (onb.get(k) or {}).values() if isinstance(a, str)]
             var, self.kullanim = self.istemci.medya_var(adlar)
             son = time.monotonic() + POSTER_BUTCE_SN
             dolu = False
@@ -609,13 +612,37 @@ class Ajan:
                         uretilen += 1
                         if uretilen % 10 == 0:  # süreç ölürse yüklenen kapaklar yeniden üretilmesin
                             _json_yaz(kok() / "medya_onbellek.json", {k: v for k, v in onb.items() if v})
+                    # Önceki sürümlerin küçük resmi (DA #11): sha12 ile saklanır, klip yeniden basılınca da geçerli.
+                    for anah, (o, v) in surum_anah.items():
+                        m = onb.setdefault(anah, {})
+                        if m.get("poster") in var or dolu or time.monotonic() > son or self.dur.is_set():
+                            continue
+                        mp4 = kyn.onceki_klasoru((pathlib.Path(d) / o["goreli"]).with_suffix(".mp4")) / f"{v['sha12']}.mp4"
+                        if not mp4.is_file():
+                            continue
+                        hedef = pathlib.Path(gecici) / "surum.jpg"
+                        try:
+                            poster_uret(mp4, hedef, float(o.get("sure_sn") or 0))
+                            ad = self.istemci.medya_koy(hedef, "jpg")
+                        except Kalici as e:
+                            if "yeri doldu" in str(e):
+                                dolu = True
+                            gunluk(f"sürüm kapağı üretilemedi {o['kimlik']}/{v['sha12']}: {e}")
+                            continue
+                        m["poster"] = ad
+                        var.add(ad)
+                        uretilen += 1
             finally:
-                onb = {k: v for k, v in onb.items() if k in imzalar and v}
+                onb = {k: v for k, v in onb.items() if (k in imzalar or k in surum_anah) and v}
                 _json_yaz(kok() / "medya_onbellek.json", onb)
             for o in belge["ogeler"]:
                 medya = {k: v for k, v in (onb.get(o["imza"]) or {}).items() if k in ("poster", "onizleme") and v in var}
                 if medya:
                     o["medya"] = medya
+                for v in o.get("surumler") or []:
+                    ad = (onb.get("surum:" + str(v.get("sha12"))) or {}).get("poster") if isinstance(v, dict) else None
+                    if ad in var:
+                        v["poster"] = ad
             belge["ajan"] = {"surum": SURUM, "kapak_uretilen": uretilen}
             kk.yaz(belge)
             self.istemci.kutuphane_gonder(belge)

@@ -166,6 +166,39 @@ def test_esitleme_yalniz_eksik_kapagi_uretip_yukler(dizin, monkeypatch):
     assert json.loads(pa.kk.kutuphane_yolu().read_text(encoding="utf-8"))["ogeler"][0]["kimlik"] == "k-01"
 
 
+def test_onceki_surumlerin_kapagi_bir_kez_uretilir(dizin, monkeypatch):
+    """DA #11: sürüm listesinde her eski sürümün küçük resmi; sha12 ile önbellekte, klip yeniden basılınca da kalır."""
+    j = klip(dizin)
+    kl = j.with_name("klip-01.onceki")
+    kl.mkdir()
+    for sha in ("aaaaaaaaaaaa", "bbbbbbbbbbbb"):
+        (kl / f"{sha}.mp4").write_bytes(sha.encode())
+    surumler = [{"sha12": "aaaaaaaaaaaa", "metin": "Birinci"}, {"sha12": "bbbbbbbbbbbb", "metin": None}]
+
+    def belge(imza):
+        return {"ogeler": [{"kimlik": "k-01", "imza": imza, "goreli": "eray-2026/klip-01.json", "uretim": "x",
+                            "sure_sn": 30, "surumler": json.loads(json.dumps(surumler))}], "sayim": {}}
+    uretilen = []
+
+    def sahte_poster(mp4, hedef, sure=0):
+        uretilen.append(mp4.name)
+        hedef.write_bytes(b"jpg-" + mp4.read_bytes())
+
+    monkeypatch.setattr(pa, "poster_uret", sahte_poster)
+    ist = SahteIstemci()
+    monkeypatch.setattr(pa.kk, "kur", lambda d: belge("i1"))
+    pa.Ajan(ist, arka_plan=False).esitle()
+    assert sorted(uretilen) == ["aaaaaaaaaaaa.mp4", "bbbbbbbbbbbb.mp4", "klip-01.mp4"]
+    gonderilen = ist.kutuphane[-1]["ogeler"][0]["surumler"]
+    assert all(s["poster"] in ist.var for s in gonderilen)
+    assert gonderilen[0]["metin"] == "Birinci"
+    uretilen.clear()
+    monkeypatch.setattr(pa.kk, "kur", lambda d: belge("i2"))    # klip yeniden basıldı: imza değişti
+    pa.Ajan(ist, arka_plan=False).esitle()
+    assert uretilen == ["klip-01.mp4"], "eski sürüm kapakları yeniden üretilmez"
+    assert [s.get("poster") for s in ist.kutuphane[-1]["ogeler"][0]["surumler"]] == [s["poster"] for s in gonderilen]
+
+
 def test_sunucuda_olmayan_medya_adi_kutuphaneye_yazilmaz(dizin, monkeypatch):
     klip(dizin)
     pa._json_yaz(pa.kok() / "medya_onbellek.json", {"i1": {"poster": "a" * 64 + ".jpg", "onizleme": "d" * 64 + ".mp4"}})

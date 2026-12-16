@@ -377,6 +377,8 @@ class Merkez:
         kullanilan = set()
         for o in (self.kutuphane() or {}).get("ogeler", []):
             kullanilan.update(_medya_adlari(o.get("medya")))
+            for v in o.get("surumler") or []:
+                kullanilan.update(_medya_adlari(v))
         with self._k:
             for i in self._isler:
                 kullanilan.update(_medya_adlari(i.get("sonuc")))

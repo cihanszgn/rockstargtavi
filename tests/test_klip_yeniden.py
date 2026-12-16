@@ -339,6 +339,42 @@ class GercekIslemeTesti(unittest.TestCase):
         self.assertEqual(len(kr.surumler(self.json)), 2)   # düzenlenmiş sürüm de saklandı
         self.assertIsNotNone(kr.yan_kayit_oku(mp4, sha_denetle=True))
 
+    def test_surumler_yazisini_tasir_geri_donus_ayarlari_geri_getirir(self):
+        """DA #11: listede her sürümün yazısı, kesimi ve zamanı; dönünce o sürümün ayarları taban olur."""
+        mp4 = self.json.with_suffix('.mp4')
+        ozgun = kr.yan_kayit_oku(mp4)['aciklama']['metin']
+        ilk = hashlib.sha256(mp4.read_bytes()).hexdigest()[:12]
+        kr.isle(self.json, {'metin': 'Birinci', 'stil': 'A', 'bas_sn': 0, 'bit_sn': 3, 'kes_bas': 0.5}, FF)
+        birinci = hashlib.sha256(mp4.read_bytes()).hexdigest()[:12]
+        kr.isle(self.json, {'metin': 'İkinci'}, FF)
+        s = {v['sha12']: v for v in kr.surumler(self.json)}
+        self.assertEqual(set(s), {ilk, birinci})
+        self.assertEqual((s[ilk]['metin'], s[ilk]['kes_bas'], s[ilk]['kaynak']), (ozgun, 0, 'ozgun'))
+        self.assertEqual((s[birinci]['metin'], s[birinci]['stil'], s[birinci]['kes_bas'], s[birinci]['kaynak']),
+                         ('Birinci', 'A', 0.5, 'panel'))
+        self.assertTrue(s[birinci]['kaydedildi'])
+        kr.geri_al(self.json, birinci)
+        kayit = kr.yan_kayit_oku(mp4, sha_denetle=True)
+        self.assertEqual((kayit['duzenleme']['metin'], kayit['duzenleme']['geri_alinan']), ('Birinci', birinci))
+        taban = kr._onceki_duzenleme(kayit)
+        self.assertEqual((taban['metin'], taban['kes_bas']), ('Birinci', 0.5))
+        self.assertNotIn('geri_alinan', taban)
+        s = {v['sha12']: v for v in kr.surumler(self.json)}
+        self.assertEqual(s[[k for k in s if k not in (ilk, birinci)][0]]['metin'], 'İkinci')   # dönülen de listede
+        # özgün sürüme dönünce panel ayarı kalmaz (yazı yan kayıttaki özgün açıklamadır)
+        kr.geri_al(self.json, ilk)
+        kayit = kr.yan_kayit_oku(mp4, sha_denetle=True)
+        self.assertEqual(kr._onceki_duzenleme(kayit), {})
+        self.assertEqual(kayit['duzenleme']['geri_alinan'], ilk)
+
+    def test_eski_surum_kaydi_olmadan_da_listelenir(self):
+        mp4 = self.json.with_suffix('.mp4')
+        kl = kr.onceki_klasoru(mp4)
+        kl.mkdir()
+        (kl / 'abcdefabcdef.mp4').write_bytes(b'x')
+        (v,) = kr.surumler(self.json)
+        self.assertEqual((v['sha12'], v['metin'], v['kaynak']), ('abcdefabcdef', None, ''))
+
     def test_kaydetmeden_isle_klibi_degistirmez(self):
         mp4 = self.json.with_suffix('.mp4')
         once = mp4.read_bytes()

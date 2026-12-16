@@ -877,3 +877,29 @@ def test_altyazi_ve_kesim_bayat_form_ve_kilit(kortam):
     assert len(_yeniden_isler(c)) == 1
     for islem in ("altyazi_kaydet", "kesim_kaydet", "altyazi_onizle-0"):
         assert c.post("/komixi/klip/kl1/islem", data={"islem": islem}).status_code == 403
+
+
+# ---------------------------------------------------------------- sürüm listesi (DA #11)
+def test_surum_listesi_kapak_yazi_ve_zaman_gosterir(kortam):
+    c, _, _ = kortam
+    giris(c)
+    kapak = "e" * 64 + ".jpg"
+    esitle(c, oge("kl1", surumler=[
+        {"sha12": "aaaaaaaaaaaa", "boyut": 1000, "zaman": 1765800000, "metin": "Birinci yazı", "stil": "A",
+         "kaynak": "panel", "kes_bas": 1.5, "kes_son": 0, "altyazi_duzeltme": 2, "poster": kapak},
+        {"sha12": "bbbbbbbbbbbb", "boyut": 900, "zaman": 1765700000, "metin": None, "kaynak": ""}]))
+    sayfa = c.get("/komixi/klip/kl1").text
+    assert f'src="/komixi/medya/{kapak}"' in sayfa
+    assert "Birinci yazı" in sayfa and "baştan 1.5 sn kesik" in sayfa and "2 altyazı düzeltmesi" in sayfa
+    assert "Yazısı kayıtlı değil" in sayfa
+    assert 'data-onay="Klip bu sürüme dönsün mü? Yazısı: “Birinci yazı”.' in sayfa
+
+
+def test_temizlik_surum_kapaklarini_korur(tmp_path):
+    m = komixi_c.Merkez(tmp_path, "")
+    kapak = "f" * 64 + ".jpg"
+    (m.medya / kapak).write_bytes(b"j")
+    import os
+    os.utime(m.medya / kapak, (1, 1))
+    m.kutuphane_yaz(kutuphane(oge("kl1", surumler=[{"sha12": "aaaaaaaaaaaa", "poster": kapak}])))
+    assert m.temizle() == 0 and (m.medya / kapak).exists()

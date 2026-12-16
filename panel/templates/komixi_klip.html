@@ -253,11 +253,17 @@
     <section class="blok" aria-labelledby="surum-baslik">
       <h2 id="surum-baslik">Önceki sürümler</h2>
       <p class="ara-bilgi">Yeniden basınca eski dosya silinmez, burada durur. Birine dönersen şimdiki de listeye eklenir.</p>
-      <ul class="duz-liste">
+      <ul class="duz-liste surum-liste">
         {% for s in o.surumler %}
-        <li><b class="kimlik">{{ s.sha12 }}</b><span class="metin-soluk">{{ s.boyut|boyut }}{% if s.zaman %} · {{ s.zaman|iso|kisa }}{% endif %}</span>
+        <li>
+          <img class="kapak dikey" src="{{ ('/komixi/medya/' ~ s.poster) if s.poster else '/static/kapak-yok.svg' }}" alt="" width="64" height="114" loading="lazy" decoding="async">
+          <span class="surum-bilgi">
+            {% if s.metin %}<b>“{{ s.metin }}”</b>{% else %}<span class="metin-soluk">Yazısı kayıtlı değil (bu özellikten önceki sürüm)</span>{% endif %}
+            <span class="metin-soluk">{% if s.kaynak == "ozgun" %}İlk üretilen hâli{% elif s.kaynak == "panel" %}Panelden basıldı{% if s.stil %} · stil {{ s.stil }}{% endif %}{% else %}{{ s.sha12 }}{% endif %}{% if s.zaman %} · {{ s.zaman|iso|kisa }}{% endif %}</span>
+            {% if s.kes_bas or s.kes_son or s.altyazi_duzeltme %}<span class="metin-soluk">{% if s.kes_bas %}baştan {{ s.kes_bas }} sn kesik{% endif %}{% if s.kes_bas and s.kes_son %} · {% endif %}{% if s.kes_son %}sondan {{ s.kes_son }} sn kesik{% endif %}{% if (s.kes_bas or s.kes_son) and s.altyazi_duzeltme %} · {% endif %}{% if s.altyazi_duzeltme %}{{ s.altyazi_duzeltme }} altyazı düzeltmesi{% endif %}</span>{% endif %}
+          </span>
           {% if degisebilir %}
-          <form method="post" action="/komixi/klip/{{ o.kimlik }}/islem" data-onay="Klip bu sürüme dönsün mü? Şimdiki sürüm silinmez, listeye eklenir.">
+          <form method="post" action="/komixi/klip/{{ o.kimlik }}/islem" data-onay="Klip bu sürüme dönsün mü? {% if s.metin %}Yazısı: “{{ s.metin }}”. {% endif %}Şimdiki sürüm silinmez, listeye eklenir.">
             <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="islem" value="surum_geri"><input type="hidden" name="sha" value="{{ s.sha12 }}">
             <button type="submit" class="dugme ikincil kucuk">{{ simge("geri") }}Bu sürüme dön</button>
           </form>

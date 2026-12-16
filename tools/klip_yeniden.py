@@ -101,7 +101,8 @@ def _sayi(v, ad: str, alt: float, ust: float) -> float:
 def _onceki_duzenleme(kayit: dict) -> dict:
     """Son panel basımının ayarları (yoksa ya da son iş 'sürüme dönüş'se boş): boş bırakılan alan bununla dolar."""
     d = kayit.get('duzenleme')
-    return {k: v for k, v in d.items() if k != 'zaman'} if isinstance(d, dict) and 'metin' in d else {}
+    return ({k: v for k, v in d.items() if k not in ('zaman', 'geri_alinan')}
+            if isinstance(d, dict) and 'metin' in d else {})
 
 
 def _olaylar(kayit: dict) -> list:
@@ -459,7 +460,7 @@ def isle(json_yol: pathlib.Path, istek: dict, ff: str | None = None, *, kaydet: 
             shutil.copyfile(yeni, cikti)
             sonuc['yol'] = str(cikti)
         if kaydet:
-            sonuc['onceki'] = _surum_degistir(mp4, yeni)
+            sonuc['onceki'] = _surum_degistir(mp4, yeni, kayit)
             sonuc['yol'] = str(mp4)
             kayit = {**kayit, 'yazili_sha256': sha, 'duzenleme': {**norm, 'zaman': _simdi()}}
             _yan_kayit_yaz(mp4, kayit)
@@ -474,8 +475,22 @@ def onceki_klasoru(mp4: pathlib.Path) -> pathlib.Path:
     return pathlib.Path(mp4).with_name(pathlib.Path(mp4).stem + '.onceki')
 
 
-def _surum_degistir(mp4: pathlib.Path, yeni: pathlib.Path) -> str | None:
-    """Şimdiki klibi onceki/<sha12>.mp4'e kopyalar (yoksa), yeniyi aynı klasörden atomik olarak yerine koyar."""
+def surum_ozeti(kayit: dict | None) -> dict:
+    """Şimdiki sürümün yazısı ve panel ayarları (sürüm listesinde gösterilir, dönüşte geri gelir)."""
+    kayit = kayit or {}
+    duz = _onceki_duzenleme(kayit)
+    ac = kayit.get('aciklama') if isinstance(kayit.get('aciklama'), dict) else {}
+    return {'metin': duz.get('metin', ac.get('metin')), 'stil': duz.get('stil', ac.get('stil')),
+            'kaynak': 'panel' if duz else 'ozgun', 'duzenleme': duz or None, 'kaydedildi': _simdi()}
+
+
+def _surum_kaydi_yolu(onceki: pathlib.Path) -> pathlib.Path:
+    return onceki.with_suffix('.json')
+
+
+def _surum_degistir(mp4: pathlib.Path, yeni: pathlib.Path, kayit: dict | None = None) -> str | None:
+    """Şimdiki klibi onceki/<sha12>.mp4'e kopyalar (yoksa) ve yanına o sürümün yazısını/ayarlarını yazar
+    (kayit verilirse, yoksa), yeniyi aynı klasörden atomik olarak yerine koyar."""
     onceki = None
     if mp4.exists():
         kl = onceki_klasoru(mp4)
@@ -484,6 +499,11 @@ def _surum_degistir(mp4: pathlib.Path, yeni: pathlib.Path) -> str | None:
         onceki = kl / f'{eski_sha[:12]}.mp4'
         if not onceki.exists():
             shutil.copy2(mp4, onceki)
+        meta = _surum_kaydi_yolu(onceki)
+        if kayit is not None and not meta.exists() and kayit.get('yazili_sha256') in (None, eski_sha):
+            gecici = meta.with_name(meta.name + '.tmp')
+            gecici.write_text(json.dumps(surum_ozeti(kayit), ensure_ascii=False, indent=1), encoding='utf-8')
+            os.replace(gecici, meta)
     ara = mp4.with_name(mp4.name + '.yeni')
     shutil.copyfile(yeni, ara)
     os.replace(ara, mp4)
@@ -495,8 +515,23 @@ def surumler(json_yol: pathlib.Path) -> list[dict]:
     kl = onceki_klasoru(mp4)
     if not kl.is_dir():
         return []
-    return [{'sha12': p.stem, 'boyut': p.stat().st_size, 'zaman': int(p.stat().st_mtime)}
-            for p in sorted(kl.glob('*.mp4'), key=lambda p: p.stat().st_mtime, reverse=True)]
+    liste = []
+    for p in sorted(kl.glob('*.mp4'), key=lambda p: p.stat().st_mtime, reverse=True):
+        meta = _surum_kaydi_oku(p)
+        duz = meta.get('duzenleme') or {}
+        liste.append({'sha12': p.stem, 'boyut': p.stat().st_size, 'zaman': int(p.stat().st_mtime),
+                      'metin': meta.get('metin'), 'stil': meta.get('stil'), 'kaynak': meta.get('kaynak') or '',
+                      'kaydedildi': meta.get('kaydedildi'), 'kes_bas': duz.get('kes_bas', 0),
+                      'kes_son': duz.get('kes_son', 0), 'altyazi_duzeltme': len(duz.get('altyazi') or [])})
+    return liste
+
+
+def _surum_kaydi_oku(onceki: pathlib.Path) -> dict:
+    try:
+        meta = json.loads(_surum_kaydi_yolu(onceki).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+    return meta if isinstance(meta, dict) else {}
 
 
 def geri_al(json_yol: pathlib.Path, sha12: str) -> dict:
@@ -507,14 +542,17 @@ def geri_al(json_yol: pathlib.Path, sha12: str) -> dict:
     kaynak = onceki_klasoru(mp4) / f'{sha12}.mp4'
     if not kaynak.is_file():
         raise YenidenHatasi('Bu sürüm bulunamadı.')
+    kayit = yan_kayit_oku(mp4)
     with tempfile.TemporaryDirectory(prefix='klip-geri-') as tmp:
         ara = pathlib.Path(tmp) / 'geri.mp4'
         shutil.copyfile(kaynak, ara)
-        onceki = _surum_degistir(mp4, ara)
+        onceki = _surum_degistir(mp4, ara, kayit)
     sha = yk.dosya_sha256(mp4)
-    kayit = yan_kayit_oku(mp4)
     if kayit is not None:
-        kayit = {**kayit, 'yazili_sha256': sha, 'duzenleme': {'geri_alinan': sha12, 'zaman': _simdi()}}
+        # Dönülen sürümün panel ayarları bilinirse taban olur (sonraki düzenleme onun üstüne kurulur).
+        duz = _surum_kaydi_oku(kaynak).get('duzenleme')
+        duz = dict(duz) if isinstance(duz, dict) and 'metin' in duz else {}
+        kayit = {**kayit, 'yazili_sha256': sha, 'duzenleme': {**duz, 'geri_alinan': sha12, 'zaman': _simdi()}}
         _yan_kayit_yaz(mp4, kayit)
     return {'sha256': sha, 'onceki': onceki, 'yol': str(mp4)}
 
