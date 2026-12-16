@@ -64,6 +64,7 @@ def test_ajan_uclari_anahtarsiz_reddedilir(kortam):
     assert c.post("/ajan/kutuphane", content="{}", headers={"Authorization": "Bearer yanlis"}).status_code == 401
     assert c.put("/ajan/medya/" + "0" * 64 + ".jpg", content=b"x").status_code == 401
     assert c.get("/ajan/medya-var?adlar=a").status_code == 401
+    assert c.get("/ajan/stiller").status_code == 401
     with pytest.raises(WebSocketDisconnect) as e:
         with c.websocket_connect("/ajan/ws", headers={"Authorization": "Bearer yanlis"}) as ws:
             ws.receive_text()
@@ -130,6 +131,29 @@ def test_ajan_yeniden_baslarsa_yarim_is_kira_beklemeden_doner(tmp_path):
     m.is_al(True)
     m.yeniden_baglandi([i["id"]])                                   # elinde olan iş kalır
     assert m.is_bul(i["id"])["durum"] == "calisiyor"
+
+
+def test_durum_mesaji_suren_isin_kirasini_uzatir_uyanan_bilgisayar_isini_geri_alir(tmp_path, monkeypatch):
+    an = [1000.0]
+    monkeypatch.setattr(komixi_c, "_simdi", lambda: an[0])
+    m = komixi_c.Merkez(tmp_path, "")
+    i = m.is_ekle("temiz_uret", {"oge": "kl1"})
+    m.is_al(True)
+    for _ in range(5):                                              # 5 x 15 dk: bilgisayar açık, iş sürüyor
+        an[0] += komixi_c.KIRA_SN[True] - 60
+        m.kira_uzat([i["id"]])
+        m.kira_tara()
+    assert m.is_bul(i["id"])["durum"] == "calisiyor"
+    an[0] += komixi_c.KIRA_SN[True] + 1                             # bilgisayar uyudu: kira doldu, iş sıraya döndü
+    m.kira_tara()
+    assert m.is_bul(i["id"])["durum"] == "bekliyor"
+    m.yeniden_baglandi([i["id"]])                                   # uyanınca iş hâlâ onda: ikinci kez başlamaz
+    assert m.is_bul(i["id"])["durum"] == "calisiyor"
+    assert m.is_al(True) is None
+    assert m.is_bitti(i["id"], {"durum": "uretildi"})
+    j = m.is_ekle("onizleme", {"oge": "kl2"})                       # hiç başlamamış iş başkasına yazılmaz
+    m.yeniden_baglandi([j["id"]])
+    assert m.is_bul(j["id"])["durum"] == "bekliyor"
 
 
 def test_ayni_is_iki_kez_sira_almaz_onbellek_medya_ister(tmp_path):
@@ -420,3 +444,12 @@ def test_stiller_sayfasi_her_acilista_yeni_is_kurmaz(kortam, tmp_path):
     stil_sayisi = len(json.loads((pathlib.Path(klon) / dogrula.STIL).read_text(encoding="utf-8"))["stiller"])
     isler = json.loads((tmp_path / "veri" / "komixi" / "isler.json").read_text(encoding="utf-8"))["isler"]
     assert stil_sayisi >= 1 and len([i for i in isler if i["tur"] == "stil_kare"]) == stil_sayisi
+
+
+def test_ajan_stil_belgesini_alir(kortam):
+    c, _, klon = kortam
+    r = c.get("/ajan/stiller", headers=YETKI)
+    assert r.status_code == 200
+    b = r.json()
+    assert isinstance(b["stiller"], list) and b["stiller"], b
+    assert all("kimlik" in s for s in b["stiller"])

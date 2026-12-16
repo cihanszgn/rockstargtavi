@@ -1,0 +1,372 @@
+"""Faz C bilgisayar ajanı (tools/panel_ajan.py): izin listesi, yol güvenliği, imza koruması, hata sınıfları, eşitleme
+(yalnız eksik medya yüklenir), gönderilemeyen sonucun saklanması, paylaşıma hazırlama (otomatik/gizli onay
+kullanılmaz, yayındaki klip yeniden hazırlanmaz) ve gerçek WebSocket ile bağlan -> iş al -> bitir -> yeniden bağlan.
+Gerçek hesap, gerçek sunucu ve gerçek klip yok; sunucu tarafı panel/komixi_c.py yerel uvicorn ile çalışır."""
+import hashlib
+import json
+import pathlib
+import socket
+import sys
+import threading
+import time
+import types
+
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT))
+
+import panel_ajan as pa  # noqa: E402
+
+ANAHTAR = "deneme-ajan-anahtari-" + "y" * 30
+
+
+@pytest.fixture()
+def dizin(tmp_path, monkeypatch):
+    calisma = tmp_path / "calisma"
+    (calisma / "eray-2026").mkdir(parents=True)
+    panel = tmp_path / "panel"
+    monkeypatch.setenv("KOMIXI_PANEL_DIZIN", str(panel))
+    monkeypatch.setattr(pa.yk, "calisma_dizini", lambda: calisma)
+    return calisma
+
+
+def klip(calisma, ad="klip-01"):
+    j = calisma / "eray-2026" / f"{ad}.json"
+    j.write_text("{}", encoding="utf-8")
+    j.with_suffix(".mp4").write_bytes(b"video")
+    return j
+
+
+class SahteIstemci:
+    def __init__(self, var=()):
+        self.var = set(var)
+        self.yuklenen = []
+        self.kutuphane = []
+
+    def medya_var(self, adlar):
+        return {a for a in adlar if a in self.var}, {"medya": 10, "kota": 2_000_000_000}
+
+    def medya_koy(self, yol, uzanti):
+        ad = f"{hashlib.sha256(pathlib.Path(yol).read_bytes()).hexdigest()}.{uzanti}"
+        self.yuklenen.append(ad)
+        self.var.add(ad)
+        return ad
+
+    def medya_koy_bayt(self, govde, uzanti):
+        ad = f"{hashlib.sha256(govde).hexdigest()}.{uzanti}"
+        self.yuklenen.append(ad)
+        return ad
+
+    def kutuphane_gonder(self, belge):
+        self.kutuphane.append(json.loads(json.dumps(belge)))
+
+    def stiller(self):
+        return {}
+
+
+# ------------------------------------------------------------------------------------------- izin ve güvenlik
+def test_bilinmeyen_is_turu_kalici_hata_doner_ve_calismaz(dizin):
+    a = pa.Ajan(SahteIstemci(), arka_plan=False)
+    msj = a.calistir({"id": "is-1", "tur": "kabuk_komutu", "veri": {"komut": "del *"}}, agir=False)
+    assert msj["t"] == "is_hata" and msj["kalici"] is True and "tanımlı değil" in msj["mesaj"]
+    assert a.giden == [msj] and not a.calisan
+    assert "arsivle" not in pa.IZINLI  # silme/arşiv bilgisayarda yok: panel yalnız önerir
+
+
+@pytest.mark.parametrize("goreli", ["../disari.json", "eray-2026\\klip-01.json", "/etc/klip.json", "C:/x/klip.json",
+                                    "eray-2026/klip-01.mp4", "eray-2026//klip-01.json", "eray-2026/./klip-01.json",
+                                    "eray-2026/yok.json", None])
+def test_klip_yolu_yalniz_calisma_dizininde_var_olan_paket(dizin, goreli):
+    klip(dizin)
+    with pytest.raises(pa.Kalici):
+        pa.klip_json({"oge": "eray-2026-klip-01", "goreli": goreli})
+
+
+def test_klip_kimligi_ve_gecerli_yol(dizin):
+    j = klip(dizin)
+    assert pa.klip_json({"oge": "eray-2026-klip-01", "goreli": "eray-2026/klip-01.json"}) == j.resolve()
+    with pytest.raises(pa.Kalici):
+        pa.klip_json({"oge": "../x", "goreli": "eray-2026/klip-01.json"})
+
+
+def test_imza_uyusmazsa_is_yapilmaz(dizin):
+    j = klip(dizin)
+    dogru = pa.kk.imza({"json": j, "mp4": j.with_suffix(".mp4")})
+    pa.imza_denetle({"imza": dogru}, j)
+    pa.imza_denetle({}, j)  # imza yoksa (eski iş) denetim atlanır
+    with pytest.raises(pa.Kalici, match="değişti"):
+        pa.imza_denetle({"imza": "0" * 16}, j)
+
+
+def test_hata_siniflari():
+    assert pa.siniflandir(pa.Kalici("x")) == ("x", True)
+    assert pa.siniflandir(pa.kyn.YenidenHatasi("font yok"))[1] is True
+    assert pa.siniflandir(pa.kd.Hata("başlık boş"))[1] is True
+    assert pa.siniflandir(pa.Gecici("ağ"))[1] is False
+    assert pa.siniflandir(OSError("disk"))[1] is False
+    assert pa.siniflandir(pa.kl.KilitDolu("klip hattı"))[1] is False
+    mesaj, kalici = pa.siniflandir(ValueError("iç ayrıntı"))
+    assert kalici is True and mesaj == "Beklenmeyen hata: ValueError"
+
+
+def test_kilit_doluysa_bekler_sonra_gecici_hata(dizin):
+    with pa.kl.Kilit(dizin, "klip hattı"):
+        with pytest.raises(pa.Gecici):
+            with pa.klip_kilidi("deneme", 0):
+                pass
+    with pa.klip_kilidi("deneme", 0):
+        assert (dizin / pa.kl.KILIT_ADI).exists()
+
+
+# ------------------------------------------------------------------------------------------- eşitleme
+def test_esitleme_yalniz_eksik_kapagi_uretip_yukler(dizin, monkeypatch):
+    for ad in ("klip-01", "klip-02", "klip-03"):
+        klip(dizin, ad)
+    eski = "a" * 64 + ".jpg"
+    kayip = "b" * 64 + ".jpg"
+    pa._json_yaz(pa.kok() / "medya_onbellek.json", {"i1": {"poster": eski}, "i3": {"poster": kayip},
+                                                     "silinmis": {"poster": "c" * 64 + ".jpg"}})
+    belge = {"ogeler": [{"kimlik": f"k-0{n}", "imza": f"i{n}", "goreli": f"eray-2026/klip-0{n}.json",
+                         "uretim": f"2026-12-1{n}T00:00:00Z", "sure_sn": 30} for n in (1, 2, 3)], "sayim": {}}
+    monkeypatch.setattr(pa.kk, "kur", lambda d: json.loads(json.dumps(belge)))
+    uretilen = []
+
+    def sahte_poster(mp4, hedef, sure=0):
+        uretilen.append(mp4.name)
+        hedef.write_bytes(b"jpg-" + mp4.name.encode())
+
+    monkeypatch.setattr(pa, "poster_uret", sahte_poster)
+    ist = SahteIstemci(var={eski})
+    r = pa.Ajan(ist, arka_plan=False).esitle()
+    assert r == {"ogeler": 3, "kapak": 2}
+    assert sorted(uretilen) == ["klip-02.mp4", "klip-03.mp4"]  # sunucuda olan kapak yeniden üretilmez
+    gonderilen = {o["kimlik"]: o for o in ist.kutuphane[0]["ogeler"]}
+    assert gonderilen["k-01"]["medya"] == {"poster": eski}
+    assert gonderilen["k-03"]["medya"]["poster"] != kayip and gonderilen["k-03"]["medya"]["poster"] in ist.var
+    onb = json.loads((pa.kok() / "medya_onbellek.json").read_text(encoding="utf-8"))
+    assert "silinmis" not in onb  # artık olmayan klibin kaydı tutulmaz
+    assert json.loads(pa.kk.kutuphane_yolu().read_text(encoding="utf-8"))["ogeler"][0]["kimlik"] == "k-01"
+
+
+def test_sunucuda_olmayan_medya_adi_kutuphaneye_yazilmaz(dizin, monkeypatch):
+    klip(dizin)
+    pa._json_yaz(pa.kok() / "medya_onbellek.json", {"i1": {"poster": "a" * 64 + ".jpg", "onizleme": "d" * 64 + ".mp4"}})
+    belge = {"ogeler": [{"kimlik": "k-01", "imza": "i1", "goreli": "eray-2026/klip-01.json", "uretim": "x"}], "sayim": {}}
+    monkeypatch.setattr(pa.kk, "kur", lambda d: json.loads(json.dumps(belge)))
+
+    def dolu(*a, **k):
+        raise pa.Kalici("Sunucuda medya yeri doldu (kota ya da disk tabanı); panelde 'Temizle' ile yer aç.")
+
+    monkeypatch.setattr(pa, "poster_uret", lambda mp4, hedef, sure=0: hedef.write_bytes(b"j"))
+    ist = SahteIstemci(var={"a" * 64 + ".jpg"})
+    ist.medya_koy = dolu
+    pa.Ajan(ist, arka_plan=False).esitle()
+    assert ist.kutuphane[0]["ogeler"][0]["medya"] == {"poster": "a" * 64 + ".jpg"}
+
+
+# ------------------------------------------------------------------------------------------- sonuç saklama
+def test_baglanti_yokken_sonuc_saklanir_ve_merhabada_bildirilir(dizin):
+    a = pa.Ajan(SahteIstemci(), arka_plan=False)
+    a.is_kurtar = lambda veri: {"tamam": True}
+    msj = a.calistir({"id": "is-7", "tur": "kurtar", "veri": {}}, agir=False)
+    assert msj == {"t": "is_bitti", "id": "is-7", "sonuc": {"tamam": True}}
+    yeni = pa.Ajan(SahteIstemci(), arka_plan=False)  # süreç yeniden başladı: giden.json'dan okunur
+    assert yeni.giden == [msj]
+    assert "is-7" in yeni.merhaba()["calisan"] and "is-7" in yeni.durum_mesaji()["veri"]["calisan"]
+    assert yeni.calistir({"id": "is-7", "tur": "kurtar", "veri": {}}, agir=False) == {}  # aynı iş iki kez yapılmaz
+
+
+def test_suren_is_durum_mesajinda_bildirilir(dizin):
+    a = pa.Ajan(SahteIstemci(), arka_plan=False)
+    gordu = {}
+
+    def yavas(veri):
+        gordu.update(a.durum_mesaji()["veri"])
+        return {}
+
+    a.is_onizleme = yavas
+    a.calistir({"id": "is-9", "tur": "onizleme", "veri": {}}, agir=True)
+    assert gordu["calisan"] == ["is-9"] and gordu["agir_is"] == "Telefon önizlemesi"
+
+
+# ------------------------------------------------------------------------------------------- paylaşıma hazırlama
+@pytest.fixture()
+def paylas(dizin, monkeypatch):
+    j = klip(dizin)
+    oge = {"id": "eray-2026-klip-01", "json": j, "tur": "klip"}
+    durum = {"manifest": {"ogeler": {"eray-2026-klip-01": {"onay": {"otomatik": True, "ozet": "x"}}}},
+             "cagri": [], "gecerli": True, "yayinda": False}
+    monkeypatch.setattr(pa.ky, "ayar_oku", lambda: {})
+    monkeypatch.setattr(pa.ky, "tara", lambda d, ayar=None: [oge])
+    monkeypatch.setattr(pa.ky, "manifest_yolu", lambda a=None: dizin / "klipler.json")
+    monkeypatch.setattr(pa.ks, "yukle", lambda yol: durum["manifest"])
+    monkeypatch.setattr(pa.ks, "kaydet", lambda m, yol: durum["cagri"].append("kaydet"))
+    monkeypatch.setattr(pa.ks, "onay_gecerli", lambda k: bool(k.get("onay")) and durum["gecerli"])
+    monkeypatch.setattr(pa.ks, "yayinda_gecerli", lambda k: durum["yayinda"])
+
+    def onayla(o, ogeler, manifest, kucuk, ayar, otomatik=False, elle_kurtar=False):
+        durum["cagri"].append(("onayla", otomatik, elle_kurtar))
+        manifest["ogeler"][o["id"]]["onay"] = {"ozet": "yeni", "zaman": "z"}
+
+    def yukle(args):
+        durum["cagri"].append(("yukle", tuple(args.idler)))
+        durum["yayinda"] = True
+        return 0
+
+    monkeypatch.setattr(pa.ky, "onayla_bir", onayla)
+    monkeypatch.setattr(pa.ky, "komut_yukle", yukle)
+    monkeypatch.setattr(pa.ky, "manifesti_gonder", lambda yol, mesaj: durum["cagri"].append("push") or True)
+    monkeypatch.setattr(pa.ky, "paylasim_turu_baslat", lambda: durum["cagri"].append("tur"))
+    durum["veri"] = {"oge": "eray-2026-klip-01", "goreli": "eray-2026/klip-01.json", "komut": "c1",
+                     "imza": pa.kk.imza({"json": j, "mp4": j.with_suffix(".mp4")})}
+    return durum
+
+
+def test_paylasim_otomatik_gizli_onayi_kullanmaz_elle_onaylar(paylas):
+    a = pa.Ajan(SahteIstemci(), arka_plan=False)
+    assert a.is_paylas_hazirla(paylas["veri"]) == {"durum": "hazir"}
+    assert ("onayla", False, False) in paylas["cagri"]  # Cio'nun Paylaş'ı = elle onay (herkese açık)
+    assert paylas["manifest"]["ogeler"]["eray-2026-klip-01"]["onay"].get("otomatik") is None
+    assert paylas["cagri"][-3:] == [("yukle", ("eray-2026-klip-01",)), "push", "tur"]
+
+
+def test_yayindaki_klip_yeniden_hazirlanmaz(paylas):
+    paylas["manifest"]["ogeler"]["eray-2026-klip-01"]["youtube"] = "https://youtube.com/shorts/abc"
+    a = pa.Ajan(SahteIstemci(), arka_plan=False)
+    assert a.is_paylas_hazirla(paylas["veri"]) == {"durum": "zaten_yayinda"}
+    assert paylas["cagri"] == []
+
+
+def test_onaydan_sonra_degisen_klip_paylasilmaz(paylas):
+    a = pa.Ajan(SahteIstemci(), arka_plan=False)
+    with pytest.raises(pa.Kalici, match="değişti"):
+        a.is_paylas_hazirla({**paylas["veri"], "imza": "f" * 16})
+    assert paylas["cagri"] == []
+
+
+def test_yukleme_bitmezse_gecici_onay_duserse_kalici(paylas, monkeypatch):
+    a = pa.Ajan(SahteIstemci(), arka_plan=False)
+    monkeypatch.setattr(pa.ky, "komut_yukle", lambda args: 1)
+    with pytest.raises(pa.Gecici):
+        a.is_paylas_hazirla(paylas["veri"])
+    paylas["gecerli"] = False
+    paylas["manifest"]["ogeler"]["eray-2026-klip-01"]["onay"] = {"ozet": "eski"}
+    monkeypatch.setattr(pa.ky, "onayla_bir", lambda *a, **k: None)
+    with pytest.raises(pa.Kalici, match="onay düştü"):
+        a.is_paylas_hazirla(paylas["veri"])
+
+
+def test_kaldirilan_klip_paylasilmaz_ve_kaldir_dosya_silmez(paylas, dizin, monkeypatch):
+    monkeypatch.setattr(pa.Ajan, "esitle", lambda self: {})
+    a = pa.Ajan(SahteIstemci(), arka_plan=False)
+    r = a.is_kaldir({k: paylas["veri"][k] for k in ("oge", "goreli", "imza")})
+    assert r == {"degisti": True}
+    j = dizin / "eray-2026" / "klip-01.json"
+    assert j.exists() and j.with_suffix(".mp4").exists()
+    assert pa.kd.oku(j).get("panel_kaldir") is True
+    with pytest.raises(pa.Kalici, match="kaldırılmış"):
+        a.is_paylas_hazirla({**paylas["veri"], "imza": pa.kk.imza({"json": j, "mp4": j.with_suffix(".mp4")})})
+    a.is_geri_getir({"oge": "eray-2026-klip-01", "goreli": "eray-2026/klip-01.json"})
+    assert "panel_kaldir" not in pa.kd.oku(j)
+
+
+# ------------------------------------------------------------------------------------------- gerçek WebSocket
+def _bos_port() -> int:
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+@pytest.fixture()
+def sunucu(tmp_path):
+    uvicorn = pytest.importorskip("uvicorn")
+    pytest.importorskip("websockets")
+    from starlette.applications import Starlette
+
+    from panel import komixi_c
+    rotalar = [r for r in komixi_c.rotalar(lambda *a, **k: (lambda f: f)) if r.path.startswith("/ajan")]
+    app = Starlette(routes=rotalar)
+    merkez = komixi_c.Merkez(tmp_path / "sunucu", hashlib.sha256(ANAHTAR.encode()).hexdigest())
+    app.state.panel = types.SimpleNamespace(komixi=merkez)
+    port = _bos_port()
+    s = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="error", lifespan="off"))
+    t = threading.Thread(target=s.run, daemon=True)
+    t.start()
+    son = time.monotonic() + 10
+    while not s.started and time.monotonic() < son:
+        time.sleep(0.05)
+    yield f"http://127.0.0.1:{port}", merkez
+    s.should_exit = True
+    t.join(timeout=10)
+
+
+def _bekle(kosul, zaman=15.0):
+    son = time.monotonic() + zaman
+    while time.monotonic() < son:
+        if kosul():
+            return True
+        time.sleep(0.05)
+    return False
+
+
+def _durum(merkez, kimlik):
+    return next(i for i in merkez._isler if i["id"] == kimlik)["durum"]
+
+
+def test_gercek_baglanti_is_alir_bitirir_ve_yeniden_baglanir(dizin, sunucu):
+    adres, merkez = sunucu
+    i1 = merkez.is_ekle("kurtar", {"oge": "k-001", "goreli": "a/b.json"}, "test")
+    a = pa.Ajan(pa.Istemci(adres, ANAHTAR), arka_plan=False)
+    a.is_kurtar = lambda veri: {"tamam": True, "oge": veri["oge"]}
+    a.baslat()
+    try:
+        assert _bekle(lambda: _durum(merkez, i1["id"]) == "tamam"), _durum(merkez, i1["id"])
+        assert merkez.ajan_acik()
+        assert next(i for i in merkez._isler if i["id"] == i1["id"])["sonuc"] == {"tamam": True, "oge": "k-001"}
+    finally:
+        a.durdur()
+    assert _bekle(lambda: merkez.ws is None)
+    # Ajan öldü ve yeniden başladı (zamanlanmış görev): yeni süreç bağlanır, bekleyen işi alır.
+    i2 = merkez.is_ekle("kaldir", {"oge": "k-002", "goreli": "a/c.json"}, "test")
+    b = pa.Ajan(pa.Istemci(adres, ANAHTAR), arka_plan=False)
+    b.is_kaldir = lambda veri: {"degisti": True}
+    b.baslat()
+    try:
+        assert _bekle(lambda: _durum(merkez, i2["id"]) == "tamam")
+        assert merkez.ajan_acik()
+    finally:
+        b.durdur()
+
+
+def test_gercek_baglanti_yanlis_anahtar_reddedilir(dizin, sunucu):
+    adres, merkez = sunucu
+    a = pa.Ajan(pa.Istemci(adres, "yanlis-" + "z" * 40), arka_plan=False)
+    a.baslat()
+    try:
+        assert not a.bagli.wait(3)
+        assert merkez.ws is None
+        assert _bekle(lambda: "reddetti" in (pa.kok() / "ajan.log").read_text(encoding="utf-8")
+                      if (pa.kok() / "ajan.log").exists() else False, 5)
+    finally:
+        a.durdur(zaman=2)
+
+
+def test_kopukken_biten_isin_sonucu_baglaninca_teslim_edilir(dizin, sunucu):
+    adres, merkez = sunucu
+    i = merkez.is_ekle("kurtar", {"oge": "k-003", "goreli": "a/d.json"}, "test")
+    alinan = merkez.is_al(False)  # önceki süreç işi aldı, sonra bilgisayar uyudu ve kira doldu
+    assert alinan["id"] == i["id"]
+    next(x for x in merkez._isler if x["id"] == i["id"])["kira"] = 0
+    merkez.kira_tara()
+    assert _durum(merkez, i["id"]) == "bekliyor"
+    a = pa.Ajan(pa.Istemci(adres, ANAHTAR), arka_plan=False)
+    a.sonuc_birak({"t": "is_bitti", "id": i["id"], "sonuc": {"tamam": True}})  # sonuç giden.json'da bekliyordu
+    a.is_kurtar = lambda veri: pytest.fail("aynı iş ikinci kez çalıştırıldı")
+    a.baslat()
+    try:
+        assert _bekle(lambda: _durum(merkez, i["id"]) == "tamam")
+        assert a.giden == []
+    finally:
+        a.durdur()

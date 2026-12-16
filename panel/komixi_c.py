@@ -235,13 +235,30 @@ class Merkez:
             return True
 
     def yeniden_baglandi(self, calisan: list) -> None:
-        """Ajan yeniden başladıysa elinde olmayan 'çalışıyor' işler kirayı beklemeden sıraya döner."""
+        """Ajan yeniden başladıysa elinde olmayan 'çalışıyor' işler kirayı beklemeden sıraya döner. Uykudan uyanan
+        bilgisayar hâlâ çalıştırdığı bir işi bildirirse (kirası bu arada dolup sıraya dönmüş olsa da) iş ona geri
+        yazılır: aynı iş ikinci kez başlamaz."""
         calisan = {str(x) for x in (calisan or [])}
+        an = _simdi()
         with self._k:
             for i in self._isler:
                 if i["durum"] == "calisiyor" and i["id"] not in calisan:
                     self._geri_koy(i, "Bilgisayar ajanı yeniden başladı; iş kaldığı yerden yeniden çalışacak.")
+                elif i["durum"] == "bekliyor" and i["id"] in calisan and i.get("deneme", 0) > 0:
+                    i.update(durum="calisiyor", kira=an + KIRA_SN[i["agir"]], hata="", guncelleme=an)
             self._kaydet()
+
+    def kira_uzat(self, calisan: list) -> None:
+        """Ajan her durum mesajında elindeki işleri bildirir: bilgisayar açık ve iş sürüyorsa kira dolmaz
+        (uzun yazısız kesim üretimi yarıda sıraya dönmez). Bilgisayar susarsa kira dolar, iş sıraya döner."""
+        calisan = {str(x) for x in (calisan or [])[:20]}
+        if not calisan:
+            return
+        an = _simdi()
+        with self._k:
+            for i in self._isler:
+                if i["durum"] == "calisiyor" and i["id"] in calisan:
+                    i["kira"] = max(i["kira"], an + KIRA_SN[i["agir"]])
 
     def isler(self, oge: str | None = None, adet: int = 30) -> list[dict]:
         with self._k:
@@ -392,6 +409,8 @@ async def ajan_ws(ws: WebSocket):
                 d = msj.get("veri") if isinstance(msj.get("veri"), dict) else {}
                 m.ajan["durum"] = {"agir_is": _kisa(d.get("agir_is"), 40), "hafif_is": _kisa(d.get("hafif_is"), 40),
                                    "disk_bos_gb": d.get("disk_bos_gb") if isinstance(d.get("disk_bos_gb"), (int, float)) else None}
+                if isinstance(d.get("calisan"), list):
+                    await run_in_threadpool(m.kira_uzat, d["calisan"])
             elif t == "is_iste":
                 agir = msj.get("agir") is True
                 i = await run_in_threadpool(m.is_al, agir)
@@ -448,6 +467,13 @@ async def ajan_medya_var(request: Request):
     m = merkez(request.app)
     adlar = [a for a in request.query_params.get("adlar", "").split(",")[:500] if a]
     return JSONResponse({"var": [a for a in adlar if m.medya_yol(a)], "kullanim": m.kullanim()})
+
+
+async def ajan_stiller(request: Request):
+    """Ajan yazı basmadan önce panelde kaydedilmiş stil belgesini alır (stiller.json repo kopyasından yeni olabilir)."""
+    if not _ajan_yetkili(request):
+        return JSONResponse({"hata": "yetkisiz"}, 401)
+    return JSONResponse(await run_in_threadpool(_stil_belgesi, request.app.state.panel))
 
 
 # ======================================================================= panel yardımcıları
@@ -783,7 +809,8 @@ def paylasim_onaylandi(p, komut: dict, kim: str, sonuc: dict) -> None:
     if komut.get("tur") != "komixi_paylas" or sonuc.get("durum") not in ("tamam", "bekliyor"):
         return
     o = p.komixi.oge(komut["oge"]) or {}
-    p.komixi.is_ekle("paylas_hazirla", {"oge": komut["oge"], "goreli": o.get("goreli"), "komut": komut["id"]}, kim,
+    p.komixi.is_ekle("paylas_hazirla", {"oge": komut["oge"], "goreli": o.get("goreli"), "komut": komut["id"],
+                                         "imza": o.get("imza")}, kim,
                      anahtar=f"paylas_hazirla:{komut['id']}")
 
 
@@ -975,6 +1002,7 @@ def rotalar(girisli) -> list:
         Route("/ajan/kutuphane", ajan_kutuphane, methods=["POST"]),
         Route("/ajan/medya/{ad}", ajan_medya_koy, methods=["PUT"]),
         Route("/ajan/medya-var", ajan_medya_var),
+        Route("/ajan/stiller", ajan_stiller),
         Route("/komixi/kutuphane", girisli()(kutuphane)),
         Route("/komixi/klip/{kimlik}", girisli()(klip)),
         Route("/komixi/klip/{kimlik}/islem", girisli()(klip_islem), methods=["POST"]),
