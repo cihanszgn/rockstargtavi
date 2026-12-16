@@ -145,3 +145,14 @@ def test_boyut_hiz_sure_korunur(tmp_path, kimlik, sure, fps):
                     "-i", str(kaynak), "-vf", zincir, "-c:v", "libx264", "-preset",
                     "ultrafast", "-threads", "4", str(cikti)], check=True)
     assert _olc(cikti) == _olc(kaynak)
+
+@pytest.mark.parametrize("kimlik,son", [("nabiz", 5.36), ("tepki", 5.56)])
+def test_donus_payi(kimlik, son):
+    def filtre(an):
+        return ke.filtre(kimlik, 6, G, Y, 30, [an])
+
+    assert filtre(son) != "null"
+    assert filtre(son + 0.006) == "null"
+    assert filtre(5.75) == "null"
+    assert ke.filtre(kimlik, 6, G, Y, 60, [son + 0.01]) != "null"
+    assert _kareler(kimlik, 6, 30, (son, 5.75), "testsrc2")[-1] == _kareler("sade", 6, 30, (), "testsrc2")[-1]

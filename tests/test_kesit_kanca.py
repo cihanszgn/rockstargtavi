@@ -61,7 +61,19 @@ def _olc(tmp, tur, kanca, stil="B", yerlesim="bulanik", efekt="sade", vurgular=(
     kaynak = tmp / f"k-{tur}.mp4"
     if not kaynak.exists():
         _kaynak(kaynak, tur)
-    yok = _kare(_cikti(tmp, kaynak, "", f"{tur}-bos", stil, yerlesim, efekt, vurgular), an)
+    # Tam ekranda kadraj da değişir. Aynı kadrajda saydam kartla karşılaştır.
+    with pytest.MonkeyPatch.context() as mp:
+        if tur == "tam":
+            ciz = ku.kanca_karti
+
+            def saydam(*args):
+                kart = ciz(*args)
+                kart["resim"].putalpha(0)
+                return kart
+
+            mp.setattr(ku, "kanca_karti", saydam)
+        yok = _kare(_cikti(tmp, kaynak, kanca if tur == "tam" else "", f"{tur}-bos",
+                           stil, yerlesim, efekt, vurgular), an)
     var = _kare(_cikti(tmp, kaynak, kanca, f"{tur}-kanca", stil, yerlesim, efekt, vurgular), an)
     fark = np.abs(var - yok).max(axis=2) > 60
     satir = np.where(fark.sum(axis=1) >= 20)[0]          # kodlayıcı gürültüsü tek tük piksel; kart geniş alan
@@ -218,3 +230,20 @@ def test_uzun_sozcuk_hece_sinirindan_bolunur():
             k += len(satir)
             assert k in sinir, (font, kart["satirlar"])
 
+
+@ffmpeg_gerek
+def test_tam_kare_kartin_altinda_eksiksiz(tmp_path):
+    kaynak = tmp_path / "tam.mp4"
+    _kaynak(kaynak, "tam")
+    metin = "Bu ekip hiç ayrılmasın ama..."
+    kart = ku.kanca_karti(metin, klip_stil.stil_bul("B"), None)
+    kare = _kare(_cikti(tmp_path, kaynak, metin, "sonuc"))
+    ust = kart["kutu"][3] + ku.KART["goruntu_boslugu"]
+    ust += ust % 2
+    gen = 2 * round((1920 - ust) * 9 / 32)
+    sol = (1080 - gen) // 2
+    from PIL import Image
+    beklenen = Image.fromarray(_kare(kaynak).astype(np.uint8)).resize((gen, 1920 - ust))
+    fark = np.abs(kare[ust:, sol:sol + gen] - np.asarray(beklenen))
+    assert fark.mean() < 8
+    assert kart["kutu"][1] == UST_GUVENLI and 52 <= kart["boyut"] <= 64

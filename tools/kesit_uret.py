@@ -228,7 +228,7 @@ KART = {
     "alt_sinir": Y - 955 - 150,    # altyazı bloğunun (alt pay 955, en çok 2 satır) üstünde kalır
     "yan_pay": 60,                 # kutu en çok 960 px
     "goruntu_boslugu": 24,         # bulanık bantta kartla görüntünün üst kenarı arası
-    "bos_ust": 230,                # bulanık bant yoksa kartın üst kenarı
+    "tam_ekran_boyut": 64,
     "boyut_en_cok": 84, "boyut_en_az": 40, "bant_en_az": 52,
     "satir_bosluk": 0.16,          # iki satırın mürekkebi arası (yazı boyunun oranı)
     "pad_y": 0.26, "pad_x": 0.42, "yaricap": 0.22,
@@ -361,13 +361,13 @@ def _olcu(satirlar, f, boy, kontur):
     return kutu, taban, ust, alt
 
 
-def _duzen(metin: str, font_yol: str, kontur: int, yukseklik: int):
+def _duzen(metin: str, font_yol: str, kontur: int, yukseklik: int, *, en_buyuk=None):
     """(boyut, satırlar) adayları içinden yüksekliğe sığan en iyisi; satır cezası boyuta işlenir."""
     from PIL import ImageFont
     azami_kutu = G - 2 * KART["yan_pay"]
     for kir in (False, True):
         en = None
-        for boy in range(KART["boyut_en_cok"], KART["boyut_en_az"] - 1, -2):
+        for boy in range(en_buyuk or KART["boyut_en_cok"], KART["boyut_en_az"] - 1, -2):
             f = ImageFont.truetype(font_yol, boy)
             azami = azami_kutu - 2 * round(KART["pad_x"] * boy) - 2 * kontur
             parca = _parcalar(metin, f, azami, kir)
@@ -404,8 +404,8 @@ def kanca_karti(kanca: str, stil: dict, ust_bant: int | None) -> dict | None:
         if d and d[0] >= KART["bant_en_az"]:
             secim, bantta = d, True
     if not secim:
-        ust_s, alt_s = KART["bos_ust"], KART["alt_sinir"]
-        secim = _duzen(kanca, font_yol, kontur, alt_s - ust_s)
+        ust_s, alt_s = KART["ust_sinir"], KART["alt_sinir"]
+        secim = _duzen(kanca, font_yol, kontur, alt_s - ust_s, en_buyuk=KART["tam_ekran_boyut"])
     if not secim:
         raise UretimHatasi("Kanca yazısı karta sığmıyor.")
     boy, satirlar = secim
@@ -458,6 +458,26 @@ def _stil(stil, kanal="komixi"):
         return klip_stil.stil_bul(None, kanal="komixi")
 
 
+def _kart_alani(kart_alt: int, sure: float) -> str:
+    """Kanca boyunca tüm kareyi kartın altına sığdır, sonra yumuşakça büyüt.
+    Altyazılar bu işlemden sonra çizilir. Geçiş bitince özgün kareyi geçir."""
+    pay = kart_alt + KART["goruntu_boslugu"]
+    pay += pay % 2
+    gecis = 0.35
+    # Kosinüs eğrisinin iki ucunda hız sıfır. YUV420 için çift piksele yuvarla.
+    # Kısa kesitte geçişi yarıda bırakma, son kareye kadar aynı kadrajı tut.
+    son = KANCA_SN + gecis
+    oran = f"clip((t-{KANCA_SN})/{gecis},0,1)"
+    if sure < son + 1 / FPS:
+        son, oran = sure, "0"
+    h = f"{Y}-2*round({pay}*(1+cos(PI*{oran}))/4)"
+    return (f"split[asil][giris];[giris]trim=end={son},split[fon][res];"
+            f"[fon]scale=108:192,boxblur=6:2,eq=brightness=-0.12,scale={G}:{Y}[zemin];"
+            f"[res]scale=-2:'{h}':eval=frame,setsar=1[kucuk];"
+            "[zemin][kucuk]overlay=(W-w)/2:H-h:shortest=1[acilis];"
+            "[asil][acilis]overlay=eof_action=pass")
+
+
 def cikti_uret(kaynak: Path, cikti: Path, *, bilgi: dict, bas: float, bit: float, yerlesim: str, efekt: str,
                vurgular: list, olaylar: list, kanca: str, stil, calisma: Path, kanal: str = "komixi",
                ff: str | None = None, efekt_filtre=None) -> dict:
@@ -479,14 +499,16 @@ def cikti_uret(kaynak: Path, cikti: Path, *, bilgi: dict, bas: float, bit: float
     ef = efekt_filtre(efekt or "sade", dur, G, Y, FPS, rel)
     if ef and ef != "null":
         zincir.append(ef)
-    if olaylar:
-        (calisma / "altyazi.ass").write_text(klip_kurgu.ass_yaz(olaylar, 955, altyazi=stil["altyazi"]),
-                                             encoding="utf-8")
-        zincir.append(klip_kurgu.ass_filtresi("altyazi.ass", stil["altyazi"], calisma))
     bant = ust_bant(bilgi, yerlesim, ff=ff, kaynak=Path(kaynak), bas=bas, sure=min(KANCA_SN, dur))
     if bant is not None:  # nabız/tepki yakınlaşması kartın göründüğü sürede görüntüyü yukarı iter
         bant = kesit_efekt.ust_kenar(efekt or "sade", bant, Y, min(KANCA_SN, dur), rel)
     kart = kanca_karti(kanca, stil, bant)
+    if kart and not kart["bantta"]:
+        zincir.append(_kart_alani(kart["kutu"][3], dur))
+    if olaylar:
+        (calisma / "altyazi.ass").write_text(klip_kurgu.ass_yaz(olaylar, 955, altyazi=stil["altyazi"]),
+                                             encoding="utf-8")
+        zincir.append(klip_kurgu.ass_filtresi("altyazi.ass", stil["altyazi"], calisma))
     if kart:
         kart["resim"].save(calisma / "kanca.png")
         grafik = ("[0:v]" + ",".join(zincir) + "[vk];movie=kanca.png,format=rgba[kk];"

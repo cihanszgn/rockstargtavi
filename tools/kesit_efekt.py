@@ -22,11 +22,13 @@ def efektler() -> list[dict]:
     return json.loads(_KATALOG.read_text(encoding="utf-8"))
 
 
-def _anlar(sure, vurgular):
+def _anlar(sure, vurgular, son_pay=SON_PAY):
     """Geçerli, sıralı, birbirinden en az ARALIK uzak vurgu anları (0.01 sn)."""
     secilen = []
     for an in sorted(round(float(t), 2) for t in vurgular
-                     if 0 <= float(t) <= sure - SON_PAY):
+                     if 0 <= float(t) <= sure):
+        if an > sure - son_pay:
+            break
         if not secilen or an - secilen[-1] >= ARALIK:
             secilen.append(an)
             if len(secilen) == EN_COK:
@@ -89,20 +91,23 @@ def filtre(efekt_id, sure, genislik, yukseklik, fps, vurgular) -> str:
     if efekt_id not in ("nabiz", "tepki", "isaret"):
         raise ValueError(f"Bilinmeyen kesit efekti: {efekt_id}")
 
-    anlar = _anlar(sure, vurgular)
+    # Yuvarlanmış vurgudan sonra zarfın tamamı ve bir nötr kare sığmalı.
+    donus = 0.6 if efekt_id == "nabiz" else 0.4
+    pay = donus + float(1 / Fraction(_oran(fps)))
+    anlar = _anlar(sure, vurgular, pay)
     if not anlar:
         return "null"
 
     if efekt_id == "nabiz":
         # Vurguda %8 hızlı yakınlaşma (60 ms) ve yumuşak geri dönüş, ışıkta kısa parlama.
-        zarf = _zarf(anlar, 0.6, yukselis=0.06)
-        isik = _zarf(anlar, 0.6, yukselis=0.06, v="t")
+        zarf = _zarf(anlar, donus, yukselis=0.06)
+        isik = _zarf(anlar, donus, yukselis=0.06, v="t")
         return (_yakinlik(f"1+{NABIZ_YAKIN}*({zarf})", genislik, yukseklik, fps) + ","
                 f"eq=brightness='0.06*({isik})':contrast='1+0.06*({isik})':eval=frame")
 
     if efekt_id == "tepki":
         # Vurguda %6 içeri alıp kırpma payı içinde sars, kısa beyaz vuruş ekle.
-        zarf = _zarf(anlar, 0.4)
+        zarf = _zarf(anlar, donus)
         flas = _zarf(anlar, 0.15, v="t")
         return (_yakinlik(f"1+{TEPKI_YAKIN}*({zarf})", genislik, yukseklik, fps, salla=True) + ","
                 f"eq=brightness='0.12*({flas})':eval=frame")
@@ -111,7 +116,7 @@ def filtre(efekt_id, sure, genislik, yukseklik, fps, vurgular) -> str:
     kalin = max(4, round(genislik / 60))
     ince = max(2, round(genislik / 135))
     ilk = "+".join(f"between(t,{_say(a)},{_say(a + 0.14)})" for a in anlar)
-    son = "+".join(f"between(t,{_say(a)},{_say(a + 0.4)})" for a in anlar)
+    son = "+".join(f"between(t,{_say(a)},{_say(a + donus)})" for a in anlar)
     return (f"drawbox=x=0:y=0:w=iw:h=ih:color=0x50F5DE@0.55:t={ince}:enable='{son}',"
             f"drawbox=x=0:y=0:w=iw:h=ih:color=0x50F5DE@0.9:t={kalin}:enable='{ilk}'")
 
