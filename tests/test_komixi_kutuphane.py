@@ -88,6 +88,20 @@ class Kutuphane(KlipYayinTemel):
         bekleyen = kk.oge_ozeti(o, ks.bos_manifest(), simdi=pathlib.Path(o["mp4"]).stat().st_mtime + 15 * 86400)
         self.assertTrue(bekleyen["silme_onerisi"])
 
+    def test_yazi_formu_son_basilan_yaziyi_gosterir(self):
+        self.paket_yaz(klasor="eray-20261112-aaa", ad="klip-01")
+        o = ky.tara()[0]
+        ilk = {"aciklama": {"metin": "İlk yazı", "stil": "B", "bas_sn": 0.0, "bit_sn": 3.0}}
+        with mock.patch.object(kk.kyn, "yan_kayit_oku", return_value=ilk):
+            self.assertEqual(kk.oge_ozeti(o, ks.bos_manifest())["yazi"]["metin"], "İlk yazı")
+        son = {**ilk, "duzenleme": {"metin": "Çok iyi ĞÜŞİÖÇ", "stil": "C", "bas_sn": 0.0, "bit_sn": 21.5}}
+        with mock.patch.object(kk.kyn, "yan_kayit_oku", return_value=son):
+            y = kk.oge_ozeti(o, ks.bos_manifest())["yazi"]
+        self.assertEqual((y["metin"], y["stil"], y["bit_sn"]), ("Çok iyi ĞÜŞİÖÇ", "C", 21.5))
+        geri = {**ilk, "duzenleme": {"geri_alinan": "ea4a09c278fe"}}
+        with mock.patch.object(kk.kyn, "yan_kayit_oku", return_value=geri):
+            self.assertEqual(kk.oge_ozeti(o, ks.bos_manifest())["yazi"]["metin"], "İlk yazı")
+
     def test_imza_duzenleme_ile_degisir(self):
         j = self.paket_yaz(klasor="eray-20261112-aaa", ad="klip-01")
         o = ky.tara()[0]

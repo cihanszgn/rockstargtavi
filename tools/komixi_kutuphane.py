@@ -139,6 +139,9 @@ def oge_ozeti(o: dict, manifest: dict, simdi: float | None = None) -> dict:
     taban = taban if not taban or taban.endswith("/") else taban + "/"
     onizleme_url = (taban + yayinda["mp4_540"]) if taban and yayinda.get("mp4_540") and ks.yayinda_gecerli(kayit) else ""
     aciklama = (yan or {}).get("aciklama") or {}
+    son = (yan or {}).get("duzenleme")
+    if isinstance(son, dict) and "metin" in son:   # panelden yeniden basıldı: form şimdiki yazıyı/stili göstersin
+        aciklama = son
     return {
         "kimlik": o["id"], "goreli": o["goreli"], "imza": imza(o), "duz_imza": duz_imza(o["json"]),
         "yayinci": o.get("yayinci") or "", "kisa_ad": o.get("kisa_ad") or "", "oyun": o.get("oyun") or "",
