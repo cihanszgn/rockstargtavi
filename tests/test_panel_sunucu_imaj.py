@@ -33,3 +33,15 @@ def test_sunucu_imaji_gereksiz_paket_cekmez():
     metin = DOCKERFILE.read_text(encoding="utf-8")
     assert "--no-install-recommends" in metin
     assert "rm -rf /var/lib/apt/lists/*" in metin
+
+
+def test_kesit_secenek_kutulari_tam_genislik_girdi_bicimini_almaz():
+    """`.form input` metin kutusu biçimi (genişlik %100, 46 px) radyo/onay kutusuna geçerse telefonda düğmeler
+    dev görünür, yazı alta düşer. Seçenek alanı bunu kendi kuralıyla ezmeli."""
+    css = (KOK / "panel" / "static" / "app.css").read_text(encoding="utf-8")
+    kural = re.search(r"\.form \.secenek input:is\(\[type=radio\],\[type=checkbox\]\)\{([^}]*)\}", css)
+    assert kural, "seçenek kutuları için kural yok"
+    govde = kural.group(1)
+    assert "width:22px" in govde and "min-height:0" in govde and "padding:0" in govde
+    etiket = re.search(r"\.form \.secenek label\{([^}]*)\}", css)
+    assert etiket and "display:flex" in etiket.group(1)
