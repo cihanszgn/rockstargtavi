@@ -203,7 +203,10 @@ class Depo:
         t = self.taslak(kimlik)
         if t is None:
             raise KesitHatasi("Taslak bulunamadı.", 404)
-        return self.kok / "ham" / f"{kimlik}.{t['ham']['uzanti']}"
+        kaynak = t["ham"].get("kaynak", kimlik)
+        if not KIMLIK.fullmatch(str(kaynak)):
+            raise KesitHatasi("Ham video kaydı geçersiz.", 404)
+        return self.kok / "ham" / f"{kaynak}.{t['ham']['uzanti']}"
 
     def taslak(self, kimlik: str) -> dict | None:
         if not KIMLIK.match(kimlik or ""):
@@ -245,14 +248,26 @@ class Depo:
             raise KesitHatasi("Kanal seçilmedi ya da geçersiz.")
         hedef = hedef_coz(kanal, platformlar)
         with self._k:
+            kaynak = None
             for t in self.taslaklar():
                 if t["ham"].get("parmak_izi") == parmak and t["ham"].get("boyut") == boyut:
-                    return {"taslak": t["id"], "adres": f"/kesit/{t['id']}", "mesaj": "Bu video zaten yüklenmiş."}
+                    if t["hedef"]["kanal"] == kanal and set(t["hedef"]["platformlar"]) == set(hedef["platformlar"]):
+                        return {"taslak": t["id"], "adres": f"/kesit/{t['id']}", "mesaj": "Bu video zaten yüklenmiş."}
+                    if self.ham_yolu(t["id"]).is_file():
+                        kaynak = t
+            if kaynak:
+                kimlik = uuid.uuid4().hex
+                m = {"kanal": kanal, "platformlar": hedef["platformlar"], "parmak_izi": parmak,
+                     "boyut": boyut, "ad": kaynak["ham"].get("ad", "")}
+                bilgi = dict(kaynak["ham"], bicim=kaynak["ham"]["uzanti"])
+                t = yeni_taslak(kimlik, m, bilgi, kaynak["ham"]["sha256"], kim)
+                t["ham"]["kaynak"] = kaynak["ham"].get("kaynak", kaynak["id"])
+                self.kaydet(t)
+                return {"taslak": kimlik, "adres": f"/kesit/{kimlik}", "mesaj": "Video hazır; bu hedef için ayrı taslak açıldı."}
             for m_yol in (self.kok / "yukleme").glob("*/meta.json"):
                 m = _oku(m_yol, {})
-                if m.get("parmak_izi") == parmak and m.get("boyut") == boyut and not m.get("taslak"):
-                    m.update(kanal=kanal, platformlar=hedef["platformlar"])
-                    _yaz(m_yol, m)
+                if m.get("parmak_izi") == parmak and m.get("boyut") == boyut and not m.get("taslak") \
+                        and hedef_coz(m.get("kanal"), m.get("platformlar")) == hedef:
                     return self._yanit(m)
             self._disk(boyut)
             kimlik = uuid.uuid4().hex
@@ -301,6 +316,7 @@ class Depo:
         with self._k:
             m = self._meta(kimlik)
             if m.get("taslak"):
+                self._ilk_is_iste(self.taslak(m["taslak"]), is_kur)
                 return {"taslak": m["taslak"], "adres": f"/kesit/{m['taslak']}"}
             d = self.kok / "yukleme" / kimlik
             eksik = [i for i in range(m["parca_sayisi"]) if not (d / f"{i}.parca").is_file()]
@@ -335,9 +351,19 @@ class Depo:
             self.kaydet(t)
             m["taslak"] = kimlik
             _yaz(self._meta_yolu(kimlik), m)
-        if is_kur:
-            is_kur(t, "ilk")
+        self._ilk_is_iste(t, is_kur)
         return {"taslak": kimlik, "adres": f"/kesit/{kimlik}"}
+
+    def _ilk_is_iste(self, t: dict, is_kur) -> None:
+        if not is_kur or not t or t.get("is") or t.get("surumler") or t.get("durum") != "isleniyor":
+            return
+        try:
+            is_kur(t, "ilk")
+        except OSError:
+            with self._k:
+                t = self.taslak(t["id"]) or t
+                t["hata"] = "Video yüklendi. Hazırlama işi sıraya alınamadı; kendiliğinden yeniden denenecek."
+                self.kaydet(t)
 
     # ---------------------------------------------------------------- medya (ajan yükler)
     def medya_baslat(self, ad: str, boyut: int) -> Path:
@@ -413,8 +439,14 @@ def is_kur(merkez, depo: Depo, t: dict, mod: str, kim: str = "") -> dict:
             "ayar": ayar}
     anahtar = "kesit_isle:" + t["id"] + ":" + hashlib.sha256(
         json.dumps(veri, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:20]
-    i = merkez.is_ekle("kesit_isle", veri, kim, anahtar=anahtar)
     with depo._k:
+        with merkez._k:
+            # İş kaydedilip taslak bağlantısı yazılamadan kapanmış olabilir.
+            i = next((i for i in reversed(merkez._isler)
+                      if i.get("tur") == "kesit_isle" and i.get("veri", {}).get("taslak") == t["id"]
+                      and i.get("veri", {}).get("mod") == "ilk"), None) if mod == "ilk" else None
+            if i is None:
+                i = merkez.is_ekle("kesit_isle", veri, kim, anahtar=anahtar)
         t2 = depo.taslak(t["id"]) or t
         t2["is"] = {"id": i["id"], "mod": mod}
         if mod == "metin":
@@ -475,8 +507,25 @@ def _paket_uygula(depo: Depo, t: dict, mod: str, paket: dict) -> None:
     t["durum"], t["hata"] = "duzenle", ""
 
 
+def ilk_isleri_uzlastir(merkez, depo: Depo) -> int:
+    """Kaydedilen ham videonun ilk işi açılamadıysa açar; yeniden başlatmada da çalışır."""
+    n = 0
+    with depo._k:
+        for t in depo.taslaklar():
+            if t.get("durum") != "isleniyor" or t.get("is") or t.get("surumler"):
+                continue
+            try:
+                is_kur(merkez, depo, t, "ilk", "uzlastirma")
+                n += 1
+            except OSError:
+                t["hata"] = "Video yüklendi. Hazırlama işi sıraya alınamadı; kendiliğinden yeniden denenecek."
+                depo.kaydet(t)
+    return n
+
+
 def uzlastir(merkez, depo: Depo) -> int:
     """Biten `kesit_isle` işlerini taslaklara işler (her iş bir kez). -> işlenen iş sayısı"""
+    ilk_isleri_uzlastir(merkez, depo)
     n = 0
     with depo._k:
         for t in depo.taslaklar():
@@ -1077,6 +1126,7 @@ def hazirliklari_uzlastir(p) -> dict:
     sonuc = {"eklenen": 0, "iptal": 0}
     if m is None:
         return sonuc
+    ilk_isleri_uzlastir(m, depo(p))
     komutlar = [k for k in (yazma._belge(p, dogrula.KOMUT) or {}).get("komutlar") or [] if isinstance(k, dict)]
     sonuclar = yazma.komut_sonuclari(p)
     iptaller = {k.get("hedef") for k in komutlar if k.get("tur") == "komixi_iptal"}

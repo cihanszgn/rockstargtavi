@@ -114,6 +114,56 @@ MP4 = TABAN + f"kesit-{SHA}.mp4"
 
 
 class KesitPaylas(unittest.TestCase):
+    def test_instagram_kapsayicidan_once_hash_adli_videoyu_yeniden_denetler(self):
+        class DegisenAg(Ag):
+            def __init__(self):
+                super().__init__()
+                self.okuma = 0
+
+            def indir(self, url, azami=None):
+                self.okuma += 1
+                return BAYT if self.okuma == 1 else b"X" * len(BAYT)
+
+        ag = DegisenAg()
+        durum, ayrinti = self.paylas(kkomut(platformlar=["instagram"]), ag)
+        self.assertEqual(durum, "hata")
+        self.assertIn("onaylanan", ayrinti)
+        self.assertEqual(self.ig_kapsayicilari(ag), [])
+
+    def test_youtube_720_yedek_yolu_da_video_hashini_denetler(self):
+        class BozukAg(Ag):
+            def indir(self, url, azami=None):
+                return b"X" * len(BAYT)
+
+        with self.assertRaisesRegex(sy.PaylasimHatasi, "onaylanan"):
+            sy.yt_paylas(BozukAg(), {"CLIENT_ID": "cid", "CLIENT_SECRET": "fixture", "REFRESH_TOKEN": "fixture"},
+                         "tr", {"sosyal_tur": "klip", "diller": {"tr": {"baslik": "fixture", "yt_aciklama": "fixture",
+                                                                          "etiketler": []}}}, "", self.ayar_(),
+                         lambda **kw: None, {"mp4_720": MP4, "sha256": SHA})
+
+    def test_youtube_yalniz_dogrulanan_baytlari_yukler(self):
+        class DegisenAg(Ag):
+            def __init__(self):
+                super().__init__()
+                self.okuma, self.yuklenen = 0, []
+
+            def indir(self, url, azami=None):
+                self.okuma += 1
+                return BAYT if self.okuma == 1 else b"X" * len(BAYT)
+
+            def ham(self, method, url, *, govde=None, **kw):
+                if method == "PUT" and govde:
+                    self.yuklenen.append(govde)
+                return super().ham(method, url, govde=govde, **kw)
+
+        for kanal in ("ctrl-agame", "komixi"):
+            with self.subTest(kanal=kanal):
+                self.kayit = pathlib.Path(self.d.name) / kanal / "gonderilenler.json"
+                ag = DegisenAg()
+                durum, ayrinti = self.paylas(kkomut(kanal=kanal, platformlar=["youtube"]), ag)
+                self.assertEqual(durum, "tamam", ayrinti)
+                self.assertEqual(ag.yuklenen, [BAYT])
+
     def setUp(self):
         self.d = tempfile.TemporaryDirectory()
         self.addCleanup(self.d.cleanup)
@@ -261,6 +311,24 @@ class KuyrukIsleme(unittest.TestCase):
 
 
 class Uzlastirma(unittest.TestCase):
+    def test_yarim_kesitte_ayni_boydaki_baska_video_yuklenmez(self):
+        class BozukAg(Ag):
+            def indir(self, url, azami=None):
+                return b"X" * len(BAYT)
+
+        for hesap in ("tr", "klip"):
+            with self.subTest(hesap=hesap), tempfile.TemporaryDirectory() as d:
+                rec = {"id": f"kesit-{TASLAK}", "dil": hesap, "hesap": hesap, "platform": "youtube",
+                       "bicim": "short", "durum": "niyet", "sosyal_tur": "klip",
+                       "niyet_zamani": SIMDI.isoformat(), "oturum": "https://upload.example/oturum1",
+                       "boyut": len(BAYT), "medya_url": MP4}
+                kayit = {f"kesit-{TASLAK}|{hesap}|youtube|short": rec}
+                ag = BozukAg()
+                sy.uzlastir(ag, kayit, {**SIRLAR, **KLIP_SIRLARI}, self_ayar(), pathlib.Path(d) / "m.json",
+                            lambda: None, SIMDI, klip_yolu=pathlib.Path(d) / "klip.json", cikti=lambda *_: None)
+                self.assertEqual(rec["durum"], "elle_bak")
+                self.assertIn("onaylanan", rec["not"])
+
     def test_yarim_kesit_yuklemesi_kendi_medyasindan_surer(self):
         rec = {"id": f"kesit-{TASLAK}", "dil": "tr", "hesap": "tr", "platform": "youtube", "bicim": "short",
                "durum": "niyet", "sosyal_tur": "klip", "niyet_zamani": SIMDI.isoformat(),
