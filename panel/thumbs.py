@@ -15,7 +15,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-IZINLI_TAM = {"i.ytimg.com", "i9.ytimg.com", "medya.ctrl-agame.com"}
+IZINLI_TAM = {"i.ytimg.com", "i9.ytimg.com", "medya.ctrl-agame.com", "ctrl-agame.com"}  # site: paylaşılan Instagram kartları
 IZINLI_SON = (".cdninstagram.com", ".fbcdn.net")
 EN_BUYUK = 3 * 1024 * 1024
 TOPLAM_SINIR = 150 * 1024 * 1024

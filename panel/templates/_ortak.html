@@ -70,8 +70,9 @@
       {{ gorunurluk(g) }}
       {% if g.planli %}<span class="rozet uyari">{{ simge("saat") }}Planlı: {{ g.planli|tr }}</span>{% endif %}
     </div>
-    {% set baslik = g.baslik or g.metin.split("\n")[0] %}
-    <h3>{{ baslik|kirp(140) if baslik else "Başlıksız" }}</h3>
+    {# Defter-yalnız kaydın metni iç nottur: başlık yerine geçmez; bilinmeyen başlık açıkça söylenir. #}
+    {% set baslik = g.baslik or (g.metin.split("\n")[0] if g.kaynak != "defter" else "") %}
+    <h3>{{ baslik|kirp(140) if baslik else ("Başlık bilinmiyor" if g.kaynak == "defter" else "Başlıksız") }}</h3>
     <p class="zaman"><time datetime="{{ g.zaman.isoformat() if g.zaman else '' }}">{{ g.zaman|tr if g.zaman else "Tarih yok" }}</time>{% if g.zaman %} · {{ once(g.zaman) }}{% endif %}</p>
     {% set govde = g.metin if g.baslik else g.metin[baslik|length:]|trim %}
     {% if govde %}

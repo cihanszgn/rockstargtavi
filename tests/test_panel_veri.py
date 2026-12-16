@@ -196,6 +196,9 @@ def test_sira_araci_yoksa_hata(tmp_path):
     ("https://i.ytimg.com/vi/x/hq.jpg", True),
     ("https://scontent-ist1-1.cdninstagram.com/v/a.jpg", True),
     ("https://medya.ctrl-agame.com/klip/k.jpg", True),
+    ("https://ctrl-agame.com/kart/x-tr-ig.jpg", True),    # paylaşılan Instagram kartı
+    ("https://kotuctrl-agame.com/kart/x.jpg", False),
+    ("https://ctrl-agame.com.kotu.com/kart/x.jpg", False),
     ("http://i.ytimg.com/vi/x/hq.jpg", False),           # yalnız https
     ("https://i.ytimg.com:8443/x.jpg", False),           # başka kapı yok
     ("https://kul:sifre@i.ytimg.com/x.jpg", False),

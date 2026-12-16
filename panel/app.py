@@ -637,7 +637,8 @@ async def api_overview(request: Request):
     simdi = datetime.now(timezone.utc)
     o = dl.ozet(p.veri, simdi)
     for h in o["hesaplar"]:
-        h["son"] = h["son"].isoformat() if h["son"] else None
+        for k in ("son", "liste_guncelleme"):
+            h[k] = h[k].isoformat() if h.get(k) else None
     return JSONResponse({"sha": p.veri.sha, "kanal_guncelleme": p.veri.kanal_guncelleme.isoformat() if p.veri.kanal_guncelleme else None,
                          "kanal_sayilari": {a: p.veri.kanal_sayisi(a) for a in p.veri.hesap_durum},
                          **o, "uyarilar": _uyarilar(p, simdi)})

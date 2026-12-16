@@ -157,6 +157,13 @@ class Gonderi:
     yt_olcum_zaman: datetime | None = None
 
     @property
+    def liste_sonrasi(self) -> bool:
+        """Kanal listesi alındıktan sonra paylaşılmış, herkese açık sayılan defter kaydı (genel bakışta sayılır)."""
+        if self.kaynak != "defter" or self.gorunurluk == "private" or self.yt_olcum in ("gizli", "silinmis"):
+            return False
+        return self.yt_olcum == "acik" or self.durum.startswith("Yeni")
+
+    @property
     def tur_ad(self) -> str:
         return TUR_AD.get(self.tur, self.tur.title() if self.tur else "—")
 
@@ -233,6 +240,56 @@ def _hesap_anahtari_defter(kayit: dict) -> str:
     return f"{'komixi' if marka == 'komixi' else 'ctrl_agame'}_{platform}"
 
 
+SITE = "https://ctrl-agame.com"
+KART_KLASOR = "kart"   # tools/sosyal_derle.py kart_ad ile aynı ad: kart/<id>-<dil>-ig.jpg
+
+
+def _icerik_dizini(icerik: Any) -> dict[str, dict]:
+    if not isinstance(icerik, list):
+        return {}
+    return {str(x["id"]): x for x in icerik if isinstance(x, dict) and x.get("id") and isinstance(x.get("diller"), dict)}
+
+
+def _ig_ana_dil(d: dict, ayar: dict) -> str:
+    """Instagram gönderisinin hangi dilin başlığı ve kartıyla çıktığı (sosyal_yayinla.ig_icerik_dilleri ile aynı)."""
+    if d.get("icerik_dili"):
+        return str(d["icerik_dili"])
+    dil = str(d.get("dil") or "")
+    secim = ((ayar.get("hesaplar") or {}).get(dil) or {}).get("instagram_icerik") or {} if isinstance(ayar, dict) else {}
+    return str(secim.get("ana") or dil) if isinstance(secim, dict) else dil
+
+
+def _defter_zenginlestir(d: dict, platform: str, marka: str, kimlik: str, icerik: dict[str, dict],
+                         klip_ogesi: dict | None, klip_taban: str, ayar: dict) -> tuple[str, str, str]:
+    """Defter-yalnız gönderinin başlığı, kısa metni ve kapağı -> kendi ürettiğimiz kayıttan; bilinmiyorsa boş.
+
+    Başlık uydurulmaz: haber için data/icerik.json'daki paylaşılan dilin başlığı, klip için klip kaydının başlığı."""
+    if marka == "komixi":
+        k = klip_ogesi if isinstance(klip_ogesi, dict) else {}
+        metin = k.get("metin") if isinstance(k.get("metin"), dict) else {}
+        yayinda = k.get("yayinda") if isinstance(k.get("yayinda"), dict) else {}
+        kapak = ""
+        if yayinda.get("kapak") and isinstance(klip_taban, str) and klip_taban.startswith("https://"):
+            kapak = klip_taban.rstrip("/") + "/" + str(yayinda["kapak"]).lstrip("/")
+        return str(metin.get("baslik") or ""), str(metin.get("aciklama") or ""), kapak
+    x = icerik.get(str(d.get("id") or ""))
+    if not x:
+        return "", "", ""
+    dil = _ig_ana_dil(d, ayar) if platform == "instagram" else str(d.get("icerik_dili") or d.get("dil") or "")
+    t = x["diller"].get(dil)
+    if not isinstance(t, dict):
+        return "", "", ""
+    baslik = str(t.get("baslik") or "").strip()
+    metin = str(t.get("ozet") or "").strip()
+    kapak = ""
+    if platform == "instagram" and str(d.get("bicim") or "gorsel") == "gorsel" and re.fullmatch(r"[a-z0-9-]+", x["id"]) \
+            and re.fullmatch(r"[a-z]{2}", dil):
+        kapak = f"{SITE}/{KART_KLASOR}/{x['id']}-{dil}-ig.jpg"
+    elif platform == "youtube" and not d.get("gizli") and re.fullmatch(r"[A-Za-z0-9_-]{11}", kimlik):
+        kapak = f"https://i.ytimg.com/vi/{kimlik}/hqdefault.jpg"
+    return baslik, metin, kapak
+
+
 def yukle(kok: Path, sha: str = "") -> Veri:
     v = Veri(sha=sha)
     kl, h = json_oku(kok / "sosyal" / "kanal-liste.json", {})
@@ -253,6 +310,10 @@ def yukle(kok: Path, sha: str = "") -> Veri:
     v.ayarlar, h = json_oku(kok / "sosyal" / "ayarlar.json", {})
     if h:
         v.hatalar.append(h)
+    icerik, h = json_oku(kok / "data" / "icerik.json", [])
+    if h:
+        v.hatalar.append(h)
+    icerik_dizin = _icerik_dizini(icerik)
     if not isinstance(kl, dict):
         kl = {}
     if not isinstance(defter, dict):
@@ -326,27 +387,38 @@ def yukle(kok: Path, sha: str = "") -> Veri:
         if anahtar not in v.hesap_durum:
             continue  # bu hesap için kanal listesi hiç yok: karşılaştırma anlamsız
         z = zaman_coz(d.get("zaman"))
+        liste_zamani = v.hesap_durum[anahtar].get("guncelleme") or v.kanal_guncelleme
         if d.get("durum") == "elle_bak":
             durum = "Elle kontrol gerekiyor"
-        elif z and v.kanal_guncelleme and z > v.kanal_guncelleme:
-            durum = "Yeni — kanal listesine henüz girmedi"
+        elif z and liste_zamani and z > liste_zamani:
+            durum = "Yeni — kanal listesi alındıktan sonra paylaşıldı, sonraki ölçümde listeye girer"
         elif d.get("gizli"):
             durum = "Gizli yüklendi — herkese açık kanal listesinde görünmez"
         else:
             durum = "Kanalda bulunamadı (silinmiş olabilir)"
         marka, _ = HESAPLAR[anahtar]
         son = (olcum_gon.get(f"{platform}|{kimlik}") or {}).get("son") or {}
+        klip_id = klip_yt.get(kimlik, "") if platform == "youtube" else ""
+        baslik, metin, kapak = _defter_zenginlestir(
+            d, platform, marka, kimlik, icerik_dizin, ogeler.get(klip_id) if klip_id else None,
+            (klipler.get("taban") if isinstance(klipler, dict) else "") or "", v.ayarlar)
+        if baslik:
+            durum += "; başlık ve görsel kendi paylaşım kaydımızdan"
+        else:
+            durum += "; başlığı bilinmiyor: kanal listesinde de kendi kaydımızda da bu paylaşımın metni yok"
+        if d.get("not"):
+            durum += f" (not: {str(d['not'])[:200]})"
         v.gonderiler.append(Gonderi(
             hesap_anahtari=anahtar, marka=marka, platform=platform, kimlik=kimlik,
             tur={"gorsel": "IMAGE", "reel": "REELS", "short": "SHORT"}.get(str(d.get("bicim")), str(d.get("bicim") or "").upper()),
-            baslik="", metin=str(d.get("not") or ""), url=str(d.get("url") or ""), kapak="", zaman=z,
+            baslik=baslik, metin=metin, url=str(d.get("url") or ""), kapak=kapak, zaman=z,
             gorunurluk="private" if d.get("gizli") else "unknown",
             izlenme=_int(son.get("izlenme")) if platform == "youtube" else _int(son.get("views")),
             begeni=_int(son.get("begeni")) if platform == "youtube" else _int(son.get("likes")),
             yorum=_int(son.get("yorum")) if platform == "youtube" else _int(son.get("comments")),
             kaynak="defter", durum=durum, konu_id=str(d.get("id") or ""),
             dil=str(d.get("dil") or ""), sosyal_tur=str(d.get("sosyal_tur") or ""),
-            klip_id=klip_yt.get(kimlik, "") if platform == "youtube" else "",
+            klip_id=klip_id,
         ))
     v.gonderiler.sort(key=lambda g: g.zaman or datetime.min.replace(tzinfo=timezone.utc), reverse=True)
 
@@ -490,7 +562,7 @@ def yayin_seridi(v: Veri, simdi: datetime, gun: int = 14) -> dict:
             continue
         say = {d: 0 for d in gunler}
         for g in v.gonderiler:
-            if g.hesap_anahtari == anahtar and g.kaynak == "kanal" and g.zaman:
+            if g.hesap_anahtari == anahtar and (g.kaynak == "kanal" or g.liste_sonrasi) and g.zaman:
                 d = g.zaman.astimezone(TR).date()
                 if d in say:
                     say[d] += 1
@@ -506,8 +578,9 @@ def ozet(v: Veri, simdi: datetime) -> dict:
         if anahtar not in v.hesap_durum:
             continue
         kanal = [g for g in v.hesap(anahtar) if g.kaynak == "kanal"]
-        yayinlanan = [g for g in kanal if g.zaman and g.gorunurluk in ("public", "unknown")]
-        son = max((g.zaman for g in kanal if g.zaman), default=None)
+        sonra = [g for g in v.hesap(anahtar) if g.liste_sonrasi]   # liste alındıktan sonra paylaşılanlar (defterden)
+        yayinlanan = [g for g in kanal + sonra if g.zaman and g.gorunurluk in ("public", "unknown")]
+        son = max((g.zaman for g in kanal + sonra if g.zaman), default=None)
         turler: dict[str, int] = {}
         for g in kanal:
             turler[g.tur_ad] = turler.get(g.tur_ad, 0) + 1
@@ -520,7 +593,8 @@ def ozet(v: Veri, simdi: datetime) -> dict:
             "son": son, "son_tr": tr_zaman(son), "son_once": ne_zaman_once(son, simdi),
             "son_7_gun": sum(1 for g in yayinlanan if g.zaman >= simdi - timedelta(days=7)),
             "liste_durum": hd["durum"], "liste_hata": hd["hata"],
-            "defter_yalniz": sum(1 for g in v.hesap(anahtar) if g.kaynak == "defter"),
+            "liste_guncelleme": hd.get("guncelleme"), "liste_sonrasi": len(sonra),
+            "defter_yalniz": sum(1 for g in v.hesap(anahtar) if g.kaynak == "defter" and not g.liste_sonrasi),
         })
     takipci = {}
     for k, h in (v.hesap_olcum or {}).items():

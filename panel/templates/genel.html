@@ -12,7 +12,8 @@
   {% for u in uyarilar %}<li>{{ simge("uyari") }}<span>{{ u }}</span></li>{% endfor %}
 </ul>
 {% else %}
-<p class="temiz">{{ simge("tamam") }}Her şey yolunda: veri güncel, son işler hatasız bitti.</p>
+{% set sonra = ozet.hesaplar|sum(attribute="liste_sonrasi") %}
+<p class="temiz">{{ simge("tamam") }}Her şey yolunda: veri güncel, son işler hatasız bitti.{% if sonra %} Kanal listesi alındıktan sonra {{ sonra }} paylaşım daha çıktı; bunlar paylaşım defterinden gösteriliyor ve sayılıyor.{% endif %}</p>
 {% endif %}
 
 <section class="hesaplar" aria-label="Hesaplar">
@@ -20,7 +21,7 @@
   <article class="blok hesap">
     <div class="hesap-ust">
       <h2>{{ h.ad }}</h2>
-      {% if h.liste_durum == "tamam" %}{{ rozet_durum("iyi", "Liste tam") }}
+      {% if h.liste_durum == "tamam" %}{{ rozet_durum("iyi", "Liste tam" ~ ((" · " ~ (h.liste_guncelleme|kisa)) if h.liste_guncelleme else "")) }}
       {% elif h.liste_durum == "kismi" %}{{ rozet_durum("uyari", "Liste eksik") }}
       {% else %}{{ rozet_durum("kotu", "Liste alınamadı") }}{% endif %}
     </div>
@@ -32,6 +33,7 @@
       <dt>Türler</dt><dd>{% for ad, n in h.turler|dictsort(by="value", reverse=true) %}{{ ad }} {{ n }}{% if not loop.last %} · {% endif %}{% else %}—{% endfor %}</dd>
       {% if h.gorunurluk|length > 1 %}<dt>Görünürlük</dt><dd>{% for ad, n in h.gorunurluk|dictsort(by="value", reverse=true) %}{{ ad }} {{ n }}{% if not loop.last %} · {% endif %}{% endfor %}</dd>{% endif %}
     </dl>
+    {% if h.liste_sonrasi %}<p class="not">{{ simge("saat") }}{{ h.liste_sonrasi }} paylaşım listeden sonra paylaşıldı; son paylaşım ve son 7 gün bunları da sayar. Sonraki ölçümde listeye girer.</p>{% endif %}
     {% if h.defter_yalniz %}<p class="not">{{ simge("uyari") }}{{ h.defter_yalniz }} kayıt paylaşım defterinde var ama kanalda bulunamadı (silinmiş ya da gizlenmiş olabilir).</p>{% endif %}
   </article>
   {% endfor %}
