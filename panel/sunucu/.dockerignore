@@ -2,3 +2,15 @@
 !panel
 panel/**/__pycache__
 panel/sunucu
+!tools
+tools/*
+!tools/video_uret.py
+!tools/video_hf.py
+!video
+video/*
+!video/src
+video/src/*
+!video/src/olcu
+video/src/olcu/*
+!video/src/olcu/duzen.json
+!video/src/olcu/genislik.json
