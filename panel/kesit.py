@@ -22,12 +22,14 @@ import threading
 import time
 import unicodedata
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from starlette.requests import Request
 from starlette.responses import JSONResponse, RedirectResponse, Response, StreamingResponse
 from starlette.routing import Route
+
+from . import komixi_c
 
 PARCA = 5 * 1024 * 1024
 AZAMI_BAYT = int(float(os.environ.get("KESIT_AZAMI_MB") or 2048) * 1024 * 1024)
@@ -543,12 +545,14 @@ def ai_yeniden(merkez, depo: Depo, simdi: float | None = None) -> int:
 
 # ======================================================================= HTTP
 def depo(app) -> Depo:
+    """app (ya da ara katmanı) veya doğrudan Panel nesnesi -> o panelin tek Depo'su."""
     while not hasattr(app, "state") and hasattr(app, "app"):   # ara katman (güvenlik başlıkları)
         app = app.app
-    d = getattr(app.state, "kesit_depo", None)
+    p = app.state.panel if hasattr(app, "state") else app
+    d = getattr(p, "kesit_depo", None)
     if d is None:
-        d = Depo(app.state.panel.veri_klasor / "kesit")
-        app.state.kesit_depo = d
+        d = Depo(p.veri_klasor / "kesit")
+        p.kesit_depo = d
     return d
 
 
@@ -687,7 +691,8 @@ def _taslak_sayfasi(request: Request, t: dict, hatalar=None, durum=200, mesaj=""
         "mesaj": mesaj or request.query_params.get("mesaj", "")[:200], "efektler": _efektler(p),
         "stiller": _stiller(p), "YERLESIM": YERLESIM, "KANAL_AD": KANAL_AD, "PLATFORM_AD": PLATFORM_AD,
         "KANALLAR": KANALLAR, "DURUM_AD": DURUM_AD, "ajan": m.ajan_ozeti(), "sira_ozet": m.sira_ozeti(),
-        "kullanim": m.kullanim(), "EN_COK": KESIT_EN_COK, "paylasim": None}, durum)
+        "kullanim": m.kullanim(), "EN_COK": KESIT_EN_COK, "pay": paylasim_durumu(p, t["id"]),
+        "paylas_engel": paylasim_engeli(p, t), "simdi_tr": datetime.now(TR).strftime("%Y-%m-%dT%H:%M")}, durum)
 
 
 async def taslak_sayfasi(request: Request):
@@ -810,10 +815,347 @@ async def taslak_islem(request: Request):
             mesaj = f"{no}. sürüme dönüldü."
         else:
             return _taslak_sayfasi(request, t, ["Bilinmeyen işlem."], 400)
+        son = d.taslak(kimlik) or t
+    mesaj += await _onay_bayatsa_iptal(request, p, m, son, islem == "isle")
     if islem == "isle":
         await m.uyar()
     from urllib.parse import quote
     return RedirectResponse(f"/kesit/{kimlik}?mesaj={quote(mesaj)}", status_code=303)
+
+
+# ======================================================================= paylaşım (Paylaş / Zamanla / Şimdi paylaş)
+TR = timezone(timedelta(hours=3))
+KIP_AD = {"paylas": "Paylaş", "zamanla": "Zamanla", "simdi": "Şimdi paylaş"}
+_onay_k = threading.Lock()
+_onaylanan: set[str] = set()          # şu an onayı yazılan taslaklar (iki hızlı basış aynı anda geçemez)
+
+
+def oge_adi(kimlik: str) -> str:
+    return "kesit-" + kimlik
+
+
+def paylasim_metni(t: dict) -> dict:
+    m = t.get("metin") or {}
+    return {"baslik": str(m.get("baslik") or ""), "aciklama": str(m.get("aciklama") or ""),
+            "etiketler": [str(e) for e in m.get("etiketler") or []]}
+
+
+def paylasim_hedefi(t: dict) -> dict:
+    """Paylaşım hedefi her zaman yeniden süzülür: Komixi yalnız YouTube Shorts (diskteki taslak bozulsa bile)."""
+    h = t.get("hedef") or {}
+    return hedef_coz(h.get("kanal", ""), h.get("platformlar"))
+
+
+def etkin_surum(t: dict) -> dict | None:
+    return next((s for s in t.get("surumler") or [] if s.get("no") == t.get("etkin_surum")), None)
+
+
+def _sessiz(aralik, saat: int) -> bool:
+    """tools/sosyal_yayinla._aralik_icinde_mi ile aynı (panel kabında tools/ yok)."""
+    if not isinstance(aralik, dict):
+        return False
+    b, s = aralik.get("bas"), aralik.get("son")
+    if any(isinstance(v, bool) or not isinstance(v, int) or not 0 <= v <= 23 for v in (b, s)) or b == s:
+        return False
+    return b <= saat < s if b < s else (saat >= b or saat < s)
+
+
+def sessiz_aralik(ayar: dict, kanal: str):
+    ayar = ayar if isinstance(ayar, dict) else {}
+    k = ayar.get("klip")
+    if kanal == "komixi" and isinstance(k, dict) and "sessiz_saat_utc" in k:
+        return k.get("sessiz_saat_utc")
+    return ayar.get("video_sessiz_saat_utc")
+
+
+def tahmini_yayin(ayar: dict, kanal: str, kip: str, zaman: datetime | None = None,
+                  simdi: datetime | None = None) -> str:
+    """Onay sayfasındaki tahmin. Yayın akışı medya konunca hemen, yoksa iki saatte bir (UTC çift saat :17) koşar;
+    sessiz saatte (Şimdi paylaş hariç) bekler. Günlük sınır dolarsa ertesi güne kalabilir: tahmin bunu söyler."""
+    simdi = simdi or datetime.now(timezone.utc)
+    if kip == "simdi":
+        return "Bilgisayar açıksa yaklaşık 5–15 dakika içinde (sessiz saat beklenmez)."
+    if kip == "zamanla" and zaman is not None:
+        an = zaman
+        # seçilen saatten sonraki ilk düzenli tur (UTC çift saat, 17. dakika)
+        an = an.replace(minute=17, second=0, microsecond=0)
+        if an < zaman:
+            an += timedelta(hours=1)
+        if an.hour % 2:
+            an += timedelta(hours=1)
+    else:
+        an = simdi + timedelta(minutes=15)
+    aralik = sessiz_aralik(ayar, kanal)
+    for _ in range(48):
+        if not _sessiz(aralik, an.hour):
+            break
+        an = (an + timedelta(hours=1)).replace(minute=17, second=0, microsecond=0)
+        if an.hour % 2:
+            an += timedelta(hours=1)
+    return (f"{an.astimezone(TR).strftime('%d.%m.%Y %H:%M')} civarı (Türkiye saati). Günlük paylaşım sınırı "
+            "doluysa ertesi güne kalır.")
+
+
+def paylasim_durumu(p, kimlik: str) -> dict | None:
+    """Bu taslağın son kesit_paylas komutu ve sonucu; görünüm komixi_c ile aynı (tek kutu, Türkçe sonraki adım)."""
+    from . import dogrula, yazma
+    oge = oge_adi(kimlik)
+    komutlar = [k for k in (yazma._belge(p, dogrula.KOMUT) or {}).get("komutlar") or [] if isinstance(k, dict)]
+    sonuclar = yazma.komut_sonuclari(p)
+    an = datetime.now(timezone.utc)
+    iptaller = {k.get("hedef"): k for k in komutlar if k.get("tur") == "komixi_iptal" and k.get("oge") == oge}
+    for k in reversed(komutlar):
+        if not (k.get("tur") == "kesit_paylas" and k.get("oge") == oge):
+            continue
+        s = sonuclar.get(k.get("id")) or {}
+        son = dogrula.zaman(k.get("son"))
+        ip = iptaller.get(k.get("id"))
+        if s.get("durum") in komixi_c.PAYLASIM_BITTI:
+            durum, bitti = s["durum"], True
+        elif ip:
+            durum, bitti = "iptal_istendi", True
+        elif son and son > an:
+            durum, bitti = (s.get("durum") or "bekliyor"), False
+        else:
+            continue
+        pay = {"komut": k, "sonuc": s, "bitti": bitti, "durum": durum, "iptal": ip,
+               "iptal_sonuc": sonuclar.get((ip or {}).get("id")) or {}}
+        hazirlik = None
+        m = getattr(p, "komixi", None)
+        if m is not None and not bitti:
+            hazirlik = next((i for i in m.isler("kesit:" + kimlik, 60) if i["tur"] == "kesit_hazirla"
+                             and (i.get("veri") or {}).get("komut") == k.get("id")), None)
+        pay.update(komixi_c._paylasim_gorunumu(pay, hazirlik))
+        if durum == "tamam" and not ip:
+            pay["sonraki"] = "Gönderi birkaç dakika içinde seçtiğin hesaplarda görünür."
+        elif durum == "iptal":
+            pay["sonraki"] = "Video gönderilmedi. İstersen yeniden Paylaş'a basabilirsin."
+        return pay
+    return None
+
+
+def paylasim_engeli(p, t: dict) -> str | None:
+    """Paylaş düğmesi ve onay için ortak denetim. -> Türkçe neden ya da None."""
+    if t.get("durum") != "duzenle":
+        return "Taslak bilgisayarda hazırlanırken paylaşılamaz; yeni sürüm bitince yeniden dene."
+    s = etkin_surum(t)
+    if not s or not OZET.match(str(s.get("sha256") or "")) or not MEDYA_AD.match(str(s.get("mp4") or "")):
+        return "Önce bilgisayarın bir sürüm hazırlaması gerekir; paylaşılacak sürüm yok."
+    m = paylasim_metni(t)
+    if not m["baslik"].strip():
+        return "Başlık boş: önce başlığı yazıp Kaydet'e bas."
+    if len(m["baslik"]) > UZUNLUK["baslik"] or "\n" in m["baslik"] or len(m["aciklama"]) > UZUNLUK["aciklama"]:
+        return "Başlık ya da açıklama sınırı aşıyor; düzeltip Kaydet'e bas."
+    pay = paylasim_durumu(p, t["id"])
+    if pay and not pay["bitti"]:
+        return "Bu taslak için zaten bekleyen bir paylaşım komutu var."
+    if pay and pay["durum"] == "tamam" and not pay.get("iptal"):
+        return "Bu taslak zaten paylaşıldı; aynı video ikinci kez gönderilmez."
+    return None
+
+
+def _taslak_geri(kimlik: str) -> str:
+    return f"/kesit/{kimlik}"
+
+
+async def paylas(request: Request):
+    """Paylaş / Zamanla / Şimdi paylaş -> onay sayfası. Onayda (yazma.onay) kuyruğa kesit_paylas komutu yazılır ve
+    bilgisayara 'kesit_hazirla' işi açılır (medyayı genel medya dizinine o koyar; öncesinde video genelde yoktur)."""
+    from . import app as A
+    from . import yazma
+    from starlette.concurrency import run_in_threadpool
+    form = await A.csrf_dogrula(request)
+    if form is None:
+        return A.ret_403(request)
+    kimlik = request.path_params["kimlik"]
+    p, d, m = request.app.state.panel, depo(request.app), _merkez(request.app)
+    t = d.taslak(kimlik) if KIMLIK.match(kimlik) else None
+    if t is None:
+        return A.sayfa(request, "hata.html", {"baslik": "Taslak bulunamadı", "mesaj": "Bu taslak yok."}, 404)
+    geri = _taslak_geri(kimlik)
+    engel = await run_in_threadpool(paylasim_engeli, p, t)
+    if engel:
+        return yazma._yonlendir(geri, {"mesaj": engel})
+    kip = str(form.get("kip") or "")
+    if kip not in KIP_AD:
+        return yazma._yonlendir(geri, {"mesaj": "Paylaşım biçimi seçilmedi."})
+    s, metin, hedef = etkin_surum(t), paylasim_metni(t), paylasim_hedefi(t)
+    platformlar = hedef["platformlar"]
+    komut = {"id": secrets.token_hex(16), "tur": "kesit_paylas", "oge": oge_adi(kimlik), "dil": "tr",
+             "ad": "youtube" if "youtube" in platformlar else "instagram_reel", "kanal": hedef["kanal"],
+             "platformlar": platformlar, "kip": kip, "metin": metin, "metin_ozeti": komixi_c.metin_ozeti(metin),
+             "video_sha256": s["sha256"], "surum_no": int(s["no"])}
+    if s.get("poster") and re.fullmatch(r"[0-9a-f]{64}\.jpg", str(s["poster"])):
+        komut["poster"] = s["poster"]
+    zaman = None
+    if kip == "zamanla":
+        try:
+            zaman = datetime.strptime(str(form.get("zaman") or ""), "%Y-%m-%dT%H:%M").replace(tzinfo=TR)
+        except ValueError:
+            return yazma._yonlendir(geri, {"mesaj": "Zamanlama için tarih ve saat seç."})
+        simdi = datetime.now(timezone.utc)
+        if not simdi + timedelta(minutes=10) <= zaman <= simdi + timedelta(days=6):
+            return yazma._yonlendir(geri, {"mesaj": "Zaman en erken 10 dakika, en geç 6 gün sonrası olabilir."})
+        komut["zaman"] = zaman.astimezone(timezone.utc).isoformat(timespec="seconds")
+    hedef_ad = f"{KANAL_AD[hedef['kanal']]}: " + " ve ".join(PLATFORM_AD[x] for x in platformlar) + " (herkese açık)"
+    satirlar = [{"ad": "Başlık", "eski": "", "yeni": metin["baslik"]},
+                {"ad": "Açıklama", "eski": "", "yeni": (metin["aciklama"] or "(boş)")[:600]},
+                {"ad": "Etiketler", "eski": "", "yeni": " ".join(metin["etiketler"]) or "(yok)"},
+                {"ad": "Video", "eski": "", "yeni": f"{s['no']}. sürüm · {s.get('genislik')}×{s.get('yukseklik')} · "
+                                                     f"{float(s.get('sure') or 0):.1f} sn"},
+                {"ad": "Hedef", "eski": "", "yeni": hedef_ad}]
+    if zaman is not None:
+        satirlar.append({"ad": "Zaman", "eski": "", "yeni": zaman.strftime("%d.%m.%Y %H:%M") + " (Türkiye)"})
+    ayar = getattr(getattr(p, "veri", None), "ayarlar", None) or {}
+    satirlar.append({"ad": "Tahmini yayın", "eski": "",
+                     "yeni": tahmini_yayin(ayar, hedef["kanal"], kip, zaman.astimezone(timezone.utc) if zaman else None)})
+    aciklama = {"paylas": "Video sıradaki uygun turda (sessiz saatler ve günlük sınır korunarak) herkese açık gider.",
+                "zamanla": "Video seçtiğin saatten sonraki ilk turda herkese açık gider (sessiz saat ve sınır korunur).",
+                "simdi": "Sessiz saat beklenmez; günlük paylaşım sınırı yine korunur."}[kip]
+    aciklama += (" Gönderilecek olan tam bu video sürümü ve bu yazılardır; onaydan sonra sürüm ya da yazı değişirse "
+                 "paylaşılmaz. Önce bilgisayar videoyu denetleyip medya sunucusuna koyar; bilgisayar kapalıysa "
+                 "açılınca yapılır. Aynı taslak ikinci kez gitmez. Komut süresi içinde işlenmezse kendiliğinden düşer.")
+    if not m.ajan_acik():
+        aciklama += " Şu an bilgisayar kapalı görünüyor."
+    return yazma._onizleme_sayfasi(
+        request, baslik=KIP_AD[kip], tehlikeli=True, aciklama=aciklama, satirlar=satirlar, dosya=yazma.dogrula.KOMUT,
+        yamalar=None, komut=komut, eylem="kesit_paylas", ozet=f"Kesit {kip}: {metin['baslik']}"[:300],
+        mesaj=f"kesit {kip}: {kimlik}"[:200], geri=geri, dugme=KIP_AD[kip])
+
+
+def onay_al(p, komut: dict) -> str | None:
+    """yazma.onay çağırır (yazmadan hemen önce). Onaylanan sürüm/metin hâlâ etkin mi, bekleyen paylaşım yok mu?
+    None dönerse taslak `onay_birak` çağrılana dek ayrılır: aynı anda gelen ikinci onay geçemez."""
+    kimlik = str(komut.get("oge") or "")[len("kesit-"):]
+    d = depo(p)
+    with _onay_k:
+        if kimlik in _onaylanan:
+            return "Bu taslak için zaten bekleyen bir paylaşım komutu var."
+        t = d.taslak(kimlik) if KIMLIK.match(kimlik) else None
+        if t is None:
+            return "Taslak bulunamadı; hiçbir şey paylaşılmadı."
+        s = etkin_surum(t)
+        if not s or s.get("sha256") != komut.get("video_sha256") \
+                or komixi_c.metin_ozeti(paylasim_metni(t)) != komut.get("metin_ozeti") \
+                or paylasim_hedefi(t)["platformlar"] != komut.get("platformlar"):
+            return ("Video sürümü ya da yazısı önizlemeden sonra değişti; hiçbir şey paylaşılmadı. Yeni hâlini görüp "
+                    "yeniden Paylaş'a bas.")
+        engel = paylasim_engeli(p, t)
+        if engel:
+            return engel
+        _onaylanan.add(kimlik)
+    return None
+
+
+def onay_birak(komut: dict) -> None:
+    with _onay_k:
+        _onaylanan.discard(str(komut.get("oge") or "")[len("kesit-"):])
+
+
+def _hazirlik_isi_ac(p, komut: dict, kim: str) -> dict | None:
+    kimlik = str(komut["oge"])[len("kesit-"):]
+    t = depo(p).taslak(kimlik) or {}
+    s = next((x for x in t.get("surumler") or [] if x.get("sha256") == komut.get("video_sha256")), None)
+    if s is None:
+        return None
+    veri = {"oge": "kesit:" + kimlik, "taslak": kimlik, "komut": komut["id"], "mp4": s["mp4"],
+            "video_sha256": komut["video_sha256"], "poster": komut.get("poster")}
+    return p.komixi.is_ekle("kesit_hazirla", veri, kim, anahtar=f"kesit_hazirla:{komut['id']}")
+
+
+def paylasim_onaylandi(p, komut: dict, kim: str, sonuc: dict) -> None:
+    """yazma.onay çağırır: komut yazıcıya bırakıldıysa bilgisayara 'kesit_hazirla' işi açılır."""
+    if komut.get("tur") == "kesit_paylas" and sonuc.get("durum") in ("tamam", "bekliyor"):
+        _hazirlik_isi_ac(p, komut, kim)
+
+
+def hazirliklari_uzlastir(p) -> dict:
+    """Komut kuyruğa girdi ama iş açılamadan çökme olduysa işi açar; yazıcının reddettiği komutun işini düşürür
+    (komixi_c.hazirliklari_uzlastir'in kesit karşılığı; aynı anahtar kopya açmaz)."""
+    from . import dogrula, yazma
+    m = getattr(p, "komixi", None)
+    sonuc = {"eklenen": 0, "iptal": 0}
+    if m is None:
+        return sonuc
+    komutlar = [k for k in (yazma._belge(p, dogrula.KOMUT) or {}).get("komutlar") or [] if isinstance(k, dict)]
+    sonuclar = yazma.komut_sonuclari(p)
+    iptaller = {k.get("hedef") for k in komutlar if k.get("tur") == "komixi_iptal"}
+    with m._k:
+        isli = {(i.get("veri") or {}).get("komut"): i["durum"] for i in m._isler if i["tur"] == "kesit_hazirla"}
+    an = datetime.now(timezone.utc)
+    kuyrukta = set()
+    for k in komutlar:
+        kid = k.get("id")
+        if k.get("tur") != "kesit_paylas" or not dogrula.HEX32.match(str(kid or "")):
+            continue
+        kuyrukta.add(kid)
+        son = dogrula.zaman(k.get("son"))
+        if kid in isli or kid in iptaller or (sonuclar.get(kid) or {}).get("durum") in komixi_c.PAYLASIM_BITTI \
+                or not (son and son > an):
+            continue
+        if _hazirlik_isi_ac(p, k, "uzlastirma"):
+            sonuc["eklenen"] += 1
+    yazici = getattr(p, "yazici", None)
+    for kid, durum in isli.items():
+        if durum != "bekliyor" or not kid or kid in kuyrukta or yazici is None:
+            continue
+        if ((yazici.sonuc(kid) or {}).get("durum")) in komixi_c.YAZICI_RED:
+            sonuc["iptal"] += m.komut_isini_iptal(kid)
+    return sonuc
+
+
+async def paylasim_iptal(request: Request):
+    """"Paylaşımı iptal et": kuyruğa komixi_iptal (hedef = kesit_paylas kimliği) yazılır; yayın akışı hedefi
+    yüklemeden düşürür; bilgisayarın başlamamış hazırlık işi de iptal edilir."""
+    from . import app as A
+    from . import dogrula, yazma
+    from starlette.concurrency import run_in_threadpool
+    form = await A.csrf_dogrula(request)
+    if form is None:
+        return A.ret_403(request)
+    kimlik = request.path_params["kimlik"]
+    p, d, m = request.app.state.panel, depo(request.app), _merkez(request.app)
+    if not KIMLIK.match(kimlik) or d.taslak(kimlik) is None:
+        return A.sayfa(request, "hata.html", {"baslik": "Taslak bulunamadı", "mesaj": "Bu taslak yok."}, 404)
+    geri = _taslak_geri(kimlik)
+    pay = await run_in_threadpool(paylasim_durumu, p, kimlik)
+    if not pay or pay["durum"] == "iptal_istendi":
+        return yazma._yonlendir(geri, {"mesaj": "İptal zaten istendi." if pay else
+                                       "İptal edilecek bekleyen paylaşım yok."})
+    if pay["bitti"]:
+        return yazma._yonlendir(geri, {"mesaj": "Bu paylaşım zaten sonuçlandı; iptal edilecek bir şey yok."})
+    return yazma._yonlendir(geri, await _iptal_yaz(request, m, kimlik, pay["komut"]))
+
+
+async def _iptal_yaz(request: Request, m, kimlik: str, hk: dict) -> dict:
+    """Bekleyen kesit_paylas için kuyruğa komixi_iptal yazar; yazılınca bilgisayarın hazırlık işini düşürür."""
+    from . import dogrula, yazma
+    from starlette.concurrency import run_in_threadpool
+    an = datetime.now(timezone.utc)
+    komut = {"id": secrets.token_hex(16), "tur": "komixi_iptal", "oge": oge_adi(kimlik), "dil": "tr",
+             "ad": "youtube", "hedef": hk["id"], "olusturma": dogrula.iso(an),
+             "son": dogrula.iso(an + timedelta(days=3)), "kim": yazma._kim(request)}
+    sonuc = await yazma._yaz(request, dosya=dogrula.KOMUT, eylem="komixi_iptal", ozet=f"Kesit paylaşım iptali: {kimlik}",
+                             mesaj=f"kesit iptal: {kimlik}"[:200], komut=komut, istek_id=komut["id"])
+    if sonuc.get("durum") in ("tamam", "bekliyor"):
+        await run_in_threadpool(m.komut_isini_iptal, hk["id"])
+    return sonuc
+
+
+async def _onay_bayatsa_iptal(request: Request, p, m, t: dict, yeniden: bool) -> str:
+    """Onaydan sonra taslak değiştiyse onay geçersizdir: bekleyen paylaşım iptal edilir. Dönen metin mesaja eklenir."""
+    from starlette.concurrency import run_in_threadpool
+    pay = await run_in_threadpool(paylasim_durumu, p, t["id"])
+    if not pay or pay["bitti"]:
+        return ""
+    hk, s = pay["komut"], etkin_surum(t) or {}
+    if not yeniden and hk.get("metin_ozeti") == komixi_c.metin_ozeti(paylasim_metni(t)) \
+            and hk.get("video_sha256") == s.get("sha256"):
+        return ""
+    sonuc = await _iptal_yaz(request, m, t["id"], hk)
+    if sonuc.get("durum") in ("tamam", "bekliyor"):
+        return " Bekleyen paylaşım iptal edildi; yeni hâlini paylaşmak için yeniden Paylaş'a bas."
+    return " Bekleyen paylaşım iptal edilemedi; taslak sayfasındaki Paylaşımı iptal et düğmesini kullan."
 
 
 def _dosya_yaniti(yol: Path, request: Request, tur: str, gizli: bool = True) -> Response:
@@ -915,6 +1257,8 @@ def rotalar(girisli) -> list:
         Route("/kesit/medya/{ad}", girisli()(medya)),
         Route("/kesit/{kimlik}", girisli()(taslak_sayfasi)),
         Route("/kesit/{kimlik}/islem", girisli()(taslak_islem), methods=["POST"]),
+        Route("/kesit/{kimlik}/paylas", girisli()(paylas), methods=["POST"]),
+        Route("/kesit/{kimlik}/paylasim_iptal", girisli()(paylasim_iptal), methods=["POST"]),
         Route("/api/kesit/yukleme", girisli(api=True)(api_baslat), methods=["POST"]),
         Route("/api/kesit/yukleme/{kimlik}", girisli(api=True)(api_durum)),
         Route("/api/kesit/yukleme/{kimlik}/{no:int}", girisli(api=True)(api_parca), methods=["PUT"]),

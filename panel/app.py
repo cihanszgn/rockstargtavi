@@ -33,7 +33,7 @@ from starlette.responses import HTMLResponse, JSONResponse, RedirectResponse, Re
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from . import auth, data_loader as dl, denetim, komixi_c, kuyruk, repo, settings_tr, thumbs, yazici_istemci
+from . import auth, data_loader as dl, denetim, kesit, komixi_c, kuyruk, repo, settings_tr, thumbs, yazici_istemci
 
 BURASI = Path(__file__).resolve().parent
 CEREZ = "panel_oturum"
@@ -167,6 +167,9 @@ class Panel:
         with contextlib.suppress(Exception):
             from . import komixi_c
             komixi_c.hazirliklari_uzlastir(self)
+        with contextlib.suppress(Exception):
+            from . import kesit
+            kesit.hazirliklari_uzlastir(self)
 
     def baslat(self):
         if self.sabit_kok:
@@ -778,6 +781,7 @@ def uygulama(panel: Panel | None = None) -> Starlette:
         Route("/api/history/{kimlik}/revert", y.api_history_revert, methods=["POST"]),
         Route("/yoklama", saglik_yoklama),
         *komixi_c.rotalar(girisli),
+        *kesit.rotalar(girisli),
         *duzenleyici.rotalar(girisli),
         Mount("/static", StaticFiles(directory=BURASI / "static"), name="static"),
     ]

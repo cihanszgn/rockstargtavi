@@ -25,7 +25,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, RedirectResponse
 
 from . import app as A
-from . import auth, denetim, dogrula, jsonmetin, komixi_c, settings_tr
+from . import auth, denetim, dogrula, jsonmetin, kesit, komixi_c, settings_tr
 from .yazici_istemci import yeni_istek
 
 GITHUB_COMMIT = "https://github.com/cihanszgn/rockstargtavi/commit/"
@@ -217,13 +217,29 @@ async def onay(request: Request):
             and not komixi_c.surum_tutuyor(p.komixi.oge(o["komut"]["oge"]), o["komut"]):
         return _yonlendir(o["geri"], {"durum": "cakisma", "mesaj": "Klip ya da yazısı önizlemeden sonra değişti; "
                                       "hiçbir şey paylaşılmadı. Yeni hâlini görüp yeniden Paylaş'a bas."})
-    if o["komut"] is not None:
-        o["komut"] = {**o["komut"]}
-        an = datetime.now(timezone.utc)
-        son = komixi_c.komut_son(o["komut"], an) if o["komut"].get("tur") == "komixi_paylas" else an + dogrula.KOMUT_SURESI
-        o["komut"].update(olusturma=dogrula.iso(an), son=dogrula.iso(son), kim=_kim(request))
-    sonuc = await _yaz(request, dosya=o["dosya"], eylem=o["eylem"], ozet=o["ozet"], mesaj=o["mesaj"],
-                       yamalar=o["yamalar"], komut=o["komut"], istek_id=(o["komut"] or {}).get("id", ""))
+    kesit_k = o["komut"] is not None and o["komut"].get("tur") == "kesit_paylas"
+    if kesit_k:
+        # Onaylanan sürüm ve yazı hâlâ etkin mi, bekleyen paylaşım yok mu? (İki onay sayfası / iki hızlı basış.)
+        engel = await run_in_threadpool(kesit.onay_al, p, o["komut"])
+        if engel:
+            return _yonlendir(o["geri"], {"durum": "cakisma", "mesaj": engel})
+    try:
+        if o["komut"] is not None:
+            o["komut"] = {**o["komut"]}
+            an = datetime.now(timezone.utc)
+            son = komixi_c.komut_son(o["komut"], an) if o["komut"].get("tur") in ("komixi_paylas", "kesit_paylas") \
+                else an + dogrula.KOMUT_SURESI
+            o["komut"].update(olusturma=dogrula.iso(an), son=dogrula.iso(son), kim=_kim(request))
+        sonuc = await _yaz(request, dosya=o["dosya"], eylem=o["eylem"], ozet=o["ozet"], mesaj=o["mesaj"],
+                           yamalar=o["yamalar"], komut=o["komut"], istek_id=(o["komut"] or {}).get("id", ""))
+        if kesit_k:
+            # Bilgisayar sürümü denetleyip medyayı genel medya dizinine koysun (kapalıysa açılınca).
+            await run_in_threadpool(kesit.paylasim_onaylandi, p, o["komut"], _kim(request), sonuc)
+    finally:
+        if kesit_k:
+            kesit.onay_birak(o["komut"])
+    if kesit_k:
+        await p.komixi.uyar()
     if o["komut"] is not None and o["komut"].get("tur") == "komixi_paylas":
         # Bilgisayar klibi son kez denetleyip medyayı koysun ve manifesti göndersin (kapalıysa açılınca).
         await run_in_threadpool(komixi_c.paylasim_onaylandi, p, o["komut"], _kim(request), sonuc)

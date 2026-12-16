@@ -125,8 +125,46 @@
 
     <section class="blok" aria-labelledby="paylas-baslik">
       <h2 id="paylas-baslik">Paylaş</h2>
-      {% if paylasim %}{{ paylasim|safe }}{% else %}
-      <p class="metin-soluk">{% if etkin %}Paylaşım bu taslak için henüz açılmadı.{% else %}Önce bir sürüm hazırlanmalı.{% endif %}</p>
+      {% if pay %}
+      <div class="{{ {'tamam': 'tamam-kutu', 'hata': 'hata-kutu'}.get(pay.sinif, 'bilgi-kutu') }}" role="status">
+        {{ simge({"tamam": "tamam", "hata": "carpi"}.get(pay.sinif, "saat")) }}
+        <div><b>{{ pay.baslik }}{% if pay.zaman %} ({{ pay.zaman|iso|kisa }} sonrası){% endif %}{% if not pay.baslik.endswith('.') %}.{% endif %}</b>
+          {% if pay.mesaj %}<p>{{ pay.mesaj }}</p>{% endif %}
+          {% if pay.sonraki %}<p class="metin-soluk">{{ pay.sonraki }}</p>{% endif %}
+          {% if not pay.bitti %}
+          <form method="post" action="/kesit/{{ t.id }}/paylasim_iptal">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <button type="submit" class="dugme ikincil">{{ simge("carpi") }}Paylaşımı iptal et</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
+      {% if not paylas_engel %}
+      <p class="ara-bilgi">Seçili sürüm {% for p in t.hedef.platformlar %}{{ PLATFORM_AD.get(p, p) }}{% if not loop.last %} ve {% endif %}{% endfor %} için gider. Her düğme önce onay sayfası açar; aynı taslak iki kez gitmez.</p>
+      <div class="paylas-secenek">
+        <form method="post" action="/kesit/{{ t.id }}/paylas">
+          <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="kip" value="paylas">
+          <button type="submit" class="dugme">{{ simge("paylas") }}Paylaş</button>
+          <p class="ipucu">Sıradaki uygun saatte gider; sessiz saatler korunur.</p>
+        </form>
+        <form method="post" action="/kesit/{{ t.id }}/paylas" class="zamanla-formu">
+          <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="kip" value="zamanla">
+          <label for="zaman">Tarih ve saat (Türkiye saati)</label>
+          <div class="islem-satiri">
+            <input type="datetime-local" id="zaman" name="zaman" min="{{ simdi_tr }}" required>
+            <button type="submit" class="dugme ikincil">{{ simge("saat") }}Zamanla</button>
+          </div>
+          <p class="ipucu">En erken 10 dakika, en geç 6 gün sonrası.</p>
+        </form>
+        <form method="post" action="/kesit/{{ t.id }}/paylas">
+          <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="kip" value="simdi">
+          <button type="submit" class="dugme ikincil tehlikeli-cizgi">{{ simge("uyari") }}Şimdi paylaş</button>
+          <p class="ipucu">Sessiz saati beklemez; bilgisayar açıksa birkaç dakikada gider.</p>
+        </form>
+      </div>
+      {% elif not pay %}
+      <p class="ara-bilgi">{{ paylas_engel }}</p>
       {% endif %}
     </section>
 

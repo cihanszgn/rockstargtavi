@@ -30,14 +30,16 @@ from starlette.responses import FileResponse, JSONResponse, RedirectResponse, Re
 from starlette.routing import Route, WebSocketRoute
 from starlette.websockets import WebSocket, WebSocketDisconnect
 
-AGIR = ("temiz_uret", "onizleme", "yeniden_isle", "surum_geri", "paylas_hazirla", "arsivle")
+AGIR = ("temiz_uret", "onizleme", "yeniden_isle", "surum_geri", "paylas_hazirla", "arsivle", "kesit_isle",
+        "kesit_hazirla")
 HAFIF = ("esitle", "yazi_onizle", "stil_kare", "metin_kaydet", "kaldir", "kurtar", "geri_getir")
 IS_TURLERI = AGIR + HAFIF
 IS_AD = {"temiz_uret": "Yazısız kesim üretme", "onizleme": "Telefon önizlemesi", "yeniden_isle": "Yazıyı yeniden basma",
          "surum_geri": "Eski sürüme dönme", "paylas_hazirla": "Paylaşıma hazırlama", "arsivle": "Arşive taşıma",
          "esitle": "Kütüphaneyi eşitleme", "yazi_onizle": "Yazı önizleme karesi", "stil_kare": "Stil önizleme karesi",
          "metin_kaydet": "Başlık/açıklama kaydı", "kaldir": "Bekleyenlerden kaldırma", "kurtar": "Elenen klibi kurtarma",
-         "geri_getir": "Kaldırılanı geri getirme"}
+         "geri_getir": "Kaldırılanı geri getirme", "kesit_isle": "Yüklenen kesiti hazırlama",
+         "kesit_hazirla": "Kesiti paylaşıma hazırlama"}
 IS_DURUM = {"bekliyor": ("Sırada", "notr"), "calisiyor": ("Bilgisayarda çalışıyor", "uyari"), "tamam": ("Bitti", "iyi"),
             "hata": ("Hata", "kotu"), "iptal": ("İptal edildi", "notr")}
 KIRA_SN = {True: 20 * 60, False: 3 * 60}       # ağır / hafif iş kirası: ajan bu sürede bitirmezse iş sıraya döner
@@ -194,7 +196,7 @@ class Merkez:
             adaylar = [i for i in self._isler if i["durum"] == "bekliyor" and i["agir"] == agir]
             if not adaylar:
                 return None
-            adaylar.sort(key=lambda i: (i["tur"] != "paylas_hazirla", i["olusturma"]))
+            adaylar.sort(key=lambda i: (i["tur"] not in ("paylas_hazirla", "kesit_hazirla"), i["olusturma"]))
             i = adaylar[0]
             i.update(durum="calisiyor", deneme=i["deneme"] + 1, kira=_simdi() + KIRA_SN[agir], guncelleme=_simdi(),
                      jeton=secrets.token_hex(8), kira_doldu=False)
@@ -255,7 +257,7 @@ class Merkez:
         with self._k:
             n = 0
             for i in self._isler:
-                if i["tur"] == "paylas_hazirla" and i["durum"] == "bekliyor" \
+                if i["tur"] in ("paylas_hazirla", "kesit_hazirla") and i["durum"] == "bekliyor" \
                         and (i.get("veri") or {}).get("komut") == komut_id:
                     i.update(durum="iptal", guncelleme=_simdi())
                     n += 1

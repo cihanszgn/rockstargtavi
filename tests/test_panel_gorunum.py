@@ -9,7 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_panel_veri import yaz
 from test_panel_yazma import OGE, ayar, ayar_formu, giris, ortam  # noqa: E402,F401
 from test_komixi_c import esitle, kortam, oge  # noqa: E402,F401
-from panel import app, duzenleyici  # noqa: E402
+from panel import app, duzenleyici, kesit  # noqa: E402
+import test_kesit_panel as tk  # noqa: E402
 
 
 class Yapi(HTMLParser):
@@ -36,14 +37,24 @@ class Yapi(HTMLParser):
 
 
 @pytest.fixture()
-def sayfalar(kortam):
+def sayfalar(kortam, monkeypatch):
     c, origin, depo = kortam
+    import test_komixi_c
+    monkeypatch.setattr(tk, "YETKI", {"Authorization": "Bearer " + test_komixi_c.ANAHTAR})
+    monkeypatch.setattr(kesit, "ffprobe_oku", lambda yol: {"sure": 42.0, "genislik": 1920, "yukseklik": 1080,
+                                                            "fps": 30.0, "ses": True, "bicim": "mp4"})
+    c.ic = c.app
+    while not hasattr(c.ic, "router"):
+        c.ic = c.ic.app
+    kesit.depo(c.app).disk_bos = lambda: 100 * 10 ** 9
     yaz(depo / "otomasyon/klip-yayincilar.json", {"yayincilar": [{"kanal": "ornek", "ad": "Örnek yayıncı"}]})
     yaz(depo / "video/senaryo/ornek.json", {"sahneler": [{"anlatim": "Yeni oyunları tanıyalım."}]})
     sonuc = {"giris": c.get("/giris").text}
     giris(c)
     esitle(c, oge("kl1", altyazi=[{"i": 0, "metin": "Uzun bir konuşma satırının tamamı telefonda da okunmalı.",
                                     "bas": 0.2, "bit": 1.4}]))
+    kesit_t = tk.yeni_taslak(c, b"kesit-video" * 10)
+    tk.ajan_bitir(c, kesit_t, tk._paket(kesit_t))
     for ad, yol in {
         "ctrl": "/ctrl-agame", "sira": "/ctrl-agame?bolum=sira", "genel": "/", "sifre": "/sifre",
         "komixi": "/komixi", "komixi_klip": "/komixi/klip/kl1", "komixi_stiller": "/komixi/stiller?duzenle=A",
@@ -52,6 +63,7 @@ def sayfalar(kortam):
         "duzenleyici": "/duzenleyiciler",
         **{ad: "/duzenleyiciler/" + ad for ad in duzenleyici.ADLAR},
         "hata": "/kaynaklar/duzenle?id=bilinmeyen",
+        "kesit": "/kesit", "kesit_taslak": "/kesit/" + kesit_t,
     }.items():
         r = c.get(yol)
         assert r.status_code == (404 if ad == "hata" else 200), ad

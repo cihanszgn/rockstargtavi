@@ -54,18 +54,24 @@ import klip_yeniden as kyn  # noqa: E402
 import komixi_kutuphane as kk  # noqa: E402
 import yayin_klip as yk  # noqa: E402
 import uyanik_tut  # noqa: E402
+import kesit_uret  # noqa: E402
 import json_guvenli as jg
 
 SURUM = "faz-c-1"
-AGIR = frozenset({"temiz_uret", "onizleme", "yeniden_isle", "surum_geri", "paylas_hazirla"})
+AGIR = frozenset({"temiz_uret", "onizleme", "yeniden_isle", "surum_geri", "paylas_hazirla", "kesit_isle",
+                  "kesit_hazirla"})
 HAFIF = frozenset({"esitle", "yazi_onizle", "stil_kare", "metin_kaydet", "kaldir", "kurtar", "geri_getir"})
 IZINLI = AGIR | HAFIF
 IS_AD = {"temiz_uret": "Yazısız kesim", "onizleme": "Telefon önizlemesi", "yeniden_isle": "Yazıyı yeniden basma",
          "surum_geri": "Eski sürüme dönme", "paylas_hazirla": "Paylaşıma hazırlama", "esitle": "Kütüphane eşitleme",
          "yazi_onizle": "Yazı önizleme", "stil_kare": "Stil önizleme", "metin_kaydet": "Başlık/açıklama kaydı",
-         "kaldir": "Kaldırma", "kurtar": "Kurtarma", "geri_getir": "Geri getirme", "arka": "Arka plan hazırlığı"}
+         "kaldir": "Kaldırma", "kurtar": "Kurtarma", "geri_getir": "Geri getirme", "arka": "Arka plan hazırlığı",
+         "kesit_isle": "Yüklenen kesiti hazırlama", "kesit_hazirla": "Kesiti paylaşıma hazırlama"}
 KLIP_KIMLIK = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{2,120}")
 MEDYA_AD = re.compile(r"[0-9a-f]{64}\.(mp4|jpg|png)")
+KESIT_MEDYA_AD = re.compile(r"[0-9a-f]{64}\.(mp4|jpg|png|json)")
+KESIT_TASLAK = re.compile(r"[0-9a-f]{32}")
+SHA256 = re.compile(r"[0-9a-f]{64}")
 ESITLE_ARALIK_SN = 600
 POSTER_BUTCE_SN = 90
 DURUM_ARALIK_SN = 15
@@ -158,6 +164,14 @@ def anahtar_uret(sunucu: str) -> str:
 
 
 # ----------------------------------------------------------------------------- hata sınıflandırma ve güvenlik
+def _dosya_sha(yol: pathlib.Path) -> str:
+    h = hashlib.sha256()
+    with open(yol, "rb") as f:
+        while blok := f.read(1 << 20):
+            h.update(blok)
+    return h.hexdigest()
+
+
 def siniflandir(e: BaseException) -> tuple[str, bool]:
     """-> (Türkçe mesaj, kalıcı mı). Kalıcı hata yeniden denenmez; geçici olanı sunucu sıraya geri koyar."""
     if isinstance(e, Kalici):
@@ -168,6 +182,8 @@ def siniflandir(e: BaseException) -> tuple[str, bool]:
         return str(e) or "Klip hatası.", True
     if isinstance(e, getattr(yk, "KlipHatasi", ())):
         return str(e) or "Klip hatası.", True
+    if isinstance(e, kesit_uret.UretimHatasi):
+        return str(e) or "Kesit üretilemedi.", True
     if isinstance(e, kl.KilitDolu):
         return f"Başka klip işi sürüyor ({e}); sonra yeniden denenecek.", False
     if isinstance(e, (OSError, subprocess.SubprocessError, TimeoutError)):
@@ -382,6 +398,46 @@ class Istemci:
         if kod == 413:
             raise Kalici("Dosya sunucunun kabul ettiği boyuttan büyük.")
         raise Gecici(f"Medya yüklenemedi ({kod}).")
+
+    # ------------------------------------------------------------ Faz D: yüklenen kesitler (panel/kesit.py uçları)
+    def kesit_ham_indir(self, taslak: str, hedef: pathlib.Path, boyut: int) -> None:
+        self._indir("/ajan/kesit/" + taslak + "/ham", hedef, boyut, zaman=3600)
+
+    def kesit_medya_al(self, ad: str, hedef: pathlib.Path) -> None:
+        self._indir("/ajan/kesit/medya/" + ad, hedef, None, zaman=1800)
+
+    def kesit_medya_koy(self, yol: pathlib.Path, uzanti: str) -> str:
+        govde = pathlib.Path(yol).read_bytes()
+        ad = f"{hashlib.sha256(govde).hexdigest()}.{uzanti}"
+        tur = {"mp4": "video/mp4", "jpg": "image/jpeg", "png": "image/png", "json": "application/json"}[uzanti]
+        kod, _ = self._istek("PUT", "/ajan/kesit/medya/" + ad, govde, tur=tur, zaman=900)
+        if kod in (200, 201):
+            return ad
+        if kod == 507:
+            raise Kalici("Sunucuda yer kalmadı (disk tabanı); panelde yer açıp yeniden işlet.")
+        if kod == 413:
+            raise Kalici("Çıktı sunucunun kabul ettiği boyuttan büyük.")
+        raise Gecici(f"Kesit dosyası sunucuya konamadı ({kod}).")
+
+    def _indir(self, yol: str, hedef: pathlib.Path, boyut: int | None, zaman: float) -> None:
+        """Akışla indirir (bellekte tutmaz); boyut verilmişse tutmalı."""
+        r = urllib.request.Request(self.sunucu + yol, headers=self.basliklar())
+        hedef = pathlib.Path(hedef)
+        hedef.parent.mkdir(parents=True, exist_ok=True)
+        n = 0
+        try:
+            with urllib.request.urlopen(r, timeout=zaman) as c, open(hedef, "wb") as f:  # noqa: S310
+                while blok := c.read(1 << 20):
+                    n += len(blok)
+                    f.write(blok)
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                raise Kalici("Dosya sunucuda bulunamadı.") from None
+            raise Gecici(f"Sunucu {e.code} döndü (indirme).") from None
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            raise Gecici(f"Sunucuya ulaşılamadı ({type(e).__name__}).") from None
+        if boyut is not None and n != boyut:
+            raise Gecici(f"İndirme yarım kaldı ({n}/{boyut} bayt); yeniden denenecek.")
 
     def kutuphane_gonder(self, belge: dict) -> None:
         self._json("POST", "/ajan/kutuphane", belge, zaman=120)
@@ -1007,6 +1063,67 @@ class Ajan:
         except ky.Hata as e:
             gunluk(f"paylaşım turu elle başlatılamadı (zamanlanmış tur yine alır): {e}")
         self.esitle_gerek.set()
+        return {"durum": "hazir"}
+
+    # ---------------------------------------------------------------- Faz D: yüklenen kesitler
+    def is_kesit_isle(self, veri: dict) -> dict:
+        """Yüklenen kesitten taslak sürümü (döküm, bölüm seçimi, büyük model metni, 9:16 çıktı): tools/kesit_uret.py."""
+        taslak = veri.get("taslak")
+        if not isinstance(taslak, str) or not KESIT_TASLAK.fullmatch(taslak):
+            raise Kalici("Taslak kimliği geçersiz.")
+        ist = self.istemci
+
+        class _Kopru:   # kesit_uret.isle'nin beklediği iki yöntem -> panelin /ajan/kesit uçları
+            @staticmethod
+            def ham_indir(t, hedef, boyut):
+                return ist.kesit_ham_indir(t, hedef, boyut)
+
+            @staticmethod
+            def medya_koy(yol, uzanti):
+                return ist.kesit_medya_koy(yol, uzanti)
+
+        dizin = kk.panel_dizini() / "kesit-is"
+        dizin.mkdir(parents=True, exist_ok=True)
+        # Konuşma dökümü ve render ekran kartını kullanır: günlük klip turuyla aynı anda koşmaz (bekler, sonra sıraya döner).
+        with klip_kilidi("video yükleme taslağı", KILIT_BEKLE_SN[True]):
+            return kesit_uret.isle(veri, _Kopru(), dizin)
+
+    def is_kesit_hazirla(self, veri: dict) -> dict:
+        """Cio'nun Paylaş onayından sonra: onaylanan sürümü (özeti doğrulanmış) genel medya dizinine `kesit-<sha>.mp4`
+        olarak koyar (önce poster) ve paylaşım turunu başlatır. Yayını GitHub Actions yapar; burada hesap jetonu yok."""
+        taslak, mp4, sha, poster = veri.get("taslak"), veri.get("mp4"), veri.get("video_sha256"), veri.get("poster")
+        if not isinstance(taslak, str) or not KESIT_TASLAK.fullmatch(taslak):
+            raise Kalici("Taslak kimliği geçersiz.")
+        if not (isinstance(sha, str) and SHA256.fullmatch(sha) and mp4 == sha + ".mp4"):
+            raise Kalici("Onaylanan video bilgisi geçersiz; panelden yeniden Paylaş'a bas.")
+        if poster is not None and not (isinstance(poster, str) and KESIT_MEDYA_AD.fullmatch(poster)
+                                       and poster.rsplit(".", 1)[1] in ("jpg", "png")):
+            raise Kalici("Kapak adı geçersiz.")
+        hedef = ky.hedef_dogrula(os.environ.get("KLIP_YUKLEME_HEDEFI") or ky.YUKLEME_HEDEFI_VARSAYILAN)
+        dizin = kk.panel_dizini() / "kesit-yukle" / taslak
+        dizin.mkdir(parents=True, exist_ok=True)
+        adlar = [a for a in (poster, mp4) if a]
+        for ad in adlar:   # önce hepsi indirilip doğrulanır: tek dosya tutmazsa hiçbiri genel dizine gitmez
+            yerel = dizin / ad
+            if not yerel.is_file() or _dosya_sha(yerel) != ad.split(".")[0]:
+                self.istemci.kesit_medya_al(ad, yerel)
+            if _dosya_sha(yerel) != ad.split(".")[0]:
+                yerel.unlink(missing_ok=True)
+                raise Kalici("Sunucudaki dosyanın özeti onaylanan sürümle tutmuyor; paylaşılmadı. "
+                             "Taslağı izleyip yeniden Paylaş'a bas.")
+        # Kapak önce: video herkese açık dizine düştüğünde paylaşım turu kapağı da bulsun.
+        for ad in adlar:
+            yerel, uzak = dizin / ad, "kesit-" + ad
+            if ky.uzak_boyut(hedef, uzak) == yerel.stat().st_size:
+                continue
+            try:
+                ky.scp_yukle(yerel, hedef, uzak)
+            except ky.Hata as e:
+                raise Gecici(f"Medya sunucusuna yükleme bitmedi: {e}") from None
+        try:
+            ky.paylasim_turu_baslat()
+        except ky.Hata as e:
+            gunluk(f"paylaşım turu elle başlatılamadı (zamanlanmış tur yine alır): {e}")
         return {"durum": "hazir"}
 
     # ---------------------------------------------------------------- yaşam döngüsü

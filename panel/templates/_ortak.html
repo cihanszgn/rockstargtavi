@@ -6,6 +6,7 @@
       ("genel", "/", "Genel bakış", "genel"),
       ("ctrl", "/ctrl-agame", "ctrl-agame", "ctrl"),
       ("komixi", "/komixi", "Komixi", "komixi"),
+      ("kesit", "/kesit", "Video yükle ve Shorts", "paylas"),
       ("kaynaklar", "/kaynaklar", "Haber kaynakları", "kaynak"),
       ("duzenleyiciler", "/duzenleyiciler", "Düzenleyiciler", "kaydet"),
       ("ayarlar", "/ayarlar", "Ayarlar", "ayar"),
@@ -16,7 +17,7 @@
 </ul>
 <div class="gez-baslik" aria-hidden="true">Sonraki aşamalar</div>
 <ul class="gez" aria-label="Sonraki aşamalar">
-  {% for ad in ["Video yükle ve Shorts", "Paylaşılanı düzenleme"] %}
+  {% for ad in ["Paylaşılanı düzenleme"] %}
   <li><span class="pasif" aria-disabled="true">{{ simge("yakinda") }}{{ ad }}<span class="etiket-yakinda">Yakında</span></span></li>
   {% endfor %}
 </ul>
