@@ -395,6 +395,20 @@ class NewsTests(unittest.TestCase):
             (root/'missing.html').write_text('<a href="/index.html#ok">back</a>',encoding='utf-8')
             self.assertEqual(h.baglantilari_kontrol(root)['bozuk'],0)
 
+    def test_link_checker_ignores_panel_app_templates_but_not_site_pages(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=pathlib.Path(temp)
+            (root/'index.html').write_text('<a href="/index.html">ana</a>',encoding='utf-8')
+            sablon=root/'panel'/'templates';sablon.mkdir(parents=True)
+            (sablon/'x.html').write_text('<a href="/komixi">k</a><a href="{{ u }}">u</a>',encoding='utf-8')
+            self.assertEqual(h.baglantilari_kontrol(root),{'sayfa':1,'baglanti':1,'bozuk':0})
+            alt=root/'haber'/'panel';alt.mkdir(parents=True)
+            (alt/'index.html').write_text('<a href="/yok.html">y</a>',encoding='utf-8')
+            with self.assertRaises(ValueError):h.baglantilari_kontrol(root)
+
+    def test_site_links_in_this_repo_are_intact(self):
+        self.assertEqual(h.baglantilari_kontrol()['bozuk'],0)
+
     def test_source_failure_is_reported_without_fabricated_items(self):
         with patch.object(h, 'getir', side_effect=OSError('source unavailable')):
             status, items = h.kaynak_tara(h.CONFIG['kaynaklar'][0], NOW)

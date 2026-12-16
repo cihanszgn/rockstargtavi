@@ -756,7 +756,9 @@ class Sayfa(HTMLParser):
 
 
 def baglantilari_kontrol(root=ROOT):
-    pages = {p.resolve(): Sayfa(p.read_text(encoding='utf-8')) for p in root.rglob('*.html') if '.git' not in p.parts}
+    # panel/ ayrı bir sunucu uygulaması: şablonlarındaki /komixi, {{ ... }} gibi adresler site dosyası değildir.
+    pages = {p.resolve(): Sayfa(p.read_text(encoding='utf-8')) for p in root.rglob('*.html')
+             if '.git' not in p.parts and p.relative_to(root).parts[0] != 'panel'}
     errors, n = [], 0
     for path, page in pages.items():
         for link in page.links:
