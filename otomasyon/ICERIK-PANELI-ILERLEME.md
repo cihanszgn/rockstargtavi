@@ -72,7 +72,14 @@
 16. **Ekran görüntülerindeki tarih alanı** — başsız tarayıcı İngilizce yerel ayarla açıldığı için tarih kutusu 'mm/dd/yyyy' gösterdi; Türkçe telefonda tarayıcı kendi biçimini gösterir. Uygulanamaz.
 
 ## 2026-12-16 — DA (gpt-6.1-sol) 11 madde düzeltme turu (Opus 5.5, OPUS-YEDEK)
-- [x] #7 kira jetonu (panel + ajan): eski deneme yeni denemeyi bitiremez/uzatamaz/geri alamaz — e60c9c9987
-- [x] #2 yazıcı: istek `isleniyor/`a taşınarak üstlenilir, açılışta sürdürülür, uzakta `Panel-Istek` izi varsa yeniden uygulanmaz — 129cea8043 (sunucuda `kuyruk/isleniyor` 0700 panelyazici)
-- [x] #3 `tools/defter_gonder.py`: gönderi kaydı yazılamazsa adım kırmızı + yedek dal `sosyal-defter-bekleyen/<run>`; sonraki tur yayından önce uzlaştırır — d8d7d854b7
+- [x] #7 kira jetonu (panel + ajan): eski deneme yeni denemeyi bitiremez/uzatamaz/geri alamaz — d26f14363f
+- [x] #2 yazıcı: istek `isleniyor/`a taşınarak üstlenilir, açılışta sürdürülür, uzakta `Panel-Istek` izi varsa yeniden uygulanmaz — e24912613c (sunucuda `kuyruk/isleniyor` 0700 panelyazici)
+- [x] #3 `tools/defter_gonder.py`: gönderi kaydı yazılamazsa adım kırmızı + yedek dal `sosyal-defter-bekleyen/<run>`; sonraki tur yayından önce uzlaştırır — 5a14646980
 - [ ] sırada: #1 onaylı sürüm (özet+metin dondurma), #4, #5, #10, #8, #9, #6, #11, dağıtım, kabul kanıtları
+- [x] #1 onay anında video sha256 + başlık/açıklama/etiket dondurulur; değişirse komut reddedilir — eda2bb0041
+- [x] #4 sonuç sayfası `ayrinti` alanını gösterir; #5 “Paylaşımı iptal et” (yükleme başlamadıysa) — 386180d16f
+- [x] #10 komut ↔ “paylaşıma hazırla” işi uzlaştırması (açılışta ve her depo turunda) — 8c6bcb9abc
+- [x] #8 bayat metin/yazı formu 409 + yan yana karşılaştırma; #9 kaydedilmemiş form uyarısı, otomatik yenileme durur — 0a3ac33ccb
+- [x] #6 konuşma altyazısı düzenleyici (satır metni, gizle, ±1 sn kaydırma, satır önizleme, altyazı yüksekliği), kelime sayısı değişince vurgu yeniden dağılır; “Klibi kısalt” (baş/son) — e414dbfba2
+- [x] #11 sürüm listesinde kapak, yazı, kesim/altyazı özeti ve zaman; dönüşte o sürümün ayarları taban olur — a11de61e5c
+- Açık: kısaltılan klibin paket/manifest `sure` alanı özgün kalır (yayında dosyadan ölçülür); boş renk/boyut alanı stil varsayılanına döner; eski (bu özellikten önceki) sürümlerin yazısı bilinmez.
