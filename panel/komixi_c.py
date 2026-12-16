@@ -176,11 +176,13 @@ class Merkez:
             if degisti:
                 self._kaydet()
 
-    def _geri_koy(self, i: dict, neden: str, kira_doldu: bool = False) -> None:
+    def _geri_koy(self, i: dict, neden: str, kira_doldu: bool = False, gercek_hata: bool = False) -> None:
         # kira_doldu: iş bilgisayarda hâlâ sürüyor olabilir (uyku); aynı deneme bildirirse geri yazılır
         i["kira_doldu"] = kira_doldu
-        if i["deneme"] >= AZAMI_DENEME:
-            i.update(durum="hata", hata=f"{neden} {AZAMI_DENEME} denemede bitmedi; yeniden başlatabilirsin.",
+        if gercek_hata:
+            i['hata_sayisi'] = i.get('hata_sayisi', 0) + 1
+        if gercek_hata and i['hata_sayisi'] >= AZAMI_DENEME:
+            i.update(durum="hata", hata=f"{neden} İş {AZAMI_DENEME} kez hata verdi; yeniden başlatabilirsin.",
                      guncelleme=_simdi())
         else:
             i.update(durum="bekliyor", kira=0.0, guncelleme=_simdi(), hata=neden)
@@ -244,7 +246,7 @@ class Merkez:
             if kalici:
                 i.update(durum="hata", hata=_kisa(mesaj, 500), guncelleme=_simdi())
             else:
-                self._geri_koy(i, _kisa(mesaj, 300))
+                self._geri_koy(i, _kisa(mesaj, 300), gercek_hata=True)
             self._kaydet()
             return True
 
@@ -289,7 +291,7 @@ class Merkez:
     def _uyanan_isi_geri_yaz(i: dict, an: float) -> bool:
         """Kirası uykuda dolan iş, aynı deneme (aynı jeton) hâlâ elindeyse ona geri yazılır: sıradan ikinci kez
         verilmez, son denemedeyse 'hata' sayılmaz. Gerçek hata ya da biten iş geri alınmaz."""
-        if i.get("deneme", 0) > 0 and (i["durum"] == "bekliyor" or (i["durum"] == "hata" and i.get("kira_doldu"))):
+        if i.get("deneme", 0) > 0 and i.get('kira_doldu') and i['durum'] in ('bekliyor', 'hata'):
             i.update(durum="calisiyor", kira=an + KIRA_SN[i["agir"]], hata="", guncelleme=an, kira_doldu=False)
             return True
         return False

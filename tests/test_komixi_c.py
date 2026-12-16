@@ -145,7 +145,7 @@ def test_ws_bekleme_bildirimi_klip_sayfasinda_ve_is_listesinde_gorunur(kortam):
         assert "Günlük klip üretimi sürüyor" in c.get("/komixi/kutuphane").text
 
 # ---------------------------------------------------------------- iş sırası (birim)
-def test_kira_dolunca_is_siraya_doner_ve_3_denemede_hata(tmp_path, monkeypatch):
+def test_kira_dolunca_is_siraya_doner_hata_sayilmaz(tmp_path, monkeypatch):
     an = [1000.0]
     monkeypatch.setattr(komixi_c, "_simdi", lambda: an[0])
     m = komixi_c.Merkez(tmp_path, "")
@@ -155,8 +155,9 @@ def test_kira_dolunca_is_siraya_doner_ve_3_denemede_hata(tmp_path, monkeypatch):
         assert alinan["id"] == i["id"] and alinan["deneme"] == deneme
         an[0] += komixi_c.KIRA_SN[True] + 1                         # bilgisayar kapandı / uyudu
         m.kira_tara()
-    assert m.is_bul(i["id"])["durum"] == "hata"
-    assert m.is_al(True) is None
+    assert m.is_bul(i["id"])["durum"] == "bekliyor"
+    assert m.is_bul(i["id"]).get('hata_sayisi', 0) == 0
+    assert m.is_al(True) is not None
 
 
 def test_gunluk_uretimi_bekleyen_is_panelde_turkce_ve_saatle_gorunur(tmp_path):
@@ -236,7 +237,7 @@ def test_son_denemede_uykuya_dusen_is_hata_sayilmaz_uyaninca_geri_doner(tmp_path
         al = m.is_al(True)
         an[0] += komixi_c.KIRA_SN[True] + 1
         m.kira_tara()
-    assert m.is_bul(i["id"])["durum"] == "hata"                     # son deneme de uykuda doldu
+    assert m.is_bul(i["id"])["durum"] == "bekliyor"                 # uyku gerçek hata değildir
     m.yeniden_baglandi([f"{i['id']}.{al['jeton']}"])                # ama iş hâlâ bilgisayarda sürüyor
     assert m.is_bul(i["id"])["durum"] == "calisiyor"
     assert m.is_bul(i["id"])["hata"] == ""
