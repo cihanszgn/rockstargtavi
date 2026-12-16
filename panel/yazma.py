@@ -814,7 +814,8 @@ def komut_sonuclari(p) -> dict:
 
 
 KOMUT_DURUM = {"tamam": ("Paylaşıldı", "iyi"), "atlandi": ("Atlandı", "uyari"), "hata": ("Hata", "kotu"),
-               "suresi_doldu": ("Süresi doldu", "uyari"), "isleniyor": ("İşleniyor", "notr")}
+               "suresi_doldu": ("Süresi doldu", "uyari"), "isleniyor": ("İşleniyor", "notr"),
+               "iptal": ("İptal edildi", "notr")}
 
 
 def sira_baglami(p) -> dict:
@@ -852,7 +853,8 @@ def sira_baglami(p) -> dict:
             ad, sinif = "Paylaşım akışını bekliyor", "notr"
         x = icerik.get(k.get("oge"))
         kl.append({"baslik": _oge_ozet(x)["baslik"] if x else k.get("oge"), "dil": k.get("dil"),
-                   "hedef": settings_tr.PLATFORM_AD.get(k.get("ad"), k.get("ad")), "durum": ad, "sinif": sinif,
+                   "hedef": ("İptal isteği" if k.get("tur") == "komixi_iptal"
+                             else settings_tr.PLATFORM_AD.get(k.get("ad"), k.get("ad"))), "durum": ad, "sinif": sinif,
                    "ayrinti": str(s.get("ayrinti") or "")[:200], "zaman": dogrula.zaman(k.get("olusturma"))})
     sira_ids = {o["kimlik"] for o in p.sira.ogeler}
     yakin = sorted((_oge_ozet(x) for x in icerik.values() if x["id"] not in sira_ids and x.get("tur") not in ("klip", "derleme")),

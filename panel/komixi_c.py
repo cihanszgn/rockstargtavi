@@ -245,6 +245,19 @@ class Merkez:
             self._kaydet()
             return True
 
+    def komut_isini_iptal(self, komut_id: str) -> int:
+        """Bu paylaşım komutunun henüz başlamamış 'paylaşıma hazırla' işlerini iptal eder. -> iptal edilen sayısı"""
+        with self._k:
+            n = 0
+            for i in self._isler:
+                if i["tur"] == "paylas_hazirla" and i["durum"] == "bekliyor" \
+                        and (i.get("veri") or {}).get("komut") == komut_id:
+                    i.update(durum="iptal", guncelleme=_simdi())
+                    n += 1
+            if n:
+                self._kaydet()
+            return n
+
     def is_iptal(self, kimlik: str) -> bool:
         with self._k:
             i = next((x for x in self._isler if x["id"] == kimlik), None)
@@ -519,21 +532,76 @@ def suz(ogeler: list[dict], durum: str, yayinci: str, ara: str, sirala: str) -> 
     return sorted(s, key=anahtar, reverse=sirala != "eski")
 
 
+PAYLASIM_BITTI = ("tamam", "atlandi", "hata", "suresi_doldu", "iptal")
+
+
+def _paylasim_gorunumu(pay: dict, hazirlik: dict | None) -> dict:
+    """Panelde gösterilecek tek kutu: başlık, neden (iş akışının 'ayrinti'si) ve Türkçe sonraki adım."""
+    s, durum = pay["sonuc"], pay["durum"]
+    mesaj = str(s.get("ayrinti") or s.get("mesaj") or "")
+    ip_s = pay.get("iptal_sonuc") or {}
+    if durum == "tamam" and pay.get("iptal"):
+        return {"baslik": "İptal geç kaldı: klip zaten paylaşılmıştı.", "mesaj": mesaj, "sinif": "tamam",
+                "sonraki": "Videoyu kaldırmak istersen YouTube Studio'dan gizle ya da sil."}
+    tablo = {
+        "tamam": ("Paylaşıldı.", "tamam", "YouTube bağlantısı birkaç dakika içinde yukarıdaki 'YouTube' satırında görünür."),
+        "iptal": ("Paylaşım iptal edildi.", "bilgi", "Klip gönderilmedi. İstersen yeniden Paylaş'a basabilirsin."),
+        "atlandi": ("Paylaşım yapılmadı.", "hata", "Nedeni giderip (klibi ve yazısını kontrol edip) yeniden Paylaş'a bas."),
+        "hata": ("Paylaşım başarısız.", "hata", "Biraz sonra yeniden Paylaş'a bas; aynı hata sürerse bu kutunun ekran "
+                                               "görüntüsünü al."),
+        "suresi_doldu": ("Komutun süresi doldu, paylaşılmadı.", "hata", "Klip bilgisayarda hazırlanmadan gönderilemez: "
+                                                                       "bilgisayar açıkken yeniden Paylaş'a bas."),
+        "iptal_istendi": ("İptal istendi.", "bilgi", "Yayın akışı sıradaki turda kesinleştirir; yükleme başlamadıysa klip "
+                                                    "gönderilmez. Sonuç burada görünür."),
+        "isleniyor": ("Paylaşım şu an gönderiliyor.", "bilgi", "Birkaç dakika içinde sonuç burada görünür."),
+    }
+    if durum in tablo:
+        b, sinif, sonraki = tablo[durum]
+        if durum == "iptal_istendi" and ip_s.get("ayrinti"):
+            mesaj = str(ip_s["ayrinti"])
+        return {"baslik": b, "mesaj": mesaj if durum != "iptal_istendi" or ip_s else "", "sinif": sinif,
+                "sonraki": sonraki}
+    zaman = pay["komut"].get("zaman") if pay["komut"].get("kip") == "zamanla" else None
+    if hazirlik and hazirlik.get("durum") == "hata":
+        return {"baslik": "Bilgisayar klibi paylaşıma hazırlayamadı.", "mesaj": str(hazirlik.get("hata") or ""),
+                "sinif": "hata", "sonraki": "Sorunu giderip önce 'Paylaşımı iptal et'e, sonra yeniden Paylaş'a bas.",
+                "zaman": zaman}
+    return {"baslik": "Paylaşım komutu bekliyor", "mesaj": mesaj, "sinif": "bilgi", "zaman": zaman,
+            "sonraki": "GitHub akışı her turda komutu dener; bilgisayar klibi hazırlayınca yükler. Genelde 5–15 dakika "
+                       "sürer. Vazgeçersen 'Paylaşımı iptal et'e bas."}
+
+
 def paylasim_durumu(p, kimlik: str) -> dict | None:
-    """Bu klip için süresi dolmamış, sonucu kesinleşmemiş komixi_paylas komutu (varsa)."""
+    """Bu klibin son komixi_paylas komutu ve sonucu (süresi dolmamış ya da sonucu yazılmışsa).
+    bitti: sonuç kesinleşti ya da iptal istendi (düzenleme ve yeni Paylaş açılır; iptal edilen komut yüklenmez)."""
     from . import dogrula, yazma
-    komutlar = (yazma._belge(p, dogrula.KOMUT) or {}).get("komutlar") or []
+    komutlar = [k for k in (yazma._belge(p, dogrula.KOMUT) or {}).get("komutlar") or [] if isinstance(k, dict)]
     sonuclar = yazma.komut_sonuclari(p)
     an = datetime.now(timezone.utc)
+    iptaller = {k.get("hedef"): k for k in komutlar if k.get("tur") == "komixi_iptal" and k.get("oge") == kimlik}
     for k in reversed(komutlar):
-        if not (isinstance(k, dict) and k.get("tur") == "komixi_paylas" and k.get("oge") == kimlik):
+        if not (k.get("tur") == "komixi_paylas" and k.get("oge") == kimlik):
             continue
         s = sonuclar.get(k.get("id")) or {}
         son = dogrula.zaman(k.get("son"))
-        if s.get("durum") in ("tamam", "atlandi", "hata", "suresi_doldu"):
-            return {"komut": k, "sonuc": s, "bitti": True}
-        if son and son > an:
-            return {"komut": k, "sonuc": s, "bitti": False}
+        ip = iptaller.get(k.get("id"))
+        if s.get("durum") in PAYLASIM_BITTI:
+            durum, bitti = s["durum"], True
+        elif ip:
+            durum, bitti = "iptal_istendi", True
+        elif son and son > an:
+            durum, bitti = (s.get("durum") or "bekliyor"), False
+        else:
+            continue
+        pay = {"komut": k, "sonuc": s, "bitti": bitti, "durum": durum, "iptal": ip,
+               "iptal_sonuc": sonuclar.get((ip or {}).get("id")) or {}}
+        hazirlik = None
+        m = getattr(p, "komixi", None)
+        if m is not None and not bitti:
+            hazirlik = next((i for i in m.isler(kimlik, 40) if i["tur"] == "paylas_hazirla"
+                             and (i.get("veri") or {}).get("komut") == k.get("id")), None)
+        pay.update(_paylasim_gorunumu(pay, hazirlik))
+        return pay
     return None
 
 
@@ -828,6 +896,35 @@ async def klip_paylas(request: Request):
         dugme={"paylas": "Paylaş", "zamanla": "Zamanla", "simdi": "Şimdi paylaş"}[kip])
 
 
+async def paylasim_iptal(request: Request):
+    """"Paylaşımı iptal et": kuyruğa komixi_iptal komutu yazılır (yayın akışı hedef komutu yüklemeden düşürür, yüklemeden
+    hemen önce de depoya bakar); bilgisayarın henüz başlamamış hazırlık işi de iptal edilir."""
+    from . import app as A
+    from . import dogrula, yazma
+    kimlik = request.path_params["kimlik"]
+    form = await A.csrf_dogrula(request)
+    if form is None:
+        return A.ret_403(request)
+    p, m = request.app.state.panel, merkez(request.app)
+    if not KLIP_KIMLIK.match(kimlik) or m.oge(kimlik) is None:
+        return A.sayfa(request, "hata.html", {"baslik": "Klip bulunamadı", "mesaj": "Bu klip kütüphanede yok."}, 404)
+    pay = await run_in_threadpool(paylasim_durumu, p, kimlik)
+    if not pay or pay["durum"] == "iptal_istendi":
+        return yazma._yonlendir(_geri(kimlik), {"mesaj": "İptal zaten istendi." if pay else
+                                                "İptal edilecek bekleyen paylaşım yok."})
+    if pay["bitti"]:
+        return yazma._yonlendir(_geri(kimlik), {"mesaj": "Bu paylaşım zaten sonuçlandı; iptal edilecek bir şey yok."})
+    an = datetime.now(timezone.utc)
+    komut = {"id": secrets.token_hex(16), "tur": "komixi_iptal", "oge": kimlik, "dil": "tr", "ad": "youtube",
+             "hedef": pay["komut"]["id"], "olusturma": dogrula.iso(an), "son": dogrula.iso(an + timedelta(days=3)),
+             "kim": yazma._kim(request)}
+    sonuc = await yazma._yaz(request, dosya=dogrula.KOMUT, eylem="komixi_iptal", ozet=f"Komixi paylaşım iptali: {kimlik}",
+                             mesaj=f"komixi iptal: {kimlik}"[:200], komut=komut, istek_id=komut["id"])
+    if sonuc.get("durum") in ("tamam", "bekliyor"):
+        await run_in_threadpool(m.komut_isini_iptal, pay["komut"]["id"])
+    return yazma._yonlendir(_geri(kimlik), sonuc)
+
+
 def metin_ozeti(metin: dict) -> str:
     """tools/klip_sosyal.metin_ozeti'nin aynısı (panel kabı tools/ içermez): onay anında gösterilen başlık/açıklama/
     etiketlerin özeti. Komut bu özeti taşır; iş akışı yalnız bu metinle onaylanmış klibi gönderir."""
@@ -1055,6 +1152,7 @@ def rotalar(girisli) -> list:
         Route("/komixi/klip/{kimlik}", girisli()(klip)),
         Route("/komixi/klip/{kimlik}/islem", girisli()(klip_islem), methods=["POST"]),
         Route("/komixi/klip/{kimlik}/paylas", girisli()(klip_paylas), methods=["POST"]),
+        Route("/komixi/klip/{kimlik}/paylasim_iptal", girisli()(paylasim_iptal), methods=["POST"]),
         Route("/komixi/medya/{ad}", girisli()(medya)),
         Route("/komixi/stiller", girisli()(stiller)),
         Route("/komixi/stiller/islem", girisli()(stil_islem), methods=["POST"]),

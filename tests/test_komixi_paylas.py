@@ -46,6 +46,16 @@ def kkomut(kid=ID1, oge_id="k1", kip="paylas", zaman=None, son=None, olusturma=N
     return k
 
 
+ID3 = "c" * 32
+
+
+def ikomut(hedef=ID1, kid=ID3, oge_id="k1", olusturma=None):
+    """Panelin "Paylaşımı iptal et" komutu: hedef = iptal edilen komixi_paylas komutunun kimliği."""
+    olusturma = olusturma or SIMDI - timedelta(minutes=2)
+    return {"id": kid, "tur": "komixi_iptal", "oge": oge_id, "dil": "tr", "ad": "youtube", "hedef": hedef,
+            "olusturma": olusturma.isoformat(), "son": (olusturma + timedelta(days=3)).isoformat(), "kim": "cio"}
+
+
 class KomutSemasi(unittest.TestCase):
     def test_gecerli_komixi_komutu(self):
         self.assertEqual(dg.komut_hatasi(kkomut()), [])
@@ -93,6 +103,15 @@ class KomutSemasi(unittest.TestCase):
         from panel import komixi_c
         m = {"baslik": "Eray şaşırdı 🎮 ĞÜŞİÖÇ", "aciklama": "a\nb", "etiketler": ["#Eray", "#Kick"]}
         self.assertEqual(komixi_c.metin_ozeti(m), ks.metin_ozeti(m))
+
+    def test_iptal_komutu_semasi(self):
+        self.assertEqual(dg.komut_hatasi(ikomut(), yeni=True), [])
+        self.assertTrue(pk.komut_gecerli(ikomut()))
+        for bozuk in ({"hedef": "x" * 32}, {"hedef": None}, {"ad": "instagram"}, {"kip": "paylas"}):
+            k = {**ikomut(), **bozuk}
+            self.assertTrue(dg.komut_hatasi(k, yeni=True), bozuk)
+            self.assertFalse(pk.komut_gecerli(k), bozuk)
+        self.assertTrue(dg.komut_hatasi({**ikomut(), "hedef": ID3}, yeni=True), "komut kendini iptal edemez")
 
     def test_kuyruga_ayni_komut_iki_kez_eklenmez(self):
         an = SIMDI
@@ -267,6 +286,82 @@ class KomixiPaylas(KlipPaylasim):
         self.assertEqual(pk.sonuclari_oku(self.sosyal)[ID1]["durum"], "tamam")
         self.assertEqual(len(self.yuklemeler(ag)), 1)
         self.assertEqual(list(self.kayitlar()), ["k1|klip|youtube|short"])
+
+    def test_iptal_edilen_komut_yuklenmez_iptal_sonucu_yazilir(self):
+        self.klip_yaz({"k1": oge()})
+        self._kuyruk(kkomut(), ikomut())
+        ag = GovdeAg()
+        self._isle(ag, SIMDI.replace(hour=12))
+        self.assertEqual(self.yuklemeler(ag), [])
+        s = pk.sonuclari_oku(self.sosyal)
+        self.assertEqual(s[ID1]["durum"], "iptal")
+        self.assertIn("iptal", s[ID1]["ayrinti"])
+        self.assertEqual(s[ID3]["durum"], "tamam")
+        self.assertIn("iptal edildi", s[ID3]["ayrinti"])
+        self._isle(ag, SIMDI.replace(hour=13))
+        self.assertEqual(self.yuklemeler(ag), [], "sonraki turda da gitmez")
+
+    def test_zamanlanmis_komut_saatinden_once_iptal_edilir(self):
+        self.klip_yaz({"k1": oge()})
+        self._kuyruk(kkomut(kip="zamanla", zaman=SIMDI.replace(hour=15)), ikomut())
+        ag = GovdeAg()
+        self._isle(ag, SIMDI.replace(hour=12))
+        self.assertEqual(pk.sonuclari_oku(self.sosyal)[ID1]["durum"], "iptal")
+        self._isle(ag, SIMDI.replace(hour=15, minute=5))
+        self.assertEqual(self.yuklemeler(ag), [])
+
+    def test_gec_kalan_iptal_durustce_yazilir(self):
+        self.klip_yaz({"k1": oge()})
+        self._kuyruk(kkomut())
+        ag = GovdeAg()
+        self._isle(ag, SIMDI.replace(hour=12))
+        self.assertEqual(pk.sonuclari_oku(self.sosyal)[ID1]["durum"], "tamam")
+        self._kuyruk(kkomut(), ikomut())
+        self._isle(ag, SIMDI.replace(hour=13))
+        s = pk.sonuclari_oku(self.sosyal)
+        self.assertEqual(s[ID1]["durum"], "tamam", "paylaşılmış komutun sonucu değişmez")
+        self.assertEqual(s[ID3]["durum"], "atlandi")
+        self.assertIn("geç kaldı", s[ID3]["ayrinti"])
+        self.assertEqual(len(self.yuklemeler(ag)), 1)
+
+    def test_yuklemeden_hemen_once_iptal_denetlenir(self):
+        self.klip_yaz({"k1": oge()})
+        ag = GovdeAg()
+        gorulen = []
+
+        def iptal_var(kid):
+            gorulen.append(kid)
+            return True
+        d, a = sy.komixi_paylas(kkomut(), self.ayar_(), [], kayit_yolu=self.kayit, manifest_yolu=self.manifest,
+                                tum={**SIRLAR, **KLIP_SIRLARI}, ag=ag, dry_run=False, simdi=SIMDI.replace(hour=12),
+                                klip_yolu=self.klip, cikti=lambda *_: None, iptal_denetle=iptal_var)
+        self.assertEqual((d, gorulen, self.yuklemeler(ag)), ("iptal", [ID1], []))
+        # iptal durumu okunamazsa tahminle yüklenmez: bu tur bekler
+        d, a = sy.komixi_paylas(kkomut(), self.ayar_(), [], kayit_yolu=self.kayit, manifest_yolu=self.manifest,
+                                tum={**SIRLAR, **KLIP_SIRLARI}, ag=ag, dry_run=False, simdi=SIMDI.replace(hour=12),
+                                klip_yolu=self.klip, cikti=lambda *_: None, iptal_denetle=lambda kid: None)
+        self.assertEqual((d, self.yuklemeler(ag)), ("bekle", []))
+        d, a = sy.komixi_paylas(kkomut(), self.ayar_(), [], kayit_yolu=self.kayit, manifest_yolu=self.manifest,
+                                tum={**SIRLAR, **KLIP_SIRLARI}, ag=ag, dry_run=False, simdi=SIMDI.replace(hour=12),
+                                klip_yolu=self.klip, cikti=lambda *_: None, iptal_denetle=lambda kid: False)
+        self.assertEqual(d, "tamam", a)
+
+    def test_uzak_kuyruktan_iptal_okunur(self):
+        kuyruk = json.dumps({"surum": 1, "komutlar": [kkomut(), ikomut()]})
+        cagri = []
+
+        def kos(arg, **kw):
+            cagri.append(arg)
+            import subprocess
+            cikti = kuyruk if arg[1:3] == ["show", "FETCH_HEAD:sosyal/" + pk.KOMUT_AD] else ""
+            return subprocess.CompletedProcess(arg, 0, stdout=cikti, stderr="")
+        self.assertEqual(pk.uzak_iptal_hedefleri(self.kok, kos=kos), {ID1})
+        self.assertEqual(cagri[0][:3], ["git", "fetch", "-q"])
+
+        def bozuk(arg, **kw):
+            import subprocess
+            return subprocess.CompletedProcess(arg, 1, stdout="", stderr="ag yok")
+        self.assertIsNone(pk.uzak_iptal_hedefleri(self.kok, kos=bozuk))
 
     def test_zamanlanmis_komut_saatinden_once_islenmez(self):
         self.klip_yaz({"k1": oge()})

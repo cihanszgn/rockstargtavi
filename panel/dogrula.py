@@ -39,7 +39,7 @@ PLATFORMLAR = ("x", "reddit", "instagram", "instagram_reel", "youtube")
 DILLER = ("tr", "en", "fr", "es", "de", "nl", "zh")
 TURLER = ("haber", "takvim", "firsat", "ucretsiz", "rehber", "arsiv", "klip", "derleme")
 ROLLER = ("resmi", "kesif", "karma")
-KOMUT_TURLERI = ("simdi_paylas", "komixi_paylas")
+KOMUT_TURLERI = ("simdi_paylas", "komixi_paylas", "komixi_iptal")
 # Komixi paylaşım kipi: paylas = sınırlar ve sessiz saat geçerli; zamanla = o saatten önce gitmez;
 # simdi = sessiz saat ve aralık/günlük açık sınır atlanır (yalnız Komixi günlük toplam tavanı kalır).
 KOMIXI_KIPLERI = ("paylas", "zamanla", "simdi")
@@ -388,8 +388,9 @@ def komut_hatasi(k, yeni: bool = False) -> list[str]:
         return ["Komut bir nesne olmalı."]
     h = []
     komixi = k.get("tur") == "komixi_paylas"
+    iptal = k.get("tur") == "komixi_iptal"
     izinli = {"id", "tur", "oge", "dil", "ad", "olusturma", "son", "kim"} | (
-        {"kip", "zaman", "imza", "metin_ozeti"} if komixi else set())
+        {"kip", "zaman", "imza", "metin_ozeti"} if komixi else {"hedef"} if iptal else set())
     if set(k) - izinli:
         h.append("Komutta bilinmeyen alan.")
     if not (isinstance(k.get("id"), str) and HEX32.match(k["id"])):
@@ -403,8 +404,14 @@ def komut_hatasi(k, yeni: bool = False) -> list[str]:
     if k.get("ad") not in PLATFORMLAR:
         h.append("Hedef geçersiz.")
     o, s = zaman(k.get("olusturma")), zaman(k.get("son"))
-    if not o or not s or not timedelta(0) < s - o <= (KOMIXI_KOMUT_SURESI if komixi else timedelta(hours=24)):
+    if not o or not s or not timedelta(0) < s - o <= (KOMIXI_KOMUT_SURESI if komixi or iptal else timedelta(hours=24)):
         h.append("Komut süresi geçersiz.")
+    if iptal:
+        # "Paylaşımı iptal et": hedef, aynı klibin komixi_paylas komutu. İş akışı hedefi yüklemeden düşürür.
+        if k.get("ad") != "youtube" or k.get("dil") != "tr":
+            h.append("Komixi klibi yalnız YouTube Shorts olarak paylaşılır.")
+        if not (isinstance(k.get("hedef"), str) and HEX32.match(k["hedef"])) or k.get("hedef") == k.get("id"):
+            h.append("İptal edilecek komut geçersiz.")
     if komixi:
         # Cio'nun kararı (2026-12-15): Komixi yalnız YouTube Shorts, yalnız Türkçe klip hesabı.
         if k.get("ad") != "youtube" or k.get("dil") != "tr":

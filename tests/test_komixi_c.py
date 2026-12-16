@@ -544,3 +544,95 @@ def test_yeniden_baglanan_eski_deneme_isi_geri_alamaz(tmp_path, monkeypatch):
     assert m.is_bul(i["id"])["durum"] == "bekliyor"
     m.yeniden_baglandi([f"{i['id']}.{eski['jeton']}"])             # aynı deneme uyandı: iş ona döner
     assert m.is_bul(i["id"])["durum"] == "calisiyor"
+
+
+# ---------------------------------------------------------------- paylaşım sonucu ve iptal (DA #4, #5)
+def _pay_ortam(tmp_path, komutlar, sonuclar):
+    import types
+    (tmp_path / "sosyal").mkdir(exist_ok=True)
+    (tmp_path / dogrula.KOMUT).write_text(json.dumps({"surum": 1, "komutlar": komutlar}), encoding="utf-8")
+    (tmp_path / dogrula.SONUC).write_text(json.dumps({"surum": 1, "sonuclar": sonuclar}), encoding="utf-8")
+    return types.SimpleNamespace(kok=tmp_path, komixi=None)
+
+
+def _pkomut(kid, oge_="kl1", tur="komixi_paylas", **ek):
+    from datetime import datetime, timedelta, timezone
+    an = datetime.now(timezone.utc)
+    k = {"id": kid, "tur": tur, "oge": oge_, "dil": "tr", "ad": "youtube", "olusturma": dogrula.iso(an - timedelta(minutes=5)),
+         "son": dogrula.iso(an + timedelta(days=2)), "kim": "cio"}
+    if tur == "komixi_paylas":
+        k.update(kip="paylas", imza="0" * 16, metin_ozeti="0" * 64)
+    k.update(ek)
+    return k
+
+
+def test_paylasim_sonucu_nedeni_ve_sonraki_adimi_gosterir(tmp_path):
+    neden = "Başlık/açıklama onaylanan sürümden farklı; paylaşılmadı."
+    for durum, sonraki in (("atlandi", "yeniden Paylaş"), ("hata", "yeniden Paylaş"), ("suresi_doldu", "bilgisayar açıkken"),
+                           ("tamam", "YouTube"), ("iptal", "yeniden Paylaş")):
+        p = _pay_ortam(tmp_path, [_pkomut("a" * 32)], {"a" * 32: {"durum": durum, "ayrinti": neden, "zaman": "z"}})
+        pay = komixi_c.paylasim_durumu(p, "kl1")
+        assert pay["bitti"] is True, durum
+        assert pay["mesaj"] == neden, durum          # iş akışı 'ayrinti' yazar; boş görünmemeli
+        assert sonraki in pay["sonraki"], (durum, pay["sonraki"])
+        assert pay["baslik"], durum
+
+
+def test_iptal_istenen_paylasim_ve_gec_kalan_iptal(tmp_path):
+    A, B = "a" * 32, "b" * 32
+    p = _pay_ortam(tmp_path, [_pkomut(A), _pkomut(B, tur="komixi_iptal", hedef=A)], {})
+    pay = komixi_c.paylasim_durumu(p, "kl1")
+    assert pay["durum"] == "iptal_istendi" and pay["bitti"] is True and "İptal istendi" in pay["baslik"]
+    p = _pay_ortam(tmp_path, [_pkomut(A), _pkomut(B, tur="komixi_iptal", hedef=A)],
+                   {A: {"durum": "tamam", "ayrinti": "Paylaşıldı: x", "zaman": "z"},
+                    B: {"durum": "atlandi", "ayrinti": "İptal geç kaldı: klip zaten paylaşılmıştı.", "zaman": "z"}})
+    pay = komixi_c.paylasim_durumu(p, "kl1")
+    assert "geç kaldı" in pay["baslik"] and pay["bitti"] is True
+
+
+def test_klip_sayfasi_sonuc_nedenini_gosterir(kortam, monkeypatch):
+    from panel import yazma
+    c, origin, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1"))
+    j = csrf_al(c)
+    r = c.post("/komixi/klip/kl1/paylas", data={"csrf": j, "kip": "paylas"})
+    c.post("/onay", data={"csrf": j, "jeton": jeton(r.text, "jeton")}, follow_redirects=False)
+    kid = next(k["id"] for k in json.loads(git(origin, "show", f"main:{dogrula.KOMUT}"))["komutlar"])
+    monkeypatch.setattr(yazma, "komut_sonuclari", lambda p: {kid: {"durum": "atlandi", "zaman": "z",
+                                                                   "ayrinti": "Klip onaydan sonra değişti; paylaşılmadı."}})
+    t = c.get("/komixi/klip/kl1").text
+    assert "Klip onaydan sonra değişti; paylaşılmadı." in t and "yeniden Paylaş" in t
+
+
+def test_paylasim_iptal_komutu_ve_hazirlik_isi_iptal(kortam):
+    c, origin, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1"))
+    j = csrf_al(c)
+    r = c.post("/komixi/klip/kl1/paylas", data={"csrf": j, "kip": "paylas"})
+    c.post("/onay", data={"csrf": j, "jeton": jeton(r.text, "jeton")}, follow_redirects=False)
+    sayfa = c.get("/komixi/klip/kl1").text
+    assert "Paylaşımı iptal et" in sayfa and 'action="/komixi/klip/kl1/paylasim_iptal"' in sayfa
+    hedef = next(k["id"] for k in json.loads(git(origin, "show", f"main:{dogrula.KOMUT}"))["komutlar"])
+    r2 = c.post("/komixi/klip/kl1/paylasim_iptal", data={"csrf": j}, follow_redirects=False)
+    assert r2.status_code == 303
+    liste = json.loads(git(origin, "show", f"main:{dogrula.KOMUT}"))["komutlar"]
+    ip = [k for k in liste if k.get("tur") == "komixi_iptal"]
+    assert len(ip) == 1 and ip[0]["hedef"] == hedef and ip[0]["oge"] == "kl1"
+    hazirla = [i for i in c.get("/api/komixi/ajan").json()["isler"] if i["tur"] == "paylas_hazirla"]
+    assert [i["durum"] for i in hazirla] == ["iptal"], "bekleyen hazırlık işi de iptal edilir"
+    sayfa = c.get("/komixi/klip/kl1").text
+    assert "İptal istendi" in sayfa and "Paylaşımı iptal et" not in sayfa
+    # ikinci iptal: yeni komut yazılmaz
+    c.post("/komixi/klip/kl1/paylasim_iptal", data={"csrf": j}, follow_redirects=False)
+    liste = json.loads(git(origin, "show", f"main:{dogrula.KOMUT}"))["komutlar"]
+    assert len([k for k in liste if k.get("tur") == "komixi_iptal"]) == 1
+
+
+def test_paylasim_iptal_girissiz_401_csrfsiz_403(kortam):
+    c, origin, _ = kortam
+    assert c.post("/komixi/klip/kl1/paylasim_iptal", data={}, follow_redirects=False).status_code == 401
+    giris(c)
+    esitle(c, oge("kl1"))
+    assert c.post("/komixi/klip/kl1/paylasim_iptal", data={"csrf": "yanlis"}, follow_redirects=False).status_code == 403

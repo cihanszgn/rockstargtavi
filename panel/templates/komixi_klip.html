@@ -79,11 +79,17 @@
     <section class="blok" aria-labelledby="paylas-baslik">
       <h2 id="paylas-baslik">Paylaş</h2>
       {% if pay %}
-      <div class="{{ 'tamam-kutu' if pay.sonuc.durum == 'tamam' else ('hata-kutu' if pay.sonuc.durum in ('hata', 'suresi_doldu') else 'bilgi-kutu') }}" role="status">
-        {{ simge("tamam" if pay.sonuc.durum == "tamam" else ("carpi" if pay.sonuc.durum in ("hata", "suresi_doldu") else "saat")) }}
-        <div><b>{% if not pay.bitti %}Paylaşım komutu bekliyor{% if pay.komut.kip == "zamanla" %} ({{ pay.komut.zaman|iso|kisa }} sonrası){% endif %}.{% elif pay.sonuc.durum == "tamam" %}Paylaşıldı.{% elif pay.sonuc.durum == "atlandi" %}Paylaşım atlandı.{% elif pay.sonuc.durum == "suresi_doldu" %}Komutun süresi doldu, paylaşılmadı.{% else %}Paylaşım başarısız.{% endif %}</b>
-          {% if pay.sonuc.mesaj %}<p>{{ pay.sonuc.mesaj }}</p>{% endif %}
-          {% if not pay.bitti %}<p>GitHub akışı her turda komutu dener; bilgisayar klibi hazırlayınca yükler. Genelde 5–15 dakika sürer.</p>{% endif %}
+      <div class="{{ {'tamam': 'tamam-kutu', 'hata': 'hata-kutu'}.get(pay.sinif, 'bilgi-kutu') }}" role="status">
+        {{ simge({"tamam": "tamam", "hata": "carpi"}.get(pay.sinif, "saat")) }}
+        <div><b>{{ pay.baslik }}{% if pay.zaman %} ({{ pay.zaman|iso|kisa }} sonrası){% endif %}{% if not pay.baslik.endswith('.') %}.{% endif %}</b>
+          {% if pay.mesaj %}<p>{{ pay.mesaj }}</p>{% endif %}
+          {% if pay.sonraki %}<p class="metin-soluk">{{ pay.sonraki }}</p>{% endif %}
+          {% if not pay.bitti %}
+          <form method="post" action="/komixi/klip/{{ o.kimlik }}/paylasim_iptal">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <button type="submit" class="dugme ikincil">{{ simge("carpi") }}Paylaşımı iptal et</button>
+          </form>
+          {% endif %}
         </div>
       </div>
       {% endif %}

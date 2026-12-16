@@ -1791,10 +1791,15 @@ def main(argv=None) -> int:
     komut_hatalari: list = []
     klip_yolu = pathlib.Path(a.klip_manifest) if a.klip_manifest else None
 
+    def iptal_denetle(kid):
+        hedefler = panel_komut.uzak_iptal_hedefleri(KOK)
+        return None if hedefler is None else kid in hedefler
+
     def yurut(k):
         if k.get("tur") == "komixi_paylas":
             return komixi_paylas(k, ayar, veri, kayit_yolu=KAYIT, manifest_yolu=vs.MANIFEST_YOLU, tum=sirlari_oku(),
-                                 ag=Ag(), dry_run=a.dry_run, simdi=simdi, hatalar=komut_hatalari, klip_yolu=klip_yolu)
+                                 ag=Ag(), dry_run=a.dry_run, simdi=simdi, hatalar=komut_hatalari, klip_yolu=klip_yolu,
+                                 iptal_denetle=None if a.dry_run else iptal_denetle)
         return panel_paylas(k, ayar, veri, kuyruk, kayit_yolu=KAYIT, manifest_yolu=vs.MANIFEST_YOLU, tum=sirlari_oku(),
                             ag=Ag(), dry_run=a.dry_run, simdi=simdi, hatalar=komut_hatalari)
     panel_komut.komutlari_isle(KOK / "sosyal", simdi, yurut, dry_run=a.dry_run)
@@ -1918,7 +1923,8 @@ def _iso_zaman(deger):
 
 
 def komixi_paylas(komut: dict, ayar: dict, veri: list, *, kayit_yolu, manifest_yolu, tum, ag, dry_run: bool,
-                  simdi: datetime, hatalar: list | None = None, klip_yolu=None, cikti=print) -> tuple[str, str]:
+                  simdi: datetime, hatalar: list | None = None, klip_yolu=None, cikti=print,
+                  iptal_denetle=None) -> tuple[str, str]:
     """Panelin Komixi "Paylaş / Zamanla / Şimdi paylaş" komutu: TEK klibi klip hesabına HERKESE AÇIK YouTube Short
     olarak gönderir (normal klip geçişiyle: gönderi defteri, niyet kaydı, video bağlantısı aynen).
     -> (durum, ayrıntı); ``bekle`` = sessiz saat ya da sınır yüzünden bu tur gitmedi, sonraki turda yeniden denenir."""
@@ -1948,6 +1954,13 @@ def komixi_paylas(komut: dict, ayar: dict, veri: list, *, kayit_yolu, manifest_y
     ham = json.loads(kayit_yolu.read_text(encoding="utf-8")) if kayit_yolu.exists() else {}
     if anahtar(aday, KLIP_HESABI, "youtube", "short") in ham or anahtar(aday, KLIP_ICERIK_DILI, "youtube", "short") in ham:
         return "atlandi", "Bu klip zaten paylaşılmış (gönderi defterinde kayıtlı)."
+    if iptal_denetle is not None:
+        # Yüklemeden hemen önce depodaki güncel kuyruğa bakılır: panel bu arada "Paylaşımı iptal et" dediyse gitmez.
+        iptal = iptal_denetle(komut["id"])
+        if iptal is True:
+            return "iptal", "Panelden iptal edildi; klip paylaşılmadı."
+        if iptal is None:
+            return "bekle", "İptal durumu denetlenemedi (depo okunamadı); bu tur paylaşılmadı, sonraki turda yeniden denenecek."
     satirlar: list[str] = []
 
     def yaz(s=""):

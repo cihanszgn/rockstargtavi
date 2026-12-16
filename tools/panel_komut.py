@@ -14,6 +14,7 @@ import copy
 import json
 import os
 import re
+import subprocess
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -110,7 +111,37 @@ def panel_onceligi(x: dict) -> int:
 KOMIXI_KIPLERI = ("paylas", "zamanla", "simdi")
 
 
+def iptal_gecerli(k) -> bool:
+    """Panelin "Paylaşımı iptal et" komutu (komixi_iptal): hedef = iptal edilen komixi_paylas komutunun kimliği."""
+    return (isinstance(k, dict) and k.get("tur") == "komixi_iptal" and isinstance(k.get("id"), str)
+            and bool(HEX32.match(k["id"])) and isinstance(k.get("hedef"), str) and bool(HEX32.match(k["hedef"]))
+            and k["hedef"] != k["id"] and isinstance(k.get("oge"), str) and k.get("ad") == "youtube"
+            and k.get("dil") == "tr" and "kip" not in k and zaman(k.get("son")) is not None)
+
+
+def iptal_hedefleri(komutlar) -> set[str]:
+    return {k["hedef"] for k in (komutlar if isinstance(komutlar, list) else []) if iptal_gecerli(k)}
+
+
+def uzak_iptal_hedefleri(kok: Path, kos=subprocess.run) -> set[str] | None:
+    """Yüklemeden hemen önce: depodaki (origin/main) güncel kuyrukta iptal edilen komutlar. Tur başında okunan kuyruk
+    eskimiş olabilir; panel bu arada iptal ettiyse yükleme yapılmasın. Okunamazsa None (çağıran tahmin etmez)."""
+    try:
+        r = kos(["git", "fetch", "-q", "origin", "main"], cwd=str(kok), capture_output=True, text=True, timeout=60)
+        if r.returncode != 0:
+            return None
+        r = kos(["git", "show", "FETCH_HEAD:sosyal/" + KOMUT_AD], cwd=str(kok), capture_output=True, text=True,
+                encoding="utf-8", timeout=30)
+        if r.returncode != 0:
+            return None
+        return iptal_hedefleri(json.loads(r.stdout).get("komutlar"))
+    except (OSError, ValueError, AttributeError, subprocess.SubprocessError):
+        return None
+
+
 def komut_gecerli(k) -> bool:
+    if iptal_gecerli(k):
+        return True
     if not (isinstance(k, dict) and isinstance(k.get("id"), str) and bool(HEX32.match(k["id"]))
             and k.get("tur") in ("simdi_paylas", "komixi_paylas") and isinstance(k.get("oge"), str)
             and k.get("dil") in DILLER and k.get("ad") in HEDEF and zaman(k.get("son")) is not None):
@@ -193,13 +224,23 @@ def komutlari_isle(sosyal: Path, simdi: datetime, yurut, *, dry_run: bool, cikti
             cikti("Panel komutları: başka bir tur işliyor, bu tur atlıyor.")
             return []
         sonuclar = sonuclari_oku(sosyal)
+        iptaller = iptal_hedefleri(komutlar)
         for k in komutlar:
             if not komut_gecerli(k):
                 cikti("Panel komutu bozuk, atlandı.")
                 continue
-            if k["id"] in sonuclar:
-                continue  # daha önce işlendi (aynı komut ikinci kez etki etmez)
+            if k["id"] in sonuclar or k["tur"] == "komixi_iptal":
+                continue  # daha önce işlendi (aynı komut ikinci kez etki etmez); iptal komutları en sonda
             kayit = {"oge": k["oge"], "dil": k["dil"], "ad": k["ad"], "kim": str(k.get("kim", ""))[:60]}
+            if k["tur"] == "komixi_paylas" and k["id"] in iptaller:
+                kayit.update(durum="iptal", zaman=simdi.isoformat(timespec="seconds"),
+                             ayrinti="Panelden iptal edildi; klip paylaşılmadı.")
+                cikti(f"Panel komutu {k['id'][:8]}: panelden iptal edildi, paylaşılmadı.")
+                islenen.append({"id": k["id"], **kayit})
+                if not dry_run:
+                    sonuclar[k["id"]] = kayit
+                    _sonuc_yaz(sosyal, sonuclar, simdi)
+                continue
             if not komut_vakti_geldi(k, simdi):
                 cikti(f"Panel komutu {k['id'][:8]}: zamanlanmış, saati gelmedi.")
                 continue
@@ -223,6 +264,23 @@ def komutlari_isle(sosyal: Path, simdi: datetime, yurut, *, dry_run: bool, cikti
                         _sonuc_yaz(sosyal, sonuclar, simdi)
                     islenen.append({"id": k["id"], **kayit})
                     continue
+            islenen.append({"id": k["id"], **kayit})
+            if not dry_run:
+                sonuclar[k["id"]] = kayit
+                _sonuc_yaz(sosyal, sonuclar, simdi)
+        for k in komutlar:
+            if not iptal_gecerli(k) or k["id"] in sonuclar:
+                continue
+            hedef = (sonuclar.get(k["hedef"]) or {}).get("durum")
+            if hedef == "tamam":
+                durum, ayrinti = "atlandi", "İptal geç kaldı: klip zaten paylaşılmıştı."
+            elif hedef in ("atlandi", "hata", "suresi_doldu", "isleniyor"):
+                durum, ayrinti = "atlandi", "Paylaşım zaten paylaşılmadan sonuçlanmıştı; iptale gerek kalmadı."
+            else:
+                durum, ayrinti = "tamam", "Paylaşım iptal edildi; klip gönderilmedi."
+            kayit = {"oge": k["oge"], "dil": k["dil"], "ad": k["ad"], "kim": str(k.get("kim", ""))[:60],
+                     "hedef": k["hedef"], "durum": durum, "zaman": simdi.isoformat(timespec="seconds"), "ayrinti": ayrinti}
+            cikti(f"Panel iptal komutu {k['id'][:8]}: {durum} — {ayrinti}")
             islenen.append({"id": k["id"], **kayit})
             if not dry_run:
                 sonuclar[k["id"]] = kayit
