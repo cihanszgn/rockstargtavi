@@ -1,0 +1,197 @@
+"""Gönderi defterini depoya güvenle yazar (DA #3).
+
+Sorun: eski adım `for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done` üç gönderim de
+başarısız olsa 0 ile bitiyordu. Yükleme yapılmış ama `sosyal/gonderilenler.json` depoya girmemiş olabiliyordu;
+sonraki tur temiz kopyadan başladığı için kaydı görmüyor ve aynı öğeyi yeniden yükleyebiliyordu.
+
+  gonder <depo> <tur_kimligi>
+      Yerel commit'i ana dala artan beklemeyle en çok 6 kez gönderir. Hepsi başarısızsa commit'i
+      `sosyal-defter-bekleyen/<tur_kimligi>` dalına koyar (kayıt kaybolmaz), GitHub'a hata notu yazar ve 1 ile
+      biter: adım KIRMIZI olur.
+  uzlas <depo>
+      Paylaşımdan ÖNCE çalışır. Bekleyen yedek dal varsa içindeki defter kayıtlarını ana dala katar (güçlü durum
+      korunur: tamam > elle_bak > niyet) ve gönderir. Böylece belirsiz öğe yeniden yüklenmez. Yedek dal varken
+      okunamaz ya da katılamazsa 1 ile biter: o tur hiçbir şey yayınlamaz (çift paylaşım, kaçan bir turdan kötüdür).
+      Yedek dal yoksa hiçbir şey yapmaz (normal paylaşım geçici ağ hatasında da durmaz).
+
+Yedek dallar silinmez; uzlaştırma etkisizdir (aynı kaydı ikinci kez katmak bir şey değiştirmez).
+Yalnız standart kitaplık.
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+UZAK, DAL = "origin", "main"
+YEDEK_ON = "sosyal-defter-bekleyen/"
+DEFTER = "sosyal/gonderilenler.json"
+SONUC = "sosyal/panel-komut-sonuc.json"
+BEKLEMELER = (5, 10, 20, 30, 45)            # 6 deneme, toplam ~2 dk
+GUC = {"tamam": 3, "elle_bak": 2, "niyet": 1}
+
+
+class GitHatasi(RuntimeError):
+    pass
+
+
+def _git(depo, *arg: str) -> str:
+    r = subprocess.run(["git", "-C", str(depo), *arg], capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", timeout=120, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+    if r.returncode != 0:
+        raise GitHatasi(f"git {arg[0]}: {(r.stderr or r.stdout).strip()[-300:]}")
+    return r.stdout
+
+
+def _hata_notu(metin: str) -> None:
+    print(f"::error title=Gönderi kaydı::{metin}", flush=True)
+
+
+def _ana_dala_gonder(depo) -> str:
+    """Başarılıysa boş metin, değilse son hata."""
+    son = ""
+    for n in range(len(BEKLEMELER) + 1):
+        try:
+            try:
+                _git(depo, "pull", "--rebase", "--quiet", UZAK, DAL)
+            except GitHatasi:
+                try:
+                    _git(depo, "rebase", "--abort")
+                except GitHatasi:
+                    pass
+                raise
+            _git(depo, "push", "--quiet", UZAK, f"HEAD:refs/heads/{DAL}")
+            return ""
+        except (GitHatasi, subprocess.TimeoutExpired) as e:
+            son = str(e)
+            print(f"gönderim denemesi {n + 1} başarısız: {son}", flush=True)
+            if n < len(BEKLEMELER):
+                time.sleep(BEKLEMELER[n])
+    return son or "bilinmeyen hata"
+
+
+def gonder(depo, tur_kimligi: str) -> int:
+    depo = Path(depo)
+    son = _ana_dala_gonder(depo)
+    if not son:
+        print("Gönderi kaydı depoya yazıldı.")
+        return 0
+    dal = YEDEK_ON + "".join(c for c in str(tur_kimligi) if c.isalnum() or c in "-_")[:60]
+    yedeklendi = False
+    for n in range(3):
+        try:
+            _git(depo, "push", "--quiet", UZAK, f"HEAD:refs/heads/{dal}")   # bu turun kendi dalı (kimlik + deneme no)
+            yedeklendi = True
+            break
+        except (GitHatasi, subprocess.TimeoutExpired) as e:
+            son = f"{son} | yedek dal: {e}"
+            time.sleep(BEKLEMELER[n])
+    if yedeklendi:
+        _hata_notu(f"Gönderi kaydı ana dala yazılamadı; '{dal}' dalına konuldu. Sonraki tur paylaşımdan önce bu "
+                   f"kaydı ana dala katacak, aynı öğe yeniden yüklenmeyecek. Son hata: {son[-200:]}")
+    else:
+        _hata_notu("Gönderi kaydı ne ana dala ne yedek dala yazılabildi. Bu turun 'gonderi-kaydi' eki indirilip "
+                   "sosyal/gonderilenler.json elle birleştirilmeli; o zamana dek yeni yüklemeler çift olabilir. "
+                   f"Son hata: {son[-200:]}")
+    return 1
+
+
+def defter_birlestir(ana: dict, yedek: dict) -> bool:
+    degisti = False
+    for k, v in (yedek or {}).items():
+        if not isinstance(v, dict):
+            continue
+        mevcut = ana.get(k)
+        if not isinstance(mevcut, dict) or GUC.get(v.get("durum"), 0) > GUC.get(mevcut.get("durum"), 0):
+            ana[k] = v
+            degisti = True
+    return degisti
+
+
+def sonuc_birlestir(ana: dict, yedek: dict) -> bool:
+    degisti = False
+    a, y = ana.setdefault("sonuclar", {}), (yedek or {}).get("sonuclar") or {}
+    for k, v in y.items():
+        if k not in a:
+            a[k] = v
+            degisti = True
+    return degisti
+
+
+def _oku(yol: Path, bos):
+    try:
+        return json.loads(yol.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return bos
+
+
+def _goster(depo, ref: str, dosya: str):
+    try:
+        return json.loads(_git(depo, "show", f"{ref}:{dosya}"))
+    except (GitHatasi, ValueError):
+        return None
+
+
+def uzlas(depo) -> int:
+    depo = Path(depo)
+    try:
+        dallar = [s.split("\t", 1)[1] for s in _git(depo, "ls-remote", "--heads", UZAK, f"refs/heads/{YEDEK_ON}*")
+                  .splitlines() if "\t" in s]
+    except (GitHatasi, subprocess.TimeoutExpired) as e:
+        _hata_notu(f"Bekleyen gönderi kaydı denetlenemedi; çift paylaşım riski yüzünden bu tur yayın yapmıyor: {e}")
+        return 1
+    if not dallar:
+        return 0
+    defter_yol, sonuc_yol = depo / DEFTER, depo / SONUC
+    defter, sonuc = _oku(defter_yol, {}), _oku(sonuc_yol, None)
+    d_degisti = s_degisti = False
+    try:
+        for ref in dallar:
+            _git(depo, "fetch", "--quiet", UZAK, ref)
+            y = _goster(depo, "FETCH_HEAD", DEFTER)
+            if not isinstance(y, dict):
+                raise GitHatasi(f"{ref} içinde defter okunamadı")
+            d_degisti |= defter_birlestir(defter, y)
+            ys = _goster(depo, "FETCH_HEAD", SONUC)
+            if isinstance(sonuc, dict) and isinstance(ys, dict):
+                s_degisti |= sonuc_birlestir(sonuc, ys)
+    except (GitHatasi, subprocess.TimeoutExpired) as e:
+        _hata_notu(f"Bekleyen gönderi kaydı ana dala katılamadı; çift paylaşım riski yüzünden bu tur yayın yapmıyor: {e}")
+        return 1
+    if not (d_degisti or s_degisti):
+        print(f"Bekleyen {len(dallar)} yedek kayıt zaten ana dalda.")
+        return 0
+    if d_degisti:
+        defter_yol.write_text(json.dumps(defter, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
+                              encoding="utf-8", newline="\n")
+    if s_degisti:
+        sonuc_yol.write_text(json.dumps(sonuc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    try:
+        _git(depo, "add", "--", DEFTER, *( [SONUC] if s_degisti else []))
+        _git(depo, "commit", "--quiet", "-m", "sosyal: bekleyen gönderi kaydı ana dala katıldı")
+    except GitHatasi as e:
+        _hata_notu(f"Uzlaştırma commit'i yapılamadı: {e}")
+        return 1
+    son = _ana_dala_gonder(depo)
+    if son:
+        _hata_notu(f"Uzlaştırılan gönderi kaydı ana dala yazılamadı; bu tur yayın yapmıyor: {son[-200:]}")
+        return 1
+    print(f"Bekleyen gönderi kaydı ana dala katıldı ({', '.join(dallar)}).")
+    return 0
+
+
+def main(argv=None) -> int:
+    a = list(sys.argv[1:] if argv is None else argv)
+    if len(a) == 3 and a[0] == "gonder":
+        return gonder(a[1], a[2])
+    if len(a) == 2 and a[0] == "uzlas":
+        return uzlas(a[1])
+    print(__doc__, file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
