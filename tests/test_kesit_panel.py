@@ -570,3 +570,17 @@ def test_paralel_yuklemeler_ayni_hedefi_ayirmaz(kc):
         a, b = havuz.map(yukle, [["youtube"], ["youtube", "instagram"]])
     assert baslat(kc, VERI, platformlar=["youtube"]).json()["id"] == a
     assert baslat(kc, VERI, platformlar=["instagram"]).json()["id"] == b
+
+
+def test_ayni_saniyede_acilan_taslaklarda_en_yenisi_once_gelir(kc, monkeypatch):
+    """Taslak sırası `olusturma` (saniye) ile kuruluyordu; aynı saniyede açılan iki taslak dosya adı (rastgele UUID)
+    sırasına düşüyordu ve aynı hedef kümesinin ikinci isteği bazen eski taslağa gidiyordu (2026-12-16 yayın öncesi
+    ölçüm: 6 koşuda 2 düşüş)."""
+    monkeypatch.setattr(kesit, "_simdi", lambda: 1_797_000_000.0)
+    for i in range(8):
+        veri = VERI[:-1] + bytes([i])
+        v = hepsini_yukle(kc, veri, platformlar=["instagram"])
+        ilk = bitir(kc, v["id"]).json()["taslak"]
+        yeni = baslat(kc, veri, platformlar=["youtube", "instagram"]).json()["taslak"]
+        assert yeni != ilk
+        assert baslat(kc, veri, platformlar=["instagram", "youtube"]).json()["taslak"] == yeni

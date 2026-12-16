@@ -231,7 +231,9 @@ class Depo:
 
     def taslaklar(self) -> list[dict]:
         ts = (self.taslak(p.stem) for p in (self.kok / "taslak").glob("*.json"))
-        return sorted((t for t in ts if t), key=lambda t: str(t.get("olusturma", "")), reverse=True)
+        # Aynı saniyede açılan taslaklar (aynı videonun başka hedefi) `olusturma_ns` ile sıralanır; yoksa UUID'ye düşer.
+        return sorted((t for t in ts if t), key=lambda t: (str(t.get("olusturma", "")), int(t.get("olusturma_ns") or 0)),
+                      reverse=True)
 
     def kaydet(self, t: dict) -> None:
         t["guncelleme"] = _iso()
@@ -465,6 +467,7 @@ def hedef_coz(kanal: str, platformlar) -> dict:
 def yeni_taslak(kimlik: str, m: dict, bilgi: dict, ozet: str, kim: str) -> dict:
     sure = float(bilgi["sure"])
     return {"id": kimlik, "surum": 1, "durum": "isleniyor", "kim": str(kim)[:80], "olusturma": _iso(),
+            "olusturma_ns": time.time_ns(),
             "ham": {"sha256": ozet, "parmak_izi": m["parmak_izi"], "boyut": m["boyut"], "ad": m.get("ad", ""),
                     "uzanti": bilgi["bicim"], **{k: bilgi[k] for k in ("sure", "genislik", "yukseklik", "fps", "ses")}},
             "hedef": hedef_coz(m["kanal"], m.get("platformlar")),

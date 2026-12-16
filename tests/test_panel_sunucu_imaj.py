@@ -1,0 +1,35 @@
+"""Sunucu imajı Faz D'nin çalışma zamanı ihtiyacını taşır: kesit yüklemesi birleşince `panel.kesit.ffprobe_oku`
+sunucu konteynerinde `ffprobe` çalıştırır. İmajda yoksa her yükleme "Sunucuda video okuyucu (ffprobe) bulunamadı"
+diye 500 verir (2026-12-16 yayın öncesi ölçüm: canlı konteynerde `command -v ffprobe` boş)."""
+from __future__ import annotations
+
+import pathlib
+import re
+
+KOK = pathlib.Path(__file__).resolve().parents[1]
+DOCKERFILE = KOK / "panel" / "sunucu" / "Dockerfile"
+
+
+def _apt_paketleri() -> list[str]:
+    metin = DOCKERFILE.read_text(encoding="utf-8").replace("\\\n", " ")
+    paketler: list[str] = []
+    for satir in metin.splitlines():
+        for parca in re.findall(r"apt-get install([^&]*)", satir):
+            paketler += [p for p in parca.split() if not p.startswith("-")]
+    return paketler
+
+
+def test_kesit_ffprobe_kullanir():
+    kaynak = (KOK / "panel" / "kesit.py").read_text(encoding="utf-8")
+    assert '"ffprobe"' in kaynak, "kesit artık ffprobe kullanmıyorsa bu test ve imaj paketi gözden geçirilmeli"
+
+
+def test_sunucu_imaji_ffprobe_tasir():
+    paketler = _apt_paketleri()
+    assert "ffmpeg" in paketler, f"panel imajında ffprobe yok (apt paketleri: {paketler})"
+
+
+def test_sunucu_imaji_gereksiz_paket_cekmez():
+    metin = DOCKERFILE.read_text(encoding="utf-8")
+    assert "--no-install-recommends" in metin
+    assert "rm -rf /var/lib/apt/lists/*" in metin

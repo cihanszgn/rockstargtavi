@@ -1,7 +1,7 @@
 # İçerik paneli — cio-sunucu (arm64). Kurulum: panel/sunucu/KURULUM.md
 FROM python:3.12-slim
 RUN apt-get update \
- && apt-get install -y --no-install-recommends git ca-certificates \
+ && apt-get install -y --no-install-recommends git ca-certificates ffmpeg \
  && rm -rf /var/lib/apt/lists/*
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PANEL_VERI=/data HOME=/tmp
 WORKDIR /app
