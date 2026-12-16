@@ -70,6 +70,77 @@ class KartTests(unittest.TestCase):
                 self.assertTrue((kok / sd.kart_ad(haber["id"], dil, "ig")).exists(), f"{dil} IG kartı yok")
                 self.assertTrue((kok / sd.kart_ad(haber["id"], dil, "og")).exists(), f"{dil} OG kartı yok")
 
+    # ---- değişmeyen kart yeniden çizilmez (2026-12-16: tam derleme ~214 sn CPU, 240 sn sınırında zaman aşımı)
+    def _haber(self):
+        haber = copy.deepcopy(json.loads((KOK / "data" / "icerik.json").read_text(encoding="utf-8"))[0])
+        haber["tarih"] = date.today().isoformat()
+        haber["gorsel"] = {"url": "https://example.com/kapak.png", "kaynak": "Studio"}
+        return haber
+
+    def _derle(self, veri, hedef, foto=True, sosyal=None):
+        """kartlar() çalıştırır; çizilen tuval sayısını (ImageDraw.Draw çağrısı) döndürür."""
+        from PIL import Image, ImageDraw
+        gercek = ImageDraw.Draw
+        sayac = []
+
+        def say(*a, **k):
+            sayac.append(1)
+            return gercek(*a, **k)
+        resim = Image.new("RGB", (640, 360), (200, 40, 40)) if foto else None
+        with patch.object(sd, "DILLER", ["tr", "en"]), patch.object(sd, "resmi_gorsel", lambda *a: resim), \
+                patch.object(ImageDraw, "Draw", say):
+            sd.kartlar(veri, sosyal, cikti=hedef)
+        return len(sayac)
+
+    def test_degismeyen_kart_ikinci_derlemede_yeniden_cizilmez(self):
+        haber = self._haber()
+        with tempfile.TemporaryDirectory() as t:
+            hedef = pathlib.Path(t)
+            self.assertGreater(self._derle([haber], hedef), 0)
+            once = {p.name: p.read_bytes() for p in hedef.iterdir()}
+            self.assertEqual(len(once), 4, "tr/en için og + ig kartı")
+            self.assertEqual(self._derle([haber], hedef), 0, "girdisi aynı kart yeniden çizilmemeli")
+            self.assertEqual(once, {p.name: p.read_bytes() for p in hedef.iterdir()})
+
+    def test_girdisi_degisen_haberin_kartlari_yeniden_cizilir(self):
+        haber, diger = self._haber(), self._haber()
+        diger["id"] = haber["id"] + "-iki"
+        with tempfile.TemporaryDirectory() as t:
+            hedef = pathlib.Path(t)
+            self._derle([haber, diger], hedef)
+            once = {p.name: p.read_bytes() for p in hedef.iterdir()}
+            haber["diller"]["tr"]["baslik"] = "Tamamen yeni bir başlık 2026"
+            self.assertGreater(self._derle([haber, diger], hedef), 0)
+            sonra = {p.name: p.read_bytes() for p in hedef.iterdir()}
+            tr_og = pathlib.Path(sd.kart_ad(haber["id"], "tr", "og")).name
+            self.assertNotEqual(once[tr_og], sonra[tr_og], "başlığı değişen kart güncellenmeli")
+            for ad in once:
+                if ad.startswith(diger["id"]):
+                    self.assertEqual(once[ad], sonra[ad], f"değişmeyen haberin kartı ({ad}) yeniden yazılmamalı")
+
+    def test_gorseli_inmeyen_kart_sonraki_derlemede_yeniden_denenir(self):
+        haber = self._haber()
+        with tempfile.TemporaryDirectory() as t:
+            hedef = pathlib.Path(t)
+            self._derle([haber], hedef, foto=False)
+            ig = hedef / pathlib.Path(sd.kart_ad(haber["id"], "tr", "ig")).name
+            fotosuz = ig.read_bytes()
+            self.assertGreater(self._derle([haber], hedef, foto=True), 0, "görselsiz kalan kart yeniden denenmeli")
+            self.assertNotEqual(fotosuz, ig.read_bytes())
+            self.assertEqual(self._derle([haber], hedef, foto=True), 0)
+
+    def test_stil_degisince_kartlar_yeniden_cizilir(self):
+        import klip_stil
+        haber = self._haber()
+        belge = klip_stil.yukle(yol=klip_stil.STILLER)
+        with tempfile.TemporaryDirectory() as t:
+            hedef = pathlib.Path(t)
+            self._derle([haber], hedef)
+            degisik = copy.deepcopy(belge)
+            degisik["instagram"] = {"genis": "anton"}
+            with patch.object(klip_stil, "yukle", lambda **kw: degisik):
+                self.assertGreater(self._derle([haber], hedef), 0, "stil değişince kartlar yeniden çizilmeli")
+
     def test_eski_haber_ig_karti_uretilmez(self):
         haber = copy.deepcopy(json.loads((KOK / "data" / "icerik.json").read_text(encoding="utf-8"))[0])
         haber["tarih"] = "2020-01-01"

@@ -13,6 +13,7 @@ tools/sosyal_yayinla.py bu dosyadan DILLER, GORUNEN, KLASOR, M, SITE ve kart_ad'
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import io
 import json
@@ -211,6 +212,45 @@ def resmi_gorsel(veri, onbellek):
     return onbellek[url]
 
 
+# Kart izi: her kartın girdilerinin (haber verisi, görsel kaydı, boyut, dil, kart kodu, dil metinleri, oyun adları,
+# stiller, yazı tipleri) özeti kart dosyasının içine (PNG metin parçası / JPEG yorumu) yazılır. İz aynıysa kart
+# yeniden çizilmez: önceden her derleme ~2000 kartı baştan çiziyordu (sunucuda ~214 sn CPU, haber hattının
+# 240 sn sınırının %89'u; 2026-12-16 10:30 UTC çalışması bu yüzden zaman aşımına düştü). İz Pillow sürümünü
+# içermez: sunucu ve GitHub botu birbirinin aynı girdili kartını yeniden kodlamaz.
+KART_IZI_SURUM = "1"
+KART_IZI_ANAHTAR = "ctrl-kart-izi"
+KART_IZI_KOD = ("tools/sosyal_derle.py", "tools/diller.py", "tools/oyun_adi.py", "data/diller.json", "data/oyunlar.json")
+
+
+def _dosya_izi(yol) -> str:
+    """Depo içindeki dosyanın içerik özeti (metinde satır sonu farkı yok sayılır); depo dışındaysa yalnız adı."""
+    yol = pathlib.Path(yol)
+    try:
+        yol.resolve().relative_to(KOK)
+    except ValueError:
+        return "sistem:" + yol.name
+    try:
+        ham = yol.read_bytes()
+    except OSError:
+        return "yok:" + yol.name
+    if yol.suffix in (".py", ".json"):
+        ham = ham.replace(b"\r\n", b"\n")
+    return yol.name + ":" + hashlib.sha256(ham).hexdigest()
+
+
+def kart_izi_oku(yol) -> str | None:
+    """Kart dosyasına gömülü izi okur; dosya yok, bozuk ya da izsizse None."""
+    from PIL import Image
+    try:
+        with Image.open(yol) as img:
+            iz = img.info.get(KART_IZI_ANAHTAR) or img.info.get("comment")
+    except (OSError, ValueError):
+        return None
+    if isinstance(iz, bytes):
+        iz = iz.decode("ascii", "replace")
+    return iz if isinstance(iz, str) and iz.startswith(KART_IZI_ANAHTAR + ":") else None
+
+
 def kartlar(veri: list[dict], sosyal=None, *, cikti=None) -> tuple[int, int]:
     from PIL import Image, ImageDraw, ImageFont, ImageOps
     from sosyal_kuyruk import SABLON
@@ -222,6 +262,14 @@ def kartlar(veri: list[dict], sosyal=None, *, cikti=None) -> tuple[int, int]:
     stil_belgesi = klip_stil.yukle(yol=klip_stil.STILLER) if klip_stil.STILLER.exists() else {}   # tek yol: klip_stil.STILLER
     ig_tipler = stil_belgesi.get('instagram', {})
     resimler = {}
+    durum = {"eksik": False}
+
+    def foto_al(gkayit):
+        """resmi_gorsel; HTTPS görseli inmezse kart izine işaret koyar (kalıcı görselsiz kart olmasın)."""
+        foto = resmi_gorsel(gkayit, resimler)
+        if foto is None and isinstance(gkayit, dict) and str(gkayit.get("url", "")).startswith("https://"):
+            durum["eksik"] = True
+        return foto
 
     def font(tur: str, boy: int):
         anahtar = (kart_dili, instagram, tur, boy)
@@ -382,7 +430,7 @@ def kartlar(veri: list[dict], sosyal=None, *, cikti=None) -> tuple[int, int]:
         sosyal_tur = x.get("sosyal_tur")
         tur_ad = SABLON[dil][sosyal_tur] if sosyal_tur and sosyal_tur != "haber" else m["tur"][x["tur"]]
         gkayit = x.get("gorsel") or haber_gorseli(x)
-        foto = resmi_gorsel(gkayit, resimler)
+        foto = foto_al(gkayit)
         c = ImageDraw.Draw(Image.new("RGB", (8, 8)))   # ölçüm için; asıl tuval yerleşim belli olunca kurulur
         # --- başlık: sığan en iri boy (iri boyda en çok 3, küçülünce 4 satır)
         for boy in range(84, 46, -4):
@@ -523,7 +571,7 @@ def kartlar(veri: list[dict], sosyal=None, *, cikti=None) -> tuple[int, int]:
             # Ayrı kart türleri aynı logo, tuş, mavi seçim ve altbilgiyi kullanır.
             # Görsel ve metin alanları ayrıdır; başlık fotoğrafın üstüne binmez.
             gy, gh = ty + th + 32, 300
-            foto = resmi_gorsel(x.get("gorsel"), resimler)
+            foto = foto_al(x.get("gorsel"))
             if foto is not None:
                 img.paste(ImageOps.fit(foto, (gen, gh)), (P, gy))
                 atif = kisalt(c, f"{SABLON[dil]['gorsel']}: {x['gorsel'].get('kaynak', '')}", font("duz", 19), gen - 28)
@@ -596,12 +644,18 @@ def kartlar(veri: list[dict], sosyal=None, *, cikti=None) -> tuple[int, int]:
         c.text((W // 2, yb), GORUNEN, font=fs, fill=SOLUK, anchor="ms")
         return img
 
-    def kaydet(img, yol, tip):
+    def kaydet(img, yol, tip, iz=None):
         tmp = yol.with_name(yol.stem + ".tmp" + yol.suffix)
         if tip == "og":  # 128 renkli PNG: metin kartı için küçük dosya, depo şişmez
-            img.quantize(128, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(tmp, "PNG", optimize=True)
+            bilgi = None
+            if iz:
+                from PIL.PngImagePlugin import PngInfo
+                bilgi = PngInfo()
+                bilgi.add_text(KART_IZI_ANAHTAR, iz)
+            img.quantize(128, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(
+                tmp, "PNG", optimize=True, pnginfo=bilgi)
         else:            # Instagram yalnız JPEG kabul eder
-            img.save(tmp, "JPEG", quality=85, optimize=True, subsampling=2)
+            img.save(tmp, "JPEG", quality=85, optimize=True, subsampling=2, **({"comment": iz.encode("ascii")} if iz else {}))
         if yol.exists() and yol.read_bytes() == tmp.read_bytes():
             tmp.unlink()
             return 0
@@ -615,6 +669,36 @@ def kartlar(veri: list[dict], sosyal=None, *, cikti=None) -> tuple[int, int]:
 
     def kart_yolu(oid, dil, tip):
         return kart_kok / pathlib.Path(kart_ad(oid, dil, tip)).name
+    # Bütün kartlarda ortak girdiler: kart kodu, dil metinleri, oyun adları, şablonlar, stiller, yazı tipleri.
+    ortak = hashlib.sha256(KART_IZI_SURUM.encode())
+    for ad in KART_IZI_KOD:
+        ortak.update(_dosya_izi(KOK / ad).encode())
+    ortak.update(json.dumps([SABLON, stil_belgesi], sort_keys=True, ensure_ascii=False, default=str).encode())
+    yazi_adaylari = [[str(KOK / "tools" / "yazi" / YAZI_DOSYA[t])] + YEDEK_YAZI[t] for t in sorted(YAZI_DOSYA)]
+    yazi_adaylari += [[str(pathlib.Path(__file__).resolve().parent / "yazi" / a)] for a in ("NotoSansSC-Regular.otf", "NotoSansSC-Bold.otf")]
+    for t in sorted(ig_tipler):
+        try:
+            yazi_adaylari.append([klip_stil.yazi_tipi_yolu(ig_tipler[t], stil_belgesi)])
+        except Exception as hata:  # çizimde aynı hata yine çıkar; iz yalnız farkı kaydeder
+            ortak.update(f"{t}:{hata}".encode())
+    for adaylar in yazi_adaylari:
+        ortak.update(next((_dosya_izi(a) for a in adaylar if pathlib.Path(a).exists()), "yok").encode())
+    ortak_iz = ortak.hexdigest()
+
+    def kart_izi(x, dil, W, H, ozetli):
+        gkayit = x.get("gorsel") or haber_gorseli(x)
+        girdi = json.dumps([ortak_iz, dil, W, H, ozetli, x, gkayit], sort_keys=True, ensure_ascii=False, default=str)
+        return f"{KART_IZI_ANAHTAR}:{hashlib.sha256(girdi.encode()).hexdigest()}"
+
+    def ciz_kaydet(x, dil, W, H, ozetli, yol, tip):
+        """İzi dosyadakiyle aynıysa çizmez; görseli inmeyen kart '-eksik' izi alır ve sonraki derlemede yeniden denenir."""
+        iz = kart_izi(x, dil, W, H, ozetli)
+        if kart_izi_oku(yol) == iz:
+            return 0
+        durum["eksik"] = False
+        img = kart(x, dil, W, H, ozetli)
+        return kaydet(img, yol, tip, iz + ("-eksik" if durum["eksik"] else ""))
+
     gerekli, yeni = set(), 0
     if cikti is None:
         yeni += kaydet(marka_karti(), KOK / "og.png", "og")
@@ -623,19 +707,19 @@ def kartlar(veri: list[dict], sosyal=None, *, cikti=None) -> tuple[int, int]:
         for dil in DILLER:
             yol = kart_yolu(x["id"], dil, "og")
             gerekli.add(yol.name)
-            yeni += kaydet(kart(x, dil, 1200, 630, False), yol, "og")
+            yeni += ciz_kaydet(x, dil, 1200, 630, False, yol, "og")
             if yas <= IG_SAKLA:  # IG kartı her dilde üretilir; hesap anahtarı sonradan eklense de hazır olsun
                 yol = kart_yolu(x["id"], dil, "ig")
                 gerekli.add(yol.name)
                 if yas <= IG_GUN or yol.exists():
-                    yeni += kaydet(kart(x, dil, 1080, 1350, True), yol, "ig")
+                    yeni += ciz_kaydet(x, dil, 1080, 1350, True, yol, "ig")
     for x in sosyal or []:
         if x.get("sosyal_tur") == "haber":
             continue
         for dil in x["diller"]:
             yol = kart_yolu(x["id"], dil, "ig")
             gerekli.add(yol.name)
-            yeni += kaydet(kart(x, dil, 1080, 1350, True), yol, "ig")
+            yeni += ciz_kaydet(x, dil, 1080, 1350, True, yol, "ig")
     silinen = 0
     for f in kart_kok.iterdir():
         if f.name not in gerekli:
