@@ -186,11 +186,11 @@ def test_sunucuda_olmayan_medya_adi_kutuphaneye_yazilmaz(dizin, monkeypatch):
 def test_baglanti_yokken_sonuc_saklanir_ve_merhabada_bildirilir(dizin):
     a = pa.Ajan(SahteIstemci(), arka_plan=False)
     a.is_kurtar = lambda veri: {"tamam": True}
-    msj = a.calistir({"id": "is-7", "tur": "kurtar", "veri": {}}, agir=False)
-    assert msj == {"t": "is_bitti", "id": "is-7", "sonuc": {"tamam": True}}
+    msj = a.calistir({"id": "is-7", "tur": "kurtar", "veri": {}, "jeton": "c1"}, agir=False)
+    assert msj == {"t": "is_bitti", "id": "is-7", "jeton": "c1", "sonuc": {"tamam": True}}
     yeni = pa.Ajan(SahteIstemci(), arka_plan=False)  # süreç yeniden başladı: giden.json'dan okunur
     assert yeni.giden == [msj]
-    assert "is-7" in yeni.merhaba()["calisan"] and "is-7" in yeni.durum_mesaji()["veri"]["calisan"]
+    assert "is-7.c1" in yeni.merhaba()["calisan"] and "is-7.c1" in yeni.durum_mesaji()["veri"]["calisan"]
     assert yeni.calistir({"id": "is-7", "tur": "kurtar", "veri": {}}, agir=False) == {}  # aynı iş iki kez yapılmaz
 
 
@@ -203,8 +203,8 @@ def test_suren_is_durum_mesajinda_bildirilir(dizin):
         return {}
 
     a.is_onizleme = yavas
-    a.calistir({"id": "is-9", "tur": "onizleme", "veri": {}}, agir=True)
-    assert gordu["calisan"] == ["is-9"] and gordu["agir_is"] == "Telefon önizlemesi"
+    a.calistir({"id": "is-9", "tur": "onizleme", "veri": {}, "jeton": "j9"}, agir=True)
+    assert gordu["calisan"] == ["is-9.j9"] and gordu["agir_is"] == "Telefon önizlemesi"
 
 
 # ------------------------------------------------------------------------------------------- paylaşıma hazırlama
@@ -378,7 +378,7 @@ def test_kopukken_biten_isin_sonucu_baglaninca_teslim_edilir(dizin, sunucu):
     merkez.kira_tara()
     assert _durum(merkez, i["id"]) == "bekliyor"
     a = pa.Ajan(pa.Istemci(adres, ANAHTAR), arka_plan=False)
-    a.sonuc_birak({"t": "is_bitti", "id": i["id"], "sonuc": {"tamam": True}})  # sonuç giden.json'da bekliyordu
+    a.sonuc_birak({"t": "is_bitti", "id": i["id"], "jeton": alinan["jeton"], "sonuc": {"tamam": True}})  # sonuç giden.json'da bekliyordu
     a.is_kurtar = lambda veri: pytest.fail("aynı iş ikinci kez çalıştırıldı")
     a.baslat()
     try:
@@ -386,3 +386,19 @@ def test_kopukken_biten_isin_sonucu_baglaninca_teslim_edilir(dizin, sunucu):
         assert a.giden == []
     finally:
         a.durdur()
+
+
+def test_sonuc_ve_durum_kira_jetonunu_tasir(dizin):
+    a = pa.Ajan(SahteIstemci(), arka_plan=False)
+    gordu = {}
+
+    def kurtar(veri):
+        gordu["calisan"] = a.durum_mesaji()["veri"]["calisan"]
+        return {"tamam": True}
+
+    a.is_kurtar = kurtar
+    msj = a.calistir({"id": "is-8", "tur": "kurtar", "veri": {}, "jeton": "ab" * 8}, agir=False)
+    assert gordu["calisan"] == ["is-8." + "ab" * 8]
+    assert msj == {"t": "is_bitti", "id": "is-8", "jeton": "ab" * 8, "sonuc": {"tamam": True}}
+    yeni = pa.Ajan(SahteIstemci(), arka_plan=False)
+    assert yeni.merhaba()["calisan"] == ["is-8." + "ab" * 8]

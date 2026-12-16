@@ -345,6 +345,7 @@ class Ajan:
         self.cevap = {True: queue.Queue(), False: queue.Queue()}
         self.uyari = {True: threading.Event(), False: threading.Event()}
         self.calisan: dict[str, str] = {}
+        self.jetonlar: dict[str, str] = {}
         self.etkin = {True: "", False: ""}
         self._ws = None
         self._dongu: asyncio.AbstractEventLoop | None = None
@@ -359,22 +360,25 @@ class Ajan:
         self._esler: list[threading.Thread] = []
 
     # ---------------------------------------------------------------- mesajlaşma
-    def merhaba(self) -> dict:
+    def _calisan_listesi(self, adet: int) -> list[str]:
+        """Elde olan işler 'id.jeton' olarak: panel yalnız aynı kiranın işini uzatır/geri yazar (DA #7)."""
         with self._giden_k:
-            bekleyen = [m["id"] for m in self.giden]
-        return {"t": "merhaba", "surum": SURUM, "calisan": list(dict.fromkeys(list(self.calisan) + bekleyen))[:50]}
+            bekleyen = [f"{m['id']}.{m.get('jeton') or ''}" for m in self.giden]
+        suren = [f"{k}.{self.jetonlar.get(k, '')}" for k in list(self.calisan)]
+        return list(dict.fromkeys(suren + bekleyen))[:adet]
+
+    def merhaba(self) -> dict:
+        return {"t": "merhaba", "surum": SURUM, "calisan": self._calisan_listesi(50)}
 
     def durum_mesaji(self) -> dict:
         try:
             bos = round(shutil.disk_usage(yk.calisma_dizini()).free / 1e9, 1)
         except OSError:
             bos = None
-        with self._giden_k:
-            bekleyen = [m["id"] for m in self.giden]
         return {"t": "durum", "veri": {"agir_is": IS_AD.get(self.etkin[True], self.etkin[True]),
                                         "hafif_is": IS_AD.get(self.etkin[False], self.etkin[False]),
                                         "disk_bos_gb": bos,
-                                        "calisan": list(dict.fromkeys(list(self.calisan) + bekleyen))[:20]}}
+                                        "calisan": self._calisan_listesi(20)}}
 
     def gonder(self, msj: dict) -> bool:
         ws, dongu = self._ws, self._dongu
@@ -501,6 +505,8 @@ class Ajan:
             if kimlik in self.calisan or any(m["id"] == kimlik for m in self.giden):
                 return {}
         veri = i.get("veri") if isinstance(i.get("veri"), dict) else {}
+        jeton = str(i.get("jeton") or "")[:40]
+        self.jetonlar[kimlik] = jeton
         self.calisan[kimlik] = tur
         self.etkin[agir] = tur
         t0 = time.monotonic()
@@ -508,16 +514,17 @@ class Ajan:
             if tur not in IZINLI:
                 raise Kalici(f"Bu iş türü bilgisayarda tanımlı değil: {tur[:40]}")
             sonuc = getattr(self, "is_" + tur)(veri)
-            msj = {"t": "is_bitti", "id": kimlik, "sonuc": sonuc if isinstance(sonuc, dict) else {}}
+            msj = {"t": "is_bitti", "id": kimlik, "jeton": jeton, "sonuc": sonuc if isinstance(sonuc, dict) else {}}
             gunluk(f"iş bitti: {tur} {kimlik} ({time.monotonic() - t0:.0f} sn)")
         except Exception as e:  # noqa: BLE001 — her hata sınıflanıp panele döner
             mesaj, kalici = siniflandir(e)
             if mesaj.startswith("Beklenmeyen"):
                 gunluk("".join(traceback.format_exception(e))[-2000:])
             gunluk(f"iş hata: {tur} {kimlik} ({'kalıcı' if kalici else 'geçici'}): {mesaj}")
-            msj = {"t": "is_hata", "id": kimlik, "mesaj": mesaj[:500], "kalici": kalici}
+            msj = {"t": "is_hata", "id": kimlik, "jeton": jeton, "mesaj": mesaj[:500], "kalici": kalici}
         self.sonuc_birak(msj)
         self.calisan.pop(kimlik, None)
+        self.jetonlar.pop(kimlik, None)
         self.etkin[agir] = ""
         self.gideni_bosalt()
         return msj

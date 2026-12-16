@@ -191,14 +191,34 @@ class Merkez:
                 return None
             adaylar.sort(key=lambda i: (i["tur"] != "paylas_hazirla", i["olusturma"]))
             i = adaylar[0]
-            i.update(durum="calisiyor", deneme=i["deneme"] + 1, kira=_simdi() + KIRA_SN[agir], guncelleme=_simdi())
+            i.update(durum="calisiyor", deneme=i["deneme"] + 1, kira=_simdi() + KIRA_SN[agir], guncelleme=_simdi(),
+                     jeton=secrets.token_hex(8))
             self._kaydet()
-            return {"id": i["id"], "tur": i["tur"], "veri": i["veri"], "deneme": i["deneme"]}
+            return {"id": i["id"], "tur": i["tur"], "veri": i["veri"], "deneme": i["deneme"], "jeton": i["jeton"]}
 
-    def is_bitti(self, kimlik: str, sonuc) -> bool:
+    def _kirali(self, kimlik: str, jeton) -> dict | None:
+        """Yalnız işin son kirasını alan deneme bitirebilir/hata bildirebilir: kirası dolup sıraya dönen ve yeniden
+        verilen işi eski deneme kapatamaz (DA #7)."""
+        i = next((x for x in self._isler if x["id"] == kimlik), None)
+        if i is None or i["durum"] != "calisiyor" or not isinstance(jeton, str) or not jeton \
+                or not secrets.compare_digest(jeton, str(i.get("jeton") or "")):
+            return None
+        return i
+
+    @staticmethod
+    def _calisan_coz(calisan, adet: int) -> dict[str, str]:
+        """Ajanın bildirdiği 'id.jeton' listesini {id: jeton} yapar; jetonsuz kayıt hiçbir işe dokunmaz."""
+        s = {}
+        for x in (calisan or [])[:adet]:
+            kimlik, _, jeton = str(x).partition(".")
+            if kimlik and jeton:
+                s[kimlik] = jeton
+        return s
+
+    def is_bitti(self, kimlik: str, sonuc, jeton=None) -> bool:
         with self._k:
-            i = next((x for x in self._isler if x["id"] == kimlik), None)
-            if i is None or i["durum"] != "calisiyor":
+            i = self._kirali(kimlik, jeton)
+            if i is None:
                 return False
             temiz = sonuc if isinstance(sonuc, dict) else {}
             eksik = [k for k in MEDYA_SONUC.get(i["tur"], ())
@@ -213,10 +233,10 @@ class Merkez:
             self._kaydet()
             return True
 
-    def is_hata(self, kimlik: str, mesaj: str, kalici: bool) -> bool:
+    def is_hata(self, kimlik: str, mesaj: str, kalici: bool, jeton=None) -> bool:
         with self._k:
-            i = next((x for x in self._isler if x["id"] == kimlik), None)
-            if i is None or i["durum"] != "calisiyor":
+            i = self._kirali(kimlik, jeton)
+            if i is None:
                 return False
             if kalici:
                 i.update(durum="hata", hata=_kisa(mesaj, 500), guncelleme=_simdi())
@@ -238,26 +258,27 @@ class Merkez:
         """Ajan yeniden başladıysa elinde olmayan 'çalışıyor' işler kirayı beklemeden sıraya döner. Uykudan uyanan
         bilgisayar hâlâ çalıştırdığı bir işi bildirirse (kirası bu arada dolup sıraya dönmüş olsa da) iş ona geri
         yazılır: aynı iş ikinci kez başlamaz."""
-        calisan = {str(x) for x in (calisan or [])}
+        calisan = self._calisan_coz(calisan, 50)
         an = _simdi()
         with self._k:
             for i in self._isler:
-                if i["durum"] == "calisiyor" and i["id"] not in calisan:
+                ayni = calisan.get(i["id"]) == i.get("jeton") and bool(i.get("jeton"))
+                if i["durum"] == "calisiyor" and not ayni:
                     self._geri_koy(i, "Bilgisayar ajanı yeniden başladı; iş kaldığı yerden yeniden çalışacak.")
-                elif i["durum"] == "bekliyor" and i["id"] in calisan and i.get("deneme", 0) > 0:
+                elif i["durum"] == "bekliyor" and ayni and i.get("deneme", 0) > 0:
                     i.update(durum="calisiyor", kira=an + KIRA_SN[i["agir"]], hata="", guncelleme=an)
             self._kaydet()
 
     def kira_uzat(self, calisan: list) -> None:
         """Ajan her durum mesajında elindeki işleri bildirir: bilgisayar açık ve iş sürüyorsa kira dolmaz
         (uzun yazısız kesim üretimi yarıda sıraya dönmez). Bilgisayar susarsa kira dolar, iş sıraya döner."""
-        calisan = {str(x) for x in (calisan or [])[:20]}
+        calisan = self._calisan_coz(calisan, 20)
         if not calisan:
             return
         an = _simdi()
         with self._k:
             for i in self._isler:
-                if i["durum"] == "calisiyor" and i["id"] in calisan:
+                if i["durum"] == "calisiyor" and i.get("jeton") and calisan.get(i["id"]) == i["jeton"]:
                     i["kira"] = max(i["kira"], an + KIRA_SN[i["agir"]])
 
     def isler(self, oge: str | None = None, adet: int = 30) -> list[dict]:
@@ -416,10 +437,10 @@ async def ajan_ws(ws: WebSocket):
                 i = await run_in_threadpool(m.is_al, agir)
                 await ws.send_text(json.dumps({"t": "is", "agir": agir, "is": i}, ensure_ascii=False))
             elif t == "is_bitti":
-                await run_in_threadpool(m.is_bitti, str(msj.get("id")), msj.get("sonuc"))
+                await run_in_threadpool(m.is_bitti, str(msj.get("id")), msj.get("sonuc"), msj.get("jeton"))
             elif t == "is_hata":
                 await run_in_threadpool(m.is_hata, str(msj.get("id")), str(msj.get("mesaj") or "bilinmeyen hata"),
-                                        msj.get("kalici") is True)
+                                        msj.get("kalici") is True, msj.get("jeton"))
     except (WebSocketDisconnect, RuntimeError):
         pass
     finally:

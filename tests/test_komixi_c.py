@@ -95,7 +95,7 @@ def test_ws_merhaba_durum_is_al_bitir(kortam):
         assert cevap["is"]["tur"] == "onizleme" and cevap["is"]["veri"]["oge"] == "kl1"
         a = c.get("/api/komixi/ajan").json()
         assert a["ajan"]["acik"] is True and a["sira"]["calisiyor"] == 1
-        ws.send_text(json.dumps({"t": "is_bitti", "id": cevap["is"]["id"], "sonuc": {"poster": "a" * 64 + ".jpg"}}))
+        ws.send_text(json.dumps({"t": "is_bitti", "id": cevap["is"]["id"], "jeton": cevap["is"]["jeton"], "sonuc": {"poster": "a" * 64 + ".jpg"}}))
         ws.send_text(json.dumps({"t": "is_iste", "agir": True}))
         bos = json.loads(ws.receive_text())
         while bos.get("t") != "is":
@@ -127,9 +127,9 @@ def test_ajan_yeniden_baslarsa_yarim_is_kira_beklemeden_doner(tmp_path):
     m.yeniden_baglandi([])
     assert m.is_bul(i["id"])["durum"] == "bekliyor"
     j = m.is_ekle("onizleme", {"oge": "kl2"})
+    al = m.is_al(True)
     m.is_al(True)
-    m.is_al(True)
-    m.yeniden_baglandi([i["id"]])                                   # elinde olan iş kalır
+    m.yeniden_baglandi([f"{i['id']}.{al['jeton']}"])                                   # elinde olan iş kalır
     assert m.is_bul(i["id"])["durum"] == "calisiyor"
 
 
@@ -138,21 +138,22 @@ def test_durum_mesaji_suren_isin_kirasini_uzatir_uyanan_bilgisayar_isini_geri_al
     monkeypatch.setattr(komixi_c, "_simdi", lambda: an[0])
     m = komixi_c.Merkez(tmp_path, "")
     i = m.is_ekle("temiz_uret", {"oge": "kl1"})
-    m.is_al(True)
+    al = m.is_al(True)
+    ij = f"{i['id']}.{al['jeton']}"
     for _ in range(5):                                              # 5 x 15 dk: bilgisayar açık, iş sürüyor
         an[0] += komixi_c.KIRA_SN[True] - 60
-        m.kira_uzat([i["id"]])
+        m.kira_uzat([ij])
         m.kira_tara()
     assert m.is_bul(i["id"])["durum"] == "calisiyor"
     an[0] += komixi_c.KIRA_SN[True] + 1                             # bilgisayar uyudu: kira doldu, iş sıraya döndü
     m.kira_tara()
     assert m.is_bul(i["id"])["durum"] == "bekliyor"
-    m.yeniden_baglandi([i["id"]])                                   # uyanınca iş hâlâ onda: ikinci kez başlamaz
+    m.yeniden_baglandi([ij])                                        # uyanınca iş hâlâ onda: ikinci kez başlamaz
     assert m.is_bul(i["id"])["durum"] == "calisiyor"
     assert m.is_al(True) is None
-    assert m.is_bitti(i["id"], {"durum": "uretildi"})
+    assert m.is_bitti(i["id"], {"durum": "uretildi"}, jeton=al["jeton"])
     j = m.is_ekle("onizleme", {"oge": "kl2"})                       # hiç başlamamış iş başkasına yazılmaz
-    m.yeniden_baglandi([j["id"]])
+    m.yeniden_baglandi([f"{j['id']}.{al['jeton']}"])
     assert m.is_bul(j["id"])["durum"] == "bekliyor"
 
 
@@ -161,11 +162,11 @@ def test_ayni_is_iki_kez_sira_almaz_onbellek_medya_ister(tmp_path):
     a = m.is_ekle("stil_kare", {"stil": {"kimlik": "A"}}, anahtar="stil_kare:x", onbellek=True)
     b = m.is_ekle("stil_kare", {"stil": {"kimlik": "A"}}, anahtar="stil_kare:x", onbellek=True)
     assert a["id"] == b["id"]
-    m.is_al(False)
+    al = m.is_al(False)
     png = b"\x89PNG deneme"
     ad = hashlib.sha256(png).hexdigest() + ".png"
     assert m.medya_kaydet(ad, png)[0] == 201
-    m.is_bitti(a["id"], {"png": ad})
+    m.is_bitti(a["id"], {"png": ad}, jeton=al["jeton"])
     assert m.is_bul(a["id"])["durum"] == "tamam"
     d = m.is_ekle("stil_kare", {"stil": {"kimlik": "A"}}, anahtar="stil_kare:x", onbellek=True)
     assert d["id"] == a["id"]                                       # medya duruyor: önbellekten
@@ -179,12 +180,12 @@ def test_stil_sonucu_medya_adi_tasimali(tmp_path):
     m = komixi_c.Merkez(tmp_path, "")
     for sonuc in ({}, {"png": "yok.png"}, {"png": "a" * 64 + ".png"}):
         i = m.is_ekle("stil_kare", {"stil": {"kimlik": "A"}, "n": repr(sonuc)})
-        m.is_al(False)
-        m.is_bitti(i["id"], sonuc)
+        al = m.is_al(False)
+        m.is_bitti(i["id"], sonuc, jeton=al["jeton"])
         assert m.is_bul(i["id"])["durum"] == "hata", sonuc
     i = m.is_ekle("esitle", {})                                     # medyası olmayan iş türü etkilenmez
-    m.is_al(False)
-    m.is_bitti(i["id"], {"sayi": 3})
+    al = m.is_al(False)
+    m.is_bitti(i["id"], {"sayi": 3}, jeton=al["jeton"])
     assert m.is_bul(i["id"])["durum"] == "tamam"
 
 
@@ -192,8 +193,8 @@ def test_hatali_onizleme_her_acilista_yeniden_kurulmaz(tmp_path, monkeypatch):
     """(a) Sayfa açılışı önbellekli iş ister; bir saat içinde hata vermiş iş yeniden sıraya girmez, sonra girer."""
     m = komixi_c.Merkez(tmp_path, "")
     a = m.is_ekle("stil_kare", {"stil": {"kimlik": "A"}}, anahtar="stil_kare:h", onbellek=True)
-    m.is_al(False)
-    m.is_hata(a["id"], "yazı tipi yok", kalici=True)
+    al = m.is_al(False)
+    m.is_hata(a["id"], "yazı tipi yok", kalici=True, jeton=al["jeton"])
     for _ in range(5):
         assert m.is_ekle("stil_kare", {"stil": {"kimlik": "A"}}, anahtar="stil_kare:h", onbellek=True)["id"] == a["id"]
     assert len(m.isler()) == 1
@@ -471,3 +472,44 @@ def test_ajan_stil_belgesini_alir(kortam):
     b = r.json()
     assert isinstance(b["stiller"], list) and b["stiller"], b
     assert all("kimlik" in s for s in b["stiller"])
+
+
+# ---------------------------------------------------------------- kira jetonu (DA #7)
+def test_eski_deneme_yeni_denemeyi_bitiremez_jeton_sart(tmp_path, monkeypatch):
+    an = [1000.0]
+    monkeypatch.setattr(komixi_c, "_simdi", lambda: an[0])
+    m = komixi_c.Merkez(tmp_path, "")
+    i = m.is_ekle("yeniden_isle", {"oge": "kl1"})
+    eski = m.is_al(True)
+    an[0] += komixi_c.KIRA_SN[True] + 1                             # ilk deneme uyudu, kira doldu
+    m.kira_tara()
+    yeni = m.is_al(True)
+    assert yeni["id"] == eski["id"] and yeni["jeton"] != eski["jeton"]
+    assert not m.is_bitti(i["id"], {"durum": "uretildi"}, jeton=eski["jeton"])
+    assert not m.is_hata(i["id"], "eski hata", False, jeton=eski["jeton"])
+    assert not m.is_bitti(i["id"], {"durum": "uretildi"}, jeton="")
+    assert m.is_bul(i["id"])["durum"] == "calisiyor"
+    kira = m.is_bul(i["id"])["kira"]
+    an[0] += 60
+    m.kira_uzat([f"{i['id']}.{eski['jeton']}"])                    # eski deneme kirayı uzatamaz
+    assert m.is_bul(i["id"])["kira"] == kira
+    m.kira_uzat([f"{i['id']}.{yeni['jeton']}"])
+    assert m.is_bul(i["id"])["kira"] > kira
+    assert m.is_bitti(i["id"], {"durum": "uretildi"}, jeton=yeni["jeton"])
+    assert m.is_bul(i["id"])["durum"] == "tamam"
+
+
+def test_yeniden_baglanan_eski_deneme_isi_geri_alamaz(tmp_path, monkeypatch):
+    an = [1000.0]
+    monkeypatch.setattr(komixi_c, "_simdi", lambda: an[0])
+    m = komixi_c.Merkez(tmp_path, "")
+    i = m.is_ekle("temiz_uret", {"oge": "kl1"})
+    eski = m.is_al(True)
+    an[0] += komixi_c.KIRA_SN[True] + 1
+    m.kira_tara()
+    m.yeniden_baglandi([i["id"]])                                   # jetonsuz bildirim: iş geri yazılmaz
+    assert m.is_bul(i["id"])["durum"] == "bekliyor"
+    m.yeniden_baglandi([f"{i['id']}.{'0' * 16}"])                  # yanlış jeton
+    assert m.is_bul(i["id"])["durum"] == "bekliyor"
+    m.yeniden_baglandi([f"{i['id']}.{eski['jeton']}"])             # aynı deneme uyandı: iş ona döner
+    assert m.is_bul(i["id"])["durum"] == "calisiyor"
