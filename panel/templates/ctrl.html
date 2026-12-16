@@ -8,7 +8,10 @@
 </div>
 <nav class="sekmeler" aria-label="Bölümler">
   <a href="/ctrl-agame"{% if bolum == "gonderiler" %} aria-current="page"{% endif %}>Gönderiler <span class="sayi">{{ toplam }}</span></a>
-  <a href="/ctrl-agame?bolum=sira"{% if bolum == "sira" %}
+  <a href="/ctrl-agame?bolum=sira"{% if bolum == "sira" %} aria-current="page"{% endif %}>Sıradakiler <span class="sayi">{{ sira.ogeler|length }}</span></a>
+</nav>
+
+{% if bolum == "sira" %}
   {{ islem_bandi(islem, uyari, commit_bag) }}
   {{ yazma_uyarisi(yazma_acik, yazma_neden) }}
   {{ geri_al(geri, istek.state.csrf, "/ctrl-agame?bolum=sira") }}
