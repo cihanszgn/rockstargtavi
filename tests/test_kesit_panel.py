@@ -584,3 +584,16 @@ def test_ayni_saniyede_acilan_taslaklarda_en_yenisi_once_gelir(kc, monkeypatch):
         yeni = baslat(kc, veri, platformlar=["youtube", "instagram"]).json()["taslak"]
         assert yeni != ilk
         assert baslat(kc, veri, platformlar=["instagram", "youtube"]).json()["taslak"] == yeni
+
+
+def test_stil_secimi_adla_gelir_ve_bos_stil_kanal_varsayilanini_secili_gosterir(kc):
+    """Taslakta stil boşsa video kanalın varsayılan stiliyle (stiller.json → B) basılır; sayfa ilk seçeneği (A)
+    seçili gösterirse yalnız başlığı düzeltip yeniden işleyen sahibin kanca kartı sessizce başka stile döner."""
+    t = yeni_taslak(kc)
+    ajan_bitir(kc, t, _paket(t))
+    assert kesit.depo(kc.app).taslak(t)["stil"] == ""
+    s = kc.get(f"/kesit/{t}").text
+    secim = re.search(r'<select name="stil">(.*?)</select>', s, re.S).group(1)
+    assert re.search(r'<option value="B" selected>Koyu etiket</option>', secim), secim
+    assert re.findall(r"selected", secim) == ["selected"]
+    assert ">A<" not in secim and "Sarı etiket" in secim

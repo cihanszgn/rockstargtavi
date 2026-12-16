@@ -88,7 +88,7 @@
       </fieldset>
       {% if stiller %}
       <label>Yazı stili<select name="stil">
-        {% for s in stiller %}<option value="{{ s.kimlik }}"{% if s.kimlik == t.stil %} selected{% endif %}>{{ s.kimlik }}</option>{% endfor %}
+        {% for s in stiller %}<option value="{{ s.kimlik }}"{% if s.kimlik == t.stil or (not t.stil and s.varsayilan) %} selected{% endif %}>{{ s.ad }}</option>{% endfor %}
       </select></label>
       {% endif %}
       <label>Efekt<select name="efekt">

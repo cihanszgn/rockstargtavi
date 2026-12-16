@@ -765,14 +765,17 @@ def _efektler(p) -> list[dict]:
     return [{"id": "sade", "ad": "Sade", "aciklama": "Görüntüyü olduğu gibi bırakır.", "varsayilan": True}]
 
 
-def _stiller(p) -> list[dict]:
+def _stiller(p, kanal: str = "komixi") -> list[dict]:
+    """Yazı stilleri; `varsayilan` kanalın varsayılanı (bilgisayar boş stili bununla basar, yoksa Komixi'ninki)."""
     for kok in (getattr(p, "kok", None), Path(__file__).resolve().parents[1]):
         if kok is None:
             continue
         b = _oku(Path(kok) / "otomasyon" / "stiller.json", {})
         if b.get("stiller"):
-            return [{"kimlik": s["kimlik"], "aciklama": s.get("aciklama", "")} for s in b["stiller"]
-                    if isinstance(s, dict) and isinstance(s.get("kimlik"), str)]
+            vs = b.get("varsayilan") if isinstance(b.get("varsayilan"), dict) else {}
+            vars_ = vs.get(kanal) or vs.get("komixi") or ""
+            return [{"kimlik": s["kimlik"], "ad": str(s.get("ad") or s["kimlik"]), "varsayilan": s["kimlik"] == vars_}
+                    for s in b["stiller"] if isinstance(s, dict) and isinstance(s.get("kimlik"), str)]
     return []
 
 
@@ -797,7 +800,8 @@ def _taslak_sayfasi(request: Request, t: dict, hatalar=None, durum=200, mesaj=""
     return A.sayfa(request, "kesit_taslak.html", {
         "aktif": "kesit", "t": t, "rev": Depo.rev(t), "etkin": etkin, "hatalar": hatalar or [], "is_": is_,
         "mesaj": mesaj or request.query_params.get("mesaj", "")[:200], "efektler": _efektler(p),
-        "stiller": _stiller(p), "YERLESIM": YERLESIM, "KANAL_AD": KANAL_AD, "PLATFORM_AD": PLATFORM_AD,
+        "stiller": _stiller(p, t["hedef"]["kanal"]), "YERLESIM": YERLESIM, "KANAL_AD": KANAL_AD,
+        "PLATFORM_AD": PLATFORM_AD,
         "KANALLAR": KANALLAR, "DURUM_AD": DURUM_AD, "ajan": m.ajan_ozeti(), "sira_ozet": m.sira_ozeti(),
         "kullanim": m.kullanim(), "EN_COK": KESIT_EN_COK, "pay": paylasim_durumu(p, t["id"]),
         "paylas_engel": paylasim_engeli(p, t), "simdi_tr": datetime.now(TR).strftime("%Y-%m-%dT%H:%M")}, durum)
