@@ -70,7 +70,7 @@
         <dt>Yayıncı</dt><dd>{% if o.kanal_url %}<a href="{{ o.kanal_url }}" target="_blank" rel="noopener noreferrer">{{ o.yayinci or "Kanal" }}</a>{% else %}{{ o.yayinci or "Bilinmiyor" }}{% endif %}{% if o.oyun %} · {{ o.oyun }}{% endif %}</dd>
         {% if o.vod_url %}<dt>Kaynak yayın</dt><dd><a class="dis-bag" href="{{ o.vod_url }}" target="_blank" rel="noopener noreferrer">{{ o.yayin_tarihi or "Yayını aç" }}{{ simge("dis") }}</a></dd>{% endif %}
         <dt>Üretim</dt><dd>{{ o.uretim|iso|kisa }}</dd>
-        <dt>Yazısız kesim</dt><dd>{% if o.temiz %}Var: yazı her an yeniden basılabilir.{% else %}Yok. {{ o.temiz_neden }}{% endif %}</dd>
+        <dt>Yazısız kesim</dt><dd>{% if o.temiz %}Var: yazı her an yeniden basılabilir.{% else %}Yok. {% set neden = (o.temiz_neden or '') %}{{ neden[:1]|upper }}{{ neden[1:] }}{% if neden and not neden.endswith('.') %}.{% endif %}{% endif %}</dd>
         {% if o.youtube_url %}<dt>YouTube</dt><dd><a class="dis-bag" href="{{ o.youtube_url }}" target="_blank" rel="noopener noreferrer">Videoyu aç{{ simge("dis") }}</a></dd>{% endif %}
       </dl>
       {% if o.uyarilar %}<ul class="hata-liste metin-soluk">{% for u in o.uyarilar %}<li>{{ u }}</li>{% endfor %}</ul>{% endif %}
@@ -138,7 +138,7 @@
     <section class="blok" aria-labelledby="yazi-baslik">
       <h2 id="yazi-baslik">Video üstü yazı</h2>
       {% if not o.temiz %}
-      <p class="ara-bilgi">Bu klibin yazısız kesimi yok, bu yüzden yazı yeniden basılamaz. {{ o.temiz_neden }}</p>
+      <p class="ara-bilgi">Bu klibin yazısız kesimi yok, bu yüzden yazı yeniden basılamaz. {% set neden = (o.temiz_neden or '') %}{{ neden[:1]|upper }}{{ neden[1:] }}{% if neden and not neden.endswith('.') %}.{% endif %}</p>
       {% if o.temiz_uretilebilir and degisebilir %}<div class="form-alt">{{ islem_dugmesi("temiz_uret", "Yazısız kesim üret", "kaydet") }}</div>{% endif %}
       {% else %}
       {% set y = o.yazi or {} %}

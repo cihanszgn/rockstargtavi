@@ -164,6 +164,8 @@ details.tam>summary{cursor:pointer;color:var(--bag);font-weight:650;font-size:.9
 .not{font-size:.88rem;color:var(--uyari);display:flex;gap:6px;align-items:flex-start}
 .not svg{width:16px;height:16px;margin-top:2px;flex:none}
 .kimlik{font-size:.78rem;color:var(--soluk);font-family:ui-monospace,Consolas,monospace}
+.kimlik.yol{overflow-wrap:anywhere}
+.kimlik[data-ad]::before{font-family:Archivo,system-ui,sans-serif}
 
 .sayfalar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px}
 .sayfalar .orta{color:var(--soluk);font-size:.92rem}

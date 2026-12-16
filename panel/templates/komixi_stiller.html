@@ -90,9 +90,9 @@
 <section class="blok" aria-labelledby="font-baslik">
   <h2 id="font-baslik">Yazı tipleri ve lisansları</h2>
   <p class="ara-bilgi">Yalnız lisansı kayıtlı yazı tipleri seçilebilir. Lisans metni depoda yazı tipinin yanında durur.</p>
-  <table class="tablo">
+  <table class="tablo yigin">
     <thead><tr><th scope="col">Yazı tipi</th><th scope="col">Lisans</th><th scope="col">Lisans dosyası</th></tr></thead>
-    <tbody>{% for t in yazi_tipleri %}<tr><td>{{ t.ad }}</td><td>{{ t.lisans }}</td><td class="kimlik">{{ t.lisans_dosyasi }}</td></tr>{% endfor %}</tbody>
+    <tbody>{% for t in yazi_tipleri %}<tr><td class="genis"><strong>{{ t.ad }}</strong></td><td class="genis" data-ad="Lisans">{{ t.lisans }}</td><td class="genis kimlik yol"{% if t.lisans_dosyasi %} data-ad="Lisans dosyası"{% endif %}>{{ t.lisans_dosyasi }}</td></tr>{% endfor %}</tbody>
   </table>
 </section>
 {{ pc_durumu(ajan, sira_ozet, kullanim) }}
