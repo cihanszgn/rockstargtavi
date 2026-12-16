@@ -768,3 +768,112 @@ def test_bayat_yazi_formu_yeni_surum_basmaz(kortam):
     r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "yazi_onizle", "metin": "İkinci", "stil": "A",
                                               "yazi_rev": eski_rev}, follow_redirects=False)
     assert r.status_code == 303
+
+
+# ---------------------------------------------------------------- konuşma altyazısı ve kısaltma (DA #6)
+ALTYAZILI = {"altyazi": [{"i": 0, "metin": "endört dedi", "bas": 0.2, "bit": 1.4},
+                         {"i": 1, "metin": "tamam", "bas": 2.0, "bit": 3.0}]}
+
+
+def _yeniden_isler(c):
+    app = c.app
+    while not hasattr(app, "state"):
+        app = app.app
+    return [i for i in komixi_c.merkez(app)._isler if i["tur"] in ("yeniden_isle", "yazi_onizle")]
+
+
+def test_altyazi_duzeltmesi_formdan_ise_gider(kortam):
+    c, _, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1", **ALTYAZILI))
+    sayfa = c.get("/komixi/klip/kl1").text
+    assert "Konuşma altyazısı" in sayfa and 'name="a_metin_0" value="endört dedi"' in sayfa
+    assert 'name="a_gizli_1"' in sayfa and "Klibi kısalt" in sayfa
+    j, rev = csrf_al(c), rev_al(c, "kl1", "yazi_rev")
+    # değişiklik yoksa iş açılmaz
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "altyazi_kaydet", "yazi_rev": rev,
+                                              "a_metin_0": "endört dedi", "a_metin_1": "tamam"})
+    assert r.status_code == 400 and "Altyazıda değişiklik yok" in r.text and not _yeniden_isler(c)
+    # boş satır: gizle seçilmeli
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "altyazi_kaydet", "yazi_rev": rev,
+                                              "a_metin_0": "  ", "a_metin_1": "tamam"})
+    assert r.status_code == 400 and "Gizle" in r.text and 'name="a_metin_1" value="tamam"' in r.text
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "altyazi_kaydet", "yazi_rev": rev,
+                                              "a_metin_0": "on dört dedi", "a_kayma_0": "0.3",
+                                              "a_metin_1": "tamam", "a_gizli_1": "1", "altyazi_pay": "800"},
+               follow_redirects=False)
+    assert r.status_code == 303
+    (i,) = _yeniden_isler(c)
+    assert i["tur"] == "yeniden_isle"
+    assert i["veri"]["istek"] == {"altyazi": [{"i": 0, "metin": "on dört dedi", "kayma": 0.3},
+                                              {"i": 1, "gizli": True}], "altyazi_pay": 800}
+
+
+def test_altyazi_satiri_onizlemesi_o_ani_gosterir(kortam):
+    c, _, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1", **ALTYAZILI))
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": csrf_al(c), "islem": "altyazi_onizle-1",
+                                              "a_metin_0": "endört dedi", "a_metin_1": "tamam abi", "a_kayma_1": "-0.5"},
+               follow_redirects=False)
+    assert r.status_code == 303
+    (i,) = _yeniden_isler(c)
+    assert i["tur"] == "yazi_onizle" and i["veri"]["istek"] == {"altyazi": [{"i": 1, "metin": "tamam abi", "kayma": -0.5}]}
+    assert 1.5 <= i["veri"]["saniye"] <= 2.5, "satırın göründüğü an (kayma dahil)"
+    assert c.post("/komixi/klip/kl1/islem", data={"csrf": csrf_al(c), "islem": "altyazi_onizle-7"},
+                  follow_redirects=False).status_code in (303, 400)
+    assert len(_yeniden_isler(c)) == 1, "olmayan satır iş açmaz"
+
+
+def test_altyazi_ve_kesim_dogrulamasi(kortam):
+    c, _, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1", **ALTYAZILI))
+    j, rev = csrf_al(c), rev_al(c, "kl1", "yazi_rev")
+    for veri, hata in (({"a_metin_0": "x", "a_kayma_0": "2"}, "kayması"),
+                       ({"a_metin_0": "x" * 81}, "en çok"),
+                       ({"a_metin_0": "x", "altyazi_pay": "50"}, "Altyazı yüksekliği")):
+        r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "altyazi_kaydet", "yazi_rev": rev, **veri})
+        assert r.status_code == 400 and hata in r.text, (veri, r.text[-400:])
+    for veri, hata in (({"kes_bas": "-1", "kes_son": "0"}, "Baştan"), ({"kes_bas": "30", "kes_son": "11"}, "en az 2"),
+                       ({"kes_bas": "0", "kes_son": "0"}, "değişiklik yok")):
+        r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "kesim_kaydet", "yazi_rev": rev, **veri})
+        assert r.status_code == 400 and hata in r.text, (veri, r.text[-400:])
+    assert not _yeniden_isler(c)
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "kesim_kaydet", "yazi_rev": rev,
+                                              "kes_bas": "1.5", "kes_son": "2"}, follow_redirects=False)
+    assert r.status_code == 303
+    assert _yeniden_isler(c)[0]["veri"]["istek"] == {"kes_bas": 1.5, "kes_son": 2.0}
+
+
+def test_altyazisiz_klipte_altyazi_formu_yok(kortam):
+    c, _, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1"))
+    sayfa = c.get("/komixi/klip/kl1").text
+    assert "a_metin_0" not in sayfa and "Klibi kısalt" in sayfa
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": csrf_al(c), "islem": "altyazi_kaydet",
+                                              "yazi_rev": rev_al(c, "kl1", "yazi_rev"), "a_metin_0": "x"})
+    assert r.status_code == 400 and "konuşma altyazısı yok" in r.text
+
+
+def test_altyazi_ve_kesim_bayat_form_ve_kilit(kortam):
+    c, _, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1", **ALTYAZILI), oge("kl3", durum="yayinda", **ALTYAZILI))
+    j, eski = csrf_al(c), rev_al(c, "kl1", "yazi_rev")
+    assert c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "kesim_kaydet", "yazi_rev": eski,
+                                                  "kes_bas": "1", "kes_son": "0"}, follow_redirects=False).status_code == 303
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "altyazi_kaydet", "yazi_rev": eski,
+                                              "a_metin_0": "on dört dedi", "a_metin_1": "tamam"})
+    assert r.status_code == 409 and 'value="on dört dedi"' in r.text
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "kesim_kaydet", "kes_bas": "2", "kes_son": "0"})
+    assert r.status_code == 409, "sürümsüz form"
+    assert len(_yeniden_isler(c)) == 1
+    for islem in ("altyazi_kaydet", "kesim_kaydet"):
+        r = c.post("/komixi/klip/kl3/islem", data={"csrf": j, "islem": islem, "a_metin_0": "x", "kes_bas": "1"},
+                   follow_redirects=False)
+        assert r.status_code == 303 and "de%C4%9Fi%C5%9Ftirilemez" in r.headers["location"]
+    assert len(_yeniden_isler(c)) == 1
+    for islem in ("altyazi_kaydet", "kesim_kaydet", "altyazi_onizle-0"):
+        assert c.post("/komixi/klip/kl1/islem", data={"islem": islem}).status_code == 403

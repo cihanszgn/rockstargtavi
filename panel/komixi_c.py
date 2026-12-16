@@ -687,6 +687,91 @@ def yazi_istegi(form, stiller: list[str]) -> tuple[dict, list[str]]:
     return istek, h
 
 
+ALTYAZI_AZAMI = 80        # tools/klip_yeniden.py ile aynı sınırlar (ajan yeniden denetler)
+ALTYAZI_KAYMA = 1.0
+ALT_PAY = (200, 1600)
+EN_KISA_KLIP = 2.0
+
+
+def _altyazi_kayitlari(o: dict) -> dict:
+    """Şimdiki düzeltmeler satır numarasına göre: {i: {"metin"?, "gizli"?, "kayma"?}}."""
+    d = {}
+    for k in ((o.get("yazi") or {}).get("altyazi") or []):
+        if isinstance(k, dict) and isinstance(k.get("i"), int):
+            d[k["i"]] = k
+    return d
+
+
+def altyazi_satirlari(o: dict, form: dict | None = None) -> list[dict]:
+    """Altyazı düzenleyicisinin satırları: özgün metin, şimdiki düzeltme ve (hata/çakışma sonrası) kullanıcının yazdığı."""
+    form = form or {}
+    formdan = any(str(k).startswith("a_metin_") for k in form)
+    y = o.get("yazi") or {}
+    son = float(o.get("sure_ozgun") or o.get("sure_sn") or 0) - float(y.get("kes_son") or 0)
+    duz = _altyazi_kayitlari(o)
+    satirlar = []
+    for a in o.get("altyazi") or []:
+        i = a.get("i")
+        k = duz.get(i, {})
+        metin = k.get("metin", a.get("metin") or "")
+        gizli, kayma = bool(k.get("gizli")), k.get("kayma") or 0
+        if formdan:
+            metin = str(form.get(f"a_metin_{i}") or "")
+            gizli = bool(form.get(f"a_gizli_{i}"))
+            kayma = form.get(f"a_kayma_{i}") or 0
+        bas, bit = float(a.get("bas") or 0), float(a.get("bit") or 0)
+        satirlar.append({"i": i, "no": i + 1, "ozgun": a.get("metin") or "", "metin": metin, "gizli": gizli,
+                         "kayma": kayma, "bas": bas, "bit": bit, "degisti": bool(k),
+                         "kesik": bit <= float(y.get("kes_bas") or 0) or (son > 0 and bas >= son)})
+    return satirlar
+
+
+def altyazi_istegi(form, o: dict) -> tuple[list, int | None, list[str]]:
+    """Altyazı formu -> düzeltme listesi (yalnız özgünden farklı satırlar) + altyazı yüksekliği."""
+    h: list[str] = []
+    satirlar = o.get("altyazi") or []
+    if not satirlar:
+        return [], None, ["Bu klipte konuşma altyazısı yok; düzeltilecek satır bulunamadı."]
+    liste = []
+    for a in satirlar:
+        i, no = a.get("i"), a.get("i", 0) + 1
+        gizli = bool(form.get(f"a_gizli_{i}"))
+        metin = " ".join(str(form.get(f"a_metin_{i}") or "").replace("\r", " ").replace("\n", " ").split())
+        kayma = _sayi(form, f"a_kayma_{i}", -ALTYAZI_KAYMA, ALTYAZI_KAYMA, h, f"{no}. altyazının kayması")
+        if gizli:
+            liste.append({"i": i, "gizli": True})
+            continue
+        if not metin:
+            h.append(f"{no}. altyazı boş olamaz; göstermek istemiyorsan “Gizle”yi seç.")
+            continue
+        if len(metin) > ALTYAZI_AZAMI:
+            h.append(f"{no}. altyazı en çok {ALTYAZI_AZAMI} karakter olabilir.")
+            continue
+        k: dict = {"i": i}
+        if metin != (a.get("metin") or ""):
+            k["metin"] = metin
+        if kayma:
+            k["kayma"] = round(kayma, 2)
+        if len(k) > 1:
+            liste.append(k)
+    pay = _sayi(form, "altyazi_pay", ALT_PAY[0], ALT_PAY[1], h, "Altyazı yüksekliği")
+    return liste, (int(pay) if pay is not None else None), h
+
+
+def kesim_istegi(form, o: dict) -> tuple[dict, list[str]]:
+    h: list[str] = []
+    sure = float(o.get("sure_ozgun") or o.get("sure_sn") or 0)
+    bas = _sayi(form, "kes_bas", 0, max(sure, 0), h, "Baştan kesilecek süre")
+    son = _sayi(form, "kes_son", 0, max(sure, 0), h, "Sondan kesilecek süre")
+    bas, son = round(bas or 0, 2), round(son or 0, 2)
+    if not h and sure and sure - bas - son < EN_KISA_KLIP:
+        h.append(f"Kesimden sonra klip en az {EN_KISA_KLIP:g} saniye kalmalı.")
+    y = o.get("yazi") or {}
+    if not h and (bas, son) == (round(float(y.get("kes_bas") or 0), 2), round(float(y.get("kes_son") or 0), 2)):
+        h.append("Kesimde değişiklik yok.")
+    return {"kes_bas": bas, "kes_son": son}, h
+
+
 def _stil_belgesi(p) -> dict:
     from . import dogrula, yazma
     b = yazma._belge(p, dogrula.STIL)
@@ -795,6 +880,23 @@ def _yazi_catismasi(m, o: dict, form) -> dict:
                           "senin": zaman(form.get("bas_sn"), form.get("bit_sn"))}]}
 
 
+def _altyazi_catismasi(m, o: dict, form) -> dict:
+    y = o.get("yazi") or {}
+    j = next(iter(_acik_isler(m, o["kimlik"], ("yeniden_isle", "surum_geri"))), None)
+    sira = " Sırada bekleyen bir basım ya da sürüm dönüşü var; o bitince klip yine değişecek." if j else ""
+    satirlar = [{"ad": "Kesim", "simdiki": f"baştan {float(y.get('kes_bas') or 0):g} sn, sondan {float(y.get('kes_son') or 0):g} sn",
+                 "senin": (f"baştan {form.get('kes_bas') or 0} sn, sondan {form.get('kes_son') or 0} sn"
+                           if "kes_bas" in form or "kes_son" in form else "değiştirmedin")}]
+    for st in altyazi_satirlari(o):
+        senin = "gizle" if form.get(f"a_gizli_{st['i']}") else str(form.get(f"a_metin_{st['i']}") or "")
+        simdiki = "gizli" if st["gizli"] else st["metin"]
+        if f"a_metin_{st['i']}" in form and senin != simdiki:
+            satirlar.append({"ad": f"{st['no']}. altyazı", "simdiki": simdiki, "senin": senin})
+    return {"mesaj": "Bu klip sen sayfayı açtıktan sonra değişti (başka bir sekmeden, telefondan ya da bilgisayardan)." + sira
+                     + " Senin düzeltmen kaydedilmedi ve aşağıdaki formda duruyor. Karşılaştır; yine de basmak "
+                       "istiyorsan aynı düğmeye yeniden bas.", "satirlar": satirlar}
+
+
 def _klip_sayfasi(request: Request, kimlik: str, hatalar: list | None = None, form: dict | None = None, durum: int = 200,
                   catisma: dict | None = None):
     from . import app as A
@@ -817,6 +919,7 @@ def _klip_sayfasi(request: Request, kimlik: str, hatalar: list | None = None, fo
         "acik_is": acik_is, "kilitli": kilitli, "stiller": _stil_belgesi(p)["stiller"], "hatalar": hatalar or [],
         "form": form or {}, "DURUM_AD": DURUM_AD, "simdi_tr": datetime.now(TR).strftime("%Y-%m-%dT%H:%M"),
         "mt": etkin_metin(m, o), "metin_rev": metin_rev(m, o), "yazi_rev": yazi_rev(m, o), "catisma": catisma,
+        "alt_satirlar": altyazi_satirlari(o, form), "ALT_PAY": ALT_PAY, "ALTYAZI_AZAMI": ALTYAZI_AZAMI,
         **_ortak(request)}, durum)
 
 
@@ -833,7 +936,9 @@ async def klip(request: Request):
 
 
 IZINLI_KLIP_ISLEM = ("metin", "yazi_onizle", "yeniden_isle", "temiz_uret", "onizleme", "surum_geri", "kaldir", "kurtar",
-                     "geri_getir", "iptal")
+                     "geri_getir", "iptal", "altyazi_kaydet", "altyazi_onizle", "kesim_kaydet")
+ISLEM_AD = {"altyazi_kaydet": "Altyazı düzeltmesi", "kesim_kaydet": "Klibi kısaltma",
+            "altyazi_onizle": "Altyazı önizleme karesi"}
 
 
 async def klip_islem(request: Request):
@@ -848,6 +953,9 @@ async def klip_islem(request: Request):
     if o is None:
         return A.sayfa(request, "hata.html", {"baslik": "Klip bulunamadı", "mesaj": "Bu klip kütüphanede yok."}, 404)
     islem = str(form.get("islem") or "")
+    satir = None
+    if re.fullmatch(r"altyazi_onizle-\d{1,3}", islem):          # satır başına “Önizle” düğmesi
+        islem, satir = "altyazi_onizle", int(islem.split("-")[1])
     if islem not in IZINLI_KLIP_ISLEM:
         return yazma._yonlendir(_geri(kimlik), {"mesaj": "Bilinmeyen işlem."})
     kim = yazma._kim(request)
@@ -855,7 +963,7 @@ async def klip_islem(request: Request):
         ok = await run_in_threadpool(m.is_iptal, str(form.get("is") or ""))
         return yazma._yonlendir(_geri(kimlik), {"mesaj": "İş iptal edildi." if ok else "İş artık iptal edilemez (başladı ya da bitti)."})
     pay = paylasim_durumu(p, kimlik)
-    degistiren = islem in ("metin", "yeniden_isle", "surum_geri", "kaldir")
+    degistiren = islem in ("metin", "yeniden_isle", "surum_geri", "kaldir", "altyazi_kaydet", "kesim_kaydet")
     if degistiren and (o.get("durum") == "yayinda" or (pay and not pay["bitti"])):
         return yazma._yonlendir(_geri(kimlik), {"mesaj": "Bu klip yayında ya da paylaşım sırasında; değiştirilemez."})
     # Bayat form: sayfa açıldıktan sonra metin/yazı değiştiyse (başka sekme, telefon, bilgisayar) eskisi yazılmaz;
@@ -864,6 +972,8 @@ async def klip_islem(request: Request):
         return await run_in_threadpool(_klip_sayfasi, request, kimlik, None, dict(form), 409, _metin_catismasi(m, o, form))
     if islem == "yeniden_isle" and str(form.get("yazi_rev") or "") != yazi_rev(m, o):
         return await run_in_threadpool(_klip_sayfasi, request, kimlik, None, dict(form), 409, _yazi_catismasi(m, o, form))
+    if islem in ("altyazi_kaydet", "kesim_kaydet") and str(form.get("yazi_rev") or "") != yazi_rev(m, o):
+        return await run_in_threadpool(_klip_sayfasi, request, kimlik, None, dict(form), 409, _altyazi_catismasi(m, o, form))
     veri: dict = {"oge": kimlik, "goreli": o.get("goreli"), "imza": o.get("imza")}
     if islem in ("metin", "kaldir", "kurtar", "geri_getir") and o.get("duz_imza"):
         veri["duz_imza"] = o["duz_imza"]   # yalnız düzenleme dosyasına yazan iş: yeniden basma çakışma sayılmaz
@@ -885,6 +995,33 @@ async def klip_islem(request: Request):
             veri["saniye"] = x if x is not None else 1.5
         veri["stiller_surum"] = _stil_belgesi(p).get("surum")
         tur = islem
+    elif islem in ("altyazi_kaydet", "altyazi_onizle", "kesim_kaydet"):
+        if not o.get("temiz"):
+            return yazma._yonlendir(_geri(kimlik), {"mesaj": "Bu klibin yazısız kesimi yok: önce 'Yazısız kesim üret'."})
+        if islem == "kesim_kaydet":
+            istek, h = kesim_istegi(form, o)
+        else:
+            liste, pay, h = altyazi_istegi(form, o)
+            istek = {"altyazi": liste}
+            y = o.get("yazi") or {}
+            if pay is not None and pay != (y.get("altyazi_pay") or y.get("alt_pay_ozgun")):
+                istek["altyazi_pay"] = pay
+            if islem == "altyazi_kaydet" and not h:
+                simdi = sorted(_altyazi_kayitlari(o).values(), key=lambda k: k["i"])
+                if liste == simdi and "altyazi_pay" not in istek:
+                    h.append("Altyazıda değişiklik yok.")
+            if islem == "altyazi_onizle" and not h:
+                a = next((a for a in o.get("altyazi") or [] if a.get("i") == satir), None)
+                if a is None:
+                    return yazma._yonlendir(_geri(kimlik), {"mesaj": "Altyazı satırı bulunamadı."})
+                k = next((k for k in liste if k["i"] == satir), {})
+                bas, bit = float(a.get("bas") or 0), float(a.get("bit") or 0)
+                veri["saniye"] = round(max(0.0, bas + min(0.3, (bit - bas) / 2) + float(k.get("kayma") or 0)), 2)
+        if h:
+            return await run_in_threadpool(_klip_sayfasi, request, kimlik, h, dict(form), 400)
+        veri["istek"] = istek
+        veri["stiller_surum"] = _stil_belgesi(p).get("surum")
+        tur = "yazi_onizle" if islem == "altyazi_onizle" else "yeniden_isle"
     elif islem == "surum_geri":
         sha = str(form.get("sha") or "")
         if not re.fullmatch(r"[0-9a-f]{12}", sha):
@@ -896,7 +1033,7 @@ async def klip_islem(request: Request):
     i = await run_in_threadpool(lambda: m.is_ekle(tur, veri, kim, anahtar="" if tur not in ("onizleme", "temiz_uret")
                                                   else f"{tur}:{kimlik}:{o.get('imza')}"))
     await m.uyar()
-    mesaj = f"{IS_AD[tur]} sıraya alındı." + ("" if m.ajan_acik() else " Bilgisayar kapalı: açılınca yapılır.")
+    mesaj = f"{ISLEM_AD.get(islem) or IS_AD[tur]} sıraya alındı." + ("" if m.ajan_acik() else " Bilgisayar kapalı: açılınca yapılır.")
     return RedirectResponse(f"{_geri(kimlik)}?is={i['id']}&{_q({'uyari': mesaj})}", status_code=303)
 
 

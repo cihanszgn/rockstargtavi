@@ -148,6 +148,164 @@ class YanDosyaTesti(unittest.TestCase):
             self.assertIsNone(kr.yan_kayit_oku(t / 'klip-01.mp4', sha_denetle=True))
 
 
+def _olaylar():
+    """İki konuşma altyazısı: ilkinde ASR hatası ('endört'), ikincisi tek kelime."""
+    return [{'bas': 0.2, 'bit': 1.4, 'satirlar': ['endört dedi'],
+             'kelimeler': [{'bas': 0.2, 'bit': 0.7, 'metin': 'endört', 'satir': 0},
+                           {'bas': 0.8, 'bit': 1.4, 'metin': 'dedi', 'satir': 0}]},
+            {'bas': 2.0, 'bit': 3.0, 'satirlar': ['tamam'],
+             'kelimeler': [{'bas': 2.0, 'bit': 3.0, 'metin': 'tamam', 'satir': 0}]}]
+
+
+def _onceki(kayit, **d):
+    kayit['duzenleme'] = {'metin': 'Panelde yazılan', 'stil': 'A', 'ozel': {'yazi_renk': '#FFAA00'},
+                          'boyut_carpan': 1.2, 'dikey_kayma': 40, 'bas_sn': 1.0, 'bit_sn': 3.0,
+                          'zaman': '2026-12-16T10:00:00Z', **d}
+    return kayit
+
+
+class AltyaziDuzeltmeTesti(unittest.TestCase):
+    """Konuşma altyazısı düzeltmesi: satır metni, gizleme, küçük zaman kayması (temiz kesimden yeniden basımda)."""
+
+    def test_ayni_kelime_sayisi_zamanlari_korur(self):
+        o = kr.altyazi_duzelt(_olaylar(), [{'i': 0, 'metin': 'ondört dedi'}], SURE)
+        self.assertEqual([w['metin'] for w in o[0]['kelimeler']], ['ondört', 'dedi'])
+        self.assertEqual([(w['bas'], w['bit']) for w in o[0]['kelimeler']], [(0.2, 0.7), (0.8, 1.4)])
+        self.assertEqual(o[0]['satirlar'], ['ondört dedi'])
+        self.assertEqual(o[1], _olaylar()[1])   # dokunulmayan satır aynen
+
+    def test_farkli_kelime_sayisi_sureye_yayilir(self):
+        o = kr.altyazi_duzelt(_olaylar(), [{'i': 0, 'metin': 'on dört dedi ya'}], SURE)
+        k = o[0]['kelimeler']
+        self.assertEqual([w['metin'] for w in k], ['on', 'dört', 'dedi', 'ya'])
+        self.assertAlmostEqual(k[0]['bas'], 0.2)
+        self.assertAlmostEqual(k[-1]['bit'], 1.4)
+        for a, b in zip(k, k[1:]):
+            self.assertLessEqual(a['bit'], b['bas'] + 1e-9)   # sıralı, üst üste binmez
+        for w in k:
+            self.assertGreater(w['bit'], w['bas'])
+        self.assertGreater(k[1]['bit'] - k[1]['bas'], k[0]['bit'] - k[0]['bas'])   # uzun kelime daha uzun yanar
+        self.assertEqual((o[0]['bas'], o[0]['bit']), (k[0]['bas'], k[-1]['bit']))
+
+    def test_gizle_ve_kaydir(self):
+        o = kr.altyazi_duzelt(_olaylar(), [{'i': 0, 'gizli': True}, {'i': 1, 'kayma': 0.5}], SURE)
+        self.assertEqual(len(o), 1)
+        self.assertEqual((o[0]['bas'], o[0]['bit']), (2.5, 3.5))
+        # sınırda kırpılmaz, bütün olay sığacak kadar kayar (süre 4 sn)
+        o = kr.altyazi_duzelt(_olaylar(), [{'i': 1, 'kayma': 1.0}, {'i': 0, 'kayma': -1.0}], SURE)
+        self.assertEqual((o[1]['bas'], o[1]['bit']), (3.0, 4.0))
+        self.assertAlmostEqual(o[0]['bas'], 0.0)
+        self.assertAlmostEqual(o[0]['kelimeler'][1]['bas'], 0.6)
+
+    def test_uzun_metin_iki_satira_sarilir_sigmayan_reddedilir(self):
+        o = kr.altyazi_duzelt(_olaylar(), [{'i': 0, 'metin': 'bu cümle tek satıra kesinlikle sığmayacak kadar uzun'}], SURE)
+        self.assertEqual(len(o[0]['satirlar']), 2)
+        self.assertEqual({w['satir'] for w in o[0]['kelimeler']}, {0, 1})
+        with self.assertRaises(kr.YenidenHatasi) as h:
+            kr.altyazi_duzelt(_olaylar(), [{'i': 0, 'metin': 'kelime ' * 15}], SURE)
+        self.assertIn('2. altyazı', str(h.exception).replace('1. altyazı', '2. altyazı'))
+        self.assertIn('sığmıyor', str(h.exception))
+
+    def test_ass_yeni_kelimeyi_yazar_eskiyi_yazmaz(self):
+        kayit = _kayit(olaylar=_olaylar())
+        n = kr.istek_dogrula({'altyazi': [{'i': 0, 'metin': 'on dört dedi'}]}, kayit)
+        with tempfile.TemporaryDirectory() as tmp:
+            kr.ass_yaz(kayit, kr.stil_tanimi(n), pathlib.Path(tmp), n)
+            ass = (pathlib.Path(tmp) / 'altyazi.ass').read_text(encoding='utf-8-sig')
+        self.assertIn('dört', ass)
+        self.assertNotIn('endört', ass)
+        self.assertEqual(ass.count('Dialogue:'), 4)   # 3 kelime + 'tamam'
+
+    def test_ass_kendi_ass_kacisi_korunur(self):
+        kayit = _kayit(olaylar=_olaylar())
+        n = kr.istek_dogrula({'altyazi': [{'i': 1, 'metin': r'{\b1}kalın\N yok'}]}, kayit)
+        with tempfile.TemporaryDirectory() as tmp:
+            kr.ass_yaz(kayit, kr.stil_tanimi(n), pathlib.Path(tmp), n)
+            ass = (pathlib.Path(tmp) / 'altyazi.ass').read_text(encoding='utf-8-sig')
+        self.assertNotIn(r'{\b1}', ass)
+        self.assertNotIn(r'kalın\N', ass)
+
+
+class AltyaziIstekTesti(unittest.TestCase):
+    def test_gecersiz_altyazi_istekleri_turkce(self):
+        kayit = _kayit(olaylar=_olaylar())
+        durumlar = {
+            'liste olmalı': {'altyazi': 'x'},
+            'Altyazı satırı bulunamadı': {'altyazi': [{'i': 5, 'metin': 'a'}]},
+            'iki kez': {'altyazi': [{'i': 0, 'gizli': True}, {'i': 0, 'kayma': 0.2}]},
+            'boş olamaz': {'altyazi': [{'i': 0, 'metin': '   '}]},
+            'kayması': {'altyazi': [{'i': 0, 'kayma': 1.5}]},
+            'Bilinmeyen altyazı alanı': {'altyazi': [{'i': 0, 'renk': 'x'}]},
+            'Altyazı yüksekliği': {'altyazi_pay': 5000},
+        }
+        for beklenen, istek in durumlar.items():
+            with self.subTest(beklenen=beklenen), self.assertRaises(kr.YenidenHatasi) as h:
+                kr.istek_dogrula(istek, kayit)
+            self.assertIn(beklenen, str(h.exception))
+        with self.assertRaises(kr.YenidenHatasi) as h:
+            kr.istek_dogrula({'altyazi': [{'i': 0, 'gizli': True}]}, _kayit())
+        self.assertIn('konuşma altyazısı yok', str(h.exception))
+
+    def test_yalniz_altyazi_istegi_yazi_ayarlarini_korur(self):
+        kayit = _onceki(_kayit(olaylar=_olaylar()))
+        n = kr.istek_dogrula({'altyazi': [{'i': 0, 'metin': 'on dört dedi'}]}, kayit)
+        for k, v in (('metin', 'Panelde yazılan'), ('stil', 'A'), ('ozel', {'yazi_renk': '#FFAA00'}),
+                     ('boyut_carpan', 1.2), ('dikey_kayma', 40), ('bas_sn', 1.0), ('bit_sn', 3.0)):
+            self.assertEqual(n[k], v, k)
+        self.assertEqual(n['altyazi'], [{'i': 0, 'metin': 'on dört dedi'}])
+        self.assertNotIn('zaman', n)
+
+    def test_altyazi_verilmezse_onceki_duzeltme_kalir_bos_liste_temizler(self):
+        kayit = _onceki(_kayit(olaylar=_olaylar()), altyazi=[{'i': 1, 'gizli': True}], altyazi_pay=800)
+        n = kr.istek_dogrula({'metin': 'Başka yazı'}, kayit)
+        self.assertEqual(n['altyazi'], [{'i': 1, 'gizli': True}])
+        self.assertEqual(n['altyazi_pay'], 800)
+        n = kr.istek_dogrula({'altyazi': []}, kayit)
+        self.assertEqual(n['altyazi'], [])
+        self.assertEqual(n['metin'], 'Panelde yazılan')
+
+    def test_bos_stil_simdiki_stili_korur(self):
+        n = kr.istek_dogrula({'metin': 'x'}, _onceki(_kayit()))
+        self.assertEqual(n['stil'], 'A')   # 'Klibin şimdiki stili' = son basımın stili, ilk kayıttaki değil
+        self.assertEqual(kr.istek_dogrula({'metin': 'x'}, _kayit())['stil'], 'B')
+
+    def test_geri_alinan_duzenleme_taban_sayilmaz(self):
+        kayit = _kayit(olaylar=_olaylar())
+        kayit['duzenleme'] = {'geri_alinan': 'abcdefabcdef', 'zaman': 'x'}
+        n = kr.istek_dogrula({'altyazi': []}, kayit)
+        self.assertEqual((n['metin'], n['stil']), ('Eski yazı', 'B'))
+
+
+class KesimTesti(unittest.TestCase):
+    """Klibi baştan/sondan kısaltma: yazısız kesimden; zamanlar özgün zaman çizgisinde tutulur."""
+
+    def test_kesim_dogrulama(self):
+        kayit = _kayit(olaylar=_olaylar())
+        n = kr.istek_dogrula({'kes_bas': 1, 'kes_son': 0.5}, kayit)
+        self.assertEqual((n['kes_bas'], n['kes_son']), (1.0, 0.5))
+        for beklenen, istek in {'en az 2 saniye': {'kes_bas': 1.5, 'kes_son': 1},
+                                'Baştan kesilecek': {'kes_bas': -1},
+                                'kalan kısmında': {'metin': 'x', 'bas_sn': 0, 'bit_sn': 1.2, 'kes_bas': 1}}.items():
+            with self.subTest(beklenen=beklenen), self.assertRaises(kr.YenidenHatasi) as h:
+                kr.istek_dogrula(istek, kayit)
+            self.assertIn(beklenen, str(h.exception))
+        self.assertEqual(kr.istek_dogrula({'metin': 'x'}, kayit)['kes_bas'], 0)
+
+    def test_cikis_olaylari_kesime_gore_kayar(self):
+        kayit = _kayit(olaylar=_olaylar())
+        n = kr.istek_dogrula({'kes_bas': 1.0, 'kes_son': 0.5}, kayit)
+        o = kr.cikis_olaylari(kayit, n)
+        self.assertEqual([w['metin'] for e in o for w in e['kelimeler']], ['dedi', 'tamam'])
+        self.assertEqual((o[0]['kelimeler'][0]['bas'], o[0]['kelimeler'][0]['bit']), (0.0, 0.4))
+        self.assertEqual((o[1]['bas'], o[1]['bit']), (1.0, 2.0))
+        # önizleme özgün zaman çizgisinde: kesim uygulanmaz
+        self.assertEqual(kr.cikis_olaylari(kayit, n, kesim=False)[0]['bas'], 0.2)
+
+    def test_yazi_suzgeci_kesime_gore_kayar(self):
+        n = {'bas_sn': 1.5, 'bit_sn': 3.0, 'kes_bas': 1.0, 'kes_son': 0.5}
+        self.assertIn("between(t,0.50,2.00)", kr.suzgec('alt.png', 'a.png', None, kr.cikis_yazisi(n), 2.5))
+
+
 @unittest.skipUnless(FF, 'ffmpeg yok')
 class GercekIslemeTesti(unittest.TestCase):
     def setUp(self):
@@ -208,6 +366,29 @@ class GercekIslemeTesti(unittest.TestCase):
         stil['aciklama']['yazi_renk'] = '#00FF00'
         self.assertEqual(kr.stil_kare(stil, self.json, ff=FF)[:4], b'\x89PNG')
         self.assertEqual(kr.stil_kare(stil, None, ff=FF)[:4], b'\x89PNG')
+
+    def test_kesim_ve_altyazi_duzeltmesi_gercek_basim(self):
+        mp4 = self.json.with_suffix('.mp4')
+        kayit = kr.yan_kayit_oku(mp4)
+        kayit['altyazi'] = {'olaylar': _olaylar(), 'alt_pay': 955}
+        kr._yan_kayit_yaz(mp4, kayit)
+        s = kr.isle(self.json, {'metin': 'Yazı', 'bas_sn': 1.5, 'bit_sn': 3.0}, FF)
+        self.assertTrue(s['ses_ayni'])
+        s = kr.isle(self.json, {'kes_bas': 1.0, 'kes_son': 0.5}, FF)
+        self.assertAlmostEqual(s['sure_sn'], 2.5, delta=.15)
+        self.assertIsNone(s['ses_ayni'])   # kesilince ses yeniden kodlanır (kopya değil), süre denetlenir
+        d = kr.yan_kayit_oku(mp4, sha_denetle=True)['duzenleme']
+        self.assertEqual((d['metin'], d['kes_bas'], d['kes_son']), ('Yazı', 1.0, 0.5))
+        s = kr.isle(self.json, {'altyazi': [{'i': 0, 'metin': 'on dört dedi'}]}, FF)
+        self.assertAlmostEqual(s['sure_sn'], 2.5, delta=.15)   # kesim korunur
+        d = kr.yan_kayit_oku(mp4, sha_denetle=True)['duzenleme']
+        self.assertEqual(d['altyazi'], [{'i': 0, 'metin': 'on dört dedi'}])
+        self.assertEqual(d['metin'], 'Yazı')
+        s = kr.isle(self.json, {'kes_bas': 0, 'kes_son': 0}, FF)
+        self.assertAlmostEqual(s['sure_sn'], SURE, delta=.15)
+        self.assertTrue(s['ses_ayni'])
+        png = kr.onizle(self.json, {'altyazi': [{'i': 0, 'metin': 'on dört dedi'}]}, saniye=1.0, ff=FF)
+        self.assertEqual(png[:4], b'\x89PNG')
 
     def test_gecersiz_surum_kimligi(self):
         for k in ('../x', 'ABCDEF123456', ''):

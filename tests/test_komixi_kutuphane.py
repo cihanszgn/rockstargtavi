@@ -102,6 +102,31 @@ class Kutuphane(KlipYayinTemel):
         with mock.patch.object(kk.kyn, "yan_kayit_oku", return_value=geri):
             self.assertEqual(kk.oge_ozeti(o, ks.bos_manifest())["yazi"]["metin"], "İlk yazı")
 
+    def test_altyazi_satirlari_duzeltme_ve_kesim_panele_gider(self):
+        self.paket_yaz(klasor="eray-20261112-aaa", ad="klip-01")
+        o = ky.tara()[0]
+        olay = {"bas": 0.2, "bit": 1.4, "satirlar": ["endört", "dedi"],
+                "kelimeler": [{"bas": 0.2, "bit": 0.7, "metin": "endört", "satir": 0},
+                              {"bas": 0.8, "bit": 1.4, "metin": "dedi", "satir": 1}]}
+        yan = {"sure_sn": 20.0, "aciklama": {"metin": "İlk", "stil": "B"},
+               "altyazi": {"olaylar": [olay], "alt_pay": 955}}
+        with mock.patch.object(kk.kyn, "yan_kayit_oku", return_value=yan):
+            oz = kk.oge_ozeti(o, ks.bos_manifest())
+        self.assertEqual(oz["altyazi"], [{"i": 0, "metin": "endört dedi", "bas": 0.2, "bit": 1.4}])
+        self.assertEqual((oz["yazi"]["altyazi"], oz["yazi"]["altyazi_pay"], oz["yazi"]["kes_bas"], oz["yazi"]["kes_son"]),
+                         ([], None, 0, 0))
+        self.assertEqual(oz["yazi"]["alt_pay_ozgun"], 955)
+        duz = {"metin": "İlk", "stil": "A", "bas_sn": 0, "bit_sn": 20, "boyut_carpan": 1.1, "dikey_kayma": 30,
+               "kes_bas": 1.0, "kes_son": 2.5, "altyazi": [{"i": 0, "metin": "on dört dedi"}], "altyazi_pay": 800}
+        with mock.patch.object(kk.kyn, "yan_kayit_oku", return_value={**yan, "duzenleme": duz}):
+            oz = kk.oge_ozeti(o, ks.bos_manifest())
+        y = oz["yazi"]
+        self.assertEqual((y["kes_bas"], y["kes_son"], y["altyazi_pay"], y["boyut_carpan"], y["dikey_kayma"]),
+                         (1.0, 2.5, 800, 1.1, 30))
+        self.assertEqual(y["altyazi"], [{"i": 0, "metin": "on dört dedi"}])
+        self.assertEqual(oz["sure_sn"], 16.5)   # kısaltılmış klibin süresi
+        self.assertEqual(oz["sure_ozgun"], 20.0)
+
     def test_imza_duzenleme_ile_degisir(self):
         j = self.paket_yaz(klasor="eray-20261112-aaa", ad="klip-01")
         o = ky.tara()[0]

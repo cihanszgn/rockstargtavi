@@ -142,6 +142,14 @@ def oge_ozeti(o: dict, manifest: dict, simdi: float | None = None) -> dict:
     son = (yan or {}).get("duzenleme")
     if isinstance(son, dict) and "metin" in son:   # panelden yeniden basıldı: form şimdiki yazıyı/stili göstersin
         aciklama = son
+    son = son if isinstance(son, dict) and "metin" in son else {}
+    alt = (yan or {}).get("altyazi") if isinstance((yan or {}).get("altyazi"), dict) else {}
+    altyazi = [{"i": i, "metin": " ".join(str(x) for x in (ol.get("satirlar") or [])),
+                "bas": ol.get("bas"), "bit": ol.get("bit")}
+               for i, ol in enumerate(alt.get("olaylar") or []) if isinstance(ol, dict)]
+    kes_bas, kes_son = float(son.get("kes_bas") or 0), float(son.get("kes_son") or 0)
+    sure_ozgun = float((yan or {}).get("sure_sn") or sure)
+    sure_kalan = sure_ozgun - kes_bas - kes_son if (kes_bas or kes_son) else sure
     return {
         "kimlik": o["id"], "goreli": o["goreli"], "imza": imza(o), "duz_imza": duz_imza(o["json"]),
         "yayinci": o.get("yayinci") or "", "kisa_ad": o.get("kisa_ad") or "", "oyun": o.get("oyun") or "",
@@ -149,13 +157,18 @@ def oge_ozeti(o: dict, manifest: dict, simdi: float | None = None) -> dict:
         "yayin_tarihi": o.get("yayin_tarihi") or "", "uretim": _zaman(uretim),
         "baslik": o["metin"]["baslik"], "aciklama": o["metin"]["aciklama"], "etiketler": list(o["metin"]["etiketler"]),
         "elle_metin": "metin" in (o.get("elle") or {}),
-        "sure_sn": round(sure, 1), "boyut": [gen, yuk], "dikey": dikey,
+        "sure_sn": round(sure_kalan, 1), "sure_ozgun": round(sure_ozgun, 1), "boyut": [gen, yuk], "dikey": dikey,
         "juri_puani": _juri_puani(paket, kayit),
         "durum": durum, "durum_ad": DURUM_AD[durum], "neden": neden, "onay_durumu": etiket,
         "kurtarildi": kurtar,
         "temiz": bool(yan), "temiz_neden": temiz_neden, "temiz_uretilebilir": not yan and not engel,
         "yazi": {"metin": aciklama.get("metin") or "", "stil": aciklama.get("stil") or "",
-                 "bas_sn": aciklama.get("bas_sn"), "bit_sn": aciklama.get("bit_sn")} if yan else None,
+                 "bas_sn": aciklama.get("bas_sn"), "bit_sn": aciklama.get("bit_sn"),
+                 "boyut_carpan": son.get("boyut_carpan"), "dikey_kayma": son.get("dikey_kayma"),
+                 "kes_bas": kes_bas, "kes_son": kes_son,
+                 "altyazi": list(son.get("altyazi") or []), "altyazi_pay": son.get("altyazi_pay"),
+                 "alt_pay_ozgun": alt.get("alt_pay") or (955 if altyazi else None)} if yan else None,
+        "altyazi": altyazi,
         "youtube_url": yt, "onizleme_url": onizleme_url,
         "uyarilar": list(dict.fromkeys(o.get("uyarilar") or []))[:6],
         "surumler": kyn.surumler(o["json"])[:10],

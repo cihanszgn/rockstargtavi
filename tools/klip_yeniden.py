@@ -42,6 +42,12 @@ KAYMA = 400                # px, yukarı (-) / aşağı (+)
 RENK_ALANLARI = ('kutu_renk', 'yazi_renk', 'vurgu_renk', 'cerceve_renk')
 ONIZLEME = (540, 960)
 YAN_SURUMLER = (1,)
+ALTYAZI_KAYMA = 1.0        # sn, bir altyazı satırının ileri/geri kayması
+ALTYAZI_AZAMI = 80         # karakter (iki satır sığma denetimi ayrıca yapılır)
+ALT_PAY = (200, 1600)      # px, altyazının alttan yüksekliği (ASS MarginV); kayıttaki özgün değer çoğunlukla 955
+EN_KISA_KLIP = 2.0         # sn, kesimden sonra kalan en kısa klip
+YAZI_ALANLARI = ('metin', 'stil', 'ozel', 'boyut_carpan', 'dikey_kayma', 'bas_sn', 'bit_sn')
+KLIP_ALANLARI = ('altyazi', 'altyazi_pay', 'kes_bas', 'kes_son')   # yalnız bunlar gelirse yazı ayarı korunur
 
 
 class YenidenHatasi(Exception):
@@ -92,14 +98,73 @@ def _sayi(v, ad: str, alt: float, ust: float) -> float:
     return x
 
 
+def _onceki_duzenleme(kayit: dict) -> dict:
+    """Son panel basımının ayarları (yoksa ya da son iş 'sürüme dönüş'se boş): boş bırakılan alan bununla dolar."""
+    d = kayit.get('duzenleme')
+    return {k: v for k, v in d.items() if k != 'zaman'} if isinstance(d, dict) and 'metin' in d else {}
+
+
+def _olaylar(kayit: dict) -> list:
+    return list(((kayit.get('altyazi') or {}).get('olaylar')) or [])
+
+
+def altyazi_istegi_dogrula(liste, olaylar: list) -> list[dict]:
+    """[{i, metin?, gizli?, kayma?}] -> sıralı, sade düzeltme listesi. Hata: YenidenHatasi (Türkçe)."""
+    if not isinstance(liste, list):
+        raise YenidenHatasi('Altyazı düzeltmesi liste olmalı.')
+    if liste and not olaylar:
+        raise YenidenHatasi('Bu klipte konuşma altyazısı yok; düzeltilecek satır bulunmuyor.')
+    cikti, gorulen = [], set()
+    for d in liste:
+        if not isinstance(d, dict):
+            raise YenidenHatasi('Altyazı düzeltmesi geçersiz.')
+        fazla = set(d) - {'i', 'metin', 'gizli', 'kayma'}
+        if fazla:
+            raise YenidenHatasi(f"Bilinmeyen altyazı alanı: {', '.join(sorted(fazla))}.")
+        i = d.get('i')
+        if isinstance(i, bool) or not isinstance(i, int) or not 0 <= i < len(olaylar):
+            raise YenidenHatasi(f'Altyazı satırı bulunamadı: {i}.')
+        if i in gorulen:
+            raise YenidenHatasi(f'{i + 1}. altyazı iki kez düzeltilmiş.')
+        gorulen.add(i)
+        n = {'i': i}
+        if d.get('gizli') is True:
+            n['gizli'] = True
+        elif d.get('gizli') not in (None, False):
+            raise YenidenHatasi(f'{i + 1}. altyazı: gizle seçimi geçersiz.')
+        if 'metin' in d:
+            if not isinstance(d['metin'], str):
+                raise YenidenHatasi(f'{i + 1}. altyazı metin olmalı.')
+            metin = klip_kurgu._temiz(d['metin'])
+            if not metin and not n.get('gizli'):
+                raise YenidenHatasi(f'{i + 1}. altyazı boş olamaz; göstermek istemiyorsan “Gizle”yi seç.')
+            if len(metin) > ALTYAZI_AZAMI:
+                raise YenidenHatasi(f'{i + 1}. altyazı en çok {ALTYAZI_AZAMI} karakter olabilir.')
+            if metin:
+                n['metin'] = metin
+        if d.get('kayma') not in (None, 0, 0.0, ''):
+            k = round(_sayi(d['kayma'], f'{i + 1}. altyazının kayması', -ALTYAZI_KAYMA, ALTYAZI_KAYMA), 2)
+            if k:
+                n['kayma'] = k
+        if len(n) > 1:
+            cikti.append(n)
+    return sorted(cikti, key=lambda n: n['i'])
+
+
 def istek_dogrula(istek: dict, kayit: dict) -> dict:
-    """Panelden gelen düzenlemeyi denetler ve eksikleri kayıttaki değerle doldurur. Hata: YenidenHatasi (Türkçe)."""
+    """Panelden gelen düzenlemeyi denetler ve eksikleri doldurur. Hata: YenidenHatasi (Türkçe).
+
+    Yazı alanları eksikse ilk kayıttaki değer kullanılır (stil: son basımın stili). Yalnız altyazı/kesim alanları
+    gelirse son basımın yazı ayarları aynen korunur. Altyazı düzeltmesi, altyazı yüksekliği ve kesim verilmezse son
+    basımdaki değer kalır; boş liste / 0 bunları sıfırlar."""
     if not isinstance(istek, dict):
         raise YenidenHatasi('İstek geçersiz.')
-    bilinen = {'metin', 'stil', 'ozel', 'boyut_carpan', 'dikey_kayma', 'bas_sn', 'bit_sn'}
-    fazla = set(istek) - bilinen
+    fazla = set(istek) - set(YAZI_ALANLARI) - set(KLIP_ALANLARI)
     if fazla:
         raise YenidenHatasi(f"Bilinmeyen alan: {', '.join(sorted(fazla))}.")
+    onceki = _onceki_duzenleme(kayit)
+    if istek and set(istek) <= set(KLIP_ALANLARI):
+        istek = {**{k: onceki[k] for k in YAZI_ALANLARI if k in onceki}, **istek}
     sure = float(kayit.get('sure_sn') or 0)
     eski = kayit.get('aciklama') or {}
     metin = istek.get('metin', eski.get('metin') or '')
@@ -109,7 +174,7 @@ def istek_dogrula(istek: dict, kayit: dict) -> dict:
     if len(metin) > AZAMI_METIN:
         raise YenidenHatasi(f'Video üstü yazı en çok {AZAMI_METIN} karakter olabilir (şu an {len(metin)}).')
     belge = yk._stil_belgesi()
-    stil = istek.get('stil') or eski.get('stil') or klip_stil.varsayilan('komixi', belge)
+    stil = istek.get('stil') or onceki.get('stil') or eski.get('stil') or klip_stil.varsayilan('komixi', belge)
     if stil not in klip_stil.kimlikler(belge):
         raise YenidenHatasi(f"Stil bulunamadı: {stil}. Var olanlar: {', '.join(klip_stil.kimlikler(belge))}.")
     ozel = istek.get('ozel') or {}
@@ -138,8 +203,108 @@ def istek_dogrula(istek: dict, kayit: dict) -> dict:
     bit = _sayi(istek.get('bit_sn', sure), 'Yazının bittiği saniye', 0, max(sure, 0) + .05)
     if metin and bit - bas < 1:
         raise YenidenHatasi('Yazı en az 1 saniye görünmeli (bitiş, başlangıçtan en az 1 sn sonra).')
+    kes_bas = _sayi(istek.get('kes_bas', onceki.get('kes_bas', 0)), 'Baştan kesilecek süre', 0, max(sure, 0))
+    kes_son = _sayi(istek.get('kes_son', onceki.get('kes_son', 0)), 'Sondan kesilecek süre', 0, max(sure, 0))
+    if sure - kes_bas - kes_son < EN_KISA_KLIP:
+        raise YenidenHatasi(f'Kesimden sonra klip en az {EN_KISA_KLIP:g} saniye kalmalı.')
+    if metin and min(bit, sure - kes_son) - max(bas, kes_bas) < 1:
+        raise YenidenHatasi('Video üstü yazı, klibin kesimden sonra kalan kısmında en az 1 saniye görünmeli: '
+                            'yazının zamanını ya da kesimi değiştir.')
+    olaylar = _olaylar(kayit)
+    altyazi = altyazi_istegi_dogrula(istek.get('altyazi', onceki.get('altyazi', [])), olaylar)
+    pay = istek.get('altyazi_pay', onceki.get('altyazi_pay'))
+    pay = None if pay in (None, '') else int(_sayi(pay, 'Altyazı yüksekliği', *ALT_PAY))
+    altyazi_duzelt(olaylar, altyazi, sure)   # iki satıra sığmayan düzeltme burada (bilgisayara gitmeden) reddedilir
     return {'metin': metin, 'stil': stil, 'ozel': temiz_ozel, 'boyut_carpan': round(carpan, 3),
-            'dikey_kayma': kayma, 'bas_sn': round(bas, 2), 'bit_sn': round(min(bit, sure), 2)}
+            'dikey_kayma': kayma, 'bas_sn': round(bas, 2), 'bit_sn': round(min(bit, sure), 2),
+            'kes_bas': round(kes_bas, 2), 'kes_son': round(kes_son, 2), 'altyazi': altyazi, 'altyazi_pay': pay}
+
+
+# ---------------------------------------------------------------- konuşma altyazısı düzeltmesi
+def _satirla(kelimeler: list[dict], sira: int) -> list[str]:
+    """Kelimeleri özgün kuralla (klip_kurgu._sigar) en çok iki satıra dizer, her kelimeye satırını yazar."""
+    satirlar = ['']
+    for w in kelimeler:
+        if not klip_kurgu._sigar(w['metin']):
+            raise YenidenHatasi(f"{sira + 1}. altyazı: “{w['metin'][:20]}” kelimesi tek satıra sığmıyor.")
+        aday = (satirlar[-1] + ' ' + w['metin']).strip()
+        if not klip_kurgu._sigar(aday):
+            if len(satirlar) == 2:
+                raise YenidenHatasi(f'{sira + 1}. altyazı iki satıra sığmıyor: kısalt.')
+            satirlar.append('')
+            aday = w['metin']
+        satirlar[-1] = aday
+        w['satir'] = len(satirlar) - 1
+    return satirlar
+
+
+def _yay(bas: float, bit: float, sozcukler: list[str]) -> list[dict]:
+    """Kelime sayısı değişince satırın süresi yeni kelimelere uzunluklarıyla orantılı paylaştırılır (vurgu sırası)."""
+    agirlik = [len(w) + 1 for w in sozcukler]
+    toplam, t, cikti = sum(agirlik), bas, []
+    for w, a in zip(sozcukler, agirlik):
+        son = t + (bit - bas) * a / toplam
+        cikti.append({'bas': round(t, 3), 'bit': round(son, 3), 'metin': w, 'satir': 0})
+        t = son
+    cikti[-1]['bit'] = bit
+    return cikti
+
+
+def altyazi_duzelt(olaylar: list, duzeltmeler: list, sure: float) -> list:
+    """Özgün altyazı olaylarına düzeltmeleri uygular (özgün kayıt değişmez). Gizli satır düşer; kayma bütün satırı
+    kaydırır ve klibin içinde kalacak kadar sınırlanır; aynı sayıda kelimede kelime zamanları korunur."""
+    harita = {d['i']: d for d in duzeltmeler or []}
+    cikti = []
+    for i, e in enumerate(olaylar or []):
+        d = harita.get(i)
+        if not d:
+            cikti.append(copy.deepcopy(e))
+            continue
+        if d.get('gizli'):
+            continue
+        kel = [dict(w) for w in e['kelimeler']]
+        satirlar = list(e['satirlar'])
+        if 'metin' in d and d['metin'].split() != [w['metin'] for w in kel]:
+            yeni = d['metin'].split()
+            if len(yeni) == len(kel):
+                for w, t in zip(kel, yeni):
+                    w['metin'] = t
+            else:
+                kel = _yay(float(e['bas']), float(e['bit']), yeni)
+            satirlar = _satirla(kel, i)
+        k = float(d.get('kayma') or 0)
+        if k:
+            k = max(-kel[0]['bas'], min(k, max(0.0, sure - kel[-1]['bit'])))
+            for w in kel:
+                w['bas'], w['bit'] = round(w['bas'] + k, 3), round(w['bit'] + k, 3)
+        cikti.append({'bas': kel[0]['bas'], 'bit': kel[-1]['bit'], 'satirlar': satirlar, 'kelimeler': kel})
+    return cikti
+
+
+def cikis_olaylari(kayit: dict, norm: dict, *, kesim: bool = True) -> list:
+    """Basılacak altyazı olayları: düzeltmeler + (kesim=True ise) kesime göre zaman kaydırma/kırpma."""
+    sure = float(kayit.get('sure_sn') or 0)
+    olaylar = altyazi_duzelt(_olaylar(kayit), norm.get('altyazi') or [], sure)
+    kb, ks = float(norm.get('kes_bas') or 0), float(norm.get('kes_son') or 0)
+    if not kesim or not (kb or ks):
+        return olaylar
+    kalan = sure - kb - ks
+    cikti = []
+    for e in olaylar:
+        kel = []
+        for w in e['kelimeler']:
+            a, b = max(0.0, w['bas'] - kb), min(kalan, w['bit'] - kb)
+            if b - a > 0.01:
+                kel.append({**w, 'bas': round(a, 3), 'bit': round(b, 3)})
+        if kel:
+            cikti.append({**e, 'bas': kel[0]['bas'], 'bit': kel[-1]['bit'], 'kelimeler': kel})
+    return cikti
+
+
+def cikis_yazisi(norm: dict) -> dict:
+    """Video üstü yazının zamanı kesilmiş klibin zaman çizgisinde."""
+    kb = float(norm.get('kes_bas') or 0)
+    return {**norm, 'bas_sn': max(0.0, norm['bas_sn'] - kb), 'bit_sn': max(0.0, norm['bit_sn'] - kb)}
 
 
 # ---------------------------------------------------------------- düzen + katman
@@ -190,15 +355,18 @@ def katmanlari_yaz(a: dict, duzen: dict, kayit: dict, norm: dict, klasor: pathli
     return 'alt.png', 'aciklama.png'
 
 
-def ass_yaz(kayit: dict, tanim: dict, klasor: pathlib.Path) -> str | None:
-    """Kayıttaki altyazı olaylarından ASS; stilin altyazı ayarıyla. Olay yoksa None (altyazısız klip)."""
+def ass_yaz(kayit: dict, tanim: dict, klasor: pathlib.Path, norm: dict | None = None, *,
+            kesim: bool = True) -> str | None:
+    """Kayıttaki altyazı olaylarından (panel düzeltmeleri ve kesim uygulanmış) ASS; stilin altyazı ayarıyla.
+    Gösterilecek olay yoksa None (altyazısız klip)."""
     alt = kayit.get('altyazi') or {}
-    olaylar = alt.get('olaylar')
+    norm = norm or {}
+    olaylar = cikis_olaylari(kayit, norm, kesim=kesim)
     if not olaylar:
         return None
     altyazi = tanim.get('altyazi')
-    (klasor / 'altyazi.ass').write_text(
-        klip_kurgu.ass_yaz(olaylar, int(alt.get('alt_pay') or 955), altyazi), encoding='utf-8-sig')
+    pay = norm.get('altyazi_pay') or alt.get('alt_pay') or 955
+    (klasor / 'altyazi.ass').write_text(klip_kurgu.ass_yaz(olaylar, int(pay), altyazi), encoding='utf-8-sig')
     return klip_kurgu.ass_filtresi('altyazi.ass', altyazi, klasor)
 
 
@@ -219,8 +387,11 @@ def suzgec(alt_png: str, aciklama_png: str | None, ass: str | None, norm: dict, 
     return ';'.join(parca)
 
 
-def _girdiler(temiz: pathlib.Path, alt_png: str, aciklama_png: str | None) -> list[str]:
-    return ['-i', str(temiz), '-i', alt_png, *(['-i', aciklama_png] if aciklama_png else [])]
+def _girdiler(temiz: pathlib.Path, alt_png: str, aciklama_png: str | None,
+              kesim: tuple[float, float] | None = None) -> list[str]:
+    """kesim=(baş, kalan süre): yazısız kesim girişte doğru karede kesilir (yeniden kodlamada -ss tam kare arar)."""
+    kes = ['-ss', f'{kesim[0]:.3f}', '-t', f'{kesim[1]:.3f}'] if kesim else []
+    return [*kes, '-i', str(temiz), '-i', alt_png, *(['-i', aciklama_png] if aciklama_png else [])]
 
 
 def _calistir(komut: list[str], klasor: pathlib.Path, ne: str, zaman: int = 900) -> None:
@@ -256,24 +427,30 @@ def isle(json_yol: pathlib.Path, istek: dict, ff: str | None = None, *, kaydet: 
     mp4, kayit, norm = _hazirla(json_yol, istek)
     temiz = yk.temiz_yolu(mp4)
     sure = float(kayit['sure_sn'])
+    kesik = bool(norm['kes_bas'] or norm['kes_son'])
+    kalan = round(sure - norm['kes_bas'] - norm['kes_son'], 3)
     a, duzen, ayar = duzen_hesapla(norm, kayit)
     with tempfile.TemporaryDirectory(prefix='klip-yeniden-') as tmp:
         k = pathlib.Path(tmp)
         alt_png, aciklama_png = katmanlari_yaz(a, duzen, kayit, norm, k)
-        ass = ass_yaz(kayit, ayar['_stil_tanim'], k)
+        ass = ass_yaz(kayit, ayar['_stil_tanim'], k, norm)
         yeni = k / 'yeni.mp4'
-        _calistir([ff, '-hide_banner', '-nostdin', '-loglevel', 'error', '-y', *_girdiler(temiz, alt_png, aciklama_png),
-                   '-filter_complex', suzgec(alt_png, aciklama_png, ass, norm, sure),
+        # Kesilmeyen klipte ses bayt bayt kopyalanır; kesilende aynı noktadan yeniden kodlanır (kopya kare sınırına
+        # oturmaz), sonra süre denetlenir.
+        ses = ['-c:a', 'aac', '-b:a', '192k'] if kesik else ['-c:a', 'copy']
+        _calistir([ff, '-hide_banner', '-nostdin', '-loglevel', 'error', '-y',
+                   *_girdiler(temiz, alt_png, aciklama_png, (norm['kes_bas'], kalan) if kesik else None),
+                   '-filter_complex', suzgec(alt_png, aciklama_png, ass, cikis_yazisi(norm), kalan),
                    '-map', '[v]', '-map', '0:a:0', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20',
-                   '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', yeni.name], k, 'Yeniden işleme')
+                   '-pix_fmt', 'yuv420p', *ses, '-movflags', '+faststart', yeni.name], k, 'Yeniden işleme')
         try:
             bilgi = yk.klip_dogrula(ff, yeni)
         except yk.KlipHatasi as e:
             raise YenidenHatasi(f'Yeni dosya denetimden geçmedi: {e}') from e
-        if abs(bilgi['sure_sn'] - sure) > .15:
-            raise YenidenHatasi(f"Yeni dosya yarım: {bilgi['sure_sn']} sn / {sure} sn.")
-        ses_ayni = _ses_ozeti(ff, yeni) == _ses_ozeti(ff, temiz)
-        if not ses_ayni:
+        if abs(bilgi['sure_sn'] - kalan) > .15:
+            raise YenidenHatasi(f"Yeni dosya yarım: {bilgi['sure_sn']} sn / {kalan} sn.")
+        ses_ayni = None if kesik else _ses_ozeti(ff, yeni) == _ses_ozeti(ff, temiz)
+        if ses_ayni is False:
             raise YenidenHatasi('Ses değişti (olmamalı): dosya yazılmadı.')
         sha = yk.dosya_sha256(yeni)
         sonuc = {'sha256': sha, 'sure_sn': bilgi['sure_sn'], 'boyut': yeni.stat().st_size, 'ses_ayni': ses_ayni,
@@ -348,7 +525,7 @@ def onizle(json_yol: pathlib.Path, istek: dict, saniye: float | None = None, ff:
     mp4, kayit, norm = _hazirla(json_yol, istek)
     sure = float(kayit['sure_sn'])
     t = norm['bas_sn'] + min(1.0, max(0.0, norm['bit_sn'] - norm['bas_sn']) / 2) if saniye is None else saniye
-    t = max(0.0, min(float(t), sure - 0.1))
+    t = max(norm['kes_bas'], min(float(t), sure - norm['kes_son'] - 0.1))   # özgün zaman çizgisi, kalan kısımda
     a, duzen, ayar = duzen_hesapla(norm, kayit)
     return _kare(ff, yk.temiz_yolu(mp4), t, a, duzen, kayit, norm, ayar)
 
@@ -357,7 +534,7 @@ def _kare(ff, kaynak, t, a, duzen, kayit, norm, ayar) -> bytes:
     with tempfile.TemporaryDirectory(prefix='klip-kare-') as tmp:
         k = pathlib.Path(tmp)
         alt_png, aciklama_png = katmanlari_yaz(a, duzen, kayit, norm, k)
-        ass = ass_yaz(kayit, ayar['_stil_tanim'], k) if kaynak else None
+        ass = ass_yaz(kayit, ayar['_stil_tanim'], k, norm, kesim=False) if kaynak else None
         if kaynak:
             girdi = ['-ss', f'{t:.3f}', '-i', str(kaynak)]
         else:   # örnek klip yok: koyu degrade zemin

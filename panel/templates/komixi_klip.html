@@ -199,6 +199,56 @@
       {% endif %}
     </section>
 
+    {% if o.temiz %}
+    {% set y = o.yazi or {} %}
+    {% if alt_satirlar %}
+    <section class="blok" aria-labelledby="altyazi-baslik">
+      <h2 id="altyazi-baslik">Konuşma altyazısı</h2>
+      <p class="ara-bilgi">Videonun altındaki konuşma yazısı. Yanlış duyulan kelimeyi düzelt, gereksiz satırı gizle ya da erken/geç geleni biraz kaydır. Üstteki video yazısı değişmez; kaydedince klip yazısız kesimden yeniden basılır.</p>
+      <form method="post" action="/komixi/klip/{{ o.kimlik }}/islem" class="form altyazi-formu">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="yazi_rev" value="{{ yazi_rev }}">
+        {% for a in alt_satirlar %}
+        <details class="ek-alanlar"{% if a.degisti or (form['a_metin_' ~ a.i] is defined and form['a_metin_' ~ a.i] != a.ozgun) %} open{% endif %}>
+          <summary><b>{{ a.no }}.</b> {{ '%.1f'|format(a.bas) }} sn · {% if a.gizli %}<span class="metin-soluk">gizli</span>{% else %}{{ a.metin }}{% endif %}{% if a.kesik %} <span class="metin-soluk">(kesilen kısımda)</span>{% endif %}</summary>
+          <label>Yazı
+            <input type="text" name="a_metin_{{ a.i }}" value="{{ a.metin }}" maxlength="{{ ALTYAZI_AZAMI }}" autocomplete="off"{% if not degisebilir %} disabled{% endif %}>
+          </label>
+          {% if a.metin != a.ozgun %}<span class="ipucu">İlk hâli: {{ a.ozgun }}</span>{% endif %}
+          <label class="anahtar"><input type="checkbox" name="a_gizli_{{ a.i }}" value="1"{% if a.gizli %} checked{% endif %}{% if not degisebilir %} disabled{% endif %}><span class="anahtar-iz"></span>Gizle</label>
+          <label>Kaydır, sn (−1 erken, +1 geç)
+            <input type="number" name="a_kayma_{{ a.i }}" value="{{ a.kayma }}" min="-1" max="1" step="0.1" inputmode="decimal"{% if not degisebilir %} disabled{% endif %}>
+          </label>
+          <div class="form-alt"><button type="submit" name="islem" value="altyazi_onizle-{{ a.i }}" class="dugme ikincil kucuk">{{ simge("goz") }}Bu satırı önizle</button></div>
+        </details>
+        {% endfor %}
+        <label>Altyazı yüksekliği, alttan piksel ({{ ALT_PAY[0] }}–{{ ALT_PAY[1] }})
+          <input type="number" name="altyazi_pay" value="{{ form.altyazi_pay if form.altyazi_pay is defined else (y.altyazi_pay or y.alt_pay_ozgun or '') }}" min="{{ ALT_PAY[0] }}" max="{{ ALT_PAY[1] }}" step="10" inputmode="numeric"{% if not degisebilir %} disabled{% endif %}>
+        </label>
+        <span class="ipucu">Büyük sayı altyazıyı yukarı taşır. Kelime sayısı değişirse vurgu satırın süresine yeniden dağıtılır.</span>
+        <div class="form-alt">
+          <button type="submit" name="islem" value="altyazi_kaydet" class="dugme"{% if not degisebilir %} disabled{% endif %}>{{ simge("kaydet") }}Altyazıyı kaydet ve bas</button>
+        </div>
+      </form>
+    </section>
+    {% endif %}
+
+    <section class="blok" aria-labelledby="kesim-baslik">
+      <h2 id="kesim-baslik">Klibi kısalt</h2>
+      <p class="ara-bilgi">Klip şimdi {{ '%.1f'|format(o.sure_sn) }} sn{% if (y.kes_bas or 0) or (y.kes_son or 0) %} (ilk hâli {{ '%.1f'|format(o.sure_ozgun or o.sure_sn) }} sn){% endif %}. Baştan ve sondan kesilecek saniyeyi yaz; 0 yazarsan o uç kesilmez. Yazı ve altyazılar yeni başlangıca göre kayar.</p>
+      <form method="post" action="/komixi/klip/{{ o.kimlik }}/islem" class="form kesim-formu">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="yazi_rev" value="{{ yazi_rev }}">
+        <div class="alanlar-sik alanlar">
+          <label>Baştan kes, sn<input type="number" name="kes_bas" value="{{ form.kes_bas if form.kes_bas is defined else (y.kes_bas or 0) }}" min="0" max="180" step="0.1" inputmode="decimal"{% if not degisebilir %} disabled{% endif %}></label>
+          <label>Sondan kes, sn<input type="number" name="kes_son" value="{{ form.kes_son if form.kes_son is defined else (y.kes_son or 0) }}" min="0" max="180" step="0.1" inputmode="decimal"{% if not degisebilir %} disabled{% endif %}></label>
+        </div>
+        <div class="form-alt">
+          <button type="submit" name="islem" value="kesim_kaydet" class="dugme"{% if not degisebilir %} disabled{% endif %}>{{ simge("kaydet") }}Kısalt ve bas</button>
+          <p class="ara-bilgi">Kısaltma da yeni sürüm olur; eski hâli “Önceki sürümler”de durur.</p>
+        </div>
+      </form>
+    </section>
+    {% endif %}
+
     {% if o.surumler %}
     <section class="blok" aria-labelledby="surum-baslik">
       <h2 id="surum-baslik">Önceki sürümler</h2>
