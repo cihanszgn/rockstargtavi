@@ -205,6 +205,10 @@ async def onay(request: Request):
     if not o or o["oturum"] != _oturum_kisa(request) or time.monotonic() - o["an"] > ONIZLEME_SURE:
         return A.sayfa(request, "hata.html", {"baslik": "Önizlemenin süresi doldu",
                                               "mesaj": "Değişikliği yeniden hazırlayıp önizleyin. Hiçbir şey kaydedilmedi."}, 410)
+    if o["komut"] is not None and o["komut"].get("tur") == "komixi_paylas" \
+            and not komixi_c.surum_tutuyor(p.komixi.oge(o["komut"]["oge"]), o["komut"]):
+        return _yonlendir(o["geri"], {"durum": "cakisma", "mesaj": "Klip ya da yazısı önizlemeden sonra değişti; "
+                                      "hiçbir şey paylaşılmadı. Yeni hâlini görüp yeniden Paylaş'a bas."})
     if o["komut"] is not None:
         o["komut"] = {**o["komut"]}
         an = datetime.now(timezone.utc)

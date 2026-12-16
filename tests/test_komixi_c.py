@@ -23,8 +23,12 @@ ANAHTAR = "deneme-ajan-anahtari-" + "x" * 30
 YETKI = {"Authorization": "Bearer " + ANAHTAR}
 
 
+def imza_(kimlik):
+    return hashlib.sha256(("i-" + kimlik).encode()).hexdigest()[:16]
+
+
 def oge(kimlik, durum="bekliyor", **ek):
-    o = {"kimlik": kimlik, "goreli": f"klipler/{kimlik}.mp4", "imza": "i-" + kimlik, "yayinci": "Eray", "oyun": "GTA V",
+    o = {"kimlik": kimlik, "goreli": f"klipler/{kimlik}.mp4", "imza": imza_(kimlik), "yayinci": "Eray", "oyun": "GTA V",
          "baslik": f"Başlık {kimlik}", "aciklama": "Açıklama", "etiketler": ["#Eray"], "sure_sn": 42.0,
          "boyut": [1080, 1920], "dikey": True, "juri_puani": 5.5, "durum": durum, "neden": "", "temiz": True,
          "temiz_neden": "", "temiz_uretilebilir": False, "yazi": {"metin": "Vay be", "stil": "B", "bas_sn": 0, "bit_sn": 3},
@@ -347,7 +351,7 @@ def test_metin_ve_isaret_isleri_duzenleme_imzasini_tasir(kortam):
     while not hasattr(app, "state"):                                       # güvenlik ara katmanının içindeki uygulama
         app = app.app
     isler = {i["tur"]: i for i in komixi_c.merkez(app)._isler}
-    assert isler["metin_kaydet"]["veri"]["duz_imza"] == "d-kl1" and isler["metin_kaydet"]["veri"]["imza"] == "i-kl1"
+    assert isler["metin_kaydet"]["veri"]["duz_imza"] == "d-kl1" and isler["metin_kaydet"]["veri"]["imza"] == imza_("kl1")
     assert isler["metin_kaydet"]["veri"]["baslik"] == "Yeni 🎮 ĞÜŞİÖÇ"
     assert isler["kaldir"]["veri"]["duz_imza"] == "d-kl1"
     assert "duz_imza" not in isler["yeniden_isle"]["veri"]                 # videoyu değiştiren iş tam imzayla denetlenir
@@ -380,8 +384,16 @@ def test_paylas_onayi_tek_komut_ve_hazirlama_isi(kortam):
     liste = komutlar.get("komutlar") if isinstance(komutlar, dict) else komutlar
     pk = [k for k in liste if k.get("tur") == "komixi_paylas" and k.get("oge") == "kl1"]
     assert len(pk) == 1 and pk[0]["kip"] == "paylas" and pk[0]["ad"] == "youtube"
+    # onaylanan sürüm donar: önizlemede gösterilen video imzası + başlık/açıklama/etiket özeti
+    beklenen = komixi_c.metin_ozeti({"baslik": "Başlık kl1", "aciklama": "Açıklama", "etiketler": ["#Eray"]})
+    assert (pk[0]["imza"], pk[0]["metin_ozeti"]) == (imza_("kl1"), beklenen)
     hazirla = [i for i in c.get("/api/komixi/ajan").json()["isler"] if i["tur"] == "paylas_hazirla"]
     assert len(hazirla) == 1
+    app = c.app
+    while not hasattr(app, "state"):
+        app = app.app
+    veri = next(i for i in komixi_c.merkez(app)._isler if i["tur"] == "paylas_hazirla")["veri"]
+    assert (veri["imza"], veri["metin_ozeti"], veri["komut"]) == (imza_("kl1"), beklenen, pk[0]["id"])
     # aynı onay jetonu ikinci kez: ikinci komut yok
     c.post("/onay", data={"csrf": j, "jeton": jeton(r.text, "jeton")}, follow_redirects=False)
     # aynı klip için yeni paylaşım: bekleyen komut varken onay sayfası açılmaz
@@ -391,6 +403,25 @@ def test_paylas_onayi_tek_komut_ve_hazirlama_isi(kortam):
     liste = komutlar.get("komutlar") if isinstance(komutlar, dict) else komutlar
     assert len([k for k in liste if k.get("tur") == "komixi_paylas"]) == 1
     assert "Paylaşım komutu bekliyor" in c.get("/komixi/klip/kl1").text
+
+
+def test_onizlemeden_sonra_degisen_klip_paylasilmaz(kortam):
+    c, origin, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1"))
+    j = csrf_al(c)
+    r = c.post("/komixi/klip/kl1/paylas", data={"csrf": j, "kip": "paylas"})
+    assert r.status_code == 200 and "Başlık kl1" in r.text and "#Eray" in r.text   # gönderilecek yazı önizlemede
+    esitle(c, oge("kl1", baslik="Başka başlık"))                         # bu arada başlık değişti
+    once = bas(origin)
+    r2 = c.post("/onay", data={"csrf": j, "jeton": jeton(r.text, "jeton")}, follow_redirects=False)
+    assert r2.status_code == 303 and "uyari=" in r2.headers["location"]
+    assert bas(origin) == once
+    assert not [i for i in c.get("/api/komixi/ajan").json()["isler"] if i["tur"] == "paylas_hazirla"]
+    r = c.post("/komixi/klip/kl1/paylas", data={"csrf": j, "kip": "paylas"})
+    esitle(c, oge("kl1", baslik="Başka başlık", imza="f" * 16))         # video yeniden basıldı
+    r2 = c.post("/onay", data={"csrf": j, "jeton": jeton(r.text, "jeton")}, follow_redirects=False)
+    assert "uyari=" in r2.headers["location"] and bas(origin) == once
 
 
 def test_zamanla_sinirlari(kortam):

@@ -211,7 +211,8 @@ def test_suren_is_durum_mesajinda_bildirilir(dizin):
 @pytest.fixture()
 def paylas(dizin, monkeypatch):
     j = klip(dizin)
-    oge = {"id": "eray-2026-klip-01", "json": j, "tur": "klip"}
+    metin = {"baslik": "Eray şaşırdı", "aciklama": "Kaynak: kick", "etiketler": ["#Eray"]}
+    oge = {"id": "eray-2026-klip-01", "json": j, "mp4": j.with_suffix(".mp4"), "tur": "klip", "metin": metin}
     durum = {"manifest": {"ogeler": {"eray-2026-klip-01": {"onay": {"otomatik": True, "ozet": "x"}}}},
              "cagri": [], "gecerli": True, "yayinda": False}
     monkeypatch.setattr(pa.ky, "ayar_oku", lambda: {})
@@ -224,7 +225,7 @@ def paylas(dizin, monkeypatch):
 
     def onayla(o, ogeler, manifest, kucuk, ayar, otomatik=False, elle_kurtar=False):
         durum["cagri"].append(("onayla", otomatik, elle_kurtar))
-        manifest["ogeler"][o["id"]]["onay"] = {"ozet": "yeni", "zaman": "z"}
+        manifest["ogeler"][o["id"]]["onay"] = {"ozet": "yeni", "zaman": "z", "metin_ozeti": pa.ks.metin_ozeti(o["metin"])}
 
     def yukle(args):
         durum["cagri"].append(("yukle", tuple(args.idler)))
@@ -236,8 +237,40 @@ def paylas(dizin, monkeypatch):
     monkeypatch.setattr(pa.ky, "manifesti_gonder", lambda yol, mesaj: durum["cagri"].append("push") or True)
     monkeypatch.setattr(pa.ky, "paylasim_turu_baslat", lambda: durum["cagri"].append("tur"))
     durum["veri"] = {"oge": "eray-2026-klip-01", "goreli": "eray-2026/klip-01.json", "komut": "c1",
-                     "imza": pa.kk.imza({"json": j, "mp4": j.with_suffix(".mp4")})}
+                     "imza": pa.kk.imza({"json": j, "mp4": j.with_suffix(".mp4")}), "metin_ozeti": pa.ks.metin_ozeti(metin)}
+    durum["oge"] = oge
     return durum
+
+
+def test_hazirlik_onayi_komuta_baglar(paylas):
+    a = pa.Ajan(SahteIstemci(), arka_plan=False)
+    assert a.is_paylas_hazirla(paylas["veri"]) == {"durum": "hazir"}
+    assert paylas["manifest"]["ogeler"]["eray-2026-klip-01"]["onay"]["panel_komut"] == "c1"
+    assert paylas["cagri"].index("push") > max(i for i, c in enumerate(paylas["cagri"]) if c == "kaydet")
+
+
+def test_surum_bilgisi_olmayan_ya_da_metni_degisen_is_paylasilmaz(paylas):
+    a = pa.Ajan(SahteIstemci(), arka_plan=False)
+    for eksik in ("imza", "metin_ozeti"):
+        with pytest.raises(pa.Kalici, match="sürüm"):
+            a.is_paylas_hazirla({k: v for k, v in paylas["veri"].items() if k != eksik})
+    with pytest.raises(pa.Kalici, match="Başlık/açıklama"):
+        a.is_paylas_hazirla({**paylas["veri"], "metin_ozeti": "0" * 64})
+    assert paylas["cagri"] == []
+
+
+def test_eski_elle_onay_baska_metin_ya_da_videoyla_ise_yeniden_onaylanir(paylas):
+    o = paylas["oge"]
+    gercek = pa.ky.ozet_onay(o)
+    for eski in ({"ozet": gercek, "zaman": "z", "metin_ozeti": "1" * 64},              # eski başlıkla onaylı
+                 {"ozet": "baska-video", "zaman": "z", "metin_ozeti": paylas["veri"]["metin_ozeti"]}):
+        paylas["cagri"].clear()
+        paylas["yayinda"] = False
+        paylas["manifest"]["ogeler"]["eray-2026-klip-01"]["onay"] = dict(eski)
+        a = pa.Ajan(SahteIstemci(), arka_plan=False)
+        assert a.is_paylas_hazirla(paylas["veri"]) == {"durum": "hazir"}
+        assert ("onayla", False, False) in paylas["cagri"], eski
+        assert paylas["manifest"]["ogeler"]["eray-2026-klip-01"]["onay"]["panel_komut"] == "c1"
 
 
 def test_paylasim_otomatik_gizli_onayi_kullanmaz_elle_onaylar(paylas):
@@ -245,7 +278,7 @@ def test_paylasim_otomatik_gizli_onayi_kullanmaz_elle_onaylar(paylas):
     assert a.is_paylas_hazirla(paylas["veri"]) == {"durum": "hazir"}
     assert ("onayla", False, False) in paylas["cagri"]  # Cio'nun Paylaş'ı = elle onay (herkese açık)
     assert paylas["manifest"]["ogeler"]["eray-2026-klip-01"]["onay"].get("otomatik") is None
-    assert paylas["cagri"][-3:] == [("yukle", ("eray-2026-klip-01",)), "push", "tur"]
+    assert paylas["cagri"][-4:] == [("yukle", ("eray-2026-klip-01",)), "kaydet", "push", "tur"]  # bağ yazılır, sonra push
 
 
 def test_yayindaki_klip_yeniden_hazirlanmaz(paylas):

@@ -17,6 +17,7 @@ from test_klip_yayin import KLIP_SIRLARI, KlipAg, KlipPaylasim, oge  # noqa: E40
 from test_sosyal_yayinla import BUGUN, SIMDI, SIRLAR, YasakAg  # noqa: E402
 
 ID1, ID2 = "a" * 32, "b" * 32
+IMZA = "0123456789abcdef"
 
 
 class GovdeAg(KlipAg):
@@ -32,11 +33,14 @@ class GovdeAg(KlipAg):
         return super().ham(method, url, govde=govde, basliklar=basliklar, zaman=zaman)
 
 
-def kkomut(kid=ID1, oge_id="k1", kip="paylas", zaman=None, son=None, olusturma=None):
+def kkomut(kid=ID1, oge_id="k1", kip="paylas", zaman=None, son=None, olusturma=None, metin=None, eski=False):
+    """Panelin onay anında dondurduğu sürüm: kütüphane imzası + gösterilen başlık/açıklama/etiket özeti."""
     olusturma = olusturma or SIMDI - timedelta(minutes=5)
     son = son or olusturma + timedelta(days=3)
     k = {"id": kid, "tur": "komixi_paylas", "oge": oge_id, "dil": "tr", "ad": "youtube", "kip": kip,
          "olusturma": olusturma.isoformat(), "son": son.isoformat(), "kim": "cio"}
+    if not eski:
+        k.update(imza=IMZA, metin_ozeti=ks.metin_ozeti(metin or oge()["metin"]))
     if zaman is not None:
         k["zaman"] = zaman.isoformat()
     return k
@@ -72,6 +76,24 @@ class KomutSemasi(unittest.TestCase):
              "olusturma": SIMDI.isoformat(), "son": (SIMDI + timedelta(hours=6)).isoformat(), "kim": "cio"}
         self.assertIn("Komutta bilinmeyen alan.", dg.komut_hatasi(k))
 
+    def test_yeni_komut_onaylanan_surumu_tasimali_eski_kuyruk_bozulmaz(self):
+        istek = {"surum": 1, "id": "c" * 32, "son": (SIMDI + timedelta(minutes=10)).isoformat(), "mesaj": "Komixi paylaş",
+                 "kim": "cio", "tur": "komut_ekle", "dosya": dg.KOMUT, "komut": kkomut(eski=True)}
+        with self.assertRaisesRegex(dg.Hata, "onaylanan sürüm"):
+            dg.istek_dogrula(istek, SIMDI)
+        for alan, bozuk in (("imza", "i-kl1"), ("metin_ozeti", "x" * 64)):
+            k = kkomut()
+            k[alan] = bozuk
+            self.assertIn("Onaylanan sürüm bilgisi geçersiz.", dg.komut_hatasi(k, yeni=True))
+        # kuyrukta duran eski biçim komut yeni yazmaları engellemez (iş akışı onu açık bir sonuçla reddeder)
+        self.assertEqual(dg.komutlar_dogrula({"surum": 1, "komutlar": [kkomut(eski=True), kkomut(ID2)]}), [])
+        self.assertTrue(pk.komut_gecerli(kkomut(eski=True)))
+
+    def test_panelin_metin_ozeti_is_akisininkiyle_ayni(self):
+        from panel import komixi_c
+        m = {"baslik": "Eray şaşırdı 🎮 ĞÜŞİÖÇ", "aciklama": "a\nb", "etiketler": ["#Eray", "#Kick"]}
+        self.assertEqual(komixi_c.metin_ozeti(m), ks.metin_ozeti(m))
+
     def test_kuyruga_ayni_komut_iki_kez_eklenmez(self):
         an = SIMDI
         istek = {"surum": 1, "id": "c" * 32, "son": (an + timedelta(minutes=10)).isoformat(), "mesaj": "Komixi paylaş",
@@ -88,6 +110,13 @@ class KomixiPaylas(KlipPaylasim):
         super().setUp()
         self.sosyal = self.kok / "sosyal"
         self.sosyal.mkdir(exist_ok=True)
+
+    def klip_yaz(self, ogeler, bagla=ID1):
+        """Bilgisayar hazırlığı bitmiş say: onay, panel komutuna bağlı (panel_ajan.is_paylas_hazirla yazar)."""
+        for o in ogeler.values():
+            if bagla and isinstance(o.get("onay"), dict):
+                o["onay"].setdefault("panel_komut", bagla)
+        return super().klip_yaz(ogeler)
 
     def ayar_(self, **ek):
         a = self.hesap_ayari(instagram=False, **ek)
@@ -160,6 +189,42 @@ class KomixiPaylas(KlipPaylasim):
         self.assertIn("hazır değil", ayrinti)
         durum, _ = self.paylas(kkomut(oge_id="yok"), self.ayar_(), YasakAg())
         self.assertEqual(durum, "atlandi")
+
+    def test_eski_bicim_komut_tahminle_paylasilmaz(self):
+        self.klip_yaz({"k1": oge()})
+        durum, ayrinti = self.paylas(kkomut(eski=True, kip="simdi"), self.ayar_(), YasakAg(), simdi=SIMDI.replace(hour=12))
+        self.assertEqual(durum, "atlandi")
+        self.assertIn("eski biçimde", ayrinti)
+        self.assertIn("yeniden Paylaş", ayrinti)
+        self.assertEqual(self.kayitlar(), {})
+
+    def test_onaydan_sonra_degisen_metin_paylasilmaz(self):
+        self.klip_yaz({"k1": oge(baslik="Sonradan değişen başlık | Eray")})
+        durum, ayrinti = self.paylas(kkomut(kip="simdi"), self.ayar_(), YasakAg(), simdi=SIMDI.replace(hour=12))
+        self.assertEqual(durum, "atlandi")
+        self.assertIn("Başlık/açıklama", ayrinti)
+        self.assertEqual(self.kayitlar(), {})
+
+    def test_baska_komuta_bagli_ya_da_sonradan_yeniden_onaylanan_klip_paylasilmaz(self):
+        self.klip_yaz({"k1": oge()}, bagla=ID2)
+        durum, ayrinti = self.paylas(kkomut(kip="simdi"), self.ayar_(), YasakAg(), simdi=SIMDI.replace(hour=12))
+        self.assertEqual(durum, "atlandi")
+        self.assertIn("daha yeni bir Paylaş", ayrinti)
+        # hazırlık henüz yok (onay komuttan eski): bekler
+        o = oge()
+        o["onay"]["zaman"] = (SIMDI - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        self.klip_yaz({"k1": o}, bagla=None)
+        durum, ayrinti = self.paylas(kkomut(kip="simdi"), self.ayar_(), YasakAg(), simdi=SIMDI.replace(hour=12))
+        self.assertEqual(durum, "bekle")
+        self.assertIn("bilgisayar", ayrinti)
+        # komuttan SONRA başka yoldan yeniden onaylandı (bu komuta bağlı değil): onaylanan sürüm bu değil
+        o = oge()
+        o["onay"]["zaman"] = (SIMDI - timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        self.klip_yaz({"k1": o}, bagla=None)
+        durum, ayrinti = self.paylas(kkomut(kip="simdi"), self.ayar_(), YasakAg(), simdi=SIMDI.replace(hour=12))
+        self.assertEqual(durum, "atlandi")
+        self.assertIn("onaydan sonra değişti", ayrinti)
+        self.assertEqual(self.kayitlar(), {})
 
     def test_deneme_agsiz_ve_deftersiz(self):
         self.klip_yaz({"k1": oge()})

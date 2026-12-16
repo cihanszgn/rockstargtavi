@@ -89,6 +89,8 @@ KAYNAK_ANAHTARLARI = {"id", "ad", "url", "rss", "api", "yol", "bicim", "appid", 
 KIMLIK = re.compile(r"^[a-z0-9][a-z0-9-]{1,39}$")
 OGE_KIMLIK = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,159}$")
 HEX32 = re.compile(r"^[0-9a-f]{32}$")
+HEX16 = re.compile(r"^[0-9a-f]{16}$")
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
 OZEL_ANAHTARLARI = {"iptal", "ertele_kadar", "oncelik", "metin", "zaman", "kim"}
 
 
@@ -378,12 +380,16 @@ def ozel_dogrula(b) -> list[str]:
     return h
 
 
-def komut_hatasi(k) -> list[str]:
+def komut_hatasi(k, yeni: bool = False) -> list[str]:
+    """yeni=True: kuyruğa şimdi eklenen komut. Komixi komutu onay anında gösterilen sürümü (kütüphane imzası +
+    başlık/açıklama/etiket özeti) taşımak zorundadır; kuyrukta kalmış eski biçim komut şemayı bozmaz,
+    iş akışı onu tahmin etmeden açık bir sonuçla reddeder."""
     if not isinstance(k, dict):
         return ["Komut bir nesne olmalı."]
     h = []
     komixi = k.get("tur") == "komixi_paylas"
-    izinli = {"id", "tur", "oge", "dil", "ad", "olusturma", "son", "kim"} | ({"kip", "zaman"} if komixi else set())
+    izinli = {"id", "tur", "oge", "dil", "ad", "olusturma", "son", "kim"} | (
+        {"kip", "zaman", "imza", "metin_ozeti"} if komixi else set())
     if set(k) - izinli:
         h.append("Komutta bilinmeyen alan.")
     if not (isinstance(k.get("id"), str) and HEX32.match(k["id"])):
@@ -411,6 +417,12 @@ def komut_hatasi(k) -> list[str]:
                 h.append("Zamanlanan saat geçersiz.")
         elif "zaman" in k:
             h.append("Zaman yalnız zamanlanmış paylaşımda verilir.")
+        surum = [a for a in ("imza", "metin_ozeti") if a in k]
+        if surum and not (isinstance(k.get("imza"), str) and HEX16.match(k["imza"])
+                          and isinstance(k.get("metin_ozeti"), str) and HEX64.match(k["metin_ozeti"])):
+            h.append("Onaylanan sürüm bilgisi geçersiz.")
+        elif yeni and not surum:
+            h.append("Komutta onaylanan sürüm bilgisi yok; sayfayı yenileyip yeniden Paylaş'a bas.")
     return h
 
 
@@ -500,7 +512,7 @@ def istek_dogrula(istek, an: datetime | None = None) -> None:
     elif tur == "komut_ekle":
         if istek["dosya"] != KOMUT:
             raise Hata("Komut yalnız komut kuyruğuna eklenir.")
-        h = komut_hatasi(istek.get("komut"))
+        h = komut_hatasi(istek.get("komut"), yeni=True)
         if h:
             raise Hata(h[0])
     else:

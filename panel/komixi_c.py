@@ -791,8 +791,17 @@ async def klip_paylas(request: Request):
     kip = str(form.get("kip") or "")
     if kip not in ("paylas", "zamanla", "simdi"):
         return yazma._yonlendir(_geri(kimlik), {"mesaj": "Paylaşım biçimi seçilmedi."})
-    komut = {"id": secrets.token_hex(16), "tur": "komixi_paylas", "oge": kimlik, "dil": "tr", "ad": "youtube", "kip": kip}
-    satirlar = [{"ad": "Klip", "eski": "", "yeni": o.get("baslik") or kimlik},
+    if not (isinstance(o.get("imza"), str) and re.fullmatch(r"[0-9a-f]{16}", o["imza"])):
+        return yazma._yonlendir(_geri(kimlik), {"mesaj": "Klibin sürüm bilgisi eksik; bilgisayar açılıp kütüphaneyi "
+                                                         "gönderince yeniden dene."})
+    # Onaylanan sürüm donar: video imzası + şu an gösterilen başlık/açıklama/etiketler. Bilgisayar ve iş akışı
+    # yalnız tam bu sürümü gönderir; arada değişirse paylaşmaz, açık bir sonuç yazar.
+    komut = {"id": secrets.token_hex(16), "tur": "komixi_paylas", "oge": kimlik, "dil": "tr", "ad": "youtube", "kip": kip,
+             "imza": o["imza"], "metin_ozeti": metin_ozeti(o)}
+    etiket = " ".join(str(e) for e in (o.get("etiketler") or []))
+    satirlar = [{"ad": "Başlık", "eski": "", "yeni": o.get("baslik") or kimlik},
+                {"ad": "Açıklama", "eski": "", "yeni": (o.get("aciklama") or "(boş)")[:600]},
+                {"ad": "Etiketler", "eski": "", "yeni": etiket or "(yok)"},
                 {"ad": "Hedef", "eski": "", "yeni": "Komixi YouTube Shorts (herkese açık)"}]
     if kip == "zamanla":
         try:
@@ -807,7 +816,8 @@ async def klip_paylas(request: Request):
     aciklama = {"paylas": "Klip sıradaki uygun saatte (sessiz saatler ve günlük sınır korunarak) herkese açık Short olarak gider.",
                 "zamanla": "Klip seçtiğin saatten sonraki ilk turda herkese açık Short olarak gider (sessiz saat ve sınır korunur).",
                 "simdi": "Sessiz saat ve paylaşım aralığı beklenmez; günlük toplam Komixi sınırı yine korunur."}[kip]
-    aciklama += (" Önce bilgisayar klibi son kez denetler ve medya sunucusuna koyar; bilgisayar kapalıysa açılınca yapılır. "
+    aciklama += (" Gönderilecek olan tam bu video ve bu yazılardır; onaydan sonra klip ya da yazı değişirse paylaşılmaz."
+                 " Önce bilgisayar klibi son kez denetler ve medya sunucusuna koyar; bilgisayar kapalıysa açılınca yapılır. "
                  "Aynı klip ikinci kez gitmez. Komut süresi içinde işlenmezse kendiliğinden düşer.")
     if not m.ajan_acik():
         aciklama += " Şu an bilgisayar kapalı görünüyor."
@@ -816,6 +826,20 @@ async def klip_paylas(request: Request):
         aciklama=aciklama, satirlar=satirlar, dosya=yazma.dogrula.KOMUT, yamalar=None, komut=komut, eylem="komixi_paylas",
         ozet=f"Komixi {kip}: {o.get('baslik') or kimlik}"[:300], mesaj=f"komixi {kip}: {kimlik}"[:200], geri=_geri(kimlik),
         dugme={"paylas": "Paylaş", "zamanla": "Zamanla", "simdi": "Şimdi paylaş"}[kip])
+
+
+def metin_ozeti(metin: dict) -> str:
+    """tools/klip_sosyal.metin_ozeti'nin aynısı (panel kabı tools/ içermez): onay anında gösterilen başlık/açıklama/
+    etiketlerin özeti. Komut bu özeti taşır; iş akışı yalnız bu metinle onaylanmış klibi gönderir."""
+    kanon = {"baslik": metin.get("baslik", ""), "aciklama": metin.get("aciklama", ""),
+             "etiketler": list(metin.get("etiketler") or [])}
+    return hashlib.sha256(json.dumps(kanon, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def surum_tutuyor(o: dict | None, komut: dict) -> bool:
+    """Kütüphanedeki klip, komutun dondurduğu sürümle (video + metin) hâlâ aynı mı?"""
+    return (isinstance(o, dict) and o.get("imza") == komut.get("imza")
+            and metin_ozeti(o) == komut.get("metin_ozeti"))
 
 
 def komut_son(komut: dict, an: datetime) -> datetime:
@@ -832,8 +856,9 @@ def paylasim_onaylandi(p, komut: dict, kim: str, sonuc: dict) -> None:
     if komut.get("tur") != "komixi_paylas" or sonuc.get("durum") not in ("tamam", "bekliyor"):
         return
     o = p.komixi.oge(komut["oge"]) or {}
+    # Önizlemede dondurulan sürüm (kütüphanenin şimdiki imzası değil): bilgisayar bundan farklı klibi onaylamaz.
     p.komixi.is_ekle("paylas_hazirla", {"oge": komut["oge"], "goreli": o.get("goreli"), "komut": komut["id"],
-                                         "imza": o.get("imza")}, kim,
+                                         "imza": komut["imza"], "metin_ozeti": komut["metin_ozeti"]}, kim,
                      anahtar=f"paylas_hazirla:{komut['id']}")
 
 

@@ -1889,6 +1889,34 @@ def komixi_ayari(ayar: dict, simdi_mi: bool) -> dict:
     return a
 
 
+def komixi_surum_denetle(komut: dict, oge: dict) -> tuple[str, str] | None:
+    """Yalnız Cio'nun onayladığı sürüm gider: bilgisayar hazırlığı onayı bu komuta bağlar (``onay.panel_komut``),
+    metin özeti komutun dondurduğu özetle aynı olmalı; video özetinin yüklenen dosyayla aynılığını ``ks.bul`` denetler.
+    -> None (gönderilebilir) ya da (durum, ayrıntı)."""
+    onay = oge.get("onay") if isinstance(oge.get("onay"), dict) else {}
+    bagli = onay.get("panel_komut")
+    if bagli != komut["id"]:
+        if bagli:
+            return "atlandi", "Bu klip için daha yeni bir Paylaş komutu var; bu komut geçersiz sayıldı."
+        onay_an, komut_an = _iso_zaman(onay.get("zaman")), _iso_zaman(komut.get("olusturma"))
+        if onay_an and komut_an and onay_an >= komut_an:
+            return "atlandi", ("Klip onaydan sonra değişti (başka yoldan yeniden onaylandı); onaylanan sürüm bu değil. "
+                               "Panelde yeni hâlini görüp yeniden Paylaş'a bas.")
+        return "bekle", "Klip henüz paylaşıma hazır değil: bilgisayar onaylanan sürümü denetleyip yükleyince gönderilir."
+    if onay.get("metin_ozeti") != komut["metin_ozeti"]:
+        return "atlandi", ("Başlık/açıklama onaylanan sürümden farklı; paylaşılmadı. "
+                           "Panelde yazıyı kontrol edip yeniden Paylaş'a bas.")
+    return None
+
+
+def _iso_zaman(deger):
+    try:
+        z = datetime.fromisoformat(str(deger))
+    except ValueError:
+        return None
+    return z if z.tzinfo else z.replace(tzinfo=timezone.utc)
+
+
 def komixi_paylas(komut: dict, ayar: dict, veri: list, *, kayit_yolu, manifest_yolu, tum, ag, dry_run: bool,
                   simdi: datetime, hatalar: list | None = None, klip_yolu=None, cikti=print) -> tuple[str, str]:
     """Panelin Komixi "Paylaş / Zamanla / Şimdi paylaş" komutu: TEK klibi klip hesabına HERKESE AÇIK YouTube Short
@@ -1896,6 +1924,10 @@ def komixi_paylas(komut: dict, ayar: dict, veri: list, *, kayit_yolu, manifest_y
     -> (durum, ayrıntı); ``bekle`` = sessiz saat ya da sınır yüzünden bu tur gitmedi, sonraki turda yeniden denenir."""
     if not (ayar.get("klip") or {}).get("youtube", True):
         return "atlandi", "Komixi YouTube paylaşımı ayarlarda kapalı."
+    if not (komut.get("imza") and komut.get("metin_ozeti")):
+        # Onay anında hangi sürümün görüldüğü bilinmiyor: tahminle gönderilmez.
+        return "atlandi", ("Bu komut eski biçimde (onaylanan sürüm bilgisi yok); güvenlik için paylaşılmadı. "
+                           "Panelde klibi açıp yeniden Paylaş'a bas.")
     klip_yolu = pathlib.Path(klip_yolu) if klip_yolu else kayit_yolu.parent.parent / "data" / "klipler.json"
     manifest = ks.yukle(klip_yolu)
     oge = (manifest.get("ogeler") or {}).get(komut["oge"])
@@ -1907,6 +1939,9 @@ def komixi_paylas(komut: dict, ayar: dict, veri: list, *, kayit_yolu, manifest_y
         return "bekle", "Klip henüz paylaşıma hazır değil: bilgisayar onayı ve medya yüklemesini bitirince gönderilir."
     if video.get("youtube"):
         return "atlandi", "Bu klip YouTube'da zaten var: " + video["youtube"]
+    surum_red = komixi_surum_denetle(komut, oge)
+    if surum_red:
+        return surum_red
     if video["sure"] > SHORTS_AZAMI_SN:
         return "atlandi", f"Klip {video['sure']:.0f} sn; YouTube Shorts en çok {SHORTS_AZAMI_SN} sn olabilir."
     aday = ks.aday_uret(komut["oge"], oge)
