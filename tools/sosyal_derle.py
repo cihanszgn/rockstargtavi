@@ -207,6 +207,7 @@ def resmi_gorsel(veri, onbellek):
                 raise ValueError("Görsel çok büyük")
             with Image.open(io.BytesIO(ham)) as img:
                 onbellek[url] = img.convert("RGB")
+            onbellek[("sha", url)] = hashlib.sha256(ham).hexdigest()   # kart izi: çözülmüş piksel değil ham bayt
         except (OSError, ValueError, TimeoutError, Image.DecompressionBombError):
             onbellek[url] = None
     return onbellek[url]
@@ -214,21 +215,52 @@ def resmi_gorsel(veri, onbellek):
 
 # Kart izi: her kartın girdilerinin (haber verisi, görsel kaydı, boyut, dil, kart kodu, dil metinleri, oyun adları,
 # stiller, yazı tipleri) özeti kart dosyasının içine (PNG metin parçası / JPEG yorumu) yazılır. İz aynıysa kart
-# yeniden çizilmez: önceden her derleme ~2000 kartı baştan çiziyordu (sunucuda ~214 sn CPU, haber hattının
+# yeniden çizilmez: önceden her derleme ~3200 kartı baştan çiziyordu (sunucuda ~214 sn CPU, haber hattının
 # 240 sn sınırının %89'u; 2026-12-16 10:30 UTC çalışması bu yüzden zaman aşımına düştü). İz Pillow sürümünü
-# içermez: sunucu ve GitHub botu birbirinin aynı girdili kartını yeniden kodlamaz.
-KART_IZI_SURUM = "1"
+# içermez: sunucu ve GitHub botu birbirinin aynı girdili kartını yeniden kodlamaz. İz iki parçadır:
+# "<girdi özeti>:<görsel özeti>"; görsel özeti indirilen ham baytların sha256'sıdır ("yok": görsel kaydı yok,
+# "eksik": inmedi). Görsel geçici olarak inmezse girdisi aynı kart eski (görselli) hâliyle kalır.
+KART_IZI_SURUM = "2"
 KART_IZI_ANAHTAR = "ctrl-kart-izi"
-KART_IZI_KOD = ("tools/sosyal_derle.py", "tools/diller.py", "tools/oyun_adi.py", "data/diller.json", "data/oyunlar.json")
+KART_IZI_KOD = ("tools/diller.py", "tools/oyun_adi.py", "data/diller.json", "data/oyunlar.json")
+KART_KOD_KOKLERI = ("kartlar", "resmi_gorsel")   # kod_izi: bu tanımlar ve kullandıkları modül düzeyi adlar
+
+
+def kod_izi(kaynak: str) -> str:
+    """Kart çizimine giren kodun özeti: kartlar() ve resmi_gorsel() ile bunların (iç içe) kullandığı modül düzeyi
+    tanımların kaynak metni. Dosyanın başka yerindeki (site derleme, ana akış) değişiklik kartları yeniden çizdirmez."""
+    import ast
+    kaynak = kaynak.replace("\r\n", "\n")
+    agac = ast.parse(kaynak)
+    tanim: dict[str, list[ast.AST]] = {}
+    for dugum in agac.body:
+        if isinstance(dugum, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            adlar = [dugum.name]
+        elif isinstance(dugum, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+            hedefler = dugum.targets if isinstance(dugum, ast.Assign) else [dugum.target]
+            adlar = [n.id for h in hedefler for n in ast.walk(h) if isinstance(n, ast.Name)]
+        else:
+            continue
+        for ad in adlar:
+            tanim.setdefault(ad, []).append(dugum)
+    gorulen, sira = set(), list(KART_KOD_KOKLERI)
+    while sira:
+        ad = sira.pop()
+        if ad in gorulen or ad not in tanim:
+            continue
+        gorulen.add(ad)
+        for dugum in tanim[ad]:
+            sira.extend(n.id for n in ast.walk(dugum) if isinstance(n, ast.Name))
+    ozet = hashlib.sha256()
+    for ad in sorted(gorulen):
+        for dugum in tanim[ad]:
+            ozet.update(f"{ad}\0{ast.get_source_segment(kaynak, dugum)}\0".encode())
+    return ozet.hexdigest()
 
 
 def _dosya_izi(yol) -> str:
-    """Depo içindeki dosyanın içerik özeti (metinde satır sonu farkı yok sayılır); depo dışındaysa yalnız adı."""
+    """Dosyanın içerik özeti (depo dışındaki yazı tipleri dahil; metinde satır sonu farkı yok sayılır)."""
     yol = pathlib.Path(yol)
-    try:
-        yol.resolve().relative_to(KOK)
-    except ValueError:
-        return "sistem:" + yol.name
     try:
         ham = yol.read_bytes()
     except OSError:
@@ -262,14 +294,9 @@ def kartlar(veri: list[dict], sosyal=None, *, cikti=None) -> tuple[int, int]:
     stil_belgesi = klip_stil.yukle(yol=klip_stil.STILLER) if klip_stil.STILLER.exists() else {}   # tek yol: klip_stil.STILLER
     ig_tipler = stil_belgesi.get('instagram', {})
     resimler = {}
-    durum = {"eksik": False}
 
     def foto_al(gkayit):
-        """resmi_gorsel; HTTPS görseli inmezse kart izine işaret koyar (kalıcı görselsiz kart olmasın)."""
-        foto = resmi_gorsel(gkayit, resimler)
-        if foto is None and isinstance(gkayit, dict) and str(gkayit.get("url", "")).startswith("https://"):
-            durum["eksik"] = True
-        return foto
+        return resmi_gorsel(gkayit, resimler)
 
     def font(tur: str, boy: int):
         anahtar = (kart_dili, instagram, tur, boy)
@@ -671,6 +698,7 @@ def kartlar(veri: list[dict], sosyal=None, *, cikti=None) -> tuple[int, int]:
         return kart_kok / pathlib.Path(kart_ad(oid, dil, tip)).name
     # Bütün kartlarda ortak girdiler: kart kodu, dil metinleri, oyun adları, şablonlar, stiller, yazı tipleri.
     ortak = hashlib.sha256(KART_IZI_SURUM.encode())
+    ortak.update(kod_izi(pathlib.Path(__file__).read_text(encoding="utf-8")).encode())
     for ad in KART_IZI_KOD:
         ortak.update(_dosya_izi(KOK / ad).encode())
     ortak.update(json.dumps([SABLON, stil_belgesi], sort_keys=True, ensure_ascii=False, default=str).encode())
@@ -685,21 +713,38 @@ def kartlar(veri: list[dict], sosyal=None, *, cikti=None) -> tuple[int, int]:
         ortak.update(next((_dosya_izi(a) for a in adaylar if pathlib.Path(a).exists()), "yok").encode())
     ortak_iz = ortak.hexdigest()
 
-    def kart_izi(x, dil, W, H, ozetli):
-        gkayit = x.get("gorsel") or haber_gorseli(x)
-        girdi = json.dumps([ortak_iz, dil, W, H, ozetli, x, gkayit], sort_keys=True, ensure_ascii=False, default=str)
-        return f"{KART_IZI_ANAHTAR}:{hashlib.sha256(girdi.encode()).hexdigest()}"
+    gorsel_izleri: dict = {}
+
+    def gorsel_izi(gkayit):
+        """Kartın kullanacağı görselin içerik özeti: ham baytların sha256'sı, 'yok' ya da 'eksik' (inmedi)."""
+        if not isinstance(gkayit, dict) or not str(gkayit.get("url", "")).startswith("https://"):
+            return "yok"
+        url = gkayit["url"]
+        if url not in gorsel_izleri:
+            foto = foto_al(gkayit)
+            if foto is None:
+                gorsel_izleri[url] = "eksik"
+            else:   # resmi_gorsel değiştirilmişse (testler) ham bayt yoktur: piksellerin özeti
+                gorsel_izleri[url] = resimler.get(("sha", url)) or hashlib.sha256(
+                    f"{foto.mode}{foto.size}".encode() + foto.tobytes()).hexdigest()
+        return gorsel_izleri[url]
 
     def ciz_kaydet(x, dil, W, H, ozetli, yol, tip):
-        """İzi dosyadakiyle aynıysa çizmez; görseli inmeyen kart '-eksik' izi alır ve sonraki derlemede yeniden denenir."""
-        iz = kart_izi(x, dil, W, H, ozetli)
-        if kart_izi_oku(yol) == iz:
+        """İzi dosyadakiyle aynıysa çizmez. Görseli bu derlemede inmeyen kart, girdisi aynıysa eski hâliyle kalır;
+        görsel inince (özeti değişince) yeniden çizilir."""
+        gkayit = (x.get("gorsel") or haber_gorseli(x)) if ozetli else None   # yalnız dikey (IG) kart görsel kullanır
+        girdi = json.dumps([ortak_iz, dil, W, H, ozetli, x, gkayit], sort_keys=True, ensure_ascii=False, default=str)
+        girdi_iz = f"{KART_IZI_ANAHTAR}:{hashlib.sha256(girdi.encode()).hexdigest()}:"
+        giz = gorsel_izi(gkayit) if ozetli else "yok"
+        eski = kart_izi_oku(yol)
+        if eski == girdi_iz + giz or (giz == "eksik" and eski is not None and eski.startswith(girdi_iz)):
             return 0
-        durum["eksik"] = False
-        img = kart(x, dil, W, H, ozetli)
-        return kaydet(img, yol, tip, iz + ("-eksik" if durum["eksik"] else ""))
+        return kaydet(kart(x, dil, W, H, ozetli), yol, tip, girdi_iz + giz)
 
     gerekli, yeni = set(), 0
+    # Sosyal (arşiv vb.) adayı haberle aynı kimliği taşıyabilir: aynı IG dosyasını iki döngü sırayla ezip her
+    # derlemede iki kez çizmesin; son sözü önceden olduğu gibi sosyal kartı söyler.
+    sosyal_ig = {kart_yolu(x["id"], dil, "ig") for x in sosyal or [] if x.get("sosyal_tur") != "haber" for dil in x["diller"]}
     if cikti is None:
         yeni += kaydet(marka_karti(), KOK / "og.png", "og")
     for x in veri:
@@ -711,7 +756,7 @@ def kartlar(veri: list[dict], sosyal=None, *, cikti=None) -> tuple[int, int]:
             if yas <= IG_SAKLA:  # IG kartı her dilde üretilir; hesap anahtarı sonradan eklense de hazır olsun
                 yol = kart_yolu(x["id"], dil, "ig")
                 gerekli.add(yol.name)
-                if yas <= IG_GUN or yol.exists():
+                if (yas <= IG_GUN or yol.exists()) and yol not in sosyal_ig:
                     yeni += ciz_kaydet(x, dil, 1080, 1350, True, yol, "ig")
     for x in sosyal or []:
         if x.get("sosyal_tur") == "haber":

@@ -2,6 +2,7 @@ import copy
 import io
 import json
 import pathlib
+import re
 import sys
 import tempfile
 import unittest
@@ -129,6 +130,20 @@ class KartTests(unittest.TestCase):
             self.assertNotEqual(fotosuz, ig.read_bytes())
             self.assertEqual(self._derle([haber], hedef, foto=True), 0)
 
+    def test_arsiv_adayi_ile_ayni_ig_karti_her_derlemede_iki_kez_cizilmez(self):
+        from datetime import timedelta
+        haber = self._haber()
+        haber["tarih"] = (date.today() - timedelta(days=6)).isoformat()   # IG_GUN < yaş <= IG_SAKLA
+        arsiv = copy.deepcopy(haber)
+        arsiv["sosyal_tur"] = "arsiv"
+        with tempfile.TemporaryDirectory() as t:
+            hedef = pathlib.Path(t)
+            self._derle([haber], hedef, sosyal=[arsiv])
+            ig = hedef / pathlib.Path(sd.kart_ad(haber["id"], "tr", "ig")).name
+            ilk = ig.read_bytes()
+            self.assertEqual(self._derle([haber], hedef, sosyal=[arsiv]), 0, "aynı dosyayı iki döngü sırayla ezmemeli")
+            self.assertEqual(ilk, ig.read_bytes(), "son sözü yine sosyal (arşiv) kartı söyler")
+
     def test_stil_degisince_kartlar_yeniden_cizilir(self):
         import klip_stil
         haber = self._haber()
@@ -140,6 +155,92 @@ class KartTests(unittest.TestCase):
             degisik["instagram"] = {"genis": "anton"}
             with patch.object(klip_stil, "yukle", lambda **kw: degisik):
                 self.assertGreater(self._derle([haber], hedef), 0, "stil değişince kartlar yeniden çizilmeli")
+
+    def _indir(self, hedef, haber, yanit):
+        """Gerçek resmi_gorsel ile derler; urlopen bayt (ya da hata) döndürür. Çizilen tuval sayısını verir."""
+        from PIL import ImageDraw
+        gercek, sayac = ImageDraw.Draw, []
+
+        class Yanit(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        def ac(*a, **k):
+            if isinstance(yanit, Exception):
+                raise yanit
+            return Yanit(yanit)
+
+        def say(*a, **k):
+            sayac.append(1)
+            return gercek(*a, **k)
+        with patch.object(sd, "DILLER", ["tr", "en"]), patch.object(sd.urllib.request, "urlopen", ac), \
+                patch.object(ImageDraw, "Draw", say):
+            sd.kartlar([haber], None, cikti=hedef)
+        return len(sayac)
+
+    @staticmethod
+    def _png(renk):
+        from PIL import Image
+        b = io.BytesIO()
+        Image.new("RGB", (640, 360), renk).save(b, "PNG")
+        return b.getvalue()
+
+    def test_ayni_adreste_gorsel_baytlari_degisince_ig_karti_yeniden_cizilir(self):
+        haber = self._haber()
+        with tempfile.TemporaryDirectory() as t:
+            hedef = pathlib.Path(t)
+            self._indir(hedef, haber, self._png((200, 40, 40)))
+            once = {p.name: p.read_bytes() for p in hedef.iterdir()}
+            self.assertEqual(self._indir(hedef, haber, self._png((200, 40, 40))), 0, "aynı görsel: çizim yok")
+            self.assertGreater(self._indir(hedef, haber, self._png((40, 40, 200))), 0, "aynı adreste yeni görsel")
+            sonra = {p.name: p.read_bytes() for p in hedef.iterdir()}
+            ig = pathlib.Path(sd.kart_ad(haber["id"], "tr", "ig")).name
+            og = pathlib.Path(sd.kart_ad(haber["id"], "tr", "og")).name
+            self.assertNotEqual(once[ig], sonra[ig], "IG kartı yeni görseli taşımalı")
+            self.assertEqual(once[og], sonra[og], "görsel kullanmayan og kartı yeniden yazılmamalı")
+
+    def test_gecici_indirme_hatasi_gorselli_karti_bozmaz(self):
+        haber = self._haber()
+        with tempfile.TemporaryDirectory() as t:
+            hedef = pathlib.Path(t)
+            self._indir(hedef, haber, self._png((200, 40, 40)))
+            once = {p.name: p.read_bytes() for p in hedef.iterdir()}
+            self.assertEqual(self._indir(hedef, haber, OSError("ağ yok")), 0, "inmeyen görsel eski kartı ezmemeli")
+            self.assertEqual(once, {p.name: p.read_bytes() for p in hedef.iterdir()})
+
+    def test_secilen_dis_yazi_tipinin_icerigi_degisince_kartlar_yeniden_cizilir(self):
+        import klip_stil
+        haber = self._haber()
+        belge = copy.deepcopy(klip_stil.yukle(yol=klip_stil.STILLER))
+        belge["instagram"] = {"genis": "dis"}
+        yazi = KOK / "tools" / "yazi"
+        with tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as d:
+            hedef, dis = pathlib.Path(t), pathlib.Path(d) / "panel-yazi.ttf"
+            dis.write_bytes((yazi / sd.YAZI_DOSYA["genis"]).read_bytes())
+            with patch.object(klip_stil, "yukle", lambda **kw: belge), \
+                    patch.object(klip_stil, "yazi_tipi_yolu", lambda *a, **k: str(dis)):
+                self._derle([haber], hedef)
+                self.assertEqual(self._derle([haber], hedef), 0)
+                dis.write_bytes((yazi / sd.YAZI_DOSYA["duz"]).read_bytes())   # aynı adda başka yazı tipi
+                self.assertGreater(self._derle([haber], hedef), 0, "değişen dış yazı tipi kartları geçersiz kılmalı")
+
+    def test_kod_izi_yalniz_kart_ciziminin_kullandigi_kodu_kapsar(self):
+        kaynak = (KOK / "tools" / "sosyal_derle.py").read_text(encoding="utf-8")
+        iz = sd.kod_izi(kaynak)
+        self.assertEqual(iz, sd.kod_izi(kaynak.replace("\n", "\r\n")), "satır sonu farkı izi değiştirmemeli")
+        self.assertEqual(iz, sd.kod_izi(kaynak + "\n\ndef baska_is():\n    return 1\n"), "kartlara değmeyen kod")
+        ana = kaynak.replace("def main(argv=None) -> None:\n", "def main(argv=None) -> None:\n    pass\n", 1)
+        self.assertNotEqual(ana, kaynak)
+        self.assertEqual(iz, sd.kod_izi(ana), "site/ana akış değişikliği kartları yeniden çizdirmemeli")
+        sar = kaynak.replace("def metni_sar(", "def metni_sar(*_, **__):\n    pass\n\n\ndef _eski_metni_sar(", 1)
+        self.assertNotEqual(sar, kaynak)
+        self.assertNotEqual(iz, sd.kod_izi(sar), "kartlar() içinden çağrılan yardımcı değişince iz değişmeli")
+        zemin = re.sub(r"^ZEMIN, YUZEY, CIZGI = \(11, 19, 34\)", "ZEMIN, YUZEY, CIZGI = (1, 2, 3)", kaynak, count=1, flags=re.M)
+        self.assertNotEqual(zemin, kaynak)
+        self.assertNotEqual(iz, sd.kod_izi(zemin), "kartların kullandığı sabit değişince iz değişmeli")
 
     def test_eski_haber_ig_karti_uretilmez(self):
         haber = copy.deepcopy(json.loads((KOK / "data" / "icerik.json").read_text(encoding="utf-8"))[0])
