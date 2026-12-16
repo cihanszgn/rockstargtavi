@@ -89,6 +89,9 @@ class Depo:
                 else:
                     self._git("fetch", "--depth", "1", "--no-tags", "origin", self.dal)
                     self._git("reset", "--hard", "-q", "FETCH_HEAD")
+                    # SEYREK sonradan genişlerse eski kopya yeni yolları hiç almaz; listeyi her turda eşitle.
+                    if self._git("sparse-checkout", "list").split() != SEYREK:
+                        self._git("sparse-checkout", "set", "--no-cone", *SEYREK)
                 bilgi = self._git("log", "-1", "--format=%H %cI").split()
                 self.durum.sha = bilgi[0]
                 self.durum.commit_zaman = datetime.fromisoformat(bilgi[1])
