@@ -43,7 +43,9 @@ YEDEK_SAYISI = 30
 CIKAR_ZAMAN_ASIMI = 3 * 3600
 BITTI_SURESI = 600
 CIKAR_KOMUTU: list[str] | None = None   # yalnız test: gerçek yayin_klip.py yerine sahte komut
-_YAZIM_KILIDI = threading.Lock()
+# Okuma da bu kilidi alır: Windows'ta os.replace sürerken açılan dosya "Permission denied" verir, açık tutulan dosya da
+# os.replace'i reddeder. Aynı süreçteki okuyucu ve yazıcı böylece hiç çakışmaz. (RLock: kilit içinden okuma kilitlenmez.)
+_YAZIM_KILIDI = threading.RLock()
 
 
 # ---------------------------------------------------------------- yollar
@@ -177,7 +179,8 @@ def dosyayi_guncelle(degistir) -> object:
 
 def dosyayi_oku() -> dict:
     try:
-        veri = json.loads(ayar_dosyasi().read_text(encoding="utf-8"))
+        with _YAZIM_KILIDI:
+            veri = json.loads(ayar_dosyasi().read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:
         raise Hata(f"Ayar dosyası okunamadı: {e}") from e
     if not isinstance(veri, dict):

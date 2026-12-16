@@ -455,6 +455,31 @@ class GuvenliYazim(AyarTemel):
         self.assertEqual(hatalar, [])
         self.assertEqual(len(self.veri()["yayincilar"]), 2 + 6)
 
+    def test_okuyucu_dosya_degistirilirken_beklemeli_yarim_aradan_okumamali(self):
+        """Kök neden (Windows): yazıcı os.replace yaparken kilitsiz okuyucu dosyayı açarsa 'Permission denied' alır
+        ve önizleme/ekleme yanlış hatayla reddedilir; okuyucu açık tutarsa yazıcının os.replace'i reddedilir.
+        Okuyucu yazım kilidini beklemeli ve yazım bitince yeni içeriği görmeli."""
+        icinde, birak = threading.Event(), threading.Event()
+        gercek = kyc._degistir_dosya
+
+        def yavas(gecici, yol):          # yazıcıyı tam değiştirme anında durdur
+            icinde.set()
+            birak.wait(10)
+            gercek(gecici, yol)
+        sonuc = {}
+        with mock.patch.object(kyc, "_degistir_dosya", yavas):
+            y = threading.Thread(target=self.ekle_kick_hazir)
+            y.start()
+            self.assertTrue(icinde.wait(10))
+            o = threading.Thread(target=lambda: sonuc.setdefault("veri", kyc.dosyayi_oku()))
+            o.start()
+            o.join(0.3)
+            self.assertTrue(o.is_alive(), "okuyucu, yazım sürerken dosyayı okudu")
+            birak.set()
+            y.join(10)
+            o.join(10)
+        self.assertIn("Yeni", [r["ad"] for r in sonuc["veri"]["yayincilar"]])
+
     def _yaz(self, i, hatalar):
         try:
             o = kyc.onizle({"kick": f"kanal{i}"}, self.on)
