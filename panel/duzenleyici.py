@@ -85,7 +85,8 @@ def hazirla(p, tur, q):
             # Kaynak değiştiyse eski elle yazıyı görünür tut; yeni kaynakla onay yeniden gerekir.
             yazilar = K.yazilar(kaynak)
             for yol, deger in yazilar.items():
-                a.append(alan(yol, f"Sahne {int(yol.split('/')[0]) + 1} · {yol.split('/')[-1]}", (once or {}).get("yazilar", {}).get(yol, deger), "textarea"))
+                etiket = K.yazi_etiketi(yol) or f"Sahne {int(yol.split('/')[0]) + 1} · Diğer yazı"   # yeni anahtar testte yakalanır
+                a.append(alan(yol, etiket, (once or {}).get("yazilar", {}).get(yol, deger), "textarea"))
             ek["kaynak"] = kaynak
             ek["kaynak_ozeti"] = K.ozet(kaynak)
             ek["kaynak_degisti"] = bool(once and once["kaynak"] != ek["kaynak_ozeti"])

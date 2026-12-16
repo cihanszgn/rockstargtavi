@@ -84,6 +84,39 @@ def yazilar(senaryo):
     return sonuc
 
 
+# Video yazısı düzenleyicisinde görünen etiketler; form alanı adı (kayıt anahtarı) senaryo yolu olarak kalır.
+_TEK_ETIKET = {
+    "anlatim": "Anlatım",
+    "alt_kart/baslik": "Alt kart başlığı", "alt_kart/alt": "Alt kart alt yazısı",
+    "veri/baslik": "Başlık", "veri/ust_etiket": "Üst etiket", "veri/cagri": "Çağrı yazısı",
+    "veri/alt": "Alt yazı", "veri/not": "Not", "veri/ad": "Kaynak adı", "veri/alinti": "Alıntı",
+    "veri/etiket": "Etiket", "veri/tarih": "Tarih", "veri/durum": "Durum", "veri/bitis": "Bitiş",
+}
+_LISTE_ETIKET = {"vurgu": "Vurgu", "tuslar": "Başlık tuşu", "platformlar": "Platform", "magazalar": "Mağaza"}
+_TETIK = "anlatımda göründüğü kelime"
+_OGE_ETIKET = {
+    "maddeler": ("Madde", {"metin": " metni", "tetik": " · " + _TETIK}),
+    "sayilar": ("Sayı", {"deger": " değeri", "etiket": " etiketi", "tetik": " · " + _TETIK}),
+    "satirlar": ("Satır", {"ad": " adı", "eski": " eski değeri", "yeni": " yeni değeri", "tetik": " · " + _TETIK}),
+}
+
+
+def yazi_etiketi(yol):
+    """'1/veri/maddeler/0/metin' -> 'Sahne 2 · Madde 1 metni'; tanınmayan alan için None."""
+    sahne, _, geri = str(yol).partition("/")
+    if not sahne.isdigit():
+        return None
+    p = geri.split("/")
+    ad = _TEK_ETIKET.get(geri)
+    if ad is None and len(p) == 3 and p[0] == "veri" and p[1] in _LISTE_ETIKET and p[2].isdigit():
+        ad = f"{_LISTE_ETIKET[p[1]]} {int(p[2]) + 1}"
+    if ad is None and len(p) == 4 and p[0] == "veri" and p[1] in _OGE_ETIKET and p[2].isdigit():
+        tekil, alanlar = _OGE_ETIKET[p[1]]
+        if p[3] in alanlar:
+            ad = f"{tekil} {int(p[2]) + 1}{alanlar[p[3]]}"
+    return f"Sahne {int(sahne) + 1} · {ad}" if ad else None
+
+
 def senaryoyu_uygula(senaryo, elle):
     if not elle:
         return senaryo
