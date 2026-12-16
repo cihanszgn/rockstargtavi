@@ -1,13 +1,16 @@
 """İçerik düzenleyicileri; bütün kaydetmeler ortak önizleme/yazıcı yolundan geçer."""
 import copy
+import base64
+import hashlib
+from pathlib import PurePosixPath
 
 from starlette.responses import RedirectResponse
 from starlette.routing import Route
 
-from . import app as A, yazma as Y, icerik_kurallari as K
+from . import app as A, yazma as Y, icerik_kurallari as K, dogrula, font_kurallari
 
 ADLAR = {"yayincilar": "Yayıncılar", "modeller-haber": "Haber modelleri", "modeller-klip": "Klip modelleri",
-         "haber": "Haber yazıları", "senaryo": "Video yazıları"}
+         "haber": "Haber yazıları", "senaryo": "Video yazıları", "tipografi": "Instagram yazı tipleri", "font": "Yazı tipi ekle"}
 
 
 def alan(ad, etiket, deger="", tur="text", secenekler=None):
@@ -15,12 +18,18 @@ def alan(ad, etiket, deger="", tur="text", secenekler=None):
 
 
 def hazirla(p, tur, q):
-    dosya = K.YAYINCI if tur == "yayincilar" else K.MODEL if tur.startswith("modeller-") else K.METIN
+    dosya = dogrula.STIL if tur in ('tipografi', 'font') else K.YAYINCI if tur == "yayincilar" else K.MODEL if tur.startswith("modeller-") else K.METIN
     b = Y._belge(p, dosya)
     if b is None:
         raise ValueError("Dosya okunamadı; sayfayı yenileyin.")
     a, secimler, ek = [], [], {}
-    if tur == "yayincilar":
+    if tur == 'font':
+        a = [alan('ad', 'Yazı tipi adı'), alan('lisans', 'Lisans notu ve kaynağı', tur='textarea')]
+    elif tur == 'tipografi':
+        secenekler = [('', 'Mevcut görünüm'), *[(t['kimlik'], t.get('ad', t['kimlik'])) for t in b['yazi_tipleri']]]
+        for k, ad in (('genis', 'Başlık'), ('duz', 'Özet'), ('yari', 'Etiket ve alt bilgi')):
+            a.append(alan(k, ad, b.get('instagram', {}).get(k, ''), 'select', secenekler))
+    elif tur == "yayincilar":
         kanal = str(q.get("oge", ""))
         y = next((x for x in b["yayincilar"] if x["kanal"] == kanal), None)
         secimler = [(x["kanal"], x["ad"]) for x in b["yayincilar"]] + [("yeni", "Yeni yayıncı")]
@@ -100,7 +109,28 @@ async def duzenle(request):
         if form.get("taban") != K.ozet(b):
             raise ValueError("İçerik siz düzenlerken değişti; sayfayı yenileyip yeniden deneyin.")
         yeni = copy.deepcopy(b)
-        if tur == "yayincilar":
+        if tur == 'font':
+            f = form.get('font_dosya')
+            ad = str(getattr(f, 'filename', '') or '')
+            if not ad or '/' in ad or '\\' in ad or ':' in ad or ad in ('.', '..'):
+                raise ValueError('Yazı tipi dosya adı geçersiz.')
+            ham = await f.read(font_kurallari.EN_COK_FONT + 1)
+            if len(ham) > font_kurallari.EN_COK_FONT:
+                raise ValueError('Yazı tipi en çok 512 KB olabilir.')
+            t = {'kimlik': 'ek-' + hashlib.sha256(ham).hexdigest()[:16], 'ad': str(form.get('ad', '')).strip(),
+                 'lisans': str(form.get('lisans', '')).strip(), 'acik_depo': form.get('acik_depo') == '1',
+                 'uzanti': PurePosixPath(ad).suffix.lower(), 'veri': base64.b64encode(ham).decode()}
+            hatalar = font_kurallari.font_dogrula(t)
+            if hatalar:
+                raise ValueError(hatalar[0])
+            if any(x['kimlik'] == t['kimlik'] for x in b['yazi_tipleri']):
+                raise ValueError('Bu yazı tipi zaten eklenmiş.')
+            yeni['yazi_tipleri'].append(t)
+            yol = ['yazi_tipleri']
+        elif tur == 'tipografi':
+            yeni['instagram'] = {k: str(form[k]) for k in ('genis', 'duz', 'yari') if form.get(k)}
+            yol = ['instagram']
+        elif tur == "yayincilar":
             y = copy.deepcopy(ek["yayinci"] or {"platform": "kick"})
             y.update({k: str(form.get(k, "")).strip() for k in ("ad", "kisa_ad", "kanal")})
             y["etkin"] = form.get("etkin") == "1"
@@ -135,9 +165,12 @@ async def duzenle(request):
             yama["eski"] = eski_deger[yol[-1]]
         if yol[-1] in yeni_deger:
             yama["yeni"] = yeni_deger[yol[-1]]
+        yamalar = [yama]
+        if tur in ('font', 'tipografi'):
+            yamalar.append({'yol': ['surum'], 'eski': b['surum'], 'yeni': b['surum'] + 1})
         return Y._onizleme_sayfasi(request, baslik="Yazıyı denetle" if tur in ("haber", "senaryo") else "Değişikliği denetle",
             aciklama="Kaydetmeden önce değişikliği denetleyin. Sonra geçmişten geri alabilirsiniz.", satirlar=[], dosya=dosya,
-            yamalar=[yama], komut=None, eylem="duzenleyici", ozet=ADLAR[tur], mesaj=f"Panel: {ADLAR[tur]} düzenlendi",
+            yamalar=yamalar, komut=None, eylem="duzenleyici", ozet=ADLAR[tur], mesaj=f"Panel: {ADLAR[tur]} düzenlendi",
             geri=f"/duzenleyiciler/{tur}", dugme="Kaydet")
     except (ValueError, KeyError, OSError) as e:
         return A.sayfa(request, "hata.html", {"baslik": "Kaydedilmedi", "mesaj": str(e)}, 400)

@@ -217,12 +217,18 @@ def kartlar(veri: list[dict], sosyal=None, *, cikti=None) -> tuple[int, int]:
 
     onbellek: dict = {}
     kart_dili = 'tr'
+    instagram = False
+    import klip_stil
+    stil_belgesi = klip_stil.yukle(yol=KOK / 'otomasyon/stiller.json') if (KOK / 'otomasyon/stiller.json').exists() else {}
+    ig_tipler = stil_belgesi.get('instagram', {})
     resimler = {}
 
     def font(tur: str, boy: int):
-        anahtar = (kart_dili, tur, boy)
+        anahtar = (kart_dili, instagram, tur, boy)
         if anahtar not in onbellek:
             adaylar = [str(KOK / "tools" / "yazi" / YAZI_DOSYA[tur])] + YEDEK_YAZI[tur]
+            if instagram and tur in ig_tipler:
+                adaylar = [klip_stil.yazi_tipi_yolu(ig_tipler[tur], stil_belgesi)]
             if kart_dili == 'zh':
                 ad = 'NotoSansSC-Regular.otf' if tur == 'duz' else 'NotoSansSC-Bold.otf'
                 adaylar = [str(pathlib.Path(__file__).resolve().parent / 'yazi' / ad)]
@@ -365,7 +371,8 @@ def kartlar(veri: list[dict], sosyal=None, *, cikti=None) -> tuple[int, int]:
 
         Başlıkta oyun adı ve sayılar sarı, gerisi beyazdır. Görsel alta doğru siyaha erir; yazı görselin
         üstüne binmez. Logo şeridi ve sağ üstteki sarı ışık şeritleri her paylaşımda aynıdır."""
-        nonlocal kart_dili
+        nonlocal kart_dili, instagram
+        instagram = True
         kart_dili = dil
         t, m = x["diller"][dil], M[dil]
         # Kart tek başına okunur: başlıkta oyun adı yoksa öne eklenir (site başlığı değişmez).
@@ -474,10 +481,11 @@ def kartlar(veri: list[dict], sosyal=None, *, cikti=None) -> tuple[int, int]:
         return img
 
     def kart(x, dil, W, H, ozetli):
-        nonlocal kart_dili
+        nonlocal kart_dili, instagram
         if ozetli:
             return dikey_kart(x, dil, W, H)
         kart_dili = dil
+        instagram = False
         t, m = x["diller"][dil], M[dil]
         img = Image.new("RGB", (W, H), ZEMIN)
         c = ImageDraw.Draw(img)

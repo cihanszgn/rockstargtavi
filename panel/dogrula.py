@@ -48,6 +48,7 @@ KOMIXI_KIPLERI = ("paylas", "zamanla", "simdi")
 KOMIXI_KOMUT_SURESI = timedelta(days=8)
 EN_COK_YAMA = 80
 EN_COK_ISTEK_BAYT = 256 * 1024
+EN_COK_STIL_ISTEK_BAYT = 4 * 1024 * 1024
 KOMUT_SURESI = timedelta(hours=6)
 
 # Düzenlenebilir ayar alanları: (yol, tür, en_az, en_çok). Etiket ve açıklama settings_tr'den gelir.
@@ -459,7 +460,7 @@ def stiller_dogrula(b) -> list[str]:
     return _stil(b)
 
 
-STIL_YOLLARI = {("stiller",), ("varsayilan",), ("surum",)}
+STIL_YOLLARI = {("stiller",), ("varsayilan",), ("surum",), ("yazi_tipleri",), ("instagram",)}
 SEMA = {AYAR: ayar_dogrula, KAYNAK: kaynaklar_dogrula, OZEL: ozel_dogrula, KOMUT: komutlar_dogrula, STIL: stiller_dogrula}
 SEMA.update({ik.METIN: ik.metinler_dogrula, ik.MODEL: ik.modeller_dogrula, ik.YAYINCI: ik.yayincilar_dogrula})
 BOS_BELGE = {OZEL: {"surum": 1, "_aciklama": "Panelin sıra düzeltmeleri (iptal, erteleme, öncelik, metin). "
@@ -505,6 +506,9 @@ def istek_dogrula(istek, an: datetime | None = None) -> None:
         raise Hata("İstek kimliği geçersiz.")
     if istek.get("dosya") not in DOSYALAR:
         raise Hata("Bu dosyaya yazma izni yok.")
+    sinir = EN_COK_STIL_ISTEK_BAYT if istek['dosya'] == STIL else EN_COK_ISTEK_BAYT
+    if len(json.dumps(istek, ensure_ascii=False).encode('utf-8')) > sinir:
+        raise Hata("İstek çok büyük.")
     son = zaman(istek.get("son"))
     if not son or son < an:
         raise Hata("İsteğin süresi dolmuş.")

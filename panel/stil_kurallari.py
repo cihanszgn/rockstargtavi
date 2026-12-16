@@ -6,6 +6,7 @@ kullanır; böylece panelin kabul ettiği her stil dosyası render kodunda da ge
 from __future__ import annotations
 
 import re
+from .font_kurallari import EN_COK_TOPLAM, font_dogrula
 
 RENK = re.compile(r'^#[0-9A-Fa-f]{6}$')
 KIMLIK = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$')
@@ -24,18 +25,29 @@ def dogrula(belge) -> list[str]:
     if not isinstance(tipler, list) or not tipler:
         return h + ['yazi_tipleri boş']
     tip_ad = set()
+    toplam = 0
     for t in tipler:
         if not isinstance(t, dict) or not KIMLIK.match(str(t.get('kimlik', ''))):
             h.append('yazı tipi kimliği geçersiz')
             continue
         if not str(t.get('lisans') or '').strip():
             h.append(f"{t['kimlik']}: lisans yazılmamış")
-        if not (t.get('dosya') or t.get('sistem')):
+        if 'veri' in t:
+            h += font_dogrula(t)
+            toplam += len(str(t['veri'])) * 3 // 4
+        if not (t.get('dosya') or t.get('sistem') or t.get('veri')):
             h.append(f"{t['kimlik']}: dosya ya da sistem adı yok")
         dosya = str(t.get('dosya') or '')
         if dosya and ('..' in dosya or dosya.startswith(('/', '\\')) or ':' in dosya):
             h.append(f"{t['kimlik']}: dosya yolu depo içinde olmalı")
+        if t['kimlik'] in tip_ad:
+            h.append('Yazı tipi kimliği tekrarlanamaz.')
         tip_ad.add(t['kimlik'])
+    if toplam > EN_COK_TOPLAM:
+        h.append('Eklenen yazı tipleri toplam en çok 1 MB olabilir.')
+    ig = belge.get('instagram', {})
+    if not isinstance(ig, dict) or set(ig) - {'genis', 'yari', 'duz', 'dar'} or any(v not in tip_ad for v in ig.values()):
+        h.append('Instagram yazı tipi listede yok.')
     stiller = belge.get('stiller')
     if not isinstance(stiller, list) or not stiller or len(stiller) > AZAMI_STIL:
         return h + [f'stiller 1–{AZAMI_STIL} öğe olmalı']

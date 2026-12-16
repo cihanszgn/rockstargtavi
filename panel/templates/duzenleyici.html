@@ -10,18 +10,20 @@
 {% else %}
 <p><a href="/duzenleyiciler">Tüm düzenleyiciler</a> · <a href="/gecmis">Değişiklik geçmişi</a></p>
 {{ geri_al(geri, istek.state.csrf, "/duzenleyiciler/" ~ tur) }}
-<form method="get" class="blok ayar-formu">
+{% if secimler %}<form method="get" class="blok ayar-formu">
 <label for="secim">{{ 'Görev' if tur.startswith('modeller-') else 'İçerik' }}</label>
 <select id="secim" name="{{ 'rol' if tur.startswith('modeller-') else 'oge' }}">
 {% for id, ad in secimler %}<option value="{{ id }}"{% if id == ek.get('oge', ek.get('rol')) %} selected{% endif %}>{{ ad }}</option>{% endfor %}</select>
 {% if tur == 'haber' %}<label for="dil">Dil</label><select id="dil" name="dil">{% for d in ('tr','en','fr','es','de','nl','zh') %}<option value="{{ d }}"{% if d == ek.dil %} selected{% endif %}>{{ d }}</option>{% endfor %}</select>{% endif %}
-<button type="submit" class="dugme">Aç</button></form>
+<button type="submit" class="dugme">Aç</button></form>{% endif %}
 {% if tur in ('haber','senaryo') %}<p class="ipucu">Elle yazdığın metin otomatik çalışmada korunur. Haber 2–4 paragraf ve 80–300 kelime olmalı; Çince 160–600 karakter.</p>{% endif %}
 {% if tur.startswith('modeller-') %}<p class="ipucu">Seçim yapmazsan mevcut ayar korunur. Listede yalnız bu hattın desteklediği izinli büyük modeller var. Bu form model çalıştırmaz.</p>{% endif %}
 {% if ek.kaynak_degisti %}<p class="uyari">Otomatik senaryo değişmiş. Eski elle yazdığın metni yeni senaryoyla karşılaştırıp yeniden onayla.</p>{% endif %}
-<form method="post" action="/duzenleyiciler/{{ tur }}" class="blok ayar-formu">
+{% if tur == 'font' %}<p class="uyari">Bu depo herkese açık. Eklediğin yazı tipi dosyasını herkes indirebilir. Yalnız yeniden dağıtımına izin verilen dosyaları ekle.</p>{% endif %}
+<form method="post" action="/duzenleyiciler/{{ tur }}" class="blok ayar-formu"{% if tur == 'font' %} enctype="multipart/form-data"{% endif %}>
 <input type="hidden" name="csrf" value="{{ istek.state.csrf }}"><input type="hidden" name="taban" value="{{ taban }}">
 {% for k in ('oge','dil','rol','kaynak_ozeti') %}{% if k in ek %}<input type="hidden" name="{{ k }}" value="{{ ek[k] }}">{% endif %}{% endfor %}
+{% if tur == 'font' %}<label>Yazı tipi dosyası (en çok 512 KB)<input type="file" name="font_dosya" accept=".ttf,.otf,.woff2" required></label><label><input type="checkbox" name="acik_depo" value="1" required>Dosyanın herkese açık depoda paylaşılmasına lisansı izin veriyor.</label>{% endif %}
 {% for a in alanlar %}<div class="alan"><label for="alan-{{ loop.index }}">{{ a.etiket }}</label>
 {% if a.tur == 'textarea' %}<textarea id="alan-{{ loop.index }}" name="{{ a.ad }}" rows="{{ 8 if a.ad == 'metin' else 3 }}" required>{{ a.deger }}</textarea>
 {% elif a.tur == 'select' %}<select id="alan-{{ loop.index }}" name="{{ a.ad }}">{% for id, ad in a.secenekler %}<option value="{{ id }}"{% if a.deger == id %} selected{% endif %}>{{ ad }}</option>{% endfor %}</select>

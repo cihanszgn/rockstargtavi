@@ -8,3 +8,4 @@ anyio==4.15.1
 h11==0.16.0
 click==8.5.0
 websockets==17.3
+fonttools[woff]==4.67.0

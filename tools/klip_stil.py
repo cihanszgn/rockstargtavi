@@ -89,6 +89,9 @@ def yazi_tipi_yolu(kimlik: str, belge: dict | None = None) -> str:
     for t in belge['yazi_tipleri']:
         if t['kimlik'] != kimlik:
             continue
+        if t.get('veri'):
+            from panel.font_kurallari import font_yolu
+            return font_yolu(t)
         if t.get('dosya'):
             p = ROOT / t['dosya']
             if p.is_file():

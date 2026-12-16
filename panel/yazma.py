@@ -174,7 +174,15 @@ def _birlesik_fark(p, dosya: str, yamalar: list) -> tuple[str, str]:
         yeni = dogrula.uygula(dosya, eski, istek, kok=p.kok)
     except dogrula.Hata as e:
         return "", str(e)
-    satirlar = difflib.unified_diff((eski or "").splitlines(), yeni.splitlines(), fromfile=f"{dosya} (şu an)",
+    def gorunen(m):
+        if dosya != dogrula.STIL or not m:
+            return m or ''
+        b = json.loads(m)
+        for t in b.get('yazi_tipleri', []):
+            if 'veri' in t:
+                t['veri'] = f"Yazı tipi dosyası ({len(t['veri']) * 3 // 4} bayt)"
+        return json.dumps(b, ensure_ascii=False, indent=2)
+    satirlar = difflib.unified_diff(gorunen(eski).splitlines(), gorunen(yeni).splitlines(), fromfile=f"{dosya} (şu an)",
                                     tofile=f"{dosya} (kaydedilince)", lineterm="", n=2)
     return "\n".join(satirlar), ""
 

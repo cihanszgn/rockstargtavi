@@ -209,7 +209,7 @@ class Yazici:
         for p, yarim in is_listesi:
             ad = p.stem
             try:
-                if p.stat().st_size > dogrula.EN_COK_ISTEK_BAYT:
+                if p.stat().st_size > dogrula.EN_COK_STIL_ISTEK_BAYT:
                     raise ValueError("çok büyük")
                 istek = json.loads(p.read_text(encoding="utf-8"))
             except (OSError, ValueError):
