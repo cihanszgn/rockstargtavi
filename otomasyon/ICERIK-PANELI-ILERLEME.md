@@ -70,3 +70,9 @@
 14. **`temizle` artık silmiyor, `cop/` klasörüne taşıyor** — çöp 2 GB önizleme kotasına sayılmaz ama 5 GB disk tabanı gerçek boş diske bakar, bu yüzden çöp diski doldurmadan yeni yükleme 507 ile durur; çöp boyutu `/api/komixi/ajan` içinde ayrıca görünür. Kanıt: `test_eski_onizleme_silinmez_cope_tasinir`. Açık kalan: çöpü boşaltmak Cio'nun kararıdır.
 15. **Eski sürüme dönüşten sonra yazı formu** — 'Bu sürüme dön' sonrası form ilk otomatik yazıyı gösterir; arada başka bir yazılı sürüme dönüldüyse o sürümün yazısı forma gelmez. Düzeltilmedi (seyrek durum, video doğru; yeniden basarken yazı elle girilir).
 16. **Ekran görüntülerindeki tarih alanı** — başsız tarayıcı İngilizce yerel ayarla açıldığı için tarih kutusu 'mm/dd/yyyy' gösterdi; Türkçe telefonda tarayıcı kendi biçimini gösterir. Uygulanamaz.
+
+## 2026-12-16 — DA (gpt-6.1-sol) 11 madde düzeltme turu (Opus 5.5, OPUS-YEDEK)
+- [x] #7 kira jetonu (panel + ajan): eski deneme yeni denemeyi bitiremez/uzatamaz/geri alamaz — e60c9c9987
+- [x] #2 yazıcı: istek `isleniyor/`a taşınarak üstlenilir, açılışta sürdürülür, uzakta `Panel-Istek` izi varsa yeniden uygulanmaz — 129cea8043 (sunucuda `kuyruk/isleniyor` 0700 panelyazici)
+- [x] #3 `tools/defter_gonder.py`: gönderi kaydı yazılamazsa adım kırmızı + yedek dal `sosyal-defter-bekleyen/<run>`; sonraki tur yayından önce uzlaştırır — d8d7d854b7
+- [ ] sırada: #1 onaylı sürüm (özet+metin dondurma), #4, #5, #10, #8, #9, #6, #11, dağıtım, kabul kanıtları
