@@ -17,8 +17,11 @@ class DogrulanabilirlikTests(unittest.TestCase):
     tearDown = fixtures.HatTests.tearDown
 
     def aday(self, i, official=False, game=None, sources=1, title=None):
+        # Tek ortak zaman: aday başına now() saat tikini aşınca yeniden-eskiye sıralama sırayı değiştirir.
+        if not hasattr(self, '_aday_zamani'):
+            self._aday_zamani = datetime.now(timezone.utc).isoformat()
         c = {'baslik': title or f'Game update {i}', 'url': f'https://www.ign.com/news/{i}',
-             'tarih': datetime.now(timezone.utc).isoformat(), 'on_puan': 5, 'oyun_eslesme': game}
+             'tarih': self._aday_zamani, 'on_puan': 5, 'oyun_eslesme': game}
         if official:
             c['url'] = f'https://news.xbox.com/en-us/2026/11/16/{i}/'
         if sources > 1:
