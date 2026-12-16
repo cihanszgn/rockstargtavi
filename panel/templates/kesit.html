@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% from "_ortak.html" import simge, rozet_durum %}
+{% from "_komixi.html" import pc_durumu %}
+{% block baslik %}Video yükle ve Shorts{% endblock %}
+{% set csrf = istek.state.csrf %}
+{% block icerik %}
+<div class="bas">
+  <h1>Video yükle ve Shorts</h1>
+  <p>Telefonda ya da bilgisayarda kestiğin videoyu yükle. Bilgisayar konuşmayı yazıya döker, en iyi 15–59 saniyeyi seçer, başlık ve açıklamayı yazar, dikey videoyu hazırlar. Sen düzenler, bakarsın; <b>Paylaş’a basmadıkça hiçbir şey yayınlanmaz.</b></p>
+</div>
+{{ pc_durumu(ajan, sira_ozet, kullanim) }}
+
+<section class="blok" aria-labelledby="yukle-baslik">
+  <h2 id="yukle-baslik">Yeni video</h2>
+  <form class="form" id="kesit-yukle" data-csrf="{{ csrf }}" data-azami="{{ azami_mb }}">
+    <label>Video dosyası
+      <input type="file" name="dosya" accept="video/*" required>
+    </label>
+    <fieldset class="secenek">
+      <legend>Kanal</legend>
+      <label><input type="radio" name="kanal" value="ctrl-agame" checked> ctrl-agame</label>
+      <label><input type="radio" name="kanal" value="komixi"> Komixi (yalnız YouTube Shorts)</label>
+    </fieldset>
+    <fieldset class="secenek" data-platformlar>
+      <legend>ctrl-agame için nerede paylaşılsın</legend>
+      <label><input type="checkbox" name="platform" value="youtube" checked> YouTube Shorts</label>
+      <label><input type="checkbox" name="platform" value="instagram"> Instagram Reels</label>
+    </fieldset>
+    <p class="ipucu">En çok {{ azami_mb }} MB. Bağlantı koparsa ya da sayfa kapanırsa aynı dosyayı yeniden seç: kaldığı yerden sürer.</p>
+    <div class="form-alt"><button type="submit" class="dugme">{{ simge("kaydet") }}Yüklemeyi başlat</button></div>
+    <div class="yukleme-durum" hidden data-durum>
+      <progress max="100" value="0" data-ilerleme></progress>
+      <p role="status" aria-live="polite" data-mesaj></p>
+    </div>
+  </form>
+  <noscript><p class="hata-kutu">Yükleme için tarayıcıda JavaScript açık olmalı.</p></noscript>
+</section>
+
+<section class="blok" aria-labelledby="taslak-baslik">
+  <h2 id="taslak-baslik">Taslaklar</h2>
+  {% if taslaklar %}
+  <ul class="liste">
+    {% for t in taslaklar %}
+    {% set d = DURUM_AD.get(t.durum, (t.durum, "notr")) %}
+    <li>
+      {{ rozet_durum(d[1], d[0]) }}
+      <a href="/kesit/{{ t.id }}">{{ t.metin.baslik or t.ham.ad or "Adsız video" }}</a>
+      <span class="metin-soluk">· {{ KANAL_AD.get(t.hedef.kanal, t.hedef.kanal) }} · {{ t.ham.sure|sure }} · {{ t.olusturma|iso|kisa }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="metin-soluk">Henüz yüklenen video yok.</p>
+  {% endif %}
+</section>
+<script src="/static/kesit.js" defer></script>
+{% endblock %}

@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% from "_ortak.html" import simge, rozet_durum %}
+{% from "_komixi.html" import pc_durumu %}
+{% block baslik %}{{ t.metin.baslik or "Video taslağı" }} · Video yükle{% endblock %}
+{% set csrf = istek.state.csrf %}
+{% set d = DURUM_AD.get(t.durum, (t.durum, "notr")) %}
+{% block icerik %}
+<div class="bas">
+  <p><a href="/kesit">← Video yükle ve Shorts</a></p>
+  <h1>{{ t.metin.baslik or "Adsız video taslağı" }}</h1>
+  <p>{{ rozet_durum(d[1], d[0]) }} <span class="metin-soluk">{{ KANAL_AD.get(t.hedef.kanal, t.hedef.kanal) }} · {% for p in t.hedef.platformlar %}{{ PLATFORM_AD.get(p, p) }}{% if not loop.last %}, {% endif %}{% endfor %}</span></p>
+</div>
+{% if mesaj %}<div class="tamam-kutu" role="status">{{ simge("tamam") }}<div>{{ mesaj }}</div></div>{% endif %}
+{% if hatalar %}
+<div class="hata-kutu" role="alert">{{ simge("carpi") }}<div><b>Kaydedilmedi, şunları düzelt:</b>
+  <ul class="hata-liste">{% for h in hatalar %}<li>{{ h }}</li>{% endfor %}</ul></div></div>
+{% endif %}
+{% if t.hata %}<div class="hata-kutu" role="alert">{{ simge("uyari") }}<div><b>Son işlem tamamlanamadı.</b><p>{{ t.hata }}</p></div></div>{% endif %}
+{% if t.durum == "isleniyor" %}
+<div class="bilgi-kutu" role="status" data-kesit-izle="{{ t.id }}">{{ simge("saat") }}<div>
+  {% if ajan.acik %}<b>Bilgisayar videoyu hazırlıyor.</b> Bitince bu sayfa kendini yeniler.
+  {% else %}<b>Bilgisayar kapalı: iş sırada bekliyor.</b> Bilgisayar açılınca kendiliğinden hazırlanır. Bu arada metinleri elle yazabilirsin.{% endif %}
+</div></div>
+{% endif %}
+{{ pc_durumu(ajan, sira_ozet, kullanim) }}
+
+<div class="klip-duzen">
+  <div class="klip-sol">
+    <section class="blok" aria-labelledby="video-baslik">
+      <h2 id="video-baslik">Önizleme{% if etkin %} · {{ etkin.no }}. sürüm{% endif %}</h2>
+      {% if etkin %}
+      <video class="telefon" controls playsinline preload="metadata" width="360" height="640"{% if etkin.poster %} poster="/kesit/medya/{{ etkin.poster }}"{% endif %}>
+        <source src="/kesit/medya/{{ etkin.mp4 }}" type="video/mp4">
+      </video>
+      <p class="ara-bilgi">{{ etkin.genislik }}×{{ etkin.yukseklik }} · {{ etkin.sure|sure }}. Yalnız giriş yapmış sen görebilirsin; Paylaş’a basmadan dışarı çıkmaz.</p>
+      {% else %}
+      <div class="telefon telefon-bos"><p>Önizleme henüz yok.</p></div>
+      {% endif %}
+    </section>
+    {% if t.surumler %}
+    <section class="blok" aria-labelledby="surum-baslik">
+      <h2 id="surum-baslik">Sürümler</h2>
+      <ul class="liste">
+        {% for s in t.surumler|reverse %}
+        <li>
+          <b>{{ s.no }}. sürüm</b> <span class="metin-soluk">{{ s.zaman|iso|kisa }} · {{ s.sure|sure }}</span>
+          {% if s.no == t.etkin_surum %}{{ rozet_durum("iyi", "Şu an bu") }}{% else %}
+          <form method="post" action="/kesit/{{ t.id }}/islem" class="satir-form">
+            <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="rev" value="{{ rev }}">
+            <input type="hidden" name="islem" value="surum"><input type="hidden" name="surum" value="{{ s.no }}">
+            <button type="submit" class="dugme ikincil">Bu sürüme dön</button>
+          </form>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </div>
+
+  <div class="klip-sag">
+    <section class="blok" aria-labelledby="ai-baslik">
+      <h2 id="ai-baslik">Yapay zekâ metni</h2>
+      {% if t.ai.durum == "tamam" %}
+      <p>{{ rozet_durum("iyi", "Yazıldı") }} <span class="metin-soluk">{{ t.ai.model }}{% if t.ai.saglayici %} ({{ t.ai.saglayici }}){% endif %}. Videoda gerçekten olanı anlatmalı: yayından önce oku, düzelt.</span></p>
+      {% elif t.ai.durum == "hata" %}
+      <p>{{ rozet_durum("kotu", "Yazılamadı") }} {{ t.ai.neden or "Neden bildirilmedi." }}{% if t.ai.sifirlama %} <span class="metin-soluk">Tekrar deneme: {{ t.ai.sifirlama }}</span>{% endif %}</p>
+      <p class="ipucu">Metinleri aşağıya elle yazabilirsin.</p>
+      {% elif t.ai.durum == "bekliyor" and t.ai.neden %}
+      <p>{{ rozet_durum("uyari", "Bekliyor") }} {{ t.ai.neden }}{% if t.ai.sifirlama %} <span class="metin-soluk">Kendiliğinden yeniden denenecek: {{ t.ai.sifirlama }}</span>{% endif %}</p>
+      <p class="ipucu">Metinleri aşağıya elle yazabilirsin; elle yazdığın metin değiştirilmez.</p>
+      {% else %}
+      <p class="metin-soluk">Bilgisayar hazırlayınca yazılır.</p>
+      {% endif %}
+    </section>
+
+    <form method="post" action="/kesit/{{ t.id }}/islem" class="form blok">
+      <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="rev" value="{{ rev }}">
+      <h2>Metin ve görünüş</h2>
+      <label>Başlık<input type="text" name="baslik" value="{{ t.metin.baslik }}" maxlength="100"></label>
+      <label>Açıklama<textarea name="aciklama" rows="5" maxlength="4000">{{ t.metin.aciklama }}</textarea></label>
+      <label>Etiketler<input type="text" name="etiketler" value="{{ t.metin.etiketler|join(' ') }}" placeholder="#gta6 #oyun"></label>
+      <label>Kanca yazısı (videonun başında üstte)<input type="text" name="kanca" value="{{ t.metin.kanca }}" maxlength="60"></label>
+      <fieldset class="secenek">
+        <legend>Kesim (en çok {{ EN_COK|int }} sn; videonun tamamı {{ t.ham.sure|sure }})</legend>
+        <label>Başlangıç (sn)<input type="number" name="bas" value="{{ t.secim.bas }}" min="0" max="{{ t.ham.sure }}" step="0.1" inputmode="decimal"></label>
+        <label>Bitiş (sn)<input type="number" name="bit" value="{{ t.secim.bit }}" min="0" max="{{ t.ham.sure }}" step="0.1" inputmode="decimal"></label>
+        <p class="ipucu">{% if t.secim.otomatik %}Bilgisayarın seçtiği bölüm.{% else %}Senin seçtiğin bölüm.{% endif %}</p>
+      </fieldset>
+      {% if stiller %}
+      <label>Yazı stili<select name="stil">
+        {% for s in stiller %}<option value="{{ s.kimlik }}"{% if s.kimlik == t.stil %} selected{% endif %}>{{ s.kimlik }}</option>{% endfor %}
+      </select></label>
+      {% endif %}
+      <label>Efekt<select name="efekt">
+        {% for e in efektler %}<option value="{{ e.id }}"{% if e.id == t.efekt or (not t.efekt and e.varsayilan) %} selected{% endif %}>{{ e.ad }}{% if e.aciklama %} — {{ e.aciklama }}{% endif %}</option>{% endfor %}
+      </select></label>
+      <fieldset class="secenek">
+        <legend>Yatay videoyu dikeye çevirme</legend>
+        {% for k, ad in YERLESIM.items() %}<label><input type="radio" name="yerlesim" value="{{ k }}"{% if k == t.yerlesim %} checked{% endif %}> {{ ad }}</label>{% endfor %}
+        {% if t.ham.yukseklik >= t.ham.genislik %}<p class="ipucu">Video zaten dikey: kırpılmaz.</p>{% endif %}
+      </fieldset>
+      {% if t.hedef.kanal == "ctrl-agame" %}
+      <fieldset class="secenek">
+        <legend>Nerede paylaşılsın</legend>
+        <input type="hidden" name="platform_var" value="1">
+        {% for p in KANALLAR["ctrl-agame"] %}<label><input type="checkbox" name="platform_{{ p }}" value="1"{% if p in t.hedef.platformlar %} checked{% endif %}> {{ PLATFORM_AD[p] }}</label>{% endfor %}
+      </fieldset>
+      {% else %}
+      <p class="ipucu">Komixi yalnız YouTube Shorts’ta paylaşılır.</p>
+      {% endif %}
+      {% if t.altyazi %}
+      <details class="altyazi-satirlar">
+        <summary>Altyazı satırları ({{ t.altyazi|length }})</summary>
+        {% for a in t.altyazi %}
+        <label>{{ "%.1f"|format(a.bas) }}–{{ "%.1f"|format(a.bit) }} sn<input type="text" name="altyazi_{{ loop.index0 }}" value="{{ a.metin }}" maxlength="90"></label>
+        {% endfor %}
+      </details>
+      {% endif %}
+      <div class="form-alt">
+        <button type="submit" name="islem" value="kaydet" class="dugme ikincil">{{ simge("kaydet") }}Kaydet</button>
+        <button type="submit" name="islem" value="isle" class="dugme">{{ simge("ileri") }}Kaydet ve yeniden işlet</button>
+      </div>
+      <p class="ipucu">Yeniden işletmek yeni bir sürüm üretir; eski sürümler silinmez, istediğinde dönebilirsin.</p>
+    </form>
+
+    <section class="blok" aria-labelledby="paylas-baslik">
+      <h2 id="paylas-baslik">Paylaş</h2>
+      {% if paylasim %}{{ paylasim|safe }}{% else %}
+      <p class="metin-soluk">{% if etkin %}Paylaşım bu taslak için henüz açılmadı.{% else %}Önce bir sürüm hazırlanmalı.{% endif %}</p>
+      {% endif %}
+    </section>
+
+    <section class="blok" aria-labelledby="kaynak-baslik">
+      <h2 id="kaynak-baslik">Yüklenen dosya</h2>
+      <dl class="ozellik">
+        <dt>Ad</dt><dd>{{ t.ham.ad or "Bilinmiyor" }}</dd>
+        <dt>Boyut</dt><dd>{{ t.ham.boyut|boyut }}</dd>
+        <dt>Görüntü</dt><dd>{{ t.ham.genislik }}×{{ t.ham.yukseklik }}{% if not t.ham.ses %} · ses yok{% endif %}</dd>
+        <dt>Süre</dt><dd>{{ t.ham.sure|sure }}</dd>
+        <dt>Yüklenme</dt><dd>{{ t.olusturma|iso|kisa }}</dd>
+      </dl>
+      <p class="ipucu">Yüklenen asıl dosya hiçbir zaman kendiliğinden silinmez.</p>
+    </section>
+  </div>
+</div>
+<script src="/static/kesit.js" defer></script>
+{% endblock %}
