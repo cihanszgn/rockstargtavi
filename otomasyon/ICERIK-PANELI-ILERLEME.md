@@ -83,3 +83,12 @@
 - [x] #6 konuşma altyazısı düzenleyici (satır metni, gizle, ±1 sn kaydırma, satır önizleme, altyazı yüksekliği), kelime sayısı değişince vurgu yeniden dağılır; “Klibi kısalt” (baş/son) — e414dbfba2
 - [x] #11 sürüm listesinde kapak, yazı, kesim/altyazı özeti ve zaman; dönüşte o sürümün ayarları taban olur — a11de61e5c
 - Açık: kısaltılan klibin paket/manifest `sure` alanı özgün kalır (yayında dosyadan ölçülür); boş renk/boyut alanı stil varsayılanına döner; eski (bu özellikten önceki) sürümlerin yazısı bilinmez.
+- [x] Adım kutuları kayıtlı değerle formu kilitlemez — 2f3b6b9236
+
+## 2026-12-16 — yönetici ekleri (Opus 5.5)
+- [x] Panel işi günlük üretimle yan yana: paket başına kilit (`.paket.kilit`) + kısa atomik kilitler; eski kodla başlamış günlük tur bitene dek panel bekler ve sayfada sade Türkçe “ne bekliyor, ne zamandan beri” yazar — 6d800fe5e1, 3056cd5731
+- [x] Telefonda altyazı satır numarası tek satırda kalır; sürüm listesi gerçek kapaklarla çekildi — 3056cd5731
+- [x] Bekleme kipinden (uyku) dönen bilgisayar: süresi dolan kira canlı işi “hata” saymaz, durum mesajı/yeniden bağlanınca iş geri yazılır, iki kez çalışmaz (saat sıçraması testi) — e1b67c0c48
+- [x] İş sürerken Windows güç isteği (yalnız süreç kapsamlı, güç planı değişmez, boştayken bilgisayarı uyanık tutmaz): `tools/uyanik_tut.py`, günlük üretim ve panel ajanı — 6c586610b1. `powercfg /requests` yönetici izni istediği için canlı doğrulanamadı; birim testleri gerçek Windows API ile aç/ayarla/temizle/kapat ölçtü.
+- Ölçüm: 16 Aralık günlük turu 04:33–07:57 arası bekleme kipinde kaldı (Kernel-Power 506/507); RRaenee adımı 3 saat sınırına takılıp 0 klip verdi, tur kendiliğinden sürdü.
+- Açık: canlı (yayın) kilidi bağımsız; günlük tur paketi yalnız panelde düzenlenen kliplerde korunur; eski kodla başlamış günlük tur bitene dek panel bekler; `arka_adim` arka plan işi güç isteğinin dışında; ajan yeniden başlatılması işin deneme hakkından düşer.
