@@ -171,11 +171,14 @@ class Merkez:
             for i in self._isler:
                 if i["durum"] == "calisiyor" and i["kira"] < an:
                     degisti = True
-                    self._geri_koy(i, "Bilgisayar işi zamanında bitiremedi (kapanmış ya da uykuya geçmiş olabilir).")
+                    self._geri_koy(i, "Bilgisayar işi zamanında bitiremedi (kapanmış ya da uykuya geçmiş olabilir).",
+                                   kira_doldu=True)
             if degisti:
                 self._kaydet()
 
-    def _geri_koy(self, i: dict, neden: str) -> None:
+    def _geri_koy(self, i: dict, neden: str, kira_doldu: bool = False) -> None:
+        # kira_doldu: iş bilgisayarda hâlâ sürüyor olabilir (uyku); aynı deneme bildirirse geri yazılır
+        i["kira_doldu"] = kira_doldu
         if i["deneme"] >= AZAMI_DENEME:
             i.update(durum="hata", hata=f"{neden} {AZAMI_DENEME} denemede bitmedi; yeniden başlatabilirsin.",
                      guncelleme=_simdi())
@@ -192,7 +195,7 @@ class Merkez:
             adaylar.sort(key=lambda i: (i["tur"] != "paylas_hazirla", i["olusturma"]))
             i = adaylar[0]
             i.update(durum="calisiyor", deneme=i["deneme"] + 1, kira=_simdi() + KIRA_SN[agir], guncelleme=_simdi(),
-                     jeton=secrets.token_hex(8))
+                     jeton=secrets.token_hex(8), kira_doldu=False)
             self._kaydet()
             return {"id": i["id"], "tur": i["tur"], "veri": i["veri"], "deneme": i["deneme"], "jeton": i["jeton"]}
 
@@ -278,9 +281,18 @@ class Merkez:
                 ayni = calisan.get(i["id"]) == i.get("jeton") and bool(i.get("jeton"))
                 if i["durum"] == "calisiyor" and not ayni:
                     self._geri_koy(i, "Bilgisayar ajanı yeniden başladı; iş kaldığı yerden yeniden çalışacak.")
-                elif i["durum"] == "bekliyor" and ayni and i.get("deneme", 0) > 0:
-                    i.update(durum="calisiyor", kira=an + KIRA_SN[i["agir"]], hata="", guncelleme=an)
+                elif ayni:
+                    self._uyanan_isi_geri_yaz(i, an)
             self._kaydet()
+
+    @staticmethod
+    def _uyanan_isi_geri_yaz(i: dict, an: float) -> bool:
+        """Kirası uykuda dolan iş, aynı deneme (aynı jeton) hâlâ elindeyse ona geri yazılır: sıradan ikinci kez
+        verilmez, son denemedeyse 'hata' sayılmaz. Gerçek hata ya da biten iş geri alınmaz."""
+        if i.get("deneme", 0) > 0 and (i["durum"] == "bekliyor" or (i["durum"] == "hata" and i.get("kira_doldu"))):
+            i.update(durum="calisiyor", kira=an + KIRA_SN[i["agir"]], hata="", guncelleme=an, kira_doldu=False)
+            return True
+        return False
 
     def kira_uzat(self, calisan: list) -> None:
         """Ajan her durum mesajında elindeki işleri bildirir: bilgisayar açık ve iş sürüyorsa kira dolmaz
@@ -290,9 +302,16 @@ class Merkez:
             return
         an = _simdi()
         with self._k:
+            geri = False
             for i in self._isler:
-                if i["durum"] == "calisiyor" and i.get("jeton") and calisan.get(i["id"]) == i["jeton"]:
+                if not (i.get("jeton") and calisan.get(i["id"]) == i["jeton"]):
+                    continue
+                if i["durum"] == "calisiyor":
                     i["kira"] = max(i["kira"], an + KIRA_SN[i["agir"]])
+                else:                                       # bağlantı kopmadan uyandı: kira bu arada dolmuştu
+                    geri = self._uyanan_isi_geri_yaz(i, an) or geri
+            if geri:
+                self._kaydet()
 
     def bekleme_guncelle(self, liste: list) -> None:
         """Ajan, kilit beklediği işleri bildirir (örn. günlük klip üretimi sürüyor): panel 'bekliyor' yazar,

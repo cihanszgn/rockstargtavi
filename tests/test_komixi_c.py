@@ -210,6 +210,46 @@ def test_durum_mesaji_suren_isin_kirasini_uzatir_uyanan_bilgisayar_isini_geri_al
     assert m.is_bul(j["id"])["durum"] == "bekliyor"
 
 
+def test_baglanti_kopmadan_uyuyan_bilgisayarin_isi_durum_mesajiyla_geri_doner_iki_kez_calismaz(tmp_path, monkeypatch):
+    an = [1000.0]
+    monkeypatch.setattr(komixi_c, "_simdi", lambda: an[0])
+    m = komixi_c.Merkez(tmp_path, "")
+    i = m.is_ekle("temiz_uret", {"oge": "kl1"})
+    al = m.is_al(True)
+    ij = f"{i['id']}.{al['jeton']}"
+    an[0] += 4 * 3600                                               # bekleme kipi: saat 4 saat ileri sıçradı
+    assert m.is_al(False) is None                                   # hafif yuva sorarken kira taranır
+    assert m.is_bul(i["id"])["durum"] == "bekliyor"
+    m.kira_uzat([ij])                                               # bağlantı kopmadı: uyanınca ilk durum mesajı
+    assert m.is_bul(i["id"])["durum"] == "calisiyor"
+    assert m.is_al(True) is None                                    # aynı iş ikinci kez verilmez
+    assert m.is_bitti(i["id"], {"durum": "uretildi"}, jeton=al["jeton"])
+    assert m.is_bul(i["id"])["durum"] == "tamam"
+
+
+def test_son_denemede_uykuya_dusen_is_hata_sayilmaz_uyaninca_geri_doner(tmp_path, monkeypatch):
+    an = [1000.0]
+    monkeypatch.setattr(komixi_c, "_simdi", lambda: an[0])
+    m = komixi_c.Merkez(tmp_path, "")
+    i = m.is_ekle("temiz_uret", {"oge": "kl1"})
+    for _ in range(komixi_c.AZAMI_DENEME):
+        al = m.is_al(True)
+        an[0] += komixi_c.KIRA_SN[True] + 1
+        m.kira_tara()
+    assert m.is_bul(i["id"])["durum"] == "hata"                     # son deneme de uykuda doldu
+    m.yeniden_baglandi([f"{i['id']}.{al['jeton']}"])                # ama iş hâlâ bilgisayarda sürüyor
+    assert m.is_bul(i["id"])["durum"] == "calisiyor"
+    assert m.is_bul(i["id"])["hata"] == ""
+    assert m.is_bitti(i["id"], {"durum": "uretildi"}, jeton=al["jeton"])
+    # gerçek (kalıcı) hata uyanma bildirimiyle geri alınmaz
+    j = m.is_ekle("onizleme", {"oge": "kl2"})
+    alj = m.is_al(m.is_bul(j["id"])["agir"])
+    assert m.is_hata(j["id"], "bozuk dosya", True, jeton=alj["jeton"])
+    m.kira_uzat([f"{j['id']}.{alj['jeton']}"])
+    m.yeniden_baglandi([f"{j['id']}.{alj['jeton']}"])
+    assert m.is_bul(j["id"])["durum"] == "hata"
+
+
 def test_ayni_is_iki_kez_sira_almaz_onbellek_medya_ister(tmp_path):
     m = komixi_c.Merkez(tmp_path, "")
     a = m.is_ekle("stil_kare", {"stil": {"kimlik": "A"}}, anahtar="stil_kare:x", onbellek=True)
