@@ -390,7 +390,7 @@ def komut_hatasi(k, yeni: bool = False) -> list[str]:
     komixi = k.get("tur") == "komixi_paylas"
     iptal = k.get("tur") == "komixi_iptal"
     izinli = {"id", "tur", "oge", "dil", "ad", "olusturma", "son", "kim"} | (
-        {"kip", "zaman", "imza", "metin_ozeti"} if komixi else {"hedef"} if iptal else set())
+        {"kip", "zaman", "imza", "metin_ozeti", "video_sha256"} if komixi else {"hedef"} if iptal else set())
     if set(k) - izinli:
         h.append("Komutta bilinmeyen alan.")
     if not (isinstance(k.get("id"), str) and HEX32.match(k["id"])):
@@ -430,6 +430,8 @@ def komut_hatasi(k, yeni: bool = False) -> list[str]:
             h.append("Onaylanan sürüm bilgisi geçersiz.")
         elif yeni and not surum:
             h.append("Komutta onaylanan sürüm bilgisi yok; sayfayı yenileyip yeniden Paylaş'a bas.")
+        if ('video_sha256' in k or yeni) and not HEX64.fullmatch(str(k.get('video_sha256') or '')):
+            h.append("Onaylanan video özeti eksik veya geçersiz; yeniden Paylaş'a bas.")
     return h
 
 

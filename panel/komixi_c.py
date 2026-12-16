@@ -1115,13 +1115,14 @@ async def klip_paylas(request: Request):
     kip = str(form.get("kip") or "")
     if kip not in ("paylas", "zamanla", "simdi"):
         return yazma._yonlendir(_geri(kimlik), {"mesaj": "Paylaşım biçimi seçilmedi."})
-    if not (isinstance(o.get("imza"), str) and re.fullmatch(r"[0-9a-f]{16}", o["imza"])):
+    if not (isinstance(o.get("imza"), str) and re.fullmatch(r"[0-9a-f]{16}", o["imza"])
+            and re.fullmatch(r"[0-9a-f]{64}", str(o.get('video_sha256') or ''))):
         return yazma._yonlendir(_geri(kimlik), {"mesaj": "Klibin sürüm bilgisi eksik; bilgisayar açılıp kütüphaneyi "
                                                          "gönderince yeniden dene."})
     # Onaylanan sürüm donar: video imzası + şu an gösterilen başlık/açıklama/etiketler. Bilgisayar ve iş akışı
     # yalnız tam bu sürümü gönderir; arada değişirse paylaşmaz, açık bir sonuç yazar.
     komut = {"id": secrets.token_hex(16), "tur": "komixi_paylas", "oge": kimlik, "dil": "tr", "ad": "youtube", "kip": kip,
-             "imza": o["imza"], "metin_ozeti": metin_ozeti(o)}
+             "imza": o["imza"], "metin_ozeti": metin_ozeti(o), "video_sha256": o['video_sha256']}
     etiket = " ".join(str(e) for e in (o.get("etiketler") or []))
     satirlar = [{"ad": "Başlık", "eski": "", "yeni": o.get("baslik") or kimlik},
                 {"ad": "Açıklama", "eski": "", "yeni": (o.get("aciklama") or "(boş)")[:600]},
@@ -1192,6 +1193,7 @@ def metin_ozeti(metin: dict) -> str:
 def surum_tutuyor(o: dict | None, komut: dict) -> bool:
     """Kütüphanedeki klip, komutun dondurduğu sürümle (video + metin) hâlâ aynı mı?"""
     return (isinstance(o, dict) and o.get("imza") == komut.get("imza")
+            and o.get('video_sha256') == komut.get('video_sha256')
             and metin_ozeti(o) == komut.get("metin_ozeti"))
 
 
@@ -1215,7 +1217,8 @@ def _hazirlik_isi_ac(p, komut: dict, kim: str) -> None:
     o = p.komixi.oge(komut["oge"]) or {}
     # Önizlemede dondurulan sürüm (kütüphanenin şimdiki imzası değil): bilgisayar bundan farklı klibi onaylamaz.
     p.komixi.is_ekle("paylas_hazirla", {"oge": komut["oge"], "goreli": o.get("goreli"), "komut": komut["id"],
-                                         "imza": komut["imza"], "metin_ozeti": komut["metin_ozeti"]}, kim,
+                                         "imza": komut["imza"], "metin_ozeti": komut["metin_ozeti"],
+                                         "video_sha256": komut.get('video_sha256')}, kim,
                      anahtar=f"paylas_hazirla:{komut['id']}")
 
 

@@ -28,7 +28,7 @@ def imza_(kimlik):
 
 
 def oge(kimlik, durum="bekliyor", **ek):
-    o = {"kimlik": kimlik, "goreli": f"klipler/{kimlik}.mp4", "imza": imza_(kimlik), "yayinci": "Eray", "oyun": "GTA V",
+    o = {"kimlik": kimlik, "goreli": f"klipler/{kimlik}.mp4", "imza": imza_(kimlik), 'video_sha256': '0' * 64, "yayinci": "Eray", "oyun": "GTA V",
          "baslik": f"Başlık {kimlik}", "aciklama": "Açıklama", "etiketler": ["#Eray"], "sure_sn": 42.0,
          "boyut": [1080, 1920], "dikey": True, "juri_puani": 5.5, "durum": durum, "neden": "", "temiz": True,
          "temiz_neden": "", "temiz_uretilebilir": False, "yazi": {"metin": "Vay be", "stil": "B", "bas_sn": 0, "bit_sn": 3},

@@ -955,7 +955,7 @@ class Ajan:
         y = klip_json(veri)
         kimlik = veri["oge"]
         yol = ky.manifest_yolu(None)
-        if not (veri.get("imza") and veri.get("metin_ozeti")):
+        if not (veri.get("imza") and veri.get("metin_ozeti") and veri.get("video_sha256")):
             # Panelin onay anında gösterdiği sürüm bilinmiyor: tahminle onaylanmaz.
             raise Kalici("Bu paylaşım işi eski biçimde (onaylanan sürüm bilgisi yok); panelden yeniden Paylaş'a bas.")
         with klip_kilidi("paylaşıma hazırlama", KILIT_BEKLE_SN[True], paket=y.parent):
@@ -963,6 +963,8 @@ class Ajan:
             ayar = ky.ayar_oku()
             ogeler = ky.tara(yk.calisma_dizini(), ayar)
             o = self._oge_bul(y, kimlik, ayar, ogeler)
+            if kk.video_sha256(o['mp4'], taze=True) != veri['video_sha256']:
+                raise Kalici("Video onaydan sonra değişti; paylaşılmadı. Klibi izleyip yeniden Paylaş'a bas.")
             if ks.metin_ozeti(o["metin"]) != veri["metin_ozeti"]:
                 raise Kalici("Başlık/açıklama onaydan sonra değişti; paylaşılmadı. Yeni hâlini görüp yeniden Paylaş'a bas.")
             dz = kd.oku(y)
@@ -975,6 +977,7 @@ class Ajan:
             onay = kayit.get("onay") if isinstance(kayit.get("onay"), dict) else None
             # Eski onay ancak tam bu sürümün (aynı video özeti + Cio'nun onayda gördüğü metin) onayıysa kullanılır.
             if onay and (onay.get("otomatik") is True or not ks.onay_gecerli(kayit)
+                         or onay.get('video_sha256') != veri['video_sha256']
                          or onay.get("metin_ozeti") != veri["metin_ozeti"] or onay.get("ozet") != ky.ozet_onay(o)):
                 ky.onayi_dusur(manifest, kimlik)
             if not ((manifest.get("ogeler") or {}).get(kimlik) or {}).get("onay"):

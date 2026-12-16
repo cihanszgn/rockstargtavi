@@ -40,7 +40,7 @@ def kkomut(kid=ID1, oge_id="k1", kip="paylas", zaman=None, son=None, olusturma=N
     k = {"id": kid, "tur": "komixi_paylas", "oge": oge_id, "dil": "tr", "ad": "youtube", "kip": kip,
          "olusturma": olusturma.isoformat(), "son": son.isoformat(), "kim": "cio"}
     if not eski:
-        k.update(imza=IMZA, metin_ozeti=ks.metin_ozeti(metin or oge()["metin"]))
+        k.update(imza=IMZA, metin_ozeti=ks.metin_ozeti(metin or oge()["metin"]), video_sha256='0' * 64)
     if zaman is not None:
         k["zaman"] = zaman.isoformat()
     return k
@@ -135,6 +135,9 @@ class KomixiPaylas(KlipPaylasim):
         for o in ogeler.values():
             if bagla and isinstance(o.get("onay"), dict):
                 o["onay"].setdefault("panel_komut", bagla)
+                o['onay'].setdefault('video_sha256', '0' * 64)
+                if isinstance(o.get('yayinda'), dict):
+                    o['yayinda'].setdefault('video_sha256', '0' * 64)
         return super().klip_yaz(ogeler)
 
     def ayar_(self, **ek):

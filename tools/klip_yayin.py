@@ -810,18 +810,21 @@ def onayla_bir(o: dict, ogeler: list[dict], manifest: dict, kucuk_no: int | None
             kalite_reddi(o, manifest, kalite, otomatik)
             raise Hata(f"{o['id']}: {kalite['neden']}; onaylanmadı")
     ozet = ozet_onay(o, kucuk)
+    import komixi_kutuphane as kk
+    video_ozeti = kk.video_sha256(o['mp4'], taze=True)
     eski = (manifest["ogeler"].get(o["id"]) or {})
     # platform seçimi yalnız varsayılandan farklıysa manifeste yazılır (yoksa her platform açık sayılır)
     pl = o.get("platformlar")
     pl_yaz = dict(pl) if pl and pl != kd.varsayilan_platformlar(o["tur"]) else None
     if (ks.onay_gecerli(eski) and eski["onay"]["ozet"] == ozet and eski.get("metin") == metin and eski.get("platformlar") == pl_yaz
+            and eski['onay'].get('video_sha256') == video_ozeti
             and bool(eski["onay"].get("otomatik")) == otomatik):  # elle onay, otomatik gizli onayı AÇIĞA çevirir (ve tersi yapılmaz)
         return f"{o['id']}: zaten onaylı"
     yeni = {k: v for k, v in eski.items() if k in ("instagram", "youtube")}  # eski bağlantılar kalır (çift paylaşımı önler)
     yeni.update({
         "tur": o["tur"], "paket": o["goreli"], "yayinci": o["yayinci"], "oyun": o["oyun"], "kanal_url": o["kanal_url"],
         "sure": o.get("sure"), "yayin_tarihi": o["yayin_tarihi"], "metin": metin,
-        "onay": {"zaman": ks.simdi_iso(), "ozet": ozet, "metin_ozeti": ks.metin_ozeti(metin)},
+        "onay": {"zaman": ks.simdi_iso(), "ozet": ozet, "metin_ozeti": ks.metin_ozeti(metin), 'video_sha256': video_ozeti},
     })
     if kalite is not None:
         yeni['kalite'] = {**kalite, 'onay_ozeti': ozet}
@@ -1714,6 +1717,9 @@ def komut_yukle(args) -> int:
             hazir = onay_dizini() / "yuklenecek" / oge_id
             hazir.mkdir(parents=True, exist_ok=True)
             dosyalar = (derleme_dosyalari if o["tur"] == "derleme" else klip_dosyalari)(o, kayit, ff, hazir)
+            import komixi_kutuphane as kk
+            if kk.video_sha256(o['mp4'], taze=True) != kayit['onay'].get('video_sha256'):
+                raise Hata("Video onaydan sonra değişti; yüklenmedi. Yeniden onayla.")
             for dosya_adi, yerel in dosyalar.items():
                 print(f"yükleniyor: {dosya_adi}")
                 scp_yukle(yerel, hedef, dosya_adi)
@@ -1724,6 +1730,7 @@ def komut_yukle(args) -> int:
             continue
         kayit[ks.HESAP_ALANI] = ks.KLIP_HESABI   # paylaşım hedefi AÇIKÇA yazılır: CTRL+A GAME hesaplarına değil, klip hesabına
         kayit["yayinda"] = {"zaman": ks.simdi_iso(), "yuklenen_ozet": kayit["onay"]["ozet"], "sure": round(sure, 2),
+                            'video_sha256': kayit['onay']['video_sha256'],
                             **{a: adlar[a] for a in adlar}}
         print(f"{oge_id}: yüklendi, yayında")
         ks.kaydet(manifest, yol)  # her klipten sonra yaz: sonraki hata bunu kaybettirmesin

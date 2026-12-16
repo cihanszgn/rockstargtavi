@@ -1911,6 +1911,9 @@ def komixi_surum_denetle(komut: dict, oge: dict) -> tuple[str, str] | None:
     if onay.get("metin_ozeti") != komut["metin_ozeti"]:
         return "atlandi", ("Başlık/açıklama onaylanan sürümden farklı; paylaşılmadı. "
                            "Panelde yazıyı kontrol edip yeniden Paylaş'a bas.")
+    if (not komut.get('video_sha256') or onay.get('video_sha256') != komut['video_sha256']
+            or (oge.get('yayinda') or {}).get('video_sha256') != komut['video_sha256']):
+        return 'atlandi', "Video onaylanan sürümden farklı; paylaşılmadı. Klibi izleyip yeniden Paylaş'a bas."
     return None
 
 
@@ -1930,7 +1933,7 @@ def komixi_paylas(komut: dict, ayar: dict, veri: list, *, kayit_yolu, manifest_y
     -> (durum, ayrıntı); ``bekle`` = sessiz saat ya da sınır yüzünden bu tur gitmedi, sonraki turda yeniden denenir."""
     if not (ayar.get("klip") or {}).get("youtube", True):
         return "atlandi", "Komixi YouTube paylaşımı ayarlarda kapalı."
-    if not (komut.get("imza") and komut.get("metin_ozeti")):
+    if not (komut.get("imza") and komut.get("metin_ozeti") and komut.get('video_sha256')):
         # Onay anında hangi sürümün görüldüğü bilinmiyor: tahminle gönderilmez.
         return "atlandi", ("Bu komut eski biçimde (onaylanan sürüm bilgisi yok); güvenlik için paylaşılmadı. "
                            "Panelde klibi açıp yeniden Paylaş'a bas.")

@@ -22,6 +22,7 @@ import os
 import pathlib
 import sys
 import time
+import threading
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
@@ -33,6 +34,29 @@ import klip_yeniden as kyn  # noqa: E402
 import yayin_klip as yk  # noqa: E402
 
 SURUM = 1
+_VIDEO_OZETLERI = {}
+_VIDEO_KILIDI = threading.Lock()
+
+
+def video_sha256(yol, *, taze=False):
+    """Gösterimde dosya bilgisiyle önbellek; gerçek onay/yüklemede mutlaka taze okuma."""
+    yol = pathlib.Path(yol).resolve()
+    with _VIDEO_KILIDI:
+        st = yol.stat()
+        anahtar = (str(yol), st.st_size, st.st_mtime_ns)
+        if not taze and anahtar in _VIDEO_OZETLERI:
+            return _VIDEO_OZETLERI[anahtar]
+        h = hashlib.sha256()
+        with open(yol, 'rb') as f:
+            for parca in iter(lambda: f.read(1024 * 1024), b''):
+                h.update(parca)
+        son = yol.stat()
+        if (st.st_size, st.st_mtime_ns, st.st_ctime_ns) != (son.st_size, son.st_mtime_ns, son.st_ctime_ns):
+            raise ValueError('Video okunurken değişti; yeniden dene.')
+        if len(_VIDEO_OZETLERI) > 4096:
+            _VIDEO_OZETLERI.clear()
+        _VIDEO_OZETLERI[anahtar] = h.hexdigest()
+        return h.hexdigest()
 SHORTS_AZAMI_SN = 180          # sosyal_yayinla.SHORTS_AZAMI_SN ile aynı (YouTube Shorts üst sınırı)
 BEKLEME_SAKLAMA_GUN = 14       # bekleyen klip: bu kadar gün sonra panel silmeyi ÖNERİR (Cio onaylar)
 YAYIN_SAKLAMA_GUN = 30         # paylaşılmış klibin dosyaları
@@ -155,6 +179,7 @@ def oge_ozeti(o: dict, manifest: dict, simdi: float | None = None) -> dict:
     sure_kalan = sure_ozgun - kes_bas - kes_son if (kes_bas or kes_son) else sure
     return {
         "kimlik": o["id"], "goreli": o["goreli"], "imza": imza(o), "duz_imza": duz_imza(o["json"]),
+        "video_sha256": video_sha256(o["mp4"]),
         "yayinci": o.get("yayinci") or "", "kisa_ad": o.get("kisa_ad") or "", "oyun": o.get("oyun") or "",
         "kanal_url": o.get("kanal_url") or "", "vod_url": str(paket.get("vod_url") or ""),
         "yayin_tarihi": o.get("yayin_tarihi") or "", "uretim": _zaman(uretim),

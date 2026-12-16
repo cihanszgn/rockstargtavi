@@ -258,7 +258,8 @@ def paylas(dizin, monkeypatch):
 
     def onayla(o, ogeler, manifest, kucuk, ayar, otomatik=False, elle_kurtar=False):
         durum["cagri"].append(("onayla", otomatik, elle_kurtar))
-        manifest["ogeler"][o["id"]]["onay"] = {"ozet": "yeni", "zaman": "z", "metin_ozeti": pa.ks.metin_ozeti(o["metin"])}
+        manifest["ogeler"][o["id"]]["onay"] = {"ozet": "yeni", "zaman": "z", "metin_ozeti": pa.ks.metin_ozeti(o["metin"]),
+                                                    'video_sha256': pa.kk.video_sha256(o['mp4'], taze=True)}
 
     def yukle(args):
         durum["cagri"].append(("yukle", tuple(args.idler)))
@@ -270,7 +271,8 @@ def paylas(dizin, monkeypatch):
     monkeypatch.setattr(pa.ky, "manifesti_gonder", lambda yol, mesaj: durum["cagri"].append("push") or True)
     monkeypatch.setattr(pa.ky, "paylasim_turu_baslat", lambda: durum["cagri"].append("tur"))
     durum["veri"] = {"oge": "eray-2026-klip-01", "goreli": "eray-2026/klip-01.json", "komut": "c1",
-                     "imza": pa.kk.imza({"json": j, "mp4": j.with_suffix(".mp4")}), "metin_ozeti": pa.ks.metin_ozeti(metin)}
+                     "imza": pa.kk.imza({"json": j, "mp4": j.with_suffix(".mp4")}), "metin_ozeti": pa.ks.metin_ozeti(metin),
+                     'video_sha256': pa.kk.video_sha256(j.with_suffix('.mp4'), taze=True)}
     durum["oge"] = oge
     return durum
 
