@@ -434,6 +434,22 @@ def ig_video_adresi(v: dict) -> str:
     return v.get("mp4_1080") or v["mp4_720"]
 
 
+def kesit_video_sha(video: dict) -> str | None:
+    """Eski kayıtlar dahil hash adlı kesit adresinden onay özetini okur."""
+    adres = urllib.parse.urlsplit(ig_video_adresi(video))
+    es = re.search(r"/kesit-([0-9a-f]{64})\.mp4$", adres.path)
+    sha = video.get("sha256") or (es.group(1) if es else None)
+    if sha and (adres.scheme != "https" or not es or es.group(1) != sha):
+        raise PaylasimHatasi("Video adresi onaylanan sürümün değişmez adresi değil.", kesin=True)
+    return sha
+
+
+def kesit_bayt_denetle(video: dict, bayt: bytes) -> None:
+    sha = kesit_video_sha(video)
+    if sha and hashlib.sha256(bayt).hexdigest() != sha:
+        raise PaylasimHatasi("Video onaylanan sürümle aynı değil; paylaşılmadı.", kesin=True)
+
+
 def ig_sunucu(token: str) -> str:
     """Meta'nın yeni uygulamalardaki "Unified login" yolu EAA ile başlayan anahtar verir ve graph.facebook.com
     üzerinden çalışır; eski Instagram girişi anahtarları (IG...) graph.instagram.com ister (denendi 2026-11-16)."""
@@ -491,6 +507,10 @@ def ig_paylas(ag, sir, dil, x, ayar, ara, video=None) -> dict:
         veri = {"image_url": medya}
     if not ag.yayinda_mi(medya):
         raise PaylasimHatasi(f"Instagram medyası yayında değil: {medya}", kesin=True)
+    if video and kesit_video_sha(video):
+        # Meta URL'yi kendisi indirir. Hash adlı adresi ve bize gelen baytları burada doğrularız;
+        # Meta'nın daha sonra aldığı baytların özetini API vermediği için doğrulayamayız.
+        kesit_bayt_denetle(video, ag.indir(medya))
     veri.update({"caption": ig_aciklama(dil, x, ayar), "access_token": sir["TOKEN"]})
     _, kap = ag.istek("POST", f"{taban}/media", veri=veri)
     kid = kap.get("id") if isinstance(kap, dict) else None
@@ -631,12 +651,14 @@ def yt_kapak(ag, tok, video_kimlik, kapak_adresi) -> str | None:
         return f"küçük resim yüklenmedi: {str(h)[:320]}"
 
 
-def yt_paylas(ag, sir, dil, x, link, ayar, ara, video) -> dict:
+def yt_paylas(ag, sir, dil, x, link, ayar, ara, video, *, bayt=None) -> dict:
     medya = ig_video_adresi(video)
     tur = x.get("sosyal_tur")
     if not ag.yayinda_mi(medya):
         raise PaylasimHatasi(f"YouTube videosu yayında değil: {medya}", kesin=True)
-    bayt = ag.indir(medya, MAX_DERLEME_BAYT) if tur == "derleme" else ag.indir(medya)
+    if bayt is None:
+        bayt = ag.indir(medya, MAX_DERLEME_BAYT) if tur == "derleme" else ag.indir(medya)
+    kesit_bayt_denetle(video, bayt)
     tok = yt_erisim(ag, sir)
     parca = "snippet,status" if tur in KLIP_TURLERI else "snippet,status,localizations"
     durum, bas, metin = ag.ham(
@@ -1143,6 +1165,13 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
                         elle("YouTube yüklemesi yarım ama video manifestte yok")
                         continue
                     bayt = ag.indir(ig_video_adresi(video), MAX_DERLEME_BAYT) if rec.get("sosyal_tur") == "derleme" else ag.indir(ig_video_adresi(video))
+                    if str(rec.get("id", "")).startswith("kesit-"):
+                        # Eski defterlerde SHA alanı yok: yalnız hash adlı URL'den geri kazanılır.
+                        es = re.search(r"/kesit-([0-9a-f]{64})\.mp4$", urllib.parse.urlsplit(ig_video_adresi(video)).path)
+                        sha = rec.get("video_sha256") or (es.group(1) if es else None)
+                        if not sha or hashlib.sha256(bayt).hexdigest() != sha:
+                            elle("YouTube yüklemesi yarım ve video onaylanan sürümle aynı değil; panelden kontrol et")
+                            continue
                     if len(bayt) != rec["boyut"]:
                         elle("YouTube yüklemesi yarım ve video dosyası değişmiş")
                         continue
@@ -2026,7 +2055,7 @@ def kesit_paylas(komut: dict, ayar: dict, *, kayit_yolu: pathlib.Path, tum: dict
     x = {"id": komut["oge"], "sosyal_tur": "klip",
          "diller": {"tr": {"baslik": metin["baslik"], "yt_aciklama": govde, "ig_aciklama": govde,
                            "etiketler": etiketler}}}
-    video = {"mp4_1080": f"{taban}kesit-{sha}.mp4"}
+    video = {"mp4_1080": f"{taban}kesit-{sha}.mp4", "sha256": sha}
     if komut.get("poster"):
         video["kapak"] = f"{taban}kesit-{komut['poster']}"
     kip = komut.get("kip")
@@ -2088,7 +2117,7 @@ def kesit_paylas(komut: dict, ayar: dict, *, kayit_yolu: pathlib.Path, tum: dict
     for p, platform, bicim, sinir, hesap, sir, k in plan:
         rec = {"id": x["id"], "dil": hesap, "hesap": hesap, "platform": platform, "bicim": bicim, "durum": "niyet",
                "sosyal_tur": "klip", "niyet_zamani": simdi.isoformat(timespec="seconds"),
-               "medya_url": video["mp4_1080"], "panel_komut": komut["id"]}
+               "medya_url": video["mp4_1080"], "video_sha256": sha, "panel_komut": komut["id"]}
         kayit[k] = rec
         kaydet()  # çağrıdan ÖNCE: çökse bile sonraki tur çift paylaşmaz
 
@@ -2099,7 +2128,7 @@ def kesit_paylas(komut: dict, ayar: dict, *, kayit_yolu: pathlib.Path, tum: dict
             if bicim == "reel":
                 sonuc = ig_paylas(ag, sir, KLIP_ICERIK_DILI, x, a, ara, video)
             else:
-                sonuc = yt_paylas(ag, sir, KLIP_ICERIK_DILI, x, "", a, ara, video)
+                sonuc = yt_paylas(ag, sir, KLIP_ICERIK_DILI, x, "", a, ara, video, bayt=bayt)
         except PaylasimHatasi as h:
             if h.kesin:
                 del kayit[k]  # platform açıkça reddetti, yayımlanmadı: sonraki tur yeniden dener

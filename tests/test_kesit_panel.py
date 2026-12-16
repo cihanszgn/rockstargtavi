@@ -117,6 +117,84 @@ def test_csrf_olmadan_ya_da_capraz_siteden_yukleme_reddedilir(kc):
 
 
 # ---------------------------------------------------------------- başlatma denetimleri
+def test_ayni_ham_video_farkli_hedefte_ayri_taslak_olur(kc):
+    v = hepsini_yukle(kc, VERI, platformlar=["instagram"])
+    ilk = bitir(kc, v["id"]).json()["taslak"]
+    d = kesit.depo(kc.app)
+    r = baslat(kc, VERI, kanal="komixi", platformlar=["instagram"])
+    assert r.status_code == 200
+    ikinci = r.json()["taslak"]
+    assert ikinci != ilk
+    assert d.taslak(ilk)["hedef"] == {"kanal": "ctrl-agame", "platformlar": ["instagram"]}
+    assert d.taslak(ikinci)["hedef"] == {"kanal": "komixi", "platformlar": ["youtube"]}
+    assert d.ham_yolu(ikinci).read_bytes() == VERI
+    assert os.path.samefile(d.ham_yolu(ilk), d.ham_yolu(ikinci))
+    # Aynı markanın başka hedefi de ayrı; sıra farkı ise aynı hedef kümesi.
+    ucuncu = baslat(kc, VERI, platformlar=["youtube", "instagram"]).json()["taslak"]
+    assert ucuncu not in (ilk, ikinci)
+    tekrar = baslat(kc, VERI, platformlar=["instagram", "youtube"]).json()["taslak"]
+    assert tekrar == ucuncu
+
+
+def test_ilk_is_kuyruga_yazilamazsa_yeniden_acilista_kurtarilir(kc, monkeypatch):
+    v = hepsini_yukle(kc, VERI)
+    d, m = kesit.depo(kc.app), komixi_c.merkez(kc.ic)
+    kok = m.kok
+    gercek = m.is_ekle
+
+    def ariza(*a, **kw):
+        raise OSError("fixture queue unavailable")
+
+    monkeypatch.setattr(m, "is_ekle", ariza)
+    try:
+        d.tamamla(v["id"], is_kur=lambda t, mod: kesit.is_kur(m, d, t, mod))
+    except OSError:
+        pass
+    monkeypatch.setattr(m, "is_ekle", gercek)
+    # Süreç belleğini değil yalnız diskteki belgeleri kullan.
+    d, m = kesit.Depo(d.kok), komixi_c.Merkez(kok)
+    kesit.uzlastir(m, d)
+    ilk = m.isler(oge="kesit:" + v["id"])
+    assert len(ilk) == 1
+    assert d.taslak(v["id"])["is"]["id"] == ilk[0]["id"]
+    d, m = kesit.Depo(d.kok), komixi_c.Merkez(kok)
+    kesit.uzlastir(m, d)
+    assert [i["id"] for i in m.isler(oge="kesit:" + v["id"])] == [ilk[0]["id"]]
+
+
+def test_ilk_is_bitmis_olsa_da_kayip_taslak_baglantisi_kopya_is_acmaz(kc):
+    v = hepsini_yukle(kc, VERI)
+    tid = bitir(kc, v["id"]).json()["taslak"]
+    d, m = kesit.depo(kc.app), komixi_c.merkez(kc.ic)
+    i = m.is_al(True)
+    assert m.is_bitti(i["id"], {}, i.get("jeton"))
+    t = d.taslak(tid)
+    t["is"] = None  # Kuyruk yazıldıktan sonra taslağın yazılamadığı çökme penceresi.
+    d.kaydet(t)
+    d, m = kesit.Depo(d.kok), komixi_c.Merkez(m.kok)
+    kesit.uzlastir(m, d)
+    assert [j["id"] for j in m.isler(oge="kesit:" + tid)] == [i["id"]]
+    assert d.taslak(tid)["is"]["id"] == i["id"]
+
+
+def test_ilk_is_arizasinda_video_korunur_turkce_durumla_tekrar_denenir(kc, monkeypatch):
+    v = hepsini_yukle(kc, VERI)
+    m = komixi_c.merkez(kc.ic)
+    gercek = m.is_ekle
+    monkeypatch.setattr(m, "is_ekle", lambda *a, **kw: (_ for _ in ()).throw(OSError("fixture")))
+    r = bitir(kc, v["id"])
+    assert r.status_code == 200
+    tid = r.json()["taslak"]
+    assert kesit.depo(kc.app).ham_yolu(tid).read_bytes() == VERI
+    assert "kendiliğinden yeniden denenecek" in kc.get(f"/kesit/{tid}").text
+    monkeypatch.setattr(m, "is_ekle", gercek)
+    assert bitir(kc, v["id"]).status_code == 200
+    assert len(m.isler(oge="kesit:" + tid)) == 1
+    assert kesit.depo(kc.app).taslak(tid)["hata"] == ""
+
+
+
+
 def test_baslatma_boyut_ozet_kanal_ve_disk_denetimi_turkce(kc):
     r = c_ = baslat(kc, b"x" * (64 * 1024 + 1))
     assert r.status_code == 413 and "büyük" in r.json()["mesaj"]
@@ -369,14 +447,15 @@ def _kota_paketi(t, saat):
     return p
 
 
-def test_kota_dolunca_sifirlama_gelince_yalniz_metin_isi_kurulur(kc):
+def test_kota_dolunca_sifirlama_gelince_yalniz_metin_isi_kurulur(kc, monkeypatch):
+    import datetime as dt
+    once = dt.datetime(2026, 12, 16, 14, 0).timestamp()
+    monkeypatch.setattr(kesit.time, "time", lambda: once)
     t = yeni_taslak(kc)
     ajan_bitir(kc, t, _kota_paketi(t, "2026-12-16 14:39"))
     sayfa = kc.get(f"/kesit/{t}").text
     assert "Kendiliğinden yeniden denenecek: 2026-12-16 14:39" in sayfa
     d, m = kesit.depo(kc.app), komixi_c.merkez(kc.ic)
-    import datetime as dt
-    once = dt.datetime(2026, 12, 16, 14, 0).timestamp()
     sonra = dt.datetime(2026, 12, 16, 14, 45).timestamp()
     assert kesit.ai_yeniden(m, d, simdi=once) == 0
     assert kesit.ai_yeniden(m, d, simdi=sonra) == 1
