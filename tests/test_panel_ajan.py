@@ -100,6 +100,22 @@ def test_imza_uyusmazsa_is_yapilmaz(dizin):
         pa.imza_denetle({"imza": "0" * 16}, j)
 
 
+def test_metin_isi_yeniden_basmaya_takilmaz_ama_baska_metin_degisikligine_takilir(dizin):
+    """Başlık kaydı ile yeniden basma art arda sıraya girince yeniden basma videoyu değiştirir; metin kaydı bu yüzden
+    düşmemeli. Başlık/açıklama dosyası bu arada değiştiyse ise düşmeli (üstüne yazılmaz)."""
+    j = klip(dizin)
+    veri = {"imza": pa.kk.imza({"json": j, "mp4": j.with_suffix(".mp4")}), "duz_imza": pa.kk.duz_imza(j)}
+    j.with_suffix(".mp4").write_bytes(b"yeniden basilmis video")          # yeniden basma bitti
+    with pytest.raises(pa.Kalici):
+        pa.imza_denetle(veri, j)                                          # tam imza değişti
+    pa.duz_imza_denetle(veri, j)                                          # metin işi yine de geçer
+    pa.kd.duzenleme_yolu(j).write_text('{"metin": {"baslik": "başka"}}', encoding="utf-8")
+    with pytest.raises(pa.Kalici, match="Başlık/açıklama"):
+        pa.duz_imza_denetle(veri, j)
+    with pytest.raises(pa.Kalici):
+        pa.duz_imza_denetle({"imza": "0" * 16}, j)                         # eski iş: tam imzaya döner
+
+
 def test_hata_siniflari():
     assert pa.siniflandir(pa.Kalici("x")) == ("x", True)
     assert pa.siniflandir(pa.kyn.YenidenHatasi("font yok"))[1] is True

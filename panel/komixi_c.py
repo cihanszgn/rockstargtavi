@@ -706,6 +706,8 @@ async def klip_islem(request: Request):
     if degistiren and (o.get("durum") == "yayinda" or (pay and not pay["bitti"])):
         return yazma._yonlendir(_geri(kimlik), {"mesaj": "Bu klip yayında ya da paylaşım sırasında; değiştirilemez."})
     veri: dict = {"oge": kimlik, "goreli": o.get("goreli"), "imza": o.get("imza")}
+    if islem in ("metin", "kaldir", "kurtar", "geri_getir") and o.get("duz_imza"):
+        veri["duz_imza"] = o["duz_imza"]   # yalnız düzenleme dosyasına yazan iş: yeniden basma çakışma sayılmaz
     if islem == "metin":
         alan, h = _metin_alanlari(form)
         if h:

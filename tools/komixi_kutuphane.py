@@ -74,6 +74,16 @@ def imza(o: dict) -> str:
     return h.hexdigest()[:16]
 
 
+def duz_imza(json_yol) -> str:
+    """Yalnız elle düzenleme dosyasının (başlık/açıklama/işaretler) içerik imzası. Yeniden basma videoyu değiştirir
+    ama bu dosyaya dokunmaz; metin kaydı bu imzayla denetlenince arka arkaya gelen iki iş birbirini boşuna düşürmez."""
+    try:
+        veri = kd.duzenleme_yolu(json_yol).read_bytes()
+    except OSError:
+        return "yok"
+    return hashlib.sha256(veri).hexdigest()[:16]
+
+
 def _juri_puani(paket: dict, kayit: dict) -> float | None:
     for kaynak in (((kayit.get("kalite") or {}).get("juri") or {}), (paket.get("juri") or {})):
         p = kaynak.get("puan")
@@ -130,7 +140,7 @@ def oge_ozeti(o: dict, manifest: dict, simdi: float | None = None) -> dict:
     onizleme_url = (taban + yayinda["mp4_540"]) if taban and yayinda.get("mp4_540") and ks.yayinda_gecerli(kayit) else ""
     aciklama = (yan or {}).get("aciklama") or {}
     return {
-        "kimlik": o["id"], "goreli": o["goreli"], "imza": imza(o),
+        "kimlik": o["id"], "goreli": o["goreli"], "imza": imza(o), "duz_imza": duz_imza(o["json"]),
         "yayinci": o.get("yayinci") or "", "kisa_ad": o.get("kisa_ad") or "", "oyun": o.get("oyun") or "",
         "kanal_url": o.get("kanal_url") or "", "vod_url": str(paket.get("vod_url") or ""),
         "yayin_tarihi": o.get("yayin_tarihi") or "", "uretim": _zaman(uretim),

@@ -14,7 +14,7 @@ GITHUB_ED25519="SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU"   # api.gith
 
 kod_kur() {
   install -d -o root -g root -m 755 "$KOD/panel"
-  for f in __init__.py yazici.py dogrula.py jsonmetin.py; do
+  for f in __init__.py yazici.py dogrula.py jsonmetin.py stil_kurallari.py; do
     install -o root -g root -m 644 "$KAYNAK/$f" "$KOD/panel/$f"
   done
 }
@@ -45,13 +45,16 @@ fi
 
 if [ "$ADIM" = baslat ]; then
   kod_kur
+  mapfile -t DOSYALAR < <(cd "$KOD" && python3 -c "from panel import dogrula; print('\n'.join('/' + d for d in dogrula.DOSYALAR))")
+  systemctl stop panel-yazici.service 2>/dev/null || true   # seyrek kopya değişirken yazma olmasın
   if [ ! -d "$EV/depo/.git" ]; then
     sudo -u panelyazici git clone --quiet --depth 1 --filter=blob:none --no-checkout --branch main "$URL" "$EV/depo"
-    mapfile -t DOSYALAR < <(cd "$KOD" && python3 -c "from panel import dogrula; print('\n'.join(dogrula.DOSYALAR))")
     sudo -u panelyazici git -C "$EV/depo" sparse-checkout set --no-cone "${DOSYALAR[@]}"
     sudo -u panelyazici git -C "$EV/depo" config core.autocrlf false
     sudo -u panelyazici git -C "$EV/depo" checkout --quiet main
   fi
+  # İzin listesi büyüdükçe (Faz C: stiller.json) seyrek kopya her başlatmada listeye eşitlenir.
+  sudo -u panelyazici git -C "$EV/depo" sparse-checkout set --no-cone "${DOSYALAR[@]}"
   install -o root -g root -m 644 "$KAYNAK/sunucu/panel-yazici.service" /etc/systemd/system/panel-yazici.service
   systemctl daemon-reload
   systemctl enable --now panel-yazici.service

@@ -334,6 +334,24 @@ def test_klip_islemleri_csrf_ve_dogrulama(kortam):
     assert c.get("/api/komixi/is/" + bekleyen[0]["id"]).json()["durum"] == "iptal"
 
 
+def test_metin_ve_isaret_isleri_duzenleme_imzasini_tasir(kortam):
+    c, _, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1", duz_imza="d-kl1"))
+    j = csrf_al(c)
+    c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "metin", "baslik": "Yeni 🎮 ĞÜŞİÖÇ", "aciklama": "x"})
+    c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "yeniden_isle", "metin": "İyi oyun", "stil": "A"})
+    c.post("/komixi/klip/kl1/islem", data={"csrf": j, "islem": "kaldir"})
+    app = c.app
+    while not hasattr(app, "state"):                                       # güvenlik ara katmanının içindeki uygulama
+        app = app.app
+    isler = {i["tur"]: i for i in komixi_c.merkez(app)._isler}
+    assert isler["metin_kaydet"]["veri"]["duz_imza"] == "d-kl1" and isler["metin_kaydet"]["veri"]["imza"] == "i-kl1"
+    assert isler["metin_kaydet"]["veri"]["baslik"] == "Yeni 🎮 ĞÜŞİÖÇ"
+    assert isler["kaldir"]["veri"]["duz_imza"] == "d-kl1"
+    assert "duz_imza" not in isler["yeniden_isle"]["veri"]                 # videoyu değiştiren iş tam imzayla denetlenir
+
+
 def test_yayindaki_klip_degistirilemez_ve_paylasilamaz(kortam):
     c, _, _ = kortam
     giris(c)

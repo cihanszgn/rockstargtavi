@@ -3,12 +3,13 @@
 #   powershell -ExecutionPolicy Bypass -File tools\panel_ajan_kur.ps1            # kur (ya da güncelle) ve başlat
 #   powershell -ExecutionPolicy Bypass -File tools\panel_ajan_kur.ps1 -Durum     # görev + süreç + son günlük satırları
 #   powershell -ExecutionPolicy Bypass -File tools\panel_ajan_kur.ps1 -Kaldir    # görevi kaldır (dosya silmez)
-# Görev: oturum açılınca başlar, pencere açmaz (conhost --headless), çökünce 1 dk arayla 3 kez yeniden dener,
+# Görev: oturum açılınca başlar, pencere açmaz (conhost --headless), ölürse 5 dk nöbet tetiği yeniden başlatır,
 # süre sınırı yok, pilde de çalışır, aynı anda tek kopya (ajan ayrıca ajan.kilit ile kendini korur).
 # Uyku/uyanma: süreç uykuda donar, uyanınca bağlantı kendiliğinden yeniden kurulur (ajan içinde).
 param([switch]$Kaldir, [switch]$Durum)
 $ErrorActionPreference = 'Stop'
 $Ad = 'Komixi Panel Ajani'
+$Kullanici = "$env:USERDOMAIN\$env:USERNAME"
 $Kok = Split-Path -Parent $PSScriptRoot
 $Betik = Join-Path $PSScriptRoot 'panel_ajan.py'
 $Py = (Get-Command py.exe).Source
@@ -47,14 +48,17 @@ if (-not (Test-Path $Ayar) -and -not $env:KOMIXI_AJAN_ANAHTAR) {
 
 $Eylem = New-ScheduledTaskAction -Execute 'conhost.exe' `
     -Argument ("--headless `"{0}`" -3.12 `"{1}`"" -f $Py, $Betik) -WorkingDirectory $Kok
-$Tetik = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
+# Oturum açılışı + 5 dakikada bir nöbet: süreç ölmüşse (çökme, elle kapatma) en geç 5 dk içinde yeniden kalkar.
+# Çalışıyorsa nöbet tetiği yok sayılır (MultipleInstances IgnoreNew; ajan ayrıca ajan.kilit ile tek kopyadır).
+$Nobet = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 5)
+$Tetik = @((New-ScheduledTaskTrigger -AtLogOn -User $Kullanici), $Nobet)
 $Ayarlar = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
     -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1) `
     -MultipleInstances IgnoreNew -StartWhenAvailable -Hidden
-$Kisi = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive -RunLevel Limited
+$Kisi = New-ScheduledTaskPrincipal -UserId $Kullanici -LogonType Interactive -RunLevel Limited
 Register-ScheduledTask -TaskName $Ad -Action $Eylem -Trigger $Tetik -Settings $Ayarlar -Principal $Kisi `
     -Description 'Komixi içerik paneli için bilgisayar ajanı (giden WebSocket, yalnız izinli işler). tools/panel_ajan_kur.ps1' `
-    -Force | Out-Null
+    -Force -ErrorAction Stop | Out-Null
 Get-AjanSureci | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
-Start-ScheduledTask -TaskName $Ad
+Start-ScheduledTask -TaskName $Ad -ErrorAction Stop
 Write-Output "Kuruldu ve başlatıldı: $Ad"

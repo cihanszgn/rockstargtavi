@@ -200,6 +200,15 @@ def imza_denetle(veri: dict, y: pathlib.Path) -> None:
         raise Kalici("Klip bu arada değişti; sayfayı yenileyip yeniden dene.")
 
 
+def duz_imza_denetle(veri: dict, y: pathlib.Path) -> None:
+    """Yalnız düzenleme dosyasına yazan işler (metin, kaldır/kurtar/geri getir): video yeniden basıldıysa çakışma sayılmaz,
+    yalnız başlık/açıklama/işaretler bu arada başka yerden değiştiyse iş yapılmaz. Eski işte (alan yoksa) tam imza."""
+    if "duz_imza" not in veri:
+        imza_denetle(veri, y)
+    elif kk.duz_imza(y) != veri["duz_imza"]:
+        raise Kalici("Başlık/açıklama bu arada başka yerden değişti; sayfayı yenileyip yeniden dene.")
+
+
 @contextlib.contextmanager
 def klip_kilidi(ne: str, bekle_sn: float):
     """Klip hattıyla aynı kilit (klip çıkarma, onay, yükleme aynı anda dosyaya dokunmaz)."""
@@ -571,27 +580,31 @@ class Ajan:
             son = time.monotonic() + POSTER_BUTCE_SN
             dolu = False
             uretilen = 0
-            with tempfile.TemporaryDirectory(prefix="panel-ajan-") as gecici:
-                for o in sorted(belge["ogeler"], key=lambda x: str(x.get("uretim") or ""), reverse=True):
-                    m = onb.setdefault(o["imza"], {})
-                    if m.get("poster") in var or dolu or time.monotonic() > son:
-                        continue
-                    mp4 = (pathlib.Path(d) / o["goreli"]).with_suffix(".mp4")
-                    hedef = pathlib.Path(gecici) / "kapak.jpg"
-                    try:
-                        poster_uret(mp4, hedef, float(o.get("sure_sn") or 0))
-                        ad = self.istemci.medya_koy(hedef, "jpg")
-                    except Kalici as e:
-                        if "yeri doldu" in str(e):
-                            dolu = True
-                        gunluk(f"kapak üretilemedi {o['kimlik']}: {e}")
-                        continue
-                    m["poster"] = ad
-                    var.add(ad)
-                    uretilen += 1
             imzalar = {o["imza"] for o in belge["ogeler"]}
-            onb = {k: v for k, v in onb.items() if k in imzalar and v}
-            _json_yaz(kok() / "medya_onbellek.json", onb)
+            try:
+                with tempfile.TemporaryDirectory(prefix="panel-ajan-") as gecici:
+                    for o in sorted(belge["ogeler"], key=lambda x: str(x.get("uretim") or ""), reverse=True):
+                        m = onb.setdefault(o["imza"], {})
+                        if m.get("poster") in var or dolu or time.monotonic() > son or self.dur.is_set():
+                            continue
+                        mp4 = (pathlib.Path(d) / o["goreli"]).with_suffix(".mp4")
+                        hedef = pathlib.Path(gecici) / "kapak.jpg"
+                        try:
+                            poster_uret(mp4, hedef, float(o.get("sure_sn") or 0))
+                            ad = self.istemci.medya_koy(hedef, "jpg")
+                        except Kalici as e:
+                            if "yeri doldu" in str(e):
+                                dolu = True
+                            gunluk(f"kapak üretilemedi {o['kimlik']}: {e}")
+                            continue
+                        m["poster"] = ad
+                        var.add(ad)
+                        uretilen += 1
+                        if uretilen % 10 == 0:  # süreç ölürse yüklenen kapaklar yeniden üretilmesin
+                            _json_yaz(kok() / "medya_onbellek.json", {k: v for k, v in onb.items() if v})
+            finally:
+                onb = {k: v for k, v in onb.items() if k in imzalar and v}
+                _json_yaz(kok() / "medya_onbellek.json", onb)
             for o in belge["ogeler"]:
                 medya = {k: v for k, v in (onb.get(o["imza"]) or {}).items() if k in ("poster", "onizleme") and v in var}
                 if medya:
@@ -789,7 +802,7 @@ class Ajan:
     def is_metin_kaydet(self, veri: dict) -> dict:
         y = klip_json(veri)
         with klip_kilidi("başlık/açıklama kaydı", KILIT_BEKLE_SN[False]):
-            imza_denetle(veri, y)
+            duz_imza_denetle(veri, y)
             ayar = ky.ayar_oku()
             o = self._oge_bul(y, veri["oge"], ayar)
             ek_yasak = tuple((ayar.get("ayar") or {}).get("aciklama_yasak_kelimeler") or ())
@@ -814,7 +827,7 @@ class Ajan:
     def _isaret(self, veri: dict, ne: str, degistir) -> dict:
         y = klip_json(veri)
         with klip_kilidi(ne, KILIT_BEKLE_SN[False]):
-            imza_denetle(veri, y)
+            duz_imza_denetle(veri, y)
             dz = kd.oku(y)
             once = json.dumps(dz, sort_keys=True)
             degistir(dz)
