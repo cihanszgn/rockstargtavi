@@ -129,6 +129,20 @@ class KartTests(unittest.TestCase):
             self.assertNotEqual(fotosuz, ig.read_bytes())
             self.assertEqual(self._derle([haber], hedef, foto=True), 0)
 
+    def test_arsiv_adayi_ile_ayni_ig_karti_her_derlemede_iki_kez_cizilmez(self):
+        from datetime import timedelta
+        haber = self._haber()
+        haber["tarih"] = (date.today() - timedelta(days=6)).isoformat()   # IG_GUN < yaş <= IG_SAKLA
+        arsiv = copy.deepcopy(haber)
+        arsiv["sosyal_tur"] = "arsiv"
+        with tempfile.TemporaryDirectory() as t:
+            hedef = pathlib.Path(t)
+            self._derle([haber], hedef, sosyal=[arsiv])
+            ig = hedef / pathlib.Path(sd.kart_ad(haber["id"], "tr", "ig")).name
+            ilk = ig.read_bytes()
+            self.assertEqual(self._derle([haber], hedef, sosyal=[arsiv]), 0, "aynı dosyayı iki döngü sırayla ezmemeli")
+            self.assertEqual(ilk, ig.read_bytes(), "son sözü yine sosyal (arşiv) kartı söyler")
+
     def test_stil_degisince_kartlar_yeniden_cizilir(self):
         import klip_stil
         haber = self._haber()

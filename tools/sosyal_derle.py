@@ -700,6 +700,9 @@ def kartlar(veri: list[dict], sosyal=None, *, cikti=None) -> tuple[int, int]:
         return kaydet(img, yol, tip, iz + ("-eksik" if durum["eksik"] else ""))
 
     gerekli, yeni = set(), 0
+    # Sosyal (arşiv vb.) adayı haberle aynı kimliği taşıyabilir: aynı IG dosyasını iki döngü sırayla ezip her
+    # derlemede iki kez çizmesin; son sözü önceden olduğu gibi sosyal kartı söyler.
+    sosyal_ig = {kart_yolu(x["id"], dil, "ig") for x in sosyal or [] if x.get("sosyal_tur") != "haber" for dil in x["diller"]}
     if cikti is None:
         yeni += kaydet(marka_karti(), KOK / "og.png", "og")
     for x in veri:
@@ -711,7 +714,7 @@ def kartlar(veri: list[dict], sosyal=None, *, cikti=None) -> tuple[int, int]:
             if yas <= IG_SAKLA:  # IG kartı her dilde üretilir; hesap anahtarı sonradan eklense de hazır olsun
                 yol = kart_yolu(x["id"], dil, "ig")
                 gerekli.add(yol.name)
-                if yas <= IG_GUN or yol.exists():
+                if (yas <= IG_GUN or yol.exists()) and yol not in sosyal_ig:
                     yeni += ciz_kaydet(x, dil, 1080, 1350, True, yol, "ig")
     for x in sosyal or []:
         if x.get("sosyal_tur") == "haber":
