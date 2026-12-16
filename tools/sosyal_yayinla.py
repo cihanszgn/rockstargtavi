@@ -1131,7 +1131,12 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
         elif platform == "youtube" and rec.get("oturum") and rec.get("boyut"):
             try:
                 klip_mi = rec.get("sosyal_tur") in KLIP_TURLERI
-                video = ks.bul(ks.yukle(klip_yolu), rec["id"]) if klip_mi else vs.bul(vs.yukle(manifest_yolu), rec["id"], dil)
+                if rec.get("medya_url"):
+                    video = {"mp4_1080": rec["medya_url"]}  # panelden yüklenen kesit: kendi genel medya adresi
+                elif klip_mi:
+                    video = ks.bul(ks.yukle(klip_yolu), rec["id"])
+                else:
+                    video = vs.bul(vs.yukle(manifest_yolu), rec["id"], dil)
                 durum, s = yt_oturum_sorgu(ag, rec["oturum"], rec["boyut"])
                 if durum == "surmekte":
                     if not video:
@@ -1801,6 +1806,15 @@ def main(argv=None) -> int:
             return komixi_paylas(k, ayar, veri, kayit_yolu=KAYIT, manifest_yolu=vs.MANIFEST_YOLU, tum=sirlari_oku(),
                                  ag=Ag(), dry_run=a.dry_run, simdi=simdi, hatalar=komut_hatalari, klip_yolu=klip_yolu,
                                  iptal_denetle=None if a.dry_run else iptal_denetle)
+        if k.get("tur") == "kesit_paylas":
+            m_yol = klip_yolu or KOK / "data" / "klipler.json"
+            taban = ks.yukle(m_yol).get("taban") if m_yol.exists() else None
+            durum, ayrinti = kesit_paylas(k, ayar, kayit_yolu=KAYIT, tum=sirlari_oku(), ag=Ag(), dry_run=a.dry_run,
+                                          simdi=simdi, taban=taban or ks.TABAN_VARSAYILAN,
+                                          iptal_denetle=None if a.dry_run else iptal_denetle)
+            if durum == "hata":
+                komut_hatalari.append(f"kesit {k['oge']}: {ayrinti}")
+            return durum, ayrinti
         return panel_paylas(k, ayar, veri, kuyruk, kayit_yolu=KAYIT, manifest_yolu=vs.MANIFEST_YOLU, tum=sirlari_oku(),
                             ag=Ag(), dry_run=a.dry_run, simdi=simdi, hatalar=komut_hatalari)
     panel_komut.komutlari_isle(KOK / "sosyal", simdi, yurut, dry_run=a.dry_run)
@@ -1987,6 +2001,121 @@ def komixi_paylas(komut: dict, ayar: dict, veri: list, *, kayit_yolu, manifest_y
         return "atlandi", "Klip hesabı anahtarı yok: " + ", ".join(atlanan)
     neden = next((s for s in reversed(satirlar) if s.strip()), "")
     return "bekle", (neden or "Sessiz saat ya da günlük sınır: sonraki turda yeniden denenecek.")[:300]
+
+KESIT_PLATFORM = {"youtube": ("youtube", "short", "youtube"), "instagram": ("instagram", "reel", "instagram_reel")}
+
+
+def kesit_paylas(komut: dict, ayar: dict, *, kayit_yolu: pathlib.Path, tum: dict, ag, dry_run: bool, simdi: datetime,
+                 taban: str = ks.TABAN_VARSAYILAN, iptal_denetle=None, cikti=print) -> tuple[str, str]:
+    """Faz D: panelden yüklenip Cio'nun onayladığı kesit (``kesit_paylas`` komutu). Metin komutun içindedir; video
+    bilgisayarın genel medya dizinine yüklediği ``kesit-<sha256>.mp4``'tür ve özeti onaylanan sürümle aynı olmalıdır.
+    Komixi -> klip hesabı, yalnız YouTube Shorts; ctrl-agame -> TR hesapları, YouTube Shorts ve/veya Instagram Reels.
+    Gönderi defterinde kaydı (niyet/tamam) olan hedef ikinci kez yüklenmez: GH yeniden koşusu ve çift basış güvenli.
+    -> (durum, ayrıntı); ``bekle`` = medya henüz yayında değil, sessiz saat ya da günlük sınır."""
+    kanal, platformlar = komut.get("kanal"), list(komut.get("platformlar") or [])
+    if kanal == "komixi" and platformlar != ["youtube"]:
+        return "atlandi", "Komixi klibi yalnız YouTube Shorts olarak paylaşılır."
+    if kanal not in ("komixi", "ctrl-agame") or not platformlar or any(p not in KESIT_PLATFORM for p in platformlar):
+        return "atlandi", "Paylaşım hedefi geçersiz."
+    metin = komut.get("metin") if isinstance(komut.get("metin"), dict) else {}
+    sha = str(komut.get("video_sha256") or "")
+    if not metin.get("baslik") or ks.metin_ozeti(metin) != komut.get("metin_ozeti") or not re.fullmatch(r"[0-9a-f]{64}", sha):
+        return "atlandi", "Başlık/açıklama onaylanan sürümden farklı; paylaşılmadı. Panelde yeniden Paylaş'a bas."
+    etiketler = ["#" + str(e).lstrip("#") for e in metin.get("etiketler") or []]
+    govde = "\n\n".join(b for b in (str(metin.get("aciklama") or "").strip(), " ".join(etiketler)) if b)
+    x = {"id": komut["oge"], "sosyal_tur": "klip",
+         "diller": {"tr": {"baslik": metin["baslik"], "yt_aciklama": govde, "ig_aciklama": govde,
+                           "etiketler": etiketler}}}
+    video = {"mp4_1080": f"{taban}kesit-{sha}.mp4"}
+    if komut.get("poster"):
+        video["kapak"] = f"{taban}kesit-{komut['poster']}"
+    kip = komut.get("kip")
+    a = komixi_ayari(ayar, kip == "simdi") if kanal == "komixi" else copy.deepcopy(ayar)
+    # Cio'nun bastığı paylaşım her zaman HERKESE AÇIK gider (otomatik gizli yükleme yok).
+    a["youtube"] = {**(a.get("youtube") if isinstance(a.get("youtube"), dict) else {}), "gizlilik": "public"}
+    kayit = json.loads(kayit_yolu.read_text(encoding="utf-8")) if kayit_yolu.exists() else {}
+
+    def kaydet():
+        if not dry_run:
+            kayit_yaz(kayit_yolu, kayit)
+
+    gun, saat = simdi.date().isoformat(), simdi.hour
+    plan, zaten = [], []
+    for p in platformlar:
+        platform, bicim, sinir = KESIT_PLATFORM[p]
+        if kanal == "komixi":
+            hesap, sir = KLIP_HESABI, hesap_sirri(tum, "youtube", KLIP_HESABI)
+        else:
+            hesap, sir = hesap_coz(a, tum, platform, KLIP_ICERIK_DILI)
+        k = anahtar(x, hesap, platform, bicim)
+        if k in kayit:
+            zaten.append(p)
+            continue
+        if p == "instagram" and "kapak" not in video:
+            return "atlandi", "Reels için kapak görseli yok; panelde yeniden işle ve Paylaş'a bas."
+        if not sir:
+            return "atlandi", f"{PLATFORM_ADI.get(p, p)} hesabının anahtarı yok."
+        plan.append((p, platform, bicim, sinir, hesap, sir, k))
+    if not plan:
+        return "atlandi", "Bu video zaten paylaşılmış (gönderi defterinde kayıtlı); ikinci kez yüklenmedi."
+    for p, platform, bicim, sinir, hesap, sir, k in plan:
+        if kanal == "komixi":
+            tavan = _tam_sayi((a.get("klip") or {}).get("komixi_gunluk_toplam"), 8)
+            if komixi_bugunku_sayi(kayit, komixi_gun(simdi)) >= tavan:
+                return "bekle", "Komixi günlük paylaşım tavanı doldu; yarın gönderilecek."
+            if kip != "simdi" and klip_sessiz_saat_mi(a, saat):
+                return "bekle", "Sessiz saat; sabah gönderilecek."
+        else:
+            if bugunku_sayi(kayit, sinir, hesap, gun) >= _tam_sayi((a.get("gunluk_en_fazla") or {}).get(sinir), 2):
+                return "bekle", f"{PLATFORM_ADI.get(p, p)} günlük sınırı doldu; sonraki gün gönderilecek."
+            if kip != "simdi" and sessiz_saat_mi(a, saat):
+                return "bekle", "Sessiz saat; sabah gönderilecek."
+    if dry_run:
+        return "tamam", "Denemede seçildi (gönderilmedi): " + ", ".join(PLATFORM_ADI.get(p[0], p[0]) for p in plan)
+    if iptal_denetle is not None:
+        iptal = iptal_denetle(komut["id"])
+        if iptal is True:
+            return "iptal", "Panelden iptal edildi; video paylaşılmadı."
+        if iptal is None:
+            return "bekle", "İptal durumu denetlenemedi (depo okunamadı); sonraki turda yeniden denenecek."
+    if not ag.yayinda_mi(video["mp4_1080"]) or ("kapak" in video and any(p[0] == "instagram" for p in plan)
+                                                and not ag.yayinda_mi(video["kapak"])):
+        return "bekle", "Video henüz genel medya dizinine yüklenmedi; bilgisayar yükleyince gönderilecek."
+    bayt = ag.indir(video["mp4_1080"])
+    if hashlib.sha256(bayt).hexdigest() != sha:
+        return "atlandi", "Yayındaki video onaylanan sürümle aynı değil; paylaşılmadı. Panelde yeniden Paylaş'a bas."
+    adresler, hata = [], None
+    for p, platform, bicim, sinir, hesap, sir, k in plan:
+        rec = {"id": x["id"], "dil": hesap, "hesap": hesap, "platform": platform, "bicim": bicim, "durum": "niyet",
+               "sosyal_tur": "klip", "niyet_zamani": simdi.isoformat(timespec="seconds"),
+               "medya_url": video["mp4_1080"], "panel_komut": komut["id"]}
+        kayit[k] = rec
+        kaydet()  # çağrıdan ÖNCE: çökse bile sonraki tur çift paylaşmaz
+
+        def ara(rec=rec, **alan):
+            rec.update(alan)
+            kaydet()
+        try:
+            if bicim == "reel":
+                sonuc = ig_paylas(ag, sir, KLIP_ICERIK_DILI, x, a, ara, video)
+            else:
+                sonuc = yt_paylas(ag, sir, KLIP_ICERIK_DILI, x, "", a, ara, video)
+        except PaylasimHatasi as h:
+            if h.kesin:
+                del kayit[k]  # platform açıkça reddetti, yayımlanmadı: sonraki tur yeniden dener
+                kaydet()
+            hata = f"{PLATFORM_ADI.get(p, p)}: {str(h)[:250]}"
+            break
+        _tamamla(rec, sonuc, simdi)
+        kaydet()
+        adresler.append(f"{PLATFORM_ADI.get(p, p)}: {sonuc.get('url') or sonuc.get('kimlik')}")
+        cikti(f"Paylaşıldı: kesit {x['id']} {p}/{hesap} {sonuc.get('url') or ''}")
+    if hata:
+        return "hata", "; ".join(adresler + [hata])
+    return "tamam", "Paylaşıldı: " + "; ".join(adresler)
+
+
+PLATFORM_ADI = {"youtube": "YouTube Shorts", "instagram": "Instagram Reels"}
 
 
 BILDIRIM_SIRRI = "KLIP_BILDIRIM_ADRESI"

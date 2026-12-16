@@ -27,6 +27,8 @@ KILIT_AD = ".panel-komut.kilit"
 KILIT_BAYAT = timedelta(minutes=45)
 SONUC_SAKLAMA = timedelta(days=14)
 HEX32 = re.compile(r"^[0-9a-f]{32}$")
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
+KESIT_KANALLARI = {"ctrl-agame": ("youtube", "instagram"), "komixi": ("youtube",)}
 # Panelin hedef adı -> (platform, biçim); sosyal_yayinla.HEDEFLER ile aynı.
 HEDEF = {"x": ("x", "gorsel"), "reddit": ("reddit", "gorsel"), "instagram": ("instagram", "gorsel"),
          "instagram_reel": ("instagram", "reel"), "youtube": ("youtube", "short")}
@@ -144,19 +146,30 @@ def komut_gecerli(k) -> bool:
     if iptal_gecerli(k):
         return True
     if not (isinstance(k, dict) and isinstance(k.get("id"), str) and bool(HEX32.match(k["id"]))
-            and k.get("tur") in ("simdi_paylas", "komixi_paylas") and isinstance(k.get("oge"), str)
+            and k.get("tur") in ("simdi_paylas", "komixi_paylas", "kesit_paylas") and isinstance(k.get("oge"), str)
             and k.get("dil") in DILLER and k.get("ad") in HEDEF and zaman(k.get("son")) is not None):
         return False
     if k["tur"] == "komixi_paylas":
         # Komixi yalnız YouTube Shorts (Cio, 2026-12-15); zamanlanan komutun saati okunabilmeli.
         return (k["ad"] == "youtube" and k["dil"] == "tr" and k.get("kip") in KOMIXI_KIPLERI
                 and (k["kip"] != "zamanla" or zaman(k.get("zaman")) is not None))
+    if k["tur"] == "kesit_paylas":
+        # Panelden yüklenen kesit: Komixi yalnız YouTube Shorts; ctrl-agame YouTube Shorts ve/veya Instagram Reels.
+        pl = k.get("platformlar")
+        izinli = KESIT_KANALLARI.get(k.get("kanal"))
+        return (izinli is not None and isinstance(pl, list) and bool(pl) and len(set(pl)) == len(pl)
+                and all(p in izinli for p in pl) and k["dil"] == "tr"
+                and k["ad"] == ("youtube" if "youtube" in pl else "instagram_reel")
+                and k.get("kip") in KOMIXI_KIPLERI and isinstance(k.get("metin"), dict)
+                and bool(HEX64.match(str(k.get("video_sha256") or "")))
+                and (k["kip"] != "zamanla" or zaman(k.get("zaman")) is not None))
     return True
 
 
 def komut_vakti_geldi(k: dict, simdi: datetime) -> bool:
     """Zamanlanmış Komixi komutu saatinden önce işlenmez (deftere de yazılmaz; sonraki turda yeniden bakılır)."""
-    return not (k.get("tur") == "komixi_paylas" and k.get("kip") == "zamanla" and zaman(k.get("zaman")) > simdi)
+    return not (k.get("tur") in ("komixi_paylas", "kesit_paylas") and k.get("kip") == "zamanla"
+                and zaman(k.get("zaman")) > simdi)
 
 
 def sonuclari_oku(sosyal: Path) -> dict:
@@ -218,7 +231,7 @@ def komutlari_isle(sosyal: Path, simdi: datetime, yurut, *, dry_run: bool, cikti
             if k["id"] in sonuclar or k["tur"] == "komixi_iptal":
                 continue  # daha önce işlendi (aynı komut ikinci kez etki etmez); iptal komutları en sonda
             kayit = {"oge": k["oge"], "dil": k["dil"], "ad": k["ad"], "kim": str(k.get("kim", ""))[:60]}
-            if k["tur"] == "komixi_paylas" and k["id"] in iptaller:
+            if k["tur"] in ("komixi_paylas", "kesit_paylas") and k["id"] in iptaller:
                 kayit.update(durum="iptal", zaman=simdi.isoformat(timespec="seconds"),
                              ayrinti="Panelden iptal edildi; klip paylaşılmadı.")
                 cikti(f"Panel komutu {k['id'][:8]}: panelden iptal edildi, paylaşılmadı.")

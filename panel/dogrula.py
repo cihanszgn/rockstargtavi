@@ -16,6 +16,7 @@ Geri alma, yamaların tersidir (eski ↔ yeni) ve aynı denetimden geçer.
 from __future__ import annotations
 
 import copy
+import hashlib
 import ipaddress
 import json
 import re
@@ -41,7 +42,10 @@ PLATFORMLAR = ("x", "reddit", "instagram", "instagram_reel", "youtube")
 DILLER = ("tr", "en", "fr", "es", "de", "nl", "zh")
 TURLER = ("haber", "takvim", "firsat", "ucretsiz", "rehber", "arsiv", "klip", "derleme")
 ROLLER = ("resmi", "kesif", "karma")
-KOMUT_TURLERI = ("simdi_paylas", "komixi_paylas", "komixi_iptal")
+KOMUT_TURLERI = ("simdi_paylas", "komixi_paylas", "komixi_iptal", "kesit_paylas")
+# Faz D: panelden yüklenen kesit. Kanal -> izinli platformlar (Komixi yalnız YouTube Shorts; Cio, 2026-12-15).
+KESIT_KANALLARI = {"ctrl-agame": ("youtube", "instagram"), "komixi": ("youtube",)}
+KESIT_POSTER = re.compile(r"^[0-9a-f]{64}\.jpg$")
 # Komixi paylaşım kipi: paylas = sınırlar ve sessiz saat geçerli; zamanla = o saatten önce gitmez;
 # simdi = sessiz saat ve aralık/günlük açık sınır atlanır (yalnız Komixi günlük toplam tavanı kalır).
 KOMIXI_KIPLERI = ("paylas", "zamanla", "simdi")
@@ -392,8 +396,11 @@ def komut_hatasi(k, yeni: bool = False) -> list[str]:
     h = []
     komixi = k.get("tur") == "komixi_paylas"
     iptal = k.get("tur") == "komixi_iptal"
+    kesit = k.get("tur") == "kesit_paylas"
     izinli = {"id", "tur", "oge", "dil", "ad", "olusturma", "son", "kim"} | (
-        {"kip", "zaman", "imza", "metin_ozeti", "video_sha256"} if komixi else {"hedef"} if iptal else set())
+        {"kip", "zaman", "imza", "metin_ozeti", "video_sha256"} if komixi else {"hedef"} if iptal else
+        {"kip", "zaman", "kanal", "platformlar", "metin", "metin_ozeti", "video_sha256", "poster", "surum_no"}
+        if kesit else set())
     if set(k) - izinli:
         h.append("Komutta bilinmeyen alan.")
     if not (isinstance(k.get("id"), str) and HEX32.match(k["id"])):
@@ -407,7 +414,7 @@ def komut_hatasi(k, yeni: bool = False) -> list[str]:
     if k.get("ad") not in PLATFORMLAR:
         h.append("Hedef geçersiz.")
     o, s = zaman(k.get("olusturma")), zaman(k.get("son"))
-    if not o or not s or not timedelta(0) < s - o <= (KOMIXI_KOMUT_SURESI if komixi or iptal else timedelta(hours=24)):
+    if not o or not s or not timedelta(0) < s - o <= (KOMIXI_KOMUT_SURESI if komixi or iptal or kesit else timedelta(hours=24)):
         h.append("Komut süresi geçersiz.")
     if iptal:
         # "Paylaşımı iptal et": hedef, aynı klibin komixi_paylas komutu. İş akışı hedefi yüklemeden düşürür.
@@ -435,7 +442,66 @@ def komut_hatasi(k, yeni: bool = False) -> list[str]:
             h.append("Komutta onaylanan sürüm bilgisi yok; sayfayı yenileyip yeniden Paylaş'a bas.")
         if ('video_sha256' in k or yeni) and not HEX64.fullmatch(str(k.get('video_sha256') or '')):
             h.append("Onaylanan video özeti eksik veya geçersiz; yeniden Paylaş'a bas.")
+    if kesit:
+        h += _kesit_komut_hatasi(k, o, s)
     return h
+
+
+def _metin_ozeti(metin: dict) -> str:
+    """tools/klip_sosyal.metin_ozeti ve panel/komixi_c.metin_ozeti ile aynı kanonik özet."""
+    kanon = {"baslik": metin.get("baslik", ""), "aciklama": metin.get("aciklama", ""),
+             "etiketler": list(metin.get("etiketler") or [])}
+    return hashlib.sha256(json.dumps(kanon, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def _kesit_komut_hatasi(k: dict, o, s) -> list[str]:
+    """kesit_paylas: metin komutun içindedir (iş akışının panele erişimi yok); onay anındaki özetle aynı olmalı."""
+    h = []
+    kanal, pl = k.get("kanal"), k.get("platformlar")
+    if kanal not in KESIT_KANALLARI:
+        h.append("Kanal geçersiz.")
+    elif kanal == "komixi" and pl != ["youtube"]:
+        h.append("Komixi klibi yalnız YouTube Shorts olarak paylaşılır.")
+    elif (not isinstance(pl, list) or not pl or len(set(pl)) != len(pl)
+          or any(p not in KESIT_KANALLARI[kanal] for p in pl)):
+        h.append("Paylaşım hedefi geçersiz.")
+    elif k.get("ad") != ("youtube" if "youtube" in pl else "instagram_reel"):
+        h.append("Hedef geçersiz.")
+    if k.get("dil") != "tr":
+        h.append("Dil geçersiz.")
+    if not (isinstance(k.get("oge"), str) and re.fullmatch(r"kesit-[0-9a-f]{32}", k["oge"])):
+        h.append("Öğe kimliği geçersiz.")
+    if k.get("kip") not in KOMIXI_KIPLERI:
+        h.append("Paylaşım kipi geçersiz.")
+    z = zaman(k.get("zaman")) if "zaman" in k else None
+    if k.get("kip") == "zamanla":
+        if not z or not o or not s or not o <= z < s:
+            h.append("Zamanlanan saat geçersiz.")
+    elif "zaman" in k:
+        h.append("Zaman yalnız zamanlanmış paylaşımda verilir.")
+    m = k.get("metin")
+    if not isinstance(m, dict) or set(m) != {"baslik", "aciklama", "etiketler"}:
+        h.append("Paylaşım metni eksik.")
+    else:
+        b, a, e = m["baslik"], m["aciklama"], m["etiketler"]
+        if not (isinstance(b, str) and b.strip() and len(b) <= 100 and "\n" not in b):
+            h.append("Başlık boş, tek satır ve en çok 100 karakter olmalı.")
+        if not (isinstance(a, str) and len(a) <= 4000):
+            h.append("Açıklama en çok 4000 karakter olabilir.")
+        if not (isinstance(e, list) and len(e) <= 15
+                and all(isinstance(x, str) and re.fullmatch(r"#\w{1,50}", x) for x in e)):
+            h.append("Etiketler geçersiz.")
+        if not h and k.get("metin_ozeti") != _metin_ozeti(m):
+            h.append("Onaylanan metin özeti tutmuyor.")
+    if not (isinstance(k.get("metin_ozeti"), str) and HEX64.match(k["metin_ozeti"])):
+        h.append("Onaylanan metin özeti tutmuyor.")
+    if not HEX64.fullmatch(str(k.get("video_sha256") or "")):
+        h.append("Onaylanan video özeti eksik veya geçersiz; yeniden Paylaş'a bas.")
+    if "poster" in k and not (isinstance(k["poster"], str) and KESIT_POSTER.match(k["poster"])):
+        h.append("Kapak adı geçersiz.")
+    if "surum_no" in k and not (type(k["surum_no"]) is int and 1 <= k["surum_no"] <= 10_000):
+        h.append("Sürüm numarası geçersiz.")
+    return list(dict.fromkeys(h))
 
 
 def komutlar_dogrula(b) -> list[str]:
