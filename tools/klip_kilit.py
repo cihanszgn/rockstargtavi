@@ -137,7 +137,11 @@ class Kilit:
     def al(self) -> "Kilit":
         if self.elde:
             raise KilitDolu(self.sahip)
-        self._koruma.al()
+        try:
+            self._koruma.al()
+        except KilitDolu:
+            # Koruma dolu: kilit sahibi çalışıyor. Kullanıcıya genel metin değil, kilit dosyasındaki sahip söylenir.
+            raise KilitDolu(self.sahip_tahmini()) from None
         try:
             return self._al_korumali()
         except BaseException:

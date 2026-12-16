@@ -238,7 +238,11 @@ def test_kutuphane_ayni_anda_yazilsa_da_bozulmaz(tmp_path):
         t.join()
     assert hatalar == []
     assert json.loads(yol.read_text(encoding="utf-8"))["j"] == 24
-    assert sorted(p.name for p in tmp_path.iterdir()) == ["komixi-kutuphane.json"]
+    # Geçici dosya ve kilit dosyası kalmaz. `.kilit.guard` tasarım gereği kalıcıdır (silinirse ikinci sahip
+    # doğar; tools/klip_kilit.py IsletimKilidi) ve .gitignore'dadır.
+    kalan = sorted(p.name for p in tmp_path.iterdir())
+    assert [a for a in kalan if not a.endswith(".kilit.guard")] == ["komixi-kutuphane.json"]
+    assert set(kalan) <= {"komixi-kutuphane.json", "komixi-kutuphane.json.kilit.guard"}
 
 
 def test_kutuphane_guncelle_okuma_yazmayi_kilit_altinda_yapar(tmp_path):
