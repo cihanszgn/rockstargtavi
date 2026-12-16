@@ -987,6 +987,7 @@ def _klip_sayfasi(request: Request, kimlik: str, hatalar: list | None = None, fo
         kilitli = "Paylaşım komutu bekliyor: düzenleme kapalı, yanlış sürüm gitmesin diye."
     return A.sayfa(request, "komixi_klip.html", {
         "aktif": "komixi", "bolum": "kutuphane", "o": o, "pay": pay, "isler": isler, "son_kare": son_kare,
+        "sonraki_yayin": sonraki_yayin(p, o),
         "acik_is": acik_is, "kilitli": kilitli, "stiller": _stil_belgesi(p)["stiller"], "hatalar": hatalar or [],
         "form": form or {}, "DURUM_AD": DURUM_AD, "simdi_tr": datetime.now(TR).strftime("%Y-%m-%dT%H:%M"),
         "mt": etkin_metin(m, o), "metin_rev": metin_rev(m, o), "yazi_rev": yazi_rev(m, o), "catisma": catisma,

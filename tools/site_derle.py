@@ -1803,6 +1803,10 @@ def surum_al(yol: str) -> str:
 
 # ---------------------------------------------------------------- ana akış
 def derle(veri: list) -> dict:
+    if str(pathlib.Path(__file__).resolve().parents[1]) not in sys.path:
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+    from tools import panel_icerik
+    veri = panel_icerik.haberler(KOK, veri)
     global BUGUN, SIMDI
     s = os.environ.get("SITE_BUGUN")
     BUGUN = date.fromisoformat(s) if s else datetime.now(TRT).date()

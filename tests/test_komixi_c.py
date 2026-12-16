@@ -61,6 +61,19 @@ def csrf_al(c, adres="/komixi/kutuphane"):
     return jeton(c.get(adres).text)
 
 
+def test_detail_renders_next_publication_estimate_and_editor_links(kortam, monkeypatch):
+    c, _, _ = kortam
+    giris(c)
+    esitle(c, oge('kl1'))
+    monkeypatch.setattr(komixi_c, 'sonraki_yayin', lambda *a: {'zaman': None, 'neden': 'Test yayın tahmini bekleniyor'})
+    r = c.get('/komixi/klip/kl1')
+    assert r.status_code == 200
+    assert 'Test yayın tahmini bekleniyor' in r.text
+    menu = c.get('/duzenleyiciler').text
+    assert '/duzenleyiciler/font' in menu
+    assert '/duzenleyiciler/tipografi' in menu
+
+
 def rev_al(c, kimlik, ad):
     """Klip sayfasındaki formun gösterdiği sürüm (bayat form kaydı reddedilir, DA #8)."""
     m = re.search(rf'name="{ad}" value="([0-9a-f]+)"', c.get(f"/komixi/klip/{kimlik}").text)
