@@ -1032,3 +1032,55 @@ def test_sayi_kutulari_kayitli_degerle_formu_kilitlemez(kortam):
     for p in (ROOT / "panel" / "templates").glob("komixi*.html"):
         for t in re.findall(r"<input[^>]*type=\"number\"[^>]*>", p.read_text(encoding="utf-8")):
             assert re.search(r'step="(1|any)"', t), (p.name, t[:90])   # kayıtlı değer her zaman adıma oturmayabilir
+
+
+# ---------------------------------------------------------------- açıklama bayt sınırı (heyet-2 bulgusu)
+def _metin_isleri(c):
+    app = c.app
+    while not hasattr(app, "state"):
+        app = app.app
+    return [i for i in komixi_c.merkez(app)._isler if i["tur"] == "metin_kaydet"]
+
+
+def test_kiril_aciklama_bayt_siniri_panelde_reddedilir(kortam):
+    """3000 Kiril harfi 6000 bayttır: karakter sınırını geçer ama bilgisayardaki klip_duzenle bayt sınırına takılır."""
+    c, _, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1"))
+    aciklama = "Д" * 3000
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": csrf_al(c), "islem": "metin", "baslik": "Başlık",
+                                              "aciklama": aciklama, "metin_rev": rev_al(c, "kl1", "metin_rev")})
+    assert r.status_code == 400 and "bayt" in r.text and "çok uzun" in r.text
+    assert not _metin_isleri(c)
+    tools = str(ROOT / "tools")
+    if tools not in sys.path:
+        sys.path.insert(0, tools)
+    import klip_duzenle as kd
+    with pytest.raises(kd.Hata, match="bayt"):                              # bilgisayar da aynı metni reddeder
+        kd.metin_dogrula({"baslik": "Başlık", "aciklama": aciklama, "platformlar": {"instagram": False, "youtube": True}},
+                         "klip")
+
+
+def test_sinira_yakin_ascii_aciklama_kabul_edilir(kortam):
+    c, _, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1"))
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": csrf_al(c), "islem": "metin", "baslik": "Başlık",
+                                              "aciklama": "a" * 4500, "etiketler": "#Eray",
+                                              "metin_rev": rev_al(c, "kl1", "metin_rev")}, follow_redirects=False)
+    assert r.status_code == 303
+    assert len(_metin_isleri(c)) == 1
+
+
+def test_youtube_aciklama_kurali_tek_yerde():
+    from panel import paylasim_kurallari as pkr
+    tools = str(ROOT / "tools")
+    if tools not in sys.path:
+        sys.path.insert(0, tools)
+    import klip_duzenle as kd
+    assert kd.SINIRLAR["yt_aciklama_bayt"] == pkr.YT_ACIKLAMA_BAYT
+    assert kd.SINIRLAR["yt_aciklama_karakter"] == pkr.YT_ACIKLAMA_KARAKTER
+    assert pkr.yt_aciklama_hatasi("Д" * 2500) is None                      # 5000 bayt: sınırda
+    assert "bayt" in pkr.yt_aciklama_hatasi("Д" * 2501)
+    assert pkr.yt_aciklama_hatasi("a" * 4900) is None
+    assert "karakter" in pkr.yt_aciklama_hatasi("a" * 4901)

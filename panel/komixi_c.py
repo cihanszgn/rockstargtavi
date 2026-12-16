@@ -681,6 +681,12 @@ def _metin_alanlari(form) -> tuple[dict, list[str]]:
         h.append("Başlık 1–100 karakter olmalı (YouTube sınırı).")
     if len(aciklama) > 4500:
         h.append("Açıklama en çok 4500 karakter olabilir.")
+    else:
+        # Bilgisayardaki klip_duzenle aynı kuralla bayt sınırına da bakar: orada reddedilecek metin burada durur.
+        from .paylasim_kurallari import yt_aciklama_hatasi, yt_aciklama_ust_siniri
+        hata = yt_aciklama_hatasi(yt_aciklama_ust_siniri(aciklama, etiketler))
+        if hata:
+            h.append(hata + " Açıklamayı ya da etiketleri kısalt (Kiril, Türkçe harf ve emoji birden çok bayt sayılır).")
     if len(etiketler) > 500:
         h.append("Etiketler en çok 500 karakter olabilir.")
     return {"baslik": baslik, "aciklama": aciklama, "etiketler": etiketler}, h

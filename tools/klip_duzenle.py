@@ -16,8 +16,14 @@ import json
 import math
 import pathlib
 import re
+import sys
 
 import klip_sosyal as ks
+
+_KOK = pathlib.Path(__file__).resolve().parents[1]
+if str(_KOK) not in sys.path:
+    sys.path.insert(0, str(_KOK))
+from panel.paylasim_kurallari import YT_ACIKLAMA_BAYT, YT_ACIKLAMA_KARAKTER  # noqa: E402  (tek kural, panel de kullanır)
 
 
 class Hata(Exception):
@@ -25,7 +31,7 @@ class Hata(Exception):
 
 
 SURUM = 1
-SINIRLAR = {"ig_aciklama": 2200, "yt_baslik": 100, "yt_aciklama_bayt": 5000, "yt_aciklama_karakter": 4900,
+SINIRLAR = {"ig_aciklama": 2200, "yt_baslik": 100, "yt_aciklama_bayt": YT_ACIKLAMA_BAYT, "yt_aciklama_karakter": YT_ACIKLAMA_KARAKTER,
             "ig_etiket": 30, "aciklama_yazisi": 45, "baslik_oneri": ks.BASLIK_AZAMI, "ad": 60}
 DUZENLER = ("kamera", "kadraj", "serit")
 # sosyal_yayinla.emojisiz ile aynı karakter sınıfı (paylaşımda bu karakterler silinir)
