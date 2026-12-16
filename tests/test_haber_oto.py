@@ -1,3 +1,4 @@
+import http.client
 import pathlib
 import json
 import shutil
@@ -475,6 +476,31 @@ class HypeEsigiTests(unittest.TestCase):
     def test_gercek_ayar_reel_esigine_kadar_senaryo_ister(self):
         # sosyal/ayarlar.json: Reels eşiği 4, Shorts eşiği 6 → hype 4 ve üstü senaryo ister.
         self.assertEqual(h.hype_esigi(), 4)
+
+
+class YarimBaglantiTests(unittest.TestCase):
+    """Yarıda kesilen tek kaynak sayfası bütün haber turunu düşürmemeli."""
+    def yanit(self):
+        cevap = MagicMock()
+        cevap.__enter__.return_value = cevap
+        cevap.__exit__.return_value = False
+        cevap.geturl.return_value = 'https://ornek.com/haber'
+        cevap.read.side_effect = http.client.IncompleteRead(b'x' * 10434)
+        return cevap
+
+    def test_kaynak_tamamla_nedeni_yazar_ve_surer(self):
+        aday = {'url': 'https://ornek.com/haber'}
+        with patch.object(h.urllib.request, 'urlopen', return_value=self.yanit()):
+            h.kaynak_tamamla(aday, NOW)
+        self.assertEqual(aday['kaynak_metni_durumu'], 'indirilemedi')
+        self.assertIn('IncompleteRead', aday['kaynak_metni_hatasi'])
+
+    def test_kaynak_taramasi_hata_durumu_doner(self):
+        kaynak = {'id': 'k', 'ad': 'K', 'rss': 'https://ornek.com/haber', 'url': 'https://ornek.com/haber'}
+        with patch.object(h.urllib.request, 'urlopen', return_value=self.yanit()):
+            durum, adaylar = h._kaynak_tara(kaynak, NOW)
+        self.assertEqual((durum['durum'], adaylar), ('hata', []))
+        self.assertIn('IncompleteRead', durum['hata'])
 
 
 if __name__ == '__main__': unittest.main()

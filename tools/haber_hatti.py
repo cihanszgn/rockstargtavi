@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import http.client
 import importlib.util
 import json
 import os
@@ -1040,7 +1041,7 @@ def nvidia_tek(spec, prompt, timeout=180):
         if exc.code == 401:
             raise SaglayiciYok(message) from exc
         raise RuntimeError(message) from exc
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError, http.client.HTTPException) as exc:
         raise RuntimeError(f'NVIDIA çağrısı başarısız: {exc}') from exc
     if payload['stream']:
         return data
@@ -2202,7 +2203,7 @@ class Hat:
                         text = response.read(2_500_000)
                         expected = (self.root / 'oyun-haberleri' / f'{oid}.html').read_bytes()
                         result[oid]['durum'] = 200 if response.status == 200 and text == expected else 'içerik doğrulanamadı'
-                except (OSError, urllib.error.URLError) as exc:
+                except (OSError, urllib.error.URLError, http.client.HTTPException) as exc:
                     result[oid]['durum'] = str(exc)[:150]
             if all(x['durum'] == 200 for x in result.values()):
                 break

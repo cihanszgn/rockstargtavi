@@ -10,6 +10,7 @@ import argparse
 import concurrent.futures
 from contextlib import closing
 import html
+import http.client
 import json
 import pathlib
 import re
@@ -122,15 +123,19 @@ def getir(url, timeout=25):
     if not https(url):
         raise ValueError('yalnız HTTPS kaynak okunur')
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/xml,text/html,application/json'})
-    with urllib.request.urlopen(req, timeout=timeout) as response:
-        if not https(response.geturl()):
-            raise ValueError('HTTPS dışı yönlendirme')
-        if timeout == 10 and urllib.parse.urlsplit(response.geturl()).hostname != urllib.parse.urlsplit(url).hostname:
-            raise ValueError('sayfa yedeği başka alan adına yönlendirildi')
-        raw = response.read(2_500_001)
-        if len(raw) > 2_500_000:
-            raise ValueError('kaynak 2.5 MB sınırını aşıyor')
-        return raw
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as response:
+            if not https(response.geturl()):
+                raise ValueError('HTTPS dışı yönlendirme')
+            if timeout == 10 and urllib.parse.urlsplit(response.geturl()).hostname != urllib.parse.urlsplit(url).hostname:
+                raise ValueError('sayfa yedeği başka alan adına yönlendirildi')
+            raw = response.read(2_500_001)
+            if len(raw) > 2_500_000:
+                raise ValueError('kaynak 2.5 MB sınırını aşıyor')
+            return raw
+    except http.client.HTTPException as error:
+        # Yarıda kesilen yanıt OSError değildir; çağıranlar kaynağı gerekçesiyle atlayabilsin.
+        raise OSError(f'bağlantı yarıda kesildi: {error!r}') from error
 
 
 class MetinOku(HTMLParser):
