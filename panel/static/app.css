@@ -298,6 +298,8 @@ input:user-invalid,textarea:user-invalid{border-color:var(--kotu)}
 details.yalniz-okunur>summary,details.ek-alanlar>summary,details.bolum>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700}
 details.yalniz-okunur>summary h2{font-size:1.05rem}
 details.yalniz-okunur h3{margin:14px 0 0}
+details.ek-alanlar>summary .satir-no{flex:none;white-space:nowrap;min-width:2.2ch;font-variant-numeric:tabular-nums}
+details.ek-alanlar>summary .satir-metin{min-width:0;overflow-wrap:anywhere;font-weight:600}
 details.ek-alanlar{display:grid;gap:14px;border:1px solid var(--cizgi);border-radius:12px;padding:4px 12px 12px}
 details.ek-alanlar[open]{padding-bottom:16px}
 details.ek-alanlar label{display:grid;gap:6px;font-weight:650}

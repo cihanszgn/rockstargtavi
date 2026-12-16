@@ -116,6 +116,34 @@ def test_ws_merhaba_durum_is_al_bitir(kortam):
     assert c.get("/api/komixi/ajan").json()["ajan"]["acik"] is False      # bağlantı kapandı = kapalı
 
 
+
+def test_ws_bekleme_bildirimi_klip_sayfasinda_ve_is_listesinde_gorunur(kortam):
+    c, _, _ = kortam
+    giris(c)
+    esitle(c, oge("kl1"))
+    r = c.post("/komixi/klip/kl1/islem", data={"csrf": csrf_al(c), "islem": "onizleme"}, follow_redirects=False)
+    assert r.status_code == 303
+    with c.websocket_connect("/ajan/ws", headers=YETKI) as ws:
+        ws.send_text(json.dumps({"t": "merhaba", "surum": "test", "calisan": []}))
+        ws.send_text(json.dumps({"t": "is_iste", "agir": True}))
+        cevap = json.loads(ws.receive_text())
+        while cevap.get("t") != "is":
+            cevap = json.loads(ws.receive_text())
+        kimlik = cevap["is"]["id"]
+        ws.send_text(json.dumps({"t": "durum", "veri": {"agir_is": "onizleme", "hafif_is": "", "calisan": [],
+                                 "bekleme": [{"id": kimlik, "beri": 1765848720, "neden": "Günlük klip üretimi"}]}}))
+        o = c.get("/api/komixi/is/" + kimlik).json()
+        for _ in range(50):
+            if o.get("bekleme"):
+                break
+            time.sleep(0.05)
+            o = c.get("/api/komixi/is/" + kimlik).json()
+        assert o["durum_ad"] == "Günlük klip üretimini bekliyor"
+        sayfa = c.get("/komixi/klip/kl1").text
+        assert "Günlük klip üretimi sürüyor; bu iş o bitince kendiliğinden başlayacak." in sayfa
+        assert "günlük klip üretimini bekliyor" in sayfa
+        assert "Günlük klip üretimi sürüyor" in c.get("/komixi/kutuphane").text
+
 # ---------------------------------------------------------------- iş sırası (birim)
 def test_kira_dolunca_is_siraya_doner_ve_3_denemede_hata(tmp_path, monkeypatch):
     an = [1000.0]
@@ -130,6 +158,20 @@ def test_kira_dolunca_is_siraya_doner_ve_3_denemede_hata(tmp_path, monkeypatch):
     assert m.is_bul(i["id"])["durum"] == "hata"
     assert m.is_al(True) is None
 
+
+def test_gunluk_uretimi_bekleyen_is_panelde_turkce_ve_saatle_gorunur(tmp_path):
+    from datetime import datetime, timezone
+    m = komixi_c.Merkez(tmp_path, "")
+    i = m.is_ekle("yeniden_isle", {"oge": "kl1"})
+    m.is_al(True)
+    beri = int(datetime(2026, 12, 16, 1, 32, tzinfo=timezone.utc).timestamp())      # 04:32 Türkiye saati
+    m.bekleme_guncelle([{"id": i["id"], "beri": beri, "neden": "Günlük klip üretimi"}, "bozuk", {"id": 5}])
+    o = komixi_c._is_ozeti(m.is_bul(i["id"]))
+    assert o["durum_ad"] == "Günlük klip üretimini bekliyor"
+    assert "Günlük klip üretimi sürüyor" in o["bekleme"] and "04:32" in o["bekleme"]
+    m.bekleme_guncelle([])                                                            # bekleme bitti: iş çalışıyor
+    o = komixi_c._is_ozeti(m.is_bul(i["id"]))
+    assert o["durum_ad"] == komixi_c.IS_DURUM["calisiyor"][0] and o["bekleme"] == ""
 
 def test_ajan_yeniden_baslarsa_yarim_is_kira_beklemeden_doner(tmp_path):
     m = komixi_c.Merkez(tmp_path, "")
@@ -788,6 +830,10 @@ def test_altyazi_duzeltmesi_formdan_ise_gider(kortam):
     esitle(c, oge("kl1", **ALTYAZILI))
     sayfa = c.get("/komixi/klip/kl1").text
     assert "Konuşma altyazısı" in sayfa and 'name="a_metin_0" value="endört dedi"' in sayfa
+    # Telefonda satır başlığı iki satıra inince sıra numarası "3" / "." diye bölünmesin (tek kutuda, kırılmaz).
+    assert '<b class="satir-no">1.</b><span class="satir-metin">' in sayfa
+    css = (pathlib.Path(komixi_c.__file__).parent / "static" / "app.css").read_text(encoding="utf-8")
+    assert re.search(r"summary \.satir-no\{[^}]*flex:none[^}]*white-space:nowrap", css)
     assert 'name="a_gizli_1"' in sayfa and "Klibi kısalt" in sayfa
     j, rev = csrf_al(c), rev_al(c, "kl1", "yazi_rev")
     # değişiklik yoksa iş açılmaz

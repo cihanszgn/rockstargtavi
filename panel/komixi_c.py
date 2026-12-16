@@ -294,6 +294,20 @@ class Merkez:
                 if i["durum"] == "calisiyor" and i.get("jeton") and calisan.get(i["id"]) == i["jeton"]:
                     i["kira"] = max(i["kira"], an + KIRA_SN[i["agir"]])
 
+    def bekleme_guncelle(self, liste: list) -> None:
+        """Ajan, kilit beklediği işleri bildirir (örn. günlük klip üretimi sürüyor): panel 'bekliyor' yazar,
+        listede olmayan işin bekleme notu silinir. Eski ajan bu alanı göndermez; o zaman hiçbir şey değişmez."""
+        bekleyen = {}
+        for b in liste[:20]:
+            if isinstance(b, dict) and isinstance(b.get("id"), str) and isinstance(b.get("beri"), (int, float)):
+                bekleyen[b["id"]] = {"beri": float(b["beri"]), "neden": _kisa(b.get("neden"), 60) or "Başka bir klip işi"}
+        with self._k:
+            for i in self._isler:
+                if i["durum"] == "calisiyor" and i["id"] in bekleyen:
+                    i["bekleme"] = bekleyen[i["id"]]
+                else:
+                    i.pop("bekleme", None)
+
     def isler(self, oge: str | None = None, adet: int = 30) -> list[dict]:
         with self._k:
             s = [dict(i) for i in self._isler if oge is None or i["oge"] == oge]
@@ -447,6 +461,8 @@ async def ajan_ws(ws: WebSocket):
                                    "disk_bos_gb": d.get("disk_bos_gb") if isinstance(d.get("disk_bos_gb"), (int, float)) else None}
                 if isinstance(d.get("calisan"), list):
                     await run_in_threadpool(m.kira_uzat, d["calisan"])
+                if isinstance(d.get("bekleme"), list):
+                    await run_in_threadpool(m.bekleme_guncelle, d["bekleme"])
             elif t == "is_iste":
                 agir = msj.get("agir") is True
                 i = await run_in_threadpool(m.is_al, agir)
@@ -607,11 +623,23 @@ def paylasim_durumu(p, kimlik: str) -> dict | None:
     return None
 
 
+def _bekleme_metni(i: dict) -> str:
+    b = i.get("bekleme") if i.get("durum") == "calisiyor" else None
+    if not b:
+        return ""
+    saat = datetime.fromtimestamp(b["beri"], TR).strftime("%H:%M")
+    return f"{b['neden']} sürüyor; bu iş o bitince kendiliğinden başlayacak. Bekleme başladı: {saat}"
+
+
 def _is_ozeti(i: dict) -> dict:
     ad, sinif = IS_DURUM.get(i["durum"], (i["durum"], "notr"))
+    bekleme = _bekleme_metni(i)
+    if bekleme:
+        ad = "Günlük klip üretimini bekliyor" if i["bekleme"]["neden"] == "Günlük klip üretimi" else "Sırasını bekliyor"
     return {"id": i["id"], "tur": i["tur"], "tur_ad": IS_AD.get(i["tur"], i["tur"]), "durum": i["durum"], "durum_ad": ad,
             "sinif": sinif, "hata": i.get("hata") or "", "sonuc": i.get("sonuc") or {}, "oge": i.get("oge") or "",
-            "olusturma": _iso(i["olusturma"]), "guncelleme": _iso(i["guncelleme"]), "deneme": i.get("deneme", 0)}
+            "olusturma": _iso(i["olusturma"]), "guncelleme": _iso(i["guncelleme"]), "deneme": i.get("deneme", 0),
+            "bekleme": bekleme}
 
 
 def _ortak(request: Request, dosya: str | None = None) -> dict:

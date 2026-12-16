@@ -58,6 +58,7 @@
   {{ rozet_durum(i.sinif, i.durum_ad) }}
   <span class="is-ad"><b>{{ i.tur_ad }}</b>{% if i.oge and not kimlik %} · <a href="/komixi/klip/{{ i.oge }}">{{ i.oge|kirp(40) }}</a>{% endif %}</span>
   <time class="metin-soluk" datetime="{{ i.guncelleme }}">{{ i.guncelleme|iso|kisa }}</time>
+  {% if i.bekleme %}<p class="is-hata metin-soluk">{{ i.bekleme }}</p>{% endif %}
   {% if i.hata %}<p class="is-hata{% if i.durum == 'hata' %} durum-yazi kotu{% else %} metin-soluk{% endif %}">{{ i.hata }}</p>{% endif %}
   {% if i.durum == "bekliyor" and kimlik %}
   <form method="post" action="/komixi/klip/{{ kimlik }}/islem">
