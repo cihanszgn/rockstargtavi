@@ -242,3 +242,76 @@ def test_uygulama_kesit_rotalarini_ve_menu_bagini_icerir(ortam):
     from test_panel_yazma import giris
     giris(c)
     assert 'href="/kesit"' in c.get("/").text
+
+
+def eski_kopya(c):
+    d = kesit.depo(c.app)
+    ilk = hazir_taslak(c)
+    c.get(f"/kesit/{ilk}")
+    t = d.taslak(ilk)
+    t["id"] = "ab" * 16
+    t["hedef"]["platformlar"] = ["instagram", "youtube"]
+    d.kaydet(t)
+    return ilk, t
+
+
+def test_onay_cakisma(ko):
+    ilk, t = eski_kopya(ko)
+    a, b = paylas(ko, ilk).text, paylas(ko, t["id"]).text
+    assert onayla(ko, a).status_code == 303
+    r = onayla(ko, b)
+    assert "YouTube" in unquote(r.headers["location"])
+    assert len(kuyruk(ko)) == 1
+    assert paylas(ko, t["id"]).status_code == 303
+
+
+def test_ayni_anda_cakisma(ko):
+    ilk, t = eski_kopya(ko)
+    p = ko.ic.state.panel
+    def komut(kimlik, hedef):
+        return {"oge": "kesit-" + kimlik, "kanal": "ctrl-agame", "platformlar": hedef,
+                "video_sha256": sha(b"video-1"), "metin_ozeti": komixi_c.metin_ozeti(kesit.paylasim_metni(t))}
+    a, b = komut(ilk, ["youtube"]), komut(t["id"], ["instagram", "youtube"])
+    try:
+        assert kesit.onay_al(p, a) is None
+        assert "YouTube" in kesit.onay_al(p, b)
+    finally:
+        kesit.onay_birak(a)
+        kesit.onay_birak(b)
+
+
+def test_defter_cakisma(ko):
+    ilk, t = eski_kopya(ko)
+    p = ko.ic.state.panel
+    yol = p.kok / "sosyal/gonderilenler.json"
+    yol.parent.mkdir(exist_ok=True)
+    for durum in ("niyet", "elle_bak", "tamam"):
+        yol.write_text(json.dumps({"k": {"id": "kesit-" + ilk, "platform": "youtube", "durum": durum}}))
+        assert "YouTube" in kesit.paylasim_engeli(p, t)
+        t["hedef"]["platformlar"] = ["instagram"]
+        assert kesit.paylasim_engeli(p, t) is None
+        t["hedef"]["platformlar"] = ["youtube"]
+    t["ham"]["sha256"] = sha(b"different")
+    assert kesit.paylasim_engeli(p, t) is None
+
+
+def test_hedef_degisince_bekleyen_onay_iptal(ko):
+    t = hazir_taslak(ko)
+    onayla(ko, paylas(ko, t).text)
+    f = dict(_form(ko, t), islem="kaydet", platform_var="1", platform_instagram="1")
+    ko.post(f"/kesit/{t}/islem", data=f, follow_redirects=False)
+    assert len(kuyruk(ko, "komixi_iptal")) == 1
+
+
+def test_komut_sonucunda_kesin_hata_yeniden_denenebilir(ko):
+    ilk, t = eski_kopya(ko)
+    onayla(ko, paylas(ko, ilk).text)
+    kid = kuyruk(ko)[0]["id"]
+    p = ko.ic.state.panel
+    for durum in ("tamam", "belirsiz", "hata"):
+        (p.kok / dogrula.SONUC).write_text(json.dumps({"sonuclar": {kid: {"durum": durum}}}))
+        engel = kesit.paylasim_engeli(p, t)
+        if durum == "hata":
+            assert engel is None
+        else:
+            assert "YouTube" in engel

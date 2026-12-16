@@ -89,7 +89,7 @@
       var y = await tekrarla(function () {
         return istek("POST", "/api/kesit/yukleme", { ad: dosya.name, boyut: dosya.size, parmak_izi: parmak, kanal: kanal, platformlar: secilen });
       }, "Başlatma");
-      if (y.taslak) { yaz("Bu video zaten yüklenmiş; taslağa gidiliyor…"); location.href = "/kesit/" + y.taslak; return; }
+      if (y.taslak) { yaz("Bu video zaten yüklenmiş; taslağa gidiliyor…"); location.href = y.adres || ("/kesit/" + y.taslak); return; }
       var alinan = {}; (y.alinan || []).forEach(function (n) { alinan[n] = true; });
       var bitti = Object.keys(alinan).length;
       if (bitti) yaz("Kaldığı yerden sürüyor: " + bitti + "/" + adet + " parça zaten sunucuda.");

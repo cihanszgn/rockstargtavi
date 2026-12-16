@@ -484,3 +484,89 @@ def test_elle_yazilan_metin_varsa_yeniden_denenmez(kc):
     import datetime as dt
     assert kesit.ai_yeniden(komixi_c.merkez(kc.ic), kesit.depo(kc.app),
                             simdi=dt.datetime(2026, 12, 17).timestamp()) == 0
+
+@pytest.mark.parametrize("bitmis", [False, True])
+@pytest.mark.parametrize("ilk", [["youtube"], ["youtube", "instagram"]])
+def test_yukleme_cakisma(kc, bitmis, ilk):
+    v = hepsini_yukle(kc, VERI, platformlar=ilk)
+    if bitmis:
+        bitir(kc, v["id"])
+    anahtar = "taslak" if bitmis else "id"
+    if len(ilk) == 2:
+        assert baslat(kc, VERI, platformlar=["youtube"]).json()[anahtar] == v["id"]
+    else:
+        r = baslat(kc, VERI, platformlar=["youtube", "instagram"]).json()
+        assert "Instagram" in r["mesaj"] and "yalnız" in r["mesaj"]
+        assert baslat(kc, VERI, platformlar=["instagram"]).json()[anahtar] == r[anahtar]
+        if bitmis:
+            assert kesit.depo(kc.app).taslak(r["taslak"])["hedef"]["platformlar"] == ["instagram"]
+            assert "yalnız" in kc.get(r["adres"]).text
+
+
+def test_bozuk_taslak_digerlerini_engellemez(kc):
+    iyi = yeni_taslak(kc)
+    bozuk = "ab" * 16
+    yol = kesit.depo(kc.app).kok / "taslak" / (bozuk + ".json")
+    veri = json.dumps({"id": bozuk, "durum": "isleniyor", "is": None, "surumler": [], "olusturma": "x"})
+    yol.write_text(veri)
+    for adres in ("/kesit", "/kesit/" + iyi, "/api/kesit/" + iyi):
+        assert kc.get(adres).status_code == 200
+    for adres in ("/kesit/" + bozuk, "/api/kesit/" + bozuk):
+        r = kc.get(adres)
+        assert r.status_code == 404 and "eksik" in r.text
+    assert yol.read_text() == veri
+
+
+def test_bitirmeden_once_hedef_degisti(kc):
+    a = hepsini_yukle(kc, VERI, platformlar=["youtube"])
+    b = hepsini_yukle(kc, VERI, platformlar=["instagram"])
+    ilk = bitir(kc, a["id"]).json()["taslak"]
+    d = kesit.depo(kc.app)
+    t = d.taslak(ilk)
+    t["hedef"]["platformlar"].append("instagram")
+    d.kaydet(t)
+    assert bitir(kc, b["id"]).json()["taslak"] == ilk
+    assert len(d.taslaklar()) == 1
+
+
+def test_geciken_parca_bitmis_yuklemeyi_yeniden_acmaz(kc, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+    d = kesit.depo(kc.app)
+    v = hepsini_yukle(kc, VERI)
+    bekle, devam = Event(), Event()
+    disk = d._disk
+
+    def geciktir(boyut):
+        if boyut == PARCA:
+            bekle.set()
+            assert devam.wait(10)
+        disk(boyut)
+
+    monkeypatch.setattr(d, "_disk", geciktir)
+    with ThreadPoolExecutor(1) as havuz:
+        parca = VERI[:PARCA]
+        sonuc = havuz.submit(d.parca_koy, v["id"], 0, parca, sha(parca))
+        try:
+            assert bekle.wait(10)
+            ilk = d.tamamla(v["id"])
+        finally:
+            devam.set()
+        assert sonuc.result()["taslak"] == ilk["taslak"]
+    assert d.durum(v["id"])["taslak"] == ilk["taslak"]
+
+
+def test_paralel_yuklemeler_ayni_hedefi_ayirmaz(kc):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+    d = kesit.depo(kc.app)
+    basla = Barrier(2)
+
+    def yukle(hedef):
+        basla.wait(timeout=10)
+        return d.baslat("x.mp4", len(VERI), parmak(VERI), "ctrl-agame", hedef)["id"]
+
+    with ThreadPoolExecutor(2) as havuz:
+        a, b = havuz.map(yukle, [["youtube"], ["youtube", "instagram"]])
+    assert baslat(kc, VERI, platformlar=["youtube"]).json()["id"] == a
+    assert baslat(kc, VERI, platformlar=["instagram"]).json()["id"] == b
