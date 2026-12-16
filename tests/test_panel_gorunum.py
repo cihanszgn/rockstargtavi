@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_panel_veri import yaz
 from test_panel_yazma import OGE, ayar, ayar_formu, giris, ortam  # noqa: E402,F401
 from test_komixi_c import esitle, kortam, oge  # noqa: E402,F401
-from panel import app  # noqa: E402
+from panel import app, duzenleyici  # noqa: E402
 
 
 class Yapi(HTMLParser):
@@ -50,7 +50,7 @@ def sayfalar(kortam):
         "komixi_kutuphane": "/komixi/kutuphane", "kaynaklar": "/kaynaklar", "kaynak_form": "/kaynaklar/duzenle",
         "ayarlar": "/ayarlar", "gecmis": "/gecmis", "saglik": "/saglik", "oge": "/ctrl-agame/oge?id=" + OGE,
         "duzenleyici": "/duzenleyiciler",
-        **{ad: "/duzenleyiciler/" + ad for ad in ("yayincilar", "modeller-haber", "modeller-klip", "haber", "senaryo")},
+        **{ad: "/duzenleyiciler/" + ad for ad in duzenleyici.ADLAR},
         "hata": "/kaynaklar/duzenle?id=bilinmeyen",
     }.items():
         r = c.get(yol)
