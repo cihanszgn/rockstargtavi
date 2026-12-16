@@ -209,23 +209,80 @@ def duz_imza_denetle(veri: dict, y: pathlib.Path) -> None:
         raise Kalici("Başlık/açıklama bu arada başka yerden değişti; sayfayı yenileyip yeniden dene.")
 
 
+_is_baglami = threading.local()        # bu iş parçacığında çalışan panel işinin kimliği (bekleme bildirimi için)
+_bekleme: dict[str, dict] = {}
+_bekleme_k = threading.Lock()
+# Panel işleri birbiriyle yine sırayla: paylaşım manifesti gibi ortak dosyalar yalnız panel işlerince yazılır.
+_panel_is_k = threading.RLock()
+
+
+def bekleme_listesi() -> list[dict]:
+    """Kilit bekleyen işler: [{"id", "beri" (epoch sn), "neden"}] — durum mesajıyla panele gider."""
+    with _bekleme_k:
+        return [dict(v) for v in _bekleme.values()]
+
+
+def _bekleme_neden(sahip: str) -> str:
+    return "Günlük klip üretimi" if "günlük" in str(sahip).lower() else "Başka bir klip işi"
+
+
 @contextlib.contextmanager
-def klip_kilidi(ne: str, bekle_sn: float):
-    """Klip hattıyla aynı kilit (klip çıkarma, onay, yükleme aynı anda dosyaya dokunmaz)."""
-    k = kl.Kilit(yk.calisma_dizini(), f"içerik paneli ajanı: {ne}")
+def klip_kilidi(ne: str, bekle_sn: float, paket: pathlib.Path | None = None):
+    """Klip hattıyla kilit. Genel kilit boşsa alınır (paket verilmişse onun kilidi de). Genel kilidi paket kilidine uyan
+    günlük tur tutuyorsa (`paket_kilidi` alanı) yalnız bu işin paket klasörü kilitlenir ve iş günlük turla aynı anda
+    çalışır; o klasöre günlük tur yazıyorsa ya da kilit eski kodlu bir süreçteyse beklenir (bekleme panele bildirilir)."""
+    calisma = yk.calisma_dizini()
+    sahip = f"içerik paneli ajanı: {ne}"
+    k = kl.Kilit(calisma, sahip)
+    pk = kl.PaketKilidi(paket, sahip) if paket is not None else None
     son = time.monotonic() + bekle_sn
-    while True:
-        try:
-            k.al()
-            break
-        except kl.KilitDolu as e:
-            if time.monotonic() >= son:
-                raise Gecici(f"Başka klip işi sürüyor ({e}); sonra yeniden denenecek.") from None
-            time.sleep(min(10.0, max(0.5, son - time.monotonic())))
+    kimlik = getattr(_is_baglami, "kimlik", None) or f"_{threading.get_ident()}"
+    tutuyor = False
     try:
+        while True:
+            dolu = None
+            if _panel_is_k.acquire(blocking=False):
+                tutuyor = True
+                try:
+                    k.al()
+                    if pk is not None:
+                        try:
+                            pk.al()
+                        except kl.KilitDolu:
+                            k.birak()
+                            raise
+                    break
+                except kl.KilitDolu as e:
+                    dolu = e
+                if pk is not None and not k.elde and kl.paralel_izinli(kl.sahip_bilgisi(calisma)):
+                    try:
+                        pk.al()
+                        # Bilgiyi okuduktan sonra sahip değişmiş olabilir: yeniden bak, eski düzenliyse bırak, bekle.
+                        if kl.paralel_izinli(kl.sahip_bilgisi(calisma)):
+                            break
+                        pk.birak()
+                    except kl.KilitDolu as e:
+                        dolu = e
+                _panel_is_k.release()
+                tutuyor = False
+            else:
+                dolu = kl.KilitDolu("başka bir panel işi")
+            if time.monotonic() >= son:
+                raise Gecici(f"Başka klip işi sürüyor ({dolu}); sonra yeniden denenecek.") from None
+            with _bekleme_k:
+                _bekleme.setdefault(kimlik, {"id": kimlik, "beri": int(time.time()), "neden": _bekleme_neden(dolu.sahip)})
+            time.sleep(min(10.0, max(0.02, son - time.monotonic())))
+        with _bekleme_k:
+            _bekleme.pop(kimlik, None)
         yield k
     finally:
+        with _bekleme_k:
+            _bekleme.pop(kimlik, None)
+        if pk is not None:
+            pk.birak()
         k.birak()
+        if tutuyor:
+            _panel_is_k.release()
 
 
 def _sha256(yol: pathlib.Path) -> str:
@@ -378,7 +435,8 @@ class Ajan:
         return {"t": "durum", "veri": {"agir_is": IS_AD.get(self.etkin[True], self.etkin[True]),
                                         "hafif_is": IS_AD.get(self.etkin[False], self.etkin[False]),
                                         "disk_bos_gb": bos,
-                                        "calisan": self._calisan_listesi(20)}}
+                                        "calisan": self._calisan_listesi(20),
+                                        "bekleme": bekleme_listesi()[:20]}}
 
     def gonder(self, msj: dict) -> bool:
         ws, dongu = self._ws, self._dongu
@@ -509,6 +567,7 @@ class Ajan:
         self.jetonlar[kimlik] = jeton
         self.calisan[kimlik] = tur
         self.etkin[agir] = tur
+        _is_baglami.kimlik = kimlik
         t0 = time.monotonic()
         try:
             if tur not in IZINLI:
@@ -526,6 +585,7 @@ class Ajan:
         self.calisan.pop(kimlik, None)
         self.jetonlar.pop(kimlik, None)
         self.etkin[agir] = ""
+        _is_baglami.kimlik = None
         self.gideni_bosalt()
         return msj
 
@@ -702,7 +762,7 @@ class Ajan:
                 continue
             try:
                 y = klip_json({"oge": o["kimlik"], "goreli": o["goreli"]})
-                with klip_kilidi("yazısız kesim (arka plan)", 0):
+                with klip_kilidi("yazısız kesim (arka plan)", 0, paket=y.parent):
                     r = kyn.temiz_uret(y)
                 gunluk(f"yazısız kesim: {o['kimlik']} {r.get('durum')}")
             except Gecici:
@@ -713,8 +773,11 @@ class Ajan:
                 gunluk(f"yazısız kesim üretilemedi {o['kimlik']}: {siniflandir(e)[0]}")
                 return True
             self.esitle_gerek.set()
-            o["temiz_uretilebilir"] = False
-            _json_yaz(kk.kutuphane_yolu(), belge)
+            # Kütüphaneyi günlük tur da yazar: eski kopyayı geri yazmak yerine kısa kilitle oku-değiştir-yaz.
+            with kk.guncelle() as guncel:
+                for g in guncel.get("ogeler") or []:
+                    if isinstance(g, dict) and g.get("imza") == o["imza"]:
+                        g["temiz_uretilebilir"] = False
             return True
         kota = float(self.kullanim.get("kota") or 0)
         if kota <= 0 or float(self.kullanim.get("medya") or 0) >= kota * ONIZLEME_KOTA_PAYI:
@@ -750,7 +813,7 @@ class Ajan:
 
     def is_temiz_uret(self, veri: dict) -> dict:
         y = klip_json(veri)
-        with klip_kilidi("yazısız kesim", KILIT_BEKLE_SN[True]):
+        with klip_kilidi("yazısız kesim", KILIT_BEKLE_SN[True], paket=y.parent):
             r = kyn.temiz_uret(y)
         self.esitle()
         return {"durum": str(r.get("durum") or "")}
@@ -807,7 +870,7 @@ class Ajan:
         istek = veri.get("istek")
         if not isinstance(istek, dict) or not istek:
             raise Kalici("Değiştirilecek bir şey yok.")
-        with klip_kilidi("yazıyı yeniden basma", KILIT_BEKLE_SN[True]):
+        with klip_kilidi("yazıyı yeniden basma", KILIT_BEKLE_SN[True], paket=y.parent):
             imza_denetle(veri, y)
             self.stilleri_esitle()
             r = kyn.isle(y, istek)
@@ -819,7 +882,7 @@ class Ajan:
         sha = veri.get("sha")
         if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{12}", sha):
             raise Kalici("Sürüm seçilmedi.")
-        with klip_kilidi("eski sürüme dönme", KILIT_BEKLE_SN[True]):
+        with klip_kilidi("eski sürüme dönme", KILIT_BEKLE_SN[True], paket=y.parent):
             imza_denetle(veri, y)
             r = kyn.geri_al(y, sha)
         ad = self._yeniden_sonrasi(y, veri["oge"], "eski sürüme dönüldü")
@@ -835,7 +898,7 @@ class Ajan:
 
     def is_metin_kaydet(self, veri: dict) -> dict:
         y = klip_json(veri)
-        with klip_kilidi("başlık/açıklama kaydı", KILIT_BEKLE_SN[False]):
+        with klip_kilidi("başlık/açıklama kaydı", KILIT_BEKLE_SN[False], paket=y.parent):
             duz_imza_denetle(veri, y)
             ayar = ky.ayar_oku()
             o = self._oge_bul(y, veri["oge"], ayar)
@@ -860,7 +923,7 @@ class Ajan:
 
     def _isaret(self, veri: dict, ne: str, degistir) -> dict:
         y = klip_json(veri)
-        with klip_kilidi(ne, KILIT_BEKLE_SN[False]):
+        with klip_kilidi(ne, KILIT_BEKLE_SN[False], paket=y.parent):
             duz_imza_denetle(veri, y)
             dz = kd.oku(y)
             once = json.dumps(dz, sort_keys=True)
@@ -893,7 +956,7 @@ class Ajan:
         if not (veri.get("imza") and veri.get("metin_ozeti")):
             # Panelin onay anında gösterdiği sürüm bilinmiyor: tahminle onaylanmaz.
             raise Kalici("Bu paylaşım işi eski biçimde (onaylanan sürüm bilgisi yok); panelden yeniden Paylaş'a bas.")
-        with klip_kilidi("paylaşıma hazırlama", KILIT_BEKLE_SN[True]):
+        with klip_kilidi("paylaşıma hazırlama", KILIT_BEKLE_SN[True], paket=y.parent):
             imza_denetle(veri, y)
             ayar = ky.ayar_oku()
             ogeler = ky.tara(yk.calisma_dizini(), ayar)

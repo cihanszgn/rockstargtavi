@@ -11,7 +11,11 @@ import pathlib
 import time
 
 KILIT_ADI = "klip-cikar.kilit"
+PAKET_KILIT_ADI = ".paket.kilit"   # paket klasöründe (cikti/<paket>/): o klasöre yazan tek iş
 BAYAT_SN = 8 * 3600     # PID okunamazsa en çok bu kadar eski kilit geçerli sayılır
+# Genel kilit dosyasına yazılır: sahip ve onun başlattığı her yazar paket kilidine uyar. Alan yoksa (bu düzenden önce
+# başlamış süreç) panel işi eskisi gibi genel kilidin boşalmasını bekler (DA ek madde, 2026-12-16).
+PROTOKOL = 1
 
 
 class KilitDolu(Exception):
@@ -71,9 +75,9 @@ def _bayat_mi(yol: pathlib.Path, bayat_sn: float) -> bool:
 class Kilit:
     """`with Kilit(dizin, "panel") as k:` ya da `k.al()` / `k.birak()`. Dolu ise KilitDolu."""
 
-    def __init__(self, dizin: pathlib.Path, sahip: str, bayat_sn: float = BAYAT_SN):
+    def __init__(self, dizin: pathlib.Path, sahip: str, bayat_sn: float = BAYAT_SN, ad: str = KILIT_ADI):
         self.dizin = pathlib.Path(dizin)
-        self.yol = self.dizin / KILIT_ADI
+        self.yol = self.dizin / ad
         self.sahip = sahip
         self.bayat_sn = bayat_sn
         self.elde = False
@@ -83,6 +87,9 @@ class Kilit:
         for _ in range(3):
             try:
                 fd = os.open(str(self.yol), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            except PermissionError:
+                # Windows: kilit dosyası o an siliniyor (silme beklemede) ya da okunuyor; kısa süreli doluluk.
+                raise KilitDolu(self.sahip_tahmini()) from None
             except FileExistsError:
                 if _bayat_mi(self.yol, self.bayat_sn):
                     try:
@@ -92,7 +99,8 @@ class Kilit:
                     continue
                 raise KilitDolu(str(_oku(self.yol).get("sahip") or "başka bir klip çıkarma işi")) from None
             with os.fdopen(fd, "w", encoding="utf-8") as f:
-                json.dump({"pid": os.getpid(), "sahip": self.sahip, "zaman": time.strftime("%Y-%m-%d %H:%M:%S")}, f)
+                json.dump({"pid": os.getpid(), "sahip": self.sahip, "zaman": time.strftime("%Y-%m-%d %H:%M:%S"),
+                           "paket_kilidi": PROTOKOL}, f)
             self.elde = True
             return self
         raise KilitDolu("başka bir klip çıkarma işi")
@@ -104,17 +112,74 @@ class Kilit:
             except OSError:
                 pass
 
+    def sahip_tahmini(self) -> str:
+        return str(_oku(self.yol).get("sahip") or "başka bir klip çıkarma işi")
+
     def birak(self) -> None:
         if self.elde:
             self.elde = False
-            try:
-                if _oku(self.yol).get("pid") == os.getpid():
-                    self.yol.unlink()
-            except OSError:
-                pass
+            # Windows'ta o an dosyayı okuyan başka iş silmeyi kısa süre reddeder: bırakılmayan kilit, sahibi yaşadıkça
+            # herkesi bekletir. Bu yüzden birkaç kez denenir.
+            for _ in range(100):
+                try:
+                    v = json.loads(self.yol.read_text(encoding="utf-8"))
+                    if isinstance(v, dict) and v.get("pid") == os.getpid():
+                        self.yol.unlink()
+                    return
+                except FileNotFoundError:
+                    return
+                except ValueError:
+                    return          # içerik bozuk/başkasının: dokunulmaz (bayat kuralı çözer)
+                except OSError:
+                    time.sleep(0.01)
 
     def __enter__(self):
         return self.al()
 
     def __exit__(self, *a):
         self.birak()
+
+
+class PaketKilidi(Kilit):
+    """Tek paket klasörü (cikti/<paket>/) için: panel işi ve günlük üretim aynı klibe aynı anda yazmaz."""
+
+    def __init__(self, paket_dizini: pathlib.Path, sahip: str, bayat_sn: float = BAYAT_SN):
+        super().__init__(paket_dizini, sahip, bayat_sn, PAKET_KILIT_ADI)
+
+
+def sahip_bilgisi(dizin: pathlib.Path, ad: str = KILIT_ADI) -> dict | None:
+    """Kilit geçerli biçimde tutuluyorsa içeriği (pid, sahip, zaman, paket_kilidi); boş ya da bayatsa None."""
+    yol = pathlib.Path(dizin) / ad
+    if not yol.exists() or _bayat_mi(yol, BAYAT_SN):
+        return None
+    return _oku(yol) or {"sahip": "başka bir klip çıkarma işi"}
+
+
+def paralel_izinli(bilgi: dict | None) -> bool:
+    """Genel kilidin sahibi paket kilidine uyuyor mu? (Kilit boşsa da True: genel kilit zaten alınabilir.)"""
+    if bilgi is None:
+        return True
+    v = bilgi.get("paket_kilidi")
+    return isinstance(v, int) and not isinstance(v, bool) and v >= PROTOKOL
+
+
+class kisa_kilit:
+    """Ortak küçük dosyanın oku-değiştir-yaz adımı için kısa kilit: `with kisa_kilit(yol):` (en çok `bekle_sn` bekler)."""
+
+    def __init__(self, hedef: pathlib.Path, bekle_sn: float = 60.0):
+        hedef = pathlib.Path(hedef)
+        self.k = Kilit(hedef.parent, f"kısa: {hedef.name}", bayat_sn=600, ad=hedef.name + ".kilit")
+        self.bekle_sn = bekle_sn
+
+    def __enter__(self):
+        son = time.monotonic() + self.bekle_sn
+        while True:
+            try:
+                return self.k.al()
+            except KilitDolu:
+                if time.monotonic() >= son:
+                    raise
+                time.sleep(0.02)
+
+    def __exit__(self, *a):
+        self.k.birak()

@@ -14,16 +14,19 @@ Her klip paketinin (cikti/<klasör>/klip-NN.json + .mp4) durumu tek yerden hesap
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime as dt
 import hashlib
 import json
 import os
 import pathlib
 import sys
+import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import klip_duzenle as kd  # noqa: E402
+import klip_kilit as kl  # noqa: E402
 import klip_sosyal as ks  # noqa: E402
 import klip_yayin as ky  # noqa: E402
 import klip_yeniden as kyn  # noqa: E402
@@ -193,13 +196,56 @@ def kur(d: pathlib.Path | None = None, manifest_yolu: pathlib.Path | None = None
             "ogeler": ozet, "hatalar": hatalar[:20]}
 
 
+def _yaz_kilitsiz(belge: dict, yol: pathlib.Path) -> None:
+    # Benzersiz geçici ad: günlük tur ve panel ajanı aynı anda yazsa da birbirinin geçici dosyasını ezmez. Windows'ta
+    # dosyayı o an açık tutan okuyucu (eski kodlu süreç dahil) os.replace'i kısa süre reddedebilir: birkaç kez denenir.
+    gecici = yol.with_name(f"{yol.name}.{os.getpid()}.{id(belge):x}.{os.urandom(3).hex()}.tmp")
+    try:
+        gecici.write_text(json.dumps(belge, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        for deneme in range(40):
+            try:
+                os.replace(gecici, yol)
+                return
+            except PermissionError:
+                if deneme == 39:
+                    raise
+                time.sleep(0.05)
+    finally:
+        gecici.unlink(missing_ok=True)
+
+
 def yaz(belge: dict, yol: pathlib.Path | None = None) -> pathlib.Path:
-    yol = yol or kutuphane_yolu()
+    """Kütüphaneyi atomik yazar; aynı anda yazanlar kısa kilitle sıraya girer (günlük tur + panel ajanı)."""
+    yol = pathlib.Path(yol or kutuphane_yolu())
     yol.parent.mkdir(parents=True, exist_ok=True)
-    gecici = yol.with_name(yol.name + ".tmp")
-    gecici.write_text(json.dumps(belge, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    os.replace(gecici, yol)
+    with kl.kisa_kilit(yol):
+        _yaz_kilitsiz(belge, yol)
     return yol
+
+
+@contextlib.contextmanager
+def guncelle(yol: pathlib.Path | None = None):
+    """Oku-değiştir-yaz tek kilit altında: `with guncelle() as belge: belge[...] = ...` (araya başka yazar giremez)."""
+    yol = pathlib.Path(yol or kutuphane_yolu())
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    with kl.kisa_kilit(yol):
+        belge = None
+        for _ in range(40):
+            try:
+                belge = json.loads(yol.read_text(encoding="utf-8"))
+                break
+            except FileNotFoundError:
+                belge = {}
+                break
+            except PermissionError:
+                # Windows: eski kodlu bir yazar o an dosyayı değiştiriyor; okunamayan kütüphane boş sayılıp ezilmez.
+                time.sleep(0.05)
+        if belge is None:
+            raise OSError(f"kütüphane okunamadı: {yol}")
+        if not isinstance(belge, dict):
+            raise ValueError(f"kütüphane bozuk: {yol}")
+        yield belge
+        _yaz_kilitsiz(belge, yol)
 
 
 def main(argv=None) -> int:

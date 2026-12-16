@@ -28,6 +28,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 import klip_kamera
+import klip_kilit
 import klip_konusma
 import klip_kurgu
 import klip_stil
@@ -179,6 +180,40 @@ DESTEK_YOK = {
     'twitch': 'listedeki yayıncıların Twitch hesabında kayıtlı yayın (VOD) yok (2026-11-17); sohbet indirici yazılmadı',
     'youtube': 'YouTube canlı sohbet tekrarı (yt-dlp live_chat) bu sürümde yazılmadı ve denenmedi',
 }
+
+
+# Günlük kesim bir paket klasörüne yazmadan önce o klasörün kilidini alır (içerik paneli aynı klibi düzenliyorsa
+# bekler). Bu kadar beklenir; panel hâlâ sürüyorsa VOD işlenmiş sayılmaz, sonraki tur yeniden dener.
+PAKET_KILIT_BEKLE_SN = 30 * 60
+
+
+def panelde_duzenlenmis(cikti_dizini: pathlib.Path, no: int) -> bool:
+    """Klip panelden düzenlendiyse (yeniden basım, eski sürümler, başlık/karar dosyası) günlük kesim ona dokunmaz:
+    yeniden kesmek ya da eski/'ye taşımak Cio'nun düzenlemesini silerdi."""
+    ad = f'klip-{no:02d}'
+    if (cikti_dizini / f'{ad}.onceki').is_dir() or (cikti_dizini / f'{ad}.duzenleme.json').exists():
+        return True
+    try:
+        return bool(json.loads((cikti_dizini / f'{ad}.json').read_text(encoding='utf-8')).get('duzenleme'))
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
+def paket_kilidi_al(cikti_dizini: pathlib.Path, bekle_sn: float):
+    """Paket klasörünün kilidi (klip_kilit.PaketKilidi). Panel tutuyorsa bekler; süre dolarsa KlipHatasi."""
+    cikti_dizini.mkdir(parents=True, exist_ok=True)
+    pk = klip_kilit.PaketKilidi(cikti_dizini, 'günlük otomatik kesim')
+    son = time.monotonic() + bekle_sn
+    while True:
+        try:
+            pk.al()
+            return pk
+        except klip_kilit.KilitDolu as e:
+            if time.monotonic() >= son:
+                raise KlipHatasi(f'bu klasördeki klip içerik panelinde düzenleniyor ({e}); '
+                                 'sonraki turda yeniden denenecek') from None
+            print(f'  içerik paneli bu klasörde çalışıyor ({e}); bekleniyor', file=sys.stderr, flush=True)
+            time.sleep(min(30.0, max(0.05, son - time.monotonic())))
 
 
 class KlipHatasi(RuntimeError):
@@ -2749,24 +2784,9 @@ def paket_guncel(paket: pathlib.Path, klip: dict, ayar: dict) -> bool:
             and eski.get('duzen') == duzen_imzasi(ayar, klip_aciklamasi(klip, ayar)))
 
 
-def kes_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict | None = None,
-               zorla: bool = False, yeniden: bool = False, suzgecsiz: bool = False) -> list[pathlib.Path]:
-    import buyuk_model as _bm
-    vod, sonuc = analiz_komutu(arguman, dizin, ayar, gecersiz, yeniden, suzgecsiz)
-    vayar = sonuc['ayar']
-    if sonuc.get('konusma', {}).get('durum') == 'engelli_bekliyor':
-        sifirlama = sonuc['konusma'].get('en_erken_sifirlama') or '?'
-        print(f"  engelli_bekliyor (en erken sıfırlanma: {sifirlama}): {sonuc['konusma'].get('neden', '')}",
-              file=sys.stderr, flush=True)
-        return []
-    if vayar.get('konusma') and sonuc.get('konusma', {}).get('durum') != 'açık':
-        neden = sonuc.get('konusma', {}).get('neden') or 'geçerli içerik yargısı alınamadı'
-        raise KlipHatasi(f'konuşma denetimi tamamlanmadı: {neden}')
-    ff, font = ffmpeg_bul(), font_bul()
-    cikti_dizini = dizin / 'cikti' / f"{dosya_adi(vod['yayinci'])}-{vod['tarih'].replace('-', '')}-{vod['vod_id'][:8]}"
-    uretilen = []
-    engelli_oldu = False
-    canli_engel = canli_aralik_listesi(durum_oku(dizin)['vod'].get(vod['anahtar'], {}), vod['t0_epoch'])
+def _kes_dongusu(vod, sonuc, vayar, cikti_dizini, ff, font, canli_engel, uretilen, dizin, zorla, _bm) -> bool:
+    """kes_komutu'nun paket kilidi altında koşan kısmı: klipleri keser, artıkları eski/'ye taşır.
+    Büyük model engelliyse True (VOD işlenmiş sayılmaz)."""
     for klip in sonuc['klipler']:
         tekrar = klip_youtube.metin_tekrar(klip, vod, dizin)
         if tekrar:
@@ -2777,6 +2797,13 @@ def kes_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict | N
             print(f"  klip {klip['no']}: yayın sürerken zaten kesilmiş (canli-*.mp4), atlandı", file=sys.stderr, flush=True)
             continue
         mp4 = cikti_dizini / f"klip-{klip['no']:02d}.mp4"
+        if panelde_duzenlenmis(cikti_dizini, klip['no']):
+            # Cio bu klibi panelde düzenledi: yeniden kesilmez, paketi yeniden yazılmaz, yine de sayılır.
+            print(f"  klip {klip['no']}: panelde düzenlenmiş, dokunulmadı", file=sys.stderr, flush=True)
+            if mp4.exists():
+                uretilen.append(mp4)
+            canli_engel.append((klip['klip_baslangic_sn'], klip['klip_bitis_sn']))
+            continue
         paket = mp4.with_suffix('.json')
         if mp4.exists() and paket_guncel(paket, klip, vayar) and not zorla:
             if klip.get('konusma_puani') is not None:
@@ -2812,8 +2839,7 @@ def kes_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict | N
             vod_engelli_isaretle(dizin, vod, e)
             print(f"  klip {klip['no']} ertelendi (engelli_bekliyor, sıfırlanma: {e.en_erken_sifirlama or '?'}): {e}",
                   file=sys.stderr, flush=True)
-            engelli_oldu = True
-            break
+            return True
         except KlipHatasi as e:
             if not vayar.get('konusma'):
                 raise
@@ -2826,12 +2852,40 @@ def kes_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict | N
     # Yeni analiz daha az klip verdiyse eski numaralı artıkları sil değil, eski/ klasörüne taşı.
     for artik in sorted(cikti_dizini.glob('klip-*.*')) if cikti_dizini.exists() else []:
         m = re.match(r'klip-(\d+)(?:\.temiz)?\.(mp4|json)$|klip-(\d+)\.onceki$', artik.name)
-        if m and int(m.group(1) or m.group(3)) > len(sonuc['klipler']):
+        if (m and int(m.group(1) or m.group(3)) > len(sonuc['klipler'])
+                and not panelde_duzenlenmis(cikti_dizini, int(m.group(1) or m.group(3)))):
             (cikti_dizini / 'eski').mkdir(exist_ok=True)
             hedef = cikti_dizini / 'eski' / artik.name
             if artik.is_dir() and hedef.exists():
                 hedef = hedef.with_name(f'{artik.name}-{int(time.time())}')
             artik.replace(hedef)
+    return False
+
+
+def kes_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict | None = None,
+               zorla: bool = False, yeniden: bool = False, suzgecsiz: bool = False) -> list[pathlib.Path]:
+    import buyuk_model as _bm
+    vod, sonuc = analiz_komutu(arguman, dizin, ayar, gecersiz, yeniden, suzgecsiz)
+    vayar = sonuc['ayar']
+    if sonuc.get('konusma', {}).get('durum') == 'engelli_bekliyor':
+        sifirlama = sonuc['konusma'].get('en_erken_sifirlama') or '?'
+        print(f"  engelli_bekliyor (en erken sıfırlanma: {sifirlama}): {sonuc['konusma'].get('neden', '')}",
+              file=sys.stderr, flush=True)
+        return []
+    if vayar.get('konusma') and sonuc.get('konusma', {}).get('durum') != 'açık':
+        neden = sonuc.get('konusma', {}).get('neden') or 'geçerli içerik yargısı alınamadı'
+        raise KlipHatasi(f'konuşma denetimi tamamlanmadı: {neden}')
+    ff, font = ffmpeg_bul(), font_bul()
+    cikti_dizini = dizin / 'cikti' / f"{dosya_adi(vod['yayinci'])}-{vod['tarih'].replace('-', '')}-{vod['vod_id'][:8]}"
+    uretilen = []
+    engelli_oldu = False
+    canli_engel = canli_aralik_listesi(durum_oku(dizin)['vod'].get(vod['anahtar'], {}), vod['t0_epoch'])
+    paket_kilidi = paket_kilidi_al(cikti_dizini, PAKET_KILIT_BEKLE_SN)
+    try:
+        engelli_oldu = _kes_dongusu(vod, sonuc, vayar, cikti_dizini, ff, font, canli_engel, uretilen,
+                                    dizin, zorla, _bm)
+    finally:
+        paket_kilidi.birak()
     if not engelli_oldu:
         durum_isaretle(dizin, vod['anahtar'], durum=('kesim_hatasi' if not uretilen and sonuc.get('kesimde_elenen') else 'islendi'),
                        yayinci=vod['yayinci'], klip=len(uretilen),
