@@ -1,5 +1,111 @@
 [
  {
+  "id": "cs2-guncelleme-major-cikartma-harita-duzeltme-2026-12-16",
+  "oyun": "Counter-Strike 2",
+  "tarih": "2026-12-16",
+  "tur": "guncelleme",
+  "platform": [],
+  "kaynaklar": [
+   {
+    "ad": "Valve Counter-Strike 2",
+    "url": "https://steamcommunity.com/games/CSGO/announcements/detail/697658505892463123"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Counter-Strike 2: Major çıkartmaları indirimde, Cache ve Mirage düzeltildi",
+    "ozet": "Valve, Singapur 2026 Major şampiyon FURIA çıkartmalarını mağazaya ekleyip tüm çıkartmaları indirime sunarken Cache, Mirage ve Inferno haritalarında piksel boşluklarını kapattı.",
+    "metin": "Valve, Counter-Strike 2 için 16 Aralık 2026 tarihinde yeni bir güncelleme yayınladı. Güncelleme, Singapur 2026 Major etkinliği kapsamında şampiyon takımı FURIA'nın imzalı çıkartmalarının Major Mağazasında satışa sunulmasını ve mevcut tüm çıkartmaların indirime girmesini getirdi.\n\nHarita düzeltmeleri öne çıkıyor: Cache'te Bombsite A'daki mühimmat kutularındaki piksel boşluğu kapatıldı. Mirage'te Bombsite A'daki piksel boşluğu ve mermi penetrasyonu sorunu giderildi. Inferno'da ise harita görünürlüğü ayarlanarak kaybolan geometri sorunu çözüldü ve kapak altına el bombası klip eklendi. Ayrıca 1 Ocak 2027'den itibaren erişilebilecek yeni hizmet madalyaları koleksiyonu eklendi ve kararlılık iyileştirmeleri yapıldı.\n\nBu güncelleme ile oyuncular Major çıkartmalarını indirimli fiyatla toplama fırsatı yakalarken, rekabet haritalarındaki görsel ve teknik hataların giderilmesiyle daha adil ve stabil bir oynanış deneyimi elde ediyor. Yeni hizmet madalyaları koleksiyonu ise uzun vadeli oyunculara gelecek bir hedef sunuyor.",
+    "etiketler": [
+     "#CounterStrike2",
+     "#Valve",
+     "#Guncelleme"
+    ]
+   },
+   "en": {
+    "baslik": "Counter-Strike 2: Major Stickers on Sale, Cache and Mirage Fixes Deployed",
+    "ozet": "Valve added FURIA's champion autograph stickers to the Major Shop with a storewide discount, while patching pixel gaps on Cache, Mirage, and Inferno maps.",
+    "metin": "Valve released a new update for Counter-Strike 2 on December 16, 2026. The update introduces the Singapore 2026 Major champions FURIA's autograph stickers to the Major Shop and places all existing stickers on sale.\n\nMap fixes are the core gameplay changes: a pixel gap on ammo crates at Bombsite A on Cache has been fixed. On Mirage, a pixel gap and bullet penetration issue at Bombsite A were resolved. Inferno received visibility adjustments to prevent disappearing geometry and gained grenade clips under the manhole cover. The update also adds the next collection of service medals available starting January 1, 2027, alongside general stability improvements.\n\nPlayers can now collect Major stickers at a discount while competitive map exploits on Cache, Mirage, and Inferno have been closed, ensuring fairer matches. The upcoming service medal collection gives long-term players a new milestone to work toward.",
+    "etiketler": [
+     "#CounterStrike2",
+     "#Valve",
+     "#Guncelleme"
+    ]
+   },
+   "es": {
+    "baslik": "Counter-Strike 2: Stickers del Major en oferta, correcciones en Cache y Mirage",
+    "ozet": "Valve añadió las autografías de los campeones FURIA a la Tienda del Major con descuento general, corrigiendo huecos de píxel en Cache, Mirage e Inferno.",
+    "metin": "Valve lanzó una nueva actualización para Counter-Strike 2 el 16 de diciembre de 2026. La actualización incorpora las autografías del equipo campeón FURIA del Major de Singapur 2026 a la Tienda del Major y pone todas las pegatinas existentes en oferta.\n\nLas correcciones de mapas son el cambio principal: se solucionó un hueco de píxel en las cajas de munición del Sitio A en Cache. En Mirage, se resolvieron un hueco de píxel y un problema de penetración de balas en el Sitio A. Inferno recibió ajustes de visibilidad para evitar geometría desapareciente y se añadieron clips de granadas bajo la tapa de alcantarilla. También se agregó la próxima colección de medallas de servicio disponibles desde el 1 de enero de 2027, junto a mejoras de estabilidad.\n\nLos jugadores pueden conseguir stickers del Major con descuento mientras se cierran exploits en mapas competitivos como Cache, Mirage e Inferno, garantizando partidas más justas. La futura colección de medallas de servicio ofrece a los veteranos una nueva meta a largo plazo.",
+    "etiketler": [
+     "#CounterStrike2",
+     "#Valve",
+     "#Guncelleme"
+    ]
+   },
+   "fr": {
+    "baslik": "Counter-Strike 2 : Autocollants du Major en solde, correctifs Cache et Mirage",
+    "ozet": "Valve ajoute les autocollants des champions FURIA à la Boutique du Major avec une remise générale, corrigeant des failles de pixel sur Cache, Mirage et Inferno.",
+    "metin": "Valve a déployé une mise à jour pour Counter-Strike 2 le 16 décembre 2026. La mise à jour ajoute les autocollants dédicacés des champions du Major de Singapour 2026, FURIA, à la Boutique du Major et met tous les autocollants existants en solde.\n\nLes corrections de cartes constituent le cœur des changements de gameplay : un espace d'un pixel sur les caisses de munitions du site A de Cache a été corrigé. Sur Mirage, un espace d'un pixel et un problème de pénétration de balles sur le site A ont été résolus. Inferno reçoit des ajustements de visibilité pour empêcher la géométrie disparaissante et gagne des clips de grenades sous le regard d'égout. La prochaine collection de médailles de service, disponible dès le 1er janvier 2027, est également ajoutée, ainsi que des améliorations de stabilité.\n\nLes joueurs peuvent désormais collectionner les autocollants du Major à prix réduit pendant que les exploits sur les cartes compétitives Cache, Mirage et Inferno sont corrigés, assurant des parties plus équitables. La future collection de médailles de service offre aux vétérans un nouvel objectif à long terme.",
+    "etiketler": [
+     "#CounterStrike2",
+     "#Valve",
+     "#Guncelleme"
+    ]
+   },
+   "de": {
+    "baslik": "Counter-Strike 2: Major-Sticker im Sale, Cache- und Mirage-Fixes",
+    "ozet": "Valve fügt FURIAs Champion-Autogrammsticker dem Major-Shop mit Rabatt hinzu und behebt Pixel-Lücken auf Cache, Mirage und Inferno.",
+    "metin": "Valve veröffentlichte am 16. Dezember 2026 ein Update für Counter-Strike 2. Das Update fügt die Autogrammsticker des Singapore-2026-Major-Champions FURIA dem Major-Shop hinzu und setzt alle vorhandenen Sticker in den Sale.\n\nKartenkorrekturen sind die zentralen Gameplay-Änderungen: Eine Pixel-Lücke bei den Munitionskisten am Bombenplatz A auf Cache wurde behoben. Auf Mirage wurden eine Pixel-Lücke und ein Durchschlagsproblem am Bombenplatz A gelöst. Inferno erhielt Sichtbarkeitsanpassungen gegen verschwindende Geometrie und Granat-Clips unter dem Schachtdeckel. Zudem wird die nächste Sammlungsreihe von Dienstmedaillen ab dem 1. Januar 2027 hinzugefügt, plus Stabilitätsverbesserungen.\n\nSpieler können Major-Sticker nun vergünstigt sammeln, während Exploits auf den Wettkampfkarten Cache, Mirage und Inferno geschlossen wurden für fairere Matches. Die kommende Dienstmedaillen-Sammlung gibt Langzeitspielern ein neues Langzeitziel.",
+    "etiketler": [
+     "#CounterStrike2",
+     "#Valve",
+     "#Guncelleme"
+    ]
+   },
+   "nl": {
+    "baslik": "Counter-Strike 2: Major-stickers in de sale, Cache- en Mirage-fixes",
+    "ozet": "Valve voegt FURIA's kampioenen-autograafstickers toe aan de Major-winkel met korting en lost pixel-gaten op in Cache, Mirage en Inferno op.",
+    "metin": "Valve bracht op 16 december 2026 een update uit voor Counter-Strike 2. De update voegt de autograafstickers van de Singapore 2026 Major-kampioen FURIA toe aan de Major-winkel en zet alle bestaande stickers in de sale.\n\nKaartfixes zijn de kern van de gameplay-wijzigingen: een pixel-gat op de munitiekisten op Bombsite A in Cache is verholpen. In Mirage zijn een pixel-gat en een kogeldoorschotprobleem op Bombsite A opgelost. Inferno krijgt zichtbaarheidsaanpassingen om verdwijnende geometrie te voorkomen en granaatclips onder het rioldeksel. Ook wordt de volgende verzameling dienstmedailles beschikbaar vanaf 1 januari 2027 toegevoegd, naast stabiliteitsverbeteringen.\n\nSpelers kunnen nu Major-stickers met korting verzamelen terwijl exploits op de competitieve kaarten Cache, Mirage en Inferno zijn gedicht voor eerlijker matches. De komende dienstmedaille-verzameling geeft langdurige spelers een nieuw langetermijndoel.",
+    "etiketler": [
+     "#CounterStrike2",
+     "#Valve",
+     "#Guncelleme"
+    ]
+   },
+   "zh": {
+    "baslik": "CS2更新：Major贴纸打折，Cache与Mirage修复像素缝隙",
+    "ozet": "Valve上架新加坡2026 Major冠军FURIA签名贴纸并全场打折，修复Cache、Mirage、Inferno地图像素缝隙与穿透问题，新增服役勋章系列。",
+    "metin": "Valve于2026年12月16日发布Counter-Strike 2更新。更新将新加坡2026 Major冠军FURIA的签名贴纸上架Major商店，并对所有现有贴纸进行打折促销。\n\n地图修复是核心玩法变更：修复Cache地图A点弹药箱的像素缝隙；解决Mirage地图A点的像素缝隙与子弹穿透问题；调整Inferno地图可见度防止模型消失，并在井盖下添加手雷挂载点。同时加入将于2027年1月1日开放的新一期服役勋章系列，并进行稳定性改进。\n\n玩家可趁机以折扣价收集Major贴纸，竞技地图Cache、Mirage、Inferno的像素漏洞被修复，保障更公平的对局体验。新服役勋章系列为长期玩家提供长远收集目标。",
+    "etiketler": [
+     "#CounterStrike2",
+     "#Valve",
+     "#Guncelleme"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "cs2-guncelleme-major-cikartma-harita-duzeltme-2026-12-16",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://steamcommunity.com/games/CSGO/announcements/detail/697658505892463123",
+   "teyit_zamani": "2026-12-17T01:10:02.649780+00:00",
+   "oyuncuya_fayda": "Major çıkartmaları indirimle toplama fırsatı, rekabet haritalarındaki piksel boşlukları ve mermi penetrasyon hataları kapatıldı, yeni hizmet madalyaları koleksiyonu eklendi.",
+   "hype": 3,
+   "platform_cikarilan": [
+    "PC"
+   ],
+   "senaryo_onarim": {
+    "tr": "sahne 5: PC haberin platformlarında yok, çıkarıldı; sahne 5: sayı kutusu (3) haber metninde yok ya da sığmıyor, çıkarıldı"
+   },
+   "senaryo_atlanan": {
+    "tr": "Tek düzeltme sonrası: senaryo.en: bilinmeyen alan; sahneler[0].veri.vurgu[0]: başlıkta aynen geçen bir parça olmalı; sahneler[0].veri.vurgu[1]: başlıkta aynen geçen bir parça olmalı; sahneler[1].veri.alinti: en çok 150 karakter (152); sahneler[2].veri.maddeler[1].metin: 3 satıra taşıyor (en çok 2); sahneler[2].veri.maddeler[2].metin: 3 satıra taşıyor (en çok 2)",
+    "en": "Tek düzeltme sonrası: senaryo eksik/nesne değil",
+    "fr": "Tek düzeltme sonrası: senaryo eksik/nesne değil",
+    "es": "Tek düzeltme sonrası: senaryo eksik/nesne değil"
+   },
+   "eklenme": "2026-12-17T04:19:47.895877+03:00"
+  }
+ },
+ {
   "id": "cs2-furia-pgl-singapur-major-kazandi-2026-12-16",
   "oyun": "Counter-Strike 2",
   "tarih": "2026-12-16",
