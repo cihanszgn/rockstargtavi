@@ -1,0 +1,108 @@
+{
+ "id": "war-thunder-kis-indirimi-17-23-aralik-2026",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "War Thunder'da %50 indirim başlıyor.",
+   "veri": {
+    "ust_etiket": "War Thunder Kış İndirimi",
+    "baslik": "War Thunder'da %50 indirim",
+    "vurgu": [
+     "%50 indirim"
+    ]
+   },
+   "alt_kart": {
+    "simge": "indirim",
+    "baslik": "War Thunder Kış İndirimi",
+    "alt": "%50 indirim 17-23 Aralık"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Steam'de War Thunder kış indirimi duyuruldu.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "%50 indirim 17 Aralık'tan 23 Aralık'a kadar."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Steam Kaynak",
+    "alt": "Resmi Steam duyurusu"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "İndirim kapsamındaki öğeler şunlardır.",
+   "veri": {
+    "baslik": "İndirimli Öğeler",
+    "maddeler": [
+     {
+      "metin": "Tüm araçlar %50 indirimli"
+     },
+     {
+      "metin": "Değişiklikler, talismanlar ve yedekler %50 indirimli"
+     },
+     {
+      "metin": "Premium Hesap 90 ve 365 gün %50 indirimli"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "İndirimli Öğeler",
+    "alt": "Araçlar, değişiklikler, Premium Hesap"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "İndirim 17 Aralık'tan 23 Aralık'a kadar sürer.",
+   "veri": {
+    "etiket": "İndirim Tarihi",
+    "tarih": "17 Aralık",
+    "not": "GMT 11:00'de başlar ve biter."
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "İndirim Tarihi",
+    "alt": "17-23 Aralık 2026"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "İndirimi kullanır mısınız, yoksa bekler misiniz? Tamamı sitemizde, Control A Game'de.",
+   "veri": {
+    "cagri": "İndirimi kullanır mısınız, yoksa bekler misiniz?",
+    "alt": "Tamamı sitemizde, Control A Game'de."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Tamamı sitemizde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
