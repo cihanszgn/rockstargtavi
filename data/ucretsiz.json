@@ -1,22 +1,22 @@
 {
- "guncel": "2026-12-17T11:07:07Z",
+ "guncel": "2026-12-17T20:28:43Z",
  "epic": [
   {
-   "baslik": "Skull and Bones Deluxe Edition",
-   "slug": "skull-and-bones--deluxe-edition",
-   "resim": "https://cdn1.epicgames.com/offer/0c05e0889c3e42a4be1d81077d6e653a/EGST_Edition_Thumbnail_1920X1080_1920x1080-2d37d0c820514baa97ee137291b9b4c9",
-   "baslangic": "2026-12-10T16:00:00.000Z",
-   "bitis": "2026-12-17T16:00:00.000Z",
+   "baslik": "My Time at Sandrock",
+   "slug": "my-time-at-sandrock",
+   "resim": "https://cdn1.epicgames.com/offer/e65d8864e0e84d6eb7fe228b2041c15f/EGS_MyTimeatSandrock_PatheaGames_S1_2560x1440-12c91c4639a51adc5d9064f72a35efe5",
+   "baslangic": "2026-12-17T16:00:00.000Z",
+   "bitis": "2026-12-18T16:00:00.000Z",
    "durum": "simdi",
    "normal": 0.0,
    "para": "TRY"
   },
   {
-   "baslik": "Mystery Game 2 - Holiday Sale 2026",
+   "baslik": "Mystery Game 3 - Holiday Sale 2026",
    "slug": "",
    "resim": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
-   "baslangic": "2026-12-17T16:00:00.000Z",
-   "bitis": "2026-12-18T16:00:00.000Z",
+   "baslangic": "2026-12-18T16:00:00.000Z",
+   "bitis": "2026-12-19T16:00:00.000Z",
    "durum": "yakinda",
    "normal": 0.0,
    "para": "TRY"
@@ -38,22 +38,6 @@
    "releaseDate": 1792627200,
    "dealRating": 10.0,
    "thumb": "https://cdn1.epicgames.com/spt-assets/d7fd6e5b2a3d47afb250e5ae7028105e/courier-of-the-dead-19k5w.png"
-  },
-  {
-   "dealID": "PYEybQ2nDpxFvrhkc6FuZLiN6426majqzpsYBBA39CE%3D",
-   "gameID": "285152",
-   "title": "Skull and Bones Deluxe Edition",
-   "storeID": "25",
-   "salePrice": 0.0,
-   "normalPrice": 39.99,
-   "savings": 100.0,
-   "metacriticScore": 0,
-   "steamRatingText": null,
-   "steamRatingPercent": 0,
-   "steamAppID": null,
-   "releaseDate": 0,
-   "dealRating": 10.0,
-   "thumb": "https://store.ubisoft.com/dw/image/v2/ABBS_PRD/on/demandware.static/-/Sites-masterCatalog/default/dw417c3710/images/large/6729e6c1db0da455b4e9356d.jpg?sw=197&amp;sh=261&amp;sm=fit"
   },
   {
    "dealID": "FJoR7btl%2Fq4Rnr3MqslNGDgn1eueozeJ0J9lE4lsVps%3D",
