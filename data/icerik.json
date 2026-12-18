@@ -1,5 +1,108 @@
 [
  {
+  "id": "aniimo-season-2-dev-feedback-december-17",
+  "oyun": "Aniimo",
+  "tarih": "2026-12-18",
+  "tur": "guncelleme",
+  "platform": [],
+  "kaynaklar": [
+   {
+    "ad": "Steam",
+    "url": "https://store.steampowered.com/news/app/4126040/view/764086692771529203"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Aniimo geliştirici geri bildirimi: Malevsera düzeltmesi ve mobil optimizasyon",
+    "ozet": "Aniimo geliştiricileri 17 Aralık Steam haberinde Malevsera'nın Break Efficiency artışı, Royalby hatası, Quick Twine düzeltmesi ve mobil 60 FPS seçeneği gibi konularda güncelleme verdi.",
+    "metin": "Aniimo geliştirici ekibi, 17 Aralık tarihinde Steam üzerinden yayınladığı \"Dev Feedback\" yazısında oyuncuların en çok sorduğu sorulara yanıt verdi. Geliştiriciler, Season 2 güncellemesi sonrası topluluktan gelen geri bildirimleri değerlendirerek yapılan ve planlanan değişiklikleri paylaştı.\n\nMalevsera'nın Break Efficiency değeri %100'den hedeflenen güç seviyesine yükseltilecek ve kalkan dayanıklılığı izlenerek gelecek yamalarda ayarlanacak. Royalby'nin Home yeteneği, Puffby ailesine eklenen bal yapımı tarifi sırasında yanlışlıkla değiştirilmiş ve bu hata 10 Aralık Season 2 güncellemesinde düzeltilmiş. Quick Twine özelliği de yeni Aniimo'ları ana partiye değil, ayrı geçici bir partiye ekleyecek şekilde düzeltildi. Mobil performansında Xiaomi Mi 9 gibi cihazlarda 45 FPS sabitlenmesi, 60 FPS seçeneğinin tüm cihazlara açılması ve Egg Heist yükleme sürelerinin kısaltılması sağlandı. Android 9 çökmeleri, Huawei shader donmaları ve HarmonyOS kare hataları için uyumluluk yamaları gönderildi. Prismana Aniimo'lar için eksik araştırma konuları gelecek güncellemede eklenecek (Legendary Aniimo hariç) ve Season 1 Prismana Aniimo'ları için tekrar etkinliği planlanıyor. Phenomena Kristali maliyeti Stellar Tier 6'da 3'ten 1'e düşürülecek ve zaten Tier 6'daki Aniimo'lar için geri alma özelliği gelecek.\n\nBu değişiklikler oyunculara daha dengeli karakterler, sorunsuz parti yönetimi ve mobilde daha akıcı bir deneyim sunuyor. Geliştiriciler multi-threaded zamanlama ve daha derin savaş optimizasyonlarıyla ısınmayı azaltmaya devam edeceğini belirtti.",
+    "etiketler": [
+     "#Aniimo",
+     "#Steam",
+     "#Guncelleme"
+    ]
+   },
+   "en": {
+    "baslik": "Aniimo dev feedback: Malevsera fix and mobile optimizations",
+    "ozet": "Aniimo developers shared updates on Malevsera Break Efficiency increase, Royalby bug fix, Quick Twine correction, and mobile 60 FPS option in December 17 Steam news post.",
+    "metin": "The Aniimo development team answered players' most asked questions in a \"Dev Feedback\" post published on Steam on December 17. Developers evaluated community feedback after the Season 2 update and shared implemented and planned changes.\n\nMalevsera's Break Efficiency will be increased from 100% to the intended power level, with shield durability monitored for future adjustments. Royalby's Home ability was accidentally altered during the Puffby honey recipe addition and fixed in the December 10 Season 2 update. Quick Twine now places new Aniimo into a separate temporary party instead of disrupting preset lineups. Mobile performance improvements include steady 45 FPS on devices like Xiaomi Mi 9, 60 FPS option unlocked across all tiers, reduced Egg Heist load times, and compatibility fixes for Android 9 crashes, Huawei shader freezes, and HarmonyOS frame rate bugs. Prismana research topics will be added for all Prismana Form Aniimo in a future update (excluding Legendary Aniimo), with a Season 1 rerun planned. Phenomena Crystal cost at Stellar Tier 6 will drop from 3 to 1, with a rollback feature for Aniimo already at Tier 6.\n\nThese changes deliver more balanced characters, seamless party management, and smoother mobile gameplay. Developers stated they will continue reducing device heat through multi-threaded scheduling and deeper battle optimizations.",
+    "etiketler": [
+     "#Aniimo",
+     "#Steam",
+     "#Guncelleme"
+    ]
+   },
+   "fr": {
+    "baslik": "Aniimo retour développeur : correctif Malevsera et optimisations mobiles",
+    "ozet": "Les développeurs d'Aniimo ont partagé des mises à jour sur l'augmentation du Break Efficiency de Malevsera, la correction du bug Royalby, la correction de Quick Twine et l'option 60 FPS mobile dans l'actualité Steam du 17 décembre.",
+    "metin": "L'équipe de développement d'Aniimo a répondu aux questions les plus fréquentes des joueurs dans un billet \"Dev Feedback\" publié sur Steam le 17 décembre. Les développeurs ont évalué les retours de la communauté après la mise à jour Season 2 et partagé les changements mis en œuvre et prévus.\n\nLe Break Efficiency de Malevsera sera augmenté de 100 % au niveau de puissance prévu, avec une durabilité du bouclier surveillée pour de futurs ajustements. La capacité Home de Royalby a été modifiée par erreur lors de l'ajout de la recette de miel des Puffby et corrigée dans la mise à jour Season 2 du 10 décembre. Quick Twine place désormais les nouveaux Aniimo dans une équipe temporaire distincte au lieu de perturber les compositions prédéfinies. Les améliorations de performance mobile incluent 45 FPS stables sur des appareils comme le Xiaomi Mi 9, l'option 60 FPS débloquée sur tous les niveaux, des temps de chargement Egg Heist réduits, et des correctifs de compatibilité pour les plantages Android 9, gels de shader Huawei et bugs de taux de rafraîchissement HarmonyOS. Les sujets de recherche Prismana seront ajoutés pour tous les Aniimo à forme Prismana dans une future mise à jour (hors Aniimo Legendary), avec un rerun Season 1 prévu. Le coût en Cristaux Phénomène au Stellar Tier 6 passera de 3 à 1, avec une fonction de retour pour les Aniimo déjà au Tier 6.\n\nCes changements offrent des personnages plus équilibrés, une gestion d'équipe fluide et un jeu mobile plus lisse. Les développeurs ont déclaré qu'ils continueront à réduire la chauffe via l'ordonnancement multi-thread et des optimisations de combat plus profondes.",
+    "etiketler": [
+     "#Aniimo",
+     "#Steam",
+     "#Guncelleme"
+    ]
+   },
+   "es": {
+    "baslik": "Aniimo feedback desarrollador: corrección Malevsera y optimizaciones móviles",
+    "ozet": "Los desarrolladores de Aniimo compartieron actualizaciones sobre el aumento de Break Efficiency de Malevsera, corrección del error de Royalby, arreglo de Quick Twine y opción 60 FPS móvil en la noticia de Steam del 17 de diciembre.",
+    "metin": "El equipo de desarrollo de Aniimo respondió a las preguntas más frecuentes de los jugadores en una publicación \"Dev Feedback\" en Steam el 17 de diciembre. Los desarrolladores evaluaron los comentarios de la comunidad tras la actualización Season 2 y compartieron los cambios implementados y planeados.\n\nEl Break Efficiency de Malevsera se aumentará del 100% al nivel de potencia previsto, con la durabilidad del escudo monitoreada para ajustes futuros. La habilidad Home de Royalby se alteró accidentalmente durante la adición de la receta de miel de la familia Puffby y se corrigió en la actualización Season 2 del 10 de diciembre. Quick Twine ahora coloca los nuevos Aniimo en un grupo temporal separado en lugar de interrumpir las alineaciones preestablecidas. Las mejoras de rendimiento móvil incluyen 45 FPS estables en dispositivos como Xiaomi Mi 9, opción 60 FPS desbloqueada en todos los niveles, tiempos de carga de Egg Heist reducidos, y correcciones de compatibilidad para caídas en Android 9, congelaciones de shader en Huawei y errores de framerate en HarmonyOS. Los temas de investigación Prismana se agregarán para todos los Aniimo con Forma Prismana en una futura actualización (excluyendo Aniimo Legendary), con un rerun de Season 1 planeado. El costo de Cristal Fenómeno en Stellar Tier 6 bajará de 3 a 1, con función de reversión para Aniimo ya en Tier 6.\n\nEstos cambios brindan personajes más balanceados, gestión de grupo fluida y juego móvil más suave. Los desarrolladores indicaron que continuarán reduciendo el calor del dispositivo mediante planificación multi-hilo y optimizaciones de combate más profundas.",
+    "etiketler": [
+     "#Aniimo",
+     "#Steam",
+     "#Guncelleme"
+    ]
+   },
+   "de": {
+    "baslik": "Aniimo Entwickler-Feedback: Malevsera-Fix und Mobile-Optimierungen",
+    "ozet": "Aniimo-Entwickler teilten Updates zur Malevsera Break Efficiency-Erhöhung, Royalby-Bugfix, Quick-Twine-Korrektur und 60-FPS-Mobile-Option im Steam-News vom 17. Dezember mit.",
+    "metin": "Das Aniimo-Entwicklerteam beantwortete die häufigsten Spielerfragen in einem \"Dev Feedback\" Beitrag auf Steam am 17. Dezember. Die Entwickler werteten Community-Feedback nach dem Season-2-Update aus und teilten umgesetzte und geplante Änderungen.\n\nMalevseras Break Efficiency wird von 100 % auf das beabsichtigte Leistungsniveau erhöht, wobei die Schildhaltbarkeit für zukünftige Anpassungen überwacht wird. Royalbys Home-Fähigkeit wurde versehentlich beim Hinzufügen des Puffby-Honigrezepts geändert und im Season-2-Update vom 10. Dezember behoben. Quick Twine platziert neue Aniimo nun in eine separate temporäre Gruppe statt die voreingestellten Aufstellungen zu stören. Mobile Leistungsverbesserungen umfassen stabile 45 FPS auf Geräten wie Xiaomi Mi 9, 60-FPS-Option für alle Geräteklassen, verkürzte Egg-Heist-Ladezeiten und Kompatibilitätsfixes für Android-9-Abstürze, Huawei-Shader-Einfrierungen und HarmonyOS-Framerate-Fehler. Prismana-Forschungsthemen werden in einem zukünftigen Update für alle Prismana-Form-Aniimo hinzugefügt (außer Legendary Aniimo), mit einem Season-1-Rerun geplant. Phenomena-Kristall-Kosten im Stellar Tier 6 sinken von 3 auf 1, mit Rollback-Funktion für Aniimo bereits im Tier 6.\n\nDiese Änderungen bringen ausgewogenere Charaktere, nahtlose Gruppenverwaltung und flüssigeres Mobile-Gameplay. Entwickler gaben an, die Gerätewärme durch Multi-Threaded-Scheduling und tiefere Kampfoptimierungen weiter zu reduzieren.",
+    "etiketler": [
+     "#Aniimo",
+     "#Steam",
+     "#Guncelleme"
+    ]
+   },
+   "nl": {
+    "baslik": "Aniimo ontwikkelaarsfeedback: Malevsera-fix en mobile optimalisaties",
+    "ozet": "Aniimo-ontwikkelaars deelden updates over Malevsera Break Efficiency-verhoging, Royalby-bugfix, Quick Twine-correctie en 60 FPS mobiele optie in Steam-nieuws van 17 december.",
+    "metin": "Het Aniimo-ontwikkelteam beantwoordde de meest gestelde spelersvragen in een \"Dev Feedback\" bericht op Steam op 17 december. Ontwikkelaars evalueerden community-feedback na de Season 2-update en deelden geïmplementeerde en geplande wijzigingen.\n\nMalevseras Break Efficiency wordt verhoogd van 100% naar het beoogde kracht niveau, met schildduurzaamheid in de gaten gehouden voor toekomstige aanpassingen. Royalbys Home-vaardigheid werd per ongeluk gewijzigd tijdens de toevoeging van het Puffby-honigrecept en opgelost in de Season 2-update van 10 december. Quick Twine plaatst nieuwe Aniimo nu in een apart tijdelijk team in plaats van de vooraf ingestelde opstellingen te storen. Mobiele prestatieverbeteringen omvatten stabiele 45 FPS op apparaten als Xiaomi Mi 9, 60 FPS-optie ontgrendeld voor alle tiers, verkorte Egg Heist-laadtijden en compatibiliteitsfixes voor Android 9-crashes, Huawei-shader-bevriezingen en HarmonyOS-framerate-fouten. Prismana-onderwerpsonderzoeken worden in een toekomstige update toegevoegd voor alle Prismana-vorm Aniimo (uitgezonderd Legendary Aniimo), met een Season 1-rerun gepland. Phenomena-kristalkosten in Stellar Tier 6 dalen van 3 naar 1, met een rollback-functie voor Aniimo al in Tier 6.\n\nDeze wijzigingen leveren meer gebalanceerde personages, naadloze teambeheer en soepelere mobiele gameplay. Ontwikkelaars stelden dat ze de apparaathitte zullen blijven verminderen via multi-threaded scheduling en diepere gevechtsoptimalisaties.",
+    "etiketler": [
+     "#Aniimo",
+     "#Steam",
+     "#Guncelleme"
+    ]
+   },
+   "zh": {
+    "baslik": "Aniimo 开发者反馈：Malevsera 修复与移动端优化",
+    "ozet": "Aniimo 开发者在 12 月 17 日 Steam 动态中分享了 Malevsera 破盾效率提升、Royalby 错误修复、Quick Twine 修正和移动端 60 FPS 选项等更新。",
+    "metin": "Aniimo 开发团队于 12 月 17 日在 Steam 发布的「Dev Feedback」动态中回应了玩家最常提问的问题。开发者评估了 Season 2 更新后的社区反馈，分享了已实施和计划中的更改。\n\nMalevsera 的破盾效率将从 100% 提升至预期强度等级，盾牌耐久度将持续监控以便未来调整。Royalby 的 Home 技能因 Puffby 家族蜂蜜配方添加而意外被更改，已在 12 月 10 日 Season 2 更新中修复。Quick Twine 现将新 Aniimo 放入单独的临时队伍，不再干扰预设阵容。移动端性能改进包括：小米 9 等设备稳定 45 FPS、全机型解锁 60 FPS 选项、缩短 Egg Heist 加载时间、修复 Android 9 崩溃、华为着色器冻结和 HarmonyOS 帧率错误。未来更新将为所有拥有 Prismana 形态的 Aniimo 添加对应研究课题（传说 Aniimo 除外），并计划重跑 Season 1 专属 Prismana Aniimo 活动。Stellar Tier 6 阶段的 Phenomena Crystal 觉醒消耗将从 3 个降至 1 个，已达 Tier 6 的 Aniimo 将获得回退功能。\n\n这些更改带来更平衡的角色、无缝的队伍管理和更流畅的移动端体验。开发者表示将继续通过多线程调度和更深度的战斗优化降低设备发热。",
+    "etiketler": [
+     "#Aniimo",
+     "#Steam",
+     "#Guncelleme"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "aniimo-dev-feedback-december-17",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/4126040/view/764086692771529203",
+   "teyit_zamani": "2026-12-18T05:10:14.309469+00:00",
+   "oyuncuya_fayda": "Malevsera dengeleniyor, Royalby ve Quick Twine hataları düzeltildi, mobilde 60 FPS seçeneği ve performans iyileştirmeleri geldi, Prismana araştırma konuları eklenecek, Phenomena Kristali maliyeti düşürülecek.",
+   "hype": 3,
+   "platform_cikarilan": [
+    "PC"
+   ],
+   "senaryo_atlanan": {
+    "tr": "Düzeltme hakkı kalmadı: senaryo eksik/nesne değil",
+    "en": "Düzeltme hakkı kalmadı: senaryo eksik/nesne değil",
+    "fr": "Düzeltme hakkı kalmadı: senaryo eksik/nesne değil",
+    "es": "Düzeltme hakkı kalmadı: senaryo eksik/nesne değil"
+   },
+   "eklenme": "2026-12-18T08:30:36.424822+03:00"
+  }
+ },
+ {
   "id": "xbox-free-play-days-call-of-duty-modern-warfare-4-2026-12-17",
   "oyun": "Call of Duty: Modern Warfare 4",
   "tarih": "2026-12-17",
