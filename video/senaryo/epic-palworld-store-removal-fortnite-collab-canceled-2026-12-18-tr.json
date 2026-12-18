@@ -1,0 +1,118 @@
+{
+ "id": "epic-palworld-store-removal-fortnite-collab-canceled-2026-12-18",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Epic Palworld'u mağazadan çekti, Fortnite iş birliği iptal.",
+   "veri": {
+    "ust_etiket": "İddia",
+    "baslik": "Epic Palworld'u mağazadan çekti, Fortnite iş birliği iptal",
+    "vurgu": [
+     "mağazadan çekti",
+     "iptal"
+    ]
+   },
+   "alt_kart": {
+    "simge": "haber",
+    "baslik": "Epic Palworld'u çekti",
+    "alt": "Fortnite iş birliği iptal"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "GamesRadar+ göre Epic hata kabul etti, iade ve ücretsiz kopya vaat etti.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "\"We messed something up on our end and cannot deliver the Depresso outfit to our players as promised.\""
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "GamesRadar+ aktardı",
+    "alt": "Epic hata kabul etti"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Satın alanlara tam iade, oyun ücretsiz kalacak; Depresso kostümü ve emotu artık yok.",
+   "veri": {
+    "baslik": "Oyuncuya etki",
+    "maddeler": [
+     {
+      "metin": "Epic mağazasından satın alanlara tam para iadesi"
+     },
+     {
+      "metin": "Oyun kütüphanede ücretsiz kalacak"
+     },
+     {
+      "metin": "Depresso kostümü ve emotu iptal"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Somut sonuçlar",
+    "alt": "İade, ücretsiz kopya, kostüm yok"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Palworld mağazaya yakında dönecek ama tarih belli değil; Pocketpair henüz konuşmadı.",
+   "veri": {
+    "baslik": "Bilinmeyenler",
+    "maddeler": [
+     {
+      "metin": "Mağazaya dönüş tarihi belirsiz"
+     },
+     {
+      "metin": "Pocketpair resmi açıklama yapmadı"
+     },
+     {
+      "metin": "Hatanın nedeni açıklanmadı"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Açık sorular",
+    "alt": "Tarih, neden, geliştirici sessiz"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sizce Epic neyi berbat etti?",
+   "veri": {
+    "cagri": "Sizce Epic neyi berbat etti?",
+    "alt": "Tamamı sitemizde, Control A Game'de."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Yorumda paylaşın"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
