@@ -1,5 +1,5 @@
 {
- "guncel": "2026-12-17T20:28:43Z",
+ "guncel": "2026-12-18T10:40:47Z",
  "kaynak": "https://www.cheapshark.com",
  "magazalar": [
   {
@@ -153,23 +153,6 @@
    "dealRating": 10.0,
    "thumb": "https://sttc.gamersgate.com/images/product/suicide-squad-kill-the-justice-league-digital-deluxe-edition/cover-180-c29cf2.jpg",
    "enDusuk": 1.99
-  },
-  {
-   "dealID": "yBxLOJwsFYqBjKTd8RTl4Fkk43Hbe4%2FczotUNaRuSn8%3D",
-   "gameID": "342756",
-   "title": "Hoodies Squad: Alcoholypse",
-   "storeID": "1",
-   "salePrice": 12.74,
-   "normalPrice": 37.98,
-   "savings": 66.46,
-   "metacriticScore": 0,
-   "steamRatingText": "Mixed",
-   "steamRatingPercent": 67,
-   "steamAppID": "2845310",
-   "releaseDate": 1797379200,
-   "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2845310/2228c01cafe66238bcb4b6e2a0a138bec966eb71/capsule_231x87.jpg?t=1797433138",
-   "enDusuk": 12.74
   },
   {
    "dealID": "GQYhHzOtQcCuICwD5sXBHG91ZHdsyxYRQbVgR%2Bs4Kbc%3D",
@@ -431,9 +414,9 @@
    "gameID": "198716",
    "title": "ONE PIECE World Seeker Deluxe Edition",
    "storeID": "23",
-   "salePrice": 8.05,
+   "salePrice": 7.95,
    "normalPrice": 89.99,
-   "savings": 91.05,
+   "savings": 91.17,
    "metacriticScore": 0,
    "steamRatingText": null,
    "steamRatingPercent": 0,
