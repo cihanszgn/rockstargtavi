@@ -1,5 +1,123 @@
 [
  {
+  "id": "path-of-exile-2-1-0-0c-patch-guncelleme-2026-12-17",
+  "oyun": "Path of Exile 2",
+  "tarih": "2026-12-17",
+  "tur": "guncelleme",
+  "platform": [
+   "PlayStation"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "IGN",
+    "url": "https://www.ign.com/articles/path-of-exile-2-patch-should-make-your-armies-much-less-expensive"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "İddia: Path of Exile 2 1.0.0c yaması ordularınızı çok daha ucuzlattı",
+    "ozet": "Grinding Gear Games, 1.0.0c yamasıyla orduları kurma maliyetini yarıladı ve haritaları yeniden etkinleştirdi.",
+    "metin": "IGN iddiasına göre bu bilgi resmî olarak doğrulanmış değil. Path of Exile 2, 17 Aralık 2026 tarihinde Grinding Gear Games tarafından yayımlanan 1.0.0c yamasını aldı. Bu büyük güncelleme, Conquerors of Wraeclast lig mekaniğindeki orduları kurma ve yükseltme altın maliyetini tam olarak yarıladı. Ayrıca her görev sonunda harita sahibine verilen altın ödülü artırıldı ve Veteran ile Elite birlikler Atlaslardaki İstihdam Karargahlarına eklendi.\n\nYama, 1.0 lansmanından hatalar nedeniyle kaldırılan Cabaret, Mezzanine, Cloister, Colony, Domicile, Ghetto, Mausoleum, Plaza, Septic ve Wharf gibi on haritayı yeniden etkinleştirdi. 5. ve 6. Aktaki canavarlar artık Son Oyun haritalarında bulunuyor. Son Akt 6 Boss savaşının ikinci ve üçüncü fazları yeniden dengelendi ve görünmez hasar sorunu düzeltildi. PlayStation'da sofra koop için çoklu hesap girişi tekrar etkinleştirildi.\n\nOyuncular için somut fayda: orduları kurmak artık çok daha erişilebilir hale geldi, kayıp birlikler karşılığında altın tamponu sağlandı ve daha fazla harita ve canavar çeşitliliğiyle Son Oyun döngüsü zenginleşti. Hata düzeltmeleriyle Sevira, Ayon ve Outlaw Convoy gibi bosslarda yaşanan ilerleme engelleri kaldırıldı.",
+    "etiketler": [
+     "#PathOfExile2",
+     "#GrindingGearGames",
+     "#Guncelleme"
+    ]
+   },
+   "en": {
+    "baslik": "Rumor: Path of Exile 2 1.0.0c Patch Halves Army Costs and Re-enables Maps",
+    "ozet": "Grinding Gear Games released patch 1.0.0c, halving troop recruitment costs and restoring ten endgame maps.",
+    "metin": "According to IGN, this report has not been officially confirmed. Path of Exile 2 received its first major 1.0 patch, version 1.0.0c, on December 17, 2026, from Grinding Gear Games. The update halves the gold cost for recruiting and upgrading troops in the Conquerors of Wraeclast endgame league mechanic. A gold cache was added to each mission to compensate for lost units, while Veteran and Elite troops with 50% and 100% more Army Power now appear at Recruitment Outposts.\n\nTen maps removed from the 1.0 launch due to bugs, including Cabaret, Mezzanine, Cloister, Colony, Domicile, Ghetto, Mausoleum, Plaza, Septic, and Wharf, have been re-enabled. Act 5 and 6 monsters are now distributed across endgame maps. The final Act 6 boss fight phases two and three were rebalanced to be more challenging, fixing a desync issue causing invisible damage. Couch co-op multi-account login was re-enabled on PlayStation.\n\nPlayers benefit directly: building armies is significantly cheaper, lost units are offset by gold rewards, and the endgame map pool is expanded with more monster variety. Progression blockers on bosses like Sevira, Ayon, and the Outlaw Convoy have been resolved.",
+    "etiketler": [
+     "#PathOfExile2",
+     "#GrindingGearGames",
+     "#Guncelleme"
+    ]
+   },
+   "es": {
+    "baslik": "Rumor: Path of Exile 2 1.0.0c: Coste de ejércitos reducido a la mitad y mapas restaurados",
+    "ozet": "Grinding Gear Games lanzó el parche 1.0.0c, reduciendo a la mitad el coste de reclutar tropas y restaurando diez mapas de endgame.",
+    "metin": "Según IGN, esta información aún no ha sido confirmada oficialmente. Path of Exile 2 recibió su primer gran parche 1.0, la versión 1.0.0c, el 17 de diciembre de 2026, de Grinding Gear Games. La actualización reduce a la mitad el coste de oro para reclutar y mejorar tropas en la mecánica de liga Conquerors of Wraeclast. Se añadió una reserva de oro al final de cada misión para compensar unidades perdidas, mientras que las tropas Veteranas y Élite con un 50% y 100% más de Poder de Ejército aparecen ahora en Puestos de Reclutamiento.\n\nDiez mapas eliminados del lanzamiento 1.0 por errores, incluyendo Cabaret, Mezzanine, Cloister, Colony, Domicile, Ghetto, Mausoleum, Plaza, Septic y Wharf, han sido reactivados. Los monstruos de los Actos 5 y 6 ahora se distribuyen por los mapas de endgame. Las fases dos y tres del jefe final del Acto 6 fueron reequilibradas para ser más desafiantes, corrigiendo un problema de desincronización que causaba daño invisible. El inicio de sesión multi-cuenta para cooperativo en sofá se reactivó en PlayStation.\n\nLos jugadores se benefician directamente: crear ejércitos es significativamente más barato, las unidades perdidas se compensan con recompensas de oro y el conjunto de mapas de endgame se expande con más variedad de monstruos. Los bloqueos de progresión en jefes como Sevira, Ayon y el Convoy Forajido se han resuelto.",
+    "etiketler": [
+     "#PathOfExile2",
+     "#GrindingGearGames",
+     "#Guncelleme"
+    ]
+   },
+   "fr": {
+    "baslik": "Rumeur : Path of Exile 2 1.0.0c : Coût des armées divisé par deux et cartes rétablies",
+    "ozet": "Grinding Gear Games a déployé le patch 1.0.0c, divisant par deux le coût de recrutement des troupes et restaurant dix cartes de fin de jeu.",
+    "metin": "Selon IGN, cette information n’a pas été confirmée officiellement. Path of Exile 2 a reçu son premier patch majeur 1.0, la version 1.0.0c, le 17 décembre 2026, de la part de Grinding Gear Games. La mise à jour divise par deux le coût en or pour recruter et améliorer les troupes dans la mécanique de ligue Conquerors of Wraeclast. Une réserve d'or a été ajoutée à la fin de chaque mission pour compenser les unités perdues, tandis que les troupes Vétéran et Élite avec 50% et 100% de Puissance d'Armée en plus apparaissent désormais aux Postes de Recrutement.\n\nDix cartes retirées du lancement 1.0 en raison de bugs, dont Cabaret, Mezzanine, Cloister, Colony, Domicile, Ghetto, Mausoleum, Plaza, Septic et Wharf, ont été réactivées. Les monstres des Actes 5 et 6 se trouvent maintenant dans les cartes de fin de jeu. Les phases deux et trois du combat final de l'Acte 6 ont été rééquilibrées pour être plus difficiles, corrigeant un problème de désynchronisation causant des dégâts invisibles. La connexion multi-comptes pour le coop canapé a été réactivée sur PlayStation.\n\nLes joueurs en bénéficient directement : constituer des armées est beaucoup moins cher, les unités perdues sont compensées par des récompenses en or, et le bassin de cartes de fin de jeu s'élargit avec plus de variété de monstres. Les blocages de progression sur les boss comme Sevira, Ayon et le Convoi Hors-la-loi ont été résolus.",
+    "etiketler": [
+     "#PathOfExile2",
+     "#GrindingGearGames",
+     "#Guncelleme"
+    ]
+   },
+   "de": {
+    "baslik": "Gerücht: Path of Exile 2 1.0.0c: Armeekosten halbiert und Karten wieder aktiviert",
+    "ozet": "Grinding Gear Games veröffentlichte Patch 1.0.0c, halbierte Rekrutierungskosten und stellte zehn Endgame-Karten wieder her.",
+    "metin": "Laut IGN ist diese Meldung offiziell noch nicht bestätigt. Path of Exile 2 erhielt am 17. Dezember 2026 sein erstes großes 1.0-Update, Version 1.0.0c, von Grinding Gear Games. Das Update halbiert die Goldkosten für das Rekrutieren und Aufwerten von Truppen im Conquerors of Wraeclast-Endgame-Ligamechaniker. Ein Goldvorrat wurde am Ende jeder Mission hinzugefügt, um verlorene Einheiten auszugleichen, während Veteranen- und Elite-Truppen mit 50% und 100% mehr Armeekraft nun an Rekrutierungsposten erscheinen.\n\nZehn Karten, die aufgrund von Fehlern beim 1.0-Start entfernt wurden, darunter Cabaret, Mezzanine, Cloister, Colony, Domicile, Ghetto, Mausoleum, Plaza, Septic und Wharf, wurden wieder aktiviert. Monster aus Akt 5 und 6 sind nun in Endgame-Karten verteilt. Die Phasen zwei und drei des finalen Akt-6-Bosskampfes wurden neu ausbalanciert, um herausfordernder zu sein, und ein Desync-Problem, das unsichtbaren Schaden verursachte, wurde behoben. Der Mehrkonten-Login für Couch-Co-op wurde auf PlayStation reaktiviert.\n\nSpieler profitieren direkt: Armeen aufzubauen ist deutlich günstiger, verlorene Einheiten werden durch Goldbelohnungen ausgeglichen, und der Endgame-Kartenpool wird um mehr Monstervielfalt erweitert. Fortschrittsblockaden bei Bossen wie Sevira, Ayon und dem Outlaw Convoy wurden beseitigt.",
+    "etiketler": [
+     "#PathOfExile2",
+     "#GrindingGearGames",
+     "#Guncelleme"
+    ]
+   },
+   "nl": {
+    "baslik": "Gerucht: Path of Exile 2 1.0.0c: Legerkosten gehalveerd en kaarten hersteld",
+    "ozet": "Grinding Gear Games bracht patch 1.0.0c uit, halveerde wervingskosten en herstelde tien endgame-kaarten.",
+    "metin": "Volgens IGN is dit bericht nog niet officieel bevestigd. Path of Exile 2 ontving op 17 december 2026 zijn eerste grote 1.0-update, versie 1.0.0c, van Grinding Gear Games. De update halveert de goudkosten voor het werven en upgraden van troepen in de Conquerors of Wraeclast endgame-ligamechaniek. Een goudvoorraad werd aan het einde van elke missie toegevoegd om verloren eenheden te compenseren, terwijl Veteranen- en Elitetroepen met 50% en 100% meer Legermacht nu verschijnen bij Wervingsposten.\n\nTien kaarten die bij de 1.0-lancio waren verwijderd vanwege bugs, waaronder Cabaret, Mezzanine, Cloister, Colony, Domicile, Ghetto, Mausoleum, Plaza, Septic en Wharf, zijn weer ingeschakeld. Monsters uit Act 5 en 6 zijn nu verdeeld over endgame-kaarten. De fasen twee en drie van de finale Act-6-bossstrijd zijn hergebalanceerd om uitdagender te zijn, met een fix voor een desync-probleem dat onzichtbare schade veroorzaakte. Multi-account inlog voor couch-co-op is op PlayStation weer ingeschakeld.\n\nSpelers profiteren direct: legers opbouwen is aanzienlijk goedkoper, verloren eenheden worden gecompenseerd met goudbeloningen, en de endgame-kaartenpool breidt uit met meer monstervariëteit. Voortgangsblokkades bij bosses als Sevira, Ayon en de Outlaw Convoy zijn opgelost.",
+    "etiketler": [
+     "#PathOfExile2",
+     "#GrindingGearGames",
+     "#Guncelleme"
+    ]
+   },
+   "zh": {
+    "baslik": "传闻：《流放之路2》1.0.0c补丁：军队招募成本减半 十张地图重新启用",
+    "ozet": "Grinding Gear Games发布1.0.0c补丁，将招募升级军队金币成本减半，并恢复十张终局地图。",
+    "metin": "据 IGN 报道，该消息尚未得到官方证实。《流放之路2》于2026年12月17日收到首个主要1.0版本补丁1.0.0c，由Grinding Gear Games发布。更新将征服者瓦尔克拉斯终局联赛机制中招募和升级部队的金币成本减半。每个任务结束新增金币储备补偿损失单位，拥有50%和100%更多军队力量的老兵和精英部队现可在招募前哨找到。\n\n因Bug在1.0发布时移除的十张地图现已重新启用，包括Cabaret、Mezzanine、Cloister、Colony、Domicile、Ghetto、Mausoleum、Plaza、Septic和Wharf。第五和第六幕怪物现分布于终局地图。最终第六幕Boss战第二、三阶段重新平衡以增加挑战，修复导致隐形伤害的不同步问题。PlayStation平台沙发合作多人账号登录功能恢复。\n\n玩家直接受益：组建军队成本大幅降低，损失单位由金币奖励补偿，终局地图池扩展并增加怪物多样性。Sevira、Ayon和Outlaw Convoy等Boss的进度阻碍问题已解决。",
+    "etiketler": [
+     "#PathOfExile2",
+     "#GrindingGearGames",
+     "#Guncelleme"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "path-of-exile-2-1-0-0c-patch-guncelleme",
+   "teyit_turu": "tek_kaynak",
+   "resmi_url": "",
+   "teyit_zamani": "2026-12-18T06:10:02.838902+00:00",
+   "oyuncuya_fayda": "Orduları kurma maliyeti yarımlandı, kayıp birlikler için altın tamponu eklendi, on harita ve yeni canavarlar geri getirildi, boss ilerleme hataları düzeltildi.",
+   "hype": 3,
+   "dogrulanmamis": true,
+   "tek_kaynak": {
+    "ad": "IGN",
+    "url": "https://www.ign.com/articles/path-of-exile-2-patch-should-make-your-armies-much-less-expensive",
+    "iddia": "Path of Exile 2 Patch Should Make Your Armies Much Less Expensive"
+   },
+   "platform_cikarilan": [
+    "PC",
+    "Xbox"
+   ],
+   "senaryo_onarim": {
+    "tr": "sahne 5: PC haberin platformlarında yok, çıkarıldı; sahne 5: Xbox haberin platformlarında yok, çıkarıldı; sahne 5: sayı kutusu (10) haber metninde yok ya da sığmıyor, çıkarıldı; sahne 5: sayı kutusu (50%) haber metninde yok ya da sığmıyor, çıkarıldı",
+    "en": "sahne 5: PC haberin platformlarında yok, çıkarıldı; sahne 5: Xbox haberin platformlarında yok, çıkarıldı",
+    "fr": "sahne 5: PC haberin platformlarında yok, çıkarıldı; sahne 5: Xbox haberin platformlarında yok, çıkarıldı; sahne 5: sayı kutusu (2) haber metninde yok ya da sığmıyor, çıkarıldı",
+    "es": "sahne 5: PC haberin platformlarında yok, çıkarıldı; sahne 5: Xbox haberin platformlarında yok, çıkarıldı; sahne 5: sayı kutusu (2) haber metninde yok ya da sığmıyor, çıkarıldı"
+   },
+   "senaryo_atlanan": {
+    "tr": "Tek düzeltme sonrası: sahneler[0].veri.vurgu[1]: başlıkta aynen geçen bir parça olmalı; sahneler[2].veri.maddeler[1].metin: \"On終局地图重新启用，含Cabaret和Mezzanine\" kelimesi alana sığmıyor; sahneler[3].veri.satirlar[0].eski: 2 satıra taşıyor (en çok 1); sahneler[3].veri.satirlar[0].yeni: en çok 12 karakter (13); sahneler[3].veri.satirlar[0].yeni: 2 satıra taşıyor (en çok 1); sahneler[3].veri.satirlar[1].yeni: en çok 12 karakter (24)",
+    "en": "Tek düzeltme sonrası: sahneler[2].veri.maddeler[1].metin: 3 satıra taşıyor (en çok 2); sahneler[3].veri.satirlar[0].eski: 2 satıra taşıyor (en çok 1); sahneler[3].veri.satirlar[0].yeni: 2 satıra taşıyor (en çok 1); sahneler[3].veri.satirlar[1].eski: 2 satıra taşıyor (en çok 1); sahneler[3].veri.satirlar[1].yeni: en çok 12 karakter (23); sahneler[3].veri.satirlar[1].yeni: 4 satıra taşıyor (en çok 1)",
+    "fr": "Tek düzeltme sonrası: sahneler[0].veri.vurgu[1]: başlıkta aynen geçen bir parça olmalı; sahneler[3].veri.satirlar[0].eski: 2 satıra taşıyor (en çok 1); sahneler[3].veri.satirlar[0].yeni: en çok 12 karakter (14); sahneler[3].veri.satirlar[0].yeni: 2 satıra taşıyor (en çok 1); sahneler[3].veri.satirlar[1].eski: en çok 12 karakter (18); sahneler[3].veri.satirlar[1].eski: \"Normales\" kelimesi alana sığmıyor",
+    "es": "Tek düzeltme sonrası: sahneler[0].veri.vurgu[1]: başlıkta aynen geçen bir parça olmalı; sahneler[2].veri.maddeler[1].metin: 3 satıra taşıyor (en çok 2); sahneler[2].veri.maddeler[2].metin: 3 satıra taşıyor (en çok 2); sahneler[3].veri.satirlar[0].eski: en çok 12 karakter (14); sahneler[3].veri.satirlar[0].eski: \"completo\" kelimesi alana sığmıyor; sahneler[3].veri.satirlar[0].yeni: en çok 12 karakter (15)"
+   },
+   "eklenme": "2026-12-18T09:23:46.569794+03:00"
+  }
+ },
+ {
   "id": "aniimo-season-2-dev-feedback-december-17",
   "oyun": "Aniimo",
   "tarih": "2026-12-18",
