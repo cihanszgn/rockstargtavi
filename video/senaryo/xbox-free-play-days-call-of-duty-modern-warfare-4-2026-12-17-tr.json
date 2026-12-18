@@ -1,0 +1,108 @@
+{
+ "id": "xbox-free-play-days-call-of-duty-modern-warfare-4-2026-12-17",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Modern Warfare 4 ücretsiz oynanabilir.",
+   "veri": {
+    "ust_etiket": "Xbox Free Play Days",
+    "baslik": "Modern Warfare 4 Ücretsiz",
+    "vurgu": [
+     "Ücretsiz"
+    ]
+   },
+   "alt_kart": {
+    "simge": "ucretsiz",
+    "baslik": "ÜCRETSIZ OYNAYABILIR",
+    "alt": "MODERN WARFARE 4"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Xbox Wire'den gelen duyuru.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Xbox Wire",
+    "alinti": "Free Play Days ile ücretsiz oynanabilir."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "KAYNAK",
+    "alt": "XBOX WIRE"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Detaylar şunlardır.",
+   "veri": {
+    "baslik": "Etkinlik Detayları",
+    "maddeler": [
+     {
+      "metin": "17 Aralık 2026'de başlıyor"
+     },
+     {
+      "metin": "20 Aralık 2026'da bitiyor"
+     },
+     {
+      "metin": "Xbox One ve Series X|S'de mevcut"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DETAYLAR",
+    "alt": "ETKINLIK BİLGİSİ"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "17 Aralık 2026 tarihinde başlıyor.",
+   "veri": {
+    "etiket": "Başlangıç",
+    "tarih": "17 Aralık",
+    "not": "2026 yılı"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "TARİH",
+    "alt": "17 ARALIK 2026"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "İlk gün alır mısın, indirimi mi beklersin? Tamamı sitemizde, Control A Game'de.",
+   "veri": {
+    "cagri": "İlk gün alır mısın, indirimi mi beklersin?",
+    "alt": "Tamamı sitemizde, Control A Game'de."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "DETAYLI BİLGİ",
+    "alt": "CONTROL A GAME"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
