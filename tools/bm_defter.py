@@ -423,17 +423,18 @@ def kapat(rez: Rezervasyon, *, simdi=None) -> bool:
     return _tuket(rez, simdi, False)
 
 
-def iade_et(model_kisa, oncelik, *, veri_dizin, ayar=None, simdi=None) -> None:
-    """`buyuk_model._butce_iade_et` sözleşmesi: bu sürecin o katmandaki son rezervasyonunu geri verir."""
+def iade_et(model_kisa, oncelik, *, veri_dizin, ayar=None, simdi=None) -> bool:
+    """`buyuk_model._butce_iade_et` sözleşmesi: bu sürecin o katmandaki son rezervasyonunu geri verir.
+
+    True yalnız iade deftere işlendiyse döner (gönderim sayacı ancak kanıtlı iadeyle düşer, F7)."""
     try:
         b = _bm()
         etkin = _etkin(oncelik, b._oncelik_limitleri(*b._tavan_pay_ve_tabanlar(ayar))[0])
         with _KILIT:
             rez = _ACIK.pop((str(pathlib.Path(veri_dizin)), model_kisa, etkin), None)
-        if rez is not None:
-            iade(rez, simdi=simdi)
+        return rez is not None and iade(rez, simdi=simdi) is True
     except Exception:  # noqa: BLE001 — iade hiçbir zaman çağrıyı düşürmez (başlangıç dalı sözleşmesi)
-        pass
+        return False
 
 
 def oku_sikica(vd, gun, tavan, *, simdi=None) -> dict:

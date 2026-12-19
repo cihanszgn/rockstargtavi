@@ -88,6 +88,10 @@ class BuyukModelHatasi(RuntimeError):
     """Base error for big-model invocation failures."""
 
 
+class _GonderimTavani(BuyukModelHatasi):
+    """v4 F4: the caller's dispatch counter refused this provider (ceiling reached or stale claim); nothing sent."""
+
+
 class _GonderimOncesiHata(BuyukModelHatasi):
     """Pre-send setup failure before any CLI subprocess is spawned (safe to refund reserved budget)."""
 
@@ -1179,6 +1183,18 @@ def _butce_iade_et(
     simdi: float | None = None,
 ) -> None:
     """Refund 1 unit ONLY on pre-send failure (before subprocess execution)."""
+    _butce_iade_kanitli(model_kisa, oncelik, veri_dizin=veri_dizin, ayar=ayar, simdi=simdi)
+
+
+def _butce_iade_kanitli(
+    model_kisa: str,
+    oncelik: str,
+    *,
+    veri_dizin: pathlib.Path,
+    ayar: dict[str, Any] | None = None,
+    simdi: float | None = None,
+) -> bool:
+    """`_butce_iade_et` with proof: True iff the refund was written to the ledger (v4 F7)."""
     if bm_gecis_var(veri_dizin):
         return _bm_defter().iade_et(model_kisa, oncelik, veri_dizin=veri_dizin, ayar=ayar, simdi=simdi)
     tavan, paylar, _ = _tavan_pay_ve_tabanlar(ayar)
@@ -1198,8 +1214,9 @@ def _butce_iade_et(
                 mak[model_kisa] = max(0, int(mak.get(model_kisa, 0)) - 1)
             veri["son_guncelleme_utc"] = _utc_iso(simdi)
             _atomik_json_yaz(yol, veri)
+        return True
     except (TimeoutError, BuyukModelButceDoldu, OSError):
-        pass
+        return False
 
 
 def engelli_kaydet(
@@ -1628,6 +1645,7 @@ def _tek_saglayici_cagir(
     calistirici=None,
     butce_ayir=None,
     butce_iade=None,
+    tek_gonderim: bool = False,
 ) -> tuple[Any, dict[str, Any]]:
     """Invoke one provider with 1x retry on JSON/schema error and 1x retry on transient 5xx.
 
@@ -1635,8 +1653,9 @@ def _tek_saglayici_cagir(
     setup failures refund the unit. Retries, timeouts, and failed CLI runs stay counted.
     """
     istenen_prompt = prompt + _sema_talimati(sema) if (sema and saglayici == "gemini") else prompt
-    gecici_denendi = False
-    sema_denendi = False
+    # tek_gonderim (v4 F4): exactly one reserve + dispatch; transient and schema failures go back to the stage.
+    gecici_denendi = bool(tek_gonderim)
+    sema_denendi = bool(tek_gonderim)
 
     def _kos(p_metin: str) -> tuple[str, dict[str, Any]]:
         if calistirici is not None:
@@ -1688,7 +1707,7 @@ def _tek_saglayici_cagir(
                 if retry_bekle_sn > 0:
                     time.sleep(retry_bekle_sn)
                 continue
-            raise BuyukModelHatasi(f"{saglayici} CLI zaman aşımı ({timeout} sn, 2 deneme)") from e
+            raise BuyukModelHatasi(f"{saglayici} CLI zaman aşımı ({timeout} sn, {1 if tek_gonderim else 2} deneme)") from e
         except (BuyukModelHatasi, OSError) as e:
             hata_str = str(e)
             # Text the CLI itself produced. A plain BuyukModelHatasi (a runner without echo, or a test fake) is
@@ -1743,6 +1762,8 @@ def cagir(
     simdi: float | None = None,
     retry_bekle_sn: float = 3.0,
     calistirici=None,
+    tek_gonderim: bool = False,
+    gonderim=None,
 ) -> dict[str, Any]:
     """Unified big-model call with caching, priority daily budget, quota failover, and fail-closed errors."""
     medyalar: list[pathlib.Path] = []
@@ -1811,17 +1832,30 @@ def cagir(
 
         # b) Prepare atomic pre-call budget reservation & pre-send refund callbacks
         def _ayir(mk=model_kisa):
-            ok_b, b_neden = _butce_kontrol_ve_ayir(
-                mk, oncelik, veri_dizin=vd, ayar=ayar, simdi=simdi, tuket=True
-            )
+            # v4 F4/F7: the dispatch counter is taken BEFORE the budget unit and before the subprocess; a refused
+            # counter (ceiling reached, claim stale) sends nothing and reserves nothing.
+            if gonderim is not None and not gonderim.al(mk):
+                raise _GonderimTavani(f"{mk}: gönderim tavanı dolu ya da deneme talebi geçersiz")
+            try:
+                ok_b, b_neden = _butce_kontrol_ve_ayir(
+                    mk, oncelik, veri_dizin=vd, ayar=ayar, simdi=simdi, tuket=True
+                )
+            except Exception:
+                if gonderim is not None:
+                    gonderim.geri(mk, iade=True)  # nothing reserved, nothing sent
+                raise
             if not ok_b:
+                if gonderim is not None:
+                    gonderim.geri(mk, iade=True)  # denied reservation: nothing reserved, nothing sent
                 raise BuyukModelButceDoldu(
                     b_neden,
                     en_erken_sifirlama=_ist_yarin_gece_yarisi_str(simdi),
                 )
 
         def _iade(mk=model_kisa):
-            _butce_iade_et(mk, oncelik, veri_dizin=vd, ayar=ayar, simdi=simdi)
+            iade_tamam = _butce_iade_kanitli(mk, oncelik, veri_dizin=vd, ayar=ayar, simdi=simdi) is True
+            if gonderim is not None:
+                gonderim.geri(mk, iade=iade_tamam)  # the counter drops only with a proven ledger refund (F7)
 
         # c) Execute CLI call (reserves budget atomically BEFORE every subprocess attempt)
         t0 = time.monotonic()
@@ -1842,6 +1876,7 @@ def cagir(
                 calistirici=calistirici,
                 butce_ayir=_ayir,
                 butce_iade=_iade,
+                tek_gonderim=tek_gonderim,
             )
             sure_sn = round(time.monotonic() - t0, 2)
         except BuyukModelKilitMesgul:
@@ -1849,6 +1884,10 @@ def cagir(
             # again and then report "budget full until midnight". Surface it as itself — retryable in ~5 min,
             # one wait (heyet-1 F9).
             raise
+        except _GonderimTavani as ge:
+            hepsi_butce = False
+            durumlar[f"{saglayici}/{model}"] = {"durum": "gonderim_tavani", "neden": _temiz_metin(str(ge), 200)}
+            continue
         except BuyukModelButceDoldu as be:
             yarin_str = be.en_erken_sifirlama or _ist_yarin_gece_yarisi_str(simdi)
             durumlar[f"{saglayici}/{model}"] = {
@@ -1883,6 +1922,10 @@ def cagir(
                 durumlar[f"{saglayici}/{model}"] = {"durum": "kota_hatasi", "sifirlama": s_str, "neden": _temiz_metin(hata_str, 200)}
                 sifirlamalar.append((ep, s_str))
                 continue
+            if tek_gonderim and not isinstance(e.__cause__, _GonderimOncesiHata):
+                # v4 F4: a dispatched failure belongs to the stage (one counted attempt); no second dispatch to
+                # another provider inside the same call. Pre-send failures were refunded and may fall over.
+                raise
             hepsi_butce = False
             durumlar[f"{saglayici}/{model}"] = {"durum": "hata", "neden": _temiz_metin(hata_str, 200)}
             continue
