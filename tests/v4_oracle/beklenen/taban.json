@@ -1,0 +1,1677 @@
+{
+ "defter": {
+  "adimlar": [
+   [
+    "ozet",
+    {
+     "bozuk": false,
+     "makineler": {},
+     "oncelik_kalan": {
+      "backfill": {
+       "astra": 3,
+       "neon": 5
+      },
+      "komixi": {
+       "astra": 3,
+       "neon": 6
+      },
+      "news": {
+       "astra": 4,
+       "neon": 7
+      },
+      "voice": {
+       "astra": 5,
+       "neon": 7
+      }
+     },
+     "oncelik_paylari": {
+      "backfill": 0.5,
+      "komixi": 0.65,
+      "news": 0.8,
+      "voice": 1.0
+     },
+     "oncelik_tabanlari": {
+      "backfill": 0.0,
+      "komixi": 0.25,
+      "news": 0.15,
+      "voice": 0.1
+     },
+     "oncelik_tabanlari_adet": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 1,
+       "neon": 2
+      },
+      "news": {
+       "astra": 0,
+       "neon": 1
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 1
+      }
+     },
+     "oncelik_tavanlari": {
+      "backfill": {
+       "astra": 3,
+       "neon": 5
+      },
+      "komixi": {
+       "astra": 3,
+       "neon": 6
+      },
+      "news": {
+       "astra": 4,
+       "neon": 8
+      },
+      "voice": {
+       "astra": 6,
+       "neon": 10
+      }
+     },
+     "oncelikler": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 0,
+       "neon": 0
+      },
+      "news": {
+       "astra": 0,
+       "neon": 0
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 0
+      }
+     },
+     "surum": 1,
+     "tarih": "2026-12-19",
+     "tavan": {
+      "astra": 6,
+      "neon": 10
+     },
+     "toplam": {
+      "astra": 0,
+      "neon": 0
+     }
+    }
+   ],
+   [
+    "ayir neon komixi",
+    [
+     true,
+     ""
+    ]
+   ],
+   [
+    "ayir neon komixi",
+    [
+     true,
+     ""
+    ]
+   ],
+   [
+    "ayir neon komixi",
+    [
+     true,
+     ""
+    ]
+   ],
+   [
+    "ayir neon komixi",
+    [
+     true,
+     ""
+    ]
+   ],
+   [
+    "ayir neon komixi",
+    [
+     true,
+     ""
+    ]
+   ],
+   [
+    "ayir neon komixi",
+    [
+     true,
+     ""
+    ]
+   ],
+   [
+    "ayir neon komixi",
+    [
+     true,
+     ""
+    ]
+   ],
+   [
+    "ayir neon komixi",
+    [
+     false,
+     "günlük katman sınırı (komixi neon 6/6, toplam 6/10)"
+    ]
+   ],
+   [
+    "ayir neon komixi",
+    [
+     false,
+     "günlük katman sınırı (komixi neon 6/6, toplam 6/10)"
+    ]
+   ],
+   [
+    "ayir neon voice",
+    [
+     true,
+     ""
+    ]
+   ],
+   [
+    "ayir neon voice",
+    [
+     true,
+     ""
+    ]
+   ],
+   [
+    "ayir neon voice",
+    [
+     true,
+     ""
+    ]
+   ],
+   [
+    "ayir neon voice",
+    [
+     false,
+     "günlük bütçe sınırı (neon toplam 9/9, diğer katman rezervi 1, tavan 10, öncelik=voice)"
+    ]
+   ],
+   [
+    "ayir neon backfill",
+    [
+     false,
+     "günlük bütçe sınırı (neon toplam 9/9, diğer katman rezervi 1, tavan 10, öncelik=backfill)"
+    ]
+   ],
+   [
+    "ayir astra backfill",
+    [
+     true,
+     ""
+    ]
+   ],
+   [
+    "ayir astra backfill",
+    [
+     true,
+     ""
+    ]
+   ],
+   [
+    "ayir astra backfill",
+    [
+     true,
+     ""
+    ]
+   ],
+   [
+    "ayir astra backfill",
+    [
+     false,
+     "günlük katman sınırı (backfill astra 3/3, toplam 3/6)"
+    ]
+   ],
+   [
+    "ayir astra backfill",
+    [
+     false,
+     "günlük katman sınırı (backfill astra 3/3, toplam 3/6)"
+    ]
+   ],
+   [
+    "ayir astra news",
+    [
+     true,
+     ""
+    ]
+   ],
+   [
+    "ayir neon bilinmeyen",
+    [
+     false,
+     "günlük katman sınırı (bilinmeyen neon 6/6, toplam 9/10)"
+    ]
+   ],
+   [
+    "iade neon voice",
+    null
+   ],
+   [
+    "ayir neon komixi",
+    [
+     false,
+     "günlük katman sınırı (komixi neon 6/6, toplam 8/10)"
+    ]
+   ],
+   [
+    "ayir neon voice",
+    [
+     true,
+     ""
+    ]
+   ],
+   [
+    "iade astra voice",
+    null
+   ],
+   [
+    "ozet",
+    {
+     "bozuk": false,
+     "makineler": {
+      "<MAKINE>": {
+       "astra": 3,
+       "neon": 9
+      }
+     },
+     "oncelik_kalan": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 3,
+       "neon": 0
+      },
+      "news": {
+       "astra": 1,
+       "neon": 1
+      },
+      "voice": {
+       "astra": 2,
+       "neon": 0
+      }
+     },
+     "oncelik_paylari": {
+      "backfill": 0.5,
+      "komixi": 0.65,
+      "news": 0.8,
+      "voice": 1.0
+     },
+     "oncelik_tabanlari": {
+      "backfill": 0.0,
+      "komixi": 0.25,
+      "news": 0.15,
+      "voice": 0.1
+     },
+     "oncelik_tabanlari_adet": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 1,
+       "neon": 2
+      },
+      "news": {
+       "astra": 0,
+       "neon": 1
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 1
+      }
+     },
+     "oncelik_tavanlari": {
+      "backfill": {
+       "astra": 3,
+       "neon": 5
+      },
+      "komixi": {
+       "astra": 3,
+       "neon": 6
+      },
+      "news": {
+       "astra": 4,
+       "neon": 8
+      },
+      "voice": {
+       "astra": 6,
+       "neon": 10
+      }
+     },
+     "oncelikler": {
+      "backfill": {
+       "astra": 3,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 0,
+       "neon": 6
+      },
+      "news": {
+       "astra": 1,
+       "neon": 0
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 3
+      }
+     },
+     "son_guncelleme_utc": "2026-12-19T09:00:00Z",
+     "surum": 1,
+     "tarih": "2026-12-19",
+     "tavan": {
+      "astra": 6,
+      "neon": 10
+     },
+     "toplam": {
+      "astra": 3,
+      "neon": 9
+     }
+    }
+   ],
+   [
+    "dosya",
+    {
+     "makineler": {
+      "<MAKINE>": {
+       "astra": 3,
+       "neon": 9
+      }
+     },
+     "oncelikler": {
+      "backfill": {
+       "astra": 3,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 0,
+       "neon": 6
+      },
+      "news": {
+       "astra": 1,
+       "neon": 0
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 3
+      }
+     },
+     "son_guncelleme_utc": "2026-12-19T09:00:00Z",
+     "surum": 1,
+     "tarih": "2026-12-19",
+     "tavan": {
+      "astra": 6,
+      "neon": 10
+     },
+     "toplam": {
+      "astra": 3,
+      "neon": 9
+     }
+    }
+   ],
+   [
+    "ayir neon komixi",
+    [
+     true,
+     ""
+    ]
+   ],
+   [
+    "ozet",
+    {
+     "bozuk": false,
+     "makineler": {
+      "<MAKINE>": {
+       "astra": 0,
+       "neon": 1
+      }
+     },
+     "oncelik_kalan": {
+      "backfill": {
+       "astra": 3,
+       "neon": 4
+      },
+      "komixi": {
+       "astra": 3,
+       "neon": 5
+      },
+      "news": {
+       "astra": 4,
+       "neon": 7
+      },
+      "voice": {
+       "astra": 5,
+       "neon": 7
+      }
+     },
+     "oncelik_paylari": {
+      "backfill": 0.5,
+      "komixi": 0.65,
+      "news": 0.8,
+      "voice": 1.0
+     },
+     "oncelik_tabanlari": {
+      "backfill": 0.0,
+      "komixi": 0.25,
+      "news": 0.15,
+      "voice": 0.1
+     },
+     "oncelik_tabanlari_adet": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 1,
+       "neon": 2
+      },
+      "news": {
+       "astra": 0,
+       "neon": 1
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 1
+      }
+     },
+     "oncelik_tavanlari": {
+      "backfill": {
+       "astra": 3,
+       "neon": 5
+      },
+      "komixi": {
+       "astra": 3,
+       "neon": 6
+      },
+      "news": {
+       "astra": 4,
+       "neon": 8
+      },
+      "voice": {
+       "astra": 6,
+       "neon": 10
+      }
+     },
+     "oncelikler": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 0,
+       "neon": 1
+      },
+      "news": {
+       "astra": 0,
+       "neon": 0
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 0
+      }
+     },
+     "son_guncelleme_utc": "2026-12-20T09:00:00Z",
+     "surum": 1,
+     "tarih": "2026-12-20",
+     "tavan": {
+      "astra": 6,
+      "neon": 10
+     },
+     "toplam": {
+      "astra": 0,
+      "neon": 1
+     }
+    }
+   ],
+   [
+    "dosya",
+    {
+     "makineler": {
+      "<MAKINE>": {
+       "astra": 0,
+       "neon": 1
+      }
+     },
+     "oncelikler": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 0,
+       "neon": 1
+      },
+      "news": {
+       "astra": 0,
+       "neon": 0
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 0
+      }
+     },
+     "son_guncelleme_utc": "2026-12-20T09:00:00Z",
+     "surum": 1,
+     "tarih": "2026-12-20",
+     "tavan": {
+      "astra": 6,
+      "neon": 10
+     },
+     "toplam": {
+      "astra": 0,
+      "neon": 1
+     }
+    }
+   ],
+   [
+    "ayir neon komixi",
+    [
+     true,
+     ""
+    ]
+   ],
+   [
+    "dosya",
+    {
+     "makineler": {
+      "<MAKINE>": {
+       "astra": 0,
+       "neon": 1
+      }
+     },
+     "oncelikler": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 0,
+       "neon": 1
+      },
+      "news": {
+       "astra": 0,
+       "neon": 0
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 0
+      }
+     },
+     "son_guncelleme_utc": "2026-12-19T09:00:00Z",
+     "surum": 1,
+     "tarih": "2026-12-19",
+     "tavan": {
+      "astra": 6,
+      "neon": 10
+     },
+     "toplam": {
+      "astra": 0,
+      "neon": 1
+     }
+    }
+   ],
+   [
+    "bozuk:bos",
+    null
+   ],
+   [
+    "ayir neon komixi",
+    {
+     "hata": "BuyukModelButceDoldu",
+     "mesaj": "bütçe defteri okunamadı/bozuk (butce.json): Expecting value: line 1 column 1 (char 0) (en erken sıfırlanma: 2026-12-21 00:00)"
+    }
+   ],
+   [
+    "ozet",
+    {
+     "bozuk": true,
+     "hata": "bütçe defteri okunamadı/bozuk (butce.json): Expecting value: line 1 column 1 (char 0) (en erken sıfırlanma: 2026-12-21 00:00)",
+     "makineler": {},
+     "oncelik_kalan": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 0,
+       "neon": 0
+      },
+      "news": {
+       "astra": 0,
+       "neon": 0
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 0
+      }
+     },
+     "oncelik_paylari": {
+      "backfill": 0.5,
+      "komixi": 0.65,
+      "news": 0.8,
+      "voice": 1.0
+     },
+     "oncelik_tabanlari": {
+      "backfill": 0.0,
+      "komixi": 0.25,
+      "news": 0.15,
+      "voice": 0.1
+     },
+     "oncelik_tabanlari_adet": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 1,
+       "neon": 2
+      },
+      "news": {
+       "astra": 0,
+       "neon": 1
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 1
+      }
+     },
+     "oncelik_tavanlari": {
+      "backfill": {
+       "astra": 3,
+       "neon": 5
+      },
+      "komixi": {
+       "astra": 3,
+       "neon": 6
+      },
+      "news": {
+       "astra": 4,
+       "neon": 8
+      },
+      "voice": {
+       "astra": 6,
+       "neon": 10
+      }
+     },
+     "oncelikler": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 0,
+       "neon": 0
+      },
+      "news": {
+       "astra": 0,
+       "neon": 0
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 0
+      }
+     },
+     "surum": 1,
+     "tarih": "2026-12-20",
+     "tavan": {
+      "astra": 6,
+      "neon": 10
+     },
+     "toplam": {
+      "astra": 6,
+      "neon": 10
+     }
+    }
+   ],
+   [
+    "iade neon komixi",
+    null
+   ],
+   [
+    "bozuk:cop",
+    null
+   ],
+   [
+    "ayir neon komixi",
+    {
+     "hata": "BuyukModelButceDoldu",
+     "mesaj": "bütçe defteri okunamadı/bozuk (butce.json): Expecting property name enclosed in double quotes: line 1 column 2 (char 1) (en erken sıfırlanma: 2026-12-21 00:00)"
+    }
+   ],
+   [
+    "ozet",
+    {
+     "bozuk": true,
+     "hata": "bütçe defteri okunamadı/bozuk (butce.json): Expecting property name enclosed in double quotes: line 1 column 2 (char 1) (en erken sıfırlanma: 2026-12-21 00:00)",
+     "makineler": {},
+     "oncelik_kalan": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 0,
+       "neon": 0
+      },
+      "news": {
+       "astra": 0,
+       "neon": 0
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 0
+      }
+     },
+     "oncelik_paylari": {
+      "backfill": 0.5,
+      "komixi": 0.65,
+      "news": 0.8,
+      "voice": 1.0
+     },
+     "oncelik_tabanlari": {
+      "backfill": 0.0,
+      "komixi": 0.25,
+      "news": 0.15,
+      "voice": 0.1
+     },
+     "oncelik_tabanlari_adet": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 1,
+       "neon": 2
+      },
+      "news": {
+       "astra": 0,
+       "neon": 1
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 1
+      }
+     },
+     "oncelik_tavanlari": {
+      "backfill": {
+       "astra": 3,
+       "neon": 5
+      },
+      "komixi": {
+       "astra": 3,
+       "neon": 6
+      },
+      "news": {
+       "astra": 4,
+       "neon": 8
+      },
+      "voice": {
+       "astra": 6,
+       "neon": 10
+      }
+     },
+     "oncelikler": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 0,
+       "neon": 0
+      },
+      "news": {
+       "astra": 0,
+       "neon": 0
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 0
+      }
+     },
+     "surum": 1,
+     "tarih": "2026-12-20",
+     "tavan": {
+      "astra": 6,
+      "neon": 10
+     },
+     "toplam": {
+      "astra": 6,
+      "neon": 10
+     }
+    }
+   ],
+   [
+    "iade neon komixi",
+    null
+   ],
+   [
+    "bozuk:liste",
+    null
+   ],
+   [
+    "ayir neon komixi",
+    {
+     "hata": "BuyukModelButceDoldu",
+     "mesaj": "bütçe defteri şeması bozuk (butce.json) (en erken sıfırlanma: 2026-12-21 00:00)"
+    }
+   ],
+   [
+    "ozet",
+    {
+     "bozuk": true,
+     "hata": "bütçe defteri şeması bozuk (butce.json) (en erken sıfırlanma: 2026-12-21 00:00)",
+     "makineler": {},
+     "oncelik_kalan": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 0,
+       "neon": 0
+      },
+      "news": {
+       "astra": 0,
+       "neon": 0
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 0
+      }
+     },
+     "oncelik_paylari": {
+      "backfill": 0.5,
+      "komixi": 0.65,
+      "news": 0.8,
+      "voice": 1.0
+     },
+     "oncelik_tabanlari": {
+      "backfill": 0.0,
+      "komixi": 0.25,
+      "news": 0.15,
+      "voice": 0.1
+     },
+     "oncelik_tabanlari_adet": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 1,
+       "neon": 2
+      },
+      "news": {
+       "astra": 0,
+       "neon": 1
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 1
+      }
+     },
+     "oncelik_tavanlari": {
+      "backfill": {
+       "astra": 3,
+       "neon": 5
+      },
+      "komixi": {
+       "astra": 3,
+       "neon": 6
+      },
+      "news": {
+       "astra": 4,
+       "neon": 8
+      },
+      "voice": {
+       "astra": 6,
+       "neon": 10
+      }
+     },
+     "oncelikler": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 0,
+       "neon": 0
+      },
+      "news": {
+       "astra": 0,
+       "neon": 0
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 0
+      }
+     },
+     "surum": 1,
+     "tarih": "2026-12-20",
+     "tavan": {
+      "astra": 6,
+      "neon": 10
+     },
+     "toplam": {
+      "astra": 6,
+      "neon": 10
+     }
+    }
+   ],
+   [
+    "iade neon komixi",
+    null
+   ],
+   [
+    "bozuk:surumsuz",
+    null
+   ],
+   [
+    "ayir neon komixi",
+    {
+     "hata": "BuyukModelButceDoldu",
+     "mesaj": "bütçe defteri şeması bozuk (butce.json) (en erken sıfırlanma: 2026-12-21 00:00)"
+    }
+   ],
+   [
+    "ozet",
+    {
+     "bozuk": true,
+     "hata": "bütçe defteri şeması bozuk (butce.json) (en erken sıfırlanma: 2026-12-21 00:00)",
+     "makineler": {},
+     "oncelik_kalan": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 0,
+       "neon": 0
+      },
+      "news": {
+       "astra": 0,
+       "neon": 0
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 0
+      }
+     },
+     "oncelik_paylari": {
+      "backfill": 0.5,
+      "komixi": 0.65,
+      "news": 0.8,
+      "voice": 1.0
+     },
+     "oncelik_tabanlari": {
+      "backfill": 0.0,
+      "komixi": 0.25,
+      "news": 0.15,
+      "voice": 0.1
+     },
+     "oncelik_tabanlari_adet": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 1,
+       "neon": 2
+      },
+      "news": {
+       "astra": 0,
+       "neon": 1
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 1
+      }
+     },
+     "oncelik_tavanlari": {
+      "backfill": {
+       "astra": 3,
+       "neon": 5
+      },
+      "komixi": {
+       "astra": 3,
+       "neon": 6
+      },
+      "news": {
+       "astra": 4,
+       "neon": 8
+      },
+      "voice": {
+       "astra": 6,
+       "neon": 10
+      }
+     },
+     "oncelikler": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 0,
+       "neon": 0
+      },
+      "news": {
+       "astra": 0,
+       "neon": 0
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 0
+      }
+     },
+     "surum": 1,
+     "tarih": "2026-12-20",
+     "tavan": {
+      "astra": 6,
+      "neon": 10
+     },
+     "toplam": {
+      "astra": 6,
+      "neon": 10
+     }
+    }
+   ],
+   [
+    "iade neon komixi",
+    null
+   ],
+   [
+    "bozuk:eksi",
+    null
+   ],
+   [
+    "ayir neon komixi",
+    {
+     "hata": "BuyukModelButceDoldu",
+     "mesaj": "bütçe defteri toplam.neon değeri geçersiz (butce.json) (en erken sıfırlanma: 2026-12-21 00:00)"
+    }
+   ],
+   [
+    "ozet",
+    {
+     "bozuk": true,
+     "hata": "bütçe defteri toplam.neon değeri geçersiz (butce.json) (en erken sıfırlanma: 2026-12-21 00:00)",
+     "makineler": {},
+     "oncelik_kalan": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 0,
+       "neon": 0
+      },
+      "news": {
+       "astra": 0,
+       "neon": 0
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 0
+      }
+     },
+     "oncelik_paylari": {
+      "backfill": 0.5,
+      "komixi": 0.65,
+      "news": 0.8,
+      "voice": 1.0
+     },
+     "oncelik_tabanlari": {
+      "backfill": 0.0,
+      "komixi": 0.25,
+      "news": 0.15,
+      "voice": 0.1
+     },
+     "oncelik_tabanlari_adet": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 1,
+       "neon": 2
+      },
+      "news": {
+       "astra": 0,
+       "neon": 1
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 1
+      }
+     },
+     "oncelik_tavanlari": {
+      "backfill": {
+       "astra": 3,
+       "neon": 5
+      },
+      "komixi": {
+       "astra": 3,
+       "neon": 6
+      },
+      "news": {
+       "astra": 4,
+       "neon": 8
+      },
+      "voice": {
+       "astra": 6,
+       "neon": 10
+      }
+     },
+     "oncelikler": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 0,
+       "neon": 0
+      },
+      "news": {
+       "astra": 0,
+       "neon": 0
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 0
+      }
+     },
+     "surum": 1,
+     "tarih": "2026-12-20",
+     "tavan": {
+      "astra": 6,
+      "neon": 10
+     },
+     "toplam": {
+      "astra": 6,
+      "neon": 10
+     }
+    }
+   ],
+   [
+    "iade neon komixi",
+    null
+   ],
+   [
+    "bozuk:gelecek",
+    null
+   ],
+   [
+    "ayir neon komixi",
+    [
+     true,
+     ""
+    ]
+   ],
+   [
+    "ozet",
+    {
+     "bozuk": false,
+     "makineler": {
+      "<MAKINE>": {
+       "astra": 0,
+       "neon": 1
+      }
+     },
+     "oncelik_kalan": {
+      "backfill": {
+       "astra": 3,
+       "neon": 4
+      },
+      "komixi": {
+       "astra": 3,
+       "neon": 5
+      },
+      "news": {
+       "astra": 4,
+       "neon": 7
+      },
+      "voice": {
+       "astra": 5,
+       "neon": 7
+      }
+     },
+     "oncelik_paylari": {
+      "backfill": 0.5,
+      "komixi": 0.65,
+      "news": 0.8,
+      "voice": 1.0
+     },
+     "oncelik_tabanlari": {
+      "backfill": 0.0,
+      "komixi": 0.25,
+      "news": 0.15,
+      "voice": 0.1
+     },
+     "oncelik_tabanlari_adet": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 1,
+       "neon": 2
+      },
+      "news": {
+       "astra": 0,
+       "neon": 1
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 1
+      }
+     },
+     "oncelik_tavanlari": {
+      "backfill": {
+       "astra": 3,
+       "neon": 5
+      },
+      "komixi": {
+       "astra": 3,
+       "neon": 6
+      },
+      "news": {
+       "astra": 4,
+       "neon": 8
+      },
+      "voice": {
+       "astra": 6,
+       "neon": 10
+      }
+     },
+     "oncelikler": {
+      "backfill": {
+       "astra": 0,
+       "neon": 0
+      },
+      "komixi": {
+       "astra": 0,
+       "neon": 1
+      },
+      "news": {
+       "astra": 0,
+       "neon": 0
+      },
+      "voice": {
+       "astra": 0,
+       "neon": 0
+      }
+     },
+     "son_guncelleme_utc": "2026-12-20T09:00:00Z",
+     "surum": 1,
+     "tarih": "2026-12-20",
+     "tavan": {
+      "astra": 6,
+      "neon": 10
+     },
+     "toplam": {
+      "astra": 0,
+      "neon": 1
+     }
+    }
+   ],
+   [
+    "iade neon komixi",
+    null
+   ],
+   [
+    "artik",
+    [
+     "butce.lock"
+    ]
+   ]
+  ]
+ },
+ "gunluk_ozet": {
+  "metin": "ALARM · Günlük Paylaşım Özeti (2026-12-19 19:00 TR)\n\n! Komixi YT Shorts: 0 paylaşıldı, 9 bekliyor (onaylı klip sosyal.yml turunu bekliyor)\n! CTRL IG Kartlar: 0 paylaşıldı, 0 bekliyor (kuyrukta yeni aday yok)\n! CTRL IG Reels: 0 paylaşıldı, 0 bekliyor (kuyrukta yeni aday yok)\n! CTRL YT Video/Shorts: 0 paylaşıldı, 0 bekliyor (kuyrukta yeni aday yok)\n\nBüyük model bütçe: Neon 0/90 · Astra 0/60\n  Neon katmanları: ses 0 kullanıldı, 55 kaldı · haber 0 kullanıldı, 59 kaldı · komixi 0 kullanıldı, 58 kaldı · geri dolgu 0 kullanıldı, 45 kaldı\n  Astra katmanları: ses 0 kullanıldı, 36 kaldı · haber 0 kullanıldı, 39 kaldı · komixi 0 kullanıldı, 39 kaldı · geri dolgu 0 kullanıldı, 30 kaldı\nALARM (saat ≥ 18:00, 0 paylaşım): Komixi YT Shorts, CTRL IG Kartlar, CTRL IG Reels, CTRL YT Video/Shorts",
+  "ozet": {
+   "alarm_saat": 18,
+   "alarm_var": true,
+   "alarmlar": [
+    "Komixi YT Shorts",
+    "CTRL IG Kartlar",
+    "CTRL IG Reels",
+    "CTRL YT Video/Shorts"
+   ],
+   "butce": {
+    "astra": 0,
+    "astra_tavan": 60,
+    "bozuk": false,
+    "neon": 0,
+    "neon_tavan": 90,
+    "oncelikler": {
+     "backfill": {
+      "astra": 0,
+      "astra_kalan": 30,
+      "astra_taban": 0,
+      "astra_tavan": 30,
+      "neon": 0,
+      "neon_kalan": 45,
+      "neon_taban": 0,
+      "neon_tavan": 45
+     },
+     "komixi": {
+      "astra": 0,
+      "astra_kalan": 39,
+      "astra_taban": 15,
+      "astra_tavan": 39,
+      "neon": 0,
+      "neon_kalan": 58,
+      "neon_taban": 22,
+      "neon_tavan": 58
+     },
+     "news": {
+      "astra": 0,
+      "astra_kalan": 39,
+      "astra_taban": 9,
+      "astra_tavan": 48,
+      "neon": 0,
+      "neon_kalan": 59,
+      "neon_taban": 13,
+      "neon_tavan": 72
+     },
+     "voice": {
+      "astra": 0,
+      "astra_kalan": 36,
+      "astra_taban": 6,
+      "astra_tavan": 60,
+      "neon": 0,
+      "neon_kalan": 55,
+      "neon_taban": 9,
+      "neon_tavan": 90
+     }
+    }
+   },
+   "engelli": null,
+   "engelli_vodlar": [],
+   "kanallar": [
+    {
+     "ad": "Komixi YT Shorts",
+     "bekleyen": 9,
+     "etkin": true,
+     "neden": "onaylı klip sosyal.yml turunu bekliyor",
+     "paylasilan": 0
+    },
+    {
+     "ad": "CTRL IG Kartlar",
+     "bekleyen": 0,
+     "etkin": true,
+     "neden": "kuyrukta yeni aday yok",
+     "paylasilan": 0
+    },
+    {
+     "ad": "CTRL IG Reels",
+     "bekleyen": 0,
+     "etkin": true,
+     "neden": "kuyrukta yeni aday yok",
+     "paylasilan": 0
+    },
+    {
+     "ad": "CTRL YT Video/Shorts",
+     "bekleyen": 0,
+     "etkin": true,
+     "neden": "kuyrukta yeni aday yok",
+     "paylasilan": 0
+    }
+   ],
+   "saat_ist": "19:00",
+   "tarih_ist": "2026-12-19"
+  }
+ },
+ "okuyucu": {
+  "adaylar": [
+   {
+    "diller": {
+     "tr": {
+      "baslik": "Eray patates soyuyor | Eray",
+      "etiketler": [
+       "#Eray",
+       "#Kick"
+      ],
+      "ig_aciklama": "Eray patates soyuyor | Eray\n\nKaynak: https://kick.com/eray\n\n#Eray #Kick",
+      "metin": "Kaynak: https://kick.com/eray",
+      "ozet": "Kaynak: https://kick.com/eray",
+      "yt_aciklama": "Kaynak: https://kick.com/eray\n\n#Eray #Kick"
+     }
+    },
+    "gorsel": null,
+    "id": "k-kurtarma4",
+    "kaynaklar": [
+     {
+      "ad": "Eraycan",
+      "url": "https://kick.com/eray"
+     }
+    ],
+    "otomatik_gizli": false,
+    "oyun": "Potato Please",
+    "platformlar": {
+     "instagram": false,
+     "youtube": true
+    },
+    "sayfalar": {},
+    "sosyal_anahtar": "k-kurtarma4",
+    "sosyal_tur": "klip",
+    "tarih": "2026-12-19",
+    "tur": "haber"
+   },
+   {
+    "diller": {
+     "tr": {
+      "baslik": "Eray patates soyuyor | Eray",
+      "etiketler": [
+       "#Eray",
+       "#Kick"
+      ],
+      "ig_aciklama": "Eray patates soyuyor | Eray\n\nKaynak: https://kick.com/eray\n\n#Eray #Kick",
+      "metin": "Kaynak: https://kick.com/eray",
+      "ozet": "Kaynak: https://kick.com/eray",
+      "yt_aciklama": "Kaynak: https://kick.com/eray\n\n#Eray #Kick"
+     }
+    },
+    "gorsel": null,
+    "id": "k-kurtarma",
+    "kaynaklar": [
+     {
+      "ad": "Eraycan",
+      "url": "https://kick.com/eray"
+     }
+    ],
+    "otomatik_gizli": false,
+    "oyun": "Potato Please",
+    "platformlar": {
+     "instagram": true,
+     "youtube": true
+    },
+    "sayfalar": {},
+    "sosyal_anahtar": "k-kurtarma",
+    "sosyal_tur": "klip",
+    "tarih": "2026-11-18",
+    "tur": "haber"
+   },
+   {
+    "diller": {
+     "tr": {
+      "baslik": "Eray patates soyuyor | Eray",
+      "etiketler": [
+       "#Eray",
+       "#Kick"
+      ],
+      "ig_aciklama": "Eray patates soyuyor | Eray\n\nKaynak: https://kick.com/eray\n\n#Eray #Kick",
+      "metin": "Kaynak: https://kick.com/eray",
+      "ozet": "Kaynak: https://kick.com/eray",
+      "yt_aciklama": "Kaynak: https://kick.com/eray\n\n#Eray #Kick"
+     }
+    },
+    "gorsel": null,
+    "id": "k2",
+    "kaynaklar": [
+     {
+      "ad": "Eraycan",
+      "url": "https://kick.com/eray"
+     }
+    ],
+    "otomatik_gizli": false,
+    "oyun": "Potato Please",
+    "platformlar": {
+     "instagram": true,
+     "youtube": true
+    },
+    "sayfalar": {},
+    "sosyal_anahtar": "k2",
+    "sosyal_tur": "klip",
+    "tarih": "2026-11-18",
+    "tur": "haber"
+   },
+   {
+    "diller": {
+     "tr": {
+      "baslik": "Eray patates soyuyor | Eray",
+      "etiketler": [
+       "#Eray",
+       "#Kick"
+      ],
+      "ig_aciklama": "Eray patates soyuyor | Eray\n\nKaynak: https://kick.com/eray\n\n#Eray #Kick",
+      "metin": "Kaynak: https://kick.com/eray",
+      "ozet": "Kaynak: https://kick.com/eray",
+      "yt_aciklama": "Kaynak: https://kick.com/eray\n\n#Eray #Kick"
+     }
+    },
+    "gorsel": null,
+    "id": "d1",
+    "kaynaklar": [
+     {
+      "ad": "Eraycan",
+      "url": "https://kick.com/eray"
+     }
+    ],
+    "otomatik_gizli": false,
+    "oyun": "Potato Please",
+    "platformlar": {
+     "instagram": true,
+     "youtube": true
+    },
+    "sayfalar": {},
+    "sosyal_anahtar": "d1",
+    "sosyal_tur": "derleme",
+    "tarih": "2026-11-18",
+    "tur": "haber"
+   }
+  ],
+  "adaylar_derleme_kapali": [
+   "k-kurtarma4",
+   "k-kurtarma",
+   "k2"
+  ],
+  "adaylar_klip_kapali": [
+   "d1"
+  ],
+  "ogeler": {
+   "d1": {
+    "bul": {
+     "hesap": "",
+     "instagram": "",
+     "kapak": "https://medya.test/v/d1-kapak.jpg",
+     "mp4_1080": "https://medya.test/v/d1.mp4",
+     "sure": 40.0,
+     "youtube": ""
+    },
+    "kalite_gecerli": true,
+    "onay_gecerli": true,
+    "yayinda_gecerli": true
+   },
+   "k-kurtarma": {
+    "bul": {
+     "hesap": "",
+     "instagram": "",
+     "kapak": "https://medya.test/v/klip-k-kurtarma-kapak.jpg",
+     "mp4_1080": "https://medya.test/v/klip-k-kurtarma-1080.mp4",
+     "mp4_540": "https://medya.test/v/klip-k-kurtarma-540.mp4",
+     "mp4_720": "https://medya.test/v/klip-k-kurtarma-720.mp4",
+     "sure": 40.0,
+     "youtube": ""
+    },
+    "kalite_gecerli": true,
+    "onay_gecerli": true,
+    "yayinda_gecerli": true
+   },
+   "k-kurtarma4": {
+    "bul": {
+     "hesap": "klip",
+     "instagram": "",
+     "kapak": "https://medya.test/v/klip-k4-0173c0e6b78d1af6bdbb49433327205c-kapak.jpg",
+     "mp4_1080": "https://medya.test/v/klip-k4-488907158362b723725af076390cb499-1080.mp4",
+     "mp4_540": "https://medya.test/v/klip-k4-c85dc4085127763eda95626aca650371-540.mp4",
+     "mp4_720": "https://medya.test/v/klip-k4-7813120634ce12c80b5f4ee231b6c58a-720.mp4",
+     "sure": 40.0,
+     "youtube": ""
+    },
+    "kalite_gecerli": true,
+    "onay_gecerli": true,
+    "yayinda_gecerli": true
+   },
+   "k-onaysiz": {
+    "bul": null,
+    "kalite_gecerli": false,
+    "onay_gecerli": false,
+    "yayinda_gecerli": false
+   },
+   "k-tekoy": {
+    "bul": null,
+    "kalite_gecerli": false,
+    "onay_gecerli": true,
+    "yayinda_gecerli": true
+   },
+   "k-yuklenmemis": {
+    "bul": null,
+    "kalite_gecerli": true,
+    "onay_gecerli": true,
+    "yayinda_gecerli": false
+   },
+   "k-yuzsuz": {
+    "bul": null,
+    "kalite_gecerli": false,
+    "onay_gecerli": true,
+    "yayinda_gecerli": true
+   },
+   "k2": {
+    "bul": {
+     "hesap": "",
+     "instagram": "",
+     "kapak": "https://medya.test/v/klip-k2-kapak.jpg",
+     "mp4_1080": "https://medya.test/v/klip-k2-1080.mp4",
+     "mp4_540": "https://medya.test/v/klip-k2-540.mp4",
+     "mp4_720": "https://medya.test/v/klip-k2-720.mp4",
+     "sure": 40.0,
+     "youtube": ""
+    },
+    "kalite_gecerli": true,
+    "onay_gecerli": true,
+    "yayinda_gecerli": true
+   },
+   "k4": {
+    "bul": null,
+    "kalite_gecerli": false,
+    "onay_gecerli": true,
+    "yayinda_gecerli": true
+   },
+   "k4-oto": {
+    "bul": null,
+    "kalite_gecerli": false,
+    "onay_gecerli": true,
+    "yayinda_gecerli": true
+   }
+  }
+ }
+}
