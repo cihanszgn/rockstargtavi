@@ -78,13 +78,18 @@ def _sonlu_mu(o) -> bool:
     return True
 
 
-def yaz_atomik(yol, veri) -> bytes:
-    """Sözlüğü atomik yazar; diske giden baytları döndürür. Hata halinde hedef dosya değişmez, geçici dosya kalmaz."""
+def kodla(veri) -> bytes:
+    """Sözlüğün diske gidecek baytları."""
     if not isinstance(veri, dict):
         raise TypeError("depo kökü sözlük olmalı")
     if not _sonlu_mu(veri):
         raise ValueError("sonlu olmayan sayı ya da metin olmayan anahtar")
-    ham = json.dumps(veri, ensure_ascii=False, indent=2, allow_nan=False).encode("utf-8")
+    return json.dumps(veri, ensure_ascii=False, indent=2, allow_nan=False).encode("utf-8")
+
+
+def yaz_atomik(yol, veri) -> bytes:
+    """Sözlüğü atomik yazar; diske giden baytları döndürür. Hata halinde hedef dosya değişmez, geçici dosya kalmaz."""
+    ham = kodla(veri)
     yol = pathlib.Path(yol)
     yol.parent.mkdir(parents=True, exist_ok=True)
     tmp = yol.with_name(f"{yol.name}.{os.getpid()}.{threading.get_ident()}.tmp")

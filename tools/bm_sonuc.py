@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import dataclasses
 import enum
+import hashlib
 import math
 import pathlib
 import subprocess
@@ -30,6 +31,7 @@ KILIT_MESGUL_BEKLE_SN = 300
 VARSAYILAN_BEKLE_SN = 3600
 MEDYA_YOK = "medya_yok"
 DEPO_AD = "denemeler.json"
+IZ_AD = "denemeler-iz.json"
 _BEKLEME_SINIFLARI = {"BuyukModelEngelli": "saglayici_engelli", "AnlikDepoDolu": "anlik_depo_dolu",
                       "AnlikDepoYok": "anlik_depo_yok"}
 _KAYIT_ALANLARI = {"sayi", "ilk_epoch", "son_epoch", "sonraki_epoch", "son_neden", "talep"}
@@ -206,7 +208,8 @@ def _gecerli(veri) -> bool:
         t = k["talep"]
         if t is not None and not (isinstance(t, dict) and set(t) == {"id", "bitis_epoch", "gonderim"}
                                   and isinstance(t["id"], str) and t["id"] and _sayi_mi(t["bitis_epoch"])
-                                  and _sayi_mi(t["gonderim"], tam=True)):
+                                  and isinstance(t["gonderim"], dict) and set(t["gonderim"]) <= set(GONDERIM_TAVANI)
+                                  and all(v in (0, 1) and not isinstance(v, bool) for v in t["gonderim"].values())):
             return False
     for anahtar, g in veri["gonderimler"].items():
         if anahtar.count("|") != 2 or not isinstance(g, dict) or set(g) != {"neon", "astra", "tur"}:
@@ -219,20 +222,40 @@ def _gecerli(veri) -> bool:
     return True
 
 
-def _islem(veri_dizin, fn):
-    """Kilit altında `fn(veri) -> (yaz_mi, sonuc)`; depo bozuk/kilitlenemez/yazılamazsa `DepoKapali`."""
-    def ic(mevcut):
-        if mevcut is None:
-            veri = {"surum": SURUM, "kayitlar": {}, "gonderimler": {}, "gecmis": []}
-        elif isinstance(mevcut, bm_depo.DepoBozuk) or not _gecerli(mevcut):
-            raise DepoKapali("depo_bozuk")
-        else:
-            veri = mevcut
-        yaz, sonuc = fn(veri)
-        return (veri if yaz else None), sonuc
+def _islem(veri_dizin, fn, simdi=None):
+    """Kilit altında `fn(veri, an) -> (yaz_mi, sonuc)`; saat de kilit altında okunur.
 
+    Depo bozuk/kilitlenemez/yazılamazsa ya da tanığıyla (`denemeler-iz.json`: son iki yazımın SHA-256'sı, depodan
+    ÖNCE yazılır) uyuşmuyorsa `DepoKapali`: silinen ya da eski kopyadan geri yüklenen depo sayaçları sıfırlayamaz.
+    """
+    yol = _yol(veri_dizin)
+    iz_yol = yol.with_name(IZ_AD)
     try:
-        return bm_depo.kilitli_guncelle(_yol(veri_dizin), ic, bekle_sn=KILIT_BEKLE_SN)
+        with bm_depo.kilit(bm_depo.kilit_yolu(yol), KILIT_BEKLE_SN):
+            try:
+                iz = bm_depo.oku_sikica(iz_yol)[0]
+            except bm_depo.DepoYok:
+                iz = None
+            except bm_depo.DepoBozuk:
+                raise DepoKapali("depo_uyusmuyor") from None
+            try:
+                veri, ham = bm_depo.oku_sikica(yol)
+            except bm_depo.DepoYok:
+                veri, ham = {"surum": SURUM, "kayitlar": {}, "gonderimler": {}, "gecmis": []}, None
+            except bm_depo.DepoBozuk:
+                raise DepoKapali("depo_bozuk") from None
+            ozet = "" if ham is None else hashlib.sha256(ham).hexdigest()
+            if not _gecerli(veri):
+                raise DepoKapali("depo_bozuk")
+            if (iz is None and ham is not None) or (iz is not None and (
+                    set(iz) != {"surum", "ozet", "onceki"} or ozet not in (iz["ozet"], iz["onceki"]))):
+                raise DepoKapali("depo_uyusmuyor")
+            yaz, sonuc = fn(veri, _an(simdi))
+            if yaz:
+                yeni = bm_depo.kodla(veri)
+                bm_depo.yaz_atomik(iz_yol, {"surum": 1, "ozet": hashlib.sha256(yeni).hexdigest(), "onceki": ozet})
+                bm_depo.yaz_atomik(yol, veri)
+            return sonuc
     except bm_depo.KilitAlinamadi:
         raise DepoKapali("kilit_mesgul") from None
     except OSError:
@@ -241,7 +264,7 @@ def _islem(veri_dizin, fn):
 
 def oku(veri_dizin) -> dict:
     """Deponun doğrulanmış kopyası (salt okuma); kapalıysa `DepoKapali`."""
-    return _islem(veri_dizin, lambda veri: (False, veri))
+    return _islem(veri_dizin, lambda veri, an: (False, veri))
 
 
 def _bekleme_sn(sayi: int) -> int:
@@ -264,9 +287,7 @@ def _tavanda(sayac: dict | None, saglayici: str) -> bool:
 
 def deneme_al(kimlik: Kimlik, *, veri_dizin, simdi=None, sure_sn=240, saglayicilar=("neon", "astra")) -> Izin:
     """Aşama koşmadan önce deneme talebi alır. `saglayicilar`: aşamanın gönderebileceği sağlayıcılar."""
-    an = _an(simdi)
-
-    def fn(veri):
+    def fn(veri, an):
         kayit = veri["kayitlar"].get(kimlik.anahtar)
         degisti = False
         if kayit is not None:
@@ -276,7 +297,7 @@ def deneme_al(kimlik: Kimlik, *, veri_dizin, simdi=None, sure_sn=240, saglayicil
             if kayit["sayi"] >= DENEME_TAVANI:
                 return degisti, Izin(False, "tikandi", None, None)
         sayac = veri["gonderimler"].get(kimlik.gonderim_anahtari)
-        if all(_tavanda(sayac, s) for s in saglayicilar):
+        if saglayicilar and all(_tavanda(sayac, s) for s in saglayicilar):     # yerel aşama tavana takılmaz
             return degisti, Izin(False, "gonderim_tavani", None, None)
         if kayit is not None and an < kayit["sonraki_epoch"]:
             return degisti, Izin(False, "bekleme", kayit["sonraki_epoch"], None)
@@ -286,54 +307,60 @@ def deneme_al(kimlik: Kimlik, *, veri_dizin, simdi=None, sure_sn=240, saglayicil
         talep_id = uuid.uuid4().hex
         kayit["sayi"] += 1
         kayit["son_epoch"] = an
-        kayit["talep"] = {"id": talep_id, "bitis_epoch": an + float(sure_sn) + TALEP_EK_SN, "gonderim": 0}
+        kayit["talep"] = {"id": talep_id, "bitis_epoch": an + float(sure_sn) + TALEP_EK_SN, "gonderim": {}}
         return True, Izin(True, "", None, talep_id)
 
     try:
-        return _islem(veri_dizin, fn)
+        return _islem(veri_dizin, fn, simdi)
     except DepoKapali as e:
         return Izin(False, e.neden, None, None)
 
 
 def gonderim_al(kimlik: Kimlik, talep_id, saglayici, *, veri_dizin, simdi=None) -> bool:
-    """Her gönderimden ÖNCE: talep canlı ve bizimse, sayaç tavanın altındaysa sayacı bir artırır."""
-    an = _an(simdi)
+    """Her gönderimden ÖNCE: talep canlı ve bizimse, sayaç tavanın altındaysa sayacı bir artırır.
 
-    def fn(veri):
+    Bir talep bir sağlayıcıya en çok BİR kez gönderir (tek kullanımlık makbuz: `talep.gonderim[saglayici]`).
+    """
+    def fn(veri, an):
         kayit = veri["kayitlar"].get(kimlik.anahtar)
         t = kayit["talep"] if kayit else None
-        if t is None or t["id"] != talep_id or t["bitis_epoch"] <= an:
+        if t is None or t["id"] != talep_id or t["bitis_epoch"] <= an or saglayici in t["gonderim"]:
             return False, False
-        sayac = veri["gonderimler"].setdefault(kimlik.gonderim_anahtari, {"neon": 0, "astra": 0, "tur": 0})
+        tur = max([g["tur"] for g in veri["gecmis"] if g["clip"] == kimlik.clip], default=0)
+        sayac = veri["gonderimler"].setdefault(kimlik.gonderim_anahtari, {"neon": 0, "astra": 0, "tur": tur})
         if _tavanda(sayac, saglayici):
             return False, False
         sayac[saglayici] += 1
-        t["gonderim"] += 1
+        t["gonderim"][saglayici] = 1
         return True, True
 
     try:
-        return _islem(veri_dizin, fn)
+        return _islem(veri_dizin, fn, simdi)
     except DepoKapali:
         return False
 
 
 def gonderim_geri(kimlik: Kimlik, talep_id, saglayici, *, iade, veri_dizin, simdi=None) -> bool:
-    """Gönderilmediği kanıtlanan (defter iadesi başarılı: `iade is True`) tek gönderimi sayaçtan düşer."""
+    """Gönderilmediği kanıtlanan (defter iadesi başarılı: `iade is True`) gönderimi sayaçtan düşer.
+
+    Yalnız BU talebin BU sağlayıcıya aldığı makbuz bir kez geri verilir; makbuz yeniden açılmaz.
+    """
     if iade is not True:
         return False
 
-    def fn(veri):
+    def fn(veri, an):
         kayit = veri["kayitlar"].get(kimlik.anahtar)
         t = kayit["talep"] if kayit else None
         sayac = veri["gonderimler"].get(kimlik.gonderim_anahtari)
-        if t is None or t["id"] != talep_id or t["gonderim"] < 1 or not sayac or sayac.get(saglayici, 0) < 1:
+        if t is None or t["id"] != talep_id or t["gonderim"].get(saglayici) != 1 \
+                or not sayac or sayac.get(saglayici, 0) < 1:
             return False, False
         sayac[saglayici] -= 1
-        t["gonderim"] -= 1
+        t["gonderim"][saglayici] = 0
         return True, True
 
     try:
-        return _islem(veri_dizin, fn)
+        return _islem(veri_dizin, fn, simdi)
     except DepoKapali:
         return False
 
@@ -341,42 +368,43 @@ def gonderim_geri(kimlik: Kimlik, talep_id, saglayici, *, iade, veri_dizin, simd
 def deneme_bitir(kimlik: Kimlik, talep_id, sonuc, *, veri_dizin, simdi=None) -> bool:
     """Talebi kapatır (aynı talep için ikinci çağrı hiçbir şey yapmaz).
 
-    TAMAM yalnız bekleme kaydını siler. GECICI: gönderim alındıysa ya da bekleme değilse sayılır ve bekleme başlar;
-    gönderimsiz bekleme sayılmaz (talep bırakılır).
+    TAMAM yalnız bekleme kaydını siler. GECICI: gönderim alındıysa ya da bekleme değilse sayılır ve bekleme hatanın
+    BİTTİĞİ andan başlar; gönderimsiz bekleme sayılmaz (talep bırakılır). Süresi dolmuş talep bitirilemez: sayılı
+    bir deneme olarak kapanır (sonucu yazılmaz).
     """
-    an = _an(simdi)
     if not isinstance(sonuc, Sonuc):
         sonuc = Sonuc.gecici("sonuc_degil")
 
-    def fn(veri):
+    def fn(veri, an):
         kayit = veri["kayitlar"].get(kimlik.anahtar)
         t = kayit["talep"] if kayit else None
         if t is None or t["id"] != talep_id:
             return False, False
+        if _suresi_doleni_kapat(kayit, an):
+            return True, False
         kayit["talep"] = None
         kayit["son_neden"] = sonuc.neden
-        basla = kayit["son_epoch"]                      # bekleme denemenin BAŞLANGICINDAN sayılır (saatlik tur kaçmaz)
+        kayit["son_epoch"] = an
         if sonuc.durum is Durum.TAMAM:
             kayit["sayi"], kayit["sonraki_epoch"] = 0, 0
         elif sonuc.durum is Durum.KALICI:
             kayit["sonraki_epoch"] = 0
-        elif sonuc.bekle_epoch is not None and t["gonderim"] == 0:
+        elif sonuc.bekle_epoch is not None and not any(t["gonderim"].values()):
             kayit["sayi"] = max(0, kayit["sayi"] - 1)
             kayit["sonraki_epoch"] = sonuc.bekle_epoch
         else:
-            kayit["sonraki_epoch"] = max(basla + _bekleme_sn(kayit["sayi"]), sonuc.bekle_epoch or 0)
+            kayit["sonraki_epoch"] = max(an + _bekleme_sn(kayit["sayi"]), sonuc.bekle_epoch or 0)
         return True, True
 
     try:
-        return _islem(veri_dizin, fn)
+        return _islem(veri_dizin, fn, simdi)
     except DepoKapali:
         return False
 
 
 def tikananlar(*, veri_dizin, simdi=None) -> list[dict]:
     """Deneme tavanına (aşama) ya da gönderim tavanına (klip/medya/kural) takılanlar; depo kapalıysa `DepoKapali`."""
-    an = _an(simdi)
-    veri = oku(veri_dizin)
+    veri, an = _islem(veri_dizin, lambda veri, an: (False, (veri, an)), simdi)
     cikti = []
     for anahtar, k in sorted(veri["kayitlar"].items()):
         canli = k["talep"] is not None and k["talep"]["bitis_epoch"] > an
@@ -386,7 +414,7 @@ def tikananlar(*, veri_dizin, simdi=None) -> list[dict]:
                           "neden": "deneme_tavani", "son_neden": k["son_neden"], "son_epoch": k["son_epoch"]})
     for anahtar, g in sorted(veri["gonderimler"].items()):
         dolu = [s for s in GONDERIM_TAVANI if _tavanda(g, s)]
-        if len(dolu) == len(GONDERIM_TAVANI):
+        if dolu:                                        # tek sağlayıcının tavanı da sahibe görünür
             clip, medya, kural = anahtar.split("|")
             cikti.append({"anahtar": anahtar, "clip": clip, "medya": medya, "asama": None, "kural": kural,
                           "neden": "gonderim_tavani", "saglayicilar": dolu})
@@ -402,10 +430,9 @@ def yeni_tur(clip_id, neden, *, veri_dizin, simdi=None) -> int | None:
         raise ValueError("clip kimliği geçersiz")
     if not isinstance(neden, str) or not neden.strip():
         raise ValueError("yeni tur nedeni boş olamaz")
-    an = _an(simdi)
     on_ek = clip_id + "|"
 
-    def fn(veri):
+    def fn(veri, an):
         benim = [a for a in veri["kayitlar"] if a.startswith(on_ek)]
         if any(veri["kayitlar"][a]["talep"] is not None and veri["kayitlar"][a]["talep"]["bitis_epoch"] > an
                for a in benim):
@@ -422,7 +449,7 @@ def yeni_tur(clip_id, neden, *, veri_dizin, simdi=None) -> int | None:
         veri["gecmis"].append({"clip": clip_id, "tur": tur, "neden": neden.strip(), "epoch": an})
         return True, tur
 
-    return _islem(veri_dizin, fn)
+    return _islem(veri_dizin, fn, simdi)
 
 
 class Gonderim:

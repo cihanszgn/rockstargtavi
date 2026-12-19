@@ -208,7 +208,7 @@ class TF4b(DepoTaban):
         kayit = self.kayit(k)                              # henüz hiçbir şey koşmadı: deneme şimdiden sayılı
         self.assertEqual(kayit["sayi"], 1)
         self.assertEqual(kayit["ilk_epoch"], T0)
-        self.assertEqual(kayit["talep"], {"id": izin.talep_id, "bitis_epoch": T0 + 240 + 600, "gonderim": 0})
+        self.assertEqual(kayit["talep"], {"id": izin.talep_id, "bitis_epoch": T0 + 240 + 600, "gonderim": {}})
 
         self.assertTrue(self.gonder(k, izin.talep_id, "neon", T0 + 1))
         bm_defter = bm._bm_defter()
@@ -276,7 +276,7 @@ class TF4c(DepoTaban):
         izin = self.al(k, T0)
         self.assertTrue(self.bitir(k, izin.talep_id, bs.siniflandir(OSError("ffprobe")), T0 + 3))
         kayit = self.kayit(k)
-        self.assertEqual((kayit["sayi"], kayit["sonraki_epoch"], kayit["son_epoch"]), (1, T0 + 15 * DK, T0))   # bekleme denemenin başlangıcından sayılır
+        self.assertEqual((kayit["sayi"], kayit["sonraki_epoch"], kayit["son_epoch"]), (1, T0 + 3 + 15 * DK, T0 + 3))   # bekleme hatanın bittiği andan sayılır (DAc9)
 
 
 class TF4d(DepoTaban):
@@ -303,19 +303,24 @@ class TF4d(DepoTaban):
         return gonderim, zamanlar, T0 + saat * SAAT
 
     def test_tek_asama_dort_denemede_tikanir(self):
-        beklenen = {SAAT: [0, 1 * SAAT, 2 * SAAT, 6 * SAAT], 3 * SAAT: [0, 3 * SAAT, 6 * SAAT, 12 * SAAT]}
-        for aralik, zaman in beklenen.items():
+        for aralik in (SAAT, 3 * SAAT, 7 * DK):
             with self.subTest(aralik=aralik):
                 shutil.rmtree(self.vd, True)
                 gonderim, zamanlar, son = self.benzet(aralik, ["inceleme"])
-                self.assertEqual(zamanlar["inceleme"], zaman)      # 15 dk / 1 sa / 4 sa beklemeler, sonra dur
+                z = zamanlar["inceleme"]
+                self.assertEqual(len(z), 4)                        # dört deneme, sonra dur
+                for i, bekleme in enumerate(bs.BEKLEMELER_SN):     # en az 15 dk / 1 sa / 4 sa, hata bitiminden
+                    serbest = z[i] + 1 + bekleme                   # benzetim hatayı başlangıçtan 1 sn sonra bitirir
+                    self.assertGreaterEqual(z[i + 1], serbest)
+                    self.assertLess(z[i + 1] - aralik, serbest)    # zamanlayıcı ilk uygun tura yuvarlar
                 self.assertEqual(gonderim, {"neon": 4, "astra": 4})
                 izin = self.al(kimlik(), son)
                 self.assertEqual((izin.var, izin.neden, izin.talep_id), (False, "tikandi", None))
                 self.assertTrue(izin.tikandi)
                 tik = bs.tikananlar(veri_dizin=self.vd, simdi=son)
-                self.assertEqual([(x["clip"], x["asama"], x["neden"]) for x in tik],
-                                 [("klip1", "inceleme", "deneme_tavani")])
+                self.assertEqual([(x["clip"], x["asama"], x["neden"], x.get("saglayicilar")) for x in tik],
+                                 [("klip1", "inceleme", "deneme_tavani", None),
+                                  ("klip1", None, "gonderim_tavani", ["astra"])])
 
     def test_cok_asamada_gonderim_tavani_asilmaz(self):
         asamalar = ["inceleme", "juri", "kopru", "gorunurluk", "karar"]
@@ -434,7 +439,7 @@ class TF4f(DepoTaban):
         self.assertFalse(bs.gonderim_geri(k, izin.talep_id, "astra", iade=True, veri_dizin=self.vd, simdi=T0))
         self.assertTrue(bs.gonderim_geri(k, izin.talep_id, "neon", iade=True, veri_dizin=self.vd, simdi=T0))
         self.assertEqual(self.sayac(k), (0, 0))
-        self.assertEqual(self.kayit(k)["talep"]["gonderim"], 0)
+        self.assertEqual(self.kayit(k)["talep"]["gonderim"], {"neon": 0})
         self.assertFalse(bs.gonderim_geri(k, izin.talep_id, "neon", iade=True, veri_dizin=self.vd, simdi=T0))
         self.assertEqual(self.sayac(k), (0, 0))
         # gönderilmediği kanıtlanan deneme, beklemeyle biterse sayılmaz
@@ -669,7 +674,7 @@ class TF7(CagirTaban):
         self.assertEqual(self.kanca.alinan, [("astra", True)])
         self.assertEqual(self.kanca.geri_verilen, [])
         self.assertEqual(self.sayac(self.k), (0, 1))
-        self.assertEqual(self.kayit(self.k)["talep"]["gonderim"], 1)
+        self.assertEqual(self.kayit(self.k)["talep"]["gonderim"], {"astra": 1})
         self.assertEqual(self.kullanilan(), {"neon": 0, "astra": 1})
 
     def test_gonderim_oncesi_hata_bir_kez_iade_eder_sayaci_bir_kez_dusurur(self):
@@ -679,7 +684,7 @@ class TF7(CagirTaban):
         self.assertEqual(self.kanca.alinan, [("astra", True), ("neon", True)])
         self.assertEqual(self.kanca.geri_verilen, [("astra", True, True), ("neon", True, True)])
         self.assertEqual(self.sayac(self.k), (0, 0))
-        self.assertEqual(self.kayit(self.k)["talep"]["gonderim"], 0)
+        self.assertEqual(self.kayit(self.k)["talep"]["gonderim"], {"astra": 0, "neon": 0})
         self.assertEqual(self.kullanilan(), {"neon": 0, "astra": 0})
 
     def test_gercek_hazirlik_zaman_asimi_sifir_gonderim_sifir_net_harcama(self):
