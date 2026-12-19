@@ -7,6 +7,7 @@ Wants=network-online.target
 
 [Service]
 Type=simple
+Environment=PANEL_YAYIN_ETKIN=0
 User=panelyazici
 Group=panelyazici
 SupplementaryGroups=panelkuyruk

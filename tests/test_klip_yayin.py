@@ -1231,22 +1231,15 @@ class KlipPaylasim(SosyalTemel):
         metin = {"baslik": "Eray ikinci klip | Eray", "aciklama": "Kaynak: https://kick.com/eray", "etiketler": ["#Eray", "#Kick"]}
         return oge(baslik=metin["baslik"], onay={"zaman": "2026-11-18T10:05:00Z", "ozet": "ozet1", "metin_ozeti": ks.metin_ozeti(metin)})
 
-    def test_klip_reel_ve_short_klip_hesabina_gider_baglanti_klip_manifestine_yazilir(self):
+    def test_manifest_tek_basina_yayin_yetkisi_vermez(self):
         self.klip_yaz({"k1": oge()})
         ag = KlipAg()
         a = self.hesap_ayari()
         self.kos(ag, a)
         self.kos(ag, a, simdi=SIMDI.replace(hour=15))
-        self.assertEqual(set(self.kayitlar()), {"k1|klip|instagram|reel", "k1|klip|youtube|short"})
+        self.assertEqual((ag.cagrilar, ag.yt_istemci, self.kayitlar()), ([], [], {}))
         m = ks.yukle(self.klip)["ogeler"]["k1"]
-        self.assertEqual(m["instagram"], "https://www.instagram.com/reel/ABC/")
-        self.assertTrue(m["youtube"].startswith("https://www.youtube.com/shorts/"))
-        for r in self.kayitlar().values():
-            self.assertEqual((r["sosyal_tur"], r["hesap"], r["dil"]), ("klip", "klip", "klip"))
-        # Gerçekten KLIP hesabının anahtarlarıyla gitti (TR/CTRL+A GAME anahtarlarıyla değil)
-        self.assertEqual(set(ag.yt_istemci), {"klip-cid"})
-        self.assertTrue(all("/99001/" in u for _, u in ag.cagrilar if u.endswith("/media")))
-        self.assertFalse(any("/17841/" in u for _, u in ag.cagrilar))
+        self.assertFalse(m.get("instagram") or m.get("youtube"))
 
     def test_klip_sirri_yoksa_hicbir_hesaba_gitmez(self):
         """TR (CTRL+A GAME) anahtarları ve açık TR hesabı var; klip anahtarı yok: hiçbir çağrı, hiçbir kayıt."""
@@ -1257,14 +1250,14 @@ class KlipPaylasim(SosyalTemel):
         for saat in (12, 14, 16):
             g, hata, atlanan = self.kos(ag, a, simdi=SIMDI.replace(hour=saat), tum=dict(SIRLAR))
         self.assertEqual((ag.cagrilar, self.kayitlar(), g, hata), ([], {}, 0, []))
-        self.assertIn("youtube/klip", atlanan)
+        self.assertNotIn("youtube/klip", atlanan)
         self.assertEqual(ag.yt_istemci, [])
 
     def test_yalniz_youtube_klip_sirri_varsa_instagram_a_gitmez(self):
         self.klip_yaz({"k1": oge()})
         ag = KlipAg()
         self.kos(ag, self.hesap_ayari(), tum={**SIRLAR, **KLIP_YT})
-        self.assertEqual(list(self.kayitlar()), ["k1|klip|youtube|short"])
+        self.assertEqual((self.kayitlar(), ag.cagrilar), ({}, []))
         self.assertFalse(any(u.endswith("/media") for _, u in ag.cagrilar))
 
     def test_klip_instagram_varsayilan_kapali_anahtar_olsa_da_gitmez(self):
@@ -1273,7 +1266,7 @@ class KlipPaylasim(SosyalTemel):
         a = self.hesap_ayari(instagram=False)
         for saat in (12, 14):
             self.kos(ag, a, simdi=SIMDI.replace(hour=saat))
-        self.assertEqual(list(self.kayitlar()), ["k1|klip|youtube|short"])
+        self.assertEqual((self.kayitlar(), ag.cagrilar), ({}, []))
         self.assertFalse(any(u.endswith("/media") for _, u in ag.cagrilar))
         self.assertFalse(sy.klip_ayari({})["platformlar"]["instagram_reel"])  # ayar yazılmamışsa da kapalı
 
@@ -1291,8 +1284,7 @@ class KlipPaylasim(SosyalTemel):
         a = self.hesap_ayari()
         for saat in (12, 14, 16, 18):
             self.kos(ag, a, simdi=SIMDI.replace(hour=saat))
-        self.assertEqual(sorted(self.kayitlar()), ["k1|klip|instagram|reel", "k1|klip|youtube|short"])
-        self.assertEqual(sum(1 for _, u in ag.cagrilar if "media_publish" in u), 1)
+        self.assertEqual((self.kayitlar(), ag.cagrilar), ({}, []))
 
     def test_eskiden_tr_hesabina_gitmis_klip_klip_hesabina_yeniden_gitmez(self):
         self.klip_yaz({"k1": oge()})
@@ -1307,12 +1299,14 @@ class KlipPaylasim(SosyalTemel):
         self.klip_yaz({"k1": oge(), "k2": self.ikinci_oge()})
         ag = KlipAg()
         a = self.hesap_ayari(instagram=False, gunluk_en_fazla={"instagram_reel": 1, "youtube": 1})
+        bellek = {}
         for saat in (12, 14, 16, 18):
-            self.kos(ag, a, simdi=SIMDI.replace(hour=saat))
-        self.assertEqual(len([k for k in self.kayitlar() if k.endswith("youtube|short")]), 1)
+            self.kos(ag, a, dry=True, bellek=bellek, simdi=SIMDI.replace(hour=saat))
+        self.assertEqual(len(bellek), 1)
         a["klip"]["gunluk_en_fazla"]["youtube"] = 2
-        self.kos(ag, a, simdi=SIMDI.replace(hour=20))
-        self.assertEqual(len([k for k in self.kayitlar() if k.endswith("youtube|short")]), 2)
+        self.kos(ag, a, dry=True, bellek=bellek, simdi=SIMDI.replace(hour=20))
+        self.assertEqual(len(bellek), 2)
+        self.assertEqual((self.kayitlar(), ag.cagrilar), ({}, []))
 
     def test_klip_gunluk_siniri_dun_sayilmaz(self):
         self.klip_yaz({"k1": oge()})
@@ -1320,8 +1314,9 @@ class KlipPaylasim(SosyalTemel):
         self.kayit.write_text(json.dumps({"eski|klip|youtube|short": {
             "id": "eski", "sosyal_tur": "klip", "dil": "klip", "hesap": "klip", "platform": "youtube", "bicim": "short",
             "durum": "tamam", "zaman": "2026-11-14T03:00:00+00:00"}}), encoding="utf-8")  # dünkü klip bugünün hakkını yemez
-        self.kos(KlipAg(), a, simdi=SIMDI.replace(hour=20))
-        self.assertIn("k1|klip|youtube|short", self.kayitlar())
+        bellek = self.kayitlar()
+        self.kos(KlipAg(), a, dry=True, bellek=bellek, simdi=SIMDI.replace(hour=20))
+        self.assertIn("k1|klip|youtube|short", bellek)
 
     def test_bugunku_klip_siniri_dolmussa_ikincisi_gitmez(self):
         self.klip_yaz({"k1": oge()})
@@ -1334,7 +1329,7 @@ class KlipPaylasim(SosyalTemel):
         self.assertEqual(ag.cagrilar, [])
 
     def test_haber_ve_klip_birbirini_beklemez_ve_haber_kotasini_klip_yemez(self):
-        """Haber hesabı (TR) ile klip hesabı ayrı: aynı çalışmada ikisi de gider; klip TR'nin günlük hakkını saymaz."""
+        """Haber hesabı (TR) ile klip hesabı ayrı: yalnız haber gider; klip TR'nin günlük hakkını saymaz."""
         self.klip_yaz({"k1": oge()})
         self.manifest_yaz()
         ag = KlipAg()
@@ -1342,11 +1337,11 @@ class KlipPaylasim(SosyalTemel):
         a["hesaplar"]["tr"]["instagram_reel"] = False
         a["gunluk_en_fazla"]["youtube"] = 1  # TR YouTube günlük hakkı 1: klip bu hakkı yerse haber sığmazdı
         self.kos(ag, a, veri=[haber()])
-        self.assertEqual(set(self.kayitlar()), {"oyun-yama-1|tr|youtube|short", "k1|klip|youtube|short"})
+        self.assertEqual(set(self.kayitlar()), {"oyun-yama-1|tr|youtube|short"})
         self.assertEqual(sy.bugunku_sayi(self.kayitlar(), "youtube", "tr", "2026-11-15"), 1)
-        self.assertEqual(sy.bugunku_sayi(self.kayitlar(), "youtube", "klip", "2026-11-15"), 1)
+        self.assertEqual(sy.bugunku_sayi(self.kayitlar(), "youtube", "klip", "2026-11-15"), 0)
 
-    def test_haber_varken_klip_beklemez(self):
+    def test_haber_varken_klip_gonderilmez(self):
         self.klip_yaz({"k1": oge()})
         self.manifest_yaz()
         ag = KlipAg()
@@ -1354,7 +1349,7 @@ class KlipPaylasim(SosyalTemel):
         a["hesaplar"]["tr"]["youtube"] = False
         a["hesaplar"]["tr"]["instagram_reel"] = True
         self.kos(ag, a, veri=[haber()])
-        self.assertEqual(set(self.kayitlar()), {"oyun-yama-1|tr|instagram|reel", "k1|klip|youtube|short"})
+        self.assertEqual(set(self.kayitlar()), {"oyun-yama-1|tr|instagram|reel"})
 
     def test_haber_akisi_klip_gorunce_degismez(self):
         """Klip manifesti dolu da olsa haber hesabının kayıtları ve çağrıları, klipsizle aynıdır (klip sırrı yok)."""
@@ -1371,7 +1366,7 @@ class KlipPaylasim(SosyalTemel):
         self.assertTrue(sonuc[0][1])
         self.assertEqual(sonuc[0], sonuc[1])
 
-    def test_derleme_yalniz_youtube_instagram_a_gitmez(self):
+    def test_derleme_otomatik_gonderilmez(self):
         self.klip_yaz({"d1": oge(baslik="Yayın Kolajı #1", tur="derleme", yayinda=False)})
         m = ks.yukle(self.klip)
         m["ogeler"]["d1"]["yayinda"] = {"zaman": "z", "yuklenen_ozet": "ozet1", "sure": 660.0,
@@ -1382,9 +1377,8 @@ class KlipPaylasim(SosyalTemel):
         a = self.hesap_ayari()
         for saat in (12, 14, 16):
             self.kos(ag, a, simdi=SIMDI.replace(hour=saat))
-        self.assertEqual(list(self.kayitlar()), ["d1|klip|youtube|short"])
-        self.assertFalse(any("media" in u for _, u in ag.cagrilar))
-        self.assertTrue(ks.yukle(self.klip)["ogeler"]["d1"]["youtube"].startswith("https://www.youtube.com/watch?v="))
+        self.assertEqual((self.kayitlar(), ag.cagrilar), ({}, []))
+        self.assertFalse(ks.yukle(self.klip)["ogeler"]["d1"].get("youtube"))
 
     def test_dry_run_klip_hesabi_ve_govdesi(self):
         self.klip_yaz({"k1": oge()})

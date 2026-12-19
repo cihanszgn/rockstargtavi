@@ -15,25 +15,25 @@
 {# Bilgisayar ajanı (ağır işleri yapan Cio'nun PC'si), iş sırası ve medya kullanımı. #}
 {% macro pc_durumu(ajan, sira_ozet, kullanim) %}
 <section class="pc-durum blok" aria-labelledby="pc-baslik" data-pc-durum>
-  <div class="pc-ust">
+  <div class="pc-ust"{% if ajan.yapilandirildi %} data-pc-acik="{{ 1 if ajan.acik else 0 }}"{% endif %}>
     <h2 id="pc-baslik" class="gizli">Bilgisayar durumu</h2>
     {% if not ajan.yapilandirildi %}
       {{ rozet_durum("kotu", "Bilgisayar bağlantısı kurulmadı") }}
     {% elif ajan.acik %}
       {{ rozet_durum("iyi", "Bilgisayar açık") }}
     {% else %}
-      {{ rozet_durum("notr", "Bilgisayar kapalı") }}
+      {{ rozet_durum("notr", "Bağlantı bekleniyor") }}
     {% endif %}
     <span class="metin-soluk pc-not">
       {% if ajan.acik %}
-        {% if ajan.agir_is %}Şu an: {{ ajan.agir_is }}.{% else %}Boşta, iş bekliyor.{% endif %}
-      {% elif ajan.son_gorulme %}Son görülme {{ ajan.son_gorulme|iso|kisa }}. İşler sırada bekler, açılınca yapılır.
+        {{ ajan.is_notu }}
+      {% elif ajan.son_gorulme %}Son görülme {{ ajan.son_gorulme|iso|kisa }}. Bilgisayar bağlantısı kesildi; son durum doğrulanamadı.
       {% else %}Henüz hiç bağlanmadı.{% endif %}
     </span>
   </div>
   <dl class="pc-sayilar">
-    <div><dt>Sırada</dt><dd>{{ sira_ozet.bekliyor }}</dd></div>
-    <div><dt>Çalışıyor</dt><dd>{{ sira_ozet.calisiyor }}</dd></div>
+    <div><dt>Panelde sırada</dt><dd data-sirada>{{ sira_ozet.bekliyor }}</dd></div>
+    <div><dt>Bilgisayara iletilen panel işi</dt><dd data-calisiyor>{{ sira_ozet.calisiyor }}</dd></div>
     <div><dt>Önizleme deposu</dt><dd>{{ kullanim.medya|boyut }} / {{ kullanim.kota|boyut }}</dd></div>
     {% if kullanim.cop %}<div><dt>Çöpe taşınan eski önizlemeler</dt><dd>{{ kullanim.cop|boyut }} <span class="ipucu">silinmedi; boşaltmak senin onayınla</span></dd></div>{% endif %}
     <div><dt>Sunucu boş disk</dt><dd{% if kullanim.disk_bos < kullanim.taban %} class="durum-yazi kotu"{% endif %}>{{ kullanim.disk_bos|boyut }}</dd></div>
@@ -54,9 +54,14 @@
 
 {# Tek iş satırı; sürerken data-is ile kendini yeniler (JS). #}
 {% macro is_satiri(i, csrf, kimlik="") %}
-<li{% if i.durum in ("bekliyor", "calisiyor") %} data-is="{{ i.id }}" data-is-durum="{{ i.durum }}"{% endif %}>
+<li data-is-satir="{{ i.id }}"{% if i.durum in ("bekliyor", "calisiyor") %} data-is="{{ i.id }}" data-is-durum="{{ i.durum }}"{% endif %}>
   {{ rozet_durum(i.sinif, i.durum_ad) }}
-  <span class="is-ad"><b>{{ i.tur_ad }}</b>{% if i.oge and not kimlik %} · <a href="/komixi/klip/{{ i.oge }}">{{ i.oge|kirp(40) }}</a>{% endif %}</span>
+  <span class="is-ad"><b>{{ i.tur_ad }}</b>
+    {% if i.oge and not kimlik %}
+      {% if i.tur == "kesit_isle" and i.oge.startswith("kesit:") %} · <a href="/kesit/{{ i.oge[6:] }}">Taslağı aç</a>
+      {% else %} · <a href="/komixi/klip/{{ i.oge }}">{{ i.oge|kirp(40) }}</a>{% endif %}
+    {% endif %}
+  </span>
   <time class="metin-soluk" datetime="{{ i.guncelleme }}">{{ i.guncelleme|iso|kisa }}</time>
   {% if i.bekleme %}<p class="is-hata metin-soluk">{{ i.bekleme }}</p>{% endif %}
   {% if i.hata %}<p class="is-hata{% if i.durum == 'hata' %} durum-yazi kotu{% else %} metin-soluk{% endif %}">{{ i.hata }}</p>{% endif %}

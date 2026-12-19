@@ -674,7 +674,7 @@ def _pkomut(kid, oge_="kl1", tur="komixi_paylas", **ek):
 
 def test_paylasim_sonucu_nedeni_ve_sonraki_adimi_gosterir(tmp_path):
     neden = "Başlık/açıklama onaylanan sürümden farklı; paylaşılmadı."
-    for durum, sonraki in (("atlandi", "yeniden Paylaş"), ("hata", "yeniden Paylaş"), ("suresi_doldu", "bilgisayar açıkken"),
+    for durum, sonraki in (("atlandi", "hedef hesabı kontrol"), ("gonderilmedi", "yeniden Paylaş"), ("hata", "hesapları kontrol"), ("suresi_doldu", "bilgisayar açıkken"),
                            ("tamam", "YouTube"), ("iptal", "yeniden Paylaş")):
         p = _pay_ortam(tmp_path, [_pkomut("a" * 32)], {"a" * 32: {"durum": durum, "ayrinti": neden, "zaman": "z"}})
         pay = komixi_c.paylasim_durumu(p, "kl1")
@@ -688,7 +688,7 @@ def test_iptal_istenen_paylasim_ve_gec_kalan_iptal(tmp_path):
     A, B = "a" * 32, "b" * 32
     p = _pay_ortam(tmp_path, [_pkomut(A), _pkomut(B, tur="komixi_iptal", hedef=A)], {})
     pay = komixi_c.paylasim_durumu(p, "kl1")
-    assert pay["durum"] == "iptal_istendi" and pay["bitti"] is True and "İptal istendi" in pay["baslik"]
+    assert pay["durum"] == "iptal_istendi" and pay["bitti"] is False and "İptal istendi" in pay["baslik"]
     p = _pay_ortam(tmp_path, [_pkomut(A), _pkomut(B, tur="komixi_iptal", hedef=A)],
                    {A: {"durum": "tamam", "ayrinti": "Paylaşıldı: x", "zaman": "z"},
                     B: {"durum": "atlandi", "ayrinti": "İptal geç kaldı: klip zaten paylaşılmıştı.", "zaman": "z"}})
@@ -708,7 +708,7 @@ def test_klip_sayfasi_sonuc_nedenini_gosterir(kortam, monkeypatch):
     monkeypatch.setattr(yazma, "komut_sonuclari", lambda p: {kid: {"durum": "atlandi", "zaman": "z",
                                                                    "ayrinti": "Klip onaydan sonra değişti; paylaşılmadı."}})
     t = c.get("/komixi/klip/kl1").text
-    assert "Klip onaydan sonra değişti; paylaşılmadı." in t and "yeniden Paylaş" in t
+    assert "Klip onaydan sonra değişti; paylaşılmadı." in t and "hedef hesabı kontrol" in t
 
 
 def test_paylasim_iptal_komutu_ve_hazirlik_isi_iptal(kortam):

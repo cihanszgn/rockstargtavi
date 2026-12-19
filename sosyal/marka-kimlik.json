@@ -1,0 +1,8 @@
+{
+  "surum": 1,
+  "aciklama": "Her hesabın gerçek YouTube kanal kimliği (UC...). Düzenleme işi yazmadan önce anahtarın bağlı olduğu kanalı ve videonun sahibini bununla karşılaştırır; boşsa o hesapta düzenleme kapalıdır. Kimliği 'Anahtar kontrolu' iş akışının çıktısından alın.",
+  "hesaplar": {
+    "tr": {"marka": "ctrl-agame", "youtube_kanal_kimligi": ""},
+    "klip": {"marka": "komixi", "youtube_kanal_kimligi": ""}
+  }
+}

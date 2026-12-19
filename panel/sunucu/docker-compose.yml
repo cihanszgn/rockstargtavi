@@ -11,6 +11,7 @@ services:
       - "${PANEL_KUYRUK_GID}"      # yazıcı kuyruğuna istek bırakabilmek için (panelkuyruk grubu)
     env_file: .env
     environment:
+      PANEL_YAYIN_ETKIN: "${PANEL_YAYIN_ETKIN:-0}"
       PANEL_VERI: /data
       PANEL_GUVENLI_CEREZ: "1"
       PANEL_YAZICI_KUYRUK: /yazici

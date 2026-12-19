@@ -107,7 +107,8 @@ def test_dogru_giris_ve_cerez(istemci):
     assert "httponly" in cerez and "secure" in cerez and "samesite=strict" in cerez
     assert istemci.get("/").status_code == 200
     j = istemci.get("/api/overview").json()
-    assert j["kanal_sayilari"]["ctrl_agame_instagram"] == 2 and j["kanal_sayilari"]["komixi_youtube"] == 2
+    assert j["kanal_sayilari"]["ctrl_agame_instagram"] == 2
+    assert j["kanal_sayilari"]["komixi_youtube"] == 1  # Özel video ve defter kaydı sayılmaz.
 
 
 def test_giris_csrfsiz_reddedilir(istemci):

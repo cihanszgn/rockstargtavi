@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% from "_ortak.html" import simge, islem_bandi, yazma_uyarisi, rozet_durum %}
+{% block baslik %}Paylaşılanı düzenle{% endblock %}
+{% block icerik %}
+<div class="bas">
+  <h1>Paylaşılanı düzenle</h1>
+  <p>ctrl-agame YouTube videolarının metnini düzenle. “Tekrar paylaş” ayrı bir taslak açar. Eski gönderi değişmez.</p>
+</div>
+<nav class="sekmeler" aria-label="Hesaplar">
+  {% for anahtar, ad in hesaplar %}
+  <a href="/yayinda?hesap={{ anahtar }}"{% if hesap == anahtar %} aria-current="page"{% endif %}>{{ ad }}</a>
+  {% endfor %}
+</nav>
+{{ islem_bandi(islem, uyari, commit_bag) }}
+{% if hesap == "ctrl_agame_youtube" %}
+  {{ yazma_uyarisi(yazma_acik, yazma_neden) }}
+  {% if not kanal_ayarli %}
+  <div class="hata-kutu" role="status">{{ simge("uyari") }}<div><b>ctrl-agame kanal kimliği henüz ayarlanmadı.</b>
+    <p>Düzenleme sıraya girer ama iş, kanal kimliği ayarlanana dek YouTube'a hiçbir şey yazmaz. Önce “Anahtar kontrolü” işi çalıştırılmalı.</p></div></div>
+  {% endif %}
+{% else %}
+  <div class="bilgi-kutu" role="note">{{ simge("kilit") }}<div>
+    {% if hesap == "ctrl_agame_instagram" %}
+    <b>Gönderi açıklamasını yalnızca Instagram uygulamasından düzenleyebilirsin.</b>
+    {% else %}
+    <b>Yayınlanmış Komixi videolarını burada düzenleyemezsin.</b>
+    {% endif %}
+    <p>Herkese açık olduğu doğrulanan gönderilerden yeni taslak oluşturabilirsin.</p></div></div>
+{% endif %}
+
+<form method="get" action="/yayinda" class="suzgec" role="search">
+  <input type="hidden" name="hesap" value="{{ hesap }}">
+  <label class="ara-alan">Ara
+    <input type="search" name="q" value="{{ q }}" placeholder="Başlık ya da açıklamada ara" maxlength="100" autocomplete="off">
+  </label>
+  <div><button type="submit" class="dugme ikincil">{{ simge("ara") }}Ara</button></div>
+</form>
+
+<section class="bolum blok" aria-labelledby="l-baslik">
+  <h2 id="l-baslik">Gönderiler · <span class="sayi">{{ toplam }}</span></h2>
+  {% if dogrulanamadi %}<p role="status">Görünürlük bu tur tam doğrulanamadı. Önceden herkese açık olan bazı kayıtlar eski olabilir.</p>{% endif %}
+  {% if liste_zaman %}<p class="ara-bilgi">Liste {{ once(liste_zaman) }} güncellendi (günde bir yenilenir).</p>{% endif %}
+  {% if satirlar %}
+  <table class="tablo yigin">
+    <thead><tr><th scope="col">Gönderi</th><th scope="col">Son düzenleme</th><th scope="col">İşlem</th></tr></thead>
+    <tbody>
+    {% for s in satirlar %}
+      <tr>
+        <td class="genis"><b>{{ (s.baslik or s.aciklama or s.kimlik)|kirp(90) }}</b>
+          <br><span class="metin-soluk">{% if s.zaman %}<time datetime="{{ s.zaman.isoformat() }}">{{ s.zaman|tr }}</time>{% endif %}{% if s.gorunurluk and s.gorunurluk != "public" %}{% if s.zaman %} · gizli{% else %}Gizli{% endif %}{% endif %}</span></td>
+        <td data-ad="Son düzenleme">{% if s.son %}{{ rozet_durum(s.son.sinif, s.son.durum_ad) }}{% else %}<span class="metin-soluk">—</span>{% endif %}</td>
+        <td data-ad="İşlem">
+          {% if hesap == "ctrl_agame_youtube" and s.duzenlenebilir %}
+            <a class="islem-bag" href="/yayinda/duzenle?kimlik={{ s.kimlik|urlencode }}" aria-label="{{ s.baslik }}: düzenle">Düzenle {{ simge("ileri") }}</a>
+          {% elif hesap == "ctrl_agame_youtube" %}
+            <span class="metin-soluk">{{ neden or ("Gizli gönderiler için işlem yapılamaz." if s.gorunurluk == "private" else "Yalnız görüntülenir") }}</span>
+          {% elif not s.tekrar_acik %}
+            <span class="metin-soluk">Yalnız görüntülenir</span>
+          {% endif %}
+          {% if s.tekrar_acik %}
+          <form method="post" action="/yayinda/tekrar">
+            <input type="hidden" name="csrf" value="{{ istek.state.csrf }}">
+            <input type="hidden" name="hesap" value="{{ hesap }}">
+            <input type="hidden" name="kimlik" value="{{ s.kimlik }}">
+            <button type="submit" class="dugme ikincil" aria-label="Tekrar paylaş · {{ (s.baslik or s.aciklama or s.kimlik)|kirp(90) }}">Tekrar paylaş</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if sayfa_sayisi > 1 %}
+  <nav class="sayfalar" aria-label="Sayfalar">
+    {% if sayfa_no > 1 %}<a class="dugme ikincil" href="/yayinda?hesap={{ hesap }}&amp;q={{ q|urlencode }}&amp;sayfa={{ sayfa_no - 1 }}">{{ simge("geri") }}Önceki</a>{% endif %}
+    <span>Sayfa {{ sayfa_no }} / {{ sayfa_sayisi }}</span>
+    {% if sayfa_no < sayfa_sayisi %}<a class="dugme ikincil" href="/yayinda?hesap={{ hesap }}&amp;q={{ q|urlencode }}&amp;sayfa={{ sayfa_no + 1 }}">Sonraki{{ simge("ileri") }}</a>{% endif %}
+  </nav>
+  {% endif %}
+  {% else %}
+  <p class="metin-soluk">{% if q %}Aramaya uyan gönderi yok.{% else %}Bu hesabın listesi henüz boş ya da okunamadı.{% endif %}</p>
+  {% endif %}
+</section>
+
+{% if islemler %}
+<section class="bolum blok" aria-labelledby="i-baslik">
+  <h2 id="i-baslik">Son düzenlemeler</h2>
+  <table class="tablo yigin">
+    <thead><tr><th scope="col">Ne zaman</th><th scope="col">Video</th><th scope="col">Durum</th><th scope="col">Ayrıntı</th></tr></thead>
+    <tbody>
+    {% for i in islemler %}
+      <tr>
+        <td>{% if i.zaman %}<time datetime="{{ i.zaman.isoformat() }}">{{ i.zaman|tr }}</time>{% endif %}</td>
+        <td data-ad="Video"><a href="/yayinda/duzenle?kimlik={{ i.kimlik|urlencode }}">{{ i.video }}</a><br><span class="ara-bilgi">{{ "Geri alma" if i.tur == "yayin_geri_al" else (i.alanlar|join(", ") or "Düzenleme") }}</span></td>
+        <td data-ad="Durum">{{ rozet_durum(i.sinif, i.durum_ad) }}</td>
+        <td data-ad="Ayrıntı" class="genis">{{ i.ayrinti or "—" }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+{% endblock %}

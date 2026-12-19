@@ -1930,17 +1930,19 @@ class OtomatikHataDurumu(unittest.TestCase):
                 {'yayinci': 'B', 'tarih': '2026-12-04', 'baslik': 'B', 'anahtar': 'kick:b'}]
         rapor = {'yeni': yeni, 'desteksiz': [], 'hata': [],
                  'atlanan_islenmis': [], 'suzgece_uymayan': []}
-        with patch.object(yk, 'ayar_yukle', return_value={}), \
+        with tempfile.TemporaryDirectory() as dizin, \
+                patch.object(yk, 'ayar_yukle', return_value={}), \
                 patch.object(yk, 'tara', return_value=rapor), \
                 patch.object(yk, 'kes_komutu', side_effect=[yk.KlipHatasi('model zaman aşımı'), []]) as kes:
-            self.assertEqual(yk.main(['otomatik']), 1)
+            self.assertEqual(yk.main(['--dizin', dizin, 'otomatik']), 1)
         self.assertEqual(kes.call_count, 2)
 
     def test_yeni_yayin_olmasa_da_tarama_hatasi_basari_sayilmaz(self):
         rapor = {'yeni': [], 'desteksiz': [], 'hata': [{'yayinci': 'A', 'hata': 'HTTP 503'}],
                  'atlanan_islenmis': [], 'suzgece_uymayan': []}
-        with patch.object(yk, 'ayar_yukle', return_value={}), patch.object(yk, 'tara', return_value=rapor):
-            self.assertEqual(yk.main(['otomatik']), 1)
+        with tempfile.TemporaryDirectory() as dizin, \
+                patch.object(yk, 'ayar_yukle', return_value={}), patch.object(yk, 'tara', return_value=rapor):
+            self.assertEqual(yk.main(['--dizin', dizin, 'otomatik']), 1)
 
 
 class SosyalKaynakDenetimi(unittest.TestCase):

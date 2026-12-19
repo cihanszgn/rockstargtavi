@@ -472,6 +472,96 @@ def test_sonuc_ve_durum_kira_jetonunu_tasir(dizin):
     assert yeni.merhaba()["calisan"] == ["is-8." + "ab" * 8]
 
 
+def test_kirasi_uykuda_dolan_is_ajan_haber_vermeden_ayni_baglantiya_yeniden_verilmez(dizin, tmp_path, monkeypatch):
+    from panel import komixi_c
+    an = [1000.0]
+    monkeypatch.setattr(komixi_c, "_simdi", lambda: an[0])
+    m = komixi_c.Merkez(tmp_path / "merkez", "")
+    m.ws = object()  # the same live connection (old pinned worker too: it reports 'id.jeton' every status)
+    i = m.is_ekle("kurtar", {})
+    ilk = m.is_al(False)
+    an[0] += komixi_c.KIRA_SN[False] + 1                   # standby: the lease ran out
+    assert m.is_al(False) is None                          # woken PC asks for work before its next status message
+    m.kira_uzat([f"{i['id']}.{ilk['jeton']}"])            # status: the same attempt is still running
+    assert m.is_bul(i["id"])["durum"] == "calisiyor"
+    assert m.is_bitti(i["id"], {"tamam": True}, ilk["jeton"])
+    assert m.is_bul(i["id"])["sonuc"] == {"tamam": True}
+
+
+def test_kirasi_dolan_is_durumda_bildirilmezse_yeniden_verilir_eski_deneme_bitiremez(dizin, tmp_path, monkeypatch):
+    from panel import komixi_c
+    an = [1000.0]
+    monkeypatch.setattr(komixi_c, "_simdi", lambda: an[0])
+    m = komixi_c.Merkez(tmp_path / "merkez", "")
+    m.ws = object()
+    i = m.is_ekle("kurtar", {})
+    ilk = m.is_al(False)
+    an[0] += komixi_c.KIRA_SN[False] + 1
+    m.kira_tara()
+    m.kira_uzat([])                                        # status without the job: the attempt is gone
+    yeni = m.is_al(False)
+    assert yeni["id"] == i["id"] and yeni["jeton"] != ilk["jeton"]
+    assert not m.is_bitti(i["id"], {"eski": True}, ilk["jeton"])   # a dead attempt cannot finish the newer lease
+    assert m.is_bitti(i["id"], {"yeni": True}, yeni["jeton"])
+
+
+def test_ajan_koptuysa_kirasi_dolan_is_beklemeden_yeniden_verilir(dizin, tmp_path, monkeypatch):
+    from panel import komixi_c
+    an = [1000.0]
+    monkeypatch.setattr(komixi_c, "_simdi", lambda: an[0])
+    m = komixi_c.Merkez(tmp_path / "merkez", "")
+    m.ws = object()
+    i = m.is_ekle("kurtar", {})
+    m.is_al(False)
+    an[0] += komixi_c.KIRA_SN[False] + 1
+    m.kira_tara()
+    m.ws = None                                            # agent gone; a new process says hello without the job
+    m.yeniden_baglandi([])
+    m.ws = object()
+    assert m.is_al(False)["id"] == i["id"]
+
+
+def test_sonuc_gonderilirken_dusen_durum_mesaji_baglantiyi_kilitlemez(dizin, sunucu, monkeypatch):
+    adres, merkez = sunucu
+    monkeypatch.setattr(pa, "DURUM_ARALIK_SN", 0.02)
+    i = merkez.is_ekle("kurtar", {"oge": "k-004", "goreli": "a/e.json"}, "test")
+    a = pa.Ajan(pa.Istemci(adres, ANAHTAR), arka_plan=False)
+    t = threading.Thread(target=a.baglanti_dongusu, daemon=True)   # connection only, no work slots
+    t.start()
+    a._esler.append(t)
+    try:
+        assert a.bagli.wait(10)
+        time.sleep(0.3)
+        alinan = merkez.is_al(False)                       # this agent leased the job and finished it
+        gercek = pa.Ajan.gonder
+
+        def yavas_ag(self, msj):                           # slow network: status ticks fall while the result is sent
+            time.sleep(0.3)
+            return gercek(self, msj)
+
+        monkeypatch.setattr(pa.Ajan, "gonder", yavas_ag)
+        a.sonuc_birak({"t": "is_bitti", "id": i["id"], "jeton": alinan["jeton"], "sonuc": {"tamam": True}})
+        t0 = time.monotonic()
+        assert a.gideni_bosalt() == 1
+        assert time.monotonic() - t0 < 5
+        assert _bekle(lambda: _durum(merkez, i["id"]) == "tamam", 5)
+    finally:
+        a.durdur()
+
+
+def test_eski_panelin_yeni_kirasi_suren_isi_ve_bekleyen_sonucu_kaybetmez(dizin):
+    a = pa.Ajan(SahteIstemci(), arka_plan=False)
+    ilk = {"id": "i1", "tur": "kurtar", "veri": {}, "jeton": "eski"}
+    yeni = dict(ilk, jeton="yeni")
+    def kurtar(veri):
+        assert a.calistir(yeni, False) == {}
+        return {"tamam": True}
+    a.is_kurtar = kurtar
+    assert a.calistir(ilk, False)["jeton"] == "yeni"
+    a.calistir(dict(yeni, jeton="son"), False)
+    assert a.giden[0]["jeton"] == "son"
+
+
 def test_bekleme_kipinden_saat_sicramasiyla_donen_bilgisayar_isi_kaybetmez_iki_kez_calistirmaz(dizin, sunucu, monkeypatch):
     from panel import komixi_c
     adres, merkez = sunucu

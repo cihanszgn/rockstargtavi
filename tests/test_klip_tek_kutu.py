@@ -113,11 +113,35 @@ class KuyrukVeKilit(tky.AyarTemel):
     def setUp(self):
         super().setUp()
         self.yi = kyc.YayinciIsleri()
-        self.addCleanup(self.yi.kapat)
+        self.okuyucular = []
+        oku = self.yi.cikar._oku
+        def oku_ve_izle(proc):
+            self.okuyucular.append(threading.current_thread())
+            oku(proc)
+        self.yi.cikar._oku = oku_ve_izle
+        self.addCleanup(self._kapat_ve_bekle)
         self.k = betik_yaz(self.kok, "sahte", "import time;print('klip 1: x',flush=True);time.sleep(1.0);print('a.mp4',flush=True)")
         m = mock.patch.object(kyc, "CIKAR_KOMUTU", self.k)
         m.start()
         self.addCleanup(m.stop)
+
+    def _kapat_ve_bekle(self):
+        bitis = time.monotonic() + 30
+        try:
+            self.yi.kapat()
+        finally:
+            while time.monotonic() < bitis:
+                with self.yi.cikar.kilit:
+                    serbest = self.yi.cikar.dosya_kilidi is None
+                if serbest:
+                    break
+                time.sleep(0.05)
+            for okuyucu in self.okuyucular:
+                okuyucu.join(max(0, bitis - time.monotonic()))
+            self.assertTrue(all(not t.is_alive() for t in self.okuyucular), "Reader cleanup timed out")
+            with self.yi.cikar.kilit:
+                self.assertIsNone(self.yi.cikar.dosya_kilidi, "Worker still owns lock")
+            self.assertFalse((self.kok / "calisma" / kk.KILIT_ADI).exists())
 
     def test_sirala_ve_sirayla_biter(self):
         self.assertEqual(self.yi.cikar.baslat("A"), "basladi")
@@ -150,13 +174,30 @@ class KuyrukVeKilit(tky.AyarTemel):
         self.assertEqual((d["durum"], d["yayinci"], d["sirada"]), ("iptal", "A", []))
 
     def test_asama_gorunur(self):
+        # Exceed the former five-second poll even on an otherwise idle host.
+        self.k = betik_yaz(self.kok, "yavas", "import time;time.sleep(6);print('klip 1: x',flush=True);time.sleep(1);print('a.mp4',flush=True)")
+        kyc.CIKAR_KOMUTU = self.k
         self.yi.cikar.baslat("A")
-        for _ in range(100):
-            if self.yi.cikar.goster()["asama"].startswith("Klip 1"):
+        bitis = time.monotonic() + 30
+        d = self.yi.cikar.goster()
+        while time.monotonic() < bitis:
+            d = self.yi.cikar.goster()
+            if d["asama"] == "Klip 1 kesiliyor":
                 break
             time.sleep(0.05)
-        self.assertEqual(self.yi.cikar.goster()["asama"], "Klip 1 kesiliyor")
+        self.assertEqual(d["asama"], "Klip 1 kesiliyor")
         self.assertTrue(self.yi.cikar.bekle(30))
+
+    def test_hata_sonrasi_kapat_okuyucuyu_ve_kilidi_bekler(self):
+        self.yi.cikar.baslat("A")
+        with self.assertRaisesRegex(AssertionError, "synthetic failure"):
+            try:
+                self.fail("synthetic failure")
+            finally:
+                self._kapat_ve_bekle()
+        self.assertTrue(self.okuyucular)
+        self.assertTrue(all(not t.is_alive() for t in self.okuyucular))
+        self.assertIsNone(self.yi.cikar.dosya_kilidi)
 
 
 class Yayinlama(unittest.TestCase):

@@ -266,11 +266,10 @@ class ManifestHesapKorumasi(tky.KlipPaylasim):
         self.kos(ag, self.hesap_ayari(instagram=False))
         return ag, self.kayitlar()
 
-    def test_klip_ya_da_bos_hesap_klip_kanalina_gider(self):
+    def test_klip_ya_da_bos_hesap_yayin_yetkisi_vermez(self):
         for deger in ("klip", None):
             ag, kayit = self.gonder(deger)
-            self.assertEqual(list(kayit), ["k1|klip|youtube|short"], deger)
-            self.assertEqual(set(ag.yt_istemci), {"klip-cid"})
+            self.assertEqual((kayit, ag.cagrilar, ag.yt_istemci), ({}, [], []), deger)
             self.kayit.unlink(missing_ok=True)
 
     def test_baska_hesap_yazan_klip_hicbir_yere_gitmez(self):
@@ -295,23 +294,25 @@ class KlipZamanlama(tky.KlipPaylasim):
         self.klip_yaz({"k1": oge(zaman="2026-11-15T08:00:00Z"), "k2": oge(zaman="2026-11-15T08:05:00Z")})
         a = self.hesap_ayari(instagram=False, sessiz_saat_utc={"bas": 19, "son": 10}, en_az_ara_saat=5)
         ag = KlipAg()
+        bellek = {}
         # Gece/sabah (UTC 01, 05, 09, 19, 23): hiç klip gitmez
         for h in (1, 5, 9, 19, 23):
-            g, hata, _ = self.kos(ag, a, simdi=SIMDI.replace(hour=h))
+            g, hata, _ = self.kos(ag, a, dry=True, bellek=bellek, simdi=SIMDI.replace(hour=h))
             self.assertEqual((g, hata), (0, []), h)
-        self.assertEqual(self.kayitlar(), {})
+        self.assertEqual(bellek, {})
         # UTC 10 (TR 13:00): ilk klip gider
-        g, hata, _ = self.kos(ag, a, simdi=SIMDI.replace(hour=10))
-        self.assertEqual((g, hata), (1, []))
-        self.assertEqual(set(self.kayitlar()), {"k1|klip|youtube|short"})
+        g, hata, _ = self.kos(ag, a, dry=True, bellek=bellek, simdi=SIMDI.replace(hour=10))
+        self.assertEqual((g, hata), (0, []))
+        self.assertEqual(set(bellek), {"k1|klip|youtube|short"})
         # UTC 12 ve 14 (2 ve 4 saat sonra < 5 sa): ikinci klip bekler
         for h in (12, 14):
-            g, hata, _ = self.kos(ag, a, simdi=SIMDI.replace(hour=h))
+            g, hata, _ = self.kos(ag, a, dry=True, bellek=bellek, simdi=SIMDI.replace(hour=h))
             self.assertEqual((g, hata), (0, []), h)
         # UTC 16 (TR 19:00, 6 saat sonra >= 5 sa): ikinci klip gider
-        g, hata, _ = self.kos(ag, a, simdi=SIMDI.replace(hour=16))
-        self.assertEqual((g, hata), (1, []))
-        self.assertEqual(set(self.kayitlar()), {"k1|klip|youtube|short", "k2|klip|youtube|short"})
+        g, hata, _ = self.kos(ag, a, dry=True, bellek=bellek, simdi=SIMDI.replace(hour=16))
+        self.assertEqual((g, hata), (0, []))
+        self.assertEqual(set(bellek), {"k1|klip|youtube|short", "k2|klip|youtube|short"})
+        self.assertEqual((self.kayitlar(), ag.cagrilar), ({}, []))
 
 
 if __name__ == "__main__":

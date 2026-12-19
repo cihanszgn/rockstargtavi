@@ -2,7 +2,6 @@
 
 DA #9: bilgisayardaki iş bitince sayfa kendiliğinden yenileniyordu; yalnız stil formundaki değişiklik korunuyordu.
 Artık her düzenlenebilir POST formunda kaydedilmemiş yazı yenilemeyi durdurur ve kullanıcıya söylenir."""
-import json
 from pathlib import Path
 
 import pytest
@@ -12,7 +11,8 @@ sync_api = pytest.importorskip("playwright.sync_api")
 KOK = Path(__file__).resolve().parents[1]
 APP_JS = (KOK / "panel" / "static" / "app.js").read_text(encoding="utf-8")
 SAYFA = """<!doctype html><html><body><main id="icerik">
-<div data-is="aaaa"></div>
+<ul><li data-is="aaaa" data-is-satir="aaaa" data-is-durum="calisiyor">Çalışıyor</li></ul>
+<div data-pc-durum>Bilgisayar durumu</div>
 <form method="post" action="/kaydet" id="f"><input type="hidden" name="csrf" value="x">
 <textarea name="metin">eski</textarea><select name="stil"><option>A</option><option>B</option></select>
 <button type="submit">Kaydet</button></form>
@@ -39,10 +39,12 @@ def _ac(tarayici, durum="tamam"):
         u = route.request.url
         if u.endswith("/static/app.js"):
             return route.fulfill(body=APP_JS, content_type="application/javascript")
-        if "/api/komixi/is/" in u:
-            return route.fulfill(body=json.dumps({"durum": s.is_durum}), content_type="application/json")
-        s.yukleme += 1
-        return route.fulfill(body=SAYFA, content_type="text/html")
+        if route.request.is_navigation_request():
+            s.yukleme += 1
+        html = SAYFA
+        if s.is_durum == "tamam":
+            html = html.replace('data-is="aaaa" ', '').replace('data-is-durum="calisiyor"', '').replace('Çalışıyor', 'Tamamlandı')
+        return route.fulfill(body=html, content_type="text/html")
     s.is_durum = "calisiyor"
     s.route("http://panel.test/**", karsila)
     s.clock.install()
@@ -79,8 +81,12 @@ def test_kaydedilmemis_yazi_varken_yenilenmez_ve_soylenir(tarayici):
 
 def test_select_degisikligi_de_kirli_sayilir_suzgec_formu_sayilmaz(tarayici):
     s = _ac(tarayici)
+    # Yerinde kontrol et: GET gezinmesi yanlışlıkla konan kirli işaretini gizlemesin.
+    s.eval_on_selector("form[method=get]", "form => form.addEventListener('submit', e => e.preventDefault())")
     s.select_option("form[method=get] select", "2")
-    s.wait_for_timeout(200)
+    assert s.input_value("form[method=get] select") == "2"
+    assert s.locator("form[data-kirli], [data-kirli-uyari]").count() == 0
+    assert not s.evaluate("() => { const e = new Event('beforeunload', {cancelable: true}); window.dispatchEvent(e); return e.defaultPrevented; }")
     s.close()
     s = _ac(tarayici)
     s.select_option("#f select[name=stil]", "B")

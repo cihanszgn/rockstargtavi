@@ -19,6 +19,10 @@ on:
     - cron: "17 */2 * * *"   # İki saatte bir, UTC 17. dakika (Meta engelinden sonra temkinli tempo)
   workflow_dispatch:
     inputs:
+      panel_yayin_kontrol:
+        description: "Yalnız özel panel bağlantısını ve üç yayın hesabını doğrula"
+        type: boolean
+        default: false
       deneme:
         description: "Yalnız dene (hiçbir şey gönderme)"
         type: boolean
@@ -27,10 +31,8 @@ on:
         description: "Yayınlanmış YouTube Shorts kapaklarını silmeden güncelle"
         type: boolean
         default: false
-      yt_sil:
-        description: "Tek bir YouTube videosunu KALICI sil (11 karakterlik kimlik; geri alınamaz)"
-        type: string
-        default: ""
+      # Elle silme girdisi (yt_sil) Faz E0'da kaldırıldı: denemeyle birlikte gerçek silme yapabiliyordu.
+      # Silme, bekletme/iptal ve hesap seçimiyle birlikte Faz E4'te geri gelir.
       yt_id:
         description: "Yalnız belirtilen YouTube video veya haber kimlikleri (virgülle ayrılmış, isteğe bağlı)"
         type: string
@@ -45,7 +47,44 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  panel_kontrol:
+    if: github.ref == 'refs/heads/main' && inputs.panel_yayin_kontrol == true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Özel panel ağı
+        id: panel_ag
+        uses: tailscale/github-action@v3
+        with:
+          authkey: ${{ secrets.PANEL_YAYIN_TS_AUTHKEY }}
+          args: --accept-routes=false
+      - name: Yayın bağlantısını denetle
+        env:
+          PANEL_YAYIN_ETKIN: kontrol
+          PANEL_IG_GORSEL_V1: ${{ vars.PANEL_IG_GORSEL_V1 }}
+          PANEL_YAYIN_ADRESI: ${{ vars.PANEL_YAYIN_ADRESI }}
+          PANEL_YAYIN_OKUMA: ${{ secrets.PANEL_YAYIN_OKUMA }}
+          IG_TR_USER_ID: ${{ secrets.IG_TR_USER_ID }}
+          IG_TR_TOKEN: ${{ secrets.IG_TR_TOKEN }}
+          YT_TR_CLIENT_ID: ${{ secrets.YT_TR_CLIENT_ID }}
+          YT_TR_CLIENT_SECRET: ${{ secrets.YT_TR_CLIENT_SECRET }}
+          YT_TR_REFRESH_TOKEN: ${{ secrets.YT_TR_REFRESH_TOKEN }}
+          YT_KLIP_CLIENT_ID: ${{ secrets.YT_KLIP_CLIENT_ID }}
+          YT_KLIP_CLIENT_SECRET: ${{ secrets.YT_KLIP_CLIENT_SECRET }}
+          YT_KLIP_REFRESH_TOKEN: ${{ secrets.YT_KLIP_REFRESH_TOKEN }}
+        run: python tools/sosyal_yayinla.py --panel-yayin-kontrol
+
   paylas:
+    if: inputs.panel_yayin_kontrol != true
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -60,18 +99,21 @@ jobs:
       # Önceki turun gönderi kaydı ana dala yazılamadıysa yedek daldan katılır; okunamazsa bu tur yayın yapmaz
       # (çift paylaşım riski). Yedek dal yoksa hiçbir şey yapmaz. Ayrıntı: tools/defter_gonder.py
       - name: Bekleyen gönderi kaydını uzlaştır
-        if: inputs.deneme != true && inputs.yt_kapak_guncelle != true && inputs.yt_sil == ''
+        if: inputs.deneme != true && inputs.yt_kapak_guncelle != true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python tools/defter_gonder.py uzlas .
 
       - name: Görsel kütüphanesi (site yeniden üretilirken kart görselleri için)
-        run: python -m pip install --quiet pillow==11.3.0
+        run: python -m pip install --quiet pillow==13.0.0
+
+      - name: JPEG çözücü sürümlerini kaydet
+        run: python -c "import PIL; from PIL import features; print('Pillow', PIL.__version__, 'JPEG', features.version_codec('jpg'), 'libjpeg-turbo', features.version_feature('libjpeg_turbo'))"
 
       - name: Kuyruk kartlarını üret ve yayına al
         id: kart
-        if: inputs.deneme != true && inputs.yt_kapak_guncelle != true && inputs.yt_sil == ''
+        if: inputs.deneme != true && inputs.yt_kapak_guncelle != true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -125,14 +167,24 @@ jobs:
         if: (github.event_name == 'push' || github.event_name == 'workflow_run') && steps.kart.outputs.yayinda == '1'
         run: python tools/sosyal_yayinla.py --sayfa-bekle
 
+      - name: Özel panel ağı
+        id: panel_ag
+        if: >-
+          github.ref == 'refs/heads/main' && vars.PANEL_YAYIN_ETKIN == '1' &&
+          inputs.deneme != true && inputs.yt_kapak_guncelle != true && steps.kart.outputs.yayinda == '1'
+        continue-on-error: true
+        uses: tailscale/github-action@v3
+        with:
+          authkey: ${{ secrets.PANEL_YAYIN_TS_AUTHKEY }}
+          args: --accept-routes=false
+
       - name: Paylaş
         # Deneme veya kapak güncelleme çalışmasında kart adımı atlanır; normal turda kart adımı yayını doğruladıysa '1' yazar.
-        if: inputs.yt_sil != '' || inputs.yt_kapak_guncelle == true || inputs.deneme == true || steps.kart.outputs.yayinda == '1'
+        if: inputs.yt_kapak_guncelle == true || inputs.deneme == true || steps.kart.outputs.yayinda == '1'
         env:
           DENEME: ${{ inputs.deneme && '--dry-run' || '' }}
           KAPAK_GUNCELLE: ${{ inputs.yt_kapak_guncelle && '--yt-kapak-guncelle' || '' }}
           YT_ID: ${{ inputs.yt_id || '' }}
-          YT_SIL: ${{ inputs.yt_sil || '' }}
           X_TR_API_KEY: ${{ secrets.X_TR_API_KEY }}
           X_TR_API_SECRET: ${{ secrets.X_TR_API_SECRET }}
           X_TR_ACCESS_TOKEN: ${{ secrets.X_TR_ACCESS_TOKEN }}
@@ -200,6 +252,11 @@ jobs:
           YT_ZH_CLIENT_ID: ${{ secrets.YT_ZH_CLIENT_ID }}
           YT_ZH_CLIENT_SECRET: ${{ secrets.YT_ZH_CLIENT_SECRET }}
           YT_ZH_REFRESH_TOKEN: ${{ secrets.YT_ZH_REFRESH_TOKEN }}
+          # Public queues contain hashes only. This credential only reads approved cut text.
+          PANEL_IG_GORSEL_V1: ${{ steps.panel_ag.outcome == 'success' && vars.PANEL_IG_GORSEL_V1 || '' }}
+          PANEL_YAYIN_ETKIN: ${{ steps.panel_ag.outcome == 'success' && vars.PANEL_YAYIN_ETKIN || '' }}
+          PANEL_YAYIN_ADRESI: ${{ steps.panel_ag.outcome == 'success' && vars.PANEL_YAYIN_ADRESI || '' }}
+          PANEL_YAYIN_OKUMA: ${{ steps.panel_ag.outcome == 'success' && secrets.PANEL_YAYIN_OKUMA || '' }}
           # Yayıncı klipleri AYRI hesaba gider; bu sırlar boşsa klip hiçbir hesaba gitmez
           YT_KLIP_CLIENT_ID: ${{ secrets.YT_KLIP_CLIENT_ID }}
           YT_KLIP_CLIENT_SECRET: ${{ secrets.YT_KLIP_CLIENT_SECRET }}
@@ -213,11 +270,10 @@ jobs:
           [ -n "$DENEME" ] && args+=("$DENEME")
           [ -n "$KAPAK_GUNCELLE" ] && args+=("$KAPAK_GUNCELLE")
           [ -n "$YT_ID" ] && args+=(--yt-id "$YT_ID")
-          [ -n "$YT_SIL" ] && args+=(--yt-sil "$YT_SIL")
           python tools/sosyal_yayinla.py "${args[@]}"
 
       - name: Gönderi kaydını depoya yaz
-        if: always() && inputs.deneme != true && inputs.yt_kapak_guncelle != true && inputs.yt_sil == ''
+        if: always() && inputs.deneme != true && inputs.yt_kapak_guncelle != true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -242,7 +298,7 @@ jobs:
           fi
 
       - name: Yazılamayan gönderi kaydını ek olarak sakla
-        if: failure() && inputs.deneme != true && inputs.yt_kapak_guncelle != true && inputs.yt_sil == ''
+        if: failure() && inputs.deneme != true && inputs.yt_kapak_guncelle != true
         uses: actions/upload-artifact@v4
         with:
           name: gonderi-kaydi-${{ github.run_id }}-${{ github.run_attempt }}

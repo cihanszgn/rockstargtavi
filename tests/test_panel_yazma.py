@@ -43,8 +43,16 @@ def _depo_kur(tmp_path):
     for d in (dogrula.AYAR, dogrula.KAYNAK, dogrula.STIL):   # gerçek ayar, kaynak ve stil dosyaları (LF)
         (tohum / d).parent.mkdir(parents=True, exist_ok=True)
         (tohum / d).write_bytes((ROOT / d).read_bytes().replace(b"\r\n", b"\n"))
+    a = json.loads((tohum / dogrula.AYAR).read_text(encoding="utf-8"))
+    a["klip"]["youtube_kanal_kimligi"] = "UC" + "a"*22
+    a["hesaplar"]["tr"].update(youtube_kanal_kimligi="UC" + "b"*22, instagram_kullanici_kimligi="17841")
+    yaz(tohum / dogrula.AYAR, a)
     yaz(tohum / "data" / "icerik.json", [{"id": OGE, "baslik": "Deneme yaması", "tarih": "2026-12-15",
                                            "tur": "haber", "ozet": "Deneme"}])
+    # The read-only display fixture also tests malformed rows. Writer scenarios need a valid ledger.
+    ledger = json.loads((tohum / dogrula.DEFTER).read_text(encoding="utf-8"))
+    assert ledger.pop("bozuk") == "metin"
+    yaz(tohum / dogrula.DEFTER, ledger)
     origin = tmp_path / "origin.git"
     subprocess.run(["git", "init", "--quiet", "--bare", "-b", "main", str(origin)], check=True)
     subprocess.run(["git", "init", "--quiet", "-b", "main", str(tohum)], check=True)
@@ -334,5 +342,5 @@ def test_sayfalar_acilir(ortam, yol):
     giris(c)
     r = c.get(yol)
     assert r.status_code == 200, (yol, r.text[:300])
-    pasif = re.findall(r'<span class="pasif"[^>]*>(.*?)<span class="etiket-yakinda">', r.text)
-    assert pasif and not any(a in " ".join(pasif) for a in ("Ayarlar", "kaynak", "geçmiş", "ctrl-agame"))
+    # Gezintide yalnız çalışan sayfalar var: "Yakında" diye pasif öğe kalmadı, paylaşılanı düzenleme açık.
+    assert 'href="/yayinda"' in r.text and "etiket-yakinda" not in r.text

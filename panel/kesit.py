@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import re
 import secrets
@@ -29,7 +30,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, RedirectResponse, Response, StreamingResponse
 from starlette.routing import Route
 
-from . import komixi_c
+from . import font_kurallari, komixi_c, stil_kurallari
 
 PARCA = 5 * 1024 * 1024
 AZAMI_BAYT = int(float(os.environ.get("KESIT_AZAMI_MB") or 2048) * 1024 * 1024)
@@ -169,6 +170,35 @@ def etiket_coz(ham: str) -> tuple[list[str], str | None]:
 
 
 # ======================================================================= depo
+def _sayi(x) -> bool:
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and x == x and abs(x) != float("inf")
+
+
+def _tamsayi(x) -> bool:
+    return isinstance(x, int) and not isinstance(x, bool)
+
+
+def _turler_dogru(t: dict) -> bool:
+    """Anahtarları tam ama değer türü bozuk taslak (elle düzenleme, yarım yazma) listeyi ve sayfaları düşürmesin."""
+    ham, hedef, secim, metin = t["ham"], t["hedef"], t["secim"], t["metin"]
+    yazilar = [t["durum"], t["stil"], t["efekt"], t["yerlesim"], ham["sha256"], ham["uzanti"], hedef["kanal"],
+               metin["baslik"], metin["aciklama"], t["ai"]["durum"]]
+    yazilar += [v for v in (t.get("olusturma"), ham.get("ad"), ham.get("parmak_izi"), ham.get("kaynak"),
+                            metin.get("kanca")) if v is not None]
+    etiketler = metin.get("etiketler", [])
+    return (all(isinstance(v, str) for v in yazilar)
+            and all(_sayi(v) for v in (ham["sure"], ham["genislik"], ham["yukseklik"], secim["bas"], secim["bit"]))
+            and _tamsayi(ham["boyut"])
+            and isinstance(hedef["platformlar"], list) and all(isinstance(v, str) for v in hedef["platformlar"])
+            and isinstance(etiketler, list) and all(isinstance(v, str) for v in etiketler)
+            and isinstance(t["vurgular"], list) and isinstance(t["altyazi"], list)
+            and all(_tamsayi(v["no"]) and (v.get("sure") is None or _sayi(v["sure"]))
+                    and all(isinstance(v[k], str) for k in ("mp4", "sha256", "zaman", "poster") if v.get(k) is not None)
+                    for v in t["surumler"])
+            and (t["etkin_surum"] is None or _tamsayi(t["etkin_surum"]))
+            and (not t.get("is") or isinstance(t["is"]["id"], str)))
+
+
 class Depo:
     """Yüklemeler, ham dosyalar, taslaklar ve taslak medyası (önizleme sürümleri). İş parçacığı güvenli."""
 
@@ -212,6 +242,23 @@ class Depo:
         if not KIMLIK.match(kimlik or ""):
             return None
         t = _oku(self.kok / "taslak" / f"{kimlik}.json", {})
+        if isinstance(t, dict) and t.get("medya_turu") == "gorsel":
+            from . import dogrula as dg
+            try:
+                if not isinstance(t.get("surumler"), list) or not all(isinstance(s, dict) for s in t["surumler"]):
+                    return None
+                v = etkin_surum(t)
+                if (t.get("id") == kimlik and t.get("durum") == "tekrar_dondurulmus"
+                        and isinstance(t.get("tekrar_kaynagi"), str) and dg.HEX32.fullmatch(t["tekrar_kaynagi"])
+                        and isinstance(t.get("kaynak"), dict) and isinstance(t.get("metin"), dict)
+                        and isinstance(t.get("hedef"), dict) and t["hedef"].get("kanal") == "ctrl-agame"
+                        and t["hedef"].get("platformlar") == ["instagram"] and v
+                        and dg.gorsel_ozeti(v.get("gorseller")) == v.get("sha256")
+                        and isinstance(t["metin"].get("aciklama"), str)):
+                    return t
+            except (dg.Hata, TypeError, KeyError):
+                pass
+            return None
         # Eksik kayıtları değiştirmeden atla. Liste, iş kurtarma ve doğrudan erişim aynı denetimi kullanır.
         if not isinstance(t, dict) or t.get("id") != kimlik or not {
             "durum", "secim", "stil", "efekt", "yerlesim", "vurgular", "altyazi", "etkin_surum"
@@ -227,13 +274,27 @@ class Depo:
             return None
         if t.get("is") and (not isinstance(t["is"], dict) or not t["is"].get("id")):
             return None
-        return t
+        return t if _turler_dogru(t) else None
 
     def taslaklar(self) -> list[dict]:
-        ts = (self.taslak(p.stem) for p in (self.kok / "taslak").glob("*.json"))
-        # Aynı saniyede açılan taslaklar (aynı videonun başka hedefi) `olusturma_ns` ile sıralanır; yoksa UUID'ye düşer.
-        return sorted((t for t in ts if t), key=lambda t: (str(t.get("olusturma", "")), int(t.get("olusturma_ns") or 0)),
-                      reverse=True)
+        """En yeni önce. Oluşturma zamanı saniyelik; aynı saniyedekiler `olusturma_ns` ile (açılış anı, kayıtla
+        değişmez), bu alanı olmayan eski taslaklar dosya yazma zamanıyla sıralanır."""
+        ts = []
+        for p in (self.kok / "taslak").glob("*.json"):
+            t = self.taslak(p.stem)
+            if t and not t.get("tekrar_kaynagi"):
+                try:
+                    an = p.stat().st_mtime_ns
+                except OSError:
+                    an = 0
+                ns = t.get("olusturma_ns")
+                ns = ns if isinstance(ns, int) and not isinstance(ns, bool) else 0
+                ts.append((str(t.get("olusturma", "")), ns, an, t))
+        return [t for *_, t in sorted(ts, key=lambda x: x[:3], reverse=True)]
+
+    def okunamayanlar(self) -> list[str]:
+        """Taslak klasöründe olup okunamayan (bozuk ya da eksik) dosyaların adları. Dosyalara dokunulmaz."""
+        return sorted(p.stem for p in (self.kok / "taslak").glob("*.json") if self.taslak(p.stem) is None)
 
     def kaydet(self, t: dict) -> None:
         t["guncelleme"] = _iso()
@@ -252,6 +313,7 @@ class Depo:
     # ---------------------------------------------------------------- yükleme
     def _eksik_hedefler(self, parmak, boyut, hedef):
         kaynak = mevcut = None
+        mevcut_tam = False
         eksik = list(dict.fromkeys(hedef["platformlar"]))
         for t in self.taslaklar():
             if t["ham"].get("parmak_izi") != parmak or t["ham"].get("boyut") != boyut:
@@ -260,7 +322,10 @@ class Depo:
                 kaynak = t
             h = paylasim_hedefi(t)
             if h["kanal"] == hedef["kanal"] and set(eksik).intersection(h["platformlar"]):
-                mevcut = mevcut or t
+                # Aynı saniyede açılan taslakların sırası belirsiz: hedef kümesi aynı olan taslak öne geçer.
+                tam = set(h["platformlar"]) == set(hedef["platformlar"])
+                if mevcut is None or (tam and not mevcut_tam):
+                    mevcut, mevcut_tam = t, tam
                 eksik = [p for p in eksik if p not in h["platformlar"]]
         return kaynak, mevcut, eksik
 
@@ -283,7 +348,9 @@ class Depo:
             kaynak, mevcut, eksik = self._eksik_hedefler(parmak, boyut, hedef)
             if not eksik:
                 return {"taslak": mevcut["id"], "adres": f"/kesit/{mevcut['id']}", "mesaj": "Bu video zaten yüklenmiş."}
-            for m_yol in (self.kok / "yukleme").glob("*/meta.json"):
+            istenen = eksik
+            # Ham dosya sunucudaysa yarım yükleme beklenmez; o yükleme biterse "zaten yüklenmiş" yoluna düşer.
+            for m_yol in () if kaynak else (self.kok / "yukleme").glob("*/meta.json"):
                 m = _oku(m_yol, {})
                 if m.get("parmak_izi") == parmak and m.get("boyut") == boyut and not m.get("taslak") \
                         and m.get("kanal") == kanal:
@@ -305,8 +372,9 @@ class Depo:
             self._disk(boyut)
             kimlik = uuid.uuid4().hex
             (self.kok / "yukleme" / kimlik).mkdir()
+            # istenen: yarım yükleme terk edilirse bitirirken hedefi bu yükleme alır (tamamla yeniden denetler).
             m = {"id": kimlik, "boyut": boyut, "parmak_izi": parmak, "kanal": kanal,
-                 "platformlar": eksik, "ad": re.sub(r"[\x00-\x1f]", "", str(ad or ""))[:120],
+                 "platformlar": eksik, "istenen": istenen, "ad": re.sub(r"[\x00-\x1f]", "", str(ad or ""))[:120],
                  "mesaj": mesaj, "kim": str(kim)[:80], "olusturma": _iso(), "parca_bayt": PARCA,
                  "parca_sayisi": -(-boyut // PARCA), "an": _simdi()}
             _yaz(self.kok / "yukleme" / kimlik / "meta.json", m)
@@ -372,14 +440,19 @@ class Depo:
                 raise KesitHatasi("Gelen parçalar seçilen dosyayla tutmuyor (dosya yüklenirken değişmiş olabilir); "
                                   "videoyu yeniden seç.")
             # Yükleme sürerken başka bir taslağın hedefi değiştirilmiş olabilir.
-            hedef = hedef_coz(m["kanal"], m.get("platformlar"))
-            _, mevcut, eksik = self._eksik_hedefler(m["parmak_izi"], m["boyut"], hedef)
+            # Bitmiş taslaklara göre yeniden denetlenir: başlarken başka bir yarım yüklemeye bırakılan hedef de
+            # (o yükleme terk edilmiş olabilir) burada alınır; böylece bir platform için iki taslak olmaz.
+            hedef = hedef_coz(m["kanal"], m.get("istenen") or m.get("platformlar"))
+            kaynak, mevcut, eksik = self._eksik_hedefler(m["parmak_izi"], m["boyut"], hedef)
             if not eksik:
                 m.update(taslak=mevcut["id"], mesaj="Bu video zaten yüklenmiş.")
                 _yaz(self._meta_yolu(kimlik), m)
+                self._parcalari_birak(kimlik, ham_var=kaynak is not None)
                 return self._taslak_yaniti(m["taslak"], m["mesaj"])
             if set(eksik) != set(hedef["platformlar"]):
                 m["mesaj"] = f"Diğer hedef zaten seçilmiş. Bu taslak yalnız {PLATFORM_AD[eksik[0]]} için açıldı."
+            elif m.get("istenen"):
+                m["mesaj"] = ""
             m["platformlar"] = eksik
             self._disk(m["boyut"])
             gecici = self.kok / "ham" / f".{kimlik}.birlesiyor"
@@ -406,6 +479,21 @@ class Depo:
             _yaz(self._meta_yolu(kimlik), m)
         self._ilk_is_iste(t, is_kur)
         return self._taslak_yaniti(kimlik, m.get("mesaj", ""))
+
+    def _parcalari_birak(self, kimlik: str, ham_var: bool) -> None:
+        """Bitmiş bir yüklemenin parçaları. Aynı baytlar (parmak izi + boyut) bir taslağın ham dosyasında duruyorsa
+        geçici kopyadır ve normal yoldaki gibi kaldırılır; ham dosya yoksa tek kopya olabilir, cop/ altına taşınır."""
+        d = self.kok / "yukleme" / kimlik
+        parcalar = list(d.glob("*.parca")) + list(d.glob("*.ozet"))
+        if ham_var:
+            for p in parcalar:
+                p.unlink()
+            return
+        if parcalar:
+            cop = self.kok / "cop" / f"tekrar-{kimlik}"
+            cop.mkdir(exist_ok=True)
+            for p in parcalar:
+                os.replace(p, cop / p.name)
 
     def _ilk_is_iste(self, t: dict, is_kur) -> None:
         if not is_kur or not t or t.get("is") or t.get("surumler") or t.get("durum") != "isleniyor":
@@ -484,6 +572,8 @@ def is_kur(merkez, depo: Depo, t: dict, mod: str, kim: str = "") -> dict:
     """Bilgisayara `kesit_isle` işi. `mod`: ilk (döküm + seçim + metin + çıktı) | yeniden (Cio'nun ayarlarıyla
     çıktı) | metin (yalnız yapay zekâ metni yeniden; yeni sürüm yok, düzenleme açık kalır)."""
     ayar = {k: t[k] for k in ("secim", "stil", "efekt", "yerlesim", "hedef", "vurgular")}
+    if t.get("yazi"):                       # taslağa özel yazı görünümü; yoksa iş verisi eskisiyle aynı
+        ayar["yazi"] = t["yazi"]
     if mod == "yeniden" or t.get("metin_elle"):
         ayar["metin"] = t["metin"]
     if mod != "ilk" or t.get("altyazi_elle"):
@@ -527,23 +617,44 @@ def _ai_uygula(t: dict, paket: dict) -> None:
                       "etiketler": et, "kanca": str(metin.get("kanca") or "")[:UZUNLUK["kanca"]]}
 
 
-def _paket_uygula(depo: Depo, t: dict, mod: str, paket: dict) -> None:
+ESKI_PC_YAZI = ("Bilgisayardaki kesit programı eski: yazı görünümü videoya uygulanmadı (video stilin ayarıyla "
+                "hazırlandı). Önce bilgisayarı güncelle, sonra Yeniden işlet'e bas.")
+
+
+def _paket_uygula(depo: Depo, t: dict, mod: str, paket: dict, istenen=None) -> None:
     if mod == "metin":                       # yalnız metin: sürüm yok, durum değişmez
         _ai_uygula(t, paket)
         return
+    if "ses_olcumu" in paket:
+        olcum = paket["ses_olcumu"]
+        guvenli = False
+        if isinstance(olcum, dict) and olcum.get("dogrulandi") is True and not olcum.get("uyari"):
+            seviye, tepe = olcum.get("cikti_lufs"), olcum.get("cikti_dbtp")
+            sayi = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+            guvenli = sayi(seviye) and (
+                (seviye <= -60 and (tepe is None or (sayi(tepe) and tepe <= -60))) or
+                (-15 <= seviye <= -13 and sayi(tepe) and tepe <= -1))
+        if not guvenli:
+            t.update(durum="hata", hata="Ses düzeyi güvenli olarak doğrulanamadı. Videoyu yeniden işlet; bu sonuç önizlemeye alınmadı.")
+            return
     s = paket.get("surum") if isinstance(paket.get("surum"), dict) else {}
     mp4 = s.get("mp4")
     if not (isinstance(mp4, str) and mp4.endswith(".mp4") and depo.medya_yol(mp4)):
         t.update(durum="hata", hata="Bilgisayar sonucu bildirdi ama video sunucuya ulaşmadı; yeniden işlet.")
         return
+    # İşin anlık ayarları ve bilgisayarın sonucu, beklerken değişebilen taslaktan bağımsız.
+    istenen = istenen or {}
+    sec = paket.get("secim") or (istenen.get("secim") if mod == "yeniden" else None)
+    uygulanan = None
+    try:
+        bas, bit = float(sec["bas"]), float(sec["bit"])
+        if 0 <= bas < bit <= t["ham"]["sure"] + 0.5 and bit - bas <= KESIT_EN_COK + 0.75:
+            uygulanan = {"bas": round(bas, 3), "bit": round(bit, 3), "otomatik": mod == "ilk"}
+    except (KeyError, TypeError, ValueError, OverflowError):
+        pass
     if mod == "ilk":
-        sec = paket.get("secim") or {}
-        try:
-            bas, bit = float(sec["bas"]), float(sec["bit"])
-            if 0 <= bas < bit <= t["ham"]["sure"] + 0.5 and bit - bas <= KESIT_EN_COK + 0.75:
-                t["secim"] = {"bas": round(bas, 3), "bit": round(bit, 3), "otomatik": True}
-        except (KeyError, TypeError, ValueError):
-            pass
+        if uygulanan and t["secim"].get("otomatik"):
+            t["secim"] = uygulanan
         _ai_uygula(t, paket)
         if not t.get("altyazi_elle"):
             t["altyazi"] = [{"bas": float(a["bas"]), "bit": float(a["bit"]), "metin": str(a["metin"])[:UZUNLUK["altyazi"]]}
@@ -552,13 +663,22 @@ def _paket_uygula(depo: Depo, t: dict, mod: str, paket: dict) -> None:
         for k in ("stil", "efekt", "yerlesim"):
             if isinstance(paket.get(k), str) and paket[k] and not t.get(k):
                 t[k] = paket[k][:40]
+    # Sürüm, bilgisayarın gerçekten uyguladığı seçimi taşır (eski program "yazi" bildirmez = stilin ayarı).
+    ayar = {k: paket[k][:40] if isinstance(paket.get(k), str) else istenen.get(k, "")
+            for k in ("stil", "efekt", "yerlesim")}
+    metin = istenen.get("metin") or paket.get("metin") or {}
+    ayar.update(secim=uygulanan, yazi=paket.get("yazi") if isinstance(paket.get("yazi"), dict) else {},
+                kanca=metin.get("kanca", "") if isinstance(metin, dict) else "",
+                altyazi=paket.get("altyazi") or istenen.get("altyazi") or [])
     no = max([v["no"] for v in t["surumler"]] or [0]) + 1
     t["surumler"].append({"no": no, "mp4": mp4, "sha256": mp4[:64],
                           "poster": s.get("poster") if isinstance(s.get("poster"), str) and depo.medya_yol(s["poster"]) else None,
                           "sure": s.get("sure"), "genislik": s.get("genislik"), "yukseklik": s.get("yukseklik"),
-                          "zaman": _iso(), "ayar": {k: t.get(k) for k in ("secim", "stil", "efekt", "yerlesim")}})
+                          "zaman": _iso(), "ayar": ayar})
     t["etkin_surum"] = no
     t["durum"], t["hata"] = "duzenle", ""
+    if istenen.get("yazi") and "yazi" not in paket:
+        t["hata"] = ESKI_PC_YAZI
 
 
 def ilk_isleri_uzlastir(merkez, depo: Depo) -> int:
@@ -595,7 +715,8 @@ def uzlastir(merkez, depo: Depo) -> int:
                     t.update(durum="hata" if not t["surumler"] else "duzenle",
                              hata="Bilgisayarın hazırladığı paket sunucuya ulaşmadı; yeniden işlet.")
                 else:
-                    _paket_uygula(depo, t, ib.get("mod", "ilk"), paket)
+                    _paket_uygula(depo, t, ib.get("mod", "ilk"), paket,
+                                  (i.get("veri") or {}).get("ayar"))
             elif ib.get("mod") == "metin":
                 t["ai"] = dict(t.get("ai") or {}, durum="hata", son_deneme=time.time(),
                                neden=str(i.get("hata") or "Yapay zekâ metni alınamadı.")[:400])
@@ -749,9 +870,12 @@ async def api_taslak(request: Request):
     if ai_yeniden(m, d):
         await m.uyar()
     t = d.taslak(request.path_params["kimlik"])
-    if t is None:
+    if t is None or t.get("tekrar_kaynagi"):
         return JSONResponse({"durum": "red", "mesaj": "Taslak bulunamadı ya da kaydı eksik."}, 404)
-    return JSONResponse({"durum": t["durum"], "rev": Depo.rev(t), "pc_acik": m.ajan_acik(),
+    ajan = m.ajan_ozeti()
+    return JSONResponse({"durum": t["durum"], "rev": Depo.rev(t), "pc_acik": ajan["acik"],
+                         "islem": _islem_durumu(m, t), "sira": m.sira_ozeti(),
+                         "pc_notu": ajan["is_notu"] if ajan["acik"] else "Bağlantı bekleniyor.",
                          "etkin_surum": t["etkin_surum"], "hata": t.get("hata", "")})
 
 
@@ -765,18 +889,125 @@ def _efektler(p) -> list[dict]:
     return [{"id": "sade", "ad": "Sade", "aciklama": "Görüntüyü olduğu gibi bırakır.", "varsayilan": True}]
 
 
+def _kanal_varsayilan_stil(b: dict, kanal: str) -> str:
+    """Stil seçilmemiş taslağın basılacağı stil: kanalın varsayılanı, yoksa Komixi'ninki
+    (tools/kesit_uret._stil -> klip_stil.stil_bul ile aynı kural; sayfa ve önizleme yalnız bunu kullanır)."""
+    vs = b.get("varsayilan") if isinstance(b, dict) and isinstance(b.get("varsayilan"), dict) else {}
+    k = vs.get(kanal) or vs.get("komixi") or ""
+    return k if isinstance(k, str) else ""
+
+
+def _kokler(p) -> tuple:
+    return (getattr(p, "kok", None), Path(__file__).resolve().parents[1])
+
+
+def yazi_tipleri(p) -> tuple[list[dict], list[tuple[str, str]]]:
+    """Taslakta sunulan yazı tipleri (dosyası okunan ve Türkçe harfleri çizen) ve dışarıda kalanlar (nedenle)."""
+    try:
+        return font_kurallari.sunulan_yazi_tipleri(komixi_c._stil_belgesi(p), _kokler(p))
+    except Exception:  # noqa: BLE001 - stil belgesi okunamazsa sayfa düşmez; seçim yalnız stilin ayarı olur
+        return [], []
+
+
+# Taslak sayfasındaki hazır renkler (her biri #RRGGBB; "Özel" ile başka renk de seçilir).
+YAZI_RENKLER = (("#FFFFFF", "Beyaz"), ("#FFD400", "Sarı"), ("#FFD54A", "Altın"), ("#00E5FF", "Camgöbeği"),
+                ("#7CFF4F", "Yeşil"), ("#FF3B30", "Kırmızı"), ("#FF4FD8", "Pembe"), ("#0B0D17", "Gece mavisi"),
+                ("#000000", "Siyah"))
+YAZI_BOYUTLAR = {"kanca": (48, 56, 64, 72, 84), "altyazi": (40, 48, 56, 64, 72, 84, 96)}
+
+
+def yazi_formu(form, t: dict, tipler) -> tuple[dict, list[str]]:
+    """Formun yazi_* alanları -> (taslağın yazı seçimi, Türkçe hatalar). Alan yoksa seçim değişmez.
+    Renk seçimi "ozel" ise yanındaki renk kutusu (yazi_<grup>_<alan>_ozel) okunur."""
+    if not any(str(k).startswith("yazi_") for k in form):
+        return t.get("yazi") or {}, []
+    ham = {}
+    for grup, alanlar in stil_kurallari._YAZI_ALANLAR.items():
+        ham[grup] = {}
+        for alan in alanlar:
+            onceki = ((t.get("yazi") or {}).get(grup) or {}).get(alan)
+            v = str(form.get(f"yazi_{grup}_{alan}", onceki) or "").strip()
+            if v == "ozel":
+                v = str(form.get(f"yazi_{grup}_{alan}_ozel") or "").strip() or "ozel"
+            ham[grup][alan] = v
+    return stil_kurallari.yazi_coz(ham, tipler)
+
+
+def yazi_gorunumu(p, t: dict, tipler: list[dict]) -> dict:
+    """Taslak sayfasındaki 'yaklaşık görünüm' için stilin ayarları (renk, yazı tipi, boyut, kutu) ve seçim."""
+    b = komixi_c._stil_belgesi(p)
+    # Stil seçilmemişse üretici (tools/kesit_uret._stil) kanalın varsayılanını, o da yoksa komixi'ninkini kullanır.
+    vars_kim = _kanal_varsayilan_stil(b, t["hedef"]["kanal"])
+    kim = t.get("stil") or vars_kim
+    hepsi = [s for s in b.get("stiller") or [] if isinstance(s, dict)]
+    st = next((s for s in hepsi if s.get("kimlik") == kim), None) or (hepsi[0] if hepsi else {})
+
+    def ozet(st: dict) -> dict:
+        ac, ay = st.get("aciklama") or {}, st.get("altyazi") or {}
+        return {"kanca": {"yazi_tipi": ac.get("yazi_tipi", ""), "renk": ac.get("yazi_renk", "#FFFFFF"),
+                          "zemin_renk": ac.get("kutu_renk", "#000000"), "kutu": ac.get("kutu") == "dolu", "boyut": 64,
+                          "opaklik": int(ac.get("kutu_opaklik", 200))},
+                "altyazi": {"yazi_tipi": ay.get("yazi_tipi", ""), "renk": ay.get("renk", "#FFFFFF"),
+                            "vurgu_renk": ay.get("vurgu_renk", "#FFDF00"), "boyut": int(ay.get("boyut") or 56),
+                            "alt_pay": stil_kurallari.YAZI_ALT_PAY}}
+    # Önizleme formdaki "Yazı stili" seçimini canlı izler: kaydedilince video o stille hazırlanır.
+    return {"stil": ozet(st), "stiller": {s["kimlik"]: ozet(s) for s in hepsi if isinstance(s.get("kimlik"), str)},
+            "konum": stil_kurallari.YAZI_KONUM, "secim": t.get("yazi") or {},
+            "tipler": {x["kimlik"]: f"/kesit/yazi-tipi/{x['kimlik']}" for x in tipler},
+            "stil_kimlik": kim or "", "varsayilan_kimlik": vars_kim or "",
+            "uyarilar": stil_kurallari.okunurluk(st, t.get("yazi") or {}) if st else [],
+            "okunur": stil_kurallari.okunurluk_kurali(), "kare": _onizleme_karesi(t)}
+
+
+def _onizleme_karesi(t: dict) -> dict | None:
+    """Yaklaşık görünümün arkası için son videodan bir an: kanca kartı bittikten sonra, mümkünse altyazısız.
+    Yeni iş yok: tarayıcı aynı adresteki videonun o anını gösterir (yoksa gri geçiş kalır)."""
+    s = next((s for s in t.get("surumler") or [] if s.get("no") == t.get("etkin_surum")), None)
+    if not s or not s.get("mp4"):
+        return None
+    sure = float(s.get("sure") or 0)
+    if sure <= 0:
+        return None
+    dolu = sorted((float(a.get("bas") or 0), float(a.get("bit") or 0)) for a in t.get("altyazi") or [] if isinstance(a, dict))
+    an = min(4.0, sure / 2)                    # kanca kartı 3,5 sn'de kalkar (tools/kesit_uret.KANCA_SN)
+    for bas, bit in dolu:
+        if bas <= an < bit:
+            an = bit + 0.05
+    if an >= sure:
+        an = min(4.0, sure / 2)
+    return {"mp4": s["mp4"], "an": round(an, 2)}
+
+
 def _stiller(p, kanal: str = "komixi") -> list[dict]:
-    """Yazı stilleri; `varsayilan` kanalın varsayılanı (bilgisayar boş stili bununla basar, yoksa Komixi'ninki)."""
+    """Yazı stilleri (kimlik, görünen ad); `varsayilan` kanalın varsayılanı (bilgisayar boş stili bununla basar)."""
     for kok in (getattr(p, "kok", None), Path(__file__).resolve().parents[1]):
         if kok is None:
             continue
         b = _oku(Path(kok) / "otomasyon" / "stiller.json", {})
         if b.get("stiller"):
-            vs = b.get("varsayilan") if isinstance(b.get("varsayilan"), dict) else {}
-            vars_ = vs.get(kanal) or vs.get("komixi") or ""
+            vars_ = _kanal_varsayilan_stil(b, kanal)
             return [{"kimlik": s["kimlik"], "ad": str(s.get("ad") or s["kimlik"]), "varsayilan": s["kimlik"] == vars_}
                     for s in b["stiller"] if isinstance(s, dict) and isinstance(s.get("kimlik"), str)]
     return []
+
+
+def _islem_durumu(m, t):
+    """Yalnız bu taslağın geçerli işine ait bekleme bildirimi."""
+    if t["durum"] != "isleniyor":
+        return {"ad": DURUM_AD.get(t["durum"], (t["durum"], "notr"))[0],
+                "sinif": DURUM_AD.get(t["durum"], ("", "notr"))[1],
+                "not": t.get("hata") or "Bilgisayardaki işlem tamamlandı."}
+    if not m.ajan_acik():
+        return {"ad": "Bağlantı bekleniyor", "not": "Bilgisayar bağlantısı kesildi. İşin son durumu bağlantı kurulunca doğrulanacak."}
+    i = m.is_bul((t.get("is") or {}).get("id", ""))
+    if not i or i["tur"] != "kesit_isle" or i["veri"].get("taslak") != t["id"] or i["durum"] != "calisiyor":
+        return {"ad": "Sırada", "not": "Video bilgisayarda işlem sırasını bekliyor."}
+    bekleme = komixi_c._bekleme_metni(i)
+    if bekleme:
+        return {"ad": "Sırada", "not": bekleme, "bekleme": True}
+    if not i.get("bekleme_biliniyor"):
+        return {"ad": "Bilgisayara iletildi", "not": "İş bilgisayara iletildi; bekleme veya çalışma durumu henüz doğrulanmadı."}
+    return {"ad": DURUM_AD["isleniyor"][0], "not": "Bilgisayar videoyu hazırlıyor."}
 
 
 async def liste(request: Request):
@@ -785,26 +1016,33 @@ async def liste(request: Request):
     uzlastir(m, d)
     if ai_yeniden(m, d):
         await m.uyar()
-    return A.sayfa(request, "kesit.html", {"aktif": "kesit", "taslaklar": d.taslaklar(), "KANALLAR": KANALLAR,
+    taslaklar = d.taslaklar()
+    islemler = {t["id"]: _islem_durumu(m, t) for t in taslaklar}
+    return A.sayfa(request, "kesit.html", {"aktif": "kesit", "taslaklar": taslaklar, "islemler": islemler, "KANALLAR": KANALLAR,
+                                           "okunamayan": d.okunamayanlar(),
                                            "KANAL_AD": KANAL_AD, "PLATFORM_AD": PLATFORM_AD, "DURUM_AD": DURUM_AD,
                                            "ajan": m.ajan_ozeti(), "sira_ozet": m.sira_ozeti(),
                                            "kullanim": m.kullanim(), "azami_mb": AZAMI_BAYT // 2**20})
 
 
-def _taslak_sayfasi(request: Request, t: dict, hatalar=None, durum=200, mesaj=""):
+def _taslak_sayfasi(request: Request, t: dict, hatalar=None, durum=200, mesaj="", *, kayit=None, degisen=""):
     from . import app as A
     d, m = depo(request.app), _merkez(request.app)
     p = request.app.state.panel
     etkin = next((s for s in t["surumler"] if s["no"] == t["etkin_surum"]), None)
-    is_ = m.is_bul((t.get("is") or {}).get("id", "")) if t.get("is") else None
+    tipler, _ = yazi_tipleri(p)
     return A.sayfa(request, "kesit_taslak.html", {
-        "aktif": "kesit", "t": t, "rev": Depo.rev(t), "etkin": etkin, "hatalar": hatalar or [], "is_": is_,
+        "yazi_tipleri": tipler, "yazi_gorunum": yazi_gorunumu(p, t, tipler), "YAZI_RENKLER": YAZI_RENKLER,
+        "YAZI_BOYUTLAR": YAZI_BOYUTLAR, "yazi": t.get("yazi") or {},
+        "aktif": "kesit", "t": t, "rev": Depo.rev(kayit or t), "etkin": etkin, "hatalar": hatalar or [],
+        "islem": _islem_durumu(m, t), "cakisma": durum == 409 and kayit is not None, "degisen": degisen,
         "mesaj": mesaj or request.query_params.get("mesaj", "")[:200], "efektler": _efektler(p),
         "stiller": _stiller(p, t["hedef"]["kanal"]), "YERLESIM": YERLESIM, "KANAL_AD": KANAL_AD,
         "PLATFORM_AD": PLATFORM_AD,
         "KANALLAR": KANALLAR, "DURUM_AD": DURUM_AD, "ajan": m.ajan_ozeti(), "sira_ozet": m.sira_ozeti(),
         "kullanim": m.kullanim(), "EN_COK": KESIT_EN_COK, "pay": paylasim_durumu(p, t["id"]),
-        "paylas_engel": paylasim_engeli(p, t), "simdi_tr": datetime.now(TR).strftime("%Y-%m-%dT%H:%M")}, durum)
+        "paylas_engel": "Önce değişikliklerini kaydet." if kayit else paylasim_engeli(p, t),
+        "simdi_tr": datetime.now(TR).strftime("%Y-%m-%dT%H:%M")}, durum)
 
 
 async def taslak_sayfasi(request: Request):
@@ -872,7 +1110,7 @@ def form_coz(form: dict, t: dict, stil_kimlikleri, efekt_kimlikleri) -> tuple[di
                              ("yerlesim", tuple(YERLESIM), "Yerleşim")):
         if alan in form:
             v = str(form[alan]).strip()
-            if izinli and v not in izinli:
+            if izinli and v not in izinli and not (alan == "stil" and v == ""):   # "": üreticinin varsayılanı
                 h.append(f"{ad} geçersiz.")
             else:
                 y[alan] = v
@@ -896,15 +1134,33 @@ async def taslak_islem(request: Request):
         t = d.taslak(kimlik)
         if t is None:
             return A.sayfa(request, "hata.html", {"baslik": "Taslak bulunamadı", "mesaj": "Bu taslak yok."}, 404)
-        if form.get("rev") != Depo.rev(t):
-            return _taslak_sayfasi(request, t, ["Bu sayfa eski: taslak sen bakarken değişti. Yeni hâline bak, "
-                                                "değişikliğini yeniden yap."], 409)
+        if t.get("tekrar_kaynagi"):
+            return A.sayfa(request, "hata.html", {"baslik": "Teslim kaydı", "mesaj": "Onaylanan yeniden paylaşım kaydı değiştirilemez."}, 409)
         islem = form.get("islem")
+        cakisma = form.get("rev") != Depo.rev(t) or ("cakisma" in form and not form.get("inceledim"))
+        if cakisma and islem not in ("kaydet", "isle"):
+            return _taslak_sayfasi(request, t, ["Taslak değişti. Güncel sürümü kontrol et."], 409)
         if islem in ("kaydet", "isle"):
+            degisen = str(form.get("degisen", ""))
+            if cakisma and "degisen" in form:
+                # Dokunulmayan alanlar (ör. yeni gelen yapay zekâ metni) son kayıttan gelsin.
+                adlar = set(degisen.split(","))
+                if adlar & {"bas", "bit"}:
+                    adlar.update(("bas", "bit"))
+                if any(k.startswith("platform_") for k in adlar):
+                    adlar.update(k for k in form if k.startswith("platform_"))
+                for k in tuple(adlar):
+                    if k.startswith("yazi_"):
+                        adlar.update((k.removesuffix("_ozel"), k + "_ozel"))
+                form = {k: v for k, v in form.items() if k in adlar}
             y, h = form_coz(form, t, tuple(s["kimlik"] for s in _stiller(p)),
                             tuple(e["id"] for e in _efektler(p)))
-            if h:
-                return _taslak_sayfasi(request, t, h, 400)
+            yazi, yh = yazi_formu(form, t, [x["kimlik"] for x in yazi_tipleri(p)[0]])
+            y["yazi"] = yazi
+            if cakisma:
+                h.insert(0, "Taslak değişti. Düzenlemelerin aşağıdaki formda. Güncel kaydı kontrol edip tekrar kaydet.")
+            if h or yh:
+                return _taslak_sayfasi(request, y, h + yh, 409 if cakisma else 400, kayit=t, degisen=degisen)
             d.kaydet(y)
             if islem == "isle":
                 is_kur(m, d, y, "yeniden", _kim(request))
@@ -923,6 +1179,9 @@ async def taslak_islem(request: Request):
             for k in ("secim", "stil", "efekt", "yerlesim"):
                 if (s.get("ayar") or {}).get(k) is not None:
                     t[k] = s["ayar"][k]
+            t["yazi"] = (s.get("ayar") or {}).get("yazi") or {}      # eski sürüm: stilin ayarı
+            if t.get("hata") == ESKI_PC_YAZI:
+                t["hata"] = ""
             d.kaydet(t)
             mesaj = f"{no}. sürüme dönüldü."
         else:
@@ -948,8 +1207,10 @@ def oge_adi(kimlik: str) -> str:
 
 def paylasim_metni(t: dict) -> dict:
     m = t.get("metin") or {}
-    return {"baslik": str(m.get("baslik") or ""), "aciklama": str(m.get("aciklama") or ""),
-            "etiketler": [str(e) for e in m.get("etiketler") or []]}
+    if paylasim_hedefi(t)["platformlar"] == ["instagram"]:
+        return {"baslik": "", "aciklama": m.get("aciklama", ""), "etiketler": []}
+    return {"baslik": m.get("baslik", ""), "aciklama": m.get("aciklama", ""),
+            "etiketler": m.get("etiketler", [])}
 
 
 def paylasim_hedefi(t: dict) -> dict:
@@ -1025,7 +1286,7 @@ def paylasim_durumu(p, kimlik: str) -> dict | None:
         if s.get("durum") in komixi_c.PAYLASIM_BITTI:
             durum, bitti = s["durum"], True
         elif ip:
-            durum, bitti = "iptal_istendi", True
+            durum, bitti = "iptal_istendi", False
         elif son and son > an:
             durum, bitti = (s.get("durum") or "bekliyor"), False
         else:
@@ -1051,8 +1312,23 @@ def _ortak_hedef_engeli(p, t):
     from . import dogrula, yazma
     h = paylasim_hedefi(t)
     ham = t["ham"]["sha256"]
-    diger = {oge_adi(x["id"]) for x in depo(p).taslaklar()
+    d = depo(p)
+    diger = {oge_adi(x["id"]) for x in d.taslaklar()
              if x["id"] != t["id"] and x["ham"]["sha256"] == ham and x["hedef"]["kanal"] == h["kanal"]}
+    # Okunamayan taslak, başka bir video ya da kanal olduğu okunabildiği sürece aynı video sayılır; defter ve
+    # komutlar onun adına bir gönderi gösteriyorsa bu hedef dolu kalır.
+    for kimlik in d.okunamayanlar():
+        if kimlik == t["id"] or not KIMLIK.fullmatch(kimlik):
+            continue
+        b = _oku(d.kok / "taslak" / f"{kimlik}.json", {})
+        b = b if isinstance(b, dict) else {}
+        bham = b.get("ham") if isinstance(b.get("ham"), dict) else {}
+        bhedef = b.get("hedef") if isinstance(b.get("hedef"), dict) else {}
+        if isinstance(bham.get("sha256"), str) and bham["sha256"] != ham:
+            continue
+        if isinstance(bhedef.get("kanal"), str) and bhedef["kanal"] != h["kanal"]:
+            continue
+        diger.add(oge_adi(kimlik))
     if not diger:
         return None
     dolu = set()
@@ -1066,22 +1342,42 @@ def _ortak_hedef_engeli(p, t):
         for r in p.denetim.liste(dosya=dogrula.KOMUT):
             if r["durum"] in ("tamam", "bekliyor") and isinstance(r["yamalar"], dict):
                 komutlar.append(r["yamalar"])
+    # Only a confirmed non-publication releases the destination. A cancellation request is insufficient.
     iptaller = {k.get("hedef") for k in komutlar if k.get("tur") == "komixi_iptal"}
     sonuclar = yazma.komut_sonuclari(p)
-    an = datetime.now(timezone.utc)
+    iptal_bekleyen = set()
     for k in komutlar:
         if k.get("tur") != "kesit_paylas" or k.get("oge") not in diger or k.get("kanal") != h["kanal"]:
             continue
-        durum = (sonuclar.get(k["id"]) or {}).get("durum")
-        son = dogrula.zaman(k.get("son"))
-        if durum == "tamam" or (durum not in komixi_c.PAYLASIM_BITTI and k["id"] not in iptaller
-                                and (durum or not son or son > an)):
-            dolu.update(k["platformlar"])
+        s = sonuclar.get(k["id"])
+        durum = s.get("durum") if isinstance(s, dict) else ("okunamadi" if s is not None else None)
+        sonuc = s if isinstance(s, dict) else {}
+        kilitli = {a for a in k["platformlar"] if (sonuc.get("hedefler") or {}).get(a, durum)
+                   not in ("iptal", "suresi_doldu", "gonderilmedi")}
+        if kilitli:
+            dolu.update(kilitli)
+            if durum != "tamam" and k["id"] in iptaller:
+                iptal_bekleyen.update(kilitli)
     for platform in h["platformlar"]:
+        if platform in iptal_bekleyen:
+            return (f"{PLATFORM_AD[platform]}: aynı videonun diğer taslaktaki paylaşımı için iptal istendi ama yayın "
+                    "akışı iptali henüz doğrulamadı; yükleme başlamış olabilir. Diğer taslakta sonuç 'Paylaşım iptal "
+                    "edildi' olunca bu hedef açılır; sonuç belirsiz kalırsa önce YouTube/Instagram hesabını kontrol et.")
         if platform in dolu:
             return (f"{PLATFORM_AD[platform]} için aynı video başka taslakta paylaşılmış, sırada veya sonucu belirsiz. "
                     "Bu hedefi kaldırıp kaydet ya da diğer taslağı kontrol et.")
     return None
+
+
+def yazi_bayat(t: dict) -> bool:
+    """Etkin önizlemeyle taslağın videoya işlenen alanlarını karşılaştır."""
+    a = (etkin_surum(t) or {}).get("ayar") or {}
+    if "secim" in a and any((a["secim"] or {}).get(k) != t["secim"][k] for k in ("bas", "bit")):
+        return True
+    return ((t.get("yazi") or {}) != (a.get("yazi") or {})
+            or any(k in a and a[k] != t.get(k) for k in ("stil", "yerlesim", "altyazi"))
+            or ("efekt" in a and (a["efekt"] or "nabiz") != (t.get("efekt") or "nabiz"))
+            or ("kanca" in a and a["kanca"] != t["metin"]["kanca"]))
 
 
 def paylasim_engeli(p, t: dict) -> str | None:
@@ -1091,17 +1387,22 @@ def paylasim_engeli(p, t: dict) -> str | None:
     s = etkin_surum(t)
     if not s or not OZET.match(str(s.get("sha256") or "")) or not MEDYA_AD.match(str(s.get("mp4") or "")):
         return "Önce bilgisayarın bir sürüm hazırlaması gerekir; paylaşılacak sürüm yok."
+    if yazi_bayat(t):
+        return "Önizleme güncel değil. Kesim, yazı veya görünüm ayarlarını videoya uygulamak için Yeniden işlet'e bas."
     m = paylasim_metni(t)
-    if not m["baslik"].strip():
-        return "Başlık boş: önce başlığı yazıp Kaydet'e bas."
-    if len(m["baslik"]) > UZUNLUK["baslik"] or "\n" in m["baslik"] or len(m["aciklama"]) > UZUNLUK["aciklama"]:
-        return "Başlık ya da açıklama sınırı aşıyor; düzeltip Kaydet'e bas."
+    from .dogrula import kesit_metin_hatalari
+    hatalar = kesit_metin_hatalari(m, paylasim_hedefi(t)["platformlar"])
+    if hatalar:
+        return hatalar[0]
     pay = paylasim_durumu(p, t["id"])
     if pay and not pay["bitti"]:
         return "Bu taslak için zaten bekleyen bir paylaşım komutu var."
-    if pay and pay["durum"] == "tamam" and not pay.get("iptal"):
-        return "Bu taslak zaten paylaşıldı; aynı video ikinci kez gönderilmez."
-    return _ortak_hedef_engeli(p, t)
+    engel = _ortak_hedef_engeli(p, t)
+    if engel:
+        return engel
+    k = dict(paylasim_hedefi(t), tur="kesit_paylas", oge=oge_adi(t["id"]),
+             video_sha256=s["sha256"], ham_sha256=t["ham"]["sha256"])
+    return komixi_c.yayin_engeli(p, k, dondur=True)
 
 
 def _taslak_geri(kimlik: str) -> str:
@@ -1134,7 +1435,10 @@ async def paylas(request: Request):
     komut = {"id": secrets.token_hex(16), "tur": "kesit_paylas", "oge": oge_adi(kimlik), "dil": "tr",
              "ad": "youtube" if "youtube" in platformlar else "instagram_reel", "kanal": hedef["kanal"],
              "platformlar": platformlar, "kip": kip, "metin": metin, "metin_ozeti": komixi_c.metin_ozeti(metin),
-             "video_sha256": s["sha256"], "surum_no": int(s["no"])}
+             "video_sha256": s["sha256"], "surum_no": int(s["no"]), "ham_sha256": t["ham"]["sha256"]}
+    engel = komixi_c.yayin_engeli(p, komut, dondur=True)
+    if engel:
+        return yazma._yonlendir(geri, {"mesaj": engel})
     if s.get("poster") and re.fullmatch(r"[0-9a-f]{64}\.jpg", str(s["poster"])):
         komut["poster"] = s["poster"]
     zaman = None
@@ -1148,10 +1452,14 @@ async def paylas(request: Request):
             return yazma._yonlendir(geri, {"mesaj": "Zaman en erken 10 dakika, en geç 6 gün sonrası olabilir."})
         komut["zaman"] = zaman.astimezone(timezone.utc).isoformat(timespec="seconds")
     hedef_ad = f"{KANAL_AD[hedef['kanal']]}: " + " ve ".join(PLATFORM_AD[x] for x in platformlar) + " (herkese açık)"
-    satirlar = [{"ad": "Başlık", "eski": "", "yeni": metin["baslik"]},
-                {"ad": "Açıklama", "eski": "", "yeni": (metin["aciklama"] or "(boş)")[:600]},
-                {"ad": "Etiketler", "eski": "", "yeni": " ".join(metin["etiketler"]) or "(yok)"},
-                {"ad": "Video", "eski": "", "yeni": f"{s['no']}. sürüm · {s.get('genislik')}×{s.get('yukseklik')} · "
+    satirlar = []
+    if "youtube" in platformlar:
+        satirlar.extend([{"ad": "Başlık", "eski": "", "yeni": metin["baslik"]},
+                         {"ad": "Açıklama", "eski": "", "yeni": metin["aciklama"] or "(boş)"},
+                         {"ad": "Etiketler", "eski": "", "yeni": ", ".join(metin["etiketler"]) or "(yok)"}])
+    if "instagram" in platformlar:
+        satirlar.append({"ad": "Instagram açıklaması", "eski": "", "yeni": metin["aciklama"] or "(boş)"})
+    satirlar += [{"ad": "Video", "eski": "", "yeni": f"{s['no']}. sürüm · {s.get('genislik')}×{s.get('yukseklik')} · "
                                                      f"{float(s.get('sure') or 0):.1f} sn"},
                 {"ad": "Hedef", "eski": "", "yeni": hedef_ad}]
     if zaman is not None:
@@ -1190,7 +1498,7 @@ def onay_al(p, komut: dict) -> str | None:
                 or paylasim_hedefi(t) != {"kanal": komut.get("kanal"), "platformlar": komut.get("platformlar")}:
             return ("Video sürümü ya da yazısı önizlemeden sonra değişti; hiçbir şey paylaşılmadı. Yeni hâlini görüp "
                     "yeniden Paylaş'a bas.")
-        engel = paylasim_engeli(p, t)
+        engel = paylasim_engeli(p, t) or komixi_c.yayin_engeli(p, komut)
         if engel:
             return engel
         anahtar = (d.kok, t["ham"]["sha256"], komut["kanal"])
@@ -1214,8 +1522,17 @@ def _hazirlik_isi_ac(p, komut: dict, kim: str) -> dict | None:
     s = next((x for x in t.get("surumler") or [] if x.get("sha256") == komut.get("video_sha256")), None)
     if s is None:
         return None
-    veri = {"oge": "kesit:" + kimlik, "taslak": kimlik, "komut": komut["id"], "mp4": s["mp4"],
-            "video_sha256": komut["video_sha256"], "poster": komut.get("poster")}
+    if t.get("medya_turu") == "gorsel":
+        from . import tekrar, dogrula
+        try:
+            tekrar.teslim_gorseli(p, komut["id"])
+        except dogrula.Hata:
+            return None
+        veri = {"oge": "kesit:" + kimlik, "taslak": kimlik, "komut": komut["id"],
+                "ad": komut["ad"], "gorseller": komut["gorseller"], "video_sha256": komut["video_sha256"]}
+    else:
+        veri = {"oge": "kesit:" + kimlik, "taslak": kimlik, "komut": komut["id"], "mp4": s["mp4"],
+                "video_sha256": komut["video_sha256"], "poster": komut.get("poster")}
     return p.komixi.is_ekle("kesit_hazirla", veri, kim, anahtar=f"kesit_hazirla:{komut['id']}")
 
 
@@ -1284,12 +1601,12 @@ async def paylasim_iptal(request: Request):
     return yazma._yonlendir(geri, await _iptal_yaz(request, m, kimlik, pay["komut"]))
 
 
-async def _iptal_yaz(request: Request, m, kimlik: str, hk: dict) -> dict:
+async def _iptal_yaz(request: Request, m, kimlik: str, hk: dict, *, iptal_komutu: dict | None = None) -> dict:
     """Bekleyen kesit_paylas için kuyruğa komixi_iptal yazar; yazılınca bilgisayarın hazırlık işini düşürür."""
     from . import dogrula, yazma
     from starlette.concurrency import run_in_threadpool
     an = datetime.now(timezone.utc)
-    komut = {"id": secrets.token_hex(16), "tur": "komixi_iptal", "oge": oge_adi(kimlik), "dil": "tr",
+    komut = iptal_komutu if iptal_komutu is not None else {"id": secrets.token_hex(16), "tur": "komixi_iptal", "oge": oge_adi(kimlik), "dil": "tr",
              "ad": "youtube", "hedef": hk["id"], "olusturma": dogrula.iso(an),
              "son": dogrula.iso(an + timedelta(days=3)), "kim": yazma._kim(request)}
     sonuc = await yazma._yaz(request, dosya=dogrula.KOMUT, eylem="komixi_iptal", ozet=f"Kesit paylaşım iptali: {kimlik}",
@@ -1303,16 +1620,16 @@ async def _onay_bayatsa_iptal(request: Request, p, m, t: dict, yeniden: bool) ->
     """Onaydan sonra taslak değiştiyse onay geçersizdir: bekleyen paylaşım iptal edilir. Dönen metin mesaja eklenir."""
     from starlette.concurrency import run_in_threadpool
     pay = await run_in_threadpool(paylasim_durumu, p, t["id"])
-    if not pay or pay["bitti"]:
+    if not pay or pay["bitti"] or pay["iptal"]:
         return ""
     hk, s = pay["komut"], etkin_surum(t) or {}
-    if not yeniden and hk.get("metin_ozeti") == komixi_c.metin_ozeti(paylasim_metni(t)) \
+    if not yeniden and not yazi_bayat(t) and hk.get("metin_ozeti") == komixi_c.metin_ozeti(paylasim_metni(t)) \
             and hk.get("video_sha256") == s.get("sha256") \
             and paylasim_hedefi(t) == {"kanal": hk.get("kanal"), "platformlar": hk.get("platformlar")}:
         return ""
     sonuc = await _iptal_yaz(request, m, t["id"], hk)
     if sonuc.get("durum") in ("tamam", "bekliyor"):
-        return " Bekleyen paylaşım iptal edildi; yeni hâlini paylaşmak için yeniden Paylaş'a bas."
+        return " Bekleyen paylaşım için iptal istendi. Yayın sonucunu bekle."
     return " Bekleyen paylaşım iptal edilemedi; taslak sayfasındaki Paylaşımı iptal et düğmesini kullan."
 
 
@@ -1347,7 +1664,7 @@ def _dosya_yaniti(yol: Path, request: Request, tur: str, gizli: bool = True) -> 
 async def medya(request: Request):
     ad = request.path_params["ad"]
     yol = depo(request.app).medya_yol(ad)
-    if yol is None or ad.endswith(".json"):
+    if yol is None or ad.endswith(".json") or (depo(request.app).kok / "gorsel-onay" / ad).exists():
         return Response("Bulunamadı", 404, media_type="text/plain; charset=utf-8")
     return _dosya_yaniti(yol, request, ICERIK[ad.rsplit(".", 1)[1]])
 
@@ -1355,6 +1672,46 @@ async def medya(request: Request):
 # ---------------------------------------------------------------- ajan uçları (Bearer)
 def _ajan_yetkili(request: Request) -> bool:
     return _merkez(request.app).anahtar_dogru(request.headers.get("authorization"))
+
+
+async def yayin_metni(request: Request):
+    """Read-only, command-scoped text access. Never accept the PC agent token here."""
+    from . import dogrula as dg
+    token = os.getenv("PANEL_YAYIN_OKUMA", "")
+    auth = request.headers.get("authorization", "")
+    if len(token) < 32 or not secrets.compare_digest(auth.encode(), ("Bearer " + token).encode()):
+        return JSONResponse({"hata": "yetkisiz"}, 401)
+    p = request.app.state.panel
+    kid = request.path_params["komut"]
+    try:
+        q = dg.yayin_belge(p.kok, dg.KOMUT, {"komutlar": []})["komutlar"]
+        results = dg.yayin_belge(p.kok, dg.SONUC, {"sonuclar": {}})["sonuclar"]
+        ledger = dg.yayin_belge(p.kok, dg.DEFTER)
+        if (not isinstance(q, list) or not all(isinstance(x, dict) for x in q)
+                or not isinstance(results, dict) or not all(isinstance(x, dict) for x in ledger.values())):
+            raise ValueError()
+        if kid == "hazir":
+            digest = dg.yayin_hedef_ozeti(dg.yayin_belge(p.kok, dg.AYAR))
+            from . import tekrar
+            return JSONResponse({"surum": 1, "hedef_ozeti": digest, **({"ig_gorsel_v1": True} if tekrar.gorsel_acik() else {})})
+    except (dg.Hata, ValueError, TypeError, KeyError, AttributeError):
+        return JSONResponse({"hata": "hazır değil"}, 503)
+    k = next((x for x in q if x.get("id") == kid and x.get("tur") == "kesit_paylas"), None)
+    if k and k.get("ad") in dg.IG_GORSEL_ADLARI:
+        from . import tekrar
+        try:
+            return JSONResponse(tekrar.teslim_gorseli(p, kid))
+        except (dg.Hata, OSError, ValueError, TypeError, KeyError):
+            return JSONResponse({"hata": "bulunamadı"}, 404)
+    if (k and dg.zaman(k["son"]) > dg.simdi() and not any(x.get("hedef") == kid for x in q)
+            and kid not in results):
+        kimlik = k["oge"][len("kesit-"):]
+        t = depo(p).taslak(kimlik) if KIMLIK.fullmatch(kimlik) else None
+        if t and (etkin_surum(t) or {}).get("sha256") == k["video_sha256"]:
+            metin = paylasim_metni(t)
+            if dg._metin_ozeti(metin) == k["metin_ozeti"]:
+                return JSONResponse(metin)  # Panel middleware enforces no-store.
+    return JSONResponse({"hata": "bulunamadı"}, 404)
 
 
 async def ajan_ham(request: Request):
@@ -1367,6 +1724,19 @@ async def ajan_ham(request: Request):
     if not yol.is_file():
         return JSONResponse({"hata": "ham dosya yok"}, 404)
     return _dosya_yaniti(yol, request, "application/octet-stream", gizli=False)
+
+
+async def ajan_yayin_gorsel(request: Request):
+    if not _ajan_yetkili(request):
+        return JSONResponse({"hata": "yetkisiz"}, 401)
+    from . import tekrar, dogrula as dg
+    from starlette.concurrency import run_in_threadpool
+    try:
+        govde = await run_in_threadpool(tekrar.teslim_gorseli, request.app.state.panel,
+                                       request.path_params["komut"], request.path_params["sha256"])
+        return Response(govde, media_type="image/jpeg", headers={"cache-control": "private, no-store"})
+    except (dg.Hata, OSError, ValueError, TypeError, KeyError):
+        return JSONResponse({"hata": "bulunamadı"}, 404)
 
 
 async def ajan_medya_koy(request: Request):
@@ -1403,9 +1773,23 @@ async def ajan_medya_al(request: Request):
         return JSONResponse({"hata": "yetkisiz"}, 401)
     ad = request.path_params["ad"]
     yol = depo(request.app).medya_yol(ad)
-    if yol is None:
+    if yol is None or (depo(request.app).kok / "gorsel-onay" / ad).exists():
         return JSONResponse({"hata": "yok"}, 404)
     return _dosya_yaniti(yol, request, ICERIK[ad.rsplit(".", 1)[1]], gizli=False)
+
+
+async def yazi_tipi(request: Request):
+    """Taslak sayfasındaki önizleme için yazı tipi dosyası: yalnız sunulan (Türkçe harfleri çizen) tipler."""
+    from starlette.concurrency import run_in_threadpool
+    tipler, _ = await run_in_threadpool(yazi_tipleri, request.app.state.panel)
+    x = next((x for x in tipler if x["kimlik"] == request.path_params["kimlik"]), None)
+    if x is None:
+        return Response("Yazı tipi yok.", 404, media_type="text/plain; charset=utf-8")
+    uz = Path(x["yol"]).suffix.lower()
+    yanit = _dosya_yaniti(Path(x["yol"]), request, {".otf": "font/otf", ".woff2": "font/woff2",
+                                                     ".woff": "font/woff"}.get(uz, "font/ttf"))
+    yanit.headers["cache-control"] = "private, max-age=3600"
+    return yanit
 
 
 def rotalar(girisli) -> list:
@@ -1413,6 +1797,7 @@ def rotalar(girisli) -> list:
     return [
         Route("/kesit", girisli()(liste)),
         Route("/kesit/medya/{ad}", girisli()(medya)),
+        Route("/kesit/yazi-tipi/{kimlik}", girisli()(yazi_tipi)),
         Route("/kesit/{kimlik}", girisli()(taslak_sayfasi)),
         Route("/kesit/{kimlik}/islem", girisli()(taslak_islem), methods=["POST"]),
         Route("/kesit/{kimlik}/paylas", girisli()(paylas), methods=["POST"]),
@@ -1422,6 +1807,8 @@ def rotalar(girisli) -> list:
         Route("/api/kesit/yukleme/{kimlik}/{no:int}", girisli(api=True)(api_parca), methods=["PUT"]),
         Route("/api/kesit/yukleme/{kimlik}/bitir", girisli(api=True)(api_bitir), methods=["POST"]),
         Route("/api/kesit/{kimlik}", girisli(api=True)(api_taslak)),
+        Route("/ajan/kesit/yayin/{komut}", yayin_metni),
+        Route("/ajan/kesit/yayin-gorsel/{komut}/{sha256}.jpg", ajan_yayin_gorsel),
         Route("/ajan/kesit/{kimlik}/ham", ajan_ham),
         Route("/ajan/kesit/medya/{ad}", ajan_medya_koy, methods=["PUT"]),
         Route("/ajan/kesit/medya/{ad}", ajan_medya_al),

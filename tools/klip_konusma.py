@@ -282,7 +282,7 @@ def dok_worker(ses, model, cihaz, hedef):
         watcher.join(timeout=6)
 
 
-def dok_calistir(ses, model, cihaz, hedef, yedek=True, kucuk='small'):
+def dok_calistir(ses, model, cihaz, hedef, yedek=True, kucuk='small', nokta=None):
     gpu = cihaz == 'cuda' or (cihaz == 'auto' and gpu_bellek() is not None)
     yollar = [(model if gpu or cihaz == 'cpu' else kucuk, 'cuda' if gpu else 'cpu')]
     if yedek:
@@ -299,14 +299,22 @@ def dok_calistir(ses, model, cihaz, hedef, yedek=True, kucuk='small'):
             value['geri_dusme'] = errors
             return value
         errors.append(f'{m}/{c}: ' + r.stderr.decode('utf-8', 'replace')[-600:])
+        if nokta is not None:
+            nokta()  # subprocess.run döndü: Whisper süreci ve modeli artık yaşamıyor
     raise RuntimeError(' / '.join(errors))
 
 
-def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir=ses_al):
+def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir=ses_al, nokta=None):
     """Sabit zaman ızgarası: örtüşen adaylar aynı parçayı ikinci kez dökmez.
     15 sn bağlam indirilir; yalnız parça çekirdeğindeki sözcükler saklanır.
     Her başarılı parça ayrı atomik JSON: kesintiden sonra tamamlananlar atlanır.
+    Her yeni parçadan önce güvenli nokta (`nokta`, varsayılan klip_kilit.devir_noktasi(dizin)): panelde bekleyen kesit
+    varsa günlük tur burada yol verir; model parça başına ayrı alt süreçte yüklendiğinden ekran kartı o an boştur.
     """
+    if nokta is None:
+        import klip_kilit
+        nokta = klip_kilit.devir_noktasi(
+            pathlib.Path(dizin), gunluk=lambda m: print(f'  {m}', file=sys.stderr, flush=True)).nokta
     cfg = {**AYAR, **ayar}
     step = int(cfg['konusma_parca_sn'])
     if step < 30:
@@ -319,6 +327,7 @@ def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir
     chunks = set()
     for a, b in araliklar:
         chunks.update(range(max(0, int(a // step)), math.ceil(min(b, vod['sure_sn']) / step)))
+    nokta()
     url, bw = ucuz_hls(vod['kaynak'], http)
     bolumler = hls_bolumleri(url, http(url))
     all_words, measurements = [], []
@@ -337,16 +346,19 @@ def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir
         if value is not None:
             measurements.append({**value['olcum'], 'onbellek': True, 'parca_yolu': str(path)})
         else:
+            nokta()
             key = [SURUM, vod['t0_epoch'], a, b] + (['pdt2'] if pdt else [])
             audio = folder / 'ses' / f'{imza(key)}.wav'
             dl = indir(ff, {'url': url, 'bolumler': bolumler} if bolumler else url, a, b, audio)
+            nokta()  # indirme sırasında gelen istek, Whisper yüklenmeden alınır
             worker = path.with_suffix('.worker.json')
             if worker.exists():
                 # Alt süreç bitmiş ama üst süreç çekirdek JSON'unu yazamadan kapanmış olabilir.
                 raw = json.loads(worker.read_text(encoding='utf-8'))
             else:
+                ek = {'nokta': nokta} if calistir is dok_calistir else {}
                 raw = calistir(audio, asr_model, cfg['konusma_cihaz'], worker,
-                               kucuk=cfg['konusma_kucuk_model'])
+                               kucuk=cfg['konusma_kucuk_model'], **ek)
             words = []
             for s in raw['segmentler']:
                 for w in s['kelimeler']:
@@ -359,6 +371,7 @@ def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir
                      'aralik': [core_a, core_b]}
             json_yaz(path, value)
             measurements.append({**value['olcum'], 'onbellek': False, 'parca_yolu': str(path)})
+            nokta(tamamlandi=True)  # son parça dahil; yalnız kalıcı kayıt gerçek ilerlemedir
         all_words.extend(value['kelimeler'])
     if measurements:
         measurements[0]['hls_kesintileri'] = [
@@ -1018,7 +1031,23 @@ def _toplu_istek(pencereler, folder, cfg, tarama):
     return tarif, data, path
 
 
+def analiz_noktasi(folder, tamamlandi=False):
+    import klip_kilit
+    return klip_kilit.devir_noktasi(pathlib.Path(folder).parent.parent).nokta(tamamlandi=tamamlandi)
+
+
 def toplu_yargi(pencereler, model, folder, cfg, tarama=False):
+    analiz_noktasi(folder)
+    try:
+        result = _toplu_yargi(pencereler, model, folder, cfg, tarama)
+    except BaseException:
+        analiz_noktasi(folder)
+        raise
+    analiz_noktasi(folder, tamamlandi=True)
+    return result
+
+
+def _toplu_yargi(pencereler, model, folder, cfg, tarama=False):
     """Keep validated window judgments reusable when batch composition changes."""
     tarif, data, path = _toplu_istek(pencereler, folder, cfg, tarama)
     limit = int(cfg.get('konusma_tarama_an', 8)) if tarama else 1
@@ -1054,6 +1083,7 @@ def toplu_yargi(pencereler, model, folder, cfg, tarama=False):
     schema_errors = 0
     correction = ''
     for attempt in range(attempts):
+        analiz_noktasi(folder)
         pending = [i for i, value in enumerate(best) if value is None]
         retry_data = [row for row in data if row['id'] in pending]
         istek = (tarif + '\n<dokum>\n' + json.dumps(retry_data, ensure_ascii=False, separators=(',', ':'))
@@ -1151,6 +1181,13 @@ def tarama_ayar_kimligi(config_path, ham=False):
 
 
 def yargi_onbellek(sentences, model, folder, tarama, cfg):
+    analiz_noktasi(folder)
+    result = _yargi_onbellek(sentences, model, folder, tarama, cfg)
+    analiz_noktasi(folder, tamamlandi=True)
+    return result
+
+
+def _yargi_onbellek(sentences, model, folder, tarama, cfg):
     config_path = pathlib.Path(cfg['konusma_model_ayari'])
     if not config_path.is_absolute():
         config_path = ROOT / config_path
@@ -1254,7 +1291,7 @@ SOSYAL_KAYNAK_TARIF = '''Türkçe klip metnini yalnız verilen döküme göre de
 <veri>'''
 
 
-def kaynak_denetimi(kayitlar, model, yanitlar=None, tarif=None):
+def kaynak_denetimi(kayitlar, model, yanitlar=None, tarif=None, nokta=None):
     """Yargıyı bağımsız kaynak rolüne denetletir; eksik yanıt onay sayılmaz."""
     result = {}
     specs = getattr(model, 'specs', None)
@@ -1265,6 +1302,8 @@ def kaynak_denetimi(kayitlar, model, yanitlar=None, tarif=None):
         prompt = (tarif or KAYNAK_TARIF) + json.dumps(batch, ensure_ascii=False) + '</veri>'
         correction = ''
         for attempt in range(max(1, attempts)):
+            if nokta:
+                nokta()
             raw = model(prompt + correction)
             if yanitlar is not None:
                 yanitlar.append({'id': [r['id'] for r in batch], 'ham_yanit': raw})
@@ -1280,6 +1319,8 @@ def kaynak_denetimi(kayitlar, model, yanitlar=None, tarif=None):
                 correction = '\nÖnceki yanıt geçersiz: ' + str(error)[:300] + '. Her ID tam bir kez, yalnız geçerli JSON.'
                 continue
             result.update(checked)
+            if nokta:
+                nokta(tamamlandi=True)
             break
     return result
 
@@ -1542,6 +1583,7 @@ def neon_vod_tara(
 
     judged, olcum = [], []
     for idx, metin in enumerate(parcalar):
+        analiz_noktasi(pathlib.Path(dizin) / 'dokum' / vod['anahtar'].replace(':', '-'))
         istem = (
             f'You are a strict Turkish YouTube Shorts clip scout for streamer "{ad}" (Komixi).\n'
             'Find the funniest, standalone 18-55 second moments in this livestream transcript.\n'
@@ -1565,12 +1607,14 @@ def neon_vod_tara(
             pencere_aralik=(0.0, float(vod['sure_sn'])),
             cumleler=sentences,
         ))
+        analiz_noktasi(pathlib.Path(dizin) / 'dokum' / vod['anahtar'].replace(':', '-'), tamamlandi=True)
 
     # DA 4: Sohbet/kahkaha zirve pencerelerinde (+-60 sn) konuşmasız komik anlar için 360p 1 fps + ses proxy incelemesi.
     if cfg.get('konusma_zirve_proxy', True) and adaylar and (cagir_izle is not None or (vod.get('hls') or vod.get('kaynak'))):
         en_iyi_zirveler = sorted(adaylar, key=lambda k: float(k.get('puan', 0)), reverse=True)[:int(cfg.get('konusma_zirve_proxy_adet', 2))]
         with tempfile.TemporaryDirectory(prefix='neon-zirve-') as td:
             for zi, zk in enumerate(en_iyi_zirveler):
+                analiz_noktasi(pathlib.Path(dizin) / 'dokum' / vod['anahtar'].replace(':', '-'))
                 z_sn = float(zk['zirve_sn'])
                 p_bas = max(0.0, z_sn - 60.0)
                 p_bit = min(float(vod['sure_sn']), z_sn + 60.0)
@@ -1617,12 +1661,15 @@ def neon_vod_tara(
                     raise
                 except (OSError, RuntimeError, ValueError):
                     pass
+                finally:
+                    analiz_noktasi(pathlib.Path(dizin) / 'dokum' / vod['anahtar'].replace(':', '-'))
     return judged, {'olcum': olcum, 'parca_sayisi': len(parcalar)}
 
 
 def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
            model=None, dokumcu=dokum_al):
     """Önce bütün ASR, sonra bütün LLM: VRAM'de aynı anda tutulmazlar."""
+    import klip_kilit
     cfg = {**AYAR, **klip_ses_olay.AYAR, **ayar,
            'kisa_ad': ayar.get('kisa_ad') or vod.get('kisa_ad') or vod.get('yayinci')}
     started = time.monotonic()
@@ -1646,6 +1693,7 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
             (max(0, k.get('dalga_basi_sn', k['zirve_sn']) - 40),
              min(vod['sure_sn'], max(k['klip_bitis_sn'], k['zirve_sn'] + 20))) for k in adaylar]
         sentences, report['dokum_olcumleri'] = dokumcu(vod, araliklar, dizin, cfg, ff, http)
+        analiz_noktasi(pathlib.Path(dizin) / 'dokum' / vod['anahtar'].replace(':', '-'))
         report['dokum'] = sentences
         report['tam_tarama'] = full
         if not sentences:
@@ -1737,7 +1785,8 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
                 if claims:
                     verifier = ModelYolu(cfg, rol='dogrulama')
                     try:
-                        checks = kaynak_denetimi(claims, verifier, report.setdefault('kaynak_yanitlari', []))
+                        checks = kaynak_denetimi(claims, verifier, report.setdefault('kaynak_yanitlari', []),
+                                                nokta=klip_kilit.devir_noktasi(pathlib.Path(dizin)).nokta)
                         report['kaynak_denetimleri'] = checks
                     finally:
                         report['kaynak_model_cagrilari'] = verifier.olcum

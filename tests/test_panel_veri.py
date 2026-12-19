@@ -20,10 +20,14 @@ def yaz(yol: pathlib.Path, veri):
     yol.write_text(json.dumps(veri, ensure_ascii=False), encoding="utf-8")
 
 
-def ornek_depo(kok: pathlib.Path) -> pathlib.Path:
+def ornek_depo(kok: pathlib.Path, *, an=None) -> pathlib.Path:
     """Küçük, uydurma bir depo kopyası (gerçek hesap verisi yok)."""
+    an = an or datetime.now(timezone.utc).isoformat(timespec="seconds")
+    yaz(kok / "sosyal" / "marka-kimlik.json", {"hesaplar": {
+        "tr": {"marka": "ctrl-agame", "youtube_kanal_kimligi": "UCctrl"},
+        "klip": {"marka": "komixi", "youtube_kanal_kimligi": "UCkomixi"}}})
     yaz(kok / "sosyal" / "kanal-liste.json", {
-        "surum": 1, "guncelleme": "2026-12-15T10:00:00Z",
+        "surum": 1, "guncelleme": an,
         "hesaplar": {
             "ctrl_agame_instagram": {"durum": "tam", "guncelleme": "2026-12-15T10:00:00Z", "ogeler": [
                 {"kimlik": "ig1", "tur": "REELS", "aciklama": "GTA VI fragmanı\nikinci satır", "zaman": "2026-12-15T09:00:00Z",
@@ -31,10 +35,10 @@ def ornek_depo(kok: pathlib.Path) -> pathlib.Path:
                  "begeni": 3},
                 {"kimlik": "ig2", "tur": "IMAGE", "aciklama": "Eski haber", "zaman": "2026-11-01T09:00:00Z"},
             ]},
-            "komixi_youtube": {"durum": "tam", "guncelleme": "2026-12-15T10:00:00Z", "ogeler": [
-                {"kimlik": "YTAAAAAAAA1", "tur": "SHORT", "baslik": "Açık klip", "gorunurluk": "public",
+            "komixi_youtube": {"kanal_kimligi": "UCkomixi", "durum": "tamam", "guncelleme": an, "ogeler": [
+                {"kimlik": "YTAAAAAAAA1", "kanal_kimligi": "UCkomixi", "tur": "SHORT", "baslik": "Açık klip", "gorunurluk": "public", "gorunurluk_olculdu": an,
                  "zaman": "2026-12-14T20:00:00Z", "izlenme": 120, "sure_sn": 31},
-                {"kimlik": "YTBBBBBBBB2", "tur": "SHORT", "baslik": "Gizli klip", "gorunurluk": "private",
+                {"kimlik": "YTBBBBBBBB2", "kanal_kimligi": "UCkomixi", "tur": "SHORT", "baslik": "Gizli klip", "gorunurluk": "private", "gorunurluk_olculdu": an,
                  "zaman": "2026-12-14T21:00:00Z"},
             ]},
             "bilinmeyen_hesap": {"durum": "tam", "ogeler": [{"kimlik": "x"}]},
@@ -97,7 +101,7 @@ def test_listesi_olmayan_hesap_ve_bilinmeyen_anahtar_sayilmaz(veri):
 
 def test_komixi_gorunurluk_ve_defter_gizli(veri):
     yt = {g.kimlik: g for g in veri.hesap("komixi_youtube")}
-    assert yt["YTBBBBBBBB2"].gorunurluk == "private"
+    assert "YTBBBBBBBB2" not in yt and veri.kanal_sayisi("komixi_youtube") == 1
     assert yt["YTAAAAAAAA1"].klip_id == "eraycan-20261212-d38999bc-klip-01"
     assert yt["YTCCCCCCCC3"].kaynak == "defter" and yt["YTCCCCCCCC3"].gorunurluk == "private"
 

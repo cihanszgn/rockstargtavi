@@ -17,7 +17,7 @@ SIMDI = datetime(2026, 12, 15, 12, 0, tzinfo=timezone.utc)
 
 
 def depo(tmp_path):
-    kok = ornek_depo(tmp_path)
+    kok = ornek_depo(tmp_path, an="2026-12-15T10:00:00Z")
     defter = {
         "a": {"platform": "instagram", "kimlik": "ig1", "id": "gta-6-fragman", "dil": "tr", "zaman": "2026-12-15T09:00:00Z"},
         "c": {"platform": "instagram", "kimlik": "ig-yeni", "id": "yeni-haber", "bicim": "gorsel", "dil": "tr",
@@ -61,11 +61,12 @@ def test_defter_yalniz_instagram_basligi_ve_gorseli_kendi_kaydimizdan(tmp_path):
     assert bilinmez.baslik == "" and "başlığı bilinmiyor" in bilinmez.durum.lower()
 
 
-def test_defter_yalniz_klip_basligi_klip_kaydindan(tmp_path):
+def test_defter_yalniz_klip_metin_ve_kapak_tasimaz(tmp_path):
     v = dl.yukle(depo(tmp_path))
     yt = {g.kimlik: g for g in v.hesap("komixi_youtube")}
-    assert yt["YTAAAAAAAA7"].baslik == "Klip başlığı"
-    assert yt["YTAAAAAAAA7"].kapak == "https://medya.ctrl-agame.com/klip/k7.jpg"
+    g = yt["YTAAAAAAAA7"]
+    assert g.kaynak == "defter" and "doğrulanana kadar" in g.durum
+    assert not g.baslik and not g.metin and not g.kapak and not g.url
 
 
 def test_sablon_bilinmeyen_basligi_acikca_soyler(tmp_path):
@@ -79,7 +80,8 @@ def test_sablon_bilinmeyen_basligi_acikca_soyler(tmp_path):
     assert "Başlıksız" not in html_bilinmez and "Başlık bilinmiyor" in html_bilinmez
 
 
-def test_ozet_son_paylasim_ve_7_gun_defterdeki_yenileri_sayar(tmp_path):
+def test_ozet_son_paylasim_ve_7_gun_defterdeki_yenileri_sayar(tmp_path, monkeypatch):
+    monkeypatch.setattr(dl, "_olcum_taze", lambda an: an == datetime(2026, 12, 15, 10, tzinfo=timezone.utc))
     v = dl.yukle(depo(tmp_path))
     o = {h["anahtar"]: h for h in dl.ozet(v, SIMDI)["hesaplar"]}
     ig = o["ctrl_agame_instagram"]
@@ -88,8 +90,10 @@ def test_ozet_son_paylasim_ve_7_gun_defterdeki_yenileri_sayar(tmp_path):
     assert ig["liste_sonrasi"] == 2
     assert ig["defter_yalniz"] == 1      # yalnız gerçekten bulunamayan (ig-silinmis)
     kx = o["komixi_youtube"]
-    # gizli yükleme son paylaşım sayılmaz, açık klip sayılır
-    assert kx["son"] == datetime(2026, 12, 15, 11, 50, tzinfo=timezone.utc)
+    # Yalnız doğrulanmış açık kanal videosu sayılır.
+    assert kx["son"] == datetime(2026, 12, 14, 20, tzinfo=timezone.utc)
+    assert kx["son_7_gun"] == 1 and kx["liste_sonrasi"] == 0
+    assert kx["defter_yalniz"] == 2
     s = dl.yayin_seridi(v, SIMDI, 14)
     satir = {x["anahtar"]: x for x in s["satirlar"]}
     assert satir["ctrl_agame_instagram"]["sayilar"][-1] == 3

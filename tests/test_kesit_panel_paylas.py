@@ -56,7 +56,7 @@ def onayla(c, sayfa):
     return c.post("/onay", data={"csrf": jeton(sayfa), "jeton": jeton(sayfa, "jeton")}, follow_redirects=False)
 
 
-def test_onay_sayfasi_tek_komut_ve_tek_hazirlik_isi(ko):
+def test_onay_sayfasi_tek_komut_ve_tek_hazirlik_isi(ko, monkeypatch):
     t = hazir_taslak(ko)
     r = paylas(ko, t)
     assert r.status_code == 200, r.text
@@ -70,8 +70,14 @@ def test_onay_sayfasi_tek_komut_ve_tek_hazirlik_isi(ko):
     k = ks[0]
     assert (k["oge"], k["kanal"], k["platformlar"], k["ad"], k["kip"], k["dil"]) == \
         ("kesit-" + t, "ctrl-agame", ["youtube"], "youtube", "paylas", "tr")
-    assert k["metin"] == {"baslik": "Gerçek başlık", "aciklama": "Gerçek açıklama", "etiketler": ["#oyun"]}
-    assert k["metin_ozeti"] == dogrula._metin_ozeti(k["metin"])
+    assert "metin" not in k
+    metin = {"baslik": "Gerçek başlık", "aciklama": "Gerçek açıklama", "etiketler": ["#oyun"]}
+    assert k["metin_ozeti"] == dogrula._metin_ozeti(metin)
+    monkeypatch.setenv("PANEL_YAYIN_OKUMA", "x"*40)
+    url = "/ajan/kesit/yayin/" + k["id"]
+    assert ko.get(url).status_code == 401
+    yanit = ko.get(url, headers={"Authorization": "Bearer " + "x"*40})
+    assert yanit.json() == metin and yanit.headers["cache-control"] == "no-store"
     assert (k["video_sha256"], k["surum_no"]) == (sha(b"video-1"), 1)
     isler = hazirlik_isleri(ko)
     assert len(isler) == 1
@@ -86,6 +92,40 @@ def test_onay_sayfasi_tek_komut_ve_tek_hazirlik_isi(ko):
     assert r3.status_code == 303 and "bekleyen" in unquote(r3.headers["location"])
     assert len(kuyruk(ko)) == 1 and len(hazirlik_isleri(ko)) == 1
     assert "Paylaşım komutu bekliyor" in ko.get(f"/kesit/{t}").text
+
+
+def test_ig_only_onay_tam_metin_ve_sinir(ko, monkeypatch):
+    t = hazir_taslak(ko, platformlar=["instagram"])
+    assert ko.get(f"/kesit/{t}").status_code == 200  # apply the completed PC fixture first
+    d = kesit.depo(ko.app)
+    tas = d.taslak(t)
+    tas["metin"].update(baslik="", aciklama="x"*2201, etiketler=[])
+    d.kaydet(tas)
+    r = paylas(ko,t)
+    assert r.status_code == 303 and "2200" in unquote(r.headers["location"])
+    tas["metin"]["aciklama"] = "  " + "x"*710 + "🔥 #son  "
+    d.kaydet(tas)
+    r = paylas(ko,t)
+    assert r.status_code == 200 and "🔥 #son" in r.text
+    assert onayla(ko,r.text).status_code == 303
+    k = kuyruk(ko)[0]
+    monkeypatch.setenv("PANEL_YAYIN_OKUMA","x"*40)
+    resp = ko.get("/ajan/kesit/yayin/"+k["id"], headers={"Authorization":"Bearer "+"x"*40})
+    assert resp.json() == {"baslik":"", "aciklama":tas["metin"]["aciklama"], "etiketler":[]}
+
+
+def test_readiness_requires_auth_and_discloses_no_account(ko, monkeypatch):
+    monkeypatch.setenv("PANEL_YAYIN_OKUMA","x"*40)
+    path = "/ajan/kesit/yayin/hazir"
+    assert ko.get(path).status_code == 401
+    resp = ko.get(path, headers={"Authorization":"Bearer "+"x"*40})
+    assert resp.status_code == 200
+    assert resp.json() == {"surum":1, "hedef_ozeti":dogrula.yayin_hedef_ozeti(dogrula.yayin_belge(ko.ic.state.panel.kok, dogrula.AYAR))}
+    assert resp.headers["cache-control"] == "no-store"
+    ledger = ko.ic.state.panel.kok / dogrula.DEFTER
+    ledger.write_text("{", encoding="utf8")
+    failure = ko.get(path, headers={"Authorization":"Bearer "+"x"*40})
+    assert failure.status_code == 503 and "hedef_ozeti" not in failure.text
 
 
 def test_iki_onay_sayfasi_acilsa_da_tek_komut(ko):
@@ -174,7 +214,7 @@ def test_simdi_ve_pc_kapali_uyarisi(ko):
     assert r.status_code == 200 and "bilgisayar kapalı" in r.text and "5–15 dakika" in r.text
 
 
-def test_iptal_hazirligi_dusurur_yeniden_paylasima_izin_verir(ko):
+def test_iptal_hazirligi_dusurur_yeniden_paylasimi_bekletir(ko):
     t = hazir_taslak(ko)
     onayla(ko, paylas(ko, t).text)
     hedef = kuyruk(ko)[0]["id"]
@@ -184,7 +224,7 @@ def test_iptal_hazirligi_dusurur_yeniden_paylasima_izin_verir(ko):
     assert len(ip) == 1 and ip[0]["hedef"] == hedef and ip[0]["oge"] == "kesit-" + t
     assert [i["durum"] for i in hazirlik_isleri(ko)] == ["iptal"]
     assert "İptal istendi" in ko.get(f"/kesit/{t}").text
-    assert paylas(ko, t).status_code == 200                       # iptal edilen yerine yenisi açılabilir
+    assert paylas(ko, t).status_code == 303  # yayın akışının doğrulaması beklenir
     r = ko.post(f"/kesit/{t}/paylasim_iptal", data={"csrf": csrf(ko)}, follow_redirects=False)
     assert len(kuyruk(ko, "komixi_iptal")) == 1                    # iptal edilecek bekleyen yok
 
@@ -202,11 +242,11 @@ def test_onaydan_sonra_duzenleme_bekleyen_paylasimi_iptal_eder(ko):
     r = ko.post(f"/kesit/{t}/islem", data=dict(f, islem="kaydet", baslik="Onaydan sonra değişti"),
                 follow_redirects=False)
     assert r.status_code == 303
-    assert "Bekleyen paylaşım iptal edildi" in unquote(r.headers["location"])
+    assert "Bekleyen paylaşım için iptal istendi" in unquote(r.headers["location"])
     ip = kuyruk(ko, "komixi_iptal")
     assert len(ip) == 1 and ip[0]["hedef"] == hedef and ip[0]["oge"] == "kesit-" + t
     assert [i["durum"] for i in hazirlik_isleri(ko)] == ["iptal"]
-    assert paylas(ko, t).status_code == 200                       # yeni hâli yeniden onaylanabilir
+    assert paylas(ko, t).status_code == 303  # iptal kesinleşmedi
 
 
 def test_onaydan_sonra_surum_degisince_bekleyen_paylasim_iptal(ko):
@@ -269,8 +309,10 @@ def test_ayni_anda_cakisma(ko):
     ilk, t = eski_kopya(ko)
     p = ko.ic.state.panel
     def komut(kimlik, hedef):
-        return {"oge": "kesit-" + kimlik, "kanal": "ctrl-agame", "platformlar": hedef,
+        k = {"tur": "kesit_paylas", "oge": "kesit-" + kimlik, "kanal": "ctrl-agame", "platformlar": hedef,
                 "video_sha256": sha(b"video-1"), "metin_ozeti": komixi_c.metin_ozeti(kesit.paylasim_metni(t))}
+        dogrula.hedef_dondur(k, dogrula.yayin_belge(p.kok, dogrula.AYAR))
+        return k
     a, b = komut(ilk, ["youtube"]), komut(t["id"], ["instagram", "youtube"])
     try:
         assert kesit.onay_al(p, a) is None
@@ -308,10 +350,23 @@ def test_komut_sonucunda_kesin_hata_yeniden_denenebilir(ko):
     onayla(ko, paylas(ko, ilk).text)
     kid = kuyruk(ko)[0]["id"]
     p = ko.ic.state.panel
-    for durum in ("tamam", "belirsiz", "hata"):
+    for durum in ("tamam", "belirsiz", "hata", "gonderilmedi"):
         (p.kok / dogrula.SONUC).write_text(json.dumps({"sonuclar": {kid: {"durum": durum}}}))
         engel = kesit.paylasim_engeli(p, t)
-        if durum == "hata":
+        if durum == "gonderilmedi":
             assert engel is None
         else:
             assert "YouTube" in engel
+
+
+def test_deployment_gate_rejects_before_enqueue(ko, monkeypatch):
+    t = hazir_taslak(ko)
+    page = paylas(ko, t)
+    assert page.status_code == 200
+    before = bas(ko.origin)
+    monkeypatch.setenv("PANEL_YAYIN_ETKIN", "0")
+    result = onayla(ko, page.text)
+    assert result.status_code == 400
+    assert "Panelden sosyal" in result.text
+    assert kuyruk(ko) == [] and hazirlik_isleri(ko) == []
+    assert bas(ko.origin) == before

@@ -361,6 +361,9 @@ def bolum_indir(vod, a, b, hedef, ff, ses=False):
 
 def whisper_dokum(vod, araliklar, dizin, cfg, ff, http=None):
     """300 sn atomik ızgara; ses yalnız istenen aralıklardan indirilir."""
+    import klip_kilit
+    nokta = klip_kilit.devir_noktasi(pathlib.Path(dizin)).nokta
+    nokta()
     folder = pathlib.Path(dizin)/'dokum'/vod['anahtar'].replace(':', '-')
     step = int(cfg.get('konusma_parca_sn', 300))
     chunks = sorted({i for a, b in araliklar for i in range(max(0, int(a//step)), math.ceil(min(b, vod['sure_sn'])/step))})
@@ -374,17 +377,21 @@ def whisper_dokum(vod, araliklar, dizin, cfg, ff, http=None):
             value = json.loads(path.read_text(encoding='utf-8'))
             cached = True
         else:
+            nokta()
             media, dl = bolum_indir(vod, a, b, folder/'ses'/f'{signature}.mkv', ff, True)
             r = subprocess.run([ff, '-hide_banner', '-loglevel', 'error', '-y', '-i', str(media),
                 '-t', str(b-a), '-vn', '-ac', '1', '-ar', '16000', str(audio)], capture_output=True, timeout=600)
             if r.returncode:
                 raise RuntimeError('YouTube ASR sesi açılamadı')
-            raw = k.dok_calistir(audio, cfg['konusma_model'], cfg['konusma_cihaz'], path.with_suffix('.worker.json'), kucuk=cfg['konusma_kucuk_model'])
+            nokta()
+            raw = k.dok_calistir(audio, cfg['konusma_model'], cfg['konusma_cihaz'], path.with_suffix('.worker.json'),
+                                kucuk=cfg['konusma_kucuk_model'], nokta=nokta)
             ww = [{**w, 'bas': round(a+w['bas'], 3), 'bit': round(a+w['bit'], 3)}
                   for s in raw['segmentler'] for w in s['kelimeler']
                   if i*step <= a+(w['bas']+w['bit'])/2 < (i+1)*step]
             value = {'kelimeler': ww, 'olcum': raw['olcum'], 'indirme': dl, 'ses_bas_sn': a, 'ses': str(audio)}
             k.json_yaz(path, value)
+            nokta(tamamlandi=True)
             cached = False
         words.extend(value['kelimeler'])
         measurements.append({**value['olcum'], 'onbellek': cached, 'youtube_ses': value['ses'],
@@ -474,6 +481,9 @@ def buyuk_model_vod_kapali_mi(cfg=None):
 
 
 def analiz(vod, info, dizin, cfg, ff, http):
+    import klip_kilit
+    nokta = klip_kilit.devir_noktasi(pathlib.Path(dizin)).nokta
+    nokta()
     cfg = {**k.AYAR, **AYAR, **cfg}
     yargi_cfg = {**cfg, 'kisa_ad': cfg.get('kisa_ad') or vod.get('kisa_ad') or vod.get('yayinci')}  # ayar kaydına girmez
     if not cfg['konusma']:
@@ -536,7 +546,7 @@ def analiz(vod, info, dizin, cfg, ff, http):
         if claims:
             verifier = k.ModelYolu(cfg, rol='dogrulama')
             try:
-                checks = k.kaynak_denetimi(claims, verifier, kaynak_yanitlari)
+                checks = k.kaynak_denetimi(claims, verifier, kaynak_yanitlari, nokta=nokta)
             finally:
                 kaynak_cagrilari = verifier.olcum
     clips, rejected = [], []

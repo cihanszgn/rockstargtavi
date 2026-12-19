@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% from "_ortak.html" import simge, yazma_uyarisi, islem_bandi %}
+{% block baslik %}Tekrar paylaş{% endblock %}
+{% block icerik %}
+{% set yol = "/tekrar/" ~ t.id %}
+{% set gorsel = t.medya_turu == "gorsel" %}
+{% set hazir = not kaynak_kapali and not kaynak_yok and (gorseller and gorseller|length == gorsel_adet and gorsel_ozellik_acik if gorsel else medya_url) %}
+{% set adlar = {"youtube": "YouTube", "instagram": "Instagram"} %}
+{% macro surum() %}
+  <input type="hidden" name="csrf" value="{{ istek.state.csrf }}">
+  <input type="hidden" name="rev" value="{{ rev }}">
+{% endmacro %}
+<div class="bas">
+  <p class="geri-bag"><a href="/yayinda?hesap={{ t.kaynak.hesap|urlencode }}">{{ simge("geri") }}Gönderilere dön</a></p>
+  <h1>Tekrar paylaş</h1>
+  <p>Bu ayrı bir taslak. Eski gönderi değişmez. {% if gorsel %}Görselleri ve açıklamayı yalnızca son onayınla Instagram’da paylaşırsın.{% else %}Her platform için son adımda ayrıca onay verirsin.{% endif %}</p>
+  {% if not kaynak_kapali %}
+  <p class="ara-bilgi">Kaynak · {{ "Komixi" if t.hedef.kanal == "komixi" else "CTRL+A GAME" }} · {{ "Instagram" if t.kaynak.hesap.endswith("instagram") else "YouTube" }}{% if t.kaynak.baslik %} · {{ t.kaynak.baslik }}{% endif %}</p>
+  {% else %}
+  <p class="bilgi-kutu" role="status">Kaynak yayının hesabı veya görünürlüğü doğrulanamadı. Yalnızca önceki paylaşımın durumunu kontrol edebilir veya bekleyen paylaşımı iptal edebilirsin.</p>
+  {% endif %}
+</div>
+{{ islem_bandi(islem, uyari, commit_bag) }}
+{{ yazma_uyarisi(yazma_acik, yazma_neden) }}
+<div{% if not kaynak_kapali %} class="klip-duzen{% if gorsel %} tekrar-album{% endif %}"{% endif %}>
+  {% if not kaynak_kapali %}
+  <div class="klip-sol">
+    {% if gorsel %}
+    {% include "_tekrar_gorsel.html" %}
+    {% else %}
+    <section class="blok" aria-labelledby="video-baslik">
+      <h2 id="video-baslik">Video</h2>
+      {% if medya_url and not kaynak_yok %}
+      <p><strong>{{ "Kaynak video yerine seçtiğin video kullanılacak." if medya_degisti else "Kaynak gönderinin videosu kullanılacak." }}</strong></p>
+      <video controls playsinline class="telefon" preload="metadata" aria-label="Taslak videosu" src="{{ medya_url }}"></video>
+      <p class="ara-bilgi">Videoyu değiştirdiğinde yeni bir önizleme gerekir.</p>
+      {% else %}
+      <div class="bilgi-kutu uyari-kutu" role="status">{{ simge("uyari") }}<div>
+        <b>Video gerekiyor</b>
+        <p>{{ hata or "Kaynak video bulunamadı. Hazır bir video seç veya yeni bir video yükle." }}</p>
+      </div></div>
+      {% endif %}
+      {% if hazir_kesitler %}
+      <form class="form" method="post" action="{{ yol }}/degistir" id="video-sec">
+        {{ surum() }}
+        <label for="kesit">Hazır video</label>
+        <select id="kesit" name="kesit" required>
+          <option value="">Video seç</option>
+          {% for k in hazir_kesitler %}
+          <option value="{{ k.id }}">{{ k.baslik or "Başlıksız" }} · {{ k.id[:8] }}</option>
+          {% endfor %}
+        </select>
+        <button class="dugme ikincil" type="submit">Bu videoyu kullan</button>
+      </form>
+      {% endif %}
+      <p class="form-alt"><a href="/kesit" target="_blank" rel="noopener">Yeni video yükle {{ simge("dis") }}</a></p>
+      <p class="ara-bilgi">Video hazır olunca bu sekmeye dön. Değişikliklerini kaydet ve <a href="{{ yol }}">listeyi yenile</a>.</p>
+    </section>
+    {% endif %}
+  </div>
+  {% endif %}
+  <div class="klip-sag">
+    {% if not kaynak_kapali %}
+    <section class="blok" aria-labelledby="metin-baslik">
+      <h2 id="metin-baslik">Yeni gönderi</h2>
+      <form class="form" method="post" action="{{ yol }}/kaydet" id="taslak-kaydet">
+        {{ surum() }}
+        {% if gorsel %}
+        <p><strong>{{ hesap_adi or "Instagram" }}</strong></p>
+        <input type="hidden" name="platformlar" value="instagram">
+        <p class="ipucu" id="gorsel-not">Etiketleri açıklamaya yaz. Görselin üzerindeki yazıyı ayrıca düzenleyebilirsin.</p>
+        {% else %}
+        <fieldset class="secenek">
+          <legend>Hedefler · {{ t.hedef.kanal }}</legend>
+          {% for p in platformlar %}
+          <label><input type="checkbox" name="platformlar" value="{{ p }}"{% if p in t.hedef.platformlar %} checked{% endif %}>{{ adlar[p] }}</label>
+          {% endfor %}
+        </fieldset>
+        <p class="ipucu" id="instagram-not">Instagram’da yalnızca açıklama paylaşılır. Instagram etiketlerini açıklamaya yaz.</p>
+        {% endif %}
+        <label for="aciklama">Açıklama</label>
+        <textarea id="aciklama" rows="5" name="aciklama" maxlength="{{ 2200 if gorsel else 4900 }}" aria-describedby="{{ 'gorsel-not' if gorsel else 'instagram-not' }}">
+{{ t.metin.aciklama }}</textarea>
+        {% if not gorsel %}
+        <div class="form" id="youtube-metin">
+          <label for="baslik">Başlık</label>
+          <input id="baslik" name="baslik" maxlength="100" value="{{ t.metin.baslik }}" aria-describedby="baslik-not">
+          <p id="baslik-not" class="ipucu">Başlık ve etiketler yalnızca YouTube için. Başlık zorunlu.</p>
+          <label for="etiketler">Etiketler</label>
+          <textarea id="etiketler" name="etiketler" rows="2" aria-describedby="etiket-not">{{ t.metin.etiketler|join("\n") }}</textarea>
+          <p id="etiket-not" class="ipucu">Her satıra bir YouTube etiketi yaz. Boşluk ve virgül etiketin parçasıdır.</p>
+        </div>
+        {% endif %}
+        <div><button type="submit" class="dugme">{{ simge("kaydet") }}Taslağı kaydet</button></div>
+        <p class="ara-bilgi" role="status" id="taslak-uyari"></p>
+      </form>
+    </section>
+    {% endif %}
+    {% if hazir or islemler %}
+    <section class="blok" aria-labelledby="hedef-baslik">
+      <h2 id="hedef-baslik">Paylaşım önizlemesi</h2>
+      {% for i in islemler %}
+      {% set iptal_acik = i.iptal_edilebilir and i.komut and i.iptal_adresi %}
+      {% set yeniden = iptal_acik and i.iptal_yeniden %}
+      <p role="status"><b>{{ i.ad }}</b> ·
+        {% if yeniden and i.durum == "iptal_istendi" %}İptal isteğinin ulaştığı doğrulanamadı.
+        {% else %}{{ i.mesaj }}{% if yeniden %} İptal isteği iletilemedi.{% endif %}{% endif %}
+      </p>
+      {% if i.hesap_adi %}<p class="ara-bilgi">Hesap · <bdi>{{ i.hesap_adi }}</bdi></p>{% endif %}
+      {% if i.bekleme_nedeni and i.bekleme_nedeni != i.mesaj %}<p class="ara-bilgi">{{ i.bekleme_nedeni }}</p>{% endif %}
+      {% if i.son_zaman %}<p class="ara-bilgi">Son geçerlilik · {{ i.son_zaman }}</p>{% endif %}
+      {% if i.metin or i.kisa %}
+      <details class="ek-alanlar tekrar-islem">
+        <summary>{{ "Onaylanan içerik" if i.metin else "İşlem ayrıntıları" }} · {{ i.ad }}</summary>
+        {% if i.kisa %}<p class="ara-bilgi">İşlem no · {{ i.kisa }}</p>{% endif %}
+        {% if i.metin %}
+        {% if i.platform == "youtube" %}<p class="tekrar-metin"><b>{{ i.metin.baslik }}</b></p>{% endif %}
+        <p class="tekrar-metin">{{ i.metin.aciklama }}</p>
+        {% if i.platform == "youtube" and i.metin.etiketler %}<p class="tekrar-metin">{{ i.metin.etiketler|join("\n") }}</p>{% endif %}
+        {% endif %}
+      </details>
+      {% endif %}
+      {% if iptal_acik %}
+      {% if yeniden %}
+      <p class="ara-bilgi" id="iptal-not-{{ loop.index }}">İptal isteği aynı işlem numarasıyla yeniden iletilir. Yeni paylaşım yapılmaz.</p>
+      {% endif %}
+      <form method="post" class="form-alt" action="{{ i.iptal_adresi }}" data-onay="{{ i.ad }} paylaşımı ({{ i.kisa }}) için {{ 'aynı iptal isteği yeniden iletilsin mi?' if yeniden else 'iptal isteği gönderilsin mi?' }}">
+        <input type="hidden" name="csrf" value="{{ istek.state.csrf }}">
+        <input type="hidden" name="komut" value="{{ i.komut }}">
+        <button type="submit" class="dugme ikincil"{% if yeniden %} aria-describedby="iptal-not-{{ loop.index }}"{% endif %}{% if not yazma_acik %} disabled{% endif %}>{% if yeniden %}İptal isteğini yeniden ilet{% else %}{{ i.ad }} paylaşımını iptal et{% endif %}</button>
+      </form>
+      {% endif %}
+      {% endfor %}
+      {% if islemler %}<p class="ara-bilgi"><a href="{{ yol }}">Paylaşım durumunu yenile</a></p>{% endif %}
+      {% if hazir %}
+      {% set engelli = islemler|rejectattr("durum", "in", ["iptal", "gonderilmedi", "suresi_doldu"])|map(attribute="platform")|list %}
+      <div class="form-alt">
+        {% for p in t.hedef.platformlar if p in platformlar and p not in engelli %}
+        {% if loop.first %}
+        <p class="ara-bilgi">Önizlemede {{ "görsel sırasını ve açıklamayı" if gorsel else "kayıtlı metni ve videoyu" }} kontrol et. Onay verdiğinde gönderi yalnızca seçtiğin platformda herkese açık paylaşılır.</p>
+        {% endif %}
+        <form method="post" action="{{ yol }}/paylas" data-tekrar-onizle>
+          {{ surum() }}
+          <input type="hidden" name="platform" value="{{ p }}">
+          <button type="submit" class="dugme ikincil"{% if not yazma_acik %} disabled{% endif %}>{{ simge("goz") }}{{ adlar[p] }} için önizle</button>
+        </form>
+        {% else %}
+        <p>Bu hedeflerde yeni önizleme açılamıyor. Yukarıdaki paylaşım durumunu kontrol et.</p>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% if not kaynak_kapali %}<script src="/static/tekrar.js" defer></script>{% endif %}
+{% endblock %}

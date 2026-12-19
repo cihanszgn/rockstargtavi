@@ -325,17 +325,25 @@ class Olcum(Ortak):
         olcen = []
         gercek = so.youtube_olc
 
-        def sahte(ag, sir, dil, liste, gunluk, hatalar, za):
-            olcen.append((dil, [x["kimlik"] for x in liste]))
+        self.kayit.with_name("marka-kimlik.json").write_text(json.dumps({"hesaplar": {
+            "tr": {"youtube_kanal_kimligi": "UCctrl"}}}), encoding="utf-8")
+
+        def sahte(ag, sir, dil, liste, gunluk, hatalar, za, kanal):
+            olcen.append((dil, kanal, [x["kimlik"] for x in liste]))
             return None, {}
         so.youtube_olc = sahte
         try:
-            so.calistir(kayit_yolu=self.kayit, manifest_yolu=self.manifest, ayar_yolu=ayar_yolu,
-                        olcum_yolu=self.kok / "o.json", ozet_yolu=self.kok / "o.md", tum=SIRLAR,
-                        ag=SahteAg(), simdi=SIMDI, yaz=False)
+            # Kanal listesi de geçici klasörden okunur: test çalışma kopyasındaki gerçek sosyal/kanal-liste.json'a bakmaz.
+            _, _, hatalar = so.calistir(kayit_yolu=self.kayit, manifest_yolu=self.manifest, ayar_yolu=ayar_yolu,
+                                        olcum_yolu=self.kok / "o.json", ozet_yolu=self.kok / "o.md",
+                                        kanal_liste_yolu=self.kok / "kanal-liste.json", tum=SIRLAR,
+                                        ag=SahteAg(), simdi=SIMDI, yaz=False)
         finally:
             so.youtube_olc = gercek
-        self.assertEqual(olcen, [("tr", ["Y1"])])
+        # Sahte ölçücü girilmeden düşen çağrı (ör. imza değişikliği) "beklenmeyen hata" olarak yutulur; nedeni görünür kalsın.
+        self.assertNotIn(("youtube", "tr", "beklenmeyen hata"),
+                         [(h.get("platform"), h.get("dil"), h.get("ne")) for h in hatalar])
+        self.assertEqual(olcen, [("tr", "UCctrl", ["Y1"])])
 
 
 if __name__ == "__main__":

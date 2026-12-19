@@ -20,11 +20,20 @@ OTURUM_SINIR = (20, 600)      # 10 dakikada 20 yazma (oturum başına)
 TOPLAM_SINIR = (60, 600)      # 10 dakikada 60 yazma (bütün oturumlar)
 SAKLAMA_GUN = 365
 
-EYLEM_AD = {"ayar": "Ayar değişikliği", "kaynak": "Kaynak değişikliği", "sira": "Sıra düzeltmesi",
+EYLEM_AD = {"yayin": "YouTube düzenlemesi", "ayar": "Ayar değişikliği", "kaynak": "Kaynak değişikliği", "sira": "Sıra düzeltmesi",
             "paylas": "Şimdi paylaş komutu", "geri_al": "Geri alma"}
 DURUM_AD = {"bekliyor": ("Yazıcı bekleniyor", "notr"), "tamam": ("Kaydedildi", "iyi"),
             "degisiklik_yok": ("Değişiklik yoktu", "notr"), "cakisma": ("Çakışma: kaydedilmedi", "uyari"),
             "red": ("Reddedildi", "kotu"), "hata": ("Gönderilemedi", "kotu"), "kapali": ("Yazma kapalıydı", "kotu")}
+
+
+def _yayin_ozeti(eylem, komut):
+    tur = komut.get("tur") if isinstance(komut, dict) else None
+    if tur == "yayin_geri_al":
+        return "YouTube düzenlemesini geri al"
+    if eylem == "yayin" or tur == "yayin_guncelle":
+        return "YouTube düzenlemesi"
+    return ""
 
 
 class Denetim:
@@ -69,17 +78,21 @@ class Denetim:
     # ---------------------------------------------------------------- kayıt
     def ekle(self, istek: dict, *, ip: str, eylem: str, ozet: str, durum: str = "bekliyor", mesaj: str = "",
              geri_alinan: str = ""):
+        veri = istek.get("yamalar") if istek["tur"] == "yama" else istek.get("komut")
+        guvenli = _yayin_ozeti(eylem, veri)
+        if guvenli:
+            eylem, ozet, mesaj, veri = "yayin", guvenli, "", {"tur": veri.get("tur")} if isinstance(veri, dict) else None
         with self._baglan() as b:
             b.execute("INSERT OR IGNORE INTO denetim (id, zaman, kim, ip, eylem, dosya, ozet, yamalar, durum, mesaj, geri_alinan)"
                       " VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                       (istek["id"], istek["olusturma"], istek["kim"], ip[:64], eylem, istek["dosya"], ozet[:300],
-                       json.dumps(istek.get("yamalar") if istek["tur"] == "yama" else istek.get("komut"), ensure_ascii=False),
+                       json.dumps(veri, ensure_ascii=False),
                        durum, mesaj[:300], geri_alinan))
 
     def sonuclandir(self, kimlik: str, sonuc: dict):
         durum = sonuc.get("durum") if sonuc.get("durum") in DURUM_AD else "hata"
         with self._baglan() as b:
-            b.execute("UPDATE denetim SET durum=?, mesaj=?, commit_sha=? WHERE id=?",
+            b.execute("UPDATE denetim SET durum=?, mesaj=CASE WHEN eylem='yayin' THEN '' ELSE ? END, commit_sha=? WHERE id=?",
                       (durum, str(sonuc.get("mesaj") or "")[:300], str(sonuc.get("commit") or "")[:40], kimlik))
             if durum == "tamam":
                 r = b.execute("SELECT geri_alinan FROM denetim WHERE id=?", (kimlik,)).fetchone()
@@ -137,6 +150,9 @@ def _sozluk(r) -> dict:
         d["yamalar"] = json.loads(d.get("yamalar") or "null")
     except ValueError:
         d["yamalar"] = None
+    guvenli = _yayin_ozeti(d["eylem"], d["yamalar"])
+    if guvenli:
+        d.update(eylem="yayin", ozet=guvenli, mesaj="", yamalar=None)
     d["zaman_dt"] = dogrula.zaman(d["zaman"])
     d["eylem_ad"] = EYLEM_AD.get(d["eylem"], d["eylem"])
     d["durum_ad"], d["durum_sinif"] = DURUM_AD.get(d["durum"], (d["durum"], "notr"))

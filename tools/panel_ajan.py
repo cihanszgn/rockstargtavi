@@ -25,6 +25,7 @@ import contextlib
 import datetime as dt
 import hashlib
 import json
+import multiprocessing
 import os
 import pathlib
 import queue
@@ -186,7 +187,7 @@ def siniflandir(e: BaseException) -> tuple[str, bool]:
         return str(e) or "Kesit üretilemedi.", True
     if isinstance(e, kl.KilitDolu):
         return f"Başka klip işi sürüyor ({e}); sonra yeniden denenecek.", False
-    if isinstance(e, (OSError, subprocess.SubprocessError, TimeoutError)):
+    if isinstance(e, (OSError, EOFError, subprocess.SubprocessError, TimeoutError)):
         return f"Geçici sorun ({type(e).__name__}: {str(e)[:200]}); yeniden denenecek.", False
     return f"Beklenmeyen hata: {type(e).__name__}", True
 
@@ -237,20 +238,31 @@ def bekleme_listesi() -> list[dict]:
 
 
 def _bekleme_neden(sahip: str) -> str:
-    return "Günlük klip üretimi" if "günlük" in str(sahip).lower() else "Başka bir klip işi"
+    metin = str(sahip).strip()
+    if "günlük" in metin.lower():
+        return "Günlük klip üretimi"
+    if any(x in metin.lower() for x in ("doğrulanamadı", "kapanıyor", "panel işi")):
+        return metin[0].upper() + metin[1:]
+    return "Başka bir klip işi"
 
 
 @contextlib.contextmanager
-def klip_kilidi(ne: str, bekle_sn: float, paket: pathlib.Path | None = None):
+def klip_kilidi(ne: str, bekle_sn: float, paket: pathlib.Path | None = None, oncelik: bool = False):
     """Klip hattıyla kilit. Genel kilit boşsa alınır (paket verilmişse onun kilidi de). Genel kilidi paket kilidine uyan
     günlük tur tutuyorsa (`paket_kilidi` alanı) yalnız bu işin paket klasörü kilitlenir ve iş günlük turla aynı anda
-    çalışır; o klasöre günlük tur yazıyorsa ya da kilit eski kodlu bir süreçteyse beklenir (bekleme panele bildirilir)."""
+    çalışır; o klasöre günlük tur yazıyorsa ya da kilit eski kodlu bir süreçteyse beklenir (bekleme panele bildirilir).
+
+    `oncelik` (yüklenen kesit): genel kilidi devir ilan eden günlük tur tutuyorsa istek yazılır; tur bir sonraki güvenli
+    noktada (döküm parçası/klip kesimi arası) durup izin verince iş genel kilit olmadan çalışır, bitince tur kaldığı
+    yerden sürer. Eski günlük turda (kilitte `devir` yok) eskisi gibi beklenir."""
     calisma = yk.calisma_dizini()
     sahip = f"içerik paneli ajanı: {ne}"
     k = kl.Kilit(calisma, sahip)
     pk = kl.PaketKilidi(paket, sahip) if paket is not None else None
     son = time.monotonic() + bekle_sn
     kimlik = getattr(_is_baglami, "kimlik", None) or f"_{threading.get_ident()}"
+    istek = kl.OncelikIstegi(calisma, sahip) if oncelik and paket is None else None
+    istekte = devirde = False
     tutuyor = False
     try:
         while True:
@@ -268,6 +280,15 @@ def klip_kilidi(ne: str, bekle_sn: float, paket: pathlib.Path | None = None):
                     break
                 except kl.KilitDolu as e:
                     dolu = e
+                if istek is not None and not k.elde:
+                    if kl.devir_destekli(kl.sahip_bilgisi(calisma)):
+                        istekte = istek.iste()          # her yoklamada tazelenir; başka kesit önce istediyse False
+                        if istekte and istek.izin():
+                            devirde = True              # günlük tur güvenli noktada durdu: iş _panel_is_k altında
+                            break
+                    elif istekte:
+                        istek.birak()                   # kilit el değiştirdi: yol verecek tur yok
+                        istekte = False
                 if pk is not None and not k.elde and kl.paralel_izinli(kl.sahip_bilgisi(calisma)):
                     try:
                         pk.al()
@@ -281,15 +302,28 @@ def klip_kilidi(ne: str, bekle_sn: float, paket: pathlib.Path | None = None):
                 tutuyor = False
             else:
                 dolu = kl.KilitDolu("başka bir panel işi")
+                if istekte:
+                    istek.birak()                       # sırayı başka panel işi aldı; verilen izin boşa beklemesin
+                    istekte = False
             if time.monotonic() >= son:
                 raise Gecici(f"Başka klip işi sürüyor ({dolu}); sonra yeniden denenecek.") from None
             with _bekleme_k:
-                _bekleme.setdefault(kimlik, {"id": kimlik, "beri": int(time.time()), "neden": _bekleme_neden(dolu.sahip)})
-            time.sleep(min(10.0, max(0.02, son - time.monotonic())))
+                b = _bekleme.setdefault(kimlik, {"id": kimlik, "beri": int(time.time())})
+                b.update(neden=_bekleme_neden(dolu.sahip), oncelik=bool(istekte))
+            time.sleep(min(2.0 if istek is not None else 10.0, max(0.02, son - time.monotonic())))
+        if istek is not None and not devirde:
+            istek.birak()
+            istek.dogrudan()
         with _bekleme_k:
             _bekleme.pop(kimlik, None)
+        if istek is not None:
+            k.kesit_kimlik = istek.kimlik
         yield k
     finally:
+        if istek is not None:
+            # Okunamayan kayıt izin değildir. Kalıntı, diğer işlerin başlamasını önler.
+            with contextlib.suppress(kl.KilitDolu, OSError, ValueError):
+                istek.birak()
         with _bekleme_k:
             _bekleme.pop(kimlik, None)
         if pk is not None:
@@ -297,6 +331,81 @@ def klip_kilidi(ne: str, bekle_sn: float, paket: pathlib.Path | None = None):
         k.birak()
         if tutuyor:
             _panel_is_k.release()
+
+
+def _kesit_isci(kanal, veri, dizin, calisma, kimlik, baslatan, dogum, uretici=None):
+    """Each cut owns its job; credentials and unrelated panel workers stay in the parent."""
+    os.environ["KLIP_AGAC_BASLATAN_PID"] = str(baslatan)
+    os.environ["KLIP_AGAC_BASLATAN_DOGUM"] = str(dogum)
+    try:
+        with kl.kisa_kilit(pathlib.Path(calisma) / kl.DEVIR_ADI, 5):
+            kayit = kl._oku_saglam(pathlib.Path(calisma) / kl.KESIT)
+            if kayit.get("nesil") != kimlik or not kayit.get("bekliyor"):
+                raise RuntimeError("Kesit sahipliği doğrulanamadı")
+            kl.agac_kaydet(calisma, kl.KESIT, kimlik)
+        class Kopru:
+            def ham_indir(self, t, hedef, boyut):
+                return self._iste("ham", t, str(hedef), boyut)
+            def medya_koy(self, yol, uzanti):
+                return self._iste("medya", str(yol), uzanti)
+            def _iste(self, *args):
+                kanal.send(args)
+                ok, sonuc = kanal.recv()
+                if not ok:
+                    permanent, message = sonuc
+                    raise (Kalici if permanent else Gecici)(message)
+                return sonuc
+        sonuc = (uretici or kesit_uret.isle)(veri, Kopru(), pathlib.Path(dizin))
+        kanal.send(("sonuc", sonuc))
+    except BaseException as e:
+        with contextlib.suppress(EOFError, OSError):
+            kanal.send(("hata", "Kalici" if siniflandir(e)[1] else "Gecici", str(e)))
+    finally:
+        kanal.close()
+
+
+def _kesit_calistir(veri, istemci, dizin, calisma, kimlik, uretici=None):
+    ctx = multiprocessing.get_context("spawn")
+    kanal, cocuk = ctx.Pipe()
+    proc = ctx.Process(target=_kesit_isci, args=(cocuk, veri, dizin, calisma, kimlik,
+                                                os.getpid(), kl.dogum(os.getpid()), uretici))
+    proc.start()
+    cocuk.close()
+    son = time.monotonic() + 7200
+    try:
+        while time.monotonic() < son:
+            if not kanal.poll(.2):
+                if not proc.is_alive():
+                    raise Gecici("Kesit işçisi sonuç vermeden kapandı")
+                continue
+            mesaj = kanal.recv()
+            if mesaj[0] == "sonuc":
+                return mesaj[1]
+            if mesaj[0] == "hata":
+                hata = Kalici if mesaj[1] in ("UretimHatasi", "Kalici") else Gecici
+                raise hata(mesaj[2])
+            try:
+                if mesaj[0] == "ham":
+                    sonuc = istemci.kesit_ham_indir(mesaj[1], pathlib.Path(mesaj[2]), mesaj[3])
+                elif mesaj[0] == "medya":
+                    sonuc = istemci.kesit_medya_koy(pathlib.Path(mesaj[1]), mesaj[2])
+                else:
+                    raise ValueError("Bilinmeyen kesit isteği")
+                kanal.send((True, sonuc))
+            except Exception as e:
+                kanal.send((False, (siniflandir(e)[1], str(e))))
+        raise Gecici("Kesit işçisi zaman aşımına uğradı")
+    except (EOFError, BrokenPipeError) as e:
+        raise Gecici("Cut worker connection closed") from e
+    finally:
+        kanal.close()
+        proc.join(2)
+        if proc.is_alive():
+            if not kl.agac_durdur(calisma, proc.pid, kimlik, ad=kl.KESIT):
+                proc.terminate()  # This exact spawned child has not registered its job yet.
+            proc.join(4)
+        if proc.is_alive():
+            raise Gecici("Kesit işçisi kapanıyor")
 
 
 def _sha256(yol: pathlib.Path) -> str:
@@ -359,6 +468,25 @@ class Istemci:
             return e.code, e.read() or b""
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             raise Gecici(f"Sunucuya ulaşılamadı ({type(e).__name__}).") from None
+
+    def yayin_gorsel_al(self, komut: str, sha: str) -> bytes:
+        """Her istek, yalnız bu etkin komut için sunucudan yeni izin alır."""
+        if (not KESIT_TASLAK.fullmatch(komut) or not SHA256.fullmatch(sha)
+                or not re.fullmatch(r"https://[A-Za-z0-9.-]+(?::[0-9]+)?", self.sunucu)):
+            raise Kalici("Görsel isteği geçersiz.")
+
+        yol = f"/ajan/kesit/yayin-gorsel/{komut}/{sha}.jpg"
+        req = urllib.request.Request(self.sunucu + yol, headers={**self.basliklar(), "Cache-Control": "no-cache"})
+        try:
+            with urllib.request.build_opener(ks.YonlendirmeYok).open(req, timeout=60) as resp:
+                if resp.status != 200:
+                    raise Kalici("Görsel izni doğrulanamadı.")
+                return resp.read(ks.JPEG_SINIR + 1)
+        except urllib.error.HTTPError as exc:
+            exc.close()
+            raise Kalici("Görsel izni doğrulanamadı.") from None
+        except OSError:
+            raise Gecici("Görsel alınamadı.") from None
 
     def _json(self, yontem, yol, veri=None, zaman=60) -> dict:
         govde = None if veri is None else json.dumps(veri, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
@@ -460,7 +588,8 @@ class Ajan:
         self.etkin = {True: "", False: ""}
         self._ws = None
         self._dongu: asyncio.AbstractEventLoop | None = None
-        self._giden_k = threading.RLock()
+        self._giden_k = threading.RLock()   # only around list changes, never across network I/O
+        self._bosalt_k = threading.Lock()   # one sender at a time; the event loop never takes it
         self._giden_yol = kok() / "giden.json"
         self.giden: list[dict] = [m for m in _json_oku(self._giden_yol, []) if isinstance(m, dict) and m.get("id")]
         self._esitle_k = threading.Lock()
@@ -472,9 +601,9 @@ class Ajan:
 
     # ---------------------------------------------------------------- mesajlaşma
     def _calisan_listesi(self, adet: int) -> list[str]:
-        """Elde olan işler 'id.jeton' olarak: panel yalnız aynı kiranın işini uzatır/geri yazar (DA #7)."""
-        with self._giden_k:
-            bekleyen = [f"{m['id']}.{m.get('jeton') or ''}" for m in self.giden]
+        """Elde olan işler 'id.jeton' olarak: panel yalnız aynı kiranın işini uzatır/geri yazar (DA #7).
+        Olay döngüsünde çalışır: kilit almaz (sonuç gönderen iş parçacığı döngüyü beklerken kilitlenme olmasın)."""
+        bekleyen = [f"{m['id']}.{m.get('jeton') or ''}" for m in list(self.giden)]
         suren = [f"{k}.{self.jetonlar.get(k, '')}" for k in list(self.calisan)]
         return list(dict.fromkeys(suren + bekleyen))[:adet]
 
@@ -514,15 +643,21 @@ class Ajan:
             self._giden_kaydet()
 
     def gideni_bosalt(self) -> int:
+        """Bekleyen sonuçları sırayla gönderir. Gönderim sırasında liste kilidi tutulmaz: durum mesajı (olay döngüsü)
+        listeyi okurken gönderimi beklemez, gönderim de döngüyü beklerken kilitlenmez."""
         n = 0
-        with self._giden_k:
-            for msj in list(self.giden):
+        with self._bosalt_k:
+            while True:
+                with self._giden_k:
+                    if not self.giden:
+                        break
+                    msj = self.giden[0]
                 if not self.gonder(msj):
                     break
-                self.giden.remove(msj)
+                with self._giden_k:                 # yeni kiraya uyarlanan kayıt (aynı iş, yeni jeton) listede kalır
+                    self.giden = [m for m in self.giden if m is not msj]
+                    self._giden_kaydet()
                 n += 1
-            if n:
-                self._giden_kaydet()
         return n
 
     def _gelen(self, metin) -> None:
@@ -613,13 +748,26 @@ class Ajan:
 
     def calistir(self, i: dict, agir: bool) -> dict:
         kimlik, tur = i["id"], str(i.get("tur") or "")
-        with self._giden_k:
-            if kimlik in self.calisan or any(m["id"] == kimlik for m in self.giden):
-                return {}
-        veri = i.get("veri") if isinstance(i.get("veri"), dict) else {}
         jeton = str(i.get("jeton") or "")[:40]
-        self.jetonlar[kimlik] = jeton
-        self.calisan[kimlik] = tur
+        with self._giden_k:
+            if kimlik in self.calisan:
+                # Panel kirası uykuda dolan işi yeniden kiraladı: iş ikinci kez başlamaz, süren deneme yeni kirayla
+                # bildirilir ve bitirilir (eski jetonla gelen sonuç reddedilir, iş kira dolana dek askıda kalırdı).
+                if jeton:
+                    self.jetonlar[kimlik] = jeton
+                return {}
+            bekleyen = next((m for m in self.giden if m.get("id") == kimlik), None)
+            if bekleyen is None:
+                self.jetonlar[kimlik] = jeton
+                self.calisan[kimlik] = tur
+            elif jeton and bekleyen.get("jeton") != jeton:  # bitmiş ama teslim edilememiş sonuç yeni kiraya geçer
+                self.giden = [dict(m, jeton=jeton) if m is bekleyen else m for m in self.giden]
+                self._giden_kaydet()
+        if bekleyen is not None:
+            gunluk(f"iş zaten bitmişti, sonucu yeniden gönderiliyor: {tur} {kimlik}")
+            self.gideni_bosalt()
+            return {}
+        veri = i.get("veri") if isinstance(i.get("veri"), dict) else {}
         self.etkin[agir] = tur
         _is_baglami.kimlik = kimlik
         t0 = time.monotonic()
@@ -636,9 +784,11 @@ class Ajan:
                 gunluk("".join(traceback.format_exception(e))[-2000:])
             gunluk(f"iş hata: {tur} {kimlik} ({'kalıcı' if kalici else 'geçici'}): {mesaj}")
             msj = {"t": "is_hata", "id": kimlik, "jeton": jeton, "mesaj": mesaj[:500], "kalici": kalici}
-        self.sonuc_birak(msj)
-        self.calisan.pop(kimlik, None)
-        self.jetonlar.pop(kimlik, None)
+        with self._giden_k:                       # iş sürerken yeni kira geldiyse sonuç onun jetonunu taşır
+            msj["jeton"] = self.jetonlar.get(kimlik) or jeton
+            self.sonuc_birak(msj)
+            self.calisan.pop(kimlik, None)
+            self.jetonlar.pop(kimlik, None)
         self.etkin[agir] = ""
         _is_baglami.kimlik = None
         self.gideni_bosalt()
@@ -1071,22 +1221,58 @@ class Ajan:
         taslak = veri.get("taslak")
         if not isinstance(taslak, str) or not KESIT_TASLAK.fullmatch(taslak):
             raise Kalici("Taslak kimliği geçersiz.")
-        ist = self.istemci
-
-        class _Kopru:   # kesit_uret.isle'nin beklediği iki yöntem -> panelin /ajan/kesit uçları
-            @staticmethod
-            def ham_indir(t, hedef, boyut):
-                return ist.kesit_ham_indir(t, hedef, boyut)
-
-            @staticmethod
-            def medya_koy(yol, uzanti):
-                return ist.kesit_medya_koy(yol, uzanti)
-
         dizin = kk.panel_dizini() / "kesit-is"
         dizin.mkdir(parents=True, exist_ok=True)
-        # Konuşma dökümü ve render ekran kartını kullanır: günlük klip turuyla aynı anda koşmaz (bekler, sonra sıraya döner).
-        with klip_kilidi("video yükleme taslağı", KILIT_BEKLE_SN[True]):
-            return kesit_uret.isle(veri, _Kopru(), dizin)
+        with klip_kilidi("video yükleme taslağı", KILIT_BEKLE_SN[True], oncelik=True) as sahip:
+            return _kesit_calistir(veri, self.istemci, dizin, yk.calisma_dizini(), sahip.kesit_kimlik)
+
+    def _gorsel_hazirla(self, veri: dict) -> dict:
+        if os.getenv("PANEL_IG_GORSEL_V1") != "1":
+            raise Kalici("Görsel aktarımı etkin değil.")
+        kid, shas = veri.get("komut"), veri.get("gorseller")
+        if (set(veri) != {"taslak", "komut", "oge", "ad", "gorseller", "video_sha256"}
+                or not isinstance(kid, str) or not KESIT_TASLAK.fullmatch(kid)
+                or veri["oge"] != "kesit:" + veri["taslak"]
+                or not isinstance(shas, list) or not 1 <= len(shas) <= 10
+                or not all(isinstance(s, str) and SHA256.fullmatch(s) for s in shas)
+                or veri["ad"] != ("instagram_gorsel" if len(shas) == 1 else "instagram_album")
+                or veri["video_sha256"] != hashlib.sha256(("ig-jpeg-v1:" + ",".join(shas)).encode("ascii")).hexdigest()):
+            raise Kalici("Görsel onayı geçersiz.")
+
+        def al(sha):
+            try:
+                data = self.istemci.yayin_gorsel_al(kid, sha)
+                ks.jpeg_dogrula(data, sha)
+                return data
+            except ValueError:
+                raise Kalici("Onaylı JPEG doğrulanamadı.") from None
+            except (Kalici, Gecici):
+                raise
+            except Exception:
+                raise Gecici("Görsel izni doğrulanamadı.") from None
+
+        # Bütün paketi önce doğrula. Önbellek veya eşit uzak boyut izin yerine geçmez.
+        for sha in shas:
+            al(sha)
+        try:
+            hedef = ky.hedef_dogrula(os.environ.get("KLIP_YUKLEME_HEDEFI") or ky.YUKLEME_HEDEFI_VARSAYILAN)
+            with tempfile.TemporaryDirectory() as tmp:
+                for sha in shas:
+                    ad = "kesit-" + sha + ".jpg"
+                    yerel = pathlib.Path(tmp) / ad
+                    yerel.write_bytes(al(sha))
+                    if _dosya_sha(yerel) != sha:
+                        raise Kalici("Aktarım öncesi görsel doğrulanamadı.")
+                    ky.scp_yukle(yerel, hedef, ad)
+        except (ky.Hata, OSError, subprocess.SubprocessError):
+            # Yeni denemede her dosya için etkin komut izni baştan alınır.
+            raise Gecici("Görsel aktarımı tamamlanamadı. Yetki yeniden denetlenecek.") from None
+        al(shas[-1])  # Tur çağrısından hemen önce komut hâlâ etkin mi?
+        try:
+            ky.paylasim_turu_baslat()
+        except (ky.Hata, OSError, subprocess.SubprocessError):
+            gunluk("Görseller aktarıldı. Paylaşım turu başlatılamadı, zamanlanmış tur kontrol edecek.")
+        return {"durum": "hazir"}
 
     def is_kesit_hazirla(self, veri: dict) -> dict:
         """Cio'nun Paylaş onayından sonra: onaylanan sürümü (özeti doğrulanmış) genel medya dizinine `kesit-<sha>.mp4`
@@ -1094,6 +1280,8 @@ class Ajan:
         taslak, mp4, sha, poster = veri.get("taslak"), veri.get("mp4"), veri.get("video_sha256"), veri.get("poster")
         if not isinstance(taslak, str) or not KESIT_TASLAK.fullmatch(taslak):
             raise Kalici("Taslak kimliği geçersiz.")
+        if "gorseller" in veri or veri.get("ad") in ("instagram_gorsel", "instagram_album"):
+            return self._gorsel_hazirla(veri)
         if not (isinstance(sha, str) and SHA256.fullmatch(sha) and mp4 == sha + ".mp4"):
             raise Kalici("Onaylanan video bilgisi geçersiz; panelden yeniden Paylaş'a bas.")
         if poster is not None and not (isinstance(poster, str) and KESIT_MEDYA_AD.fullmatch(poster)
@@ -1161,12 +1349,46 @@ def tek_kopya():
         return None
 
 
+def _gorsel_aktarim_denetle() -> int:
+    """A public test fixture only. Never read drafts or start a publication cycle."""
+    try:
+        from PIL import Image
+        taban = ks.yukle(ky.manifest_yolu()).get("taban")
+        if taban != ks.TABAN_VARSAYILAN:
+            raise ValueError()
+        hedef = ky.hedef_dogrula(os.environ.get("KLIP_YUKLEME_HEDEFI") or ky.YUKLEME_HEDEFI_VARSAYILAN)
+        with tempfile.TemporaryDirectory() as tmp:
+            yerel = pathlib.Path(tmp) / "deneme.jpg"
+            with Image.frombytes("L", (320, 320), os.urandom(320 * 320)) as im:
+                im.save(yerel, "JPEG")
+            sha = _dosya_sha(yerel)
+            ks.jpeg_dogrula(yerel.read_bytes(), sha)
+            ad = "kesit-" + sha + ".jpg"
+            ky.scp_yukle(yerel, hedef, ad)
+        with urllib.request.build_opener(ks.YonlendirmeYok).open(taban + ad, timeout=60) as resp:
+            if resp.status != 200:
+                raise ValueError()
+            ks.jpeg_dogrula(resp.read(ks.JPEG_SINIR + 1), sha)
+    except Exception:
+        print("Deneme görseli doğrulanamadı. Yayını açmayın.")
+        return 1
+    print("Genel deneme görseli HTTPS üzerinden aynı baytlarla doğrulandı.")
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="İçerik paneli bilgisayar ajanı")
     alt = p.add_subparsers(dest="komut")
     a = alt.add_parser("anahtar-uret", help="ajan.json yazar; yalnız SHA-256 özetini basar (sunucu .env KOMIXI_AJAN_OZET)")
     a.add_argument("--sunucu", required=True)
+    probe = alt.add_parser("gorsel-denetle", allow_abbrev=False, help="Genel test JPEG'i yükler ve HTTPS ile doğrular")
+    probe.add_argument("--genel-deneme-onayi", action="store_true", help="Herkese açık kalacak sentetik dosyayı onayla")
     args = p.parse_args(argv)
+    if args.komut == "gorsel-denetle":
+        if not args.genel_deneme_onayi:
+            print("Genel deneme dosyası için açık onay gerekir.")
+            return 1
+        return _gorsel_aktarim_denetle()
     if args.komut == "anahtar-uret":
         print(anahtar_uret(args.sunucu))
         return 0

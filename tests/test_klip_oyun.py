@@ -413,9 +413,10 @@ class KomutSatiriTesti(unittest.TestCase):
 
     def calistir(self, *argv):
         err, out = io.StringIO(), io.StringIO()
-        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(out):
+        with tempfile.TemporaryDirectory() as dizin, \
+                contextlib.redirect_stderr(err), contextlib.redirect_stdout(out):
             try:
-                kod = yk.main(['yeniden-uret', *argv])
+                kod = yk.main(['--dizin', dizin, 'yeniden-uret', *argv])
             except SystemExit as e:
                 kod = e.code
         return kod, out.getvalue(), err.getvalue()

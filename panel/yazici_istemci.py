@@ -19,6 +19,10 @@ from . import dogrula
 CANLI_SN = 180
 
 
+class KuyrugaBirakilmadi(OSError):
+    """The attempt failed while preparing its private file, before queue publication."""
+
+
 class Istemci:
     def __init__(self, klasor: Path | None):
         self.klasor = klasor
@@ -52,11 +56,24 @@ class Istemci:
 
     def birak(self, istek: dict):
         hedef = self.klasor / "istek" / f"{istek['id']}.json"
-        gecici = self.klasor / "istek" / f".{istek['id']}.yaziliyor"
-        fd = os.open(gecici, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o640)
+        # A crash while preparing must not strand the durable command ID behind
+        # an orphaned temp file. The worker only consumes the final <id>.json.
+        gecici = self.klasor / "istek" / f".{istek['id']}.{secrets.token_hex(8)}.yaziliyor"
+        try:
+            fd = os.open(gecici, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o640)
+        except FileExistsError:
+            # Another attempt may still own this file; its outcome is unknown.
+            raise
+        except OSError as e:
+            raise KuyrugaBirakilmadi(str(e)) from e
         try:
             with os.fdopen(fd, "w", encoding="utf-8") as f:
                 json.dump(istek, f, ensure_ascii=False)
+        except OSError as e:
+            with contextlib.suppress(OSError):
+                os.unlink(gecici)
+            raise KuyrugaBirakilmadi(str(e)) from e
+        try:
             os.replace(gecici, hedef)
         except BaseException:
             with contextlib.suppress(OSError):
@@ -73,6 +90,9 @@ class Istemci:
         return d if isinstance(d, dict) and d.get("id") == kimlik else None
 
     def gonder(self, istek: dict, bekle: float = 40.0) -> dict:
+        onceki = self.sonuc(istek["id"])
+        if onceki:
+            return onceki
         self.birak(istek)
         son = time.monotonic() + bekle
         while time.monotonic() < son:

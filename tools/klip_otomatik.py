@@ -22,6 +22,8 @@ import re
 import subprocess
 import sys
 import time
+import threading
+import uuid
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(KOK / "tools"))
@@ -106,30 +108,50 @@ def yayinci_calistir(ad: str, log: Gunluk) -> int:
     """Alt süreci satır satır loga yazar; üretilen mp4 sayısını döndürür."""
     komut = [sys.executable, str(KOK / "tools" / "yayin_klip.py"), "--ayar", str(AYAR), "--dizin", str(CALISMA),
              "otomatik", "--yayinci", ad, "--en-cok", EN_COK_YAYIN, "--konusma"]
-    env = {**os.environ, "PYTHONUTF8": "1", "PYTHONUNBUFFERED": "1", "KLIP_YAYINCILAR": str(AYAR), "YAYIN_KLIP_DIZIN": str(CALISMA)}
-    p = subprocess.Popen(komut, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, text=True,
-                         encoding="utf-8", errors="replace", env=env, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    env = {**os.environ, "PYTHONUTF8": "1", "PYTHONUNBUFFERED": "1", "KLIP_YAYINCILAR": str(AYAR),
+           "YAYIN_KLIP_DIZIN": str(CALISMA)}
+    p = kk.isci_baslat(CALISMA, komut, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                       stdin=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace",
+                       env=env, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     bitis = time.monotonic() + YAYINCI_ZAMAN_ASIMI
+    ilk_kredi = kk.son_devir_kredisi(CALISMA, p.klip_sahibi[1], 0.)
     n = 0
-    import threading
-    zaman = threading.Timer(YAYINCI_ZAMAN_ASIMI, lambda: p.kill())
-    zaman.daemon = True
-    zaman.start()
+
+    def oku():
+        nonlocal n
+        with p.stdout:
+            for ham in p.stdout:
+                s = " ".join(ham.split())[:400]
+                if s:
+                    log.yaz(f"  {ad}: {s}")
+                    n += int(s.lower().endswith(".mp4"))
+
+    okuyucu = threading.Thread(target=oku, daemon=True)
+    okuyucu.start()
+    kredi = 0.
+    asim = False
     try:
-        for ham in p.stdout:
-            s = " ".join(ham.split())[:400]
-            if not s:
-                continue
-            log.yaz(f"  {ad}: {s}")
-            if s.lower().endswith(".mp4"):
-                n += 1
-            if time.monotonic() > bitis:
+        while p.poll() is None:
+            try:
+                kredi = max(kredi, kk.devir_kredisi(CALISMA, p.klip_sahibi[1]) - ilk_kredi)
+            except (kk.KilitDolu, OSError, ValueError, KeyError, TypeError):
+                pass  # doğrulanmamış süre eklenmez
+            kalan = bitis + kredi - time.monotonic()
+            if kalan <= 0:
+                kredi = max(kredi, kk.son_devir_kredisi(CALISMA, p.klip_sahibi[1], ilk_kredi + kredi) - ilk_kredi)
+                if bitis + kredi > time.monotonic():
+                    continue
+                asim = True
                 break
+            with contextlib.suppress(subprocess.TimeoutExpired):
+                p.wait(timeout=min(.25, kalan))
     finally:
-        zaman.cancel()
-    rc = p.wait()
-    if time.monotonic() > bitis:
-        log.yaz(f"  {ad}: zaman aşımı ({YAYINCI_ZAMAN_ASIMI // 3600} sa), durduruldu")
+        kk.isci_durdur(p)
+        okuyucu.join(timeout=2)
+    rc = p.returncode
+    if asim or okuyucu.is_alive():
+        log.yaz(f"  {ad}: zaman aşımı; süreç ağacı durduruldu, devir süresi {kredi:.1f} sn")
+        rc = 124
     log.yaz(f"{ad}: bitti (çıkış kodu {rc}, {n} yeni klip)")
     return n if rc == 0 else -n - 1000      # hata işareti: negatif
 
@@ -171,11 +193,17 @@ def main(argv=None) -> int:
             hatali += 1
         adlar = sirala_doner(adlar)
         log.yaz(f"Etkin yayıncı (bu tur sırası): {', '.join(adlar) or '(yok)'}")
+        tur = uuid.uuid4().hex
+        if not kuru:
+            uyku.enter_context(kk.GunlukSirasi(CALISMA, tur))
         for ad in adlar:
             if kuru:
                 log.yaz(f"[kuru] {ad}: yayin_klip otomatik çalıştırılmadı (sıra kaydı değişmez)")
                 continue
-            kilit = kk.Kilit(CALISMA, "günlük otomatik")
+            # Panelde bekleyen yüklenen kesit varsa önce o kilidi alsın (yayıncılar arası boşluk 10 sn'lik yoklamaya kalmaz).
+            kk.oncelige_yol_ver(CALISMA)
+            # devreder: alt süreç döküm/kesim arasında bekleyen kesite yol verir (klip_kilit.DevirNoktasi)
+            kilit = kk.Kilit(CALISMA, "günlük otomatik", devreder=True, tur=tur)
             bitis = time.monotonic() + BEKLEME_SN
             while True:
                 try:

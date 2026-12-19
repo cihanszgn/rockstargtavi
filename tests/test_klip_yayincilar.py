@@ -537,11 +537,81 @@ def betik_yaz(kok: pathlib.Path, ad: str, kaynak: str) -> list[str]:
     return [sys.executable, str(yol)]
 
 
+class _IsciTakibi:
+    """Join only this fixture's readers before its temporary directory is deleted."""
+
+    def __init__(self, yi):
+        self.yi = yi
+        self.okuyucular = []
+        self.dizin = yk.calisma_dizini()
+        oku = yi.cikar._oku
+        def izle(proc):
+            self.okuyucular.append((threading.current_thread(), proc))
+            oku(proc)
+        yi.cikar._oku = izle
+
+    def kapat(self):
+        deadline = time.monotonic() + 30
+        try:
+            self.yi.kapat()
+        except BaseException as asil:
+            try:
+                self._temizligi_bekle(deadline)
+            except BaseException as temizlik:
+                asil.add_note(f'Fixture cleanup also failed: {temizlik!r}')
+            raise
+        else:
+            self._temizligi_bekle(deadline)
+
+    def _temizligi_bekle(self, deadline):
+        while time.monotonic() < deadline:
+            with self.yi.cikar.kilit:
+                serbest = self.yi.cikar.dosya_kilidi is None
+            if serbest:
+                break
+            time.sleep(.05)
+        for thread, proc in self.okuyucular:
+            thread.join(max(0, deadline - time.monotonic()))
+            assert not thread.is_alive(), 'reader cleanup timed out'
+            assert proc.poll() is not None, 'worker cleanup timed out'
+        with self.yi.cikar.kilit:
+            assert self.yi.cikar.dosya_kilidi is None, 'worker still owns lock'
+        assert not (self.dizin / kyc.kk.KILIT_ADI).exists(), 'worker lock remains'
+
+
+def _son_satiri_bekle(oku, satir):
+    deadline = time.monotonic() + 30
+    while True:
+        durum = oku()
+        if durum.get('son_satir') == satir:
+            return durum
+        if time.monotonic() >= deadline:
+            raise AssertionError(f'Expected output {satir!r}; last state: {durum!r}')
+        time.sleep(.05)
+
+
+class IsciTakibiHataDurumu(unittest.TestCase):
+    def test_kapat_hatasi_temizlik_hatasiyla_maskelenmez(self):
+        asil = RuntimeError('shutdown failed')
+        yi = mock.Mock()
+        yi.kapat.side_effect = asil
+        yi.cikar.kilit = threading.Lock()
+        yi.cikar.dosya_kilidi = object()
+        takibi = _IsciTakibi(yi)
+        # Expire the bounded wait immediately; the outstanding lock still fails cleanup.
+        with mock.patch.object(time, 'monotonic', side_effect=[0, 31]):
+            with self.assertRaises(RuntimeError) as hata:
+                takibi.kapat()
+        self.assertIs(hata.exception, asil)
+        self.assertTrue(any('worker still owns lock' in n for n in asil.__notes__))
+
+
 class KlipCikarma(AyarTemel):
     def setUp(self):
         super().setUp()
         self.yi = kyc.YayinciIsleri()
-        self.addCleanup(self.yi.kapat)
+        self.isci_takibi = _IsciTakibi(self.yi)
+        self.addCleanup(self.isci_takibi.kapat)
         self.an = kyc.anahtar(self.veri()["yayincilar"][1])
 
     def komut(self, kaynak):
@@ -593,11 +663,8 @@ class KlipCikarma(AyarTemel):
         self.yi.klip_cikar({"anahtar": self.an}, False)
         with self.assertRaisesRegex(kyc.Hata, "Zaten"):
             self.yi.klip_cikar({"anahtar": self.an}, False)
-        for _ in range(100):
-            if self.yi.cikar.goster().get("son_satir") == "basladi":
-                break
-            time.sleep(0.05)
-        self.assertEqual(self.yi.cikar.goster()["durum"], "calisiyor")
+        d = _son_satiri_bekle(self.yi.cikar.goster, "basladi")
+        self.assertEqual(d["durum"], "calisiyor")
         self.assertTrue(self.yi.calisiyor())
         self.yi.cikar.iptal()
         self.assertTrue(self.yi.cikar.bekle(20))
@@ -653,15 +720,22 @@ class PanelRotalari(KlipYayinTemel, AyarTemel):
         KlipYayinTemel.setUp(self)
         self.paket_yaz()
         self.sunucu = ky.sunucu_baslat(0, str(self.manifest))
+        self.isci_takibi = _IsciTakibi(self.sunucu.yayinci)
         self.port = self.sunucu.port
         self.is_parcasi = threading.Thread(target=self.sunucu.serve_forever, daemon=True)
         self.is_parcasi.start()
         self.addCleanup(self._kapat)
 
     def _kapat(self):
-        self.sunucu.shutdown()
-        self.sunucu.server_close()
-        self.is_parcasi.join(5)
+        try:
+            self.sunucu.shutdown()
+            self.sunucu.server_close()
+        finally:
+            try:
+                self.isci_takibi.kapat()
+            finally:
+                self.is_parcasi.join(5)
+                assert not self.is_parcasi.is_alive(), 'server cleanup timed out'
 
     istek = SayfaSunucusu.istek
 
@@ -741,18 +815,15 @@ class PanelRotalari(KlipYayinTemel, AyarTemel):
         self.assertEqual(e["klip_sayisi"], 1)
 
     def test_klip_cikar_ve_durum_ve_kesimle_cakisma(self):
-        k = betik_yaz(self.kok, "sahte", "import time;print('çalışıyor',flush=True);time.sleep(30)")
+        # Deliberately exceed the previous five-second readiness poll.
+        k = betik_yaz(self.kok, "sahte", "import time;time.sleep(6);print('çalışıyor',flush=True);time.sleep(30)")
         an = kyc.anahtar(self.veri()["yayincilar"][1])
         with mock.patch.object(kyc, "CIKAR_KOMUTU", k):
             s, v = self.post("klip-cikar", {"anahtar": an})
             self.assertEqual((s, v["ok"]), (200, True))
             s, v = self.post("klip-cikar", {"anahtar": an})
             self.assertEqual(s, 422)                     # aynı anda tek iş
-            for _ in range(100):
-                d = json.loads(self.al("is")[1])
-                if d.get("son_satir"):
-                    break
-                time.sleep(0.05)
+            d = _son_satiri_bekle(lambda: json.loads(self.al("is")[1]), "çalışıyor")
             self.assertEqual((d["durum"], d["yayinci"], d["son_satir"]), ("calisiyor", "wtcN", "çalışıyor"))
             self.assertEqual(self.al("is", belirtec=False)[0], 403)
             # klip çıkarma sürerken yeniden kesim sıraya girmez
@@ -770,6 +841,21 @@ class PanelRotalari(KlipYayinTemel, AyarTemel):
             s, v = self.post("klip-cikar", {"anahtar": an})
         self.assertEqual(s, 422)
         self.assertIn("yeniden kesiliyor", v["mesaj"])
+
+    def test_hata_sonrasi_okuyucu_ve_kilit_temizlenir(self):
+        k = betik_yaz(self.kok, "sahte", "import time;time.sleep(30)")
+        an = kyc.anahtar(self.veri()["yayincilar"][1])
+        with mock.patch.object(kyc, "CIKAR_KOMUTU", k):
+            self.assertEqual(self.post("klip-cikar", {"anahtar": an})[0], 200)
+            with self.assertRaisesRegex(AssertionError, "synthetic failure"):
+                try:
+                    self.fail("synthetic failure")
+                finally:
+                    self._kapat()
+        self.assertTrue(self.isci_takibi.okuyucular)
+        # Windows rejects deletion if any reader still holds the guard file.
+        self.gecici.cleanup()
+        self.assertFalse(self.kok.exists())
 
     def test_sunucu_kapaninca_is_durur(self):
         k = betik_yaz(self.kok, "sahte", "import time;time.sleep(60)")

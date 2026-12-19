@@ -29,6 +29,7 @@ import buyuk_model  # noqa: E402
 import kesit_efekt  # noqa: E402
 import klip_kurgu  # noqa: E402
 import klip_stil  # noqa: E402
+from panel import font_kurallari, stil_kurallari  # noqa: E402
 
 G, Y, FPS = 1080, 1920, 30
 EN_AZ, EN_COK = 15.0, 59.0
@@ -397,15 +398,22 @@ def kanca_karti(kanca: str, stil: dict, ust_bant: int | None) -> dict | None:
     kutulu = ac.get("kutu") == "dolu"
     kontur = 0 if kutulu else max(3, int(ac.get("kontur") or 4))
     golge = int(ac.get("golge") or 0)
+    # Taslağa özel yazı seçimi (stil_kurallari.yazi_uygula) kartın en büyük boyutunu ve altyazının yerini verir;
+    # seçim yoksa bu iki değer eskisiyle aynıdır (çıktı bayt bayt aynı).
+    tavan = ac.get("boyut_en_cok")
+    alt_sinir = KART["alt_sinir"]
+    ay = stil.get("altyazi") or {}
+    if "alt_pay" in ay:      # altyazı (en çok 2 satır, satır ~1,3 x boyut) kartın altında kalsın
+        alt_sinir = min(alt_sinir, Y - int(ay["alt_pay"]) - round(2.6 * int(ay.get("boyut") or 56)))
     secim, bantta = None, False
     if ust_bant is not None:
-        ust_s, alt_s = KART["ust_sinir"], min(int(ust_bant) - KART["goruntu_boslugu"], KART["alt_sinir"])
-        d = _duzen(kanca, font_yol, kontur, alt_s - ust_s) if alt_s > ust_s else None
+        ust_s, alt_s = KART["ust_sinir"], min(int(ust_bant) - KART["goruntu_boslugu"], alt_sinir)
+        d = _duzen(kanca, font_yol, kontur, alt_s - ust_s, en_buyuk=tavan) if alt_s > ust_s else None
         if d and d[0] >= KART["bant_en_az"]:
             secim, bantta = d, True
     if not secim:
-        ust_s, alt_s = KART["ust_sinir"], KART["alt_sinir"]
-        secim = _duzen(kanca, font_yol, kontur, alt_s - ust_s, en_buyuk=KART["tam_ekran_boyut"])
+        ust_s, alt_s = KART["ust_sinir"], alt_sinir
+        secim = _duzen(kanca, font_yol, kontur, alt_s - ust_s, en_buyuk=tavan or KART["tam_ekran_boyut"])
     if not secim:
         raise UretimHatasi("Kanca yazısı karta sığmıyor.")
     boy, satirlar = secim
@@ -478,6 +486,74 @@ def _kart_alani(kart_alt: int, sure: float) -> str:
             "[asil][acilis]overlay=eof_action=pass")
 
 
+def yazi_stili(stil, ham_yazi, kanal: str = "komixi") -> tuple[dict, dict]:
+    """Taslağın yazı görünümü seçimini (panelden) doğrular ve stile uygular -> (stil sözlüğü, uygulanan seçim).
+    Kural paneldekiyle aynıdır (stil_kurallari.yazi_coz); ek olarak yazı tipi bu bilgisayarda bulunmalı ve
+    Türkçe harfleri çizmeli. Uymazsa Türkçe UretimHatasi: video üretilmez, panel nedeni gösterir."""
+    belge = klip_stil.yukle()
+    yazi, h = stil_kurallari.yazi_coz(ham_yazi, [t["kimlik"] for t in belge["yazi_tipleri"]])
+    if h:
+        raise UretimHatasi(h[0])
+    for grup in yazi.values():
+        kimlik = grup.get("yazi_tipi")
+        if not kimlik:
+            continue
+        try:
+            eksik = font_kurallari.turkce_eksik(klip_stil.yazi_tipi_yolu(kimlik, belge))
+        except Exception as e:  # noqa: BLE001
+            raise UretimHatasi(f"Seçilen yazı tipi bu bilgisayarda açılamadı ({kimlik}); başka yazı tipi seç.") from e
+        if eksik:
+            raise UretimHatasi(f"Seçilen yazı tipinde Türkçe harf eksik ({kimlik}: {eksik}); başka yazı tipi seç.")
+    return stil_kurallari.yazi_uygula(_stil(stil, kanal), yazi), yazi
+
+
+def _ses_olc(ff, girdi, filtre=""):
+    """EBU R128: aynı stereo kesitte ve AAC çözüldükten sonra I ve gerçek tepe."""
+    r = _calistir([ff, "-hide_banner", "-nostats", "-nostdin", *girdi, "-map", "0:a:0", "-af",
+                   filtre + "ebur128=peak=true:framelog=verbose", "-f", "null", "-"], "Ses ölçümü", 300)
+    ozet = r.stderr.decode("utf-8", "replace").rsplit("Summary:", 1)[-1]
+
+    def oku(alan):
+        m = re.search(alan + r":\s*(-?\d+(?:\.\d+)?|-?inf|nan)\s", ozet)
+        if not m:
+            raise UretimHatasi("Ses ölçümü okunamadı.")
+        return float(m[1])
+
+    return _olcum_degerleri(oku("I"), oku("Peak"))
+
+
+def _olcum_degerleri(i, tp):
+    # Dijital sessizlikte tepe -inf, kapı altındaki seslerde loudnorm I=-inf döndürür.
+    if i == -math.inf and tp < -60:
+        i = None
+    elif not math.isfinite(i):
+        raise UretimHatasi("Ses ölçümü geçersiz.")
+    if tp == -math.inf and (i is None or i < -60):
+        tp = None
+    elif not math.isfinite(tp):
+        raise UretimHatasi("Ses ölçümü geçersiz.")
+    return i, tp
+
+
+def _yedek_olc(ff, girdi, filtre=""):
+    """loudnorm'un yalnız giriş istatistiklerini oku. Filtre çıkışı kullanılmaz."""
+    r = _calistir([ff, "-hide_banner", "-nostats", "-nostdin", *girdi, "-map", "0:a:0", "-af",
+                   filtre + "loudnorm=print_format=json", "-f", "null", "-"], "Ses ölçümü", 300)
+    log = r.stderr.decode("utf-8", "replace")
+    try:
+        veri = json.loads(log[log.rindex("{"):log.rindex("}") + 1])
+        i, tp = float(veri["input_i"]), float(veri["input_tp"])
+    except (ValueError, TypeError, KeyError):
+        raise UretimHatasi("Yedek ses ölçümü okunamadı.") from None
+    return _olcum_degerleri(i, tp)
+
+
+def _ses_filtresi(kazanc, tavan):
+    # Sabit kazanç ve gecikmesi telafi edilen tepe sınırlayıcı. Otomatik kazanç kapalı.
+    return (f"volume={kazanc:.3f}dB,aresample=192000,"
+            f"alimiter=limit={10 ** (tavan / 20):.6f}:level=false:latency=true,aresample=48000")
+
+
 def cikti_uret(kaynak: Path, cikti: Path, *, bilgi: dict, bas: float, bit: float, yerlesim: str, efekt: str,
                vurgular: list, olaylar: list, kanca: str, stil, calisma: Path, kanal: str = "komixi",
                ff: str | None = None, efekt_filtre=None) -> dict:
@@ -506,7 +582,8 @@ def cikti_uret(kaynak: Path, cikti: Path, *, bilgi: dict, bas: float, bit: float
     if kart and not kart["bantta"]:
         zincir.append(_kart_alani(kart["kutu"][3], dur))
     if olaylar:
-        (calisma / "altyazi.ass").write_text(klip_kurgu.ass_yaz(olaylar, 955, altyazi=stil["altyazi"]),
+        alt_pay = int(stil["altyazi"].get("alt_pay") or stil_kurallari.YAZI_ALT_PAY)
+        (calisma / "altyazi.ass").write_text(klip_kurgu.ass_yaz(olaylar, alt_pay, altyazi=stil["altyazi"]),
                                              encoding="utf-8")
         zincir.append(klip_kurgu.ass_filtresi("altyazi.ass", stil["altyazi"], calisma))
     if kart:
@@ -516,8 +593,23 @@ def cikti_uret(kaynak: Path, cikti: Path, *, bilgi: dict, bas: float, bit: float
     else:
         grafik = "[0:v]" + ",".join(zincir + ["format=yuv420p"]) + "[v]"
     girdi = ["-ss", f"{ss:.3f}", "-i", str(Path(kaynak).resolve())]
+    girdi_i = girdi_tp = None
+    kazanc, tavan = 0.0, -2.0
     if bilgi.get("ses"):
-        grafik += f";[0:a]atrim=start={a}:end={b},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo[a]"
+        kes = f"atrim=start={a}:end={b},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
+        try:
+            girdi_i, girdi_tp = _ses_olc(ff, girdi, kes)
+        except UretimHatasi:
+            if dur >= 3:
+                raise
+            try:
+                girdi_i, girdi_tp = _yedek_olc(ff, girdi, kes)
+            except UretimHatasi:
+                # Ölçülemeyen kısa kesitte önce yalnız tepeyi sınırla, kazancı AAC'den hesapla.
+                tavan = -3.0
+        if girdi_i is not None and girdi_i >= -60:
+            kazanc = -14 - girdi_i
+        grafik += f";[0:a]{kes}{_ses_filtresi(kazanc, tavan)}[a]"
     else:
         girdi += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
         grafik += f";[1:a]atrim=duration={dur},asetpts=PTS-STARTPTS[a]"
@@ -528,9 +620,41 @@ def cikti_uret(kaynak: Path, cikti: Path, *, bilgi: dict, bas: float, bit: float
                "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS), "-fps_mode", "cfr",
                "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(gecici.name)],
               "Video üretimi", 3600, cwd=calisma)
+    # AAC tepeyi yükseltebilir. Düzeltmede görüntü kopyalanır, ses yine ham kesitten gelir.
+    for deneme in range(3):
+        aac = ["-i", str(gecici)]
+        try:
+            cikti_i, cikti_tp = _ses_olc(ff, aac)
+        except UretimHatasi:
+            try:
+                cikti_i, cikti_tp = _yedek_olc(ff, aac)
+            except UretimHatasi:
+                raise UretimHatasi("Ses düzeyi doğrulanamadı; video hazırlanmadı. Tekrar üretmeyi deneyin; "
+                                   "sürerse ses ölçüm araçlarını kontrol edin.") from None
+        # Sessizlik istisnasını yalnız çözülen son AAC belirler; giriş etiketi güvence değildir.
+        if (cikti_i is None or cikti_i <= -60) and (cikti_tp is None or cikti_tp <= -60):
+            break
+        if cikti_i is None or cikti_tp is None:
+            raise UretimHatasi("Çıktının ses düzeyi ölçülemedi.")
+        # EBU özeti onda bir basamağa yuvarlanır. Sınırda 0,1 pay bırak.
+        if -14.9 <= cikti_i <= -13.1 and cikti_tp <= -1.1:
+            break
+        if deneme == 2:
+            raise UretimHatasi(f"Ses düzeyi hedef dışında kaldı ({cikti_i} LUFS, {cikti_tp} dBTP); "
+                               "video hazırlanmadı. Tekrar üretmeyi deneyin; sürerse kaynak sesi kontrol edin.")
+        kazanc += -14 - cikti_i
+        if cikti_tp > -1.1:
+            tavan -= cikti_tp + 1.8
+        yeni = calisma / f"ses-{deneme}.mp4"
+        _calistir([ff, "-y", "-v", "error", *girdi, "-i", str(gecici), "-map", "1:v:0", "-c:v", "copy",
+                   "-map", "0:a:0", "-af", kes + _ses_filtresi(kazanc, tavan), "-t", f"{dur:.3f}",
+                   "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(yeni)], "Ses düzeltme", 300)
+        yeni.replace(gecici)
     Path(cikti).parent.mkdir(parents=True, exist_ok=True)
     shutil.move(str(gecici), str(cikti))
-    return ffprobe_bilgi(Path(cikti))
+    return {**ffprobe_bilgi(Path(cikti)), "ses_olcumu": {
+        "dogrulandi": True, "uyari": None,
+        "girdi_lufs": girdi_i, "girdi_dbtp": girdi_tp, "cikti_lufs": cikti_i, "cikti_dbtp": cikti_tp}}
 
 
 def poster_uret(ff: str, mp4: Path, hedef: Path, sure: float):
@@ -672,6 +796,9 @@ def isle(veri: dict, istemci, is_dizin: Path, *, cagir=None, dokum=None, ff: str
         gecici.replace(ham)
     bilgi = ffprobe_bilgi(ham)
     kanal = (ayar.get("hedef") or {}).get("kanal") or "komixi"
+    stil, yazi = ayar.get("stil") or None, {}
+    if ayar.get("yazi"):        # taslağa özel yazı görünümü; yoksa eski yol (stil kimliği) aynen kalır
+        stil, yazi = yazi_stili(stil, ayar["yazi"], kanal)
     kelimeler = _onbellekli_dokum(ff, ham, kok, bool(bilgi["ses"]), dokum)
 
     vurgu_yol = kok / "vurgular.json"
@@ -694,7 +821,7 @@ def isle(veri: dict, istemci, is_dizin: Path, *, cagir=None, dokum=None, ff: str
              "secim": {"bas": round(bas, 3), "bit": round(bit, 3), "otomatik": mod == "ilk"},
              "altyazi": altyazi, "vurgular": [float(v) for v in vurgular], "metin": None,
              "ai": None, "surum": None, "stil": ayar.get("stil") or "", "efekt": ayar.get("efekt") or "",
-             "yerlesim": ayar.get("yerlesim") or ""}
+             "yerlesim": ayar.get("yerlesim") or "", "yazi": yazi}
 
     if mod in ("ilk", "metin") and not ayar.get("metin"):
         dokum_metin = " ".join(str(w["metin"]).strip() for w in kelimeler if bas <= w["bas"] < bit)
@@ -708,10 +835,12 @@ def isle(veri: dict, istemci, is_dizin: Path, *, cagir=None, dokum=None, ff: str
         cikti = kok / f"surum-{veri.get('surum_no') or 1}.mp4"
         b = cikti_uret(ham, cikti, bilgi=bilgi, bas=bas, bit=bit, yerlesim=ayar.get("yerlesim") or "bulanik",
                        efekt=ayar.get("efekt") or "nabiz", vurgular=vurgular, olaylar=olaylar,
-                       kanca=metin.get("kanca") or "", stil=ayar.get("stil") or None,
+                       kanca=metin.get("kanca") or "", stil=stil,
                        calisma=kok / "calisma", kanal=kanal, ff=ff, efekt_filtre=efekt_filtre)
         if (b["genislik"], b["yukseklik"]) != (G, Y):
             raise UretimHatasi(f"Çıktı boyutu yanlış: {b['genislik']}x{b['yukseklik']}")
+        if "ses_olcumu" in b:
+            paket["ses_olcumu"] = b["ses_olcumu"]
         poster = kok / "kapak.jpg"
         poster_uret(ff, cikti, poster, b["sure"])
         paket["surum"] = {"mp4": istemci.medya_koy(cikti, "mp4"), "poster": istemci.medya_koy(poster, "jpg"),

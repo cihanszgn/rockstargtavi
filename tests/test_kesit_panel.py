@@ -353,7 +353,7 @@ def test_ai_basarisizsa_taslak_bos_metin_ve_nedenle_gelir(kc):
 
 def test_pc_kapaliysa_sayfa_bunu_soyler(kc):
     t = yeni_taslak(kc)
-    assert "Bilgisayar kapalı" in kc.get(f"/kesit/{t}").text
+    assert "Bilgisayar bağlantısı kesildi" in kc.get(f"/kesit/{t}").text
 
 
 def test_medya_girissiz_verilmez(kc):
@@ -368,6 +368,121 @@ def test_medya_girissiz_verilmez(kc):
 def _form(c, t):
     s = c.get(f"/kesit/{t}").text
     return {"csrf": jeton(s), "rev": jeton(s, "rev")}
+
+
+def test_ilk_sonuc_elle_kesimi_korur_ve_eski_onizleme_paylasilmaz(kc):
+    t = yeni_taslak(kc)
+    veri = dict(_form(kc, t), islem="kaydet", bas="1", bit="5", baslik="Benim başlığım",
+                kanca="Benim kancam", yerlesim="bulanik", efekt="sade")
+    assert kc.post(f"/kesit/{t}/islem", data=veri, follow_redirects=False).status_code == 303
+    paket = dict(_paket(t), yerlesim="kirp", efekt="nabiz", secim={"bas": 0, "bit": 8})
+    ajan_bitir(kc, t, paket)
+    sayfa = kc.get(f"/kesit/{t}").text
+    tas = kesit.depo(kc.app).taslak(t)
+    assert tas["secim"] == {"bas": 1, "bit": 5, "otomatik": False}
+    assert tas["metin"]["baslik"] == "Benim başlığım"
+    assert tas["yerlesim"] == "bulanik" and tas["efekt"] == "sade"
+    uygulanan = tas["surumler"][0]["ayar"]
+    assert uygulanan["secim"] == {"bas": 0, "bit": 8, "otomatik": True}
+    assert uygulanan["yerlesim"] == "kirp" and uygulanan["efekt"] == "nabiz"
+    assert "Önizleme güncel değil" in sayfa and f'action="/kesit/{t}/paylas"' not in sayfa
+
+
+def test_beklerken_duzenlenen_form_bitis_ve_cakismada_korunur(kc, tmp_path):
+    pw = pytest.importorskip("playwright.sync_api")
+    t = yeni_taslak(kc)
+    yol = f"/kesit/{t}"
+    hatalar, yukleme = [], []
+
+    def karsila(route):
+        req = route.request
+        if not req.url.startswith("https://testserver/"):
+            hatalar.append(req.url)
+            return route.abort()
+        if req.method == "POST" and req.url.endswith(yol + "/islem"):
+            r = kc.post(yol + "/islem", content=req.post_data_buffer,
+                        headers={"content-type": req.headers["content-type"]}, follow_redirects=False)
+        elif req.method == "GET":
+            if req.url == "https://testserver" + yol:
+                yukleme.append(req.url)
+            r = kc.get(req.url)
+        else:
+            hatalar.append(req.method)
+            return route.abort()
+        route.fulfill(status=r.status_code, body=r.content, content_type=r.headers.get("content-type", ""))
+
+    with pw.sync_playwright() as p:
+        b = p.chromium.launch(args=["--disable-gpu"])
+        s = b.new_page(viewport={"width": 390, "height": 844}, service_workers="block")
+        s.route("**/*", karsila)
+        s.on("pageerror", lambda hata: hatalar.append(str(hata)))
+        s.on("dialog", lambda d: d.accept())
+        s.clock.install()
+        s.goto("https://testserver" + yol)
+        s.get_by_label("Başlık", exact=True).fill("Kendi başlığım")
+        s.get_by_label("Başlangıç (sn)").fill("1")
+        s.get_by_label("Bitiş (sn)").fill("5")
+        ajan_bitir(kc, t, _paket(t))
+        s.clock.fast_forward(8500)
+        pw.expect(s.locator("[data-kirli-uyari]")).to_be_visible(timeout=3000)
+        pw.expect(s.locator(".bas .rozet").first).to_contain_text("Düzenlemeye hazır")
+        pw.expect(s.locator(".bas .rozet").first).to_have_class("rozet iyi")
+        pw.expect(s.locator("[data-sirada]")).to_have_text("0")
+        pw.expect(s.locator("[data-calisiyor]")).to_have_text("0")
+        pw.expect(s.locator(".pc-not")).not_to_contain_text("Günlük klip")
+        assert len(yukleme) == 1
+        with s.expect_navigation() as yanit:
+            s.get_by_role("button", name="Kaydet", exact=True).click()
+        assert yanit.value.status == 409
+        pw.expect(s.get_by_label("Başlık", exact=True)).to_have_value("Kendi başlığım")
+        pw.expect(s.locator('textarea[name="aciklama"]')).to_have_value("Gerçek açıklama")
+        pw.expect(s.get_by_label("Bitiş (sn)")).to_have_value("5.0")
+        assert kesit.depo(kc.app).taslak(t)["metin"]["baslik"] == "Gerçek başlık"
+        s.get_by_label("Güncel taslağı kontrol ettim", exact=False).check()
+        s.screenshot(path=tmp_path / "cakisma-390.png")
+        s.get_by_role("button", name="Kaydet", exact=True).click()
+        son = kesit.depo(kc.app).taslak(t)
+        assert son["metin"]["baslik"] == "Kendi başlığım" and son["metin"]["kanca"] == "Bunu izle"
+        assert son["secim"] == {"bas": 1, "bit": 5, "otomatik": False}
+        assert not hatalar
+        b.close()
+
+
+@pytest.mark.parametrize("mod", ["ilk", "yeniden"])
+@pytest.mark.parametrize("olcum", [
+    {"dogrulandi": False, "uyari": "AAC doğrulanamadı"},
+    {"dogrulandi": True, "cikti_lufs": -2.5, "cikti_dbtp": -2.8},
+    {"dogrulandi": True, "cikti_lufs": -14, "cikti_dbtp": 0.5},
+])
+def test_acik_guvensiz_ses_paketi_onizleme_olamaz(kc, mod, olcum):
+    kimlik = yeni_taslak(kc)
+    ajan_bitir(kc, kimlik, _paket(kimlik))
+    kc.get(f"/kesit/{kimlik}")
+    d = kesit.depo(kc.app)
+    t = d.taslak(kimlik)
+    once = len(t["surumler"])
+    kesit._paket_uygula(d, t, mod, dict(_paket(kimlik), ses_olcumu=olcum))
+    assert len(t["surumler"]) == once
+    assert t["durum"] == "hata" and "Ses" in t["hata"]
+
+
+@pytest.mark.parametrize("olcum", [None,
+    {"dogrulandi": True, "cikti_lufs": -70, "cikti_dbtp": None},
+    {"dogrulandi": True, "cikti_lufs": -65, "cikti_dbtp": -60},
+    {"dogrulandi": True, "cikti_lufs": -14, "cikti_dbtp": -2.8},
+])
+def test_eski_ve_kasten_sessiz_ses_paketi_kabul(kc, olcum):
+    kimlik = yeni_taslak(kc)
+    ajan_bitir(kc, kimlik, _paket(kimlik))
+    kc.get(f"/kesit/{kimlik}")
+    d = kesit.depo(kc.app)
+    t = d.taslak(kimlik)
+    once = len(t["surumler"])
+    paket = _paket(kimlik)
+    if olcum is not None:
+        paket["ses_olcumu"] = olcum
+    kesit._paket_uygula(d, t, "yeniden", paket)
+    assert len(t["surumler"]) == once + 1 and t["durum"] == "duzenle"
 
 
 def test_metin_kaydi_ve_bayat_form_reddi(kc):
@@ -594,6 +709,8 @@ def test_stil_secimi_adla_gelir_ve_bos_stil_kanal_varsayilanini_secili_gosterir(
     assert kesit.depo(kc.app).taslak(t)["stil"] == ""
     s = kc.get(f"/kesit/{t}").text
     secim = re.search(r'<select name="stil">(.*?)</select>', s, re.S).group(1)
-    assert re.search(r'<option value="B" selected>Koyu etiket</option>', secim), secim
+    # Boş stil "Varsayılan (<kanal varsayılanının adı>)" olarak seçili görünür; dokunmadan kayıt stili boş bırakır
+    # (kanal varsayılanı değişirse taslak onu izler). Stiller harfle değil adla listelenir.
+    assert re.search(r'<option value="" selected>Varsayılan \(Koyu etiket\)</option>', secim), secim
     assert re.findall(r"selected", secim) == ["selected"]
-    assert ">A<" not in secim and "Sarı etiket" in secim
+    assert ">A<" not in secim and ">B<" not in secim and "Sarı etiket" in secim

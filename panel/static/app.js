@@ -60,13 +60,23 @@
     var kirli = Array.prototype.some.call(form.elements, function (el) {
       return el.name && el.name !== "csrf" && el.type !== "hidden" && el.type !== "submit" && el.type !== "button" && alanDegisti(el);
     });
-    if (kirli) form.setAttribute("data-kirli", "1"); else form.removeAttribute("data-kirli");
+    if (kirli || form.hasAttribute("data-kurtarildi")) form.setAttribute("data-kirli", "1"); else form.removeAttribute("data-kirli");
   };
   var izle = function (e) { var form = e.target && e.target.form; if (izlenen(form)) kirliHesapla(form); };
   document.addEventListener("input", izle);
   document.addEventListener("change", izle);
   document.addEventListener("submit", function (e) {
-    if (!e.defaultPrevented && e.target && e.target.removeAttribute) e.target.removeAttribute("data-kirli");
+    if (e.defaultPrevented || !e.target || !e.target.removeAttribute) return;
+    var alanlar = e.target.querySelector("[data-degisen-alanlar]");
+    if (alanlar) {
+      var adlar = new Set(alanlar.defaultValue.split(",").filter(Boolean));
+      Array.prototype.forEach.call(e.target.elements, function (el) {
+        if (el.name && el.type !== "hidden" && el.type !== "submit" && alanDegisti(el)) adlar.add(el.name);
+      });
+      alanlar.name = "degisen";
+      alanlar.value = Array.from(adlar).join(",");
+    }
+    e.target.removeAttribute("data-kirli");
   });
   var kaydedilmemis = function () { return !!document.querySelector("form[data-kirli], form [data-degisti]"); };
   window.addEventListener("beforeunload", function (e) {
@@ -95,22 +105,52 @@
     var yer = document.getElementById("icerik") || document.body;
     yer.insertBefore(kutu, yer.firstChild);
   };
-  var bekleyen = document.querySelectorAll("[data-is]");
+  window.panelIsBitti = function () {
+    if (kaydedilmemis()) kirliUyari();
+    else location.reload();
+  };
+  var bekleyen = document.querySelectorAll("[data-is], [data-taslak-satir]");
   if (bekleyen.length && window.fetch) {
-    var kimlikler = [];
-    bekleyen.forEach(function (el) { var k = el.getAttribute("data-is"); if (k && kimlikler.indexOf(k) < 0) kimlikler.push(k); });
-    var tur = 0;
+    var hataSayisi = 0;
+    var durumEski = document.createElement("p");
+    durumEski.hidden = true; durumEski.setAttribute("role", "status");
+    durumEski.setAttribute("data-durum-eski", "1");
+    durumEski.textContent = "Durum güncellenemiyor. Son görülen bilgi eski olabilir; bağlantı yeniden deneniyor.";
+    document.getElementById("icerik").prepend(durumEski);
     var yokla = function () {
-      tur += 1;
-      Promise.all(kimlikler.map(function (k) {
-        return fetch("/api/komixi/is/" + encodeURIComponent(k), { credentials: "same-origin", cache: "no-store" })
-          .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-      })).then(function (sonuclar) {
-        var bitti = sonuclar.some(function (s) { return s && (s.durum === "tamam" || s.durum === "hata" || s.durum === "iptal"); });
-        if (bitti && !kaydedilmemis()) { location.reload(); return; }
-        if (bitti) { kirliUyari(); return; }
-        if (tur < 120) setTimeout(yokla, tur < 20 ? 3000 : 10000);
-      });
+      fetch(location.href, { credentials: "same-origin", cache: "no-store" })
+        .then(function (r) { if (!r.ok || r.redirected) throw new Error("durum"); return r.text(); })
+        .then(function (html) {
+          var yeni = new DOMParser().parseFromString(html, "text/html");
+          if (!yeni.querySelector("[data-pc-durum]")) throw new Error("oturum");
+          hataSayisi = 0; durumEski.hidden = true;
+          var bitti = false;
+          document.querySelectorAll("[data-pc-durum], [data-is], [data-taslak-satir]").forEach(function (el) {
+            if (el.querySelector("form[data-kirli]")) return;
+            var sec = el.hasAttribute("data-pc-durum") ? "[data-pc-durum]" :
+              el.hasAttribute("data-is-bildirim") ? '[data-is-bildirim="' + el.dataset.is + '"]' :
+              el.hasAttribute("data-is") ? '[data-is-satir="' + el.dataset.is + '"]' : '[data-taslak-satir="' + el.dataset.taslakSatir + '"]';
+            var es = yeni.querySelector(sec);
+            // Biten satır artık izleme işareti taşımaz: aynı taslak/işin bağlantısıyla bul.
+            if (!es && el.hasAttribute("data-taslak-satir")) {
+              var bag = yeni.querySelector('a[href="/kesit/' + el.dataset.taslakSatir + '"]');
+              if (bag) es = bag.closest("li");
+            }
+            if (el.hasAttribute("data-is") && (!es || !es.hasAttribute("data-is"))) bitti = true;
+            if (es) el.replaceWith(es);
+            else if (el.hasAttribute("data-is-bildirim")) el.remove();
+          });
+          if (bitti) {
+            var onizleme = document.querySelector("[data-is-onizleme]");
+            var guncel = yeni.querySelector("[data-is-onizleme]");
+            if (onizleme && guncel && !onizleme.querySelector("form[data-kirli]")) onizleme.replaceWith(guncel);
+            window.panelIsBitti();
+          }
+          setTimeout(yokla, 8000);
+        }).catch(function () {
+          hataSayisi += 1; durumEski.hidden = hataSayisi < 2;
+          setTimeout(yokla, 15000);
+        });
     };
     setTimeout(yokla, 3000);
   }
@@ -230,7 +270,7 @@
       var hazir = gun.value && saat.value && dakika.value;
       var vakit = saat.value + ":" + dakika.value;
       zaman.value = hazir ? gun.value + "T" + vakit : "";
-      ozet.textContent = hazir ? gun.selectedOptions[0].text + ", Türkiye saatiyle " + vakit + " sonrası." : "";
+      if (ozet) ozet.textContent = hazir ? gun.selectedOptions[0].text + ", Türkiye saatiyle " + vakit + " sonrası." : "";
     }
     goster();
   }
