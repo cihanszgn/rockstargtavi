@@ -4,6 +4,7 @@ Kullanım: py tests/v4_oracle/uret.py <depo kökü> <çıktı.json>
 Ağ, model, ssh yok. Yalnız geçici dizine yazar. Çıktı belirlenimlidir (sabit saat, geçici yol maskelenir).
 """
 import datetime
+import hashlib
 import json
 import os
 import pathlib
@@ -20,6 +21,8 @@ sys.path.insert(0, str(KOK / "tools"))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import v4_fikstur as f  # noqa: E402
 
+import socket  # noqa: E402
+MAKINE = socket.gethostname() or "bilinmeyen"
 IST = datetime.timezone(datetime.timedelta(hours=3))
 T0 = datetime.datetime(2026, 12, 19, 12, 0, tzinfo=IST).timestamp()
 
@@ -27,14 +30,17 @@ T0 = datetime.datetime(2026, 12, 19, 12, 0, tzinfo=IST).timestamp()
 def okuyucu() -> dict:
     import klip_sosyal as ks
     m = f.manifest(f.temel_ogeler())
+    once = json.dumps(m, sort_keys=True, ensure_ascii=False)
     satir = {}
     for kimlik, oge in sorted(m["ogeler"].items()):
         satir[kimlik] = {"onay_gecerli": ks.onay_gecerli(oge), "yayinda_gecerli": ks.yayinda_gecerli(oge),
                          "kalite_gecerli": ks.kalite_gecerli(oge), "bul": ks.bul(m, kimlik)}
-    return {"ogeler": satir,
-            "adaylar": ks.adaylar(m, None),
-            "adaylar_klip_kapali": [a["id"] for a in ks.adaylar(m, {"turler": {"klip": False}})],
-            "adaylar_derleme_kapali": [a["id"] for a in ks.adaylar(m, {"turler": {"derleme": False}})]}
+    cevap = {"ogeler": satir,
+             "adaylar": ks.adaylar(m, None),
+             "adaylar_klip_kapali": [a["id"] for a in ks.adaylar(m, {"turler": {"klip": False}})],
+             "adaylar_derleme_kapali": [a["id"] for a in ks.adaylar(m, {"turler": {"derleme": False}})]}
+    sonra = json.dumps(m, sort_keys=True, ensure_ascii=False)  # okuyucu girdisine dokunmaz: bayt bayt aynı kalmalı
+    return {**cevap, "girdi_degismedi": sonra == once, "girdi_ozeti": hashlib.sha256(sonra.encode("utf-8")).hexdigest()}
 
 
 def defter() -> dict:
@@ -64,6 +70,7 @@ def defter() -> dict:
         def dosya():
             y = vd / "butce.json"
             kos("dosya", lambda: json.loads(y.read_text(encoding="utf-8")) if y.exists() else None)
+            kos("ham", lambda: y.read_bytes().decode("utf-8").replace(MAKINE, "<MAKINE>") if y.exists() else None)  # disk baytları
 
         ozet()
         ayir("neon", "komixi", tuket=False)
@@ -119,7 +126,6 @@ def gunluk() -> dict:
 sonuc = {"okuyucu": okuyucu()}
 os.environ.pop("BUYUK_MODEL_KOMIXI", None)
 sonuc.update({"defter": defter(), "gunluk_ozet": gunluk()})
-import socket  # noqa: E402
 metin = json.dumps(sonuc, ensure_ascii=False, indent=1, sort_keys=True)
-makine = json.dumps(socket.gethostname() or "bilinmeyen", ensure_ascii=False)
+makine = json.dumps(MAKINE, ensure_ascii=False)
 CIKTI.write_text(metin.replace(makine, '"<MAKINE>"') + "\n", encoding="utf-8")

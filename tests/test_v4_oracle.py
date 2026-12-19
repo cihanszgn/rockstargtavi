@@ -13,13 +13,19 @@ URET = KOK / "tests" / "v4_oracle" / "uret.py"
 BEKLENEN = KOK / "tests" / "v4_oracle" / "beklenen" / "taban.json"
 
 
-def _uret(tmp_path, ortam=None):
+KIRLET = ("import sys,runpy; sys.path.insert(0,sys.argv[2]+'/tools'); import klip_sosyal as k; asil=k.kalite_gecerli; "
+          "k.kalite_gecerli=lambda o,*a: (o.update(beklet=False) if o.get('tur')=='klip' else None, asil(o,*a))[1]; "
+          "sys.argv=sys.argv[1:]; runpy.run_path(sys.argv[0])")
+
+
+def _uret(tmp_path, ortam=None, on_ek=None):
     import os
     cikti = tmp_path / "oracle.json"
     env = {k: v for k, v in os.environ.items() if not k.startswith("BUYUK_MODEL_")}
     env.update(ortam or {})
     env["PYTHONDONTWRITEBYTECODE"] = "1"
-    r = subprocess.run([sys.executable, str(URET), str(KOK), str(cikti)], capture_output=True, text=True, env=env, timeout=300)
+    komut = [sys.executable, "-B", "-c", on_ek, str(URET)] if on_ek else [sys.executable, str(URET)]
+    r = subprocess.run(komut + [str(KOK), str(cikti)], capture_output=True, text=True, env=env, timeout=300)
     assert r.returncode == 0, r.stderr[-2000:]
     return json.loads(cikti.read_text(encoding="utf-8"))
 
@@ -32,8 +38,8 @@ def test_anahtar_islenmis_ayarda_kapali():
 def test_anahtar_kapali_davranis_taban_oracle_ile_ayni(tmp_path):
     beklenen = json.loads(BEKLENEN.read_text(encoding="utf-8"))
     gercek = _uret(tmp_path)
-    for bolum in ("okuyucu", "defter", "gunluk_ozet"):
-        assert gercek[bolum] == beklenen[bolum], bolum
+    for bolum in sorted(set(gercek) | set(beklenen)):
+        assert gercek.get(bolum) == beklenen.get(bolum), bolum
 
 
 def test_ortam_degiskeni_okuyucu_cevabini_degistirmez(tmp_path):
@@ -42,3 +48,23 @@ def test_ortam_degiskeni_okuyucu_cevabini_degistirmez(tmp_path):
     # üretici BUYUK_MODEL_* değişkenlerini kendisi temizler; okuyucu için ayrı ad kullanılır
     gercek = _uret(tmp_path, {"V4_ORACLE_KOMIXI_ACIK": "1"})
     assert gercek["okuyucu"] == beklenen["okuyucu"]
+
+
+def test_girdisini_kirleten_okuyucu_yakalanir(tmp_path):
+    """DAc12: okuyucu kendisine verilen kaydı değiştirirse (cevabı aynı kalsa da) oracle bunu görür."""
+    beklenen = json.loads(BEKLENEN.read_text(encoding="utf-8"))
+    kirli = _uret(tmp_path, on_ek=KIRLET)
+    assert beklenen["okuyucu"]["girdi_degismedi"] is True
+    assert kirli["okuyucu"]["girdi_degismedi"] is False
+    assert kirli["okuyucu"]["girdi_ozeti"] != beklenen["okuyucu"]["girdi_ozeti"]
+
+
+def test_oracle_diskteki_ham_defteri_ve_eski_imzayi_kapsar():
+    """DAc12: defterin diske yazılan ham metni ve A13 (kapalı modda dolu ama eski jüri imzası) tabanda sabittir."""
+    beklenen = json.loads(BEKLENEN.read_text(encoding="utf-8"))
+    hamlar = [s for ad, s in beklenen["defter"]["adimlar"] if ad == "ham"]
+    assert len(hamlar) >= 3 and all(isinstance(h, str) and h.strip().startswith("{") for h in hamlar)
+    eski = beklenen["okuyucu"]["ogeler"]["k-eski-imza"]
+    assert eski["onay_gecerli"] is True and eski["yayinda_gecerli"] is True
+    assert eski["kalite_gecerli"] is False and eski["bul"] is None
+    assert "k-eski-imza" not in [a["id"] for a in beklenen["okuyucu"]["adaylar"]]

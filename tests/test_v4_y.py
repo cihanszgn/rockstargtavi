@@ -24,7 +24,8 @@ import test_klip_yayin as tky  # noqa: E402
 import test_sosyal_yayinla as tsy  # noqa: E402
 import v4_fikstur as f  # noqa: E402
 
-BEKLENEN = json.loads((KOK / "tests" / "v4_oracle" / "beklenen" / "taban.json").read_text(encoding="utf-8"))["okuyucu"]
+BEKLENEN = {a: d for a, d in json.loads((KOK / "tests" / "v4_oracle" / "beklenen" / "taban.json").read_text(
+    encoding="utf-8"))["okuyucu"].items() if not a.startswith("girdi_")}   # girdi_* yalnız üreticinin kendi ölçümü
 SIMDI_DT = datetime.datetime.fromtimestamp(f.SIMDI, datetime.timezone.utc)
 ACIK = {"buyuk_model": {"komixi_etkin": True}, "klip": {"juri_min_puan": 4}}
 KAPALI = {"buyuk_model": {"komixi_etkin": False}, "klip": {"juri_min_puan": 4}}

@@ -202,6 +202,9 @@ def temel_ogeler() -> dict:
     onaysiz.pop("onay")
     yuklenmemis = kucuk_oge(kimlik="k-yuklenmemis")
     yuklenmemis.pop("yayinda")
+    eski_imza = kucuk_oge(kimlik="k-eski-imza")       # A13: kapalı modda dolu ama pakete uymayan (eski) jüri imzası
+    eski_imza["kalite"]["juri"]["imza"] = h("eski paketin imzasi")
     return {"k2": kucuk_oge(), "d1": kucuk_oge("derleme", "d1"), "k-kurtarma": kurtarma_oge(),
             "k4": oge4(), "k4-oto": oge4(otomatik=True), "k-kurtarma4": kurtarma_oge(kural4=True),
-            "k-tekoy": bozuk_juri, "k-yuzsuz": yuzsuz, "k-onaysiz": onaysiz, "k-yuklenmemis": yuklenmemis}
+            "k-tekoy": bozuk_juri, "k-yuzsuz": yuzsuz, "k-onaysiz": onaysiz, "k-yuklenmemis": yuklenmemis,
+            "k-eski-imza": eski_imza}

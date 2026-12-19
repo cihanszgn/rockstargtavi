@@ -419,6 +419,10 @@
     }
    ],
    [
+    "ham",
+    "{\r\n  \"surum\": 1,\r\n  \"tarih\": \"2026-12-19\",\r\n  \"tavan\": {\r\n    \"neon\": 10,\r\n    \"astra\": 6\r\n  },\r\n  \"toplam\": {\r\n    \"neon\": 9,\r\n    \"astra\": 3\r\n  },\r\n  \"oncelikler\": {\r\n    \"voice\": {\r\n      \"neon\": 3,\r\n      \"astra\": 0\r\n    },\r\n    \"news\": {\r\n      \"neon\": 0,\r\n      \"astra\": 1\r\n    },\r\n    \"komixi\": {\r\n      \"neon\": 6,\r\n      \"astra\": 0\r\n    },\r\n    \"backfill\": {\r\n      \"neon\": 0,\r\n      \"astra\": 3\r\n    }\r\n  },\r\n  \"makineler\": {\r\n    \"<MAKINE>\": {\r\n      \"neon\": 9,\r\n      \"astra\": 3\r\n    }\r\n  },\r\n  \"son_guncelleme_utc\": \"2026-12-19T09:00:00Z\"\r\n}"
+   ],
+   [
     "ayir neon komixi",
     [
      true,
@@ -573,6 +577,10 @@
     }
    ],
    [
+    "ham",
+    "{\r\n  \"surum\": 1,\r\n  \"tarih\": \"2026-12-20\",\r\n  \"tavan\": {\r\n    \"neon\": 10,\r\n    \"astra\": 6\r\n  },\r\n  \"toplam\": {\r\n    \"neon\": 1,\r\n    \"astra\": 0\r\n  },\r\n  \"oncelikler\": {\r\n    \"voice\": {\r\n      \"neon\": 0,\r\n      \"astra\": 0\r\n    },\r\n    \"news\": {\r\n      \"neon\": 0,\r\n      \"astra\": 0\r\n    },\r\n    \"komixi\": {\r\n      \"neon\": 1,\r\n      \"astra\": 0\r\n    },\r\n    \"backfill\": {\r\n      \"neon\": 0,\r\n      \"astra\": 0\r\n    }\r\n  },\r\n  \"makineler\": {\r\n    \"<MAKINE>\": {\r\n      \"neon\": 1,\r\n      \"astra\": 0\r\n    }\r\n  },\r\n  \"son_guncelleme_utc\": \"2026-12-20T09:00:00Z\"\r\n}"
+   ],
+   [
     "ayir neon komixi",
     [
      true,
@@ -618,6 +626,10 @@
       "neon": 1
      }
     }
+   ],
+   [
+    "ham",
+    "{\r\n  \"surum\": 1,\r\n  \"tarih\": \"2026-12-19\",\r\n  \"tavan\": {\r\n    \"neon\": 10,\r\n    \"astra\": 6\r\n  },\r\n  \"toplam\": {\r\n    \"neon\": 1,\r\n    \"astra\": 0\r\n  },\r\n  \"oncelikler\": {\r\n    \"voice\": {\r\n      \"neon\": 0,\r\n      \"astra\": 0\r\n    },\r\n    \"news\": {\r\n      \"neon\": 0,\r\n      \"astra\": 0\r\n    },\r\n    \"komixi\": {\r\n      \"neon\": 1,\r\n      \"astra\": 0\r\n    },\r\n    \"backfill\": {\r\n      \"neon\": 0,\r\n      \"astra\": 0\r\n    }\r\n  },\r\n  \"makineler\": {\r\n    \"<MAKINE>\": {\r\n      \"neon\": 1,\r\n      \"astra\": 0\r\n    }\r\n  },\r\n  \"son_guncelleme_utc\": \"2026-12-19T09:00:00Z\"\r\n}"
    ],
    [
     "bozuk:bos",
@@ -1335,7 +1347,7 @@
   ]
  },
  "gunluk_ozet": {
-  "metin": "ALARM · Günlük Paylaşım Özeti (2026-12-19 19:00 TR)\n\n! Komixi YT Shorts: 0 paylaşıldı, 9 bekliyor (onaylı klip sosyal.yml turunu bekliyor)\n! CTRL IG Kartlar: 0 paylaşıldı, 0 bekliyor (kuyrukta yeni aday yok)\n! CTRL IG Reels: 0 paylaşıldı, 0 bekliyor (kuyrukta yeni aday yok)\n! CTRL YT Video/Shorts: 0 paylaşıldı, 0 bekliyor (kuyrukta yeni aday yok)\n\nBüyük model bütçe: Neon 0/90 · Astra 0/60\n  Neon katmanları: ses 0 kullanıldı, 55 kaldı · haber 0 kullanıldı, 59 kaldı · komixi 0 kullanıldı, 58 kaldı · geri dolgu 0 kullanıldı, 45 kaldı\n  Astra katmanları: ses 0 kullanıldı, 36 kaldı · haber 0 kullanıldı, 39 kaldı · komixi 0 kullanıldı, 39 kaldı · geri dolgu 0 kullanıldı, 30 kaldı\nALARM (saat ≥ 18:00, 0 paylaşım): Komixi YT Shorts, CTRL IG Kartlar, CTRL IG Reels, CTRL YT Video/Shorts",
+  "metin": "ALARM · Günlük Paylaşım Özeti (2026-12-19 19:00 TR)\n\n! Komixi YT Shorts: 0 paylaşıldı, 10 bekliyor (onaylı klip sosyal.yml turunu bekliyor)\n! CTRL IG Kartlar: 0 paylaşıldı, 0 bekliyor (kuyrukta yeni aday yok)\n! CTRL IG Reels: 0 paylaşıldı, 0 bekliyor (kuyrukta yeni aday yok)\n! CTRL YT Video/Shorts: 0 paylaşıldı, 0 bekliyor (kuyrukta yeni aday yok)\n\nBüyük model bütçe: Neon 0/90 · Astra 0/60\n  Neon katmanları: ses 0 kullanıldı, 55 kaldı · haber 0 kullanıldı, 59 kaldı · komixi 0 kullanıldı, 58 kaldı · geri dolgu 0 kullanıldı, 45 kaldı\n  Astra katmanları: ses 0 kullanıldı, 36 kaldı · haber 0 kullanıldı, 39 kaldı · komixi 0 kullanıldı, 39 kaldı · geri dolgu 0 kullanıldı, 30 kaldı\nALARM (saat ≥ 18:00, 0 paylaşım): Komixi YT Shorts, CTRL IG Kartlar, CTRL IG Reels, CTRL YT Video/Shorts",
   "ozet": {
    "alarm_saat": 18,
    "alarm_var": true,
@@ -1399,7 +1411,7 @@
    "kanallar": [
     {
      "ad": "Komixi YT Shorts",
-     "bekleyen": 9,
+     "bekleyen": 10,
      "etkin": true,
      "neden": "onaylı klip sosyal.yml turunu bekliyor",
      "paylasilan": 0
@@ -1577,6 +1589,8 @@
   "adaylar_klip_kapali": [
    "d1"
   ],
+  "girdi_degismedi": true,
+  "girdi_ozeti": "762615598e4dfcab2caa6384e05aebcd674c6690083bf29d545f0c51623cc960",
   "ogeler": {
    "d1": {
     "bul": {
@@ -1588,6 +1602,12 @@
      "youtube": ""
     },
     "kalite_gecerli": true,
+    "onay_gecerli": true,
+    "yayinda_gecerli": true
+   },
+   "k-eski-imza": {
+    "bul": null,
+    "kalite_gecerli": false,
     "onay_gecerli": true,
     "yayinda_gecerli": true
    },
