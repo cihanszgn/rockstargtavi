@@ -18,7 +18,9 @@ import contextlib
 import hashlib
 import os
 import pathlib
+import re
 import secrets
+import shutil
 import stat
 import time
 from dataclasses import dataclass
@@ -30,6 +32,8 @@ VARSAYILAN_KOK = r"D:\komixi-anlik"
 KILIT_AD = "anlik.lock"
 KILIT_BEKLE_SN = 30.0
 PARCA = 1 << 20
+GB = 1 << 30
+DEPO_AGACI = pathlib.Path(__file__).resolve().parents[1]
 
 _ac = open
 
@@ -104,7 +108,7 @@ def _iz_tazele(girdi, an) -> None:
 
 def _karantina(kok, girdi, sha, an) -> None:
     hedef = pathlib.Path(kok) / "karantina"
-    hedef.mkdir(parents=True, exist_ok=True)
+    os.makedirs(_uzun(hedef), exist_ok=True)
     with contextlib.suppress(OSError):
         os.chmod(_uzun(girdi), stat.S_IWRITE | stat.S_IREAD)
     os.replace(_uzun(girdi), _uzun(hedef / f"{sha}.{int(an)}.{secrets.token_hex(4)}.mp4"))
@@ -146,6 +150,8 @@ def al(kaynak, *, kok=None, simdi=None) -> bs.Sonuc:
     """Tek giriş (M1): canlı dosyanın baytlarını depoya alır, `Sonuc[Anlik]` döner. Tutamaç yoksa GECICI (M5)."""
     kok = depo_koku(kok)
     an = _an(simdi)
+    if not _kok_uygun(kok):
+        return bs.siniflandir(AnlikDepoYok(str(kok)), simdi=simdi)
     try:
         sha, n = _oku_ozet(kaynak)
     except OSError:
@@ -155,20 +161,21 @@ def al(kaynak, *, kok=None, simdi=None) -> bs.Sonuc:
     girdi = _girdi_yolu(kok, sha)
     tutamac = Anlik(sha, girdi, n)
     gecici = kok / "gecici" / f"{sha}.{os.getpid()}.{secrets.token_hex(4)}"
-    kilit = kok / KILIT_AD
+    kilit = pathlib.Path(_uzun(kok / KILIT_AD))
     try:
         with bm_depo.kilit(kilit, KILIT_BEKLE_SN):
             if _girdi_saglam(kok, girdi, sha, an):
                 _iz_tazele(girdi, an)
                 return bs.Sonuc.tamam(tutamac)
-            gecici.parent.mkdir(parents=True, exist_ok=True)
+            _yer_ayir(kok, n)
+            os.makedirs(_uzun(gecici.parent), exist_ok=True)
             with _ac(_uzun(gecici), "wb") as g:
                 g.truncate(n)
         try:
             _kopyala(kaynak, gecici, sha, n)
             with bm_depo.kilit(kilit, KILIT_BEKLE_SN):
                 if not _girdi_saglam(kok, girdi, sha, an):
-                    girdi.parent.mkdir(parents=True, exist_ok=True)
+                    os.makedirs(_uzun(girdi.parent), exist_ok=True)
                     os.replace(_uzun(gecici), _uzun(girdi))
                     os.chmod(_uzun(girdi), stat.S_IREAD)
                 _iz_tazele(girdi, an)
@@ -192,7 +199,7 @@ def _dogrula(anlik: Anlik, kok) -> None:
     except FileNotFoundError:
         raise AnlikYok(anlik.sha256) from None
     if sha != anlik.sha256:
-        with bm_depo.kilit(pathlib.Path(kok) / KILIT_AD, KILIT_BEKLE_SN):
+        with bm_depo.kilit(pathlib.Path(_uzun(pathlib.Path(kok) / KILIT_AD)), KILIT_BEKLE_SN):
             if os.path.lexists(_uzun(anlik.yol)):
                 _karantina(kok, anlik.yol, anlik.sha256, time.time())
         raise AnlikBozuldu(anlik.sha256)
@@ -202,7 +209,7 @@ def _dogrula(anlik: Anlik, kok) -> None:
 def kullan(anlik: Anlik):
     """Sandviç doğrulama (M3): gövde yalnız açılış doğrulaması geçerse çalışır; kapanış doğrulaması sonucu bağlar."""
     kok = pathlib.Path(anlik.yol).parent.parent
-    with bm_depo.kilit(kok / KILIT_AD, KILIT_BEKLE_SN):
+    with bm_depo.kilit(pathlib.Path(_uzun(kok / KILIT_AD)), KILIT_BEKLE_SN):
         if os.path.lexists(_uzun(anlik.yol)):
             _iz_tazele(anlik.yol, time.time())
     _dogrula(anlik, kok)
@@ -235,3 +242,155 @@ def cikar(anlik: Anlik, hedef) -> None:
         with contextlib.suppress(OSError):
             os.unlink(_uzun(hedef))
         raise
+
+
+# ------------------------------------------------------------------------------- kapasite ve temizlik (A1–A6)
+def _sinirlar() -> tuple[int, int, float]:
+    """(azami depo boyu, boş alan tabanı, saklama süresi sn) — ayar yoksa 20 GB / 10 GB / 14 gün (D4)."""
+    import buyuk_model
+    a = buyuk_model.buyuk_model_ayari()
+    return (int(float(a.get("anlik_azami_gb", 20)) * GB), int(float(a.get("anlik_bos_alan_taban_gb", 10)) * GB),
+            float(a.get("anlik_saklama_gun", 14)) * 86400.0)
+
+
+def _bos_alan(kok) -> int:
+    yol = pathlib.Path(os.path.abspath(str(kok)))
+    while not yol.exists() and yol != yol.parent:
+        yol = yol.parent
+    return shutil.disk_usage(yol).free
+
+
+def _birim_var(kok) -> bool:
+    return pathlib.Path(pathlib.Path(os.path.abspath(str(kok))).anchor).exists()
+
+
+def _kok_uygun(kok) -> bool:
+    """Kök ayarlı birimde durur (yedek birim yok, A1) ve depo ağacının içinde ya da üstünde değildir."""
+    if not _birim_var(kok):
+        return False
+    k, d = pathlib.Path(os.path.abspath(str(kok))), DEPO_AGACI
+    return k != d and d not in k.parents and k not in d.parents
+
+
+def _tur(dizin: str, ad: str):
+    """§4.1 ad tablosu: (tür, özet) ya da (None, None). Yazıcılar adları aynı kalıplarla üretir (A5)."""
+    if re.fullmatch(r"[0-9a-f]{2}", dizin):
+        m = re.fullmatch(r"([0-9a-f]{64})\.(mp4|iz)", ad)
+        if m and ad.startswith(dizin):
+            return ("girdi" if m.group(2) == "mp4" else "iz"), m.group(1)
+    elif dizin == "gecici":
+        m = re.fullmatch(r"([0-9a-f]{64})\.\d+\.[0-9a-f]{8}", ad)
+        if m:
+            return "gecici", m.group(1)
+    elif dizin == "karantina":
+        m = re.fullmatch(r"([0-9a-f]{64})\.\d+\.[0-9a-f]{8}\.mp4", ad)
+        if m:
+            return "karantina", m.group(1)
+    return None, None
+
+
+def _tara(kok):
+    """Kökteki düzenli dosyalar: ([(tür, özet, göreli ad, boyut)], toplam bayt, atlanan bağlantılar)."""
+    dosyalar, toplam, baglar = [], 0, []
+    kuyruk = [(_uzun(kok), "")]
+    while kuyruk:
+        dizin, goreli = kuyruk.pop()
+        try:
+            girdiler = sorted(os.scandir(dizin), key=lambda e: e.name)
+        except FileNotFoundError:
+            continue
+        for e in girdiler:
+            ad = f"{goreli}/{e.name}" if goreli else e.name
+            if e.is_symlink() or e.is_junction():
+                baglar.append(ad)
+            elif e.is_dir(follow_symlinks=False):
+                kuyruk.append((e.path, ad))
+            elif e.is_file(follow_symlinks=False) and ad != KILIT_AD:
+                boyut = e.stat(follow_symlinks=False).st_size
+                toplam += boyut
+                dosyalar.append((*_tur(goreli, e.name), ad, boyut))
+    return sorted(dosyalar, key=lambda d: d[2]), toplam, sorted(baglar)
+
+
+def _yer_ayir(kok, n) -> None:
+    """A2: yer kullanılmadan önce ayrılır — taranan dizin boyu + yeni boy sınırı, kalan boş alan tabanı aşamaz."""
+    azami, taban, _ = _sinirlar()
+    if _tara(kok)[1] + n > azami or _bos_alan(kok) - n < taban:
+        raise AnlikDepoDolu()
+
+
+def temizle(referanslar, *, simdi, kok=None) -> dict:
+    """A4: yalnız saklama süresini aşmış VE özeti referanssız depo dosyaları silinir; `None` = kanıt yok, silme yok."""
+    kok = depo_koku(kok)
+    rapor = {"atlandi": False, "neden": None, "silinen": [], "silinen_bayt": 0, "hata": [], "atlanan_bag": [],
+             "yabanci": [], "boyut": 0}
+
+    def atla(neden):
+        rapor.update(atlandi=True, neden=neden)
+        return rapor
+
+    if referanslar is None:
+        return atla("referans_kanitsiz")
+    if not _kok_uygun(kok) or not os.path.isdir(_uzun(kok)):
+        return atla("anlik_depo_yok")
+    an = _an(simdi)
+    esik = an - _sinirlar()[2]
+    try:
+        with bm_depo.kilit(pathlib.Path(_uzun(kok / KILIT_AD)), KILIT_BEKLE_SN):
+            dosyalar, toplam, rapor["atlanan_bag"] = _tara(kok)
+            girdiler = {o for t, o, _, _ in dosyalar if t == "girdi"}
+            for tur, ozet, ad, boyut in dosyalar:
+                yol = kok / ad
+                if tur is None:
+                    rapor["yabanci"].append(ad)
+                    continue
+                if ozet in referanslar or (tur == "iz" and ozet in girdiler):
+                    continue
+                saat = yol.with_suffix(".iz") if tur == "girdi" else yol
+                try:
+                    if tur == "girdi" and not os.path.lexists(_uzun(saat)):
+                        _iz_tazele(yol, an)
+                    if os.stat(_uzun(saat)).st_mtime >= esik:       # silmeden hemen önce yeniden okunur
+                        continue
+                    if tur == "girdi":
+                        os.chmod(_uzun(yol), stat.S_IWRITE | stat.S_IREAD)
+                    try:
+                        os.unlink(_uzun(yol))
+                    except OSError:
+                        if tur == "girdi":
+                            os.chmod(_uzun(yol), stat.S_IREAD)
+                        raise
+                    if tur == "girdi":
+                        with contextlib.suppress(OSError):
+                            os.unlink(_uzun(saat))
+                except OSError as e:
+                    rapor["hata"].append(f"{ad}: {type(e).__name__}")   # raporlanır, döngüyle yeniden denenmez
+                    continue
+                if tur != "iz":
+                    rapor["silinen"].append(ad)
+                rapor["silinen_bayt"] += boyut
+            rapor["boyut"] = toplam - rapor["silinen_bayt"]
+    except bm_depo.KilitAlinamadi:
+        return atla("anlik_kilit_mesgul")
+    return rapor
+
+
+def durum(kok=None, *, referanslar=None) -> dict:
+    """A3: görünür duraklama — özet satırının sayıları. `sabitli_boyut` = referanslı girdilerin baytı."""
+    kok = depo_koku(kok)
+    azami, taban, _ = _sinirlar()
+    d = {"boyut": 0, "sinir": azami, "bos_alan": 0, "duraklatildi": False, "neden": None, "sabitli_boyut": 0}
+    try:
+        if not _kok_uygun(kok):
+            raise AnlikDepoYok()
+        dosyalar, d["boyut"], _ = _tara(kok)
+        d["bos_alan"] = _bos_alan(kok)
+    except (OSError, AnlikDepoYok):
+        d.update(duraklatildi=True, neden="anlik_depo_yok")
+        return d
+    d["sabitli_boyut"] = sum(b for t, o, _, b in dosyalar if t == "girdi" and o in (referanslar or ()))
+    if d["boyut"] >= azami:
+        d.update(duraklatildi=True, neden="anlik_depo_dolu")
+    elif d["bos_alan"] < taban:
+        d.update(duraklatildi=True, neden="bos_alan_az")
+    return d

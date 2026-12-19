@@ -81,6 +81,9 @@ def tearDownModule():
 class Taban(unittest.TestCase):
     def setUp(self):
         self.tmp = pathlib.Path(tempfile.mkdtemp(prefix="v4p-"))
+        y = mock.patch.object(ba, "_bos_alan", lambda kok: 1 << 50)   # sınama diski dolu olsa da taban kuralına takılmaz
+        y.start()
+        self.addCleanup(y.stop)
         self.addCleanup(_serbest_sil, self.tmp)
         self.depo = self.tmp / "depo"
 

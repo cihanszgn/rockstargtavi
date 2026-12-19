@@ -12,6 +12,7 @@ import stat
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(KOK / "tools"))
@@ -38,6 +39,9 @@ def _serbest_sil(yol):
 class Taban(unittest.TestCase):
     def setUp(self):
         self.tmp = pathlib.Path(tempfile.mkdtemp(prefix="v4m-"))
+        y = mock.patch.object(ba, "_bos_alan", lambda kok: 1 << 50)   # sınama diski dolu olsa da taban kuralına takılmaz
+        y.start()
+        self.addCleanup(y.stop)
         self.addCleanup(_serbest_sil, self.tmp)
         self.depo = self.tmp / "depo"
         self.canli = self.tmp / "klip" / "a.mp4"
