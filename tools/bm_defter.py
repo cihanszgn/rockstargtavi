@@ -176,9 +176,20 @@ def isaret_coz(ham, makine: str, depo_kimlik: str):
     """`butce.json` bu deponun geçiş işaretiyse sözlüğünü, değilse None döndürür (L10)."""
     i = _coz(ham) if ham is not None else None
     if (isinstance(i, dict) and i.get("surum") == "tasindi" and i.get("tarih", 0) is None
-            and i.get("toplam", 0) is None and i.get("makine") == makine and i.get("depo_kimlik") == depo_kimlik):
+            and i.get("toplam", 0) is None and i.get("makine") == makine and i.get("depo_kimlik") == depo_kimlik
+            and (i.get("aktarim") != "kapali" or _sonlu_an(i.get("tasindi_epoch")))):
         return i
     return None
+
+
+def _sonlu_an(e) -> bool:
+    return type(e) in (int, float) and math.isfinite(e) and e >= 0
+
+
+def _isaret_kapali(isaret: dict, bugun: str) -> None:
+    """`kapali` işaret kendi gününü tek başına kapatır: yeniden çitleme defter yazılamadan ölse de gün açılmaz."""
+    if isaret.get("aktarim") == "kapali" and ist_gun(isaret["tasindi_epoch"]) >= bugun:
+        raise DefterBozuk("kapali_gun")
 
 
 def bos_defter(gun: str, simdi: float, makine: str, depo_kimlik: str, nesil: int, onceki_ozet: str,
@@ -202,7 +213,8 @@ def dogrula(ham_L, ham_Z, bugun: str, makine: str, depo_kimlik: str, *, simdi: f
         raise DefterBozuk("yabanci_defter")
     if z["guncelleme_epoch"] > simdi + SAAT_ILERI_SN:
         raise DefterBozuk("saat_geri")
-    if isaret_coz(ham_isaret, makine, depo_kimlik) is None:
+    isaret = isaret_coz(ham_isaret, makine, depo_kimlik)
+    if isaret is None:
         raise DefterBozuk("gecis_bozuk")
     if z["tarih"] > bugun:
         raise DefterBozuk("saat_geri")
@@ -218,6 +230,7 @@ def dogrula(ham_L, ham_Z, bugun: str, makine: str, depo_kimlik: str, *, simdi: f
             sema_denetle(v, makine, depo_kimlik)
             iz_ileri, devir = True, False
         else:
+            _isaret_kapali(isaret, bugun)
             return Defter(bos_defter(bugun, simdi, makine, depo_kimlik, z["nesil"] + 1, z["ozet"]), False, True)
     else:
         if not isinstance(v, dict):
@@ -234,6 +247,7 @@ def dogrula(ham_L, ham_Z, bugun: str, makine: str, depo_kimlik: str, *, simdi: f
         devir = False
     if v["kapali_gun"] == bugun:
         raise DefterBozuk("kapali_gun")
+    _isaret_kapali(isaret, bugun)
     return Defter(v, iz_ileri, devir)
 
 

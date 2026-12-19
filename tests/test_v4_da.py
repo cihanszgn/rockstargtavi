@@ -4,7 +4,9 @@ Her test `0e75ffab4e` üzerinde davranış nedeniyle kırmızıydı. Bütün dur
 Beklenen değerler plandan (TASARIM-v4 §2, §3.2-§3.4, §5.1, §13) gelir.
 """
 import contextlib
+import io
 import json
+import subprocess
 import pathlib
 import shutil
 import sys
@@ -22,6 +24,9 @@ import bm_goc as bg  # noqa: E402
 import bm_sonuc as bs  # noqa: E402
 import buyuk_model as bm  # noqa: E402
 import test_v4_f as f  # noqa: E402
+import test_v4_l as l  # noqa: E402
+
+_SUREC_LISTESI, _ESITLEME_KOKLERI = bg._surec_listesi, bg._esitleme_kokleri   # Temel yamalamadan önceki gerçekler
 
 T0, DK, SAAT = f.T0, f.DK, f.SAAT
 kimlik = f.kimlik
@@ -335,6 +340,137 @@ class DAc3YerelHata(_CagirDA):
         with self.assertRaises(bm.BuyukModelEngelli):          # tek_gonderim olmayan eski yol aynı kalır
             bm.cagir("juri", "puanla", sema=f.SEMA, ayar=f.AYAR, veri_dizin=self.vd, simdi=T0, onbellek=False,
                      retry_bekle_sn=0, yedek_izin=False, calistirici=self.calistirici(f._gonderim_oncesi))
+
+
+# ============================================================================================ DAc5 DAc6 (bm_goc)
+class DAc5Geri(l.Temel):
+    def _v1(self, neon):
+        return l.TL10GecisCiti._v1(self, neon)
+
+    def test_geri_kuru_reddedilir_hicbir_sey_tasinmaz(self):
+        self.kur()
+        self.doldur(2)
+        once = self.ham()
+        with mock.patch.object(bm, "veri_dizini", return_value=self.vd), \
+                contextlib.redirect_stdout(io.StringIO()):
+            kod = bg.main(["geri", "--kuru"])
+        self.assertEqual(kod, 2)
+        self.assertEqual(self.ham(), once)
+        self.assertEqual(sorted(p.name for p in self.vd.iterdir() if p.name.startswith("_geri")), [])
+        self.assertEqual(self.durum(), "acik")
+
+    def test_ilgisiz_ayni_gun_v1_dosyasi_geri_almada_kapasite_kazandirmaz(self):
+        self.M.write_bytes(json.dumps(self._v1(1)).encode("utf-8"))
+        eski_v1 = self.M.read_bytes()
+        self.kur()
+        self.doldur(5)                                    # 1 aktarılan + 5 = 6/6
+        self.M.write_bytes(eski_v1)                       # yedekten tek dosya geri kondu (neon=1)
+        self.assertEqual(self.durum(), "gecis_bozuk")
+        rapor = bg.geri(self.vd)
+        disk = json.loads(self.M.read_bytes())
+        self.assertEqual(disk, rapor["butce"], "rapor ile diskteki butce.json ayrıştı")
+        self.assertEqual(disk["toplam"], {"neon": -1, "astra": -1})
+        self.assertFalse(self.izin(simdi=T0), "ilgisiz v1 dosyası yedinci hakkı açtı")
+        eski = l.dizi_kos(l.arsiv("da477336f0"), self.vd, [["ayir", "neon", "komixi", T0 + 60]])
+        self.assertIsNot(eski[0][1], True, "geri almadan sonra eski sürüm yedinci hakkı verdi")
+
+    def test_yarida_kalan_geri_yalniz_kendi_yazdigi_v1_ile_surer(self):
+        self.kur()
+        self.doldur(6)
+        gercek = shutil.move
+        with mock.patch.object(bg.shutil, "move", side_effect=OSError("güç kesildi")), self.assertRaises(OSError):
+            bg.geri(self.vd)                              # v1 yazıldı, taşıma başlamadan öldü
+        yazilan = self.M.read_bytes()
+        self.assertEqual(json.loads(yazilan)["toplam"], {"neon": 6, "astra": 0})
+        self.assertTrue(self.L.exists() and self.Z.exists())
+        self.assertIs(gercek, shutil.move)
+        rapor = bg.geri(self.vd)                          # yeniden koşu: günlükteki özetle doğrulanan v1 kalır
+        self.assertEqual(self.M.read_bytes(), yazilan)
+        self.assertEqual(rapor["butce"]["toplam"], {"neon": 6, "astra": 0})
+        self.assertFalse(self.L.exists() or self.Z.exists() or (self.vd / bg.GERI_GUNLUK_AD).exists())
+        self.assertFalse(self.izin(simdi=T0))
+
+    def test_yazilan_v1_baytlari_dogrulanmadan_defter_tasinmaz(self):
+        self.kur()
+        self.doldur(3)
+        gercek = bm_depo.yaz_atomik
+
+        def bozuk_yaz(yol, veri):
+            ham = gercek(yol, veri)
+            if pathlib.Path(yol).name == "butce.json":
+                pathlib.Path(yol).write_bytes(ham.replace(b'"neon": 3', b'"neon": 0'))
+            return ham
+
+        with mock.patch.object(bm_depo, "yaz_atomik", bozuk_yaz), self.assertRaises(bg.GocReddi):
+            bg.geri(self.vd)
+        self.assertTrue(self.L.exists() and self.Z.exists(), "doğrulanmayan v1 varken defter taşındı")
+
+
+class DAc6Cit(l.Temel):
+    def test_yeniden_citleme_isaretten_sonra_olse_de_gun_kapali_kalir(self):
+        self.kur()
+        self.doldur(2)
+        self.M.unlink()                                   # işaret silindi
+        self.assertEqual(self.durum(), "gecis_bozuk")
+        gercek = bm_depo.yaz_atomik
+
+        def bir_yaz_ol(yol, veri):
+            gercek(yol, veri)
+            raise RuntimeError("güç kesildi")
+
+        with mock.patch.object(bm_depo, "yaz_atomik", bir_yaz_ol), self.assertRaises(RuntimeError):
+            self.kur()                                    # yalnız işaret yazıldı
+        self.assertEqual(json.loads(self.M.read_bytes())["aktarim"], "kapali")
+        self.assertEqual(self.durum(), "kapali_gun")
+        self.hic_hak_yok("yarım yeniden çit")
+        self.kur()
+        self.hic_hak_yok("yarım yeniden çit + yeniden koşu")
+        self.saat[0] = T0 + l.GUN
+        self.assertTrue(self.izin(), "ertesi gün açılmadı")
+
+    def test_kapali_isaretin_bozuk_tarihi_depoyu_acmaz(self):
+        self.kur()
+        self.M.unlink()
+        self.kur()
+        i = json.loads(self.M.read_bytes())
+        i["tasindi_epoch"] = "dün"
+        self.M.write_bytes(json.dumps(i).encode("utf-8"))
+        self.assertEqual(self.durum(), "gecis_bozuk")
+
+    def _surecler(self, satirlar):
+        cikti = "".join(f"{pid}\t{cmd}\n" for pid, cmd in satirlar)
+        with mock.patch.object(bg.os, "name", "nt"), mock.patch.object(
+                bg.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, cikti)):
+            return [pid for pid, _ in _SUREC_LISTESI()]
+
+    def test_goreli_yolla_calisan_depo_yazicisi_bulunur(self):
+        kok = str(bm.KOK)
+        bulunan = self._surecler([
+            (123456, "python tools/klip_yayin.py"),
+            (123457, f"python {kok}\\tools\\klip_yayin.py"),
+            (123458, 'py -3.12 "tools\\klip_sosyal.py" --tur'),
+            (123459, "python C:/baska/proje/app.py"),
+            (123460, "python yok_boyle_dosya.py"),
+        ])
+        self.assertEqual(bulunan, [123456, 123457, 123458])
+
+    def test_dogrulanamayan_esitleme_koku_gecisi_reddeder(self):
+        bilgi = pathlib.Path(self._g.name) / "Dropbox"
+        bilgi.mkdir()
+        (bilgi / "info.json").write_text("{bozuk", encoding="utf-8")
+        with mock.patch.dict(l.os.environ, {"APPDATA": self._g.name}), self.assertRaises(bg.GocReddi) as c:
+            _ESITLEME_KOKLERI()
+        self.assertIn("Dropbox", str(c.exception))
+
+    def test_esitleme_klasoru_adli_yol_reddedilir(self):
+        for ad in ("OneDrive - Sirket", "Dropbox", "Google Drive", "iCloudDrive"):
+            with self.subTest(ad):
+                vd = pathlib.Path(self._g.name) / ad / "bm"
+                vd.mkdir(parents=True)
+                with self.assertRaises(bg.GocReddi) as c:
+                    bg.kur(vd)
+                self.assertIn("eşitleme", str(c.exception))
+                self.assertEqual(list(vd.iterdir()), [])
 
 
 if __name__ == "__main__":

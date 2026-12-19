@@ -6,7 +6,7 @@ yazmadan sonra ölürse ölsün depo kapalı kalır ve yeniden koşu var olan do
 `geri` bugünün sayaçlarını v1 biçiminde `butce.json`'a yazar ve yeni dosyaları `_geri-<epoch>/` altına taşır;
 hiçbir durumda kapasite kazandırmaz (kapalı gün kapalı kalır).
 
-Kullanım:  py tools/bm_goc.py kur [--kuru]   |   py tools/bm_goc.py geri
+Kullanım:  py tools/bm_goc.py kur [--kuru]   |   py tools/bm_goc.py geri   (`geri` kuru çalışmaz)
 """
 from __future__ import annotations
 
@@ -23,6 +23,8 @@ import bm_depo
 
 ESKI_KILIT_AD = "butce.lock"
 DEPO_ADI = "rockstargtavi"
+GERI_GUNLUK_AD = "geri-gunluk.json"
+ESITLEME_ADLARI = ("onedrive", "dropbox", "google drive", "googledrive", "icloud")
 
 
 class GocReddi(Exception):
@@ -45,7 +47,8 @@ def _surec_listesi() -> list[tuple[int, str]]:
             raise OSError(f"çıkış kodu {r.returncode}")
     except (OSError, subprocess.SubprocessError) as e:
         raise GocReddi(f"çalışan süreçler listelenemedi ({type(e).__name__}); geçiş yapılmadı") from e
-    kok = str(bd._bm().KOK).replace("\\", "/").lower()
+    kok_yol = pathlib.Path(bd._bm().KOK)
+    kok = str(kok_yol).replace("\\", "/").lower()
     bulunan = []
     for satir in r.stdout.splitlines():
         pid_s, _, cmd = satir.strip().partition("\t" if os.name == "nt" else " ")
@@ -53,28 +56,37 @@ def _surec_listesi() -> list[tuple[int, str]]:
             continue
         duz = cmd.replace("\\", "/").lower()
         if "python" in duz.split(" ")[0] or duz.startswith("py") or "python" in duz:
-            if DEPO_ADI in duz or kok in duz:
+            # göreli betik yolu (`python tools/x.py`) depo adını taşımaz: bu depoda varsa o da yazıcı sayılır
+            goreli = any(p.endswith(".py") and not os.path.isabs(p) and (kok_yol / p).is_file()
+                         for p in (parca.strip("\"'") for parca in cmd.split()))
+            if DEPO_ADI in duz or kok in duz or goreli:
                 bulunan.append((int(pid_s), cmd.strip()))
     return bulunan
 
 
 def _esitleme_kokleri() -> list[pathlib.Path]:
-    """Bulut eşitleme klasörleri (OneDrive, Dropbox); en iyi çaba."""
+    """Bulut eşitleme klasörleri (OneDrive, Dropbox). Var olan kayıt okunamıyorsa reddeder (kapalı taraf)."""
     kokler = [os.environ.get(ad) for ad in ("OneDrive", "OneDriveConsumer", "OneDriveCommercial")]
     try:
         import winreg
 
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\OneDrive\Accounts") as hesaplar:
             for i in range(winreg.QueryInfoKey(hesaplar)[0]):
-                with contextlib.suppress(OSError), winreg.OpenKey(hesaplar, winreg.EnumKey(hesaplar, i)) as h:
+                with contextlib.suppress(FileNotFoundError), winreg.OpenKey(hesaplar, winreg.EnumKey(hesaplar, i)) as h:
                     kokler.append(winreg.QueryValueEx(h, "UserFolder")[0])
-    except (ImportError, OSError):
+    except (ImportError, FileNotFoundError):
         pass
+    except OSError as e:
+        raise GocReddi(f"OneDrive eşitleme kayıtları okunamadı ({type(e).__name__}); geçiş yapılmadı") from e
     for ortam in ("APPDATA", "LOCALAPPDATA"):
         bilgi = pathlib.Path(os.environ.get(ortam) or "_yok_") / "Dropbox" / "info.json"
-        with contextlib.suppress(OSError, ValueError, AttributeError):
+        try:
             for hesap in json.loads(bilgi.read_text(encoding="utf-8")).values():
                 kokler.append(hesap.get("path"))
+        except FileNotFoundError:
+            continue
+        except (OSError, ValueError, AttributeError) as e:
+            raise GocReddi(f"Dropbox eşitleme kaydı okunamadı ({bilgi}: {type(e).__name__}); geçiş yapılmadı") from e
     return [pathlib.Path(k) for k in kokler if isinstance(k, str) and k.strip()]
 
 
@@ -93,6 +105,9 @@ def _icinde(yol: pathlib.Path, kok: pathlib.Path) -> bool:
 
 
 def _onkosul(vd: pathlib.Path) -> None:
+    for parca in pathlib.Path(vd).resolve().parts:
+        if parca.lower().startswith(ESITLEME_ADLARI):
+            raise GocReddi(f"veri dizini bulut eşitleme klasörü adını taşıyor ({parca}); geçiş yapılmadı")
     for kok in _esitleme_kokleri():
         if _icinde(vd, kok):
             raise GocReddi(f"veri dizini bulut eşitleme klasörünün içinde ({kok}); geçiş yapılmadı")
@@ -190,15 +205,7 @@ def _kur(vd: pathlib.Path, simdi, kuru: bool) -> dict:
         if not kuru:
             ham_M = bm_depo.yaz_atomik(vd / bd.ISARET_AD, isaret)      # 1. yazma her zaman çittir (L10)
     if ham_Z is not None:
-        if kapat:                                                      # tanık asla yeniden kurulmaz: olağan adımla kapat
-            yaz(bd.DEFTER_AD), yaz(bd.IZ_AD)
-            if not kuru:
-                with contextlib.suppress(bd.DefterBozuk):              # zaten kapalıysa öyle kalır
-                    d, eski_L, _ = bd._yukle(vd, simdi)
-                    v = bd._sonraki(d, eski_L, simdi)
-                    v["kapali_gun"] = bugun
-                    bd._yaz(vd, v)
-        return rapor                                                   # geçiş tamam: hiçbir şey değişmez
+        return rapor   # geçiş tamam; yeniden çitlemede günü `kapali` işaretin kendisi kapatır (bd._isaret_kapali)
     if ham_L is None or not _ilk_defter_gecerli(ham_L, ham_M or b"", makine, kimlik):
         v = _defter_kur(isaret, ham_M or b"", bugun, simdi, kapali=kapat or ham_L is not None)
         yaz(bd.DEFTER_AD)
@@ -235,12 +242,19 @@ def geri(veri_dizin, *, simdi=None, denetim=True) -> dict:
                 # ertesi gün tarih eskidiği için sıfırdan başlar
                 v1 = {"surum": 1, "tarih": bugun, "tavan": dict(tavan), "toplam": {m: -1 for m in bd.MODELLER},
                       "oncelikler": {}, "makineler": {}, "kapali_neden": e.neden}
-            eski = bd._coz(bd._ham(vd / bd.ISARET_AD) or b"")
-            if not (isinstance(eski, dict) and eski.get("surum") == 1 and eski.get("tarih") == bugun):
-                bm_depo.yaz_atomik(vd / bd.ISARET_AD, v1)   # (yarıda kalmış `geri` yeniden koşuyorsa yazılmış olan kalır)
+            # Yarıda kalmış `geri` yalnız KENDİ yazdığı v1 ile sürer (günlükteki özet); ilgisiz bir v1 dosyası ezilir.
+            ham_M, gunluk = bd._ham(vd / bd.ISARET_AD), bd._coz(bd._ham(vd / GERI_GUNLUK_AD) or b"")
+            if (isinstance(gunluk, dict) and gunluk.get("tarih") == bugun and ham_M is not None
+                    and gunluk.get("ozet") == bd.ozet_al(ham_M) and isinstance(bd._coz(ham_M), dict)):
+                v1 = bd._coz(ham_M)
+            else:
+                bm_depo.yaz_atomik(vd / GERI_GUNLUK_AD, {"surum": 1, "tarih": bugun, "ozet": bd.ozet_al(bm_depo.kodla(v1))})
+                bm_depo.yaz_atomik(vd / bd.ISARET_AD, v1)
+                if bd._ham(vd / bd.ISARET_AD) != bm_depo.kodla(v1):
+                    raise GocReddi("yazılan butce.json doğrulanamadı; defter yerinde bırakıldı")
             hedef = vd / f"_geri-{int(simdi)}"
             hedef.mkdir(parents=True, exist_ok=True)
-            for ad in (bd.DEFTER_AD, bd.IZ_AD, "engeller"):
+            for ad in (bd.DEFTER_AD, bd.IZ_AD, "engeller", GERI_GUNLUK_AD):
                 if (vd / ad).exists():
                     shutil.move(str(vd / ad), str(hedef / ad))
             bd.kayit_sifirla()
@@ -251,7 +265,7 @@ def geri(veri_dizin, *, simdi=None, denetim=True) -> dict:
 
 def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
-    if not argv or argv[0] not in ("kur", "geri") or set(argv[1:]) - {"--kuru"}:
+    if not argv or argv[0] not in ("kur", "geri") or set(argv[1:]) - ({"--kuru"} if argv[0] == "kur" else set()):
         print(__doc__.strip().splitlines()[-1])
         return 2
     try:

@@ -908,7 +908,7 @@ class TL11KapaliGun(Temel):
         hedef = pathlib.Path(rapor["tasinan_dizin"])
         self.assertEqual(hedef.parent, self.vd)
         self.assertRegex(hedef.name, r"^_geri-\d+$")
-        self.assertEqual(sorted(p.name for p in hedef.iterdir()), [bd.IZ_AD, bd.DEFTER_AD])
+        self.assertEqual(sorted(p.name for p in hedef.iterdir()), [bd.IZ_AD, bd.DEFTER_AD, bg.GERI_GUNLUK_AD])
         self.assertFalse(bm.bm_gecis_var(self.vd))
         self.assertFalse(self.izin(simdi=T0), "geri alma sonrası başlangıç dalı kodu yedinci Komixi hakkını verdi")
         self.assertTrue(self.izin("neon", "voice", simdi=T0))
