@@ -918,6 +918,20 @@ def _oncelik_limitleri(
     return tavan_map, taban_map
 
 
+def bm_gecis_var(veri_dizin: pathlib.Path | None = None, ayar: dict[str, Any] | None = None) -> bool:
+    """True once the v4 ledger cutover has started in this data dir (`bm_goc kur`): witness or ledger exists."""
+    vd = pathlib.Path(veri_dizin) if veri_dizin is not None else veri_dizini(ayar)
+    return (vd / "defter-iz.json").exists() or (vd / "defter.json").exists()
+
+
+def _bm_defter():
+    """Lazy v4 ledger module (never imported before the cutover), bound to THIS module's settings/exceptions."""
+    import bm_defter
+
+    bm_defter.bm = sys.modules[__name__]
+    return bm_defter
+
+
 def _bos_butce(gun: str, tavan: dict[str, int]) -> dict[str, Any]:
     return {
         "surum": 1,
@@ -937,6 +951,8 @@ def _butce_oku_sikica(
     simdi: float | None = None,
 ) -> dict[str, Any]:
     """Fail-closed budget reader: missing file starts at 0, corrupt/unreadable file raises BuyukModelButceDoldu."""
+    if bm_gecis_var(vd):
+        return _bm_defter().oku_sikica(vd, gun, tavan, simdi=simdi)
     yol = vd / "butce.json"
     yarin = _ist_yarin_gece_yarisi_str(simdi)
     son = time.monotonic() + max(0.0, float(OKUMA_TEKRAR_SN))
@@ -1045,6 +1061,8 @@ def butce_ozeti(
     ayar: dict[str, Any] | None = None,
     simdi: float | None = None,
 ) -> dict[str, Any]:
+    if bm_gecis_var(veri_dizin, ayar):
+        return _bm_defter().ozet(veri_dizin=veri_dizin, ayar=ayar, simdi=simdi)
     vd = veri_dizin or veri_dizini(ayar)
     tavan, paylar, tabanlar = _tavan_pay_ve_tabanlar(ayar)
     tavan_map, taban_map = _oncelik_limitleri(tavan, paylar, tabanlar)
@@ -1092,6 +1110,8 @@ def _butce_kontrol_ve_ayir(
     - Each tier gets its own reserved floor that other tiers cannot consume.
     - When tuket=True, increments atomically under lock BEFORE the subprocess executes.
     """
+    if bm_gecis_var(veri_dizin):
+        return _bm_defter().kontrol_ve_ayir(model_kisa, oncelik, veri_dizin=veri_dizin, ayar=ayar, simdi=simdi, tuket=tuket)
     tavan, paylar, tabanlar = _tavan_pay_ve_tabanlar(ayar)
     tavan_map, taban_map = _oncelik_limitleri(tavan, paylar, tabanlar)
     gun = _ist_gun(simdi)
@@ -1159,6 +1179,8 @@ def _butce_iade_et(
     simdi: float | None = None,
 ) -> None:
     """Refund 1 unit ONLY on pre-send failure (before subprocess execution)."""
+    if bm_gecis_var(veri_dizin):
+        return _bm_defter().iade_et(model_kisa, oncelik, veri_dizin=veri_dizin, ayar=ayar, simdi=simdi)
     tavan, paylar, _ = _tavan_pay_ve_tabanlar(ayar)
     oncelik = oncelik if oncelik in paylar else "komixi"  # same tier key the reservation used (C1)
     gun = _ist_gun(simdi)
