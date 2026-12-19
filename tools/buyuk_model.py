@@ -945,6 +945,14 @@ def _bm_defter():
     return bm_defter
 
 
+def _bm_engel():
+    """Lazy v4 block-event module (never imported before the cutover), bound like `_bm_defter`."""
+    import bm_engel
+
+    bm_engel.bm = sys.modules[__name__]
+    return bm_engel
+
+
 def _bos_butce(gun: str, tavan: dict[str, int]) -> dict[str, Any]:
     return {
         "surum": 1,
@@ -1237,8 +1245,13 @@ def engelli_kaydet(
     butce_siniri: bool = False,
     veri_dizin: pathlib.Path | None = None,
     simdi: float | None = None,
+    oncelik: str | None = None,
 ) -> None:
     vd = veri_dizin or veri_dizini()
+    if bm_gecis_var(vd):  # v4: one immutable event file per block (B1-B3); `engelli.json` is no longer written
+        return _bm_engel().kaydet(
+            oncelik=oncelik, hat=hat, neden=_temiz_metin(neden, 300), saglayicilar=saglayicilar or {},
+            bitis_epoch=_tarih_epoch(en_erken_sifirlama or ""), butce_siniri=butce_siniri, veri_dizin=vd, simdi=simdi)
     kayit = {
         "zaman_utc": _utc_iso(simdi),
         "tarih_ist": _ist_gun(simdi),
@@ -1256,6 +1269,8 @@ def engelli_kaydet(
 
 def engelli_oku(veri_dizin: pathlib.Path | None = None) -> dict[str, Any] | None:
     vd = veri_dizin or veri_dizini()
+    if bm_gecis_var(vd):  # v4: the latest still-active event, in the base record's shape
+        return _bm_engel().taban_bicimi(_bm_engel().son_kayit(time.time(), veri_dizin=vd))
     veri = _json_oku(vd / "engelli.json", None)
     return veri if isinstance(veri, dict) else None
 
@@ -2029,6 +2044,7 @@ def cagir(
         butce_siniri=hepsi_butce and bool(durumlar),
         veri_dizin=vd,
         simdi=simdi,
+        oncelik=oncelik,
     )
     if hepsi_butce and durumlar:
         raise BuyukModelButceDoldu(neden, en_erken_sifirlama=en_erken, saglayicilar=durumlar)

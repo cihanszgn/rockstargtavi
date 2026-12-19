@@ -205,6 +205,8 @@ def _kur(vd: pathlib.Path, simdi, kuru: bool) -> dict:
         if not kuru:
             ham_M = bm_depo.yaz_atomik(vd / bd.ISARET_AD, isaret)      # 1. yazma her zaman çittir (L10)
     if ham_Z is not None:
+        if not kuru:
+            _engel_aktar(vd, simdi)
         return rapor   # geçiş tamam; yeniden çitlemede günü `kapali` işaretin kendisi kapatır (bd._isaret_kapali)
     if ham_L is None or not _ilk_defter_gecerli(ham_L, ham_M or b"", makine, kimlik):
         v = _defter_kur(isaret, ham_M or b"", bugun, simdi, kapali=kapat or ham_L is not None)
@@ -216,7 +218,13 @@ def _kur(vd: pathlib.Path, simdi, kuru: bool) -> dict:
     yaz(bd.IZ_AD)
     if not kuru:
         bd._iz_yaz(vd, v, ham_L)                                       # 3. yazma: depo ancak şimdi açılır
+        _engel_aktar(vd, simdi)
     return rapor
+
+
+def _engel_aktar(vd, simdi) -> None:
+    """§5: hâlâ etkin `engelli.json` kaydı bir kez olay dosyası olur (yinelenen geçiş ikinci kez aktarmaz)."""
+    bd._bm()._bm_engel().eskiyi_aktar(vd, simdi)
 
 
 def geri(veri_dizin, *, simdi=None, denetim=True) -> dict:

@@ -178,6 +178,10 @@ def ozet_hesapla(
     butce = bm.butce_ozeti(veri_dizin=vd, ayar=bm.buyuk_model_ayari(ayar), simdi=now_ist.timestamp())
     engelli = bm.engelli_oku(vd)
     aktif_engelli = engelli if (isinstance(engelli, dict) and engelli.get("tarih_ist") == gun) else None
+    komixi_engel = aktif_engelli if aktif_engelli and "komixi" in str(aktif_engelli.get("hat", "")) else None
+    ctrl_engel = aktif_engelli
+    if bm.bm_gecis_var(vd):  # v4: olay dosyaları; süre bitişe, cevap kanala göre (B1-B3)
+        aktif_engelli, komixi_engel, ctrl_engel = bm._bm_engel().ozet_uclusu(now_ist.timestamp(), veri_dizin=vd)
 
     if yayin_durum is None:
         yd = yayin_dizin or pathlib.Path(os.environ.get("YAYIN_KLIP_DIZIN", r"C:\Cihan.Ai\.scratch\yayin-klip"))
@@ -204,8 +208,8 @@ def ozet_hesapla(
             sifir = sorted(str(v["en_erken_sifirlama"]) for v in engelli_vodlar if v.get("en_erken_sifirlama"))
             ilk = sifir[0] if sifir else "?"
             return f"{len(engelli_vodlar)} VOD engelli bekliyor (sıfırlanma: {ilk})"
-        if aktif_engelli and "komixi" in str(aktif_engelli.get("hat", "")):
-            return f"büyük model engelli (sıfırlanma: {aktif_engelli.get('en_erken_sifirlama') or '?'})"
+        if komixi_engel:
+            return f"büyük model engelli (sıfırlanma: {komixi_engel.get('en_erken_sifirlama') or '?'})"
         if komixi_gecici_nedenler:
             oz = ", ".join(f"{k}={v}" for k, v in sorted(komixi_gecici_nedenler.items()))
             return f"geçici beklemede ({oz})"
@@ -220,8 +224,8 @@ def ozet_hesapla(
             return "ayarlarda kapalı"
         if paylasilan > 0:
             return "normal"
-        if aktif_engelli:
-            return f"büyük model engelli (sıfırlanma: {aktif_engelli.get('en_erken_sifirlama') or '?'})"
+        if ctrl_engel:
+            return f"büyük model engelli (sıfırlanma: {ctrl_engel.get('en_erken_sifirlama') or '?'})"
         if sessiz:
             return "sessiz saat (UTC)"
         if bekleyen > 0:
