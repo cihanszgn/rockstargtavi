@@ -318,9 +318,47 @@ def yayinda_gecerli(oge: dict) -> bool:
     return y.get("yuklenen_ozet") == (oge.get("onay") or {}).get("ozet")
 
 
+BUYUK_AYAR_YOLU = KOK / "sosyal" / "ayarlar.json"   # büyük mod anahtarı yalnız bu deponun işlenmiş ayarından okunur
+
+
+def buyuk_simdi() -> float:
+    import time
+    return time.time()
+
+
+def buyuk_ayar() -> dict | None:
+    """İşlenmiş `sosyal/ayarlar.json`. Dosya yoksa {} (anahtar kapalı); okunamıyor ya da bozuksa None."""
+    try:
+        ham = BUYUK_AYAR_YOLU.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return {}
+    except OSError:
+        return None
+    try:
+        veri = json.loads(ham)
+    except ValueError:
+        return None
+    return veri if isinstance(veri, dict) else None
+
+
+def _buyuk_mod(b_ayar: dict) -> bool:
+    b = b_ayar.get("buyuk_model")
+    return isinstance(b, dict) and b.get("komixi_etkin") is True
+
+
+def _buyuk_kalite_gecerli(oge: dict, b_ayar: dict | None) -> bool:
+    """Büyük mod: yalnız kural-4 kanıtı (klip_kanit_oku). Ayar okunamıyorsa klip yayınlanmaz."""
+    if b_ayar is None:
+        return False
+    import klip_kanit_oku
+    return klip_kanit_oku.yayin_gecerli(oge, b_ayar, buyuk_simdi()).gecerli
+
+
 def kalite_gecerli(oge: dict) -> bool:
     if oge.get('tur') != 'klip':
         return True
+    if (b_ayar := buyuk_ayar()) is None or _buyuk_mod(b_ayar):
+        return _buyuk_kalite_gecerli(oge, b_ayar)
     import klip_juri as kj
     k = oge.get('kalite') or {}
     onay = oge.get('onay') or {}
