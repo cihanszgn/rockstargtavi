@@ -1,28 +1,44 @@
 {
- "guncel": "2026-12-18T10:40:47Z",
+ "guncel": "2026-12-19T10:12:32Z",
  "epic": [
   {
-   "baslik": "My Time at Sandrock",
-   "slug": "my-time-at-sandrock",
-   "resim": "https://cdn1.epicgames.com/offer/e65d8864e0e84d6eb7fe228b2041c15f/EGS_MyTimeatSandrock_PatheaGames_S1_2560x1440-12c91c4639a51adc5d9064f72a35efe5",
-   "baslangic": "2026-12-17T16:00:00.000Z",
-   "bitis": "2026-12-18T16:00:00.000Z",
+   "baslik": "PlateUp!",
+   "slug": "plateup-a99631",
+   "resim": "https://cdn1.epicgames.com/spt-assets/c77b556bacac4a69b76989c30e1731a7/plateup-komv5.png",
+   "baslangic": "2026-12-18T16:00:00.000Z",
+   "bitis": "2026-12-19T16:00:00.000Z",
    "durum": "simdi",
    "normal": 0.0,
    "para": "TRY"
   },
   {
-   "baslik": "Mystery Game 3 - Holiday Sale 2026",
+   "baslik": "Mystery Game 4 - Holiday Sale 2026",
    "slug": "",
    "resim": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
-   "baslangic": "2026-12-18T16:00:00.000Z",
-   "bitis": "2026-12-19T16:00:00.000Z",
+   "baslangic": "2026-12-19T16:00:00.000Z",
+   "bitis": "2026-12-20T16:00:00.000Z",
    "durum": "yakinda",
    "normal": 0.0,
    "para": "TRY"
   }
  ],
  "cheapshark": [
+  {
+   "dealID": "fG6eP3SUhnupvF8egXJv0jpQZdvvVhvfmG%2FEOmTL0hw%3D",
+   "gameID": "249340",
+   "title": "PlateUp!",
+   "storeID": "25",
+   "salePrice": 0.0,
+   "normalPrice": 19.99,
+   "savings": 100.0,
+   "metacriticScore": 0,
+   "steamRatingText": "Overwhelmingly Positive",
+   "steamRatingPercent": 96,
+   "steamAppID": "1599600",
+   "releaseDate": 1659571200,
+   "dealRating": 10.0,
+   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1599600/f7b985ba658bd7fde956747a8539393685017bcc/capsule_231x87_alt_assets_21.jpg?t=1796928077"
+  },
   {
    "dealID": "Okz1GxxPj6RxykhoDzTgY%2Bq%2Fm3%2B1lxYANYA%2FoxX9Zgg%3D",
    "gameID": "334564",
@@ -68,7 +84,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 1794268800,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://cdn1.epicgames.com/spt-assets/9659ffacb4dd49aa8b8a3c53be68a6fc/pinlody-sy7sw.jpg"
   },
   {
@@ -84,7 +100,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 1792627200,
-   "dealRating": 10.0,
+   "dealRating": 9.8,
    "thumb": "https://cdn1.epicgames.com/spt-assets/4b4d027289464943a73640029c3a2423/wondering-heart-1q1ft.jpg"
   }
  ]
