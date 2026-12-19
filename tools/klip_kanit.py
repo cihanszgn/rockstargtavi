@@ -324,9 +324,29 @@ def asama_kaydi(asama, anlik, girdi, sonuc, kanit, *, simdi=None) -> dict:
             "zaman": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(an))}
 
 
+def asama_girdisi(asama, *, kural, istem_surumu, girdi_ozetleri, metin_ozeti, esikler) -> dict:
+    """I1: aşama anahtarının girdisi. Dökümü okumayan erken aşamalar (prob, görünürlük) döküme bağlanmaz (I2)."""
+    return {"rol": asama, "kural": kural, "istem_surumu": istem_surumu, "girdi_ozetleri": list(girdi_ozetleri),
+            "metin_ozeti": metin_ozeti if asama in MODEL_ASAMALARI else None, "esikler": esikler}
+
+
+def dikis_dogrula(yol, beklenen, ebeveyn) -> None:
+    """M9 dikişi: `yol` baytları `beklenen` kenarının çıktısıdır ve o kenar `ebeveyn` tutamacının altındadır."""
+    if beklenen.ebeveyn_sha256 != ebeveyn.sha256:
+        raise ba.AnlikBozuldu(f"kanıt bu tutamacın kenarı değil ({beklenen.donusum})")
+    try:
+        ozet = ba._oku_ozet(yol)[0]
+    except OSError as e:
+        raise ba.AnlikBozuldu(f"kanıt okunamadı ({beklenen.donusum}): {type(e).__name__}") from None
+    if ozet != beklenen.sha256:
+        raise ba.AnlikBozuldu(f"kanıt baytları kenarın özetini tutmuyor ({beklenen.donusum})")
+
+
 def gecerli(kayit, asama, anlik, girdi) -> bool:
-    """Kayıt bu tutamaç için yeniden kullanılabilir mi: tek, tam özet karşılaştırması (M4, M5)."""
+    """Kayıt bu tutamaç ve bu girdi için yeniden kullanılabilir mi: tam özet (M4, M5) + yeniden hesaplanan anahtar (I2)."""
     if anlik is METIN_YALNIZ or not isinstance(kayit, dict) or kayit.get("asama") != asama:
         return False
     d = kayit.get("medya_sha256")
-    return isinstance(d, str) and re.fullmatch(r"[0-9a-f]{64}", d) is not None and d == anlik.sha256
+    if not (isinstance(d, str) and re.fullmatch(r"[0-9a-f]{64}", d) is not None and d == anlik.sha256):
+        return False
+    return kayit.get("anahtar") == kko.asama_anahtari(asama, girdi) and kayit.get("kural") == girdi.get("kural")

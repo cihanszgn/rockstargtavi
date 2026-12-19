@@ -1436,6 +1436,7 @@ def _gemini_cli_calistir(
     proxy_yukseklik: int = 480,
     proxy_fps: int | None = None,
     sadece_ses: bool = False,
+    dikis=None,
 ) -> tuple[str, dict[str, Any]]:
     """Run headless Gemini CLI in an isolated GEMINI_CLI_HOME with optional staged media proxies."""
     _model_yasak_kontrol(model)
@@ -1492,6 +1493,8 @@ def _gemini_cli_calistir(
             cmd = [*cmd_base, "-m", model, "-o", "json", "--skip-trust", "-p", tam_prompt]
             run_kwargs = {"stdin": subprocess.DEVNULL}
 
+        if dikis is not None:  # v4 M9: digest of every staged file, immediately before the spawn
+            dikis([work_dir / ref[1:] for ref in at_refs])
         try:
             r = subprocess.run(
                 cmd,
@@ -1557,6 +1560,7 @@ def _codex_cli_calistir(
     gorseller: list[pathlib.Path] | None = None,
     sema: dict[str, Any] | None = None,
     timeout: int = 300,
+    dikis=None,
 ) -> tuple[str, dict[str, Any]]:
     """Run headless Codex CLI isolated from user config/rules, prompt on stdin."""
     _model_yasak_kontrol(model)
@@ -1594,6 +1598,8 @@ def _codex_cli_calistir(
 
         env = os.environ.copy()
         env["PYTHONUTF8"] = "1"
+        if dikis is not None:  # v4 M9: digest of every file argument, immediately before the spawn
+            dikis([pathlib.Path(img) for img in gorseller or []])
         try:
             r = subprocess.run(
                 cmd,
@@ -1670,6 +1676,7 @@ def _tek_saglayici_cagir(
     butce_ayir=None,
     butce_iade=None,
     tek_gonderim: bool = False,
+    dikis=None,
 ) -> tuple[Any, dict[str, Any]]:
     """Invoke one provider with 1x retry on JSON/schema error and 1x retry on transient 5xx.
 
@@ -1683,6 +1690,8 @@ def _tek_saglayici_cagir(
 
     def _kos(p_metin: str) -> tuple[str, dict[str, Any]]:
         if calistirici is not None:
+            if dikis is not None:
+                dikis([*medyalar, *gorseller])
             return calistirici(
                 saglayici=saglayici,
                 model=model,
@@ -1703,6 +1712,7 @@ def _tek_saglayici_cagir(
                 proxy_yukseklik=proxy_yukseklik,
                 proxy_fps=proxy_fps,
                 sadece_ses=sadece_ses,
+                dikis=dikis,
             )
         if saglayici == "codex":
             return _codex_cli_calistir(
@@ -1711,6 +1721,7 @@ def _tek_saglayici_cagir(
                 gorseller=gorseller,
                 sema=sema,
                 timeout=timeout,
+                dikis=dikis,
             )
         raise _GonderimOncesiHata(f"Desteklenmeyen sağlayıcı: {saglayici}")
 
@@ -1765,6 +1776,50 @@ def _tek_saglayici_cagir(
             raise BuyukModelHatasi(f"JSON/şema doğrulama hatası ({saglayici}/{model}): {ve}") from ve
 
 
+class _DikisHatasi(_GonderimOncesiHata):
+    """v4 M9: a file about to be handed to a CLI does not carry the digest of its expected edge."""
+
+
+class _Dikis:
+    """Seam hook of one handle call: digests the files in dispatch order and compares them with the handles."""
+
+    def __init__(self, beklenen: list[str]):
+        self.beklenen, self.ozetler = list(beklenen), []
+
+    def __call__(self, dosyalar) -> None:
+        try:
+            ozetler = [_dosya_sha256(pathlib.Path(d)) for d in dosyalar]
+        except OSError as e:
+            raise _DikisHatasi(f"dikiş: gönderilecek dosya okunamadı ({type(e).__name__})") from e
+        if ozetler != self.beklenen:
+            raise _DikisHatasi("dikiş: gönderilecek baytlar tutamacın özetini tutmuyor")
+        self.ozetler = ozetler
+
+
+def _bm_anlik():
+    import bm_anlik
+    return bm_anlik
+
+
+def _tutamacli_cagir(rol: str, prompt: str, medya: list, gorseller: list, kw: dict[str, Any]) -> dict[str, Any]:
+    """v4 §3.10: handle (`Anlik`) and proof (`Kanit`) inputs. Sent from the store path inside `kullan()` or from the
+    proof's private path; every file is digested at the last seam (M9); the response cache is skipped (K1)."""
+    hepsi = [*medya, *gorseller]
+    if not all(hasattr(x, "sha256") for x in hepsi):
+        raise BuyukModelHatasi(f"{rol}: tutamaç ve yol girdileri aynı çağrıda karıştırılamaz")
+    if kw["sadece_ses"] or (medya and kw["tercih"] == "astra"):
+        raise BuyukModelHatasi(f"{rol}: tutamaçlı çağrıda desteklenmeyen girdi (sadece_ses / Astra'ya medya)")
+    gecen = {a: kw[a] for a in ("sema", "tercih", "oncelik", "timeout", "proxy_yukseklik", "proxy_fps", "ayar",
+                                "veri_dizin", "simdi", "retry_bekle_sn", "calistirici", "tek_gonderim", "gonderim")}
+    with contextlib.ExitStack() as yigin:
+        # a proof travels as its own file; a snapshot is opened (and re-verified on close) by its store
+        yollar = [pathlib.Path(x.yol) if hasattr(x, "ebeveyn_sha256") else yigin.enter_context(_bm_anlik().kullan(x))
+                  for x in hepsi]
+        return cagir(rol, prompt, medya=yollar[:len(medya)], gorseller=yollar[len(medya):], onbellek=False,
+                     proxy=False, sadece_ses=False, yedek_izin=bool(kw["yedek_izin"]) and not medya,
+                     _dikis=_Dikis([x.sha256 for x in hepsi]), **gecen)
+
+
 def cagir(
     rol: str,
     prompt: str,
@@ -1788,13 +1843,15 @@ def cagir(
     calistirici=None,
     tek_gonderim: bool = False,
     gonderim=None,
+    _dikis=None,
 ) -> dict[str, Any]:
     """Unified big-model call with caching, priority daily budget, quota failover, and fail-closed errors."""
     medyalar: list[pathlib.Path] = []
-    if medya is not None:
-        ham_liste = medya if isinstance(medya, (list, tuple)) else [medya]
-        medyalar = [pathlib.Path(x) for x in ham_liste]
-    gorsel_yollar = [pathlib.Path(x) for x in (gorseller or [])]
+    ham_liste = [] if medya is None else (list(medya) if isinstance(medya, (list, tuple)) else [medya])
+    if _dikis is None and any(hasattr(x, "sha256") for x in (*ham_liste, *(gorseller or []))):
+        return _tutamacli_cagir(rol, prompt, ham_liste, list(gorseller or []), locals())
+    medyalar = [pathlib.Path(x) for x in ham_liste]
+    gorsel_yollar = [pathlib.Path(g) for g in (gorseller or [])]
 
     vd = veri_dizin or veri_dizini(ayar)
     proxy_bilgi = (bool(proxy), int(proxy_yukseklik), proxy_fps, bool(sadece_ses))
@@ -1817,10 +1874,11 @@ def cagir(
     if gonderim is not None:
         onbellek = False
         if not gecis:
-            raise BuyukModelKurulmamis(
-                f"Büyük model hattı kurulmamış ({rol}): bütçe defteri geçişi yok",
-                en_erken_sifirlama=_ist_sonra_str(KILIT_MESGUL_SIFIRLAMA_SN, simdi),
-            )
+            kisa_bekleme = _ist_sonra_str(KILIT_MESGUL_SIFIRLAMA_SN, simdi)
+            neden = f"Büyük model hattı kurulmamış ({rol}): bütçe defteri geçişi yok"
+            engelli_kaydet(rol, f"kurulmamis: {neden}", en_erken_sifirlama=kisa_bekleme, veri_dizin=vd, simdi=simdi,
+                           oncelik=oncelik)  # B7: visible in the summary, not only to the caller
+            raise BuyukModelKurulmamis(neden, en_erken_sifirlama=kisa_bekleme)
     acik_rez: dict[str, Any] = {}  # this call's own reservations (cut-over ledger only), by short model name
     yerel_hata: Exception | None = None
 
@@ -1927,6 +1985,7 @@ def cagir(
                 butce_ayir=_ayir,
                 butce_iade=_iade,
                 tek_gonderim=tek_gonderim,
+                dikis=_dikis,
             )
             sure_sn = round(time.monotonic() - t0, 2)
             _rez_kapat(model_kisa)
@@ -1950,6 +2009,10 @@ def cagir(
             sifirlamalar.append((yarin_ep, yarin_str))
             continue
         except Exception as e:
+            if isinstance(e.__cause__, _DikisHatasi):
+                # v4 M9: the bytes about to leave are not the expected edge. Refunded like any pre-send failure,
+                # but never retried on another provider: the stage must take a new snapshot.
+                raise _bm_anlik().AnlikBozuldu(str(e)) from e
             sure_sn = round(time.monotonic() - t0, 2)
             hata_str = str(e)
             # Decided once, on the CLI's own error text, inside _tek_saglayici_cagir. Re-scanning str(e) here
@@ -2019,7 +2082,7 @@ def cagir(
             "onbellek": False,
             "sure_sn": sure_sn,
         })
-        return {
+        sonuc = {
             "veri": veri,
             "model": model,
             "saglayici": saglayici,
@@ -2029,12 +2092,17 @@ def cagir(
             "yonlendirildi": model != adaylar[0][1],
             "meta": meta,
         }
+        if _dikis is not None:
+            sonuc["gonderilen_ozetler"] = list(_dikis.ozetler)
+        return sonuc
 
     # 3. Fail-closed: no big model succeeded
     en_erken = min(sifirlamalar, key=lambda x: x[0])[1] if sifirlamalar else None
     neden_parcalari = [f"{k}={v.get('durum')}({v.get('neden', '')[:80]})" for k, v in durumlar.items()]
     neden = f"Büyük model kullanılamıyor ({rol}): " + "; ".join(neden_parcalari)
     if tek_gonderim and yerel_hata is not None:
+        engelli_kaydet(rol, f"yerel_hazirlik: {neden}", saglayicilar=durumlar, veri_dizin=vd, simdi=simdi,
+                       en_erken_sifirlama=_ist_sonra_str(KILIT_MESGUL_SIFIRLAMA_SN, simdi), oncelik=oncelik)  # B7
         raise BuyukModelYerelHata(neden) from yerel_hata
     engelli_kaydet(
         rol,

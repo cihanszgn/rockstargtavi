@@ -451,5 +451,42 @@ class TeslimKaniti(Taban):
         self.assertEqual((s.durum, s.deger), (bs.Durum.GECICI, None))
 
 
+class B4Ureticiler(Taban):
+    """B4 (adım 7 payı): jüri vekili ve Astra kolajı — gerçek üreticinin kanıtı dikişten ve okuyucunun A12 koşullarından geçer."""
+
+    def _dene(self, asama, a, k):
+        self.assertIsNone(kk.dikis_dogrula(k.yol, k, a))
+        g = kk.asama_girdisi(asama, kural=dict(fx.KURAL4), istem_surumu=1, girdi_ozetleri=[a.sha256, k.sha256],
+                             metin_ozeti=kko._ozet(fx.PAKET), esikler=dict(fx.ESIKLER))
+        kayit = kk.asama_kaydi(asama, a, g, {"onay": True, "puan": 7.5}, k, simdi=fx.SIMDI)
+        # okuyucunun (klip_kanit_oku) aşama koşulları: alan kümesi, rol, anahtar, jüri dökümü, kanıt ve ebeveyni girdide
+        self.assertEqual(set(kayit["girdi"]), set(kko.GIRDI_ALANLARI))
+        self.assertEqual(kayit["girdi"]["rol"], asama)
+        self.assertEqual(kayit["anahtar"], kko.asama_anahtari(asama, kayit["girdi"]))
+        self.assertEqual(kayit["girdi"]["metin_ozeti"], kko._ozet(fx.PAKET))
+        self.assertEqual(kayit["kanit"], k.kayit())
+        self.assertEqual(kayit["kanit"]["ebeveyn_sha256"], kayit["medya_sha256"])
+        self.assertIn(kayit["kanit"]["sha256"], kayit["girdi"]["girdi_ozetleri"])
+        self.assertIn(kayit["kanit"]["ebeveyn_sha256"], kayit["girdi"]["girdi_ozetleri"])
+        self.assertIs(kk.gecerli(kayit, asama, a, g), True)
+        baska_paket = dict(fx.PAKET, klip_bitis_sn=141.0)                 # döküm/zamanlama değişti: jüri yeniden yargılar
+        g2 = kk.asama_girdisi(asama, kural=dict(fx.KURAL4), istem_surumu=1, girdi_ozetleri=[a.sha256, k.sha256],
+                              metin_ozeti=kko._ozet(baska_paket), esikler=dict(fx.ESIKLER))
+        self.assertIs(kk.gecerli(kayit, asama, a, g2), False)
+        pathlib.Path(k.yol).write_bytes(b"degisti")
+        with self.assertRaises(ba.AnlikBozuldu):
+            kk.dikis_dogrula(k.yol, k, a)
+
+    def test_gercek_uretici_kaniti_okuyucudan_gecer_juri_neon_vekili(self):
+        a = self.al("sesli.mp4").deger
+        k = kk.vekil(a, self.tmp / "j", kk.akis_yokla(a, beklenen_sure_sn=4.0).deger).deger
+        self._dene("juri_neon", a, k)
+
+    def test_gercek_uretici_kaniti_okuyucudan_gecer_astra_kolaji(self):
+        a = self.al("sesli.mp4").deger
+        k = kk.kolaj(a, 4.0, self.tmp / "k" / "kolaj6.png").deger
+        self._dene("juri_astra", a, k)
+
+
 if __name__ == "__main__":
     unittest.main()
