@@ -24,6 +24,8 @@ YAYINDA_TABAN = ("zaman", "yuklenen_ozet", "sure", "mp4_1080", "mp4_720", "mp4_5
 DOSYA_ROLLERI = ("mp4_1080", "mp4_720", "mp4_540", "kapak")
 MIN_YUZ_ORANI, MIN_YUZ_ALANI = 0.8, 0.01
 ZINCIR_SINIRI = 8
+OTURUM_DURUMLARI = ("bilinmiyor", "eksik", "yok", "tamam")
+KAYIT_DURUMLARI = ("niyet", "birakildi", "tamam", "sahipsiz")
 _HEX64 = re.compile(r"[0-9a-f]{64}")
 
 
@@ -77,7 +79,8 @@ def onay_muhru(oge) -> str:
     return _ozet({"nesil": onay.get("nesil"), "medya_sha256": onay.get("medya_sha256"),
                   "karar_imza": _s(oge.get("kalite")).get("karar_imza"), "metin_ozeti": _metin_ozeti(oge.get("metin")),
                   "hesap": oge.get("hesap"), "platformlar": {k: p.get(k) is not False for k in ("instagram", "youtube")},
-                  "otomatik": onay.get("otomatik") is True, "gizli": onay.get("gizli") is True})
+                  "otomatik": onay.get("otomatik") is True, "gizli": onay.get("gizli") is True,
+                  "oto_son_epoch": _s(oge.get("buyuk")).get("oto_son_epoch"), "ozet": onay.get("ozet")})
 
 
 def _nesil(v) -> bool:
@@ -118,6 +121,8 @@ def _degerlendir(oge, ayar, simdi) -> str:
         return "geri_cekildi"
     if not isinstance(onay, dict) or not onay.get("zaman"):
         return "onay_yok"
+    if oge.get("beklet"):
+        return "beklet"
     asamalar = k.get("asamalar") if isinstance(k.get("asamalar"), list) else []
     if k.get("dusuk") or oge.get("dusuk") or any(not isinstance(a, dict) or a.get("dusuk") is not False for a in asamalar):
         return "dusuk"
@@ -142,22 +147,32 @@ def _degerlendir(oge, ayar, simdi) -> str:
     tutamac = asama["inceleme"].get("medya_sha256")
     koltuklar = _s(juri.get("koltuklar"))
     teslimler = {ad: _s(_s(koltuklar.get(ad)).get("teslim")) for ad in KOLTUKLAR}
+    kokler = {d, tutamac}
+    inc = _s(asama["inceleme"].get("kanit"))
+    if not (_hex(inc.get("sha256")) and inc.get("ebeveyn_sha256") == tutamac):
+        return "inceleme_bagi"  # inceleme vekili kaynağın kendisinden türemiş olmalı
     if tutamac != d:
         b = _s(oge.get("baglanti"))
         if not (_hex(tutamac) and b.get("ham_sha256") == tutamac and b.get("mp4_sha256") == d and b.get("kanitli") is True
-                and all(t.get("ebeveyn_sha256") == tutamac for t in teslimler.values())):
+                and teslimler["neon"].get("ebeveyn_sha256") == tutamac and teslimler["astra"].get("ebeveyn_sha256") in kokler):
+            return "inceleme_bagi"  # Neon kaynaktan; Astra kolajı kaynaktan ya da son klipten
+    for a in asamalar:  # her kanıt, aşamasının beyan ettiği girdilerden
+        kn, beyan = a.get("kanit"), _s(a.get("girdi")).get("girdi_ozetleri")
+        if kn is not None and not (isinstance(kn, dict) and isinstance(beyan, list)
+                                   and kn.get("sha256") in beyan and kn.get("ebeveyn_sha256") in beyan):
             return "inceleme_bagi"
-    kokler = {d, tutamac}
     # 5 — her aşama anahtarı kayıtlı girdilerinden yeniden hesaplanır; karar imzası tutar
     esikler = k.get("esikler")
     if not isinstance(esikler, dict):
         return "asama_anahtari"
+    paket_ozeti = _ozet(juri.get("paket"))
     for a in asamalar:
         g = a.get("girdi")
         if not (isinstance(g, dict) and set(g) == GIRDI_ALANLARI and g.get("rol") == a["asama"]
                 and a.get("kural") == k.get("kural") and g.get("kural") == k.get("kural") and g.get("esikler") == esikler
                 and a.get("medya_sha256") in kokler and _hex(a.get("sonuc_ozeti"))
-                and a.get("anahtar") == asama_anahtari(a["asama"], g)):
+                and a.get("anahtar") == asama_anahtari(a["asama"], g)
+                and (not a["asama"].startswith("juri_") or g.get("metin_ozeti") == paket_ozeti)):
             return "asama_anahtari"
     if asama["gorunurluk"]["sonuc_ozeti"] != _ozet(gor):
         return "asama_anahtari"
@@ -201,10 +216,15 @@ def _degerlendir(oge, ayar, simdi) -> str:
         return "gorunurluk"
     # 8 — onay nesli, mühür, eski onay özeti bağı
     if not (_nesil(onay.get("nesil")) and _hex(onay.get("muhur")) and onay["muhur"] == onay_muhru(oge)
-            and k.get("onay_ozeti") and k.get("onay_ozeti") == onay.get("ozet")):
+            and isinstance(onay.get("ozet"), str) and onay["ozet"] and k.get("onay_ozeti") == onay["ozet"]):
         return "muhur"
+    metin = oge.get("metin")
+    if not (isinstance(metin, dict) and metin.get("baslik") and onay.get("metin_ozeti") == _metin_ozeti(metin)):
+        return "metin"
     # 9 — yayındaki dosyalar bu onay nesline ve bu özetlere ait
     if y.get("onay_nesil") != onay["nesil"] or isinstance(y.get("onay_nesil"), bool) or any(a not in y for a in YAYINDA_TABAN):
+        return "yayinda"
+    if y.get("yuklenen_ozet") != onay["ozet"] or type(y.get("boyut")) is not int or y["boyut"] <= 0:
         return "yayinda"
     dosyalar, adlar4 = y.get("dosyalar"), [y.get(r) for r in DOSYA_ROLLERI]
     if not (isinstance(dosyalar, dict) and all(isinstance(a, str) and a for a in adlar4) and len(set(adlar4)) == 4
@@ -228,42 +248,52 @@ def yayin_gecerli(oge, ayar, simdi) -> Karar:
     return Karar(not neden, neden)
 
 
+def niyet_kimligi(oge) -> dict:
+    """Kaydın O ANKİ YouTube gizli gönderim kimliği: niyet kaydına yazılan ve bağlamadan önce karşılaştırılan alanlar."""
+    oge = _s(oge)
+    onay = _s(oge.get("onay"))
+    return {"platform": "youtube", "bicim": "short", "hesap": oge.get("hesap"), "gizli": onay.get("gizli") is True,
+            "onay_nesil": onay.get("nesil"), "medya_sha256": onay.get("medya_sha256"),
+            "metin_ozeti": _metin_ozeti(oge.get("metin")), "boyut": _s(oge.get("yayinda")).get("boyut")}
+
+
 def gonderim_karari(oge, rec, oturum_durumu, ayar, simdi) -> Eylem:
     """YouTube Shorts gizli gönderim kararı (§3.2 tablosu). Girdileri değiştirmez.
 
     `oturum_durumu`: 'bilinmiyor' | 'eksik' | 'yok' | {'durum': 'tamam', 'url': ...} (ya da aynı adların sözlük hali).
+    Tanınmayan kayıt ya da oturum durumu belirsizdir: BEKLE (ne yeni niyet ne bırakma).
     """
-    if buyuk_mod(ayar):
-        karar = yayin_gecerli(oge, ayar, simdi)
-    else:
-        karar = Karar(False, "anahtar_kapali")
-    oge = _s(oge)
-    onay = _s(oge.get("onay"))
-    durum = oturum_durumu.get("durum") if isinstance(oturum_durumu, dict) else oturum_durumu
-    url = oturum_durumu.get("url") if isinstance(oturum_durumu, dict) else None
-    acik_niyet = isinstance(rec, dict) and rec.get("durum") == "niyet"
-    if isinstance(rec, dict):
+    karar = yayin_gecerli(oge, ayar, simdi) if buyuk_mod(ayar) else Karar(False, "anahtar_kapali")
+    onay = _s(_s(oge).get("onay"))
+    if rec is not None:
+        if not isinstance(rec, dict):
+            return Eylem("BEKLE", "kayit_bozuk", None, None)
         if rec.get("platform") != "youtube" or rec.get("bicim") != "short":
             return Eylem("DUR", "platform", None, None)
         if rec.get("gizli") is not True:
             return Eylem("DUR", "gizli_degil", None, None)
-    if acik_niyet:
-        if durum == "bilinmiyor":
+        if rec.get("durum") not in KAYIT_DURUMLARI:
+            return Eylem("BEKLE", "kayit_bozuk", None, None)
+    kimlik = niyet_kimligi(oge)
+    if rec is not None and rec["durum"] == "niyet":
+        sozluk = isinstance(oturum_durumu, dict)
+        durum, url = (oturum_durumu.get("durum"), oturum_durumu.get("url")) if sozluk else (oturum_durumu, None)
+        if not isinstance(durum, str) or durum not in OTURUM_DURUMLARI or durum == "bilinmiyor":
             return Eylem("BEKLE", "oturum_bilinmiyor", None, None)
-        if durum == "tamam" and rec.get("oturum"):
-            ayni = (karar.gecerli and _nesil(rec.get("onay_nesil")) and rec.get("onay_nesil") == onay.get("nesil")
-                    and rec.get("medya_sha256") == onay.get("medya_sha256")
-                    and rec.get("metin_ozeti") == _metin_ozeti(oge.get("metin")))
-            return Eylem("BAGLA", "", url, None) if ayni else Eylem("SAHIPSIZ", karar.neden or "nesil_uyusmuyor", url, None)
-        return Eylem("BIRAK", "oturum_" + str(durum), None, None)  # yarım oturum hiç sürdürülmez
+        if durum != "tamam":
+            return Eylem("BIRAK", "oturum_" + durum, None, None)  # yarım oturum hiç sürdürülmez
+        if not (isinstance(rec.get("oturum"), str) and rec["oturum"]):
+            return Eylem("BEKLE", "kayit_bozuk", None, None)
+        if not (isinstance(url, str) and url.startswith("https://")):
+            return Eylem("BEKLE", "adres_yok", None, None)
+        ayni = karar.gecerli and _nesil(rec.get("onay_nesil")) and all(rec.get(a) == v for a, v in kimlik.items())
+        return Eylem("BAGLA", "", url, None) if ayni else Eylem("SAHIPSIZ", karar.neden or "kimlik_uyusmuyor", url, None)
     if not karar.gecerli:
         return Eylem("DUR", karar.neden, None, None)
-    if isinstance(rec, dict) and rec.get("durum") == "tamam" and rec.get("onay_nesil") == onay.get("nesil"):
+    if rec is not None and rec["durum"] == "tamam" and rec.get("onay_nesil") == onay.get("nesil"):
         return Eylem("DUR", "tamamlandi", None, None)
     if onay.get("gizli") is not True:
         return Eylem("DUR", "gizli_degil", None, None)
     if _s(oge.get("platformlar")).get("youtube") is False:
         return Eylem("DUR", "platform", None, None)
-    niyet = {"onay_nesil": onay["nesil"], "medya_sha256": onay["medya_sha256"], "metin_ozeti": _metin_ozeti(oge.get("metin")),
-             "hesap": oge.get("hesap"), "gizli": True, "boyut": _s(oge.get("yayinda")).get("boyut")}
-    return Eylem("YENI_NIYET", "", None, niyet)
+    return Eylem("YENI_NIYET", "", None, kimlik)

@@ -326,19 +326,31 @@ def buyuk_simdi() -> float:
     return time.time()
 
 
+def _tek_anahtar(ciftler: list) -> dict:
+    veri = dict(ciftler)
+    if len(veri) != len(ciftler):
+        raise ValueError("çift anahtar")
+    return veri
+
+
 def buyuk_ayar() -> dict | None:
-    """İşlenmiş `sosyal/ayarlar.json`. Dosya yoksa {} (anahtar kapalı); okunamıyor ya da bozuksa None."""
+    """İşlenmiş `sosyal/ayarlar.json`. Dosya yoksa {} (anahtar kapalı). Okunamıyor, çözülemiyor, çift anahtarlı ya da
+    anahtar mantıksal değer değilse None: klip yayınlanmaz, derleme etkilenmez. Geçerli `false` bugünkü davranıştır."""
     try:
         ham = BUYUK_AYAR_YOLU.read_text(encoding="utf-8")
     except FileNotFoundError:
         return {}
-    except OSError:
+    except (OSError, ValueError):
         return None
     try:
-        veri = json.loads(ham)
-    except ValueError:
+        veri = json.loads(ham, object_pairs_hook=_tek_anahtar)
+    except (ValueError, RecursionError):
         return None
-    return veri if isinstance(veri, dict) else None
+    b = veri.get("buyuk_model", {}) if isinstance(veri, dict) else None
+    return veri if isinstance(b, dict) and isinstance(b.get("komixi_etkin", False), bool) else None
+
+
+_OKU = object()   # "ayarı şimdi oku": tek kayıt soran çağrılar; toplu geçiş tek görüntü verir
 
 
 def _buyuk_mod(b_ayar: dict) -> bool:
@@ -354,10 +366,12 @@ def _buyuk_kalite_gecerli(oge: dict, b_ayar: dict | None) -> bool:
     return klip_kanit_oku.yayin_gecerli(oge, b_ayar, buyuk_simdi()).gecerli
 
 
-def kalite_gecerli(oge: dict) -> bool:
+def kalite_gecerli(oge: dict, b_ayar=_OKU) -> bool:
     if oge.get('tur') != 'klip':
         return True
-    if (b_ayar := buyuk_ayar()) is None or _buyuk_mod(b_ayar):
+    if b_ayar is _OKU:
+        b_ayar = buyuk_ayar()
+    if b_ayar is None or _buyuk_mod(b_ayar):
         return _buyuk_kalite_gecerli(oge, b_ayar)
     import klip_juri as kj
     k = oge.get('kalite') or {}
@@ -374,13 +388,13 @@ def kalite_gecerli(oge: dict) -> bool:
             and g.get('medyan_yuz_alani', 0) >= .01 and bool(g.get('mp4_sha256')) and kj.gecerli(kanit))
 
 
-def bul(manifest: dict, oge_id: str) -> dict | None:
+def bul(manifest: dict, oge_id: str, b_ayar=_OKU) -> dict | None:
     """Onaylı + yüklenmiş + özeti tutarlı klip/derleme için tam adresli medya bilgisi, yoksa None.
     sosyal_yayinla'daki `video` sözlüğüyle aynı alanlar: mp4_1080, mp4_720, mp4_540, kapak, sure, instagram, youtube."""
     oge = (manifest.get("ogeler") or {}).get(oge_id)
     if not isinstance(oge, dict) or oge.get("tur") not in TURLER:
         return None
-    if not onay_gecerli(oge) or not yayinda_gecerli(oge) or not kalite_gecerli(oge):
+    if not onay_gecerli(oge) or not yayinda_gecerli(oge) or not kalite_gecerli(oge, b_ayar):
         return None
     taban = manifest["taban"] if manifest["taban"].endswith("/") else manifest["taban"] + "/"
     y = oge["yayinda"]
@@ -445,13 +459,13 @@ def _telegram_kacis(metin: str) -> str:
 def adaylar(manifest: dict, ayar: dict | None = None) -> list[dict]:
     """Paylaşıma hazır klip/derleme adayları (eski onaydan yeniye). `ayar.turler.klip/derleme` false ise o tür dışarıda."""
     turler = (ayar or {}).get("turler") or {}
-    sonuc = []
+    sonuc, b_ayar = [], buyuk_ayar()   # bir geçiş, tek anahtar görüntüsü
     for oge_id, oge in sorted((manifest.get("ogeler") or {}).items(),
                               key=lambda kv: (-float((kv[1].get("kalite") or {}).get("puan", 0)),
                                               (kv[1].get("onay") or {}).get("zaman", ""), kv[0])):
         if not isinstance(oge, dict) or oge.get("tur") not in TURLER or not turler.get(oge["tur"], True):
             continue
-        if bul(manifest, oge_id) is None:
+        if bul(manifest, oge_id, b_ayar) is None:
             continue
         m = aday_metni(oge)
         if kufur_var(m["baslik"] + "\n" + m["aciklama"], zorunlu=False):

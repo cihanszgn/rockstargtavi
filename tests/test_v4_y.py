@@ -160,7 +160,7 @@ def _baska_hesap(o):
 
 def _suresi_gecmis(o):
     o["buyuk"]["oto_son_epoch"] = f.SIMDI - 1
-    return o
+    return f.onay_muhurle(o)   # son gün mühre bağlı: süresi geçmiş kayıt da mühürlü haliyle sınanır
 
 
 # ad → (kayıt üreticisi, beklenen ilk ret nedeni). Her biri tek başına sıfır aday vermelidir.
@@ -305,8 +305,7 @@ class Y2AnahtarKapali(unittest.TestCase, AnahtarDikisi):
                 "adaylar_derleme_kapali": [a["id"] for a in ks.adaylar(m, {"turler": {"derleme": False}})]}
 
     def test_kapali_ve_eksik_anahtar_oracle_ile_ayni(self):
-        durumlar = {"acikca kapali": KAPALI, "alan yok": {"klip": {}}, "dosya yok": None,
-                    "dogru olmayan deger": {"buyuk_model": {"komixi_etkin": 1}}}
+        durumlar = {"acikca kapali": KAPALI, "alan yok": {"klip": {}}, "dosya yok": None, "bolum bos": {"buyuk_model": {}}}
         for ad, ayar in durumlar.items():
             with self.subTest(durum=ad):
                 self.anahtar(ayar)

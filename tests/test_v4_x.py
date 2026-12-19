@@ -91,10 +91,16 @@ class GonderimKarari(unittest.TestCase):
     def test_gecerli_kayit_niyet_yok_yeni_niyet(self):
         e = self.karar(fx.oge4(otomatik=True), None)
         self.assertEqual((e.tur, e.url), ("YENI_NIYET", None))
-        self.assertEqual({k: e.niyet[k] for k in ("onay_nesil", "medya_sha256", "metin_ozeti", "hesap", "gizli")},
-                         {"onay_nesil": 1, "medya_sha256": fx.D, "metin_ozeti": fx.metin_ozeti(fx.METIN), "hesap": "klip",
-                          "gizli": True})
-        self.assertIn("boyut", e.niyet)
+        self.assertEqual(e.niyet, {"platform": "youtube", "bicim": "short", "onay_nesil": 1, "medya_sha256": fx.D,
+                                   "metin_ozeti": fx.metin_ozeti(fx.METIN), "hesap": "klip", "gizli": True, "boyut": 1000})
+        # gidiş-dönüş: niyet kayda yazılıp oturum tamamlanınca aynı kayda bağlanır; tek alan sapınca bağlanmaz
+        kayit = {**e.niyet, "durum": "niyet", "oturum": "https://upload.test/oturum/1"}
+        tamam = {"durum": "tamam", "url": URL}
+        self.assertEqual(self.karar(fx.oge4(otomatik=True), kayit, tamam)[:3], ("BAGLA", "", URL))
+        for alan, deger in (("hesap", "haber"), ("boyut", 999), ("onay_nesil", 2), ("medya_sha256", fx.h("A")),
+                            ("metin_ozeti", fx.h("eski metin"))):
+            with self.subTest(alan):
+                self.assertEqual(self.karar(fx.oge4(otomatik=True), {**kayit, alan: deger}, tamam).tur, "SAHIPSIZ")
 
     def test_gecersiz_kayit_niyet_yok_dur_ve_neden(self):
         o = fx.oge4(otomatik=True)

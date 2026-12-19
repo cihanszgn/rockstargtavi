@@ -25,6 +25,11 @@ import bm_sonuc as bs  # noqa: E402
 import buyuk_model as bm  # noqa: E402
 import test_v4_f as f  # noqa: E402
 import test_v4_l as l  # noqa: E402
+import klip_kanit_oku as kko  # noqa: E402
+import klip_sosyal as ks  # noqa: E402
+import test_v4_x as x  # noqa: E402
+import test_v4_y as y  # noqa: E402
+import v4_fikstur as fx  # noqa: E402
 
 _SUREC_LISTESI, _ESITLEME_KOKLERI = bg._surec_listesi, bg._esitleme_kokleri   # Temel yamalamadan önceki gerçekler
 
@@ -471,6 +476,195 @@ class DAc6Cit(l.Temel):
                     bg.kur(vd)
                 self.assertIn("eşitleme", str(c.exception))
                 self.assertEqual(list(vd.iterdir()), [])
+
+
+# ---------------------------------------------------------------- grup d: saf okuyucu ve anahtar (DAc1, DAc2, DAc8, DAc11)
+def _okuyucu(o, simdi=fx.SIMDI):
+    return kko.yayin_gecerli(o, x.ACIK, simdi)
+
+
+def _gonderim(o, rec=None, oturum="yok"):
+    return kko.gonderim_karari(o, rec, oturum, x.ACIK, fx.SIMDI)
+
+
+TAMAM = {"durum": "tamam", "url": x.URL}
+
+
+class DAc1TekKosul(unittest.TestCase):
+    """Seçici ile gönderim kapısı aynı tek saf koşulu kullanır; son gün ve onay özeti mühre bağlıdır."""
+
+    def test_bekletilen_eski_metinli_eski_yuklemeli_kayit_ne_secilir_ne_gonderilir(self):
+        def beklet(o): o["beklet"] = True
+        def metin(o): o["onay"]["metin_ozeti"] = fx.h("onaylanan eski metin")
+        def yukleme(o): o["yayinda"]["yuklenen_ozet"] = "ozet0"
+        for boz, neden in ((beklet, "beklet"), (metin, "metin"), (yukleme, "yayinda")):
+            with self.subTest(neden):
+                o = fx.oge4(otomatik=True)
+                boz(o)
+                self.assertEqual(_okuyucu(o), (False, neden))
+                e = _gonderim(o)
+                self.assertEqual((e.tur, e.neden, e.niyet), ("DUR", neden, None))
+
+    def test_son_gun_muhre_baglidir(self):
+        o = fx.oge4(otomatik=True)
+        gec = fx.SIMDI + 7200
+        self.assertEqual(_okuyucu(o, gec), (False, "oto_suresi"))
+        o["buyuk"]["oto_son_epoch"] += 86400          # mühür yenilenmeden yalnız son gün ileri alındı
+        self.assertEqual(_okuyucu(o, gec), (False, "muhur"))
+        self.assertEqual(_okuyucu(fx.onay_muhurle(o), gec), (True, ""))   # sahip komutu yeniden mühürler
+
+    def test_eski_onay_ozeti_muhre_baglidir(self):
+        o = fx.oge4()
+        o["onay"]["ozet"] = o["yayinda"]["yuklenen_ozet"] = o["kalite"]["onay_ozeti"] = "baska"
+        self.assertEqual(_okuyucu(o), (False, "muhur"))
+
+
+class DAc2Gonderim(unittest.TestCase):
+    """Bağlama yalnız hesap, gizlilik, platform, biçim ve kimlik tutunca; belirsiz durum bekler; niyet tam şemadır."""
+
+    def test_baska_hesap_gizlilik_ya_da_boyut_baglanmaz_sahipsiz_kalir(self):
+        o = fx.oge4(otomatik=True)
+        for ad, rec in (("hesap", x.niyet_kaydi(hesap="haber")), ("boyut", x.niyet_kaydi(boyut=999))):
+            with self.subTest(ad):
+                e = _gonderim(o, rec, TAMAM)
+                self.assertEqual((e.tur, e.url), ("SAHIPSIZ", x.URL))
+        acik = fx.oge4(otomatik=True)
+        acik["onay"]["gizli"] = False                  # kayıt artık gizli onaylı değil; niyet gizli açılmıştı
+        fx.onay_muhurle(acik)
+        self.assertTrue(_okuyucu(acik).gecerli)
+        e = _gonderim(acik, x.niyet_kaydi(), TAMAM)
+        self.assertEqual((e.tur, e.url), ("SAHIPSIZ", x.URL))
+
+    def test_tamamlanan_oturum_gecerli_adres_vermeden_baglanmaz_bekler(self):
+        o = fx.oge4(otomatik=True)
+        for url in (None, "", "http://youtube.com/shorts/YT1", 5):
+            with self.subTest(url=url):
+                e = _gonderim(o, x.niyet_kaydi(), {"durum": "tamam", "url": url})
+                self.assertEqual((e.tur, e.url, e.niyet), ("BEKLE", None, None))
+        rec = x.niyet_kaydi()
+        rec.pop("oturum")
+        self.assertEqual(_gonderim(o, rec, TAMAM).tur, "BEKLE")
+
+    def test_belirsiz_ya_da_bozuk_oturum_ve_kayit_durumu_bekler(self):
+        o = fx.oge4(otomatik=True)
+        for oturum in (None, {"durum": None}, "tamamm", {"url": x.URL}, 7):
+            with self.subTest(oturum=oturum):
+                e = _gonderim(o, x.niyet_kaydi(), oturum)
+                self.assertEqual((e.tur, e.niyet), ("BEKLE", None))
+        for rec in (x.niyet_kaydi(durum="niyett"), x.niyet_kaydi(durum=None), "niyet", ["niyet"]):
+            with self.subTest(rec=rec):
+                e = _gonderim(o, rec, "bilinmiyor")
+                self.assertEqual((e.tur, e.niyet), ("BEKLE", None))
+
+    def test_yeni_niyet_tam_semadir_ve_kayit_olarak_geri_okunur(self):
+        o = fx.oge4(otomatik=True)
+        e = _gonderim(o)
+        self.assertEqual((e.tur, e.url), ("YENI_NIYET", None))
+        self.assertEqual(e.niyet, {"platform": "youtube", "bicim": "short", "hesap": "klip", "gizli": True, "onay_nesil": 1,
+                                   "medya_sha256": fx.D, "metin_ozeti": fx.metin_ozeti(fx.METIN), "boyut": 1000})
+        rec = {**e.niyet, "durum": "niyet", "oturum": "https://upload.test/oturum/9"}
+        b = _gonderim(o, rec, TAMAM)
+        self.assertEqual((b.tur, b.url), ("BAGLA", x.URL))
+        self.assertEqual(_gonderim(o, rec, "eksik").tur, "BIRAK")
+        self.assertEqual(_gonderim(o, rec, "bilinmiyor").tur, "BEKLE")
+
+    def test_bayt_boyutu_pozitif_tam_sayi_degilse_kayit_gonderilmez(self):
+        for boyut in ("yok", None, 0, -5, True, 1.5, "1000"):
+            with self.subTest(boyut=boyut):
+                o = fx.oge4(otomatik=True)
+                if boyut == "yok":
+                    o["yayinda"].pop("boyut")
+                else:
+                    o["yayinda"]["boyut"] = boyut
+                self.assertEqual(_okuyucu(o), (False, "yayinda"))
+                self.assertEqual(_gonderim(o).tur, "DUR")
+
+
+def _asama(o, ad):
+    return next(a for a in o["kalite"]["asamalar"] if a["asama"] == ad)
+
+
+def _koltuk_teslimi(o, koltuk, teslim):
+    """Koltuğun teslim kanıtını ve aşama kaydının beyan ettiği girdileri birlikte değiştirir, sonra yeniden mühürler."""
+    o["kalite"]["juri"]["koltuklar"][koltuk]["teslim"] = dict(teslim)
+    a = _asama(o, "juri_" + koltuk)
+    a["kanit"] = dict(teslim)
+    a["girdi"] = fx.girdi("juri_" + koltuk, [teslim["ebeveyn_sha256"], teslim["sha256"]])
+    a["anahtar"] = fx.anahtar(a["asama"], a["girdi"])
+    return y.yeniden(o)
+
+
+class DAc8Kanit(unittest.TestCase):
+    """Jüri paketi imzalı girdiye, her kanıt beyan edilen girdilere bağlıdır; Astra kolajı son klipten türeyebilir."""
+
+    def test_imzali_girdiyle_uyusmayan_juri_paketi_gecmez(self):
+        o = fx.oge4()
+        o["kalite"]["juri"]["paket"]["dokum_cumleleri"][0]["bit"] += 0.25    # hiçbir mühür yenilenmedi
+        self.assertEqual(_okuyucu(o), (False, "asama_anahtari"))
+
+    def test_inceleme_kaniti_eksik_ya_da_yabanciysa_gecmez(self):
+        for ad, kanit in (("eksik", None), ("yabanci", {**fx.teslim(), "sha256": fx.h("yabanci-vekil")}),
+                          ("kaynaktan degil", {**fx.teslim(), "sha256": fx.h("d-vekili"), "ebeveyn_sha256": fx.D})):
+            with self.subTest(ad):
+                o = fx.oge4()
+                _asama(o, "inceleme")["kanit"] = kanit
+                self.assertEqual(_okuyucu(y.yeniden(o)), (False, "inceleme_bagi"))
+
+    def test_son_klipten_turetilmis_astra_kolaji_kabul_edilir(self):
+        kolaj = {"tur": "kolaj", "sha256": fx.h("v4-kolaj"), "ebeveyn_sha256": fx.D, "donusum": "kolaj_3x3", "donusum_surumu": 1}
+        self.assertEqual(_okuyucu(_koltuk_teslimi(fx.oge4(), "astra", kolaj)), (True, ""))
+
+    def test_celiski_ve_neon_kaynak_bagi_denetimi_surer(self):
+        ayni_vekil = {**fx.teslim(), "ebeveyn_sha256": fx.D}                  # P hem R'den hem D'den türemiş olamaz
+        self.assertFalse(_okuyucu(_koltuk_teslimi(fx.oge4(), "astra", ayni_vekil)).gecerli)
+        son_klipten = {**fx.teslim(), "sha256": fx.h("neon-d-vekili"), "ebeveyn_sha256": fx.D}
+        self.assertEqual(_okuyucu(_koltuk_teslimi(fx.oge4(), "neon", son_klipten)), (False, "inceleme_bagi"))
+        yabanci = {**fx.teslim(), "sha256": fx.h("beyansiz")}
+        o = _koltuk_teslimi(fx.oge4(), "astra", yabanci)
+        a = _asama(o, "juri_astra")
+        a["girdi"] = fx.girdi("juri_astra", [fx.R, fx.P])                     # kanıt beyan edilen girdilerde yok
+        a["anahtar"] = fx.anahtar("juri_astra", a["girdi"])
+        self.assertEqual(_okuyucu(y.yeniden(o)), (False, "inceleme_bagi"))
+
+
+class DAc11Anahtar(y.AnahtarDikisi, unittest.TestCase):
+    """Anahtar bir geçişte bir kez okunur; bozuk ayar klipleri durdurur, derlemeyi bırakır; geçerli kapalı aynı kalır."""
+
+    def setUp(self):
+        self.dikis_kur()
+
+    def secilen(self):
+        return sorted(a["id"] for a in ks.adaylar(fx.manifest(fx.temel_ogeler()), None))
+
+    def ham(self, veri: bytes):
+        self.ayar_yolu.parent.mkdir(parents=True, exist_ok=True)
+        self.ayar_yolu.write_bytes(veri)
+
+    def test_cozulemeyen_ayar_dosyasi_klipleri_durdurur_derlemeyi_birakir(self):
+        self.ham(b'{"buyuk_model": {"komixi_etkin": false}, "not": "\xff\xfe"}')
+        self.assertEqual(self.secilen(), ["d1"])
+
+    def test_yanlis_turde_ya_da_cift_anahtar_klipleri_durdurur(self):
+        for ad, ham in (("metin", '{"buyuk_model": {"komixi_etkin": "true"}}'), ("sayi", '{"buyuk_model": {"komixi_etkin": 1}}'),
+                        ("bos deger", '{"buyuk_model": {"komixi_etkin": null}}'), ("bolum liste", '{"buyuk_model": []}'),
+                        ("cift anahtar", '{"buyuk_model": {"komixi_etkin": false, "komixi_etkin": true}}'),
+                        ("cift bolum", '{"buyuk_model": {"komixi_etkin": true}, "buyuk_model": {"komixi_etkin": false}}')):
+            with self.subTest(ad):
+                self.ham(ham.encode())
+                self.assertEqual(self.secilen(), ["d1"])
+
+    def test_gecerli_kapali_anahtar_bugunku_secimi_korur(self):
+        beklenen = sorted(a["id"] for a in y.BEKLENEN["adaylar"])
+        self.assertIn("k-kurtarma4", beklenen)
+        for ad, ham in (("kapali", '{"buyuk_model": {"komixi_etkin": false}}'), ("alan yok", '{"buyuk_model": {}}'), ("bolum yok", "{}")):
+            with self.subTest(ad):
+                self.ham(ham.encode())
+                self.assertEqual(self.secilen(), beklenen)
+
+    def test_bir_gecis_tek_ayar_goruntusu_kullanir(self):
+        with mock.patch.object(ks, "buyuk_ayar", side_effect=[x.ACIK] + [y.KAPALI] * 50) as okuma:
+            self.assertEqual(self.secilen(), ["d1", "k4", "k4-oto"])
+        self.assertEqual(okuma.call_count, 1)
 
 
 if __name__ == "__main__":

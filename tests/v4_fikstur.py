@@ -70,7 +70,8 @@ def muhur_hesapla(oge: dict) -> str:
     return ozet({"nesil": onay.get("nesil"), "medya_sha256": onay.get("medya_sha256"),
                  "karar_imza": (oge.get("kalite") or {}).get("karar_imza"), "metin_ozeti": metin_ozeti(oge.get("metin") or {}),
                  "hesap": oge.get("hesap"), "platformlar": {k: p.get(k) is not False for k in ("instagram", "youtube")},
-                 "otomatik": onay.get("otomatik") is True, "gizli": onay.get("gizli") is True})
+                 "otomatik": onay.get("otomatik") is True, "gizli": onay.get("gizli") is True,
+                 "oto_son_epoch": (oge.get("buyuk") or {}).get("oto_son_epoch"), "ozet": onay.get("ozet")})
 
 
 def teslim(ebeveyn: str = R) -> dict:
@@ -115,6 +116,8 @@ def adlar4() -> dict:
 
 
 def onay_muhurle(o: dict) -> dict:
+    """Yeniden onay: onaylanan metnin özeti ve mühür birlikte yenilenir."""
+    o["onay"]["metin_ozeti"] = metin_ozeti(o["metin"])
     o["onay"]["muhur"] = muhur_hesapla(o)
     return o
 
@@ -131,7 +134,7 @@ def oge4(otomatik: bool = False, inceleme_medya: str = R) -> dict:
          "onay": {"zaman": "2026-12-19T10:00:00Z", "ozet": "ozet1", "metin_ozeti": metin_ozeti(METIN), "video_sha256": D,
                   "medya_sha256": D, "nesil": 1, "muhur": "", "otomatik": otomatik, "gizli": True},
          "yayinda": {"zaman": "2026-12-19T11:00:00Z", "yuklenen_ozet": "ozet1", "sure": 40.0, "video_sha256": D, **a,
-                     "medya_sha256": D, "onay_nesil": 1, "hesap": "klip",
+                     "medya_sha256": D, "onay_nesil": 1, "hesap": "klip", "boyut": 1000,
                      "dosyalar": {a["mp4_1080"]: D, a["mp4_720"]: D720, a["mp4_540"]: D540, a["kapak"]: DK}}}
     return onay_muhurle(o)
 
