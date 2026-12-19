@@ -158,9 +158,12 @@ def siniflandir(exc, *, simdi=None) -> Sonuc:
         return Sonuc.gecici("medya_degisti")
     for ad in adlar:
         if ad in _BEKLEME_SINIFLARI:
-            neden = ("kilit_mesgul" if "BuyukModelKilitMesgul" in adlar else
+            neden = ("kurulmamis" if "BuyukModelKurulmamis" in adlar else
+                     "kilit_mesgul" if "BuyukModelKilitMesgul" in adlar else
                      "butce_doldu" if "BuyukModelButceDoldu" in adlar else _BEKLEME_SINIFLARI[ad])
             return Sonuc.gecici(neden, bekle_epoch=_bekle_epoch(exc, adlar, _an(simdi)))
+    if "BuyukModelYerelHata" in adlar:
+        return Sonuc.gecici("yerel_hazirlik")
     if isinstance(exc, subprocess.TimeoutExpired):
         return Sonuc.gecici("zaman_asimi")
     if isinstance(exc, OSError):

@@ -678,7 +678,7 @@ class TF7(CagirTaban):
         self.assertEqual(self.kullanilan(), {"neon": 0, "astra": 1})
 
     def test_gonderim_oncesi_hata_bir_kez_iade_eder_sayaci_bir_kez_dusurur(self):
-        with self.assertRaises(bm.BuyukModelEngelli):
+        with self.assertRaises(bm.BuyukModelYerelHata):      # DAc3: yerel hata sağlayıcı beklemesi değildir
             self.cagir(_gonderim_oncesi, tercih="astra", yedek_izin=True, tek_gonderim=True, gonderim=self.kanca)
         self.assertEqual(self.cagrilar, ["codex", "gemini"])
         self.assertEqual(self.kanca.alinan, [("astra", True), ("neon", True)])
@@ -706,7 +706,7 @@ class TF7(CagirTaban):
                 mock.patch.object(bm, "_izole_gemini_home", sahte_ev), \
                 mock.patch.object(bm, "medya_proxy_hazirla", hazirlik_patlar), \
                 mock.patch.object(bm.subprocess, "run") as kos, mock.patch.object(bm.subprocess, "Popen") as ac:
-            with self.assertRaises(bm.BuyukModelEngelli):
+            with self.assertRaises(bm.BuyukModelYerelHata) as c:
                 bm.cagir("inceleme", "izle", medya=video, sema=SEMA, ayar=AYAR, veri_dizin=self.vd, simdi=T0,
                          onbellek=False, retry_bekle_sn=0, tek_gonderim=True, gonderim=self.kanca)
         self.assertEqual((kos.call_count, ac.call_count), (0, 0))          # CLI hiç başlatılmadı
@@ -714,10 +714,17 @@ class TF7(CagirTaban):
         self.assertEqual(self.kanca.geri_verilen, [("neon", True, True)])
         self.assertEqual(self.sayac(self.k), (0, 0))
         self.assertEqual(self.kullanilan(), {"neon": 0, "astra": 0})
-        # hiç gönderim yapmayan bu deneme bekleme olarak biter ve sayılmaz
-        sonuc = bs.calistir("inceleme", lambda: (_ for _ in ()).throw(bm.BuyukModelEngelli("x")), simdi=T0)
+        # DAc3: yerel hazırlık hatası gönderimsiz ve bütçesiz ama SAYILAN bir denemedir
+        sonuc = bs.siniflandir(c.exception, simdi=T0)
+        self.assertEqual((sonuc.neden, sonuc.bekle_epoch), ("yerel_hazirlik", None))
         self.assertTrue(self.bitir(self.k, self.izin.talep_id, sonuc, T0 + 1))
-        self.assertEqual(self.kayit(self.k)["sayi"], 0)
+        self.assertEqual(self.kayit(self.k)["sayi"], 1)
+        # saf sağlayıcı beklemesi (gönderim yok) sayılmaz
+        k2 = kimlik("juri", clip="klip2")
+        iz2 = self.al(k2, T0)
+        bekle = bs.calistir("juri", lambda: (_ for _ in ()).throw(bm.BuyukModelEngelli("x")), simdi=T0)
+        self.assertTrue(self.bitir(k2, iz2.talep_id, bekle, T0 + 1))
+        self.assertEqual(self.kayit(k2)["sayi"], 0)
 
     def test_tavandaki_saglayiciya_gonderilmez_butce_dusmez(self):
         for i in range(8):
@@ -772,20 +779,19 @@ class TF7(CagirTaban):
         self.assertEqual(self.sayac(self.k), (1, 0))
         self.assertEqual(self.kullanilan(), {"neon": 1, "astra": 0})
 
-    def test_eski_defter_yolunda_da_iade_kanitlidir(self):
+    def test_gecis_yapilmamis_dizinde_kancali_cagri_reddedilir(self):
+        # DAc7 / §3.4: kesilmemiş defterde büyük hat çağrısı `kurulmamis` bekler, hiçbir şey harcamaz
         vd2 = pathlib.Path(tempfile.mkdtemp(prefix="v4f-eski-"))
         self.addCleanup(shutil.rmtree, vd2, True)
         k = kimlik("juri")
         izin = bs.deneme_al(k, veri_dizin=vd2, simdi=T0)
         kanca = SayanGonderim(bs.Gonderim(k, izin.talep_id, veri_dizin=vd2, simdi=T0))
-        with self.assertRaises(bm.BuyukModelEngelli):
+        with self.assertRaises(bm.BuyukModelKurulmamis):
             bm.cagir("juri", "puanla", sema=SEMA, ayar=AYAR, veri_dizin=vd2, simdi=T0, onbellek=False,
                      yedek_izin=False, retry_bekle_sn=0, tek_gonderim=True, gonderim=kanca,
                      calistirici=self.calistirici(_gonderim_oncesi))
-        self.assertEqual(kanca.geri_verilen, [("neon", True, True)])
+        self.assertEqual((self.cagrilar, kanca.alinan, kanca.geri_verilen), ([], [], []))
         self.assertEqual(bm.butce_ozeti(veri_dizin=vd2, ayar=AYAR, simdi=T0)["toplam"]["neon"], 0)
-        g = json.loads((vd2 / "denemeler.json").read_text(encoding="utf-8"))["gonderimler"][k.gonderim_anahtari]
-        self.assertEqual((g["neon"], g["astra"]), (0, 0))
 
 
 if __name__ == "__main__":

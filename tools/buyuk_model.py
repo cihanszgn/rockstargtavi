@@ -96,6 +96,11 @@ class _GonderimOncesiHata(BuyukModelHatasi):
     """Pre-send setup failure before any CLI subprocess is spawned (safe to refund reserved budget)."""
 
 
+class BuyukModelYerelHata(BuyukModelHatasi):
+    """v4 F4 (tek_gonderim): local preparation failed before any dispatch; every unit was refunded. It is a
+    counted stage failure, not provider unavailability, so it is deliberately NOT a BuyukModelEngelli."""
+
+
 class BuyukModelCliHatasi(BuyukModelHatasi):
     """A CLI run failed. `cli_metni` is ONLY the CLI's own error text (its stderr, its error envelope or its
     error events) — never the command line, the prompt or the model's reply. Quota and transient detection read
@@ -140,6 +145,10 @@ class BuyukModelButceDoldu(BuyukModelEngelli):
         saglayicilar: dict[str, Any] | None = None,
     ) -> None:
         super().__init__(neden, en_erken_sifirlama=en_erken_sifirlama, saglayicilar=saglayicilar, butce_siniri=True)
+
+
+class BuyukModelKurulmamis(BuyukModelEngelli):
+    """v4 §3.4: a claim-bound (`gonderim=`) call on a data dir without the cut-over ledger. Nothing is spent."""
 
 
 class BuyukModelKilitMesgul(BuyukModelButceDoldu):
@@ -1788,6 +1797,23 @@ def cagir(
         if yedek_izin:
             adaylar.append(("codex", ASTRA_MODEL, "astra"))
 
+    # v4 §3.4/§3.10: a claim-bound call needs the cut-over ledger and never touches the cache.
+    gecis = bm_gecis_var(vd)
+    if gonderim is not None:
+        onbellek = False
+        if not gecis:
+            raise BuyukModelKurulmamis(
+                f"Büyük model hattı kurulmamış ({rol}): bütçe defteri geçişi yok",
+                en_erken_sifirlama=_ist_sonra_str(KILIT_MESGUL_SIFIRLAMA_SN, simdi),
+            )
+    acik_rez: dict[str, Any] = {}  # this call's own reservations (cut-over ledger only), by short model name
+    yerel_hata: Exception | None = None
+
+    def _rez_kapat(mk: str) -> None:
+        rez = acik_rez.pop(mk, None)
+        if rez is not None:
+            _bm_defter().kapat(rez, simdi=simdi)  # dispatched: the spend is final, a late refund cannot take it
+
     # 1. Check SHA-256 content cache for primary (or fallback if primary is in cooldown)
     if onbellek:
         for saglayici, model, _ in adaylar:
@@ -1837,9 +1863,14 @@ def cagir(
             if gonderim is not None and not gonderim.al(mk):
                 raise _GonderimTavani(f"{mk}: gönderim tavanı dolu ya da deneme talebi geçersiz")
             try:
-                ok_b, b_neden = _butce_kontrol_ve_ayir(
-                    mk, oncelik, veri_dizin=vd, ayar=ayar, simdi=simdi, tuket=True
-                )
+                if gecis:
+                    _rez_kapat(mk)  # the previous attempt of this call was dispatched
+                    acik_rez[mk] = _bm_defter().ayir(mk, oncelik, simdi=simdi, veri_dizin=vd, ayar=ayar)
+                    ok_b, b_neden = True, ""
+                else:
+                    ok_b, b_neden = _butce_kontrol_ve_ayir(
+                        mk, oncelik, veri_dizin=vd, ayar=ayar, simdi=simdi, tuket=True
+                    )
             except Exception:
                 if gonderim is not None:
                     gonderim.geri(mk, iade=True)  # nothing reserved, nothing sent
@@ -1853,7 +1884,11 @@ def cagir(
                 )
 
         def _iade(mk=model_kisa):
-            iade_tamam = _butce_iade_kanitli(mk, oncelik, veri_dizin=vd, ayar=ayar, simdi=simdi) is True
+            if gecis:  # refund exactly the unit this call reserved, once (L6/L8)
+                rez = acik_rez.pop(mk, None)
+                iade_tamam = rez is not None and _bm_defter().iade(rez, simdi=simdi) is True
+            else:
+                iade_tamam = _butce_iade_kanitli(mk, oncelik, veri_dizin=vd, ayar=ayar, simdi=simdi) is True
             if gonderim is not None:
                 gonderim.geri(mk, iade=iade_tamam)  # the counter drops only with a proven ledger refund (F7)
 
@@ -1879,6 +1914,7 @@ def cagir(
                 tek_gonderim=tek_gonderim,
             )
             sure_sn = round(time.monotonic() - t0, 2)
+            _rez_kapat(model_kisa)
         except BuyukModelKilitMesgul:
             # The ledger lock is shared by every provider: trying the fallback would only wait for the same lock
             # again and then report "budget full until midnight". Surface it as itself — retryable in ~5 min,
@@ -1904,6 +1940,7 @@ def cagir(
             # Decided once, on the CLI's own error text, inside _tek_saglayici_cagir. Re-scanning str(e) here
             # would see the model's reply echoed by "invalid JSON"/schema errors (heyet-1 F8).
             kota_mu = isinstance(e, _KotaHatasi)
+            _rez_kapat(model_kisa)  # anything still open here was dispatched
             _gunluk_yaz(vd, {
                 "zaman_utc": _utc_iso(simdi),
                 "rol": rol,
@@ -1927,6 +1964,8 @@ def cagir(
                 # another provider inside the same call. Pre-send failures were refunded and may fall over.
                 raise
             hepsi_butce = False
+            if isinstance(e.__cause__, _GonderimOncesiHata):
+                yerel_hata = e
             durumlar[f"{saglayici}/{model}"] = {"durum": "hata", "neden": _temiz_metin(hata_str, 200)}
             continue
 
@@ -1980,6 +2019,8 @@ def cagir(
     en_erken = min(sifirlamalar, key=lambda x: x[0])[1] if sifirlamalar else None
     neden_parcalari = [f"{k}={v.get('durum')}({v.get('neden', '')[:80]})" for k, v in durumlar.items()]
     neden = f"Büyük model kullanılamıyor ({rol}): " + "; ".join(neden_parcalari)
+    if tek_gonderim and yerel_hata is not None:
+        raise BuyukModelYerelHata(neden) from yerel_hata
     engelli_kaydet(
         rol,
         neden,

@@ -3,18 +3,24 @@
 Her test `0e75ffab4e` üzerinde davranış nedeniyle kırmızıydı. Bütün durum geçici dizinlerdedir; model çağrısı yoktur.
 Beklenen değerler plandan (TASARIM-v4 §2, §3.2-§3.4, §5.1, §13) gelir.
 """
+import contextlib
 import json
 import pathlib
 import shutil
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(KOK / "tools"))
 sys.path.insert(0, str(KOK / "tests"))
 
+import bm_defter  # noqa: E402
 import bm_depo  # noqa: E402
+import bm_goc as bg  # noqa: E402
 import bm_sonuc as bs  # noqa: E402
+import buyuk_model as bm  # noqa: E402
 import test_v4_f as f  # noqa: E402
 
 T0, DK, SAAT = f.T0, f.DK, f.SAAT
@@ -184,6 +190,151 @@ class DAc7Tanik(f.DepoTaban):
         (self.vd / "denemeler.json").write_bytes(ilk)        # tanık yazıldı, depo yazılamadan süreç öldü
         self.assertTrue(self.gonder(k, izin.talep_id, "neon", T0))   # o gönderim için izin dönmemişti
         self.assertEqual(self.sayac(k), (1, 0))
+
+
+# ================================================================================ DAc3 DAc4 DAc7 (cagir)
+class _CagirDA(f.CagirTaban):
+    def setUp(self):
+        super().setUp()
+        bg.kur(self.vd, simdi=T0, denetim=False)
+        bm_defter.kayit_sifirla()
+
+    def kanca(self, k, t=T0):
+        izin = bs.deneme_al(k, veri_dizin=self.vd, simdi=t)
+        self.assertTrue(izin.var, izin)
+        return izin, f.SayanGonderim(bs.Gonderim(k, izin.talep_id, veri_dizin=self.vd, simdi=t))
+
+    def cagri(self, davranis, kanca, t=T0, **ek):
+        ek.setdefault("onbellek", False)
+        return bm.cagir("juri", "puanla", sema=f.SEMA, ayar=f.AYAR, veri_dizin=self.vd, simdi=t, retry_bekle_sn=0,
+                        tek_gonderim=True, gonderim=kanca, calistirici=self.calistirici(davranis), **ek)
+
+    def defter(self):
+        return json.loads((self.vd / bm_defter.DEFTER_AD).read_bytes())
+
+
+class DAc4Rezervasyon(_CagirDA):
+    def test_gonderilen_cagrinin_hakki_kapanir_gec_iade_alamaz(self):
+        _, kanca = self.kanca(kimlik())
+        self.cagri(f._tamam, kanca, yedek_izin=False)
+        self.assertEqual((self.defter()["toplam"]["neon"], self.defter()["acik"]), (1, {}))
+        self.assertIs(bm._butce_iade_kanitli("neon", "komixi", veri_dizin=self.vd, ayar=f.AYAR, simdi=T0), False)
+        self.assertEqual(self.defter()["toplam"]["neon"], 1)
+
+    def test_gonderilen_hatali_cagrinin_hakki_da_kapanir(self):
+        _, kanca = self.kanca(kimlik())
+        with self.assertRaises(bm.BuyukModelHatasi):
+            self.cagri(f._zaman_asimi, kanca, yedek_izin=False)
+        self.assertEqual((self.defter()["toplam"]["neon"], self.defter()["acik"]), (1, {}))
+
+    def test_ic_ice_iki_gonderilmeyen_cagrinin_ikisi_de_iade_edilir(self):
+        _, dis = self.kanca(kimlik())
+        _, ic = self.kanca(kimlik(clip="diger"))
+
+        def ic_ice(**kw):
+            with self.assertRaises(bm.BuyukModelHatasi):
+                self.cagri(f._gonderim_oncesi, ic, yedek_izin=False)
+            return f._gonderim_oncesi()
+
+        with self.assertRaises(bm.BuyukModelHatasi):
+            self.cagri(ic_ice, dis, yedek_izin=False)
+        self.assertEqual((self.defter()["toplam"], self.defter()["acik"]), ({"neon": 0, "astra": 0}, {}))
+        self.assertEqual([x[1:] for x in dis.geri_verilen + ic.geri_verilen], [(True, True), (True, True)])
+
+    def test_dunku_cagrinin_iadesi_bugunun_harcamasini_almaz(self):
+        import test_v4_l as l
+        gece = l.TL6GeceYarisi.GECE
+        an = [gece - 10]
+        k_a, k_b = kimlik(), kimlik(clip="yenigun")
+
+        def canli(k, davranis):
+            izin = bs.deneme_al(k, veri_dizin=self.vd, simdi=an[0])
+            kanca = f.SayanGonderim(bs.Gonderim(k, izin.talep_id, veri_dizin=self.vd, simdi=an[0]))
+            try:
+                return bm.cagir("juri", "puanla", sema=f.SEMA, ayar=f.AYAR, veri_dizin=self.vd, retry_bekle_sn=0,
+                                onbellek=False, tek_gonderim=True, gonderim=kanca, yedek_izin=False,
+                                calistirici=davranis)
+            finally:
+                self.kancalar.append(kanca)
+
+        def gece_yarisi(**kw):
+            an[0] = gece + 10
+            canli(k_b, f._tamam)                      # B yeni günde gönderildi
+            return f._gonderim_oncesi()               # A gönderilmeden düştü
+
+        self.kancalar = []
+        with mock.patch.object(bm_defter, "saat", lambda: an[0]), \
+                mock.patch.object(bm, "saglayici_soguma_bitisi", return_value=(None, "")), \
+                self.assertRaises(bm.BuyukModelHatasi):
+            canli(k_a, gece_yarisi)
+        d = self.defter()
+        self.assertEqual((d["tarih"], d["toplam"]), ("2026-12-20", {"neon": 1, "astra": 0}))
+        # A'nın iadesi kanıtlanamadı: gönderim sayacı düşmez (F7), B'nin sayacı yerinde
+        self.assertEqual([x[:2] for x in self.kancalar[1].geri_verilen], [("neon", False)])
+        self.assertEqual((self.sayac(k_a), self.sayac(k_b)), ((1, 0), (1, 0)))
+
+
+class DAc7CagriSarti(_CagirDA):
+    def test_gecis_yapilmamis_dizinde_cagri_kurulmamis_bekler_hicbir_sey_harcamaz(self):
+        vd2 = pathlib.Path(tempfile.mkdtemp(prefix="v4da-eski-"))
+        self.addCleanup(shutil.rmtree, vd2, True)
+        k = kimlik("juri")
+        izin = bs.deneme_al(k, veri_dizin=vd2, simdi=T0)
+        kanca = f.SayanGonderim(bs.Gonderim(k, izin.talep_id, veri_dizin=vd2, simdi=T0))
+
+        def cagri():
+            return bm.cagir("juri", "puanla", sema=f.SEMA, ayar=f.AYAR, veri_dizin=vd2, simdi=T0, onbellek=False,
+                            retry_bekle_sn=0, tek_gonderim=True, gonderim=kanca,
+                            calistirici=self.calistirici(f._tamam))
+
+        sonuc = bs.calistir("juri", cagri, simdi=T0)
+        self.assertEqual((sonuc.durum, sonuc.neden), (bs.Durum.GECICI, "kurulmamis"))
+        self.assertGreater(sonuc.bekle_epoch, T0)
+        self.assertEqual((self.cagrilar, kanca.alinan), ([], []))
+        self.assertEqual(bm.butce_ozeti(veri_dizin=vd2, ayar=f.AYAR, simdi=T0)["toplam"], {"neon": 0, "astra": 0})
+        self.assertTrue(bs.deneme_bitir(k, izin.talep_id, sonuc, veri_dizin=vd2, simdi=T0 + 1))
+        self.assertEqual(bs.oku(vd2)["kayitlar"][k.anahtar]["sayi"], 0)
+
+    def test_gonderim_kancali_cagri_onbellegi_okumaz_yazmaz(self):
+        bm.cagir("juri", "puanla", sema=f.SEMA, ayar=f.AYAR, veri_dizin=self.vd, simdi=T0, retry_bekle_sn=0,
+                 calistirici=self.calistirici(f._tamam))          # kancasız çağrı önbelleği doldurur
+        dosyalar = sorted(p.name for p in (self.vd / "onbellek").iterdir())
+        self.assertEqual(len(dosyalar), 1)
+        _, kanca = self.kanca(kimlik())
+        r = self.cagri(f._tamam, kanca, onbellek=True, yedek_izin=False)
+        self.assertIs(r["onbellek"], False)
+        self.assertEqual((self.cagrilar, kanca.alinan), (["gemini", "gemini"], [("neon", True)]))
+        (self.vd / "onbellek" / dosyalar[0]).unlink()
+        _, kanca2 = self.kanca(kimlik(clip="diger"))
+        self.cagri(f._tamam, kanca2, onbellek=True, yedek_izin=False)
+        self.assertEqual(list((self.vd / "onbellek").iterdir()), [])
+
+
+class DAc3YerelHata(_CagirDA):
+    def test_yerel_hazirlik_hatasi_sayilir_gonderim_ve_butce_harcamaz_dortte_listelenir(self):
+        k = kimlik()
+        t = T0
+        for j in range(4):
+            t = T0 + j * 5 * SAAT
+            izin, kanca = self.kanca(k, t)
+            sonuc = bs.calistir("inceleme", lambda: self.cagri(f._gonderim_oncesi, kanca, t, tercih="astra"), simdi=t)
+            self.assertEqual((sonuc.durum, sonuc.neden, sonuc.bekle_epoch), (bs.Durum.GECICI, "yerel_hazirlik", None))
+            self.assertEqual(kanca.geri_verilen, [("astra", True, True), ("neon", True, True)])
+            self.assertTrue(bs.deneme_bitir(k, izin.talep_id, sonuc, veri_dizin=self.vd, simdi=t))
+            self.assertEqual(self.kayit(k)["sayi"], j + 1)
+        self.assertEqual(self.sayac(k), (0, 0))
+        self.assertEqual(bm.butce_ozeti(veri_dizin=self.vd, ayar=f.AYAR, simdi=t)["toplam"], {"neon": 0, "astra": 0})
+        self.assertEqual([(x["clip"], x["asama"], x["neden"]) for x in bs.tikananlar(veri_dizin=self.vd, simdi=t)],
+                         [("klip1", "inceleme", "deneme_tavani")])
+
+    def test_yerel_hata_saglayici_engeli_degildir_tek_gonderimsiz_yol_degismez(self):
+        _, kanca = self.kanca(kimlik())
+        with self.assertRaises(bm.BuyukModelYerelHata) as c:
+            self.cagri(f._gonderim_oncesi, kanca, yedek_izin=False)
+        self.assertNotIsInstance(c.exception, bm.BuyukModelEngelli)
+        with self.assertRaises(bm.BuyukModelEngelli):          # tek_gonderim olmayan eski yol aynı kalır
+            bm.cagir("juri", "puanla", sema=f.SEMA, ayar=f.AYAR, veri_dizin=self.vd, simdi=T0, onbellek=False,
+                     retry_bekle_sn=0, yedek_izin=False, calistirici=self.calistirici(f._gonderim_oncesi))
 
 
 if __name__ == "__main__":
