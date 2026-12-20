@@ -90,17 +90,19 @@ def _kilit(yol, bekle_sn=None):
     return bm_depo.kilit(bm_depo.kilit_yolu(yol), BEKLE_SN if bekle_sn is None else bekle_sn)
 
 
-def guncelle(oge_id, fn, *, yol, bekle_sn=None):
-    """Kilit altında taze kaydı `fn(kopya | None) -> (yeni | None, sonuç)` ile değiştirir; `yeni` None ise yazılmaz."""
+def guncelle(oge_id, fn, *, yol, bekle_sn=None, ayrinti=False):
+    """Kilit altında taze kaydı `fn(kopya | None) -> (yeni | None, sonuç)` ile değiştirir; `yeni` None ise yazılmaz.
+    `ayrinti`: (sonuç, okunan rev, yazıldı mı, kayıt) döner; hepsi kilit içinden (B03)."""
     yol = pathlib.Path(yol)
     with _kilit(yol, bekle_sn):
         m = oku(yol)
+        okunan = m.get("rev", 0)
         yeni, sonuc = fn(copy.deepcopy(m["ogeler"].get(oge_id)))
         if yeni is not None:
             m["ogeler"][oge_id] = yeni
-            m["rev"] = m.get("rev", 0) + 1
+            m["rev"] = okunan + 1
             _yaz(yol, m)
-    return sonuc
+    return (sonuc, okunan, yeni is not None, copy.deepcopy(m["ogeler"].get(oge_id))) if ayrinti else sonuc
 
 
 def tam_yaz(manifest: dict, yol) -> None:

@@ -387,15 +387,13 @@ def _kuyruk_gun(ort: Ortam) -> float:
 def _manifest_yaz(ort: Ortam, oge_id, fn, manifest=None):
     """Kilitli tek-kayıt yazımı (X1). Çağıranın elindeki kopya, yalnız araya başkası girmediyse güncel tutulur;
     girdiyse `rev` bayat kalır ve çağıranın tam yazımı `ManifestDegisti` ile reddedilir."""
-    yol = ort.manifest_yol
-    once = km.oku(yol).get("rev", 0) if manifest is not None else None
-    sonuc = km.guncelle(oge_id, fn, yol=yol)
-    if manifest is not None:
-        disk = km.oku(yol)
-        if oge_id in disk["ogeler"]:
-            manifest.setdefault("ogeler", {})[oge_id] = disk["ogeler"][oge_id]
-        if manifest.get("rev", 0) == once and disk.get("rev", 0) in (once, once + 1):
-            manifest["rev"] = disk.get("rev", 0)
+    if manifest is None:
+        return km.guncelle(oge_id, fn, yol=ort.manifest_yol)
+    sonuc, okunan, yazdi, kayit = km.guncelle(oge_id, fn, yol=ort.manifest_yol, ayrinti=True)
+    if kayit is not None:
+        manifest.setdefault("ogeler", {})[oge_id] = kayit
+    if yazdi and manifest.get("rev", 0) == okunan:   # B03: yalnız kendi yazımı, tam kendi rev'inden ilerletir
+        manifest["rev"] = okunan + 1
     return sonuc
 
 

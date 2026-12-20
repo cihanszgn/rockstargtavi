@@ -101,3 +101,64 @@ class B02TemizlikTazeReferans(h.Temizlik):
 
 for _ad in [n for n in vars(h.Temizlik) if n.startswith("test_")]:
     setattr(B02TemizlikTazeReferans, _ad, None)   # yalnız yeni senaryolar; kalıtılan testler test_v4_h'de koşar
+
+
+import klip_yayin as ky  # noqa: E402
+
+
+class B03NoopRevBenimsemez(unittest.TestCase):
+    """X1: yazmayan (no-op) tek-kayıt çağrısı başka yazıcının `rev`ini çağıranın kopyasına geçirmez; kaybolan geri çekme yok."""
+
+    def _araya_geri_cek(self, yol, kimlik):
+        gercek = km.guncelle
+
+        def arada(*a, **kw):
+            m2 = km.oku(yol)
+            if "onay" in m2["ogeler"][kimlik]:
+                ky.geri_cek_oge(kimlik, m2)           # sahibin gerçek geri çekmesi + tam yazım
+                km.tam_yaz(m2, yol)
+            else:
+                gercek(kimlik, lambda o: ({**o, "otomatik_red": True}, True), yol=yol)
+            return gercek(*a, **kw)
+        return mock.patch.object(km, "guncelle", arada)
+
+    def test_red_yaz_noop_sonrasi_tam_yazim_geri_cekmeyi_ezmez(self):
+        t = h._Uretim()
+        t.setUp()
+        self.addCleanup(t.doCleanups)
+        t.hazir()
+        m = km.oku(t.myol)
+        ky.geri_cek_oge("klip-1", m)
+        m["ogeler"]["other"] = f.oge4()
+        km.tam_yaz(m, t.myol)
+        t.ses = False
+        t.mp4.write_bytes(b"no-sound" * 300)
+        k = h.kbh.kalite(t.o, ort=t.ort())
+        with self._araya_geri_cek(t.myol, "other"):
+            self.assertFalse(h.kbh.red_yaz(t.o, k, ort=t.ort(), manifest=m))
+        with self.assertRaises(km.ManifestDegisti):
+            km.tam_yaz(m, t.myol)
+        self.assertTrue(km.oku(t.myol)["ogeler"]["other"].get("otomatik_red"))
+
+    def test_son_gun_noop_sonrasi_tam_yazim_geri_cekmeyi_ezmez(self):
+        t = h.Temizlik()
+        t.setUp()
+        self.addCleanup(t.doCleanups)
+        t.yaz({"k": {"tur": "klip", "buyuk": {"oto_son_epoch": 123}}, "other": {"tur": "klip"}})
+        m = km.oku(t.myol)
+        with self._araya_geri_cek(t.myol, "other"):
+            self.assertEqual(h.kbh._son_gun({"id": "k"}, None, t.ort(), m), 123)
+        with self.assertRaises(km.ManifestDegisti):
+            km.tam_yaz(m, t.myol)
+        self.assertTrue(km.oku(t.myol)["ogeler"]["other"].get("otomatik_red"))
+
+    def test_kendi_yazimi_kendi_revinden_ise_kopya_guncel_kalir(self):
+        t = h.Temizlik()
+        t.setUp()
+        self.addCleanup(t.doCleanups)
+        t.yaz({"k": {"tur": "klip"}, "other": {"tur": "klip"}})
+        m = km.oku(t.myol)
+        son = h.kbh._son_gun({"id": "k"}, None, t.ort(), m)
+        self.assertEqual(m["ogeler"]["k"]["buyuk"]["oto_son_epoch"], son)
+        km.tam_yaz(m, t.myol)                                   # kendi yazımı: çakışma yok
+        self.assertEqual(km.oku(t.myol)["rev"], m["rev"])
