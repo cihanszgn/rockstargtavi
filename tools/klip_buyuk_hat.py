@@ -866,9 +866,12 @@ def _referanslar(ort: Ortam, manifest) -> tuple[set | None, str | None]:
     """Silinmeyecek özetler: bağlantıyla yayınlanmamış ve geri çekilmemiş her kaydın andığı her özet, her bekleme
     satırı ve bu kliplerin deneme kayıtları. Okuma hatası ya da kayıtsız manifest = kanıt yok (`None`, neden)."""
     try:
-        ogeler = (manifest if manifest is not None else km.oku(ort.manifest_yol)).get("ogeler")
+        disk = km.oku(ort.manifest_yol)        # v4 B02: her zaman taze (kilit altında) okunur
     except bm_depo.DepoBozuk:
         return None, "manifest_okunamadi"
+    if manifest is not None and manifest.get("rev", 0) != disk.get("rev", 0):
+        return None, "manifest_degisti"
+    ogeler = disk.get("ogeler")
     if not isinstance(ogeler, dict) or not ogeler:
         return None, "manifest_bos"
     haric = {c for c, e in ogeler.items() if isinstance(e, dict) and (e.get("youtube") or e.get("otomatik_red") is True)}
@@ -893,8 +896,13 @@ def _temizlik_yol(ort: Ortam) -> pathlib.Path:
 def temizlik(ort: Ortam, manifest=None) -> dict:
     """Her hat turunun başında: anlık deponun süresi dolmuş ve referanssız dosyaları silinir. Referans kümesi
     kanıtlanamıyorsa hiçbir şey silinmez; son rapor günlük özet için saklanır ("temizlik atlandı: <neden>")."""
-    ref, neden = _referanslar(ort, manifest)
-    r = ba.temizle(ref, simdi=ort.simdi, kok=ort.anlik_kok)
+    try:
+        with km._kilit(ort.manifest_yol):      # v4 B02: referans toplama silmenin sonuna kadar yazıcılara kapalı
+            ref, neden = _referanslar(ort, manifest)
+            r = ba.temizle(ref, simdi=ort.simdi, kok=ort.anlik_kok)
+    except bm_depo.KilitAlinamadi:
+        ref, neden = None, "manifest_kilidi"
+        r = ba.temizle(None, simdi=ort.simdi, kok=ort.anlik_kok)
     if ref is None:
         r["neden"] = neden
     kisa = {"epoch": ort.simdi, "atlandi": r["atlandi"], "neden": r["neden"], "silinen": len(r["silinen"]),

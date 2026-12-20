@@ -651,9 +651,10 @@ def yt_oturum_durumu(ag, rec):
     return _yt_oturum(ag, rec)[0]
 
 
-def _buyuk_acik() -> bool:
+def _buyuk_durum():
+    """True/False; anahtar okunamaz ya da belirsizse None (klip için ne eski ne yeni yol: bekle)."""
     b_ayar = ks.buyuk_ayar()
-    return b_ayar is not None and ks._buyuk_mod(b_ayar)
+    return None if b_ayar is None else ks._buyuk_mod(b_ayar)
 
 
 def _klip_yukle(klip_yolu, hatalar: list) -> dict:
@@ -1148,11 +1149,13 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
     """Önceki çalışmadan kalan "niyet" kayıtlarını platformdan sorgulayıp tamamlar ya da elle_bak yapar.
     Hiçbir koşulda yeniden paylaşım denemez (yalnız zaten yaratılmış kapsayıcı/oturum devam ettirilir)."""
     mesajlar = []
-    buyuk = _buyuk_acik()
+    buyuk = _buyuk_durum()
     for k, rec in list(kayit.items()):
         if rec.get("durum") != "niyet":
             continue
         platform, bicim, dil = rec.get("platform"), rec.get("bicim"), rec.get("dil")
+        if buyuk is None and rec.get("sosyal_tur") == "klip":
+            continue  # v4 B01: anahtar belirsiz; yarım klip oturumuna ne bayt gider ne sorgu yapılır
         if buyuk and platform == "youtube" and rec.get("sosyal_tur") == "klip":
             # v4 X5: yarım oturuma asla bayt gönderilmez; karar okuyucunundur (bırak / bağla / sahipsiz / bekle).
             durum, s = _yt_oturum(ag, rec)
@@ -1275,7 +1278,7 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
     # (YT_KLIP_* / IG_KLIP_*); onay/yükleme olmadıkça aday çıkmaz. Haber hesapları klip görmez.
     klip_yolu = pathlib.Path(klip_yolu) if klip_yolu else kayit_yolu.parent.parent / "data" / "klipler.json"
     klip_hatalari = []
-    buyuk = _buyuk_acik()
+    buyuk = _buyuk_durum()
     klip_manifest = _klip_yukle(klip_yolu, klip_hatalari)
     klipler = ks.adaylar(klip_manifest, ayar)  # haber kuyruğuna KATILMAZ: ayrı klip hesabının geçişinde işlenir
     if klip_yalniz is not None:
@@ -1577,6 +1580,8 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                     continue  # klip/derleme için klip hesabında ayrı günlük sınır (gizliler sayılmaz)
             k = anahtar(x, KLIP_HESABI, platform, bicim)
             niyet = None
+            if buyuk is None and tur == "klip":
+                continue  # v4 B01: anahtar belirsiz; klip ne eski (açık) ne yeni yoldan gider
             if buyuk and tur == "klip" and not dry_run:
                 # v4 X5: yeni gönderime yalnız okuyucu karar verir; yazılacak kimlik de onun verdiği sözlüktür.
                 if platform != "youtube" or anahtar(x, KLIP_ICERIK_DILI, platform, bicim) in kayit:
@@ -1628,6 +1633,8 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                 if hashlib.sha256(bayt).hexdigest() != niyet["medya_sha256"] or len(bayt) != niyet["boyut"]:
                     hatalar.append(f"{ad}/{KLIP_HESABI} {x['id']}: medya sunucusundaki video onaylanan baytlarla aynı değil; gönderilmedi")
                     continue
+            elif tur == "klip" and _buyuk_durum() is not False:
+                continue  # v4 B01: anahtar tur içinde açıldı/belirsizleşti; eski yol yan etki üretmez
             rec = {"id": x["id"], "dil": KLIP_HESABI, "hesap": KLIP_HESABI, "platform": platform, "bicim": bicim,
                    "durum": "niyet", "sosyal_tur": tur, "niyet_zamani": simdi.isoformat(timespec="seconds")}
             if niyet is not None:
