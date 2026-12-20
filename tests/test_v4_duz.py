@@ -632,3 +632,60 @@ class B10CanliDisiKaynakKapali(unittest.TestCase):
         rapor = self._tara(False)
         self.assertEqual([v["anahtar"] for v in rapor["yeni"]], ["kick:finished"])
         self.assertEqual(rapor["desteksiz"], [])
+
+
+import test_v4_e as v4e  # noqa: E402
+
+
+class C01HizaliKlipSonJuri(v4e.Render):
+    """Taban `test_f1_hizali_klip_juride_son_dosya_bekletmesine_dusmez`in v4 karşılığı (heyet-1 C01, A/E-08): ses hizası
+    kesimi −4 sn kaydırır; gerçek `klip_kes` → R → F kenarı → `klip_juri.buyuk_model_denetle` → v4 hattı. Taban testin
+    üç koşulu (neden ≠ son_dosya_dogrulanamadi, Neon oyu kanıtlı, onay) gerçek kanıt zinciriyle korunur."""
+
+    BAS_REF = {"dosya": "bas.wav", "hedef_bas_sn": 100, "bas_sn": 0}
+    IKINCI = {"puan": 7.0, "onay": True, "alinti": "Abi kendi bombama öldüm ya.", "espri_sn": 108.0,
+              "kurulum_alintisi": "Bak şimdi profesyonel atış geliyor.", "kurulum_sn": 96.5, "gerekce": "ikinci"}
+
+    def kes_hizali(self, klip):
+        hiza = [{"ofset_sn": o, "korelasyon": 0.99} for o in (4.0, 0.0)]
+        with mock.patch.object(yk_.klip_konusma, "dalga_hizasi", side_effect=hiza):
+            return self.kes(klip)
+
+    def juri(self, paket):
+        return kj_.buyuk_model_denetle(paket, mp4_yolu=self.hedef, ayar={"juri_min_puan": 4},
+                                       clip_id=kbh_.kimlik(self.hedef))
+
+    def test_hizali_klip_son_juride_son_dosya_bekletmesine_dusmez(self):
+        klip = {**v4e.tkb._ornek_paket(), "konusma_ses_referansi": dict(self.BAS_REF)}
+        bilgi = self.kes_hizali(klip)
+        self.yanit["astra"] = dict(self.IKINCI)    # taban testteki ikinci görüş: hizalı saatlerde aynı alıntılar
+        self.assertEqual((bilgi["ses_hizasi"]["kaydirma_sn"], klip["klip_baslangic_sn"]), (-4.0, 96.0))
+        sonuc = self.juri(klip)
+        self.assertNotEqual(sonuc.get("neden"), "son_dosya_dogrulanamadi", sonuc)
+        neon = sonuc["koltuklar"]["neon"]
+        self.assertIs(kj_._neon_oy_dogrula(neon, sonuc["paket"], 4)["kanitli"], True, neon)
+        self.assertEqual((neon["kurulum_sn"], neon["espri_sn"]), (96.5, 108.0))      # oy dökümle aynı saatte
+        self.assertEqual((sonuc["onay"], sonuc["neden"], sonuc["medya_sha256"]),
+                         (True, "kanitli_juri", v4e._sha(self.hedef.read_bytes())))
+        # Hizalama paketin saatlerini kaydırdığı için metin özeti değişir; I2 gereği ham R incelemesi F'de yeniden
+        # kullanılmaz ve Neon F'yi kaydırılmış paketle bir kez daha inceler. Son iki çağrı F'nin jürisidir; Astra tek.
+        self.assertEqual(self.cagrilar, ["gemini", "gemini", "codex"])
+
+    def test_kaydirilmis_kanit_onaylanmaz(self):
+        """Negatif kontrol: döküm eski (hizasız) saate geri itilirse aynı oy kanıtsız kalır, klip onaylanmaz."""
+        klip = {**v4e.tkb._ornek_paket(), "konusma_ses_referansi": dict(self.BAS_REF)}
+        self.kes_hizali(klip)
+        self.yanit["astra"] = dict(self.IKINCI)
+        kayik = {**klip, "dokum_cumleleri": [{**c, "bas": c["bas"] + 4.0, "bit": c["bit"] + 4.0}
+                                             for c in klip["dokum_cumleleri"]]}
+        sonuc = self.juri(kayik)
+        self.assertIsNot(sonuc["onay"], True, sonuc)
+        neon = (sonuc.get("koltuklar") or {}).get("neon")
+        if neon is not None:
+            self.assertIsNot(kj_._neon_oy_dogrula(neon, sonuc["paket"], 4)["kanitli"], True)
+        self.assertNotIn("codex", self.cagrilar)   # ikinci görüş yalnız kanıtlı ilk koltuk için istenir
+
+
+for _ad in [n for n in dir(v4e.Render) if n.startswith("test_")]:
+    setattr(C01HizaliKlipSonJuri, _ad, None)
+yk_, kj_, kbh_ = v4e.yk, v4e.kj, v4e.kbh
