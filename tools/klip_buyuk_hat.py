@@ -649,11 +649,15 @@ def onay_kaydi(o, yeni, ozet, *, elle, ort: Ortam | None = None, manifest=None) 
     if u.sinif != "ONAY_GEREK":
         return bs.Sonuc.gecici(f"sinif:{u.sinif}")
     s = ba.al(o["mp4"], kok=ort.anlik_kok, simdi=ort.simdi)
-    if s.durum is not bs.Durum.TAMAM or s.deger.sha256 != medya or not ba.canli_esit(s.deger, o["mp4"]):
+    canli = lambda: ba.canli_esit(s.deger, o["mp4"]).deger is True  # noqa: E731  B04: Sonuc[False] onay değildir
+    if s.durum is not bs.Durum.TAMAM or s.deger.sha256 != medya or not canli():
         return bs.Sonuc.gecici("medya_degisti")
     import klip_sosyal as ks
+    karar = lambda e: [(e or {}).get(a) for a in ("onay", "otomatik_red", "youtube")] + [_nesil_son(e or {})]  # noqa: E731
 
     def fn(e):
+        if karar(e) != karar(disk) or not canli():   # B04: kilit içinde karar/geri çekme/nesil/canlı dosya yeniden
+            return None, None
         e = e if isinstance(e, dict) else {}
         nesil = _nesil_son(e) + 1
         k = {a: v for a, v in e.items() if a in KORUNAN}
@@ -673,6 +677,8 @@ def onay_kaydi(o, yeni, ozet, *, elle, ort: Ortam | None = None, manifest=None) 
         _muhurle(k)
         return k, nesil
     nesil = _manifest_yaz(ort, o["id"], fn, manifest)
+    if nesil is None:
+        return bs.Sonuc.gecici("karar_degisti")
     uygunluk(o, km.oku(ort.manifest_yol)["ogeler"].get(o["id"]), manifest=manifest, ort=ort)   # liste satırı bayat kalmaz (E2)
     return bs.Sonuc.tamam(nesil)
 

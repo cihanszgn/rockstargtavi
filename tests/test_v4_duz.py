@@ -162,3 +162,56 @@ class B03NoopRevBenimsemez(unittest.TestCase):
         self.assertEqual(m["ogeler"]["k"]["buyuk"]["oto_son_epoch"], son)
         km.tam_yaz(m, t.myol)                                   # kendi yazımı: çakışma yok
         self.assertEqual(km.oku(t.myol)["rev"], m["rev"])
+
+
+class B04OtomatikOnayKritikBolge(h._Uretim):
+    """X2: otomatik onay yalnız canlı dosya onaylanan baytlarla AYNIYKEN ve kilit içinde karar değişmemişken yazılır."""
+
+    def _hazirla(self):
+        self.olumlu()
+        self.dsinif()
+
+    def test_canli_dosya_farkliysa_onay_yazilmaz(self):
+        self._hazirla()
+        gercek = h.ba.canli_esit
+
+        def arada(a, yol):
+            pathlib.Path(yol).write_bytes(b"now changed")
+            return gercek(a, yol)
+        with mock.patch.object(h.ba, "canli_esit", arada):
+            r = self.onayla(False)
+        self.assertIsNot(r.durum, h.bs.Durum.TAMAM)
+        self.assertNotIn("onay", self.disk() or {})
+
+    def test_kilit_oncesi_dosya_degisirse_onay_yazilmaz(self):
+        self._hazirla()
+        gercek = km.guncelle
+
+        def arada(*a, **kw):
+            self.mp4.write_bytes(b"swapped" * 300)
+            return gercek(*a, **kw)
+        with mock.patch.object(km, "guncelle", arada):
+            r = self.onayla(False)
+        self.assertIsNot(r.durum, h.bs.Durum.TAMAM)
+        self.assertNotIn("onay", self.disk() or {})
+
+    def test_arada_elle_onay_ve_geri_cekme_otomatik_onayla_ezilmez(self):
+        self._hazirla()
+        gercek = km.guncelle
+
+        def arada(*a, **kw):
+            with mock.patch.object(km, "guncelle", gercek):
+                self.assertIs(self.onayla(True).durum, h.bs.Durum.TAMAM)
+                m = km.oku(self.myol)
+                ky.geri_cek_oge("klip-1", m)
+                km.tam_yaz(m, self.myol)
+            return gercek(*a, **kw)
+        with mock.patch.object(km, "guncelle", arada):
+            r = self.onayla(False)
+        self.assertIsNot(r.durum, h.bs.Durum.TAMAM)
+        self.assertTrue(self.disk().get("otomatik_red"))
+        self.assertNotIn("onay", self.disk())
+
+
+for _ad in [n for n in dir(h._Uretim) if n.startswith("test_")]:
+    setattr(B04OtomatikOnayKritikBolge, _ad, None)
