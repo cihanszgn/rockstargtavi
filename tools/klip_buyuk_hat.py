@@ -446,35 +446,85 @@ def _muhurle(e: dict) -> None:
     onay["muhur"] = ko.onay_muhru(e)
 
 
-def _kayip_son_gun(o, ort: Ortam) -> float:
-    """B05: değerlendirilmiş kaydın son günü kayıp/bozuk: ilk görülme sayılmaz, yazılmaz. Bekleme listesindeki en
-    erken kanıtlı son gün; kanıt yoksa 0 (süresi dolmuş: yalnız sahibin elle onayı taşır)."""
+class KanitOkunamadi(Exception):
+    """Son gün kanıtının bir kaynağı okunamıyor; okunabilen kanıt `son` (yoksa None). Yeni pencere açılmaz."""
+
+    def __init__(self, kaynak: str, son: float | None):
+        super().__init__(kaynak)
+        self.kaynak, self.son = kaynak, son
+
+
+def _tanik_yol(ort: Ortam) -> pathlib.Path:
+    return pathlib.Path(ort.veri_dizin) / "son-gunler.json"
+
+
+def _kayip_son_gun(o, ort: Ortam) -> float | None:
+    """B05/R3C08: kaybolan son günün kanıtı. Bekleme listesi, bağımsız tanık (`son-gunler.json`) ve deneme deposunun
+    büyük mod geçmişi (ilk deneme + pencere); en erkeni döner. Hiç kanıt yoksa None (gerçek ilk değerlendirme). Bir
+    kaynak okunamıyorsa `KanitOkunamadi` (okunabilen kanıtla): bozuk kanıt "kanıt yok" sayılmaz."""
+    pencere = _kuyruk_gun(ort) * GUN_SN
     r = bekleyenler(ort).get(o["id"])
     r = r if isinstance(r, dict) else {}
     aday = [r["bitis_epoch"]] if _sayi(r.get("bitis_epoch")) else []
     if _sayi(r.get("ilk_epoch")):
-        aday.append(r["ilk_epoch"] + _kuyruk_gun(ort) * GUN_SN)
+        aday.append(r["ilk_epoch"] + pencere)
+    okunamayan = []
     try:
-        tanik = bm_depo.oku_sikica(pathlib.Path(ort.veri_dizin) / "son-gunler.json")[0].get(o["id"])
+        tanik = bm_depo.oku_sikica(_tanik_yol(ort))[0]
+        tanik = tanik.get(o["id"]) if isinstance(tanik, dict) else None
         if _sayi(tanik):
             aday.append(tanik)
     except bm_depo.DepoYok:
         pass
     except (bm_depo.DepoBozuk, OSError):
-        return 0.0
-    return min(aday, default=0.0)
+        okunamayan.append("son-gunler.json")
+    try:
+        d = bs.oku(ort.veri_dizin)
+        aday += [k["ilk_epoch"] + pencere for a, k in d["kayitlar"].items()
+                 if a.startswith(o["id"] + "|") and _sayi(k.get("ilk_epoch"))]
+        aday += [g["epoch"] + pencere for g in d["gecmis"] if g.get("clip") == o["id"] and _sayi(g.get("epoch"))]
+    except (bs.DepoKapali, bm_depo.DepoBozuk, bm_depo.DepoYok, bm_depo.KilitAlinamadi, OSError) as h:
+        okunamayan.append(f"denemeler.json ({h})")
+    son = min(aday, default=None)
+    if okunamayan:
+        raise KanitOkunamadi(", ".join(okunamayan), son)
+    return son
+
+
+def _tanik_yaz(ort: Ortam, clip: str, son: float) -> bool:
+    """Bağımsız tanığa yazım; bozuk tanığa dokunmaz (kanıt korunur, başka kliplerin son günü silinmez)."""
+    def fn(m):
+        if isinstance(m, bm_depo.DepoBozuk):
+            return None, False
+        return {**(m if isinstance(m, dict) else {}), clip: son}, True
+    try:
+        return bool(bm_depo.kilitli_guncelle(_tanik_yol(ort), fn))
+    except (bm_depo.DepoBozuk, bm_depo.KilitAlinamadi, OSError):
+        return False
+
+
+def _kanitli_son(o, ort: Ortam, yeni: bool) -> float | None:
+    """Kanıttan son gün. Okunamayan kaynak varken okunabilen kanıt süreyi zaten bitirmişse o döner; yoksa
+    `KanitOkunamadi` geçer (tutulur, yazılmaz). Kanıtsız kayıt: yeni değerlendirmede None, değerlendirilmişte 0."""
+    try:
+        son = _kayip_son_gun(o, ort)
+    except KanitOkunamadi as h:
+        if h.son is not None and ort.simdi > h.son:
+            return h.son
+        raise
+    return son if son is not None or yeni else 0.0
 
 
 def _son_gun(o, kayit, ort: Ortam, manifest) -> float:
-    """E3: `buyuk.oto_son_epoch` ilk büyük mod değerlendirmesinde bir kez yazılır; burada asla yenilenmez."""
+    """E3: `buyuk.oto_son_epoch` ilk büyük mod değerlendirmesinde bir kez yazılır; burada asla yenilenmez. Kaybolan
+    son gün yalnız kanıttan geri yazılır; kanıt okunamıyorsa `KanitOkunamadi` (çağıran tutar)."""
     b = (kayit or {}).get("buyuk")
     son = b.get("oto_son_epoch") if isinstance(b, dict) else None
     if _sayi(son):
         return son
     if "buyuk" in (kayit or {}):
-        return _kayip_son_gun(o, ort)
-    kanit = _kayip_son_gun(o, ort)
-    yeni = kanit or ort.simdi + _kuyruk_gun(ort) * GUN_SN
+        return _kanitli_son(o, ort, False)
+    _kanitli_son(o, ort, True)                       # okunamayan kanıt kilit almadan önce durdurur
 
     def fn(e):
         e = e if isinstance(e, dict) else {"tur": "klip", "paket": o.get("goreli"), "otomatik": True}
@@ -482,17 +532,18 @@ def _son_gun(o, kayit, ort: Ortam, manifest) -> float:
         if _sayi(b.get("oto_son_epoch")):
             return None, b["oto_son_epoch"]
         if "buyuk" in e:
-            return None, _kayip_son_gun(o, ort)
-        # Independent, unpruned horizon survives loss of the manifest tracking block.
-        bm_depo.kilitli_guncelle(pathlib.Path(ort.veri_dizin) / "son-gunler.json",
-                                lambda m: ({**(m or {}), o["id"]: yeni}, None))
+            return None, _kanitli_son(o, ort, False)
+        kanit = _kanitli_son(o, ort, True)
+        yeni = kanit if kanit is not None else ort.simdi + _kuyruk_gun(ort) * GUN_SN
+        _tanik_yaz(ort, o["id"], yeni)               # yok olabilen izleme bloğundan bağımsız ufuk
         e["buyuk"] = {**b, "oto_son_epoch": yeni}
         return e, yeni
     return _manifest_yaz(ort, o["id"], fn, manifest)
 
 
 def sureyi_ac(clip_id, *, ort: Ortam, manifest=None):
-    """Sahip komutu `sureyi-ac`: yeni son günün tek yazıcısı; geçerli mührü yeni son günle yeniden mühürler (B2)."""
+    """Sahip komutu `sureyi-ac`: yeni son günün tek yazıcısı; geçerli mührü yeni son günle yeniden mühürler (B2).
+    Bozuk tanık bu komutu durdurmaz ve üzerine yazılmaz: manifestteki son gün yazılır, tanık olduğu gibi kalır."""
     yeni = ort.simdi + _kuyruk_gun(ort) * GUN_SN
 
     def fn(e):
@@ -501,8 +552,7 @@ def sureyi_ac(clip_id, *, ort: Ortam, manifest=None):
         onay = e.get("onay")
         muhurlu = isinstance(onay, dict) and ko._nesil(onay.get("nesil")) and onay.get("muhur") == ko.onay_muhru(e)
         e["buyuk"] = {**(e.get("buyuk") if isinstance(e.get("buyuk"), dict) else {}), "oto_son_epoch": yeni}
-        bm_depo.kilitli_guncelle(pathlib.Path(ort.veri_dizin) / "son-gunler.json",
-                                lambda m: ({**(m or {}), clip_id: yeni}, None))
+        _tanik_yaz(ort, clip_id, yeni)
         if muhurlu:                                  # bozuk mühür burada onarılmaz: o klip yeniden onay ister
             _muhurle(e)
         return e, yeni
@@ -583,13 +633,16 @@ def _sinifla(o, kayit, ort: Ortam, manifest=None, elle=False) -> tuple[Uygunluk,
     if (isinstance(y, dict) and y.get("mp4_1080") and isinstance(onay, dict) and ko._nesil(onay.get("nesil"))
             and y.get("onay_nesil") == onay["nesil"]):
         return _u("YAYINDA"), None
-    son = _son_gun(o, kayit, ort, manifest)
-    if ort.simdi > son and not elle:
+    try:
+        son, tut = _son_gun(o, kayit, ort, manifest), None
+    except KanitOkunamadi as h:                      # F3-05/R3C08: okunamayan kanıt süresi dolmuş gibi tutulur
+        son, tut = None, f"son gün kanıtı okunamıyor ({h.kaynak}); dosyayı onar ya da `sureyi-ac {o['id']}`"
+    if (tut or ort.simdi > son) and not elle:
         # E3: süresi dolan klibi yalnız sahibin geçerli elle onayı taşır; dosya onarımı ya da otomatik onay taşımaz
         elle = isinstance(onay, dict) and onay.get("otomatik") is not True
         u, medya = _alt(o, kayit, ort) if elle else (None, None)
         if u is None or u.sinif != "HAZIR":
-            return _u("SURESI_DOLDU")._replace(bitis_epoch=son), medya
+            return _u("SURESI_DOLDU", tut)._replace(bitis_epoch=son), medya
     else:
         u, medya = _alt(o, kayit, ort)
     return u._replace(bitis_epoch=son), medya
@@ -731,7 +784,13 @@ def onay_kaydi(o, yeni, ozet, *, elle, ort: Ortam | None = None, manifest=None) 
     karar = lambda e: [(e or {}).get(a) for a in ("onay", "otomatik_red", "youtube")] + [_nesil_son(e or {})]  # noqa: E731
 
     def fn(e):
-        bitis = ((e or {}).get("buyuk") or {}).get("oto_son_epoch")
+        b = (e or {}).get("buyuk")
+        bitis, geri = (b.get("oto_son_epoch") if isinstance(b, dict) else None), False
+        if isinstance(b, dict) and not _sayi(bitis) and _sayi(u.bitis_epoch):
+            try:                                     # F3-08: kaybolan alan, sınıflamanın kanıtıyla aynıysa geri yazılır
+                bitis, geri = _kanitli_son(o, ort, False), True
+            except KanitOkunamadi:
+                return None, None
         if karar(e) != karar(disk) or bitis != u.bitis_epoch or not canli():
             return None, None
         e = e if isinstance(e, dict) else {}
@@ -739,6 +798,8 @@ def onay_kaydi(o, yeni, ozet, *, elle, ort: Ortam | None = None, manifest=None) 
         k = {a: v for a, v in e.items() if a in KORUNAN}
         k.update(copy.deepcopy(yeni))
         k["buyuk"] = {**(e.get("buyuk") if isinstance(e.get("buyuk"), dict) else {}), "onay_nesil": nesil}
+        if geri:
+            k["buyuk"]["oto_son_epoch"] = bitis
         eski = [{"alan": a, "url": k.pop(a), "nesil": k["buyuk"].get("baglanti_nesil")} for a in ("youtube", "instagram") if k.get(a)]
         if eski:   # B07/O2: önceki neslin bağlantısı yeni onaya geçmez, yalnız geçmişte kalır
             k["buyuk"]["eski_baglanti"] = list(k["buyuk"].get("eski_baglanti") or []) + eski

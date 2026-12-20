@@ -250,6 +250,8 @@ class B05SonGunKaybi(h._Uretim):
         # All independent tracking evidence is lost, including the round-two
         # deadline witness. A surviving witness must retain its original window.
         (self.ort().veri_dizin / "son-gunler.json").unlink()
+        for ad in ("denemeler.json", "denemeler-iz.json"):          # R3C08: the attempt history is evidence too
+            (self.ort().veri_dizin / ad).unlink()
         self._bekler(h.T0 + 60)
 
     def test_bozuk_son_gun_bekletir(self):

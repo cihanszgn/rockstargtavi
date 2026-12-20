@@ -4,6 +4,7 @@ import subprocess as _sp
 from unittest import mock
 
 import test_v4_duz as z
+import test_v4_h as h
 import test_v4_xm as x
 
 dg, km, ko, fx = z.dg, x.km, z.ko, z.fx_
@@ -259,3 +260,125 @@ class PanelTransport(z.AE10DefterNesil):
 
 
 _disable_inherited(PanelTransport, z.AE10DefterNesil)
+
+
+class DeadlineEvidence(h._Uretim):
+    """E3/O1/O5: a deadline is never invented for a clip whose provenance is lost or unreadable (R3C07-09, F3-05, F3-08)."""
+    W = h.SON - h.T0
+
+    def witness(self):
+        return self.ort().veri_dizin / "son-gunler.json"
+
+    def queue(self):
+        return h.kbh._liste_yol(self.ort())
+
+    def expire(self):
+        self.olumlu()
+        self.assertEqual(self.dsinif(), "ONAY_GEREK")
+        t = h.SON + 60
+        self.assertEqual(self.dsinif(t), "SURESI_DOLDU")
+        return t
+
+    def drop_block_and_queue(self):
+        h.km.guncelle("klip-1", lambda e: ({k: v for k, v in e.items() if k != "buyuk"}, None), yol=self.myol)
+        self.queue().unlink()
+
+    def deadline(self):
+        return ((self.disk() or {}).get("buyuk") or {}).get("oto_son_epoch")
+
+    def test_corrupt_witness_holds_first_sight_and_keeps_its_bytes(self):
+        self.olumlu()
+        self.witness().write_bytes(b"{")
+        u = self.u(self.disk(), h.T0)
+        self.assertEqual(u.sinif, "SURESI_DOLDU")
+        self.assertIn("son-gunler.json", u.neden)
+        self.assertIsNone(u.bitis_epoch)
+        self.assertEqual(self.witness().read_bytes(), b"{")
+        self.assertIsNone(self.deadline())
+        self.assertIsNot(self.onayla(False).durum, h.bs.Durum.TAMAM)
+        self.assertEqual(self.witness().read_bytes(), b"{")
+        row = json.loads(self.queue().read_text(encoding="utf8"))["kayitlar"]["klip-1"]
+        self.assertIsNone(row["bitis_epoch"])                        # never a permanent 0.0 for an unknown deadline
+
+    def test_repaired_witness_restores_the_original_window_not_a_new_one(self):
+        self.olumlu()
+        self.witness().write_bytes(b"{")
+        self.dsinif(h.T0 + 3600)
+        self.witness().write_text("{}", encoding="utf8")
+        self.assertEqual(self.dsinif(h.T0 + 7200), "ONAY_GEREK")
+        self.assertEqual(self.deadline(), h.SON)
+
+    def test_owner_reset_with_corrupt_witness_writes_manifest_and_keeps_witness(self):
+        t = self.expire()
+        self.witness().write_bytes(b"{")
+        self.assertEqual(h.kbh.sureyi_ac("klip-1", ort=self.ort(t)), t + self.W)
+        self.assertEqual(self.deadline(), t + self.W)
+        self.assertEqual(self.witness().read_bytes(), b"{")
+        self.assertEqual(self.dsinif(t), "ONAY_GEREK")
+
+    def test_total_evidence_loss_after_expiry_never_reopens(self):
+        for mode in ("missing", "empty", "bad"):
+            with self.subTest(mode=mode):
+                self.tearDown()
+                self.setUp()
+                t = self.expire()
+                self.drop_block_and_queue()
+                if mode == "missing":
+                    self.witness().unlink()
+                elif mode == "empty":
+                    self.witness().write_text("{}", encoding="utf8")
+                else:
+                    self.witness().write_bytes(b"{")
+                self.assertEqual(self.dsinif(t), "SURESI_DOLDU")
+                self.assertIsNot(self.onayla(False, t).durum, h.bs.Durum.TAMAM)
+                self.assertFalse(self.disk().get("onay"))
+                self.assertEqual(self.deadline(), h.SON)              # readable history already proves expiry
+
+    def test_unreadable_attempt_store_without_other_evidence_holds_before_expiry(self):
+        self.olumlu()
+        self.dsinif()
+        self.drop_block_and_queue()
+        self.witness().unlink()
+        (self.ort().veri_dizin / "denemeler.json").write_bytes(b"{")
+        u = self.u(self.disk(), h.T0 + 60)
+        self.assertEqual(u.sinif, "SURESI_DOLDU")
+        self.assertIn("denemeler", u.neden)
+        self.assertIsNone(self.deadline())
+
+    def test_witness_only_survivor_gives_exact_deadline_and_no_renewal(self):
+        self.olumlu()
+        self.dsinif()
+        self.assertTrue(h.bs.yeni_tur("klip-1", "owner", veri_dizin=self.ort().veri_dizin, simdi=h.T0 + 7200))
+        self.drop_block_and_queue()
+        self.assertEqual(self.dsinif(h.SON), "DEGERLENDIR")
+        self.assertEqual(self.deadline(), h.SON)
+        self.assertEqual(self.dsinif(h.SON + 60), "SURESI_DOLDU")
+        self.assertEqual(self.deadline(), h.SON)
+
+    def test_genuine_first_evaluation_still_gets_a_full_window(self):
+        self.assertEqual(self.dsinif(h.T0 + 600), "DEGERLENDIR")
+        self.assertEqual(self.deadline(), h.SON + 600)
+        self.assertEqual(json.loads(self.witness().read_text(encoding="utf8"))["klip-1"], h.SON + 600)
+
+    def test_lost_deadline_field_manual_approval_restores_the_recovered_deadline(self):
+        self.olumlu()
+        self.dsinif()
+        h.km.guncelle("klip-1", lambda e: ({**e, "buyuk": {}}, None), yol=self.myol)
+        s = self.onayla(True)
+        self.assertIs(s.durum, h.bs.Durum.TAMAM, s.neden)
+        self.assertEqual(self.deadline(), h.SON)
+        self.assertEqual(self.dsinif(), "HAZIR")
+
+    def test_lost_deadline_field_after_expiry_only_the_owner_carries_it(self):
+        t = self.expire()
+        h.km.guncelle("klip-1", lambda e: ({**e, "buyuk": {}}, None), yol=self.myol)
+        self.assertIsNot(self.onayla(False, t).durum, h.bs.Durum.TAMAM)
+        s = self.onayla(True, t)
+        self.assertIs(s.durum, h.bs.Durum.TAMAM, s.neden)
+        self.assertEqual((self.deadline(), self.dsinif(t)), (h.SON, "HAZIR"))
+
+
+for _name in dir(h._Uretim):
+    if _name.startswith("test_") and _name not in DeadlineEvidence.__dict__:
+        setattr(DeadlineEvidence, _name, None)
+
