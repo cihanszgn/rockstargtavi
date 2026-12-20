@@ -131,7 +131,8 @@ def baglanti_yaz(yol, oge_id, alan, url, niyet=None) -> bool:
     return _bagla(yol, oge_id, alan, url, niyet) is True
 
 
-def _bagla(yol, oge_id, alan, url, niyet):
+def _bagla(yol, oge_id, alan, url, niyet, *, yalniz_bos=False):
+    """`yalniz_bos`: niyetsiz (nesil etiketi olmayan) bağlantı başka bir bağlantının üstüne yazılmaz, "dolu" döner."""
     if alan not in ("youtube", "instagram") or not str(url).startswith("https://") or not pathlib.Path(yol).exists():
         return False
 
@@ -146,6 +147,8 @@ def _bagla(yol, oge_id, alan, url, niyet):
             return None, "nesil_degisti"
         if oge.get(alan) == url:
             return None, True
+        if niyet is None and yalniz_bos and oge.get(alan):
+            return None, "dolu"
         if niyet is not None:
             b = oge["buyuk"] if isinstance(oge.get("buyuk"), dict) else {}
             eski = [{"alan": alan, "url": oge[alan], "nesil": b.get("baglanti_nesil")}] if oge.get(alan) else []

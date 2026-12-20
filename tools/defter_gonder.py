@@ -281,23 +281,72 @@ def _klip_degisiklikleri(taban, bizim) -> list:
 
 
 def _yeniden_uygula(yol: Path, degisiklik: list) -> None:
-    """Taze manifeste kilit + rev ile yeniden yazar; onay nesli değiştiyse bağlamaz, sahipsiz not düşer (O2/X2)."""
+    """Taze manifeste kilit + rev ile yeniden yazar; onay nesli değiştiyse bağlamaz, sahipsiz not düşer (O2/X2).
+    Niyetsiz bağlantı taze manifestteki başka bir bağlantının üstüne yazılmaz; o da sahipsiz olur."""
     import klip_manifest as km
-    from datetime import datetime, timezone
     for d in degisiklik:
         if d[0] == "sahipsiz":
             if not km.sahipsiz_yaz(yol, d[1], d[2]):
                 raise GitHatasi(f"{d[1]}: sahipsiz video notu yazilamadi: {d[2].get('url')}")
+            if len(d) > 3:
+                _hata_notu(d[3])
             continue
         _, k, alan, url, niyet = d
-        r = km._bagla(yol, k, alan, url, niyet)
-        if r == "nesil_degisti":
-            if not km.sahipsiz_yaz(yol, k, {"url": url, "onay_nesil": niyet.get("onay_nesil"), "medya_sha256": niyet.get("medya_sha256"),
-                                          "zaman": datetime.now(timezone.utc).isoformat(timespec="seconds")}):
+        r = km._bagla(yol, k, alan, url, niyet, yalniz_bos=True)
+        if r in ("nesil_degisti", "dolu"):
+            if not km.sahipsiz_yaz(yol, k, {"url": url, "onay_nesil": (niyet or {}).get("onay_nesil"),
+                                          "medya_sha256": (niyet or {}).get("medya_sha256"), "zaman": _zaman()}):
                 raise GitHatasi(f"{k}: sahipsiz video notu yazilamadi: {url}")
-            _hata_notu(f"{k}: yükleme sırasında onay nesli değişti; bağlantı yeni onaya yazılmadı, sahipsiz: {url}")
+            _hata_notu(f"{k}: yükleme sırasında onay nesli değişti; bağlantı yeni onaya yazılmadı, sahipsiz: {url}"
+                       if r == "nesil_degisti" else
+                       f"{k}: kayıtta başka bir bağlantı var; eski kopyanın bağlantısı üstüne yazılmadı, sahipsiz: {url}")
         elif r is not True:
             raise GitHatasi(f"{k}: baglanti taze manifeste yazilamadi: {url}")
+
+
+def _zaman() -> str:
+    from datetime import datetime, timezone
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def _bilinen(e) -> set:
+    """Ana dalın bir kayıt için zaten tuttuğu bütün yükleme adresleri: güncel, önceki nesil ve sahipsiz."""
+    e = e if isinstance(e, dict) else {}
+    b = e.get("buyuk") if isinstance(e.get("buyuk"), dict) else {}
+    gecmis = [s for a in ("eski_baglanti", "sahipsiz_video") if isinstance(b.get(a), list) for s in b[a]]
+    return {e[a] for a in ("youtube", "instagram") if e.get(a)} | {s.get("url") for s in gecmis if isinstance(s, dict)}
+
+
+def _yedek_degisiklikleri(ana, yedek) -> list:
+    """F3-01: yedek dalın ana dala göre farkı geçmişe bakmadan çıkar (CI tek commit derinlikli klonla çalışır).
+    Ana dalın bir yerde zaten tuttuğu adres yeniden uygulanmaz (F3-04: tekrar rapor yok); nesil etiketi olmayan eski
+    bağlantı yalnız kayıtta bağlantı yokken ve onay aynıyken bağlanır, değilse sahipsiz not olur (eski yedek, Opus F2)."""
+    import klip_kanit_oku as ko
+    a_og = ana["ogeler"]
+    out = []
+    for k, e in yedek["ogeler"].items():
+        if not isinstance(e, dict):
+            continue
+        m = a_og.get(k) if isinstance(a_og.get(k), dict) else {}
+        bilinen = _bilinen(m)
+        b = e.get("buyuk") if isinstance(e.get("buyuk"), dict) else {}
+        for alan in ("youtube", "instagram"):
+            url = e.get(alan)
+            if not url or url in bilinen:
+                continue
+            if b.get("baglanti_nesil") is not None:
+                out.append(("bagla", k, alan, url, ko.niyet_kimligi(e)))
+            elif not m.get(alan) and m.get("onay") == e.get("onay"):
+                out.append(("bagla", k, alan, url, None))
+            else:
+                out.append(("sahipsiz", k, {"url": url, "alan": alan, "kaynak": "eski_yedek", "zaman": _zaman()},
+                            f"{k}: eski yedek kaydındaki bağlantı güncel kayda uymuyor; üstüne yazılmadı, sahipsiz: {url}"))
+            bilinen.add(url)
+        for s in b.get("sahipsiz_video") or []:
+            if isinstance(s, dict) and s.get("url") not in bilinen:
+                out.append(("sahipsiz", k, s))
+                bilinen.add(s.get("url"))
+    return out
 
 
 _YOK = object()
@@ -548,9 +597,14 @@ def uzlas(depo) -> int:
         for ref in dallar:
             _git(depo, "fetch", "--quiet", UZAK, ref)
             if buyuk:
-                taban = _git(depo, "merge-base", "HEAD", "FETCH_HEAD").strip()
-                delta = _klip_degisiklikleri(_manifest_goster(depo, taban), _manifest_goster(depo, "FETCH_HEAD"))
                 once = (depo / KLIP).read_bytes()
+                try:
+                    ana = json.loads(once)
+                    if not isinstance(ana, dict) or not isinstance(ana.get("ogeler"), dict):
+                        raise ValueError("manifest shape")
+                except ValueError as e:
+                    raise GitHatasi(f"{KLIP}: manifest okunamadi: {e}") from e
+                delta = _yedek_degisiklikleri(ana, _manifest_goster(depo, "FETCH_HEAD"))
                 _yeniden_uygula(depo / KLIP, delta)
                 k_degisti |= (depo / KLIP).read_bytes() != once
             y = _goster(depo, "FETCH_HEAD", DEFTER)
