@@ -141,7 +141,9 @@ class Sender(x._Gonderici):
         with mock.patch.object(x.sy, "yt_oturum_sorgu", query):
             self.kos(ag, klip_yalniz=set())
         self.assertEqual(sum(ag.oturumlar.values()), 0)
-        self.assertEqual(self.kayitlar()[x.K]["durum"], "niyet")
+        self.assertEqual(ag.govdeler, [])
+        # OFF = origin/main (5f1590a48d): the half-open record is scrubbed to manual review, never queried or resumed
+        self.assertEqual(self.kayitlar()[x.K]["durum"], "elle_bak")
 
     def test_disabled_instagram_recovery_never_publishes(self):
         self.klip_yaz({"k4": self.oge()})

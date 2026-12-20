@@ -1,6 +1,6 @@
 """neon-astra v4 — S1 oracle (TASARIM-v4 §8.0, T-S1 / T-Y2 / T-Y5 anahtar kapalı kısmı).
 
-Üretici TEMİZ bir alt süreçte koşar; çıktısı taban (da477336f0) üzerinde alınıp saklanan dosyayla birebir aynı olmalıdır.
+Üretici TEMİZ bir alt süreçte koşar; çıktısı taban (origin/main f6f3cfd56d, 5f1590a48d dahil) üzerinde alınıp saklanan dosyayla birebir aynı olmalıdır.
 Anahtar (`buyuk_model.komixi_etkin`) kapalıyken her adımdan sonra yeşil kalır.
 """
 import json
@@ -79,8 +79,9 @@ def test_giris_noktasi_sosyal_yayinla_taban_ile_ayni(tmp_path):
     for gerekli in ("kuru", "otomatik", "elle-k2", "yarim-surmekte", "yarim-bitti", "yarim-yok", "baglanti yok-oge"):
         assert gerekli in adlar, gerekli
     adim = dict((ad, s) for ad, s in beklenen["adimlar"])
-    assert [g["status"]["privacyStatus"] for g in adim["elle-k2"]["govdeler"]] == ["public"]      # kucuk mod: elle komut acik
-    assert any(c[0] == "PUT" and c[3] and c[3].startswith("bytes 10-") for c in adim["yarim-surmekte"]["cagrilar"])  # surdurur
+    assert adim["elle-k2"]["govdeler"] == [] and adim["elle-k2"]["cagrilar"] == []          # 5f1590a48d: klip gonderimi kapali
+    yarim = adim["yarim-surmekte"]
+    assert yarim["cagrilar"] == [] and yarim["kayit"]["k2|klip|youtube|short"]["durum"] == "elle_bak"  # surdurmez, elle bakilir
     assert '"rev"' not in adim["otomatik"]["klipler_ham"]                                          # kapali modda rev yok
     assert _uret(tmp_path)["sosyal_yayinla"] == beklenen
 

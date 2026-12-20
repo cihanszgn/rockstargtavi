@@ -43,10 +43,10 @@ def temiz_ortam():
 
 
 def taban_araclari():
-    """Başlangıç dalının (da477336f0) `tools/` ağacını git nesnesinden geçici dizine çıkarır."""
+    """OFF tabanının (origin/main f6f3cfd56d) `tools/` ağacını git nesnesinden geçici dizine çıkarır."""
     if "d" not in _TABAN:
         d = pathlib.Path(tempfile.mkdtemp(prefix="v4-taban-araclar-"))
-        r = subprocess.run(["git", "-C", str(KOK), "archive", "--format=tar", "-o", str(d / "t.tar"), "da477336f0",
+        r = subprocess.run(["git", "-C", str(KOK), "archive", "--format=tar", "-o", str(d / "t.tar"), "f6f3cfd56d",
                             "tools"], capture_output=True)
         if r.returncode != 0:
             raise AssertionError(f"başlangıç dalı arşivlenemedi: {r.stderr[-300:]}")
