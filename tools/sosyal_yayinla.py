@@ -670,6 +670,9 @@ def yt_oturum_durumu(ag, rec):
     return _yt_oturum(ag, rec)[0]
 
 
+_OKU = object()                                     # uzlastir: anahtar verilmediyse kendisi okur
+
+
 def _buyuk_durum():
     """True/False; anahtar okunamaz ya da belirsizse None (klip için ne eski ne yeni yol: bekle)."""
     b_ayar = ks.buyuk_ayar()
@@ -1232,11 +1235,11 @@ def _tamamla(rec: dict, sonuc: dict, simdi: datetime) -> None:
 
 
 def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None, engel=None, engel_yolu=None,
-             cikti=print) -> list:
+             cikti=print, buyuk=_OKU) -> list:
     """Önceki çalışmadan kalan "niyet" kayıtlarını platformdan sorgulayıp tamamlar ya da elle_bak yapar.
     Hiçbir koşulda yeniden paylaşım denemez (yalnız zaten yaratılmış kapsayıcı/oturum devam ettirilir)."""
     mesajlar = []
-    buyuk = _buyuk_durum()
+    buyuk = _buyuk_durum() if buyuk is _OKU else buyuk
     for k, rec in list(kayit.items()):
         if rec.get("durum") == "sahipsiz" and isinstance(rec.get("sahipsiz_kaydi"), dict) and klip_yolu is not None:
             if ks.sahipsiz_yaz(klip_yolu, rec["id"], rec["sahipsiz_kaydi"]):
@@ -1249,6 +1252,8 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
             # v4 (anahtar açık): büyük hattın kendi gizli YouTube kaydı. Ana dalın temizliği buna uygulanmaz.
             if rec.get("durum") != "niyet":
                 continue
+            if _buyuk_durum() is not True:
+                continue  # F3-06: the run snapshot picks the mode; touching a half-open session also needs a live ON
             # v4 X5: yarım oturuma asla bayt gönderilmez; karar okuyucunundur (bırak / bağla / sahipsiz / bekle).
             bekleyen = rec.get("bekleyen_url")   # B08: yüklemesi bitmiş, bağlantısı yazılamamış; oturum yeniden sorgulanmaz
             durum, s = ({"durum": "tamam", "url": bekleyen}, None) if isinstance(bekleyen, str) else _yt_oturum(ag, rec)
@@ -1380,9 +1385,9 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
 def _tek_gonderici(fn):
     @functools.wraps(fn)
     def calis(*args, **kwargs):
-        durum = _buyuk_durum()
-        if durum is None and not kwargs.get("dry_run"):
-            return 0, ["buyuk model anahtari okunamadi; gonderim bekliyor"], []
+        # F3-07: the switch is read once; the whole run (and its lock decision) uses this one snapshot.
+        # F3-06: an unreadable switch (None) holds clips only; news still goes out, under the sender lock.
+        durum = kwargs["buyuk_anlik"] = _buyuk_durum()
         if durum is False or kwargs.get("dry_run"):
             return fn(*args, **kwargs)
         # OS lock survives the entire upload/reconciliation; process death releases it.
@@ -1400,7 +1405,7 @@ def _tek_gonderici(fn):
 def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu: pathlib.Path, tum: dict, ag, dry_run: bool,
             bugun: date, simdi: datetime, cikti=print, anahtarsiz_goster: bool = False,
             kuyruk=None, bellek=None, secildi=None, klip_yolu=None, gizli_yuklenen: list | None = None,
-            klip_yalniz: set | None = None) -> tuple[int, list, list]:
+            klip_yalniz: set | None = None, buyuk_anlik=None) -> tuple[int, list, list]:
     ham = json.loads(kayit_yolu.read_text(encoding="utf-8")) if kayit_yolu.exists() else {}
     kayit, goc = kayit_goc(ham, veri) if bellek is None else (bellek, False)
     # Kütüphane çağıran eski istemciler yalnız verdikleri haberleri işler.
@@ -1411,7 +1416,9 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
     # (YT_KLIP_* / IG_KLIP_*); onay/yükleme olmadıkça aday çıkmaz. Haber hesapları klip görmez.
     klip_yolu = pathlib.Path(klip_yolu) if klip_yolu else kayit_yolu.parent.parent / "data" / "klipler.json"
     klip_hatalari = []
-    buyuk = _buyuk_durum()
+    buyuk = buyuk_anlik                             # `_tek_gonderici`in tek okuması (F3-07)
+    if buyuk is None and not dry_run:
+        klip_hatalari.append("buyuk model anahtari okunamadi; gonderim bekliyor")
     klip_manifest = _klip_yukle(klip_yolu, klip_hatalari)
     # No live authority in the legacy scheduler (ana dal 5f1590a48d). Gerçek turda aday yalnız büyük hat açıkken çıkar;
     # o zaman da aşağıda yalnız okuyucunun YENI_NIYET verdiği klip gizli YouTube'a gider.
@@ -1453,7 +1460,8 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
         kaydet()
     if not dry_run:
         onceki = {k for k, r in kayit.items() if r.get('durum') == 'niyet'}
-        hatalar += uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu, engel, engel_yolu, cikti)
+        hatalar += uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu, engel, engel_yolu, cikti,
+                            buyuk=buyuk)
         manifest = vs.yukle(manifest_yolu)
         klip_manifest = _klip_yukle(klip_yolu, [] if klip_hatalari else hatalar)
     else:

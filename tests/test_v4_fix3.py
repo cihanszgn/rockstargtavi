@@ -382,3 +382,80 @@ for _name in dir(h._Uretim):
     if _name.startswith("test_") and _name not in DeadlineEvidence.__dict__:
         setattr(DeadlineEvidence, _name, None)
 
+
+class SwitchSnapshot(x._Gonderici):
+    """One switch reading per run: an unreadable switch holds clips only (F3-06); a flip cannot yield a big-mode
+    sender without the single-sender lock (F3-07)."""
+
+    def tur(self, seq, news=False):
+        import test_sosyal_yayinla as tsy
+        sy, calls, locks = x.sy, [], []
+
+        def durum(*a, **k):
+            calls.append(1)
+            return seq[min(len(calls) - 1, len(seq) - 1)]
+        orig = sy.bm_depo.kilit
+
+        def kilit(yol, *a, **k):
+            locks.append(str(yol))
+            return orig(yol, *a, **k)
+        with mock.patch.object(sy, "_buyuk_durum", durum), mock.patch.object(sy.bm_depo, "kilit", kilit):
+            if news:
+                r = sy.calistir(tsy.ayar(instagram=True), [tsy.haber()], kayit_yolu=self.kayit, manifest_yolu=self.manifest,
+                                tum=tsy.SIRLAR, ag=tsy.SahteAg(), dry_run=False, bugun=tsy.BUGUN, simdi=tsy.SIMDI,
+                                cikti=lambda *_: None)
+            else:
+                self.klip_yaz({"k4": self.oge()})
+                r = self.kos(x.OturumAg())
+        return r, len(calls), any(l.endswith(".gonderici.lock") for l in locks)
+
+    def test_unreadable_switch_still_sends_news_and_reports_the_clip_hold(self):
+        (sent, errors, _), reads, _ = self.tur([None], news=True)
+        self.assertEqual(sent, 1, errors)
+        self.assertIn("buyuk model anahtari okunamadi; gonderim bekliyor", errors)
+        self.assertEqual(sorted(self.kayitlar()), ["oyun-yama-1|tr|instagram|gorsel"])
+
+    def test_unreadable_switch_sends_no_clip(self):
+        (sent, errors, _), _, lock = self.tur([None])
+        self.assertEqual((sent, self.kayitlar().get(x.K)), (0, None), errors)
+        self.assertTrue(lock)                       # not a stable False: the single-sender lock is held
+
+    def test_switch_flip_during_a_run_never_yields_an_unlocked_big_mode_sender(self):
+        (_, errors, _), reads, lock = self.tur([False, True])
+        self.assertEqual(reads, 1)
+        self.assertEqual((lock, self.kayitlar().get(x.K)), (False, None), errors)
+
+    def test_steady_on_takes_the_lock_and_sends_privately(self):
+        (sent, errors, _), reads, lock = self.tur([True])
+        self.assertEqual((sent, lock, reads), (1, True, 1), errors)
+        self.assertEqual(self.kayitlar()[x.K]["durum"], "tamam")
+
+
+_disable_inherited(SwitchSnapshot, x._Gonderici)
+
+
+class SessionOpenFlip(x._Gonderici):
+    """HEYET-3 Astra R3C01: the gate after the upload session opens is the last one before any byte leaves."""
+
+    def flip_at_open(self, change):
+        self.klip_yaz({"k4": self.oge()})
+        ag = x.OturumAg()
+        ag.acilis_kancasi = change
+        sent, errors, _ = self.kos(ag)
+        return ag, sent, errors
+
+    def test_switch_off_while_the_session_opens_sends_no_byte(self):
+        ag, sent, errors = self.flip_at_open(lambda: self.anahtar(x.KAPALI))
+        self.assertEqual(len(ag.govdeler), 1)                       # the session did open
+        self.assertEqual((sent, sum(ag.oturumlar.values())), (0, 0), errors)
+        self.assertNotIn("youtube", self.k4())
+        self.assertFalse(self.k4()["buyuk"].get("sahipsiz_video"))        # nothing was uploaded, so nothing is orphaned
+
+    def test_approval_withdrawn_while_the_session_opens_sends_no_byte(self):
+        ag, sent, errors = self.flip_at_open(self.geri_cek)
+        self.assertEqual(len(ag.govdeler), 1)
+        self.assertEqual((sent, sum(ag.oturumlar.values())), (0, 0), errors)
+        self.assertNotIn("youtube", self.k4())
+
+
+_disable_inherited(SessionOpenFlip, x._Gonderici)
