@@ -466,6 +466,9 @@ def _yerel_ilerlet(depo, asil, yeni) -> None:
     import klip_manifest as km
     try:
         with km._kilit(depo / KLIP, 5):
+            # reset --keep still resets unrelated index entries. Defer catch-up with staged work.
+            if _git(depo, "diff", "--cached", "--name-only", "--no-renames", asil, "--"):
+                return
             if _git(depo, "rev-parse", "HEAD").strip() == asil:
                 _git(depo, "reset", "--quiet", "--keep", yeni)
     except Exception as e:                               # noqa: BLE001 - pushed; local catch-up is best effort

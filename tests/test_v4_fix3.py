@@ -210,6 +210,20 @@ class PanelTransport(z.AE10DefterNesil):
         self.assertNotIn("diger", self.ana(o)["ogeler"])
         self.assertEqual([c[0] for c in found], [("ogeler", "diger", "sure")])
 
+    def test_catchup_preserves_separate_index_and_disk_versions(self):
+        o, pc, _ = self.kur(ON)
+        self.local(pc, "k4", self.title("owner"))
+        self.remote(o, "diger", lambda e: ({**e, "sure": 44}, True))
+        p = pc / dg.DEFTER
+        p.write_bytes(b'{"staged":1}')
+        self.g(pc, "add", dg.DEFTER)
+        staged = self.g(pc, "show", ":" + dg.DEFTER)
+        p.write_bytes(b'{"unstaged":2}')
+        self.assertEqual(dg._ana_dala_gonder_buyuk(pc, panel=True), "")
+        self.assertEqual(self.g(pc, "show", ":" + dg.DEFTER), staged)
+        self.assertEqual(p.read_bytes(), b'{"unstaged":2}')
+        self.assertEqual(self.ana(o)["ogeler"]["k4"]["metin"]["baslik"], "owner")
+
     def test_unrelated_dirty_tracked_file_neither_blocks_nor_changes(self):
         o, pc, _ = self.kur(ON)
         self.local(pc, "k4", lambda e: ({**e, "beklet": True}, True))
