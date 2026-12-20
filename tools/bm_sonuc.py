@@ -232,7 +232,7 @@ def _gecerli(veri) -> bool:
     return True
 
 
-def _islem(veri_dizin, fn, simdi=None):
+def _islem(veri_dizin, fn, simdi=None, *, kilitli=False):
     """Kilit altında `fn(veri, an) -> (yaz_mi, sonuc)`; saat de kilit altında okunur.
 
     Depo bozuk/kilitlenemez/yazılamazsa ya da tanığıyla (`denemeler-iz.json`: son iki yazımın SHA-256'sı, depodan
@@ -241,7 +241,7 @@ def _islem(veri_dizin, fn, simdi=None):
     yol = _yol(veri_dizin)
     iz_yol = yol.with_name(IZ_AD)
     try:
-        with bm_depo.kilit(bm_depo.kilit_yolu(yol), KILIT_BEKLE_SN):
+        with (contextlib.nullcontext() if kilitli else bm_depo.kilit(bm_depo.kilit_yolu(yol), KILIT_BEKLE_SN)):
             try:
                 iz = bm_depo.oku_sikica(iz_yol)[0]
             except bm_depo.DepoYok:
@@ -297,9 +297,9 @@ def ilk_tanik(veri_dizin, *, kuru=False) -> bool:
         raise DepoKapali("kilit_mesgul") from None
 
 
-def oku(veri_dizin) -> dict:
+def oku(veri_dizin, *, _kilitli=False) -> dict:
     """Deponun doğrulanmış kopyası (salt okuma); kapalıysa `DepoKapali`."""
-    return _islem(veri_dizin, lambda veri, an: (False, veri))
+    return _islem(veri_dizin, lambda veri, an: (False, veri), kilitli=_kilitli)
 
 
 def _bekleme_sn(sayi: int) -> int:

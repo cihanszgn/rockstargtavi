@@ -945,7 +945,7 @@ def _ozetler(x, kume: set) -> set:
     return kume
 
 
-def _referanslar(ort: Ortam, manifest) -> tuple[set | None, str | None]:
+def _referanslar(ort: Ortam, manifest, *, deneme_kilitli=False) -> tuple[set | None, str | None]:
     """Silinmeyecek özetler: bağlantıyla yayınlanmamış ve geri çekilmemiş her kaydın andığı her özet, her bekleme
     satırı ve bu kliplerin deneme kayıtları. Okuma hatası ya da kayıtsız manifest = kanıt yok (`None`, neden)."""
     try:
@@ -957,7 +957,10 @@ def _referanslar(ort: Ortam, manifest) -> tuple[set | None, str | None]:
     ogeler = disk.get("ogeler")
     if not isinstance(ogeler, dict) or not ogeler:
         return None, "manifest_bos"
-    haric = {c for c, e in ogeler.items() if isinstance(e, dict) and (e.get("youtube") or e.get("otomatik_red") is True)}
+    def yayinlandi(e):
+        nesil = (e.get("onay") or {}).get("nesil", 1)
+        return bool(e.get("youtube")) and (e.get("buyuk") or {}).get("baglanti_nesil", 1) == nesil
+    haric = {c for c, e in ogeler.items() if isinstance(e, dict) and (yayinlandi(e) or e.get("otomatik_red") is True)}
     ref = _ozetler([e for c, e in ogeler.items() if c not in haric], set())
     try:
         _ozetler(bm_depo.oku_sikica(_liste_yol(ort))[0], ref)
@@ -966,7 +969,8 @@ def _referanslar(ort: Ortam, manifest) -> tuple[set | None, str | None]:
     except bm_depo.DepoBozuk:
         return None, "bekleyen_listesi_okunamadi"
     try:
-        ref |= {a.split("|")[1] for a in bs.oku(ort.veri_dizin)["kayitlar"] if a.split("|")[0] not in haric}
+        ref |= {a.split("|")[1] for a, k in bs.oku(ort.veri_dizin, _kilitli=deneme_kilitli)["kayitlar"].items()
+                if a.split("|")[0] not in haric or k.get("talep") is not None}
     except (bs.DepoKapali, bm_depo.DepoBozuk, bm_depo.KilitAlinamadi, OSError):
         return None, "deneme_deposu_kapali"
     return ref, None
@@ -981,8 +985,10 @@ def temizlik(ort: Ortam, manifest=None) -> dict:
     kanıtlanamıyorsa hiçbir şey silinmez; son rapor günlük özet için saklanır ("temizlik atlandı: <neden>")."""
     try:
         with km._kilit(ort.manifest_yol):      # v4 B02: referans toplama silmenin sonuna kadar yazıcılara kapalı
-            ref, neden = _referanslar(ort, manifest)
-            r = ba.temizle(ref, simdi=ort.simdi, kok=ort.anlik_kok)
+            with bm_depo.kilit(bm_depo.kilit_yolu(_liste_yol(ort)), bs.KILIT_BEKLE_SN):
+                with bm_depo.kilit(bm_depo.kilit_yolu(bs._yol(ort.veri_dizin)), bs.KILIT_BEKLE_SN):
+                    ref, neden = _referanslar(ort, manifest, deneme_kilitli=True)
+                    r = ba.temizle(ref, simdi=ort.simdi, kok=ort.anlik_kok)
     except bm_depo.KilitAlinamadi:
         ref, neden = None, "manifest_kilidi"
         r = ba.temizle(None, simdi=ort.simdi, kok=ort.anlik_kok)

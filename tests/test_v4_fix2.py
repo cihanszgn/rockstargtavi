@@ -5,6 +5,7 @@ import test_v4_duz as z
 import test_v4_h as h
 import test_v4_xm as x
 import json
+import contextlib
 
 bs, bh = z.bs_, z.kbh_
 
@@ -188,3 +189,33 @@ class Sender(x._Gonderici):
         self.assertEqual(self.kayitlar()[x.K]["sahipsiz_kaydi"]["url"], "https://www.youtube.com/shorts/YT9")
         self.kos(ag)
         self.assertIn("YT9", json.dumps(self.k4()["buyuk"]["sahipsiz_video"]))
+
+
+class Cleanup(h.Temizlik):
+    def test_cleanup_fences_all_reference_writers_through_deletion(self):
+        sha = self.girdi("old")
+        self.yaz({"id1": {"tur": "klip"}})
+        original = h.ba.temizle
+        observed = []
+        def inspect(*args, **kwargs):
+            for path in (h.kbh._liste_yol(self.ort(h.GEC)), h.bs._yol(self.vd)):
+                try:
+                    with h.kbh.bm_depo.kilit(h.kbh.bm_depo.kilit_yolu(path), 0.01):
+                        observed.append(False)
+                except h.kbh.bm_depo.KilitAlinamadi:
+                    observed.append(True)
+            return original(*args, **kwargs)
+        with mock.patch.object(h.ba, "temizle", inspect):
+            self.temizle()
+        self.assertEqual(observed, [True, True])
+
+    def test_old_generation_link_does_not_hide_current_generation_reference(self):
+        sha = self.girdi("old")
+        self.yaz({"id1": {"tur": "klip", "youtube": "https://youtu.be/old",
+                          "buyuk": {"baglanti_nesil": 1}, "onay": {"nesil": 2, "medya_sha256": sha}}})
+        self.temizle()
+        self.assertTrue(self.var(sha))
+
+for _name in dir(h.Temizlik):
+    if _name.startswith("test_") and _name not in Cleanup.__dict__:
+        setattr(Cleanup, _name, None)
