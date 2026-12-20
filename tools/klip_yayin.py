@@ -66,6 +66,18 @@ class Hata(Exception):
     pass
 
 
+class TeslimEdilemedi(Hata):
+    """Big mode: the manifest commit could not reach main; it stays local."""
+
+
+class ManifestCakismasi(Hata):
+    """Big mode: the push happened, but main had a newer value for some leaves the local commit changed."""
+
+    def __init__(self, metin: str, degisti: bool):
+        super().__init__(metin)
+        self.degisti = degisti
+
+
 # ---------------------------------------------------------------- yollar ve ayar
 def manifest_yolu(arg: str | None = None) -> pathlib.Path:
     return pathlib.Path(arg or os.environ.get("KLIP_MANIFEST") or ks.MANIFEST_YOLU)
@@ -2204,9 +2216,15 @@ def manifesti_gonder(yol: pathlib.Path, mesaj: str) -> bool:
             raise Hata(f"git commit başarısız: {ky_l._son_satirlar(r)}")
     import defter_gonder
     if defter_gonder._buyuk_tasiyici(KOK):
-        hata = defter_gonder._ana_dala_gonder_buyuk(KOK, panel=True)
+        dusen: list = []
+        hata = defter_gonder._ana_dala_gonder_buyuk(KOK, panel=True, cakisan=dusen)
         if hata:
-            raise Hata(f"manifest g?nderilemedi, commit yerelde duruyor: {hata}")
+            raise TeslimEdilemedi(f"manifest gönderilemedi, commit yerelde duruyor: {hata}")
+        if dusen:
+            alanlar = ", ".join(".".join(map(str, p[1:])) for p, _yerel, _ana in dusen)
+            raise ManifestCakismasi(f"manifest gönderildi, ama GitHub'da daha yeni bir değer olduğu için şu alanlardaki "
+                                    f"değişikliğin uygulanmadı: {alanlar} (eski hâli git'te refs/klip-cakisma/ altında)",
+                                    degisti)
         return degisti
     r = _git("pull", "--rebase", "--autostash")
     if r.returncode != 0:
@@ -2571,7 +2589,12 @@ def komut_otomatik_gizli(args) -> int:
     tur_basi = None
     tur_satirlari: list[str] = []
     try:
-        if manifesti_gonder(yol, f"klipler: {len(hazir) or len(secilen)} klip otomatik onaylandı (gizli yükleme)"):
+        try:
+            gonderildi = manifesti_gonder(yol, f"klipler: {len(hazir) or len(secilen)} klip otomatik onaylandı (gizli yükleme)")
+        except ManifestCakismasi as e:
+            print(f"UYARI: {e}")
+            gonderildi = e.degisti
+        if gonderildi:
             print("klipler.json commit edildi ve GitHub'a gönderildi")
         if hazir:
             tur_basi = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")

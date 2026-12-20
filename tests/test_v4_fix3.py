@@ -111,3 +111,151 @@ class Reconcile(z.AE10DefterNesil):
 
 
 _disable_inherited(Reconcile, z.AE10DefterNesil)
+
+
+class PanelTransport(z.AE10DefterNesil):
+    """Big-mode panel push: a same-leaf conflict is resolved once (safety fields win, otherwise main wins and the
+    local edit is reported and kept on a ref), never retried, never left in the branch; an unrelated dirty tracked
+    file in the owner's checkout neither blocks the push nor gets touched."""
+
+    def setUp(self):
+        super().setUp()
+        self.slept = []
+        p = mock.patch.object(dg, "BEKLEMELER", (5, 10, 20, 30, 45)); p.start(); self.addCleanup(p.stop)
+        p = mock.patch.object(dg.time, "sleep", self.slept.append); p.start(); self.addCleanup(p.stop)
+
+    def local(self, pc, oid, fn, msg="panel"):
+        km.guncelle(oid, fn, yol=pc / dg.KLIP)
+        self.g(pc, "add", dg.KLIP); self.g(pc, "commit", "-qm", msg)
+
+    def remote(self, o, oid, fn):
+        d = self.tmp / f"r{len(list(self.tmp.iterdir()))}"
+        _sp.run(["git", "-c", "core.autocrlf=false", "clone", "-q", o.as_uri(), str(d)], check=True, capture_output=True)
+        for k, v in (("core.autocrlf", "false"), ("user.name", "c"), ("user.email", "c@x"), ("commit.gpgsign", "false")):
+            self.g(d, "config", k, v)
+        km.guncelle(oid, fn, yol=d / dg.KLIP)
+        self.g(d, "add", dg.KLIP); self.g(d, "commit", "-qm", "remote"); self.g(d, "push", "-q", "origin", "main")
+
+    @staticmethod
+    def title(t):
+        return lambda e: ({**e, "metin": {**(e.get("metin") or {}), "baslik": t}}, True)
+
+    def ahead(self, pc):
+        self.g(pc, "fetch", "-q", "origin", "main")
+        return int(self.g(pc, "rev-list", "--count", "FETCH_HEAD..HEAD"))
+
+    def test_same_leaf_conflict_keeps_main_value_without_retry_and_keeps_local_edit_recoverable(self):
+        o, pc, _ = self.kur(ON)
+        self.local(pc, "k4", self.title("PC title"))
+        original = self.g(pc, "rev-parse", "HEAD")
+        self.remote(o, "k4", self.title("Other title"))
+        found = []
+        self.assertEqual(dg._ana_dala_gonder_buyuk(pc, panel=True, cakisan=found), "")
+        self.assertEqual(self.slept, [])
+        self.assertEqual(self.ana(o)["ogeler"]["k4"]["metin"]["baslik"], "Other title")
+        self.assertEqual([c[0] for c in found], [("ogeler", "k4", "metin", "baslik")])
+        self.assertEqual(self.ahead(pc), 0)                       # nothing conflicting is left in the branch
+        kept = self.g(pc, "for-each-ref", "--format=%(objectname)", "refs/klip-cakisma/")
+        self.assertEqual(kept.split(), [original])                # the owner's edit stays recoverable
+        self.assertIn("PC title", self.g(pc, "show", original + ":" + dg.KLIP))
+
+    def test_later_unrelated_hold_reaches_main_after_a_conflict(self):
+        o, pc, _ = self.kur(ON)
+        self.local(pc, "k4", self.title("PC title"))
+        self.remote(o, "k4", self.title("Other title"))
+        dg._ana_dala_gonder_buyuk(pc, panel=True)
+        self.local(pc, "diger", lambda e: ({**e, "beklet": True}, True))
+        self.assertEqual(dg._ana_dala_gonder_buyuk(pc, panel=True), "")
+        self.assertIs(self.ana(o)["ogeler"]["diger"].get("beklet"), True)
+        self.assertEqual(self.slept, [])
+
+    def test_approval_withdrawal_and_hold_win_over_a_concurrent_remote_edit(self):
+        o, pc, _ = self.kur(ON)
+        def drop(e):
+            e = dict(e); e.pop("onay"); return e, True            # klip_yayin.onayi_dusur
+        self.local(pc, "k4", drop)
+        self.local(pc, "diger", lambda e: ({**e, "beklet": True}, True))
+        self.remote(o, "k4", lambda e: ({**e, "onay": {**e["onay"], "ozet": "remote"}}, True))
+        self.remote(o, "diger", lambda e: ({**e, "beklet": False}, True))
+        found = []
+        self.assertEqual(dg._ana_dala_gonder_buyuk(pc, panel=True, cakisan=found), "")
+        main = self.ana(o)["ogeler"]
+        self.assertNotIn("onay", main["k4"])
+        self.assertIs(main["diger"]["beklet"], True)
+        self.assertEqual(found, [])                               # the local safety edit was not dropped
+
+    def test_withdrawal_after_an_earlier_conflict_reaches_main(self):
+        o, pc, _ = self.kur(ON)
+        self.local(pc, "diger", self.title("PC title"))
+        self.remote(o, "diger", self.title("Other title"))
+        dg._ana_dala_gonder_buyuk(pc, panel=True)
+        def drop(e):
+            e = dict(e); e.pop("onay"); return e, True
+        self.local(pc, "k4", drop)
+        self.assertEqual(dg._ana_dala_gonder_buyuk(pc, panel=True), "")
+        self.assertNotIn("onay", self.ana(o)["ogeler"]["k4"])
+
+    def test_remote_removed_item_is_not_recreated_by_a_local_leaf_edit(self):
+        o, pc, _ = self.kur(ON)
+        self.local(pc, "diger", lambda e: ({**e, "sure": 55.0}, True))
+        d = self.tmp / "rm"
+        _sp.run(["git", "-c", "core.autocrlf=false", "clone", "-q", o.as_uri(), str(d)], check=True, capture_output=True)
+        for k, v in (("core.autocrlf", "false"), ("user.name", "c"), ("user.email", "c@x"), ("commit.gpgsign", "false")):
+            self.g(d, "config", k, v)
+        m = km.oku(d / dg.KLIP); del m["ogeler"]["diger"]; m["rev"] += 1; km._yaz(d / dg.KLIP, m)
+        self.g(d, "commit", "-qam", "remove"); self.g(d, "push", "-q", "origin", "main")
+        found = []
+        self.assertEqual(dg._ana_dala_gonder_buyuk(pc, panel=True, cakisan=found), "")
+        self.assertNotIn("diger", self.ana(o)["ogeler"])
+        self.assertEqual([c[0] for c in found], [("ogeler", "diger", "sure")])
+
+    def test_unrelated_dirty_tracked_file_neither_blocks_nor_changes(self):
+        o, pc, _ = self.kur(ON)
+        self.local(pc, "k4", lambda e: ({**e, "beklet": True}, True))
+        self.remote(o, "diger", lambda e: ({**e, "sure": 44.0}, True))
+        dirty = pc / "sosyal/gonderilenler.json"
+        dirty.write_bytes(b'{"x": 1}\n')
+        self.assertEqual(dg._ana_dala_gonder_buyuk(pc, panel=True), "")
+        main = self.ana(o)["ogeler"]
+        self.assertIs(main["k4"]["beklet"], True)
+        self.assertEqual(main["diger"]["sure"], 44.0)
+        self.assertEqual(dirty.read_bytes(), b'{"x": 1}\n')     # the owner's uncommitted edit is untouched
+        self.assertEqual(self.ahead(pc), 0)
+        self.assertEqual(km.oku(pc / dg.KLIP)["ogeler"]["diger"]["sure"], 44.0)   # checkout caught up with main
+        self.assertEqual(self.g(pc, "worktree", "list", "--porcelain").count("worktree "), 1)
+
+    def test_manifesti_gonder_reports_a_dropped_owner_edit(self):
+        import klip_yayin as ky
+        o, pc, _ = self.kur(ON)
+        km.guncelle("k4", self.title("PC title"), yol=pc / dg.KLIP)
+        self.remote(o, "k4", self.title("Other title"))
+        with mock.patch.object(ky, "KOK", pc), self.assertRaises(ky.ManifestCakismasi) as ctx:
+            ky.manifesti_gonder(pc / dg.KLIP, "owner title")
+        self.assertIn("baslik", str(ctx.exception))
+        self.assertTrue(ctx.exception.degisti)
+        self.assertEqual(self.ana(o)["ogeler"]["k4"]["metin"]["baslik"], "Other title")
+
+    def test_failed_big_mode_delivery_is_named_and_readable(self):
+        import klip_yayin as ky
+        o, pc, _ = self.kur(ON)
+        km.guncelle("k4", lambda e: ({**e, "beklet": True}, True), yol=pc / dg.KLIP)
+        with mock.patch.object(ky, "KOK", pc), mock.patch.object(dg, "_ana_dala_gonder_buyuk", lambda *a, **k: "net down"), \
+                self.assertRaises(ky.TeslimEdilemedi) as ctx:
+            ky.manifesti_gonder(pc / dg.KLIP, "hold")
+        self.assertIn("manifest gönderilemedi", str(ctx.exception))
+        self.assertNotIn("?", str(ctx.exception).split(":")[0])
+
+    def test_undelivered_withdrawal_is_reported_to_the_panel(self):
+        import klip_yayin as ky
+        import panel_ajan as pa
+        o, pc, _ = self.kur(ON)
+        def fail(*a, **k):
+            raise ky.TeslimEdilemedi("manifest gönderilemedi, commit yerelde duruyor: net down")
+        with mock.patch.object(ky, "manifest_yolu", lambda _y: pc / dg.KLIP), mock.patch.object(ky, "manifesti_gonder", fail), \
+                mock.patch.object(pa, "gunluk", lambda m: None), self.assertRaises(pa.Kalici) as ctx:
+            pa.Ajan._onay_dusur(None, "k4", "metin değişti")
+        self.assertIn("GitHub", str(ctx.exception))
+        self.assertNotIn("onay", km.oku(pc / dg.KLIP)["ogeler"]["k4"])   # the local withdrawal itself is kept
+
+
+_disable_inherited(PanelTransport, z.AE10DefterNesil)

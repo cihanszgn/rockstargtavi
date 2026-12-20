@@ -372,86 +372,149 @@ def _alan_degisiklikleri(taban, bizim):
     return out
 
 
-def _alanlari_uygula(yol, delta):
+def _guvenlik_alani(path, after) -> bool:
+    """Leaves whose local value always wins a conflict: an approval withdrawal and a hold (nothing uploads by mistake)."""
+    return len(path) == 3 and ((path[2] == "onay" and after is _YOK) or (path[2] == "beklet" and after is not _YOK and bool(after)))
+
+
+def _alanlari_uygula(yol, delta) -> list:
+    """Leaf compare-and-swap of the panel edits onto the fresh main manifest. A leaf main changed meanwhile is a
+    conflict decided once, never retried: a safety leaf (`_guvenlik_alani`) keeps the local value, any other leaf keeps
+    main's value and is returned as `(path, local value, main value)`. A parent main removed is never recreated
+    (`_alan_degisiklikleri` only descends where both sides were objects, so a missing parent means main removed it)."""
     import copy
     import klip_manifest as km
+    dusen = []
     with km._kilit(yol):
         m = km.oku(yol)
+        degisti = False
         for path, before, after in delta:
             obj = m
             for k in path[:-1]:
-                if k not in obj:
-                    obj[k] = {}
-                if not isinstance(obj[k], dict):
-                    raise GitHatasi(f"panel field conflict: {path}")
+                if not isinstance(obj.get(k), dict):
+                    obj = None
+                    break
                 obj = obj[k]
-            now = obj.get(path[-1], _YOK)
-            if now != before and now != after:
-                raise GitHatasi(f"panel field conflict: {path}")
+            now = obj.get(path[-1], _YOK) if obj is not None else _YOK
+            if now == after:
+                continue
+            if obj is None or (now != before and not _guvenlik_alani(path, after)):
+                dusen.append((path, after, now))
+                continue
             if after is _YOK:
                 obj.pop(path[-1], None)
             else:
                 obj[path[-1]] = copy.deepcopy(after)
-        if delta:
+            degisti = True
+        if degisti:
             m["rev"] = m.get("rev", 0) + 1
             km._yaz(Path(yol), m)
+    return dusen
 
 
-def _ana_dala_gonder_buyuk(depo, *, panel=False) -> str:
-    """Manifest metin birleştirmesine güvenmez: yerel commit'ler klipler.json taban hâlinde tek commit'e indirilir, taze
-    ana dalın üstüne alınır, bu kopyanın bağlantıları kilit içinde nesil denetimiyle yeniden yazılır, zorlamasız itilir."""
-    son, degisiklik, alanlar = "", None, []
-    try:
-        if _git(depo, "status", "--porcelain", "--untracked-files=no").strip():
-            return "tracked working tree changes must be committed before transport"
-        asil = _git(depo, "rev-parse", "HEAD").strip()
-    except (GitHatasi, subprocess.TimeoutExpired) as e:
-        return str(e)
+def _tasi(wt, asil, panel):
+    """The transport proper, run in a private worktree. -> (error, pushed commit, dropped panel leaves)."""
+    son, degisiklik, alanlar, dusen = "", None, [], []
     for n in range(len(BEKLEMELER) + 1):
         try:
-            _git(depo, "reset", "--hard", asil)
-            _git(depo, "fetch", "--quiet", UZAK, DAL)
-            taban = _git(depo, "merge-base", "HEAD", "FETCH_HEAD").strip()
+            _git(wt, "reset", "--hard", asil)
+            _git(wt, "fetch", "--quiet", UZAK, DAL)
+            taban = _git(wt, "merge-base", "HEAD", "FETCH_HEAD").strip()
             if degisiklik is None:
-                once, sonra = _manifest_goster(depo, taban), _manifest_goster(depo, "HEAD")
+                once, sonra = _manifest_goster(wt, taban), _manifest_goster(wt, "HEAD")
                 degisiklik = _klip_degisiklikleri(once, sonra)
                 alanlar = _alan_degisiklikleri(once, sonra) if panel else []
-            if _git(depo, "rev-parse", "FETCH_HEAD").strip() != taban:
-                if _git(depo, "diff", "--name-only", taban, "HEAD", "--", KLIP).strip():
-                    mesaj = _git(depo, "log", "-1", "--format=%B", "HEAD").strip() or "sosyal: gönderi kaydı"
-                    _git(depo, "reset", "--soft", taban)
-                    _git(depo, "checkout", taban, "--", KLIP)
-                    _git(depo, "commit", "--quiet", "--allow-empty", "-m", mesaj)
+            dusen = []
+            if _git(wt, "rev-parse", "FETCH_HEAD").strip() != taban:
+                if _git(wt, "diff", "--name-only", taban, "HEAD", "--", KLIP).strip():
+                    mesaj = _git(wt, "log", "-1", "--format=%B", "HEAD").strip() or "sosyal: gönderi kaydı"
+                    _git(wt, "reset", "--soft", taban)
+                    _git(wt, "checkout", taban, "--", KLIP)
+                    _git(wt, "commit", "--quiet", "--allow-empty", "-m", mesaj)
                 try:
-                    _git(depo, "rebase", "--quiet", "FETCH_HEAD")
+                    _git(wt, "rebase", "--quiet", "FETCH_HEAD")
                 except (GitHatasi, subprocess.TimeoutExpired):
                     try:
-                        _git(depo, "rebase", "--abort")
+                        _git(wt, "rebase", "--abort")
                     except (GitHatasi, subprocess.TimeoutExpired):
                         pass
                     raise
                 if degisiklik or alanlar:
-                    _alanlari_uygula(depo / KLIP, alanlar)
-                    _yeniden_uygula(depo / KLIP, degisiklik)
-                    _git(depo, "add", "--", KLIP)
-                    _git(depo, "commit", "--quiet", "--amend", "--no-edit", "--allow-empty")
-            _degisiklik_dogrula(_manifest_goster(depo, "HEAD"), degisiklik)
-            _git(depo, "push", "--quiet", UZAK, f"HEAD:refs/heads/{DAL}")
-            return ""
+                    dusen = _alanlari_uygula(wt / KLIP, alanlar)
+                    _yeniden_uygula(wt / KLIP, degisiklik)
+                    _git(wt, "add", "--", KLIP)
+                    _git(wt, "commit", "--quiet", "--amend", "--no-edit", "--allow-empty")
+            _degisiklik_dogrula(_manifest_goster(wt, "HEAD"), degisiklik)
+            _git(wt, "push", "--quiet", UZAK, f"HEAD:refs/heads/{DAL}")
+            return "", _git(wt, "rev-parse", "HEAD").strip(), dusen
         except (GitHatasi, subprocess.TimeoutExpired) as e:
             son = str(e)
             try:
-                _git(depo, "rebase", "--abort")
+                _git(wt, "rebase", "--abort")
             except (GitHatasi, subprocess.TimeoutExpired):
                 pass
-            try:
-                _git(depo, "reset", "--hard", asil)
-            except (GitHatasi, subprocess.TimeoutExpired) as restore:
-                return f"{son} | original commit restore failed: {restore}"
             print(f"gönderim denemesi {n + 1} başarısız: {son}", flush=True)
             if n < len(BEKLEMELER):
                 time.sleep(BEKLEMELER[n])
-    return son or "bilinmeyen hata"
+    return son or "bilinmeyen hata", None, []
+
+
+def _yerel_ilerlet(depo, asil, yeni) -> None:
+    """Moves the caller's checkout to the pushed commit like the old `pull --rebase` did, keeping unrelated
+    uncommitted edits (`reset --keep` refuses rather than overwrite one). Skipped when HEAD moved meanwhile or the
+    manifest lock is busy: the push already happened, the next transport re-applies idempotently."""
+    import klip_manifest as km
+    try:
+        with km._kilit(depo / KLIP, 5):
+            if _git(depo, "rev-parse", "HEAD").strip() == asil:
+                _git(depo, "reset", "--quiet", "--keep", yeni)
+    except Exception as e:                               # noqa: BLE001 - pushed; local catch-up is best effort
+        print(f"gönderildi; yerel kopya ana dala ilerletilemedi (sonraki gönderim düzeltir): {e}", flush=True)
+
+
+def _ana_dala_gonder_buyuk(depo, *, panel=False, cakisan=None) -> str:
+    """Manifest metin birleştirmesine güvenmez: yerel commit'ler klipler.json taban hâlinde tek commit'e indirilir, taze
+    ana dalın üstüne alınır, bu kopyanın bağlantıları kilit içinde nesil denetimiyle yeniden yazılır, zorlamasız itilir.
+    All of it happens in a private temporary worktree, so the caller's checkout (the owner's PC, with unrelated
+    uncommitted edits) is never reset; after the push the checkout is moved forward with `reset --keep`. A panel leaf
+    conflict is decided once (`_alanlari_uygula`); dropped local leaves go to `cakisan` and the original commit is kept
+    on `refs/klip-cakisma/<sha>`."""
+    import shutil
+    depo = Path(depo)
+    try:
+        asil = _git(depo, "rev-parse", "HEAD").strip()
+    except (GitHatasi, subprocess.TimeoutExpired) as e:
+        return str(e)
+    td = Path(tempfile.mkdtemp(prefix="klip-tasima-"))
+    wt = td / "w"
+    try:
+        try:
+            _git(depo, "worktree", "add", "--quiet", "--detach", str(wt), asil)
+        except (GitHatasi, subprocess.TimeoutExpired) as e:
+            return str(e)
+        try:
+            son, yeni, dusen = _tasi(wt, asil, panel)
+        finally:
+            for arg in (("worktree", "remove", "--force", str(wt)), ("worktree", "prune")):
+                try:
+                    _git(depo, *arg)
+                except (GitHatasi, subprocess.TimeoutExpired):
+                    pass
+    finally:
+        shutil.rmtree(td, ignore_errors=True)
+    if son:
+        return son
+    if dusen:
+        try:
+            _git(depo, "update-ref", f"refs/klip-cakisma/{asil}", asil)
+        except (GitHatasi, subprocess.TimeoutExpired) as e:
+            print(f"çakışan yerel commit için ref yazılamadı ({asil}): {e}", flush=True)
+        print("panel alan çakışması, ana daldaki değer korundu: "
+              + ", ".join(".".join(map(str, p[1:])) for p, _a, _n in dusen) + f" (yerel commit {asil})", flush=True)
+        if cakisan is not None:
+            cakisan.extend(dusen)
+    _yerel_ilerlet(depo, asil, yeni)
+    return ""
 
 
 def gonder(depo, tur_kimligi: str) -> int:

@@ -1053,6 +1053,12 @@ class Ajan:
         ks.kaydet(manifest, yol)
         try:
             ky.manifesti_gonder(yol, f"klipler: {kimlik} onayı düştü ({neden}, içerik paneli)")
+        except ky.ManifestCakismasi as e:                 # big mode: the withdrawal itself always wins and was sent
+            gunluk(f"onay düşüşü gönderildi; başka alanda çakışma: {e}")
+        except ky.TeslimEdilemedi as e:                   # big mode: say it, CI would still see the clip approved
+            gunluk(f"onay düşüşü GitHub'a gönderilemedi: {e}")
+            raise Kalici("Onay bu bilgisayarda düştü ama GitHub'a gönderilemedi; GitHub'da klip hâlâ onaylı görünüyor. "
+                         f"Sonraki panel kaydı bunu da göndermeyi dener. Ayrıntı: {e}") from None
         except ky.Hata as e:
             gunluk(f"onay düşüşü GitHub'a gönderilemedi (yerelde duruyor, sonraki gönderimle gider): {e}")
         return True
