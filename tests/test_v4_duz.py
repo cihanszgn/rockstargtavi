@@ -215,3 +215,54 @@ class B04OtomatikOnayKritikBolge(h._Uretim):
 
 for _ad in [n for n in dir(h._Uretim) if n.startswith("test_")]:
     setattr(B04OtomatikOnayKritikBolge, _ad, None)
+
+
+class B05SonGunKaybi(h._Uretim):
+    """E3/O1/O5: değerlendirilmiş klibin son günü kaybolur ya da bozulursa ilk görülme sayılmaz; süre yenilenmez."""
+
+    def _son_gun_yap(self, deger, liste=True):
+        self.olumlu()
+        self.assertEqual(self.dsinif(), "ONAY_GEREK")
+        self.assertEqual(self.dsinif(h.SON + 60), "SURESI_DOLDU")
+
+        def fn(o):
+            if deger is None:
+                o["buyuk"].pop("oto_son_epoch")
+            else:
+                o["buyuk"]["oto_son_epoch"] = deger
+            return o, None
+        km.guncelle("klip-1", fn, yol=self.myol)
+        if not liste:
+            h.kbh._liste_yol(self.ort()).unlink()
+
+    def _bekler(self, t):
+        self.assertEqual(self.dsinif(t), "SURESI_DOLDU")
+        self.assertIsNot(self.onayla(False, t).durum, h.bs.Durum.TAMAM)
+        self.assertNotIn("onay", self.disk())
+        self.assertNotIn("oto_son_epoch", self.disk()["buyuk"])     # süre kendiliğinden yeniden yazılmaz
+
+    def test_silinen_son_gun_listedeki_en_erken_kanitla_bekler(self):
+        self._son_gun_yap(None)
+        self._bekler(h.SON + 60)
+
+    def test_silinen_son_gun_ve_kayip_liste_klibi_bekletir(self):
+        self._son_gun_yap(None, liste=False)
+        self._bekler(h.T0 + 60)
+
+    def test_bozuk_son_gun_bekletir(self):
+        for bozuk in ("3 gun", True, [h.SON]):
+            with self.subTest(bozuk=bozuk):
+                self.setUp()
+                self._son_gun_yap(bozuk)
+                self.assertEqual(self.dsinif(h.SON + 60), "SURESI_DOLDU")
+                self.assertIsNot(self.onayla(False, h.SON + 60).durum, h.bs.Durum.TAMAM)
+                self.assertNotIn("onay", self.disk())
+
+    def test_geri_yazilan_son_gun_gecerlidir(self):
+        self._son_gun_yap(None)
+        km.guncelle("klip-1", lambda o: ({**o, "buyuk": {**o["buyuk"], "oto_son_epoch": h.SON}}, None), yol=self.myol)
+        self.assertEqual((self.dsinif(), self.dsinif(h.SON + 60)), ("ONAY_GEREK", "SURESI_DOLDU"))
+
+
+for _ad in [n for n in dir(h._Uretim) if n.startswith("test_")]:
+    setattr(B05SonGunKaybi, _ad, None)

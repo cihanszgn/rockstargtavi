@@ -403,11 +403,25 @@ def _muhurle(e: dict) -> None:
     onay["muhur"] = ko.onay_muhru(e)
 
 
+def _kayip_son_gun(o, ort: Ortam) -> float:
+    """B05: değerlendirilmiş kaydın son günü kayıp/bozuk: ilk görülme sayılmaz, yazılmaz. Bekleme listesindeki en
+    erken kanıtlı son gün; kanıt yoksa 0 (süresi dolmuş: yalnız sahibin elle onayı taşır)."""
+    r = bekleyenler(ort).get(o["id"])
+    r = r if isinstance(r, dict) else {}
+    aday = [r["bitis_epoch"]] if _sayi(r.get("bitis_epoch")) else []
+    if _sayi(r.get("ilk_epoch")):
+        aday.append(r["ilk_epoch"] + _kuyruk_gun(ort) * GUN_SN)
+    return min(aday, default=0.0)
+
+
 def _son_gun(o, kayit, ort: Ortam, manifest) -> float:
     """E3: `buyuk.oto_son_epoch` ilk büyük mod değerlendirmesinde bir kez yazılır; burada asla yenilenmez."""
-    son = ((kayit or {}).get("buyuk") or {}).get("oto_son_epoch")
+    b = (kayit or {}).get("buyuk")
+    son = b.get("oto_son_epoch") if isinstance(b, dict) else None
     if _sayi(son):
         return son
+    if "buyuk" in (kayit or {}):
+        return _kayip_son_gun(o, ort)
     yeni = ort.simdi + _kuyruk_gun(ort) * GUN_SN
 
     def fn(e):
@@ -415,6 +429,8 @@ def _son_gun(o, kayit, ort: Ortam, manifest) -> float:
         b = e.get("buyuk") if isinstance(e.get("buyuk"), dict) else {}
         if _sayi(b.get("oto_son_epoch")):
             return None, b["oto_son_epoch"]
+        if "buyuk" in e:
+            return None, _kayip_son_gun(o, ort)
         e["buyuk"] = {**b, "oto_son_epoch": yeni}
         return e, yeni
     return _manifest_yaz(ort, o["id"], fn, manifest)
