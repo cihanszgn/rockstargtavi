@@ -10,11 +10,6 @@ import os
 import tempfile
 from pathlib import Path
 
-# Every local Git fixture and mutation copy stays on the authorized volume.
-_FIXTURE_ROOT = Path(r"D:\Cihan.Ai-tasinan\fix2\fixtures")
-_FIXTURE_ROOT.mkdir(parents=True, exist_ok=True)
-tempfile.tempdir = str(_FIXTURE_ROOT)
-
 bs, bh = z.bs_, z.kbh_
 
 
@@ -107,6 +102,21 @@ for _name in dir(h._Uretim):
 
 
 class Sender(x._Gonderici):
+    def test_durable_claim_precedes_return_to_sender(self):
+        record = {"id": "k4", "durum": "niyet", "onay_nesil": 1}
+        self.assertTrue(x.sy._sahiplen(self.kayit, {}, [x.K], record))
+        self.assertEqual(self.kayitlar().get(x.K), record)
+
+    def test_durable_claim_precedes_first_network_byte(self):
+        self.klip_yaz({"k4": self.oge()})
+        ag = x.OturumAg()
+        seen = []
+        ag.acilis_kancasi = lambda: seen.append(self.kayitlar().get(x.K, {}))
+        self.assertEqual(self.kos(ag)[0], 1)
+        self.assertEqual(len(seen), 1)
+        self.assertEqual(seen[0].get("durum"), "niyet")
+        self.assertTrue(seen[0].get("onay_nesil"))
+
     def test_legacy_download_switch_flip_cannot_open_public_session(self):
         self.anahtar(x.KAPALI)
         self.klip_yaz({"k4": x.f.kucuk_oge(kimlik="k4", hesap="klip")})
