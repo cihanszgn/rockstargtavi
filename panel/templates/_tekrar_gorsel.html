@@ -1,0 +1,62 @@
+{% set adet = gorsel_adet or gorseller|length %}
+<section class="blok tekrar-gorsel" aria-labelledby="gorsel-baslik">
+  <h2 id="gorsel-baslik">{{ "Paylaşılacak görseller" if onay_adresi else "Instagram görselleri" }}{% if adet %} · {{ adet }}{% endif %}</h2>
+  {% if not gorsel_ozellik_acik %}
+  <p class="bilgi-kutu" role="status">Görsel paylaşımı kapalı. Instagram’a görsel gönderecek hizmet hazır değil.</p>
+  {% elif not gorseller or gorseller|length != adet %}
+  <p class="bilgi-kutu uyari-kutu" role="status">{{ (t.hata if t else "") or hata or "Kaynak görseller doğrulanamadı. Taslakta yeni JPEG dosyaları seç." }}</p>
+  {% else %}
+  {% if medya_degisti %}<p><b>Kaynak yerine seçtiğin görseller kullanılacak.</b></p>{% endif %}
+  {% if gorsel_aciklama %}<p class="ara-bilgi">{{ gorsel_aciklama }}</p>
+  {% elif gorsel_tarihsel %}<p class="ara-bilgi">Bu bir arşiv kopyası. Instagram’daki gönderiyle aynı olduğu doğrulanamadı.</p>{% endif %}
+  <ol class="tekrar-kareler{% if onay_adresi %} tekrar-son{% endif %}">
+    {% for g in gorseller %}
+    <li>
+      <p><strong>{{ loop.index }}. görsel</strong> · {{ g.genislik }} × {{ g.yukseklik }}{% if g.duzenlendi %} · Yazı eklendi{% endif %}</p>
+      <div class="tekrar-karsilastir">
+        {% if g.duzenlendi and not onay_adresi %}
+        <figure><img src="{{ g.orijinal_url }}" alt="{{ loop.index }}. görselin yazı eklenmemiş hâli"><figcaption>Yazı eklenmeden önce</figcaption></figure>
+        {% endif %}
+        <figure><img src="{{ g.medya_url }}" alt="Paylaşılacak {{ loop.index }}. görsel">{% if g.duzenlendi and not onay_adresi %}<figcaption>Paylaşılacak hâli</figcaption>{% endif %}</figure>
+      </div>
+      {% if not onay_adresi and yazi_tipleri %}
+      {% set a = g.ayar or {} %}
+      <details class="ek-alanlar tekrar-islem">
+        <summary>{{ loop.index }}. görselin yazısını düzenle</summary>
+        <form class="form" method="post" action="{{ gorsel_duzenleme_adresi }}" data-gorsel-form>
+          {{ surum() }}
+          <input type="hidden" name="sira" value="{{ g.sira }}">
+          <label>Görsel üzerindeki yazı<textarea name="metin" rows="3" maxlength="500">
+{{ a.metin or "" }}</textarea></label>
+          <p class="ipucu">En fazla 8 satır. Yazıyı kaldırmak için alanı boşaltıp uygula.</p>
+          <label>Yazı tipi<select name="font" required>{% for y in yazi_tipleri %}<option value="{{ y.kimlik }}"{% if y.kimlik == a.font %} selected{% endif %}>{{ y.ad }}</option>{% endfor %}</select></label>
+          <div class="tekrar-ayar">
+            <label>Boyut<input name="boyut" type="number" min="16" max="96" required value="{{ a.boyut or 48 }}"></label>
+            <label>Renk<select name="renk"><option value="#FFFFFF">Beyaz</option><option value="#000000"{% if a.renk == "#000000" %} selected{% endif %}>Siyah</option></select></label>
+            <label>Konum<select name="konum">{% for kod, ad in [("alt", "Alt"), ("orta", "Orta"), ("ust", "Üst")] %}<option value="{{ kod }}"{% if kod == a.konum %} selected{% endif %}>{{ ad }}</option>{% endfor %}</select></label>
+          </div>
+          <p class="ara-bilgi">Yalnızca bu taslaktaki görsel değişir. Uyguladıktan sonra iki hâlini karşılaştırabilirsin.</p>
+          <div class="form-alt"><button class="dugme" type="submit">Taslağa uygula</button><button class="dugme ikincil" type="reset">Vazgeç</button></div>
+        </form>
+      </details>
+      {% elif not onay_adresi %}<p class="ara-bilgi">Uygun yazı tipi bulunamadığı için yazı eklenemiyor.</p>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+  {% if not onay_adresi and gorsel_ozellik_acik and adet %}
+  <form class="form" id="gorsel-yukle" method="post" enctype="multipart/form-data" action="{{ gorsel_yukleme_adresi }}" data-gorsel-form>
+    {{ surum() }}
+    <label for="dosyalar">{{ "Görselleri değiştir" if gorseller else "Görsel yükle" }} · {{ adet }} JPEG</label>
+    <label class="dugme ikincil tekrar-dosya">JPEG seç
+      <input class="gizli" type="file" accept="image/jpeg,.jpg,.jpeg" name="dosyalar" id="dosyalar" data-adet="{{ adet }}" required{% if adet > 1 %} multiple{% endif %} aria-describedby="dosya-not">
+    </label>
+    <p class="ipucu" id="dosya-not">Dosya başına en fazla 8 MB. Genişlik 320–1440 piksel, en boy oranı 4:5 ile 1,91:1 arasında olmalı.{% if adet > 1 %} Tüm görselleri birlikte seç ve paylaşım sırasını kontrol et.{% endif %}</p>
+    <ol id="gorsel-sira"></ol>
+    <p role="status" class="ara-bilgi" id="dosya-durum"></p>
+    {% if gorseller %}<p class="ara-bilgi">Yeni seçim, taslaktaki tüm görsellerin ve üzerlerine eklediğin yazıların yerini alır.</p>{% endif %}
+    <div class="form-alt"><button class="dugme ikincil" type="submit">Seçimi taslağa yükle</button><button class="dugme ikincil" type="reset">Seçimi temizle</button></div>
+  </form>
+  {% endif %}
+</section>

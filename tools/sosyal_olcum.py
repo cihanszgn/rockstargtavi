@@ -51,6 +51,8 @@ class Gunluk:
     def __init__(self, sirlar: list[str]):
         self.sirlar = [s for s in sirlar if s and len(s) >= 6]
         self.satirlar: list[str] = []
+        self.kanal_celiskisi: set[str] = set()
+        self.kapali: set[str] = set()  # Yalnız bu tur bellekte tutulur, günlüğe veya dosyaya yazılmaz.
 
     def temiz(self, m) -> str:
         m = str(m)
@@ -81,6 +83,18 @@ def kisa_hata(h) -> str:
     return " ".join(parca)[:220]
 
 
+def youtube_hata(h) -> str:
+    """API gövdesi video metni içerebilir; yalnız sabit neden/kod yayımlanır."""
+    m = str(h).lower()
+    kod = re.search(r"http (\d{3})", m)
+    neden = "YouTube isteği başarısız"
+    if "quotaexceeded" in m or "ratelimitexceeded" in m:
+        neden = "YouTube kota sınırı"
+    elif "permission" in m or "scope" in m:
+        neden = "YouTube izin eksik"
+    return neden + (f" (HTTP {kod.group(1)})" if kod else "")
+
+
 def izin_notu(neden: str) -> str:
     n = neden.lower()
     if "insufficientpermissions" in n or "insufficient permission" in n or "scope" in n:
@@ -94,8 +108,16 @@ def izin_notu(neden: str) -> str:
 
 # ---------------------------------------------------------------- hedef listesi
 def yt_kimligi(url: str) -> str | None:
-    m = re.search(r"(?:/shorts/|[?&]v=|youtu\.be/)([A-Za-z0-9_-]{6,})", url or "")
-    return m.group(1) if m else None
+    # Yalnız tek kimlikli bağlantılar. İkinci bir adres, kimlik veya kodlanmış ayraç kabul edilmez.
+    if not isinstance(url, str):
+        return None
+    m = re.fullmatch(
+        r"https://(?:(?:www\.|m\.)?youtube\.com/(?:shorts/|watch\?v=)|youtu\.be/)"
+        r"([A-Za-z0-9_-]{11})([?&](?:si|t|start|feature|list|index)=[A-Za-z0-9_-]+"
+        r"(?:&(?:si|t|start|feature|list|index)=[A-Za-z0-9_-]+)*)?", url)
+    if not m or m[2] and m[2][0] != ("&" if "/watch?" in url else "?"):
+        return None
+    return m[1]
 
 
 def hedefler(kayit: dict, manifest: dict) -> list[dict]:
@@ -163,29 +185,77 @@ def kanal_birlestir(yeni: list[dict], durum: str, onceki: list[dict]) -> list[di
     return birlesik
 
 
-def youtube_kanal_listele(ag, sir: dict, dil: str, gunluk: Gunluk, hatalar: list) -> tuple[list[dict], str, str]:
-    """Kanalın tüm videolarını (gizli/liste dışı dahil) sayfalı listeler -> (ogeler, durum, hata)."""
+def yt_kanal_bagi(marka: dict, dil: str) -> str:
+    """Manuel eşleme tekil olmalı. API yanıtından kanal kimliği türetilmez."""
+    hesaplar = marka.get("hesaplar") if isinstance(marka, dict) else None
+    h = hesaplar.get(dil) if isinstance(hesaplar, dict) else None
+    if not isinstance(h, dict):
+        return ""
+    ad = {"tr": "ctrl-agame", "klip": "komixi"}.get(dil)
+    kanal = h.get("youtube_kanal_kimligi")
+    if (ad and h.get("marka", ad) != ad or not isinstance(kanal, str)
+            or not re.fullmatch(r"UC[A-Za-z0-9_-]+", kanal.strip())):
+        return ""
+    if any(k != dil and isinstance(v, dict) and str(v.get("youtube_kanal_kimligi") or "").strip() == kanal.strip()
+           for k, v in hesaplar.items()):
+        return ""
+    return kanal.strip()
+
+
+def _kanal_dogrula(yanit, beklenen, gunluk: Gunluk):
+    items = yanit.get("items") if isinstance(yanit, dict) else None
+    if (not beklenen or not isinstance(items, list) or len(items) != 1
+            or not isinstance(items[0], dict) or items[0].get("id") != beklenen):
+        gunluk.kanal_celiskisi.add(beklenen)
+        raise sy.PaylasimHatasi("Kanal kimliği doğrulanamadı")
+    return items[0]
+
+
+def _acik_videolar(yanit, istenen: list[str], gunluk: Gunluk, kanal: str) -> list[dict]:
+    """Her istenen video için tek, açık bir yanıt gerekir. Çelişki tur boyunca geçerlidir."""
+    satirlar = yanit.get("items") if isinstance(yanit, dict) else None
+    beklenen = set(istenen)
+    bulunan = {}
+    for o in satirlar if isinstance(satirlar, list) else []:
+        vid = o.get("id") if isinstance(o, dict) else None
+        if not isinstance(vid, str) or vid not in beklenen:
+            continue
+        st = o.get("status")
+        sn = o.get("snippet")
+        if (not kanal or not isinstance(sn, dict) or sn.get("channelId") != kanal
+                or vid in bulunan or not isinstance(st, dict) or st.get("privacyStatus") != "public"
+                or st.get("uploadStatus", "processed") != "processed"):
+            gunluk.kapali.add(vid)
+        bulunan[vid] = o
+    gunluk.kapali.update(beklenen.difference(bulunan))
+    return [o for vid, o in bulunan.items() if vid not in gunluk.kapali]
+
+
+def youtube_kanal_listele(ag, sir: dict, dil: str, gunluk: Gunluk, hatalar: list,
+                          kanal: str = "") -> tuple[list[dict], str, str]:
+    """Yalnız herkese açık videoları sayfalı listeler -> (ogeler, durum, hata)."""
     try:
         tok = sy.yt_erisim(ag, sir)
     except sy.PaylasimHatasi as h:
-        neden = gunluk.temiz(kisa_hata(h))
+        neden = gunluk.temiz(youtube_hata(h))
         hatalar.append({"platform": "youtube", "dil": dil, "ne": "kanal listesi (erişim)", "neden": neden})
         return [], "hata", neden
     bas = {"Authorization": f"Bearer {tok}"}
     gunluk.sirlar.append(tok)
     try:
         _, ch = ag.istek("GET", f"{YT_API}/channels?" + urllib.parse.urlencode({"part": "contentDetails,snippet", "mine": "true"}), basliklar=bas)
-        items = ch.get("items") if isinstance(ch, dict) else None
-        uploads = (((items[0].get("contentDetails") or {}).get("relatedPlaylists") or {}).get("uploads")) if items else None
+        hesap = _kanal_dogrula(ch, kanal, gunluk)
+        uploads = ((hesap.get("contentDetails") or {}).get("relatedPlaylists") or {}).get("uploads")
         if not uploads:
             raise sy.PaylasimHatasi("uploads çalma listesi bulunamadı")
     except sy.PaylasimHatasi as h:
-        neden = gunluk.temiz(kisa_hata(h))
+        neden = gunluk.temiz(youtube_hata(h))
         hatalar.append({"platform": "youtube", "dil": dil, "ne": "kanal listesi (uploads)", "neden": neden})
         return [], "hata", neden
 
     vid_ids: list[str] = []
     gorulen: set[str] = set()
+    sayfalar = set()
     page_token = None
     hata_notu = ""
     for _ in range(MAX_SAYFA_YT):
@@ -195,7 +265,7 @@ def youtube_kanal_listele(ag, sir: dict, dil: str, gunluk: Gunluk, hatalar: list
         try:
             _, pl = ag.istek("GET", f"{YT_API}/playlistItems?" + urllib.parse.urlencode(q), basliklar=bas)
         except sy.PaylasimHatasi as h:
-            hata_notu = gunluk.temiz(kisa_hata(h))
+            hata_notu = gunluk.temiz(youtube_hata(h))
             hatalar.append({"platform": "youtube", "dil": dil, "ne": "kanal listesi (playlistItems)", "neden": hata_notu})
             break
         for it in (pl.get("items") if isinstance(pl, dict) else None) or []:
@@ -204,8 +274,13 @@ def youtube_kanal_listele(ag, sir: dict, dil: str, gunluk: Gunluk, hatalar: list
                 gorulen.add(vid)
                 vid_ids.append(vid)
         nxt = pl.get("nextPageToken") if isinstance(pl, dict) else None
-        if not nxt or nxt == page_token:
+        if not nxt:
             break
+        if not isinstance(nxt, str) or nxt in sayfalar:
+            hata_notu = "Geçersiz veya tekrarlanan sayfa, liste eksik olabilir."
+            hatalar.append({"platform": "youtube", "dil": dil, "ne": "kanal listesi", "neden": hata_notu})
+            break
+        sayfalar.add(nxt)
         page_token = nxt
     else:
         hata_notu = f"sayfa sınırı ({MAX_SAYFA_YT}) doldu, liste eksik olabilir"
@@ -216,16 +291,16 @@ def youtube_kanal_listele(ag, sir: dict, dil: str, gunluk: Gunluk, hatalar: list
         try:
             _, vd = ag.istek("GET", f"{YT_API}/videos?" + urllib.parse.urlencode(
                 {"part": "snippet,status,statistics,contentDetails", "id": ",".join(parca)}), basliklar=bas)
-        except sy.PaylasimHatasi as h:
-            hata_notu = gunluk.temiz(kisa_hata(h))
+        except Exception as h:
+            gunluk.kapali.update(vid_ids[i:])
+            if not isinstance(h, sy.PaylasimHatasi):
+                raise
+            hata_notu = gunluk.temiz(youtube_hata(h))
             hatalar.append({"platform": "youtube", "dil": dil, "ne": "kanal listesi (videos)", "neden": hata_notu})
             break
-        for o in (vd.get("items") if isinstance(vd, dict) else None) or []:
-            vid = str(o.get("id") or "")
-            if not vid:
-                continue
+        for o in _acik_videolar(vd, parca, gunluk, kanal):
+            vid, st = o["id"], o["status"]
             sn = o.get("snippet") or {}
-            st = o.get("status") or {}
             stat = o.get("statistics") or {}
             cd = o.get("contentDetails") or {}
             baslik = str(sn.get("title") or "")
@@ -243,9 +318,11 @@ def youtube_kanal_listele(ag, sir: dict, dil: str, gunluk: Gunluk, hatalar: list
                     break
             ogeler.append({
                 "kimlik": vid,
+                "kanal_kimligi": sn["channelId"],
                 "tur": tur,
                 "baslik": baslik,
                 "aciklama": aciklama,
+                "etiketler": [str(e) for e in (sn.get("tags") or []) if isinstance(e, str)],
                 "url": f"https://www.youtube.com/shorts/{vid}" if tur == "SHORT" else f"https://www.youtube.com/watch?v={vid}",
                 "kucuk_resim": kapak,
                 "zaman": str(sn.get("publishedAt") or ""),
@@ -261,6 +338,59 @@ def youtube_kanal_listele(ag, sir: dict, dil: str, gunluk: Gunluk, hatalar: list
     return ogeler, durum, hata_notu
 
 
+def _ig_imlec(d, gorulen):
+    """None: son sayfa, boş metin: bozuk sayfa, aksi halde yalnız imleç."""
+    paging = d.get("paging", {})
+    if not isinstance(paging, dict):
+        return ""
+    if "next" not in paging:
+        return None
+    cursors = paging.get("cursors")
+    after = cursors.get("after") if isinstance(cursors, dict) else None
+    if (not isinstance(paging["next"], str) or not paging["next"].strip()
+            or not isinstance(after, str) or not after.strip() or after in gorulen):
+        return ""
+    gorulen.add(after)
+    return after
+
+
+def _ig_album(ag, sir, surum, mid, gunluk):
+    """Sıra /children kenarından gelir. Sonraki bağlantıyı açma, yalnız imleci kullan."""
+    if (not isinstance(mid, str) or not re.fullmatch(r"[0-9]{1,30}", mid)
+            or mid == sir["USER_ID"] or gunluk.temiz(mid) != mid):
+        return {"album_durumu": "eksik"}
+    tok = sir["TOKEN"]
+    adres = f"https://{sy.ig_sunucu(tok)}/{surum}/{mid}/children?"
+    q = {"fields": "id,media_type", "access_token": tok, "limit": "100"}
+    cocuklar, imlecler = [], set()
+    gorulen = {mid, sir["USER_ID"]}
+    for _ in range(MAX_SAYFA_IG):
+        try:
+            kod, d = ag.istek("GET", adres + urllib.parse.urlencode(q))
+        except (sy.PaylasimHatasi, ValueError, OSError):
+            break
+        if kod != 200 or not isinstance(d, dict) or "error" in d or not isinstance(d.get("data"), list) or not d["data"]:
+            break
+        for c in d["data"]:
+            cid = c.get("id") if isinstance(c, dict) else None
+            if (not isinstance(cid, str) or not re.fullmatch(r"[0-9]{1,30}", cid) or cid in gorulen
+                    or gunluk.temiz(cid) != cid or not c.get("media_type")):
+                return {"album_durumu": "eksik"}
+            gorulen.add(cid)
+            cocuklar.append({"id": cid, "tur": c["media_type"]})
+        after = _ig_imlec(d, imlecler)
+        if after is None:
+            if len(cocuklar) >= 2:
+                if any(c["tur"] != "IMAGE" for c in cocuklar):
+                    return {"album_durumu": "desteklenmiyor"}
+                return {"album_durumu": "tamam", "cocuklar": cocuklar}
+            break
+        if not after:
+            break
+        q["after"] = after
+    return {"album_durumu": "eksik"}
+
+
 def instagram_kanal_listele(ag, sir: dict, dil: str, surum: str, gunluk: Gunluk, hatalar: list,
                             olcum_gon: dict | None = None) -> tuple[list[dict], str, str]:
     """Instagram hesabının tüm gönderilerini sayfalı listeler -> (ogeler, durum, hata)."""
@@ -268,6 +398,7 @@ def instagram_kanal_listele(ag, sir: dict, dil: str, surum: str, gunluk: Gunluk,
     taban = f"https://{sy.ig_sunucu(tok)}/{surum}"
     ogeler: list[dict] = []
     gorulen: set[str] = set()
+    sayfalar = set()
     after = None
     hata_notu = ""
     alanlar = "id,caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp,like_count,comments_count"
@@ -276,20 +407,29 @@ def instagram_kanal_listele(ag, sir: dict, dil: str, surum: str, gunluk: Gunluk,
         if after:
             q["after"] = after
         try:
-            _, d = ag.istek("GET", f"{taban}/{sir['USER_ID']}/media?" + urllib.parse.urlencode(q))
+            kod, d = ag.istek("GET", f"{taban}/{sir['USER_ID']}/media?" + urllib.parse.urlencode(q))
         except sy.PaylasimHatasi as h:
             hata_notu = gunluk.temiz(kisa_hata(h))
             hatalar.append({"platform": "instagram", "dil": dil, "ne": "kanal listesi (media)", "neden": hata_notu})
             break
-        data = (d.get("data") if isinstance(d, dict) else None) or []
+        data = d.get("data") if isinstance(d, dict) else None
+        if kod != 200 or not isinstance(data, list) or "error" in d or any(not isinstance(it, dict) or not it.get("id") for it in data):
+            hata_notu = "Instagram gönderi listesi doğrulanamadı."
+            hatalar.append({"platform": "instagram", "dil": dil, "ne": "kanal listesi", "neden": hata_notu})
+            break
         for it in data:
             mid = str(it.get("id") or "")
-            if not mid or mid in gorulen:
+            if mid in gorulen:
+                hata_notu = "Tekrarlanan gönderi, liste eksik olabilir."
                 continue
             gorulen.add(mid)
             urun = str(it.get("media_product_type") or "")
-            medya = str(it.get("media_type") or "IMAGE")
-            tur = "REELS" if urun == "REELS" else medya
+            medya = it.get("media_type")
+            if medya not in ("IMAGE", "VIDEO", "CAROUSEL_ALBUM", "REELS"):
+                medya = "UNKNOWN"
+            tur = medya
+            if urun == "REELS":
+                tur = "REELS" if medya in ("VIDEO", "REELS") else "UNKNOWN"
             kapak = str(it.get("thumbnail_url") or it.get("media_url") or "")
             ol = (olcum_gon or {}).get(mid) or {}
             izl = ol.get("views") if isinstance(ol.get("views"), int) else (
@@ -298,6 +438,7 @@ def instagram_kanal_listele(ag, sir: dict, dil: str, surum: str, gunluk: Gunluk,
             ogeler.append({
                 "kimlik": mid,
                 "tur": tur,
+                **({"album_durumu": "eksik"} if tur == "CAROUSEL_ALBUM" else {}),
                 "medya_turu": medya,
                 "urun_turu": urun,
                 "baslik": "",
@@ -310,11 +451,13 @@ def instagram_kanal_listele(ag, sir: dict, dil: str, surum: str, gunluk: Gunluk,
                 "yorum": sayi(it.get("comments_count")),
                 "izlenme": izl,
             })
-        paging = (d.get("paging") if isinstance(d, dict) else None) or {}
-        nxt_cursor = ((paging.get("cursors") or {}).get("after")) if paging.get("next") else None
-        if not data or not nxt_cursor or nxt_cursor == after:
+        after = _ig_imlec(d, sayfalar)
+        if after is None:
             break
-        after = nxt_cursor
+        if not after:
+            hata_notu = "Geçersiz veya tekrarlanan sayfa, liste eksik olabilir."
+            hatalar.append({"platform": "instagram", "dil": dil, "ne": "kanal listesi", "neden": hata_notu})
+            break
     else:
         hata_notu = f"sayfa sınırı ({MAX_SAYFA_IG}) doldu, liste eksik olabilir"
     ogeler.sort(key=lambda x: x.get("zaman") or "", reverse=True)
@@ -323,36 +466,39 @@ def instagram_kanal_listele(ag, sir: dict, dil: str, surum: str, gunluk: Gunluk,
 
 
 # ---------------------------------------------------------------- YouTube
-def youtube_olc(ag, sir, dil, hedef: list[dict], gunluk, hatalar: list, simdi: str):
+def youtube_olc(ag, sir, dil, hedef: list[dict], gunluk, hatalar: list, simdi: str, kanal: str = ""):
     """(hesap_toplami | None, {kimlik: ölçüler}). Hata atmaz."""
     try:
         tok = sy.yt_erisim(ag, sir)
     except sy.PaylasimHatasi as h:
-        hatalar.append({"platform": "youtube", "dil": dil, "ne": "erişim anahtarı", "neden": kisa_hata(h)})
+        hatalar.append({"platform": "youtube", "dil": dil, "ne": "erişim anahtarı", "neden": youtube_hata(h)})
         return None, {}
     bas = {"Authorization": f"Bearer {tok}"}
     gunluk.sirlar.append(tok)
     hesap, gonderi = None, {}
     try:
         _, d = ag.istek("GET", f"{YT_API}/channels?" + urllib.parse.urlencode({"part": "statistics,snippet", "mine": "true"}), basliklar=bas)
-        ogeler = d.get("items") if isinstance(d, dict) else None
-        if not ogeler:
-            raise sy.PaylasimHatasi(f"kanal bulunamadı (items boş): {str(d)[:120]}")
-        s = ogeler[0].get("statistics") or {}
+        bilgi = _kanal_dogrula(d, kanal, gunluk)
+        s = bilgi.get("statistics") or {}
         hesap = {"abone": None if s.get("hiddenSubscriberCount") else sayi(s.get("subscriberCount")),
                  "izlenme": sayi(s.get("viewCount")), "video": sayi(s.get("videoCount")),
-                 "kanal": (ogeler[0].get("snippet") or {}).get("title")}
+                 "kanal": (bilgi.get("snippet") or {}).get("title")}
     except sy.PaylasimHatasi as h:
-        hatalar.append({"platform": "youtube", "dil": dil, "ne": "kanal toplamları (channels.list)", "neden": kisa_hata(h)})
+        hatalar.append({"platform": "youtube", "dil": dil, "ne": "kanal toplamları (channels.list)", "neden": youtube_hata(h)})
+        gunluk.kapali.update(x["kimlik"] for x in hedef)
+        return None, {}
     kimlikler = [x["kimlik"] for x in hedef]
     for i in range(0, len(kimlikler), 50):
         parca = kimlikler[i:i + 50]
         try:
-            _, d = ag.istek("GET", f"{YT_API}/videos?" + urllib.parse.urlencode({"part": "statistics", "id": ",".join(parca)}), basliklar=bas)
-        except sy.PaylasimHatasi as h:
-            hatalar.append({"platform": "youtube", "dil": dil, "ne": "video sayıları (videos.list)", "neden": kisa_hata(h)})
+            _, d = ag.istek("GET", f"{YT_API}/videos?" + urllib.parse.urlencode({"part": "statistics,status,snippet", "id": ",".join(parca)}), basliklar=bas)
+        except Exception as h:
+            gunluk.kapali.update(kimlikler[i:])
+            if not isinstance(h, sy.PaylasimHatasi):
+                raise
+            hatalar.append({"platform": "youtube", "dil": dil, "ne": "video sayıları (videos.list)", "neden": youtube_hata(h)})
             break
-        for o in (d.get("items") if isinstance(d, dict) else None) or []:
+        for o in _acik_videolar(d, parca, gunluk, kanal):
             s = o.get("statistics") or {}
             gonderi[o.get("id")] = {k: v for k, v in {"izlenme": sayi(s.get("viewCount")), "begeni": sayi(s.get("likeCount")),
                                                        "yorum": sayi(s.get("commentCount"))}.items() if v is not None}
@@ -387,7 +533,7 @@ def ig_olculer(ag, taban: str, tok: str, yol: str, olculer, hatalar: list, bilgi
         sor(list(olculer))
         return cikti
     except sy.PaylasimHatasi as h:
-        ilk = kisa_hata(h)
+        ilk = youtube_hata(h)
         if izin_notu(ilk):
             # Tek tek denemek aynı izin/engel hatasını yüzlerce kez alır: bir kez yaz, bırak.
             hatalar.append({**bilgi, "ne": "ölçüler (insights)", "neden": ilk})
@@ -399,7 +545,7 @@ def ig_olculer(ag, taban: str, tok: str, yol: str, olculer, hatalar: list, bilgi
         try:
             sor([m])
         except sy.PaylasimHatasi as h:
-            hatalar.append({**bilgi, "ne": f"ölçü {m}", "neden": kisa_hata(h)})
+            hatalar.append({**bilgi, "ne": f"ölçü {m}", "neden": youtube_hata(h)})
     return cikti
 
 
@@ -409,12 +555,15 @@ def instagram_olc(ag, sir, dil, hedef: list[dict], surum: str, hatalar: list):
     taban = f"https://{sy.ig_sunucu(tok)}/{surum}"
     bilgi = {"platform": "instagram", "dil": dil}
     try:
-        _, d = ag.istek("GET", f"{taban}/{sir['USER_ID']}?" + urllib.parse.urlencode(
-            {"fields": "username,followers_count,follows_count,media_count", "access_token": tok}))
+        kod, d = ag.istek("GET", f"{taban}/{sir['USER_ID']}?" + urllib.parse.urlencode(
+            {"fields": "username,followers_count,follows_count,media_count,id", "access_token": tok}))
         if not isinstance(d, dict) or "followers_count" not in d:
             raise sy.PaylasimHatasi(f"hesap yanıtı anlaşılmadı: {str(d)[:120]}")
         hesap = {"takipci": sayi(d.get("followers_count")), "takip": sayi(d.get("follows_count")),
                  "medya": sayi(d.get("media_count")), "kullanici": d.get("username")}
+        uid = sir["USER_ID"]
+        if kod == 200 and "error" not in d and re.fullmatch(r"[0-9]{1,30}", uid) and str(d.get("id")) == uid:
+            hesap["_hesap_kimligi"] = uid
     except sy.PaylasimHatasi as h:
         hatalar.append({**bilgi, "ne": "hesap bilgisi", "neden": kisa_hata(h)})
         return None, {}   # hesap düzeyinde sorun (engel/süresi dolmuş anahtar): gönderilere yüklenme
@@ -513,7 +662,9 @@ def ozet_yaz(olcum: dict, atlanan: list[str], hatalar: list[dict], simdi: dateti
     if atlanan:
         L.append(f"- Anahtarı olmadığı için atlanan: {', '.join(atlanan)}")
     L.append("")
-    gon = [g for g in (olcum.get("gonderiler") or {}).values() if izlenme(g) is not None]
+    gon = [g for g in (olcum.get("gonderiler") or {}).values()
+           if isinstance(g, dict) and all(isinstance(g.get(k), str) for k in ("platform", "dil", "bicim", "id"))
+           and isinstance(g.get("son"), dict) and izlenme(g) is not None]
     L += ["## En çok izlenen 10 içerik", ""]
     if not gon:
         L += ["İzlenme sayısı alınabilen gönderi yok.", ""]
@@ -529,7 +680,9 @@ def ozet_yaz(olcum: dict, atlanan: list[str], hatalar: list[dict], simdi: dateti
         L += ["## Tür ortalaması (gönderi başına izlenme)", "", "| Platform / biçim | Gönderi | Ort. izlenme | Ort. etkileşim |", "|---|---|---|---|"]
         gr: dict = {}
         for g in (olcum.get("gonderiler") or {}).values():
-            gr.setdefault(f"{g['platform']} / {g['bicim']}", []).append(g)
+            if (isinstance(g, dict) and g.get("platform") and g.get("bicim")
+                    and isinstance(g.get("son", {}), dict)):
+                gr.setdefault(f"{g['platform']} / {g['bicim']}", []).append(g)
         for a, l in sorted(gr.items()):
             L.append(f"| {a} | {len(l)} | {ortalama([izlenme(g) for g in l if izlenme(g) is not None])} | {ortalama([etkilesim(g) for g in l])} |")
         L += ["", "## Yayın saatine göre (Türkiye saati)", "", "| Saat dilimi | Gönderi | Ort. izlenme |", "|---|---|---|"]
@@ -585,23 +738,79 @@ def hesap_kapali_mi(ayar: dict, platform: str, dil: str) -> bool:
     return not any(bool((hesaplar.get(d) or {}).get(a)) for d in ilgili for a in anahtarlar)
 
 
+class KatalogHatasi(Exception):
+    pass
+
+
+def _liste_yaz(yol, hesaplar, za, gunluk, ig_kimlikler=None):
+    """Ölçüm ve raporlar aksasa da iptal edilen görünürlük kalıcı olmalı."""
+    gecici = None
+    try:
+        yol.parent.mkdir(parents=True, exist_ok=True)
+        belge = {"surum": 1, "guncelleme": za, "hesaplar": hesaplar}
+        metin = gunluk.temiz(json.dumps(belge, ensure_ascii=False, indent=1, sort_keys=True))
+        if ig_kimlikler:
+            # USER_ID de diğer alanlarda maskelenir. Yalnız doğrulanan sayısal sahip kimliğini geri koy.
+            belge = json.loads(metin)
+            for ad, uid in ig_kimlikler.items():
+                belge["hesaplar"][ad]["hesap_kimligi"] = uid
+            metin = json.dumps(belge, ensure_ascii=False, indent=1, sort_keys=True)
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=yol.parent, delete=False) as f:
+            gecici = pathlib.Path(f.name)
+            f.write(metin + "\n")
+        gecici.replace(yol)
+    except (OSError, ValueError, TypeError) as e:
+        if gecici:
+            try:
+                gecici.unlink(missing_ok=True)
+            except OSError:
+                pass
+        raise KatalogHatasi from e
+
+
 def calistir(*, kayit_yolu=KAYIT, manifest_yolu=MANIFEST, ayar_yolu=AYAR, olcum_yolu=OLCUM, ozet_yolu=OZET,
              kanal_liste_yolu=KANAL_LISTE, tum: dict, ag, simdi: datetime, yaz: bool = True) -> tuple[dict, str, list]:
     gunluk = Gunluk(list(tum.values()))
+    za = simdi.isoformat(timespec="seconds")
+    eski_liste = yukle(kanal_liste_yolu)
+    kanal_hesaplar = eski_liste.get("hesaplar")
+    kanal_hesaplar = dict(kanal_hesaplar) if isinstance(kanal_hesaplar, dict) else {}
+    liste_degisti = False
+    ig_kimlikler = {}
+    for ad, h in list(kanal_hesaplar.items()):
+        if isinstance(h, dict) and (ad.endswith("_instagram") or h.get("platform") == "instagram"):
+            if "hesap_kimligi" in h:
+                h.pop("hesap_kimligi")
+                liste_degisti = True
+            for o in h.get("ogeler") if isinstance(h.get("ogeler"), list) else []:
+                if isinstance(o, dict) and ("cocuklar" in o or "album_durumu" in o):
+                    o.pop("cocuklar", None)
+                    o["album_durumu"] = "eksik"
+                    liste_degisti = True
+        if ad.endswith("_youtube") or (isinstance(h, dict) and h.get("platform") == "youtube"):
+            kanal_hesaplar[ad] = {"platform": "youtube", "ogeler": [], "toplam": 0, "durum": "hata",
+                                  "hata": "Görünürlük bu tur doğrulanamadı."}
+            liste_degisti = True
+    # Önce eski izinleri geri çek. Sonraki bir hata eski kataloğu görünür bırakamaz.
+    if yaz and liste_degisti:
+        _liste_yaz(kanal_liste_yolu, kanal_hesaplar, za, gunluk)
     ayar = yukle(ayar_yolu)
+    marka = yukle(kayit_yolu.with_name("marka-kimlik.json"))
     surum = ayar.get("instagram_api_surumu", "v27.0")
     hedef = hedefler(yukle(kayit_yolu), yukle(manifest_yolu))
     olcum = yukle(olcum_yolu)
     olcum.setdefault("surum", 1)
     olcum.setdefault("gonderiler", {})
     olcum.setdefault("kayitlar", [])
-    eski_liste = yukle(kanal_liste_yolu)
-    kanal_hesaplar: dict = dict(eski_liste.get("hesaplar") or {})
-    liste_degisti = False
+    eski_yt = [k for k, g in olcum["gonderiler"].items()
+               if k.startswith("youtube|") or (isinstance(g, dict) and g.get("platform") == "youtube")]
+    for k in eski_yt:
+        del olcum["gonderiler"][k]
     hatalar: list[dict] = []
     atlanan: list[str] = []
     hesaplar: dict = {}
-    za = simdi.isoformat(timespec="seconds")
+    kapali = gunluk.kapali
+    kanaldaki_videolar = set()
     for platform in ("youtube", "instagram"):
         for dil in (*sy.DILLER, sy.KLIP_HESABI):
             sir = sy.hesap_sirri(tum, platform, dil)
@@ -615,17 +824,27 @@ def calistir(*, kayit_yolu=KAYIT, manifest_yolu=MANIFEST, ayar_yolu=AYAR, olcum_
                 if liste:
                     atlanan.append(f"{platform}/{dil}")
                 continue
+            kanal = yt_kanal_bagi(marka, dil) if platform == "youtube" else ""
+            if platform == "youtube" and not kanal:
+                hatalar.append({"platform": platform, "dil": dil, "ne": "kanal eşlemesi",
+                                "neden": "Elle girilmiş tekil kanal kimliği bulunamadı."})
+                ad, _ = kanal_anahtari(platform, dil)
+                kanal_hesaplar[ad] = {"platform": platform, "ogeler": [], "toplam": 0, "durum": "hata",
+                                      "hata": "Kanal kimliği doğrulanamadı."}
+                liste_degisti = True
+                continue
             gunluk(f"Ölçülüyor: {platform}/{dil} ({len(liste)} gönderi)")
             try:
                 if platform == "youtube":
-                    hesap, gon = youtube_olc(ag, sir, dil, liste, gunluk, hatalar, za)
+                    hesap, gon = youtube_olc(ag, sir, dil, liste, gunluk, hatalar, za, kanal)
                 else:
                     gunluk.sirlar.append(sir["TOKEN"])
                     hesap, gon = instagram_olc(ag, sir, dil, liste, surum, hatalar)
             except Exception as e:  # her koşulda düşmez
-                hatalar.append({"platform": platform, "dil": dil, "ne": "beklenmeyen hata", "neden": f"{type(e).__name__}: {e}"[:200]})
+                hatalar.append({"platform": platform, "dil": dil, "ne": "beklenmeyen hata", "neden": "Ölçüm sırasında beklenmedik hata"})
                 gon = {}
                 hesap = None
+            ig_kimligi = hesap.pop("_hesap_kimligi", None) if platform == "instagram" and hesap else None
             if hesap:
                 hesaplar[f"{platform}|{dil}"] = {k: v for k, v in hesap.items() if v is not None}
             for x in liste:
@@ -640,18 +859,40 @@ def calistir(*, kayit_yolu=KAYIT, manifest_yolu=MANIFEST, ayar_yolu=AYAR, olcum_
             # Kanal tam listesi (sosyal/kanal-liste.json) — hesap başına yumuşak hata
             try:
                 if platform == "youtube":
-                    k_ogeler, k_durum, k_hata = youtube_kanal_listele(ag, sir, dil, gunluk, hatalar)
+                    k_ogeler, k_durum, k_hata = youtube_kanal_listele(ag, sir, dil, gunluk, hatalar, kanal)
                 else:
                     k_ogeler, k_durum, k_hata = instagram_kanal_listele(ag, sir, dil, surum, gunluk, hatalar, gon)
             except Exception as e:
-                k_ogeler, k_durum, k_hata = [], "hata", gunluk.temiz(f"{type(e).__name__}: {e}"[:200])
+                k_ogeler, k_durum, k_hata = [], "hata", "Kanal listesi alınamadı"
                 hatalar.append({"platform": platform, "dil": dil, "ne": "kanal listesi", "neden": k_hata})
             k_anahtar, k_hesap = kanal_anahtari(platform, dil)
-            onceki_ogeler = ((eski_liste.get("hesaplar") or {}).get(k_anahtar) or {}).get("ogeler") or []
-            k_ogeler = kanal_birlestir(k_ogeler, k_durum, onceki_ogeler)
+            if platform == "youtube":
+                if kanal in gunluk.kanal_celiskisi:
+                    kapali.update(gon)
+                    hesaplar.pop(f"youtube|{dil}", None)
+                    k_ogeler, k_durum, k_hata = [], "hata", "Kanal kimliği doğrulanamadı."
+                for o in k_ogeler:
+                    vid = o["kimlik"]
+                    if vid in kanaldaki_videolar:
+                        kapali.add(vid)
+                    kanaldaki_videolar.add(vid)
+                    o["gorunurluk_olculdu"] = za
+                if k_durum != "tamam":
+                    k_hata = "Görünürlük bu tur tam doğrulanamadı. " + k_hata
+            else:
+                onceki_ogeler = (kanal_hesaplar.get(k_anahtar) or {}).get("ogeler") or []
+                k_ogeler = kanal_birlestir(k_ogeler, k_durum, onceki_ogeler)
+                if (k_durum == "tamam" and ig_kimligi and ig_kimligi == sir["USER_ID"]
+                        and not any(v.strip() == ig_kimligi or len(v.strip()) >= 6 and v.strip() in ig_kimligi
+                                    for k, v in tum.items() if v and not k.endswith("_USER_ID"))):
+                    ig_kimlikler[k_anahtar] = ig_kimligi
+                    for o in k_ogeler:
+                        if o["tur"] == "CAROUSEL_ALBUM":
+                            o.update(_ig_album(ag, sir, surum, o["kimlik"], gunluk))
             kanal_hesaplar[k_anahtar] = {
                 "platform": platform,
                 "hesap": k_hesap,
+                **({"kanal_kimligi": kanal} if platform == "youtube" else {}),
                 "dil": dil,
                 "durum": k_durum,
                 "hata": k_hata,
@@ -661,6 +902,16 @@ def calistir(*, kayit_yolu=KAYIT, manifest_yolu=MANIFEST, ayar_yolu=AYAR, olcum_
             }
             liste_degisti = True
             gunluk(f"Kanal listesi: {k_anahtar} -> {len(k_ogeler)} öğe ({k_durum})")
+    # İki sorgudan biri görünürlüğü reddettiyse diğerinden gelen veri de dışarı çıkmaz.
+    for vid in kapali:
+        olcum["gonderiler"].pop(f"youtube|{vid}", None)
+    if kapali:
+        for ad, h in kanal_hesaplar.items():
+            if isinstance(h, dict) and (h.get("platform") == "youtube" or ad.endswith("_youtube")):
+                h["ogeler"] = [o for o in h["ogeler"] if o.get("kimlik") not in kapali]
+                h["toplam"] = len(h["ogeler"])
+    if yaz and liste_degisti:
+        _liste_yaz(kanal_liste_yolu, kanal_hesaplar, za, gunluk, ig_kimlikler)
     if hesaplar:
         olcum["kayitlar"].append({"zaman": za, "hesaplar": hesaplar})
         olcum["kayitlar"] = olcum["kayitlar"][-MAX_KAYIT:]
@@ -669,13 +920,9 @@ def calistir(*, kayit_yolu=KAYIT, manifest_yolu=MANIFEST, ayar_yolu=AYAR, olcum_
     ozet = gunluk.temiz(ozet)
     if yaz:
         olcum_yolu.parent.mkdir(parents=True, exist_ok=True)
-        if hesaplar or any(g.get("son", {}).get("olculdu") == za for g in olcum["gonderiler"].values()):
+        if eski_yt or hesaplar or kapali or any(g.get("son", {}).get("olculdu") == za for g in olcum["gonderiler"].values()):
             olcum_yolu.write_text(gunluk.temiz(json.dumps(olcum, ensure_ascii=False, indent=1, sort_keys=True)) + "\n", encoding="utf-8")
         ozet_yolu.write_text(ozet + "\n", encoding="utf-8")
-        if liste_degisti:
-            kanal_liste_yolu.parent.mkdir(parents=True, exist_ok=True)
-            kl_veri = {"surum": 1, "guncelleme": za, "hesaplar": kanal_hesaplar}
-            kanal_liste_yolu.write_text(gunluk.temiz(json.dumps(kl_veri, ensure_ascii=False, indent=1, sort_keys=True)) + "\n", encoding="utf-8")
     sayac: dict = {}
     for h in hatalar:  # aynı hata yüzlerce gönderide tekrarlanır: günlükte bir kez, adetle
         a = (h["platform"], h["dil"], h["ne"] if not h["ne"].startswith("gönderi ") else "gönderi", h["neden"])
@@ -703,7 +950,7 @@ class SahteAg:
         if "oauth2.googleapis.com" in yol:
             return 200, {"access_token": "ya29.SAHTE-ERISIM-ANAHTARI"}
         if yol.endswith("/youtube/v3/channels"):
-            return 200, {"items": [{"snippet": {"title": "K"}, "statistics": {"subscriberCount": "12", "viewCount": "3456", "videoCount": "5"},
+            return 200, {"items": [{"id": "UCctrl", "snippet": {"title": "K"}, "statistics": {"subscriberCount": "12", "viewCount": "3456", "videoCount": "5"},
                                     "contentDetails": {"relatedPlaylists": {"uploads": "UUtest123"}}}]}
         if yol.endswith("/youtube/v3/playlistItems"):
             if q.get("pageToken") == "p2":
@@ -712,7 +959,7 @@ class SahteAg:
         if yol.endswith("/youtube/v3/videos"):
             return 200, {"items": [{
                 "id": i,
-                "snippet": {"title": f"Baslik {i}", "description": f"Aciklama {i} #Shorts", "publishedAt": "2026-11-16T08:00:00Z",
+                "snippet": {"channelId": "UCctrl", "title": f"Baslik {i}", "description": f"Aciklama {i} #Shorts", "publishedAt": "2026-11-16T08:00:00Z",
                             "thumbnails": {"high": {"url": f"https://i.ytimg.com/vi/{i}/hqdefault.jpg"}}},
                 "status": {"privacyStatus": "private" if "priv" in i else "public"},
                 "contentDetails": {"duration": "PT42S"},
@@ -738,7 +985,7 @@ class SahteAg:
                 raise sy.PaylasimHatasi('GET x → HTTP 400: {"error":{"message":"Permission denied (#10) instagram_manage_insights","code":10}}', kesin=True)
             return 200, {"data": [{"name": q["metric"], "period": "lifetime", "values": [{"value": 9}]}]}
         if q.get("fields", "").startswith("username"):
-            return 200, {"username": "ctrlagame", "followers_count": 321, "follows_count": 4, "media_count": 25, "id": "1"}
+            return 200, {"username": "ctrlagame", "followers_count": 321, "follows_count": 4, "media_count": 25, "id": yol.rsplit("/", 1)[-1]}
         if "media_product_type" in q.get("fields", ""):
             return 200, {"media_product_type": "REELS" if url.split("/")[-1].startswith("r") else "FEED", "like_count": 5,
                          "comments_count": 2, "permalink": "https://www.instagram.com/p/X/"}
@@ -758,6 +1005,8 @@ def selftest() -> int:
               "IG_TR_USER_ID": "1784", "IG_TR_TOKEN": "EAAsahte-ig-anahtar-9999"}
     with tempfile.TemporaryDirectory() as t:
         t = pathlib.Path(t)
+        (t / "marka-kimlik.json").write_text(json.dumps({"hesaplar": {
+            "tr": {"youtube_kanal_kimligi": "UCctrl"}}}), encoding="utf-8")
         (t / "k.json").write_text(json.dumps(kayit), encoding="utf-8")
         (t / "m.json").write_text(json.dumps(manifest), encoding="utf-8")
         yollar = dict(kayit_yolu=t / "k.json", manifest_yolu=t / "m.json", ayar_yolu=t / "yok.json",
@@ -778,9 +1027,10 @@ def selftest() -> int:
         tum = (t / "o.json").read_text(encoding="utf-8") + (t / "o.md").read_text(encoding="utf-8") + (t / "kl.json").read_text(encoding="utf-8")
         assert not any(s in tum for s in gizli), "sır sızdı"
         kl = json.loads((t / "kl.json").read_text(encoding="utf-8"))
-        assert kl["hesaplar"]["ctrl_agame_youtube"]["toplam"] == 2
-        assert any(o["gorunurluk"] == "private" for o in kl["hesaplar"]["ctrl_agame_youtube"]["ogeler"])
+        assert kl["hesaplar"]["ctrl_agame_youtube"]["toplam"] == 1
+        assert all(o["gorunurluk"] == "public" for o in kl["hesaplar"]["ctrl_agame_youtube"]["ogeler"])
         assert kl["hesaplar"]["ctrl_agame_instagram"]["toplam"] == 2
+        assert kl["hesaplar"]["ctrl_agame_instagram"]["hesap_kimligi"] == "1784"
         assert any(o["tur"] == "REELS" for o in kl["hesaplar"]["ctrl_agame_instagram"]["ogeler"])
         assert "En çok izlenen 10" in ozet and "izin eksik" in ozet
         # ikinci gün: değişim ve gönderi değerlerinin korunması
@@ -821,8 +1071,11 @@ def main(argv=None) -> int:
         return selftest()
     try:
         calistir(tum=sy.sirlari_oku(), ag=sy.Ag(), simdi=datetime.now(timezone.utc))
-    except Exception as e:  # ölçüm hiçbir koşulda iş akışını düşürmez
-        print(f"::warning::ölçüm beklenmeyen hatayla durdu: {type(e).__name__}: {str(e)[:200]}")
+    except KatalogHatasi:
+        print("::error::Kanal listesi güvenli biçimde kaydedilemedi.")
+        return 1
+    except Exception as e:  # istatistik ve özet hataları uyarı olarak kalır
+        print(f"::warning::ölçüm beklenmeyen hatayla durdu: {type(e).__name__}")
     return 0
 
 

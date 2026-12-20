@@ -23,7 +23,8 @@
   {"id":"steam-dota","ad":"Valve Dota 2","url":"https://store.steampowered.com/news/app/570","api":"https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=570&count=15&feeds=steam_community_announcements","bicim":"steam","appid":570,"rol":"resmi"},
   {"id":"steam-ea","ad":"EA Apex Legends","url":"https://store.steampowered.com/news/app/1172470","api":"https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=1172470&count=15&feeds=steam_community_announcements","bicim":"steam","appid":1172470,"rol":"resmi"},
   {"id":"steam-capcom","ad":"Capcom Street Fighter 6","url":"https://store.steampowered.com/news/app/1364780","api":"https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=1364780&count=15&feeds=steam_community_announcements","bicim":"steam","appid":1364780,"rol":"resmi"},
-  {"id":"steam-bethesda","ad":"Bethesda Skyrim","url":"https://store.steampowered.com/news/app/489830","api":"https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=489830&count=15&feeds=steam_community_announcements","bicim":"steam","appid":489830,"rol":"resmi"}
+  {"id":"steam-bethesda","ad":"Bethesda Skyrim","url":"https://store.steampowered.com/news/app/489830","api":"https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=489830&count=15&feeds=steam_community_announcements","bicim":"steam","appid":489830,"rol":"resmi"},
+  {"id":"webtekno","ad":"Webtekno","url":"https://www.webtekno.com/oyun","yol":"/oyun","rol":"resmi"}
  ],
  "resmi_alanlar": [
   "blog.playstation.com","playstation.com","news.xbox.com","xbox.com","nintendo.com",

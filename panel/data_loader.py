@@ -12,14 +12,14 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
 TR = timezone(timedelta(hours=3), "TRT")  # Türkiye 2016'dan beri sabit UTC+3
 AYLAR = ("Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara")
-YT_ID = re.compile(r"(?:shorts/|watch\?v=|youtu\.be/)([A-Za-z0-9_-]{11})")
+
 
 HESAPLAR = {
     "ctrl_agame_instagram": ("ctrl", "instagram"),
@@ -121,8 +121,16 @@ def json_oku(yol: Path, yedek: Any) -> tuple[Any, str]:
 
 
 def yt_kimlik(url: Any) -> str:
-    m = YT_ID.search(url or "") if isinstance(url, str) else None
-    return m.group(1) if m else ""
+    # Yalnız tek kimlikli bağlantılar. İkinci bir adres, kimlik veya kodlanmış ayraç kabul edilmez.
+    if not isinstance(url, str):
+        return ""
+    m = re.fullmatch(
+        r"https://(?:(?:www\.|m\.)?youtube\.com/(?:shorts/|watch\?v=)|youtu\.be/)"
+        r"([A-Za-z0-9_-]{11})([?&](?:si|t|start|feature|list|index)=[A-Za-z0-9_-]+"
+        r"(?:&(?:si|t|start|feature|list|index)=[A-Za-z0-9_-]+)*)?", url)
+    if not m or m[2] and m[2][0] != ("&" if "/watch?" in url else "?"):
+        return ""
+    return m[1]
 
 
 # ---------------------------------------------------------------- veri modeli
@@ -161,7 +169,8 @@ class Gonderi:
         """Kanal listesi alındıktan sonra paylaşılmış, herkese açık sayılan defter kaydı (genel bakışta sayılır)."""
         if self.kaynak != "defter" or self.gorunurluk == "private" or self.yt_olcum in ("gizli", "silinmis"):
             return False
-        return self.yt_olcum == "acik" or self.durum.startswith("Yeni")
+        # oEmbed erişimi liste dışı videolarda da başarılıdır.
+        return self.platform == "instagram" and self.durum.startswith("Yeni")
 
     @property
     def tur_ad(self) -> str:
@@ -210,13 +219,29 @@ class Veri:
     kanal_guncelleme: datetime | None = None
     olcum_guncelleme: datetime | None = None
     hesap_durum: dict = field(default_factory=dict)     # anahtar -> {durum, hata, toplam, guncelleme}
-    gonderiler: list[Gonderi] = field(default_factory=list)
-    klipler: list[Klip] = field(default_factory=list)
+    _gonderiler: list[Gonderi] = field(default_factory=list)
+    _eslesen_defter: list[Gonderi] = field(default_factory=list)
+    _klipler: list[Klip] = field(default_factory=list)
     kaynaklar: dict = field(default_factory=dict)
     ayarlar: dict = field(default_factory=dict)
     hesap_olcum: dict = field(default_factory=dict)      # "instagram|tr" -> {...}
     hatalar: list[str] = field(default_factory=list)
     tazelik: list[dict] = field(default_factory=list)    # dosya başına son değişiklik
+
+    @property
+    def gonderiler(self) -> list[Gonderi]:
+        # Panel aynı kopyayı günlerce tutabilir. Ölçüm eskidiğinde defter kayıtlarına dön.
+        if _olcum_taze(self.kanal_guncelleme):
+            return self._gonderiler
+        kalan = [g for g in self._gonderiler if g.platform != "youtube" or g.kaynak == "defter"]
+        return sorted(kalan + self._eslesen_defter, key=_gonderi_zamani, reverse=True)
+
+    @property
+    def klipler(self) -> list[Klip]:
+        if _olcum_taze(self.kanal_guncelleme):
+            return self._klipler
+        return [replace(k, baslik="Video bilgileri gizli", kapak="", youtube_url="", kanal_gorunurluk="yok")
+                if k.kanal_gorunurluk == "public" else k for k in self._klipler]
 
     def hesap(self, anahtar: str) -> list[Gonderi]:
         return [g for g in self.gonderiler if g.hesap_anahtari == anahtar]
@@ -230,8 +255,116 @@ class Veri:
         return out
 
 
+def _gonderi_zamani(g: Gonderi) -> datetime:
+    return g.zaman or datetime.min.replace(tzinfo=timezone.utc)
+
+
 def _int(x: Any) -> int | None:
     return x if isinstance(x, int) and not isinstance(x, bool) else None
+
+
+def _olcum_taze(an: datetime | None) -> bool:
+    # panel.app.ESIK_SAAT ile aynı günlük ölçüm sınırı.
+    return bool(an and an.tzinfo and timedelta(0) <= datetime.now(timezone.utc) - an <= timedelta(hours=26))
+
+
+def yt_kanal_bagi(marka: dict, dil: str) -> str:
+    """Manuel eşleme tekil olmalı. API yanıtından kanal kimliği türetilmez."""
+    hesaplar = marka.get("hesaplar") if isinstance(marka, dict) else None
+    h = hesaplar.get(dil) if isinstance(hesaplar, dict) else None
+    if not isinstance(h, dict):
+        return ""
+    ad = {"tr": "ctrl-agame", "klip": "komixi"}.get(dil)
+    kanal = h.get("youtube_kanal_kimligi")
+    if (ad and h.get("marka", ad) != ad or not isinstance(kanal, str)
+            or not re.fullmatch(r"UC[A-Za-z0-9_-]+", kanal.strip())):
+        return ""
+    if any(k != dil and isinstance(v, dict) and str(v.get("youtube_kanal_kimligi") or "").strip() == kanal.strip()
+           for k, v in hesaplar.items()):
+        return ""
+    return kanal.strip()
+
+
+def _ig_album_satiri(o: dict, sahip: str | None) -> dict:
+    """Albümü listede tut. Yalnız güncel ve eksiksiz görsel dizisini kaynak olarak ver."""
+    album = o.get("tur") == "CAROUSEL_ALBUM"
+    if not album and "cocuklar" not in o and "album_durumu" not in o:
+        return o
+    satir = dict(o)
+    cocuklar = satir.pop("cocuklar", None)
+    durum = satir.pop("album_durumu", None)
+    if not album:
+        return satir
+    satir["album_durumu"] = "eksik"
+    mid = o.get("kimlik")
+    if (not sahip or not isinstance(mid, str) or not re.fullmatch(r"[0-9]{1,30}", mid)
+            or o.get("gorunurluk") != "public" or o.get("medya_turu", o["tur"]) != o["tur"]):
+        return satir
+    if durum == "desteklenmiyor":
+        satir["album_durumu"] = durum
+    if durum != "tamam" or not isinstance(cocuklar, list) or len(cocuklar) < 2:
+        return satir
+    gorulen = {mid, sahip}
+    for c in cocuklar:
+        if (not isinstance(c, dict) or set(c) != {"id", "tur"} or c["tur"] != "IMAGE"
+                or not isinstance(c["id"], str) or not re.fullmatch(r"[0-9]{1,30}", c["id"]) or c["id"] in gorulen):
+            return satir
+        gorulen.add(c["id"])
+    return o
+
+
+def kanal_hesaplari(kl: dict, marka_ayari: dict | None = None) -> dict:
+    """Tek bir ölçümde doğrulanmış, tek bir kanala ait açık videolar. Instagram bağımsızdır."""
+    hesaplar = kl.get("hesaplar") if isinstance(kl, dict) else None
+    if not isinstance(hesaplar, dict):
+        return {}
+    gorulen, cift = set(), set()
+    for ad, h in hesaplar.items():
+        if not isinstance(h, dict) or not (ad.endswith("_youtube") or h.get("platform") == "youtube"):
+            continue
+        for o in h.get("ogeler") if isinstance(h.get("ogeler"), list) else []:
+            vid = o.get("kimlik") if isinstance(o, dict) else None
+            if isinstance(vid, str):
+                if vid in gorulen:
+                    cift.add(vid)
+                gorulen.add(vid)
+    sonuc = {}
+    an = kl.get("guncelleme")
+    try:
+        taze = _olcum_taze(datetime.fromisoformat(an.replace("Z", "+00:00"))) if isinstance(an, str) else False
+    except ValueError:
+        taze = False
+    for ad, (marka, platform) in HESAPLAR.items():
+        h = hesaplar.get(ad)
+        if not isinstance(h, dict):
+            continue
+        satirlar = h.get("ogeler")
+        satirlar = satirlar if isinstance(satirlar, list) else []
+        if h.get("platform", platform) != platform:
+            satirlar = []
+        if platform == "youtube":
+            dil, hesap = ("klip", "komixi") if marka == "komixi" else ("tr", "ctrl_agame")
+            bag = yt_kanal_bagi(marka_ayari, dil)
+            if (not bag or h.get("kanal_kimligi") != bag
+                    or h.get("durum") not in ("tamam", "kismi") or not taze or h.get("guncelleme") != an
+                    or h.get("dil", dil) != dil or h.get("hesap", hesap) != hesap):
+                satirlar = []
+                h = {**h, "durum": "hata"}
+            h = {**h, "hata": "Görünürlük doğrulanamadı." if h.get("durum") in ("hata", "kismi") else ""}
+            satirlar = [o for o in satirlar if isinstance(o, dict) and isinstance(o.get("kimlik"), str)
+                        and re.fullmatch(r"[A-Za-z0-9_-]{11}", o["kimlik"]) and o["kimlik"] not in cift
+                        and o.get("kanal_kimligi") == bag
+                        and o.get("gorunurluk") == "public" and o.get("gorunurluk_olculdu") == an]
+        if platform == "instagram":
+            dil, hesap = ("klip", "komixi") if marka == "komixi" else ("tr", "ctrl_agame")
+            sahip = h.get("hesap_kimligi")
+            if (not taze or h.get("guncelleme") != an or h.get("durum") != "tamam"
+                    or h.get("dil") != dil or h.get("hesap") != hesap
+                    or not isinstance(sahip, str) or not re.fullmatch(r"[0-9]{1,30}", sahip)):
+                sahip = None
+            satirlar = [_ig_album_satiri(o, sahip) for o in satirlar if isinstance(o, dict)]
+        sonuc[ad] = {**h, "ogeler": satirlar, "toplam": len(satirlar)}
+    return sonuc
 
 
 def _hesap_anahtari_defter(kayit: dict) -> str:
@@ -264,6 +397,9 @@ def _defter_zenginlestir(d: dict, platform: str, marka: str, kimlik: str, icerik
     """Defter-yalnız gönderinin başlığı, kısa metni ve kapağı -> kendi ürettiğimiz kayıttan; bilinmiyorsa boş.
 
     Başlık uydurulmaz: haber için data/icerik.json'daki paylaşılan dilin başlığı, klip için klip kaydının başlığı."""
+    if platform == "youtube":
+        # Defter bir paylaşımı kanıtlar, videonun hâlâ açık olduğunu kanıtlamaz.
+        return "", "", ""
     if marka == "komixi":
         k = klip_ogesi if isinstance(klip_ogesi, dict) else {}
         metin = k.get("metin") if isinstance(k.get("metin"), dict) else {}
@@ -285,8 +421,6 @@ def _defter_zenginlestir(d: dict, platform: str, marka: str, kimlik: str, icerik
     if platform == "instagram" and str(d.get("bicim") or "gorsel") == "gorsel" and re.fullmatch(r"[a-z0-9-]+", x["id"]) \
             and re.fullmatch(r"[a-z]{2}", dil):
         kapak = f"{SITE}/{KART_KLASOR}/{x['id']}-{dil}-ig.jpg"
-    elif platform == "youtube" and not d.get("gizli") and re.fullmatch(r"[A-Za-z0-9_-]{11}", kimlik):
-        kapak = f"https://i.ytimg.com/vi/{kimlik}/hqdefault.jpg"
     return baslik, metin, kapak
 
 
@@ -345,7 +479,8 @@ def yukle(kok: Path, sha: str = "") -> Veri:
                 klip_yt[y] = kid
 
     gorulen: set[tuple[str, str]] = set()
-    for anahtar, hesap in (kl.get("hesaplar") or {}).items():
+    marka_ayari, _ = json_oku(kok / "sosyal" / "marka-kimlik.json", {})
+    for anahtar, hesap in kanal_hesaplari(kl, marka_ayari).items():
         if anahtar not in HESAPLAR or not isinstance(hesap, dict):
             continue
         marka, platform = HESAPLAR[anahtar]
@@ -375,11 +510,12 @@ def yukle(kok: Path, sha: str = "") -> Veri:
                 g.begeni = _int(son.get("likes")) if _int(son.get("likes")) is not None else g.begeni
                 g.yorum = _int(son.get("comments")) if _int(son.get("comments")) is not None else g.yorum
                 g.kaydet, g.paylas, g.erisim = _int(son.get("saved")), _int(son.get("shares")), _int(son.get("reach"))
-            v.gonderiler.append(g)
+            v._gonderiler.append(g)
 
     # defterde olup kanal listesinde olmayanlar (silinmiş ya da liste sonrası paylaşılmış)
     for (platform, kimlik), d in defter_kimlik.items():
-        if (platform, kimlik) in gorulen:
+        eslesiyor = (platform, kimlik) in gorulen
+        if eslesiyor and platform != "youtube":
             continue
         anahtar = _hesap_anahtari_defter(d)
         if anahtar not in HESAPLAR:
@@ -402,16 +538,19 @@ def yukle(kok: Path, sha: str = "") -> Veri:
         baslik, metin, kapak = _defter_zenginlestir(
             d, platform, marka, kimlik, icerik_dizin, ogeler.get(klip_id) if klip_id else None,
             (klipler.get("taban") if isinstance(klipler, dict) else "") or "", v.ayarlar)
-        if baslik:
+        if platform == "youtube":
+            durum += "; görünürlük doğrulanana kadar video bilgileri gizli"
+        elif baslik:
             durum += "; başlık ve görsel kendi paylaşım kaydımızdan"
         else:
             durum += "; başlığı bilinmiyor: kanal listesinde de kendi kaydımızda da bu paylaşımın metni yok"
-        if d.get("not"):
+        if platform != "youtube" and d.get("not"):
             durum += f" (not: {str(d['not'])[:200]})"
-        v.gonderiler.append(Gonderi(
+        hedef = v._eslesen_defter if eslesiyor else v._gonderiler
+        hedef.append(Gonderi(
             hesap_anahtari=anahtar, marka=marka, platform=platform, kimlik=kimlik,
             tur={"gorsel": "IMAGE", "reel": "REELS", "short": "SHORT"}.get(str(d.get("bicim")), str(d.get("bicim") or "").upper()),
-            baslik=baslik, metin=metin, url=str(d.get("url") or ""), kapak=kapak, zaman=z,
+            baslik=baslik, metin=metin, url="" if platform == "youtube" else str(d.get("url") or ""), kapak=kapak, zaman=z,
             gorunurluk="private" if d.get("gizli") else "unknown",
             izlenme=_int(son.get("izlenme")) if platform == "youtube" else _int(son.get("views")),
             begeni=_int(son.get("begeni")) if platform == "youtube" else _int(son.get("likes")),
@@ -420,7 +559,7 @@ def yukle(kok: Path, sha: str = "") -> Veri:
             dil=str(d.get("dil") or ""), sosyal_tur=str(d.get("sosyal_tur") or ""),
             klip_id=klip_id,
         ))
-    v.gonderiler.sort(key=lambda g: g.zaman or datetime.min.replace(tzinfo=timezone.utc), reverse=True)
+    v._gonderiler.sort(key=_gonderi_zamani, reverse=True)
 
     # klipler
     taban = (klipler.get("taban") if isinstance(klipler, dict) else "") or ""
@@ -428,19 +567,19 @@ def yukle(kok: Path, sha: str = "") -> Veri:
     for kid, k in ogeler.items():
         if not isinstance(k, dict):
             continue
-        v.klipler.append(klip_coz(str(kid), k, taban, kanal_gor, "komixi_youtube" in v.hesap_durum))
-    v.klipler.sort(key=lambda k: (k.tarih or datetime.min.replace(tzinfo=timezone.utc), k.kimlik), reverse=True)
+        v._klipler.append(klip_coz(str(kid), k, taban, kanal_gor, "komixi_youtube" in v.hesap_durum))
+    v._klipler.sort(key=lambda k: (k.tarih or datetime.min.replace(tzinfo=timezone.utc), k.kimlik), reverse=True)
     return v
 
 
 # Defterde olup kanal listesinde olmayan YouTube videolarının herkese açık ölçümü (oEmbed, hesap/çerez yok):
 # 200 = herkese açık ya da liste dışı, 401/403 = gizli (video var), 404/400 = YouTube'da yok.
 YT_OLCUM_DURUM = {
-    "acik": "YouTube'da açık — kanal listesi henüz yenilenmedi",
+    "acik": "Bağlantı erişilebilir — herkese açık olduğu doğrulanamadı",
     "gizli": "Gizli — video var ama herkese açık kanal listesinde görünmez",
     "silinmis": "YouTube'da yok — silinmiş ya da kaldırılmış",
 }
-YT_OLCUM_GORUNURLUK = {"acik": "public", "gizli": "private", "silinmis": "silinmis"}
+YT_OLCUM_GORUNURLUK = {"acik": "unknown", "gizli": "private", "silinmis": "silinmis"}
 
 
 def yt_olcum_kodu(http_kodu: int) -> str:
@@ -461,12 +600,16 @@ def yt_olcum_uygula(v: "Veri", olcum: dict) -> None:
         o = olcum.get(g.kimlik) if g.kaynak == "defter" and g.platform == "youtube" else None
         if not o or o.get("durum") not in YT_OLCUM_DURUM:
             continue
+        # oEmbed liste dışı videoları da açabilir. Tek başına herkese açık olma kanıtı değildir.
+        if o["durum"] == "acik" and g.gorunurluk == "private":
+            continue
         g.yt_olcum, g.yt_olcum_zaman = o["durum"], zaman_coz(o.get("zaman"))
         g.durum = YT_OLCUM_DURUM[o["durum"]]
-        g.gorunurluk = {"acik": "public", "gizli": "private"}.get(o["durum"], g.gorunurluk)
+        if o["durum"] == "gizli":
+            g.gorunurluk = "private"
     for k in v.klipler:
         o = olcum.get(k.youtube_kimlik) if k.kanal_gorunurluk == "yok" else None
-        if o and o.get("durum") in YT_OLCUM_GORUNURLUK:
+        if o and o.get("durum") in ("gizli", "silinmis"):
             k.kanal_gorunurluk = YT_OLCUM_GORUNURLUK[o["durum"]]
 
 
@@ -514,6 +657,8 @@ def klip_coz(kid: str, k: dict, taban: str, kanal_gor: dict[str, str], kanal_var
     gor = ""
     if ytk and kanal_var:
         gor = kanal_gor.get(ytk, "yok")
+    if yt and gor != "public":
+        baslik, kapak, yt = "Video bilgileri gizli", "", ""
     sure = k.get("sure") if isinstance(k.get("sure"), (int, float)) else None
     return Klip(kimlik=kid, yayinci=yayinci, oyun=str(k.get("oyun") or ""), baslik=baslik, tur=str(k.get("tur") or ""),
                 durum=durum, durum_ad=durum_ad, neden=neden, tarih=tarih, sure_sn=sure, kapak=kapak,

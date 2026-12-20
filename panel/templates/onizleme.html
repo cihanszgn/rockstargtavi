@@ -24,14 +24,27 @@
   {% endif %}
 </section>
 {% endif %}
+{% set gorsel = onay_adresi and (gorseller is defined or gorsel_ozellik_acik is defined and not medya_url) %}
+{% if gorsel and not hatalar %}
+{% include "_tekrar_gorsel.html" %}
+{% elif onay_adresi and medya_url and not hatalar %}
+<section class="bolum blok" aria-labelledby="video-baslik">
+  <h2 id="video-baslik">Paylaşılacak video</h2>
+  <p><strong>{{ "Kaynak video yerine seçtiğin video kullanılacak." if medya_degisti else "Kaynak gönderinin videosu kullanılacak." }}</strong></p>
+  <video controls playsinline class="telefon" preload="metadata" aria-label="Paylaşılacak video" src="{{ medya_url }}"></video>
+</section>
+{% endif %}
 {% if satirlar %}
 <section class="bolum blok" aria-labelledby="degisim-baslik">
-  <h2 id="degisim-baslik">Ne değişecek</h2>
+  <h2 id="degisim-baslik">{{ "Yeni gönderi" if onay_adresi else "Ne değişecek" }}</h2>
   <table class="tablo yigin fark-tablo">
-    <thead><tr><th scope="col">Ne</th><th scope="col">Şu an</th><th scope="col">Kaydedince</th></tr></thead>
+    <thead><tr><th scope="col">Ne</th>{% if not onay_adresi %}<th scope="col">Şu an</th>{% endif %}<th scope="col">{{ "Paylaşılacak" if onay_adresi else "Kaydedince" }}</th></tr></thead>
     <tbody>
     {% for s in satirlar %}
-      <tr><td class="genis"><b>{{ s.ad }}</b></td><td data-ad="Şu an"><span class="eski">{{ s.eski or "—" }}</span></td><td data-ad="Kaydedince"><span class="yeni">{{ s.yeni }}</span></td></tr>
+      <tr><td class="genis"><b>{{ s.ad }}</b></td>
+        {% if not onay_adresi %}<td data-ad="Şu an">{% if s.eski %}<span class="eski">{{ s.eski }}</span>{% else %}—{% endif %}</td>{% endif %}
+        <td data-ad="{{ 'Paylaşılacak' if onay_adresi else 'Kaydedince' }}"{% if onay_adresi %} class="genis"{% endif %}><span class="yeni{% if onay_adresi %} tekrar-metin{% endif %}">{{ s.yeni }}</span></td>
+      </tr>
     {% endfor %}
     </tbody>
   </table>
@@ -44,12 +57,16 @@
 {% endfor %}</pre>
 </details>
 {% endif %}
-{% if not hatalar %}
-<form method="post" action="/onay" class="form-alt onay-formu">
+{% if not hatalar and (not gorsel or gorsel_ozellik_acik and gorseller and gorseller|length == gorsel_adet) %}
+<form method="post" action="{{ onay_adresi|default('/onay') }}" class="form-alt onay-formu">
   <input type="hidden" name="csrf" value="{{ istek.state.csrf }}">
   <input type="hidden" name="jeton" value="{{ jeton }}">
-  <button type="submit" class="dugme{% if tehlikeli %} tehlikeli{% endif %}"{% if not yazma_acik %} disabled aria-describedby="kapali-not"{% endif %}>{{ simge("tamam") }}{{ dugme }}</button>
+  <button type="submit" class="dugme{% if tehlikeli %} tehlikeli{% endif %}"{% if not yazma_acik %} disabled aria-describedby="kapali-not"{% elif gorsel %} disabled aria-describedby="gorsel-bekle"{% endif %}>{{ simge("tamam") }}{{ dugme }}</button>
   <a class="dugme ikincil" href="{{ geri }}">Vazgeç</a>
+  {% if gorsel and yazma_acik %}
+  <p class="ara-bilgi" id="gorsel-bekle" role="status">Onay için tüm görsellerin yüklenmesi gerekiyor.</p>
+  <script src="/static/tekrar.js" defer></script>
+  {% endif %}
   {% if not yazma_acik %}<p class="ara-bilgi" id="kapali-not">Yazma kapalı olduğu için kaydedilemez.</p>
   {% else %}<p class="ara-bilgi">Bu önizleme 15 dakika geçerli.</p>{% endif %}
 </form>

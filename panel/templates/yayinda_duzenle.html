@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% from "_ortak.html" import simge, islem_bandi, yazma_uyarisi, rozet_durum %}
+{% block baslik %}Videoyu düzenle{% endblock %}
+{% block icerik %}
+<div class="bas">
+  <p class="geri-bag"><a href="/yayinda">{{ simge("geri") }}Paylaşılanı düzenle</a></p>
+  <h1>Videoyu düzenle</h1>
+  <p>ctrl-agame YouTube · {% if oge.url %}<a href="{{ oge.url }}" target="_blank" rel="noopener noreferrer">YouTube'da aç {{ simge("dis") }}</a>{% endif %}
+    <span class="kimlik">{{ oge.kimlik }}</span></p>
+</div>
+{{ islem_bandi(islem, uyari, commit_bag) }}
+{{ yazma_uyarisi(yazma_acik, yazma_neden) }}
+{% if not kanal_ayarli %}
+<div class="hata-kutu" role="status">{{ simge("uyari") }}<div><b>ctrl-agame kanal kimliği henüz ayarlanmadı.</b>
+  <p>Düzenleme sıraya girer ama iş, kanal kimliği ayarlanana dek YouTube'a hiçbir şey yazmaz.</p></div></div>
+{% endif %}
+{% if bekliyor %}
+<div class="bilgi-kutu" role="status">{{ simge("saat") }}<div><b>Bu video için bekleyen bir düzenleme var.</b>
+  <p>Sonucu birkaç dakika içinde aşağıda görünür; ondan sonra yeniden düzenleyebilirsin.</p></div></div>
+{% endif %}
+
+<section class="bolum blok" aria-labelledby="m-baslik">
+  <h2 id="m-baslik">Metin</h2>
+  <p class="ara-bilgi">Kutularda videonun şu anki metni var{% if liste_zaman %} (liste {{ once(liste_zaman) }} okundu){% endif %}. Değiştirip Önizle'ye bas: önce ne değişeceğini görürsün, sonra ikinci kez onaylarsın. YouTube Studio'da bu arada değiştirdiysen iş bunu fark eder ve hiçbir şey yazmaz.</p>
+  <form method="post" action="/yayinda/onizle" class="form">
+    <input type="hidden" name="csrf" value="{{ istek.state.csrf }}"><input type="hidden" name="kimlik" value="{{ oge.kimlik }}">
+    <label for="y-baslik">Başlık <span class="metin-soluk">(en çok {{ sinir.baslik }} karakter, tek satır, &lt; ve &gt; olmadan)</span></label>
+    <input id="y-baslik" name="baslik" value="{{ metin.baslik }}" required autocomplete="off" lang="tr">
+    <label for="y-aciklama">Açıklama <span class="metin-soluk">(en çok {{ sinir.aciklama }} karakter ve {{ sinir.aciklama_bayt }} bayt; Türkçe harfler 2 bayt sayılır)</span></label>
+    <textarea id="y-aciklama" name="aciklama" rows="10" lang="tr">{{ metin.aciklama }}</textarea>
+    {% if etiket_var %}
+    <label for="y-etiket">Etiketler <span class="metin-soluk">(her satıra bir etiket; hepsi birlikte en çok {{ sinir.etiket }} karakter)</span></label>
+    <textarea id="y-etiket" name="etiketler" rows="4" autocomplete="off" lang="tr">{{ etiket_metin }}</textarea>
+    {% else %}
+    <p class="ara-bilgi">{{ simge("kilit") }}Bu videonun etiketleri henüz okunmadı (liste bir sonraki ölçümde gelir); şimdilik başlık ve açıklama düzenlenebilir, etiketler olduğu gibi kalır.</p>
+    {% endif %}
+    <div class="form-alt">
+      <button type="submit" class="dugme"{% if bekliyor or not yazma_acik %} disabled{% endif %}>{{ simge("goz") }}Önizle</button>
+      <a class="dugme ikincil" href="/yayinda">Vazgeç</a>
+    </div>
+  </form>
+</section>
+
+<section class="bolum blok" aria-labelledby="g-baslik">
+  <h2 id="g-baslik">Bu videodaki düzenlemeler</h2>
+  {% if islemler %}
+  <table class="tablo yigin">
+    <thead><tr><th scope="col">Ne zaman</th><th scope="col">Ne</th><th scope="col">Durum</th><th scope="col">Ayrıntı</th><th scope="col">İşlem</th></tr></thead>
+    <tbody>
+    {% for i in islemler %}
+      <tr>
+        <td>{% if i.zaman %}<time datetime="{{ i.zaman.isoformat() }}">{{ i.zaman|tr }}</time>{% endif %}</td>
+        <td data-ad="Ne">{{ "Geri alma" if i.tur == "yayin_geri_al" else (i.alanlar|join(", ") or "Düzenleme") }}</td>
+        <td data-ad="Durum">{{ rozet_durum(i.sinif, i.durum_ad) }}</td>
+        <td data-ad="Ayrıntı" class="genis">{{ i.ayrinti or "—" }}</td>
+        <td data-ad="İşlem">
+          {% if i.geri_alinabilir %}
+          <form method="post" action="/yayinda/geri-al">
+            <input type="hidden" name="csrf" value="{{ istek.state.csrf }}"><input type="hidden" name="hedef" value="{{ i.id }}">
+            <button type="submit" class="dugme ikincil"{% if not yazma_acik %} disabled{% endif %}>{{ simge("geri") }}Geri al</button>
+          </form>
+          {% else %}<span class="metin-soluk">—</span>{% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="metin-soluk">Bu video panelden henüz düzenlenmedi.</p>
+  {% endif %}
+</section>
+{% endblock %}

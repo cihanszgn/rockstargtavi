@@ -14,6 +14,7 @@ import re
 import secrets
 import socket
 import ssl
+import sqlite3
 import threading
 import time
 import xml.etree.ElementTree as ET
@@ -26,7 +27,7 @@ from starlette.responses import JSONResponse, RedirectResponse
 
 from . import app as A
 from . import auth, denetim, dogrula, jsonmetin, kesit, komixi_c, settings_tr
-from .yazici_istemci import yeni_istek
+from .yazici_istemci import KuyrugaBirakilmadi, yeni_istek
 
 GITHUB_COMMIT = "https://github.com/cihanszgn/rockstargtavi/commit/"
 ONIZLEME_SURE = 900
@@ -85,10 +86,13 @@ def _sonuc_durum_kodu(durum: str) -> int:
 async def _yaz(request: Request, *, dosya: str, eylem: str, ozet: str, mesaj: str, yamalar: list | None = None,
                komut: dict | None = None, geri_alinan: str = "", geri_al_sha: str = "", istek_id: str = "") -> dict:
     p = request.app.state.panel
-    acik, neden = yazma_durumu(p)
-    if not acik:
-        return {"durum": "kapali", "mesaj": neden}
-    bekle = p.denetim.sinir_bekle(_oturum_kisa(request))
+    try:
+        acik, neden = yazma_durumu(p)
+        if not acik:
+            return {"durum": "kapali", "mesaj": neden}
+        bekle = p.denetim.sinir_bekle(_oturum_kisa(request))
+    except (OSError, sqlite3.Error):
+        return {"durum": "kapali", "mesaj": "Yazma ön denetimi tamamlanamadı; istek gönderilmedi."}
     if bekle:
         return {"durum": "sinir", "mesaj": f"Çok sık yazma isteği. {bekle} saniye sonra yeniden deneyin.", "bekle": bekle}
     tur = "yama" if yamalar is not None else "komut_ekle"
@@ -100,18 +104,38 @@ async def _yaz(request: Request, *, dosya: str, eylem: str, ozet: str, mesaj: st
         dogrula.istek_dogrula(istek)
         dogrula.uygula(dosya, _dosya_metni(p, dosya), istek, kok=p.kok)
     except dogrula.Cakisma as e:
-        p.denetim.ekle(istek, ip=ip, eylem=eylem, ozet=ozet, durum="cakisma", mesaj=str(e), geri_alinan=geri_alinan)
+        try:
+            p.denetim.ekle(istek, ip=ip, eylem=eylem, ozet=ozet, durum="cakisma", mesaj=str(e), geri_alinan=geri_alinan)
+        except (OSError, sqlite3.Error):
+            pass
         return {"durum": "cakisma", "mesaj": str(e), "denetim": istek["id"]}
     except dogrula.Hata as e:
-        p.denetim.ekle(istek, ip=ip, eylem=eylem, ozet=ozet, durum="red", mesaj=str(e), geri_alinan=geri_alinan)
+        try:
+            p.denetim.ekle(istek, ip=ip, eylem=eylem, ozet=ozet, durum="red", mesaj=str(e), geri_alinan=geri_alinan)
+        except (OSError, sqlite3.Error):
+            pass
         return {"durum": "red", "mesaj": str(e), "denetim": istek["id"]}
-    p.denetim.ekle(istek, ip=ip, eylem=eylem, ozet=ozet, geri_alinan=geri_alinan)
+    except (OSError, sqlite3.Error):
+        return {"id": istek["id"], "durum": "kapali", "mesaj": "Ön denetim tamamlanamadı; istek gönderilmedi."}
+    try:
+        p.denetim.ekle(istek, ip=ip, eylem=eylem, ozet=ozet, geri_alinan=geri_alinan)
+        # INSERT OR IGNORE preserves a previous attempt. Reset it before dispatch,
+        # so a crash cannot leave an old pre-enqueue rejection as current evidence.
+        p.denetim.sonuclandir(istek["id"], {"durum": "bekliyor"})
+    except (OSError, sqlite3.Error):
+        return {"id": istek["id"], "durum": "kapali", "mesaj": "Denetim kaydı yazılamadı; istek gönderilmedi."}
     try:
         sonuc = await run_in_threadpool(p.yazici.gonder, istek)
+    except KuyrugaBirakilmadi:
+        sonuc = {"id": istek["id"], "durum": "kapali", "mesaj": "İstek kuyruğa bırakılamadı; yeniden deneyebilirsiniz."}
     except OSError as e:
-        sonuc = {"id": istek["id"], "durum": "hata", "mesaj": f"İstek yazıcıya bırakılamadı ({type(e).__name__})."}
+        sonuc = {"id": istek["id"], "durum": "hata", "mesaj": f"Gönderim sonucu doğrulanamadı ({type(e).__name__})."}
     if sonuc.get("durum") != "bekliyor":
-        p.denetim.sonuclandir(istek["id"], sonuc)
+        try:
+            p.denetim.sonuclandir(istek["id"], sonuc)
+        except (OSError, sqlite3.Error):
+            # The queue outcome remains authoritative even if audit storage fails.
+            pass
     if sonuc.get("durum") == "tamam":
         threading.Thread(target=_yazma_sonrasi, args=(p,), daemon=True).start()
     return {**sonuc, "denetim": istek["id"]}
@@ -189,16 +213,17 @@ def _birlesik_fark(p, dosya: str, yamalar: list) -> tuple[str, str]:
 
 def _onizleme_sayfasi(request: Request, *, baslik: str, aciklama: str, satirlar: list[dict], dosya: str,
                       yamalar: list | None, komut: dict | None, eylem: str, ozet: str, mesaj: str, geri: str,
-                      dugme: str, tehlikeli: bool = False, ek: dict | None = None, hatalar: list | None = None):
+                      dugme: str, tehlikeli: bool = False, ek: dict | None = None, hatalar: list | None = None,
+                     yayin_kaniti: str | None = None):
     p = request.app.state.panel
     fark, hata = ("", "")
     if yamalar is not None:
         fark, hata = _birlesik_fark(p, dosya, yamalar)
     hatalar = list(hatalar or []) + ([hata] if hata else [])
     jeton = "" if hatalar else _onizleme_kaydet(request, {"dosya": dosya, "yamalar": yamalar, "komut": komut,
-                                                          "eylem": eylem, "ozet": ozet, "mesaj": mesaj, "geri": geri})
+                                                          "yayin_kaniti": yayin_kaniti, "eylem": eylem, "ozet": ozet, "mesaj": mesaj, "geri": geri})
     return A.sayfa(request, "onizleme.html", {
-        "aktif": {"ayar": "ayarlar", "kaynak": "kaynaklar"}.get(eylem, "ctrl"), "baslik": baslik, "aciklama": aciklama,
+        "aktif": {"ayar": "ayarlar", "kaynak": "kaynaklar", "yayin": "yayinda"}.get(eylem, "ctrl"), "baslik": baslik, "aciklama": aciklama,
         "satirlar": satirlar, "fark": fark, "hatalar": hatalar, "jeton": jeton, "geri": geri, "dugme": dugme,
         "tehlikeli": tehlikeli, "dosya": dosya, "ek": ek or {}, **_ortak_baglam(request)}, 400 if hatalar else 200)
 
@@ -223,6 +248,13 @@ async def onay(request: Request):
         engel = await run_in_threadpool(kesit.onay_al, p, o["komut"])
         if engel:
             return _yonlendir(o["geri"], {"durum": "cakisma", "mesaj": engel})
+    yayin_k = o["komut"] is not None and o["komut"].get("tur") in ("yayin_guncelle", "yayin_geri_al")
+    if yayin_k or o["eylem"] == "yayin":
+        from . import yayinda    # Aynı video için bekleyen düzenleme varken ikinci komut yazılmaz (iki sekme / çift basış).
+        engel = await run_in_threadpool(yayinda.onay_al, p, o["komut"], o.get("yayin_kaniti"))
+        if engel:
+            return _yonlendir(o["geri"], {"durum": "cakisma", "mesaj": engel})
+    sonuc = None
     try:
         if o["komut"] is not None:
             o["komut"] = {**o["komut"]}
@@ -238,6 +270,10 @@ async def onay(request: Request):
     finally:
         if kesit_k:
             kesit.onay_birak(o["komut"])
+        if yayin_k:
+            yayinda.onay_birak(p, o["komut"], sonuc)
+    if sonuc.get("durum") == "red":
+        return A.sayfa(request, "hata.html", {"baslik": "İstek reddedildi", "mesaj": sonuc["mesaj"]}, 400)
     if kesit_k:
         await p.komixi.uyar()
     if o["komut"] is not None and o["komut"].get("tur") == "komixi_paylas":
@@ -270,6 +306,19 @@ AYAR_BOLUMLERI = [
 ]
 BIRIM = {"tam": "", "ondalik": "saat", "saat": "", "aralik": ""}
 SAAT_BIRIM = {("en_eski_gun",): "gün", ("klip", "otomatik_taze_saat"): "saat", ("klip", "otomatik_kuyruk_gun"): "gün"}
+
+# Consumer defaults: sosyal_kuyruk enables missing content types;
+# sosyal_yayinla enables klip.youtube and disables missing account switches.
+AYAR_BOOL_VARSAYILAN = {
+    **{("hesaplar", d, p): False for d in dogrula.DILLER for p in dogrula.PLATFORMLAR},
+    **{("turler", t): True for t in dogrula.TURLER},
+    ("klip", "youtube"): True,
+}
+
+
+def _ayar_bool_degeri(belge, yol) -> bool:
+    deger = dogrula.deger_al(belge, yol)
+    return AYAR_BOOL_VARSAYILAN[tuple(yol)] if deger is YOK else bool(deger)
 
 
 def _anahtar(yol) -> str:
@@ -305,7 +354,9 @@ def ayar_alanlari(belge: dict) -> list[dict]:
             etiket, yardim = _etiket(yol)
             a = {"ad": _anahtar(yol), "etiket": etiket, "yardim": yardim, "tur": tur, "en_az": en_az, "en_cok": en_cok,
                  "birim": SAAT_BIRIM.get(yol, BIRIM.get(tur, "")), "yok": v is YOK}
-            if tur == "saat":
+            if tur == "bool":
+                a["deger"] = _ayar_bool_degeri(belge, yol)
+            elif tur == "saat":
                 a["deger"] = _tr_saat(v) if isinstance(v, int) else ""
                 a["utc"] = v if isinstance(v, int) else ""
             elif tur == "aralik":
@@ -320,10 +371,9 @@ def ayar_alanlari(belge: dict) -> list[dict]:
 
 
 def hesap_matrisi(belge: dict) -> dict:
-    h = belge.get("hesaplar") if isinstance(belge.get("hesaplar"), dict) else {}
     return {"platformlar": [{"anahtar": p, "ad": settings_tr.PLATFORM_AD.get(p, p)} for p in dogrula.PLATFORMLAR],
             "diller": [{"anahtar": d, "ad": settings_tr.DIL_AD.get(d, d),
-                        "degerler": [{"ad": f"hesaplar.{d}.{p}", "deger": bool((h.get(d) or {}).get(p)),
+                        "degerler": [{"ad": f"hesaplar.{d}.{p}", "deger": _ayar_bool_degeri(belge, ("hesaplar", d, p)),
                                       "etiket": f"{settings_tr.DIL_AD.get(d, d)} · {settings_tr.PLATFORM_AD.get(p, p)}"}
                                      for p in dogrula.PLATFORMLAR]} for d in dogrula.DILLER]}
 
@@ -360,6 +410,8 @@ def ayar_formu_coz(form: dict, eski: dict) -> tuple[dict, list[str]]:
                 if f"var:{ad}" not in form:
                     continue
                 deger = form.get(ad) == "1"
+                if onceki is YOK and deger == _ayar_bool_degeri(eski, yol):
+                    continue
             elif tur == "aralik":
                 a, b = (str(form.get(f"{ad}.{i}", "")).strip() for i in (0, 1))
                 if f"{ad}.0" not in form:
@@ -841,7 +893,7 @@ def komut_sonuclari(p) -> dict:
 
 KOMUT_DURUM = {"tamam": ("Paylaşıldı", "iyi"), "atlandi": ("Atlandı", "uyari"), "hata": ("Hata", "kotu"),
                "suresi_doldu": ("Süresi doldu", "uyari"), "isleniyor": ("İşleniyor", "notr"),
-               "iptal": ("İptal edildi", "notr")}
+               "iptal": ("İptal edildi", "notr"), "elle_bak": ("Elle bakılmalı", "kotu")}
 
 
 def sira_baglami(p) -> dict:
@@ -871,17 +923,22 @@ def sira_baglami(p) -> dict:
     for k in sorted((k for k in komutlar if isinstance(k, dict)), key=lambda k: str(k.get("olusturma")), reverse=True)[:20]:
         s = sonuclar.get(k.get("id")) or {}
         son = dogrula.zaman(k.get("son"))
+        yayin = k.get("tur") in ("yayin_guncelle", "yayin_geri_al")
         if s:
-            ad, sinif = KOMUT_DURUM.get(s.get("durum"), (str(s.get("durum")), "notr"))
+            if yayin:
+                from . import yayinda
+                ad, sinif = yayinda.durum_adi(k["tur"], s.get("durum"))
+            else:
+                ad, sinif = KOMUT_DURUM.get(s.get("durum"), (str(s.get("durum")), "notr"))
         elif son and son < simdi:
             ad, sinif = "Süresi doldu (işlenmedi)", "uyari"
         else:
             ad, sinif = "Paylaşım akışını bekliyor", "notr"
         x = icerik.get(k.get("oge"))
-        kl.append({"baslik": _oge_ozet(x)["baslik"] if x else k.get("oge"), "dil": k.get("dil"),
-                   "hedef": ("İptal isteği" if k.get("tur") == "komixi_iptal"
+        kl.append({"baslik": "YouTube" if yayin else _oge_ozet(x)["baslik"] if x else k.get("oge"), "dil": k.get("dil"),
+                   "hedef": ("İptal isteği" if k.get("tur") == "komixi_iptal" else "YouTube metni düzenleme" if yayin
                              else settings_tr.PLATFORM_AD.get(k.get("ad"), k.get("ad"))), "durum": ad, "sinif": sinif,
-                   "ayrinti": str(s.get("ayrinti") or "")[:200], "zaman": dogrula.zaman(k.get("olusturma"))})
+                   "ayrinti": "" if yayin else str(s.get("ayrinti") or "")[:200], "zaman": dogrula.zaman(k.get("olusturma"))})
     sira_ids = {o["kimlik"] for o in p.sira.ogeler}
     yakin = sorted((_oge_ozet(x) for x in icerik.values() if x["id"] not in sira_ids and x.get("tur") not in ("klip", "derleme")),
                    key=lambda o: o["tarih"], reverse=True)[:30]

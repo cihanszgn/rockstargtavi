@@ -29,7 +29,7 @@ METIN = {"baslik": "Son saniyede gelen kurtarış", "aciklama": "Takım arkadaş
 
 def kkomut(kid=ID1, kanal="ctrl-agame", platformlar=("youtube", "instagram"), kip="paylas", zaman=None,
            metin=None, sha=SHA, poster=True, olusturma=None):
-    metin = dict(metin or METIN)
+    metin = dict(metin or (dict(METIN, baslik="", etiketler=[]) if list(platformlar) == ["instagram"] else METIN))
     olusturma = olusturma or SIMDI - timedelta(minutes=5)
     platformlar = list(platformlar)
     k = {"id": kid, "tur": "kesit_paylas", "oge": "kesit-" + TASLAK, "dil": "tr",
@@ -37,14 +37,31 @@ def kkomut(kid=ID1, kanal="ctrl-agame", platformlar=("youtube", "instagram"), ki
          "platformlar": platformlar, "kip": kip, "metin": metin, "metin_ozeti": ks.metin_ozeti(metin),
          "video_sha256": sha, "surum_no": 2, "olusturma": olusturma.isoformat(),
          "son": (olusturma + timedelta(days=3)).isoformat(), "kim": "cio"}
+    k.update(ham_sha256=sha, gizlilik="public", hesaplar={
+        p: ("UC" + ("a" if kanal == "komixi" else "b") * 22 if p == "youtube" else "17841") for p in platformlar})
     if poster:
-        k["poster"] = "e" * 64 + ".jpg"
+        k["poster"] = hashlib.sha256(b"cover").hexdigest() + ".jpg"
     if zaman is not None:
         k["zaman"] = zaman.isoformat()
     return k
 
 
 class KomutSemasi(unittest.TestCase):
+    def test_platform_metin_sinirlari(self):
+        validate = dg.kesit_metin_hatalari
+        m = dict(baslik="", aciklama="x"*2200, etiketler=[])
+        self.assertEqual(validate(m, ["instagram"]), [])
+        self.assertTrue(validate(dict(m, aciklama=m["aciklama"]+"x"), ["instagram"]))
+        self.assertTrue(validate(m, ["youtube"]))
+        for field in ("baslik", "aciklama"):
+            for value in (None, 3, {}, []):
+                for platform in ("youtube", "instagram"):
+                    self.assertTrue(validate(dict(m, **{field:value}), [platform]))
+        self.assertFalse(validate(dict(METIN, etiketler=["two words", "gaming", "#tag"]), ["youtube"]))
+        self.assertTrue(validate(dict(METIN, etiketler=["two words", 3]), ["youtube"]))
+        self.assertTrue(validate(dict(METIN, aciklama="💡"*1251), ["youtube"]))
+        self.assertTrue(validate(dict(METIN, etiketler=["x"*501]), ["youtube"]))
+
     def test_gecerli_komutlar(self):
         for k in (kkomut(), kkomut(kanal="komixi", platformlar=["youtube"]),
                   kkomut(platformlar=["instagram"]), kkomut(kip="zamanla", zaman=SIMDI + timedelta(hours=2))):
@@ -87,7 +104,33 @@ class KomutSemasi(unittest.TestCase):
         self.assertTrue(pk.komut_vakti_geldi(k, SIMDI + timedelta(hours=3)))
 
 
-class Ag(KlipAg):
+def kaydet(path):
+    def save(key, rec):
+        d = json.loads(path.read_text(encoding="utf8")) if path.exists() else {}
+        sy.kayit_yaz(path, {**d, key:rec})
+        return True
+    return save
+
+
+class KimlikAg(KlipAg):
+    def istek(self, method, url, **kw):
+        if method == "GET" and "/youtube/v3/channels?" in url:
+            return 200, {"items":[{"id":"UC"+("a" if self.yt_istemci[-1] == "klip-cid" else "b")*22}]}
+        if method == "GET" and "/me?" in url:
+            return 200, {"id":"17841"}
+        code, body = super().istek(method, url, **kw)
+        if url.endswith("/media_publish") and body.get("id") == "MED1":
+            body = {"id":"12345"}
+        return code, body
+
+    def ham(self, method, url, **kw):
+        code, headers, body = super().ham(method, url, **kw)
+        if method == "PUT" and code in (200, 201) and json.loads(body).get("id") == "YT1":
+            body = json.dumps({"id":"YT123456789", "status":{"privacyStatus":"public"}})
+        return code, headers, body
+
+
+class Ag(KimlikAg):
     """Hangi medya adresinin denetlendiğini/indirildiğini ve YouTube yükleme gövdesini kaydeder."""
 
     def __init__(self, *a, yayinda_degil=(), **k):
@@ -101,7 +144,7 @@ class Ag(KlipAg):
 
     def indir(self, url, azami=None):
         self.indirilen_url.append(url)
-        return super().indir(url, azami)
+        return b"cover" if url.endswith(".jpg") else super().indir(url, azami)
 
     def ham(self, method, url, *, govde=None, basliklar=None, zaman=300):
         if url.split("?")[0] == sy.YT_UST and method == "POST":
@@ -126,8 +169,8 @@ class KesitPaylas(unittest.TestCase):
 
         ag = DegisenAg()
         durum, ayrinti = self.paylas(kkomut(platformlar=["instagram"]), ag)
-        self.assertEqual(durum, "hata")
-        self.assertIn("onaylanan", ayrinti)
+        self.assertEqual(durum, "gonderilmedi")
+        self.assertEqual(ayrinti["hedefler"], {"instagram":"gonderilmedi"})
         self.assertEqual(self.ig_kapsayicilari(ag), [])
 
     def test_youtube_720_yedek_yolu_da_video_hashini_denetler(self):
@@ -173,12 +216,14 @@ class KesitPaylas(unittest.TestCase):
         a = ayar(instagram_reel=True, youtube=True)
         a["youtube"] = {"gizlilik": "private"}   # ortak ayar gizli olsa da panelden paylaşılan kesit açık gider
         a["klip"] = {"youtube": True, "instagram": False, "komixi_gunluk_toplam": 8, **klip}
+        a["hesaplar"]["tr"].update(youtube_kanal_kimligi="UC"+"b"*22, instagram_kullanici_kimligi="17841")
+        a["klip"]["youtube_kanal_kimligi"] = "UC"+"a"*22
         return a
 
-    def paylas(self, k, ag, a=None, dry=False, simdi=None, iptal_denetle=None):
+    def paylas(self, k, ag, a=None, dry=False, simdi=None, iptal_denetle=None, save=None):
         return sy.kesit_paylas(k, a or self.ayar_(), kayit_yolu=self.kayit, tum={**SIRLAR, **KLIP_SIRLARI}, ag=ag,
                                dry_run=dry, simdi=simdi or SIMDI.replace(hour=12), taban=TABAN,
-                               iptal_denetle=iptal_denetle, cikti=lambda *_: None)
+                               iptal_denetle=iptal_denetle or (lambda _:False), rezervasyon=save or kaydet(self.kayit), cikti=lambda *_: None)
 
     def kayitlar(self):
         return json.loads(self.kayit.read_text(encoding="utf-8")) if self.kayit.exists() else {}
@@ -189,21 +234,67 @@ class KesitPaylas(unittest.TestCase):
     def ig_kapsayicilari(self, ag):
         return [c for c in ag.cagrilar if c[0] == "POST" and c[1].endswith("/media")]
 
+    def test_youtube_gizlilik_dogrulanmazsa_basarili_gorunmez(self):
+        class Belirsiz(Ag):
+            def ham(self, method, url, **kwargs):
+                code, headers, body = super().ham(method, url, **kwargs)
+                return code, headers, body.replace("public","private") if method == "PUT" else body
+        ag = Belirsiz()
+        k = kkomut(platformlar=["youtube"])
+        self.assertEqual(self.paylas(k, ag)[0], "elle_bak")
+        self.assertEqual(self.paylas(dict(k,id=ID2), YasakAg())[0], "atlandi")
+        self.assertNotIn("dogrulandi", next(iter(self.kayitlar().values())))
+
+    def test_yanlis_gercek_hesap_yayinlanmaz(self):
+        class Yanlis(Ag):
+            def istek(self, method, url, **kw):
+                if method == "GET" and "/youtube/v3/channels?" in url:
+                    return 200, {"items":[{"id":"UC"+"z"*22}]}
+                if method == "GET" and "/me?" in url:
+                    return 200, {"id":"123456"}
+                return super().istek(method, url, **kw)
+        for platform in ("youtube", "instagram"):
+            ag = Yanlis()
+            self.assertEqual(self.paylas(kkomut(platformlar=[platform]), ag)[0], "gonderilmedi")
+            self.assertFalse(self.ig_kapsayicilari(ag) or self.yt_yuklemeleri(ag))
+            self.assertEqual(self.kayitlar(), {})
+
     def test_ctrl_agame_youtube_ve_reels_tek_sefer(self):
         ag = Ag()
         durum, ayrinti = self.paylas(kkomut(), ag)
         self.assertEqual(durum, "tamam", ayrinti)
-        self.assertIn("youtube.com/shorts/", ayrinti)
+        self.assertEqual(ayrinti["hedefler"], {"youtube":"tamam", "instagram":"tamam"})
         self.assertEqual((len(self.yt_yuklemeleri(ag)), len(self.ig_kapsayicilari(ag))), (1, 1))
         self.assertEqual(sorted(self.kayitlar()), [f"kesit-{TASLAK}|tr|instagram|reel", f"kesit-{TASLAK}|tr|youtube|short"])
         self.assertEqual({v["durum"] for v in self.kayitlar().values()}, {"tamam"})
         g = ag.govdeler[0]
         self.assertEqual(g["status"]["privacyStatus"], "public")
         self.assertEqual(g["snippet"]["title"], METIN["baslik"])
-        self.assertIn("#oyun", g["snippet"]["description"])
-        self.assertIn("#Shorts", g["snippet"]["description"])
+        self.assertEqual(g["snippet"]["description"], METIN["aciklama"])
+        self.assertEqual(g["snippet"]["tags"], METIN["etiketler"])
         self.assertEqual(ag.yt_istemci, ["cid"], "ctrl-agame TR YouTube hesabı")
         self.assertIn(MP4, ag.indirilen_url)
+
+    def test_onayli_metin_aynen_gider(self):
+        class Caption(Ag):
+            def istek(self, method, url, **kw):
+                if url.endswith("/media"):
+                    self.caption = kw["veri"]["caption"]
+                return super().istek(method, url, **kw)
+        ag = Caption()
+        m = dict(baslik="🎥 Başlık", aciklama="  🔥 #etiket\n  ", etiketler=["iki kelime", "#ham"])
+        self.assertEqual(self.paylas(kkomut(metin=m), ag)[0], "tamam")
+        self.assertEqual(ag.caption, m["aciklama"])
+        snippet = ag.govdeler[0]["snippet"]
+        self.assertEqual((snippet["title"],snippet["description"],snippet["tags"]), tuple(m.values()))
+
+    def test_kapak_degismis(self):
+        ag = Ag()
+        k = kkomut(platformlar=["instagram"])
+        k["poster"] = hashlib.sha256(b"other").hexdigest() + ".jpg"
+        self.assertEqual(self.paylas(k, ag)[0], "gonderilmedi")
+        self.assertFalse(self.ig_kapsayicilari(ag))
+        self.assertEqual(self.kayitlar(), {})
 
     def test_gh_yeniden_kosusu_ve_ikinci_komut_yeniden_yuklemez(self):
         ag = Ag()
@@ -285,13 +376,91 @@ class KesitPaylas(unittest.TestCase):
         self.assertEqual(durum, "tamam", ayrinti)
         self.assertEqual(self.kayitlar(), {})
 
-    def test_kesin_hatada_kayit_silinir_digeri_kalir(self):
+    def test_iki_tur_iptal_sinirlari(self):
+        for hedef in ("youtube", "instagram"):
+            for sira in range(1, 7):
+                for iptal in (None, True):
+                    with self.subTest(hedef=hedef, sira=sira, iptal=iptal):
+                        self.iki_tur([hedef], sira, iptal)
+
+    def test_iki_tur_kismi_yayin(self):
+        for sira in range(7, 12):
+            for iptal in (None, True):
+                with self.subTest(sira=sira, iptal=iptal):
+                    self.iki_tur(["youtube", "instagram"], sira, iptal)
+
+    def iki_tur(self, hedefler, sira, iptal):
+        with tempfile.TemporaryDirectory() as d:
+            sosyal = pathlib.Path(d)
+            self.kayit = sosyal / "gonderilenler.json"
+            self.kayit.write_text("{}")
+            k = kkomut(platformlar=hedefler)
+            (sosyal / pk.KOMUT_AD).write_text(json.dumps({"komutlar":[k]}), encoding="utf8")
+            ag, denetimler = Ag(), []
+            def denetle(kid):
+                denetimler.append(kid)
+                return iptal if len(denetimler) == sira else False
+            def tur():
+                return pk.komutlari_isle(sosyal, SIMDI, lambda cmd: self.paylas(
+                    cmd, ag, iptal_denetle=denetle), dry_run=False, cikti=lambda *_: None)
+            ilk, = tur()
+            self.assertEqual(denetimler, [ID1] * sira)
+            kayitlar = {v["platform"]:v["asama"] for v in self.kayitlar().values()}
+            if sira <= 3:
+                self.assertEqual(kayitlar, {})
+                self.assertFalse(self.yt_yuklemeleri(ag) or self.ig_kapsayicilari(ag))
+                self.assertEqual(ilk["durum"], "iptal" if iptal else "bekle")
+                if iptal is None:
+                    self.assertEqual([s["durum"] for s in tur()], ["tamam"])
+                    self.assertEqual(len(self.yt_yuklemeleri(ag) + self.ig_kapsayicilari(ag)), 1)
+            elif sira <= 6:
+                self.assertEqual(ilk["durum"], "elle_bak" if sira == 6 else "gonderilmedi")
+                self.assertEqual(kayitlar, {hedefler[0]: "belirsiz" if sira == 6 else "durdu"})
+            else:
+                self.assertEqual(ilk["durum"], "kismi")
+                self.assertEqual(ilk["hedefler"], {"youtube":"tamam", "instagram":
+                    "elle_bak" if sira == 11 else "gonderilmedi"})
+                self.assertEqual(kayitlar["youtube"], "dogrulandi")
+                self.assertEqual(len(self.yt_yuklemeleri(ag)), 1)
+            once = list(ag.cagrilar)
+            self.assertEqual(tur(), [])
+            self.assertEqual(ag.cagrilar, once)
+
+    def test_ack_kaybolursa_yukleme_yok(self):
+        ag = Ag()
+        durum, _ = self.paylas(kkomut(), ag, save=lambda *args: None)
+        self.assertEqual(durum, "elle_bak")
+        self.assertFalse(self.yt_yuklemeleri(ag) or self.ig_kapsayicilari(ag))
+
+    def test_meta_400_yeniden_yayinlanmaz(self):
+        ag = Ag(mutasyon_hatasi={"/media_publish": sy.PaylasimHatasi("2207051 raw-secret", kesin=True)})
+        k = kkomut(platformlar=["instagram"])
+        self.assertEqual(self.paylas(k, ag)[0], "elle_bak")
+        self.assertNotIn("raw-secret", self.kayit.read_text())
+        self.assertEqual(self.paylas(dict(k,id=ID2), YasakAg())[0], "atlandi")
+
+    def test_iptal_kapsayicidan_sonra(self):
+        ag = Ag()
+        k = kkomut(platformlar=["instagram"])
+        durum, _ = self.paylas(k, ag, iptal_denetle=lambda _: bool(self.ig_kapsayicilari(ag)))
+        self.assertEqual(durum, "gonderilmedi")
+        self.assertFalse(any(url.endswith("/media_publish") for _,url in ag.cagrilar))
+
+    def test_iptal_iki_hedef_arasinda(self):
+        ag = Ag()
+        durum, d = self.paylas(kkomut(), ag, iptal_denetle=lambda _: any(
+            v.get("durum") == "tamam" for v in self.kayitlar().values()))
+        self.assertEqual((durum,d["hedefler"]), ("kismi",{"youtube":"tamam","instagram":"gonderilmedi"}))
+        self.assertFalse(self.ig_kapsayicilari(ag))
+
+    def test_kesin_hatada_yalniz_yeni_onay(self):
         ag = Ag(mutasyon_hatasi={"/media": sy.PaylasimHatasi("red", kesin=True)})
         durum, ayrinti = self.paylas(kkomut(), ag)
-        self.assertEqual(durum, "hata", ayrinti)
-        self.assertEqual(list(self.kayitlar()), [f"kesit-{TASLAK}|tr|youtube|short"])
+        self.assertEqual(durum, "kismi", ayrinti)
+        self.assertEqual(ayrinti["hedefler"], {"youtube":"tamam","instagram":"gonderilmedi"})
         ag2 = Ag()
-        durum, ayrinti = self.paylas(kkomut(), ag2)      # sonraki tur yalnız eksik Reels'i dener
+        self.assertEqual(self.paylas(kkomut(), ag2)[0], "atlandi")
+        durum, ayrinti = self.paylas(kkomut(ID2, platformlar=["instagram"]), ag2)
         self.assertEqual(durum, "tamam", ayrinti)
         self.assertEqual((len(self.yt_yuklemeleri(ag2)), len(self.ig_kapsayicilari(ag2))), (0, 1))
 
@@ -304,6 +473,7 @@ class KuyrukIsleme(unittest.TestCase):
                      "hedef": ID1, "olusturma": SIMDI.isoformat(), "son": (SIMDI + timedelta(days=3)).isoformat(),
                      "kim": "cio"}
             self.assertEqual(dg.komut_hatasi(iptal, yeni=True), [])
+            (sosyal / "gonderilenler.json").write_text("{}")
             (sosyal / pk.KOMUT_AD).write_text(json.dumps({"surum": 1, "komutlar": [kkomut(), iptal]}), encoding="utf-8")
             sonuc = pk.komutlari_isle(sosyal, SIMDI, lambda k: self.fail("yürütülmemeli"), dry_run=False,
                                       cikti=lambda *_: None)
@@ -329,7 +499,7 @@ class Uzlastirma(unittest.TestCase):
                 self.assertEqual(rec["durum"], "elle_bak")
                 self.assertIn("onaylanan", rec["not"])
 
-    def test_yarim_kesit_yuklemesi_kendi_medyasindan_surer(self):
+    def test_yarim_kesit_yuklemesi_otomatik_surmez(self):
         rec = {"id": f"kesit-{TASLAK}", "dil": "tr", "hesap": "tr", "platform": "youtube", "bicim": "short",
                "durum": "niyet", "sosyal_tur": "klip", "niyet_zamani": SIMDI.isoformat(),
                "oturum": "https://upload.example/oturum1", "boyut": len(BAYT), "medya_url": MP4}
@@ -340,8 +510,9 @@ class Uzlastirma(unittest.TestCase):
             ks.kaydet(ks.bos_manifest(), klip)
             msj = sy.uzlastir(ag, kayit, {**SIRLAR}, self_ayar(), pathlib.Path(d) / "m.json", lambda: None, SIMDI,
                               klip_yolu=klip, cikti=lambda *_: None)
-        self.assertEqual(rec["durum"], "tamam", msj)
-        self.assertIn(MP4, ag.indirilen_url)
+        self.assertEqual(rec["durum"], "elle_bak", msj)
+        self.assertFalse(ag.cagrilar or ag.indirilen_url)
+        self.assertNotIn("oturum", rec)
 
 
 def self_ayar():

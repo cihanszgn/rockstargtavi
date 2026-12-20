@@ -113,7 +113,8 @@ class Yazici:
         if sahne != [dosya]:
             _git(self.depo, "reset", "--quiet", "--hard", "HEAD")
             raise dogrula.Hata("Sahnede beklenmeyen dosya var; commit yapılmadı.")
-        mesaj = f"panel: {istek['mesaj']}\n\n"
+        konu = "yayın onayı" if (istek.get("komut") or {}).get("tur") in dogrula.ELLE else istek["mesaj"]
+        mesaj = f"panel: {konu}\n\n"
         if istek.get("geri_al"):
             mesaj += f"This reverts commit {istek['geri_al']}.\n\n"
         mesaj += f"Panel-Istek: {istek['id']}\nPanel-Kim: {istek['kim']}\n"
@@ -157,6 +158,10 @@ class Yazici:
             try:
                 self.esitle()
                 eski = self._dosya_metni(dosya)
+                if (istek.get("komut") or {}).get("tur") in dogrula.ELLE:
+                    # Every retry reads one fresh snapshot. Never treat sparse paths as absent.
+                    for yol in (dogrula.AYAR, dogrula.SONUC, dogrula.DEFTER):
+                        self._dosya_metni(yol)
                 yeni = dogrula.uygula(dosya, eski, istek, kok=self.depo)
                 if eski is not None and yeni == eski:
                     return {"id": kimlik, "durum": "degisiklik_yok", "mesaj": "Dosya zaten bu durumda; commit gerekmedi.",

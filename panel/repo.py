@@ -20,7 +20,12 @@ SEYREK = [
     "/sosyal/*.json",
     "/sosyal/*.md",
     "/otomasyon/*.json",
+    "/otomasyon/fontlar/*.ttf",      # kesit taslağında yazı tipi seçimi ve önizlemesi (Türkçe harf denetimi)
+    "/tools/yazi/Archivo-*.ttf",
     "/tools/*.py",
+    "/panel/__init__.py",
+    "/panel/icerik_kurallari.py",
+    "/panel/paylasim_kurallari.py",
     "/video/senaryo/*.json",
 ]
 VARSAYILAN_URL = "https://github.com/cihanszgn/rockstargtavi.git"

@@ -79,3 +79,48 @@ def font_yolu(t):
             os.fsync(f.fileno())
         os.replace(gecici, yol)
     return str(yol)
+
+
+def turkce_eksik(yol) -> str:
+    """Yazı tipi dosyasında çizilemeyen Türkçe harfler (büyük/küçük). Açılamazsa ValueError."""
+    from fontTools.ttLib import TTFont
+    with TTFont(str(yol), lazy=True) as font:
+        cmap = font.getBestCmap() or {}
+    return "".join(c for c in TURKCE + "ĞÜŞÖÇ" if ord(c) not in cmap)
+
+
+def sunulan_yazi_tipleri(belge, kokler) -> tuple[list[dict], list[tuple[str, str]]]:
+    """Taslakta seçilebilecek yazı tipleri: dosyası panelde okunan ve ğ ü ş ı ö ç İ (büyükleriyle) çizen.
+    Sistem yazı tipi (Arial) panelde denetlenemez ve tarayıcıya verilemez: yalnız stilin ayarı olarak kalır.
+    -> ([{"kimlik", "ad", "yol"}], [(kimlik, Türkçe neden)])"""
+    sunulan, dislanan = [], []
+    for t in (belge or {}).get("yazi_tipleri") or []:
+        if not isinstance(t, dict) or not isinstance(t.get("kimlik"), str):
+            continue
+        k = t["kimlik"]
+        try:
+            if t.get("veri"):
+                yol = font_yolu(t)
+            elif t.get("dosya"):
+                d = str(t["dosya"])
+                if ".." in d or d.startswith(("/", "\\")) or ":" in d:
+                    raise FileNotFoundError
+                yol = next((str(Path(kok) / d) for kok in kokler if kok and (Path(kok) / d).is_file()), None)
+                if yol is None:
+                    raise FileNotFoundError
+            else:
+                dislanan.append((k, "sistem yazı tipi: panel dosyasını göremez, Türkçe harfleri denetlenemez; "
+                                    "yalnız stilin ayarı olarak kullanılır"))
+                continue
+            eksik = turkce_eksik(yol)
+        except FileNotFoundError:
+            dislanan.append((k, "yazı tipi dosyası bulunamadı"))
+            continue
+        except Exception:  # noqa: BLE001 - bozuk dosya sayfayı düşürmez
+            dislanan.append((k, "yazı tipi dosyası açılamadı"))
+            continue
+        if eksik:
+            dislanan.append((k, f"Türkçe harf eksik: {' '.join(eksik)}"))
+            continue
+        sunulan.append({"kimlik": k, "ad": str(t.get("ad") or k)[:60], "yol": yol})
+    return sunulan, dislanan

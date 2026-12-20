@@ -107,6 +107,9 @@ class Merkez:
         self.baglandi = 0.0
         self.ajan: dict = {}
         self._k = threading.RLock()
+        # Ajandan gelen her merhaba/durum mesajı sayılır: kirası dolan iş, ajan hâlâ bağlıyken ondan haber gelmeden
+        # yeniden kiralanmaz (uykudan uyanan bilgisayar önce iş isteyip sonra durum yollayabilir).
+        self._durum_donem, self._durum_sayac = secrets.token_hex(4), 0
         self._isler: list[dict] = _oku(self.kok / "isler.json", {}).get("isler") or []
         self._kut: dict | None = None
         self._kut_an = -1.0
@@ -123,7 +126,17 @@ class Merkez:
 
     def ajan_ozeti(self) -> dict:
         d = self.ajan.get("durum") or {}
-        return {"acik": self.ajan_acik(), "yapilandirildi": bool(self.ozet), "son_gorulme": _iso(self.son_mesaj or None),
+        with self._k:
+            bekleme = next((i["bekleme"] for i in self._isler
+                            if i["durum"] == "calisiyor" and i.get("bekleme")), None)
+            etkin = next((i["tur"] for i in self._isler if i["durum"] == "calisiyor"), "")
+        tur = _kisa(d.get("agir_is") or d.get("hafif_is"), 40) or etkin
+        not_ = (f"{bekleme['neden']} sürüyor." if bekleme else
+                f"Şu an {IS_AD.get(tur, tur)}." if tur else "Panelden iş bekleniyor.")
+        if etkin and not tur.strip() == "":
+            if not d.get("agir_is") and not d.get("hafif_is") and not bekleme:
+                not_ = "İş bilgisayara iletildi; çalışma durumu henüz doğrulanmadı."
+        return {"is_notu": not_, "acik": self.ajan_acik(), "yapilandirildi": bool(self.ozet), "son_gorulme": _iso(self.son_mesaj or None),
                 "surum": _kisa(self.ajan.get("surum"), 40), "agir_is": _kisa(d.get("agir_is"), 40),
                 "hafif_is": _kisa(d.get("hafif_is"), 40), "disk_bos_gb": d.get("disk_bos_gb")}
 
@@ -178,9 +191,17 @@ class Merkez:
             if degisti:
                 self._kaydet()
 
+    def _durum_isareti(self) -> str:
+        return f"{self._durum_donem}:{self._durum_sayac}"
+
+    def _durum_geldi(self) -> None:
+        with self._k:
+            self._durum_sayac += 1
+
     def _geri_koy(self, i: dict, neden: str, kira_doldu: bool = False, gercek_hata: bool = False) -> None:
         # kira_doldu: iş bilgisayarda hâlâ sürüyor olabilir (uyku); aynı deneme bildirirse geri yazılır
         i["kira_doldu"] = kira_doldu
+        i["doldu_isaret"] = self._durum_isareti() if kira_doldu else ""
         if gercek_hata:
             i['hata_sayisi'] = i.get('hata_sayisi', 0) + 1
         if gercek_hata and i['hata_sayisi'] >= AZAMI_DENEME:
@@ -193,11 +214,14 @@ class Merkez:
         """Sıradaki işi kiralar (önce en eski). Paylaşıma hazırlama en öne alınır."""
         self.kira_tara()
         with self._k:
-            adaylar = [i for i in self._isler if i["durum"] == "bekliyor" and i["agir"] == agir]
+            isaret = self._durum_isareti()
+            adaylar = [i for i in self._isler if i["durum"] == "bekliyor" and i["agir"] == agir
+                       and not (i.get("kira_doldu") and self.ws is not None and i.get("doldu_isaret") == isaret)]
             if not adaylar:
                 return None
             adaylar.sort(key=lambda i: (i["tur"] not in ("paylas_hazirla", "kesit_hazirla"), i["olusturma"]))
             i = adaylar[0]
+            i.pop("bekleme", None)
             i.update(durum="calisiyor", deneme=i["deneme"] + 1, kira=_simdi() + KIRA_SN[agir], guncelleme=_simdi(),
                      jeton=secrets.token_hex(8), kira_doldu=False)
             self._kaydet()
@@ -279,9 +303,12 @@ class Merkez:
         bilgisayar hâlâ çalıştırdığı bir işi bildirirse (kirası bu arada dolup sıraya dönmüş olsa da) iş ona geri
         yazılır: aynı iş ikinci kez başlamaz."""
         calisan = self._calisan_coz(calisan, 50)
+        self._durum_geldi()
         an = _simdi()
         with self._k:
             for i in self._isler:
+                i.pop("bekleme", None)
+                i.pop("bekleme_biliniyor", None)
                 ayni = calisan.get(i["id"]) == i.get("jeton") and bool(i.get("jeton"))
                 if i["durum"] == "calisiyor" and not ayni:
                     self._geri_koy(i, "Bilgisayar ajanı yeniden başladı; iş kaldığı yerden yeniden çalışacak.")
@@ -302,6 +329,7 @@ class Merkez:
         """Ajan her durum mesajında elindeki işleri bildirir: bilgisayar açık ve iş sürüyorsa kira dolmaz
         (uzun yazısız kesim üretimi yarıda sıraya dönmez). Bilgisayar susarsa kira dolar, iş sıraya döner."""
         calisan = self._calisan_coz(calisan, 20)
+        self._durum_geldi()
         if not calisan:
             return
         an = _simdi()
@@ -322,24 +350,43 @@ class Merkez:
         listede olmayan işin bekleme notu silinir. Eski ajan bu alanı göndermez; o zaman hiçbir şey değişmez."""
         bekleyen = {}
         for b in liste[:20]:
-            if isinstance(b, dict) and isinstance(b.get("id"), str) and isinstance(b.get("beri"), (int, float)):
-                bekleyen[b["id"]] = {"beri": float(b["beri"]), "neden": _kisa(b.get("neden"), 60) or "Başka bir klip işi"}
+            if not isinstance(b, dict) or not isinstance(b.get("id"), str):
+                continue
+            beri = b.get("beri")
+            if type(beri) not in (int, float) or not 0 < beri < 253402290000:
+                continue
+            neden = _kisa(b.get("neden"), 60) or "Başka bir klip işi"
+            bekleyen[b["id"]] = {"beri": float(beri), "neden": neden}
+            if b.get("oncelik") is True and neden == "Günlük klip üretimi":
+                bekleyen[b["id"]]["oncelik"] = True
         with self._k:
             for i in self._isler:
+                if i["durum"] == "calisiyor":
+                    i["bekleme_biliniyor"] = True
                 if i["durum"] == "calisiyor" and i["id"] in bekleyen:
-                    i["bekleme"] = bekleyen[i["id"]]
+                    not_ = bekleyen[i["id"]]
+                    if i["tur"] != "kesit_isle":
+                        not_.pop("oncelik", None)
+                    i["bekleme"] = not_
                 else:
                     i.pop("bekleme", None)
 
     def isler(self, oge: str | None = None, adet: int = 30) -> list[dict]:
         with self._k:
             s = [dict(i) for i in self._isler if oge is None or i["oge"] == oge]
+        if not self.ajan_acik():
+            for i in s:
+                if i["durum"] == "calisiyor":
+                    i["baglanti_kesik"] = True
+                    i.pop("bekleme", None)
         return sorted(s, key=lambda i: -i["olusturma"])[:adet]
 
     def sira_ozeti(self) -> dict:
+        acik = self.ajan_acik()
         with self._k:
-            b = sum(1 for i in self._isler if i["durum"] == "bekliyor")
-            c = sum(1 for i in self._isler if i["durum"] == "calisiyor")
+            b = sum(1 for i in self._isler if i["durum"] == "bekliyor"
+                    or (i["durum"] == "calisiyor" and (not acik or i.get("bekleme"))))
+            c = sum(1 for i in self._isler if acik and i["durum"] == "calisiyor" and not i.get("bekleme"))
         return {"bekliyor": b, "calisiyor": c}
 
     async def uyar(self) -> None:
@@ -573,7 +620,35 @@ def suz(ogeler: list[dict], durum: str, yayinci: str, ara: str, sirala: str) -> 
     return sorted(s, key=anahtar, reverse=sirala != "eski")
 
 
-PAYLASIM_BITTI = ("tamam", "atlandi", "hata", "suresi_doldu", "iptal")
+def yayin_engeli(p, k, *, dondur=False):
+    from . import dogrula as dg
+    try:
+        ayar = dg.yayin_belge(p.kok, dg.AYAR)
+        if dondur:
+            dg.hedef_dondur(k, ayar)
+        else:
+            dg.hedef_dogrula(k, ayar)
+        q = dg.yayin_belge(p.kok, dg.KOMUT, {"komutlar": []})["komutlar"]
+        if getattr(p, "denetim", None):
+            for r in p.denetim.liste(dosya=dg.KOMUT):
+                if r["durum"] in ("bekliyor", "tamam") and isinstance(r["yamalar"], dict):
+                    q.append(r["yamalar"])
+        dg.yayin_kontrol(k, q, dg.yayin_belge(p.kok, dg.SONUC, {"sonuclar": {}})["sonuclar"],
+                         dg.yayin_belge(p.kok, dg.DEFTER))
+    except dg.Hata as e:
+        return str(e)
+    except (ValueError, KeyError, TypeError, OSError, AttributeError):
+        return "Yayın kayıtları okunamadı."
+    return None
+
+
+def onay_al(p, komut):
+    if not surum_tutuyor(p.komixi.oge(komut["oge"]), komut):
+        return "Klip değişti. Yeniden onaylayın."
+    return yayin_engeli(p, komut)
+
+
+PAYLASIM_BITTI = ("gonderilmedi", "elle_bak", "kismi", "tamam", "atlandi", "hata", "suresi_doldu", "iptal")
 
 
 def _paylasim_gorunumu(pay: dict, hazirlik: dict | None) -> dict:
@@ -581,13 +656,22 @@ def _paylasim_gorunumu(pay: dict, hazirlik: dict | None) -> dict:
     s, durum = pay["sonuc"], pay["durum"]
     mesaj = str(s.get("ayrinti") or s.get("mesaj") or "")
     ip_s = pay.get("iptal_sonuc") or {}
+    if durum in ("elle_bak", "kismi", "hata"):
+        hedefler = s.get("hedefler")
+        if isinstance(hedefler, dict):
+            ozet = {"tamam": "paylaşıldı", "gonderilmedi": "gönderilmedi", "elle_bak": "kontrol edilmeli"}
+            mesaj = " ".join(f"{ad} {ozet[hedefler[p]]}." for p, ad in (
+                ("youtube", "YouTube"), ("instagram", "Instagram")) if hedefler.get(p) in ozet) or mesaj
+        return {"baslik": "Kısmen paylaşıldı." if durum == "kismi" else "Paylaşım kontrol edilmeli.",
+                "mesaj": mesaj, "sinif": "hata", "sonraki": "Yeniden paylaşmadan önce hedef hesapları kontrol edin."}
     if durum == "tamam" and pay.get("iptal"):
         return {"baslik": "İptal geç kaldı: klip zaten paylaşılmıştı.", "mesaj": mesaj, "sinif": "tamam",
                 "sonraki": "Videoyu kaldırmak istersen YouTube Studio'dan gizle ya da sil."}
     tablo = {
         "tamam": ("Paylaşıldı.", "tamam", "YouTube bağlantısı birkaç dakika içinde yukarıdaki 'YouTube' satırında görünür."),
         "iptal": ("Paylaşım iptal edildi.", "bilgi", "Klip gönderilmedi. İstersen yeniden Paylaş'a basabilirsin."),
-        "atlandi": ("Paylaşım yapılmadı.", "hata", "Nedeni giderip (klibi ve yazısını kontrol edip) yeniden Paylaş'a bas."),
+        "gonderilmedi": ("Paylaşım yapılmadı.", "hata", "Hedef hesabı kontrol edip yeniden Paylaş'a bas."),
+        "atlandi": ("Paylaşım atlandı.", "hata", "Yeniden paylaşmadan önce hedef hesabı kontrol edin."),
         "hata": ("Paylaşım başarısız.", "hata", "Biraz sonra yeniden Paylaş'a bas; aynı hata sürerse bu kutunun ekran "
                                                "görüntüsünü al."),
         "suresi_doldu": ("Komutun süresi doldu, paylaşılmadı.", "hata", "Klip bilgisayarda hazırlanmadan gönderilemez: "
@@ -614,7 +698,7 @@ def _paylasim_gorunumu(pay: dict, hazirlik: dict | None) -> dict:
 
 def paylasim_durumu(p, kimlik: str) -> dict | None:
     """Bu klibin son komixi_paylas komutu ve sonucu (süresi dolmamış ya da sonucu yazılmışsa).
-    bitti: sonuç kesinleşti ya da iptal istendi (düzenleme ve yeni Paylaş açılır; iptal edilen komut yüklenmez)."""
+    İptal isteği tek başına paylaşımı sonlandırmaz."""
     from . import dogrula, yazma
     komutlar = [k for k in (yazma._belge(p, dogrula.KOMUT) or {}).get("komutlar") or [] if isinstance(k, dict)]
     sonuclar = yazma.komut_sonuclari(p)
@@ -629,7 +713,7 @@ def paylasim_durumu(p, kimlik: str) -> dict | None:
         if s.get("durum") in PAYLASIM_BITTI:
             durum, bitti = s["durum"], True
         elif ip:
-            durum, bitti = "iptal_istendi", True
+            durum, bitti = "iptal_istendi", False
         elif son and son > an:
             durum, bitti = (s.get("durum") or "bekliyor"), False
         else:
@@ -650,7 +734,13 @@ def _bekleme_metni(i: dict) -> str:
     b = i.get("bekleme") if i.get("durum") == "calisiyor" else None
     if not b:
         return ""
-    saat = datetime.fromtimestamp(b["beri"], TR).strftime("%H:%M")
+    baslangic = datetime.fromtimestamp(b["beri"], TR)
+    bugun = datetime.fromtimestamp(_simdi(), TR).date()
+    saat = baslangic.strftime("%H:%M" if baslangic.date() == bugun else "%d.%m.%Y %H:%M")
+    if i["tur"] == "kesit_isle" and b.get("oncelik") is True and b["neden"] == "Günlük klip üretimi":
+        return f"Günlük klip üretimi sürüyor. Öncelik istendi. Bekleme başlangıcı {saat}."
+    if i["tur"] == "kesit_isle":
+        return f"{b['neden']} sürüyor. Bekleme başlangıcı {saat}."
     return f"{b['neden']} sürüyor; bu iş o bitince kendiliğinden başlayacak. Bekleme başladı: {saat}"
 
 
@@ -659,6 +749,10 @@ def _is_ozeti(i: dict) -> dict:
     bekleme = _bekleme_metni(i)
     if bekleme:
         ad = "Günlük klip üretimini bekliyor" if i["bekleme"]["neden"] == "Günlük klip üretimi" else "Sırasını bekliyor"
+    elif i.get("baglanti_kesik"):
+        ad = "Bağlantı bekleniyor"
+    elif i["tur"] == "kesit_isle" and i["durum"] == "calisiyor" and not i.get("bekleme_biliniyor"):
+        ad = "Bilgisayara iletildi"
     return {"id": i["id"], "tur": i["tur"], "tur_ad": IS_AD.get(i["tur"], i["tur"]), "durum": i["durum"], "durum_ad": ad,
             "sinif": sinif, "hata": i.get("hata") or "", "sonuc": i.get("sonuc") or {}, "oge": i.get("oge") or "",
             "olusturma": _iso(i["olusturma"]), "guncelleme": _iso(i["guncelleme"]), "deneme": i.get("deneme", 0),
@@ -1150,13 +1244,20 @@ async def klip_paylas(request: Request):
             and re.fullmatch(r"[0-9a-f]{64}", str(o.get('video_sha256') or ''))):
         return yazma._yonlendir(_geri(kimlik), {"mesaj": "Klibin sürüm bilgisi eksik; bilgisayar açılıp kütüphaneyi "
                                                          "gönderince yeniden dene."})
+    metin = {"baslik": o.get("baslik", ""), "aciklama": o.get("aciklama", ""), "etiketler": o.get("etiketler", [])}
+    hatalar = yazma.dogrula.kesit_metin_hatalari(metin, ["youtube"])
+    if hatalar:
+        return yazma._yonlendir(_geri(kimlik), {"mesaj": hatalar[0]})
     # Onaylanan sürüm donar: video imzası + şu an gösterilen başlık/açıklama/etiketler. Bilgisayar ve iş akışı
     # yalnız tam bu sürümü gönderir; arada değişirse paylaşmaz, açık bir sonuç yazar.
     komut = {"id": secrets.token_hex(16), "tur": "komixi_paylas", "oge": kimlik, "dil": "tr", "ad": "youtube", "kip": kip,
              "imza": o["imza"], "metin_ozeti": metin_ozeti(o), "video_sha256": o['video_sha256']}
-    etiket = " ".join(str(e) for e in (o.get("etiketler") or []))
+    engel = yayin_engeli(p, komut, dondur=True)
+    if engel:
+        return yazma._yonlendir(_geri(kimlik), {"mesaj": engel})
+    etiket = ", ".join(metin["etiketler"])
     satirlar = [{"ad": "Başlık", "eski": "", "yeni": o.get("baslik") or kimlik},
-                {"ad": "Açıklama", "eski": "", "yeni": (o.get("aciklama") or "(boş)")[:600]},
+                {"ad": "Açıklama", "eski": "", "yeni": o.get("aciklama") or "(boş)"},
                 {"ad": "Etiketler", "eski": "", "yeni": etiket or "(yok)"},
                 {"ad": "Hedef", "eski": "", "yeni": "Komixi YouTube Shorts (herkese açık)"}]
     if kip == "zamanla":

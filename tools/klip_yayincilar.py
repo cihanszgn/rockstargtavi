@@ -631,18 +631,9 @@ def _pencere_var() -> bool:
 
 def _agaci_oldur(proc: subprocess.Popen) -> None:
     try:
-        if os.name == "nt":
-            subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True, timeout=30,
-                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        else:
-            import signal
-            os.killpg(proc.pid, signal.SIGTERM)
-    except Exception:  # noqa: BLE001
-        pass
-    try:
-        proc.kill()
-    except OSError:
-        pass
+        kk.isci_durdur(proc)
+    except (OSError, subprocess.TimeoutExpired, kk.KilitDolu):
+        pass  # kayıt temizlenene dek diğer işler kilit alamaz
 
 
 _TARIH_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
@@ -675,6 +666,8 @@ class KlipCikar:
     çalışma dizinindeki `klip-cikar.kilit` alınır. Sunucu kapanırsa iş de durdurulur."""
 
     def __init__(self):
+        import uuid
+        self.tur = uuid.uuid4().hex
         self.kilit = threading.Lock()
         self.durum: dict | None = None
         self.proc: subprocess.Popen | None = None
@@ -698,6 +691,8 @@ class KlipCikar:
                     raise Hata(f"{ad} için klip çıkarma zaten sürüyor ya da sırada.")
                 self.kuyruk.append(ad)
                 return "sirada"
+        import uuid
+        self.tur = uuid.uuid4().hex
         self._baslat_ic(ad)
         return "basladi"
 
@@ -710,14 +705,14 @@ class KlipCikar:
         with self.kilit:
             if self.durum and self.durum["durum"] == "calisiyor":
                 raise Hata("Zaten bir klip çıkarma işi sürüyor; bitmesini bekle ya da iptal et.")
-            dk = kk.Kilit(yk.calisma_dizini(), f"panel: {ad}")
+            dk = kk.Kilit(yk.calisma_dizini(), f"panel: {ad}", devreder=True, tur=self.tur)
             try:
                 dk.al()
             except kk.KilitDolu as e:
                 raise Hata(f"Şu an başka bir klip çıkarma işi çalışıyor ({e.sahip}); o bitince yeniden dene.") from None
             bayrak = 0 if (os.name != "nt" or _pencere_var()) else getattr(subprocess, "CREATE_NO_WINDOW", 0)
             try:
-                self.proc = subprocess.Popen(komut, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                self.proc = kk.isci_baslat(dk.dizin, komut, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
                                              text=True, encoding="utf-8", errors="replace", env=env, creationflags=bayrak,
                                              start_new_session=(os.name != "nt"))
             except OSError as e:
@@ -731,11 +726,6 @@ class KlipCikar:
                           "uyarilar": [], "paketler": [], "son_zaman": time.monotonic()}
             proc = self.proc
         threading.Thread(target=self._oku, args=(proc,), name="klip-cikar", daemon=True).start()
-        zamanlayici = threading.Timer(CIKAR_ZAMAN_ASIMI, self._zaman_asimi, args=(proc,))
-        zamanlayici.daemon = True
-        with self.kilit:
-            self.zamanlayici = zamanlayici
-        zamanlayici.start()
 
     def _zaman_asimi(self, proc) -> None:
         if proc.poll() is None:
@@ -744,33 +734,79 @@ class KlipCikar:
             _agaci_oldur(proc)
 
     def _oku(self, proc: subprocess.Popen) -> None:
+        with self.kilit:
+            owner = self.dosya_kilidi
         try:
-            for ham in proc.stdout:
-                s = " ".join(ham.split())[:300]
-                if s:
-                    with self.kilit:
-                        d = self.durum
-                        d["son_satir"] = s
-                        d["son_zaman"] = time.monotonic()
-                        d["satir"] += 1
-                        if s.lower().endswith(".mp4"):
-                            d["klip"] += 1
-                            d["paketler"].append(s)
-                        elif _UYARI_RE.search(s) and len(d["uyarilar"]) < 6:
-                            d["uyarilar"].append(s)
-                        a = asama_coz(s)
-                        if a:
-                            d["asama"] = a
-                        if self.dosya_kilidi:
-                            self.dosya_kilidi.tazele()
-        except (OSError, ValueError):
-            pass
+            self._oku_ic(proc)
+        except Exception as e:
+            with self.kilit:
+                self.durum.update(durum="hata", bitis=time.monotonic(), asama="Hata",
+                                  mesaj=f"Worker cleanup failed: {type(e).__name__}: {e}")
         finally:
+            with self.kilit:
+                # _oku_ic may already have started the queued successor.
+                if owner is not None and self.dosya_kilidi is owner:
+                    if self.zamanlayici is not None:
+                        self.zamanlayici.cancel()
+                    self.dosya_kilidi = None
+                    owner.birak()  # Independent process-tree record remains fail-closed.
+
+    def _oku_ic(self, proc: subprocess.Popen) -> None:
+        def satir_oku():
             try:
-                proc.stdout.close()
-            except OSError:
+                for ham in proc.stdout:
+                    s = " ".join(ham.split())[:300]
+                    if s:
+                        with self.kilit:
+                            d = self.durum
+                            d["son_satir"] = s
+                            d["son_zaman"] = time.monotonic()
+                            d["satir"] += 1
+                            if s.lower().endswith(".mp4"):
+                                d["klip"] += 1
+                                d["paketler"].append(s)
+                            elif _UYARI_RE.search(s) and len(d["uyarilar"]) < 6:
+                                d["uyarilar"].append(s)
+                            a = asama_coz(s)
+                            if a:
+                                d["asama"] = a
+                            if self.dosya_kilidi:
+                                self.dosya_kilidi.tazele()
+            except (OSError, ValueError):
                 pass
-        rc = proc.wait()
+            finally:
+                try:
+                    proc.stdout.close()
+                except OSError:
+                    pass
+
+        okuyucu = threading.Thread(target=satir_oku, daemon=True)
+        okuyucu.start()
+        d, nesil = proc.klip_sahibi
+        baslangic = time.monotonic()
+        ilk_kredi = kk.son_devir_kredisi(d, nesil, 0.)
+        kredi = 0.
+        try:
+            while proc.poll() is None:
+                try:
+                    kredi = max(kredi, kk.devir_kredisi(d, nesil) - ilk_kredi)
+                except (kk.KilitDolu, OSError, ValueError, KeyError, TypeError):
+                    pass
+                kalan = baslangic + CIKAR_ZAMAN_ASIMI + kredi - time.monotonic()
+                if kalan <= 0:
+                    kredi = max(kredi, kk.son_devir_kredisi(d, nesil, ilk_kredi + kredi) - ilk_kredi)
+                    if baslangic + CIKAR_ZAMAN_ASIMI + kredi > time.monotonic():
+                        continue
+                    self._zaman_asimi(proc)
+                    break
+                try:
+                    proc.wait(timeout=min(.25, kalan))
+                except subprocess.TimeoutExpired:
+                    pass
+        finally:
+            kk.isci_durdur(proc)
+            okuyucu.join(timeout=2)
+        rc = 124 if okuyucu.is_alive() else proc.returncode
         with self.kilit:
             if self.zamanlayici is not None:
                 self.zamanlayici.cancel()

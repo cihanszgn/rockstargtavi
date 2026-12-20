@@ -1,6 +1,7 @@
 """Komixi paylaşım komutu (panel → komut kuyruğu → yayın akışı): tek klip, HERKESE AÇIK YouTube Short,
 aynı komut iki kez tek yükleme, süresi dolan komut yok sayılır, zamanlanmış turlar komutsuz klip yüklemez."""
 import json
+import tempfile
 import pathlib
 import sys
 import unittest
@@ -20,7 +21,10 @@ ID1, ID2 = "a" * 32, "b" * 32
 IMZA = "0123456789abcdef"
 
 
-class GovdeAg(KlipAg):
+from test_kesit_paylas import KimlikAg, SHA, kaydet
+
+
+class GovdeAg(KimlikAg):
     """YouTube yükleme isteğinin gövdesini de saklar (gizlilik denetimi için)."""
 
     def __init__(self, *a, **k):
@@ -39,8 +43,9 @@ def kkomut(kid=ID1, oge_id="k1", kip="paylas", zaman=None, son=None, olusturma=N
     son = son or olusturma + timedelta(days=3)
     k = {"id": kid, "tur": "komixi_paylas", "oge": oge_id, "dil": "tr", "ad": "youtube", "kip": kip,
          "olusturma": olusturma.isoformat(), "son": son.isoformat(), "kim": "cio"}
+    k.update(gizlilik="public", hesaplar={"youtube":"UC"+"a"*22})
     if not eski:
-        k.update(imza=IMZA, metin_ozeti=ks.metin_ozeti(metin or oge()["metin"]), video_sha256='0' * 64)
+        k.update(imza=IMZA, metin_ozeti=ks.metin_ozeti(metin or oge()["metin"]), video_sha256=SHA)
     if zaman is not None:
         k["zaman"] = zaman.isoformat()
     return k
@@ -118,8 +123,13 @@ class KomutSemasi(unittest.TestCase):
         istek = {"surum": 1, "id": "c" * 32, "son": (an + timedelta(minutes=10)).isoformat(), "mesaj": "Komixi paylaş",
                  "kim": "cio", "tur": "komut_ekle", "dosya": dg.KOMUT, "komut": kkomut()}
         dg.istek_dogrula(istek, an)
-        m1 = dg.uygula(dg.KOMUT, None, istek, an)
-        m2 = dg.uygula(dg.KOMUT, m1, istek, an)
+        with tempfile.TemporaryDirectory() as d:
+            kok = pathlib.Path(d)
+            (kok/"sosyal").mkdir()
+            (kok/dg.AYAR).write_text(json.dumps({"klip":{"youtube_kanal_kimligi":"UC"+"a"*22}}))
+            (kok/dg.DEFTER).write_text("{}")
+            m1 = dg.uygula(dg.KOMUT, None, istek, an, kok=kok)
+            m2 = dg.uygula(dg.KOMUT, m1, istek, an, kok=kok)
         self.assertEqual(m1, m2)
         self.assertEqual(len(json.loads(m2)["komutlar"]), 1)
 
@@ -129,26 +139,37 @@ class KomixiPaylas(KlipPaylasim):
         super().setUp()
         self.sosyal = self.kok / "sosyal"
         self.sosyal.mkdir(exist_ok=True)
+        (self.sosyal / "gonderilenler.json").write_text("{}")
 
     def klip_yaz(self, ogeler, bagla=ID1):
         """Bilgisayar hazırlığı bitmiş say: onay, panel komutuna bağlı (panel_ajan.is_paylas_hazirla yazar)."""
         for o in ogeler.values():
             if bagla and isinstance(o.get("onay"), dict):
                 o["onay"].setdefault("panel_komut", bagla)
-                o['onay'].setdefault('video_sha256', '0' * 64)
+                o['onay'].setdefault('video_sha256', SHA)
                 if isinstance(o.get('yayinda'), dict):
-                    o['yayinda'].setdefault('video_sha256', '0' * 64)
+                    o['yayinda'].setdefault('video_sha256', SHA)
         return super().klip_yaz(ogeler)
 
     def ayar_(self, **ek):
         a = self.hesap_ayari(instagram=False, **ek)
         a["youtube"] = {"gizlilik": "private"}   # ortak ayar gizli olsa bile panel paylaşımı açık gider
+        a["klip"]["youtube_kanal_kimligi"] = "UC"+"a"*22
         return a
+
+    def test_komixi_ayni_boyda_farkli_video(self):
+        self.klip_yaz({"k1": oge()})
+        ag = GovdeAg()
+        ag.indir = lambda *args: b"x"*16
+        durum, _ = self.paylas(kkomut(kip="simdi"), self.ayar_(), ag)
+        self.assertEqual(durum, "atlandi")
+        self.assertFalse(self.yuklemeler(ag))
 
     def paylas(self, k, a, ag, dry=False, simdi=SIMDI, tum=None):
         return sy.komixi_paylas(k, a, [], kayit_yolu=self.kayit, manifest_yolu=self.manifest,
                                 tum={**SIRLAR, **KLIP_SIRLARI} if tum is None else tum, ag=ag, dry_run=dry,
-                                simdi=simdi, klip_yolu=self.klip, cikti=lambda *_: None)
+                                simdi=simdi, klip_yolu=self.klip, cikti=lambda *_: None,
+                                iptal_denetle=lambda _:False, rezervasyon=kaydet(self.kayit))
 
     def yuklemeler(self, ag):
         return [c for c in ag.cagrilar if c == ("POST", sy.YT_UST)]
@@ -167,6 +188,10 @@ class KomixiPaylas(KlipPaylasim):
         self.assertEqual(durum, "tamam", ayrinti)
         self.assertEqual(len(self.yuklemeler(ag)), 1)
         self.assertEqual(ag.govdeler[0]["status"]["privacyStatus"], "public", "otomatik onaylı klip de açık gider")
+        snippet = ag.govdeler[0]["snippet"]
+        m = ks.aday_metni(oge())
+        self.assertEqual((snippet["title"], snippet["description"], snippet["tags"]),
+                         (m["baslik"], m["aciklama"], m["etiketler"]))
         self.assertEqual(list(self.kayitlar()), ["k1|klip|youtube|short"])
         self.assertTrue(ks.yukle(self.klip)["ogeler"]["k1"]["youtube"].startswith("https://www.youtube.com/shorts/"))
         durum, ayrinti = self.paylas(kkomut(ID2), self.ayar_(), ag, simdi=SIMDI.replace(hour=13))
@@ -337,16 +362,16 @@ class KomixiPaylas(KlipPaylasim):
             return True
         d, a = sy.komixi_paylas(kkomut(), self.ayar_(), [], kayit_yolu=self.kayit, manifest_yolu=self.manifest,
                                 tum={**SIRLAR, **KLIP_SIRLARI}, ag=ag, dry_run=False, simdi=SIMDI.replace(hour=12),
-                                klip_yolu=self.klip, cikti=lambda *_: None, iptal_denetle=iptal_var)
+                                klip_yolu=self.klip, cikti=lambda *_: None, rezervasyon=kaydet(self.kayit), iptal_denetle=iptal_var)
         self.assertEqual((d, gorulen, self.yuklemeler(ag)), ("iptal", [ID1], []))
         # iptal durumu okunamazsa tahminle yüklenmez: bu tur bekler
         d, a = sy.komixi_paylas(kkomut(), self.ayar_(), [], kayit_yolu=self.kayit, manifest_yolu=self.manifest,
                                 tum={**SIRLAR, **KLIP_SIRLARI}, ag=ag, dry_run=False, simdi=SIMDI.replace(hour=12),
-                                klip_yolu=self.klip, cikti=lambda *_: None, iptal_denetle=lambda kid: None)
+                                klip_yolu=self.klip, cikti=lambda *_: None, rezervasyon=kaydet(self.kayit), iptal_denetle=lambda kid: None)
         self.assertEqual((d, self.yuklemeler(ag)), ("bekle", []))
         d, a = sy.komixi_paylas(kkomut(), self.ayar_(), [], kayit_yolu=self.kayit, manifest_yolu=self.manifest,
                                 tum={**SIRLAR, **KLIP_SIRLARI}, ag=ag, dry_run=False, simdi=SIMDI.replace(hour=12),
-                                klip_yolu=self.klip, cikti=lambda *_: None, iptal_denetle=lambda kid: False)
+                                klip_yolu=self.klip, cikti=lambda *_: None, rezervasyon=kaydet(self.kayit), iptal_denetle=lambda kid: False)
         self.assertEqual(d, "tamam", a)
 
     def test_uzak_kuyruktan_iptal_okunur(self):

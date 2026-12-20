@@ -1,0 +1,12 @@
+# Optional: explicitly combine with docker-compose.yml; no credentials are mounted.
+services:
+  icerik-paneli:
+    environment:
+      PANEL_KART_ARSIVI: /kart-arsivi
+    volumes:
+      - type: bind
+        source: "${PANEL_KART_ARSIVI_KAYNAK:?Set an absolute dedicated local Git archive directory}"
+        target: /kart-arsivi
+        read_only: true
+        bind:
+          create_host_path: false

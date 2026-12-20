@@ -8,7 +8,7 @@
 <div class="bas">
   <p><a href="/kesit">← Video yükle ve Shorts</a></p>
   <h1>{{ t.metin.baslik or "Adsız video taslağı" }}</h1>
-  <p>{{ rozet_durum(d[1], d[0]) }} <span class="metin-soluk">{{ KANAL_AD.get(t.hedef.kanal, t.hedef.kanal) }} · {% for p in t.hedef.platformlar %}{{ PLATFORM_AD.get(p, p) }}{% if not loop.last %}, {% endif %}{% endfor %}</span></p>
+  <p>{{ rozet_durum(d[1], islem.ad or d[0]) }} <span class="metin-soluk">{{ KANAL_AD.get(t.hedef.kanal, t.hedef.kanal) }} · {% for p in t.hedef.platformlar %}{{ PLATFORM_AD.get(p, p) }}{% if not loop.last %}, {% endif %}{% endfor %}</span></p>
 </div>
 {% if mesaj %}<div class="tamam-kutu" role="status">{{ simge("tamam") }}<div>{{ mesaj }}</div></div>{% endif %}
 {% if hatalar %}
@@ -18,8 +18,7 @@
 {% if t.hata %}<div class="hata-kutu" role="alert">{{ simge("uyari") }}<div><b>Son işlem tamamlanamadı.</b><p>{{ t.hata }}</p></div></div>{% endif %}
 {% if t.durum == "isleniyor" %}
 <div class="bilgi-kutu" role="status" data-kesit-izle="{{ t.id }}">{{ simge("saat") }}<div>
-  {% if ajan.acik %}<b>Bilgisayar videoyu hazırlıyor.</b> Bitince bu sayfa kendini yeniler.
-  {% else %}<b>Bilgisayar kapalı: iş sırada bekliyor.</b> Bilgisayar açılınca kendiliğinden hazırlanır. Bu arada metinleri elle yazabilirsin.{% endif %}
+  <b>{{ islem.not }}</b> Kaydedilmemiş değişiklik yoksa işlem bitince sayfa yenilenir.
 </div></div>
 {% endif %}
 {{ pc_durumu(ajan, sira_ozet, kullanim) }}
@@ -73,8 +72,9 @@
       {% endif %}
     </section>
 
-    <form method="post" action="/kesit/{{ t.id }}/islem" class="form blok">
+    <form method="post" action="/kesit/{{ t.id }}/islem" class="form blok"{% if hatalar %} data-kurtarildi data-kirli="1"{% endif %}>
       <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="rev" value="{{ rev }}">
+      <input type="hidden" data-degisen-alanlar value="{{ degisen }}">
       <h2>Metin ve görünüş</h2>
       <label>Başlık<input type="text" name="baslik" value="{{ t.metin.baslik }}" maxlength="100"></label>
       <label>Açıklama<textarea name="aciklama" rows="5" maxlength="4000">{{ t.metin.aciklama }}</textarea></label>
@@ -88,9 +88,76 @@
       </fieldset>
       {% if stiller %}
       <label>Yazı stili<select name="stil">
-        {% for s in stiller %}<option value="{{ s.kimlik }}"{% if s.kimlik == t.stil or (not t.stil and s.varsayilan) %} selected{% endif %}>{{ s.ad }}</option>{% endfor %}
+        {% set vars_st = stiller|selectattr("varsayilan")|first %}
+        <option value=""{% if not t.stil %} selected{% endif %}>Varsayılan ({{ vars_st.ad if vars_st else yazi_gorunum.varsayilan_kimlik }})</option>
+        {% for s in stiller %}<option value="{{ s.kimlik }}"{% if s.kimlik == t.stil %} selected{% endif %}>{{ s.ad }}</option>{% endfor %}
       </select></label>
       {% endif %}
+      {% set hazir_renk = YAZI_RENKLER|map("first")|list %}
+      {% macro renk_sec(ad, etiket, deger, bos_ad) %}
+      {% set ozel = deger and deger not in hazir_renk %}
+      <label>{{ etiket }}<select name="{{ ad }}" data-renk-sec>
+        <option value="">{{ bos_ad }}</option>
+        {% for h, isim in YAZI_RENKLER %}<option value="{{ h }}"{% if deger == h %} selected{% endif %}>{{ isim }}</option>{% endfor %}
+        <option value="ozel"{% if ozel %} selected{% endif %}>Özel renk…</option>
+      </select></label>
+      <label class="renk-ozel"{% if not ozel %} hidden{% endif %}>{{ etiket }} (özel)<input type="color" name="{{ ad }}_ozel" value="{{ deger if ozel else '#FFFFFF' }}"></label>
+      {% endmacro %}
+      {% macro tip_sec(grup, secili) %}
+      <div class="yazi-tipleri" role="radiogroup" aria-label="{{ 'Kanca' if grup == 'kanca' else 'Altyazı' }} yazı tipi">
+        <label class="yazi-tipi"><input type="radio" name="yazi_{{ grup }}_yazi_tipi" value=""{% if not secili %} checked{% endif %}><span>Stilin ayarı</span></label>
+        {% for x in yazi_tipleri %}<label class="yazi-tipi"><input type="radio" name="yazi_{{ grup }}_yazi_tipi" value="{{ x.kimlik }}"{% if secili == x.kimlik %} checked{% endif %}><span data-yazi-ornek="{{ x.kimlik }}">{{ x.ad }} · Ğğ Şş İı Çç</span></label>{% endfor %}
+      </div>
+      {% endmacro %}
+      {% set yk, ya = yazi.kanca or {}, yazi.altyazi or {} %}
+      <details class="bolum yazi-gorunum"{% if yazi or yazi_gorunum.uyarilar %} open{% endif %} data-yazi-gorunum='{{ yazi_gorunum|tojson }}'>
+        <summary>Yazı görünümü <span class="metin-soluk">· {% if yazi %}bu taslağa özel{% else %}stilin ayarı{% endif %}</span></summary>
+        <p class="ipucu">Seçmediğin her şey stilin ayarında kalır. Değişiklik videoya Yeniden işlet’le yansır.</p>
+        <div class="yazi-duzen">
+        <div class="yazi-izle" data-yazi-izle-kutu>
+          <figure class="yazi-izle-sekil">
+            <div class="yazi-izle-ekran" data-yazi-izle aria-hidden="true">
+              {% if yazi_gorunum.kare %}<video class="yazi-izle-kare" src="/kesit/medya/{{ yazi_gorunum.kare.mp4 }}#t={{ yazi_gorunum.kare.an }}" muted playsinline preload="metadata" tabindex="-1" data-izle-kare></video>{% endif %}
+              <span class="yazi-izle-kanca" data-izle-kanca>{{ t.metin.kanca or "Kanca yazısı burada" }}</span>
+              <span class="yazi-izle-altyazi" data-izle-altyazi>{{ (t.altyazi[0].metin if t.altyazi else "") or "Çığ gibi büyüyen İş: ödül şimdi" }}</span>
+            </div>
+            <figcaption class="ipucu">yaklaşık görünüm{% if yazi_gorunum.kare %} (arkada son videodan bir kare){% endif %} — gerçek video bilgisayarda hazırlanır; uzun kancada kart yazıyı küçültür.</figcaption>
+          </figure>
+          <div class="okunurluk" data-okunurluk role="status" aria-live="polite">
+            {% for u in yazi_gorunum.uyarilar %}<p class="okunurluk-satir" data-alan="{{ u.alan }}">{{ simge("uyari") }}<span>{{ u.metin }}</span><button type="button" class="dugme ikincil" data-oneri-ad="{{ u.oneri.ad }}" data-oneri-deger="{{ u.oneri.deger }}">{{ u.oneri.etiket }}</button></p>{% endfor %}
+          </div>
+        </div>
+        <div class="yazi-ayar">
+        <fieldset class="secenek">
+          <legend>Kanca kartı (videonun başı)</legend>
+          {{ tip_sec("kanca", yk.yazi_tipi) }}
+          <label>Yazı boyutu (en çok)<select name="yazi_kanca_boyut">
+            <option value="">Stilin ayarı (kendisi sığdırır)</option>
+            {% for b in YAZI_BOYUTLAR.kanca %}<option value="{{ b }}"{% if yk.boyut == b %} selected{% endif %}>{{ b }} px</option>{% endfor %}
+          </select></label>
+          {{ renk_sec("yazi_kanca_renk", "Yazı rengi", yk.renk, "Stilin rengi") }}
+          {{ renk_sec("yazi_kanca_zemin_renk", "Kart zemin rengi", yk.zemin_renk, "Stilin rengi") }}
+          <p class="ipucu" data-zemin-yok{% if yazi_gorunum.stil.kanca.kutu %} hidden{% endif %}>Bu stilde kartın zemini yok; zemin rengi görünmez.</p>
+        </fieldset>
+        <fieldset class="secenek">
+          <legend>Altyazı</legend>
+          {{ tip_sec("altyazi", ya.yazi_tipi) }}
+          <label>Yazı boyutu<select name="yazi_altyazi_boyut">
+            <option value="">Stilin ayarı ({{ yazi_gorunum.stil.altyazi.boyut }} px)</option>
+            {% for b in YAZI_BOYUTLAR.altyazi %}<option value="{{ b }}"{% if ya.boyut == b %} selected{% endif %}>{{ b }} px</option>{% endfor %}
+          </select></label>
+          {{ renk_sec("yazi_altyazi_renk", "Yazı rengi", ya.renk, "Stilin rengi") }}
+          {{ renk_sec("yazi_altyazi_vurgu_renk", "Vurgulanan kelime rengi", ya.vurgu_renk, "Stilin rengi") }}
+          <label>Yeri<select name="yazi_altyazi_konum">
+            <option value="">Stilin ayarı (ortada)</option>
+            <option value="yukari"{% if ya.konum == "yukari" %} selected{% endif %}>Daha yukarı</option>
+            <option value="asagi"{% if ya.konum == "asagi" %} selected{% endif %}>Daha aşağı</option>
+            <option value="en-asagi"{% if ya.konum == "en-asagi" %} selected{% endif %}>En aşağı</option>
+          </select></label>
+        </fieldset>
+        </div>
+        </div>
+      </details>
       <label>Efekt<select name="efekt">
         {% for e in efektler %}<option value="{{ e.id }}"{% if e.id == t.efekt or (not t.efekt and e.varsayilan) %} selected{% endif %}>{{ e.ad }}{% if e.aciklama %} — {{ e.aciklama }}{% endif %}</option>{% endfor %}
       </select></label>
@@ -116,6 +183,13 @@
         {% endfor %}
       </details>
       {% endif %}
+      {% if cakisma %}
+      <div class="uyari-kutu">
+        <input type="hidden" name="cakisma" value="1">
+        <p><a target="_blank" rel="noopener" href="/kesit/{{ t.id }}">Güncel taslağı yeni sekmede karşılaştır</a></p>
+        <label><input type="checkbox" name="inceledim" required value="1"> Güncel taslağı kontrol ettim, bu formdaki değerleri kaydetmek istiyorum.</label>
+      </div>
+      {% endif %}
       <div class="form-alt">
         <button type="submit" name="islem" value="kaydet" class="dugme ikincil">{{ simge("kaydet") }}Kaydet</button>
         <button type="submit" name="islem" value="isle" class="dugme">{{ simge("ileri") }}Kaydet ve yeniden işlet</button>
@@ -131,7 +205,7 @@
         <div><b>{{ pay.baslik }}{% if pay.zaman %} ({{ pay.zaman|iso|kisa }} sonrası){% endif %}{% if not pay.baslik.endswith('.') %}.{% endif %}</b>
           {% if pay.mesaj %}<p>{{ pay.mesaj }}</p>{% endif %}
           {% if pay.sonraki %}<p class="metin-soluk">{{ pay.sonraki }}</p>{% endif %}
-          {% if not pay.bitti %}
+          {% if not pay.bitti and pay.durum != 'iptal_istendi' %}
           <form method="post" action="/kesit/{{ t.id }}/paylasim_iptal">
             <input type="hidden" name="csrf" value="{{ csrf }}">
             <button type="submit" class="dugme ikincil">{{ simge("carpi") }}Paylaşımı iptal et</button>
@@ -155,6 +229,7 @@
             <input type="datetime-local" id="zaman" name="zaman" min="{{ simdi_tr }}" required>
             <button type="submit" class="dugme ikincil">{{ simge("saat") }}Zamanla</button>
           </div>
+          <output class="zaman-ozet" aria-live="polite"></output>
           <p class="ipucu">En erken 10 dakika, en geç 6 gün sonrası.</p>
         </form>
         <form method="post" action="/kesit/{{ t.id }}/paylas">

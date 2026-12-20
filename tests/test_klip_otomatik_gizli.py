@@ -48,7 +48,7 @@ class GovdeKaydedenAg(KlipAg):
 
 
 class GizliPaylasim(SosyalTemel):
-    """sosyal_yayinla.calistir: onay.otomatik klipler yalnız gizli gider; elle onaylı eski akış aynen."""
+    """sosyal_yayinla.calistir: eski manifest onayı otomatik yayın başlatmaz."""
 
     def setUp(self):
         super().setUp()
@@ -76,109 +76,29 @@ class GizliPaylasim(SosyalTemel):
                            dry_run=False, bugun=simdi.date(), simdi=simdi, cikti=cikti or (lambda *_: None), klip_yolu=self.klip,
                            gizli_yuklenen=gizli)
 
-    def test_otomatik_onayli_klip_gizli_yuklenir_ortak_ayar_acik_olsa_da(self):
-        self.klip_yaz({"k1": otomatik_oge()})
-        ag, gizli = GovdeKaydedenAg(), []
-        g, hata, _ = self.kos(ag, self.ayarlar(), gizli=gizli)
-        self.assertEqual((g, hata), (1, []))
-        self.assertEqual(ag.gizlilikler(), ["private"])
-        rec = self.kayitlar()["k1|klip|youtube|short"]
-        self.assertTrue(rec["gizli"])
-        self.assertEqual([(x["id"], x["kimlik"]) for x in gizli], [("k1", "YT1")])
-
-    def test_elle_onayli_klip_ortak_ayara_gore_gider(self):
-        self.klip_yaz({"k1": elle_oge()})
-        ag, gizli = GovdeKaydedenAg(), []
-        self.kos(ag, self.ayarlar(), gizli=gizli)
-        self.assertEqual(ag.gizlilikler(), ["public"])
-        self.assertNotIn("gizli", self.kayitlar()["k1|klip|youtube|short"])
-        self.assertEqual(gizli, [])  # herkese açık paylaşım için gizli bildirimi yok
-
-    def test_sessiz_saatte_otomatik_gider_elle_onayli_gitmez(self):
-        a = self.ayarlar(sessiz_saat_utc={"bas": 10, "son": 14})  # SIMDI = UTC 12
-        self.klip_yaz({"k1": elle_oge()})
-        ag = GovdeKaydedenAg()
-        self.kos(ag, a)
-        self.assertEqual((ag.govdeler, self.kayitlar()), ([], {}))
-        self.klip_yaz({"k2": otomatik_oge()})
-        self.kos(ag, a)
-        self.assertEqual(ag.gizlilikler(), ["private"])
-        self.assertEqual(list(self.kayitlar()), ["k2|klip|youtube|short"])
-
-    def test_en_az_ara_saat_gizliyi_engellemez(self):
-        a = self.ayarlar(en_az_ara_saat=5)
-        self.klip_yaz({"k1": elle_oge()})
-        ag = GovdeKaydedenAg()
-        self.kos(ag, a, simdi=SIMDI.replace(hour=12))
-        self.klip_yaz({"k1": elle_oge(), "k2": otomatik_oge()})
-        self.kos(ag, a, simdi=SIMDI.replace(hour=13))  # elle olan için 5 saat dolmadı; gizli için bu kural yok
-        self.assertEqual(ag.gizlilikler(), ["public", "private"])
-
-    def test_gizli_ve_acik_ayni_turda_ayri_hak(self):
-        self.klip_yaz({"k1": elle_oge(), "k2": otomatik_oge()})
-        ag = GovdeKaydedenAg()
-        g, hata, _ = self.kos(ag, self.ayarlar())
-        self.assertEqual((g, hata), (2, []))
-        self.assertEqual(sorted(ag.gizlilikler()), ["private", "public"])
-
-    def test_gizli_gunluk_sinir(self):
-        a = self.ayarlar(gizli_gunluk_en_fazla=2)
-        self.klip_yaz({f"k{i}": otomatik_oge(baslik=f"Eray klip {i} | Eray") for i in range(1, 6)})
-        ag = GovdeKaydedenAg()
-        self.kos(ag, a, simdi=SIMDI.replace(hour=12))
-        self.kos(ag, a, simdi=SIMDI.replace(hour=13))
-        self.kos(ag, a, simdi=SIMDI.replace(hour=14))  # sınır dolu: yenisi yok
-        self.assertEqual(ag.gizlilikler(), ["private", "private"])
-        self.kos(ag, a, simdi=SIMDI.replace(day=16, hour=12))  # ertesi gün hak yenilenir (yine en çok 2)
-        self.kos(ag, a, simdi=SIMDI.replace(day=16, hour=13))
-        self.assertEqual(len(ag.govdeler), 4)
-
-    def test_gizli_calisma_basina_sinir(self):
-        a = self.ayarlar(gizli_gunluk_en_fazla=4, gizli_calisma_basina_en_fazla=1)
-        self.klip_yaz({f"k{i}": otomatik_oge(baslik=f"Eray klip {i} | Eray") for i in range(1, 4)})
-        ag = GovdeKaydedenAg()
-        self.kos(ag, a)
-        self.assertEqual(len(ag.govdeler), 1)
-
-    def test_ana_anahtar_kapaliysa_otomatik_klip_gitmez_elle_olan_eskisi_gibi(self):
-        self.klip_yaz({"k1": otomatik_oge(), "k2": elle_oge()})
-        ag = GovdeKaydedenAg()
-        g, hata, _ = self.kos(ag, self.ayarlar(otomatik=False))
-        self.assertEqual((g, hata), (1, []))
-        self.assertEqual(ag.gizlilikler(), ["public"])
-        self.assertEqual(list(self.kayitlar()), ["k2|klip|youtube|short"])
-        # ayar hiç yazılmamışsa da kapalı
-        self.assertFalse(sy.klip_ayari({})["otomatik_gizli"])
-
-    def test_kota_hatasi_kalici_hata_degil_ve_tur_kirmiziya_dusmez(self):
-        self.klip_yaz({"k1": otomatik_oge()})
-        h = sy.PaylasimHatasi("quotaExceeded", kesin=True, kota=True)
-        ag, gizli, satirlar = GovdeKaydedenAg(), [], []
-        ag.hata = {"uploadType=resumable": h}
-        g, hata, _ = self.kos(ag, self.ayarlar(), gizli=gizli, cikti=satirlar.append)
-        self.assertEqual((g, hata, gizli), (0, [], []))
-        self.assertEqual(self.kayitlar(), {})  # kayıt silindi: sonraki turda yeniden denenir (kalıcı hata yazılmadı)
-        self.assertTrue(any("kota" in s.lower() and s.startswith("UYARI") for s in satirlar))
-        # sonraki tur: kota açıldı, yükleme başarılı
-        ag2 = GovdeKaydedenAg()
-        g, hata, _ = self.kos(ag2, self.ayarlar(), gizli=gizli)
-        self.assertEqual((g, hata), (1, []))
-
-    def test_kota_olmayan_kesin_hata_yine_hata_sayilir(self):
-        self.klip_yaz({"k1": otomatik_oge()})
-        ag = GovdeKaydedenAg()
-        ag.hata = {"uploadType=resumable": sy.PaylasimHatasi("boyut reddedildi", kesin=True)}
-        g, hata, _ = self.kos(ag, self.ayarlar())
-        self.assertEqual(g, 0)
-        self.assertEqual(len(hata), 1)
-
-    def test_kota_hatasi_elle_onayli_icin_hata_olarak_kalir(self):
-        """Eski davranış değişmez: kota istisnası yalnız otomatik gizli yüklemeye uygulanır."""
-        self.klip_yaz({"k1": elle_oge()})
-        ag = GovdeKaydedenAg()
-        ag.hata = {"uploadType=resumable": sy.PaylasimHatasi("quotaExceeded", kesin=True, kota=True)}
-        _, hata, _ = self.kos(ag, self.ayarlar())
-        self.assertEqual(len(hata), 1)
+    def test_eski_manifest_izinleri_hicbir_yukleme_baslatmaz(self):
+        for otomatik in (False, True):
+            for gizlilik in ("public", "private"):
+                for tur in ("elle", "otomatik", "birlikte"):
+                    with self.subTest(otomatik=otomatik, gizlilik=gizlilik, tur=tur):
+                        ogeler = {}
+                        if tur != "elle":
+                            ogeler.update(k1=otomatik_oge(), k2=otomatik_oge("İkinci otomatik"))
+                        if tur != "otomatik":
+                            ogeler["k3"] = elle_oge()
+                        self.klip_yaz(ogeler)
+                        once = self.klip.read_bytes()
+                        a = self.ayarlar(otomatik, gizli_gunluk_en_fazla=1, en_az_ara_saat=1,
+                                         sessiz_saat_utc={"bas":19, "son":10})
+                        a["youtube"]["gizlilik"] = gizlilik
+                        ag, gizli = GovdeKaydedenAg(), []
+                        for saat in (1, 12, 15, 26, 36):
+                            an = SIMDI.replace(hour=0) + datetime.timedelta(hours=saat)
+                            g, hata, _ = self.kos(ag, a, simdi=an, gizli=gizli)
+                            self.assertEqual((g, hata, gizli), (0, [], []))
+                            self.assertEqual((ag.gizlilikler(), ag.cagrilar, ag.yt_istemci), ([], [], []))
+                            self.assertEqual(self.kayitlar(), {})
+                            self.assertEqual(self.klip.read_bytes(), once)
 
     def test_deneme_calismasi_gizli_isaretler_ve_ag_yok(self):
         self.klip_yaz({"k1": otomatik_oge()})

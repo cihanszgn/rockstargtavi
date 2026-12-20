@@ -21,7 +21,9 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
+import tempfile
 import sys
 import time
 from pathlib import Path
@@ -39,13 +41,187 @@ class GitHatasi(RuntimeError):
     pass
 
 
-def _git(depo, *arg: str) -> str:
+def _git(depo, *arg: str, index=None) -> str:
+    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
+    if index is not None:
+        env["GIT_INDEX_FILE"] = str(index)
     r = subprocess.run(["git", "-C", str(depo), *arg], capture_output=True, text=True, encoding="utf-8",
-                       errors="replace", timeout=120, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+                       errors="replace", timeout=120, env=env)
     if r.returncode != 0:
         raise GitHatasi(f"git {arg[0]}: {(r.stderr or r.stdout).strip()[-300:]}")
     return r.stdout
 
+
+
+class Rezervasyon:
+    """One runner, one immutable approval. Only an acknowledged fast-forward grants a write."""
+    alanlar = set(("id dil hesap platform bicim sosyal_tur durum asama sahip hesap_kimligi video_sha256 "
+                   "ham_sha256 metin_ozeti gizlilik nesil izin panel_komut niyet_zamani zaman kimlik dogrulandi poster ad gorseller sira durdurma").split())
+
+    def __init__(self, depo, komut):
+        self.depo = Path(depo)
+        self.komut = json.loads(json.dumps(komut))
+        self.rev = _git(depo, "rev-parse", "HEAD").strip()
+        self.owned = {}
+
+    def onay(self, out, sha):
+        rows = [s for s in out.splitlines() if "\t" in s]
+        if len(rows) != 1:
+            return False
+        match = re.fullmatch(r" \t" + re.escape(sha) + r":refs/heads/main\t([a-f0-9]{4,40})\.\.([a-f0-9]{4,40})", rows[0])
+        return bool(match and self.rev.startswith(match[1]) and sha.startswith(match[2]) and self.rev != sha)
+
+    def belge(self, yol):
+        return json.loads(_git(self.depo, "show", self.rev + ":" + yol))
+
+    def __call__(self, key, rec):
+        try:
+            return self._yaz(key, rec)
+        except Exception:
+            return False  # No retry/rebase, backup or provider error in the authorization path.
+
+    def _iptal_surumunu_al(self):
+        """Only an unsent terminal write may follow a concurrent queue-only cancellation."""
+        from panel import dogrula as dg
+        root = self.depo
+        _git(root, "fetch", "-q", UZAK, DAL)
+        remote = _git(root, "rev-parse", "FETCH_HEAD").strip()
+        if remote == self.rev:
+            return True
+        if (_git(root, "merge-base", self.rev, remote).strip() != self.rev
+                or _git(root, "diff", "--name-only", self.rev, remote).splitlines() != [dg.KOMUT]):
+            return False
+        old = self.belge(dg.KOMUT)["komutlar"]
+        new = json.loads(_git(root, "show", remote + ":" + dg.KOMUT))["komutlar"]
+        if not isinstance(old, list) or not isinstance(new, list) or new[:-1] != old or not new:
+            return False
+        cancel = new[-1]
+        if (dg.komut_hatasi(cancel) or cancel["tur"] != "komixi_iptal"
+                or cancel["hedef"] != self.komut["id"] or cancel["oge"] != self.komut["oge"]
+                or any(c["id"] == cancel["id"] for c in old)):
+            return False
+        _git(root, "merge", "--ff-only", "--quiet", remote)
+        self.rev = remote
+        return _git(root, "rev-parse", "HEAD").strip() == remote
+
+    def _yaz(self, key, rec):
+        from panel import dogrula as dg
+        k, root = self.komut, self.depo
+        if set(rec) - self.alanlar or _git(root, "rev-parse", "HEAD").strip() != self.rev:
+            return False
+        if dg.komut_hatasi(k) or "metin" in k or k["tur"] not in dg.ELLE:
+            return False
+        if "durdurma" in rec:
+            if (not k.get("gorseller") or rec["asama"] != "durdu" or rec["durum"] != "gonderilmedi"
+                    or rec["durdurma"] not in ("iptal", "denetlenemedi") or key not in self.owned):
+                return False
+            if rec["durdurma"] == "iptal" and not self._iptal_surumunu_al():
+                return False
+        queue = self.belge(dg.KOMUT)["komutlar"]
+        if [x for x in queue if x.get("id") == k["id"]] != [k]:
+            return False
+        dg.hedef_dogrula(k, self.belge(dg.AYAR))
+        results = self.belge(SONUC)["sonuclar"] if _git(root, "ls-tree", self.rev, "--", SONUC) else {}
+        if k["id"] in results or not isinstance(results, dict):
+            return False
+        ledger = self.belge(DEFTER)
+        if ledger != dg.yayin_belge(root, DEFTER):
+            return False
+        p = rec["platform"]
+        images = k.get("gorseller")
+        if images:
+            if (p != "instagram" or rec["hesap"] != "tr" or "poster" in rec
+                    or rec.get("gorseller") != images or rec.get("ad") != k["ad"]
+                    or type(rec.get("sira")) is not int):
+                return False
+        elif {"ad", "gorseller", "sira"} & set(rec):
+            return False
+        elif p == "instagram":
+            if not dg.KESIT_POSTER.fullmatch(rec.get("poster", "")) or rec["poster"] != k.get("poster"):
+                return False
+        elif "poster" in rec:
+            return False
+        previous = self.owned.get(key)
+        repost = k.get("tekrar", {})
+        if (rec["panel_komut"] != k["id"] or rec["id"] != k["oge"] or rec["hesap_kimligi"] != k["hesaplar"][p]
+                or rec["gizlilik"] != "public" or rec["nesil"] != repost.get("nesil", 1)
+                or rec.get("izin") != repost.get("izin") or not dg.HEX32.fullmatch(rec["sahip"])
+                or any(rec.get(a) != k.get(a) for a in ("video_sha256", "metin_ozeti", "ham_sha256"))
+                or rec["sosyal_tur"] != "klip" or rec["dil"] != rec["hesap"]
+                or not re.fullmatch("[a-z]{2,8}", rec["hesap"]) or not dg.zaman(rec["niyet_zamani"])
+                or rec["bicim"] != (k["ad"].removeprefix("instagram_") if images
+                                   else {"youtube":"short", "instagram":"reel"}[p])):
+            return False
+        base = "|".join((rec["id"], rec["hesap"], p, rec["bicim"]))
+        if key != (base.replace("|", "@" + k["id"] + "|", 1) if repost or (base in ledger and ledger[base].get("panel_komut") != k["id"]) else base):
+            return False
+        if ledger.get(key) != previous:
+            return False
+        state = rec["asama"]
+        if images:
+            # Each child and the parent need a separate acknowledged fast-forward.
+            count = len(images) + int(len(images) > 1)
+            before = previous["sira"] if previous else 0
+            if rec["sira"] != before + int(state == "gorsel_denendi") or rec["sira"] > count:
+                return False
+            if state not in {
+                None: ("ayrildi",),
+                "ayrildi": ("gorsel_denendi", "durdu"),
+                "gorsel_denendi": ("kapsayici" if before == count else "gorsel_denendi", "durdu", "belirsiz"),
+                "kapsayici": ("yayim_denendi", "durdu", "belirsiz"),
+                "yayim_denendi": ("dogrulandi", "belirsiz") + (("durdu",) if "durdurma" in rec else ()),
+            }.get(previous and previous["asama"], ()):
+                return False
+        elif state not in {
+            None: ("ayrildi",), "ayrildi": ("yayim_denendi", "kapsayici", "durdu", "belirsiz"),
+            "kapsayici": ("yayim_denendi", "durdu", "belirsiz"),
+            "yayim_denendi": ("dogrulandi", "belirsiz")
+        }.get(previous and previous["asama"], ()):
+            return False
+        if previous and any(rec.get(a) != v for a,v in previous.items() if a not in ("durum","asama","sira")):
+            return False
+        if rec["durum"] != {"dogrulandi":"tamam","belirsiz":"elle_bak","durdu":"gonderilmedi"}.get(state,"niyet"):
+            return False
+        if state == "dogrulandi":
+            if (rec["dogrulandi"] is not True or not dg.zaman(rec["zaman"]) or not re.fullmatch(
+                    r"[A-Za-z0-9_-]{11}" if p=="youtube" else r"[0-9]{1,30}", rec["kimlik"])):
+                return False
+        elif {"dogrulandi","zaman","kimlik"} & set(rec):
+            return False
+        if rec["durum"] == "niyet":
+            now = dg.simdi()
+            if (not dg.zaman(k["olusturma"]) <= now < dg.zaman(k["son"])
+                    or (k.get("zaman") and dg.zaman(k["zaman"]) > now)
+                    or any(x.get("hedef") == k["id"] for x in queue)):
+                return False
+            other = {a:b for a,b in ledger.items() if a not in self.owned}
+            dg.yayin_kontrol(k, queue, results, other, yurut=True)
+        ledger[key] = rec
+        # A rejected candidate must never reach HEAD, the normal index or the checkout.
+        # The workflow's final result push may rebase all three onto a newer cancellation.
+        with tempfile.TemporaryDirectory() as td:
+            index = Path(td) / "index"
+            data = Path(td) / "ledger"
+            data.write_bytes((json.dumps(ledger, ensure_ascii=False, indent=2)+"\n").encode("utf8"))
+            blob = _git(root, "hash-object", "-w", "--no-filters", str(data)).strip()
+            _git(root, "read-tree", self.rev, index=index)
+            _git(root, "update-index", "--add", "--cacheinfo", "100644", blob, DEFTER, index=index)
+            tree = _git(root, "write-tree", index=index).strip()
+            new = _git(root, "commit-tree", tree, "-p", self.rev, "-m", "sosyal: panel yayın durumu").strip()
+        if _git(root, "rev-parse", new+"^").strip() != self.rev:
+            return False
+        ref = "refs/heads/main"
+        ack = _git(root, "push", "--porcelain", "--force-with-lease="+ref+":"+self.rev, UZAK, new+":"+ref)
+        if not self.onay(ack,new) or _git(root,"ls-remote","--refs",UZAK,ref).strip() != new+"\t"+ref:
+            return False
+        if _git(root, "rev-parse", "HEAD").strip() != self.rev:
+            return False
+        _git(root, "merge", "--ff-only", "--quiet", new)
+        if _git(root, "rev-parse", "HEAD").strip() != new:
+            return False
+        self.rev = new
+        self.owned[key] = dict(rec)
+        return True
 
 def _hata_notu(metin: str) -> None:
     print(f"::error title=Gönderi kaydı::{metin}", flush=True)
@@ -267,6 +443,8 @@ def defter_birlestir(ana: dict, yedek: dict) -> bool:
         if not isinstance(v, dict):
             continue
         mevcut = ana.get(k)
+        if isinstance(mevcut, dict) and (mevcut.get("sahip") or v.get("sahip")) and mevcut.get("sahip") != v.get("sahip"):
+            continue
         vn = v.get("onay_nesil", 0)
         mn = mevcut.get("onay_nesil", 0) if isinstance(mevcut, dict) else 0
         if not isinstance(mevcut, dict) or (isinstance(vn, int) and isinstance(mn, int) and vn > mn) or (
@@ -276,11 +454,39 @@ def defter_birlestir(ana: dict, yedek: dict) -> bool:
     return degisti
 
 
+def _sira(x) -> int:
+    """Yalnız pozitif tam sayı sıradır; bozuk değer (None, "5", True, eksi) 0 sayılır, kayıt yine taşınır."""
+    return x if type(x) is int and x > 0 else 0
+
+
 def sonuc_birlestir(ana: dict, yedek: dict) -> bool:
     degisti = False
-    a, y = ana.setdefault("sonuclar", {}), (yedek or {}).get("sonuclar") or {}
+    yedek = yedek if isinstance(yedek, dict) else {}
+    a = ana.setdefault("sonuclar", {})
+    if not isinstance(a, dict):
+        return False  # ana defter bozuk: dokunma, okuyan taraf kapalı kalır (çift işlem riski)
+    y = yedek.get("sonuclar") if isinstance(yedek.get("sonuclar"), dict) else {}
+    son = max([_sira(yedek.get("son_sira"))] + [_sira(v.get("sira")) for v in (*y.values(), *a.values())
+                                                 if isinstance(v, dict)])
+    if son > _sira(ana.get("son_sira")) or (son and type(ana.get("son_sira")) is not int):
+        ana["son_sira"] = son
+        degisti = True
+    kota = yedek.get("yayin_kota") if isinstance(yedek.get("yayin_kota"), dict) else {}
+    for gun, paylar in kota.items():
+        if not isinstance(paylar, dict):
+            continue
+        hepsi = ana.setdefault("yayin_kota", {})
+        mevcut = hepsi.setdefault(gun, {}) if isinstance(hepsi, dict) else None
+        if not isinstance(mevcut, dict):
+            continue  # bozuk kota kaydı olduğu gibi kalır; ayırma tarafı onu kapalı sayar
+        for kimlik, birim in paylar.items():
+            if kimlik not in mevcut:
+                mevcut[kimlik] = birim
+                degisti = True
     for k, v in y.items():
-        if k not in a:
+        if k not in a or (isinstance(a[k], dict) and a[k].get("durum") == "isleniyor"
+                          and isinstance(v, dict) and v.get("durum") in ("tamam", "kismi", "elle_bak")
+                          and isinstance(v.get("hedefler"), dict)):
             a[k] = v
             degisti = True
     return degisti

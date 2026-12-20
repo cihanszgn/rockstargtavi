@@ -7,18 +7,13 @@
       ("ctrl", "/ctrl-agame", "ctrl-agame", "ctrl"),
       ("komixi", "/komixi", "Komixi", "komixi"),
       ("kesit", "/kesit", "Video yükle ve Shorts", "paylas"),
+      ("yayinda", "/yayinda", "Paylaşılanı düzenle", "yorum"),
       ("kaynaklar", "/kaynaklar", "Haber kaynakları", "kaynak"),
       ("duzenleyiciler", "/duzenleyiciler", "Düzenleyiciler", "kaydet"),
       ("ayarlar", "/ayarlar", "Ayarlar", "ayar"),
       ("gecmis", "/gecmis", "Değişiklik geçmişi", "saat"),
       ("saglik", "/saglik", "İşler ve sağlık", "saglik")] %}
   <li><a href="{{ adres }}"{% if aktif == anahtar %} aria-current="page"{% endif %}>{{ simge(ikon) }}{{ ad }}</a></li>
-  {% endfor %}
-</ul>
-<div class="gez-baslik" aria-hidden="true">Sonraki aşamalar</div>
-<ul class="gez" aria-label="Sonraki aşamalar">
-  {% for ad in ["Paylaşılanı düzenleme"] %}
-  <li><span class="pasif" aria-disabled="true">{{ simge("yakinda") }}{{ ad }}<span class="etiket-yakinda">Yakında</span></span></li>
   {% endfor %}
 </ul>
 <div class="gez-ayrac"></div>

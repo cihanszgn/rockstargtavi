@@ -2,6 +2,9 @@
 `kesit_hazirla` (Cio'nun Paylaş onayından sonra onaylanan sürümü genel medya dizinine koyma + paylaşım turu).
 Gerçek sunucu, gerçek scp ve gerçek hesap yok."""
 import hashlib
+import functools
+import json
+import os
 import pathlib
 import sys
 
@@ -121,25 +124,38 @@ def test_hazirla_scp_hatasi_gecici(ortam, monkeypatch):
     assert ortam["tur"] == 0
 
 
+def _sahte_kesit_uret(v, istemci, is_dizin):
+    """Importable spawn target: synthetic files and parent-owned RPC only."""
+    is_dizin = pathlib.Path(is_dizin)
+    is_dizin.mkdir(parents=True, exist_ok=True)
+    tree = pa.kl._oku_saglam(is_dizin.parent.parent / "calisma" / pa.kl.KESIT)
+    (is_dizin / "worker.json").write_text(json.dumps({
+        "pid": os.getpid(), "tree_pid": tree.get("pid"), "veri": v,
+        "dizin": str(is_dizin)}), encoding="utf-8")
+    istemci.ham_indir(v["taslak"], is_dizin / "h.bin", 3)
+    p = is_dizin / "p.json"
+    p.write_bytes(b"{}")
+    return {"taslak": v["taslak"], "paket": istemci.medya_koy(p, "json")}
+
+
+def _sahte_ureticiyi_bagla(monkeypatch):
+    # Keep the actual spawn/job/RPC implementation; inject only the producer.
+    monkeypatch.setattr(pa, "_kesit_calistir", functools.partial(pa._kesit_calistir,
+                                                             uretici=_sahte_kesit_uret))
+
+
 def test_kesit_isle_kesit_uret_isle_e_kesit_uclariyla_baglanir(ortam, monkeypatch):
-    gorulen = {}
-
-    def isle(v, istemci, is_dizin, **kw):
-        gorulen.update(v=v, dizin=pathlib.Path(is_dizin))
-        h = pathlib.Path(is_dizin) / "h.bin"
-        h.parent.mkdir(parents=True, exist_ok=True)
-        istemci.ham_indir(v["taslak"], h, 3)
-        p = pathlib.Path(is_dizin) / "p.json"
-        p.write_bytes(b"{}")
-        return {"taslak": v["taslak"], "paket": istemci.medya_koy(p, "json")}
-
-    import kesit_uret
-    monkeypatch.setattr(kesit_uret, "isle", isle)
+    _sahte_ureticiyi_bagla(monkeypatch)
     i = SahteKesitIstemci()
-    s = ajan(i).is_kesit_isle({"taslak": TASLAK, "mod": "ilk", "ham": {"sha256": "b" * 64}})
+    v = {"taslak": TASLAK, "mod": "ilk", "ham": {"sha256": "b" * 64}}
+    s = ajan(i).is_kesit_isle(v)
     assert s == {"taslak": TASLAK, "paket": hashlib.sha256(b"{}").hexdigest() + ".json"}
     assert ("ham", TASLAK, 3) in i.istenen and i.konan == [s["paket"]]
-    assert gorulen["dizin"].is_relative_to(pathlib.Path(ortam and pa.kk.panel_dizini()))
+    worker = json.loads((pa.kk.panel_dizini() / "kesit-is" / "worker.json").read_text(encoding="utf-8"))
+    assert worker["pid"] != os.getpid()
+    assert worker["tree_pid"] == worker["pid"]
+    assert worker["veri"] == v
+    assert pathlib.Path(worker["dizin"]).is_relative_to(pa.kk.panel_dizini())
 
 
 def test_kesit_isle_gecersiz_taslak_kalici(ortam):
@@ -169,13 +185,17 @@ def test_istemci_kesit_uclarini_kullanir(monkeypatch, tmp_path):
 
 def test_kesit_isle_gunluk_klip_turu_gpu_kullanirken_bekler(ortam, monkeypatch):
     """Konuşma dökümü ekran kartını kullanır: günlük klip turu (genel kilit) sürerken başlamaz, iş sıraya döner."""
-    import kesit_uret
-    cagrildi = []
-    monkeypatch.setattr(kesit_uret, "isle", lambda *a, **k: cagrildi.append(1) or {})
+    _sahte_ureticiyi_bagla(monkeypatch)
     monkeypatch.setattr(pa, "KILIT_BEKLE_SN", {True: 0, False: 0})
-    with pa.kl.Kilit(ortam["calisma"], "günlük klip turu"):
+    i = SahteKesitIstemci()
+    marker = pa.kk.panel_dizini() / "kesit-is" / "worker.json"
+    with pa.kl.Kilit(ortam["calisma"], "daily synthetic production"):
         with pytest.raises(pa.Gecici):
-            ajan(SahteKesitIstemci()).is_kesit_isle({"taslak": TASLAK, "mod": "ilk", "ham": {"sha256": "b" * 64}})
-    assert cagrildi == []
-    ajan(SahteKesitIstemci()).is_kesit_isle({"taslak": TASLAK, "mod": "ilk", "ham": {"sha256": "b" * 64}})
-    assert cagrildi == [1]
+            ajan(i).is_kesit_isle({"taslak": TASLAK, "mod": "ilk", "ham": {"sha256": "b" * 64}})
+    assert not marker.exists()
+    assert i.istenen == [] and i.konan == []
+    result = ajan(i).is_kesit_isle({"taslak": TASLAK, "mod": "ilk", "ham": {"sha256": "b" * 64}})
+    assert result["taslak"] == TASLAK
+    assert i.istenen == [("ham", TASLAK, 3)] and i.konan == [result["paket"]]
+    worker = json.loads(marker.read_text(encoding="utf-8"))
+    assert worker["pid"] != os.getpid() and worker["tree_pid"] == worker["pid"]

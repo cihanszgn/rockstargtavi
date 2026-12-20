@@ -43,12 +43,12 @@
 {% endif %}
 {% if kilitli %}<div class="bilgi-kutu uyari-kutu" role="status">{{ simge("kilit") }}<div><b>{{ kilitli }}</b></div></div>{% endif %}
 {% if acik_is %}
-<div class="bilgi-kutu" role="status" aria-live="polite" data-is="{{ acik_is.id }}" data-is-durum="{{ acik_is.durum }}">{{ simge("saat") }}<div><b>{{ acik_is.tur_ad }}: {{ acik_is.durum_ad|lower }}.</b>
+<div class="bilgi-kutu" role="status" aria-live="polite" data-is-bildirim="{{ acik_is.id }}" data-is="{{ acik_is.id }}" data-is-durum="{{ acik_is.durum }}">{{ simge("saat") }}<div><b>{{ acik_is.tur_ad }}: {{ acik_is.durum_ad|lower }}.</b>
   <p>{% if acik_is.bekleme %}{{ acik_is.bekleme }}{% elif ajan.acik %}Bilgisayar bu işi yapıyor; bitince sayfa kendiliğinden yenilenir.{% else %}Bilgisayar kapalı: iş sırada bekliyor, bilgisayar açılınca yapılır.{% endif %}</p></div></div>
 {% endif %}
 
 <div class="klip-duzen">
-  <div class="klip-sol">
+  <div class="klip-sol" data-is-onizleme>
     <section class="blok telefon-blok" aria-labelledby="onizleme-baslik">
       <h2 id="onizleme-baslik" class="gizli">Telefonda önizleme</h2>
       {% if m.onizleme %}
@@ -98,7 +98,7 @@
         <div><b>{{ pay.baslik }}{% if pay.zaman %} ({{ pay.zaman|iso|kisa }} sonrası){% endif %}{% if not pay.baslik.endswith('.') %}.{% endif %}</b>
           {% if pay.mesaj %}<p>{{ pay.mesaj }}</p>{% endif %}
           {% if pay.sonraki %}<p class="metin-soluk">{{ pay.sonraki }}</p>{% endif %}
-          {% if not pay.bitti %}
+          {% if not pay.bitti and pay.durum != 'iptal_istendi' %}
           <form method="post" action="/komixi/klip/{{ o.kimlik }}/paylasim_iptal">
             <input type="hidden" name="csrf" value="{{ csrf }}">
             <button type="submit" class="dugme ikincil">{{ simge("carpi") }}Paylaşımı iptal et</button>

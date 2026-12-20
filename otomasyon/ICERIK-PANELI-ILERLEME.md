@@ -129,3 +129,11 @@
 - [x] Panel Komixi açıklaması artık bayt sınırını da denetler (4900 karakter / 5000 bayt, tek yer `panel/paylasim_kurallari.py`, `klip_duzenle` aynı sabitleri kullanır); 3000 Kiril harf sade Türkçe uyarıyla reddedilir.
 - [x] Tam test 4c7b7166d1 (temiz): 2516 geçti, 1361 alt test, çıkış 0 (`.scratch/heyet3-kanit/tam-suit.log`).
 - Açık: `sahip_bilgisi`/`paralel_izinli` koruma işaretli kalıntıyı sahibi yaşıyorsa hâlâ dolu gösterir (panelin paralel yolu bekleyebilir; `al()` kurtarır). Panel bayt denetimi tutucu üst sınırdır (emoji/etiket temizliği öncesi uzunluk). Canlı/sunucu doğrulaması yok.
+
+## 2026-12-16 — Faz E0 + E1: paylaşılanı düzenle (Opus 5.5 yardımcı, OPUS-YEDEK; dağıtılmadı, gönderilmedi)
+- [x] E0 salt okuma izin denetimi: `tools/anahtar_kontrol.py` + `.github/workflows/anahtar-kontrol.yml`; kapsam adlarını ve kanal eşleşmesini yazar, anahtar değeri yazmaz. `yt_sil` yolu kapalı (`sosyal.yml`, `--yt-sil` reddi). `sosyal/marka-kimlik.json` boş; E0 gerçek koşusundan sonra doldurulacak.
+- [x] E1: ctrl-agame YouTube videosunun başlık/açıklama/etiketi panelden (`/yayinda`) düzenlenir: güncel metin → düzenle → fark önizlemesi → ikinci onay → sonuç → tek tuşla geri al. İş `tools/yayin_duzenle.py`: taze okuma, yalnız dokunulan alanı yazma, yeniden okuma, kanal kimliği denetimi, arada değişmişse yazmama. Instagram tek cümle nedenle salt okunur; Komixi E1'de hiç yazılmaz. Silme/değiştirme/yeniden paylaşma kodu yok.
+- [x] Kurallar tek yerde: `panel/paylasim_kurallari.py` (100 karakter başlık, 4900 karakter/5000 bayt açıklama, 500 karakter etiket).
+- [x] Gezintideki "Yakında" öğesi kalktı; yerine "Paylaşılanı düzenle".
+- [x] Tam test: 2646 geçti, 1 kaldı, çıkış 1. Kalan `test_kesit_panel::test_kota_dolunca_sifirlama_gelince_yalniz_metin_isi_kurulur` değiştirilmemiş origin/main'de de kalıyor (bu işten değil).
+- Açık: sunucudaki panel-yazici yeni komut türlerini dağıtımdan sonra tanır; gerçek YouTube koşusu yapılmadı.

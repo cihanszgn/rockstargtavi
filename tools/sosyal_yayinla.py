@@ -42,6 +42,8 @@ import functools
 from collections import Counter
 import hashlib
 import hmac
+import http.client
+import ipaddress
 import json
 import os
 import pathlib
@@ -55,6 +57,7 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(KOK))
 sys.path.insert(0, str(KOK / "tools"))
 from sosyal_derle import DILLER, GORUNEN, KLASOR, M, SITE, kart_ad, kaynak_adi  # noqa: E402
 import video_site as vs  # noqa: E402
@@ -196,7 +199,11 @@ class Ag:
         azami = azami or MAX_VIDEO_BAYT
         req = urllib.request.Request(url, headers={"User-Agent": UA})
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
+            jpeg = azami == ks.JPEG_SINIR and re.search(r"/kesit-[0-9a-f]{64}\.jpg$", url)
+            ac = urllib.request.build_opener(ks.YonlendirmeYok).open if jpeg else urllib.request.urlopen
+            with ac(req, timeout=120) as r:
+                if jpeg and r.status != 200:
+                    raise PaylasimHatasi("Görsel alınamadı.")
                 veri = r.read(azami + 1)
         except (urllib.error.URLError, TimeoutError, OSError) as u:
             raise PaylasimHatasi(f"video indirilemedi ({url}): {getattr(u, 'reason', u)}", kesin=True) from None
@@ -483,9 +490,9 @@ def ig_bekle(ag, sir, surum, kid, deneme=12, aralik=5) -> str:
 
 def ig_yayimla(ag, sir, surum, kid) -> dict:
     taban = f"https://{ig_sunucu(sir['TOKEN'])}/{surum}/{sir['USER_ID']}"
-    _, yay = ag.istek("POST", f"{taban}/media_publish", veri={"creation_id": kid, "access_token": sir["TOKEN"]})
+    kod, yay = ag.istek("POST", f"{taban}/media_publish", veri={"creation_id": kid, "access_token": sir["TOKEN"]})
     mid = yay.get("id") if isinstance(yay, dict) else None
-    if not mid:
+    if kod not in (200, 201) or not mid:
         raise PaylasimHatasi(f"Instagram yayımlanamadı: {str(yay)[:300]}")
     return {"kimlik": mid, "url": ig_baglanti(ag, sir, surum, mid)}
 
@@ -500,7 +507,7 @@ def ig_baglanti(ag, sir, surum, mid) -> str | None:
         return None
 
 
-def ig_paylas(ag, sir, dil, x, ayar, ara, video=None) -> dict:
+def ig_paylas(ag, sir, dil, x, ayar, ara, video=None, *, once=None, yayin_once=None, onay=None) -> dict:
     surum = ayar.get("instagram_api_surumu", "v27.0")
     taban = f"https://{ig_sunucu(sir['TOKEN'])}/{surum}/{sir['USER_ID']}"
     if video:
@@ -515,13 +522,17 @@ def ig_paylas(ag, sir, dil, x, ayar, ara, video=None) -> dict:
         # Meta URL'yi kendisi indirir. Hash adlı adresi ve bize gelen baytları burada doğrularız;
         # Meta'nın daha sonra aldığı baytların özetini API vermediği için doğrulayamayız.
         kesit_bayt_denetle(video, ag.indir(medya))
-    veri.update({"caption": ig_aciklama(dil, x, ayar), "access_token": sir["TOKEN"]})
+    veri.update({"caption": onay["aciklama"] if onay is not None else ig_aciklama(dil, x, ayar), "access_token": sir["TOKEN"]})
+    if once:
+        once()
     _, kap = ag.istek("POST", f"{taban}/media", veri=veri)
     kid = kap.get("id") if isinstance(kap, dict) else None
     if not kid:
         raise PaylasimHatasi(f"Instagram kapsayıcı oluşmadı: {str(kap)[:300]}")
     ara(kapsayici=kid)  # yayımlamadan önce kaydedilir; yanıt kaybolursa sonraki çalışma buradan devam eder
     ig_bekle(ag, sir, surum, kid, deneme=24 if video else 12, aralik=10 if video else 5)
+    if yayin_once:
+        yayin_once()
     return ig_yayimla(ag, sir, surum, kid)
 
 
@@ -567,15 +578,18 @@ def yt_etiketler(dil, x) -> list:
     return sonuc
 
 
-def yt_govde(dil, x, link, ayar) -> dict:
+def yt_govde(dil, x, link, ayar, *, onay=None) -> dict:
     gizlilik = (ayar.get("youtube") or {}).get("gizlilik", "private")
     if gizlilik not in YT_GIZLILIK:
         gizlilik = "private"
     if x.get("sosyal_tur") in KLIP_TURLERI:
         # Gerçek yayın kesiti: yapay medya değil. Kategori ayardan (20 Oyun, 24 Eğlence); yerelleştirme yok (yalnız Türkçe).
         kat = str((ayar.get("klip") or {}).get("youtube_kategori", "20"))
+        fields = ({"title": onay["baslik"], "description": onay["aciklama"], "tags": onay["etiketler"]}
+                  if onay is not None else
+                  {"title": yt_baslik(dil, x), "description": yt_aciklama(dil, x, link), "tags": yt_etiketler(dil, x)})
         return {
-            "snippet": {"title": yt_baslik(dil, x), "description": yt_aciklama(dil, x, link), "tags": yt_etiketler(dil, x),
+            "snippet": {**fields,
                         "categoryId": kat if kat in YT_KATEGORILER else "20",
                         "defaultLanguage": HREFLANG[dil], "defaultAudioLanguage": HREFLANG[dil]},
             # Otomatik onaylı klip HER ZAMAN gizli yüklenir (ortak `youtube.gizlilik` ayarından bağımsız); Cio Studio'dan açar.
@@ -601,25 +615,27 @@ def yt_erisim(ag, sir) -> str:
     return tok
 
 
-def _yt_sonuc(durum, metin) -> dict:
+def _yt_sonuc(durum, metin, *, acik=False) -> dict:
     try:
         d = json.loads(metin)
     except ValueError:
         d = {}
     vid = d.get("id") if isinstance(d, dict) else None
+    if acik and (not vid or (d.get("status") or {}).get("privacyStatus") != "public"):
+        raise PaylasimHatasi("YouTube herkese açık yayın durumunu doğrulamadı.")
     if durum in (200, 201) and vid:
         return {"kimlik": vid, "url": f"https://www.youtube.com/shorts/{vid}"}
     raise PaylasimHatasi(f"YouTube yükleme yanıtı anlaşılmadı (HTTP {durum}): {metin[:200]}")
 
 
-def yt_yukle(ag, oturum, bayt: bytes, baslangic: int = 0) -> dict:
+def yt_yukle(ag, oturum, bayt: bytes, baslangic: int = 0, *, acik=False) -> dict:
     toplam = len(bayt)
     govde = bayt[baslangic:]
     bas = {"Content-Type": "video/mp4", "Content-Length": str(len(govde))}
     if baslangic:
         bas["Content-Range"] = f"bytes {baslangic}-{toplam - 1}/{toplam}"
     durum, _, metin = ag.ham("PUT", oturum, govde=govde, basliklar=bas)
-    return _yt_sonuc(durum, metin)
+    return _yt_sonuc(durum, metin, acik=acik)
 
 
 def yt_oturum_sorgu(ag, oturum, toplam: int):
@@ -768,7 +784,7 @@ def yt_kapak(ag, tok, video_kimlik, kapak_adresi) -> str | None:
         return f"küçük resim yüklenmedi: {str(h)[:320]}"
 
 
-def yt_paylas(ag, sir, dil, x, link, ayar, ara, video, *, bayt=None, izin=None) -> dict:
+def yt_paylas(ag, sir, dil, x, link, ayar, ara, video, *, bayt=None, tok=None, once=None, onay=None, izin=None) -> dict:
     medya = ig_video_adresi(video)
     tur = x.get("sosyal_tur")
     if not ag.yayinda_mi(medya):
@@ -780,12 +796,14 @@ def yt_paylas(ag, sir, dil, x, link, ayar, ara, video, *, bayt=None, izin=None) 
             raise PaylasimHatasi("klip gonderimi bekliyor: anahtar/onay degisti")
     denetle()
     kesit_bayt_denetle(video, bayt)
-    tok = yt_erisim(ag, sir)
+    tok = tok or yt_erisim(ag, sir)
     denetle()
     parca = "snippet,status" if tur in KLIP_TURLERI else "snippet,status,localizations"
+    if once:
+        once()
     durum, bas, metin = ag.ham(
         "POST", f"{YT_UST}?uploadType=resumable&part={parca}",
-        govde=json.dumps(yt_govde(dil, x, link, ayar)).encode(),
+        govde=json.dumps(yt_govde(dil, x, link, ayar, onay=onay)).encode(),
         basliklar={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
                    "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(bayt))}, zaman=60)
     oturum = bas.get("location")
@@ -793,7 +811,7 @@ def yt_paylas(ag, sir, dil, x, link, ayar, ara, video, *, bayt=None, izin=None) 
         raise PaylasimHatasi(f"YouTube yükleme oturumu açılamadı (HTTP {durum}): {metin[:200]}", kesin=True)
     ara(oturum=oturum, boyut=len(bayt))  # baytlar gitmeden önce kaydedilir
     denetle()
-    sonuc = yt_url_duzelt(yt_yukle(ag, oturum, bayt), tur)
+    sonuc = yt_url_duzelt(yt_yukle(ag, oturum, bayt, acik=once is not None), tur)
     if tur != "klip" and video.get("kapak"):
         kapak_not = yt_kapak(ag, tok, sonuc["kimlik"], video["kapak"])
         if kapak_not:
@@ -1224,14 +1242,13 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
             if ks.sahipsiz_yaz(klip_yolu, rec["id"], rec["sahipsiz_kaydi"]):
                 rec.pop("sahipsiz_kaydi")
                 kaydet()
-        if rec.get("durum") != "niyet":
-            continue
-        platform, bicim, dil = rec.get("platform"), rec.get("bicim"), rec.get("dil")
-        if rec.get("sosyal_tur") == "klip" and platform == "instagram" and _buyuk_durum() is not False:
-            continue
         if buyuk is None and rec.get("sosyal_tur") == "klip":
-            continue  # v4 B01: anahtar belirsiz; yarım klip oturumuna ne bayt gider ne sorgu yapılır
-        if buyuk and platform == "youtube" and rec.get("sosyal_tur") == "klip":
+            continue  # v4 B01: anahtar belirsiz; yarım klip oturumuna ne bayt gider ne sorgu yapılır, kayıt da temizlenmez
+        if (buyuk and rec.get("sosyal_tur") == "klip" and rec.get("platform") == "youtube"
+                and not rec.get("panel_komut")):
+            # v4 (anahtar açık): büyük hattın kendi gizli YouTube kaydı. Ana dalın temizliği buna uygulanmaz.
+            if rec.get("durum") != "niyet":
+                continue
             # v4 X5: yarım oturuma asla bayt gönderilmez; karar okuyucunundur (bırak / bağla / sahipsiz / bekle).
             bekleyen = rec.get("bekleyen_url")   # B08: yüklemesi bitmiş, bağlantısı yazılamamış; oturum yeniden sorgulanmaz
             durum, s = ({"durum": "tamam", "url": bekleyen}, None) if isinstance(bekleyen, str) else _yt_oturum(ag, rec)
@@ -1250,6 +1267,23 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
                 mesajlar.append(_sahipsiz(klip_yolu, rec, e, simdi))
                 kaydet()
             continue
+        if (rec.get("panel_komut") or rec.get("sosyal_tur") in KLIP_TURLERI
+                or str(rec.get("id", "")).startswith("kesit-") or rec.get("gizli")
+                or rec.get("hesap", rec.get("dil")) == KLIP_HESABI or "|klip|" in k):
+            # No private upload, retry, container publication or resumable PUT from a prior run.
+            for field in ("oturum", "medya_url", "kapsayici", "boyut", "metin", "hata", "error"):
+                if field in rec:
+                    rec.pop(field)
+                    kaydet()
+            if rec.get("durum") == "niyet":
+                rec.update(durum="elle_bak", asama="belirsiz")
+                rec["not"] = "Yarım kalan işlem var. Hesabı ve onaylanan sürümü kontrol edin."
+                kaydet()
+                mesajlar.append("Yarım kalan klip yayını için hesabı kontrol edin.")
+            continue
+        if rec.get("durum") != "niyet":
+            continue
+        platform, bicim, dil = rec.get("platform"), rec.get("bicim"), rec.get("dil")
         sir = hesap_sirri(tum, platform, kayit_hesabi(k, rec)) if platform in ONEK_SIR else None
 
         def elle(neden):
@@ -1303,8 +1337,6 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
                 video_baglanti_yaz(manifest_yolu, klip_yolu, rec.get("sosyal_tur"), rec["id"], rec.get('icerik_dili', dil), "instagram", rec["url"])
         elif platform == "youtube" and rec.get("oturum") and rec.get("boyut"):
             try:
-                if rec.get("sosyal_tur") == "klip" and _buyuk_durum() is not False:
-                    continue
                 klip_mi = rec.get("sosyal_tur") in KLIP_TURLERI
                 if rec.get("medya_url"):
                     video = {"mp4_1080": rec["medya_url"]}  # panelden yüklenen kesit: kendi genel medya adresi
@@ -1313,8 +1345,6 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
                 else:
                     video = vs.bul(vs.yukle(manifest_yolu), rec["id"], dil)
                 durum, s = yt_oturum_sorgu(ag, rec["oturum"], rec["boyut"])
-                if rec.get("sosyal_tur") == "klip" and _buyuk_durum() is not False:
-                    continue
                 if durum == "surmekte":
                     if not video:
                         elle("YouTube yüklemesi yarım ama video manifestte yok")
@@ -1329,8 +1359,6 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
                             continue
                     if len(bayt) != rec["boyut"]:
                         elle("YouTube yüklemesi yarım ve video dosyası değişmiş")
-                        continue
-                    if rec.get("sosyal_tur") == "klip" and _buyuk_durum() is not False:
                         continue
                     s = yt_yukle(ag, rec["oturum"], bayt, s)
                 s = yt_url_duzelt(s, rec.get("sosyal_tur"))
@@ -1385,7 +1413,9 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
     klip_hatalari = []
     buyuk = _buyuk_durum()
     klip_manifest = _klip_yukle(klip_yolu, klip_hatalari)
-    klipler = ks.adaylar(klip_manifest, ayar)  # haber kuyruğuna KATILMAZ: ayrı klip hesabının geçişinde işlenir
+    # No live authority in the legacy scheduler (ana dal 5f1590a48d). Gerçek turda aday yalnız büyük hat açıkken çıkar;
+    # o zaman da aşağıda yalnız okuyucunun YENI_NIYET verdiği klip gizli YouTube'a gider.
+    klipler = ks.adaylar(klip_manifest, ayar) if (dry_run or buyuk) else []
     if klip_yalniz is not None:
         # Cio'nun kararı (2026-12-15): klip yalnız panelden "Paylaş" komutuyla, HERKESE AÇIK gider; zamanlanmış
         # turlar (klip_yalniz=boş küme) hiçbir klibi yüklemez, gizli otomatik yükleme yoktur.
@@ -1746,29 +1776,24 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                 if secildi:
                     secildi(k, rec)
                 continue
-            bayt = None
-            if niyet is not None:
-                # v4 X4: gidecek baytlar onaylanan baytlar mı, niyet yazılmadan ve oturum açılmadan önce doğrulanır.
-                try:
-                    bayt = ag.indir(ig_video_adresi(video))
-                except PaylasimHatasi as h:
-                    hatalar.append(f"{ad}/{KLIP_HESABI} {x['id']}: video indirilemedi, gönderilmedi: {h}")
-                    continue
-                if hashlib.sha256(bayt).hexdigest() != niyet["medya_sha256"] or len(bayt) != niyet["boyut"]:
-                    hatalar.append(f"{ad}/{KLIP_HESABI} {x['id']}: medya sunucusundaki video onaylanan baytlarla aynı değil; gönderilmedi")
-                    continue
-                if buyuk_eylem(klip_yolu, x["id"], kayit.get(k), "bilinmiyor").niyet != niyet or not _aday_onayli(klip_yolu, x, niyet):
-                    continue  # B06: indirme sırasında onay değişti; oturum açılmaz, sonraki tur yeni sürümle
-            elif tur == "klip" and _buyuk_durum() is not False:
-                continue  # v4 B01: anahtar tur içinde açıldı/belirsizleşti; eski yol yan etki üretmez
+            if niyet is None:
+                continue  # ana dal 5f1590a48d: eski zamanlayıcı yolu hiçbir klibi yüklemez (anahtar kapalı = ana dal)
+            # v4 X4: gidecek baytlar onaylanan baytlar mı, niyet yazılmadan ve oturum açılmadan önce doğrulanır.
+            try:
+                bayt = ag.indir(ig_video_adresi(video))
+            except PaylasimHatasi as h:
+                hatalar.append(f"{ad}/{KLIP_HESABI} {x['id']}: video indirilemedi, gönderilmedi: {h}")
+                continue
+            if hashlib.sha256(bayt).hexdigest() != niyet["medya_sha256"] or len(bayt) != niyet["boyut"]:
+                hatalar.append(f"{ad}/{KLIP_HESABI} {x['id']}: medya sunucusundaki video onaylanan baytlarla aynı değil; gönderilmedi")
+                continue
+            if buyuk_eylem(klip_yolu, x["id"], kayit.get(k), "bilinmiyor").niyet != niyet or not _aday_onayli(klip_yolu, x, niyet):
+                continue  # B06: indirme sırasında onay değişti; oturum açılmaz, sonraki tur yeni sürümle
             rec = {"id": x["id"], "dil": KLIP_HESABI, "hesap": KLIP_HESABI, "platform": platform, "bicim": bicim,
                    "durum": "niyet", "sosyal_tur": tur, "niyet_zamani": simdi.isoformat(timespec="seconds")}
-            if niyet is not None:
-                rec.update(niyet)
-                if not _sahiplen(kayit_yolu, kayit, [k, anahtar(x, KLIP_ICERIK_DILI, platform, bicim)], rec):
-                    continue   # B09: aynı onayı başka gönderici aldı (ya da kayıt kilitli/okunamadı); yan etki yok
-            elif gizli_aday:
-                rec["gizli"] = True
+            rec.update(niyet)
+            if not _sahiplen(kayit_yolu, kayit, [k, anahtar(x, KLIP_ICERIK_DILI, platform, bicim)], rec):
+                continue   # B09: aynı onayı başka gönderici aldı (ya da kayıt kilitli/okunamadı); yan etki yok
             kayit[k] = rec
             if not gizli_aday:
                 kullanilan.add((KLIP_HESABI, platform))
@@ -1778,13 +1803,8 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                 rec.update(alan)
                 kaydet()
             try:
-                if bicim == "reel":
-                    sonuc = ig_paylas(ag, sir, d, x, ayar, ara, video)
-                elif niyet is not None:
-                    sonuc = yt_paylas(ag, sir, d, {**x, "otomatik_gizli": True}, "", ayar, ara, video, bayt=bayt,
-                                      izin=lambda: buyuk_eylem(klip_yolu, x["id"], None, "bilinmiyor").niyet == niyet)
-                else:
-                    sonuc = yt_paylas(ag, sir, d, x, "", ayar, ara, video)
+                sonuc = yt_paylas(ag, sir, d, {**x, "otomatik_gizli": True}, "", ayar, ara, video, bayt=bayt,
+                                  izin=lambda: buyuk_eylem(klip_yolu, x["id"], None, "bilinmiyor").niyet == niyet)
             except PaylasimHatasi as h:
                 if h.kesin:
                     del kayit[k]  # sunucu açıkça reddetti, yayımlanmadı: sonra yeniden denenir
@@ -1796,27 +1816,24 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                     hatalar.append(f"{ad}/{KLIP_HESABI} {x['id']}: {h}" + ("" if h.kesin else "  [sonuç belirsiz; sonraki çalışmada platformdan sorgulanır]"))
                 hesap_hatasi.add((KLIP_HESABI, ad))
                 break
-            if niyet is not None:
-                # v4 X5: yükleme sürerken onay/anahtar değişmiş olabilir; bağlamadan önce taze kayıtla yeniden sorulur.
-                e = buyuk_eylem(klip_yolu, x["id"], rec, {"durum": "tamam", "url": sonuc.get("url")})
-                if e.tur == "SAHIPSIZ":
-                    hatalar.append(f"{ad}/{KLIP_HESABI} " + _sahipsiz(klip_yolu, rec, e, simdi))
-                    kaydet()
-                    continue
-                if e.tur != "BAGLA":
-                    rec["bekleyen_url"] = sonuc.get("url")
-                    kaydet()
-                    hatalar.append(f"{ad}/{KLIP_HESABI} {x['id']}: yükleme bitti ama bağlanamadı ({e.neden}); sonraki çalışmada sorgulanır")
-                    continue
-                bagli, uyari = _buyuk_bagla(klip_yolu, rec, e.url, simdi)
-                if not bagli:
-                    kaydet()
-                    hatalar.append(f"{ad}/{KLIP_HESABI} " + (uyari or f"{x['id']}: yükleme bitti, bağlantı yazılamadı; sonraki çalışmada sorgulanır"))
-                    continue
+            # v4 X5: yükleme sürerken onay/anahtar değişmiş olabilir; bağlamadan önce taze kayıtla yeniden sorulur.
+            e = buyuk_eylem(klip_yolu, x["id"], rec, {"durum": "tamam", "url": sonuc.get("url")})
+            if e.tur == "SAHIPSIZ":
+                hatalar.append(f"{ad}/{KLIP_HESABI} " + _sahipsiz(klip_yolu, rec, e, simdi))
+                kaydet()
+                continue
+            if e.tur != "BAGLA":
+                rec["bekleyen_url"] = sonuc.get("url")
+                kaydet()
+                hatalar.append(f"{ad}/{KLIP_HESABI} {x['id']}: yükleme bitti ama bağlanamadı ({e.neden}); sonraki çalışmada sorgulanır")
+                continue
+            bagli, uyari = _buyuk_bagla(klip_yolu, rec, e.url, simdi)
+            if not bagli:
+                kaydet()
+                hatalar.append(f"{ad}/{KLIP_HESABI} " + (uyari or f"{x['id']}: yükleme bitti, bağlantı yazılamadı; sonraki çalışmada sorgulanır"))
+                continue
             _tamamla(rec, sonuc, simdi)
             kaydet()
-            if sonuc.get("url") and niyet is None:
-                video_baglanti_yaz(manifest_yolu, klip_yolu, tur, x["id"], d, "instagram" if bicim == "reel" else "youtube", sonuc["url"])
             cikti(f"Paylaşıldı: {ad}/{KLIP_HESABI} {x['id']} {sonuc.get('url') or sonuc.get('kimlik')}" + (" [gizli]" if gizli_aday else ""))
             gonderilen += 1
             if gizli_aday:
@@ -2009,6 +2026,20 @@ def yt_kapaklari_guncelle(*, kayit_yolu: pathlib.Path, manifest_yolu: pathlib.Pa
     return ozet
 
 
+YAYIN_KOMUT_TURLERI = ("yayin_guncelle", "yayin_geri_al")
+
+
+def yayin_komutu_mu(k: dict) -> bool:
+    return k.get("tur") in YAYIN_KOMUT_TURLERI
+
+
+def yayin_komutu_yurut(k: dict, *, dry_run: bool, simdi):
+    """E1: yayındaki ctrl-agame YouTube videosunun metnini güncelle / geri al. Yalnız TR YouTube sırrı, yalnız gerekirse okunur."""
+    import yayin_duzenle  # döngüsel içe aktarmayı önlemek için burada
+    return yayin_duzenle.komut_yurut(k, kok=KOK, ag=Ag(), dry_run=dry_run, simdi=simdi,
+                                     sir_al=lambda: hesap_sirri(sirlari_oku(), "youtube", "tr"))
+
+
 def main(argv=None) -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
@@ -2016,6 +2047,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", "--kuru", action="store_true", help="ağ çağrısı ve dosya yazma olmadan ne paylaşılacağını göster")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--panel-yayin-kontrol", action="store_true", help="yalnız özel panel ve hesap bağlantılarını doğrula")
     ap.add_argument("--saat-benzet", type=int, metavar="SAAT", help="--kuru ile ardışık saatleri bellekte taklit et (TR hesapları, sır okunmaz)")
     ap.add_argument("--baslangic", help="benzetim başlangıcı ISO tarih-saat (varsayılan şimdiki UTC saat)")
     ap.add_argument("--anahtarsiz-goster", action="store_true",
@@ -2029,9 +2061,27 @@ def main(argv=None) -> int:
     ap.add_argument("--yt-hesap", default="tr", help="--yt-sil için hesap (varsayılan tr)")
     ap.add_argument("--yt-id", help="--yt-kapak-guncelle için virgülle ayrılmış haber ya da YouTube video kimliği süzgeci")
     a = ap.parse_args(argv)
+    if a.panel_yayin_kontrol:
+        if len(sys.argv[1:] if argv is None else argv) != 1:
+            ap.error("--panel-yayin-kontrol yalnız tek başına çalışır")
+        try:
+            ok = panel_yayin_hazir(json.loads(AYAR.read_text(encoding="utf8")), sirlari_oku(), Ag())
+        except (OSError, ValueError):
+            ok = False
+        print("Panel yayın bağlantısı doğrulandı." if ok else "Panel yayın bağlantısı doğrulanamadı.")
+        return 0 if ok else 1
     if a.selftest:
         return selftest()
     if a.yt_sil:
+        # Silme yalnız tek başına çalışır: deneme/kapak/bekleme/süzgeçle birlikte gelirse sır okunmadan reddedilir
+        # (eski hata: deneme + yt_sil gerçek DELETE gönderiyordu).
+        birlikte = [ad for ad, deger in (("--dry-run", a.dry_run), ("--yt-kapak-guncelle", a.yt_kapak_guncelle),
+                                          ("--sayfa-bekle", a.sayfa_bekle), ("--yt-id", a.yt_id),
+                                          ("--saat-benzet", a.saat_benzet is not None), ("--baslangic", a.baslangic),
+                                          ("--anahtarsiz-goster", a.anahtarsiz_goster),
+                                          ("--klip-manifest", a.klip_manifest)) if deger]
+        if birlikte:
+            ap.error(f"--yt-sil başka seçenekle birlikte kullanılamaz ({', '.join(birlikte)}); hiçbir şey silinmedi")
         if not re.fullmatch(r"[A-Za-z0-9_-]{11}", a.yt_sil):
             ap.error("--yt-sil için 11 karakterlik tek bir YouTube video kimliği gerekir")
         sir = hesap_sirri(sirlari_oku(), "youtube", a.yt_hesap)
@@ -2078,20 +2128,49 @@ def main(argv=None) -> int:
         hedefler = panel_komut.uzak_iptal_hedefleri(KOK)
         return None if hedefler is None else kid in hedefler
 
+    hazir = None
+
     def yurut(k):
+        nonlocal hazir
+        if yayin_komutu_mu(k):
+            durum, ayrinti = yayin_komutu_yurut(k, dry_run=a.dry_run, simdi=datetime.now(timezone.utc))
+            if durum in ("hata", "elle_bak"):
+                komut_hatalari.append(f"yayın düzenleme {k['oge']}: {ayrinti.get('ileti', '')}")
+            return durum, ayrinti
+        if k.get("tur") in ("komixi_paylas", "kesit_paylas"):
+            from defter_gonder import Rezervasyon
+            if not a.dry_run:
+                if hazir is None:
+                    hazir = (os.getenv("PANEL_YAYIN_ETKIN") == "1"
+                             and panel_yayin_hazir(ayar, sirlari_oku(), Ag()))
+                if not hazir:
+                    return "bekle", "Özel panel bağlantısı veya yayın hesapları doğrulanamadı."
+            save = None if a.dry_run else Rezervasyon(KOK, k)
         if k.get("tur") == "komixi_paylas":
             return komixi_paylas(k, ayar, veri, kayit_yolu=KAYIT, manifest_yolu=vs.MANIFEST_YOLU, tum=sirlari_oku(),
                                  ag=Ag(), dry_run=a.dry_run, simdi=simdi, hatalar=komut_hatalari, klip_yolu=klip_yolu,
-                                 iptal_denetle=None if a.dry_run else iptal_denetle)
+                                 iptal_denetle=None if a.dry_run else iptal_denetle, rezervasyon=save)
         if k.get("tur") == "kesit_paylas":
+            if "gorseller" in k:
+                if os.getenv("PANEL_IG_GORSEL_V1") != "1":
+                    return "bekle", "Görsel yayını etkin değil."
+                if "metin" in k:
+                    return "atlandi", "Görsel onayı özel bağlantıdan alınmalı."
             m_yol = klip_yolu or KOK / "data" / "klipler.json"
             taban = ks.yukle(m_yol).get("taban") if m_yol.exists() else None
+            if "metin" not in k:
+                metin = panel_metni(k) if not a.dry_run else None
+                if not metin:
+                    return "bekle", "Onaylanan metin alınamadı. Panel bağlantısını kontrol edin."
+                k = {**k, "metin": metin}
             durum, ayrinti = kesit_paylas(k, ayar, kayit_yolu=KAYIT, tum=sirlari_oku(), ag=Ag(), dry_run=a.dry_run,
                                           simdi=simdi, taban=taban or ks.TABAN_VARSAYILAN,
-                                          iptal_denetle=None if a.dry_run else iptal_denetle)
+                                          iptal_denetle=None if a.dry_run else iptal_denetle, rezervasyon=save)
             if durum == "hata":
                 komut_hatalari.append(f"kesit {k['oge']}: {ayrinti}")
             return durum, ayrinti
+        if not a.dry_run and os.getenv("PANEL_YAYIN_ETKIN") != "1":
+            return "atlandi", "Panelden sosyal paylaşım kapalı; komut atlandı."
         return panel_paylas(k, ayar, veri, kuyruk, kayit_yolu=KAYIT, manifest_yolu=vs.MANIFEST_YOLU, tum=sirlari_oku(),
                             ag=Ag(), dry_run=a.dry_run, simdi=simdi, hatalar=komut_hatalari)
     panel_komut.komutlari_isle(KOK / "sosyal", simdi, yurut, dry_run=a.dry_run)
@@ -2219,7 +2298,7 @@ def _iso_zaman(deger):
 
 def komixi_paylas(komut: dict, ayar: dict, veri: list, *, kayit_yolu, manifest_yolu, tum, ag, dry_run: bool,
                   simdi: datetime, hatalar: list | None = None, klip_yolu=None, cikti=print,
-                  iptal_denetle=None) -> tuple[str, str]:
+                  iptal_denetle=None, rezervasyon=None) -> tuple[str, str | dict]:
     """Panelin Komixi "Paylaş / Zamanla / Şimdi paylaş" komutu: TEK klibi klip hesabına HERKESE AÇIK YouTube Short
     olarak gönderir (normal klip geçişiyle: gönderi defteri, niyet kaydı, video bağlantısı aynen).
     -> (durum, ayrıntı); ``bekle`` = sessiz saat ya da sınır yüzünden bu tur gitmedi, sonraki turda yeniden denenir."""
@@ -2238,53 +2317,110 @@ def komixi_paylas(komut: dict, ayar: dict, veri: list, *, kayit_yolu, manifest_y
     if video is None:
         # PC ajanı (panel_ajan.py, paylas_hazirla) onayı ve medya yüklemesini bitirene dek komut bekler; süresi dolarsa düşer.
         return "bekle", "Klip henüz paylaşıma hazır değil: bilgisayar onayı ve medya yüklemesini bitirince gönderilir."
-    if video.get("youtube"):
-        return "atlandi", "Bu klip YouTube'da zaten var: " + video["youtube"]
+    if video.get("youtube") and not komut.get("tekrar"):
+        return "atlandi", "Bu klip YouTube’da zaten var."
     surum_red = komixi_surum_denetle(komut, oge)
     if surum_red:
         return surum_red
     if video["sure"] > SHORTS_AZAMI_SN:
         return "atlandi", f"Klip {video['sure']:.0f} sn; YouTube Shorts en çok {SHORTS_AZAMI_SN} sn olabilir."
-    aday = ks.aday_uret(komut["oge"], oge)
-    ham = json.loads(kayit_yolu.read_text(encoding="utf-8")) if kayit_yolu.exists() else {}
-    if anahtar(aday, KLIP_HESABI, "youtube", "short") in ham or anahtar(aday, KLIP_ICERIK_DILI, "youtube", "short") in ham:
-        return "atlandi", "Bu klip zaten paylaşılmış (gönderi defterinde kayıtlı)."
-    if iptal_denetle is not None:
-        # Yüklemeden hemen önce depodaki güncel kuyruğa bakılır: panel bu arada "Paylaşımı iptal et" dediyse gitmez.
-        iptal = iptal_denetle(komut["id"])
-        if iptal is True:
-            return "iptal", "Panelden iptal edildi; klip paylaşılmadı."
-        if iptal is None:
-            return "bekle", "İptal durumu denetlenemedi (depo okunamadı); bu tur paylaşılmadı, sonraki turda yeniden denenecek."
-    satirlar: list[str] = []
+    aday = {**ks.aday_uret(komut["oge"], oge), "otomatik_gizli": False}
+    if ((video.get("hesap") or KLIP_HESABI) != KLIP_HESABI or not aday["platformlar"]["youtube"]
+            or ks.metin_ozeti(ks.aday_metni(oge)) != komut["metin_ozeti"]):
+        return "atlandi", "Klip hesabı veya onaylanan metin değişti."
+    return _panel_yayin(komut, ayar, aday, video, kayit_yolu, tum, ag, dry_run, simdi, iptal_denetle,
+                        rezervasyon, ks.aday_metni(oge), klip_yolu)
 
-    def yaz(s=""):
-        satirlar.append(str(s))
-        cikti(s)
-    gonderilen, h, atlanan = calistir(komixi_ayari(ayar, komut.get("kip") == "simdi"), veri, kayit_yolu=kayit_yolu,
-                                      manifest_yolu=manifest_yolu, tum=tum, ag=ag, dry_run=dry_run, bugun=simdi.date(),
-                                      simdi=simdi, cikti=yaz, kuyruk=[], klip_yolu=klip_yolu,
-                                      klip_yalniz={komut["oge"]})
-    if h:
-        if hatalar is not None:
-            hatalar.extend(h)
-        return "hata", h[0][:300]
-    if gonderilen:
-        return "tamam", next((s for s in satirlar if s.startswith("Paylaşıldı:")), "Paylaşıldı.")
-    if dry_run and any(s.lstrip("\n").startswith("[DENEME]") and komut["oge"] in s and "atlandı" not in s
-                       and "anahtarı yok" not in s for s in satirlar):
-        return "tamam", "Denemede seçildi (gönderilmedi)."
-    if atlanan:
-        return "atlandi", "Klip hesabı anahtarı yok: " + ", ".join(atlanan)
-    neden = next((s for s in reversed(satirlar) if s.strip()), "")
-    return "bekle", (neden or "Sessiz saat ya da günlük sınır: sonraki turda yeniden denenecek.")[:300]
+
+def _panel_oku(kid):
+    """Direct verified TLS only. Check the connected peer before transmitting authorization."""
+    if os.getenv("PANEL_YAYIN_ETKIN") not in ("1", "kontrol"):
+        return None
+    token = os.getenv("PANEL_YAYIN_OKUMA", "")
+    url = re.fullmatch(r"https://([a-z0-9-]+\.[a-z0-9-]+\.ts\.net):8448/?", os.getenv("PANEL_YAYIN_ADRESI", ""))
+    if (not url or not re.fullmatch(r"[!-~]{32,512}", token)
+            or not isinstance(kid, str) or not re.fullmatch(r"hazir|[0-9a-f]{32}", kid)):
+        return None
+    if kid != "hazir" and os.getenv("PANEL_YAYIN_ETKIN") != "1":
+        return None
+    conn = http.client.HTTPSConnection(url[1], 8448, timeout=15)
+    try:
+        conn.connect()
+        conn.auto_open = False
+        peer = ipaddress.ip_address(conn.sock.getpeername()[0])
+        if not any(peer in ipaddress.ip_network(n) for n in ("100.64.0.0/10", "fd7a:115c:a1e0::/48")):
+            return None
+        conn.request("GET", "/ajan/kesit/yayin/" + kid, headers={"Authorization": "Bearer " + token})
+        resp = conn.getresponse()
+        if resp.status != 200:
+            return None
+        data = resp.read(65537)
+        return json.loads(data) if len(data) <= 65536 else None
+    finally:
+        conn.close()
+
+
+def panel_metni(k):
+    try:
+        value = _panel_oku(k["id"])
+        if isinstance(value, dict) and ks.metin_ozeti(value) == k["metin_ozeti"]:
+            return value
+    except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError, RecursionError):
+        pass
+    return None
+
+
+def _hesap_dogrula(ayar, ag, p, sir, frozen):
+    if p == "youtube":
+        token = yt_erisim(ag, sir)
+        code, data = ag.istek("GET", "https://www.googleapis.com/youtube/v3/channels?part=id&mine=true",
+                              basliklar={"Authorization":"Bearer " + token})
+        if code != 200 or [i["id"] for i in data["items"]] != [frozen] or data.get("nextPageToken"):
+            raise ValueError()
+        return token
+    if p != "instagram" or sir["USER_ID"] != frozen:
+        raise ValueError()
+    host = ig_sunucu(sir["TOKEN"])
+    surum = ayar.get("instagram_api_surumu", "v27.0")
+    if not re.fullmatch(r"v[0-9]+\.[0-9]+", surum):
+        raise ValueError()
+    url = "https://" + host + "/" + surum + "/me?fields=id"
+    code, data = ag.istek("GET", url, basliklar={"Authorization":"Bearer " + sir["TOKEN"]})
+    if code != 200 or data.get("id") != frozen:
+        raise ValueError()
+    return sir["TOKEN"]
+
+
+def panel_yayin_hazir(ayar, tum, ag):
+    """Read-only preflight. Never log account or transport details."""
+    from panel import dogrula as dg
+    try:
+        targets = dg.yayin_hedefleri(ayar)
+        ready = _panel_oku("hazir")
+        if not isinstance(ready, dict) or type(ready.get("surum")) is not int:
+            return False
+        if os.getenv("PANEL_IG_GORSEL_V1") == "1" and ready.get("ig_gorsel_v1") is not True:
+            return False
+        if ready.get("ig_gorsel_v1") is True:
+            ready = {key: val for key, val in ready.items() if key != "ig_gorsel_v1"}
+        if ready != {"surum": 1, "hedef_ozeti": dg.yayin_hedef_ozeti(ayar)}:
+            return False
+        for hesap, bindings in targets.items():
+            for p, expected in bindings.items():
+                sir = hesap_sirri(tum, p, hesap)
+                if not sir or not _hesap_dogrula(ayar, ag, p, sir, expected):
+                    return False
+        return True
+    except Exception:
+        return False
+
 
 KESIT_PLATFORM = {"youtube": ("youtube", "short", "youtube"), "instagram": ("instagram", "reel", "instagram_reel")}
 
 
 def kesit_paylas(komut: dict, ayar: dict, *, kayit_yolu: pathlib.Path, tum: dict, ag, dry_run: bool, simdi: datetime,
-                 taban: str = ks.TABAN_VARSAYILAN, iptal_denetle=None, cikti=print) -> tuple[str, str]:
-    """Faz D: panelden yüklenip Cio'nun onayladığı kesit (``kesit_paylas`` komutu). Metin komutun içindedir; video
+                 taban: str = ks.TABAN_VARSAYILAN, iptal_denetle=None, cikti=print, rezervasyon=None) -> tuple[str, str | dict]:
+    """Faz D: panelden yüklenip Cio'nun onayladığı kesit (``kesit_paylas`` komutu). Metin özel bağlantıdan alınır; video
     bilgisayarın genel medya dizinine yüklediği ``kesit-<sha256>.mp4``'tür ve özeti onaylanan sürümle aynı olmalıdır.
     Komixi -> klip hesabı, yalnız YouTube Shorts; ctrl-agame -> TR hesapları, YouTube Shorts ve/veya Instagram Reels.
     Gönderi defterinde kaydı (niyet/tamam) olan hedef ikinci kez yüklenmez: GH yeniden koşusu ve çift basış güvenli.
@@ -2296,39 +2432,74 @@ def kesit_paylas(komut: dict, ayar: dict, *, kayit_yolu: pathlib.Path, tum: dict
         return "atlandi", "Paylaşım hedefi geçersiz."
     metin = komut.get("metin") if isinstance(komut.get("metin"), dict) else {}
     sha = str(komut.get("video_sha256") or "")
-    if not metin.get("baslik") or ks.metin_ozeti(metin) != komut.get("metin_ozeti") or not re.fullmatch(r"[0-9a-f]{64}", sha):
+    from panel import dogrula as dg
+    if (dg.kesit_metin_hatalari(metin, platformlar) or ks.metin_ozeti(metin) != komut.get("metin_ozeti")
+            or not re.fullmatch(r"[0-9a-f]{64}", sha)):
         return "atlandi", "Başlık/açıklama onaylanan sürümden farklı; paylaşılmadı. Panelde yeniden Paylaş'a bas."
-    etiketler = ["#" + str(e).lstrip("#") for e in metin.get("etiketler") or []]
-    govde = "\n\n".join(b for b in (str(metin.get("aciklama") or "").strip(), " ".join(etiketler)) if b)
-    x = {"id": komut["oge"], "sosyal_tur": "klip",
-         "diller": {"tr": {"baslik": metin["baslik"], "yt_aciklama": govde, "ig_aciklama": govde,
-                           "etiketler": etiketler}}}
-    video = {"mp4_1080": f"{taban}kesit-{sha}.mp4", "sha256": sha}
+    x = {"id": komut["oge"], "sosyal_tur": "klip"}
+    if "gorseller" in komut or komut.get("ad") in dg.IG_GORSEL_ADLARI:
+        if os.getenv("PANEL_IG_GORSEL_V1") != "1":
+            return "bekle", "Görsel yayını etkin değil."
+        if dg.komut_hatasi(komut, yeni=True) or not re.fullmatch(r"https://[A-Za-z0-9.-]+/(?:[A-Za-z0-9_-]+/)*", taban):
+            return "atlandi", "Görsel onayı geçersiz."
+        video = {"gorseller": [f"{taban}kesit-{s}.jpg" for s in komut["gorseller"]]}
+    else:
+        video = {"mp4_1080": f"{taban}kesit-{sha}.mp4", "sha256": sha}
     if komut.get("poster"):
         video["kapak"] = f"{taban}kesit-{komut['poster']}"
+    return _panel_yayin(komut, ayar, x, video, kayit_yolu, tum, ag, dry_run, simdi, iptal_denetle, rezervasyon, metin)
+
+
+def _rezervasyon_oncesi_iptal(denetle, kid):
+    try:
+        iptal = denetle(kid)
+    except Exception:
+        iptal = None
+    if iptal is False:
+        return None
+    if iptal is True:
+        return "iptal", "Panelden iptal edildi; paylaşılmadı."
+    return "bekle", "İptal durumu denetlenemedi; sonraki turda yeniden denenecek."
+
+
+def _panel_yayin(komut, ayar, x, video, kayit_yolu, tum, ag, dry_run, simdi, iptal_denetle, rezervasyon, metin, klip_yolu=None):
+    from panel import dogrula as dg
+    if (dg.komut_hatasi(komut, yeni=True) or dg.kesit_metin_hatalari(metin, dg.hedefler(komut))
+            or ks.metin_ozeti(metin) != komut["metin_ozeti"]):
+        return "atlandi", "Yayın onayı geçersiz."
+    kanal = komut.get("kanal", "komixi")
+    platformlar = dg.hedefler(komut)
+    sha = komut["video_sha256"]
     kip = komut.get("kip")
     a = komixi_ayari(ayar, kip == "simdi") if kanal == "komixi" else copy.deepcopy(ayar)
     # Cio'nun bastığı paylaşım her zaman HERKESE AÇIK gider (otomatik gizli yükleme yok).
     a["youtube"] = {**(a.get("youtube") if isinstance(a.get("youtube"), dict) else {}), "gizlilik": "public"}
-    kayit = json.loads(kayit_yolu.read_text(encoding="utf-8")) if kayit_yolu.exists() else {}
-
-    def kaydet():
-        if not dry_run:
-            kayit_yaz(kayit_yolu, kayit)
-
+    try:
+        kayit = json.loads(kayit_yolu.read_text(encoding="utf-8")) if kayit_yolu.exists() else {}
+        dg.hedef_dogrula(komut, ayar)
+        dg.yayin_kontrol(komut, [], {}, kayit, yurut=True)
+        if any(r.get("panel_komut") == komut["id"] for r in kayit.values()):
+            return "atlandi", "Bu komut zaten işlendi."
+    except dg.Hata as h:
+        return "atlandi", str(h)
+    except (OSError, ValueError, TypeError, KeyError):
+        return "elle_bak", "Gönderi kayıtları okunamadı."
     gun, saat = simdi.date().isoformat(), simdi.hour
-    plan, zaten = [], []
+    plan = []
     for p in platformlar:
         platform, bicim, sinir = KESIT_PLATFORM[p]
+        if "gorseller" in komut:
+            bicim, sinir = komut["ad"].removeprefix("instagram_"), "instagram"
         if kanal == "komixi":
             hesap, sir = KLIP_HESABI, hesap_sirri(tum, "youtube", KLIP_HESABI)
         else:
-            hesap, sir = hesap_coz(a, tum, platform, KLIP_ICERIK_DILI)
+            hesap, sir = KLIP_ICERIK_DILI, hesap_sirri(tum, platform, KLIP_ICERIK_DILI)
         k = anahtar(x, hesap, platform, bicim)
+        if k in kayit or komut.get("tekrar"):
+            k = k.replace("|", "@" + komut["id"] + "|", 1)
         if k in kayit:
-            zaten.append(p)
-            continue
-        if p == "instagram" and "kapak" not in video:
+            return "atlandi", "Bu komut zaten işlendi."
+        if bicim == "reel" and "kapak" not in video:
             return "atlandi", "Reels için kapak görseli yok; panelde yeniden işle ve Paylaş'a bas."
         if not sir:
             return "atlandi", f"{PLATFORM_ADI.get(p, p)} hesabının anahtarı yok."
@@ -2337,7 +2508,14 @@ def kesit_paylas(komut: dict, ayar: dict, *, kayit_yolu: pathlib.Path, tum: dict
         return "atlandi", "Bu video zaten paylaşılmış (gönderi defterinde kayıtlı); ikinci kez yüklenmedi."
     for p, platform, bicim, sinir, hesap, sir, k in plan:
         if kanal == "komixi":
-            tavan = _tam_sayi((a.get("klip") or {}).get("komixi_gunluk_toplam"), 8)
+            kurallar = klip_ayari(ayar)
+            tavan = kurallar["komixi_gunluk_toplam"]
+            if kip != "simdi":
+                son, _, _ = son_gonderi(kayit, hesap, sinir, gizli_haric=True)
+                if (son_gonderi_yakin(son, simdi, kurallar["en_az_ara_saat"])
+                        or bugunku_tur_sayisi(kayit, sinir, hesap, gun, ("klip",), gizli=False)
+                        >= kurallar["gunluk_en_fazla"]["youtube"]):
+                    return "bekle", "Klip paylaşım aralığı veya günlük sınırı nedeniyle bekliyor."
             if komixi_bugunku_sayi(kayit, komixi_gun(simdi)) >= tavan:
                 return "bekle", "Komixi günlük paylaşım tavanı doldu; yarın gönderilecek."
             if kip != "simdi" and klip_sessiz_saat_mi(a, saat):
@@ -2349,47 +2527,186 @@ def kesit_paylas(komut: dict, ayar: dict, *, kayit_yolu: pathlib.Path, tum: dict
                 return "bekle", "Sessiz saat; sabah gönderilecek."
     if dry_run:
         return "tamam", "Denemede seçildi (gönderilmedi): " + ", ".join(PLATFORM_ADI.get(p[0], p[0]) for p in plan)
-    if iptal_denetle is not None:
-        iptal = iptal_denetle(komut["id"])
-        if iptal is True:
-            return "iptal", "Panelden iptal edildi; video paylaşılmadı."
-        if iptal is None:
-            return "bekle", "İptal durumu denetlenemedi (depo okunamadı); sonraki turda yeniden denenecek."
-    if not ag.yayinda_mi(video["mp4_1080"]) or ("kapak" in video and any(p[0] == "instagram" for p in plan)
-                                                and not ag.yayinda_mi(video["kapak"])):
-        return "bekle", "Video henüz genel medya dizinine yüklenmedi; bilgisayar yükleyince gönderilecek."
-    bayt = ag.indir(video["mp4_1080"])
-    if hashlib.sha256(bayt).hexdigest() != sha:
-        return "atlandi", "Yayındaki video onaylanan sürümle aynı değil; paylaşılmadı. Panelde yeniden Paylaş'a bas."
-    adresler, hata = [], None
-    for p, platform, bicim, sinir, hesap, sir, k in plan:
-        rec = {"id": x["id"], "dil": hesap, "hesap": hesap, "platform": platform, "bicim": bicim, "durum": "niyet",
-               "sosyal_tur": "klip", "niyet_zamani": simdi.isoformat(timespec="seconds"),
-               "medya_url": video["mp4_1080"], "video_sha256": sha, "panel_komut": komut["id"]}
-        kayit[k] = rec
-        kaydet()  # çağrıdan ÖNCE: çökse bile sonraki tur çift paylaşmaz
-
-        def ara(rec=rec, **alan):
-            rec.update(alan)
-            kaydet()
+    engel = _rezervasyon_oncesi_iptal(iptal_denetle, komut["id"])
+    if engel:
+        return engel
+    if not callable(rezervasyon):
+        return "bekle", "Yayın kaydı doğrulanamadı."
+    if "gorseller" in komut:
+        bayt = None
         try:
-            if bicim == "reel":
-                sonuc = ig_paylas(ag, sir, KLIP_ICERIK_DILI, x, a, ara, video)
-            else:
-                sonuc = yt_paylas(ag, sir, KLIP_ICERIK_DILI, x, "", a, ara, video, bayt=bayt)
-        except PaylasimHatasi as h:
-            if h.kesin:
-                del kayit[k]  # platform açıkça reddetti, yayımlanmadı: sonraki tur yeniden dener
-                kaydet()
-            hata = f"{PLATFORM_ADI.get(p, p)}: {str(h)[:250]}"
+            for url, expected in zip(video["gorseller"], komut["gorseller"], strict=True):
+                ks.jpeg_dogrula(ag.indir(url, azami=ks.JPEG_SINIR), expected)
+        except ValueError:
+            return "atlandi", "Görsel onaylanan JPEG ile aynı değil."
+        except (PaylasimHatasi, OSError):
+            return "bekle", "Görseller henüz hazır değil."
+    else:
+        medya = ig_video_adresi(video)
+        if not medya.startswith("https://") or not ag.yayinda_mi(medya) or (
+                "instagram" in platformlar and not ag.yayinda_mi(video["kapak"])):
+            return "bekle", "Video henüz hazır değil."
+        bayt = ag.indir(medya)
+        if hashlib.sha256(bayt).hexdigest() != sha:
+            return "atlandi", "Yayındaki video onaylanan sürümle aynı değil."
+    hedefler = {}
+    for p, platform, bicim, sinir, hesap, sir, key in plan:
+        engel = _rezervasyon_oncesi_iptal(iptal_denetle, komut["id"])
+        if engel:
+            if not hedefler:
+                return engel
             break
-        _tamamla(rec, sonuc, simdi)
-        kaydet()
-        adresler.append(f"{PLATFORM_ADI.get(p, p)}: {sonuc.get('url') or sonuc.get('kimlik')}")
-        cikti(f"Paylaşıldı: kesit {x['id']} {p}/{hesap} {sonuc.get('url') or ''}")
-    if hata:
-        return "hata", "; ".join(adresler + [hata])
-    return "tamam", "Paylaşıldı: " + "; ".join(adresler)
+        durum, kimlik = _hedef_yayin(komut, a, ag, x, video, bayt, p, bicim, hesap, sir, key, simdi,
+                                     iptal_denetle, rezervasyon, metin)
+        if durum in ("bekle", "iptal"):
+            if not hedefler:
+                return durum, kimlik
+            break  # Önceki hedef tamamlandı. Bütün komut yeniden denenemez.
+        hedefler[p] = durum
+        if durum != "tamam":
+            break
+        if klip_yolu and not komut.get("tekrar"):
+            ks.baglanti_yaz(klip_yolu, x["id"], p, "https://www.youtube.com/shorts/" + kimlik)
+    for p in platformlar:
+        hedefler.setdefault(p, "gonderilmedi")
+    durumlar = set(hedefler.values())
+    durum = next(iter(durumlar)) if len(durumlar) == 1 else "kismi" if "tamam" in durumlar else "elle_bak"
+    mesaj = {"tamam":"Yayın doğrulandı.", "kismi":"Bazı hedeflerde yayın tamamlanamadı. Hesapları kontrol edin.",
+             "elle_bak":"Yayın sonucu doğrulanamadı. Hesabı kontrol edin.",
+             "gonderilmedi":"Yayın gönderilmedi. Hedefi ve onayı kontrol edin."}
+    return durum, {"ileti":mesaj[durum], "hedefler":hedefler}
+
+
+class _GorselDurdur(Exception):
+    """Instagram yayın isteğinden önce duruldu."""
+
+
+def _ig_gorsel_paylas(ag, sir, ayar, urls, shas, caption, ilerle, denetle):
+    surum = ayar.get("instagram_api_surumu", "v27.0")
+    adres = f"https://{ig_sunucu(sir['TOKEN'])}/{surum}/{sir['USER_ID']}/media"
+    items = list(zip(urls, shas, strict=True))
+    ids = []
+
+    def tekrar_dogrula(kontrol):
+        for url, sha in kontrol:
+            try:
+                veri = ag.indir(url, azami=ks.JPEG_SINIR)
+            except (OSError, http.client.HTTPException, PaylasimHatasi):
+                raise _GorselDurdur("denetlenemedi") from None
+            ks.jpeg_dogrula(veri, sha)
+
+    def olustur(veri, kontrol):
+        denetle()
+        ilerle("gorsel_denendi", sira=len(ids) + 1)
+        tekrar_dogrula(kontrol)
+        denetle()
+        code, body = ag.istek("POST", adres, veri={**veri, "access_token": sir["TOKEN"]})
+        kid = body.get("id") if isinstance(body, dict) else None
+        if (code not in (200, 201) or not isinstance(kid, str) or not re.fullmatch(r"[0-9]{1,30}", kid)
+                or kid in ids or ig_bekle(ag, sir, surum, kid) != "FINISHED"):
+            raise PaylasimHatasi("Görsel kapsayıcısı doğrulanamadı.")
+        ids.append(kid)
+
+    if len(items) == 1:
+        olustur({"image_url": urls[0], "caption": caption}, items)
+    else:
+        for item in items:
+            olustur({"image_url": item[0], "is_carousel_item": "true"}, [item])
+        olustur({"media_type": "CAROUSEL", "children": ",".join(ids), "caption": caption}, items)
+    ilerle("kapsayici")
+    denetle()
+    ilerle("yayim_denendi")
+    tekrar_dogrula(items)
+    denetle()
+    return ig_yayimla(ag, sir, surum, ids[-1])
+
+
+def _hedef_yayin(k, ayar, ag, x, video, bayt, p, bicim, hesap, sir, key, simdi, iptal, save, metin):
+    """An acknowledged transition is the only authority to mutate a destination."""
+    class KayitBelirsiz(Exception):
+        pass
+
+    frozen = k["hesaplar"][p]
+    tekrar = k.get("tekrar", {})
+    rec = dict(id=x["id"], dil=hesap, hesap=hesap, platform=p, bicim=bicim, sosyal_tur="klip",
+               sahip=secrets.token_hex(16), hesap_kimligi=frozen, gizlilik="public", panel_komut=k["id"],
+               video_sha256=k["video_sha256"], metin_ozeti=k["metin_ozeti"], nesil=tekrar.get("nesil", 1),
+               niyet_zamani=simdi.isoformat(timespec="seconds"))
+    if tekrar:
+        rec["izin"] = tekrar["izin"]
+    if k.get("ham_sha256"):
+        rec["ham_sha256"] = k["ham_sha256"]
+
+    def ilerle(asama, durum="niyet", **alan):
+        yeni = dict(rec, asama=asama, durum=durum, **alan)
+        try:
+            if save(key, dict(yeni)) is not True:
+                raise KayitBelirsiz()
+        except Exception:
+            raise KayitBelirsiz() from None
+        rec.update(yeni)
+
+    def denetle():
+        if "gorseller" in k:
+            engel = _rezervasyon_oncesi_iptal(iptal, k["id"])
+            if engel:
+                # This guard is called only before a POST, never after media_publish.
+                raise _GorselDurdur(engel[0])
+            return
+        if iptal(k["id"]) is not False:
+            raise PaylasimHatasi("İptal denetimi başarısız.")
+
+    def yayin_once(**_):
+        denetle()
+        ilerle("yayim_denendi")
+        denetle()
+
+    try:
+        token = _hesap_dogrula(ayar, ag, p, sir, frozen)
+        if "gorseller" in k:
+            rec.update(ad=k["ad"], gorseller=list(k["gorseller"]), sira=0)
+        elif p == "instagram":
+            poster = ag.indir(video["kapak"], azami=10 * 1024 * 1024)
+            if not poster or hashlib.sha256(poster).hexdigest() + ".jpg" != k["poster"]:
+                return "gonderilmedi", None
+            rec["poster"] = k["poster"]
+        engel = _rezervasyon_oncesi_iptal(iptal, k["id"])
+        if engel:
+            return engel
+        ilerle("ayrildi")
+        if "gorseller" in k:
+            sonuc = _ig_gorsel_paylas(ag, sir, ayar, video["gorseller"], rec["gorseller"],
+                                      metin["aciklama"], ilerle, denetle)
+        elif p == "instagram":
+            sonuc = ig_paylas(ag, sir, "tr", x, ayar, lambda **_: ilerle("kapsayici"), video,
+                              once=denetle, yayin_once=yayin_once, onay=metin)
+        else:
+            sonuc = yt_paylas(ag, sir, "tr", x, "", ayar, yayin_once, video, bayt=bayt, tok=token, once=denetle, onay=metin)
+        kimlik = sonuc["kimlik"]
+        if not re.fullmatch(r"[A-Za-z0-9_-]{11}" if p == "youtube" else r"[0-9]{1,30}", kimlik):
+            raise ValueError()
+        ilerle("dogrulandi", "tamam", kimlik=kimlik, dogrulandi=True, zaman=simdi.isoformat(timespec="seconds"))
+        return "tamam", kimlik
+    except _GorselDurdur as stop:
+        confirmed = stop.args[0] == "iptal"
+        try:
+            ilerle("durdu", "gonderilmedi", durdurma="iptal" if confirmed else "denetlenemedi")
+        except KayitBelirsiz:
+            return "elle_bak", None
+        if confirmed:
+            return "iptal", "Panelden iptal edildi. Görsel yayımlanmadı."
+        return "gonderilmedi", None
+    except KayitBelirsiz:
+        return "elle_bak", None
+    except Exception:
+        belirsiz = rec.get("asama") in ("yayim_denendi", "gorsel_denendi")
+        durum = "elle_bak" if belirsiz else "gonderilmedi"
+        if rec.get("asama"):
+            try:
+                ilerle("belirsiz" if belirsiz else "durdu", durum)
+            except KayitBelirsiz:
+                return "elle_bak", None
+        return durum, None
 
 
 PLATFORM_ADI = {"youtube": "YouTube Shorts", "instagram": "Instagram Reels"}

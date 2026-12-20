@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Klip/derleme paylaşım köprüsü: onay manifesti (data/klipler.json), onay özeti, paylaşım metni, küfür denetimi, aday üretimi.
 
-Yalnız Python standart kütüphanesi; GitHub Actions'ta (mp4 dosyaları yok) import edilebilir. Bilgisayar tarafındaki
+JPEG doğrulaması dışında yalnız Python standart kütüphanesi; GitHub Actions'ta (mp4 dosyaları yok) import edilebilir. Bilgisayar tarafındaki
 komutlar (liste, onayla, yukle) tools/klip_yayin.py içindedir; sosyal_yayinla.py yalnız `adaylar`, `bul` ve
 `baglanti_yaz` kullanır.
 
@@ -20,6 +20,7 @@ import json
 import pathlib
 import re
 import sys
+import urllib.request
 from datetime import datetime, timezone
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
@@ -112,6 +113,33 @@ def sha_dosyalar(*yollar) -> str:
                 h.update(blok)
         h.update(b"\0")
     return h.hexdigest()
+
+
+class YonlendirmeYok(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+JPEG_SINIR = 8 * 1024 * 1024
+
+
+def jpeg_dogrula(veri: bytes, sha: str) -> None:
+    """Yalnız görsel tesliminde Pillow gerekir. Dosya adına veya boyutuna güvenme."""
+    from io import BytesIO
+
+    if (not isinstance(veri, bytes) or len(veri) > JPEG_SINIR or not veri.startswith(b"\xff\xd8\xff")
+            or not veri.endswith(b"\xff\xd9") or hashlib.sha256(veri).hexdigest() != sha):
+        raise ValueError("Görsel özeti geçersiz.")
+    try:
+        from PIL import Image
+        with Image.open(BytesIO(veri), formats=("JPEG",)) as im:
+            if (im.format != "JPEG" or im.mode not in ("RGB", "L") or im.width * im.height > 20_000_000
+                    or not 320 <= im.width <= 1440 or not .8 <= im.width / im.height <= 1.91
+                    or im.getexif().get(274, 1) != 1):
+                raise ValueError()
+            im.load()
+    except Exception:
+        raise ValueError("JPEG doğrulanamadı.") from None
 
 
 def metin_ozeti(metin: dict) -> str:

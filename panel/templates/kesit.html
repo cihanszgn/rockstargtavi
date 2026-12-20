@@ -38,13 +38,17 @@
 
 <section class="blok" aria-labelledby="taslak-baslik">
   <h2 id="taslak-baslik">Taslaklar</h2>
+  {% if okunamayan %}
+  <p class="hata-kutu" role="status">{{ okunamayan|length }} taslak okunamadı (dosyası bozuk ya da eksik), listede gösterilmiyor; dosyasına dokunulmadı: {% for k in okunamayan %}<code>{{ k }}.json</code>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  {% endif %}
   {% if taslaklar %}
   <ul class="liste">
     {% for t in taslaklar %}
     {% set d = DURUM_AD.get(t.durum, (t.durum, "notr")) %}
-    <li>
-      {{ rozet_durum(d[1], d[0]) }}
+    <li{% if t.durum == "isleniyor" %} data-taslak-satir="{{ t.id }}"{% endif %}>
+      {{ rozet_durum(d[1], islemler[t.id].ad or d[0]) }}
       <a href="/kesit/{{ t.id }}">{{ t.metin.baslik or t.ham.ad or "Adsız video" }}</a>
+      {% if islemler[t.id].bekleme %}<span>{{ islemler[t.id].not }}</span>{% endif %}
       <span class="metin-soluk">· {{ KANAL_AD.get(t.hedef.kanal, t.hedef.kanal) }} · {{ t.ham.sure|sure }} · {{ t.olusturma|iso|kisa }}</span>
     </li>
     {% endfor %}

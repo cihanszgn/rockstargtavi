@@ -2809,7 +2809,9 @@ def paket_guncel(paket: pathlib.Path, klip: dict, ayar: dict) -> bool:
 
 def _kes_dongusu(vod, sonuc, vayar, cikti_dizini, ff, font, canli_engel, uretilen, dizin, zorla, _bm) -> bool:
     """kes_komutu'nun paket kilidi altında koşan kısmı: klipleri keser, artıkları eski/'ye taşır.
-    Büyük model engelliyse True (VOD işlenmiş sayılmaz)."""
+    Büyük model engelliyse True (VOD işlenmiş sayılmaz). Her yeni kesimden önce güvenli nokta: panelde bekleyen kesit
+    varsa (ve bu süreç günlük betiğin alt süreciyse) ona yol verilir, sonra kaldığı klipten sürer."""
+    nokta = klip_kilit.devir_noktasi(dizin, gunluk=lambda m: print(f"  {m}", file=sys.stderr, flush=True)).nokta
     for klip in sonuc['klipler']:
         tekrar = klip_youtube.metin_tekrar(klip, vod, dizin)
         if tekrar:
@@ -2856,6 +2858,7 @@ def _kes_dongusu(vod, sonuc, vayar, cikti_dizini, ff, font, canli_engel, uretile
             continue
         print(f"  klip {klip['no']}: {zaman_metni(klip['klip_baslangic_sn'])}–{zaman_metni(klip['klip_bitis_sn'])}", file=sys.stderr, flush=True)
         klip['_engelli'] = canli_engel
+        nokta()
         try:
             bilgi = klip_kes(vod, klip, mp4, ff, font, vayar)
         except _bm.BuyukModelEngelli as e:
@@ -2872,6 +2875,7 @@ def _kes_dongusu(vod, sonuc, vayar, cikti_dizini, ff, font, canli_engel, uretile
         paket.write_text(json.dumps(paket_json(vod, klip, mp4, bilgi, vayar), ensure_ascii=False, indent=2), encoding='utf-8')
         uretilen.append(mp4)
         canli_engel.append((klip['klip_baslangic_sn'], klip['klip_bitis_sn']))
+        nokta(tamamlandi=True)
     # Yeni analiz daha az klip verdiyse eski numaralı artıkları sil değil, eski/ klasörüne taşı.
     for artik in sorted(cikti_dizini.glob('klip-*.*')) if cikti_dizini.exists() else []:
         m = re.match(r'klip-(\d+)(?:\.temiz)?\.(mp4|json)$|klip-(\d+)\.onceki$', artik.name)
@@ -3212,6 +3216,7 @@ def canli_komutu(ayar: dict, dizin: pathlib.Path, kanal: str | None = None, en_c
                 satir['klipler'].append(bilgi_satiri)
                 if kuru:
                     continue
+                klip_kilit.devir_noktasi(dizin).nokta()
                 no = len(kesilmis) + 1
                 mp4 = cikti_dizini / f'canli-{no:02d}.mp4'
                 print(f"  {y['ad']} canlı klip {no}: {zaman_metni(k['klip_baslangic_sn'])}–{zaman_metni(k['klip_bitis_sn'])}",
@@ -3242,6 +3247,7 @@ def canli_komutu(ayar: dict, dizin: pathlib.Path, kanal: str | None = None, en_c
                               'zirve_sn': k['zirve_sn'], 'puan': k['puan'], 'video': bilgi,
                               'kesim': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
                 canli_kesim_kaydet(dizin, vod, kayit_yeni)
+                klip_kilit.devir_noktasi(dizin).nokta(tamamlandi=True)
                 kesilmis = kesilmis + [kayit_yeni]
                 kesilen_toplam += 1
                 engelli.append((k['klip_baslangic_sn'], k['klip_bitis_sn']))
@@ -3753,7 +3759,16 @@ def main(argv=None) -> int:
 
     ayar = ayar_yukle(a.ayar)
     dizin = pathlib.Path(a.dizin) if a.dizin else calisma_dizini()
+    genel = None
+    kayit = False
     try:
+        if a.komut != 'tara' and not klip_kilit.alt_surec(klip_kilit.sahip_bilgisi(dizin) or {}):
+            genel = klip_kilit.Kilit(dizin, 'elle klip üretimi',
+                                     devreder=a.komut in ('otomatik', 'canli', 'kes', 'analiz'))
+            genel.al()
+            with klip_kilit.kisa_kilit(dizin / klip_kilit.DEVIR_ADI, 5):
+                klip_kilit.agac_kaydet(dizin, klip_kilit.ISCI, genel.nesil)
+                kayit = True
         if a.komut == 'tara':
             print(json.dumps(tara(ayar, dizin, a.yayinci, a.hepsi), ensure_ascii=False, indent=2))
         elif a.komut == 'analiz':
@@ -3820,7 +3835,7 @@ def main(argv=None) -> int:
                     print(f"  atlandı: {e}", file=sys.stderr)
             if hatali:
                 return 1
-    except KlipHatasi as e:
+    except (KlipHatasi, klip_kilit.KilitDolu) as e:
         print('HATA: ' + ' '.join(str(e).split()), file=sys.stderr)
         return 1
     except Exception as e:
@@ -3830,6 +3845,18 @@ def main(argv=None) -> int:
                   file=sys.stderr)
             return 0
         raise
+    finally:
+        if genel is not None:
+            try:
+                if kayit:
+                    with klip_kilit.kisa_kilit(dizin / klip_kilit.DEVIR_ADI, 5):
+                        yol = dizin / klip_kilit.ISCI
+                        v = klip_kilit._oku_saglam(yol)
+                        if v.get('nesil') == genel.nesil:
+                            klip_kilit._yaz_atomik(yol, dict(v, bitti=True))
+                            klip_kilit._agac_dolu(dizin, klip_kilit.ISCI)
+            finally:
+                genel.birak()
     return 0
 
 
