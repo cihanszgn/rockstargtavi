@@ -1352,7 +1352,10 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
 def _tek_gonderici(fn):
     @functools.wraps(fn)
     def calis(*args, **kwargs):
-        if _buyuk_durum() is False or kwargs.get("dry_run"):
+        durum = _buyuk_durum()
+        if durum is None and not kwargs.get("dry_run"):
+            return 0, ["buyuk model anahtari okunamadi; gonderim bekliyor"], []
+        if durum is False or kwargs.get("dry_run"):
             return fn(*args, **kwargs)
         # OS lock survives the entire upload/reconciliation; process death releases it.
         # A recovering sender can never take an upload from a live owner.

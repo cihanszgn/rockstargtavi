@@ -247,6 +247,9 @@ class B05SonGunKaybi(h._Uretim):
 
     def test_silinen_son_gun_ve_kayip_liste_klibi_bekletir(self):
         self._son_gun_yap(None, liste=False)
+        # All independent tracking evidence is lost, including the round-two
+        # deadline witness. A surviving witness must retain its original window.
+        (self.ort().veri_dizin / "son-gunler.json").unlink()
         self._bekler(h.T0 + 60)
 
     def test_bozuk_son_gun_bekletir(self):
