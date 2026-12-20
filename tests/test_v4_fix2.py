@@ -97,3 +97,94 @@ for _name in dir(h._Uretim):
         setattr(Deadline, _name, None)
 
 
+class Sender(x._Gonderici):
+    def test_legacy_download_switch_flip_cannot_open_public_session(self):
+        self.anahtar(x.KAPALI)
+        self.klip_yaz({"k4": x.f.kucuk_oge(kimlik="k4", hesap="klip")})
+        ag = x.OturumAg()
+        def download(*_):
+            self.anahtar(x.ACIK)
+            return x.BAYT
+        ag.indir = download
+        self.assertEqual(self.kos(ag)[0], 0)
+        self.assertEqual(ag.govdeler, [])
+        self.assertEqual(sum(ag.oturumlar.values()), 0)
+
+    def test_legacy_query_switch_flip_cannot_resume_bytes(self):
+        self.anahtar(x.KAPALI)
+        self.klip_yaz({"k4": x.f.kucuk_oge(kimlik="k4", hesap="klip")})
+        self.niyet_yaz(self.oge(), gizli=False, onay_nesil=None)
+        ag, original = x.OturumAg(), x.sy.yt_oturum_sorgu
+        def query(*args):
+            value = original(*args)
+            self.anahtar(x.ACIK)
+            return value
+        with mock.patch.object(x.sy, "yt_oturum_sorgu", query):
+            self.kos(ag, klip_yalniz=set())
+        self.assertEqual(sum(ag.oturumlar.values()), 0)
+        self.assertEqual(self.kayitlar()[x.K]["durum"], "niyet")
+
+    def test_disabled_instagram_recovery_never_publishes(self):
+        self.klip_yaz({"k4": self.oge()})
+        self.geri_cek()
+        x.sy.kayit_yaz(self.kayit, {"k4|klip|instagram|reel": {
+            "id": "k4", "dil": "klip", "hesap": "klip", "sosyal_tur": "klip", "durum": "niyet",
+            "platform": "instagram", "bicim": "reel", "kapsayici": "old"}})
+        with mock.patch.object(x.sy, "ig_durum", return_value="FINISHED") as status, mock.patch.object(
+                x.sy, "ig_yayimla", return_value={"url": "https://example.invalid/ig"}) as publish:
+            self.kos(x.OturumAg())
+        self.assertEqual((status.call_count, publish.call_count), (0, 0))
+
+    def test_target_disabled_at_link_lock_never_attaches_old_upload(self):
+        self.klip_yaz({"k4": self.oge()})
+        original = x.km.baglanti_yaz
+        def link(*args, **kwargs):
+            x.km.guncelle("k4", lambda e: ({**e, "platformlar": {"youtube": False, "instagram": False}}, None), yol=self.klip)
+            return original(*args, **kwargs)
+        with mock.patch.object(x.km, "baglanti_yaz", link):
+            self.assertEqual(self.kos(x.OturumAg())[0], 0)
+        self.assertNotIn("youtube", self.k4())
+
+    def test_unknown_switch_at_completion_holds_known_url_without_duplicate(self):
+        self.klip_yaz({"k4": self.oge()})
+        ag = x.OturumAg()
+        ag.yukleme_kancasi = lambda: self.ayar_yolu.write_bytes(b"{")
+        self.kos(ag)
+        rec = self.kayitlar()[x.K]
+        self.assertEqual(rec["durum"], "niyet")
+        self.assertIn("YT-yeni1", rec.get("bekleyen_url", ""))
+        self.anahtar(x.ACIK)
+        ag.yukleme_kancasi = None
+        self.kos(ag)
+        self.assertEqual(len(ag.govdeler), 1)
+        self.assertIn("YT-yeni1", self.k4().get("youtube", ""))
+
+    def test_active_owner_cannot_be_recovered_by_another_sender(self):
+        self.klip_yaz({"k4": self.oge()})
+        outer, inner = x.OturumAg(), x.OturumAg()
+        outer.acilis_kancasi = lambda: self.kos(inner)
+        self.assertEqual(self.kos(outer)[0], 1)
+        self.assertEqual((inner.govdeler, inner.sorgular, inner.oturumlar), ([], [], {}))
+
+    def test_unrelated_ledger_write_during_download_survives_completion(self):
+        self.klip_yaz({"k4": self.oge()})
+        ag = x.OturumAg()
+        def download(*_):
+            x.sy.kayit_yaz(self.kayit, {"other|klip|youtube|short": {"durum": "tamam", "id": "other"}})
+            return x.BAYT
+        ag.indir = download
+        self.assertEqual(self.kos(ag)[0], 1)
+        self.assertIn("other|klip|youtube|short", self.kayitlar())
+
+    def test_failed_orphan_receipt_blocks_replacement_by_next_generation(self):
+        self.niyet_yaz(self.oge())
+        second = x.yeniden_onay(self.oge())
+        second["yayinda"]["onay_nesil"] = 2
+        self.klip_yaz({"k4": second})
+        ag = x.OturumAg()
+        ag.sorgu_yaniti[x.ESKI] = (200, {}, json.dumps({"id": "YT9"}))
+        with mock.patch.object(x.ks, "sahipsiz_yaz", return_value=False):
+            self.assertEqual(self.kos(ag)[0], 0)
+        self.assertEqual(self.kayitlar()[x.K]["sahipsiz_kaydi"]["url"], "https://www.youtube.com/shorts/YT9")
+        self.kos(ag)
+        self.assertIn("YT9", json.dumps(self.k4()["buyuk"]["sahipsiz_video"]))

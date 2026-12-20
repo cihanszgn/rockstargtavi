@@ -295,6 +295,8 @@ def gonderim_karari(oge, rec, oturum_durumu, ayar, simdi) -> Eylem:
     `oturum_durumu`: 'bilinmiyor' | 'eksik' | 'yok' | {'durum': 'tamam', 'url': ...} (ya da aynı adların sözlük hali).
     Tanınmayan kayıt ya da oturum durumu belirsizdir: BEKLE (ne yeni niyet ne bırakma).
     """
+    if ayar is None:
+        return Eylem("BEKLE", "anahtar_okunamadi", None, None)
     karar = yayin_gecerli(oge, ayar, simdi) if buyuk_mod(ayar) else Karar(False, "anahtar_kapali")
     onay = _s(_s(oge).get("onay"))
     if rec is not None:

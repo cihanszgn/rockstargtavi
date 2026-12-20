@@ -38,6 +38,7 @@ from __future__ import annotations
 import argparse
 import base64
 import copy
+import functools
 from collections import Counter
 import hashlib
 import hmac
@@ -725,6 +726,9 @@ def _sahiplen(kayit_yolu: pathlib.Path, kayit: dict, anahtarlar, rec: dict) -> b
             if alinmis:
                 kayit.update({a: taze[a] for a in alinmis if isinstance(taze, dict) and a in taze})
                 return False
+            if any(isinstance(taze.get(a), dict) and taze[a].get("sahipsiz_kaydi") for a in anahtarlar):
+                return False
+            kayit.update(taze)
             kayit[anahtarlar[0]] = rec
             kayit_yaz(kayit_yolu, kayit)   # yazılamazsa hata yükselir: oturum açılmaz (eski davranış)
             return True
@@ -764,15 +768,20 @@ def yt_kapak(ag, tok, video_kimlik, kapak_adresi) -> str | None:
         return f"küçük resim yüklenmedi: {str(h)[:320]}"
 
 
-def yt_paylas(ag, sir, dil, x, link, ayar, ara, video, *, bayt=None) -> dict:
+def yt_paylas(ag, sir, dil, x, link, ayar, ara, video, *, bayt=None, izin=None) -> dict:
     medya = ig_video_adresi(video)
     tur = x.get("sosyal_tur")
     if not ag.yayinda_mi(medya):
         raise PaylasimHatasi(f"YouTube videosu yayında değil: {medya}", kesin=True)
     if bayt is None:
         bayt = ag.indir(medya, MAX_DERLEME_BAYT) if tur == "derleme" else ag.indir(medya)
+    def denetle():
+        if tur == "klip" and not (izin() if izin else _buyuk_durum() is False):
+            raise PaylasimHatasi("klip gonderimi bekliyor: anahtar/onay degisti")
+    denetle()
     kesit_bayt_denetle(video, bayt)
     tok = yt_erisim(ag, sir)
+    denetle()
     parca = "snippet,status" if tur in KLIP_TURLERI else "snippet,status,localizations"
     durum, bas, metin = ag.ham(
         "POST", f"{YT_UST}?uploadType=resumable&part={parca}",
@@ -783,6 +792,7 @@ def yt_paylas(ag, sir, dil, x, link, ayar, ara, video, *, bayt=None) -> dict:
     if not oturum or not oturum.startswith("https://"):
         raise PaylasimHatasi(f"YouTube yükleme oturumu açılamadı (HTTP {durum}): {metin[:200]}", kesin=True)
     ara(oturum=oturum, boyut=len(bayt))  # baytlar gitmeden önce kaydedilir
+    denetle()
     sonuc = yt_url_duzelt(yt_yukle(ag, oturum, bayt), tur)
     if tur != "klip" and video.get("kapak"):
         kapak_not = yt_kapak(ag, tok, sonuc["kimlik"], video["kapak"])
@@ -1217,6 +1227,8 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
         if rec.get("durum") != "niyet":
             continue
         platform, bicim, dil = rec.get("platform"), rec.get("bicim"), rec.get("dil")
+        if rec.get("sosyal_tur") == "klip" and platform == "instagram" and _buyuk_durum() is not False:
+            continue
         if buyuk is None and rec.get("sosyal_tur") == "klip":
             continue  # v4 B01: anahtar belirsiz; yarım klip oturumuna ne bayt gider ne sorgu yapılır
         if buyuk and platform == "youtube" and rec.get("sosyal_tur") == "klip":
@@ -1291,6 +1303,8 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
                 video_baglanti_yaz(manifest_yolu, klip_yolu, rec.get("sosyal_tur"), rec["id"], rec.get('icerik_dili', dil), "instagram", rec["url"])
         elif platform == "youtube" and rec.get("oturum") and rec.get("boyut"):
             try:
+                if rec.get("sosyal_tur") == "klip" and _buyuk_durum() is not False:
+                    continue
                 klip_mi = rec.get("sosyal_tur") in KLIP_TURLERI
                 if rec.get("medya_url"):
                     video = {"mp4_1080": rec["medya_url"]}  # panelden yüklenen kesit: kendi genel medya adresi
@@ -1299,6 +1313,8 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
                 else:
                     video = vs.bul(vs.yukle(manifest_yolu), rec["id"], dil)
                 durum, s = yt_oturum_sorgu(ag, rec["oturum"], rec["boyut"])
+                if rec.get("sosyal_tur") == "klip" and _buyuk_durum() is not False:
+                    continue
                 if durum == "surmekte":
                     if not video:
                         elle("YouTube yüklemesi yarım ama video manifestte yok")
@@ -1313,6 +1329,8 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
                             continue
                     if len(bayt) != rec["boyut"]:
                         elle("YouTube yüklemesi yarım ve video dosyası değişmiş")
+                        continue
+                    if rec.get("sosyal_tur") == "klip" and _buyuk_durum() is not False:
                         continue
                     s = yt_yukle(ag, rec["oturum"], bayt, s)
                 s = yt_url_duzelt(s, rec.get("sosyal_tur"))
@@ -1331,6 +1349,23 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
 
 
 # ---------------------------------------------------------------- akış
+def _tek_gonderici(fn):
+    @functools.wraps(fn)
+    def calis(*args, **kwargs):
+        if _buyuk_durum() is False or kwargs.get("dry_run"):
+            return fn(*args, **kwargs)
+        # OS lock survives the entire upload/reconciliation; process death releases it.
+        # A recovering sender can never take an upload from a live owner.
+        yol = pathlib.Path(str(kwargs["kayit_yolu"]) + ".gonderici.lock")
+        try:
+            with bm_depo.kilit(yol, 0.05):
+                return fn(*args, **kwargs)
+        except bm_depo.KilitAlinamadi:
+            return 0, ["gonderici halen etkin; kurtarma bekliyor"], []
+    return calis
+
+
+@_tek_gonderici
 def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu: pathlib.Path, tum: dict, ag, dry_run: bool,
             bugun: date, simdi: datetime, cikti=print, anahtarsiz_goster: bool = False,
             kuyruk=None, bellek=None, secildi=None, klip_yolu=None, gizli_yuklenen: list | None = None,
@@ -1359,9 +1394,27 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
     engel_yolu = kayit_yolu.parent / "engel.json"
     engel = {} if dry_run else engel_oku(engel_yolu)
 
+    onceki_kayit = copy.deepcopy(kayit)
     def kaydet():
         if not dry_run:
-            kayit_yaz(kayit_yolu, kayit)
+            if buyuk is False:
+                kayit_yaz(kayit_yolu, kayit)
+            else:
+                with bm_depo.kilit(bm_depo.kilit_yolu(kayit_yolu), SAHIPLIK_BEKLE_SN):
+                    taze = json.loads(kayit_yolu.read_text(encoding="utf-8")) if kayit_yolu.exists() else {}
+                    for ad in set(onceki_kayit) | set(kayit):
+                        if onceki_kayit.get(ad) == kayit.get(ad):
+                            continue
+                        if taze.get(ad) not in (onceki_kayit.get(ad), kayit.get(ad)):
+                            raise PaylasimHatasi("kayit sahipligi degisti")
+                        if ad in kayit:
+                            taze[ad] = kayit[ad]
+                        else:
+                            taze.pop(ad, None)
+                    kayit_yaz(kayit_yolu, taze)
+                    kayit.update(taze)
+                    onceki_kayit.clear()
+                    onceki_kayit.update(copy.deepcopy(kayit))
 
     if goc:
         kaydet()
@@ -1725,7 +1778,8 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                 if bicim == "reel":
                     sonuc = ig_paylas(ag, sir, d, x, ayar, ara, video)
                 elif niyet is not None:
-                    sonuc = yt_paylas(ag, sir, d, {**x, "otomatik_gizli": True}, "", ayar, ara, video, bayt=bayt)
+                    sonuc = yt_paylas(ag, sir, d, {**x, "otomatik_gizli": True}, "", ayar, ara, video, bayt=bayt,
+                                      izin=lambda: buyuk_eylem(klip_yolu, x["id"], None, "bilinmiyor").niyet == niyet)
                 else:
                     sonuc = yt_paylas(ag, sir, d, x, "", ayar, ara, video)
             except PaylasimHatasi as h:
@@ -1747,6 +1801,8 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                     kaydet()
                     continue
                 if e.tur != "BAGLA":
+                    rec["bekleyen_url"] = sonuc.get("url")
+                    kaydet()
                     hatalar.append(f"{ad}/{KLIP_HESABI} {x['id']}: yükleme bitti ama bağlanamadı ({e.neden}); sonraki çalışmada sorgulanır")
                     continue
                 bagli, uyari = _buyuk_bagla(klip_yolu, rec, e.url, simdi)

@@ -140,6 +140,10 @@ def _bagla(yol, oge_id, alan, url, niyet):
             return None, False
         if niyet is not None and ko.niyet_kimligi(oge) != niyet:
             return None, "nesil_degisti"
+        if niyet is not None and (oge.get("otomatik_red") is True
+                or (oge.get("platformlar") or {}).get(alan) is False
+                or (oge.get("onay") or {}).get("muhur") != ko.onay_muhru(oge)):
+            return None, "nesil_degisti"
         if oge.get(alan) == url:
             return None, True
         if niyet is not None:
