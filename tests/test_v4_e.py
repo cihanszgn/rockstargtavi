@@ -262,6 +262,18 @@ class Secici(_Erken):
                          (True, True, ko.onay_muhru(e), "HAZIR"))
         self.assertEqual((self.d(ids["c"]), "onay" in self.d(ids["d"]), "onay" in self.d(ids["e"])), (geri, False, False))
 
+    def test_secim_basinda_depo_temizlenir(self):                                 # §3.6: her hat turunun başında
+        def eski(ad):
+            return h.ba.al(self.dosya(ad + ".mp4", ad.encode() * 300), kok=self.depo, simdi=T0 - 15 * GUN).deger.sha256
+        x = eski("x")
+        self.klip("a")
+        self.sec()                                                                # kayıtsız manifest: kanıt yok, silme yok
+        self.assertTrue(h.ba._girdi_yolu(self.depo, x).exists())
+        self.assertEqual((kbh.son_temizlik(self.ort()) or {}).get("neden"), "manifest_bos")
+        self.sec()                                                                # ilk tur kayıt açtı: artık kanıt var
+        self.assertFalse(h.ba._girdi_yolu(self.depo, x).exists())
+        self.assertEqual([kbh.son_temizlik(self.ort())[k] for k in ("atlandi", "silinen")], [False, 1])
+
     def test_reddedilen_medya_yeniden_sorulmaz_degisen_medya_sorulur(self):
         i = self.klip("a")
         self.yanit["astra"] = self.yanit["kopru"] = RET
@@ -581,3 +593,61 @@ class Statik(unittest.TestCase):
                 ad = d.func.attr if isinstance(d.func, ast.Attribute) else getattr(d.func, "id", None)
                 self.assertNotIn(ad, {"open", "read_bytes", "read_text", "write_bytes", "write_text"},
                                  f"hat dosyayı kendisi açıyor (satır {d.lineno})")
+
+
+class SahipKomutlari(_Erken):
+    """§3.5 sahip komutları `sureyi-ac`, `yeniden-degerlendir`, `serbest-birak`: yalnız büyük modda, gerçek giriş."""
+
+    ADLAR = ("sureyi-ac", "yeniden-degerlendir", "serbest-birak")
+
+    def komut(self, *argv):
+        cikti = io.StringIO()
+        with contextlib.redirect_stdout(cikti):
+            kod = ky.ana(list(argv))
+        return kod, cikti.getvalue()
+
+    def test_sureyi_ac_yeni_son_gun_yazar(self):
+        i = self.klip("a")
+        self.manifest(a={"tur": "klip", "buyuk": {"oto_son_epoch": 5.0}})
+        kod, cikti = self.komut("sureyi-ac", i)
+        self.assertEqual((kod, self.d(i)["buyuk"]["oto_son_epoch"]), (0, h.T0 + 3 * h.GUN))
+        self.assertIn(i, cikti)
+
+    def test_sureyi_ac_bilinmeyen_klipte_hata_verir_kayit_acmaz(self):
+        self.manifest(a={"tur": "klip"})
+        kod, cikti = self.komut("sureyi-ac", "yok-1")
+        self.assertEqual((kod, self.d("yok-1")), (1, None))
+        self.assertIn("HATA yok-1", cikti)
+
+    def test_yeniden_degerlendir_ve_serbest_birak_ayni_islem_kayda_gecer(self):      # T6
+        i = self.klip("a")
+        for tur, ad in enumerate(self.ADLAR[1:], 1):
+            kod, cikti = self.komut(ad, i)
+            g = h.bs.oku(self.vd)["gecmis"][-1]
+            self.assertEqual((kod, g["clip"], g["tur"], g["neden"]), (0, i, tur, ad))
+            self.assertIn(f"{i}: yeni tur {tur}", cikti)
+
+    def test_canli_talep_varken_yeni_tur_reddedilir(self):
+        with mock.patch.object(kbh, "yeni_tur", lambda *a, **k: None):
+            kod, cikti = self.komut("serbest-birak", "k-1")
+        self.assertEqual(kod, 1)
+        self.assertIn("HATA k-1: klip şu an işleniyor", cikti)
+
+    def test_kucuk_modda_sahip_komutlari_yoktur(self):
+        i = self.klip("a")
+        self.manifest(a={"tur": "klip", "buyuk": {"oto_son_epoch": 5.0}})
+        with mock.patch.object(bm, "komixi_etkin_mi", lambda *a, **k: False):
+            for ad in self.ADLAR:
+                kod, cikti = self.komut(ad, i)
+                self.assertEqual(kod, 1, ad)
+                self.assertIn("yalnız büyük modda", cikti)
+        self.assertEqual((self.d(i)["buyuk"], h.bs.oku(self.vd)["gecmis"]), ({"oto_son_epoch": 5.0}, []))
+
+    def test_baska_manifest_yolu_reddedilir(self):
+        i = self.klip("a")
+        self.manifest(a={"tur": "klip", "buyuk": {"oto_son_epoch": 5.0}})
+        for ad in self.ADLAR:
+            kod, cikti = self.komut("--manifest", str(self.tmp / "baska.json"), ad, i)
+            self.assertEqual(kod, 1, ad)
+            self.assertIn("büyük modda --manifest", cikti)
+        self.assertEqual((self.d(i)["buyuk"], h.bs.oku(self.vd)["gecmis"]), ({"oto_son_epoch": 5.0}, []))

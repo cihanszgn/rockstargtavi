@@ -127,17 +127,32 @@ def ozet_hesapla(
     komixi_bekleyen_onayli = 0
     komixi_kuyrukta = 0
     komixi_gecici_nedenler: dict[str, int] = {}
-    for _, e in klip_ogeler.items():
+    komixi_sayilan: set[str] = set()
+    for cid, e in klip_ogeler.items():
         if not isinstance(e, dict) or e.get("youtube"):
             continue
         if ks.onay_gecerli(e):
             komixi_bekleyen_onayli += 1
+            komixi_sayilan.add(str(cid))
         elif isinstance(e.get("kuyruk"), dict):
             komixi_kuyrukta += 1
+            komixi_sayilan.add(str(cid))
         red = e.get("otomatik_red")
         if isinstance(red, dict) and red.get("gecici") is True:
             n = str(red.get("neden") or "gecici")
             komixi_gecici_nedenler[n] = komixi_gecici_nedenler.get(n, 0) + 1
+    # Büyük mod (§3.11): bekleme listesindeki her klip bir kez sayılır (R10); düğme kapalıyken hiçbir şey eklenmez.
+    buyuk_hat = None
+    komixi_ek_bekleyen = 0
+    if bm.komixi_etkin_mi(ayar):
+        import klip_buyuk_hat as kbh
+        b_ayar = bm.buyuk_model_ayari(ayar)
+        buyuk_hat = kbh.ozet(kbh.ortam(simdi=now_ist.timestamp(), veri_dizin=veri_dizin or bm.veri_dizini(), b_ayar=b_ayar,
+                                       anlik_kok=b_ayar.get("anlik_dizini") or None), klip_ogeler)
+        komixi_ek_bekleyen = len(set(buyuk_hat["bekleyen_klipler"]) - komixi_sayilan)
+        for sinif, b in buyuk_hat["bekleyen"].items():
+            if sinif in kbh.BEKLEYEN_SINIF:
+                komixi_gecici_nedenler[sinif] = komixi_gecici_nedenler.get(sinif, 0) + b["adet"]
 
     # b) CTRL+A GAME videolar (IG Reels & YT Shorts bekleyenler)
     vid_map = vid_m.get("videolar") if isinstance(vid_m.get("videolar"), dict) else {}
@@ -241,7 +256,7 @@ def ozet_hesapla(
             "ad": "Komixi YT Shorts",
             "etkin": bool(klip_ayar.get("youtube", True)),
             "paylasilan": komixi_yt,
-            "bekleyen": komixi_bekleyen_onayli + komixi_kuyrukta,
+            "bekleyen": komixi_bekleyen_onayli + komixi_kuyrukta + komixi_ek_bekleyen,
             "neden": _komixi_neden(),
         },
         {
@@ -297,7 +312,7 @@ def ozet_hesapla(
             "astra_kalan": int(k_kal.get("astra", max(0, int(k_tav.get("astra", 0)) - int(k_kul.get("astra", 0))))),
         }
 
-    return {
+    sonuc = {
         "tarih_ist": gun,
         "saat_ist": now_ist.strftime("%H:%M"),
         "alarm_saat": alarm_saat,
@@ -315,9 +330,43 @@ def ozet_hesapla(
         "engelli": aktif_engelli,
         "engelli_vodlar": engelli_vodlar,
     }
+    if buyuk_hat is not None:
+        sonuc["buyuk_hat"] = buyuk_hat
+    return sonuc
 
 
 KATMAN_ETIKETI = {"voice": "ses", "news": "haber", "komixi": "komixi", "backfill": "geri dolgu"}
+
+
+def _buyuk_hat_satirlari(h: Any) -> list[str]:
+    """Büyük mod satırları (§3.11); yalnız söylenecek bir şey varsa."""
+    if not isinstance(h, dict):
+        return []
+    s: list[str] = []
+    if h.get("bekleyen"):
+        s.append("Büyük hat bekleyenler:")
+        s += [f"  {sinif}: {b['adet']} ({b['neden']} → {b['sonraki']})" for sinif, b in h["bekleyen"].items()]
+    if h.get("tikanan"):
+        s.append(f"Tıkanan klip ({len(h['tikanan'])}): {', '.join(h['tikanan'])}")
+    if h.get("sahipsiz_video"):
+        s.append(f"Sahipsiz video ({len(h['sahipsiz_video'])}): "
+                 + ", ".join(f"{v.get('url')} ({v.get('clip')})" for v in h["sahipsiz_video"]))
+    d = h.get("depo") or {}
+    if d.get("duraklatildi"):
+        s.append(f"UYARI: anlık depo duraklatıldı ({d.get('neden')}): {d.get('boyut', 0) / 2 ** 30:.1f}/"
+                 f"{d.get('sinir', 0) / 2 ** 30:.1f} GB, {d.get('referans', 0)} referanslı klip, en eski: {d.get('en_eski')}")
+    t = h.get("temizlik") or {}
+    if t.get("atlandi"):
+        s.append(f"temizlik atlandı: {t.get('neden')}")
+    if t.get("hata"):
+        s.append(f"UYARI: temizlikte silinemeyen dosya ({len(t['hata'])}): {', '.join(map(str, t['hata']))}")
+    if h.get("defter") not in (None, "acik"):
+        s.append(f"UYARI: bütçe defteri kapalı: {h['defter']}")
+    if h.get("engel_okunamayan"):
+        s.append(f"UYARI: okunamayan engel olayı ({len(h['engel_okunamayan'])}): {', '.join(h['engel_okunamayan'])}")
+    if h.get("mod_uyusmazligi"):
+        s.append(f"UYARI: mod uyuşmazlığı reddi: {h['mod_uyusmazligi']}")
+    return s
 
 
 def ozet_metni(ozet: dict[str, Any]) -> str:
@@ -358,6 +407,7 @@ def ozet_metni(ozet: dict[str, Any]) -> str:
         satirlar.append(f"Engelli bekleyen VOD ({len(ozet['engelli_vodlar'])}): {vod_ozet}")
     if ozet["alarm_var"]:
         satirlar.append(f"ALARM (saat ≥ {ozet['alarm_saat']:02d}:00, 0 paylaşım): {', '.join(ozet['alarmlar'])}")
+    satirlar += _buyuk_hat_satirlari(ozet.get("buyuk_hat"))
     return "\n".join(satirlar)
 
 

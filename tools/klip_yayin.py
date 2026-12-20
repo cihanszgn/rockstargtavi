@@ -1950,6 +1950,7 @@ def _buyuk_sec(hat, ogeler, manifest, sosyal, kayit, gun, ayar, en_cok, en_eski)
     """`otomatik_sec` erken dalı (E1): her klip için önce hattın sınıfı sorulur, seçicinin kendi süzgeçleri ondan
     sonra gelir. Kırpma, kuyruk kaydı ve saklı eski oylar yoktur: karar hattın aşama deposundadır; günlük tavana
     takılan klip `ONAY_GEREK` sınıfında son gününe (`buyuk.oto_son_epoch`) kadar bekler ve tazelik sınırına takılmaz."""
+    hat.temizlik(hat.ortam(), manifest)             # §3.6: her turun başında, yalnız kanıtlı referans kümesiyle
     k = sy.klip_ayari(sosyal)
     hak = (min(k['gizli_gunluk_en_fazla'] - sy.komixi_gizli_sayisi(kayit, gun),
                k['komixi_gunluk_toplam'] - sy.komixi_bugunku_sayi(kayit, gun)) - len(otomatik_bekleyenler(manifest)))
@@ -2606,6 +2607,31 @@ def komut_durum(args) -> int:
     return 0
 
 
+SAHIP_KOMUTLARI = ("sureyi-ac", "yeniden-degerlendir", "serbest-birak")
+
+
+def komut_sahip(args) -> int:
+    """Sahip komutları (§3.5): `sureyi-ac` yeni son günü yazar; `yeniden-degerlendir` ve `serbest-birak` aynı
+    işlemdir (yeni tur), deneme deposunun geçmişine komut adıyla yazılır. Küçük modda yoktur."""
+    hat = _buyuk_hat()
+    if hat is None:
+        print(f"HATA: `{args.komut}` yalnız büyük modda var")
+        return 1
+    _buyuk_manifest(manifest_yolu(args.manifest))
+    ort, hata = hat.ortam(), 0
+    for oge_id in args.hedefler:
+        if args.komut == "sureyi-ac":
+            yeni = hat.sureyi_ac(oge_id, ort=ort)
+            ileti = (f"yeni son gün {time.strftime('%Y-%m-%d %H:%M', time.localtime(yeni))}" if yeni is not None
+                     else "manifestte böyle bir klip yok")
+        else:
+            yeni = hat.yeni_tur(oge_id, args.komut, ort=ort)
+            ileti = f"yeni tur {yeni}" if yeni is not None else "klip şu an işleniyor (canlı talep var); bitince yeniden dene"
+        print(f"{oge_id}: {ileti}" if yeni is not None else f"HATA {oge_id}: {ileti}")
+        hata |= yeni is None
+    return int(hata)
+
+
 def ana(argv=None) -> int:
     for akis in (sys.stdout, sys.stderr):
         try:
@@ -2637,9 +2663,14 @@ def ana(argv=None) -> int:
     p.add_argument("--kapi", type=int, default=KAPI_VARSAYILAN, help=f"kapı numarası (varsayılan {KAPI_VARSAYILAN}; doluysa sıradaki boş kapı)")
     p.add_argument("--acma", action="store_true", help="tarayıcıyı otomatik AÇMA (varsayılan: açar)")
     p.add_argument("--ayar", help="yayıncı ayar dosyası (varsayılan otomasyon/klip-yayincilar.json; deneme için kopya)")
+    for ad, yardim in zip(SAHIP_KOMUTLARI, ("süresi dolan klibe yeni son gün yazar (büyük mod)",
+                                            "klibi yeni turda baştan değerlendirir (büyük mod)",
+                                            "tıkanan klibi yeni tura bırakır (büyük mod; yeniden-degerlendir ile aynı işlem)")):
+        alt.add_parser(ad, help=yardim).add_argument("hedefler", nargs="+")
     a = ap.parse_args(argv)
     try:
-        return {"liste": komut_liste, "onayla": komut_onayla, "geri-cek": komut_geri_cek, "yukle": komut_yukle,
+        return {**dict.fromkeys(SAHIP_KOMUTLARI, komut_sahip),
+                "liste": komut_liste, "onayla": komut_onayla, "geri-cek": komut_geri_cek, "yukle": komut_yukle,
                 "durum": komut_durum, "sayfa": komut_sayfa, "otomatik-gizli": komut_otomatik_gizli}[a.komut](a)
     except Hata as e:
         print(f"HATA: {e}")

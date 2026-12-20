@@ -19,7 +19,9 @@ import types
 from typing import NamedTuple
 
 import bm_anlik as ba
+import bm_defter
 import bm_depo
+import bm_engel
 import bm_sonuc as bs
 import buyuk_model as bm
 import klip_juri as kj
@@ -847,3 +849,102 @@ def juri(paket, medya, clip_id, ayar=None, *, ort: Ortam | None = None) -> dict:
         return {"onay": False, "neden": "klip_kimligi_yok", "gecici": True, "kural": dict(KURAL)}
     k = kalite({"id": clip_id, "paket": paket, "mp4": medya}, ayar, ort=ort)
     return k.get("juri") or {"onay": False, "neden": k["neden"], "gecici": k.get("gecici") is True, "kural": dict(KURAL)}
+
+
+# ---------------------------------------------------------------------------------------------------- depo temizliği (§3.6)
+def _ozetler(x, kume: set) -> set:
+    if isinstance(x, str):
+        if len(x) == 64 and not set(x) - set("0123456789abcdef"):
+            kume.add(x)
+    elif isinstance(x, (dict, list)):
+        for y in (x.values() if isinstance(x, dict) else x):
+            _ozetler(y, kume)
+    return kume
+
+
+def _referanslar(ort: Ortam, manifest) -> tuple[set | None, str | None]:
+    """Silinmeyecek özetler: bağlantıyla yayınlanmamış ve geri çekilmemiş her kaydın andığı her özet, her bekleme
+    satırı ve bu kliplerin deneme kayıtları. Okuma hatası ya da kayıtsız manifest = kanıt yok (`None`, neden)."""
+    try:
+        ogeler = (manifest if manifest is not None else km.oku(ort.manifest_yol)).get("ogeler")
+    except bm_depo.DepoBozuk:
+        return None, "manifest_okunamadi"
+    if not isinstance(ogeler, dict) or not ogeler:
+        return None, "manifest_bos"
+    haric = {c for c, e in ogeler.items() if isinstance(e, dict) and (e.get("youtube") or e.get("otomatik_red") is True)}
+    ref = _ozetler([e for c, e in ogeler.items() if c not in haric], set())
+    try:
+        _ozetler(bm_depo.oku_sikica(_liste_yol(ort))[0], ref)
+    except bm_depo.DepoYok:
+        pass
+    except bm_depo.DepoBozuk:
+        return None, "bekleyen_listesi_okunamadi"
+    try:
+        ref |= {a.split("|")[1] for a in bs.oku(ort.veri_dizin)["kayitlar"] if a.split("|")[0] not in haric}
+    except (bs.DepoKapali, bm_depo.DepoBozuk, bm_depo.KilitAlinamadi, OSError):
+        return None, "deneme_deposu_kapali"
+    return ref, None
+
+
+def _temizlik_yol(ort: Ortam) -> pathlib.Path:
+    return pathlib.Path(ort.veri_dizin) / "anlik-temizlik.json"
+
+
+def temizlik(ort: Ortam, manifest=None) -> dict:
+    """Her hat turunun başında: anlık deponun süresi dolmuş ve referanssız dosyaları silinir. Referans kümesi
+    kanıtlanamıyorsa hiçbir şey silinmez; son rapor günlük özet için saklanır ("temizlik atlandı: <neden>")."""
+    ref, neden = _referanslar(ort, manifest)
+    r = ba.temizle(ref, simdi=ort.simdi, kok=ort.anlik_kok)
+    if ref is None:
+        r["neden"] = neden
+    kisa = {"epoch": ort.simdi, "atlandi": r["atlandi"], "neden": r["neden"], "silinen": len(r["silinen"]),
+            "silinen_bayt": r["silinen_bayt"], "hata": r["hata"], "referans": len(ref or ())}
+    try:
+        bm_depo.kilitli_guncelle(_temizlik_yol(ort), lambda m: (kisa, None))
+    except (bm_depo.DepoBozuk, bm_depo.KilitAlinamadi, OSError):
+        pass                                        # rapor bilgi amaçlıdır
+    return r
+
+
+def son_temizlik(ort: Ortam) -> dict | None:
+    try:
+        return bm_depo.oku_sikica(_temizlik_yol(ort))[0]
+    except (bm_depo.DepoYok, bm_depo.DepoBozuk):
+        return None
+
+
+# ---------------------------------------------------------------------------------------------------- günlük özet (§3.11)
+SONRAKI = {"DEGERLENDIR": "sıradaki turda değerlendirilir", "ONAY_GEREK": "`onayla <id>`",
+           "BEKLIYOR_DEPO": "depoda yer aç", "BEKLIYOR_KOTA": "kota açılınca kendiliğinden",
+           "BEKLIYOR_TEKRAR": "kendiliğinden yeniden denenir", "MEDYA_YOK": "dosyayı onar",
+           "TIKANDI": "`yeniden-degerlendir <id>`", "REDDEDILDI": "`yeniden-degerlendir <id>`",
+           "SURESI_DOLDU": "`sureyi-ac <id>`", "SESSIZ": "klibi sesli yeniden üret",
+           "PAKET_BOZUK": "klibi yeniden üret", "SAHIP_GERI_CEKTI": "`onayla <id>`"}
+BEKLEYEN_SINIF = ("BEKLIYOR_DEPO", "BEKLIYOR_KOTA", "BEKLIYOR_TEKRAR", "DEGERLENDIR", "ONAY_GEREK", "MEDYA_YOK")
+
+
+def ozet(ort: Ortam, ogeler) -> dict:
+    """Günlük özetin büyük mod verisi: sınıf başına bekleme (neden + sonraki adım), tıkananlar, sahipsiz videolar,
+    depo / temizlik / defter durumu, okunamayan engel olayları ve mod uyuşmazlığı retleri. Hiçbir şey yazmaz."""
+    ogeler = ogeler if isinstance(ogeler, dict) else {}
+    kayit = {c: e for c, e in ogeler.items() if isinstance(e, dict)}
+    satir = sorted(((r.get("ilk_epoch") or 0, c, r) for c, r in bekleyenler(ort).items()
+                    if isinstance(r, dict) and r.get("sinif") in SONRAKI and not kayit.get(c, {}).get("youtube")),
+                   key=lambda x: x[:2])
+    bek: dict = {}
+    for _, c, r in satir:                               # sınıfın nedeni en eski satırınkidir
+        b = bek.setdefault(r["sinif"], {"adet": 0, "neden": r.get("neden"), "sonraki": SONRAKI[r["sinif"]]})
+        b["adet"] += 1
+    tutan = [c for _, c, r in satir if r.get("medya_sha256")]
+    d = ba.durum(ort.anlik_kok)
+    b = kayit.items()
+    return {"bekleyen": dict(sorted(bek.items())),
+            "bekleyen_klipler": sorted(c for _, c, r in satir if r["sinif"] in BEKLEYEN_SINIF),
+            "tikanan": sorted(c for _, c, r in satir if r["sinif"] == "TIKANDI"),
+            "sahipsiz_video": [{"clip": c, "url": v.get("url")} for c, e in sorted(b)
+                               for v in ((e.get("buyuk") or {}).get("sahipsiz_video") or []) if isinstance(v, dict)],
+            "depo": {"duraklatildi": d["duraklatildi"], "neden": d["neden"], "boyut": d["boyut"], "sinir": d["sinir"],
+                     "referans": len(tutan), "en_eski": tutan[0] if tutan else None},
+            "temizlik": son_temizlik(ort), "defter": bm_defter.durum(ort.veri_dizin, ort.simdi),
+            "engel_okunamayan": bm_engel.okunamayanlar(veri_dizin=ort.veri_dizin),
+            "mod_uyusmazligi": sum(1 for o in olaylar(ort) if isinstance(o, dict) and o.get("olay") == "mod_uyusmazligi")}

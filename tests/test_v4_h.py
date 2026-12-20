@@ -1062,3 +1062,213 @@ class AdayVeHak(_Uretim):
         k = kbh.juri(self.o["paket"], self.mp4, None, ort=self.ort())
         self.assertEqual((k["onay"], k["gecici"], k["neden"]), (False, True, "klip_kimligi_yok"))
         self.assertEqual((self.cagrilar, list(self.vd.glob("asamalar/*"))), ([], []))
+
+# ================================================================================ dilim G: depo temizliği (§3.6)
+GEC = T0 + 15 * GUN                                                      # saklama süresi (14 gün) dolmuş an
+
+
+class Temizlik(_Uygun):
+    def girdi(self, ad, t=T0):
+        return ba.al(self.dosya(ad + ".mp4", ad.encode() * 300), kok=self.depo, simdi=t).deger.sha256
+
+    def var(self, sha):
+        return ba._girdi_yolu(self.depo, sha).exists()
+
+    def yaz(self, ogeler):
+        self.myol.write_text(json.dumps(fx.manifest(ogeler)), encoding="utf-8")
+
+    def temizle(self, t=GEC):
+        return kbh.temizlik(self.ort(t))
+
+    def test_yalniz_referanssiz_eski_girdi_silinir(self):
+        a, b, taze = self.girdi("a"), self.girdi("b"), self.girdi("taze", GEC - GUN)
+        self.yaz({"klip-a": {"tur": "klip", "kalite": {"medya_sha256": a}}})
+        r = self.temizle()
+        self.assertEqual((r["atlandi"], self.var(a), self.var(b), self.var(taze)), (False, True, False, True))
+
+    def test_yayinlanan_ve_geri_cekilen_kayit_ozet_tutmaz(self):
+        a, b, c = self.girdi("a"), self.girdi("b"), self.girdi("c")
+        self.yaz({"yayinda": {"tur": "klip", "youtube": "https://youtu.be/x", "onay": {"medya_sha256": a}},
+                  "cekilen": {"tur": "klip", "otomatik_red": True, "kalite": {"medya_sha256": b}},
+                  "bekleyen": {"tur": "klip", "onay": {"video_sha256": c}}})
+        self.temizle()
+        self.assertEqual([self.var(x) for x in (a, b, c)], [False, False, True])
+
+    def test_bekleme_satiri_ozet_tutar(self):
+        self.u()                                                         # satır + anlık kopya; kayıtta özet yok
+        d = _sha(self.mp4.read_bytes())
+        self.assertEqual((self.satir()["medya_sha256"], self.var(d)), (d, True))
+        self.assertIs(self.temizle()["atlandi"], False)
+        self.assertTrue(self.var(d))
+
+    def test_deneme_kaydi_ozet_tutar_yayinlanan_klibinki_tutmaz(self):
+        self.yanit["inceleme"] = _hata()
+        self.hat()
+        d = _sha(self.mp4.read_bytes())
+        self.yaz({"baska": {"tur": "klip"}})
+        self.temizle()
+        self.assertTrue(self.var(d))
+        self.yaz({"klip-1": {"tur": "klip", "youtube": "https://youtu.be/x"}})
+        self.temizle()
+        self.assertFalse(self.var(d))
+
+    def test_kanit_yoksa_hicbir_sey_silinmez_neden_yazilir(self):        # §3.6: None = silme yok
+        b = self.girdi("b")
+        dolu = json.dumps(fx.manifest({"k": {"tur": "klip"}}))
+        for ad, manifest, liste, deneme, neden in (
+                ("manifest yok", None, None, None, "manifest_bos"),
+                ("manifest bozuk", "{", None, None, "manifest_okunamadi"),
+                ("liste bozuk", dolu, "{", None, "bekleyen_listesi_okunamadi"),
+                ("deneme deposu bozuk", dolu, None, "{", "deneme_deposu_kapali")):
+            with self.subTest(ad):
+                for yol, icerik in ((self.myol, manifest), (self.vd / "bekleyenler.json", liste),
+                                    (self.vd / "denemeler.json", deneme)):
+                    yol.unlink(missing_ok=True)
+                    if icerik is not None:
+                        yol.parent.mkdir(parents=True, exist_ok=True)
+                        yol.write_text(icerik, encoding="utf-8")
+                r = self.temizle()
+                self.assertEqual((r["atlandi"], r["neden"], self.var(b)), (True, neden, True))
+                self.assertEqual(kbh.son_temizlik(self.ort())["neden"], neden)
+
+    def test_son_rapor_ozet_icin_saklanir(self):
+        a, b = self.girdi("a"), self.girdi("b")
+        self.yaz({"klip-a": {"tur": "klip", "kalite": {"medya_sha256": a}}})
+        self.temizle()
+        self.assertEqual(kbh.son_temizlik(self.ort()),
+                         {"epoch": GEC, "atlandi": False, "neden": None, "silinen": 1, "silinen_bayt": 300,
+                          "hata": [], "referans": 1})
+        self.assertIsNone(kbh.son_temizlik(kbh.Ortam(**{**self.ort().__dict__, "veri_dizin": self.tmp / "yok"})))
+
+# ================================================================================ dilim H: günlük özet (§3.11, T-E4)
+import dataclasses  # noqa: E402
+import datetime  # noqa: E402
+
+import gunluk_ozet as go  # noqa: E402
+
+KOTA_NEDEN = "kota bekleniyor 14:00 (inceleme, butce_doldu)"
+
+
+def _satir(sinif, neden, ilk=T0, medya="a" * 64):
+    return {"sinif": sinif, "neden": neden, "medya_sha256": medya, "ilk_epoch": ilk, "son_epoch": T0, "bitis_epoch": SON}
+
+
+class Ozet(_Uygun):
+    """T-E4: günlük özetin büyük mod satırları ve sayıları (R10: her bekleme bir kez sayılır)."""
+
+    SATIRLAR = {"k1": _satir("ONAY_GEREK", "onayın gerekiyor", T0 - 5), "k2": _satir("ONAY_GEREK", "onayın gerekiyor"),
+                "k3": _satir("BEKLIYOR_KOTA", KOTA_NEDEN), "k4": _satir("TIKANDI", "4 denemede olmadı: al, medya_yok"),
+                "k5": _satir("SURESI_DOLDU", "süresi doldu, elle bakılmalı"),
+                "k6": _satir("MEDYA_YOK", "video dosyası yok/okunamıyor", medya=None),
+                "k7": _satir("DEGERLENDIR", "sırada")}
+    OGELER = {"k7": {"tur": "klip", "youtube": "https://youtu.be/yayinda"},
+              "k8": {"tur": "klip", "buyuk": {"sahipsiz_video": [{"url": "https://youtu.be/s1"}, {"url": "https://youtu.be/s2"}]}}}
+
+    def satirlar(self, kayitlar=None):
+        self.vd.mkdir(parents=True, exist_ok=True)
+        (self.vd / "bekleyenler.json").write_text(
+            json.dumps({"surum": 2, "kayitlar": self.SATIRLAR if kayitlar is None else kayitlar}), encoding="utf-8")
+
+    def oz(self, ogeler=None, t=T0):
+        return kbh.ozet(self.ort(t), self.OGELER if ogeler is None else ogeler)
+
+    def test_her_sinif_neden_ve_sonraki_adimla_sayilir(self):
+        self.satirlar()
+        oz = self.oz()
+        self.assertEqual(oz["bekleyen"], {
+            "BEKLIYOR_KOTA": {"adet": 1, "neden": KOTA_NEDEN, "sonraki": "kota açılınca kendiliğinden"},
+            "MEDYA_YOK": {"adet": 1, "neden": "video dosyası yok/okunamıyor", "sonraki": "dosyayı onar"},
+            "ONAY_GEREK": {"adet": 2, "neden": "onayın gerekiyor", "sonraki": "`onayla <id>`"},
+            "SURESI_DOLDU": {"adet": 1, "neden": "süresi doldu, elle bakılmalı", "sonraki": "`sureyi-ac <id>`"},
+            "TIKANDI": {"adet": 1, "neden": "4 denemede olmadı: al, medya_yok", "sonraki": "`yeniden-degerlendir <id>`"}})
+        self.assertEqual((oz["bekleyen_klipler"], oz["tikanan"]), (["k1", "k2", "k3", "k6"], ["k4"]))   # k7 yayında: bayat satır
+
+    def test_her_sinifin_sonraki_adimi_vardir(self):
+        siniflar = set(kbh.NEDEN) | {"BEKLIYOR_KOTA", "BEKLIYOR_TEKRAR", "TIKANDI", "REDDEDILDI"}
+        self.assertEqual(set(kbh.SONRAKI), siniflar - {"HAZIR", "YAYINDA"})
+        self.assertEqual(set(kbh.BEKLEYEN_SINIF), {"BEKLIYOR_DEPO", "BEKLIYOR_KOTA", "BEKLIYOR_TEKRAR", "DEGERLENDIR",
+                                                   "ONAY_GEREK", "MEDYA_YOK"})
+
+    def test_sahipsiz_video_listesi(self):
+        self.assertEqual(self.oz()["sahipsiz_video"], [{"clip": "k8", "url": "https://youtu.be/s1"},
+                                                       {"clip": "k8", "url": "https://youtu.be/s2"}])
+
+    def test_depo_durumu_dolunca_boyut_sayi_ve_en_eski_klip(self):
+        self.u()                                                         # depo kurulur, klip-1 satırı T0
+        self.assertEqual([self.oz()["depo"][k] for k in ("duraklatildi", "neden")], [False, None])
+        self.satirlar({**self.SATIRLAR, **kbh.bekleyenler(self.ort())})
+        with mock.patch.object(ba, "_sinirlar", lambda: (1, 0, 14 * 86400.0)):
+            self.assertEqual(self.oz()["depo"], {"duraklatildi": True, "neden": "anlik_depo_dolu", "boyut": 3900,
+                                                 "sinir": 1, "referans": 6, "en_eski": "k1"})   # k6 dosyasız, k7 yayında
+
+    def test_temizlik_defter_engel_ve_mod_satirlari(self):
+        self.u()
+        oz = self.oz()
+        self.assertEqual((oz["temizlik"], oz["defter"], oz["engel_okunamayan"], oz["mod_uyusmazligi"]),
+                         (None, "acik", [], 0))
+        self.myol.unlink()
+        kbh.temizlik(self.ort())
+        e = self.vd / "engeller"
+        e.mkdir(parents=True, exist_ok=True)
+        (e / "bozuk.json").write_text("{", encoding="utf-8")
+        kapali = dataclasses.replace(self.ort(), b_ayar=None)
+        for islem in ("onay", "yukle"):
+            kbh._yazici(kapali, islem, self.o)
+        kbh._olay(self.ort(), "baska_olay", "onay", "klip-1")
+        oz = self.oz()
+        self.assertEqual((oz["temizlik"]["neden"], oz["engel_okunamayan"], oz["mod_uyusmazligi"]),
+                         ("manifest_bos", ["bozuk.json"], 2))
+        with mock.patch.object(kbh.bm_defter, "durum", lambda vd, simdi=None: "defter_bozuk"):
+            self.assertEqual(self.oz()["defter"], "defter_bozuk")
+
+    # --- gunluk_ozet girişi ---
+    def gunluk(self, acik=True, klipler=None):
+        ayar = {"buyuk_model": {"komixi_etkin": acik, "anlik_dizini": str(self.depo)}}
+        return go.ozet_hesapla(simdi=datetime.datetime.fromtimestamp(T0, go.IST_TZ), veri_dizin=self.vd, gonderilenler={},
+                               klipler={"ogeler": self.OGELER if klipler is None else klipler}, videolar={}, icerik={},
+                               ayarlar=ayar, yayin_durum={})
+
+    def test_dugme_kapaliyken_ek_anahtar_ve_ek_sayim_yok(self):          # D2
+        self.satirlar()
+        oz = self.gunluk(acik=False)
+        self.assertNotIn("buyuk_hat", oz)
+        self.assertEqual(oz["kanallar"][0]["bekleyen"], 0)
+        self.assertNotIn("Büyük hat", go.ozet_metni(oz))
+
+    def test_dugme_acikken_her_bekleme_bir_kez_sayilir(self):            # R10
+        self.satirlar()
+        oz = self.gunluk(klipler={**self.OGELER, "k1": {"tur": "klip", "kuyruk": {"sira": 1}}})   # k1 iki kaynakta da var
+        self.assertEqual(oz.get("buyuk_hat", {}).get("bekleyen_klipler"), ["k1", "k2", "k3", "k6"])
+        k = oz["kanallar"][0]
+        self.assertEqual((k["bekleyen"], k["neden"]),
+                         (4, "geçici beklemede (BEKLIYOR_KOTA=1, MEDYA_YOK=1, ONAY_GEREK=2)"))
+
+    def test_ozet_metni_buyuk_mod_satirlari(self):
+        oz = self.gunluk(acik=False)
+        taban = go.ozet_metni(oz)
+        oz["buyuk_hat"] = {
+            "bekleyen": {"BEKLIYOR_KOTA": {"adet": 1, "neden": KOTA_NEDEN, "sonraki": "kota açılınca kendiliğinden"},
+                         "ONAY_GEREK": {"adet": 2, "neden": "onayın gerekiyor", "sonraki": "`onayla <id>`"}},
+            "bekleyen_klipler": ["k1", "k2", "k3"], "tikanan": ["k4", "k9"],
+            "sahipsiz_video": [{"clip": "k8", "url": "https://youtu.be/s1"}],
+            "depo": {"duraklatildi": True, "neden": "anlik_depo_dolu", "boyut": 21 * 2 ** 30, "sinir": 20 * 2 ** 30,
+                     "referans": 7, "en_eski": "k1"},
+            "temizlik": {"epoch": T0, "atlandi": True, "neden": "manifest_bos", "silinen": 0, "silinen_bayt": 0,
+                         "hata": ["ab/x.mp4: PermissionError"], "referans": 0},
+            "defter": "defter_bozuk", "engel_okunamayan": ["bozuk.json"], "mod_uyusmazligi": 2}
+        metin = go.ozet_metni(oz)
+        self.assertEqual(metin[:len(taban)], taban)
+        self.assertEqual(metin[len(taban):].split("\n")[1:], [
+            "Büyük hat bekleyenler:",
+            f"  BEKLIYOR_KOTA: 1 ({KOTA_NEDEN} → kota açılınca kendiliğinden)",
+            "  ONAY_GEREK: 2 (onayın gerekiyor → `onayla <id>`)",
+            "Tıkanan klip (2): k4, k9",
+            "Sahipsiz video (1): https://youtu.be/s1 (k8)",
+            "UYARI: anlık depo duraklatıldı (anlik_depo_dolu): 21.0/20.0 GB, 7 referanslı klip, en eski: k1",
+            "temizlik atlandı: manifest_bos",
+            "UYARI: temizlikte silinemeyen dosya (1): ab/x.mp4: PermissionError",
+            "UYARI: bütçe defteri kapalı: defter_bozuk",
+            "UYARI: okunamayan engel olayı (1): bozuk.json",
+            "UYARI: mod uyuşmazlığı reddi: 2"])
+        oz["buyuk_hat"] = kbh.ozet(self.ort(), {})                       # sakin gün: ek satır yok
+        self.assertEqual(go.ozet_metni(oz), taban)
