@@ -7,7 +7,7 @@
   py tools/klip_yayin.py geri-cek 3             onayı geri alır (sunucudaki dosya silinmez)
   py tools/klip_yayin.py yukle [--kuru]         onaylı klipleri medya sunucusuna yükler (--kuru: yalnız yazdırır)
   py tools/klip_yayin.py durum                  manifestin özeti
-  py tools/klip_yayin.py otomatik-gizli [--kuru] [--en-cok N]   (sosyal/ayarlar.json klip.otomatik_gizli açıkken) Cio onayını beklemeden
+  py tools/klip_yayin.py otomatik-gizli [--kuru] [--en-cok N]   (büyük mod açıkken) Cio onayını beklemeden
                                                 yeni klipleri onay.otomatik=true ile onaylar, sunucuya yükler, klipler.json'ı push eder, sosyal.yml
                                                 turunu başlatır (YouTube'a HER ZAMAN gizli) ve en az 1 gizli Shorts yüklendiyse Telegram'a tek mesaj yollar.
                                                 Gizliyi herkese açmak Cio'nun işidir (YouTube Studio). Günlük otomatik klip işinin sonunda kendiliğinden çalışır.
@@ -739,10 +739,10 @@ def kirp_ve_denetle(o: dict, ayar: dict, juri: dict, esik: float):
     return kalite_denetle(o, ayar, tekrar=True, esik=esik)
 
 
-def _buyuk_hat():
+def _buyuk_hat(sosyal=None):
     """Büyük mod kapısı (§3.9): açıkken tek hat modülünü, kapalıyken None verir. Bu dosyada modu soran tek yer."""
     import buyuk_model as bm
-    if not bm.komixi_etkin_mi():
+    if not bm.komixi_etkin_mi(sosyal):
         return None
     import klip_buyuk_hat
     return klip_buyuk_hat
@@ -2521,18 +2521,36 @@ def eksik_kaynak_denetimi_tamamla(ogeler: list[dict], manifest: dict, sosyal: di
 
 def komut_otomatik_gizli(args) -> int:
     """Cio onayını beklemeden: yeni klipleri otomatik onayla -> medya sunucusuna yükle -> klipler.json commit+push -> sosyal.yml turu
-    (YouTube'a HER ZAMAN gizli) -> tur sonunda tek Telegram mesajı. Yalnız `sosyal/ayarlar.json` klip.otomatik_gizli açıkken."""
-    if OTOMATIK_GIZLI_EMEKLI:
+    (YouTube'a HER ZAMAN gizli) -> tur sonunda tek Telegram mesajı. Yalnız büyük mod açıkken."""
+    sosyal = ks.buyuk_ayar() or {}
+    buyuk = ks._buyuk_mod(sosyal)
+    if OTOMATIK_GIZLI_EMEKLI and not buyuk:
         print("otomatik gizli emekli (Faz C): klipler yalnız içerik panelinden 'Paylaş' ile yüklenir; bir şey yapılmadı")
         return 0
+    if buyuk:
+        if _buyuk_hat(sosyal) is None:
+            return 0
+        # Pin the approved mode across all selector calls, including a concurrent rollback.
+        onceki = os.environ.get("BUYUK_MODEL_KOMIXI")
+        os.environ["BUYUK_MODEL_KOMIXI"] = "1"
+        try:
+            return _otomatik_tur(args, sosyal, True)
+        finally:
+            if onceki is None:
+                os.environ.pop("BUYUK_MODEL_KOMIXI", None)
+            else:
+                os.environ["BUYUK_MODEL_KOMIXI"] = onceki
+    return _otomatik_tur(args, sosyal_ayar_oku(), False)
+
+
+def _otomatik_tur(args, sosyal, buyuk):
     if getattr(args, "buyuk_model", False):
         os.environ["BUYUK_MODEL_KOMIXI"] = "1"
     if args.kuru and _buyuk_hat() is not None:
         print("[kuru] büyük modda kuru seçim yapılmaz (hat her değerlendirmeyi kaydeder); bir şey yapılmadı")
         return 0
     _buyuk_manifest(manifest_yolu(args.manifest))
-    sosyal = sosyal_ayar_oku()
-    if not sy.klip_ayari(sosyal)["otomatik_gizli"]:
+    if not buyuk and not sy.klip_ayari(sosyal)["otomatik_gizli"]:
         print("otomatik gizli kapalı (sosyal/ayarlar.json → klip.otomatik_gizli); bir şey yapılmadı")
         return 0
     if args.en_cok is not None and args.en_cok < 1:

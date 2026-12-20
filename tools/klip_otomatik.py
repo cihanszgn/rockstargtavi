@@ -4,7 +4,7 @@ Tur çakışmaz: görev "IgnoreNew" (önceki tur sürüyorsa yenisi başlamaz) +
 döner (`klip-otomatik-sira.json`): yarıda kalan turdan sonra sıradaki tur kalan yayıncıdan başlar, baştakiler kayırılmaz.
 
 Etkin her yayıncı için `yayin_klip.py otomatik --yayinci <ad> --en-cok 2 --konusma` çalıştırır; işlenmiş yayınları o komut
-zaten atlar. Klip üretimi onaylamaz, yüklemez, paylaşmaz, push yapmaz. Hat "panelde hazır"da DURUR (Faz C, 2026-12-15, Cio):
+zaten atlar. Büyük modda tur sonunda otomatik-gizli çalışır. Kapalıyken klip üretimi onaylamaz, yüklemez, paylaşmaz, push yapmaz. Hat "panelde hazır"da DURUR (Faz C, 2026-12-15, Cio):
 her yayıncıdan sonra ve tur sonunda Komixi kütüphanesi (`komixi_kutuphane.py`) yeniden yazılır; PC ajanı (`panel_ajan.py`)
 onu içerik paneline gönderir. YouTube'a yükleme YALNIZ panelden "Paylaş/Zamanla" komutuyla olur (komut kuyruğu ->
 sosyal.yml). Eski "otomatik gizli" adımı emekli: gizli/özel otomatik yükleme yapılmaz.
@@ -175,7 +175,7 @@ def panel_hazir_adimi(log: Gunluk, kuru: bool = False) -> dict | None:
 
 def main(argv=None) -> int:
     import argparse
-    ap = argparse.ArgumentParser(description="Komixi klip çıkarma turu (paylaşım yok; hat panelde durur)")
+    ap = argparse.ArgumentParser(description="Komixi klip çıkarma turu (büyük modda gizli yükleme)")
     ap.add_argument("--kuru", action="store_true", help="üretim çalıştırılmaz; sıra ve kütüphane özeti loga")
     kuru = ap.parse_args([] if argv is None else argv).kuru
     log = Gunluk(GUNLUK / f"klip-{time.strftime('%Y-%m-%d')}.log")
@@ -235,7 +235,16 @@ def main(argv=None) -> int:
             if n:
                 panel_hazir_adimi(log, kuru)
         panel_hazir_adimi(log, kuru)
-        log.yaz("Klip hattı panelde durdu: paylaşım yalnız içerik panelinden 'Paylaş' komutuyla (bu tur yükleme yok)")
+        import klip_sosyal as ks
+        if not kuru and ks._buyuk_mod(ks.buyuk_ayar() or {}):
+            # Release GunlukSirasi before the selector takes its own clip lock.
+            uyku.close()
+            import klip_yayin
+            if klip_yayin.ana(["otomatik-gizli"]):
+                log.yaz("HATA: büyük model gizli yükleme turu tamamlanamadı")
+                hatali += 1
+        else:
+            log.yaz("Klip hattı panelde durdu: paylaşım yalnız içerik panelinden 'Paylaş' komutuyla (bu tur yükleme yok)")
         if hatali:
             log.yaz(f"Uyarı: {hatali} adımda hata oldu (ayrıntı yukarıda)")
         log.yaz(f"{toplam} yeni klip onay bekliyor")

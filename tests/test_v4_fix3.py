@@ -439,6 +439,55 @@ for _name in dir(h._Uretim):
         setattr(DeadlineEvidence, _name, None)
 
 
+class ScheduledPublisher(x._Gonderici):
+    def test_scheduled_windows_job_reaches_selector_only_when_on(self):
+        import klip_otomatik as job
+        import klip_yayin as ky
+        work = self.kok / "work"
+        work.mkdir()
+        with (mock.patch.multiple(job, CALISMA=work, GUNLUK=self.kok / "logs", yayincilar=lambda: [],
+                                  panel_hazir_adimi=lambda *a: None),
+              mock.patch.object(ky.yk, "calisma_dizini", return_value=work),
+              mock.patch.object(ky, "_buyuk_manifest"),
+              mock.patch.object(ky, "ayar_oku", return_value={}),
+              mock.patch.object(ky, "tara", side_effect=ky.Hata("offline stop")) as selector,
+              mock.patch.object(ky, "manifesti_gonder", side_effect=AssertionError)):
+            self.anahtar(x.KAPALI)
+            self.assertEqual(job.main([]), 0)
+            self.assertEqual(ky.ana(["otomatik-gizli", "--buyuk-model"]), 0)
+            self.anahtar(x.ACIK)
+            self.assertEqual(job.main(["--kuru"]), 0)
+            selector.assert_not_called()
+            self.assertEqual(job.main([]), 1)
+            selector.assert_called_once_with(work, {})
+
+    def test_scheduled_private_upload_once_and_off_preserves_stores(self):
+        sy, ag = x.sy, x.OturumAg()
+        (self.kok / "sosyal").mkdir()
+        self.kayit = self.kok / "sosyal" / "gonderilenler.json"
+        self.kayit.write_bytes(b"{}\n")
+        self.klip_yaz({"k4": self.oge(otomatik=True)})
+        content = self.kok / "icerik.json"
+        content.write_text("[]")
+        cfg = self.ayarlar()
+        cfg["klip"]["otomatik_gizli"] = False  # retired legacy switch in production
+        paths = [self.kayit, self.klip]
+        before = [p.read_bytes() for p in paths]
+        with (mock.patch.multiple(sy, KOK=self.kok, AYAR=self.ayar_yolu, KAYIT=self.kayit, ICERIK=content,
+                                  Ag=lambda: ag, sirlari_oku=lambda: x.tky.KLIP_SIRLARI,
+                                  klip_bildirimi_gonder=lambda _: None),
+              mock.patch.object(sy.vs, "MANIFEST_YOLU", self.manifest)):
+            self.anahtar({**cfg, **x.KAPALI})
+            self.assertEqual(sy.main([]), 0)
+            self.assertEqual(ag.gizlilikler(), [])
+            self.assertEqual([p.read_bytes() for p in paths], before)
+            self.anahtar({**cfg, **x.ACIK})
+            for _ in range(2):
+                self.assertEqual(sy.main([]), 0)
+            self.assertEqual(ag.gizlilikler(), ["private"])
+            self.assertEqual(self.k4()["youtube"], self.kayitlar()[x.K]["url"])
+
+
 class SwitchSnapshot(x._Gonderici):
     """One switch reading per run: an unreadable switch holds clips only (F3-06); a flip cannot yield a big-mode
     sender without the single-sender lock (F3-07)."""

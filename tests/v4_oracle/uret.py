@@ -221,6 +221,23 @@ def sosyal() -> dict:
             adimlar.append([ad, temiz({"sonuc": s, "cikti": satirlar, "gizli": [x.get("id") for x in gizli], "cagrilar": ag.cagrilar,
                                        "govdeler": ag.govdeler, "indirilen": ag.indirilen, **durum(d)})])
 
+        import contextlib
+        import io
+        from unittest import mock
+        d = kur("scheduled", f.temel_ogeler())
+        (d / "sosyal").mkdir()
+        a, k, i = d / "sosyal/ayarlar.json", d / "sosyal/gonderilenler.json", d / "icerik.json"
+        a.write_text(json.dumps({**ayar(False, False), "buyuk_model": {"komixi_etkin": False}}), encoding="utf-8")
+        k.write_bytes(b"{}\n")
+        i.write_bytes(b"[]")
+        ag = _Ag()
+        with (mock.patch.multiple(sy, KOK=d, AYAR=a, KAYIT=k, ICERIK=i, Ag=lambda: ag,
+                                  sirlari_oku=lambda: sirlar, klip_bildirimi_gonder=lambda _: None),
+              mock.patch.object(sy.vs, "MANIFEST_YOLU", d / "videolar.json"), contextlib.redirect_stdout(io.StringIO())):
+            rc = sy.main([])
+        adimlar.append(["scheduled-main", temiz([rc, ag.cagrilar, {
+            p.relative_to(d).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in d.rglob("*") if p.is_file()}])])
         d = kur("oto", f.temel_ogeler())
         kos("kuru", d, ayar(True, True), dry=True)
         kos("otomatik", d, ayar(True, True))

@@ -3760,6 +3760,19 @@
  "sosyal_yayinla": {
   "adimlar": [
    [
+    "scheduled-main",
+    [
+     0,
+     [],
+     {
+      "data/klipler.json": "730727f9bd5ed13d3f890bee77d90715c375c555e73c28532a8eb9ef04f4d90b",
+      "icerik.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "sosyal/ayarlar.json": "7d6c904c10e78a3f3de7c17342c6c22aea611fd841405f515060a7835b93dc0d",
+      "sosyal/gonderilenler.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+     }
+    ]
+   ],
+   [
     "kuru",
     {
      "cagrilar": [],

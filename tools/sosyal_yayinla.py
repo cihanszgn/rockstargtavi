@@ -1405,7 +1405,7 @@ def _tek_gonderici(fn):
 def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu: pathlib.Path, tum: dict, ag, dry_run: bool,
             bugun: date, simdi: datetime, cikti=print, anahtarsiz_goster: bool = False,
             kuyruk=None, bellek=None, secildi=None, klip_yolu=None, gizli_yuklenen: list | None = None,
-            klip_yalniz: set | None = None, buyuk_anlik=None) -> tuple[int, list, list]:
+            klip_yalniz: set | None = None, buyuk_anlik=None, zamanlanmis=False) -> tuple[int, list, list]:
     ham = json.loads(kayit_yolu.read_text(encoding="utf-8")) if kayit_yolu.exists() else {}
     kayit, goc = kayit_goc(ham, veri) if bellek is None else (bellek, False)
     # Kütüphane çağıran eski istemciler yalnız verdikleri haberleri işler.
@@ -1423,11 +1423,15 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
     # No live authority in the legacy scheduler (ana dal 5f1590a48d). Gerçek turda aday yalnız büyük hat açıkken çıkar;
     # o zaman da aşağıda yalnız okuyucunun YENI_NIYET verdiği klip gizli YouTube'a gider.
     klipler = ks.adaylar(klip_manifest, ayar) if (dry_run or buyuk) else []
-    if klip_yalniz is not None:
-        # Cio'nun kararı (2026-12-15): klip yalnız panelden "Paylaş" komutuyla, HERKESE AÇIK gider; zamanlanmış
-        # turlar (klip_yalniz=boş küme) hiçbir klibi yüklemez, gizli otomatik yükleme yoktur.
-        klipler = [{**x, "otomatik_gizli": False} for x in klipler if x["id"] in klip_yalniz]
     kayar = klip_ayari(ayar)
+    if zamanlanmis:
+        # The scheduled v4 sender uses the locked switch snapshot and private limits for every approved clip.
+        # Legacy automation remains retired. Explicit ID filters (including an empty set) retain their meaning.
+        klipler = [{**x, "otomatik_gizli": True} for x in klipler if buyuk and x["sosyal_tur"] == "klip"]
+        if buyuk:
+            kayar["otomatik_gizli"] = True
+    elif klip_yalniz is not None:
+        klipler = [{**x, "otomatik_gizli": False} for x in klipler if x["id"] in klip_yalniz]
     gun = simdi.strftime("%Y-%m-%d")
     hatalar, atlanan, gonderilen = klip_hatalari, [], 0
     # Platform engeli molası (sosyal/engel.json): denemede okunmaz/yazılmaz, yalnız gerçek turda geçerlidir.
@@ -2187,7 +2191,7 @@ def main(argv=None) -> int:
                                             dry_run=a.dry_run, bugun=simdi.date(), simdi=simdi,
                                             anahtarsiz_goster=a.anahtarsiz_goster, kuyruk=kuyruk,
                                             klip_yolu=pathlib.Path(a.klip_manifest) if a.klip_manifest else None,
-                                            gizli_yuklenen=gizli_yuklenen, klip_yalniz=set())
+                                            gizli_yuklenen=gizli_yuklenen, zamanlanmis=True)
     if atlanan and not a.dry_run:
         print("Anahtar yok, atlandı: " + ", ".join(atlanan))
     print(f"Bitti: {gonderilen} gönderi.")
