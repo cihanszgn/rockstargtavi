@@ -6,6 +6,14 @@ import test_v4_h as h
 import test_v4_xm as x
 import json
 import contextlib
+import os
+import tempfile
+from pathlib import Path
+
+# Every local Git fixture and mutation copy stays on the authorized volume.
+_FIXTURE_ROOT = Path(r"D:\Cihan.Ai-tasinan\fix2\fixtures")
+_FIXTURE_ROOT.mkdir(parents=True, exist_ok=True)
+tempfile.tempdir = str(_FIXTURE_ROOT)
 
 bs, bh = z.bs_, z.kbh_
 
@@ -219,3 +227,61 @@ class Cleanup(h.Temizlik):
 for _name in dir(h.Temizlik):
     if _name.startswith("test_") and _name not in Cleanup.__dict__:
         setattr(Cleanup, _name, None)
+
+
+class Transport(z.AE10DefterNesil):
+    def test_manifest_read_failure_never_pushes_terminal_ledger(self):
+        o, pc, ci = self.kur('{"buyuk_model":{"komixi_etkin":true}}\n')
+        self.pc_degis(pc, "diger", lambda e: ({**e, "sure": 41.0}, True))
+        original = z.dg._git
+        def fail(repo, *args):
+            if args[0] == "show" and args[1].endswith(":" + z.dg.KLIP):
+                raise z.dg.GitHatasi("read denied")
+            return original(repo, *args)
+        with mock.patch.object(z.dg, "_git", fail):
+            self.assertEqual(z.dg.gonder(ci, "read"), 1)
+        self.assertNotIn("yt|k4", json.loads(self.g(o, "show", "main:" + z.dg.DEFTER)))
+
+    def test_semantic_write_failure_preserves_original_backup(self):
+        o, pc, ci = self.kur('{"buyuk_model":{"komixi_etkin":true}}\n')
+        self.pc_degis(pc, "diger", lambda e: ({**e, "sure": 41.0}, True))
+        original = self.g(ci, "rev-parse", "HEAD")
+        with mock.patch.object(x.km, "_bagla", return_value=False):
+            self.assertEqual(z.dg.gonder(ci, "write"), 1)
+        self.assertNotIn("yt|k4", json.loads(self.g(o, "show", "main:" + z.dg.DEFTER)))
+        self.assertEqual(self.g(o, "rev-parse", "sosyal-defter-bekleyen/write"), original)
+
+    def test_amend_failure_reconstructs_original_before_retry(self):
+        o, pc, ci = self.kur('{"buyuk_model":{"komixi_etkin":true}}\n')
+        self.pc_degis(pc, "diger", lambda e: ({**e, "sure": 41.0}, True))
+        original, hit = z.dg._git, []
+        def fail(repo, *args):
+            if args[0] == "commit" and "--amend" in args and not hit:
+                hit.append(True)
+                raise z.dg.GitHatasi("amend failure")
+            return original(repo, *args)
+        with mock.patch.object(z.dg, "_git", fail):
+            self.assertEqual(z.dg.gonder(ci, "amend"), 0)
+        self.assertEqual(self.ana(o)["ogeler"]["k4"].get("youtube"), self.URL)
+
+    def test_backup_recovery_restores_link_and_newer_generation(self):
+        o, pc, ci = self.kur('{"buyuk_model":{"komixi_etkin":true}}\n')
+        (pc / z.dg.DEFTER).write_text('{"other":{"durum":"tamam"}}\n', encoding="utf-8")
+        self.g(pc, "commit", "-qam", "other ledger"); self.g(pc, "push", "-q", "origin", "main")
+        self.assertEqual(z.dg.gonder(ci, "recover"), 1)
+        self.assertEqual(z.dg.uzlas(pc), 0)
+        self.assertEqual(self.ana(o)["ogeler"]["k4"].get("youtube"), self.URL)
+        main = {"k": {"durum": "tamam", "onay_nesil": 1}}
+        self.assertTrue(z.dg.defter_birlestir(main, {"k": {"durum": "tamam", "onay_nesil": 2}}))
+        self.assertEqual(main["k"]["onay_nesil"], 2)
+
+    def test_orphan_write_is_mandatory(self):
+        o, pc, ci = self.kur('{"buyuk_model":{"komixi_etkin":true}}\n')
+        note = {"url": self.URL, "onay_nesil": 1}
+        with mock.patch.object(x.km, "sahipsiz_yaz", return_value=False):
+            with self.assertRaises(z.dg.GitHatasi):
+                z.dg._yeniden_uygula(ci / z.dg.KLIP, [("sahipsiz", "k4", note)])
+
+for _name in dir(z.AE10DefterNesil):
+    if _name.startswith("test_") and _name not in Transport.__dict__:
+        setattr(Transport, _name, None)

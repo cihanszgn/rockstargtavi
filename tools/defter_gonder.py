@@ -111,28 +111,34 @@ def _yeniden_uygula(yol: Path, degisiklik: list) -> None:
     for d in degisiklik:
         if d[0] == "sahipsiz":
             if not km.sahipsiz_yaz(yol, d[1], d[2]):
-                _hata_notu(f"{d[1]}: sahipsiz video notu taze manifeste yazılamadı: {d[2].get('url')}")
+                raise GitHatasi(f"{d[1]}: sahipsiz video notu yazilamadi: {d[2].get('url')}")
             continue
         _, k, alan, url, niyet = d
         r = km._bagla(yol, k, alan, url, niyet)
         if r == "nesil_degisti":
-            km.sahipsiz_yaz(yol, k, {"url": url, "onay_nesil": niyet.get("onay_nesil"), "medya_sha256": niyet.get("medya_sha256"),
-                                     "zaman": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+            if not km.sahipsiz_yaz(yol, k, {"url": url, "onay_nesil": niyet.get("onay_nesil"), "medya_sha256": niyet.get("medya_sha256"),
+                                          "zaman": datetime.now(timezone.utc).isoformat(timespec="seconds")}):
+                raise GitHatasi(f"{k}: sahipsiz video notu yazilamadi: {url}")
             _hata_notu(f"{k}: yükleme sırasında onay nesli değişti; bağlantı yeni onaya yazılmadı, sahipsiz: {url}")
         elif r is not True:
-            _hata_notu(f"{k}: bağlantı taze manifeste yazılamadı: {url}")
+            raise GitHatasi(f"{k}: baglanti taze manifeste yazilamadi: {url}")
 
 
 def _ana_dala_gonder_buyuk(depo) -> str:
     """Manifest metin birleştirmesine güvenmez: yerel commit'ler klipler.json taban hâlinde tek commit'e indirilir, taze
     ana dalın üstüne alınır, bu kopyanın bağlantıları kilit içinde nesil denetimiyle yeniden yazılır, zorlamasız itilir."""
     son, degisiklik = "", None
+    try:
+        asil = _git(depo, "rev-parse", "HEAD").strip()
+    except (GitHatasi, subprocess.TimeoutExpired) as e:
+        return str(e)
     for n in range(len(BEKLEMELER) + 1):
         try:
+            _git(depo, "reset", "--hard", asil)
             _git(depo, "fetch", "--quiet", UZAK, DAL)
             taban = _git(depo, "merge-base", "HEAD", "FETCH_HEAD").strip()
             if degisiklik is None:
-                degisiklik = _klip_degisiklikleri(_goster(depo, taban, KLIP), _goster(depo, "HEAD", KLIP))
+                degisiklik = _klip_degisiklikleri(_manifest_goster(depo, taban), _manifest_goster(depo, "HEAD"))
             if _git(depo, "rev-parse", "FETCH_HEAD").strip() != taban:
                 if _git(depo, "diff", "--name-only", taban, "HEAD", "--", KLIP).strip():
                     mesaj = _git(depo, "log", "-1", "--format=%B", "HEAD").strip() or "sosyal: gönderi kaydı"
@@ -141,24 +147,29 @@ def _ana_dala_gonder_buyuk(depo) -> str:
                     _git(depo, "commit", "--quiet", "--allow-empty", "-m", mesaj)
                 try:
                     _git(depo, "rebase", "--quiet", "FETCH_HEAD")
-                except GitHatasi:
+                except (GitHatasi, subprocess.TimeoutExpired):
                     try:
                         _git(depo, "rebase", "--abort")
-                    except GitHatasi:
+                    except (GitHatasi, subprocess.TimeoutExpired):
                         pass
-                    if degisiklik:                       # yedek dala giden commit bağlantıları taşısın
-                        _yeniden_uygula(depo / KLIP, degisiklik)
-                        _git(depo, "add", "--", KLIP)
-                        _git(depo, "commit", "--quiet", "--amend", "--no-edit", "--allow-empty")
                     raise
                 if degisiklik:
                     _yeniden_uygula(depo / KLIP, degisiklik)
                     _git(depo, "add", "--", KLIP)
                     _git(depo, "commit", "--quiet", "--amend", "--no-edit", "--allow-empty")
+            _degisiklik_dogrula(_manifest_goster(depo, "HEAD"), degisiklik)
             _git(depo, "push", "--quiet", UZAK, f"HEAD:refs/heads/{DAL}")
             return ""
         except (GitHatasi, subprocess.TimeoutExpired) as e:
             son = str(e)
+            try:
+                _git(depo, "rebase", "--abort")
+            except (GitHatasi, subprocess.TimeoutExpired):
+                pass
+            try:
+                _git(depo, "reset", "--hard", asil)
+            except (GitHatasi, subprocess.TimeoutExpired) as restore:
+                return f"{son} | original commit restore failed: {restore}"
             print(f"gönderim denemesi {n + 1} başarısız: {son}", flush=True)
             if n < len(BEKLEMELER):
                 time.sleep(BEKLEMELER[n])
@@ -167,7 +178,13 @@ def _ana_dala_gonder_buyuk(depo) -> str:
 
 def gonder(depo, tur_kimligi: str) -> int:
     depo = Path(depo)
-    son = _ana_dala_gonder_buyuk(depo) if _buyuk_tasiyici(depo) else _ana_dala_gonder(depo)
+    buyuk = _buyuk_tasiyici(depo)
+    try:
+        yedek_oid = _git(depo, "rev-parse", "HEAD").strip() if buyuk else "HEAD"
+    except (GitHatasi, subprocess.TimeoutExpired) as e:
+        _hata_notu(str(e))
+        return 1
+    son = _ana_dala_gonder_buyuk(depo) if buyuk else _ana_dala_gonder(depo)
     if not son:
         print("Gönderi kaydı depoya yazıldı.")
         return 0
@@ -175,7 +192,7 @@ def gonder(depo, tur_kimligi: str) -> int:
     yedeklendi = False
     for n in range(3):
         try:
-            _git(depo, "push", "--quiet", UZAK, f"HEAD:refs/heads/{dal}")   # bu turun kendi dalı (kimlik + deneme no)
+            _git(depo, "push", "--quiet", UZAK, f"{yedek_oid}:refs/heads/{dal}")   # immutable original upload receipt
             yedeklendi = True
             break
         except (GitHatasi, subprocess.TimeoutExpired) as e:
@@ -197,7 +214,10 @@ def defter_birlestir(ana: dict, yedek: dict) -> bool:
         if not isinstance(v, dict):
             continue
         mevcut = ana.get(k)
-        if not isinstance(mevcut, dict) or GUC.get(v.get("durum"), 0) > GUC.get(mevcut.get("durum"), 0):
+        vn = v.get("onay_nesil", 0)
+        mn = mevcut.get("onay_nesil", 0) if isinstance(mevcut, dict) else 0
+        if not isinstance(mevcut, dict) or (isinstance(vn, int) and isinstance(mn, int) and vn > mn) or (
+                vn == mn and GUC.get(v.get("durum"), 0) > GUC.get(mevcut.get("durum"), 0)):
             ana[k] = v
             degisti = True
     return degisti
@@ -227,8 +247,33 @@ def _goster(depo, ref: str, dosya: str):
         return None
 
 
+def _manifest_goster(depo, ref):
+    try:
+        m = json.loads(_git(depo, "show", f"{ref}:{KLIP}"))
+        if not isinstance(m, dict) or not isinstance(m.get("ogeler"), dict):
+            raise ValueError("manifest shape")
+        return m
+    except (ValueError, TypeError) as e:
+        raise GitHatasi(f"{ref}: manifest okunamadi: {e}") from e
+
+
+def _degisiklik_dogrula(manifest, degisiklik):
+    for d in degisiklik:
+        e = manifest["ogeler"].get(d[1]) or {}
+        notes = (e.get("buyuk") or {}).get("sahipsiz_video") or []
+        url = d[2].get("url") if d[0] == "sahipsiz" else d[3]
+        if any(n.get("url") == url for n in notes):
+            continue
+        if d[0] == "bagla" and e.get(d[2]) == url:
+            import klip_kanit_oku as ko
+            if d[4] is None or ko.niyet_kimligi(e) == d[4]:
+                continue
+        raise GitHatasi(f"{d[1]}: committed manifest lost upload receipt: {url}")
+
+
 def uzlas(depo) -> int:
     depo = Path(depo)
+    buyuk = _buyuk_tasiyici(depo)
     try:
         dallar = [s.split("\t", 1)[1] for s in _git(depo, "ls-remote", "--heads", UZAK, f"refs/heads/{YEDEK_ON}*")
                   .splitlines() if "\t" in s]
@@ -239,10 +284,16 @@ def uzlas(depo) -> int:
         return 0
     defter_yol, sonuc_yol = depo / DEFTER, depo / SONUC
     defter, sonuc = _oku(defter_yol, {}), _oku(sonuc_yol, None)
-    d_degisti = s_degisti = False
+    d_degisti = s_degisti = k_degisti = False
     try:
         for ref in dallar:
             _git(depo, "fetch", "--quiet", UZAK, ref)
+            if buyuk:
+                taban = _git(depo, "merge-base", "HEAD", "FETCH_HEAD").strip()
+                delta = _klip_degisiklikleri(_manifest_goster(depo, taban), _manifest_goster(depo, "FETCH_HEAD"))
+                once = (depo / KLIP).read_bytes()
+                _yeniden_uygula(depo / KLIP, delta)
+                k_degisti |= (depo / KLIP).read_bytes() != once
             y = _goster(depo, "FETCH_HEAD", DEFTER)
             if not isinstance(y, dict):
                 raise GitHatasi(f"{ref} içinde defter okunamadı")
@@ -253,7 +304,7 @@ def uzlas(depo) -> int:
     except (GitHatasi, subprocess.TimeoutExpired) as e:
         _hata_notu(f"Bekleyen gönderi kaydı ana dala katılamadı; çift paylaşım riski yüzünden bu tur yayın yapmıyor: {e}")
         return 1
-    if not (d_degisti or s_degisti):
+    if not (d_degisti or s_degisti or k_degisti):
         print(f"Bekleyen {len(dallar)} yedek kayıt zaten ana dalda.")
         return 0
     if d_degisti:
@@ -262,12 +313,12 @@ def uzlas(depo) -> int:
     if s_degisti:
         sonuc_yol.write_text(json.dumps(sonuc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     try:
-        _git(depo, "add", "--", DEFTER, *( [SONUC] if s_degisti else []))
+        _git(depo, "add", "--", DEFTER, *( [SONUC] if s_degisti else []), *([KLIP] if k_degisti else []))
         _git(depo, "commit", "--quiet", "-m", "sosyal: bekleyen gönderi kaydı ana dala katıldı")
     except GitHatasi as e:
         _hata_notu(f"Uzlaştırma commit'i yapılamadı: {e}")
         return 1
-    son = _ana_dala_gonder(depo)
+    son = _ana_dala_gonder_buyuk(depo) if buyuk else _ana_dala_gonder(depo)
     if son:
         _hata_notu(f"Uzlaştırılan gönderi kaydı ana dala yazılamadı; bu tur yayın yapmıyor: {son[-200:]}")
         return 1
