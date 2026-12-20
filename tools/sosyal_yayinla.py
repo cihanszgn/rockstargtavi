@@ -60,6 +60,7 @@ import video_site as vs  # noqa: E402
 import sosyal_kuyruk as sk  # noqa: E402
 import sosyal_etiket as se  # noqa: E402
 import klip_sosyal as ks  # noqa: E402
+import klip_kanit_oku as ko  # noqa: E402
 import panel_komut  # noqa: E402
 from oyun_adi import takma_adlar  # noqa: E402
 from panel_icerik import haberler as elle_haberler  # noqa: E402
@@ -629,6 +630,58 @@ def yt_oturum_sorgu(ag, oturum, toplam: int):
     raise PaylasimHatasi(f"YouTube oturum sorgusu anlaşılmadı (HTTP {durum})")
 
 
+def _yt_oturum(ag, rec):
+    """Niyet kaydındaki yükleme oturumunun durumu (v4 X5). -> (okuyucunun beklediği durum, bittiyse YouTube sonucu | None)
+
+    Oturum ya da boyut kayıtta yoksa ağa gidilmez: 'yok'. Anlaşılmayan her yanıt 'bilinmiyor'dur (ne gönderim ne bırakma).
+    """
+    oturum, boyut = rec.get("oturum"), rec.get("boyut")
+    if not (isinstance(oturum, str) and oturum and type(boyut) is int and boyut > 0):
+        return "yok", None
+    try:
+        durum, s = yt_oturum_sorgu(ag, oturum, boyut)
+    except PaylasimHatasi as h:
+        return ("yok" if "HTTP 404" in str(h) or "HTTP 410" in str(h) else "bilinmiyor"), None
+    if durum == "surmekte":
+        return "eksik", None
+    return {"durum": "tamam", "url": s["url"]}, s
+
+
+def yt_oturum_durumu(ag, rec):
+    return _yt_oturum(ag, rec)[0]
+
+
+def _buyuk_acik() -> bool:
+    b_ayar = ks.buyuk_ayar()
+    return b_ayar is not None and ks._buyuk_mod(b_ayar)
+
+
+def _klip_yukle(klip_yolu, hatalar: list) -> dict:
+    """Büyük modda katı okuma hata verirse tur klipsiz sürer ve hata listeye yazılır; dosyaya dokunulmaz."""
+    try:
+        return ks.yukle(klip_yolu)
+    except ko.ManifestBozuk as h:
+        hatalar.append(f"klipler.json okunamadı (büyük mod), klip işlenmedi: {h}")
+        return ks.bos_manifest()
+
+
+def buyuk_eylem(klip_yolu, oge_id, rec, oturum_durumu) -> ko.Eylem:
+    """Taze kayıt ve taze anahtarla okuyucunun gönderim kararı. Manifest okunamıyorsa BEKLE."""
+    try:
+        oge = ks.yukle_siki(klip_yolu)["ogeler"].get(oge_id)
+    except ko.ManifestBozuk:
+        return ko.Eylem("BEKLE", "manifest_okunamadi", None, None)
+    return ko.gonderim_karari(oge, rec, oturum_durumu, ks.buyuk_ayar(), ks.buyuk_simdi())
+
+
+def _sahipsiz(klip_yolu, rec: dict, eylem, simdi: datetime) -> str:
+    """Yüklenmiş ama hiçbir geçerli onaya bağlanamayan video: bağlantı yazılmaz, kayda ve manifeste not düşülür."""
+    rec.update(durum="sahipsiz", url=eylem.url, **{"not": eylem.neden})
+    ks.sahipsiz_yaz(klip_yolu, rec["id"], {"url": eylem.url, "onay_nesil": rec.get("onay_nesil"),
+                                           "medya_sha256": rec.get("medya_sha256"), "zaman": simdi.isoformat(timespec="seconds")})
+    return f"{rec['id']}: yüklenen video sahipsiz kaldı ({eylem.neden}); bağlanmadı, YouTube Studio'dan silin: {eylem.url}"
+
+
 def yt_url_duzelt(sonuc: dict, tur) -> dict:
     """Derleme normal videodur: /shorts/ yerine /watch?v= adresi."""
     if tur == "derleme" and sonuc.get("kimlik"):
@@ -1095,10 +1148,26 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
     """Önceki çalışmadan kalan "niyet" kayıtlarını platformdan sorgulayıp tamamlar ya da elle_bak yapar.
     Hiçbir koşulda yeniden paylaşım denemez (yalnız zaten yaratılmış kapsayıcı/oturum devam ettirilir)."""
     mesajlar = []
+    buyuk = _buyuk_acik()
     for k, rec in list(kayit.items()):
         if rec.get("durum") != "niyet":
             continue
         platform, bicim, dil = rec.get("platform"), rec.get("bicim"), rec.get("dil")
+        if buyuk and platform == "youtube" and rec.get("sosyal_tur") == "klip":
+            # v4 X5: yarım oturuma asla bayt gönderilmez; karar okuyucunundur (bırak / bağla / sahipsiz / bekle).
+            durum, s = _yt_oturum(ag, rec)
+            e = buyuk_eylem(klip_yolu, rec.get("id"), rec, durum)
+            if e.tur == "BIRAK":
+                rec.update(durum="birakildi", **{"not": e.neden})
+                kaydet()
+            elif e.tur == "BAGLA":
+                _tamamla(rec, {"kimlik": (s or {}).get("kimlik"), "url": e.url}, simdi)
+                kaydet()
+                video_baglanti_yaz(manifest_yolu, klip_yolu, "klip", rec["id"], dil, "youtube", e.url)
+            elif e.tur == "SAHIPSIZ":
+                mesajlar.append(_sahipsiz(klip_yolu, rec, e, simdi))
+                kaydet()
+            continue
         sir = hesap_sirri(tum, platform, kayit_hesabi(k, rec)) if platform in ONEK_SIR else None
 
         def elle(neden):
@@ -1205,7 +1274,9 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
     # Klip/derleme: Cio'nun onayladığı ve medya sunucusuna yüklenmiş olanlar yalnız AYRI klip hesabına gider
     # (YT_KLIP_* / IG_KLIP_*); onay/yükleme olmadıkça aday çıkmaz. Haber hesapları klip görmez.
     klip_yolu = pathlib.Path(klip_yolu) if klip_yolu else kayit_yolu.parent.parent / "data" / "klipler.json"
-    klip_manifest = ks.yukle(klip_yolu)
+    klip_hatalari = []
+    buyuk = _buyuk_acik()
+    klip_manifest = _klip_yukle(klip_yolu, klip_hatalari)
     klipler = ks.adaylar(klip_manifest, ayar)  # haber kuyruğuna KATILMAZ: ayrı klip hesabının geçişinde işlenir
     if klip_yalniz is not None:
         # Cio'nun kararı (2026-12-15): klip yalnız panelden "Paylaş" komutuyla, HERKESE AÇIK gider; zamanlanmış
@@ -1213,7 +1284,7 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
         klipler = [{**x, "otomatik_gizli": False} for x in klipler if x["id"] in klip_yalniz]
     kayar = klip_ayari(ayar)
     gun = simdi.strftime("%Y-%m-%d")
-    hatalar, atlanan, gonderilen = [], [], 0
+    hatalar, atlanan, gonderilen = klip_hatalari, [], 0
     # Platform engeli molası (sosyal/engel.json): denemede okunmaz/yazılmaz, yalnız gerçek turda geçerlidir.
     engel_yolu = kayit_yolu.parent / "engel.json"
     engel = {} if dry_run else engel_oku(engel_yolu)
@@ -1228,7 +1299,7 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
         onceki = {k for k, r in kayit.items() if r.get('durum') == 'niyet'}
         hatalar += uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu, engel, engel_yolu, cikti)
         manifest = vs.yukle(manifest_yolu)
-        klip_manifest = ks.yukle(klip_yolu)
+        klip_manifest = _klip_yukle(klip_yolu, [] if klip_hatalari else hatalar)
     else:
         onceki = set()
     kullanilan = {(kayit_hesabi(k, kayit[k]), k.split('|')[2]) for k in onceki if k in kayit and kayit[k].get('durum') == 'tamam'}
@@ -1505,7 +1576,16 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                 if bugunku_tur_sayisi(kayit, ad, KLIP_HESABI, gun, (tur,), gizli=False) >= sinir_k:
                     continue  # klip/derleme için klip hesabında ayrı günlük sınır (gizliler sayılmaz)
             k = anahtar(x, KLIP_HESABI, platform, bicim)
-            if k in kayit or anahtar(x, KLIP_ICERIK_DILI, platform, bicim) in kayit:
+            niyet = None
+            if buyuk and tur == "klip" and not dry_run:
+                # v4 X5: yeni gönderime yalnız okuyucu karar verir; yazılacak kimlik de onun verdiği sözlüktür.
+                if platform != "youtube" or anahtar(x, KLIP_ICERIK_DILI, platform, bicim) in kayit:
+                    continue
+                e = buyuk_eylem(klip_yolu, x["id"], kayit.get(k), "bilinmiyor")
+                if e.tur != "YENI_NIYET":
+                    continue
+                niyet = e.niyet
+            elif k in kayit or anahtar(x, KLIP_ICERIK_DILI, platform, bicim) in kayit:
                 continue  # eskiden CTRL+A GAME hesabına gitmişse yeniden paylaşılmaz
             video = ks.bul(klip_manifest, x["id"])
             if not video or video.get("instagram" if bicim == "reel" else "youtube"):
@@ -1537,9 +1617,22 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                 if secildi:
                     secildi(k, rec)
                 continue
+            bayt = None
+            if niyet is not None:
+                # v4 X4: gidecek baytlar onaylanan baytlar mı, niyet yazılmadan ve oturum açılmadan önce doğrulanır.
+                try:
+                    bayt = ag.indir(ig_video_adresi(video))
+                except PaylasimHatasi as h:
+                    hatalar.append(f"{ad}/{KLIP_HESABI} {x['id']}: video indirilemedi, gönderilmedi: {h}")
+                    continue
+                if hashlib.sha256(bayt).hexdigest() != niyet["medya_sha256"] or len(bayt) != niyet["boyut"]:
+                    hatalar.append(f"{ad}/{KLIP_HESABI} {x['id']}: medya sunucusundaki video onaylanan baytlarla aynı değil; gönderilmedi")
+                    continue
             rec = {"id": x["id"], "dil": KLIP_HESABI, "hesap": KLIP_HESABI, "platform": platform, "bicim": bicim,
                    "durum": "niyet", "sosyal_tur": tur, "niyet_zamani": simdi.isoformat(timespec="seconds")}
-            if gizli_aday:
+            if niyet is not None:
+                rec.update(niyet)
+            elif gizli_aday:
                 rec["gizli"] = True
             kayit[k] = rec
             if not gizli_aday:
@@ -1552,6 +1645,8 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
             try:
                 if bicim == "reel":
                     sonuc = ig_paylas(ag, sir, d, x, ayar, ara, video)
+                elif niyet is not None:
+                    sonuc = yt_paylas(ag, sir, d, {**x, "otomatik_gizli": True}, "", ayar, ara, video, bayt=bayt)
                 else:
                     sonuc = yt_paylas(ag, sir, d, x, "", ayar, ara, video)
             except PaylasimHatasi as h:
@@ -1565,6 +1660,16 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                     hatalar.append(f"{ad}/{KLIP_HESABI} {x['id']}: {h}" + ("" if h.kesin else "  [sonuç belirsiz; sonraki çalışmada platformdan sorgulanır]"))
                 hesap_hatasi.add((KLIP_HESABI, ad))
                 break
+            if niyet is not None:
+                # v4 X5: yükleme sürerken onay/anahtar değişmiş olabilir; bağlamadan önce taze kayıtla yeniden sorulur.
+                e = buyuk_eylem(klip_yolu, x["id"], rec, {"durum": "tamam", "url": sonuc.get("url")})
+                if e.tur == "SAHIPSIZ":
+                    hatalar.append(f"{ad}/{KLIP_HESABI} " + _sahipsiz(klip_yolu, rec, e, simdi))
+                    kaydet()
+                    continue
+                if e.tur != "BAGLA":
+                    hatalar.append(f"{ad}/{KLIP_HESABI} {x['id']}: yükleme bitti ama bağlanamadı ({e.neden}); sonraki çalışmada sorgulanır")
+                    continue
             _tamamla(rec, sonuc, simdi)
             kaydet()
             if sonuc.get("url"):

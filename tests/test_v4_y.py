@@ -43,6 +43,9 @@ class GovdeAg(tky.KlipAg):
             self.govdeler.append(json.loads(govde))
         return super().ham(method, url, govde=govde, basliklar=basliklar, zaman=zaman)
 
+    def indir(self, url, azami=None):
+        return b"v4-son-mp4"                            # sha256 == f.D: gönderim öncesi bayt denetimi (v4 adım 8)
+
     def gizlilikler(self):
         return [g["status"]["privacyStatus"] for g in self.govdeler]
 
@@ -207,6 +210,9 @@ class Y1Yayin(tsy.Temel, AnahtarDikisi):
         m = ks.bos_manifest()
         m["taban"] = "https://medya.test/v/"
         m["ogeler"] = ogeler
+        for o in ogeler.values():                       # `yayinda` mühre girmez; boyut sahte indirmeyle aynı
+            if isinstance(o.get("yayinda"), dict) and o["yayinda"].get("boyut") == 1000:
+                o["yayinda"]["boyut"] = 10
         ks.kaydet(m, self.klip)
 
     def ayarlar(self, otomatik_gizli, instagram=True):

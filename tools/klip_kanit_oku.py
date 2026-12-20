@@ -49,6 +49,38 @@ def _s(v) -> dict:
     return v if isinstance(v, dict) else {}
 
 
+class ManifestBozuk(Exception):
+    """klipler.json büyük modda okunamadı, çözülemedi ya da şeması yanlış."""
+
+
+def _cift_anahtarsiz(ciftler):
+    d = {}
+    for k, v in ciftler:
+        if k in d:
+            raise ValueError(f"yinelenen anahtar: {k}")
+        d[k] = v
+    return d
+
+
+def _sabit_yok(ad):
+    raise ValueError(f"izinsiz sabit: {ad}")
+
+
+def manifest_coz(ham: bytes) -> dict:
+    """Katı çözüm: yinelenen anahtar, NaN/Infinity, kök nesne olmayan ya da şeması yanlış dosya `ManifestBozuk`."""
+    try:
+        m = json.loads(ham.decode("utf-8"), object_pairs_hook=_cift_anahtarsiz, parse_constant=_sabit_yok)
+    except (ValueError, RecursionError) as h:
+        raise ManifestBozuk(str(h)[:200]) from None
+    if not isinstance(m, dict):
+        raise ManifestBozuk("kök nesne değil")
+    taban, ogeler, rev = m.get("taban"), m.get("ogeler"), m.get("rev", 0)
+    if not (isinstance(taban, str) and taban.startswith("https://") and isinstance(ogeler, dict)
+            and type(rev) is int and rev >= 0):
+        raise ManifestBozuk("klipler.json şeması geçersiz")
+    return m
+
+
 def buyuk_mod(ayar) -> bool:
     """Yalnız verilen (commit'li) ayar sözlüğü; ortam değişkeni okuyucuyu etkilemez."""
     return _s(_s(ayar).get("buyuk_model")).get("komixi_etkin") is True

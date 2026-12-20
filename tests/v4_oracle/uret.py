@@ -123,9 +123,138 @@ def gunluk() -> dict:
             return {"hata": type(e).__name__, "mesaj": str(e)}
 
 
+class _Ag:
+    """Sahte ag (B8): her cagriyi, YouTube govdesini ve gonderilen bayt sayisini kaydeder. Gercek ag yok."""
+
+    def __init__(self, oturum_cevabi=None):
+        self.cagrilar, self.govdeler, self.indirilen = [], [], []
+        self.oturum_cevabi = oturum_cevabi
+
+    def istek(self, method, url, *, veri=None, json_govde=None, basliklar=None, zaman=30):
+        self.cagrilar.append([method, url.split("?")[0]])
+        if url.endswith("/media") and method == "POST":
+            return 200, {"id": "KAP1"}
+        if "media_publish" in url:
+            return 200, {"id": "MED1"}
+        if "fields=status_code" in url:
+            return 200, {"status_code": "FINISHED"}
+        if "fields=permalink" in url:
+            return 200, {"permalink": "https://www.instagram.com/reel/ABC/"}
+        if "oauth2.googleapis.com" in url:
+            return 200, {"access_token": "erisim"}
+        raise AssertionError(f"beklenmeyen istek {method} {url}")
+
+    def ham(self, method, url, *, govde=None, basliklar=None, zaman=300):
+        b = basliklar or {}
+        self.cagrilar.append([method, url.split("?")[0], len(govde or b""), b.get("Content-Range")])
+        if "uploadType=resumable" in url:
+            self.govdeler.append(json.loads(govde.decode("utf-8")))
+            return 200, {"location": "https://upload.example/oturum1"}, ""
+        if url.startswith("https://upload.example/"):
+            if govde == b"":
+                return self.oturum_cevabi or (308, {"range": "bytes=0-9"}, "")
+            return 200, {}, json.dumps({"id": "YT1"})
+        if "thumbnails/set" in url:
+            return 200, {}, "{}"
+        raise AssertionError(f"beklenmeyen ham {method} {url}")
+
+    def indir(self, url, azami=None):
+        self.indirilen.append(url)
+        return b"0123456789ABCDEF"
+
+    def yayinda_mi(self, url):
+        return True
+
+    def uyku(self, sn):
+        pass
+
+
+def sosyal() -> dict:
+    """B8: `sosyal_yayinla` klip yollari (aday secimi, gonderim, baglanti yazimi, yarim oturum) anahtar kapaliyken."""
+    import klip_sosyal as ks
+    import sosyal_yayinla as sy
+    simdi = datetime.datetime(2026, 12, 19, 9, 0, tzinfo=datetime.timezone.utc)
+    sirlar = {"YT_KLIP_CLIENT_ID": "klip-cid", "YT_KLIP_CLIENT_SECRET": "klip-sec", "YT_KLIP_REFRESH_TOKEN": "klip-rt",
+              "IG_KLIP_USER_ID": "99001", "IG_KLIP_TOKEN": "klip-tok"}
+
+    def ayar(otomatik_gizli, instagram):
+        h = {"x": False, "reddit": False, "instagram": False, "instagram_reel": instagram, "youtube": True}
+        return {"en_eski_gun": 3, "calisma_basina_en_fazla": 1,
+                "gunluk_en_fazla": {"x": 2, "reddit": 2, "instagram": 2, "instagram_reel": 2, "youtube": 2},
+                "x_baglanti": "gonderide", "instagram_api_surumu": "v27.0", "hesaplar": {d: dict(h) for d in sy.DILLER},
+                "youtube": {"gizlilik": "public"}, "reddit_topluluk": {},
+                "turler": {"haber": True, "klip": True, "derleme": True},
+                "klip": {"gunluk_en_fazla": {"instagram_reel": 2, "youtube": 2}, "derleme_gunluk_en_fazla": 1,
+                         "instagram": instagram, "youtube": True, "youtube_kategori": "20", "otomatik_gizli": otomatik_gizli,
+                         "gizli_gunluk_en_fazla": 4, "juri_min_puan": 4}}
+
+    adimlar = []
+    with tempfile.TemporaryDirectory() as g:
+        kok = pathlib.Path(g)
+
+        def temiz(s):
+            return json.loads(json.dumps(s, default=str, ensure_ascii=False).replace(json.dumps(str(kok))[1:-1], "<KOK>"))
+
+        def durum(d):
+            kayit, klip = d / "gonderilenler.json", d / "data" / "klipler.json"
+            ham = klip.read_bytes() if klip.exists() else b""
+            return {"kayit": json.loads(kayit.read_text(encoding="utf-8")) if kayit.exists() else None,
+                    "klipler_ozet": hashlib.sha256(ham).hexdigest(), "klipler_ham": ham.decode("utf-8"),
+                    "dosyalar": sorted(str(p.relative_to(d)).replace("\\", "/") for p in d.rglob("*") if p.is_file())}
+
+        def kur(ad, ogeler, kayit=None):
+            d = kok / ad
+            (d / "data").mkdir(parents=True)
+            ks.kaydet(f.manifest(ogeler), d / "data" / "klipler.json")
+            if kayit is not None:
+                (d / "gonderilenler.json").write_text(json.dumps(kayit), encoding="utf-8")
+            return d
+
+        def kos(ad, d, a, ag=None, dry=False, **ek):
+            ag, satirlar, gizli = ag or _Ag(), [], []
+            try:
+                s = list(sy.calistir(a, [], kayit_yolu=d / "gonderilenler.json", manifest_yolu=d / "videolar.json", tum=sirlar,
+                                     ag=ag, dry_run=dry, bugun=simdi.date(), simdi=simdi, cikti=lambda *x: satirlar.append(x),
+                                     klip_yolu=d / "data" / "klipler.json", gizli_yuklenen=gizli, **ek))
+            except Exception as e:  # noqa: BLE001 - istisna turu oracle'in parcasi
+                s = {"hata": type(e).__name__, "mesaj": str(e)}
+            adimlar.append([ad, temiz({"sonuc": s, "cikti": satirlar, "gizli": [x.get("id") for x in gizli], "cagrilar": ag.cagrilar,
+                                       "govdeler": ag.govdeler, "indirilen": ag.indirilen, **durum(d)})])
+
+        d = kur("oto", f.temel_ogeler())
+        kos("kuru", d, ayar(True, True), dry=True)
+        kos("otomatik", d, ayar(True, True))
+        kos("otomatik-yine", d, ayar(True, True))
+        kos("zamanlanmis-bos", d, ayar(True, True), klip_yalniz=set())
+        d = kur("elle", f.temel_ogeler())
+        kos("elle-k2", d, ayar(True, False), klip_yalniz={"k2"})
+        kos("elle-k2-yine", d, ayar(True, False), klip_yalniz={"k2"})
+        kos("elle-k4", d, ayar(True, False), klip_yalniz={"k4"})
+        kos("elle-kurtarma", d, ayar(True, False), klip_yalniz={"k-kurtarma"})
+        kos("acik-otomasyon", kur("acik", f.temel_ogeler()), ayar(False, True))
+        niyet = {"k2|klip|youtube|short": {"id": "k2", "dil": "klip", "hesap": "klip", "platform": "youtube", "bicim": "short",
+                                           "durum": "niyet", "sosyal_tur": "klip", "niyet_zamani": "2026-12-19T08:00:00+00:00",
+                                           "oturum": "https://upload.example/eski", "boyut": 16}}
+        kos("yarim-surmekte", kur("yarim1", f.temel_ogeler(), niyet), ayar(True, False), klip_yalniz=set())
+        kos("yarim-bitti", kur("yarim2", f.temel_ogeler(), niyet), ayar(True, False),
+            ag=_Ag((200, {}, json.dumps({"id": "YT9"}))), klip_yalniz=set())
+        kos("yarim-yok", kur("yarim3", f.temel_ogeler(), niyet), ayar(True, False), ag=_Ag((404, {}, "")), klip_yalniz=set())
+        d = kur("bag", f.temel_ogeler())
+        for alan, url in (("youtube", "https://www.youtube.com/shorts/A"), ("youtube", "https://www.youtube.com/shorts/A"),
+                          ("instagram", "https://www.instagram.com/reel/B/"), ("youtube", "http://duz"), ("x", "https://x.com/1")):
+            try:
+                s = sy.video_baglanti_yaz(d / "videolar.json", d / "data" / "klipler.json", "klip", "k2", "klip", alan, url)
+            except Exception as e:  # noqa: BLE001
+                s = {"hata": type(e).__name__, "mesaj": str(e)}
+            adimlar.append([f"baglanti {alan} {url}", temiz({"sonuc": s, **durum(d)})])
+        s = sy.video_baglanti_yaz(d / "videolar.json", d / "data" / "klipler.json", "klip", "yok", "klip", "youtube", "https://y/1")
+        adimlar.append(["baglanti yok-oge", temiz({"sonuc": s, **durum(d)})])
+    return {"adimlar": adimlar}
+
+
 sonuc = {"okuyucu": okuyucu()}
 os.environ.pop("BUYUK_MODEL_KOMIXI", None)
-sonuc.update({"defter": defter(), "gunluk_ozet": gunluk()})
+sonuc.update({"defter": defter(), "gunluk_ozet": gunluk(), "sosyal_yayinla": sosyal()})
 metin = json.dumps(sonuc, ensure_ascii=False, indent=1, sort_keys=True)
 makine = json.dumps(MAKINE, ensure_ascii=False)
 CIKTI.write_text(metin.replace(makine, '"<MAKINE>"') + "\n", encoding="utf-8")

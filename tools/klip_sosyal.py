@@ -51,8 +51,14 @@ def bos_manifest() -> dict:
 
 
 def yukle(yol: pathlib.Path | None = None) -> dict:
-    """Manifesti okur. Yok, bozuk ya da şeması yanlışsa boş manifest döner (paylaşım klipsiz sürer)."""
+    """Manifesti okur. Yok, bozuk ya da şeması yanlışsa boş manifest döner (paylaşım klipsiz sürer).
+
+    Büyük modda okuma katıdır: bozuk dosya `ManifestBozuk` verir, boş manifest sayılmaz (v4 X1).
+    """
     yol = yol or MANIFEST_YOLU
+    b_ayar = buyuk_ayar()
+    if b_ayar is not None and _buyuk_mod(b_ayar):
+        return yukle_siki(yol)
     try:
         ham = json.loads(pathlib.Path(yol).read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -64,8 +70,25 @@ def yukle(yol: pathlib.Path | None = None) -> dict:
     return ham
 
 
+def yukle_siki(yol: pathlib.Path | None = None) -> dict:
+    """Katı okuma, üretici modül yüklemeden (T-Y3): dosya yoksa boş manifest, gerisi `ManifestBozuk`."""
+    import klip_kanit_oku as _kanit
+    try:
+        ham = pathlib.Path(yol or MANIFEST_YOLU).read_bytes()
+    except FileNotFoundError:
+        return bos_manifest()
+    except OSError as h:
+        raise _kanit.ManifestBozuk(f"klipler.json okunamadı: {type(h).__name__}") from None
+    return _kanit.manifest_coz(ham)
+
+
 def kaydet(manifest: dict, yol: pathlib.Path | None = None) -> None:
+    """Büyük modda tek yazma yolu kilitli, rev denetimli tam yazımdır; bayat kopya `ManifestDegisti` verir."""
     yol = pathlib.Path(yol or MANIFEST_YOLU)
+    b_ayar = buyuk_ayar()
+    if b_ayar is not None and _buyuk_mod(b_ayar):
+        import klip_manifest
+        return klip_manifest.tam_yaz(manifest, yol)
     yol.parent.mkdir(parents=True, exist_ok=True)
     gecici = yol.with_name(yol.name + ".tmp")
     gecici.write_text(e_json(manifest), encoding="utf-8")
@@ -476,6 +499,10 @@ def adaylar(manifest: dict, ayar: dict | None = None) -> list[dict]:
 
 def baglanti_yaz(yol: pathlib.Path, oge_id: str, alan: str, url: str) -> bool:
     """Yayın sonrası youtube/instagram bağlantısını manifeste yazar; başka alana dokunmaz. Kayıt yoksa False."""
+    b_ayar = buyuk_ayar()
+    if b_ayar is not None and _buyuk_mod(b_ayar):
+        import klip_manifest
+        return klip_manifest.baglanti_yaz(yol, oge_id, alan, url)
     if alan not in ("youtube", "instagram") or not str(url).startswith("https://"):
         return False
     try:
@@ -488,3 +515,9 @@ def baglanti_yaz(yol: pathlib.Path, oge_id: str, alan: str, url: str) -> bool:
     oge[alan] = url
     pathlib.Path(yol).write_text(e_json(ham), encoding="utf-8")
     return True
+
+
+def sahipsiz_yaz(yol: pathlib.Path, oge_id: str, kayit: dict) -> bool:
+    """Hiçbir onaya bağlanamayan yüklenmiş videoyu kayda not eder (yalnız büyük hat çağırır; kilit + rev)."""
+    import klip_manifest
+    return klip_manifest.sahipsiz_yaz(yol, oge_id, kayit)

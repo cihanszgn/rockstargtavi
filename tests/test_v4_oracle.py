@@ -68,3 +68,16 @@ def test_oracle_diskteki_ham_defteri_ve_eski_imzayi_kapsar():
     assert eski["onay_gecerli"] is True and eski["yayinda_gecerli"] is True
     assert eski["kalite_gecerli"] is False and eski["bul"] is None
     assert "k-eski-imza" not in [a["id"] for a in beklenen["okuyucu"]["adaylar"]]
+
+
+def test_giris_noktasi_sosyal_yayinla_taban_ile_ayni(tmp_path):
+    """B8: `sosyal_yayinla` klip yollari (aday, gonderim, baglanti yazimi, yarim oturum) anahtar kapaliyken tabanla ayni."""
+    beklenen = json.loads(BEKLENEN.read_text(encoding="utf-8"))["sosyal_yayinla"]
+    adlar = [ad for ad, _ in beklenen["adimlar"]]
+    for gerekli in ("kuru", "otomatik", "elle-k2", "yarim-surmekte", "yarim-bitti", "yarim-yok", "baglanti yok-oge"):
+        assert gerekli in adlar, gerekli
+    adim = dict((ad, s) for ad, s in beklenen["adimlar"])
+    assert [g["status"]["privacyStatus"] for g in adim["elle-k2"]["govdeler"]] == ["public"]      # kucuk mod: elle komut acik
+    assert any(c[0] == "PUT" and c[3] and c[3].startswith("bytes 10-") for c in adim["yarim-surmekte"]["cagrilar"])  # surdurur
+    assert '"rev"' not in adim["otomatik"]["klipler_ham"]                                          # kapali modda rev yok
+    assert _uret(tmp_path)["sosyal_yayinla"] == beklenen
