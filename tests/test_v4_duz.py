@@ -404,3 +404,83 @@ class B07BaglantiNesli(x._Gonderici):
                 test.klip_yaz({"k4": test._yeniden_onayla(json.loads(json.dumps(o)))})
         s = km.geri_bagla(self.klip, "k4", "youtube", self.YENI, Depo(), niyet=ko.niyet_kimligi(o))
         self.assertEqual((s.durum, s.neden, self.k4().get("youtube")), (x.bs.Durum.GECICI, "nesil_degisti", None))
+
+
+import os  # noqa: E402
+import threading  # noqa: E402
+
+
+@unittest.skipUnless(os.name == "nt", "Windows dosya paylaşım kilidi")
+class B08ManifestYazmaTekrar(x._Taban):
+    """Windows: başka süreç klipler.json'u okurken os.replace PermissionError verir; yazım sınırlı tekrar eder, sonra kapalı kalır."""
+
+    def setUp(self):
+        super().setUp()
+        self.yaz({"k4": x.f.oge4()})
+        self.ilk = self.yol.read_bytes()
+
+    def _tut(self, sn):
+        kulp = open(self.yol, "rb")
+        self.addCleanup(kulp.close)
+        if sn is not None:
+            t = threading.Timer(sn, kulp.close)
+            t.start()
+            self.addCleanup(t.cancel)
+        return kulp
+
+    def test_okuyucu_birakinca_yazim_tamamlanir(self):
+        self._tut(0.2)
+        s = km.guncelle("k4", lambda o: ({**o, "b08": 1}, True), yol=self.yol)
+        self.assertEqual((s, self.disk()["rev"], self.disk()["ogeler"]["k4"].get("b08")), (True, 6, 1))
+
+    def test_tekrar_suresi_dolunca_dosya_degismez_gecici_kalmaz(self):
+        self._tut(None)
+        with mock.patch.object(bm_depo, "YAZMA_TEKRAR_SN", 0.05), self.assertRaises(PermissionError):
+            km.guncelle("k4", lambda o: ({**o, "b08": 1}, True), yol=self.yol)
+        self.assertEqual((self.yol.read_bytes(), sorted(p.name for p in self.yol.parent.glob("*.tmp"))), (self.ilk, []))
+
+
+@unittest.skipUnless(os.name == "nt", "Windows dosya paylaşım kilidi")
+class B08BekleyenBaglantiSahipsiz(x._Gonderici):
+    """B08/O3: bağlantı ya da sahipsiz notu yazılamazsa adres kayıtta bekler; sonraki çalışma yeniden yüklemeden bir kez yazar."""
+
+    def _tutarak(self, fn):
+        with mock.patch.object(bm_depo, "YAZMA_TEKRAR_SN", 0.05), self.klip.open("rb"):
+            return fn()
+
+    def test_baglanti_yazilamazsa_sonraki_calisma_yeniden_yuklemeden_baglar(self):
+        self.klip_yaz({"k4": self.oge()})
+        ag = OturumAg()
+        ilk = self._tutarak(lambda: self.kos(ag))
+        self.assertEqual((ilk[0], self.kayitlar()[K]["durum"], self.k4().get("youtube")), (0, "niyet", None))
+        sonraki = self.kos(ag)
+        self.assertEqual((sonraki[:2], self.k4().get("youtube"), self.kayitlar()[K]["durum"], dict(ag.oturumlar)),
+                         ((0, []), "https://www.youtube.com/shorts/YT-yeni1", "tamam", {"https://upload.example/yeni1": len(x.BAYT)}))
+        self.assertEqual((self.kos(ag)[:2], len(ag.oturumlar)), ((0, []), 1))
+
+    def test_sahipsiz_notu_yazilamazsa_sonraki_calisma_bir_kez_yazar(self):
+        self.klip_yaz({"k4": self.oge()})
+        self.niyet_yaz(self.oge())
+        self.geri_cek()
+        ag = OturumAg()
+        ag.sorgu_yaniti[ESKI] = (200, {}, json.dumps({"id": "YT9"}))
+        self._tutarak(lambda: self.kos(ag))
+        self.assertEqual((self.kayitlar()[K]["durum"], self.k4().get("buyuk", {}).get("sahipsiz_video") or []), ("sahipsiz", []))
+        self.kos(ag)
+        self.kos(ag)
+        self.assertEqual(([s["url"] for s in self.k4()["buyuk"]["sahipsiz_video"]], dict(ag.oturumlar)),
+                         (["https://www.youtube.com/shorts/YT9"], {}))
+
+    def test_yazimlar_arasinda_olum_sonrasi_yeniden_yukleme_yok_bir_kez_baglanir(self):
+        for ad, hedef in (("baglanti_oncesi", (km, "baglanti_yaz")), ("kayit_oncesi", (x.sy, "_tamamla"))):
+            with self.subTest(ad):
+                self.klip_yaz({"k4": self.oge()})
+                if self.kayit.exists():
+                    self.kayit.unlink()
+                ag = OturumAg()
+                with mock.patch.object(*hedef, side_effect=OSError("süreç öldü")), self.assertRaises(OSError):
+                    self.kos(ag)
+                ag.sorgu_yaniti["https://upload.example/yeni1"] = (200, {}, json.dumps({"id": "YT-yeni1"}))
+                self.assertEqual((self.kos(ag)[:2], self.kos(ag)[:2]), ((0, []), (0, [])))
+                self.assertEqual((self.k4().get("youtube"), self.kayitlar()[K]["durum"], dict(ag.oturumlar)),
+                                 ("https://www.youtube.com/shorts/YT-yeni1", "tamam", {"https://upload.example/yeni1": len(x.BAYT)}))

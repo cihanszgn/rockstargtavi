@@ -697,16 +697,23 @@ def _buyuk_bagla(klip_yolu, rec: dict, url: str, simdi: datetime):
     """v4 B07: bağlantı yalnız niyetteki onay kimliği kayıtta duruyorsa, aynı kilit içinde yazılır. Dönüş (bağlandı, uyarı):
     (True, None) bağlandı; (False, metin) yükleme sahipsiz kaldı; (False, None) yazılamadı, kayıt açık kalır, sonraki tur sorgular."""
     if km.baglanti_yaz(klip_yolu, rec["id"], "youtube", url, niyet={a: rec.get(a) for a in ko.niyet_kimligi({})}):
+        rec.pop("bekleyen_url", None)
         return True, None
     e = buyuk_eylem(klip_yolu, rec["id"], rec, {"durum": "tamam", "url": url})
-    return False, (_sahipsiz(klip_yolu, rec, e, simdi) if e.tur == "SAHIPSIZ" else None)
+    if e.tur == "SAHIPSIZ":
+        rec.pop("bekleyen_url", None)
+        return False, _sahipsiz(klip_yolu, rec, e, simdi)
+    rec["bekleyen_url"] = url   # B08: yükleme bitti; sonraki tur oturumu sorgulamadan, yeniden yüklemeden bu adresi bağlar
+    return False, None
 
 
 def _sahipsiz(klip_yolu, rec: dict, eylem, simdi: datetime) -> str:
     """Yüklenmiş ama hiçbir geçerli onaya bağlanamayan video: bağlantı yazılmaz, kayda ve manifeste not düşülür."""
     rec.update(durum="sahipsiz", url=eylem.url, **{"not": eylem.neden})
-    ks.sahipsiz_yaz(klip_yolu, rec["id"], {"url": eylem.url, "onay_nesil": rec.get("onay_nesil"),
-                                           "medya_sha256": rec.get("medya_sha256"), "zaman": simdi.isoformat(timespec="seconds")})
+    rec["sahipsiz_kaydi"] = {"url": eylem.url, "onay_nesil": rec.get("onay_nesil"),
+                             "medya_sha256": rec.get("medya_sha256"), "zaman": simdi.isoformat(timespec="seconds")}
+    if ks.sahipsiz_yaz(klip_yolu, rec["id"], rec["sahipsiz_kaydi"]):
+        rec.pop("sahipsiz_kaydi")   # B08: yazılamazsa kayıtta kalır, uzlastir yazılana dek yeniden dener
     return f"{rec['id']}: yüklenen video sahipsiz kaldı ({eylem.neden}); bağlanmadı, YouTube Studio'dan silin: {eylem.url}"
 
 
@@ -1178,6 +1185,10 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
     mesajlar = []
     buyuk = _buyuk_durum()
     for k, rec in list(kayit.items()):
+        if rec.get("durum") == "sahipsiz" and isinstance(rec.get("sahipsiz_kaydi"), dict) and klip_yolu is not None:
+            if ks.sahipsiz_yaz(klip_yolu, rec["id"], rec["sahipsiz_kaydi"]):
+                rec.pop("sahipsiz_kaydi")
+                kaydet()
         if rec.get("durum") != "niyet":
             continue
         platform, bicim, dil = rec.get("platform"), rec.get("bicim"), rec.get("dil")
@@ -1185,7 +1196,8 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
             continue  # v4 B01: anahtar belirsiz; yarım klip oturumuna ne bayt gider ne sorgu yapılır
         if buyuk and platform == "youtube" and rec.get("sosyal_tur") == "klip":
             # v4 X5: yarım oturuma asla bayt gönderilmez; karar okuyucunundur (bırak / bağla / sahipsiz / bekle).
-            durum, s = _yt_oturum(ag, rec)
+            bekleyen = rec.get("bekleyen_url")   # B08: yüklemesi bitmiş, bağlantısı yazılamamış; oturum yeniden sorgulanmaz
+            durum, s = ({"durum": "tamam", "url": bekleyen}, None) if isinstance(bekleyen, str) else _yt_oturum(ag, rec)
             e = buyuk_eylem(klip_yolu, rec.get("id"), rec, durum)
             if e.tur == "BIRAK":
                 rec.update(durum="birakildi", **{"not": e.neden})

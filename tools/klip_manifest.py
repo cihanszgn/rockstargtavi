@@ -77,7 +77,7 @@ def _yaz(yol: pathlib.Path, manifest: dict) -> None:
             f.write(veri)
             f.flush()
             os.fsync(f.fileno())
-        os.replace(gecici, yol)
+        bm_depo.degistir(gecici, yol)   # B08: eşzamanlı okuyucuya karşı sınırlı tekrar
     except BaseException:
         try:
             os.unlink(gecici)

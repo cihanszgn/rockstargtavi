@@ -87,6 +87,18 @@ def kodla(veri) -> bytes:
     return json.dumps(veri, ensure_ascii=False, indent=2, allow_nan=False).encode("utf-8")
 
 
+def degistir(tmp, yol, son=None) -> None:
+    """os.replace; Windows'ta okuyan başka süreç varken PermissionError'da YAZMA_TEKRAR_SN'ye dek tekrar eder, sonra hatayı geçirir."""
+    son = time.monotonic() + YAZMA_TEKRAR_SN if son is None else son
+    while True:
+        try:
+            return os.replace(tmp, yol)
+        except PermissionError:
+            if time.monotonic() >= son:
+                raise
+            time.sleep(0.002 + random.random() * 0.008)
+
+
 def yaz_atomik(yol, veri) -> bytes:
     """Sözlüğü atomik yazar; diske giden baytları döndürür. Hata halinde hedef dosya değişmez, geçici dosya kalmaz."""
     ham = kodla(veri)
@@ -99,14 +111,8 @@ def yaz_atomik(yol, veri) -> bytes:
             f.write(ham)
             f.flush()
             os.fsync(f.fileno())
-        while True:
-            try:
-                os.replace(tmp, yol)
-                return ham
-            except PermissionError:
-                if time.monotonic() >= son:
-                    raise
-                time.sleep(0.002 + random.random() * 0.008)
+        degistir(tmp, yol, son)
+        return ham
     except BaseException:
         with contextlib.suppress(OSError):
             tmp.unlink(missing_ok=True)
