@@ -6,6 +6,7 @@ Beklenen değerler plandan (TASARIM-v4 §2 L1–L10, §3.4, §4.2, §5.1) gelir,
 import contextlib
 import datetime
 import hashlib
+import io
 import json
 import os
 import pathlib
@@ -1096,6 +1097,63 @@ class TL11cIlkTanik(Temel):
         self.assertNotIn(bs.IZ_AD, self.kur()["yazilacak"])
         self.assertEqual(iz.read_bytes(), eski)
         self.assertEqual(self._kapali(), "depo_uyusmuyor")
+
+
+class KuruSinifRaporu(Temel):
+    """§5.2 / adım 12: `bm_goc kur --kuru` düğme açılmadan önce her klibin başlayacağı sınıfı sayar; hiçbir şey yazmaz."""
+
+    OGELER = {
+        "geri-cekilen": {"tur": "klip", "otomatik_red": True},
+        "geri-cekilen-yayinda": {"tur": "klip", "otomatik_red": True, "youtube": "https://youtu.be/a"},
+        "yayinda": {"tur": "klip", "youtube": "https://youtu.be/b", "onay": {"zaman": "z"}},
+        "elle-1": {"tur": "klip", "onay": {"zaman": "z"}},
+        "elle-2": {"tur": "klip", "onay": {"zaman": "z"}, "yayinda": {"mp4": "x"}},
+        "oto": {"tur": "klip", "otomatik": True, "onay": {"zaman": "z", "otomatik": True}},
+        "muhurlu": {"tur": "klip", "onay": {"zaman": "z", "muhur": "m" * 64, "nesil": 1}},
+        "eski-ret": {"tur": "klip", "otomatik": True, "otomatik_red": {"neden": "juri", "gecici": False}},
+        "kurtarma": {"tur": "klip", "elle_kurtarma": {"zaman": "z"}},
+        "derleme": {"tur": "derleme", "onay": {"zaman": "z"}},
+        "bozuk": "metin",
+    }
+    BEKLENEN = {"DEGERLENDIR (elle onay: karar olumluysa yeniden onay ister)": 2,
+                "DEGERLENDIR (eski karar ya da kararsız)": 2,
+                "DEGERLENDIR (otomatik onay)": 1,
+                "MUHURLU ONAY (çalışırken HAZIR / ONAY_GEREK / SURESI_DOLDU)": 1,
+                "SAHIP_GERI_CEKTI": 2, "YAYINDA": 1, "sayılmayan (klip değil ya da bozuk kayıt)": 2}
+
+    def manifest(self, ogeler):
+        yol = self.vd.parent / "klipler.json"
+        yol.write_text(json.dumps({"surum": 1, "taban": "https://ornek.test/klip/", "rev": 3, "ogeler": ogeler}, ensure_ascii=False), encoding="utf-8")
+        return yol
+
+    def test_her_klibin_baslayacagi_sinif_sayilir(self):
+        self.assertEqual(bg.sinif_raporu(self.OGELER), self.BEKLENEN)
+        self.assertEqual(bg.sinif_raporu(None), {})
+
+    def test_kuru_calistirma_sinif_raporunu_ekler_ve_hicbir_sey_yazmaz(self):
+        yol = self.manifest(self.OGELER)
+        once = (yol.read_bytes(), sorted(p.name for p in self.vd.parent.rglob("*")))
+        rapor = self.kur(kuru=True, manifest=yol)
+        self.assertEqual(rapor.get("siniflar"), self.BEKLENEN)
+        self.assertEqual((yol.read_bytes(), sorted(p.name for p in self.vd.parent.rglob("*"))), once)
+
+    def test_okunamayan_manifest_soylenir_gecis_raporu_yine_verilir(self):
+        yol = self.manifest({})
+        yol.write_text("{bozuk", encoding="utf-8")
+        rapor = self.kur(kuru=True, manifest=yol)
+        self.assertEqual((rapor.get("siniflar"), rapor["kuru"]), ({"hata": "manifest_okunamadi"}, True))
+        self.assertEqual(self.kur(kuru=True, manifest=yol.with_name("yok.json")).get("siniflar"), {})
+
+    def test_gercek_gecis_manifesti_okumaz(self):
+        self.assertNotIn("siniflar", self.kur(manifest=self.manifest(self.OGELER)))
+
+    def test_komut_satiri_kuru_rapora_siniflari_katar(self):
+        yol = self.manifest(self.OGELER)
+        cikti = io.StringIO()
+        with mock.patch.object(bm, "veri_dizini", return_value=self.vd), mock.patch.object(bg, "_onkosul", lambda vd: None), \
+                mock.patch.dict(os.environ, {"KLIP_MANIFEST": str(yol)}), contextlib.redirect_stdout(cikti):
+            kod = bg.main(["kur", "--kuru"])
+        self.assertEqual((kod, json.loads(cikti.getvalue()).get("siniflar")), (0, self.BEKLENEN))
 
 
 if __name__ == "__main__":

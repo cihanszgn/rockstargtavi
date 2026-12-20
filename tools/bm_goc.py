@@ -169,13 +169,48 @@ def _ilk_defter_gecerli(ham_L, ham_M: bytes, makine: str, kimlik: str) -> bool:
     return v["nesil"] == 1 and v["onceki_ozet"] == bd.ozet_al(ham_M)
 
 
-def kur(veri_dizin, *, simdi=None, kuru=False, denetim=True) -> dict:
+def sinif_raporu(ogeler) -> dict:
+    """§5.2: düğme açıldığında manifestteki her klibin başlayacağı sınıf (sayı). Yalnız verilen sözlüğe bakar."""
+    say: dict = {}
+    for e in (ogeler.values() if isinstance(ogeler, dict) else ()):
+        onay = e.get("onay") if isinstance(e, dict) else None
+        if not isinstance(e, dict) or e.get("tur") != "klip":
+            s = "sayılmayan (klip değil ya da bozuk kayıt)"
+        elif e.get("otomatik_red") is True:
+            s = "SAHIP_GERI_CEKTI"
+        elif e.get("youtube"):
+            s = "YAYINDA"
+        elif not isinstance(onay, dict):
+            s = "DEGERLENDIR (eski karar ya da kararsız)"
+        elif onay.get("muhur"):
+            s = "MUHURLU ONAY (çalışırken HAZIR / ONAY_GEREK / SURESI_DOLDU)"
+        elif onay.get("otomatik") is True:
+            s = "DEGERLENDIR (otomatik onay)"
+        else:
+            s = "DEGERLENDIR (elle onay: karar olumluysa yeniden onay ister)"
+        say[s] = say.get(s, 0) + 1
+    return dict(sorted(say.items()))
+
+
+def manifest_siniflari(yol) -> dict:
+    """Kuru çalıştırmanın sınıf raporu: manifesti katı okur, yazmaz; okunamıyorsa bunu söyler."""
+    import klip_manifest
+    try:
+        return sinif_raporu(klip_manifest.oku(yol).get("ogeler"))
+    except bm_depo.DepoBozuk:
+        return {"hata": "manifest_okunamadi"}
+
+
+def kur(veri_dizin, *, simdi=None, kuru=False, denetim=True, manifest=None) -> dict:
     """Tek seferlik geçiş. `kuru`: kilit almaz, yazmaz, yalnız ne yazılacağını bildirir. Yinelenebilir."""
     vd = pathlib.Path(veri_dizin)
     if denetim:
         _onkosul(vd)
     if kuru:
-        return _deneme_tanigi(vd, _kur(vd, simdi, True), True)
+        rapor = _deneme_tanigi(vd, _kur(vd, simdi, True), True)
+        if manifest is not None:
+            rapor["siniflar"] = manifest_siniflari(manifest)
+        return rapor
     b = bd._bm()
     try:
         with b._dosya_kilidi(vd / ESKI_KILIT_AD), bd._kilitli(vd):   # eski yazıcılar da dışarıda kalır
@@ -289,7 +324,11 @@ def main(argv=None) -> int:
         return 2
     try:
         vd = bd._bm().veri_dizini(None)
-        rapor = kur(vd, kuru="--kuru" in argv) if argv[0] == "kur" else geri(vd)
+        if argv[0] == "kur":
+            import klip_sosyal
+            rapor = kur(vd, kuru="--kuru" in argv, manifest=os.environ.get("KLIP_MANIFEST") or klip_sosyal.MANIFEST_YOLU)
+        else:
+            rapor = geri(vd)
     except GocReddi as e:
         print(f"REDDEDİLDİ: {e}")
         return 1
