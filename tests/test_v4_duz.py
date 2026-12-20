@@ -1089,3 +1089,114 @@ class AE06ManifestYazimOlumu(C02TutulanTutamac):
                 self.assertEqual(self.durum()[:2], (rev, sayac))           # sıkı okuma geçer
                 self.assertEqual(self.artir(), "ok")                       # kilit ölümle bırakıldı
                 self.assertEqual(self.durum()[:2], (rev + 1, sayac + 1))
+
+
+# ----------------------------------------------------------------------------------------- A/E-10 (heyet-1)
+import defter_gonder as dg  # noqa: E402
+import subprocess as _sp  # noqa: E402
+import copy  # noqa: E402
+
+
+class AE10DefterNesil(unittest.TestCase):
+    """Üretimdeki geri-bağlama taşıyıcısı (iş akışı commit'i + defter_gonder.gonder) gerçek yerel git ile: CI bağlantıyı
+    yazarken bilgisayar aynı kaydı yeniden onaylarsa eski neslin bağlantısı yeni onaya metin birleştirmesiyle yapışmamalı
+    (O2/X2); başka kayıttaki eşzamanlı değişiklik korunur, zorlamasız itilir, rev tekdüze artar."""
+    URL = "https://www.youtube.com/shorts/YT-gen1"
+
+    def g(self, d, *a):
+        return _sp.run(["git", "-C", str(d), *a], capture_output=True, text=True, encoding="utf-8", check=True).stdout.strip()
+
+    def setUp(self):
+        self.tmp = pathlib.Path(__import__("tempfile").mkdtemp(prefix="ae10-"))
+        self.addCleanup(lambda t=self.tmp: __import__("shutil").rmtree(t, ignore_errors=True))
+        for ad, deger in (("BEKLEMELER", (0, 0, 0, 0, 0)), ("_hata_notu", lambda m: self.notlar.append(m))):
+            p = mock.patch.object(dg, ad, deger); p.start(); self.addCleanup(p.stop)
+        p = mock.patch.object(dg.time, "sleep", lambda s: None); p.start(); self.addCleanup(p.stop)
+        self.notlar = []
+
+    def kur(self, ayar):
+        o = self.tmp / "origin.git"
+        _sp.run(["git", "init", "-q", "--bare", "-b", "main", str(o)], check=True)
+        pc = self.tmp / "pc"
+        _sp.run(["git", "init", "-q", "-b", "main", str(pc)], check=True)
+        for d in (pc,):
+            for k, v in (("core.autocrlf", "false"), ("user.name", "p"), ("user.email", "p@x"), ("commit.gpgsign", "false")):
+                self.g(d, "config", k, v)
+        (pc / "data").mkdir(); (pc / "sosyal").mkdir()
+        m = ks.bos_manifest(); m["ogeler"] = {"k4": fx_.oge4(), "diger": fx_.kucuk_oge(kimlik="diger")}; m["rev"] = 1
+        (pc / "data/klipler.json").write_bytes(ks.e_json(m).encode())
+        (pc / "sosyal/gonderilenler.json").write_text("{}\n", encoding="utf-8")
+        if ayar is not None:
+            (pc / "sosyal/ayarlar.json").write_text(ayar, encoding="utf-8")
+        self.g(pc, "add", "-A"); self.g(pc, "commit", "-qm", "taban")
+        self.g(pc, "remote", "add", "origin", str(o)); self.g(pc, "push", "-q", "origin", "main")
+        ci = self.tmp / "ci"
+        _sp.run(["git", "clone", "-q", str(o), str(ci)], check=True, capture_output=True)
+        for k, v in (("core.autocrlf", "false"), ("user.name", "c"), ("user.email", "c@x"), ("commit.gpgsign", "false")):
+            self.g(ci, "config", k, v)
+        # CI: üretim yazıcısıyla nesil 1'e bağlar, iş akışı gibi yalnız bu dosyaları ekleyip commitler
+        self.assertTrue(km.baglanti_yaz(ci / "data/klipler.json", "k4", "youtube", self.URL, niyet=ko.niyet_kimligi(fx_.oge4())))
+        (ci / "sosyal/gonderilenler.json").write_text(json.dumps({"yt|k4": {"durum": "tamam", "url": self.URL, "id": "k4"}}) + "\n")
+        self.g(ci, "add", "sosyal/gonderilenler.json", "data/klipler.json"); self.g(ci, "commit", "-qm", "sosyal: gönderi kaydı")
+        return o, pc, ci
+
+    def pc_degis(self, pc, oge_id, fn):
+        km.guncelle(oge_id, fn, yol=pc / "data/klipler.json")
+        self.g(pc, "add", "data/klipler.json"); self.g(pc, "commit", "-qm", "pc"); self.g(pc, "push", "-q", "origin", "main")
+        return self.g(pc, "rev-parse", "HEAD")
+
+    def ana(self, o):
+        return json.loads(self.g(o, "show", "main:data/klipler.json"))
+
+    @staticmethod
+    def yeniden_onay(e):
+        e = copy.deepcopy(e); e["onay"]["nesil"] = 2; e["metin"] = {**(e.get("metin") or {}), "baslik": "Yeni"}
+        return e, True
+
+    def test_yeniden_onayda_eski_nesil_baglantisi_yapismaz(self):
+        o, pc, ci = self.kur('{"buyuk_model": {"komixi_etkin": true}}\n')
+        self.pc_degis(pc, "k4", self.yeniden_onay)
+        self.assertEqual(dg.gonder(ci, "t1"), 0)
+        k4 = self.ana(o)["ogeler"]["k4"]
+        self.assertEqual(k4["onay"]["nesil"], 2)
+        self.assertIsNone(k4.get("youtube"))                                   # gen-1 adresi gen-2 onayına yapışmadı
+        self.assertIn(self.URL, [s.get("url") for s in k4["buyuk"]["sahipsiz_video"]])   # yüklenen video kaybolmadı
+        self.assertEqual(self.ana(o)["rev"], 3)                                 # 1 → pc 2 → yeniden uygulama 3
+        self.assertEqual(json.loads(self.g(o, "show", "main:sosyal/gonderilenler.json"))["yt|k4"]["durum"], "tamam")
+        self.assertTrue(any("onay nesli" in n and self.URL in n for n in self.notlar), self.notlar)
+
+    def test_baska_kayit_degisirse_ikisi_de_korunur_zorlamasiz(self):
+        o, pc, ci = self.kur('{"buyuk_model": {"komixi_etkin": true}}\n')
+        pc_bas = self.pc_degis(pc, "diger", lambda e: ({**e, "sure": 41.0}, True))
+        self.assertEqual(dg.gonder(ci, "t1"), 0)
+        son = self.ana(o)
+        self.assertEqual(son["ogeler"]["k4"]["youtube"], self.URL)
+        self.assertEqual(son["ogeler"]["k4"]["buyuk"]["baglanti_nesil"], 1)
+        self.assertEqual(son["ogeler"]["diger"]["sure"], 41.0)
+        self.assertEqual(son["rev"], 3)
+        _sp.run(["git", "-C", str(o), "merge-base", "--is-ancestor", pc_bas, "main"], check=True)   # zorlamasız
+        self.assertEqual(self.g(o, "for-each-ref", "refs/heads/sosyal-defter-bekleyen/"), "")
+
+    def test_ayar_okunamazsa_guvenli_yol(self):
+        o, pc, ci = self.kur('{"buyuk_model": {"komixi_etkin": "evet"}}\n')   # belirsiz anahtar
+        self.pc_degis(pc, "k4", self.yeniden_onay)
+        self.assertEqual(dg.gonder(ci, "t1"), 0)
+        self.assertIsNone(self.ana(o)["ogeler"]["k4"].get("youtube"))
+
+    def test_anahtar_kapaliyken_eski_tasiyici_aynen(self):
+        o, pc, ci = self.kur('{"buyuk_model": {"komixi_etkin": false}}\n')
+        self.pc_degis(pc, "diger", lambda e: ({**e, "sure": 41.0}, True))
+        with mock.patch.object(dg, "_ana_dala_gonder", wraps=dg._ana_dala_gonder) as eski:
+            self.assertEqual(dg.gonder(ci, "t1"), 0)
+        eski.assert_called_once_with(ci)
+        self.assertEqual(self.ana(o)["ogeler"]["k4"]["youtube"], self.URL)
+
+    def test_defter_cakisinca_yedek_dal_baglantiyi_tasir(self):
+        o, pc, ci = self.kur('{"buyuk_model": {"komixi_etkin": true}}\n')
+        (pc / "sosyal/gonderilenler.json").write_text('{"baska": {"durum": "tamam"}}\n', encoding="utf-8")
+        self.g(pc, "commit", "-qam", "pc defter"); self.g(pc, "push", "-q", "origin", "main")
+        self.assertEqual(dg.gonder(ci, "t1"), 1)                               # metin çakışması: yedek dal
+        dal = self.g(o, "for-each-ref", "--format=%(refname:short)", "refs/heads/sosyal-defter-bekleyen/")
+        self.assertTrue(dal)
+        yedek = json.loads(self.g(o, "show", f"{dal}:data/klipler.json"))
+        self.assertEqual(yedek["ogeler"]["k4"]["youtube"], self.URL)

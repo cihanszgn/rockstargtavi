@@ -356,11 +356,11 @@ def _tek_anahtar(ciftler: list) -> dict:
     return veri
 
 
-def buyuk_ayar() -> dict | None:
+def buyuk_ayar(yol=None) -> dict | None:
     """İşlenmiş `sosyal/ayarlar.json`. Dosya yoksa {} (anahtar kapalı). Okunamıyor, çözülemiyor, çift anahtarlı ya da
     anahtar mantıksal değer değilse None: klip yayınlanmaz, derleme etkilenmez. Geçerli `false` bugünkü davranıştır."""
     try:
-        ham = BUYUK_AYAR_YOLU.read_text(encoding="utf-8")
+        ham = pathlib.Path(yol or BUYUK_AYAR_YOLU).read_text(encoding="utf-8")
     except FileNotFoundError:
         return {}
     except (OSError, ValueError):
