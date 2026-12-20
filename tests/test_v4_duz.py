@@ -818,3 +818,75 @@ class AE01CanliSaat(unittest.TestCase):
             return bs_.Sonuc.gecici("yapay")
         kbh_._asama(k, "asama", is_, ("neon",))
         self.assertEqual(goren, {"gonderim": self.T + 60, "cagir": self.T + 60})
+
+
+# ------------------------------------------------------------------ heyet-1 A/E-04: kök ya da ata kavşağı
+import subprocess as _subprocess  # noqa: E402
+import time as _time  # noqa: E402
+
+import bm_anlik as ba_  # noqa: E402
+
+
+@unittest.skipUnless(_os.name == "nt", "mklink /J Windows'a özgü")
+class AE04KokKavsagi(unittest.TestCase):
+    D = "a" * 64
+
+    def setUp(self):
+        self.p = pathlib.Path(_tempfile.mkdtemp(prefix="v4ae04-"))
+        self.addCleanup(self.temizle_tmp)
+
+    def temizle_tmp(self):
+        for j in sorted(self.p.rglob("*"), key=lambda x: -len(x.parts)):
+            if j.is_junction():
+                _os.rmdir(j)                              # kavşak kaldırılır, hedefine dokunulmaz
+        __import__("shutil").rmtree(self.p, ignore_errors=True)
+
+    def kavsak(self, bag, hedef):
+        r = _subprocess.run(["cmd", "/c", "mklink", "/J", str(bag), str(hedef)], capture_output=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def asil(self, dizin):
+        (dizin / "aa").mkdir(parents=True)
+        f = dizin / "aa" / f"{self.D}.mp4"
+        f.write_bytes(b"asil kaynak")
+        z = f.with_suffix(".iz")
+        z.write_bytes(b"")
+        eski = _time.time() - 40 * 86400
+        _os.utime(z, (eski, eski))
+        return f
+
+    def test_kok_kavsagi_alimi_ve_temizligi_reddeder(self):
+        f = self.asil(self.p / "kaynak")
+        kok = self.p / "depo"
+        self.kavsak(kok, self.p / "kaynak")
+        self.assertFalse(ba_._kok_uygun(kok))
+        r = ba_.temizle(set(), simdi=_time.time(), kok=kok)
+        self.assertEqual((r["atlandi"], r["silinen"], f.exists()), (True, [], True))
+        g = self.p / "girdi.mp4"
+        g.write_bytes(b"canli")
+        self.assertIsNot(ba_.al(g, kok=kok, simdi=_time.time()).durum, bs_.Durum.TAMAM)
+        self.assertEqual(sorted(x.name for x in (self.p / "kaynak").iterdir()), ["aa"])
+
+    def test_ata_kavsagi_temizligi_reddeder(self):
+        f = self.asil(self.p / "gercek" / "depo")
+        self.kavsak(self.p / "bag", self.p / "gercek")
+        kok = self.p / "bag" / "depo"
+        self.assertFalse(ba_._kok_uygun(kok))
+        r = ba_.temizle(set(), simdi=_time.time(), kok=kok)
+        self.assertEqual((r["atlandi"], r["silinen"], f.exists()), (True, [], True))
+
+    def test_tarama_sonrasi_kavsaga_donen_alt_dizinde_silmez(self):
+        asil = self.asil(self.p / "kaynak")
+        kok = self.p / "depo"
+        self.asil(kok)
+        gercek_tara = ba_._tara
+
+        def tara_sonra_degistir(k):
+            sonuc = gercek_tara(k)
+            (kok / "aa").rename(kok / "aa-eski")            # silme sınırından önce alt dizin kavşakla değişir
+            self.kavsak(kok / "aa", self.p / "kaynak" / "aa")
+            return sonuc
+        with mock.patch.object(ba_, "_tara", tara_sonra_degistir):
+            r = ba_.temizle(set(), simdi=_time.time(), kok=kok)
+        self.assertTrue(asil.exists())
+        self.assertEqual(r["silinen"], [])

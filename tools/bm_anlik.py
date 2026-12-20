@@ -15,6 +15,7 @@ Bütün dosya açılışları `_ac` üzerinden yapılır (yarış düzeneği bu 
 from __future__ import annotations
 
 import contextlib
+import errno
 import hashlib
 import os
 import pathlib
@@ -264,12 +265,29 @@ def _birim_var(kok) -> bool:
     return pathlib.Path(pathlib.Path(os.path.abspath(str(kok))).anchor).exists()
 
 
+def _yonlu(yol) -> bool:
+    """heyet-1 A/E-04: yol ya da atalarından biri bağlantı/kavşak (reparse) ise depo dışına yönlenebilir.
+    Var olmayan parça yönlendiremez (sonradan gerçek dizin olarak açılır); okunamayan parça yönlü sayılır."""
+    k = pathlib.Path(os.path.abspath(str(yol)))
+    for p in (k, *k.parents):
+        try:
+            st = os.lstat(p)
+        except FileNotFoundError:
+            continue
+        except OSError:
+            return True
+        if stat.S_ISLNK(st.st_mode) or getattr(st, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            return True
+    return False
+
+
 def _kok_uygun(kok) -> bool:
-    """Kök ayarlı birimde durur (yedek birim yok, A1) ve depo ağacının içinde ya da üstünde değildir."""
+    """Kök ayarlı birimde durur (yedek birim yok, A1), depo ağacının içinde ya da üstünde değildir ve kendisi ya da
+    atası bağlantı/kavşak değildir (A/E-04)."""
     if not _birim_var(kok):
         return False
     k, d = pathlib.Path(os.path.abspath(str(kok))), DEPO_AGACI
-    return k != d and d not in k.parents and k not in d.parents
+    return k != d and d not in k.parents and k not in d.parents and not _yonlu(k)
 
 
 def _tur(dizin: str, ad: str):
@@ -337,6 +355,8 @@ def temizle(referanslar, *, simdi, kok=None) -> dict:
     esik = an - _sinirlar()[2]
     try:
         with bm_depo.kilit(pathlib.Path(_uzun(kok / KILIT_AD)), KILIT_BEKLE_SN):
+            if not _kok_uygun(kok):                                  # A/E-04: kilit altında yeniden
+                return atla("anlik_depo_yok")
             dosyalar, toplam, rapor["atlanan_bag"] = _tara(kok)
             girdiler = {o for t, o, _, _ in dosyalar if t == "girdi"}
             for tur, ozet, ad, boyut in dosyalar:
@@ -352,6 +372,8 @@ def temizle(referanslar, *, simdi, kok=None) -> dict:
                         _iz_tazele(yol, an)
                     if os.stat(_uzun(saat)).st_mtime >= esik:       # silmeden hemen önce yeniden okunur
                         continue
+                    if _yonlu(yol.parent):                           # A/E-04: silme sınırında yeniden
+                        raise OSError(errno.ELOOP, "yonlu_dizin", ad)
                     if tur == "girdi":
                         os.chmod(_uzun(yol), stat.S_IWRITE | stat.S_IREAD)
                     try:
