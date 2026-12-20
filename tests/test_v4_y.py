@@ -135,6 +135,16 @@ def _ad_ozetsiz(o):
     return o
 
 
+def _baska_1080(o):
+    """Ad ve özet kendi içinde tutarlı, ama 1080p dosyası onaylanan medya değil (M-26)."""
+    y, baska = o["yayinda"], f.h("baska-1080")
+    yeni = y["mp4_1080"].replace(f.D[:32], baska[:32])
+    assert yeni != y["mp4_1080"]
+    y["dosyalar"] = {yeni: baska, **{a: v for a, v in y["dosyalar"].items() if a != y["mp4_1080"]}}
+    y["mp4_1080"] = yeni
+    return o
+
+
 def _degistir(yol, deger, muhurle=False):
     def uygula(o):
         hedef = o
@@ -185,6 +195,7 @@ KONTROLLER = {
     "dosyalar adi fazla": (lambda: _dosya_fazla(f.oge4()), "yayinda"),
     "dosyalar ozeti uyusmaz": (lambda: _dosya_uyusmaz(f.oge4()), "yayinda"),
     "ad ozeti tasimiyor": (lambda: _ad_ozetsiz(f.oge4()), "yayinda"),
+    "1080p onaylanan medya degil": (lambda: _baska_1080(f.oge4()), "yayinda"),
     "yanlis onay_nesil": (lambda: _degistir(("yayinda", "onay_nesil"), 2)(f.oge4()), "yayinda"),
     "muhur tutmuyor": (lambda: _degistir(("onay", "muhur"), f.h("baska-muhur"))(f.oge4()), "muhur"),
     "muhur sonrasi metin degisti": (lambda: _degistir(("metin", "baslik"), "Baska baslik | Eray")(f.oge4()), "muhur"),

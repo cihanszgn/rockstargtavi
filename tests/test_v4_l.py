@@ -437,6 +437,16 @@ class TL6GeceYarisi(Temel):
                 self.assertFalse(self.izin("neon", "voice", simdi=gec))
                 self.assertEqual(self.ham(), once, "dünün saatiyle gelen istek yeni günün defterini değiştirdi")
 
+    def test_dunun_iadesi_bugunun_kesinlesmis_harcamasindan_dusmez(self):
+        self.saat[0] = self.GECE - 10
+        self.kur()
+        dun = bd.ayir("neon", "komixi", veri_dizin=self.vd, ayar=AYAR)
+        self.saat[0] = self.GECE + 10
+        self.assertTrue(bd.kapat(bd.ayir("neon", "komixi", veri_dizin=self.vd, ayar=AYAR)))   # bugün: 1, gönderildi
+        once = self.ham()
+        self.assertIs(bd.iade(dun), False)          # açık kimlik bugünün defterinde yok; şema da bu kez yakalamaz
+        self.assertEqual(self.ham(), once, "dünün iadesi bugünün kesinleşmiş harcamasını geri verdi")
+
     def test_gece_yarisini_gecen_iade_yeni_gunden_dusmez(self):
         self.saat[0] = self.GECE - 10
         self.kur()

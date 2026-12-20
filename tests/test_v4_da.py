@@ -614,6 +614,15 @@ class DAc8Kanit(unittest.TestCase):
         kolaj = {"tur": "kolaj", "sha256": fx.h("v4-kolaj"), "ebeveyn_sha256": fx.D, "donusum": "kolaj_3x3", "donusum_surumu": 1}
         self.assertEqual(_okuyucu(_koltuk_teslimi(fx.oge4(), "astra", kolaj)), (True, ""))
 
+    def test_asama_kaydinin_kaniti_koltugun_teslimi_degilse_gecmez(self):
+        kolaj = {"tur": "kolaj", "sha256": fx.h("v4-kolaj"), "ebeveyn_sha256": fx.D, "donusum": "kolaj_3x3", "donusum_surumu": 1}
+        o = _koltuk_teslimi(fx.oge4(), "astra", kolaj)                         # koltuk kolajı gördü
+        a = _asama(o, "juri_astra")
+        a["kanit"] = fx.teslim()                                              # aşama kaydı başka (geçerli) bir kanıt beyan ediyor
+        a["girdi"] = fx.girdi("juri_astra", [fx.D, kolaj["sha256"], fx.R, fx.teslim()["sha256"]])
+        a["anahtar"] = fx.anahtar("juri_astra", a["girdi"])
+        self.assertEqual(_okuyucu(y.yeniden(o)), (False, "asama_anahtari"))
+
     def test_celiski_ve_neon_kaynak_bagi_denetimi_surer(self):
         ayni_vekil = {**fx.teslim(), "ebeveyn_sha256": fx.D}                  # P hem R'den hem D'den türemiş olamaz
         self.assertFalse(_okuyucu(_koltuk_teslimi(fx.oge4(), "astra", ayni_vekil)).gecerli)
