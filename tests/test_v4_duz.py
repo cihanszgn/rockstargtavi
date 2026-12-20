@@ -493,3 +493,30 @@ class B08BekleyenBaglantiSahipsiz(x._Gonderici):
                 self.assertEqual((self.kos(ag)[:2], self.kos(ag)[:2]), ((0, []), (0, [])))
                 self.assertEqual((self.k4().get("youtube"), self.kayitlar()[K]["durum"], dict(ag.oturumlar)),
                                  ("https://www.youtube.com/shorts/YT-yeni1", "tamam", {"https://upload.example/yeni1": len(x.BAYT)}))
+
+
+class B09TekGonderici(x._Gonderici):
+    """X5: indirme sürerken başlayan ikinci gönderici aynı onayı yeniden yüklemez; sahiplik taze kayıtta, kilit altında alınır."""
+
+    def test_ic_ice_ikinci_gonderici_tek_yukleme(self):
+        self.klip_yaz({"k4": self.oge()})
+        ag, ag2, ic = OturumAg(), OturumAg(), []
+        gercek = ag.indir
+
+        def indir(*a, **kw):
+            if not ic:
+                ic.append(self.kos(ag2)[:2])
+            return gercek(*a, **kw)
+        ag.indir = indir
+        dis = self.kos(ag)[:2]
+        govdeler = sum(len(g.oturumlar) for g in (ag, ag2))
+        self.assertEqual((govdeler, sorted([ic[0][0], dis[0]]), self.kayitlar()[K]["durum"], self.k4().get("youtube")),
+                         (1, [0, 1], "tamam", "https://www.youtube.com/shorts/YT-yeni1"))
+        self.assertEqual((self.kos(OturumAg())[:2], self.kayitlar()[K]["durum"]), ((0, []), "tamam"))
+
+    def test_kayit_kilidi_alinamazsa_gonderilmez(self):
+        self.klip_yaz({"k4": self.oge()})
+        ag = OturumAg()
+        with bm_depo.kilit(bm_depo.kilit_yolu(self.kayit), 1), mock.patch.object(x.sy, "SAHIPLIK_BEKLE_SN", 0.05, create=True):
+            self.assertEqual(self.kos(ag)[0], 0)
+        self.assertEqual((dict(ag.oturumlar), self.kayit.exists() and K in self.kayitlar()), ({}, False))

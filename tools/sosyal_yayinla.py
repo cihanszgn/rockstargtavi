@@ -62,6 +62,7 @@ import sosyal_etiket as se  # noqa: E402
 import klip_sosyal as ks  # noqa: E402
 import klip_kanit_oku as ko  # noqa: E402
 import klip_manifest as km  # noqa: E402
+import bm_depo  # noqa: E402
 import panel_komut  # noqa: E402
 from oyun_adi import takma_adlar  # noqa: E402
 from panel_icerik import haberler as elle_haberler  # noqa: E402
@@ -705,6 +706,29 @@ def _buyuk_bagla(klip_yolu, rec: dict, url: str, simdi: datetime):
         return False, _sahipsiz(klip_yolu, rec, e, simdi)
     rec["bekleyen_url"] = url   # B08: yükleme bitti; sonraki tur oturumu sorgulamadan, yeniden yüklemeden bu adresi bağlar
     return False, None
+
+
+SAHIPLIK_BEKLE_SN = 5.0
+
+
+def _sahiplen(kayit_yolu: pathlib.Path, kayit: dict, anahtarlar, rec: dict) -> bool:
+    """v4 B09: büyük hat niyeti kayıt kilidi altında, diskteki taze kayda karşı alınır (karşılaştır-yaz): karar verilen
+    kayıt diskte değişmişse başka gönderici onayı almıştır, onun kaydı benimsenir ve gönderilmez; kilit ya da okuma sorunu
+    da gönderimi durdurur (kapalı kalır)."""
+    try:
+        with bm_depo.kilit(bm_depo.kilit_yolu(kayit_yolu), SAHIPLIK_BEKLE_SN):
+            taze = json.loads(kayit_yolu.read_text(encoding="utf-8")) if kayit_yolu.exists() else {}
+            if not isinstance(taze, dict):
+                return False
+            alinmis = [a for a in anahtarlar if taze.get(a) != kayit.get(a)]
+            if alinmis:
+                kayit.update({a: taze[a] for a in alinmis if a in taze})
+                return False
+            kayit[anahtarlar[0]] = rec
+            kayit_yaz(kayit_yolu, kayit)
+            return True
+    except (bm_depo.KilitAlinamadi, OSError, ValueError):
+        return False
 
 
 def _sahipsiz(klip_yolu, rec: dict, eylem, simdi: datetime) -> str:
@@ -1684,6 +1708,8 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                    "durum": "niyet", "sosyal_tur": tur, "niyet_zamani": simdi.isoformat(timespec="seconds")}
             if niyet is not None:
                 rec.update(niyet)
+                if not _sahiplen(kayit_yolu, kayit, [k, anahtar(x, KLIP_ICERIK_DILI, platform, bicim)], rec):
+                    continue   # B09: aynı onayı başka gönderici aldı (ya da kayıt kilitli/okunamadı); yan etki yok
             elif gizli_aday:
                 rec["gizli"] = True
             kayit[k] = rec
