@@ -260,9 +260,18 @@ def _buyuk_tasiyici(depo) -> bool:
     return b is None or ks._buyuk_mod(b)
 
 
+def _etiketli_baglanti(k, e, alan, url):
+    import klip_kanit_oku as ko
+    tag = e["buyuk"]["baglanti_nesil"]
+    niyet = ko.niyet_kimligi(e)
+    if type(tag) is not int or type(niyet["onay_nesil"]) is not int or tag != niyet["onay_nesil"]:
+        return ("sahipsiz", k, {"url": url, "alan": alan, "onay_nesil": tag, "zaman": _zaman()},
+                f"{k}: bağlantı nesli onayla uyuşmuyor, sahipsiz: {url}")
+    return ("bagla", k, alan, url, niyet)
+
+
 def _klip_degisiklikleri(taban, bizim) -> list:
     """Bu kopyanın manifeste yazdıkları: bağlantılar (nesil etiketliyse niyetiyle) ve yeni sahipsiz video notları."""
-    import klip_kanit_oku as ko
     t_og = (taban or {}).get("ogeler") if isinstance(taban, dict) else {}
     t_og = t_og if isinstance(t_og, dict) else {}
     out = []
@@ -273,7 +282,8 @@ def _klip_degisiklikleri(taban, bizim) -> list:
         b = e.get("buyuk") if isinstance(e.get("buyuk"), dict) else {}
         for alan in ("youtube", "instagram"):
             if e.get(alan) and e.get(alan) != t.get(alan):
-                out.append(("bagla", k, alan, e[alan], ko.niyet_kimligi(e) if b.get("baglanti_nesil") is not None else None))
+                out.append(_etiketli_baglanti(k, e, alan, e[alan]) if "baglanti_nesil" in b
+                           else ("bagla", k, alan, e[alan], None))
         tb = t.get("buyuk") if isinstance(t.get("buyuk"), dict) else {}
         eski = [s.get("url") for s in tb.get("sahipsiz_video") or [] if isinstance(s, dict)]
         out += [("sahipsiz", k, s) for s in b.get("sahipsiz_video") or [] if isinstance(s, dict) and s.get("url") not in eski]
@@ -321,7 +331,6 @@ def _yedek_degisiklikleri(ana, yedek) -> list:
     """F3-01: yedek dalın ana dala göre farkı geçmişe bakmadan çıkar (CI tek commit derinlikli klonla çalışır).
     Ana dalın bir yerde zaten tuttuğu adres yeniden uygulanmaz (F3-04: tekrar rapor yok); nesil etiketi olmayan eski
     bağlantı yalnız kayıtta bağlantı yokken ve onay aynıyken bağlanır, değilse sahipsiz not olur (eski yedek, Opus F2)."""
-    import klip_kanit_oku as ko
     a_og = ana["ogeler"]
     out = []
     for k, e in yedek["ogeler"].items():
@@ -338,8 +347,8 @@ def _yedek_degisiklikleri(ana, yedek) -> list:
             url = e.get(alan)
             if not url or url in bilinen:
                 continue
-            if b.get("baglanti_nesil") is not None:
-                out.append(("bagla", k, alan, url, ko.niyet_kimligi(e)))
+            if "baglanti_nesil" in b:
+                out.append(_etiketli_baglanti(k, e, alan, url))
             elif not m.get(alan) and m.get("onay") == e.get("onay"):
                 out.append(("bagla", k, alan, url, None))
             else:

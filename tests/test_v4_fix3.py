@@ -31,6 +31,19 @@ class Reconcile(z.AE10DefterNesil):
     def backup(self, ci, name="r1"):
         self.g(ci, "push", "-q", "origin", "HEAD:refs/heads/" + dg.YEDEK_ON + name)   # what gonder() does on failure
 
+    def test_mismatched_backup_tag_is_retained_only_as_an_orphan(self):
+        o, pc, ci = self.kur(ON)
+        m = km.oku(ci / dg.KLIP)
+        m["ogeler"]["k4"]["buyuk"]["baglanti_nesil"] = 7
+        km.tam_yaz(m, ci / dg.KLIP)
+        self.g(ci, "commit", "-qam", "wrong generation")
+        self.backup(ci)
+        self.assertEqual(dg.uzlas(pc), 0, self.notlar)
+        e = self.ana(o)["ogeler"]["k4"]
+        self.assertFalse(e.get("youtube"))
+        self.assertEqual(e["buyuk"]["sahipsiz_video"][0]["url"], self.URL)
+        self.assertEqual(e["buyuk"]["sahipsiz_video"][0]["onay_nesil"], 7)
+
     def test_deleted_clip_does_not_block_immutable_backup_replay(self):
         o, pc, ci = self.kur(ON)
         self.g(ci, "push", "-q", "origin", "main")
