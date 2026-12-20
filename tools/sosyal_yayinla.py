@@ -717,17 +717,18 @@ def _sahiplen(kayit_yolu: pathlib.Path, kayit: dict, anahtarlar, rec: dict) -> b
     da gönderimi durdurur (kapalı kalır)."""
     try:
         with bm_depo.kilit(bm_depo.kilit_yolu(kayit_yolu), SAHIPLIK_BEKLE_SN):
-            taze = json.loads(kayit_yolu.read_text(encoding="utf-8")) if kayit_yolu.exists() else {}
-            if not isinstance(taze, dict):
+            try:
+                taze = json.loads(kayit_yolu.read_text(encoding="utf-8")) if kayit_yolu.exists() else {}
+            except (OSError, ValueError):
                 return False
-            alinmis = [a for a in anahtarlar if taze.get(a) != kayit.get(a)]
+            alinmis = [a for a in anahtarlar if not isinstance(taze, dict) or taze.get(a) != kayit.get(a)]
             if alinmis:
-                kayit.update({a: taze[a] for a in alinmis if a in taze})
+                kayit.update({a: taze[a] for a in alinmis if isinstance(taze, dict) and a in taze})
                 return False
             kayit[anahtarlar[0]] = rec
-            kayit_yaz(kayit_yolu, kayit)
+            kayit_yaz(kayit_yolu, kayit)   # yazılamazsa hata yükselir: oturum açılmaz (eski davranış)
             return True
-    except (bm_depo.KilitAlinamadi, OSError, ValueError):
+    except bm_depo.KilitAlinamadi:
         return False
 
 
