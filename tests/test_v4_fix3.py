@@ -31,6 +31,23 @@ class Reconcile(z.AE10DefterNesil):
     def backup(self, ci, name="r1"):
         self.g(ci, "push", "-q", "origin", "HEAD:refs/heads/" + dg.YEDEK_ON + name)   # what gonder() does on failure
 
+    def test_deleted_clip_does_not_block_immutable_backup_replay(self):
+        o, pc, ci = self.kur(ON)
+        self.g(ci, "push", "-q", "origin", "main")
+        self.backup(ci)
+        self.g(pc, "pull", "-q", "origin", "main")
+        m = km.oku(pc / dg.KLIP)
+        del m["ogeler"]["k4"]
+        km.tam_yaz(m, pc / dg.KLIP)
+        self.g(pc, "commit", "-qam", "remove")
+        self.g(pc, "push", "-q", "origin", "main")
+        head = self.g(o, "rev-parse", "main")
+        for i in range(2):
+            self.assertEqual(dg.uzlas(self.clone(o, f"run{i}", 1)), 0, self.notlar)
+            self.assertEqual(self.g(o, "rev-parse", "main"), head)
+            self.assertNotIn("k4", self.ana(o)["ogeler"])
+            self.assertIn(self.URL, self.g(o, "show", "main:" + dg.DEFTER))
+
     def _shallow(self, ayar):
         o, pc, ci = self.kur(ayar)
         self.backup(ci)

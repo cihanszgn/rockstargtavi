@@ -327,6 +327,10 @@ def _yedek_degisiklikleri(ana, yedek) -> list:
     for k, e in yedek["ogeler"].items():
         if not isinstance(e, dict):
             continue
+        # An immutable backup is a whole snapshot, not an instruction to recreate deleted clips.
+        # The independent ledger merge below still retains receipts, and the backup ref stays intact.
+        if k not in a_og:
+            continue
         m = a_og.get(k) if isinstance(a_og.get(k), dict) else {}
         bilinen = _bilinen(m)
         b = e.get("buyuk") if isinstance(e.get("buyuk"), dict) else {}
