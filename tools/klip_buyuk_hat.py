@@ -679,6 +679,9 @@ def onay_kaydi(o, yeni, ozet, *, elle, ort: Ortam | None = None, manifest=None) 
         k = {a: v for a, v in e.items() if a in KORUNAN}
         k.update(copy.deepcopy(yeni))
         k["buyuk"] = {**(e.get("buyuk") if isinstance(e.get("buyuk"), dict) else {}), "onay_nesil": nesil}
+        eski = [{"alan": a, "url": k.pop(a), "nesil": k["buyuk"].get("baglanti_nesil")} for a in ("youtube", "instagram") if k.get(a)]
+        if eski:   # B07/O2: önceki neslin bağlantısı yeni onaya geçmez, yalnız geçmişte kalır
+            k["buyuk"]["eski_baglanti"] = list(k["buyuk"].get("eski_baglanti") or []) + eski
         k["hesap"] = ko.HESAP
         k["kalite"] = {**{a: v for a, v in u.kalite.items() if a != "baglanti"}, "onay_ozeti": ozet}
         if u.kalite.get("baglanti"):

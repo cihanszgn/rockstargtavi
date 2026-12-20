@@ -640,8 +640,9 @@ class OnayVeYukleme(_Uretim):
         s = self.onayla(elle=True)
         self.assertIs(s.durum, bs.Durum.TAMAM, s.neden)
         e = self.disk()
-        self.assertEqual((e["onay"]["nesil"], e["youtube"], e["baglanti"], "otomatik_red" in e),
-                         (2, "https://youtu.be/x", {"ham_sha256": "r" * 64}, False))   # nesil geri sarmaz
+        self.assertEqual((e["onay"]["nesil"], e.get("youtube"), e["buyuk"]["eski_baglanti"], e["baglanti"], "otomatik_red" in e),
+                         (2, None, [{"alan": "youtube", "url": "https://youtu.be/x", "nesil": None}],
+                          {"ham_sha256": "r" * 64}, False))   # nesil geri sarmaz; eski nesil bağlantısı yalnız geçmişte (B07/O2)
         self.assertEqual(e["onay"]["muhur"], ko.onay_muhru(e))
 
     def test_her_yeni_onay_yeni_nesildir(self):

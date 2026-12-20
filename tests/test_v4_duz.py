@@ -311,3 +311,96 @@ class B06GovdeNiyetAyniSurum(x._Gonderici):
         self.assertEqual((ag.govdeler, ag.oturumlar), ([], {}))
         self.assertNotIn(K, self.kayitlar())
         self._ikinci_tur_yeni_baslikla()
+
+
+class B07BaglantiNesli(x._Gonderici):
+    """X2/O2: eski nesil bağlantısı yeni onayın taze yüklemesini engellemez; bağlantı yalnız niyetteki nesle, kilit içinde yazılır."""
+    YENI, ESKI_URL = "https://www.youtube.com/shorts/YT-yeni1", "https://www.youtube.com/shorts/OLD"
+
+    def _yeniden_onayla(self, o):
+        x.yeniden_onay(o)
+        o["yayinda"]["onay_nesil"] = o["onay"]["nesil"]
+        return o
+
+    def _arada_yeniden_onay(self):
+        gercek = km.baglanti_yaz
+
+        def arada(*a, **kw):
+            self.klip_yaz({"k4": self._yeniden_onayla(self.k4())})
+            return gercek(*a, **kw)
+        return mock.patch.object(km, "baglanti_yaz", arada)
+
+    def _sahipsiz_kaldi(self):
+        e = self.k4()
+        self.assertEqual((e.get("youtube"), e["onay"]["nesil"], self.kayitlar()[K]["durum"]), (None, 2, "sahipsiz"))
+        self.assertEqual([(s["url"], s["onay_nesil"]) for s in e["buyuk"]["sahipsiz_video"]],
+                         [(self.kayitlar()[K]["url"], 1)])
+
+    def test_eski_nesil_baglantisi_yeni_onayin_taze_gizli_yuklemesini_engellemez(self):
+        o = self.oge()
+        o["youtube"] = self.ESKI_URL
+        self.klip_yaz({"k4": self._yeniden_onayla(o)})
+        ag = OturumAg()
+        self.assertEqual(self.kos(ag)[0], 1)
+        self.assertEqual((len(ag.govdeler), ag.gizlilikler()), (1, ["private"]))
+        e = self.k4()
+        self.assertEqual((e["youtube"], e["buyuk"]["baglanti_nesil"], e["buyuk"]["eski_baglanti"]),
+                         (self.YENI, 2, [{"alan": "youtube", "url": self.ESKI_URL, "nesil": None}]))
+
+    def test_yuklenmis_klip_geri_cekilip_ayni_baytla_yeniden_onaylaninca_taze_yuklenir(self):
+        self.klip_yaz({"k4": self.oge()})
+        ag = OturumAg()
+        self.assertEqual(self.kos(ag)[0], 1)
+        ilk = self.k4()["youtube"]
+        self.klip_yaz({"k4": self._yeniden_onayla(self.k4())})
+        self.assertEqual((self.kos(ag)[0], ag.gizlilikler(), self.k4()["youtube"] != ilk), (1, ["private", "private"], True))
+        e, r = self.k4(), self.kayitlar()[K]
+        self.assertEqual((r["onay_nesil"], r["durum"], e["youtube"] == r["url"], e["buyuk"]["baglanti_nesil"]), (2, "tamam", True, 2))
+        self.assertEqual(e["buyuk"]["eski_baglanti"], [{"alan": "youtube", "url": ilk, "nesil": 1}])
+        self.assertEqual(self.kos(OturumAg())[0], 0)
+
+    def test_ayni_nesle_ait_bagli_klip_yeniden_yuklenmez(self):
+        for ad, nesil, etiket in (("etiketli", 2, True), ("etiketsiz ilk nesil", 1, False)):
+            with self.subTest(ad):
+                o = self.oge()
+                if nesil == 2:
+                    self._yeniden_onayla(o)
+                o["youtube"] = self.ESKI_URL
+                if etiket:
+                    o["buyuk"] = {**(o.get("buyuk") or {}), "baglanti_nesil": nesil}
+                self.klip_yaz({"k4": o})
+                ag = OturumAg()
+                self.assertEqual((self.kos(ag)[0], ag.govdeler, ag.indirilenler), (0, [], []))
+
+    def test_baglanti_aninda_yeniden_onay_eski_yuklemeyi_yeni_nesle_baglamaz(self):
+        self.klip_yaz({"k4": self.oge()})
+        with self._arada_yeniden_onay():
+            self.kos(OturumAg())
+        self._sahipsiz_kaldi()
+
+    def test_uzlastirmada_baglanti_aninda_yeniden_onay_baglamaz(self):
+        self.klip_yaz({"k4": self.oge()})
+        self.niyet_yaz(self.oge())
+        ag = OturumAg()
+        ag.sorgu_yaniti[ESKI] = (200, {}, json.dumps({"id": "YT9"}))
+        with self._arada_yeniden_onay():
+            self.kos(ag, klip_yalniz=set())
+        self._sahipsiz_kaldi()
+        self.assertEqual((ag.oturumlar, ag.govdeler), ({}, []))
+
+    def test_itme_reddinden_sonra_tazelenen_yeni_nesle_eski_baglanti_yazilmaz(self):
+        o = self.oge()
+        self.klip_yaz({"k4": o})
+        test = self
+
+        class Depo:
+            itme = 0
+
+            def it(self):
+                self.itme += 1
+                return self.itme > 1
+
+            def cek(self):   # uzaktaki taze dosya: başka makinede yeniden onaylanmış, bizim yerel bağlantımız yok
+                test.klip_yaz({"k4": test._yeniden_onayla(json.loads(json.dumps(o)))})
+        s = km.geri_bagla(self.klip, "k4", "youtube", self.YENI, Depo(), niyet=ko.niyet_kimligi(o))
+        self.assertEqual((s.durum, s.neden, self.k4().get("youtube")), (x.bs.Durum.GECICI, "nesil_degisti", None))

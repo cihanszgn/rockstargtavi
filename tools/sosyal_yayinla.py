@@ -61,6 +61,7 @@ import sosyal_kuyruk as sk  # noqa: E402
 import sosyal_etiket as se  # noqa: E402
 import klip_sosyal as ks  # noqa: E402
 import klip_kanit_oku as ko  # noqa: E402
+import klip_manifest as km  # noqa: E402
 import panel_komut  # noqa: E402
 from oyun_adi import takma_adlar  # noqa: E402
 from panel_icerik import haberler as elle_haberler  # noqa: E402
@@ -685,6 +686,22 @@ def _aday_onayli(klip_yolu, x: dict, niyet: dict) -> bool:
         return False
 
 
+def _bagli(manifest: dict, oge_id: str, niyet: dict) -> bool:
+    """v4 B07: kayıttaki YouTube bağlantısı bu onay nesline mi ait? Etiketsiz (eski) bağlantı yalnız ilk nesilde sayılır."""
+    oge = (manifest.get("ogeler") or {}).get(oge_id) or {}
+    n = (oge.get("buyuk") if isinstance(oge.get("buyuk"), dict) else {}).get("baglanti_nesil")
+    return bool(oge.get("youtube")) and (n == niyet["onay_nesil"] if n is not None else niyet["onay_nesil"] == 1)
+
+
+def _buyuk_bagla(klip_yolu, rec: dict, url: str, simdi: datetime):
+    """v4 B07: bağlantı yalnız niyetteki onay kimliği kayıtta duruyorsa, aynı kilit içinde yazılır. Dönüş (bağlandı, uyarı):
+    (True, None) bağlandı; (False, metin) yükleme sahipsiz kaldı; (False, None) yazılamadı, kayıt açık kalır, sonraki tur sorgular."""
+    if km.baglanti_yaz(klip_yolu, rec["id"], "youtube", url, niyet={a: rec.get(a) for a in ko.niyet_kimligi({})}):
+        return True, None
+    e = buyuk_eylem(klip_yolu, rec["id"], rec, {"durum": "tamam", "url": url})
+    return False, (_sahipsiz(klip_yolu, rec, e, simdi) if e.tur == "SAHIPSIZ" else None)
+
+
 def _sahipsiz(klip_yolu, rec: dict, eylem, simdi: datetime) -> str:
     """Yüklenmiş ama hiçbir geçerli onaya bağlanamayan video: bağlantı yazılmaz, kayda ve manifeste not düşülür."""
     rec.update(durum="sahipsiz", url=eylem.url, **{"not": eylem.neden})
@@ -1174,9 +1191,12 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
                 rec.update(durum="birakildi", **{"not": e.neden})
                 kaydet()
             elif e.tur == "BAGLA":
-                _tamamla(rec, {"kimlik": (s or {}).get("kimlik"), "url": e.url}, simdi)
+                bagli, uyari = _buyuk_bagla(klip_yolu, rec, e.url, simdi)
+                if bagli:
+                    _tamamla(rec, {"kimlik": (s or {}).get("kimlik"), "url": e.url}, simdi)
+                elif uyari:
+                    mesajlar.append(uyari)
                 kaydet()
-                video_baglanti_yaz(manifest_yolu, klip_yolu, "klip", rec["id"], dil, "youtube", e.url)
             elif e.tur == "SAHIPSIZ":
                 mesajlar.append(_sahipsiz(klip_yolu, rec, e, simdi))
                 kaydet()
@@ -1603,7 +1623,8 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
             elif k in kayit or anahtar(x, KLIP_ICERIK_DILI, platform, bicim) in kayit:
                 continue  # eskiden CTRL+A GAME hesabına gitmişse yeniden paylaşılmaz
             video = ks.bul(klip_manifest, x["id"])
-            if not video or video.get("instagram" if bicim == "reel" else "youtube"):
+            if not video or (_bagli(klip_manifest, x["id"], niyet) if niyet is not None
+                             else video.get("instagram" if bicim == "reel" else "youtube")):
                 continue
             if (video.get("hesap") or KLIP_HESABI) != KLIP_HESABI:
                 continue  # manifest başka bir hesap yazıyorsa klip hesabına gönderilmez (yalnız "klip" ya da boş)
@@ -1689,9 +1710,14 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                 if e.tur != "BAGLA":
                     hatalar.append(f"{ad}/{KLIP_HESABI} {x['id']}: yükleme bitti ama bağlanamadı ({e.neden}); sonraki çalışmada sorgulanır")
                     continue
+                bagli, uyari = _buyuk_bagla(klip_yolu, rec, e.url, simdi)
+                if not bagli:
+                    kaydet()
+                    hatalar.append(f"{ad}/{KLIP_HESABI} " + (uyari or f"{x['id']}: yükleme bitti, bağlantı yazılamadı; sonraki çalışmada sorgulanır"))
+                    continue
             _tamamla(rec, sonuc, simdi)
             kaydet()
-            if sonuc.get("url"):
+            if sonuc.get("url") and niyet is None:
                 video_baglanti_yaz(manifest_yolu, klip_yolu, tur, x["id"], d, "instagram" if bicim == "reel" else "youtube", sonuc["url"])
             cikti(f"Paylaşıldı: {ad}/{KLIP_HESABI} {x['id']} {sonuc.get('url') or sonuc.get('kimlik')}" + (" [gizli]" if gizli_aday else ""))
             gonderilen += 1

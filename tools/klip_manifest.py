@@ -125,19 +125,34 @@ def _guvenli(oge_id, fn, yol) -> bool:
         return False
 
 
-def baglanti_yaz(yol, oge_id, alan, url) -> bool:
-    """Tek kaydın youtube/instagram bağlantısı. Kayıt yok, dosya bozuk ya da kilit alınamadıysa False; hiçbir şey yazılmaz."""
+def baglanti_yaz(yol, oge_id, alan, url, niyet=None) -> bool:
+    """Tek kaydın youtube/instagram bağlantısı. Kayıt yok, dosya bozuk ya da kilit alınamadıysa False; hiçbir şey yazılmaz.
+    `niyet` verilirse (B07) kaydın o anki gönderim kimliği aynı kilit içinde ona eşit olmalı; bağlantı nesliyle etiketlenir."""
+    return _bagla(yol, oge_id, alan, url, niyet) is True
+
+
+def _bagla(yol, oge_id, alan, url, niyet):
     if alan not in ("youtube", "instagram") or not str(url).startswith("https://") or not pathlib.Path(yol).exists():
         return False
 
     def fn(oge):
         if not isinstance(oge, dict):
             return None, False
+        if niyet is not None and ko.niyet_kimligi(oge) != niyet:
+            return None, "nesil_degisti"
         if oge.get(alan) == url:
             return None, True
+        if niyet is not None:
+            b = oge["buyuk"] if isinstance(oge.get("buyuk"), dict) else {}
+            eski = [{"alan": alan, "url": oge[alan], "nesil": b.get("baglanti_nesil")}] if oge.get(alan) else []
+            oge["buyuk"] = {**b, "baglanti_nesil": niyet["onay_nesil"],
+                            **({"eski_baglanti": list(b.get("eski_baglanti") or []) + eski} if eski else {})}
         oge[alan] = url
         return oge, True
-    return _guvenli(oge_id, fn, yol)
+    try:
+        return guncelle(oge_id, fn, yol=yol)
+    except (bm_depo.DepoBozuk, bm_depo.DepoYok, bm_depo.KilitAlinamadi, OSError):
+        return False
 
 
 def sahipsiz_yaz(yol, oge_id, kayit) -> bool:
@@ -157,11 +172,13 @@ def sahipsiz_yaz(yol, oge_id, kayit) -> bool:
     return _guvenli(oge_id, fn, yol)
 
 
-def geri_bagla(yol, oge_id, alan, url, depo, *, deneme=ITME_DENEME) -> bs.Sonuc:
-    """Bağlantıyı yazar ve zorlamasız iter; itme reddedilirse çeker, taze dosyaya yeniden uygular. En çok `deneme` kez."""
+def geri_bagla(yol, oge_id, alan, url, depo, *, deneme=ITME_DENEME, niyet=None) -> bs.Sonuc:
+    """Bağlantıyı yazar ve zorlamasız iter; itme reddedilirse çeker, taze dosyaya yeniden uygular. En çok `deneme` kez.
+    `niyet` her tazelemeden sonra kilit içinde yeniden karşılaştırılır (B07)."""
     for _ in range(deneme):
-        if not baglanti_yaz(yol, oge_id, alan, url):
-            return bs.Sonuc.gecici("baglanti_yazilamadi")
+        r = _bagla(yol, oge_id, alan, url, niyet)
+        if r is not True:
+            return bs.Sonuc.gecici(r if r == "nesil_degisti" else "baglanti_yazilamadi")
         if depo.it():
             return bs.Sonuc.tamam(True)
         depo.cek()
