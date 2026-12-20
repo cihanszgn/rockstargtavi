@@ -6,6 +6,7 @@ paket baytlarını kapsar ve sonradan yazılan sonuç onayı geçersiz kılardı
 """
 from __future__ import annotations
 
+import contextlib
 import copy
 import dataclasses
 import hashlib
@@ -111,6 +112,16 @@ def _depo_yaz(ort: Ortam, clip: str, asama: str, deger: dict) -> None:
     bm_depo.kilitli_guncelle(_depo_yol(ort, clip), fn)
 
 
+def _depo_geri(ort: Ortam, clip: str, asama: str, deger: dict) -> None:
+    """A/E-06: bitirilemeyen talebin az önce yazılan sonucunu geri alır (yalnız hâlâ aynı değerse)."""
+    def fn(m):
+        if isinstance(m, dict) and isinstance(m.get("kayitlar"), dict) and m["kayitlar"].get(asama) == deger:
+            del m["kayitlar"][asama]
+            return m, None
+        return None, None
+    bm_depo.kilitli_guncelle(_depo_yol(ort, clip), fn)
+
+
 def _kanit(kayit: dict) -> kk.Kanit:
     return kk.Kanit(None, kayit["sha256"], kayit["tur"], kayit["ebeveyn_sha256"], kayit["donusum"],
                     kayit["donusum_surumu"])
@@ -141,14 +152,21 @@ def _asama(k: _Kos, ad: str, uret, saglayicilar=()) -> bs.Sonuc:
                                "sonuc": sonuc, "tur": _tur(k.ort, k.o["id"])})
 
     s = bs.calistir(ad, calis, simdi=an)
-    if not bs.deneme_bitir(kimlik, izin.talep_id, s, veri_dizin=vd, simdi=an):
+    yazildi = False
+    if s.durum is bs.Durum.TAMAM and bs.talep_canli(kimlik, izin.talep_id, veri_dizin=vd, simdi=an):
+        try:      # A/E-06: sonuç talep kapanmadan yazılır; yazılamazsa sayılı geçici hata olarak kapanır (F4)
+            _depo_yaz(k.ort, k.o["id"], ad, s.deger)
+            yazildi = True
+        except (OSError, bm_depo.KilitAlinamadi, bm_depo.DepoBozuk) as e:
+            s = bs.Sonuc.gecici(f"depo_yazilamadi:{type(e).__name__}")
+    if not bs.deneme_bitir(kimlik, izin.talep_id, s, veri_dizin=vd, simdi=an) or (
+            s.durum is bs.Durum.TAMAM and not yazildi):
         # A/E-01: süresi dolmuş, el değiştirmiş ya da depo kapalı talep sonuç bağlamaz; çıktısı saklanmaz
+        if yazildi:
+            with contextlib.suppress(OSError, bm_depo.KilitAlinamadi):
+                _depo_geri(k.ort, k.o["id"], ad, s.deger)
         return s if s.durum is not bs.Durum.TAMAM else bs.Sonuc.gecici("talep_bitirilemedi")
     if s.durum is bs.Durum.TAMAM:
-        try:
-            _depo_yaz(k.ort, k.o["id"], ad, s.deger)
-        except (OSError, bm_depo.KilitAlinamadi, bm_depo.DepoBozuk) as e:
-            return bs.Sonuc.gecici(f"depo_yazilamadi:{type(e).__name__}")
         k.depo[ad] = s.deger
     return s
 

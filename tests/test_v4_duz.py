@@ -890,3 +890,202 @@ class AE04KokKavsagi(unittest.TestCase):
             r = ba_.temizle(set(), simdi=_time.time(), kok=kok)
         self.assertTrue(asil.exists())
         self.assertEqual(r["silinen"], [])
+
+
+# ------------------------------------------------------------------ heyet-1 A/E-06: arıza gerçek kalıcı dikişte
+import builtins as _builtins  # noqa: E402
+import errno as _errno  # noqa: E402
+import json as _json  # noqa: E402
+import sys as _sys  # noqa: E402
+
+import bm_defter as bd_  # noqa: E402
+import test_v4_l as l_  # noqa: E402
+
+DIKISLER = ("yazma", "fsync", "degistir")
+
+
+def _enospc():
+    return OSError(_errno.ENOSPC, "No space left on device")
+
+
+def _dikis_arizasi(dikis):
+    """`bm_depo.yaz_atomik` içindeki gerçek dikişte ENOSPC: geçici dosyaya yazma, fsync ya da yer değiştirme."""
+    if dikis == "fsync":
+        return mock.patch.object(bm_depo.os, "fsync", side_effect=_enospc())
+    if dikis == "degistir":
+        return mock.patch.object(bm_depo, "degistir", side_effect=_enospc())
+    gercek = _builtins.open
+
+    class _Dolu:
+        def __init__(s, dosya):
+            s.f = dosya
+
+        def __enter__(s):
+            return s
+
+        def __exit__(s, *_):
+            s.f.close()
+
+        def write(s, _b):
+            raise _enospc()
+    return mock.patch.object(_builtins, "open", lambda *a, **kw: _Dolu(gercek(*a, **kw)))
+
+
+def _kinci_yazimda(k, dikis, yazilan, hedef=None):
+    """k'ıncı kalıcı yazımda (ya da `hedef` adlı dosyanın her yazımında) `dikis` arızası."""
+    asil = bm_depo.yaz_atomik
+
+    def yaz(yol, veri):
+        yazilan.append(pathlib.Path(yol).name)
+        if (pathlib.Path(yol).name != hedef) if hedef else (len(yazilan) != k):
+            return asil(yol, veri)
+        with _dikis_arizasi(dikis):
+            return asil(yol, veri)
+    return mock.patch.object(bm_depo, "yaz_atomik", yaz)
+
+
+class AE06AsamaDiskDolu(unittest.TestCase):
+    """aşama çağrısı × disk dolu, gerçek dikişte (§8.4): KALICI yok, oy yazılmaz, deneme F4'e uyar, dörtte TIKANDI."""
+    T = 1797670800.0
+
+    def setUp(self):
+        self.saat = _Saat(self.T)
+        p = mock.patch.object(ks_, "buyuk_simdi", self.saat)
+        p.start()
+        self.addCleanup(p.stop)
+        self.A = _types.SimpleNamespace(sha256="a" * 64)
+        self.hazirla()
+
+    def hazirla(self):
+        self.tmp = pathlib.Path(_tempfile.mkdtemp(prefix="v4ae06-"))
+        self.addCleanup(lambda t=self.tmp: __import__("shutil").rmtree(t, ignore_errors=True))
+        self.ort = kbh_.ortam(veri_dizin=self.tmp, manifest_yol=self.tmp / "klipler.json", b_ayar={}, anlik_kok=None)
+
+    def kos(self, cagrilar):
+        k = kbh_._Kos({"id": "c"}, self.A, self.ort, {}, {}, {}, False)
+
+        def is_(*_):
+            cagrilar.append(self.saat.t)
+            return bs_.Sonuc.tamam(({"video": True}, None, [self.A.sha256]))
+        return kbh_._asama(k, "asama", is_)
+
+    def kayit(self):
+        return bs_.oku(self.tmp)["kayitlar"][bs_.Kimlik("c", self.A.sha256, "asama", kbh_.KURAL_AD).anahtar]
+
+    def artik(self):
+        return sorted(p.name for p in self.tmp.rglob("*.tmp"))
+
+    def test_her_yazimin_her_dikisinde_kalici_yok_oy_yok_yeniden_kosu_bir_kez_tamamlar(self):
+        temiz = []
+        with _kinci_yazimda(0, "fsync", temiz):
+            self.assertIs(self.kos([]).durum, bs_.Durum.TAMAM)
+        self.assertEqual(len(temiz), 5, temiz)                 # talep (iz+depo), aşama deposu, bitiş (iz+depo)
+        for k in range(1, len(temiz) + 1):
+            for dikis in DIKISLER:
+                with self.subTest(yazma=k, dosya=temiz[k - 1], dikis=dikis):
+                    self.hazirla()
+                    self.saat.t = self.T
+                    cagrilar, yazilan = [], []
+                    with _kinci_yazimda(k, dikis, yazilan):
+                        s = self.kos(cagrilar)
+                    self.assertIs(s.durum, bs_.Durum.GECICI, s)
+                    self.assertLessEqual(len(cagrilar), 1)
+                    self.assertNotIn("asama", kbh_._depo_oku(self.ort, "c"))
+                    self.assertEqual(self.artik(), [])
+                    self.saat.t = self.T + 240 + bs_.TALEP_EK_SN + 14400 + 1
+                    self.assertIs(self.kos(cagrilar).durum, bs_.Durum.TAMAM)      # yeniden koşu tamamlar
+                    self.assertLessEqual(len(cagrilar), 2)
+                    self.assertIn("asama", kbh_._depo_oku(self.ort, "c"))
+                    self.assertEqual((self.kayit()["sayi"], self.kayit()["talep"]), (0, None))
+
+    def test_surekli_depo_dolulugu_sayili_dorduncu_hatada_tikanir(self):
+        cagrilar, yazilan = [], []
+        hedef = kbh_._depo_yol(self.ort, "c").name
+        with _kinci_yazimda(None, "fsync", yazilan, hedef=hedef):
+            for _ in range(6):
+                s = self.kos(cagrilar)
+                self.assertIs(s.durum, bs_.Durum.GECICI, s)
+                self.saat.t += 240 + bs_.TALEP_EK_SN + 14400 + 1
+        self.assertEqual(len(cagrilar), bs_.DENEME_TAVANI)       # gönderim sınırsız tekrarlanmaz
+        self.assertEqual((s.neden, self.kayit()["sayi"]), ("tikandi", bs_.DENEME_TAVANI))
+        self.assertEqual([t["asama"] for t in bs_.tikananlar(veri_dizin=self.tmp)], ["asama"])
+        self.assertNotIn("asama", kbh_._depo_oku(self.ort, "c"))
+        self.assertEqual(self.artik(), [])
+
+
+    def test_suresi_dolan_basari_asama_deposuna_hic_yazilmaz(self):
+        yazilan = []
+        k = kbh_._Kos({"id": "c"}, self.A, self.ort, {}, {}, {}, False)
+
+        def is_(*_):
+            self.saat.t = self.T + 240 + bs_.TALEP_EK_SN + 1          # iş talebin süresini aştı
+            return bs_.Sonuc.tamam(({"video": True}, None, [self.A.sha256]))
+        with _kinci_yazimda(0, "fsync", yazilan):
+            s = kbh_._asama(k, "asama", is_)
+        self.assertIsNot(s.durum, bs_.Durum.TAMAM)
+        self.assertNotIn(kbh_._depo_yol(self.ort, "c").name, yazilan)   # geri alma gerekmeden: hiç yazılmaz
+
+
+class AE06GecisDiskDolu(l_.TL10GecisCiti):
+    """geçiş × disk dolu, gerçek dikişte: k'ıncı yazım ENOSPC ile düşer; asla açık değil, yeniden koşu tamamlar."""
+
+    def test_her_yazimin_her_dikisinde_disk_dolu_acik_degil_yeniden_kosu_tamamlar(self):
+        sira = ["butce.json", bd_.DEFTER_AD, bd_.IZ_AD]
+        for k in (1, 2, 3):
+            for dikis in DIKISLER:
+                with self.subTest(yazma=k, dikis=dikis):
+                    self.ham_yaz({bd_.DEFTER_AD: None, bd_.IZ_AD: None, "butce.json": None})
+                    self.M.write_bytes(_json.dumps(self._v1(2)).encode("utf-8"))
+                    once, yazilan = self.ham(), []
+                    with _kinci_yazimda(k, dikis, yazilan), self.assertRaises(OSError) as h_:
+                        self.kur()
+                    self.assertEqual(h_.exception.errno, _errno.ENOSPC)
+                    self.assertEqual(yazilan, sira[:k])
+                    yarim = self.ham()
+                    self.assertEqual(yarim[sira[k - 1]], once[sira[k - 1]], "düşen yazım hedefi değiştirdi")
+                    self.assertEqual(sorted(p.name for p in self.vd.rglob("*.tmp")), [])
+                    self.assertNotEqual(self.durum(), "acik")
+                    if k > 1:
+                        self.hic_hak_yok(f"{k}. yazım disk dolu", simdi=l_.T0 + 60)
+                    self.kur()                                                   # yeniden koşu tamamlar
+                    for ad in sira[:k - 1]:
+                        self.assertEqual(self.ham()[ad], yarim[ad], f"yeniden koşu var olan {ad} dosyasını yeniden yazdı")
+                    self.assertEqual((self.defter()["toplam"]["neon"], self.durum()), (2, "acik"))
+                    self.doldur(4)
+                    self.assertFalse(self.izin(), "aktarılan 2 + 4 = 6: yedinci hak verildi")
+
+
+for _ad in [a for a in dir(l_.TL10GecisCiti) if a.startswith("test_") and a not in AE06GecisDiskDolu.__dict__]:
+    setattr(AE06GecisDiskDolu, _ad, None)
+
+_OLDUR_MANIFEST = r"""
+import os, pathlib, sys
+sys.path.insert(0, sys.argv[1])
+import bm_depo, klip_manifest as km
+def olu(*_a, **_k):
+    os._exit(9)
+if sys.argv[3] == "fsync":
+    os.fsync = olu
+else:
+    bm_depo.degistir = olu
+km.guncelle("d0", lambda o: ({**o, "sayac": o.get("sayac", 0) + 1}, "ok"), yol=pathlib.Path(sys.argv[2]))
+"""
+
+
+class AE06ManifestYazimOlumu(C02TutulanTutamac):
+    """manifest yazımı × süreç ölümü, yazımın ortasında (yer değiştirmeden önce): dosya eski ve geçerli kalır."""
+    test_sinirli_sure_tutulan_tutamac_birakilinca_yazim_bir_kez_tamamlanir = None
+    test_tekrar_suresi_tukenirse_dosya_degismez_ve_sonraki_yazim_tamamlanir = None
+
+    def test_yazim_ortasinda_olum_eski_gecerli_dosya_birakir_sonraki_yazim_tamamlanir(self):
+        for dikis in ("fsync", "degistir"):
+            with self.subTest(dikis=dikis):
+                once, (rev, sayac, _) = self.yol.read_bytes(), self.durum()
+                r = _subprocess.run([_sys.executable, "-B", "-c", _OLDUR_MANIFEST, str(kbh_.ARACLAR if hasattr(
+                    kbh_, "ARACLAR") else pathlib.Path(kbh_.__file__).parent), str(self.yol), dikis],
+                    capture_output=True, text=True, timeout=120)
+                self.assertEqual(r.returncode, 9, r.stderr[-300:])
+                self.assertEqual(self.yol.read_bytes(), once)              # yarım yazım görünmez
+                self.assertEqual(self.durum()[:2], (rev, sayac))           # sıkı okuma geçer
+                self.assertEqual(self.artir(), "ok")                       # kilit ölümle bırakıldı
+                self.assertEqual(self.durum()[:2], (rev + 1, sayac + 1))

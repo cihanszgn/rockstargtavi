@@ -394,6 +394,19 @@ def gonderim_geri(kimlik: Kimlik, talep_id, saglayici, *, iade, veri_dizin, simd
         return False
 
 
+def talep_canli(kimlik: Kimlik, talep_id, *, veri_dizin, simdi=None) -> bool:
+    """Salt okuma: talep hâlâ bizim ve süresi dolmamış mı (A/E-06: sonuç ancak buysa kalıcı yazılır)."""
+    def fn(veri, an):
+        kayit = veri["kayitlar"].get(kimlik.anahtar)
+        t = kayit["talep"] if kayit else None
+        return False, t is not None and t["id"] == talep_id and t["bitis_epoch"] > an
+
+    try:
+        return _islem(veri_dizin, fn, simdi)
+    except DepoKapali:
+        return False
+
+
 def deneme_bitir(kimlik: Kimlik, talep_id, sonuc, *, veri_dizin, simdi=None) -> bool:
     """Talebi kapatır (aynı talep için ikinci çağrı hiçbir şey yapmaz).
 
