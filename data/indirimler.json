@@ -1,5 +1,5 @@
 {
- "guncel": "2026-12-19T10:12:32Z",
+ "guncel": "2026-12-20T10:16:48Z",
  "kaynak": "https://www.cheapshark.com",
  "magazalar": [
   {
@@ -79,7 +79,7 @@
    "savings": 43.93,
    "metacriticScore": 85,
    "steamRatingText": "Very Positive",
-   "steamRatingPercent": 92,
+   "steamRatingPercent": 93,
    "steamAppID": "2686570",
    "releaseDate": 1796256000,
    "dealRating": 10.0,
@@ -119,6 +119,23 @@
    "dealRating": 10.0,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4893850/ac448f7b8542b28815d724203ecf498873e07024/capsule_231x87_alt_assets_0.jpg?t=1797554508",
    "enDusuk": 14.48
+  },
+  {
+   "dealID": "%2FQxRH5BHPt6qahAr1o9be5IlmAMePjUmniWTDTAU81U%3D",
+   "gameID": "285955",
+   "title": "1000xRESIST",
+   "storeID": "25",
+   "salePrice": 0.0,
+   "normalPrice": 19.99,
+   "savings": 100.0,
+   "metacriticScore": 86,
+   "steamRatingText": "Overwhelmingly Positive",
+   "steamRatingPercent": 96,
+   "steamAppID": "1675830",
+   "releaseDate": 1715212800,
+   "dealRating": 10.0,
+   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1675830/b81cf765f762c10fd2f2e616a9d92b212ebe8d08/capsule_231x87.jpg?t=1795802669",
+   "enDusuk": 0.0
   },
   {
    "dealID": "QR0CmPEKsDGUYEhN%2B4TN4iXxFtPw05swgEV0NQ1mWM0%3D",
@@ -206,6 +223,23 @@
    "enDusuk": 3.88
   },
   {
+   "dealID": "YA5YdsQ5N0yUJAGtkKyEdSKUmGbDKnFA8SibPQCr044%3D",
+   "gameID": "268442",
+   "title": "Remnant II - Ultimate Edition",
+   "storeID": "23",
+   "salePrice": 5.9,
+   "normalPrice": 69.99,
+   "savings": 91.57,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://sttc.gamersgate.com/images/product/remnant-ii-ultimate-edition/cover-180-7b7111.jpg",
+   "enDusuk": 5.9
+  },
+  {
    "dealID": "GQYhHzOtQcCuICwD5sXBHG91ZHdsyxYRQbVgR%2Bs4Kbc%3D",
    "gameID": "204097",
    "title": "Need for Speed Heat Deluxe Edition",
@@ -272,23 +306,6 @@
    "dealRating": 10.0,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/75825/capsule_231x87.jpg?t=1705948029",
    "enDusuk": 2.81
-  },
-  {
-   "dealID": "fG6eP3SUhnupvF8egXJv0jpQZdvvVhvfmG%2FEOmTL0hw%3D",
-   "gameID": "249340",
-   "title": "PlateUp!",
-   "storeID": "25",
-   "salePrice": 0.0,
-   "normalPrice": 19.99,
-   "savings": 100.0,
-   "metacriticScore": 0,
-   "steamRatingText": "Overwhelmingly Positive",
-   "steamRatingPercent": 96,
-   "steamAppID": "1599600",
-   "releaseDate": 1659571200,
-   "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1599600/f7b985ba658bd7fde956747a8539393685017bcc/capsule_231x87_alt_assets_21.jpg?t=1796928077",
-   "enDusuk": 0.0
   },
   {
    "dealID": "FSntRT8r4zzPEj51KfIIucloVbaMvIltw03ZFe79V2I%3D",
