@@ -49,6 +49,12 @@ class Ortam:
     simdi: float
     calistirici: object = None
     b_ayar_oku: object = None
+    saat: object = None             # heyet-1 A/E-01: geçişlerin canlı saati; None = `simdi` (donuk, test)
+
+
+def _canli_saat(ort: Ortam):
+    """A/E-01: talep, gönderim, bitiş ve bütçe aynı turda her geçişte saati yeniden okur."""
+    return ort.saat if callable(ort.saat) else (lambda: ort.simdi)
 
 
 @dataclasses.dataclass
@@ -80,7 +86,7 @@ class _Kos:
         if self.o.get("_oncelik"):
             kw["oncelik"] = self.o["_oncelik"]                  # geçiş yeniden incelemesi `backfill` payından (satır 10)
         return bm.cagir(rol, istem, yedek_izin=False, tek_gonderim=True, gonderim=gonderim, ayar=self.ort.ayar,
-                        veri_dizin=self.ort.veri_dizin, simdi=self.ort.simdi, calistirici=self.ort.calistirici, **kw)
+                        veri_dizin=self.ort.veri_dizin, simdi=_canli_saat(self.ort)(), calistirici=self.ort.calistirici, **kw)
 
 
 # ---------------------------------------------------------------------------------------------------- aşama deposu (F8)
@@ -120,7 +126,7 @@ def _asama(k: _Kos, ad: str, uret, saglayicilar=()) -> bs.Sonuc:
             return bs.Sonuc.tamam(eski)
     if k.kuru:
         return bs.Sonuc.gecici("sirada")
-    vd, an = k.ort.veri_dizin, k.ort.simdi
+    vd, an = k.ort.veri_dizin, _canli_saat(k.ort)
     kimlik = bs.Kimlik(k.o["id"], k.A.sha256, ad, KURAL_AD)
     izin = bs.deneme_al(kimlik, veri_dizin=vd, simdi=an, saglayicilar=saglayicilar)
     if not izin.var:
@@ -131,14 +137,19 @@ def _asama(k: _Kos, ad: str, uret, saglayicilar=()) -> bs.Sonuc:
         if s.durum is not bs.Durum.TAMAM:
             return s
         sonuc, kanit, ozetler = s.deger
-        deger = {"kayit": kk.asama_kaydi(ad, k.A, k.girdi(ad, ozetler), sonuc, kanit, simdi=an), "sonuc": sonuc,
-                 "tur": _tur(k.ort, k.o["id"])}
-        _depo_yaz(k.ort, k.o["id"], ad, deger)
-        k.depo[ad] = deger
-        return bs.Sonuc.tamam(deger)
+        return bs.Sonuc.tamam({"kayit": kk.asama_kaydi(ad, k.A, k.girdi(ad, ozetler), sonuc, kanit, simdi=an),
+                               "sonuc": sonuc, "tur": _tur(k.ort, k.o["id"])})
 
     s = bs.calistir(ad, calis, simdi=an)
-    bs.deneme_bitir(kimlik, izin.talep_id, s, veri_dizin=vd, simdi=an)
+    if not bs.deneme_bitir(kimlik, izin.talep_id, s, veri_dizin=vd, simdi=an):
+        # A/E-01: süresi dolmuş, el değiştirmiş ya da depo kapalı talep sonuç bağlamaz; çıktısı saklanmaz
+        return s if s.durum is not bs.Durum.TAMAM else bs.Sonuc.gecici("talep_bitirilemedi")
+    if s.durum is bs.Durum.TAMAM:
+        try:
+            _depo_yaz(k.ort, k.o["id"], ad, s.deger)
+        except (OSError, bm_depo.KilitAlinamadi, bm_depo.DepoBozuk) as e:
+            return bs.Sonuc.gecici(f"depo_yazilamadi:{type(e).__name__}")
+        k.depo[ad] = s.deger
     return s
 
 
@@ -242,11 +253,12 @@ def _al(o, ort: Ortam, kuru: bool) -> bs.Sonuc:
     if kuru:
         return al()
     kimlik = bs.Kimlik(o["id"], bs.MEDYA_YOK, "al", KURAL_AD)
-    izin = bs.deneme_al(kimlik, veri_dizin=ort.veri_dizin, simdi=ort.simdi, saglayicilar=())
+    izin = bs.deneme_al(kimlik, veri_dizin=ort.veri_dizin, simdi=_canli_saat(ort), saglayicilar=())
     if not izin.var:
         return bs.Sonuc.gecici(izin.neden, bekle_epoch=izin.sonraki_epoch)
-    s = bs.calistir("al", al, simdi=ort.simdi)
-    bs.deneme_bitir(kimlik, izin.talep_id, s, veri_dizin=ort.veri_dizin, simdi=ort.simdi)
+    s = bs.calistir("al", al, simdi=_canli_saat(ort))
+    if not bs.deneme_bitir(kimlik, izin.talep_id, s, veri_dizin=ort.veri_dizin, simdi=_canli_saat(ort)) and s.durum is bs.Durum.TAMAM:
+        return bs.Sonuc.gecici("talep_bitirilemedi")                 # A/E-01: süresi dolan talep sonuç bağlamaz
     return s
 
 
@@ -553,16 +565,17 @@ def bekleyenler(ort: Ortam) -> dict:
 
 
 def _liste_yaz(ort: Ortam, clip: str, u: Uygunluk, medya) -> None:
-    sinir = ort.simdi - LISTE_GUN * GUN_SN
+    an = _canli_saat(ort)()
+    sinir = an - LISTE_GUN * GUN_SN
 
     def fn(m):
         tamam = isinstance(m, dict) and m.get("surum") == 2 and isinstance(m.get("kayitlar"), dict)
         k = {c: r for c, r in (m["kayitlar"] if tamam else {}).items()
              if isinstance(r, dict) and _sayi(r.get("son_epoch")) and r["son_epoch"] >= sinir}
-        ilk = k.pop(clip, {}).get("ilk_epoch", ort.simdi)
+        ilk = k.pop(clip, {}).get("ilk_epoch", an)
         if u.sinif not in ("HAZIR", "YAYINDA"):
             k[clip] = {"sinif": u.sinif, "neden": u.neden, "medya_sha256": medya, "ilk_epoch": ilk,
-                       "son_epoch": ort.simdi, "bitis_epoch": u.bitis_epoch}
+                       "son_epoch": an, "bitis_epoch": u.bitis_epoch}
         return {"surum": 2, "kayitlar": k}, None
     try:
         bm_depo.kilitli_guncelle(_liste_yol(ort), fn)
@@ -583,7 +596,8 @@ def ortam(simdi=None, **ek) -> Ortam:
     import klip_sosyal as ks
     vd = pathlib.Path(ek.pop("veri_dizin", None) or bm.veri_dizini())
     taban = {"veri_dizin": vd, "anlik_kok": None, "manifest_yol": pathlib.Path(os.environ.get("KLIP_MANIFEST") or ks.MANIFEST_YOLU), "calisma": vd / "is",
-             "ayar": None, "b_ayar": ks.buyuk_ayar(), "simdi": ks.buyuk_simdi() if simdi is None else simdi}
+             "ayar": None, "b_ayar": ks.buyuk_ayar(), "simdi": ks.buyuk_simdi() if simdi is None else simdi,
+             "saat": ks.buyuk_simdi if simdi is None else None}     # A/E-01: üretimde canlı, verilen saatle donuk
     return Ortam(**{**taban, **ek})
 
 

@@ -736,3 +736,85 @@ class C02TutulanTutamac(unittest.TestCase):
         tut.close()
         self.assertEqual(self.artir(), "ok")
         self.assertEqual(self.durum(), (6, 1, []))
+
+
+# ------------------------------------------------------------------ heyet-1 A/E-01: üretim hattında canlı saat
+import datetime as _dt  # noqa: E402
+import types as _types  # noqa: E402
+
+import bm_sonuc as bs_  # noqa: E402
+
+
+class _Saat:
+    def __init__(self, t):
+        self.t = float(t)
+
+    def __call__(self):
+        return self.t
+
+
+class AE01CanliSaat(unittest.TestCase):
+    T = 1797670800.0
+
+    def setUp(self):
+        self.tmp = pathlib.Path(_tempfile.mkdtemp(prefix="v4ae01-"))
+        self.addCleanup(lambda: __import__("shutil").rmtree(self.tmp, ignore_errors=True))
+        self.saat = _Saat(self.T)
+        p = mock.patch.object(ks_, "buyuk_simdi", self.saat)
+        p.start()
+        self.addCleanup(p.stop)
+        # üretim yolu: ortam() saatsiz çağrılır (klip_yayin.py: `ort = hat.ortam()` bir kez, tur boyunca)
+        self.ort = kbh_.ortam(veri_dizin=self.tmp, manifest_yol=self.tmp / "klipler.json", b_ayar={}, anlik_kok=None)
+        self.A = _types.SimpleNamespace(sha256="a" * 64)
+
+    def kos(self, gecen, basari, asama="asama"):
+        k = kbh_._Kos({"id": "saat"}, self.A, self.ort, {}, {}, {}, False)
+
+        def is_(*_):
+            self.saat.t = self.T + gecen                 # iş sürerken gerçek zaman ilerler
+            return bs_.Sonuc.tamam(({"video": True}, None, [self.A.sha256])) if basari else bs_.Sonuc.gecici("yapay")
+        s = kbh_._asama(k, asama, is_)
+        kayit = bs_.oku(self.tmp)["kayitlar"][bs_.Kimlik("saat", self.A.sha256, asama, kbh_.KURAL_AD).anahtar]
+        return s, kayit, k
+
+    def test_suresi_dolan_talebin_basarisi_kabul_edilmez_ve_saklanmaz(self):
+        s, kayit, k = self.kos(901, True)
+        self.assertIsNot(s.durum, bs_.Durum.TAMAM)
+        self.assertNotIn("asama", k.depo)
+        self.assertNotIn("asama", kbh_._depo_oku(self.ort, "saat"))
+        bitis = self.T + 240 + bs_.TALEP_EK_SN
+        self.assertEqual((kayit["sayi"], kayit["son_epoch"], kayit["sonraki_epoch"]), (1, bitis, bitis + 900))
+
+    def test_kisa_hatada_bekleme_hatanin_bittigi_andan_baslar(self):
+        s, kayit, _ = self.kos(120, False)
+        self.assertIs(s.durum, bs_.Durum.GECICI)
+        self.assertEqual((kayit["son_epoch"] - self.T, kayit["sonraki_epoch"] - self.T, kayit["sayi"]), (120, 1020, 1))
+
+    def test_suresi_icinde_basari_saklanir(self):
+        s, kayit, k = self.kos(60, True)
+        self.assertIs(s.durum, bs_.Durum.TAMAM)
+        self.assertIn("asama", kbh_._depo_oku(self.ort, "saat"))
+        self.assertEqual((kayit["sayi"], kayit["talep"]), (0, None))
+
+    def test_reddedilen_bitis_basariyi_saklatmaz(self):
+        with mock.patch.object(kbh_.bs, "deneme_bitir", return_value=False):
+            s, _, k = self.kos(60, True)
+        self.assertIsNot(s.durum, bs_.Durum.TAMAM)
+        self.assertNotIn("asama", k.depo)
+        self.assertNotIn("asama", kbh_._depo_oku(self.ort, "saat"))
+
+    def test_gece_yarisini_gecen_gonderim_canli_saati_gorur(self):
+        tz = _dt.timezone(_dt.timedelta(hours=3))
+        self.saat.t = self.T = _dt.datetime(2026, 12, 20, 23, 59, 30, tzinfo=tz).timestamp()
+        self.ort = kbh_.ortam(veri_dizin=self.tmp, manifest_yol=self.tmp / "klipler.json", b_ayar={}, anlik_kok=None)
+        k = kbh_._Kos({"id": "saat"}, self.A, self.ort, {}, {}, {}, False)
+        goren = {}
+
+        def is_(kk_, g):
+            self.saat.t = self.T + 60                    # İstanbul'da ertesi gün
+            goren["gonderim"] = bs_._an(g.simdi)
+            with mock.patch.object(kbh_.bm, "cagir", side_effect=lambda *a, **kw: goren.setdefault("cagir", kw["simdi"])):
+                kk_.cagir("inceleme", "istem", g)
+            return bs_.Sonuc.gecici("yapay")
+        kbh_._asama(k, "asama", is_, ("neon",))
+        self.assertEqual(goren, {"gonderim": self.T + 60, "cagir": self.T + 60})
