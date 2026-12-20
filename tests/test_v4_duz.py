@@ -520,3 +520,115 @@ class B09TekGonderici(x._Gonderici):
         with bm_depo.kilit(bm_depo.kilit_yolu(self.kayit), 1), mock.patch.object(x.sy, "SAHIPLIK_BEKLE_SN", 0.05, create=True):
             self.assertEqual(self.kos(ag)[0], 0)
         self.assertEqual((dict(ag.oturumlar), self.kayit.exists() and K in self.kayitlar()), ({}, False))
+
+
+class B10CanliDisiKaynakKapali(unittest.TestCase):
+    """Sahip kararı: büyük model modunda klip yalnız canlı yayından. Biten VOD (Kick dahil) model çağırmaz, klip seçmez,
+    analiz edilmiş/işlenmiş sayılmaz ve kuyruğa girmez; anahtar kapalıyken ve canlı turda hiçbir şey değişmez."""
+
+    VOD = {"platform": "kick", "vod_id": "finished", "anahtar": "kick:finished", "yayinci": "Eray", "kanal": "eray",
+           "sure_sn": 600.0, "tarih": "2026-12-15", "oyun": "CS2", "baslik": "CS2", "kategoriler": ["CS2"],
+           "t0_epoch": 1700000000}
+    CUMLE = [{"bas": 82.0, "bit": 115.0, "metin": "Bak şimdi profesyonel atış geliyor, kendi bombama öldüm."}]
+    YANIT = {"veri": {"anlar": [{"bas_sn": 82.0, "bit_sn": 115.0, "puan": 8, "baslik": "Kendi bombası",
+                                 "kisa_aciklama": "Bir kaza oldu", "gerekce": "Komik"}]}}
+
+    @classmethod
+    def setUpClass(cls):
+        import buyuk_model as bm
+        import klip_konusma as kk
+        import yayin_klip as yk
+        cls.bm, cls.kk, cls.yk = bm, kk, yk
+
+    def setUp(self):
+        import tempfile
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        self.dizin = pathlib.Path(d.name)
+
+    def _katman(self, etkin, canli, model=None):
+        cfg = {"konusma_cihaz": "cpu", "konusma": True, "yontem": "sinyal", "azami_klip": 3, "ses_olay": False,
+               "konusma_kaynak_denetimi": False}
+        dokumcu = mock.Mock(return_value=(list(self.CUMLE), []))
+        with mock.patch.object(self.bm, "komixi_etkin_mi", return_value=etkin), \
+             mock.patch.object(self.bm, "neon_metin", return_value=self.YANIT) as neon, \
+             mock.patch.object(self.bm, "cagir", side_effect=AssertionError("canlı model çağrısı yok")):
+            sec, rap = self.kk.katman(dict(self.VOD), [], self.dizin, cfg, "ffmpeg", lambda *_: "", canli=canli,
+                                      model=model, dokumcu=dokumcu)
+        return sec, rap, neon, dokumcu
+
+    def test_biten_kick_vod_buyuk_modelde_model_cagirmaz_klip_secmez(self):
+        for model in (None, mock.Mock(side_effect=AssertionError("model çağrılmamalı"))):
+            with self.subTest(model=model is not None):
+                sec, rap, neon, dokumcu = self._katman(True, canli=False, model=model)
+                self.assertEqual((neon.call_count, dokumcu.call_count, sec), (0, 0, []))
+                self.assertEqual(rap["durum"], self.kk.BUYUK_MODEL_VOD_DURUMU)
+                self.assertNotIn("buyuk_model_vod", rap)
+
+    def test_durum_youtube_kapisiyla_ayni(self):
+        import klip_youtube as kyt
+        self.assertEqual(self.kk.BUYUK_MODEL_VOD_DURUMU, kyt.BUYUK_MODEL_VOD_DURUMU)
+
+    def test_anahtar_kapaliyken_biten_vod_eskisi_gibi_dokum_alir(self):
+        _, rap, neon, dokumcu = self._katman(False, canli=False, model=lambda istem: "{}")
+        self.assertEqual((neon.call_count, dokumcu.call_count), (0, 1))
+        self.assertNotEqual(rap["durum"], self.kk.BUYUK_MODEL_VOD_DURUMU)
+
+    def _analiz(self, etkin, onbellek=False):
+        vayar = {**self.yk.AYAR_VARSAYILAN, "konusma": True}
+        yol = self.dizin / "analiz" / "kick-finished.json"
+        if onbellek:   # anahtar açılmadan önce yazılmış, geçerli eski analiz: büyük modda klip vermemeli
+            yol.parent.mkdir(parents=True)
+            yol.write_text(json.dumps({"klipler": [{"zirve_sn": 90}], "ayar": vayar, "konusma":
+                                       {"durum": "açık"}, "konusma_surumu": self.kk.SURUM}), encoding="utf-8")
+        once = yol.read_bytes() if onbellek else None
+        with mock.patch.object(self.bm, "komixi_etkin_mi", return_value=etkin), \
+             mock.patch.object(self.yk, "vod_hazirla", side_effect=lambda *a, **k: (dict(self.VOD), vayar)), \
+             mock.patch.object(self.yk, "oyun_suzgeci", return_value=(True, None)), \
+             mock.patch.object(self.yk, "ffmpeg_bul", return_value="ffmpeg"), \
+             mock.patch.object(self.yk, "sohbet_al", side_effect=AssertionError("sohbet indirilmemeli")) as sohbet, \
+             mock.patch.object(self.kk, "katman", side_effect=AssertionError("katman çağrılmamalı")):
+            vod, sonuc = self.yk.analiz_komutu("kick:finished", self.dizin, {"yayincilar": []})
+        return sonuc, sohbet, yol, once
+
+    def test_biten_kick_vod_analiz_edilmis_ya_da_islenmis_sayilmaz(self):
+        for onbellek in (False, True):
+            with self.subTest(onbellek=onbellek):
+                sonuc, sohbet, yol, once = self._analiz(True, onbellek)
+                self.assertEqual((sonuc["klipler"], sonuc["konusma"]["durum"]), ([], self.kk.BUYUK_MODEL_VOD_DURUMU))
+                self.assertEqual(sohbet.call_count, 0)
+                self.assertNotIn("kick:finished", self.yk.durum_oku(self.dizin)["vod"])
+                self.assertEqual(yol.read_bytes() if onbellek else yol.exists(), once if onbellek else False)
+
+    def test_kes_komutu_kapali_yolu_hata_olarak_raporlar(self):
+        vayar = {**self.yk.AYAR_VARSAYILAN, "konusma": True}
+        with mock.patch.object(self.bm, "komixi_etkin_mi", return_value=True), \
+             mock.patch.object(self.yk, "vod_hazirla", side_effect=lambda *a, **k: (dict(self.VOD), vayar)), \
+             mock.patch.object(self.yk, "oyun_suzgeci", return_value=(True, None)), \
+             mock.patch.object(self.yk, "sohbet_al", side_effect=AssertionError("sohbet indirilmemeli")):
+            with self.assertRaisesRegex(self.yk.KlipHatasi, "canlı"):
+                list(self.yk.kes_komutu("kick:finished", self.dizin, {"yayincilar": []}))
+        self.assertNotIn("kick:finished", self.yk.durum_oku(self.dizin)["vod"])
+
+    def _tara(self, etkin):
+        yayinci = {"ad": "Eray", "kanal": "eray", "platform": "kick", "etkin": True,
+                   "ayar": {**self.yk.AYAR_VARSAYILAN, "son_gun": 3}}
+        v = {"canli": False, "baslangic_epoch": 1_700_000_000, "anahtar": "kick:finished", "tarih": "2026-12-15",
+             "sure_sn": 600.0, "oyun": "CS2", "baslik": "CS2", "vod_url": "https://kick.example/v", "kategoriler": ["CS2"]}
+        bos = {"yeni": [], "atlanan_islenmis": [], "youtube_atlanan": [], "youtube_kanallar": [], "hata": []}
+        with mock.patch.object(self.bm, "komixi_etkin_mi", return_value=etkin), \
+             mock.patch.object(self.yk, "kick_vodlar", return_value=[v]), \
+             mock.patch.object(self.yk, "oyun_suzgeci", return_value=(True, None)), \
+             mock.patch.object(self.yk.klip_youtube, "tara", return_value=bos):
+            return self.yk.tara({"yayincilar": [yayinci]}, self.dizin, simdi=1_700_000_000 + 3600)
+
+    def test_tarama_buyuk_modelde_biten_kick_vodunu_kuyruga_almaz(self):
+        rapor = self._tara(True)
+        self.assertEqual(rapor["yeni"], [])
+        self.assertEqual(rapor["desteksiz"], [{"yayinci": "Eray", "platform": "kick", "anahtar": "kick:finished",
+                                               "neden": self.kk.BUYUK_MODEL_CANLI_DISI}])
+
+    def test_tarama_anahtar_kapaliyken_kick_vodu_eskisi_gibi_yeni(self):
+        rapor = self._tara(False)
+        self.assertEqual([v["anahtar"] for v in rapor["yeni"]], ["kick:finished"])
+        self.assertEqual(rapor["desteksiz"], [])

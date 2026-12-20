@@ -1620,6 +1620,22 @@ def neon_vod_tara(
     return judged, {'olcum': olcum, 'parca_sayisi': len(parcalar)}
 
 
+BUYUK_MODEL_VOD_DURUMU = 'buyuk_model_vod_kapali'   # klip_youtube ile aynı durum adı
+BUYUK_MODEL_CANLI_DISI = ('Büyük model modunda klip yalnız canlı yayından: biten VOD model çağırmaz, klip seçmez '
+                          '(sahip kararı; heyet-1 B10)')
+
+
+def buyuk_model_modu(cfg=None):
+    """klip_youtube.buyuk_model_vod_kapali_mi ile aynı ölçüt: ayardaki bayrak ya da Komixi anahtarı."""
+    if (cfg or {}).get('buyuk_model_etkin'):
+        return True
+    try:
+        import buyuk_model as _bm
+    except ImportError:
+        return False
+    return bool(_bm.komixi_etkin_mi())
+
+
 def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
            model=None, dokumcu=dokum_al):
     """Önce bütün ASR, sonra bütün LLM: VRAM'de aynı anda tutulmazlar."""
@@ -1629,6 +1645,10 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
     report = {'durum': 'konuşma katmanı kapalı', 'adaylar': [], 'tarama_anlari': [], 'dokum': [], 'kararlar': []}
     if not cfg['konusma'] or cfg.get('yontem') == 'yogunluk':
         return son_secim(adaylar, cfg, engelli), report
+    if not canli and buyuk_model_modu(cfg):
+        # B10: döküm ve model seçiminden önce, platformdan bağımsız; canlı tur ve kapalı anahtar değişmez.
+        report.update(durum=BUYUK_MODEL_VOD_DURUMU, neden=BUYUK_MODEL_CANLI_DISI)
+        return [], report
     try:
         gpu = cfg['konusma_cihaz'] == 'cuda' or (cfg['konusma_cihaz'] == 'auto' and gpu_bellek() is not None)
         full = not canli and cfg['konusma_tam_tarama'] and (gpu or vod.get('platform') == 'youtube')

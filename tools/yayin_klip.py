@@ -2692,6 +2692,13 @@ def analiz_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict 
     if not uygun and not suzgecsiz:
         raise KlipHatasi(f"yayın oyun süzgecine uymuyor (kategori: {', '.join(vod['kategoriler']) or '-'}; "
                          f"başlık: {vod['baslik'][:50]}); yine de işlemek için --suzgecsiz")
+    if klip_konusma.buyuk_model_modu(vayar):
+        # B10: büyük modelde klip yalnız canlı yayından. Önbellekteki eski analiz de dahil hiçbir şey okunmaz,
+        # indirilmez, yazılmaz; VOD analiz edilmiş/işlenmiş sayılmaz (anahtar kapanınca eskisi gibi işlenir).
+        neden = (klip_youtube.BUYUK_MODEL_VOD_KAPALI if vod['platform'] == 'youtube'
+                 else klip_konusma.BUYUK_MODEL_CANLI_DISI)
+        return vod, {'vod': vod, 'ayar': vayar, 'klipler': [],
+                     'konusma': {'durum': klip_konusma.BUYUK_MODEL_VOD_DURUMU, 'neden': neden}}
     yol = dizin / 'analiz' / f"{vod['platform']}-{vod['vod_id']}.json"
     if yol.exists() and not yeniden:
         sonuc = json.loads(yol.read_text(encoding='utf-8'))
@@ -2953,6 +2960,11 @@ def tara(ayar: dict, dizin: pathlib.Path, yayinci: str | None = None, hepsi: boo
                 atlanan.append(v['anahtar'])
             else:
                 bulunan.append(satir)
+    if bulunan and klip_konusma.buyuk_model_modu(ayar.get('ayar')):
+        # B10: büyük model modunda biten Kick VOD'u kuyruğa girmez (klip yalnız canlı yayından); neden raporda.
+        desteksiz += [{'yayinci': v['yayinci'], 'platform': 'kick', 'anahtar': v['anahtar'],
+                       'neden': klip_konusma.BUYUK_MODEL_CANLI_DISI} for v in bulunan]
+        bulunan = []
     yt = klip_youtube.tara(ayar, dizin, yayinci, hepsi, simdi)
     yt_yeni = yt['yeni']
     if yt_yeni and klip_youtube.buyuk_model_vod_kapali_mi(ayar.get('ayar')):
