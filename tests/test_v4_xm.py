@@ -245,7 +245,7 @@ class X1Yazici(_Taban):
                 test.yol.write_bytes(ks.e_json(uzak_hal).encode("utf-8"))
 
         depo = Depo()
-        s = km.geri_bagla(self.yol, "k4", "youtube", "https://youtu.be/a", depo)
+        s = km.geri_bagla(self.yol, "k4", "youtube", "https://youtu.be/a", depo, niyet=ko.niyet_kimligi(f.oge4()))
         self.assertIs(s.durum, bs.Durum.TAMAM, s.neden)
         self.assertEqual((depo.itme, depo.cekme), (2, 1))
         self.assertEqual((depo.itilen["ogeler"]["k4"]["youtube"], depo.itilen["ogeler"]["diger"]["sure"]), ("https://youtu.be/a", 41.0))
@@ -256,7 +256,7 @@ class X1Yazici(_Taban):
                 return False
 
         k = Kapali()
-        s = km.geri_bagla(self.yol, "k4", "youtube", "https://youtu.be/b", k)
+        s = km.geri_bagla(self.yol, "k4", "youtube", "https://youtu.be/b", k, niyet=ko.niyet_kimligi(f.oge4()))
         self.assertEqual((s.durum, s.neden, k.itme), (bs.Durum.GECICI, "itme_reddedildi", 3))
 
 

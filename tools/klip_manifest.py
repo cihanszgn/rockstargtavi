@@ -172,7 +172,7 @@ def sahipsiz_yaz(yol, oge_id, kayit) -> bool:
     return _guvenli(oge_id, fn, yol)
 
 
-def geri_bagla(yol, oge_id, alan, url, depo, *, deneme=ITME_DENEME, niyet=None) -> bs.Sonuc:
+def geri_bagla(yol, oge_id, alan, url, depo, *, niyet, deneme=ITME_DENEME) -> bs.Sonuc:
     """Bağlantıyı yazar ve zorlamasız iter; itme reddedilirse çeker, taze dosyaya yeniden uygular. En çok `deneme` kez.
     `niyet` her tazelemeden sonra kilit içinde yeniden karşılaştırılır (B07)."""
     for _ in range(deneme):
