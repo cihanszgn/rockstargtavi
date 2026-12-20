@@ -266,3 +266,48 @@ class B05SonGunKaybi(h._Uretim):
 
 for _ad in [n for n in dir(h._Uretim) if n.startswith("test_")]:
     setattr(B05SonGunKaybi, _ad, None)
+
+
+class B06GovdeNiyetAyniSurum(x._Gonderici):
+    """X4/O2: giden başlık, niyetteki onaylı sürümle aynı olmalı; seçimden ya da indirmeden sonra değişen onay ertelenir."""
+
+    def _yeni_nesil(self, baslik):
+        o = self.oge()
+        o["metin"]["baslik"] = baslik
+        x.yeniden_onay(o)
+        o["yayinda"]["onay_nesil"] = 2
+        km.guncelle("k4", lambda _: (o, None), yol=self.klip)
+
+    def _ikinci_tur_yeni_baslikla(self):
+        ag = OturumAg()
+        self.assertEqual(self.kos(ag)[0], 1)
+        self.assertEqual(([g["snippet"]["title"] for g in ag.govdeler], ag.gizlilikler()),
+                         (["Reapproved Caption"], ["private"]))
+        self.assertEqual(self.kayitlar()[K]["onay_nesil"], 2)
+
+    def test_secimden_sonra_degisen_baslik_eski_govdeyle_gitmez(self):
+        self.klip_yaz({"k4": self.oge()})
+        ag, gercek = OturumAg(), ks.adaylar
+
+        def arada(*a, **kw):
+            xs = gercek(*a, **kw)
+            self._yeni_nesil("Reapproved Caption")
+            return xs
+        with mock.patch.object(ks, "adaylar", arada):
+            self.kos(ag)
+        self.assertEqual((ag.govdeler, ag.oturumlar), ([], {}))
+        self.assertNotIn(K, self.kayitlar())
+        self._ikinci_tur_yeni_baslikla()
+
+    def test_indirme_sirasinda_degisen_onayla_oturum_acilmaz(self):
+        self.klip_yaz({"k4": self.oge()})
+        ag, gercek = OturumAg(), OturumAg.indir
+
+        def indir(ag_, url, azami=None):
+            self._yeni_nesil("Reapproved Caption")
+            return gercek(ag_, url, azami)
+        with mock.patch.object(OturumAg, "indir", indir):
+            self.kos(ag)
+        self.assertEqual((ag.govdeler, ag.oturumlar), ([], {}))
+        self.assertNotIn(K, self.kayitlar())
+        self._ikinci_tur_yeni_baslikla()

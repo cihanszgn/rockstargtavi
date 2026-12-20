@@ -675,6 +675,16 @@ def buyuk_eylem(klip_yolu, oge_id, rec, oturum_durumu) -> ko.Eylem:
     return ko.gonderim_karari(oge, rec, oturum_durumu, ks.buyuk_ayar(), ks.buyuk_simdi())
 
 
+def _aday_onayli(klip_yolu, x: dict, niyet: dict) -> bool:
+    """v4 B06: gidecek aday metni, taze kayıttaki ve niyetteki onaylı metin sürümüyle aynı mı."""
+    try:
+        oge = ks.yukle_siki(klip_yolu)["ogeler"][x["id"]]
+        return (ko._metin_ozeti(oge.get("metin")) == niyet.get("metin_ozeti")
+                and ks.aday_uret(x["id"], oge)["diller"] == x.get("diller"))
+    except (ko.ManifestBozuk, KeyError, TypeError, AttributeError):
+        return False
+
+
 def _sahipsiz(klip_yolu, rec: dict, eylem, simdi: datetime) -> str:
     """Yüklenmiş ama hiçbir geçerli onaya bağlanamayan video: bağlantı yazılmaz, kayda ve manifeste not düşülür."""
     rec.update(durum="sahipsiz", url=eylem.url, **{"not": eylem.neden})
@@ -1588,7 +1598,7 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                     continue
                 e = buyuk_eylem(klip_yolu, x["id"], kayit.get(k), "bilinmiyor")
                 if e.tur != "YENI_NIYET":
-                    continue
+                    continue  # B06: aday metni niyetteki onaylı sürüm değilse gönderim ertelenir
                 niyet = e.niyet
             elif k in kayit or anahtar(x, KLIP_ICERIK_DILI, platform, bicim) in kayit:
                 continue  # eskiden CTRL+A GAME hesabına gitmişse yeniden paylaşılmaz
@@ -1633,6 +1643,8 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                 if hashlib.sha256(bayt).hexdigest() != niyet["medya_sha256"] or len(bayt) != niyet["boyut"]:
                     hatalar.append(f"{ad}/{KLIP_HESABI} {x['id']}: medya sunucusundaki video onaylanan baytlarla aynı değil; gönderilmedi")
                     continue
+                if buyuk_eylem(klip_yolu, x["id"], kayit.get(k), "bilinmiyor").niyet != niyet or not _aday_onayli(klip_yolu, x, niyet):
+                    continue  # B06: indirme sırasında onay değişti; oturum açılmaz, sonraki tur yeni sürümle
             elif tur == "klip" and _buyuk_durum() is not False:
                 continue  # v4 B01: anahtar tur içinde açıldı/belirsizleşti; eski yol yan etki üretmez
             rec = {"id": x["id"], "dil": KLIP_HESABI, "hesap": KLIP_HESABI, "platform": platform, "bicim": bicim,
