@@ -146,6 +146,7 @@ class ManifestStresi(unittest.TestCase):
             self.assertEqual(son["ogeler"][k].get("sayac", 0), sum(t for i, t in enumerate(tamam) if f"d{i % 2}" == k))
         self.assertGreater(gozlem, 0)
         self.assertGreater(sum(tamam), 0)
+        self.assertEqual(tamam, [self.ADET] * self.SUREC)   # heyet-1 C02: B08 tekrarıyla her işlem tam bir kez tamamlanır
         self.assertEqual(sorted(p.name for p in tmp.iterdir() if p.suffix == ".tmp"), [])
         print(f"\nmanifest stresi: {self.SUREC}x{self.ADET}, tamamlanan {sum(tamam)}, gozlem {gozlem}, erisim reddi {erisim}", file=sys.stderr)
 

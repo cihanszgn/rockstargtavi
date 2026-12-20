@@ -739,9 +739,17 @@ class OnayVeYukleme(_Uretim):
         self.mp4.write_bytes(b"sessiz-baytlar" * 300)
         k = kbh.kalite(self.o, ort=self.ort())
         self.assertEqual((k["onay"], k.get("gecici"), k["neden"], self.o["_kalite"]), (False, None, "sessiz", k))
-        self.assertTrue(kbh.red_yaz(self.o, k, otomatik=True, ort=self.ort()))
+        import datetime as dt
+        import klip_sosyal as ks
+
+        class _Donuk(dt.datetime):                   # heyet-1 C02: beklenen zaman testin kendisinden gelir
+            @classmethod
+            def now(cls, tz=None):
+                return cls(2026, 12, 20, 8, 15, 30, tzinfo=tz)
+        with mock.patch.object(ks, "datetime", _Donuk):
+            self.assertTrue(kbh.red_yaz(self.o, k, otomatik=True, ort=self.ort()))
         e = self.disk()
-        self.assertEqual(e["otomatik_red"], {"zaman": e["otomatik_red"]["zaman"], "neden": "sessiz",
+        self.assertEqual(e["otomatik_red"], {"zaman": "2026-12-20T08:15:30Z", "neden": "sessiz",
                                              "medya_sha256": k["medya_sha256"], "asama": "prob",
                                              "anahtar": k["asamalar"][-1]["anahtar"]})
         self.assertEqual((e["kalite"]["karar_imza"], e["otomatik"], "onay" in e), (k["karar_imza"], True, False))

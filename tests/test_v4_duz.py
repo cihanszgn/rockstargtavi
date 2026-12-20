@@ -689,3 +689,50 @@ class C01HizaliKlipSonJuri(v4e.Render):
 for _ad in [n for n in dir(v4e.Render) if n.startswith("test_")]:
     setattr(C01HizaliKlipSonJuri, _ad, None)
 yk_, kj_, kbh_ = v4e.yk, v4e.kj, v4e.kbh
+
+
+# ------------------------------------------------------------------ heyet-1 C02: tutulan okuyucu tutamacı
+import os as _os  # noqa: E402
+import tempfile as _tempfile  # noqa: E402
+import threading as _threading  # noqa: E402
+
+import klip_manifest as km_  # noqa: E402
+import klip_sosyal as ks_  # noqa: E402
+import v4_fikstur as fx_  # noqa: E402
+
+
+@unittest.skipUnless(_os.name == "nt", "okuyucu tutamacının yeniden adlandırmayı engellemesi Windows'a özgü")
+class C02TutulanTutamac(unittest.TestCase):
+    def setUp(self):
+        self.tmp = pathlib.Path(_tempfile.mkdtemp(prefix="v4c02-"))
+        self.addCleanup(lambda: __import__("shutil").rmtree(self.tmp, ignore_errors=True))
+        self.yol = self.tmp / "klipler.json"
+        self.yol.write_bytes(ks_.e_json({**fx_.manifest({"d0": fx_.kucuk_oge("derleme", "d0")}), "rev": 5}).encode("utf-8"))
+
+    def artir(self):
+        return km_.guncelle("d0", lambda o: ({**o, "sayac": o.get("sayac", 0) + 1}, "ok"), yol=self.yol)
+
+    def durum(self):
+        m = km_.oku(self.yol)
+        return m["rev"], m["ogeler"]["d0"].get("sayac", 0), sorted(p.name for p in self.tmp.iterdir() if p.suffix == ".tmp")
+
+    def test_sinirli_sure_tutulan_tutamac_birakilinca_yazim_bir_kez_tamamlanir(self):
+        tut = open(self.yol, "rb")                       # okuyucu: paylaşımlı silme izni yok → os.replace reddedilir
+        zamanlayici = _threading.Timer(0.3, tut.close)
+        zamanlayici.start()
+        self.addCleanup(lambda: (zamanlayici.cancel(), tut.close()))
+        self.assertEqual(self.artir(), "ok")
+        self.assertTrue(tut.closed)                      # yazım gerçekten tutamaç kapanana dek bekledi
+        self.assertEqual(self.durum(), (6, 1, []))
+
+    def test_tekrar_suresi_tukenirse_dosya_degismez_ve_sonraki_yazim_tamamlanir(self):
+        tut = open(self.yol, "rb")
+        self.addCleanup(tut.close)
+        once = self.yol.read_bytes()
+        with mock.patch.object(bm_depo, "YAZMA_TEKRAR_SN", 0.2):
+            with self.assertRaises(PermissionError):    # gürültülü ve geri alınabilir: çağıran bekletir, yutmaz
+                self.artir()
+        self.assertEqual((self.yol.read_bytes(), self.durum()), (once, (5, 0, [])))
+        tut.close()
+        self.assertEqual(self.artir(), "ok")
+        self.assertEqual(self.durum(), (6, 1, []))
