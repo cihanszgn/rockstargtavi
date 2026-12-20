@@ -8,6 +8,8 @@ import pathlib
 import subprocess
 import sys
 
+import pytest
+
 KOK = pathlib.Path(__file__).resolve().parents[1]
 URET = KOK / "tests" / "v4_oracle" / "uret.py"
 BEKLENEN = KOK / "tests" / "v4_oracle" / "beklenen" / "taban.json"
@@ -81,3 +83,52 @@ def test_giris_noktasi_sosyal_yayinla_taban_ile_ayni(tmp_path):
     assert any(c[0] == "PUT" and c[3] and c[3].startswith("bytes 10-") for c in adim["yarim-surmekte"]["cagrilar"])  # surdurur
     assert '"rev"' not in adim["otomatik"]["klipler_ham"]                                          # kapali modda rev yok
     assert _uret(tmp_path)["sosyal_yayinla"] == beklenen
+
+
+@pytest.fixture(scope="module")
+def uretilen(tmp_path_factory):
+    return _uret(tmp_path_factory.mktemp("b8"))["girisler"]
+
+
+def _b8(bolum: str, gerekli: tuple) -> dict:
+    beklenen = json.loads(BEKLENEN.read_text(encoding="utf-8"))["girisler"][bolum]
+    adim = dict((ad, s["sonuc"]) for ad, s in beklenen)
+    for ad in gerekli:
+        assert ad in adim, ad
+    return adim
+
+
+def test_giris_noktasi_klip_juri_taban_ile_ayni(uretilen):
+    """B8: `klip_juri` kucuk mod paneli ve saf oy dogrulayicilari anahtar kapaliyken tabanla ayni."""
+    adim = _b8("juri", ("sabitler", "neon_oy tam", "panel onay", "panel sakli-oy", "panel tek-aile", "panel dokumsuz"))
+    assert adim["sabitler"]["surum"] == 2 and adim["panel onay"]["onay"] is True and adim["panel onay"]["surum"] == 2
+    assert adim["panel tek-aile"]["gecici"] is True and adim["neon_oy tam"]["kanitli"] is True
+    assert uretilen["juri"] == json.loads(BEKLENEN.read_text(encoding="utf-8"))["girisler"]["juri"]
+
+
+def test_giris_noktasi_klip_yayin_taban_ile_ayni(uretilen):
+    """B8: `klip_yayin` kalite/onay/red/kurtarma/kuyruk yollari anahtar kapaliyken tabanla ayni (kurtarma kucuk modda surer)."""
+    adim = _b8("yayin", ("surum", "kalite iyi", "onay iyi", "onay otomatik", "onay kotu", "kural degisti", "onay kurtar", "manifest kurtar", "manifest son"))
+    assert adim["surum"][0] == 2 and adim["kalite iyi onbellek"] is True
+    assert adim["onay kurtar"] == "k-kotu: onaylandı" and adim["onay kurtar otomatik"]["hata"] == "Hata"
+    son = adim["manifest son"]["ogeler"]
+    assert "elle_kurtarma" in adim["manifest kurtar"]["kalite"] and "onay" in adim["manifest kurtar"]
+    assert son["k-oto"]["onay"]["otomatik"] is True and "onay" not in son["k-kotu"]
+    assert "nesil" not in son["k-iyi"]["onay"] and "buyuk" not in son["k-iyi"]            # kapali modda kural-4 alani yok
+    assert uretilen["yayin"] == json.loads(BEKLENEN.read_text(encoding="utf-8"))["girisler"]["yayin"]
+
+
+def test_giris_noktasi_yukle_kuru_taban_ile_ayni(uretilen):
+    """B8: `yukle --kuru` anahtar kapaliyken tabanla ayni; hicbir sey yazmaz."""
+    adim = _b8("yukle", ("kuru", "kuru onay-dustu", "kuru paket-yok", "hedef"))
+    assert adim["kuru"]["manifest_degismedi"] is True and any(s.startswith("[kuru] k-iyi") for s in adim["kuru"]["cikti"])
+    assert any(s.startswith("ONAY DÜŞTÜ k-oto") for s in adim["kuru onay-dustu"]["cikti"]) and adim["kuru onay-dustu"]["kod"] == 1
+    assert uretilen["yukle"] == json.loads(BEKLENEN.read_text(encoding="utf-8"))["girisler"]["yukle"]
+
+
+def test_giris_noktasi_yayin_klip_taban_ile_ayni(uretilen):
+    """B8: `yayin_klip` son dosya dogrulamasi ve aciklama tamiri (verilen modelle) anahtar kapaliyken tabanla ayni."""
+    adim = _b8("yayin_klip", ("son dosya", "son dosya kurgu", "son dosya kayik", "aciklama", "aciklama dosya"))
+    assert adim["son dosya"]["kanitli"] is True and adim["son dosya kayik"]["kanitli"] is False
+    assert adim["aciklama"]["model_cagrisi"] == 1 and adim["aciklama dosya"]["a.json"].startswith("Patates")
+    assert uretilen["yayin_klip"] == json.loads(BEKLENEN.read_text(encoding="utf-8"))["girisler"]["yayin_klip"]

@@ -19,6 +19,7 @@ import buyuk_model as bm  # noqa: E402
 import klip_juri as kj  # noqa: E402
 import klip_oyun as ko  # noqa: E402
 import yayin_klip as yk  # noqa: E402
+import test_v4_e as v4e  # noqa: E402
 from test_komixi_buyuk_model import _ornek_neon_ham, _ornek_paket  # noqa: E402
 
 AYAR = {"duzen": "serit", "klip_oyun_dogrula": False, "klip_ses_yargisi": False, "juri_min_puan": 4}
@@ -41,7 +42,7 @@ def _kes_kos(tmp_path, klip, ham, hizalar=(), kurgu_sonuc=None):
     def ffmpeg(komut, cwd=None, **_):
         if cwd is not None:
             kesimler.append((float(komut[komut.index("-ss") + 1]), float(komut[komut.index("-t") + 1]), komut[-1]))
-            pathlib.Path(cwd, komut[-1]).touch()
+            pathlib.Path(cwd, komut[-1]).write_bytes(f"ffmpeg-{komut[-1]}-{len(kesimler)}-".encode() * 200)
         return mock.Mock(returncode=0, stderr="")
 
     def dogrula(_ff, yol):
@@ -50,20 +51,20 @@ def _kes_kos(tmp_path, klip, ham, hizalar=(), kurgu_sonuc=None):
             sure -= kurgu_sonuc["cikarilan_sn"]
         return {"sure_sn": sure, "genislik": 1080, "yukseklik": 1920, "ses": True}
 
-    gercek_incele = ko.neon_klip_incele
-
-    def incele(mp4, vod, klip_, ayar=None, **_):
-        return gercek_incele(mp4, vod, klip_, ayar, cagir=lambda y, i, s: {
-            "veri": dict(ham), "model": "gemini-4-neon", "sure_sn": 1.0, "onbellek": False})
-
-    uygula = mock.Mock(return_value=kurgu_sonuc)
-    with mock.patch.object(yk.subprocess, "run", side_effect=ffmpeg), \
-         mock.patch.object(yk, "klip_dogrula", side_effect=dogrula), \
-         mock.patch.object(bm, "komixi_etkin_mi", return_value=True), \
-         mock.patch.object(yk.klip_oyun, "neon_klip_incele", side_effect=incele), \
-         mock.patch.object(yk.klip_konusma, "dalga_hizasi", side_effect=list(hizalar)) as hiza, \
-         mock.patch.object(yk.klip_kurgu, "uygula", uygula):
-        bilgi = yk.klip_kes(dict(VOD), klip, tmp_path / "klip.mp4", "ff", "font", dict(AYAR))
+    # v4 step 9: the raw cut is reviewed through the line's single entry (klip_buyuk_hat.ham_incele); the fake model
+    # answer, the temp data dirs and the big-mode switch come from the v4 render fixture.
+    ortam = v4e.Render("test_ham_kesim_hattan_incelenir_son_dosya_kenarla_yerlesir")
+    ortam.setUp()
+    try:
+        ortam.yanit["inceleme"] = dict(ham)
+        uygula = mock.Mock(return_value=kurgu_sonuc)
+        with mock.patch.object(yk.subprocess, "run", side_effect=ffmpeg), \
+             mock.patch.object(yk, "klip_dogrula", side_effect=dogrula), \
+             mock.patch.object(yk.klip_konusma, "dalga_hizasi", side_effect=list(hizalar)) as hiza, \
+             mock.patch.object(yk.klip_kurgu, "uygula", uygula):
+            bilgi = yk.klip_kes(dict(VOD), klip, tmp_path / "klip.mp4", "ff", "font", dict(AYAR))
+    finally:
+        ortam.doCleanups()
     return bilgi, kesimler, uygula, hiza
 
 
@@ -90,22 +91,6 @@ def test_f1_ses_hizasi_sonrasi_neon_oyu_dokumle_ayni_saate_tasinir(tmp_path):
     assert _oy_hala_kanitli(klip)["kanitli"] is True
     assert bilgi["ses_hizasi"]["kaydirma_sn"] == -4.0
     assert kesimler[-1][:2] == (96.0, 30.0)
-
-
-def test_f1_hizali_klip_juride_son_dosya_bekletmesine_dusmez(tmp_path):
-    """F1 end to end: the S1 hold (`son_dosya_dogrulanamadi`) must not reject a valid aligned speech clip."""
-    klip = {**_ornek_paket(), "konusma_ses_referansi": dict(BAS_REF)}
-    _kes_kos(tmp_path, klip, _ornek_neon_ham(), _hiza(4.0, 0.0))
-    ikinci = {"model": "gemini/gemini-4-neon", "puan": 7.0, "onay": True,
-              "alinti": "Abi kendi bombama öldüm ya.", "espri_sn": 108.0,
-              "kurulum_alintisi": "Bak şimdi profesyonel atış geliyor.", "kurulum_sn": 96.5, "gerekce": "ikinci"}
-    mp4 = tmp_path / "klip.mp4"
-    with mock.patch.object(bm, "saglayici_musait", return_value=False):
-        sonuc = kj.buyuk_model_denetle(klip, mp4_yolu=mp4, ayar={"juri_min_puan": 4},
-                                       neon_ikinci_fn=lambda p, n, a, t: dict(ikinci))
-    assert sonuc.get("neden") != "son_dosya_dogrulanamadi", sonuc
-    assert sonuc["oylar"][0]["kanitli"] is True, sonuc["oylar"][0]
-    assert sonuc["onay"] is True, sonuc
 
 
 def _kirpmali_klip():

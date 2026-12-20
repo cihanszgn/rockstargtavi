@@ -175,13 +175,24 @@ def kur(veri_dizin, *, simdi=None, kuru=False, denetim=True) -> dict:
     if denetim:
         _onkosul(vd)
     if kuru:
-        return _kur(vd, simdi, True)
+        return _deneme_tanigi(vd, _kur(vd, simdi, True), True)
     b = bd._bm()
     try:
         with b._dosya_kilidi(vd / ESKI_KILIT_AD), bd._kilitli(vd):   # eski yazıcılar da dışarıda kalır
-            return _kur(vd, simdi, False)
+            return _deneme_tanigi(vd, _kur(vd, simdi, False), False)
     except (TimeoutError, bm_depo.KilitAlinamadi) as e:
         raise GocReddi(f"depo kilidi alınamadı ({type(e).__name__}); çalışan süreç olabilir") from e
+
+
+def _deneme_tanigi(vd: pathlib.Path, rapor: dict, kuru: bool) -> dict:
+    """B6 (i): önceden var olan tanıksız deneme deposu ilk tanığını geçişte alır; yoksa A4 onu kapalı tutar."""
+    import bm_sonuc
+    try:
+        if bm_sonuc.ilk_tanik(vd, kuru=kuru):
+            rapor["yazilacak"].append(bm_sonuc.IZ_AD)
+    except bm_sonuc.DepoKapali as e:
+        raise GocReddi(f"deneme deposu kilidi alınamadı ({e.neden}); çalışan süreç olabilir") from e
+    return rapor
 
 
 def _kur(vd: pathlib.Path, simdi, kuru: bool) -> dict:

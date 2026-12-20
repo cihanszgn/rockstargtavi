@@ -21,7 +21,9 @@ import os
 import pathlib
 import re
 import secrets
+import shlex
 import shutil
+import subprocess
 from typing import NamedTuple
 
 import bm_depo
@@ -301,3 +303,39 @@ def yayinla(oge_id, anlik, canli, ff, uzak, *, yol, kok, sure, ayar_oku=None, si
         return y
     finally:
         _temizle(h.dizin)
+
+
+class SshUzak:
+    """Medya sunucusu yetenekleri (§3.6): içerik özeti, geçici ada gönderim, ezmeyen bağlama, geçiciyi silme.
+    `hedef`: `sunucu:/dizin/`. Adlar yalnız hattın ürettiği biçimde kabul edilir; `ln` asla `-f` almaz."""
+    _AD = re.compile(r"[A-Za-z0-9_][A-Za-z0-9._-]*")
+
+    def __init__(self, hedef, calistir=None):
+        self.hedef = hedef
+        self.sunucu, _, self.dizin = hedef.partition(":")
+        self.calistir = calistir or subprocess.run
+
+    def _yol(self, ad):
+        if not self._AD.fullmatch(ad) or ".." in ad:
+            raise ValueError(f"geçersiz uzak ad: {ad!r}")
+        return shlex.quote(self.dizin + ad)
+
+    def _ssh(self, komut):
+        return self.calistir(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", self.sunucu, komut],
+                             capture_output=True, text=True, timeout=300)
+
+    def ozet(self, ad):
+        k = self._ssh(f"sha256sum -- {self._yol(ad)}")
+        return (k.stdout or "").split()[0] if k.returncode == 0 and (k.stdout or "").split() else None
+
+    def gonder(self, yerel, ad):
+        self._yol(ad)
+        k = self.calistir(["scp", "-q", "-B", "--", str(yerel), self.hedef + ad], capture_output=True, text=True, timeout=3600)
+        if k.returncode != 0:
+            raise OSError(f"scp başarısız: {(k.stderr or '').strip()[:200]}")
+
+    def bagla(self, gecici, ad):
+        return self._ssh(f"ln -- {self._yol(gecici)} {self._yol(ad)}").returncode == 0
+
+    def sil(self, ad):
+        self._ssh(f"rm -f -- {self._yol(ad)}")

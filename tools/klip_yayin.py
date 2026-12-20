@@ -727,17 +727,50 @@ def kirp_ve_denetle(o: dict, ayar: dict, juri: dict, esik: float):
     return kalite_denetle(o, ayar, tekrar=True, esik=esik)
 
 
+def _buyuk_hat():
+    """Büyük mod kapısı (§3.9): açıkken tek hat modülünü, kapalıyken None verir. Bu dosyada modu soran tek yer."""
+    import buyuk_model as bm
+    if not bm.komixi_etkin_mi():
+        return None
+    import klip_buyuk_hat
+    return klip_buyuk_hat
+
+
+def _buyuk_manifest(yol) -> None:
+    """Büyük modda hat yalnız işlenmiş manifesti yazar; başka `--manifest` yolu iki ayrı defter demektir."""
+    hat = _buyuk_hat()
+    if hat is not None and pathlib.Path(yol).resolve() != pathlib.Path(hat.ortam().manifest_yol).resolve():
+        raise Hata("büyük modda --manifest kullanılamaz: hat yalnız işlenmiş manifesti yazar")
+
+
+def _buyuk_onay(hat, o: dict, manifest: dict, metin: dict, ozet: str, otomatik: bool) -> str:
+    yeni = {"tur": o["tur"], "paket": o["goreli"], "yayinci": o["yayinci"], "oyun": o["oyun"], "kanal_url": o["kanal_url"],
+            "sure": o.get("sure"), "yayin_tarihi": o["yayin_tarihi"], "metin": metin,
+            "kaynak": {k: o["paket"].get(k) for k in ("vod_url", "kanal_url", "yayin_tarihi", "klip_baslangic_sn",
+                                                      "klip_bitis_sn", "dokum_metni")}}
+    pl = o.get("platformlar")
+    if pl and pl != kd.varsayilan_platformlar(o["tur"]):
+        yeni["platformlar"] = dict(pl)
+    s = hat.onay_kaydi(o, yeni, ozet, elle=not otomatik, manifest=manifest)
+    if s.durum.name == "TAMAM":
+        return f"{o['id']}: " + ("otomatik onaylandı (gizli)" if otomatik else "onaylandı")
+    if s.neden in ("sinif:HAZIR", "sinif:YAYINDA"):
+        return f"{o['id']}: zaten onaylı"
+    raise Hata(f"{o['id']}: {s.neden}; onaylanmadı")
+
+
 def kalite_denetle(o: dict, ayar: dict, tekrar=False, esik: float | None = None) -> dict:
     """Son dosya ve zamanlı söz kanıtı; eski tek-model puanı kapıyı açamaz.
     `esik`: jüri onay eşiği; verilmezse sosyal/ayarlar.json klip.juri_min_puan."""
-    import buyuk_model as bm
+    hat = _buyuk_hat()
+    if hat is not None:
+        return hat.kalite(o, ayar, esik, tekrar)
     import klip_gorunurluk as kg
     import klip_juri as kj
     if esik is None:
         esik = sy.klip_ayari(sosyal_ayar_oku())['juri_min_puan']
     paket = dict(o['paket'])
-    buyuk_mod = bm.komixi_etkin_mi()
-    beklenen_surum = kj.BUYUK_SURUM if buyuk_mod else kj.SURUM
+    beklenen_surum = kj.SURUM
     once = o.get('_kalite') or {}
     eski_juri = once.get('juri') or {}
     ayni_kural = eski_juri.get('surum') == beklenen_surum and eski_juri.get('esik') == esik
@@ -747,15 +780,11 @@ def kalite_denetle(o: dict, ayar: dict, tekrar=False, esik: float | None = None)
             return once
     gor = kg.denetle(o['mp4'], paket)
     # Kaydedilmiş oylar tekrar alıntı/zaman kontrolünden geçer; geçersiz eski oylar yetmez.
-    if once.get('juri') and not buyuk_mod:
+    if once.get('juri'):
         paket['juri'] = once['juri']
     try:
         if not gor['onay']:
             juri = {}
-        elif buyuk_mod:
-            juri = kj.buyuk_model_denetle(
-                paket, mp4_yolu=o['mp4'], ayar={**(ayar.get('ayar') or {}), 'juri_min_puan': esik},
-            )
         else:
             juri = kj.denetle(paket, {**(ayar.get('ayar') or {}), 'konusma_bulut': True, 'juri_min_puan': esik})
     except (OSError, RuntimeError, ValueError, KeyError, subprocess.SubprocessError) as e:
@@ -771,6 +800,10 @@ def kalite_denetle(o: dict, ayar: dict, tekrar=False, esik: float | None = None)
 
 
 def kalite_reddi(o: dict, manifest: dict, kalite: dict, otomatik=False):
+    hat = _buyuk_hat()
+    if hat is not None:
+        hat.red_yaz(o, kalite, otomatik=otomatik, manifest=manifest)
+        return
     kayit = manifest.setdefault('ogeler', {}).setdefault(o['id'], {'tur': 'klip', 'paket': o['goreli']})
     kayit.update(kalite=kalite, otomatik_red={'zaman': ks.simdi_iso(), 'neden': kalite['neden']})
     if (kalite.get('juri') or {}).get('gecici'):
@@ -783,6 +816,9 @@ def kalite_reddi(o: dict, manifest: dict, kalite: dict, otomatik=False):
 def onayla_bir(o: dict, ogeler: list[dict], manifest: dict, kucuk_no: int | None, ayar: dict, otomatik: bool = False,
                elle_kurtar: bool = False) -> str:
     """otomatik=True: Cio'nun elle onayı yerine `onay.otomatik` işaretli onay (YouTube'a yalnız GİZLİ yüklenir; bkz. otomatik_gizli)."""
+    hat = _buyuk_hat() if o["tur"] == "klip" else None
+    if hat is not None and elle_kurtar:
+        raise Hata(hat.kurtarma_yok(o))
     if o["tur"] == "derleme":
         kucuk = kucuk_resim_sec(o, kucuk_no)
     else:
@@ -810,6 +846,8 @@ def onayla_bir(o: dict, ogeler: list[dict], manifest: dict, kucuk_no: int | None
             kalite_reddi(o, manifest, kalite, otomatik)
             raise Hata(f"{o['id']}: {kalite['neden']}; onaylanmadı")
     ozet = ozet_onay(o, kucuk)
+    if hat is not None:
+        return _buyuk_onay(hat, o, manifest, metin, ozet, otomatik)
     import komixi_kutuphane as kk
     video_ozeti = kk.video_sha256(o['mp4'], taze=True)
     eski = (manifest["ogeler"].get(o["id"]) or {})
@@ -849,6 +887,7 @@ def komut_onayla(args) -> int:
     ogeler = tara(d, ayar)
     kayit = liste_kaydi_oku()
     yol = manifest_yolu(args.manifest)
+    _buyuk_manifest(yol)
     manifest = ks.yukle(yol)
     secilen = [hedef_coz(t, ogeler, kayit) for t in args.hedefler]
     hata = 0
@@ -1661,10 +1700,44 @@ def scp_yukle(yerel: pathlib.Path, hedef: str, ad: str) -> None:
         raise Hata(f"{ad}: sunucudaki boyut ({boyut}) yerelle ({yerel.stat().st_size}) aynı değil")
 
 
+def _turev(ff: str, rol: str, kaynak, cikti, sure: float) -> None:
+    """Hattın istediği tek türevi üretir (ölçüler `klip_dosyalari` ile aynıdır)."""
+    boyut = {"mp4_720": ("720:1280", "24", "96k"), "mp4_540": ("540:960", "26", "80k")}
+    if rol == "kapak":
+        ffmpeg_kos(ff, "-ss", f"{min(1.2, sure / 3):.2f}", "-i", str(kaynak), "-frames:v", "1", "-q:v", "2", str(cikti))
+        return
+    olcu, crf, ses = boyut[rol]
+    ffmpeg_kos(ff, "-i", str(kaynak), "-vf", f"scale={olcu}:flags=lanczos", "-c:v", "libx264", "-preset", "slow",
+               "-crf", crf, "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", ses, "-movflags", "+faststart", str(cikti))
+
+
+def _buyuk_yukle(hat, o: dict, manifest: dict, hedef: str, kuru: bool) -> int:
+    """`komut_yukle` erken dalı: karar, mühür, türevler ve uzak yayın hattındır; burada yalnız ffmpeg ve sunucu verilir."""
+    import klip_manifest as km
+    if kuru:
+        print(f"[kuru] {o['id']} (klip)  büyük mod: hat sınıfı, mühürü ve dosya özetini gönderimde denetler  hedef: {hedef}")
+        return 0
+    try:
+        ff = yk.ffmpeg_bul()
+        sure = sure_olc(ff, o["mp4"])
+        s = hat.yukle(o, lambda rol, kaynak, cikti: _turev(ff, rol, kaynak, cikti, sure), km.SshUzak(hedef),
+                      sure=round(sure, 2), manifest=manifest)
+    except (Hata, yk.KlipHatasi, OSError, subprocess.SubprocessError) as e:
+        print(f"HATA {o['id']}: {e}")
+        return 1
+    if s.durum.name == "TAMAM":
+        print(f"{o['id']}: yüklendi, yayında")
+        return 0
+    print(f"YÜKLENMEDİ {o['id']}: {s.neden}")
+    return 1
+
+
 def komut_yukle(args) -> int:
     d = yk.calisma_dizini()
     ogeler = tara(d)
     yol = manifest_yolu(args.manifest)
+    _buyuk_manifest(yol)
+    hat = _buyuk_hat()
     manifest = ks.yukle(yol)
     hedef = hedef_dogrula(args.hedef or os.environ.get("KLIP_YUKLEME_HEDEFI") or YUKLEME_HEDEFI_VARSAYILAN)
     sec = set(args.idler or [])
@@ -1679,6 +1752,9 @@ def komut_yukle(args) -> int:
         if o is None:
             print(f"ATLANDI {oge_id}: paket yerelde bulunamadı ({kayit.get('paket')})")
             hata = 1
+            continue
+        if hat is not None and o["tur"] == "klip":
+            hata |= _buyuk_yukle(hat, o, manifest, hedef, args.kuru)
             continue
         ad = kayit["onay"].get("kucuk_resim")
         guncel = ozet_onay(o, o["json"].parent / ad if ad else None)
@@ -1831,9 +1907,8 @@ def gecerli_juri_surumu():
     """Kayıtlı jüri kararının karşılaştırılacağı sürüm; kalite_denetle ile aynı kural. Büyük model modunda kayıtlar
     kj.BUYUK_SURUM taşır: kj.SURUM ile karşılaştırmak reddedilmiş her klibi her turda yeniden yargılatıp günlük
     bütçeyi yakıyordu (heyet-1 F5)."""
-    import buyuk_model as bm
     import klip_juri as kj
-    return kj.BUYUK_SURUM if bm.komixi_etkin_mi() else kj.SURUM
+    return kj.BUYUK_SURUM if _buyuk_hat() is not None else kj.SURUM
 
 
 def juri_kurali_degisti(e: dict | None, surum: int, esik: float) -> bool:
@@ -1871,6 +1946,95 @@ def kuyruga_yaz(o: dict, manifest: dict) -> int:
     return 0 if eski else 1
 
 
+def _buyuk_sec(hat, ogeler, manifest, sosyal, kayit, gun, ayar, en_cok, en_eski) -> tuple[list[dict], list[str]]:
+    """`otomatik_sec` erken dalı (E1): her klip için önce hattın sınıfı sorulur, seçicinin kendi süzgeçleri ondan
+    sonra gelir. Kırpma, kuyruk kaydı ve saklı eski oylar yoktur: karar hattın aşama deposundadır; günlük tavana
+    takılan klip `ONAY_GEREK` sınıfında son gününe (`buyuk.oto_son_epoch`) kadar bekler ve tazelik sınırına takılmaz."""
+    k = sy.klip_ayari(sosyal)
+    hak = (min(k['gizli_gunluk_en_fazla'] - sy.komixi_gizli_sayisi(kayit, gun),
+               k['komixi_gunluk_toplam'] - sy.komixi_bugunku_sayi(kayit, gun)) - len(otomatik_bekleyenler(manifest)))
+    if en_cok is not None:
+        hak = min(hak, en_cok)
+    secilen, notlar, adaylar = [], [], []
+    sayi = {"eski": 0, "icerik": 0, "kaynak": 0, "zayif": 0, "jenerik": 0, "yeniden": 0}
+    sablonlar = derleme.sablon_listesi()
+    ay = ayar.get('ayar') or {}
+    sayac: dict = {}
+    for o in ogeler:
+        if o["tur"] != "klip":
+            continue
+        if not hat.aday(o, (manifest.get("ogeler") or {}).get(o["id"]), manifest=manifest):
+            continue
+        e = (manifest.get("ogeler") or {}).get(o["id"]) or {}
+        if o["yok_notu"]:
+            continue
+        if en_eski is not None and o.get("_sinif") != "ONAY_GEREK":
+            try:
+                if o["mp4"].stat().st_mtime < en_eski:
+                    sayi["eski"] += 1
+                    continue
+            except OSError:
+                continue
+        if e.get("otomatik") is not True or ks.onay_gecerli(e) or e.get("beklet") or e.get("youtube"):
+            continue  # Cio'nun dokunduğu kayıt: otomatik akış almaz
+        if (o.get("platformlar") or {}).get("youtube") is False:
+            continue
+        paket = o.get("paket") or {}
+        icerik = paket.get("konusma_puani")
+        if type(icerik) not in (int, float) or not k["otomatik_min_konusma_puani"] <= icerik <= 10:
+            sayi["icerik"] += 1
+            continue
+        if ay.get('konusma_kaynak_denetimi'):
+            denetimler = [paket.get('konusma_kaynak_denetimi')]
+            if ay.get('konusma_sosyal_ayri') and (paket.get('kisa_aciklama') or paket.get('aciklama_yazisi')):
+                denetimler.append(paket.get('sosyal_kaynak_denetimi'))
+            if any(not isinstance(x, dict) or x.get('onay') is not True for x in denetimler):
+                sayi["kaynak"] += 1
+                continue
+        sohbet = _sohbet_puani(o)
+        if icerik < 9 and sohbet is not None and sohbet < k["otomatik_min_sohbet_puani"]:
+            sayi["zayif"] += 1
+            continue
+        if any(not derleme.vurucu_mu(b, sablonlar) or ks.tr_kucuk(b.split("|", 1)[0].strip()).endswith(" yayınından kesit")
+               for b in map(ks.sade, (paket.get("baslik"), o["metin"]["baslik"]))):
+            sayi["jenerik"] += 1
+            continue
+        if not hat.yeniden_hak(o, sayac):
+            continue
+        sayi["yeniden"] += o.get("_oncelik") == "backfill"
+        kalite = kalite_denetle(o, ayar)
+        if not kalite['onay']:
+            kalite_reddi(o, manifest, kalite, otomatik=True)
+            notlar.append(f"{o['id']}: {kalite['neden']}")
+            continue
+        adaylar.append((kalite['puan'], icerik, o))
+    adaylar.sort(key=lambda aday: aday[:2], reverse=True)
+    yayinci_sayisi: dict[str, int] = {}
+    for _, _, o in adaylar:
+        yayinci = str(o.get("yayinci") or "")
+        if hak <= 0 or (k["otomatik_yayinci_basina"] and yayinci_sayisi.get(yayinci, 0) >= k["otomatik_yayinci_basina"]):
+            continue
+        if o["kufur"] and not k["otomatik_kufurlu_izin"]:
+            notlar.append(f"{o['id']}: küfür uyarısı var, otomatik onaylanmadı")
+            continue
+        try:
+            onayla_bir(o, ogeler, manifest, None, ayar, otomatik=True)
+        except (Hata, RuntimeError, OSError) as h:
+            notlar.append(str(h))
+            continue
+        secilen.append(o)
+        yayinci_sayisi[yayinci] = yayinci_sayisi.get(yayinci, 0) + 1
+        hak -= 1
+    for anahtar, metin in (("yeniden", "eski kararlı klip büyük hatta yeniden değerlendirildi: {n}"),
+                           ("icerik", "içerik puanı düşük/yok: {n} klip"), ("kaynak", "kaynak denetimi onayı yok: {n} klip"),
+                           ("zayif", "{n} klip izleyici tepkisi zayıf olduğu için otomatik akışa alınmadı"),
+                           ("jenerik", "jenerik başlık: {n} klip"),
+                           ("eski", "{n} eski klip (tazelik sınırından önce kesilmiş) otomatik akışa alınmadı")):
+        if sayi[anahtar]:
+            notlar.append(metin.format(n=sayi[anahtar]))
+    return secilen, notlar
+
+
 def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, gun: str, ayar: dict,
                  en_cok: int | None = None, en_eski: float | None = None, kirpma_izin=True) -> tuple[list[dict], list[str]]:
     """Otomatik onaylanacak klipleri seçer ve MANIFESTE işler (kuru çalışmada kopya verilir).
@@ -1887,6 +2051,9 @@ def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, 
     değişince yeniden aday olur; saklı oylar yeniden değerlendirilir, eksik aileler sorulur. Bütün kapıları geçip günlük
     tavana takılan klip `kuyruk` ile sıraya yazılır, `otomatik_kuyruk_gun` boyunca tazelik sınırına takılmaz ve puan sırasıyla çıkar.
     -> (onaylananlar, atlama notları)"""
+    hat = _buyuk_hat()
+    if hat is not None:
+        return _buyuk_sec(hat, ogeler, manifest, sosyal, kayit, gun, ayar, en_cok, en_eski)
     import klip_juri as kj
     k = sy.klip_ayari(sosyal)
     kullanilan = sy.komixi_bugunku_sayi(kayit, gun)
@@ -2151,6 +2318,59 @@ def gizli_bildir(manifest: dict, tur_basi: str | None, tur_satirlari: list[str],
     return len(bekleyen)
 
 
+def _buyuk_yedek(hat, ogeler, manifest, sosyal, ay, en_eski) -> tuple[list[str], list[str]]:
+    """`eksik_kaynak_denetimi_tamamla` erken dalı (E1): önce hattın sınıfı; inceleme hattın tek girişinden (`ham_incele`,
+    `backfill` payı, tur başına tavan) alınır ve yalnız pakete yazılır. Manifeste red yazılmaz: karar hattındır."""
+    import klip_konusma as kk
+    k = sy.klip_ayari(sosyal)
+    sablonlar = derleme.sablon_listesi()
+    bilgiler, notlar, sayac = [], [], {}
+    for o in ogeler:
+        if o['tur'] != 'klip':
+            continue
+        if not hat.aday(o, (manifest.get('ogeler') or {}).get(o['id']), yeniden=True, manifest=manifest):
+            continue
+        e = (manifest.get('ogeler') or {}).get(o['id']) or {}
+        paket = o.get('paket') or {}
+        if o['yok_notu'] or isinstance(paket.get('neon_inceleme'), dict):
+            continue
+        try:
+            if en_eski is not None and o['mp4'].stat().st_mtime < en_eski:
+                continue
+        except OSError:
+            continue
+        if e.get('otomatik') is not True or e.get('beklet') or e.get('youtube'):
+            continue
+        if (o.get('platformlar') or {}).get('youtube') is False:
+            continue
+        icerik = paket.get('konusma_puani')
+        if type(icerik) not in (int, float) or not k['otomatik_min_konusma_puani'] <= icerik <= 10:
+            continue
+        if any(not derleme.vurucu_mu(b, sablonlar) or ks.tr_kucuk(b.split('|', 1)[0].strip()).endswith(' yayınından kesit')
+               for b in map(ks.sade, (paket.get('baslik'), o['metin']['baslik']))):
+            continue
+        if not (paket.get('dokum_cumleleri') or str(paket.get('dokum_metni') or '').strip()) or not hat.yeniden_hak(o, sayac):
+            continue
+        s = hat.ham_incele(o['mp4'], {'yayinci': o.get('yayinci'), 'oyun': o.get('oyun')}, paket, o['id'], ayar=ay,
+                           oncelik='backfill')
+        if s.durum.name != "TAMAM":
+            notlar.append(f"{o['id']}: Neon inceleme tamamlanamadı ({s.neden})")
+            continue
+        inc = s.deger
+        paket.update(neon_inceleme=inc, degraded_no_audio=bool(inc.get('degraded_no_audio')),
+                     oyun_dogrulama=inc['oyun_dogrulama'], konusma_kaynak_denetimi=inc['konusma_kaynak_denetimi'],
+                     sosyal_kaynak_denetimi=inc['sosyal_kaynak_denetimi'])
+        if inc['konusma_kaynak_denetimi'].get('onay') is True:
+            bilgiler.append(f"Neon inceleme onaylandı: {o['id']}")
+        else:
+            notlar.append(f"{o['id']}: kaynak_vetosu ({inc['konusma_kaynak_denetimi'].get('neden') or 'Neon incelemesi onaylamadı'})")
+        try:
+            kk.json_yaz(o['json'], paket)
+        except OSError as h:
+            notlar.append(f"{o['id']}: Neon incelemesi pakete yazılamadı ({h})")
+    return bilgiler, notlar
+
+
 def eksik_kaynak_denetimi_tamamla(ogeler: list[dict], manifest: dict, sosyal: dict, ayar: dict,
                                   en_eski: float | None = None, *, model=None) -> tuple[list[str], list[str]]:
     """Kaynak denetimi eksik kalmış ama geçerli konuşma puanı ve dökümü olan kliplerde bağımsız
@@ -2159,6 +2379,9 @@ def eksik_kaynak_denetimi_tamamla(ogeler: list[dict], manifest: dict, sosyal: di
     ay = ayar.get('ayar') or {}
     if not ay.get('konusma_kaynak_denetimi'):
         return [], []
+    hat = _buyuk_hat()
+    if hat is not None:
+        return _buyuk_yedek(hat, ogeler, manifest, sosyal, ay, en_eski)
     import klip_juri as kj
     import klip_konusma as kk
     k = sy.klip_ayari(sosyal)
@@ -2215,37 +2438,6 @@ def eksik_kaynak_denetimi_tamamla(ogeler: list[dict], manifest: dict, sosyal: di
         if not dokum:
             continue
         degisti = False
-        import buyuk_model as bm
-        if model is None and bm.komixi_etkin_mi() and o.get('mp4') and pathlib.Path(o['mp4']).is_file():
-            if not isinstance(paket.get('neon_inceleme'), dict):
-                try:
-                    import klip_oyun as ko
-                    inc = ko.neon_klip_incele(o['mp4'], {'yayinci': o.get('yayinci'), 'oyun': o.get('oyun')},
-                                              paket, ay, astra_yedek=False, oncelik='backfill')
-                except bm.BuyukModelEngelli as h:
-                    notlar.append(f"{o['id']}: büyük model engelli ({str(h)[:120]})")
-                    continue
-                except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as h:
-                    notlar.append(f"{o['id']}: Neon inceleme tamamlanamadı ({type(h).__name__}: {str(h)[:120]})")
-                    continue
-                paket['neon_inceleme'] = inc
-                paket['degraded_no_audio'] = bool(inc.get('degraded_no_audio'))
-                paket['oyun_dogrulama'] = inc['oyun_dogrulama']
-                paket['konusma_kaynak_denetimi'] = inc['konusma_kaynak_denetimi']
-                paket['sosyal_kaynak_denetimi'] = inc['sosyal_kaynak_denetimi']
-                degisti = True
-                if inc['konusma_kaynak_denetimi'].get('onay') is True:
-                    bilgiler.append(f"Neon inceleme onaylandı: {o['id']}")
-                else:
-                    neden_metin = str(inc['konusma_kaynak_denetimi'].get('neden') or 'Neon incelemesi onaylamadı')
-                    _red_yaz(o, 'kaynak_vetosu', neden_metin)
-                    notlar.append(f"{o['id']}: kaynak_vetosu ({neden_metin})")
-            if degisti and o.get('json'):
-                try:
-                    kk.json_yaz(o['json'], paket)
-                except OSError as h:
-                    notlar.append(f"{o['id']}: Neon incelemesi pakete yazılamadı ({h})")
-            continue
         denetim = paket.get('konusma_kaynak_denetimi')
         if denetim is None:
             kayit = [{'id': o['id'], 'dokum': dokum,
@@ -2310,6 +2502,10 @@ def komut_otomatik_gizli(args) -> int:
         return 0
     if getattr(args, "buyuk_model", False):
         os.environ["BUYUK_MODEL_KOMIXI"] = "1"
+    if args.kuru and _buyuk_hat() is not None:
+        print("[kuru] büyük modda kuru seçim yapılmaz (hat her değerlendirmeyi kaydeder); bir şey yapılmadı")
+        return 0
+    _buyuk_manifest(manifest_yolu(args.manifest))
     sosyal = sosyal_ayar_oku()
     if not sy.klip_ayari(sosyal)["otomatik_gizli"]:
         print("otomatik gizli kapalı (sosyal/ayarlar.json → klip.otomatik_gizli); bir şey yapılmadı")

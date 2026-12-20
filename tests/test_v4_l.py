@@ -22,6 +22,7 @@ ARACLAR = KOK / "tools"
 sys.path.insert(0, str(ARACLAR))
 
 import bm_defter as bd  # noqa: E402
+import bm_depo  # noqa: E402
 import bm_goc as bg  # noqa: E402
 import buyuk_model as bm  # noqa: E402
 
@@ -1028,6 +1029,73 @@ class DefterStres(Temel):
             self.assertGreater(len(gozlem), 3)
             self.assertEqual(self.iz()["ozet"], sha(self.L.read_bytes()))
             self.assertEqual(d["nesil"], 41)
+
+
+class TL11cIlkTanik(Temel):
+    """B6 (i): geçiş, önceden var olan tanıksız deneme deposuna ilk tanığı yazar; bozuk ya da tanığıyla çelişen depo
+    kapalı kalır (A4)."""
+
+    DEPO = {"surum": 3, "kayitlar": {}, "gonderimler": {},
+            "gecmis": [{"clip": "klip-1", "tur": 1, "neden": "elle", "epoch": 5.0}]}
+
+    def _bs(self):
+        import bm_sonuc
+        return bm_sonuc
+
+    def _depo(self, veri=None):
+        bs = self._bs()
+        y = self.vd / bs.DEPO_AD
+        y.write_bytes(bm_depo.kodla(self.DEPO if veri is None else veri))
+        return y, self.vd / bs.IZ_AD
+
+    def _kapali(self):
+        bs = self._bs()
+        try:
+            bs.oku(self.vd)
+        except bs.DepoKapali as e:
+            return e.neden
+        return None
+
+    def test_gecis_ilk_tanigi_yazar(self):
+        bs = self._bs()
+        depo, iz = self._depo()
+        once = depo.read_bytes()
+        self.assertEqual(self._kapali(), "depo_uyusmuyor", "hazırlık: tanıksız depo açık")
+        kuru = self.kur(kuru=True)
+        self.assertIn(bs.IZ_AD, kuru["yazilacak"])
+        self.assertFalse(iz.exists(), "kuru koşu tanık yazdı")
+        rapor = self.kur()
+        self.assertIn(bs.IZ_AD, rapor["yazilacak"])
+        self.assertEqual(json.loads(iz.read_bytes()),
+                         {"surum": 1, "ozet": hashlib.sha256(once).hexdigest(), "onceki": ""})
+        self.assertEqual(depo.read_bytes(), once)
+        self.assertEqual(bs.oku(self.vd)["gecmis"], self.DEPO["gecmis"])
+        self.assertNotIn(bs.IZ_AD, self.kur()["yazilacak"], "yinelenen geçiş tanığı yeniden yazdı")
+
+    def test_deposu_olmayan_gecis_tanik_yazmaz(self):
+        bs = self._bs()
+        self.assertNotIn(bs.IZ_AD, self.kur()["yazilacak"])
+        self.assertFalse((self.vd / bs.IZ_AD).exists())
+
+    def test_bozuk_depo_taniklanmaz(self):
+        bs = self._bs()
+        for ad, veri in (("alan eksik", {"surum": 3, "kayitlar": {}}), ("bicim", None)):
+            with self.subTest(ad):
+                depo, iz = self._depo(veri or self.DEPO)
+                if veri is None:
+                    depo.write_bytes(b"{yarim")
+                self.assertNotIn(bs.IZ_AD, self.kur()["yazilacak"])
+                self.assertFalse(iz.exists())
+                self.assertEqual(self._kapali(), "depo_bozuk")
+
+    def test_celisen_tanik_ezilmez(self):
+        bs = self._bs()
+        depo, iz = self._depo()
+        eski = bm_depo.kodla({"surum": 1, "ozet": "0" * 64, "onceki": ""})
+        iz.write_bytes(eski)
+        self.assertNotIn(bs.IZ_AD, self.kur()["yazilacak"])
+        self.assertEqual(iz.read_bytes(), eski)
+        self.assertEqual(self._kapali(), "depo_uyusmuyor")
 
 
 if __name__ == "__main__":

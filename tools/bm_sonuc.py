@@ -9,6 +9,7 @@ kanıtlı (gönderim öncesi) defter iadesiyle bir azalır. Bozuk ya da kilitlen
 """
 from __future__ import annotations
 
+import contextlib
 import dataclasses
 import enum
 import hashlib
@@ -263,6 +264,31 @@ def _islem(veri_dizin, fn, simdi=None):
         raise DepoKapali("kilit_mesgul") from None
     except OSError:
         raise DepoKapali("depo_yazilamadi") from None
+
+
+def ilk_tanik(veri_dizin, *, kuru=False) -> bool:
+    """Geçiş (B6): önceden var olan, geçerli ve TANIKSIZ depoya ilk tanığı yazar; yazılacak bir şey varsa `True`.
+
+    Tanığı olan depoya dokunmaz (çelişen tanık ezilmez), bozuk depoyu tanıklamaz: ikisi de kapalı kalır. Yalnız
+    `bm_goc kur` çağırır; olağan yol tanıksız depoyu açmaz.
+    """
+    yol = _yol(veri_dizin)
+    iz_yol = yol.with_name(IZ_AD)
+    try:
+        with contextlib.nullcontext() if kuru else bm_depo.kilit(bm_depo.kilit_yolu(yol), KILIT_BEKLE_SN):
+            if iz_yol.exists():
+                return False
+            try:
+                veri, ham = bm_depo.oku_sikica(yol)
+            except (bm_depo.DepoYok, bm_depo.DepoBozuk):
+                return False
+            if not _gecerli(veri):
+                return False
+            if not kuru:
+                bm_depo.yaz_atomik(iz_yol, {"surum": 1, "ozet": hashlib.sha256(ham).hexdigest(), "onceki": ""})
+            return True
+    except bm_depo.KilitAlinamadi:
+        raise DepoKapali("kilit_mesgul") from None
 
 
 def oku(veri_dizin) -> dict:

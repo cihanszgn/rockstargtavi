@@ -52,8 +52,7 @@ RET = {"surum": 1, "onay": False, "neden": "komedi_puani_dusuk",
 
 
 @pytest.mark.parametrize("buyuk_mod, kayit_surumu, yeniden_yargilanir", [
-    (True, kj.BUYUK_SURUM, False),   # the defect: judged again every 3 h
-    (True, kj.SURUM, True),          # an old small-model verdict is a changed rule in big-model mode
+    # v4 step 9: the big-mode rows moved to the line's selector (tests/test_v4_e.py::Secici)
     (False, kj.SURUM, False),        # legacy mode unchanged
     (False, kj.BUYUK_SURUM, True),   # legacy mode unchanged
 ])
@@ -65,22 +64,6 @@ def test_f5_otomatik_sec_ayni_kuralla_reddedilmis_klibi_yeniden_yargilamaz(tmp_p
          mock.patch.object(ky, "kirp_ve_denetle", return_value=None):
         ky.otomatik_sec([_oge(tmp_path)], manifest, SOSYAL, {}, "2026-12-15", {"ayar": {}})
     assert denetle.call_count == (1 if yeniden_yargilanir else 0)
-
-
-@pytest.mark.parametrize("buyuk_mod, kayit_surumu, yeniden_incelenir", [
-    (True, kj.BUYUK_SURUM, False),
-    (True, kj.SURUM, True),
-])
-def test_f5_eksik_kaynak_denetimi_ayni_kuralla_reddedilmis_klibe_neon_harcamaz(tmp_path, buyuk_mod, kayit_surumu,
-                                                                               yeniden_incelenir):
-    manifest = _reddedilmis(kayit_surumu)
-    oge = _oge(tmp_path)
-    oge["paket"].pop("neon_inceleme", None)
-    with mock.patch.object(bm, "komixi_etkin_mi", return_value=buyuk_mod), \
-         mock.patch.object(ko, "neon_klip_incele",
-                           side_effect=bm.BuyukModelEngelli("sahte: çağrı sayılır")) as incele:
-        ky.eksik_kaynak_denetimi_tamamla([oge], manifest, SOSYAL, {"ayar": {"konusma_kaynak_denetimi": True}})
-    assert incele.call_count == (1 if yeniden_incelenir else 0)
 
 
 # ---------------------------------------------------------------------------------------------------------------

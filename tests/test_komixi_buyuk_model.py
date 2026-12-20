@@ -103,126 +103,6 @@ def test_neon_klip_incele_birlesik_alanlari_esler(tmp_path):
     assert inc["juri_oyu"]["kurulum_sn"] == 100.5
 
 
-def test_buyuk_model_juri_neon_ve_astra_medyan(tmp_path):
-    mp4 = tmp_path / "k.mp4"
-    mp4.write_bytes(b"mp4")
-    paket = _ornek_paket()
-    vod = {"yayinci": "Eray", "oyun": "Counter-Strike 2"}
-    inc = ko.neon_klip_incele(
-        mp4, vod, paket,
-        cagir=lambda y, i, s: {"veri": _ornek_neon_ham(puan=8.0), "model": "gemini-4-neon", "sure_sn": 1.0, "onbellek": False},
-    )
-    paket["neon_inceleme"] = inc
-
-    def sahte_astra(p, n_oy, a):
-        return {
-            "model": "codex/gpt-6.3-astra",
-            "puan": 6.0,
-            "alinti": "Abi kendi bombama öldüm ya.",
-            "espri_sn": 112.0,
-            "kurulum_alintisi": "Bak şimdi profesyonel atış geliyor.",
-            "kurulum_sn": 100.5,
-            "gerekce": "Komik zamanlama.",
-        }
-
-    sonuc = kj.buyuk_model_denetle(paket, mp4_yolu=mp4, ayar={"juri_min_puan": 4}, astra_fn=sahte_astra)
-    assert sonuc["onay"] is True
-    assert sonuc["puan"] == 7.0
-    assert sonuc["aileler"] == ["gemini", "gpt"]
-    assert sonuc.get("tek_buyuk_saglayici") is None
-
-
-def test_buyuk_model_juri_astra_kopru_modu(tmp_path):
-    """DA item 1: Astra unavailable -> requires fresh-context 2nd Neon pass with different prompt seed."""
-    mp4 = tmp_path / "k.mp4"
-    mp4.write_bytes(b"mp4")
-    paket = _ornek_paket()
-    inc = ko.neon_klip_incele(
-        mp4, paket, paket,
-        cagir=lambda y, i, s: {"veri": _ornek_neon_ham(puan=7.0), "model": "gemini-4-neon", "sure_sn": 1.0, "onbellek": False},
-    )
-    paket["neon_inceleme"] = inc
-    tohumlar = []
-
-    def sahte_ikinci_neon(p, n_oy, a, tohum):
-        tohumlar.append(tohum)
-        return {
-            "model": "gemini/gemini-4-neon",
-            "puan": 6.0,
-            "onay": True,
-            "alinti": "Abi kendi bombama öldüm ya.",
-            "espri_sn": 112.0,
-            "kurulum_alintisi": "Bak şimdi profesyonel atış geliyor.",
-            "kurulum_sn": 100.5,
-            "gerekce": "Bağımsız ikinci geçiş onayı.",
-        }
-
-    with mock.patch.object(bm, "saglayici_musait", return_value=False):
-        sonuc = kj.buyuk_model_denetle(
-            paket, mp4_yolu=mp4, ayar={"juri_min_puan": 4}, neon_ikinci_fn=sahte_ikinci_neon,
-        )
-    assert sonuc["onay"] is True
-    assert sonuc["tek_buyuk_saglayici"] is True
-    assert sonuc["kopru_ikinci_gecis"] is True
-    assert sonuc["gecerli_oy"] == 2
-    assert sonuc["puan"] == 6.5
-    assert sonuc["aileler"] == ["gemini"]
-    assert len(tohumlar) == 1 and tohumlar[0]
-
-
-def test_degraded_no_audio_asla_otomatik_onaylanmaz(tmp_path):
-    mp4 = tmp_path / "k.mp4"
-    mp4.write_bytes(b"mp4")
-    paket = _ornek_paket()
-    inc = ko.astra_kolaj_incele(
-        mp4, paket, paket,
-        cagir=lambda y, i, s: {"veri": _ornek_neon_ham(puan=9.0), "model": "gpt-6.3-astra", "sure_sn": 1.0, "onbellek": False},
-    )
-    assert inc["degraded_no_audio"] is True
-    paket["neon_inceleme"] = inc
-    paket["degraded_no_audio"] = True
-
-    sonuc = kj.buyuk_model_denetle(paket, mp4_yolu=mp4, ayar={"juri_min_puan": 4})
-    assert sonuc["onay"] is False
-    assert sonuc["gecici"] is True
-    assert sonuc["neden"] == "degraded_no_audio"
-
-    # Also verify klip_yayin.otomatik_sec never auto-uploads degraded_no_audio
-    oge = {
-        "id": "eray-klip-01",
-        "tur": "klip",
-        "yok_notu": "",
-        "mp4": mp4,
-        "goreli": "eray/klip-01.json",
-        "yayinci": "Eray",
-        "kufur": False,
-        "platformlar": {"youtube": True},
-        "metin": {"baslik": "Eray kendi bombasına uçuyor"},
-        "paket": paket,
-    }
-    manifest = {"ogeler": {}}
-    sosyal = {"klip": {"otomatik_gizli": True, "gizli_gunluk_en_fazla": 6, "juri_min_puan": 4}}
-    secilen, notlar = ky.otomatik_sec([oge], manifest, sosyal, {}, "2026-12-15", {"ayar": {}})
-    assert secilen == []
-    assert any("degraded_no_audio" in n for n in notlar)
-    assert manifest["ogeler"]["eray-klip-01"]["otomatik_red"]["gecici"] is True
-
-
-def test_buyuk_model_engelli_gecici_red_verir(tmp_path):
-    mp4 = tmp_path / "k.mp4"
-    mp4.write_bytes(b"mp4")
-    paket = _ornek_paket()
-
-    def engelli_neon(*a, **k):
-        raise bm.BuyukModelEngelli("kota dolu", en_erken_sifirlama="2026-12-16 09:00")
-
-    sonuc = kj.buyuk_model_denetle(paket, mp4_yolu=mp4, ayar={"juri_min_puan": 4}, neon_fn=engelli_neon)
-    assert sonuc["onay"] is False
-    assert sonuc["gecici"] is True
-    assert sonuc["neden"] == "buyuk_model_engelli"
-    assert sonuc["en_erken_sifirlama"] == "2026-12-16 09:00"
-
-
 def test_neon_vod_tara_dokum_ve_zirve_proxy_birlesir(tmp_path):
     vod = {"yayinci": "Eray", "sure_sn": 1800.0, "anahtar": "kick:v1", "hls": "https://example/x.m3u8"}
     sentences = [
@@ -268,37 +148,6 @@ def test_model_yolu_buyuk_model_modunda_ucretsiz_model_kullanmaz(monkeypatch):
     yol = kk.ModelYolu({**kk.AYAR, "konusma_bulut": True}, rol="klipler")
     assert [s["ad"] for s in yol.specs] == ["gemini/gemini-4-neon", "codex/gpt-6.3-astra"]
     assert "büyük model etkin" in kot.kalite_ozeti()
-
-
-def test_da1_kopru_gecersiz_ikinci_gecis_tek_oyla_onaylamaz(tmp_path):
-    """DA item 1: single Neon vote NEVER approves when 2nd fresh-context Neon pass fails oy_dogrula."""
-    mp4 = tmp_path / "k.mp4"
-    mp4.write_bytes(b"mp4")
-    paket = _ornek_paket()
-    paket["neon_inceleme"] = ko.neon_klip_incele(
-        mp4, paket, paket,
-        cagir=lambda y, i, s: {"veri": _ornek_neon_ham(puan=8.0), "model": "gemini-4-neon", "sure_sn": 1.0, "onbellek": False},
-    )
-
-    def sahte_uydurma_ikinci(p, n_oy, a, tohum):
-        return {
-            "model": "gemini/gemini-4-neon",
-            "puan": 9.0,
-            "onay": True,
-            "alinti": "Dökümde hiç olmayan uydurma cümle",
-            "espri_sn": 112.0,
-            "kurulum_alintisi": "Başka uydurma kurulum",
-            "kurulum_sn": 100.5,
-            "gerekce": "Uydurma.",
-        }
-
-    with mock.patch.object(bm, "saglayici_musait", return_value=False):
-        sonuc = kj.buyuk_model_denetle(
-            paket, mp4_yolu=mp4, ayar={"juri_min_puan": 4}, neon_ikinci_fn=sahte_uydurma_ikinci,
-        )
-    assert sonuc["onay"] is False
-    assert sonuc["gecerli_oy"] == 1
-    assert sonuc["neden"] == "juri_yetersiz"
 
 
 def test_da2_neon_kirpma_kurulumu_kesmez_ve_oy_dogrula_yeniden_kosar():
@@ -457,47 +306,6 @@ def test_da9_mutlak_sn_her_zaman_bas_ekler():
     assert inc["juri_oyu"]["espri_sn"] == 25.0
 
 
-def test_da11_astra_ikinci_goruse_alti_kare_kolaj_gider(tmp_path):
-    """DA item 11: Astra 2nd opinion receives the 6-frame collage via images=."""
-    mp4 = tmp_path / "k.mp4"
-    mp4.write_bytes(b"mp4")
-    paket = _ornek_paket()
-    paket["neon_inceleme"] = ko.neon_klip_incele(
-        mp4, paket, paket,
-        cagir=lambda y, i, s: {"veri": _ornek_neon_ham(puan=8.0), "model": "gemini-4-neon", "sure_sn": 1.0, "onbellek": False},
-    )
-    gelen_images = []
-
-    def sahte_kolaj(mp4_y, hedef_y, sure_s, **kw):
-        pathlib.Path(hedef_y).write_bytes(b"jpg6")
-        return pathlib.Path(hedef_y)
-
-    def sahte_astra_yaz(prompt, images=None, schema=None, **kw):
-        gelen_images.append(list(images or []))
-        return {
-            "model": bm.ASTRA_MODEL,
-            "sure_sn": 1.1,
-            "veri": {
-                "puan": 7.0,
-                "onay": True,
-                "alinti": "Abi kendi bombama öldüm ya.",
-                "espri_sn": 112.0,
-                "kurulum_alintisi": "Bak şimdi profesyonel atış geliyor.",
-                "kurulum_sn": 100.5,
-                "gerekce": "Kolaj ve döküm tutarlı.",
-            },
-        }
-
-    with mock.patch.object(bm, "saglayici_musait", return_value=True), \
-         mock.patch.object(ko, "kolaj_olustur", side_effect=sahte_kolaj), \
-         mock.patch.object(bm, "astra_yaz", side_effect=sahte_astra_yaz):
-        sonuc = kj.buyuk_model_denetle(paket, mp4_yolu=mp4, ayar={"juri_min_puan": 4})
-
-    assert sonuc["onay"] is True
-    assert len(gelen_images) == 1 and len(gelen_images[0]) == 1
-    assert gelen_images[0][0].name == "kolaj6.jpg"
-
-
 def test_da4_katman_canli_turda_neon_vod_tara_cagirmaz(tmp_path):
     """DA item 4: katman(canli=True) skips neon_vod_tara even when buyuk_model_etkin=True."""
     vod = {"yayinci": "Eray", "sure_sn": 600.0, "anahtar": "kick:live1", "hls": "https://example/live.m3u8"}
@@ -581,60 +389,6 @@ def _gecerli_ikinci_oy(puan):
         "kurulum_sn": 100.5,
         "gerekce": "Bağımsız ikinci geçiş.",
     }
-
-
-@pytest.mark.parametrize("ilk,ikinci", [(9.0, 0.0), (8.0, 1.0), (6.0, 3.0)])
-def test_dab_r1_kopru_ikinci_gecis_kendi_onayi_olmadan_medyan_onaylamaz(tmp_path, ilk, ikinci):
-    """R1 / owner decision 4: median 4.5 >= threshold 4, but the 2nd Neon pass itself rejects -> no approval."""
-    mp4, paket = _kopru_paketi(tmp_path, ilk)
-    with mock.patch.object(bm, "saglayici_musait", return_value=False):
-        sonuc = kj.buyuk_model_denetle(
-            paket, mp4_yolu=mp4, ayar={"juri_min_puan": 4},
-            neon_ikinci_fn=lambda p, n, a, t: _gecerli_ikinci_oy(ikinci),
-        )
-    assert sonuc["gecerli_oy"] == 2
-    assert sonuc["puan"] == 4.5
-    assert sonuc["onay"] is False
-    assert sonuc["neden"] == "kopru_ikinci_gecis_onaylamadi"
-
-
-def test_dab_r1_astra_modunda_medyan_kurali_degismez(tmp_path):
-    """R1 is bridge-only: with Astra available the ordinary 2-vote median still decides."""
-    mp4, paket = _kopru_paketi(tmp_path, 9.0)
-    astra = lambda *a, **k: {**_gecerli_ikinci_oy(0.0), "model": "openai/gpt-6.3-astra"}  # noqa: E731
-    with mock.patch.object(bm, "saglayici_musait", return_value=True):
-        sonuc = kj.buyuk_model_denetle(paket, mp4_yolu=mp4, ayar={"juri_min_puan": 4}, astra_fn=astra)
-    assert sonuc.get("tek_buyuk_saglayici") is not True
-    assert sonuc["onay"] is True and sonuc["puan"] == 4.5
-
-
-def test_dab_s3_kopru_konusma_klibi_mp4_varken_neon_izler_ve_dinler(tmp_path):
-    """S3: the bridge 2nd pass on a SPEECH clip must watch+listen the mp4 (neon_izle, onbellek=False), never
-    read the transcript only (neon_metin)."""
-    mp4, paket = _kopru_paketi(tmp_path, 7.0)
-    izle = mock.Mock(return_value={"veri": _gecerli_ikinci_oy(6.0), "model": "gemini-4-neon", "sure_sn": 1.0})
-    metin = mock.Mock(side_effect=AssertionError("neon_metin must not be used when the mp4 exists"))
-    with mock.patch.object(bm, "saglayici_musait", return_value=False), \
-            mock.patch.object(bm, "neon_izle", izle), mock.patch.object(bm, "neon_metin", metin):
-        sonuc = kj.buyuk_model_denetle(paket, mp4_yolu=mp4, ayar={"juri_min_puan": 4})
-    assert izle.call_count == 1 and metin.call_count == 0
-    args, kwargs = izle.call_args
-    assert pathlib.Path(args[0]) == mp4
-    assert kwargs["onbellek"] is False
-    assert "WATCH" in args[1] and "LISTEN" in args[1]
-    assert sonuc["kopru_ikinci_gecis"] is True and sonuc["onay"] is True
-
-
-def test_dab_s1_son_dosya_kanitsizsa_juri_bekletir_model_cagirmaz(tmp_path):
-    """S1: son_dosya_dogrulama.kanitli False -> gecici hold, no model call, never auto-approved."""
-    mp4, paket = _kopru_paketi(tmp_path, 9.0)
-    paket["neon_inceleme"]["son_dosya_dogrulama"] = {"kanitli": False, "neden": "espri_kurguda_kesildi"}
-    ikinci = mock.Mock(return_value=_gecerli_ikinci_oy(9.0))
-    with mock.patch.object(bm, "saglayici_musait", return_value=False):
-        sonuc = kj.buyuk_model_denetle(paket, mp4_yolu=mp4, ayar={"juri_min_puan": 4}, neon_ikinci_fn=ikinci)
-    assert sonuc["onay"] is False and sonuc["gecici"] is True
-    assert sonuc["neden"] == "son_dosya_dogrulanamadi"
-    assert ikinci.call_count == 0
 
 
 def _son_klip(tmp_path):

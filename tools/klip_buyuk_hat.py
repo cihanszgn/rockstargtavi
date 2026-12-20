@@ -1,0 +1,849 @@
+"""neon-astra v4 §3.9: büyük mod Komixi klip hattı — tek hat, tek tutamaç.
+
+Her giriş noktası mevcut kodun tek bir erken dalından çağrılır; anahtar kapalıyken bu modül hiç yüklenmez.
+Aşama sonuçları (F8) `veri_dizin/asamalar/<klip>.json` deposunda durur: paket JSON'una yazılmaz, çünkü onay özeti
+paket baytlarını kapsar ve sonradan yazılan sonuç onayı geçersiz kılardı.
+"""
+from __future__ import annotations
+
+import copy
+import dataclasses
+import hashlib
+import json
+import os
+import pathlib
+import re
+import statistics
+import time
+import types
+from typing import NamedTuple
+
+import bm_anlik as ba
+import bm_depo
+import bm_sonuc as bs
+import buyuk_model as bm
+import klip_juri as kj
+import klip_kanit as kk
+import klip_kanit_oku as ko
+import klip_manifest as km
+
+KURAL = {"tur": "buyuk", "surum": ko.KURAL_SURUM}
+KURAL_AD = f"buyuk-{ko.KURAL_SURUM}"
+ISTEM_SURUMU = 1
+ASTRA_EK = ("\nBağımsız ikinci büyük model olarak değerlendir. Ekli 6 karelik görsel şeridi (varsa) ve zamanlı dökümü "
+            "birlikte incele; yalnızca gerçek söz, görsel kanıt ve zamanlara göre puanla.\n<kesit>")
+
+
+@dataclasses.dataclass(frozen=True)
+class Ortam:
+    """Hattın dış dünyası: depolar, saat ve (testte) sahte model çalıştırıcısı."""
+
+    veri_dizin: pathlib.Path
+    anlik_kok: pathlib.Path
+    manifest_yol: pathlib.Path
+    calisma: pathlib.Path
+    ayar: dict | None
+    b_ayar: dict | None
+    simdi: float
+    calistirici: object = None
+    b_ayar_oku: object = None
+
+
+@dataclasses.dataclass
+class _Kos:
+    """Bir klibin tek değerlendirmesi: tutamaç A, kural girdileri ve aşama deposunun okunan hali."""
+
+    o: dict
+    A: object
+    ort: Ortam
+    esikler: dict
+    jp: dict
+    depo: dict
+    kuru: bool
+    ham: str | None = None          # inceleme ham R'den kabul edildiyse R'nin özeti (M9)
+
+    @property
+    def sure(self) -> float:
+        return float(self.jp["klip_bitis_sn"]) - float(self.jp["klip_baslangic_sn"])
+
+    @property
+    def dizin(self) -> pathlib.Path:
+        return pathlib.Path(self.ort.calisma) / self.A.sha256[:16]
+
+    def girdi(self, asama, ozetler) -> dict:
+        return kk.asama_girdisi(asama, kural=dict(KURAL), istem_surumu=ISTEM_SURUMU, girdi_ozetleri=ozetler,
+                                metin_ozeti=ko._ozet(self.jp), esikler=self.esikler)
+
+    def cagir(self, rol, istem, gonderim, **kw) -> dict:
+        if self.o.get("_oncelik"):
+            kw["oncelik"] = self.o["_oncelik"]                  # geçiş yeniden incelemesi `backfill` payından (satır 10)
+        return bm.cagir(rol, istem, yedek_izin=False, tek_gonderim=True, gonderim=gonderim, ayar=self.ort.ayar,
+                        veri_dizin=self.ort.veri_dizin, simdi=self.ort.simdi, calistirici=self.ort.calistirici, **kw)
+
+
+# ---------------------------------------------------------------------------------------------------- aşama deposu (F8)
+def _depo_yol(ort: Ortam, clip: str) -> pathlib.Path:
+    ad = clip if re.fullmatch(r"[\w.-]{1,120}", clip) else ko._ozet(clip)[:32]
+    return pathlib.Path(ort.veri_dizin) / "asamalar" / f"{ad}.json"
+
+
+def _depo_oku(ort: Ortam, clip: str) -> dict:
+    try:
+        kayitlar = bm_depo.oku_sikica(_depo_yol(ort, clip))[0].get("kayitlar")
+    except (bm_depo.DepoYok, bm_depo.DepoBozuk):
+        return {}                                   # okunamayan depo = sonuç yok: yeniden değerlendirilir
+    return kayitlar if isinstance(kayitlar, dict) else {}
+
+
+def _depo_yaz(ort: Ortam, clip: str, asama: str, deger: dict) -> None:
+    def fn(m):
+        veri = m if isinstance(m, dict) and isinstance(m.get("kayitlar"), dict) else {"surum": 1, "kayitlar": {}}
+        veri["kayitlar"][asama] = deger
+        return veri, None
+    bm_depo.kilitli_guncelle(_depo_yol(ort, clip), fn)
+
+
+def _kanit(kayit: dict) -> kk.Kanit:
+    return kk.Kanit(None, kayit["sha256"], kayit["tur"], kayit["ebeveyn_sha256"], kayit["donusum"],
+                    kayit["donusum_surumu"])
+
+
+# ---------------------------------------------------------------------------------------------------- aşama sarmalayıcı
+def _asama(k: _Kos, ad: str, uret, saglayicilar=()) -> bs.Sonuc:
+    """I2 + F4 + F8: saklı kayıt yalnız `kk.gecerli` ile yeniden kullanılır; yoksa talep → iş → kayıt → bitir."""
+    eski = k.depo.get(ad)
+    if isinstance(eski, dict) and isinstance(eski.get("kayit"), dict):
+        ozetler = (eski["kayit"].get("girdi") or {}).get("girdi_ozetleri")
+        if isinstance(ozetler, list) and kk.gecerli(eski["kayit"], ad, k.A, k.girdi(ad, ozetler)):
+            return bs.Sonuc.tamam(eski)
+    if k.kuru:
+        return bs.Sonuc.gecici("sirada")
+    vd, an = k.ort.veri_dizin, k.ort.simdi
+    kimlik = bs.Kimlik(k.o["id"], k.A.sha256, ad, KURAL_AD)
+    izin = bs.deneme_al(kimlik, veri_dizin=vd, simdi=an, saglayicilar=saglayicilar)
+    if not izin.var:
+        return bs.Sonuc.gecici(izin.neden, bekle_epoch=izin.sonraki_epoch)
+
+    def calis():
+        s = uret(k, bs.Gonderim(kimlik, izin.talep_id, veri_dizin=vd, simdi=an))
+        if s.durum is not bs.Durum.TAMAM:
+            return s
+        sonuc, kanit, ozetler = s.deger
+        deger = {"kayit": kk.asama_kaydi(ad, k.A, k.girdi(ad, ozetler), sonuc, kanit, simdi=an), "sonuc": sonuc,
+                 "tur": _tur(k.ort, k.o["id"])}
+        _depo_yaz(k.ort, k.o["id"], ad, deger)
+        k.depo[ad] = deger
+        return bs.Sonuc.tamam(deger)
+
+    s = bs.calistir(ad, calis, simdi=an)
+    bs.deneme_bitir(kimlik, izin.talep_id, s, veri_dizin=vd, simdi=an)
+    return s
+
+
+def _tasi(s: bs.Sonuc, fn) -> bs.Sonuc:
+    return bs.Sonuc.tamam(fn(s.deger)) if s.durum is bs.Durum.TAMAM else s
+
+
+# ---------------------------------------------------------------------------------------------------- aşamalar
+def _prob(k: _Kos, g) -> bs.Sonuc:
+    return _tasi(kk.akis_yokla(k.A, beklenen_sure_sn=k.sure), lambda d: (d, None, [k.A.sha256]))
+
+
+def _gorunurluk(k: _Kos, g) -> bs.Sonuc:
+    s = kk.kareler(k.A, k.dizin / "kare", sure_sn=k.sure, paket=k.o["paket"])
+    return _tasi(s, lambda ks: ({**ks.sonuc, "medya_sha256": k.A.sha256, "mp4_sha256": k.A.sha256}, None,
+                                [k.A.sha256]))
+
+
+def _vekil(k: _Kos) -> kk.Kanit:
+    s = kk.vekil(k.A, k.dizin, k.depo["prob"]["sonuc"])
+    if s.durum is not bs.Durum.TAMAM:
+        raise bm.BuyukModelYerelHata(f"vekil: {s.neden}")
+    kk.dikis_dogrula(s.deger.yol, s.deger, k.A)
+    return s.deger
+
+
+def _inceleme(k: _Kos, g) -> bs.Sonuc:
+    import klip_oyun
+    paket, vod, v = k.o["paket"], k.o.get("vod") or {}, _vekil(k)
+    istem = klip_oyun._neon_klip_istemi(vod, paket, k.sure, klip_oyun._goreli_dokum_satirlari(paket))
+    r = k.cagir("komixi_klip_incele", istem, g, medya=[v], sema=klip_oyun.NEON_KLIP_SEMA, tercih="neon")
+    inc = klip_oyun._inceleme_paketi_kur(r["veri"], vod, paket, k.o.get("ayar"), model_adi=r["model"], sure_sn=k.sure,
+                                         cagri_sure_sn=float(r.get("sure_sn") or 0.0), onbellek=False)
+    return bs.Sonuc.tamam((inc, v, [k.A.sha256, v.sha256]))
+
+
+def _oy(k: _Kos, koltuk: dict) -> dict:
+    return kj._neon_oy_dogrula(koltuk, k.jp, k.esikler["juri_min_puan"])
+
+
+def _neon_koltugu(inc: dict) -> tuple[dict, kk.Kanit]:
+    v = _kanit(inc["kayit"]["kanit"])
+    return {**inc["sonuc"]["juri_oyu"], "tamam": True, "teslim": v.kayit()}, v
+
+
+def _kopru(k: _Kos, g) -> bs.Sonuc:
+    """Astra koltuğu doldurulamadı: taze bağlamlı ikinci Neon geçişi klibin vekilini izler (sahip kararı 4)."""
+    v = _vekil(k)
+    tohum = hashlib.sha256(f"kopru-v2|{ko._ozet(k.jp)}".encode()).hexdigest()[:12]
+    gorsel = _oy(k, _neon_koltugu(k.depo["inceleme"])[0]).get("kanit_turu") == "gorsel"
+    r = k.cagir("komixi_juri_ikinci_neon", kj._kopru_ikinci_neon_istemi(k.jp, tohum, gorsel_mod=gorsel, izle=True), g,
+                medya=[v], sema=kj.ASTRA_IKINCI_GORUS_SEMA, tercih="neon")
+    koltuk = {**r["veri"], "model": r["model"], "tamam": True, "kopru": True, "tohum": tohum, "teslim": v.kayit()}
+    return bs.Sonuc.tamam((koltuk, v, [k.A.sha256, v.sha256]))
+
+
+def _astra(k: _Kos, g) -> bs.Sonuc:
+    s = kk.kolaj(k.A, k.sure, k.dizin / "kolaj.jpg")
+    if s.durum is not bs.Durum.TAMAM:
+        return s
+    kolaj = s.deger
+    kk.dikis_dogrula(kolaj.yol, kolaj, k.A)
+    kesit = {"bas": k.jp["klip_baslangic_sn"], "bit": k.jp["klip_bitis_sn"], "cumleler": k.jp["dokum_cumleleri"]}
+    istem = kj.TARIF + ASTRA_EK + json.dumps(kesit, ensure_ascii=False) + "</kesit>"
+    try:
+        r = k.cagir("komixi_juri_ikinci", istem, g, gorseller=[kolaj], sema=kj.ASTRA_IKINCI_GORUS_SEMA,
+                    tercih="astra")
+    except bm.BuyukModelYerelHata:
+        raise
+    except bm.BuyukModelHatasi:
+        # F5: Astra bekliyor ya da çağrısı düştü → aynı denemede köprü; köprünün tamamlanan sonucu kesindir,
+        # önceki başarısız çağrı onu beklemeye çevirmez. Köprü de düşerse hata sınıflanır, oy yazılmaz (F3).
+        return _kopru(k, g)
+    koltuk = {**r["veri"], "model": r["model"], "tamam": True, "teslim": kolaj.kayit()}
+    return bs.Sonuc.tamam((koltuk, kolaj, [k.A.sha256, kolaj.sha256]))
+
+
+# ---------------------------------------------------------------------------------------------------- hat
+def _sayi(x) -> bool:
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and x == x and abs(x) != float("inf")
+
+
+def _juri_paketi(o: dict) -> dict | None:
+    """Jürinin okuduğu paket alanları; biçimi bozuksa None (I4: bekleme, deneme değil)."""
+    p = o.get("paket")
+    if not isinstance(p, dict):
+        return None
+    bas, bit, cumleler = p.get("klip_baslangic_sn"), p.get("klip_bitis_sn"), p.get("dokum_cumleleri")
+    if not (_sayi(bas) and _sayi(bit) and bit > bas and isinstance(cumleler, list)):
+        return None
+    for c in cumleler:
+        if not (isinstance(c, dict) and _sayi(c.get("bas")) and _sayi(c.get("bit")) and isinstance(c.get("metin"), str)):
+            return None
+    return {"klip_baslangic_sn": bas, "klip_bitis_sn": bit, "dokum_cumleleri": cumleler}
+
+
+def _al(o, ort: Ortam, kuru: bool) -> bs.Sonuc:
+    """Aşama 0: tek giriş (M1), deneme sarmalayıcısının içinde; girdi kimliği `medya_yok` (F4)."""
+    def al():
+        return ba.al(o["mp4"], kok=ort.anlik_kok, simdi=ort.simdi)
+    if kuru:
+        return al()
+    kimlik = bs.Kimlik(o["id"], bs.MEDYA_YOK, "al", KURAL_AD)
+    izin = bs.deneme_al(kimlik, veri_dizin=ort.veri_dizin, simdi=ort.simdi, saglayicilar=())
+    if not izin.var:
+        return bs.Sonuc.gecici(izin.neden, bekle_epoch=izin.sonraki_epoch)
+    s = bs.calistir("al", al, simdi=ort.simdi)
+    bs.deneme_bitir(kimlik, izin.talep_id, s, veri_dizin=ort.veri_dizin, simdi=ort.simdi)
+    return s
+
+
+def _kalite(k: _Kos, asamalar: list, gor, juri, neden: str, puan) -> dict:
+    kenar = {"baglanti": {"ham_sha256": k.ham, "mp4_sha256": k.A.sha256, "kanitli": True}} if k.ham else {}
+    return {**kenar, "medya_sha256": k.A.sha256, "kural": dict(KURAL), "asamalar": asamalar, "esikler": k.esikler,
+            "karar_imza": ko.karar_imza(asamalar, k.esikler, {"kalite": dict(KURAL), "juri": dict(KURAL)}),
+            "zaman": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(k.ort.simdi)), "gorunurluk": gor, "juri": juri,
+            "onay": bool(juri and juri["onay"]), "neden": neden, "puan": puan}
+
+
+def _ret(k: _Kos, asamalar: list, neden: str, gor=None, juri=None, puan=0) -> bs.Sonuc:
+    """F6: kalıcı ret yalnız özet + kanıtlayan (son tamamlanan) aşamanın anahtarı + karar imzasıyla kurulur."""
+    kalite = _kalite(k, asamalar, gor, juri, neden, puan)
+    return bs.Sonuc.kalici(neden, {"medya_sha256": k.A.sha256, "asama": asamalar[-1]["asama"],
+                                   "anahtar": asamalar[-1]["anahtar"], "karar_imza": kalite["karar_imza"],
+                                   "kalite": kalite})
+
+
+def hat(o, esik, ort: Ortam, *, kuru=False) -> bs.Sonuc:
+    """Klibi A tutamacında baştan sona değerlendirir: TAMAM(mühürlü olumlu karar) | KALICI(ret) | GECICI.
+
+    `kuru=True` hiçbir iş yapmaz, talep almaz: yalnız saklı aşama kayıtlarından (I2) varılabilen sonucu söyler.
+    """
+    jp = _juri_paketi(o)
+    if jp is None:
+        return bs.Sonuc.gecici("paket_bozuk")
+    s = _al(o, ort, kuru)
+    return s if s.durum is not bs.Durum.TAMAM else _hat_a(o, s.deger, jp, esik, ort, kuru)
+
+
+def _esikler(esik) -> dict:
+    return {"juri_min_puan": float(esik), "yuz_orani": ko.MIN_YUZ_ORANI, "medyan_yuz_alani": ko.MIN_YUZ_ALANI}
+
+
+def _ham_inceleme(k: _Kos) -> dict | None:
+    """M9: ham R'de yapılmış saklı inceleme, bu tutamaç R'nin kanıtlı son dosyasıysa (kenar R → F) ve kaydın
+    anahtarı bugünkü girdilerle yeniden hesaplanınca tutuyorsa (I2) geçerlidir; yoksa None."""
+    eski, b = k.depo.get("inceleme"), k.depo.get("baglanti")
+    kayit = eski.get("kayit") if isinstance(eski, dict) else None
+    if not (isinstance(kayit, dict) and isinstance(b, dict)):
+        return None
+    r, ozetler = kayit.get("medya_sha256"), (kayit.get("girdi") or {}).get("girdi_ozetleri")
+    if not (b.get("ham_sha256") == r != k.A.sha256 and b.get("mp4_sha256") == k.A.sha256 and b.get("kanitli") is True
+            and isinstance(ozetler, list)):
+        return None
+    return eski if kk.gecerli(kayit, "inceleme", types.SimpleNamespace(sha256=r), k.girdi("inceleme", ozetler)) else None
+
+
+def _hat_a(o, a, jp, esik, ort: Ortam, kuru: bool) -> bs.Sonuc:
+    esikler = _esikler(esik)
+    k = _Kos(o, a, ort, esikler, jp, _depo_oku(ort, o["id"]), kuru)
+    asamalar = []
+
+    def kos(ad, uret, saglayicilar=()):
+        s = _asama(k, ad, uret, saglayicilar)
+        if s.durum is bs.Durum.TAMAM:
+            asamalar.append(s.deger["kayit"])
+        return s
+
+    s = kos("prob", _prob)
+    if s.durum is not bs.Durum.TAMAM:
+        return s
+    if s.deger["sonuc"].get("ses") is not True:
+        return _ret(k, asamalar, "sessiz")
+    s = kos("gorunurluk", _gorunurluk)
+    if s.durum is not bs.Durum.TAMAM:
+        return s
+    gor = s.deger["sonuc"]
+    if gor.get("onay") is not True:
+        return _ret(k, asamalar, str(gor.get("neden") or "gorunurluk"), gor)
+    inc, kok = _ham_inceleme(k), a
+    if inc is not None:
+        k.ham = inc["kayit"]["medya_sha256"]
+        kok = types.SimpleNamespace(sha256=k.ham)
+        asamalar.append(inc["kayit"])
+    else:
+        s = kos("inceleme", _inceleme, ("neon",))
+        if s.durum is not bs.Durum.TAMAM:
+            return s
+        inc = s.deger
+    neon, v = _neon_koltugu(inc)
+    asamalar.append(kk.asama_kaydi("juri_neon", kok, k.girdi("juri_neon", [kok.sha256, v.sha256]), neon, v,
+                                   simdi=ort.simdi))
+    juri = {"kural": dict(KURAL), "medya_sha256": a.sha256, "paket": jp, "onay": False, "puan": 0,
+            "neden": "", "koltuklar": {"neon": neon}}
+    n_oy = _oy(k, neon)
+    if not (n_oy["kanitli"] and n_oy["onay"]):          # ikinci görüş yalnız onaylayan ilk koltuk için istenir
+        juri["neden"] = "komedi_puani_dusuk" if n_oy["kanitli"] else (n_oy.get("neden") or "juri_yetersiz")
+        return _ret(k, asamalar, juri["neden"], gor, juri)
+    s = kos("juri_astra", _astra, ("astra", "neon"))
+    if s.durum is not bs.Durum.TAMAM:
+        return s
+    astra = s.deger["sonuc"]
+    kopru = astra.get("kopru") is True
+    a_oy = _oy(k, astra)
+    puan = statistics.median((float(neon["puan"]), float(astra["puan"]))) if a_oy["kanitli"] else 0
+    juri.update(koltuklar={"neon": neon, "astra": astra}, puan=puan)
+    if a_oy["kanitli"] and a_oy["onay"] and puan >= float(esik):
+        juri.update(onay=True, neden="kanitli_juri_kopru" if kopru else "kanitli_juri")
+        return bs.Sonuc.tamam(_kalite(k, asamalar, gor, juri, juri["neden"], puan))
+    juri["neden"] = ("kopru_ikinci_gecis_onaylamadi" if kopru else
+                     "komedi_puani_dusuk" if a_oy["kanitli"] else "juri_yetersiz")
+    return _ret(k, asamalar, juri["neden"], gor, juri, puan)
+
+
+# ---------------------------------------------------------------------------------------------------- uygunluk (§3.9)
+GUN_SN = 86400
+LISTE_GUN = 30
+KOTA_NEDENLERI = ("saglayici_engelli", "butce_doldu", "kilit_mesgul")
+NEDEN = {"SAHIP_GERI_CEKTI": "sen geri çektin", "YAYINDA": "yayında", "SURESI_DOLDU": "süresi doldu, elle bakılmalı",
+         "PAKET_BOZUK": "klip bilgisi bozuk, yeniden üretilmeli", "MEDYA_YOK": "video dosyası yok/okunamıyor",
+         "BEKLIYOR_DEPO": "depo dolu/erişilemiyor", "SESSIZ": "videoda ses yok", "DEGERLENDIR": "sırada",
+         "ONAY_GEREK": "onayın gerekiyor", "HAZIR": "hazır"}
+
+
+class Uygunluk(NamedTuple):
+    sinif: str
+    neden: str
+    kalite: dict | None = None
+    bitis_epoch: float | None = None
+
+
+def _u(sinif, neden=None, kalite=None) -> Uygunluk:
+    return Uygunluk(sinif, NEDEN[sinif] if neden is None else neden, kalite)
+
+
+def _esik(ort: Ortam) -> float:
+    """Büyük modun tek eşiği: işlenmiş ayardaki `klip.juri_min_puan`."""
+    return kj.esik_oku((ort.b_ayar or {}).get("klip"))
+
+
+def _kuyruk_gun(ort: Ortam) -> float:
+    g = ((ort.b_ayar or {}).get("klip") or {}).get("otomatik_kuyruk_gun", 3)
+    return float(g) if _sayi(g) and g >= 0 else 3.0
+
+
+def _manifest_yaz(ort: Ortam, oge_id, fn, manifest=None):
+    """Kilitli tek-kayıt yazımı (X1). Çağıranın elindeki kopya, yalnız araya başkası girmediyse güncel tutulur;
+    girdiyse `rev` bayat kalır ve çağıranın tam yazımı `ManifestDegisti` ile reddedilir."""
+    yol = ort.manifest_yol
+    once = km.oku(yol).get("rev", 0) if manifest is not None else None
+    sonuc = km.guncelle(oge_id, fn, yol=yol)
+    if manifest is not None:
+        disk = km.oku(yol)
+        if oge_id in disk["ogeler"]:
+            manifest.setdefault("ogeler", {})[oge_id] = disk["ogeler"][oge_id]
+        if manifest.get("rev", 0) == once and disk.get("rev", 0) in (once, once + 1):
+            manifest["rev"] = disk.get("rev", 0)
+    return sonuc
+
+
+def _muhurle(e: dict) -> None:
+    onay = e["onay"]
+    onay["metin_ozeti"] = ko._metin_ozeti(e.get("metin"))
+    onay["muhur"] = ko.onay_muhru(e)
+
+
+def _son_gun(o, kayit, ort: Ortam, manifest) -> float:
+    """E3: `buyuk.oto_son_epoch` ilk büyük mod değerlendirmesinde bir kez yazılır; burada asla yenilenmez."""
+    son = ((kayit or {}).get("buyuk") or {}).get("oto_son_epoch")
+    if _sayi(son):
+        return son
+    yeni = ort.simdi + _kuyruk_gun(ort) * GUN_SN
+
+    def fn(e):
+        e = e if isinstance(e, dict) else {"tur": "klip", "paket": o.get("goreli"), "otomatik": True}
+        b = e.get("buyuk") if isinstance(e.get("buyuk"), dict) else {}
+        if _sayi(b.get("oto_son_epoch")):
+            return None, b["oto_son_epoch"]
+        e["buyuk"] = {**b, "oto_son_epoch": yeni}
+        return e, yeni
+    return _manifest_yaz(ort, o["id"], fn, manifest)
+
+
+def sureyi_ac(clip_id, *, ort: Ortam, manifest=None):
+    """Sahip komutu `sureyi-ac`: yeni son günün tek yazıcısı; geçerli mührü yeni son günle yeniden mühürler (B2)."""
+    yeni = ort.simdi + _kuyruk_gun(ort) * GUN_SN
+
+    def fn(e):
+        if not isinstance(e, dict):
+            return None, None
+        onay = e.get("onay")
+        muhurlu = isinstance(onay, dict) and ko._nesil(onay.get("nesil")) and onay.get("muhur") == ko.onay_muhru(e)
+        e["buyuk"] = {**(e.get("buyuk") if isinstance(e.get("buyuk"), dict) else {}), "oto_son_epoch": yeni}
+        if muhurlu:                                  # bozuk mühür burada onarılmaz: o klip yeniden onay ister
+            _muhurle(e)
+        return e, yeni
+    return _manifest_yaz(ort, clip_id, fn, manifest)
+
+
+def _saat(epoch) -> str:
+    return time.strftime("%H:%M", time.localtime(epoch))
+
+
+def _denemeler(ort: Ortam, clip: str) -> tuple[list, dict]:
+    """Klibin tıkanan kayıtları ve bekleyen deneme kayıtları; deneme deposu kapalıysa ikisi de boş."""
+    try:
+        tik = [t for t in bs.tikananlar(veri_dizin=ort.veri_dizin, simdi=ort.simdi) if t["clip"] == clip]
+        kayitlar = bs.oku(ort.veri_dizin)["kayitlar"]
+    except (bs.DepoKapali, bm_depo.DepoBozuk, bm_depo.DepoYok, bm_depo.KilitAlinamadi, OSError):
+        return [], {}
+    return tik, {a: k for a, k in kayitlar.items() if a.startswith(clip + "|")}
+
+
+def _tikandi(t: dict) -> Uygunluk:
+    if t["neden"] == "gonderim_tavani":
+        return _u("TIKANDI", "gönderim tavanı doldu: " + ", ".join(t["saglayicilar"]))
+    return _u("TIKANDI", f"{bs.DENEME_TAVANI} denemede olmadı: {t['asama']}, {t['son_neden']}")
+
+
+def _onay_gecerli(kayit: dict, kalite: dict, ort: Ortam) -> bool:
+    """Satır 12: yükleme kaydı dışında `yayin_gecerli`. Okuyucuya, kaydın kendi özetiyle kurulmuş bir yükleme
+    kaydı eklenmiş kopya sorulur; onay bu kararın (imza) onayı değilse hazır sayılmaz."""
+    onay, eski = kayit.get("onay"), kayit.get("kalite")
+    if not (isinstance(onay, dict) and isinstance(eski, dict) and eski.get("karar_imza") == kalite["karar_imza"]):
+        return False
+    d, kopya = kalite["medya_sha256"], copy.deepcopy(kayit)
+    adlar = {r: km.uzak_ad("x", r, d) for r in ko.DOSYA_ROLLERI}
+    kopya["yayinda"] = {"zaman": "-", "yuklenen_ozet": onay.get("ozet"), "sure": 0, **adlar, "medya_sha256": d,
+                        "video_sha256": d, "onay_nesil": onay.get("nesil"), "boyut": 1,
+                        "dosyalar": {a: d for a in adlar.values()}}
+    return ko.yayin_gecerli(kopya, ort.b_ayar, ort.simdi).gecerli
+
+
+def _alt(o, kayit: dict, ort: Ortam) -> tuple[Uygunluk, str | None]:
+    """Satır 4-12 ve tutamacın özeti."""
+    jp = _juri_paketi(o)
+    if jp is None:
+        return _u("PAKET_BOZUK"), None
+    tik, denemeler = _denemeler(ort, o["id"])
+    s = ba.al(o["mp4"], kok=ort.anlik_kok, simdi=ort.simdi)
+    if s.durum is not bs.Durum.TAMAM:
+        if s.neden in ("anlik_depo_dolu", "anlik_depo_yok"):
+            return _u("BEKLIYOR_DEPO"), None
+        t = [x for x in tik if x["medya"] == bs.MEDYA_YOK]      # dosyasız denemeler tavanda: artık sahibin işi
+        return (_tikandi(t[0]) if t else _u("MEDYA_YOK")), None
+    a = s.deger
+    s = _hat_a(o, a, jp, _esik(ort), ort, True)
+    if s.durum is bs.Durum.KALICI:
+        return (_u("SESSIZ") if s.neden == "sessiz" else _u("REDDEDILDI", s.neden)), a.sha256
+    if s.durum is bs.Durum.TAMAM:
+        return _u("HAZIR" if _onay_gecerli(kayit, s.deger, ort) else "ONAY_GEREK", None, s.deger), a.sha256
+    t = [x for x in tik if x["medya"] == a.sha256]
+    if t:
+        return _tikandi(t[0]), a.sha256
+    bek = [(k["sonraki_epoch"], an.split("|")[2], k["son_neden"]) for an, k in denemeler.items()
+           if an.split("|")[1] == a.sha256 and k["sonraki_epoch"] > ort.simdi]
+    if bek:
+        epoch, asama, neden = max(bek)
+        kota = neden in KOTA_NEDENLERI
+        return _u("BEKLIYOR_KOTA" if kota else "BEKLIYOR_TEKRAR",
+                  f"{'kota bekleniyor' if kota else 'tekrar denenecek'} {_saat(epoch)} ({asama}, {neden})"), a.sha256
+    return _u("DEGERLENDIR"), a.sha256
+
+
+def _sinifla(o, kayit, ort: Ortam, manifest=None, elle=False) -> tuple[Uygunluk, str | None]:
+    """`elle`: sahibin elle onayı için sınıflama; geri çekme (satır 1) ve son gün (satır 3) onu durdurmaz."""
+    kayit = kayit if isinstance(kayit, dict) else {}
+    onay, y = kayit.get("onay"), kayit.get("yayinda")
+    if kayit.get("otomatik_red") is True and not elle:
+        return _u("SAHIP_GERI_CEKTI"), None
+    if (isinstance(y, dict) and y.get("mp4_1080") and isinstance(onay, dict) and ko._nesil(onay.get("nesil"))
+            and y.get("onay_nesil") == onay["nesil"]):
+        return _u("YAYINDA"), None
+    son = _son_gun(o, kayit, ort, manifest)
+    if ort.simdi > son and not elle:
+        # E3: süresi dolan klibi yalnız sahibin geçerli elle onayı taşır; dosya onarımı ya da otomatik onay taşımaz
+        elle = isinstance(onay, dict) and onay.get("otomatik") is not True
+        u, medya = _alt(o, kayit, ort) if elle else (None, None)
+        if u is None or u.sinif != "HAZIR":
+            return _u("SURESI_DOLDU")._replace(bitis_epoch=son), medya
+    else:
+        u, medya = _alt(o, kayit, ort)
+    return u._replace(bitis_epoch=son), medya
+
+
+def _liste_yol(ort: Ortam) -> pathlib.Path:
+    return pathlib.Path(ort.veri_dizin) / "bekleyenler.json"
+
+
+def bekleyenler(ort: Ortam) -> dict:
+    """Bekleme listesi (§4.5): yerel ve bilgi amaçlıdır; yoksa ya da okunamıyorsa boş."""
+    try:
+        veri = bm_depo.oku_sikica(_liste_yol(ort))[0]
+    except (bm_depo.DepoYok, bm_depo.DepoBozuk):
+        return {}
+    k = veri.get("kayitlar")
+    return k if veri.get("surum") == 2 and isinstance(k, dict) else {}
+
+
+def _liste_yaz(ort: Ortam, clip: str, u: Uygunluk, medya) -> None:
+    sinir = ort.simdi - LISTE_GUN * GUN_SN
+
+    def fn(m):
+        tamam = isinstance(m, dict) and m.get("surum") == 2 and isinstance(m.get("kayitlar"), dict)
+        k = {c: r for c, r in (m["kayitlar"] if tamam else {}).items()
+             if isinstance(r, dict) and _sayi(r.get("son_epoch")) and r["son_epoch"] >= sinir}
+        ilk = k.pop(clip, {}).get("ilk_epoch", ort.simdi)
+        if u.sinif not in ("HAZIR", "YAYINDA"):
+            k[clip] = {"sinif": u.sinif, "neden": u.neden, "medya_sha256": medya, "ilk_epoch": ilk,
+                       "son_epoch": ort.simdi, "bitis_epoch": u.bitis_epoch}
+        return {"surum": 2, "kayitlar": k}, None
+    try:
+        bm_depo.kilitli_guncelle(_liste_yol(ort), fn)
+    except (bm_depo.DepoBozuk, bm_depo.KilitAlinamadi, OSError):
+        pass                                        # liste bilgi amaçlıdır; yaptırım işlenmiş son gündedir (E3)
+
+
+def uygunluk(o, kayit, simdi=None, *, manifest=None, ort: Ortam | None = None) -> Uygunluk:
+    """Klibin sınıfı: ilk eşleşen satır. Her değerlendirme bekleme listesindeki tek satırı günceller (E2)."""
+    ort = ort or ortam(simdi=simdi)
+    u, medya = _sinifla(o, kayit, ort, manifest)
+    _liste_yaz(ort, o["id"], u, medya)
+    return u
+
+
+def ortam(simdi=None, **ek) -> Ortam:
+    """Üretim ortamı: işlenmiş ayar, kalıcı veri dizini, gerçek manifest ve saat."""
+    import klip_sosyal as ks
+    vd = pathlib.Path(ek.pop("veri_dizin", None) or bm.veri_dizini())
+    taban = {"veri_dizin": vd, "anlik_kok": None, "manifest_yol": pathlib.Path(os.environ.get("KLIP_MANIFEST") or ks.MANIFEST_YOLU), "calisma": vd / "is",
+             "ayar": None, "b_ayar": ks.buyuk_ayar(), "simdi": ks.buyuk_simdi() if simdi is None else simdi}
+    return Ortam(**{**taban, **ek})
+
+
+# ---------------------------------------------------------------------------------------------------- yazıcılar (§3.9)
+OLAY_TAVANI = 50
+
+
+def _olay_yol(ort: Ortam) -> pathlib.Path:
+    return pathlib.Path(ort.veri_dizin) / "hat-olaylari.json"
+
+
+def olaylar(ort: Ortam) -> list:
+    """Günlük özetin okuduğu hat olayları (son 50): `mod_uyusmazligi` reddi gibi."""
+    try:
+        k = bm_depo.oku_sikica(_olay_yol(ort))[0].get("olaylar")
+    except (bm_depo.DepoYok, bm_depo.DepoBozuk):
+        return []
+    return k if isinstance(k, list) else []
+
+
+def _olay(ort: Ortam, olay: str, islem: str, clip: str) -> None:
+    def fn(m):
+        eski = m.get("olaylar") if isinstance(m, dict) and isinstance(m.get("olaylar"), list) else []
+        return {"surum": 1, "olaylar": [*eski, {"olay": olay, "islem": islem, "clip": clip,
+                                               "epoch": ort.simdi}][-OLAY_TAVANI:]}, None
+    try:
+        bm_depo.kilitli_guncelle(_olay_yol(ort), fn)
+    except (bm_depo.DepoBozuk, bm_depo.KilitAlinamadi, OSError):
+        pass                                        # olay kaydı bilgi amaçlıdır; ret zaten döndü
+
+
+def mod_tutarli(ort: Ortam) -> bool:
+    """Etkin mod (ortam değişkeni dahil) işlenmiş ayara eşit ve açık olmalı; değilse onay/yükleme yazılmaz."""
+    return ort.b_ayar is not None and ko.buyuk_mod(ort.b_ayar) and bm.komixi_etkin_mi(ort.b_ayar)
+
+
+def _yazici(ort: Ortam, islem: str, o) -> bs.Sonuc | None:
+    if mod_tutarli(ort):
+        return None
+    _olay(ort, "mod_uyusmazligi", islem, o["id"])
+    return bs.Sonuc.gecici("mod_uyusmazligi")
+
+
+def kalite(o, ayar=None, esik=None, tekrar=False, *, ort: Ortam | None = None) -> dict:
+    """`klip_yayin.kalite_denetle` erken dalı: hattın sonucu sözlük olarak. Çağıranın `esik`i kullanılmaz:
+    büyük modda tek eşik işlenmiş ayardadır. GECICI sonuç `gecici: True` taşır ve ret olarak yazılamaz (F6)."""
+    ort = ort or ortam()
+    s = hat(o, _esik(ort), ort)
+    if s.durum is bs.Durum.TAMAM:
+        k = s.deger
+    elif s.durum is bs.Durum.KALICI:
+        k = s.kanit["kalite"]
+    else:
+        k = {"onay": False, "neden": s.neden, "gecici": True, "puan": 0, "kural": dict(KURAL),
+             "gorunurluk": None, "juri": None}
+    o["_kalite"] = k
+    return k
+
+
+def _nesil_son(e: dict) -> int:
+    onay, b = e.get("onay"), e.get("buyuk")
+    return max([n for n in ((onay or {}).get("nesil") if isinstance(onay, dict) else None,
+                            (b or {}).get("onay_nesil") if isinstance(b, dict) else None) if ko._nesil(n)], default=0)
+
+
+KORUNAN = ("instagram", "youtube", "buyuk", "baglanti")
+
+
+def onay_kaydi(o, yeni, ozet, *, elle, ort: Ortam | None = None, manifest=None) -> bs.Sonuc:
+    """Onay yazımı (X2): yalnız `ONAY_GEREK` sınıfındaki klibe, hattın kendi olumlu kararı ve o anki canlı dosyayla;
+    her yazım yeni `nesil` ve `muhur` üretir. Sahibin elle onayı geri çekilmiş ya da süresi dolmuş klibi de taşır;
+    otomatik onay taşımaz. `yeni`: çağıranın kurduğu kayıt alanları (metin, kaynak, platformlar...)."""
+    ort = ort or ortam()
+    ret = _yazici(ort, "onay_kaydi", o)
+    if ret is not None:
+        return ret
+    disk = km.oku(ort.manifest_yol)["ogeler"].get(o["id"])
+    u, medya = _sinifla(o, disk, ort, manifest, elle=bool(elle))
+    if u.sinif != "ONAY_GEREK":
+        return bs.Sonuc.gecici(f"sinif:{u.sinif}")
+    s = ba.al(o["mp4"], kok=ort.anlik_kok, simdi=ort.simdi)
+    if s.durum is not bs.Durum.TAMAM or s.deger.sha256 != medya or not ba.canli_esit(s.deger, o["mp4"]):
+        return bs.Sonuc.gecici("medya_degisti")
+    import klip_sosyal as ks
+
+    def fn(e):
+        e = e if isinstance(e, dict) else {}
+        nesil = _nesil_son(e) + 1
+        k = {a: v for a, v in e.items() if a in KORUNAN}
+        k.update(copy.deepcopy(yeni))
+        k["buyuk"] = {**(e.get("buyuk") if isinstance(e.get("buyuk"), dict) else {}), "onay_nesil": nesil}
+        k["hesap"] = ko.HESAP
+        k["kalite"] = {**{a: v for a, v in u.kalite.items() if a != "baglanti"}, "onay_ozeti": ozet}
+        if u.kalite.get("baglanti"):
+            k["baglanti"] = dict(u.kalite["baglanti"])          # kenar R → F: okuyucunun inceleme bağı (§3.2/4)
+        k["onay"] = {"zaman": ks.simdi_iso(), "ozet": ozet, "video_sha256": medya, "medya_sha256": medya,
+                     "nesil": nesil, "gizli": True}       # büyük modda her gönderim gizlidir (§3.2)
+        if not elle:
+            k["onay"]["otomatik"] = k["otomatik"] = True
+        else:
+            k.pop("otomatik", None)
+        k.pop("otomatik_red", None)
+        _muhurle(k)
+        return k, nesil
+    nesil = _manifest_yaz(ort, o["id"], fn, manifest)
+    uygunluk(o, km.oku(ort.manifest_yol)["ogeler"].get(o["id"]), manifest=manifest, ort=ort)   # liste satırı bayat kalmaz (E2)
+    return bs.Sonuc.tamam(nesil)
+
+
+def yukle(o, ff, uzak, *, sure, ort: Ortam | None = None, manifest=None) -> bs.Sonuc:
+    """Yükleme: mod → `uygunluk` (yeniden alım + saklı karar + mühür: M6) → hazırla → uzağa yayınla → taze kayda
+    karşı tamamla. Tamamlamadan sonra adım yoktur."""
+    ort = ort or ortam()
+    ret = _yazici(ort, "yukle", o)
+    if ret is not None:
+        return ret
+    disk = km.oku(ort.manifest_yol)["ogeler"].get(o["id"])
+    u, medya = _sinifla(o, disk, ort, manifest)
+    if u.sinif != "HAZIR":
+        return bs.Sonuc.gecici(f"sinif:{u.sinif}")
+    s = ba.al(o["mp4"], kok=ort.anlik_kok, simdi=ort.simdi)
+    if s.durum is not bs.Durum.TAMAM or s.deger.sha256 != medya:
+        return bs.Sonuc.gecici("medya_degisti")
+    once = km.oku(ort.manifest_yol) if manifest is not None else None
+    s = km.yayinla(o["id"], s.deger, o["mp4"], ff, uzak, yol=ort.manifest_yol,
+                   kok=pathlib.Path(ort.calisma) / "yuklenecek", sure=sure, ayar_oku=ort.b_ayar_oku, simdi=ort.simdi)
+    if manifest is not None:                      # yayın birden çok yazım yapar: yalnız bu kayıt değiştiyse kopya güncel sayılır
+        disk = km.oku(ort.manifest_yol)
+        baska = lambda m: {a: v for a, v in m["ogeler"].items() if a != o["id"]}  # noqa: E731
+        if o["id"] in disk["ogeler"]:
+            manifest.setdefault("ogeler", {})[o["id"]] = disk["ogeler"][o["id"]]
+        if manifest.get("rev", 0) == once.get("rev", 0) and baska(once) == baska(disk):
+            manifest["rev"] = disk.get("rev", 0)
+    return s
+
+
+def red_yaz(o, kalite, *, otomatik=False, ort: Ortam | None = None, manifest=None) -> bool:
+    """F6: kalıcı ret yalnız kanıtla yazılır. Verilen sözlüğe güvenilmez: saklı aşama kayıtlarından varılan sonuç
+    aynı imzalı kalıcı ret olmalıdır. Sahibin geri çekmesi (`otomatik_red: true`) ezilmez."""
+    ort = ort or ortam()
+    if not (isinstance(kalite, dict) and kalite.get("onay") is False and not kalite.get("gecici")
+            and ko._hex(kalite.get("medya_sha256")) and ko._hex(kalite.get("karar_imza")) and kalite.get("asamalar")):
+        return False
+    s = hat(o, _esik(ort), ort, kuru=True)
+    if s.durum is not bs.Durum.KALICI or any(s.kanit[a] != kalite[a] for a in ("medya_sha256", "karar_imza")):
+        return False
+    import klip_sosyal as ks
+    kanit = s.kanit
+
+    def fn(e):
+        e = e if isinstance(e, dict) else {"tur": "klip", "paket": o.get("goreli")}
+        if e.get("otomatik_red") is True:
+            return None, False
+        e.update(kalite=kanit["kalite"], otomatik_red={
+            "zaman": ks.simdi_iso(), "neden": s.neden, "medya_sha256": kanit["medya_sha256"],
+            "asama": kanit["asama"], "anahtar": kanit["anahtar"]})
+        if otomatik:
+            e["otomatik"] = True
+        e.pop("onay", None)
+        return e, True
+    return _manifest_yaz(ort, o["id"], fn, manifest)
+
+
+def _tur(ort: Ortam, clip: str) -> int:
+    return max([g["tur"] for g in bs.oku(ort.veri_dizin)["gecmis"] if g["clip"] == clip], default=0)
+
+
+def yeni_tur(clip_id, neden, *, ort: Ortam | None = None):
+    """Sahip komutları `serbest-birak` / `yeniden-degerlendir`: önce klibin aşama sonuçları yeni turun kimliği
+    altında arşivlenir (yinelenebilir), sonra deneme deposu yeni tura geçer (B5). Canlı talep varken None."""
+    ort = ort or ortam()
+    veri = bs.oku(ort.veri_dizin)
+    if any(k["talep"] is not None and k["talep"]["bitis_epoch"] > ort.simdi
+           for a, k in veri["kayitlar"].items() if a.startswith(clip_id + "|")):
+        return None
+    tur = str(_tur(ort, clip_id) + 1)
+
+    def fn(m):
+        m = m if isinstance(m, dict) and isinstance(m.get("kayitlar"), dict) else {"surum": 1, "kayitlar": {}}
+        arsiv = m.get("arsiv") if isinstance(m.get("arsiv"), dict) else {}
+        arsiv[tur] = {**(arsiv.get(tur) or {}), **m["kayitlar"]}
+        return {**m, "kayitlar": {}, "arsiv": arsiv}, None
+    bm_depo.kilitli_guncelle(_depo_yol(ort, clip_id), fn)
+    return bs.yeni_tur(clip_id, neden, veri_dizin=ort.veri_dizin, simdi=ort.simdi)
+
+
+def kurtarma_yok(o) -> str:
+    """`elle_kurtar` erken dalı: büyük modda kurtarma yoktur (T-Y4)."""
+    return (f"{o['id']}: büyük modda kurtarma yok. Reddedilen klip elle yayına alınmaz. Var olan iki komut: "
+            f"`yeniden-degerlendir {o['id']}` (klibi yeni turda baştan değerlendirir), "
+            f"`onayla {o['id']}` (olumlu kararı olan klibi onaylar).")
+
+
+# ---------------------------------------------------------------------------------------------------- seçici kapısı (E1)
+ESKI_KARAR = ("kalite", "otomatik_red", "onay", "yayinda")
+
+
+def kimlik(yol) -> str:
+    """Klip kimliği paket ya da medya yolundan (uzantıdan bağımsız)."""
+    import klip_sosyal as ks
+    return ks.klip_id(pathlib.Path(yol))
+
+
+def aday(o, kayit, *, yeniden=False, manifest=None, ort: Ortam | None = None) -> bool:
+    """E1 kapısı: seçici ve onarım/yedek döngüleri önce sınıfı sorar. Yalnız sıradaki klip modele gider; seçici
+    onay bekleyen klibi de alır (karar saklıdır, model çağrılmaz). `yeniden`: var olan klibi yeniden inceleyen döngü.
+    Eski kararı olan ya da yeniden incelenen klip `backfill` payına işaretlenir (satır 10)."""
+    u = uygunluk(o, kayit, manifest=manifest, ort=ort)
+    o["_sinif"] = u.sinif
+    if u.sinif == "DEGERLENDIR":
+        if yeniden or (isinstance(kayit, dict) and any(kayit.get(a) for a in ESKI_KARAR)):
+            o["_oncelik"] = "backfill"
+        return True
+    return u.sinif == "ONAY_GEREK" and not yeniden
+
+
+def yeniden_hak(o, sayac: dict, *, ort: Ortam | None = None) -> bool:
+    """Tur başına yeniden inceleme tavanı (`klip.goc_yeniden_inceleme_azami`, varsayılan 3); yeni klip sayılmaz."""
+    if o.get("_oncelik") != "backfill":
+        return True
+    ort = ort or ortam()
+    n = ((ort.b_ayar or {}).get("klip") or {}).get("goc_yeniden_inceleme_azami", 3)
+    n = int(n) if _sayi(n) and n >= 0 else 3
+    if sayac.get("yeniden", 0) >= n:
+        return False
+    sayac["yeniden"] = sayac.get("yeniden", 0) + 1
+    return True
+
+
+# ---------------------------------------------------------------------------------------------------- render ve jüri girişi
+def ham_incele(ham_mp4, vod, klip, clip_id, *, ayar=None, oncelik=None, ort: Ortam | None = None) -> bs.Sonuc:
+    """`yayin_klip` render erken dalı: yazısız ham kesim R tek girişten alınır, Neon R'nin vekilini izler.
+    TAMAM(inceleme paketi); sonuç R'ye bağlı aşama kaydıyla saklanır ve son dosyada yalnız R → F kenarıyla geçer."""
+    ort = ort or ortam()
+    jp = _juri_paketi({"paket": klip})
+    if jp is None:
+        return bs.Sonuc.gecici("paket_bozuk")
+    s = ba.al(ham_mp4, kok=ort.anlik_kok, simdi=ort.simdi)
+    if s.durum is not bs.Durum.TAMAM:
+        return s
+    o = {"id": clip_id, "paket": klip, "vod": vod, "ayar": ayar, "_oncelik": oncelik}
+    k = _Kos(o, s.deger, ort, _esikler(_esik(ort)), jp, _depo_oku(ort, clip_id), False)
+    for ad, uret, saglayicilar in (("prob", _prob, ()), ("inceleme", _inceleme, ("neon",))):
+        s = _asama(k, ad, uret, saglayicilar)
+        if s.durum is not bs.Durum.TAMAM:
+            return s
+    return bs.Sonuc.tamam(s.deger["sonuc"])
+
+
+def son_dosya_bagla(gecici, hedef, clip_id, kontrol, *, ort: Ortam | None = None) -> bs.Sonuc:
+    """M8: render çıktısı önce anlık görüntüye alınır (F); `kontrol(F.yol)` son dosya kanıtını o baytlarda ölçer;
+    kenar R → F, F'nin özetiyle bir kez yazılır; `hedef`e yalnız F'nin baytları çıkar."""
+    ort = ort or ortam()
+    s = ba.al(gecici, kok=ort.anlik_kok, simdi=ort.simdi)
+    if s.durum is not bs.Durum.TAMAM:
+        return s
+    f = s.deger
+    try:
+        with ba.kullan(f) as yol:
+            olcum = kontrol(yol)
+        inc = _depo_oku(ort, clip_id).get("inceleme")
+        r = inc["kayit"].get("medya_sha256") if isinstance(inc, dict) and isinstance(inc.get("kayit"), dict) else None
+        kenar = None
+        if ko._hex(r):
+            kenar = {"ham_sha256": r, "mp4_sha256": f.sha256, "kanitli": (olcum or {}).get("kanitli") is True,
+                     "neden": (olcum or {}).get("neden")}
+            _depo_yaz(ort, clip_id, "baglanti", kenar)
+        ba.cikar(f, hedef)
+    except (ba.AnlikBozuldu, OSError, bm_depo.KilitAlinamadi) as e:
+        return bs.Sonuc.gecici(f"son_dosya:{type(e).__name__}")
+    return bs.Sonuc.tamam({"baglanti": kenar, "kontrol": olcum, "anlik": f})
+
+
+def juri(paket, medya, clip_id, ayar=None, *, ort: Ortam | None = None) -> dict:
+    """`klip_juri.buyuk_model_denetle` erken dalı: yol yalnız burada, tek girişten (M1) alınır ve hat koşulur."""
+    if not (isinstance(clip_id, str) and clip_id):
+        return {"onay": False, "neden": "klip_kimligi_yok", "gecici": True, "kural": dict(KURAL)}
+    k = kalite({"id": clip_id, "paket": paket, "mp4": medya}, ayar, ort=ort)
+    return k.get("juri") or {"onay": False, "neden": k["neden"], "gecici": k.get("gecici") is True, "kural": dict(KURAL)}

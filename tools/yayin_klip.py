@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import copy
 import hashlib
 import json
 import math
@@ -2441,7 +2442,14 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
                 cwd=tmp, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=1200)
             if r_ham.returncode != 0 or not ham_mp4.exists():
                 raise KlipHatasi(f'ham klip üretilemedi ({r_ham.returncode}): {r_ham.stderr[-600:]}')
-            inceleme = klip_oyun.neon_klip_incele(ham_mp4, vod, klip, ayar, astra_yedek=False)
+            import klip_buyuk_hat as _hat
+            s_ham = _hat.ham_incele(ham_mp4, vod, klip, _hat.kimlik(hedef), ayar=ayar)
+            if s_ham.durum.name != 'TAMAM':
+                # Paket hattın sözleşmesine uymuyor ya da karar kalıcı: klip elenir. Geçici engel: klip ertelenir.
+                if s_ham.neden == 'paket_bozuk' or s_ham.durum.name == 'KALICI':
+                    raise KlipHatasi(f'büyük model incelemesi yapılamadı ({s_ham.neden})')
+                raise _bm.BuyukModelEngelli(f'ham kesim incelenemedi ({s_ham.neden})')
+            inceleme = copy.deepcopy(s_ham.deger)
             klip['neon_inceleme'] = inceleme
             klip['degraded_no_audio'] = bool(inceleme.get('degraded_no_audio'))
             klip['oyun_dogrulama'] = inceleme['oyun_dogrulama']
@@ -2599,14 +2607,22 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
                     alt_pay=(kurgu or {}).get('altyazi_alt_pay'), sure_sn=temiz_bilgi['sure_sn'])
         except KlipHatasi as e:
             print(f'  temiz kesim yazılmadı: {e}', file=sys.stderr)
-        shutil.move(str(gecici), str(hedef))
+        son_kontrol = None
+        if buyuk_mod:
+            # M8: son dosya anlık görüntüden yerleşir; ham kesim → son dosya kenarı, kanıt o baytlarda ölçülerek yazılır.
+            s_son = _hat.son_dosya_bagla(
+                gecici, hedef, _hat.kimlik(hedef),
+                lambda yol: _son_dosya_dogrula(klip, bas, sure, ayar, klip_dogrula(ff, yol).get('sure_sn'), kurgu))
+            if s_son.durum.name != 'TAMAM':
+                raise KlipHatasi(f'son dosya yerleştirilemedi ({s_son.neden})')
+            son_kontrol = s_son.deger['kontrol']
+        else:
+            shutil.move(str(gecici), str(hedef))
         if temiz_kayit is not None:
             temiz_kaydet(temiz_gecici, hedef, temiz_kayit)
     bilgi = klip_dogrula(ff, hedef)
     if buyuk_mod and isinstance(klip.get('neon_inceleme'), dict):
-        # DA-b R2 S1: no longer write-only -> klip_juri.buyuk_model_denetle holds the clip (gecici) when False.
-        klip['neon_inceleme']['son_dosya_dogrulama'] = _son_dosya_dogrula(
-            klip, bas, sure, ayar, bilgi.get('sure_sn'), kurgu)
+        klip['neon_inceleme']['son_dosya_dogrulama'] = son_kontrol
     if kurgu:
         bilgi['kurgu'] = kurgu
     if hizalar:
@@ -3270,11 +3286,62 @@ def analiz_onbellegine_isle(dizin: pathlib.Path, paket: dict, metin: str | None)
     return degisti
 
 
+def _buyuk_aciklama_doldur(ayar: dict, dizin: pathlib.Path, klasor: pathlib.Path | None) -> dict:
+    """`aciklama_doldur` erken dalı (E1): her paket için önce hattın sınıfı sorulur, sonra kendi süzgeçleri;
+    inceleme hattın tek girişinden (`ham_incele`, `backfill` payı, tur başına tavan) alınır ve pakete yazılır."""
+    import klip_buyuk_hat as _hat
+    import klip_manifest as _km
+    ort = _hat.ortam()
+    cfg = {**AYAR_VARSAYILAN, **(ayar.get('ayar') or {})}
+    rapor = {'aday': 0, 'model_cagrisi': 0, 'atlanan_dokumsuz': [], 'paketler': []}
+    sayac = {}
+    for yol in paket_yollari(dizin, klasor):
+        try:
+            d = json.loads(yol.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(d, dict):
+            continue
+        o = {'id': _hat.kimlik(yol), 'paket': d, 'mp4': yol.with_suffix('.mp4'), 'json': yol}
+        if not _hat.aday(o, (_km.oku(ort.manifest_yol).get('ogeler') or {}).get(o['id']), yeniden=True, ort=ort):
+            continue
+        if 'kisa_aciklama' in d:
+            continue
+        if not str(d.get('dokum_metni') or '').strip():
+            rapor['atlanan_dokumsuz'].append(str(yol))
+            continue
+        rapor['aday'] += 1
+        if not _hat.yeniden_hak(o, sayac, ort=ort):
+            continue
+        s = _hat.ham_incele(o['mp4'], {'yayinci': d.get('yayinci'), 'kisa_ad': yayinci_kisa_ad(ayar, d),
+                                       'oyun': d.get('oyun')}, d, o['id'], ayar=cfg, oncelik='backfill', ort=ort)
+        if s.durum.name != 'TAMAM':
+            continue
+        rapor['model_cagrisi'] += 1
+        inc = copy.deepcopy(s.deger)
+        d['neon_inceleme'] = inc
+        d['kisa_aciklama'] = inc.get('kisa_aciklama')
+        d['kisa_aciklama_ham'] = inc.get('kisa_aciklama_ham')
+        if inc.get('baslik'):
+            d['baslik'] = inc['baslik']
+        d['oyun_dogrulama'] = inc['oyun_dogrulama']
+        d['konusma_kaynak_denetimi'] = inc['konusma_kaynak_denetimi']
+        d['sosyal_kaynak_denetimi'] = inc['sosyal_kaynak_denetimi']
+        yol.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding='utf-8')
+        analiz_onbellegine_isle(dizin, d, d['kisa_aciklama'])
+        rapor['paketler'].append({'paket': str(yol), 'yayinci': d.get('yayinci'),
+                                  'kisa_aciklama': d['kisa_aciklama'], 'ham': d['kisa_aciklama_ham'], 'tamir': False})
+    return rapor
+
+
 def aciklama_doldur(ayar: dict, dizin: pathlib.Path, klasor: pathlib.Path | None = None, model=None,
                     kuru: bool = False, parca: int = 20) -> dict:
     """kisa_aciklama anahtarı olmayan konuşma paketlerinin (döküm metni olanlar) hepsi için TEK toplu model çağrısı
     (parça sayısı `parca`'yı aşarsa parça başına bir). Dökümsüz eski sohbet paketlerine dokunulmaz.
     Sonuç paket JSON'una `kisa_aciklama` (doğrulanmış metin ya da null) ve `kisa_aciklama_ham` olarak yazılır."""
+    import buyuk_model as _bm
+    if model is None and not kuru and _bm.komixi_etkin_mi():
+        return _buyuk_aciklama_doldur(ayar, dizin, klasor)
     aday, atlanan = [], []
     for yol in paket_yollari(dizin, klasor):
         try:
@@ -3297,30 +3364,6 @@ def aciklama_doldur(ayar: dict, dizin: pathlib.Path, klasor: pathlib.Path | None
     rapor = {'aday': len(aday), 'model_cagrisi': 0, 'atlanan_dokumsuz': atlanan, 'paketler': []}
     sayac = {'n': 0}
     if not aday or kuru:
-        return rapor
-    import buyuk_model as _bm
-    if model is None and _bm.komixi_etkin_mi():
-        cfg = {**AYAR_VARSAYILAN, **(ayar.get('ayar') or {})}
-        for yol, d in aday:
-            d.pop('_tamirlik', None)
-            mp4 = yol.with_suffix('.mp4')
-            if mp4.is_file():
-                sayac['n'] += 1
-                rapor['model_cagrisi'] = sayac['n']
-                inc = klip_oyun.neon_klip_incele(mp4, {'yayinci': d.get('yayinci'), 'kisa_ad': yayinci_kisa_ad(ayar, d),
-                                                       'oyun': d.get('oyun')}, d, cfg, oncelik='backfill')
-                d['neon_inceleme'] = inc
-                d['kisa_aciklama'] = inc.get('kisa_aciklama')
-                d['kisa_aciklama_ham'] = inc.get('kisa_aciklama_ham')
-                if inc.get('baslik'):
-                    d['baslik'] = inc['baslik']
-                d['oyun_dogrulama'] = inc['oyun_dogrulama']
-                d['konusma_kaynak_denetimi'] = inc['konusma_kaynak_denetimi']
-                d['sosyal_kaynak_denetimi'] = inc['sosyal_kaynak_denetimi']
-                yol.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding='utf-8')
-                analiz_onbellegine_isle(dizin, d, d['kisa_aciklama'])
-                rapor['paketler'].append({'paket': str(yol), 'yayinci': d.get('yayinci'),
-                                          'kisa_aciklama': d['kisa_aciklama'], 'ham': d['kisa_aciklama_ham'], 'tamir': False})
         return rapor
     if model is None:
         model = klip_konusma.ButceliModel(

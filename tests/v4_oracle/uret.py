@@ -252,9 +252,209 @@ def sosyal() -> dict:
     return {"adimlar": adimlar}
 
 
+def girisler() -> dict:
+    """B8: §3.9 giris noktalari anahtar kapaliyken: klip_juri, klip_yayin (kalite/onay/red/yukle --kuru), yayin_klip."""
+    import contextlib
+    import copy
+    import io
+    import types
+    import klip_gorunurluk as kg
+    import klip_juri as kj
+    import klip_sosyal as ks
+    import klip_yayin as ky
+    import yayin_klip as yk
+    ks.simdi_iso = lambda: "2026-12-19T09:00:00+00:00"
+    kj.saglik_yaz = lambda *a, **k: None    # saglik dosyasi gercek dizinde: yazma/okuma yok
+    kj.saglik_oku = lambda *a, **k: {}
+    specs = [{"ad": "gemini-4-neon", "tur": "gemini"}, {"ad": "gpt-6.3-astra", "tur": "codex"}, {"ad": "nemotron-ultra", "tur": "nvidia"}]
+    puan = {"v": {"gemini-4-neon": 7.0, "gpt-6.3-astra": 8.0, "nemotron-ultra": 6.0}}
+    sorulan = []
+
+    def cagir(spec, prompt):
+        sorulan.append(spec["ad"])
+        v = puan["v"][spec["ad"]]
+        if isinstance(v, Exception):
+            raise v
+        return json.dumps({k: d for k, d in f.kucuk_oy(spec["ad"], v).items() if k != "model"}, ensure_ascii=False)
+
+    def sade(x):
+        if isinstance(x, dict):
+            return {k: sade(d) for k, d in x.items() if k != "sure_sn"}
+        return [sade(d) for d in x] if isinstance(x, (list, tuple)) else x
+
+    cikti = {"juri": [], "yayin": [], "yukle": [], "yayin_klip": []}
+    with tempfile.TemporaryDirectory() as g:
+        kok = pathlib.Path(g)
+
+        def temiz(s):
+            ham = json.dumps(sade(s), default=str, ensure_ascii=False)
+            for yol in (json.dumps(str(kok))[1:-1], json.dumps(str(kok).replace(chr(92), "/"))[1:-1]):
+                ham = ham.replace(yol, "<KOK>")
+            return json.loads(ham)
+
+        def kos(liste, ad, fn):
+            sorulan.clear()
+            try:
+                s = fn()
+            except Exception as e:  # noqa: BLE001 - istisna turu oracle'in parcasi
+                s = {"hata": type(e).__name__, "mesaj": str(e)}
+            liste.append([ad, temiz({"sonuc": s, "sorulan": list(sorulan)})])
+            return s
+
+        # ---- klip_juri: saf dogrulayicilar ve kucuk mod paneli
+        paket = f.kucuk_paket()
+        J = cikti["juri"]
+        kos(J, "sabitler", lambda: {"surum": kj.SURUM, "imza": kj.imza(paket), "esik": [kj.esik_oku(None), kj.esik_oku({"juri_min_puan": 6}),
+                                    kj.esik_oku({"juri_min_puan": "x"})], "aile": [kj.buyuk_aile(m) for m in
+                                    ("gemini-4-neon", "codex/gpt-6.3-astra", "gpt-6.2-astra", "nemotron-ultra", None)]})
+        for ad, oy in (("tam", f.kucuk_oy("gemini-4-neon", 7.0)), ("dusuk", f.kucuk_oy("gemini-4-neon", 2.0)),
+                       ("alintisiz", {**f.kucuk_oy("gemini-4-neon", 7.0), "alinti": "uydurma söz"}), ("bos", {})):
+            kos(J, f"neon_oy {ad}", lambda oy=oy: kj._neon_oy_dogrula(oy, paket, 4.0))
+        j1 = kos(J, "panel onay", lambda: kj.denetle(dict(paket), {"juri_min_puan": 4}, cagir=cagir, specs=specs))
+        kos(J, "panel sakli-oy", lambda: kj.denetle({**paket, "juri": j1}, {"juri_min_puan": 4}, cagir=cagir, specs=specs))
+        kos(J, "panel esik-degisti", lambda: kj.denetle({**paket, "juri": j1}, {"juri_min_puan": 7.5}, cagir=cagir, specs=specs))
+        puan["v"] = {"gemini-4-neon": 2.0, "gpt-6.3-astra": 3.0, "nemotron-ultra": 1.0}
+        kos(J, "panel dusuk", lambda: kj.denetle(dict(paket), {"juri_min_puan": 4}, cagir=cagir, specs=specs))
+        puan["v"] = {"gemini-4-neon": 7.0, "gpt-6.3-astra": RuntimeError("kota: 429"), "nemotron-ultra": OSError("ag yok")}
+        kos(J, "panel tek-aile", lambda: kj.denetle(dict(paket), {"juri_min_puan": 4}, cagir=cagir, specs=specs))
+        kos(J, "panel dokumsuz", lambda: kj.denetle({**paket, "dokum_cumleleri": []}, None, cagir=cagir, specs=specs))
+        kos(J, "birlesik", lambda: kj.birlesik_puan({**paket, "juri": j1}))
+
+        # ---- klip_yayin: kalite, red, onay, kurtarma, yukle --kuru
+        gercek, gor = kj.denetle, {"onay": True}
+        kj.denetle = lambda p, a=None, cagir_=None, specs_=None: gercek(p, a, cagir=cagir, specs=specs)
+        kg.denetle = lambda mp4, p, ff=None: {"surum": kg.SURUM, "onay": gor["onay"], "neden": "tamam" if gor["onay"] else "kamera_yok",
+                                              "yuz_orani": 0.93, "medyan_yuz_alani": 0.04, "mp4_sha256": "s" * 16}
+        kg.dosya_imzasi = lambda yol: "s" * 16
+        ky.sosyal_ayar_oku = lambda: {"klip": {"juri_min_puan": 4}}
+        ayar = {"ayar": {}, "yayincilar": []}
+        ky.ayar_oku = lambda: ayar
+
+        def oge(kimlik, **ek):
+            d = kok / "cikti" / "x"
+            d.mkdir(parents=True, exist_ok=True)
+            pk = {**f.kucuk_paket(), "vod_url": "https://kick.com/eray/videos/1", "kanal_url": "https://kick.com/eray",
+                  "yayin_tarihi": "2026-12-18", "klip_baslangic_sn": 100.0 + 1000 * len(list(d.glob("*.json")))}
+            pk["klip_bitis_sn"] = pk["klip_baslangic_sn"] + 40.0
+            pk["dokum_cumleleri"] = [{**c, "bas": c["bas"] - 100.0 + pk["klip_baslangic_sn"], "bit": c["bit"] - 100.0 + pk["klip_baslangic_sn"]}
+                                     for c in pk["dokum_cumleleri"]]
+            (d / f"{kimlik}.json").write_text(json.dumps(pk, ensure_ascii=False), encoding="utf-8")
+            (d / f"{kimlik}.mp4").write_bytes(("video-" + kimlik).encode())
+            return {"id": kimlik, "tur": "klip", "json": d / f"{kimlik}.json", "mp4": d / f"{kimlik}.mp4", "goreli": f"cikti/x/{kimlik}.json",
+                    "paket": pk, "metin": copy.deepcopy(f.METIN), "yayinci": "Eraycan", "oyun": "Potato Please",
+                    "kanal_url": "https://kick.com/eray", "sure": 40.0, "yayin_tarihi": "2026-12-18", "platformlar": None,
+                    "kucuk_resimler": [], **ek}
+
+        def oyla(o):  # kucuk_oy sabit zamanlari bu ogenin kesitine tasir
+            kayma = o["paket"]["klip_baslangic_sn"] - 100.0
+            eski = f.kucuk_oy
+
+            def yeni(model, p):
+                oy = eski(model, p)
+                return {**oy, "kurulum_sn": oy["kurulum_sn"] + kayma, "espri_sn": oy["espri_sn"] + kayma}
+            f.kucuk_oy = yeni
+            return lambda: setattr(f, "kucuk_oy", eski)
+
+        Y = cikti["yayin"]
+        m = {"surum": 1, "taban": "https://medya.test/v/", "ogeler": {}}
+        iyi, kotu, oto, yuzsuz = oge("k-iyi"), oge("k-kotu"), oge("k-oto"), oge("k-yuzsuz")
+        puan["v"] = {"gemini-4-neon": 7.0, "gpt-6.3-astra": 8.0, "nemotron-ultra": 6.0}
+        kos(Y, "surum", lambda: [ky.gecerli_juri_surumu(), list(ky.JURI_REDDI)])
+        geri = oyla(iyi)
+        k1 = kos(Y, "kalite iyi", lambda: ky.kalite_denetle(iyi, ayar, esik=4.0))
+        kos(Y, "kalite iyi onbellek", lambda: ky.kalite_denetle(iyi, ayar, esik=4.0) is k1)
+        kos(Y, "kalite iyi tekrar", lambda: ky.kalite_denetle(iyi, ayar, tekrar=True))
+        kos(Y, "onay iyi", lambda: ky.onayla_bir(iyi, [iyi, kotu, oto], m, None, ayar))
+        kos(Y, "onay iyi yine", lambda: ky.onayla_bir(iyi, [iyi, kotu, oto], m, None, ayar))
+        kos(Y, "onay kucuk-resim", lambda: ky.onayla_bir(iyi, [iyi], m, 2, ayar))
+        geri()
+        geri = oyla(oto)
+        kos(Y, "onay otomatik", lambda: ky.onayla_bir(oto, [iyi, kotu, oto], m, None, ayar, otomatik=True))
+        geri()
+        puan["v"] = {"gemini-4-neon": 2.0, "gpt-6.3-astra": 3.0, "nemotron-ultra": 1.0}
+        geri = oyla(kotu)
+        k2 = kos(Y, "kalite kotu", lambda: ky.kalite_denetle(kotu, ayar, esik=4.0))
+        kos(Y, "onay kotu", lambda: ky.onayla_bir(kotu, [iyi, kotu, oto], m, None, ayar, otomatik=True))
+        kos(Y, "manifest red", lambda: copy.deepcopy(m))
+        e = m["ogeler"].get("k-kotu")
+        kos(Y, "kural degisti", lambda: [ky.juri_kurali_degisti(e, ky.gecerli_juri_surumu(), 4.0), ky.juri_kurali_degisti(e, ky.gecerli_juri_surumu(), 5.0),
+                                         ky.juri_kurali_degisti(e, 1, 4.0), ky.juri_kurali_degisti(m["ogeler"].get("k-iyi"), 1, 9.0),
+                                         ky.juri_kurali_degisti(None, 2, 4.0)])
+        kos(Y, "onay kurtar", lambda: ky.onayla_bir(kotu, [iyi, kotu, oto], m, None, ayar, elle_kurtar=True))
+        kos(Y, "manifest kurtar", lambda: copy.deepcopy(m["ogeler"]["k-kotu"]))
+        kos(Y, "onay kurtar otomatik", lambda: ky.onayla_bir(kotu, [iyi, kotu, oto], m, None, ayar, otomatik=True, elle_kurtar=True))
+        geri()
+        gor["onay"] = False
+        kos(Y, "kalite yuzsuz", lambda: ky.kalite_denetle(yuzsuz, ayar, esik=4.0))
+        kos(Y, "red yuzsuz", lambda: ky.kalite_reddi(yuzsuz, m, yuzsuz["_kalite"]))
+        gor["onay"] = True
+        kufurlu = oge("k-kufur")
+        kufurlu["metin"]["baslik"] = "amk bu ne"
+        kos(Y, "onay kufur", lambda: ky.onayla_bir(kufurlu, [kufurlu], m, None, ayar))
+        kos(Y, "kuyruk", lambda: [ky.kuyruga_yaz(iyi, m), ky.kuyruga_yaz(oto, m), ky.kuyruga_yaz(oto, m)])
+        kos(Y, "manifest son", lambda: copy.deepcopy(m))
+
+        # ---- yukle --kuru: hicbir sey yuklemez, manifest diskte degismez
+        U = cikti["yukle"]
+        yol = kok / "data" / "klipler.json"
+        yol.parent.mkdir()
+        ks.kaydet(m, yol)
+        ky.yk.calisma_dizini = lambda: kok
+        ogeler = [iyi, kotu, oto]
+        ky.tara = lambda d=None, a=None: ogeler
+        os.environ.pop("KLIP_YUKLEME_HEDEFI", None)
+        puan["v"] = {"gemini-4-neon": 7.0, "gpt-6.3-astra": 8.0, "nemotron-ultra": 6.0}
+
+        def yukle(ad, **ek):
+            once = yol.read_bytes()
+            tampon = io.StringIO()
+            for o in ogeler:
+                o.pop("_kalite", None)
+
+            def fn():
+                with contextlib.redirect_stdout(tampon):
+                    kod = ky.komut_yukle(types.SimpleNamespace(manifest=str(yol), hedef=None, idler=[], kuru=True, **ek))
+                return {"kod": kod, "cikti": tampon.getvalue().splitlines(), "manifest_degismedi": yol.read_bytes() == once}
+            kos(U, ad, fn)
+
+        yukle("kuru")
+        (kok / "cikti" / "x" / "k-oto.mp4").write_bytes(b"baska video")
+        yukle("kuru onay-dustu")
+        ogeler = [kotu]
+        yukle("kuru paket-yok")
+        kos(U, "hedef", lambda: [ky.hedef_dogrula("oracle:/var/www/medya/v/"), ks.dosya_adlari("k-iyi", "klip", ks.medya_surumu(m["ogeler"]["k-iyi"]))])
+        kos(U, "hedef bozuk", lambda: ky.hedef_dogrula("kotu hedef; rm"))
+
+        # ---- yayin_klip: son dosya dogrulama, gorsel kanit, aciklama tamiri (verilen modelle)
+        K = cikti["yayin_klip"]
+        klip = {**f.kucuk_paket(), "neon_inceleme": {"juri_oyu": f.kucuk_oy("gemini/gemini-4-neon", 7.0)}}
+        kos(K, "son dosya", lambda: yk._son_dosya_dogrula(copy.deepcopy(klip), 100.0, 40.0, {"juri_min_puan": 4}, 40.0))
+        kos(K, "son dosya kurgu", lambda: yk._son_dosya_dogrula(copy.deepcopy(klip), 100.0, 40.0, {"juri_min_puan": 4}, 12.0,
+                                                               {"korunan_araliklar": [[0.0, 5.0], [18.0, 25.0]]}))
+        kos(K, "son dosya kayik", lambda: yk._son_dosya_dogrula(copy.deepcopy(klip), 90.0, 40.0, None, None))
+        kos(K, "son dosya oysuz", lambda: yk._son_dosya_dogrula({**f.kucuk_paket()}, 100.0, 40.0, None, 40.0))
+        kos(K, "gorsel", lambda: [yk._gorsel_kanitli_mi(copy.deepcopy(klip), 100.0, 40.0, None), yk._gorsel_kanitli_mi({}, 100.0, 40.0, None)])
+        d = kok / "klip" / "cikti" / "y"
+        d.mkdir(parents=True)
+        for ad, ek in (("a", {}), ("b", {"kisa_aciklama": "var"}), ("c", {"dokum_metni": ""})):
+            (d / f"{ad}.json").write_text(json.dumps({**f.kucuk_paket(), "yayinci": "Eraycan", "oyun": "Potato Please", "platform": "kick", **ek},
+                                                     ensure_ascii=False), encoding="utf-8")
+            (d / f"{ad}.mp4").write_bytes(b"v")
+        istemler = []
+
+        def model(istem):
+            istemler.append(len(istem) > 0)
+            return json.dumps({"aciklamalar": [{"id": "0", "kisa_aciklama": "Patates soyarken bıçağı soydu"}]}, ensure_ascii=False)
+        kos(K, "aciklama kuru", lambda: yk.aciklama_doldur(ayar, kok / "klip", kuru=True))
+        kos(K, "aciklama", lambda: yk.aciklama_doldur(ayar, kok / "klip", model=model))
+        kos(K, "aciklama dosya", lambda: {y.name: json.loads(y.read_text(encoding="utf-8")).get("kisa_aciklama", "<yok>") for y in sorted(d.glob("*.json"))})
+        kos(K, "aciklama cagri", lambda: list(istemler))
+    return cikti
+
+
 sonuc = {"okuyucu": okuyucu()}
 os.environ.pop("BUYUK_MODEL_KOMIXI", None)
-sonuc.update({"defter": defter(), "gunluk_ozet": gunluk(), "sosyal_yayinla": sosyal()})
+sonuc.update({"defter": defter(), "gunluk_ozet": gunluk(), "sosyal_yayinla": sosyal(), "girisler": girisler()})
 metin = json.dumps(sonuc, ensure_ascii=False, indent=1, sort_keys=True)
 makine = json.dumps(MAKINE, ensure_ascii=False)
 CIKTI.write_text(metin.replace(makine, '"<MAKINE>"') + "\n", encoding="utf-8")

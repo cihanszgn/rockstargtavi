@@ -1346,6 +1346,2060 @@
    ]
   ]
  },
+ "girisler": {
+  "juri": [
+   [
+    "sabitler",
+    {
+     "sonuc": {
+      "aile": [
+       "gemini",
+       "gpt",
+       null,
+       null,
+       null
+      ],
+      "esik": [
+       4.0,
+       6.0,
+       4.0
+      ],
+      "imza": "26bf50b9ebdddd8431844f17461034247040272809ae0f21ef0100d890fa2b9a",
+      "surum": 2
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "neon_oy tam",
+    {
+     "sonuc": {
+      "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+      "alinti_eslesme": 1.0,
+      "espri_sn": 121.0,
+      "kanit_turu": "soz",
+      "kanitli": true,
+      "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+      "kurulum_alintisi_eslesme": 1.0,
+      "kurulum_sn": 101.0,
+      "model": "gemini-4-neon",
+      "neden": "kanitli",
+      "onay": true,
+      "puan": 7.0
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "neon_oy dusuk",
+    {
+     "sonuc": {
+      "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+      "alinti_eslesme": 1.0,
+      "espri_sn": 121.0,
+      "kanit_turu": "soz",
+      "kanitli": true,
+      "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+      "kurulum_alintisi_eslesme": 1.0,
+      "kurulum_sn": 101.0,
+      "model": "gemini-4-neon",
+      "neden": "komedi_puani_dusuk",
+      "onay": false,
+      "puan": 2.0
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "neon_oy alintisiz",
+    {
+     "sonuc": {
+      "alinti": "uydurma söz",
+      "alinti_eslesme": 0.4706,
+      "espri_sn": 121.0,
+      "kanitli": false,
+      "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+      "kurulum_alintisi_eslesme": 1.0,
+      "kurulum_sn": 101.0,
+      "model": "gemini-4-neon",
+      "neden": "alinti_dokumde_yok",
+      "onay": false,
+      "puan": 7.0
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "neon_oy bos",
+    {
+     "sonuc": {
+      "kanitli": false,
+      "neden": "gecersiz_puan",
+      "onay": false
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "panel onay",
+    {
+     "sonuc": {
+      "aileler": [
+       "gemini",
+       "gpt",
+       "nemotron"
+      ],
+      "esik": 4.0,
+      "gecerli_oy": 3,
+      "imza": "26bf50b9ebdddd8431844f17461034247040272809ae0f21ef0100d890fa2b9a",
+      "neden": "kanitli_juri",
+      "onay": true,
+      "oylar": [
+       {
+        "aile": "gemini",
+        "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+        "alinti_eslesme": 1.0,
+        "espri_sn": 121.0,
+        "kanitli": true,
+        "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+        "kurulum_alintisi_eslesme": 1.0,
+        "kurulum_sn": 101.0,
+        "model": "gemini-4-neon",
+        "neden": "kanitli",
+        "onay": true,
+        "puan": 7.0
+       },
+       {
+        "aile": "gpt",
+        "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+        "alinti_eslesme": 1.0,
+        "espri_sn": 121.0,
+        "kanitli": true,
+        "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+        "kurulum_alintisi_eslesme": 1.0,
+        "kurulum_sn": 101.0,
+        "model": "gpt-6.3-astra",
+        "neden": "kanitli",
+        "onay": true,
+        "puan": 8.0
+       },
+       {
+        "aile": "nemotron",
+        "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+        "alinti_eslesme": 1.0,
+        "espri_sn": 121.0,
+        "kanitli": true,
+        "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+        "kurulum_alintisi_eslesme": 1.0,
+        "kurulum_sn": 101.0,
+        "model": "nemotron-ultra",
+        "neden": "kanitli",
+        "onay": true,
+        "puan": 6.0
+       }
+      ],
+      "puan": 7.0,
+      "surum": 2
+     },
+     "sorulan": [
+      "gemini-4-neon",
+      "gpt-6.3-astra",
+      "nemotron-ultra"
+     ]
+    }
+   ],
+   [
+    "panel sakli-oy",
+    {
+     "sonuc": {
+      "aileler": [
+       "gemini",
+       "gpt",
+       "nemotron"
+      ],
+      "esik": 4.0,
+      "gecerli_oy": 3,
+      "imza": "26bf50b9ebdddd8431844f17461034247040272809ae0f21ef0100d890fa2b9a",
+      "neden": "kanitli_juri",
+      "onay": true,
+      "oylar": [
+       {
+        "aile": "gemini",
+        "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+        "alinti_eslesme": 1.0,
+        "espri_sn": 121.0,
+        "kanitli": true,
+        "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+        "kurulum_alintisi_eslesme": 1.0,
+        "kurulum_sn": 101.0,
+        "model": "gemini-4-neon",
+        "neden": "kanitli",
+        "onay": true,
+        "puan": 7.0
+       },
+       {
+        "aile": "gpt",
+        "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+        "alinti_eslesme": 1.0,
+        "espri_sn": 121.0,
+        "kanitli": true,
+        "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+        "kurulum_alintisi_eslesme": 1.0,
+        "kurulum_sn": 101.0,
+        "model": "gpt-6.3-astra",
+        "neden": "kanitli",
+        "onay": true,
+        "puan": 8.0
+       },
+       {
+        "aile": "nemotron",
+        "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+        "alinti_eslesme": 1.0,
+        "espri_sn": 121.0,
+        "kanitli": true,
+        "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+        "kurulum_alintisi_eslesme": 1.0,
+        "kurulum_sn": 101.0,
+        "model": "nemotron-ultra",
+        "neden": "kanitli",
+        "onay": true,
+        "puan": 6.0
+       }
+      ],
+      "puan": 7.0,
+      "surum": 2
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "panel esik-degisti",
+    {
+     "sonuc": {
+      "aileler": [
+       "gemini",
+       "gpt",
+       "nemotron"
+      ],
+      "esik": 7.5,
+      "gecerli_oy": 3,
+      "imza": "26bf50b9ebdddd8431844f17461034247040272809ae0f21ef0100d890fa2b9a",
+      "neden": "komedi_puani_dusuk",
+      "onay": false,
+      "oylar": [
+       {
+        "aile": "gemini",
+        "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+        "alinti_eslesme": 1.0,
+        "espri_sn": 121.0,
+        "kanitli": true,
+        "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+        "kurulum_alintisi_eslesme": 1.0,
+        "kurulum_sn": 101.0,
+        "model": "gemini-4-neon",
+        "neden": "komedi_puani_dusuk",
+        "onay": false,
+        "puan": 7.0
+       },
+       {
+        "aile": "gpt",
+        "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+        "alinti_eslesme": 1.0,
+        "espri_sn": 121.0,
+        "kanitli": true,
+        "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+        "kurulum_alintisi_eslesme": 1.0,
+        "kurulum_sn": 101.0,
+        "model": "gpt-6.3-astra",
+        "neden": "kanitli",
+        "onay": true,
+        "puan": 8.0
+       },
+       {
+        "aile": "nemotron",
+        "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+        "alinti_eslesme": 1.0,
+        "espri_sn": 121.0,
+        "kanitli": true,
+        "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+        "kurulum_alintisi_eslesme": 1.0,
+        "kurulum_sn": 101.0,
+        "model": "nemotron-ultra",
+        "neden": "komedi_puani_dusuk",
+        "onay": false,
+        "puan": 6.0
+       }
+      ],
+      "puan": 7.0,
+      "surum": 2
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "panel dusuk",
+    {
+     "sonuc": {
+      "aileler": [
+       "gemini",
+       "gpt",
+       "nemotron"
+      ],
+      "esik": 4.0,
+      "gecerli_oy": 3,
+      "imza": "26bf50b9ebdddd8431844f17461034247040272809ae0f21ef0100d890fa2b9a",
+      "neden": "komedi_puani_dusuk",
+      "onay": false,
+      "oylar": [
+       {
+        "aile": "gemini",
+        "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+        "alinti_eslesme": 1.0,
+        "espri_sn": 121.0,
+        "kanitli": true,
+        "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+        "kurulum_alintisi_eslesme": 1.0,
+        "kurulum_sn": 101.0,
+        "model": "gemini-4-neon",
+        "neden": "komedi_puani_dusuk",
+        "onay": false,
+        "puan": 2.0
+       },
+       {
+        "aile": "gpt",
+        "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+        "alinti_eslesme": 1.0,
+        "espri_sn": 121.0,
+        "kanitli": true,
+        "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+        "kurulum_alintisi_eslesme": 1.0,
+        "kurulum_sn": 101.0,
+        "model": "gpt-6.3-astra",
+        "neden": "komedi_puani_dusuk",
+        "onay": false,
+        "puan": 3.0
+       },
+       {
+        "aile": "nemotron",
+        "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+        "alinti_eslesme": 1.0,
+        "espri_sn": 121.0,
+        "kanitli": true,
+        "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+        "kurulum_alintisi_eslesme": 1.0,
+        "kurulum_sn": 101.0,
+        "model": "nemotron-ultra",
+        "neden": "komedi_puani_dusuk",
+        "onay": false,
+        "puan": 1.0
+       }
+      ],
+      "puan": 2.0,
+      "surum": 2
+     },
+     "sorulan": [
+      "gemini-4-neon",
+      "gpt-6.3-astra",
+      "nemotron-ultra"
+     ]
+    }
+   ],
+   [
+    "panel tek-aile",
+    {
+     "sonuc": {
+      "aileler": [
+       "gemini"
+      ],
+      "esik": 4.0,
+      "gecerli_oy": 1,
+      "gecici": true,
+      "hata": "İki bağımsız jüri yanıtı alınamadı; bu tur hiçbir klip onaylanmaz.",
+      "imza": "26bf50b9ebdddd8431844f17461034247040272809ae0f21ef0100d890fa2b9a",
+      "neden": "juri_yetersiz",
+      "onay": false,
+      "oylar": [
+       {
+        "aile": "gemini",
+        "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+        "alinti_eslesme": 1.0,
+        "espri_sn": 121.0,
+        "kanitli": true,
+        "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+        "kurulum_alintisi_eslesme": 1.0,
+        "kurulum_sn": 101.0,
+        "model": "gemini-4-neon",
+        "neden": "kanitli",
+        "onay": true,
+        "puan": 7.0
+       },
+       {
+        "aile": "gpt",
+        "hata": "kota: 429",
+        "kanitli": false,
+        "model": "gpt-6.3-astra",
+        "neden": "cagri_hatasi",
+        "onay": false
+       },
+       {
+        "aile": "nemotron",
+        "hata": "ag yok",
+        "kanitli": false,
+        "model": "nemotron-ultra",
+        "neden": "cagri_hatasi",
+        "onay": false
+       }
+      ],
+      "puan": 7.0,
+      "surum": 2
+     },
+     "sorulan": [
+      "gemini-4-neon",
+      "gpt-6.3-astra",
+      "nemotron-ultra"
+     ]
+    }
+   ],
+   [
+    "panel dokumsuz",
+    {
+     "sonuc": {
+      "aileler": [],
+      "esik": 4.0,
+      "gecerli_oy": 0,
+      "imza": "34b6e14af95ecfa9233b2610db14f3c918668937bce43d11cac1e210aa7f0ade",
+      "neden": "zamanli_dokum_yok",
+      "onay": false,
+      "oylar": [],
+      "puan": 0,
+      "surum": 2
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "birlesik",
+    {
+     "sonuc": 45.5,
+     "sorulan": []
+    }
+   ]
+  ],
+  "yayin": [
+   [
+    "surum",
+    {
+     "sonuc": [
+      2,
+      [
+       "juri_yetersiz",
+       "komedi_puani_dusuk",
+       "kopru_ikinci_gecis_onaylamadi"
+      ]
+     ],
+     "sorulan": []
+    }
+   ],
+   [
+    "kalite iyi",
+    {
+     "sonuc": {
+      "gorunurluk": {
+       "medyan_yuz_alani": 0.04,
+       "mp4_sha256": "ssssssssssssssss",
+       "neden": "tamam",
+       "onay": true,
+       "surum": 2,
+       "yuz_orani": 0.93
+      },
+      "juri": {
+       "aileler": [
+        "gemini",
+        "gpt",
+        "nemotron"
+       ],
+       "esik": 4.0,
+       "gecerli_oy": 3,
+       "imza": "26bf50b9ebdddd8431844f17461034247040272809ae0f21ef0100d890fa2b9a",
+       "neden": "kanitli_juri",
+       "onay": true,
+       "oylar": [
+        {
+         "aile": "gemini",
+         "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+         "alinti_eslesme": 1.0,
+         "espri_sn": 121.0,
+         "kanitli": true,
+         "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+         "kurulum_alintisi_eslesme": 1.0,
+         "kurulum_sn": 101.0,
+         "model": "gemini-4-neon",
+         "neden": "kanitli",
+         "onay": true,
+         "puan": 7.0
+        },
+        {
+         "aile": "gpt",
+         "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+         "alinti_eslesme": 1.0,
+         "espri_sn": 121.0,
+         "kanitli": true,
+         "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+         "kurulum_alintisi_eslesme": 1.0,
+         "kurulum_sn": 101.0,
+         "model": "gpt-6.3-astra",
+         "neden": "kanitli",
+         "onay": true,
+         "puan": 8.0
+        },
+        {
+         "aile": "nemotron",
+         "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+         "alinti_eslesme": 1.0,
+         "espri_sn": 121.0,
+         "kanitli": true,
+         "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+         "kurulum_alintisi_eslesme": 1.0,
+         "kurulum_sn": 101.0,
+         "model": "nemotron-ultra",
+         "neden": "kanitli",
+         "onay": true,
+         "puan": 6.0
+        }
+       ],
+       "puan": 7.0,
+       "surum": 2
+      },
+      "kanit": {
+       "dokum_cumleleri": [
+        {
+         "bas": 100.5,
+         "bit": 103.5,
+         "metin": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız"
+        },
+        {
+         "bas": 120.0,
+         "bit": 124.0,
+         "metin": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı"
+        }
+       ],
+       "dokum_metni": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+       "klip_baslangic_sn": 100.0,
+       "klip_bitis_sn": 140.0
+      },
+      "neden": "kanitli_juri",
+      "onay": true,
+      "paket_imza": "26bf50b9ebdddd8431844f17461034247040272809ae0f21ef0100d890fa2b9a",
+      "puan": 45.5,
+      "surum": 1
+     },
+     "sorulan": [
+      "gemini-4-neon",
+      "gpt-6.3-astra",
+      "nemotron-ultra"
+     ]
+    }
+   ],
+   [
+    "kalite iyi onbellek",
+    {
+     "sonuc": true,
+     "sorulan": []
+    }
+   ],
+   [
+    "kalite iyi tekrar",
+    {
+     "sonuc": {
+      "gorunurluk": {
+       "medyan_yuz_alani": 0.04,
+       "mp4_sha256": "ssssssssssssssss",
+       "neden": "tamam",
+       "onay": true,
+       "surum": 2,
+       "yuz_orani": 0.93
+      },
+      "juri": {
+       "aileler": [
+        "gemini",
+        "gpt",
+        "nemotron"
+       ],
+       "esik": 4.0,
+       "gecerli_oy": 3,
+       "imza": "26bf50b9ebdddd8431844f17461034247040272809ae0f21ef0100d890fa2b9a",
+       "neden": "kanitli_juri",
+       "onay": true,
+       "oylar": [
+        {
+         "aile": "gemini",
+         "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+         "alinti_eslesme": 1.0,
+         "espri_sn": 121.0,
+         "kanitli": true,
+         "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+         "kurulum_alintisi_eslesme": 1.0,
+         "kurulum_sn": 101.0,
+         "model": "gemini-4-neon",
+         "neden": "kanitli",
+         "onay": true,
+         "puan": 7.0
+        },
+        {
+         "aile": "gpt",
+         "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+         "alinti_eslesme": 1.0,
+         "espri_sn": 121.0,
+         "kanitli": true,
+         "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+         "kurulum_alintisi_eslesme": 1.0,
+         "kurulum_sn": 101.0,
+         "model": "gpt-6.3-astra",
+         "neden": "kanitli",
+         "onay": true,
+         "puan": 8.0
+        },
+        {
+         "aile": "nemotron",
+         "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+         "alinti_eslesme": 1.0,
+         "espri_sn": 121.0,
+         "kanitli": true,
+         "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+         "kurulum_alintisi_eslesme": 1.0,
+         "kurulum_sn": 101.0,
+         "model": "nemotron-ultra",
+         "neden": "kanitli",
+         "onay": true,
+         "puan": 6.0
+        }
+       ],
+       "puan": 7.0,
+       "surum": 2
+      },
+      "kanit": {
+       "dokum_cumleleri": [
+        {
+         "bas": 100.5,
+         "bit": 103.5,
+         "metin": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız"
+        },
+        {
+         "bas": 120.0,
+         "bit": 124.0,
+         "metin": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı"
+        }
+       ],
+       "dokum_metni": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+       "klip_baslangic_sn": 100.0,
+       "klip_bitis_sn": 140.0
+      },
+      "neden": "kanitli_juri",
+      "onay": true,
+      "paket_imza": "26bf50b9ebdddd8431844f17461034247040272809ae0f21ef0100d890fa2b9a",
+      "puan": 45.5,
+      "surum": 1
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "onay iyi",
+    {
+     "sonuc": "k-iyi: onaylandı",
+     "sorulan": []
+    }
+   ],
+   [
+    "onay iyi yine",
+    {
+     "sonuc": "k-iyi: zaten onaylı",
+     "sorulan": []
+    }
+   ],
+   [
+    "onay kucuk-resim",
+    {
+     "sonuc": {
+      "hata": "Hata",
+      "mesaj": "--kucuk-resim yalnız derleme içindir"
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "onay otomatik",
+    {
+     "sonuc": "k-oto: otomatik onaylandı (gizli)",
+     "sorulan": [
+      "gemini-4-neon",
+      "gpt-6.3-astra",
+      "nemotron-ultra"
+     ]
+    }
+   ],
+   [
+    "kalite kotu",
+    {
+     "sonuc": {
+      "gorunurluk": {
+       "medyan_yuz_alani": 0.04,
+       "mp4_sha256": "ssssssssssssssss",
+       "neden": "tamam",
+       "onay": true,
+       "surum": 2,
+       "yuz_orani": 0.93
+      },
+      "juri": {
+       "aileler": [
+        "gemini",
+        "gpt",
+        "nemotron"
+       ],
+       "esik": 4.0,
+       "gecerli_oy": 3,
+       "imza": "f958be779fe6a7360aedb5041f096e93995aa7e6bb4edd00f2b6b029ff907632",
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "oylar": [
+        {
+         "aile": "gemini",
+         "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+         "alinti_eslesme": 1.0,
+         "espri_sn": 1121.0,
+         "kanitli": true,
+         "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+         "kurulum_alintisi_eslesme": 1.0,
+         "kurulum_sn": 1101.0,
+         "model": "gemini-4-neon",
+         "neden": "komedi_puani_dusuk",
+         "onay": false,
+         "puan": 2.0
+        },
+        {
+         "aile": "gpt",
+         "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+         "alinti_eslesme": 1.0,
+         "espri_sn": 1121.0,
+         "kanitli": true,
+         "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+         "kurulum_alintisi_eslesme": 1.0,
+         "kurulum_sn": 1101.0,
+         "model": "gpt-6.3-astra",
+         "neden": "komedi_puani_dusuk",
+         "onay": false,
+         "puan": 3.0
+        },
+        {
+         "aile": "nemotron",
+         "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+         "alinti_eslesme": 1.0,
+         "espri_sn": 1121.0,
+         "kanitli": true,
+         "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+         "kurulum_alintisi_eslesme": 1.0,
+         "kurulum_sn": 1101.0,
+         "model": "nemotron-ultra",
+         "neden": "komedi_puani_dusuk",
+         "onay": false,
+         "puan": 1.0
+        }
+       ],
+       "puan": 2.0,
+       "surum": 2
+      },
+      "kanit": {
+       "dokum_cumleleri": [
+        {
+         "bas": 1100.5,
+         "bit": 1103.5,
+         "metin": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız"
+        },
+        {
+         "bas": 1120.0,
+         "bit": 1124.0,
+         "metin": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı"
+        }
+       ],
+       "dokum_metni": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+       "klip_baslangic_sn": 1100.0,
+       "klip_bitis_sn": 1140.0
+      },
+      "neden": "komedi_puani_dusuk",
+      "onay": false,
+      "paket_imza": "f958be779fe6a7360aedb5041f096e93995aa7e6bb4edd00f2b6b029ff907632",
+      "puan": 13.0,
+      "surum": 1
+     },
+     "sorulan": [
+      "gemini-4-neon",
+      "gpt-6.3-astra",
+      "nemotron-ultra"
+     ]
+    }
+   ],
+   [
+    "onay kotu",
+    {
+     "sonuc": {
+      "hata": "Hata",
+      "mesaj": "k-kotu: komedi_puani_dusuk; onaylanmadı"
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "manifest red",
+    {
+     "sonuc": {
+      "ogeler": {
+       "k-iyi": {
+        "kalite": {
+         "gorunurluk": {
+          "medyan_yuz_alani": 0.04,
+          "mp4_sha256": "ssssssssssssssss",
+          "neden": "tamam",
+          "onay": true,
+          "surum": 2,
+          "yuz_orani": 0.93
+         },
+         "juri": {
+          "aileler": [
+           "gemini",
+           "gpt",
+           "nemotron"
+          ],
+          "esik": 4.0,
+          "gecerli_oy": 3,
+          "imza": "26bf50b9ebdddd8431844f17461034247040272809ae0f21ef0100d890fa2b9a",
+          "neden": "kanitli_juri",
+          "onay": true,
+          "oylar": [
+           {
+            "aile": "gemini",
+            "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+            "alinti_eslesme": 1.0,
+            "espri_sn": 121.0,
+            "kanitli": true,
+            "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+            "kurulum_alintisi_eslesme": 1.0,
+            "kurulum_sn": 101.0,
+            "model": "gemini-4-neon",
+            "neden": "kanitli",
+            "onay": true,
+            "puan": 7.0
+           },
+           {
+            "aile": "gpt",
+            "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+            "alinti_eslesme": 1.0,
+            "espri_sn": 121.0,
+            "kanitli": true,
+            "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+            "kurulum_alintisi_eslesme": 1.0,
+            "kurulum_sn": 101.0,
+            "model": "gpt-6.3-astra",
+            "neden": "kanitli",
+            "onay": true,
+            "puan": 8.0
+           },
+           {
+            "aile": "nemotron",
+            "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+            "alinti_eslesme": 1.0,
+            "espri_sn": 121.0,
+            "kanitli": true,
+            "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+            "kurulum_alintisi_eslesme": 1.0,
+            "kurulum_sn": 101.0,
+            "model": "nemotron-ultra",
+            "neden": "kanitli",
+            "onay": true,
+            "puan": 6.0
+           }
+          ],
+          "puan": 7.0,
+          "surum": 2
+         },
+         "kanit": {
+          "dokum_cumleleri": [
+           {
+            "bas": 100.5,
+            "bit": 103.5,
+            "metin": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız"
+           },
+           {
+            "bas": 120.0,
+            "bit": 124.0,
+            "metin": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı"
+           }
+          ],
+          "dokum_metni": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+          "klip_baslangic_sn": 100.0,
+          "klip_bitis_sn": 140.0
+         },
+         "neden": "kanitli_juri",
+         "onay": true,
+         "onay_ozeti": "84bb137563ebab9d83d6a26ea8d701a598100be75ea4b4a5d0bb1aed4e741084",
+         "paket_imza": "26bf50b9ebdddd8431844f17461034247040272809ae0f21ef0100d890fa2b9a",
+         "puan": 45.5,
+         "surum": 1
+        },
+        "kanal_url": "https://kick.com/eray",
+        "kaynak": {
+         "dokum_metni": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+         "kanal_url": "https://kick.com/eray",
+         "klip_baslangic_sn": 100.0,
+         "klip_bitis_sn": 140.0,
+         "vod_url": "https://kick.com/eray/videos/1",
+         "yayin_tarihi": "2026-12-18"
+        },
+        "metin": {
+         "aciklama": "Kaynak: https://kick.com/eray",
+         "baslik": "Eray patates soyuyor | Eray",
+         "etiketler": [
+          "#Eray",
+          "#Kick"
+         ]
+        },
+        "onay": {
+         "metin_ozeti": "be163cbc1984157105798043d90f249dc3cfc7846e3cec00b0a3df85a93924a2",
+         "ozet": "84bb137563ebab9d83d6a26ea8d701a598100be75ea4b4a5d0bb1aed4e741084",
+         "video_sha256": "9f3270b5818645a76af13be1bd31fa0146236167179cf5707f79c613fb1e44dd",
+         "zaman": "2026-12-19T09:00:00+00:00"
+        },
+        "oyun": "Potato Please",
+        "paket": "cikti/x/k-iyi.json",
+        "sure": 40.0,
+        "tur": "klip",
+        "yayin_tarihi": "2026-12-18",
+        "yayinci": "Eraycan"
+       },
+       "k-kotu": {
+        "kalite": {
+         "gorunurluk": {
+          "medyan_yuz_alani": 0.04,
+          "mp4_sha256": "ssssssssssssssss",
+          "neden": "tamam",
+          "onay": true,
+          "surum": 2,
+          "yuz_orani": 0.93
+         },
+         "juri": {
+          "aileler": [
+           "gemini",
+           "gpt",
+           "nemotron"
+          ],
+          "esik": 4.0,
+          "gecerli_oy": 3,
+          "imza": "f958be779fe6a7360aedb5041f096e93995aa7e6bb4edd00f2b6b029ff907632",
+          "neden": "komedi_puani_dusuk",
+          "onay": false,
+          "oylar": [
+           {
+            "aile": "gemini",
+            "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+            "alinti_eslesme": 1.0,
+            "espri_sn": 1121.0,
+            "kanitli": true,
+            "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+            "kurulum_alintisi_eslesme": 1.0,
+            "kurulum_sn": 1101.0,
+            "model": "gemini-4-neon",
+            "neden": "komedi_puani_dusuk",
+            "onay": false,
+            "puan": 2.0
+           },
+           {
+            "aile": "gpt",
+            "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+            "alinti_eslesme": 1.0,
+            "espri_sn": 1121.0,
+            "kanitli": true,
+            "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+            "kurulum_alintisi_eslesme": 1.0,
+            "kurulum_sn": 1101.0,
+            "model": "gpt-6.3-astra",
+            "neden": "komedi_puani_dusuk",
+            "onay": false,
+            "puan": 3.0
+           },
+           {
+            "aile": "nemotron",
+            "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+            "alinti_eslesme": 1.0,
+            "espri_sn": 1121.0,
+            "kanitli": true,
+            "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+            "kurulum_alintisi_eslesme": 1.0,
+            "kurulum_sn": 1101.0,
+            "model": "nemotron-ultra",
+            "neden": "komedi_puani_dusuk",
+            "onay": false,
+            "puan": 1.0
+           }
+          ],
+          "puan": 2.0,
+          "surum": 2
+         },
+         "kanit": {
+          "dokum_cumleleri": [
+           {
+            "bas": 1100.5,
+            "bit": 1103.5,
+            "metin": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız"
+           },
+           {
+            "bas": 1120.0,
+            "bit": 1124.0,
+            "metin": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı"
+           }
+          ],
+          "dokum_metni": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+          "klip_baslangic_sn": 1100.0,
+          "klip_bitis_sn": 1140.0
+         },
+         "neden": "komedi_puani_dusuk",
+         "onay": false,
+         "paket_imza": "f958be779fe6a7360aedb5041f096e93995aa7e6bb4edd00f2b6b029ff907632",
+         "puan": 13.0,
+         "surum": 1
+        },
+        "otomatik": true,
+        "otomatik_red": {
+         "neden": "komedi_puani_dusuk",
+         "zaman": "2026-12-19T09:00:00+00:00"
+        },
+        "paket": "cikti/x/k-kotu.json",
+        "tur": "klip"
+       },
+       "k-oto": {
+        "kalite": {
+         "gorunurluk": {
+          "medyan_yuz_alani": 0.04,
+          "mp4_sha256": "ssssssssssssssss",
+          "neden": "tamam",
+          "onay": true,
+          "surum": 2,
+          "yuz_orani": 0.93
+         },
+         "juri": {
+          "aileler": [
+           "gemini",
+           "gpt",
+           "nemotron"
+          ],
+          "esik": 4.0,
+          "gecerli_oy": 3,
+          "imza": "1d7b6eadeb7c1718020cc432bbb00c2c7dfe6309e1aba72b5599f2fd778370a8",
+          "neden": "kanitli_juri",
+          "onay": true,
+          "oylar": [
+           {
+            "aile": "gemini",
+            "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+            "alinti_eslesme": 1.0,
+            "espri_sn": 2121.0,
+            "kanitli": true,
+            "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+            "kurulum_alintisi_eslesme": 1.0,
+            "kurulum_sn": 2101.0,
+            "model": "gemini-4-neon",
+            "neden": "kanitli",
+            "onay": true,
+            "puan": 7.0
+           },
+           {
+            "aile": "gpt",
+            "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+            "alinti_eslesme": 1.0,
+            "espri_sn": 2121.0,
+            "kanitli": true,
+            "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+            "kurulum_alintisi_eslesme": 1.0,
+            "kurulum_sn": 2101.0,
+            "model": "gpt-6.3-astra",
+            "neden": "kanitli",
+            "onay": true,
+            "puan": 8.0
+           },
+           {
+            "aile": "nemotron",
+            "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+            "alinti_eslesme": 1.0,
+            "espri_sn": 2121.0,
+            "kanitli": true,
+            "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+            "kurulum_alintisi_eslesme": 1.0,
+            "kurulum_sn": 2101.0,
+            "model": "nemotron-ultra",
+            "neden": "kanitli",
+            "onay": true,
+            "puan": 6.0
+           }
+          ],
+          "puan": 7.0,
+          "surum": 2
+         },
+         "kanit": {
+          "dokum_cumleleri": [
+           {
+            "bas": 2100.5,
+            "bit": 2103.5,
+            "metin": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız"
+           },
+           {
+            "bas": 2120.0,
+            "bit": 2124.0,
+            "metin": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı"
+           }
+          ],
+          "dokum_metni": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+          "klip_baslangic_sn": 2100.0,
+          "klip_bitis_sn": 2140.0
+         },
+         "neden": "kanitli_juri",
+         "onay": true,
+         "onay_ozeti": "13096e1f72823ad184221580a9277d279ea85d8e3353b4491a94e010881a8437",
+         "paket_imza": "1d7b6eadeb7c1718020cc432bbb00c2c7dfe6309e1aba72b5599f2fd778370a8",
+         "puan": 45.5,
+         "surum": 1
+        },
+        "kanal_url": "https://kick.com/eray",
+        "kaynak": {
+         "dokum_metni": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+         "kanal_url": "https://kick.com/eray",
+         "klip_baslangic_sn": 2100.0,
+         "klip_bitis_sn": 2140.0,
+         "vod_url": "https://kick.com/eray/videos/1",
+         "yayin_tarihi": "2026-12-18"
+        },
+        "metin": {
+         "aciklama": "Kaynak: https://kick.com/eray",
+         "baslik": "Eray patates soyuyor | Eray",
+         "etiketler": [
+          "#Eray",
+          "#Kick"
+         ]
+        },
+        "onay": {
+         "metin_ozeti": "be163cbc1984157105798043d90f249dc3cfc7846e3cec00b0a3df85a93924a2",
+         "otomatik": true,
+         "ozet": "13096e1f72823ad184221580a9277d279ea85d8e3353b4491a94e010881a8437",
+         "video_sha256": "9fa48e118bcaf178643e017d459b3f29840828692607a5eeade322caf7d213e9",
+         "zaman": "2026-12-19T09:00:00+00:00"
+        },
+        "otomatik": true,
+        "oyun": "Potato Please",
+        "paket": "cikti/x/k-oto.json",
+        "sure": 40.0,
+        "tur": "klip",
+        "yayin_tarihi": "2026-12-18",
+        "yayinci": "Eraycan"
+       }
+      },
+      "surum": 1,
+      "taban": "https://medya.test/v/"
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "kural degisti",
+    {
+     "sonuc": [
+      false,
+      true,
+      true,
+      false,
+      false
+     ],
+     "sorulan": []
+    }
+   ],
+   [
+    "onay kurtar",
+    {
+     "sonuc": "k-kotu: onaylandı",
+     "sorulan": []
+    }
+   ],
+   [
+    "manifest kurtar",
+    {
+     "sonuc": {
+      "kalite": {
+       "elle_kurtarma": {
+        "red_nedeni": "komedi_puani_dusuk",
+        "zaman": "2026-12-19T09:00:00+00:00"
+       },
+       "gorunurluk": {
+        "medyan_yuz_alani": 0.04,
+        "mp4_sha256": "ssssssssssssssss",
+        "neden": "tamam",
+        "onay": true,
+        "surum": 2,
+        "yuz_orani": 0.93
+       },
+       "juri": {
+        "aileler": [
+         "gemini",
+         "gpt",
+         "nemotron"
+        ],
+        "esik": 4.0,
+        "gecerli_oy": 3,
+        "imza": "f958be779fe6a7360aedb5041f096e93995aa7e6bb4edd00f2b6b029ff907632",
+        "neden": "komedi_puani_dusuk",
+        "onay": false,
+        "oylar": [
+         {
+          "aile": "gemini",
+          "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+          "alinti_eslesme": 1.0,
+          "espri_sn": 1121.0,
+          "kanitli": true,
+          "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+          "kurulum_alintisi_eslesme": 1.0,
+          "kurulum_sn": 1101.0,
+          "model": "gemini-4-neon",
+          "neden": "komedi_puani_dusuk",
+          "onay": false,
+          "puan": 2.0
+         },
+         {
+          "aile": "gpt",
+          "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+          "alinti_eslesme": 1.0,
+          "espri_sn": 1121.0,
+          "kanitli": true,
+          "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+          "kurulum_alintisi_eslesme": 1.0,
+          "kurulum_sn": 1101.0,
+          "model": "gpt-6.3-astra",
+          "neden": "komedi_puani_dusuk",
+          "onay": false,
+          "puan": 3.0
+         },
+         {
+          "aile": "nemotron",
+          "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+          "alinti_eslesme": 1.0,
+          "espri_sn": 1121.0,
+          "kanitli": true,
+          "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+          "kurulum_alintisi_eslesme": 1.0,
+          "kurulum_sn": 1101.0,
+          "model": "nemotron-ultra",
+          "neden": "komedi_puani_dusuk",
+          "onay": false,
+          "puan": 1.0
+         }
+        ],
+        "puan": 2.0,
+        "surum": 2
+       },
+       "kanit": {
+        "dokum_cumleleri": [
+         {
+          "bas": 1100.5,
+          "bit": 1103.5,
+          "metin": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız"
+         },
+         {
+          "bas": 1120.0,
+          "bit": 1124.0,
+          "metin": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı"
+         }
+        ],
+        "dokum_metni": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+        "klip_baslangic_sn": 1100.0,
+        "klip_bitis_sn": 1140.0
+       },
+       "neden": "komedi_puani_dusuk",
+       "onay": false,
+       "onay_ozeti": "1b211ff71dc847205a78890031c04f2e7666f0cf42dd1163751b01c867a8e3af",
+       "paket_imza": "f958be779fe6a7360aedb5041f096e93995aa7e6bb4edd00f2b6b029ff907632",
+       "puan": 13.0,
+       "surum": 1
+      },
+      "kanal_url": "https://kick.com/eray",
+      "kaynak": {
+       "dokum_metni": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+       "kanal_url": "https://kick.com/eray",
+       "klip_baslangic_sn": 1100.0,
+       "klip_bitis_sn": 1140.0,
+       "vod_url": "https://kick.com/eray/videos/1",
+       "yayin_tarihi": "2026-12-18"
+      },
+      "metin": {
+       "aciklama": "Kaynak: https://kick.com/eray",
+       "baslik": "Eray patates soyuyor | Eray",
+       "etiketler": [
+        "#Eray",
+        "#Kick"
+       ]
+      },
+      "onay": {
+       "metin_ozeti": "be163cbc1984157105798043d90f249dc3cfc7846e3cec00b0a3df85a93924a2",
+       "ozet": "1b211ff71dc847205a78890031c04f2e7666f0cf42dd1163751b01c867a8e3af",
+       "video_sha256": "b6cdcd9f5db308cfb3ef18433791ab6ea4029ad810de5431ee8d02e05b49455c",
+       "zaman": "2026-12-19T09:00:00+00:00"
+      },
+      "oyun": "Potato Please",
+      "paket": "cikti/x/k-kotu.json",
+      "sure": 40.0,
+      "tur": "klip",
+      "yayin_tarihi": "2026-12-18",
+      "yayinci": "Eraycan"
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "onay kurtar otomatik",
+    {
+     "sonuc": {
+      "hata": "Hata",
+      "mesaj": "k-kotu: komedi_puani_dusuk; onaylanmadı"
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "kalite yuzsuz",
+    {
+     "sonuc": {
+      "gorunurluk": {
+       "medyan_yuz_alani": 0.04,
+       "mp4_sha256": "ssssssssssssssss",
+       "neden": "kamera_yok",
+       "onay": false,
+       "surum": 2,
+       "yuz_orani": 0.93
+      },
+      "juri": {},
+      "kanit": {
+       "dokum_cumleleri": [
+        {
+         "bas": 3100.5,
+         "bit": 3103.5,
+         "metin": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız"
+        },
+        {
+         "bas": 3120.0,
+         "bit": 3124.0,
+         "metin": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı"
+        }
+       ],
+       "dokum_metni": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+       "klip_baslangic_sn": 3100.0,
+       "klip_bitis_sn": 3140.0
+      },
+      "neden": "kamera_yok",
+      "onay": false,
+      "paket_imza": "ec44ae268b9c30b74d10d74c20de9b8a4ce36f1c82e9ae641109b24748ed016d",
+      "puan": 0.0,
+      "surum": 1
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "red yuzsuz",
+    {
+     "sonuc": null,
+     "sorulan": []
+    }
+   ],
+   [
+    "onay kufur",
+    {
+     "sonuc": {
+      "hata": "Hata",
+      "mesaj": "k-kufur: paylaşım metninde küfür var, onaylanmadı"
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "kuyruk",
+    {
+     "sonuc": [
+      0,
+      1,
+      0
+     ],
+     "sorulan": []
+    }
+   ],
+   [
+    "manifest son",
+    {
+     "sonuc": {
+      "ogeler": {
+       "k-iyi": {
+        "kalite": {
+         "gorunurluk": {
+          "medyan_yuz_alani": 0.04,
+          "mp4_sha256": "ssssssssssssssss",
+          "neden": "tamam",
+          "onay": true,
+          "surum": 2,
+          "yuz_orani": 0.93
+         },
+         "juri": {
+          "aileler": [
+           "gemini",
+           "gpt",
+           "nemotron"
+          ],
+          "esik": 4.0,
+          "gecerli_oy": 3,
+          "imza": "26bf50b9ebdddd8431844f17461034247040272809ae0f21ef0100d890fa2b9a",
+          "neden": "kanitli_juri",
+          "onay": true,
+          "oylar": [
+           {
+            "aile": "gemini",
+            "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+            "alinti_eslesme": 1.0,
+            "espri_sn": 121.0,
+            "kanitli": true,
+            "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+            "kurulum_alintisi_eslesme": 1.0,
+            "kurulum_sn": 101.0,
+            "model": "gemini-4-neon",
+            "neden": "kanitli",
+            "onay": true,
+            "puan": 7.0
+           },
+           {
+            "aile": "gpt",
+            "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+            "alinti_eslesme": 1.0,
+            "espri_sn": 121.0,
+            "kanitli": true,
+            "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+            "kurulum_alintisi_eslesme": 1.0,
+            "kurulum_sn": 101.0,
+            "model": "gpt-6.3-astra",
+            "neden": "kanitli",
+            "onay": true,
+            "puan": 8.0
+           },
+           {
+            "aile": "nemotron",
+            "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+            "alinti_eslesme": 1.0,
+            "espri_sn": 121.0,
+            "kanitli": true,
+            "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+            "kurulum_alintisi_eslesme": 1.0,
+            "kurulum_sn": 101.0,
+            "model": "nemotron-ultra",
+            "neden": "kanitli",
+            "onay": true,
+            "puan": 6.0
+           }
+          ],
+          "puan": 7.0,
+          "surum": 2
+         },
+         "kanit": {
+          "dokum_cumleleri": [
+           {
+            "bas": 100.5,
+            "bit": 103.5,
+            "metin": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız"
+           },
+           {
+            "bas": 120.0,
+            "bit": 124.0,
+            "metin": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı"
+           }
+          ],
+          "dokum_metni": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+          "klip_baslangic_sn": 100.0,
+          "klip_bitis_sn": 140.0
+         },
+         "neden": "kanitli_juri",
+         "onay": true,
+         "onay_ozeti": "84bb137563ebab9d83d6a26ea8d701a598100be75ea4b4a5d0bb1aed4e741084",
+         "paket_imza": "26bf50b9ebdddd8431844f17461034247040272809ae0f21ef0100d890fa2b9a",
+         "puan": 45.5,
+         "surum": 1
+        },
+        "kanal_url": "https://kick.com/eray",
+        "kaynak": {
+         "dokum_metni": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+         "kanal_url": "https://kick.com/eray",
+         "klip_baslangic_sn": 100.0,
+         "klip_bitis_sn": 140.0,
+         "vod_url": "https://kick.com/eray/videos/1",
+         "yayin_tarihi": "2026-12-18"
+        },
+        "metin": {
+         "aciklama": "Kaynak: https://kick.com/eray",
+         "baslik": "Eray patates soyuyor | Eray",
+         "etiketler": [
+          "#Eray",
+          "#Kick"
+         ]
+        },
+        "onay": {
+         "metin_ozeti": "be163cbc1984157105798043d90f249dc3cfc7846e3cec00b0a3df85a93924a2",
+         "ozet": "84bb137563ebab9d83d6a26ea8d701a598100be75ea4b4a5d0bb1aed4e741084",
+         "video_sha256": "9f3270b5818645a76af13be1bd31fa0146236167179cf5707f79c613fb1e44dd",
+         "zaman": "2026-12-19T09:00:00+00:00"
+        },
+        "oyun": "Potato Please",
+        "paket": "cikti/x/k-iyi.json",
+        "sure": 40.0,
+        "tur": "klip",
+        "yayin_tarihi": "2026-12-18",
+        "yayinci": "Eraycan"
+       },
+       "k-kotu": {
+        "kalite": {
+         "gorunurluk": {
+          "medyan_yuz_alani": 0.04,
+          "mp4_sha256": "ssssssssssssssss",
+          "neden": "tamam",
+          "onay": true,
+          "surum": 2,
+          "yuz_orani": 0.93
+         },
+         "juri": {
+          "aileler": [
+           "gemini",
+           "gpt",
+           "nemotron"
+          ],
+          "esik": 4.0,
+          "gecerli_oy": 3,
+          "imza": "f958be779fe6a7360aedb5041f096e93995aa7e6bb4edd00f2b6b029ff907632",
+          "neden": "komedi_puani_dusuk",
+          "onay": false,
+          "oylar": [
+           {
+            "aile": "gemini",
+            "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+            "alinti_eslesme": 1.0,
+            "espri_sn": 1121.0,
+            "kanitli": true,
+            "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+            "kurulum_alintisi_eslesme": 1.0,
+            "kurulum_sn": 1101.0,
+            "model": "gemini-4-neon",
+            "neden": "komedi_puani_dusuk",
+            "onay": false,
+            "puan": 2.0
+           },
+           {
+            "aile": "gpt",
+            "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+            "alinti_eslesme": 1.0,
+            "espri_sn": 1121.0,
+            "kanitli": true,
+            "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+            "kurulum_alintisi_eslesme": 1.0,
+            "kurulum_sn": 1101.0,
+            "model": "gpt-6.3-astra",
+            "neden": "komedi_puani_dusuk",
+            "onay": false,
+            "puan": 3.0
+           },
+           {
+            "aile": "nemotron",
+            "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+            "alinti_eslesme": 1.0,
+            "espri_sn": 1121.0,
+            "kanitli": true,
+            "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+            "kurulum_alintisi_eslesme": 1.0,
+            "kurulum_sn": 1101.0,
+            "model": "nemotron-ultra",
+            "neden": "komedi_puani_dusuk",
+            "onay": false,
+            "puan": 1.0
+           }
+          ],
+          "puan": 2.0,
+          "surum": 2
+         },
+         "kanit": {
+          "dokum_cumleleri": [
+           {
+            "bas": 1100.5,
+            "bit": 1103.5,
+            "metin": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız"
+           },
+           {
+            "bas": 1120.0,
+            "bit": 1124.0,
+            "metin": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı"
+           }
+          ],
+          "dokum_metni": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+          "klip_baslangic_sn": 1100.0,
+          "klip_bitis_sn": 1140.0
+         },
+         "neden": "komedi_puani_dusuk",
+         "onay": false,
+         "paket_imza": "f958be779fe6a7360aedb5041f096e93995aa7e6bb4edd00f2b6b029ff907632",
+         "puan": 13.0,
+         "surum": 1
+        },
+        "kanal_url": "https://kick.com/eray",
+        "kaynak": {
+         "dokum_metni": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+         "kanal_url": "https://kick.com/eray",
+         "klip_baslangic_sn": 1100.0,
+         "klip_bitis_sn": 1140.0,
+         "vod_url": "https://kick.com/eray/videos/1",
+         "yayin_tarihi": "2026-12-18"
+        },
+        "metin": {
+         "aciklama": "Kaynak: https://kick.com/eray",
+         "baslik": "Eray patates soyuyor | Eray",
+         "etiketler": [
+          "#Eray",
+          "#Kick"
+         ]
+        },
+        "otomatik": true,
+        "otomatik_red": {
+         "neden": "komedi_puani_dusuk",
+         "zaman": "2026-12-19T09:00:00+00:00"
+        },
+        "oyun": "Potato Please",
+        "paket": "cikti/x/k-kotu.json",
+        "sure": 40.0,
+        "tur": "klip",
+        "yayin_tarihi": "2026-12-18",
+        "yayinci": "Eraycan"
+       },
+       "k-oto": {
+        "kalite": {
+         "gorunurluk": {
+          "medyan_yuz_alani": 0.04,
+          "mp4_sha256": "ssssssssssssssss",
+          "neden": "tamam",
+          "onay": true,
+          "surum": 2,
+          "yuz_orani": 0.93
+         },
+         "juri": {
+          "aileler": [
+           "gemini",
+           "gpt",
+           "nemotron"
+          ],
+          "esik": 4.0,
+          "gecerli_oy": 3,
+          "imza": "1d7b6eadeb7c1718020cc432bbb00c2c7dfe6309e1aba72b5599f2fd778370a8",
+          "neden": "kanitli_juri",
+          "onay": true,
+          "oylar": [
+           {
+            "aile": "gemini",
+            "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+            "alinti_eslesme": 1.0,
+            "espri_sn": 2121.0,
+            "kanitli": true,
+            "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+            "kurulum_alintisi_eslesme": 1.0,
+            "kurulum_sn": 2101.0,
+            "model": "gemini-4-neon",
+            "neden": "kanitli",
+            "onay": true,
+            "puan": 7.0
+           },
+           {
+            "aile": "gpt",
+            "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+            "alinti_eslesme": 1.0,
+            "espri_sn": 2121.0,
+            "kanitli": true,
+            "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+            "kurulum_alintisi_eslesme": 1.0,
+            "kurulum_sn": 2101.0,
+            "model": "gpt-6.3-astra",
+            "neden": "kanitli",
+            "onay": true,
+            "puan": 8.0
+           },
+           {
+            "aile": "nemotron",
+            "alinti": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+            "alinti_eslesme": 1.0,
+            "espri_sn": 2121.0,
+            "kanitli": true,
+            "kurulum_alintisi": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız",
+            "kurulum_alintisi_eslesme": 1.0,
+            "kurulum_sn": 2101.0,
+            "model": "nemotron-ultra",
+            "neden": "kanitli",
+            "onay": true,
+            "puan": 6.0
+           }
+          ],
+          "puan": 7.0,
+          "surum": 2
+         },
+         "kanit": {
+          "dokum_cumleleri": [
+           {
+            "bas": 2100.5,
+            "bit": 2103.5,
+            "metin": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız"
+           },
+           {
+            "bas": 2120.0,
+            "bit": 2124.0,
+            "metin": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı"
+           }
+          ],
+          "dokum_metni": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+          "klip_baslangic_sn": 2100.0,
+          "klip_bitis_sn": 2140.0
+         },
+         "neden": "kanitli_juri",
+         "onay": true,
+         "paket_imza": "1d7b6eadeb7c1718020cc432bbb00c2c7dfe6309e1aba72b5599f2fd778370a8",
+         "puan": 45.5,
+         "surum": 1
+        },
+        "kanal_url": "https://kick.com/eray",
+        "kaynak": {
+         "dokum_metni": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+         "kanal_url": "https://kick.com/eray",
+         "klip_baslangic_sn": 2100.0,
+         "klip_bitis_sn": 2140.0,
+         "vod_url": "https://kick.com/eray/videos/1",
+         "yayin_tarihi": "2026-12-18"
+        },
+        "kuyruk": {
+         "puan": 45.5,
+         "zaman": "2026-12-19T09:00:00+00:00"
+        },
+        "metin": {
+         "aciklama": "Kaynak: https://kick.com/eray",
+         "baslik": "Eray patates soyuyor | Eray",
+         "etiketler": [
+          "#Eray",
+          "#Kick"
+         ]
+        },
+        "onay": {
+         "metin_ozeti": "be163cbc1984157105798043d90f249dc3cfc7846e3cec00b0a3df85a93924a2",
+         "otomatik": true,
+         "ozet": "13096e1f72823ad184221580a9277d279ea85d8e3353b4491a94e010881a8437",
+         "video_sha256": "9fa48e118bcaf178643e017d459b3f29840828692607a5eeade322caf7d213e9",
+         "zaman": "2026-12-19T09:00:00+00:00"
+        },
+        "otomatik": true,
+        "oyun": "Potato Please",
+        "paket": "cikti/x/k-oto.json",
+        "sure": 40.0,
+        "tur": "klip",
+        "yayin_tarihi": "2026-12-18",
+        "yayinci": "Eraycan"
+       },
+       "k-yuzsuz": {
+        "kalite": {
+         "gorunurluk": {
+          "medyan_yuz_alani": 0.04,
+          "mp4_sha256": "ssssssssssssssss",
+          "neden": "kamera_yok",
+          "onay": false,
+          "surum": 2,
+          "yuz_orani": 0.93
+         },
+         "juri": {},
+         "kanit": {
+          "dokum_cumleleri": [
+           {
+            "bas": 3100.5,
+            "bit": 3103.5,
+            "metin": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız"
+           },
+           {
+            "bas": 3120.0,
+            "bit": 3124.0,
+            "metin": "Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı"
+           }
+          ],
+          "dokum_metni": "Arkadaşlar bugün patates soyma yarışması yapıyoruz hazır mısınız Patatesi soyacağım derken bıçağı soydum resmen elimde sap kaldı",
+          "klip_baslangic_sn": 3100.0,
+          "klip_bitis_sn": 3140.0
+         },
+         "neden": "kamera_yok",
+         "onay": false,
+         "paket_imza": "ec44ae268b9c30b74d10d74c20de9b8a4ce36f1c82e9ae641109b24748ed016d",
+         "puan": 0.0,
+         "surum": 1
+        },
+        "otomatik_red": {
+         "neden": "kamera_yok",
+         "zaman": "2026-12-19T09:00:00+00:00"
+        },
+        "paket": "cikti/x/k-yuzsuz.json",
+        "tur": "klip"
+       }
+      },
+      "surum": 1,
+      "taban": "https://medya.test/v/"
+     },
+     "sorulan": []
+    }
+   ]
+  ],
+  "yayin_klip": [
+   [
+    "son dosya",
+    {
+     "sonuc": {
+      "aralik": [
+       100.0,
+       140.0
+      ],
+      "dosya_sure_sn": 40.0,
+      "eslenen": {
+       "espri_dosya_sn": 21.0,
+       "kurulum_dosya_sn": 1.0
+      },
+      "kanit_turu": "soz",
+      "kanitli": true,
+      "kirpma_uygulandi": false,
+      "kurgu_uygulandi": false,
+      "neden": "kanitli",
+      "onay": true,
+      "yontem": "oy_dogrula+kurgu_haritasi"
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "son dosya kurgu",
+    {
+     "sonuc": {
+      "aralik": [
+       100.0,
+       140.0
+      ],
+      "dosya_sure_sn": 12.0,
+      "eslenen": {
+       "espri_dosya_sn": 8.0,
+       "kurulum_dosya_sn": 1.0
+      },
+      "kanit_turu": "soz",
+      "kanitli": true,
+      "kirpma_uygulandi": false,
+      "kurgu_uygulandi": true,
+      "neden": "kanitli",
+      "onay": true,
+      "yontem": "oy_dogrula+kurgu_haritasi"
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "son dosya kayik",
+    {
+     "sonuc": {
+      "aralik": [
+       90.0,
+       130.0
+      ],
+      "dosya_sure_sn": null,
+      "eslenen": {},
+      "kanit_turu": null,
+      "kanitli": false,
+      "kirpma_uygulandi": false,
+      "kurgu_uygulandi": false,
+      "neden": "kurulum_ilk_uc_saniyede_degil",
+      "onay": false,
+      "yontem": "oy_dogrula+kurgu_haritasi"
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "son dosya oysuz",
+    {
+     "sonuc": {
+      "aralik": [
+       100.0,
+       140.0
+      ],
+      "dosya_sure_sn": 40.0,
+      "eslenen": {},
+      "kanit_turu": null,
+      "kanitli": false,
+      "kirpma_uygulandi": false,
+      "kurgu_uygulandi": false,
+      "neden": "gecersiz_puan",
+      "onay": false,
+      "yontem": "oy_dogrula+kurgu_haritasi"
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "gorsel",
+    {
+     "sonuc": [
+      false,
+      false
+     ],
+     "sorulan": []
+    }
+   ],
+   [
+    "aciklama kuru",
+    {
+     "sonuc": {
+      "aday": 1,
+      "atlanan_dokumsuz": [
+       "<KOK>\\klip\\cikti\\y\\c.json"
+      ],
+      "model_cagrisi": 0,
+      "paketler": []
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "aciklama",
+    {
+     "sonuc": {
+      "aday": 1,
+      "atlanan_dokumsuz": [
+       "<KOK>\\klip\\cikti\\y\\c.json"
+      ],
+      "model_cagrisi": 1,
+      "paketler": [
+       {
+        "ham": "Patates soyarken bıçağı soydu",
+        "kisa_aciklama": "Patates soyarken bıçağı soydu",
+        "paket": "<KOK>\\klip\\cikti\\y\\a.json",
+        "tamir": false,
+        "yayinci": "Eraycan"
+       }
+      ]
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "aciklama dosya",
+    {
+     "sonuc": {
+      "a.json": "Patates soyarken bıçağı soydu",
+      "b.json": "var",
+      "c.json": "<yok>"
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "aciklama cagri",
+    {
+     "sonuc": [
+      true
+     ],
+     "sorulan": []
+    }
+   ]
+  ],
+  "yukle": [
+   [
+    "kuru",
+    {
+     "sonuc": {
+      "cikti": [
+       "[kuru] k-iyi (klip)  hedef hesap: klip",
+       "  klip-k-iyi-84bb137563eb-1080.mp4  <- <KOK>\\cikti\\x\\k-iyi.mp4",
+       "  klip-k-iyi-84bb137563eb-720.mp4  <- ffmpeg ile üretilecek",
+       "  klip-k-iyi-84bb137563eb-540.mp4  <- ffmpeg ile üretilecek",
+       "  klip-k-iyi-84bb137563eb-kapak.jpg  <- ffmpeg kare",
+       "  hedef: oracle:/var/www/medya/v/",
+       "[kuru] k-oto (klip)  hedef hesap: klip",
+       "  klip-k-oto-13096e1f7282-1080.mp4  <- <KOK>\\cikti\\x\\k-oto.mp4",
+       "  klip-k-oto-13096e1f7282-720.mp4  <- ffmpeg ile üretilecek",
+       "  klip-k-oto-13096e1f7282-540.mp4  <- ffmpeg ile üretilecek",
+       "  klip-k-oto-13096e1f7282-kapak.jpg  <- ffmpeg kare",
+       "  hedef: oracle:/var/www/medya/v/"
+      ],
+      "kod": 0,
+      "manifest_degismedi": true
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "kuru onay-dustu",
+    {
+     "sonuc": {
+      "cikti": [
+       "[kuru] k-iyi (klip)  hedef hesap: klip",
+       "  klip-k-iyi-84bb137563eb-1080.mp4  <- <KOK>\\cikti\\x\\k-iyi.mp4",
+       "  klip-k-iyi-84bb137563eb-720.mp4  <- ffmpeg ile üretilecek",
+       "  klip-k-iyi-84bb137563eb-540.mp4  <- ffmpeg ile üretilecek",
+       "  klip-k-iyi-84bb137563eb-kapak.jpg  <- ffmpeg kare",
+       "  hedef: oracle:/var/www/medya/v/",
+       "ONAY DÜŞTÜ k-oto: paket ya da video onaydan sonra değişmiş; yeniden listele ve onayla"
+      ],
+      "kod": 1,
+      "manifest_degismedi": true
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "kuru paket-yok",
+    {
+     "sonuc": {
+      "cikti": [
+       "ATLANDI k-iyi: paket yerelde bulunamadı (cikti/x/k-iyi.json)",
+       "ATLANDI k-oto: paket yerelde bulunamadı (cikti/x/k-oto.json)"
+      ],
+      "kod": 1,
+      "manifest_degismedi": true
+     },
+     "sorulan": []
+    }
+   ],
+   [
+    "hedef",
+    {
+     "sonuc": [
+      "oracle:/var/www/medya/v/",
+      {
+       "kapak": "klip-k-iyi-84bb137563eb-kapak.jpg",
+       "mp4_1080": "klip-k-iyi-84bb137563eb-1080.mp4",
+       "mp4_540": "klip-k-iyi-84bb137563eb-540.mp4",
+       "mp4_720": "klip-k-iyi-84bb137563eb-720.mp4"
+      }
+     ],
+     "sorulan": []
+    }
+   ],
+   [
+    "hedef bozuk",
+    {
+     "sonuc": {
+      "hata": "Hata",
+      "mesaj": "yükleme hedefi kullanici@sunucu:/yol/ ya da takma_ad:/yol/ biçiminde olmalı"
+     },
+     "sorulan": []
+    }
+   ]
+  ]
+ },
  "gunluk_ozet": {
   "metin": "ALARM · Günlük Paylaşım Özeti (2026-12-19 19:00 TR)\n\n! Komixi YT Shorts: 0 paylaşıldı, 10 bekliyor (onaylı klip sosyal.yml turunu bekliyor)\n! CTRL IG Kartlar: 0 paylaşıldı, 0 bekliyor (kuyrukta yeni aday yok)\n! CTRL IG Reels: 0 paylaşıldı, 0 bekliyor (kuyrukta yeni aday yok)\n! CTRL YT Video/Shorts: 0 paylaşıldı, 0 bekliyor (kuyrukta yeni aday yok)\n\nBüyük model bütçe: Neon 0/90 · Astra 0/60\n  Neon katmanları: ses 0 kullanıldı, 55 kaldı · haber 0 kullanıldı, 59 kaldı · komixi 0 kullanıldı, 58 kaldı · geri dolgu 0 kullanıldı, 45 kaldı\n  Astra katmanları: ses 0 kullanıldı, 36 kaldı · haber 0 kullanıldı, 39 kaldı · komixi 0 kullanıldı, 39 kaldı · geri dolgu 0 kullanıldı, 30 kaldı\nALARM (saat ≥ 18:00, 0 paylaşım): Komixi YT Shorts, CTRL IG Kartlar, CTRL IG Reels, CTRL YT Video/Shorts",
   "ozet": {
