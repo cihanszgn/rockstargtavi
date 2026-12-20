@@ -239,6 +239,12 @@ def sosyal() -> dict:
         kos("yarim-bitti", kur("yarim2", f.temel_ogeler(), niyet), ayar(True, False),
             ag=_Ag((200, {}, json.dumps({"id": "YT9"}))), klip_yalniz=set())
         kos("yarim-yok", kur("yarim3", f.temel_ogeler(), niyet), ayar(True, False), ag=_Ag((404, {}, "")), klip_yalniz=set())
+        orphan = {"k": {"id": "k2", "sosyal_tur": "klip", "durum": "sahipsiz",
+                        "sahipsiz_kaydi": {"url": "https://example.org/old"}}}
+        d = kur("rollback", f.temel_ogeler(), orphan)
+        kos("rollback", d, ayar(True, False), klip_yalniz=set())
+        adimlar[-1][1]["defter_ham"] = (d / "gonderilenler.json").read_bytes().decode()
+        adimlar[-1][1]["writer"] = "klip_manifest" in sys.modules
         d = kur("bag", f.temel_ogeler())
         for alan, url in (("youtube", "https://www.youtube.com/shorts/A"), ("youtube", "https://www.youtube.com/shorts/A"),
                           ("instagram", "https://www.instagram.com/reel/B/"), ("youtube", "http://duz"), ("x", "https://x.com/1")):

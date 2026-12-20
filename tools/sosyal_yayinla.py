@@ -65,7 +65,6 @@ import sosyal_kuyruk as sk  # noqa: E402
 import sosyal_etiket as se  # noqa: E402
 import klip_sosyal as ks  # noqa: E402
 import klip_kanit_oku as ko  # noqa: E402
-import klip_manifest as km  # noqa: E402
 import bm_depo  # noqa: E402
 import panel_komut  # noqa: E402
 from oyun_adi import takma_adlar  # noqa: E402
@@ -717,6 +716,7 @@ def _bagli(manifest: dict, oge_id: str, niyet: dict) -> bool:
 def _buyuk_bagla(klip_yolu, rec: dict, url: str, simdi: datetime):
     """v4 B07: bağlantı yalnız niyetteki onay kimliği kayıtta duruyorsa, aynı kilit içinde yazılır. Dönüş (bağlandı, uyarı):
     (True, None) bağlandı; (False, metin) yükleme sahipsiz kaldı; (False, None) yazılamadı, kayıt açık kalır, sonraki tur sorgular."""
+    import klip_manifest as km
     if km.baglanti_yaz(klip_yolu, rec["id"], "youtube", url, niyet={a: rec.get(a) for a in ko.niyet_kimligi({})}):
         rec.pop("bekleyen_url", None)
         return True, None
@@ -1241,7 +1241,7 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
     mesajlar = []
     buyuk = _buyuk_durum() if buyuk is _OKU else buyuk
     for k, rec in list(kayit.items()):
-        if rec.get("durum") == "sahipsiz" and isinstance(rec.get("sahipsiz_kaydi"), dict) and klip_yolu is not None:
+        if buyuk and rec.get("durum") == "sahipsiz" and isinstance(rec.get("sahipsiz_kaydi"), dict) and klip_yolu is not None:
             if ks.sahipsiz_yaz(klip_yolu, rec["id"], rec["sahipsiz_kaydi"]):
                 rec.pop("sahipsiz_kaydi")
                 kaydet()
