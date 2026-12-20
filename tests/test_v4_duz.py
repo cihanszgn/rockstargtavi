@@ -429,9 +429,18 @@ class B08ManifestYazmaTekrar(x._Taban):
         return kulp
 
     def test_okuyucu_birakinca_yazim_tamamlanir(self):
-        self._tut(0.2)
-        s = km.guncelle("k4", lambda o: ({**o, "b08": 1}, True), yol=self.yol)
-        self.assertEqual((s, self.disk()["rev"], self.disk()["ogeler"]["k4"].get("b08")), (True, 6, 1))
+        kulp, gercek, red = self._tut(None), os.replace, []
+
+        def degistir(a, b):   # ilk ret gerçekten yaşanır, okuyucu ondan sonra bırakır (zamanlamadan bağımsız)
+            try:
+                return gercek(a, b)
+            except PermissionError:
+                red.append(1)
+                kulp.close()
+                raise
+        with mock.patch("os.replace", degistir):
+            s = km.guncelle("k4", lambda o: ({**o, "b08": 1}, True), yol=self.yol)
+        self.assertEqual((s, red, self.disk()["rev"], self.disk()["ogeler"]["k4"].get("b08")), (True, [1], 6, 1))
 
     def test_tekrar_suresi_dolunca_dosya_degismez_gecici_kalmaz(self):
         self._tut(None)
