@@ -459,3 +459,87 @@ class SessionOpenFlip(x._Gonderici):
 
 
 _disable_inherited(SessionOpenFlip, x._Gonderici)
+
+
+class ClaimRetention(h.Temizlik):
+    """HEYET-3 Astra R3C02: an active attempt claim keeps its input even after the clip is published; once the claim is
+    released the old input is collectable again."""
+
+    def test_active_claim_keeps_a_published_clips_input_until_release(self):
+        sha = self.girdi("a")
+        self.yaz({"klip-a": {"tur": "klip", "youtube": "https://youtu.be/x", "onay": {"medya_sha256": sha}}})
+        who = h.bs.Kimlik("klip-a", sha, "inceleme", h.kbh.KURAL_AD)
+        claim = h.bs.deneme_al(who, veri_dizin=self.vd, simdi=h.GEC, saglayicilar=())
+        self.assertTrue(claim.var, claim)
+        r = self.temizle()
+        self.assertEqual((r["atlandi"], self.var(sha)), (False, True), r)      # claim active: retained
+        self.assertTrue(h.bs.deneme_bitir(who, claim.talep_id, h.bs.Sonuc.gecici("test"), veri_dizin=self.vd,
+                                          simdi=h.GEC + 1))
+        self.assertIsNone(h.bs.oku(self.vd)["kayitlar"][who.anahtar]["talep"])
+        self.temizle(h.GEC + 2)
+        self.assertFalse(self.var(sha))                                        # released: collected
+
+
+_disable_inherited(ClaimRetention, h.Temizlik)
+
+
+class ReceiptVerification(z.AE10DefterNesil):
+    """HEYET-3 Astra R3C03/R3C04: the transport proves the receipt is in what it pushes, and a failed transport backs
+    up the original upload commit, not whatever HEAD became meanwhile."""
+
+    def test_writer_reporting_success_without_writing_never_pushes_a_receipt_less_main(self):
+        o, pc, ci = self.kur(ON)
+        main = self.pc_degis(pc, "diger", lambda e: ({**e, "sure": 41.0}, True))   # main moved: rebase + re-apply path
+        original = self.g(ci, "rev-parse", "HEAD")
+        with mock.patch.object(km, "_bagla", return_value=True) as fake:             # claims success, writes nothing
+            self.assertEqual(dg.gonder(ci, "t1"), 1)
+        self.assertTrue(fake.called)
+        self.assertEqual(self.g(o, "rev-parse", "main"), main)                      # main never lost the receipt
+        self.assertNotIn("youtube", self.ana(o)["ogeler"]["k4"])
+        self.assertEqual(self.g(o, "rev-parse", dg.YEDEK_ON + "t1"), original)      # the receipt waits on the backup
+        self.assertEqual(dg.uzlas(Reconcile.clone(self, o, "next")), 0)              # and the next run lands it
+        self.assertEqual(self.ana(o)["ogeler"]["k4"].get("youtube"), self.URL)
+
+    def test_backup_is_the_original_upload_commit_even_if_head_moved_during_a_failed_transport(self):
+        o, pc, ci = self.kur(ON)
+        original, base = self.g(ci, "rev-parse", "HEAD"), self.g(ci, "rev-parse", "HEAD~1")
+        fired = []
+
+        def failing_transport(*_a, **_k):
+            self.g(ci, "reset", "-q", "--hard", base)          # fault 1: the checkout no longer holds the receipt
+            fired.append("moved")
+            return "forced push failure", None, []                # fault 2: the transport fails
+        with mock.patch.object(dg, "_tasi", failing_transport):
+            self.assertEqual(dg.gonder(ci, "t1"), 1)
+        self.assertEqual(fired, ["moved"])
+        self.assertEqual(self.g(ci, "rev-parse", "HEAD"), base)
+        self.assertEqual(self.g(o, "rev-parse", dg.YEDEK_ON + "t1"), original)
+        self.assertIn(self.URL, self.g(o, "show", dg.YEDEK_ON + "t1:" + dg.KLIP))
+
+
+_disable_inherited(ReceiptVerification, z.AE10DefterNesil)
+
+
+class StageDigest(z.AE06AsamaDiskDolu):
+    """HEYET-3 Astra R3C06: a stored stage result is reused only if its bytes still match the committed digest; a
+    result changed under the same attempt id needs fresh work."""
+
+    def test_changed_result_under_the_same_attempt_id_needs_fresh_work(self):
+        bh, bs, calls = z.kbh_, z.bs_, []
+        self.assertIs(self.kos(calls).durum, bs.Durum.TAMAM)
+        self.assertIn("asama", bh._depo_oku(self.ort, "c"))                        # positive control: reusable
+
+        def tamper(m):
+            m["kayitlar"]["asama"]["sonuc"] = {"video": False}                      # same talep id, other result
+            return m, m["kayitlar"]["asama"]["talep"]["id"]
+        self.assertTrue(bh.bm_depo.kilitli_guncelle(bh._depo_yol(self.ort, "c"), tamper))
+        self.assertNotIn("asama", bh._depo_oku(self.ort, "c"))
+        k = bh._Kos({"id": "c"}, self.A, self.ort, {}, {}, bh._depo_oku(self.ort, "c"), False)
+        self.saat.t += 1000
+        result = bh._asama(k, "asama", lambda *_: (calls.append(self.saat.t),
+                                                    bs.Sonuc.tamam(({"video": True}, None, [self.A.sha256])))[1])
+        self.assertIs(result.durum, bs.Durum.TAMAM)
+        self.assertEqual(len(calls), 2)                                              # the work ran again
+
+
+_disable_inherited(StageDigest, z.AE06AsamaDiskDolu)
