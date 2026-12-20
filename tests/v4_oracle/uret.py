@@ -454,6 +454,10 @@ def girisler() -> dict:
 
 sonuc = {"okuyucu": okuyucu()}
 os.environ.pop("BUYUK_MODEL_KOMIXI", None)
+import defter_gonder as dg
+ana = {"k": {"durum": "tamam", "onay_nesil": 1}}
+degisti = dg.defter_birlestir(ana, {"k": {"durum": "niyet", "onay_nesil": 2}})
+sonuc["geri_donus"] = [degisti, ana]
 sonuc.update({"defter": defter(), "gunluk_ozet": gunluk(), "sosyal_yayinla": sosyal(), "girisler": girisler()})
 metin = json.dumps(sonuc, ensure_ascii=False, indent=1, sort_keys=True)
 makine = json.dumps(MAKINE, ensure_ascii=False)

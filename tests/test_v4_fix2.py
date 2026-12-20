@@ -284,7 +284,7 @@ class Transport(z.AE10DefterNesil):
         self.assertEqual(z.dg.uzlas(pc), 0)
         self.assertEqual(self.ana(o)["ogeler"]["k4"].get("youtube"), self.URL)
         main = {"k": {"durum": "tamam", "onay_nesil": 1}}
-        self.assertTrue(z.dg.defter_birlestir(main, {"k": {"durum": "tamam", "onay_nesil": 2}}))
+        self.assertTrue(z.dg.defter_birlestir(main, {"k": {"durum": "tamam", "onay_nesil": 2}}, buyuk=True))
         self.assertEqual(main["k"]["onay_nesil"], 2)
 
     def test_orphan_write_is_mandatory(self):

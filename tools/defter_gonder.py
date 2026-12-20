@@ -549,7 +549,7 @@ def gonder(depo, tur_kimligi: str) -> int:
     return 1
 
 
-def defter_birlestir(ana: dict, yedek: dict) -> bool:
+def defter_birlestir(ana: dict, yedek: dict, *, buyuk=False) -> bool:
     degisti = False
     for k, v in (yedek or {}).items():
         if not isinstance(v, dict):
@@ -557,8 +557,8 @@ def defter_birlestir(ana: dict, yedek: dict) -> bool:
         mevcut = ana.get(k)
         if isinstance(mevcut, dict) and (mevcut.get("sahip") or v.get("sahip")) and mevcut.get("sahip") != v.get("sahip"):
             continue
-        vn = v.get("onay_nesil", 0)
-        mn = mevcut.get("onay_nesil", 0) if isinstance(mevcut, dict) else 0
+        vn = v.get("onay_nesil", 0) if buyuk else 0
+        mn = mevcut.get("onay_nesil", 0) if buyuk and isinstance(mevcut, dict) else 0
         if not isinstance(mevcut, dict) or (isinstance(vn, int) and isinstance(mn, int) and vn > mn) or (
                 vn == mn and GUC.get(v.get("durum"), 0) > GUC.get(mevcut.get("durum"), 0)):
             ana[k] = v
@@ -673,7 +673,7 @@ def uzlas(depo) -> int:
             y = _goster(depo, "FETCH_HEAD", DEFTER)
             if not isinstance(y, dict):
                 raise GitHatasi(f"{ref} içinde defter okunamadı")
-            d_degisti |= defter_birlestir(defter, y)
+            d_degisti |= defter_birlestir(defter, y, buyuk=buyuk)
             ys = _goster(depo, "FETCH_HEAD", SONUC)
             if isinstance(sonuc, dict) and isinstance(ys, dict):
                 s_degisti |= sonuc_birlestir(sonuc, ys)

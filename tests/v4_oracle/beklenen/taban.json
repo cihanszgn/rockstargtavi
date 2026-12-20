@@ -1346,6 +1346,15 @@
    ]
   ]
  },
+ "geri_donus": [
+  false,
+  {
+   "k": {
+    "durum": "tamam",
+    "onay_nesil": 1
+   }
+  }
+ ],
  "girisler": {
   "juri": [
    [
