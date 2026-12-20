@@ -471,7 +471,9 @@ def _kayip_son_gun(o, ort: Ortam) -> float | None:
     okunamayan = []
     try:
         tanik = bm_depo.oku_sikica(_tanik_yol(ort))[0]
-        tanik = tanik.get(o["id"]) if isinstance(tanik, dict) else None
+        if o["id"] in tanik and not _sayi(tanik[o["id"]]):
+            okunamayan.append("son-gunler.json")
+        tanik = tanik.get(o["id"])
         if _sayi(tanik):
             aday.append(tanik)
     except bm_depo.DepoYok:
@@ -494,7 +496,7 @@ def _kayip_son_gun(o, ort: Ortam) -> float | None:
 def _tanik_yaz(ort: Ortam, clip: str, son: float) -> bool:
     """Bağımsız tanığa yazım; bozuk tanığa dokunmaz (kanıt korunur, başka kliplerin son günü silinmez)."""
     def fn(m):
-        if isinstance(m, bm_depo.DepoBozuk):
+        if isinstance(m, bm_depo.DepoBozuk) or (m and clip in m and not _sayi(m[clip])):
             return None, False
         return {**(m if isinstance(m, dict) else {}), clip: son}, True
     try:

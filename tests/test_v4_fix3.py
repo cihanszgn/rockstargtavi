@@ -286,6 +286,18 @@ class DeadlineEvidence(h._Uretim):
     def deadline(self):
         return ((self.disk() or {}).get("buyuk") or {}).get("oto_son_epoch")
 
+    def test_wrong_type_witness_holds_and_preserves_bytes(self):
+        self.olumlu()
+        for bad in ("oops", None, True, [], {}):
+            with self.subTest(bad=bad):
+                raw = json.dumps({"klip-1": bad}).encode()
+                self.witness().write_bytes(raw)
+                u = self.u(self.disk(), h.T0)
+                self.assertEqual(u.sinif, "SURESI_DOLDU")
+                self.assertIn("son-gunler.json", u.neden)
+                self.assertIsNone(self.deadline())
+                self.assertEqual(self.witness().read_bytes(), raw)
+
     def test_corrupt_witness_holds_first_sight_and_keeps_its_bytes(self):
         self.olumlu()
         self.witness().write_bytes(b"{")
