@@ -101,7 +101,15 @@ def _depo_oku(ort: Ortam, clip: str) -> dict:
         kayitlar = bm_depo.oku_sikica(_depo_yol(ort, clip))[0].get("kayitlar")
     except (bm_depo.DepoYok, bm_depo.DepoBozuk):
         return {}                                   # okunamayan depo = sonuç yok: yeniden değerlendirilir
-    return kayitlar if isinstance(kayitlar, dict) else {}
+    return {ad: deger for ad, deger in kayitlar.items() if _tamamlanmis(ort, deger)} if isinstance(kayitlar, dict) else {}
+
+
+def _tamamlanmis(ort, deger):
+    if not isinstance(deger, dict) or not isinstance(deger.get("talep"), dict):
+        return False
+    t = deger["talep"]
+    return bs.tamamlandi(t.get("anahtar"), t.get("id"), hashlib.sha256(bm_depo.kodla(deger)).hexdigest(),
+                         veri_dizin=ort.veri_dizin)
 
 
 def _depo_yaz(ort: Ortam, clip: str, asama: str, deger: dict) -> None:
@@ -131,7 +139,7 @@ def _kanit(kayit: dict) -> kk.Kanit:
 def _asama(k: _Kos, ad: str, uret, saglayicilar=()) -> bs.Sonuc:
     """I2 + F4 + F8: saklı kayıt yalnız `kk.gecerli` ile yeniden kullanılır; yoksa talep → iş → kayıt → bitir."""
     eski = k.depo.get(ad)
-    if isinstance(eski, dict) and isinstance(eski.get("kayit"), dict):
+    if _tamamlanmis(k.ort, eski) and isinstance(eski.get("kayit"), dict):
         ozetler = (eski["kayit"].get("girdi") or {}).get("girdi_ozetleri")
         if isinstance(ozetler, list) and kk.gecerli(eski["kayit"], ad, k.A, k.girdi(ad, ozetler)):
             return bs.Sonuc.tamam(eski)
@@ -153,13 +161,17 @@ def _asama(k: _Kos, ad: str, uret, saglayicilar=()) -> bs.Sonuc:
 
     s = bs.calistir(ad, calis, simdi=an)
     yazildi = False
-    if s.durum is bs.Durum.TAMAM and bs.talep_canli(kimlik, izin.talep_id, veri_dizin=vd, simdi=an):
+    if s.durum is bs.Durum.TAMAM and not bs.talep_canli(kimlik, izin.talep_id, veri_dizin=vd, simdi=an):
+        s = bs.Sonuc.gecici("talep_dogrulanamadi")
+    if s.durum is bs.Durum.TAMAM:
+        s.deger["talep"] = {"anahtar": kimlik.anahtar, "id": izin.talep_id}
         try:      # A/E-06: sonuç talep kapanmadan yazılır; yazılamazsa sayılı geçici hata olarak kapanır (F4)
             _depo_yaz(k.ort, k.o["id"], ad, s.deger)
             yazildi = True
         except (OSError, bm_depo.KilitAlinamadi, bm_depo.DepoBozuk) as e:
             s = bs.Sonuc.gecici(f"depo_yazilamadi:{type(e).__name__}")
-    if not bs.deneme_bitir(kimlik, izin.talep_id, s, veri_dizin=vd, simdi=an) or (
+    ozet = hashlib.sha256(bm_depo.kodla(s.deger)).hexdigest() if yazildi else None
+    if not bs.deneme_bitir(kimlik, izin.talep_id, s, veri_dizin=vd, simdi=an, sonuc_ozeti=ozet) or (
             s.durum is bs.Durum.TAMAM and not yazildi):
         # A/E-01: süresi dolmuş, el değiştirmiş ya da depo kapalı talep sonuç bağlamaz; çıktısı saklanmaz
         if yazildi:

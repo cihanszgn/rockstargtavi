@@ -203,7 +203,13 @@ def _gecerli(veri) -> bool:
             or not isinstance(veri["gecmis"], list):
         return False
     for anahtar, k in veri["kayitlar"].items():
-        if anahtar.count("|") != 3 or not isinstance(k, dict) or set(k) != _KAYIT_ALANLARI:
+        if anahtar.count("|") != 3 or not isinstance(k, dict) or set(k) not in (
+                _KAYIT_ALANLARI, _KAYIT_ALANLARI | {"tamamlama"}):
+            return False
+        makbuz = k.get("tamamlama")
+        if makbuz is not None and not (isinstance(makbuz, dict) and set(makbuz) == {"id", "ozet"}
+                                      and isinstance(makbuz["id"], str) and makbuz["id"]
+                                      and isinstance(makbuz["ozet"], str) and len(makbuz["ozet"]) == 64):
             return False
         if not _sayi_mi(k["sayi"], tam=True) or k["sayi"] > DENEME_TAVANI or not isinstance(k["son_neden"], str):
             return False
@@ -407,7 +413,16 @@ def talep_canli(kimlik: Kimlik, talep_id, *, veri_dizin, simdi=None) -> bool:
         return False
 
 
-def deneme_bitir(kimlik: Kimlik, talep_id, sonuc, *, veri_dizin, simdi=None) -> bool:
+def tamamlandi(anahtar, talep_id, ozet, *, veri_dizin) -> bool:
+    """Only the attempt store's committed receipt authorizes cache reuse."""
+    try:
+        kayit = oku(veri_dizin)["kayitlar"].get(anahtar, {})
+        return kayit.get("tamamlama") == {"id": talep_id, "ozet": ozet}
+    except DepoKapali:
+        return False
+
+
+def deneme_bitir(kimlik: Kimlik, talep_id, sonuc, *, veri_dizin, simdi=None, sonuc_ozeti=None) -> bool:
     """Talebi kapatır (aynı talep için ikinci çağrı hiçbir şey yapmaz).
 
     TAMAM yalnız bekleme kaydını siler. GECICI: gönderim alındıysa ya da bekleme değilse sayılır ve bekleme hatanın
@@ -429,6 +444,8 @@ def deneme_bitir(kimlik: Kimlik, talep_id, sonuc, *, veri_dizin, simdi=None) -> 
         kayit["son_epoch"] = an
         if sonuc.durum is Durum.TAMAM:
             kayit["sayi"], kayit["sonraki_epoch"] = 0, 0
+            if sonuc_ozeti is not None:
+                kayit["tamamlama"] = {"id": talep_id, "ozet": sonuc_ozeti}
         elif sonuc.durum is Durum.KALICI:
             kayit["sonraki_epoch"] = 0
         elif sonuc.bekle_epoch is not None and not any(t["gonderim"].values()):
