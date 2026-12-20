@@ -124,11 +124,61 @@ def _yeniden_uygula(yol: Path, degisiklik: list) -> None:
             raise GitHatasi(f"{k}: baglanti taze manifeste yazilamadi: {url}")
 
 
-def _ana_dala_gonder_buyuk(depo) -> str:
+_YOK = object()
+
+
+def _alan_degisiklikleri(taban, bizim):
+    """Panel edits: leaf-level compare-and-swap, excluding upload receipts handled by the intent-aware writer."""
+    out = []
+    def walk(a, b, path):
+        if path == ("rev",):
+            return
+        if len(path) >= 3 and path[:1] == ("ogeler",):
+            if path[2:] in (("buyuk", "baglanti_nesil"), ("buyuk", "sahipsiz_video")):
+                return
+            if path[2:] in (("youtube",), ("instagram",)) and b is not _YOK and b:
+                return
+        if isinstance(a, dict) and isinstance(b, dict):
+            for k in sorted(a.keys() | b.keys()):
+                walk(a.get(k, _YOK), b.get(k, _YOK), path + (k,))
+        elif a != b:
+            out.append((path, a, b))
+    walk(taban, bizim, ())
+    return out
+
+
+def _alanlari_uygula(yol, delta):
+    import copy
+    import klip_manifest as km
+    with km._kilit(yol):
+        m = km.oku(yol)
+        for path, before, after in delta:
+            obj = m
+            for k in path[:-1]:
+                if k not in obj:
+                    obj[k] = {}
+                if not isinstance(obj[k], dict):
+                    raise GitHatasi(f"panel field conflict: {path}")
+                obj = obj[k]
+            now = obj.get(path[-1], _YOK)
+            if now != before and now != after:
+                raise GitHatasi(f"panel field conflict: {path}")
+            if after is _YOK:
+                obj.pop(path[-1], None)
+            else:
+                obj[path[-1]] = copy.deepcopy(after)
+        if delta:
+            m["rev"] = m.get("rev", 0) + 1
+            km._yaz(Path(yol), m)
+
+
+def _ana_dala_gonder_buyuk(depo, *, panel=False) -> str:
     """Manifest metin birleştirmesine güvenmez: yerel commit'ler klipler.json taban hâlinde tek commit'e indirilir, taze
     ana dalın üstüne alınır, bu kopyanın bağlantıları kilit içinde nesil denetimiyle yeniden yazılır, zorlamasız itilir."""
-    son, degisiklik = "", None
+    son, degisiklik, alanlar = "", None, []
     try:
+        if _git(depo, "status", "--porcelain", "--untracked-files=no").strip():
+            return "tracked working tree changes must be committed before transport"
         asil = _git(depo, "rev-parse", "HEAD").strip()
     except (GitHatasi, subprocess.TimeoutExpired) as e:
         return str(e)
@@ -138,7 +188,9 @@ def _ana_dala_gonder_buyuk(depo) -> str:
             _git(depo, "fetch", "--quiet", UZAK, DAL)
             taban = _git(depo, "merge-base", "HEAD", "FETCH_HEAD").strip()
             if degisiklik is None:
-                degisiklik = _klip_degisiklikleri(_manifest_goster(depo, taban), _manifest_goster(depo, "HEAD"))
+                once, sonra = _manifest_goster(depo, taban), _manifest_goster(depo, "HEAD")
+                degisiklik = _klip_degisiklikleri(once, sonra)
+                alanlar = _alan_degisiklikleri(once, sonra) if panel else []
             if _git(depo, "rev-parse", "FETCH_HEAD").strip() != taban:
                 if _git(depo, "diff", "--name-only", taban, "HEAD", "--", KLIP).strip():
                     mesaj = _git(depo, "log", "-1", "--format=%B", "HEAD").strip() or "sosyal: gönderi kaydı"
@@ -153,7 +205,8 @@ def _ana_dala_gonder_buyuk(depo) -> str:
                     except (GitHatasi, subprocess.TimeoutExpired):
                         pass
                     raise
-                if degisiklik:
+                if degisiklik or alanlar:
+                    _alanlari_uygula(depo / KLIP, alanlar)
                     _yeniden_uygula(depo / KLIP, degisiklik)
                     _git(depo, "add", "--", KLIP)
                     _git(depo, "commit", "--quiet", "--amend", "--no-edit", "--allow-empty")

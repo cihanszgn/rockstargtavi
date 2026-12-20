@@ -285,3 +285,31 @@ class Transport(z.AE10DefterNesil):
 for _name in dir(z.AE10DefterNesil):
     if _name.startswith("test_") and _name not in Transport.__dict__:
         setattr(Transport, _name, None)
+
+class PanelTransport(Transport):
+    def test_panel_retry_preserves_owner_edit_and_concurrent_remote_edit(self):
+        import klip_yayin as ky
+        origin, pc, ci = self.kur('{"buyuk_model":{"komixi_etkin":true}}\n')
+        x.km.guncelle("k4", lambda e: ({**e, "etiket": "owner edit"}, True), yol=ci / z.dg.KLIP)
+        original, pushes = ky._git, []
+        def race(*args, **kwargs):
+            if args[0] == "push" and not pushes:
+                pushes.append(1)
+                self.pc_degis(pc, "diger", lambda e: ({**e, "sure": 43.0}, True))
+            return original(*args, **kwargs)
+        dg_original = z.dg._git
+        def dg_race(repo, *args):
+            if args[0] == "push" and not pushes:
+                pushes.append(1)
+                self.pc_degis(pc, "diger", lambda e: ({**e, "sure": 43.0}, True))
+            return dg_original(repo, *args)
+        with mock.patch.object(ky, "KOK", ci), mock.patch.object(ky, "_git", race), mock.patch.object(z.dg, "_git", dg_race):
+            self.assertTrue(ky.manifesti_gonder(ci / z.dg.KLIP, "owner edit"))
+        m = self.ana(origin)["ogeler"]
+        self.assertEqual(m["k4"]["etiket"], "owner edit")
+        self.assertEqual(m["diger"]["sure"], 43.0)
+        self.assertEqual(m["k4"]["youtube"], self.URL)
+
+for _name in dir(Transport):
+    if _name.startswith("test_") and _name not in PanelTransport.__dict__:
+        setattr(PanelTransport, _name, None)

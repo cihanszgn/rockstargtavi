@@ -2202,6 +2202,12 @@ def manifesti_gonder(yol: pathlib.Path, mesaj: str) -> bool:
         r = _git("commit", "-m", mesaj, "--", str(yol))
         if r.returncode != 0:
             raise Hata(f"git commit başarısız: {ky_l._son_satirlar(r)}")
+    import defter_gonder
+    if defter_gonder._buyuk_tasiyici(KOK):
+        hata = defter_gonder._ana_dala_gonder_buyuk(KOK, panel=True)
+        if hata:
+            raise Hata(f"manifest g?nderilemedi, commit yerelde duruyor: {hata}")
+        return degisti
     r = _git("pull", "--rebase", "--autostash")
     if r.returncode != 0:
         ayrinti = ky_l._son_satirlar(r)
