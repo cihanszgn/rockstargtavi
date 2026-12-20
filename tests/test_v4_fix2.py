@@ -2,6 +2,9 @@
 from unittest import mock
 
 import test_v4_duz as z
+import test_v4_h as h
+import test_v4_xm as x
+import json
 
 bs, bh = z.bs_, z.kbh_
 
@@ -59,3 +62,38 @@ class StageCompletion(z.AE06AsamaDiskDolu):
 for _name in z.AE06AsamaDiskDolu.__dict__:
     if _name.startswith("test_") and _name not in StageCompletion.__dict__:
         setattr(StageCompletion, _name, None)
+
+
+class Deadline(h._Uretim):
+    def test_whole_tracking_block_loss_never_reopens_expired_clip(self):
+        self.olumlu()
+        self.dsinif()
+        self.assertEqual(self.dsinif(h.SON + 60), "SURESI_DOLDU")
+        h.km.guncelle("klip-1", lambda e: (dict((k, v) for k, v in e.items() if k != "buyuk"), None), yol=self.myol)
+        self.assertEqual(self.dsinif(h.SON + 60), "SURESI_DOLDU")
+        self.assertIsNot(self.onayla(False, h.SON + 60).durum, bs.Durum.TAMAM)
+
+    def test_deadline_change_under_approval_lock_prevents_automatic_approval(self):
+        self.olumlu()
+        self.dsinif()
+        original = h.km.guncelle
+
+        def changed(*args, **kwargs):
+            original("klip-1", lambda e: ({**e, "buyuk": {**e["buyuk"], "oto_son_epoch": 1}}, None), yol=self.myol)
+            return original(*args, **kwargs)
+        with mock.patch.object(h.km, "guncelle", changed):
+            self.assertIsNot(self.onayla(False).durum, bs.Durum.TAMAM)
+
+    def test_missing_deadline_recovers_exact_original_future_window(self):
+        self.olumlu()
+        self.dsinif()
+        h.km.guncelle("klip-1", lambda e: ({**e, "buyuk": {}}, None), yol=self.myol)
+        o = self.o
+        self.assertEqual(bh._kayip_son_gun(o, self.ort()), h.SON)
+
+
+for _name in dir(h._Uretim):
+    if _name.startswith("test_") and _name not in Deadline.__dict__:
+        setattr(Deadline, _name, None)
+
+

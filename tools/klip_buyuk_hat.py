@@ -101,7 +101,8 @@ def _depo_oku(ort: Ortam, clip: str) -> dict:
         kayitlar = bm_depo.oku_sikica(_depo_yol(ort, clip))[0].get("kayitlar")
     except (bm_depo.DepoYok, bm_depo.DepoBozuk):
         return {}                                   # okunamayan depo = sonuç yok: yeniden değerlendirilir
-    return {ad: deger for ad, deger in kayitlar.items() if _tamamlanmis(ort, deger)} if isinstance(kayitlar, dict) else {}
+    return {ad: deger for ad, deger in kayitlar.items()
+            if ad == "baglanti" or _tamamlanmis(ort, deger)} if isinstance(kayitlar, dict) else {}
 
 
 def _tamamlanmis(ort, deger):
@@ -453,6 +454,14 @@ def _kayip_son_gun(o, ort: Ortam) -> float:
     aday = [r["bitis_epoch"]] if _sayi(r.get("bitis_epoch")) else []
     if _sayi(r.get("ilk_epoch")):
         aday.append(r["ilk_epoch"] + _kuyruk_gun(ort) * GUN_SN)
+    try:
+        tanik = bm_depo.oku_sikica(pathlib.Path(ort.veri_dizin) / "son-gunler.json")[0].get(o["id"])
+        if _sayi(tanik):
+            aday.append(tanik)
+    except bm_depo.DepoYok:
+        pass
+    except (bm_depo.DepoBozuk, OSError):
+        return 0.0
     return min(aday, default=0.0)
 
 
@@ -464,7 +473,8 @@ def _son_gun(o, kayit, ort: Ortam, manifest) -> float:
         return son
     if "buyuk" in (kayit or {}):
         return _kayip_son_gun(o, ort)
-    yeni = ort.simdi + _kuyruk_gun(ort) * GUN_SN
+    kanit = _kayip_son_gun(o, ort)
+    yeni = kanit or ort.simdi + _kuyruk_gun(ort) * GUN_SN
 
     def fn(e):
         e = e if isinstance(e, dict) else {"tur": "klip", "paket": o.get("goreli"), "otomatik": True}
@@ -473,6 +483,9 @@ def _son_gun(o, kayit, ort: Ortam, manifest) -> float:
             return None, b["oto_son_epoch"]
         if "buyuk" in e:
             return None, _kayip_son_gun(o, ort)
+        # Independent, unpruned horizon survives loss of the manifest tracking block.
+        bm_depo.kilitli_guncelle(pathlib.Path(ort.veri_dizin) / "son-gunler.json",
+                                lambda m: ({**(m or {}), o["id"]: yeni}, None))
         e["buyuk"] = {**b, "oto_son_epoch": yeni}
         return e, yeni
     return _manifest_yaz(ort, o["id"], fn, manifest)
@@ -488,6 +501,8 @@ def sureyi_ac(clip_id, *, ort: Ortam, manifest=None):
         onay = e.get("onay")
         muhurlu = isinstance(onay, dict) and ko._nesil(onay.get("nesil")) and onay.get("muhur") == ko.onay_muhru(e)
         e["buyuk"] = {**(e.get("buyuk") if isinstance(e.get("buyuk"), dict) else {}), "oto_son_epoch": yeni}
+        bm_depo.kilitli_guncelle(pathlib.Path(ort.veri_dizin) / "son-gunler.json",
+                                lambda m: ({**(m or {}), clip_id: yeni}, None))
         if muhurlu:                                  # bozuk mühür burada onarılmaz: o klip yeniden onay ister
             _muhurle(e)
         return e, yeni
@@ -716,7 +731,8 @@ def onay_kaydi(o, yeni, ozet, *, elle, ort: Ortam | None = None, manifest=None) 
     karar = lambda e: [(e or {}).get(a) for a in ("onay", "otomatik_red", "youtube")] + [_nesil_son(e or {})]  # noqa: E731
 
     def fn(e):
-        if karar(e) != karar(disk) or not canli():   # B04: kilit içinde karar/geri çekme/nesil/canlı dosya yeniden
+        bitis = ((e or {}).get("buyuk") or {}).get("oto_son_epoch")
+        if karar(e) != karar(disk) or bitis != u.bitis_epoch or not canli():
             return None, None
         e = e if isinstance(e, dict) else {}
         nesil = _nesil_son(e) + 1
