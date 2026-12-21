@@ -189,7 +189,7 @@
   "otomatik_kuyruk_gun": 3
  },
  "buyuk_model": {
-  "komixi_etkin": false,
+  "komixi_etkin": true,
   "neon_gunluk_tavan": 90,
   "astra_gunluk_tavan": 60,
   "oncelik_paylari": {
