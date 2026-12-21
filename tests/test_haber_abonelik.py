@@ -200,10 +200,113 @@ class AbonelikTests(unittest.TestCase):
         self.assertEqual((len(results), results.count(None)), (32, 24))
         self.assertEqual(h.oku(self.sayac)['sayi'], 24)
 
+    def test_reserve_holds_one_opus_attempt_and_one_free_fallback(self):
+        config = sunucu()
+        opus_suresi = self.hat.cagri_suresi('denetci', config['denetci'][0])
+        yedek = max(self.hat.cagri_suresi('denetci', s) for s in config['denetci'][1:])
+        self.assertEqual(opus_suresi, 100)
+        self.assertGreaterEqual(config['denetim_rezervi'], opus_suresi + yedek + 20)
+
+    def butceli_denetle(self, butce, claude_suresi, claude, yedek=KARAR):
+        """Sahte saat: Claude çağrısı `claude_suresi` sn harcar; kalan model bütçesi `butce` sn ile başlar."""
+        kalan, cagrilar = [butce], []
+
+        def model(spec, prompt):
+            cagrilar.append(spec['ad'])
+            if spec['tur'] == 'claude':
+                kalan[0] -= claude_suresi
+                if isinstance(claude, BaseException):
+                    raise claude
+                return claude
+            return yedek
+
+        self.hat.haber_yazar_aile = {'a': 'nemotron'}
+        self.hat.haber_yazar_ad = {'a': NEMOTRON}
+        with patch.object(self.hat, 'model', side_effect=model), patch.object(self.hat, 'prompt', return_value='audit'), \
+                patch.object(self.hat, 'model_butcesi', side_effect=lambda: kalan[0]):
+            return self.hat.denetle([{'id': 'a', 'otomasyon': {'hype': 3}}]), cagrilar
+
+    def test_slow_opus_failure_still_leaves_time_for_the_fallback(self):
+        for claude in (RuntimeError('Claude 529 overloaded'), 'bozuk çıktı'):
+            with self.subTest(claude=str(claude)):
+                self.hat = h.Hat(self.root, deneme=True, config=sunucu())
+                self.hat.saglik.veri.clear()
+                accepted, cagrilar = self.butceli_denetle(sunucu()['denetim_rezervi'], 100, claude)
+                self.assertEqual(cagrilar, [OPUS, OPENCODE])
+                self.assertEqual([x['id'] for x in accepted], ['a'])
+
+    def test_opus_is_skipped_when_only_the_fallback_would_fit_after_it(self):
+        accepted, cagrilar = self.butceli_denetle(150, 100, KARAR)
+        self.assertEqual(cagrilar, [OPENCODE])
+        self.assertEqual(len(accepted), 1)
+
+    def test_opus_failure_is_not_masked_as_budget_exhaustion(self):
+        accepted, cagrilar = self.butceli_denetle(105, 100, RuntimeError('Claude 529 overloaded'))
+        self.assertEqual((accepted, cagrilar), ([], [OPUS]))
+        self.assertIn('denetci', self.hat.model_zincir_hatalari)
+        self.assertNotIn('butce_bitti', self.hat.sonuc)
+
+    def sogut(self, *names):
+        for name in names:
+            for _ in range(3):
+                self.hat.saglik.kaydet({'ad': name}, 'timeout', 1, 'denetci')
+
+    def test_opus_cooldown_is_honoured_while_a_fallback_is_healthy(self):
+        self.sogut(OPUS)
+        accepted, cagrilar = self.butceli_denetle(1000, 1, KARAR)
+        self.assertEqual(cagrilar, [OPENCODE])
+        self.assertEqual(len(accepted), 1)
+
+    def test_opus_stays_the_last_resort_when_everything_is_cooling(self):
+        self.sogut(OPUS, NEMOTRON, OPENCODE)
+        accepted, cagrilar = self.butceli_denetle(1000, 1, KARAR)
+        self.assertEqual(cagrilar, [OPUS])
+        self.assertEqual(len(accepted), 1)
+
+    def test_stderr_is_classified_even_when_the_envelope_has_another_result(self):
+        exc = RuntimeError('claude (1): kuyruk')
+        exc.stdout, exc.stderr = zarf('Execution error', True), 'OAuth token has expired · Please run /login'
+        with patch.object(h, 'calistir', side_effect=exc), self.assertRaises(h.SaglayiciYok):
+            self.hat.model(opus(), 'p')
+
+    def test_non_string_result_is_a_provider_failure(self):
+        for raw in (zarf(None), zarf(None, True), json.dumps({'type': 'result'}), zarf({'a': 1})):
+            with self.subTest(raw=raw[:80]), patch.object(h, 'calistir', return_value=raw), \
+                    self.assertRaises(RuntimeError):
+                self.hat.model(opus(), 'p')
+        self.assertEqual([x['id'] for x in self.denetle(zarf(None))], ['a'])
+        self.assertEqual(self.cagrilar[-1], OPENCODE)
+
+    def test_malformed_or_future_counter_date_fails_closed(self):
+        for gun in ('corrupt-date', '', '20000101', '2999-01-01'):
+            with self.subTest(gun=gun):
+                h.oto.json_yaz(self.sayac, {'gun': gun, 'sayi': 24})
+                self.assertIn('bozuk', self.hat.abonelik_hakki(opus()))
+                self.assertEqual(h.oku(self.sayac), {'gun': gun, 'sayi': 24})
+
+    def test_posix_lock_wait_is_bounded(self):
+        class Fcntl:
+            LOCK_EX, LOCK_NB = 2, 4
+            calls = []
+
+            @classmethod
+            def flock(cls, handle, flags):
+                cls.calls.append(flags)
+                raise BlockingIOError('meşgul')
+
+        clock = iter(range(0, 1000, 5))
+        path = self.hat.state / 'x.kilit'
+        with patch.dict(sys.modules, {'fcntl': Fcntl}), patch.object(h.time, 'monotonic', side_effect=lambda: next(clock)), \
+                patch.object(h.time, 'sleep'), patch.object(h.os, 'name', 'posix'), self.assertRaises(OSError):
+            with h.dosya_kilidi(path):
+                pass
+        self.assertEqual(set(Fcntl.calls), {Fcntl.LOCK_EX | Fcntl.LOCK_NB})
+
     def test_failed_process_keeps_full_stdout(self):
         with self.assertRaises(RuntimeError) as caught:
-            h.calistir([sys.executable, '-c', 'print("A"*4000); raise SystemExit(1)'], self.root, 20)
+            h.calistir([sys.executable, '-c', 'import sys; print("E", file=sys.stderr); print("A"*4000); raise SystemExit(1)'], self.root, 20)
         self.assertEqual(caught.exception.stdout.strip(), 'A' * 4000)
+        self.assertEqual(caught.exception.stderr.strip(), 'E')
 
 
 if __name__ == '__main__':

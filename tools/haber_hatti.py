@@ -524,7 +524,7 @@ def calistir(argv, cwd, timeout, *, env=None, stdin=None):
     if process.returncode:
         detail = '\n'.join(part for part in (err.strip(), out.strip()) if part)
         exc = RuntimeError(f'{pathlib.Path(executable).name} ({process.returncode}): {detail[-1500:]}')
-        exc.stdout = out  # kuyruk kesilse de çağıran hata zarfının tamamını sınıflayabilsin
+        exc.stdout, exc.stderr = out, err  # kuyruk kesilse de çağıran hatanın tamamını sınıflayabilsin
         raise exc
     return out
 
@@ -572,7 +572,15 @@ def dosya_kilidi(path):
                 msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
         else:
             import fcntl
-            fcntl.flock(handle, fcntl.LOCK_EX)
+            stop = time.monotonic() + 30
+            while True:
+                try:
+                    fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    break
+                except OSError:
+                    if time.monotonic() >= stop:
+                        raise
+                    time.sleep(0.02)
             yield
 
 
@@ -1426,18 +1434,19 @@ class Hat:
                     envelope = model_json(getattr(exc, 'stdout', ''))
                 except ValueError:
                     envelope = {}
-                mapped = claude_hatasi(str(envelope.get('result') or exc), envelope.get('api_error_status'))
+                text = '\n'.join(str(x) for x in (envelope.get('result'), getattr(exc, 'stderr', ''), exc) if x)
+                mapped = claude_hatasi(text, envelope.get('api_error_status'))
                 if mapped is None:
                     raise
                 raise mapped from exc
             if spec['tur'] == 'claude':
                 envelope = model_json(raw)
-                if envelope.get('is_error'):
+                if envelope.get('is_error') or not isinstance(envelope.get('result'), str):
                     # Sağlayıcı arızasıdır, içerik reddi (ValueError) değil: düzeltme istenmez, zincir düşer.
-                    text = str(envelope.get('result') or envelope.get('subtype') or 'model hatası')
+                    text = str(envelope.get('result') or envelope.get('subtype') or 'yanıt metni yok')
                     raise (claude_hatasi(text, envelope.get('api_error_status'))
                            or RuntimeError('Claude hatası: ' + text[:300]))
-                return envelope.get('result', '')
+                return envelope['result']
             if spec['tur'] == 'codex':
                 return codex_cikti(raw)
             texts = []
@@ -1505,7 +1514,8 @@ class Hat:
                     try:
                         data = oku(path)
                         day, count = data['gun'], data['sayi']
-                        if not isinstance(day, str) or type(count) is not int or count < 0:
+                        if (date.fromisoformat(day).isoformat() != day or day > today
+                                or type(count) is not int or count < 0):
                             raise ValueError
                     except (ValueError, KeyError, TypeError):
                         return f'abonelik sayacı bozuk: {path.name}'
@@ -1519,7 +1529,19 @@ class Hat:
             return f'abonelik sayacı kullanılamadı: {type(exc).__name__}'
         return None
 
-    def zincir(self, stage, models, prompt, validate, retries=1, allowed=None, yedek_aile=False):
+    def denetci_hazir(self, spec):
+        """Bu turda çağrılabilecek denetçi (sağlık soğuması ayrıca bakılır)."""
+        expiry = self.kota_bitis(spec['ad'])
+        return not (spec['ad'] in self.kapali_modeller or spec.get('tur') in self.kapali_saglayicilar
+                    or ('denetci', spec['ad']) in self.unavailable or self.ucretsiz_disi(spec, 'denetci')
+                    or (expiry and expiry > oto.simdi()))
+
+    def zincir(self, stage, models, prompt, validate, retries=1, allowed=None, yedek_aile=False, yedekler=()):
+        # yedekler: bu zincir sonuç vermezse çağıranın deneyeceği modeller; abonelikli model onların süresini yemez.
+        yedek_payi = min((self.cagri_suresi(stage, s) for s in yedekler), default=0)
+        yedek_saglam = any(not self.saglik.bekliyor(s['ad']) for s in yedekler)
+        # Sağlayıcı arızası (kota, zaman aşımı, süreç hatası); bozuk içerik sayılmaz.
+        self.zincir_ariza = False
         self.zincir_ortam = False
         # En az bir model yanıt döndürdü mü: yanıt gelip içeriği reddedilen zincir altyapı arızası değil aday reddidir.
         self.zincir_yanit = False
@@ -1539,8 +1561,11 @@ class Hat:
                 and s.get('tur') not in self.kapali_saglayicilar and not self.ucretsiz_disi(s, stage)]
         muaf = None
         if acik and all(self.saglik.bekliyor(s['ad']) for s in acik):
-            muaf = min(acik, key=lambda s: str(self.saglik.veri.get(s['ad'], {}).get('bekle_bitis', '')))['ad']
-            self.sonuc.setdefault('saglik_son_care', {})[stage] = muaf
+            erken = min(acik, key=lambda s: str(self.saglik.veri.get(s['ad'], {}).get('bekle_bitis', '')))
+            # Sağlam yedek varken abonelikli modelin soğuması delinmez; herkes soğuyorsa son çare yine odur.
+            if not (erken.get('abonelik_onay') and yedek_saglam):
+                muaf = erken['ad']
+                self.sonuc.setdefault('saglik_son_care', {})[stage] = muaf
         for spec in models:
             if (spec['ad'] in self.kapali_modeller or spec.get('tur') in self.kapali_saglayicilar
                     or (self.saglik.bekliyor(spec['ad']) and spec['ad'] != muaf)):
@@ -1577,7 +1602,11 @@ class Hat:
                                                    'kalan_saniye': round(max(0, butce), 1), 'gerekli_saniye': gerekli})
                     break
                 if spec.get('abonelik_onay'):
-                    neden = self.abonelik_hakki(spec)
+                    # Yedek hâlâ sığıyorken bu deneme onun süresini yiyecekse atlanır.
+                    if yedek_payi and yedek_payi <= butce < gerekli + yedek_payi:
+                        neden = 'yedek denetçiye süre bırakıldı'
+                    else:
+                        neden = self.abonelik_hakki(spec)
                     if neden:
                         self.zincir_ortam = True
                         self.sonuc['modeller'].append({'asama': stage, 'model': spec['ad'], 'atlandi': neden})
@@ -1594,6 +1623,7 @@ class Hat:
                                  {'asama': stage, 'model': spec['ad'], 'cikti': raw})
                 except (ValueError, RuntimeError, OSError, TimeoutError) as exc:
                     error = exc
+                    self.zincir_ariza |= not isinstance(exc, ValueError)
                     # ValueError = model çıktısı bozuk (karar sayılır); diğerleri ortam hatasıdır (kota, zaman aşımı, komut yok).
                     if not isinstance(exc, ValueError):
                         self.zincir_ortam = True
@@ -2128,7 +2158,9 @@ class Hat:
                                                   'konu': x.get('otomasyon', {}).get('konu'),
                                                   'resmi_url': x.get('otomasyon', {}).get('resmi_url')}
                                                  for x in oku(self.root / 'data/icerik.json') + self.tur_onayli]})
-        decisions = self.zincir('denetci', models, prompt, validate, retries=1)
+        decisions = self.zincir('denetci', models, prompt, validate, retries=1,
+                                yedekler=[s for s in yedek if self.denetci_hazir(s)])
+        ariza = self.zincir_ariza
         if decisions is None and yedek:
             # Farklı aileden hiçbir denetçi karar vermedi: yedek denetçi kararı yayın için yeterlidir,
             # ama çalıştırma sonucunda aynı aile kullanıldığı kayda geçer.
@@ -2137,7 +2169,11 @@ class Hat:
                 self.sonuc['denetci_ayni_aile'] = True
         oto.json_yaz(self.state / 'denetim.json', decisions)
         if decisions is None:
-            self.zincir_sonucu_kaydet('denetci', ', '.join(x['id'] for x in articles))
+            if ariza and not self.zincir_yanit:
+                # Arızadan sonra yedeğe süre kalmaması "bütçe bitti" diye gizlenmez; tur arızalı sayılır.
+                self.model_zincir_hatalari.add('denetci')
+            else:
+                self.zincir_sonucu_kaydet('denetci', ', '.join(x['id'] for x in articles))
             self.sonuc['atlanan'].extend({'id': x['id'], 'neden': 'denetçi çalışmadı; denetimsiz yayın yasak'} for x in articles)
             return []
         accepted = []
