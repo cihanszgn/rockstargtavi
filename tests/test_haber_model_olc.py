@@ -14,11 +14,17 @@ YASAK = ('bolt-e4b', 'minimax', 'inkling', 'kimi', 'big-pickle', 'claude', 'code
 class OlcTests(unittest.TestCase):
     def test_server_chain_contains_only_the_approved_models_in_every_stage(self):
         config = json.loads((ROOT / 'otomasyon/modeller-sunucu.json').read_text(encoding='utf-8'))
-        self.assertTrue(olc.zincir_onayli_mi(config))
+        # Ölçüm aracı abonelikli Claude denetçisini ölçmez: --tam-zincir bu yüzden canlı zinciri reddeder.
+        self.assertFalse(olc.zincir_onayli_mi(config))
+        self.assertTrue(olc.zincir_onayli_mi(dict(config, denetci=config['denetci'][1:])))
         for stage in ('eleme', 'yazar', 'denetci'):
             names = [s['ad'] for s in config[stage]]
             self.assertTrue(names, stage)
             self.assertEqual(len(names), len(set(names)), stage)
+            if stage == 'denetci':
+                # Tek istisna (Cio, 2026-12-22): abonelikli Claude denetçisi; ölçüm aracının onaylı listesinde değildir.
+                self.assertEqual(names[0], 'claude-opus-5-6')
+                names = names[1:]
             for name in names:
                 self.assertIn(name, olc.ONAYLI_MODELLER)
                 self.assertFalse(any(x in name.lower() for x in YASAK), name)
@@ -55,8 +61,9 @@ class OlcTests(unittest.TestCase):
         config = json.loads((ROOT / 'otomasyon/modeller-sunucu.json').read_text(encoding='utf-8'))
         beklenen = ['nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b', 'nvidia/nvidia/nemotron-3-ultra-550b-a55b',
                     'opencode/nemotron-3.5-super-vl-free']
-        for stage in ('eleme', 'denetci'):
-            self.assertEqual([s['ad'] for s in config[stage]], beklenen, stage)
+        self.assertEqual([s['ad'] for s in config['eleme']], beklenen)
+        # 2026-12-22: Ultra denetçiden çıktı (HTTP 404); önce abonelikli Claude Opus 5.6, sonra ücretsiz yedekler.
+        self.assertEqual([s['ad'] for s in config['denetci']], ['claude-opus-5-6', beklenen[0], beklenen[2]])
 
     def test_writer_prompt_sets_per_paragraph_minimums_so_bodies_clear_the_length_gate(self):
         # Ölçüm: eski istemle tr gövdeleri 57–79 kelime (alt sınır 80) ve zh 77–128 karakter (alt sınır 160) çıkıyordu.
@@ -90,7 +97,7 @@ class OlcTests(unittest.TestCase):
 
     def test_measurement_config_has_one_model_and_generous_timeouts(self):
         config = json.loads((ROOT / 'otomasyon/modeller-sunucu.json').read_text(encoding='utf-8'))
-        ad = olc.ONAYLI_MODELLER[0]
+        ad = 'nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b'
         cfg = olc.olcum_ayari(config, ad)
         for stage in ('eleme', 'yazar', 'denetci'):
             self.assertEqual([s['ad'] for s in cfg[stage]], [ad])
@@ -255,7 +262,7 @@ class DenetciOlcumTests(unittest.TestCase):
         self.assertFalse(cfg['saglik_siralama'])
         self.assertEqual(cfg['denetci'][0]['zaman_asimi'], olc.OLCUM_ZAMAN_ASIMI['denetci'])
         # Üretim zincirindeki model kendi üretim ayarıyla ölçülür (ölçüm sınırı dışında değişmez).
-        uretim = olc.denetci_aday_spec(config, 'nvidia/nvidia/nemotron-3-ultra-550b-a55b')
+        uretim = olc.denetci_aday_spec(config, 'nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b')
         self.assertEqual(uretim['max_tokens'], 16384)
 
     def test_auditor_candidate_must_be_allowed_and_defined(self):

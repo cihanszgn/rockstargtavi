@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import http.client
 import importlib.util
 import json
@@ -34,6 +35,10 @@ ASAMA_EN_FAZLA_SANIYE = {'eleme': 120, 'yazar': 300, 'denetci': 240}
 
 # Geçici 5xx (ör. NVIDIA 502 Bad Gateway) modeli turun geri kalanında kapatmaz: aynı istek bir kez yeniden denenir.
 YENIDEN_DENEME_BEKLEME_SANIYE = 3
+
+# Abonelik istisnası (Cio, 2026-12-22): ücretsiz zincirde yalnız denetçi rolü, sunucudaki abonelik girişiyle bu modeli kullanır.
+ABONELIK_MODELI = 'claude-opus-5-6'
+ABONELIK_ONAYI = 'Cio 2026-12-22'
 
 
 class SaglayiciYok(RuntimeError):
@@ -518,8 +523,57 @@ def calistir(argv, cwd, timeout, *, env=None, stdin=None):
     out, err = out.decode('utf-8', 'replace'), err.decode('utf-8', 'replace')
     if process.returncode:
         detail = '\n'.join(part for part in (err.strip(), out.strip()) if part)
-        raise RuntimeError(f'{pathlib.Path(executable).name} ({process.returncode}): {detail[-1500:]}')
+        exc = RuntimeError(f'{pathlib.Path(executable).name} ({process.returncode}): {detail[-1500:]}')
+        exc.stdout = out  # kuyruk kesilse de çağıran hata zarfının tamamını sınıflayabilsin
+        raise exc
     return out
+
+
+def abonelik_istisnasi(stage, spec):
+    return (stage == 'denetci' and spec.get('tur') == 'claude' and spec.get('model') == ABONELIK_MODELI
+            and spec.get('abonelik_onay') == ABONELIK_ONAYI
+            and spec.get('komut', [])[:4] == ['claude', '-p', '--model', ABONELIK_MODELI])
+
+
+def claude_hatasi(text, status=None):
+    """Claude CLI hatasını sağlık/soğuma sınıfına çevirir; tanınmayan hata için None."""
+    low = text.lower()
+    if status in (401, 403) or any(x in low for x in ('please run /login', 'oauth token', 'authentication_error', 'not logged in')):
+        return SaglayiciYok('Claude girişi geçersiz veya süresi dolmuş')
+    if status == 429 or any(x in low for x in ('usage limit', 'rate limit', 'rate_limit')) or ('hit your' in low and 'limit' in low):
+        # Abonelik penceresi saatlerle açılır: 12 saatlik varsayılan yerine bir saat beklenir.
+        return RuntimeError('Claude 429 usage limit (retryAfterMs=3600000)')
+    if (isinstance(status, int) and status >= 500) or 'overloaded' in low:
+        return RuntimeError('Claude 529 overloaded')
+    return None
+
+
+@contextlib.contextmanager
+def dosya_kilidi(path):
+    """Süreçler arası özel kilit; süreç ölürse işletim sistemi kendiliğinden bırakır."""
+    with open(path, 'a+b') as handle:
+        if os.name == 'nt':
+            import msvcrt
+            handle.seek(0)
+            # LK_LOCK saniyede bir dener ve çekişmede düşer; kısa aralıkla 30 sn beklenir.
+            stop = time.monotonic() + 30
+            while True:
+                try:
+                    msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+                    break
+                except OSError:
+                    if time.monotonic() >= stop:
+                        raise
+                    time.sleep(0.02)
+            try:
+                yield
+            finally:
+                handle.seek(0)
+                msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(handle, fcntl.LOCK_EX)
+            yield
 
 
 def soyut_senaryo(value, key=''):
@@ -1350,7 +1404,9 @@ class Hat:
                 (sandbox / 'opencode.json').write_text(json.dumps(settings), encoding='utf-8')
             elif spec['tur'] == 'claude':
                 mcp = sandbox / 'mcp.json'
-                oto.json_yaz(mcp, {'mcpServers': {'cio_librarian': self.config['librarian']} if self.config.get('librarian') else {}})
+                # Abonelikli denetçi araçsız çalışır: hiçbir MCP sunucusu yüklenmez.
+                librarian = None if spec.get('abonelik_onay') else self.config.get('librarian')
+                oto.json_yaz(mcp, {'mcpServers': {'cio_librarian': librarian} if librarian else {}})
                 argv += ['--strict-mcp-config', '--mcp-config', str(mcp)]
             elif spec['tur'] == 'codex':
                 # Kullanıcı config/eklentilerini yükleme; yalnız auth, web ve salt okunur sandbox.
@@ -1360,12 +1416,27 @@ class Hat:
                          '-c', 'features.apps=false', '-c', 'features.multi_agent=false']
             else:
                 raise SaglayiciYok('bilinmeyen sağlayıcı türü')
-            raw = calistir(argv, sandbox, self.model_suresi(timeout), env=env,
-                           stdin=prompt)
+            try:
+                raw = calistir(argv, sandbox, self.model_suresi(timeout), env=env,
+                               stdin=prompt)
+            except RuntimeError as exc:
+                if spec['tur'] != 'claude':
+                    raise
+                try:
+                    envelope = model_json(getattr(exc, 'stdout', ''))
+                except ValueError:
+                    envelope = {}
+                mapped = claude_hatasi(str(envelope.get('result') or exc), envelope.get('api_error_status'))
+                if mapped is None:
+                    raise
+                raise mapped from exc
             if spec['tur'] == 'claude':
                 envelope = model_json(raw)
                 if envelope.get('is_error'):
-                    hata(str(envelope.get('result', 'model hatası')))
+                    # Sağlayıcı arızasıdır, içerik reddi (ValueError) değil: düzeltme istenmez, zincir düşer.
+                    text = str(envelope.get('result') or envelope.get('subtype') or 'model hatası')
+                    raise (claude_hatasi(text, envelope.get('api_error_status'))
+                           or RuntimeError('Claude hatası: ' + text[:300]))
                 return envelope.get('result', '')
             if spec['tur'] == 'codex':
                 return codex_cikti(raw)
@@ -1411,10 +1482,42 @@ class Hat:
             limit = 420
         return min(float(spec.get('zaman_asimi', 180)), limit)
 
-    def ucretsiz_disi(self, spec):
-        # Sunucu otomatik zincirinde Cio'nun kişisel Claude kotası kullanılmaz.
+    def ucretsiz_disi(self, spec, stage=None):
+        # Sunucu otomatik zincirinde Cio'nun kişisel Claude kotası kullanılmaz. Tek istisna (Cio, 2026-12-22):
+        # denetçi rolünde abonelik_onay işaretli Claude Opus 5.6; günlük tavanla sınırlıdır (abonelik_hakki).
+        if abonelik_istisnasi(stage, spec):
+            return False
         return bool(self.config.get('ucretsiz_zincir') and (spec.get('tur') not in ('nvidia', 'opencode', 'yerel')
                     or any(x in spec['ad'].lower() for x in ('anthropic', 'claude', 'cliproxy', 'gpt-6.2-sol', 'gpt-6.2-astra'))))
+
+    def abonelik_hakki(self, spec):
+        """Günlük (UTC) abonelik çağrı hakkından birini ayırır. Hak varsa None, yoksa atlama nedeni döner.
+        Bozuk sayaç kapalı sayılır: tavan bilinemeden abonelik kotası harcanmaz."""
+        cap = spec.get('gunluk_cagri_tavani')
+        if type(cap) is not int or cap < 1:
+            return 'günlük çağrı tavanı tanımsız veya geçersiz'
+        path = self.state / 'abonelik-sayac.json'
+        today = datetime.now(timezone.utc).date().isoformat()
+        try:
+            with dosya_kilidi(path.with_suffix('.kilit')):
+                used = 0
+                if path.exists():
+                    try:
+                        data = oku(path)
+                        day, count = data['gun'], data['sayi']
+                        if not isinstance(day, str) or type(count) is not int or count < 0:
+                            raise ValueError
+                    except (ValueError, KeyError, TypeError):
+                        return f'abonelik sayacı bozuk: {path.name}'
+                    used = count if day == today else 0
+                if used >= cap:
+                    return f'günlük çağrı tavanı doldu ({cap})'
+                temp = path.with_suffix('.tmp')
+                oto.json_yaz(temp, {'gun': today, 'sayi': used + 1})
+                temp.replace(path)
+        except OSError as exc:
+            return f'abonelik sayacı kullanılamadı: {type(exc).__name__}'
+        return None
 
     def zincir(self, stage, models, prompt, validate, retries=1, allowed=None, yedek_aile=False):
         self.zincir_ortam = False
@@ -1433,7 +1536,7 @@ class Hat:
         # Bütün adaylar sağlık soğumasındaysa hat saatlerce durmasın: soğuması en erken
         # biten tek model bu turda son çare olarak denenir (kapalı/kota modelleri hariç).
         acik = [s for s in models if s['ad'] not in self.kapali_modeller
-                and s.get('tur') not in self.kapali_saglayicilar and not self.ucretsiz_disi(s)]
+                and s.get('tur') not in self.kapali_saglayicilar and not self.ucretsiz_disi(s, stage)]
         muaf = None
         if acik and all(self.saglik.bekliyor(s['ad']) for s in acik):
             muaf = min(acik, key=lambda s: str(self.saglik.veri.get(s['ad'], {}).get('bekle_bitis', '')))['ad']
@@ -1444,7 +1547,7 @@ class Hat:
                 self.zincir_ortam = True
                 self.sonuc['modeller'].append({'asama': stage, 'model': spec['ad'], 'atlandi': 'sağlık/kota bekleme'})
                 continue
-            if self.ucretsiz_disi(spec):
+            if self.ucretsiz_disi(spec, stage):
                 continue
             expiry = self.kota_bitis(spec['ad'])
             if expiry and expiry > oto.simdi():
@@ -1473,6 +1576,12 @@ class Hat:
                     self.sonuc['modeller'].append({'asama': stage, 'model': spec['ad'], 'atlandi': 'yayın rezervi korunuyor',
                                                    'kalan_saniye': round(max(0, butce), 1), 'gerekli_saniye': gerekli})
                     break
+                if spec.get('abonelik_onay'):
+                    neden = self.abonelik_hakki(spec)
+                    if neden:
+                        self.zincir_ortam = True
+                        self.sonuc['modeller'].append({'asama': stage, 'model': spec['ad'], 'atlandi': neden})
+                        break
                 started = time.monotonic()
                 before = Anlik(self.root)
                 raw = ''

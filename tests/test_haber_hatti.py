@@ -174,23 +174,32 @@ class HatTests(unittest.TestCase):
         self.assertEqual([c.args[0]['ad'] for c in run.call_args_list], [step['ad'], step['ad'], other_nemotron['ad']])
 
     def test_real_server_auditor_chain_audits_a_nemotron_writer_with_another_nemotron_model(self):
-        # 2026-12-10: deepseek denetçiden çıkınca zincirde yalnız Nemotron kaldı; her yazar modeli için gerçek sunucu
-        # zinciri yazardan farklı bir modelle (aynı aile son çaresi) karar vermeli, hat denetimsiz kalmamalı.
-        denetci = h.oku(h.ROOT / 'otomasyon/modeller-sunucu.json')['denetci']
+        # Claude denetçi (2026-12-22) çalışmazsa gerçek sunucu zinciri her yazar modeli için yazardan farklı bir
+        # ücretsiz modelle (aynı aile son çaresi) karar vermeli, hat denetimsiz kalmamalı.
+        config = h.oku(h.ROOT / 'otomasyon/modeller-sunucu.json')
         verdict = json.dumps({'kararlar': [{'id': 'a', 'karar': 'onay', 'neden': 'uygun', 'hype': 8}]})
-        for writer in [s['ad'] for s in denetci]:
+
+        def answer(spec, prompt):
+            if spec['tur'] == 'claude':
+                raise RuntimeError('Claude 529 overloaded')
+            return verdict
+
+        for writer in [s['ad'] for s in config['yazar']]:
             hat = self.hat
-            hat.config['denetci'] = [dict(s) for s in denetci]
-            hat.config['saglik_siralama'] = False
+            hat.config = dict(config, denetci=[dict(s) for s in config['denetci']], saglik_siralama=False)
             hat.kapali_modeller.clear()
+            hat.unavailable.clear()
+            hat.saglik.veri.clear()
             hat.sonuc.pop('denetci_ayni_aile', None)
             hat.model_zincir_hatalari.clear()
             hat.haber_yazar_aile = {'a': 'nemotron'}
             hat.haber_yazar_ad = {'a': writer}
-            with patch.object(hat, 'model', return_value=verdict) as run, patch.object(hat, 'prompt', return_value='audit'):
+            with patch.object(hat, 'model', side_effect=answer) as run, patch.object(hat, 'prompt', return_value='audit'):
                 accepted = hat.denetle([{'id': 'a', 'otomasyon': {'hype': 3}}])
             self.assertEqual([x['id'] for x in accepted], ['a'], writer)
-            self.assertNotIn(writer, [c.args[0]['ad'] for c in run.call_args_list])
+            called = [c.args[0]['ad'] for c in run.call_args_list]
+            self.assertEqual(called[0], 'claude-opus-5-6', writer)
+            self.assertNotIn(writer, called)
             self.assertTrue(hat.sonuc['denetci_ayni_aile'], writer)
             self.assertNotIn('denetci', hat.model_zincir_hatalari, writer)
 

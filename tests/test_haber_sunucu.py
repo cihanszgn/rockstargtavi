@@ -255,7 +255,8 @@ class SunucuTests(unittest.TestCase):
             for spec in server[role]:
                 limit = 420 if role == 'yazar' and spec.get('model') == 'nvidia/nemotron-3-ultra-550b-a55b' else ceiling
                 self.assertLessEqual(spec['zaman_asimi'], limit)
-                self.assertNotIn(spec['tur'], ('claude', 'cliproxy', 'codex'))
+                if not h.abonelik_istisnasi(role, spec):  # yalnız denetçideki abonelikli Opus (Cio, 2026-12-22)
+                    self.assertNotIn(spec['tur'], ('claude', 'cliproxy', 'codex'))
 
     def test_auditor_prefers_different_provider_preserving_fallback_order(self):
         self.hat.yazar_saglayici = 'claude'
