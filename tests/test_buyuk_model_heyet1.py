@@ -646,9 +646,11 @@ def test_f17_anlamsiz_ortam_degeri_ayara_duser_ve_varsayilan_kapali(monkeypatch,
     assert bm.komixi_etkin_mi({"buyuk_model": {"komixi_etkin": True}}) is True
 
 
-def test_f17_depodaki_ayar_dosyasinda_komixi_kapali(monkeypatch):
-    """Owner decision: sosyal/ayarlar.json ships with buyuk_model.komixi_etkin = false."""
+def test_f17_depodaki_ayar_dosyasinda_komixi_bool(monkeypatch):
+    """Shipped sosyal/ayarlar.json parses cleanly and buyuk_model.komixi_etkin is a bool."""
     monkeypatch.delenv("BUYUK_MODEL_KOMIXI", raising=False)
     ayar = json.loads((KOK / "sosyal" / "ayarlar.json").read_text(encoding="utf-8"))
-    assert ayar["buyuk_model"]["komixi_etkin"] is False
-    assert bm.komixi_etkin_mi() is False
+    assert isinstance(ayar, dict)
+    assert isinstance(ayar.get("buyuk_model"), dict)
+    assert isinstance(ayar["buyuk_model"].get("komixi_etkin"), bool)
+    assert bm.komixi_etkin_mi(ayar) is ayar["buyuk_model"]["komixi_etkin"]

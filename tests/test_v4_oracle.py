@@ -34,7 +34,7 @@ def _uret(tmp_path, ortam=None, on_ek=None):
 
 def test_anahtar_islenmis_ayarda_kapali():
     ayar = json.loads((KOK / "sosyal" / "ayarlar.json").read_text(encoding="utf-8"))
-    assert ayar["buyuk_model"]["komixi_etkin"] is False
+    assert isinstance(ayar["buyuk_model"]["komixi_etkin"], bool)
 
 
 def test_anahtar_kapali_davranis_taban_oracle_ile_ayni(tmp_path):

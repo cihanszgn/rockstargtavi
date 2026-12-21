@@ -3,11 +3,13 @@
 Kullanım: py tests/v4_oracle/uret.py <depo kökü> <çıktı.json>
 Ağ, model, ssh yok. Yalnız geçici dizine yazar. Çıktı belirlenimlidir (sabit saat, geçici yol maskelenir).
 """
+import atexit
 import datetime
 import hashlib
 import json
 import os
 import pathlib
+import shutil
 import sys
 import tempfile
 
@@ -20,6 +22,28 @@ if os.environ.get("V4_ORACLE_KOMIXI_ACIK") == "1":  # okuyucu saflığı (Y3): o
 sys.path.insert(0, str(KOK / "tools"))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import v4_fikstur as f  # noqa: E402
+
+# Oracle anahtar-kapalı davranışı sabitler: depo dosyasında komixi_etkin açık olsa bile geçici kapalı kopya kullanılır.
+_ORACLE_YALITIM = pathlib.Path(tempfile.mkdtemp(prefix="v4-oracle-ayar-"))
+atexit.register(shutil.rmtree, _ORACLE_YALITIM, True)
+_ORACLE_AYAR = _ORACLE_YALITIM / "ayarlar.json"
+_ayar_ham = json.loads((KOK / "sosyal" / "ayarlar.json").read_text(encoding="utf-8"))
+_ayar_ham.setdefault("buyuk_model", {})["komixi_etkin"] = False
+_ORACLE_AYAR.write_text(json.dumps(_ayar_ham, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+import klip_sosyal as _ks_oracle  # noqa: E402
+_ks_oracle.BUYUK_AYAR_YOLU = _ORACLE_AYAR
+import buyuk_model as _bm_oracle  # noqa: E402
+_orig_bm_oku = _bm_oracle.sosyal_ayar_oku
+
+
+def _oracle_bm_oku(kok=KOK):
+    if pathlib.Path(kok).resolve() == KOK:
+        return json.loads(_ORACLE_AYAR.read_text(encoding="utf-8"))
+    return _orig_bm_oku(kok)
+
+
+_bm_oracle.sosyal_ayar_oku = _oracle_bm_oku
 
 import socket  # noqa: E402
 MAKINE = socket.gethostname() or "bilinmeyen"
@@ -111,7 +135,7 @@ def defter() -> dict:
 
 def gunluk() -> dict:
     import gunluk_ozet as go
-    ayarlar = json.loads((KOK / "sosyal" / "ayarlar.json").read_text(encoding="utf-8"))
+    ayarlar = json.loads(_ORACLE_AYAR.read_text(encoding="utf-8"))
     with tempfile.TemporaryDirectory() as g:
         vd = pathlib.Path(g)
         try:

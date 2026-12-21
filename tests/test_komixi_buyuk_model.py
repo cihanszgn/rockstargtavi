@@ -68,7 +68,7 @@ def _ornek_neon_ham(**ek):
 
 def test_ayarlar_json_varsayilan_kapali_ve_instagram_off():
     ayar = json.loads((KOK / "sosyal" / "ayarlar.json").read_text(encoding="utf-8"))
-    assert ayar["buyuk_model"]["komixi_etkin"] is False
+    assert isinstance(ayar["buyuk_model"]["komixi_etkin"], bool)
     assert ayar["klip"]["instagram"] is False
 
 

@@ -4,9 +4,11 @@ Canlı çalışma kopyasında koşan test `otomasyon/*.json.kilit.guard` gibi ki
 kilidi testle yarışır (heyet-2 bulgusu). Kilit `tmp_path` altında olmalı. Denetim depo kökünü ve iki alt düzeyi tarar
 (test başına birkaç ms); oturum sonunda tüm ağaç bir kez daha taranır."""
 import atexit
+import json
 import os
 import pathlib
 import shutil
+import sys
 import tempfile
 
 import pytest
@@ -25,6 +27,90 @@ for _ad, _env in (("stiller.json", "KLIP_STILLER"), ("klip-yayincilar.json", "KL
     os.environ[_env] = str(_YALITIM / _ad)
 os.environ["KLIP_STIL_ONBELLEK"] = str(_YALITIM / "onbellek" / "stiller.json")
 os.environ["KLIP_YAYINCI_YEDEK"] = str(_YALITIM / "yayinci-yedek")
+
+# Varsayılan test yalıtımı: canlı `sosyal/ayarlar.json` içindeki `buyuk_model.komixi_etkin` değeri ne olursa olsun,
+# testler varsayılan olarak bu anahtarın `false` olduğu geçici bir kopyayı görür. Kendi ayarını geçiren ya da yazan
+# (komixi_etkin=true dahil) testler etkilenmez; ortam değişkeni BUYUK_MODEL_KOMIXI küresel olarak ayarlanmaz.
+def _ayarlar_kapali_yaz(hedef: pathlib.Path) -> pathlib.Path:
+    hedef.parent.mkdir(parents=True, exist_ok=True)
+    kaynak = KOK / "sosyal" / "ayarlar.json"
+    veri = json.loads(kaynak.read_text(encoding="utf-8")) if kaynak.exists() else {}
+    if isinstance(veri, dict):
+        bm_bolum = veri.get("buyuk_model")
+        if not isinstance(bm_bolum, dict):
+            bm_bolum = {}
+            veri["buyuk_model"] = bm_bolum
+        bm_bolum["komixi_etkin"] = False
+    hedef.write_text(json.dumps(veri, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return hedef
+
+
+_AYARLAR_KAPALI = _ayarlar_kapali_yaz(_YALITIM / "sosyal" / "ayarlar.json")
+_TOOLS_STR = str(KOK / "tools")
+if _TOOLS_STR not in sys.path:
+    sys.path.insert(0, _TOOLS_STR)
+
+import buyuk_model as _bm  # noqa: E402
+import gunluk_ozet as _go  # noqa: E402
+import klip_otomatik as _kot  # noqa: E402
+import klip_sosyal as _ks  # noqa: E402
+import klip_yayin as _ky  # noqa: E402
+import sosyal_derle as _sd  # noqa: E402
+import sosyal_yayinla as _sy  # noqa: E402
+
+_ORIG_BM_SOSYAL_AYAR_OKU = _bm.sosyal_ayar_oku
+_ORIG_KOT_KALITE_OZETI = _kot.kalite_ozeti
+_ORIG_GO_OZET_HESAPLA = _go.ozet_hesapla
+_ORIG_SD_AYARLAR = _sd.ayarlar
+
+
+def _izole_bm_sosyal_ayar_oku(kok: pathlib.Path = KOK):
+    if pathlib.Path(kok).resolve() == KOK:
+        veri = _bm._json_oku(_AYARLAR_KAPALI, {})
+        return veri if isinstance(veri, dict) else {}
+    return _ORIG_BM_SOSYAL_AYAR_OKU(kok)
+
+
+def _izole_ky_sosyal_ayar_oku() -> dict:
+    yol = _AYARLAR_KAPALI if pathlib.Path(_ky.KOK).resolve() == KOK else (pathlib.Path(_ky.KOK) / "sosyal" / "ayarlar.json")
+    try:
+        ham = json.loads(yol.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return ham if isinstance(ham, dict) else {}
+
+
+def _izole_kot_kalite_ozeti() -> str:
+    if pathlib.Path(_kot.KOK).resolve() != KOK:
+        return _ORIG_KOT_KALITE_OZETI()
+    eski = _kot.KOK
+    _kot.KOK = _YALITIM
+    try:
+        return _ORIG_KOT_KALITE_OZETI()
+    finally:
+        _kot.KOK = eski
+
+
+def _izole_go_ozet_hesapla(*args, **kwargs):
+    kok_arg = kwargs.get("kok", KOK)
+    if kwargs.get("ayarlar") is None and pathlib.Path(kok_arg).resolve() == KOK:
+        kwargs = {**kwargs, "ayarlar": _go._json_oku(_AYARLAR_KAPALI, {})}
+    return _ORIG_GO_OZET_HESAPLA(*args, **kwargs)
+
+
+def _izole_sd_ayarlar() -> dict:
+    if pathlib.Path(_sd.KOK).resolve() == KOK:
+        return json.loads(_AYARLAR_KAPALI.read_text(encoding="utf-8"))
+    return _ORIG_SD_AYARLAR()
+
+
+_ks.BUYUK_AYAR_YOLU = _AYARLAR_KAPALI
+_bm.sosyal_ayar_oku = _izole_bm_sosyal_ayar_oku
+_ky.sosyal_ayar_oku = _izole_ky_sosyal_ayar_oku
+_kot.kalite_ozeti = _izole_kot_kalite_ozeti
+_go.ozet_hesapla = _izole_go_ozet_hesapla
+_sy.AYAR = _AYARLAR_KAPALI
+_sd.ayarlar = _izole_sd_ayarlar
 _ATLA = {".git", "node_modules", "__pycache__", ".venv", "venv", ".pytest_cache"}
 
 
@@ -60,6 +146,19 @@ _taban: set[str] = set()
 
 def pytest_sessionstart(session):
     _taban.update(_tara(KOK, None))
+
+
+@pytest.fixture(autouse=True)
+def _komixi_ayari_yalit(monkeypatch):
+    """Her test varsayılan olarak komixi_etkin=false kopyasını görür; ortam değişkeni sızmaz."""
+    monkeypatch.delenv("BUYUK_MODEL_KOMIXI", raising=False)
+    monkeypatch.setattr(_ks, "BUYUK_AYAR_YOLU", _AYARLAR_KAPALI)
+    monkeypatch.setattr(_bm, "sosyal_ayar_oku", _izole_bm_sosyal_ayar_oku)
+    monkeypatch.setattr(_ky, "sosyal_ayar_oku", _izole_ky_sosyal_ayar_oku)
+    monkeypatch.setattr(_kot, "kalite_ozeti", _izole_kot_kalite_ozeti)
+    monkeypatch.setattr(_go, "ozet_hesapla", _izole_go_ozet_hesapla)
+    monkeypatch.setattr(_sy, "AYAR", _AYARLAR_KAPALI)
+    monkeypatch.setattr(_sd, "ayarlar", _izole_sd_ayarlar)
 
 
 @pytest.fixture(autouse=True)
