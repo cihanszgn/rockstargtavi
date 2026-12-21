@@ -229,6 +229,32 @@ def test_v4_live_402_switches_to_subscription_in_same_call_without_double_count(
     assert v4.harcanan() == 1       # the billing refusal is not a second budget unit
 
 
+@pytest.mark.parametrize('oncelik', ['backfill', 'komixi'])
+def test_v4_subscription_neon_review_appears_in_komixi_budget_line(v4, oncelik):
+    """Live 16:02 symptom: an Antigravity Neon clip review (re-reviews run on the `backfill` tier) was charged to the
+    shared Neon ledger, yet the end-of-run line printed "neon: harcanan 0" because it read only the `komixi` tier."""
+    import klip_gozetim as kg
+
+    def runner(**kw):
+        if kw['saglayici'] == 'gemini':
+            raise bm.BuyukModelHatasi('HTTP 402: Your prepayment credits are depleted')
+        return '{"ok":true}', {}
+
+    r = bm.cagir('komixi_klip_incele', 'timed transcript', sema=_OK_SEMA, veri_dizin=v4.vd, simdi=_T0,
+                 calistirici=runner, onbellek=False, retry_bekle_sn=0, yedek_izin=False, tek_gonderim=True,
+                 gonderim=v4.g, oncelik=oncelik)
+    assert r['saglayici'] == 'antigravity'
+    ozet = bm.butce_ozeti(veri_dizin=v4.vd, simdi=_T0)
+    assert ozet['toplam']['neon'] == 1 and ozet['oncelikler'][oncelik]['neon'] == 1   # the ledger counts it
+    lines = []
+    kg.butce_gunlugu(lines.append, veri_dizin=v4.vd, simdi=_T0)
+    line = lines[-1]
+    assert line.startswith('Komixi bütçesi: neon: harcanan 1 ('), line
+    assert f"{'geri dolgu' if oncelik == 'backfill' else 'komixi'} 1" in line, line
+    sub = bm.butce_ozeti(veri_dizin=v4.vd, simdi=_T0, ayar={'_neon_transport_tavan': 20})['oncelik_kalan']
+    assert f"Antigravity kalan komixi {sub['komixi']['neon']} / geri dolgu {sub['backfill']['neon']}" in line, line
+
+
 def test_v4_402_transfer_is_single_use(v4):
     """A dispatched antigravity failure after the switch stays counted and never re-opens a third dispatch."""
     calls = []

@@ -2443,7 +2443,7 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
             if r_ham.returncode != 0 or not ham_mp4.exists():
                 raise KlipHatasi(f'ham klip üretilemedi ({r_ham.returncode}): {r_ham.stderr[-600:]}')
             import klip_buyuk_hat as _hat
-            s_ham = _hat.ham_incele(ham_mp4, vod, klip, _hat.kimlik(hedef), ayar=ayar)
+            s_ham = _hat.ham_incele(ham_mp4, vod, klip, _hat.kimlik(hedef), son_dosya=False, ayar=ayar)
             if s_ham.durum.name != 'TAMAM':
                 # Paket hattın sözleşmesine uymuyor ya da karar kalıcı: klip elenir. Geçici engel: klip ertelenir.
                 if s_ham.neden == 'paket_bozuk' or s_ham.durum.name == 'KALICI':
@@ -3332,7 +3332,8 @@ def _buyuk_aciklama_doldur(ayar: dict, dizin: pathlib.Path, klasor: pathlib.Path
         if not _hat.yeniden_hak(o, sayac, ort=ort):
             continue
         s = _hat.ham_incele(o['mp4'], {'yayinci': d.get('yayinci'), 'kisa_ad': yayinci_kisa_ad(ayar, d),
-                                       'oyun': d.get('oyun')}, d, o['id'], ayar=cfg, oncelik='backfill', ort=ort)
+                                       'oyun': d.get('oyun')}, d, o['id'], son_dosya=True, ayar=cfg,
+                                   oncelik='backfill', ort=ort)
         if s.durum.name != 'TAMAM':
             continue
         rapor['model_cagrisi'] += 1

@@ -894,7 +894,8 @@ class HamVeSonDosya(_Uretim):
         self.mp4.unlink()                                      # render henüz son dosyayı yerleştirmedi
 
     def incele(self, t=T0):
-        return kbh.ham_incele(self.ham, {"oyun": "Potato Please"}, self.o["paket"], "klip-1", ort=self.ort(t))
+        return kbh.ham_incele(self.ham, {"oyun": "Potato Please"}, self.o["paket"], "klip-1", son_dosya=False,
+                              ort=self.ort(t))
 
     def bagla(self, kanitli=True, kontrol=None, t=T0):
         return kbh.son_dosya_bagla(self.gecici, self.mp4, "klip-1",
@@ -930,6 +931,17 @@ class HamVeSonDosya(_Uretim):
         e["yayinda"] = {"medya_sha256": d, "video_sha256": d}      # okuyucunun 3. basamağını geçecek kadar
         e["baglanti"]["kanitli"] = False
         self.assertEqual(ko._degerlendir(e, B_AYAR, T0), "inceleme_bagi")
+
+    def test_ham_inceleme_sessizlik_kurgusundan_sonra_da_son_dosyada_kabul_edilir(self):   # P2-5
+        """Render writes `video.kurgu` AFTER the raw review. The raw record watched R on R's own (raw) clock, its vote
+        is in absolute source seconds, and the jury stage re-checks it on F's edited clock; so the edit map must not
+        invalidate the R -> F reuse (it did: a second Neon review per edited clip)."""
+        self.incele()
+        self.bagla()
+        self.o["paket"]["video"] = {"kurgu": {"korunan_araliklar": [[0.0, 30.0], [32.0, 40.0]], "cikarilan_sn": 2.0}}
+        kalite = self.olumlu()
+        self.assertEqual(self.cagrilar, ["gemini", "codex"])
+        self.assertEqual(self.inceleme_ozeti(kalite), _sha(self.ham.read_bytes()))
 
     def test_kenarsiz_ya_da_kanitsiz_ham_inceleme_son_dosyada_yinelenir(self):         # T-M9-raw (ret satırları)
         for ad, yerlestir in (("kenar yok", lambda: self.mp4.write_bytes(self.SON)),
@@ -1059,7 +1071,7 @@ class AdayVeHak(_Uretim):
         self.ham = self.dosya("ham2.mp4", b"HAM-2" * 500)
         with mock.patch.object(bm, "cagir", cagir):
             s = kbh.ham_incele(self.ham, {"oyun": "Potato Please"}, self.o["paket"], "klip-9", oncelik="backfill",
-                               ort=self.ort())
+                               son_dosya=False, ort=self.ort())
         self.assertIs(s.durum, bs.Durum.TAMAM, s.neden)
         self.assertEqual(set(gorulen), {"backfill"})
 

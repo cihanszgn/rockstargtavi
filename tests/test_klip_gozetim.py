@@ -148,8 +148,10 @@ def test_budget_logs_komixi_spent_and_remaining_read_only(tmp_path, monkeypatch)
     kg.butce_gunlugu(lines.append, veri_dizin=tmp_path)
     assert ledger.read_bytes() == before
     text = "\n".join(lines)
+    kalan = expected['oncelik_kalan']
     for model, spent in (("neon", 3), ("astra", 2)):
-        assert f"{model}: harcanan {spent}, kalan {expected['oncelik_kalan']['komixi'][model]}" in text
+        assert (f"{model}: harcanan {spent} (komixi {spent}, geri dolgu 0), "
+                f"kalan komixi {kalan['komixi'][model]} / geri dolgu {kalan['backfill'][model]}") in text
 
 
 def test_missing_or_unreadable_budget_never_breaks_run(tmp_path):

@@ -2377,8 +2377,9 @@ def _buyuk_yedek(hat, ogeler, manifest, sosyal, ay, en_eski) -> tuple[list[str],
             continue
         if not (paket.get('dokum_cumleleri') or str(paket.get('dokum_metni') or '').strip()) or not hat.yeniden_hak(o, sayac):
             continue
-        s = hat.ham_incele(o['mp4'], {'yayinci': o.get('yayinci'), 'oyun': o.get('oyun')}, paket, o['id'], ayar=ay,
-                           oncelik='backfill')
+        # o['mp4'] is the published file the paket describes (silence edit included): review it on that clock.
+        s = hat.ham_incele(o['mp4'], {'yayinci': o.get('yayinci'), 'oyun': o.get('oyun')}, paket, o['id'],
+                           son_dosya=True, ayar=ay, oncelik='backfill')
         if s.durum.name != "TAMAM":
             notlar.append(f"{o['id']}: Neon inceleme tamamlanamadı ({s.neden})")
             continue

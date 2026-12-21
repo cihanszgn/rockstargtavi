@@ -86,6 +86,13 @@ def benzerlik(alinti, metin):
     return en_iyi
 
 
+# Setup must land in the clip's first 3 s. `goreli` is a float difference of absolute seconds, often mapped through
+# the silence-edit ranges, so an exact 3.0 s setup can come out as 3.000000000001. 0.01 s (a quarter of a 25 fps
+# frame, one step of the 2-decimal model timestamps) absorbs that noise without admitting a real late setup.
+KURULUM_SN = 3.0
+KURULUM_TOLERANS_SN = 0.01
+
+
 def sonlu(v):
     return type(v) in (float, int) and math.isfinite(v)
 
@@ -124,7 +131,7 @@ def oy_dogrula(oy, cumleler, bas, bit, esik=VARSAYILAN_ESIK, *, araliklar=None):
         if araliklar:
             from klip_kurgu import zaman_cevir
             goreli = zaman_cevir(goreli, araliklar)
-        if goreli is None or not 0 <= goreli <= 3 or sonuc['kurulum_sn'] > sonuc['espri_sn']:
+        if goreli is None or not 0 <= goreli <= KURULUM_SN + KURULUM_TOLERANS_SN or sonuc['kurulum_sn'] > sonuc['espri_sn']:
             neden = neden or 'kurulum_ilk_uc_saniyede_degil'
     sonuc['kanitli'] = not neden
     sonuc['onay'] = not neden and sonuc.get('puan', 0) >= esik

@@ -25,21 +25,41 @@ def _epoch(zaman):
         return 0
 
 
-def butce_gunlugu(cikti, *, veri_dizin=None):
+def _antigravity_tavani(bm) -> int:
+    cap = bm.buyuk_model_ayari().get("antigravity_gunluk_tavan", 20)
+    return cap if type(cap) is int and cap >= 0 else 0
+
+
+def butce_gunlugu(cikti, *, veri_dizin=None, simdi=None):
     try:
         import buyuk_model as bm
         vd = veri_dizin if veri_dizin is not None else bm.veri_dizini()
         if not any((vd / ad).is_file() for ad in ("butce.json", "defter.json")):
             cikti("Komixi bütçesi: defter yok")
             return
-        ozet = bm.butce_ozeti(veri_dizin=vd)
+        ozet = bm.butce_ozeti(veri_dizin=vd, simdi=simdi)
         if ozet.get("bozuk"):
             cikti("Komixi bütçesi: okunamadı (bozuk defter)")
             return
-        harcanan = ozet.get("oncelikler", {}).get("komixi", {})
-        kalan = ozet.get("oncelik_kalan", {}).get("komixi", {})
-        cikti("Komixi bütçesi: " + "; ".join(
-            f"{m}: harcanan {harcanan.get(m, 0)}, kalan {kalan.get(m, 0)}" for m in ("neon", "astra")))
+        # Komixi spends from TWO tiers: new clips on `komixi`, re-reviews and published-file reviews on `backfill`
+        # (klip_buyuk_hat `_oncelik`). Reading only `komixi` printed "harcanan 0" after a backfill review.
+        # Antigravity Neon shares the same Neon ledger under a smaller daily cap; its remaining comes from the same
+        # summary computed with that cap (as `cagir` reserves it), so the line never overstates the subscription seat.
+        katmanlar = (("komixi", "komixi"), ("backfill", "geri dolgu"))
+        harcanan = {k: ozet.get("oncelikler", {}).get(k, {}) for k, _ in katmanlar}
+        kalan = {k: ozet.get("oncelik_kalan", {}).get(k, {}) for k, _ in katmanlar}
+        ag = bm.butce_ozeti(veri_dizin=vd, simdi=simdi, ayar={"_neon_transport_tavan": _antigravity_tavani(bm)})
+        ag_kalan = {k: ag.get("oncelik_kalan", {}).get(k, {}).get("neon", 0) for k, _ in katmanlar}
+
+        def satir(m):
+            toplam = sum(int(harcanan[k].get(m, 0)) for k, _ in katmanlar)
+            dokum = ", ".join(f"{ad} {harcanan[k].get(m, 0)}" for k, ad in katmanlar)
+            kal = " / ".join(f"{ad} {kalan[k].get(m, 0)}" for k, ad in katmanlar)
+            ek = (", Antigravity kalan " + " / ".join(f"{ad} {ag_kalan[k]}" for k, ad in katmanlar)
+                  if m == "neon" and not ag.get("bozuk") else "")
+            return f"{m}: harcanan {toplam} ({dokum}), kalan {kal}{ek}"
+
+        cikti("Komixi bütçesi: " + "; ".join(satir(m) for m in ("neon", "astra")))
     except Exception as e:
         cikti(f"Komixi bütçesi: okunamadı ({type(e).__name__})")
 

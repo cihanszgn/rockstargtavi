@@ -70,14 +70,24 @@ class _Kos:
     depo: dict
     kuru: bool
     ham: str | None = None          # inceleme ham R'den kabul edildiyse R'nin özeti (M9)
-    ham_medya: bool = False         # ham_incele probes the uncut source, not the edited output
+    ham_medya: bool = False         # the reviewed file is the uncut raw cut R (no silence edit applied to it)
+
+    @property
+    def saat_paketi(self) -> dict:
+        """The paket as seen on the reviewed file's own clock. One view feeds the probe duration (`sure`), the
+        prompt transcript and the vote's timestamp mapping: an uncut file has no edit map even when the paket
+        already carries one (a re-render of an edited clip), so that map is dropped rather than applied twice."""
+        paket = self.o.get("paket")
+        if not (self.ham_medya and isinstance(paket, dict) and isinstance(paket.get("video"), dict)):
+            return paket
+        return {**paket, "video": {a: d for a, d in paket["video"].items() if a != "kurgu"}}
 
     @property
     def sure(self) -> float:
         ham = float(self.jp["klip_bitis_sn"]) - float(self.jp["klip_baslangic_sn"])
         if self.ham_medya:
             return ham
-        paket = self.o.get("paket")
+        paket = self.saat_paketi
         video = paket.get("video") if isinstance(paket, dict) else None
         kurgu = video.get("kurgu") if isinstance(video, dict) else None
         if isinstance(kurgu, dict):
@@ -99,9 +109,10 @@ class _Kos:
     def dizin(self) -> pathlib.Path:
         return pathlib.Path(self.ort.calisma) / self.A.sha256[:16]
 
-    def girdi(self, asama, ozetler) -> dict:
+    def girdi(self, asama, ozetler, *, ham_medya: bool | None = None) -> dict:
+        ham = self.ham_medya if ham_medya is None else ham_medya
         return kk.asama_girdisi(asama, kural=dict(KURAL), istem_surumu=ISTEM_SURUMU, girdi_ozetleri=ozetler,
-                                metin_ozeti=ko._ozet(self.jp), esikler=self.esikler)
+                                metin_ozeti=ko._ozet(_saat_jp(self.jp, ham)), esikler=self.esikler)
 
     def cagir(self, rol, istem, gonderim, **kw) -> dict:
         if self.o.get("_oncelik"):
@@ -229,7 +240,7 @@ def _vekil(k: _Kos) -> kk.Kanit:
 
 def _inceleme(k: _Kos, g) -> bs.Sonuc:
     import klip_oyun
-    paket, vod, v = k.o["paket"], k.o.get("vod") or {}, _vekil(k)
+    paket, vod, v = k.saat_paketi, k.o.get("vod") or {}, _vekil(k)
     istem = klip_oyun._neon_klip_istemi(vod, paket, k.sure, klip_oyun._goreli_dokum_satirlari(paket))
     r = k.cagir("komixi_klip_incele", istem, g, medya=[v], sema=klip_oyun.NEON_KLIP_SEMA, tercih="neon")
     inc = klip_oyun._inceleme_paketi_kur(r["veri"], vod, paket, k.o.get("ayar"), model_adi=r["model"], sure_sn=k.sure,
@@ -281,6 +292,13 @@ def _astra(k: _Kos, g) -> bs.Sonuc:
 # ---------------------------------------------------------------------------------------------------- hat
 def _sayi(x) -> bool:
     return isinstance(x, (int, float)) and not isinstance(x, bool) and x == x and abs(x) != float("inf")
+
+
+def _saat_jp(jp: dict, ham_medya: bool) -> dict:
+    """Signed text input on the reviewed file's clock (P2-5). An uncut file R has no edit map, so a stage that
+    watched R is keyed WITHOUT `video.kurgu`: the map the render writes afterwards is not an input R's review
+    saw. Stages on the edited file F keep the map (the jury re-checks the vote on F's clock)."""
+    return {a: d for a, d in jp.items() if a != "video"} if ham_medya else jp
 
 
 def _juri_paketi(o: dict) -> dict | None:
@@ -362,7 +380,10 @@ def _ham_inceleme(k: _Kos) -> dict | None:
     if not (b.get("ham_sha256") == r != k.A.sha256 and b.get("mp4_sha256") == k.A.sha256 and b.get("kanitli") is True
             and isinstance(ozetler, list)):
         return None
-    return eski if kk.gecerli(kayit, "inceleme", types.SimpleNamespace(sha256=r), k.girdi("inceleme", ozetler)) else None
+    # The record is R's own review: recompute its key on R's raw clock (see `_saat_jp`). Transcript edits still
+    # invalidate it (I2); the edit map alone does not, and the jury validates the absolute-time vote on F's clock.
+    girdi = k.girdi("inceleme", ozetler, ham_medya=True)
+    return eski if kk.gecerli(kayit, "inceleme", types.SimpleNamespace(sha256=r), girdi) else None
 
 
 def _hat_a(o, a, jp, esik, ort: Ortam, kuru: bool) -> bs.Sonuc:
@@ -973,9 +994,16 @@ def yeniden_hak(o, sayac: dict, *, ort: Ortam | None = None) -> bool:
 
 
 # ---------------------------------------------------------------------------------------------------- render ve jüri girişi
-def ham_incele(ham_mp4, vod, klip, clip_id, *, ayar=None, oncelik=None, ort: Ortam | None = None) -> bs.Sonuc:
+def ham_incele(ham_mp4, vod, klip, clip_id, *, son_dosya: bool, ayar=None, oncelik=None,
+               ort: Ortam | None = None) -> bs.Sonuc:
     """`yayin_klip` render erken dalı: yazısız ham kesim R tek girişten alınır, Neon R'nin vekilini izler.
-    TAMAM(inceleme paketi); sonuç R'ye bağlı aşama kaydıyla saklanır ve son dosyada yalnız R → F kenarıyla geçer."""
+    TAMAM(inceleme paketi); sonuç R'ye bağlı aşama kaydıyla saklanır ve son dosyada yalnız R → F kenarıyla geçer.
+
+    `son_dosya` (required, no default): what the CALLER hands over. False = the uncut raw cut R (render branch);
+    True = the published file the paket describes, silence edit included (backfill branches). It selects the one
+    clock for probe duration, transcript and vote mapping; the probe then fails closed if the bytes disagree."""
+    if type(son_dosya) is not bool:
+        raise TypeError("son_dosya must be True or False")
     ort = ort or ortam()
     jp = _juri_paketi({"paket": klip})
     if jp is None:
@@ -984,7 +1012,7 @@ def ham_incele(ham_mp4, vod, klip, clip_id, *, ayar=None, oncelik=None, ort: Ort
     if s.durum is not bs.Durum.TAMAM:
         return s
     o = {"id": clip_id, "paket": klip, "vod": vod, "ayar": ayar, "_oncelik": oncelik}
-    k = _Kos(o, s.deger, ort, _esikler(_esik(ort)), jp, _depo_oku(ort, clip_id), False, ham_medya=True)
+    k = _Kos(o, s.deger, ort, _esikler(_esik(ort)), jp, _depo_oku(ort, clip_id), False, ham_medya=not son_dosya)
     for ad, uret, saglayicilar in (("prob", _prob, ()), ("inceleme", _inceleme, ("neon",))):
         s = _asama(k, ad, uret, saglayicilar)
         if s.durum is not bs.Durum.TAMAM:
