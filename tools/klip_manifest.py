@@ -227,7 +227,7 @@ def hazirla(oge_id, anlik, ff, *, kok) -> Hazirlik:
         bm_anlik.cikar(anlik, kaynak)
         dosyalar, kenarlar = {}, []
         for rol in ko.DOSYA_ROLLERI[1:]:
-            hedef = dizin / f"{rol}.tmp"
+            hedef = dizin / f"{rol}.tmp.{UZANTI[rol]}"  # ffmpeg picks the container from the suffix
             ff(rol, kaynak, hedef)
             sha = _ozet(hedef)
             dosyalar[rol] = (uzak_ad(oge_id, rol, sha), sha)
