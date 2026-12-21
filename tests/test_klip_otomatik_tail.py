@@ -317,7 +317,8 @@ def test_bearer_in_title_is_preserved(title):
 
 @pytest.mark.parametrize("template", ["Authorization: token {}", "authorization: Basic {}",
                                       "https://api.telegram.org/bot12345:{}/sendMessage",
-                                      "https://api.telegram.org/bot{}:AA/sendMessage"])
+                                      "https://api.telegram.org/bot{}:AA/sendMessage",
+                                      '"Authorization": "Bearer {}"', "'Authorization': 'Bearer {}'"])
 def test_header_and_bot_path_are_masked(template):
     assert "DUMMY" not in ko.temizle(template.format("DUMMY"))
 
@@ -362,3 +363,47 @@ def test_structured_success_overrides_workflow_text_in_title(tail, monkeypatch):
     monkeypatch.setattr(ky, "ana", upload)
     assert ko.main([]) == 0
     assert messages == []
+
+
+def test_producer_failure_does_not_alert_or_burn_daily_slot(tail, monkeypatch):
+    """A non-zero producer exit is not a private-upload stall; the day's alarm stays free."""
+    import datetime as dt
+    import time as _time
+    messages = []
+    monkeypatch.setattr(ky, "telegram_gonder", lambda text: messages.append(text) or True)
+
+    class Lock:
+        elde = True
+
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def al(self):
+            pass
+
+        def birak(self):
+            pass
+
+    monkeypatch.setattr(ko, "yayincilar", lambda: ["A", "B"])
+    monkeypatch.setattr(ko.kk, "Kilit", Lock)
+    monkeypatch.setattr(ko.kk, "oncelige_yol_ver", lambda *args: None)
+    monkeypatch.setattr(ko, "sira_yaz", lambda *args, **kwargs: None)
+    monkeypatch.setattr(ko, "panel_hazir_adimi", lambda *args: {"bekliyor": 3})
+    monkeypatch.setattr(ko, "yayinci_calistir", lambda ad, log: -1000 if ad == "A" else 1)
+    fresh = dt.datetime.fromtimestamp(_time.time() - 60, dt.timezone.utc).isoformat(timespec="seconds")
+    receipt = {"k": {"gizli": True, "sosyal_tur": "klip", "platform": "youtube", "durum": "tamam",
+                     "kimlik": "x", "zaman": fresh}}
+
+    def phase(result, code, uploaded):
+        def upload(argv, *, sonuc):
+            sonuc.update(uygun=1, tur_sonucu=result, kayit=receipt, gizli_yuklenen=uploaded)
+            return code
+        return upload
+
+    monkeypatch.setattr(ky, "ana", phase("success", 0, 1))
+    assert ko.main([]) == 1
+    assert messages == []
+    monkeypatch.setattr(ko, "yayinci_calistir", lambda ad, log: 0)
+    monkeypatch.setattr(ky, "ana", phase("failure", 1, 0))
+    assert ko.main([]) == 1
+    assert len(messages) == 1
