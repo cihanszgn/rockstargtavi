@@ -160,7 +160,8 @@ def kaynak_zamani(t, intervals):
     elapsed = 0.0
     for a, b in intervals:
         span = b - a
-        if t <= elapsed + span + 1e-7:
+        # Internal boundaries belong to the next retained segment (right-continuous).
+        if t < elapsed + span and not math.isclose(t, elapsed + span, rel_tol=0, abs_tol=1e-7):
             return a + min(span, max(0.0, t - elapsed))
         elapsed += span
     return intervals[-1][1]

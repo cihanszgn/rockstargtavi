@@ -70,10 +70,13 @@ class _Kos:
     depo: dict
     kuru: bool
     ham: str | None = None          # inceleme ham R'den kabul edildiyse R'nin özeti (M9)
+    ham_medya: bool = False         # ham_incele probes the uncut source, not the edited output
 
     @property
     def sure(self) -> float:
         ham = float(self.jp["klip_bitis_sn"]) - float(self.jp["klip_baslangic_sn"])
+        if self.ham_medya:
+            return ham
         paket = self.o.get("paket")
         video = paket.get("video") if isinstance(paket, dict) else None
         kurgu = video.get("kurgu") if isinstance(video, dict) else None
@@ -291,7 +294,13 @@ def _juri_paketi(o: dict) -> dict | None:
     for c in cumleler:
         if not (isinstance(c, dict) and _sayi(c.get("bas")) and _sayi(c.get("bit")) and isinstance(c.get("metin"), str)):
             return None
-    return {"klip_baslangic_sn": bas, "klip_bitis_sn": bit, "dokum_cumleleri": cumleler}
+    jp = {"klip_baslangic_sn": bas, "klip_bitis_sn": bit, "dokum_cumleleri": cumleler}
+    # Keep the viewer clock in the signed jury input, including publication revalidation.
+    from klip_oyun import _kurgu_araliklari
+    araliklar = _kurgu_araliklari(p)
+    if araliklar:
+        jp["video"] = {"kurgu": {"korunan_araliklar": [list(a) for a in araliklar]}}
+    return jp
 
 
 def _al(o, ort: Ortam, kuru: bool) -> bs.Sonuc:
@@ -975,7 +984,7 @@ def ham_incele(ham_mp4, vod, klip, clip_id, *, ayar=None, oncelik=None, ort: Ort
     if s.durum is not bs.Durum.TAMAM:
         return s
     o = {"id": clip_id, "paket": klip, "vod": vod, "ayar": ayar, "_oncelik": oncelik}
-    k = _Kos(o, s.deger, ort, _esikler(_esik(ort)), jp, _depo_oku(ort, clip_id), False)
+    k = _Kos(o, s.deger, ort, _esikler(_esik(ort)), jp, _depo_oku(ort, clip_id), False, ham_medya=True)
     for ad, uret, saglayicilar in (("prob", _prob, ()), ("inceleme", _inceleme, ("neon",))):
         s = _asama(k, ad, uret, saglayicilar)
         if s.durum is not bs.Durum.TAMAM:

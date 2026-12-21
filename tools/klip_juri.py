@@ -90,7 +90,7 @@ def sonlu(v):
     return type(v) in (float, int) and math.isfinite(v)
 
 
-def oy_dogrula(oy, cumleler, bas, bit, esik=VARSAYILAN_ESIK):
+def oy_dogrula(oy, cumleler, bas, bit, esik=VARSAYILAN_ESIK, *, araliklar=None):
     """Alıntı sadece tüm dökümde değil, bildirilen saniyedeki cümlede de bulunmalı. `esik`: tek oyun onay eşiği."""
     sonuc = dict(oy) if isinstance(oy, dict) else {}
     neden = ''
@@ -120,7 +120,11 @@ def oy_dogrula(oy, cumleler, bas, bit, esik=VARSAYILAN_ESIK):
         if skor < .85:
             neden = neden or 'alinti_dokumde_yok'
     if sonlu(sonuc.get('kurulum_sn')) and sonlu(sonuc.get('espri_sn')):
-        if not 0 <= sonuc['kurulum_sn'] - bas <= 3 or sonuc['kurulum_sn'] > sonuc['espri_sn']:
+        goreli = sonuc['kurulum_sn'] - bas
+        if araliklar:
+            from klip_kurgu import zaman_cevir
+            goreli = zaman_cevir(goreli, araliklar)
+        if goreli is None or not 0 <= goreli <= 3 or sonuc['kurulum_sn'] > sonuc['espri_sn']:
             neden = neden or 'kurulum_ilk_uc_saniyede_degil'
     sonuc['kanitli'] = not neden
     sonuc['onay'] = not neden and sonuc.get('puan', 0) >= esik
@@ -442,7 +446,8 @@ def _neon_oy_dogrula(oy, paket, esik):
     puan_gecerli = sonlu(puan) and 0 <= float(puan) <= 10
 
     if cumleler:
-        k = oy_dogrula(sonuc, cumleler, bas, bit, esik)
+        from klip_oyun import _kurgu_araliklari
+        k = oy_dogrula(sonuc, cumleler, bas, bit, esik, araliklar=_kurgu_araliklari(paket))
         if k['kanitli']:
             k['kanit_turu'] = 'soz'
             return k
