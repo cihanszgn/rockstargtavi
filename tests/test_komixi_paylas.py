@@ -207,6 +207,23 @@ class KomixiPaylas(KlipPaylasim):
         self.assertFalse(any(any(h.values()) for h in a["hesaplar"].values()), "haber hesapları kapalı")
         self.assertEqual((a["klip"]["instagram"], a["klip"]["otomatik_gizli"], a["turler"]["derleme"]), (False, False, False))
 
+    def test_manual_paylas_cannot_insert_while_automatic_private_receipt_exists(self):
+        # A serialized workflow may see a new manual approval before the old automatic
+        # upload URL reaches the manifest. The real receipt guard must still stop it.
+        for durum in ("niyet", "tamam", "sahipsiz"):
+            with self.subTest(durum):
+                self.klip_yaz({"k1": oge()})
+                self.kayit.write_text(json.dumps({"k1|klip|youtube|short": {
+                    "id": "k1", "hesap": "klip", "platform": "youtube", "sosyal_tur": "klip",
+                    "gizli": True, "durum": durum, "onay_nesil": 1, "medya_sha256": SHA,
+                }}), encoding="utf-8")
+                ag = GovdeAg()
+                sonuc, neden = self.paylas(kkomut(kip="simdi"), self.ayar_(), ag)
+                self.assertEqual(sonuc, "atlandi", neden)
+                self.assertIn("zaten paylaşılmış", neden)
+                self.assertEqual(self.yuklemeler(ag), [])
+                self.assertEqual(ag.cagrilar, [])
+
     def test_sessiz_saatte_paylas_bekler_simdi_gider(self):
         self.klip_yaz({"k1": oge()})
         a = self.ayar_(sessiz_saat_utc={"bas": 19, "son": 10})

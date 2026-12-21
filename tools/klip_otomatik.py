@@ -21,6 +21,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import threading
 import uuid
@@ -50,8 +51,10 @@ class Gunluk:
     def __init__(self, yol: pathlib.Path):
         yol.parent.mkdir(parents=True, exist_ok=True)
         self.f = open(yol, "a", encoding="utf-8", buffering=1)
+        self.satirlar = []
 
     def yaz(self, satir: str) -> None:
+        self.satirlar.append(temizle(satir))
         self.f.write(f"{time.strftime('%H:%M:%S')} {temizle(satir)}\n")
         self.f.flush()
 
@@ -76,6 +79,41 @@ class GunlukAkisi:
         if self.bekleyen:
             self.log.yaz(self.bekleyen)
             self.bekleyen = ""
+
+
+@contextlib.contextmanager
+def alt_surec_gunlugu(log: Gunluk):
+    """Python akışları dışında, alt süreçlerin devraldığı işletim sistemi çıktısını da yakalar."""
+    with tempfile.TemporaryFile() as f, contextlib.ExitStack() as geri:
+        if os.name == "nt":
+            # Windows Popen CRT fd'lerini değil GetStdHandle'ı devralır.
+            import ctypes
+            import ctypes.wintypes as wt
+            import msvcrt
+            kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+            kernel.GetStdHandle.argtypes = [wt.DWORD]
+            kernel.GetStdHandle.restype = wt.HANDLE
+            kernel.SetStdHandle.argtypes = [wt.DWORD, wt.HANDLE]
+            kernel.SetStdHandle.restype = wt.BOOL
+            for n in (-11, -12):
+                ad = n & 0xffffffff
+                eski = kernel.GetStdHandle(ad)
+                if not kernel.SetStdHandle(ad, msvcrt.get_osfhandle(f.fileno())):
+                    raise ctypes.WinError(ctypes.get_last_error())
+                geri.callback(kernel.SetStdHandle, ad, eski)
+        else:
+            for fd in (1, 2):
+                eski = os.dup(fd)
+                geri.callback(os.close, eski)
+                geri.callback(os.dup2, eski, fd)
+                os.dup2(f.fileno(), fd)
+        try:
+            yield
+        finally:
+            geri.close()
+            f.seek(0)
+            for satir in f:
+                log.yaz(satir.decode("utf-8", "replace").rstrip("\r\n"))
 
 
 def yayincilar() -> list[str]:
@@ -204,6 +242,15 @@ def main(argv=None) -> int:
         if not kuru:  # tur sürerken bilgisayar boşta uykuya geçmesin; tur bitince (hata olsa da) bırakılır
             uyku.enter_context(uyanik_tut.uyanik("Komixi günlük klip üretimi", gunluk=log.yaz))
         log.yaz("Klip çıkarma turu başladı")
+        import klip_sosyal as ks
+        buyuk = not kuru and ks._buyuk_mod(ks.buyuk_ayar() or {})
+        if buyuk:
+            try:
+                commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=KOK, capture_output=True,
+                                        text=True, timeout=5, check=True).stdout.strip()
+            except (OSError, subprocess.SubprocessError):
+                commit = "okunamadı"
+            log.yaz(f"Çalışan commit: {commit}")
         try:
             adlar = yayincilar()
         except (OSError, ValueError, KeyError) as e:
@@ -254,17 +301,17 @@ def main(argv=None) -> int:
                 sira_yaz(ad)
             if n:
                 panel_hazir_adimi(log, kuru)
-        panel_hazir_adimi(log, kuru)
-        import klip_sosyal as ks
-        if not kuru and ks._buyuk_mod(ks.buyuk_ayar() or {}):
+        sayim = panel_hazir_adimi(log, kuru) or {}
+        if buyuk:
             # Release GunlukSirasi before the selector takes its own clip lock.
             sira.close()
             import klip_yayin
             akis = GunlukAkisi(log)
+            sonuc = {}
             try:
-                with contextlib.redirect_stdout(akis), contextlib.redirect_stderr(akis):
+                with alt_surec_gunlugu(log), contextlib.redirect_stdout(akis), contextlib.redirect_stderr(akis):
                     try:
-                        kod = klip_yayin.ana(["otomatik-gizli"])
+                        kod = klip_yayin.ana(["otomatik-gizli"], sonuc=sonuc)
                     finally:
                         akis.flush()
                 if kod:
@@ -273,11 +320,16 @@ def main(argv=None) -> int:
             except Exception as e:  # üretim özeti korunur; KeyboardInterrupt/SystemExit yayılır
                 log.yaz(f"HATA: büyük model gizli yükleme turu tamamlanamadı: {type(e).__name__}: {e}")
                 hatali += 1
+            import klip_gozetim
+            klip_gozetim.butce_gunlugu(log.yaz)
+            klip_gozetim.tur_sonu(calisma=CALISMA, cikti=log.yaz, satirlar=log.satirlar,
+                                  bekliyor=sayim.get("bekliyor", 0), simdi=time.time(), kayit=sonuc.get("kayit"))
         else:
             log.yaz("Klip hattı panelde durdu: paylaşım yalnız içerik panelinden 'Paylaş' komutuyla (bu tur yükleme yok)")
         if hatali:
             log.yaz(f"Uyarı: {hatali} adımda hata oldu (ayrıntı yukarıda)")
-        log.yaz(f"{toplam} yeni klip onay bekliyor")
+        log.yaz(f"{toplam} yeni klip, {sonuc.get('gizli_yuklenen', 0)} gizli yüklendi" if buyuk
+                else f"{toplam} yeni klip onay bekliyor")
         return 1 if hatali else 0
     finally:
         uyku.close()

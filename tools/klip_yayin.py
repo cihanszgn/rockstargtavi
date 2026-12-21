@@ -2321,11 +2321,12 @@ def gizli_bildirimleri(kayit: dict, manifest: dict, bildirilen: set[str], bugun:
     return cikti
 
 
-def gizli_bildir(manifest: dict, tur_basi: str | None, tur_satirlari: list[str], cikti=print) -> int:
+def gizli_bildir(manifest: dict, tur_basi: str | None, tur_satirlari: list[str], cikti=print, *, kayit=None) -> int:
     """Bildirilmemiş gizli Shorts için TEK Telegram mesajı. Actions turu zaten gönderdiyse (log işareti) onlar tekrar yollanmaz.
     Hata turu/komutu düşürmez. -> mesajda bildirilen Shorts sayısı"""
     bildirilen = bildirilenleri_oku()
-    bekleyen = gizli_bildirimleri(gonderilenler_oku(), manifest, bildirilen, datetime.datetime.now(datetime.timezone.utc).date())
+    bekleyen = gizli_bildirimleri(gonderilenler_oku() if kayit is None else kayit,
+                                manifest, bildirilen, datetime.datetime.now(datetime.timezone.utc).date())
     if tur_basi and any("KLIP_BILDIRIM: gönderildi" in s for s in tur_satirlari):
         bu_tur = [b for b in bekleyen if b["zaman"] >= tur_basi]
         bildirilen |= {b["anahtar"] for b in bu_tur}
@@ -2571,6 +2572,10 @@ def _otomatik_tur(args, sosyal, buyuk):
         ogeler = tara(d, ayar)
         manifest = ks.yukle(yol)
         kayit = gonderilenler_oku()
+        sonuc_cikti = getattr(args, "sonuc", None) if buyuk and not args.kuru else None
+        if sonuc_cikti is not None:
+            from klip_gozetim import gizli_tamam
+            onceki_gizli = set(gizli_tamam(kayit))
         gun = sy.komixi_gun()
         calisma = copy.deepcopy(manifest) if args.kuru else manifest
         taze_saat = sy.klip_ayari(sosyal)["otomatik_taze_saat"]
@@ -2631,7 +2636,12 @@ def _otomatik_tur(args, sosyal, buyuk):
         print(f"HATA: {e}")
         hata = 1
     try:
-        gizli_bildir(ks.yukle(yol), tur_basi, tur_satirlari)
+        if sonuc_cikti is not None:
+            son_kayit = gonderilenler_oku()
+            sonuc_cikti.update(kayit=son_kayit, gizli_yuklenen=len(set(gizli_tamam(son_kayit)) - onceki_gizli))
+            gizli_bildir(ks.yukle(yol), tur_basi, tur_satirlari, kayit=son_kayit)
+        else:
+            gizli_bildir(ks.yukle(yol), tur_basi, tur_satirlari)
     except (Hata, OSError, ValueError, subprocess.SubprocessError) as e:  # bildirim hatası komutu düşürmez
         print(f"UYARI: Telegram adımı tamamlanamadı: {type(e).__name__}")
     return hata
@@ -2679,7 +2689,7 @@ def komut_sahip(args) -> int:
     return int(hata)
 
 
-def ana(argv=None) -> int:
+def ana(argv=None, *, sonuc=None) -> int:
     for akis in (sys.stdout, sys.stderr):
         try:
             akis.reconfigure(encoding="utf-8")
@@ -2715,6 +2725,7 @@ def ana(argv=None) -> int:
                                             "tıkanan klibi yeni tura bırakır (büyük mod; yeniden-degerlendir ile aynı işlem)")):
         alt.add_parser(ad, help=yardim).add_argument("hedefler", nargs="+")
     a = ap.parse_args(argv)
+    a.sonuc = sonuc
     try:
         return {**dict.fromkeys(SAHIP_KOMUTLARI, komut_sahip),
                 "liste": komut_liste, "onayla": komut_onayla, "geri-cek": komut_geri_cek, "yukle": komut_yukle,

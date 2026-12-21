@@ -323,6 +323,38 @@ def test_yayindaki_klip_yeniden_hazirlanmaz(paylas):
     assert paylas["cagri"] == []
 
 
+def test_manual_paylas_during_automatic_run_dispatches_only_manual_workflow(paylas, monkeypatch):
+    """Real selector re-reads manual approval after overlapping package work; no network."""
+    import argparse
+    from concurrent.futures import ThreadPoolExecutor
+    a = pa.Ajan(SahteIstemci(), arka_plan=False)
+    paylas["oge"].update(yayinci="Eray", oyun="Fixture")
+    monkeypatch.setattr(pa, "KILIT_BEKLE_SN", {True: 0, False: 0})
+    monkeypatch.setattr(pa.ky, "_buyuk_manifest", lambda *a: None)
+    monkeypatch.setattr(pa.ky, "gonderilenler_oku", lambda: {})
+    monkeypatch.setattr(pa.ky, "eksik_kaynak_denetimi_tamamla", lambda *a: ([], []))
+    monkeypatch.setattr(pa.ky, "otomatik_sec", lambda *a: ([paylas["oge"]], []))
+    monkeypatch.setattr(pa.ky, "gizli_bildir", lambda *a, **kw: 0)
+    monkeypatch.setattr(pa.ky, "paylasim_turu_satirlari", lambda *a: [])
+    monkeypatch.setattr(pa.ky, "paylasim_turu_baslat", lambda: paylas["cagri"].append("tur") or 77)
+    uploader = pa.ky.komut_yukle
+    overlaps = []
+    def upload(args):
+        result = uploader(args)
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            overlaps.append(pool.submit(a.is_paylas_hazirla, paylas["veri"]).result(timeout=5))
+        return result
+    monkeypatch.setattr(pa.ky, "komut_yukle", upload)
+    def wait(*args):
+        return "success"
+    monkeypatch.setattr(pa.ky, "paylasim_turu_bekle", wait)
+    args = argparse.Namespace(kuru=False, en_cok=None, manifest=None, hedef=None, calisma_bekle=1)
+    assert pa.ky._otomatik_tur(args, {}, True) == 0
+    assert overlaps == [{"durum": "hazir"}]
+    assert paylas["cagri"].count("tur") == 1
+    assert paylas["manifest"]["ogeler"][paylas["veri"]["oge"]]["onay"]["panel_komut"] == "c1"
+
+
 def test_onaydan_sonra_degisen_klip_paylasilmaz(paylas):
     a = pa.Ajan(SahteIstemci(), arka_plan=False)
     with pytest.raises(pa.Kalici, match="değişti"):

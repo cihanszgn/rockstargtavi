@@ -1,0 +1,112 @@
+"""Büyük mod için salt okunur tur özeti ve günde bir sessiz durma alarmı."""
+from __future__ import annotations
+
+import datetime as dt
+import pathlib
+from collections import Counter
+from zoneinfo import ZoneInfo
+
+import bm_depo
+
+ARIZA_SINIFLARI = ("BEKLIYOR_KOTA", "engelli", "KanitOkunamadi", "HATA")
+
+
+def gizli_tamam(kayit):
+    return {k: v for k, v in kayit.items() if isinstance(v, dict) and v.get("gizli") is True
+            and v.get("sosyal_tur") == "klip" and v.get("platform") == "youtube"
+            and v.get("durum") == "tamam" and v.get("kimlik")}
+
+
+def _epoch(zaman):
+    try:
+        return dt.datetime.fromisoformat(str(zaman).replace("Z", "+00:00")).timestamp()
+    except (ValueError, TypeError, OSError, OverflowError):
+        return 0
+
+
+def butce_gunlugu(cikti, *, veri_dizin=None):
+    try:
+        import buyuk_model as bm
+        vd = veri_dizin if veri_dizin is not None else bm.veri_dizini()
+        if not any((vd / ad).is_file() for ad in ("butce.json", "defter.json")):
+            cikti("Komixi bütçesi: defter yok")
+            return
+        ozet = bm.butce_ozeti(veri_dizin=vd)
+        if ozet.get("bozuk"):
+            cikti("Komixi bütçesi: okunamadı (bozuk defter)")
+            return
+        harcanan = ozet.get("oncelikler", {}).get("komixi", {})
+        kalan = ozet.get("oncelik_kalan", {}).get("komixi", {})
+        cikti("Komixi bütçesi: " + "; ".join(
+            f"{m}: harcanan {harcanan.get(m, 0)}, kalan {kalan.get(m, 0)}" for m in ("neon", "astra")))
+    except Exception as e:
+        cikti(f"Komixi bütçesi: okunamadı ({type(e).__name__})")
+
+
+def sessiz_alarm(*, calisma, cikti, simdi, bekliyor, kayit, nedenler, sifirlama=None):
+    """Durumu göndermeden önce rezerve eder: ağ hatasında bile aynı gün ikinci deneme yoktur."""
+    try:
+        son = max((_epoch(v.get("zaman") or v.get("niyet_zamani")) for v in gizli_tamam(kayit).values()), default=0)
+        if simdi - son < 86400:
+            return
+        if not bekliyor and not any(nedenler.get(n) for n in ARIZA_SINIFLARI):
+            return
+        gun = dt.datetime.fromtimestamp(simdi, ZoneInfo("Europe/Istanbul")).date().isoformat()
+        yol = pathlib.Path(calisma) / "klip-sessiz-alarm.json"
+        with bm_depo.kilit(bm_depo.kilit_yolu(yol), bekle_sn=0):
+            try:
+                durum, _ = bm_depo.oku_sikica(yol)
+            except bm_depo.DepoYok:
+                durum = {}
+            if durum.get("gun", "") >= gun:
+                return
+            bm_depo.yaz_atomik(yol, {"gun": gun})
+        metin = (f"Komixi: son 24 saatte gizli YouTube yüklemesi yok; bekleyen: {bekliyor}.\n"
+                 + ("\n".join(f"{n}: {s}" for n, s in sorted(nedenler.items()) if s)
+                    or f"SINIFI_BILINMIYOR: {bekliyor}"))
+        if sifirlama:
+            metin += f"\nKota sıfırlanması: {sifirlama}"
+        import klip_yayin
+        ok = klip_yayin.telegram_gonder(metin)
+        cikti("Sessiz durma alarmı: " + ("Telegram gönderildi" if ok else "Telegram gönderilemedi; günlük deneme kaydedildi"))
+    except Exception as e:  # gözlem hiçbir durumda üretim turunu düşürmez
+        cikti(f"UYARI: sessiz durma alarmı tamamlanamadı: {type(e).__name__}")
+
+
+def tur_sonu(*, calisma, cikti, satirlar, bekliyor, simdi, kayit=None):
+    """Kuyruk ve engel kanıtlarını yalnız okur; durum bozuksa sessiz kalmak yerine sınıfını bildirir."""
+    try:
+        import buyuk_model as bm
+        import bm_engel
+        import klip_yayin
+        vd = bm.veri_dizini()
+        nedenler = Counter({n: sum(n in s for s in satirlar) for n in ARIZA_SINIFLARI})
+        try:
+            liste, _ = bm_depo.oku_sikica(vd / "bekleyenler.json")
+            siniflar = Counter(v.get("sinif", "BILINMIYOR") for v in liste.get("kayitlar", {}).values())
+            for n, s in siniflar.items():
+                nedenler[n] = max(nedenler[n], s)
+            bekliyor = max(bekliyor, sum(siniflar.values()))
+        except bm_depo.DepoYok:
+            pass
+        except Exception:
+            nedenler["KanitOkunamadi"] += 1
+        sifirlama = None
+        durum = bm_engel.kanal_durumu("komixi", simdi, veri_dizin=vd)
+        if durum.get("engelli"):
+            nedenler["engelli"] = max(1, nedenler["engelli"])
+            sifirlama = dt.datetime.fromtimestamp(durum["bitis_epoch"], ZoneInfo("Europe/Istanbul")).isoformat()
+        else:
+            try:
+                eski, _ = bm_depo.oku_sikica(vd / "engelli.json")
+                if _epoch(eski.get("en_erken_sifirlama")) > simdi:
+                    sifirlama = eski["en_erken_sifirlama"]
+            except bm_depo.DepoYok:
+                pass
+            except Exception:
+                nedenler["KanitOkunamadi"] += 1
+        sessiz_alarm(calisma=calisma, cikti=cikti, simdi=simdi, bekliyor=bekliyor,
+                     kayit=klip_yayin.gonderilenler_oku() if kayit is None else kayit,
+                     nedenler=nedenler, sifirlama=sifirlama)
+    except Exception as e:
+        cikti(f"UYARI: tur gözlemi tamamlanamadı: {type(e).__name__}")

@@ -533,6 +533,20 @@ class OtomatikGizliKomutu(KlipYayinTemel):
     def calis(self, *arg):
         return self.cli("otomatik-gizli", *arg)
 
+    def test_big_result_counts_new_successes_not_replayed_notifications(self):
+        import argparse
+        self.gizli_kayit_yaz(["old"])
+        result = {}
+        def bekle(tid, dk):
+            self.gizli_kayit_yaz(sorted(self.man()["ogeler"]))
+            return "success"
+        args = argparse.Namespace(kuru=False, en_cok=None, manifest=str(self.manifest), hedef=None,
+                                  calisma_bekle=1, sonuc=result)
+        with mock.patch.object(ky, "paylasim_turu_bekle", bekle), mock.patch.object(ky, "_buyuk_manifest"):
+            self.assertEqual(ky._otomatik_tur(args, self.sosyal, True), 0)
+        self.assertEqual(result["gizli_yuklenen"], 2)
+        self.assertEqual(len(result["kayit"]), 3)
+
     def test_ana_anahtar_kapaliysa_hicbir_sey_yapmaz(self):
         self.sosyal = {"klip": {"otomatik_gizli": False}}
         kod, cikti = self.calis()
