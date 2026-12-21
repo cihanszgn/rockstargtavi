@@ -270,6 +270,7 @@ def main(argv=None) -> int:
             log.yaz(f"HATA: yayıncı listesi okunamadı: {e}")
             adlar = []
             hatali += 1
+            gizli_hata += 1  # liste okunamazsa hat tümden durur: yükleme alarmı da sayılır
         adlar = sirala_doner(adlar)
         log.yaz(f"Etkin yayıncı (bu tur sırası): {', '.join(adlar) or '(yok)'}")
         tur = uuid.uuid4().hex

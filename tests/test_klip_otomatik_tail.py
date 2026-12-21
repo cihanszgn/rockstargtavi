@@ -407,3 +407,17 @@ def test_producer_failure_does_not_alert_or_burn_daily_slot(tail, monkeypatch):
     monkeypatch.setattr(ky, "ana", phase("failure", 1, 0))
     assert ko.main([]) == 1
     assert len(messages) == 1
+
+
+def test_unreadable_streamer_list_counts_as_private_failure(tail, monkeypatch):
+    run, _, _ = tail
+    seen = []
+    import klip_gozetim
+    monkeypatch.setattr(klip_gozetim, "tur_sonu", lambda **kw: seen.append(kw.get("hata_sayisi")))
+
+    def broken():
+        raise OSError("list")
+
+    monkeypatch.setattr(ko, "yayincilar", broken)
+    assert run(lambda: 0) == 1
+    assert seen and seen[-1] >= 1
