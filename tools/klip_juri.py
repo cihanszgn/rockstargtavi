@@ -100,13 +100,6 @@ def sonlu(v):
     return type(v) in (float, int) and math.isfinite(v)
 
 
-# Intra-sentence silence-cut envelope derived from klip_konusma.cumleler (splits pauses > 1.5 s)
-# and klip_kurgu.kesim_araliklari (protects words +-0.12 s and keeps 0.15 s room tone per side):
-# each cut-facing edge keeps >= 0.27 s of protected silence, and any single cut is <= 1.50 - 0.54 = 0.96 s.
-_SESSIZLIK_PAYI_SN = 0.12 + 0.15
-_MAX_IC_SESSIZLIK_KESIMI_SN = 1.5 - 2 * _SESSIZLIK_PAYI_SN
-
-
 def _aralik_korundu(a, b, araliklar):
     """Interval [a, b] (clip-relative seconds) must retain >=95% of its duration AND lose <=50 ms."""
     from klip_kurgu import zaman_cevir
@@ -124,10 +117,10 @@ def _aralik_korundu(a, b, araliklar):
 def _cumle_kelimeleri(s, kelimeler):
     """Return word timing rows that decompose sentence `s`, or None if unavailable/incomplete."""
     ham = s.get('kelimeler')
-    if ham:
+    if isinstance(ham, list) and ham:
         aday = [w for w in ham if isinstance(w, dict) and sonlu(w.get('bas')) and sonlu(w.get('bit'))
                 and str(w.get('metin') or '').strip()]
-    elif kelimeler:
+    elif isinstance(kelimeler, list) and kelimeler:
         s_bas, s_bit = s['bas'], s['bit']
         aday = [w for w in kelimeler if isinstance(w, dict) and sonlu(w.get('bas')) and sonlu(w.get('bit'))
                 and w['bas'] >= s_bas - 1e-3 and w['bit'] <= s_bit + 1e-3 and str(w.get('metin') or '').strip()]
@@ -150,51 +143,14 @@ def _cumle_kurguda_korundu(s, bas, araliklar, *, kelimeler=None):
 
     When word-level timing is present (`s['kelimeler']` or package `dokum_kelimeleri`), every spoken word
     must individually retain >=95% and lose <=50 ms, so removed inter-word silence never counts as loss.
-    When only sentence-level timing exists (legacy/signed records), sentence boundaries still require
-    <=min(50 ms, 5%), while strictly interior cuts are permitted only within the physical envelope of
-    `klip_konusma.cumleler` (<=1.5 s gap) + `klip_kurgu.kesim_araliklari` (0.27 s guard per side -> <=0.96 s cut,
-    at most n_words-1 gaps, and each kept segment must exceed the cut-facing silence guard).
-    Union the kept ranges so overlapping ranges cannot double-count retained evidence.
+    Without complete word timings, an interior gap can hide an entire word. Apply the same total
+    loss tolerance to the whole sentence, including its interior.
     """
-    from klip_kurgu import zaman_cevir
     a, b = s['bas'] - bas, s['bit'] - bas
-    if b <= a:
-        return zaman_cevir(a, araliklar) is not None
-    sozcukler = _cumle_kelimeleri(s, kelimeler)
-    if sozcukler is not None:
-        return all(_aralik_korundu(w['bas'] - bas, w['bit'] - bas, araliklar) for w in sozcukler)
-
-    merged = []
-    for x, y in sorted(araliklar):
-        sx, sy = max(a, x), min(b, y)
-        if sy <= sx:
-            continue
-        if merged and sx <= merged[-1][1] + 1e-7:
-            merged[-1] = (merged[-1][0], max(merged[-1][1], sy))
-        else:
-            merged.append((sx, sy))
-    if not merged:
-        return False
-    dur = b - a
-    limit = min(0.05, dur * 0.05) + 1e-7
-    edge_loss = (merged[0][0] - a) + (b - merged[-1][1])
-    if edge_loss > limit:
-        return False
-    interior = [(merged[i][1], merged[i + 1][0]) for i in range(len(merged) - 1)]
-    if not interior:
-        return True
-    if edge_loss + sum(g2 - g1 for g1, g2 in interior) <= limit:
-        return True
-    n_words = len(norm(s.get('metin') or '').split())
-    if n_words < 2 or len(interior) > n_words - 1:
-        return False
-    if any(g2 - g1 > _MAX_IC_SESSIZLIK_KESIMI_SN + 1e-3 for g1, g2 in interior):
-        return False
-    for idx, (sx, sy) in enumerate(merged):
-        need = _SESSIZLIK_PAYI_SN if idx in (0, len(merged) - 1) else 2 * _SESSIZLIK_PAYI_SN
-        if sy - sx <= need + 1e-7:
-            return False
-    return True
+    sozcukler = _cumle_kelimeleri(s, kelimeler) if b > a else None
+    if sozcukler is None:
+        return _aralik_korundu(a, b, araliklar)
+    return all(_aralik_korundu(w['bas'] - bas, w['bit'] - bas, araliklar) for w in sozcukler)
 
 
 def _alinti_skoru(q, t, kesit):

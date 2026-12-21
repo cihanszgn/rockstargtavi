@@ -152,9 +152,49 @@ def test_multisentence_quote_cannot_downgrade_to_fuzzy_partial_after_edit():
 
 
 @pytest.mark.parametrize('validator', ['vote', 'jury', 'final', 'reader'])
+@pytest.mark.parametrize('cut,reason', [
+    ((10.8, 11.6), 'alinti_kurguda_kesildi'),  # Kongo [110.9, 111.5]
+    ((0.8, 1.4), 'kurulum_alintisi_kurguda_kesildi'),
+])
+def test_unproven_interior_cut_rejects_sentence_only_evidence(validator, cut, reason):
+    import klip_kanit_oku as ko
+    import v4_fikstur as fx
+    import yayin_klip as yk
+
+    p = paket()
+    p['dokum_cumleleri'][1]['bit'] = 113
+    ranges = [[0, cut[0]], [cut[1], 30]]
+    p['video'] = {'kurgu': {'korunan_araliklar': ranges}}
+    vote = {**oy('gemini-4-neon', 8), 'espri_sn': 110.2, 'kurulum_sn': 100.5}
+    if validator == 'vote':
+        r = kj.oy_dogrula(vote, p['dokum_cumleleri'], 100, 130, araliklar=ranges)
+    elif validator == 'jury':
+        r = kj._neon_oy_dogrula(vote, p, 4)
+    elif validator == 'final':
+        p['neon_inceleme'] = {'juri_oyu': vote}
+        r = yk._son_dosya_dogrula(p, 100, 30, {'juri_min_puan': 4}, 30 - (cut[1] - cut[0]))
+    else:
+        o = fx.oge4()
+        k = o['kalite']
+        k['juri']['paket'] = p
+        for seat in k['juri']['koltuklar'].values():
+            seat.update({a: b for a, b in vote.items() if a != 'model'})
+        for stage in k['asamalar']:
+            if stage['asama'].startswith('juri_'):
+                stage['girdi']['metin_ozeti'] = fx.ozet(p)
+                stage['anahtar'] = fx.anahtar(stage['asama'], stage['girdi'])
+        fx.kalite_muhurle(k)
+        fx.onay_muhurle(o)
+        result = ko.yayin_gecerli(o, {'buyuk_model': {'komixi_etkin': True}}, fx.SIMDI)
+        assert result.gecerli is False and result.neden == 'juri', result
+        return
+    assert r['kanitli'] is False and r['onay'] is False and r['neden'] == reason, r
+
+
+@pytest.mark.parametrize('validator', ['vote', 'jury', 'final', 'reader'])
 def test_intrasentence_silence_cut_is_accepted_across_all_validators(validator):
     """P1-1: a 1.35 s pause inside a sentence is cut by kesim_araliklari (>0.8 s) but not split by cumleler (>1.5 s).
-    Every spoken word survives, so all four validators must accept it even with sentence-only timing."""
+    Every spoken word survives, so all four validators must accept it with the ASR word timings."""
     import klip_kanit_oku as ko
     import klip_konusma as kk
     import klip_kurgu as kg
@@ -179,8 +219,10 @@ def test_intrasentence_silence_cut_is_accepted_across_all_validators(validator):
     kurgu = {'korunan_araliklar': ar}
     p = {'klip_baslangic_sn': 100.0, 'klip_bitis_sn': 130.0, 'dokum_cumleleri': dc, 'video': {'kurgu': kurgu}}
 
+    p['dokum_kelimeleri'] = words
+    assert len(ar) == 2 and ar[0][1] < ar[1][0]
     if validator == 'vote':
-        r = kj.oy_dogrula(vote, dc, 100.0, 130.0, araliklar=ar)
+        r = kj.oy_dogrula(vote, dc, 100.0, 130.0, araliklar=ar, kelimeler=words)
         assert r['kanitli'] is True and r['onay'] is True, r
     elif validator == 'jury':
         r = kj._neon_oy_dogrula(vote, p, 4)
@@ -193,7 +235,7 @@ def test_intrasentence_silence_cut_is_accepted_across_all_validators(validator):
         o = fx.oge4()
         k = o['kalite']
         jp = k['juri']['paket']
-        jp.update(klip_baslangic_sn=100.0, klip_bitis_sn=130.0, dokum_cumleleri=dc, video={'kurgu': kurgu})
+        jp.update(p)
         for seat in k['juri']['koltuklar'].values():
             seat.update(alinti=vote['alinti'], espri_sn=vote['espri_sn'],
                         kurulum_alintisi=vote['kurulum_alintisi'], kurulum_sn=vote['kurulum_sn'])

@@ -174,6 +174,13 @@ def _asama(k: _Kos, ad: str, uret, saglayicilar=()) -> bs.Sonuc:
     if _tamamlanmis(k.ort, eski) and isinstance(eski.get("kayit"), dict):
         ozetler = (eski["kayit"].get("girdi") or {}).get("girdi_ozetleri")
         if isinstance(ozetler, list) and kk.gecerli(eski["kayit"], ad, k.A, k.girdi(ad, ozetler)):
+            if ad == "juri_astra" and isinstance(eski.get("sonuc"), dict):
+                # Pre-migration Astra and bridge votes used edited visual time. Keep the completed
+                # cache entry immutable (the request binds its bytes), sign the normalized view.
+                oy = _ikinci_koltuk_saatle(eski["sonuc"], k.saat_paketi)
+                if oy != eski["sonuc"]:
+                    kayit = {**eski["kayit"], "sonuc_ozeti": ko._ozet(oy)}
+                    return bs.Sonuc.tamam({**eski, "kayit": kayit, "sonuc": oy})
             return bs.Sonuc.tamam(eski)
     if k.kuru:
         return bs.Sonuc.gecici("sirada")
@@ -352,6 +359,9 @@ def _juri_paketi(o: dict) -> dict | None:
         if not (isinstance(c, dict) and _sayi(c.get("bas")) and _sayi(c.get("bit")) and isinstance(c.get("metin"), str)):
             return None
     jp = {"klip_baslangic_sn": bas, "klip_bitis_sn": bit, "dokum_cumleleri": cumleler}
+    # ASR stores words separately from the sentences. Bind them to both seat inputs and the signed record.
+    if p.get("dokum_kelimeleri"):
+        jp["dokum_kelimeleri"] = p["dokum_kelimeleri"]
     # Keep the viewer clock in the signed jury input, including publication revalidation.
     from klip_oyun import _kurgu_araliklari
     araliklar = _kurgu_araliklari(p)

@@ -577,7 +577,9 @@ def analiz(vod, info, dizin, cfg, ff, http):
                 'heatmap_puani': heat,
                 'baskin': 'konusma', 'kaynaklar': ['altyazi_tarama' if captions else 'whisper_tarama']+(['heatmap'] if heat else []),
                 'dokum_metni': ' '.join(s['metin'] for s in rows if a <= s['bas'] and s['bit'] <= b),
-                'dokum_cumleleri': [{key: s[key] for key in ('bas', 'bit', 'metin')} for s in rows if a <= s['bas'] and s['bit'] <= b]}
+                'dokum_cumleleri': [{key: s[key] for key in ('bas', 'bit', 'metin')} for s in rows if a <= s['bas'] and s['bit'] <= b],
+                'dokum_kelimeleri': [dict(w) for s in rows for w in s.get('kelimeler', [])
+                                     if a <= w['bas'] and w['bit'] <= b]}
         if check is not None:
             item['konusma_kaynak_denetimi'] = check
         duplicate = metin_tekrar(item, vod, dizin)

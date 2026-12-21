@@ -339,6 +339,11 @@ class DerlemeYasSiniri(unittest.TestCase):
     def test_analiz_kaynak_denetimi_ve_dokum_cumleleri_ekler(self):
         rows = [{'bas': float(i), 'bit': float(i + 9), 'metin': f'Cümle {i} tamam.', 'tam': True, 'bas_tam': True}
                 for i in range(0, 200, 10)]
+        for row in rows:
+            t = row['bas']
+            row['kelimeler'] = [{'bas': t, 'bit': t + 2, 'metin': 'Cümle'},
+                                {'bas': t + 3, 'bit': t + 5, 'metin': f' {int(t)}'},
+                                {'bas': t + 6, 'bit': t + 9, 'metin': ' tamam.'}]
         vod = q.normalle({**INFO, 'duration': 200}, SETTINGS)
         anlar = [
             {'puan': 7, 'gerekce': 'İlk olay.', 'anlasilir': True, 'bas_cumle': 1, 'son_cumle': 4, 'baslik': 'İlk olay başlığı'},
@@ -363,6 +368,7 @@ class DerlemeYasSiniri(unittest.TestCase):
         klip = sonuc['klipler'][0]
         self.assertTrue(klip['konusma_kaynak_denetimi']['onay'])
         self.assertTrue(klip['dokum_cumleleri'])
+        self.assertEqual(klip['dokum_kelimeleri'], [w for row in rows[1:5] for w in row['kelimeler']])
         self.assertTrue(any(e['neden'] == 'kaynak_vetosu' for e in sonuc['elenen']))
 
 

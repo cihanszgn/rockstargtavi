@@ -116,8 +116,54 @@ class _Hat(k7._Taban):
         return {"tur": "klip", "hesap": "klip", "metin": copy.deepcopy(self.o["metin"]), "kalite": kalite,
                 "platformlar": {"instagram": False, "youtube": True}}
 
+    def yayin_kaydi(self, kalite):
+        """Seal the actual jury result with offline approval and upload metadata."""
+        d = kalite["medya_sha256"]
+        oge = self.kayit(kalite)
+        kalite["onay_ozeti"] = "ozet1"
+        fixture = fx.oge4()
+        oge["onay"] = {**fixture["onay"], "medya_sha256": d, "video_sha256": d}
+        adlar = {r: km.uzak_ad("x", r, d) for r in ko.DOSYA_ROLLERI}
+        oge["yayinda"] = {**fixture["yayinda"], **adlar, "medya_sha256": d, "video_sha256": d,
+                           "dosyalar": {a: d for a in adlar.values()}}
+        return fx.onay_muhurle(oge)
+
 
 class HatKarar(_Hat):
+    def test_kelime_kaniti_sessizligi_gecirir_kesilen_sozu_reddeder(self):
+        import yayin_klip as yk
+        words = [{"bas": 110.0, "bit": 110.53, "metin": "Sonuç"},
+                 {"bas": 111.87, "bit": 112.3, "metin": " Kongo"},
+                 {"bas": 112.4, "bit": 113.0, "metin": " çıktı"}]
+        setup = "Türkiye doğsun diye dua ettim"
+        p = self.o["paket"] = {
+            "klip_baslangic_sn": 100.0, "klip_bitis_sn": 130.0,
+            "dokum_cumleleri": [{"bas": 100.0, "bit": 102.0, "metin": setup},
+                                {"bas": 110.0, "bit": 113.0, "metin": "Sonuç Kongo çıktı"}],
+            "dokum_kelimeleri": words,
+            "video": {"kurgu": {"korunan_araliklar": [[0, 10.8], [11.6, 30]]}}}
+        quotes = {"alinti": "Sonuç Kongo çıktı", "kurulum_alintisi": setup}
+        self.yanit["inceleme"] = {**INCELEME, **quotes, "espri_sn": 10.2, "kurulum_sn": 0.5}
+        self.yanit["astra"] = {**IKINCI, **quotes, "espri_sn": 110.2, "kurulum_sn": 100.5}
+        kalite = self.olumlu()
+        self.assertEqual(kalite["juri"]["paket"]["dokum_kelimeleri"], words)
+        self.assertTrue(ko.yayin_gecerli(self.yayin_kaydi(kalite), B_AYAR, T0).gecerli)
+        neon = kalite["juri"]["koltuklar"]["neon"]
+
+        def final():
+            return yk._son_dosya_dogrula({**p, "neon_inceleme": {"juri_oyu": neon}},
+                                         100, 30, {"juri_min_puan": 4}, 29.2)
+
+        self.assertTrue(final()["onay"])
+        # Only the word evidence changes. Cached approval must not hide a lost or unproven word.
+        cut = {**words[1], "bas": 110.9, "bit": 111.5}
+        for i, timing in enumerate(([words[0], cut, words[2]], [words[0], words[2]], None, 1), 1):
+            with self.subTest(timing=timing):
+                p["dokum_kelimeleri"] = timing
+                r = self.hat(T0 + 60 * i)
+                self.assertEqual((r.durum, r.neden), (bs.Durum.KALICI, "alinti_kurguda_kesildi"))
+                self.assertEqual(final()["neden"], "alinti_kurguda_kesildi")
+
     def test_olumlu_karar_okuyucunun_kanit_denetimlerinden_gecer(self):
         kalite = self.olumlu()
         d = _sha(self.mp4.read_bytes())
@@ -277,6 +323,35 @@ class KoltukTablosu(_Hat):
                 tekrar = self.hat(T0 + 60)
                 self.assertIs(tekrar.durum, bs.Durum.TAMAM, tekrar.neden)
                 self.assertEqual(tekrar.deger["juri"]["koltuklar"]["astra"]["gorsel_olaylar"][0]["sn"], 25.0)
+
+    def test_eski_gorsel_oy_astra_ve_koprude_tek_kez_kaynaga_cevrilir(self):
+        self.o["paket"] = {"klip_baslangic_sn": 100.0, "klip_bitis_sn": 140.0, "dokum_cumleleri": [],
+                           "video": {"kurgu": {"korunan_araliklar": [[0, 10], [22, 40]]}}}
+        event = {"alinti": "", "kurulum_alintisi": "", "gorsel_komedi": True,
+                 "gorsel_olaylar": [{"sn": 13.0, "olay": "Bomba geri sekiyor"}]}
+        self.yanit["inceleme"] = {**INCELEME, **event}
+        second = {**IKINCI, **event, "espri_sn": 125.0}
+        for route, settings in (("astra", f.AYAR), ("kopru", ASTRA_YOK)):
+            with self.subTest(route):
+                self.o["id"] = "eski-" + route
+                # Generate an authentic completed pre-migration stage, including its original digest.
+                with mock.patch.object(kbh, "_ikinci_koltuk_saatle", lambda vote, paket: dict(vote)):
+                    self.kos(second, second, settings)
+                calls = list(self.cagrilar)
+                cached = kbh._depo_oku(self.ort(), self.o["id"])["juri_astra"]["sonuc"]
+                self.assertNotIn("gorsel_saat", cached)
+                self.assertEqual(cached["gorsel_olaylar"][0]["sn"], 13.0)
+                self.assertEqual(bool(cached.get("kopru")), route == "kopru")
+                for n, dry in enumerate((True, False), 1):
+                    result = self.hat(T0 + 60 * n, kuru=dry)
+                    self.assertIs(result.durum, bs.Durum.TAMAM, result.neden)
+                    seats = result.deger["juri"]["koltuklar"]
+                    self.assertEqual(seats["neon"]["gorsel_olaylar"][0]["sn"], 25.0)
+                    self.assertEqual(seats["astra"]["gorsel_olaylar"][0]["sn"], 25.0)
+                    self.assertEqual(seats["astra"]["gorsel_saat"], "kaynak")
+                    self.assertEqual((seats["astra"]["espri_sn"], seats["astra"]["kurulum_sn"]), (125, 101))
+                    self.assertEqual(self.cagrilar, calls)
+                    self.assertTrue(ko.yayin_gecerli(self.yayin_kaydi(result.deger), B_AYAR, T0).gecerli)
 
     def test_ikinci_koltuk_saatle_yinelenebilir_ve_soz_saatini_bozmaz(self):
         """P1-3: mapping second-seat visual timestamps is idempotent, preserves source speech clocks, and rejects OOB."""
