@@ -7,6 +7,31 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
 import buyuk_model as bm
 
 
+@pytest.mark.parametrize('tree_kill_unavailable', [False, True])
+def test_acp_inherited_stdout_cannot_extend_timeout(tmp_path, monkeypatch, tree_kill_unavailable):
+    """A grandchild owns the read pipe even after its parent has been killed.
+
+    The second case also requires bounded cleanup when Windows tree cleanup fails.
+    All children are local Python sleepers, never model processes.
+    """
+    import subprocess
+    import time
+    import bm_antigravity as ag
+    if tree_kill_unavailable:
+        def no_tree_kill(*args, **kwargs):
+            raise OSError('taskkill unavailable')
+        monkeypatch.setattr(ag.subprocess, 'run', no_tree_kill)
+    child = (
+        "import subprocess, sys, time; "
+        "subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(4)']); "
+        "time.sleep(30)"
+    )
+    start = time.monotonic()
+    with pytest.raises(subprocess.TimeoutExpired):
+        ag._oturum([sys.executable, '-c', child], tmp_path, [{'type': 'text', 'text': 'hi'}], 0.4)
+    assert time.monotonic() - start < 1.5
+
+
 def test_komixi_billing_falls_over_same_family_and_restores_api(tmp_path, monkeypatch):
     monkeypatch.setenv('KOTA_DURUMU_YOLU', str(tmp_path/'board.json'))
     monkeypatch.setattr(bm, 'kota_py_yolu', lambda: None)
@@ -87,7 +112,7 @@ def test_acp_denies_tools_and_collects_only_final_message(tmp_path,monkeypatch):
     ]
     class Process:
       stdin=io.StringIO();stdout=io.StringIO('\n'.join(json.dumps(x) for x in events)+'\n')
-      def terminate(self):pass
+      def kill(self):pass
       def wait(self,timeout):return 0
     process=Process()
     monkeypatch.setattr(ag.subprocess,'Popen',lambda *a,**kw:process)
@@ -106,7 +131,7 @@ def test_acp_tool_attempt_fails_closed(tmp_path,monkeypatch,kind):
             {'method':'session/update','params':{'update':{'sessionUpdate':kind}}}]
     class Process:
       stdin=io.StringIO();stdout=io.StringIO('\n'.join(json.dumps(x) for x in events)+'\n')
-      def terminate(self):pass
+      def kill(self):pass
       def wait(self,timeout):return 0
     monkeypatch.setattr(ag.subprocess,'Popen',lambda *a,**kw:Process())
     with pytest.raises(bm.BuyukModelHatasi,match='araç'):
@@ -272,6 +297,49 @@ def test_v4_402_transfer_is_single_use(v4):
     assert v4.sayac() == 1
     assert v4.harcanan() == 1
     assert not v4.g.ic.al('neon')    # the receipt is spent; no further dispatch under this claim
+
+
+@pytest.mark.parametrize('failure', ['pre_send', 'budget_denied'])
+def test_v4_transferred_receipt_is_not_refunded_by_subscription_local_failure(v4, failure):
+    """The subscription may return its own budget, never the already-sent API request's receipt."""
+    calls = []
+
+    def runner(**kw):
+        calls.append(kw['saglayici'])
+        if kw['saglayici'] == 'gemini':
+            raise bm.BuyukModelHatasi('HTTP 402: Your prepayment credits are depleted')
+        raise bm._GonderimOncesiHata('subscription executable unavailable')
+
+    with pytest.raises(bm.BuyukModelHatasi):
+        bm.cagir('komixi_klip_incele', 'x', sema=_OK_SEMA, veri_dizin=v4.vd, simdi=_T0,
+                 calistirici=runner, onbellek=False, retry_bekle_sn=0, yedek_izin=False,
+                 tek_gonderim=True, gonderim=v4.g,
+                 ayar={'antigravity_gunluk_tavan': 0} if failure == 'budget_denied' else None)
+    assert calls == (['gemini'] if failure == 'budget_denied' else ['gemini', 'antigravity'])
+    assert v4.harcanan() == 0
+    assert v4.sayac() == 1  # API did leave the machine; the claim cannot become an uncounted wait
+    assert v4.g.geri_verilen == []
+    assert not v4.g.ic.al('neon')
+
+
+def test_v4_transferred_receipt_cannot_be_reused_for_schema_retry(v4):
+    """Even callers permitting JSON retries cannot dispatch twice using the single transferred receipt."""
+    calls = []
+
+    def runner(**kw):
+        calls.append(kw['saglayici'])
+        if kw['saglayici'] == 'gemini':
+            raise bm.BuyukModelHatasi('HTTP 402: Your prepayment credits are depleted')
+        return '{"ok":"not a boolean"}', {}
+
+    with pytest.raises(bm.BuyukModelHatasi):
+        bm.cagir('komixi_klip_incele', 'x', sema=_OK_SEMA, veri_dizin=v4.vd, simdi=_T0,
+                 calistirici=runner, onbellek=False, retry_bekle_sn=0, yedek_izin=False,
+                 tek_gonderim=False, gonderim=v4.g)
+    assert calls == ['gemini', 'antigravity']
+    assert v4.sayac() == 1
+    assert v4.harcanan() == 1
+    assert not v4.g.ic.al('neon')
 
 
 def test_v4_402_without_subscription_seat_keeps_receipt_refunds_budget(v4):
@@ -504,6 +572,23 @@ def test_local_preparation_failures_refund_budget_and_dispatch(v4, monkeypatch, 
     with pytest.raises(bm.BuyukModelYerelHata):
         bm.cagir('komixi_klip_incele', 'x', medya=medya, gorseller=gorseller, sema=_OK_SEMA, veri_dizin=v4.vd,
                  simdi=_T0 + 1, onbellek=False, retry_bekle_sn=0, yedek_izin=False, tek_gonderim=True, gonderim=v4.g)
+    assert v4.harcanan() == 0
+    assert v4.sayac() == 0
+    assert v4.g.geri_verilen == [('neon', True, True)]
+
+
+def test_popen_bad_executable_refunds_budget_and_dispatch(v4, monkeypatch):
+    """WinError 193 is a spawn failure: no child/request exists to consume either reservation."""
+    import bm_antigravity as ag
+    _subscription_only(v4, monkeypatch)
+
+    def bad_executable(*args, **kwargs):
+        raise OSError(193, '%1 is not a valid Win32 application')
+
+    monkeypatch.setattr(ag.subprocess, 'Popen', bad_executable)
+    with pytest.raises(bm.BuyukModelYerelHata):
+        bm.cagir('komixi_klip_incele', 'x', sema=_OK_SEMA, veri_dizin=v4.vd, simdi=_T0 + 1,
+                 onbellek=False, retry_bekle_sn=0, yedek_izin=False, tek_gonderim=True, gonderim=v4.g)
     assert v4.harcanan() == 0
     assert v4.sayac() == 0
     assert v4.g.geri_verilen == [('neon', True, True)]

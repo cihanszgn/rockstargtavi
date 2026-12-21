@@ -95,7 +95,7 @@ def _oturum(cmd, cwd, content, timeout, *, dikis=None, kaynaklar=()):
         process = subprocess.Popen(cmd, cwd=str(cwd), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                    stderr=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace",
                                    creationflags=bm.CREATE_NO_WINDOW)
-    except (FileNotFoundError, PermissionError) as e:
+    except OSError as e:
         raise bm._GonderimOncesiHata("Antigravity CLI başlatılamadı") from e
     events = queue.Queue()
     def read():
@@ -134,7 +134,8 @@ def _oturum(cmd, cwd, content, timeout, *, dikis=None, kaynaklar=()):
         writer.start()
         writer.join(max(0.0, deadline - time.monotonic()))
         if writer.is_alive():
-            process.kill()
+            # Cleanup owns the kill: on Windows the parent must still exist for taskkill /T
+            # to discover grandchildren holding stdin/stdout open.
             raise subprocess.TimeoutExpired("Antigravity ACP", timeout)
         if failure:
             raise bm.BuyukModelCliHatasi("Antigravity ACP girdisi yazılamadı") from failure[0]
@@ -199,20 +200,32 @@ def _oturum(cmd, cwd, content, timeout, *, dikis=None, kaynaklar=()):
         return "".join(messages), {"transport": "antigravity-acp", "model_id": "gemini-4-neon-low",
                                    "usage": result.get("usage", {})}
     finally:
-        try:
-            process.terminate()
-            process.wait(timeout=5)
-        except (OSError, subprocess.TimeoutExpired):
+        cleanup_deadline = time.monotonic() + 0.8
+        def remaining():
+            return max(0.0, cleanup_deadline - time.monotonic())
+
+        # Kill the tree while its parent still exists. ACP helpers can inherit the pipes;
+        # terminating only agy leaves both a leaked helper and a blocked reader behind.
+        if os.name == "nt" and getattr(process, "pid", None) is not None:
             try:
-                process.kill()
-                process.wait(timeout=5)
+                subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"],
+                               stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                               timeout=min(0.4, remaining()), creationflags=bm.CREATE_NO_WINDOW)
             except (OSError, subprocess.TimeoutExpired):
-                pass
-        reader.join(timeout=1)
+                pass  # best effort: local process cleanup and pipe abandonment remain bounded
+        try:
+            process.kill()
+            process.wait(timeout=min(0.1, remaining()))
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+        reader.join(timeout=min(0.1, remaining()))
         for writer in writers:
-            writer.join(timeout=1)
-        # Closing stdin under a still-blocked writer would wait on the same buffer lock; leave it to the GC then.
-        streams = [process.stdout] if any(w.is_alive() for w in writers) else [process.stdin, process.stdout]
+            writer.join(timeout=remaining())
+        # Never close a buffered pipe under its live worker: close waits for that worker's
+        # buffer lock, potentially forever if a surviving grandchild keeps the handle open.
+        streams = [] if reader.is_alive() else [process.stdout]
+        if not any(w.is_alive() for w in writers):
+            streams.append(process.stdin)
         for stream in streams:
             try:
                 stream.close()

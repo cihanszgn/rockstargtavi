@@ -97,6 +97,42 @@ def sonlu(v):
     return type(v) in (float, int) and math.isfinite(v)
 
 
+def _cumle_kurguda_korundu(s, bas, araliklar):
+    """A matched ASR sentence must retain >=95% of its duration AND lose <=50 ms.
+
+    This permits only tiny ASR/edit boundary rounding, not removal of quoted speech.
+    Check each contributing sentence, not only the vote timestamp (which has a 0.5 s ASR tolerance).
+    Union the kept ranges so overlapping ranges cannot double-count retained evidence.
+    """
+    from klip_kurgu import zaman_cevir
+    a, b = s['bas'] - bas, s['bit'] - bas
+    if b <= a:
+        return zaman_cevir(a, araliklar) is not None
+    kalan, cursor = 0.0, a
+    for x, y in sorted(araliklar):
+        start, end = max(cursor, x), min(b, y)
+        if end > start:
+            kalan += end - start
+            cursor = end
+    return b - a - kalan <= min(0.05, (b - a) * 0.05) + 1e-7
+
+
+def _alinti_skoru(q, t, kesit):
+    yakin = [s for s in kesit if s['bas']-.5 <= t <= s['bit']+.5]
+    skor = benzerlik(q, ' '.join(s['metin'] for s in yakin))
+    if skor < 1.0:
+        # Seek the strongest multi-sentence match even if a near sentence already clears .85:
+        # otherwise a missing final word can hide behind that same fuzzy partial match after editing.
+        # Multi-sentence quotes must START at the reported time, as in the original validator.
+        ilk = next(iter(yakin), None)
+        devam = norm(' '.join(s['metin'] for s in kesit if s['bas'] >= ilk['bas'])).split() if ilk else []
+        n = len(norm(q).split())
+        for boy in range(max(1, n - 2), n + 3):
+            if boy <= len(devam):
+                skor = max(skor, difflib.SequenceMatcher(None, norm(q), ' '.join(devam[:boy])).ratio())
+    return skor
+
+
 def oy_dogrula(oy, cumleler, bas, bit, esik=VARSAYILAN_ESIK, *, araliklar=None):
     """Alıntı sadece tüm dökümde değil, bildirilen saniyedeki cümlede de bulunmalı. `esik`: tek oyun onay eşiği."""
     sonuc = dict(oy) if isinstance(oy, dict) else {}
@@ -108,21 +144,18 @@ def oy_dogrula(oy, cumleler, bas, bit, esik=VARSAYILAN_ESIK, *, araliklar=None):
         if not sonlu(t) or not bas <= t < bit or not isinstance(q, str):
             neden = neden or 'zaman_kesit_disinda'
             continue
-        # ASR cümleleri arasındaki en çok 0.5 sn boşluğa tolerans.
-        bolum = ' '.join(s['metin'] for s in cumleler
-                         if s['bas'] >= bas and s['bit'] <= bit and s['bas']-.5 <= t <= s['bit']+.5)
-        skor = benzerlik(q, bolum)
-        if skor < .85:
-            # Model alıntıyı t anındaki cümleden başlatıp birkaç cümle sürdürebilir (Nemotron böyle yazar);
-            # tek cümleyle kıyas birebir alıntıyı 0 sayıyordu. Alıntı yine t anındaki cümleden BAŞLAMAK zorunda.
-            kesit = [s for s in cumleler if s['bas'] >= bas and s['bit'] <= bit]
-            ilk = next((s for s in kesit if s['bas']-.5 <= t <= s['bit']+.5), None)
-            # t anında konuşma yoksa devam da yok: sonraki cümleden alıntı yanlış saniyeyle onaylanmasın.
-            devam = norm(' '.join(s['metin'] for s in kesit if s['bas'] >= ilk['bas'])).split() if ilk else []
-            n = len(norm(q).split())
-            for boy in range(max(1, n - 2), n + 3):
-                if boy <= len(devam):
-                    skor = max(skor, difflib.SequenceMatcher(None, norm(q), ' '.join(devam[:boy])).ratio())
+        if araliklar:
+            from klip_kurgu import zaman_cevir
+            if zaman_cevir(t - bas, araliklar) is None:
+                neden = neden or f'{zaman.removesuffix("_sn")}_kurguda_kesildi'
+        kesit = [s for s in cumleler if s['bas'] >= bas and s['bit'] <= bit]
+        skor = _alinti_skoru(q, t, kesit)
+        if araliklar and skor >= .85:
+            korunan = [s for s in kesit if _cumle_kurguda_korundu(s, bas, araliklar)]
+            # Re-match only surviving sentences. Do not silently downgrade an exact raw quote
+            # to a fuzzy partial quote after the edit: the original strength of evidence must survive.
+            if _alinti_skoru(q, t, korunan) + 1e-9 < skor:
+                neden = neden or f'{al}_kurguda_kesildi'
         sonuc[al + '_eslesme'] = round(skor, 4)
         if skor < .85:
             neden = neden or 'alinti_dokumde_yok'
@@ -160,13 +193,15 @@ def sonuc_uret(oylar, paket, esik=None):
     esik = VARSAYILAN_ESIK if esik is None else esik
     bas, bit = paket['klip_baslangic_sn'], paket['klip_bitis_sn']
     cumleler = paket.get('dokum_cumleleri') or []
+    from klip_oyun import _kurgu_araliklari
+    araliklar = _kurgu_araliklari(paket)
     denetimler, aileler, gecerli_oylar = [], set(), []
     for oy in oylar:
         f = aile((oy or {}).get('model'))
         if isinstance(oy, dict) and oy.get('hata') and 'puan' not in oy:
             denetimler.append({**oy, 'aile': f, 'kanitli': False, 'onay': False, 'neden': 'cagri_hatasi'})
             continue
-        k = oy_dogrula(oy, cumleler, bas, bit, esik)
+        k = oy_dogrula(oy, cumleler, bas, bit, esik, araliklar=araliklar)
         if not f:
             k.update(kanitli=False, onay=False, neden='bagimsiz_aile_degil')
         elif f in aileler:
@@ -424,13 +459,18 @@ def _olay_yakininda_konusma_var(olay_abs: float, cumleler: list, pencere_sn: flo
     return False
 
 
-def _gecerli_gorsel_olay_var(olaylar, bas: float, sure: float, cumleler: list, pencere_sn: float = 2.0) -> bool:
+def _gecerli_gorsel_olay_var(olaylar, bas: float, sure: float, cumleler: list, pencere_sn: float = 2.0,
+                           *, araliklar=None) -> bool:
     """Yalnız klip aralığında, boş olmayan VE +-2 sn içinde konuşma bulunmayan görsel olay geçerlidir."""
     for x in olaylar or []:
         if not isinstance(x, dict):
             continue
         if not (sonlu(x.get('sn')) and 0 <= float(x['sn']) <= sure + 0.5):
             continue
+        if araliklar:
+            from klip_kurgu import zaman_cevir
+            if zaman_cevir(float(x['sn']), araliklar) is None:
+                continue
         if not str(x.get('olay') or '').strip():
             continue
         if not _olay_yakininda_konusma_var(bas + float(x['sn']), cumleler, pencere_sn):
@@ -451,17 +491,18 @@ def _neon_oy_dogrula(oy, paket, esik):
     sonuc = dict(oy) if isinstance(oy, dict) else {}
     puan = sonuc.get('puan')
     puan_gecerli = sonlu(puan) and 0 <= float(puan) <= 10
+    from klip_oyun import _kurgu_araliklari
+    araliklar = _kurgu_araliklari(paket)
 
     if cumleler:
-        from klip_oyun import _kurgu_araliklari
-        k = oy_dogrula(sonuc, cumleler, bas, bit, esik, araliklar=_kurgu_araliklari(paket))
+        k = oy_dogrula(sonuc, cumleler, bas, bit, esik, araliklar=araliklar)
         if k['kanitli']:
             k['kanit_turu'] = 'soz'
             return k
         # Görsel komedi yolu: yalnız olayın +-2 sn çevresinde konuşma YOKSA kabul edilir.
         if sonuc.get('gorsel_komedi') and puan_gecerli:
             olaylar = sonuc.get('gorsel_olaylar') or []
-            if _gecerli_gorsel_olay_var(olaylar, bas, sure, cumleler, 2.0):
+            if _gecerli_gorsel_olay_var(olaylar, bas, sure, cumleler, 2.0, araliklar=araliklar):
                 k['kanitli'] = True
                 k['onay'] = float(puan) >= esik
                 k['neden'] = 'kanitli_gorsel' if k['onay'] else 'komedi_puani_dusuk'
@@ -473,7 +514,7 @@ def _neon_oy_dogrula(oy, paket, esik):
     # Döküm tamamen boşsa yalnız geçerli görsel komedi kanıtı kabul edilir.
     if sonuc.get('gorsel_komedi'):
         olaylar = sonuc.get('gorsel_olaylar') or []
-        gecerli_olay = _gecerli_gorsel_olay_var(olaylar, bas, sure, [], 2.0)
+        gecerli_olay = _gecerli_gorsel_olay_var(olaylar, bas, sure, [], 2.0, araliklar=araliklar)
         neden = '' if (puan_gecerli and gecerli_olay) else 'gorsel_kanit_yok'
         sonuc['kanitli'] = not neden
         sonuc['onay'] = not neden and float(puan) >= esik

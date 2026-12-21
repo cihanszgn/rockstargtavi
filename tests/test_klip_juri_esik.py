@@ -28,6 +28,129 @@ def oy(model, puan):
             'kurulum_alintisi': 'Türkiye doğsun diye dua ettim', 'kurulum_sn': 100}
 
 
+@pytest.mark.parametrize('validator', ['vote', 'legacy_jury'])
+def test_cut_punchline_timestamp_invalidates_raw_vote(validator):
+    p = paket()
+    ranges = [[0, 9.5], [10.5, 30]]
+    if validator == 'legacy_jury':
+        p['video'] = {'kurgu': {'korunan_araliklar': ranges}}
+        r = kj.sonuc_uret([oy('nvidia/nemotron', 8), oy('opencode/deepseek-v4.1-flash-free', 8)], p)
+        assert r['onay'] is False, r
+        assert all(v['kanitli'] is False for v in r['oylar']), r
+        return
+    r = kj.oy_dogrula(oy('gemini-4-neon', 8), p['dokum_cumleleri'], 100, 130, araliklar=ranges)
+    assert r['kanitli'] is False, r
+    assert r['onay'] is False
+
+
+@pytest.mark.parametrize('validator', ['vote', 'jury', 'final'])
+@pytest.mark.parametrize('ranges,expected', [
+    ([[0, 30]], True),
+    ([[0, 9.8], [13, 30]], False),       # timestamp at 9.7 survives, its quoted sentence does not
+    ([[0, 10.5], [11.5, 30]], False),    # a substantial part of the sentence was removed
+    ([[0, 11.98], [12.02, 30]], True),   # 20 ms ASR/edit rounding at the end is harmless
+    ([[0, 11.94], [12.02, 30]], False),  # more than 50 ms lost, even if >95% remains
+])
+def test_quoted_sentence_must_survive_even_when_timestamp_is_kept(validator, ranges, expected):
+    import yayin_klip as yk
+    p = paket()
+    raw = {**oy('gemini-4-neon', 8), 'espri_sn': 109.7}
+    kurgu = {'korunan_araliklar': ranges}
+    p['video'] = {'kurgu': kurgu}
+    if validator == 'vote':
+        r = kj.oy_dogrula(raw, p['dokum_cumleleri'], 100, 130, araliklar=ranges)
+    elif validator == 'jury':
+        r = kj._neon_oy_dogrula(raw, p, 4)
+    else:
+        p['neon_inceleme'] = {'juri_oyu': raw}
+        r = yk._son_dosya_dogrula(p, 100, 30, {'juri_min_puan': 4}, sum(b-a for a, b in ranges), kurgu)
+    assert r['kanitli'] is expected, r
+    assert r['onay'] is expected, r
+
+
+@pytest.mark.parametrize('speech', [False, True])
+@pytest.mark.parametrize('event_time,expected', [(20.0, False), (30.0, True)])
+def test_visual_event_must_survive_the_edit(speech, event_time, expected):
+    p = paket()
+    p['klip_bitis_sn'] = 140
+    p['dokum_cumleleri'] = p['dokum_cumleleri'][:1] if speech else []
+    p['video'] = {'kurgu': {'korunan_araliklar': [[0, 15], [28, 40]]}}
+    raw = {'puan': 8, 'gorsel_komedi': True, 'gorsel_olaylar': [{'sn': event_time, 'olay': 'Bomba geri sekiyor'}]}
+    r = kj._neon_oy_dogrula(raw, p, 4)
+    assert r['kanitli'] is expected, r
+    assert r['onay'] is expected, r
+
+
+def test_final_validator_measures_setup_on_edited_clock():
+    import yayin_klip as yk
+    p = paket()
+    p['dokum_cumleleri'][0].update(bas=104, bit=106)
+    raw = {**oy('gemini-4-neon', 8), 'kurulum_sn': 104}
+    p['neon_inceleme'] = {'juri_oyu': raw}
+    kurgu = {'korunan_araliklar': [[1.5, 30]]}
+    r = yk._son_dosya_dogrula(p, 100, 30, {'juri_min_puan': 4}, 28.5, kurgu)
+    assert r['onay'] is True, r
+    assert r['eslenen']['kurulum_dosya_sn'] == 2.5
+
+
+def test_final_validator_uses_package_edit_when_no_override_is_supplied():
+    import yayin_klip as yk
+    p = paket()
+    p['neon_inceleme'] = {'juri_oyu': oy('gemini-4-neon', 8)}
+    p['video'] = {'kurgu': {'korunan_araliklar': [[0, 9.5], [10.5, 30]]}}
+    r = yk._son_dosya_dogrula(p, 100, 30, {'juri_min_puan': 4}, 29)
+    assert r['onay'] is False, r
+    assert r['neden'] == 'espri_kurguda_kesildi', r
+
+
+@pytest.mark.parametrize('case,expected', [
+    ('kept', True), ('punchline', False), ('sentence', False), ('visual', False),
+])
+def test_publication_reader_revalidates_cut_evidence_in_signed_record(case, expected):
+    import klip_kanit_oku as ko
+    import v4_fikstur as fx
+    o = fx.oge4()
+    k = o['kalite']
+    p = k['juri']['paket']
+    ranges = [[0, 40]]
+    if case == 'punchline':
+        ranges = [[0, 20], [22, 40]]
+    elif case == 'sentence':
+        ranges = [[0, 19.8], [24, 40]]
+        p['dokum_cumleleri'][1]['bit'] = 123
+        for vote in k['juri']['koltuklar'].values():
+            vote['espri_sn'] = 119.7
+    elif case == 'visual':
+        ranges = [[0, 15], [28, 40]]
+        p['dokum_cumleleri'] = []
+        for vote in k['juri']['koltuklar'].values():
+            vote.update(gorsel_komedi=True, gorsel_olaylar=[{'sn': 20, 'olay': 'Bomba geri sekiyor'}])
+    p['video'] = {'kurgu': {'korunan_araliklar': ranges}}
+    # Re-sign independently: the rejection must be missing jury evidence, not a stale hash.
+    for stage in k['asamalar']:
+        if stage['asama'].startswith('juri_'):
+            stage['girdi']['metin_ozeti'] = fx.ozet(p)
+            stage['anahtar'] = fx.anahtar(stage['asama'], stage['girdi'])
+    fx.kalite_muhurle(k)
+    fx.onay_muhurle(o)
+    r = ko.yayin_gecerli(o, {'buyuk_model': {'komixi_etkin': True}}, fx.SIMDI)
+    assert r.gecerli is expected, r
+    assert r.neden == ('' if expected else 'juri'), r
+
+
+def test_multisentence_quote_cannot_downgrade_to_fuzzy_partial_after_edit():
+    p = paket()
+    p['dokum_cumleleri'][1:] = [
+        {'bas': 110, 'bit': 112, 'metin': 'Sonuç Kongo çıktı arkadaşlar buna ben de inanamadım'},
+        {'bas': 113, 'bit': 114, 'metin': 'gerçekten'},
+    ]
+    raw = {**oy('gemini-4-neon', 8), 'alinti': 'Sonuç Kongo çıktı arkadaşlar buna ben de inanamadım gerçekten'}
+    intact = kj.oy_dogrula(raw, p['dokum_cumleleri'], 100, 130)
+    assert intact['onay'] is True
+    cut = kj.oy_dogrula(raw, p['dokum_cumleleri'], 100, 130, araliklar=[[0, 12.5], [14.5, 30]])
+    assert cut['onay'] is False, cut
+
+
 PANEL = [{'ad': 'nvidia/nvidia/nemotron-3-ultra-550b-a55b', 'tur': 'nvidia'},
          {'ad': 'nvidia/moonshotai/kimi-k3.1-pro', 'tur': 'nvidia'},
          {'ad': 'opencode/deepseek-v4.1-flash-free', 'tur': 'opencode'},

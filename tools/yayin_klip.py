@@ -2270,14 +2270,19 @@ def _son_dosya_dogrula(klip: dict, bas: float, sure: float, ayar: dict | None,
     import klip_juri as _kj
     inc = klip.get('neon_inceleme') if isinstance(klip.get('neon_inceleme'), dict) else {}
     son_oy = inc.get('juri_oyu') if isinstance(inc.get('juri_oyu'), dict) else {}
-    son_dog = _kj._neon_oy_dogrula(
-        son_oy,
-        {**klip, 'klip_baslangic_sn': round(bas, 3), 'klip_bitis_sn': round(bas + sure, 3)},
-        _kj.esik_oku(ayar),
-    )
+    if kurgu is None:
+        kurgu = (klip.get('video') or {}).get('kurgu')
+    araliklar = (kurgu or {}).get('korunan_araliklar') or None
+    paket = {**klip, 'klip_baslangic_sn': round(bas, 3), 'klip_bitis_sn': round(bas + sure, 3),
+             'video': {**(klip.get('video') or {}), 'kurgu': None}}
+    # Keep raw validation only for detailed mapped-time diagnostics. Acceptance always uses the
+    # shared edited-clock validator, including when cutting the start moves a late setup inside 3 s.
+    ham_dog = _kj._neon_oy_dogrula(son_oy, paket, _kj.esik_oku(ayar))
+    son_dog = (_kj._neon_oy_dogrula(son_oy, {**paket, 'video': {**paket['video'], 'kurgu': kurgu}},
+                                  _kj.esik_oku(ayar)) if araliklar else ham_dog)
     kanitli = bool(son_dog.get('kanitli'))
     neden = son_dog.get('neden')
-    araliklar = (kurgu or {}).get('korunan_araliklar') or None
+    esleme_dog = son_dog if kanitli else ham_dog
     dsure = float(dosya_sure_sn) if _kj.sonlu(dosya_sure_sn) else float(sure)
     tol = 0.05
     # Heyet-1 F11: the vote is validated on the 3-decimal range above, the cut start can carry 4 decimals
@@ -2291,8 +2296,8 @@ def _son_dosya_dogrula(klip: dict, bas: float, sure: float, ayar: dict | None,
         return klip_kurgu.zaman_cevir(goreli, araliklar) if araliklar else goreli
 
     eslenen: dict = {}
-    if kanitli:
-        if son_dog.get('kanit_turu') == 'gorsel':
+    if esleme_dog.get('kanitli'):
+        if esleme_dog.get('kanit_turu') == 'gorsel':
             # Heyet-1 F10: only events the validator itself accepts as visual evidence count here (inside the
             # range, described, no speech within +-2 s) - the same filter as the speech branch gets from oy_dogrula.
             cumleler = klip.get('dokum_cumleleri') or []
@@ -2304,8 +2309,8 @@ def _son_dosya_dogrula(klip: dict, bas: float, sure: float, ayar: dict | None,
                 kanitli, neden = False, 'gorsel_olay_dosyada_yok'
         else:
             def _mutlak(ad: str):
-                if _kj.sonlu(son_dog.get(f'{ad}_sn')):
-                    return float(son_dog[f'{ad}_sn'])
+                if _kj.sonlu(esleme_dog.get(f'{ad}_sn')):
+                    return float(esleme_dog[f'{ad}_sn'])
                 if _kj.sonlu(son_oy.get(f'{ad}_goreli_sn')):
                     return bas_r + float(son_oy[f'{ad}_goreli_sn'])
                 return None

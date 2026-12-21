@@ -943,6 +943,15 @@ class HamVeSonDosya(_Uretim):
         self.assertEqual(self.cagrilar, ["gemini", "codex"])
         self.assertEqual(self.inceleme_ozeti(kalite), _sha(self.ham.read_bytes()))
 
+    def test_raw_review_cannot_approve_cut_punchline(self):
+        self.incele()
+        self.bagla()
+        self.o['paket']['video'] = {'kurgu': {'korunan_araliklar': [[0, 20], [22, 40]], 'cikarilan_sn': 2.0}}
+        s = self.hat()
+        self.assertIs(s.durum, bs.Durum.KALICI, s)
+        self.assertEqual(s.neden, 'espri_kurguda_kesildi')
+        self.assertEqual(self.cagrilar, ['gemini'])  # lost first-seat evidence cannot trigger a second-seat send
+
     def test_kenarsiz_ya_da_kanitsiz_ham_inceleme_son_dosyada_yinelenir(self):         # T-M9-raw (ret satırları)
         for ad, yerlestir in (("kenar yok", lambda: self.mp4.write_bytes(self.SON)),
                               ("kanıtsız kenar", lambda: self.bagla(kanitli=False)),
