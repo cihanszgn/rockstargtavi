@@ -20,6 +20,72 @@ KOK = pathlib.Path(__file__).resolve().parents[1]
 # Test modülleri bu dosyadan sonra içe aktarıldığı için modül sabitleri (klip_stil.STILLER/ONBELLEK) bu yolları alır.
 _YALITIM = pathlib.Path(tempfile.mkdtemp(prefix="rgt-test-"))
 atexit.register(shutil.rmtree, _YALITIM, True)
+
+# GitHub transport guard (active from conftest import / collection through pytest_sessionfinish until pytest_unconfigure):
+# Layer 1: rewrite every GitHub URL prefix expressible by git's insteadOf/pushInsteadOf to a nonexistent local path.
+# Layer 2: GIT_ALLOW_PROTOCOL=file blocks ALL non-file Git transports (including userinfo, mixed case, custom ports),
+#          while keeping local bare paths and file:// test remotes working.
+# Layer 3: invalidate GH_TOKEN/GITHUB_TOKEN and disable interactive Git prompts.
+# Honest limit: this protects git/gh subprocesses inheriting os.environ (plus panel.yazici/panel.repo which forward
+# these variables); it is not an OS-level network sandbox for arbitrary HTTP clients or env-wiping subprocesses.
+_GITHUB_ONEKLERI = (
+    "https://github.com/",
+    "http://github.com/",
+    "https://www.github.com/",
+    "http://www.github.com/",
+    "https://github.com:443/",
+    "http://github.com:80/",
+    "git@github.com:",
+    "git@ssh.github.com:",
+    "git@www.github.com:",
+    "ssh://git@github.com/",
+    "ssh://github.com/",
+    "ssh://git@ssh.github.com/",
+    "ssh://git@ssh.github.com:443/",
+    "ssh://ssh.github.com/",
+    "ssh://ssh.github.com:443/",
+    "git://github.com/",
+    "git://www.github.com/",
+)
+_YOK = object()
+_GITHUB_KORUMA_ESKI: dict[str, object] | None = None
+
+
+def _github_korumasini_kur() -> None:
+    global _GITHUB_KORUMA_ESKI
+    dead = (_YALITIM / "no-github").as_posix() + "/"
+    pairs = [(kind, prefix) for kind in ("insteadOf", "pushInsteadOf") for prefix in _GITHUB_ONEKLERI]
+    hedef: dict[str, str] = {
+        "GIT_CONFIG_COUNT": str(len(pairs)),
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_TERMINAL_PROMPT": "0",
+        "GH_TOKEN": "invalid-test-token",
+        "GITHUB_TOKEN": "invalid-test-token",
+    }
+    for i, (kind, prefix) in enumerate(pairs):
+        hedef[f"GIT_CONFIG_KEY_{i}"] = f"url.{dead}.{kind}"
+        hedef[f"GIT_CONFIG_VALUE_{i}"] = prefix
+    eski_git_cfg = [k for k in os.environ if k.startswith(("GIT_CONFIG_KEY_", "GIT_CONFIG_VALUE_")) and k not in hedef]
+    if _GITHUB_KORUMA_ESKI is None:
+        _GITHUB_KORUMA_ESKI = {k: os.environ.get(k, _YOK) for k in (*hedef.keys(), *eski_git_cfg)}
+    for k in eski_git_cfg:
+        os.environ.pop(k, None)
+    os.environ.update(hedef)
+
+
+def _github_korumasini_kaldir() -> None:
+    global _GITHUB_KORUMA_ESKI
+    if _GITHUB_KORUMA_ESKI is None:
+        return
+    for k, eski in _GITHUB_KORUMA_ESKI.items():
+        if eski is _YOK:
+            os.environ.pop(k, None)
+        else:
+            os.environ[k] = str(eski)
+    _GITHUB_KORUMA_ESKI = None
+
+
+_github_korumasini_kur()
 for _ad, _env in (("stiller.json", "KLIP_STILLER"), ("klip-yayincilar.json", "KLIP_YAYINCILAR")):
     _kaynak = KOK / "otomasyon" / _ad
     if _kaynak.exists():
@@ -144,19 +210,8 @@ def _tara(kok: pathlib.Path, derinlik: int | None) -> set[str]:
 _taban: set[str] = set()
 
 
-@pytest.fixture(scope="session", autouse=True)
-def _github_yazimini_engelle():
-    """Block GitHub transports in subprocesses while allowing local bare test repositories."""
-    with pytest.MonkeyPatch.context() as patch:
-        prefixes = ("https://github.com/", "git@github.com:", "ssh://git@github.com/")
-        patch.setenv("GIT_CONFIG_COUNT", "6")
-        dead = (_YALITIM / "no-github").as_posix() + "/"
-        for i, (kind, prefix) in enumerate((kind, prefix) for kind in ("insteadOf", "pushInsteadOf") for prefix in prefixes):
-            patch.setenv(f"GIT_CONFIG_KEY_{i}", f"url.{dead}.{kind}")
-            patch.setenv(f"GIT_CONFIG_VALUE_{i}", prefix)
-        patch.setenv("GH_TOKEN", "invalid-test-token")
-        patch.setenv("GITHUB_TOKEN", "invalid-test-token")
-        yield
+def pytest_configure(config):
+    _github_korumasini_kur()
 
 
 def pytest_sessionstart(session):
@@ -190,3 +245,7 @@ def pytest_sessionfinish(session, exitstatus):
     if yeni:
         print(f"\nDEPODA KİLİT KALDI: {sorted(yeni)}")
         session.exitstatus = 1
+
+
+def pytest_unconfigure(config):
+    _github_korumasini_kaldir()

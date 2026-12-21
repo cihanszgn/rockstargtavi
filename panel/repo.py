@@ -34,7 +34,12 @@ GIT_SURE = 180
 
 def _ortam() -> dict:
     """Git için temiz ortam: parola sorma, kullanıcı ayarı/kimlik bilgisi okuma."""
-    e = {k: v for k, v in os.environ.items() if k in ("PATH", "HOME", "LANG", "LC_ALL", "TZ", "SYSTEMROOT", "TEMP", "TMP")}
+    e = {
+        k: v for k, v in os.environ.items()
+        if k in ("PATH", "HOME", "LANG", "LC_ALL", "TZ", "SYSTEMROOT", "TEMP", "TMP",
+                 "GIT_CONFIG_COUNT", "GIT_ALLOW_PROTOCOL")
+        or k.startswith(("GIT_CONFIG_KEY_", "GIT_CONFIG_VALUE_"))
+    }
     e.update({"GIT_TERMINAL_PROMPT": "0", "GIT_CONFIG_NOSYSTEM": "1", "GIT_ASKPASS": "/bin/false",
               "GCM_INTERACTIVE": "never"})
     return e

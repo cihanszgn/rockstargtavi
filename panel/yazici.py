@@ -41,10 +41,20 @@ class GitHatasi(RuntimeError):
     pass
 
 
-def _git(depo: Path, *arg: str, girdi: str | None = None) -> str:
-    ortam = {k: v for k, v in os.environ.items() if k in ("PATH", "HOME", "LANG", "GIT_SSH_COMMAND", "SYSTEMROOT", "TEMP", "TMP")}
+def _git_ortam() -> dict[str, str]:
+    ortam = {
+        k: v for k, v in os.environ.items()
+        if k in ("PATH", "HOME", "LANG", "GIT_SSH_COMMAND", "SYSTEMROOT", "TEMP", "TMP",
+                 "GIT_CONFIG_COUNT", "GIT_ALLOW_PROTOCOL")
+        or k.startswith(("GIT_CONFIG_KEY_", "GIT_CONFIG_VALUE_"))
+    }
     ortam.update({"GIT_TERMINAL_PROMPT": "0", "GIT_AUTHOR_NAME": YAZAR[0], "GIT_AUTHOR_EMAIL": YAZAR[1],
                   "GIT_COMMITTER_NAME": YAZAR[0], "GIT_COMMITTER_EMAIL": YAZAR[1], "LC_ALL": "C"})
+    return ortam
+
+
+def _git(depo: Path, *arg: str, girdi: str | None = None) -> str:
+    ortam = _git_ortam()
     r = subprocess.run(["git", "-C", str(depo), *arg], input=girdi, capture_output=True, text=True,
                        encoding="utf-8", errors="replace", timeout=GIT_SURE, env=ortam)
     if r.returncode != 0:
