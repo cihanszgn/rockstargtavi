@@ -545,6 +545,7 @@ class OtomatikGizliKomutu(KlipYayinTemel):
         with mock.patch.object(ky, "paylasim_turu_bekle", bekle), mock.patch.object(ky, "_buyuk_manifest"):
             self.assertEqual(ky._otomatik_tur(args, self.sosyal, True), 0)
         self.assertEqual(result["uygun"], 2)
+        self.assertEqual(result["tur_sonucu"], "success")
         self.assertEqual(result["gizli_yuklenen"], 2)
         self.assertEqual(len(result["kayit"]), 3)
 
@@ -564,6 +565,7 @@ class OtomatikGizliKomutu(KlipYayinTemel):
         with mock.patch.object(ky, "paylasim_turu_bekle", return_value="failure"), mock.patch.object(ky, "_buyuk_manifest"):
             self.assertEqual(ky._otomatik_tur(args, self.sosyal, True), 1)
         self.assertEqual(result["uygun"], 2)
+        self.assertEqual(result["tur_sonucu"], "failure")
 
     def test_kuru_calisma_hicbir_sey_yazmaz_gondermez(self):
         kod, cikti = self.calis("--kuru")

@@ -3,12 +3,13 @@ from __future__ import annotations
 
 import datetime as dt
 import pathlib
+import re
 from collections import Counter
 from zoneinfo import ZoneInfo
 
 import bm_depo
 
-ARIZA_SINIFLARI = ("BEKLIYOR_KOTA", "engelli", "KanitOkunamadi", "HATA")
+ARIZA_SINIFLARI = ("BEKLIYOR_KOTA", "engelli", "engelli_bekliyor", "KanitOkunamadi", "HATA")
 
 
 def gizli_tamam(kayit):
@@ -76,16 +77,32 @@ def sessiz_alarm(*, calisma, cikti, simdi, bekliyor, kayit, nedenler, sifirlama=
         cikti(f"UYARI: sessiz durma alarmı tamamlanamadı: {type(e).__name__}")
 
 
-def tur_sonu(*, calisma, cikti, satirlar, bekliyor, simdi, kayit=None, uygun=0):
+def tur_sonu(*, calisma, cikti, satirlar, bekliyor, simdi, kayit=None, uygun=0, hata_sayisi=None, sonuc=None):
     """Kuyruk ve engel kanıtlarını yalnız okur; durum bozuksa sessiz kalmak yerine sınıfını bildirir."""
     try:
         import buyuk_model as bm
         import bm_engel
         import klip_yayin
         vd = bm.veri_dizini()
-        nedenler = Counter({n: sum(n in s for s in satirlar) for n in ARIZA_SINIFLARI})
-        nedenler["HATA"] += sum(s.strip().startswith("GitHub turu sonucu:")
-                               and s.strip().split(":", 1)[1].strip() != "success" for s in satirlar)
+        nedenler = Counter()
+        for s in satirlar:
+            # Yalnız üreticinin sabit durum biçimleri. Başlıkları tarama.
+            durum = re.fullmatch(r"\s*[^:\s]+: (BEKLIYOR_KOTA|KanitOkunamadi)", s)
+            if durum:
+                nedenler[durum[1]] += 1
+            elif re.match(r"^(?:  [^:]+: )?(?:"
+                          r"engelli_bekliyor \(en erken sıfırlanma: |klip \d+ ertelendi \(engelli_bekliyor, sıfırlanma: )", s):
+                nedenler["engelli"] += 1
+            elif hata_sayisi is None and s.startswith("HATA: "):
+                nedenler["HATA"] += 1
+        if hata_sayisi:
+            nedenler["HATA"] = hata_sayisi
+        elif sonuc is not None and "tur_sonucu" in sonuc:
+            if sonuc["tur_sonucu"] not in (None, "success"):
+                nedenler["HATA"] += 1
+        elif any(re.fullmatch(r"GitHub turu sonucu: (?:failure|cancelled|timed_out|beklenirken zaman aşımı)", s)
+                 for s in satirlar):
+            nedenler["HATA"] += 1
         try:
             liste, _ = bm_depo.oku_sikica(vd / "bekleyenler.json")
             siniflar = Counter(v.get("sinif", "BILINMIYOR") for v in liste.get("kayitlar", {}).values()

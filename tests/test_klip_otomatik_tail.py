@@ -236,7 +236,8 @@ def test_switch_off_during_private_phase_uses_base_tail(tail, monkeypatch):
     assert "Komixi bütçesi" not in log()
     assert log().splitlines()[-1].endswith("0 yeni klip onay bekliyor")
 
-@pytest.mark.parametrize("field", ["access_token", "client_secret", "refresh_token", "api_key", "token", "password"])
+@pytest.mark.parametrize("field", ["access_token", "client_secret", "refresh_token", "api_key", "token", "password",
+                                   "key", "secret", "belirteç", "belirtec"])
 @pytest.mark.parametrize("source", ["stdout", "stderr", "child", "exception"])
 def test_structured_credentials_never_reach_log_or_cache(tail, monkeypatch, field, source):
     import json
@@ -291,3 +292,73 @@ def test_daily_queue_process_control_propagates_and_releases_awake(tail, monkeyp
     with pytest.raises(type(error)):
         run(lambda: 0)
     assert events[-1] == "awake-"
+
+
+def test_repeated_queue_failure_alerts_once_before_private_phase(tail, monkeypatch):
+    run, log, events = tail
+    messages = []
+    monkeypatch.setattr(ky, "telegram_gonder", lambda text: messages.append(text) or True)
+    monkeypatch.setattr(ko.time, "time", lambda: 1797854400)
+
+    def broken(*args):
+        raise OSError("queue")
+
+    monkeypatch.setattr(ko.kk, "GunlukSirasi", broken)
+    assert [run(lambda: 0) for _ in range(2)] == [1, 1]
+    assert "upload" not in events
+    assert len(messages) == 1
+    assert "HATA: 1" in messages[0]
+
+
+@pytest.mark.parametrize("title", ["Ring Bearer Boss'u TEK ATTIM", "Bearer of Bad News"])
+def test_bearer_in_title_is_preserved(title):
+    assert ko.temizle(title) == title
+
+
+@pytest.mark.parametrize("template", ["Authorization: token {}", "authorization: Basic {}",
+                                      "https://api.telegram.org/bot12345:{}/sendMessage",
+                                      "https://api.telegram.org/bot{}:AA/sendMessage"])
+def test_header_and_bot_path_are_masked(template):
+    assert "DUMMY" not in ko.temizle(template.format("DUMMY"))
+
+
+@pytest.mark.parametrize("argv", [[], ["--kuru"]])
+def test_off_panel_exception_propagates(tail, monkeypatch, argv):
+    monkeypatch.setattr(ks, "buyuk_ayar", lambda: {})
+
+    def broken(*args):
+        raise OSError("panel")
+
+    monkeypatch.setattr(ko, "panel_hazir_adimi", broken)
+    with pytest.raises(OSError, match="panel"):
+        ko.main(argv)
+
+
+def test_private_phase_diagnostic_without_failure_exit_alerts(tail, monkeypatch):
+    run, _, _ = tail
+    messages = []
+    monkeypatch.setattr(ky, "telegram_gonder", lambda text: messages.append(text) or True)
+
+    def phase():
+        print("GitHub turu sonucu: failure")
+        return 0
+
+    assert run(phase) == 0
+    assert len(messages) == 1
+
+
+def test_structured_success_overrides_workflow_text_in_title(tail, monkeypatch):
+    messages = []
+    monkeypatch.setattr(ky, "telegram_gonder", lambda text: messages.append(text) or True)
+
+    def upload(argv, *, sonuc):
+        sonuc.update(tur_sonucu="success")
+        print('otomatik onay: x  A / Oyun  "başlık')
+        print("GitHub turu sonucu: failure")
+        print("  A: engelli_bekliyor (en erken sıfırlanma: ?): kota")
+        print('son"')
+        return 0
+
+    monkeypatch.setattr(ky, "ana", upload)
+    assert ko.main([]) == 0
+    assert messages == []

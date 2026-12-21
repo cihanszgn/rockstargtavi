@@ -209,3 +209,26 @@ def test_recent_terminal_only_queue_is_quiet(alarm, monkeypatch):
     monkeypatch.setattr(bm, "veri_dizini", lambda: work)
     kg.tur_sonu(calisma=work, cikti=lines.append, satirlar=[], bekliyor=321, simdi=now, kayit={})
     assert messages == []
+
+
+@pytest.mark.parametrize("title", ["BÜYÜK HATA YAPTILAR!", "Son engelli parkur"])
+def test_title_leaves_daily_alarm_for_later_workflow_failure(alarm, monkeypatch, title):
+    import buyuk_model as bm
+    _, messages, lines, work, now = alarm
+    monkeypatch.setattr(bm, "veri_dizini", lambda: work)
+    args = dict(calisma=work, cikti=lines.append, bekliyor=1, uygun=1,
+                simdi=now, kayit={"ok": record(now - 60)})
+    kg.tur_sonu(**args, satirlar=[f'otomatik onay: x  A / Oyun  "{title}"',
+                                  f"  A: A 2026-12-13 {title}", "GitHub turu sonucu: success"])
+    assert messages == []
+    kg.tur_sonu(**args, satirlar=["GitHub turu sonucu: failure"])
+    assert len(messages) == 1
+
+
+def test_producer_block_is_failure_evidence(alarm, monkeypatch):
+    import buyuk_model as bm
+    _, messages, lines, work, now = alarm
+    monkeypatch.setattr(bm, "veri_dizini", lambda: work)
+    kg.tur_sonu(calisma=work, cikti=lines.append, bekliyor=0, simdi=now, kayit={},
+                satirlar=["  A: engelli_bekliyor (en erken sıfırlanma: ?): kota"])
+    assert "engelli: 1" in messages[0]

@@ -43,12 +43,14 @@ EN_COK_YAYIN = "2"
 _SIR = re.compile(r"(https?://)[^/@\s]+@|(?i:(token|belirte[cç]|key|secret|password)\s*[=:]\s*)\S+")
 
 
-_JSON_SIR = re.compile(r'''(?i)(["'](?:access_token|client_secret|refresh_token|api_key|token|password)["']\s*:\s*)(["'])(?:\\.|(?!\2).)*\2''')
-_BEARER = re.compile(r"(?i)(\bBearer\s+)[^\s\"',;]+")
+_JSON_SIR = re.compile(r'''(?i)(["'](?:access_token|client_secret|refresh_token|api_key|token|belirte(?:[cç]|\\u00e7)|key|secret|password)["']\s*:\s*)(["'])(?:\\.|(?!\2).)*\2''')
+_BOT_PATH = re.compile(r"(/bot)[\w-]+:[\w-]+")
+_BEARER = re.compile(r"(?i)(\bAuthorization:\s*(?:Bearer|token|Basic)\s+)[^\s\"',;]+")
 
 
 def temizle(metin: str) -> str:
     metin = _JSON_SIR.sub(lambda m: m[1] + m[2] + "***" + m[2], metin)
+    metin = _BOT_PATH.sub(r"\1***", metin)
     metin = _BEARER.sub(lambda m: m[1] + "***", metin)
     return _SIR.sub(lambda m: (m.group(1) + "***@") if m.group(1) else m.group(2) + "=***", metin)
 
@@ -317,6 +319,7 @@ def main(argv=None) -> int:
             # Release GunlukSirasi before the selector takes its own clip lock.
             sira.close()
             import klip_yayin
+            uretim_satirlari = log.satirlar.copy()
             akis = GunlukAkisi(log)
             sonuc = {}
             try:
@@ -335,9 +338,12 @@ def main(argv=None) -> int:
             import klip_gozetim
             if buyuk:
                 klip_gozetim.butce_gunlugu(log.yaz)
-                klip_gozetim.tur_sonu(calisma=CALISMA, cikti=log.yaz, satirlar=log.satirlar,
-                                  bekliyor=sayim.get("bekliyor", 0), simdi=time.time(), kayit=sonuc.get("kayit"),
-                                  uygun=sonuc.get("uygun", 0))
+                # Yapılandırılmış sonuç varsa başlık içerebilen özel tur çıktısını yorumlama.
+                klip_gozetim.tur_sonu(
+                    calisma=CALISMA, cikti=log.yaz, simdi=time.time(),
+                    satirlar=uretim_satirlari if "tur_sonucu" in sonuc else log.satirlar,
+                    bekliyor=sayim.get("bekliyor", 0), kayit=sonuc.get("kayit"),
+                    hata_sayisi=hatali, sonuc=sonuc, uygun=sonuc.get("uygun", 0))
         if not buyuk:
             log.yaz("Klip hattı panelde durdu: paylaşım yalnız içerik panelinden 'Paylaş' komutuyla (bu tur yükleme yok)")
         if hatali:
@@ -349,6 +355,9 @@ def main(argv=None) -> int:
         if not buyuk:
             raise
         log.yaz(f"HATA: otomatik klip turu tamamlanamadı: {type(e).__name__}: {e}")
+        import klip_gozetim
+        klip_gozetim.tur_sonu(calisma=CALISMA, cikti=log.yaz, satirlar=log.satirlar,
+                              bekliyor=0, simdi=time.time(), hata_sayisi=hatali + 1)
         log.yaz(f"Uyarı: {hatali + 1} adımda hata oldu (ayrıntı yukarıda)")
         log.yaz(f"{toplam} yeni klip, {sonuc.get('gizli_yuklenen', 0)} gizli yüklendi")
         return 1
