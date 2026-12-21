@@ -4633,15 +4633,196 @@
   },
   "eraycan-20261214-0evNnl0A-klip-02": {
    "buyuk": {
+    "onay_nesil": 1,
     "oto_son_epoch": 1798093831.7903275
    },
+   "hesap": "klip",
    "kalite": {
+    "asamalar": [
+     {
+      "anahtar": "97dff61af479340e6e22f500c260ec9a06da4d9a287010b48873d9007dbc56fd",
+      "asama": "prob",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 4.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": null,
+       "rol": "prob"
+      },
+      "kanit": null,
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
+      "sonuc_ozeti": "016a6d9e1b22a3bece60a0e4d83a07ce7defc1cca193671ba4511393ff78b36a",
+      "zaman": "2026-12-21T13:01:31Z"
+     },
+     {
+      "anahtar": "168db9354395fec74964f1af436b6ed4a7e4e3a683df76b258cc7c8e520b3477",
+      "asama": "gorunurluk",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 4.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": null,
+       "rol": "gorunurluk"
+      },
+      "kanit": null,
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
+      "sonuc_ozeti": "02a32b949ea5e793032129af459acf55d6c91ba7635b4725fd9cb0cdaf914ef1",
+      "zaman": "2026-12-21T13:02:51Z"
+     },
+     {
+      "anahtar": "80e5fe2af35b7091b6b5b4aa9583983f7cc74475b9a9cf4566d5bcdf2152dafc",
+      "asama": "inceleme",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 4.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
+        "539237bafa70608be3a57f56964019367634ef9992e36ba28524a4eae7897fc3"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": "68018b5ec763474645ef079f02c8a49706f5f1d06253fcb2d3aa1d3c01566610",
+       "rol": "inceleme"
+      },
+      "kanit": {
+       "donusum": "vekil_480",
+       "donusum_surumu": 1,
+       "ebeveyn_sha256": "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
+       "sha256": "539237bafa70608be3a57f56964019367634ef9992e36ba28524a4eae7897fc3",
+       "tur": "vekil"
+      },
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
+      "sonuc_ozeti": "3d40f66b7c7576134d62ca5853aba89b4fde29b29e13f4bb9715f6a9eacb5260",
+      "zaman": "2026-12-21T13:02:01Z"
+     },
+     {
+      "anahtar": "592a5d2bb0856aa13499f1daab9d08553a7c4e4df61cdca6afb76f2273e8c5eb",
+      "asama": "juri_neon",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 4.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
+        "539237bafa70608be3a57f56964019367634ef9992e36ba28524a4eae7897fc3"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": "68018b5ec763474645ef079f02c8a49706f5f1d06253fcb2d3aa1d3c01566610",
+       "rol": "juri_neon"
+      },
+      "kanit": {
+       "donusum": "vekil_480",
+       "donusum_surumu": 1,
+       "ebeveyn_sha256": "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
+       "sha256": "539237bafa70608be3a57f56964019367634ef9992e36ba28524a4eae7897fc3",
+       "tur": "vekil"
+      },
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
+      "sonuc_ozeti": "18268958be492bbd70771f8c76710226e05dd5d4d36593742d4b7c19dd9abb12",
+      "zaman": "2026-12-21T13:04:02Z"
+     },
+     {
+      "anahtar": "ef21b93eb97a6df80ba662a4ea290e0e2b076e7a000bde4d4c8059ee1a3b7369",
+      "asama": "juri_astra",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 4.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
+        "2f517075492822e16528d5cc419fbcb127019f3d1505628f2961b0b417dc56ae"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": "68018b5ec763474645ef079f02c8a49706f5f1d06253fcb2d3aa1d3c01566610",
+       "rol": "juri_astra"
+      },
+      "kanit": {
+       "donusum": "kolaj_6",
+       "donusum_surumu": 1,
+       "ebeveyn_sha256": "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
+       "sha256": "2f517075492822e16528d5cc419fbcb127019f3d1505628f2961b0b417dc56ae",
+       "tur": "kolaj"
+      },
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
+      "sonuc_ozeti": "2c75716e827b7de2d5e9f4432d0d1983e2bef4343a26d2bf09187db8f80d0bc4",
+      "zaman": "2026-12-21T13:03:03Z"
+     }
+    ],
+    "esikler": {
+     "juri_min_puan": 4.0,
+     "medyan_yuz_alani": 0.01,
+     "yuz_orani": 0.8
+    },
     "gorunurluk": {
      "ayrinti": null,
      "duzen": "kamera",
      "duzen_nedeni": "kucuk_kamera",
-     "kare": 85,
-     "medyan_yuz_alani": 0.014073,
+     "kare": 84,
+     "medya_sha256": "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
+     "medyan_yuz_alani": 0.014101,
      "min_yuz_alani": 0.01,
      "min_yuz_orani": 0.8,
      "mp4_sha256": "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
@@ -4651,157 +4832,156 @@
      "sabit_oran": 1.0,
      "surum": 2,
      "yuz_orani": 1.0,
-     "yuzlu_kare": 85
+     "yuzlu_kare": 84
     },
     "juri": {
-     "aileler": [
-      "claude",
-      "inkling",
-      "nemotron",
-      "step"
-     ],
-     "esik": 4.0,
-     "gecerli_oy": 4,
-     "imza": "9150c3a61342f452e17fa3ac5e9e75ee615068b27421a8b5864f1fbc7c9c63fe",
-     "neden": "komedi_puani_dusuk",
-     "onay": false,
-     "oylar": [
-      {
-       "aile": "step",
+     "koltuklar": {
+      "astra": {
        "alinti": "Domuz mu?",
-       "alinti_eslesme": 1.0,
        "espri_sn": 1471.38,
-       "gerekce": "Dökümde bağlam bilmeyen izleyiciye açık, net sonuçlu komik bir kurulum yok; dağınık diyalog ve teknik/tepki konuşması ağırlıkta. Kelime oyunu belirsiz ve geliştirilmemiş.",
-       "kanitli": true,
+       "gerekce": "Humusun domuz diye anlaşılması hafif komik. Kurulum hemen başlıyor ancak yanlış duyma daha güçlü bir espriye dönüşmüyor. Görseller de komediyi desteklemiyor.",
+       "gorsel_komedi": false,
+       "gorsel_olaylar": [],
        "kurulum_alintisi": "Humus sağlıklı mı?",
-       "kurulum_alintisi_eslesme": 1.0,
        "kurulum_sn": 1467.6,
-       "model": "nvidia/stepfun-ai/step-5-preview",
-       "neden": "komedi_puani_dusuk",
+       "model": "gpt-6.3-astra",
        "onay": false,
-       "puan": 2,
-       "sure_sn": 77.1
+       "puan": 5,
+       "tamam": true,
+       "teslim": {
+        "donusum": "kolaj_6",
+        "donusum_surumu": 1,
+        "ebeveyn_sha256": "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
+        "sha256": "2f517075492822e16528d5cc419fbcb127019f3d1505628f2961b0b417dc56ae",
+        "tur": "kolaj"
+       }
       },
-      {
-       "aile": "kimi",
-       "hata": "python.exe (1): NVIDIA HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15000,\"limit\":15000}}",
-       "kanitli": false,
-       "model": "nvidia/moonshotai/kimi-k3.1-pro",
-       "neden": "cagri_hatasi",
-       "onay": false
-      },
-      {
-       "aile": "claude",
-       "alinti": "Domuz olarak algıladı Senin kafa oraya gidiyor çünkü Algıda seçicilik",
-       "alinti_eslesme": 1.0,
-       "espri_sn": 1477.3,
-       "gerekce": "Humus ile domuz arasındaki yanlış duyma kurulumu net ve kesitin ilk saniyelerinde başlıyor. Espri ise geç geliyor ve konuşmalar üst üste binip karıştığı için bağlam bilmeyen izleyici için kolay takip edilmiyor. Algıda seçicilik sözü hafif bir oyun içeriyor ama gürültünün içinde kayboluyor. Son Humus mi geri dönüşü de tek başına anlaşılır değil. Hafif komik.",
-       "kanitli": true,
-       "kurulum_alintisi": "Humus sağlıklı mı?",
-       "kurulum_alintisi_eslesme": 1.0,
-       "kurulum_sn": 1467.6,
-       "model": "claude/claude-haiku-5-5",
-       "neden": "kanitli",
-       "onay": true,
-       "puan": 4,
-       "sure_sn": 44.3
-      },
-      {
-       "aile": "nemotron",
-       "alinti": "Humus sağlıklı mı?",
-       "alinti_eslesme": 1.0,
-       "espri_sn": 1467.6,
-       "gerekce": "Dökümde bağlam bilmeyen izleyiciye açık, kendi başına komik bir kurulum ve net bir sonuç yoktur. Sözler tekrarlayıcı ve parçacık gibidir; yalnız tepki veya teknik konuşma olduğu için 0-3 aralığında düşük puan verilmiştir.",
-       "kanitli": true,
-       "kurulum_alintisi": "Humus sağlıklı mı?",
-       "kurulum_alintisi_eslesme": 1.0,
-       "kurulum_sn": 1467.6,
-       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
-       "neden": "komedi_puani_dusuk",
-       "onay": false,
-       "puan": 2,
-       "sure_sn": 12.4
-      },
-      {
-       "aile": "inkling",
+      "neon": {
        "alinti": "Domuz mu?",
-       "alinti_eslesme": 1.0,
+       "espri_goreli_sn": 4.13,
        "espri_sn": 1471.38,
-       "gerekce": "Kurulum ilk 3 saniyede var ve 'Humus sağlıklı mı?' sorusuna 'Domuz mu?' tepkisi absürt bir sapma yaratıyor; ancak humus-domuz benzerliği fonetik olarak desteklenmiyor, espri 'Algıda seçicilik' diye açıklanarak öldürülüyor ve finaldeki 'Humus mi?' callback'i zayıf kalıyor. Bağlamsız izleyiciye açık, kendi başına güçlü bir sonuç değil; en fazla hafif gülümseten, dağınık bir an.",
-       "kanitli": true,
+       "gerekce": "Eraycan'ın 'Humus sağlıklı mı?' sorusunun 'Domuz mu?' diye yanlış anlaşılması ve ardından gelen 'algıda seçicilik' geyiği hafif eğlenceli, ancak 22. saniyeden sonra klip belirgin bir şaka olmadan uzuyor.",
+       "gorsel_komedi": false,
+       "gorsel_olaylar": [],
        "kurulum_alintisi": "Humus sağlıklı mı?",
-       "kurulum_alintisi_eslesme": 1.0,
+       "kurulum_goreli_sn": 0.35,
        "kurulum_sn": 1467.6,
-       "model": "nvidia/thinkingmachines/inkling-2-small",
-       "neden": "kanitli",
-       "onay": true,
-       "puan": 4,
-       "sure_sn": 132.7
+       "model": "gemini-4-neon",
+       "puan": 5.0,
+       "sure_sn": 27.22,
+       "tamam": true,
+       "teslim": {
+        "donusum": "vekil_480",
+        "donusum_surumu": 1,
+        "ebeveyn_sha256": "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
+        "sha256": "539237bafa70608be3a57f56964019367634ef9992e36ba28524a4eae7897fc3",
+        "tur": "vekil"
+       }
       }
-     ],
-     "puan": 3.0,
-     "surum": 2
+     },
+     "kural": {
+      "surum": 4,
+      "tur": "buyuk"
+     },
+     "medya_sha256": "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "paket": {
+      "dokum_cumleleri": [
+       {
+        "bas": 1467.6,
+        "bit": 1469.02,
+        "metin": "Humus sağlıklı mı?"
+       },
+       {
+        "bas": 1471.38,
+        "bit": 1472.26,
+        "metin": "Domuz mu?"
+       },
+       {
+        "bas": 1472.48,
+        "bit": 1475.56,
+        "metin": "Humus humus Yalnızca"
+       },
+       {
+        "bas": 1477.3,
+        "bit": 1489.1,
+        "metin": "Domuz olarak algıladı Senin kafa oraya gidiyor çünkü Algıda seçicilik algıda seçicilik Humus humus Ağzını kapa kapa Sağ açlanmak ne olur"
+       },
+       {
+        "bas": 1490.76,
+        "bit": 1499.58,
+        "metin": "Humus sağlıklı Ama çok değil mi Sana bir şey söyleyeyim mi ben Karbonhidrat evet Tamam gel benimle Geldim gel"
+       },
+       {
+        "bas": 1501.67,
+        "bit": 1504.71,
+        "metin": "Geldim Hayır Evet"
+       },
+       {
+        "bas": 1506.33,
+        "bit": 1506.71,
+        "metin": "Dur"
+       },
+       {
+        "bas": 1508.27,
+        "bit": 1509.15,
+        "metin": "Humus mi?"
+       }
+      ],
+      "klip_baslangic_sn": 1467.25,
+      "klip_bitis_sn": 1509.5
+     },
+     "puan": 5.0
     },
-    "kanit": {
-     "dokum_cumleleri": [
-      {
-       "bas": 1467.6,
-       "bit": 1469.02,
-       "metin": "Humus sağlıklı mı?"
-      },
-      {
-       "bas": 1471.38,
-       "bit": 1472.26,
-       "metin": "Domuz mu?"
-      },
-      {
-       "bas": 1472.48,
-       "bit": 1475.56,
-       "metin": "Humus humus Yalnızca"
-      },
-      {
-       "bas": 1477.3,
-       "bit": 1489.1,
-       "metin": "Domuz olarak algıladı Senin kafa oraya gidiyor çünkü Algıda seçicilik algıda seçicilik Humus humus Ağzını kapa kapa Sağ açlanmak ne olur"
-      },
-      {
-       "bas": 1490.76,
-       "bit": 1499.58,
-       "metin": "Humus sağlıklı Ama çok değil mi Sana bir şey söyleyeyim mi ben Karbonhidrat evet Tamam gel benimle Geldim gel"
-      },
-      {
-       "bas": 1501.67,
-       "bit": 1504.71,
-       "metin": "Geldim Hayır Evet"
-      },
-      {
-       "bas": 1506.33,
-       "bit": 1506.71,
-       "metin": "Dur"
-      },
-      {
-       "bas": 1508.27,
-       "bit": 1509.15,
-       "metin": "Humus mi?"
-      }
-     ],
-     "dokum_metni": "Humus sağlıklı mı? Domuz mu? Humus humus Yalnızca Domuz olarak algıladı Senin kafa oraya gidiyor çünkü Algıda seçicilik algıda seçicilik Humus humus Ağzını kapa kapa Sağ açlanmak ne olur Humus sağlıklı Ama çok değil mi Sana bir şey söyleyeyim mi ben Karbonhidrat evet Tamam gel benimle Geldim gel Geldim Hayır Evet Dur Humus mi?",
-     "klip_baslangic_sn": 1467.25,
-     "klip_bitis_sn": 1509.5
+    "karar_imza": "3eb2f8b2df249983649aea6e9a05036b2c30e8363795fcd07c25ba363b256f73",
+    "kural": {
+     "surum": 4,
+     "tur": "buyuk"
     },
-    "neden": "komedi_puani_dusuk",
-    "onay": false,
-    "paket_imza": "9150c3a61342f452e17fa3ac5e9e75ee615068b27421a8b5864f1fbc7c9c63fe",
-    "puan": 40.5,
-    "surum": 1
+    "medya_sha256": "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "0608c46707ba9277f13064b224d54acbc0b872ceb4e266d424fc69fea85af1e5",
+    "puan": 5.0,
+    "zaman": "2026-12-21T13:04:02Z"
+   },
+   "kanal_url": "https://www.youtube.com/@erayozkenar",
+   "kaynak": {
+    "dokum_metni": "Humus sağlıklı mı? Domuz mu? Humus humus Yalnızca Domuz olarak algıladı Senin kafa oraya gidiyor çünkü Algıda seçicilik algıda seçicilik Humus humus Ağzını kapa kapa Sağ açlanmak ne olur Humus sağlıklı Ama çok değil mi Sana bir şey söyleyeyim mi ben Karbonhidrat evet Tamam gel benimle Geldim gel Geldim Hayır Evet Dur Humus mi?",
+    "kanal_url": "https://www.youtube.com/@erayozkenar",
+    "klip_baslangic_sn": 1467.25,
+    "klip_bitis_sn": 1509.5,
+    "vod_url": "https://www.youtube.com/watch?v=0evNnl0AJPM",
+    "yayin_tarihi": "2026-12-14"
+   },
+   "metin": {
+    "aciklama": "Humus, domuz diye algılanıyor.\nKaynak: https://www.youtube.com/@erayozkenar\nYayının bu anı: https://youtu.be/0evNnl0AJPM?t=1467\nKomixsi",
+    "baslik": "Humus, domuz diye algılanıyor | Eray",
+    "etiketler": [
+     "#Eray",
+     "#Youtube",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "gizli": true,
+    "medya_sha256": "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
+    "metin_ozeti": "e46bb2b2c098e5c715928d5bb8a9cb126aa028a95c564a4a76c4b119e0b83782",
+    "muhur": "8ebb932342aec78e33e195bbad132f3c0a212496b8118012d41396b9a0a065c7",
+    "nesil": 1,
+    "otomatik": true,
+    "ozet": "0608c46707ba9277f13064b224d54acbc0b872ceb4e266d424fc69fea85af1e5",
+    "video_sha256": "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
+    "zaman": "2026-12-21T13:04:02Z"
    },
    "otomatik": true,
-   "otomatik_red": {
-    "neden": "komedi_puani_dusuk",
-    "zaman": "2026-12-14T20:52:16Z"
-   },
+   "oyun": "",
    "paket": "cikti/eraycan-20261214-0evNnl0A/klip-02.json",
-   "tur": "klip"
+   "sure": 42.27,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-14",
+   "yayinci": "Eraycan"
   },
   "eraycan-20261214-0evNnl0A-klip-03": {
    "buyuk": {
@@ -21713,12 +21893,154 @@
     "oto_son_epoch": 1798093833.3624842
    },
    "kalite": {
+    "asamalar": [
+     {
+      "anahtar": "c59e2a32b209913f6588a8128a122585629f0c96158601f22d66b04525c5e616",
+      "asama": "prob",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 4.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "0fcd1b3e76e99a78c29a8357b255e1b7d78561430b1c4fe08342d75252440008"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": null,
+       "rol": "prob"
+      },
+      "kanit": null,
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "0fcd1b3e76e99a78c29a8357b255e1b7d78561430b1c4fe08342d75252440008",
+      "sonuc_ozeti": "c2ebe6a52453f29fe272f415ae010b79f2e7319a8817910deb0e73c0aa72ed8f",
+      "zaman": "2026-12-21T13:03:06Z"
+     },
+     {
+      "anahtar": "4dead4a38669a6a58494b666afc864310190eb6ee87e3708ae3458d896e15918",
+      "asama": "gorunurluk",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 4.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "0fcd1b3e76e99a78c29a8357b255e1b7d78561430b1c4fe08342d75252440008"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": null,
+       "rol": "gorunurluk"
+      },
+      "kanit": null,
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "0fcd1b3e76e99a78c29a8357b255e1b7d78561430b1c4fe08342d75252440008",
+      "sonuc_ozeti": "5b668a7a6d98e0e097bc25a12672b48cd7e3e0417885004642f9857b4f511141",
+      "zaman": "2026-12-21T13:03:09Z"
+     },
+     {
+      "anahtar": "e2ffc9cdf20bbb376bc34bc916d5532a2841f90e395f972c255be3ab0c164864",
+      "asama": "inceleme",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 4.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "0fcd1b3e76e99a78c29a8357b255e1b7d78561430b1c4fe08342d75252440008",
+        "518989a0f8f19eae47371f0346d3bba7d3f4235a4423809cf992ce369eb85e06"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": "f6a94d295cef3cbe2b14147a38089008b93aab65d3ab7f143d0c5a89ab9c791b",
+       "rol": "inceleme"
+      },
+      "kanit": {
+       "donusum": "vekil_480",
+       "donusum_surumu": 1,
+       "ebeveyn_sha256": "0fcd1b3e76e99a78c29a8357b255e1b7d78561430b1c4fe08342d75252440008",
+       "sha256": "518989a0f8f19eae47371f0346d3bba7d3f4235a4423809cf992ce369eb85e06",
+       "tur": "vekil"
+      },
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "0fcd1b3e76e99a78c29a8357b255e1b7d78561430b1c4fe08342d75252440008",
+      "sonuc_ozeti": "3b963ec7f2836631f346ebcdb5cebeba5fc7ed11c0fc5fca35065e30a68cdd9b",
+      "zaman": "2026-12-21T13:03:46Z"
+     },
+     {
+      "anahtar": "c1bd9b2604673053b40be073e35f8be2849a77e53e59f793614ff45289b35f2e",
+      "asama": "juri_neon",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 4.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "0fcd1b3e76e99a78c29a8357b255e1b7d78561430b1c4fe08342d75252440008",
+        "518989a0f8f19eae47371f0346d3bba7d3f4235a4423809cf992ce369eb85e06"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": "f6a94d295cef3cbe2b14147a38089008b93aab65d3ab7f143d0c5a89ab9c791b",
+       "rol": "juri_neon"
+      },
+      "kanit": {
+       "donusum": "vekil_480",
+       "donusum_surumu": 1,
+       "ebeveyn_sha256": "0fcd1b3e76e99a78c29a8357b255e1b7d78561430b1c4fe08342d75252440008",
+       "sha256": "518989a0f8f19eae47371f0346d3bba7d3f4235a4423809cf992ce369eb85e06",
+       "tur": "vekil"
+      },
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "0fcd1b3e76e99a78c29a8357b255e1b7d78561430b1c4fe08342d75252440008",
+      "sonuc_ozeti": "d42582bfb1b214552a9b8199cf090d240569d8bb19c7f615f75f855a8b4e871a",
+      "zaman": "2026-12-21T13:03:46Z"
+     }
+    ],
+    "esikler": {
+     "juri_min_puan": 4.0,
+     "medyan_yuz_alani": 0.01,
+     "yuz_orani": 0.8
+    },
     "gorunurluk": {
      "ayrinti": null,
      "duzen": "kamera",
      "duzen_nedeni": "kucuk_kamera",
-     "kare": 101,
-     "medyan_yuz_alani": 0.015287,
+     "kare": 100,
+     "medya_sha256": "0fcd1b3e76e99a78c29a8357b255e1b7d78561430b1c4fe08342d75252440008",
+     "medyan_yuz_alani": 0.015285,
      "min_yuz_alani": 0.01,
      "min_yuz_orani": 0.8,
      "mp4_sha256": "0fcd1b3e76e99a78c29a8357b255e1b7d78561430b1c4fe08342d75252440008",
@@ -21728,216 +22050,176 @@
      "sabit_oran": 1.0,
      "surum": 2,
      "yuz_orani": 1.0,
-     "yuzlu_kare": 101
+     "yuzlu_kare": 100
     },
     "juri": {
-     "aileler": [
-      "claude",
-      "inkling",
-      "nemotron",
-      "step"
-     ],
-     "esik": 4.0,
-     "gecerli_oy": 4,
-     "imza": "dfc13ee73fbeb238efa21af800cd0355fe4c96d075fd66e31138b782ed517451",
+     "koltuklar": {
+      "neon": {
+       "alinti": "Sessiz sakin görev yapalım dedik.",
+       "espri_goreli_sn": 28.63,
+       "espri_sn": 4725.75,
+       "gerekce": "Klip gizli görevde yakalanıp çatışmaya girme anını gösteriyor; 5-18. saniyeler arasında uzun sessizlik var ve bağımsız izleyici için güçlü bir komedi veya espri doruk noktası oluşmuyor.",
+       "gorsel_komedi": false,
+       "gorsel_olaylar": [],
+       "kurulum_alintisi": "Oğlum içeride insan var.",
+       "kurulum_goreli_sn": 0.35,
+       "kurulum_sn": 4697.47,
+       "model": "gemini-4-neon",
+       "puan": 3.0,
+       "sure_sn": 34.94,
+       "tamam": true,
+       "teslim": {
+        "donusum": "vekil_480",
+        "donusum_surumu": 1,
+        "ebeveyn_sha256": "0fcd1b3e76e99a78c29a8357b255e1b7d78561430b1c4fe08342d75252440008",
+        "sha256": "518989a0f8f19eae47371f0346d3bba7d3f4235a4423809cf992ce369eb85e06",
+        "tur": "vekil"
+       }
+      }
+     },
+     "kural": {
+      "surum": 4,
+      "tur": "buyuk"
+     },
+     "medya_sha256": "0fcd1b3e76e99a78c29a8357b255e1b7d78561430b1c4fe08342d75252440008",
      "neden": "komedi_puani_dusuk",
      "onay": false,
-     "oylar": [
-      {
-       "aile": "step",
-       "alinti": "Kafaya sıktık yanlışlıkla.",
-       "alinti_eslesme": 1.0,
-       "espri_sn": 4745.91,
-       "gerekce": "Kesit tamamen oyun içi diyalog ve tepkilerden oluşuyor. Bağlam bilmeyen izleyici için net bir kurulum ve bağımsız komik sonuç yok; 'hangi araba istiyor', 'adrenalin basalım', 'overpowered' gibi ifadeler teknik/oyun jargonu. 'Kafaya sıktık yanlışlıkla' gibi cümleler bağlama bağlı kalıyor, açık ve kendi başına komik bir yapı kurulmuyor.",
-       "kanitli": true,
-       "kurulum_alintisi": "Oğlum içeride insan var.",
-       "kurulum_alintisi_eslesme": 1.0,
-       "kurulum_sn": 4697.47,
-       "model": "nvidia/stepfun-ai/step-5-preview",
-       "neden": "komedi_puani_dusuk",
-       "onay": false,
-       "puan": 2,
-       "sure_sn": 82.0
-      },
-      {
-       "aile": "inkling",
-       "alinti": "Kafaya sıktık yanlışlıkla.",
-       "alinti_eslesme": 1.0,
-       "espri_sn": 4745.91,
-       "gerekce": "İlk 3 saniyedeki 'Oğlum içeride insan var.' kurulumu ile kesit sonundaki 'Kafaya sıktık yanlışlıkla.' arasında karanlık bir ironi var; bağlam bilmeyen izleyici de 'içeride insan var' denmesine rağmen kafaya sıktıklarını anlayabilir. Ancak espri iki uzak satır arasında kuruluyor, arada uzun boşluk ve dolgu (adrenalin, overpowered, araba muhabbeti) var; teslimat düz ve tepki ağırlıklı. Gülümseten ama güçlü bir punchline değil, 7 eşiğini geçmez.",
-       "kanitli": true,
-       "kurulum_alintisi": "Oğlum içeride insan var.",
-       "kurulum_alintisi_eslesme": 1.0,
-       "kurulum_sn": 4697.47,
-       "model": "nvidia/thinkingmachines/inkling-2-small",
-       "neden": "kanitli",
-       "onay": true,
-       "puan": 5,
-       "sure_sn": 110.1
-      },
-      {
-       "aile": "claude",
-       "alinti": "Kafaya sıktık yanlışlıkla.",
-       "alinti_eslesme": 1.0,
-       "espri_sn": 4745.91,
-       "gerekce": "Esprinin asıl gerilimi 'sessiz sakin görev' fikrinin tersine dönmesi: bir gecede ciddi bir olay beklenirken 'Kafaya sıktık yanlışlıkla' ani ve kuru bir kırılma yaratıyor. Ancak kurulum dağınık; sessiz görev planı kesitin içinde geç geliyor ve arada ilgisiz sözler gülmeyi zayıflatıyor. Bağlam bilmeyen izleyici için net bir komik kurulum yok, bu yüzden 5.",
-       "kanitli": true,
-       "kurulum_alintisi": "Oğlum içeride insan var.",
-       "kurulum_alintisi_eslesme": 1.0,
-       "kurulum_sn": 4697.47,
-       "model": "claude/claude-haiku-5-5",
-       "neden": "kanitli",
-       "onay": true,
-       "puan": 5,
-       "sure_sn": 31.9
-      },
-      {
-       "aile": "nemotron",
-       "alinti": "Sessiz sakin yapacaktık sikliğimin görevini.",
-       "alinti_eslesme": 1.0,
-       "espri_sn": 4719.53,
-       "gerekce": "Dökümde net bir komedi kurulumu ve sonuç yok; sözler sıradan oyun ve tepki içeriyor.",
-       "kanitli": true,
-       "kurulum_alintisi": "Oğlum içeride insan var.",
-       "kurulum_alintisi_eslesme": 1.0,
-       "kurulum_sn": 4697.47,
-       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
-       "neden": "komedi_puani_dusuk",
-       "onay": false,
-       "puan": 2,
-       "sure_sn": 9.4
-      }
-     ],
-     "puan": 3.5,
-     "surum": 2
+     "paket": {
+      "dokum_cumleleri": [
+       {
+        "bas": 4697.47,
+        "bit": 4698.79,
+        "metin": "Oğlum içeride insan var."
+       },
+       {
+        "bas": 4698.91,
+        "bit": 4699.41,
+        "metin": "Şaka mı bu?"
+       },
+       {
+        "bas": 4699.55,
+        "bit": 4699.79,
+        "metin": "O ne?"
+       },
+       {
+        "bas": 4701.05,
+        "bit": 4702.25,
+        "metin": "Oğlum şaka mıydı o?"
+       },
+       {
+        "bas": 4715.99,
+        "bit": 4717.27,
+        "metin": "Oğlum nereden duydunuz?"
+       },
+       {
+        "bas": 4717.37,
+        "bit": 4718.03,
+        "metin": "Nereden gördünüz?"
+       },
+       {
+        "bas": 4718.17,
+        "bit": 4719.23,
+        "metin": "Aman akoyim ya kanka."
+       },
+       {
+        "bas": 4719.53,
+        "bit": 4721.73,
+        "metin": "Sessiz sakin yapacaktık sikliğimin görevini."
+       },
+       {
+        "bas": 4722.95,
+        "bit": 4724.27,
+        "metin": "Ya eğimme sokayım."
+       },
+       {
+        "bas": 4724.37,
+        "bit": 4725.19,
+        "metin": "Eğimme sokayım ya."
+       },
+       {
+        "bas": 4725.75,
+        "bit": 4727.31,
+        "metin": "Sessiz sakin görev yapalım dedik."
+       },
+       {
+        "bas": 4727.43,
+        "bit": 4728.35,
+        "metin": "Olana baksana kanka."
+       },
+       {
+        "bas": 4728.69,
+        "bit": 4730.21,
+        "metin": "Buradan acaba hangi araba istiyor çocuk?"
+       },
+       {
+        "bas": 4731.29,
+        "bit": 4733.19,
+        "metin": "Bir de telefonla bakılmam lazım şimdi."
+       },
+       {
+        "bas": 4735.01,
+        "bit": 4736.31,
+        "metin": "Olaylara gelsene abi ya."
+       },
+       {
+        "bas": 4736.55,
+        "bit": 4736.85,
+        "metin": "Bokeyim."
+       },
+       {
+        "bas": 4737.03,
+        "bit": 4737.91,
+        "metin": "Arada olacak tabi canım."
+       },
+       {
+        "bas": 4738.09,
+        "bit": 4739.11,
+        "metin": "Adrenalin basalım abi."
+       },
+       {
+        "bas": 4739.63,
+        "bit": 4740.65,
+        "metin": "Savaşalım serisinden."
+       },
+       {
+        "bas": 4741.13,
+        "bit": 4741.65,
+        "metin": "Overpowered."
+       },
+       {
+        "bas": 4743.69,
+        "bit": 4745.05,
+        "metin": "Çocuk hangi araba istiyor ki?"
+       },
+       {
+        "bas": 4745.91,
+        "bit": 4747.17,
+        "metin": "Kafaya sıktık yanlışlıkla."
+       }
+      ],
+      "klip_baslangic_sn": 4697.12,
+      "klip_bitis_sn": 4747.52
+     },
+     "puan": 0
     },
-    "kanit": {
-     "dokum_cumleleri": [
-      {
-       "bas": 4697.47,
-       "bit": 4698.79,
-       "metin": "Oğlum içeride insan var."
-      },
-      {
-       "bas": 4698.91,
-       "bit": 4699.41,
-       "metin": "Şaka mı bu?"
-      },
-      {
-       "bas": 4699.55,
-       "bit": 4699.79,
-       "metin": "O ne?"
-      },
-      {
-       "bas": 4701.05,
-       "bit": 4702.25,
-       "metin": "Oğlum şaka mıydı o?"
-      },
-      {
-       "bas": 4715.99,
-       "bit": 4717.27,
-       "metin": "Oğlum nereden duydunuz?"
-      },
-      {
-       "bas": 4717.37,
-       "bit": 4718.03,
-       "metin": "Nereden gördünüz?"
-      },
-      {
-       "bas": 4718.17,
-       "bit": 4719.23,
-       "metin": "Aman akoyim ya kanka."
-      },
-      {
-       "bas": 4719.53,
-       "bit": 4721.73,
-       "metin": "Sessiz sakin yapacaktık sikliğimin görevini."
-      },
-      {
-       "bas": 4722.95,
-       "bit": 4724.27,
-       "metin": "Ya eğimme sokayım."
-      },
-      {
-       "bas": 4724.37,
-       "bit": 4725.19,
-       "metin": "Eğimme sokayım ya."
-      },
-      {
-       "bas": 4725.75,
-       "bit": 4727.31,
-       "metin": "Sessiz sakin görev yapalım dedik."
-      },
-      {
-       "bas": 4727.43,
-       "bit": 4728.35,
-       "metin": "Olana baksana kanka."
-      },
-      {
-       "bas": 4728.69,
-       "bit": 4730.21,
-       "metin": "Buradan acaba hangi araba istiyor çocuk?"
-      },
-      {
-       "bas": 4731.29,
-       "bit": 4733.19,
-       "metin": "Bir de telefonla bakılmam lazım şimdi."
-      },
-      {
-       "bas": 4735.01,
-       "bit": 4736.31,
-       "metin": "Olaylara gelsene abi ya."
-      },
-      {
-       "bas": 4736.55,
-       "bit": 4736.85,
-       "metin": "Bokeyim."
-      },
-      {
-       "bas": 4737.03,
-       "bit": 4737.91,
-       "metin": "Arada olacak tabi canım."
-      },
-      {
-       "bas": 4738.09,
-       "bit": 4739.11,
-       "metin": "Adrenalin basalım abi."
-      },
-      {
-       "bas": 4739.63,
-       "bit": 4740.65,
-       "metin": "Savaşalım serisinden."
-      },
-      {
-       "bas": 4741.13,
-       "bit": 4741.65,
-       "metin": "Overpowered."
-      },
-      {
-       "bas": 4743.69,
-       "bit": 4745.05,
-       "metin": "Çocuk hangi araba istiyor ki?"
-      },
-      {
-       "bas": 4745.91,
-       "bit": 4747.17,
-       "metin": "Kafaya sıktık yanlışlıkla."
-      }
-     ],
-     "dokum_metni": "Oğlum içeride insan var. Şaka mı bu? O ne? Oğlum şaka mıydı o? Oğlum nereden duydunuz? Nereden gördünüz? Aman akoyim ya kanka. Sessiz sakin yapacaktık sikliğimin görevini. Ya eğimme sokayım. Eğimme sokayım ya. Sessiz sakin görev yapalım dedik. Olana baksana kanka. Buradan acaba hangi araba istiyor çocuk? Bir de telefonla bakılmam lazım şimdi. Olaylara gelsene abi ya. Bokeyim. Arada olacak tabi canım. Adrenalin basalım abi. Savaşalım serisinden. Overpowered. Çocuk hangi araba istiyor ki? Kafaya sıktık yanlışlıkla.",
-     "klip_baslangic_sn": 4697.12,
-     "klip_bitis_sn": 4747.52
+    "karar_imza": "55014434313dc4b4733727511c991ae3fc8bfaba4c79b8d14d063a0d1fbb8b4a",
+    "kural": {
+     "surum": 4,
+     "tur": "buyuk"
     },
+    "medya_sha256": "0fcd1b3e76e99a78c29a8357b255e1b7d78561430b1c4fe08342d75252440008",
     "neden": "komedi_puani_dusuk",
     "onay": false,
-    "paket_imza": "dfc13ee73fbeb238efa21af800cd0355fe4c96d075fd66e31138b782ed517451",
-    "puan": 43.75,
-    "surum": 1
+    "puan": 0,
+    "zaman": "2026-12-21T13:03:46Z"
    },
    "otomatik": true,
    "otomatik_red": {
+    "anahtar": "c1bd9b2604673053b40be073e35f8be2849a77e53e59f793614ff45289b35f2e",
+    "asama": "juri_neon",
+    "medya_sha256": "0fcd1b3e76e99a78c29a8357b255e1b7d78561430b1c4fe08342d75252440008",
     "neden": "komedi_puani_dusuk",
-    "zaman": "2026-12-14T19:42:17Z"
+    "zaman": "2026-12-21T13:03:46Z"
    },
    "paket": "cikti/tolunay-oren-20261214-MfHJip4r/klip-03.json",
    "tur": "klip"
@@ -23723,11 +24005,79 @@
     "oto_son_epoch": 1798093833.866855
    },
    "kalite": {
+    "asamalar": [
+     {
+      "anahtar": "0d68c913176819b82ae6e27b20bbe9ce6286534ccf22d0559074dbbe3fb697a8",
+      "asama": "prob",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 4.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "c4121ece72bd10ef79a04b92f834922dd5c9d8909e8185779d25da50083c5b8c"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": null,
+       "rol": "prob"
+      },
+      "kanit": null,
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "c4121ece72bd10ef79a04b92f834922dd5c9d8909e8185779d25da50083c5b8c",
+      "sonuc_ozeti": "8c0d8287bc18a07f70d17e6e3a1eebf0a6da6f30a7e14482fccbc80dd2f5c4b0",
+      "zaman": "2026-12-21T13:03:47Z"
+     },
+     {
+      "anahtar": "fc9e5b0625fa30b3ae5ebf71e7758c79cde0d46c5f477d9ea0889d4a6ac07365",
+      "asama": "gorunurluk",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 4.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "c4121ece72bd10ef79a04b92f834922dd5c9d8909e8185779d25da50083c5b8c"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": null,
+       "rol": "gorunurluk"
+      },
+      "kanit": null,
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "c4121ece72bd10ef79a04b92f834922dd5c9d8909e8185779d25da50083c5b8c",
+      "sonuc_ozeti": "ec16bcaa3cba0e6c6badcc6ea709d4091f047b6d4b484d00b621358064db6ee4",
+      "zaman": "2026-12-21T13:03:50Z"
+     }
+    ],
+    "esikler": {
+     "juri_min_puan": 4.0,
+     "medyan_yuz_alani": 0.01,
+     "yuz_orani": 0.8
+    },
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
      "duzen": "tek",
      "duzen_nedeni": "yuz_yok",
-     "kare": 42,
+     "kare": 41,
+     "medya_sha256": "c4121ece72bd10ef79a04b92f834922dd5c9d8909e8185779d25da50083c5b8c",
      "medyan_yuz_alani": 0,
      "min_yuz_alani": 0.03,
      "min_yuz_orani": 0.8,
@@ -23740,84 +24090,25 @@
      "yuz_orani": 0.0,
      "yuzlu_kare": 0
     },
-    "juri": {},
-    "kanit": {
-     "dokum_cumleleri": [
-      {
-       "bas": 2118.77,
-       "bit": 2119.05,
-       "metin": "Ne oluyor?"
-      },
-      {
-       "bas": 2119.05,
-       "bit": 2120.09,
-       "metin": "Ne amana koyayım kanka?"
-      },
-      {
-       "bas": 2120.97,
-       "bit": 2121.57,
-       "metin": "Alo?"
-      },
-      {
-       "bas": 2121.85,
-       "bit": 2123.47,
-       "metin": "Tökertiyor abi bilgisayarı bir öncelikle."
-      },
-      {
-       "bas": 2123.81,
-       "bit": 2123.95,
-       "metin": "Alo?"
-      },
-      {
-       "bas": 2124.55,
-       "bit": 2125.75,
-       "metin": "Ya senin anın..."
-      },
-      {
-       "bas": 2126.25,
-       "bit": 2127.17,
-       "metin": "Ya Shizo bu ne?"
-      },
-      {
-       "bas": 2127.53,
-       "bit": 2128.67,
-       "metin": "Lan bilgisayar gitti."
-      },
-      {
-       "bas": 2129.97,
-       "bit": 2131.03,
-       "metin": "Lan ben ne yapayım?"
-      },
-      {
-       "bas": 2131.87,
-       "bit": 2133.77,
-       "metin": "Lan monitörler kapandı oğlum."
-      },
-      {
-       "bas": 2136.21,
-       "bit": 2137.33,
-       "metin": "Nasıl yani kanka?"
-      },
-      {
-       "bas": 2137.35,
-       "bit": 2138.87,
-       "metin": "Baya iki monitör de kapalı şu an."
-      }
-     ],
-     "dokum_metni": "Ne oluyor? Ne amana koyayım kanka? Alo? Tökertiyor abi bilgisayarı bir öncelikle. Alo? Ya senin anın... Ya Shizo bu ne? Lan bilgisayar gitti. Lan ben ne yapayım? Lan monitörler kapandı oğlum. Nasıl yani kanka? Baya iki monitör de kapalı şu an.",
-     "klip_baslangic_sn": 2118.42,
-     "klip_bitis_sn": 2139.22
+    "juri": null,
+    "karar_imza": "586aaaca0bd1cfd8d798ceb55c7578a92cbc43ed4381baf2dcd3c1fbf6ae708c",
+    "kural": {
+     "surum": 4,
+     "tur": "buyuk"
     },
+    "medya_sha256": "c4121ece72bd10ef79a04b92f834922dd5c9d8909e8185779d25da50083c5b8c",
     "neden": "kamera_yok",
     "onay": false,
-    "paket_imza": "9276b239f1e36ee1426f0db29f50b34b89cfdac34424e75a00fad94e5d21fb5b",
-    "puan": 24.22,
-    "surum": 1
+    "puan": 0,
+    "zaman": "2026-12-21T13:03:50Z"
    },
    "otomatik": true,
    "otomatik_red": {
+    "anahtar": "fc9e5b0625fa30b3ae5ebf71e7758c79cde0d46c5f477d9ea0889d4a6ac07365",
+    "asama": "gorunurluk",
+    "medya_sha256": "c4121ece72bd10ef79a04b92f834922dd5c9d8909e8185779d25da50083c5b8c",
     "neden": "kamera_yok",
-    "zaman": "2026-12-15T05:21:13Z"
+    "zaman": "2026-12-21T13:03:50Z"
    },
    "paket": "cikti/wtcn-20261214-01a275dc/klip-01.json",
    "tur": "klip"
@@ -24437,7 +24728,7 @@
    "tur": "klip"
   }
  },
- "rev": 500,
+ "rev": 505,
  "surum": 1,
  "taban": "https://medya.ctrl-agame.com/v/"
 }
