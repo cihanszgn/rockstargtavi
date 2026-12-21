@@ -1,5 +1,29 @@
 {
  "ogeler": {
+  "eraycan-20261111-aaa1-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093769.4510624
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261111-aaa1/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261112-aaa-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093769.171965
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261112-aaa/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261112-aaa2-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093770.1539116
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261112-aaa2/klip-01.json",
+   "tur": "klip"
+  },
   "eraycan-20261112-d38999bc-klip-01": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/eray",
@@ -35,6 +59,62 @@
    },
    "youtube": "https://www.youtube.com/shorts/yoLbUER4dTk"
   },
+  "eraycan-20261113-aaa3-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093769.7349849
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261113-aaa3/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261114-aaa4-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093771.07141
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261114-aaa4/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261115-aaa5-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093772.2955582
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261115-aaa5/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261116-aaa6-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093772.2347677
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261116-aaa6/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261117-TE7Q0eKs-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093875.935789
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261117-TE7Q0eKs/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261117-TE7Q0eKs-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093876.0177748
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261117-TE7Q0eKs/klip-02.json",
+   "tur": "klip"
+  },
+  "eraycan-20261117-aaa7-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093772.706126
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261117-aaa7/klip-01.json",
+   "tur": "klip"
+  },
   "eraycan-20261119-aea421a4-canli-01": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/eray",
@@ -69,7 +149,26 @@
    },
    "youtube": "https://www.youtube.com/shorts/rAG5wryiHnk"
   },
+  "eraycan-20261119-aea421a4-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093872.9171195
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261119-aea421a4/klip-02.json",
+   "tur": "klip"
+  },
+  "eraycan-20261119-aea421a4-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093873.0012894
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261119-aea421a4/klip-03.json",
+   "tur": "klip"
+  },
   "eraycan-20261120-6bbb2ae2-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093871.5001624
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/eray",
    "metin": {
@@ -106,6 +205,9 @@
    "youtube": "https://www.youtube.com/shorts/Alot59_uoT8"
   },
   "eraycan-20261120-6bbb2ae2-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093871.5948584
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/eray",
    "metin": {
@@ -141,7 +243,18 @@
    },
    "youtube": "https://www.youtube.com/shorts/UptcCCdr2jI"
   },
+  "eraycan-20261120-6bbb2ae2-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093871.6913137
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261120-6bbb2ae2/klip-03.json",
+   "tur": "klip"
+  },
   "eraycan-20261121-20e63ab8-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093869.7256875
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/eray",
    "metin": {
@@ -178,6 +291,9 @@
    "youtube": "https://www.youtube.com/shorts/zbzi6JZB3UQ"
   },
   "eraycan-20261121-20e63ab8-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093869.8049507
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/eray",
    "metin": {
@@ -213,7 +329,18 @@
    },
    "youtube": "https://www.youtube.com/shorts/wPI5e9UaOWU"
   },
+  "eraycan-20261121-20e63ab8-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093869.8851686
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261121-20e63ab8/klip-03.json",
+   "tur": "klip"
+  },
   "eraycan-20261122-16a64881-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093867.5054622
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/eray",
    "metin": {
@@ -251,6 +378,9 @@
    "youtube": "https://www.youtube.com/shorts/wz1_Q26FiZs"
   },
   "eraycan-20261122-16a64881-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093867.58592
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/eray",
    "metin": {
@@ -287,7 +417,42 @@
    },
    "youtube": "https://www.youtube.com/shorts/_b_BR4MiFDc"
   },
+  "eraycan-20261122-3T7M0fbP-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093867.6654696
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261122-3T7M0fbP/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261122-3T7M0fbP-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093867.7428992
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261122-3T7M0fbP/klip-02.json",
+   "tur": "klip"
+  },
+  "eraycan-20261122-RfeN-mLv-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093867.822144
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261122-RfeN-mLv/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261122-RfeN-mLv-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093867.901256
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261122-RfeN-mLv/klip-02.json",
+   "tur": "klip"
+  },
   "eraycan-20261122-RfeN-mLv-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093867.9814758
+   },
    "hesap": "klip",
    "kanal_url": "https://www.youtube.com/@erayozkenar",
    "metin": {
@@ -323,7 +488,58 @@
    },
    "youtube": "https://www.youtube.com/shorts/-F8Q0_huyCU"
   },
+  "eraycan-20261122-bX4jQcOL-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093868.0653205
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261122-bX4jQcOL/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261122-bX4jQcOL-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093868.1466074
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261122-bX4jQcOL/klip-02.json",
+   "tur": "klip"
+  },
+  "eraycan-20261122-bX4jQcOL-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093868.2292812
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261122-bX4jQcOL/klip-03.json",
+   "tur": "klip"
+  },
+  "eraycan-20261123-ZHxsxUUB-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093865.5326455
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261123-ZHxsxUUB/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261123-ZHxsxUUB-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093865.6098945
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261123-ZHxsxUUB/klip-02.json",
+   "tur": "klip"
+  },
+  "eraycan-20261123-ZHxsxUUB-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093865.6889775
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261123-ZHxsxUUB/klip-03.json",
+   "tur": "klip"
+  },
   "eraycan-20261123-bc01e91d-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093865.7674625
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/eray",
    "metin": {
@@ -359,7 +575,18 @@
    },
    "youtube": "https://www.youtube.com/shorts/7qhpFIv_QXM"
   },
+  "eraycan-20261123-bc01e91d-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093865.8460102
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261123-bc01e91d/klip-02.json",
+   "tur": "klip"
+  },
   "eraycan-20261123-bc01e91d-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093865.9208148
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/eray",
    "metin": {
@@ -395,7 +622,34 @@
    },
    "youtube": "https://www.youtube.com/shorts/GUK4xPQlspQ"
   },
+  "eraycan-20261124-sadWloRH-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093863.8553529
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261124-sadWloRH/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261124-sadWloRH-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093863.9354405
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261124-sadWloRH/klip-02.json",
+   "tur": "klip"
+  },
+  "eraycan-20261124-sadWloRH-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093864.018499
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261124-sadWloRH/klip-03.json",
+   "tur": "klip"
+  },
   "eraycan-20261128-7d56d312-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093859.8032882
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/eray",
    "metin": {
@@ -432,6 +686,9 @@
    "youtube": "https://www.youtube.com/shorts/U8CdHe6Chus"
   },
   "eraycan-20261128-7d56d312-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093859.877607
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/eray",
    "metin": {
@@ -467,7 +724,98 @@
    },
    "youtube": "https://www.youtube.com/shorts/258S3vEiXSo"
   },
+  "eraycan-20261128-7d56d312-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093859.953136
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261128-7d56d312/klip-03.json",
+   "tur": "klip"
+  },
+  "eraycan-20261201-01a23272-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093856.8351405
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261201-01a23272/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261201-01a23272-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093856.9063177
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261201-01a23272/klip-02.json",
+   "tur": "klip"
+  },
+  "eraycan-20261201-01a23272-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093856.9844813
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261201-01a23272/klip-03.json",
+   "tur": "klip"
+  },
+  "eraycan-20261202-01a23794-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093855.429504
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261202-01a23794/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261202-01a23794-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093855.5015538
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261202-01a23794/klip-02.json",
+   "tur": "klip"
+  },
+  "eraycan-20261202-01a23794-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093855.5778196
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261202-01a23794/klip-03.json",
+   "tur": "klip"
+  },
+  "eraycan-20261202-8b76cNvT-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093855.6504002
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261202-8b76cNvT/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261203-01a23cb8-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093854.2023158
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261203-01a23cb8/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261203-01a23cb8-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093854.2728622
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261203-01a23cb8/klip-02.json",
+   "tur": "klip"
+  },
+  "eraycan-20261203-01a23cb8-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093854.3429658
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261203-01a23cb8/klip-03.json",
+   "tur": "klip"
+  },
   "eraycan-20261204-01a241fa-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093853.203383
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -665,6 +1013,9 @@
    "tur": "klip"
   },
   "eraycan-20261204-01a241fa-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093853.3322074
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: celiskili_yuz)",
@@ -745,7 +1096,18 @@
    "paket": "cikti/eraycan-20261204-01a241fa/klip-03.json",
    "tur": "klip"
   },
+  "eraycan-20261204-E8HztoBA-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093853.5215285
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261204-E8HztoBA/klip-01.json",
+   "tur": "klip"
+  },
   "eraycan-20261205-01a2471d-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093851.9560764
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -898,7 +1260,18 @@
    "paket": "cikti/eraycan-20261205-01a2471d/klip-01.json",
    "tur": "klip"
   },
+  "eraycan-20261205-8FTgXaeI-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093852.1366513
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261205-8FTgXaeI/klip-01.json",
+   "tur": "klip"
+  },
   "eraycan-20261206-01a24c40-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093850.1826615
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -1088,6 +1461,9 @@
    "tur": "klip"
   },
   "eraycan-20261206-01a24c40-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093850.3338356
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_ortada)",
@@ -1178,7 +1554,34 @@
    "paket": "cikti/eraycan-20261206-01a24c40/klip-02.json",
    "tur": "klip"
   },
+  "eraycan-20261208-01a25678-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093848.4224133
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261208-01a25678/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261208-01a25678-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093848.4921052
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261208-01a25678/klip-02.json",
+   "tur": "klip"
+  },
+  "eraycan-20261208-01a25678-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093848.5601373
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261208-01a25678/klip-03.json",
+   "tur": "klip"
+  },
   "eraycan-20261210-01a260d2-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093846.5039449
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -1381,6 +1784,9 @@
    "youtube": "https://www.youtube.com/shorts/zdGQXRzihFw"
   },
   "eraycan-20261211-01a265fa-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093842.780827
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -1613,6 +2019,9 @@
    "youtube": "https://www.youtube.com/shorts/0w4yzNO8SLs"
   },
   "eraycan-20261211-01a265fa-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093842.9055853
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: cok_yuz)",
@@ -1684,6 +2093,9 @@
    "tur": "klip"
   },
   "eraycan-20261211-01a265fa-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093843.0373096
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -1898,6 +2310,9 @@
    "tur": "klip"
   },
   "eraycan-20261211-AqsRa8OM-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093843.163899
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -2161,6 +2576,9 @@
    "youtube": "https://www.youtube.com/shorts/k8eh46qS9UM"
   },
   "eraycan-20261211-AqsRa8OM-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093843.454266
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "yüz çok küçük",
@@ -2242,6 +2660,9 @@
    "tur": "klip"
   },
   "eraycan-20261211-AqsRa8OM-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093843.6683464
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
@@ -2328,6 +2749,9 @@
    "tur": "klip"
   },
   "eraycan-20261212-01a26b26-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093839.4162984
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -2533,6 +2957,9 @@
    "tur": "klip"
   },
   "eraycan-20261212-01a26b26-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093839.5369203
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -2758,6 +3185,9 @@
    "youtube": "https://www.youtube.com/shorts/767PO5Rnmks"
   },
   "eraycan-20261212-01a26b26-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093839.6837907
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_ortada)",
@@ -2869,6 +3299,9 @@
    "tur": "klip"
   },
   "eraycan-20261213-01a2708e-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093834.3842309
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -3068,6 +3501,9 @@
    "youtube": "https://www.youtube.com/shorts/s5dvuUbfnxU"
   },
   "eraycan-20261213-01a2708e-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093834.5184827
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "yüz karelerin çoğunda yok",
@@ -3264,6 +3700,9 @@
    "tur": "klip"
   },
   "eraycan-20261213-01a2708e-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093834.6751437
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -3475,6 +3914,9 @@
    "youtube": "https://www.youtube.com/shorts/hZLh-9A1MVg"
   },
   "eraycan-20261213-Wef-oA5N-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093834.8122795
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -3639,6 +4081,9 @@
    "tur": "klip"
   },
   "eraycan-20261213-Wef-oA5N-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093835.0405042
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -3814,6 +4259,9 @@
    "tur": "klip"
   },
   "eraycan-20261213-Wef-oA5N-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093835.186084
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -3991,6 +4439,9 @@
    "tur": "klip"
   },
   "eraycan-20261214-0evNnl0A-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093831.5696561
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -4181,6 +4632,9 @@
    "tur": "klip"
   },
   "eraycan-20261214-0evNnl0A-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093831.7903275
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -4350,6 +4804,9 @@
    "tur": "klip"
   },
   "eraycan-20261214-0evNnl0A-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093831.9635255
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -4653,7 +5110,154 @@
    "paket": "cikti/eraycan-20261214-0evNnl0A/klip-03.json",
    "tur": "klip"
   },
+  "eraycan-20261215-01a27a88-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093829.229096
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261215-01a27a88/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261215-01a27a88-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093829.4200964
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261215-01a27a88/klip-02.json",
+   "tur": "klip"
+  },
+  "eraycan-20261215-01a27a88-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093829.5217526
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261215-01a27a88/klip-03.json",
+   "tur": "klip"
+  },
+  "eraycan-20261216-01a27fb6-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093825.658101
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261216-01a27fb6/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261216-01a27fb6-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093825.7736788
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261216-01a27fb6/klip-02.json",
+   "tur": "klip"
+  },
+  "eraycan-20261216-01a27fb6-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093825.957581
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261216-01a27fb6/klip-03.json",
+   "tur": "klip"
+  },
+  "eraycan-20261217-9zYpagFP-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093823.1517005
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261217-9zYpagFP/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261217-9zYpagFP-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093823.4262104
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261217-9zYpagFP/klip-02.json",
+   "tur": "klip"
+  },
+  "eraycan-20261217-9zYpagFP-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093823.64697
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261217-9zYpagFP/klip-03.json",
+   "tur": "klip"
+  },
+  "eraycan-20261218-YGqkTyig-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093821.4187236
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261218-YGqkTyig/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261218-YGqkTyig-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093821.553276
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261218-YGqkTyig/klip-02.json",
+   "tur": "klip"
+  },
+  "eraycan-20261218-YGqkTyig-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093821.6597536
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261218-YGqkTyig/klip-03.json",
+   "tur": "klip"
+  },
+  "eraycan-20261220-qQRBjYES-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093811.5972207
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261220-qQRBjYES/klip-01.json",
+   "tur": "klip"
+  },
+  "eraycan-20261220-qQRBjYES-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093813.8872442
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261220-qQRBjYES/klip-02.json",
+   "tur": "klip"
+  },
+  "eraycan-20261220-qQRBjYES-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093817.3248565
+   },
+   "otomatik": true,
+   "paket": "cikti/eraycan-20261220-qQRBjYES/klip-03.json",
+   "tur": "klip"
+  },
+  "hype-20261116-2fe94275-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093877.5492053
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261116-2fe94275/klip-01.json",
+   "tur": "klip"
+  },
+  "hype-20261116-2fe94275-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093877.6314836
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261116-2fe94275/klip-02.json",
+   "tur": "klip"
+  },
+  "hype-20261116-2fe94275-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093877.7210684
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261116-2fe94275/klip-03.json",
+   "tur": "klip"
+  },
   "hype-20261118-bb86dc1f-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093875.1652856
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/hype",
    "metin": {
@@ -4687,7 +5291,18 @@
    },
    "youtube": "https://www.youtube.com/shorts/NulBTJrD-_U"
   },
+  "hype-20261118-bb86dc1f-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093875.2484179
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261118-bb86dc1f/klip-02.json",
+   "tur": "klip"
+  },
   "hype-20261118-bb86dc1f-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093875.3380315
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/hype",
    "metin": {
@@ -4721,7 +5336,42 @@
    },
    "youtube": "https://www.youtube.com/shorts/13uj-K8oJA0"
   },
+  "hype-20261119-aef54e19-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093873.089073
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261119-aef54e19/klip-01.json",
+   "tur": "klip"
+  },
+  "hype-20261119-aef54e19-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093873.176211
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261119-aef54e19/klip-02.json",
+   "tur": "klip"
+  },
+  "hype-20261119-aef54e19-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093873.266113
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261119-aef54e19/klip-03.json",
+   "tur": "klip"
+  },
+  "hype-20261120-b454860a-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093871.7686012
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261120-b454860a/klip-01.json",
+   "tur": "klip"
+  },
   "hype-20261120-b454860a-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093871.848626
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/hype",
    "metin": {
@@ -4757,7 +5407,34 @@
    },
    "youtube": "https://www.youtube.com/shorts/wlghU5RyF_Q"
   },
+  "hype-20261120-b454860a-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093871.9316027
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261120-b454860a/klip-03.json",
+   "tur": "klip"
+  },
+  "hype-20261121-8d2d0c25-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093869.9648502
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261121-8d2d0c25/klip-01.json",
+   "tur": "klip"
+  },
+  "hype-20261121-8d2d0c25-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093870.0464172
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261121-8d2d0c25/klip-02.json",
+   "tur": "klip"
+  },
   "hype-20261121-8d2d0c25-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093870.1311357
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/hype",
    "metin": {
@@ -4793,7 +5470,18 @@
    },
    "youtube": "https://www.youtube.com/shorts/y_jsyojf03s"
   },
+  "hype-20261123-085efba7-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093866.0030296
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261123-085efba7/klip-01.json",
+   "tur": "klip"
+  },
   "hype-20261123-085efba7-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093866.0793276
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/hype",
    "metin": {
@@ -4830,7 +5518,34 @@
    },
    "youtube": "https://www.youtube.com/shorts/hjjbFUcPUgs"
   },
+  "hype-20261123-085efba7-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093866.1604004
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261123-085efba7/klip-03.json",
+   "tur": "klip"
+  },
+  "hype-20261125-daea97fc-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093862.6783261
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261125-daea97fc/klip-01.json",
+   "tur": "klip"
+  },
+  "hype-20261125-daea97fc-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093862.7614853
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261125-daea97fc/klip-02.json",
+   "tur": "klip"
+  },
   "hype-20261125-daea97fc-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093862.939425
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/hype",
    "metin": {
@@ -4867,7 +5582,98 @@
    },
    "youtube": "https://www.youtube.com/shorts/_XGE92dPbrU"
   },
+  "hype-20261127-1df6e858-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093860.6627786
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261127-1df6e858/klip-01.json",
+   "tur": "klip"
+  },
+  "hype-20261127-1df6e858-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093860.7444072
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261127-1df6e858/klip-03.json",
+   "tur": "klip"
+  },
+  "hype-20261128-a6812caa-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093860.0316064
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261128-a6812caa/klip-01.json",
+   "tur": "klip"
+  },
+  "hype-20261128-a6812caa-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093860.1128983
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261128-a6812caa/klip-02.json",
+   "tur": "klip"
+  },
+  "hype-20261128-a6812caa-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093860.1942232
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261128-a6812caa/klip-03.json",
+   "tur": "klip"
+  },
+  "hype-20261202-01a23804-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093855.721777
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261202-01a23804/klip-01.json",
+   "tur": "klip"
+  },
+  "hype-20261202-01a23804-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093855.7913263
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261202-01a23804/klip-02.json",
+   "tur": "klip"
+  },
+  "hype-20261202-01a23804-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093855.8621132
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261202-01a23804/klip-03.json",
+   "tur": "klip"
+  },
+  "hype-20261204-01a24282-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093853.5932927
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261204-01a24282/klip-01.json",
+   "tur": "klip"
+  },
+  "hype-20261204-01a24282-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093853.6674612
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261204-01a24282/klip-02.json",
+   "tur": "klip"
+  },
+  "hype-20261204-01a24282-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093853.735539
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261204-01a24282/klip-03.json",
+   "tur": "klip"
+  },
   "hype-20261205-01a247a6-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093852.207985
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -5089,6 +5895,9 @@
    "youtube": "https://www.youtube.com/shorts/kMvlt3g9xcQ"
   },
   "hype-20261205-01a247a6-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093852.3220778
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -5286,6 +6095,9 @@
    "youtube": "https://www.youtube.com/shorts/yY0lajOIN-c"
   },
   "hype-20261205-01a247a6-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093852.4333193
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -5492,6 +6304,9 @@
    "youtube": "https://www.youtube.com/shorts/8Fv1_KFGJ9M"
   },
   "hype-20261209-01a25bd2-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093847.7814758
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -5697,6 +6512,9 @@
    "tur": "klip"
   },
   "hype-20261209-01a25bd2-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093847.9417202
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -5900,6 +6718,9 @@
    "tur": "klip"
   },
   "hype-20261209-01a25bd2-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093848.1104133
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_ortada)",
@@ -5991,6 +6812,9 @@
    "tur": "klip"
   },
   "hype-20261211-01a26669-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093843.8028364
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_ortada)",
@@ -6092,6 +6916,9 @@
    "tur": "klip"
   },
   "hype-20261211-01a26669-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093843.9240184
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -6297,6 +7124,9 @@
    "youtube": "https://www.youtube.com/shorts/BNe2TYvtxko"
   },
   "hype-20261211-01a26669-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093844.0505552
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -6542,6 +7372,9 @@
    "tur": "klip"
   },
   "hype-20261212-01a26ba3-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093839.8158898
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -6754,6 +7587,9 @@
    "tur": "klip"
   },
   "hype-20261212-01a26ba3-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093840.014994
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -6984,6 +7820,9 @@
    "youtube": "https://www.youtube.com/shorts/beU_XP_iVH8"
   },
   "hype-20261212-01a26ba3-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093840.204911
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -7163,6 +8002,9 @@
    "tur": "klip"
   },
   "hype-20261213-01a26eec-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093835.359534
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: cok_yuz)",
@@ -7274,6 +8116,9 @@
    "tur": "klip"
   },
   "hype-20261213-01a26eec-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093835.5200906
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: cok_yuz)",
@@ -7380,6 +8225,9 @@
    "tur": "klip"
   },
   "hype-20261213-01a26eec-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093835.849121
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -7609,6 +8457,9 @@
    "youtube": "https://www.youtube.com/shorts/f75uLH7UlhM"
   },
   "hype-20261214-01a275e0-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093832.2457895
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -7813,6 +8664,9 @@
    "youtube": "https://www.youtube.com/shorts/VgSeaIY8ab8"
   },
   "hype-20261214-01a275e0-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093832.4169521
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -8068,6 +8922,9 @@
    "youtube": "https://www.youtube.com/shorts/5pJ1HrvNREo"
   },
   "hype-20261214-01a275e0-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093832.6660683
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -8299,6 +9156,86 @@
    },
    "youtube": "https://www.youtube.com/shorts/lYKC9PfMiKM"
   },
+  "hype-20261215-01a27b1e-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093829.6416936
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261215-01a27b1e/klip-01.json",
+   "tur": "klip"
+  },
+  "hype-20261215-01a27b1e-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093829.7400026
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261215-01a27b1e/klip-02.json",
+   "tur": "klip"
+  },
+  "hype-20261215-01a27b1e-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093829.8765836
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261215-01a27b1e/klip-03.json",
+   "tur": "klip"
+  },
+  "hype-20261218-01a28a65-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093821.760306
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261218-01a28a65/klip-01.json",
+   "tur": "klip"
+  },
+  "hype-20261218-01a28a65-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093821.897538
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261218-01a28a65/klip-02.json",
+   "tur": "klip"
+  },
+  "hype-20261218-01a28a65-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093822.0907981
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261218-01a28a65/klip-03.json",
+   "tur": "klip"
+  },
+  "hype-20261219-01a28f93-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093819.2923036
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261219-01a28f93/klip-01.json",
+   "tur": "klip"
+  },
+  "hype-20261219-01a28f93-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093819.4213848
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261219-01a28f93/klip-02.json",
+   "tur": "klip"
+  },
+  "hype-20261219-01a28f93-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093819.5695498
+   },
+   "otomatik": true,
+   "paket": "cikti/hype-20261219-01a28f93/klip-03.json",
+   "tur": "klip"
+  },
+  "jahrein-20261116-82e22279-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093877.8223658
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261116-82e22279/klip-01.json",
+   "tur": "klip"
+  },
   "jahrein-20261116-82e22279-klip-02": {
    "hesap": "klip",
    "kanal_url": "https://kick.com/jahrein",
@@ -8331,6 +9268,9 @@
    }
   },
   "jahrein-20261116-82e22279-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093877.922546
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/jahrein",
    "metin": {
@@ -8367,7 +9307,114 @@
    },
    "youtube": "https://www.youtube.com/shorts/P5kgwEHd0vo"
   },
+  "jahrein-20261117-d4c66638-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093876.102337
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261117-d4c66638/klip-01.json",
+   "tur": "klip"
+  },
+  "jahrein-20261117-d4c66638-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093876.1839554
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261117-d4c66638/klip-02.json",
+   "tur": "klip"
+  },
+  "jahrein-20261117-d4c66638-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093876.2686858
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261117-d4c66638/klip-03.json",
+   "tur": "klip"
+  },
+  "jahrein-20261117-e88ceaac-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093876.3489394
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261117-e88ceaac/klip-01.json",
+   "tur": "klip"
+  },
+  "jahrein-20261117-e88ceaac-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093876.4331903
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261117-e88ceaac/klip-02.json",
+   "tur": "klip"
+  },
+  "jahrein-20261117-e88ceaac-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093876.515338
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261117-e88ceaac/klip-03.json",
+   "tur": "klip"
+  },
+  "jahrein-20261119-e48636f7-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093873.35584
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261119-e48636f7/klip-01.json",
+   "tur": "klip"
+  },
+  "jahrein-20261119-e48636f7-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093873.4678242
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261119-e48636f7/klip-02.json",
+   "tur": "klip"
+  },
+  "jahrein-20261119-e48636f7-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093873.5543745
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261119-e48636f7/klip-03.json",
+   "tur": "klip"
+  },
+  "jahrein-20261121-734237ac-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093870.211723
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261121-734237ac/klip-01.json",
+   "tur": "klip"
+  },
+  "jahrein-20261121-734237ac-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093870.2916353
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261121-734237ac/klip-02.json",
+   "tur": "klip"
+  },
+  "jahrein-20261121-734237ac-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093870.3718107
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261121-734237ac/klip-03.json",
+   "tur": "klip"
+  },
+  "jahrein-20261123-1zWJ1SJ6-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093866.2441282
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261123-1zWJ1SJ6/klip-01.json",
+   "tur": "klip"
+  },
   "jahrein-20261124-deae6bec-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093864.0980263
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/jahrein",
    "metin": {
@@ -8403,6 +9450,54 @@
     "zaman": "2026-11-25T16:56:47Z"
    },
    "youtube": "https://www.youtube.com/shorts/3Yzo2w6qcA8"
+  },
+  "jahrein-20261124-deae6bec-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093864.1747158
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261124-deae6bec/klip-02.json",
+   "tur": "klip"
+  },
+  "jahrein-20261124-deae6bec-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093864.2550225
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261124-deae6bec/klip-03.json",
+   "tur": "klip"
+  },
+  "jahrein-20261127-94e2e4b5-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093860.8205953
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261127-94e2e4b5/klip-01.json",
+   "tur": "klip"
+  },
+  "jahrein-20261127-94e2e4b5-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093860.900044
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261127-94e2e4b5/klip-02.json",
+   "tur": "klip"
+  },
+  "jahrein-20261127-94e2e4b5-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093860.9774716
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261127-94e2e4b5/klip-03.json",
+   "tur": "klip"
+  },
+  "jahrein-20261127-v0B4vIrH-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093861.05608
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261127-v0B4vIrH/klip-01.json",
+   "tur": "klip"
   },
   "jahrein-20261129-01a22873-klip-01": {
    "hesap": "klip",
@@ -8448,7 +9543,18 @@
    },
    "youtube": "https://www.youtube.com/shorts/tRcD7W5cUM4"
   },
+  "jahrein-20261129-16ba9316-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093858.9743505
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261129-16ba9316/klip-01.json",
+   "tur": "klip"
+  },
   "jahrein-20261129-16ba9316-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093859.048889
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/jahrein",
    "kaynak": {
@@ -8492,7 +9598,42 @@
    },
    "youtube": "https://www.youtube.com/shorts/X03UUtOlSFQ"
   },
+  "jahrein-20261129-16ba9316-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093859.1226277
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261129-16ba9316/klip-03.json",
+   "tur": "klip"
+  },
+  "jahrein-20261202-01a23787-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093855.9376116
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261202-01a23787/klip-01.json",
+   "tur": "klip"
+  },
+  "jahrein-20261202-01a23787-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093856.0116508
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261202-01a23787/klip-02.json",
+   "tur": "klip"
+  },
+  "jahrein-20261202-01a23787-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093856.0879927
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261202-01a23787/klip-03.json",
+   "tur": "klip"
+  },
   "jahrein-20261206-01a24bfd-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093850.4948657
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: celiskili_yuz)",
@@ -8579,6 +9720,9 @@
    "tur": "klip"
   },
   "jahrein-20261206-01a24bfd-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093850.6584973
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -8846,6 +9990,9 @@
    "youtube": "https://www.youtube.com/shorts/vzOwKR3NZhg"
   },
   "jahrein-20261206-01a24bfd-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093850.8376944
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_kararsiz)",
@@ -8991,7 +10138,34 @@
    "paket": "cikti/jahrein-20261206-01a24bfd/klip-03.json",
    "tur": "klip"
   },
+  "jahrein-20261208-01a257f8-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093848.6297708
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261208-01a257f8/klip-01.json",
+   "tur": "klip"
+  },
+  "jahrein-20261208-01a257f8-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093848.7023747
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261208-01a257f8/klip-02.json",
+   "tur": "klip"
+  },
+  "jahrein-20261208-01a257f8-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093848.7741504
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261208-01a257f8/klip-03.json",
+   "tur": "klip"
+  },
   "jahrein-20261210-01a2618f-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093846.6330142
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: sabit_simge)",
@@ -9073,6 +10247,9 @@
    "tur": "klip"
   },
   "jahrein-20261210-01a2618f-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093846.7430835
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: cok_yuz)",
@@ -9174,6 +10351,9 @@
    "tur": "klip"
   },
   "jahrein-20261210-01a2618f-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093847.1261237
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: celiskili_yuz)",
@@ -9235,6 +10415,9 @@
    "tur": "klip"
   },
   "jahrein-20261212-hSfUZBuR-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093840.321942
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -9518,6 +10701,9 @@
    "tur": "klip"
   },
   "jahrein-20261212-hSfUZBuR-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093840.7110415
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -9748,6 +10934,9 @@
    "tur": "klip"
   },
   "jahrein-20261213-01a26eb4-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093836.3883588
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "yüz karelerin çoğunda yok",
@@ -9869,6 +11058,9 @@
    "tur": "klip"
   },
   "jahrein-20261213-01a26eb4-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093836.6839643
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "yüz karelerin çoğunda yok",
@@ -9970,6 +11162,9 @@
    "tur": "klip"
   },
   "jahrein-20261213-01a26eb4-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093837.3008008
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "yüz karelerin çoğunda yok",
@@ -10110,7 +11305,98 @@
    "paket": "cikti/jahrein-20261213-01a26eb4/klip-03.json",
    "tur": "klip"
   },
+  "jahrein-20261216-01a27f8b-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093826.0718255
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261216-01a27f8b/klip-01.json",
+   "tur": "klip"
+  },
+  "jahrein-20261216-01a27f8b-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093826.1996987
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261216-01a27f8b/klip-02.json",
+   "tur": "klip"
+  },
+  "jahrein-20261216-01a27f8b-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093826.3212712
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261216-01a27f8b/klip-03.json",
+   "tur": "klip"
+  },
+  "jahrein-20261217-01a28556-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093823.844291
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261217-01a28556/klip-01.json",
+   "tur": "klip"
+  },
+  "jahrein-20261217-01a28556-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093824.0704477
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261217-01a28556/klip-02.json",
+   "tur": "klip"
+  },
+  "jahrein-20261217-01a28556-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093824.2012646
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261217-01a28556/klip-03.json",
+   "tur": "klip"
+  },
+  "jahrein-20261217-9JFHmDCG-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093824.338075
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261217-9JFHmDCG/klip-01.json",
+   "tur": "klip"
+  },
+  "jahrein-20261217-9JFHmDCG-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093824.5979772
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261217-9JFHmDCG/klip-02.json",
+   "tur": "klip"
+  },
+  "jahrein-20261219-01a28f97-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093819.710822
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261219-01a28f97/klip-01.json",
+   "tur": "klip"
+  },
+  "jahrein-20261219-01a28f97-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093819.8394842
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261219-01a28f97/klip-02.json",
+   "tur": "klip"
+  },
+  "jahrein-20261219-01a28f97-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093820.1481037
+   },
+   "otomatik": true,
+   "paket": "cikti/jahrein-20261219-01a28f97/klip-03.json",
+   "tur": "klip"
+  },
   "kemalcan-parlak-20261115-9ae47b40-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093878.0115316
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/kendinemuzisyen",
    "metin": {
@@ -10145,6 +11431,9 @@
    "youtube": "https://www.youtube.com/shorts/SeL2HCi9284"
   },
   "kemalcan-parlak-20261115-9ae47b40-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093878.096927
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/kendinemuzisyen",
    "metin": {
@@ -10179,7 +11468,138 @@
    },
    "youtube": "https://www.youtube.com/shorts/HT4STVMhhr8"
   },
+  "kemalcan-parlak-20261115-9ae47b40-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093878.1805239
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261115-9ae47b40/klip-03.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261117-bf478c44-canli-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093876.5980315
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261117-bf478c44/canli-01.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261117-bf478c44-canli-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093876.6800747
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261117-bf478c44/canli-02.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261117-bf478c44-canli-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093876.8672845
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261117-bf478c44/canli-03.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261117-bf478c44-canli-04": {
+   "buyuk": {
+    "oto_son_epoch": 1798093876.9469626
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261117-bf478c44/canli-04.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261117-bf478c44-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093877.0274386
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261117-bf478c44/klip-01.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261117-bf478c44-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093877.108483
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261117-bf478c44/klip-02.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261117-bf478c44-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093877.190999
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261117-bf478c44/klip-03.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261121-fc5f600b-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093870.4537463
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261121-fc5f600b/klip-01.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261121-fc5f600b-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093870.5317214
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261121-fc5f600b/klip-02.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261123-3cfd9418-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093866.3239472
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261123-3cfd9418/klip-01.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261123-3cfd9418-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093866.4005346
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261123-3cfd9418/klip-02.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261123-3cfd9418-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093866.476651
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261123-3cfd9418/klip-03.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261124-30b733f8-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093864.3305395
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261124-30b733f8/klip-01.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261124-30b733f8-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093864.4078178
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261124-30b733f8/klip-02.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261124-30b733f8-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093864.4834538
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261124-30b733f8/klip-03.json",
+   "tur": "klip"
+  },
   "kemalcan-parlak-20261124-3FWynfRH-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093864.5584786
+   },
    "hesap": "klip",
    "kanal_url": "https://www.youtube.com/@KendineMüzisyenKM",
    "metin": {
@@ -10215,7 +11635,18 @@
    },
    "youtube": "https://www.youtube.com/shorts/ZmxW5cnJZc0"
   },
+  "kemalcan-parlak-20261124-3FWynfRH-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093864.6349962
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261124-3FWynfRH/klip-02.json",
+   "tur": "klip"
+  },
   "kemalcan-parlak-20261124-3FWynfRH-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093864.7097845
+   },
    "hesap": "klip",
    "kanal_url": "https://www.youtube.com/@KendineMüzisyenKM",
    "metin": {
@@ -10252,6 +11683,9 @@
    "youtube": "https://www.youtube.com/shorts/-0BHI81X7qE"
   },
   "kemalcan-parlak-20261128-3L7RegR3-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093860.2742193
+   },
    "hesap": "klip",
    "kanal_url": "https://www.youtube.com/@KendineMüzisyenKM",
    "metin": {
@@ -10287,7 +11721,26 @@
    },
    "youtube": "https://www.youtube.com/shorts/OoZwkszra10"
   },
+  "kemalcan-parlak-20261128-3L7RegR3-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093860.3611178
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261128-3L7RegR3/klip-02.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261128-3L7RegR3-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093860.4371667
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261128-3L7RegR3/klip-03.json",
+   "tur": "klip"
+  },
   "kemalcan-parlak-20261129-d59c7c93-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093859.1952233
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/kendinemuzisyen",
    "metin": {
@@ -10324,7 +11777,98 @@
    },
    "youtube": "https://www.youtube.com/shorts/dgzeNK9Fsks"
   },
+  "kemalcan-parlak-20261129-d59c7c93-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093859.2672653
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261129-d59c7c93/klip-03.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261201-01a231f3-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093857.057433
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261201-01a231f3/klip-01.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261201-01a231f3-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093857.1293778
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261201-01a231f3/klip-02.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261201-01a231f3-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093857.2064083
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261201-01a231f3/klip-03.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261202-01a23716-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093856.1627076
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261202-01a23716/klip-01.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261202-01a23716-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093856.2352402
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261202-01a23716/klip-02.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261202-01a23716-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093856.311259
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261202-01a23716/klip-03.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261203-01a23c64-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093854.4126058
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261203-01a23c64/klip-01.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261203-01a23c64-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093854.4834063
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261203-01a23c64/klip-02.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261203-01a23c64-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093854.559312
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261203-01a23c64/klip-03.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261204-01a2415e-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093853.808292
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261204-01a2415e/klip-01.json",
+   "tur": "klip"
+  },
   "kemalcan-parlak-20261204-01a2415e-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093853.8804727
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
@@ -10401,6 +11945,9 @@
    "tur": "klip"
   },
   "kemalcan-parlak-20261204-01a2415e-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093854.023333
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "yüz karelerin çoğunda yok",
@@ -10536,7 +12083,26 @@
    "paket": "cikti/kemalcan-parlak-20261204-01a2415e/klip-03.json",
    "tur": "klip"
   },
+  "kemalcan-parlak-20261205-01a246d1-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093852.541854
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261205-01a246d1/klip-01.json",
+   "tur": "klip"
+  },
+  "kemalcan-parlak-20261205-01a246d1-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093852.6169124
+   },
+   "otomatik": true,
+   "paket": "cikti/kemalcan-parlak-20261205-01a246d1/klip-02.json",
+   "tur": "klip"
+  },
   "kemalcan-parlak-20261212-01a26a9d-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093841.077678
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
@@ -10588,6 +12154,9 @@
    "tur": "klip"
   },
   "kemalcan-parlak-20261212-01a26a9d-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093841.1736655
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
@@ -10679,6 +12248,9 @@
    "tur": "klip"
   },
   "kemalcan-parlak-20261212-01a26a9d-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093841.2672663
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: cok_yuz)",
@@ -10754,7 +12326,18 @@
    "paket": "cikti/kemalcan-parlak-20261212-01a26a9d/klip-03.json",
    "tur": "klip"
   },
+  "rraenee-20261118-13c4146d-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093875.4455822
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261118-13c4146d/klip-02.json",
+   "tur": "klip"
+  },
   "rraenee-20261118-13c4146d-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093875.5517342
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/rraenee",
    "metin": {
@@ -10791,7 +12374,154 @@
    },
    "youtube": "https://www.youtube.com/shorts/09h8mGeRF1M"
   },
+  "rraenee-20261119-aa4d56b7-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093873.6392174
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261119-aa4d56b7/klip-01.json",
+   "tur": "klip"
+  },
+  "rraenee-20261119-aa4d56b7-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093873.803733
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261119-aa4d56b7/klip-02.json",
+   "tur": "klip"
+  },
+  "rraenee-20261119-aa4d56b7-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093873.8932552
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261119-aa4d56b7/klip-03.json",
+   "tur": "klip"
+  },
+  "rraenee-20261120-43fa1bac-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093872.0128064
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261120-43fa1bac/klip-01.json",
+   "tur": "klip"
+  },
+  "rraenee-20261120-43fa1bac-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093872.096334
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261120-43fa1bac/klip-02.json",
+   "tur": "klip"
+  },
+  "rraenee-20261120-43fa1bac-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093872.1764946
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261120-43fa1bac/klip-03.json",
+   "tur": "klip"
+  },
+  "rraenee-20261121-849e9b7f-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093870.613804
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261121-849e9b7f/klip-01.json",
+   "tur": "klip"
+  },
+  "rraenee-20261121-849e9b7f-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093870.693906
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261121-849e9b7f/klip-02.json",
+   "tur": "klip"
+  },
+  "rraenee-20261121-849e9b7f-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093870.7718067
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261121-849e9b7f/klip-03.json",
+   "tur": "klip"
+  },
+  "rraenee-20261122-5dbb1e44-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093868.3142316
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261122-5dbb1e44/klip-01.json",
+   "tur": "klip"
+  },
+  "rraenee-20261122-5dbb1e44-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093868.3973496
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261122-5dbb1e44/klip-02.json",
+   "tur": "klip"
+  },
+  "rraenee-20261122-5dbb1e44-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093868.477062
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261122-5dbb1e44/klip-03.json",
+   "tur": "klip"
+  },
+  "rraenee-20261123-d15af8e8-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093866.560373
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261123-d15af8e8/klip-01.json",
+   "tur": "klip"
+  },
+  "rraenee-20261123-d15af8e8-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093866.637674
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261123-d15af8e8/klip-02.json",
+   "tur": "klip"
+  },
+  "rraenee-20261123-d15af8e8-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093866.7172315
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261123-d15af8e8/klip-03.json",
+   "tur": "klip"
+  },
+  "rraenee-20261124-6d1e7177-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093864.7892737
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261124-6d1e7177/klip-01.json",
+   "tur": "klip"
+  },
+  "rraenee-20261124-6d1e7177-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093864.868616
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261124-6d1e7177/klip-02.json",
+   "tur": "klip"
+  },
+  "rraenee-20261124-6d1e7177-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093864.9457667
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261124-6d1e7177/klip-03.json",
+   "tur": "klip"
+  },
   "rraenee-20261201-01a23271-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093857.2769473
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: celiskili_yuz)",
@@ -10893,6 +12623,9 @@
    "tur": "klip"
   },
   "rraenee-20261201-01a23271-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093857.7144737
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -11104,6 +12837,9 @@
    "tur": "klip"
   },
   "rraenee-20261201-01a23271-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093857.8908396
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
@@ -11189,7 +12925,58 @@
    "paket": "cikti/rraenee-20261201-01a23271/klip-03.json",
    "tur": "klip"
   },
+  "rraenee-20261202-01a23798-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093856.3841739
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261202-01a23798/klip-01.json",
+   "tur": "klip"
+  },
+  "rraenee-20261202-01a23798-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093856.4617822
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261202-01a23798/klip-02.json",
+   "tur": "klip"
+  },
+  "rraenee-20261202-01a23798-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093856.5401373
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261202-01a23798/klip-03.json",
+   "tur": "klip"
+  },
+  "rraenee-20261202-01a238c3-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093856.6116705
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261202-01a238c3/klip-01.json",
+   "tur": "klip"
+  },
+  "rraenee-20261202-01a238c3-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093856.6865056
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261202-01a238c3/klip-02.json",
+   "tur": "klip"
+  },
+  "rraenee-20261202-01a238c3-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093856.7595966
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261202-01a238c3/klip-03.json",
+   "tur": "klip"
+  },
   "rraenee-20261203-01a23cf4-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093854.6288307
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
@@ -11281,6 +13068,9 @@
    "tur": "klip"
   },
   "rraenee-20261203-01a23cf4-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093854.840231
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: celiskili_yuz)",
@@ -11466,7 +13256,42 @@
    "paket": "cikti/rraenee-20261203-01a23cf4/klip-02.json",
    "tur": "klip"
   },
+  "rraenee-20261203-01a23cf4-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093855.1428213
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261203-01a23cf4/klip-03.json",
+   "tur": "klip"
+  },
+  "rraenee-20261205-01a2470a-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093852.6888711
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261205-01a2470a/klip-01.json",
+   "tur": "klip"
+  },
+  "rraenee-20261205-01a2470a-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093852.7624156
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261205-01a2470a/klip-02.json",
+   "tur": "klip"
+  },
+  "rraenee-20261205-01a2470a-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093852.8338475
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261205-01a2470a/klip-03.json",
+   "tur": "klip"
+  },
   "rraenee-20261208-01a25699-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093848.8441854
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
@@ -11538,6 +13363,9 @@
    "tur": "klip"
   },
   "rraenee-20261208-01a25699-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093849.0907905
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
@@ -11674,6 +13502,9 @@
    "tur": "klip"
   },
   "rraenee-20261208-01a25699-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093849.5366504
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
@@ -11794,7 +13625,34 @@
    "paket": "cikti/rraenee-20261208-01a25699/klip-03.json",
    "tur": "klip"
   },
+  "rraenee-20261209-01a25ba4-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093848.2110035
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261209-01a25ba4/klip-01.json",
+   "tur": "klip"
+  },
+  "rraenee-20261209-01a25ba4-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093848.2805338
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261209-01a25ba4/klip-02.json",
+   "tur": "klip"
+  },
+  "rraenee-20261209-01a25ba4-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093848.3501759
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261209-01a25ba4/klip-03.json",
+   "tur": "klip"
+  },
   "rraenee-20261212-01a26a8d-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093841.410546
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -12008,6 +13866,9 @@
    "youtube": "https://www.youtube.com/shorts/JtqtSzUieZA"
   },
   "rraenee-20261212-01a26a8d-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093841.646233
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: celiskili_yuz)",
@@ -12129,6 +13990,9 @@
    "tur": "klip"
   },
   "rraenee-20261212-01a26a8d-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093842.5070932
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -12346,6 +14210,9 @@
    "tur": "klip"
   },
   "rraenee-20261213-01a27059-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093837.7118669
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: cok_yuz)",
@@ -12427,6 +14294,9 @@
    "tur": "klip"
   },
   "rraenee-20261213-01a27059-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093837.8583949
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -12700,6 +14570,9 @@
    "youtube": "https://www.youtube.com/shorts/0zcJPiFZGLU"
   },
   "rraenee-20261213-01a27059-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093838.1654866
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: celiskili_yuz)",
@@ -12795,7 +14668,210 @@
    "paket": "cikti/rraenee-20261213-01a27059/klip-03.json",
    "tur": "klip"
   },
+  "rraenee-20261215-01a27a8a-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093830.1211426
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261215-01a27a8a/klip-01.json",
+   "tur": "klip"
+  },
+  "rraenee-20261215-01a27a8a-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093830.387709
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261215-01a27a8a/klip-02.json",
+   "tur": "klip"
+  },
+  "rraenee-20261215-01a27a8a-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093830.96096
+   },
+   "otomatik": true,
+   "paket": "cikti/rraenee-20261215-01a27a8a/klip-03.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261118-63b56f9a-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093875.650316
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261118-63b56f9a/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261118-63b56f9a-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093875.7524343
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261118-63b56f9a/klip-02.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261118-63b56f9a-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093875.8323245
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261118-63b56f9a/klip-03.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261119-e5b6d95b-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093873.9767406
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261119-e5b6d95b/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261119-e5b6d95b-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093874.0597878
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261119-e5b6d95b/klip-02.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261119-e5b6d95b-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093874.149376
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261119-e5b6d95b/klip-03.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261120-ab8cefdd-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093872.2557225
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261120-ab8cefdd/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261120-ab8cefdd-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093872.3355443
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261120-ab8cefdd/klip-02.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261120-ab8cefdd-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093872.4157064
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261120-ab8cefdd/klip-03.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261121-22ca5819-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093870.8528366
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261121-22ca5819/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261121-22ca5819-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093870.9290447
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261121-22ca5819/klip-02.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261121-22ca5819-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093871.0141804
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261121-22ca5819/klip-03.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261122-afdeba95-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093868.5541022
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261122-afdeba95/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261122-afdeba95-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093868.633148
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261122-afdeba95/klip-02.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261122-afdeba95-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093869.1449275
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261122-afdeba95/klip-03.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261122-d9880c7a-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093869.221798
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261122-d9880c7a/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261122-d9880c7a-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093869.3001196
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261122-d9880c7a/klip-02.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261122-d9880c7a-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093869.3863525
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261122-d9880c7a/klip-03.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261123-70893516-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093866.8021536
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261123-70893516/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261123-70893516-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093866.8801522
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261123-70893516/klip-02.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261123-70893516-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093866.961833
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261123-70893516/klip-03.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261123-sK6cOjVt-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093867.0532813
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261123-sK6cOjVt/klip-01.json",
+   "tur": "klip"
+  },
   "tolunay-oren-20261123-sK6cOjVt-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093867.1504285
+   },
    "hesap": "klip",
    "kanal_url": "https://www.youtube.com/@TolunayOren",
    "metin": {
@@ -12831,7 +14907,58 @@
    },
    "youtube": "https://www.youtube.com/shorts/mtQ0GS25BIE"
   },
+  "tolunay-oren-20261123-sK6cOjVt-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093867.2407045
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261123-sK6cOjVt/klip-03.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261124-oVUGwP3Q-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093865.0221014
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261124-oVUGwP3Q/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261124-oVUGwP3Q-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093865.1069207
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261124-oVUGwP3Q/klip-02.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261124-oVUGwP3Q-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093865.2048986
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261124-oVUGwP3Q/klip-03.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261125-7b945630-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093863.196303
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261125-7b945630/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261125-7b945630-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093863.2928023
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261125-7b945630/klip-02.json",
+   "tur": "klip"
+  },
   "tolunay-oren-20261125-7b945630-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093863.3744512
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/tolunayoren",
    "metin": {
@@ -12867,7 +14994,42 @@
    },
    "youtube": "https://www.youtube.com/shorts/8gEzdj-0pYw"
   },
+  "tolunay-oren-20261125-o7wHIUoZ-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093863.456737
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261125-o7wHIUoZ/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261125-o7wHIUoZ-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093863.534507
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261125-o7wHIUoZ/klip-02.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261125-o7wHIUoZ-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093863.6148813
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261125-o7wHIUoZ/klip-03.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261126-bf631e29-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093861.682855
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261126-bf631e29/klip-01.json",
+   "tur": "klip"
+  },
   "tolunay-oren-20261126-bf631e29-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093861.768807
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/tolunayoren",
    "metin": {
@@ -12903,7 +15065,26 @@
    },
    "youtube": "https://www.youtube.com/shorts/Vo1mhrfdTRA"
   },
+  "tolunay-oren-20261126-bf631e29-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093861.8578098
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261126-bf631e29/klip-03.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261126-tkm0Pz-j-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093861.940769
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261126-tkm0Pz-j/klip-01.json",
+   "tur": "klip"
+  },
   "tolunay-oren-20261126-tkm0Pz-j-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093862.0199811
+   },
    "hesap": "klip",
    "kanal_url": "https://www.youtube.com/@TolunayOren",
    "metin": {
@@ -12939,7 +15120,34 @@
    },
    "youtube": "https://www.youtube.com/shorts/CCx8vC6URQM"
   },
+  "tolunay-oren-20261126-tkm0Pz-j-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093862.1022217
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261126-tkm0Pz-j/klip-03.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261127-52kRfZp8-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093861.1329207
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261127-52kRfZp8/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261127-52kRfZp8-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093861.2092366
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261127-52kRfZp8/klip-02.json",
+   "tur": "klip"
+  },
   "tolunay-oren-20261127-52kRfZp8-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093861.2867856
+   },
    "hesap": "klip",
    "kanal_url": "https://www.youtube.com/@TolunayOren",
    "metin": {
@@ -12975,7 +15183,18 @@
    },
    "youtube": "https://www.youtube.com/shorts/oNRfhMDu3XE"
   },
+  "tolunay-oren-20261127-a4ca3092-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093861.3648489
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261127-a4ca3092/klip-01.json",
+   "tur": "klip"
+  },
   "tolunay-oren-20261127-a4ca3092-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093861.4415588
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/tolunayoren",
    "metin": {
@@ -13012,7 +15231,26 @@
    },
    "youtube": "https://www.youtube.com/shorts/iWRPORY5MZw"
   },
+  "tolunay-oren-20261127-a4ca3092-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093861.5170758
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261127-a4ca3092/klip-03.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261129-ab99631b-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093859.3402488
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261129-ab99631b/klip-01.json",
+   "tur": "klip"
+  },
   "tolunay-oren-20261129-ab99631b-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093859.4156
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/tolunayoren",
    "metin": {
@@ -13050,6 +15288,9 @@
    "youtube": "https://www.youtube.com/shorts/lJdMH14Bf9g"
   },
   "tolunay-oren-20261129-ab99631b-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093859.48721
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/tolunayoren",
    "metin": {
@@ -13086,7 +15327,74 @@
    },
    "youtube": "https://www.youtube.com/shorts/G2gzW--nFQA"
   },
+  "tolunay-oren-20261130-01a22e6f-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093858.523543
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261130-01a22e6f/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261201-01a232be-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093858.0712664
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261201-01a232be/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261201-01a232be-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093858.145408
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261201-01a232be/klip-02.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261201-01a232be-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093858.2205455
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261201-01a232be/klip-03.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261203-01a23cf1-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093855.2133422
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261203-01a23cf1/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261203-01a23cf1-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093855.2844393
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261203-01a23cf1/klip-02.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261203-01a23cf1-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093855.3571768
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261203-01a23cf1/klip-03.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261204-01a2424b-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093854.133415
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261204-01a2424b/klip-01.json",
+   "tur": "klip"
+  },
   "tolunay-oren-20261206-01a24c7e-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093850.9688828
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -13335,6 +15643,9 @@
    "youtube": "https://www.youtube.com/shorts/5bHKFVXv_2A"
   },
   "tolunay-oren-20261206-01a24d5c-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093851.2733119
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -13551,6 +15862,9 @@
    "tur": "klip"
   },
   "tolunay-oren-20261206-01a24d5c-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093762.629188
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_ortada)",
@@ -13657,6 +15971,9 @@
    "tur": "klip"
   },
   "tolunay-oren-20261206-01a24d5c-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093851.4400222
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -13826,7 +16143,26 @@
    "paket": "cikti/tolunay-oren-20261206-01a24d5c/klip-03.json",
    "tur": "klip"
   },
+  "tolunay-oren-20261207-01a251d1-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093850.0419166
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261207-01a251d1/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261207-01a251d1-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093850.1129413
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261207-01a251d1/klip-02.json",
+   "tur": "klip"
+  },
   "tolunay-oren-20261210-01a26147-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093847.3364272
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -14041,6 +16377,9 @@
    "tur": "klip"
   },
   "tolunay-oren-20261210-01a26147-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093847.4988406
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -14234,7 +16573,18 @@
    "paket": "cikti/tolunay-oren-20261210-01a26147/klip-02.json",
    "tur": "klip"
   },
+  "tolunay-oren-20261210-01a26147-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093847.6326377
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261210-01a26147/klip-03.json",
+   "tur": "klip"
+  },
   "tolunay-oren-20261211-01a2664c-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093844.4819179
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
@@ -14341,6 +16691,9 @@
    "tur": "klip"
   },
   "tolunay-oren-20261211-01a2664c-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093844.594539
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_ortada)",
@@ -14417,6 +16770,9 @@
    "tur": "klip"
   },
   "tolunay-oren-20261211-01a2664c-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093844.7363513
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_ortada)",
@@ -14498,6 +16854,9 @@
    "tur": "klip"
   },
   "tolunay-oren-20261211-01a2667b-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093844.8556216
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "yüz çok küçük",
@@ -14609,6 +16968,9 @@
    "tur": "klip"
   },
   "tolunay-oren-20261211-01a2667b-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093844.9803724
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -14794,6 +17156,9 @@
    "tur": "klip"
   },
   "tolunay-oren-20261211-01a2667b-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093845.1364596
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -14993,6 +17358,9 @@
    "tur": "klip"
   },
   "tolunay-oren-20261211-01a266e0-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093845.3695126
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
@@ -15089,6 +17457,9 @@
    "tur": "klip"
   },
   "tolunay-oren-20261211-01a266e0-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093845.4762096
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
@@ -15185,6 +17556,9 @@
    "tur": "klip"
   },
   "tolunay-oren-20261211-01a266e0-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093845.5831823
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_ortada)",
@@ -15306,6 +17680,9 @@
    "tur": "klip"
   },
   "tolunay-oren-20261211-01a26713-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093845.7266204
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -15500,6 +17877,9 @@
    "youtube": "https://www.youtube.com/shorts/UPmJU1fHJf0"
   },
   "tolunay-oren-20261211-01a26713-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093845.9738
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -15711,6 +18091,9 @@
    "youtube": "https://www.youtube.com/shorts/IGXgNX1Tw-c"
   },
   "tolunay-oren-20261211-01a26713-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093846.156316
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -15932,6 +18315,9 @@
    "youtube": "https://www.youtube.com/shorts/3HQFBHSIMjM"
   },
   "tolunay-oren-20261213-01a270ce-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093838.3170907
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -16194,6 +18580,9 @@
    "youtube": "https://www.youtube.com/shorts/uInPJswyBZ4"
   },
   "tolunay-oren-20261213-01a270ce-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093838.6096833
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: cok_yuz)",
@@ -16310,6 +18699,9 @@
    "tur": "klip"
   },
   "tolunay-oren-20261213-01a270ce-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093838.7570026
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -16535,6 +18927,9 @@
    "youtube": "https://www.youtube.com/shorts/DBRLVCExR1I"
   },
   "tolunay-oren-20261213-Miaxm4sp-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093838.9071455
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "yüz karelerin çoğunda yok",
@@ -16621,6 +19016,9 @@
    "tur": "klip"
   },
   "tolunay-oren-20261213-Miaxm4sp-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093839.2206016
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -16808,6 +19206,9 @@
    "youtube": "https://www.youtube.com/shorts/m_wohqo0gxo"
   },
   "tolunay-oren-20261214-MfHJip4r-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093832.8930097
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -17031,6 +19432,9 @@
    "youtube": "https://www.youtube.com/shorts/MWShgYPX8-I"
   },
   "tolunay-oren-20261214-MfHJip4r-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093833.0601645
+   },
    "hesap": "klip",
    "kalite": {
     "gorunurluk": {
@@ -17346,6 +19750,9 @@
    "youtube": "https://www.youtube.com/shorts/cnkXh3LMCAk"
   },
   "tolunay-oren-20261214-MfHJip4r-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093833.3624842
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -17576,7 +19983,130 @@
    "paket": "cikti/tolunay-oren-20261214-MfHJip4r/klip-03.json",
    "tur": "klip"
   },
+  "tolunay-oren-20261215-01a27b34-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093831.1423948
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261215-01a27b34/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261215-01a27b34-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093831.264821
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261215-01a27b34/klip-02.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261215-01a27b34-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093831.364351
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261215-01a27b34/klip-03.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261216-01a27c3d-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093826.5332923
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261216-01a27c3d/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261216-01a27c3d-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093826.8590727
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261216-01a27c3d/klip-02.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261216-01a27c3d-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093827.019114
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261216-01a27c3d/klip-03.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261216-01a28020-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093827.2327325
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261216-01a28020/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261216-01a28020-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093827.3442576
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261216-01a28020/klip-02.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261216-01a28020-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093827.4755392
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261216-01a28020/klip-03.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261218-01a28add-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093822.2973428
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261218-01a28add/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261218-01a28add-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093822.6603796
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261218-01a28add/klip-02.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261218-01a28add-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093823.0191936
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261218-01a28add/klip-03.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261219-6jTElsL--klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093820.3071225
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261219-6jTElsL-/klip-01.json",
+   "tur": "klip"
+  },
+  "tolunay-oren-20261219-6jTElsL--klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093820.4815762
+   },
+   "otomatik": true,
+   "paket": "cikti/tolunay-oren-20261219-6jTElsL-/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261117-6bbe5c53-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093877.271929
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261117-6bbe5c53/klip-01.json",
+   "tur": "klip"
+  },
   "wtcn-20261117-6bbe5c53-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093877.3556976
+   },
    "kanal_url": "https://kick.com/wtcn",
    "metin": {
     "aciklama": "Kaynak: https://kick.com/wtcn",
@@ -17596,6 +20126,9 @@
    "yayinci": "wtcN"
   },
   "wtcn-20261117-6bbe5c53-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093877.4511545
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/wtcn",
    "metin": {
@@ -17630,7 +20163,50 @@
    },
    "youtube": "https://www.youtube.com/shorts/AvTUSOXFbqc"
   },
+  "wtcn-20261119-127451ac-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093874.2318866
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261119-127451ac/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261119-127451ac-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093874.3187003
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261119-127451ac/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261119-127451ac-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093874.399364
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261119-127451ac/klip-03.json",
+   "tur": "klip"
+  },
+  "wtcn-20261119-4ff30ee8-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093874.4831815
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261119-4ff30ee8/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261119-4ff30ee8-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093874.5646982
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261119-4ff30ee8/klip-02.json",
+   "tur": "klip"
+  },
   "wtcn-20261119-e0ca1c15-canli-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093874.6477215
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/wtcn",
    "metin": {
@@ -17665,7 +20241,18 @@
    },
    "youtube": "https://www.youtube.com/shorts/nzv-gykjUbM"
   },
+  "wtcn-20261119-e0ca1c15-canli-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093874.7357786
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261119-e0ca1c15/canli-02.json",
+   "tur": "klip"
+  },
   "wtcn-20261119-e0ca1c15-canli-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093874.8199854
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/wtcn",
    "metin": {
@@ -17700,7 +20287,250 @@
    },
    "youtube": "https://www.youtube.com/shorts/s2z3QsNWrJc"
   },
+  "wtcn-20261119-e0ca1c15-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093874.9010212
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261119-e0ca1c15/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261119-e0ca1c15-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093874.9887125
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261119-e0ca1c15/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261119-e0ca1c15-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093875.0792034
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261119-e0ca1c15/klip-03.json",
+   "tur": "klip"
+  },
+  "wtcn-20261120-1fb6f606-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093872.50261
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261120-1fb6f606/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261120-1fb6f606-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093872.5871298
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261120-1fb6f606/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261120-1fb6f606-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093872.6686668
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261120-1fb6f606/klip-03.json",
+   "tur": "klip"
+  },
+  "wtcn-20261120-88870ba2-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093872.7502677
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261120-88870ba2/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261120-88870ba2-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093872.8320885
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261120-88870ba2/klip-03.json",
+   "tur": "klip"
+  },
+  "wtcn-20261121-a7029d3d-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093871.1030703
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261121-a7029d3d/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261121-cb6cf124-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093871.1986108
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261121-cb6cf124/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261121-cb6cf124-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093871.2908387
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261121-cb6cf124/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261121-cb6cf124-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093871.4026313
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261121-cb6cf124/klip-03.json",
+   "tur": "klip"
+  },
+  "wtcn-20261122-39d3b010-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093869.4704802
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261122-39d3b010/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261122-39d3b010-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093869.5510857
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261122-39d3b010/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261122-39d3b010-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093869.6446016
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261122-39d3b010/klip-03.json",
+   "tur": "klip"
+  },
+  "wtcn-20261123-1e11cc05-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093867.3197234
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261123-1e11cc05/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261123-1e11cc05-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093867.413131
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261123-1e11cc05/klip-03.json",
+   "tur": "klip"
+  },
+  "wtcn-20261124-8ed886eb-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093865.2836015
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261124-8ed886eb/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261124-8ed886eb-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093865.3760307
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261124-8ed886eb/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261124-8ed886eb-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093865.4546614
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261124-8ed886eb/klip-03.json",
+   "tur": "klip"
+  },
+  "wtcn-20261125-BXAoIuEB-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093863.6987927
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261125-BXAoIuEB/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261125-BXAoIuEB-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093863.775026
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261125-BXAoIuEB/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261126-alMOvgAZ-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093862.1854444
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261126-alMOvgAZ/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261126-alMOvgAZ-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093862.2691147
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261126-alMOvgAZ/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261126-alMOvgAZ-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093862.3452327
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261126-alMOvgAZ/klip-03.json",
+   "tur": "klip"
+  },
+  "wtcn-20261126-esEZ34p0-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093862.422361
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261126-esEZ34p0/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261126-esEZ34p0-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093862.499625
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261126-esEZ34p0/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261126-esEZ34p0-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093862.6032145
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261126-esEZ34p0/klip-03.json",
+   "tur": "klip"
+  },
+  "wtcn-20261127-5f2902a7-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093861.595858
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261127-5f2902a7/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261128-d56a002b-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093860.510735
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261128-d56a002b/klip-02.json",
+   "tur": "klip"
+  },
   "wtcn-20261128-d56a002b-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093860.5867858
+   },
    "hesap": "klip",
    "kanal_url": "https://kick.com/wtcn",
    "metin": {
@@ -17737,7 +20567,98 @@
    },
    "youtube": "https://www.youtube.com/shorts/MTE5pWI5EHs"
   },
+  "wtcn-20261129--Oz_KjxT-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093859.5627325
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261129--Oz_KjxT/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261129--Oz_KjxT-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093859.6424198
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261129--Oz_KjxT/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261129--Oz_KjxT-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093859.7213984
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261129--Oz_KjxT/klip-03.json",
+   "tur": "klip"
+  },
+  "wtcn-20261130-01a22e0c-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093858.5965788
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261130-01a22e0c/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261130-01a22e0c-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093858.6732225
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261130-01a22e0c/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261130-01a22e0c-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093858.747784
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261130-01a22e0c/klip-03.json",
+   "tur": "klip"
+  },
+  "wtcn-20261130-01a22ed1-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093858.8243291
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261130-01a22ed1/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261130-01a22ed1-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093858.899725
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261130-01a22ed1/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261201-01a23249-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093858.2982266
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261201-01a23249/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261201-01a23249-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093858.3728023
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261201-01a23249/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261201-01a23249-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093858.448545
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261201-01a23249/klip-03.json",
+   "tur": "klip"
+  },
   "wtcn-20261205-01a24760-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093852.906243
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -17931,6 +20852,9 @@
    "tur": "klip"
   },
   "wtcn-20261205-01a24760-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093853.0568242
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: celiskili_yuz)",
@@ -18022,6 +20946,9 @@
    "tur": "klip"
   },
   "wtcn-20261206-01a24c8e-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093851.5572002
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -18176,6 +21103,9 @@
    "tur": "klip"
   },
   "wtcn-20261206-01a24c8e-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093851.6802123
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -18385,7 +21315,34 @@
    "paket": "cikti/wtcn-20261206-01a24c8e/klip-02.json",
    "tur": "klip"
   },
+  "wtcn-20261208-01a257b0-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093849.8348742
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261208-01a257b0/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261208-01a257b0-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093849.9055617
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261208-01a257b0/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261208-01a257b0-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093849.9728856
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261208-01a257b0/klip-03.json",
+   "tur": "klip"
+  },
   "wtcn-20261214-01a275dc-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093833.866855
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": "kamera paneli yok (düzen tek: yuz_yok)",
@@ -18487,6 +21444,9 @@
    "tur": "klip"
   },
   "wtcn-20261214-01a275dc-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093833.959423
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -18634,6 +21594,9 @@
    "tur": "klip"
   },
   "wtcn-20261214-01a275dc-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093834.2152035
+   },
    "kalite": {
     "gorunurluk": {
      "ayrinti": null,
@@ -18787,8 +21750,105 @@
    },
    "paket": "cikti/wtcn-20261214-01a275dc/klip-03.json",
    "tur": "klip"
+  },
+  "wtcn-20261216-01a27fb5-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093827.680703
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261216-01a27fb5/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261216-01a27fb5-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093828.0326238
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261216-01a27fb5/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261216-01a27fb5-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093828.3703067
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261216-01a27fb5/klip-03.json",
+   "tur": "klip"
+  },
+  "wtcn-20261216-01a280af-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093828.8142958
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261216-01a280af/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261216-01a280af-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093828.9654753
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261216-01a280af/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261216-01a280af-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093829.0780401
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261216-01a280af/klip-03.json",
+   "tur": "klip"
+  },
+  "wtcn-20261217-01a2846f-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093824.832948
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261217-01a2846f/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261217-01a2846f-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093825.268741
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261217-01a2846f/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261217-01a2846f-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093825.492682
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261217-01a2846f/klip-03.json",
+   "tur": "klip"
+  },
+  "wtcn-20261219-01a28f71-klip-01": {
+   "buyuk": {
+    "oto_son_epoch": 1798093820.8964064
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261219-01a28f71/klip-01.json",
+   "tur": "klip"
+  },
+  "wtcn-20261219-01a28f71-klip-02": {
+   "buyuk": {
+    "oto_son_epoch": 1798093821.05774
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261219-01a28f71/klip-02.json",
+   "tur": "klip"
+  },
+  "wtcn-20261219-01a28f71-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798093821.2223341
+   },
+   "otomatik": true,
+   "paket": "cikti/wtcn-20261219-01a28f71/klip-03.json",
+   "tur": "klip"
   }
  },
+ "rev": 474,
  "surum": 1,
  "taban": "https://medya.ctrl-agame.com/v/"
 }
