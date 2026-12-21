@@ -21,17 +21,49 @@ def test_acp_inherited_stdout_cannot_extend_timeout(tmp_path, monkeypatch, tree_
         def no_tree_kill(*args, **kwargs):
             raise OSError('taskkill unavailable')
         monkeypatch.setattr(ag.subprocess, 'run', no_tree_kill)
+    # The grandchild itself announces that it owns stdout. Wait inside Popen, before
+    # _oturum starts its timeout, so a slow spawn cannot skip the inherited-pipe case.
+    ready, release = tmp_path / 'ready', tmp_path / 'release'
+    grandchild = """
+import pathlib, time
+print("holding stdout", flush=True)
+pathlib.Path("ready").touch()
+deadline = time.monotonic() + 7
+while not pathlib.Path("release").exists() and time.monotonic() < deadline:
+    time.sleep(0.02)
+"""
     child = (
         "import subprocess, sys, time; "
-        "subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(30)']); "
+        f"subprocess.Popen([sys.executable, '-S', '-c', {grandchild!r}], stdout=sys.stdout); "
         "time.sleep(30)"
     )
-    start = time.monotonic()
-    with pytest.raises(subprocess.TimeoutExpired):
-        ag._oturum([sys.executable, '-c', child], tmp_path, [{'type': 'text', 'text': 'hi'}], 0.4)
-    # Bound = 0.4 s timeout + 0.8 s cleanup deadline + Windows Python spawn/teardown slack under load.
-    # Waiting on the grandchild would take ~30 s, so 3 s still proves the pipe cannot extend the timeout.
-    assert time.monotonic() - start < 3.0
+    cmd = [sys.executable, '-S', '-c', child]
+    popen = subprocess.Popen
+    start = None
+
+    def prepared(args, **kwargs):
+        nonlocal start
+        process = popen(args, **kwargs)
+        if args == cmd:  # taskkill also uses Popen
+            deadline = time.monotonic() + 10
+            while not ready.exists():
+                if process.poll() is not None or time.monotonic() >= deadline:
+                    process.kill()
+                    process.wait(timeout=2)
+                    pytest.fail('grandchild did not acquire stdout')
+                time.sleep(0.01)
+            start = time.monotonic()  # _oturum starts its timeout only after Popen returns
+        return process
+
+    monkeypatch.setattr(ag.subprocess, 'Popen', prepared)
+    try:
+        with pytest.raises(subprocess.TimeoutExpired):
+            ag._oturum(cmd, tmp_path, [{'type': 'text', 'text': 'hi'}], 0.4)
+        assert ready.exists()
+        # 0.4 s timeout + 0.8 s cleanup deadline + Windows teardown slack.
+        assert time.monotonic() - start < 3.0
+    finally:
+        release.touch()  # promptly release a surviving helper even if tree cleanup failed
 
 
 def test_komixi_billing_falls_over_same_family_and_restores_api(tmp_path, monkeypatch):
