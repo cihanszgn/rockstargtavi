@@ -32,7 +32,7 @@ import klip_manifest as km
 
 KURAL = {"tur": "buyuk", "surum": ko.KURAL_SURUM}
 KURAL_AD = f"buyuk-{ko.KURAL_SURUM}"
-ISTEM_SURUMU = 1
+ISTEM_SURUMU = 2
 ASTRA_EK = ("\nBağımsız ikinci büyük model olarak değerlendir. Ekli 6 karelik görsel şeridi (varsa) ve zamanlı dökümü "
             "birlikte incele; yalnızca gerçek söz, görsel kanıt ve zamanlara göre puanla.\n<kesit>")
 
@@ -73,7 +73,24 @@ class _Kos:
 
     @property
     def sure(self) -> float:
-        return float(self.jp["klip_bitis_sn"]) - float(self.jp["klip_baslangic_sn"])
+        ham = float(self.jp["klip_bitis_sn"]) - float(self.jp["klip_baslangic_sn"])
+        paket = self.o.get("paket")
+        video = paket.get("video") if isinstance(paket, dict) else None
+        kurgu = video.get("kurgu") if isinstance(video, dict) else None
+        if isinstance(kurgu, dict):
+            araliklar = kurgu.get("korunan_araliklar")
+            if isinstance(araliklar, list) and araliklar:
+                parcalar = [(float(p[0]), float(p[1])) for p in araliklar
+                            if isinstance(p, (list, tuple)) and len(p) == 2 and _sayi(p[0]) and _sayi(p[1])
+                            and float(p[1]) > float(p[0])]
+                if len(parcalar) == len(araliklar):
+                    toplam = sum(b - a for a, b in parcalar)
+                    if _sayi(toplam) and 0 < toplam <= ham + 0.5:
+                        return toplam
+            cik = kurgu.get("cikarilan_sn")
+            if _sayi(cik) and 0 <= float(cik) < ham:
+                return ham - float(cik)
+        return ham
 
     @property
     def dizin(self) -> pathlib.Path:
@@ -925,6 +942,7 @@ def aday(o, kayit, *, yeniden=False, manifest=None, ort: Ortam | None = None) ->
     Eski kararı olan ya da yeniden incelenen klip `backfill` payına işaretlenir (satır 10)."""
     u = uygunluk(o, kayit, manifest=manifest, ort=ort)
     o["_sinif"] = u.sinif
+    o.pop("_oncelik", None)
     if u.sinif == "DEGERLENDIR":
         if yeniden or (isinstance(kayit, dict) and any(kayit.get(a) for a in ESKI_KARAR)):
             o["_oncelik"] = "backfill"

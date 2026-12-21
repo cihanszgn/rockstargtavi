@@ -330,15 +330,47 @@ NEON_KLIP_SEMA = {
 }
 
 
+def _kurgu_araliklari(klip: dict) -> list[tuple[float, float]] | None:
+    """Paketteki silence-edit (kurgu) korunan aralıklarını doğrular; yoksa None."""
+    v = klip.get('video') if isinstance(klip, dict) else None
+    kg = v.get('kurgu') if isinstance(v, dict) else None
+    ar = kg.get('korunan_araliklar') if isinstance(kg, dict) else None
+    if not isinstance(ar, list) or not ar:
+        return None
+    out: list[tuple[float, float]] = []
+    for pair in ar:
+        if not isinstance(pair, (list, tuple)) or len(pair) != 2:
+            return None
+        if isinstance(pair[0], bool) or isinstance(pair[1], bool):
+            return None
+        try:
+            a, b = float(pair[0]), float(pair[1])
+        except (TypeError, ValueError):
+            return None
+        if not (math.isfinite(a) and math.isfinite(b) and b > a):
+            return None
+        out.append((a, b))
+    return out
+
+
 def _goreli_dokum_satirlari(klip: dict) -> list[dict]:
-    """Klip döküm cümlelerini klibin başına göre (0..sure sn) göreli zamanlara çevirir."""
+    """Klip döküm cümlelerini klibin başına göre (0..sure sn) göreli zamanlara çevirir.
+    Kurgu (sessizlik kesimi) uygulanmışsa cümle zamanları kesilmiş videonun saatine eşlenir."""
     bas = float(klip.get('klip_baslangic_sn') or 0.0)
+    araliklar = _kurgu_araliklari(klip)
+    if araliklar:
+        import klip_kurgu
     satirlar = []
     for s in klip.get('dokum_cumleleri') or []:
         if not isinstance(s, dict) or not str(s.get('metin') or '').strip():
             continue
-        sb = max(0.0, round(float(s.get('bas', bas)) - bas, 2))
-        se = max(sb, round(float(s.get('bit', bas)) - bas, 2))
+        rb = max(0.0, float(s.get('bas', bas)) - bas)
+        re_ = max(rb, float(s.get('bit', bas)) - bas)
+        if araliklar:
+            rb = klip_kurgu.zaman_cevir_yakin(rb, araliklar)
+            re_ = max(rb, klip_kurgu.zaman_cevir_yakin(re_, araliklar))
+        sb = max(0.0, round(rb, 2))
+        se = max(sb, round(re_, 2))
         satirlar.append({'bas': sb, 'bit': se, 'metin': str(s['metin']).strip()})
     return satirlar
 
@@ -364,6 +396,7 @@ def _neon_klip_istemi(vod: dict, klip: dict, sure_sn: float, goreli_cumle: list[
         '   - 7-10: standalone funny setup + clear payoff for viewers without stream context.\n'
         '   - 4-6: mildly amusing / entertaining. 0-3: boring, inside joke, technical talk, or yelling with no joke.\n'
         '   - Quote verbatim Turkish words from goreli_dokum (if present) or exact heard speech in "alinti" (punchline) and "kurulum_alintisi" (setup), with CLIP-RELATIVE timestamps in seconds (0 <= kurulum_sn <= espri_sn < klip_sure_sn).\n'
+        '   - Shorts hook rule: setup MUST start in the first 3 seconds (0 <= kurulum_sn <= 3.0). Quote the opening setup sentence within [0, 3.0]s if the premise starts there; only report kurulum_sn > 3.0 if the first 3 seconds genuinely contain dead air or unrelated filler before the setup begins.\n'
         '   - If the funny moment is non-speech visual comedy, set gorsel_komedi=true and list timestamped gorsel_olaylar ([{sn, olay}]).\n'
         '3. Trim & technical QA:\n'
         '   - If dead air before setup > 3s, suggest onerilen_bas_kaydir_sn (>0); else 0. If trailing dead air at end, suggest negative onerilen_son_kaydir_sn; else 0.\n'
@@ -430,7 +463,11 @@ def _inceleme_paketi_kur(
     else:
         baslik = None
 
-    # İstem göreli (CLIP-RELATIVE) saniye ister; her zaman klip başlangıcı `bas` eklenir (tahmin yapılmaz).
+    # İstem göreli (CLIP-RELATIVE) saniye ister; kurgu varsa önce kaynak saatine çevrilir, sonra `bas` eklenir.
+    araliklar = _kurgu_araliklari(klip)
+    if araliklar:
+        import klip_kurgu
+
     def _mutlak_sn(v) -> float:
         try:
             x = float(v)
@@ -438,12 +475,23 @@ def _inceleme_paketi_kur(
             return bas
         if not math.isfinite(x):
             return bas
+        if araliklar:
+            x = klip_kurgu.kaynak_zamani(max(0.0, x), araliklar)
         return round(min(max(bas, bas + x), max(bas, bit - 0.05)), 2)
 
     espri_mutlak = _mutlak_sn(ham.get('espri_sn', 0))
     kurulum_mutlak = _mutlak_sn(ham.get('kurulum_sn', 0))
     if kurulum_mutlak > espri_mutlak:
         kurulum_mutlak = espri_mutlak
+
+    gorsel_olaylar = []
+    for o in list(ham.get('gorsel_olaylar') or [])[:10]:
+        sn = o.get('sn') if isinstance(o, dict) else None
+        if (isinstance(o, dict) and araliklar and isinstance(sn, (int, float))
+                and not isinstance(sn, bool) and math.isfinite(sn)):
+            gorsel_olaylar.append({**o, 'sn': round(klip_kurgu.kaynak_zamani(max(0.0, float(sn)), araliklar), 2)})
+        else:
+            gorsel_olaylar.append(o)
 
     juri_oyu = {
         'model': model_adi,
@@ -455,7 +503,7 @@ def _inceleme_paketi_kur(
         'kurulum_sn': kurulum_mutlak,
         'kurulum_goreli_sn': round(float(ham.get('kurulum_sn', 0) or 0), 2),
         'gorsel_komedi': bool(ham.get('gorsel_komedi')),
-        'gorsel_olaylar': list(ham.get('gorsel_olaylar') or [])[:10],
+        'gorsel_olaylar': gorsel_olaylar,
         'gerekce': str(ham.get('gerekce') or '').strip()[:300],
         'sure_sn': cagri_sure_sn,
     }
@@ -495,7 +543,7 @@ def _inceleme_paketi_kur(
         'senkron_sorunu': bool(ham.get('senkron_sorunu')),
         'kadraj_sorunu': bool(ham.get('kadraj_sorunu')),
         'sorunlar': [str(s).strip() for s in (ham.get('sorunlar') or []) if str(s).strip()][:10],
-        'gorsel_olaylar': list(ham.get('gorsel_olaylar') or [])[:10],
+        'gorsel_olaylar': gorsel_olaylar,
         'konusma_kaynak_denetimi': konusma_kaynak,
         'sosyal_kaynak_denetimi': sosyal_kaynak,
         'juri_oyu': juri_oyu,

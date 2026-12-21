@@ -137,6 +137,35 @@ def zaman_cevir(t, intervals):
     return None
 
 
+def zaman_cevir_yakin(t, intervals):
+    """Source-relative time -> edited-video time, snapping cut-gap points to the splice boundary."""
+    if not intervals:
+        return t
+    elapsed = 0.0
+    for a, b in intervals:
+        if t < a:
+            return elapsed
+        if t <= b:
+            return elapsed + (t - a)
+        elapsed += b - a
+    return elapsed
+
+
+def kaynak_zamani(t, intervals):
+    """Inverse of `zaman_cevir`: edited-video time -> source-relative time."""
+    if not intervals:
+        return t
+    if t <= 0.0:
+        return intervals[0][0]
+    elapsed = 0.0
+    for a, b in intervals:
+        span = b - a
+        if t <= elapsed + span + 1e-7:
+            return a + min(span, max(0.0, t - elapsed))
+        elapsed += span
+    return intervals[-1][1]
+
+
 def _temiz(text):
     # ASR is untrusted text, never an ASS override or control sequence.
     return re.sub(r'\s+', ' ', re.sub(r'\{[^}]*\}', '', str(text)).replace('\\', '')).strip()
