@@ -1538,8 +1538,9 @@ class Hat:
 
     def zincir(self, stage, models, prompt, validate, retries=1, allowed=None, yedek_aile=False, yedekler=()):
         # yedekler: bu zincir sonuç vermezse çağıranın deneyeceği modeller; abonelikli model onların süresini yemez.
-        yedek_payi = min((self.cagri_suresi(stage, s) for s in yedekler), default=0)
-        yedek_saglam = any(not self.saglik.bekliyor(s['ad']) for s in yedekler)
+        # Soğuyan ya da kalan süreye sığmayan yedek sayılmaz: yoksa çalışabilecek tek denetçi boşuna atlanır.
+        yedek_payi = min((self.cagri_suresi(stage, s) for s in yedekler if not self.saglik.bekliyor(s['ad'])), default=0)
+        yedek_saglam = 0 < yedek_payi <= self.model_butcesi() if yedekler else False
         # Sağlayıcı arızası (kota, zaman aşımı, süreç hatası); bozuk içerik sayılmaz.
         self.zincir_ariza = False
         self.zincir_ortam = False

@@ -263,6 +263,18 @@ class AbonelikTests(unittest.TestCase):
         self.assertEqual(cagrilar, [OPUS])
         self.assertEqual(len(accepted), 1)
 
+    def test_cooling_fallback_does_not_hold_back_a_healthy_opus(self):
+        self.sogut(NEMOTRON, OPENCODE)
+        accepted, cagrilar = self.butceli_denetle(150, 1, KARAR)
+        self.assertEqual(cagrilar, [OPUS])
+        self.assertEqual(len(accepted), 1)
+
+    def test_cooling_opus_is_the_last_resort_when_the_fallback_does_not_fit(self):
+        self.sogut(OPUS)
+        accepted, cagrilar = self.butceli_denetle(110, 1, KARAR)
+        self.assertEqual(cagrilar, [OPUS])
+        self.assertEqual(len(accepted), 1)
+
     def test_stderr_is_classified_even_when_the_envelope_has_another_result(self):
         exc = RuntimeError('claude (1): kuyruk')
         exc.stdout, exc.stderr = zarf('Execution error', True), 'OAuth token has expired · Please run /login'
