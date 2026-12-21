@@ -623,11 +623,16 @@ def medya_proxy_hazirla(
 
 # ---------------------------------------------------------------- Quota Board & Cooldowns
 
+def _on_odeme_tukendi(metin: str) -> bool:
+    """Billing exhaustion needs a long backoff, not transient quota retries."""
+    return bool(re.search(r"\b402\b|prepayment credits are depleted", str(metin or ""), re.I))
+
+
 def kota_hatasi_mi(metin: str) -> bool:
     s = str(metin or "").lower()
     if not s:
         return False
-    return bool(re.search(
+    return _on_odeme_tukendi(s) or bool(re.search(
         r"\b429\b|resource_exhausted|quota|usage[\s_-]*limit|rate[\s_-]*limit|too many requests|"
         r"you've hit your limit|exhausted your capacity|capacity exceeded|freeusagelimit",
         s,
@@ -825,6 +830,8 @@ def _gercek_kota_kaydet_epoch(
     """Same as gercek_kota_kaydet but returns the reset moment as epoch seconds (zone-free, F2)."""
     now = time.time() if simdi is None else float(simdi)
     bitis = kota_bitisi_coz(hata_metni, now) or (now + varsayilan_saat * 3600)
+    if _on_odeme_tukendi(hata_metni):
+        bitis = max(bitis, now + 6 * 3600)
     bitis_yerel = _yerel_zaman_str(bitis)
     bitis_utc = _utc_iso(bitis)
     temiz = _temiz_metin(hata_metni, 220)
