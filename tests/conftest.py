@@ -144,6 +144,21 @@ def _tara(kok: pathlib.Path, derinlik: int | None) -> set[str]:
 _taban: set[str] = set()
 
 
+@pytest.fixture(scope="session", autouse=True)
+def _github_yazimini_engelle():
+    """Block GitHub transports in subprocesses while allowing local bare test repositories."""
+    with pytest.MonkeyPatch.context() as patch:
+        prefixes = ("https://github.com/", "git@github.com:", "ssh://git@github.com/")
+        patch.setenv("GIT_CONFIG_COUNT", "6")
+        dead = (_YALITIM / "no-github").as_posix() + "/"
+        for i, (kind, prefix) in enumerate((kind, prefix) for kind in ("insteadOf", "pushInsteadOf") for prefix in prefixes):
+            patch.setenv(f"GIT_CONFIG_KEY_{i}", f"url.{dead}.{kind}")
+            patch.setenv(f"GIT_CONFIG_VALUE_{i}", prefix)
+        patch.setenv("GH_TOKEN", "invalid-test-token")
+        patch.setenv("GITHUB_TOKEN", "invalid-test-token")
+        yield
+
+
 def pytest_sessionstart(session):
     _taban.update(_tara(KOK, None))
 
