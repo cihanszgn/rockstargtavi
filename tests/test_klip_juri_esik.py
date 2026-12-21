@@ -397,9 +397,9 @@ def test_esik_sosyal_ayardan_okunur_varsayilan_dort():
     assert kj.esik_oku({'juri_min_puan': 'x'}) == kj.VARSAYILAN_ESIK == 4
 
 
-def test_canli_ayar_dosyasi_gevsek_juri_ve_alti_gizli():
+def test_ayar_dosyasi_siki_juri_ve_alti_gizli():
     k = sy.klip_ayari(json.loads((KOK / 'sosyal' / 'ayarlar.json').read_text(encoding='utf-8')))
-    assert (k['juri_min_puan'], k['otomatik_min_konusma_puani']) == (4, 4)
+    assert (k['juri_min_puan'], k['otomatik_min_konusma_puani']) == (7, 6)
     assert (k['gizli_gunluk_en_fazla'], k['otomatik_yayinci_basina']) == (6, 6)
     assert k['otomatik_min_sohbet_puani'] == 0          # sohbet kapısı 4+ bandını kesmez
 

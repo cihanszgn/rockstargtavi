@@ -419,7 +419,7 @@ class KaynakDenetimi(unittest.TestCase):
                 if any(r['bas'] == 600.0 for r in data):
                     sub = [r for r in data if 600 <= r['bas'] <= 630]
                     return json.dumps({'pencereler': [{'id': 0, 'anlar': [
-                        answer(puan=5, bas_cumle=sub[0]['id'], son_cumle=sub[-1]['id'])]}]})
+                        answer(puan=6, bas_cumle=sub[0]['id'], son_cumle=sub[-1]['id'])]}]})
                 return 'bozuk'   # 0-480 penceresi düştü: 340'taki sohbet adayı covered dışında
             return 'bozuk'       # aday toplu yargısı da düştü -> answer=None
         verifier = Mock(return_value=json.dumps({'denetimler': [
@@ -433,7 +433,7 @@ class KaynakDenetimi(unittest.TestCase):
                 model=model, dokumcu=lambda *a: (rows, []))
         self.assertEqual(report['durum'], 'açık')
         self.assertEqual(len(clips), 1)
-        self.assertEqual(clips[0]['konusma_puani'], 5)
+        self.assertEqual(clips[0]['konusma_puani'], 6)
         self.assertTrue(clips[0]['konusma_kaynak_denetimi']['onay'])
         self.assertTrue(any(x['sonuc'] == 'yargısız; kaynak denetimi zorunlu' for x in report['kararlar']))
 
