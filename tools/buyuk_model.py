@@ -745,17 +745,16 @@ def _kota_eslesir_mi(kayit_sag: str, kayit_mod: str, saglayici: str, model: str)
     return km == m or fnmatch.fnmatch(m, km)
 
 
-def saglayici_soguma_bitisi(
+def _aktif_sogumalar(
     saglayici: str,
     model: str,
     *,
     veri_dizin: pathlib.Path | None = None,
     simdi: float | None = None,
-) -> tuple[float | None, str | None]:
-    """Check shared ecosystem kota_durumu.json AND pipeline kota-soguma.json for active cooldown."""
+) -> list[tuple[float, str]]:
+    """Every active (end_epoch, reason) record from the shared kota_durumu.json and the local kota-soguma.json."""
     now = time.time() if simdi is None else float(simdi)
-    en_gec: float | None = None
-    neden: str | None = None
+    kayitlar: list[tuple[float, str]] = []
 
     # 1. Shared ecosystem quota board (read-only)
     pano = _json_oku(kota_durumu_yolu(), [])
@@ -766,23 +765,49 @@ def saglayici_soguma_bitisi(
             if not _kota_eslesir_mi(rec.get("provider", ""), rec.get("model", ""), saglayici, model):
                 continue
             ep = _pano_tarih_epoch(rec.get("until", ""))
-            if ep and ep > now and (en_gec is None or ep > en_gec):
-                en_gec = ep
-                neden = f"kota_durumu.json: {rec.get('note') or rec.get('until')}"
+            if ep and ep > now:
+                kayitlar.append((float(ep), f"kota_durumu.json: {rec.get('note') or rec.get('until')}"))
 
     # 2. Local pipeline cooldowns (real usage-limit errors only)
     vd = veri_dizin or veri_dizini()
     yerel = _json_oku(vd / "kota-soguma.json", {})
     if isinstance(yerel, dict):
-        anahtar = f"{saglayici}/{model}"
-        rec = yerel.get(anahtar)
+        rec = yerel.get(f"{saglayici}/{model}")
         if isinstance(rec, dict):
             ep = _tarih_epoch(rec.get("bitis_utc", "")) or rec.get("bitis_epoch")
-            if isinstance(ep, (int, float)) and ep > now and (en_gec is None or ep > en_gec):
-                en_gec = float(ep)
-                neden = f"kota-soguma: {rec.get('neden') or rec.get('bitis_yerel')}"
+            if isinstance(ep, (int, float)) and ep > now:
+                kayitlar.append((float(ep), f"kota-soguma: {rec.get('neden') or rec.get('bitis_yerel')}"))
+    return kayitlar
 
+
+def saglayici_soguma_bitisi(
+    saglayici: str,
+    model: str,
+    *,
+    veri_dizin: pathlib.Path | None = None,
+    simdi: float | None = None,
+) -> tuple[float | None, str | None]:
+    """Latest-ending active cooldown (shared board + local) and its reason. The reason is for display only:
+    billing exhaustion is decided by `odeme_tukendi_aktif`, which looks at every record."""
+    en_gec: float | None = None
+    neden: str | None = None
+    for ep, n in _aktif_sogumalar(saglayici, model, veri_dizin=veri_dizin, simdi=simdi):
+        if en_gec is None or ep > en_gec:
+            en_gec, neden = ep, n
     return en_gec, neden
+
+
+def odeme_tukendi_aktif(
+    saglayici: str,
+    model: str,
+    *,
+    veri_dizin: pathlib.Path | None = None,
+    simdi: float | None = None,
+) -> bool:
+    """True when ANY active cooldown record is a 402 / prepayment-depleted one. A longer ordinary cooldown
+    (429, usage limit) written later must not hide it: that masking sent Komixi to a live 402 instead of the
+    same-family subscription seat."""
+    return any(_on_odeme_tukendi(n) for _, n in _aktif_sogumalar(saglayici, model, veri_dizin=veri_dizin, simdi=simdi))
 
 
 def saglayici_musait(
@@ -1822,6 +1847,9 @@ def _sema_talimati(sema: dict[str, Any] | None) -> str:
     )
 
 
+_PROMPT_SEMA_SAGLAYICILAR = frozenset({"gemini", "antigravity"})
+
+
 def _tek_saglayici_cagir(
     saglayici: str,
     model: str,
@@ -1854,7 +1882,10 @@ def _tek_saglayici_cagir(
             raise BuyukModelHatasi(f"Geçersiz strict şema ({saglayici}/{model}): {e}") from e
     else:
         etkin_sema = sema
-    istenen_prompt = prompt + _sema_talimati(etkin_sema) if (etkin_sema and saglayici in ("gemini", "antigravity")) else prompt
+    # Transports without native structured output get the schema as prompt text; the same set validates with
+    # optional-null tolerance, so the prompt contract and its validator can never drift apart per transport.
+    prompt_semasi = saglayici in _PROMPT_SEMA_SAGLAYICILAR
+    istenen_prompt = prompt + _sema_talimati(etkin_sema) if (etkin_sema and prompt_semasi) else prompt
     # tek_gonderim (v4 F4): exactly one reserve + dispatch; transient and schema failures go back to the stage.
     gecici_denendi = bool(tek_gonderim)
     sema_denendi = bool(tek_gonderim)
@@ -1936,7 +1967,7 @@ def _tek_saglayici_cagir(
             return ham, meta
         try:
             veri = json_cikar(ham)
-            hatalar = sema_dogrula(veri, etkin_sema, opsiyonel_null=(saglayici == "gemini"))
+            hatalar = sema_dogrula(veri, etkin_sema, opsiyonel_null=prompt_semasi)
             if hatalar:
                 raise ValueError("; ".join(hatalar[:6]))
             return veri, meta
@@ -2063,6 +2094,28 @@ def cagir(
             raise BuyukModelKurulmamis(neden, en_erken_sifirlama=kisa_bekleme)
     acik_rez: dict[str, Any] = {}  # this call's own reservations (cut-over ledger only), by short model name
     yerel_hata: Exception | None = None
+    # v4 F4 + subscription transport: an API billing refusal (HTTP 402) is decided by the provider before any model
+    # work. Its budget unit is refunded and the claim's single-use dispatch receipt is handed, exactly once, to the
+    # same-family subscription seat of this call (`makbuz_devri`). A handed-over receipt is never refunded again
+    # (`devredilen`): one request did leave the machine, so the claim stays counted and cannot loop.
+    makbuz_devri: set[str] = set()
+    devredilen: set[str] = set()
+
+    def _gonderim_geri(mk: str, iade: bool) -> None:
+        if gonderim is not None and mk not in devredilen:
+            gonderim.geri(mk, iade=iade)
+
+    def _odeme_reddi_iade(mk: str) -> bool:
+        """Refund the unit of a billing-refused attempt; True only with a proven ledger refund."""
+        if gecis:
+            rez = acik_rez.pop(mk, None)
+            if rez is None:
+                return False
+            if _bm_defter().iade(rez, simdi=simdi) is True:
+                return True
+            _bm_defter().kapat(rez, simdi=simdi)  # unprovable refund: the spend stays final
+            return False
+        return _butce_iade_kanitli(mk, oncelik, veri_dizin=vd, ayar=ayar, simdi=simdi) is True
 
     def _rez_kapat(mk: str) -> None:
         rez = acik_rez.pop(mk, None)
@@ -2108,12 +2161,12 @@ def cagir(
         soguma_ep, soguma_nedeni = saglayici_soguma_bitisi(saglayici, model, veri_dizin=vd, simdi=simdi)
         if saglayici == "gemini":
             api_ep, api_neden = saglayici_soguma_bitisi("gemini-api", model, veri_dizin=vd, simdi=simdi)
-            if api_ep is not None and _on_odeme_tukendi(api_neden):
+            if api_ep is not None and odeme_tukendi_aktif("gemini-api", model, veri_dizin=vd, simdi=simdi):
                 api_on_odeme = True
-                soguma_ep = max(soguma_ep or 0, api_ep)
-                soguma_nedeni = api_neden
+                if api_ep > (soguma_ep or 0):
+                    soguma_ep, soguma_nedeni = api_ep, api_neden
         if soguma_ep is not None:
-            if saglayici == "gemini" and _on_odeme_tukendi(soguma_nedeni):
+            if saglayici == "gemini" and odeme_tukendi_aktif("gemini", model, veri_dizin=vd, simdi=simdi):
                 api_on_odeme = True
             hepsi_butce = False
             s_str = _ist_sonra_str(0, soguma_ep)  # IST, like every en_erken_sifirlama (F2)
@@ -2135,7 +2188,10 @@ def cagir(
         def _ayir(mk=model_kisa):
             # v4 F4/F7: the dispatch counter is taken BEFORE the budget unit and before the subprocess; a refused
             # counter (ceiling reached, claim stale) sends nothing and reserves nothing.
-            if gonderim is not None and not gonderim.al(mk):
+            if mk in makbuz_devri:
+                makbuz_devri.discard(mk)
+                devredilen.add(mk)  # the billing-refused attempt's receipt carries this dispatch
+            elif gonderim is not None and not gonderim.al(mk):
                 raise _GonderimTavani(f"{mk}: gönderim tavanı dolu ya da deneme talebi geçersiz")
             try:
                 if gecis:
@@ -2147,12 +2203,10 @@ def cagir(
                         mk, oncelik, veri_dizin=vd, ayar=butce_ayar, simdi=simdi, tuket=True
                     )
             except Exception:
-                if gonderim is not None:
-                    gonderim.geri(mk, iade=True)  # nothing reserved, nothing sent
+                _gonderim_geri(mk, True)  # nothing reserved, nothing sent
                 raise
             if not ok_b:
-                if gonderim is not None:
-                    gonderim.geri(mk, iade=True)  # denied reservation: nothing reserved, nothing sent
+                _gonderim_geri(mk, True)  # denied reservation: nothing reserved, nothing sent
                 raise BuyukModelButceDoldu(
                     b_neden,
                     en_erken_sifirlama=_ist_yarin_gece_yarisi_str(simdi),
@@ -2164,8 +2218,7 @@ def cagir(
                 iade_tamam = rez is not None and _bm_defter().iade(rez, simdi=simdi) is True
             else:
                 iade_tamam = _butce_iade_kanitli(mk, oncelik, veri_dizin=vd, ayar=ayar, simdi=simdi) is True
-            if gonderim is not None:
-                gonderim.geri(mk, iade=iade_tamam)  # the counter drops only with a proven ledger refund (F7)
+            _gonderim_geri(mk, iade_tamam)  # the counter drops only with a proven ledger refund (F7)
 
         # c) Execute CLI call (reserves budget atomically BEFORE every subprocess attempt)
         t0 = time.monotonic()
@@ -2220,7 +2273,14 @@ def cagir(
             # Decided once, on the CLI's own error text, inside _tek_saglayici_cagir. Re-scanning str(e) here
             # would see the model's reply echoed by "invalid JSON"/schema errors (heyet-1 F8).
             kota_mu = isinstance(e, _KotaHatasi)
-            _rez_kapat(model_kisa)  # anything still open here was dispatched
+            odeme_reddi = kota_mu and saglayici == "gemini" and _on_odeme_tukendi(e.cli_metni)
+            if odeme_reddi and _odeme_reddi_iade(model_kisa):
+                # The provider refused billing before any model work: the unit is back, and the receipt goes to
+                # the same-family subscription seat of this call if one follows (never to another family).
+                if gonderim is not None and any(a[0] == "antigravity" and a[2] == model_kisa for a in adaylar):
+                    makbuz_devri.add(model_kisa)
+            else:
+                _rez_kapat(model_kisa)  # anything still open here was dispatched
             _gunluk_yaz(vd, {
                 "zaman_utc": _utc_iso(simdi),
                 "rol": rol,

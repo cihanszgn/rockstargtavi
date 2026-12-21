@@ -164,3 +164,363 @@ def test_compilation_caption_komixi_role_gets_same_transport(tmp_path,monkeypatc
     def runner(**kw):calls.append(kw['saglayici']);return '{}',{}
     bm.cagir('derleme_aciklama','x',oncelik='komixi',calistirici=runner,veri_dizin=tmp_path,simdi=1800000001,yedek_izin=False,onbellek=False)
     assert calls==['antigravity']
+
+
+# ------------------------------------------------------------------ kapi3: v4 gonderim contract
+import datetime as _dt
+import os as _os
+
+_T0 = _dt.datetime(2026, 12, 19, 12, 0, tzinfo=_dt.timezone(_dt.timedelta(hours=3))).timestamp()
+_OK_SEMA = {'type': 'object', 'properties': {'ok': {'type': 'boolean'}}, 'required': ['ok'], 'additionalProperties': False}
+
+
+class _Sayan:
+    def __init__(self, ic):
+        self.ic, self.alinan, self.geri_verilen = ic, [], []
+
+    def al(self, s):
+        r = self.ic.al(s); self.alinan.append((s, r)); return r
+
+    def geri(self, s, *, iade=True):
+        r = self.ic.geri(s, iade=iade); self.geri_verilen.append((s, iade, r)); return r
+
+
+@pytest.fixture
+def v4(tmp_path, monkeypatch):
+    import bm_goc as bg
+    import bm_sonuc as bs
+    for k in list(_os.environ):
+        if k.startswith('BUYUK_MODEL_'):
+            monkeypatch.delenv(k)
+    monkeypatch.setenv('KOTA_DURUMU_YOLU', str(tmp_path / 'board.json'))
+    monkeypatch.setattr(bm, 'kota_py_yolu', lambda: None)
+    bg.kur(tmp_path, simdi=_T0, denetim=False)
+    assert (tmp_path / 'defter.json').exists() and (tmp_path / 'defter-iz.json').exists()
+    kimlik = bs.Kimlik('klip1', 'a' * 64, 'inceleme', '4')
+    izin = bs.deneme_al(kimlik, veri_dizin=tmp_path, simdi=_T0, saglayicilar=('neon',))
+    assert izin.var
+    g = _Sayan(bs.Gonderim(kimlik, izin.talep_id, veri_dizin=tmp_path, simdi=_T0))
+
+    def sayac():
+        d = json.loads((tmp_path / 'denemeler.json').read_text(encoding='utf-8'))
+        return d['gonderimler'].get(kimlik.gonderim_anahtari, {}).get('neon', 0)
+
+    def harcanan():
+        return bm.butce_ozeti(veri_dizin=tmp_path, simdi=_T0)['toplam']['neon']
+
+    return type('V4', (), {'vd': tmp_path, 'g': g, 'sayac': staticmethod(sayac), 'harcanan': staticmethod(harcanan)})
+
+
+def test_v4_live_402_switches_to_subscription_in_same_call_without_double_count(v4):
+    calls = []
+
+    def runner(**kw):
+        calls.append(kw['saglayici'])
+        if kw['saglayici'] == 'gemini':
+            raise bm.BuyukModelHatasi('HTTP 402: Your prepayment credits are depleted')
+        return '{"ok":true}', {}
+
+    r = bm.cagir('komixi_klip_incele', 'timed transcript', sema=_OK_SEMA, veri_dizin=v4.vd, simdi=_T0,
+                 calistirici=runner, onbellek=False, retry_bekle_sn=0, yedek_izin=False, tek_gonderim=True,
+                 gonderim=v4.g)
+    assert (r['saglayici'], r['model'], r['veri']) == ('antigravity', bm.NEON_MODEL, {'ok': True})
+    assert calls == ['gemini', 'antigravity']
+    assert v4.sayac() == 1          # one model dispatch for this claim
+    assert v4.harcanan() == 1       # the billing refusal is not a second budget unit
+
+
+def test_v4_402_transfer_is_single_use(v4):
+    """A dispatched antigravity failure after the switch stays counted and never re-opens a third dispatch."""
+    calls = []
+
+    def runner(**kw):
+        calls.append(kw['saglayici'])
+        if kw['saglayici'] == 'gemini':
+            raise bm.BuyukModelHatasi('HTTP 402: Your prepayment credits are depleted')
+        raise bm.BuyukModelHatasi('model said nothing useful')
+
+    with pytest.raises(bm.BuyukModelHatasi):
+        bm.cagir('komixi_klip_incele', 'x', sema=_OK_SEMA, veri_dizin=v4.vd, simdi=_T0, calistirici=runner,
+                 onbellek=False, retry_bekle_sn=0, yedek_izin=False, tek_gonderim=True, gonderim=v4.g)
+    assert calls == ['gemini', 'antigravity']
+    assert v4.sayac() == 1
+    assert v4.harcanan() == 1
+    assert not v4.g.ic.al('neon')    # the receipt is spent; no further dispatch under this claim
+
+
+def test_v4_402_without_subscription_seat_keeps_receipt_refunds_budget(v4):
+    """Non-Komixi roles never gain the subscription seat; the 402 still does not spend a budget unit."""
+    calls = []
+
+    def runner(**kw):
+        calls.append(kw['saglayici'])
+        raise bm.BuyukModelHatasi('HTTP 402: Your prepayment credits are depleted')
+
+    with pytest.raises(bm.BuyukModelEngelli):
+        bm.cagir('news_test', 'x', sema=_OK_SEMA, veri_dizin=v4.vd, simdi=_T0, calistirici=runner,
+                 onbellek=False, retry_bekle_sn=0, yedek_izin=False, tek_gonderim=True, gonderim=v4.g)
+    assert calls == ['gemini']
+    assert v4.harcanan() == 0
+    assert v4.sayac() == 1   # a request did leave; the claim's single receipt stays spent
+
+
+@pytest.mark.parametrize('saglayici', ['gemini', 'antigravity'])
+def test_prompt_schema_transports_accept_optional_null_fields(tmp_path, monkeypatch, saglayici):
+    """Both prompt-schema Neon transports get the same schema text, so both accept null optional fields."""
+    import klip_juri as kj
+    reply = {'puan': 8, 'onay': True, 'alinti': 'q', 'espri_sn': 3, 'kurulum_alintisi': 's', 'kurulum_sn': 1,
+             'gerekce': 'g', 'gorsel_komedi': None}
+    seen = []
+
+    def runner(**kw):
+        seen.append(kw['prompt'])
+        return json.dumps(reply), {}
+
+    veri, _ = bm._tek_saglayici_cagir(saglayici, bm.NEON_MODEL, 'p', medyalar=[], gorseller=[],
+                                      sema=kj.ASTRA_IKINCI_GORUS_SEMA, timeout=5, proxy=False, proxy_yukseklik=480,
+                                      proxy_fps=None, sadece_ses=False, retry_bekle_sn=0, calistirici=runner,
+                                      tek_gonderim=True)
+    assert veri == reply
+    assert bm._sema_talimati(kj.ASTRA_IKINCI_GORUS_SEMA) in seen[0]
+
+
+class _StalledPipe:
+    """stdin of a child that never reads: write blocks until the child is killed (then the pipe breaks)."""
+
+    def __init__(self, killed):
+        self.killed = killed
+
+    def write(self, data):
+        if not self.killed.wait(5):          # cap so an unfixed transport fails the test instead of hanging it
+            return len(data)
+        raise BrokenPipeError('child killed')
+
+    def flush(self):
+        pass
+
+    def close(self):
+        pass
+
+
+class _SilentStdout:
+    def __init__(self, killed):
+        self.killed = killed
+
+    def __iter__(self):
+        self.killed.wait(10)
+        return iter(())
+
+    def close(self):
+        pass
+
+
+def test_acp_stalled_stdin_write_times_out_and_kills_child(tmp_path, monkeypatch):
+    import threading
+    import time as _time
+    import subprocess as _sp
+    import bm_antigravity as ag
+    killed = threading.Event()
+
+    class Process:
+        def __init__(self):
+            self.stdin, self.stdout, self.kills = _StalledPipe(killed), _SilentStdout(killed), 0
+
+        def kill(self):
+            self.kills += 1
+            killed.set()
+
+        def terminate(self):
+            pass
+
+        def wait(self, timeout=None):
+            return 0
+
+    process = Process()
+    monkeypatch.setattr(ag.subprocess, 'Popen', lambda *a, **kw: process)
+    t0 = _time.monotonic()
+    with pytest.raises(_sp.TimeoutExpired):
+        ag._oturum(['agy'], tmp_path, [{'type': 'text', 'text': 'x' * 4_000_000}], 0.5)
+    assert _time.monotonic() - t0 < 3
+    assert process.kills >= 1
+
+
+_CAPS = {'id': 1, 'result': {'agentCapabilities': {'promptCapabilities': {'image': True, 'audio': True}}}}
+_HAPPY = [_CAPS, {'id': 2, 'result': {'sessionId': 's'}}, {'id': 3, 'result': {}}, {'id': 4, 'result': {}},
+          {'method': 'session/update', 'params': {'update': {'sessionUpdate': 'agent_message_chunk',
+                                                             'content': {'type': 'text', 'text': '{"ok":true}'}}}},
+          {'id': 5, 'result': {'stopReason': 'end_turn'}}]
+
+
+def _acp(monkeypatch, lines):
+    import io
+    import bm_antigravity as ag
+    raw = '\n'.join(x if isinstance(x, str) else json.dumps(x) for x in lines) + '\n'
+
+    class _Keep(io.StringIO):
+        def close(self):      # keep what was sent readable after the transport closes its pipe
+            pass
+
+    class Process:
+        stdin = _Keep()
+        stdout = io.StringIO(raw)
+
+        def terminate(self):
+            pass
+
+        def kill(self):
+            pass
+
+        def wait(self, timeout=None):
+            return 0
+
+    process = Process()
+    monkeypatch.setattr(ag.subprocess, 'Popen', lambda *a, **kw: process)
+    return ag, process
+
+
+def test_acp_ignores_non_object_json_noise_lines(tmp_path, monkeypatch):
+    noise = ['123', '"hello"', '[]', 'null', 'not json']
+    ag, _ = _acp(monkeypatch, [*noise, _HAPPY[0], *noise, *_HAPPY[1:]])
+    raw, _meta = ag._oturum(['agy'], tmp_path, [{'type': 'text', 'text': 'x'}], 2)
+    assert raw == '{"ok":true}'
+
+
+@pytest.mark.parametrize('envelope', [{'id': 1, 'error': 'boom'}, {'id': 1, 'result': None},
+                                      {'id': 1, 'result': 'text'}, {'id': 1, 'error': None}])
+def test_acp_malformed_envelope_is_a_cli_error(tmp_path, monkeypatch, envelope):
+    ag, _ = _acp(monkeypatch, [envelope])
+    with pytest.raises(bm.BuyukModelCliHatasi):
+        ag._oturum(['agy'], tmp_path, [{'type': 'text', 'text': 'x'}], 2)
+
+
+def _msg(text):
+    return {'method': 'session/update', 'params': {'update': {'sessionUpdate': 'agent_message_chunk',
+                                                              'content': {'type': 'text', 'text': text}}}}
+
+
+@pytest.mark.parametrize('tail', [
+    [_msg('{"ok":true}'), {'id': 5, 'result': {'stopReason': 'max_tokens'}}],          # cut-off turn
+    [_msg('{"ok":true}'), {'id': 5, 'result': {'stopReason': 'cancelled'}}],
+    [_msg('{"ok":true}'), {'id': 5, 'result': {}}],                                     # no stop reason
+    [_msg('   '), {'id': 5, 'result': {'stopReason': 'end_turn'}}],                     # empty answer
+    [{'id': 'perm', 'method': 'session/request_permission', 'params': {}},              # denied tool request
+     _msg('{"ok":true}'), {'id': 5, 'result': {'stopReason': 'end_turn'}}],
+    [{'id': 'fs', 'method': 'fs/read_text_file', 'params': {}},
+     _msg('{"ok":true}'), {'id': 5, 'result': {'stopReason': 'end_turn'}}],
+])
+def test_acp_incomplete_or_denied_turn_fails_closed(tmp_path, monkeypatch, tail):
+    ag, process = _acp(monkeypatch, [*_HAPPY[:4], *tail])
+    with pytest.raises(bm.BuyukModelHatasi, match='tamamlanmadı'):
+        ag._oturum(['agy'], tmp_path, [{'type': 'text', 'text': 'x'}], 2)
+
+
+@pytest.mark.parametrize('caps,kind', [({'image': False, 'audio': True}, 'image'), ({'image': True}, 'audio'),
+                                       ({'image': 'yes', 'audio': True}, 'image'), ({}, 'audio')])
+def test_acp_requires_explicit_media_capability(tmp_path, monkeypatch, caps, kind):
+    init = {'id': 1, 'result': {'agentCapabilities': {'promptCapabilities': caps}}}
+    ag, process = _acp(monkeypatch, [init, *_HAPPY[1:]])
+    content = [{'type': 'text', 'text': 'x'}, {'type': kind, 'mimeType': 'x/y', 'data': ''}]
+    with pytest.raises(bm.BuyukModelHatasi, match=f'Antigravity {kind} girdisini desteklemiyor'):
+        ag._oturum(['agy'], tmp_path, content, 2)
+    sent = [json.loads(l) for l in process.stdin.getvalue().splitlines() if l.strip()]
+    assert [m.get('method') for m in sent] == ['initialize']     # nothing beyond the handshake left the machine
+
+
+def test_acp_text_only_prompt_needs_no_media_capability(tmp_path, monkeypatch):
+    init = {'id': 1, 'result': {'agentCapabilities': {'promptCapabilities': {}}}}
+    ag, _ = _acp(monkeypatch, [init, *_HAPPY[1:]])
+    assert ag._oturum(['agy'], tmp_path, [{'type': 'text', 'text': 'x'}], 2)[0] == '{"ok":true}'
+
+
+def test_mime_types_are_explicit_for_known_images(tmp_path):
+    import bm_antigravity as ag
+    for ext, mime in (('.webp', 'image/webp'), ('.png', 'image/png'), ('.jpg', 'image/jpeg'),
+                      ('.jpeg', 'image/jpeg'), ('.gif', 'image/gif'), ('.wav', 'audio/wav')):
+        f = tmp_path / f'x{ext}'
+        f.write_bytes(b'data')
+        assert ag._blok(f, 'audio' if ext == '.wav' else 'image')['mimeType'] == mime
+
+
+@pytest.mark.parametrize('name', ['x.xyz', 'x', 'x.heic'])
+def test_unknown_media_type_fails_before_send(tmp_path, name):
+    import bm_antigravity as ag
+    f = tmp_path / name
+    f.write_bytes(b'data')
+    with pytest.raises(bm._GonderimOncesiHata):
+        ag._blok(f, 'image')
+
+
+def _subscription_only(v4, monkeypatch):
+    import bm_antigravity as ag
+    bm._gercek_kota_kaydet_epoch('gemini', bm.NEON_MODEL, 'HTTP 402', veri_dizin=v4.vd, simdi=_T0, pano_yaz=False)
+    monkeypatch.setattr(ag, 'komut', lambda: ['agy'])
+
+    def no_spawn(*a, **kw):
+        raise AssertionError('nothing may be spawned after a local preparation failure')
+
+    monkeypatch.setattr(ag.subprocess, 'Popen', no_spawn)
+
+
+@pytest.mark.parametrize('case', ['missing_image', 'no_ffmpeg'])
+def test_local_preparation_failures_refund_budget_and_dispatch(v4, monkeypatch, case):
+    _subscription_only(v4, monkeypatch)
+    medya, gorseller = [], []
+    if case == 'missing_image':
+        gorseller = [v4.vd / 'gone.png']
+    else:
+        clip = v4.vd / 'clip.mp4'
+        clip.write_bytes(b'video')
+        medya = [clip]
+
+        def no_ffmpeg():
+            raise bm.BuyukModelHatasi('ffmpeg bulunamadı')
+        monkeypatch.setattr(bm, 'ffmpeg_yolu', no_ffmpeg)
+    with pytest.raises(bm.BuyukModelYerelHata):
+        bm.cagir('komixi_klip_incele', 'x', medya=medya, gorseller=gorseller, sema=_OK_SEMA, veri_dizin=v4.vd,
+                 simdi=_T0 + 1, onbellek=False, retry_bekle_sn=0, yedek_izin=False, tek_gonderim=True, gonderim=v4.g)
+    assert v4.harcanan() == 0
+    assert v4.sayac() == 0
+    assert v4.g.geri_verilen == [('neon', True, True)]
+
+
+# ------------------------------------------------- P2-10: billing exhaustion seen in ANY active cooldown record
+
+def _board(v4, *records):
+    rows = [{'provider': p, 'model': m, 'until': bm._yerel_zaman_str(_T0 + h * 3600), 'note': n}
+            for p, m, h, n in records]
+    pathlib.Path(_os.environ['KOTA_DURUMU_YOLU']).write_text(json.dumps(rows), encoding='utf-8')
+
+
+@pytest.mark.parametrize('layout', ['local_402_board_longer_429', 'board_402_and_longer_board_429',
+                                    'api_local_402_board_longer_429'])
+def test_billing_exhaustion_found_behind_a_longer_ordinary_cooldown(v4, layout):
+    """A longer non-402 cooldown must not mask a 402 record: the masked case never reached the subscription seat."""
+    if layout == 'local_402_board_longer_429':
+        bm._gercek_kota_kaydet_epoch('gemini', bm.NEON_MODEL, 'HTTP 402', veri_dizin=v4.vd, simdi=_T0, pano_yaz=False)
+        _board(v4, ('gemini', bm.NEON_MODEL, 10, 'usage limit 429'))
+    elif layout == 'board_402_and_longer_board_429':
+        _board(v4, ('gemini', bm.NEON_MODEL, 6, 'HTTP 402 prepayment credits are depleted'),
+               ('gemini', '*', 10, 'usage limit 429'))
+    else:
+        bm._gercek_kota_kaydet_epoch('gemini-api', bm.NEON_MODEL, 'HTTP 402', veri_dizin=v4.vd, simdi=_T0,
+                                     pano_yaz=False)
+        _board(v4, ('gemini-api', bm.NEON_MODEL, 10, 'usage limit 429'))
+    calls = []
+
+    def runner(**kw):
+        calls.append(kw['saglayici'])
+        return '{"ok":true}', {}
+
+    r = bm.cagir('komixi_klip_incele', 'x', sema=_OK_SEMA, veri_dizin=v4.vd, simdi=_T0 + 60, calistirici=runner,
+                 onbellek=False, retry_bekle_sn=0, yedek_izin=False, tek_gonderim=True, gonderim=v4.g)
+    assert calls == ['antigravity'] and r['saglayici'] == 'antigravity'
+
+
+def test_ordinary_cooldown_alone_never_opens_the_subscription_seat(v4):
+    _board(v4, ('gemini', bm.NEON_MODEL, 10, 'usage limit 429'))
+    calls = []
+    with pytest.raises(bm.BuyukModelHatasi):
+        bm.cagir('komixi_klip_incele', 'x', sema=_OK_SEMA, veri_dizin=v4.vd, simdi=_T0 + 60,
+                 calistirici=lambda **kw: calls.append(kw) or ('{"ok":true}', {}), onbellek=False, retry_bekle_sn=0,
+                 yedek_izin=False, tek_gonderim=True, gonderim=v4.g)
+    assert calls == []
