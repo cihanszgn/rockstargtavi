@@ -2268,13 +2268,29 @@ def _son_dosya_dogrula(klip: dict, bas: float, sure: float, ayar: dict | None,
     (kanitli=False) if a time was cut out, lands after the file end, or the setup moved past 3 s.
     """
     import klip_juri as _kj
+    import klip_oyun as _ko
     inc = klip.get('neon_inceleme') if isinstance(klip.get('neon_inceleme'), dict) else {}
     son_oy = inc.get('juri_oyu') if isinstance(inc.get('juri_oyu'), dict) else {}
+    video = klip.get('video') if isinstance(klip.get('video'), dict) else {}
     if kurgu is None:
-        kurgu = (klip.get('video') or {}).get('kurgu')
-    araliklar = (kurgu or {}).get('korunan_araliklar') or None
+        kurgu = video.get('kurgu')
+    kurgu_var = kurgu is not None and not (isinstance(kurgu, dict) and kurgu.get('korunan_araliklar') is None)
+    araliklar = _ko._kurgu_araliklari({'video': {'kurgu': kurgu}}) if kurgu_var else None
+    if kurgu_var and araliklar is None:
+        return {
+            'yontem': 'oy_dogrula+kurgu_haritasi',
+            'kanitli': False,
+            'onay': False,
+            'neden': 'kurgu_araliklari_bozuk',
+            'kanit_turu': None,
+            'aralik': [round(bas, 3), round(bas + sure, 3)],
+            'dosya_sure_sn': dosya_sure_sn,
+            'kurgu_uygulandi': True,
+            'eslenen': {},
+            'kirpma_uygulandi': bool((inc.get('kirpma_uygulama') or {}).get('uygulandi')),
+        }
     paket = {**klip, 'klip_baslangic_sn': round(bas, 3), 'klip_bitis_sn': round(bas + sure, 3),
-             'video': {**(klip.get('video') or {}), 'kurgu': None}}
+             'video': {**video, 'kurgu': None}}
     # Keep raw validation only for detailed mapped-time diagnostics. Acceptance always uses the
     # shared edited-clock validator, including when cutting the start moves a late setup inside 3 s.
     ham_dog = _kj._neon_oy_dogrula(son_oy, paket, _kj.esik_oku(ayar))
@@ -2293,7 +2309,7 @@ def _son_dosya_dogrula(klip: dict, bas: float, sure: float, ayar: dict | None,
     def _esle(goreli: float):
         if -tol <= goreli < 0:
             goreli = 0.0
-        return klip_kurgu.zaman_cevir(goreli, araliklar) if araliklar else goreli
+        return klip_kurgu.zaman_cevir(goreli, araliklar, tol=_kj.ZAMAN_TOLERANS_SN) if araliklar else goreli
 
     eslenen: dict = {}
     if esleme_dog.get('kanitli'):

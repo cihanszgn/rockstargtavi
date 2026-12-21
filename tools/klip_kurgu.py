@@ -128,10 +128,10 @@ def kesim_araliklari(bas, bit, silences, words, minimum=18, esik=.8):
     return keep
 
 
-def zaman_cevir(t, intervals):
+def zaman_cevir(t, intervals, tol=1e-7):
     elapsed = 0.0
     for a, b in intervals:
-        if a-1e-7 <= t <= b+1e-7:
+        if a-tol <= t <= b+tol:
             return elapsed + min(b-a, max(0, t-a))
         elapsed += b-a
     return None

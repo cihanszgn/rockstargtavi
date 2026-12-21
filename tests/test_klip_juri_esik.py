@@ -151,6 +151,181 @@ def test_multisentence_quote_cannot_downgrade_to_fuzzy_partial_after_edit():
     assert cut['onay'] is False, cut
 
 
+@pytest.mark.parametrize('validator', ['vote', 'jury', 'final', 'reader'])
+def test_intrasentence_silence_cut_is_accepted_across_all_validators(validator):
+    """P1-1: a 1.35 s pause inside a sentence is cut by kesim_araliklari (>0.8 s) but not split by cumleler (>1.5 s).
+    Every spoken word survives, so all four validators must accept it even with sentence-only timing."""
+    import klip_kanit_oku as ko
+    import klip_konusma as kk
+    import klip_kurgu as kg
+    import v4_fikstur as fx
+    import yayin_klip as yk
+
+    words = [
+        {'bas': 100.5, 'bit': 101.2, 'metin': 'Bugün'},
+        {'bas': 101.25, 'bit': 102.0, 'metin': ' test'},
+        {'bas': 102.05, 'bit': 102.8, 'metin': ' yapıyoruz.'},
+        {'bas': 110.0, 'bit': 110.8, 'metin': 'Sonuç'},
+        {'bas': 112.15, 'bit': 112.8, 'metin': ' Kongo'},
+        {'bas': 112.85, 'bit': 113.5, 'metin': ' çıktı!'},
+        {'bas': 120.0, 'bit': 121.0, 'metin': ' Harika.'},
+    ]
+    sents = kk.cumleler(words)
+    keep = kg.kesim_araliklari(100.0, 130.0, [(10.8, 12.15)], words, minimum=18, esik=0.8)
+    dc = [{k: s[k] for k in ('bas', 'bit', 'metin')} for s in sents]
+    ar = [[round(a, 4), round(b, 4)] for a, b in keep]
+    vote = {'model': 'gemini-4-neon', 'puan': 8, 'alinti': 'Sonuç Kongo çıktı!', 'espri_sn': 110.2,
+            'kurulum_alintisi': 'Bugün test yapıyoruz.', 'kurulum_sn': 100.5}
+    kurgu = {'korunan_araliklar': ar}
+    p = {'klip_baslangic_sn': 100.0, 'klip_bitis_sn': 130.0, 'dokum_cumleleri': dc, 'video': {'kurgu': kurgu}}
+
+    if validator == 'vote':
+        r = kj.oy_dogrula(vote, dc, 100.0, 130.0, araliklar=ar)
+        assert r['kanitli'] is True and r['onay'] is True, r
+    elif validator == 'jury':
+        r = kj._neon_oy_dogrula(vote, p, 4)
+        assert r['kanitli'] is True and r['onay'] is True, r
+    elif validator == 'final':
+        p['neon_inceleme'] = {'juri_oyu': vote}
+        r = yk._son_dosya_dogrula(p, 100.0, 30.0, {'juri_min_puan': 4}, sum(b - a for a, b in ar), kurgu)
+        assert r['kanitli'] is True and r['onay'] is True, r
+    else:
+        o = fx.oge4()
+        k = o['kalite']
+        jp = k['juri']['paket']
+        jp.update(klip_baslangic_sn=100.0, klip_bitis_sn=130.0, dokum_cumleleri=dc, video={'kurgu': kurgu})
+        for seat in k['juri']['koltuklar'].values():
+            seat.update(alinti=vote['alinti'], espri_sn=vote['espri_sn'],
+                        kurulum_alintisi=vote['kurulum_alintisi'], kurulum_sn=vote['kurulum_sn'])
+        for stage in k['asamalar']:
+            if stage['asama'].startswith('juri_'):
+                stage['girdi']['metin_ozeti'] = fx.ozet(jp)
+                stage['anahtar'] = fx.anahtar(stage['asama'], stage['girdi'])
+        fx.kalite_muhurle(k)
+        fx.onay_muhurle(o)
+        r = ko.yayin_gecerli(o, {'buyuk_model': {'komixi_etkin': True}}, fx.SIMDI)
+        assert r.gecerli is True and r.neden == '', r
+
+
+@pytest.mark.parametrize('sent,ranges,expected', [
+    # P3: short sentence (<1.0 s) enforces the 95% branch (0.04 s lost on 0.6 s = 6.7% > 5%, though <= 0.05 s)
+    ({'bas': 110.0, 'bit': 110.6, 'metin': 'Sonuç Kongo çıktı'}, [[0, 10.56], [10.7, 30]], False),
+    ({'bas': 110.0, 'bit': 110.6, 'metin': 'Sonuç Kongo çıktı'}, [[0, 10.58], [10.7, 30]], True),
+    # Interior cut inside a 1-word sentence cannot be inter-word silence
+    ({'bas': 110.0, 'bit': 112.0, 'metin': 'Kongo'}, [[0, 10.6], [11.2, 30]], False),
+    # Interior cut leaving < 0.27 s before the cut violates kesim_araliklari word-guard + room-tone margin
+    ({'bas': 110.0, 'bit': 113.0, 'metin': 'Sonuç Kongo çıktı'}, [[0, 10.2], [10.8, 30]], False),
+    # Interior cut > 0.96 s exceeds the maximum intra-sentence silence cut (1.50 s - 0.54 s guard)
+    ({'bas': 110.0, 'bit': 113.5, 'metin': 'Sonuç Kongo çıktı'}, [[0, 11.0], [12.0, 30]], False),
+])
+def test_sentence_retention_boundaries_and_short_sentence_percent_rule(sent, ranges, expected):
+    p = paket()
+    p['dokum_cumleleri'][1] = sent
+    vote = {**oy('gemini-4-neon', 8), 'alinti': sent['metin'], 'espri_sn': 110.1}
+    r = kj.oy_dogrula(vote, p['dokum_cumleleri'], 100, 130, araliklar=ranges)
+    assert r['kanitli'] is expected, r
+
+
+def test_word_timing_rejects_cut_word_inside_sub_960ms_interior_gap():
+    """When word-level timing is present on the package, even a <=0.96 s interior cut that removes a word fails."""
+    p = paket()
+    p['dokum_cumleleri'][1] = {'bas': 110.0, 'bit': 113.0, 'metin': 'Sonuç Kongo çıktı'}
+    p['dokum_kelimeleri'] = [
+        {'bas': 100.0, 'bit': 102.0, 'metin': 'Türkiye doğsun diye dua ettim'},
+        {'bas': 110.0, 'bit': 110.5, 'metin': 'Sonuç'},
+        {'bas': 110.9, 'bit': 111.5, 'metin': 'Kongo'},
+        {'bas': 112.0, 'bit': 113.0, 'metin': 'çıktı'},
+    ]
+    p['video'] = {'kurgu': {'korunan_araliklar': [[0.0, 10.8], [11.6, 30.0]]}}
+    vote = {**oy('gemini-4-neon', 8), 'espri_sn': 110.2}
+    r = kj._neon_oy_dogrula(vote, p, 4)
+    assert r['kanitli'] is False and r['neden'] == 'alinti_kurguda_kesildi', r
+
+
+def test_mapped_timestamps_preserve_four_decimal_precision_and_survive_validation():
+    """P1-2: _inceleme_paketi_kur maps edited timestamps to 4 decimals matching korunan_araliklar."""
+    import klip_oyun as ko
+    klip = {
+        'klip_baslangic_sn': 100.0, 'klip_bitis_sn': 130.0,
+        'dokum_cumleleri': [
+            {'bas': 100.5, 'bit': 102.5, 'metin': 'Bugün test yapıyoruz'},
+            {'bas': 110.874, 'bit': 113.0, 'metin': 'Sonuç Kongo çıktı'},
+        ],
+        'video': {'kurgu': {'korunan_araliklar': [[0.0, 9.129], [10.8739, 30.0]]}},
+    }
+    ham = {
+        'oyun_karar': 'evet', 'oyun': 'CS2', 'oyun_kanit': 'HUD', 'puan': 8,
+        'komik_mi': True, 'anlasilir': True, 'gorsel_komedi': False, 'gerekce': 'komik',
+        'alinti': 'Sonuç Kongo çıktı', 'espri_sn': 9.13,
+        'kurulum_alintisi': 'Bugün test yapıyoruz', 'kurulum_sn': 0.5,
+        'gorsel_olaylar': [{'sn': 9.13, 'olay': 'Bomba geri sekiyor'}],
+        'onerilen_bas_kaydir_sn': 0, 'onerilen_son_kaydir_sn': 0,
+        'senkron_sorunu': False, 'kadraj_sorunu': False, 'sorunlar': [],
+        'kisa_aciklama': 'Test', 'baslik': 'Test', 'etiketler': ['t'],
+    }
+    inc = ko._inceleme_paketi_kur(ham, {}, klip, {}, model_adi='gemini-4-neon',
+                                  sure_sn=28.255, cagri_sure_sn=1.0, onbellek=False)
+    vote = inc['juri_oyu']
+    assert vote['espri_sn'] == 110.8749
+    assert vote['gorsel_olaylar'][0]['sn'] == 10.8749
+    dog = kj._neon_oy_dogrula(vote, klip, 4)
+    assert dog['kanitli'] is True and dog['onay'] is True, dog
+
+    # Visual-only path with the same mapped 4-decimal event also survives.
+    v_klip = {**klip, 'dokum_cumleleri': []}
+    v_vote = {**vote, 'gorsel_komedi': True}
+    v_dog = kj._neon_oy_dogrula(v_vote, v_klip, 4)
+    assert v_dog['kanitli'] is True and v_dog['onay'] is True, v_dog
+
+
+@pytest.mark.parametrize('espri_sn,expected', [
+    (110.87, True),   # 3.9 ms off range start 10.8739 (legacy 2-decimal rounding <= 5 ms)
+    (110.86, False),  # 13.9 ms inside the cut gap -> must remain rejected
+])
+def test_legacy_two_decimal_boundary_tolerance_is_tight(espri_sn, expected):
+    """P1-2: validator tolerates <=5 ms boundary rounding from stored 2-decimal votes, not real cuts."""
+    import yayin_klip as yk
+    kurgu = {'korunan_araliklar': [[0.0, 9.129], [10.8739, 30.0]]}
+    klip = {
+        'klip_baslangic_sn': 100.0, 'klip_bitis_sn': 130.0,
+        'dokum_cumleleri': [
+            {'bas': 100.5, 'bit': 102.5, 'metin': 'Bugün test yapıyoruz'},
+            {'bas': 110.874, 'bit': 113.0, 'metin': 'Sonuç Kongo çıktı'},
+        ],
+        'video': {'kurgu': kurgu},
+    }
+    vote = {'model': 'gemini-4-neon', 'puan': 8, 'alinti': 'Sonuç Kongo çıktı', 'espri_sn': espri_sn,
+            'kurulum_alintisi': 'Bugün test yapıyoruz', 'kurulum_sn': 100.5}
+    r_jury = kj._neon_oy_dogrula(vote, klip, 4)
+    assert r_jury['kanitli'] is expected, r_jury
+    klip['neon_inceleme'] = {'juri_oyu': vote}
+    r_final = yk._son_dosya_dogrula(klip, 100.0, 30.0, {'juri_min_puan': 4}, 28.255, kurgu)
+    assert r_final['kanitli'] is expected, r_final
+
+    # Same tight boundary tolerance for visual events.
+    v_klip = {**klip, 'dokum_cumleleri': []}
+    v_vote = {'model': 'gemini-4-neon', 'puan': 8, 'gorsel_komedi': True,
+              'gorsel_olaylar': [{'sn': round(espri_sn - 100.0, 4), 'olay': 'Bomba geri sekiyor'}]}
+    r_vis = kj._neon_oy_dogrula(v_vote, v_klip, 4)
+    assert r_vis['kanitli'] is expected, r_vis
+
+
+@pytest.mark.parametrize('alinti,expected', [
+    ('Bugün çok güldümde', True),     # P2-2: intact fuzzy single-sentence quote; unrelated later 'de' was cut
+    ('Bugün çok güldüm de', False),   # guard: 'de' IS a word of the quote, so cutting that sentence must fail
+])
+def test_unrelated_later_sentence_cut_does_not_reject_intact_fuzzy_quote(alinti, expected):
+    cumleler = [
+        {'bas': 100, 'bit': 102, 'metin': 'Bugün test yapıyoruz'},
+        {'bas': 110, 'bit': 112, 'metin': 'Bugün çok güldüm'},
+        {'bas': 115, 'bit': 116, 'metin': 'de'},
+    ]
+    vote = {'puan': 8, 'alinti': alinti, 'espri_sn': 110.5,
+            'kurulum_alintisi': 'Bugün test yapıyoruz', 'kurulum_sn': 100.5}
+    r = kj.oy_dogrula(vote, cumleler, 100, 130, araliklar=[[0, 14], [17, 30]])
+    assert r['kanitli'] is expected and r['onay'] is expected, r
+
+
 PANEL = [{'ad': 'nvidia/nvidia/nemotron-3-ultra-550b-a55b', 'tur': 'nvidia'},
          {'ad': 'nvidia/moonshotai/kimi-k3.1-pro', 'tur': 'nvidia'},
          {'ad': 'opencode/deepseek-v4.1-flash-free', 'tur': 'opencode'},

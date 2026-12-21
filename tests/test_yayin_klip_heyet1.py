@@ -393,3 +393,33 @@ def test_f6_kes_komutu_kucuk_model_paketinde_eski_davranis(tmp_path):
     d = _kes_komutu_ortami(tmp_path, {"dokum_cumleleri": [{"bas": 100.4, "bit": 102.9, "metin": "eski"}]})
     assert "neon_inceleme" not in d and "degraded_no_audio" not in d
     assert d["dokum_cumleleri"] == [{"bas": 100.5, "bit": 103.0, "metin": "plan saati"}]
+
+
+@pytest.mark.parametrize("bozuk_kurgu", [
+    {"korunan_araliklar": [["bad", 10]]},
+    {"korunan_araliklar": [[0, 30, 40]]},
+    {"korunan_araliklar": []},
+    {"korunan_araliklar": [[10, 5]]},
+    {"korunan_araliklar": "bozuk"},
+    "bozuk",
+])
+def test_p2_1_son_dosya_dogrula_bozuk_kurgu_araliklarinda_kapali_reddeder(bozuk_kurgu):
+    """P2-1: malformed korunan_araliklar must fail closed with a clear reason instead of crashing."""
+    klip = _sifirda_kurulumlu_klip()
+    r = yk._son_dosya_dogrula(klip, 100.0, 30.0, {"juri_min_puan": 4}, 30.0, bozuk_kurgu)
+    assert r["kanitli"] is False and r["onay"] is False, r
+    assert r["neden"] == "kurgu_araliklari_bozuk", r
+
+    # Same fail-closed behavior when malformed kurgu comes from klip['video']['kurgu'].
+    klip_v = {**klip, "video": {"kurgu": bozuk_kurgu}}
+    r_v = yk._son_dosya_dogrula(klip_v, 100.0, 30.0, {"juri_min_puan": 4}, 30.0)
+    assert r_v["kanitli"] is False and r_v["onay"] is False, r_v
+    assert r_v["neden"] == "kurgu_araliklari_bozuk", r_v
+
+
+@pytest.mark.parametrize("bos_kurgu", [None, {}, {"korunan_araliklar": None}])
+def test_p2_1_son_dosya_dogrula_kurgusuz_klip_normal_dogrulanir(bos_kurgu):
+    """Guard: absent/None kurgu means no silence edit, not malformed kurgu."""
+    klip = _sifirda_kurulumlu_klip()
+    r = yk._son_dosya_dogrula(klip, 100.0, 30.0, {"juri_min_puan": 4}, 30.0, bos_kurgu)
+    assert r["kanitli"] is True and r["onay"] is True and r["kurgu_uygulandi"] is False, r

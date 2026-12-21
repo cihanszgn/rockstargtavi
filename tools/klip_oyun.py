@@ -477,7 +477,7 @@ def _inceleme_paketi_kur(
             return bas
         if araliklar:
             x = klip_kurgu.kaynak_zamani(max(0.0, x), araliklar)
-        return round(min(max(bas, bas + x), max(bas, bit - 0.05)), 2)
+        return round(min(max(bas, bas + x), max(bas, bit - 0.05)), 4)
 
     espri_mutlak = _mutlak_sn(ham.get('espri_sn', 0))
     kurulum_mutlak = _mutlak_sn(ham.get('kurulum_sn', 0))
@@ -489,7 +489,7 @@ def _inceleme_paketi_kur(
         sn = o.get('sn') if isinstance(o, dict) else None
         if (isinstance(o, dict) and araliklar and isinstance(sn, (int, float))
                 and not isinstance(sn, bool) and math.isfinite(sn)):
-            gorsel_olaylar.append({**o, 'sn': round(klip_kurgu.kaynak_zamani(max(0.0, float(sn)), araliklar), 2)})
+            gorsel_olaylar.append({**o, 'sn': round(klip_kurgu.kaynak_zamani(max(0.0, float(sn)), araliklar), 4)})
         else:
             gorsel_olaylar.append(o)
 

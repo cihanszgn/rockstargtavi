@@ -14,6 +14,7 @@ import tempfile
 import threading
 import time
 import unicodedata
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 KOK = pathlib.Path(__file__).resolve().parents[1]
@@ -91,21 +92,24 @@ def benzerlik(alinti, metin):
 # frame, one step of the 2-decimal model timestamps) absorbs that noise without admitting a real late setup.
 KURULUM_SN = 3.0
 KURULUM_TOLERANS_SN = 0.01
+# Half-step of legacy 2-decimal stored vote timestamps (5 ms + float drift) vs 4-decimal `korunan_araliklar`.
+ZAMAN_TOLERANS_SN = 0.005 + 1e-6
 
 
 def sonlu(v):
     return type(v) in (float, int) and math.isfinite(v)
 
 
-def _cumle_kurguda_korundu(s, bas, araliklar):
-    """A matched ASR sentence must retain >=95% of its duration AND lose <=50 ms.
+# Intra-sentence silence-cut envelope derived from klip_konusma.cumleler (splits pauses > 1.5 s)
+# and klip_kurgu.kesim_araliklari (protects words +-0.12 s and keeps 0.15 s room tone per side):
+# each cut-facing edge keeps >= 0.27 s of protected silence, and any single cut is <= 1.50 - 0.54 = 0.96 s.
+_SESSIZLIK_PAYI_SN = 0.12 + 0.15
+_MAX_IC_SESSIZLIK_KESIMI_SN = 1.5 - 2 * _SESSIZLIK_PAYI_SN
 
-    This permits only tiny ASR/edit boundary rounding, not removal of quoted speech.
-    Check each contributing sentence, not only the vote timestamp (which has a 0.5 s ASR tolerance).
-    Union the kept ranges so overlapping ranges cannot double-count retained evidence.
-    """
+
+def _aralik_korundu(a, b, araliklar):
+    """Interval [a, b] (clip-relative seconds) must retain >=95% of its duration AND lose <=50 ms."""
     from klip_kurgu import zaman_cevir
-    a, b = s['bas'] - bas, s['bit'] - bas
     if b <= a:
         return zaman_cevir(a, araliklar) is not None
     kalan, cursor = 0.0, a
@@ -117,23 +121,112 @@ def _cumle_kurguda_korundu(s, bas, araliklar):
     return b - a - kalan <= min(0.05, (b - a) * 0.05) + 1e-7
 
 
+def _cumle_kelimeleri(s, kelimeler):
+    """Return word timing rows that decompose sentence `s`, or None if unavailable/incomplete."""
+    ham = s.get('kelimeler')
+    if ham:
+        aday = [w for w in ham if isinstance(w, dict) and sonlu(w.get('bas')) and sonlu(w.get('bit'))
+                and str(w.get('metin') or '').strip()]
+    elif kelimeler:
+        s_bas, s_bit = s['bas'], s['bit']
+        aday = [w for w in kelimeler if isinstance(w, dict) and sonlu(w.get('bas')) and sonlu(w.get('bit'))
+                and w['bas'] >= s_bas - 1e-3 and w['bit'] <= s_bit + 1e-3 and str(w.get('metin') or '').strip()]
+    else:
+        aday = []
+    if not aday:
+        return None
+    hedef = norm(s.get('metin') or '')
+    if not hedef:
+        return None
+    birlesik = norm(''.join(str(w.get('metin') or '') for w in aday))
+    bosluklu = norm(' '.join(str(w.get('metin') or '') for w in aday))
+    if hedef not in (birlesik, bosluklu):
+        return None
+    return aday
+
+
+def _cumle_kurguda_korundu(s, bas, araliklar, *, kelimeler=None):
+    """A matched ASR sentence survives iff its spoken content survives the silence edit.
+
+    When word-level timing is present (`s['kelimeler']` or package `dokum_kelimeleri`), every spoken word
+    must individually retain >=95% and lose <=50 ms, so removed inter-word silence never counts as loss.
+    When only sentence-level timing exists (legacy/signed records), sentence boundaries still require
+    <=min(50 ms, 5%), while strictly interior cuts are permitted only within the physical envelope of
+    `klip_konusma.cumleler` (<=1.5 s gap) + `klip_kurgu.kesim_araliklari` (0.27 s guard per side -> <=0.96 s cut,
+    at most n_words-1 gaps, and each kept segment must exceed the cut-facing silence guard).
+    Union the kept ranges so overlapping ranges cannot double-count retained evidence.
+    """
+    from klip_kurgu import zaman_cevir
+    a, b = s['bas'] - bas, s['bit'] - bas
+    if b <= a:
+        return zaman_cevir(a, araliklar) is not None
+    sozcukler = _cumle_kelimeleri(s, kelimeler)
+    if sozcukler is not None:
+        return all(_aralik_korundu(w['bas'] - bas, w['bit'] - bas, araliklar) for w in sozcukler)
+
+    merged = []
+    for x, y in sorted(araliklar):
+        sx, sy = max(a, x), min(b, y)
+        if sy <= sx:
+            continue
+        if merged and sx <= merged[-1][1] + 1e-7:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], sy))
+        else:
+            merged.append((sx, sy))
+    if not merged:
+        return False
+    dur = b - a
+    limit = min(0.05, dur * 0.05) + 1e-7
+    edge_loss = (merged[0][0] - a) + (b - merged[-1][1])
+    if edge_loss > limit:
+        return False
+    interior = [(merged[i][1], merged[i + 1][0]) for i in range(len(merged) - 1)]
+    if not interior:
+        return True
+    if edge_loss + sum(g2 - g1 for g1, g2 in interior) <= limit:
+        return True
+    n_words = len(norm(s.get('metin') or '').split())
+    if n_words < 2 or len(interior) > n_words - 1:
+        return False
+    if any(g2 - g1 > _MAX_IC_SESSIZLIK_KESIMI_SN + 1e-3 for g1, g2 in interior):
+        return False
+    for idx, (sx, sy) in enumerate(merged):
+        need = _SESSIZLIK_PAYI_SN if idx in (0, len(merged) - 1) else 2 * _SESSIZLIK_PAYI_SN
+        if sy - sx <= need + 1e-7:
+            return False
+    return True
+
+
 def _alinti_skoru(q, t, kesit):
     yakin = [s for s in kesit if s['bas']-.5 <= t <= s['bit']+.5]
-    skor = benzerlik(q, ' '.join(s['metin'] for s in yakin))
+    yakin_metin = ' '.join(s['metin'] for s in yakin)
+    skor = benzerlik(q, yakin_metin)
     if skor < 1.0:
         # Seek the strongest multi-sentence match even if a near sentence already clears .85:
         # otherwise a missing final word can hide behind that same fuzzy partial match after editing.
         # Multi-sentence quotes must START at the reported time, as in the original validator.
         ilk = next(iter(yakin), None)
         devam = norm(' '.join(s['metin'] for s in kesit if s['bas'] >= ilk['bas'])).split() if ilk else []
-        n = len(norm(q).split())
+        q_norm = norm(q)
+        q_words = q_norm.split()
+        n = len(q_words)
+        yakin_words = norm(yakin_metin).split()
+        eksik = Counter(q_words) - Counter(yakin_words) if skor >= .85 else None
         for boy in range(max(1, n - 2), n + 3):
             if boy <= len(devam):
-                skor = max(skor, difflib.SequenceMatcher(None, norm(q), ' '.join(devam[:boy])).ratio())
+                if eksik is not None and boy > len(yakin_words):
+                    # When yakin already clears 0.85, extend into later sentences only if those
+                    # extra words actually supply an unmatched word of the quote, so cutting an
+                    # unrelated later sentence cannot invalidate an intact fuzzy single-sentence quote.
+                    ek = devam[len(yakin_words):boy]
+                    if not any(w in eksik or any(difflib.SequenceMatcher(None, w, m).ratio() >= 0.8 for m in eksik)
+                               for w in ek):
+                        continue
+                skor = max(skor, difflib.SequenceMatcher(None, q_norm, ' '.join(devam[:boy])).ratio())
     return skor
 
 
-def oy_dogrula(oy, cumleler, bas, bit, esik=VARSAYILAN_ESIK, *, araliklar=None):
+def oy_dogrula(oy, cumleler, bas, bit, esik=VARSAYILAN_ESIK, *, araliklar=None, kelimeler=None):
     """Alıntı sadece tüm dökümde değil, bildirilen saniyedeki cümlede de bulunmalı. `esik`: tek oyun onay eşiği."""
     sonuc = dict(oy) if isinstance(oy, dict) else {}
     neden = ''
@@ -146,12 +239,12 @@ def oy_dogrula(oy, cumleler, bas, bit, esik=VARSAYILAN_ESIK, *, araliklar=None):
             continue
         if araliklar:
             from klip_kurgu import zaman_cevir
-            if zaman_cevir(t - bas, araliklar) is None:
+            if zaman_cevir(t - bas, araliklar, tol=ZAMAN_TOLERANS_SN) is None:
                 neden = neden or f'{zaman.removesuffix("_sn")}_kurguda_kesildi'
         kesit = [s for s in cumleler if s['bas'] >= bas and s['bit'] <= bit]
         skor = _alinti_skoru(q, t, kesit)
         if araliklar and skor >= .85:
-            korunan = [s for s in kesit if _cumle_kurguda_korundu(s, bas, araliklar)]
+            korunan = [s for s in kesit if _cumle_kurguda_korundu(s, bas, araliklar, kelimeler=kelimeler)]
             # Re-match only surviving sentences. Do not silently downgrade an exact raw quote
             # to a fuzzy partial quote after the edit: the original strength of evidence must survive.
             if _alinti_skoru(q, t, korunan) + 1e-9 < skor:
@@ -163,7 +256,7 @@ def oy_dogrula(oy, cumleler, bas, bit, esik=VARSAYILAN_ESIK, *, araliklar=None):
         goreli = sonuc['kurulum_sn'] - bas
         if araliklar:
             from klip_kurgu import zaman_cevir
-            goreli = zaman_cevir(goreli, araliklar)
+            goreli = zaman_cevir(goreli, araliklar, tol=ZAMAN_TOLERANS_SN)
         if goreli is None or not 0 <= goreli <= KURULUM_SN + KURULUM_TOLERANS_SN or sonuc['kurulum_sn'] > sonuc['espri_sn']:
             neden = neden or 'kurulum_ilk_uc_saniyede_degil'
     sonuc['kanitli'] = not neden
@@ -201,7 +294,7 @@ def sonuc_uret(oylar, paket, esik=None):
         if isinstance(oy, dict) and oy.get('hata') and 'puan' not in oy:
             denetimler.append({**oy, 'aile': f, 'kanitli': False, 'onay': False, 'neden': 'cagri_hatasi'})
             continue
-        k = oy_dogrula(oy, cumleler, bas, bit, esik, araliklar=araliklar)
+        k = oy_dogrula(oy, cumleler, bas, bit, esik, araliklar=araliklar, kelimeler=paket.get('dokum_kelimeleri'))
         if not f:
             k.update(kanitli=False, onay=False, neden='bagimsiz_aile_degil')
         elif f in aileler:
@@ -469,7 +562,7 @@ def _gecerli_gorsel_olay_var(olaylar, bas: float, sure: float, cumleler: list, p
             continue
         if araliklar:
             from klip_kurgu import zaman_cevir
-            if zaman_cevir(float(x['sn']), araliklar) is None:
+            if zaman_cevir(float(x['sn']), araliklar, tol=ZAMAN_TOLERANS_SN) is None:
                 continue
         if not str(x.get('olay') or '').strip():
             continue
@@ -495,7 +588,7 @@ def _neon_oy_dogrula(oy, paket, esik):
     araliklar = _kurgu_araliklari(paket)
 
     if cumleler:
-        k = oy_dogrula(sonuc, cumleler, bas, bit, esik, araliklar=araliklar)
+        k = oy_dogrula(sonuc, cumleler, bas, bit, esik, araliklar=araliklar, kelimeler=paket.get('dokum_kelimeleri'))
         if k['kanitli']:
             k['kanit_turu'] = 'soz'
             return k

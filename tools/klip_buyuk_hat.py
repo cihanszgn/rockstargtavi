@@ -257,6 +257,43 @@ def _neon_koltugu(inc: dict) -> tuple[dict, kk.Kanit]:
     return {**inc["sonuc"]["juri_oyu"], "tamam": True, "teslim": v.kayit()}, v
 
 
+def _ikinci_koltuk_saatle(veri: dict, paket: dict) -> dict:
+    """Map second-seat edited-clip visual timestamps to source-relative time once (idempotent).
+
+    Second seats (`_astra`, `_kopru`) copy `espri_sn`/`kurulum_sn` directly from the source-clock `<kesit>`
+    transcript, so speech timestamps are already on the source clock and stay untouched. Their visual events
+    (`gorsel_olaylar[].sn`) come from watching the edited clip and must be inverted via `kaynak_zamani`.
+    """
+    sonuc = dict(veri) if isinstance(veri, dict) else {}
+    if sonuc.get("gorsel_saat") == "kaynak":
+        return sonuc
+    from klip_oyun import _kurgu_araliklari
+    araliklar = _kurgu_araliklari(paket)
+    if not araliklar:
+        return sonuc
+    olaylar = sonuc.get("gorsel_olaylar")
+    if isinstance(olaylar, list) and olaylar:
+        import klip_kurgu
+        kurgu_sure = sum(b - a for a, b in araliklar)
+        eslenen = []
+        for o in olaylar[:10]:
+            sn = o.get("sn") if isinstance(o, dict) else None
+            if isinstance(o, dict) and _sayi(sn):
+                x = float(sn)
+                if x < 0.0:
+                    kaynak = x
+                elif x > kurgu_sure:
+                    kaynak = araliklar[-1][1] + (x - kurgu_sure)
+                else:
+                    kaynak = klip_kurgu.kaynak_zamani(x, araliklar)
+                eslenen.append({**o, "sn": round(kaynak, 4)})
+            else:
+                eslenen.append(o)
+        sonuc["gorsel_olaylar"] = eslenen
+        sonuc["gorsel_saat"] = "kaynak"
+    return sonuc
+
+
 def _kopru(k: _Kos, g) -> bs.Sonuc:
     """Astra koltuğu doldurulamadı: taze bağlamlı ikinci Neon geçişi klibin vekilini izler (sahip kararı 4)."""
     v = _vekil(k)
@@ -264,7 +301,8 @@ def _kopru(k: _Kos, g) -> bs.Sonuc:
     gorsel = _oy(k, _neon_koltugu(k.depo["inceleme"])[0]).get("kanit_turu") == "gorsel"
     r = k.cagir("komixi_juri_ikinci_neon", kj._kopru_ikinci_neon_istemi(k.jp, tohum, gorsel_mod=gorsel, izle=True), g,
                 medya=[v], sema=kj.ASTRA_IKINCI_GORUS_SEMA, tercih="neon")
-    koltuk = {**r["veri"], "model": r["model"], "tamam": True, "kopru": True, "tohum": tohum, "teslim": v.kayit()}
+    koltuk = {**_ikinci_koltuk_saatle(r["veri"], k.saat_paketi), "model": r["model"], "tamam": True, "kopru": True,
+              "tohum": tohum, "teslim": v.kayit()}
     return bs.Sonuc.tamam((koltuk, v, [k.A.sha256, v.sha256]))
 
 
@@ -285,7 +323,8 @@ def _astra(k: _Kos, g) -> bs.Sonuc:
         # F5: Astra bekliyor ya da çağrısı düştü → aynı denemede köprü; köprünün tamamlanan sonucu kesindir,
         # önceki başarısız çağrı onu beklemeye çevirmez. Köprü de düşerse hata sınıflanır, oy yazılmaz (F3).
         return _kopru(k, g)
-    koltuk = {**r["veri"], "model": r["model"], "tamam": True, "teslim": kolaj.kayit()}
+    koltuk = {**_ikinci_koltuk_saatle(r["veri"], k.saat_paketi), "model": r["model"], "tamam": True,
+              "teslim": kolaj.kayit()}
     return bs.Sonuc.tamam((koltuk, kolaj, [k.A.sha256, kolaj.sha256]))
 
 

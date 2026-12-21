@@ -248,6 +248,55 @@ class KoltukTablosu(_Hat):
         s = self.hat()
         self.assertEqual((s.durum, s.neden, self.cagrilar), (bs.Durum.KALICI, "komedi_puani_dusuk", ["gemini"]))
 
+    def test_kurgulu_gorsel_klipte_astra_ve_kopru_olay_saati_kaynaga_eslenir(self):
+        """P1-3: second seats (_astra, _kopru) watch the edited clip; visual sn must map to source time once."""
+        gorsel_inc = {**INCELEME, "puan": 8, "alinti": "", "espri_sn": 0, "kurulum_alintisi": "", "kurulum_sn": 0,
+                      "gorsel_komedi": True, "gorsel_olaylar": [{"sn": 13.0, "olay": "Bomba geri sekiyor"}]}
+        gorsel_2 = {"puan": 8, "onay": True, "alinti": "", "espri_sn": 0, "kurulum_alintisi": "", "kurulum_sn": 0,
+                    "gorsel_komedi": True, "gorsel_olaylar": [{"sn": 13.0, "olay": "Bomba geri sekiyor"}],
+                    "gerekce": "komik"}
+        for yol, ayar, beklenen_neden in (("astra", f.AYAR, "kanitli_juri"),
+                                          ("kopru", ASTRA_YOK, "kanitli_juri_kopru")):
+            with self.subTest(yol):
+                self.setUp()
+                self.o["paket"] = {"klip_baslangic_sn": 100.0, "klip_bitis_sn": 140.0, "dokum_cumleleri": [],
+                                   "video": {"kurgu": {"korunan_araliklar": [[0.0, 10.0], [22.0, 40.0]]}}}
+                self.yanit["inceleme"] = dict(gorsel_inc)
+                s = self.kos(dict(gorsel_2), dict(gorsel_2), ayar)
+                self.assertIs(s.durum, bs.Durum.TAMAM, s.neden)
+                self.assertEqual(s.deger["neden"], beklenen_neden)
+                koltuk2 = s.deger["juri"]["koltuklar"]["astra"]
+                self.assertEqual(koltuk2["gorsel_olaylar"][0]["sn"], 25.0)
+                # Publication reader validates both seats on the signed source clock.
+                oge = self.kayit(s.deger)
+                d = s.deger["medya_sha256"]
+                oge["onay"] = {"zaman": "2026-12-19T12:00:00+03:00", "medya_sha256": d, "video_sha256": d}
+                oge["yayinda"] = {"medya_sha256": d, "video_sha256": d}
+                self.assertEqual(ko._degerlendir(oge, B_AYAR, T0), "muhur")
+                # Restart reuses cached seat without double-mapping.
+                tekrar = self.hat(T0 + 60)
+                self.assertIs(tekrar.durum, bs.Durum.TAMAM, tekrar.neden)
+                self.assertEqual(tekrar.deger["juri"]["koltuklar"]["astra"]["gorsel_olaylar"][0]["sn"], 25.0)
+
+    def test_ikinci_koltuk_saatle_yinelenebilir_ve_soz_saatini_bozmaz(self):
+        """P1-3: mapping second-seat visual timestamps is idempotent, preserves source speech clocks, and rejects OOB."""
+        import klip_juri as kj
+        jp = {"klip_baslangic_sn": 100.0, "klip_bitis_sn": 140.0, "dokum_cumleleri": [],
+              "video": {"kurgu": {"korunan_araliklar": [[0.0, 10.0], [22.0, 40.0]]}}}
+        oy = {"model": "gpt-6.3-astra", "puan": 8, "onay": True, "alinti": "", "espri_sn": 125.0,
+              "kurulum_alintisi": "", "kurulum_sn": 101.0, "gorsel_komedi": True,
+              "gorsel_olaylar": [{"sn": 13.0, "olay": "Bomba geri sekiyor"}], "gerekce": "komik"}
+        bir = kbh._ikinci_koltuk_saatle(oy, jp)
+        iki = kbh._ikinci_koltuk_saatle(bir, jp)
+        self.assertEqual(bir["gorsel_olaylar"][0]["sn"], 25.0)
+        self.assertEqual(iki["gorsel_olaylar"][0]["sn"], 25.0)
+        self.assertEqual((bir["espri_sn"], bir["kurulum_sn"]), (125.0, 101.0))
+        self.assertIs(kj._neon_oy_dogrula(bir, jp, 4)["kanitli"], True)
+        # Out-of-bounds edited timestamp (35 s on a 28 s edited clip) must not clamp into the kept range.
+        tasan = kbh._ikinci_koltuk_saatle({**oy, "gorsel_olaylar": [{"sn": 35.0, "olay": "Sonrası"}]}, jp)
+        self.assertGreater(tasan["gorsel_olaylar"][0]["sn"], 40.5)
+        self.assertIs(kj._neon_oy_dogrula(tasan, jp, 4)["kanitli"], False)
+
 
 class ErkenSonlar(_Hat):
     """T-I2-early, T-F6, T-I4, T-E5: terminal sonuçlar kanıtlayan aşama anahtarına bağlıdır."""
