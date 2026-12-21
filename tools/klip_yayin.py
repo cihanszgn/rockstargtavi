@@ -2593,6 +2593,8 @@ def _otomatik_tur(args, sosyal, buyuk):
         for o in secilen:
             print(f"{etiket}otomatik onay: {o['id']}  {o['yayinci']} / {o['oyun']}  \"{o['metin']['baslik']}\"")
         bekleyen = otomatik_bekleyenler(calisma)
+        if sonuc_cikti is not None:
+            sonuc_cikti["uygun"] = len(bekleyen)
         yuklenecek = [i for i in bekleyen if not ks.yayinda_gecerli(calisma["ogeler"][i])]
         k = sy.klip_ayari(sosyal)
         print(f"{etiket}bugün gizli yüklenen: {sy.komixi_gizli_sayisi(kayit, gun)}"
@@ -2629,6 +2631,8 @@ def _otomatik_tur(args, sosyal, buyuk):
                 if args.calisma_bekle > 0:
                     sonuc = paylasim_turu_bekle(tur_id, args.calisma_bekle)
                     print(f"GitHub turu sonucu: {sonuc or 'beklenirken zaman aşımı'}")
+                    if buyuk and sonuc != "success":
+                        hata = 1
                     tur_satirlari = paylasim_turu_satirlari(tur_id) if sonuc else []
                     for s in tur_satirlari:
                         print(f"  tur: {s}")

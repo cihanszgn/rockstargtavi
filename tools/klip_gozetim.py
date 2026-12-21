@@ -47,9 +47,10 @@ def sessiz_alarm(*, calisma, cikti, simdi, bekliyor, kayit, nedenler, sifirlama=
     """Durumu göndermeden önce rezerve eder: ağ hatasında bile aynı gün ikinci deneme yoktur."""
     try:
         son = max((_epoch(v.get("zaman") or v.get("niyet_zamani")) for v in gizli_tamam(kayit).values()), default=0)
-        if simdi - son < 86400:
+        ariza = any(nedenler.get(n) for n in ARIZA_SINIFLARI)
+        if simdi - son < 86400 and not ariza:
             return
-        if not bekliyor and not any(nedenler.get(n) for n in ARIZA_SINIFLARI):
+        if not bekliyor and not ariza:
             return
         gun = dt.datetime.fromtimestamp(simdi, ZoneInfo("Europe/Istanbul")).date().isoformat()
         yol = pathlib.Path(calisma) / "klip-sessiz-alarm.json"
@@ -61,7 +62,9 @@ def sessiz_alarm(*, calisma, cikti, simdi, bekliyor, kayit, nedenler, sifirlama=
             if durum.get("gun", "") >= gun:
                 return
             bm_depo.yaz_atomik(yol, {"gun": gun})
-        metin = (f"Komixi: son 24 saatte gizli YouTube yüklemesi yok; bekleyen: {bekliyor}.\n"
+        baslik = ("son 24 saatte gizli YouTube yüklemesi yok" if simdi - son >= 86400
+                  else "otomatik gizli YouTube yükleme hatası")
+        metin = (f"Komixi: {baslik}; bekleyen: {bekliyor}.\n"
                  + ("\n".join(f"{n}: {s}" for n, s in sorted(nedenler.items()) if s)
                     or f"SINIFI_BILINMIYOR: {bekliyor}"))
         if sifirlama:
@@ -73,7 +76,7 @@ def sessiz_alarm(*, calisma, cikti, simdi, bekliyor, kayit, nedenler, sifirlama=
         cikti(f"UYARI: sessiz durma alarmı tamamlanamadı: {type(e).__name__}")
 
 
-def tur_sonu(*, calisma, cikti, satirlar, bekliyor, simdi, kayit=None):
+def tur_sonu(*, calisma, cikti, satirlar, bekliyor, simdi, kayit=None, uygun=0):
     """Kuyruk ve engel kanıtlarını yalnız okur; durum bozuksa sessiz kalmak yerine sınıfını bildirir."""
     try:
         import buyuk_model as bm
@@ -81,12 +84,14 @@ def tur_sonu(*, calisma, cikti, satirlar, bekliyor, simdi, kayit=None):
         import klip_yayin
         vd = bm.veri_dizini()
         nedenler = Counter({n: sum(n in s for s in satirlar) for n in ARIZA_SINIFLARI})
+        nedenler["HATA"] += sum(s.strip().startswith("GitHub turu sonucu:")
+                               and s.strip().split(":", 1)[1].strip() != "success" for s in satirlar)
         try:
             liste, _ = bm_depo.oku_sikica(vd / "bekleyenler.json")
-            siniflar = Counter(v.get("sinif", "BILINMIYOR") for v in liste.get("kayitlar", {}).values())
+            siniflar = Counter(v.get("sinif", "BILINMIYOR") for v in liste.get("kayitlar", {}).values()
+                               if isinstance(v, dict) and simdi - 86400 <= v.get("son_epoch", 0) <= simdi)
             for n, s in siniflar.items():
                 nedenler[n] = max(nedenler[n], s)
-            bekliyor = max(bekliyor, sum(siniflar.values()))
         except bm_depo.DepoYok:
             pass
         except Exception:
@@ -105,7 +110,7 @@ def tur_sonu(*, calisma, cikti, satirlar, bekliyor, simdi, kayit=None):
                 pass
             except Exception:
                 nedenler["KanitOkunamadi"] += 1
-        sessiz_alarm(calisma=calisma, cikti=cikti, simdi=simdi, bekliyor=bekliyor,
+        sessiz_alarm(calisma=calisma, cikti=cikti, simdi=simdi, bekliyor=uygun,
                      kayit=klip_yayin.gonderilenler_oku() if kayit is None else kayit,
                      nedenler=nedenler, sifirlama=sifirlama)
     except Exception as e:

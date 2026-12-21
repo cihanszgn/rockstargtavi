@@ -55,7 +55,7 @@ def test_alarm_lists_counts_reset_and_no_secrets(alarm):
 @pytest.mark.parametrize("age,expected", [(86399, 0), (86400, 1), (86401, 1)])
 def test_only_successful_private_clip_upload_suppresses_alarm(alarm, age, expected):
     run, messages, _, _, now = alarm
-    run(kayit={"a": record(now - age)})
+    run(kayit={"a": record(now - age)}, nedenler={})
     assert len(messages) == expected
 
 
@@ -105,11 +105,11 @@ def test_run_end_reads_queue_classes_and_known_reset(alarm, monkeypatch):
     vd = work / "bm"
     vd.mkdir()
     (vd / "bekleyenler.json").write_text(json.dumps({"surum": 2, "kayitlar": {
-        "a": {"sinif": "BEKLIYOR_KOTA"}, "b": {"sinif": "BEKLIYOR_KOTA"}, "c": {"sinif": "ONAY_GEREK"}}}))
+        "a": {"sinif": "BEKLIYOR_KOTA", "son_epoch": now}, "b": {"sinif": "BEKLIYOR_KOTA", "son_epoch": now}, "c": {"sinif": "ONAY_GEREK", "son_epoch": now}}}))
     monkeypatch.setattr(bm, "veri_dizini", lambda: vd)
     monkeypatch.setattr(bm_engel, "kanal_durumu", lambda *a, **kw: {"engelli": True, "bitis_epoch": now + 3600})
     kg.tur_sonu(calisma=work, cikti=lines.append, satirlar=[], bekliyor=0, simdi=now, kayit={})
-    for part in ("bekleyen: 3", "BEKLIYOR_KOTA: 2", "ONAY_GEREK: 1", "engelli: 1", "16:00:00+03:00"):
+    for part in ("bekleyen: 0", "BEKLIYOR_KOTA: 2", "ONAY_GEREK: 1", "engelli: 1", "16:00:00+03:00"):
         assert part in messages[0]
 
 
@@ -159,3 +159,53 @@ def test_missing_or_unreadable_budget_never_breaks_run(tmp_path):
     (tmp_path / "butce.json").write_text("broken")
     kg.butce_gunlugu(lines.append, veri_dizin=tmp_path)
     assert "okunamadı" in lines[-1]
+
+@pytest.mark.parametrize("history", [{}, {"old": {"gizli": True, "sosyal_tur": "klip", "platform": "youtube", "durum": "tamam", "kimlik": "v", "zaman": "2020-01-01T00:00:00+00:00"}}])
+def test_panel_backlog_without_selected_eligible_clips_is_quiet(alarm, monkeypatch, history):
+    import buyuk_model as bm
+    run, messages, lines, work, now = alarm
+    monkeypatch.setattr(bm, "veri_dizini", lambda: work / "empty")
+    kg.tur_sonu(calisma=work, cikti=lines.append, satirlar=[], bekliyor=321, simdi=now, kayit=history)
+    assert messages == []
+
+def test_eligible_count_without_failures_alerts_once_daily(alarm, monkeypatch):
+    import buyuk_model as bm
+    run, messages, lines, work, now = alarm
+    monkeypatch.setattr(bm, "veri_dizini", lambda: work / "empty")
+    for _ in range(2):
+        kg.tur_sonu(calisma=work, cikti=lines.append, satirlar=[], bekliyor=321, uygun=2, simdi=now, kayit={})
+    assert len(messages) == 1
+    assert "bekleyen: 2" in messages[0]
+
+def test_stale_failure_evidence_does_not_alert(alarm, monkeypatch):
+    import buyuk_model as bm
+    run, messages, lines, work, now = alarm
+    (work / "bekleyenler.json").write_text(json.dumps({"surum": 2, "kayitlar": {
+        "old": {"sinif": "BEKLIYOR_KOTA", "son_epoch": now - 86401}}}))
+    monkeypatch.setattr(bm, "veri_dizini", lambda: work)
+    kg.tur_sonu(calisma=work, cikti=lines.append, satirlar=[], bekliyor=321, simdi=now, kayit={})
+    assert messages == []
+
+def test_recent_real_failure_alerts_even_after_a_success(alarm):
+    run, messages, _, _, now = alarm
+    run(bekliyor=0, kayit={"ok": record(now - 60)}, nedenler={"HATA": 1})
+    assert len(messages) == 1
+    assert "son 24 saatte" not in messages[0]
+
+def test_failed_private_workflow_is_failure_evidence(alarm, monkeypatch):
+    import buyuk_model as bm
+    _, messages, lines, work, now = alarm
+    monkeypatch.setattr(bm, "veri_dizini", lambda: work / "empty")
+    kg.tur_sonu(calisma=work, cikti=lines.append,
+                satirlar=["GitHub turu sonucu: failure"], bekliyor=0, simdi=now, kayit={})
+    assert len(messages) == 1
+    assert "HATA: 1" in messages[0]
+
+def test_recent_terminal_only_queue_is_quiet(alarm, monkeypatch):
+    import buyuk_model as bm
+    _, messages, lines, work, now = alarm
+    (work / "bekleyenler.json").write_text(json.dumps({"surum": 2, "kayitlar": {
+        "expired": {"sinif": "SURESI_DOLDU", "son_epoch": now}}}))
+    monkeypatch.setattr(bm, "veri_dizini", lambda: work)
+    kg.tur_sonu(calisma=work, cikti=lines.append, satirlar=[], bekliyor=321, simdi=now, kayit={})
+    assert messages == []

@@ -544,6 +544,7 @@ class OtomatikGizliKomutu(KlipYayinTemel):
                                   calisma_bekle=1, sonuc=result)
         with mock.patch.object(ky, "paylasim_turu_bekle", bekle), mock.patch.object(ky, "_buyuk_manifest"):
             self.assertEqual(ky._otomatik_tur(args, self.sosyal, True), 0)
+        self.assertEqual(result["uygun"], 2)
         self.assertEqual(result["gizli_yuklenen"], 2)
         self.assertEqual(len(result["kayit"]), 3)
 
@@ -554,6 +555,15 @@ class OtomatikGizliKomutu(KlipYayinTemel):
         self.assertIn("kapalı", cikti)
         self.assertEqual((self.olaylar, self.man()["ogeler"]), ([], {}))
         self.telegram.assert_not_called()
+
+    def test_big_failed_workflow_returns_failure_for_ready_work(self):
+        import argparse
+        result = {}
+        args = argparse.Namespace(kuru=False, en_cok=None, manifest=str(self.manifest), hedef=None,
+                                  calisma_bekle=1, sonuc=result)
+        with mock.patch.object(ky, "paylasim_turu_bekle", return_value="failure"), mock.patch.object(ky, "_buyuk_manifest"):
+            self.assertEqual(ky._otomatik_tur(args, self.sosyal, True), 1)
+        self.assertEqual(result["uygun"], 2)
 
     def test_kuru_calisma_hicbir_sey_yazmaz_gondermez(self):
         kod, cikti = self.calis("--kuru")

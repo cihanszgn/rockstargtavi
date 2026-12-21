@@ -138,7 +138,7 @@ def test_big_run_alerts_once_for_stall_and_records_reason_counts(tail, monkeypat
     assert run(phase) == 1
     assert run(phase) == 1
     assert len(messages) == 1
-    assert "bekleyen: 4" in messages[0]
+    assert "bekleyen: 0" in messages[0]
     assert "BEKLIYOR_KOTA: 1" in messages[0]
     assert "KanitOkunamadi: 1" in messages[0]
     assert "HATA: 1" in messages[0]
@@ -200,3 +200,94 @@ def test_switch_off_or_dry_run_never_enters_private_phase(tail, monkeypatch, dry
         "Klip hattı panelde durdu: paylaşım yalnız içerik panelinden 'Paylaş' komutuyla (bu tur yükleme yok)",
         "0 yeni klip onay bekliyor",
     ]
+
+def test_switch_off_during_production_uses_base_tail(tail, monkeypatch):
+    run, log, events = tail
+    def panel(*a):
+        monkeypatch.setattr(ks, "buyuk_ayar", lambda: {"buyuk_model": {"komixi_etkin": False}})
+        return {"bekliyor": 321}
+    monkeypatch.setattr(ko, "panel_hazir_adimi", panel)
+    assert run(lambda: pytest.fail("private phase after switch off")) == 0
+    text = log()
+    assert "Komixi bütçesi" not in text
+    assert "Sessiz durma" not in text
+    assert text.splitlines()[-1].endswith("0 yeni klip onay bekliyor")
+
+def test_inherited_child_output_is_marked_as_deferred_command_block(tail):
+    run, log, events = tail
+    def phase():
+        subprocess.run([sys.executable, "-c", "print('child token=HIDDEN')"], check=True)
+        print("later Python line")
+        return 0
+    assert run(phase) == 0
+    text = log()
+    assert "[otomatik-gizli: alt süreç çıktısı BAŞLANGIÇ (gecikmeli blok)]" in text
+    assert "[otomatik-gizli: alt süreç çıktısı BİTİŞ]" in text
+    assert text.index("BAŞLANGIÇ") < text.index("child token=***") < text.index("BİTİŞ")
+    assert "HIDDEN" not in text
+
+def test_switch_off_during_private_phase_uses_base_tail(tail, monkeypatch):
+    run, log, events = tail
+    def phase():
+        monkeypatch.setattr(ks, "buyuk_ayar", lambda: {"buyuk_model": {"komixi_etkin": False}})
+        return 0
+    assert run(phase) == 0
+    assert "Klip hattı panelde durdu:" in log()
+    assert "Komixi bütçesi" not in log()
+    assert log().splitlines()[-1].endswith("0 yeni klip onay bekliyor")
+
+@pytest.mark.parametrize("field", ["access_token", "client_secret", "refresh_token", "api_key", "token", "password"])
+@pytest.mark.parametrize("source", ["stdout", "stderr", "child", "exception"])
+def test_structured_credentials_never_reach_log_or_cache(tail, monkeypatch, field, source):
+    import json
+    run, log, events = tail
+    marker = "DUMMY_CREDENTIAL_723"
+    payload = json.dumps({field: marker}) + " Authorization: Bearer " + marker
+    cached = []
+    original = ko.Gunluk.kapat
+    def close(daily):
+        cached.extend(daily.satirlar)
+        original(daily)
+    monkeypatch.setattr(ko.Gunluk, "kapat", close)
+    def phase():
+        if source == "exception":
+            raise OSError(payload)
+        if source == "child":
+            subprocess.run([sys.executable, "-c", "print(" + repr(payload) + ")"], check=True)
+        else:
+            print(payload, file=sys.stderr if source == "stderr" else sys.stdout)
+        return 0
+    assert run(phase) == (1 if source == "exception" else 0)
+    assert marker not in log()
+    assert all(marker not in line for line in cached)
+
+@pytest.mark.parametrize("boundary", ["enter", "exit"])
+@pytest.mark.parametrize("error", [ko.kk.KilitDolu("fixture"), OSError("fixture")])
+def test_daily_queue_failure_is_logged_with_final_summary(tail, monkeypatch, boundary, error):
+    run, log, events = tail
+    @contextlib.contextmanager
+    def queue(*a, **kw):
+        if boundary == "enter":
+            raise error
+        yield
+        raise error
+    monkeypatch.setattr(ko.kk, "GunlukSirasi", queue)
+    assert run(lambda: 0) == 1
+    assert type(error).__name__ in log()
+    assert log().splitlines()[-1].endswith("0 yeni klip, 0 gizli yüklendi")
+    assert events[-1] == "awake-"
+
+@pytest.mark.parametrize("boundary", ["enter", "exit"])
+@pytest.mark.parametrize("error", [KeyboardInterrupt(), SystemExit(7)])
+def test_daily_queue_process_control_propagates_and_releases_awake(tail, monkeypatch, boundary, error):
+    run, log, events = tail
+    @contextlib.contextmanager
+    def queue(*a, **kw):
+        if boundary == "enter":
+            raise error
+        yield
+        raise error
+    monkeypatch.setattr(ko.kk, "GunlukSirasi", queue)
+    with pytest.raises(type(error)):
+        run(lambda: 0)
+    assert events[-1] == "awake-"
