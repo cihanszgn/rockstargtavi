@@ -59,6 +59,25 @@ class Gunluk:
         self.f.close()
 
 
+class GunlukAkisi:
+    """Print çıktısını satır satır aynı zaman damgalı, sırları maskelenmiş günlüğe taşır."""
+    def __init__(self, log: Gunluk):
+        self.log = log
+        self.bekleyen = ""
+
+    def write(self, metin: str) -> int:
+        self.bekleyen += metin
+        while "\n" in self.bekleyen:
+            satir, self.bekleyen = self.bekleyen.split("\n", 1)
+            self.log.yaz(satir)
+        return len(metin)
+
+    def flush(self) -> None:
+        if self.bekleyen:
+            self.log.yaz(self.bekleyen)
+            self.bekleyen = ""
+
+
 def yayincilar() -> list[str]:
     veri = json.loads(AYAR.read_text(encoding="utf-8"))
     return [str(y["ad"]) for y in veri.get("yayincilar", []) if isinstance(y, dict) and y.get("etkin", True) and y.get("ad")]
@@ -194,8 +213,9 @@ def main(argv=None) -> int:
         adlar = sirala_doner(adlar)
         log.yaz(f"Etkin yayıncı (bu tur sırası): {', '.join(adlar) or '(yok)'}")
         tur = uuid.uuid4().hex
+        sira = uyku.enter_context(contextlib.ExitStack())
         if not kuru:
-            uyku.enter_context(kk.GunlukSirasi(CALISMA, tur))
+            sira.enter_context(kk.GunlukSirasi(CALISMA, tur))
         for ad in adlar:
             if kuru:
                 log.yaz(f"[kuru] {ad}: yayin_klip otomatik çalıştırılmadı (sıra kaydı değişmez)")
@@ -238,10 +258,20 @@ def main(argv=None) -> int:
         import klip_sosyal as ks
         if not kuru and ks._buyuk_mod(ks.buyuk_ayar() or {}):
             # Release GunlukSirasi before the selector takes its own clip lock.
-            uyku.close()
+            sira.close()
             import klip_yayin
-            if klip_yayin.ana(["otomatik-gizli"]):
-                log.yaz("HATA: büyük model gizli yükleme turu tamamlanamadı")
+            akis = GunlukAkisi(log)
+            try:
+                with contextlib.redirect_stdout(akis), contextlib.redirect_stderr(akis):
+                    try:
+                        kod = klip_yayin.ana(["otomatik-gizli"])
+                    finally:
+                        akis.flush()
+                if kod:
+                    log.yaz("HATA: büyük model gizli yükleme turu tamamlanamadı")
+                    hatali += 1
+            except Exception as e:  # üretim özeti korunur; KeyboardInterrupt/SystemExit yayılır
+                log.yaz(f"HATA: büyük model gizli yükleme turu tamamlanamadı: {type(e).__name__}: {e}")
                 hatali += 1
         else:
             log.yaz("Klip hattı panelde durdu: paylaşım yalnız içerik panelinden 'Paylaş' komutuyla (bu tur yükleme yok)")
