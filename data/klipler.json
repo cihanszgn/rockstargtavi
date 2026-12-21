@@ -4633,6 +4633,7 @@
   },
   "eraycan-20261214-0evNnl0A-klip-02": {
    "buyuk": {
+    "baglanti_nesil": 1,
     "onay_nesil": 1,
     "oto_son_epoch": 1798093831.7903275
    },
@@ -5001,7 +5002,8 @@
     "video_sha256": "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
     "yuklenen_ozet": "0608c46707ba9277f13064b224d54acbc0b872ceb4e266d424fc69fea85af1e5",
     "zaman": "2026-12-21T13:12:17Z"
-   }
+   },
+   "youtube": "https://www.youtube.com/shorts/MWBCuVJ1-Wc"
   },
   "eraycan-20261214-0evNnl0A-klip-03": {
    "buyuk": {
@@ -24748,7 +24750,7 @@
    "tur": "klip"
   }
  },
- "rev": 508,
+ "rev": 509,
  "surum": 1,
  "taban": "https://medya.ctrl-agame.com/v/"
 }
