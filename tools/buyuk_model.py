@@ -835,6 +835,8 @@ def _gercek_kota_kaydet_epoch(
     bitis_yerel = _yerel_zaman_str(bitis)
     bitis_utc = _utc_iso(bitis)
     temiz = _temiz_metin(hata_metni, 220)
+    if _on_odeme_tukendi(hata_metni):
+        temiz = "HTTP 402 prepayment credits depleted: " + temiz[:180]
     vd = veri_dizin or veri_dizini()
     yol = vd / "kota-soguma.json"
     try:
@@ -890,6 +892,8 @@ def _tavan_pay_ve_tabanlar(
         v = os.environ.get(env_ad)
         if v is not None and v.strip().isdigit():
             tavan[k] = int(v.strip())
+    if "_neon_transport_tavan" in bm:
+        tavan["neon"] = min(tavan["neon"], bm["_neon_transport_tavan"])
     paylar = dict(ONCELIK_PAYLARI)
     if isinstance(bm.get("oncelik_paylari"), dict):
         for k, v in bm["oncelik_paylari"].items():
@@ -1850,7 +1854,7 @@ def _tek_saglayici_cagir(
             raise BuyukModelHatasi(f"Geçersiz strict şema ({saglayici}/{model}): {e}") from e
     else:
         etkin_sema = sema
-    istenen_prompt = prompt + _sema_talimati(etkin_sema) if (etkin_sema and saglayici == "gemini") else prompt
+    istenen_prompt = prompt + _sema_talimati(etkin_sema) if (etkin_sema and saglayici in ("gemini", "antigravity")) else prompt
     # tek_gonderim (v4 F4): exactly one reserve + dispatch; transient and schema failures go back to the stage.
     gecici_denendi = bool(tek_gonderim)
     sema_denendi = bool(tek_gonderim)
@@ -1890,6 +1894,10 @@ def _tek_saglayici_cagir(
                 timeout=timeout,
                 dikis=dikis,
             )
+        if saglayici == "antigravity":
+            import bm_antigravity
+            return bm_antigravity.calistir(p_metin, medyalar=medyalar, gorseller=gorseller,
+                                           timeout=timeout, dikis=dikis)
         raise _GonderimOncesiHata(f"Desteklenmeyen sağlayıcı: {saglayici}")
 
     while True:
@@ -2036,6 +2044,13 @@ def cagir(
         if yedek_izin:
             adaylar.append(("codex", ASTRA_MODEL, "astra"))
 
+    # Same Neon family, subscription transport only after an API billing block. It does not enable
+    # cross-family fallback, so the jury's independent GPT seat remains unchanged.
+    if str(rol).startswith("komixi_") or (rol == "derleme_aciklama" and oncelik == "komixi"):
+        adaylar = [a for aday in adaylar for a in
+                   ([aday, ("antigravity", NEON_MODEL, "neon")] if aday[0] == "gemini" else [aday])]
+    api_on_odeme = False
+
     # v4 §3.4/§3.10: a claim-bound call needs the cut-over ledger and never touches the cache.
     gecis = bm_gecis_var(vd)
     if gonderim is not None:
@@ -2086,15 +2101,35 @@ def cagir(
     hepsi_butce = True
 
     for saglayici, model, model_kisa in adaylar:
+        if saglayici == "antigravity" and not api_on_odeme:
+            continue
         _model_yasak_kontrol(model)
         # a) Check shared quota board & local real-quota cooldowns
         soguma_ep, soguma_nedeni = saglayici_soguma_bitisi(saglayici, model, veri_dizin=vd, simdi=simdi)
+        if saglayici == "gemini":
+            api_ep, api_neden = saglayici_soguma_bitisi("gemini-api", model, veri_dizin=vd, simdi=simdi)
+            if api_ep is not None and _on_odeme_tukendi(api_neden):
+                api_on_odeme = True
+                soguma_ep = max(soguma_ep or 0, api_ep)
+                soguma_nedeni = api_neden
         if soguma_ep is not None:
+            if saglayici == "gemini" and _on_odeme_tukendi(soguma_nedeni):
+                api_on_odeme = True
             hepsi_butce = False
             s_str = _ist_sonra_str(0, soguma_ep)  # IST, like every en_erken_sifirlama (F2)
             durumlar[f"{saglayici}/{model}"] = {"durum": "kota_soguma", "sifirlama": s_str, "neden": soguma_nedeni}
             sifirlamalar.append((soguma_ep, s_str))
             continue
+
+        # A conservative subscription sub-cap uses the SAME witnessed Neon ledger: API calls also
+        # consume this allowance. It can never add budget or bypass tier floors/dispatch ceilings.
+        butce_ayar = ayar
+        if saglayici == "antigravity":
+            butce_ayar = copy.deepcopy(ayar or {})
+            cap = {**buyuk_model_ayari(), **butce_ayar}.get("antigravity_gunluk_tavan", 20)
+            if type(cap) is not int or cap < 0:
+                raise BuyukModelHatasi("Geçersiz Antigravity günlük tavanı")
+            butce_ayar["_neon_transport_tavan"] = cap
 
         # b) Prepare atomic pre-call budget reservation & pre-send refund callbacks
         def _ayir(mk=model_kisa):
@@ -2105,11 +2140,11 @@ def cagir(
             try:
                 if gecis:
                     _rez_kapat(mk)  # the previous attempt of this call was dispatched
-                    acik_rez[mk] = _bm_defter().ayir(mk, oncelik, simdi=simdi, veri_dizin=vd, ayar=ayar)
+                    acik_rez[mk] = _bm_defter().ayir(mk, oncelik, simdi=simdi, veri_dizin=vd, ayar=butce_ayar)
                     ok_b, b_neden = True, ""
                 else:
                     ok_b, b_neden = _butce_kontrol_ve_ayir(
-                        mk, oncelik, veri_dizin=vd, ayar=ayar, simdi=simdi, tuket=True
+                        mk, oncelik, veri_dizin=vd, ayar=butce_ayar, simdi=simdi, tuket=True
                     )
             except Exception:
                 if gonderim is not None:
@@ -2198,6 +2233,8 @@ def cagir(
                 "hata": _temiz_metin(hata_str, 240),
             })
             if kota_mu:
+                if saglayici == "gemini" and _on_odeme_tukendi(e.cli_metni):
+                    api_on_odeme = True
                 hepsi_butce = False
                 ep = _gercek_kota_kaydet_epoch(saglayici, model, e.cli_metni, veri_dizin=vd, simdi=simdi)
                 s_str = _ist_sonra_str(0, ep)  # IST for the caller; the board got host-local time (F2)
