@@ -23,13 +23,15 @@ def test_acp_inherited_stdout_cannot_extend_timeout(tmp_path, monkeypatch, tree_
         monkeypatch.setattr(ag.subprocess, 'run', no_tree_kill)
     child = (
         "import subprocess, sys, time; "
-        "subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(4)']); "
+        "subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(30)']); "
         "time.sleep(30)"
     )
     start = time.monotonic()
     with pytest.raises(subprocess.TimeoutExpired):
         ag._oturum([sys.executable, '-c', child], tmp_path, [{'type': 'text', 'text': 'hi'}], 0.4)
-    assert time.monotonic() - start < 1.5
+    # Bound = 0.4 s timeout + 0.8 s cleanup deadline + Windows Python spawn/teardown slack under load.
+    # Waiting on the grandchild would take ~30 s, so 3 s still proves the pipe cannot extend the timeout.
+    assert time.monotonic() - start < 3.0
 
 
 def test_komixi_billing_falls_over_same_family_and_restores_api(tmp_path, monkeypatch):
