@@ -679,7 +679,6 @@ def kareler_al(ff: str, kaynak: Path, bas: float, bit: float, hedef: Path, adet:
 
 # ============================================================ büyük model metni
 SEMA = {"type": "object",
-        "additionalProperties": False,
         "properties": {"baslik": {"type": "string"}, "aciklama": {"type": "string"},
                        "etiketler": {"type": "array", "items": {"type": "string"}},
                        "kanca": {"type": "string"}},

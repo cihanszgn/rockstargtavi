@@ -1395,24 +1395,19 @@ def ses_birlestir(item, ses, cfg):
 
 NEON_VOD_SEMA = {
     'type': 'object',
-    'additionalProperties': False,
     'required': ['anlar'],
     'properties': {
         'anlar': {
             'type': 'array',
             'items': {
                 'type': 'object',
-                'additionalProperties': False,
-                'required': [
-                    'bas_sn', 'bit_sn', 'puan', 'anlasilir',
-                    'gorsel_komedi', 'gerekce', 'baslik', 'kisa_aciklama',
-                ],
+                'required': ['bas_sn', 'bit_sn', 'puan', 'anlasilir', 'gerekce', 'baslik'],
                 'properties': {
                     'bas_sn': {'type': 'number', 'minimum': 0},
                     'bit_sn': {'type': 'number', 'minimum': 0},
                     'puan': {'type': 'number', 'minimum': 0, 'maximum': 10},
                     'anlasilir': {'type': 'boolean'},
-                    'gorsel_komedi': {'type': ['boolean', 'null']},
+                    'gorsel_komedi': {'type': 'boolean'},
                     'gerekce': {'type': 'string'},
                     'baslik': {'type': 'string'},
                     'kisa_aciklama': {'type': ['string', 'null']},
@@ -1595,7 +1590,7 @@ def neon_vod_tara(
             'Prefer sharp punchlines, comedic timing, fails, or surprising moments that make sense without stream context.\n'
             'Chat/laughter peak hints (seconds) are provided; use them as clues, not automatic wins.\n'
             'Return up to 10 best moments (puan >= 4) with exact source seconds [bas_sn, bit_sn], natural Turkish baslik (<=90 chars), '
-            'and optional kisa_aciklama (<=45 chars, no profanity/clickbait/hashtags).\n'
+            'and optional kisa_aciklama (string or null, <=45 chars, no profanity/clickbait/hashtags).\n'
             f'<zirveler>{json.dumps(zirveler, ensure_ascii=False)}</zirveler>\n'
             f'<dokum parca="{idx + 1}/{len(parcalar)}">\n{metin}\n</dokum>'
         )

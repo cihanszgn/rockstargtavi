@@ -540,9 +540,14 @@ def _strict_schema_errors(node, path="$"):
 
     if path == "$" and (node.get("type") != "object" or "anyOf" in node):
         errors.append(f"{path}: root must be an object without anyOf")
-    unsupported = {"oneOf", "allOf", "not", "if", "then", "else", "default",
-                   "dependentRequired", "dependentSchemas", "prefixItems", "definitions"}
-    for key in unsupported.intersection(node):
+    allowed = {
+        "type", "properties", "required", "additionalProperties", "items",
+        "enum", "const", "anyOf", "$ref", "$defs", "title", "description",
+        "minLength", "maxLength", "pattern", "format",
+        "minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "multipleOf",
+        "minItems", "maxItems",
+    }
+    for key in sorted(set(node.keys()) - allowed):
         errors.append(f"{path}: unsupported keyword {key}")
 
     t = node.get("type")
@@ -670,33 +675,39 @@ def test_gercek_sema_envanteri_ve_iki_saglayici_sozlesmesi(tmp_path, monkeypatch
     monkeypatch.setenv("KOTA_DURUMU_YOLU", str(tmp_path / "board.json"))
     for name, schema in schemas.items():
         before = json.dumps(schema, sort_keys=True)
-        reply = _schema_sample(schema)
+        codex_reply = _schema_sample(bm.siki_sema(schema))
+        gemini_reply = _schema_sample(schema)
         emitted = []
 
         def codex_run(cmd, **kw):
             wire = json.loads(pathlib.Path(cmd[cmd.index("--output-schema") + 1]).read_text(encoding="utf-8"))
-            emitted.append(wire)
-            event = {"type": "item.completed", "item": {"type": "agent_message", "text": json.dumps(reply)}}
+            emitted.append(("codex", wire))
+            event = {"type": "item.completed", "item": {"type": "agent_message", "text": json.dumps(codex_reply)}}
             return mock.Mock(returncode=0, stdout=json.dumps(event), stderr="")
 
         def gemini_run(prompt, **kw):
-            emitted.append(json.loads(prompt[prompt.index("{", prompt.index("JSON Schema")):]))
-            return json.dumps(reply), {}
+            emitted.append(("gemini", json.loads(prompt[prompt.index("{", prompt.index("JSON Schema")):])))
+            return json.dumps(gemini_reply), {}
 
         with mock.patch.object(bm, "cagir", wraps=bm.cagir) as dispatch, \
                 mock.patch.object(bm, "codex_komutu", return_value=["codex"]), \
                 mock.patch.object(bm.subprocess, "run", side_effect=codex_run), \
                 mock.patch.object(bm, "_gemini_cli_calistir", side_effect=gemini_run):
-            for wrapper in (bm.astra_yaz, bm.neon_metin):
-                result = wrapper("contract probe", schema=schema, veri_dizin=tmp_path / name,
-                                 onbellek=False, yedek_izin=False)
-                assert result["veri"] == reply
+            res_astra = bm.astra_yaz("contract probe", schema=schema, veri_dizin=tmp_path / name,
+                                     onbellek=False, yedek_izin=False)
+            res_neon = bm.neon_metin("contract probe", schema=schema, veri_dizin=tmp_path / name,
+                                     onbellek=False, yedek_izin=False)
+            assert res_astra["veri"] == codex_reply
+            assert res_neon["veri"] == gemini_reply
             assert dispatch.call_count == 2
             assert all(call.kwargs["sema"] == schema for call in dispatch.call_args_list)
-        assert len(emitted) == 2
-        assert emitted[0] == emitted[1]
-        assert not _strict_schema_errors(emitted[0]), name
-        assert bm.sema_dogrula(reply, emitted[0]) == []
+        assert [p for p, _ in emitted] == ["codex", "gemini"]
+        codex_wire, gemini_wire = emitted[0][1], emitted[1][1]
+        assert codex_wire == bm.siki_sema(schema), name
+        assert gemini_wire == schema, name
+        assert not _strict_schema_errors(codex_wire), name
+        assert bm.sema_dogrula(codex_reply, codex_wire) == []
+        assert bm.sema_dogrula(gemini_reply, gemini_wire, opsiyonel_null=True) == []
         assert json.dumps(schema, sort_keys=True) == before
 
 
@@ -724,11 +735,13 @@ def test_null_alanlar_tuketici_yollarinda_guvenli():
 def test_yerel_uretim_kisitlari_korunur():
     for name, schema in _production_schemas():
         normalized = bm.siki_sema(schema)
-        assert normalized == schema, name
-        payload = _schema_sample(schema)
+        assert _strict_schema_errors(normalized) == [], name
+        assert bm.siki_sema(normalized) == normalized, name
+        payload = _schema_sample(normalized)
         if "puan" in payload:
             payload["puan"] = 11
             assert bm.sema_dogrula(payload, normalized), name
+            assert bm.sema_dogrula(payload, schema, opsiyonel_null=True), name
 
 
 def _capture_codex_emitted_schema(sema):
@@ -753,22 +766,21 @@ def _extract_gemini_emitted_schema(sema):
 
 
 def test_tum_hat_semalari_openai_siki_kurallarina_uyar():
-    """Every JSON schema the Komixi big-model line can send must satisfy OpenAI strict structured outputs."""
+    """Every production schema strictifies cleanly for Codex while Gemini receives the original schema."""
     all_errors = []
     for name, sema in _production_schemas():
-        for err in _strict_schema_errors(sema, f"{name}[raw]"):
+        for err in _strict_schema_errors(bm.siki_sema(sema), f"{name}[siki]"):
             all_errors.append(err)
         codex_schema = _capture_codex_emitted_schema(sema)
         for err in _strict_schema_errors(codex_schema, f"{name}[codex]"):
             all_errors.append(err)
         gemini_schema = _extract_gemini_emitted_schema(sema)
-        for err in _strict_schema_errors(gemini_schema, f"{name}[gemini]"):
-            all_errors.append(err)
+        assert gemini_schema == sema, f"{name}: Gemini prompt schema must stay original"
     assert all_errors == [], "\n".join(all_errors)
 
 
 def test_siki_sema_tek_kaynakta_ic_ice_ve_opsiyonel_alanlari_duzeltir():
-    """The single schema normalizer in buyuk_model fixes loose nested/array/optional schemas without mutating input."""
+    """The Codex strict normalizer fixes loose nested/array/optional schemas without mutating input or altering Gemini."""
     loose = {
         "type": "object",
         "required": ["id"],
@@ -805,8 +817,7 @@ def test_siki_sema_tek_kaynakta_ic_ice_ve_opsiyonel_alanlari_duzeltir():
 
     assert json.dumps(loose, sort_keys=True) == before  # non-mutating
     assert _strict_schema_errors(codex_schema) == []
-    assert _strict_schema_errors(gemini_schema) == []
-    assert codex_schema == gemini_schema
+    assert gemini_schema == loose  # Gemini keeps the original loose schema
 
     # Optional fields became nullable and required
     assert codex_schema["properties"]["flag"]["type"] == ["boolean", "null"]
@@ -871,3 +882,383 @@ def test_cagir_astra_siki_sema_ve_null_opsiyonel_alanlari_kabul_eder(tmp_path, m
     assert _strict_schema_errors(captured["schema"]) == []
     assert res["veri"] == reply
     assert res["model"] == bm.ASTRA_MODEL
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Review-panel cycle 1 regressions (Findings 1-4)
+# ---------------------------------------------------------------------------------------------------------------
+def test_neon_c1_c4_orijinal_sema_ve_opsiyonel_null_kabul_eder(tmp_path, monkeypatch):
+    """Finding 1 (seat B C1-C4): Gemini/Neon uses original schema, accepts omitted/null optionals and extra keys."""
+    import klip_juri
+    import klip_konusma
+
+    monkeypatch.setenv("KOTA_DURUMU_YOLU", str(tmp_path / "board.json"))
+
+    # C1: bridge komixi_juri_ikinci_neon (tek_gonderim=True), speech-joke vote missing gorsel_komedi & gorsel_olaylar
+    c1_reply = {
+        "puan": 7.5,
+        "onay": True,
+        "alinti": "Abi kendi bombama öldüm ya.",
+        "espri_sn": 108.0,
+        "kurulum_alintisi": "Bak şimdi profesyonel atış geliyor.",
+        "kurulum_sn": 96.5,
+        "gerekce": "Temiz sözlü komedi.",
+    }
+    calls = []
+
+    def fake_c1(**kw):
+        calls.append(kw)
+        return json.dumps(c1_reply), {}
+
+    res_c1 = bm.cagir(
+        "komixi_juri_ikinci_neon",
+        "c1 prompt",
+        sema=klip_juri.ASTRA_IKINCI_GORUS_SEMA,
+        tercih="neon",
+        yedek_izin=False,
+        onbellek=False,
+        tek_gonderim=True,
+        veri_dizin=tmp_path / "c1",
+        retry_bekle_sn=0,
+        calistirici=fake_c1,
+    )
+    assert res_c1["veri"] == c1_reply
+    assert len(calls) == 1
+    assert calls[0]["sema"] == klip_juri.ASTRA_IKINCI_GORUS_SEMA
+    assert calls[0]["sema"].get("additionalProperties") is not False
+
+    # C2: same missing-optional answer in normal mode (tek_gonderim=False) -> 1 call, no retry
+    calls.clear()
+    res_c2 = bm.cagir(
+        "komixi_juri_ikinci_neon",
+        "c2 prompt",
+        sema=klip_juri.ASTRA_IKINCI_GORUS_SEMA,
+        tercih="neon",
+        yedek_izin=False,
+        onbellek=False,
+        tek_gonderim=False,
+        veri_dizin=tmp_path / "c2",
+        retry_bekle_sn=0,
+        calistirici=fake_c1,
+    )
+    assert res_c2["veri"] == c1_reply
+    assert len(calls) == 1
+
+    # C3: extra key (kanit_turu) in an otherwise valid vote on tek_gonderim=True -> accepted on Gemini
+    c3_reply = {**c1_reply, "kanit_turu": "soz"}
+    calls.clear()
+
+    def fake_c3(**kw):
+        calls.append(kw)
+        return json.dumps(c3_reply), {}
+
+    res_c3 = bm.cagir(
+        "komixi_juri_ikinci_neon",
+        "c3 prompt",
+        sema=klip_juri.ASTRA_IKINCI_GORUS_SEMA,
+        tercih="neon",
+        yedek_izin=False,
+        onbellek=False,
+        tek_gonderim=True,
+        veri_dizin=tmp_path / "c3",
+        retry_bekle_sn=0,
+        calistirici=fake_c3,
+    )
+    assert res_c3["veri"] == c3_reply
+    assert len(calls) == 1
+
+    # C4: NEON_VOD_SEMA item without optional kisa_aciklama and gorsel_komedi -> accepted in 1 call
+    c4_reply = {
+        "anlar": [{
+            "bas_sn": 10.0,
+            "bit_sn": 35.0,
+            "puan": 8.0,
+            "anlasilir": True,
+            "gerekce": "Çok iyi zamanlama.",
+            "baslik": "Kendi bombasına öldü",
+        }],
+    }
+    calls.clear()
+
+    def fake_c4(**kw):
+        calls.append(kw)
+        return json.dumps(c4_reply), {}
+
+    res_c4 = bm.neon_metin(
+        "vod prompt",
+        klip_konusma.NEON_VOD_SEMA,
+        rol="komixi_vod_tara",
+        yedek_izin=False,
+        onbellek=False,
+        veri_dizin=tmp_path / "c4",
+        retry_bekle_sn=0,
+        calistirici=fake_c4,
+    )
+    assert res_c4["veri"] == c4_reply
+    assert len(calls) == 1
+
+    # Gemini answers that explicitly use null for an optional field are ALSO accepted
+    null_opt_reply = {**c1_reply, "gorsel_komedi": None, "gorsel_olaylar": None}
+    calls.clear()
+
+    def fake_null_opt(**kw):
+        calls.append(kw)
+        return json.dumps(null_opt_reply), {}
+
+    res_null = bm.cagir(
+        "komixi_juri_ikinci_neon",
+        "null opt prompt",
+        sema=klip_juri.ASTRA_IKINCI_GORUS_SEMA,
+        tercih="neon",
+        yedek_izin=False,
+        onbellek=False,
+        tek_gonderim=True,
+        veri_dizin=tmp_path / "c5",
+        retry_bekle_sn=0,
+        calistirici=fake_null_opt,
+    )
+    assert res_null["veri"] == null_opt_reply
+    assert len(calls) == 1
+
+    # Required non-nullable field set to null MUST still be rejected on Gemini
+    bad_req_null = {**c1_reply, "puan": None}
+    with pytest.raises(bm.BuyukModelHatasi):
+        bm.cagir(
+            "komixi_juri_ikinci_neon",
+            "bad req null",
+            sema=klip_juri.ASTRA_IKINCI_GORUS_SEMA,
+            tercih="neon",
+            yedek_izin=False,
+            onbellek=False,
+            tek_gonderim=True,
+            veri_dizin=tmp_path / "c6",
+            retry_bekle_sn=0,
+            calistirici=lambda **kw: (json.dumps(bad_req_null), {}),
+        )
+
+
+def test_cagir_onbellek_anahtari_orijinal_semayi_korur(tmp_path, monkeypatch):
+    """Finding 1 / P3 cache key: cagir hashes the original schema (not siki_sema) so pre-change keys stay valid."""
+    monkeypatch.setenv("KOTA_DURUMU_YOLU", str(tmp_path / "board.json"))
+    loose = {
+        "type": "object",
+        "required": ["ad"],
+        "properties": {
+            "ad": {"type": "string"},
+            "not": {"type": "string"},
+        },
+    }
+    expected_key = bm._onbellek_anahtari(
+        rol="cache_probe",
+        model=bm.NEON_MODEL,
+        prompt="hello",
+        medyalar=[],
+        gorseller=[],
+        sema=loose,
+        proxy_bilgi=(True, 480, None, False),
+    )
+    strict_key = bm._onbellek_anahtari(
+        rol="cache_probe",
+        model=bm.NEON_MODEL,
+        prompt="hello",
+        medyalar=[],
+        gorseller=[],
+        sema=bm.siki_sema(loose),
+        proxy_bilgi=(True, 480, None, False),
+    )
+    assert expected_key != strict_key
+
+    bm.cagir(
+        "cache_probe",
+        "hello",
+        sema=loose,
+        tercih="neon",
+        yedek_izin=False,
+        onbellek=True,
+        veri_dizin=tmp_path,
+        retry_bekle_sn=0,
+        calistirici=lambda **kw: (json.dumps({"ad": "x"}), {}),
+    )
+    assert (tmp_path / "onbellek" / f"{expected_key}.json").is_file()
+    assert not (tmp_path / "onbellek" / f"{strict_key}.json").exists()
+
+    # Codex cache entry with null optional field also uses original-schema cache key and hits cache
+    codex_key = bm._onbellek_anahtari(
+        rol="cache_probe_codex",
+        model=bm.ASTRA_MODEL,
+        prompt="hello",
+        medyalar=[],
+        gorseller=[],
+        sema=loose,
+        proxy_bilgi=(True, 480, None, False),
+    )
+    calls = []
+
+    def codex_once(**kw):
+        calls.append(kw)
+        return json.dumps({"ad": "x", "not": None}), {}
+
+    r1 = bm.cagir(
+        "cache_probe_codex",
+        "hello",
+        sema=loose,
+        tercih="astra",
+        yedek_izin=False,
+        onbellek=True,
+        veri_dizin=tmp_path,
+        retry_bekle_sn=0,
+        calistirici=codex_once,
+    )
+    r2 = bm.cagir(
+        "cache_probe_codex",
+        "hello",
+        sema=loose,
+        tercih="astra",
+        yedek_izin=False,
+        onbellek=True,
+        veri_dizin=tmp_path,
+        retry_bekle_sn=0,
+        calistirici=codex_once,
+    )
+    assert (tmp_path / "onbellek" / f"{codex_key}.json").is_file()
+    assert r1["onbellek"] is False and r2["onbellek"] is True and len(calls) == 1
+
+
+def test_vod_istemi_kisa_aciklama_semayla_tutarli(tmp_path):
+    """Finding 2: klip_konusma VOD prompt and NEON_VOD_SEMA agree on optional/nullable kisa_aciklama."""
+    import klip_konusma as kk
+
+    item_schema = kk.NEON_VOD_SEMA["properties"]["anlar"]["items"]
+    assert "kisa_aciklama" not in item_schema["required"]
+    assert "null" in item_schema["properties"]["kisa_aciklama"]["type"]
+
+    captured = {}
+
+    def fake_metin(istem, sema):
+        captured["istem"] = istem
+        captured["sema"] = sema
+        return {"veri": {"anlar": []}, "model": bm.NEON_MODEL, "sure_sn": 0.1}
+
+    vod = {"anahtar": "kick:test", "yayinci": "Test", "sure_sn": 600.0}
+    sentences = [{"bas": 10.0, "bit": 15.0, "metin": "deneme cumlesi"}]
+    kk.neon_vod_tara(vod, sentences, [], tmp_path, {"konusma_zirve_proxy": False}, None, cagir_metin=fake_metin)
+    assert "optional kisa_aciklama (string or null" in captured["istem"]
+
+
+@pytest.mark.parametrize("schema", [
+    # Dict-valued additionalProperties (map schema)
+    {"type": "object", "properties": {"skor": {"type": "object", "additionalProperties": {"type": "number"}}}, "required": ["skor"]},
+    # Explicit additionalProperties: True
+    {"type": "object", "properties": {"ad": {"type": "string"}}, "required": ["ad"], "additionalProperties": True},
+    # Required key missing from properties
+    {"type": "object", "properties": {"ad": {"type": "string"}}, "required": ["id", "ad"]},
+    # Free-form object at root and nested (no properties)
+    {"type": "object"},
+    {"type": "object", "properties": {"meta": {"type": "object"}}, "required": ["meta"]},
+    # Unsupported OpenAI strict keywords (official docs)
+    {"type": "object", "properties": {"m": {"type": "object", "properties": {"a": {"type": "string"}}, "patternProperties": {"^x": {"type": "string"}}}}},
+    {"type": "object", "properties": {"m": {"type": "object", "properties": {"a": {"type": "string"}}, "minProperties": 1}}},
+    {"type": "object", "properties": {"m": {"type": "object", "properties": {"a": {"type": "string"}}, "maxProperties": 2}}},
+    {"type": "object", "properties": {"m": {"type": "object", "properties": {"a": {"type": "string"}}, "propertyNames": {"pattern": "^a"}}}},
+    {"type": "object", "properties": {"m": {"type": "object", "properties": {"a": {"type": "string"}}, "unevaluatedProperties": False}}},
+    {"type": "object", "properties": {"a": {"type": "array", "items": {"type": "string"}, "uniqueItems": True}}},
+    {"type": "object", "properties": {"a": {"type": "array", "items": {"type": "string"}, "contains": {"type": "string"}}}},
+    {"type": "object", "properties": {"a": {"type": "array", "items": {"type": "string"}, "unevaluatedItems": False}}},
+    {"type": "object", "properties": {"s": {"type": "string", "format": "uri"}}},
+])
+def test_siki_sema_anlam_degistiren_ve_desteklenmeyen_semalari_reddeder(schema):
+    """Finding 3: siki_sema raises ValueError instead of silently changing meaning or forwarding unsupported keywords."""
+    with pytest.raises(ValueError):
+        bm.siki_sema(schema)
+
+
+def test_siki_sema_openai_desteklenen_temel_kisitlara_izin_verir():
+    """Finding 3: OpenAI base-model supported string/number/array keywords pass siki_sema cleanly."""
+    schema = {
+        "type": "object",
+        "required": ["s", "n", "arr"],
+        "properties": {
+            "s": {"type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z]+$", "format": "email"},
+            "n": {"type": "number", "minimum": 0, "maximum": 10, "multipleOf": 0.5},
+            "arr": {"type": "array", "items": {"type": "string"}, "minItems": 0, "maxItems": 5},
+        },
+    }
+    strict = bm.siki_sema(schema)
+    assert _strict_schema_errors(strict) == []
+    assert strict["properties"]["s"]["minLength"] == 1
+    assert strict["properties"]["s"]["maxLength"] == 80
+
+
+def test_tum_uretim_sema_sabitleri_hatasiz_sikilasir():
+    """Finding 3: every production schema constant strictifies without error, idempotently, without mutation."""
+    for name, schema in _production_schemas():
+        before = json.dumps(schema, sort_keys=True)
+        strict = bm.siki_sema(schema)
+        assert _strict_schema_errors(strict) == [], name
+        assert bm.siki_sema(strict) == strict, name
+        assert json.dumps(schema, sort_keys=True) == before, name
+
+
+def test_cagir_desteklenmeyen_sema_buyuk_model_hatasina_sarilir_ve_yedekler(tmp_path, monkeypatch):
+    """Finding 4: unsupported schema raises BuyukModelHatasi (not raw ValueError), allowing fallback with 0 spend."""
+    monkeypatch.setenv("KOTA_DURUMU_YOLU", str(tmp_path / "board.json"))
+    bad_schema = {
+        "type": "object",
+        "required": ["x"],
+        "properties": {"x": {"type": "string", "default": "abc"}},
+    }
+
+    # 1) tek_gonderim=True, yedek_izin=False (klip_buyuk_hat._astra path): raises BuyukModelHatasi (not YerelHata/ValueError)
+    with pytest.raises(bm.BuyukModelHatasi) as exc_info:
+        bm.cagir(
+            "komixi_juri_ikinci",
+            "test",
+            sema=bad_schema,
+            tercih="astra",
+            yedek_izin=False,
+            tek_gonderim=True,
+            onbellek=False,
+            veri_dizin=tmp_path / "t1",
+            retry_bekle_sn=0,
+            calistirici=lambda **kw: (_ for _ in ()).throw(AssertionError("should not invoke CLI")),
+        )
+    assert not isinstance(exc_info.value, bm.BuyukModelYerelHata)
+    assert bm.butce_ozeti(veri_dizin=tmp_path / "t1")["toplam"]["astra"] == 0
+
+    # 2) tercih="astra", yedek_izin=True, tek_gonderim=False: falls back to Gemini (which uses original schema)
+    seen = []
+
+    def fallback_runner(**kw):
+        seen.append(kw["saglayici"])
+        return json.dumps({"x": "ok"}), {}
+
+    res = bm.cagir(
+        "fallback_probe",
+        "test",
+        sema=bad_schema,
+        tercih="astra",
+        yedek_izin=True,
+        tek_gonderim=False,
+        onbellek=False,
+        veri_dizin=tmp_path / "t2",
+        retry_bekle_sn=0,
+        calistirici=fallback_runner,
+    )
+    assert seen == ["gemini"]
+    assert res["veri"] == {"x": "ok"}
+    assert bm.butce_ozeti(veri_dizin=tmp_path / "t2")["toplam"]["astra"] == 0
+
+    # 3) tercih="astra", yedek_izin=False, tek_gonderim=False: raises BuyukModelEngelli (subclass of BuyukModelHatasi)
+    with pytest.raises(bm.BuyukModelEngelli):
+        bm.cagir(
+            "blocked_probe",
+            "test",
+            sema=bad_schema,
+            tercih="astra",
+            yedek_izin=False,
+            tek_gonderim=False,
+            onbellek=False,
+            veri_dizin=tmp_path / "t3",
+            retry_bekle_sn=0,
+            calistirici=lambda **kw: (_ for _ in ()).throw(AssertionError("should not invoke CLI")),
+        )
