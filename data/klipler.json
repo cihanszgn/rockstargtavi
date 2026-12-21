@@ -4981,7 +4981,27 @@
    "sure": 42.27,
    "tur": "klip",
    "yayin_tarihi": "2026-12-14",
-   "yayinci": "Eraycan"
+   "yayinci": "Eraycan",
+   "yayinda": {
+    "boyut": 7393590,
+    "dosyalar": {
+     "eraycan-20261214-0evNnl0A-klip-02-kapak-ee9ada25ac297c0220be67aaa92c8a90.jpg": "ee9ada25ac297c0220be67aaa92c8a90d54379f8ded799d090c455fdb60f53a9",
+     "eraycan-20261214-0evNnl0A-klip-02-mp4_1080-a43bc973e01c1cedb4233825c4dc4d2c.mp4": "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
+     "eraycan-20261214-0evNnl0A-klip-02-mp4_540-55c969f673c77c631ebbf841e19f0e9c.mp4": "55c969f673c77c631ebbf841e19f0e9c92505615cd0e37319ac21559a8e3c26e",
+     "eraycan-20261214-0evNnl0A-klip-02-mp4_720-ca04d3e04e291e9b408e4ef9d6b6efda.mp4": "ca04d3e04e291e9b408e4ef9d6b6efda2b400b84db2b4e8ff32fbc63013181b3"
+    },
+    "hesap": "klip",
+    "kapak": "eraycan-20261214-0evNnl0A-klip-02-kapak-ee9ada25ac297c0220be67aaa92c8a90.jpg",
+    "medya_sha256": "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
+    "mp4_1080": "eraycan-20261214-0evNnl0A-klip-02-mp4_1080-a43bc973e01c1cedb4233825c4dc4d2c.mp4",
+    "mp4_540": "eraycan-20261214-0evNnl0A-klip-02-mp4_540-55c969f673c77c631ebbf841e19f0e9c.mp4",
+    "mp4_720": "eraycan-20261214-0evNnl0A-klip-02-mp4_720-ca04d3e04e291e9b408e4ef9d6b6efda.mp4",
+    "onay_nesil": 1,
+    "sure": 42.27,
+    "video_sha256": "a43bc973e01c1cedb4233825c4dc4d2c065201ad0b2d7ba1d3c6670b71d79f12",
+    "yuklenen_ozet": "0608c46707ba9277f13064b224d54acbc0b872ceb4e266d424fc69fea85af1e5",
+    "zaman": "2026-12-21T13:12:17Z"
+   }
   },
   "eraycan-20261214-0evNnl0A-klip-03": {
    "buyuk": {
@@ -24728,7 +24748,7 @@
    "tur": "klip"
   }
  },
- "rev": 505,
+ "rev": 508,
  "surum": 1,
  "taban": "https://medya.ctrl-agame.com/v/"
 }
