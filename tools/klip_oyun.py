@@ -286,6 +286,7 @@ NEON_INCELEME_SURUMU = 1
 
 NEON_KLIP_SEMA = {
     'type': 'object',
+    'additionalProperties': False,
     'required': [
         'oyun_karar', 'oyun', 'oyun_kanit',
         'puan', 'komik_mi', 'anlasilir', 'gorsel_komedi', 'gerekce',
@@ -311,6 +312,7 @@ NEON_KLIP_SEMA = {
             'type': 'array',
             'items': {
                 'type': 'object',
+                'additionalProperties': False,
                 'required': ['sn', 'olay'],
                 'properties': {
                     'sn': {'type': 'number', 'minimum': 0},

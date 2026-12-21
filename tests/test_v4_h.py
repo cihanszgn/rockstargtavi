@@ -37,7 +37,7 @@ INCELEME = {"oyun_karar": "evet", "oyun": "Potato Please", "oyun_kanit": "menü"
             "sorunlar": [], "kisa_aciklama": "Eray patates yerine bıçağı soyuyor.", "baslik": "Bıçağı soydu",
             "etiketler": ["Eray"]}
 IKINCI = {"puan": 7, "onay": True, "alinti": fx.C2, "espri_sn": 121.0, "kurulum_alintisi": fx.C1, "kurulum_sn": 101.0,
-          "gerekce": "söz kanıtı tutuyor"}
+          "gorsel_komedi": False, "gorsel_olaylar": [], "gerekce": "söz kanıtı tutuyor"}
 
 
 def _sha(b: bytes) -> str:

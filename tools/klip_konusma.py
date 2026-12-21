@@ -1395,19 +1395,24 @@ def ses_birlestir(item, ses, cfg):
 
 NEON_VOD_SEMA = {
     'type': 'object',
+    'additionalProperties': False,
     'required': ['anlar'],
     'properties': {
         'anlar': {
             'type': 'array',
             'items': {
                 'type': 'object',
-                'required': ['bas_sn', 'bit_sn', 'puan', 'anlasilir', 'gerekce', 'baslik'],
+                'additionalProperties': False,
+                'required': [
+                    'bas_sn', 'bit_sn', 'puan', 'anlasilir',
+                    'gorsel_komedi', 'gerekce', 'baslik', 'kisa_aciklama',
+                ],
                 'properties': {
                     'bas_sn': {'type': 'number', 'minimum': 0},
                     'bit_sn': {'type': 'number', 'minimum': 0},
                     'puan': {'type': 'number', 'minimum': 0, 'maximum': 10},
                     'anlasilir': {'type': 'boolean'},
-                    'gorsel_komedi': {'type': 'boolean'},
+                    'gorsel_komedi': {'type': ['boolean', 'null']},
                     'gerekce': {'type': 'string'},
                     'baslik': {'type': 'string'},
                     'kisa_aciklama': {'type': ['string', 'null']},

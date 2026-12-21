@@ -373,7 +373,11 @@ BUYUK_SURUM = 4
 
 ASTRA_IKINCI_GORUS_SEMA = {
     'type': 'object',
-    'required': ['puan', 'onay', 'alinti', 'espri_sn', 'kurulum_alintisi', 'kurulum_sn', 'gerekce'],
+    'additionalProperties': False,
+    'required': [
+        'puan', 'onay', 'alinti', 'espri_sn', 'kurulum_alintisi', 'kurulum_sn',
+        'gorsel_komedi', 'gorsel_olaylar', 'gerekce',
+    ],
     'properties': {
         'puan': {'type': 'number', 'minimum': 0, 'maximum': 10},
         'onay': {'type': 'boolean'},
@@ -381,11 +385,12 @@ ASTRA_IKINCI_GORUS_SEMA = {
         'espri_sn': {'type': 'number', 'minimum': 0},
         'kurulum_alintisi': {'type': 'string'},
         'kurulum_sn': {'type': 'number', 'minimum': 0},
-        'gorsel_komedi': {'type': 'boolean'},
+        'gorsel_komedi': {'type': ['boolean', 'null']},
         'gorsel_olaylar': {
-            'type': 'array',
+            'type': ['array', 'null'],
             'items': {
                 'type': 'object',
+                'additionalProperties': False,
                 'required': ['sn', 'olay'],
                 'properties': {
                     'sn': {'type': 'number', 'minimum': 0},

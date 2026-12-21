@@ -527,3 +527,347 @@ def test_dab_c1_bilinmeyen_katman_komixi_kullanimini_okur_ve_yazar(tmp_path):
     assert "bilinmeyen_katman" not in veri["oncelikler"]
     izin, neden = bm._butce_kontrol_ve_ayir("neon", "bilinmeyen_katman", veri_dizin=tmp_path, tuket=True)
     assert izin is False and "katman sınırı" in neden
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# OpenAI strict structured-output JSON Schema regression tests
+# ---------------------------------------------------------------------------------------------------------------
+def _strict_schema_errors(node, path="$"):
+    """Independent OpenAI strict structured-outputs validator (recursive)."""
+    errors = []
+    if not isinstance(node, dict):
+        return [f"{path}: schema must be an object"]
+
+    if path == "$" and (node.get("type") != "object" or "anyOf" in node):
+        errors.append(f"{path}: root must be an object without anyOf")
+    unsupported = {"oneOf", "allOf", "not", "if", "then", "else", "default",
+                   "dependentRequired", "dependentSchemas", "prefixItems", "definitions"}
+    for key in unsupported.intersection(node):
+        errors.append(f"{path}: unsupported keyword {key}")
+
+    t = node.get("type")
+    is_obj = t == "object" or (isinstance(t, list) and "object" in t) or "properties" in node
+    if is_obj:
+        if node.get("additionalProperties") is not False:
+            errors.append(f"{path}: additionalProperties must be False")
+        props = node.get("properties")
+        if not isinstance(props, dict):
+            errors.append(f"{path}: object missing properties dict")
+            props = {}
+        req = node.get("required")
+        if not isinstance(req, list):
+            errors.append(f"{path}: object missing required list")
+            req = []
+        missing = [k for k in props if k not in req]
+        if missing:
+            errors.append(f"{path}: properties not in required: {missing}")
+        extra = [k for k in req if k not in props]
+        if extra:
+            errors.append(f"{path}: required keys absent from properties: {extra}")
+        for k, sub in props.items():
+            errors.extend(_strict_schema_errors(sub, f"{path}.properties.{k}"))
+
+    items = node.get("items")
+    if (t == "array" or isinstance(t, list) and "array" in t) and not isinstance(items, dict):
+        errors.append(f"{path}: arrays require an items schema")
+    if isinstance(items, dict):
+        errors.extend(_strict_schema_errors(items, f"{path}.items"))
+    elif isinstance(items, list):
+        for i, sub in enumerate(items):
+            errors.extend(_strict_schema_errors(sub, f"{path}.items[{i}]"))
+
+    for key in ("prefixItems", "anyOf", "oneOf", "allOf"):
+        branches = node.get(key)
+        if isinstance(branches, list):
+            for i, sub in enumerate(branches):
+                errors.extend(_strict_schema_errors(sub, f"{path}.{key}[{i}]"))
+
+    for key in ("$defs", "definitions"):
+        defs = node.get(key)
+        if isinstance(defs, dict):
+            for k, sub in defs.items():
+                errors.extend(_strict_schema_errors(sub, f"{path}.{key}.{k}"))
+
+    for key in ("not", "if", "then", "else"):
+        if isinstance(node.get(key), dict):
+            errors.extend(_strict_schema_errors(node[key], f"{path}.{key}"))
+
+    return errors
+
+
+def _production_schemas():
+    import kesit_uret
+    import klip_juri
+    import klip_konusma
+    import klip_oyun
+
+    return [
+        ("klip_juri.ASTRA_IKINCI_GORUS_SEMA", klip_juri.ASTRA_IKINCI_GORUS_SEMA),
+        ("klip_oyun.NEON_KLIP_SEMA", klip_oyun.NEON_KLIP_SEMA),
+        ("klip_konusma.NEON_VOD_SEMA", klip_konusma.NEON_VOD_SEMA),
+        ("kesit_uret.SEMA", kesit_uret.SEMA),
+    ]
+
+
+@pytest.mark.parametrize("schema", [
+    {"type": "array", "items": {"type": "string"}},
+    {"type": "object", "anyOf": [{"type": "object"}]},
+    {"type": "object", "properties": {"x": {"type": "array"}}},
+    {"type": "object", "properties": {"x": {"type": "array", "items": []}}},
+    *[{"type": "object", "properties": {"x": {"type": "string", key: value}}}
+      for key, value in [("default", "x"), ("oneOf", [{"type": "string"}]),
+                         ("allOf", [{"type": "string"}]), ("not", {"type": "null"})]],
+])
+def test_siki_sema_gecersiz_sozlesmeyi_gondermeden_reddeder(schema):
+    with pytest.raises(ValueError):
+        bm.siki_sema(schema)
+
+
+def test_oneof_tam_bir_dal_eslesmesini_gerektirir():
+    schema = {"oneOf": [{"type": "number"}, {"type": "integer"}]}
+    assert bm.sema_dogrula(2, schema)
+    assert bm.sema_dogrula(2.5, schema) == []
+    assert bm.sema_dogrula("2", schema)
+
+
+def _schema_sample(schema):
+    if "anyOf" in schema:
+        return _schema_sample(schema["anyOf"][0])
+    types = schema.get("type")
+    if isinstance(types, list):
+        if "null" in types:
+            return None
+        types = types[0]
+    if "enum" in schema:
+        return schema["enum"][0]
+    if types == "object":
+        return {key: _schema_sample(value) for key, value in schema["properties"].items()}
+    return {"string": "test", "number": schema.get("minimum", 0), "integer": 0,
+            "boolean": False, "array": [], "null": None}[types]
+
+
+def test_gercek_sema_envanteri_ve_iki_saglayici_sozlesmesi(tmp_path, monkeypatch):
+    """Inventory every production schema argument, then spy on the public dispatch and both CLI boundaries."""
+    import ast
+    schemas = dict(_production_schemas())
+    names = {name.rsplit(".", 1)[1] for name in schemas}
+    found = set()
+    for path in (KOK / "tools").glob("*.py"):
+        tree = ast.parse(path.read_text(encoding="utf-8-sig"))
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Call):
+                continue
+            args = [kw.value for kw in node.keywords if kw.arg in ("schema", "sema")]
+            func = node.func.attr if isinstance(node.func, ast.Attribute) else getattr(node.func, "id", "")
+            if func in ("neon_metin", "neon_izle", "cagir_metin", "cagir_izle"):
+                args += node.args[1:2] if func in ("neon_metin", "cagir_metin") else node.args[2:3]
+            for arg in args:
+                name = arg.id if isinstance(arg, ast.Name) else getattr(arg, "attr", "")
+                if name.endswith("SEMA"):
+                    found.add(name)
+                assert not isinstance(arg, ast.Dict), f"unregistered inline schema at {path.name}:{node.lineno}"
+    assert found == names
+    monkeypatch.setenv("KOTA_DURUMU_YOLU", str(tmp_path / "board.json"))
+    for name, schema in schemas.items():
+        before = json.dumps(schema, sort_keys=True)
+        reply = _schema_sample(schema)
+        emitted = []
+
+        def codex_run(cmd, **kw):
+            wire = json.loads(pathlib.Path(cmd[cmd.index("--output-schema") + 1]).read_text(encoding="utf-8"))
+            emitted.append(wire)
+            event = {"type": "item.completed", "item": {"type": "agent_message", "text": json.dumps(reply)}}
+            return mock.Mock(returncode=0, stdout=json.dumps(event), stderr="")
+
+        def gemini_run(prompt, **kw):
+            emitted.append(json.loads(prompt[prompt.index("{", prompt.index("JSON Schema")):]))
+            return json.dumps(reply), {}
+
+        with mock.patch.object(bm, "cagir", wraps=bm.cagir) as dispatch, \
+                mock.patch.object(bm, "codex_komutu", return_value=["codex"]), \
+                mock.patch.object(bm.subprocess, "run", side_effect=codex_run), \
+                mock.patch.object(bm, "_gemini_cli_calistir", side_effect=gemini_run):
+            for wrapper in (bm.astra_yaz, bm.neon_metin):
+                result = wrapper("contract probe", schema=schema, veri_dizin=tmp_path / name,
+                                 onbellek=False, yedek_izin=False)
+                assert result["veri"] == reply
+            assert dispatch.call_count == 2
+            assert all(call.kwargs["sema"] == schema for call in dispatch.call_args_list)
+        assert len(emitted) == 2
+        assert emitted[0] == emitted[1]
+        assert not _strict_schema_errors(emitted[0]), name
+        assert bm.sema_dogrula(reply, emitted[0]) == []
+        assert json.dumps(schema, sort_keys=True) == before
+
+
+def test_null_alanlar_tuketici_yollarinda_guvenli():
+    import klip_juri as jury
+    import klip_konusma as talk
+    import klip_oyun as game
+    import kesit_uret as clip
+    payloads = {name: _schema_sample(schema) for name, schema in _production_schemas()}
+    vote = payloads["klip_juri.ASTRA_IKINCI_GORUS_SEMA"]
+    vote.update(gorsel_komedi=None, gorsel_olaylar=None)
+    result = jury._neon_oy_dogrula(vote, {"klip_baslangic_sn": 0, "klip_bitis_sn": 30}, 7)
+    assert result["onay"] is False
+    moments = [{"bas_sn": 0, "bit_sn": 15, "puan": 7, "anlasilir": True,
+                "gorsel_komedi": None, "kisa_aciklama": None, "baslik": "Test", "gerekce": "test"}]
+    converted = talk._neon_vod_cevaplari_cevir(moments, 30, talk.AYAR)
+    assert converted[0][1]["gorsel_komedi"] is False
+    assert converted[0][1]["kisa_aciklama"] is None
+    review = game._inceleme_paketi_kur(payloads["klip_oyun.NEON_KLIP_SEMA"], {}, {}, None,
+                                      model_adi="test", sure_sn=30, cagri_sure_sn=0, onbellek=False)
+    assert review["baslik"] is None and review["kisa_aciklama"] is None
+    assert clip._metin_temizle({"baslik": None, "aciklama": None, "etiketler": None, "kanca": None})
+
+
+def test_yerel_uretim_kisitlari_korunur():
+    for name, schema in _production_schemas():
+        normalized = bm.siki_sema(schema)
+        assert normalized == schema, name
+        payload = _schema_sample(schema)
+        if "puan" in payload:
+            payload["puan"] = 11
+            assert bm.sema_dogrula(payload, normalized), name
+
+
+def _capture_codex_emitted_schema(sema):
+    captured = {}
+
+    def fake_run(cmd, **kw):
+        idx = cmd.index("--output-schema")
+        captured["schema"] = json.loads(pathlib.Path(cmd[idx + 1]).read_text(encoding="utf-8"))
+        event = json.dumps({"type": "item.completed", "item": {"type": "agent_message", "text": "{}"}})
+        return mock.Mock(returncode=0, stdout=event + "\n", stderr="")
+
+    with mock.patch.object(bm, "codex_komutu", return_value=["codex"]), \
+            mock.patch.object(bm.subprocess, "run", side_effect=fake_run):
+        bm._codex_cli_calistir("ping", model=bm.ASTRA_MODEL, sema=sema)
+    return captured["schema"]
+
+
+def _extract_gemini_emitted_schema(sema):
+    talimat = bm._sema_talimati(sema)
+    start = talimat.index("{")
+    return json.loads(talimat[start:])
+
+
+def test_tum_hat_semalari_openai_siki_kurallarina_uyar():
+    """Every JSON schema the Komixi big-model line can send must satisfy OpenAI strict structured outputs."""
+    all_errors = []
+    for name, sema in _production_schemas():
+        for err in _strict_schema_errors(sema, f"{name}[raw]"):
+            all_errors.append(err)
+        codex_schema = _capture_codex_emitted_schema(sema)
+        for err in _strict_schema_errors(codex_schema, f"{name}[codex]"):
+            all_errors.append(err)
+        gemini_schema = _extract_gemini_emitted_schema(sema)
+        for err in _strict_schema_errors(gemini_schema, f"{name}[gemini]"):
+            all_errors.append(err)
+    assert all_errors == [], "\n".join(all_errors)
+
+
+def test_siki_sema_tek_kaynakta_ic_ice_ve_opsiyonel_alanlari_duzeltir():
+    """The single schema normalizer in buyuk_model fixes loose nested/array/optional schemas without mutating input."""
+    loose = {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+            "id": {"type": "string"},
+            "flag": {"type": "boolean"},
+            "tag": {"type": ["string", "null"]},
+            "mode": {"type": "string", "enum": ["a", "b"]},
+            "meta": {
+                "type": "object",
+                "required": ["k"],
+                "properties": {
+                    "k": {"type": "string"},
+                    "note": {"type": "string"},
+                },
+            },
+            "events": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "required": ["sn"],
+                    "properties": {
+                        "sn": {"type": "number", "minimum": 0},
+                        "label": {"type": "string"},
+                    },
+                },
+            },
+        },
+    }
+    before = json.dumps(loose, sort_keys=True)
+
+    codex_schema = _capture_codex_emitted_schema(loose)
+    gemini_schema = _extract_gemini_emitted_schema(loose)
+
+    assert json.dumps(loose, sort_keys=True) == before  # non-mutating
+    assert _strict_schema_errors(codex_schema) == []
+    assert _strict_schema_errors(gemini_schema) == []
+    assert codex_schema == gemini_schema
+
+    # Optional fields became nullable and required
+    assert codex_schema["properties"]["flag"]["type"] == ["boolean", "null"]
+    assert codex_schema["properties"]["tag"]["type"] == ["string", "null"]
+    assert codex_schema["properties"]["mode"]["type"] == ["string", "null"]
+    assert None in codex_schema["properties"]["mode"]["enum"]
+    meta_branches = codex_schema["properties"]["meta"]["anyOf"]
+    assert {"type": "null"} in meta_branches
+    meta_obj = next(b for b in meta_branches if b.get("type") == "object")
+    assert meta_obj["additionalProperties"] is False
+    assert meta_obj["properties"]["note"]["type"] == ["string", "null"]
+    assert codex_schema["properties"]["events"]["type"] == ["array", "null"]
+    assert codex_schema["properties"]["events"]["items"]["additionalProperties"] is False
+    assert codex_schema["properties"]["events"]["items"]["properties"]["label"]["type"] == ["string", "null"]
+    assert bm.siki_sema(codex_schema) == codex_schema  # idempotent
+
+    # Local validator accepts nulls and valid nested objects, rejects extra properties
+    valid_payload = {"id": "x", "flag": None, "tag": None, "mode": None, "meta": None, "events": None}
+    assert bm.sema_dogrula(valid_payload, codex_schema) == []
+    assert bm.sema_dogrula({**valid_payload, "meta": {"k": "v", "note": None}}, codex_schema) == []
+    assert bm.sema_dogrula({**valid_payload, "meta": {"k": "v", "note": None, "bad": 1}}, codex_schema) != []
+    assert bm.sema_dogrula({**valid_payload, "extra": 1}, codex_schema) != []
+
+
+def test_cagir_astra_siki_sema_ve_null_opsiyonel_alanlari_kabul_eder(tmp_path, monkeypatch):
+    """End-to-end bm.cagir -> _codex_cli_calistir sends strict ASTRA_IKINCI_GORUS_SEMA and accepts null optionals."""
+    import klip_juri
+
+    monkeypatch.setenv("KOTA_DURUMU_YOLU", str(tmp_path / "bos.json"))
+    reply = {
+        "puan": 7.0,
+        "onay": True,
+        "alinti": "Abi kendi bombama öldüm ya.",
+        "espri_sn": 112.0,
+        "kurulum_alintisi": "Bak şimdi profesyonel atış geliyor.",
+        "kurulum_sn": 100.5,
+        "gorsel_komedi": None,
+        "gorsel_olaylar": None,
+        "gerekce": "Temiz sözlü komedi.",
+    }
+    captured = {}
+
+    def fake_run(cmd, **kw):
+        idx = cmd.index("--output-schema")
+        captured["schema"] = json.loads(pathlib.Path(cmd[idx + 1]).read_text(encoding="utf-8"))
+        event = json.dumps({"type": "item.completed", "item": {"type": "agent_message", "text": json.dumps(reply)}})
+        return mock.Mock(returncode=0, stdout=event + "\n", stderr="")
+
+    with mock.patch.object(bm, "codex_komutu", return_value=["codex"]), \
+            mock.patch.object(bm.subprocess, "run", side_effect=fake_run):
+        res = bm.cagir(
+            "komixi_juri_ikinci",
+            "test",
+            sema=klip_juri.ASTRA_IKINCI_GORUS_SEMA,
+            tercih="astra",
+            yedek_izin=False,
+            onbellek=False,
+            veri_dizin=tmp_path,
+            retry_bekle_sn=0,
+        )
+
+    assert _strict_schema_errors(captured["schema"]) == []
+    assert res["veri"] == reply
+    assert res["model"] == bm.ASTRA_MODEL

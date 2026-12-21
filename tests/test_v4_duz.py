@@ -649,7 +649,8 @@ class C01HizaliKlipSonJuri(v4e.Render):
 
     BAS_REF = {"dosya": "bas.wav", "hedef_bas_sn": 100, "bas_sn": 0}
     IKINCI = {"puan": 7.0, "onay": True, "alinti": "Abi kendi bombama öldüm ya.", "espri_sn": 108.0,
-              "kurulum_alintisi": "Bak şimdi profesyonel atış geliyor.", "kurulum_sn": 96.5, "gerekce": "ikinci"}
+              "kurulum_alintisi": "Bak şimdi profesyonel atış geliyor.", "kurulum_sn": 96.5,
+              "gorsel_komedi": False, "gorsel_olaylar": [], "gerekce": "ikinci"}
 
     def kes_hizali(self, klip):
         hiza = [{"ofset_sn": o, "korelasyon": 0.99} for o in (4.0, 0.0)]

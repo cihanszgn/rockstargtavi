@@ -5,6 +5,7 @@ Public API:
   - neon_metin(prompt, schema=None, ...)
   - astra_yaz(prompt, images=None, schema=None, ...)
   - cagir(...)
+  - siki_sema(sema) -> dict
   - komixi_etkin_mi(sosyal_ayar=None) -> bool
   - medya_proxy_hazirla(medya_yolu, hedef_dizin, ...) -> Path
   - butce_ozeti(...) -> dict
@@ -22,6 +23,7 @@ Guarantees:
 from __future__ import annotations
 
 import contextlib
+import copy
 import datetime
 import fnmatch
 import hashlib
@@ -1328,11 +1330,117 @@ def _tip_uygun_mu(deger: Any, tip: str) -> bool:
     return True
 
 
+def _nesne_semasi_mi(dugum: dict[str, Any]) -> bool:
+    t = dugum.get("type")
+    if t == "object" or (isinstance(t, list) and "object" in t):
+        return True
+    return "properties" in dugum
+
+
+def _bos_olabilir_yap(alt: dict[str, Any]) -> dict[str, Any]:
+    """Express an optional property schema as nullable under OpenAI strict structured outputs."""
+    out = dict(alt)
+    if _nesne_semasi_mi(out):
+        t = out.get("type")
+        if isinstance(t, list) and "null" in t:
+            return out
+        return {"anyOf": [out, {"type": "null"}]}
+    if "type" in out:
+        t = out["type"]
+        if isinstance(t, str):
+            if t != "null":
+                out["type"] = [t, "null"]
+        elif isinstance(t, list):
+            if "null" not in t:
+                out["type"] = [*t, "null"]
+        if isinstance(out.get("enum"), list) and None not in out["enum"]:
+            out["enum"] = [*out["enum"], None]
+        return out
+    for anahtar in ("anyOf", "oneOf"):
+        if isinstance(out.get(anahtar), list):
+            dallar = list(out[anahtar])
+            if not any(isinstance(x, dict) and x.get("type") == "null" for x in dallar):
+                dallar.append({"type": "null"})
+            out[anahtar] = dallar
+            return out
+    return {"anyOf": [out, {"type": "null"}]}
+
+
+def _siki_sema_dugum(dugum: dict[str, Any]) -> dict[str, Any]:
+    # Reject unsupported contracts before spending a model call; never silently discard a rule.
+    yasak = {"oneOf", "allOf", "not", "if", "then", "else", "default", "prefixItems",
+             "dependentRequired", "dependentSchemas", "definitions"}
+    if yasak.intersection(dugum):
+        raise ValueError(f"Strict şemada desteklenmeyen anahtar: {sorted(yasak.intersection(dugum))}")
+    tip = dugum.get("type")
+    if (tip == "array" or isinstance(tip, list) and "array" in tip) and not isinstance(dugum.get("items"), dict):
+        raise ValueError("Strict array şemasında items nesnesi zorunlu")
+    out: dict[str, Any] = {}
+    for k, v in dugum.items():
+        if k == "properties" and isinstance(v, dict):
+            continue  # normalized below with required + nullable optionals
+        if k == "items":
+            if isinstance(v, dict):
+                out[k] = _siki_sema_dugum(v)
+            elif isinstance(v, list):
+                out[k] = [_siki_sema_dugum(x) if isinstance(x, dict) else copy.deepcopy(x) for x in v]
+            else:
+                out[k] = copy.deepcopy(v)
+        elif k in ("prefixItems", "anyOf", "oneOf", "allOf") and isinstance(v, list):
+            out[k] = [_siki_sema_dugum(x) if isinstance(x, dict) else copy.deepcopy(x) for x in v]
+        elif k in ("$defs", "definitions") and isinstance(v, dict):
+            out[k] = {dk: (_siki_sema_dugum(dv) if isinstance(dv, dict) else copy.deepcopy(dv)) for dk, dv in v.items()}
+        elif k in ("not", "if", "then", "else") and isinstance(v, dict):
+            out[k] = _siki_sema_dugum(v)
+        elif k == "additionalProperties" and isinstance(v, dict):
+            out[k] = _siki_sema_dugum(v)
+        else:
+            out[k] = copy.deepcopy(v)
+
+    if _nesne_semasi_mi(dugum):
+        ham_props = dugum.get("properties")
+        props = ham_props if isinstance(ham_props, dict) else {}
+        mevcut_zorunlu = set(dugum.get("required") or [])
+        yeni_props: dict[str, Any] = {}
+        for pk, pv in props.items():
+            alt = _siki_sema_dugum(pv) if isinstance(pv, dict) else copy.deepcopy(pv)
+            if pk not in mevcut_zorunlu and isinstance(alt, dict):
+                alt = _bos_olabilir_yap(alt)
+            yeni_props[pk] = alt
+        out["properties"] = yeni_props
+        out["required"] = list(yeni_props.keys())
+        out["additionalProperties"] = False
+    return out
+
+
+def siki_sema(sema: dict[str, Any]) -> dict[str, Any]:
+    """Normalize a JSON Schema for OpenAI strict structured outputs (single source for Codex & Gemini).
+
+    Guarantees on every object node (root, nested, array items, combinators, defs):
+      - "additionalProperties": False
+      - "required" lists every key in "properties"
+      - properties absent from the input "required" list become nullable
+    Idempotent and non-mutating.
+    """
+    if not isinstance(sema, dict):
+        raise TypeError(f"sema dict olmalı, gelen: {type(sema).__name__}")
+    if sema.get("type") != "object" or "anyOf" in sema:
+        raise ValueError("Strict şemanın kökü object olmalı; kökte anyOf kullanılamaz")
+    return _siki_sema_dugum(sema)
+
+
 def sema_dogrula(veri: Any, sema: dict[str, Any], yol: str = "$") -> list[str]:
     """Validate parsed JSON against a lightweight JSON Schema subset -> list of error strings."""
     if not isinstance(sema, dict):
         return []
     hatalar: list[str] = []
+    for comb in ("anyOf", "oneOf"):
+        dallar = sema.get(comb)
+        if isinstance(dallar, list) and dallar:
+            eslesen = sum(not sema_dogrula(veri, dal, yol) for dal in dallar if isinstance(dal, dict))
+            if eslesen == 0 or (comb == "oneOf" and eslesen != 1):
+                hatalar.append(f"{yol}: {comb} eşleşen dal sayısı {eslesen}")
+                return hatalar
     if "type" in sema:
         tipler = sema["type"] if isinstance(sema["type"], list) else [sema["type"]]
         if not any(_tip_uygun_mu(veri, t) for t in tipler):
@@ -1587,7 +1695,7 @@ def _codex_cli_calistir(
         ]
         if sema is not None:
             sema_yolu = tdp / "schema.json"
-            sema_yolu.write_text(json.dumps(sema, ensure_ascii=False, indent=2), encoding="utf-8")
+            sema_yolu.write_text(json.dumps(siki_sema(sema), ensure_ascii=False, indent=2), encoding="utf-8")
             cmd.extend(["--output-schema", str(sema_yolu)])
         for img in gorseller or []:
             p = pathlib.Path(img)
@@ -1654,7 +1762,7 @@ def _sema_talimati(sema: dict[str, Any] | None) -> str:
         return ""
     return (
         "\n\nReturn ONLY a single valid JSON value matching this JSON Schema (no markdown fences, no commentary):\n"
-        + json.dumps(sema, ensure_ascii=False)
+        + json.dumps(siki_sema(sema), ensure_ascii=False)
     )
 
 
@@ -1683,7 +1791,8 @@ def _tek_saglayici_cagir(
     Every subprocess attempt reserves 1 budget unit BEFORE execution (fail-closed); only pre-send
     setup failures refund the unit. Retries, timeouts, and failed CLI runs stay counted.
     """
-    istenen_prompt = prompt + _sema_talimati(sema) if (sema and saglayici == "gemini") else prompt
+    etkin_sema = siki_sema(sema) if sema is not None else None
+    istenen_prompt = prompt + _sema_talimati(etkin_sema) if (etkin_sema and saglayici == "gemini") else prompt
     # tek_gonderim (v4 F4): exactly one reserve + dispatch; transient and schema failures go back to the stage.
     gecici_denendi = bool(tek_gonderim)
     sema_denendi = bool(tek_gonderim)
@@ -1698,7 +1807,7 @@ def _tek_saglayici_cagir(
                 prompt=p_metin,
                 medyalar=medyalar,
                 gorseller=gorseller,
-                sema=sema,
+                sema=etkin_sema,
                 timeout=timeout,
             )
         if saglayici == "gemini":
@@ -1719,7 +1828,7 @@ def _tek_saglayici_cagir(
                 p_metin,
                 model=model,
                 gorseller=gorseller,
-                sema=sema,
+                sema=etkin_sema,
                 timeout=timeout,
                 dikis=dikis,
             )
@@ -1757,11 +1866,11 @@ def _tek_saglayici_cagir(
                 continue
             raise BuyukModelHatasi(hata_str) from e
 
-        if sema is None:
+        if etkin_sema is None:
             return ham, meta
         try:
             veri = json_cikar(ham)
-            hatalar = sema_dogrula(veri, sema)
+            hatalar = sema_dogrula(veri, etkin_sema)
             if hatalar:
                 raise ValueError("; ".join(hatalar[:6]))
             return veri, meta
@@ -1769,7 +1878,7 @@ def _tek_saglayici_cagir(
             if not sema_denendi:
                 sema_denendi = True
                 istenen_prompt = (
-                    f"{prompt}{_sema_talimati(sema)}\n\n"
+                    f"{prompt}{_sema_talimati(etkin_sema)}\n\n"
                     f"PREVIOUS OUTPUT FAILED VALIDATION ({ve}). Return ONLY corrected valid JSON."
                 )
                 continue
@@ -1852,6 +1961,7 @@ def cagir(
         return _tutamacli_cagir(rol, prompt, ham_liste, list(gorseller or []), locals())
     medyalar = [pathlib.Path(x) for x in ham_liste]
     gorsel_yollar = [pathlib.Path(g) for g in (gorseller or [])]
+    sema = siki_sema(sema) if sema is not None else None
 
     vd = veri_dizin or veri_dizini(ayar)
     proxy_bilgi = (bool(proxy), int(proxy_yukseklik), proxy_fps, bool(sadece_ses))
