@@ -1,5 +1,5 @@
 {
- "guncel": "2026-12-21T12:05:56Z",
+ "guncel": "2026-12-22T11:51:47Z",
  "kaynak": "https://www.cheapshark.com",
  "magazalar": [
   {
@@ -95,8 +95,8 @@
    "normalPrice": 37.98,
    "savings": 66.93,
    "metacriticScore": 0,
-   "steamRatingText": "Mostly Positive",
-   "steamRatingPercent": 70,
+   "steamRatingText": "Mixed",
+   "steamRatingPercent": 69,
    "steamAppID": "2845310",
    "releaseDate": 1797379200,
    "dealRating": 10.0,
@@ -155,23 +155,6 @@
    "enDusuk": 1.23
   },
   {
-   "dealID": "OLvl44w7DwFouwpDFiVL9Ge7K2Lsqak%2FMEGjpj7mU%2FQ%3D",
-   "gameID": "190996",
-   "title": "Graveyard Keeper",
-   "storeID": "25",
-   "salePrice": 0.0,
-   "normalPrice": 19.99,
-   "savings": 100.0,
-   "metacriticScore": 69,
-   "steamRatingText": "Very Positive",
-   "steamRatingPercent": 84,
-   "steamAppID": "599140",
-   "releaseDate": 1534291200,
-   "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/599140/cd8cb8097f236a6cfcaa2a08381f31775693fac1/capsule_231x87.jpg?t=1796125337",
-   "enDusuk": 0.0
-  },
-  {
    "dealID": "r5WMNvjeIMvCavj0Pe1YLAdiIdKLxN%2FdfvROJbUNLH4%3D",
    "gameID": "233552",
    "title": "RiMS Ultimate Edition",
@@ -204,6 +187,23 @@
    "dealRating": 10.0,
    "thumb": "https://sttc.gamersgate.com/images/product/one-punch-man-a-hero-nobody-knows-deluxe-edition/cover-180-0c33a4.jpg",
    "enDusuk": 5.99
+  },
+  {
+   "dealID": "SJ2h0kQOCwBwAyqk32j9AIakcGEvXcIqBCAs1B%2F10fY%3D",
+   "gameID": "305785",
+   "title": "- Demonic Mahjong",
+   "storeID": "25",
+   "salePrice": 0.0,
+   "normalPrice": 16.99,
+   "savings": 100.0,
+   "metacriticScore": 0,
+   "steamRatingText": "Very Positive",
+   "steamRatingPercent": 93,
+   "steamAppID": "3444020",
+   "releaseDate": 1752537600,
+   "dealRating": 10.0,
+   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3444020/206b262204aad30e225f430e89486c95192baff1/capsule_231x87.jpg?t=1793351047",
+   "enDusuk": 0.0
   },
   {
    "dealID": "IlslsB6jzX5j8mU8JSHse3u1e2o7lT378z2aA9nryMg%3D",
@@ -240,6 +240,40 @@
    "enDusuk": 6.51
   },
   {
+   "dealID": "1F%2Fs0kTRNaj6kR1b%2Fc7nUJHql%2FiZ3IW1pWHnXEOwVX4%3D",
+   "gameID": "165849",
+   "title": "The Incredible Adventures of Van Helsing Anthology",
+   "storeID": "21",
+   "salePrice": 6.29,
+   "normalPrice": 74.99,
+   "savings": 91.61,
+   "metacriticScore": 0,
+   "steamRatingText": "Mostly Positive",
+   "steamRatingPercent": 79,
+   "steamAppID": "75825",
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/75825/capsule_231x87.jpg?t=1705948029",
+   "enDusuk": 2.81
+  },
+  {
+   "dealID": "pkOw12UM562BX4yJfDagrkUDQ6I1fP%2BgCb%2FWXyzD1gg%3D",
+   "gameID": "268442",
+   "title": "Remnant II - Ultimate Edition",
+   "storeID": "21",
+   "salePrice": 6.99,
+   "normalPrice": 69.99,
+   "savings": 90.01,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://sttc.gamersgate.com/images/product/remnant-ii-ultimate-edition/cover-180-7b7111.jpg",
+   "enDusuk": 5.9
+  },
+  {
    "dealID": "U2ne5odE6WKyoSROQN8D2OX2aRN8CJrxoFxZ%2BktLaHg%3D",
    "gameID": "278533",
    "title": "Suicide Squad: Kill the Justice League - Digital Deluxe Edition",
@@ -255,6 +289,23 @@
    "dealRating": 10.0,
    "thumb": "https://sttc.gamersgate.com/images/product/suicide-squad-kill-the-justice-league-digital-deluxe-edition/cover-180-c29cf2.jpg",
    "enDusuk": 1.99
+  },
+  {
+   "dealID": "F8faVcyMkqQ%2F3pG%2FpBGHVLhCp4E3chFoA23zHsowhyk%3D",
+   "gameID": "247685",
+   "title": "Marvels Midnight Suns Digital Edition",
+   "storeID": "21",
+   "salePrice": 7.49,
+   "normalPrice": 79.99,
+   "savings": 90.64,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-digitalplus-edition-steam/cover-180-1a15a6.jpg",
+   "enDusuk": 6.75
   },
   {
    "dealID": "Vxh3CX2udAzzCzvvEBrax6dN93%2F45uwRSje4RbNhiKs%3D",
@@ -289,23 +340,6 @@
    "dealRating": 10.0,
    "thumb": "https://images.greenmangaming.com/1837294240fc448e8afa6ec2c11cd29e/8090bc416fe74039a2c1cd3d0807eeff.jpg",
    "enDusuk": 6.99
-  },
-  {
-   "dealID": "bnAsLRweSt3W4v1LlBw95h4tz8%2BffZZl4roicuNNGTs%3D",
-   "gameID": "268442",
-   "title": "Remnant II - Ultimate Edition",
-   "storeID": "2",
-   "salePrice": 7.0,
-   "normalPrice": 69.99,
-   "savings": 90.0,
-   "metacriticScore": 0,
-   "steamRatingText": null,
-   "steamRatingPercent": 0,
-   "steamAppID": null,
-   "releaseDate": 0,
-   "dealRating": 10.0,
-   "thumb": "https://sttc.gamersgate.com/images/product/remnant-ii-ultimate-edition/cover-180-7b7111.jpg",
-   "enDusuk": 5.9
   },
   {
    "dealID": "pOSFvcoR2JunSDMzQCTwsDx6qSuqb0HeAaPmD9lE6a8%3D",
@@ -357,6 +391,23 @@
    "dealRating": 10.0,
    "thumb": "https://images.greenmangaming.com/98fb0e76d36341cea0f0ca36ce9c08c6/f08e60d2766549d6b1e89e25444a00e8.jpg",
    "enDusuk": 3.88
+  },
+  {
+   "dealID": "AGqv%2BQJYPC9%2FwPZRz2tstMSFq3w%2Fu2Sco44wlnNPpC4%3D",
+   "gameID": "247664",
+   "title": "Marvels Midnight Suns Legendary Edition",
+   "storeID": "21",
+   "salePrice": 8.99,
+   "normalPrice": 99.99,
+   "savings": 91.01,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-legendary-edition-steam/cover-180-27439c.jpg",
+   "enDusuk": 8.45
   },
   {
    "dealID": "IZE0Ktezh1S5r0%2BqSsR5WLWa1iGWK1%2ByLqV5ThFmzUM%3D",
@@ -459,23 +510,6 @@
    "dealRating": 10.0,
    "thumb": "https://sttc.gamersgate.com/images/product/scarlet-nexus-deluxe/cover-180-b1cf17.jpg",
    "enDusuk": 8.95
-  },
-  {
-   "dealID": "tbfhAnpKWgIw3AyPA%2BDmIaYpwSY8JzEReS2X69F3zo4%3D",
-   "gameID": "165849",
-   "title": "The Incredible Adventures of Van Helsing Anthology",
-   "storeID": "23",
-   "salePrice": 5.95,
-   "normalPrice": 74.99,
-   "savings": 92.07,
-   "metacriticScore": 0,
-   "steamRatingText": "Mostly Positive",
-   "steamRatingPercent": 79,
-   "steamAppID": "75825",
-   "releaseDate": 0,
-   "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/75825/capsule_231x87.jpg?t=1705948029",
-   "enDusuk": 2.81
   },
   {
    "dealID": "FSntRT8r4zzPEj51KfIIucloVbaMvIltw03ZFe79V2I%3D",
@@ -614,72 +648,21 @@
    "enDusuk": 8.88
   },
   {
-   "dealID": "Rq5q1q7w6jdc8AR9z%2FSNQVM8OFID3tMIxpIEHwLU9SI%3D",
-   "gameID": "247685",
-   "title": "Marvels Midnight Suns Digital Edition",
-   "storeID": "23",
-   "salePrice": 6.75,
+   "dealID": "jUIksCf7OKL1gDeMjhT%2Fx%2Bi7HWhFLcE2qWzPWrrvzmI%3D",
+   "gameID": "195476",
+   "title": "Darksiders Blades and Whip Franchise Pack",
+   "storeID": "21",
+   "salePrice": 11.99,
    "normalPrice": 79.99,
-   "savings": 91.56,
+   "savings": 85.01,
    "metacriticScore": 0,
    "steamRatingText": null,
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
    "dealRating": 10.0,
-   "thumb": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-digitalplus-edition-steam/cover-180-1a15a6.jpg",
-   "enDusuk": 6.75
-  },
-  {
-   "dealID": "3KSJhvaWwOhyk2KkCbCL4bXwZ12EZko2FsHA61E4vjs%3D",
-   "gameID": "235448",
-   "title": "Back 4 Blood: Deluxe Edition",
-   "storeID": "23",
-   "salePrice": 7.43,
-   "normalPrice": 89.99,
-   "savings": 91.74,
-   "metacriticScore": 0,
-   "steamRatingText": null,
-   "steamRatingPercent": 0,
-   "steamAppID": null,
-   "releaseDate": 0,
-   "dealRating": 10.0,
-   "thumb": "https://sttc.gamersgate.com/images/product/back-4-blood-deluxe-edition/cover-180-267524.jpg",
-   "enDusuk": 6.66
-  },
-  {
-   "dealID": "Tp8gemBsqhKHEqPDDOz5JOjPlwucgGPN%2FcrwDnWT%2FGE%3D",
-   "gameID": "233561",
-   "title": "Rims Racing : Ultimate Edition",
-   "storeID": "30",
-   "salePrice": 3.47,
-   "normalPrice": 69.5,
-   "savings": 95.01,
-   "metacriticScore": 0,
-   "steamRatingText": null,
-   "steamRatingPercent": 0,
-   "steamAppID": null,
-   "releaseDate": 0,
-   "dealRating": 10.0,
-   "thumb": "https://images.greenmangaming.com/e1cdac10807b4dd78337834ab4ca1837/a21ed18dfb334b8481276f4d5a4a538b.jpg",
-   "enDusuk": 2.54
-  },
-  {
-   "dealID": "k8EVYfEYyJxTvKSpVo2TIsZtBdwMhq8Fhtj0a5%2BxRn8%3D",
-   "gameID": "237437",
-   "title": "SCARLET NEXUS Ultimate Edition",
-   "storeID": "27",
-   "salePrice": 12.91,
-   "normalPrice": 99.99,
-   "savings": 87.09,
-   "metacriticScore": 0,
-   "steamRatingText": null,
-   "steamRatingPercent": 0,
-   "steamAppID": null,
-   "releaseDate": 0,
-   "dealRating": 10.0,
-   "thumb": "https://images.greenmangaming.com/ce77d02334d0460da2c70207fe3e9a2a/ee7127ac849d40a4979a0437bc9f2b23.jpg",
-   "enDusuk": 12.35
+   "thumb": "https://sttc.gamersgate.com/images/product/darksiders-blades-whip-franchise-pack/cover-180-1f9c00.jpg",
+   "enDusuk": 7.99
   }
  ]
 }
