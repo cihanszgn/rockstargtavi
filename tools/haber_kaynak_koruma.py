@@ -1,7 +1,9 @@
 """Modelin eklediği somut olguları alınmış kaynak metnine bağlar."""
+from datetime import date, datetime, timedelta, timezone
 import json
 import re
 import unicodedata
+import urllib.parse
 
 
 def norm(text):
@@ -9,6 +11,77 @@ def norm(text):
     text = ''.join(c for c in text if not unicodedata.combining(c)).replace('ı', 'i')
     text = re.sub(r'\bgta\s*vi\b', 'gta 6', text)
     return re.sub(r'\s+', ' ', text)
+
+
+YIL_BASTA_TARIH = re.compile(r'(?<!\d[/.])(?<!\d)(\d{4})([/.-])(\d{1,2})\2(\d{1,2})(?!\d|[/.]\d)')
+TRT = timezone(timedelta(hours=3))
+APAC_ESDEGER = re.compile(
+    r'\b(?:'
+    r'Asia[-\s]+Pacific'
+    r'|Asya[-\s]+Pas[iİı]f[iİı]k'
+    r'|Asia[-\s]+Pac[iíİ]fico'
+    r'|Asie[-\s]+Pacifique'
+    r'|Asien[-\s]+Pazifik'
+    r'|Azi[eë][-\s]+(?:Pacif(?:ic|isch\w*)|Stille\s+Oceaan)'
+    r')\b',
+    re.I,
+)
+TURKIYE_ADLARI = frozenset({'turkey', 'turkiye', 'turquia', 'turquie', 'turkei', 'turkije'})
+TURKIYE_ULKE_RE = re.compile(r'\b(?:turkey|turkiye|turquia|turquie|turkei|turkije)\b|土耳其')
+UTC_ARTI_3_RE = re.compile(r'\b(?:utc|gmt)\s*\+\s*0?3(?::?00)?(?!\d)')
+# "UTC+0", "GMT+00:00" ve "(+00:00)" düz UTC etiketidir.
+UTC_SIFIR_RE = re.compile(r'\b(?:utc|gmt)\s*[+\-−±]\s*0{1,2}(?::?00)?(?!\d)|(?<=\()\+00:?00(?=\))')
+TURKIYE_SAATI_RE = re.compile(
+    r'\b(?:'
+    r'trt|tsi'
+    r'|turkiye(?:\s+yerel)?\s+saat\w*'
+    r'|(?:turkey|turkiye|turkish)(?:\s+(?:local|standard))?\s+time'
+    r'|hora(?:rio)?(?:\s+local)?\s+(?:de\s+turquia|turca)'
+    r'|heure(?:\s+locale)?\s+(?:de\s+(?:la\s+)?turquie|en\s+turquie|turque)'
+    r'|turkische[rn]?\s+(?:orts)?zeit'
+    r'|(?:orts)?zeit\s+in\s+der\s+turkei'
+    r'|turkei[-\s]+(?:orts)?zeit'
+    r'|turkse(?:\s+lokale)?\s+tijd'
+    r'|(?:lokale\s+)?tijd\s+in\s+turkije'
+    r'|turkije[-\s]+tijd'
+    r')\b'
+    r'|土耳其(?:当地|标准)?时间'
+)
+
+
+# norm() sonrası metinde saat: "19:00", "19.00", "19h00", "7 pm", "19 Uhr/uur/h", "19点", "saat 19'da".
+SAAT_RE = re.compile(
+    r'(?<![\d.,:+])(?P<s1>[01]?\d|2[0-3])(?:[:.]|h)(?P<d1>[0-5]\d)(?::00)?'
+    # "22.12." gün.ay yazımıdır, saat değil.
+    r'(?!(?<=\.0[1-9])\.|(?<=\.1[0-2])\.)(?!\d|[.,:]\d)(?:\s*(?P<o1>[ap])\.?m\b\.?)?'
+    r'|(?<![\d.,:])(?P<s2>1[0-2]|0?[1-9])\s*(?P<o2>[ap])\.?m(?![a-z0-9])\.?'
+    r'|(?<![\d.,:])(?P<s3>[01]?\d|2[0-3])\s*(?:uhr|uur|h|点|時|时)(?![a-z0-9])'
+    r'|\bsaat\s+(?P<s4>[01]?\d|2[0-3])(?!\d|[:.]\d)(?!\s*(?:dakika|dk\b))'
+)
+# Saatin hemen ardındaki etiket ("16:00 UTC"). Parantezle açılıp ardından saat gelen etiket sonraki saate
+# aittir: "19:00（UTC时间16:00）".
+UTC_SONRA_RE = re.compile(
+    r'(?:[\'’]\w+)?\s*(?:(?:uhr|uur|h)\b\s*)?(?:(?:in|en|op)\s+)?'
+    r'(?:(?:utc|gmt|协调世界时|世界协调时间)(?!\s*\+)'
+    r'|[(\[]\s*(?:utc|gmt|协调世界时|世界协调时间)(?!\s*\+)(?!(?: ?时间| saatiyle| time)?[\s:]*\d))'
+)
+UTC_ONCE_RE = re.compile(r'(?<!\d )(?<!\d)(?:utc|gmt|协调世界时|世界协调时间)(?: ?时间| saatiyle| time)?[\s:(]*$')
+
+
+def _gecerli_tarih(year, month, day):
+    y, m, d = int(year), int(month), int(day)
+    if not 1900 <= y <= 2100:
+        return None
+    try:
+        date(y, m, d)
+    except ValueError:
+        return None
+    return (y, m, d)
+
+
+def _tarih_ayir(match):
+    parsed = _gecerli_tarih(match.group(1), match.group(3), match.group(4))
+    return f'{parsed[0]:04d}-{parsed[1]:02d}-{parsed[2]:02d}' if parsed else match.group(0)
 
 
 CARPANLAR = {
@@ -34,6 +107,7 @@ def sayilar(text):
     # "19.4M" (İngilizce kısaltma) büyük M ile milyondur; küçük "m" metre/dakika olabileceği için sayılmaz.
     text = re.sub(r'(?<![\d.,])(\d+(?:[.,]\d{1,2})?)\s?M\b', r'\1 million', str(text))
     text = re.sub(r'\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b', r'\3-\2-\1', norm(text))
+    text = YIL_BASTA_TARIH.sub(_tarih_ayir, text)
     text = re.sub(r'(\d{4}-\d{2}-\d{2})t(?=\d)', r'\1 ', text)
     # "PlayStation 5" kaynaktaki "PS5" ile aynı platformdur; sürüm rakamı ayrı sayı değildir
     # (platform iddiası PLATFORMLAR denetiminde ayrıca doğrulanır).
@@ -80,9 +154,9 @@ PARALAR = {'usd': r'\$|\busd\b|\bdollars?\b|\bdolar\b',
 AYLAR = [
     ('january', 'ocak', 'enero', 'janvier', 'januar', 'gennaio', 'январ'),
     ('february', 'subat', 'febrero', 'fevrier', 'februar', 'febbraio', 'феврал'),
-    ('march', 'mart', 'marzo', 'mars', 'marz', 'марта'),
+    ('march', 'mart', 'marzo', 'mars', 'marz', 'maart', 'марта'),
     ('april', 'nisan', 'abril', 'avril', 'aprile', 'апрел'),
-    ('may', 'mayis', 'mayo', 'mai', 'maggio', 'мая'),
+    ('may', 'mayis', 'mayo', 'mai', 'mei', 'maggio', 'мая'),
     ('june', 'haziran', 'junio', 'juin', 'juni', 'giugno', 'июн'),
     ('july', 'temmuz', 'julio', 'juillet', 'juli', 'luglio', 'июл'),
     ('august', 'agustos', 'agosto', 'aout', 'август'),
@@ -144,17 +218,172 @@ def fiyatlar(text):
     return found
 
 
+# Kısaltılmış ay adları ("Jan 1, 2027", "1 Dez 2026"): yalnız gün ve dört haneli yılla birlikte tarih sayılır.
+AY_KISALTMALARI = [
+    'jan|janv|ene|gen|oca', 'feb|fev|fevr|sub', 'mar|mrz|mrt', 'apr|abr|avr|nis', 'mag', 'jun|giu|haz',
+    'jul|juil|lug|tem', 'aug|ago|agu', 'sep|sept|set|eyl', 'oct|okt|ott|eki', 'nov|kas', 'dec|dez|dic|ara',
+]
+UTC_OFSET_RE = re.compile(r'\b(?:utc|gmt)\s*([+\-−])\s*(\d{1,2}(?::?\d{2})?)')
+
+
 def tarihler(text):
     text = norm(text)
     text = re.sub(r'\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b', lambda m: f'{m[3]}-{int(m[2]):02}-{int(m[1]):02}', text)
-    found = {(int(y), int(m), int(d)) for y, m, d in re.findall(r'\b(\d{4})-(\d{2})-(\d{2})(?!\d)', text)}
+    found = set()
+    for y, _, m, d in YIL_BASTA_TARIH.findall(text):
+        parsed = _gecerli_tarih(y, m, d)
+        if parsed:
+            found.add(parsed)
+    for y, m, d in re.findall(r'(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日', text):
+        parsed = _gecerli_tarih(y, m, d)
+        if parsed:
+            found.add(parsed)
     for month, aliases in enumerate(AYLAR, 1):
         word = '(?:' + '|'.join(re.escape(w) for w in aliases) + r')\w*'
         for day, year in re.findall(word + r'\s+(\d{1,2})(?:st|nd|rd|th)?[,]?\s+(\d{4})\b', text):
             found.add((int(year), month, int(day)))
-        for day, year in re.findall(r'\b(\d{1,2})\s+(?:de\s+)?' + word + r'\s+(?:de\s+)?(\d{4})\b', text):
+        for day, year in re.findall(r'\b(\d{1,2})(?:\.|er)?\s+(?:de\s+)?' + word + r'\s+(?:de\s+)?(\d{4})\b', text):
+            found.add((int(year), month, int(day)))
+    for month, kisa in enumerate(AY_KISALTMALARI, 1):
+        word = r'\b(?:' + kisa + r')\b\.?'
+        for day, year in re.findall(word + r'\s+(\d{1,2})(?:st|nd|rd|th)?[,]?\s+(\d{4})\b', text):
+            found.add((int(year), month, int(day)))
+        for day, year in re.findall(r'\b(\d{1,2})\.?[\s-]+(?:de\s+)?' + word + r'[\s-]*(?:de\s+)?(\d{4})\b', text):
             found.add((int(year), month, int(day)))
     return found
+
+
+def _epic_resmi_veri(candidate):
+    """Yalnız Epic Games Store resmi_veri kaydını döndürür; başka kaynakta None."""
+    veri = candidate.get('resmi_veri') if isinstance(candidate, dict) else None
+    if not isinstance(veri, dict):
+        return None
+    kaynak = str(candidate.get('kaynak') or '').casefold()
+    if kaynak and kaynak != 'epic':
+        return None
+    if kaynak == 'epic':
+        return veri
+    for raw in (veri.get('api_url'), veri.get('magaza_url'), candidate.get('url')):
+        host = (urllib.parse.urlsplit(str(raw or '')).hostname or '').casefold()
+        if host == 'epicgames.com' or host.endswith('.epicgames.com'):
+            return veri
+    return None
+
+
+def _epic_trt_anlari(veri):
+    """Epic resmi_veri baslangic/bitis zamanlarının Türkiye yerel saatini (UTC+3) döndürür.
+
+    UTC+3'te güne devreden an döndürülmez: gün ile saatin eşleşmesi ayrı denetlenemediği için o saat yazılamaz."""
+    anlar = []
+    for key in ('baslangic', 'bitis'):
+        raw = veri.get(key)
+        if not isinstance(raw, str) or not raw.strip():
+            continue
+        try:
+            dt = datetime.fromisoformat(raw.strip())
+        except ValueError:
+            continue
+        if dt.tzinfo is not None and dt.astimezone(TRT).date() == dt.astimezone(timezone.utc).date():
+            anlar.append(dt.astimezone(TRT))
+    return anlar
+
+
+def _saat_degeri(m):
+    saat = int(m['s1'] or m['s2'] or m['s3'] or m['s4'])
+    ogle = (m['o1'] or m['o2'] or '').casefold()
+    if ogle:
+        saat = saat % 12 + (12 if ogle == 'p' else 0)
+    return saat, int(m['d1'] or 0)
+
+
+# "19.00" ve "19 h / 19点 / 19 uur" miktar, puan veya süre de olabilir: yalnız bitişik "saat" ya da açık
+# Türkiye saati etiketiyle saat sayılır. "19:00", "7 pm" ve "saat 19" kendiliğinden saattir.
+TR_ETIKETI_ONCE_RE = re.compile(r'(?:\bsaat(?:iyle)?|(?:' + TURKIYE_SAATI_RE.pattern + r'))[\s:(]*$', re.I)
+TR_ETIKETI_SONRA_RE = re.compile(
+    r"(?:\s*(?:uhr|uur|h)\b)?(?:['’]\w+)?\s*[,(\[]?\s*(?:(?:" + TURKIYE_SAATI_RE.pattern
+    + r')|(?:utc|gmt)\s*\+\s*0?3(?!\d))', re.I)
+SAYI_CARPANI_RE = re.compile(
+    r'\s*(?:' + '|'.join(CARPANLAR) + '|[' + ''.join(CJK_CARPANLAR) + r'])(?![^\W\d_])|%|/\s*\d', re.I)
+
+
+def _saat_baglami(m):
+    """Sayı denetiminden çıkarılacak eşleşme gerçekten saat mi ("19.00 million", "19 héros" değil)."""
+    sonra = m.string[m.end():]
+    if SAYI_CARPANI_RE.match(sonra):
+        return False
+    if m['s3'] is None and '.' not in m.group(0)[:3]:
+        return True
+    return bool(TR_ETIKETI_ONCE_RE.search(m.string[:m.start()]) or TR_ETIKETI_SONRA_RE.match(sonra))
+
+
+def _yerel_saatleri_cikar(text, epic_veri):
+    """Sayı denetiminden yalnız Türkiye yerel saati yazımını çıkarır; rakamı başka yerde kanıt olmaz."""
+    yerel = {(dt.hour, dt.minute) for dt in _epic_trt_anlari(epic_veri)}
+    # norm() ile aynı harfler (aksansız), büyük/küçük korunur: "19.4M" çarpanı sayı denetiminde kaybolmaz.
+    text = ''.join(c for c in unicodedata.normalize('NFKD', text) if not unicodedata.combining(c)).replace('ı', 'i')
+    text = re.sub(r'\b(?:UTC|GMT)\s*\+\s*0?3(?::?00)?(?!\d)', 'UTC+3', text, flags=re.I)
+    text = re.sub(SAAT_RE.pattern,
+                  lambda m: ' ' if _saat_degeri(m) in yerel and _saat_baglami(m) else m.group(0),
+                  text, flags=re.I)
+    return re.sub(r'\bUTC\+3(?!\d)', 'UTC', text)
+
+
+def _tarihsiz(folded):
+    """norm() metninden gün-ay yazımlarını çıkarır; ayın 16'sı saat 16 sanılmasın."""
+    ay = '|'.join([re.escape(w) + r'\w*' for aliases in AYLAR for w in aliases]
+                  + [r'(?:' + kisa + r')\b' for kisa in AY_KISALTMALARI])
+    folded = re.sub(r'\b\d{1,2}(?:st|nd|rd|th|er|\.)?\s*(?:de\s+)?(?:' + ay + r')', ' ', folded)
+    folded = re.sub(r'\b(?:' + ay + r')\.?\s*\d{1,2}(?:st|nd|rd|th)?\b(?![:.h\'’]\w)', ' ', folded)
+    return re.sub(r'\d{4}-\d\d-\d\d|\b\d{1,2}\.\d{1,2}\.(?:\d{4})?|\d{1,2}\s*[日号]', ' ', folded)
+
+
+ZAMAN_DAMGASI_RE = re.compile(r'\d{4}-\d\d-\d\d(?:[t ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:z|[+-]\d\d:?\d\d)?)?')
+
+
+def _kalan_saat_re(saat, source):
+    sayi = rf'(?<![\d.,:+\-])0?{saat}(?!\d|[.,]\d)'
+    if not re.search(rf'(?<![\w.,:+\-]){saat}(?![\w:]|[.,]\d)', ZAMAN_DAMGASI_RE.sub(' ', norm(source))):
+        return sayi
+    once = r'(?:\b(?:saat|saatiyle|um|om|at|until|till|by|tot|bis|ab|vanaf|hasta|las|tsi|trt)|时间)\s*'
+    sonra = r'(?:\s*(?:[\'’:]|(?:heures?|horas?|o\W?clock|uhr|uur|h|u)\b|(?:sular|civar)\w*|点|时|時))'
+    return rf'{once}{sayi}|{sayi}{sonra}'
+
+
+def _yanlis_saatler(text, epic_veri, turkiye_saati, source=''):
+    """Türkiye anılan Epic metninde her saat ya UTC etiketli kaynak saati ya da açıkça Türkiye saati olmalı.
+
+    Kaynağın UTC rakamı ("16:00") sayı olarak kanıtlıdır; "16:00 Turkey time" yine de yanlıştır."""
+    trt = _epic_trt_anlari(epic_veri)
+    yerel = {(dt.hour, dt.minute) for dt in trt} if turkiye_saati else set()
+    anlar = []
+    for key in ('baslangic', 'bitis'):
+        try:
+            dt = datetime.fromisoformat(str(epic_veri.get(key) or '').strip())
+        except ValueError:
+            continue
+        if dt.tzinfo is not None:
+            anlar.append(dt.astimezone(timezone.utc))
+    utc = {(u.hour, u.minute) for u in anlar}
+    folded = UTC_SIFIR_RE.sub('utc', norm(text))
+    # Türkiye yalnız UTC+3'tür; başka ofset yazımı yanlış saat dilimidir.
+    yanlis = [m.group(0) for m in UTC_OFSET_RE.finditer(folded)
+              if m[1] != '+' or m[2].replace(':', '') not in ('3', '03', '300', '0300')]
+    for m in SAAT_RE.finditer(folded):
+        utc_etiketli = UTC_SONRA_RE.match(folded, m.end()) or UTC_ONCE_RE.search(folded[:m.start()])
+        if _saat_degeri(m) not in (utc if utc_etiketli else yerel):
+            yanlis.append(m.group(0).strip())
+    # Saat kalıbına uymayan yazım ("16'ya", "16 heures") kaynağın UTC saatini Türkiye saati gibi taşımasın.
+    kalan = _tarihsiz(SAAT_RE.sub(' ', folded))
+    for saat in sorted({u.hour for u in anlar}):
+        if re.search(_kalan_saat_re(saat, source), kalan):
+            yanlis.append(str(saat))
+    return yanlis
+
+
+def _turkiye_saati_aniyor(text):
+    """Metin açıkça Türkiye saatini (TSİ/TRT/Turkey time vb. veya Türkiye + UTC+3) anıyor mu."""
+    folded = norm(text)
+    return bool(TURKIYE_SAATI_RE.search(folded) or (TURKIYE_ULKE_RE.search(folded) and UTC_ARTI_3_RE.search(folded)))
 
 
 def kaynak_metni(candidate):
@@ -254,21 +483,30 @@ def denetle(article, candidate, izinli=None):
     ortak = str(article.get('oyun', '')) + '\n' + ' '.join(article.get('platform', []))
     en = translations.get('en', {})
     en = en if isinstance(en, dict) else {}
-    if not izinli:
+    epic_veri = _epic_resmi_veri(candidate)
+    if not izinli and not epic_veri:
         errors = _fazlalar('\n'.join(texts.values()) + '\n' + ortak, en, source)
     else:
+        izinli = izinli or {}
         parcalar = [(text, en if lang == 'en' else {}, '\n'.join([source, *izinli.get(lang, [])]))
                     for lang, text in texts.items()] + [(ortak, {}, source)]
-        errors = list(dict.fromkeys(e for parca in parcalar for e in _fazlalar(*parca)))
+        errors = list(dict.fromkeys(e for parca in parcalar for e in _fazlalar(*parca, epic_veri=epic_veri)))
     if errors:
         raise ValueError('hallucination-reject: ' + '; '.join(errors[:15]))
 
 
-def _fazlalar(output, en, source):
+def _fazlalar(output, en, source, epic_veri=None):
     canonical = norm(source)
     errors = []
+    epic_tr = bool(epic_veri and str(epic_veri.get('ulke') or '').strip().upper() == 'TR')
+    epic_tr_saat = epic_tr and _turkiye_saati_aniyor(output)
+    if epic_tr and (epic_tr_saat or TURKIYE_ULKE_RE.search(norm(output)) or UTC_OFSET_RE.search(norm(output))):
+        yanlis = _yanlis_saatler(output, epic_veri, epic_tr_saat, source)
+        if yanlis:
+            errors.append('Türkiye saatiyle eşleşmeyen saat: ' + ', '.join(dict.fromkeys(yanlis)))
     source_numbers = sayilar(source)
-    extra_numbers = {n for n in sayilar(output) - source_numbers if not sadik_yuvarlama(n, source_numbers)}
+    sayi_metni = _yerel_saatleri_cikar(output, epic_veri) if epic_tr_saat else output
+    extra_numbers = {n for n in sayilar(sayi_metni) - source_numbers if not sadik_yuvarlama(n, source_numbers)}
     if extra_numbers:
         errors.append('kaynakta olmayan sayı/tarih/fiyat: ' + ', '.join(sorted(extra_numbers)[:12]))
     extra_prices = fiyatlar(output) - fiyatlar(source)
@@ -284,11 +522,10 @@ def _fazlalar(output, en, source):
     for name, pattern in {**PLATFORMLAR, **PARALAR}.items():
         if re.search(pattern, norm(output)) and not re.search(pattern, canonical):
             errors.append('kaynakta olmayan platform/para: ' + name)
-    for month in AYLAR:
+    for m, month in enumerate(AYLAR, 1):
         # Sayıyla yazılmış kaynak tarihi de ay adının kanıtıdır.
-        m = AYLAR.index(month) + 1
         if any(ay_var(output, w) for w in month):
-            if not any(ay_var(source, w) for w in month) and not any(d[1] == m for d in tarihler(source)):
+            if not any(ay_var(source, w) for w in month) and not any(d[1] == m for d in source_dates):
                 errors.append('kaynakta olmayan ay: ' + month[0])
     # İngilizce özel adlar, bütün dillerde kısaltmalar ve marka yazımları korunur.
     # Manşet (Title Case olmayan başlık hariç) ve cümle başları özel ad kanıtı sayılmaz; ortada geçen büyük harf denetlenir.
@@ -296,12 +533,24 @@ def _fazlalar(output, en, source):
     en_baslik = str(en.get('baslik') or '')
     if en_baslik and not baslik_title_case(en_baslik):
         en_parts.insert(0, en_baslik)
-    names = buyuk_harfli_kelimeler('\n'.join(en_parts))
-    names.update(re.findall(r'\b(?:[A-Z]{2,}[0-9]*|[A-Z][a-z]+[A-Z][A-Za-z0-9]*)\b', output))
+    en_text = '\n'.join(en_parts)
+    ad_metni = output
+    if re.search(r'\bapac\b', canonical):
+        en_text = APAC_ESDEGER.sub('apac', en_text)
+        ad_metni = APAC_ESDEGER.sub('apac', ad_metni)
+    if epic_tr_saat:
+        en_text = re.sub(r'\bTurkish(?=(?:\s+(?:local|standard))?\s+time\b)', 'turkish', en_text)
+    names = buyuk_harfli_kelimeler(en_text)
+    names.update(re.findall(r'\b(?:[A-Z]{2,}[0-9]*|[A-Z][a-z]+[A-Z][A-Za-z0-9]*)\b', ad_metni))
     for name in sorted(names):
         n = norm(re.sub(r"[’']s$", '', name, flags=re.I))
         # Kaynaktaki çoğul/iyelik biçimi ("NPCs", "Xbox's") aynı adın kanıtıdır.
         if n in GENEL or len(n) < 2 or re.search(r'\b' + re.escape(n) + r"(?:s|es|[’']s)?\b", canonical):
+            continue
+        # Epic resmi_veri ulke=TR kaydı: ülke adı (yedi dilde) ve Türkiye saati anılıyorsa TRT/TSİ kısaltması.
+        if epic_tr and n in TURKIYE_ADLARI:
+            continue
+        if epic_tr_saat and (n in ('trt', 'tsi') or (n == 'gmt' and re.search(r'\bgmt\s*\+\s*0?3(?!\d)', norm(output)))):
             continue
         # Kaynaktaki "GTA 6" kısaltması, oyunun açık adı "Grand Theft Auto VI" için kanıttır.
         if n in ('grand', 'theft', 'auto', 'vi') and re.search(r'\bgta 6\b', canonical):
@@ -328,9 +577,10 @@ def _fazlalar(output, en, source):
         # Kaynaktaki UTC zaman damgası ("…T16:00:00.000Z", "+00:00") saat diliminin kanıtıdır.
         if n == 'utc' and re.search(r'\d:\d{2}(?:\.\d+)?(?:z\b|\+00:?00)', canonical):
             continue
-        # Ay kısaltması ("Dec", "Jan") kaynakta tam adıyla ("December") geçiyorsa aynı aydır (2026-12-10 yanlış reddi).
-        if len(n) >= 3 and any(w.startswith(n) and len(w) > len(n) for month in AYLAR for w in month
-                               if any(ay_var(source, x) for x in month)):
+        # Ay kısaltması ("Dec", "Jan") kaynakta tam adıyla ("December") veya sayısal tarihle geçiyorsa aynı aydır.
+        if len(n) >= 3 and any(w.startswith(n) and len(w) > len(n)
+                               for m, month in enumerate(AYLAR, 1) for w in month
+                               if any(ay_var(source, x) for x in month) or any(d[1] == m for d in source_dates)):
             continue
         errors.append('kaynakta olmayan özel ad: ' + name)
     return errors

@@ -5,7 +5,7 @@
   "eleme_butcesi": 240,
   "saglik_siralama": false,
   "ucretsiz_zincir": true,
-  "antigravity_acik": false,
+  "antigravity_acik": true,
   "eleme_parca": 36,
   "eleme_parca_karakter": 60000,
   "denetim_rezervi": 420,
