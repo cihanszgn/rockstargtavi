@@ -1,0 +1,94 @@
+{
+ "id": "avatar-legends-the-fighting-game-patch-5-0-tagah-2026-12-21",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Tagah'ı ücretsiz indirip kalıcı edinebilirsiniz.",
+   "veri": {
+    "ust_etiket": "CTRL+A GAME",
+    "baslik": "Tagah ücretsiz",
+    "vurgu": [
+     "ücretsiz"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Tagah",
+    "alt": "PlayStation 5"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "27 Aralık'a kadar indirmeniz gerekiyor. İçeriğinde 10 renk, anons seslendirmesi ve kendine özgü HUD var.",
+   "veri": {
+    "baslik": "Karakter içeriği",
+    "maddeler": [
+     {
+      "metin": "10 renk"
+     },
+     {
+      "metin": "Anons seslendirmesi ve özel HUD"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Ücretsiz edinme",
+    "alt": "27 Aralık'a kadar"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Şarj girdilerini yeni Tutorial ve Trials içeriklerinde çalışabilirsiniz. Güncelleme Jharana Temple arenasını da getiriyor.",
+   "veri": {
+    "baslik": "5.0 güncellemesi",
+    "maddeler": [
+     {
+      "metin": "Tagah için Tutorial ve Trials"
+     },
+     {
+      "metin": "Jharana Temple arenası"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Şarj girdileri",
+    "alt": "Özel eğitim içerikleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Tagah'ı deneyecek misiniz?",
+   "veri": {
+    "cagri": "Tagah'ı deneyecek misiniz?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Yorumunuzu paylaşın"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

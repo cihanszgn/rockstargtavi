@@ -1,0 +1,94 @@
+{
+ "id": "avatar-legends-the-fighting-game-patch-5-0-tagah-2026-12-21",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Téléchargez Tagah gratuitement pour le conserver.",
+   "veri": {
+    "ust_etiket": "CTRL+A GAME",
+    "baslik": "Tagah gratuit",
+    "vurgu": [
+     "gratuit"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Tagah",
+    "alt": "PlayStation 5"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Téléchargez-le jusqu'au 27 décembre pour le garder après la promotion. Son contenu comprend 10 couleurs, une voix d'annonceur et un HUD spécifique.",
+   "veri": {
+    "baslik": "Contenu du personnage",
+    "maddeler": [
+     {
+      "metin": "10 couleurs"
+     },
+     {
+      "metin": "Voix d'annonceur et HUD spécifique"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Téléchargement gratuit",
+    "alt": "Jusqu'au 27 décembre"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Travaillez ses commandes à charge dans Tutorial et Trials. Le patch 5.0 ajoute également l'arène Jharana Temple.",
+   "veri": {
+    "baslik": "Patch 5.0",
+    "maddeler": [
+     {
+      "metin": "Tutorial et Trials de Tagah"
+     },
+     {
+      "metin": "Arène Jharana Temple"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Commandes à charge",
+    "alt": "Entraînement dédié"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Allez-vous essayer Tagah ?",
+   "veri": {
+    "cagri": "Allez-vous essayer Tagah ?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Partagez votre avis"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "id": "avatar-legends-the-fighting-game-patch-5-0-tagah-2026-12-21",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Puedes descargar a Tagah gratis y conservarlo.",
+   "veri": {
+    "ust_etiket": "CTRL+A GAME",
+    "baslik": "Tagah gratis",
+    "vurgu": [
+     "gratis"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Tagah",
+    "alt": "PlayStation 5"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Descárgalo hasta el 27 de diciembre para conservarlo después de la promoción. Su contenido incluye 10 colores, una locución de anunciador y un HUD exclusivo.",
+   "veri": {
+    "baslik": "Contenido del personaje",
+    "maddeler": [
+     {
+      "metin": "10 colores"
+     },
+     {
+      "metin": "Locución de anunciador y HUD exclusivo"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Descarga gratuita",
+    "alt": "Hasta el 27 de diciembre"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Practica sus comandos de carga en Tutorial y Trials. El parche 5.0 también incorpora el escenario Jharana Temple.",
+   "veri": {
+    "baslik": "Parche 5.0",
+    "maddeler": [
+     {
+      "metin": "Tutorial y Trials de Tagah"
+     },
+     {
+      "metin": "Escenario Jharana Temple"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Comandos de carga",
+    "alt": "Entrenamiento específico"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Vas a probar a Tagah?",
+   "veri": {
+    "cagri": "¿Vas a probar a Tagah?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Comparte tu opinión"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

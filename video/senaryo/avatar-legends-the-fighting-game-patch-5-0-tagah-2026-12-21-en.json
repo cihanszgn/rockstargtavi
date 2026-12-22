@@ -1,0 +1,94 @@
+{
+ "id": "avatar-legends-the-fighting-game-patch-5-0-tagah-2026-12-21",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Tagah is free to download and keep.",
+   "veri": {
+    "ust_etiket": "CTRL+A GAME",
+    "baslik": "Tagah is free",
+    "vurgu": [
+     "free"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Tagah",
+    "alt": "PlayStation 5"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Download him by December 27 to keep him after the promotion. His content includes 10 colors, an announcer voiceover and a unique HUD.",
+   "veri": {
+    "baslik": "Character content",
+    "maddeler": [
+     {
+      "metin": "10 colors"
+     },
+     {
+      "metin": "Announcer voiceover and unique HUD"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Free download",
+    "alt": "Until December 27"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Practice his charge inputs in the new Tutorial and Trials. Patch 5.0 also adds the Jharana Temple stage.",
+   "veri": {
+    "baslik": "Patch 5.0",
+    "maddeler": [
+     {
+      "metin": "Tagah Tutorial and Trials"
+     },
+     {
+      "metin": "Jharana Temple stage"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Charge inputs",
+    "alt": "Dedicated training content"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Will you try Tagah?",
+   "veri": {
+    "cagri": "Will you try Tagah?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Share your thoughts"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

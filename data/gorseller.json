@@ -1,4 +1,10 @@
 {
+ "007-first-light-devam-oyunu-filmlerden-bagimsiz-2026-12-21": {
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/02b4d5a10e71ab41ed0258064800f9414852e90d/header_alt_assets_6.jpg?t=1796919836",
+  "kaynak": "Steam",
+  "en": 460,
+  "boy": 215
+ },
  "007-first-light-steam-awards-indirim-2026-11-23": {
   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/be65391533f072e79699be70ef2d47b7b2ac57ee/header_alt_assets_5.jpg?t=1795019577",
   "kaynak": "Steam",
@@ -183,6 +189,12 @@
   "kaynak": "Steam",
   "en": 800,
   "boy": 450
+ },
+ "avatar-legends-the-fighting-game-patch-5-0-tagah-2026-12-21": {
+  "url": "https://blog.playstation.com/tachyon/2026/12/d1cc5da3fe793d81eb2d406ed87e2dee7a7ff8de-scaled.jpg",
+  "kaynak": "PlayStation Blog",
+  "en": 2560,
+  "boy": 1440
  },
  "battlefield-6-ucretsiz-deneme-casino-heist-2026-11-13": {
   "kilit": true,
