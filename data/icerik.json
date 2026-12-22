@@ -1,5 +1,106 @@
 [
  {
+  "id": "fortnite-ocak-yapay-zeka-egitim-kisitlamasi-2026-12-22",
+  "oyun": "Fortnite",
+  "tarih": "2026-12-22",
+  "tur": "haber",
+  "platform": [],
+  "kaynaklar": [
+   {
+    "ad": "Eurogamer",
+    "url": "https://www.eurogamer.net/epic-games-update-terms-of-service-no-ai-training"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "İddia: Fortnite şartları ocakta yapay zekâ eğitimini yasaklayacak",
+    "ozet": "Eurogamer, oyun kodu ve içeriklerinin üretken yapay zekâ eğitiminde kullanılmasını engelleyen yeni kullanım şartları aktarıyor.",
+    "metin": "Fortnite için ocakta yürürlüğe gireceği belirtilen yeni kullanım şartlarının, oyun içeriğiyle üretken yapay zekâ eğitilmesini yasaklayacağı iddia ediliyor. Eurogamer’ın 22 Aralık tarihli haberinde aktarılan bu değişiklik burada resmî bir metinle bağımsız olarak doğrulanmış değil; haber, yayının şartlara ilişkin aktarımına ve Epic Games yöneticisi Tim Sweeney’ye atfettiği açıklamaya dayanıyor.\n\nEurogamer’a göre kısıtlama, oyunlardan alınan kod veya içeriğin üretken yapay zekâ programlarına eğitim girdisi olarak verilmesini kapsıyor. Programın girdilerden öğrendiği durumlarda komut yoluyla içerik sağlanması da aynı kapsamda aktarılıyor. Yayın, Fall Guys için de benzer şartlardan söz ediyor. Sweeney’ye atfedilen açıklamada ise Fortnite’ın Epic Games çalışmalarını başka hak sahiplerinin kıyafetleri, emote’ları, Jam Tracks içerikleri ve Fortnite üreticilerinin kodlarıyla birleştirdiği, yasağın bu ortak yapıdaki eserleri korumayı amaçladığı belirtiliyor.\n\nOyuncular ve içerik üreticileri açısından haberin somut konusu, Fortnite içeriğinin yapay zekâ eğitimi amacıyla yeniden kullanılmasına getirildiği belirtilen sınır. Eurogamer’ın aktarımında Epic Games Store ve Fab ürünlerinde ayrı eğitim kontrolleri bulunduğu da söyleniyor. Ancak yayında, bu yasağın nasıl uygulanacağı sorusu açık bırakılıyor.",
+    "etiketler": [
+     "#Fortnite",
+     "#EpicGames",
+     "#GenerativeAI"
+    ]
+   },
+   "en": {
+    "baslik": "Claim: Fortnite terms will ban AI training from January",
+    "ozet": "Eurogamer reports restrictions on using game code and content to train generative AI, with protection for other creators cited.",
+    "metin": "Fortnite will reportedly receive terms prohibiting generative AI training on its code and content, taking effect in January. Eurogamer described the change in its December 22 report, but it has not been independently verified here against an official document; this account remains an unconfirmed claim attributed to the publication.\n\nAccording to Eurogamer, the wording covers using game code or content as training material for generative AI programs. It also reportedly covers prompt submissions when the program learns from the supplied input. The publication identifies Fall Guys as another affected game. In comments attributed to Epic Games boss Tim Sweeney, the rationale concerns Fortnite combining Epic Games work with material owned by others, including outfits, emotes, Jam Tracks, and code and content made by Fortnite creators within the same product.\n\nFor players and creators, the reported restriction concerns reusing Fortnite material to train generative AI. Eurogamer also attributes to Sweeney a distinction between this shared product and Epic Games Store or Fab products with individual training controls. The report leaves enforcement unresolved, rather than establishing how attempts to breach the restriction would be handled.",
+    "etiketler": [
+     "#Fortnite",
+     "#EpicGames",
+     "#GenerativeAI"
+    ]
+   },
+   "es": {
+    "baslik": "Rumor: Fortnite prohibiría entrenar IA con su contenido desde enero",
+    "ozet": "Eurogamer atribuye a las nuevas condiciones una restricción sobre código y contenido destinada a proteger obras de otros creadores.",
+    "metin": "Fortnite tendría unas nuevas condiciones que prohibirían utilizar su código y contenido para entrenar inteligencia artificial generativa desde enero. Eurogamer recoge este cambio en su información del 22 de diciembre, pero aquí no se ha contrastado con un documento oficial: se presenta como una afirmación sin verificación independiente atribuida al medio.\n\nSegún Eurogamer, la restricción abarcaría tanto el material empleado directamente para entrenar programas generativos como las instrucciones que aporten contenido cuando el programa aprenda de esas entradas. El artículo también menciona condiciones similares para Fall Guys. En la explicación atribuida a Tim Sweeney, responsable de Epic Games, Fortnite reúne obras de la compañía y de otros titulares, incluidos atuendos, gestos, Jam Tracks y código y contenido de creadores de Fortnite bajo unas condiciones compartidas.\n\nPara jugadores y creadores, la cuestión práctica sería el límite al aprovechamiento de materiales de Fortnite para entrenar estas herramientas. Eurogamer también atribuye a Sweeney una diferencia respecto a Epic Games Store y Fab, donde cada producto tendría controles individuales sobre ese entrenamiento. El medio deja abierta la cuestión de cómo se aplicaría la prohibición.",
+    "etiketler": [
+     "#Fortnite",
+     "#EpicGames",
+     "#GenerativeAI"
+    ]
+   },
+   "fr": {
+    "baslik": "Rumeur : Fortnite interdirait l’entraînement des IA dès janvier",
+    "ozet": "Eurogamer rapporte une restriction sur l’utilisation du code et des contenus, présentée comme une protection des œuvres de tiers.",
+    "metin": "Fortnite ferait l’objet de nouvelles conditions interdisant d’utiliser son code et ses contenus pour entraîner des intelligences artificielles génératives dès janvier. Eurogamer rapporte cette évolution le 22 décembre, mais aucune vérification indépendante à partir d’un document officiel n’a été effectuée ici : cette information reste une affirmation non confirmée attribuée au média.\n\nSelon Eurogamer, l’interdiction concernerait les éléments servant directement à l’entraînement, mais aussi les contenus transmis dans une requête lorsque le programme apprend à partir des données reçues. Fall Guys serait également concerné par de nouvelles conditions. Dans l’explication attribuée à Tim Sweeney, dirigeant d’Epic Games, Fortnite associe les œuvres de l’entreprise à celles d’autres titulaires de droits : tenues, emotes, Jam Tracks, ainsi que code et contenus de créateurs de Fortnite.\n\nPour les joueurs et les créateurs, l’enjeu rapporté porte sur la réutilisation de ces éléments pour entraîner des outils génératifs. Eurogamer attribue aussi à Sweeney une distinction avec Epic Games Store et Fab, dont les produits disposeraient de contrôles individuels. L’article laisse toutefois ouverte la question de l’application concrète de cette interdiction.",
+    "etiketler": [
+     "#Fortnite",
+     "#EpicGames",
+     "#GenerativeAI"
+    ]
+   },
+   "de": {
+    "baslik": "Gerücht: Fortnite soll KI-Training ab Januar untersagen",
+    "ozet": "Eurogamer berichtet über neue Nutzungsbedingungen, die das Training generativer KI mit Spielcode und Inhalten untersagen sollen.",
+    "metin": "Fortnite soll neue Nutzungsbedingungen erhalten, die ab Januar das Training generativer künstlicher Intelligenz mit Spielcode und Spielinhalten verbieten. Eurogamer beschreibt diese Änderung in seinem Bericht vom 22. Dezember. Ein Abgleich mit einem offiziellen Dokument liegt hier nicht vor; die Darstellung bleibt eine nicht unabhängig bestätigte Behauptung des genannten Mediums.\n\nLaut Eurogamer würde die Einschränkung sowohl direkt verwendetes Trainingsmaterial als auch Inhalte in Eingabeaufforderungen betreffen, sofern das jeweilige Programm aus den übermittelten Daten lernt. Der Bericht nennt außerdem Fall Guys als betroffenes Spiel. Epic Games-Chef Tim Sweeney begründet die Regel demnach damit, dass Fortnite eigene Arbeiten mit Werken anderer Rechteinhaber verbindet. Dazu zählt der Bericht Outfits, Emotes, Jam Tracks sowie Code und Inhalte von Fortnite-Erstellern innerhalb desselben Produkts.\n\nFür Spieler und Ersteller betrifft die gemeldete Grenze damit die Weiterverwendung von Fortnite-Material zum Training generativer Werkzeuge. Eurogamer schreibt Sweeney außerdem die Unterscheidung zu Epic Games Store und Fab zu, deren Produkte einzelne Kontrollen zum KI-Training hätten. Wie das Verbot tatsächlich durchgesetzt würde, lässt der Bericht ausdrücklich offen und nennt dafür kein feststehendes Verfahren.",
+    "etiketler": [
+     "#Fortnite",
+     "#EpicGames",
+     "#GenerativeAI"
+    ]
+   },
+   "nl": {
+    "baslik": "Gerucht: Fortnite zou AI-training vanaf januari verbieden",
+    "ozet": "Eurogamer meldt voorwaarden die het gebruik van spelcode en content voor generatieve AI-training zouden beperken.",
+    "metin": "Fortnite zou nieuwe gebruiksvoorwaarden krijgen die vanaf januari het trainen van generatieve kunstmatige intelligentie met spelcode en content verbieden. Eurogamer beschrijft de wijziging in een bericht van 22 december. De voorwaarden zijn hier niet onafhankelijk aan een officieel document getoetst; het gaat daarom om een onbevestigde claim die aan de publicatie wordt toegeschreven.\n\nVolgens Eurogamer zou het verbod gelden voor rechtstreeks trainingsmateriaal en voor content die via opdrachten wordt aangeleverd wanneer een programma van die invoer leert. De publicatie noemt ook Fall Guys als betrokken spel. In de toelichting die aan Epic Games-topman Tim Sweeney wordt toegeschreven, draait het om Fortnite als combinatie van eigen werk en materiaal van andere rechthebbenden, waaronder outfits, emotes, Jam Tracks en code en content van Fortnite-makers binnen hetzelfde product.\n\nVoor spelers en makers zou de gemelde beperking betrekking hebben op het hergebruik van Fortnite-materiaal om generatieve hulpmiddelen te trainen. Eurogamer schrijft Sweeney ook een onderscheid toe met Epic Games Store en Fab, waar producten afzonderlijke instellingen voor AI-training zouden hebben. Hoe het verbod zou worden gehandhaafd, blijft in het bericht een open vraag.",
+    "etiketler": [
+     "#Fortnite",
+     "#EpicGames",
+     "#GenerativeAI"
+    ]
+   },
+   "zh": {
+    "baslik": "传闻：Fortnite新条款拟从一月起禁止生成式AI训练",
+    "ozet": "Eurogamer称，新条款将限制使用游戏代码和内容训练生成式人工智能，相关解释涉及其他创作者的作品。",
+    "metin": "据Eurogamer于12月22日报道，Fortnite的新使用条款据称将于一月生效，禁止利用游戏代码和内容训练生成式人工智能。这里尚未通过官方文件独立核实相关条款，因此该消息仍属于该媒体提出的未获独立确认的说法，不能视为已经官方核实的规则变更。\n\n按照Eurogamer的描述，限制既涉及直接作为训练材料的代码和内容，也涉及通过提示输入内容、且程序会从输入中学习的情况。报道还提到Fall Guys。媒体援引Epic Games负责人Tim Sweeney的解释称，Fortnite融合了公司自身与其他权利人的作品，包括服装、表情动作、Jam Tracks，以及Fortnite创作者提供的代码和内容。\n\n对玩家和创作者而言，这则报道涉及的是将Fortnite素材再次用于生成式人工智能训练的边界。Eurogamer还将另一项解释归于Tim Sweeney：Epic Games Store与Fab的产品具有各自的训练控制，因此与Fortnite的混合内容结构有所不同。不过，报道仍将禁令如何执行列为悬而未决的问题，没有给出确定的执行办法。",
+    "etiketler": [
+     "#Fortnite",
+     "#EpicGames",
+     "#GenerativeAI"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "fortnite-ocak-generatif-ai-egitim-kullanim-sartlari",
+   "teyit_turu": "tek_kaynak",
+   "resmi_url": "",
+   "teyit_zamani": "2026-12-22T11:11:29.116676+00:00",
+   "dogrulanmamis": true,
+   "tek_kaynak": {
+    "ad": "Eurogamer",
+    "url": "https://www.eurogamer.net/epic-games-update-terms-of-service-no-ai-training",
+    "iddia": "Fortnite kullanım şartlarının ocaktan itibaren oyun kodu ve içeriklerinin üretken yapay zekâ eğitiminde kullanılmasını yasaklayacağı aktarılıyor.",
+    "aktaran": "Eurogamer"
+   },
+   "oyuncuya_fayda": "Oyuncu ve içerik üreticilerini, Fortnite materyallerinin yapay zekâ eğitiminde kullanımına ilişkin aktarılan sınırlar konusunda bilgilendirir.",
+   "hype": 3,
+   "eklenme": "2026-12-22T14:15:57.465062+03:00"
+  }
+ },
+ {
   "id": "ace-combat-8-wings-of-theve-ost-cd-2027-2026-12-22",
   "oyun": "ACE COMBAT 8: WINGS OF THEVE",
   "tarih": "2026-12-22",
