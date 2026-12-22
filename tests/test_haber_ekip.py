@@ -398,6 +398,15 @@ class DuzeltTests(Taban):
         self.assertTrue(sonuc)
         self.assertEqual(h.oku(self.root / f'video/senaryo/{MAKALE}-tr.json'), {'n': 2})
 
+    def test_long_seven_language_correction_list_is_used(self):
+        # 2026-12-22 (Uma Musume): 48 ve 37 maddelik doğru listeler 30 sınırına takıldı, haber yitti.
+        liste = [dict(DUZELTME[0], yanlis=f'eski{i}') for i in range(48)]
+        sonuc = self.isle({'yazar': [self.yazim, self.yazim], 'denetci': [
+            karar('duzelt', MAKALE, duzeltmeler=liste), karar('onay', MAKALE)]})
+        self.assertEqual([x['id'] for x in sonuc], [MAKALE])
+        self.assertEqual(self.cagrilar, [('yazar', NEON), ('denetci', OPUS), ('yazar', NEON), ('denetci', OPUS)])
+        self.assertIn('"yanlis": "eski47"', self.istemler[2])
+
     def test_duzelt_without_concrete_corrections_is_invalid(self):
         sonuc = self.isle({'yazar': [self.yazim], 'denetci': [
             karar('duzelt', MAKALE), karar('duzelt', MAKALE, duzeltmeler=[]), karar('onay', MAKALE)]})

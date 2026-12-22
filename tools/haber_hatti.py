@@ -34,6 +34,8 @@ GIT_EN_AZ_SANIYE = 30
 DERLEME_SANIYE = 600
 # Yayın adımı düşen onaylı paketin yeni yazım yapılmadan yeniden deneme sayısı.
 BEKLEYEN_DENEME = 3
+# Bir kusur 7 dilde ayrı ayrı yazılır: 2026-12-22'de 48 ve 37 maddelik doğru listeler 30 sınırına takıldı.
+EN_FAZLA_DUZELTME = 150
 ASAMA_EN_FAZLA_SANIYE = {'eleme': 120, 'arastirma': 120, 'yazar': 300, 'denetci': 240}
 
 
@@ -2581,7 +2583,7 @@ class Hat:
                     x.update(karar='ret', neden='ikinci denetimde yine düzeltme istendi: ' + x['neden'])
                 elif x['karar'] == 'duzelt':
                     liste = x.get('duzeltmeler')
-                    if (not isinstance(liste, list) or not liste or len(liste) > 30 or any(
+                    if (not isinstance(liste, list) or not liste or len(liste) > EN_FAZLA_DUZELTME or any(
                             not isinstance(d, dict) or set(d) != {'alan', 'dil', 'yanlis', 'dogru'}
                             or any(not isinstance(v, str) for v in d.values()) for d in liste)):
                         hata('duzelt kararı somut duzeltmeler [{alan, dil, yanlis, dogru}] listesi ister')
