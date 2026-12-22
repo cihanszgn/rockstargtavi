@@ -198,7 +198,7 @@ def denetci_olc(hat, indeksler=(0, 1), kanit=None, haberler=None):
             before = len(hat.sonuc['modeller'])
             started = time.monotonic()
             # Önceki yazar çağrısının ailesi/sağlayıcısı denetçi süzgecini daraltmasın (ölçülen model her rolde denenir).
-            hat.haber_yazar_aile, hat.haber_yazar_ad = {}, {}
+            hat.haber_yazar_aile, hat.haber_yazarlar = {}, {}
             hat.yazar_aile = hat.yazar_saglayici = hat.yazar_ad = None
             hat.haber_aday.clear()
             aday = kanit_bul(haber, kanit)

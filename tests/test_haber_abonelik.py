@@ -1,4 +1,4 @@
-"""Denetçi rolünde abonelik girişli Claude Opus 5.6 (Cio, 2026-12-22). Bütün model çağrıları sahte; ağ yok."""
+"""Yönetici denetçi: abonelik girişli Claude Opus 5.6, yedeği Sol sonra Neon (Cio, 2026-12-22). Model çağrıları sahte; ağ yok."""
 import json
 import pathlib
 import subprocess
@@ -15,8 +15,9 @@ import haber_hatti as h  # noqa: E402
 from haber_model_saglik import sonuc_turu  # noqa: E402
 
 OPUS = 'claude-opus-5-6'
-NEMOTRON = 'nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b'
-OPENCODE = 'opencode/nemotron-3.5-super-vl-free'
+SOL = 'gpt-6.1-sol'
+NEON = 'gemini-4-neon'
+YAZAR = 'claude-sonnet-5-6'
 KARAR = json.dumps({'kararlar': [{'id': 'a', 'karar': 'onay', 'neden': 'uygun', 'hype': 8}]})
 
 
@@ -25,7 +26,7 @@ def sunucu():
 
 
 def opus():
-    return dict(sunucu()['denetci'][0])
+    return dict(sunucu()['denetci'][0], rol='denetci')
 
 
 def zarf(result, is_error=False, status=None):
@@ -43,6 +44,8 @@ class AbonelikTests(unittest.TestCase):
         (self.root / 'data').mkdir(parents=True)
         (self.home / '.claude').mkdir(parents=True)
         (self.home / '.claude/.credentials.json').write_text('{}', encoding='utf-8')
+        (self.home / '.codex').mkdir()
+        (self.home / '.codex/auth.json').write_text('{}', encoding='utf-8')
         (self.root / 'data/icerik.json').write_text('[]\n', encoding='utf-8')
         for args in [('init', '--initial-branch=main'), ('config', 'user.name', 'Test'),
                      ('config', 'user.email', 'test@example.invalid'), ('add', '.'), ('commit', '-m', 'fixture')]:
@@ -54,7 +57,7 @@ class AbonelikTests(unittest.TestCase):
             patcher.start()
             self.addCleanup(patcher.stop)
 
-    def denetle(self, claude, writer=NEMOTRON):
+    def denetle(self, claude, writer=YAZAR):
         """Gerçek zincir ve model(); yalnız süreç çağrısı sahte. `claude` zarf metni veya istisna döndürür."""
         self.cagrilar = []
         gercek = h.calistir
@@ -67,14 +70,17 @@ class AbonelikTests(unittest.TestCase):
                 if isinstance(claude, BaseException):
                     raise claude
                 return claude
-            if '--nvidia-cagri' in argv:
-                self.cagrilar.append(NEMOTRON)
-                return KARAR
-            self.cagrilar.append(OPENCODE)
-            return json.dumps({'type': 'text', 'part': {'text': KARAR}}) + '\n'
+            if argv[0] == 'codex':
+                self.cagrilar.append(SOL)
+                return ('{"type":"item.completed","item":{"type":"agent_message","text":%s}}\n{"type":"turn.completed"}'
+                        % json.dumps(KARAR))
+            if argv[:2] == ['agy', 'login']:
+                return 'signed in'
+            self.cagrilar.append(NEON)
+            return json.dumps({'event': 'result', 'result': {'status': 'SUCCESS', 'response': KARAR}})
 
-        self.hat.haber_yazar_aile = {'a': 'nemotron'}
-        self.hat.haber_yazar_ad = {'a': writer}
+        self.hat.haber_yazar_aile = {'a': 'claude'}
+        self.hat.haber_yazarlar = {'a': {writer}}
         with patch.object(h, 'calistir', side_effect=sahte), patch.object(self.hat, 'prompt', return_value='audit'):
             return self.hat.denetle([{'id': 'a', 'otomasyon': {'hype': 3}}])
 
@@ -85,16 +91,16 @@ class AbonelikTests(unittest.TestCase):
 
     def test_server_auditor_order_and_entry(self):
         config = sunucu()
-        self.assertEqual([s['ad'] for s in config['denetci']], [OPUS, NEMOTRON, OPENCODE])
+        self.assertEqual([s['ad'] for s in config['denetci']], [OPUS, SOL, NEON])
         spec = config['denetci'][0]
         self.assertEqual((spec['tur'], spec['model'], spec['aile']), ('claude', OPUS, 'claude'))
-        self.assertEqual((spec['abonelik_onay'], spec['gunluk_cagri_tavani']), ('Cio 2026-12-22', 24))
+        self.assertEqual((spec['abonelik_onay'], spec['gunluk_cagri_tavani']), ('Cio 2026-12-22', 40))
         self.assertLessEqual(spec['zaman_asimi'], h.ASAMA_EN_FAZLA_SANIYE['denetci'])
         self.assertLessEqual(spec['zaman_asimi'], config['denetim_rezervi'])
         self.assertTrue(config['ucretsiz_zincir'])
         self.assertFalse(self.hat.ucretsiz_disi(spec, 'denetci'))
 
-    def test_exception_is_exactly_one_model_in_one_stage(self):
+    def test_opus_is_allowed_only_as_auditor_with_its_exact_entry(self):
         spec = opus()
         for stage in ('yazar', 'eleme', None):
             self.assertTrue(self.hat.ucretsiz_disi(spec, stage), stage)
@@ -132,10 +138,9 @@ class AbonelikTests(unittest.TestCase):
     def test_opus_verdict_is_used_first(self):
         self.assertEqual([x['id'] for x in self.denetle(zarf(KARAR))], ['a'])
         self.assertEqual(self.cagrilar, [OPUS])
-        self.assertNotIn('denetci_ayni_aile', self.hat.sonuc)
-        self.assertEqual(h.oku(self.sayac)['sayi'], 1)
+        self.assertEqual(h.oku(self.sayac)['sayilar'], {f'denetci/{OPUS}': 1})
 
-    def test_claude_failures_are_classified_and_reach_free_backup(self):
+    def test_claude_failures_are_classified_and_reach_sol(self):
         cases = [
             (self.hata_cikisi('OAuth token has expired · Please run /login', 401), 'service-error', False),
             (self.hata_cikisi('OAuth token revoked · Please run /login'), 'service-error', False),
@@ -152,60 +157,51 @@ class AbonelikTests(unittest.TestCase):
                     (self.hat.state / name).unlink(missing_ok=True)
                 self.hat.saglik.veri.clear()
                 self.hat.kotalar.clear()
-                # Yazar Nemotron Super VL: kendi metnini denetlemez, ücretsiz yedek OpenCode'dur.
                 self.assertEqual([x['id'] for x in self.denetle(claude)], ['a'])
-                self.assertEqual(self.cagrilar[-1], OPENCODE)
-                self.assertNotIn(NEMOTRON, self.cagrilar)
+                self.assertEqual(self.cagrilar[-1], SOL)
                 first = next(x for x in self.hat.sonuc['modeller'] if x.get('model') == OPUS)
                 self.assertEqual(first['sonuc'], sonuc, first['neden'])
                 self.assertEqual(OPUS in self.hat.kotalar, kota)
-                self.assertTrue(self.hat.sonuc['denetci_ayni_aile'])
 
-    def test_nvidia_backup_is_reached_when_it_did_not_write(self):
-        self.denetle(self.hata_cikisi('API Error: Overloaded', 529), writer='nvidia/baska-yazar')
-        self.assertIn(self.cagrilar[-1], (NEMOTRON, OPENCODE))
-        self.assertEqual(self.cagrilar[0], OPUS)
+    def test_neon_is_the_second_backup_when_sol_wrote_the_article(self):
+        self.denetle(self.hata_cikisi('API Error: Overloaded', 529), writer=SOL)
+        self.assertEqual((self.cagrilar[0], self.cagrilar[-1]), (OPUS, NEON))
+        self.assertNotIn(SOL, self.cagrilar)
 
-    def test_daily_cap_skips_opus_with_reason_and_uses_free_chain(self):
+    def test_daily_cap_skips_opus_with_reason_and_uses_sol(self):
         today = datetime.now(timezone.utc).date().isoformat()
-        h.oto.json_yaz(self.sayac, {'gun': today, 'sayi': 24})
+        h.oto.json_yaz(self.sayac, {'gun': today, 'sayi': 40})
         self.assertEqual([x['id'] for x in self.denetle(zarf(KARAR))], ['a'])
-        self.assertEqual(self.cagrilar, [OPENCODE])
+        self.assertEqual(self.cagrilar, [SOL])
         self.assertIn('günlük çağrı tavanı', self.hat.sonuc['modeller'][0]['atlandi'])
-        self.assertEqual(h.oku(self.sayac)['sayi'], 24)
+        self.assertEqual(h.oku(self.sayac)['sayilar'][f'denetci/{OPUS}'], 40)
 
     def test_counter_resets_on_new_utc_day(self):
-        h.oto.json_yaz(self.sayac, {'gun': '2000-01-01', 'sayi': 24})
+        h.oto.json_yaz(self.sayac, {'gun': '2000-01-01', 'sayi': 40})
         self.denetle(zarf(KARAR))
         self.assertEqual(self.cagrilar, [OPUS])
-        self.assertEqual(h.oku(self.sayac), {'gun': datetime.now(timezone.utc).date().isoformat(), 'sayi': 1})
+        self.assertEqual(h.oku(self.sayac), {'gun': datetime.now(timezone.utc).date().isoformat(),
+                                             'sayilar': {f'denetci/{OPUS}': 1}})
 
     def test_corrupt_counter_fails_closed(self):
         for text in ('{bozuk', '[]', '{"gun": "2000-01-01", "sayi": "3"}', '{"sayi": 1}'):
             with self.subTest(text=text):
                 self.sayac.write_text(text, encoding='utf-8')
-                self.assertEqual([x['id'] for x in self.denetle(zarf(KARAR))], ['a'])
-                self.assertEqual(self.cagrilar, [OPENCODE])
-                self.assertIn('sayacı bozuk', self.hat.sonuc['modeller'][-2]['atlandi'])
+                self.assertEqual(self.denetle(zarf(KARAR)), [])
+                self.assertEqual(self.cagrilar, [])
+                self.assertIn('sayacı bozuk', self.hat.sonuc['modeller'][-1]['atlandi'])
                 self.assertEqual(self.sayac.read_text(encoding='utf-8'), text)
 
     def test_parallel_claims_never_exceed_cap(self):
         results = []
         spec = opus()
-        threads = [threading.Thread(target=lambda: results.append(self.hat.abonelik_hakki(spec))) for _ in range(32)]
+        threads = [threading.Thread(target=lambda: results.append(self.hat.abonelik_hakki(spec))) for _ in range(48)]
         for t in threads:
             t.start()
         for t in threads:
             t.join()
-        self.assertEqual((len(results), results.count(None)), (32, 24))
-        self.assertEqual(h.oku(self.sayac)['sayi'], 24)
-
-    def test_reserve_holds_one_opus_attempt_and_one_free_fallback(self):
-        config = sunucu()
-        opus_suresi = self.hat.cagri_suresi('denetci', config['denetci'][0])
-        yedek = max(self.hat.cagri_suresi('denetci', s) for s in config['denetci'][1:])
-        self.assertEqual(opus_suresi, 100)
-        self.assertGreaterEqual(config['denetim_rezervi'], opus_suresi + yedek + 20)
+        self.assertEqual((len(results), results.count(None)), (48, 40))
+        self.assertEqual(h.oku(self.sayac)['sayilar'][f'denetci/{OPUS}'], 40)
 
     def butceli_denetle(self, butce, claude_suresi, claude, yedek=KARAR):
         """Sahte saat: Claude çağrısı `claude_suresi` sn harcar; kalan model bütçesi `butce` sn ile başlar."""
@@ -220,8 +216,8 @@ class AbonelikTests(unittest.TestCase):
                 return claude
             return yedek
 
-        self.hat.haber_yazar_aile = {'a': 'nemotron'}
-        self.hat.haber_yazar_ad = {'a': NEMOTRON}
+        self.hat.haber_yazar_aile = {'a': 'claude'}
+        self.hat.haber_yazarlar = {'a': {YAZAR}}
         with patch.object(self.hat, 'model', side_effect=model), patch.object(self.hat, 'prompt', return_value='audit'), \
                 patch.object(self.hat, 'model_butcesi', side_effect=lambda: kalan[0]):
             return self.hat.denetle([{'id': 'a', 'otomasyon': {'hype': 3}}]), cagrilar
@@ -232,12 +228,13 @@ class AbonelikTests(unittest.TestCase):
                 self.hat = h.Hat(self.root, deneme=True, config=sunucu())
                 self.hat.saglik.veri.clear()
                 accepted, cagrilar = self.butceli_denetle(sunucu()['denetim_rezervi'], 100, claude)
-                self.assertEqual(cagrilar, [OPUS, OPENCODE])
+                # Yönetici süre elverdikçe bir kez yeniden denenir; yedek ondan sonra gelir.
+                self.assertEqual(cagrilar, [OPUS, OPUS, SOL])
                 self.assertEqual([x['id'] for x in accepted], ['a'])
 
-    def test_opus_is_skipped_when_only_the_fallback_would_fit_after_it(self):
+    def test_manager_is_never_skipped_to_save_time_for_a_backup(self):
         accepted, cagrilar = self.butceli_denetle(150, 100, KARAR)
-        self.assertEqual(cagrilar, [OPENCODE])
+        self.assertEqual(cagrilar, [OPUS])
         self.assertEqual(len(accepted), 1)
 
     def test_opus_failure_is_not_masked_as_budget_exhaustion(self):
@@ -254,24 +251,18 @@ class AbonelikTests(unittest.TestCase):
     def test_opus_cooldown_is_honoured_while_a_fallback_is_healthy(self):
         self.sogut(OPUS)
         accepted, cagrilar = self.butceli_denetle(1000, 1, KARAR)
-        self.assertEqual(cagrilar, [OPENCODE])
+        self.assertEqual(cagrilar, [SOL])
         self.assertEqual(len(accepted), 1)
 
     def test_opus_stays_the_last_resort_when_everything_is_cooling(self):
-        self.sogut(OPUS, NEMOTRON, OPENCODE)
+        self.sogut(OPUS, SOL, NEON)
         accepted, cagrilar = self.butceli_denetle(1000, 1, KARAR)
         self.assertEqual(cagrilar, [OPUS])
         self.assertEqual(len(accepted), 1)
 
     def test_cooling_fallback_does_not_hold_back_a_healthy_opus(self):
-        self.sogut(NEMOTRON, OPENCODE)
+        self.sogut(SOL, NEON)
         accepted, cagrilar = self.butceli_denetle(150, 1, KARAR)
-        self.assertEqual(cagrilar, [OPUS])
-        self.assertEqual(len(accepted), 1)
-
-    def test_cooling_opus_is_the_last_resort_when_the_fallback_does_not_fit(self):
-        self.sogut(OPUS)
-        accepted, cagrilar = self.butceli_denetle(110, 1, KARAR)
         self.assertEqual(cagrilar, [OPUS])
         self.assertEqual(len(accepted), 1)
 
@@ -287,7 +278,7 @@ class AbonelikTests(unittest.TestCase):
                     self.assertRaises(RuntimeError):
                 self.hat.model(opus(), 'p')
         self.assertEqual([x['id'] for x in self.denetle(zarf(None))], ['a'])
-        self.assertEqual(self.cagrilar[-1], OPENCODE)
+        self.assertEqual(self.cagrilar[-1], SOL)
 
     def test_malformed_or_future_counter_date_fails_closed(self):
         for gun in ('corrupt-date', '', '20000101', '2999-01-01'):

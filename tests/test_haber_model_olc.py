@@ -8,40 +8,45 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
 import haber_model_olc as olc  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+VL = 'nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b'
+ACIK = 'opencode/nemotron-3.5-super-vl-free'
+ABONELIK = ('claude-opus-5-6', 'claude-sonnet-5-6', 'gpt-6.1-sol', 'gemini-4-neon')
+
+
+def ucretsiz_ayar():
+    """Ölçüm aracı yalnız ücretsiz modelleri ölçer: sunucu ayarındaki ücretsiz girişlerden her aşamaya bir zincir."""
+    config = json.loads((ROOT / 'otomasyon/modeller-sunucu.json').read_text(encoding='utf-8'))
+    ucretsiz = [s for s in config['eleme'] if not s.get('abonelik_onay')]
+    return dict(config, **{stage: [dict(s, max_tokens=16384) if 'max_tokens' in s else dict(s) for s in ucretsiz]
+                           for stage in ('eleme', 'yazar', 'denetci')})
+
+
 YASAK = ('bolt-e4b', 'minimax', 'inkling', 'kimi', 'big-pickle', 'claude', 'codex', 'gemini', 'gpt-6.2', 'anthropic')
 
 
 class OlcTests(unittest.TestCase):
     def test_server_chain_contains_only_the_approved_models_in_every_stage(self):
         config = json.loads((ROOT / 'otomasyon/modeller-sunucu.json').read_text(encoding='utf-8'))
-        # Ölçüm aracı abonelikli Claude denetçisini ölçmez: --tam-zincir bu yüzden canlı zinciri reddeder.
+        # Ölçüm aracı abonelikli modelleri ölçmez: --tam-zincir bu yüzden canlı zinciri reddeder.
         self.assertFalse(olc.zincir_onayli_mi(config))
-        self.assertTrue(olc.zincir_onayli_mi(dict(config, denetci=config['denetci'][1:])))
-        for stage in ('eleme', 'yazar', 'denetci'):
+        self.assertTrue(olc.zincir_onayli_mi(ucretsiz_ayar()))
+        for stage in ('eleme', 'arastirma', 'yazar', 'denetci'):
             names = [s['ad'] for s in config[stage]]
-            self.assertTrue(names, stage)
             self.assertEqual(len(names), len(set(names)), stage)
-            if stage == 'denetci':
-                # Tek istisna (Cio, 2026-12-22): abonelikli Claude denetçisi; ölçüm aracının onaylı listesinde değildir.
-                self.assertEqual(names[0], 'claude-opus-5-6')
-                names = names[1:]
-            for name in names:
-                self.assertIn(name, olc.ONAYLI_MODELLER)
-                self.assertFalse(any(x in name.lower() for x in YASAK), name)
+            for spec in config[stage]:
+                if spec.get('abonelik_onay'):
+                    self.assertIn(spec['ad'], ABONELIK)
+                else:
+                    self.assertEqual(stage, 'eleme', 'ücretsiz model yayın metni yazmaz veya onaylamaz')
+                    self.assertIn(spec['ad'], olc.ONAYLI_MODELLER)
+                    self.assertFalse(any(x in spec['ad'].lower() for x in YASAK), spec['ad'])
             # Hiçbir aşama tek sağlayıcıya bağlı kalmaz: en az iki sağlayıcı yedek olur.
             self.assertGreaterEqual(len({s['tur'] for s in config[stage]}), 2, stage)
 
-    def test_writer_chain_follows_the_2026_12_10_measurement(self):
-        # Ölçüm (haber_model_olc.py yaz-karsilastir, 8 haber x 2 tekrar): yalnız Nemotron Super VL ve Ultra haber yazdı;
-        # Mistral/Step/GLM/MiniMax yazar zaman aşımında düştü, Kimi 503, Lightning/Laguna papağan gibi "atla" dedi.
-        # Super VL ilk (haber başına ~2x ucuz), Ultra ikinci, ikinci sağlayıcı olarak OpenCode Nemotron üçüncü.
+    def test_free_models_never_write_published_text(self):
+        # 2026-12-22 (Cio): yayın metnini Neon, Sol veya Sonnet yazar.
         config = json.loads((ROOT / 'otomasyon/modeller-sunucu.json').read_text(encoding='utf-8'))
-        self.assertEqual([s['ad'] for s in config['yazar']], [
-            'nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b',
-            'nvidia/nvidia/nemotron-3-ultra-550b-a55b',
-            'opencode/nemotron-3.5-super-vl-free',
-        ])
-        self.assertFalse(any('deepseek' in s['ad'] for s in config['yazar']))
+        self.assertEqual([s['ad'] for s in config['yazar']], ['gemini-4-neon', 'gpt-6.1-sol', 'claude-sonnet-5-6'])
 
     def test_only_the_two_opencode_favourites_appear_in_any_stage(self):
         # Kural (Cio, 2026-12-07): OpenCode'dan yalnız nemotron-3-ultra ve nemotron-3.5-super-vl (ücretsiz) kullanılır.
@@ -49,21 +54,17 @@ class OlcTests(unittest.TestCase):
         config = json.loads((ROOT / 'otomasyon/modeller-sunucu.json').read_text(encoding='utf-8'))
         favoriler = ('opencode/nemotron-3-ultra-free', 'opencode/nemotron-3.5-super-vl-free')
         self.assertFalse(any('deepseek' in ad.lower() for ad in olc.ONAYLI_MODELLER))
-        for stage in ('eleme', 'yazar', 'denetci'):
+        for stage in ('eleme', 'arastirma', 'yazar', 'denetci'):
             for spec in config[stage]:
                 self.assertFalse('deepseek' in spec['ad'].lower() or spec.get('aile') == 'deepseek', (stage, spec['ad']))
                 if spec['ad'].startswith('opencode/') or spec.get('tur') == 'opencode':
                     self.assertIn(spec['ad'], favoriler, (stage, spec['ad']))
                     self.assertEqual(spec['komut'][spec['komut'].index('--model') + 1], spec['ad'], (stage, spec['ad']))
 
-    def test_eleme_and_denetci_chains_follow_the_measured_order(self):
-        # Ölçüm sırası (yazar aşamasıyla aynı): Super VL hızlı ilk, Ultra yedek, ikinci sağlayıcı OpenCode Nemotron.
+    def test_free_models_remain_only_as_the_last_eleme_fallback(self):
         config = json.loads((ROOT / 'otomasyon/modeller-sunucu.json').read_text(encoding='utf-8'))
-        beklenen = ['nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b', 'nvidia/nvidia/nemotron-3-ultra-550b-a55b',
-                    'opencode/nemotron-3.5-super-vl-free']
-        self.assertEqual([s['ad'] for s in config['eleme']], beklenen)
-        # 2026-12-22: Ultra denetçiden çıktı (HTTP 404); önce abonelikli Claude Opus 5.6, sonra ücretsiz yedekler.
-        self.assertEqual([s['ad'] for s in config['denetci']], ['claude-opus-5-6', beklenen[0], beklenen[2]])
+        self.assertEqual([s['ad'] for s in config['eleme'] if not s.get('abonelik_onay')], [VL, ACIK])
+        self.assertEqual([s['ad'] for s in config['eleme'][-2:]], [VL, ACIK])
 
     def test_writer_prompt_sets_per_paragraph_minimums_so_bodies_clear_the_length_gate(self):
         # Ölçüm: eski istemle tr gövdeleri 57–79 kelime (alt sınır 80) ve zh 77–128 karakter (alt sınır 160) çıkıyordu.
@@ -79,16 +80,15 @@ class OlcTests(unittest.TestCase):
         self.assertLessEqual(config['tur_saniye'], 2580)
         yazar_butcesi = config['tur_saniye'] - config['yayin_rezervi'] - config['denetim_rezervi'] - config['eleme_butcesi']
         self.assertGreaterEqual(yazar_butcesi, 900)
-        for stage in ('eleme', 'yazar', 'denetci'):
+        for stage in ('eleme', 'arastirma', 'yazar', 'denetci'):
             for spec in config[stage]:
-                ceiling = 420 if stage == 'yazar' and spec.get('model') == 'nvidia/nemotron-3-ultra-550b-a55b' else h.ASAMA_EN_FAZLA_SANIYE[stage]
-                self.assertLessEqual(spec['zaman_asimi'], ceiling, spec['ad'])
+                self.assertLessEqual(spec['zaman_asimi'], h.ASAMA_EN_FAZLA_SANIYE[stage], spec['ad'])
         # En az iki yazar modeli tam zaman aşımıyla (+ yaklaşık 20 sn sonlandırma payı) bütçeye sığar.
         en_uzun = max(s['zaman_asimi'] for s in config['yazar']) + 20
         self.assertGreaterEqual(yazar_butcesi // en_uzun, 2)
 
     def test_unapproved_model_cannot_be_measured_or_added_to_a_chain(self):
-        config = json.loads((ROOT / 'otomasyon/modeller-sunucu.json').read_text(encoding='utf-8'))
+        config = ucretsiz_ayar()
         with self.assertRaises(ValueError):
             olc.olcum_ayari(config, 'nvidia/minimaxai/minimax-m3.1-flash')
         bad = json.loads(json.dumps(config))
@@ -96,7 +96,7 @@ class OlcTests(unittest.TestCase):
         self.assertFalse(olc.zincir_onayli_mi(bad))
 
     def test_measurement_config_has_one_model_and_generous_timeouts(self):
-        config = json.loads((ROOT / 'otomasyon/modeller-sunucu.json').read_text(encoding='utf-8'))
+        config = ucretsiz_ayar()
         ad = 'nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b'
         cfg = olc.olcum_ayari(config, ad)
         for stage in ('eleme', 'yazar', 'denetci'):
@@ -253,7 +253,7 @@ class DenetciOlcumTests(unittest.TestCase):
             self.assertFalse(olc.aday_izinli_mi(yasak), yasak)
 
     def test_auditor_candidate_config_holds_only_that_model_in_the_auditor_stage(self):
-        config = json.loads((ROOT / 'otomasyon/modeller-sunucu.json').read_text(encoding='utf-8'))
+        config = ucretsiz_ayar()
         spec = olc.denetci_aday_spec(config, 'nvidia/moonshotai/kimi-k3.1-pro')
         cfg = olc.denetci_aday_ayari(config, spec)
         self.assertEqual([s['ad'] for s in cfg['denetci']], ['nvidia/moonshotai/kimi-k3.1-pro'])
@@ -266,7 +266,7 @@ class DenetciOlcumTests(unittest.TestCase):
         self.assertEqual(uretim['max_tokens'], 16384)
 
     def test_auditor_candidate_must_be_allowed_and_defined(self):
-        config = json.loads((ROOT / 'otomasyon/modeller-sunucu.json').read_text(encoding='utf-8'))
+        config = ucretsiz_ayar()
         with self.assertRaises(ValueError):
             olc.denetci_aday_spec(config, 'opencode/deepseek-v4.1-flash-free')
         with self.assertRaises(ValueError):

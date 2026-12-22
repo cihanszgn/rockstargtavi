@@ -97,13 +97,6 @@ class HatTests(unittest.TestCase):
         self.assertEqual([c.args[0]['ad'] for c in run.call_args_list], ['flaky', 'flaky', 'backup'])
         self.assertEqual(self.hat.kapali_modeller, {'flaky'})
 
-    def test_ultra_writer_timeout_allows_420_seconds_without_changing_other_caps(self):
-        config = h.oku(h.ROOT / 'otomasyon/modeller-sunucu.json')
-        ultra = next(x for x in config['yazar'] if x.get('model') == 'nvidia/nemotron-3-ultra-550b-a55b')
-        self.assertEqual(self.hat.cagri_suresi('yazar', ultra), 420)
-        self.assertEqual(self.hat.cagri_suresi('yazar', {'zaman_asimi': 420}), 300)
-        self.assertLessEqual(self.hat.cagri_suresi('denetci', ultra), 240)
-
     def test_writer_timeout_closes_only_the_writer_stage_for_that_model(self):
         models = [{'ad': 'slow', 'tur': 'nvidia'}, {'ad': 'backup', 'tur': 'nvidia'}]
         with patch.object(self.hat, 'model', side_effect=[TimeoutError('240 sn zaman aşımı'), '{"ok":true}']):
@@ -158,7 +151,7 @@ class HatTests(unittest.TestCase):
         step = {'ad': 'nvidia/other-vendor/other-model', 'tur': 'nvidia', 'aile': 'other'}
         self.hat.config['denetci'] = [step, writer, other_nemotron]
         self.hat.haber_yazar_aile = {'a': 'nemotron'}
-        self.hat.haber_yazar_ad = {'a': writer['ad']}
+        self.hat.haber_yazarlar = {'a': {writer['ad']}}
         verdict = json.dumps({'kararlar': [{'id': 'a', 'karar': 'onay', 'neden': 'uygun', 'hype': 8}]})
 
         def answer(spec, prompt):
@@ -173,9 +166,7 @@ class HatTests(unittest.TestCase):
         self.assertTrue(self.hat.sonuc['denetci_ayni_aile'])
         self.assertEqual([c.args[0]['ad'] for c in run.call_args_list], [step['ad'], step['ad'], other_nemotron['ad']])
 
-    def test_real_server_auditor_chain_audits_a_nemotron_writer_with_another_nemotron_model(self):
-        # Claude denetçi (2026-12-22) çalışmazsa gerçek sunucu zinciri her yazar modeli için yazardan farklı bir
-        # ücretsiz modelle (aynı aile son çaresi) karar vermeli, hat denetimsiz kalmamalı.
+    def test_real_server_chain_keeps_opus_first_and_never_lets_a_writer_audit_itself(self):
         config = h.oku(h.ROOT / 'otomasyon/modeller-sunucu.json')
         verdict = json.dumps({'kararlar': [{'id': 'a', 'karar': 'onay', 'neden': 'uygun', 'hype': 8}]})
 
@@ -184,30 +175,28 @@ class HatTests(unittest.TestCase):
                 raise RuntimeError('Claude 529 overloaded')
             return verdict
 
-        for writer in [s['ad'] for s in config['yazar']]:
+        for writer in config['yazar']:
             hat = self.hat
-            hat.config = dict(config, denetci=[dict(s) for s in config['denetci']], saglik_siralama=False)
+            hat.config = dict(config, denetci=[dict(s) for s in config['denetci']])
             hat.kapali_modeller.clear()
             hat.unavailable.clear()
             hat.saglik.veri.clear()
-            hat.sonuc.pop('denetci_ayni_aile', None)
-            hat.model_zincir_hatalari.clear()
-            hat.haber_yazar_aile = {'a': 'nemotron'}
-            hat.haber_yazar_ad = {'a': writer}
-            with patch.object(hat, 'model', side_effect=answer) as run, patch.object(hat, 'prompt', return_value='audit'):
+            hat.kotalar.clear()
+            hat.haber_yazar_aile = {'a': writer['aile']}
+            hat.haber_yazarlar = {'a': {writer['ad']}}
+            with patch.object(hat, 'model', side_effect=answer) as run, patch.object(hat, 'giris_kontrol'), \
+                    patch.object(hat, 'prompt', return_value='audit'):
                 accepted = hat.denetle([{'id': 'a', 'otomasyon': {'hype': 3}}])
-            self.assertEqual([x['id'] for x in accepted], ['a'], writer)
+            self.assertEqual([x['id'] for x in accepted], ['a'], writer['ad'])
             called = [c.args[0]['ad'] for c in run.call_args_list]
-            self.assertEqual(called[0], 'claude-opus-5-6', writer)
-            self.assertNotIn(writer, called)
-            self.assertTrue(hat.sonuc['denetci_ayni_aile'], writer)
-            self.assertNotIn('denetci', hat.model_zincir_hatalari, writer)
+            self.assertEqual(called[0], 'claude-opus-5-6', writer['ad'])
+            self.assertNotIn(writer['ad'], called)
 
     def test_writer_model_is_never_used_as_its_own_auditor(self):
         writer = {'ad': 'nvidia/nvidia/nemotron-3-ultra-550b-a55b', 'tur': 'nvidia', 'aile': 'nemotron'}
         self.hat.config['denetci'] = [writer]
         self.hat.haber_yazar_aile = {'a': 'nemotron'}
-        self.hat.haber_yazar_ad = {'a': writer['ad']}
+        self.hat.haber_yazarlar = {'a': {writer['ad']}}
         verdict = json.dumps({'kararlar': [{'id': 'a', 'karar': 'onay', 'neden': 'uygun', 'hype': 8}]})
         with patch.object(self.hat, 'model', return_value=verdict) as run, patch.object(self.hat, 'prompt', return_value='audit'):
             self.assertEqual(self.hat.denetle([{'id': 'a', 'otomasyon': {'hype': 3}}]), [])
