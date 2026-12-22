@@ -11,9 +11,11 @@ import concurrent.futures
 from contextlib import closing
 import html
 import http.client
+import ipaddress
 import json
 import pathlib
 import re
+import socket
 import sqlite3
 import subprocess
 import sys
@@ -146,6 +148,7 @@ class MetinOku(HTMLParser):
         self.stack, self.parts = [], []
         self.containers = []
         self.blocked = []
+        self.links = []
 
     def handle_starttag(self, tag, attrs):
         tag = tag.rsplit(':', 1)[-1]
@@ -174,6 +177,11 @@ class MetinOku(HTMLParser):
                         break
             except (ValueError, TypeError, KeyError, IndexError):
                 pass
+        # Yalnız haber gövdesindeki bağlantılar: menü, kenar ve alt bilgi bağlantıları sayılmaz.
+        if (tag == 'a' and attrs.get('href') and not self.blocked
+                and not any(t in self.stack for t in ('nav', 'footer', 'header', 'aside'))
+                and (not self.ana_metin or any(not c['closed'] for c in self.containers))):
+            self.links.append(attrs['href'])
         if tag not in ('br', 'hr', 'img', 'meta', 'link', 'input', 'source', 'wbr', 'embed', 'area', 'base', 'col', 'param', 'track'):
             self.stack.append(tag)
 
@@ -209,6 +217,62 @@ def duz_metin(value, ana_metin=False):
     return re.sub(r'\s+', ' ', text).strip()[:6000]
 
 
+def resmi_baglantilar(value, base, ana_metin=True):
+    """Haber gövdesinden dışarı giden izinli resmî sayfa bağlantıları (modelsiz, sıralı, en çok 3)."""
+    parser = MetinOku(ana_metin)
+    try:
+        parser.feed(str(value))
+        links = [urllib.parse.urljoin(base, link.strip()) for link in parser.links]
+    except ValueError:
+        return []
+    return list(dict.fromkeys(u for u in links if resmi(u)))[:3]
+
+
+def izinli_kaynak(url):
+    """Araştırmada indirilebilecek adres: yalnız https, resmî alan veya keşif yayını."""
+    try:
+        return https(url) and (resmi(url) or bool(kesif_kaynagi(url)))
+    except ValueError:
+        return False
+
+
+def _genel_adres(url):
+    adresler = socket.getaddrinfo(urllib.parse.urlsplit(url).hostname, 443, proto=socket.IPPROTO_TCP)
+    if not adresler or not all(ipaddress.ip_address(a[4][0].split('%')[0]).is_global for a in adresler):
+        raise ValueError('özel veya yerel ağ adresi okunmaz')
+
+
+class IzinliYonlendirme(urllib.request.HTTPRedirectHandler):
+    """Her yönlendirme izlenmeden ÖNCE aynı izin kurallarından geçer."""
+    def __init__(self, izinli):
+        self.izinli = izinli
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not self.izinli(newurl):
+            raise ValueError('izinli olmayan adrese yönlendirme')
+        _genel_adres(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def getir_guvenli(url, izinli=izinli_kaynak, timeout=10):
+    """(son adres, gövde). Adres indirmeden önce, her yönlendirmede ve sonuçta yeniden denetlenir."""
+    if not izinli(url):
+        raise ValueError('izinli olmayan adres')
+    _genel_adres(url)
+    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'text/html'})
+    try:
+        with urllib.request.build_opener(IzinliYonlendirme(izinli)).open(req, timeout=timeout) as response:
+            son = response.geturl()
+            if not izinli(son):
+                raise ValueError('izinli olmayan adrese yönlendirme')
+            raw = response.read(2_500_001)
+    except http.client.HTTPException as error:
+        raise OSError(f'bağlantı yarıda kesildi: {error!r}') from error
+    if len(raw) > 2_500_000:
+        raise ValueError('kaynak 2.5 MB sınırını aşıyor')
+    return son, raw
+
+
 def kaynak_metni(value, alan, url, now):
     text = duz_metin(value)
     return {'kaynak_metni': text, 'kaynak_metni_alani': alan if text else '',
@@ -222,7 +286,11 @@ def kaynak_tamamla(candidate, now=None):
         return
     now = now or simdi()
     try:
-        text = duz_metin(getir(candidate['url'], timeout=10).decode('utf-8', 'replace'), ana_metin=True)
+        sayfa = getir(candidate['url'], timeout=10).decode('utf-8', 'replace')
+        baglantilar = resmi_baglantilar(sayfa, candidate['url'])
+        if baglantilar:
+            candidate['resmi_baglantilar'] = baglantilar
+        text = duz_metin(sayfa, ana_metin=True)
         if not text:
             candidate['kaynak_metni_durumu'] = 'govde_yok'
             candidate['kaynak_metni_hatasi'] = 'ana içerik gövdesi bulunamadı'
@@ -289,17 +357,21 @@ def rss_oku(raw, source, now):
         published = tarih(val('pubDate') or val('published') or val('date') or val('updated'))
         if not title or not https(url):
             continue
-        bodies = []
+        bodies, baglantilar = [], []
         for field in ('encoded', 'content', 'description', 'summary'):
             if field in fields:
                 element = fields[field]
                 raw_body = (element.text or '') + ''.join(ET.tostring(child, encoding='unicode') for child in element)
                 bodies.append((duz_metin(raw_body), 'content:encoded' if field == 'encoded' else field))
+                baglantilar += resmi_baglantilar(raw_body, url, ana_metin=False)
         body, field = next((x for x in bodies if x[1] == 'content:encoded' and x[0]),
                            max(bodies, key=lambda x: len(x[0]), default=('', '')))
         out.append({'kaynak': source['id'], 'ad': source['ad'], 'baslik': title,
                     'url': url, 'tarih': published.isoformat() if published else None,
                     'resmi_aday': resmi(url), **kaynak_metni(body, field, source.get('rss', ''), now)})
+        baglantilar = list(dict.fromkeys(u for u in baglantilar if kanonik(u) != kanonik(url)))[:3]
+        if baglantilar and not resmi(url):
+            out[-1]['resmi_baglantilar'] = baglantilar
     return out
 
 
