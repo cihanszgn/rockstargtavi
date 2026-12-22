@@ -30,6 +30,10 @@ GORULEN_SAAT = 72
 ASAMALAR = ('eleme', 'yazar', 'denetci')
 GIT_EN_AZ_SANIYE = 30
 # Aşama başına tek çağrı üst sınırı: tek yavaş model turu yiyemez (2026-12-04: inkling 913 sn).
+# Derleme olağan yükte ~36 sn; 2026-12-22'de sunucu takasta boğulurken (yük 74) 240 sn yetmedi.
+DERLEME_SANIYE = 600
+# Yayın adımı düşen onaylı paketin yeni yazım yapılmadan yeniden deneme sayısı.
+BEKLEYEN_DENEME = 3
 ASAMA_EN_FAZLA_SANIYE = {'eleme': 120, 'arastirma': 120, 'yazar': 300, 'denetci': 240}
 
 
@@ -1353,9 +1357,15 @@ class Anlik:
         return {name: (self.root / name).read_bytes() for name in raw.split('\0')
                 if name and (self.root / name).is_file()}
 
+    def degisenler(self):
+        """Kopyadan farklı dosya adları. Dosyalar tek tek okunur: ağaç ~480 MB, ikinci tam kopya tutulmaz."""
+        raw = calistir(['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], self.root, 30)
+        listed = {n for n in raw.split('\0') if n}
+        return [n for n in self.files.keys() | listed
+                if self.files.get(n) != ((self.root / n).read_bytes() if n in listed and (self.root / n).is_file() else None)]
+
     def koru(self, allowed):
-        now = self.dosyalar()
-        changed = [n for n in self.files.keys() | now.keys() if self.files.get(n) != now.get(n) and n not in allowed]
+        changed = [n for n in self.degisenler() if n not in allowed]
         for name in changed:
             path = self.root / name
             if name in self.files:
@@ -1383,6 +1393,7 @@ class Hat:
                       'kaynaklar': [], 'modeller': [], 'eklenen': [], 'atlanan': [], 'commit': None, 'canli': None,
                       'hafizadan': 0, 'yeni_aday': 0}
         self.snapshot = None
+        self.committed = False
         self.unavailable = set()
         self.zincir_ortam = False
         self.zincir_yanit = False
@@ -2173,6 +2184,44 @@ class Hat:
         self.tur_onayli = approved
         return approved
 
+    def bekleyen_sakla(self, articles):
+        """Yayından önce: denetimden geçmiş paket ve senaryoları; süreç öldürülse de diskte kalır."""
+        names = (f"video/senaryo/{x['id']}-{d}.json" for x in articles for d in oto.DILLER)
+        oto.json_yaz(self.state / 'bekleyen-yayin.json', {'deneme': 0, 'paket': articles,
+            'senaryolar': {n: (self.root / n).read_text(encoding='utf-8') for n in names if (self.root / n).exists()}})
+
+    def bekleyen_yukle(self):
+        """Yayımlanamayan paketi güncel tarih/tekrar/kaynak/senaryo doğrulamasından (hazirla) yeniden geçirir.
+
+        Geçmeyen veya deneme hakkı biten paket silinmez, kenara alınır ve tur olağan akışına döner.
+        """
+        path = self.state / 'bekleyen-yayin.json'
+        if self.deneme or not path.exists():
+            return []
+        try:
+            kayit = oku(path)
+            kayit['deneme'] += 1
+            if kayit['deneme'] > BEKLEYEN_DENEME:
+                hata('yeniden yayın denemesi hakkı doldu')
+            oto.json_yaz(path, kayit)
+            izinli = {f"video/senaryo/{x['id']}-{d}.json" for x in kayit['paket'] for d in oto.DILLER}
+            for name, text in kayit['senaryolar'].items():
+                if name in izinli:
+                    (self.root / name).parent.mkdir(parents=True, exist_ok=True)
+                    (self.root / name).write_text(text, encoding='utf-8', newline='\n')
+            approved = self.paket_kontrol(kayit['paket'])
+            if not approved:
+                hata('paket güncel doğrulamadan geçmedi (yayında ya da günlük sınır dolu)')
+        except (ValueError, KeyError, TypeError, RuntimeError) as exc:
+            path.replace(self.state / f'bekleyen-birakildi-{time.time_ns()}.json')
+            self.sonuc['bekleyen_birakildi'] = str(exc)[:600]
+            self.snapshot.koru(set())
+            return []
+        oto.json_yaz(self.state / 'onayli-paket.json', approved)
+        self.tur_onayli = approved
+        self.sonuc['bekleyenden'] = True
+        return approved
+
     def tarih_onar(self, article, candidate):
         """Modelin yazdığı haber tarihi gelecekte/48 saat dışındaysa adayın gerçek yayın gününe çeker.
 
@@ -2774,15 +2823,14 @@ class Hat:
             exclude.write_bytes(original)
         for x in articles:
             self.komut([sys.executable, 'tools/gorsel_cek.py', '--id', x['id']], 150)
-        build = self.komut([sys.executable, 'tools/sosyal_derle.py'], 240)
+        build = self.komut([sys.executable, 'tools/sosyal_derle.py'], DERLEME_SANIYE)
         if not re.search(r'\b0 uyarı', build):
             hata('derleme sıfır uyarı doğrulanamadı')
         self.oto('kontrol', timeout=120)
         self.komut([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_haber_oto.py'], 120)
         self.komut(['git', 'diff', '--check'])
         self.oto('kilit-kontrol', '--token', token)
-        changed = self.snapshot.dosyalar()
-        names = {n for n in changed.keys() | self.snapshot.files.keys() if changed.get(n) != self.snapshot.files.get(n)}
+        names = set(self.snapshot.degisenler())
         def allowed(n):
             return yayin_dosyasi_izinli(n, scenarios)
         if not names or any(not allowed(n) for n in names):
@@ -2817,7 +2865,7 @@ class Hat:
                         self.komut(['git', 'rebase', '--abort'], 30)
                         raise
                     # İki taraf birlikte yeniden doğrulanmadan yeni push yok.
-                    rebuilt = self.komut([sys.executable, 'tools/sosyal_derle.py'], 240)
+                    rebuilt = self.komut([sys.executable, 'tools/sosyal_derle.py'], DERLEME_SANIYE)
                     if not re.search(r'\b0 uyarı', rebuilt):
                         hata('rebase sonrası derleme sıfır uyarı doğrulanamadı')
                     self.oto('kontrol')
@@ -2899,9 +2947,12 @@ class Hat:
         try:
             self.hazirlik()
             self.snapshot = Anlik(self.root)
+            bekleyen = [] if self.onayli_devam else self.bekleyen_yukle()
             if self.onayli_devam:
                 approved = self.onayli_kurtar()
                 self.sonuc['kurtarildi'] = True
+            elif bekleyen:
+                approved = bekleyen
             else:
                 for name, initial in (('denetim.json', None), ('paket.json', []), ('yazilan-paket.json', []), ('onayli-paket.json', [])):
                     oto.json_yaz(self.state / name, initial)
@@ -2915,6 +2966,8 @@ class Hat:
                 # Reddedilen haberin senaryosu yayın paketine karışmasın.
                 allowed = {f"video/senaryo/{x['id']}-{d}.json" for x in approved for d in oto.DILLER}
                 self.snapshot.koru(allowed)
+                if not bekleyen:
+                    self.bekleyen_sakla(approved)
                 self.yayinla(approved, token)
             self.sonuc['onaylanan'] = [x['id'] for x in approved]
             if self.model_zincir_hatalari and not approved:
@@ -2958,6 +3011,8 @@ class Hat:
                 if self.snapshot.files.get(name) != path.read_bytes():
                     shutil.copyfile(path, self.state / path.name)
             self.snapshot.koru(set())
+        if self.committed:
+            (self.state / 'bekleyen-yayin.json').unlink(missing_ok=True)
         if not self.deneme:
             # Kalıcı aday hafızası: yayın olsun olmasın, yalnız gerçek turda yazılır.
             oto.json_yaz(self.state / 'gorulen.json', self.gorulen)
