@@ -1,0 +1,88 @@
+{
+ "id": "aniimo-24-aralik-2026-guncelleme-notlari",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Savaş sırasında aramalar artık gelmeyecek.",
+   "veri": {
+    "ust_etiket": "Aniimo",
+    "baslik": "Aniimo: Savaşta arama yok",
+    "vurgu": [
+     "arama yok"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Arama düzenlemesi",
+    "alt": "Kaçırılan aramalar MiMo'da"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Steam'deki notlara göre Aniimo güncellemesi 24 Aralık'ta planlanıyor; uygun oyunculara bakım telafisi 500 Glimmer.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "Season 2 güncellemesinden önce kayıt olanlara bakım telafisi: 500 Glimmer."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Bakım telafisi",
+    "alt": "Kayıt koşulu bulunuyor"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Yeni etkinlikler ödül sunacak. İlgili görevde 30 Aniimo yakalamak yeterli olacak, raporlama gerekmeyecek.",
+   "veri": {
+    "baslik": "Etkinlikler ve görev",
+    "maddeler": [
+     {
+      "metin": "Etkinliklere katılım: Student I"
+     },
+     {
+      "metin": "30 Aniimo yakala; raporlama gerekmiyor"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Daha az işlem",
+    "alt": "Yakalama görevi sadeleşiyor"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Hangi etkinliği deneyeceksin?",
+   "veri": {
+    "cagri": "Hangi etkinliği deneyeceksin?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Görüşünü yorumlara yaz"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

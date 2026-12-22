@@ -1,0 +1,88 @@
+{
+ "id": "aniimo-24-aralik-2026-guncelleme-notlari",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Les appels cesseront pendant les combats.",
+   "veri": {
+    "ust_etiket": "Aniimo",
+    "baslik": "Aniimo : Combats sans appels",
+    "vurgu": [
+     "sans appels"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Appels modifiés",
+    "alt": "Appels manqués conservés dans MiMo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Selon les notes d'Aniimo sur Steam, la mise à jour est prévue le 24 décembre. Les joueurs inscrits avant la mise à jour de Season 2 recevront 500 Glimmer.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "Compensation : 500 Glimmer pour les joueurs inscrits avant la mise à jour de Season 2."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Compensation",
+    "alt": "Condition d'inscription applicable"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Les nouveaux événements demanderont Student I. La quête concernée exigera de capturer 30 Aniimo, sans les signaler ensuite.",
+   "veri": {
+    "baslik": "Événements et quêtes",
+    "maddeler": [
+     {
+      "metin": "Accès aux événements : Student I"
+     },
+     {
+      "metin": "Capturer 30 Aniimo, sans les signaler"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Moins de démarches",
+    "alt": "Objectif de capture simplifié"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Quel événement allez-vous essayer ?",
+   "veri": {
+    "cagri": "Quel événement allez-vous essayer ?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Partagez votre choix en commentaire"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

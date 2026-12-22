@@ -1,5 +1,219 @@
 [
  {
+  "id": "aniimo-24-aralik-2026-guncelleme-notlari",
+  "oyun": "Aniimo",
+  "tarih": "2026-12-22",
+  "tur": "haber",
+  "platform": [
+   "Steam"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Steam",
+    "url": "https://store.steampowered.com/news/app/4126040/view/764086692771530394"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Aniimo 24 Aralık güncellemesi: Yeni etkinlikler ve NPC araması değişikliği",
+    "ozet": "Yeni etkinlikler ödül fırsatları sunarken savaş sırasında gelen aramalar kaldırılacak; kaçırılan aramalara MiMo üzerinden dönülebilecek.",
+    "metin": "Aniimo için 24 Aralık 2026 tarihinde uygulanması planlanan güncellemenin notları, 22 Aralık'ta Steam üzerinden yayımlandı. Polaris Institute, yeni etkinliklerin yanı sıra savaş sırasında gelen aramaları ve görev koşullarını değiştirecek düzenlemeleri açıkladı. Aniimo-Europe sunucusunda bakım 06:00–11:00 (UTC+0) arasında planlanıyor; bu sırada oyuna giriş yapılamayacak ve bakımın gerçek süresi ilerlemeye göre değişebilecek.\n\nGüncelleme sonrasında açılacak Guess That Aniimo ve Starfrost Invitation etkinlikleri, Student I rütbesine yükselmiş karakterlere açık olacak. Astra'daki tahmin yarışmasında doğru cevaplar ödül kazandıracak; cevabı daha erken onaylamak daha iyi ödüller sağlayacak. Starfrost Invitation ise aşamalı açılan dokuz mücadele içerecek. Common tamamlandıktan sonra Advanced denenebilecek; dokuz aşamanın tamamını Advanced seviyesinde bitirenler özel Starfrost Festival Profile ödülünü alabilecek. Season 2 güncellemesinden önce kayıt olan oyuncular için bakım telafisi 500 Glimmer olarak açıklandı.\n\nGüncelleme, savaş etkinlikleri sırasında NPC aramalarını durduracak; kaçırılan aramalar MiMo uygulamasında geçici olarak tutulup geri aranabilecek. Elite Training kapsamındaki ilgili görevde 30 Aniimo yakalamak yeterli olacak, ayrıca raporlama gerekmeyecek. Böylece oyuncular çatışma sırasında arama almayacak ve bu yakalama görevini daha az işlemle tamamlayabilecek.",
+    "etiketler": [
+     "#Aniimo",
+     "#PolarisInstitute",
+     "#Steam"
+    ]
+   },
+   "en": {
+    "baslik": "Aniimo outlines December 24 events and combat call changes",
+    "ozet": "Upcoming activities offer rewards, while combat calls will stop and missed conversations will be accessible through MiMo.",
+    "metin": "Aniimo has outlined an update planned for December 24, 2026, in notes published on Steam on December 22. Polaris Institute detailed new events alongside changes to incoming calls and quest requirements. Maintenance on Aniimo-Europe is scheduled for 06:00–11:00 (UTC+0), with login unavailable during the work; the actual maintenance duration may vary depending on progress.\n\nAfter the update, Guess That Aniimo and Starfrost Invitation will be available to characters promoted to Student I. The guessing activity in Astra rewards correct answers, with better rewards for confirming an answer sooner. Starfrost Invitation features nine stages opening gradually. Completing a stage on Common unlocks its Advanced challenge, and clearing all nine on Advanced awards an exclusive Starfrost Festival Profile. Maintenance compensation is 500 Glimmer for players who registered before the Season 2 version update.\n\nNPC calls will no longer arrive during combat activities, while missed calls will be temporarily stored in MiMo for players to return. The relevant Elite Training quest will require catching 30 Aniimo without also reporting them. These changes remove incoming calls during combat and reduce the steps needed to finish that catching objective.",
+    "etiketler": [
+     "#Aniimo",
+     "#PolarisInstitute",
+     "#Steam"
+    ]
+   },
+   "es": {
+    "baslik": "Aniimo detalla los eventos y cambios del 24 de diciembre",
+    "ozet": "Las próximas actividades ofrecerán recompensas y las llamadas dejarán de llegar durante el combate; MiMo guardará las perdidas.",
+    "metin": "Aniimo ha detallado la actualización prevista para el 24 de diciembre de 2026 mediante unas notas publicadas en Steam el 22 de diciembre. Polaris Institute presentó nuevos eventos y ajustes en las llamadas y los requisitos de misiones. El mantenimiento de Aniimo-Europe está programado de 06:00 a 11:00 (UTC+0): no se podrá iniciar sesión y la duración real podrá variar según el progreso.\n\nTras la actualización, Guess That Aniimo y Starfrost Invitation estarán disponibles para personajes que hayan ascendido a Student I. El concurso de identificación en Astra premiará las respuestas correctas, con mejores recompensas cuanto antes se confirme la respuesta. Starfrost Invitation tendrá nueve fases que abrirán gradualmente. Superar una fase en Common permitirá intentar Advanced; completar las nueve en Advanced otorgará un Starfrost Festival Profile exclusivo. La compensación será de 500 Glimmer para quienes se registraran antes de la actualización de Season 2.\n\nLas llamadas de NPC dejarán de llegar durante las actividades de combate. MiMo almacenará temporalmente las llamadas perdidas para poder devolverlas. Además, la misión correspondiente de Elite Training solo exigirá capturar 30 Aniimo, sin tener que reportarlos después. Los ajustes evitarán llamadas en pleno combate y reducirán los pasos necesarios para completar ese objetivo de captura.",
+    "etiketler": [
+     "#Aniimo",
+     "#PolarisInstitute",
+     "#Steam"
+    ]
+   },
+   "fr": {
+    "baslik": "Aniimo : événements et appels revus dans la mise à jour du 24 décembre",
+    "ozet": "Les nouvelles activités proposeront des récompenses, tandis que les appels en combat cesseront et que MiMo conservera les appels manqués.",
+    "metin": "Aniimo prépare une mise à jour pour le 24 décembre 2026, détaillée dans des notes publiées sur Steam le 22 décembre. Polaris Institute y présente de nouveaux événements et des modifications des appels et des objectifs de quête. Sur Aniimo-Europe, la maintenance est prévue de 06:00 à 11:00 (UTC+0), avec connexion impossible pendant les travaux ; sa durée réelle pourra varier selon leur progression.\n\nAprès la mise à jour, Guess That Aniimo et Starfrost Invitation seront accessibles aux personnages ayant atteint Student I. Le jeu de reconnaissance organisé à Astra récompensera les bonnes réponses, avec de meilleures récompenses lorsque la réponse est validée plus tôt. Starfrost Invitation comprendra neuf étapes ouvertes progressivement. Terminer une étape en Common donnera accès à Advanced ; réussir les neuf en Advanced permettra d'obtenir un Starfrost Festival Profile exclusif. Les joueurs inscrits avant la mise à jour de Season 2 recevront une compensation de 500 Glimmer.\n\nLes appels de NPC ne seront plus reçus pendant les activités de combat. MiMo conservera temporairement les appels manqués pour permettre de rappeler. La quête concernée d'Elite Training demandera seulement de capturer 30 Aniimo, sans devoir ensuite les signaler. Ces changements supprimeront les appels en plein combat et réduiront les démarches nécessaires pour terminer cet objectif de capture.",
+    "etiketler": [
+     "#Aniimo",
+     "#PolarisInstitute",
+     "#Steam"
+    ]
+   },
+   "de": {
+    "baslik": "Aniimo: Events und neue Anrufregeln für das Update am 24. Dezember",
+    "ozet": "Neue Aktivitäten bringen Belohnungen, Anrufe während des Kampfes entfallen und verpasste Gespräche lassen sich über MiMo nachholen.",
+    "metin": "Aniimo soll am 24. Dezember 2026 ein Update erhalten, dessen Details am 22. Dezember auf Steam veröffentlicht wurden. Polaris Institute kündigt neue Events sowie Änderungen an Anrufen und Aufgabenbedingungen an. Für Aniimo-Europe ist die Wartung von 06:00 bis 11:00 (UTC+0) geplant. Währenddessen ist keine Anmeldung möglich; die tatsächliche Dauer kann sich je nach Fortschritt der Arbeiten ändern.\n\nNach dem Update stehen Guess That Aniimo und Starfrost Invitation Charakteren offen, die Student I erreicht haben. Beim Erkennungsspiel in Astra bringen richtige Antworten Belohnungen; eine frühere Bestätigung verbessert die Ausbeute. Starfrost Invitation umfasst neun nach und nach freigeschaltete Stufen. Nach einem Abschluss auf Common kann die jeweilige Advanced-Herausforderung versucht werden. Wer sämtliche neun Stufen auf Advanced abschließt, erhält ein exklusives Starfrost Festival Profile. Als Wartungsausgleich sind 500 Glimmer für Spieler vorgesehen, die sich vor dem Versionsupdate zu Season 2 registriert haben.\n\nWährend Kampfaktivitäten werden keine NPC-Anrufe mehr eingehen. Verpasste Anrufe speichert MiMo vorübergehend, damit Spieler zurückrufen können. Für die betreffende Aufgabe in Elite Training genügt künftig das Fangen von 30 Aniimo; eine zusätzliche Meldung entfällt. Damit bleiben Kämpfe frei von eingehenden Anrufen, und dieses Fangziel lässt sich mit weniger Arbeitsschritten abschließen.",
+    "etiketler": [
+     "#Aniimo",
+     "#PolarisInstitute",
+     "#Steam"
+    ]
+   },
+   "nl": {
+    "baslik": "Aniimo: update van 24 december brengt events en aangepaste oproepen",
+    "ozet": "Nieuwe activiteiten leveren beloningen op, terwijl oproepen tijdens gevechten verdwijnen en gemiste gesprekken via MiMo terug te bellen zijn.",
+    "metin": "Aniimo krijgt volgens de planning op 24 december 2026 een update, waarvan de toelichting op 22 december op Steam verscheen. Polaris Institute beschrijft nieuwe evenementen en aanpassingen aan oproepen en missievoorwaarden. Voor Aniimo-Europe staat onderhoud gepland van 06:00 tot 11:00 (UTC+0). Tijdens het onderhoud is inloggen onmogelijk; de werkelijke duur kan veranderen afhankelijk van de voortgang van de werkzaamheden.\n\nNa de update zijn Guess That Aniimo en Starfrost Invitation toegankelijk voor personages die Student I hebben bereikt. Bij het herkenningsspel in Astra leveren juiste antwoorden beloningen op, waarbij sneller bevestigen betere beloningen geeft. Starfrost Invitation bestaat uit negen fasen die geleidelijk beschikbaar komen. Na voltooiing op Common kan dezelfde fase op Advanced worden geprobeerd. Alle negen fasen op Advanced voltooien levert een exclusief Starfrost Festival Profile op. Spelers die zich vóór de versie-update van Season 2 registreerden, krijgen 500 Glimmer als onderhoudscompensatie.\n\nTijdens gevechtsactiviteiten komen er geen NPC-oproepen meer binnen. MiMo bewaart gemiste oproepen tijdelijk, zodat spelers kunnen terugbellen. Voor de betreffende Elite Training-missie volstaat straks het vangen van 30 Aniimo; ze hoeven daarna niet meer gerapporteerd te worden. Dat voorkomt oproepen tijdens gevechten en vermindert het aantal handelingen dat nodig is om dat vangdoel af te ronden.",
+    "etiketler": [
+     "#Aniimo",
+     "#PolarisInstitute",
+     "#Steam"
+    ]
+   },
+   "zh": {
+    "baslik": "Aniimo公布12月24日更新：新增活动并调整战斗来电",
+    "ozet": "答题与挑战活动将提供奖励，战斗期间不再收到来电，错过的通话可通过MiMo回拨。",
+    "metin": "Aniimo计划于2026年12月24日更新，Polaris Institute于12月22日在Steam公布了相关说明，内容涉及活动、来电与任务条件。Aniimo-Europe预计在06:00至11:00（UTC+0）维护，期间无法登录，实际时长可能随进度变化。维护补偿为500 Glimmer，领取对象是在Season 2版本更新前注册的玩家。\n\n更新后，达到Student I的角色可参加Guess That Aniimo与Starfrost Invitation。前者在Astra举行，答对题目即可获得奖励，越早确认正确答案，奖励越好。后者将逐步开放九个关卡，每关完成Common后可挑战Advanced；全部九关均以Advanced难度完成后，可获得专属Starfrost Festival Profile。这两项活动分别提供辨认答题与队伍挑战的奖励机会。\n\n体验调整方面，战斗活动期间将不再收到NPC来电，未接来电会暂存在MiMo中，方便玩家之后回拨。Elite Training中的对应任务也将简化为累计捕捉30只Aniimo，不再要求额外报告。对玩家而言，这意味着战斗中不会再有来电，同时完成该捕捉任务所需的操作也会减少；新活动则需要先满足Student I这一参与条件。",
+    "etiketler": [
+     "#Aniimo",
+     "#PolarisInstitute",
+     "#Steam"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "aniimo-december-24-2026-update",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/4126040/view/764086692771530394",
+   "teyit_zamani": "2026-12-22T07:43:55.434633+00:00",
+   "oyuncuya_fayda": "Oyuncular bakım saatini önceden öğrenebilir; yeni etkinlik ödüllerine hazırlanırken savaş içi aramaların kaldırılması ve yakalama görevinin sadeleşmesinden yararlanabilir.",
+   "hype": 5,
+   "eklenme": "2026-12-22T10:55:46.592556+03:00"
+  }
+ },
+ {
+  "id": "demonic-mahjong-epic-games-store-ucretsiz-2026-12-21",
+  "oyun": "Demonic Mahjong",
+  "tarih": "2026-12-21",
+  "tur": "ucretsiz",
+  "platform": [
+   "Epic Games Store"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Epic Games Store",
+    "url": "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=en-US&country=TR&allowCountries=TR"
+   },
+   {
+    "ad": "Epic Games Store",
+    "url": "https://store.epicgames.com/en-US/p/demonic-mahjong-b2778d"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Demonic Mahjong, Epic Games Store'da 22 Aralık'a kadar ücretsiz",
+    "ozet": "TR bölgesindeki ücretsiz kampanya 21 Aralık'ta başladı; teklifin bitişi 22 Aralık 2026 saat 16:00 (+00:00).",
+    "metin": "Demonic Mahjong, Epic Games Store'da başlayan kampanyayla ücretsiz sunuluyor. Teklif, 21 Aralık 2026 saat 16:00'da (+00:00) başladı ve resmî mağaza verilerinde TR bölgesi için doğrulandı. Oyunu edinmek isteyen oyuncular açısından duyurunun somut karşılığı, kampanya süresince geçerli olan yüzde 100 indirimle oyuna ücretsiz ulaşma fırsatı olması.\n\nKampanyanın bitişi 22 Aralık 2026 saat 16:00 (+00:00) olarak belirtiliyor. Resmî kayıtta Demonic Mahjong adı, ücretsiz teklif durumu, indirim oranı, başlangıç ve bitiş zamanları ile oyunun mağaza bağlantısı birlikte yer alıyor. Bu bilgiler, ücretsiz sunumun hangi oyun ve hangi zaman aralığı için geçerli olduğunu açıkça gösteriyor. Teklif TR bölgesi üzerinden doğrulandığı için haberin bölgesel kapsamı da bu kayıtla sınırlı tutuluyor.\n\nOyuncular için belirleyici nokta, ücretsiz teklifin belirtilen bitiş saatine bağlı olması. Demonic Mahjong ile ilgilenenler, kampanya devam ederken verilen Epic Games Store bağlantısından oyunun teklifini inceleyebilir. Haberin sunduğu pratik bilgi, ücretsiz erişim fırsatının yanı sıra bu fırsatın ne zaman sona ereceğinin de açık olması.",
+    "etiketler": [
+     "#DemonicMahjong",
+     "#EpicGamesStore",
+     "#FreeGames"
+    ]
+   },
+   "en": {
+    "baslik": "Demonic Mahjong is free on Epic Games Store until December 22",
+    "ozet": "The free offer is confirmed for the TR region, starting December 21 and ending December 22, 2026, at 16:00 (+00:00).",
+    "metin": "Demonic Mahjong is available free through a promotion on Epic Games Store. The offer began on December 21, 2026, at 16:00 (+00:00), with official store data confirming its availability for the TR region. For players interested in the game, the concrete benefit is a 100 percent discount during the stated promotional period.\n\nThe listed end time is December 22, 2026, at 16:00 (+00:00). The official record identifies Demonic Mahjong, marks the offer as free, and provides the discount percentage alongside the opening and closing times. It also includes the game's store link, connecting the offer to its specific listing. The regional confirmation concerns TR, so the information reported here applies to that region and the promotional window specified in the record.\n\nPlayers considering the offer therefore have a clear deadline to work with. Those interested in Demonic Mahjong can use the supplied Epic Games Store listing to check the promotion while it remains active. The useful takeaway is the opportunity to obtain the game free within the confirmed window, together with an explicit closing time.",
+    "etiketler": [
+     "#DemonicMahjong",
+     "#EpicGamesStore",
+     "#FreeGames"
+    ]
+   },
+   "es": {
+    "baslik": "Demonic Mahjong gratis en Epic Games Store hasta el 22 de diciembre",
+    "ozet": "La oferta para la región TR comenzó el 21 de diciembre y termina el 22 de diciembre de 2026 a las 16:00 (+00:00).",
+    "metin": "Demonic Mahjong está disponible gratis mediante una promoción de Epic Games Store. La oferta comenzó el 21 de diciembre de 2026 a las 16:00 (+00:00), según los datos oficiales de la tienda correspondientes a la región TR. Para quienes estén interesados en el juego, la ventaja concreta es un descuento del 100 por ciento durante el periodo indicado.\n\nEl final de la promoción está fijado para el 22 de diciembre de 2026 a las 16:00 (+00:00). El registro oficial incluye el nombre Demonic Mahjong, la condición de oferta gratuita, el porcentaje de descuento y los momentos de inicio y finalización. También proporciona el enlace a la ficha del juego. La comprobación regional corresponde a TR, de modo que la información publicada se limita a ese ámbito y a las fechas recogidas en los datos.\n\nLos jugadores cuentan así con un plazo definido para consultar la oferta. Quienes quieran aprovechar la promoción pueden revisar la ficha de Demonic Mahjong en Epic Games Store mientras siga vigente. El dato práctico es la posibilidad de conseguir el juego gratis dentro del periodo confirmado, con una hora de cierre expresamente indicada.",
+    "etiketler": [
+     "#DemonicMahjong",
+     "#EpicGamesStore",
+     "#FreeGames"
+    ]
+   },
+   "fr": {
+    "baslik": "Demonic Mahjong gratuit sur Epic Games Store jusqu'au 22 décembre",
+    "ozet": "L'offre confirmée pour la région TR a commencé le 21 décembre et se termine le 22 décembre 2026 à 16:00 (+00:00).",
+    "metin": "Demonic Mahjong est proposé gratuitement dans le cadre d'une promotion sur Epic Games Store. L'offre a commencé le 21 décembre 2026 à 16:00 (+00:00), selon les données officielles de la boutique pour la région TR. Pour les joueurs intéressés, l'avantage concret est une réduction de 100 pour cent pendant la période annoncée.\n\nLa fin de cette promotion est fixée au 22 décembre 2026 à 16:00 (+00:00). Le relevé officiel associe le nom Demonic Mahjong au statut gratuit de l'offre, au pourcentage de réduction et aux horaires de début et de fin. Il fournit également le lien vers la fiche du jeu. La vérification régionale porte sur TR : les informations présentées concernent donc ce périmètre et la période inscrite dans les données de la boutique.\n\nLes joueurs disposent ainsi d'une échéance précise pour consulter la promotion. Ceux qui souhaitent profiter de cette offre peuvent examiner la fiche de Demonic Mahjong sur Epic Games Store pendant sa validité. L'information utile tient à la possibilité d'obtenir le jeu gratuitement dans la période confirmée, avec une heure de clôture clairement indiquée.",
+    "etiketler": [
+     "#DemonicMahjong",
+     "#EpicGamesStore",
+     "#FreeGames"
+    ]
+   },
+   "de": {
+    "baslik": "Demonic Mahjong bis 22. Dezember im Epic Games Store kostenlos",
+    "ozet": "Das Gratisangebot für die Region TR begann am 21. Dezember und endet am 22. Dezember 2026 um 16:00 (+00:00).",
+    "metin": "Demonic Mahjong wird im Epic Games Store im Rahmen einer Aktion kostenlos angeboten. Das Angebot begann am 21. Dezember 2026 um 16:00 (+00:00) und ist durch die offiziellen Shopdaten für die Region TR bestätigt. Für interessierte Spieler besteht der konkrete Vorteil darin, das Spiel während des angegebenen Aktionszeitraums mit einem Rabatt von 100 Prozent zu erhalten.\n\nAls Ende nennt der offizielle Datensatz den 22. Dezember 2026 um 16:00 (+00:00). Er führt den Namen Demonic Mahjong, den kostenlosen Angebotsstatus, den Rabatt sowie Beginn und Ende der Aktion gemeinsam auf. Außerdem enthält er den Link zum betreffenden Storeeintrag. Damit sind sowohl das angebotene Spiel als auch das gültige Zeitfenster eindeutig zugeordnet. Die regionale Bestätigung bezieht sich auf TR; entsprechend beschränkt sich diese Meldung auf den dort dokumentierten Umfang.\n\nSpieler haben damit einen klaren Termin, an dem das kostenlose Angebot ausläuft. Wer sich für Demonic Mahjong interessiert, kann den verlinkten Eintrag im Epic Games Store während der laufenden Aktion prüfen. Entscheidend sind die kostenlose Verfügbarkeit innerhalb des bestätigten Zeitraums und die ausdrücklich angegebene Uhrzeit für dessen Ende.",
+    "etiketler": [
+     "#DemonicMahjong",
+     "#EpicGamesStore",
+     "#FreeGames"
+    ]
+   },
+   "nl": {
+    "baslik": "Demonic Mahjong tot 22 december gratis bij Epic Games Store",
+    "ozet": "De gratis aanbieding voor regio TR begon op 21 december en eindigt op 22 december 2026 om 16:00 (+00:00).",
+    "metin": "Demonic Mahjong is gratis verkrijgbaar via een actie bij Epic Games Store. De aanbieding begon op 21 december 2026 om 16:00 (+00:00), zoals bevestigd in de officiële winkelgegevens voor regio TR. Voor spelers die belangstelling hebben voor de game is het concrete voordeel een korting van 100 procent gedurende de vermelde actieperiode.\n\nHet vastgelegde eindmoment is 22 december 2026 om 16:00 (+00:00). De officiële gegevens vermelden Demonic Mahjong samen met de gratis status, het kortingspercentage en de begin- en eindtijd van de aanbieding. Ook de link naar de winkelpagina van de game is opgenomen. Daardoor is duidelijk op welke titel en welke periode de actie betrekking heeft. De regionale bevestiging betreft TR, zodat deze berichtgeving beperkt blijft tot het aanbod dat voor die regio is vastgelegd.\n\nSpelers weten hiermee tot wanneer zij de gratis aanbieding kunnen bekijken. Wie interesse heeft in Demonic Mahjong kan tijdens de actie de gekoppelde pagina bij Epic Games Store raadplegen. De praktische informatie bestaat uit de mogelijkheid om de game binnen het bevestigde tijdvak gratis te verkrijgen, met een duidelijk vermeld sluitingsmoment.",
+    "etiketler": [
+     "#DemonicMahjong",
+     "#EpicGamesStore",
+     "#FreeGames"
+    ]
+   },
+   "zh": {
+    "baslik": "Demonic Mahjong限时免费，12月22日结束",
+    "ozet": "Epic Games Store的TR地区优惠已开始，结束时间为2026年12月22日16:00（+00:00）。",
+    "metin": "Demonic Mahjong已在Epic Games Store开启限时免费活动，开始时间为2026年12月21日16:00（+00:00）。官方商店数据确认了TR地区的优惠，折扣幅度为100%。对关注这款游戏的玩家来说，此次消息的直接意义是在已公布的活动时间内可以免费获取游戏，参与时需要留意对应地区和优惠期限。\n\n活动结束时间为2026年12月22日16:00（+00:00）。官方记录同时列出了游戏名称、免费状态、折扣比例、开始时间、结束时间以及对应的商店页面链接，因此能够明确判断优惠涉及哪款游戏，以及适用的时间范围。本次确认所依据的是TR地区记录，报道中的地区范围也以这份记录为准，玩家查看优惠时可以对照这些已确认信息。\n\n对有意获取Demonic Mahjong的玩家而言，最需要注意的是优惠存在明确的结束时刻。活动仍在进行时，可以通过提供的Epic Games Store游戏页面查看对应优惠，并结合公布的截止时间安排是否参与。此次可供玩家参考的核心信息，是已确认的限时免费机会及其具体期限，获取计划应围绕这段有效时间作出。",
+    "etiketler": [
+     "#DemonicMahjong",
+     "#EpicGamesStore",
+     "#FreeGames"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "demonic-mahjong-epic-games-store-ucretsiz-2026-12-21",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=en-US&country=TR&allowCountries=TR",
+   "teyit_zamani": "2026-12-22T07:43:55.434633+00:00",
+   "oyuncuya_fayda": "TR bölgesindeki oyuncular, Demonic Mahjong için ücretsiz teklifin kapsamını ve kesin bitiş zamanını öğrenebilir.",
+   "hype": 3,
+   "resmi_veri": {
+    "api_url": "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=en-US&country=TR&allowCountries=TR",
+    "alinma_zamani": "2026-12-22T07:43:55.434633+00:00",
+    "oyun": "Demonic Mahjong",
+    "baslangic": "2026-12-21T16:00:00+00:00",
+    "bitis": "2026-12-22T16:00:00+00:00",
+    "magaza_url": "https://store.epicgames.com/en-US/p/demonic-mahjong-b2778d",
+    "ulke": "TR",
+    "ucretsiz": true,
+    "indirim_yuzdesi": 100,
+    "aciklama": "Demonic Mahjong"
+   },
+   "senaryo_atlanan": {
+    "tr": "Düzeltme hakkı kalmadı: sahneler[0].alt_kart: nesne olmalı; sahneler[1].alt_kart: nesne olmalı; sahneler[2].alt_kart: nesne olmalı; sahneler[3].alt_kart: nesne olmalı",
+    "en": "Düzeltme hakkı kalmadı: sahneler[0].alt_kart: nesne olmalı; sahneler[1].alt_kart: nesne olmalı; sahneler[2].alt_kart: nesne olmalı; sahneler[3].alt_kart: nesne olmalı",
+    "fr": "Düzeltme hakkı kalmadı: sahneler[0].alt_kart: nesne olmalı; sahneler[1].alt_kart: nesne olmalı; sahneler[2].alt_kart: nesne olmalı; sahneler[3].alt_kart: nesne olmalı",
+    "es": "Düzeltme hakkı kalmadı: sahneler[0].alt_kart: nesne olmalı; sahneler[1].alt_kart: nesne olmalı; sahneler[2].alt_kart: nesne olmalı; sahneler[3].alt_kart: nesne olmalı"
+   },
+   "eklenme": "2026-12-22T10:55:46.592556+03:00"
+  }
+ },
+ {
   "id": "pragmata-cupnoodles-pack-ucretsiz-dlc-2026-12-22",
   "oyun": "PRAGMATA",
   "tarih": "2026-12-22",

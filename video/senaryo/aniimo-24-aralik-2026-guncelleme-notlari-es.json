@@ -1,0 +1,88 @@
+{
+ "id": "aniimo-24-aralik-2026-guncelleme-notlari",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "No llegarán llamadas durante el combate.",
+   "veri": {
+    "ust_etiket": "Aniimo",
+    "baslik": "Aniimo: Combate sin llamadas",
+    "vurgu": [
+     "sin llamadas"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Cambios en las llamadas",
+    "alt": "MiMo guardará las llamadas perdidas"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Las notas de Aniimo en Steam prevén la actualización para el 24 de diciembre. La compensación será de 500 Glimmer para quienes se registraran antes de Season 2.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "Compensación: 500 Glimmer para quienes se registraran antes de la actualización de Season 2."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Compensación",
+    "alt": "Con condición de registro"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Los nuevos eventos exigirán Student I. La misión correspondiente pedirá capturar 30 Aniimo, sin reportarlos después.",
+   "veri": {
+    "baslik": "Eventos y misiones",
+    "maddeler": [
+     {
+      "metin": "Acceso a eventos: Student I"
+     },
+     {
+      "metin": "Captura 30 Aniimo; no hace falta reportarlos"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Menos pasos",
+    "alt": "Objetivo de captura simplificado"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Qué evento probarás?",
+   "veri": {
+    "cagri": "¿Qué evento probarás?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Comparte tu elección en comentarios"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

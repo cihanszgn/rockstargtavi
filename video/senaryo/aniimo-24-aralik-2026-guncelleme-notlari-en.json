@@ -1,0 +1,88 @@
+{
+ "id": "aniimo-24-aralik-2026-guncelleme-notlari",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Incoming calls will stop during combat.",
+   "veri": {
+    "ust_etiket": "Aniimo",
+    "baslik": "Aniimo: No combat calls",
+    "vurgu": [
+     "No combat calls"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Call changes",
+    "alt": "Missed calls stored in MiMo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Aniimo's Steam notes schedule the update for December 24. Maintenance compensation is 500 Glimmer for players registered before the Season 2 version update.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "Maintenance compensation: 500 Glimmer for players registered before the Season 2 version update."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Maintenance compensation",
+    "alt": "Registration condition applies"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "New events offer rewards to characters at Student I. The relevant catching quest will require 30 Aniimo, without reporting them.",
+   "veri": {
+    "baslik": "Events and quests",
+    "maddeler": [
+     {
+      "metin": "Event access requires Student I"
+     },
+     {
+      "metin": "Catch 30 Aniimo; no reporting required"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Fewer quest steps",
+    "alt": "Catching objective simplified"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which event will you try?",
+   "veri": {
+    "cagri": "Which event will you try?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Share your choice in the comments"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

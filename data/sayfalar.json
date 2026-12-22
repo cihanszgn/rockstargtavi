@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"5db48aa5024d",
+"899e9e55c4a6",
 "2026-12-22"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"8a2c8636fd3f",
+"52edcee00cd6",
 "2026-12-22"
 ],
 "de/spiele/apex-legends.html": [
@@ -323,6 +323,10 @@
 "33a2574f2080",
 "2026-12-20"
 ],
+"de/thema/aniimo.html": [
+"ea0b9e32620d",
+"2026-12-22"
+],
 "de/thema/anticheat.html": [
 "ff5e16d1c7be",
 "2026-12-04"
@@ -357,6 +361,10 @@
 ],
 "de/thema/epicgames.html": [
 "3fdfc5592a3f",
+"2026-12-22"
+],
+"de/thema/epicgamesstore.html": [
+"451b4209a6a6",
 "2026-12-22"
 ],
 "de/thema/finalfantasyxiv.html": [
@@ -452,7 +460,7 @@
 "2026-12-15"
 ],
 "de/thema/steam.html": [
-"648742839d6a",
+"1bbb93909e0f",
 "2026-12-22"
 ],
 "de/thema/steamawards.html": [
@@ -484,7 +492,7 @@
 "2026-12-22"
 ],
 "de/thema/tur-haber.html": [
-"30267387a72f",
+"b99161b02428",
 "2026-12-22"
 ],
 "de/thema/tur-indirim.html": [
@@ -492,7 +500,7 @@
 "2026-12-21"
 ],
 "de/thema/tur-ucretsiz.html": [
-"fed30aa01936",
+"bba72571baf2",
 "2026-12-22"
 ],
 "de/thema/unruledgames.html": [
@@ -568,7 +576,7 @@
 "2026-12-22"
 ],
 "en/game-news.html": [
-"a4fe96d96463",
+"3bca4a4c659b",
 "2026-12-22"
 ],
 "en/game/apex-legends.html": [
@@ -844,7 +852,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"8af6c0831df0",
+"f20eb8933512",
 "2026-12-22"
 ],
 "en/languages.html": [
@@ -874,6 +882,10 @@
 "en/tag/aion2.html": [
 "0257503a498e",
 "2026-12-20"
+],
+"en/tag/aniimo.html": [
+"f549aa9d54a0",
+"2026-12-22"
 ],
 "en/tag/anticheat.html": [
 "ad23f916d254",
@@ -909,6 +921,10 @@
 ],
 "en/tag/epicgames.html": [
 "d49b6d5ee9cb",
+"2026-12-22"
+],
+"en/tag/epicgamesstore.html": [
+"a88ecff3c54e",
 "2026-12-22"
 ],
 "en/tag/finalfantasyxiv.html": [
@@ -1004,7 +1020,7 @@
 "2026-12-15"
 ],
 "en/tag/steam.html": [
-"1fe4f71c852c",
+"b90bd0ec27d7",
 "2026-12-22"
 ],
 "en/tag/steamawards.html": [
@@ -1036,7 +1052,7 @@
 "2026-12-22"
 ],
 "en/tag/tur-haber.html": [
-"c1236f71af8e",
+"daff1a9b1aa8",
 "2026-12-22"
 ],
 "en/tag/tur-indirim.html": [
@@ -1044,7 +1060,7 @@
 "2026-12-21"
 ],
 "en/tag/tur-ucretsiz.html": [
-"fa110fde29ab",
+"74d8d6133a25",
 "2026-12-22"
 ],
 "en/tag/unruledgames.html": [
@@ -1184,7 +1200,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"c08976a9460a",
+"abd4b537f14d",
 "2026-12-22"
 ],
 "es/juego/apex-legends.html": [
@@ -1392,7 +1408,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"202d071b922f",
+"f0f012964ef3",
 "2026-12-22"
 ],
 "es/ofertas.html": [
@@ -1414,6 +1430,10 @@
 "es/tema/aion2.html": [
 "8344822def55",
 "2026-12-20"
+],
+"es/tema/aniimo.html": [
+"0af8448da5da",
+"2026-12-22"
 ],
 "es/tema/anticheat.html": [
 "1c20659f58aa",
@@ -1449,6 +1469,10 @@
 ],
 "es/tema/epicgames.html": [
 "31cf2afddd31",
+"2026-12-22"
+],
+"es/tema/epicgamesstore.html": [
+"46b3abaf0320",
 "2026-12-22"
 ],
 "es/tema/finalfantasyxiv.html": [
@@ -1544,7 +1568,7 @@
 "2026-12-15"
 ],
 "es/tema/steam.html": [
-"661fa280972a",
+"cb46996292b0",
 "2026-12-22"
 ],
 "es/tema/steamawards.html": [
@@ -1576,7 +1600,7 @@
 "2026-12-22"
 ],
 "es/tema/tur-haber.html": [
-"e41db2ffd82c",
+"c3039588a31b",
 "2026-12-22"
 ],
 "es/tema/tur-indirim.html": [
@@ -1584,7 +1608,7 @@
 "2026-12-21"
 ],
 "es/tema/tur-ucretsiz.html": [
-"afba8f98886f",
+"8685c897b69e",
 "2026-12-22"
 ],
 "es/tema/unruledgames.html": [
@@ -1639,6 +1663,10 @@
 "1eade64bb3bb",
 "2026-12-20"
 ],
+"etiket/aniimo.html": [
+"9655fc85a17a",
+"2026-12-22"
+],
 "etiket/anticheat.html": [
 "fdad009741e7",
 "2026-12-04"
@@ -1673,6 +1701,10 @@
 ],
 "etiket/epicgames.html": [
 "e821b62c3a5c",
+"2026-12-22"
+],
+"etiket/epicgamesstore.html": [
+"0422ebd2f613",
 "2026-12-22"
 ],
 "etiket/finalfantasyxiv.html": [
@@ -1768,7 +1800,7 @@
 "2026-12-15"
 ],
 "etiket/steam.html": [
-"843c129b1955",
+"f30aedcbf759",
 "2026-12-22"
 ],
 "etiket/steamawards.html": [
@@ -1800,7 +1832,7 @@
 "2026-12-22"
 ],
 "etiket/tur-haber.html": [
-"9b29bcde22b2",
+"5768be1e3e91",
 "2026-12-22"
 ],
 "etiket/tur-indirim.html": [
@@ -1808,7 +1840,7 @@
 "2026-12-21"
 ],
 "etiket/tur-ucretsiz.html": [
-"2b5f0b80ee58",
+"94f374f8a7fc",
 "2026-12-22"
 ],
 "etiket/unruledgames.html": [
@@ -1864,7 +1896,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"7e921deb60e7",
+"135592daabac",
 "2026-12-22"
 ],
 "fr/calendrier-sorties.html": [
@@ -1952,7 +1984,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"c0993aee48ae",
+"8b976df32fc7",
 "2026-12-22"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2179,6 +2211,10 @@
 "b7ecb8968c1e",
 "2026-12-20"
 ],
+"fr/sujet/aniimo.html": [
+"53bbef02a930",
+"2026-12-22"
+],
 "fr/sujet/anticheat.html": [
 "8ff61eb08011",
 "2026-12-04"
@@ -2213,6 +2249,10 @@
 ],
 "fr/sujet/epicgames.html": [
 "8f32e15ca47c",
+"2026-12-22"
+],
+"fr/sujet/epicgamesstore.html": [
+"ebe455072937",
 "2026-12-22"
 ],
 "fr/sujet/finalfantasyxiv.html": [
@@ -2308,7 +2348,7 @@
 "2026-12-15"
 ],
 "fr/sujet/steam.html": [
-"1d14d64d2bda",
+"e92bf7ae435f",
 "2026-12-22"
 ],
 "fr/sujet/steamawards.html": [
@@ -2340,7 +2380,7 @@
 "2026-12-22"
 ],
 "fr/sujet/tur-haber.html": [
-"cbad8bdc6c1b",
+"3aa0e8708bd2",
 "2026-12-22"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -2348,7 +2388,7 @@
 "2026-12-21"
 ],
 "fr/sujet/tur-ucretsiz.html": [
-"0d4d7333599a",
+"416efb805cd7",
 "2026-12-22"
 ],
 "fr/sujet/unruledgames.html": [
@@ -2436,7 +2476,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"b05a4dadd9f2",
+"78f4d471f24f",
 "2026-12-22"
 ],
 "indirimler.html": [
@@ -2456,7 +2496,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"35e6fcdf0203",
+"71502014ce00",
 "2026-12-22"
 ],
 "nl/games/apex-legends.html": [
@@ -2736,7 +2776,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"02ce88220630",
+"9440d89487df",
 "2026-12-22"
 ],
 "nl/nieuws.html": [
@@ -2746,6 +2786,10 @@
 "nl/onderwerp/aion2.html": [
 "58afcd07f454",
 "2026-12-20"
+],
+"nl/onderwerp/aniimo.html": [
+"a5579d8de9b4",
+"2026-12-22"
 ],
 "nl/onderwerp/anticheat.html": [
 "b6e782132bdb",
@@ -2781,6 +2825,10 @@
 ],
 "nl/onderwerp/epicgames.html": [
 "01ba097407eb",
+"2026-12-22"
+],
+"nl/onderwerp/epicgamesstore.html": [
+"47a5ee725626",
 "2026-12-22"
 ],
 "nl/onderwerp/finalfantasyxiv.html": [
@@ -2876,7 +2924,7 @@
 "2026-12-15"
 ],
 "nl/onderwerp/steam.html": [
-"0c54b066e768",
+"ee0845320ff5",
 "2026-12-22"
 ],
 "nl/onderwerp/steamawards.html": [
@@ -2908,7 +2956,7 @@
 "2026-12-22"
 ],
 "nl/onderwerp/tur-haber.html": [
-"b6240eb36ff0",
+"512658189cd9",
 "2026-12-22"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -2916,7 +2964,7 @@
 "2026-12-21"
 ],
 "nl/onderwerp/tur-ucretsiz.html": [
-"1b338c09f6a2",
+"0ef8ccd59e06",
 "2026-12-22"
 ],
 "nl/onderwerp/unruledgames.html": [
@@ -2988,7 +3036,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"95c436009589",
+"e5319598b8c3",
 "2026-12-22"
 ],
 "oyun/apex-legends.html": [
@@ -3371,6 +3419,10 @@
 "0632c4474578",
 "2026-12-20"
 ],
+"zh/huati/aniimo.html": [
+"b7ffa833a2c6",
+"2026-12-22"
+],
 "zh/huati/anticheat.html": [
 "cf5246eaf73c",
 "2026-12-04"
@@ -3405,6 +3457,10 @@
 ],
 "zh/huati/epicgames.html": [
 "40c92fb3b629",
+"2026-12-22"
+],
+"zh/huati/epicgamesstore.html": [
+"eced8e5555b9",
 "2026-12-22"
 ],
 "zh/huati/finalfantasyxiv.html": [
@@ -3500,7 +3556,7 @@
 "2026-12-15"
 ],
 "zh/huati/steam.html": [
-"5e46d547785b",
+"654a44be5386",
 "2026-12-22"
 ],
 "zh/huati/steamawards.html": [
@@ -3532,7 +3588,7 @@
 "2026-12-22"
 ],
 "zh/huati/tur-haber.html": [
-"74bf8488cc07",
+"5356e947fb42",
 "2026-12-22"
 ],
 "zh/huati/tur-indirim.html": [
@@ -3540,7 +3596,7 @@
 "2026-12-21"
 ],
 "zh/huati/tur-ucretsiz.html": [
-"27e76a3a9168",
+"b2d96b0432a0",
 "2026-12-22"
 ],
 "zh/huati/unruledgames.html": [
@@ -3592,7 +3648,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"03f3aa0cf1e1",
+"a73dff362a51",
 "2026-12-22"
 ],
 "zh/laiyuan.html": [
@@ -3616,7 +3672,7 @@
 "2026-12-21"
 ],
 "zh/youxi-xinwen.html": [
-"f2862e309f48",
+"731f6f974289",
 "2026-12-22"
 ],
 "zh/youxi/apex-legends.html": [
