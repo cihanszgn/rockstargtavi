@@ -1,5 +1,216 @@
 [
  {
+  "id": "gta-6-xbox-erisim-kesintisi-2026-12-22",
+  "oyun": "GTA 6",
+  "tarih": "2026-12-22",
+  "tur": "haber",
+  "platform": [
+   "XBOX Series X|S"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "3DJuegos",
+    "url": "https://www.3djuegos.com/xbox-series-xs/noticias/dejadme-jugar-a-gta-6-favor-servicios-xbox-han-caido-medio-mundo-juegos-online-han-salido-mal-parados"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "İddia: GTA 6 erişimi 22 Aralık'taki XBOX kesintisinden etkileniyor",
+    "ozet": "3DJuegos, oturum ve lisans kontrollerindeki sorunların tek oyunculu oyunları da etkilediğini; çözüm saatinin açıklanmadığını aktarıyor.",
+    "metin": "GTA 6 erişiminin, 22 Aralık öğle saatlerinde yaşandığı bildirilen XBOX hizmet kesintisinden etkilendiği iddia ediliyor. 3DJuegos'un aynı gün yayımladığı habere dayanan bu aktarım bağımsız olarak doğrulanmış değil; burada doğrudan okunmuş resmî teyit bulunmuyor. Yayın, XBOX Series X|S kullanıcılarının oturum açarken veya oyun başlatırken sorunlarla karşılaştığını bildiriyor.\n\n3DJuegos'a göre sorun, yalnızca yeni oturum açmaya çalışanları kapsamıyor; oyun oynayan kullanıcıların bağlantılarının kesildiği ve oyundan çıkmalarının istendiği de aktarılıyor. Haberde, sürekli internet bağlantısı gerektirmeyen GTA 6 gibi tek oyunculu deneyimlere erişimin de lisans geçerliliği kontrolleri nedeniyle engellenebildiği öne sürülüyor. Yayın, Microsoft'un ekibinin sorunu araştırdığını ve hizmetleri normale döndürmeye çalıştığını açıkladığını belirtiyor; ancak kesintinin nedeni veya giderilmesi için tahmini saat paylaşılmadığını da ekliyor.\n\nOyuncular açısından haberdeki somut seçenek, konsolu çevrimdışı kullanmayı denemek. 3DJuegos'un GamesRadar+ üzerinden aktardığı yöntemde ayarlardan Genel, ağ ayarları ve bağlantıyı kesme seçeneği izleniyor. Dijital oyunlar için konsolun önceden ana XBOX olarak ayarlanmış olması gerektiği belirtiliyor; dolayısıyla bu öneri her kullanıcı için erişim garantisi sunmuyor.",
+    "etiketler": [
+     "#GTA6",
+     "#Microsoft",
+     "#XBOX",
+     "#Gaming"
+    ]
+   },
+   "en": {
+    "baslik": "Claim: GTA 6 access affected by December 22 XBOX outage",
+    "ozet": "3DJuegos reports sign-in and licence checks affecting single-player access, with no estimated time for service restoration.",
+    "metin": "GTA 6 access is reportedly being affected by an XBOX service outage on December 22. The account comes from a 3DJuegos report published that day and remains independently unverified here, without directly reviewed official confirmation. The publication describes XBOX Series X|S players having trouble signing in or starting their games around midday.\n\nAccording to 3DJuegos, the reported disruption extends beyond attempts to sign in: people already playing are also being disconnected and asked to leave their games. The article claims licence validity checks can prevent access to single-player experiences such as GTA 6, despite those games not requiring a permanent internet connection. It attributes a statement to Microsoft saying its team is investigating and working to restore normal service, but reports no explanation of the cause or estimated resolution time.\n\nFor affected players, the report offers a conditional option: trying the console offline. Citing GamesRadar+, 3DJuegos describes opening settings, choosing General, entering network settings and selecting the option to disconnect. Digital games reportedly require the console to have been designated as the home XBOX beforehand, so the suggestion does not guarantee access for everyone.",
+    "etiketler": [
+     "#GTA6",
+     "#Microsoft",
+     "#XBOX",
+     "#Gaming"
+    ]
+   },
+   "es": {
+    "baslik": "Rumor: GTA 6, afectado por una caída de XBOX el 22 de diciembre",
+    "ozet": "3DJuegos atribuye los problemas de acceso a los servicios de XBOX y recoge una opción sin conexión sujeta a una condición previa.",
+    "metin": "GTA 6 estaría sufriendo problemas de acceso por una caída de los servicios de XBOX este 22 de diciembre. Así lo recoge 3DJuegos en una noticia publicada durante la jornada. La información no está verificada aquí de forma independiente ni cuenta con confirmación oficial consultada directamente; el medio describe dificultades para iniciar sesión y abrir juegos en XBOX Series X|S.\n\nSegún 3DJuegos, la incidencia no afectaría únicamente a quienes intentan identificarse: también habría jugadores desconectados durante sus partidas y obligados a abandonarlas. El artículo sostiene que las comprobaciones de vigencia de las licencias pueden impedir entrar en experiencias individuales como GTA 6, aunque no necesiten conexión permanente. Además, atribuye a Microsoft un mensaje sobre la investigación del problema y el trabajo para recuperar la normalidad, sin una causa detallada ni una hora estimada de resolución.\n\nPara los afectados, la noticia plantea probar el modo sin conexión. Citando a GamesRadar+, 3DJuegos indica que se puede entrar en ajustes, General y configuración de red para desconectar la consola. En juegos digitales, añade una condición: haberla establecido previamente como XBOX principal. La alternativa, por tanto, no asegura el acceso a todos los usuarios.",
+    "etiketler": [
+     "#GTA6",
+     "#Microsoft",
+     "#XBOX",
+     "#Gaming"
+    ]
+   },
+   "fr": {
+    "baslik": "Rumeur : GTA 6 touché par une panne XBOX le 22 décembre",
+    "ozet": "3DJuegos rapporte des difficultés de connexion et de contrôle des licences, avec une solution hors ligne soumise à une condition.",
+    "metin": "GTA 6 serait touché par des difficultés d'accès liées à une panne des services XBOX le 22 décembre. L'information provient d'un article de 3DJuegos publié ce jour-là. Elle n'est pas vérifiée ici de manière indépendante et aucune confirmation officielle n'a été consultée directement ; le média évoque des problèmes de connexion et de lancement sur XBOX Series X|S.\n\nD'après 3DJuegos, les difficultés concerneraient aussi les personnes déjà en train de jouer, qui seraient déconnectées puis invitées à quitter leur partie. Le média affirme que les contrôles de validité des licences peuvent bloquer des expériences solo comme GTA 6, même sans connexion permanente obligatoire. Il attribue également à Microsoft un message indiquant que son équipe enquête et travaille au rétablissement des services, sans explication précise de l'origine du problème ni estimation de sa résolution.\n\nPour les joueurs concernés, l'article propose d'essayer de passer hors ligne. En citant GamesRadar+, 3DJuegos décrit un passage par les paramètres, Général, puis les paramètres réseau pour déconnecter la console. L'accès aux jeux numériques nécessiterait toutefois de l'avoir préalablement définie comme XBOX principale ; cette possibilité ne garantit donc pas un accès pour tous.",
+    "etiketler": [
+     "#GTA6",
+     "#Microsoft",
+     "#XBOX",
+     "#Gaming"
+    ]
+   },
+   "de": {
+    "baslik": "Gerücht: GTA 6 von XBOX-Ausfall am 22. Dezember betroffen",
+    "ozet": "3DJuegos berichtet über Probleme bei Anmeldung und Lizenzprüfungen; eine Offline-Option setzt eine zuvor eingerichtete Heimkonsole voraus.",
+    "metin": "GTA 6 soll am 22. Dezember durch einen Ausfall der XBOX-Dienste schwerer zugänglich sein. Das berichtet 3DJuegos in einem an diesem Tag veröffentlichten Artikel. Die Angaben sind hier nicht unabhängig überprüft; eine direkt eingesehene offizielle Bestätigung liegt nicht vor. Laut dem Bericht haben Spieler auf XBOX Series X|S Schwierigkeiten bei der Anmeldung und beim Starten ihrer Spiele.\n\nNach Darstellung von 3DJuegos betrifft die Störung auch bereits laufende Sitzungen: Spieler würden getrennt und zum Verlassen ihres Spiels aufgefordert. Prüfungen der Lizenzgültigkeit sollen zudem den Zugriff auf Einzelspieler-Erlebnisse wie GTA 6 verhindern können, obwohl diese keine dauerhafte Internetverbindung benötigen. Der Artikel schreibt Microsoft die Aussage zu, dass ein Team den Vorfall untersucht und an der Wiederherstellung arbeitet. Eine genaue Ursache oder ein voraussichtlicher Zeitpunkt für die Behebung werde jedoch nicht genannt.\n\nAls mögliche Hilfe beschreibt der Bericht das Spielen ohne Netzwerkverbindung. Unter Berufung auf GamesRadar+ nennt 3DJuegos den Weg über Einstellungen, Allgemein und Netzwerkeinstellungen zur Option zum Trennen der Verbindung. Bei digitalen Spielen müsse die Konsole zuvor als eigene Heim-XBOX eingerichtet worden sein. Deshalb bietet dieser Vorschlag keine Zugangsgarantie für sämtliche betroffenen Spieler.",
+    "etiketler": [
+     "#GTA6",
+     "#Microsoft",
+     "#XBOX",
+     "#Gaming"
+    ]
+   },
+   "nl": {
+    "baslik": "Gerucht: GTA 6 geraakt door XBOX-storing op 22 december",
+    "ozet": "3DJuegos meldt problemen met aanmelden en licentiecontroles; de genoemde offline-optie vereist een eerder ingestelde thuisconsole.",
+    "metin": "GTA 6 zou op 22 december moeilijker toegankelijk zijn door een storing bij de diensten van XBOX. Dat meldt 3DJuegos in een artikel dat dezelfde dag verscheen. De informatie is hier niet onafhankelijk gecontroleerd en een rechtstreeks geraadpleegde officiële bevestiging ontbreekt. Volgens de publicatie ervaren spelers op XBOX Series X|S problemen met aanmelden en het starten van hun spellen.\n\nVolgens 3DJuegos zouden ook spelers met een lopende sessie worden getroffen: hun verbinding wordt verbroken en zij krijgen het verzoek hun spel te verlaten. Controles op de geldigheid van licenties zouden bovendien toegang tot singleplayerervaringen zoals GTA 6 kunnen verhinderen, terwijl die geen permanente internetverbinding vereisen. Het artikel schrijft Microsoft een bericht toe waarin het bedrijf zegt onderzoek te doen en aan herstel te werken. Een concrete oorzaak of verwachte hersteltijd wordt daarbij niet genoemd.\n\nVoor getroffen spelers noemt het bericht een voorwaardelijke mogelijkheid: de console offline gebruiken. Onder verwijzing naar GamesRadar+ beschrijft 3DJuegos de route via instellingen, Algemeen en netwerkinstellingen naar de optie om de verbinding te verbreken. Voor digitale spellen moet de console vooraf als thuis-XBOX zijn ingesteld. De suggestie biedt daardoor niet iedere gebruiker gegarandeerd toegang.",
+    "etiketler": [
+     "#GTA6",
+     "#Microsoft",
+     "#XBOX",
+     "#Gaming"
+    ]
+   },
+   "zh": {
+    "baslik": "传闻：GTA 6访问受12月22日XBOX服务故障影响",
+    "ozet": "3DJuegos称登录与许可证检查可能妨碍单人游戏访问，报道提出的离线方式需要事先设置主机。",
+    "metin": "据3DJuegos在12月22日发布的报道，GTA 6的访问可能受到当天中午XBOX服务故障影响。这一说法尚未在此获得独立核实，也没有直接查阅的官方确认。该媒体称，XBOX Series X|S玩家遇到登录困难，部分游戏也无法正常启动，问题涉及多个市场。\n\n3DJuegos称，影响并不限于准备登录的人，已经开始游戏的玩家也可能被断开连接并被要求退出。报道还称，许可证有效性检查可能阻碍GTA 6这类无需持续联网的单人游戏。该媒体转述Microsoft的回应，称团队正在调查并努力恢复服务，但没有说明故障原因，也没有提供预计恢复时间。\n\n对于受影响的玩家，报道提出尝试离线使用主机，并援引GamesRadar+介绍操作路径：进入设置、常规和网络设置，再选择断开连接。不过，数字游戏需要主机事先被设为主要XBOX才能离线使用。因此，这只是报道提供的附带条件的尝试方向，不能视为适用于所有玩家的访问保证。",
+    "etiketler": [
+     "#GTA6",
+     "#Microsoft",
+     "#XBOX",
+     "#Gaming"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "gta-6-xbox-hizmet-kesintisi-2026-12-22",
+   "teyit_turu": "tek_kaynak",
+   "resmi_url": "",
+   "teyit_zamani": "2026-12-22T13:10:04.918300+00:00",
+   "oyuncuya_fayda": "Bildirilen erişim sorununu ve dijital oyunlarda çevrimdışı kullanım için gereken önceden ana konsol ayarını, doğrulanmamış aktarım olarak açıklar.",
+   "hype": 7,
+   "dogrulanmamis": true,
+   "tek_kaynak": {
+    "ad": "3DJuegos",
+    "url": "https://www.3djuegos.com/xbox-series-xs/noticias/dejadme-jugar-a-gta-6-favor-servicios-xbox-han-caido-medio-mundo-juegos-online-han-salido-mal-parados",
+    "iddia": "22 Aralık'taki XBOX hizmet kesintisi, oturum ve lisans kontrolleri nedeniyle GTA 6 erişimini de etkiliyor.",
+    "aktaran": "3DJuegos"
+   },
+   "eklenme": "2026-12-22T16:16:15.984505+03:00"
+  }
+ },
+ {
+  "id": "crusader-kings-3-elder-kings-2-mod-uyumluluk-iddiasi-2026-12-22",
+  "oyun": "Crusader Kings 3",
+  "tarih": "2026-12-22",
+  "tur": "haber",
+  "platform": [],
+  "kaynaklar": [
+   {
+    "ad": "IGN",
+    "url": "https://www.ign.com/articles/crusader-kings-3-overhaul-devs-no-ai"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "İddia: Crusader Kings 3 modunda destek Silk and Silver ile sınırlanacak",
+    "ozet": "IGN’e göre Elder Kings 2 gelecekteki sürümlere uyarlanmayacak; A Game of Thrones ve Thedas at War ise uyumluluk çalışmalarını sürdürecek.",
+    "metin": "Crusader Kings 3 için geliştirilen Elder Kings 2 modunun gelecekteki oyun sürümlerine uyarlanmayacağı iddia ediliyor. IGN’in 22 Aralık tarihli haberinde aktarılan bu plan bağımsız olarak doğrulanmış değil ve resmî teyidi bulunmuyor. Yayın, kararı mod ekibinin Paradox’un üretken yapay zekâ kullanımına karşı aldığı tutuma dayandırıyor.\n\nIGN’in aktardığı açıklamaya göre Elder Kings 2, çalışmaların büyük bölümü önceden tamamlandığı için Silk and Silver ile uyumlu hâle getirilecek. Ekip, gelecek aylardaki bazı yamalar ve hata düzeltmeleri dışında sonraki oyun sürümleri veya indirilebilir içerikler için uyumluluk çalışması planlamıyor. A Game of Thrones ekibi ise modda yapay zekâ kullanmama politikasını koruyarak son iki indirilebilir içerikle ilgili çalışmalarını bitirdikten sonra olağan uyumluluk güncellemelerine devam etmeyi planlıyor.\n\nAynı habere göre Thedas at War da gelecekteki güncellemelerle uyumluluğu sürdürmeyi, mümkün olduğunda indirilebilir içeriklerdeki malzemeleri insan üretimi çalışmalarla değiştirmeyi hedefliyor. Bu planlar gerçekleşirse oyuncular açısından belirleyici fark, kullandıkları modun yeni sürümlere uyarlanıp uyarlanmayacağı olacak; IGN’in aktardığı üç ekibin destek yaklaşımı aynı değil.",
+    "etiketler": [
+     "#CrusaderKings3",
+     "#Paradox",
+     "#Mods"
+    ]
+   },
+   "en": {
+    "baslik": "Claim: Crusader Kings 3 mod Elder Kings 2 to end support after Silk and Silver",
+    "ozet": "IGN reports that Elder Kings 2 will stop adapting to future releases, while A Game of Thrones and Thedas at War plan continued compatibility.",
+    "metin": "Crusader Kings 3 overhaul Elder Kings 2 reportedly will not receive compatibility updates for future game releases. IGN reported the plan on December 22, but it remains independently unverified and lacks official confirmation. The publication attributes the decision to the mod team's opposition to Paradox's use of generative AI.\n\nAccording to the statement reproduced by IGN, Elder Kings 2 will support Silk and Silver because most of that compatibility work was already complete. Beyond some patches and bug fixes in the coming months, the team reportedly has no plans to adapt the mod to subsequent game versions or downloadable content. A Game of Thrones instead plans to maintain its policy against using AI and resume normal compatibility work after finishing support for the last two downloadable expansions.\n\nIGN also reports that Thedas at War intends to keep supporting future updates while replacing downloadable content material with human-made work wherever possible. If these plans hold, the practical distinction for players will be whether their chosen overhaul follows new game versions. The three teams described by IGN are reportedly taking different approaches to ongoing compatibility.",
+    "etiketler": [
+     "#CrusaderKings3",
+     "#Paradox",
+     "#Mods"
+    ]
+   },
+   "es": {
+    "baslik": "Rumor: un mod de Crusader Kings 3 limitará su soporte a Silk and Silver",
+    "ozet": "Según IGN, Elder Kings 2 dejaría de adaptarse a futuras versiones, mientras A Game of Thrones y Thedas at War mantendrían la compatibilidad.",
+    "metin": "Elder Kings 2, una modificación de Crusader Kings 3, dejaría de recibir adaptaciones para futuras versiones del juego. IGN publicó esta información el 22 de diciembre, pero el plan no está verificado de forma independiente ni cuenta con confirmación oficial. El medio atribuye la decisión al rechazo del equipo al uso de inteligencia artificial generativa por parte de Paradox.\n\nSegún el comunicado recogido por IGN, Elder Kings 2 será compatible con Silk and Silver porque la mayor parte del trabajo ya estaba terminada. Salvo algunos parches y correcciones durante los próximos meses, el equipo no tendría previsto adaptar el mod a versiones o contenidos descargables posteriores. A Game of Thrones mantendría su política de no utilizar inteligencia artificial y continuaría las adaptaciones habituales tras completar la compatibilidad con los dos últimos contenidos descargables.\n\nIGN también señala que Thedas at War pretende mantener la compatibilidad con futuras actualizaciones y sustituir material de los contenidos descargables por trabajo humano siempre que sea posible. Si estos planes se cumplen, la diferencia para los jugadores estará en qué modificaciones acompañan a las nuevas versiones: los tres equipos descritos por el medio no seguirían la misma estrategia de soporte.",
+    "etiketler": [
+     "#CrusaderKings3",
+     "#Paradox",
+     "#Mods"
+    ]
+   },
+   "fr": {
+    "baslik": "Rumeur : un mod de Crusader Kings 3 limiterait son suivi à Silk and Silver",
+    "ozet": "Selon IGN, Elder Kings 2 ne suivrait plus les prochaines versions, contrairement aux projets annoncés pour A Game of Thrones et Thedas at War.",
+    "metin": "Elder Kings 2, une refonte de Crusader Kings 3, ne serait plus adapté aux prochaines versions du jeu. IGN a rapporté ce projet le 22 décembre, mais il reste sans vérification indépendante ni confirmation officielle. Le média attribue cette décision à l'opposition de l'équipe à l'utilisation de l'intelligence artificielle générative chez Paradox.\n\nD'après le communiqué reproduit par IGN, Elder Kings 2 sera compatible avec Silk and Silver, car l'essentiel du travail était déjà terminé. À l'exception de quelques correctifs dans les prochains mois, l'équipe ne prévoirait aucune adaptation aux versions ou contenus téléchargeables suivants. A Game of Thrones conserverait sa politique excluant l'intelligence artificielle et poursuivrait les adaptations habituelles après avoir achevé la compatibilité avec les deux derniers contenus téléchargeables.\n\nIGN indique également que Thedas at War entend rester compatible avec les futures mises à jour et remplacer, lorsque cela sera possible, des éléments des contenus téléchargeables par du travail humain. Si ces projets se concrétisent, les joueurs devront distinguer les refontes qui suivront les nouvelles versions de celles dont le suivi sera limité : les trois équipes citées n'adopteraient pas la même stratégie.",
+    "etiketler": [
+     "#CrusaderKings3",
+     "#Paradox",
+     "#Mods"
+    ]
+   },
+   "de": {
+    "baslik": "Gerücht: Crusader Kings 3-Mod begrenzt Unterstützung auf Silk and Silver",
+    "ozet": "Laut IGN soll Elder Kings 2 künftige Versionen nicht mehr unterstützen, während A Game of Thrones und Thedas at War Anpassungen fortsetzen wollen.",
+    "metin": "Die Mod Elder Kings 2 für Crusader Kings 3 soll künftig keine Anpassungen an weitere Spielversionen mehr erhalten. IGN berichtete am 22. Dezember über diesen Plan, der bislang weder unabhängig verifiziert noch offiziell bestätigt ist. Das Magazin führt die Entscheidung auf die Ablehnung generativer künstlicher Intelligenz bei Paradox durch das Modteam zurück.\n\nLaut der von IGN wiedergegebenen Erklärung wird Elder Kings 2 noch an Silk and Silver angepasst, weil der Großteil dieser Arbeit bereits abgeschlossen war. Abgesehen von einigen Patches und Fehlerkorrekturen in den kommenden Monaten seien keine Anpassungen an spätere Spielversionen oder herunterladbare Inhalte geplant. A Game of Thrones wolle dagegen weiterhin ohne künstliche Intelligenz arbeiten und die üblichen Kompatibilitätsanpassungen fortsetzen, sobald die Arbeiten an den letzten beiden herunterladbaren Erweiterungen beendet sind.\n\nThedas at War möchte laut IGN ebenfalls zukünftige Aktualisierungen unterstützen und Inhalte der Erweiterungen nach Möglichkeit durch menschliche Arbeit ersetzen. Sollten diese Pläne umgesetzt werden, unterscheiden sich die Folgen für Spieler je nach verwendeter Mod: Die drei genannten Teams verfolgen laut IGN unterschiedliche Ansätze bei der Anpassung an neue Spielversionen.",
+    "etiketler": [
+     "#CrusaderKings3",
+     "#Paradox",
+     "#Mods"
+    ]
+   },
+   "nl": {
+    "baslik": "Gerucht: Crusader Kings 3-mod beperkt ondersteuning tot Silk and Silver",
+    "ozet": "Volgens IGN stopt Elder Kings 2 met aanpassingen voor toekomstige versies, terwijl A Game of Thrones en Thedas at War daarmee willen doorgaan.",
+    "metin": "Elder Kings 2, een omvangrijke mod voor Crusader Kings 3, zou niet meer worden aangepast aan toekomstige spelversies. IGN meldde dit op 22 december, maar het plan is niet onafhankelijk geverifieerd en heeft geen officiële bevestiging. De publicatie schrijft de beslissing toe aan het verzet van het modteam tegen het gebruik van generatieve kunstmatige intelligentie bij Paradox.\n\nVolgens de verklaring die IGN aanhaalt, krijgt Elder Kings 2 nog ondersteuning voor Silk and Silver, omdat het grootste deel van dat werk al klaar was. Afgezien van enkele patches en foutoplossingen in de komende maanden zou het team geen aanpassingen voor latere spelversies of downloadbare uitbreidingen plannen. A Game of Thrones wil zijn beleid zonder kunstmatige intelligentie behouden en de gebruikelijke aanpassingen hervatten zodra de laatste twee downloadbare uitbreidingen worden ondersteund.\n\nThedas at War wil volgens IGN eveneens toekomstige updates blijven ondersteunen en waar mogelijk materiaal uit downloadbare uitbreidingen vervangen door menselijk werk. Als deze plannen doorgaan, verschilt het gevolg voor spelers per gekozen mod: de drie genoemde teams zouden niet op dezelfde manier blijven aansluiten bij nieuwe versies van het spel.",
+    "etiketler": [
+     "#CrusaderKings3",
+     "#Paradox",
+     "#Mods"
+    ]
+   },
+   "zh": {
+    "baslik": "传闻：Crusader Kings 3模组仅适配至Silk and Silver",
+    "ozet": "据IGN报道，Elder Kings 2拟停止适配后续版本，另外两个大型模组则计划继续维护兼容性。",
+    "metin": "据IGN于12月22日报道，Crusader Kings 3的大型模组Elder Kings 2据称不再适配游戏后续版本。这一计划尚未得到独立核实，也没有官方确认。报道将该决定归因于模组团队反对Paradox使用生成式人工智能，并指出相关团队对后续兼容性维护采取了不同立场。\n\n按照IGN转述的声明，Elder Kings 2仍会适配Silk and Silver，因为大部分相关工作此前已经完成。除未来几个月的一些补丁及错误修复外，团队据称不打算继续适配之后的游戏版本或下载内容。A Game of Thrones则计划坚持不在模组制作中使用人工智能，待最近两个下载内容的适配完成后，继续通常的兼容性维护。\n\nIGN还称，Thedas at War计划继续兼容未来更新，并在可能的情况下，用人工制作的内容替换下载内容中的相关素材。如果这些计划落实，玩家使用不同模组时，能否跟随后续游戏版本更新将有所区别。据IGN报道，这三个团队的后续维护计划并不相同。",
+    "etiketler": [
+     "#CrusaderKings3",
+     "#Paradox",
+     "#Mods"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "crusader-kings-3-elder-kings-2-ai-protest-compatibility",
+   "teyit_turu": "tek_kaynak",
+   "resmi_url": "",
+   "teyit_zamani": "2026-12-22T13:10:04.918300+00:00",
+   "dogrulanmamis": true,
+   "tek_kaynak": {
+    "ad": "IGN",
+    "url": "https://www.ign.com/articles/crusader-kings-3-overhaul-devs-no-ai",
+    "iddia": "Elder Kings 2 ekibi Silk and Silver sonrasındaki oyun sürümlerine uyarlama planlamazken A Game of Thrones ve Thedas at War ekipleri uyumluluk çalışmalarını sürdürmeyi planlıyor.",
+    "aktaran": "Elder Kings 2, A Game of Thrones ve Thedas at War ekiplerinin IGN tarafından aktarılan açıklamaları"
+   },
+   "oyuncuya_fayda": "Mod kullanan oyuncuların gelecekteki oyun sürümlerine geçmeden önce ekiplerin farklı uyumluluk planlarını değerlendirmesine yardımcı olur.",
+   "hype": 3,
+   "eklenme": "2026-12-22T16:16:15.984505+03:00"
+  }
+ },
+ {
   "id": "fortnite-ocak-yapay-zeka-egitim-kisitlamasi-2026-12-22",
   "oyun": "Fortnite",
   "tarih": "2026-12-22",

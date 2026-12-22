@@ -1,0 +1,88 @@
+{
+ "id": "gta-6-xbox-erisim-kesintisi-2026-12-22",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "El acceso a juegos estaría fallando.",
+   "veri": {
+    "ust_etiket": "GTA 6",
+    "baslik": "Rumor: Problemas de acceso",
+    "vurgu": [
+     "acceso"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GTA 6",
+    "alt": "Servicios de XBOX"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos atribuye problemas en juegos individuales a las comprobaciones de licencias. La información no está verificada aquí de forma independiente ni tiene confirmación oficial consultada directamente.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Las comprobaciones de licencias afectarían también a juegos individuales."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Una fuente",
+    "alt": "Sin verificación independiente"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "La opción sin conexión exige haber establecido previamente la consola como XBOX principal para los juegos digitales.",
+   "veri": {
+    "baslik": "Opción recogida",
+    "maddeler": [
+     {
+      "metin": "Probar sin conexión"
+     },
+     {
+      "metin": "XBOX principal configurada previamente"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Con una condición",
+    "alt": "El acceso no está garantizado"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Prefieres jugar sin conexión?",
+   "veri": {
+    "cagri": "¿Prefieres jugar sin conexión?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Comparte tu opinión"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

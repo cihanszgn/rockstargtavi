@@ -1,0 +1,88 @@
+{
+ "id": "gta-6-xbox-erisim-kesintisi-2026-12-22",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Oyun erişiminin kesintiden etkilendiği iddia ediliyor.",
+   "veri": {
+    "ust_etiket": "GTA 6",
+    "baslik": "İddia: Erişim sorunu",
+    "vurgu": [
+     "Erişim"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GTA 6",
+    "alt": "XBOX hizmetleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos, lisans kontrollerinin tek oyunculu oyunları da etkilediğini aktarıyor. Doğrudan resmî teyit bulunmuyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Lisans kontrolleri tek oyunculu oyunlara erişimi de etkileyebilir."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Tek kaynak",
+    "alt": "Bağımsız doğrulama yok"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Çevrimdışı kullanım öneriliyor; dijital oyunlar için önceden ana XBOX ayarı gerekiyor.",
+   "veri": {
+    "baslik": "Aktarılan seçenek",
+    "maddeler": [
+     {
+      "metin": "Çevrimdışı kullanım"
+     },
+     {
+      "metin": "Önceden ana XBOX ayarı"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Koşullu seçenek",
+    "alt": "Erişim garantisi yok"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Çevrimdışı oynamayı tercih eder misin?",
+   "veri": {
+    "cagri": "Çevrimdışı oynamayı tercih eder misin?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Görüşünü yorumda paylaş"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

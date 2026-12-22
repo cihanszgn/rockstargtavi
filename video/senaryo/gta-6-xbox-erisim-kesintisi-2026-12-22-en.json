@@ -1,0 +1,88 @@
+{
+ "id": "gta-6-xbox-erisim-kesintisi-2026-12-22",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Game access is reportedly being disrupted.",
+   "veri": {
+    "ust_etiket": "GTA 6",
+    "baslik": "Claim: Access disrupted",
+    "vurgu": [
+     "Access"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GTA 6",
+    "alt": "XBOX services"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos says licence checks can affect single-player games too. This report has not been independently verified here, without directly reviewed official confirmation.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Licence checks can also affect access to single-player games."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Single source",
+    "alt": "Not independently verified"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The suggested offline option requires digital players to have set their console as their home XBOX beforehand.",
+   "veri": {
+    "baslik": "Reported option",
+    "maddeler": [
+     {
+      "metin": "Try playing offline"
+     },
+     {
+      "metin": "Home XBOX must already be set"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Conditional option",
+    "alt": "Access is not guaranteed"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Do you prefer playing offline?",
+   "veri": {
+    "cagri": "Do you prefer playing offline?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Share your view in the comments"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
