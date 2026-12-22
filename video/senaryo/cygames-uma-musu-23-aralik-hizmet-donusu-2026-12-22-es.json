@@ -1,0 +1,92 @@
+{
+ "id": "cygames-uma-musu-23-aralik-hizmet-donusu-2026-12-22",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "5.000 gemas y el regreso del servicio estarían cerca. GAME Watch adelantó el plan de Cygames para Uma Musume Pretty Derby.",
+   "veri": {
+    "ust_etiket": "RUMOR • GAME WATCH",
+    "baslik": "Uma Musume Pretty Derby volvería el 23 dic",
+    "vurgu": [
+     "volvería",
+     "23 dic"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "RUMOR DE REAPERTURA",
+    "alt": "Android, iOS y PC"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Tras el mantenimiento de emergencia del 7 de diciembre, Cygames migraría sus servidores a AWS. Al volver, habría que descargar hasta 2GB de datos y la conexión podría saturarse.",
+   "veri": {
+    "baslik": "Detalles reportados",
+    "maddeler": [
+     {
+      "metin": "Migración a AWS tras el 7 de diciembre"
+     },
+     {
+      "metin": "5.000 gemas previstas como disculpa"
+     },
+     {
+      "metin": "Posible descarga de hasta 2GB de datos"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PUNTOS CLAVE",
+    "alt": "Sin confirmación oficial directa"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Según GAME Watch, el servicio reabriría el 23 de diciembre hacia las 11:00.",
+   "veri": {
+    "etiket": "REAPERTURA PREVISTA",
+    "tarih": "23 de diciembre",
+    "not": "Hacia las 11:00 (GAME Watch)"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "23 DE DICIEMBRE",
+    "alt": "Hacia las 11:00"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Te parecen suficientes 5.000 gemas?",
+   "veri": {
+    "cagri": "Más detalles en Control A Game",
+    "alt": "¿Te parecen suficientes 5.000 gemas?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Lee la noticia completa"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

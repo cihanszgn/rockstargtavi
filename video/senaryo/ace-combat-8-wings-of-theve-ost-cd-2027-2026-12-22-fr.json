@@ -1,0 +1,108 @@
+{
+ "id": "ace-combat-8-wings-of-theve-ost-cd-2027-2026-12-22",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Plus de 100 pistes arrivent en coffret 6 CD. La bande originale d'ACE COMBAT 8: WINGS OF THEVE sort en 2027.",
+   "veri": {
+    "ust_etiket": "ANNONCE OFFICIELLE",
+    "baslik": "ACE COMBAT 8 : COFFRET 6 CD",
+    "vurgu": [
+     "COFFRET",
+     "6 CD"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "ÉDITION PHYSIQUE CD",
+    "alt": "Sortie programmée en 2027"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Bandai Namco Entertainment Inc. réunit arrangements orchestraux, chœurs, musique folk et rock. Le coffret inclut un étui à trois côtés, un Digipak en trois volets et un livret des compositeurs.",
+   "veri": {
+    "baslik": "CONTENU DU COFFRET",
+    "maddeler": [
+     {
+      "metin": "Orchestre, chœurs, folk et rock"
+     },
+     {
+      "metin": "Étui trois côtés et Digipak"
+     },
+     {
+      "metin": "Livret rédigé par les compositeurs"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DÉTAILS DU COFFRET",
+    "alt": "Variété musicale inédite dans la série"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Les précommandes sont ouvertes pour les États-Unis et l'Union européenne, selon chaque pays et revendeur.",
+   "veri": {
+    "baslik": "CHIFFRES CLÉS",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [
+     {
+      "deger": "100+",
+      "etiket": "PISTES"
+     },
+     {
+      "deger": "6 CD",
+      "etiket": "COFFRET"
+     },
+     {
+      "deger": "2027",
+      "etiket": "SORTIE"
+     }
+    ],
+    "not": "Précommandes US et EU"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PRÉCOMMANDES",
+    "alt": "Disponibilité variable par revendeur"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Achètes-tu encore des bandes originales en CD physique ?",
+   "veri": {
+    "cagri": "TOUS LES DÉTAILS",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actualités jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

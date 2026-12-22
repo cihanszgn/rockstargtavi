@@ -1,0 +1,108 @@
+{
+ "id": "ace-combat-8-wings-of-theve-ost-cd-2027-2026-12-22",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "100'den fazla oyun müziği 6 CD'de toplanıyor. ACE COMBAT 8: WINGS OF THEVE müzik seti 2027'de çıkıyor.",
+   "veri": {
+    "ust_etiket": "RESMİ DUYURU",
+    "baslik": "ACE COMBAT 8: 6 CD'LİK SOUNDTRACK",
+    "vurgu": [
+     "6 CD'LİK",
+     "SOUNDTRACK"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "FİZİKSEL MÜZİK SETİ",
+    "alt": "2027'de çıkacak 6 CD'lik paket"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Bandai Namco Entertainment Inc. setinde orkestra, koro, halk müziği ve rock türleri yer alıyor. Kutuda Digipak ve besteci kitapçığı da var.",
+   "veri": {
+    "baslik": "KUTU VE MÜZİK İÇERİĞİ",
+    "maddeler": [
+     {
+      "metin": "Orkestra, koro, halk müziği ve rock"
+     },
+     {
+      "metin": "Üç tarafı kapalı kutu ve Digipak"
+     },
+     {
+      "metin": "Besteci notlarını içeren kitapçık"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "KOLEKSİYON DETAYLARI",
+    "alt": "Serinin en geniş tür çeşitliliği"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "US ve EU bölgelerinde ön sipariş açıldı.",
+   "veri": {
+    "baslik": "SET ÖZETİ",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [
+     {
+      "deger": "100+",
+      "etiket": "PARÇA"
+     },
+     {
+      "deger": "6 CD",
+      "etiket": "FİZİKSEL SET"
+     },
+     {
+      "deger": "2027",
+      "etiket": "PLANLANAN ÇIKIŞ"
+     }
+    ],
+    "not": "Ön sipariş US ve EU bölgelerinde"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "ÖN SİPARİŞ BÖLGELERİ",
+    "alt": "Stok ülkeye ve satıcıya göre değişir"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Oyun müziklerini fiziksel CD olarak koleksiyonuna ekler misin?",
+   "veri": {
+    "cagri": "TÜM DETAYLAR SİTEMİZDE",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Güncel oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

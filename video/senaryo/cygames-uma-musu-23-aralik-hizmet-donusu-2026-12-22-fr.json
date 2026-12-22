@@ -1,0 +1,92 @@
+{
+ "id": "cygames-uma-musu-23-aralik-hizmet-donusu-2026-12-22",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "5 000 gemmes et un retour seraient prévus. GAME Watch rapporte le plan de Cygames pour Uma Musume Pretty Derby.",
+   "veri": {
+    "ust_etiket": "RUMEUR • GAME WATCH",
+    "baslik": "Uma Musume Pretty Derby reviendrait le 23 déc",
+    "vurgu": [
+     "reviendrait",
+     "23 déc"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "RUMEUR DE REPRISE",
+    "alt": "Android, iOS et PC"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Après la maintenance d'urgence du 7 décembre, Cygames migrerait vers AWS. À la reprise, jusqu'à 2GB de données seraient à retélécharger, avec un risque d'affluence sur les serveurs.",
+   "veri": {
+    "baslik": "Détails rapportés",
+    "maddeler": [
+     {
+      "metin": "Migration AWS après le 7 décembre"
+     },
+     {
+      "metin": "5 000 gemmes prévues en excuse"
+     },
+     {
+      "metin": "Jusqu'à 2GB de données à retélécharger"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "POINTS CLÉS",
+    "alt": "Sans confirmation officielle"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Selon GAME Watch, la reprise serait visée le 23 décembre vers 11:00.",
+   "veri": {
+    "etiket": "REPRISE VISÉE",
+    "tarih": "23 décembre",
+    "not": "Vers 11:00 (GAME Watch)"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "23 DÉCEMBRE",
+    "alt": "Vers 11:00"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. 5 000 gemmes suffisent-elles comme compensation ?",
+   "veri": {
+    "cagri": "Tout est sur Control A Game",
+    "alt": "5 000 gemmes suffisent-elles ?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Lire l'article complet"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

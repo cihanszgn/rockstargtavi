@@ -1,0 +1,92 @@
+{
+ "id": "cygames-uma-musu-23-aralik-hizmet-donusu-2026-12-22",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "5,000 in-game gems and a service return are reportedly coming. GAME Watch shared Cygames' plan for Uma Musume Pretty Derby.",
+   "veri": {
+    "ust_etiket": "RUMOR • GAME WATCH",
+    "baslik": "Uma Musume Pretty Derby Could Resume Dec 23",
+    "vurgu": [
+     "Resume",
+     "Dec 23"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SERVICE RETURN RUMOR",
+    "alt": "Android, iOS and PC"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "After emergency maintenance began on December 7, Cygames is reportedly moving servers to AWS. Players could need to re-download up to 2GB of data, and heavy traffic could slow connections.",
+   "veri": {
+    "baslik": "Reported Details",
+    "maddeler": [
+     {
+      "metin": "AWS server migration after December 7"
+     },
+     {
+      "metin": "5,000 in-game gems planned as apology"
+     },
+     {
+      "metin": "Up to 2GB re-download could be required"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "KEY POINTS",
+    "alt": "No direct official confirmation"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "According to GAME Watch, the target reopening is December 23 around 11:00.",
+   "veri": {
+    "etiket": "TARGET REOPENING",
+    "tarih": "December 23",
+    "not": "Around 11:00 (GAME Watch)"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "DECEMBER 23",
+    "alt": "Around 11:00 target"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Are 5,000 in-game gems enough compensation?",
+   "veri": {
+    "cagri": "Full details on Control A Game",
+    "alt": "Are 5,000 in-game gems enough?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Read the full story"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

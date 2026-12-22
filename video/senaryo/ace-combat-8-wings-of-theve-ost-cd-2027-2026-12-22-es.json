@@ -1,0 +1,108 @@
+{
+ "id": "ace-combat-8-wings-of-theve-ost-cd-2027-2026-12-22",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Más de 100 pistas llegarán en 6 CD físicos. La banda sonora de ACE COMBAT 8: WINGS OF THEVE saldrá en 2027.",
+   "veri": {
+    "ust_etiket": "ANUNCIO OFICIAL",
+    "baslik": "ACE COMBAT 8: BANDA SONORA 6 CD",
+    "vurgu": [
+     "BANDA SONORA",
+     "6 CD"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "EDICIÓN FÍSICA EN CD",
+    "alt": "Lanzamiento previsto para 2027"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Bandai Namco Entertainment Inc. reúne arreglos orquestales, coros, música folk y rock. El paquete incluye caja de tres lados, Digipak desplegable y un libreto con notas de los compositores.",
+   "veri": {
+    "baslik": "CONTENIDO DEL SET",
+    "maddeler": [
+     {
+      "metin": "Orquesta, coros, folk y rock"
+     },
+     {
+      "metin": "Caja de tres lados y Digipak"
+     },
+     {
+      "metin": "Libreto con notas de compositores"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DETALLES DEL COFRE",
+    "alt": "Mayor variedad de géneros de la saga"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Las reservas ya están abiertas para las regiones US y EU, según cada país y distribuidor.",
+   "veri": {
+    "baslik": "DATOS CLAVE",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [
+     {
+      "deger": "100+",
+      "etiket": "PISTAS"
+     },
+     {
+      "deger": "6 CD",
+      "etiket": "SET FÍSICO"
+     },
+     {
+      "deger": "2027",
+      "etiket": "ESTRENO"
+     }
+    ],
+    "not": "Reservas para US y EU"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "RESERVAS ABIERTAS",
+    "alt": "Disponibilidad sujeta a cada tienda"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Te comprarías esta edición física en CD?",
+   "veri": {
+    "cagri": "TODOS LOS DETALLES",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias de videojuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

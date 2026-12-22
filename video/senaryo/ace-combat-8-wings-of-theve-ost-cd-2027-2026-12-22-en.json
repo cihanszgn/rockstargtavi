@@ -1,0 +1,108 @@
+{
+ "id": "ace-combat-8-wings-of-theve-ost-cd-2027-2026-12-22",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Over 100 game tracks are coming in a 6-CD box. ACE COMBAT 8: WINGS OF THEVE gets a physical soundtrack in 2027.",
+   "veri": {
+    "ust_etiket": "OFFICIAL NEWS",
+    "baslik": "ACE COMBAT 8: 6-CD SOUNDTRACK",
+    "vurgu": [
+     "6-CD",
+     "SOUNDTRACK"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PHYSICAL CD RELEASE",
+    "alt": "Scheduled for launch in 2027"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Bandai Namco Entertainment Inc. blends orchestral arrangements, soaring choruses, folk music, and rock. The box includes a three-sided slipcase, tri-fold Digipak, and a booklet with composer liner notes.",
+   "veri": {
+    "baslik": "WHAT IS INSIDE",
+    "maddeler": [
+     {
+      "metin": "Orchestral, chorus, folk, and rock"
+     },
+     {
+      "metin": "Three-sided slipcase and Digipak"
+     },
+     {
+      "metin": "Booklet with composer liner notes"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "BOX SET DETAILS",
+    "alt": "Widest genre variety in series history"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Pre-orders are already listed for US regions and EU regions, though availability varies by country and retailer.",
+   "veri": {
+    "baslik": "KEY NUMBERS",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [
+     {
+      "deger": "100+",
+      "etiket": "TRACKS"
+     },
+     {
+      "deger": "6 CD",
+      "etiket": "PHYSICAL SET"
+     },
+     {
+      "deger": "2027",
+      "etiket": "RELEASE WINDOW"
+     }
+    ],
+    "not": "Pre-orders listed for US and EU regions"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PRE-ORDER REGIONS",
+    "alt": "Details may vary by retailer"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Would you add a physical game soundtrack to your shelf?",
+   "veri": {
+    "cagri": "FULL STORY ON OUR SITE",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Daily gaming news"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

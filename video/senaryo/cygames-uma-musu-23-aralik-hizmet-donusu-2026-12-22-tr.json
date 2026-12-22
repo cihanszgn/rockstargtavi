@@ -1,0 +1,92 @@
+{
+ "id": "cygames-uma-musu-23-aralik-hizmet-donusu-2026-12-22",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "5.000 oyun içi mücevher ve dönüş tarihi konuşuluyor. GAME Watch, Uma Musume Pretty Derby için 23 Aralık'ı aktardı.",
+   "veri": {
+    "ust_etiket": "İDDİA • GAME WATCH",
+    "baslik": "Uma Musume Pretty Derby 23 Aralık'ta Dönebilir",
+    "vurgu": [
+     "23 Aralık'ta",
+     "Dönebilir"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "HİZMET DÖNÜŞÜ İDDİASI",
+    "alt": "Android, iOS ve PC"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "7 Aralık'taki acil bakım sonrası AWS geçişi sürüyor. Açılışta 2GB'a kadar yeniden indirme gerekebilir ve bağlantı zorlaşabilir.",
+   "veri": {
+    "baslik": "Aktarılan Ayrıntılar",
+    "maddeler": [
+     {
+      "metin": "7 Aralık sonrası AWS sunucu geçişi"
+     },
+     {
+      "metin": "5.000 oyun içi mücevher telafisi planı"
+     },
+     {
+      "metin": "En fazla yaklaşık 2GB yeniden indirme"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ÖNE ÇIKANLAR",
+    "alt": "Resmî teyit henüz yok"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "GAME Watch'a göre hedef saat 11:00 civarı.",
+   "veri": {
+    "etiket": "PLANLANAN DÖNÜŞ",
+    "tarih": "23 Aralık",
+    "not": "Saat 11:00 civarı (GAME Watch)"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "23 ARALIK",
+    "alt": "Saat 11:00 civarı"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. 5.000 oyun içi mücevher telafisi sizce yeterli mi?",
+   "veri": {
+    "cagri": "Detaylar Control A Game'de",
+    "alt": "5.000 mücevher telafisi yeterli mi?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Haberin tamamı sitemizde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
