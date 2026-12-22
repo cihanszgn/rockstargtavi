@@ -1,0 +1,91 @@
+{
+ "id": "pragmata-cupnoodles-pack-ucretsiz-dlc-2026-12-22",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "New outfits are now free. PRAGMATA just got its CUPNOODLES pack.",
+   "veri": {
+    "ust_etiket": "PRAGMATA",
+    "baslik": "New outfits for free",
+    "vurgu": [
+     "free"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Free DLC",
+    "alt": "CUPNOODLES PACK DLC"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The extra outfits are inspired by CUPNOODLES and CUPNOODLES SEAFOOD, and you can wear them during gameplay.",
+   "veri": {
+    "baslik": "What's in the pack?",
+    "maddeler": [
+     {
+      "metin": "Outfit inspired by CUPNOODLES"
+     },
+     {
+      "metin": "Outfit inspired by CUPNOODLES SEAFOOD"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Extra outfits",
+    "alt": "CUPNOODLES collaboration"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "According to the Steam announcement, the game is also on sale right now. The text gives no discount rate or end date.",
+   "veri": {
+    "baslik": "The game is on sale",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [],
+    "not": "No discount rate or end date given"
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Steam announcement",
+    "alt": "PRAGMATA is currently on sale"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Would you wear these outfits?",
+   "veri": {
+    "cagri": "Would you wear these outfits?",
+    "alt": "Full story on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Read the full story"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

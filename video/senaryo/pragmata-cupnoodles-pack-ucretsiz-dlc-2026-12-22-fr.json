@@ -1,0 +1,91 @@
+{
+ "id": "pragmata-cupnoodles-pack-ucretsiz-dlc-2026-12-22",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "De nouvelles tenues sont gratuites. PRAGMATA reçoit son pack CUPNOODLES.",
+   "veri": {
+    "ust_etiket": "PRAGMATA",
+    "baslik": "Des tenues gratuites",
+    "vurgu": [
+     "gratuites"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "DLC gratuit",
+    "alt": "CUPNOODLES PACK DLC"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Les tenues supplémentaires s'inspirent de CUPNOODLES et de CUPNOODLES SEAFOOD, et vous pouvez les porter en jeu.",
+   "veri": {
+    "baslik": "Que contient le pack ?",
+    "maddeler": [
+     {
+      "metin": "Tenue inspirée de CUPNOODLES"
+     },
+     {
+      "metin": "Tenue inspirée de CUPNOODLES SEAFOOD"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Tenues en plus",
+    "alt": "Collaboration CUPNOODLES"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Selon l'annonce Steam, le jeu est aussi en promotion en ce moment. Le texte ne précise ni la remise ni la date de fin.",
+   "veri": {
+    "baslik": "Le jeu en promotion",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [],
+    "not": "Remise et date de fin non précisées"
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Annonce Steam",
+    "alt": "PRAGMATA est en promotion"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Porteriez-vous ces tenues ?",
+   "veri": {
+    "cagri": "Porteriez-vous ces tenues ?",
+    "alt": "Tout est sur Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "L'article complet sur le site"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"84cb42b9d834",
+"5db48aa5024d",
 "2026-12-22"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"1cc939d4835c",
+"8a2c8636fd3f",
 "2026-12-22"
 ],
 "de/spiele/apex-legends.html": [
@@ -452,7 +452,7 @@
 "2026-12-15"
 ],
 "de/thema/steam.html": [
-"f16f6bf717b1",
+"648742839d6a",
 "2026-12-22"
 ],
 "de/thema/steamawards.html": [
@@ -492,8 +492,8 @@
 "2026-12-21"
 ],
 "de/thema/tur-ucretsiz.html": [
-"d23b03bc5553",
-"2026-12-21"
+"fed30aa01936",
+"2026-12-22"
 ],
 "de/thema/unruledgames.html": [
 "60f6ecea1198",
@@ -568,7 +568,7 @@
 "2026-12-22"
 ],
 "en/game-news.html": [
-"58723d2f2e05",
+"a4fe96d96463",
 "2026-12-22"
 ],
 "en/game/apex-legends.html": [
@@ -844,7 +844,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"90e32e49df5c",
+"8af6c0831df0",
 "2026-12-22"
 ],
 "en/languages.html": [
@@ -1004,7 +1004,7 @@
 "2026-12-15"
 ],
 "en/tag/steam.html": [
-"f9f4f9d629c0",
+"1fe4f71c852c",
 "2026-12-22"
 ],
 "en/tag/steamawards.html": [
@@ -1044,8 +1044,8 @@
 "2026-12-21"
 ],
 "en/tag/tur-ucretsiz.html": [
-"31417e30e20c",
-"2026-12-21"
+"fa110fde29ab",
+"2026-12-22"
 ],
 "en/tag/unruledgames.html": [
 "d95e559ca807",
@@ -1184,7 +1184,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"af0bfdc4a789",
+"c08976a9460a",
 "2026-12-22"
 ],
 "es/juego/apex-legends.html": [
@@ -1392,7 +1392,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"94263916a8d1",
+"202d071b922f",
 "2026-12-22"
 ],
 "es/ofertas.html": [
@@ -1544,7 +1544,7 @@
 "2026-12-15"
 ],
 "es/tema/steam.html": [
-"5a616ae6ce62",
+"661fa280972a",
 "2026-12-22"
 ],
 "es/tema/steamawards.html": [
@@ -1584,8 +1584,8 @@
 "2026-12-21"
 ],
 "es/tema/tur-ucretsiz.html": [
-"acbd030dc52e",
-"2026-12-21"
+"afba8f98886f",
+"2026-12-22"
 ],
 "es/tema/unruledgames.html": [
 "8e38648a3d12",
@@ -1768,7 +1768,7 @@
 "2026-12-15"
 ],
 "etiket/steam.html": [
-"c54d98d91cfd",
+"843c129b1955",
 "2026-12-22"
 ],
 "etiket/steamawards.html": [
@@ -1808,8 +1808,8 @@
 "2026-12-21"
 ],
 "etiket/tur-ucretsiz.html": [
-"443b24f8492f",
-"2026-12-21"
+"2b5f0b80ee58",
+"2026-12-22"
 ],
 "etiket/unruledgames.html": [
 "347cd59a1cdc",
@@ -1864,7 +1864,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"9db8913b4523",
+"7e921deb60e7",
 "2026-12-22"
 ],
 "fr/calendrier-sorties.html": [
@@ -1952,7 +1952,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"46b3b5812f0c",
+"c0993aee48ae",
 "2026-12-22"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2308,7 +2308,7 @@
 "2026-12-15"
 ],
 "fr/sujet/steam.html": [
-"37bcd92f385f",
+"1d14d64d2bda",
 "2026-12-22"
 ],
 "fr/sujet/steamawards.html": [
@@ -2348,8 +2348,8 @@
 "2026-12-21"
 ],
 "fr/sujet/tur-ucretsiz.html": [
-"d7cc6f7fa26b",
-"2026-12-21"
+"0d4d7333599a",
+"2026-12-22"
 ],
 "fr/sujet/unruledgames.html": [
 "9d988aca42cb",
@@ -2435,12 +2435,8 @@
 "332752fff0d1",
 "2026-11-15"
 ],
-"incelemeler.html": [
-"eb3c76189c1a",
-"2026-12-22"
-],
 "index.html": [
-"50eda049c81e",
+"b05a4dadd9f2",
 "2026-12-22"
 ],
 "indirimler.html": [
@@ -2460,7 +2456,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"223aed3d26e2",
+"35e6fcdf0203",
 "2026-12-22"
 ],
 "nl/games/apex-legends.html": [
@@ -2740,7 +2736,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"1a7c70802d1a",
+"02ce88220630",
 "2026-12-22"
 ],
 "nl/nieuws.html": [
@@ -2880,7 +2876,7 @@
 "2026-12-15"
 ],
 "nl/onderwerp/steam.html": [
-"a997f05d3b7a",
+"0c54b066e768",
 "2026-12-22"
 ],
 "nl/onderwerp/steamawards.html": [
@@ -2920,8 +2916,8 @@
 "2026-12-21"
 ],
 "nl/onderwerp/tur-ucretsiz.html": [
-"ee4601146d3d",
-"2026-12-21"
+"1b338c09f6a2",
+"2026-12-22"
 ],
 "nl/onderwerp/unruledgames.html": [
 "f9ce9b6b0a6b",
@@ -2992,7 +2988,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"74d0cb544469",
+"95c436009589",
 "2026-12-22"
 ],
 "oyun/apex-legends.html": [
@@ -3504,7 +3500,7 @@
 "2026-12-15"
 ],
 "zh/huati/steam.html": [
-"28dbafc6643b",
+"5e46d547785b",
 "2026-12-22"
 ],
 "zh/huati/steamawards.html": [
@@ -3544,8 +3540,8 @@
 "2026-12-21"
 ],
 "zh/huati/tur-ucretsiz.html": [
-"912f337c2771",
-"2026-12-21"
+"27e76a3a9168",
+"2026-12-22"
 ],
 "zh/huati/unruledgames.html": [
 "7e9d96b54285",
@@ -3596,7 +3592,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"96399357efc6",
+"03f3aa0cf1e1",
 "2026-12-22"
 ],
 "zh/laiyuan.html": [
@@ -3620,7 +3616,7 @@
 "2026-12-21"
 ],
 "zh/youxi-xinwen.html": [
-"cc9bf0d42870",
+"f2862e309f48",
 "2026-12-22"
 ],
 "zh/youxi/apex-legends.html": [

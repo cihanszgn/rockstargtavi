@@ -1,0 +1,91 @@
+{
+ "id": "pragmata-cupnoodles-pack-ucretsiz-dlc-2026-12-22",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Hay nuevos atuendos gratis. PRAGMATA ya tiene su paquete CUPNOODLES.",
+   "veri": {
+    "ust_etiket": "PRAGMATA",
+    "baslik": "Nuevos atuendos gratis",
+    "vurgu": [
+     "gratis"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "DLC gratuito",
+    "alt": "CUPNOODLES PACK DLC"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Los atuendos adicionales se inspiran en CUPNOODLES y CUPNOODLES SEAFOOD, y puedes usarlos durante la partida.",
+   "veri": {
+    "baslik": "¿Qué incluye?",
+    "maddeler": [
+     {
+      "metin": "Atuendo inspirado en CUPNOODLES"
+     },
+     {
+      "metin": "Atuendo inspirado en CUPNOODLES SEAFOOD"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Atuendos extra",
+    "alt": "Colaboración con CUPNOODLES"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Según el anuncio de Steam, el juego también está rebajado ahora. El texto no indica el porcentaje ni la fecha final.",
+   "veri": {
+    "baslik": "El juego, rebajado",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [],
+    "not": "Sin porcentaje ni fecha final"
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Anuncio de Steam",
+    "alt": "PRAGMATA está rebajado"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Usarías estos atuendos?",
+   "veri": {
+    "cagri": "¿Usarías estos atuendos?",
+    "alt": "Todo en Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Todos los detalles en la web"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

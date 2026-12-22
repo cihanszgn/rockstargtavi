@@ -1,0 +1,91 @@
+{
+ "id": "pragmata-cupnoodles-pack-ucretsiz-dlc-2026-12-22",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Yeni kıyafetler bedava geldi. PRAGMATA'nın CUPNOODLES paketi yayında.",
+   "veri": {
+    "ust_etiket": "PRAGMATA",
+    "baslik": "Yeni kıyafetler ücretsiz",
+    "vurgu": [
+     "ücretsiz"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Ücretsiz DLC",
+    "alt": "CUPNOODLES PACK DLC"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Ek kıyafetler CUPNOODLES ve CUPNOODLES SEAFOOD'dan ilham alıyor. Onlarla oynayabiliyorsun.",
+   "veri": {
+    "baslik": "Pakette ne var?",
+    "maddeler": [
+     {
+      "metin": "CUPNOODLES esinli ek kıyafet"
+     },
+     {
+      "metin": "CUPNOODLES SEAFOOD esinli ek kıyafet"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Ek kıyafetler",
+    "alt": "CUPNOODLES iş birliği"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Steam duyurusuna göre oyun da şu anda indirimde. Metinde indirim oranı ve bitiş tarihi yok.",
+   "veri": {
+    "baslik": "Oyun da indirimde",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [],
+    "not": "Oran ve bitiş tarihi belirtilmedi"
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Steam duyurusu",
+    "alt": "PRAGMATA şu anda indirimde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sen bu kıyafetleri dener misin?",
+   "veri": {
+    "cagri": "Bu kıyafetleri dener misin?",
+    "alt": "Tamamı Control A Game'de"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Haberin tamamı sitemizde"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}
