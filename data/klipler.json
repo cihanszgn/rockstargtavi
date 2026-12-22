@@ -5771,12 +5771,12 @@
    "kalite": {
     "asamalar": [
      {
-      "anahtar": "3fe7bb2f2b36f3161326d53b96cc8ac53d01c78bc8a8eb99ca9940205ce62eaa",
+      "anahtar": "d301b4483167c140f260a013a94ff54aa2a6a951b3fb1fc8babaf049a18b7438",
       "asama": "prob",
       "dusuk": false,
       "girdi": {
        "esikler": {
-        "juri_min_puan": 4.0,
+        "juri_min_puan": 7.0,
         "medyan_yuz_alani": 0.01,
         "yuz_orani": 0.8
        },
@@ -5798,15 +5798,15 @@
       },
       "medya_sha256": "988480e8f6d4be0c3cd5b3cf20eee59b3024b31f22d298ac6153d1b52953ba08",
       "sonuc_ozeti": "a1bab4a52074da3a17aab3999e68b5bb71a911e88e9897e27995f268edc5e587",
-      "zaman": "2026-12-21T12:28:33Z"
+      "zaman": "2026-12-22T01:01:27Z"
      },
      {
-      "anahtar": "ef793dbe0a217db01e407b6af52583851c4614b6b4acf6f4aaa5e2ce03f4a9ea",
+      "anahtar": "09029a2797b0f2f47bbc29c7067f00001660f4a6dc1b660492522d31cf639149",
       "asama": "gorunurluk",
       "dusuk": false,
       "girdi": {
        "esikler": {
-        "juri_min_puan": 4.0,
+        "juri_min_puan": 7.0,
         "medyan_yuz_alani": 0.01,
         "yuz_orani": 0.8
        },
@@ -5828,11 +5828,11 @@
       },
       "medya_sha256": "988480e8f6d4be0c3cd5b3cf20eee59b3024b31f22d298ac6153d1b52953ba08",
       "sonuc_ozeti": "54d7725696f8ccbcd437f169792d08321b681b76cdced09e2d4469608988d28e",
-      "zaman": "2026-12-21T12:28:37Z"
+      "zaman": "2026-12-22T01:01:30Z"
      }
     ],
     "esikler": {
-     "juri_min_puan": 4.0,
+     "juri_min_puan": 7.0,
      "medyan_yuz_alani": 0.01,
      "yuz_orani": 0.8
     },
@@ -5855,7 +5855,7 @@
      "yuzlu_kare": 83
     },
     "juri": null,
-    "karar_imza": "c53d548eba89845d079ee6d4aeed177d15f60c20d8bbf960fbcb8b03499dc847",
+    "karar_imza": "8fa39a73bebed2133ef4db49c47100ca82549280328a23d340087d839584e2bb",
     "kural": {
      "surum": 4,
      "tur": "buyuk"
@@ -5864,15 +5864,15 @@
     "neden": "kamera_yok",
     "onay": false,
     "puan": 0,
-    "zaman": "2026-12-21T12:28:37Z"
+    "zaman": "2026-12-22T01:01:30Z"
    },
    "otomatik": true,
    "otomatik_red": {
-    "anahtar": "ef793dbe0a217db01e407b6af52583851c4614b6b4acf6f4aaa5e2ce03f4a9ea",
+    "anahtar": "09029a2797b0f2f47bbc29c7067f00001660f4a6dc1b660492522d31cf639149",
     "asama": "gorunurluk",
     "medya_sha256": "988480e8f6d4be0c3cd5b3cf20eee59b3024b31f22d298ac6153d1b52953ba08",
     "neden": "kamera_yok",
-    "zaman": "2026-12-21T12:28:37Z"
+    "zaman": "2026-12-22T01:01:30Z"
    },
    "paket": "cikti/eraycan-20261216-01a27fb6/klip-02.json",
    "tur": "klip"
@@ -16106,12 +16106,12 @@
    "kalite": {
     "asamalar": [
      {
-      "anahtar": "f37866addbaed54b97b27773015c8bd868e192192df6771138b6e635fe3107dd",
+      "anahtar": "7e3e60d9001e84eb2347b104ed018d525d44df09417306611305adeaece6bda9",
       "asama": "prob",
       "dusuk": false,
       "girdi": {
        "esikler": {
-        "juri_min_puan": 4.0,
+        "juri_min_puan": 7.0,
         "medyan_yuz_alani": 0.01,
         "yuz_orani": 0.8
        },
@@ -16133,15 +16133,15 @@
       },
       "medya_sha256": "87dbe25340a7a65356535c7a1f89c5285053580850e1b1389319631fd6d2dcc7",
       "sonuc_ozeti": "33bc5c0b50f618f6e5173a79605de4e1840b316fadf56e7762e53d4fc9614819",
-      "zaman": "2026-12-21T12:28:47Z"
+      "zaman": "2026-12-22T01:01:32Z"
      },
      {
-      "anahtar": "9daa300930be15b8a1694a637cc9ab3703190a563f52f5a30f823dff4c771ac7",
+      "anahtar": "12bf21414d79d49a0747df114fc7cd1fc6f716f9d2923615dfc3905581055989",
       "asama": "gorunurluk",
       "dusuk": false,
       "girdi": {
        "esikler": {
-        "juri_min_puan": 4.0,
+        "juri_min_puan": 7.0,
         "medyan_yuz_alani": 0.01,
         "yuz_orani": 0.8
        },
@@ -16163,11 +16163,11 @@
       },
       "medya_sha256": "87dbe25340a7a65356535c7a1f89c5285053580850e1b1389319631fd6d2dcc7",
       "sonuc_ozeti": "ae0e2fee6bd642d6dff859584eb620aac6347420de44ee973ce30b5851302654",
-      "zaman": "2026-12-21T12:28:49Z"
+      "zaman": "2026-12-22T01:01:34Z"
      }
     ],
     "esikler": {
-     "juri_min_puan": 4.0,
+     "juri_min_puan": 7.0,
      "medyan_yuz_alani": 0.01,
      "yuz_orani": 0.8
     },
@@ -16190,7 +16190,7 @@
      "yuzlu_kare": 0
     },
     "juri": null,
-    "karar_imza": "8a2eba2cfcf4bbc4018904bb66a78b49ca4640d7bbec7a5fc402e8a0eb1f7111",
+    "karar_imza": "bc24d8102601f8d14340c1b7310c9a0935d81f67f5377f153c6969b269e1cef2",
     "kural": {
      "surum": 4,
      "tur": "buyuk"
@@ -16199,15 +16199,15 @@
     "neden": "kamera_yok",
     "onay": false,
     "puan": 0,
-    "zaman": "2026-12-21T12:28:49Z"
+    "zaman": "2026-12-22T01:01:34Z"
    },
    "otomatik": true,
    "otomatik_red": {
-    "anahtar": "9daa300930be15b8a1694a637cc9ab3703190a563f52f5a30f823dff4c771ac7",
+    "anahtar": "12bf21414d79d49a0747df114fc7cd1fc6f716f9d2923615dfc3905581055989",
     "asama": "gorunurluk",
     "medya_sha256": "87dbe25340a7a65356535c7a1f89c5285053580850e1b1389319631fd6d2dcc7",
     "neden": "kamera_yok",
-    "zaman": "2026-12-21T12:28:49Z"
+    "zaman": "2026-12-22T01:01:34Z"
    },
    "paket": "cikti/jahrein-20261216-01a27f8b/klip-03.json",
    "tur": "klip"
@@ -27362,12 +27362,12 @@
    "kalite": {
     "asamalar": [
      {
-      "anahtar": "e232b7c0cacccac038d28aae7f01babfccae4cbd4813d4e607dae62c0911ca3a",
+      "anahtar": "8693bac9f991c5e94d9bbd0e59609250efa4caf9188799a27465ecf032781b25",
       "asama": "prob",
       "dusuk": false,
       "girdi": {
        "esikler": {
-        "juri_min_puan": 4.0,
+        "juri_min_puan": 7.0,
         "medyan_yuz_alani": 0.01,
         "yuz_orani": 0.8
        },
@@ -27389,15 +27389,15 @@
       },
       "medya_sha256": "8620bcf47b519c4ef01768111b9c6cc3c498855bd86a58599a9ad1af0eb40062",
       "sonuc_ozeti": "0405fc6c52c3d17eaf99cc3c2f69934284748f77e9b301f510f759030c6788aa",
-      "zaman": "2026-12-21T12:29:03Z"
+      "zaman": "2026-12-22T01:01:35Z"
      },
      {
-      "anahtar": "9fb73ffb4da87ae47b9b9a34671a95bafabd1301daaffe6ae60e09a4e1010183",
+      "anahtar": "93a24f7ac3c7f7452591c850ea766832dc0002658ea989a16f1077d0198f5484",
       "asama": "gorunurluk",
       "dusuk": false,
       "girdi": {
        "esikler": {
-        "juri_min_puan": 4.0,
+        "juri_min_puan": 7.0,
         "medyan_yuz_alani": 0.01,
         "yuz_orani": 0.8
        },
@@ -27419,11 +27419,11 @@
       },
       "medya_sha256": "8620bcf47b519c4ef01768111b9c6cc3c498855bd86a58599a9ad1af0eb40062",
       "sonuc_ozeti": "09a10c8bcbf42eae1bf315f203641e1b17d2d3ac63d81e653135dee11c949d96",
-      "zaman": "2026-12-21T12:29:06Z"
+      "zaman": "2026-12-22T01:01:37Z"
      }
     ],
     "esikler": {
-     "juri_min_puan": 4.0,
+     "juri_min_puan": 7.0,
      "medyan_yuz_alani": 0.01,
      "yuz_orani": 0.8
     },
@@ -27446,7 +27446,7 @@
      "yuzlu_kare": 0
     },
     "juri": null,
-    "karar_imza": "486b6cccbf1ff46376320a1e6e81498b3835034c924e67bb9a16370e9099b1f2",
+    "karar_imza": "5b070bc2f8f9261f50383eea24dabd0178942063bc45e6c63b29aafa53a2ab89",
     "kural": {
      "surum": 4,
      "tur": "buyuk"
@@ -27455,15 +27455,15 @@
     "neden": "kamera_yok",
     "onay": false,
     "puan": 0,
-    "zaman": "2026-12-21T12:29:06Z"
+    "zaman": "2026-12-22T01:01:37Z"
    },
    "otomatik": true,
    "otomatik_red": {
-    "anahtar": "9fb73ffb4da87ae47b9b9a34671a95bafabd1301daaffe6ae60e09a4e1010183",
+    "anahtar": "93a24f7ac3c7f7452591c850ea766832dc0002658ea989a16f1077d0198f5484",
     "asama": "gorunurluk",
     "medya_sha256": "8620bcf47b519c4ef01768111b9c6cc3c498855bd86a58599a9ad1af0eb40062",
     "neden": "kamera_yok",
-    "zaman": "2026-12-21T12:29:06Z"
+    "zaman": "2026-12-22T01:01:37Z"
    },
    "paket": "cikti/tolunay-oren-20261216-01a28020/klip-01.json",
    "tur": "klip"
@@ -33309,7 +33309,7 @@
    "tur": "klip"
   }
  },
- "rev": 525,
+ "rev": 526,
  "surum": 1,
  "taban": "https://medya.ctrl-agame.com/v/"
 }
