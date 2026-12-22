@@ -20,6 +20,8 @@ import sqlite3
 import subprocess
 import sys
 import unicodedata
+import threading
+import time
 import urllib.parse
 import urllib.request
 import uuid
@@ -229,14 +231,15 @@ def resmi_baglantilar(value, base, ana_metin=True):
 
 
 def izinli_kaynak(url):
-    """Araştırmada indirilebilecek adres: yalnız https, resmî alan veya keşif yayını."""
+    """Araştırmada indirilebilecek adres: yalnız https ve resmî alan."""
     try:
-        return https(url) and (resmi(url) or bool(kesif_kaynagi(url)))
+        return https(url) and resmi(url)
     except ValueError:
         return False
 
 
 def _genel_adres(url):
+    # Bağlanılan adres ayrıca sabitlenmez: adlar resmî alan listesindendir, DNS rebinding o DNS'i ele geçirmeyi ister.
     adresler = socket.getaddrinfo(urllib.parse.urlsplit(url).hostname, 443, proto=socket.IPPROTO_TCP)
     if not adresler or not all(ipaddress.ip_address(a[4][0].split('%')[0]).is_global for a in adresler):
         raise ValueError('özel veya yerel ağ adresi okunmaz')
@@ -254,23 +257,45 @@ class IzinliYonlendirme(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def getir_guvenli(url, izinli=izinli_kaynak, timeout=10):
-    """(son adres, gövde). Adres indirmeden önce, her yönlendirmede ve sonuçta yeniden denetlenir."""
+def getir_guvenli(url, izinli=izinli_kaynak, timeout=10, toplam=15):
+    """(son adres, gövde). Adres indirmeden önce, her yönlendirmede ve sonuçta yeniden denetlenir.
+
+    `toplam` mutlak süredir: soket zaman aşımı damla damla gelen başlık veya gövdeyi kesmez."""
     if not izinli(url):
         raise ValueError('izinli olmayan adres')
-    _genel_adres(url)
-    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'text/html'})
-    try:
-        with urllib.request.build_opener(IzinliYonlendirme(izinli)).open(req, timeout=timeout) as response:
-            son = response.geturl()
-            if not izinli(son):
-                raise ValueError('izinli olmayan adrese yönlendirme')
-            raw = response.read(2_500_001)
-    except http.client.HTTPException as error:
-        raise OSError(f'bağlantı yarıda kesildi: {error!r}') from error
-    if len(raw) > 2_500_000:
-        raise ValueError('kaynak 2.5 MB sınırını aşıyor')
-    return son, raw
+    bitis = time.monotonic() + toplam
+    sonuc = []
+
+    def indir():
+        try:
+            _genel_adres(url)
+            req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'text/html'})
+            with urllib.request.build_opener(IzinliYonlendirme(izinli)).open(req, timeout=min(timeout, toplam)) as response:
+                son = response.geturl()
+                if not izinli(son):
+                    raise ValueError('izinli olmayan adrese yönlendirme')
+                raw = bytearray()
+                while len(raw) <= 2_500_000 and time.monotonic() < bitis:
+                    parca = response.read1(65536)
+                    if not parca:
+                        sonuc.append((son, bytes(raw)))
+                        return
+                    raw += parca
+                if len(raw) > 2_500_000:
+                    raise ValueError('kaynak 2.5 MB sınırını aşıyor')
+        except http.client.HTTPException as error:
+            sonuc.append(OSError(f'bağlantı yarıda kesildi: {error!r}'))
+        except (OSError, ValueError) as error:
+            sonuc.append(error)
+
+    is_parcacigi = threading.Thread(target=indir, daemon=True)
+    is_parcacigi.start()
+    is_parcacigi.join(toplam)
+    if not sonuc:
+        raise TimeoutError(f'indirme {toplam:.0f} sn mutlak süreyi aştı')
+    if isinstance(sonuc[0], Exception):
+        raise sonuc[0]
+    return sonuc[0]
 
 
 def kaynak_metni(value, alan, url, now):

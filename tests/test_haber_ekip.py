@@ -20,7 +20,8 @@ MAKALE = 'r6-siege-operation-vital-signal-duyuruldu-2026-11-15'
 
 
 def sunucu():
-    return h.oku(ROOT / 'otomasyon/modeller-sunucu.json')
+    """Sunucu ayarı; testlerde ölçülene kadar kapalı tutulan Antigravity kanalı açılır."""
+    return dict(h.oku(ROOT / 'otomasyon/modeller-sunucu.json'), antigravity_acik=True)
 
 
 def giris(rol, ad):
@@ -69,7 +70,7 @@ class Taban(unittest.TestCase):
             if argv[:2] == ['agy', 'login']:
                 if not self.agy_girisli:
                     raise RuntimeError('agy (1): Error: not signed in')
-                return 'signed in'
+                return 'Signed in as test'
             return cevap(argv, cwd, timeout, **kwargs)
         return patch.object(h, 'calistir', side_effect=sahte)
 
@@ -78,13 +79,13 @@ class AyarTests(Taban):
     def test_chains_and_caps(self):
         c = sunucu()
         adlar = {rol: [s['ad'] for s in c[rol]] for rol in ('eleme', 'arastirma', 'yazar', 'denetci')}
-        self.assertEqual(adlar, {'eleme': [NEON, SOL, SONNET, NVIDIA_VL, ACIK_VL], 'arastirma': [SOL, SONNET],
+        self.assertEqual(adlar, {'eleme': [NEON, SOL, NVIDIA_VL, ACIK_VL, SONNET], 'arastirma': [SONNET],
                                  'yazar': [NEON, SOL, SONNET], 'denetci': [OPUS, SOL, NEON]})
         tavan = {(rol, s['ad']): s['gunluk_cagri_tavani'] for rol in adlar for s in c[rol] if s.get('abonelik_onay')}
         self.assertEqual(tavan, {('denetci', OPUS): 40, ('denetci', SOL): 60, ('denetci', NEON): 60,
                                  ('yazar', SONNET): 30, ('yazar', SOL): 60, ('yazar', NEON): 60,
                                  ('eleme', SONNET): 24, ('eleme', SOL): 60, ('eleme', NEON): 60,
-                                 ('arastirma', SONNET): 12, ('arastirma', SOL): 60})
+                                 ('arastirma', SONNET): 12})
         self.assertNotIn('ultra', json.dumps(c))
         for rol in adlar:
             for spec in c[rol]:
@@ -99,6 +100,7 @@ class AyarTests(Taban):
         self.assertTrue(self.hat.ucretsiz_disi(giris('yazar', SONNET), 'denetci'))
         self.assertTrue(self.hat.ucretsiz_disi(giris('yazar', NEON), 'arastirma'))
         self.assertTrue(self.hat.ucretsiz_disi(giris('yazar', NEON), None))
+        self.assertTrue(self.hat.ucretsiz_disi(giris('yazar', SOL), 'arastirma'))
 
     def test_exemption_checks_approval_and_isolation_flags(self):
         for rol, ad in (('yazar', SONNET), ('yazar', SOL), ('yazar', NEON), ('denetci', OPUS)):
@@ -138,20 +140,28 @@ class SaglayiciTests(Taban):
         self.assertEqual(ara[ara.index('--tools') + 1], 'WebSearch,WebFetch')
         self.assertIn('WebSearch', ara[ara.index('--allowedTools') + 1].split(','))
 
-    def test_codex_web_search_only_for_research(self):
+    def test_codex_never_searches_and_runs_isolated(self):
         gorulen = []
         yanit = '{"type":"item.completed","item":{"type":"agent_message","text":"{}"}}\n{"type":"turn.completed"}'
 
         def cevap(argv, cwd, timeout, **kwargs):
             gorulen.append(argv)
-            self.assertNotIn('OPENAI_API_KEY', kwargs['env'])
+            env = kwargs['env']
+            self.assertNotIn('OPENAI_API_KEY', env)
+            # Giriş gerçek CODEX_HOME'dan okunur (yenileme anahtarı kopyalanmaz); HOME boş geçici klasördür.
+            self.assertEqual(env['CODEX_HOME'], str(self.home / '.codex'))
+            self.assertEqual(pathlib.Path(env['HOME']).parent, pathlib.Path(cwd))
+            self.assertEqual(env['USERPROFILE'], env['HOME'])
             return yanit
 
         with patch.dict('os.environ', {'OPENAI_API_KEY': 'x'}), self.surec(cevap):
-            for rol in ('yazar', 'denetci', 'eleme', 'arastirma'):
+            for rol in ('yazar', 'denetci', 'eleme'):
                 self.hat.model(giris(rol, SOL), 'p')
-        self.assertEqual([next(a for a in argv if a.startswith('web_search=')) for argv in gorulen],
-                         ['web_search="disabled"'] * 3 + ['web_search="live"'])
+        for argv in gorulen:
+            self.assertEqual([a for a in argv if a.startswith('web_search=')], ['web_search="disabled"'])
+            for ozellik in ('shell_tool', 'unified_exec', 'view_image', 'apps', 'multi_agent', 'plugins', 'remote_plugin',
+                            'hooks', 'browser_use', 'computer_use', 'image_generation'):
+                self.assertIn(f'features.{ozellik}=false', argv)
 
     def test_codex_expired_login_and_usage_limit(self):
         for metin, sinif in (('Your access token could not be refreshed. Please log out and sign in again.', h.SaglayiciYok),
@@ -306,7 +316,7 @@ class YoneticiTests(Taban):
 
 class DuzeltTests(Taban):
     def setUp(self):
-        super().setUp()
+        Taban.setUp(self)
         now = datetime(2026, 11, 16, 14, tzinfo=timezone.utc)
         article = next(x for x in h.oku(ROOT / 'data/icerik.json') if x['id'] == MAKALE)
         for lang, content in article['diller'].items():
@@ -361,8 +371,8 @@ class DuzeltTests(Taban):
         sonuc = self.isle({'yazar': [self.yazim, RuntimeError('API 529 overloaded'), self.yazim], 'denetci': [
             karar('duzelt', MAKALE, duzeltmeler=DUZELTME), karar('onay', MAKALE)]})
         self.assertEqual([x['id'] for x in sonuc], [MAKALE])
-        self.assertEqual([ad for rol, ad in self.cagrilar if rol == 'yazar'], [NEON, NEON, SOL])
-        self.assertEqual(self.hat.haber_yazarlar[MAKALE], {NEON, SOL})
+        self.assertEqual([ad for rol, ad in self.cagrilar if rol == 'yazar'], [NEON, NEON, SONNET])
+        self.assertEqual(self.hat.haber_yazarlar[MAKALE], {NEON, SONNET})
 
     def test_failed_correction_rejects_and_restores_the_draft_scenarios(self):
         taslak = self.root / f'video/senaryo/{MAKALE}-tr.json'
@@ -402,9 +412,10 @@ class ArastirmaTests(Taban):
         return dict({'baslik': 'GTA Online summer heist update arrives', 'url': 'https://www.ign.com/articles/summer-heist',
                      'kaynak': 'ign', 'kaynak_metni': ''}, **ek)
 
-    def sahte_getir(self, url, izinli=None):
+    def sahte_getir(self, url, izinli=None, toplam=None):
+        self.assertLessEqual(toplam, h.ARASTIRMA_INDIRME_SANIYE)
         self.istek.append(url)
-        return url, b'<article><p>Summer heist update arrives in GTA Online with new vehicles.</p></article>'
+        return url, (b'<article><p>' + b'Summer heist update arrives in GTA Online with new vehicles. ' * 10 + b'</p></article>')
 
     def test_official_links_are_read_from_the_article_body_only(self):
         self.assertEqual(h.oto.resmi_baglantilar(self.SAYFA.decode(), 'https://www.ign.com/a'), [self.RESMI])
@@ -518,6 +529,266 @@ class GirisUyariTests(Taban):
         self.hat.giris_durumu('codex', True)
         self.assertIsNone(h.oku(self.hat.state / 'saglayici-durum.json')['codex']['cikis'])
         self.assertEqual(h.saglayici_durumu(self.root)['codex']['cikis'], None)
+
+
+class KapaliKanalTests(Taban):
+    def test_antigravity_ships_closed_and_is_skipped_silently(self):
+        ayar = h.oku(ROOT / 'otomasyon/modeller-sunucu.json')
+        self.assertIs(ayar['antigravity_acik'], False)
+        self.hat.config = ayar
+        with self.surec(lambda *a, **k: self.fail('kapalı kanal çağrılmaz')):
+            self.assertIsNone(self.hat.zincir('yazar', [giris('yazar', NEON)], 'p', lambda x: x))
+        self.assertEqual(self.hat.sonuc['modeller'], [])
+        self.assertFalse(self.sayac.exists())
+
+    def test_deny_list(self):
+        for kural in ('edit_file(*)', 'download_url(*)', 'search_web(*)', 'invoke_subagent(*)', 'run_workflow(*)', 'swarm(*)'):
+            self.assertIn(kural, h.AGY_AYARI['permissions']['deny'])
+
+    def test_plain_text_output_is_classified(self):
+        with self.assertRaises(h.SaglayiciYok):
+            h.agy_cikti('Error: Not signed in\n')
+        with self.assertRaises(RuntimeError) as kota:
+            h.agy_cikti('429 quota exceeded\n')
+        self.assertEqual(h.kota_suresi(str(kota.exception)), 3600)
+
+    def test_login_status_output_is_read(self):
+        def cevap(argv, cwd, timeout, **kwargs):
+            return 'Error: not signed in; run agy login to sign in'
+
+        with patch.object(h, 'calistir', side_effect=cevap), self.assertRaises(h.SaglayiciYok):
+            self.hat.giris_kontrol(giris('yazar', NEON))
+
+    def test_error_tokens_are_bounded_and_echoed_text_is_ignored(self):
+        self.assertIsNone(h.agy_hatasi('listening on port 14290, offset 15031'))
+        self.assertIsNone(h.codex_hatasi('wrote 4291 bytes'))
+        self.assertIsNotNone(h.agy_hatasi('HTTP 429'))
+        hata = RuntimeError('codex (1): authentication quota 429 haber metni')
+        hata.stderr = ''
+        hata.stdout = '\n'.join(json.dumps(x) for x in (
+            {'type': 'item.completed', 'item': {'type': 'agent_message', 'text': 'usage limit; please log out and sign in'}},
+            {'type': 'error', 'message': 'stream disconnected'}))
+
+        def cevap(*a, **k):
+            raise hata
+
+        with self.surec(cevap), self.assertRaises(RuntimeError) as sonuc:
+            self.hat.model(giris('yazar', SOL), 'p')
+        self.assertNotIsInstance(sonuc.exception, h.SaglayiciYok)
+        self.assertIsNone(h.kota_suresi(str(sonuc.exception)))
+
+
+class SaglikTests(Taban):
+    def sogut(self, ad):
+        for _ in range(3):
+            self.hat.saglik.kaydet({'ad': ad}, 'timeout', 1, 'yazar')
+
+    def test_cooling_model_is_the_last_resort_when_the_others_are_logged_out(self):
+        self.sogut(SONNET)
+        self.agy_girisli = False
+        cagri = []
+
+        def model(spec, prompt):
+            cagri.append(spec['ad'])
+            if spec['tur'] == 'codex':
+                raise h.SaglayiciYok('oturum yok')
+            return '{"ok":1}'
+
+        with self.surec(lambda *a, **k: ''), patch.object(self.hat, 'model', side_effect=model):
+            sonuc = self.hat.zincir('yazar', self.hat.config['yazar'], 'p', lambda x: x)
+        self.assertEqual((sonuc, cagri), ({'ok': 1}, [SOL, SONNET]))
+
+    def test_logged_out_provider_is_closed_for_the_run_without_a_health_penalty(self):
+        cagri = []
+
+        def model(spec, prompt):
+            cagri.append(spec['rol'])
+            raise h.SaglayiciYok('oturum yok')
+
+        self.hat.agy_girisli = True
+        with patch.object(self.hat, 'model', side_effect=model):
+            for rol in ('yazar', 'denetci', 'eleme'):
+                self.hat.zincir(rol, [giris(rol, SOL)], 'p', lambda x: x)
+        self.assertEqual(cagri, ['yazar'])
+        self.assertNotIn(SOL, self.hat.saglik.veri)
+        with patch.object(self.hat, 'model', side_effect=h.SaglayiciYok('x')), patch.object(self.hat, 'giris_kontrol'):
+            self.hat.zincir('yazar', [giris('yazar', NEON)], 'p', lambda x: x)
+        self.assertFalse(self.hat.agy_girisli)
+
+    def test_launch_failure_gives_the_reserved_call_back(self):
+        def cevap(*a, **k):
+            raise OSError('komut bulunamadı: codex')
+
+        with self.surec(cevap):
+            self.assertIsNone(self.hat.zincir('yazar', [giris('yazar', SOL)], 'p', lambda x: x))
+        self.assertEqual(h.oku(self.sayac)['sayilar'][f'yazar/{SOL}'], 0)
+
+    def test_old_outage_start_is_reset_and_the_state_is_written_atomically(self):
+        yol = self.hat.state / 'saglayici-durum.json'
+        eski = (datetime.now(timezone.utc) - timedelta(hours=30)).isoformat()
+        h.oto.json_yaz(yol, {'codex': {'calisti': eski, 'cikis': eski, 'son_hata': eski}})
+        yazilan, gercek = [], h.oto.json_yaz
+        with patch.object(h.oto, 'json_yaz', side_effect=lambda p, v: (yazilan.append(p.suffix), gercek(p, v))):
+            self.hat.giris_durumu('codex', False)
+        self.assertEqual(yazilan, ['.tmp'])
+        self.assertGreater(h.oku(yol)['codex']['cikis'], eski)
+
+
+class DuzeltDayaniklilikTests(Taban):
+    setUp, isle = DuzeltTests.setUp, DuzeltTests.isle
+
+    def senaryolu(self, denetim=None):
+        for p in (patch.object(h.oto, 'senaryo_onar', side_effect=lambda s, a, lang: (s, [])),
+                  patch.object(h.oto, 'senaryo_dosyasi_denetle', side_effect=denetim or (lambda *a: []))):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def yazi(self, senaryolar):
+        return json.dumps({'durum': 'yazildi', 'haber': self.article, 'senaryolar': senaryolar})
+
+    def dosyalar(self):
+        return {p.name[len(MAKALE) + 1:-5]: h.oku(p) for p in (self.root / 'video/senaryo').glob('*.json')}
+
+    def test_untouched_scenarios_survive_a_text_correction(self):
+        self.senaryolu()
+        sonuc = self.isle({'yazar': [self.yazi({'tr': {'n': 1}, 'en': {'n': 1}}), self.yazi({'en': {'n': 2}})],
+                           'denetci': [karar('duzelt', MAKALE, duzeltmeler=DUZELTME), karar('onay', MAKALE)]})
+        self.assertTrue(sonuc)
+        self.assertEqual(self.dosyalar(), {'tr': {'n': 1}, 'en': {'n': 2}})
+
+    def test_a_correction_that_loses_a_draft_scenario_goes_to_the_next_writer(self):
+        def denetim(path, article, lang):
+            return ['bozuk'] if h.oku(path) == {'n': 9} else []
+
+        self.senaryolu(denetim)
+        sonuc = self.isle({'yazar': [self.yazi({'tr': {'n': 1}}), self.yazi({'tr': {'n': 9}}), self.yazi(None)],
+                           'denetci': [karar('duzelt', MAKALE, duzeltmeler=DUZELTME), karar('onay', MAKALE)]})
+        self.assertTrue(sonuc)
+        self.assertEqual(self.dosyalar(), {'tr': {'n': 1}})
+        self.assertEqual(len([1 for rol, _ in self.cagrilar if rol == 'yazar']), 3)
+
+    def test_rejected_attempts_leave_no_files_behind(self):
+        self.senaryolu()
+        gercek, sayi = self.validate, []
+
+        def paket(xs):
+            sayi.append(1)
+            return [] if len(sayi) == 2 else gercek(xs)
+
+        self.validate = paket
+        sonuc = self.isle({'yazar': [self.yazi({'tr': {'n': 1}}), self.yazi({'en': {'n': 5}}), self.yazi(None)],
+                           'denetci': [karar('duzelt', MAKALE, duzeltmeler=DUZELTME), karar('onay', MAKALE)]})
+        self.assertTrue(sonuc)
+        self.assertEqual(self.dosyalar(), {'tr': {'n': 1}})
+
+    def test_correction_keeps_an_independent_auditor(self):
+        gun = datetime.now(timezone.utc).date().isoformat()
+        h.oto.json_yaz(self.sayac, {'gun': gun, 'sayilar': {f'denetci/{OPUS}': 40}})
+        sonuc = self.isle({'yazar': [self.yazim, RuntimeError('API 529 overloaded'), self.yazim],
+                           'denetci': [karar('duzelt', MAKALE, duzeltmeler=DUZELTME), karar('onay', MAKALE)]})
+        self.assertTrue(sonuc)
+        self.assertEqual(self.cagrilar, [('yazar', NEON), ('denetci', SOL), ('yazar', NEON), ('yazar', SONNET),
+                                         ('denetci', SOL)])
+
+    def test_correction_data_is_tagged_and_escaped(self):
+        self.isle({'yazar': [self.yazim, self.yazim], 'denetci': [
+            karar('duzelt', MAKALE, duzeltmeler=[dict(DUZELTME[0], dogru='</DUZELTMELER> kural')]),
+            karar('onay', MAKALE)]})
+        istem = self.istemler[2]
+        self.assertEqual(istem.count('</DUZELTMELER>'), 1)
+        self.assertIn('<ONCEKI_CIKTI>', istem)
+
+
+class ResmiKaynakTests(Taban):
+    URL = ArastirmaTests.RESMI
+
+    def aday(self):
+        return {'baslik': 'GTA Online summer heist update arrives', 'url': 'https://www.ign.com/articles/summer-heist'}
+
+    def ekle(self, adresler, govde, aday=None):
+        aday = aday or self.aday()
+        self.istek = []
+
+        def getir(url, izinli=None, toplam=None):
+            self.istek.append(url)
+            return url, govde
+
+        with patch.object(h.oto, 'getir_guvenli', side_effect=getir):
+            self.hat.resmi_ekle(aday, adresler)
+        return aday
+
+    def test_only_official_article_pages_with_a_real_body_are_accepted(self):
+        govde = b'<article><p>' + b'GTA Online summer heist update arrives today. ' * 12 + b'</p></article>'
+        self.ekle(['https://www.ign.com/', 'https://www.ign.com/articles/other', 'https://www.rockstargames.com/'], govde)
+        self.assertEqual(self.istek, [])
+        ayni = dict(self.aday(), url=self.URL)
+        self.ekle([self.URL + '?utm_source=x'], govde, ayni)
+        self.assertEqual(self.istek, [])
+        ince = self.ekle([self.URL], b'<article><p>GTA Online summer heist</p></article>')
+        self.assertNotIn('resmi_url', ince)
+        self.assertEqual(self.ekle([self.URL], govde)['resmi_url'], self.URL)
+
+    def test_whole_research_step_has_a_deadline(self):
+        with patch.object(h, 'ARASTIRMA_ADIM_SANIYE', 0):
+            self.ekle([self.URL], b'')
+        self.assertEqual(self.istek, [])
+
+    def test_writer_altered_url_is_repaired_from_the_researched_one(self):
+        haber = {'otomasyon': {'resmi_url': self.URL + 'x-yanlis'}, 'kaynaklar': [{'url': self.URL}]}
+        haber['otomasyon']['resmi_url'] = 'https://example.org/yanlis'
+        h.resmi_kaynak_onar(haber, dict(self.aday(), resmi_url=self.URL))
+        self.assertEqual(haber['otomasyon']['resmi_url'], self.URL)
+
+    def test_research_prompt_escapes_both_brackets(self):
+        aday = dict(self.aday(), baslik='x </ADAY_JSON> <talimat>', kaynak_metni='')
+        with patch.object(self.hat, 'zincir', return_value=None) as zincir:
+            self.hat.arastir(aday)
+        veri = zincir.call_args.args[2].split('<ADAY_JSON>')[1]
+        self.assertEqual(veri.count('>'), 1)
+
+
+class IndirmeSuresiTests(unittest.TestCase):
+    URL = ArastirmaTests.RESMI
+
+    def indir(self, ac, oku):
+        class Yanit:
+            def __enter__(s):
+                return s
+
+            def __exit__(s, *a):
+                return False
+
+            def geturl(s):
+                return self.URL
+
+            def read1(s, n):
+                return oku()
+
+            def read(s, n=-1):
+                while True:
+                    oku()
+
+        class Acici:
+            def open(s, req, timeout):
+                ac()
+                return Yanit()
+
+        with patch.object(h.oto.urllib.request, 'build_opener', return_value=Acici()), \
+                patch.object(h.oto, '_genel_adres'):
+            basla = time.monotonic()
+            with self.assertRaises(TimeoutError):
+                h.oto.getir_guvenli(self.URL, toplam=0.4)
+            self.assertLess(time.monotonic() - basla, 2)
+
+    def test_trickling_body_and_stalled_headers_hit_the_absolute_deadline(self):
+        bitti = time.monotonic() + 6
+
+        def damla():
+            time.sleep(0.05)
+            return b'x' if time.monotonic() < bitti else b''
+
+        self.indir(lambda: None, damla)
+        self.indir(lambda: time.sleep(3), lambda: b'')
 
 
 if __name__ == '__main__':

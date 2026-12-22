@@ -22,7 +22,7 @@ KARAR = json.dumps({'kararlar': [{'id': 'a', 'karar': 'onay', 'neden': 'uygun', 
 
 
 def sunucu():
-    return h.oku(ROOT / 'otomasyon/modeller-sunucu.json')
+    return dict(h.oku(ROOT / 'otomasyon/modeller-sunucu.json'), antigravity_acik=True)
 
 
 def opus():

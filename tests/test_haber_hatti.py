@@ -177,7 +177,7 @@ class HatTests(unittest.TestCase):
 
         for writer in config['yazar']:
             hat = self.hat
-            hat.config = dict(config, denetci=[dict(s) for s in config['denetci']])
+            hat.config = dict(config, antigravity_acik=True, denetci=[dict(s) for s in config['denetci']])
             hat.kapali_modeller.clear()
             hat.unavailable.clear()
             hat.saglik.veri.clear()

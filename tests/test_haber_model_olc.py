@@ -40,7 +40,10 @@ class OlcTests(unittest.TestCase):
                     self.assertEqual(stage, 'eleme', 'ücretsiz model yayın metni yazmaz veya onaylamaz')
                     self.assertIn(spec['ad'], olc.ONAYLI_MODELLER)
                     self.assertFalse(any(x in spec['ad'].lower() for x in YASAK), spec['ad'])
-            # Hiçbir aşama tek sağlayıcıya bağlı kalmaz: en az iki sağlayıcı yedek olur.
+            # Hiçbir aşama tek sağlayıcıya bağlı kalmaz: en az iki sağlayıcı yedek olur. Araştırmanın yedeği modelsiz
+            # bağlantı çıkarımıdır (Codex web araması kapalı, Antigravity yalıtımı ölçülmedi).
+            if stage == 'arastirma':
+                continue
             self.assertGreaterEqual(len({s['tur'] for s in config[stage]}), 2, stage)
 
     def test_free_models_never_write_published_text(self):
@@ -64,7 +67,8 @@ class OlcTests(unittest.TestCase):
     def test_free_models_remain_only_as_the_last_eleme_fallback(self):
         config = json.loads((ROOT / 'otomasyon/modeller-sunucu.json').read_text(encoding='utf-8'))
         self.assertEqual([s['ad'] for s in config['eleme'] if not s.get('abonelik_onay')], [VL, ACIK])
-        self.assertEqual([s['ad'] for s in config['eleme'][-2:]], [VL, ACIK])
+        # Abonelik yazıma saklanır: Sonnet elemede ücretsiz modellerden sonra, en sonda.
+        self.assertEqual([s['ad'] for s in config['eleme']], ['gemini-4-neon', 'gpt-6.1-sol', VL, ACIK, 'claude-sonnet-5-6'])
 
     def test_writer_prompt_sets_per_paragraph_minimums_so_bodies_clear_the_length_gate(self):
         # Ölçüm: eski istemle tr gövdeleri 57–79 kelime (alt sınır 80) ve zh 77–128 karakter (alt sınır 160) çıkıyordu.
