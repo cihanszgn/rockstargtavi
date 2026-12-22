@@ -80,7 +80,7 @@ class DogrulanabilirlikTests(unittest.TestCase):
         # Yazarın atfı adı anmıyorsa (IGN ≠ Jeuxvideo.com) cümle eklenir; adı ve atfı olan metne dokunulmaz.
         self.assertNotEqual(article['diller']['en']['metin'], before_en)
         self.assertTrue(article['diller']['de']['metin'].startswith('Laut Jeuxvideo.com stimmt das.'))
-        self.assertTrue(article['diller']['tr']['metin'].startswith('Jeuxvideo.com iddiasına göre'))
+        self.assertTrue(article['diller']['tr']['metin'].startswith('Bu bilginin kaynağı Jeuxvideo.com;'))
         official = {'diller': {'tr': {'metin': filler}}, 'otomasyon': {'teyit_turu': 'resmi'}}
         h.tek_kaynak_atfini_ekle(official)
         self.assertEqual(official['diller']['tr']['metin'], filler)

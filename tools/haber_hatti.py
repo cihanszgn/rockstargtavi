@@ -831,14 +831,16 @@ TEK_KAYNAK_ETIKET = {'tr': 'İddia: ', 'en': 'Rumor: ', 'es': 'Rumor: ', 'fr': '
                      'de': 'Gerücht: ', 'nl': 'Gerucht: ', 'zh': '传闻：'}
 
 
+# Zorunlu sistem bildirimi: yalnız bildiğimizi söyler (haber kimden, bizim resmî teyidimiz yok); yayının "doğrulanmadı"
+# dediğini İDDİA ETMEZ. denetci-gorev.txt aynı yedi cümleyi birebir taşır.
 TEK_KAYNAK_ATIF = {
-    'tr': '{ad} iddiasına göre bu bilgi resmî olarak doğrulanmış değil.',
-    'en': 'According to {ad}, this report has not been officially confirmed.',
-    'es': 'Según {ad}, esta información aún no ha sido confirmada oficialmente.',
-    'fr': 'Selon {ad}, cette information n’a pas été confirmée officiellement.',
-    'de': 'Laut {ad} ist diese Meldung offiziell noch nicht bestätigt.',
-    'nl': 'Volgens {ad} is dit bericht nog niet officieel bevestigd.',
-    'zh': '据 {ad} 报道，该消息尚未得到官方证实。',
+    'tr': 'Bu bilginin kaynağı {ad}; elimizde resmî bir teyit yok, bu yüzden iddia olarak aktarıyoruz.',
+    'en': 'This report comes from {ad}; we have no official confirmation, so treat it as unconfirmed.',
+    'es': 'Esta información procede de {ad}; no tenemos confirmación oficial, así que la tratamos como un rumor.',
+    'fr': 'Cette information provient de {ad} ; sans confirmation officielle, nous la traitons comme une rumeur.',
+    'de': 'Diese Meldung stammt von {ad}; uns liegt keine offizielle Bestätigung vor, sie gilt daher als unbestätigt.',
+    'nl': 'Dit bericht komt van {ad}; wij hebben geen officiële bevestiging en beschouwen het als onbevestigd.',
+    'zh': '本消息来自 {ad}；我们尚未获得官方证实，请视为传闻。',
 }
 
 
@@ -858,7 +860,7 @@ def tek_kaynak_atfini_ekle(article):
         if not pattern or not sentence or not isinstance(text, dict) or not isinstance(text.get('metin'), str) or not ad:
             continue
         body = re.sub("[’‘´`']", ' ', text['metin'])
-        named = f' {oto.norm(ad)} ' in f' {oto.norm(body)} '
+        named = oto.ad_geciyor(ad, body)
         attributed = re.search(pattern, oto.norm(body) if lang != 'zh' else body)
         if named and attributed:
             continue
@@ -1375,6 +1377,7 @@ class Hat:
         self.arastirma_sayisi = 0
         self.arastirma_deneme = 0
         self.yazim_isleri = {}
+        self.duzeltme_izinli = None
         # Doğrulayıcı, modelin bu çıktıdan sonra düzeltme hakkı kalıp kalmadığını bilir (senaryo düzeltmesi yalnız
         # hak varsa istenir). Zincir dışından çağrılan doğrulama son deneme sayılır.
         self.zincir_son_deneme = True
@@ -2346,7 +2349,7 @@ class Hat:
             if platform_cikan and isinstance(article['otomasyon'], dict):
                 article['otomasyon']['platform_cikarilan'] = platform_cikan
             ornek_bulasmasi(value, candidate)
-            kaynak_koruma(article, candidate)
+            kaynak_koruma(article, candidate, getattr(self, 'duzeltme_izinli', None))
             # API olguları modelden geri üretilmez; tarayıcının gerçek yanıtından taşınır.
             if candidate.get('resmi_veri'):
                 article.setdefault('otomasyon', {})['resmi_veri'] = candidate['resmi_veri']
@@ -2562,6 +2565,11 @@ class Hat:
         taslak = {p: p.read_bytes() for p in dosyalar()}
         senaryolar = {p.stem[len(oid) + 1:]: json.loads(b) for p, b in taslak.items()}
 
+        # Yalnız düzeltmede: yöneticinin kendi yazdığı "dogru" metnindeki sayı ve adlar, aynı dilde kanıt sayılır.
+        izinli = {}
+        for d in duzeltmeler:
+            izinli.setdefault(d['dil'], []).append(d['dogru'])
+
         def validate(value):
             haber_kokune_tasi(value)
             haber = value.get('haber')
@@ -2579,6 +2587,7 @@ class Hat:
             temizle()
             senaryo_hatalari.clear()
             try:
+                self.duzeltme_izinli = izinli
                 sonuc = dogrula(value)
                 if sonuc.get('durum') != 'yazildi':
                     hata('düzeltilen haber paket doğrulamasından geçmedi')
@@ -2588,6 +2597,8 @@ class Hat:
             except Exception:
                 temizle()
                 raise
+            finally:
+                self.duzeltme_izinli = None
             return sonuc
 
         istek = (prompt + '\nDÜZELTME İSTEĞİ (yayın yöneticisi): aşağıdaki önceki haberinde yalnız listelenen kusurları '

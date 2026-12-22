@@ -677,6 +677,15 @@ def dogrulanmamis_etiketi(baslik, dil):
     return bool(re.match(rf'^[\[(【（]?\s*(?:{DOGRULANMAMIS_ETIKET[dil]})\s*(?:[\])】）]|[:：|—–-])', head))
 
 
+def ad_geciyor(ad, metin):
+    """Yayın adı metinde ayrı kelime olarak geçiyor mu.
+
+    norm() ASCII dışını iz bırakmadan siler: "Watch报道，卡普空于12月" → "watch12" olur ve ad bulunamazdı. Çince harf,
+    tam genişlik noktalama ve tırnaklar önce boşluğa çevrilir. Kesme işareti de ek ayırır (IGN’e, d’après)."""
+    body = re.sub("[´`'\u2010-\u206f\u3000-\u9fff\uf900-\ufaff\uff00-\uffef]", ' ', metin)
+    return f' {norm(ad)} ' in f' {norm(body)} '
+
+
 def tek_kaynak_denetle(auto, incoming, texts):
     claim = auto.get('tek_kaynak')
     if auto.get('dogrulanmamis') is not True:
@@ -697,7 +706,7 @@ def tek_kaynak_denetle(auto, incoming, texts):
             raise ValueError(f'{lang}: başlık görünür doğrulanmamış iddia etiketiyle başlamalı (ör. "İddia: ...", "Rumor: ...")')
         # Kesme işareti ek ayırır (Türkçe "IGN’e göre", Fransızca "d’après"); norm onu silip kelimeyi yapıştırmasın.
         body = re.sub("[’‘´`']", ' ', text.get('metin', ''))
-        if f" {norm(source['ad'])} " not in f' {norm(body)} ':
+        if not ad_geciyor(source['ad'], body):
             raise ValueError(f'{lang}: metin kaynak yayının adını ({source["ad"]}) açıkça anmalı')
         if not re.search(DOGRULANMAMIS_ATIF[lang], norm(body) if lang != 'zh' else body):
             raise ValueError(f'{lang}: metin iddiayı kaynağa atfetmeli ("iddia ediliyor", "according to X"); olgu gibi yazılamaz')

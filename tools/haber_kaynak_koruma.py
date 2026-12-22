@@ -245,14 +245,27 @@ def sadik_yuvarlama(value, source_numbers):
     return False
 
 
-def denetle(article, candidate):
+def denetle(article, candidate, izinli=None):
+    """izinli={dil: [metin]}: yalnız o dilin metni için ek kanıt (yayın yöneticisinin düzeltme metni)."""
     source = kaynak_metni(candidate)
-    canonical = norm(source)
     translations = article.get('diller', {})
     texts = {lang: '\n'.join(str(v.get(k) or '') for k in ('baslik', 'ozet', 'metin'))
              for lang, v in translations.items() if isinstance(v, dict)}
-    output = '\n'.join(texts.values()) + '\n' + str(article.get('oyun', ''))
-    output += '\n' + ' '.join(article.get('platform', []))
+    ortak = str(article.get('oyun', '')) + '\n' + ' '.join(article.get('platform', []))
+    en = translations.get('en', {})
+    en = en if isinstance(en, dict) else {}
+    if not izinli:
+        errors = _fazlalar('\n'.join(texts.values()) + '\n' + ortak, en, source)
+    else:
+        parcalar = [(text, en if lang == 'en' else {}, '\n'.join([source, *izinli.get(lang, [])]))
+                    for lang, text in texts.items()] + [(ortak, {}, source)]
+        errors = list(dict.fromkeys(e for parca in parcalar for e in _fazlalar(*parca)))
+    if errors:
+        raise ValueError('hallucination-reject: ' + '; '.join(errors[:15]))
+
+
+def _fazlalar(output, en, source):
+    canonical = norm(source)
     errors = []
     source_numbers = sayilar(source)
     extra_numbers = {n for n in sayilar(output) - source_numbers if not sadik_yuvarlama(n, source_numbers)}
@@ -279,8 +292,6 @@ def denetle(article, candidate):
                 errors.append('kaynakta olmayan ay: ' + month[0])
     # İngilizce özel adlar, bütün dillerde kısaltmalar ve marka yazımları korunur.
     # Manşet (Title Case olmayan başlık hariç) ve cümle başları özel ad kanıtı sayılmaz; ortada geçen büyük harf denetlenir.
-    en = translations.get('en', {})
-    en = en if isinstance(en, dict) else {}
     en_parts = [str(en.get('ozet') or ''), str(en.get('metin') or '')]
     en_baslik = str(en.get('baslik') or '')
     if en_baslik and not baslik_title_case(en_baslik):
@@ -314,10 +325,12 @@ def denetle(article, candidate):
         if any(re.fullmatch(pattern, n) and re.search(pattern, canonical)
                for pattern in (*PLATFORMLAR.values(), *PARALAR.values())):
             continue
+        # Kaynaktaki UTC zaman damgası ("…T16:00:00.000Z", "+00:00") saat diliminin kanıtıdır.
+        if n == 'utc' and re.search(r'\d:\d{2}(?:\.\d+)?(?:z\b|\+00:?00)', canonical):
+            continue
         # Ay kısaltması ("Dec", "Jan") kaynakta tam adıyla ("December") geçiyorsa aynı aydır (2026-12-10 yanlış reddi).
         if len(n) >= 3 and any(w.startswith(n) and len(w) > len(n) for month in AYLAR for w in month
                                if any(ay_var(source, x) for x in month)):
             continue
         errors.append('kaynakta olmayan özel ad: ' + name)
-    if errors:
-        raise ValueError('hallucination-reject: ' + '; '.join(errors[:15]))
+    return errors

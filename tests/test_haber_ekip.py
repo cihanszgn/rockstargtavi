@@ -791,5 +791,92 @@ class IndirmeSuresiTests(unittest.TestCase):
         self.indir(lambda: time.sleep(3), lambda: b'')
 
 
+# 2026-12-22 08:10 canlı turu: kodumuz yöneticinin istediği düzeltmeyi bozdu.
+ZH_YAZAR = ('据GAME Watch报道，卡普空于12月22日公开了科幻动作冒险游戏《Pragmata》的一款杯面联动服装。'
+            '这一消息仅来自该媒体的单一报道，目前尚未通过官方页面另行证实，因此请读者暂时将其视为传闻。')
+EN_DOGRU = ('The campaign lasts only 24 hours: it started on December 21 at 16:00 UTC and ends on December 22 '
+            'at 16:00 UTC.')
+TR_DOGRU = "Kampanya yalnızca 24 saat sürüyor: 21 Aralık'ta 16.00 UTC'de başladı, 22 Aralık'ta 16.00 UTC'de bitiyor."
+EPIC = {'baslik': 'Demonic Mahjong', 'url': 'https://store.epicgames.com/en-US/p/demonic-mahjong-b2778d',
+        'kaynak_metni': 'Demonic Mahjong is free.', 'tarih': '2026-12-21',
+        'resmi_veri': {'oyun': 'Demonic Mahjong', 'baslangic': '2026-12-21T16:00:00.000Z',
+                       'bitis': '2026-12-22T16:00:00.000Z'}}
+
+
+def haber(**diller):
+    return {'oyun': 'Demonic Mahjong', 'platform': [], 'diller': {
+        d: {'baslik': 'Demonic Mahjong', 'ozet': 'Demonic Mahjong', 'metin': m} for d, m in diller.items()}}
+
+
+class AtifCumlesiTests(unittest.TestCase):
+    def tek(self, **metinler):
+        return {'otomasyon': {'teyit_turu': 'tek_kaynak', 'tek_kaynak': {'ad': 'GAME Watch'}},
+                'diller': {d: {'metin': m} for d, m in metinler.items()}}
+
+    def test_writers_own_chinese_attribution_is_recognised(self):
+        article = self.tek(zh=ZH_YAZAR)
+        h.tek_kaynak_atfini_ekle(article)
+        self.assertEqual(article['diller']['zh']['metin'], ZH_YAZAR)
+
+    def test_sentence_states_only_what_we_know_and_the_rule_still_accepts_it(self):
+        article = self.tek(**{d: 'x' for d in h.oto.DILLER})
+        h.tek_kaynak_atfini_ekle(article)
+        yasak = ('According to', 'Según', 'Selon', 'Laut ', 'Volgens', 'iddiasına göre', '报道')
+        gorev = (ROOT / 'otomasyon/denetci-gorev.txt').read_text(encoding='utf-8')
+        for lang in h.oto.DILLER:
+            metin = article['diller'][lang]['metin']
+            self.assertIn('GAME Watch', metin, lang)
+            self.assertFalse(any(x in metin for x in yasak), metin)
+            self.assertTrue(h.oto.ad_geciyor('GAME Watch', metin), lang)
+            govde = metin if lang == 'zh' else h.oto.norm(metin.replace('’', ' '))
+            self.assertRegex(govde, h.oto.DOGRULANMAMIS_ATIF[lang])
+            self.assertIn(h.TEK_KAYNAK_ATIF[lang], gorev, lang)
+        onceki = json.dumps(article, ensure_ascii=False)
+        h.tek_kaynak_atfini_ekle(article)
+        self.assertEqual(json.dumps(article, ensure_ascii=False), onceki)
+
+    def test_the_name_is_still_required(self):
+        self.assertFalse(h.oto.ad_geciyor('GAME Watch', '据报道，卡普空于12月22日公开了服装。'))
+        self.assertFalse(h.oto.ad_geciyor('IGN', 'Capcom designs new things'))
+
+
+class DuzeltmeKanitiTests(unittest.TestCase):
+    def test_managers_numbers_are_allowed_only_in_their_language(self):
+        h.kaynak_koruma(haber(en=EN_DOGRU, tr=TR_DOGRU), EPIC, {'en': [EN_DOGRU], 'tr': [TR_DOGRU]})
+        with self.assertRaisesRegex(ValueError, '24'):
+            h.kaynak_koruma(haber(en=EN_DOGRU, tr=TR_DOGRU), EPIC, {'en': [EN_DOGRU]})
+        with self.assertRaisesRegex(ValueError, '37'):
+            h.kaynak_koruma(haber(en=EN_DOGRU + ' It has 37 levels.'), EPIC, {'en': [EN_DOGRU]})
+        with self.assertRaisesRegex(ValueError, '24'):
+            h.kaynak_koruma(haber(en=EN_DOGRU), EPIC)
+
+    def test_utc_is_known_from_a_utc_timestamp(self):
+        metin = 'The offer on the store ends at 16:00 UTC.'
+        h.kaynak_koruma(haber(en=metin), EPIC)
+        yerel = dict(EPIC, resmi_veri={'bitis': '2026-12-22T16:00:00+03:00'})
+        with self.assertRaisesRegex(ValueError, 'UTC'):
+            h.kaynak_koruma(haber(en=metin), yerel)
+
+
+class DuzeltmeTuruTests(Taban):
+    setUp, isle = DuzeltTests.setUp, DuzeltTests.isle
+
+    def ek(self):
+        article = json.loads(json.dumps(self.article))
+        article['diller']['en']['metin'] += ' ' + EN_DOGRU
+        return json.dumps({'durum': 'yazildi', 'haber': article, 'senaryolar': None})
+
+    def test_correction_with_the_managers_facts_passes(self):
+        duzeltme = [{'alan': 'metin', 'dil': 'en', 'yanlis': 'two calendar days', 'dogru': EN_DOGRU}]
+        sonuc = self.isle({'yazar': [self.yazim, self.ek()], 'denetci': [
+            karar('duzelt', MAKALE, duzeltmeler=duzeltme), karar('onay', MAKALE)]})
+        self.assertTrue(sonuc, self.hat.sonuc['atlanan'])
+        self.assertIsNone(self.hat.duzeltme_izinli)
+
+    def test_a_first_draft_keeps_the_full_check(self):
+        with self.assertRaises(AssertionError):
+            self.isle({'yazar': [self.ek()] * 8, 'denetci': []})
+
+
 if __name__ == '__main__':
     unittest.main()
