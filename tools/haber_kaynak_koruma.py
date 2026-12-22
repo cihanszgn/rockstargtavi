@@ -386,6 +386,57 @@ def _turkiye_saati_aniyor(text):
     return bool(TURKIYE_SAATI_RE.search(folded) or (TURKIYE_ULKE_RE.search(folded) and UTC_ARTI_3_RE.search(folded)))
 
 
+# Etiket Çince harfe veya rakama bitişik olabilir ("为UTC", "14:00UTC"); bu yüzden sözcük sınırı kullanılmaz.
+_DILIM_OFSET = r'(?P<{0}saat>\d{{1,2}})(?:[:.]?(?P<{0}dakika>00|30|45)(?!\d))?(?!\d)'
+DILIM_ETIKETI_RE = re.compile(
+    r'(?P<ac>[(\[]\s*)?(?:协调世界时|世界协调时间|格林[尼威]治标准时间|(?<![a-z])(?:utc|gmt)(?![a-z]))'
+    # "+" her yazımda ofsettir; "-" yalnız rakama bitişikse veya ayraç içindeyse. "UTC - 11:00" bir aralıktır.
+    r'(?:\s*[+±]\s*' + _DILIM_OFSET.format('arti_') +
+    r'|\s*-' + _DILIM_OFSET.format('eksi_') +
+    r'(?![:.]\d\d(?![:.\d月])|h\d\d|/\d{1,2}(?![\d:.]))'
+    r'|(?(ac)\s*-\s*|(?!))' + _DILIM_OFSET.format('ayrac_') + r'(?=\s*[)\]]))?'
+    r'|(?:[(\[]|(?<=:\d\d))\s*\+00:?00(?!\d)')
+# "06:00 UTC-11:00 UTC", "1 Dec 06:00 UTC-10 Dec 06:00 UTC": çizgiden sonrası [tarih] saat + yalın etiketse aralığın bitişidir.
+ARALIK_SONU_RE = re.compile(
+    r'(?:(?:\d{1,2}[./]\d{1,2}(?:[./]\d{2,4})?(?![\d:])|\d{1,2}月\d{1,2}日|\d{1,2}\.?\s*(?:jan|feb|fev|mar|maa|apr|avr|abr|ma[iy]|mei|ju[nli]|'
+    r'aug|ago|aou|sep|oct|okt|nov|dec|dez|dic|ene|oca|sub|nis|haz|tem|agu|eyl|eki|kas|ara)[a-z]*\.?),?\s*(?:\d{4},?\s+)?)?'
+    r'\d{1,2}(?:[:.h]\d{0,2}){0,2}\s*(?:[ap]\.?m\.?\s*)?(?:utc|gmt)(?![a-z])'
+    # Ardından kendi ofseti veya saati gelen etiket yeni bir saatin etiketidir ("UTC-5 UTC: 19:00").
+    r'(?!\s*(?:时间|[+±]\s*\d|:?\s*\d{1,2}[:.]\d\d(?!\s*-)))(?!\s?-\d)')
+
+
+def saat_dilimleri(text):
+    """Metindeki UTC/GMT etiketlerinin dakika cinsinden ofsetleri; yalın UTC 0'dır."""
+    # Satır sonu ayrı duran etiketleri ayırır; tam genişlikteki "（UTC＋８）" yazımını norm() düzler.
+    # Kısa çizgiler "-" olur; uzun çizgi cümle ayracı olduğu için boşluklu yazılır ("UTC—2 hours" ofset değildir).
+    metin = norm(re.sub('[\u2014\u2015\ufe58]', ' - ', str(text or '').replace('\n', ' | ')))
+    metin = re.sub('[\u2010-\u2013\u2212]', '-', metin)
+    dilimler = set()
+    for m in DILIM_ETIKETI_RE.finditer(metin):
+        if m['eksi_saat'] and ARALIK_SONU_RE.match(metin, m.start('eksi_saat')):
+            dilimler.add(0)
+            continue
+        yon = next((y for y in ('arti_', 'eksi_', 'ayrac_') if m[y + 'saat']), None)
+        ofset = int(m[yon + 'saat']) * 60 + int(m[yon + 'dakika'] or 0) if yon else 0
+        dilimler.add(0 if ofset > 14 * 60 else ofset if yon == 'arti_' else -ofset)
+    return dilimler
+
+
+def saat_dilimi_hatasi(output, source):
+    """Kaynak saati ofsetle veriyorsa ("14:00 (UTC+8)") haber aynı ofseti yazar; yalın "UTC" saatleri kaydırır.
+
+    Rakamlar tuttuğu için sayı denetimi bunu göremez. Kaynak ayrıca yalın UTC saati verse de hangi saatin hangi
+    etikete ait olduğu güvenle eşleştirilemez; o durumda da yalnız ofsetli yazım kabul edilir (2026-12-22 incelemesi).
+    Kayıttaki yayın zaman damgası ("…Z") bir etiket değildir."""
+    yaz = lambda d: 'UTC' if not d else f'UTC{"-" if d < 0 else "+"}{abs(d) // 60}' + (f':{abs(d) % 60:02d}' if d % 60 else '')
+    kaynak = saat_dilimleri(source) - {0}
+    fazla = saat_dilimleri(output) - kaynak
+    if not kaynak or not fazla:
+        return None
+    return (f'kaynaktaki saat dilimi eksik veya yanlış yazılmış: {", ".join(map(yaz, sorted(fazla)))} '
+            f'(saatleri kaynaktaki {", ".join(map(yaz, sorted(kaynak)))} etiketiyle yaz)')
+
+
 def kaynak_metni(candidate):
     refs = [candidate, *candidate.get('ilgili_kaynaklar', [])]
     # Modelin kendi yazdığı URL/kanıt/metin doğrulamanın girdisi olamaz.
@@ -504,6 +555,9 @@ def _fazlalar(output, en, source, epic_veri=None):
         yanlis = _yanlis_saatler(output, epic_veri, epic_tr_saat, source)
         if yanlis:
             errors.append('Türkiye saatiyle eşleşmeyen saat: ' + ', '.join(dict.fromkeys(yanlis)))
+    dilim = saat_dilimi_hatasi(output, source)
+    if dilim:
+        errors.append(dilim)
     source_numbers = sayilar(source)
     sayi_metni = _yerel_saatleri_cikar(output, epic_veri) if epic_tr_saat else output
     extra_numbers = {n for n in sayilar(sayi_metni) - source_numbers if not sadik_yuvarlama(n, source_numbers)}

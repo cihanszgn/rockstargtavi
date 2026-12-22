@@ -13,6 +13,7 @@ from unittest.mock import patch
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import haber_hatti as h  # noqa: E402
+import haber_kaynak_koruma as koruma
 
 OPUS, SONNET, SOL, NEON = 'claude-opus-5-6', 'claude-sonnet-5-6', 'gpt-6.1-sol', 'gemini-4-neon'
 NVIDIA_VL = 'nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b'
@@ -906,6 +907,107 @@ PS_BLOG = {
     'tarih': '2026-12-21T16:00:00+00:00', 'resmi_aday': True,
     'kaynak_metni': 'Today, we are launching official mod support for S.T.A.L.K.E.R. 2 on PS5. TR region note.',
 }
+
+
+class SaatDilimiTests(unittest.TestCase):
+    """Kaynak "UTC+8" derken haberin "UTC" yazması saatleri 8 saat kaydırır (2026-12-22 inceleme bulgusu)."""
+    ADAY = {'baslik': 'Demonic Mahjong', 'yayin': '2026-12-22T06:00:00.000Z',
+            'kaynak_metni': 'Aniimo update 2026/12/24 14:00 ~ 19:00 (UTC+8)'}
+
+    def test_ofsetli_kaynakta_yalin_utc_reddedilir(self):
+        for dil, metin in (('en', 'The Aniimo update runs from 14:00 to 19:00 UTC.'),
+                           ('tr', 'Aniimo güncellemesi 14.00-19.00 (UTC) arasında.'),
+                           ('de', 'Das Aniimo-Update läuft von 14:00 bis 19:00 Uhr UTC+0.'),
+                           ('en', 'The Aniimo update runs from 14:00UTC to 19:00UTC.'),
+                           ('en', 'The Aniimo update starts at 14:00(+00:00).'),
+                           ('zh', 'Aniimo更新时间为UTC 14:00至19:00。'), ('zh', 'Aniimo于14:00至19:00 UTC开始。'),
+                           ('zh', 'Aniimo更新时间为协调世界时14:00至19:00。')):
+            with self.subTest(dil=dil), self.assertRaisesRegex(ValueError, r'saat dilimi eksik veya yanlış.*UTC\+8'):
+                h.kaynak_koruma(haber(**{dil: metin}), self.ADAY)
+
+    def test_ayni_ofset_ve_yalin_utc_veren_kaynak_gecer(self):
+        for metin in ('The Aniimo update runs from 14:00 to 19:00 (UTC+8).', 'The Aniimo update starts at 14:00 UTC +8.'):
+            h.kaynak_koruma(haber(en=metin), self.ADAY)
+        for kaynak in ('14:00（UTC+8）', '为UTC+8 14:00', '14:00UTC+08:00', '14:00 GMT–8'):
+            with self.subTest(kaynak=kaynak), self.assertRaisesRegex(ValueError, 'saat dilimi'):
+                h.kaynak_koruma(haber(en='The Aniimo update starts at 14:00 UTC.'),
+                                dict(self.ADAY, kaynak_metni='Aniimo update ' + kaynak))
+        # Kaynak iki dilim birden verirse yalnız ofsetli yazım güvenlidir.
+        iki = dict(self.ADAY, kaynak_metni='Aniimo update 2026/12/24 14:00 ~ 19:00 (UTC+8), 06:00 ~ 11:00 UTC')
+        h.kaynak_koruma(haber(en='The Aniimo update runs from 14:00 to 19:00 (UTC+8).'), iki)
+        for dil, metin in (('en', 'The Aniimo update starts at 14:00 UTC.'), ('en', 'The Aniimo update runs from 14:00 to 11:00 UTC.'),
+                           ('nl', 'De Aniimo-update is van 14:00 tot 19:00 uur UTC.'),
+                           ('zh', 'Aniimo更新时间为UTC时间14:00至19:00。'), ('en', 'The Aniimo update starts at 14:00 on December 24 (UTC).')):
+            with self.subTest(metin=metin), self.assertRaisesRegex(ValueError, 'saat dilimi'):
+                h.kaynak_koruma(haber(**{dil: metin}), iki)
+        # Ardından yeniden etiket gelen "UTC-11:00 UTC" aralıktır; "UTC-05:00" ayraçlı ayraçsız ofsettir.
+        aralik = dict(self.ADAY, kaynak_metni='Aniimo update 06:00 UTC-11:00 UTC')
+        h.kaynak_koruma(haber(en='The Aniimo update runs from 06:00 to 11:00 UTC.'), aralik)
+        with self.assertRaisesRegex(ValueError, 'saat dilimi'):
+            h.kaynak_koruma(haber(en='The Aniimo update runs 14:00 UTC-19:00.'), self.ADAY)
+        for yazim in ('(UTC-05:00)', 'UTC-05:00', 'GMT-05:00', 'UTC-0500', 'UTC-5'):
+            kaynak = 'Aniimo update at 14:00 ' + yazim
+            for dogru in ('(UTC-5)', 'UTC-5', 'UTC-05:00'):
+                with self.subTest(yazim=yazim, dogru=dogru):
+                    self.assertIsNone(koruma.saat_dilimi_hatasi('at 14:00 ' + dogru, kaynak))
+            for yanlis in ('UTC', '(UTC+5)', 'UTC+0'):
+                with self.subTest(yazim=yazim, yanlis=yanlis):
+                    self.assertIn('saat dilimi', koruma.saat_dilimi_hatasi('at 14:00 ' + yanlis, kaynak) or '')
+        with self.assertRaisesRegex(ValueError, 'saat dilimi'):
+            h.kaynak_koruma(haber(en='The Aniimo update starts at 14:00 UTC.'),
+                            dict(self.ADAY, kaynak_metni='Aniimo update 14:00 UTC-05:00'))
+        h.kaynak_koruma(haber(en='The Aniimo update starts at 06:00 UTC.'),
+                        dict(self.ADAY, kaynak_metni='Aniimo update at 06:00 UTC'))
+
+    def test_etiket_ayristirma_sinirlari(self):
+        for metin, beklenen in (
+                ('14:00 (UTC - 05:00)', {-300}), ('14:00 (GMT − 5)', {-300}), ('14:00 (UTC + 8)', {480}),
+                # Almanca "am" ("24 Aralık'ta") saat eki değildir.
+                ('um 14:00 UTC-5 am 24. Dezember', {-300}), ('um 14:00 UTC-05:00 am 24. Dezember', {-300}),
+                # Yan yana etiketler birbirini yutmaz.
+                ('14:00 UTC+8\nUTC 19:00', {480, 0}), ('14:00 UTC-5\nUTC+8: 03:00', {-300, 480}),
+                ('06:00 UTC-5\nUTC-5 schedule', {-300}), ('14:00 UTC-05:00\nUTC 19:00', {-300, 0}),
+                ('14:00 UTC-05:00 / UTC+8 03:00', {-300, 480}),
+                ('14:00 UTC-5\nUTC: 19:00', {-300, 0}), ('14:00 UTC-05:00\nUTC (19:00)', {-300, 0}),
+                ('14:00 UTC-5\nUTC时间 19:00', {-300, 0}), ('14:00 UTC-5 UTC: 19:00', {-300, 0}),
+                # Tam genişlikte yazılan işaretler (Çince duyurular).
+                ('14:00 ~ 19:00（UTC＋8）', {480}), ('14:00（UTC－５）', {-300}), ('14:00 UTC＋08：00', {480}),
+                ('14:00 [UTC – 3:30]', {-210}), ('14:00 UTC -5', {-300}), ('14:00 UTC+5.30', {330}),
+                # Etiketten sonraki boşluklu çizgi ofset değil, aralık veya ayraçtır.
+                ('12/1 06:00 UTC - 12/10 06:00 UTC', {0}), ('1 Dec 06:00 UTC - 10 Dec 06:00 UTC', {0}),
+                ('Dec 24 (06:00 UTC - 10:00)', {0}), ('[06:00 GMT – 08:00]', {0}), ('( UTC - 5 )', {-300}),
+                ('06:00 UTC-11:00 UTC (Dec 24)', {0}), ('06:00 UTC-11:00 UTC: details', {0}),
+                # Eğik çizgiyle ayrılan iki saat.
+                ('14:00 UTC+8/06:00 UTC', {480, 0}), ('14:00 UTC-5/19:00 UTC', {-300, 0}), ('UTC+8/12/24', {480}),
+                ('06:00 UTC-11:00 UTC (07:00-12:00 CET)', {0}), ('06:00 UTC-11:00 UTC (14:00-19:00 UTC+8)', {0, 480}),
+                ('06h00 UTC-11h00 UTC', {0}), ('6h UTC-11h UTC', {0}), ('14h00 UTC-5', {-300}),
+                # Etikete bitişik iki nokta: ardından gelen saat veya tarih ofsetin dakikası değildir.
+                ('UTC+8：14:00~19:00', {480}), ('UTC-5：14:00~19:00', {-300}), ('UTC+8：12月24日 14:00', {480}),
+                ('UTC-5：12月24日 14:00', {-300}), ('UTC-05:00：14:00', {-300}), ('UTC+5:45', {345}), ('UTC-11:20 UTC', {0}),
+                # Bitişik aralık: bitiş tarihli, saniyeli veya ardından not/başka dilim gelen yazımlar.
+                ('06:00:00 UTC-11:00:00 UTC', {0}), ('01.12.2026 06:00 UTC-05.12.2026 06:00 UTC', {0}),
+                ('06:00 UTC-11:00 UTC — 5 hours', {0}), ('06:00 UTC-11:00 UTC - 24 Dec', {0}),
+                ('06:00 UTC-11:00 UTC: 07:00-12:00 CET', {0}), ('12月1日 06:00 UTC-12月10日 06:00 UTC', {0}),
+                ('1 Dec 06:00 UTC-10 Dec 06:00 UTC', {0}), ('1 Aralık 06:00 UTC-10 Aralık 06:00 UTC', {0}),
+                ('12/1 06:00 UTC-12/10 06:00 UTC', {0}),
+                # Ofsetin ardından gelen ayrı UTC saati aralık bitişi değildir.
+                ('14:00 UTC-5 19:00 UTC', {-300, 0}), ('14:00 UTC-5 and 19:00 UTC', {-300, 0}),
+                ('14:00 UTC-5, 19:00 UTC', {-300, 0}), ('um 14:00 UTC-5 am 24. Dezember 19:00 UTC', {-300, 0}),
+                # Uzun çizgi (—) cümle ayracıdır; ayraç içindeyse yine ofsettir.
+                ('06:00 UTC—2 hours before launch', {0}), ('06:00 UTC—3 days', {0}), ('14:00 (UTC—5)', {-300}),
+                # Etiketsiz sıfır ofset de UTC'dir.
+                ('14:00+00:00', {0}), ('14:00:00 +0000', {0}), ('2026-12-24T14:00:00+08:00', set()),
+                ('14:00 UTC - 2 hours', {0}), ('12/1 UTC-12/10 UTC', {0}), ('06.00 UTC - 11.00 UTC', {0}),
+                ('6:00 a.m. UTC - 11:00 a.m. UTC', {0}), ('6:00 a.m. UTC-11:00 a.m. UTC', {0}), ('06.00 UTC-11.00 UTC', {0}),
+                # Aralıklar ofset değildir.
+                ('06:00 UTC-11:00 UTC', {0}), ('06:00 UTC - 11:00 UTC', {0}), ('6:00 AM UTC-11:00 AM UTC', {0}),
+                ('6 AM UTC - 11 AM UTC', {0}), ('14:00 UTC - 19:00', {0}), ('14:00 UTC', {0}), ('14:00', set())):
+            with self.subTest(metin=metin):
+                self.assertEqual(koruma.saat_dilimleri(metin), beklenen)
+        for tire in '-‐‑‒–—−﹣－':
+            with self.subTest(tire=hex(ord(tire))):
+                self.assertEqual(koruma.saat_dilimleri(f'14:00 (UTC{tire}5)'), {-300})
+                self.assertEqual(koruma.saat_dilimleri(f'06:00 UTC {tire} 11:00 UTC'), {0})
 
 
 class YazarElemesiTests(unittest.TestCase):
