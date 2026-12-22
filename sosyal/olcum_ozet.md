@@ -1,17 +1,17 @@
 # Sosyal ölçüm özeti
 
-Son ölçüm: 2026-12-21 11:10 UTC. Ham veri: `sosyal/olcum.json`.
+Son ölçüm: 2026-12-22 10:45 UTC. Ham veri: `sosyal/olcum.json`.
 
 ## Hesaplar
 
-- instagram / tr: takipçi 15, önceki günden +0, ilk ölçümden +13, medya 226, son gün reach 5, son gün views 33
+- instagram / tr: takipçi 15, önceki günden +0, ilk ölçümden +13, medya 229, son gün reach 6, son gün views 29
 
 ## En çok izlenen 10 içerik
 
 | # | Platform | Tür | İçerik | İzlenme | Etkileşim | Yayın (TR) |
 |---|---|---|---|---|---|---|
-| 1 | instagram/tr | reel | elden-ring-xbox-disc-to-digital-program-2026-12- | 2905 | 29 | 15.12 22:45 |
-| 2 | instagram/tr | reel | escape-from-tarkov-sunucular-suresiz-kapali-2026 | 1805 | 44 | 14.12 21:27 |
+| 1 | instagram/tr | reel | elden-ring-xbox-disc-to-digital-program-2026-12- | 2907 | 29 | 15.12 22:45 |
+| 2 | instagram/tr | reel | escape-from-tarkov-sunucular-suresiz-kapali-2026 | 1806 | 44 | 14.12 21:27 |
 | 3 | instagram/tr | reel | helldivers-2-dune-desert-legionnaires-warbond-15 | 1455 | 21 | 09.12 22:45 |
 | 4 | instagram/tr | reel | apex-legends-javelin-anti-cheat-2026-11-24 | 1099 | 8 | 07.12 19:46 |
 | 5 | instagram/tr | reel | project-zomboid-build-42-23-guncelleme-2026-12-1 | 595 | 9 | 14.12 19:03 |
@@ -25,19 +25,19 @@ Son ölçüm: 2026-12-21 11:10 UTC. Ham veri: `sosyal/olcum.json`.
 
 | Platform / biçim | Gönderi | Ort. izlenme | Ort. etkileşim |
 |---|---|---|---|
-| instagram / gorsel | 134 | 5.0 | 0.2 |
-| instagram / reel | 75 | 259.8 | 2.7 |
+| instagram / gorsel | 137 | 5.0 | 0.2 |
+| instagram / reel | 75 | 259.9 | 2.7 |
 
 ## Yayın saatine göre (Türkiye saati)
 
 | Saat dilimi | Gönderi | Ort. izlenme |
 |---|---|---|
-| 00-03 | 28 | 11.4 |
-| 04-07 | 39 | 15.5 |
-| 08-11 | 49 | 55.5 |
-| 12-15 | 26 | 72.7 |
+| 00-03 | 29 | 11.1 |
+| 04-07 | 39 | 15.6 |
+| 08-11 | 50 | 54.7 |
+| 12-15 | 27 | 70.0 |
 | 16-19 | 41 | 125.8 |
-| 20-23 | 26 | 364.0 |
+| 20-23 | 26 | 364.2 |
 
 Not: Instagram izlenmesi `views` (yoksa `reach`; alınamazsa tabloda eksik; etkileşim beğeni+yorum'a düşer), YouTube izlenmesi `viewCount`. Yeni gönderide sayılar henüz küçüktür; yaşa dikkat.
 
