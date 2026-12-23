@@ -1,0 +1,91 @@
+{
+ "id": "project-gg-gelistirme-askiya-alinma-2026-12-23",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Eurogamer'a göre geliştirme askıda.",
+   "veri": {
+    "ust_etiket": "İddia",
+    "baslik": "Project G.G geliştirmesi askıda",
+    "vurgu": [
+     "askıda"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Project G.G",
+    "alt": "Eurogamer'ın aktarımı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Yayın, Atsushi Inaba'nın projenin temelindeki kırılganlığa işaret ettiğini aktarıyor. Bu haberde doğrudan resmî teyit yok.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Eurogamer",
+    "alinti": "Inaba, projenin temelindeki kırılganlığa işaret ediyor."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Resmî teyit yok",
+    "alt": "Aktarım bağımsız doğrulanmadı"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Habere göre başka bir proje öncelik kazandı. Kesin iptal açıklanmıyor, dönüş için belirlenmiş plan da yok.",
+   "veri": {
+    "baslik": "Haberdeki ayrım",
+    "maddeler": [
+     {
+      "metin": "Başka bir proje öncelikli"
+     },
+     {
+      "metin": "Kesin iptal aktarılmıyor"
+     },
+     {
+      "metin": "Dönüş planı belirlenmedi"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Gelecek belirsiz",
+    "alt": "Dönüş taahhüdü bulunmuyor"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Geri dönmesini ister misin?",
+   "veri": {
+    "cagri": "Geri dönmesini ister misin?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Haberi sitemizde oku"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

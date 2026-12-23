@@ -1,0 +1,91 @@
+{
+ "id": "project-gg-gelistirme-askiya-alinma-2026-12-23",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Development is reportedly on hold, according to Eurogamer.",
+   "veri": {
+    "ust_etiket": "Claim",
+    "baslik": "Project G.G reportedly on hold",
+    "vurgu": [
+     "on hold"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Project G.G",
+    "alt": "Reported by Eurogamer"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "The outlet attributes the suspension to weaknesses in the project's foundation described by Atsushi Inaba. This report has no direct official confirmation.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Eurogamer",
+    "alinti": "Inaba described weaknesses in the project's foundation."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Unverified account",
+    "alt": "No direct official confirmation"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Another project reportedly took priority at PlatinumGames. An outright cancellation is not reported, but there is no settled plan to resume development either.",
+   "veri": {
+    "baslik": "What the report says",
+    "maddeler": [
+     {
+      "metin": "Another project took priority"
+     },
+     {
+      "metin": "No outright cancellation reported"
+     },
+     {
+      "metin": "No settled return plan"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Future unresolved",
+    "alt": "A return is not promised"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Would you like the project to return?",
+   "veri": {
+    "cagri": "Would you like the project to return?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Read the full story"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

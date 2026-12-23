@@ -1,0 +1,91 @@
+{
+ "id": "project-gg-gelistirme-askiya-alinma-2026-12-23",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Le développement serait suspendu, selon Eurogamer.",
+   "veri": {
+    "ust_etiket": "Rumeur",
+    "baslik": "Project G.G serait suspendu",
+    "vurgu": [
+     "suspendu"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Project G.G",
+    "alt": "Information rapportée par Eurogamer"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Le média attribue à Atsushi Inaba une explication sur la fragilité des fondations du projet. Cette information reste sans confirmation officielle directe dans notre article.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Eurogamer",
+    "alinti": "Inaba aurait évoqué la fragilité des fondations du projet."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Récit non vérifié",
+    "alt": "Sans confirmation officielle directe"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Un autre projet aurait obtenu la priorité chez PlatinumGames. Le récit ne présente pas un abandon définitif, mais aucun plan de reprise ne serait arrêté.",
+   "veri": {
+    "baslik": "Ce que rapporte le média",
+    "maddeler": [
+     {
+      "metin": "Un autre projet serait prioritaire"
+     },
+     {
+      "metin": "Pas d'abandon définitif rapporté"
+     },
+     {
+      "metin": "Aucun plan de reprise arrêté"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Avenir incertain",
+    "alt": "Le retour n'est pas garanti"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Aimeriez-vous voir ce projet revenir ?",
+   "veri": {
+    "cagri": "Aimeriez-vous voir ce projet revenir ?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Lisez l'article complet"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
