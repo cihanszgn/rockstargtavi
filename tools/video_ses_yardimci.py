@@ -142,6 +142,20 @@ def tani(girdi, wav_yolu, sdk=None, bekleme=600):
 WHISPER_MODELI = "medium"
 
 
+def _wav_oku(yol):
+    """16 kHz mono PCM WAV → float32 dizi. Dosya yolu yerine dizi verilir: faster-whisper'ın PyAV ile açması yeni
+    PyAV sürümünde kırıldı (2026-12-23, "metadata_errors"); video_uret WAV'ı zaten ffmpeg ile bu biçimde yazar."""
+    import wave
+
+    import numpy as np
+
+    with wave.open(yol, "rb") as w:
+        if (w.getnchannels(), w.getsampwidth(), w.getframerate()) != (1, 2, 16000):
+            raise SystemExit("tanıma için 16 kHz mono 16 bit WAV gerekli")
+        veri = w.readframes(w.getnframes())
+    return np.frombuffer(veri, dtype="<i2").astype(np.float32) / 32768.0
+
+
 def whisper(girdi, wav_yolu, model_sinifi=None):
     """Yerel konuşma tanıma (faster-whisper, CPU): `tani` ile aynı biçimde kelime başı ve süresi (100 ns).
 
@@ -150,7 +164,7 @@ def whisper(girdi, wav_yolu, model_sinifi=None):
     if model_sinifi is None:
         from faster_whisper import WhisperModel as model_sinifi
     model = model_sinifi(os.environ.get("VIDEO_WHISPER_MODEL") or WHISPER_MODELI, device="cpu", compute_type="int8")
-    parcalar, _ = model.transcribe(wav_yolu, language=girdi["dil"][:2].lower(), word_timestamps=True, beam_size=5,
+    parcalar, _ = model.transcribe(_wav_oku(wav_yolu), language=girdi["dil"][:2].lower(), word_timestamps=True, beam_size=5,
                                    condition_on_previous_text=False)
     olaylar = []
     for parca in parcalar:

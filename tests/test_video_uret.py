@@ -1502,12 +1502,13 @@ class YardimciTests(unittest.TestCase):
 
         with patch.dict(os.environ):
             os.environ.pop('VIDEO_WHISPER_MODEL', None)
-            olaylar = yardimci.whisper({'dil': 'tr-TR'}, 'tani.wav', model_sinifi=SahteModel)
+            with patch.object(yardimci, '_wav_oku', lambda yol: f'dizi:{yol}'):
+                olaylar = yardimci.whisper({'dil': 'tr-TR'}, 'tani.wav', model_sinifi=SahteModel)
         self.assertEqual(olaylar, [{'metin': 'Merhaba', 'bas': 1_000_000, 'sure': 4_000_000},
                                    {'metin': '2026', 'bas': 6_000_000, 'sure': 5_000_000},
                                    {'metin': 'dünya', 'bas': 12_000_000, 'sure': 3_000_000}])
         self.assertEqual(kayit['model'], ('medium', {'device': 'cpu', 'compute_type': 'int8'}))
-        self.assertEqual(kayit['tanima'][0], 'tani.wav')
+        self.assertEqual(kayit['tanima'][0], 'dizi:tani.wav')
         self.assertEqual((kayit['tanima'][1]['language'], kayit['tanima'][1]['word_timestamps']), ('tr', True))
 
     def test_tani_kelime_zamanlarini_sirali_verir(self):
