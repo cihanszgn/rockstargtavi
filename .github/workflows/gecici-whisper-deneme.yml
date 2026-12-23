@@ -1,4 +1,4 @@
-# GEÇİCİ: Vlk için yerel konuşma tanımanın (faster-whisper) gerçek Türkçe seste doğruluğunu ölçer. PR'dan önce silinir. (3)
+# GEÇİCİ: Vlk için yerel konuşma tanımanın (faster-whisper) gerçek Türkçe seste doğruluğunu ölçer. PR'dan önce silinir. (4)
 name: Gecici whisper denemesi
 on:
   push:
@@ -44,7 +44,9 @@ jobs:
           print(m, "ilk 25:", [(w["k"], w["b"]) for w in kel[:25]])
           metin = " ".join(w["k"] for w in ref)
           taninan = v._soz_norm(" ".join(w["k"] for w in kel), "tr").split()
-          print(m, "kalite kapısı eşleşmesi:", round(difflib.SequenceMatcher(None, v._soz_norm(metin, "tr").split(), taninan).ratio(), 3), "(eşik 0.7)")
+          print(m, "kalite kapısı eşleşmesi (harf):", round(difflib.SequenceMatcher(None, v._soz_norm(metin, "tr"), v._soz_norm(" ".join(w["k"] for w in kel), "tr"), autojunk=False).ratio(), 3), "(eşik 0.7)")
+          yanlis = "Bugün hava çok güzel, parkta yürüyüş yapıp kahve içtik ve akşam eve döndük."
+          print(m, "alakasız metinle eşleşme:", round(difflib.SequenceMatcher(None, v._soz_norm(yanlis * 6, "tr"), v._soz_norm(" ".join(w["k"] for w in kel), "tr"), autojunk=False).ratio(), 3))
           birimler = metin.split()
           aral = v.hizala(birimler, kel, "tr")
           print(m, "hizalanan birim:", sum(x is not None for x in aral), "/", len(birimler))

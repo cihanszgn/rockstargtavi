@@ -1378,6 +1378,12 @@ class KlonSesTests(unittest.TestCase):
         self.assertEqual(k['uyku'], 2)
         self.assertFalse(k['kapali'])
 
+    def test_kalite_kapisi_kucuk_tanima_farkini_gecirir(self):
+        # Tanıma birkaç harfi farklı duyar, eki ayırır: harf düzeyinde benzerlik eşiği geçer (eski ölçüm 0.00 veriyordu).
+        k = self.calistir('Merhaba dünya, bugün 2 yeni oyun var.', [{'durum': 'tamam'}],
+                          ('merhaba', 'dünyaa', 'bugün', 'iki', 'yeni', 'oyun', 'var'), klon=self.VLK, anahtarsiz=True)
+        self.assertEqual(k['ses'], b'ID3klon')
+
     def test_hazir_sonuc_icin_istek_yeniden_birakilmaz(self):
         k = self.calistir('Merhaba dünya', [{'durum': 'tamam'}])
         self.assertEqual((k['istek'], k['uyku'], k['ses']), ([], 0, b'ID3klon'))

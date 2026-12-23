@@ -2009,8 +2009,10 @@ class KlonSes(AzureSes):
             sinirlar = self._tani(ses, klasor, self.konusmaci)
             # Kalite kapısı: tanınan söz anlatımla yeterince örtüşmüyorsa (sayıklama, eksik cümle) klon kullanılmaz.
             # Tanıma konuşma dilini yazı diline çevirebilir ("geliyo" → "geliyor"): iki yazımdan iyi olan sayılır.
-            taninan = _soz_norm(" ".join(w["k"] for w in sinirlar), self.dil).split()
-            oran = max(difflib.SequenceMatcher(None, _soz_norm(y, self.dil).split(), taninan).ratio()
+            # Harf düzeyinde ölçülür: _soz_norm boşlukları da siler, eski kelime listesi karşılaştırması tek parçaya
+            # iniyor ve her klon sesini 0.00 ile eliyordu (Actions kayıtları, 2026-12-15/16: Vlk hiç kullanılmamış).
+            taninan = _soz_norm(" ".join(w["k"] for w in sinirlar), self.dil)
+            oran = max(difflib.SequenceMatcher(None, _soz_norm(y, self.dil), taninan, autojunk=False).ratio()
                        for y in (klon_metni(metin, self.dil), metin))
             if sinirlar and oran >= self.klon["en_az_eslesme"]:
                 print(f"klon ses kullanıldı (eşleşme {oran:.2f})", file=sys.stderr)
