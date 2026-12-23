@@ -1,4 +1,4 @@
-# GEÇİCİ: Vlk için yerel konuşma tanımanın (faster-whisper) gerçek Türkçe seste doğruluğunu ölçer. PR'dan önce silinir.
+# GEÇİCİ: Vlk için yerel konuşma tanımanın (faster-whisper) gerçek Türkçe seste doğruluğunu ölçer. PR'dan önce silinir. (2)
 name: Gecici whisper denemesi
 on:
   push:
