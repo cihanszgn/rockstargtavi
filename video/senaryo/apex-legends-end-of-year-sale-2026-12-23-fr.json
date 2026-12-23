@@ -1,0 +1,91 @@
+{
+ "id": "apex-legends-end-of-year-sale-2026-12-23",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Des lots avec des apparences Legendary sont en promotion.",
+   "veri": {
+    "ust_etiket": "Apex Legends",
+    "baslik": "Lots en promotion",
+    "vurgu": [
+     "promotion"
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Promotions de fin d'année",
+    "alt": "Consultez Store dans le jeu"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "La campagne Apex Legends se poursuit jusqu'au 5 janvier. Les lots présentés comprennent Foxy Fatale pour Loba, Cottontail pour Conduit et Silver Fox pour Ballistic. Les offres sont à consulter dans Store.",
+   "veri": {
+    "baslik": "Apparences présentées",
+    "maddeler": [
+     {
+      "metin": "Loba : Foxy Fatale"
+     },
+     {
+      "metin": "Conduit : Cottontail"
+     },
+     {
+      "metin": "Ballistic : Silver Fox"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Apparences Legendary",
+    "alt": "Dans les lots mis en avant"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Des offres Apex Packs sont également proposées, mais elles ne sont pas disponibles dans tous les territoires.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "Les offres Apex Packs ne sont pas disponibles dans tous les territoires."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Disponibilité régionale",
+    "alt": "Restrictions pour Apex Packs"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Quelle apparence choisiriez-vous ?",
+   "veri": {
+    "cagri": "Quelle apparence choisiriez-vous ?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Partagez votre choix en commentaire"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

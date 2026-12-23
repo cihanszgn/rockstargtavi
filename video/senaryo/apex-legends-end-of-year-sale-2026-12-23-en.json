@@ -1,0 +1,91 @@
+{
+ "id": "apex-legends-end-of-year-sale-2026-12-23",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Bundles featuring Legendary skins are discounted.",
+   "veri": {
+    "ust_etiket": "Apex Legends",
+    "baslik": "Legendary skin bundles discounted",
+    "vurgu": [
+     "discounted"
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Year-end sale",
+    "alt": "Browse the in-game Store"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The Apex Legends promotion runs until January 5. Highlighted bundles feature Foxy Fatale for Loba, Cottontail for Conduit and Silver Fox for Ballistic. Browse the offers in the game's Store tab.",
+   "veri": {
+    "baslik": "Featured skins",
+    "maddeler": [
+     {
+      "metin": "Loba: Foxy Fatale"
+     },
+     {
+      "metin": "Conduit: Cottontail"
+     },
+     {
+      "metin": "Ballistic: Silver Fox"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Legendary skins",
+    "alt": "Featured in bundle offers"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Apex Packs offers are also included, but they are not available in every territory.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "Apex Packs offers are not available in all territories."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Regional availability",
+    "alt": "Restrictions apply to Apex Packs"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which skin would you choose?",
+   "veri": {
+    "cagri": "Which skin would you choose?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Share your choice in the comments"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"ea32ee3607da",
+"574dfc1ae5a1",
 "2026-12-23"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,12 +120,12 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"36ec6bfb2b46",
+"f70fa9ca7449",
 "2026-12-23"
 ],
 "de/spiele/apex-legends.html": [
-"0fbf0b476d1a",
-"2026-12-16"
+"fba0acba567e",
+"2026-12-23"
 ],
 "de/spiele/arc-raiders.html": [
 "baf57533aabf",
@@ -332,8 +332,8 @@
 "2026-12-04"
 ],
 "de/thema/apexlegends.html": [
-"29074f197298",
-"2026-12-20"
+"cf22a1459327",
+"2026-12-23"
 ],
 "de/thema/blizzard.html": [
 "7d121d2bb74b",
@@ -356,16 +356,16 @@
 "2026-12-13"
 ],
 "de/thema/ea.html": [
-"b87785552ce6",
-"2026-12-18"
+"2084727f6453",
+"2026-12-23"
 ],
 "de/thema/epicgames.html": [
 "4d8651690b72",
 "2026-12-23"
 ],
 "de/thema/epicgamesstore.html": [
-"451b4209a6a6",
-"2026-12-22"
+"aef7c5ba8947",
+"2026-12-23"
 ],
 "de/thema/finalfantasyxiv.html": [
 "42bcdbc2399a",
@@ -378,6 +378,10 @@
 "de/thema/forzahorizon6.html": [
 "aebf9c2f7b55",
 "2026-12-18"
+],
+"de/thema/freegames.html": [
+"8563f2536d7c",
+"2026-12-23"
 ],
 "de/thema/gamepass.html": [
 "e3bbccdb697e",
@@ -460,7 +464,7 @@
 "2026-12-15"
 ],
 "de/thema/steam.html": [
-"2f1aba04035b",
+"f029a61b7720",
 "2026-12-23"
 ],
 "de/thema/steamawards.html": [
@@ -484,8 +488,8 @@
 "2026-12-21"
 ],
 "de/thema/tur-cikis.html": [
-"1c385c9dd7e8",
-"2026-12-22"
+"1491ab9f3149",
+"2026-12-23"
 ],
 "de/thema/tur-guncelleme.html": [
 "55676f1f4a32",
@@ -496,11 +500,11 @@
 "2026-12-23"
 ],
 "de/thema/tur-indirim.html": [
-"f4db909f2805",
-"2026-12-21"
+"7ffb15dc8634",
+"2026-12-23"
 ],
 "de/thema/tur-ucretsiz.html": [
-"89f53834206c",
+"fe247b7582eb",
 "2026-12-23"
 ],
 "de/thema/unruledgames.html": [
@@ -528,7 +532,7 @@
 "2026-11-22"
 ],
 "de/thema/xbox.html": [
-"72193d8ec00c",
+"8edd4f7d2793",
 "2026-12-23"
 ],
 "de/thema/xboxgamepass.html": [
@@ -544,7 +548,7 @@
 "2026-12-18"
 ],
 "de/thema/xboxseriesxs.html": [
-"6bcbabd22073",
+"f5b288bf86ff",
 "2026-12-23"
 ],
 "de/thema/xboxwire.html": [
@@ -576,12 +580,12 @@
 "2026-12-23"
 ],
 "en/game-news.html": [
-"d92f648e2722",
+"e845524d1616",
 "2026-12-23"
 ],
 "en/game/apex-legends.html": [
-"7c4250a925a9",
-"2026-12-16"
+"2bb59130f9c5",
+"2026-12-23"
 ],
 "en/game/arc-raiders.html": [
 "662d96fc28ae",
@@ -852,7 +856,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"7a62e1a451df",
+"99309511e930",
 "2026-12-23"
 ],
 "en/languages.html": [
@@ -892,8 +896,8 @@
 "2026-12-04"
 ],
 "en/tag/apexlegends.html": [
-"52d16cc65a1f",
-"2026-12-20"
+"2c5da4fe7b8a",
+"2026-12-23"
 ],
 "en/tag/blizzard.html": [
 "a16720c7e996",
@@ -916,16 +920,16 @@
 "2026-12-13"
 ],
 "en/tag/ea.html": [
-"b111d107bc6c",
-"2026-12-18"
+"520d56778be7",
+"2026-12-23"
 ],
 "en/tag/epicgames.html": [
 "5a01d2daab0d",
 "2026-12-23"
 ],
 "en/tag/epicgamesstore.html": [
-"a88ecff3c54e",
-"2026-12-22"
+"5fc015abd000",
+"2026-12-23"
 ],
 "en/tag/finalfantasyxiv.html": [
 "1ce1ef5af890",
@@ -938,6 +942,10 @@
 "en/tag/forzahorizon6.html": [
 "c56521fffc54",
 "2026-12-18"
+],
+"en/tag/freegames.html": [
+"3e86dbf1f5ba",
+"2026-12-23"
 ],
 "en/tag/gamepass.html": [
 "5156a59b837c",
@@ -1020,7 +1028,7 @@
 "2026-12-15"
 ],
 "en/tag/steam.html": [
-"9f5c3b35503b",
+"fc09f4fd01f5",
 "2026-12-23"
 ],
 "en/tag/steamawards.html": [
@@ -1044,8 +1052,8 @@
 "2026-12-21"
 ],
 "en/tag/tur-cikis.html": [
-"77fa8ea188b1",
-"2026-12-22"
+"fdce3e3b6c12",
+"2026-12-23"
 ],
 "en/tag/tur-guncelleme.html": [
 "322bb12711f0",
@@ -1056,11 +1064,11 @@
 "2026-12-23"
 ],
 "en/tag/tur-indirim.html": [
-"42fd48a814d7",
-"2026-12-21"
+"f556a33b2079",
+"2026-12-23"
 ],
 "en/tag/tur-ucretsiz.html": [
-"b7789bbf3605",
+"61b74c9587f3",
 "2026-12-23"
 ],
 "en/tag/unruledgames.html": [
@@ -1088,7 +1096,7 @@
 "2026-11-22"
 ],
 "en/tag/xbox.html": [
-"caaa979304fc",
+"727960e971cf",
 "2026-12-23"
 ],
 "en/tag/xboxgamepass.html": [
@@ -1104,7 +1112,7 @@
 "2026-12-18"
 ],
 "en/tag/xboxseriesxs.html": [
-"ef50d9e4a447",
+"a99a31a8e5bf",
 "2026-12-23"
 ],
 "en/tag/xboxwire.html": [
@@ -1200,12 +1208,12 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"b996b1eee2e0",
+"654a9abaa8da",
 "2026-12-23"
 ],
 "es/juego/apex-legends.html": [
-"db8bdc74bd65",
-"2026-12-16"
+"d82c2f722d8e",
+"2026-12-23"
 ],
 "es/juego/arc-raiders.html": [
 "126e476102d7",
@@ -1408,7 +1416,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"312c83fd981c",
+"3ef82de6de8d",
 "2026-12-23"
 ],
 "es/ofertas.html": [
@@ -1440,8 +1448,8 @@
 "2026-12-04"
 ],
 "es/tema/apexlegends.html": [
-"b6c457e0f53f",
-"2026-12-20"
+"2aac00afe855",
+"2026-12-23"
 ],
 "es/tema/blizzard.html": [
 "db2fea07b9c2",
@@ -1464,16 +1472,16 @@
 "2026-12-13"
 ],
 "es/tema/ea.html": [
-"606a9daac1ae",
-"2026-12-18"
+"1df8ee95d469",
+"2026-12-23"
 ],
 "es/tema/epicgames.html": [
 "ef33efcfb125",
 "2026-12-23"
 ],
 "es/tema/epicgamesstore.html": [
-"46b3abaf0320",
-"2026-12-22"
+"093db27bd4fc",
+"2026-12-23"
 ],
 "es/tema/finalfantasyxiv.html": [
 "30ebdfaddf02",
@@ -1568,7 +1576,7 @@
 "2026-12-15"
 ],
 "es/tema/steam.html": [
-"e9c5ff59a639",
+"38c7476ac36c",
 "2026-12-23"
 ],
 "es/tema/steamawards.html": [
@@ -1592,8 +1600,8 @@
 "2026-12-21"
 ],
 "es/tema/tur-cikis.html": [
-"a83bb8127805",
-"2026-12-22"
+"17b77f4f059c",
+"2026-12-23"
 ],
 "es/tema/tur-guncelleme.html": [
 "456f6a177f37",
@@ -1604,11 +1612,11 @@
 "2026-12-23"
 ],
 "es/tema/tur-indirim.html": [
-"ce523ff5a838",
-"2026-12-21"
+"af291d87efaa",
+"2026-12-23"
 ],
 "es/tema/tur-ucretsiz.html": [
-"5cca9d4f93e3",
+"a48359d6214a",
 "2026-12-23"
 ],
 "es/tema/unruledgames.html": [
@@ -1636,7 +1644,7 @@
 "2026-11-22"
 ],
 "es/tema/xbox.html": [
-"2ada4f767661",
+"8a942f33dca4",
 "2026-12-23"
 ],
 "es/tema/xboxgamepass.html": [
@@ -1652,7 +1660,7 @@
 "2026-12-18"
 ],
 "es/tema/xboxseriesxs.html": [
-"018effc59482",
+"e6ee64309ba9",
 "2026-12-23"
 ],
 "es/tema/xboxwire.html": [
@@ -1672,8 +1680,8 @@
 "2026-12-04"
 ],
 "etiket/apexlegends.html": [
-"a7dfb090dbac",
-"2026-12-20"
+"8b726f891910",
+"2026-12-23"
 ],
 "etiket/blizzard.html": [
 "24c5c4830620",
@@ -1696,16 +1704,16 @@
 "2026-12-13"
 ],
 "etiket/ea.html": [
-"619f805e4eb1",
-"2026-12-18"
+"7b10fc7380c8",
+"2026-12-23"
 ],
 "etiket/epicgames.html": [
 "fc364c04ed02",
 "2026-12-23"
 ],
 "etiket/epicgamesstore.html": [
-"0422ebd2f613",
-"2026-12-22"
+"82617828649e",
+"2026-12-23"
 ],
 "etiket/finalfantasyxiv.html": [
 "fb65c365a267",
@@ -1800,7 +1808,7 @@
 "2026-12-15"
 ],
 "etiket/steam.html": [
-"dced36cb7ba2",
+"1d398eeb6ede",
 "2026-12-23"
 ],
 "etiket/steamawards.html": [
@@ -1824,8 +1832,8 @@
 "2026-12-21"
 ],
 "etiket/tur-cikis.html": [
-"2bc8dc34adfe",
-"2026-12-22"
+"ed7166b2745e",
+"2026-12-23"
 ],
 "etiket/tur-guncelleme.html": [
 "133ff3e92fde",
@@ -1836,11 +1844,11 @@
 "2026-12-23"
 ],
 "etiket/tur-indirim.html": [
-"54d27b57989b",
-"2026-12-21"
+"c43cbf5e3a5c",
+"2026-12-23"
 ],
 "etiket/tur-ucretsiz.html": [
-"71070e7b92c2",
+"e26e26d36a88",
 "2026-12-23"
 ],
 "etiket/unruledgames.html": [
@@ -1868,7 +1876,7 @@
 "2026-11-22"
 ],
 "etiket/xbox.html": [
-"a8b277b50b46",
+"eea90ae28800",
 "2026-12-23"
 ],
 "etiket/xboxgamepass.html": [
@@ -1884,7 +1892,7 @@
 "2026-12-18"
 ],
 "etiket/xboxseriesxs.html": [
-"7323b9305205",
+"8bb9c8666166",
 "2026-12-23"
 ],
 "etiket/xboxwire.html": [
@@ -1896,7 +1904,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"49d5d6602ae6",
+"7ee58a3b768e",
 "2026-12-23"
 ],
 "fr/calendrier-sorties.html": [
@@ -1984,12 +1992,12 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"756ae994e8a4",
+"c59b26db8d01",
 "2026-12-23"
 ],
 "fr/jeu/apex-legends.html": [
-"67575f053d9e",
-"2026-12-16"
+"0cff3a8c6f44",
+"2026-12-23"
 ],
 "fr/jeu/arc-raiders.html": [
 "656a8d1e292a",
@@ -2220,8 +2228,8 @@
 "2026-12-04"
 ],
 "fr/sujet/apexlegends.html": [
-"445eae6d3bb1",
-"2026-12-20"
+"cd3c7b2e0d1f",
+"2026-12-23"
 ],
 "fr/sujet/blizzard.html": [
 "4b955e20ca0c",
@@ -2244,16 +2252,16 @@
 "2026-12-13"
 ],
 "fr/sujet/ea.html": [
-"d67a3af54b87",
-"2026-12-18"
+"4fd91611600e",
+"2026-12-23"
 ],
 "fr/sujet/epicgames.html": [
 "68190c598061",
 "2026-12-23"
 ],
 "fr/sujet/epicgamesstore.html": [
-"ebe455072937",
-"2026-12-22"
+"981b4fec9b5d",
+"2026-12-23"
 ],
 "fr/sujet/finalfantasyxiv.html": [
 "a03f88f16519",
@@ -2348,7 +2356,7 @@
 "2026-12-15"
 ],
 "fr/sujet/steam.html": [
-"0ca1982ed30b",
+"4daf0cdfd196",
 "2026-12-23"
 ],
 "fr/sujet/steamawards.html": [
@@ -2372,8 +2380,8 @@
 "2026-12-21"
 ],
 "fr/sujet/tur-cikis.html": [
-"18709daf82be",
-"2026-12-22"
+"a349290b0265",
+"2026-12-23"
 ],
 "fr/sujet/tur-guncelleme.html": [
 "b826d3ec23f8",
@@ -2384,11 +2392,11 @@
 "2026-12-23"
 ],
 "fr/sujet/tur-indirim.html": [
-"1211b0b34b66",
-"2026-12-21"
+"8a00d70c6d3a",
+"2026-12-23"
 ],
 "fr/sujet/tur-ucretsiz.html": [
-"d0ad08c0aa05",
+"576c9b106a10",
 "2026-12-23"
 ],
 "fr/sujet/unruledgames.html": [
@@ -2416,7 +2424,7 @@
 "2026-11-22"
 ],
 "fr/sujet/xbox.html": [
-"4621ec454d21",
+"ad5bacc7aede",
 "2026-12-23"
 ],
 "fr/sujet/xboxgamepass.html": [
@@ -2432,7 +2440,7 @@
 "2026-12-18"
 ],
 "fr/sujet/xboxseriesxs.html": [
-"afe1cc74f7b6",
+"fdea8e1f3358",
 "2026-12-23"
 ],
 "fr/sujet/xboxwire.html": [
@@ -2476,7 +2484,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"32b9c8ad02c5",
+"809bb41d0046",
 "2026-12-23"
 ],
 "indirimler.html": [
@@ -2496,12 +2504,12 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"e51a03eeda33",
+"8c4a4c31f7da",
 "2026-12-23"
 ],
 "nl/games/apex-legends.html": [
-"e34242df31c6",
-"2026-12-16"
+"de6df77e7c7a",
+"2026-12-23"
 ],
 "nl/games/arc-raiders.html": [
 "4f3c6b40b93b",
@@ -2776,7 +2784,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"9fd6aa73c85e",
+"1835d27b2841",
 "2026-12-23"
 ],
 "nl/nieuws.html": [
@@ -2796,8 +2804,8 @@
 "2026-12-04"
 ],
 "nl/onderwerp/apexlegends.html": [
-"2b2293f40373",
-"2026-12-20"
+"83c28e4e5e3e",
+"2026-12-23"
 ],
 "nl/onderwerp/blizzard.html": [
 "8346c0ce643d",
@@ -2820,16 +2828,16 @@
 "2026-12-13"
 ],
 "nl/onderwerp/ea.html": [
-"b82c5091d8e4",
-"2026-12-18"
+"d0c06d41b752",
+"2026-12-23"
 ],
 "nl/onderwerp/epicgames.html": [
 "dc70645dd0df",
 "2026-12-23"
 ],
 "nl/onderwerp/epicgamesstore.html": [
-"47a5ee725626",
-"2026-12-22"
+"430d650f3458",
+"2026-12-23"
 ],
 "nl/onderwerp/finalfantasyxiv.html": [
 "f43abbc408fd",
@@ -2842,6 +2850,10 @@
 "nl/onderwerp/forzahorizon6.html": [
 "0e622ac93a2f",
 "2026-12-18"
+],
+"nl/onderwerp/freegames.html": [
+"cccad4a40cb1",
+"2026-12-23"
 ],
 "nl/onderwerp/gamepass.html": [
 "ce64bb127f5e",
@@ -2924,7 +2936,7 @@
 "2026-12-15"
 ],
 "nl/onderwerp/steam.html": [
-"6102d2c5464f",
+"e627269e3b4b",
 "2026-12-23"
 ],
 "nl/onderwerp/steamawards.html": [
@@ -2948,8 +2960,8 @@
 "2026-12-21"
 ],
 "nl/onderwerp/tur-cikis.html": [
-"e73938df2faa",
-"2026-12-22"
+"a6d10737f90d",
+"2026-12-23"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
 "734e5ba5727b",
@@ -2960,11 +2972,11 @@
 "2026-12-23"
 ],
 "nl/onderwerp/tur-indirim.html": [
-"54aac3254cd7",
-"2026-12-21"
+"3cc8b3b1f23e",
+"2026-12-23"
 ],
 "nl/onderwerp/tur-ucretsiz.html": [
-"8550473a305e",
+"3863eaac15f3",
 "2026-12-23"
 ],
 "nl/onderwerp/unruledgames.html": [
@@ -2992,7 +3004,7 @@
 "2026-11-22"
 ],
 "nl/onderwerp/xbox.html": [
-"1f09e9dc2356",
+"fbd1eabe0731",
 "2026-12-23"
 ],
 "nl/onderwerp/xboxgamepass.html": [
@@ -3008,7 +3020,7 @@
 "2026-12-18"
 ],
 "nl/onderwerp/xboxseriesxs.html": [
-"6aeaf4a49b2d",
+"2815354f4f1f",
 "2026-12-23"
 ],
 "nl/onderwerp/xboxwire.html": [
@@ -3036,12 +3048,12 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"0d352df3558c",
+"8e15f55910b0",
 "2026-12-23"
 ],
 "oyun/apex-legends.html": [
-"13f8ab460ac9",
-"2026-12-16"
+"275d0d29898b",
+"2026-12-23"
 ],
 "oyun/arc-raiders.html": [
 "455e0bc4dfd4",
@@ -3428,8 +3440,8 @@
 "2026-12-04"
 ],
 "zh/huati/apexlegends.html": [
-"d4446f55bcc0",
-"2026-12-20"
+"2da8d1640392",
+"2026-12-23"
 ],
 "zh/huati/blizzard.html": [
 "e26a8b950e65",
@@ -3452,16 +3464,16 @@
 "2026-12-13"
 ],
 "zh/huati/ea.html": [
-"f2529a461f04",
-"2026-12-18"
+"97f5a59cfe54",
+"2026-12-23"
 ],
 "zh/huati/epicgames.html": [
 "2be3a565579c",
 "2026-12-23"
 ],
 "zh/huati/epicgamesstore.html": [
-"eced8e5555b9",
-"2026-12-22"
+"1f6c0525ef5e",
+"2026-12-23"
 ],
 "zh/huati/finalfantasyxiv.html": [
 "c403231c1542",
@@ -3474,6 +3486,10 @@
 "zh/huati/forzahorizon6.html": [
 "df38bf21de02",
 "2026-12-18"
+],
+"zh/huati/freegames.html": [
+"a36c2d849415",
+"2026-12-23"
 ],
 "zh/huati/gamepass.html": [
 "5d1f1a44b2b5",
@@ -3556,7 +3572,7 @@
 "2026-12-15"
 ],
 "zh/huati/steam.html": [
-"b1cbb86cbdea",
+"131f96e2ea7a",
 "2026-12-23"
 ],
 "zh/huati/steamawards.html": [
@@ -3580,8 +3596,8 @@
 "2026-12-21"
 ],
 "zh/huati/tur-cikis.html": [
-"30f3303e929b",
-"2026-12-22"
+"65ed76a1539f",
+"2026-12-23"
 ],
 "zh/huati/tur-guncelleme.html": [
 "d93673eac0a3",
@@ -3592,11 +3608,11 @@
 "2026-12-23"
 ],
 "zh/huati/tur-indirim.html": [
-"3fb1798567c6",
-"2026-12-21"
+"349973ce05c8",
+"2026-12-23"
 ],
 "zh/huati/tur-ucretsiz.html": [
-"eb9f417fa744",
+"62fe8ebcc3c7",
 "2026-12-23"
 ],
 "zh/huati/unruledgames.html": [
@@ -3624,7 +3640,7 @@
 "2026-11-22"
 ],
 "zh/huati/xbox.html": [
-"afdd5cb342d3",
+"0604364d1c0a",
 "2026-12-23"
 ],
 "zh/huati/xboxgamepass.html": [
@@ -3640,7 +3656,7 @@
 "2026-12-18"
 ],
 "zh/huati/xboxseriesxs.html": [
-"639886e7b6ea",
+"f272c1193dca",
 "2026-12-23"
 ],
 "zh/huati/xboxwire.html": [
@@ -3648,7 +3664,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"de4a6e1122be",
+"34f41e532ae0",
 "2026-12-23"
 ],
 "zh/laiyuan.html": [
@@ -3672,12 +3688,12 @@
 "2026-12-22"
 ],
 "zh/youxi-xinwen.html": [
-"2865ebfbf17c",
+"de74d3ba9f09",
 "2026-12-23"
 ],
 "zh/youxi/apex-legends.html": [
-"cbf654fbec6b",
-"2026-12-16"
+"a83fb1e11b3b",
+"2026-12-23"
 ],
 "zh/youxi/arc-raiders.html": [
 "3672b0e28f41",

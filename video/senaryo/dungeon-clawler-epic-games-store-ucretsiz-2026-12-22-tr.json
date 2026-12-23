@@ -1,0 +1,82 @@
+{
+ "id": "dungeon-clawler-epic-games-store-ucretsiz-2026-12-22",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Oyunu ücretsiz edinebilirsiniz.",
+   "veri": {
+    "ust_etiket": "Dungeon Clawler",
+    "baslik": "Ücretsiz edinme fırsatı",
+    "vurgu": [
+     "Ücretsiz"
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Dungeon Clawler",
+    "alt": "Epic Games Store"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Dungeon Clawler için Epic Games Store'daki yüzde 100 indirim, TR bölgesinde geçerli.",
+   "veri": {
+    "kaynak": 1,
+    "ad": "Epic Games Store",
+    "alinti": "TR bölgesinde yüzde 100 indirim."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "TR bölgesi",
+    "alt": "Yüzde 100 indirim"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Ücretsiz teklif 23 Aralık saat 16:00 UTC'de sona eriyor.",
+   "veri": {
+    "etiket": "Son tarih",
+    "tarih": "23 Aralık",
+    "not": "16:00 UTC"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Kampanya bitişi",
+    "alt": "23 Aralık · 16:00 UTC"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Bu ücretsiz fırsatı değerlendirecek misin?",
+   "veri": {
+    "cagri": "Fırsatı değerlendirecek misin?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Görüşünü yorumda paylaş"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

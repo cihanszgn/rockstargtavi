@@ -1,0 +1,91 @@
+{
+ "id": "apex-legends-end-of-year-sale-2026-12-23",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Legendary görünümlü paketler indirimde.",
+   "veri": {
+    "ust_etiket": "Apex Legends",
+    "baslik": "Paketler indirimde",
+    "vurgu": [
+     "indirimde"
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Yıl sonu indirimi",
+    "alt": "Oyun içindeki Store sekmesinde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Apex Legends kampanyası 5 Ocak'a kadar sürüyor. Loba için Foxy Fatale, Conduit için Cottontail ve Ballistic için Silver Fox görünümleri paketlerde öne çıkıyor.",
+   "veri": {
+    "baslik": "Öne çıkan görünümler",
+    "maddeler": [
+     {
+      "metin": "Loba: Foxy Fatale"
+     },
+     {
+      "metin": "Conduit: Cottontail"
+     },
+     {
+      "metin": "Ballistic: Silver Fox"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Legendary görünümler",
+    "alt": "Paket tekliflerini Store'da incele"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Apex Packs teklifleri ise tüm bölgelerde sunulmuyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "Apex Packs teklifleri tüm bölgelerde sunulmuyor."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Bölgesel erişim",
+    "alt": "Apex Packs için kısıtlama var"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Hangi görünümü tercih edersin?",
+   "veri": {
+    "cagri": "Hangi görünümü tercih edersin?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Tercihini yorumlarda paylaş"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

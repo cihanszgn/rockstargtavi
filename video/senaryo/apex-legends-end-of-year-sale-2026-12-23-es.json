@@ -1,0 +1,91 @@
+{
+ "id": "apex-legends-end-of-year-sale-2026-12-23",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Los lotes con aspectos Legendary tienen descuento.",
+   "veri": {
+    "ust_etiket": "Apex Legends",
+    "baslik": "Lotes con descuento",
+    "vurgu": [
+     "descuento"
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Rebajas de fin de año",
+    "alt": "Consulta Store dentro del juego"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "La promoción de Apex Legends continúa hasta el 5 de enero. Los lotes destacados incluyen Foxy Fatale para Loba, Cottontail para Conduit y Silver Fox para Ballistic. Puedes consultar las ofertas en Store.",
+   "veri": {
+    "baslik": "Aspectos destacados",
+    "maddeler": [
+     {
+      "metin": "Loba: Foxy Fatale"
+     },
+     {
+      "metin": "Conduit: Cottontail"
+     },
+     {
+      "metin": "Ballistic: Silver Fox"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Aspectos Legendary",
+    "alt": "Incluidos en los lotes destacados"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "También hay ofertas de Apex Packs, aunque no están disponibles en todos los territorios.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "Las ofertas de Apex Packs no están disponibles en todos los territorios."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Disponibilidad regional",
+    "alt": "Apex Packs tiene restricciones"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Qué aspecto elegirías?",
+   "veri": {
+    "cagri": "¿Qué aspecto elegirías?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Comparte tu elección en comentarios"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

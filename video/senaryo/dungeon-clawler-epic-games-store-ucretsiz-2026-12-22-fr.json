@@ -1,0 +1,82 @@
+{
+ "id": "dungeon-clawler-epic-games-store-ucretsiz-2026-12-22",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Vous pouvez obtenir le jeu gratuitement.",
+   "veri": {
+    "ust_etiket": "Dungeon Clawler",
+    "baslik": "Obtenez le jeu gratuitement",
+    "vurgu": [
+     "gratuitement"
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Dungeon Clawler",
+    "alt": "Epic Games Store"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Dungeon Clawler bénéficie d'une remise de 100% sur Epic Games Store dans la région TR. L'offre a commencé le 22 décembre.",
+   "veri": {
+    "kaynak": 1,
+    "ad": "Epic Games Store",
+    "alinti": "Remise de 100% dans la région TR."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Région TR",
+    "alt": "Remise de 100%"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "La gratuité prend fin le 23 décembre à 16:00 UTC. Gardez cette heure en tête pour en profiter.",
+   "veri": {
+    "etiket": "Fin de l'offre",
+    "tarih": "23 décembre",
+    "not": "16:00 UTC"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Heure de fin",
+    "alt": "23 décembre · 16:00 UTC"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Allez-vous profiter de cette offre gratuite ?",
+   "veri": {
+    "cagri": "Allez-vous profiter de l'offre ?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Partagez votre avis"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
