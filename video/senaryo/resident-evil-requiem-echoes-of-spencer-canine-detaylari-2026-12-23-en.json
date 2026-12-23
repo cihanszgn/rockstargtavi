@@ -1,0 +1,88 @@
+{
+ "id": "resident-evil-requiem-echoes-of-spencer-canine-detaylari-2026-12-23",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Finishing the main game first is recommended.",
+   "veri": {
+    "ust_etiket": "Resident Evil Requiem",
+    "baslik": "Main game first",
+    "vurgu": [
+     "Main game"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Echoes of Spencer",
+    "alt": "The producer's playing order advice"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Echoes of Spencer follows Canine after Resident Evil Village. Survival horror remains central, with action alongside it.",
+   "veri": {
+    "baslik": "Canine's story",
+    "maddeler": [
+     {
+      "metin": "After Resident Evil Village"
+     },
+     {
+      "metin": "Survival horror remains central"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "A different perspective",
+    "alt": "Hound Wolf Squad member Canine"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Capcom's producer says earlier entries aren't required, but knowing Requiem's main story adds to certain discoveries and surprises.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "PlayStation Blog",
+    "alinti": "Earlier entries are not required to enjoy the DLC."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Capcom",
+    "alt": "Earlier entries aren't required"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Would you prefer more horror or more action?",
+   "veri": {
+    "cagri": "More horror or more action?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Share your preference"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "id": "resident-evil-requiem-echoes-of-spencer-canine-detaylari-2026-12-23",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Terminer le jeu principal avant est recommandé.",
+   "veri": {
+    "ust_etiket": "Resident Evil Requiem",
+    "baslik": "Le jeu principal d'abord",
+    "vurgu": [
+     "jeu principal"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Echoes of Spencer",
+    "alt": "L'ordre conseillé par le producteur"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Echoes of Spencer suit Canine après Resident Evil Village. L'horreur de survie reste centrale, avec l'excitation de l'action.",
+   "veri": {
+    "baslik": "L'histoire de Canine",
+    "maddeler": [
+     {
+      "metin": "Après Resident Evil Village"
+     },
+     {
+      "metin": "L'horreur de survie reste centrale"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Une autre perspective",
+    "alt": "Canine, membre de Hound Wolf Squad"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Le producteur de Capcom précise que les épisodes précédents ne sont pas indispensables, mais connaître le récit principal enrichit certaines découvertes et surprises.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "PlayStation Blog",
+    "alinti": "Les épisodes précédents ne sont pas indispensables pour apprécier le DLC."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Capcom",
+    "alt": "Les anciens épisodes restent facultatifs"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Préférez-vous davantage d'horreur ou d'action ?",
+   "veri": {
+    "cagri": "Plus d'horreur ou d'action ?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Donnez votre avis"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

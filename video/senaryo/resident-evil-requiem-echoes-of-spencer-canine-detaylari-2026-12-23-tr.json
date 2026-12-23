@@ -1,0 +1,88 @@
+{
+ "id": "resident-evil-requiem-echoes-of-spencer-canine-detaylari-2026-12-23",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Önce ana oyunu bitirmeniz öneriliyor.",
+   "veri": {
+    "ust_etiket": "Resident Evil Requiem",
+    "baslik": "Önce ana oyun",
+    "vurgu": [
+     "ana oyun"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Echoes of Spencer",
+    "alt": "Yapımcıdan oynama sırası"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Echoes of Spencer, Canine'e odaklanıyor. Hikâye, Resident Evil Village sonrasında geçiyor; hayatta kalma korkusu merkezde kalıyor.",
+   "veri": {
+    "baslik": "Canine'in hikâyesi",
+    "maddeler": [
+     {
+      "metin": "Resident Evil Village sonrasında"
+     },
+     {
+      "metin": "Hayatta kalma korkusu merkezde"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Yeni bakış açısı",
+    "alt": "Hound Wolf Squad üyesi Canine"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Capcom yapımcısı, önceki oyunları oynamanın zorunlu olmadığını da belirtiyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "PlayStation Blog",
+    "alinti": "Önceki oyunları oynamak zorunlu değil."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Capcom",
+    "alt": "Önceki oyunlar şart değil"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sence hikâyede korku mu, aksiyon mu öne çıkmalı?",
+   "veri": {
+    "cagri": "Korku mu, aksiyon mu?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Görüşünü yorumda paylaş"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

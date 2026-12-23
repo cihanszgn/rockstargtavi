@@ -1,0 +1,88 @@
+{
+ "id": "resident-evil-requiem-echoes-of-spencer-canine-detaylari-2026-12-23",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Recomiendan terminar primero el juego principal.",
+   "veri": {
+    "ust_etiket": "Resident Evil Requiem",
+    "baslik": "Primero el juego principal",
+    "vurgu": [
+     "juego principal"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Echoes of Spencer",
+    "alt": "El orden recomendado por el productor"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Echoes of Spencer sigue a Canine después de Resident Evil Village. El terror de supervivencia sigue siendo el eje, acompañado de acción.",
+   "veri": {
+    "baslik": "La historia de Canine",
+    "maddeler": [
+     {
+      "metin": "Después de Resident Evil Village"
+     },
+     {
+      "metin": "Terror de supervivencia como eje"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Otra perspectiva",
+    "alt": "Canine, miembro de Hound Wolf Squad"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "El productor de Capcom aclara que las entregas anteriores no son obligatorias, aunque conocer la historia principal ayuda a apreciar ciertas sorpresas.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "PlayStation Blog",
+    "alinti": "No es obligatorio haber jugado las entregas anteriores."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Capcom",
+    "alt": "Las entregas anteriores no son requisito"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Prefieres más terror o más acción?",
+   "veri": {
+    "cagri": "¿Más terror o más acción?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Comparte tu opinión"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
