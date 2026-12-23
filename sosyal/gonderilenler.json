@@ -1,4 +1,18 @@
 {
+ "ace-combat-online-live-music-fest-2026-12-23|tr|instagram|gorsel": {
+  "bicim": "gorsel",
+  "dil": "tr",
+  "durum": "tamam",
+  "icerik_dili": "tr",
+  "id": "ace-combat-online-live-music-fest-2026-12-23",
+  "kapsayici": "17878565652694894",
+  "kimlik": "18126114628980611",
+  "niyet_zamani": "2026-12-23T10:17:20+00:00",
+  "platform": "instagram",
+  "sosyal_tur": "haber",
+  "url": "https://www.instagram.com/p/DhSZN_dPjY2/",
+  "zaman": "2026-12-23T10:17:20+00:00"
+ },
  "aion-2-hesap-kisitlamalari-6-aralik-2026|tr|instagram|gorsel": {
   "bicim": "gorsel",
   "dil": "tr",
@@ -911,6 +925,20 @@
   "sosyal_tur": "haber",
   "url": "https://www.instagram.com/p/DgCuYtel8yq/",
   "zaman": "2026-11-22T11:43:06+00:00"
+ },
+ "epic-palworld-store-removal-fortnite-collab-canceled|tr|youtube|short": {
+  "bicim": "short",
+  "boyut": 7292225,
+  "dil": "tr",
+  "durum": "tamam",
+  "id": "epic-palworld-store-removal-fortnite-collab-canceled-2026-12-18",
+  "kimlik": "G57PD4jiFDM",
+  "niyet_zamani": "2026-12-23T10:17:20+00:00",
+  "oturum": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,localizations&upload_id=AEM5jnH29y-UQW5WnKQJvN5hA4UXmttCgnCzf9UWtE8u_FCH2aocK3DBOecph7v8SR_Qz53Vb9l6TeEWNBtyCumceD-OwHVOVwlhw5GlRbS8cQ",
+  "platform": "youtube",
+  "sosyal_tur": "haber",
+  "url": "https://www.youtube.com/shorts/G57PD4jiFDM",
+  "zaman": "2026-12-23T10:17:20+00:00"
  },
  "eraycan-20261112-d38999bc-klip-01|klip|youtube|short": {
   "bicim": "short",
