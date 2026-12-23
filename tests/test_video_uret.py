@@ -1498,14 +1498,15 @@ class YardimciTests(unittest.TestCase):
                 kayit['tanima'] = (yol, kw)
                 k = lambda w, b, s: SimpleNamespace(word=w, start=b, end=s)
                 return iter([SimpleNamespace(words=[k(' dünya', 1.2, 1.5)]),
-                             SimpleNamespace(words=[k(' Merhaba', 0.1, 0.5), k('  ', 0.5, 0.6), k(' 2026', 0.6, 1.1)])]), None
+                             SimpleNamespace(words=[k(' Merhaba', 0.1, 0.5), k('  ', 0.5, 0.6), k(' 2026', 0.6, 0.9),
+                                                    k("'da", 0.9, 1.1)])]), None
 
         with patch.dict(os.environ):
             os.environ.pop('VIDEO_WHISPER_MODEL', None)
             with patch.object(yardimci, '_wav_oku', lambda yol: f'dizi:{yol}'):
                 olaylar = yardimci.whisper({'dil': 'tr-TR'}, 'tani.wav', model_sinifi=SahteModel)
         self.assertEqual(olaylar, [{'metin': 'Merhaba', 'bas': 1_000_000, 'sure': 4_000_000},
-                                   {'metin': '2026', 'bas': 6_000_000, 'sure': 5_000_000},
+                                   {'metin': "2026'da", 'bas': 6_000_000, 'sure': 5_000_000},
                                    {'metin': 'dünya', 'bas': 12_000_000, 'sure': 3_000_000}])
         self.assertEqual(kayit['model'], ('medium', {'device': 'cpu', 'compute_type': 'int8'}))
         self.assertEqual(kayit['tanima'][0], 'dizi:tani.wav')

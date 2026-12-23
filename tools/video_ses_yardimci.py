@@ -170,9 +170,15 @@ def whisper(girdi, wav_yolu, model_sinifi=None):
     for parca in parcalar:
         for k in parca.words or []:
             metin = (k.word or "").strip()
-            if metin:
-                bas = int(round(k.start * TIK))
-                olaylar.append({"metin": metin, "bas": bas, "sure": max(1, int(round(k.end * TIK)) - bas)})
+            if not metin:
+                continue
+            bas, son = int(round(k.start * TIK)), int(round(k.end * TIK))
+            if metin[0] in "'’" and olaylar:  # Türkçe ek ayrı gelir ("CCG" + "'in"): önceki kelimeye eklenir
+                onceki = olaylar[-1]
+                onceki["metin"] += metin
+                onceki["sure"] = max(onceki["sure"], son - onceki["bas"])
+                continue
+            olaylar.append({"metin": metin, "bas": bas, "sure": max(1, son - bas)})
     return sorted(olaylar, key=lambda o: o["bas"])
 
 

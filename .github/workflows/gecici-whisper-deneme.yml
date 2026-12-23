@@ -1,4 +1,4 @@
-# GEÇİCİ: Vlk için yerel konuşma tanımanın (faster-whisper) gerçek Türkçe seste doğruluğunu ölçer. PR'dan önce silinir. (2)
+# GEÇİCİ: Vlk için yerel konuşma tanımanın (faster-whisper) gerçek Türkçe seste doğruluğunu ölçer. PR'dan önce silinir. (3)
 name: Gecici whisper denemesi
 on:
   push:
@@ -24,7 +24,7 @@ jobs:
           mkdir -p /tmp/d
           ffmpeg -loglevel error -y -i video-hf/assets/ses/anlatim.m4a -ac 1 -ar 16000 -c:a pcm_s16le /tmp/d/a.wav
           echo '{"dil": "tr-TR"}' > /tmp/d/g.json
-          for m in small medium; do
+          for m in medium; do
             s=$(date +%s)
             VIDEO_WHISPER_MODEL=$m uv run --quiet --no-project --with faster-whisper==1.2.1 python -I tools/video_ses_yardimci.py whisper /tmp/d/g.json /tmp/d/a.wav /tmp/d/o-$m.json
             echo "$m süre: $(( $(date +%s) - s )) sn"
@@ -42,5 +42,11 @@ jobs:
           fark = [abs(ref[i]["b"] - kel[j]["b"]) for bl in sm.get_matching_blocks() for i, j in zip(range(bl.a, bl.a + bl.size), range(bl.b, bl.b + bl.size))]
           print(m, "eşleşen", len(fark), "baş farkı ort", round(statistics.mean(fark), 3), "medyan", round(statistics.median(fark), 3), "p90", round(sorted(fark)[int(len(fark)*0.9)], 3), "max", round(max(fark), 3))
           print(m, "ilk 25:", [(w["k"], w["b"]) for w in kel[:25]])
+          metin = " ".join(w["k"] for w in ref)
+          taninan = v._soz_norm(" ".join(w["k"] for w in kel), "tr").split()
+          print(m, "kalite kapısı eşleşmesi:", round(difflib.SequenceMatcher(None, v._soz_norm(metin, "tr").split(), taninan).ratio(), 3), "(eşik 0.7)")
+          birimler = metin.split()
+          aral = v.hizala(birimler, kel, "tr")
+          print(m, "hizalanan birim:", sum(x is not None for x in aral), "/", len(birimler))
           PY
           done
