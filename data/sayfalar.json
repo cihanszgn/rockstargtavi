@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"04e1612098b4",
+"ec16eca9a794",
 "2026-12-23"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"8a012d87fed4",
+"7ad9f6458e85",
 "2026-12-23"
 ],
 "de/spiele/apex-legends.html": [
@@ -212,7 +212,7 @@
 "2026-12-08"
 ],
 "de/spiele/index.html": [
-"6062c3a3d0f9",
+"69f7d157aa56",
 "2026-12-23"
 ],
 "de/spiele/knight-online.html": [
@@ -284,8 +284,8 @@
 "2026-12-17"
 ],
 "de/spiele/slay-the-spire-2.html": [
-"79b3c28c0d2d",
-"2026-12-01"
+"4108bd1cbe96",
+"2026-12-23"
 ],
 "de/spiele/tom-clancys-rainbow-six-siege.html": [
 "a223bd02613a",
@@ -415,6 +415,10 @@
 "508d317e8026",
 "2026-12-18"
 ],
+"de/thema/modding.html": [
+"cbcb9ef86185",
+"2026-12-23"
+],
 "de/thema/nightmarestudios.html": [
 "cd7ac908b627",
 "2026-12-04"
@@ -467,8 +471,12 @@
 "d8c0757b5980",
 "2026-12-15"
 ],
+"de/thema/slaythespire2.html": [
+"99cb54071a86",
+"2026-12-23"
+],
 "de/thema/steam.html": [
-"8c3a3755587c",
+"722ce611c230",
 "2026-12-23"
 ],
 "de/thema/steamawards.html": [
@@ -500,7 +508,7 @@
 "2026-12-22"
 ],
 "de/thema/tur-haber.html": [
-"1e4f929ead26",
+"1b185eb6c1ec",
 "2026-12-23"
 ],
 "de/thema/tur-indirim.html": [
@@ -584,7 +592,7 @@
 "2026-12-23"
 ],
 "en/game-news.html": [
-"e3aacd2c4bfa",
+"a016d37623d0",
 "2026-12-23"
 ],
 "en/game/apex-legends.html": [
@@ -676,7 +684,7 @@
 "2026-12-08"
 ],
 "en/game/index.html": [
-"62920186de22",
+"964ff7980bb5",
 "2026-12-23"
 ],
 "en/game/knight-online.html": [
@@ -748,8 +756,8 @@
 "2026-12-17"
 ],
 "en/game/slay-the-spire-2.html": [
-"8c581b33e7b2",
-"2026-12-01"
+"ec2680a110b4",
+"2026-12-23"
 ],
 "en/game/tom-clancys-rainbow-six-siege.html": [
 "e9e53948d23a",
@@ -864,7 +872,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"4a35167c175f",
+"7e91a8e31c54",
 "2026-12-23"
 ],
 "en/languages.html": [
@@ -983,6 +991,10 @@
 "f39945d96741",
 "2026-12-18"
 ],
+"en/tag/modding.html": [
+"b4ce71aee344",
+"2026-12-23"
+],
 "en/tag/nightmarestudios.html": [
 "c0e56e10d365",
 "2026-12-04"
@@ -1035,8 +1047,12 @@
 "9a2695d2d60f",
 "2026-12-15"
 ],
+"en/tag/slaythespire2.html": [
+"dee584eb2c0b",
+"2026-12-23"
+],
 "en/tag/steam.html": [
-"53ede527e13c",
+"d8b3a94aeada",
 "2026-12-23"
 ],
 "en/tag/steamawards.html": [
@@ -1068,7 +1084,7 @@
 "2026-12-22"
 ],
 "en/tag/tur-haber.html": [
-"7585c73b027b",
+"5cf124bdb4ba",
 "2026-12-23"
 ],
 "en/tag/tur-indirim.html": [
@@ -1216,7 +1232,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"c21a1a50dcf1",
+"1ba2961d6d6d",
 "2026-12-23"
 ],
 "es/juego/apex-legends.html": [
@@ -1308,7 +1324,7 @@
 "2026-12-08"
 ],
 "es/juego/index.html": [
-"c106a3504fb3",
+"5752c4b6b71b",
 "2026-12-23"
 ],
 "es/juego/knight-online.html": [
@@ -1380,8 +1396,8 @@
 "2026-12-17"
 ],
 "es/juego/slay-the-spire-2.html": [
-"a599125279f4",
-"2026-12-01"
+"f39dd354ef73",
+"2026-12-23"
 ],
 "es/juego/tom-clancys-rainbow-six-siege.html": [
 "d4e27673434d",
@@ -1428,7 +1444,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"9e82b5dbf4ef",
+"c5bea7e62e43",
 "2026-12-23"
 ],
 "es/ofertas.html": [
@@ -1535,6 +1551,10 @@
 "ba4d78b068dd",
 "2026-12-18"
 ],
+"es/tema/modding.html": [
+"ffb6d991c8b7",
+"2026-12-23"
+],
 "es/tema/nightmarestudios.html": [
 "3867751737f8",
 "2026-12-04"
@@ -1587,8 +1607,12 @@
 "e97fd13323f8",
 "2026-12-15"
 ],
+"es/tema/slaythespire2.html": [
+"408a55361b42",
+"2026-12-23"
+],
 "es/tema/steam.html": [
-"57202d91bb88",
+"78cbcf82a139",
 "2026-12-23"
 ],
 "es/tema/steamawards.html": [
@@ -1620,7 +1644,7 @@
 "2026-12-22"
 ],
 "es/tema/tur-haber.html": [
-"560f606253ea",
+"88edc34855c6",
 "2026-12-23"
 ],
 "es/tema/tur-indirim.html": [
@@ -1767,6 +1791,10 @@
 "c8aa082a022b",
 "2026-12-18"
 ],
+"etiket/modding.html": [
+"af700f73a0fd",
+"2026-12-23"
+],
 "etiket/nightmarestudios.html": [
 "b1f25e24904e",
 "2026-12-04"
@@ -1819,8 +1847,12 @@
 "4b2f58f930d8",
 "2026-12-15"
 ],
+"etiket/slaythespire2.html": [
+"9d378aa4e00f",
+"2026-12-23"
+],
 "etiket/steam.html": [
-"5380c89d8fe8",
+"62c0acc65f17",
 "2026-12-23"
 ],
 "etiket/steamawards.html": [
@@ -1852,7 +1884,7 @@
 "2026-12-22"
 ],
 "etiket/tur-haber.html": [
-"35171aea877f",
+"71f61f18dc0c",
 "2026-12-23"
 ],
 "etiket/tur-indirim.html": [
@@ -1916,7 +1948,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"9f2076eefc6d",
+"0965d5d2c3e9",
 "2026-12-23"
 ],
 "fr/calendrier-sorties.html": [
@@ -2004,7 +2036,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"b30e5c78ee55",
+"fa7a1442a864",
 "2026-12-23"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2096,7 +2128,7 @@
 "2026-12-08"
 ],
 "fr/jeu/index.html": [
-"e4bad256c248",
+"5877ae186f0f",
 "2026-12-23"
 ],
 "fr/jeu/knight-online.html": [
@@ -2168,8 +2200,8 @@
 "2026-12-17"
 ],
 "fr/jeu/slay-the-spire-2.html": [
-"3c2ebc23c7e8",
-"2026-12-01"
+"d12061d697b8",
+"2026-12-23"
 ],
 "fr/jeu/tom-clancys-rainbow-six-siege.html": [
 "0058a610c78e",
@@ -2319,6 +2351,10 @@
 "4276bf7717e8",
 "2026-12-18"
 ],
+"fr/sujet/modding.html": [
+"1a02d29f8866",
+"2026-12-23"
+],
 "fr/sujet/nightmarestudios.html": [
 "e3fd03743dbe",
 "2026-12-04"
@@ -2371,8 +2407,12 @@
 "c7303a19c81d",
 "2026-12-15"
 ],
+"fr/sujet/slaythespire2.html": [
+"57dfe2a47676",
+"2026-12-23"
+],
 "fr/sujet/steam.html": [
-"5be13949e32e",
+"43ccdf707d8f",
 "2026-12-23"
 ],
 "fr/sujet/steamawards.html": [
@@ -2404,7 +2444,7 @@
 "2026-12-22"
 ],
 "fr/sujet/tur-haber.html": [
-"787df6ab3ec0",
+"9b592a144486",
 "2026-12-23"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -2500,7 +2540,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"eef400507496",
+"f2a769dcd3d7",
 "2026-12-23"
 ],
 "indirimler.html": [
@@ -2520,7 +2560,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"19231263202c",
+"69e381acff9d",
 "2026-12-23"
 ],
 "nl/games/apex-legends.html": [
@@ -2612,7 +2652,7 @@
 "2026-12-08"
 ],
 "nl/games/index.html": [
-"1f56c959e5b2",
+"7f87cc28fd6f",
 "2026-12-23"
 ],
 "nl/games/knight-online.html": [
@@ -2684,8 +2724,8 @@
 "2026-12-17"
 ],
 "nl/games/slay-the-spire-2.html": [
-"0d858c71a4d2",
-"2026-12-01"
+"d22993c0fb67",
+"2026-12-23"
 ],
 "nl/games/tom-clancys-rainbow-six-siege.html": [
 "27ef113a559f",
@@ -2804,7 +2844,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"96d5fe29509f",
+"30f87d6241aa",
 "2026-12-23"
 ],
 "nl/nieuws.html": [
@@ -2903,6 +2943,10 @@
 "1f90725780c7",
 "2026-12-18"
 ],
+"nl/onderwerp/modding.html": [
+"ca39f61b0f47",
+"2026-12-23"
+],
 "nl/onderwerp/nightmarestudios.html": [
 "eb0b81d7d369",
 "2026-12-04"
@@ -2955,8 +2999,12 @@
 "2dd05ecadf6d",
 "2026-12-15"
 ],
+"nl/onderwerp/slaythespire2.html": [
+"a4539ab90606",
+"2026-12-23"
+],
 "nl/onderwerp/steam.html": [
-"3d21ae4fb187",
+"c92e59728fad",
 "2026-12-23"
 ],
 "nl/onderwerp/steamawards.html": [
@@ -2988,7 +3036,7 @@
 "2026-12-22"
 ],
 "nl/onderwerp/tur-haber.html": [
-"730e9586a126",
+"d5247f5e3d21",
 "2026-12-23"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -3068,7 +3116,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"51911c60675d",
+"77bc3aee854a",
 "2026-12-23"
 ],
 "oyun/apex-legends.html": [
@@ -3160,7 +3208,7 @@
 "2026-12-08"
 ],
 "oyun/index.html": [
-"cc11f76ca45e",
+"01e3c9716fa4",
 "2026-12-23"
 ],
 "oyun/knight-online.html": [
@@ -3232,8 +3280,8 @@
 "2026-12-17"
 ],
 "oyun/slay-the-spire-2.html": [
-"25b263896f61",
-"2026-12-01"
+"b0066320c57c",
+"2026-12-23"
 ],
 "oyun/tom-clancys-rainbow-six-siege.html": [
 "f5b772f01bd3",
@@ -3543,6 +3591,10 @@
 "847f229d000c",
 "2026-12-18"
 ],
+"zh/huati/modding.html": [
+"5046f10ed1ac",
+"2026-12-23"
+],
 "zh/huati/nightmarestudios.html": [
 "3652910fdabd",
 "2026-12-04"
@@ -3595,8 +3647,12 @@
 "c8d5539af9c7",
 "2026-12-15"
 ],
+"zh/huati/slaythespire2.html": [
+"48bca102cba1",
+"2026-12-23"
+],
 "zh/huati/steam.html": [
-"826353c47e06",
+"a5942c4be1db",
 "2026-12-23"
 ],
 "zh/huati/steamawards.html": [
@@ -3628,7 +3684,7 @@
 "2026-12-22"
 ],
 "zh/huati/tur-haber.html": [
-"3ec9419d287d",
+"ab05d2aa84a1",
 "2026-12-23"
 ],
 "zh/huati/tur-indirim.html": [
@@ -3688,7 +3744,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"f19236fe1910",
+"e6af8718b66a",
 "2026-12-23"
 ],
 "zh/laiyuan.html": [
@@ -3712,7 +3768,7 @@
 "2026-12-22"
 ],
 "zh/youxi-xinwen.html": [
-"aacf20934805",
+"244af2258231",
 "2026-12-23"
 ],
 "zh/youxi/apex-legends.html": [
@@ -3804,7 +3860,7 @@
 "2026-12-08"
 ],
 "zh/youxi/index.html": [
-"d3ff4217f9e8",
+"ebc4975e3163",
 "2026-12-23"
 ],
 "zh/youxi/knight-online.html": [
@@ -3876,8 +3932,8 @@
 "2026-12-17"
 ],
 "zh/youxi/slay-the-spire-2.html": [
-"17c1faa9c4f4",
-"2026-12-01"
+"e77ebb2fb2a1",
+"2026-12-23"
 ],
 "zh/youxi/tom-clancys-rainbow-six-siege.html": [
 "44943a1ee75a",

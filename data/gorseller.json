@@ -17,6 +17,12 @@
   "en": 800,
   "boy": 450
  },
+ "ace-combat-online-live-music-fest-2026-12-23": {
+  "url": "https://clan.fastly.steamstatic.com/images/45891949/db4278c09b46a0f0fc6025ee05942532e932a743.png",
+  "kaynak": "Steam",
+  "en": 800,
+  "boy": 450
+ },
  "aion-2-bountiful-feast-of-thanks-2026-11-25": {
   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3393110/10aa4b096ebe6af0d1dd7882e5ba004271aef6f7/header.jpg",
   "kaynak": "Steam",
@@ -1163,6 +1169,12 @@
  "slay-the-spire-2-game-awards-aday-2026-12-01": {
   "url": "https://clan.fastly.steamstatic.com/images/44971832/4614ce1e5030316b9473538853c81cfd9b92079b.png",
   "kaynak": "Steam Neowsletter duyurusu",
+  "en": 800,
+  "boy": 450
+ },
+ "slay-the-spire-2-mod-guvenlik-sistemi-2026-12-23": {
+  "url": "https://clan.fastly.steamstatic.com/images/44971832/409d9acc8d309f7fbc7e2c5ab4b523a60033f1be.png",
+  "kaynak": "Steam",
   "en": 800,
   "boy": 450
  },
