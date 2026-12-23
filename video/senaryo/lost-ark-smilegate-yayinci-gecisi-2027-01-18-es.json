@@ -1,0 +1,88 @@
+{
+ "id": "lost-ark-smilegate-yayinci-gecisi-2027-01-18",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Tus personajes y tu progreso se transferirán.",
+   "veri": {
+    "ust_etiket": "Lost Ark",
+    "baslik": "Tu progreso se transferirá",
+    "vurgu": [
+     "se transferirá"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Cambio de editor",
+    "alt": "Amazon Games → Smilegate"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Antes del traspaso de Lost Ark a Smilegate, reclama todo el contenido de Product Inventory antes del mantenimiento.",
+   "veri": {
+    "baslik": "Antes del mantenimiento",
+    "maddeler": [
+     {
+      "metin": "Recoge todo el contenido de Product Inventory"
+     },
+     {
+      "metin": "Revisa antes del mantenimiento"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Recoge el contenido",
+    "alt": "Product Inventory"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "El comunicado oficial de Steam permite revocar el rechazo a la transferencia hasta el 11 de enero de 2027 a las 11:59 pm PT.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Lost Ark — Steam",
+    "alinti": "El rechazo a la transferencia puede revocarse hasta el 11 de enero de 2027 a las 11:59 pm PT."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Revoca el rechazo",
+    "alt": "11 de enero · 11:59 pm PT"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Estás preparado para el traspaso?",
+   "veri": {
+    "cagri": "¿Preparado para el traspaso?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "¿Preparado para el traspaso?"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

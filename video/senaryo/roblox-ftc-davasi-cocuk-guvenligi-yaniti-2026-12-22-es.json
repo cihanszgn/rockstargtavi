@@ -1,0 +1,89 @@
+{
+ "id": "roblox-ftc-davasi-cocuk-guvenligi-yaniti-2026-12-22",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Chatear exige verificar la edad.",
+   "veri": {
+    "ust_etiket": "Roblox",
+    "baslik": "Verificar la edad para chatear",
+    "vurgu": [
+     "Verificar",
+     "edad"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Medidas actuales",
+    "alt": "La versión de la empresa"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "David Baszucki defendió las medidas actuales de Roblox al responder a la demanda de la FTC sobre seguridad infantil.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Roblox",
+    "alinti": "Baszucki sostiene que las restricciones exclusivas para Roblox desplazarían a los niños a servicios con menos protección."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Respuesta a la demanda",
+    "alt": "David Baszucki"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Describió límites a la comunicación entre adultos y menores, y propuso normas comunes de verificación de edad y protección.",
+   "veri": {
+    "baslik": "Medidas y propuestas",
+    "maddeler": [
+     {
+      "metin": "Límites al contacto entre adultos y menores"
+     },
+     {
+      "metin": "Normas comunes de verificación de edad"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Seguridad infantil",
+    "alt": "Protecciones actuales y propuestas"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Deberían las plataformas compartir las mismas normas de seguridad?",
+   "veri": {
+    "cagri": "¿Las mismas normas para todas?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Comparte tu opinión",
+    "alt": "Seguridad infantil"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"574dfc1ae5a1",
+"04e1612098b4",
 "2026-12-23"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"f70fa9ca7449",
+"8a012d87fed4",
 "2026-12-23"
 ],
 "de/spiele/apex-legends.html": [
@@ -212,8 +212,8 @@
 "2026-12-08"
 ],
 "de/spiele/index.html": [
-"3ddb2c79937d",
-"2026-12-22"
+"6062c3a3d0f9",
+"2026-12-23"
 ],
 "de/spiele/knight-online.html": [
 "060ffcc8781a",
@@ -222,6 +222,10 @@
 "de/spiele/league-of-legends.html": [
 "89842e15d6e7",
 "2026-11-16"
+],
+"de/spiele/lost-ark.html": [
+"d18c735d9b94",
+"2026-12-23"
 ],
 "de/spiele/marathon.html": [
 "8786c5855603",
@@ -272,8 +276,8 @@
 "2026-11-16"
 ],
 "de/spiele/roblox.html": [
-"eeddfd2c4cae",
-"2026-11-17"
+"ddefae18120c",
+"2026-12-23"
 ],
 "de/spiele/sea-of-thieves.html": [
 "1f2d4c0c90bf",
@@ -464,7 +468,7 @@
 "2026-12-15"
 ],
 "de/thema/steam.html": [
-"f029a61b7720",
+"8c3a3755587c",
 "2026-12-23"
 ],
 "de/thema/steamawards.html": [
@@ -496,7 +500,7 @@
 "2026-12-22"
 ],
 "de/thema/tur-haber.html": [
-"34712352cfd9",
+"1e4f929ead26",
 "2026-12-23"
 ],
 "de/thema/tur-indirim.html": [
@@ -580,7 +584,7 @@
 "2026-12-23"
 ],
 "en/game-news.html": [
-"e845524d1616",
+"e3aacd2c4bfa",
 "2026-12-23"
 ],
 "en/game/apex-legends.html": [
@@ -672,8 +676,8 @@
 "2026-12-08"
 ],
 "en/game/index.html": [
-"06f8072e5284",
-"2026-12-22"
+"62920186de22",
+"2026-12-23"
 ],
 "en/game/knight-online.html": [
 "7459042a3f7d",
@@ -682,6 +686,10 @@
 "en/game/league-of-legends.html": [
 "27e0cf69ea8a",
 "2026-11-16"
+],
+"en/game/lost-ark.html": [
+"5157e0e6f5d2",
+"2026-12-23"
 ],
 "en/game/marathon.html": [
 "0eee9d1cfd0e",
@@ -732,8 +740,8 @@
 "2026-11-16"
 ],
 "en/game/roblox.html": [
-"16cef7904a98",
-"2026-11-17"
+"c8e7f9579292",
+"2026-12-23"
 ],
 "en/game/sea-of-thieves.html": [
 "ab17c1b111a5",
@@ -856,7 +864,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"99309511e930",
+"4a35167c175f",
 "2026-12-23"
 ],
 "en/languages.html": [
@@ -1028,7 +1036,7 @@
 "2026-12-15"
 ],
 "en/tag/steam.html": [
-"fc09f4fd01f5",
+"53ede527e13c",
 "2026-12-23"
 ],
 "en/tag/steamawards.html": [
@@ -1060,7 +1068,7 @@
 "2026-12-22"
 ],
 "en/tag/tur-haber.html": [
-"01e9a08b8dcf",
+"7585c73b027b",
 "2026-12-23"
 ],
 "en/tag/tur-indirim.html": [
@@ -1208,7 +1216,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"654a9abaa8da",
+"c21a1a50dcf1",
 "2026-12-23"
 ],
 "es/juego/apex-legends.html": [
@@ -1300,8 +1308,8 @@
 "2026-12-08"
 ],
 "es/juego/index.html": [
-"33fc630b692b",
-"2026-12-22"
+"c106a3504fb3",
+"2026-12-23"
 ],
 "es/juego/knight-online.html": [
 "ddcfe4f0d44b",
@@ -1310,6 +1318,10 @@
 "es/juego/league-of-legends.html": [
 "112b9a570123",
 "2026-11-16"
+],
+"es/juego/lost-ark.html": [
+"17b6f38486e4",
+"2026-12-23"
 ],
 "es/juego/marathon.html": [
 "67c6d5972dfa",
@@ -1360,8 +1372,8 @@
 "2026-11-16"
 ],
 "es/juego/roblox.html": [
-"8d3b3f1ae1ea",
-"2026-11-17"
+"8256ad63cb13",
+"2026-12-23"
 ],
 "es/juego/sea-of-thieves.html": [
 "b96dc10b84b8",
@@ -1416,7 +1428,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"3ef82de6de8d",
+"9e82b5dbf4ef",
 "2026-12-23"
 ],
 "es/ofertas.html": [
@@ -1576,7 +1588,7 @@
 "2026-12-15"
 ],
 "es/tema/steam.html": [
-"38c7476ac36c",
+"57202d91bb88",
 "2026-12-23"
 ],
 "es/tema/steamawards.html": [
@@ -1608,7 +1620,7 @@
 "2026-12-22"
 ],
 "es/tema/tur-haber.html": [
-"f0bab889df47",
+"560f606253ea",
 "2026-12-23"
 ],
 "es/tema/tur-indirim.html": [
@@ -1808,7 +1820,7 @@
 "2026-12-15"
 ],
 "etiket/steam.html": [
-"1d398eeb6ede",
+"5380c89d8fe8",
 "2026-12-23"
 ],
 "etiket/steamawards.html": [
@@ -1840,7 +1852,7 @@
 "2026-12-22"
 ],
 "etiket/tur-haber.html": [
-"d36b92e0be4f",
+"35171aea877f",
 "2026-12-23"
 ],
 "etiket/tur-indirim.html": [
@@ -1904,7 +1916,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"7ee58a3b768e",
+"9f2076eefc6d",
 "2026-12-23"
 ],
 "fr/calendrier-sorties.html": [
@@ -1992,7 +2004,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"c59b26db8d01",
+"b30e5c78ee55",
 "2026-12-23"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2084,8 +2096,8 @@
 "2026-12-08"
 ],
 "fr/jeu/index.html": [
-"c6224f9a54ad",
-"2026-12-22"
+"e4bad256c248",
+"2026-12-23"
 ],
 "fr/jeu/knight-online.html": [
 "8be189bb5bf2",
@@ -2094,6 +2106,10 @@
 "fr/jeu/league-of-legends.html": [
 "481cfb7134b2",
 "2026-11-16"
+],
+"fr/jeu/lost-ark.html": [
+"3a5daedd98c6",
+"2026-12-23"
 ],
 "fr/jeu/marathon.html": [
 "2b268a9e9a6f",
@@ -2144,8 +2160,8 @@
 "2026-11-16"
 ],
 "fr/jeu/roblox.html": [
-"8c53257d8ea4",
-"2026-11-17"
+"2730105910e1",
+"2026-12-23"
 ],
 "fr/jeu/sea-of-thieves.html": [
 "c38e333f217f",
@@ -2356,7 +2372,7 @@
 "2026-12-15"
 ],
 "fr/sujet/steam.html": [
-"4daf0cdfd196",
+"5be13949e32e",
 "2026-12-23"
 ],
 "fr/sujet/steamawards.html": [
@@ -2388,7 +2404,7 @@
 "2026-12-22"
 ],
 "fr/sujet/tur-haber.html": [
-"ec5ebc141030",
+"787df6ab3ec0",
 "2026-12-23"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -2484,7 +2500,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"809bb41d0046",
+"eef400507496",
 "2026-12-23"
 ],
 "indirimler.html": [
@@ -2504,7 +2520,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"8c4a4c31f7da",
+"19231263202c",
 "2026-12-23"
 ],
 "nl/games/apex-legends.html": [
@@ -2596,8 +2612,8 @@
 "2026-12-08"
 ],
 "nl/games/index.html": [
-"9a98e345c89e",
-"2026-12-22"
+"1f56c959e5b2",
+"2026-12-23"
 ],
 "nl/games/knight-online.html": [
 "038174e91975",
@@ -2606,6 +2622,10 @@
 "nl/games/league-of-legends.html": [
 "e130aba5ac28",
 "2026-11-16"
+],
+"nl/games/lost-ark.html": [
+"328445419401",
+"2026-12-23"
 ],
 "nl/games/marathon.html": [
 "25d72531eb39",
@@ -2656,8 +2676,8 @@
 "2026-11-16"
 ],
 "nl/games/roblox.html": [
-"5d35b70c5c03",
-"2026-11-17"
+"afbdaad27631",
+"2026-12-23"
 ],
 "nl/games/sea-of-thieves.html": [
 "c1d4ee0602ae",
@@ -2784,7 +2804,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"1835d27b2841",
+"96d5fe29509f",
 "2026-12-23"
 ],
 "nl/nieuws.html": [
@@ -2936,7 +2956,7 @@
 "2026-12-15"
 ],
 "nl/onderwerp/steam.html": [
-"e627269e3b4b",
+"3d21ae4fb187",
 "2026-12-23"
 ],
 "nl/onderwerp/steamawards.html": [
@@ -2968,7 +2988,7 @@
 "2026-12-22"
 ],
 "nl/onderwerp/tur-haber.html": [
-"f03d639ff07c",
+"730e9586a126",
 "2026-12-23"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -3048,7 +3068,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"8e15f55910b0",
+"51911c60675d",
 "2026-12-23"
 ],
 "oyun/apex-legends.html": [
@@ -3140,8 +3160,8 @@
 "2026-12-08"
 ],
 "oyun/index.html": [
-"262931fcd074",
-"2026-12-22"
+"cc11f76ca45e",
+"2026-12-23"
 ],
 "oyun/knight-online.html": [
 "41fccc577cd1",
@@ -3150,6 +3170,10 @@
 "oyun/league-of-legends.html": [
 "63e2f822c6e3",
 "2026-11-16"
+],
+"oyun/lost-ark.html": [
+"a3f89f2f1d81",
+"2026-12-23"
 ],
 "oyun/marathon.html": [
 "73f774420c07",
@@ -3200,8 +3224,8 @@
 "2026-11-16"
 ],
 "oyun/roblox.html": [
-"fc01dff9ee3f",
-"2026-11-17"
+"9985baa82188",
+"2026-12-23"
 ],
 "oyun/sea-of-thieves.html": [
 "25a55acc9601",
@@ -3572,7 +3596,7 @@
 "2026-12-15"
 ],
 "zh/huati/steam.html": [
-"131f96e2ea7a",
+"826353c47e06",
 "2026-12-23"
 ],
 "zh/huati/steamawards.html": [
@@ -3604,7 +3628,7 @@
 "2026-12-22"
 ],
 "zh/huati/tur-haber.html": [
-"622d62023c7a",
+"3ec9419d287d",
 "2026-12-23"
 ],
 "zh/huati/tur-indirim.html": [
@@ -3664,7 +3688,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"34f41e532ae0",
+"f19236fe1910",
 "2026-12-23"
 ],
 "zh/laiyuan.html": [
@@ -3688,7 +3712,7 @@
 "2026-12-22"
 ],
 "zh/youxi-xinwen.html": [
-"de74d3ba9f09",
+"aacf20934805",
 "2026-12-23"
 ],
 "zh/youxi/apex-legends.html": [
@@ -3780,8 +3804,8 @@
 "2026-12-08"
 ],
 "zh/youxi/index.html": [
-"4a480423bd30",
-"2026-12-22"
+"d3ff4217f9e8",
+"2026-12-23"
 ],
 "zh/youxi/knight-online.html": [
 "58e368b9bbf6",
@@ -3790,6 +3814,10 @@
 "zh/youxi/league-of-legends.html": [
 "4f0d2eaa732f",
 "2026-11-16"
+],
+"zh/youxi/lost-ark.html": [
+"1afc22f97ad9",
+"2026-12-23"
 ],
 "zh/youxi/marathon.html": [
 "d0ccd23bbada",
@@ -3840,8 +3868,8 @@
 "2026-11-16"
 ],
 "zh/youxi/roblox.html": [
-"a81ce86fb09f",
-"2026-11-17"
+"afc178812bed",
+"2026-12-23"
 ],
 "zh/youxi/sea-of-thieves.html": [
 "4ea09ccdaaf3",

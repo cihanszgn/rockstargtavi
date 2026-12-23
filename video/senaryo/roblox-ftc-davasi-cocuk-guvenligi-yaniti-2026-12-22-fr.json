@@ -1,0 +1,88 @@
+{
+ "id": "roblox-ftc-davasi-cocuk-guvenligi-yaniti-2026-12-22",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Le chat exige une vérification de l'âge.",
+   "veri": {
+    "ust_etiket": "Roblox",
+    "baslik": "Chat : vérification de l'âge",
+    "vurgu": [
+     "vérification"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Protections actuelles",
+    "alt": "La version de l'entreprise"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "David Baszucki a défendu les protections actuelles de Roblox en réponse à la plainte de la FTC concernant les enfants.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Roblox",
+    "alinti": "Selon Baszucki, des restrictions visant uniquement Roblox pousseraient les enfants vers des services moins protecteurs."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Réponse à la plainte",
+    "alt": "David Baszucki"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Il décrit des limites aux échanges entre adultes et mineurs, et propose des règles communes de vérification de l'âge et de protection.",
+   "veri": {
+    "baslik": "Mesures et propositions",
+    "maddeler": [
+     {
+      "metin": "Échanges limités entre adultes et mineurs"
+     },
+     {
+      "metin": "Règles communes de vérification de l'âge"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Protection des enfants",
+    "alt": "Mesures actuelles et propositions"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Faut-il les mêmes règles de sécurité pour toutes les plateformes ?",
+   "veri": {
+    "cagri": "Les mêmes règles pour toutes ?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Donnez votre avis",
+    "alt": "Protection des enfants"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

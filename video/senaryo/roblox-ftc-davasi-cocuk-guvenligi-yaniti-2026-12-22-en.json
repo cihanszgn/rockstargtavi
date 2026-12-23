@@ -1,0 +1,88 @@
+{
+ "id": "roblox-ftc-davasi-cocuk-guvenligi-yaniti-2026-12-22",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Chat requires an age check.",
+   "veri": {
+    "ust_etiket": "Roblox",
+    "baslik": "Chat requires an age check",
+    "vurgu": [
+     "age check"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Existing safeguards",
+    "alt": "The company's account"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "David Baszucki defended Roblox's existing chat safeguards in response to the FTC lawsuit over child safety.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Roblox",
+    "alinti": "Baszucki argues that restrictions targeting Roblox would send children to services with fewer protections."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Lawsuit response",
+    "alt": "David Baszucki"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "He described limits on communication between adults and minors, and proposed shared industry standards for age checks and protections.",
+   "veri": {
+    "baslik": "Safeguards and proposals",
+    "maddeler": [
+     {
+      "metin": "Limits on adult contact with minors"
+     },
+     {
+      "metin": "Shared standards for age checks"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Child safety",
+    "alt": "Existing measures and proposals"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Should platforms share the same safety rules?",
+   "veri": {
+    "cagri": "Should platforms share safety rules?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Share your view",
+    "alt": "Child safety"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

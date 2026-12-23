@@ -758,6 +758,12 @@
   "en": 1920,
   "boy": 1080
  },
+ "lost-ark-smilegate-yayinci-gecisi-2027-01-18": {
+  "url": "https://clan.fastly.steamstatic.com/images/40704661/82cb0f32115624855797a0b59b8f2aef1a0a6b2c.png",
+  "kaynak": "Lost Ark — Steam",
+  "en": 800,
+  "boy": 450
+ },
  "lost-twins-2-online-co-op-guncellemesi-5-aralik-2026": {
   "url": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/image-115-24c3bb6ade4cc6b84720.jpg",
   "kaynak": "Xbox Wire",
@@ -1110,6 +1116,12 @@
   "en": 1917,
   "boy": 1080,
   "kilit": true
+ },
+ "roblox-ftc-davasi-cocuk-guvenligi-yaniti-2026-12-22": {
+  "url": "https://cms-media.roblox.com/assets/0fea1b31-eee9-44e8-8fb2-d495d990764b.webp",
+  "kaynak": "Roblox",
+  "en": 1920,
+  "boy": 1080
  },
  "runescape-dragonwilds-dua-becerisi-guncellemesi-2026-12-10": {
   "url": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Dragonwilds_FCLKeyArt_1920x1080_Logo-304a75dab2f77de2d101.jpg",

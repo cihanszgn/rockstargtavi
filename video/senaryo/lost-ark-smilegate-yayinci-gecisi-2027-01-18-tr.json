@@ -1,0 +1,88 @@
+{
+ "id": "lost-ark-smilegate-yayinci-gecisi-2027-01-18",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Karakterler ve ilerleme taşınacak.",
+   "veri": {
+    "ust_etiket": "Lost Ark",
+    "baslik": "Karakterler taşınacak",
+    "vurgu": [
+     "taşınacak"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Yayıncı geçişi",
+    "alt": "Amazon Games → Smilegate"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Lost Ark, Smilegate'e geçerken Product Inventory içindeki her şeyi bakım öncesinde teslim alın.",
+   "veri": {
+    "baslik": "Bakım öncesi",
+    "maddeler": [
+     {
+      "metin": "Product Inventory içeriğini teslim al"
+     },
+     {
+      "metin": "Bakım başlamadan kontrol et"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "İçerikleri teslim al",
+    "alt": "Product Inventory"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Steam açıklamasına göre aktarımı reddetme kararını geri çevirmek için son tarih 11 Ocak 2027, saat 11:59 pm PT.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Lost Ark — Steam",
+    "alinti": "Aktarımı reddetme kararını geri çevirmek için son tarih: 11 Ocak 2027, 11:59 pm PT."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Kararını geri çevir",
+    "alt": "11 Ocak 2027 · 11:59 pm PT"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Geçişe hazır mısın?",
+   "veri": {
+    "cagri": "Geçişe hazır mısın?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Geçişe hazır mısın?"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

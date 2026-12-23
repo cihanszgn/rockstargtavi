@@ -1,0 +1,88 @@
+{
+ "id": "lost-ark-smilegate-yayinci-gecisi-2027-01-18",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Your characters and progress will transfer.",
+   "veri": {
+    "ust_etiket": "Lost Ark",
+    "baslik": "Your progress will transfer",
+    "vurgu": [
+     "will transfer"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Publisher transition",
+    "alt": "Amazon Games → Smilegate"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Before Lost Ark moves to Smilegate, claim everything in your Product Inventory before maintenance begins.",
+   "veri": {
+    "baslik": "Before maintenance",
+    "maddeler": [
+     {
+      "metin": "Claim everything in Product Inventory"
+     },
+     {
+      "metin": "Check before maintenance begins"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Claim your contents",
+    "alt": "Product Inventory"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "The official Steam notice says players who opted out of the data transfer have until January 11, 2027 at 11:59 pm PT to reverse that decision.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Lost Ark — Steam",
+    "alinti": "The deadline to reverse a transfer opt-out is January 11, 2027 at 11:59 pm PT."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Reverse your opt-out",
+    "alt": "January 11 · 11:59 pm PT"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Are you ready for the transition?",
+   "veri": {
+    "cagri": "Ready for the transition?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Ready for the transition?"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

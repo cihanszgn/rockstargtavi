@@ -1,0 +1,88 @@
+{
+ "id": "roblox-ftc-davasi-cocuk-guvenligi-yaniti-2026-12-22",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Sohbet için yaş kontrolü gerekiyor.",
+   "veri": {
+    "ust_etiket": "Roblox",
+    "baslik": "Sohbette yaş kontrolü",
+    "vurgu": [
+     "yaş kontrolü"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Mevcut koşullar",
+    "alt": "Şirketin açıklaması"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "David Baszucki, FTC davasına yanıtında Roblox'un mevcut sohbet önlemlerini savundu.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Roblox",
+    "alinti": "Baszucki, yalnız Roblox'a uygulanacak kısıtlamalara karşı çıkıyor."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Davaya yanıt",
+    "alt": "David Baszucki"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Yetişkinlerle çocukların iletişiminin sınırlandırıldığını belirtti; sektör genelinde ortak güvenlik standartları önerdi.",
+   "veri": {
+    "baslik": "Açıklamanın ayrıntıları",
+    "maddeler": [
+     {
+      "metin": "Yetişkinlerle çocukların iletişimine sınır"
+     },
+     {
+      "metin": "Ortak güvenlik standartları önerisi"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Çocuk güvenliği",
+    "alt": "Mevcut önlemler ve öneri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Ortak kurallar sence gerekli mi?",
+   "veri": {
+    "cagri": "Ortak kurallar gerekli mi?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Görüşünü paylaş",
+    "alt": "Çocuk güvenliği"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
