@@ -1,0 +1,94 @@
+{
+ "id": "aion-2-23-aralik-2026-dying-dramatas-nest-yama-notlari",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "The new Expedition will offer guaranteed rewards.",
+   "veri": {
+    "ust_etiket": "AION 2",
+    "baslik": "Guaranteed rewards",
+    "vurgu": [
+     "Guaranteed"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "AION 2",
+    "alt": "New Expedition"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "AION 2's Dying Dramata's Nest will feature Normal and Hard modes. Both will offer some Heroic pieces from the Ancient Spirit set.",
+   "veri": {
+    "baslik": "New encounter",
+    "maddeler": [
+     {
+      "metin": "Normal and Hard"
+     },
+     {
+      "metin": "Ancient Spirit pieces"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Equipment",
+    "alt": "Some pieces of the set"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Stronger Chanter support aims to help dungeon parties, while new crafting recipes will provide an intermediate equipment upgrade step.",
+   "veri": {
+    "baslik": "Support and crafting",
+    "maddeler": [
+     {
+      "metin": "Stronger Chanter support"
+     },
+     {
+      "metin": "Intermediate equipment upgrades"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Progression",
+    "alt": "New crafting recipes"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which difficulty would you choose?",
+   "veri": {
+    "cagri": "Which difficulty would you choose?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "More patch details"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

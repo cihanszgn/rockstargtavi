@@ -1,0 +1,94 @@
+{
+ "id": "aion-2-23-aralik-2026-dying-dramatas-nest-yama-notlari",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Yeni Expedition garantili ödüller sunacak.",
+   "veri": {
+    "ust_etiket": "AION 2",
+    "baslik": "Garantili ödüller",
+    "vurgu": [
+     "Garantili"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "AION 2",
+    "alt": "Yeni Expedition"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Dying Dramata's Nest, Normal ve Hard seçenekleriyle eklenecek. İkisinde de Ancient Spirit setinin bazı Heroic parçaları elde edilebilecek.",
+   "veri": {
+    "baslik": "Yeni karşılaşma",
+    "maddeler": [
+     {
+      "metin": "Normal ve Hard"
+     },
+     {
+      "metin": "Ancient Spirit parçaları"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Ekipman",
+    "alt": "Setin bazı parçaları"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Chanter desteği güçlendirilecek; yeni tarifler ekipman gelişimine ara basamak sunacak.",
+   "veri": {
+    "baslik": "Destek ve gelişim",
+    "maddeler": [
+     {
+      "metin": "Chanter desteği"
+     },
+     {
+      "metin": "Yeni üretim tarifleri"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Gelişim",
+    "alt": "Kademeli ekipman yükseltme"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Hangi zorluğu seçersin?",
+   "veri": {
+    "cagri": "Hangi zorluğu seçersin?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Yama notlarının ayrıntıları"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

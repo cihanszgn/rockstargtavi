@@ -1,0 +1,94 @@
+{
+ "id": "aion-2-23-aralik-2026-dying-dramatas-nest-yama-notlari",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "La nueva Expedition ofrecerá recompensas garantizadas.",
+   "veri": {
+    "ust_etiket": "AION 2",
+    "baslik": "Recompensas garantizadas",
+    "vurgu": [
+     "garantizadas"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "AION 2",
+    "alt": "Nueva Expedition"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Dying Dramata's Nest tendrá modalidades Normal y Hard en AION 2. Ambas permitirán conseguir algunas piezas Heroic del conjunto Ancient Spirit.",
+   "veri": {
+    "baslik": "Nuevo encuentro",
+    "maddeler": [
+     {
+      "metin": "Normal y Hard"
+     },
+     {
+      "metin": "Piezas de Ancient Spirit"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Equipo",
+    "alt": "Parte del conjunto"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Chanter recibirá mejoras de apoyo para ayudar a los grupos, mientras que las nuevas recetas añadirán un paso intermedio para mejorar el equipo.",
+   "veri": {
+    "baslik": "Apoyo y fabricación",
+    "maddeler": [
+     {
+      "metin": "Mejoras de apoyo para Chanter"
+     },
+     {
+      "metin": "Nuevas recetas de equipo"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Progresión",
+    "alt": "Mejoras intermedias"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Qué dificultad elegirías?",
+   "veri": {
+    "cagri": "¿Qué dificultad elegirías?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Detalles de la actualización"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
