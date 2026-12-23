@@ -2,7 +2,8 @@
 # data/videolar.json'a yazar. Eski Remotion yolu yalnız yerelde `--motor remotion` ile kalır (burada kurulmaz). Hesap/anahtar yoksa iş temiz biçimde boşta biter.
 # Dört dil (tr en es fr) sırayla işlenir; günlük kota dil başınadır. Bir dilin hatası diğerlerini durdurmaz,
 # iş sonunda hata olarak raporlanır (manifest ve site yine de yazılır).
-# Gerekli sırlar: AZURE_SPEECH_KEY, AZURE_SPEECH_REGION, MEDYA_SSH_KEY, MEDYA_SSH_BILINEN (known_hosts satırı).
+# Gerekli sırlar: MEDYA_SSH_KEY, MEDYA_SSH_BILINEN (known_hosts satırı). AZURE_SPEECH_KEY/REGION yalnız Azure sesi
+# ya da Azure tanıma kullanılan dillerde gerekir; Vlk klon sesi (whisper zamanı, Azure yedeği kapalı) anahtar istemez.
 name: Haber videosu
 
 on:
@@ -29,7 +30,9 @@ concurrency:
 
 env:
   GUNLUK_EN_FAZLA: "4"   # günde en çok bu kadar video, HER DİL İÇİN ayrı (üretim maliyeti ve "toplu içerik" riski için)
-  DILLER: "tr en es fr"
+  # Yalnız Vlk klon sesinin okuduğu diller (sosyal/ayarlar.json video.klon.diller ile aynı tutulur). en/es/fr,
+  # sunucudaki Vlk modeli o dilleri okuyunca buraya ve klon.diller'e birlikte eklenir (Cio, 2026-12-23: "Vlk her dilde").
+  DILLER: "tr"
   HF_SURUMU: "0.9.56"   # tools/video_hf.py HF_SURUMU ile aynı; sürüm değişince ikisi birlikte güncellenir
   HYPERFRAMES_NO_TELEMETRY: "1"
   DO_NOT_TRACK: "1"
@@ -63,6 +66,9 @@ jobs:
         run: |
           # Ses yolu sosyal/ayarlar.json içinden okunur: "edge" anahtar istemez, "azure" iki anahtar ister.
           ses=$(python -c "import json;print((json.load(open('sosyal/ayarlar.json',encoding='utf-8')).get('video') or {}).get('ses') or 'azure')")
+          # Vlk klon sesi whisper zamanıyla ve Azure yedeği kapalıyken bu dillerde Azure'a hiç gidilmez: anahtar gerekmez.
+          vlk=$(python -c "import json,os;k=(json.load(open('sosyal/ayarlar.json',encoding='utf-8')).get('video') or {}).get('klon') or {};print('evet' if k.get('zaman')=='whisper' and k.get('azure_yedek') is False and set(os.environ['DILLER'].split())<=set(k.get('diller') or []) else 'hayir')")
+          [ "$vlk" = evet ] && ses=vlk
           echo "Ses yolu: $ses"
           if [ -z "$MEDYA_SSH_KEY" ]; then
             echo "hazir=false" >> "$GITHUB_OUTPUT"
@@ -98,6 +104,13 @@ jobs:
           cat bekleyen.txt
           echo "sayi=$(grep -cv -e '^\s*$' -e '^#' bekleyen.txt || true)" >> "$GITHUB_OUTPUT"
           [ "$hata" = 0 ] || echo "liste_hatasi=1" >> "$GITHUB_OUTPUT"
+
+      - name: Konuşma tanıma modelini önbellekten al (Vlk sesinin altyazı zamanları için)
+        if: steps.kontrol.outputs.hazir == 'true' && inputs.deneme != true && inputs.kapak_yenile != true
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-medium-faster-whisper-1.2.1
 
       - name: Hyperframes, Chrome ve ffmpeg kur
         if: steps.kontrol.outputs.hazir == 'true' && inputs.deneme != true && inputs.kapak_yenile != true
@@ -173,8 +186,13 @@ jobs:
             fi
             echo "Üretiliyor: $id $dil"
             # </dev/null: üretim süreci döngünün okuduğu listeyi (stdin) yutmasın; yoksa sıradaki satır kaybolur.
-            if python tools/video_uret.py uret --id "$id" --dil "$dil" --yukle < /dev/null; then
+            # Çıkış 3: Vlk klon sesi bu çalışmada gelmedi (yedek ses kapalı); hata sayılmaz, sonraki çalışmada denenir.
+            rc=0
+            python tools/video_uret.py uret --id "$id" --dil "$dil" --yukle < /dev/null || rc=$?
+            if [ "$rc" = 0 ]; then
               yapilan[$dil]=$(( ${yapilan[$dil]} + 1 ))
+            elif [ "$rc" = 3 ]; then
+              echo "::warning::Vlk sesi gelmedi, sonraki çalışmada yeniden denenecek: $id $dil"
             else
               echo "::error::Üretilemedi: $id $dil (sonrakine geçildi)"
               hatalar+=("$id $dil")

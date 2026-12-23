@@ -4,7 +4,8 @@ tools/video_uret.py bunu `uv run --no-project --with <paket> python -I` ile ça�
 SDK'sı proje ortamına kurulmaz. Metin dosyadan okunur (kabuğa hiç girmez), çıktı iki dosyadır:
     py video_ses_yardimci.py <edge|azure> girdi.json ses.mp3 olaylar.json
     py video_ses_yardimci.py tani girdi.json ses.wav olaylar.json     (kelime sınırı vermeyen sesler için)
-girdi.json: {"metin", "konusmaci", "hiz", "dil"} ya da tani için {"dil"};
+    py video_ses_yardimci.py whisper girdi.json ses.wav olaylar.json  (aynısı, Azure'suz: yerel faster-whisper)
+girdi.json: {"metin", "konusmaci", "hiz", "dil"} ya da tani/whisper için {"dil"};
 olaylar.json: {"olaylar": [{"metin", "bas", "sure"}]} (100 ns birim).
 """
 import asyncio
@@ -138,13 +139,56 @@ def tani(girdi, wav_yolu, sdk=None, bekleme=600):
     return sorted(olaylar, key=lambda o: o["bas"])
 
 
-SAGLAYICILAR = {"edge": edge, "azure": azure, "tani": tani}
+WHISPER_MODELI = "medium"
+
+
+def _wav_oku(yol):
+    """16 kHz mono PCM WAV → float32 dizi. Dosya yolu yerine dizi verilir: faster-whisper'ın PyAV ile açması yeni
+    PyAV sürümünde kırıldı (2026-12-23, "metadata_errors"); video_uret WAV'ı zaten ffmpeg ile bu biçimde yazar."""
+    import wave
+
+    import numpy as np
+
+    with wave.open(yol, "rb") as w:
+        if (w.getnchannels(), w.getsampwidth(), w.getframerate()) != (1, 2, 16000):
+            raise SystemExit("tanıma için 16 kHz mono 16 bit WAV gerekli")
+        veri = w.readframes(w.getnframes())
+    return np.frombuffer(veri, dtype="<i2").astype(np.float32) / 32768.0
+
+
+def whisper(girdi, wav_yolu, model_sinifi=None):
+    """Yerel konuşma tanıma (faster-whisper, CPU): `tani` ile aynı biçimde kelime başı ve süresi (100 ns).
+
+    Klon ses (Vlk) Azure'a hiç gitmeden altyazı zamanı alsın diye var. Model iş koşucusunda indirilir, anahtar
+    istemez. Rakamlar "2026" biçiminde gelebilir: video_uret iki tarafı aynı sözlü biçime çevirip eşler."""
+    if model_sinifi is None:
+        from faster_whisper import WhisperModel as model_sinifi
+    model = model_sinifi(os.environ.get("VIDEO_WHISPER_MODEL") or WHISPER_MODELI, device="cpu", compute_type="int8")
+    parcalar, _ = model.transcribe(_wav_oku(wav_yolu), language=girdi["dil"][:2].lower(), word_timestamps=True, beam_size=5,
+                                   condition_on_previous_text=False)
+    olaylar = []
+    for parca in parcalar:
+        for k in parca.words or []:
+            metin = (k.word or "").strip()
+            if not metin:
+                continue
+            bas, son = int(round(k.start * TIK)), int(round(k.end * TIK))
+            if metin[0] in "'’" and olaylar:  # Türkçe ek ayrı gelir ("CCG" + "'in"): önceki kelimeye eklenir
+                onceki = olaylar[-1]
+                onceki["metin"] += metin
+                onceki["sure"] = max(onceki["sure"], son - onceki["bas"])
+                continue
+            olaylar.append({"metin": metin, "bas": bas, "sure": max(1, son - bas)})
+    return sorted(olaylar, key=lambda o: o["bas"])
+
+
+SAGLAYICILAR = {"edge": edge, "azure": azure, "tani": tani, "whisper": whisper}
 
 
 def main(argv):
     if len(argv) != 4 or argv[0] not in SAGLAYICILAR:
         raise SystemExit("kullanım: video_ses_yardimci.py <edge|azure> girdi.json ses.mp3 olaylar.json\n"
-                         "          video_ses_yardimci.py tani girdi.json ses.wav olaylar.json")
+                         "          video_ses_yardimci.py <tani|whisper> girdi.json ses.wav olaylar.json")
     saglayici, girdi_yolu, ses_yolu, olay_yolu = argv
     with open(girdi_yolu, encoding="utf-8") as f:
         girdi = json.load(f)
