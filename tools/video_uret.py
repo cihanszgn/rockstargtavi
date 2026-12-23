@@ -74,6 +74,7 @@ KAPAK_KAMERA, KAPAK_PAY = 0.6, 0.1
 HIZ = "+0%"
 DURAK_DB, DURAK_SN = -40, 0.15  # konuşma arası sayılan sessizlik: bu düzeyin altında, en az bu kadar süren
 SES_PAKETLERI = {"edge": "edge-tts==7.3.1", "azure": "azure-cognitiveservices-speech==1.53.1"}
+WHISPER_PAKETI = "faster-whisper==1.2.1"   # klon sesin kelime zamanları için yerel tanıma (Azure'suz)
 VARSAYILAN_KONUSMACI = {"tr": "tr-TR-AhmetNeural", "en": "en-US-AndrewNeural",
                         "fr": "fr-FR-HenriNeural", "es": "es-ES-AlvaroNeural", "de": "de-DE-ChristophNeural",
                         "nl": "nl-NL-MaartenNeural", "zh": "zh-CN-YunxiNeural"}
@@ -219,6 +220,10 @@ class SenaryoHatasi(ValueError):
 
 class UretimHatasi(RuntimeError):
     pass
+
+
+class KlonErtelendi(UretimHatasi):
+    """Klon ses (Vlk) bu çalışmada gelmedi ve yedek ses kapalı: video atlanır, sonraki çalışmada yeniden denenir."""
 
 
 # ---------------------------------------------------------------- yardımcılar
@@ -1702,7 +1707,11 @@ def video_ayari(yol: Path | None = None) -> dict:
     klon = ayar.get("klon") if isinstance(ayar.get("klon"), dict) else {}
     if klon.get("surum") and klon.get("kuyruk") and isinstance(klon.get("diller"), list) and klon["diller"]:
         klon = {"diller": [str(d) for d in klon["diller"]], "surum": str(klon["surum"]), "kuyruk": str(klon["kuyruk"]),
-                "bekleme_sn": int(klon.get("bekleme_sn", 1500)), "en_az_eslesme": float(klon.get("en_az_eslesme", 0.7))}
+                "bekleme_sn": int(klon.get("bekleme_sn", 1500)), "en_az_eslesme": float(klon.get("en_az_eslesme", 0.7)),
+                # zaman: kelime zamanlarını ölçen tanıma ("whisper" yerel ve anahtarsız, "azure" eski yol).
+                # azure_yedek: klon gelmezse Azure sesine düşülsün mü (false: video atlanır, sonra yeniden denenir).
+                "zaman": "whisper" if klon.get("zaman") == "whisper" else "azure",
+                "azure_yedek": klon.get("azure_yedek", True) is not False}
     else:  # klon ayarı yok ya da eksik: bütün diller eskisi gibi Azure sesiyle okunur
         klon = None
     return {"ses": ayar.get("ses") or "azure", "konusmaci": konusmaci,
@@ -1757,11 +1766,12 @@ class Seslendirici:
         self._yardimci(self.ad, girdi, ses, olay, "seslendirme", ses)
         return ses, olaylari_kelimeye(json_oku(olay))
 
-    def _yardimci(self, mod: str, girdi: Path, ses: Path, olay: Path, is_adi: str, beklenen: Path) -> None:
+    def _yardimci(self, mod: str, girdi: Path, ses: Path, olay: Path, is_adi: str, beklenen: Path,
+                  paket: str | None = None) -> None:
         uv = shutil.which("uv")
         if not uv:
             raise UretimHatasi("uv bulunamadı (seslendirme yardımcısı uv ile çalışır)")
-        komut = [uv, "run", "--quiet", "--no-project", "--with", self.paket, "python", "-I", str(YARDIMCI),
+        komut = [uv, "run", "--quiet", "--no-project", "--with", paket or self.paket, "python", "-I", str(YARDIMCI),
                  mod, str(girdi), str(ses), str(olay)]
         r = _calistir(komut, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900)
         if r.returncode != 0 or not beklenen.exists() or not olay.exists():
@@ -1824,7 +1834,8 @@ class AzureSes(Seslendirici):
 
 # Klon ses (yalnız video.klon.diller içindeki dillerde): anlatımı gerçek bir kişinin izinli klon sesi okur. Ses örneği
 # ve model bu depoda ve iş koşucusunda durmaz; medya sunucusundaki dosya kuyruğuna metin bırakılır, hazır mp3 alınır.
-# Kelime zamanları MAI sesindeki gibi Azure konuşma tanımayla ölçülür. Klon gelmezse aynı dilin Azure sesine düşülür.
+# Kelime zamanları video.klon.zaman ile ölçülür: "whisper" (yerel, anahtarsız) ya da "azure" konuşma tanıma.
+# Klon gelmezse video.klon.azure_yedek açıksa aynı dilin Azure sesine düşülür; kapalıysa video bu çalışmada atlanır.
 KLON_HARF = {"A": "ey", "B": "bi", "C": "si", "D": "di", "E": "i", "F": "ef", "G": "ci", "H": "eyç", "I": "ay",
              "J": "cey", "K": "key", "L": "el", "M": "em", "N": "en", "O": "o", "P": "pi", "Q": "kyu", "R": "ar",
              "S": "es", "T": "ti", "U": "yu", "V": "vi", "W": "dabılyu", "X": "eks", "Y": "vay", "Z": "zed"}
@@ -1838,7 +1849,11 @@ _uyu = time.sleep
 
 def klon_metni(metin: str, dil: str) -> str:
     """Klon modeline giden yazım: rakam, Roma rakamı ve kısaltma okunduğu gibi yazılır ("SP'den" → "es pi'den",
-    "GTA VI" → "ci ti ey altı", "3.4" → "üç nokta dört"). Ölçüm (2026-12-07): model kısaltmayı ve rakamı yutuyordu."""
+    "GTA VI" → "ci ti ey altı", "3.4" → "üç nokta dört"). Ölçüm (2026-12-07): model kısaltmayı ve rakamı yutuyordu.
+    Harf okunuşları ve "nokta/virgül/yüzde" Türkçedir: başka dilde yalnız rakamlar o dilin okunuşuyla yazılır."""
+    if dil != "tr":
+        return "\n".join(re.sub(r" ([.,;:!?'])", r"\1", re.sub(r"[ \t]+", " ", s).strip())
+                         for s in sayilari_oku(metin.replace("’", "'"), dil).split("\n"))
     for k, v in KLON_OKUNUS.items():
         metin = re.sub(re.escape(k), v, metin, flags=re.IGNORECASE)
 
@@ -1920,6 +1935,20 @@ class KlonSes(AzureSes):
         """Klon açılmadan önce Azure sesiyle üretilmiş video hazır sayılır (bütün arşiv yeniden üretilmesin)."""
         return [AzureSes.ayar(self)]
 
+    def on_kosul(self) -> None:
+        """Azure anahtarı yalnız Azure'a gerçekten gidilecekse gerekir (Azure tanıma ya da Azure yedek sesi)."""
+        if self.klon.get("zaman", "azure") == "azure" or self.klon.get("azure_yedek", True):
+            super().on_kosul()
+
+    def _tani(self, ses: Path, klasor: Path, konusmaci: str) -> list[dict]:
+        if self.klon.get("zaman", "azure") != "whisper":
+            return super()._tani(ses, klasor, konusmaci)
+        wav, girdi, olay = klasor / "tani.wav", klasor / "tani-girdi.json", klasor / "tani-olaylar.json"
+        ffmpeg("-i", str(ses), "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", str(wav))
+        json_yaz(girdi, {"dil": konusmaci[:5]})
+        self._yardimci("whisper", girdi, wav, olay, "konuşma tanıma", wav, paket=WHISPER_PAKETI)
+        return tanima_sonlarini_kirp(olaylari_kelimeye(json_oku(olay)), sessizlikler(ses))
+
     def _kuyruk(self) -> str:
         kuyruk = (os.environ.get("VIDEO_KLON_KUYRUK") or self.klon["kuyruk"]).rstrip("/")
         if not HEDEF.match(kuyruk) or kuyruk.startswith("-"):
@@ -1935,7 +1964,8 @@ class KlonSes(AzureSes):
         kimlik = self.kimlik(metin)
         klasor.mkdir(parents=True, exist_ok=True)
         yol = klasor / f"{kimlik}.json"
-        json_yaz(yol, {"metin": klon_metni(metin, self.dil)})
+        # "dil": sunucu modelinin hangi dilde okuyacağı (eski sunucu yalnız "metin"i okur, Türkçe sayar).
+        json_yaz(yol, {"metin": klon_metni(metin, self.dil), "dil": self.dil})
         if not _scp(str(yol), f"{self._kuyruk()}/istek/{kimlik}.json"):
             raise UretimHatasi("klon isteği sunucuya bırakılamadı")
         return kimlik
@@ -1988,10 +2018,12 @@ class KlonSes(AzureSes):
             neden = f"kalite kapısından geçmedi (eşleşme {oran:.2f})"
         except (UretimHatasi, OSError, ValueError, subprocess.TimeoutExpired) as e:
             neden = str(e)[:300]
-        # self.konusmaci ve manifest anahtarı korunur: video Azure sesiyle çıkar, kuyruk döngüye girmez.
-        print(f"uyarı: klon ses yerine Azure sesi kullanılıyor: {neden}", file=sys.stderr)
         for ad in ("ses.mp3", "tts-olaylar.json", "tani.wav", "tani-olaylar.json"):
             (klasor / ad).unlink(missing_ok=True)
+        if not self.klon.get("azure_yedek", True):
+            raise KlonErtelendi(f"klon ses kullanılamadı, video sonraki çalışmaya kaldı: {neden}")
+        # self.konusmaci ve manifest anahtarı korunur: video Azure sesiyle çıkar, kuyruk döngüye girmez.
+        print(f"uyarı: klon ses yerine Azure sesi kullanılıyor: {neden}", file=sys.stderr)
         return super().seslendir(metin, klasor)
 
 
@@ -2589,6 +2621,9 @@ def main(argv: list[str] | None = None) -> int:
         for h in e.hatalar:
             print(f"hata: {h}", file=sys.stderr)
         return 1
+    except KlonErtelendi as e:
+        print(f"uyarı: {e}", file=sys.stderr)
+        return 3
     except UretimHatasi as e:
         print(f"hata: {e}", file=sys.stderr)
         return 2

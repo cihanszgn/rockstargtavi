@@ -1,0 +1,46 @@
+# GEÇİCİ: Vlk için yerel konuşma tanımanın (faster-whisper) gerçek Türkçe seste doğruluğunu ölçer. PR'dan önce silinir.
+name: Gecici whisper denemesi
+on:
+  push:
+    branches: [vlk-sesi-azuresuz]
+    paths: [.github/workflows/gecici-whisper-deneme.yml]
+permissions:
+  contents: read
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v5
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Tanı ve karşılaştır
+        run: |
+          mkdir -p /tmp/d
+          ffmpeg -loglevel error -y -i video-hf/assets/ses/anlatim.m4a -ac 1 -ar 16000 -c:a pcm_s16le /tmp/d/a.wav
+          echo '{"dil": "tr-TR"}' > /tmp/d/g.json
+          for m in small medium; do
+            s=$(date +%s)
+            VIDEO_WHISPER_MODEL=$m uv run --quiet --no-project --with faster-whisper==1.2.1 python -I tools/video_ses_yardimci.py whisper /tmp/d/g.json /tmp/d/a.wav /tmp/d/o-$m.json
+            echo "$m süre: $(( $(date +%s) - s )) sn"
+            python - "$m" <<'PY'
+          import difflib, json, sys, statistics
+          sys.path.insert(0, "tools")
+          import video_uret as v
+          m = sys.argv[1]
+          kel = v.olaylari_kelimeye(json.load(open(f"/tmp/d/o-{m}.json", encoding="utf-8")))
+          ref = json.load(open("video-hf/assets/ses/zamanli.json", encoding="utf-8"))["kelimeler"]
+          a = [v._soz_norm(w["k"], "tr") for w in ref]
+          b = [v._soz_norm(w["k"], "tr") for w in kel]
+          sm = difflib.SequenceMatcher(None, a, b)
+          print(m, "kelime:", len(kel), "ref:", len(ref), "eşleşme oranı:", round(sm.ratio(), 3))
+          fark = [abs(ref[i]["b"] - kel[j]["b"]) for bl in sm.get_matching_blocks() for i, j in zip(range(bl.a, bl.a + bl.size), range(bl.b, bl.b + bl.size))]
+          print(m, "eşleşen", len(fark), "baş farkı ort", round(statistics.mean(fark), 3), "medyan", round(statistics.median(fark), 3), "p90", round(sorted(fark)[int(len(fark)*0.9)], 3), "max", round(max(fark), 3))
+          print(m, "ilk 25:", [(w["k"], w["b"]) for w in kel[:25]])
+          PY
+          done

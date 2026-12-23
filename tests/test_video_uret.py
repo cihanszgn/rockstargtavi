@@ -1271,9 +1271,11 @@ class KlonSesTests(unittest.TestCase):
             'bekleme_sn': 60, 'en_az_eslesme': 0.7}
     KONUSMACI = 'tr-TR-Aydin:MAI-Voice-2.1'
 
-    def calistir(self, metin, durumlar, tanilan=('merhaba', 'dünya'), klon=None):
+    VLK = {**KLON, 'zaman': 'whisper', 'azure_yedek': False}
+
+    def calistir(self, metin, durumlar, tanilan=('merhaba', 'dünya'), klon=None, anahtarsiz=False):
         """durumlar: her durum yoklamasına sırayla verilen yanıt (None = sonuç henüz yok)."""
-        durumlar, kayit = list(durumlar), {'istek': [], 'kip': [], 'uyku': 0}
+        durumlar, kayit = list(durumlar), {'istek': [], 'kip': [], 'paket': [], 'uyku': 0}
 
         def kosucu(komut, **kw):
             kod = 0
@@ -1291,6 +1293,7 @@ class KlonSesTests(unittest.TestCase):
                     pathlib.Path(hedef).write_bytes(b'ID3klon')
             else:
                 kayit['kip'].append(komut[9])
+                kayit['paket'].append(komut[5])
                 if komut[9] == 'azure':
                     pathlib.Path(komut[-2]).write_bytes(b'ID3azure')
                     olaylar = [{'metin': 'merhaba', 'bas': 1_000_000, 'sure': 4_000_000}]
@@ -1303,14 +1306,22 @@ class KlonSesTests(unittest.TestCase):
         def uyu(_):
             kayit['uyku'] += 1
 
-        with patch.dict(os.environ, {'AZURE_SPEECH_KEY': 'sahte-anahtar-123', 'AZURE_SPEECH_REGION': 'northeurope'}), \
-                tempfile.TemporaryDirectory() as t, patch.object(v, '_calistir', kosucu), \
+        ortam = {} if anahtarsiz else {'AZURE_SPEECH_KEY': 'sahte-anahtar-123', 'AZURE_SPEECH_REGION': 'northeurope'}
+        with patch.dict(os.environ, ortam), tempfile.TemporaryDirectory() as t, patch.object(v, '_calistir', kosucu), \
                 patch.object(v, 'GECICI', pathlib.Path(t) / 'tmp'), patch.object(v, '_uyu', uyu), \
                 patch.object(v.shutil, 'which', return_value='arac'), \
                 patch.object(v, 'ffmpeg', lambda *a: pathlib.Path(a[-1]).write_bytes(b'RIFF')), \
                 patch.object(v, 'sessizlikler', return_value=[]), contextlib.redirect_stderr(io.StringIO()):
+            if anahtarsiz:
+                os.environ.pop('AZURE_SPEECH_KEY', None)
+                os.environ.pop('AZURE_SPEECH_REGION', None)
             sesci = v.seslendirici('azure', self.KONUSMACI, 'tr', klon=klon or self.KLON)
-            ses, kel = sesci.seslendir(metin, pathlib.Path(t) / 'ses')
+            try:
+                ses, kel = sesci.seslendir(metin, pathlib.Path(t) / 'ses')
+            except v.KlonErtelendi as e:
+                kayit.update(ertelendi=str(e), sesci=sesci,
+                             kapali=(pathlib.Path(t) / 'tmp' / 'klon-kapali').exists())
+                return kayit
             kayit.update(ses=ses.read_bytes(), kel=kel, sesci=sesci,
                          kapali=(pathlib.Path(t) / 'tmp' / 'klon-kapali').exists())
             if kayit['kapali']:  # aynı çalışmadaki sonraki video sunucuyu yeniden beklemez
@@ -1335,6 +1346,12 @@ class KlonSesTests(unittest.TestCase):
             with self.subTest(girdi):
                 self.assertEqual(v.klon_metni(girdi, 'tr'), beklenen)
 
+    def test_klon_metni_baska_dilde_turkce_okunus_eklemez(self):
+        self.assertEqual(v.klon_metni('GTA VI arrives in 2026 on PS5 , says CTRL+A GAME', 'en'),
+                         'GTA VI arrives in twenty twenty-six on PS five, says CTRL+A GAME')
+        self.assertEqual(v.klon_metni('Version 3.4 is out', 'en'), 'Version three point four is out')
+        self.assertNotIn('ci ti ey', v.klon_metni('GTA VI llega', 'es'))
+
     def test_klon_yalniz_ayardaki_dilde_ve_azure_ile_secilir(self):
         tr = v.seslendirici('azure', self.KONUSMACI, 'tr', klon=self.KLON)
         self.assertIsInstance(tr, v.KlonSes)
@@ -1356,7 +1373,7 @@ class KlonSesTests(unittest.TestCase):
         k = self.calistir('Merhaba dünya', [None, None, {'durum': 'tamam', 'sure_sn': 2.0}])
         self.assertEqual(k['ses'], b'ID3klon')
         self.assertEqual([w['k'] for w in k['kel']], ['merhaba', 'dünya'])
-        self.assertEqual(k['istek'], [{'metin': 'Merhaba dünya'}])
+        self.assertEqual(k['istek'], [{'metin': 'Merhaba dünya', 'dil': 'tr'}])
         self.assertEqual(k['kip'], ['tani'], 'Azure seslendirmesi çağrılmaz, yalnız kelime zamanı için tanıma')
         self.assertEqual(k['uyku'], 2)
         self.assertFalse(k['kapali'])
@@ -1382,6 +1399,35 @@ class KlonSesTests(unittest.TestCase):
         self.assertEqual(len(k['istek']), 1)
         self.assertEqual(k['ikinci_bekleme'], 0)
 
+    def test_vlk_zamani_whisperla_azure_anahtarsiz_olculur(self):
+        k = self.calistir('Merhaba dünya', [{'durum': 'tamam'}], klon=self.VLK, anahtarsiz=True)
+        self.assertEqual(k['ses'], b'ID3klon')
+        self.assertEqual([w['k'] for w in k['kel']], ['merhaba', 'dünya'])
+        self.assertEqual(k['kip'], ['whisper'], 'Azure hiç çağrılmaz: zamanlar yerel tanımadan')
+        self.assertEqual(k['paket'], [v.WHISPER_PAKETI])
+
+    def test_vlk_gelmezse_azureye_dusmez_video_ertelenir(self):
+        for ad, durumlar, tanilan, klon in (
+                ('sunucu hatası', [{'durum': 'hata', 'neden': 'model'}], ('merhaba', 'dünya'), self.VLK),
+                ('sayıklama', [{'durum': 'tamam'}], ('bambaşka', 'sözler', 'burada'), self.VLK),
+                ('zaman aşımı', [], ('merhaba', 'dünya'), {**self.VLK, 'bekleme_sn': 0})):
+            with self.subTest(ad):
+                k = self.calistir('Merhaba dünya', durumlar, tanilan, klon=klon, anahtarsiz=True)
+                self.assertIn('sonraki çalışmaya kaldı', k['ertelendi'])
+                self.assertNotIn('azure', k['kip'])
+                self.assertEqual(k['kapali'], ad == 'zaman aşımı')
+
+    def test_ertelenen_video_cikis_kodu_3(self):
+        # main stderr'i utf-8'e çevirir (reconfigure): gerçek metin akışı verilir.
+        for hata_sinifi, kod, onek in ((v.KlonErtelendi, 3, 'uyarı:'), (v.UretimHatasi, 2, 'hata:')):
+            with self.subTest(kod):
+                akis = io.TextIOWrapper(io.BytesIO(), encoding='utf-8')
+                with patch.object(v, 'uret', side_effect=hata_sinifi('olmadı')), \
+                        contextlib.redirect_stderr(akis), contextlib.redirect_stdout(io.TextIOWrapper(io.BytesIO())):
+                    self.assertEqual(v.main(['uret', '--id', 'x', '--dil', 'tr']), kod)
+                akis.flush()
+                self.assertTrue(akis.buffer.getvalue().decode('utf-8').startswith(onek))
+
     def test_kuyruk_adresi_komut_secenegi_olamaz(self):
         for kotu in ('-oProxyCommand=calc:/x', 'sunucu', 'a@b:/yol; rm -rf', 'a b@c:/x'):
             with self.subTest(kotu), self.assertRaises(v.UretimHatasi):
@@ -1396,6 +1442,8 @@ class KlonSesTests(unittest.TestCase):
         self.assertEqual(klon['diller'], ['tr'], 'klon ses yalnız Türkçe videolarda (Cio, 2026-12-07)')
         self.assertRegex(klon['kuyruk'], v.HEDEF)
         self.assertLessEqual(klon['bekleme_sn'], 1800)
+        self.assertEqual((klon['zaman'], klon['azure_yedek']), ('whisper', False),
+                         'Türkçe videolar yalnız Vlk sesiyle, Azure\'suz (Cio, 2026-12-23)')
         with tempfile.TemporaryDirectory() as t:
             yol = pathlib.Path(t) / 'a.json'
             yol.write_text(json.dumps({'video': {'klon': {'diller': ['tr']}}}), encoding='utf-8')
@@ -1438,6 +1486,29 @@ class YardimciTests(unittest.TestCase):
         self.assertIn('Xbox Series X S!\nNext.', xml)
         self.assertNotIn('|', xml)
         self.assertNotIn('\x00', xml)
+
+    def test_whisper_kelime_zamanlarini_tani_bicimiyle_verir(self):
+        kayit = {}
+
+        class SahteModel:
+            def __init__(self, ad, **kw):
+                kayit['model'] = (ad, kw)
+
+            def transcribe(self, yol, **kw):
+                kayit['tanima'] = (yol, kw)
+                k = lambda w, b, s: SimpleNamespace(word=w, start=b, end=s)
+                return iter([SimpleNamespace(words=[k(' dünya', 1.2, 1.5)]),
+                             SimpleNamespace(words=[k(' Merhaba', 0.1, 0.5), k('  ', 0.5, 0.6), k(' 2026', 0.6, 1.1)])]), None
+
+        with patch.dict(os.environ):
+            os.environ.pop('VIDEO_WHISPER_MODEL', None)
+            olaylar = yardimci.whisper({'dil': 'tr-TR'}, 'tani.wav', model_sinifi=SahteModel)
+        self.assertEqual(olaylar, [{'metin': 'Merhaba', 'bas': 1_000_000, 'sure': 4_000_000},
+                                   {'metin': '2026', 'bas': 6_000_000, 'sure': 5_000_000},
+                                   {'metin': 'dünya', 'bas': 12_000_000, 'sure': 3_000_000}])
+        self.assertEqual(kayit['model'], ('medium', {'device': 'cpu', 'compute_type': 'int8'}))
+        self.assertEqual(kayit['tanima'][0], 'tani.wav')
+        self.assertEqual((kayit['tanima'][1]['language'], kayit['tanima'][1]['word_timestamps']), ('tr', True))
 
     def test_tani_kelime_zamanlarini_sirali_verir(self):
         sdk = SahteSdk(tanima=(tanima_sonucu(('dünya', 12_000_000, 3_000_000)),
