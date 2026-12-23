@@ -1674,6 +1674,34 @@
   "url": "https://www.instagram.com/p/DhJpMjnBuG7/",
   "zaman": "2026-12-20T00:43:49+00:00"
  },
+ "gta-6-xbox-hizmet-kesintisi-2026-12-22|tr|instagram|reel": {
+  "bicim": "reel",
+  "dil": "tr",
+  "durum": "tamam",
+  "icerik_dili": "tr",
+  "id": "gta-6-xbox-erisim-kesintisi-2026-12-22",
+  "kapsayici": "17878524468694894",
+  "kimlik": "18097011329230560",
+  "niyet_zamani": "2026-12-23T05:30:18+00:00",
+  "platform": "instagram",
+  "sosyal_tur": "haber",
+  "url": "https://www.instagram.com/reel/DhR4ZFQpGOk/",
+  "zaman": "2026-12-23T05:30:18+00:00"
+ },
+ "gta-6-xbox-hizmet-kesintisi-2026-12-22|tr|youtube|short": {
+  "bicim": "short",
+  "boyut": 4695192,
+  "dil": "tr",
+  "durum": "tamam",
+  "id": "gta-6-xbox-erisim-kesintisi-2026-12-22",
+  "kimlik": "fEBbeSwpU3o",
+  "niyet_zamani": "2026-12-23T05:30:18+00:00",
+  "oturum": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,localizations&upload_id=AEM5jnGS_q9DcoMzowiQn8RMhBrldeCx_hdjzgfLXB_Iz2FJystAZqI-MyEWwsVXEAicfzEtyrCYwdaoWqlsuHO-YbqORQwvQNTKVpBbdsWtFQA",
+  "platform": "youtube",
+  "sosyal_tur": "haber",
+  "url": "https://www.youtube.com/shorts/fEBbeSwpU3o",
+  "zaman": "2026-12-23T05:30:18+00:00"
+ },
  "gta-vi-cevrimici-mod-resmi-aciklama-yok|en|instagram|reel": {
   "bicim": "reel",
   "dil": "en",
