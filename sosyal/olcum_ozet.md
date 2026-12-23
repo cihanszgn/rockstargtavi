@@ -1,10 +1,10 @@
 # Sosyal ölçüm özeti
 
-Son ölçüm: 2026-12-22 10:45 UTC. Ham veri: `sosyal/olcum.json`.
+Son ölçüm: 2026-12-23 10:50 UTC. Ham veri: `sosyal/olcum.json`.
 
 ## Hesaplar
 
-- instagram / tr: takipçi 15, önceki günden +0, ilk ölçümden +13, medya 229, son gün reach 6, son gün views 29
+- instagram / tr: takipçi 15, önceki günden +0, ilk ölçümden +13, medya 234, son gün reach 138, son gün views 177
 
 ## En çok izlenen 10 içerik
 
@@ -25,17 +25,17 @@ Son ölçüm: 2026-12-22 10:45 UTC. Ham veri: `sosyal/olcum.json`.
 
 | Platform / biçim | Gönderi | Ort. izlenme | Ort. etkileşim |
 |---|---|---|---|
-| instagram / gorsel | 137 | 5.0 | 0.2 |
+| instagram / gorsel | 142 | 5.0 | 0.2 |
 | instagram / reel | 75 | 259.9 | 2.7 |
 
 ## Yayın saatine göre (Türkiye saati)
 
 | Saat dilimi | Gönderi | Ort. izlenme |
 |---|---|---|
-| 00-03 | 29 | 11.1 |
-| 04-07 | 39 | 15.6 |
-| 08-11 | 50 | 54.7 |
-| 12-15 | 27 | 70.0 |
+| 00-03 | 30 | 10.9 |
+| 04-07 | 40 | 15.4 |
+| 08-11 | 51 | 53.7 |
+| 12-15 | 29 | 65.5 |
 | 16-19 | 41 | 125.8 |
 | 20-23 | 26 | 364.2 |
 
@@ -43,6 +43,7 @@ Not: Instagram izlenmesi `views` (yoksa `reach`; alınamazsa tabloda eksik; etki
 
 ## Alınamayanlar
 
+- instagram/tr gönderi (1x): HTTP 400 kod 100 Unsupported get request. Object with ID '18097011329230560' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at htt [izin eksik olabilir]
 - youtube/klip kanal eşlemesi (1x): Elle girilmiş tekil kanal kimliği bulunamadı.
 - youtube/tr kanal eşlemesi (1x): Elle girilmiş tekil kanal kimliği bulunamadı.
 
