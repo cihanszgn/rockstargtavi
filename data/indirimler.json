@@ -1,5 +1,5 @@
 {
- "guncel": "2026-12-22T11:51:47Z",
+ "guncel": "2026-12-23T11:41:27Z",
  "kaynak": "https://www.cheapshark.com",
  "magazalar": [
   {
@@ -79,46 +79,12 @@
    "savings": 43.93,
    "metacriticScore": 85,
    "steamRatingText": "Very Positive",
-   "steamRatingPercent": 93,
+   "steamRatingPercent": 92,
    "steamAppID": "2686570",
    "releaseDate": 1796256000,
    "dealRating": 10.0,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2686570/7314e7b13896ad8a13478dbb78ba5a7bb499da92/capsule_231x87.jpg?t=1796709170",
    "enDusuk": 20.73
-  },
-  {
-   "dealID": "yBxLOJwsFYqBjKTd8RTl4Fkk43Hbe4%2FczotUNaRuSn8%3D",
-   "gameID": "342756",
-   "title": "Hoodies Squad: Alcoholypse",
-   "storeID": "1",
-   "salePrice": 12.56,
-   "normalPrice": 37.98,
-   "savings": 66.93,
-   "metacriticScore": 0,
-   "steamRatingText": "Mixed",
-   "steamRatingPercent": 69,
-   "steamAppID": "2845310",
-   "releaseDate": 1797379200,
-   "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2845310/2228c01cafe66238bcb4b6e2a0a138bec966eb71/capsule_231x87.jpg?t=1797433138",
-   "enDusuk": 12.74
-  },
-  {
-   "dealID": "FSU%2FQCeRl9oHGssyhSon5TD8FnLNOvL86BLM6LpLN00%3D",
-   "gameID": "342462",
-   "title": "The Serena Villa Files",
-   "storeID": "1",
-   "salePrice": 14.48,
-   "normalPrice": 30.98,
-   "savings": 53.26,
-   "metacriticScore": 0,
-   "steamRatingText": "Overwhelmingly Positive",
-   "steamRatingPercent": 96,
-   "steamAppID": "4893850",
-   "releaseDate": 1797206400,
-   "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4893850/ac448f7b8542b28815d724203ecf498873e07024/capsule_231x87_alt_assets_0.jpg?t=1797554508",
-   "enDusuk": 14.48
   },
   {
    "dealID": "QR0CmPEKsDGUYEhN%2B4TN4iXxFtPw05swgEV0NQ1mWM0%3D",
@@ -172,6 +138,40 @@
    "enDusuk": 3.47
   },
   {
+   "dealID": "pkOw12UM562BX4yJfDagrkUDQ6I1fP%2BgCb%2FWXyzD1gg%3D",
+   "gameID": "268442",
+   "title": "Remnant II - Ultimate Edition",
+   "storeID": "21",
+   "salePrice": 5.89,
+   "normalPrice": 69.99,
+   "savings": 91.58,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://sttc.gamersgate.com/images/product/remnant-ii-ultimate-edition/cover-180-7b7111.jpg",
+   "enDusuk": 5.89
+  },
+  {
+   "dealID": "atVBzdCGbdc5VWjW6wtGCD%2Fa190qthDq45We4qtokmY%3D",
+   "gameID": "123221",
+   "title": "The Book of Unwritten Tales Collection",
+   "storeID": "21",
+   "salePrice": 5.99,
+   "normalPrice": 69.95,
+   "savings": 91.44,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://sttc.gamersgate.com/images/product/the-book-of-unwritten-tales-collection/cover-180-72dc4c.jpg",
+   "enDusuk": 3.99
+  },
+  {
    "dealID": "Bq2LLzlAGJK5DYlt2NV7xu14hAR%2Fbw%2FkIiACu1nXROE%3D",
    "gameID": "210040",
    "title": "One Punch Man: A Hero Nobody Knows Deluxe Edition",
@@ -187,23 +187,6 @@
    "dealRating": 10.0,
    "thumb": "https://sttc.gamersgate.com/images/product/one-punch-man-a-hero-nobody-knows-deluxe-edition/cover-180-0c33a4.jpg",
    "enDusuk": 5.99
-  },
-  {
-   "dealID": "SJ2h0kQOCwBwAyqk32j9AIakcGEvXcIqBCAs1B%2F10fY%3D",
-   "gameID": "305785",
-   "title": "- Demonic Mahjong",
-   "storeID": "25",
-   "salePrice": 0.0,
-   "normalPrice": 16.99,
-   "savings": 100.0,
-   "metacriticScore": 0,
-   "steamRatingText": "Very Positive",
-   "steamRatingPercent": 93,
-   "steamAppID": "3444020",
-   "releaseDate": 1752537600,
-   "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3444020/206b262204aad30e225f430e89486c95192baff1/capsule_231x87.jpg?t=1793351047",
-   "enDusuk": 0.0
   },
   {
    "dealID": "IlslsB6jzX5j8mU8JSHse3u1e2o7lT378z2aA9nryMg%3D",
@@ -257,23 +240,6 @@
    "enDusuk": 2.81
   },
   {
-   "dealID": "pkOw12UM562BX4yJfDagrkUDQ6I1fP%2BgCb%2FWXyzD1gg%3D",
-   "gameID": "268442",
-   "title": "Remnant II - Ultimate Edition",
-   "storeID": "21",
-   "salePrice": 6.99,
-   "normalPrice": 69.99,
-   "savings": 90.01,
-   "metacriticScore": 0,
-   "steamRatingText": null,
-   "steamRatingPercent": 0,
-   "steamAppID": null,
-   "releaseDate": 0,
-   "dealRating": 10.0,
-   "thumb": "https://sttc.gamersgate.com/images/product/remnant-ii-ultimate-edition/cover-180-7b7111.jpg",
-   "enDusuk": 5.9
-  },
-  {
    "dealID": "U2ne5odE6WKyoSROQN8D2OX2aRN8CJrxoFxZ%2BktLaHg%3D",
    "gameID": "278533",
    "title": "Suicide Squad: Kill the Justice League - Digital Deluxe Edition",
@@ -291,6 +257,23 @@
    "enDusuk": 1.99
   },
   {
+   "dealID": "jUIksCf7OKL1gDeMjhT%2Fx%2Bi7HWhFLcE2qWzPWrrvzmI%3D",
+   "gameID": "195476",
+   "title": "Darksiders Blades and Whip Franchise Pack",
+   "storeID": "21",
+   "salePrice": 7.99,
+   "normalPrice": 79.99,
+   "savings": 90.01,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://sttc.gamersgate.com/images/product/darksiders-blades-whip-franchise-pack/cover-180-1f9c00.jpg",
+   "enDusuk": 7.99
+  },
+  {
    "dealID": "F8faVcyMkqQ%2F3pG%2FpBGHVLhCp4E3chFoA23zHsowhyk%3D",
    "gameID": "247685",
    "title": "Marvels Midnight Suns Digital Edition",
@@ -306,6 +289,23 @@
    "dealRating": 10.0,
    "thumb": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-digitalplus-edition-steam/cover-180-1a15a6.jpg",
    "enDusuk": 6.75
+  },
+  {
+   "dealID": "6FgBtLeVAhfRHQicVsUlIBV2YA4PmAQMbgcTakTWz3k%3D",
+   "gameID": "227763",
+   "title": "F.I.S.H.",
+   "storeID": "25",
+   "salePrice": 9.99,
+   "normalPrice": 99.99,
+   "savings": 90.01,
+   "metacriticScore": 0,
+   "steamRatingText": "Overwhelmingly Positive",
+   "steamRatingPercent": 95,
+   "steamAppID": "1572270",
+   "releaseDate": 1616630400,
+   "dealRating": 10.0,
+   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4312850/debd684f836f828c88ac9b9997cc619a16350181/capsule_231x87.jpg?t=1796970338",
+   "enDusuk": 3.99
   },
   {
    "dealID": "Vxh3CX2udAzzCzvvEBrax6dN93%2F45uwRSje4RbNhiKs%3D",
@@ -597,6 +597,23 @@
    "enDusuk": 5.59
   },
   {
+   "dealID": "fYnuwa6Wo4bsWJriS6m72su%2BXwtlDaqzaMQuTaQY%2Bj4%3D",
+   "gameID": "213719",
+   "title": "Omega Labyrinth Life - Deluxe Edition",
+   "storeID": "23",
+   "salePrice": 11.77,
+   "normalPrice": 79.99,
+   "savings": 85.29,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://sttc.gamersgate.com/images/product/omega-labyrinth-life-deluxe-edition/cover-180-4b5d80.jpg",
+   "enDusuk": 10.65
+  },
+  {
    "dealID": "MPCjswiIjElCZZau8W23nE39vyXSb%2FUd00SQQrfjSyw%3D",
    "gameID": "237593",
    "title": "TEKKEN 7 - Originals Edition",
@@ -646,23 +663,6 @@
    "dealRating": 10.0,
    "thumb": "https://www.indiegalacdn.com/get_store_img?img=store-img_game/games/medium/924970_ultimate.jpg&s=medium",
    "enDusuk": 8.88
-  },
-  {
-   "dealID": "jUIksCf7OKL1gDeMjhT%2Fx%2Bi7HWhFLcE2qWzPWrrvzmI%3D",
-   "gameID": "195476",
-   "title": "Darksiders Blades and Whip Franchise Pack",
-   "storeID": "21",
-   "salePrice": 11.99,
-   "normalPrice": 79.99,
-   "savings": 85.01,
-   "metacriticScore": 0,
-   "steamRatingText": null,
-   "steamRatingPercent": 0,
-   "steamAppID": null,
-   "releaseDate": 0,
-   "dealRating": 10.0,
-   "thumb": "https://sttc.gamersgate.com/images/product/darksiders-blades-whip-franchise-pack/cover-180-1f9c00.jpg",
-   "enDusuk": 7.99
   }
  ]
 }
