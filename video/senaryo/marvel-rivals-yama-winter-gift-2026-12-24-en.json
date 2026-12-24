@@ -1,0 +1,94 @@
+{
+ "id": "marvel-rivals-yama-winter-gift-2026-12-24",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Your first Winter Gift unlocks a free emote. The Marvel Rivals patch is dated December 24.",
+   "veri": {
+    "ust_etiket": "Marvel Rivals",
+    "baslik": "Free emote in your first gift",
+    "vurgu": [
+     "Free emote"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "New patch",
+    "alt": "Winter Gift event"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Visit the Christmas tree in Times Square to open one gift per day, up to 3 in total. Every gift also grants a random amount of Units.",
+   "veri": {
+    "baslik": "Winter Gift",
+    "maddeler": [
+     {
+      "metin": "One gift per day",
+      "tetik": "day"
+     },
+     {
+      "metin": "Up to 3 gifts in total",
+      "tetik": "total"
+     },
+     {
+      "metin": "Random amount of Units",
+      "tetik": "random"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Times Square",
+    "alt": "Use the Christmas tree"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "The event ends on December 31, so do not leave your gifts too late.",
+   "veri": {
+    "etiket": "Event ends",
+    "tarih": "December 31",
+    "not": "09:00 UTC"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Limited time",
+    "alt": "Winter Gift"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which hero will you use your new emote with?",
+   "veri": {
+    "cagri": "Which hero gets your emote?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Full story on our site"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

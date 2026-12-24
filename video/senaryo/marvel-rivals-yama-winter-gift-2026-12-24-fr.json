@@ -1,0 +1,94 @@
+{
+ "id": "marvel-rivals-yama-winter-gift-2026-12-24",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Votre premier cadeau offre une emote gratuite. Le patch Marvel Rivals est daté du 24 décembre.",
+   "veri": {
+    "ust_etiket": "Marvel Rivals",
+    "baslik": "Une emote gratuite à la clé",
+    "vurgu": [
+     "emote gratuite"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Nouveau patch",
+    "alt": "Événement Winter Gift"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Au sapin de Noël de Times Square, ouvrez un cadeau par jour, jusqu'à 3 au total. Chaque cadeau donne aussi une quantité aléatoire d'Units.",
+   "veri": {
+    "baslik": "Winter Gift",
+    "maddeler": [
+     {
+      "metin": "Un cadeau par jour",
+      "tetik": "jour"
+     },
+     {
+      "metin": "Jusqu'à 3 cadeaux au total",
+      "tetik": "total"
+     },
+     {
+      "metin": "Quantité aléatoire d'Units",
+      "tetik": "aléatoire"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Times Square",
+    "alt": "Le sapin de Noël"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "L'événement se termine le 31 décembre, alors n'attendez pas trop pour vos cadeaux.",
+   "veri": {
+    "etiket": "Fin de l'événement",
+    "tarih": "31 décembre",
+    "not": "09:00 UTC"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Durée limitée",
+    "alt": "Winter Gift"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Avec quel héros allez-vous utiliser votre nouvelle emote ?",
+   "veri": {
+    "cagri": "Quel héros pour votre emote ?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "L'article complet"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

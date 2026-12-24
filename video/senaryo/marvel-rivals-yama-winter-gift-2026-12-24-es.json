@@ -1,0 +1,94 @@
+{
+ "id": "marvel-rivals-yama-winter-gift-2026-12-24",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Tu primer regalo trae un gesto gratis. El parche de Marvel Rivals está fechado el 24 de diciembre.",
+   "veri": {
+    "ust_etiket": "Marvel Rivals",
+    "baslik": "Gesto gratis en tu primer regalo",
+    "vurgu": [
+     "Gesto gratis"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Nuevo parche",
+    "alt": "Evento Winter Gift"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "En el árbol de Navidad de Times Square puedes abrir un regalo al día, hasta 3 en total. Cada regalo da además una cantidad aleatoria de Units.",
+   "veri": {
+    "baslik": "Winter Gift",
+    "maddeler": [
+     {
+      "metin": "Un regalo al día",
+      "tetik": "día"
+     },
+     {
+      "metin": "Hasta 3 regalos en total",
+      "tetik": "total"
+     },
+     {
+      "metin": "Cantidad aleatoria de Units",
+      "tetik": "aleatoria"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Times Square",
+    "alt": "Árbol de Navidad"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "El evento termina el 31 de diciembre, así que no dejes tus regalos para el final.",
+   "veri": {
+    "etiket": "Fin del evento",
+    "tarih": "31 de diciembre",
+    "not": "09:00 UTC"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Tiempo limitado",
+    "alt": "Winter Gift"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Con qué héroe usarás tu nuevo gesto?",
+   "veri": {
+    "cagri": "¿Con qué héroe lo usarás?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "La noticia completa"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"385b4441c94d",
+"af6a41cacf86",
 "2026-12-24"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"9064f578468b",
+"8db44e6564db",
 "2026-12-24"
 ],
 "de/spiele/apex-legends.html": [
@@ -184,8 +184,8 @@
 "2026-11-29"
 ],
 "de/spiele/final-fantasy-xiv.html": [
-"a074a77cb965",
-"2026-12-07"
+"3ebcd3c3574e",
+"2026-12-24"
 ],
 "de/spiele/football-manager-27.html": [
 "a0f37db6591f",
@@ -216,7 +216,7 @@
 "2026-12-24"
 ],
 "de/spiele/index.html": [
-"eedf8e1f07d8",
+"08db7357845a",
 "2026-12-24"
 ],
 "de/spiele/knight-online.html": [
@@ -236,8 +236,8 @@
 "2026-12-16"
 ],
 "de/spiele/marvel-rivals.html": [
-"08d773f139b7",
-"2026-12-17"
+"7be566db866b",
+"2026-12-24"
 ],
 "de/spiele/metin2.html": [
 "1686832b7e48",
@@ -384,8 +384,8 @@
 "2026-12-24"
 ],
 "de/thema/finalfantasyxiv.html": [
-"42bcdbc2399a",
-"2026-12-11"
+"0e5d770a6729",
+"2026-12-24"
 ],
 "de/thema/fortnite.html": [
 "ca7bad87d14b",
@@ -420,12 +420,12 @@
 "2026-12-20"
 ],
 "de/thema/marvelrivals.html": [
-"40fa97a35a3b",
-"2026-12-21"
+"ab292908e6c7",
+"2026-12-24"
 ],
 "de/thema/mobil.html": [
-"508d317e8026",
-"2026-12-18"
+"c9c2acd265a5",
+"2026-12-24"
 ],
 "de/thema/modding.html": [
 "e67523390d83",
@@ -448,7 +448,7 @@
 "2026-12-21"
 ],
 "de/thema/pc.html": [
-"f2721885d625",
+"c84b87f8cb49",
 "2026-12-24"
 ],
 "de/thema/pcstoretogether.html": [
@@ -492,7 +492,7 @@
 "2026-12-24"
 ],
 "de/thema/steam.html": [
-"55be2b3f1e79",
+"64aaccfdd340",
 "2026-12-24"
 ],
 "de/thema/steamawards.html": [
@@ -524,11 +524,11 @@
 "2026-12-23"
 ],
 "de/thema/tur-guncelleme.html": [
-"af447df9a11b",
+"26580f46efc6",
 "2026-12-24"
 ],
 "de/thema/tur-haber.html": [
-"8c3f697d1a73",
+"287728f6c891",
 "2026-12-24"
 ],
 "de/thema/tur-indirim.html": [
@@ -564,8 +564,8 @@
 "2026-11-22"
 ],
 "de/thema/xbox.html": [
-"8edd4f7d2793",
-"2026-12-23"
+"b167c58464da",
+"2026-12-24"
 ],
 "de/thema/xboxgamepass.html": [
 "59841f0dfcdd",
@@ -612,7 +612,7 @@
 "2026-12-24"
 ],
 "en/game-news.html": [
-"4cf8ff575147",
+"efbc58cc348b",
 "2026-12-24"
 ],
 "en/game/apex-legends.html": [
@@ -676,8 +676,8 @@
 "2026-11-29"
 ],
 "en/game/final-fantasy-xiv.html": [
-"9f6b17dc1ec5",
-"2026-12-07"
+"3b840041dbd5",
+"2026-12-24"
 ],
 "en/game/football-manager-27.html": [
 "5d60cfd11d71",
@@ -708,7 +708,7 @@
 "2026-12-24"
 ],
 "en/game/index.html": [
-"0864b95ed0f3",
+"75e315f3980e",
 "2026-12-24"
 ],
 "en/game/knight-online.html": [
@@ -728,8 +728,8 @@
 "2026-12-16"
 ],
 "en/game/marvel-rivals.html": [
-"57aa62aed892",
-"2026-12-17"
+"c720c1df41ab",
+"2026-12-24"
 ],
 "en/game/metin2.html": [
 "f017cce84105",
@@ -896,7 +896,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"b7760adbd1ea",
+"313d41bb002e",
 "2026-12-24"
 ],
 "en/languages.html": [
@@ -980,8 +980,8 @@
 "2026-12-24"
 ],
 "en/tag/finalfantasyxiv.html": [
-"1ce1ef5af890",
-"2026-12-11"
+"4a190bbb4181",
+"2026-12-24"
 ],
 "en/tag/fortnite.html": [
 "16581f816ceb",
@@ -1016,12 +1016,12 @@
 "2026-12-20"
 ],
 "en/tag/marvelrivals.html": [
-"234b32adde50",
-"2026-12-21"
+"d03b69e1a4e0",
+"2026-12-24"
 ],
 "en/tag/mobil.html": [
-"f39945d96741",
-"2026-12-18"
+"9fb97d59b05d",
+"2026-12-24"
 ],
 "en/tag/modding.html": [
 "7aaf52738ba4",
@@ -1044,7 +1044,7 @@
 "2026-12-21"
 ],
 "en/tag/pc.html": [
-"3092606ba85d",
+"4d9c98b4bcf4",
 "2026-12-24"
 ],
 "en/tag/pcstoretogether.html": [
@@ -1088,7 +1088,7 @@
 "2026-12-24"
 ],
 "en/tag/steam.html": [
-"5e95da3af50e",
+"402f5d58d074",
 "2026-12-24"
 ],
 "en/tag/steamawards.html": [
@@ -1120,11 +1120,11 @@
 "2026-12-23"
 ],
 "en/tag/tur-guncelleme.html": [
-"0d875dc5c065",
+"334733e5737b",
 "2026-12-24"
 ],
 "en/tag/tur-haber.html": [
-"1361b7c3a742",
+"b2b4ebaa38a8",
 "2026-12-24"
 ],
 "en/tag/tur-indirim.html": [
@@ -1160,8 +1160,8 @@
 "2026-11-22"
 ],
 "en/tag/xbox.html": [
-"727960e971cf",
-"2026-12-23"
+"6ddcdafbfc37",
+"2026-12-24"
 ],
 "en/tag/xboxgamepass.html": [
 "4e4b2d140819",
@@ -1272,7 +1272,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"1c1048853b87",
+"267ab9480a1a",
 "2026-12-24"
 ],
 "es/juego/apex-legends.html": [
@@ -1336,8 +1336,8 @@
 "2026-11-29"
 ],
 "es/juego/final-fantasy-xiv.html": [
-"b96768c30cdd",
-"2026-12-07"
+"b41dac36a7ce",
+"2026-12-24"
 ],
 "es/juego/football-manager-27.html": [
 "2651217882b6",
@@ -1368,7 +1368,7 @@
 "2026-12-24"
 ],
 "es/juego/index.html": [
-"4ef6c3b729f7",
+"76548d8623d7",
 "2026-12-24"
 ],
 "es/juego/knight-online.html": [
@@ -1388,8 +1388,8 @@
 "2026-12-16"
 ],
 "es/juego/marvel-rivals.html": [
-"16bbca7233e7",
-"2026-12-17"
+"d8dea86a93cf",
+"2026-12-24"
 ],
 "es/juego/metin2.html": [
 "2b172bbc7e74",
@@ -1488,7 +1488,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"eb159fbb5ae9",
+"727f05a89a27",
 "2026-12-24"
 ],
 "es/ofertas.html": [
@@ -1564,8 +1564,8 @@
 "2026-12-24"
 ],
 "es/tema/finalfantasyxiv.html": [
-"30ebdfaddf02",
-"2026-12-11"
+"f21f0060ad92",
+"2026-12-24"
 ],
 "es/tema/fortnite.html": [
 "937295097e30",
@@ -1596,12 +1596,12 @@
 "2026-12-20"
 ],
 "es/tema/marvelrivals.html": [
-"a4a56efb40af",
-"2026-12-21"
+"4a3b380bd9c6",
+"2026-12-24"
 ],
 "es/tema/mobil.html": [
-"ba4d78b068dd",
-"2026-12-18"
+"aa84078334bb",
+"2026-12-24"
 ],
 "es/tema/modding.html": [
 "34f4ff2e4a5d",
@@ -1624,7 +1624,7 @@
 "2026-12-21"
 ],
 "es/tema/pc.html": [
-"b662df7d2906",
+"6d53d0afecb6",
 "2026-12-24"
 ],
 "es/tema/pcstoretogether.html": [
@@ -1668,7 +1668,7 @@
 "2026-12-24"
 ],
 "es/tema/steam.html": [
-"3e65efb5202b",
+"de39f71075db",
 "2026-12-24"
 ],
 "es/tema/steamawards.html": [
@@ -1700,11 +1700,11 @@
 "2026-12-23"
 ],
 "es/tema/tur-guncelleme.html": [
-"d84ad6c1421e",
+"61b2451c22ee",
 "2026-12-24"
 ],
 "es/tema/tur-haber.html": [
-"4607dfb12bbf",
+"6177d0370d72",
 "2026-12-24"
 ],
 "es/tema/tur-indirim.html": [
@@ -1740,8 +1740,8 @@
 "2026-11-22"
 ],
 "es/tema/xbox.html": [
-"8a942f33dca4",
-"2026-12-23"
+"361c66e77ea9",
+"2026-12-24"
 ],
 "es/tema/xboxgamepass.html": [
 "a8347040140c",
@@ -1820,8 +1820,8 @@
 "2026-12-24"
 ],
 "etiket/finalfantasyxiv.html": [
-"fb65c365a267",
-"2026-12-11"
+"4b031a2fc38d",
+"2026-12-24"
 ],
 "etiket/fortnite.html": [
 "f2770bc768d3",
@@ -1852,12 +1852,12 @@
 "2026-12-20"
 ],
 "etiket/marvelrivals.html": [
-"42128ee91783",
-"2026-12-21"
+"efb890eaeb99",
+"2026-12-24"
 ],
 "etiket/mobil.html": [
-"c8aa082a022b",
-"2026-12-18"
+"e71a82bbb48c",
+"2026-12-24"
 ],
 "etiket/modding.html": [
 "092e0383cb89",
@@ -1880,7 +1880,7 @@
 "2026-12-21"
 ],
 "etiket/pc.html": [
-"4c2160867925",
+"99fe6683e277",
 "2026-12-24"
 ],
 "etiket/pcstoretogether.html": [
@@ -1924,7 +1924,7 @@
 "2026-12-24"
 ],
 "etiket/steam.html": [
-"506ea7e8efcb",
+"9927cc6feb6f",
 "2026-12-24"
 ],
 "etiket/steamawards.html": [
@@ -1956,11 +1956,11 @@
 "2026-12-23"
 ],
 "etiket/tur-guncelleme.html": [
-"f5e3b2c8ce1a",
+"a231ba5348af",
 "2026-12-24"
 ],
 "etiket/tur-haber.html": [
-"9ea991cbf4f7",
+"79da6b45f209",
 "2026-12-24"
 ],
 "etiket/tur-indirim.html": [
@@ -1996,8 +1996,8 @@
 "2026-11-22"
 ],
 "etiket/xbox.html": [
-"e66a0412cfa3",
-"2026-12-23"
+"6e1c6afdea24",
+"2026-12-24"
 ],
 "etiket/xboxgamepass.html": [
 "74597711f5f7",
@@ -2024,7 +2024,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"8cd2eee1b6c6",
+"e03d0310203e",
 "2026-12-24"
 ],
 "fr/calendrier-sorties.html": [
@@ -2112,7 +2112,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"518deaa40807",
+"91b634f999f3",
 "2026-12-24"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2176,8 +2176,8 @@
 "2026-11-29"
 ],
 "fr/jeu/final-fantasy-xiv.html": [
-"e0a4096b67ec",
-"2026-12-07"
+"bda8d0aec47d",
+"2026-12-24"
 ],
 "fr/jeu/football-manager-27.html": [
 "9cc45b018c34",
@@ -2208,7 +2208,7 @@
 "2026-12-24"
 ],
 "fr/jeu/index.html": [
-"805eefdcb560",
+"2a4fef96989a",
 "2026-12-24"
 ],
 "fr/jeu/knight-online.html": [
@@ -2228,8 +2228,8 @@
 "2026-12-16"
 ],
 "fr/jeu/marvel-rivals.html": [
-"7e7ce82a7315",
-"2026-12-17"
+"a1954f0db2ef",
+"2026-12-24"
 ],
 "fr/jeu/metin2.html": [
 "fbed9bb087ab",
@@ -2400,8 +2400,8 @@
 "2026-12-24"
 ],
 "fr/sujet/finalfantasyxiv.html": [
-"a03f88f16519",
-"2026-12-11"
+"2c23de0c610a",
+"2026-12-24"
 ],
 "fr/sujet/fortnite.html": [
 "304247ae3114",
@@ -2432,12 +2432,12 @@
 "2026-12-20"
 ],
 "fr/sujet/marvelrivals.html": [
-"a7ece74c807a",
-"2026-12-21"
+"052a5e5e2fa0",
+"2026-12-24"
 ],
 "fr/sujet/mobil.html": [
-"4276bf7717e8",
-"2026-12-18"
+"55c8f26d2842",
+"2026-12-24"
 ],
 "fr/sujet/modding.html": [
 "9486414a6ce6",
@@ -2460,7 +2460,7 @@
 "2026-12-21"
 ],
 "fr/sujet/pc.html": [
-"f98454ba4381",
+"b2a9025ba169",
 "2026-12-24"
 ],
 "fr/sujet/pcstoretogether.html": [
@@ -2504,7 +2504,7 @@
 "2026-12-24"
 ],
 "fr/sujet/steam.html": [
-"1b3e02ee9ef4",
+"bf7c757838f9",
 "2026-12-24"
 ],
 "fr/sujet/steamawards.html": [
@@ -2536,11 +2536,11 @@
 "2026-12-23"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"e0d4f8048840",
+"db26982460c8",
 "2026-12-24"
 ],
 "fr/sujet/tur-haber.html": [
-"c020969c4095",
+"cfe9fef5d826",
 "2026-12-24"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -2576,8 +2576,8 @@
 "2026-11-22"
 ],
 "fr/sujet/xbox.html": [
-"ad5bacc7aede",
-"2026-12-23"
+"c51d674eb7e8",
+"2026-12-24"
 ],
 "fr/sujet/xboxgamepass.html": [
 "47cf26c3d4a8",
@@ -2636,7 +2636,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"da3f2e321f31",
+"dd77b8a8ce4f",
 "2026-12-24"
 ],
 "indirimler.html": [
@@ -2656,7 +2656,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"e87c4a724aed",
+"0dfd8faf782a",
 "2026-12-24"
 ],
 "nl/games/apex-legends.html": [
@@ -2720,8 +2720,8 @@
 "2026-11-29"
 ],
 "nl/games/final-fantasy-xiv.html": [
-"8864686ca0c9",
-"2026-12-07"
+"ee946c9ef748",
+"2026-12-24"
 ],
 "nl/games/football-manager-27.html": [
 "735d4d240f9f",
@@ -2752,7 +2752,7 @@
 "2026-12-24"
 ],
 "nl/games/index.html": [
-"d2b648a60fa5",
+"7b34fca02ce1",
 "2026-12-24"
 ],
 "nl/games/knight-online.html": [
@@ -2772,8 +2772,8 @@
 "2026-12-16"
 ],
 "nl/games/marvel-rivals.html": [
-"9411f4a6be5c",
-"2026-12-17"
+"09fe8e7a09e7",
+"2026-12-24"
 ],
 "nl/games/metin2.html": [
 "83769321ba0b",
@@ -2944,7 +2944,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"ed0e1d789687",
+"152667e6ac15",
 "2026-12-24"
 ],
 "nl/nieuws.html": [
@@ -3008,8 +3008,8 @@
 "2026-12-24"
 ],
 "nl/onderwerp/finalfantasyxiv.html": [
-"f43abbc408fd",
-"2026-12-11"
+"76cc05e18b19",
+"2026-12-24"
 ],
 "nl/onderwerp/fortnite.html": [
 "af160ea5bac5",
@@ -3044,12 +3044,12 @@
 "2026-12-20"
 ],
 "nl/onderwerp/marvelrivals.html": [
-"6ecf92f1fc51",
-"2026-12-21"
+"6d266e878b33",
+"2026-12-24"
 ],
 "nl/onderwerp/mobil.html": [
-"1f90725780c7",
-"2026-12-18"
+"ec6dfd6ebad7",
+"2026-12-24"
 ],
 "nl/onderwerp/modding.html": [
 "de55121068a5",
@@ -3072,7 +3072,7 @@
 "2026-12-21"
 ],
 "nl/onderwerp/pc.html": [
-"b2b201b7beaa",
+"433a6357e881",
 "2026-12-24"
 ],
 "nl/onderwerp/pcstoretogether.html": [
@@ -3116,7 +3116,7 @@
 "2026-12-24"
 ],
 "nl/onderwerp/steam.html": [
-"355bc05a111b",
+"7d6b14354a07",
 "2026-12-24"
 ],
 "nl/onderwerp/steamawards.html": [
@@ -3148,11 +3148,11 @@
 "2026-12-23"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"7efcedddbf93",
+"92a999f3ddfb",
 "2026-12-24"
 ],
 "nl/onderwerp/tur-haber.html": [
-"d13efc2ee30d",
+"d4b93cad6bcd",
 "2026-12-24"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -3188,8 +3188,8 @@
 "2026-11-22"
 ],
 "nl/onderwerp/xbox.html": [
-"fbd1eabe0731",
-"2026-12-23"
+"8540e3c831f4",
+"2026-12-24"
 ],
 "nl/onderwerp/xboxgamepass.html": [
 "5ee26672cf9f",
@@ -3232,7 +3232,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"1fae6cadaac9",
+"74eaba82df84",
 "2026-12-24"
 ],
 "oyun/apex-legends.html": [
@@ -3296,8 +3296,8 @@
 "2026-11-29"
 ],
 "oyun/final-fantasy-xiv.html": [
-"384fe5c84dde",
-"2026-12-07"
+"170b265fc0ed",
+"2026-12-24"
 ],
 "oyun/football-manager-27.html": [
 "1457ab42ba23",
@@ -3328,7 +3328,7 @@
 "2026-12-24"
 ],
 "oyun/index.html": [
-"2cef42e42fdc",
+"c3f7dd1f4459",
 "2026-12-24"
 ],
 "oyun/knight-online.html": [
@@ -3348,8 +3348,8 @@
 "2026-12-16"
 ],
 "oyun/marvel-rivals.html": [
-"d8986e79390b",
-"2026-12-17"
+"44c0556801df",
+"2026-12-24"
 ],
 "oyun/metin2.html": [
 "8f9738c14f24",
@@ -3676,8 +3676,8 @@
 "2026-12-24"
 ],
 "zh/huati/finalfantasyxiv.html": [
-"c403231c1542",
-"2026-12-11"
+"92e061585ce2",
+"2026-12-24"
 ],
 "zh/huati/fortnite.html": [
 "58ae831b4231",
@@ -3712,12 +3712,12 @@
 "2026-12-20"
 ],
 "zh/huati/marvelrivals.html": [
-"2a4fea304928",
-"2026-12-21"
+"b6c1ababbda7",
+"2026-12-24"
 ],
 "zh/huati/mobil.html": [
-"847f229d000c",
-"2026-12-18"
+"17c8b626b6bb",
+"2026-12-24"
 ],
 "zh/huati/modding.html": [
 "06dd5e7e6b01",
@@ -3740,7 +3740,7 @@
 "2026-12-21"
 ],
 "zh/huati/pc.html": [
-"91a89a2b0203",
+"c1b117a88985",
 "2026-12-24"
 ],
 "zh/huati/pcstoretogether.html": [
@@ -3784,7 +3784,7 @@
 "2026-12-24"
 ],
 "zh/huati/steam.html": [
-"84859950b095",
+"fa5a3ba8609f",
 "2026-12-24"
 ],
 "zh/huati/steamawards.html": [
@@ -3816,11 +3816,11 @@
 "2026-12-23"
 ],
 "zh/huati/tur-guncelleme.html": [
-"c45d35a1bf73",
+"65439eb77c0e",
 "2026-12-24"
 ],
 "zh/huati/tur-haber.html": [
-"515312021697",
+"a1650e08bdd8",
 "2026-12-24"
 ],
 "zh/huati/tur-indirim.html": [
@@ -3856,8 +3856,8 @@
 "2026-11-22"
 ],
 "zh/huati/xbox.html": [
-"0604364d1c0a",
-"2026-12-23"
+"9bb2beebf221",
+"2026-12-24"
 ],
 "zh/huati/xboxgamepass.html": [
 "f74bb41b127a",
@@ -3880,7 +3880,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"20df3092c22c",
+"97682b7c5526",
 "2026-12-24"
 ],
 "zh/laiyuan.html": [
@@ -3904,7 +3904,7 @@
 "2026-12-23"
 ],
 "zh/youxi-xinwen.html": [
-"7711755b86b4",
+"417f65d97cf3",
 "2026-12-24"
 ],
 "zh/youxi/apex-legends.html": [
@@ -3968,8 +3968,8 @@
 "2026-11-29"
 ],
 "zh/youxi/final-fantasy-xiv.html": [
-"d04e9f54fff4",
-"2026-12-07"
+"da006dc25a6d",
+"2026-12-24"
 ],
 "zh/youxi/football-manager-27.html": [
 "82126547e7b4",
@@ -4000,7 +4000,7 @@
 "2026-12-24"
 ],
 "zh/youxi/index.html": [
-"70a5510921ab",
+"a3ba85005a26",
 "2026-12-24"
 ],
 "zh/youxi/knight-online.html": [
@@ -4020,8 +4020,8 @@
 "2026-12-16"
 ],
 "zh/youxi/marvel-rivals.html": [
-"ca452f2bf0cc",
-"2026-12-17"
+"9e0411ccf511",
+"2026-12-24"
 ],
 "zh/youxi/metin2.html": [
 "723f40542aa2",
