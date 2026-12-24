@@ -1,0 +1,102 @@
+{
+ "id": "hollow-knight-silksong-steelslayer-ucretsiz-genisleme-2026-12-23",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "İddia: Yeni Silksong genişlemesi ücretsiz olacak. Eurogamer'a göre hedef 2027.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "İddia: Silksong'a ücretsiz genişleme",
+    "vurgu": [
+     "ücretsiz"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Eurogamer",
+    "alt": "Resmî teyit elimizde yok"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Steelslayer adlı içerikte yeni boss dövüşleri, yeni araçlar ve yeni müzikler olacağı aktarılıyor.",
+   "veri": {
+    "baslik": "Steelslayer",
+    "maddeler": [
+     {
+      "metin": "Yeni boss dövüşleri",
+      "tetik": "boss"
+     },
+     {
+      "metin": "Yeni araçlar",
+      "tetik": "araçlar"
+     },
+     {
+      "metin": "Yeni müzikler",
+      "tetik": "müzikler"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "İkinci genişleme",
+    "alt": "Aktarılan içerikler"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Fragman üç böcek savaşçısını öne çıkarıyor. Birliğin başında Steel Assassin Sharpe var.",
+   "veri": {
+    "baslik": "Yeni tehdit",
+    "maddeler": [
+     {
+      "metin": "Üç böcek savaşçısı",
+      "tetik": "savaşçısını"
+     },
+     {
+      "metin": "Lider: Steel Assassin Sharpe",
+      "tetik": "Sharpe"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Tanıtım fragmanı",
+    "alt": "Eurogamer'ın aktardığı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sence en çok hangisi heyecanlı: bosslar mı, araçlar mı?",
+   "veri": {
+    "cagri": "Bosslar mı, araçlar mı?",
+    "alt": "Ayrıntılar sitemizde"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Haberin tamamı sitede"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

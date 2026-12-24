@@ -1,0 +1,88 @@
+{
+ "id": "fortune-seller-epic-games-store-ucretsiz-2026-12-23",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Bu oyun şu an bedava. Fortune Seller, Epic Games Store'da ücretsiz.",
+   "veri": {
+    "ust_etiket": "ÜCRETSİZ OYUN",
+    "baslik": "Fortune Seller şu an bedava",
+    "vurgu": [
+     "bedava"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Epic Games Store",
+    "alt": "Kısa süreli ücretsiz kampanya"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "İndirim yüzde 100. Kampanya 23 Aralık saat 16:00 UTC'de başladı.",
+   "veri": {
+    "baslik": "Kampanya bilgisi",
+    "maddeler": [
+     {
+      "metin": "Yüzde 100 indirim"
+     },
+     {
+      "metin": "Başlangıç: 23 Aralık, 16:00 UTC"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Fortune Seller",
+    "alt": "Ödeme yapmadan alınabiliyor"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Son an ise 24 Aralık saat 16:00 UTC, yani süre kısa.",
+   "veri": {
+    "etiket": "SON GÜN",
+    "tarih": "24 Aralık",
+    "not": "Saat 16:00 UTC"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Süre kısa",
+    "alt": "Son dakikaya bırakma"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sen bu oyunu kütüphanene ekleyecek misin?",
+   "veri": {
+    "cagri": "Kütüphanene ekleyecek misin?",
+    "alt": "Tamamı Control A Game'de"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Haberin tamamı sitemizde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "id": "hollow-knight-silksong-steelslayer-ucretsiz-genisleme-2026-12-23",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Rumor: Silksong's next expansion will be free. Eurogamer reports a 2027 release.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Rumor: Free Silksong expansion",
+    "vurgu": [
+     "Free"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Eurogamer",
+    "alt": "No official confirmation on our side"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "It is called Steelslayer. The report mentions new lethal boss fights, new tools for your arsenal and new music from Chris Larkin.",
+   "veri": {
+    "baslik": "Steelslayer",
+    "maddeler": [
+     {
+      "metin": "New lethal boss fights",
+      "tetik": "boss"
+     },
+     {
+      "metin": "New tools",
+      "tetik": "tools"
+     },
+     {
+      "metin": "New music",
+      "tetik": "music"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Second expansion",
+    "alt": "Reported content"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The teaser trailer points to a trio of deadly bug warriors, reportedly led by Steel Assassin Sharpe.",
+   "veri": {
+    "baslik": "A new threat",
+    "maddeler": [
+     {
+      "metin": "Trio of bug warriors",
+      "tetik": "trio"
+     },
+     {
+      "metin": "Leader: Steel Assassin Sharpe",
+      "tetik": "Sharpe"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Teaser trailer",
+    "alt": "As reported by Eurogamer"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. What excites you more, the bosses or the tools?",
+   "veri": {
+    "cagri": "Bosses or tools?",
+    "alt": "Details on our site"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Full story on the site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"c9c848802616",
+"b25188bca5a9",
 "2026-12-24"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"a08bff540c9e",
+"704d2e295631",
 "2026-12-24"
 ],
 "de/spiele/apex-legends.html": [
@@ -211,9 +211,13 @@
 "c57cccda3e2a",
 "2026-12-08"
 ],
+"de/spiele/hollow-knight-silksong.html": [
+"4c1a2b741f87",
+"2026-12-24"
+],
 "de/spiele/index.html": [
-"69f7d157aa56",
-"2026-12-23"
+"eedf8e1f07d8",
+"2026-12-24"
 ],
 "de/spiele/knight-online.html": [
 "060ffcc8781a",
@@ -372,8 +376,8 @@
 "2026-12-23"
 ],
 "de/thema/epicgamesstore.html": [
-"aef7c5ba8947",
-"2026-12-23"
+"64566a0c1cf6",
+"2026-12-24"
 ],
 "de/thema/expedition.html": [
 "73f09d014c14",
@@ -432,7 +436,7 @@
 "2026-12-04"
 ],
 "de/thema/nintendo.html": [
-"446bbcf8227a",
+"9cb34ff69e46",
 "2026-12-24"
 ],
 "de/thema/noasteroids.html": [
@@ -444,8 +448,8 @@
 "2026-12-21"
 ],
 "de/thema/pc.html": [
-"1384068c6c2f",
-"2026-12-22"
+"f2721885d625",
+"2026-12-24"
 ],
 "de/thema/pcstoretogether.html": [
 "814f2d0dd443",
@@ -495,8 +499,12 @@
 "1db011747fea",
 "2026-12-02"
 ],
+"de/thema/switch.html": [
+"1e6432f40c32",
+"2026-12-24"
+],
 "de/thema/switch2.html": [
-"0898cef4d3e8",
+"cb958bd4eab5",
 "2026-12-24"
 ],
 "de/thema/tau.html": [
@@ -520,7 +528,7 @@
 "2026-12-24"
 ],
 "de/thema/tur-haber.html": [
-"1597dd0b656b",
+"8c3f697d1a73",
 "2026-12-24"
 ],
 "de/thema/tur-indirim.html": [
@@ -528,8 +536,8 @@
 "2026-12-24"
 ],
 "de/thema/tur-ucretsiz.html": [
-"fe247b7582eb",
-"2026-12-23"
+"c34dc9bfad1e",
+"2026-12-24"
 ],
 "de/thema/unruledgames.html": [
 "60f6ecea1198",
@@ -604,7 +612,7 @@
 "2026-12-24"
 ],
 "en/game-news.html": [
-"67e4fbae24fa",
+"825c2eb96670",
 "2026-12-24"
 ],
 "en/game/apex-legends.html": [
@@ -695,9 +703,13 @@
 "d471535cb169",
 "2026-12-08"
 ],
+"en/game/hollow-knight-silksong.html": [
+"5a72072e47a2",
+"2026-12-24"
+],
 "en/game/index.html": [
-"964ff7980bb5",
-"2026-12-23"
+"0864b95ed0f3",
+"2026-12-24"
 ],
 "en/game/knight-online.html": [
 "7459042a3f7d",
@@ -884,7 +896,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"f6e0d0059dd2",
+"a1c6fae27789",
 "2026-12-24"
 ],
 "en/languages.html": [
@@ -960,8 +972,8 @@
 "2026-12-23"
 ],
 "en/tag/epicgamesstore.html": [
-"5fc015abd000",
-"2026-12-23"
+"8e0f54c1d1d7",
+"2026-12-24"
 ],
 "en/tag/expedition.html": [
 "902a83e8d09f",
@@ -1020,7 +1032,7 @@
 "2026-12-04"
 ],
 "en/tag/nintendo.html": [
-"7186a168a5a7",
+"3185fcb85e46",
 "2026-12-24"
 ],
 "en/tag/noasteroids.html": [
@@ -1032,8 +1044,8 @@
 "2026-12-21"
 ],
 "en/tag/pc.html": [
-"28141e463ced",
-"2026-12-22"
+"3092606ba85d",
+"2026-12-24"
 ],
 "en/tag/pcstoretogether.html": [
 "f62ec96138de",
@@ -1083,8 +1095,12 @@
 "799ab7414035",
 "2026-12-02"
 ],
+"en/tag/switch.html": [
+"8278ae7c95b3",
+"2026-12-24"
+],
 "en/tag/switch2.html": [
-"e87160e32d76",
+"76bca6962d8b",
 "2026-12-24"
 ],
 "en/tag/tau.html": [
@@ -1108,7 +1124,7 @@
 "2026-12-24"
 ],
 "en/tag/tur-haber.html": [
-"a78708662190",
+"1361b7c3a742",
 "2026-12-24"
 ],
 "en/tag/tur-indirim.html": [
@@ -1116,8 +1132,8 @@
 "2026-12-24"
 ],
 "en/tag/tur-ucretsiz.html": [
-"61b74c9587f3",
-"2026-12-23"
+"f4a23ac21128",
+"2026-12-24"
 ],
 "en/tag/unruledgames.html": [
 "d95e559ca807",
@@ -1256,7 +1272,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"6441e889bd5f",
+"ebc9ee0db1b3",
 "2026-12-24"
 ],
 "es/juego/apex-legends.html": [
@@ -1347,9 +1363,13 @@
 "89338ae7aaa5",
 "2026-12-08"
 ],
+"es/juego/hollow-knight-silksong.html": [
+"0bbaae6c40d1",
+"2026-12-24"
+],
 "es/juego/index.html": [
-"5752c4b6b71b",
-"2026-12-23"
+"4ef6c3b729f7",
+"2026-12-24"
 ],
 "es/juego/knight-online.html": [
 "ddcfe4f0d44b",
@@ -1468,7 +1488,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"d6c85da9aa4b",
+"9e8ab5778091",
 "2026-12-24"
 ],
 "es/ofertas.html": [
@@ -1536,8 +1556,8 @@
 "2026-12-23"
 ],
 "es/tema/epicgamesstore.html": [
-"093db27bd4fc",
-"2026-12-23"
+"85b03b3d1c78",
+"2026-12-24"
 ],
 "es/tema/expedition.html": [
 "f76ad699f00b",
@@ -1592,7 +1612,7 @@
 "2026-12-04"
 ],
 "es/tema/nintendo.html": [
-"7a5d3bda4c6e",
+"d8b15f05afc9",
 "2026-12-24"
 ],
 "es/tema/noasteroids.html": [
@@ -1604,8 +1624,8 @@
 "2026-12-21"
 ],
 "es/tema/pc.html": [
-"f1c2a301be3f",
-"2026-12-22"
+"b662df7d2906",
+"2026-12-24"
 ],
 "es/tema/pcstoretogether.html": [
 "a07e59b8a093",
@@ -1655,8 +1675,12 @@
 "da5e18d77f26",
 "2026-12-02"
 ],
+"es/tema/switch.html": [
+"39e80255dc27",
+"2026-12-24"
+],
 "es/tema/switch2.html": [
-"601a13f9df69",
+"d84652b90c20",
 "2026-12-24"
 ],
 "es/tema/tau.html": [
@@ -1680,7 +1704,7 @@
 "2026-12-24"
 ],
 "es/tema/tur-haber.html": [
-"7dde427dee5d",
+"4607dfb12bbf",
 "2026-12-24"
 ],
 "es/tema/tur-indirim.html": [
@@ -1688,8 +1712,8 @@
 "2026-12-24"
 ],
 "es/tema/tur-ucretsiz.html": [
-"a48359d6214a",
-"2026-12-23"
+"1e672d3fb226",
+"2026-12-24"
 ],
 "es/tema/unruledgames.html": [
 "8e38648a3d12",
@@ -1788,8 +1812,8 @@
 "2026-12-23"
 ],
 "etiket/epicgamesstore.html": [
-"82617828649e",
-"2026-12-23"
+"fbcb903e907a",
+"2026-12-24"
 ],
 "etiket/expedition.html": [
 "c8a796689684",
@@ -1844,7 +1868,7 @@
 "2026-12-04"
 ],
 "etiket/nintendo.html": [
-"d86076095c62",
+"28c3209faf96",
 "2026-12-24"
 ],
 "etiket/noasteroids.html": [
@@ -1856,8 +1880,8 @@
 "2026-12-21"
 ],
 "etiket/pc.html": [
-"32ee01ba786c",
-"2026-12-22"
+"4c2160867925",
+"2026-12-24"
 ],
 "etiket/pcstoretogether.html": [
 "5ab706fa9938",
@@ -1907,8 +1931,12 @@
 "04cce6084424",
 "2026-12-02"
 ],
+"etiket/switch.html": [
+"04a64ec98f84",
+"2026-12-24"
+],
 "etiket/switch2.html": [
-"3f255e0912fa",
+"04c457adb264",
 "2026-12-24"
 ],
 "etiket/tau.html": [
@@ -1932,7 +1960,7 @@
 "2026-12-24"
 ],
 "etiket/tur-haber.html": [
-"60125394bed4",
+"9ea991cbf4f7",
 "2026-12-24"
 ],
 "etiket/tur-indirim.html": [
@@ -1940,8 +1968,8 @@
 "2026-12-24"
 ],
 "etiket/tur-ucretsiz.html": [
-"e26e26d36a88",
-"2026-12-23"
+"f8778ccff123",
+"2026-12-24"
 ],
 "etiket/unruledgames.html": [
 "347cd59a1cdc",
@@ -1996,7 +2024,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"a65a186a41b3",
+"f16ee30d1c19",
 "2026-12-24"
 ],
 "fr/calendrier-sorties.html": [
@@ -2084,7 +2112,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"17a52df19c8e",
+"67cd3088e543",
 "2026-12-24"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2175,9 +2203,13 @@
 "da610349dc92",
 "2026-12-08"
 ],
+"fr/jeu/hollow-knight-silksong.html": [
+"877b0345faa4",
+"2026-12-24"
+],
 "fr/jeu/index.html": [
-"5877ae186f0f",
-"2026-12-23"
+"805eefdcb560",
+"2026-12-24"
 ],
 "fr/jeu/knight-online.html": [
 "8be189bb5bf2",
@@ -2360,8 +2392,8 @@
 "2026-12-23"
 ],
 "fr/sujet/epicgamesstore.html": [
-"981b4fec9b5d",
-"2026-12-23"
+"12ff5a30f84c",
+"2026-12-24"
 ],
 "fr/sujet/expedition.html": [
 "11d5d042b0ab",
@@ -2416,7 +2448,7 @@
 "2026-12-04"
 ],
 "fr/sujet/nintendo.html": [
-"1a471fa16388",
+"30d745b7aa30",
 "2026-12-24"
 ],
 "fr/sujet/noasteroids.html": [
@@ -2428,8 +2460,8 @@
 "2026-12-21"
 ],
 "fr/sujet/pc.html": [
-"aa9e4778130d",
-"2026-12-22"
+"f98454ba4381",
+"2026-12-24"
 ],
 "fr/sujet/pcstoretogether.html": [
 "d3fa2ec5d33a",
@@ -2479,8 +2511,12 @@
 "81941bcc9916",
 "2026-12-02"
 ],
+"fr/sujet/switch.html": [
+"b4d592d9f78e",
+"2026-12-24"
+],
 "fr/sujet/switch2.html": [
-"f8dd815c357f",
+"0b747dd6bbf6",
 "2026-12-24"
 ],
 "fr/sujet/tau.html": [
@@ -2504,7 +2540,7 @@
 "2026-12-24"
 ],
 "fr/sujet/tur-haber.html": [
-"0716e4c2613c",
+"c020969c4095",
 "2026-12-24"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -2512,8 +2548,8 @@
 "2026-12-24"
 ],
 "fr/sujet/tur-ucretsiz.html": [
-"576c9b106a10",
-"2026-12-23"
+"da23367899ff",
+"2026-12-24"
 ],
 "fr/sujet/unruledgames.html": [
 "9d988aca42cb",
@@ -2600,7 +2636,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"eca2ebb1b041",
+"4360c3c59776",
 "2026-12-24"
 ],
 "indirimler.html": [
@@ -2620,7 +2656,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"c0570ef0d0cb",
+"d22596ef4304",
 "2026-12-24"
 ],
 "nl/games/apex-legends.html": [
@@ -2711,9 +2747,13 @@
 "de65fed4970a",
 "2026-12-08"
 ],
+"nl/games/hollow-knight-silksong.html": [
+"3c62953cd3fa",
+"2026-12-24"
+],
 "nl/games/index.html": [
-"7f87cc28fd6f",
-"2026-12-23"
+"d2b648a60fa5",
+"2026-12-24"
 ],
 "nl/games/knight-online.html": [
 "038174e91975",
@@ -2904,7 +2944,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"b486947751e3",
+"a7c9a33339a8",
 "2026-12-24"
 ],
 "nl/nieuws.html": [
@@ -2960,8 +3000,8 @@
 "2026-12-23"
 ],
 "nl/onderwerp/epicgamesstore.html": [
-"430d650f3458",
-"2026-12-23"
+"1f6eed26c875",
+"2026-12-24"
 ],
 "nl/onderwerp/expedition.html": [
 "6614375f8074",
@@ -3020,7 +3060,7 @@
 "2026-12-04"
 ],
 "nl/onderwerp/nintendo.html": [
-"420ebe17d334",
+"f551e5ee58ee",
 "2026-12-24"
 ],
 "nl/onderwerp/noasteroids.html": [
@@ -3032,8 +3072,8 @@
 "2026-12-21"
 ],
 "nl/onderwerp/pc.html": [
-"dc05bbeb5f20",
-"2026-12-22"
+"b2b201b7beaa",
+"2026-12-24"
 ],
 "nl/onderwerp/pcstoretogether.html": [
 "2449ee71f76e",
@@ -3083,8 +3123,12 @@
 "fa3ecda4bd5d",
 "2026-12-02"
 ],
+"nl/onderwerp/switch.html": [
+"757f3556d46e",
+"2026-12-24"
+],
 "nl/onderwerp/switch2.html": [
-"8bfad0ddd625",
+"40bb425cdfd1",
 "2026-12-24"
 ],
 "nl/onderwerp/tau.html": [
@@ -3108,7 +3152,7 @@
 "2026-12-24"
 ],
 "nl/onderwerp/tur-haber.html": [
-"9f3dc1f1d286",
+"d13efc2ee30d",
 "2026-12-24"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -3116,8 +3160,8 @@
 "2026-12-24"
 ],
 "nl/onderwerp/tur-ucretsiz.html": [
-"3863eaac15f3",
-"2026-12-23"
+"e38b763eb33a",
+"2026-12-24"
 ],
 "nl/onderwerp/unruledgames.html": [
 "f9ce9b6b0a6b",
@@ -3188,7 +3232,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"63d9e1e7cd78",
+"7124c972581e",
 "2026-12-24"
 ],
 "oyun/apex-legends.html": [
@@ -3279,9 +3323,13 @@
 "2a004bc79146",
 "2026-12-08"
 ],
+"oyun/hollow-knight-silksong.html": [
+"4c37de191e6f",
+"2026-12-24"
+],
 "oyun/index.html": [
-"01e3c9716fa4",
-"2026-12-23"
+"2cef42e42fdc",
+"2026-12-24"
 ],
 "oyun/knight-online.html": [
 "41fccc577cd1",
@@ -3620,8 +3668,8 @@
 "2026-12-23"
 ],
 "zh/huati/epicgamesstore.html": [
-"1f6c0525ef5e",
-"2026-12-23"
+"e23e19a426e4",
+"2026-12-24"
 ],
 "zh/huati/expedition.html": [
 "6cfc4c294cd5",
@@ -3680,7 +3728,7 @@
 "2026-12-04"
 ],
 "zh/huati/nintendo.html": [
-"28c3764f539e",
+"b90fd2c774a9",
 "2026-12-24"
 ],
 "zh/huati/noasteroids.html": [
@@ -3692,8 +3740,8 @@
 "2026-12-21"
 ],
 "zh/huati/pc.html": [
-"ab719a5cfe9e",
-"2026-12-22"
+"91a89a2b0203",
+"2026-12-24"
 ],
 "zh/huati/pcstoretogether.html": [
 "104acad386fa",
@@ -3743,8 +3791,12 @@
 "47c045f5376f",
 "2026-12-02"
 ],
+"zh/huati/switch.html": [
+"27c0d35d9943",
+"2026-12-24"
+],
 "zh/huati/switch2.html": [
-"00d2cc8872db",
+"79b30acf1c5f",
 "2026-12-24"
 ],
 "zh/huati/tau.html": [
@@ -3768,7 +3820,7 @@
 "2026-12-24"
 ],
 "zh/huati/tur-haber.html": [
-"6cf4c9a2af95",
+"515312021697",
 "2026-12-24"
 ],
 "zh/huati/tur-indirim.html": [
@@ -3776,8 +3828,8 @@
 "2026-12-24"
 ],
 "zh/huati/tur-ucretsiz.html": [
-"62fe8ebcc3c7",
-"2026-12-23"
+"66df95196d0b",
+"2026-12-24"
 ],
 "zh/huati/unruledgames.html": [
 "7e9d96b54285",
@@ -3828,7 +3880,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"369849c2326a",
+"a4565775b5bb",
 "2026-12-24"
 ],
 "zh/laiyuan.html": [
@@ -3852,7 +3904,7 @@
 "2026-12-23"
 ],
 "zh/youxi-xinwen.html": [
-"5eeecca70cb5",
+"42a35b5c059f",
 "2026-12-24"
 ],
 "zh/youxi/apex-legends.html": [
@@ -3943,9 +3995,13 @@
 "6adfe15bd0da",
 "2026-12-08"
 ],
+"zh/youxi/hollow-knight-silksong.html": [
+"91903be563aa",
+"2026-12-24"
+],
 "zh/youxi/index.html": [
-"ebc4975e3163",
-"2026-12-23"
+"70a5510921ab",
+"2026-12-24"
 ],
 "zh/youxi/knight-online.html": [
 "58e368b9bbf6",

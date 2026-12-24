@@ -1,0 +1,102 @@
+{
+ "id": "hollow-knight-silksong-steelslayer-ucretsiz-genisleme-2026-12-23",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Rumeur : l'extension de Silksong serait gratuite. Eurogamer évoque 2027.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Rumeur : extension Silksong gratuite",
+    "vurgu": [
+     "gratuite"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Eurogamer",
+    "alt": "Sans confirmation officielle"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Elle s'appelle Steelslayer. L'article évoque de nouveaux combats de boss mortels, de nouveaux outils pour l'arsenal et de nouvelles musiques de Chris Larkin.",
+   "veri": {
+    "baslik": "Steelslayer",
+    "maddeler": [
+     {
+      "metin": "Nouveaux boss mortels",
+      "tetik": "boss"
+     },
+     {
+      "metin": "Nouveaux outils",
+      "tetik": "outils"
+     },
+     {
+      "metin": "Nouvelles musiques",
+      "tetik": "musiques"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Deuxième extension",
+    "alt": "Contenu rapporté"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "La bande-annonce met en avant un trio de redoutables guerriers insectes, qui serait mené par Steel Assassin Sharpe.",
+   "veri": {
+    "baslik": "Nouvelle menace",
+    "maddeler": [
+     {
+      "metin": "Un trio de guerriers insectes",
+      "tetik": "trio"
+     },
+     {
+      "metin": "Chef : Steel Assassin Sharpe",
+      "tetik": "Sharpe"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Bande-annonce",
+    "alt": "Selon Eurogamer"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Qu'est-ce qui vous tente le plus, les boss ou les outils ?",
+   "veri": {
+    "cagri": "Les boss ou les outils ?",
+    "alt": "Détails sur notre site"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "L'article complet"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

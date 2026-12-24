@@ -1,0 +1,102 @@
+{
+ "id": "hollow-knight-silksong-steelslayer-ucretsiz-genisleme-2026-12-23",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Rumor: la expansión de Silksong será gratis. Eurogamer apunta a 2027.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Rumor: expansión gratis de Silksong",
+    "vurgu": [
+     "gratis"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Eurogamer",
+    "alt": "Sin confirmación oficial propia"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Se llama Steelslayer. La noticia menciona nuevos combates letales contra jefes, nuevas herramientas para el arsenal y música nueva de Chris Larkin.",
+   "veri": {
+    "baslik": "Steelslayer",
+    "maddeler": [
+     {
+      "metin": "Nuevos jefes letales",
+      "tetik": "jefes"
+     },
+     {
+      "metin": "Nuevas herramientas",
+      "tetik": "herramientas"
+     },
+     {
+      "metin": "Música nueva",
+      "tetik": "música"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Segunda expansión",
+    "alt": "Contenido publicado"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "El avance muestra a un trío de temibles guerreros insecto, que estaría liderado por Steel Assassin Sharpe.",
+   "veri": {
+    "baslik": "Nueva amenaza",
+    "maddeler": [
+     {
+      "metin": "Un trío de guerreros insecto",
+      "tetik": "trío"
+     },
+     {
+      "metin": "Líder: Steel Assassin Sharpe",
+      "tetik": "Sharpe"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Avance",
+    "alt": "Según Eurogamer"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Qué te atrae más, los jefes o las herramientas?",
+   "veri": {
+    "cagri": "¿Jefes o herramientas?",
+    "alt": "Detalles en nuestra web"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "La noticia completa"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

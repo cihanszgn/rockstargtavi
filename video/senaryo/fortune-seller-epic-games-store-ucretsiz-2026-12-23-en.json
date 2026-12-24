@@ -1,0 +1,88 @@
+{
+ "id": "fortune-seller-epic-games-store-ucretsiz-2026-12-23",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "This game is free right now. Fortune Seller costs nothing on Epic Games Store.",
+   "veri": {
+    "ust_etiket": "FREE GAME",
+    "baslik": "Fortune Seller is free now",
+    "vurgu": [
+     "free"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Epic Games Store",
+    "alt": "A short free offer"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The discount is a full 100 percent, and the offer started on December 23 at 16:00 UTC.",
+   "veri": {
+    "baslik": "The offer",
+    "maddeler": [
+     {
+      "metin": "100 percent discount"
+     },
+     {
+      "metin": "Started December 23, 16:00 UTC"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Fortune Seller",
+    "alt": "No payment needed"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "It ends on December 24 at 16:00 UTC, so the window is short. Claim it before then.",
+   "veri": {
+    "etiket": "LAST DAY",
+    "tarih": "December 24",
+    "not": "At 16:00 UTC"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Short window",
+    "alt": "Do not leave it too late"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Will you add this one to your library?",
+   "veri": {
+    "cagri": "Will you add it to your library?",
+    "alt": "Full story on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Read the full story"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
