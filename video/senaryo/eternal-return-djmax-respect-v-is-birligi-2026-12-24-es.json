@@ -1,0 +1,119 @@
+{
+ "id": "eternal-return-djmax-respect-v-is-birligi-2026-12-24",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Llegan dos aspectos nuevos. Eternal Return ya colabora con DJMAX RESPECT V.",
+   "veri": {
+    "ust_etiket": "Eternal Return",
+    "baslik": "Dos aspectos nuevos",
+    "vurgu": [
+     "Dos aspectos"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Ya disponible",
+    "alt": "DJMAX RESPECT V"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "DIEIN Sissela es de categoría Rare, y CLEAR & FAIL X Debi & Marlene es Epic.",
+   "veri": {
+    "baslik": "Aspectos nuevos",
+    "maddeler": [
+     {
+      "metin": "DIEIN Sissela: Rare",
+      "tetik": "Sissela"
+     },
+     {
+      "metin": "CLEAR & FAIL X Debi & Marlene: Epic",
+      "tetik": "Marlene"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Dos aspectos",
+    "alt": "Rare y Epic"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Con fichas DMRV puedes canjear gestos, iconos y más en la tienda. Un cupón y el inicio de sesión dan más premios.",
+   "veri": {
+    "baslik": "Más premios",
+    "maddeler": [
+     {
+      "metin": "Objetos en la tienda de canje",
+      "tetik": "tienda"
+     },
+     {
+      "metin": "Cupón: 12DJMAXRESPECTV23",
+      "tetik": "cupón"
+     },
+     {
+      "metin": "Premios por iniciar sesión",
+      "tetik": "sesión"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Consigue premios",
+    "alt": "Tienda, cupón y acceso"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "La colaboración termina el 18 de febrero, antes del mantenimiento.",
+   "veri": {
+    "etiket": "Termina",
+    "tarih": "18 de febrero",
+    "not": "Antes del mantenimiento (UTC)"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Tiempo limitado",
+    "alt": "18 de febrero de 2027"
+   },
+   "maskot": {
+    "hareket": "bekle"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Qué aspecto elegirías?",
+   "veri": {
+    "cagri": "¿Qué aspecto elegirías?",
+    "alt": "Detalles en Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Todos los detalles"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "id": "eternal-return-djmax-respect-v-is-birligi-2026-12-24",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Deux nouveaux skins arrivent. Eternal Return accueille DJMAX RESPECT V.",
+   "veri": {
+    "ust_etiket": "Eternal Return",
+    "baslik": "Deux nouveaux skins",
+    "vurgu": [
+     "Deux nouveaux"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Collab en cours",
+    "alt": "DJMAX RESPECT V"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "DIEIN Sissela est un skin Rare, tandis que CLEAR & FAIL X Debi & Marlene est Epic.",
+   "veri": {
+    "baslik": "Nouveaux skins",
+    "maddeler": [
+     {
+      "metin": "DIEIN Sissela : Rare",
+      "tetik": "Sissela"
+     },
+     {
+      "metin": "CLEAR & FAIL X Debi & Marlene : Epic",
+      "tetik": "Marlene"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Deux skins",
+    "alt": "Rare et Epic"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Les jetons DMRV s'échangent contre des emotes, des icônes et plus en boutique. Un coupon et la connexion offrent d'autres récompenses.",
+   "veri": {
+    "baslik": "Récompenses",
+    "maddeler": [
+     {
+      "metin": "Objets en boutique d'échange",
+      "tetik": "boutique"
+     },
+     {
+      "metin": "Coupon : 12DJMAXRESPECTV23",
+      "tetik": "coupon"
+     },
+     {
+      "metin": "Cadeaux de connexion",
+      "tetik": "connexion"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "À récupérer",
+    "alt": "Boutique, coupon et connexion"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "La collaboration se termine le 18 février, avant la maintenance.",
+   "veri": {
+    "etiket": "Fin",
+    "tarih": "18 février",
+    "not": "Avant la maintenance (UTC)"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Durée limitée",
+    "alt": "18 février 2027"
+   },
+   "maskot": {
+    "hareket": "bekle"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Quel skin choisiriez-vous ?",
+   "veri": {
+    "cagri": "Quel skin choisiriez-vous ?",
+    "alt": "Tout sur Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "L'article complet"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

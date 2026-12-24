@@ -1,0 +1,119 @@
+{
+ "id": "eternal-return-djmax-respect-v-is-birligi-2026-12-24",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "İki yeni kostüm geldi. Eternal Return'de DJMAX RESPECT V iş birliği başladı.",
+   "veri": {
+    "ust_etiket": "Eternal Return",
+    "baslik": "İki yeni kostüm geldi",
+    "vurgu": [
+     "İki yeni"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "İş birliği başladı",
+    "alt": "DJMAX RESPECT V"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "DMRV jetonlarıyla takas mağazasından ifade, simge ve drone görünümü alınabiliyor.",
+   "veri": {
+    "baslik": "Takas mağazası",
+    "maddeler": [
+     {
+      "metin": "DMRV jetonlarıyla alışveriş",
+      "tetik": "jetonlarıyla"
+     },
+     {
+      "metin": "İfade ve simgeler",
+      "tetik": "ifade"
+     },
+     {
+      "metin": "Drone görünümü",
+      "tetik": "drone"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Exchange Store",
+    "alt": "Forging bölümünde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Kupon ve giriş etkinliği de ödül veriyor.",
+   "veri": {
+    "baslik": "Ek ödüller",
+    "maddeler": [
+     {
+      "metin": "Kupon: 12DJMAXRESPECTV23",
+      "tetik": "Kupon"
+     },
+     {
+      "metin": "Giriş etkinliği ödülleri",
+      "tetik": "giriş"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Ödülleri kaçırma",
+    "alt": "Kupon ve giriş etkinliği"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "İş birliği 18 Şubat'ta, bakım öncesinde bitiyor.",
+   "veri": {
+    "etiket": "Son gün",
+    "tarih": "18 Şubat",
+    "not": "Bakım öncesine kadar (UTC)"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Süre sınırlı",
+    "alt": "18 Şubat 2027"
+   },
+   "maskot": {
+    "hareket": "bekle"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sence hangi kostüm daha iyi?",
+   "veri": {
+    "cagri": "Hangi kostüm daha iyi?",
+    "alt": "Tamamı Control A Game'de"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Haberin tamamı sitede"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

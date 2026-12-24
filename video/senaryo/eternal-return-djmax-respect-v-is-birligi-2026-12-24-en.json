@@ -1,0 +1,119 @@
+{
+ "id": "eternal-return-djmax-respect-v-is-birligi-2026-12-24",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Two new skins are here. Eternal Return's DJMAX RESPECT V collab has begun.",
+   "veri": {
+    "ust_etiket": "Eternal Return",
+    "baslik": "Two new skins are here",
+    "vurgu": [
+     "Two new"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Collab is live",
+    "alt": "DJMAX RESPECT V"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "DIEIN Sissela is a Rare skin, while CLEAR & FAIL X Debi & Marlene is Epic.",
+   "veri": {
+    "baslik": "New skins",
+    "maddeler": [
+     {
+      "metin": "DIEIN Sissela: Rare",
+      "tetik": "Sissela"
+     },
+     {
+      "metin": "CLEAR & FAIL X Debi & Marlene: Epic",
+      "tetik": "Marlene"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Two skins",
+    "alt": "Rare and Epic"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "DMRV Tokens buy collab emotes, icons and more in the Exchange Store. A coupon and a login event add more rewards.",
+   "veri": {
+    "baslik": "More rewards",
+    "maddeler": [
+     {
+      "metin": "Exchange Store items",
+      "tetik": "Store"
+     },
+     {
+      "metin": "Coupon: 12DJMAXRESPECTV23",
+      "tetik": "coupon"
+     },
+     {
+      "metin": "Login event rewards",
+      "tetik": "login"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Collect rewards",
+    "alt": "Store, coupon and login"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "The collab ends on February 18, before maintenance.",
+   "veri": {
+    "etiket": "Ends",
+    "tarih": "February 18",
+    "not": "Before maintenance (UTC)"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Limited time",
+    "alt": "February 18, 2027"
+   },
+   "maskot": {
+    "hareket": "bekle"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which skin would you pick?",
+   "veri": {
+    "cagri": "Which skin would you pick?",
+    "alt": "Full story on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Read the full story"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
