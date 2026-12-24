@@ -1352,6 +1352,54 @@ class KlonSesTests(unittest.TestCase):
         self.assertEqual(v.klon_metni('Version 3.4 is out', 'en'), 'Version three point four is out')
         self.assertNotIn('ci ti ey', v.klon_metni('GTA VI llega', 'es'))
 
+    def test_klon_metni_yabanci_adi_turkce_okunusla_yazar(self):
+        # Cio (2026-12-24): Vlk "Fortnite"ı Türkçe harf harf okuyordu. Sözlükteki ad okunduğu gibi yazılır, ek korunur.
+        for girdi, beklenen in (
+                ("Fortnite iş birliği iptal.", "Fortnayt iş birliği iptal."),
+                ("Fortnite'ta yeni sezon, FORTNITE'ın haritası.", "Fortnayt'ta yeni sezon, Fortnayt'ın haritası."),
+                ("Xbox ve PlayStation'da, Steam’de.", "Eksboks ve Pleysteyşın'da, Stim'de."),
+                # Uzun anahtar önce: "Call of Duty" tek tek kelimelere bölünmeden eşleşir.
+                ("Call of Duty: Black Ops 7 çıktı.", "Kol ov Düti: Blek Ops yedi çıktı."),
+                ("Tamamı sitemizde, Control A Game'de.", "Tamamı sitemizde, Kontrol Ey Geym'de.")):
+            with self.subTest(girdi):
+                self.assertEqual(v.klon_metni(girdi, 'tr'), beklenen)
+
+    def test_klon_metni_okunusu_kelime_icinde_degistirmez(self):
+        # "TL" → "lira" kelimenin içinde de eşleşiyor, "Battlefield" → "Batliraefield" oluyordu (129 senaryonun 36'sı).
+        for girdi in ('Battlefield', 'Castle', 'Atlas', 'Little', 'Nightlife'):
+            with self.subTest(girdi):
+                self.assertNotIn('lira', v.klon_metni(f'{girdi} bugün çıktı.', 'tr'))
+        self.assertEqual(v.klon_metni('Fiyat 950TL, eski fiyat 1.000 TL.', 'tr'),
+                         'Fiyat dokuz yüz elli lira, eski fiyat bin lira.')
+        # Sözlükteki "Game" başka bir kelimenin parçasını değiştirmez.
+        self.assertIn('Gameloft', v.klon_metni('Gameloft duyurdu.', 'tr'))
+
+    def test_klon_okunus_sozlugu_dosyadan_okunur_bozuksa_yerlesik_kalir(self):
+        with tempfile.TemporaryDirectory() as t:
+            yol = pathlib.Path(t) / 'klon-okunus.json'
+            yol.write_text(json.dumps({'okunus': {'Ornek Oyun': 'Örnek Oyın', 'Bos': '', 'Sayi': 3}}), encoding='utf-8')
+            sozluk = v.klon_okunus_oku(yol)
+            self.assertEqual(sozluk['Ornek Oyun'], 'Örnek Oyın')
+            self.assertNotIn('Bos', sozluk)
+            self.assertNotIn('Sayi', sozluk)
+            self.assertEqual(sozluk['TL'], 'lira')
+            yol.write_text('{bozuk', encoding='utf-8')
+            self.assertEqual(v.klon_okunus_oku(yol), v.KLON_OKUNUS)
+            self.assertEqual(v.klon_okunus_oku(pathlib.Path(t) / 'yok.json'), v.KLON_OKUNUS)
+
+    def test_klon_okunus_dosyasi_gecerli(self):
+        ham = json.loads((ROOT / 'otomasyon' / 'klon-okunus.json').read_text(encoding='utf-8'))
+        sozluk = ham['okunus']
+        self.assertGreater(len(sozluk), 100)
+        for k, deger in sozluk.items():
+            with self.subTest(k):
+                self.assertTrue(k.strip() == k and k and isinstance(deger, str) and deger.strip() == deger and deger)
+                # Okunuş Türkçe okunacak: q, w, x kalmamalı; rakam ve büyük harfli kısaltma başka kurala takılmasın.
+                self.assertIsNone(re.search(r'[qwxQWX0-9]', deger), deger)
+                self.assertIsNone(v._KLON_BUYUK.search(deger), deger)
+        # Büyük/küçük harf farkıyla yinelenen anahtar olmasın (hangisinin geçerli olduğu belirsizleşir).
+        self.assertEqual(len({k.casefold() for k in sozluk}), len(sozluk))
+
     def test_klon_yalniz_ayardaki_dilde_ve_azure_ile_secilir(self):
         tr = v.seslendirici('azure', self.KONUSMACI, 'tr', klon=self.KLON)
         self.assertIsInstance(tr, v.KlonSes)

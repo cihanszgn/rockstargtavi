@@ -1841,10 +1841,49 @@ KLON_HARF = {"A": "ey", "B": "bi", "C": "si", "D": "di", "E": "i", "F": "ef", "G
              "S": "es", "T": "ti", "U": "yu", "V": "vi", "W": "dabılyu", "X": "eks", "Y": "vay", "Z": "zed"}
 KLON_KISALTMA = {"GTA", "EA", "AI", "UI", "AMD", "USB", "API", "IGN", "MMO", "NBA", "UFC", "EU", "UK", "USA", "ESA"}
 KLON_OKUNUS = {"CTRL+A GAME": "Kontrol Ey Geym", "Control A Game": "Kontrol Ey Geym", "TL": "lira"}
+# Yabancı adların Türkçe okunuşu (Fortnite → Fortnayt): klon model Türkçe okuduğu için İngilizce adı harf harf
+# okuyordu (Cio, 2026-12-24). Sözlük kod dışında durur; yeni ad koda dokunmadan eklenir.
+KLON_OKUNUS_DOSYASI = ROOT / "otomasyon" / "klon-okunus.json"
+_HARF = "A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîûÉé"
+_klon_sozluk_onbellek: dict[str, tuple[re.Pattern, dict[str, str]]] = {}
 _KLON_BUYUK = re.compile(r"(?<![A-Za-zÇĞİÖŞÜçğıöşü0-9])[A-Z]{2,5}(?![A-Za-zÇĞİÖŞÜçğıöşü])")
 _KLON_ROMA = re.compile(r"^[IVX]{2,5}$")
 KLON_KAPALI_SN = 3 * 3600
 _uyu = time.sleep
+
+
+def klon_okunus_oku(yol: Path | None = None) -> dict[str, str]:
+    """Yerleşik okunuşlar + otomasyon/klon-okunus.json ("okunus": yazım → okunuş). Dosya yoksa ya da bozuksa yalnız
+    yerleşikler döner: bozuk sözlük video üretimini durdurmaz, yalnız uyarı yazılır."""
+    sozluk = dict(KLON_OKUNUS)
+    yol = yol or KLON_OKUNUS_DOSYASI
+    try:
+        ham = json.loads(Path(yol).read_text(encoding="utf-8")).get("okunus")
+        if not isinstance(ham, dict):
+            raise ValueError('"okunus" nesnesi yok')
+    except FileNotFoundError:
+        return sozluk
+    except (OSError, ValueError, AttributeError) as e:
+        print(f"uyarı: {yol} okunamadı, yabancı ad okunuşları uygulanmıyor: {str(e)[:120]}", file=sys.stderr)
+        return sozluk
+    sozluk.update({k.strip(): v.strip() for k, v in ham.items()
+                   if isinstance(k, str) and isinstance(v, str) and k.strip() and v.strip()})
+    return sozluk
+
+
+def klon_okunus_uygula(metin: str, yol: Path | None = None) -> str:
+    """Sözlükteki adları okunuşuyla değiştirir. Yalnız tam kelime eşleşir (eski kod kelimenin içini de değiştiriyordu:
+    "TL" → "lira" yüzünden "Battlefield" → "Batliraefield"), büyük/küçük harf fark etmez, uzun anahtar önce gelir
+    ("Call of Duty", "of"tan önce), kesmeden sonraki ek yerinde kalır. Sayıya bitişik birim de eşleşir ("950TL")."""
+    yol = yol or KLON_OKUNUS_DOSYASI
+    if str(yol) not in _klon_sozluk_onbellek:
+        harita = {k.casefold(): v for k, v in klon_okunus_oku(yol).items()}
+        secenek = "|".join(re.escape(k) for k in sorted(harita, key=len, reverse=True))
+        _klon_sozluk_onbellek[str(yol)] = (
+            re.compile(rf"(?<![{_HARF}])(?:{secenek})(?![{_HARF}0-9])", re.IGNORECASE), harita)
+    kalip, harita = _klon_sozluk_onbellek[str(yol)]
+
+    return kalip.sub(lambda m: harita.get(m.group().casefold(), m.group()), metin)
 
 
 def klon_metni(metin: str, dil: str) -> str:
@@ -1854,8 +1893,7 @@ def klon_metni(metin: str, dil: str) -> str:
     if dil != "tr":
         return "\n".join(re.sub(r" ([.,;:!?'])", r"\1", re.sub(r"[ \t]+", " ", s).strip())
                          for s in sayilari_oku(metin.replace("’", "'"), dil).split("\n"))
-    for k, v in KLON_OKUNUS.items():
-        metin = re.sub(re.escape(k), v, metin, flags=re.IGNORECASE)
+    metin = klon_okunus_uygula(metin.replace("’", "'"))
 
     def buyuk(m: re.Match) -> str:
         s = m.group()
