@@ -1,5 +1,5 @@
 {
- "guncel": "2026-12-23T11:41:27Z",
+ "guncel": "2026-12-24T11:46:20Z",
  "kaynak": "https://www.cheapshark.com",
  "magazalar": [
   {
@@ -70,40 +70,6 @@
  ],
  "firsatlar": [
   {
-   "dealID": "hKHWcOEZrD4DLe0gVt%2Bqh0q6I8HuZXAyZJ9KXVCUOBE%3D",
-   "gameID": "340618",
-   "title": "Waltz and Jam",
-   "storeID": "1",
-   "salePrice": 24.1,
-   "normalPrice": 42.98,
-   "savings": 43.93,
-   "metacriticScore": 85,
-   "steamRatingText": "Very Positive",
-   "steamRatingPercent": 92,
-   "steamAppID": "2686570",
-   "releaseDate": 1796256000,
-   "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2686570/7314e7b13896ad8a13478dbb78ba5a7bb499da92/capsule_231x87.jpg?t=1796709170",
-   "enDusuk": 20.73
-  },
-  {
-   "dealID": "QR0CmPEKsDGUYEhN%2B4TN4iXxFtPw05swgEV0NQ1mWM0%3D",
-   "gameID": "285631",
-   "title": "Gray Zone Warfare",
-   "storeID": "23",
-   "salePrice": 22.05,
-   "normalPrice": 39.99,
-   "savings": 44.86,
-   "metacriticScore": 0,
-   "steamRatingText": "Mostly Positive",
-   "steamRatingPercent": 74,
-   "steamAppID": "2479810",
-   "releaseDate": 1796256000,
-   "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2479810/3bb657b18d90fdbee41aeabf798cba5a6a2ab78a/capsule_231x87_alt_assets_8.jpg?t=1797530708",
-   "enDusuk": 22.05
-  },
-  {
    "dealID": "nF9%2FdPXYPajMwowT9vhxtb%2BbzqK%2FsuFSBFt5snmLx24%3D",
    "gameID": "273928",
    "title": "Suicide Squad: Kill the Justice League",
@@ -119,6 +85,40 @@
    "dealRating": 10.0,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
    "enDusuk": 1.23
+  },
+  {
+   "dealID": "RQOvZtfJANbexKgCW1RpkgzNp%2Beklz65sWIDTaoa484%3D",
+   "gameID": "277506",
+   "title": "Warhammer Age of Sigmar: Realms of Ruin Deluxe Edition",
+   "storeID": "23",
+   "salePrice": 5.9,
+   "normalPrice": 69.99,
+   "savings": 91.57,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://sttc.gamersgate.com/images/product/warhammer-age-of-sigmar-realms-of-ruin-deluxe-edition/cover-180-974999.jpg",
+   "enDusuk": 5.22
+  },
+  {
+   "dealID": "y7ujahjHzWcqASOz7OUxi2qjKEgmf9vbOXOxobV30mE%3D",
+   "gameID": "277507",
+   "title": "Warhammer Age of Sigmar: Realms of Ruin Ultimate Edition",
+   "storeID": "23",
+   "salePrice": 6.33,
+   "normalPrice": 74.99,
+   "savings": 91.56,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://sttc.gamersgate.com/images/product/warhammer-age-of-sigmar-realms-of-ruin-ultimate-edition/cover-180-f62047.jpg",
+   "enDusuk": 5.68
   },
   {
    "dealID": "r5WMNvjeIMvCavj0Pe1YLAdiIdKLxN%2FdfvROJbUNLH4%3D",
@@ -516,9 +516,9 @@
    "gameID": "250301",
    "title": "Hogwarts Legacy: Digital Deluxe Edition",
    "storeID": "23",
-   "salePrice": 5.77,
+   "salePrice": 5.7,
    "normalPrice": 69.99,
-   "savings": 91.76,
+   "savings": 91.86,
    "metacriticScore": 0,
    "steamRatingText": null,
    "steamRatingPercent": 0,
@@ -663,6 +663,23 @@
    "dealRating": 10.0,
    "thumb": "https://www.indiegalacdn.com/get_store_img?img=store-img_game/games/medium/924970_ultimate.jpg&s=medium",
    "enDusuk": 8.88
+  },
+  {
+   "dealID": "3KSJhvaWwOhyk2KkCbCL4bXwZ12EZko2FsHA61E4vjs%3D",
+   "gameID": "235448",
+   "title": "Back 4 Blood: Deluxe Edition",
+   "storeID": "23",
+   "salePrice": 7.34,
+   "normalPrice": 89.99,
+   "savings": 91.84,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://sttc.gamersgate.com/images/product/back-4-blood-deluxe-edition/cover-180-267524.jpg",
+   "enDusuk": 6.66
   }
  ]
 }

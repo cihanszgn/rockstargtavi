@@ -1,22 +1,22 @@
 {
- "guncel": "2026-12-23T11:41:27Z",
+ "guncel": "2026-12-24T11:46:20Z",
  "epic": [
   {
-   "baslik": "Dungeon Clawler",
-   "slug": "dungeon-clawler-e9f16f",
-   "resim": "https://cdn1.epicgames.com/spt-assets/501429a4254b439b9786564447bf28dc/dungeon-clawler-7sfc6.png",
-   "baslangic": "2026-12-22T16:00:00.000Z",
-   "bitis": "2026-12-23T16:00:00.000Z",
+   "baslik": "Fortune Seller",
+   "slug": "fortune-seller-218103",
+   "resim": "https://cdn1.epicgames.com/spt-assets/3c0718aa4b08464eb049d8c05afab31b/fortune-seller-dsox8.jpg",
+   "baslangic": "2026-12-23T16:00:00.000Z",
+   "bitis": "2026-12-24T16:00:00.000Z",
    "durum": "simdi",
    "normal": 0.0,
    "para": "TRY"
   },
   {
-   "baslik": "Mystery Game 8 - Holiday Sale 2026",
+   "baslik": "Mystery Game 9 - Holiday Sale 2026",
    "slug": "",
    "resim": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
-   "baslangic": "2026-12-23T16:00:00.000Z",
-   "bitis": "2026-12-24T16:00:00.000Z",
+   "baslangic": "2026-12-24T16:00:00.000Z",
+   "bitis": "2026-12-25T16:00:00.000Z",
    "durum": "yakinda",
    "normal": 0.0,
    "para": "TRY"
@@ -24,20 +24,20 @@
  ],
  "cheapshark": [
   {
-   "dealID": "xWytuU7V0Dci0n62Fmme46pqcv7NCHkCqsl6fi4iAtk%3D",
-   "gameID": "294934",
-   "title": "Dungeon Clawler",
+   "dealID": "h431UOKCN2yyjeAtPqvMPMNOKjmHSXiQsp9PE%2BtEr9Q%3D",
+   "gameID": "319022",
+   "title": "Fortune Seller",
    "storeID": "25",
    "salePrice": 0.0,
-   "normalPrice": 14.99,
+   "normalPrice": 6.99,
    "savings": 100.0,
    "metacriticScore": 0,
    "steamRatingText": "Very Positive",
-   "steamRatingPercent": 92,
-   "steamAppID": "2356780",
-   "releaseDate": 1777507200,
+   "steamRatingPercent": 85,
+   "steamAppID": "3874000",
+   "releaseDate": 1775433600,
    "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2356780/4b5b964b1af5aa3006e38a07b336beeb559d5686/capsule_231x87.jpg?t=1795093669"
+   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3874000/1be265ee6432da0e950fe26a7d09e3427b5b8f0b/capsule_231x87.jpg?t=1797935172"
   },
   {
    "dealID": "Okz1GxxPj6RxykhoDzTgY%2Bq%2Fm3%2B1lxYANYA%2FoxX9Zgg%3D",
@@ -52,7 +52,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 1792627200,
-   "dealRating": 10.0,
+   "dealRating": 9.8,
    "thumb": "https://cdn1.epicgames.com/spt-assets/d7fd6e5b2a3d47afb250e5ae7028105e/courier-of-the-dead-19k5w.png"
   },
   {
@@ -68,7 +68,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 1785283200,
-   "dealRating": 9.4,
+   "dealRating": 9.3,
    "thumb": "https://cdn1.epicgames.com/spt-assets/e28462dbf32e4750b6e0682e49435c2c/bunnyhop-ls3fy.jpg"
   },
   {
@@ -84,7 +84,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 1794268800,
-   "dealRating": 9.3,
+   "dealRating": 9.2,
    "thumb": "https://cdn1.epicgames.com/spt-assets/9659ffacb4dd49aa8b8a3c53be68a6fc/pinlody-sy7sw.jpg"
   },
   {
@@ -100,7 +100,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 1792627200,
-   "dealRating": 9.2,
+   "dealRating": 9.1,
    "thumb": "https://cdn1.epicgames.com/spt-assets/4b4d027289464943a73640029c3a2423/wondering-heart-1q1ft.jpg"
   },
   {
@@ -116,7 +116,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 8.5,
+   "dealRating": 8.4,
    "thumb": "https://cdn1.epicgames.com/offer/58eb386001624553a5c2c6fdd9b47fd5/EGS_TrainSimWorld7MetrolinkHolidayTrainPack_DovetailGames_DLC_S2_1200x1600-731889299e8045eea823973a6de48cca"
   }
  ]
