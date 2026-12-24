@@ -8,8 +8,8 @@
 "2026-11-22"
 ],
 "cikis-takvimi.html": [
-"43318ae8fa00",
-"2026-12-23"
+"91c7466c1ead",
+"2026-12-24"
 ],
 "de/angebote.html": [
 "599a1047800b",
@@ -20,8 +20,8 @@
 "2026-11-16"
 ],
 "de/erscheinungskalender.html": [
-"ea02c0ab9c26",
-"2026-12-23"
+"a769d54fb9f8",
+"2026-12-24"
 ],
 "de/geruechte.html": [
 "10fecf40eeec",
@@ -32,12 +32,12 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"e003697c85e2",
-"2026-12-23"
+"c9c848802616",
+"2026-12-24"
 ],
 "de/kostenlose-spiele.html": [
-"242dd83841eb",
-"2026-12-23"
+"e0a1b7a531b5",
+"2026-12-24"
 ],
 "de/nachrichten.html": [
 "b5d260365596",
@@ -120,8 +120,8 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"a2e1ee9e6e66",
-"2026-12-23"
+"a08bff540c9e",
+"2026-12-24"
 ],
 "de/spiele/apex-legends.html": [
 "fba0acba567e",
@@ -200,8 +200,8 @@
 "2026-11-16"
 ],
 "de/spiele/gta-6.html": [
-"d276adfb3d6b",
-"2026-12-23"
+"8f283811141a",
+"2026-12-24"
 ],
 "de/spiele/halo-campaign-evolved.html": [
 "3c03904e99d6",
@@ -324,8 +324,8 @@
 "2026-11-16"
 ],
 "de/thema/aion2.html": [
-"eccb07eaf466",
-"2026-12-23"
+"348f51a76ad5",
+"2026-12-24"
 ],
 "de/thema/aniimo.html": [
 "8a1d590bca85",
@@ -336,8 +336,8 @@
 "2026-12-04"
 ],
 "de/thema/apexlegends.html": [
-"cf22a1459327",
-"2026-12-23"
+"bc0ec18f5efa",
+"2026-12-24"
 ],
 "de/thema/blizzard.html": [
 "7d121d2bb74b",
@@ -348,8 +348,12 @@
 "2026-12-20"
 ],
 "de/thema/cdprojektred.html": [
-"2c70cc98d713",
-"2026-12-21"
+"110f5694456d",
+"2026-12-24"
+],
+"de/thema/ciri.html": [
+"9c7c0cc7363e",
+"2026-12-24"
 ],
 "de/thema/counterstrike2.html": [
 "d114de498b66",
@@ -360,8 +364,8 @@
 "2026-12-13"
 ],
 "de/thema/ea.html": [
-"2084727f6453",
-"2026-12-23"
+"62c7bef4b08d",
+"2026-12-24"
 ],
 "de/thema/epicgames.html": [
 "4d8651690b72",
@@ -372,8 +376,8 @@
 "2026-12-23"
 ],
 "de/thema/expedition.html": [
-"17dd110c865c",
-"2026-12-23"
+"73f09d014c14",
+"2026-12-24"
 ],
 "de/thema/finalfantasyxiv.html": [
 "42bcdbc2399a",
@@ -400,8 +404,8 @@
 "2026-12-21"
 ],
 "de/thema/gtavi.html": [
-"62b62d807296",
-"2026-12-23"
+"f312b33a7dc1",
+"2026-12-24"
 ],
 "de/thema/guncelleme.html": [
 "37a1d93d1b6e",
@@ -420,16 +424,16 @@
 "2026-12-18"
 ],
 "de/thema/modding.html": [
-"cbcb9ef86185",
-"2026-12-23"
+"e67523390d83",
+"2026-12-24"
 ],
 "de/thema/nightmarestudios.html": [
 "cd7ac908b627",
 "2026-12-04"
 ],
 "de/thema/nintendo.html": [
-"929102ca95c4",
-"2026-12-23"
+"446bbcf8227a",
+"2026-12-24"
 ],
 "de/thema/noasteroids.html": [
 "39d55d271aab",
@@ -467,29 +471,33 @@
 "ffecc06c4733",
 "2026-11-22"
 ],
+"de/thema/rockstar.html": [
+"609fd12eeef5",
+"2026-12-24"
+],
 "de/thema/rockstargames.html": [
 "c48ac485ac95",
 "2026-12-23"
 ],
 "de/thema/rpg.html": [
-"d8c0757b5980",
-"2026-12-15"
+"d81a1454c36f",
+"2026-12-24"
 ],
 "de/thema/slaythespire2.html": [
-"99cb54071a86",
-"2026-12-23"
+"8eddd98aefa1",
+"2026-12-24"
 ],
 "de/thema/steam.html": [
-"3c8592795041",
-"2026-12-23"
+"a3cb4714a78d",
+"2026-12-24"
 ],
 "de/thema/steamawards.html": [
 "1db011747fea",
 "2026-12-02"
 ],
 "de/thema/switch2.html": [
-"f5598e9c65c2",
-"2026-12-23"
+"0898cef4d3e8",
+"2026-12-24"
 ],
 "de/thema/tau.html": [
 "e771f7da9351",
@@ -500,24 +508,24 @@
 "2026-12-04"
 ],
 "de/thema/thewitcher4.html": [
-"58f78d9ef2cf",
-"2026-12-21"
+"2faa7818ad36",
+"2026-12-24"
 ],
 "de/thema/tur-cikis.html": [
 "1491ab9f3149",
 "2026-12-23"
 ],
 "de/thema/tur-guncelleme.html": [
-"79f7c7a5cac5",
-"2026-12-23"
+"db7c430a0dea",
+"2026-12-24"
 ],
 "de/thema/tur-haber.html": [
-"b7f53692055d",
-"2026-12-23"
+"1597dd0b656b",
+"2026-12-24"
 ],
 "de/thema/tur-indirim.html": [
-"7ffb15dc8634",
-"2026-12-23"
+"7d4573dfab79",
+"2026-12-24"
 ],
 "de/thema/tur-ucretsiz.html": [
 "fe247b7582eb",
@@ -592,12 +600,12 @@
 "2026-12-23"
 ],
 "en/free-games.html": [
-"7268712359df",
-"2026-12-23"
+"2ee01bbd4d15",
+"2026-12-24"
 ],
 "en/game-news.html": [
-"e4756c611235",
-"2026-12-23"
+"67e4fbae24fa",
+"2026-12-24"
 ],
 "en/game/apex-legends.html": [
 "2bb59130f9c5",
@@ -676,8 +684,8 @@
 "2026-11-16"
 ],
 "en/game/gta-6.html": [
-"38801c2bab24",
-"2026-12-23"
+"13da31eeb167",
+"2026-12-24"
 ],
 "en/game/halo-campaign-evolved.html": [
 "92b900e27102",
@@ -876,8 +884,8 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"19b67bad47f3",
-"2026-12-23"
+"f6e0d0059dd2",
+"2026-12-24"
 ],
 "en/languages.html": [
 "c4ea9df84208",
@@ -892,8 +900,8 @@
 "2026-11-15"
 ],
 "en/release-calendar.html": [
-"08d63d3af196",
-"2026-12-23"
+"a1900101a575",
+"2026-12-24"
 ],
 "en/rumors.html": [
 "ebe69f8668a0",
@@ -904,8 +912,8 @@
 "2026-11-09"
 ],
 "en/tag/aion2.html": [
-"ac1526d4ebaa",
-"2026-12-23"
+"a9bd1511930c",
+"2026-12-24"
 ],
 "en/tag/aniimo.html": [
 "056407340417",
@@ -916,8 +924,8 @@
 "2026-12-04"
 ],
 "en/tag/apexlegends.html": [
-"2c5da4fe7b8a",
-"2026-12-23"
+"3ec170faff7a",
+"2026-12-24"
 ],
 "en/tag/blizzard.html": [
 "a16720c7e996",
@@ -928,8 +936,12 @@
 "2026-12-20"
 ],
 "en/tag/cdprojektred.html": [
-"573f31856e16",
-"2026-12-21"
+"c6eaa534a02d",
+"2026-12-24"
+],
+"en/tag/ciri.html": [
+"d5fa3dea49d3",
+"2026-12-24"
 ],
 "en/tag/counterstrike2.html": [
 "7cbeaa7fa039",
@@ -940,8 +952,8 @@
 "2026-12-13"
 ],
 "en/tag/ea.html": [
-"520d56778be7",
-"2026-12-23"
+"cc7992f087a9",
+"2026-12-24"
 ],
 "en/tag/epicgames.html": [
 "5a01d2daab0d",
@@ -952,8 +964,8 @@
 "2026-12-23"
 ],
 "en/tag/expedition.html": [
-"3134a942bc99",
-"2026-12-23"
+"902a83e8d09f",
+"2026-12-24"
 ],
 "en/tag/finalfantasyxiv.html": [
 "1ce1ef5af890",
@@ -980,8 +992,8 @@
 "2026-12-21"
 ],
 "en/tag/gtavi.html": [
-"48686d95bd89",
-"2026-12-23"
+"8e82c17fd030",
+"2026-12-24"
 ],
 "en/tag/guncelleme.html": [
 "529aa82a1b6f",
@@ -1000,16 +1012,16 @@
 "2026-12-18"
 ],
 "en/tag/modding.html": [
-"b4ce71aee344",
-"2026-12-23"
+"7aaf52738ba4",
+"2026-12-24"
 ],
 "en/tag/nightmarestudios.html": [
 "c0e56e10d365",
 "2026-12-04"
 ],
 "en/tag/nintendo.html": [
-"804c32c1c4a4",
-"2026-12-23"
+"7186a168a5a7",
+"2026-12-24"
 ],
 "en/tag/noasteroids.html": [
 "0727e4600e4a",
@@ -1047,29 +1059,33 @@
 "b962edac83a6",
 "2026-11-22"
 ],
+"en/tag/rockstar.html": [
+"46afb41f0197",
+"2026-12-24"
+],
 "en/tag/rockstargames.html": [
 "dfadfe69cd37",
 "2026-12-23"
 ],
 "en/tag/rpg.html": [
-"9a2695d2d60f",
-"2026-12-15"
+"f338453dbf66",
+"2026-12-24"
 ],
 "en/tag/slaythespire2.html": [
-"dee584eb2c0b",
-"2026-12-23"
+"5750a49159c9",
+"2026-12-24"
 ],
 "en/tag/steam.html": [
-"cb2f5e833477",
-"2026-12-23"
+"297e93a540d4",
+"2026-12-24"
 ],
 "en/tag/steamawards.html": [
 "799ab7414035",
 "2026-12-02"
 ],
 "en/tag/switch2.html": [
-"33f80ad3c9f8",
-"2026-12-23"
+"e87160e32d76",
+"2026-12-24"
 ],
 "en/tag/tau.html": [
 "bb87ab897d5d",
@@ -1080,24 +1096,24 @@
 "2026-12-04"
 ],
 "en/tag/thewitcher4.html": [
-"611eb3ffa3c2",
-"2026-12-21"
+"491bf494d3ac",
+"2026-12-24"
 ],
 "en/tag/tur-cikis.html": [
 "fdce3e3b6c12",
 "2026-12-23"
 ],
 "en/tag/tur-guncelleme.html": [
-"090e9f57d8e1",
-"2026-12-23"
+"669fffba9ba9",
+"2026-12-24"
 ],
 "en/tag/tur-haber.html": [
-"a4258a7cafd0",
-"2026-12-23"
+"a78708662190",
+"2026-12-24"
 ],
 "en/tag/tur-indirim.html": [
-"f556a33b2079",
-"2026-12-23"
+"b2b738860d6c",
+"2026-12-24"
 ],
 "en/tag/tur-ucretsiz.html": [
 "61b74c9587f3",
@@ -1156,8 +1172,8 @@
 "2026-11-15"
 ],
 "es/calendario-lanzamientos.html": [
-"a3d72207c911",
-"2026-12-23"
+"97d4b0072645",
+"2026-12-24"
 ],
 "es/gta-6.html": [
 "1d297fe067a2",
@@ -1240,8 +1256,8 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"71b8e39110cd",
-"2026-12-23"
+"6441e889bd5f",
+"2026-12-24"
 ],
 "es/juego/apex-legends.html": [
 "d82c2f722d8e",
@@ -1320,8 +1336,8 @@
 "2026-11-16"
 ],
 "es/juego/gta-6.html": [
-"e0df467bd141",
-"2026-12-23"
+"76241fbf6f6e",
+"2026-12-24"
 ],
 "es/juego/halo-campaign-evolved.html": [
 "831fc4a3fcc0",
@@ -1440,8 +1456,8 @@
 "2026-11-20"
 ],
 "es/juegos-gratis.html": [
-"f90a15d26397",
-"2026-12-23"
+"c6672d320a99",
+"2026-12-24"
 ],
 "es/languages.html": [
 "f53ed671bbf6",
@@ -1452,8 +1468,8 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"a00347cc6583",
-"2026-12-23"
+"d6c85da9aa4b",
+"2026-12-24"
 ],
 "es/ofertas.html": [
 "3e14a3909934",
@@ -1472,8 +1488,8 @@
 "2026-11-09"
 ],
 "es/tema/aion2.html": [
-"bf7c2c37b0ae",
-"2026-12-23"
+"db09c703546d",
+"2026-12-24"
 ],
 "es/tema/aniimo.html": [
 "e9b2e3b0b2d1",
@@ -1484,8 +1500,8 @@
 "2026-12-04"
 ],
 "es/tema/apexlegends.html": [
-"2aac00afe855",
-"2026-12-23"
+"3771be098bea",
+"2026-12-24"
 ],
 "es/tema/blizzard.html": [
 "db2fea07b9c2",
@@ -1496,8 +1512,12 @@
 "2026-12-20"
 ],
 "es/tema/cdprojektred.html": [
-"cc8d9a33c690",
-"2026-12-21"
+"c9594a97c6d9",
+"2026-12-24"
+],
+"es/tema/ciri.html": [
+"9dc777eb795d",
+"2026-12-24"
 ],
 "es/tema/counterstrike2.html": [
 "a2b6f22bb055",
@@ -1508,8 +1528,8 @@
 "2026-12-13"
 ],
 "es/tema/ea.html": [
-"1df8ee95d469",
-"2026-12-23"
+"374f24b9b6b2",
+"2026-12-24"
 ],
 "es/tema/epicgames.html": [
 "ef33efcfb125",
@@ -1520,8 +1540,8 @@
 "2026-12-23"
 ],
 "es/tema/expedition.html": [
-"2d3bbed23360",
-"2026-12-23"
+"f76ad699f00b",
+"2026-12-24"
 ],
 "es/tema/finalfantasyxiv.html": [
 "30ebdfaddf02",
@@ -1544,8 +1564,8 @@
 "2026-12-21"
 ],
 "es/tema/gtavi.html": [
-"a88305ebfa63",
-"2026-12-23"
+"38a605c65589",
+"2026-12-24"
 ],
 "es/tema/guncelleme.html": [
 "654fbc8c2d71",
@@ -1564,16 +1584,16 @@
 "2026-12-18"
 ],
 "es/tema/modding.html": [
-"ffb6d991c8b7",
-"2026-12-23"
+"34f4ff2e4a5d",
+"2026-12-24"
 ],
 "es/tema/nightmarestudios.html": [
 "3867751737f8",
 "2026-12-04"
 ],
 "es/tema/nintendo.html": [
-"01bb79981f8e",
-"2026-12-23"
+"7a5d3bda4c6e",
+"2026-12-24"
 ],
 "es/tema/noasteroids.html": [
 "27a4f79d6218",
@@ -1611,29 +1631,33 @@
 "fd502fa6da5d",
 "2026-11-22"
 ],
+"es/tema/rockstar.html": [
+"a4b07888c456",
+"2026-12-24"
+],
 "es/tema/rockstargames.html": [
 "8af1fb6b7e39",
 "2026-12-23"
 ],
 "es/tema/rpg.html": [
-"e97fd13323f8",
-"2026-12-15"
+"90552e13279f",
+"2026-12-24"
 ],
 "es/tema/slaythespire2.html": [
-"408a55361b42",
-"2026-12-23"
+"ded4f9d0621d",
+"2026-12-24"
 ],
 "es/tema/steam.html": [
-"8716bbd5b7a2",
-"2026-12-23"
+"d1584b2f393e",
+"2026-12-24"
 ],
 "es/tema/steamawards.html": [
 "da5e18d77f26",
 "2026-12-02"
 ],
 "es/tema/switch2.html": [
-"41652792693f",
-"2026-12-23"
+"601a13f9df69",
+"2026-12-24"
 ],
 "es/tema/tau.html": [
 "07bbae5c3cf4",
@@ -1644,24 +1668,24 @@
 "2026-12-04"
 ],
 "es/tema/thewitcher4.html": [
-"ede0e0c0f2b6",
-"2026-12-21"
+"1aa439860373",
+"2026-12-24"
 ],
 "es/tema/tur-cikis.html": [
 "17b77f4f059c",
 "2026-12-23"
 ],
 "es/tema/tur-guncelleme.html": [
-"6906b91d36a1",
-"2026-12-23"
+"9792de116bcc",
+"2026-12-24"
 ],
 "es/tema/tur-haber.html": [
-"2013306783a6",
-"2026-12-23"
+"7dde427dee5d",
+"2026-12-24"
 ],
 "es/tema/tur-indirim.html": [
-"af291d87efaa",
-"2026-12-23"
+"2bac035b02b2",
+"2026-12-24"
 ],
 "es/tema/tur-ucretsiz.html": [
 "a48359d6214a",
@@ -1716,8 +1740,8 @@
 "2026-12-21"
 ],
 "etiket/aion2.html": [
-"33484d473043",
-"2026-12-23"
+"7ef07a440da4",
+"2026-12-24"
 ],
 "etiket/aniimo.html": [
 "8be69c11d92f",
@@ -1728,8 +1752,8 @@
 "2026-12-04"
 ],
 "etiket/apexlegends.html": [
-"efa289e7df2e",
-"2026-12-23"
+"2fbba7bc2f3f",
+"2026-12-24"
 ],
 "etiket/blizzard.html": [
 "24c5c4830620",
@@ -1740,8 +1764,12 @@
 "2026-12-20"
 ],
 "etiket/cdprojektred.html": [
-"5fc4309c9085",
-"2026-12-21"
+"937600876838",
+"2026-12-24"
+],
+"etiket/ciri.html": [
+"85fb70797502",
+"2026-12-24"
 ],
 "etiket/counterstrike2.html": [
 "3447946f9185",
@@ -1752,8 +1780,8 @@
 "2026-12-13"
 ],
 "etiket/ea.html": [
-"eb711aa56910",
-"2026-12-23"
+"3d17d9c812a1",
+"2026-12-24"
 ],
 "etiket/epicgames.html": [
 "a65218197cf6",
@@ -1764,8 +1792,8 @@
 "2026-12-23"
 ],
 "etiket/expedition.html": [
-"e78802522ef5",
-"2026-12-23"
+"c8a796689684",
+"2026-12-24"
 ],
 "etiket/finalfantasyxiv.html": [
 "fb65c365a267",
@@ -1788,8 +1816,8 @@
 "2026-12-21"
 ],
 "etiket/gtavi.html": [
-"8f508473d8d9",
-"2026-12-23"
+"42e613aa13cf",
+"2026-12-24"
 ],
 "etiket/guncelleme.html": [
 "314c06a820e3",
@@ -1808,16 +1836,16 @@
 "2026-12-18"
 ],
 "etiket/modding.html": [
-"af700f73a0fd",
-"2026-12-23"
+"092e0383cb89",
+"2026-12-24"
 ],
 "etiket/nightmarestudios.html": [
 "b1f25e24904e",
 "2026-12-04"
 ],
 "etiket/nintendo.html": [
-"6e0d07a8ba11",
-"2026-12-23"
+"d86076095c62",
+"2026-12-24"
 ],
 "etiket/noasteroids.html": [
 "0d5829f0dec9",
@@ -1855,29 +1883,33 @@
 "b0943170e90a",
 "2026-11-22"
 ],
+"etiket/rockstar.html": [
+"0da9f26ab941",
+"2026-12-24"
+],
 "etiket/rockstargames.html": [
 "77449db7651e",
 "2026-12-23"
 ],
 "etiket/rpg.html": [
-"4b2f58f930d8",
-"2026-12-15"
+"8aa782bcec97",
+"2026-12-24"
 ],
 "etiket/slaythespire2.html": [
-"9d378aa4e00f",
-"2026-12-23"
+"e5e73d752d77",
+"2026-12-24"
 ],
 "etiket/steam.html": [
-"08e55316da53",
-"2026-12-23"
+"39a0971b8954",
+"2026-12-24"
 ],
 "etiket/steamawards.html": [
 "04cce6084424",
 "2026-12-02"
 ],
 "etiket/switch2.html": [
-"ea64946d1e84",
-"2026-12-23"
+"3f255e0912fa",
+"2026-12-24"
 ],
 "etiket/tau.html": [
 "62925c6db80d",
@@ -1888,24 +1920,24 @@
 "2026-12-04"
 ],
 "etiket/thewitcher4.html": [
-"e4760519e17b",
-"2026-12-21"
+"0167d915d233",
+"2026-12-24"
 ],
 "etiket/tur-cikis.html": [
 "ed7166b2745e",
 "2026-12-23"
 ],
 "etiket/tur-guncelleme.html": [
-"a8daed4eb1d6",
-"2026-12-23"
+"c52bd191a39c",
+"2026-12-24"
 ],
 "etiket/tur-haber.html": [
-"3415f5b095dc",
-"2026-12-23"
+"60125394bed4",
+"2026-12-24"
 ],
 "etiket/tur-indirim.html": [
-"9fbf534b11f0",
-"2026-12-23"
+"2f0c7da8cf31",
+"2026-12-24"
 ],
 "etiket/tur-ucretsiz.html": [
 "e26e26d36a88",
@@ -1964,12 +1996,12 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"2165051a8276",
-"2026-12-23"
+"a65a186a41b3",
+"2026-12-24"
 ],
 "fr/calendrier-sorties.html": [
-"0a78b606f81b",
-"2026-12-23"
+"59e0f88a25b3",
+"2026-12-24"
 ],
 "fr/gta-6.html": [
 "8789278dfd2d",
@@ -2052,8 +2084,8 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"e66c304477cd",
-"2026-12-23"
+"17a52df19c8e",
+"2026-12-24"
 ],
 "fr/jeu/apex-legends.html": [
 "0cff3a8c6f44",
@@ -2132,8 +2164,8 @@
 "2026-11-16"
 ],
 "fr/jeu/gta-6.html": [
-"2a4e74e1f1ed",
-"2026-12-23"
+"16ac3b752063",
+"2026-12-24"
 ],
 "fr/jeu/halo-campaign-evolved.html": [
 "cd27b36a99f1",
@@ -2252,8 +2284,8 @@
 "2026-11-20"
 ],
 "fr/jeux-gratuits.html": [
-"24d8881857cb",
-"2026-12-23"
+"c8da2644a168",
+"2026-12-24"
 ],
 "fr/languages.html": [
 "8947bedb5387",
@@ -2280,8 +2312,8 @@
 "2026-11-09"
 ],
 "fr/sujet/aion2.html": [
-"9ccd7e030642",
-"2026-12-23"
+"40e2c282f05f",
+"2026-12-24"
 ],
 "fr/sujet/aniimo.html": [
 "de64d77a3064",
@@ -2292,8 +2324,8 @@
 "2026-12-04"
 ],
 "fr/sujet/apexlegends.html": [
-"cd3c7b2e0d1f",
-"2026-12-23"
+"605e40a5fd5e",
+"2026-12-24"
 ],
 "fr/sujet/blizzard.html": [
 "4b955e20ca0c",
@@ -2304,8 +2336,12 @@
 "2026-12-20"
 ],
 "fr/sujet/cdprojektred.html": [
-"37e598ff31fb",
-"2026-12-21"
+"4eae736f05c4",
+"2026-12-24"
+],
+"fr/sujet/ciri.html": [
+"6fdffa5f60fa",
+"2026-12-24"
 ],
 "fr/sujet/counterstrike2.html": [
 "60c21a662d9e",
@@ -2316,8 +2352,8 @@
 "2026-12-13"
 ],
 "fr/sujet/ea.html": [
-"4fd91611600e",
-"2026-12-23"
+"bf585f03dd92",
+"2026-12-24"
 ],
 "fr/sujet/epicgames.html": [
 "68190c598061",
@@ -2328,8 +2364,8 @@
 "2026-12-23"
 ],
 "fr/sujet/expedition.html": [
-"163249a3c74a",
-"2026-12-23"
+"11d5d042b0ab",
+"2026-12-24"
 ],
 "fr/sujet/finalfantasyxiv.html": [
 "a03f88f16519",
@@ -2352,8 +2388,8 @@
 "2026-12-21"
 ],
 "fr/sujet/gtavi.html": [
-"fb13bfe402c3",
-"2026-12-23"
+"abc264c63722",
+"2026-12-24"
 ],
 "fr/sujet/guncelleme.html": [
 "0e43f22a6727",
@@ -2372,16 +2408,16 @@
 "2026-12-18"
 ],
 "fr/sujet/modding.html": [
-"1a02d29f8866",
-"2026-12-23"
+"9486414a6ce6",
+"2026-12-24"
 ],
 "fr/sujet/nightmarestudios.html": [
 "e3fd03743dbe",
 "2026-12-04"
 ],
 "fr/sujet/nintendo.html": [
-"673a0d363458",
-"2026-12-23"
+"1a471fa16388",
+"2026-12-24"
 ],
 "fr/sujet/noasteroids.html": [
 "1e50012901cb",
@@ -2419,29 +2455,33 @@
 "c85b57f24851",
 "2026-11-22"
 ],
+"fr/sujet/rockstar.html": [
+"be3a22a90074",
+"2026-12-24"
+],
 "fr/sujet/rockstargames.html": [
 "ab31957ad3bc",
 "2026-12-23"
 ],
 "fr/sujet/rpg.html": [
-"c7303a19c81d",
-"2026-12-15"
+"5a9c030c591f",
+"2026-12-24"
 ],
 "fr/sujet/slaythespire2.html": [
-"57dfe2a47676",
-"2026-12-23"
+"01537d9c7998",
+"2026-12-24"
 ],
 "fr/sujet/steam.html": [
-"9ec4b1eb17ff",
-"2026-12-23"
+"f33e17699e8e",
+"2026-12-24"
 ],
 "fr/sujet/steamawards.html": [
 "81941bcc9916",
 "2026-12-02"
 ],
 "fr/sujet/switch2.html": [
-"525a3ded3bed",
-"2026-12-23"
+"f8dd815c357f",
+"2026-12-24"
 ],
 "fr/sujet/tau.html": [
 "2b7387afaf1a",
@@ -2452,24 +2492,24 @@
 "2026-12-04"
 ],
 "fr/sujet/thewitcher4.html": [
-"3ecae727d6cb",
-"2026-12-21"
+"2f965fe87d97",
+"2026-12-24"
 ],
 "fr/sujet/tur-cikis.html": [
 "a349290b0265",
 "2026-12-23"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"9ee1807d26b2",
-"2026-12-23"
+"5c5d55f4d931",
+"2026-12-24"
 ],
 "fr/sujet/tur-haber.html": [
-"37bb0b486fa1",
-"2026-12-23"
+"0716e4c2613c",
+"2026-12-24"
 ],
 "fr/sujet/tur-indirim.html": [
-"8a00d70c6d3a",
-"2026-12-23"
+"edb26aacb777",
+"2026-12-24"
 ],
 "fr/sujet/tur-ucretsiz.html": [
 "576c9b106a10",
@@ -2560,8 +2600,8 @@
 "2026-11-15"
 ],
 "index.html": [
-"e8dad9589438",
-"2026-12-23"
+"eca2ebb1b041",
+"2026-12-24"
 ],
 "indirimler.html": [
 "ebffa59d50da",
@@ -2580,8 +2620,8 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"31363e9d5ea9",
-"2026-12-23"
+"c0570ef0d0cb",
+"2026-12-24"
 ],
 "nl/games/apex-legends.html": [
 "de6df77e7c7a",
@@ -2660,8 +2700,8 @@
 "2026-11-16"
 ],
 "nl/games/gta-6.html": [
-"3ca456dedcc4",
-"2026-12-23"
+"d1adb23d1ee4",
+"2026-12-24"
 ],
 "nl/games/halo-campaign-evolved.html": [
 "8c3b8499b280",
@@ -2856,24 +2896,24 @@
 "2026-11-22"
 ],
 "nl/gratis-games.html": [
-"ac54e58fb1f1",
-"2026-12-23"
+"b53ef762ac54",
+"2026-12-24"
 ],
 "nl/gta-6.html": [
 "4b9ad521566c",
 "2026-11-19"
 ],
 "nl/index.html": [
-"a139e03c18e6",
-"2026-12-23"
+"b486947751e3",
+"2026-12-24"
 ],
 "nl/nieuws.html": [
 "6172026c5fc0",
 "2026-11-17"
 ],
 "nl/onderwerp/aion2.html": [
-"3d3e1b77b8ac",
-"2026-12-23"
+"7d072b1ed00b",
+"2026-12-24"
 ],
 "nl/onderwerp/aniimo.html": [
 "9f88bc5ecce1",
@@ -2884,8 +2924,8 @@
 "2026-12-04"
 ],
 "nl/onderwerp/apexlegends.html": [
-"83c28e4e5e3e",
-"2026-12-23"
+"37baa79386f0",
+"2026-12-24"
 ],
 "nl/onderwerp/blizzard.html": [
 "8346c0ce643d",
@@ -2896,8 +2936,12 @@
 "2026-12-20"
 ],
 "nl/onderwerp/cdprojektred.html": [
-"182d0683d5ff",
-"2026-12-21"
+"5a948d0af076",
+"2026-12-24"
+],
+"nl/onderwerp/ciri.html": [
+"dada8a31a2ad",
+"2026-12-24"
 ],
 "nl/onderwerp/counterstrike2.html": [
 "5da6ebdc28ad",
@@ -2908,8 +2952,8 @@
 "2026-12-13"
 ],
 "nl/onderwerp/ea.html": [
-"d0c06d41b752",
-"2026-12-23"
+"9de56c1d3f3b",
+"2026-12-24"
 ],
 "nl/onderwerp/epicgames.html": [
 "dc70645dd0df",
@@ -2920,8 +2964,8 @@
 "2026-12-23"
 ],
 "nl/onderwerp/expedition.html": [
-"6c83e7e026b2",
-"2026-12-23"
+"6614375f8074",
+"2026-12-24"
 ],
 "nl/onderwerp/finalfantasyxiv.html": [
 "f43abbc408fd",
@@ -2948,8 +2992,8 @@
 "2026-12-21"
 ],
 "nl/onderwerp/gtavi.html": [
-"f46288b9f514",
-"2026-12-23"
+"bb2c56572ec6",
+"2026-12-24"
 ],
 "nl/onderwerp/guncelleme.html": [
 "39b916500d2b",
@@ -2968,16 +3012,16 @@
 "2026-12-18"
 ],
 "nl/onderwerp/modding.html": [
-"ca39f61b0f47",
-"2026-12-23"
+"de55121068a5",
+"2026-12-24"
 ],
 "nl/onderwerp/nightmarestudios.html": [
 "eb0b81d7d369",
 "2026-12-04"
 ],
 "nl/onderwerp/nintendo.html": [
-"e1d1536e90c0",
-"2026-12-23"
+"420ebe17d334",
+"2026-12-24"
 ],
 "nl/onderwerp/noasteroids.html": [
 "32cbb5a1b4b6",
@@ -3015,29 +3059,33 @@
 "5607d968385a",
 "2026-11-22"
 ],
+"nl/onderwerp/rockstar.html": [
+"b479221abcc0",
+"2026-12-24"
+],
 "nl/onderwerp/rockstargames.html": [
 "ff58bad75760",
 "2026-12-23"
 ],
 "nl/onderwerp/rpg.html": [
-"2dd05ecadf6d",
-"2026-12-15"
+"49c15e183a37",
+"2026-12-24"
 ],
 "nl/onderwerp/slaythespire2.html": [
-"a4539ab90606",
-"2026-12-23"
+"87a92ab4e73b",
+"2026-12-24"
 ],
 "nl/onderwerp/steam.html": [
-"7634b4ffc737",
-"2026-12-23"
+"e9752a43478c",
+"2026-12-24"
 ],
 "nl/onderwerp/steamawards.html": [
 "fa3ecda4bd5d",
 "2026-12-02"
 ],
 "nl/onderwerp/switch2.html": [
-"86d50932659e",
-"2026-12-23"
+"8bfad0ddd625",
+"2026-12-24"
 ],
 "nl/onderwerp/tau.html": [
 "d035881de810",
@@ -3048,24 +3096,24 @@
 "2026-12-04"
 ],
 "nl/onderwerp/thewitcher4.html": [
-"8cd17f7bb6d4",
-"2026-12-21"
+"dce8dac03e95",
+"2026-12-24"
 ],
 "nl/onderwerp/tur-cikis.html": [
 "a6d10737f90d",
 "2026-12-23"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"e7b560b8aab3",
-"2026-12-23"
+"f19c9bd51693",
+"2026-12-24"
 ],
 "nl/onderwerp/tur-haber.html": [
-"c1f3cf3f13b4",
-"2026-12-23"
+"9f3dc1f1d286",
+"2026-12-24"
 ],
 "nl/onderwerp/tur-indirim.html": [
-"3cc8b3b1f23e",
-"2026-12-23"
+"7414fe2344a5",
+"2026-12-24"
 ],
 "nl/onderwerp/tur-ucretsiz.html": [
 "3863eaac15f3",
@@ -3128,8 +3176,8 @@
 "2026-11-16"
 ],
 "nl/releasekalender.html": [
-"eb1623902620",
-"2026-12-23"
+"820f5464ba27",
+"2026-12-24"
 ],
 "nl/talen.html": [
 "0fda2155224a",
@@ -3140,8 +3188,8 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"0e4082c70155",
-"2026-12-23"
+"63d9e1e7cd78",
+"2026-12-24"
 ],
 "oyun/apex-legends.html": [
 "275d0d29898b",
@@ -3220,8 +3268,8 @@
 "2026-11-16"
 ],
 "oyun/gta-6.html": [
-"16adc67cd10b",
-"2026-12-23"
+"54d7651007f7",
+"2026-12-24"
 ],
 "oyun/halo-campaign-evolved.html": [
 "476ba04c2c90",
@@ -3428,16 +3476,16 @@
 "2026-11-09"
 ],
 "ucretsiz-oyunlar.html": [
-"f43c27806b2a",
-"2026-12-23"
+"44bb71010268",
+"2026-12-24"
 ],
 "zh/chuanyan.html": [
 "fb1cc03824b7",
 "2026-11-22"
 ],
 "zh/fashou-rili.html": [
-"25a2203b8739",
-"2026-12-23"
+"28e1405fbde0",
+"2026-12-24"
 ],
 "zh/fashou-zhinan.html": [
 "9acd3850b616",
@@ -3524,8 +3572,8 @@
 "2026-11-16"
 ],
 "zh/huati/aion2.html": [
-"7235871eb9a1",
-"2026-12-23"
+"8bcaae919fec",
+"2026-12-24"
 ],
 "zh/huati/aniimo.html": [
 "f2e18292c1dd",
@@ -3536,8 +3584,8 @@
 "2026-12-04"
 ],
 "zh/huati/apexlegends.html": [
-"2da8d1640392",
-"2026-12-23"
+"c2648109377b",
+"2026-12-24"
 ],
 "zh/huati/blizzard.html": [
 "e26a8b950e65",
@@ -3548,8 +3596,12 @@
 "2026-12-20"
 ],
 "zh/huati/cdprojektred.html": [
-"2d9ad01aa1f8",
-"2026-12-21"
+"af4fa04e788e",
+"2026-12-24"
+],
+"zh/huati/ciri.html": [
+"0b2f57ef3a0f",
+"2026-12-24"
 ],
 "zh/huati/counterstrike2.html": [
 "fe3758603d34",
@@ -3560,8 +3612,8 @@
 "2026-12-13"
 ],
 "zh/huati/ea.html": [
-"97f5a59cfe54",
-"2026-12-23"
+"ca5b94aef685",
+"2026-12-24"
 ],
 "zh/huati/epicgames.html": [
 "2be3a565579c",
@@ -3572,8 +3624,8 @@
 "2026-12-23"
 ],
 "zh/huati/expedition.html": [
-"d9425ad45f15",
-"2026-12-23"
+"6cfc4c294cd5",
+"2026-12-24"
 ],
 "zh/huati/finalfantasyxiv.html": [
 "c403231c1542",
@@ -3600,8 +3652,8 @@
 "2026-12-21"
 ],
 "zh/huati/gtavi.html": [
-"a163cfea0461",
-"2026-12-23"
+"86ca7343d44b",
+"2026-12-24"
 ],
 "zh/huati/guncelleme.html": [
 "6af9140ad1d8",
@@ -3620,16 +3672,16 @@
 "2026-12-18"
 ],
 "zh/huati/modding.html": [
-"5046f10ed1ac",
-"2026-12-23"
+"06dd5e7e6b01",
+"2026-12-24"
 ],
 "zh/huati/nightmarestudios.html": [
 "3652910fdabd",
 "2026-12-04"
 ],
 "zh/huati/nintendo.html": [
-"dbbe7164c5ce",
-"2026-12-23"
+"28c3764f539e",
+"2026-12-24"
 ],
 "zh/huati/noasteroids.html": [
 "371ce3051994",
@@ -3667,29 +3719,33 @@
 "20595fdefca7",
 "2026-11-22"
 ],
+"zh/huati/rockstar.html": [
+"5855f878f95e",
+"2026-12-24"
+],
 "zh/huati/rockstargames.html": [
 "7349d934f69e",
 "2026-12-23"
 ],
 "zh/huati/rpg.html": [
-"c8d5539af9c7",
-"2026-12-15"
+"6dd6f88882ca",
+"2026-12-24"
 ],
 "zh/huati/slaythespire2.html": [
-"48bca102cba1",
-"2026-12-23"
+"1bb3033aa605",
+"2026-12-24"
 ],
 "zh/huati/steam.html": [
-"17430ac36a00",
-"2026-12-23"
+"696b31d64d09",
+"2026-12-24"
 ],
 "zh/huati/steamawards.html": [
 "47c045f5376f",
 "2026-12-02"
 ],
 "zh/huati/switch2.html": [
-"5b7a364b17c6",
-"2026-12-23"
+"00d2cc8872db",
+"2026-12-24"
 ],
 "zh/huati/tau.html": [
 "839d292dfd56",
@@ -3700,24 +3756,24 @@
 "2026-12-04"
 ],
 "zh/huati/thewitcher4.html": [
-"1cb697955e95",
-"2026-12-21"
+"a73c016ab46a",
+"2026-12-24"
 ],
 "zh/huati/tur-cikis.html": [
 "65ed76a1539f",
 "2026-12-23"
 ],
 "zh/huati/tur-guncelleme.html": [
-"f5dab8a961b0",
-"2026-12-23"
+"93e2cad23cba",
+"2026-12-24"
 ],
 "zh/huati/tur-haber.html": [
-"e4b30a0e0839",
-"2026-12-23"
+"6cf4c9a2af95",
+"2026-12-24"
 ],
 "zh/huati/tur-indirim.html": [
-"349973ce05c8",
-"2026-12-23"
+"bcc5cfe45e86",
+"2026-12-24"
 ],
 "zh/huati/tur-ucretsiz.html": [
 "62fe8ebcc3c7",
@@ -3772,16 +3828,16 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"16394aeffebf",
-"2026-12-23"
+"369849c2326a",
+"2026-12-24"
 ],
 "zh/laiyuan.html": [
 "58e029aba784",
 "2026-11-16"
 ],
 "zh/mianfei-youxi.html": [
-"3059c290aa14",
-"2026-12-23"
+"075acfce7cd5",
+"2026-12-24"
 ],
 "zh/xinwen.html": [
 "f006025febfc",
@@ -3796,8 +3852,8 @@
 "2026-12-23"
 ],
 "zh/youxi-xinwen.html": [
-"f09548c54252",
-"2026-12-23"
+"5eeecca70cb5",
+"2026-12-24"
 ],
 "zh/youxi/apex-legends.html": [
 "a83fb1e11b3b",
@@ -3876,8 +3932,8 @@
 "2026-11-16"
 ],
 "zh/youxi/gta-6.html": [
-"9775bc9a6631",
-"2026-12-23"
+"b11b256c1182",
+"2026-12-24"
 ],
 "zh/youxi/halo-campaign-evolved.html": [
 "7e2cd215be95",

@@ -1,0 +1,98 @@
+{
+ "id": "the-witcher-4-hikaye-kollari-secim-sonuc-2026-12-23",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Rumor: sus dos tramas se complementarían. Hablamos de The Witcher 4.",
+   "veri": {
+    "ust_etiket": "THE WITCHER 4",
+    "baslik": "Rumor: Dos tramas conectadas",
+    "vurgu": [
+     "conectadas"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Sin confirmar",
+    "alt": "Fuente: 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Según 3DJuegos, el director del juego explica que la mayoría de las cosas no exigirán un orden muy especial. No hay confirmación oficial.",
+   "veri": {
+    "baslik": "Lo que se afirma",
+    "maddeler": [
+     {
+      "metin": "Estructura no lineal",
+      "tetik": "orden"
+     },
+     {
+      "metin": "Sin confirmación oficial",
+      "tetik": "confirmación"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Orden flexible",
+    "alt": "Atribuido a Sebastian Kalemba"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Tu forma de jugar podría influir en la historia, a veces de manera sutil y otras con mayor peso.",
+   "veri": {
+    "baslik": "Elección y consecuencia",
+    "maddeler": [
+     {
+      "metin": "Efectos sutiles",
+      "tetik": "sutil"
+     },
+     {
+      "metin": "Otros de mayor peso",
+      "tetik": "mayor"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Tu forma de jugar",
+    "alt": "Podría marcar la historia"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Qué explorarías primero, Cintra o Kovir?",
+   "veri": {
+    "cagri": "¿Primero Cintra o Kovir?",
+    "alt": "Más detalles en Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "La noticia completa"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "id": "the-witcher-4-hikaye-kollari-secim-sonuc-2026-12-23",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "İddiaya göre iki hikâye birbirini tamamlayacak. The Witcher 4'te seçimler öne çıkıyor.",
+   "veri": {
+    "ust_etiket": "THE WITCHER 4",
+    "baslik": "İddia: İki hikâye birbirine bağlı",
+    "vurgu": [
+     "İki hikâye"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Doğrulanmadı",
+    "alt": "Kaynak: 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "3DJuegos'un aktardığı yönetmen sözlerine göre çoğu şeyi özel bir sırayla yapmak gerekmeyecek. Bu bilgi henüz doğrulanmadı.",
+   "veri": {
+    "baslik": "Aktarılan iddia",
+    "maddeler": [
+     {
+      "metin": "Doğrusal olmayan yapı",
+      "tetik": "sırayla"
+     },
+     {
+      "metin": "Resmî teyit yok",
+      "tetik": "doğrulanmadı"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Sıra serbestliği",
+    "alt": "Sebastian Kalemba'ya atfediliyor"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Oynayış tarzınız hikâyeyi bazen hafif, bazen daha belirgin etkileyebilir.",
+   "veri": {
+    "baslik": "Seçim ve sonuç",
+    "maddeler": [
+     {
+      "metin": "Kimi etkiler ince",
+      "tetik": "hafif"
+     },
+     {
+      "metin": "Kimi etkiler daha büyük",
+      "tetik": "belirgin"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Oynayış tarzı",
+    "alt": "Hikâyeye yansıyabilir"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sizce önce Cintra mı, Kovir mi?",
+   "veri": {
+    "cagri": "Önce Cintra mı, Kovir mi?",
+    "alt": "Ayrıntılar Control A Game'de"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Haberin tamamı sitede"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

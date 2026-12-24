@@ -1,0 +1,98 @@
+{
+ "id": "mario-kart-world-open-december-2026-turnuva",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Eligible racers in the Americas get 50 points. A Mario Kart World tournament is coming.",
+   "veri": {
+    "ust_etiket": "TOURNAMENT",
+    "baslik": "Mario Kart World Open: 50 points",
+    "vurgu": [
+     "50 points"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Platinum Points",
+    "alt": "50 points for eligible racers"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "It opens December 26 at 2:00 p.m. and closes December 27 at 6:00 p.m., Pacific time.",
+   "veri": {
+    "etiket": "TOURNAMENT",
+    "tarih": "December 26–27",
+    "not": "2:00 p.m. PT – 6:00 p.m. PT"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Online tournament",
+    "alt": "Times in PT"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "You need a Nintendo Switch 2, the game, a Nintendo Account, internet and a Nintendo Switch Online membership. The Event ID is 1047.",
+   "veri": {
+    "baslik": "What you need",
+    "maddeler": [
+     {
+      "metin": "Nintendo Switch 2 and the game",
+      "tetik": "game"
+     },
+     {
+      "metin": "Nintendo Account and internet",
+      "tetik": "Account"
+     },
+     {
+      "metin": "Nintendo Switch Online membership",
+      "tetik": "membership"
+     },
+     {
+      "metin": "Event ID: 1047",
+      "tetik": "Event"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "How to enter",
+    "alt": "Enter the code in Online Play"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Only residents of the U.S., Canada and Mexico can qualify for the Winter Cup. Read the full story on our site, Control A Game. Will you race?",
+   "veri": {
+    "cagri": "Will you race?",
+    "alt": "Full story on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Read the full story"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

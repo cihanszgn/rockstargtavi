@@ -1,0 +1,94 @@
+{
+ "id": "gta-6-lucia-manni-perez-travis-scott-klip-2026-12-23",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Lucia serait passée en images réelles. Elle apparaît dans un nouveau clip de Travis Scott.",
+   "veri": {
+    "ust_etiket": "RUMEUR · GTA 6",
+    "baslik": "Rumeur : Lucia en images réelles",
+    "vurgu": [
+     "Lucia"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "NON VÉRIFIÉ",
+    "alt": "D'après un article d'IGN"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Selon IGN, Manni L. Perez reprend son rôle de GTA 6. Le clip se déroule à Vice City, et la robe dorée de Lucia serait aussi de retour.",
+   "veri": {
+    "baslik": "Ce que rapporte IGN",
+    "maddeler": [
+     {
+      "metin": "Manni L. Perez rejoue Lucia",
+      "tetik": "Perez"
+     },
+     {
+      "metin": "Le clip se déroule à Vice City",
+      "tetik": "Vice"
+     },
+     {
+      "metin": "La robe dorée apparaît",
+      "tetik": "dorée"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DANS LE CLIP",
+    "alt": "Les points clés selon IGN"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "D'après le média, la chanson se fait aussi entendre dans la grande mission qui clôt le Chapitre 1 du jeu.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "La chanson passe pendant la mission décisive à la fin du Chapitre 1."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE : IGN",
+    "alt": "Aucune confirmation officielle"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Aimeriez-vous rejouer avec Lucia un jour ?",
+   "veri": {
+    "cagri": "Aimeriez-vous rejouer Lucia ?",
+    "alt": "L'article sur Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Répondez en commentaire"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

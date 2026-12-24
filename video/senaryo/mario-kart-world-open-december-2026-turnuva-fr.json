@@ -1,0 +1,98 @@
+{
+ "id": "mario-kart-world-open-december-2026-turnuva",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "50 points pour les joueurs éligibles des Amériques. Un tournoi Mario Kart World arrive.",
+   "veri": {
+    "ust_etiket": "TOURNOI",
+    "baslik": "Mario Kart World Open : 50 points",
+    "vurgu": [
+     "50 points"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Platinum Points",
+    "alt": "50 points pour les éligibles"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Il ouvre le 26 décembre à 2:00 p.m. et ferme le 27 décembre à 6:00 p.m., heure PT.",
+   "veri": {
+    "etiket": "TOURNOI",
+    "tarih": "26–27 décembre",
+    "not": "2:00 p.m. PT – 6:00 p.m. PT"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Tournoi en ligne",
+    "alt": "Horaires en PT"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Il faut une Nintendo Switch 2, le jeu, un compte Nintendo, internet et un abonnement Nintendo Switch Online. Le code est 1047.",
+   "veri": {
+    "baslik": "Conditions",
+    "maddeler": [
+     {
+      "metin": "Nintendo Switch 2 et le jeu",
+      "tetik": "jeu"
+     },
+     {
+      "metin": "Compte Nintendo et internet",
+      "tetik": "compte"
+     },
+     {
+      "metin": "Abonnement Nintendo Switch Online",
+      "tetik": "abonnement"
+     },
+     {
+      "metin": "Code de l'événement : 1047",
+      "tetik": "code"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Comment entrer",
+    "alt": "Saisissez le code dans Online Play"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Seuls les résidents des États-Unis, du Canada et du Mexique peuvent se qualifier pour la Winter Cup. Tout est sur notre site, Control A Game. Allez-vous participer ?",
+   "veri": {
+    "cagri": "Allez-vous participer ?",
+    "alt": "Tout est sur Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Tout est sur notre site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

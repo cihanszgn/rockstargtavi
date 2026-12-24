@@ -1,0 +1,94 @@
+{
+ "id": "gta-6-lucia-manni-perez-travis-scott-klip-2026-12-23",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Lucia has reportedly gone live-action. She appears in a new Travis Scott video.",
+   "veri": {
+    "ust_etiket": "RUMOR · GTA 6",
+    "baslik": "Rumor: Lucia goes live-action",
+    "vurgu": [
+     "Lucia"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "UNVERIFIED",
+    "alt": "Based on a report by IGN"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "According to IGN, Manni L. Perez is playing her GTA 6 role again. The video takes place in Vice City, and Lucia's golden dress is there too.",
+   "veri": {
+    "baslik": "What IGN reports",
+    "maddeler": [
+     {
+      "metin": "Manni L. Perez plays Lucia again",
+      "tetik": "Perez"
+     },
+     {
+      "metin": "The video is set in Vice City",
+      "tetik": "Vice"
+     },
+     {
+      "metin": "Lucia's golden dress appears",
+      "tetik": "golden"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "IN THE VIDEO",
+    "alt": "Highlights according to IGN"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "The outlet says the song also plays during the big mission that closes Chapter 1 of the game.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "The song plays during the climactic mission at the end of Chapter 1."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE: IGN",
+    "alt": "No official confirmation"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Would you want to play as Lucia again?",
+   "veri": {
+    "cagri": "Would you play as Lucia again?",
+    "alt": "Full story on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Tell us in the comments"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "id": "gta-6-lucia-manni-perez-travis-scott-klip-2026-12-23",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "İddiaya göre Lucia gerçek görüntülerle döndü. Travis Scott'ın yeni klibinde.",
+   "veri": {
+    "ust_etiket": "İDDİA · GTA 6",
+    "baslik": "İddia: Lucia canlı çekim klipte",
+    "vurgu": [
+     "Lucia"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "DOĞRULANMADI",
+    "alt": "IGN'in haberine dayanıyor"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "IGN'e göre Manni L. Perez rolünü yeniden oynuyor. Klip Vice City'de geçiyor ve Lucia'nın altın rengi elbisesi de görünüyor.",
+   "veri": {
+    "baslik": "IGN'in aktardıkları",
+    "maddeler": [
+     {
+      "metin": "Manni L. Perez yine Lucia rolünde",
+      "tetik": "Perez"
+     },
+     {
+      "metin": "Klip Vice City'de geçiyor",
+      "tetik": "Vice"
+     },
+     {
+      "metin": "Altın rengi elbise de klipte",
+      "tetik": "altın"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "KLİPTE NE VAR?",
+    "alt": "IGN'e göre öne çıkanlar"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Yayına göre şarkı, oyunun 1. Bölüm sonundaki görevde de çalıyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "Şarkı, 1. Bölüm'ün sonundaki doruk görevinde çalıyor."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "KAYNAK: IGN",
+    "alt": "Resmî teyit yok"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Lucia'yı yeniden oynamak ister misin?",
+   "veri": {
+    "cagri": "Lucia'yı yine oynamak ister misin?",
+    "alt": "Haberin tamamı Control A Game'de"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Yorumunu yaz"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

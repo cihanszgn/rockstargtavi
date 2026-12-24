@@ -1,0 +1,98 @@
+{
+ "id": "mario-kart-world-open-december-2026-turnuva",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Amerika kıtalarından uygun katılımcıya 50 puan. Mario Kart World turnuvası yaklaşıyor.",
+   "veri": {
+    "ust_etiket": "TURNUVA",
+    "baslik": "Mario Kart World Open: 50 puan",
+    "vurgu": [
+     "50 puan"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Platinum Points",
+    "alt": "Uygun katılımcılara 50 puan"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Yarışlar 26 Aralık 2:00 p.m.'de açılıyor, 27 Aralık 6:00 p.m.'de kapanıyor. Saatler PT.",
+   "veri": {
+    "etiket": "TURNUVA",
+    "tarih": "26–27 Aralık",
+    "not": "2:00 p.m. PT – 6:00 p.m. PT"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Çevrim içi turnuva",
+    "alt": "Saatler PT"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Nintendo Switch 2, oyun, Nintendo hesabı, internet ve Nintendo Switch Online üyeliği gerekiyor. Etkinlik kodu 1047.",
+   "veri": {
+    "baslik": "Katılım şartları",
+    "maddeler": [
+     {
+      "metin": "Nintendo Switch 2 ve oyun",
+      "tetik": "oyun"
+     },
+     {
+      "metin": "Nintendo hesabı ve internet",
+      "tetik": "hesabı"
+     },
+     {
+      "metin": "Nintendo Switch Online üyeliği",
+      "tetik": "üyeliği"
+     },
+     {
+      "metin": "Etkinlik kodu: 1047",
+      "tetik": "kodu"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Nasıl katılınır",
+    "alt": "Online Play'den kodu gir"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Winter Cup elemesi yalnız ABD, Kanada ve Meksika'da yaşayanlara açık. Tamamı sitemizde, Control A Game'de. Yarışacak mısın?",
+   "veri": {
+    "cagri": "Yarışacak mısın?",
+    "alt": "Tamamı Control A Game'de"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Haberin tamamı sitemizde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

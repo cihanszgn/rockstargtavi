@@ -1,0 +1,94 @@
+{
+ "id": "gta-6-lucia-manni-perez-travis-scott-klip-2026-12-23",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Lucia habría saltado a la acción real. Aparece en un nuevo videoclip de Travis Scott.",
+   "veri": {
+    "ust_etiket": "RUMOR · GTA 6",
+    "baslik": "Rumor: Lucia en acción real",
+    "vurgu": [
+     "Lucia"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SIN VERIFICAR",
+    "alt": "Según una noticia de IGN"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Según IGN, Manni L. Perez vuelve a interpretar su papel de GTA 6. El vídeo transcurre en Vice City y también aparece el vestido dorado de Lucia.",
+   "veri": {
+    "baslik": "Lo que cuenta IGN",
+    "maddeler": [
+     {
+      "metin": "Manni L. Perez vuelve como Lucia",
+      "tetik": "Perez"
+     },
+     {
+      "metin": "El vídeo transcurre en Vice City",
+      "tetik": "Vice"
+     },
+     {
+      "metin": "Aparece el vestido dorado",
+      "tetik": "dorado"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "EN EL VIDEOCLIP",
+    "alt": "Lo destacado según IGN"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "El medio señala que la canción también suena en la gran misión que cierra el Capítulo 1 del juego.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "La canción suena en la misión culminante al final del Capítulo 1."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "FUENTE: IGN",
+    "alt": "Sin confirmación oficial"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Te gustaría volver a jugar con Lucia?",
+   "veri": {
+    "cagri": "¿Volverías a jugar con Lucia?",
+    "alt": "Todo en Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Cuéntalo en comentarios"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

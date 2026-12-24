@@ -1,0 +1,98 @@
+{
+ "id": "the-witcher-4-hikaye-kollari-secim-sonuc-2026-12-23",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Rumor: both story arcs complement each other. That is the claim for The Witcher 4.",
+   "veri": {
+    "ust_etiket": "THE WITCHER 4",
+    "baslik": "Rumor: Two linked story arcs",
+    "vurgu": [
+     "linked"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Unconfirmed",
+    "alt": "Source: 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "According to 3DJuegos, the game director says most things will not need a very particular order. This has not been officially confirmed.",
+   "veri": {
+    "baslik": "The reported claim",
+    "maddeler": [
+     {
+      "metin": "Non-linear structure",
+      "tetik": "order"
+     },
+     {
+      "metin": "No official confirmation",
+      "tetik": "confirmed"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Flexible order",
+    "alt": "Attributed to Sebastian Kalemba"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The way you play could reportedly affect your story, sometimes subtly and sometimes in a bigger way.",
+   "veri": {
+    "baslik": "Choice and consequence",
+    "maddeler": [
+     {
+      "metin": "Some effects are subtle",
+      "tetik": "subtly"
+     },
+     {
+      "metin": "Others are bigger",
+      "tetik": "bigger"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Your play style",
+    "alt": "Could shape the story"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which would you explore first, Cintra or Kovir?",
+   "veri": {
+    "cagri": "Cintra or Kovir first?",
+    "alt": "Full story on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Read the full story"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

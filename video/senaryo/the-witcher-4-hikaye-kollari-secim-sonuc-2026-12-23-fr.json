@@ -1,0 +1,98 @@
+{
+ "id": "the-witcher-4-hikaye-kollari-secim-sonuc-2026-12-23",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Rumeur : les deux récits se compléteraient. Cela concerne The Witcher 4.",
+   "veri": {
+    "ust_etiket": "THE WITCHER 4",
+    "baslik": "Rumeur : deux récits liés",
+    "vurgu": [
+     "récits liés"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Non confirmé",
+    "alt": "Source : 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Selon 3DJuegos, le directeur du jeu explique que la plupart des activités n'exigeraient pas un ordre très précis. Rien n'est confirmé officiellement.",
+   "veri": {
+    "baslik": "Ce qui est avancé",
+    "maddeler": [
+     {
+      "metin": "Structure non linéaire",
+      "tetik": "ordre"
+     },
+     {
+      "metin": "Aucune confirmation officielle",
+      "tetik": "confirmé"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Ordre flexible",
+    "alt": "Attribué à Sebastian Kalemba"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Votre façon de jouer pourrait influencer l'histoire, parfois subtilement, parfois de manière plus marquée.",
+   "veri": {
+    "baslik": "Choix et conséquences",
+    "maddeler": [
+     {
+      "metin": "Des effets subtils",
+      "tetik": "subtilement"
+     },
+     {
+      "metin": "D'autres plus marqués",
+      "tetik": "marquée"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Votre style de jeu",
+    "alt": "Il pourrait peser sur le récit"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Vous exploreriez d'abord Cintra ou Kovir ?",
+   "veri": {
+    "cagri": "Cintra ou Kovir en premier ?",
+    "alt": "Tous les détails sur Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "L'article complet"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

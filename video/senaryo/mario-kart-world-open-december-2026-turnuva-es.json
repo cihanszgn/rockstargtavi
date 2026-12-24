@@ -1,0 +1,98 @@
+{
+ "id": "mario-kart-world-open-december-2026-turnuva",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Hay 50 puntos para participantes elegibles de América. Llega un torneo de Mario Kart World.",
+   "veri": {
+    "ust_etiket": "TORNEO",
+    "baslik": "Mario Kart World Open: 50 puntos",
+    "vurgu": [
+     "50 puntos"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Platinum Points",
+    "alt": "50 puntos para elegibles"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Abre el 26 de diciembre a las 2:00 p.m. y cierra el 27 de diciembre a las 6:00 p.m., hora PT.",
+   "veri": {
+    "etiket": "TORNEO",
+    "tarih": "26–27 de diciembre",
+    "not": "2:00 p.m. PT – 6:00 p.m. PT"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Torneo en línea",
+    "alt": "Horarios en PT"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Necesitas una Nintendo Switch 2, el juego, una cuenta Nintendo, internet y una suscripción a Nintendo Switch Online. El código es 1047.",
+   "veri": {
+    "baslik": "Requisitos",
+    "maddeler": [
+     {
+      "metin": "Nintendo Switch 2 y el juego",
+      "tetik": "juego"
+     },
+     {
+      "metin": "Cuenta Nintendo e internet",
+      "tetik": "cuenta"
+     },
+     {
+      "metin": "Suscripción a Nintendo Switch Online",
+      "tetik": "suscripción"
+     },
+     {
+      "metin": "Código del evento: 1047",
+      "tetik": "código"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Cómo entrar",
+    "alt": "Introduce el código en Online Play"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Solo residentes de Estados Unidos, Canadá y México pueden clasificarse para la Winter Cup. Todos los detalles en nuestra web, Control A Game. ¿Vas a competir?",
+   "veri": {
+    "cagri": "¿Vas a competir?",
+    "alt": "Todos los detalles en Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Todos los detalles en la web"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
