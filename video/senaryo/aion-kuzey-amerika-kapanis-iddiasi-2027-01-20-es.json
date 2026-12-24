@@ -1,0 +1,90 @@
+{
+ "id": "aion-kuzey-amerika-kapanis-iddiasi-2027-01-20",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Rumor: Aion cerraría en Norteamérica. No hemos visto una confirmación oficial.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "El posible cierre de Aion",
+    "vurgu": [
+     "cierre"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Aion",
+    "alt": "Rumor en Norteamérica"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Según 3DJuegos, los servidores cerrarían el 20 de enero de 2027.",
+   "veri": {
+    "etiket": "Cierre según el medio",
+    "tarih": "20 de enero",
+    "not": "Sin verificar"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Fecha sin verificar",
+    "alt": "Fuente: 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "El medio también habla de reembolsos para las compras hechas desde el 20 de octubre. Para Europa, donde el juego lo gestiona Gameforge, no se ha anunciado el cierre.",
+   "veri": {
+    "baslik": "Lo que se cuenta",
+    "maddeler": [
+     {
+      "metin": "Reembolso de compras desde el 20 de octubre",
+      "tetik": "reembolsos"
+     },
+     {
+      "metin": "Sin cierre anunciado para Europa",
+      "tetik": "Europa"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Reembolsos y Europa",
+    "alt": "Según 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Llegaste a jugar a Aion?",
+   "veri": {
+    "cagri": "¿Llegaste a jugar a Aion?",
+    "alt": "Todo en Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Detalles en la web"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

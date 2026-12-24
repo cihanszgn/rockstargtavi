@@ -1,0 +1,90 @@
+{
+ "id": "aion-kuzey-amerika-kapanis-iddiasi-2027-01-20",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Rumeur : Aion fermerait en Amérique du Nord. Aucune confirmation officielle consultée.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Aion : fermeture évoquée",
+    "vurgu": [
+     "fermeture"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Aion",
+    "alt": "Rumeur en Amérique du Nord"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Selon 3DJuegos, les serveurs fermeraient le 20 janvier 2027.",
+   "veri": {
+    "etiket": "Fermeture évoquée",
+    "tarih": "20 janvier",
+    "not": "Non vérifié"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Date non vérifiée",
+    "alt": "Source : 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Le média évoque aussi le remboursement des achats effectués depuis le 20 octobre. En Europe, où Gameforge gère le jeu, aucune fermeture n'a été annoncée.",
+   "veri": {
+    "baslik": "Ce qui est rapporté",
+    "maddeler": [
+     {
+      "metin": "Remboursement des achats depuis le 20 octobre",
+      "tetik": "remboursement"
+     },
+     {
+      "metin": "Aucune fermeture annoncée en Europe",
+      "tetik": "Europe"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Achats et Europe",
+    "alt": "D'après 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Avez-vous déjà joué à Aion ?",
+   "veri": {
+    "cagri": "Avez-vous déjà joué à Aion ?",
+    "alt": "Tout sur Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Les détails sur le site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "id": "aion-kuzey-amerika-kapanis-iddiasi-2027-01-20",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "İddiaya göre Aion Kuzey Amerika'da kapanacak. Resmî teyit görmedik.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "Aion için kapanış iddiası",
+    "vurgu": [
+     "kapanış"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Aion",
+    "alt": "Kuzey Amerika iddiası"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "3DJuegos'un aktardığı tarih 20 Ocak 2027.",
+   "veri": {
+    "etiket": "İddia edilen kapanış",
+    "tarih": "20 Ocak",
+    "not": "Doğrulanmadı"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Kapanış iddiası",
+    "alt": "Kaynak: 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Habere göre 20 Ekim'den beri yapılan alışverişler iade edilecek. Avrupa için kapanış duyurulmadı.",
+   "veri": {
+    "baslik": "Aktarılanlar",
+    "maddeler": [
+     {
+      "metin": "20 Ekim'den beri alışverişlere iade",
+      "tetik": "alışverişler"
+     },
+     {
+      "metin": "Avrupa için kapanış duyurusu yok",
+      "tetik": "Avrupa"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "İade ve Avrupa",
+    "alt": "3DJuegos'un aktardığı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sen Aion oynadın mı?",
+   "veri": {
+    "cagri": "Sen Aion oynadın mı?",
+    "alt": "Haberin tamamı Control A Game'de"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Ayrıntılar sitede"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

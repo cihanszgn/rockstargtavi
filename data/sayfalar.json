@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"0d18b2301eed",
+"40a50484e0da",
 "2026-12-24"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"581dc1e452a3",
+"e3de941bddad",
 "2026-12-24"
 ],
 "de/spiele/apex-legends.html": [
@@ -431,6 +431,10 @@
 "e67523390d83",
 "2026-12-24"
 ],
+"de/thema/ncsoft.html": [
+"2ec0f40e5c8e",
+"2026-12-24"
+],
 "de/thema/nightmarestudios.html": [
 "cd7ac908b627",
 "2026-12-04"
@@ -448,7 +452,7 @@
 "2026-12-21"
 ],
 "de/thema/pc.html": [
-"c84b87f8cb49",
+"f0c7ab88cea9",
 "2026-12-24"
 ],
 "de/thema/pcstoretogether.html": [
@@ -528,7 +532,7 @@
 "2026-12-24"
 ],
 "de/thema/tur-haber.html": [
-"79832bb5a8c8",
+"19ea3bfe3b07",
 "2026-12-24"
 ],
 "de/thema/tur-indirim.html": [
@@ -612,7 +616,7 @@
 "2026-12-24"
 ],
 "en/game-news.html": [
-"a290015dae6a",
+"29e13f7dd499",
 "2026-12-24"
 ],
 "en/game/apex-legends.html": [
@@ -896,7 +900,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"9d2f2fdfcc8f",
+"6766ee56b2ac",
 "2026-12-24"
 ],
 "en/languages.html": [
@@ -1027,6 +1031,10 @@
 "7aaf52738ba4",
 "2026-12-24"
 ],
+"en/tag/ncsoft.html": [
+"113464a491fe",
+"2026-12-24"
+],
 "en/tag/nightmarestudios.html": [
 "c0e56e10d365",
 "2026-12-04"
@@ -1044,7 +1052,7 @@
 "2026-12-21"
 ],
 "en/tag/pc.html": [
-"4d9c98b4bcf4",
+"9091a5a17ed2",
 "2026-12-24"
 ],
 "en/tag/pcstoretogether.html": [
@@ -1124,7 +1132,7 @@
 "2026-12-24"
 ],
 "en/tag/tur-haber.html": [
-"b778e6967d4c",
+"6ef9322a29bd",
 "2026-12-24"
 ],
 "en/tag/tur-indirim.html": [
@@ -1272,7 +1280,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"6c64182c4d48",
+"936f562c3a37",
 "2026-12-24"
 ],
 "es/juego/apex-legends.html": [
@@ -1488,7 +1496,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"574f66718992",
+"ddfea61321a3",
 "2026-12-24"
 ],
 "es/ofertas.html": [
@@ -1607,6 +1615,10 @@
 "34f4ff2e4a5d",
 "2026-12-24"
 ],
+"es/tema/ncsoft.html": [
+"8c0bab160708",
+"2026-12-24"
+],
 "es/tema/nightmarestudios.html": [
 "3867751737f8",
 "2026-12-04"
@@ -1624,7 +1636,7 @@
 "2026-12-21"
 ],
 "es/tema/pc.html": [
-"6d53d0afecb6",
+"950822cf88b1",
 "2026-12-24"
 ],
 "es/tema/pcstoretogether.html": [
@@ -1704,7 +1716,7 @@
 "2026-12-24"
 ],
 "es/tema/tur-haber.html": [
-"e7fc40259ae6",
+"289b7f4b3770",
 "2026-12-24"
 ],
 "es/tema/tur-indirim.html": [
@@ -1863,6 +1875,10 @@
 "092e0383cb89",
 "2026-12-24"
 ],
+"etiket/ncsoft.html": [
+"39e13b5c442c",
+"2026-12-24"
+],
 "etiket/nightmarestudios.html": [
 "b1f25e24904e",
 "2026-12-04"
@@ -1880,7 +1896,7 @@
 "2026-12-21"
 ],
 "etiket/pc.html": [
-"99fe6683e277",
+"5d5da87aa9cb",
 "2026-12-24"
 ],
 "etiket/pcstoretogether.html": [
@@ -1960,7 +1976,7 @@
 "2026-12-24"
 ],
 "etiket/tur-haber.html": [
-"009c449a454d",
+"c5cc578e3ca0",
 "2026-12-24"
 ],
 "etiket/tur-indirim.html": [
@@ -2024,7 +2040,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"c932186a0cfe",
+"ebb1a468a1c0",
 "2026-12-24"
 ],
 "fr/calendrier-sorties.html": [
@@ -2112,7 +2128,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"e96b9a72c132",
+"13b8b930f28c",
 "2026-12-24"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2443,6 +2459,10 @@
 "9486414a6ce6",
 "2026-12-24"
 ],
+"fr/sujet/ncsoft.html": [
+"7e76bbe8952b",
+"2026-12-24"
+],
 "fr/sujet/nightmarestudios.html": [
 "e3fd03743dbe",
 "2026-12-04"
@@ -2460,7 +2480,7 @@
 "2026-12-21"
 ],
 "fr/sujet/pc.html": [
-"b2a9025ba169",
+"642d9ccfb151",
 "2026-12-24"
 ],
 "fr/sujet/pcstoretogether.html": [
@@ -2540,7 +2560,7 @@
 "2026-12-24"
 ],
 "fr/sujet/tur-haber.html": [
-"7ea753e770e0",
+"a6daff4a8b3e",
 "2026-12-24"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -2636,7 +2656,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"e2d4d4b39af1",
+"1c22a2ff619b",
 "2026-12-24"
 ],
 "indirimler.html": [
@@ -2656,7 +2676,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"47bf8b0560a6",
+"933a2f67dea4",
 "2026-12-24"
 ],
 "nl/games/apex-legends.html": [
@@ -2944,7 +2964,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"6a0de788b8cb",
+"5cba6bf007ca",
 "2026-12-24"
 ],
 "nl/nieuws.html": [
@@ -3055,6 +3075,10 @@
 "de55121068a5",
 "2026-12-24"
 ],
+"nl/onderwerp/ncsoft.html": [
+"8b1d99a5ec53",
+"2026-12-24"
+],
 "nl/onderwerp/nightmarestudios.html": [
 "eb0b81d7d369",
 "2026-12-04"
@@ -3072,7 +3096,7 @@
 "2026-12-21"
 ],
 "nl/onderwerp/pc.html": [
-"433a6357e881",
+"2bfd5ac8130f",
 "2026-12-24"
 ],
 "nl/onderwerp/pcstoretogether.html": [
@@ -3152,7 +3176,7 @@
 "2026-12-24"
 ],
 "nl/onderwerp/tur-haber.html": [
-"756101bb7b68",
+"799939fc377a",
 "2026-12-24"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -3232,7 +3256,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"5a39741ed5f8",
+"2e771013b630",
 "2026-12-24"
 ],
 "oyun/apex-legends.html": [
@@ -3723,6 +3747,10 @@
 "06dd5e7e6b01",
 "2026-12-24"
 ],
+"zh/huati/ncsoft.html": [
+"59673bbeb043",
+"2026-12-24"
+],
 "zh/huati/nightmarestudios.html": [
 "3652910fdabd",
 "2026-12-04"
@@ -3740,7 +3768,7 @@
 "2026-12-21"
 ],
 "zh/huati/pc.html": [
-"c1b117a88985",
+"603d851bcf72",
 "2026-12-24"
 ],
 "zh/huati/pcstoretogether.html": [
@@ -3820,7 +3848,7 @@
 "2026-12-24"
 ],
 "zh/huati/tur-haber.html": [
-"147c05196949",
+"4ce419016ee4",
 "2026-12-24"
 ],
 "zh/huati/tur-indirim.html": [
@@ -3880,7 +3908,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"6dbed3d713fe",
+"8e418a6db998",
 "2026-12-24"
 ],
 "zh/laiyuan.html": [
@@ -3904,7 +3932,7 @@
 "2026-12-24"
 ],
 "zh/youxi-xinwen.html": [
-"ba83cd26343f",
+"80acfc8007b9",
 "2026-12-24"
 ],
 "zh/youxi/apex-legends.html": [

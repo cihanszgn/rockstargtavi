@@ -1,0 +1,90 @@
+{
+ "id": "aion-kuzey-amerika-kapanis-iddiasi-2027-01-20",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Rumor: Aion is reportedly closing in North America. We have not seen official confirmation.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Aion shutdown claim",
+    "vurgu": [
+     "shutdown"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Aion",
+    "alt": "Claim about North America"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "According to 3DJuegos, the servers would reportedly close on January 20, 2027.",
+   "veri": {
+    "etiket": "Reported shutdown",
+    "tarih": "January 20",
+    "not": "Unverified"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Shutdown claim",
+    "alt": "Source: 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The outlet also reports refunds for purchases made since October 20. No closure has been announced for Europe, where Gameforge runs the game.",
+   "veri": {
+    "baslik": "What is reported",
+    "maddeler": [
+     {
+      "metin": "Refunds for purchases since October 20",
+      "tetik": "refunds"
+     },
+     {
+      "metin": "No closure announced for Europe",
+      "tetik": "Europe"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Refunds and Europe",
+    "alt": "As reported by 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Did you ever play Aion?",
+   "veri": {
+    "cagri": "Did you ever play Aion?",
+    "alt": "Full story on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Details on our site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
