@@ -84,8 +84,8 @@ class AyarTests(Taban):
         self.assertEqual(adlar, {'eleme': [NEON, SOL, NVIDIA_VL, ACIK_VL, SONNET], 'arastirma': [SONNET],
                                  'yazar': [NEON, SOL, SONNET], 'denetci': [OPUS, SOL, NEON]})
         tavan = {(rol, s['ad']): s['gunluk_cagri_tavani'] for rol in adlar for s in c[rol] if s.get('abonelik_onay')}
-        self.assertEqual(tavan, {('denetci', OPUS): 40, ('denetci', SOL): 60, ('denetci', NEON): 60,
-                                 ('yazar', SONNET): 30, ('yazar', SOL): 60, ('yazar', NEON): 60,
+        self.assertEqual(tavan, {('denetci', OPUS): 80, ('denetci', SOL): 60, ('denetci', NEON): 60,
+                                 ('yazar', SONNET): 90, ('yazar', SOL): 60, ('yazar', NEON): 60,
                                  ('eleme', SONNET): 24, ('eleme', SOL): 60, ('eleme', NEON): 60,
                                  ('arastirma', SONNET): 12})
         self.assertNotIn('ultra', json.dumps(c))
@@ -232,11 +232,11 @@ class SaglayiciTests(Taban):
 class SayacTests(Taban):
     def test_legacy_flat_counter_becomes_the_opus_auditor_entry(self):
         gun = datetime.now(timezone.utc).date().isoformat()
-        h.oto.json_yaz(self.sayac, {'gun': gun, 'sayi': 39})
+        h.oto.json_yaz(self.sayac, {'gun': gun, 'sayi': 79})
         self.assertIsNone(self.hat.abonelik_hakki(giris('denetci', OPUS)))
         self.assertIn('tavanı', self.hat.abonelik_hakki(giris('denetci', OPUS)))
         self.assertIsNone(self.hat.abonelik_hakki(giris('yazar', SONNET)))
-        self.assertEqual(h.oku(self.sayac), {'gun': gun, 'sayilar': {f'denetci/{OPUS}': 40, f'yazar/{SONNET}': 1}})
+        self.assertEqual(h.oku(self.sayac), {'gun': gun, 'sayilar': {f'denetci/{OPUS}': 80, f'yazar/{SONNET}': 1}})
 
     def test_roles_have_separate_caps(self):
         for _ in range(12):
@@ -716,7 +716,7 @@ class DuzeltDayaniklilikTests(Taban):
 
     def test_correction_keeps_an_independent_auditor(self):
         gun = datetime.now(timezone.utc).date().isoformat()
-        h.oto.json_yaz(self.sayac, {'gun': gun, 'sayilar': {f'denetci/{OPUS}': 40}})
+        h.oto.json_yaz(self.sayac, {'gun': gun, 'sayilar': {f'denetci/{OPUS}': 80}})
         sonuc = self.isle({'yazar': [self.yazim, RuntimeError('API 529 overloaded'), self.yazim],
                            'denetci': [karar('duzelt', MAKALE, duzeltmeler=DUZELTME), karar('onay', MAKALE)]})
         self.assertTrue(sonuc)

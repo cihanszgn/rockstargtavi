@@ -94,7 +94,7 @@ class AbonelikTests(unittest.TestCase):
         self.assertEqual([s['ad'] for s in config['denetci']], [OPUS, SOL, NEON])
         spec = config['denetci'][0]
         self.assertEqual((spec['tur'], spec['model'], spec['aile']), ('claude', OPUS, 'claude'))
-        self.assertEqual((spec['abonelik_onay'], spec['gunluk_cagri_tavani']), ('Cio 2026-12-22', 40))
+        self.assertEqual((spec['abonelik_onay'], spec['gunluk_cagri_tavani']), ('Cio 2026-12-22', 80))
         self.assertLessEqual(spec['zaman_asimi'], h.ASAMA_EN_FAZLA_SANIYE['denetci'])
         self.assertLessEqual(spec['zaman_asimi'], config['denetim_rezervi'])
         self.assertTrue(config['ucretsiz_zincir'])
@@ -170,11 +170,11 @@ class AbonelikTests(unittest.TestCase):
 
     def test_daily_cap_skips_opus_with_reason_and_uses_sol(self):
         today = datetime.now(timezone.utc).date().isoformat()
-        h.oto.json_yaz(self.sayac, {'gun': today, 'sayi': 40})
+        h.oto.json_yaz(self.sayac, {'gun': today, 'sayi': 80})
         self.assertEqual([x['id'] for x in self.denetle(zarf(KARAR))], ['a'])
         self.assertEqual(self.cagrilar, [SOL])
         self.assertIn('günlük çağrı tavanı', self.hat.sonuc['modeller'][0]['atlandi'])
-        self.assertEqual(h.oku(self.sayac)['sayilar'][f'denetci/{OPUS}'], 40)
+        self.assertEqual(h.oku(self.sayac)['sayilar'][f'denetci/{OPUS}'], 80)
 
     def test_counter_resets_on_new_utc_day(self):
         h.oto.json_yaz(self.sayac, {'gun': '2000-01-01', 'sayi': 40})
@@ -195,13 +195,13 @@ class AbonelikTests(unittest.TestCase):
     def test_parallel_claims_never_exceed_cap(self):
         results = []
         spec = opus()
-        threads = [threading.Thread(target=lambda: results.append(self.hat.abonelik_hakki(spec))) for _ in range(48)]
+        threads = [threading.Thread(target=lambda: results.append(self.hat.abonelik_hakki(spec))) for _ in range(88)]
         for t in threads:
             t.start()
         for t in threads:
             t.join()
-        self.assertEqual((len(results), results.count(None)), (48, 40))
-        self.assertEqual(h.oku(self.sayac)['sayilar'][f'denetci/{OPUS}'], 40)
+        self.assertEqual((len(results), results.count(None)), (88, 80))
+        self.assertEqual(h.oku(self.sayac)['sayilar'][f'denetci/{OPUS}'], 80)
 
     def butceli_denetle(self, butce, claude_suresi, claude, yedek=KARAR):
         """Sahte saat: Claude çağrısı `claude_suresi` sn harcar; kalan model bütçesi `butce` sn ile başlar."""
