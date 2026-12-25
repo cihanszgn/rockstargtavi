@@ -1,0 +1,95 @@
+{
+ "id": "gta-vi-rob-nelson-favori-detay-south-park-2026-12-24",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "NPC'lere köpek dışkısı fırlatmak favori detayı çıktı. GamesRadar+, Rockstar North eş başkanı Rob Nelson'ın röportajını aktardı.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "GTA VI'da Rob Nelson'ın Favori Detayı",
+    "vurgu": [
+     "Rob Nelson'ın",
+     "Favori"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GTA VI İDDİA",
+    "alt": "GamesRadar+ aktarımı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "İddiaya göre Nelson, VGC röportajında bu detayı çıkış öncesi South Park ekibiyle paylaştığını söyledi.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Rob Nelson, VGC'ye konuşurken South Park ekibinin daha önce gösterilmemiş bir detay istediğini aktardı."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "KAYNAK AKTARIMI",
+    "alt": "VGC röportajı"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "South Park bölümünde yer alan bu sahneyi Tish Hicks seslendirdi. Konuda henüz resmî doğrulama yok.",
+   "veri": {
+    "baslik": "ÖNE ÇIKAN AYRINTILAR",
+    "maddeler": [
+     {
+      "metin": "South Park bölümünde kısa görüntü yer aldı",
+      "tetik": "bölümünde"
+     },
+     {
+      "metin": "Detayı GTA 5 oynanış videosu anlatıcısı Tish Hicks seslendirdi",
+      "tetik": "Tish"
+     },
+     {
+      "metin": "Henüz resmî teyit bulunmuyor",
+      "tetik": "resmî"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "SOUTH PARK DETAYI",
+    "alt": "Resmî teyit yok"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. GTA VI'da seni en çok şaşırtan detay hangisi oldu?",
+   "veri": {
+    "cagri": "Tüm detaylar Control A Game'de",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Haberin devamı sitede"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

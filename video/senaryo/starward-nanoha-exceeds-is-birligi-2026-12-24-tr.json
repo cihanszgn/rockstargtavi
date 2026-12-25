@@ -1,0 +1,94 @@
+{
+ "id": "starward-nanoha-exceeds-is-birligi-2026-12-24",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Etkinlikle Nanoha Takamachi ücretsiz açılıyor. Starward'ın Nanoha Exceeds iş birliği Xbox'ta başladı.",
+   "veri": {
+    "ust_etiket": "GÜNCELLEME",
+    "baslik": "Starward'da Nanoha İş Birliği",
+    "vurgu": [
+     "Nanoha"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "STARWARD",
+    "alt": "Xbox iş birliği etkinliği"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Güncelleme dört iş birliği karakteri, Star Crystals ve Recruitment Vouchers gibi giriş ödülleri ile Lancelot ve Pliszka için yeni kostümler getiriyor.",
+   "veri": {
+    "baslik": "Öne Çıkan Yenilikler",
+    "maddeler": [
+     {
+      "metin": "Dört yeni iş birliği karakteri"
+     },
+     {
+      "metin": "Etkinlikle ücretsiz Nanoha Takamachi"
+     },
+     {
+      "metin": "Star Crystals ve Recruitment Vouchers"
+     },
+     {
+      "metin": "Lancelot ve Pliszka için yeni kostümler"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "İÇERİK ÖZETİ",
+    "alt": "Karakterler, ödüller ve kostümler"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Yeni sürüm 24 Aralık'tan itibaren Xbox'ta oynanabiliyor.",
+   "veri": {
+    "etiket": "BAŞLANGIÇ",
+    "tarih": "24 Aralık",
+    "not": "Xbox"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "YAYINDA",
+    "alt": "Xbox Wire resmî duyurusu"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. İlk hangi karakteri denersin?",
+   "veri": {
+    "cagri": "Detaylar Control A Game'de",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Tüm detaylar sitemizde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

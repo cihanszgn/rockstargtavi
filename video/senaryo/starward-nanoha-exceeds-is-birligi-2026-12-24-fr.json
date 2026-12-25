@@ -1,0 +1,94 @@
+{
+ "id": "starward-nanoha-exceeds-is-birligi-2026-12-24",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Débloquez Nanoha Takamachi gratuitement dans le nouvel événement. La collaboration Starward et Nanoha Exceeds est disponible sur Xbox.",
+   "veri": {
+    "ust_etiket": "MISE À JOUR",
+    "baslik": "Starward x Nanoha Exceeds",
+    "vurgu": [
+     "Nanoha"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "STARWARD",
+    "alt": "Collaboration sur Xbox"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "La mise à jour ajoute quatre combattantes invitées : Shiina Kuze, Towa Yorumi, Nanoha Takamachi et Fate Testarossa Harlaown, ainsi que des Star Crystals, des Recruitment Vouchers et des tenues pour Lancelot et Pliszka.",
+   "veri": {
+    "baslik": "Contenu Clé",
+    "maddeler": [
+     {
+      "metin": "Quatre nouveaux personnages invités"
+     },
+     {
+      "metin": "Nanoha Takamachi gratuite en événement"
+     },
+     {
+      "metin": "Star Crystals et Recruitment Vouchers"
+     },
+     {
+      "metin": "Nouvelles tenues pour Lancelot et Pliszka"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "À RETENIR",
+    "alt": "Combattantes, bonus et tenues"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "L'événement a débuté sur Xbox le 24 décembre avec de nouveaux styles de combat.",
+   "veri": {
+    "etiket": "DISPONIBLE",
+    "tarih": "24 décembre",
+    "not": "Xbox"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "EN LIGNE",
+    "alt": "Annonce officielle Xbox Wire"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Quel personnage allez-vous essayer en premier ?",
+   "veri": {
+    "cagri": "Détails sur Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Tout lire sur notre site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

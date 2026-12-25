@@ -1,0 +1,95 @@
+{
+ "id": "gta-vi-rob-nelson-favori-detay-south-park-2026-12-24",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Lanzar excremento a los NPC es su detalle favorito. GamesRadar+ recoge que Rob Nelson, codirector de Rockstar North, lo contó a VGC.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "GTA VI: El detalle favorito de Rob Nelson",
+    "vurgu": [
+     "detalle",
+     "favorito"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "RUMOR GTA VI",
+    "alt": "Según GamesRadar+"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Según el medio, el equipo de South Park pidió algo nunca visto antes del lanzamiento, y Nelson propuso esta mecánica en lugar de robar un avión.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Nelson relató que entregó ese detalle al equipo de South Park cuando pidieron algo inédito."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "FUENTE CITADA",
+    "alt": "Entrevista con VGC"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "En el episodio, Tish Hicks explicó cómo funciona esta interacción, aunque todavía no cuenta con confirmación oficial.",
+   "veri": {
+    "baslik": "DETALLES CLAVE",
+    "maddeler": [
+     {
+      "metin": "Un breve clip apareció en un episodio de South Park",
+      "tetik": "episodio"
+     },
+     {
+      "metin": "Tish Hicks, narradora del vídeo de GTA 5, dio voz al personaje",
+      "tetik": "Tish"
+     },
+     {
+      "metin": "Sin confirmación oficial directa por ahora",
+      "tetik": "oficial"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "CAMEO EN SOUTH PARK",
+    "alt": "Sin confirmación oficial"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Cuál es el detalle pequeño que más te sorprendió en GTA VI?",
+   "veri": {
+    "cagri": "Todos los detalles en Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Lee la nota en nuestra web"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

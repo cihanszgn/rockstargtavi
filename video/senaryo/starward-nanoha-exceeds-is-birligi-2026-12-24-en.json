@@ -1,0 +1,94 @@
+{
+ "id": "starward-nanoha-exceeds-is-birligi-2026-12-24",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "You can unlock Nanoha Takamachi for free right now. The Starward and Nanoha Exceeds collaboration is live on Xbox.",
+   "veri": {
+    "ust_etiket": "UPDATE",
+    "baslik": "Starward Nanoha Collaboration",
+    "vurgu": [
+     "Nanoha"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "STARWARD",
+    "alt": "Xbox crossover event"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The update adds four crossover characters, including Shiina Kuze, Towa Yorumi, Nanoha Takamachi, and Fate Testarossa Harlaown, plus login rewards like Star Crystals, Recruitment Vouchers, and new outfits for Lancelot and Pliszka.",
+   "veri": {
+    "baslik": "What Is New",
+    "maddeler": [
+     {
+      "metin": "Four new collaboration characters"
+     },
+     {
+      "metin": "Free Nanoha Takamachi via event"
+     },
+     {
+      "metin": "Star Crystals and Recruitment Vouchers"
+     },
+     {
+      "metin": "New outfits for Lancelot and Pliszka"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "HIGHLIGHTS",
+    "alt": "Fighters, rewards and outfits"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Everything went live on Xbox on December 24, bringing new combat styles.",
+   "veri": {
+    "etiket": "LIVE NOW",
+    "tarih": "December 24",
+    "not": "Xbox"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "AVAILABLE",
+    "alt": "Official Xbox Wire update"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which crossover character will you play first?",
+   "veri": {
+    "cagri": "Full Story on Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Full details on our site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

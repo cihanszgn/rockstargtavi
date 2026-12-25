@@ -1,0 +1,95 @@
+{
+ "id": "gta-vi-rob-nelson-favori-detay-south-park-2026-12-24",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Throwing dog poop at NPCs is his favorite detail. GamesRadar+ reports that Rockstar North co-studio head Rob Nelson shared this with VGC.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "GTA VI: Rob Nelson's Favorite Tiny Detail",
+    "vurgu": [
+     "Rob Nelson's",
+     "Favorite"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GTA VI RUMOR",
+    "alt": "Reported by GamesRadar+"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "According to the report, the South Park team asked for an unseen feature before launch, and Nelson pitched this unexpected mechanic instead of stealing a jumbo jet.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Nelson recalled giving the detail to the South Park team when they asked for something unseen."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE REPORT",
+    "alt": "VGC interview"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "In the episode, Tish Hicks voiced the character explaining the mechanic, though there is no official confirmation.",
+   "veri": {
+    "baslik": "KEY DETAILS",
+    "maddeler": [
+     {
+      "metin": "Short footage aired in a South Park episode",
+      "tetik": "episode"
+     },
+     {
+      "metin": "Voiced by Tish Hicks, narrator of GTA 5's gameplay video",
+      "tetik": "Tish"
+     },
+     {
+      "metin": "No official confirmation from Rockstar",
+      "tetik": "official"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "SOUTH PARK CAMEO",
+    "alt": "Unverified report"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. What is your favorite small detail in GTA VI so far?",
+   "veri": {
+    "cagri": "Full story on Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Read more on our site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

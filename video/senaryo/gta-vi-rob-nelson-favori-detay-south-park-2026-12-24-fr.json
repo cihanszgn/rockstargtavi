@@ -1,0 +1,95 @@
+{
+ "id": "gta-vi-rob-nelson-favori-detay-south-park-2026-12-24",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Lancer des crottes sur les PNJ est son détail favori. Selon GamesRadar+, Rob Nelson de Rockstar North l'a confié à VGC.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "GTA VI : le détail favori de Rob Nelson",
+    "vurgu": [
+     "détail",
+     "favori"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "RUMEUR GTA VI",
+    "alt": "Selon GamesRadar+"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "D'après l'article, l'équipe de South Park cherchait un élément jamais montré avant la sortie, et Nelson a proposé cette mécanique insolite plutôt qu'un avion.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Nelson a raconté avoir partagé ce détail avec l'équipe de South Park qui voulait de l'inédit."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE CITÉE",
+    "alt": "Entretien avec VGC"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Dans cet épisode, Tish Hicks décrit cette interaction, mais l'information reste sans confirmation officielle.",
+   "veri": {
+    "baslik": "POINTS CLÉS",
+    "maddeler": [
+     {
+      "metin": "Un court extrait a paru dans un épisode de South Park",
+      "tetik": "épisode"
+     },
+     {
+      "metin": "Tish Hicks, voix du gameplay officiel de GTA 5, double le rôle",
+      "tetik": "Tish"
+     },
+     {
+      "metin": "Aucune confirmation officielle directe à ce stade",
+      "tetik": "officielle"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "CAMÉO SOUTH PARK",
+    "alt": "Sans confirmation officielle"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Quel est le petit détail qui t'a le plus surpris dans GTA VI ?",
+   "veri": {
+    "cagri": "Tout est sur Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Lire l'article complet"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
