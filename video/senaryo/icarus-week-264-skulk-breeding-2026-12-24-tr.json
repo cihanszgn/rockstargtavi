@@ -1,0 +1,100 @@
+{
+ "id": "icarus-week-264-skulk-breeding-2026-12-24",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Artık üssünde kendi Skulk soyunu yetiştirebilirsin. Icarus'un Week 264 güncellemesi Steam'de yayına girdi.",
+   "veri": {
+    "ust_etiket": "WEEK 264 GÜNCELLEMESİ",
+    "baslik": "Icarus'ta Skulk Yetiştirme Açıldı",
+    "vurgu": [
+     "Skulk",
+     "Yetiştirme"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "ICARUS WEEK 264",
+    "alt": "24 Aralık'ta Steam'de yayında"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Ranching Station'da Skulk Serum üretip yetişkin Skulk'ları eşleştirerek yavru elde ediyorsun. Phenotyper ile yeni Fenotipler keşfediliyor ve tatil boyunca Double Experience Event sürüyor.",
+   "veri": {
+    "baslik": "BU HAFTA NELER GELDİ",
+    "maddeler": [
+     {
+      "metin": "Ranching Station'da Skulk Serum üretimi"
+     },
+     {
+      "metin": "Phenotyper ile yeni Fenotip çeşitleri"
+     },
+     {
+      "metin": "Tatil boyunca aktif Double Experience Event"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "HAYVANCILIK YENİLİĞİ",
+    "alt": "Yeni nesil Skulk ve genetik"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Gelecek hafta ise yalnızca gezegende üretilen Planetary Backpacks geliyor. Steam'deki Core Edition Bundle indirimi de devam ediyor.",
+   "veri": {
+    "baslik": "STEAM VE HAFTA 264",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [
+     {
+      "deger": "264",
+      "etiket": "Hafta"
+     }
+    ],
+    "not": "Gelecek hafta: Planetary Backpacks"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GELECEK HAFTA",
+    "alt": "Gezegende üretilen sırt çantaları"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Üssünde ilk olarak Skulk mı yetiştireceksin?",
+   "veri": {
+    "cagri": "TÜM DETAYLAR CONTROL A GAME'DE",
+    "alt": "Skulk yetiştirme rehberi ve notlar"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

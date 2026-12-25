@@ -1,0 +1,100 @@
+{
+ "id": "icarus-week-264-skulk-breeding-2026-12-24",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "You can now breed your own Skulk bloodlines in base. Icarus launched its Week 264 update on Steam on December 24.",
+   "veri": {
+    "ust_etiket": "WEEK 264 UPDATE",
+    "baslik": "Icarus Adds Skulk Breeding",
+    "vurgu": [
+     "Skulk",
+     "Breeding"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "ICARUS WEEK 264",
+    "alt": "Out on Steam December 24"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Craft Skulk Serum at the Ranching Station, pair two healthy adult Skulks, and raise juvenile creatures. Use Phenotypers to discover genetic variations while the Double Experience Event stays active all holiday.",
+   "veri": {
+    "baslik": "NEW IN WEEK 264",
+    "maddeler": [
+     {
+      "metin": "Craft Skulk Serum at Ranching Station"
+     },
+     {
+      "metin": "Explore new Phenotypes with Phenotypers"
+     },
+     {
+      "metin": "Double Experience Event active for holidays"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ANIMAL HUSBANDRY",
+    "alt": "Juvenile Skulks and bloodlines"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Next week adds Planetary Backpacks crafted strictly on planet, and core expansions are on sale in the Core Edition Bundle.",
+   "veri": {
+    "baslik": "STEAM & WEEK 264",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [
+     {
+      "deger": "264",
+      "etiket": "Week"
+     }
+    ],
+    "not": "Next week: Planetary Backpacks"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "NEXT WEEK PREVIEW",
+    "alt": "On-planet backpack crafting"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Will you start breeding Skulks or wait for Planetary Backpacks?",
+   "veri": {
+    "cagri": "FULL STORY ON CONTROL A GAME",
+    "alt": "Week 264 patch details and more"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

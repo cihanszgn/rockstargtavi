@@ -1,0 +1,100 @@
+{
+ "id": "icarus-week-264-skulk-breeding-2026-12-24",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Vous pouvez désormais élever vos propres lignées de Skulks. Icarus a lancé sa mise à jour Week 264 sur Steam le 24 décembre.",
+   "veri": {
+    "ust_etiket": "MISE À JOUR WEEK 264",
+    "baslik": "Icarus ajoute l'élevage de Skulks",
+    "vurgu": [
+     "Skulks",
+     "élevage"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "ICARUS WEEK 264",
+    "alt": "Sur Steam le 24 décembre"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Fabriquez du Skulk Serum à la Ranching Station et accouplez deux adultes sains pour obtenir des juvéniles. Explorez les nouveaux Phénotypes avec les Phenotypers pendant le Double Experience Event actif.",
+   "veri": {
+    "baslik": "NOUVEAUTÉS WEEK 264",
+    "maddeler": [
+     {
+      "metin": "Skulk Serum à la Ranching Station"
+     },
+     {
+      "metin": "Nouveaux Phénotypes via Phenotypers"
+     },
+     {
+      "metin": "Double Experience Event toujours actif"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ÉLEVAGE ET GÉNÉTIQUE",
+    "alt": "Juvéniles et lignées Skulk"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "La semaine prochaine apportera les Planetary Backpacks fabriqués uniquement sur planète, et le Core Edition Bundle reste en promotion sur Steam.",
+   "veri": {
+    "baslik": "STEAM — WEEK 264",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [
+     {
+      "deger": "264",
+      "etiket": "Semaine"
+     }
+    ],
+    "not": "Semaine prochaine : Planetary Backpacks"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SEMAINE PROCHAINE",
+    "alt": "Sacs fabriqués sur la planète"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Allez-vous élever des Skulks ou attendre les nouveaux sacs à dos ?",
+   "veri": {
+    "cagri": "TOUT EST SUR CONTROL A GAME",
+    "alt": "Détails complets de Week 264"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
