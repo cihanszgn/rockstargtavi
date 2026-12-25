@@ -1,0 +1,88 @@
+{
+ "id": "crimson-desert-switch-2-plan-dlc-desert-mmo-2026-12-24",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Habría una versión para Switch 2 en preparación.",
+   "veri": {
+    "ust_etiket": "Rumor",
+    "baslik": "Crimson Desert: rumor de Switch 2",
+    "vurgu": [
+     "Switch 2"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Sin confirmación oficial",
+    "alt": "Primera mitad del próximo año"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Eurogamer también atribuye planes de más DLC para Crimson Desert a Heo Jin-young, CEO de Pearl Abyss.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Eurogamer",
+    "alinti": "También habría más DLC en preparación."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Más contenido",
+    "alt": "Sin calendario detallado"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Otro MMO de Desert utilizaría Blackspace Engine. Ese proyecto todavía no tendría nombre, fecha de lanzamiento ni tráiler.",
+   "veri": {
+    "baslik": "Otro MMO",
+    "maddeler": [
+     {
+      "metin": "Utilizaría Blackspace Engine"
+     },
+     {
+      "metin": "Sin nombre, fecha ni tráiler"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Proyecto separado",
+    "alt": "Información sin verificar"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Prefieres una nueva versión o más DLC?",
+   "veri": {
+    "cagri": "¿Nueva versión o más DLC?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Comparte tu preferencia"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

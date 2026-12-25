@@ -1,0 +1,88 @@
+{
+ "id": "crimson-desert-switch-2-plan-dlc-desert-mmo-2026-12-24",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Une version Switch 2 serait prévue.",
+   "veri": {
+    "ust_etiket": "Rumeur",
+    "baslik": "Crimson Desert : rumeur Switch 2",
+    "vurgu": [
+     "Switch 2"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Aucune confirmation",
+    "alt": "Premier semestre de l'an prochain"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Eurogamer attribue aussi des projets de DLC supplémentaires pour Crimson Desert à Heo Jin-young, CEO de Pearl Abyss.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Eurogamer",
+    "alinti": "Des DLC supplémentaires seraient également prévus."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Contenu supplémentaire",
+    "alt": "Sans calendrier détaillé"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Un autre MMO de Desert utiliserait Blackspace Engine. Ce projet distinct n'aurait encore ni nom, ni date de sortie, ni bande-annonce.",
+   "veri": {
+    "baslik": "Un autre MMO",
+    "maddeler": [
+     {
+      "metin": "Utiliserait Blackspace Engine"
+     },
+     {
+      "metin": "Sans nom, date ni bande-annonce"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Projet distinct",
+    "alt": "Informations non vérifiées"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Préférez-vous une nouvelle version ou davantage de DLC ?",
+   "veri": {
+    "cagri": "Nouvelle version ou davantage de DLC ?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Partagez votre préférence"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

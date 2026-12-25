@@ -1,0 +1,88 @@
+{
+ "id": "deathloop-epic-games-store-ucretsiz-2026-12-25",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Oyunu ücretsiz edinebilirsin.",
+   "veri": {
+    "ust_etiket": "Epic Games Store",
+    "baslik": "DEATHLOOP ücretsiz",
+    "vurgu": [
+     "ücretsiz"
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DEATHLOOP",
+    "alt": "Ücretsiz edinme fırsatı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "DEATHLOOP, Epic Games Store'da yüzde 100 indirimde. Kampanya TR bölgesi için geçerli.",
+   "veri": {
+    "baslik": "Kampanya koşulları",
+    "maddeler": [
+     {
+      "metin": "Yüzde 100 indirim"
+     },
+     {
+      "metin": "TR bölgesi"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Epic Games Store",
+    "alt": "TR bölgesinde geçerli"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Ücretsiz edinme fırsatı 26 Aralık'ta saat 16:00 UTC'de bitiyor. İşlemini bu saatten önce tamamlamalısın.",
+   "veri": {
+    "etiket": "Son gün",
+    "tarih": "26 Aralık",
+    "not": "16:00 UTC"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Son saat",
+    "alt": "16:00 UTC"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sen de edinecek misin?",
+   "veri": {
+    "cagri": "Sen de edinecek misin?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Tamamı sitemizde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "id": "deathloop-epic-games-store-ucretsiz-2026-12-25",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Vous pouvez obtenir le jeu gratuitement.",
+   "veri": {
+    "ust_etiket": "Epic Games Store",
+    "baslik": "DEATHLOOP gratuit",
+    "vurgu": [
+     "gratuit"
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DEATHLOOP",
+    "alt": "Offre limitée"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "DEATHLOOP bénéficie d'une remise de 100% sur Epic Games Store. Cette promotion concerne la région TR et a commencé le 25 décembre.",
+   "veri": {
+    "baslik": "La promotion",
+    "maddeler": [
+     {
+      "metin": "Remise de 100%"
+     },
+     {
+      "metin": "Disponible en région TR"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Epic Games Store",
+    "alt": "Région TR"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Elle se termine le 26 décembre à 16:00 UTC. Terminez l'opération dans la boutique avant cette heure pour profiter de l'offre.",
+   "veri": {
+    "etiket": "Fin de l'offre",
+    "tarih": "26 décembre",
+    "not": "16:00 UTC"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Heure limite",
+    "alt": "16:00 UTC"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Allez-vous en profiter?",
+   "veri": {
+    "cagri": "Allez-vous en profiter?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Tous les détails sur notre site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

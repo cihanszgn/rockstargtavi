@@ -1,0 +1,88 @@
+{
+ "id": "deathloop-epic-games-store-ucretsiz-2026-12-25",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "You can get the game free.",
+   "veri": {
+    "ust_etiket": "Epic Games Store",
+    "baslik": "DEATHLOOP is free",
+    "vurgu": [
+     "free"
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DEATHLOOP",
+    "alt": "Limited free offer"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "DEATHLOOP has a 100% discount on Epic Games Store. The offer applies to the TR region and started on December 25.",
+   "veri": {
+    "baslik": "Offer details",
+    "maddeler": [
+     {
+      "metin": "100% discount"
+     },
+     {
+      "metin": "Available in TR"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Epic Games Store",
+    "alt": "TR region"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "The deadline is December 26 at 16:00 UTC. Complete the store transaction before that time to use this promotion.",
+   "veri": {
+    "etiket": "Offer ends",
+    "tarih": "December 26",
+    "not": "16:00 UTC"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Deadline",
+    "alt": "16:00 UTC"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Will you get it?",
+   "veri": {
+    "cagri": "Will you get it?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Read the full story"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

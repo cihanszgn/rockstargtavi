@@ -1,0 +1,88 @@
+{
+ "id": "crimson-desert-switch-2-plan-dlc-desert-mmo-2026-12-24",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Switch 2 sürümünün planlandığı iddia ediliyor.",
+   "veri": {
+    "ust_etiket": "İddia",
+    "baslik": "Crimson Desert: Switch 2 iddiası",
+    "vurgu": [
+     "Switch 2"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Resmî teyit yok",
+    "alt": "Gelecek yılın ilk yarısı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Eurogamer, Pearl Abyss'in CEO'su Heo Jin-young'a atıfla Crimson Desert için ek DLC hazırlığını da aktarıyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Eurogamer",
+    "alinti": "Ek DLC hazırlığı da aktarılıyor."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Ek içerik planı",
+    "alt": "Takvim açıklanmıyor"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Başka bir Desert MMO'su iddiası da var; henüz adı ve çıkış tarihi bulunmuyor.",
+   "veri": {
+    "baslik": "Yeni MMO iddiası",
+    "maddeler": [
+     {
+      "metin": "Henüz adı yok"
+     },
+     {
+      "metin": "Çıkış tarihi yok"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Ayrı proje",
+    "alt": "Fragman da bulunmuyor"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Yeni sürümü mü, ek içeriği mi beklersin?",
+   "veri": {
+    "cagri": "Yeni sürüm mü, ek içerik mi?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Tercihini yorumda paylaş"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
