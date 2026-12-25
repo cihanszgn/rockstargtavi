@@ -1,0 +1,92 @@
+{
+ "id": "path-of-exile-2-ucretsiz-conquerors-of-wraeclast-mystery-box-2026-12-24",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Una caja misteriosa gratis te espera hoy. Grinding Gear Games celebra las fiestas con un regalo en Path of Exile 2.",
+   "veri": {
+    "ust_etiket": "REGALO GRATIS",
+    "baslik": "Path of Exile 2: Mystery Box gratis",
+    "vurgu": [
+     "Mystery Box",
+     "gratis"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "REGALO FESTIVO",
+    "alt": "Conquerors of Wraeclast Mystery Box"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Solo abre la tienda dentro del cliente del juego, no en la web. Tarda unos 30 minutos en llegar. Si ya tienes todo, recibes dos cajas Midnight Pact en su lugar.",
+   "veri": {
+    "baslik": "CÓMO CANJEARLA",
+    "maddeler": [
+     {
+      "metin": "Abre la tienda desde el cliente del juego"
+     },
+     {
+      "metin": "Cuenta creada antes del 24 de diciembre, una por cuenta"
+     },
+     {
+      "metin": "Si ya tienes todo, dos cajas Midnight Pact"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "REQUISITOS",
+    "alt": "Llega al Microtransaction Stash"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Tienes hasta el 8 de enero a las 2AM PST para reclamarla.",
+   "veri": {
+    "etiket": "DISPONIBLE HASTA",
+    "tarih": "8 de enero",
+    "not": "Termina a las 2AM PST"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "TIEMPO LIMITADO",
+    "alt": "En Path of Exile 1, más adelante"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Vas a reclamar la tuya?",
+   "veri": {
+    "cagri": "¿Vas a reclamar tu caja gratis?",
+    "alt": "Más detalles en Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias y guías de videojuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

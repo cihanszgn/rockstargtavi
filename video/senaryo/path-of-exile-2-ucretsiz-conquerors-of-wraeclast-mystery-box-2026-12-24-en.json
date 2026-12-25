@@ -1,0 +1,92 @@
+{
+ "id": "path-of-exile-2-ucretsiz-conquerors-of-wraeclast-mystery-box-2026-12-24",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "A free mystery box is waiting for you. Grinding Gear Games has a holiday gift for Path of Exile 2 players.",
+   "veri": {
+    "ust_etiket": "FREE GIFT",
+    "baslik": "Path of Exile 2: Free Mystery Box",
+    "vurgu": [
+     "Free",
+     "Mystery Box"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "HOLIDAY GIVEAWAY",
+    "alt": "Conquerors of Wraeclast Mystery Box"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Just open the in-game shop inside the game client, not the website. It takes around 30 minutes to arrive in your Microtransaction Stash. Already own everything? You get two Midnight Pact boxes instead.",
+   "veri": {
+    "baslik": "HOW TO REDEEM",
+    "maddeler": [
+     {
+      "metin": "Open the in-game shop inside the game client"
+     },
+     {
+      "metin": "Account created before December 24, one per account"
+     },
+     {
+      "metin": "Own all items? Get two Midnight Pact boxes"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ELIGIBILITY",
+    "alt": "Arrives in around 30 minutes"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Claim your free box before January 8 at 2AM PST.",
+   "veri": {
+    "etiket": "AVAILABLE UNTIL",
+    "tarih": "January 8",
+    "not": "Ends at 2AM PST"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "LIMITED TIME",
+    "alt": "Also opens in Path of Exile 1 later"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Will you claim yours today?",
+   "veri": {
+    "cagri": "Claiming your free box today?",
+    "alt": "Full details on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Daily gaming news and updates"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "id": "fortnite-ftc-iade-48-milyon-dolar-2026-12-24",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Fortnite players are reportedly getting new refunds. The claim is unverified.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Rumor: New Fortnite refunds",
+    "vurgu": [
+     "refunds"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Unverified",
+    "alt": "Source: PC Gamer"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "According to PC Gamer, the FTC sent more than $48 million in this round, tied to its settlement with Epic Games.",
+   "veri": {
+    "baslik": "The claim",
+    "maddeler": [
+     {
+      "metin": "More than $48 million"
+     },
+     {
+      "metin": "669,977 payments"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "New round",
+    "alt": "Reported by PC Gamer"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The outlet says refunds are only for players in the US. The deadline was July 9, 2025, and new claims are not accepted.",
+   "veri": {
+    "baslik": "Conditions",
+    "maddeler": [
+     {
+      "metin": "US players only"
+     },
+     {
+      "metin": "Deadline: July 9, 2025"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Claims closed",
+    "alt": "No new claims accepted"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Should in-game purchases need extra confirmation?",
+   "veri": {
+    "cagri": "Extra confirmation: yes or no?",
+    "alt": "Tell us in the comments"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Full story on our site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

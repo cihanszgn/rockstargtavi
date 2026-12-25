@@ -1,0 +1,94 @@
+{
+ "id": "fortnite-ftc-iade-48-milyon-dolar-2026-12-24",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Habría nuevos reembolsos en Fortnite. La información no está verificada.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Rumor: más reembolsos en Fortnite",
+    "vurgu": [
+     "reembolsos"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Sin verificar",
+    "alt": "Fuente: PC Gamer"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Según PC Gamer, la FTC envió más de 48 millones de dólares en esta ronda, ligada a su acuerdo con Epic Games.",
+   "veri": {
+    "baslik": "Lo que se dice",
+    "maddeler": [
+     {
+      "metin": "Más de 48 millones de dólares"
+     },
+     {
+      "metin": "669.977 pagos"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Nueva ronda",
+    "alt": "Según PC Gamer"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "El medio señala que solo cobran jugadores de Estados Unidos. El plazo terminó el 9 de julio de 2025 y no se admiten solicitudes nuevas.",
+   "veri": {
+    "baslik": "Condiciones",
+    "maddeler": [
+     {
+      "metin": "Solo en Estados Unidos"
+     },
+     {
+      "metin": "Plazo: 9 de julio de 2025"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Plazo cerrado",
+    "alt": "Sin solicitudes nuevas"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Las compras dentro del juego deberían pedir confirmación extra?",
+   "veri": {
+    "cagri": "¿Confirmación extra: sí o no?",
+    "alt": "Responde en los comentarios"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "La noticia completa en la web"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

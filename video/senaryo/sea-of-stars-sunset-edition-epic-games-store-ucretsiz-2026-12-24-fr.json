@@ -1,0 +1,91 @@
+{
+ "id": "sea-of-stars-sunset-edition-epic-games-store-ucretsiz-2026-12-24",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Vous pouvez le récupérer gratuitement pendant 24 heures. Sea of Stars: Sunset Edition profite de 100 % de réduction sur l'Epic Games Store.",
+   "veri": {
+    "ust_etiket": "JEU GRATUIT",
+    "baslik": "Sea of Stars: Sunset Edition Gratuit",
+    "vurgu": [
+     "Gratuit"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "EPIC GAMES STORE",
+    "alt": "100 % de réduction en cours"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "L'offre officielle a débuté le 24 décembre 2026 à 16:00 UTC. Les utilisateurs de la région TR peuvent ajouter le jeu sans frais depuis la boutique.",
+   "veri": {
+    "baslik": "DÉTAILS DE L'OFFRE",
+    "maddeler": [
+     {
+      "metin": "100 % de réduction sur Epic Games Store"
+     },
+     {
+      "metin": "Valable pour la région TR"
+     },
+     {
+      "metin": "Fenêtre limitée de 24 heures"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "CONDITIONS",
+    "alt": "Offre gratuite de 24 heures"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "La promotion se termine le 25 décembre 2026 à 16:00 UTC, pensez donc à valider la récupération avant cette échéance.",
+   "veri": {
+    "etiket": "DATE LIMITE",
+    "tarih": "25 décembre",
+    "not": "2026, 16:00 UTC"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "FIN DE L'OFFRE",
+    "alt": "25 décembre à 16:00 UTC"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Vas-tu le récupérer aujourd'hui ?",
+   "veri": {
+    "cagri": "Tous les détails sur Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actualités jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

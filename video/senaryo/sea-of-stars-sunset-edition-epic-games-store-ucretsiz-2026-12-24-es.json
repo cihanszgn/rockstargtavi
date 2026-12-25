@@ -1,0 +1,91 @@
+{
+ "id": "sea-of-stars-sunset-edition-epic-games-store-ucretsiz-2026-12-24",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Puedes reclamarlo gratis durante 24 horas. Sea of Stars: Sunset Edition tiene un 100 % de descuento en la Epic Games Store.",
+   "veri": {
+    "ust_etiket": "JUEGO GRATIS",
+    "baslik": "Sea of Stars: Sunset Edition Gratis",
+    "vurgu": [
+     "Gratis"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "EPIC GAMES STORE",
+    "alt": "100 % de descuento activo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "La oferta oficial comenzó el 24 de diciembre de 2026 a las 16:00 UTC. Los usuarios de la región TR pueden conseguir el título sin coste alguno.",
+   "veri": {
+    "baslik": "DETALLES DE LA OFERTA",
+    "maddeler": [
+     {
+      "metin": "100 % de descuento en Epic Games Store"
+     },
+     {
+      "metin": "Válido para la región TR"
+     },
+     {
+      "metin": "Duración exacta de 24 horas"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "CONDICIONES",
+    "alt": "Promoción gratuita de 24 horas"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "La promoción finaliza el 25 de diciembre de 2026 a las 16:00 UTC, así que deberás reclamarlo antes de esa hora.",
+   "veri": {
+    "etiket": "FECHA LÍMITE",
+    "tarih": "25 de diciembre",
+    "not": "2026, 16:00 UTC"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "CIERRE DE OFERTA",
+    "alt": "25 de diciembre, 16:00 UTC"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Lo vas a reclamar hoy?",
+   "veri": {
+    "cagri": "Más detalles en Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias de videojuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

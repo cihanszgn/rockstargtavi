@@ -1,0 +1,92 @@
+{
+ "id": "path-of-exile-2-ucretsiz-conquerors-of-wraeclast-mystery-box-2026-12-24",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Ücretsiz bir gizemli kutu seni bekliyor. Grinding Gear Games, Path of Exile 2 oyuncularına hediye dağıtıyor.",
+   "veri": {
+    "ust_etiket": "ÜCRETSİZ HEDİYE",
+    "baslik": "Path of Exile 2: Ücretsiz Mystery Box",
+    "vurgu": [
+     "Ücretsiz",
+     "Mystery Box"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "TATİL HEDİYESİ",
+    "alt": "Conquerors of Wraeclast Mystery Box"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Oyun istemcisinden mağazayı açman yeterli. Kutu yaklaşık 30 dakikada gelir. Tüm eşyalara sahipsen iki Midnight Pact kutusu veriliyor.",
+   "veri": {
+    "baslik": "NASIL ALINIR?",
+    "maddeler": [
+     {
+      "metin": "Oyun istemcisinden mağazayı aç, web sitesi geçersiz"
+     },
+     {
+      "metin": "Hesap 24 Aralık öncesi açılmış olmalı, tek kutu"
+     },
+     {
+      "metin": "Tüm eşyalar varsa iki Midnight Pact kutusu"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "KATILIM KOŞULLARI",
+    "alt": "Microtransaction Stash'e otomatik gelir"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Kampanya 8 Ocak saat 02:00 PST'de bitiyor.",
+   "veri": {
+    "etiket": "SON GÜN",
+    "tarih": "8 Ocak",
+    "not": "02:00 PST'ye kadar geçerli"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "SINIRLI SÜRE",
+    "alt": "Path of Exile 1'de çıkınca açılabilir"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Kutunu hemen açacak mısın?",
+   "veri": {
+    "cagri": "Kutunu açmaya hazır mısın?",
+    "alt": "Tüm ayrıntılar Control A Game'de"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Oyun haberleri ve rehberler"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

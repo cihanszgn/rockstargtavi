@@ -1,0 +1,94 @@
+{
+ "id": "fortnite-ftc-iade-48-milyon-dolar-2026-12-24",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "La FTC rembourserait encore des joueurs de Fortnite. L'information n'est pas vérifiée.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Rumeur : la FTC rembourse encore",
+    "vurgu": [
+     "rembourse"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Non vérifié",
+    "alt": "Source : PC Gamer"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Selon PC Gamer, la FTC a envoyé plus de 48 millions de dollars lors de cette vague, liée à son accord avec Epic Games.",
+   "veri": {
+    "baslik": "Ce qui est avancé",
+    "maddeler": [
+     {
+      "metin": "Plus de 48 millions de dollars"
+     },
+     {
+      "metin": "669 977 paiements"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Nouvelle vague",
+    "alt": "D'après PC Gamer"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Le média précise que seuls les joueurs aux États-Unis sont concernés. La date limite était le 9 juillet 2025 et les nouvelles demandes sont refusées.",
+   "veri": {
+    "baslik": "Conditions",
+    "maddeler": [
+     {
+      "metin": "États-Unis uniquement"
+     },
+     {
+      "metin": "Date limite : 9 juillet 2025"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Demandes closes",
+    "alt": "Aucune nouvelle demande"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Les achats en jeu devraient-ils exiger une confirmation de plus ?",
+   "veri": {
+    "cagri": "Une confirmation de plus ?",
+    "alt": "Répondez en commentaire"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "L'article complet sur le site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

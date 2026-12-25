@@ -1,0 +1,94 @@
+{
+ "id": "fortnite-ftc-iade-48-milyon-dolar-2026-12-24",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Fortnite oyuncularına yeni iade gittiği iddia ediliyor.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "İddia: Fortnite'ta yeni iade",
+    "vurgu": [
+     "yeni iade"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Doğrulanmadı",
+    "alt": "Kaynak: PC Gamer"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "PC Gamer'a göre bu turda 48 milyon dolardan fazla ödeme gönderildi.",
+   "veri": {
+    "baslik": "İddiaya göre",
+    "maddeler": [
+     {
+      "metin": "48 milyon dolardan fazla"
+     },
+     {
+      "metin": "669.977 ödeme"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Yeni tur",
+    "alt": "PC Gamer aktarıyor"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Yayına göre iadeler yalnız ABD'deki oyunculara veriliyor ve yeni başvuru alınmıyor.",
+   "veri": {
+    "baslik": "Koşullar",
+    "maddeler": [
+     {
+      "metin": "Yalnız ABD"
+     },
+     {
+      "metin": "Son başvuru: 9 Temmuz 2025"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "Başvuru kapandı",
+    "alt": "Yeni talep alınmıyor"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sence oyun içi alımlarda ek onay şart mı?",
+   "veri": {
+    "cagri": "Ek onay şart mı?",
+    "alt": "Yorumlara yaz"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Haberin tamamı sitede"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

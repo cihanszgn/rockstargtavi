@@ -1,0 +1,91 @@
+{
+ "id": "sea-of-stars-sunset-edition-epic-games-store-ucretsiz-2026-12-24",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "24 saatliğine tamamen ücretsiz oldu. Sea of Stars: Sunset Edition, Epic Games Store'da %100 indirimle açıldı.",
+   "veri": {
+    "ust_etiket": "ÜCRETSİZ OYUN",
+    "baslik": "Sea of Stars: Sunset Edition Ücretsiz",
+    "vurgu": [
+     "Ücretsiz"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "EPIC GAMES STORE",
+    "alt": "%100 indirimle ücretsiz"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Türkiye bölgesindeki kullanıcılar oyunu ek ücret ödemeden hesaplarına ekleyebiliyor. Kampanya 24 Aralık 2026 saat 16:00 UTC'de başladı.",
+   "veri": {
+    "baslik": "KAMPANYA DETAYLARI",
+    "maddeler": [
+     {
+      "metin": "Epic Games Store'da %100 indirim"
+     },
+     {
+      "metin": "Türkiye bölgesi için geçerli"
+     },
+     {
+      "metin": "Toplam 24 saatlik ücretsiz pencere"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "KAMPANYA KOŞULLARI",
+    "alt": "24 saatlik ücretsiz erişim"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Fırsat 25 Aralık 2026 saat 16:00 UTC'de sona eriyor. Bu saatten önce mağaza sayfasından işlemi tamamlamak gerekiyor.",
+   "veri": {
+    "etiket": "SON TARİH",
+    "tarih": "25 Aralık",
+    "not": "2026, 16:00 UTC"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "BİTİŞ ZAMANI",
+    "alt": "25 Aralık 16:00 UTC"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sen kütüphanene ekleyecek misin?",
+   "veri": {
+    "cagri": "Detaylar Control A Game'de",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Güncel oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

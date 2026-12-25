@@ -1,0 +1,91 @@
+{
+ "id": "sea-of-stars-sunset-edition-epic-games-store-ucretsiz-2026-12-24",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "You can claim it free for 24 hours. Sea of Stars: Sunset Edition is live with a 100% discount on the Epic Games Store.",
+   "veri": {
+    "ust_etiket": "FREE GAME",
+    "baslik": "Sea of Stars: Sunset Edition Free",
+    "vurgu": [
+     "Free"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "EPIC GAMES STORE",
+    "alt": "100% discount active now"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The official storefront campaign started on December 24, 2026, at 16:00 UTC. Users in Türkiye can claim the title at no cost directly through the store page.",
+   "veri": {
+    "baslik": "PROMOTION DETAILS",
+    "maddeler": [
+     {
+      "metin": "100% discount on Epic Games Store"
+     },
+     {
+      "metin": "Active in Türkiye"
+     },
+     {
+      "metin": "24-hour limited-time window"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "OFFER DETAILS",
+    "alt": "24-hour free giveaway"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "The giveaway closes on December 25, 2026, at 16:00 UTC, so make sure to claim your copy before the deadline passes.",
+   "veri": {
+    "etiket": "OFFER ENDS",
+    "tarih": "December 25",
+    "not": "2026, 16:00 UTC"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "DEADLINE",
+    "alt": "December 25 at 16:00 UTC"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Will you claim it today?",
+   "veri": {
+    "cagri": "Full details on Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Daily gaming news"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
