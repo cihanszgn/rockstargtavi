@@ -1,0 +1,91 @@
+{
+ "id": "path-of-exile-2-karui-silah-etkinligi-2026-12-26",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Control the castle to launch a mass corruption weapon. Path of Exile 2's Karui faction war is escalating.",
+   "veri": {
+    "ust_etiket": "EVENT",
+    "baslik": "Path of Exile 2 Karui Weapon Event",
+    "vurgu": [
+     "Karui Weapon"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PATH OF EXILE 2",
+    "alt": "Conquerors of Wraeclast"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Grinding Gear Games confirmed the trailing Karui are developing a new weapon beneath one of their fortifications. They have held as few as 11% of the castles at times, and rival Ezomytes and Marraketh players can still seize the fortress before the deadline.",
+   "veri": {
+    "baslik": "Faction War Update",
+    "maddeler": [
+     {
+      "metin": "Karui dropped as low as 11% of Atlas castles"
+     },
+     {
+      "metin": "New weapon built beneath a Karui fortification"
+     },
+     {
+      "metin": "Ezomytes or Marraketh can capture it first"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "FACTION WAR",
+    "alt": "Ezomytes, Marraketh, Karui"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Launch control unlocks on December 26 at 11AM PST.",
+   "veri": {
+    "etiket": "WEAPON LAUNCH",
+    "tarih": "December 26",
+    "not": "At 11AM PST"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "LAUNCH TIME",
+    "alt": "December 26, 11AM PST"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which faction are you backing?",
+   "veri": {
+    "cagri": "Full story on Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Gaming news"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

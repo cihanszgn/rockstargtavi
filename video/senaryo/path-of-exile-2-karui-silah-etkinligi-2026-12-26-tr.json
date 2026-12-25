@@ -1,0 +1,91 @@
+{
+ "id": "path-of-exile-2-karui-silah-etkinligi-2026-12-26",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Kaleyi tutan taraf kitle yozlaşması silahını ateşleyecek. Path of Exile 2'de Karui fraksiyonu savaşı değiştirmeye hazırlanıyor.",
+   "veri": {
+    "ust_etiket": "ETKİNLİK",
+    "baslik": "Path of Exile 2'de Karui silahı geliyor",
+    "vurgu": [
+     "Karui silahı"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PATH OF EXILE 2",
+    "alt": "Conquerors of Wraeclast"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Üçüncü sırada kalan Karui fraksiyonu, kalelerinden birinin altında yeni bir silah geliştiriyor. Süre dolmadan kaleyi alan rakip taraf da bu gücü kullanabilir.",
+   "veri": {
+    "baslik": "Savaşta son durum",
+    "maddeler": [
+     {
+      "metin": "Karui fraksiyonu kalelerin %11'ine kadar geriledi"
+     },
+     {
+      "metin": "Kalelerden birinin altında yeni silah geliştiriliyor"
+     },
+     {
+      "metin": "Ezomytes ve Marraketh de kaleyi ele geçirebilir"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "FRAKSİYON SAVAŞI",
+    "alt": "Ezomytes, Marraketh ve Karui"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Silah 26 Aralık saat 11:00 PST'de açılacak.",
+   "veri": {
+    "etiket": "SİLAH AÇILIŞI",
+    "tarih": "26 Aralık",
+    "not": "Saat 11:00 PST itibarıyla"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "KRİTİK TARİH",
+    "alt": "26 Aralık, 11:00 PST"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sen hangi fraksiyonun yanındasın?",
+   "veri": {
+    "cagri": "Detaylar Control A Game'de",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
