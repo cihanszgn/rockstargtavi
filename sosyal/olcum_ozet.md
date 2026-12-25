@@ -1,21 +1,21 @@
 # Sosyal ölçüm özeti
 
-Son ölçüm: 2026-12-24 10:54 UTC. Ham veri: `sosyal/olcum.json`.
+Son ölçüm: 2026-12-25 11:02 UTC. Ham veri: `sosyal/olcum.json`.
 
 ## Hesaplar
 
-- instagram / tr: takipçi 16, önceki günden +1, ilk ölçümden +14, medya 239, son gün reach 1569, son gün views 1802
+- instagram / tr: takipçi 17, önceki günden +1, ilk ölçümden +15, medya 245, son gün reach 674, son gün views 810
 
 ## En çok izlenen 10 içerik
 
 | # | Platform | Tür | İçerik | İzlenme | Etkileşim | Yayın (TR) |
 |---|---|---|---|---|---|---|
 | 1 | instagram/tr | reel | elden-ring-xbox-disc-to-digital-program-2026-12- | 2908 | 29 | 15.12 22:45 |
-| 2 | instagram/tr | reel | escape-from-tarkov-sunucular-suresiz-kapali-2026 | 1806 | 44 | 14.12 21:27 |
-| 3 | instagram/tr | reel | epic-palworld-store-removal-fortnite-collab-canc | 1662 | 7 | 23.12 19:46 |
+| 2 | instagram/tr | reel | escape-from-tarkov-sunucular-suresiz-kapali-2026 | 1809 | 44 | 14.12 21:27 |
+| 3 | instagram/tr | reel | epic-palworld-store-removal-fortnite-collab-canc | 1738 | 7 | 23.12 19:46 |
 | 4 | instagram/tr | reel | helldivers-2-dune-desert-legionnaires-warbond-15 | 1455 | 21 | 09.12 22:45 |
 | 5 | instagram/tr | reel | apex-legends-javelin-anti-cheat-2026-11-24 | 1099 | 8 | 07.12 19:46 |
-| 6 | instagram/tr | reel | project-zomboid-build-42-23-guncelleme-2026-12-1 | 595 | 9 | 14.12 19:03 |
+| 6 | instagram/tr | reel | project-zomboid-build-42-23-guncelleme-2026-12-1 | 596 | 9 | 14.12 19:03 |
 | 7 | instagram/tr | reel | apex-legends-ps4-modifiye-konsol-donanim-yasagi- | 439 | 3 | 30.11 20:23 |
 | 8 | instagram/tr | reel | marvels-wolverine-aralik-2026-guncellemesi-perma | 430 | 2 | 06.12 21:45 |
 | 9 | instagram/tr | reel | gta-vi-xbox-cloud-remote-play-2026-11-23 | 361 | 3 | 25.11 14:44 |
@@ -25,25 +25,26 @@ Son ölçüm: 2026-12-24 10:54 UTC. Ham veri: `sosyal/olcum.json`.
 
 | Platform / biçim | Gönderi | Ort. izlenme | Ort. etkileşim |
 |---|---|---|---|
-| instagram / gorsel | 146 | 5.0 | 0.2 |
-| instagram / reel | 76 | 278.4 | 2.7 |
+| instagram / gorsel | 150 | 5.2 | 0.2 |
+| instagram / reel | 78 | 278.1 | 2.7 |
 
 ## Yayın saatine göre (Türkiye saati)
 
 | Saat dilimi | Gönderi | Ort. izlenme |
 |---|---|---|
-| 00-03 | 31 | 10.9 |
-| 04-07 | 42 | 14.7 |
-| 08-11 | 52 | 52.7 |
+| 00-03 | 32 | 10.9 |
+| 04-07 | 44 | 14.5 |
+| 08-11 | 53 | 51.9 |
 | 12-15 | 29 | 65.7 |
-| 16-19 | 42 | 162.4 |
-| 20-23 | 26 | 364.2 |
+| 16-19 | 43 | 166.6 |
+| 20-23 | 27 | 357.7 |
 
 Not: Instagram izlenmesi `views` (yoksa `reach`; alınamazsa tabloda eksik; etkileşim beğeni+yorum'a düşer), YouTube izlenmesi `viewCount`. Yeni gönderide sayılar henüz küçüktür; yaşa dikkat.
 
 ## Alınamayanlar
 
 - instagram/tr gönderi (1x): HTTP 400 kod 100 Unsupported get request. Object with ID '17922843069515487' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at htt [izin eksik olabilir]
+- instagram/tr gönderi (1x): HTTP 400 kod 100 Unsupported get request. Object with ID '18005949623994021' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at htt [izin eksik olabilir]
 - instagram/tr gönderi (1x): HTTP 400 kod 100 Unsupported get request. Object with ID '18097011329230560' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at htt [izin eksik olabilir]
 - youtube/klip kanal eşlemesi (1x): Elle girilmiş tekil kanal kimliği bulunamadı.
 - youtube/tr kanal eşlemesi (1x): Elle girilmiş tekil kanal kimliği bulunamadı.
