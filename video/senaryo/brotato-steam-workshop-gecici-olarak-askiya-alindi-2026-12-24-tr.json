@@ -1,0 +1,94 @@
+{
+ "id": "brotato-steam-workshop-gecici-olarak-askiya-alindi-2026-12-24",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Yeni mod yüklemeleri güvenlik nedeniyle durduruldu. Valve, zararlı yazılım artışı sonrası Brotato Steam Workshop'u askıya aldı.",
+   "veri": {
+    "ust_etiket": "GÜVENLİK UYARISI",
+    "baslik": "Brotato Steam Workshop Askıda",
+    "vurgu": [
+     "Askıda"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "BROTATO WORKSHOP",
+    "alt": "Yeni mod ekleme durduruldu"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Geliştiriciler, uzak sunucuya bağlanan zararlı dosyalar nedeniyle atölyenin artık geliştirici onayıyla döneceğini duyurdu.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam Resmî Duyuru",
+    "alinti": "Atölye, indirmeden önce geliştirici onayı gerektiren küratörlü yapıyla geri dönecek."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "RESMÎ AÇIKLAMA",
+    "alt": "Dalloks ve EE ekibi"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Tatil dönüşüne kadar yeni yükleme yok; popüler mod kopyalarına dikkat et ve şüphelileri bildir.",
+   "veri": {
+    "baslik": "OYUNCULAR NE BİLMELİ?",
+    "maddeler": [
+     {
+      "metin": "Tatil dönüşüne kadar yükleme yok",
+      "tetik": "Tatil"
+     },
+     {
+      "metin": "Popüler mod kopyalarına dikkat et",
+      "tetik": "popüler"
+     },
+     {
+      "metin": "Şüpheli görünen modları bildir",
+      "tetik": "şüphelileri"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "MOD GÜVENLİĞİ",
+    "alt": "Önce güvenlik ilkesi"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Mod indirirken nelere dikkat ediyorsun?",
+   "veri": {
+    "cagri": "Ayrıntılar sitemizde",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Güncel oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

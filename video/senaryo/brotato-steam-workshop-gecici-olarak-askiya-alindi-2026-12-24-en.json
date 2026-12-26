@@ -1,0 +1,94 @@
+{
+ "id": "brotato-steam-workshop-gecici-olarak-askiya-alindi-2026-12-24",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "New mod uploads are paused for player safety. Valve temporarily suspended the Brotato Steam Workshop after a surge in malware mods.",
+   "veri": {
+    "ust_etiket": "SECURITY ALERT",
+    "baslik": "Brotato Steam Workshop Paused",
+    "vurgu": [
+     "Paused"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "BROTATO WORKSHOP",
+    "alt": "New additions suspended"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Developers confirmed that malicious .dll files contacted a remote server, and the hub will return in a curated format requiring approval.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Official Steam Post",
+    "alinti": "The workshop will come back in a curated format requiring dev approval before download."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "OFFICIAL STATEMENT",
+    "alt": "Dalloks and the EE team"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "No mods can be posted or updated during the team's holiday break, so avoid copies of popular mods and report suspicious uploads.",
+   "veri": {
+    "baslik": "WHAT PLAYERS SHOULD KNOW",
+    "maddeler": [
+     {
+      "metin": "No uploads during the holiday break",
+      "tetik": "holiday"
+     },
+     {
+      "metin": "Watch for copies of popular mods",
+      "tetik": "copies"
+     },
+     {
+      "metin": "Report any suspicious mod uploads",
+      "tetik": "report"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "MOD SAFETY",
+    "alt": "Safety comes first"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. What checks do you make before installing mods?",
+   "veri": {
+    "cagri": "Full details on our site",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Daily gaming news"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

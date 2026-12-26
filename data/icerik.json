@@ -1,5 +1,222 @@
 [
  {
+  "id": "brotato-steam-workshop-gecici-olarak-askiya-alindi-2026-12-24",
+  "oyun": "Brotato",
+  "tarih": "2026-12-24",
+  "tur": "haber",
+  "platform": [
+   "Steam"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Steam",
+    "url": "https://store.steampowered.com/news/app/1942280/view/759583093144160597?l=english"
+   },
+   {
+    "ad": "Eurogamer",
+    "url": "https://www.eurogamer.net/ai-malware-attacks-vimms-lair-brotato-steam-workshop-mods"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Brotato Steam Workshop, zararlı modlar yüzünden askıya alındı",
+    "ozet": "Valve, geliştiricilerin virüslü mod bildirimlerinin ardından yeni mod eklemeyi durdurdu; atölye, geliştirici onayı gerektiren bir yapıyla geri dönecek.",
+    "metin": "Brotato için Steam Workshop sayfasına yeni mod eklenmesi, zararlı içerik taşıyan yüklemelerdeki artış nedeniyle geçici olarak askıya alındı; Steam'deki resmî duyuruyu Eurogamer 24 Aralık 2026'da haberleştirdi. Geliştirici ekip, kötü niyetli kullanıcıların uzak bir sunucuyla iletişim kuran zararlı .dll dosyaları ve kötü amaçlı yazılımlar içeren modlar paylaştığını bildirdi. Yapay zekânın bu tür modların üretimini kolaylaştırmasıyla günlük zararlı yükleme sayısının kritik seviyeye ulaştığı vurgulandı.\n\nDuyuruda, virüslü modlara ilişkin çok sayıda raporun ardından Valve'ın Steam Workshop'a yeni eklemeleri geçici olarak durdurma kararı aldığı belirtildi. Brotato ekibi, atölyenin ilerleyen dönemde küratörlü bir yapıyla geri döneceğini ve modların indirilmeden önce geliştirici onayından geçeceğini açıkladı. Bu adımın daha güvenilir bir uzun vadeli çözüm geliştirilene kadar geçici bir önlem olduğu ifade edilirken, ekibin birkaç günlük tatil arasına girmesi nedeniyle dönüşlerine kadar yeni mod yüklenemeyeceği veya güncellenemeyeceği aktarıldı. Mod yapımcıları bu süreçte yalnızca ad, görsel ve açıklama gibi bilgileri düzenleyebilecek.\n\nDalloks ve EE ekibi, mod topluluğunun birkaç kişinin eylemleri yüzünden etkilenmesinden dolayı özür dilerken Valve ile belirlenen temel ilkenin güvenlik olduğunu yineledi. Mod kullanan oyunculara indirme yaparken dikkatli olmaları, çok popüler modların kopyalarına veya birkaç dakika içinde art arda çok sayıda mod yükleyen hesaplara karşı temkinli davranmaları önerildi. Oyuncuların zararlı olduğundan şüphelendikleri modları bildirmeleri de istendi.",
+    "etiketler": [
+     "#Brotato",
+     "#SteamWorkshop",
+     "#Steam",
+     "#Valve"
+    ]
+   },
+   "en": {
+    "baslik": "Brotato Steam Workshop Temporarily Suspended Over Malicious Mods",
+    "ozet": "Brotato developers announced that Valve paused new Steam Workshop additions due to malware mods and that the hub will return in a curated format.",
+    "metin": "Brotato has temporarily suspended new additions to its Steam Workshop after a sharp rise in malicious uploads, according to an official Steam post that Eurogamer reported on December 24, 2026. According to the developers, ill-intent users posted malware and mods containing malicious .dll files that contacted a remote server. The team noted that AI has made creating such mods easier, pushing daily malicious uploads to a critical point that threatened modded players.\n\nAfter receiving multiple reports about virus mods, Valve decided to temporarily suspend new additions to the Brotato Steam Workshop. The developers explained that the Workshop will return in a curated format, meaning every mod will require developer approval and a quick safety check before becoming available to download. While described as a temporary measure ahead of a more reliable long-term solution, the team is currently taking a holiday break for a couple of days, so no mods can be posted or updated until they return. Modders can still edit details such as the name, image, and description.\n\nSigned by Dalloks and the EE team, the statement apologized to the modding community for the disruption caused by a few bad actors and stressed that safety comes first following discussions with Valve. Players are advised to stay cautious when downloading mods, watch for warning signs such as copies of popular mods or accounts posting several mods within a few minutes, and report any suspicious items.",
+    "etiketler": [
+     "#Brotato",
+     "#SteamWorkshop",
+     "#Steam",
+     "#Valve"
+    ]
+   },
+   "es": {
+    "baslik": "Brotato suspende temporalmente su Steam Workshop por mods maliciosos",
+    "ozet": "Tras varias denuncias sobre malware, Valve pausó las nuevas subidas en el Steam Workshop de Brotato, que volverá con aprobación previa del equipo.",
+    "metin": "Brotato ha suspendido temporalmente las nuevas incorporaciones a su Steam Workshop debido al aumento de mods maliciosos, según un comunicado oficial en Steam del que Eurogamer informó el 24 de diciembre de 2026. El equipo desarrollador explicó que usuarios malintencionados publicaron malware y mods con archivos .dll maliciosos que se conectaban a un servidor remoto. Además, señaló que el auge de la inteligencia artificial facilitó la creación de estos archivos hasta alcanzar un punto crítico para la seguridad de los jugadores.\n\nTras recibir múltiples reportes sobre mods con virus, Valve decidió pausar temporalmente las nuevas adiciones al taller. Los desarrolladores confirmaron que el Steam Workshop regresará en un formato curado, lo que significa que los mods necesitarán aprobación del equipo tras una revisión rápida de seguridad antes de poder descargarse. Aunque se plantea como una medida temporal mientras se busca una solución más fiable a largo plazo, el equipo se encuentra en un descanso festivo de unos días, por lo que no se podrán subir ni actualizar mods hasta su regreso. Los creadores solo podrán modificar el nombre, la imagen y la descripción.\n\nEl mensaje, firmado por Dalloks y el equipo EE, pidió disculpas a la comunidad de mods por los inconvenientes y subrayó que la seguridad es prioritaria tras hablar con Valve. Se recomienda a los jugadores extremar la precaución al descargar mods, vigilar copias de mods populares o cuentas que publiquen varios trabajos en pocos minutos, y denunciar cualquier archivo sospechoso.",
+    "etiketler": [
+     "#Brotato",
+     "#SteamWorkshop",
+     "#Steam",
+     "#Valve"
+    ]
+   },
+   "fr": {
+    "baslik": "Brotato suspend son Steam Workshop à cause de mods malveillants",
+    "ozet": "Valve a suspendu les nouveaux ajouts sur le Steam Workshop de Brotato face aux malwares, avant un retour prévu avec validation préalable par les développeurs.",
+    "metin": "Brotato a temporairement suspendu les nouveaux ajouts sur son Steam Workshop en raison d'une hausse des mods malveillants, selon une annonce officielle sur Steam relayée par Eurogamer le 24 décembre 2026. L'équipe de développement indique que des utilisateurs malintentionnés ont publié des malwares ainsi que des mods contenant des fichiers .dll malveillants contactant un serveur distant. L'essor de l'intelligence artificielle ayant facilité la création de ces fichiers, le volume quotidien a atteint un seuil critique pour la sécurité des joueurs.\n\nAprès plusieurs signalements concernant ces mods infectés, Valve a pris la décision de suspendre temporairement les nouvelles soumissions. Le Steam Workshop reviendra toutefois dans un format modéré : chaque mod devra obtenir l'approbation des développeurs après une vérification rapide avant d'être téléchargeable. Présentée comme une solution temporaire en attendant un dispositif plus fiable sur le long terme, cette transition intervient alors que l'équipe prend quelques jours de congé, empêchant toute publication ou mise à jour de mod jusqu'à son retour. Les créateurs peuvent encore modifier le nom, l'image et la description.\n\nSigné par Dalloks et l'équipe EE, le communiqué présente des excuses à la communauté des moddeurs et rappelle que la sécurité passe avant tout après les échanges avec Valve. Les joueurs sont invités à rester prudents lors du téléchargement, à repérer les copies de mods populaires ou les comptes publiant plusieurs mods en quelques minutes, et à signaler tout contenu suspect.",
+    "etiketler": [
+     "#Brotato",
+     "#SteamWorkshop",
+     "#Steam",
+     "#Valve"
+    ]
+   },
+   "de": {
+    "baslik": "Brotato setzt Steam Workshop wegen schädlicher Mods aus",
+    "ozet": "Nach zahlreichen Malware-Meldungen pausiert Valve neue Uploads im Brotato Steam Workshop; künftig sollen Mods vorab geprüft und freigegeben werden.",
+    "metin": "Brotato hat neue Einträge im Steam Workshop vorübergehend ausgesetzt, nachdem schädliche Mods stark zugenommen haben; über die offizielle Steam-Mitteilung berichtete Eurogamer am 24. Dezember 2026. Laut den Entwicklern luden böswillige Nutzer Malware sowie Mods mit schädlichen .dll-Dateien hoch, die Verbindung zu einem entfernten Server aufnahmen. Durch den Einsatz von KI sei die Erstellung solcher Mods leichter geworden, sodass die tägliche Menge einen kritischen Punkt für die Sicherheit der Spieler erreichte.\n\nNach mehreren Meldungen über virenverseuchte Mods entschied Valve, neue Uploads im Steam Workshop vorübergehend zu stoppen. Das Entwicklerteam betonte jedoch, dass der Workshop in einem kuratierten Format zurückkehren wird: Bevor eine Mod heruntergeladen werden kann, ist eine kurze Sicherheitsprüfung und Freigabe durch das Team erforderlich. Diese Maßnahme gilt als Übergangslösung bis zu einem zuverlässigeren Langzeitkonzept. Da das Team derzeit für einige Tage in einer Feiertagspause ist, können bis zur Rückkehr keine Mods veröffentlicht oder aktualisiert werden; lediglich Name, Bild und Beschreibung lassen sich weiter bearbeiten.\n\nIn der von Dalloks und dem EE-Team unterzeichneten Erklärung entschuldigen sich die Entwickler bei der Modding-Community und betonen im Einklang mit Valve, dass Sicherheit an erster Stelle steht. Spielern wird geraten, beim Herunterladen vorsichtig zu sein, auf Kopien beliebter Mods oder Konten mit mehreren Uploads innerhalb weniger Minuten zu achten und verdächtige Inhalte zu melden.",
+    "etiketler": [
+     "#Brotato",
+     "#SteamWorkshop",
+     "#Steam",
+     "#Valve"
+    ]
+   },
+   "nl": {
+    "baslik": "Brotato schort Steam Workshop tijdelijk op wegens schadelijke mods",
+    "ozet": "Valve pauzeert nieuwe uploads in de Brotato Steam Workshop na malwaremeldingen; de hub keert later terug met verplichte goedkeuring vooraf.",
+    "metin": "Brotato heeft nieuwe toevoegingen aan de Steam Workshop tijdelijk opgeschort vanwege een sterke stijging van schadelijke mods, volgens een officiële Steam-aankondiging waarover Eurogamer op 24 december 2026 berichtte. Volgens de ontwikkelaars plaatsten kwaadwillende gebruikers malware en mods met schadelijke .dll-bestanden die contact maakten met een externe server. Doordat AI het maken van zulke mods vergemakkelijkt, bereikte het dagelijkse aantal een kritiek punt voor de veiligheid van spelers.\n\nNa meerdere meldingen over besmette mods besloot Valve om nieuwe toevoegingen aan de Steam Workshop tijdelijk stop te zetten. Het team meldt dat de Workshop terugkeert in een gecureerde vorm, waarbij elke mod eerst een snelle veiligheidscontrole en goedkeuring van de ontwikkelaars nodig heeft voordat deze kan worden gedownload. Dit wordt gezien als een tijdelijke oplossing in afwachting van een betrouwbaardere aanpak op lange termijn. Omdat het team momenteel een paar dagen vakantie heeft, kunnen er tot hun terugkeer geen mods worden geplaatst of bijgewerkt; makers kunnen nog wel naam, afbeelding en beschrijving aanpassen.\n\nDalloks en het EE-team bieden hun excuses aan de moddinggemeenschap aan en benadrukken na overleg met Valve dat veiligheid vooropstaat. Spelers krijgen het advies voorzichtig te zijn bij het downloaden, te letten op kopieën van populaire mods of gebruikers die binnen enkele minuten meerdere mods uploaden, en verdachte bestanden te rapporteren.",
+    "etiketler": [
+     "#Brotato",
+     "#SteamWorkshop",
+     "#Steam",
+     "#Valve"
+    ]
+   },
+   "zh": {
+    "baslik": "《Brotato》因恶意模组暂停Steam创意工坊新上传",
+    "ozet": "因含恶意.dll文件的模组激增，Valve暂停《Brotato》创意工坊新提交，后续将改为开发者审核制恢复。",
+    "metin": "《Brotato》官方在Steam发布公告称，因恶意模组数量大幅上升，Steam创意工坊的新模组提交已被暂时中止；Eurogamer于2026年12月24日报道了此事。开发团队表示，部分恶意用户上传了包含恶意软件以及可连接远程服务器的恶意.dll文件的模组。随着人工智能降低了此类模组的制作门槛，每日出现的恶意模组数量已达到危及模组玩家安全的临界点。\n\n在收到开发团队关于病毒模组的多次举报后，Valve决定暂时停止创意工坊的新内容上传。官方明确表示创意工坊不会就此结束，而是将以人工审核的形式重新开放，所有模组在提供下载前都必须经过开发者快速安全检查并获得批准。开发团队将这一做法视为过渡方案，未来仍会寻求更可靠的长期机制。由于团队目前正处于为期数天的假期休息期，在其返回前将无法发布或更新模组，不过模组作者仍可修改名称、图片与简介等信息。\n\n这份由Dalloks与EE团队署名的声明向因少数恶意行为而受影响的模组社区致歉，并强调在与Valve沟通后，玩家安全始终是首要原则。官方提醒玩家在下载模组时保持警惕，注意识别可疑信号，例如模组是否为热门模组的仿制品，或同一账号是否在短短几分钟内连续发布多个模组，并呼吁大家及时举报任何疑似恶意的模组。",
+    "etiketler": [
+     "#Brotato",
+     "#SteamWorkshop",
+     "#Steam",
+     "#Valve"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "brotato-steam-workshop-malware-suspension-2026-12-24",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/1942280/view/759583093144160597?l=english",
+   "teyit_zamani": "2026-12-26T00:11:50.644904+00:00",
+   "oyuncuya_fayda": "Brotato Steam Workshop'taki zararlı mod riskine karşı oyuncuları uyarıyor, geçici askıya alma ve onaylı mod sürecini açıklıyor.",
+   "hype": 5,
+   "eklenme": "2026-12-26T03:20:05.266816+03:00"
+  }
+ },
+ {
+  "id": "file444-ucretsiz-arg-2026-12-25",
+  "oyun": "FILE444",
+  "tarih": "2026-12-25",
+  "tur": "haber",
+  "platform": [
+   "Mobil"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "GAME Watch",
+    "url": "https://game.watch.impress.co.jp/docs/news/2168229.html"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "İddia: FILE444 için 25 Aralık'ta ücretsiz mobil ARG",
+    "ozet": "GAME Watch'a göre Square Enix ve bir yaratıcı kolektif imzalı ücretsiz akıllı telefon tarayıcı ARG içeriği 25 Aralık'ta yayına girmiş olabilir.",
+    "metin": "GAME Watch'un 25 Aralık 2026 tarihli haberine göre, Square Enix'in macera oyunu serisi için hazırladığı ücretsiz akıllı telefon tarayıcı ARG içeriği FILE444'ün (tam adı: パラノマサイト FILE444 あわいの侵霊カメラ) 25 Aralık 2026'da yayına girdiği öne sürülüyor. Bu bilgi şimdilik yalnızca GAME Watch'un aktarımına dayanıyor; bağımsız olarak doğrulamadık ve elimizde resmî bir teyit yok.\n\nGAME Watch'un aktardığına göre FILE444, macera oyunu serisi ile çeşitli ARG projeleri üreten bir yaratıcı kolektifin iş birliğiyle geliştirilen ve yalnızca akıllı telefon tarayıcısında oynanabilen ücretsiz bir yapım olarak tanımlanıyor. Haberde, hikâyede eski bir polis birimi müdürü olan amcasına özenerek dedektif olan yeni bir karakterin bir lanetle bağlantılı gizemli ölüm vakasını araştırdığı belirtiliyor. Serideki FILE numaralandırmasında 444 sayısını taşıyan içerikte gerçek web sitelerinde gezinme ve arama yapmanın ilerleme için önemli olduğu, ayrıca eski dönem tasarımlı bir seyahat günlüğü sayfası, inceleme rehberi, panorama fotoğrafları ve mesaj ekranlarının yer aldığı aktarılıyor.\n\nGAME Watch ayrıca serinin diğer iki oyununda da indirim yapıldığını bildiriyor: ilk oyun FILE23 için Steam'de %50 indirim, sonraki yapım FILE38 içinse çeşitli platformlarda %35 indirim bulunduğu öne sürülüyor. Bu iddia doğrulanırsa, oyuncular ücretsiz bir mobil ARG deneyimine ve serideki indirimlere erişebilir.",
+    "etiketler": [
+     "#FILE444",
+     "#SquareEnix",
+     "#Mobile",
+     "#ARG"
+    ]
+   },
+   "en": {
+    "baslik": "Rumor: FILE444 free mobile ARG reportedly out December 25",
+    "ozet": "According to GAME Watch, Square Enix and a creator group have reportedly released a free smartphone browser ARG alongside series discounts.",
+    "metin": "According to a December 25, 2026 report by GAME Watch, Square Enix has reportedly launched FILE444 (full title: パラノマサイト FILE444 あわいの侵霊カメラ), a free smartphone browser ARG for its adventure game series, on December 25, 2026. This claim currently relies solely on GAME Watch; we have not independently verified it and have no official confirmation.\n\nGAME Watch reports that FILE444 is a smartphone-only alternate reality game created in collaboration with a creator group that works on various ARG projects. The story reportedly introduces a new detective character who admired her uncle, a former police unit chief, and looks into a mysterious death linked to a curse. Carrying the three-digit number 444 in the series' FILE numbering, the experience reportedly requires browsing and searching real-world websites to progress, and features a dated-looking travel log page, a case guide, panorama photos, and message screens.\n\nThe same GAME Watch article claims that two series titles are also discounted: the first game, FILE23, is reportedly 50% off on Steam, while the next title, FILE38, is reportedly 35% off across platforms. If confirmed, players could try a free mobile ARG and explore the series at lower prices.",
+    "etiketler": [
+     "#FILE444",
+     "#SquareEnix",
+     "#Mobile",
+     "#ARG"
+    ]
+   },
+   "es": {
+    "baslik": "Rumor: FILE444, ARG móvil gratuito, llegaría el 25 de diciembre",
+    "ozet": "Según GAME Watch, Square Enix y un colectivo creativo habrían lanzado un ARG gratuito para navegadores móviles junto con descuentos en la serie.",
+    "metin": "Según informó GAME Watch el 25 de diciembre de 2026, Square Enix habría lanzado FILE444 (título completo: パラノマサイト FILE444 あわいの侵霊カメラ), un ARG gratuito para navegadores de teléfonos inteligentes basado en su serie de aventuras, el 25 de diciembre de 2026. Esta información proviene únicamente de GAME Watch, no la hemos verificado de forma independiente y no tenemos confirmación oficial.\n\nDe acuerdo con GAME Watch, FILE444 sería una colaboración entre la saga de aventuras y un colectivo creativo dedicado a proyectos ARG, diseñada exclusivamente para teléfonos inteligentes. La historia presentaría a una nueva detective inspirada por su tío, exjefe de una unidad policial, que indaga un fallecimiento misterioso ligado a una maldición. Con el número de tres dígitos 444 dentro de la numeración FILE, el progreso exigiría consultar y buscar en sitios web reales, e incluiría una página de diario de viaje de aspecto retro, una guía de casos, fotos panorámicas y pantallas de mensajes.\n\nGAME Watch también señala supuestos descuentos en dos entregas de la serie: el primer juego, FILE23, tendría un 50% de rebaja en Steam, mientras que el siguiente título, FILE38, contaría con un 35% de descuento en diversas plataformas. Si se confirma, los jugadores podrían probar este ARG móvil gratuito y aprovechar las ofertas.",
+    "etiketler": [
+     "#FILE444",
+     "#SquareEnix",
+     "#Mobile",
+     "#ARG"
+    ]
+   },
+   "fr": {
+    "baslik": "Rumeur : FILE444, ARG mobile gratuit, sortirait le 25 décembre",
+    "ozet": "Selon GAME Watch, Square Enix et un collectif de créateurs auraient lancé un ARG gratuit sur navigateur mobile, avec des promotions sur la série.",
+    "metin": "Selon un article publié par GAME Watch le 25 décembre 2026, Square Enix aurait lancé FILE444 (titre complet : パラノマサイト FILE444 あわいの侵霊カメラ), un ARG gratuit jouable sur navigateur de smartphone issu de sa série d'aventure, le 25 décembre 2026. Cette information repose uniquement sur GAME Watch ; nous ne l'avons pas vérifiée de manière indépendante et n'avons pas de confirmation officielle.\n\nD'après GAME Watch, FILE444 serait le fruit d'une collaboration entre la série d'aventure et un collectif de créateurs spécialisé dans les projets ARG, et serait réservé aux smartphones. Le récit mettrait en scène une nouvelle inspectrice, devenue policière par admiration pour son oncle, ancien chef d'unité policière, et chargée d'une affaire de mort suspecte liée à une malédiction. Doté du numéro 444 dans la numérotation FILE, le jeu demanderait de parcourir et de rechercher de vrais sites web, avec notamment une page de carnet de voyage au style daté, un guide d'enquête, des photos panoramiques et des écrans de messagerie.\n\nGAME Watch évoque également des promotions sur deux épisodes : le premier jeu, FILE23, bénéficierait de 50% de réduction sur Steam, et le titre suivant, FILE38, de 35% sur différentes plateformes. Si ces éléments sont confirmés, les joueurs pourraient découvrir un ARG mobile gratuit et profiter de réductions sur la série.",
+    "etiketler": [
+     "#FILE444",
+     "#SquareEnix",
+     "#Mobile",
+     "#ARG"
+    ]
+   },
+   "de": {
+    "baslik": "Gerücht: FILE444 als kostenloses Mobile-ARG am 25. Dezember",
+    "ozet": "Laut GAME Watch sollen Square Enix und ein Kreativkollektiv ein kostenloses Smartphone-Browser-ARG samt Rabatten auf zwei Serienteile gestartet haben.",
+    "metin": "Laut einem Bericht von GAME Watch vom 25. Dezember 2026 soll Square Enix am 25. Dezember 2026 FILE444 (voller Titel: パラノマサイト FILE444 あわいの侵霊カメラ) veröffentlicht haben, ein kostenloses Smartphone-Browser-ARG zu seiner Adventure-Reihe. Diese Meldung stützt sich derzeit ausschließlich auf GAME Watch, wurde von uns nicht unabhängig verifiziert, und uns liegt keine offizielle Bestätigung vor.\n\nWie GAME Watch berichtet, soll FILE444 in Zusammenarbeit zwischen der Adventure-Reihe und einem Kreativkollektiv entstanden sein, das verschiedene ARG-Projekte umsetzt, und ausschließlich auf Smartphones spielbar sein. In der Geschichte soll eine neue Ermittlerin auftreten, die ihrem Onkel, einem ehemaligen Leiter einer Polizeieinheit, nacheifert und einem mysteriösen Todesfall rund um einen Fluch nachgeht. Der Titel trägt laut Bericht die dreistellige Nummer 444 in der FILE-Reihe, erfordert das Aufrufen und Durchsuchen realer Websites und umfasst unter anderem eine altmodisch gestaltete Reisetagebuch-Seite, einen Ermittlungsleitfaden, Panoramafotos sowie Nachrichtenbildschirme.\n\nZudem erwähnt GAME Watch angebliche Rabatte auf zwei Serienteile: Das erste Spiel FILE23 soll auf Steam um 50% reduziert sein, während der nächste Teil FILE38 auf verschiedenen Plattformen 35% günstiger angeboten werden soll. Sollte sich der Bericht bestätigen, könnten Spieler ein kostenloses Mobile-ARG ausprobieren und die Reihe günstiger entdecken.",
+    "etiketler": [
+     "#FILE444",
+     "#SquareEnix",
+     "#Mobile",
+     "#ARG"
+    ]
+   },
+   "nl": {
+    "baslik": "Gerucht: FILE444 op 25 december als gratis mobiele ARG",
+    "ozet": "Volgens GAME Watch zouden Square Enix en een creatief collectief een gratis smartphone-browser-ARG hebben uitgebracht, naast kortingen op de reeks.",
+    "metin": "Volgens een bericht van GAME Watch van 25 december 2026 zou Square Enix op 25 december 2026 FILE444 (volledige titel: パラノマサイト FILE444 あわいの侵霊カメラ) hebben uitgebracht, een gratis smartphone-browser-ARG binnen de avonturenreeks. Deze claim is voorlopig uitsluitend gebaseerd op GAME Watch, is door ons niet onafhankelijk geverifieerd en wij hebben geen officiële bevestiging.\n\nGAME Watch meldt dat FILE444 een samenwerking zou zijn tussen de avonturenreeks en een creatief collectief dat diverse ARG-projecten maakt, en uitsluitend op smartphones te spelen zou zijn. Het verhaal zou draaien om een nieuwe rechercheur die haar oom, een voormalig hoofd van een politie-eenheid, bewondert en een geheimzinnig sterfgeval rond een vloek onderzoekt. De titel draagt volgens het bericht nummer 444 binnen de FILE-nummering, vraagt spelers om echte websites te bekijken en te doorzoeken, en bevat onder meer een ouderwets vormgegeven reisdagboekpagina, een onderzoeksgids, panoramafoto's en berichtenschermen.\n\nDaarnaast schrijft GAME Watch over mogelijke kortingen op twee games uit de reeks: het eerste deel FILE23 zou op Steam 50% korting hebben, en het volgende deel FILE38 zou op verschillende platformen 35% goedkoper zijn. Als dit wordt bevestigd, kunnen spelers een gratis mobiele ARG proberen en de reeks voordeliger aanschaffen.",
+    "etiketler": [
+     "#FILE444",
+     "#SquareEnix",
+     "#Mobile",
+     "#ARG"
+    ]
+   },
+   "zh": {
+    "baslik": "传闻：FILE444免费手机ARG或于12月25日上线",
+    "ozet": "据GAME Watch报道，Square Enix与第四境界合作的免费手机网页ARG内容疑似于12月25日上线，系列两作亦传出折扣。",
+    "metin": "据GAME Watch于2026年12月25日报道，Square Enix与创作团队第四境界合作推出的免费智能手机网页替代现实游戏内容《パラノマサイト FILE444 あわいの侵霊カメラ》（以下简称FILE444）传闻已于2026年12月25日正式开放体验。目前该消息仅来自GAME Watch的单方报道，我们尚未独立核实，也未获得官方确认，因此相关内容仍属于未经证实的传闻。\n\nGAME Watch在报道中提到，这部作品属于冒险游戏系列与第四境界的联动项目，据称专为智能手机浏览器打造且免费开放。故事背景设定在令和时代，新角色襟尾すばる因憧憬曾任搜查一课长的叔父而成为刑警，并在剧情中追查与某种诅咒有关的异常死亡事件。报道还指出，本作沿用系列的FILE编号体系并采用三位数444，推进流程需要浏览和搜索真实存在的网页，同时包含带有年代感设计的“山田の旅記録”页面、调查指南、全景照片以及消息界面等元素。\n\n此外，GAME Watch还称该系列另外两部作品目前也在进行促销活动：初代《FILE23》传闻在Steam提供50%折扣，续作《FILE38》则据称在各平台推出35%优惠，且报道同时提及了直播及视频图片发布指南。如果上述传闻属实，玩家不仅能在手机端免费体验全新的联动内容，也有机会以更低门槛接触整个系列。",
+    "etiketler": [
+     "#FILE444",
+     "#SquareEnix",
+     "#Mobile",
+     "#ARG"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "file444-ucretsiz-arg-2026-12-25",
+   "teyit_turu": "tek_kaynak",
+   "resmi_url": "",
+   "dogrulanmamis": true,
+   "tek_kaynak": {
+    "ad": "GAME Watch",
+    "url": "https://game.watch.impress.co.jp/docs/news/2168229.html",
+    "iddia": "Square Enix'in bir yaratıcı kolektifle hazırladığı ücretsiz akıllı telefon tarayıcı ARG içeriği FILE444'ün 25 Aralık 2026'da yayına girdiği öne sürülüyor.",
+    "aktaran": "Square Enix"
+   },
+   "teyit_zamani": "2026-12-26T00:15:46.196462+00:00",
+   "oyuncuya_fayda": "Oyuncular FILE444 ücretsiz mobil ARG iddiasını ve serideki %50 ile %35 indirim bilgilerini öğrenebilir.",
+   "hype": 3,
+   "eklenme": "2026-12-26T03:20:05.266816+03:00"
+  }
+ },
+ {
   "id": "deathloop-epic-games-store-ucretsiz-2026-12-25",
   "oyun": "DEATHLOOP",
   "tarih": "2026-12-25",

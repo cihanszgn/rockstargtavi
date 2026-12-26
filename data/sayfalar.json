@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"35bf1a66fe99",
+"042befd95c88",
 "2026-12-26"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"5d8ee3581bff",
+"5417afca47ea",
 "2026-12-26"
 ],
 "de/spiele/apex-legends.html": [
@@ -436,8 +436,8 @@
 "2026-12-25"
 ],
 "de/thema/mobil.html": [
-"0539412cab44",
-"2026-12-25"
+"6d3354cbd947",
+"2026-12-26"
 ],
 "de/thema/modding.html": [
 "e67523390d83",
@@ -511,8 +511,12 @@
 "8eddd98aefa1",
 "2026-12-24"
 ],
+"de/thema/squareenix.html": [
+"e68bf0f6aefd",
+"2026-12-26"
+],
 "de/thema/steam.html": [
-"c02e1f99cb80",
+"75affcadd153",
 "2026-12-26"
 ],
 "de/thema/steamawards.html": [
@@ -548,7 +552,7 @@
 "2026-12-25"
 ],
 "de/thema/tur-haber.html": [
-"31437ee0af9e",
+"eb79bdaa830f",
 "2026-12-26"
 ],
 "de/thema/tur-indirim.html": [
@@ -568,8 +572,8 @@
 "2026-12-25"
 ],
 "de/thema/valve.html": [
-"971c52d23edb",
-"2026-12-20"
+"bffc9a04367c",
+"2026-12-26"
 ],
 "de/thema/warframe.html": [
 "082390e1d26d",
@@ -636,7 +640,7 @@
 "2026-12-26"
 ],
 "en/game-news.html": [
-"2ddbe5e15699",
+"6a010d4d226b",
 "2026-12-26"
 ],
 "en/game/apex-legends.html": [
@@ -920,7 +924,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"89d46b86e7ad",
+"012873649272",
 "2026-12-26"
 ],
 "en/languages.html": [
@@ -1056,8 +1060,8 @@
 "2026-12-25"
 ],
 "en/tag/mobil.html": [
-"9cc0e6905fb4",
-"2026-12-25"
+"f2fc22a1faf2",
+"2026-12-26"
 ],
 "en/tag/modding.html": [
 "7aaf52738ba4",
@@ -1131,8 +1135,12 @@
 "5750a49159c9",
 "2026-12-24"
 ],
+"en/tag/squareenix.html": [
+"f2aba309d7d8",
+"2026-12-26"
+],
 "en/tag/steam.html": [
-"f4481fd1271f",
+"4a645a1165d4",
 "2026-12-26"
 ],
 "en/tag/steamawards.html": [
@@ -1168,7 +1176,7 @@
 "2026-12-25"
 ],
 "en/tag/tur-haber.html": [
-"f1078eb150c7",
+"adc6a44e6ac7",
 "2026-12-26"
 ],
 "en/tag/tur-indirim.html": [
@@ -1188,8 +1196,8 @@
 "2026-12-25"
 ],
 "en/tag/valve.html": [
-"06cfcb7a098f",
-"2026-12-20"
+"22cd0282780d",
+"2026-12-26"
 ],
 "en/tag/warframe.html": [
 "25c665f88d26",
@@ -1320,7 +1328,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"1508ea8d0eda",
+"b14a38433b5b",
 "2026-12-26"
 ],
 "es/juego/apex-legends.html": [
@@ -1536,7 +1544,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"76c90cfcf1a8",
+"96845e342d3d",
 "2026-12-26"
 ],
 "es/ofertas.html": [
@@ -1664,8 +1672,8 @@
 "2026-12-25"
 ],
 "es/tema/mobil.html": [
-"7daf49bd4313",
-"2026-12-25"
+"43fac0451621",
+"2026-12-26"
 ],
 "es/tema/modding.html": [
 "34f4ff2e4a5d",
@@ -1739,8 +1747,12 @@
 "ded4f9d0621d",
 "2026-12-24"
 ],
+"es/tema/squareenix.html": [
+"402f79f02507",
+"2026-12-26"
+],
 "es/tema/steam.html": [
-"19522c89f366",
+"057f6c055283",
 "2026-12-26"
 ],
 "es/tema/steamawards.html": [
@@ -1776,7 +1788,7 @@
 "2026-12-25"
 ],
 "es/tema/tur-haber.html": [
-"a58b90001949",
+"a4988cd0609f",
 "2026-12-26"
 ],
 "es/tema/tur-indirim.html": [
@@ -1792,8 +1804,8 @@
 "2026-12-04"
 ],
 "es/tema/valve.html": [
-"cf72ae0ab2e8",
-"2026-12-20"
+"7684f4c5b1d8",
+"2026-12-26"
 ],
 "es/tema/warframe.html": [
 "da779e5a1380",
@@ -1944,8 +1956,8 @@
 "2026-12-25"
 ],
 "etiket/mobil.html": [
-"1a2fa251f042",
-"2026-12-25"
+"27f09e9b4d23",
+"2026-12-26"
 ],
 "etiket/modding.html": [
 "092e0383cb89",
@@ -2019,8 +2031,12 @@
 "e5e73d752d77",
 "2026-12-24"
 ],
+"etiket/squareenix.html": [
+"8ccee920ef91",
+"2026-12-26"
+],
 "etiket/steam.html": [
-"b506ef14ea03",
+"11c33760f722",
 "2026-12-26"
 ],
 "etiket/steamawards.html": [
@@ -2056,7 +2072,7 @@
 "2026-12-25"
 ],
 "etiket/tur-haber.html": [
-"e40f7fe1c0f1",
+"5b9f3afc1925",
 "2026-12-26"
 ],
 "etiket/tur-indirim.html": [
@@ -2072,8 +2088,8 @@
 "2026-12-04"
 ],
 "etiket/valve.html": [
-"ae202ecc3b78",
-"2026-12-20"
+"85bd536b8d29",
+"2026-12-26"
 ],
 "etiket/warframe.html": [
 "0f8f3b5d8912",
@@ -2120,7 +2136,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"2ea3b1bb7cb7",
+"863b90d3dafc",
 "2026-12-26"
 ],
 "fr/calendrier-sorties.html": [
@@ -2208,7 +2224,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"1060594dd894",
+"ddb1d4f780a3",
 "2026-12-26"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2548,8 +2564,8 @@
 "2026-12-25"
 ],
 "fr/sujet/mobil.html": [
-"8aec45e5408c",
-"2026-12-25"
+"4f345edabe41",
+"2026-12-26"
 ],
 "fr/sujet/modding.html": [
 "9486414a6ce6",
@@ -2623,8 +2639,12 @@
 "01537d9c7998",
 "2026-12-24"
 ],
+"fr/sujet/squareenix.html": [
+"bda8f59313f9",
+"2026-12-26"
+],
 "fr/sujet/steam.html": [
-"dafdb0660cda",
+"05f2a13fcfa6",
 "2026-12-26"
 ],
 "fr/sujet/steamawards.html": [
@@ -2660,7 +2680,7 @@
 "2026-12-25"
 ],
 "fr/sujet/tur-haber.html": [
-"00d394ea31ef",
+"7c7cff324272",
 "2026-12-26"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -2676,8 +2696,8 @@
 "2026-12-04"
 ],
 "fr/sujet/valve.html": [
-"5b440bcee77b",
-"2026-12-20"
+"47b36bb0d4ce",
+"2026-12-26"
 ],
 "fr/sujet/warframe.html": [
 "e84831af7d0d",
@@ -2756,7 +2776,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"911bbc78bbc3",
+"00c351464d3c",
 "2026-12-26"
 ],
 "indirimler.html": [
@@ -2776,7 +2796,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"6e2bd75ef37d",
+"42db5d54b556",
 "2026-12-26"
 ],
 "nl/games/apex-legends.html": [
@@ -3064,7 +3084,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"76987381cfbe",
+"0e5bc8048b61",
 "2026-12-26"
 ],
 "nl/nieuws.html": [
@@ -3180,8 +3200,8 @@
 "2026-12-25"
 ],
 "nl/onderwerp/mobil.html": [
-"383eed54a4b1",
-"2026-12-25"
+"075e6d7468c5",
+"2026-12-26"
 ],
 "nl/onderwerp/modding.html": [
 "de55121068a5",
@@ -3255,8 +3275,12 @@
 "87a92ab4e73b",
 "2026-12-24"
 ],
+"nl/onderwerp/squareenix.html": [
+"8639193e14a8",
+"2026-12-26"
+],
 "nl/onderwerp/steam.html": [
-"13652f04dcf1",
+"520d13fb04b8",
 "2026-12-26"
 ],
 "nl/onderwerp/steamawards.html": [
@@ -3292,7 +3316,7 @@
 "2026-12-25"
 ],
 "nl/onderwerp/tur-haber.html": [
-"307673b0df81",
+"c4de81de101e",
 "2026-12-26"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -3312,8 +3336,8 @@
 "2026-12-25"
 ],
 "nl/onderwerp/valve.html": [
-"c6549fdbe826",
-"2026-12-20"
+"3132765ffab1",
+"2026-12-26"
 ],
 "nl/onderwerp/warframe.html": [
 "2587bdd730ab",
@@ -3376,7 +3400,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"d21dcda7c515",
+"7e9c2b19b5c3",
 "2026-12-26"
 ],
 "oyun/apex-legends.html": [
@@ -3872,8 +3896,8 @@
 "2026-12-25"
 ],
 "zh/huati/mobil.html": [
-"504295c0636b",
-"2026-12-25"
+"49cc1d63d717",
+"2026-12-26"
 ],
 "zh/huati/modding.html": [
 "06dd5e7e6b01",
@@ -3947,8 +3971,12 @@
 "1bb3033aa605",
 "2026-12-24"
 ],
+"zh/huati/squareenix.html": [
+"f24c46163963",
+"2026-12-26"
+],
 "zh/huati/steam.html": [
-"5c29aab411cf",
+"fc6d55057acb",
 "2026-12-26"
 ],
 "zh/huati/steamawards.html": [
@@ -3984,7 +4012,7 @@
 "2026-12-25"
 ],
 "zh/huati/tur-haber.html": [
-"bc4bee89f060",
+"bb85ca76baf7",
 "2026-12-26"
 ],
 "zh/huati/tur-indirim.html": [
@@ -4004,8 +4032,8 @@
 "2026-12-25"
 ],
 "zh/huati/valve.html": [
-"c2624909b705",
-"2026-12-20"
+"3d146bf012c0",
+"2026-12-26"
 ],
 "zh/huati/warframe.html": [
 "7e1b7e1deea1",
@@ -4048,7 +4076,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"4ea39a3dbcee",
+"db20540bc355",
 "2026-12-26"
 ],
 "zh/laiyuan.html": [
@@ -4072,7 +4100,7 @@
 "2026-12-25"
 ],
 "zh/youxi-xinwen.html": [
-"79bdfc2d6c3c",
+"6c5540fe898a",
 "2026-12-26"
 ],
 "zh/youxi/apex-legends.html": [

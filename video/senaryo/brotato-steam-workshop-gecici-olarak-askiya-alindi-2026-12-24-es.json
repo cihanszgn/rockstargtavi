@@ -1,0 +1,94 @@
+{
+ "id": "brotato-steam-workshop-gecici-olarak-askiya-alindi-2026-12-24",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Las nuevas subidas de mods quedaron pausadas por seguridad. Valve suspendió temporalmente el Steam Workshop de Brotato ante el aumento de malware.",
+   "veri": {
+    "ust_etiket": "ALERTA DE SEGURIDAD",
+    "baslik": "Steam Workshop de Brotato pausado",
+    "vurgu": [
+     "pausado"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "BROTATO WORKSHOP",
+    "alt": "Nuevos mods suspendidos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "El equipo confirmó archivos .dll maliciosos conectados a un servidor remoto y anunció que el taller volverá con aprobación previa.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Anuncio oficial en Steam",
+    "alinti": "El taller volverá en formato curado y requerirá aprobación del equipo antes de descargarse."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "COMUNICADO OFICIAL",
+    "alt": "Dalloks y el equipo EE"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Durante el descanso festivo no habrá subidas ni actualizaciones, así que evita copias de mods populares y denuncia archivos sospechosos.",
+   "veri": {
+    "baslik": "QUÉ DEBES SABER",
+    "maddeler": [
+     {
+      "metin": "Sin subidas durante el descanso festivo",
+      "tetik": "descanso"
+     },
+     {
+      "metin": "Evita copias de mods muy populares",
+      "tetik": "copias"
+     },
+     {
+      "metin": "Denuncia cualquier archivo sospechoso",
+      "tetik": "denuncia"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "SEGURIDAD EN MODS",
+    "alt": "La seguridad es primero"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Qué revisas antes de descargar un mod?",
+   "veri": {
+    "cagri": "Todos los detalles en la web",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias de videojuegos"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

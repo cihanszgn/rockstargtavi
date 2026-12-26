@@ -1,0 +1,94 @@
+{
+ "id": "brotato-steam-workshop-gecici-olarak-askiya-alindi-2026-12-24",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Les nouveaux ajouts de mods sont suspendus par sécurité. Valve a mis en pause le Steam Workshop de Brotato face aux malwares.",
+   "veri": {
+    "ust_etiket": "ALERTE SÉCURITÉ",
+    "baslik": "Steam Workshop de Brotato suspendu",
+    "vurgu": [
+     "suspendu"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "BROTATO WORKSHOP",
+    "alt": "Nouveaux ajouts suspendus"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Les développeurs signalent des fichiers .dll malveillants contactant un serveur distant et prévoient un retour avec validation préalable par les développeurs.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Annonce officielle Steam",
+    "alinti": "Le Workshop reviendra dans un format modéré nécessitant l'approbation des développeurs."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "ANNONCE OFFICIELLE",
+    "alt": "Dalloks et l'équipe EE"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Aucune publication n'est possible durant les congés de l'équipe, alors évite les copies de mods populaires et signale tout fichier suspect.",
+   "veri": {
+    "baslik": "CE QU'IL FAUT SAVOIR",
+    "maddeler": [
+     {
+      "metin": "Aucun ajout durant les congés",
+      "tetik": "congés"
+     },
+     {
+      "metin": "Méfie-toi des copies de mods populaires",
+      "tetik": "copies"
+     },
+     {
+      "metin": "Signale tout fichier suspect",
+      "tetik": "signale"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "SÉCURITÉ DES MODS",
+    "alt": "La sécurité avant tout"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Que vérifies-tu avant d'installer un mod ?",
+   "veri": {
+    "cagri": "Tout lire sur notre site",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actualités jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}
