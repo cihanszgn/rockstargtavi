@@ -300,10 +300,11 @@ def _gorsel_blogu(yol, cwd: pathlib.Path, timeout: float) -> dict:
 
 _SES_YOK = (
     "NO AUDIO: you cannot hear this clip. It is supplied as contact sheets of still frames taken from the clip itself; "
-    "every time below is on the clip's own clock (0s = clip start), not the source stream. Where the instructions ask you "
-    "to watch or listen, use only these frames and the timed transcript in the instructions. Never claim to have heard a "
-    "voice, tone, laughter, music or game sound. Evidence that neither the frames nor the transcript show is missing "
-    "evidence: treat it as missing and score low.")
+    "every time below is on the clip's own clock (0s = clip start), not the source stream. The missing audio is a known "
+    "limit of you, the reviewer, not a fault of the clip: it is not by itself a reason to lower the score. Where the "
+    "instructions ask you to watch or listen, judge from these frames and the timed transcript in the instructions. "
+    "Never claim to have heard a voice, tone, laughter, music or game sound. If a joke or moment depends on a sound that "
+    "neither the transcript nor the frames show, say so and do not credit it.")
 _SON_HATIRLATMA = ("Reminder: NO AUDIO was available. Judge only from the frames and the timed transcript above, and return "
                    "only the requested output.")
 

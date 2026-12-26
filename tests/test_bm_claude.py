@@ -475,3 +475,15 @@ def test_tasima_videoyu_saatli_karelere_cevirir_ve_ses_yok_der(cli, tmp_path, bo
             assert f'{sn:g}s' in metin
             n += 1
     assert n == planlar.adet
+
+
+def test_sessizlik_notu_klibi_cezalandirmaz(cli):
+    """Audio is always missing for Claude, so the note must not turn that into a mark-down of every clip."""
+    metin = ' '.join(cli.bc._SES_YOK.split())
+    dusuk = metin.lower()
+    assert 'score low' not in dusuk and 'treat it as missing' not in dusuk
+    assert 'not by itself a reason to lower the score' in dusuk
+    assert 'transcript' in dusuk and 'frames' in dusuk
+    assert 'never claim to have heard' in dusuk
+    assert 'depends on a sound that neither the transcript nor the frames show' in dusuk
+    assert 'say so' in dusuk and 'do not credit it' in dusuk
