@@ -1,0 +1,88 @@
+{
+ "id": "gta-vi-sixm-marka-basvurusu-roleplay-2026-12-26",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Le jeu de rôle reste sans confirmation officielle.",
+   "veri": {
+    "ust_etiket": "GTA VI",
+    "baslik": "Rumeur : lien avec SixM",
+    "vurgu": [
+     "Rumeur"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Aucune confirmation",
+    "alt": "Le jeu de rôle reste incertain"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Selon 3DJuegos, les demandes de marque SixM de Take-Two Interactive évoqueraient des outils pour serveurs dédiés et un espace commercial de créations des utilisateurs.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Les demandes évoqueraient des outils de serveurs et un espace commercial de contenus des utilisateurs."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Périmètre rapporté",
+    "alt": "Serveurs et créations des utilisateurs"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Le lien avec GTA VI reste non confirmé. La protection de marque serait aussi une explication possible.",
+   "veri": {
+    "baslik": "Les incertitudes",
+    "maddeler": [
+     {
+      "metin": "Lien avec GTA VI non confirmé"
+     },
+     {
+      "metin": "Possible protection de marque"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Fonction non confirmée",
+    "alt": "Rockstar n'a pas confirmé ce lien"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Aimeriez-vous une prise en charge du jeu de rôle?",
+   "veri": {
+    "cagri": "Souhaitez-vous du jeu de rôle?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Donnez votre avis en commentaire"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

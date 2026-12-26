@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"1cfea7e32bd1",
+"f389dae384e8",
 "2026-12-27"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"6ba5b76371ff",
+"9f8daa7ccf9f",
 "2026-12-27"
 ],
 "de/spiele/apex-legends.html": [
@@ -200,8 +200,8 @@
 "2026-11-16"
 ],
 "de/spiele/gta-6.html": [
-"9c0f29289e8a",
-"2026-12-25"
+"c149c666c73a",
+"2026-12-27"
 ],
 "de/spiele/halo-campaign-evolved.html": [
 "3c03904e99d6",
@@ -428,7 +428,7 @@
 "2026-12-25"
 ],
 "de/thema/gtavi.html": [
-"2bc8d2a7083f",
+"7dc1fc4e22fc",
 "2026-12-27"
 ],
 "de/thema/guncelleme.html": [
@@ -528,7 +528,7 @@
 "2026-12-26"
 ],
 "de/thema/steam.html": [
-"2eb95189d7b8",
+"82e18c105784",
 "2026-12-27"
 ],
 "de/thema/steamawards.html": [
@@ -560,11 +560,11 @@
 "2026-12-26"
 ],
 "de/thema/tur-guncelleme.html": [
-"b7d810f5ce6a",
+"d6fe5502c40e",
 "2026-12-27"
 ],
 "de/thema/tur-haber.html": [
-"3601b29d42ca",
+"a67bbca15a77",
 "2026-12-27"
 ],
 "de/thema/tur-indirim.html": [
@@ -652,7 +652,7 @@
 "2026-12-27"
 ],
 "en/game-news.html": [
-"f5daa5aee2a4",
+"6e30d9d8d685",
 "2026-12-27"
 ],
 "en/game/apex-legends.html": [
@@ -732,8 +732,8 @@
 "2026-11-16"
 ],
 "en/game/gta-6.html": [
-"458435cca7f2",
-"2026-12-25"
+"a056a7ba5230",
+"2026-12-27"
 ],
 "en/game/halo-campaign-evolved.html": [
 "92b900e27102",
@@ -936,7 +936,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"39832174b55f",
+"9a084076cc55",
 "2026-12-27"
 ],
 "en/languages.html": [
@@ -1064,7 +1064,7 @@
 "2026-12-25"
 ],
 "en/tag/gtavi.html": [
-"b7b7d1183ecd",
+"fad65220ff8b",
 "2026-12-27"
 ],
 "en/tag/guncelleme.html": [
@@ -1164,7 +1164,7 @@
 "2026-12-26"
 ],
 "en/tag/steam.html": [
-"fe0290474b76",
+"39643045716e",
 "2026-12-27"
 ],
 "en/tag/steamawards.html": [
@@ -1196,11 +1196,11 @@
 "2026-12-26"
 ],
 "en/tag/tur-guncelleme.html": [
-"0d9a747c6bad",
+"a44af04dc896",
 "2026-12-27"
 ],
 "en/tag/tur-haber.html": [
-"1a684084c8ca",
+"583baf4939c2",
 "2026-12-27"
 ],
 "en/tag/tur-indirim.html": [
@@ -1352,7 +1352,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"217aba348eb3",
+"c9804f6ea92c",
 "2026-12-27"
 ],
 "es/juego/apex-legends.html": [
@@ -1432,8 +1432,8 @@
 "2026-11-16"
 ],
 "es/juego/gta-6.html": [
-"be34d5912fea",
-"2026-12-25"
+"7ec74876f103",
+"2026-12-27"
 ],
 "es/juego/halo-campaign-evolved.html": [
 "831fc4a3fcc0",
@@ -1568,7 +1568,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"9fad6e996600",
+"b6f3dae040aa",
 "2026-12-27"
 ],
 "es/ofertas.html": [
@@ -1688,7 +1688,7 @@
 "2026-12-25"
 ],
 "es/tema/gtavi.html": [
-"1bb62feb1386",
+"879734ba5dea",
 "2026-12-27"
 ],
 "es/tema/guncelleme.html": [
@@ -1788,7 +1788,7 @@
 "2026-12-26"
 ],
 "es/tema/steam.html": [
-"33ab8c6caa8e",
+"ad6b960c2811",
 "2026-12-27"
 ],
 "es/tema/steamawards.html": [
@@ -1820,11 +1820,11 @@
 "2026-12-26"
 ],
 "es/tema/tur-guncelleme.html": [
-"ac885b15063d",
+"a076597a0180",
 "2026-12-27"
 ],
 "es/tema/tur-haber.html": [
-"b18437065743",
+"e5140883a86d",
 "2026-12-27"
 ],
 "es/tema/tur-indirim.html": [
@@ -1984,7 +1984,7 @@
 "2026-12-26"
 ],
 "etiket/gtavi.html": [
-"f6efff05b073",
+"c7a6245b25be",
 "2026-12-27"
 ],
 "etiket/guncelleme.html": [
@@ -2084,7 +2084,7 @@
 "2026-12-26"
 ],
 "etiket/steam.html": [
-"c604fc4dcbe9",
+"9a003359f1ee",
 "2026-12-27"
 ],
 "etiket/steamawards.html": [
@@ -2116,11 +2116,11 @@
 "2026-12-26"
 ],
 "etiket/tur-guncelleme.html": [
-"298dbb2e04a8",
+"a3c5a4225600",
 "2026-12-27"
 ],
 "etiket/tur-haber.html": [
-"68881b488dc6",
+"f13e69ac7261",
 "2026-12-27"
 ],
 "etiket/tur-indirim.html": [
@@ -2184,7 +2184,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"e1333a4424d2",
+"7b61c43d0ce6",
 "2026-12-27"
 ],
 "fr/calendrier-sorties.html": [
@@ -2272,7 +2272,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"d4c75a044536",
+"4b7770a561be",
 "2026-12-27"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2352,8 +2352,8 @@
 "2026-11-16"
 ],
 "fr/jeu/gta-6.html": [
-"38f44a1010e4",
-"2026-12-25"
+"9c598b67656e",
+"2026-12-27"
 ],
 "fr/jeu/halo-campaign-evolved.html": [
 "cd27b36a99f1",
@@ -2604,7 +2604,7 @@
 "2026-12-25"
 ],
 "fr/sujet/gtavi.html": [
-"df94993a50ee",
+"b7326530a785",
 "2026-12-27"
 ],
 "fr/sujet/guncelleme.html": [
@@ -2704,7 +2704,7 @@
 "2026-12-26"
 ],
 "fr/sujet/steam.html": [
-"9370cfae19b1",
+"2e3ddc572946",
 "2026-12-27"
 ],
 "fr/sujet/steamawards.html": [
@@ -2736,11 +2736,11 @@
 "2026-12-26"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"87cecbe0ae7e",
+"1371eb955d81",
 "2026-12-27"
 ],
 "fr/sujet/tur-haber.html": [
-"d7bf41485ae4",
+"2f8048691e86",
 "2026-12-27"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -2836,7 +2836,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"890d92de658a",
+"35d046942ce2",
 "2026-12-27"
 ],
 "indirimler.html": [
@@ -2856,7 +2856,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"bf48705cb442",
+"c32c02fc2f1f",
 "2026-12-27"
 ],
 "nl/games/apex-legends.html": [
@@ -2936,8 +2936,8 @@
 "2026-11-16"
 ],
 "nl/games/gta-6.html": [
-"b43ebd84db65",
-"2026-12-25"
+"da41df569e9a",
+"2026-12-27"
 ],
 "nl/games/halo-campaign-evolved.html": [
 "8c3b8499b280",
@@ -3144,7 +3144,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"3bdbafa4e6b0",
+"b3b0f3c7cc9c",
 "2026-12-27"
 ],
 "nl/nieuws.html": [
@@ -3252,7 +3252,7 @@
 "2026-12-25"
 ],
 "nl/onderwerp/gtavi.html": [
-"ed173696dc7b",
+"1fe20942cdb4",
 "2026-12-27"
 ],
 "nl/onderwerp/guncelleme.html": [
@@ -3352,7 +3352,7 @@
 "2026-12-26"
 ],
 "nl/onderwerp/steam.html": [
-"33ea61924cb1",
+"30deff350a66",
 "2026-12-27"
 ],
 "nl/onderwerp/steamawards.html": [
@@ -3384,11 +3384,11 @@
 "2026-12-26"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"f2a11a0d266e",
+"f59fa80cbbf8",
 "2026-12-27"
 ],
 "nl/onderwerp/tur-haber.html": [
-"3f1424a1a78e",
+"5c2b55a5915a",
 "2026-12-27"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -3472,7 +3472,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"dfb0f3db106b",
+"e4a6a76eaa11",
 "2026-12-27"
 ],
 "oyun/apex-legends.html": [
@@ -3552,8 +3552,8 @@
 "2026-11-16"
 ],
 "oyun/gta-6.html": [
-"aae1fe2ac4b9",
-"2026-12-25"
+"ed2a535f59b4",
+"2026-12-27"
 ],
 "oyun/halo-campaign-evolved.html": [
 "476ba04c2c90",
@@ -3960,7 +3960,7 @@
 "2026-12-25"
 ],
 "zh/huati/gtavi.html": [
-"c91bc1621842",
+"2aa3a397e307",
 "2026-12-27"
 ],
 "zh/huati/guncelleme.html": [
@@ -4060,7 +4060,7 @@
 "2026-12-26"
 ],
 "zh/huati/steam.html": [
-"4664e979af9c",
+"3269e1f8170d",
 "2026-12-27"
 ],
 "zh/huati/steamawards.html": [
@@ -4092,11 +4092,11 @@
 "2026-12-26"
 ],
 "zh/huati/tur-guncelleme.html": [
-"a735ed1ad136",
+"ffe691ab081c",
 "2026-12-27"
 ],
 "zh/huati/tur-haber.html": [
-"81c0b1ff6213",
+"7559737865e7",
 "2026-12-27"
 ],
 "zh/huati/tur-indirim.html": [
@@ -4160,7 +4160,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"d751d2e311b4",
+"b30f1df464fa",
 "2026-12-27"
 ],
 "zh/laiyuan.html": [
@@ -4184,7 +4184,7 @@
 "2026-12-26"
 ],
 "zh/youxi-xinwen.html": [
-"0e8edf977d16",
+"bb6a37e4e048",
 "2026-12-27"
 ],
 "zh/youxi/apex-legends.html": [
@@ -4264,8 +4264,8 @@
 "2026-11-16"
 ],
 "zh/youxi/gta-6.html": [
-"48277242ef02",
-"2026-12-25"
+"2273bcb6be46",
+"2026-12-27"
 ],
 "zh/youxi/halo-campaign-evolved.html": [
 "7e2cd215be95",

@@ -1,0 +1,88 @@
+{
+ "id": "gta-vi-sixm-marka-basvurusu-roleplay-2026-12-26",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "El soporte para roleplay sigue sin confirmarse.",
+   "veri": {
+    "ust_etiket": "GTA VI",
+    "baslik": "Rumor: vínculo con SixM",
+    "vurgu": [
+     "Rumor"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Sin confirmación oficial",
+    "alt": "El roleplay sigue sin anunciarse"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Según 3DJuegos, las supuestas solicitudes de SixM de Take-Two Interactive contemplan herramientas para servidores dedicados y un mercado de creaciones de usuarios.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Las solicitudes incluirían herramientas de servidores y un mercado de contenidos de usuarios."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Alcance descrito",
+    "alt": "Servidores y contenido de usuarios"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "El vínculo con GTA VI no está confirmado. La protección de marca también figura como posible explicación.",
+   "veri": {
+    "baslik": "Lo que sigue sin confirmarse",
+    "maddeler": [
+     {
+      "metin": "Vínculo con GTA VI sin confirmar"
+     },
+     {
+      "metin": "Posible protección de marca"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Función no confirmada",
+    "alt": "Rockstar no ha confirmado el vínculo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Te gustaría tener soporte para roleplay?",
+   "veri": {
+    "cagri": "¿Te gustaría tener soporte para roleplay?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Comparte tu opinión en los comentarios"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

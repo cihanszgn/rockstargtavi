@@ -1,0 +1,91 @@
+{
+ "id": "persona-5-the-phantom-x-elizabeth-visions-in-velvet-2026-12-26",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Event activities can earn Elizabeth a Christmas Outfit.",
+   "veri": {
+    "ust_etiket": "Persona 5: The Phantom X",
+    "baslik": "Elizabeth's Christmas Outfit",
+    "vurgu": [
+     "Christmas Outfit"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Elizabeth",
+    "alt": "Visions in Velvet"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Elizabeth features as a 5★ character in the Persona 3 Reload Special Event. There's also a new side story and a new boss challenge.",
+   "veri": {
+    "baslik": "Event contents",
+    "maddeler": [
+     {
+      "metin": "Elizabeth: 5★ character"
+     },
+     {
+      "metin": "New side story"
+     },
+     {
+      "metin": "New boss challenge"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Special Event",
+    "alt": "Persona 3 Reload"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "The official Steam announcement sets the deadline at February 2, 2027.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "The event runs until February 2, 2027."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Event deadline",
+    "alt": "February 2, 2027"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Are you more interested in the story or the boss challenge?",
+   "veri": {
+    "cagri": "Story or boss challenge?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Share your thoughts"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

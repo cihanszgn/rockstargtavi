@@ -1,0 +1,91 @@
+{
+ "id": "persona-5-the-phantom-x-elizabeth-visions-in-velvet-2026-12-26",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Les activités peuvent offrir une tenue de Noël à Elizabeth.",
+   "veri": {
+    "ust_etiket": "Persona 5: The Phantom X",
+    "baslik": "Elizabeth : tenue de Noël",
+    "vurgu": [
+     "tenue de Noël"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Elizabeth",
+    "alt": "Visions in Velvet"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Elizabeth figure comme personnage 5★ dans l'événement spécial Persona 3 Reload. Une nouvelle histoire annexe et un nouveau défi de boss sont également proposés.",
+   "veri": {
+    "baslik": "Contenu de l'événement",
+    "maddeler": [
+     {
+      "metin": "Elizabeth : personnage 5★"
+     },
+     {
+      "metin": "Nouvelle histoire annexe"
+     },
+     {
+      "metin": "Nouveau défi de boss"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Événement spécial",
+    "alt": "Persona 3 Reload"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "L'annonce officielle sur Steam fixe la fin au 2 février 2027.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "L'événement se termine le 2 février 2027."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Fin de l'événement",
+    "alt": "2 février 2027"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Vous préférez découvrir l'histoire ou relever le défi de boss ?",
+   "veri": {
+    "cagri": "Histoire ou défi de boss ?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Donnez votre avis"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

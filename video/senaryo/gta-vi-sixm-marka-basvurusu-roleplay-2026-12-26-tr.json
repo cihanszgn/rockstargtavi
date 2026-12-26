@@ -1,0 +1,88 @@
+{
+ "id": "gta-vi-sixm-marka-basvurusu-roleplay-2026-12-26",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Rol yapma desteği henüz doğrulanmadı.",
+   "veri": {
+    "ust_etiket": "GTA VI",
+    "baslik": "İddia: SixM bağlantısı",
+    "vurgu": [
+     "İddia"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Resmî teyit yok",
+    "alt": "Rol yapma desteği belirsiz"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos'a göre Take-Two Interactive'in SixM başvuruları sunucu araçlarını ve kullanıcı içeriklerinin satışını kapsıyor olabilir.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Başvuruların sunucu araçlarını ve kullanıcı içeriği satışını kapsadığı öne sürülüyor."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Aktarılan kapsam",
+    "alt": "Sunucular ve kullanıcı içerikleri"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "GTA VI bağlantısı belirsiz; marka koruması da olası açıklamalar arasında.",
+   "veri": {
+    "baslik": "Belirsiz kalanlar",
+    "maddeler": [
+     {
+      "metin": "GTA VI bağlantısı doğrulanmadı"
+     },
+     {
+      "metin": "Marka koruması ihtimali"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Kesinleşmiş özellik yok",
+    "alt": "Rockstar bağlantıyı doğrulamadı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Rol yapma desteği ister misin?",
+   "veri": {
+    "cagri": "Rol yapma desteği ister misin?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Görüşünü yorumlarda paylaş"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

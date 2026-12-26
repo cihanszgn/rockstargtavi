@@ -1,0 +1,88 @@
+{
+ "id": "gta-vi-sixm-marka-basvurusu-roleplay-2026-12-26",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Roleplay support remains unconfirmed.",
+   "veri": {
+    "ust_etiket": "GTA VI",
+    "baslik": "Rumor: SixM connection",
+    "vurgu": [
+     "Rumor"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "No official confirmation",
+    "alt": "Roleplay support remains uncertain"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "According to 3DJuegos, Take-Two Interactive's reported SixM trademark filings describe dedicated server tools and a marketplace for content created by users.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Reported filings describe server tools and a marketplace for user content."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Reported scope",
+    "alt": "Servers and user content"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "A GTA VI connection has not been confirmed. Trademark protection is another possible explanation mentioned in the report.",
+   "veri": {
+    "baslik": "What remains uncertain",
+    "maddeler": [
+     {
+      "metin": "GTA VI connection unconfirmed"
+     },
+     {
+      "metin": "Trademark protection is another possibility"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "No confirmed feature",
+    "alt": "Rockstar has not confirmed the link"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Would you want roleplay support?",
+   "veri": {
+    "cagri": "Would you want roleplay support?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Share your view in the comments"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "id": "persona-5-the-phantom-x-elizabeth-visions-in-velvet-2026-12-26",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Etkinlik faaliyetleri Noel kıyafeti kazandırabiliyor.",
+   "veri": {
+    "ust_etiket": "Persona 5: The Phantom X",
+    "baslik": "Elizabeth için Noel kıyafeti",
+    "vurgu": [
+     "Noel kıyafeti"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "Elizabeth",
+    "alt": "Visions in Velvet"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Elizabeth, 5★ karakter olarak etkinlikte. Yeni yan hikâye ve boss mücadelesi de var.",
+   "veri": {
+    "baslik": "Etkinlik içeriği",
+    "maddeler": [
+     {
+      "metin": "Elizabeth: 5★ karakter"
+     },
+     {
+      "metin": "Yeni yan hikâye"
+     },
+     {
+      "metin": "Yeni boss mücadelesi"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "Özel etkinlik",
+    "alt": "Persona 3 Reload"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Steam'deki duyuruya göre etkinlik 2 Şubat 2027'ye kadar sürecek.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "Etkinlik 2 Şubat 2027'ye kadar sürecek."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "Etkinlik takvimi",
+    "alt": "2 Şubat 2027"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Hikâye mi, boss mücadelesi mi ilgini çekiyor?",
+   "veri": {
+    "cagri": "Hikâye mi, boss mücadelesi mi?",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Görüşünü yorumlara yaz"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
