@@ -686,6 +686,20 @@
   "url": "https://www.youtube.com/shorts/Gb7g-LqqC2E",
   "zaman": "2026-12-07T10:45:16+00:00"
  },
+ "deathloop-epic-games-store-ucretsiz-2026-12-25|tr|youtube|short": {
+  "bicim": "short",
+  "boyut": 3684648,
+  "dil": "tr",
+  "durum": "tamam",
+  "id": "deathloop-epic-games-store-ucretsiz-2026-12-25",
+  "kimlik": "I3_ojQgKpyQ",
+  "niyet_zamani": "2026-12-26T10:44:46+00:00",
+  "oturum": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,localizations&upload_id=AEM5jnF_Rqp7XyTjzJlkltfuv11dKxxVZGL3qXirek9cY0CpPqcB_hKJUrusOU_v1i3GjhsZ5SsvpWDYu6kjREe6Hv5339BDBojZjqo8hMuQeA",
+  "platform": "youtube",
+  "sosyal_tur": "haber",
+  "url": "https://www.youtube.com/shorts/I3_ojQgKpyQ",
+  "zaman": "2026-12-26T10:44:46+00:00"
+ },
  "delta-force-brakkesh-2-aurora-faction-map-devblog-2026-11-15|tr|instagram|gorsel": {
   "bicim": "gorsel",
   "dil": "tr",
@@ -1432,6 +1446,20 @@
   "sosyal_tur": "haber",
   "url": "https://www.instagram.com/p/Df62V_aHI6X/",
   "zaman": "2026-11-19T10:18:42+00:00"
+ },
+ "ffxiv-rmt-botting-yaptirim-2026-12-17-23|tr|instagram|gorsel": {
+  "bicim": "gorsel",
+  "dil": "tr",
+  "durum": "tamam",
+  "icerik_dili": "tr",
+  "id": "ffxiv-rmt-reklami-yaptirim-2026-12-17-23",
+  "kapsayici": "17879240061694894",
+  "kimlik": "18145894909626202",
+  "niyet_zamani": "2026-12-26T10:44:46+00:00",
+  "platform": "instagram",
+  "sosyal_tur": "haber",
+  "url": "https://www.instagram.com/p/DhaKvX2BA0x/",
+  "zaman": "2026-12-26T10:44:46+00:00"
  },
  "ffxiv-road-to-evercold-free-login-2026-11-18|es|instagram|reel": {
   "bicim": "reel",
