@@ -1,0 +1,92 @@
+{
+ "id": "fortnite-ea-javelin-linux-steamos-2026-12-26",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Linux oyuncuları için yeni bir iddia gündemde. 3DJuegos, Fortnite Linux betasını ve EA'in SteamOS araştırmasını aktardı.",
+   "veri": {
+    "ust_etiket": "İDDİA • LİNUX",
+    "baslik": "İddia: Fortnite Linux betası ve EA SteamOS",
+    "vurgu": [
+     "Fortnite",
+     "Linux"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "LİNUX VE STEAMOS",
+    "alt": "3DJuegos haberi"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos, Epic Games'in Fortnite'ı Proton ve Easy Anti-Cheat ile Linux'ta test ettiğini yazdı.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Epic Games, Fortnite'ı Proton ve Easy Anti-Cheat ile Linux'ta beta olarak test ederken EA, Javelin için SteamOS'u araştırıyor."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "KAYNAK: 3DJUEGOS",
+    "alt": "Doğrulanmamış iddia"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "EA iş ilanında SteamOS ve ARM64 geçiyor. Fortnite ise Güvenli Önyükleme şartı yüzünden Steam Deck'te resmî değil.",
+   "veri": {
+    "baslik": "Öne Çıkan Detaylar",
+    "maddeler": [
+     {
+      "metin": "Fortnite, beş Linux dağıtımında beta testinde"
+     },
+     {
+      "metin": "EA Javelin, SteamOS ve ARM64 için araştırılıyor"
+     },
+     {
+      "metin": "Steam Deck için Güvenli Önyükleme şartı sürüyor"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ANTİ-HİLE ADIMLARI",
+    "alt": "Resmî teyit yok"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Linux'ta çok oyunculu oyun oynar mısın?",
+   "veri": {
+    "cagri": "Tüm detaylar sitede",
+    "alt": "Linux ve SteamOS gelişmelerini oku"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Güncel oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

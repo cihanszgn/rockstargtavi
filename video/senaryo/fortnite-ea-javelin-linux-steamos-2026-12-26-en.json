@@ -1,0 +1,92 @@
+{
+ "id": "fortnite-ea-javelin-linux-steamos-2026-12-26",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "PC multiplayer on Linux could be shifting soon. According to 3DJuegos, Epic Games is testing Fortnite on Linux while EA explores SteamOS.",
+   "veri": {
+    "ust_etiket": "RUMOR • LINUX",
+    "baslik": "Rumor: Fortnite Linux beta and EA SteamOS",
+    "vurgu": [
+     "Fortnite",
+     "Linux"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "LINUX AND STEAMOS",
+    "alt": "Reported by 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "The unverified report says Epic Games is running Fortnite in beta on Linux using Proton and the second version of Easy Anti-Cheat.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Epic Games is testing Fortnite on Linux in beta via Proton and Easy Anti-Cheat, while EA explores SteamOS for Javelin."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE: 3DJUEGOS",
+    "alt": "Unverified report"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "An EA job listing mentions ARM64 and SteamOS with no confirmed dates. Meanwhile, Fortnite lacks official Steam Deck support over startup security.",
+   "veri": {
+    "baslik": "Key Reported Details",
+    "maddeler": [
+     {
+      "metin": "Fortnite tested on Bazzite, Fedora, and Ubuntu"
+     },
+     {
+      "metin": "EA Javelin exploring SteamOS and ARM64 support"
+     },
+     {
+      "metin": "Steam Deck not officially supported yet"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ANTI-CHEAT SHIFT",
+    "alt": "No official confirmation"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Would you switch to Linux for multiplayer?",
+   "veri": {
+    "cagri": "Read the full report",
+    "alt": "All Linux and SteamOS details online"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Daily gaming news"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

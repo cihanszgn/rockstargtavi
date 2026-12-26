@@ -1,0 +1,92 @@
+{
+ "id": "fortnite-ea-javelin-linux-steamos-2026-12-26",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "El multijugador en Linux podría dar un gran paso. Según 3DJuegos, Fortnite ya se prueba en Linux y EA explora SteamOS.",
+   "veri": {
+    "ust_etiket": "RUMOR • LINUX",
+    "baslik": "Rumor: Fortnite en Linux y EA con SteamOS",
+    "vurgu": [
+     "Fortnite",
+     "Linux"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "LINUX Y STEAMOS",
+    "alt": "Según 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "El medio señala que Epic Games prueba Fortnite en beta mediante Proton y la segunda versión de Easy Anti-Cheat sin confirmar oficialmente.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Epic Games prueba Fortnite en Linux con Proton y Easy Anti-Cheat, mientras Electronic Arts explora llevar Javelin a SteamOS."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "FUENTE: 3DJUEGOS",
+    "alt": "Sin confirmación oficial"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "La oferta de EA menciona ARM64 y SteamOS sin fechas. Además, Fortnite sigue sin soporte oficial en Steam Deck por Arranque Seguro.",
+   "veri": {
+    "baslik": "Detalles Clave",
+    "maddeler": [
+     {
+      "metin": "Fortnite en pruebas en Bazzite, Fedora y Ubuntu"
+     },
+     {
+      "metin": "EA Javelin explora soporte para SteamOS y ARM64"
+     },
+     {
+      "metin": "Steam Deck sin soporte oficial por Arranque Seguro"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "AVANCE ANTITRAMPAS",
+    "alt": "Reporte sin confirmar"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Dejarías Windows por Linux para jugar?",
+   "veri": {
+    "cagri": "Lee el reporte completo",
+    "alt": "Todos los detalles de Linux y SteamOS"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias de videojuegos"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

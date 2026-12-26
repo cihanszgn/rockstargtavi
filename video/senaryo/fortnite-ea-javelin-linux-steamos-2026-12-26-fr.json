@@ -1,0 +1,92 @@
+{
+ "id": "fortnite-ea-javelin-linux-steamos-2026-12-26",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Le multijoueur sur Linux pourrait bientôt évoluer. Selon 3DJuegos, Epic Games teste Fortnite sur Linux pendant qu'EA explore SteamOS.",
+   "veri": {
+    "ust_etiket": "RUMEUR • LINUX",
+    "baslik": "Rumeur : Fortnite sur Linux et EA SteamOS",
+    "vurgu": [
+     "Fortnite",
+     "Linux"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "LINUX ET STEAMOS",
+    "alt": "Rapporté par 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Ce rapport non confirmé indique qu'Epic Games teste Fortnite en bêta sur Linux avec Proton et la deuxième version d'Easy Anti-Cheat.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Epic Games testerait Fortnite en bêta sur Linux via Proton et Easy Anti-Cheat, tandis qu'EA explorerait SteamOS pour Javelin."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE : 3DJUEGOS",
+    "alt": "Information non confirmée"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Une offre d'EA mentionne ARM64 et SteamOS sans date. Fortnite reste toutefois sans support officiel sur Steam Deck faute de démarrage sécurisé.",
+   "veri": {
+    "baslik": "Points Clés",
+    "maddeler": [
+     {
+      "metin": "Fortnite testé sur Bazzite, Fedora et Ubuntu"
+     },
+     {
+      "metin": "EA Javelin explore SteamOS et Windows ARM64"
+     },
+     {
+      "metin": "Steam Deck sans support officiel"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ANTI-TRICHE LINUX",
+    "alt": "Sans confirmation officielle"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Passeriez-vous sur Linux pour jouer en ligne ?",
+   "veri": {
+    "cagri": "Lire l'article complet",
+    "alt": "Tous les détails Linux et SteamOS"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actualité jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

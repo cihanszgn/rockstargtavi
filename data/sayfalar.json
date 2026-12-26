@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"6d248449a4d8",
+"cce2e2acba5a",
 "2026-12-26"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"5417afca47ea",
+"88e49ab27758",
 "2026-12-26"
 ],
 "de/spiele/apex-legends.html": [
@@ -192,8 +192,8 @@
 "2026-11-16"
 ],
 "de/spiele/fortnite.html": [
-"3ee201c57c9e",
-"2026-12-25"
+"54fbeca14728",
+"2026-12-26"
 ],
 "de/spiele/genshin-impact.html": [
 "f5ad69168c6c",
@@ -216,8 +216,8 @@
 "2026-12-24"
 ],
 "de/spiele/index.html": [
-"eff5a0f4889e",
-"2026-12-25"
+"caa1eacf9fcb",
+"2026-12-26"
 ],
 "de/spiele/knight-online.html": [
 "060ffcc8781a",
@@ -379,8 +379,12 @@
 "62c7bef4b08d",
 "2026-12-24"
 ],
+"de/thema/electronicarts.html": [
+"b4fc91feeb61",
+"2026-12-26"
+],
 "de/thema/epicgames.html": [
-"da3165ba7abf",
+"ba94e65362fb",
 "2026-12-26"
 ],
 "de/thema/epicgamesstore.html": [
@@ -396,7 +400,7 @@
 "2026-12-25"
 ],
 "de/thema/fortnite.html": [
-"6f76c4b78743",
+"2acc13f512d8",
 "2026-12-26"
 ],
 "de/thema/forzahorizon6.html": [
@@ -464,8 +468,8 @@
 "2026-12-25"
 ],
 "de/thema/pc.html": [
-"8e6d32cf4beb",
-"2026-12-25"
+"f40863f451ab",
+"2026-12-26"
 ],
 "de/thema/pcstoretogether.html": [
 "814f2d0dd443",
@@ -552,7 +556,7 @@
 "2026-12-25"
 ],
 "de/thema/tur-haber.html": [
-"eb79bdaa830f",
+"e6007e8acbab",
 "2026-12-26"
 ],
 "de/thema/tur-indirim.html": [
@@ -640,7 +644,7 @@
 "2026-12-26"
 ],
 "en/game-news.html": [
-"6a010d4d226b",
+"f6bf185b2d05",
 "2026-12-26"
 ],
 "en/game/apex-legends.html": [
@@ -712,8 +716,8 @@
 "2026-11-16"
 ],
 "en/game/fortnite.html": [
-"16e85e4caa49",
-"2026-12-25"
+"16cdebc91784",
+"2026-12-26"
 ],
 "en/game/genshin-impact.html": [
 "0e1cd59c0527",
@@ -736,8 +740,8 @@
 "2026-12-24"
 ],
 "en/game/index.html": [
-"e731794aad84",
-"2026-12-25"
+"887b06310384",
+"2026-12-26"
 ],
 "en/game/knight-online.html": [
 "7459042a3f7d",
@@ -924,7 +928,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"f72a21897266",
+"82661f6c5f8a",
 "2026-12-26"
 ],
 "en/languages.html": [
@@ -1003,8 +1007,12 @@
 "cc7992f087a9",
 "2026-12-24"
 ],
+"en/tag/electronicarts.html": [
+"eebbea7f21bb",
+"2026-12-26"
+],
 "en/tag/epicgames.html": [
-"ccc0fcdd6d58",
+"a7220b81aeae",
 "2026-12-26"
 ],
 "en/tag/epicgamesstore.html": [
@@ -1020,7 +1028,7 @@
 "2026-12-25"
 ],
 "en/tag/fortnite.html": [
-"2f01dd8b7466",
+"aa102f0618fe",
 "2026-12-26"
 ],
 "en/tag/forzahorizon6.html": [
@@ -1088,8 +1096,8 @@
 "2026-12-25"
 ],
 "en/tag/pc.html": [
-"381f0ede91d3",
-"2026-12-25"
+"1d1e6a9009e4",
+"2026-12-26"
 ],
 "en/tag/pcstoretogether.html": [
 "f62ec96138de",
@@ -1176,7 +1184,7 @@
 "2026-12-25"
 ],
 "en/tag/tur-haber.html": [
-"adc6a44e6ac7",
+"9285708c32f5",
 "2026-12-26"
 ],
 "en/tag/tur-indirim.html": [
@@ -1328,7 +1336,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"3cca12032318",
+"d67f7145856e",
 "2026-12-26"
 ],
 "es/juego/apex-legends.html": [
@@ -1400,8 +1408,8 @@
 "2026-11-16"
 ],
 "es/juego/fortnite.html": [
-"07840f8ddd48",
-"2026-12-25"
+"0afb5851c971",
+"2026-12-26"
 ],
 "es/juego/genshin-impact.html": [
 "83b71d8e6a15",
@@ -1424,8 +1432,8 @@
 "2026-12-24"
 ],
 "es/juego/index.html": [
-"d3f5ced70160",
-"2026-12-25"
+"65f7e7a35e1f",
+"2026-12-26"
 ],
 "es/juego/knight-online.html": [
 "ddcfe4f0d44b",
@@ -1544,7 +1552,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"96845e342d3d",
+"ee46d01ae772",
 "2026-12-26"
 ],
 "es/ofertas.html": [
@@ -1615,8 +1623,12 @@
 "374f24b9b6b2",
 "2026-12-24"
 ],
+"es/tema/electronicarts.html": [
+"32d0fd289cea",
+"2026-12-26"
+],
 "es/tema/epicgames.html": [
-"55fd866d3494",
+"8136d56c9d55",
 "2026-12-26"
 ],
 "es/tema/epicgamesstore.html": [
@@ -1632,7 +1644,7 @@
 "2026-12-25"
 ],
 "es/tema/fortnite.html": [
-"407616579f6d",
+"80feaa78adba",
 "2026-12-26"
 ],
 "es/tema/forzahorizon6.html": [
@@ -1700,8 +1712,8 @@
 "2026-12-25"
 ],
 "es/tema/pc.html": [
-"4cb67da18a91",
-"2026-12-25"
+"92a2dea5a4b1",
+"2026-12-26"
 ],
 "es/tema/pcstoretogether.html": [
 "a07e59b8a093",
@@ -1788,7 +1800,7 @@
 "2026-12-25"
 ],
 "es/tema/tur-haber.html": [
-"a4988cd0609f",
+"c65e4076b90e",
 "2026-12-26"
 ],
 "es/tema/tur-indirim.html": [
@@ -1899,8 +1911,12 @@
 "3d17d9c812a1",
 "2026-12-24"
 ],
+"etiket/electronicarts.html": [
+"661881a94a41",
+"2026-12-26"
+],
 "etiket/epicgames.html": [
-"3a6421908770",
+"737988d22533",
 "2026-12-26"
 ],
 "etiket/epicgamesstore.html": [
@@ -1916,7 +1932,7 @@
 "2026-12-25"
 ],
 "etiket/fortnite.html": [
-"3933516253a9",
+"3d901789ed0b",
 "2026-12-26"
 ],
 "etiket/forzahorizon6.html": [
@@ -1984,8 +2000,8 @@
 "2026-12-26"
 ],
 "etiket/pc.html": [
-"8ac435f3248e",
-"2026-12-25"
+"625a11d5304e",
+"2026-12-26"
 ],
 "etiket/pcstoretogether.html": [
 "5ab706fa9938",
@@ -2072,7 +2088,7 @@
 "2026-12-25"
 ],
 "etiket/tur-haber.html": [
-"26dc6b5426e7",
+"acb35eecb6f1",
 "2026-12-26"
 ],
 "etiket/tur-indirim.html": [
@@ -2136,7 +2152,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"863b90d3dafc",
+"a1841d4ebb9f",
 "2026-12-26"
 ],
 "fr/calendrier-sorties.html": [
@@ -2224,7 +2240,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"93b1dc80b373",
+"0f980fed2e11",
 "2026-12-26"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2296,8 +2312,8 @@
 "2026-11-16"
 ],
 "fr/jeu/fortnite.html": [
-"27c41a05292e",
-"2026-12-25"
+"4927a81f5bb9",
+"2026-12-26"
 ],
 "fr/jeu/genshin-impact.html": [
 "d78b8be84079",
@@ -2320,8 +2336,8 @@
 "2026-12-24"
 ],
 "fr/jeu/index.html": [
-"fc7dc120b216",
-"2026-12-25"
+"57dd1df42e09",
+"2026-12-26"
 ],
 "fr/jeu/knight-online.html": [
 "8be189bb5bf2",
@@ -2507,8 +2523,12 @@
 "bf585f03dd92",
 "2026-12-24"
 ],
+"fr/sujet/electronicarts.html": [
+"8d745a951cba",
+"2026-12-26"
+],
 "fr/sujet/epicgames.html": [
-"e66e07f0bdfb",
+"ada42df452d8",
 "2026-12-26"
 ],
 "fr/sujet/epicgamesstore.html": [
@@ -2524,7 +2544,7 @@
 "2026-12-25"
 ],
 "fr/sujet/fortnite.html": [
-"7ebdc4bc6372",
+"44a58b6edc64",
 "2026-12-26"
 ],
 "fr/sujet/forzahorizon6.html": [
@@ -2592,8 +2612,8 @@
 "2026-12-25"
 ],
 "fr/sujet/pc.html": [
-"2c7d5b4384f8",
-"2026-12-25"
+"2889ec1ff50d",
+"2026-12-26"
 ],
 "fr/sujet/pcstoretogether.html": [
 "d3fa2ec5d33a",
@@ -2680,7 +2700,7 @@
 "2026-12-25"
 ],
 "fr/sujet/tur-haber.html": [
-"7c7cff324272",
+"6516566a1cc1",
 "2026-12-26"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -2776,7 +2796,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"40e379542e4d",
+"6c7f3ee81434",
 "2026-12-26"
 ],
 "indirimler.html": [
@@ -2796,7 +2816,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"42db5d54b556",
+"bd530047d343",
 "2026-12-26"
 ],
 "nl/games/apex-legends.html": [
@@ -2868,8 +2888,8 @@
 "2026-11-16"
 ],
 "nl/games/fortnite.html": [
-"00fd3af78a3e",
-"2026-12-25"
+"4eba216ccb77",
+"2026-12-26"
 ],
 "nl/games/genshin-impact.html": [
 "224b12802e17",
@@ -2892,8 +2912,8 @@
 "2026-12-24"
 ],
 "nl/games/index.html": [
-"776174dd7c83",
-"2026-12-25"
+"9d16355f2992",
+"2026-12-26"
 ],
 "nl/games/knight-online.html": [
 "038174e91975",
@@ -3084,7 +3104,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"6e0a693d29ef",
+"9b7bd0e52a7a",
 "2026-12-26"
 ],
 "nl/nieuws.html": [
@@ -3143,8 +3163,12 @@
 "9de56c1d3f3b",
 "2026-12-24"
 ],
+"nl/onderwerp/electronicarts.html": [
+"21f4b55c217a",
+"2026-12-26"
+],
 "nl/onderwerp/epicgames.html": [
-"a346ce5b8800",
+"94f25885e71b",
 "2026-12-26"
 ],
 "nl/onderwerp/epicgamesstore.html": [
@@ -3160,7 +3184,7 @@
 "2026-12-25"
 ],
 "nl/onderwerp/fortnite.html": [
-"b77a2ffe6f2d",
+"1242de761a51",
 "2026-12-26"
 ],
 "nl/onderwerp/forzahorizon6.html": [
@@ -3228,8 +3252,8 @@
 "2026-12-25"
 ],
 "nl/onderwerp/pc.html": [
-"5b8cca841307",
-"2026-12-25"
+"47e1f0beb630",
+"2026-12-26"
 ],
 "nl/onderwerp/pcstoretogether.html": [
 "2449ee71f76e",
@@ -3316,7 +3340,7 @@
 "2026-12-25"
 ],
 "nl/onderwerp/tur-haber.html": [
-"c4de81de101e",
+"ae7ce71911f6",
 "2026-12-26"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -3400,7 +3424,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"ca06ce69eadf",
+"403990e58fb1",
 "2026-12-26"
 ],
 "oyun/apex-legends.html": [
@@ -3472,8 +3496,8 @@
 "2026-11-16"
 ],
 "oyun/fortnite.html": [
-"209d7bdf943d",
-"2026-12-25"
+"64ac7fa5a9e0",
+"2026-12-26"
 ],
 "oyun/genshin-impact.html": [
 "8b8684c1d03e",
@@ -3496,8 +3520,8 @@
 "2026-12-24"
 ],
 "oyun/index.html": [
-"b99f3af88f3b",
-"2026-12-25"
+"474ad1a6cd02",
+"2026-12-26"
 ],
 "oyun/knight-online.html": [
 "41fccc577cd1",
@@ -3839,8 +3863,12 @@
 "ca5b94aef685",
 "2026-12-24"
 ],
+"zh/huati/electronicarts.html": [
+"a3c93b5d58a7",
+"2026-12-26"
+],
 "zh/huati/epicgames.html": [
-"397dadd71e1f",
+"4ca4af7e0a23",
 "2026-12-26"
 ],
 "zh/huati/epicgamesstore.html": [
@@ -3856,7 +3884,7 @@
 "2026-12-25"
 ],
 "zh/huati/fortnite.html": [
-"4ad0f3d72c37",
+"d82598f6fefc",
 "2026-12-26"
 ],
 "zh/huati/forzahorizon6.html": [
@@ -3924,8 +3952,8 @@
 "2026-12-25"
 ],
 "zh/huati/pc.html": [
-"54d4ad8f5fd2",
-"2026-12-25"
+"af3b3be6b77e",
+"2026-12-26"
 ],
 "zh/huati/pcstoretogether.html": [
 "104acad386fa",
@@ -4012,7 +4040,7 @@
 "2026-12-25"
 ],
 "zh/huati/tur-haber.html": [
-"bb85ca76baf7",
+"7f7553329c71",
 "2026-12-26"
 ],
 "zh/huati/tur-indirim.html": [
@@ -4076,7 +4104,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"b1c4ef54478e",
+"95f5d3ba28ae",
 "2026-12-26"
 ],
 "zh/laiyuan.html": [
@@ -4100,7 +4128,7 @@
 "2026-12-26"
 ],
 "zh/youxi-xinwen.html": [
-"6c5540fe898a",
+"ff3e1949dd20",
 "2026-12-26"
 ],
 "zh/youxi/apex-legends.html": [
@@ -4172,8 +4200,8 @@
 "2026-11-16"
 ],
 "zh/youxi/fortnite.html": [
-"a2d9294d7461",
-"2026-12-25"
+"ea73d63abb46",
+"2026-12-26"
 ],
 "zh/youxi/genshin-impact.html": [
 "2024f050acb4",
@@ -4196,8 +4224,8 @@
 "2026-12-24"
 ],
 "zh/youxi/index.html": [
-"d79cc8064b15",
-"2026-12-25"
+"a4d97e62efa4",
+"2026-12-26"
 ],
 "zh/youxi/knight-online.html": [
 "58e368b9bbf6",

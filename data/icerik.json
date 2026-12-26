@@ -1,5 +1,123 @@
 [
  {
+  "id": "fortnite-ea-javelin-linux-steamos-2026-12-26",
+  "oyun": "Fortnite",
+  "tarih": "2026-12-26",
+  "tur": "haber",
+  "platform": [
+   "PC",
+   "Linux"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "3DJuegos",
+    "url": "https://www.3djuegos.com/juegos/fortnite/noticias/linux-cada-vez-mejor-para-jugar-a-videojuegos-ea-epic-games-quieren-derribar-mayores-barreras-gaming-pc"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "İddia: Fortnite Linux betası ve EA Javelin SteamOS adımı",
+    "ozet": "3DJuegos'un aktardığına göre Epic Games Fortnite'ı Linux'ta beta olarak test ederken EA de Javelin'i SteamOS için araştırıyor.",
+    "metin": "3DJuegos'un 26 Aralık 2026 tarihli haberine göre, Epic Games'in Fortnite için Linux desteğini test ettiği ve Electronic Arts'ın EA Javelin Anticheat sistemini SteamOS'a taşımayı araştırdığı iddia ediliyor. 3DJuegos, Epic Games'in Fortnite'ın Linux'ta oynanabildiğini duyurduğunu yazıyor; biz bu bilgileri resmî kaynaktan ayrıca doğrulamadık. Haberde, PC oyuncularının Windows dışına çıkmasını zorlaştıran çekirdek düzeyindeki hile koruma engelinin bu adımlarla değişebileceği aktarılıyor.\n\n3DJuegos'un GamingOnLinux'a dayandırdığı bilgilere göre Electronic Arts, Apex Legends, Battlefield 6, F1 ve EA Sports FC gibi oyunlarda kullanılan EA Javelin Anticheat için dokuz kişilik ekibe liderlik edecek bir mühendislik yöneticisi arıyor. İş ilanında Windows ARM64 çalışmalarının sürdüğü, SteamOS ile diğer platformların araştırıldığı belirtiliyor; ancak kesin tarih veya oyun paylaşılmıyor. Electronic Arts'ın Ekim 2024'te Apex Legends erişimini Linux ve Steam Deck için engellediği de hatırlatılıyor. Diğer yandan Epic Games'in Proton ve Easy Anti-Cheat'in ikinci sürümüyle Fortnite'ı Bazzite, CachyOS, Fedora, Omarchy ve Ubuntu dağıtımlarında haftalardır beta olarak test ettiği aktarılıyor.\n\nAktarılan bilgilere göre Easy Anti-Cheat'in yeni sürümü çekirdek sürücüsü kurmadan Linux'un yerleşik güvenlik özelliklerini kullanıyor ve beta sonrası diğer stüdyolara da açılması planlanıyor. Buna karşın Fortnite, Epic Games'in Güvenli Önyükleme şartı nedeniyle Steam Deck ve Steam Machine ile resmî olarak uyumlu değil; Epic, Valve'ın SteamOS ayarlarını uyarlamasını veya ortak çözüm üretilmesini öneriyor. Bu iddialar doğrulanırsa Linux ve SteamOS kullanan PC oyuncularının çok oyunculu oyunlara erişimi genişleyebilir.",
+    "etiketler": [
+     "#Fortnite",
+     "#EpicGames",
+     "#ElectronicArts",
+     "#Linux",
+     "#SteamOS"
+    ]
+   },
+   "en": {
+    "baslik": "Rumor: Fortnite Linux beta and EA Javelin SteamOS plans",
+    "ozet": "According to 3DJuegos, Epic Games is testing Fortnite on Linux in beta while Electronic Arts explores SteamOS support for Javelin.",
+    "metin": "According to a December 26, 2026 report by 3DJuegos, Epic Games is reportedly testing Fortnite on Linux in beta while Electronic Arts is exploring bringing EA Javelin Anticheat to SteamOS. 3DJuegos writes that Epic Games announced Fortnite is already playable on Linux; we have not separately verified these details with an official source. The report notes that kernel-level anti-cheat incompatibility has long been a major barrier keeping PC players from leaving Windows for Linux-based gaming systems.\n\nCiting GamingOnLinux, 3DJuegos reports that Electronic Arts posted a job listing for an anti-cheat engineering manager to lead a nine-person team on EA Javelin Anticheat, which powers Apex Legends, Battlefield 6, F1, and EA Sports FC. The listing states that work on Windows for ARM64 is underway and that EA is exploring SteamOS and other platforms, though no dates or titles are confirmed. The article also recalls that EA blocked Apex Legends on Linux and Steam Deck in October 2024. Meanwhile, Epic Games reportedly made Fortnite playable on Linux in beta via Proton and the second version of Easy Anti-Cheat, testing it for weeks on Bazzite, CachyOS, Fedora, Omarchy, and Ubuntu.\n\nAccording to 3DJuegos, this Easy Anti-Cheat approach avoids installing a kernel-level driver by relying on Linux's built-in security features, with plans to open it to other studios after beta. However, Fortnite is not officially supported on Steam Deck and Steam Machine because they do not meet Epic Games' Secure Boot requirement, prompting Epic to suggest Valve adapt SteamOS or collaborate. If confirmed, PC players on Linux could eventually gain broader multiplayer access.",
+    "etiketler": [
+     "#Fortnite",
+     "#EpicGames",
+     "#ElectronicArts",
+     "#Linux",
+     "#SteamOS"
+    ]
+   },
+   "fr": {
+    "baslik": "Rumeur : Fortnite en bêta sur Linux et EA Javelin sur SteamOS",
+    "ozet": "Selon 3DJuegos, Epic Games testerait Fortnite sur Linux en bêta tandis qu'Electronic Arts explorerait SteamOS pour EA Javelin.",
+    "metin": "Selon un article publié par 3DJuegos le 26 décembre 2026, Epic Games testerait actuellement Fortnite sur Linux en version bêta tandis qu'Electronic Arts explorerait le portage d'EA Javelin Anticheat vers SteamOS. 3DJuegos écrit qu'Epic Games a annoncé que Fortnite était déjà jouable sur Linux ; nous n'avons pas vérifié ces informations séparément auprès d'une source officielle. Le média souligne que les systèmes anti-triche au niveau du noyau freinent encore de nombreux joueurs PC souhaitant quitter Windows.\n\nEn citant GamingOnLinux, 3DJuegos rapporte qu'Electronic Arts a publié une offre d'emploi pour diriger une équipe de neuf personnes sur EA Javelin Anticheat, utilisé dans Apex Legends, Battlefield 6, F1 et EA Sports FC. L'annonce évoque des travaux sur Windows ARM64 et l'exploration de SteamOS, sans date ni jeu confirmés, alors qu'Apex Legends avait été bloqué sur Linux et Steam Deck en octobre 2024. De son côté, Epic Games rendrait Fortnite jouable sur Linux grâce à Proton et à la deuxième version d'Easy Anti-Cheat, testée pendant des semaines sur Bazzite, CachyOS, Fedora, Omarchy et Ubuntu.\n\nD'après 3DJuegos, cette version d'Easy Anti-Cheat évite d'installer un pilote noyau en s'appuyant sur la sécurité intégrée à Linux et devrait ensuite s'ouvrir à d'autres studios. Toutefois, Fortnite n'est pas officiellement compatible avec Steam Deck et Steam Machine faute de démarrage sécurisé exigé par Epic Games, qui invite Valve à adapter SteamOS ou à collaborer. Si cela se confirme, les joueurs PC sous Linux pourraient profiter d'un catalogue multijoueur plus large.",
+    "etiketler": [
+     "#Fortnite",
+     "#EpicGames",
+     "#ElectronicArts",
+     "#Linux",
+     "#SteamOS"
+    ]
+   },
+   "es": {
+    "baslik": "Rumor: Fortnite en beta para Linux y planes de EA con SteamOS",
+    "ozet": "Según 3DJuegos, Epic Games prueba Fortnite en Linux en fase beta mientras Electronic Arts explora llevar EA Javelin a SteamOS.",
+    "metin": "Según un informe publicado por 3DJuegos el 26 de diciembre de 2026, Epic Games estaría probando Fortnite en Linux en fase beta y Electronic Arts estaría explorando llevar EA Javelin Anticheat a SteamOS. 3DJuegos escribe que Epic Games anunció que Fortnite ya es jugable en Linux; nosotros no hemos verificado estos datos por separado con una fuente oficial. El artículo señala que los sistemas antitrampas a nivel de kernel siguen siendo uno de los mayores obstáculos para jugar multijugador en Linux.\n\nCitando a GamingOnLinux, 3DJuegos indica que Electronic Arts busca un responsable de ingeniería para liderar un equipo de nueve personas en EA Javelin Anticheat, usado en Apex Legends, Battlefield 6, F1 y EA Sports FC. La oferta señala que trabajan en Windows sobre ARM64 y exploran SteamOS y otras plataformas, sin fechas ni juegos confirmados, tras haber bloqueado Apex Legends en Linux y Steam Deck en octubre de 2024. Por su parte, Epic Games habría habilitado Fortnite en Linux mediante Proton y la segunda versión de Easy Anti-Cheat, probándolo durante semanas en Bazzite, CachyOS, Fedora, Omarchy y Ubuntu.\n\nDe acuerdo con 3DJuegos, la tecnología de Epic aprovecha la seguridad integrada en Linux sin controlador a nivel de kernel y planea abrirse a otros estudios tras la beta. Sin embargo, Fortnite no cuenta con soporte oficial en Steam Deck y Steam Machine al no cumplir el requisito de Arranque Seguro, por lo que Epic plantea que Valve adapte SteamOS o colaboren. Si se confirman estos pasos, los jugadores de PC en Linux podrían acceder a más títulos multijugador.",
+    "etiketler": [
+     "#Fortnite",
+     "#EpicGames",
+     "#ElectronicArts",
+     "#Linux",
+     "#SteamOS"
+    ]
+   },
+   "de": {
+    "baslik": "Gerücht: Fortnite-Linux-Beta und EA Javelin für SteamOS",
+    "ozet": "Laut 3DJuegos testet Epic Games Fortnite in einer Linux-Beta, während Electronic Arts SteamOS-Support für EA Javelin prüft.",
+    "metin": "Laut einem Bericht von 3DJuegos vom 26. Dezember 2026 soll Epic Games Fortnite in einer Beta-Phase unter Linux testen, während Electronic Arts eine Unterstützung von EA Javelin Anticheat für SteamOS prüft. 3DJuegos schreibt, Epic Games habe angekündigt, dass Fortnite bereits unter Linux spielbar sei; wir haben diese Angaben nicht gesondert bei einer offiziellen Quelle überprüft. Wie das Magazin ausführt, stellen Kernel-Level-Anti-Cheat-Systeme weiterhin eine der größten Hürden für PC-Spieler dar, die Windows zugunsten von Linux verlassen möchten.\n\nUnter Berufung auf GamingOnLinux berichtet 3DJuegos, dass Electronic Arts eine Stelle für die technische Leitung eines neunköpfigen Teams rund um EA Javelin Anticheat ausgeschrieben hat, das in Apex Legends, Battlefield 6, F1 und EA Sports FC eingesetzt wird. Demnach laufen Arbeiten an Windows auf ARM64, während SteamOS und weitere Plattformen geprüft werden, ohne bestätigte Termine oder Spiele; im Oktober 2024 hatte EA Apex Legends für Linux und Steam Deck gesperrt. Epic Games hingegen soll Fortnite mithilfe von Proton und der zweiten Version von Easy Anti-Cheat seit Wochen auf Bazzite, CachyOS, Fedora, Omarchy und Ubuntu testen.\n\nLaut 3DJuegos kommt die neue Easy-Anti-Cheat-Lösung ohne Kernel-Treiber aus, da sie integrierte Linux-Sicherheitsfunktionen nutzt, und soll nach der Beta weiteren Studios offenstehen. Offiziell unterstützt werden Steam Deck und Steam Machine jedoch nicht, weil sie die Secure-Boot-Anforderung von Epic Games nicht erfüllen; Epic regt daher eine Anpassung von SteamOS oder eine Zusammenarbeit mit Valve an. Sollten sich diese Berichte bestätigen, könnten Linux-Spieler künftig mehr Multiplayer-Titel auf dem PC nutzen.",
+    "etiketler": [
+     "#Fortnite",
+     "#EpicGames",
+     "#ElectronicArts",
+     "#Linux",
+     "#SteamOS"
+    ]
+   },
+   "nl": {
+    "baslik": "Gerucht: Fortnite in Linux-bèta en EA Javelin voor SteamOS",
+    "ozet": "Volgens 3DJuegos test Epic Games Fortnite in bèta op Linux, terwijl Electronic Arts SteamOS-ondersteuning voor Javelin verkent.",
+    "metin": "Volgens een bericht van 3DJuegos op 26 december 2026 zou Epic Games Fortnite in een bètafase op Linux testen en zou Electronic Arts onderzoeken of EA Javelin Anticheat naar SteamOS kan komen. 3DJuegos schrijft dat Epic Games heeft aangekondigd dat Fortnite al speelbaar is op Linux; wij hebben deze informatie niet afzonderlijk bij een officiële bron geverifieerd. Het medium benadrukt dat anticheatsystemen op kernelniveau nog altijd een grote drempel vormen voor pc-spelers die Windows willen verruilen voor Linux.\n\nOp basis van GamingOnLinux meldt 3DJuegos dat Electronic Arts een vacature plaatste voor een engineeringmanager die een team van negen mensen leidt voor EA Javelin Anticheat, gebruikt in Apex Legends, Battlefield 6, F1 en EA Sports FC. De vacature noemt lopend werk aan Windows op ARM64 en verkenning van SteamOS en andere platforms, zonder bevestigde data of games, nadat EA Apex Legends in oktober 2024 op Linux en Steam Deck blokkeerde. Epic Games zou Fortnite intussen via Proton en de tweede versie van Easy Anti-Cheat wekenlang testen op Bazzite, CachyOS, Fedora, Omarchy en Ubuntu.\n\nVolgens 3DJuegos vereist deze versie van Easy Anti-Cheat geen kernelstuurprogramma omdat ingebouwde beveiligingsfuncties van Linux worden benut, waarna andere studio's de ondersteuning na de bèta mogen overnemen. Fortnite werkt echter niet officieel op Steam Deck en Steam Machine omdat die apparaten niet voldoen aan de Secure Boot-eis van Epic Games, dat Valve oproept SteamOS aan te passen of samen te werken. Als dit wordt bevestigd, zouden Linux-spelers meer toegang tot multiplayergames kunnen krijgen.",
+    "etiketler": [
+     "#Fortnite",
+     "#EpicGames",
+     "#ElectronicArts",
+     "#Linux",
+     "#SteamOS"
+    ]
+   },
+   "zh": {
+    "baslik": "传闻：Fortnite开启Linux测试，EA探索Javelin支持SteamOS",
+    "ozet": "据3DJuegos报道，Epic Games正在Linux上测试Fortnite，Electronic Arts也在探索将EA Javelin引入SteamOS。",
+    "metin": "据3DJuegos于2026年12月26日报道，Epic Games据称正在Linux平台对Fortnite进行测试，而Electronic Arts也在探索将EA Javelin Anticheat扩展至SteamOS等新平台。3DJuegos称，Epic Games已宣布Fortnite可以在Linux上游玩；我们尚未通过官方来源另行核实这些信息。报道指出，尽管Valve近年来通过Proton推进了Linux游戏体验，但内核级反作弊系统依然是阻碍PC玩家离开Windows的重要障碍。\n\n3DJuegos援引GamingOnLinux的消息称，Electronic Arts发布了一则招聘启事，寻找负责领导九人团队的工程经理，以继续开发用于Apex Legends、Battlefield 6、F1及EA Sports FC的EA Javelin Anticheat。职位信息提到Windows ARM64相关工作正在进行，并正在探索SteamOS及其他平台，但目前没有确认日期或具体游戏；报道同时回顾，Electronic Arts曾在2024年10月封禁了Linux与Steam Deck访问Apex Legends。另一方面，Epic Games据称已借助Proton与第二版Easy Anti-Cheat在Bazzite、CachyOS、Fedora、Omarchy和Ubuntu等发行版上对Fortnite进行了数周测试。\n\n根据3DJuegos的说法，这一新版Easy Anti-Cheat无需安装内核级驱动，而是利用Linux自带的安全功能，目前仍处于测试阶段以提升稳定性，测试结束后Epic计划允许其他工作室接入该支持。不过，由于Steam Deck与Steam Machine未满足Epic Games要求的安全启动条件，Fortnite暂未获得两者的官方兼容，Epic建议Valve调整SteamOS配置或双方合作寻找新方案。如果上述动向最终得到确认，使用Linux与SteamOS的PC玩家有望获得更广泛的多人游戏支持。",
+    "etiketler": [
+     "#Fortnite",
+     "#EpicGames",
+     "#ElectronicArts",
+     "#Linux",
+     "#SteamOS"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "fortnite-ea-javelin-linux-steamos-anticheat-2026-12-26",
+   "teyit_turu": "tek_kaynak",
+   "resmi_url": "",
+   "dogrulanmamis": true,
+   "tek_kaynak": {
+    "ad": "3DJuegos",
+    "url": "https://www.3djuegos.com/juegos/fortnite/noticias/linux-cada-vez-mejor-para-jugar-a-videojuegos-ea-epic-games-quieren-derribar-mayores-barreras-gaming-pc",
+    "iddia": "3DJuegos'a göre Epic Games Fortnite'ı Linux'ta beta olarak test ederken Electronic Arts da EA Javelin Anticheat için SteamOS ve ARM64 desteğini araştırıyor.",
+    "aktaran": "3DJuegos"
+   },
+   "teyit_zamani": "2026-12-26T11:10:02.882051+00:00",
+   "oyuncuya_fayda": "Linux ve SteamOS kullanan PC oyuncuları, Fortnite'ın beta erişimi ve EA'in SteamOS araştırmasıyla çok oyunculu oyunlara erişim durumunu öğrenebilir.",
+   "hype": 6,
+   "eklenme": "2026-12-26T15:10:08.502575+03:00"
+  }
+ },
+ {
   "id": "brotato-steam-workshop-gecici-olarak-askiya-alindi-2026-12-24",
   "oyun": "Brotato",
   "tarih": "2026-12-24",
