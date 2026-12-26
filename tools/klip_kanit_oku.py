@@ -29,6 +29,19 @@ KAYIT_DURUMLARI = ("niyet", "birakildi", "tamam", "sahipsiz")
 _HEX64 = re.compile(r"[0-9a-f]{64}")
 
 
+def _koltuk_modeli(ad: str, aile: str, oy: dict, kj) -> bool:
+    """Koltuğu dolduran modelin ailesi. Claude Neon'un yerine geçer (Cio, 2026-12-27): ilk koltukta doğrudan, ikinci
+    koltukta yalnız köprü olarak; sesi duymadığı oyda yazılı olmalıdır."""
+    model_ailesi = kj.buyuk_aile(oy.get("model"))
+    if model_ailesi == aile:
+        return True
+    if ad == "astra" and oy.get("kopru") is not True:
+        return False
+    if model_ailesi == "claude":
+        return oy.get("ses_dinlenmedi") is True
+    return ad == "astra" and model_ailesi == "gemini"
+
+
 def _kanon(o) -> bytes:
     return json.dumps(o, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
@@ -228,8 +241,7 @@ def _degerlendir(oge, ayar, simdi) -> str:
         oy, t = koltuklar[ad], teslimler[ad]
         if not isinstance(oy, dict) or oy.get("tamam") is not True:
             return "juri"
-        model_ailesi = kj.buyuk_aile(oy.get("model"))
-        if model_ailesi != aile and not (ad == "astra" and model_ailesi == "gemini" and oy.get("kopru") is True):
+        if not _koltuk_modeli(ad, aile, oy, kj):
             return "juri"
         if not (_hex(t.get("sha256")) and t.get("tur") and t.get("donusum") and _zincir_ulasir(t["sha256"], ebeveynler, kokler)):
             return "juri"
@@ -240,6 +252,9 @@ def _degerlendir(oge, ayar, simdi) -> str:
         if sonuc.get("kanitli") is not True or sonuc.get("onay") is not True:
             return "juri"
         puanlar.append(float(oy["puan"]))
+    claude = [m for m in (kj.claude_modeli(koltuklar[ad].get("model")) for ad in KOLTUKLAR) if m]
+    if len(claude) != len(set(claude)):
+        return "juri"  # aynı Claude modeli iki koltuğa oturamaz: ikinci görüş olmaz
     if statistics.median(puanlar) < esik:
         return "juri"
     # 7 — görünürlük

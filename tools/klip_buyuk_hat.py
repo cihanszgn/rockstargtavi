@@ -168,6 +168,15 @@ def _kanit(kayit: dict) -> kk.Kanit:
 
 
 # ---------------------------------------------------------------------------------------------------- aşama sarmalayıcı
+# Neon'a giden aşamanın çağrı rolü: Neon dolu diye bekleyen kaydı Claude devralabiliyorsa beklemesi atlanır.
+_DEVIR_ROLU = {"inceleme": "komixi_klip_incele", "juri_astra": "komixi_juri_ikinci_neon"}
+
+
+def _kota_gec(ort: Ortam, ad: str) -> bool:
+    return ad in _DEVIR_ROLU and bm.claude_devralabilir(_DEVIR_ROLU[ad], ayar=ort.ayar, veri_dizin=ort.veri_dizin,
+                                                        simdi=_canli_saat(ort)())
+
+
 def _asama(k: _Kos, ad: str, uret, saglayicilar=()) -> bs.Sonuc:
     """I2 + F4 + F8: saklı kayıt yalnız `kk.gecerli` ile yeniden kullanılır; yoksa talep → iş → kayıt → bitir."""
     eski = k.depo.get(ad)
@@ -186,7 +195,7 @@ def _asama(k: _Kos, ad: str, uret, saglayicilar=()) -> bs.Sonuc:
         return bs.Sonuc.gecici("sirada")
     vd, an = k.ort.veri_dizin, _canli_saat(k.ort)
     kimlik = bs.Kimlik(k.o["id"], k.A.sha256, ad, KURAL_AD)
-    izin = bs.deneme_al(kimlik, veri_dizin=vd, simdi=an, saglayicilar=saglayicilar)
+    izin = bs.deneme_al(kimlik, veri_dizin=vd, simdi=an, saglayicilar=saglayicilar, kota_gec=_kota_gec(k.ort, ad))
     if not izin.var:
         return bs.Sonuc.gecici(izin.neden, bekle_epoch=izin.sonraki_epoch)
 
@@ -251,7 +260,8 @@ def _inceleme(k: _Kos, g) -> bs.Sonuc:
     istem = klip_oyun._neon_klip_istemi(vod, paket, k.sure, klip_oyun._goreli_dokum_satirlari(paket))
     r = k.cagir("komixi_klip_incele", istem, g, medya=[v], sema=klip_oyun.NEON_KLIP_SEMA, tercih="neon")
     inc = klip_oyun._inceleme_paketi_kur(r["veri"], vod, paket, k.o.get("ayar"), model_adi=r["model"], sure_sn=k.sure,
-                                         cagri_sure_sn=float(r.get("sure_sn") or 0.0), onbellek=False)
+                                         cagri_sure_sn=float(r.get("sure_sn") or 0.0), onbellek=False,
+                                         ses_dinlenmedi=r["saglayici"] == "claude")
     return bs.Sonuc.tamam((inc, v, [k.A.sha256, v.sha256]))
 
 
@@ -309,7 +319,7 @@ def _kopru(k: _Kos, g) -> bs.Sonuc:
     r = k.cagir("komixi_juri_ikinci_neon", kj._kopru_ikinci_neon_istemi(k.jp, tohum, gorsel_mod=gorsel, izle=True), g,
                 medya=[v], sema=kj.ASTRA_IKINCI_GORUS_SEMA, tercih="neon")
     koltuk = {**_ikinci_koltuk_saatle(r["veri"], k.saat_paketi), "model": r["model"], "tamam": True, "kopru": True,
-              "tohum": tohum, "teslim": v.kayit()}
+              "tohum": tohum, "teslim": v.kayit(), **({"ses_dinlenmedi": True} if r["saglayici"] == "claude" else {})}
     return bs.Sonuc.tamam((koltuk, v, [k.A.sha256, v.sha256]))
 
 
@@ -712,8 +722,13 @@ def _alt(o, kayit: dict, ort: Ortam) -> tuple[Uygunluk, str | None]:
     t = [x for x in tik if x["medya"] == a.sha256]
     if t:
         return _tikandi(t[0]), a.sha256
-    bek = [(k["sonraki_epoch"], an.split("|")[2], k["son_neden"]) for an, k in denemeler.items()
-           if an.split("|")[1] == a.sha256 and k["sonraki_epoch"] > ort.simdi]
+    bek = []
+    for an, k in denemeler.items():
+        _, medya, asama = an.split("|")[:3]
+        if medya == a.sha256 and k["sonraki_epoch"] > ort.simdi:
+            bitis = bs.bekleme_bitisi(k, kota_gec=_kota_gec(ort, asama))
+            if bitis > ort.simdi:
+                bek.append((bitis, asama, k["son_neden"]))
     if bek:
         epoch, asama, neden = max(bek)
         kota = neden in KOTA_NEDENLERI
