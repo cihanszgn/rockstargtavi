@@ -1,0 +1,148 @@
+"""Canlı klip turu betiği: canlı yoksa kilit almaz, kilit doluysa atlar, takılan turu durdurur. Ağ ve model çağrısı yok."""
+import json
+import pathlib
+import sys
+import tempfile
+import time
+import unittest
+from unittest import mock
+
+KOK = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(KOK / "tools"))
+import klip_canli as kc  # noqa: E402
+import klip_kilit as kk  # noqa: E402
+import klip_otomatik as ko  # noqa: E402
+import yayin_klip as yk  # noqa: E402
+
+
+class CanliTur(unittest.TestCase):
+    def setUp(self):
+        g = tempfile.TemporaryDirectory()
+        self.addCleanup(g.cleanup)
+        self.kok = pathlib.Path(g.name)
+        ayar = self.kok / "ayar.json"
+        ayar.write_text(json.dumps({"yayincilar": [
+            {"ad": a, "kanal": a.lower(), "platform": p, "etkin": e, "youtube_kanallari": [{"kanal_id": "UC1"}]}
+            for a, p, e in (("A", "kick", True), ("B", "kick", True), ("C", "kick", False), ("Y", "youtube", True))]}),
+            encoding="utf-8")
+        self.canli, self.cagri = {"A"}, []
+        self.addCleanup(mock.patch.stopall)
+        for ad, deger in (("AYAR", ayar), ("GUNLUK", self.kok / "gunluk"), ("CALISMA", self.kok / "calisma")):
+            mock.patch.object(ko, ad, deger).start()
+        self.hazir = mock.patch.object(ko, "panel_hazir_adimi", return_value={}).start()
+        mock.patch.object(yk, "canli_vod", side_effect=self.vod).start()
+        self.uyanik = mock.patch.object(kc.uyanik_tut, "uyanik").start()
+
+    def vod(self, y, *a, **k):
+        if y["ad"] in getattr(self, "bozuk", ()):
+            raise yk.KlipHatasi("Kick okunamadı")
+        return {"anahtar": "kick:1"} if y["ad"] in self.canli else None
+
+    def calistir(self, rapor=None, rc=0):
+        def sahte(ad, log, komut=None, azami_sn=None, cikti=None):
+            self.cagri.append((ad, komut, azami_sn, (ko.CALISMA / kk.KILIT_ADI).exists()))
+            cikti.write(json.dumps([rapor or {"yayinci": ad, "durum": "tamam", "klipler": []}], indent=2).encode("utf-8"))
+            return rc
+        with mock.patch.object(ko, "yayinci_calistir", sahte):
+            return kc.main()
+
+    def log(self):
+        return next((self.kok / "gunluk").glob("canli-*.log")).read_text(encoding="utf-8")
+
+    def test_canli_yayin_yoksa_kilit_alinmaz_surec_acilmaz(self):
+        self.canli = set()
+        with mock.patch.object(kk, "Kilit", side_effect=AssertionError("kilit alınmamalı")):
+            self.assertEqual(self.calistir(), 0)
+        self.assertEqual((self.cagri, self.uyanik.call_count), ([], 0))
+        self.assertIn("canlı yayın yok", self.log())
+
+    def test_yalniz_canli_kick_yayincisi_kilit_altinda_islenir(self):
+        self.canli = {"A", "C", "Y"}
+        self.assertEqual(self.calistir(), 0)
+        (ad, komut, azami, kilitli), = self.cagri
+        self.assertEqual((ad, kilitli), ("A", True))
+        i = komut.index("canli")
+        self.assertEqual(komut[i:], ["canli", "--kanal", "A", "--konusma", "--en-cok", kc.EN_COK_KLIP,
+                                     "--sohbet-butcesi-sn", kc.SOHBET_BUTCESI_SN])
+        self.assertEqual(komut[komut.index("--dizin") + 1], str(ko.CALISMA))
+        self.assertFalse((ko.CALISMA / kk.KILIT_ADI).exists())
+
+    def test_kilit_en_uzun_uretim_beklemesinden_once_birakilir(self):
+        """3 saatlik tur kilidi en çok BEKLEME_SN bekler; canlı tur bundan uzun tutarsa o turun yayıncıları atlanır."""
+        self.calistir()
+        self.assertLess(self.cagri[0][2], ko.BEKLEME_SN - 300)
+
+    def test_baska_is_calisiyorsa_atlanir_hata_sayilmaz(self):
+        with kk.Kilit(ko.CALISMA, "günlük otomatik"):
+            self.assertEqual(self.calistir(), 0)
+        self.assertEqual(self.cagri, [])
+        self.assertIn("başka iş çalışıyor (günlük otomatik)", self.log())
+
+    def test_gunluk_turun_sirasi_varken_araya_girmez(self):
+        ko.CALISMA.mkdir(parents=True)
+        with kk.GunlukSirasi(ko.CALISMA, "baska-tur"):
+            self.assertEqual(self.calistir(), 0)
+        self.assertEqual(self.cagri, [])
+
+    def test_yeni_klip_varsa_kutuphane_kilit_birakilinca_yazilir(self):
+        self.hazir.side_effect = lambda *a: self.assertFalse((ko.CALISMA / kk.KILIT_ADI).exists())
+        self.calistir()
+        self.hazir.assert_not_called()
+        self.calistir({"yayinci": "A", "durum": "tamam", "video_sn": 3600, "klipler": [{"dosya": "x/canli-01.mp4"}, {"hata": "h"}]})
+        self.hazir.assert_called_once()
+        self.assertIn("A: tamam, 1 yeni klip", self.log())
+
+    def test_yayincilar_sirayla_doner(self):
+        self.canli = {"A", "B"}
+        self.calistir()
+        self.assertEqual([c[0] for c in self.cagri], ["A", "B"])
+        ko.sira_yaz("A", ko.CALISMA / kc.SIRA_ADI)
+        self.cagri.clear()
+        self.calistir()
+        self.assertEqual([c[0] for c in self.cagri], ["B", "A"])
+        self.assertFalse((ko.CALISMA / ko.SIRA_ADI).exists())      # 3 saatlik turun sırası bozulmaz
+
+    def test_bir_kanal_okunamazsa_digeri_islenir_cikis_1(self):
+        self.canli, self.bozuk = {"A", "B"}, ("A",)
+        self.assertEqual(self.calistir(), 1)
+        self.assertEqual([c[0] for c in self.cagri], ["B"])
+        self.assertIn("HATA: A: Kick okunamadı", self.log())
+
+    def test_surec_ya_da_yayin_hatasi_cikis_1(self):
+        self.assertEqual(self.calistir(rc=-1000), 1)
+        self.assertEqual(self.calistir({"yayinci": "A", "durum": "hata", "hata": "liste boş"}), 1)
+        self.assertIn("liste boş", self.log())
+
+    def test_model_bekleniyorsa_gunlukte_yazar_hata_sayilmaz(self):
+        r = {"yayinci": "A", "durum": "engelli_bekliyor", "en_erken_sifirlama": "2026-12-28 09:06", "klipler": []}
+        self.assertEqual(self.calistir(r), 0)
+        self.assertIn("engelli_bekliyor (en erken 2026-12-28 09:06)", self.log())
+
+    def _gercek_surec(self, kod, azami):
+        log = ko.Gunluk(self.kok / "gunluk" / "canli-x.log")
+        self.addCleanup(log.kapat)
+        with mock.patch.object(kc, "AZAMI_SN", azami), \
+                mock.patch.object(kc, "komut", return_value=[sys.executable, "-c", kod]), \
+                kk.Kilit(ko.CALISMA, "canlı tur", devreder=True):
+            return kc.yayinci_turu("A", log)
+
+    def test_rapor_gunluge_dokulmez_ilerleme_satiri_gorunur(self):
+        kod = ("import json,sys; print('  A canlı klip 1', file=sys.stderr); "
+               "print(json.dumps([{'yayinci':'A','durum':'tamam','klipler':[{'dosya':'a.mp4'}],'konusma':{'dokum':['GIZLIDOKUM']}}],indent=2))")
+        self.assertEqual(self._gercek_surec(kod, 60), (1, False))
+        self.assertNotIn("GIZLIDOKUM", self.log())
+        self.assertIn("canlı klip 1", self.log())
+
+    def test_takilan_tur_durdurulur_ve_sonraki_canli_tur_kilitli_kalmaz(self):
+        kod = (f"import sys,time,pathlib; sys.path.insert(0, {str(KOK / 'tools')!r}); import yayin_klip as yk\n"
+               f"with yk.canli_kilidi(pathlib.Path({str(ko.CALISMA)!r})): time.sleep(120)")
+        bas = time.monotonic()
+        self.assertEqual(self._gercek_surec(kod, 8), (0, True))
+        self.assertLess(time.monotonic() - bas, 60)
+        self.assertTrue((ko.CALISMA / "canli.kilit").exists())       # öldürülen süreç kilidini bırakamadı
+        with yk.canli_kilidi(ko.CALISMA):                            # sahibi ölü: 3 saat beklenmez
+            pass
+
+
+if __name__ == "__main__":
+    unittest.main()

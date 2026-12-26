@@ -172,23 +172,26 @@ def sira_yaz(ad: str, yol: pathlib.Path | None = None) -> None:
         pass
 
 
-def yayinci_calistir(ad: str, log: Gunluk) -> int:
-    """Alt süreci satır satır loga yazar; üretilen mp4 sayısını döndürür."""
-    komut = [sys.executable, str(KOK / "tools" / "yayin_klip.py"), "--ayar", str(AYAR), "--dizin", str(CALISMA),
+def yayinci_calistir(ad: str, log: Gunluk, komut: list[str] | None = None, azami_sn: float | None = None, cikti=None) -> int:
+    """Alt süreci satır satır loga yazar; üretilen mp4 sayısını döndürür. `cikti` (dosya) verilirse standart çıktı oraya
+    gider, loga yalnız hata akışı yazılır (klip_canli)."""
+    komut = komut or [sys.executable, str(KOK / "tools" / "yayin_klip.py"), "--ayar", str(AYAR), "--dizin", str(CALISMA),
              "otomatik", "--yayinci", ad, "--en-cok", EN_COK_YAYIN, "--konusma"]
     env = {**os.environ, "PYTHONUTF8": "1", "PYTHONUNBUFFERED": "1", "KLIP_YAYINCILAR": str(AYAR),
            "YAYIN_KLIP_DIZIN": str(CALISMA)}
-    p = kk.isci_baslat(CALISMA, komut, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    p = kk.isci_baslat(CALISMA, komut, stdout=cikti or subprocess.PIPE,
+                       stderr=subprocess.PIPE if cikti else subprocess.STDOUT,
                        stdin=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace",
                        env=env, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-    bitis = time.monotonic() + YAYINCI_ZAMAN_ASIMI
+    akis = p.stderr if cikti else p.stdout
+    bitis = time.monotonic() + (azami_sn or YAYINCI_ZAMAN_ASIMI)
     ilk_kredi = kk.son_devir_kredisi(CALISMA, p.klip_sahibi[1], 0.)
     n = 0
 
     def oku():
         nonlocal n
-        with p.stdout:
-            for ham in p.stdout:
+        with akis:
+            for ham in akis:
                 s = " ".join(ham.split())[:400]
                 if s:
                     log.yaz(f"  {ad}: {s}")

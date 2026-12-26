@@ -3014,7 +3014,7 @@ def tara(ayar: dict, dizin: pathlib.Path, yayinci: str | None = None, hepsi: boo
 @contextlib.contextmanager
 def canli_kilidi(dizin: pathlib.Path, bayat_sn: float = 3 * 3600):
     """Aynı anda iki canlı tur çalışmasın (zamanlayıcı üst üste binerse aynı anı iki kez keserdi).
-    Kilit dosyası bayat_sn'den eskiyse (çöken tur) yok sayılır."""
+    Sahibi artık çalışmıyorsa ya da kilit dosyası bayat_sn'den eskiyse (çöken/durdurulan tur) yok sayılır."""
     dizin.mkdir(parents=True, exist_ok=True)
     yol = dizin / 'canli.kilit'
     for _ in range(2):
@@ -3024,9 +3024,10 @@ def canli_kilidi(dizin: pathlib.Path, bayat_sn: float = 3 * 3600):
         except FileExistsError:
             try:
                 yas = time.time() - yol.stat().st_mtime
+                sahip = yol.read_text(encoding='ascii', errors='replace').strip()
             except OSError:
                 continue
-            if yas < bayat_sn:
+            if yas < bayat_sn and not (sahip.isdecimal() and not klip_kilit.pid_canli(int(sahip))):
                 raise KlipHatasi('başka bir canlı tur çalışıyor (canli.kilit); çökmüşse dosyayı silin')
             yol.unlink(missing_ok=True)
     else:
