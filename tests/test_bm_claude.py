@@ -661,3 +661,30 @@ def test_gercek_claude_siniri_ortak_panoya_yazilir_kendi_tavanimiz_yazilmaz(v4, 
     assert [(s['provider'], s['model'], s['by']) for s in satirlar] == [('claude', OPUS, 'buyuk-model-hat')]
     p = subprocess.run([sys.executable, str(kpy), 'kontrol', 'claude', OPUS], capture_output=True, text=True)
     assert p.returncode == 1 and p.stdout.startswith('DOLU claude')
+
+
+def test_taramada_astra_musaitse_claudedan_once_gelir_klip_incelemede_hic_girmez(v4, video):
+    """The order scans had before Claude existed: Neon, Astra, then Claude. A finished clip never goes to Astra here."""
+    _neon_dolu(v4.vd)
+    k = _Kosucu()
+    r = _cagir(v4.vd, k, 'komixi_vod_tara', yedek_izin=True)
+    assert (r['saglayici'], k.sira) == ('codex', ['codex'])
+    _sogut_codex = lambda: bm._gercek_kota_kaydet_epoch('codex', bm.ASTRA_MODEL, 'usage limit', veri_dizin=v4.vd,  # noqa: E731
+                                                        simdi=_T0, pano_yaz=False)
+    _sogut_codex()
+    assert _cagir(v4.vd, k, 'komixi_vod_tara', yedek_izin=True)['saglayici'] == 'claude'
+    k2 = _Kosucu()
+    assert _cagir(v4.vd, k2, medya=[video], yedek_izin=True)['saglayici'] == 'claude' and k2.sira == ['claude']
+
+
+def test_ayar_ve_panel_metni_gercek_sirayi_soyler():
+    kok = pathlib.Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(kok))
+    from panel import settings_tr
+    notu = json.loads((kok / 'sosyal/ayarlar.json').read_text(encoding='utf-8'))['_buyuk_model_notu']
+    assert 'Neon, sonra Astra, en son Claude' in notu and 'yalnız Komixi incelemesi' not in notu
+    aciklama = next(d['buyuk_model.claude_yedek'][1] for d in vars(settings_tr).values()
+                    if isinstance(d, dict) and isinstance(d.get('buyuk_model.claude_yedek'), tuple))
+    assert 'Astra' in aciklama and 'yarısı' in next(
+        d['buyuk_model.claude_gunluk_tavan'][1] for d in vars(settings_tr).values()
+        if isinstance(d, dict) and isinstance(d.get('buyuk_model.claude_gunluk_tavan'), tuple))
