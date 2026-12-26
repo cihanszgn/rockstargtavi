@@ -101,11 +101,16 @@ def carpan_ac(match):
     return str(round(float(number) * factor))
 
 
+SAYILAN_ADLAR = 'copies|units|sales|sold'
+
+
 def sayilar(text):
     # Dil çevirisi binlik/ondalık ayıracı değiştirebilir; değer korunur.
     original = text
-    # "19.4M" (İngilizce kısaltma) büyük M ile milyondur; küçük "m" metre/dakika olabileceği için sayılmaz.
-    text = re.sub(r'(?<![\d.,])(\d+(?:[.,]\d{1,2})?)\s?M\b', r'\1 million', str(text))
+    # "19.4M" (İngilizce kısaltma) büyük M ile milyondur; küçük "m" metre/dakika olabileceği için yalnız hemen ardından
+    # satış sözcüğü gelirse ("6m copies") milyondur (2026-12-25 yanlış reddi). "players/users/views" bilerek yok:
+    # "After 30m players get a reward" dakikadır.
+    text = re.sub(r'(?<![\d.,])(\d+(?:[.,]\d{1,2})?)\s?(?:M\b|m(?=\s+(?:' + SAYILAN_ADLAR + r')\b))', r'\1 million', str(text))
     text = re.sub(r'\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b', r'\3-\2-\1', norm(text))
     text = YIL_BASTA_TARIH.sub(_tarih_ayir, text)
     text = re.sub(r'(\d{4}-\d{2}-\d{2})t(?=\d)', r'\1 ', text)
@@ -226,6 +231,10 @@ AY_KISALTMALARI = [
 UTC_OFSET_RE = re.compile(r'\b(?:utc|gmt)\s*([+\-−])\s*(\d{1,2}(?::?\d{2})?)')
 
 
+INGILIZCE_AYLAR = ('january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october',
+                   'november', 'december')
+
+
 def tarihler(text):
     text = norm(text)
     text = re.sub(r'\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b', lambda m: f'{m[3]}-{int(m[2]):02}-{int(m[1]):02}', text)
@@ -241,6 +250,10 @@ def tarihler(text):
     for month, aliases in enumerate(AYLAR, 1):
         word = '(?:' + '|'.join(re.escape(w) for w in aliases) + r')\w*'
         for day, year in re.findall(word + r'\s+(\d{1,2})(?:st|nd|rd|th)?[,]?\s+(\d{4})\b', text):
+            found.add((int(year), month, int(day)))
+        # "24th of December 2025" sıra ekiyle de aynı tarihtir (2026-12-25 yanlış reddi). Ay adı tam yazılmış olmalı:
+        # aşağıdaki ek payı ("Marsh", "Mayor") yeni biçime açılmaz.
+        for day, year in re.findall(r'\b(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?' + INGILIZCE_AYLAR[month - 1] + r',?\s+(\d{4})\b', text):
             found.add((int(year), month, int(day)))
         for day, year in re.findall(r'\b(\d{1,2})(?:\.|er)?\s+(?:de\s+)?' + word + r'\s+(?:de\s+)?(\d{4})\b', text):
             found.add((int(year), month, int(day)))

@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import traceback
 import urllib.error
 import urllib.request
 from difflib import SequenceMatcher
@@ -22,8 +23,9 @@ from datetime import date, datetime, timedelta, timezone
 
 import haber_oto as oto
 import oyun_adi
-from haber_model_saglik import AdayReddi, ModelSaglik, aile, sonuc_turu
+from haber_model_saglik import ALTYAPI_SONUCLARI, SOGUMA_SAAT, AdayReddi, ModelSaglik, aile, sonuc_turu
 from haber_kaynak_koruma import denetle as kaynak_koruma, platform_suz
+from haber_sunucu import yazar_calisti, zincir_nedenleri
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 GORULEN_SAAT = 72
@@ -34,6 +36,9 @@ GIT_EN_AZ_SANIYE = 30
 DERLEME_SANIYE = 600
 # Yayın adımı düşen onaylı paketin yeni yazım yapılmadan yeniden deneme sayısı.
 BEKLEYEN_DENEME = 3
+# Doğrulaması hiç çalışamayan paketin hattı tutabileceği ardışık tur (saatlik turda ~6 saat: yayın bekçisinin eşiği;
+# 48 saatlik yayın penceresinden kısa). Sonra paket kenara alınır ve tarama sürer.
+BEKLEYEN_ARIZA = 6
 # Bir kusur 7 dilde ayrı ayrı yazılır: 2026-12-22'de 48 ve 37 maddelik doğru listeler 30 sınırına takıldı.
 EN_FAZLA_DUZELTME = 150
 ASAMA_EN_FAZLA_SANIYE = {'eleme': 120, 'arastirma': 120, 'yazar': 300, 'denetci': 240}
@@ -73,6 +78,10 @@ CODEX_KAPALI = ('view_image', 'plugins', 'remote_plugin', 'hooks', 'browser_use'
 
 class SaglayiciYok(RuntimeError):
     pass
+
+
+class DogrulamaArizasi(RuntimeError):
+    """hazirla süreci çalışamadı (çökme, süre, disk): ne haberin ne modelin suçudur."""
 
 
 class SenaryoDuzeltmesi(ValueError):
@@ -174,12 +183,27 @@ def son_yayin_zamani(root=ROOT):
         return None
 
 
-def izleme_karari(pc, son_yayin, simdi, esik_saat, onceki, giris=None):
+def sinir_durumu(root, now):
+    """Yayındaki listeye göre (bugün doldu, dün doldu): günlük yayın sınırı, Türkiye günü. Ölçülemezse (False, False)."""
+    try:
+        out = subprocess.run(['git', 'show', 'refs/izle/main:data/icerik.json'], cwd=root, capture_output=True,
+                             timeout=30, check=True).stdout
+        liste = [x for x in json.loads(out.decode('utf-8')) if isinstance(x, dict) and isinstance(x.get('otomasyon'), dict)]
+        an = datetime.fromtimestamp(now, timezone.utc)
+        return tuple(not oto.gunluk_kalan(liste, an - timedelta(days=gun)) for gun in (0, 1))
+    except (OSError, ValueError, TypeError, subprocess.SubprocessError):
+        return False, False
+
+
+def izleme_karari(pc, son_yayin, simdi, esik_saat, onceki, giris=None, sinir=(False, False)):
     """Bildirilecek durum DEĞİŞİKLİKLERİ: [(anahtar, yeni_durum, metin)].
 
     Durum 'onceki' ile aynıysa mesaj yok (aynı alarm her saat tekrarlanmaz);
     kötüden iyiye dönüşte 'düzeldi' mesajı çıkar. Bilgi yoksa (pc/son_yayin None)
     o alan değişmez.
+
+    sinir (bugün doldu, dün doldu): günün sınırı doluyken yeni haber beklenmez; dün dolduysa süre bugünün
+    00:00'ından (TR) sayılır, çünkü yayın hakkı ancak o an açıldı.
     """
     onceki = onceki if isinstance(onceki, dict) else {}
     mesajlar = []
@@ -194,12 +218,21 @@ def izleme_karari(pc, son_yayin, simdi, esik_saat, onceki, giris=None):
                 mesajlar.append(('pc', yeni, '🟢 Bilgisayardaki haber hattı düzeldi: son tur hatasız bitti.'))
     if son_yayin is not None:
         yas = (simdi - son_yayin) / 3600
-        yeni = 'yok' if yas > esik_saat else 'ok'
+        bugun_dolu, dun_dolu = sinir
+        tr = timezone(timedelta(hours=3))
+        gece = datetime.fromtimestamp(simdi, tr).replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
+        geceden = dun_dolu and gece > son_yayin
+        bekleme = (simdi - gece) / 3600 if geceden else yas
+        yeni = 'yok' if bekleme > esik_saat and not bugun_dolu else 'ok'
         if yeni != onceki.get('haber', 'ok'):
             if yeni == 'yok':
                 yerel = datetime.fromtimestamp(son_yayin, timezone(timedelta(hours=3))).strftime('%d.%m %H:%M')
                 mesajlar.append(('haber', yeni, f'🟠 {yas:.0f} saattir sitede yeni haber yayınlanmadı '
-                                                f'(eşik {esik_saat:g} saat). Son yayın: {yerel} (TR saati).'))
+                                                f'(eşik {esik_saat:g} saat). Son yayın: {yerel} (TR saati).'
+                                                + (" Dünün sınırı dolmuştu; bugünün hakkı 00:00'dan beri açık." if geceden else '')))
+            elif yas > esik_saat:
+                mesajlar.append(('haber', yeni, '🟢 "Yeni haber yok" uyarısı kapandı: günlük yayın sınırı dolduğu için '
+                                                'yeni haber beklenmiyordu.'))
             else:
                 mesajlar.append(('haber', yeni, '🟢 Haber yayını düzeldi: sitede yeni haber yayınlandı.'))
     return mesajlar + giris_uyarilari(giris, simdi, onceki)
@@ -245,8 +278,13 @@ def izleme_durumu_yaz(path, anahtar, durum):
     path = pathlib.Path(path)
     veri = izleme_durumu_oku(path)
     veri[anahtar] = durum
+    json_yaz_atomik(path, veri)
+
+
+def json_yaz_atomik(path, value):
+    """Yarım kalan yazım (dolu disk, öldürülen süreç) eldeki dosyayı bozmaz."""
     gecici = path.with_name(path.name + '.tmp')
-    gecici.write_text(json.dumps(veri), encoding='utf-8')
+    oto.json_yaz(gecici, value)
     os.replace(gecici, path)
 
 
@@ -255,18 +293,26 @@ def izle(root, pc_sonuc, durum_dosyasi, esik_saat=None, now=None):
         pc = json.loads(pathlib.Path(pc_sonuc).read_text(encoding='utf-8'))
     except (OSError, ValueError, TypeError):
         pc = None
-    return izleme_karari(pc, son_yayin_zamani(root), time.time() if now is None else now,
-                         izleme_esigi(root, esik_saat), izleme_durumu_oku(durum_dosyasi), saglayici_durumu(root))
+    now = time.time() if now is None else now
+    son_yayin = son_yayin_zamani(root)  # refs/izle/main'i de günceller; sınır aynı ref'ten okunur
+    return izleme_karari(pc, son_yayin, now, izleme_esigi(root, esik_saat), izleme_durumu_oku(durum_dosyasi),
+                         saglayici_durumu(root), sinir_durumu(root, now))
+
+
+def olaylar(raw):
+    """Satır başına bir JSON olayı; nesne olmayan satır (dizi, metin, null) olay değildir, atlanır."""
+    # Tembel: önceki hata olayı, sonraki bozuk satırdan önce işlenir.
+    return (x for x in map(json.loads, raw.splitlines()) if isinstance(x, dict))
 
 
 def codex_cikti(raw):
     texts, completed = [], False
-    for line in raw.splitlines():
-        event = json.loads(line)
+    for event in olaylar(raw):
+        item = event.get('item')
         if event.get('type') in ('error', 'turn.failed'):
             raise RuntimeError(str(event.get('error', event.get('message', event))))
-        if event.get('type') == 'item.completed' and event.get('item', {}).get('type') == 'agent_message':
-            texts.append(event['item'].get('text', ''))
+        if event.get('type') == 'item.completed' and isinstance(item, dict) and item.get('type') == 'agent_message':
+            texts.append(item.get('text', ''))
         completed |= event.get('type') == 'turn.completed'
     if not completed or not texts:
         raise RuntimeError('Codex tamamlanmış yanıt döndürmedi')
@@ -480,6 +526,39 @@ def yedek_puan(candidate):
     text = oto.norm(candidate['baslik'])
     concrete = r'\b(patch|hotfix(?:es)?|update|season|maintenance|exp|xp|launch(?:es)?|released?|actualizacion|ucretsiz)\b|mise a jour'
     return {2: 9, 1: 7}.get(marka_onceligi(candidate), 5 if re.search(concrete, text) else 3)
+
+
+def hazirla_reddi(exc):
+    """hazirla'nın kendi ret satırı ({"hata": ...}); süreç çöktüyse ya da altyapı arızası bildirdiyse None."""
+    text = str(getattr(exc, 'stderr', None) or exc).strip()
+    start = text.rfind('{"hata"')
+    try:
+        kayit = json.loads(text[start:]) if start >= 0 else {}
+    except ValueError:
+        return None
+    return str(kayit['hata']) if kayit.get('hata') is not None and not kayit.get('altyapi') else None
+
+
+# Model yanıtının biçimi/türü bozuk: doğrulama kodu bu istisnalardan biriyle düşer (ör. kaynaklar metin listesi).
+BOZUK_YANIT = (ValueError, TypeError, LookupError, AttributeError)
+
+
+def icerik_reddi_mi(exc, cagri_hatasi):
+    """Yanıt gerçekten içeriği yüzünden mi reddedildi? Kota, süre, boş yanıt ve süreç arızası aday reddi sayılmaz.
+
+    cagri_hatasi: hata model çağrısından geldi (doğrulamadan değil). Çağrı hatasının metni sağlayıcı arızası
+    taşıyabilir (OpenCode 429'u ValueError olarak gelir); doğrulama metnindeki "429" ise haberin kendi sayısıdır."""
+    if isinstance(exc, AdayReddi):
+        return True
+    if not isinstance(exc, BOZUK_YANIT) or 'bütçesi doldu' in str(exc):
+        return False
+    return not cagri_hatasi or (sonuc_turu(exc) not in ALTYAPI_SONUCLARI and kota_suresi(str(exc)) is None)
+
+
+def sayac_sifirlanma(now=None):
+    """Günlük çağrı sayaçlarının sıfırlanacağı an: sıradaki 00:00 UTC."""
+    now = now or datetime.now(timezone.utc)
+    return now.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)
 
 
 def kota_suresi(message):
@@ -1401,9 +1480,12 @@ class Hat:
         self.zincir_yanit = False
         self.haber_adres = {}
         self.gorulen = self.gorulen_oku()
+        self.yazar_red = self.yazar_red_oku()
+        self.yazar_red_tur = set()  # bu turda sayılan adresler: aynı tur iki kez sayılmaz
         self.kotalar = self.kota_oku()
         self.haber_aday = {}
         self.tur_onayli = []
+        self.tur_arizasi = None  # onaylı haberlerden sonraki adayda çıkan arıza: yayından sonra bildirilir
         self.sayfa_deneme = 0
         self.yerel_secildi = False
         self.yerel_model = None
@@ -1510,16 +1592,57 @@ class Hat:
                 fresh = now - datetime.fromisoformat(kayit['zaman']) <= timedelta(hours=GORULEN_SAAT)
                 ok = (kayit['asama'] in ASAMALAR and kayit['karar'] in ('al', 'ele', 'tekrar')
                       and isinstance(kayit['neden'], str) and (kayit['asama'] != 'eleme' or type(kayit['hype']) is int))
-                if fresh and ok:
+                # Süreli kayıt (kapalı yazar varken tek yazarın reddi): yazar açılınca aday yeniden denenir.
+                acik = 'bitis' in kayit and datetime.fromisoformat(kayit['bitis']) <= now
+                if fresh and ok and not acik:
                     kayitlar[url] = kayit
             except (KeyError, TypeError, ValueError):
                 continue
         return kayitlar
 
-    def hafiza_kaydet(self, url, karar, hype, neden, asama):
+    def yazar_red_oku(self):
+        """Yazar çıktısı reddedilmiş ama henüz hafızaya alınmamış adaylar: {url: {'tur': sayı, 'zaman': iso}}."""
+        try:
+            raw = oku(self.state / 'yazar-red.json')
+        except (OSError, ValueError):
+            return {}
+        now, kayitlar = datetime.now(timezone.utc), {}
+        for url, kayit in (raw.items() if isinstance(raw, dict) else ()):
+            try:
+                yas = now - datetime.fromisoformat(kayit['zaman'])
+                if type(kayit['tur']) is int and kayit['tur'] > 0 and timedelta() <= yas <= timedelta(hours=GORULEN_SAAT):
+                    kayitlar[url] = kayit
+            except (KeyError, TypeError, ValueError):
+                continue
+        return kayitlar
+
+    def gunluk_kalan(self):
+        return oto.gunluk_kalan(oku(self.root / 'data/icerik.json'))
+
+    def hafiza_kaydet(self, url, karar, hype, neden, asama, bitis=None):
         if url:
             self.gorulen[url] = {'karar': karar, 'hype': hype, 'neden': str(neden)[:300],
-                                 'zaman': datetime.now(timezone.utc).isoformat(), 'asama': asama, 'teyit_surumu': 4}
+                                 'zaman': datetime.now(timezone.utc).isoformat(), 'asama': asama, 'teyit_surumu': 4,
+                                 **({'bitis': bitis.isoformat()} if bitis else {})}
+
+    def yazar_acilisi(self, kayitlar):
+        """Bu adaya bakamayan yazarlardan ilkinin açılacağı an, en geç sayaç sıfırlanması. Açılış saati bilinmeyen
+        (zaman aşımı, 5xx, giriş yok) yazar varsa en çok SOGUMA_SAAT: iyi haber geceye kadar saklanmasın."""
+        now, anlar, bilinen = datetime.now(timezone.utc), [sayac_sifirlanma()], set()
+        kayitlar = [k for k in kayitlar if k['asama'] == 'yazar' and not k.get('tuttu')]
+        for kayit in kayitlar:
+            try:
+                an = datetime.fromisoformat(kayit['bitis'])
+                if an > now:
+                    anlar.append(an)
+                    bilinen.add(kayit['model'])
+            except (KeyError, TypeError, ValueError):
+                continue
+        # Bu turda daha önce düşen yazar sonraki adaylarda kayıt bırakmadan atlanır (unavailable).
+        bakamayan = {k['model'] for k in kayitlar} | {ad for asama, ad in self.unavailable if asama == 'yazar'}
+        if bakamayan - self.zincir_red - bilinen:
+            anlar.append(now + timedelta(hours=SOGUMA_SAAT))
+        return min(anlar)
 
     def hafiza_haber(self, oid, asama, neden, hype):
         self.hafiza_kaydet(self.haber_adres.get(oid, ''), 'al', hype, neden, asama)
@@ -1700,8 +1823,7 @@ class Hat:
             if spec['tur'] == 'antigravity':
                 return agy_cikti(raw)
             texts = []
-            for line in raw.splitlines():
-                event = json.loads(line)
+            for event in olaylar(raw):
                 if event.get('type') == 'error':
                     hata(str(event.get('error', event)))
                 if event.get('type') == 'step_finish' and event.get('part', {}).get('reason') in ('length', 'max_tokens') and not spec.get('kismi_json'):
@@ -1838,6 +1960,12 @@ class Hat:
             return f'abonelik sayacı kullanılamadı: {type(exc).__name__}'
         return None
 
+    @staticmethod
+    def engel(stage, spec, neden, bitis=None):
+        """Hiç çağrılmayan modelin kaydı; biliniyorsa engelin kalkacağı an ile."""
+        kayit = {'asama': stage, 'model': spec['ad'], 'atlandi': neden}
+        return dict(kayit, bitis=bitis.isoformat()) if bitis else kayit
+
     def zincir(self, stage, models, prompt, validate, retries=1, allowed=None, yedek_aile=False, rezerv=None):
         # Sağlayıcı arızası (kota, zaman aşımı, süreç hatası); bozuk içerik sayılmaz.
         self.zincir_ariza = False
@@ -1873,7 +2001,7 @@ class Hat:
                 continue  # girişten sonra ölçülene kadar kanal kapalı
             if spec['ad'] in self.kapali_modeller or spec.get('tur') in self.kapali_saglayicilar:
                 self.zincir_ortam = True
-                self.sonuc['modeller'].append({'asama': stage, 'model': spec['ad'], 'atlandi': 'sağlık/kota bekleme'})
+                self.sonuc['modeller'].append(self.engel(stage, spec, 'sağlık/kota bekleme', self.kota_bitis(spec['ad'])))
                 continue
             if self.ucretsiz_disi(spec, stage):
                 continue
@@ -1888,7 +2016,8 @@ class Hat:
             if self.saglik.bekliyor(spec['ad']) and spec['ad'] not in muaf:
                 self.zincir_ortam = True
                 soguyan.append(spec)
-                self.sonuc['modeller'].append({'asama': stage, 'model': spec['ad'], 'atlandi': 'sağlık/kota bekleme'})
+                self.sonuc['modeller'].append(self.engel(stage, spec, 'sağlık/kota bekleme',
+                    oto.tarih(self.saglik.veri.get(spec['ad'], {}).get('bekle_bitis'))))
                 continue
             current = prompt
             spec = dict(spec, rol=stage, zaman_asimi=self.cagri_suresi(stage, spec))
@@ -1921,16 +2050,22 @@ class Hat:
                         neden = self.abonelik_hakki(spec)
                     if neden:
                         self.zincir_ortam = True
-                        self.sonuc['modeller'].append({'asama': stage, 'model': spec['ad'], 'atlandi': neden})
+                        # Çağrı sayacı UTC gününde sıfırlanır; açılış saati uyarıda görünsün.
+                        acilis = sayac_sifirlanma() if neden.startswith('günlük çağrı tavanı doldu') else None
+                        self.sonuc['modeller'].append(self.engel(stage, spec, neden, acilis))
                         break
                 started = time.monotonic()
                 before = Anlik(self.root)
                 raw = ''
                 error = None
                 kopya = None
+                bos = False
                 try:
                     raw = self.model(spec, current)
-                    denendi = self.zincir_yanit = True
+                    denendi = True
+                    # Boş yanıt içerik değildir: sağlayıcı arızası sayılır.
+                    bos = not str(raw).strip()
+                    self.zincir_yanit |= not bos
                     if spec.get('abonelik_onay'):
                         self.giris_durumu(spec['tur'], True)
                     oto.json_yaz(self.state / f"model-{len(self.sonuc['modeller']) + 1}.json",
@@ -1964,13 +2099,29 @@ class Hat:
                         'tuttu': True, 'sonuc': 'ok', 'sure_saniye': round(time.monotonic() - started, 2)})
                     oto.json_yaz(self.state / 'asamalar.json', self.sonuc)
                     return value
-                except (ValueError, TypeError, KeyError, RuntimeError, OSError, TimeoutError) as exc:
+                except (*BOZUK_YANIT, RuntimeError, OSError) as exc:
                     if isinstance(exc, SenaryoDuzeltmesi) and kopya is not None:
                         yedek = kopya
-                    message = str(exc)[:1500]
+                    message = 'boş yanıt' if bos and not forbidden else str(exc)[:1500]
                     outcome = sonuc_turu(exc)
-                    if error is None or isinstance(error, ValueError):
+                    icerik = not bos and not forbidden and icerik_reddi_mi(exc, error is not None)
+                    # Doğrulama süreci çalışamadı: model suçsuzdur, karnesi ve kotası etkilenmez, düzeltme istenmez.
+                    dogrulama_arizasi = not (icerik or bos or forbidden or error is not None)
+                    if icerik and error is None and outcome in ALTYAPI_SONUCLARI:
+                        outcome = 'validation-reject'  # "429"/"503" haberin ya da ret nedeninin kendi sayısı
+                    if not icerik:
+                        self.zincir_ortam = True
+                        self.zincir_butce |= 'bütçesi doldu' in str(exc)
+                    elif not isinstance(exc, SenaryoDuzeltmesi):
+                        # Senaryo düzeltmesi haberin reddi değildir; o çıktının kararı aşağıdaki yedek doğrulamada verilir.
                         self.zincir_red.add(spec['ad'])
+                    if dogrulama_arizasi:
+                        self.sonuc['modeller'].append({'asama': stage, 'model': spec['ad'], 'deneme': attempt + 1,
+                            'tuttu': False, 'sonuc': 'timeout' if isinstance(exc, TimeoutError) else 'service-error',
+                            'neden': 'haber doğrulaması çalışmadı: ' + message,
+                            'sure_saniye': round(time.monotonic() - started, 2)})
+                        oto.json_yaz(self.state / 'asamalar.json', self.sonuc)
+                        break
                     if not (isinstance(exc, SaglayiciYok) and spec.get('abonelik_onay')):
                         self.saglik.kaydet(spec, outcome, time.monotonic() - started, stage)
                     # İlk 5xx geçici sayılır (aynı istek bir kez yinelenir); kapatma yalnız kota ve ısrarlı 5xx için
@@ -1993,13 +2144,14 @@ class Hat:
                         if spec.get('abonelik_onay'):
                             self.abonelik_iade(spec)
                             self.saglayici_kapat(spec)
-                    cooldown = kota_suresi(str(exc))
+                    cooldown = kota_suresi(str(exc)) if error is not None else None
                     if cooldown is not None:
                         self.kotalar[spec['ad']] = {'bitis': (oto.simdi() + timedelta(seconds=cooldown)).isoformat()}
                         oto.json_yaz(self.state / 'model-kotalari.json', self.kotalar)
                         self.zincir_ortam = True
                     self.sonuc['modeller'].append({'asama': stage, 'model': spec['ad'], 'deneme': attempt + 1,
-                        'tuttu': False, 'sonuc': outcome, 'neden': message, 'sure_saniye': round(time.monotonic() - started, 2)})
+                        'tuttu': False, 'sonuc': outcome, 'neden': message, 'sure_saniye': round(time.monotonic() - started, 2),
+                        **({'bitis': self.kotalar[spec['ad']]['bitis']} if cooldown is not None else {})})
                     oto.json_yaz(self.state / 'asamalar.json', self.sonuc)
                     if gecici_5xx:
                         time.sleep(YENIDEN_DENEME_BEKLEME_SANIYE)
@@ -2018,7 +2170,12 @@ class Hat:
                 started = time.monotonic()
                 try:
                     value = validate(yedek)
-                except (ValueError, TypeError, KeyError, RuntimeError, OSError) as exc:
+                except (*BOZUK_YANIT, RuntimeError, OSError) as exc:
+                    if icerik_reddi_mi(exc, False):
+                        self.zincir_red.add(spec['ad'])
+                    else:
+                        self.zincir_ortam = True
+                        self.zincir_butce |= 'bütçesi doldu' in str(exc)
                     self.sonuc['modeller'].append({'asama': stage, 'model': spec['ad'], 'deneme': 'yedek', 'tuttu': False,
                         'sonuc': sonuc_turu(exc), 'neden': str(exc)[:1500]})
                 else:
@@ -2164,7 +2321,9 @@ class Hat:
         oto.json_yaz(path, articles)
         try:
             result = self.oto('hazirla', '--batch', str(path))
-        except RuntimeError as exc:
+        except (RuntimeError, ValueError) as exc:
+            if hazirla_reddi(exc) is None:
+                raise DogrulamaArizasi('hazirla çalışmadı: ' + str(exc)[-600:]) from exc
             # hazirla haberi reddetti (tarih penceresi, şema...): modelin çıktısı sorunludur, servis arızası değil.
             # Model, ret nedeniyle bir kez düzeltir; sağlık karnesi/kapatma servis hatası gibi işlemez.
             raise AdayReddi(f"hazirla haberi reddetti (şimdi={oto.simdi().astimezone(oto.TRT).date().isoformat()} TRT): {str(exc)[-600:]}") from exc
@@ -2189,23 +2348,35 @@ class Hat:
     def bekleyen_sakla(self, articles):
         """Yayından önce: denetimden geçmiş paket ve senaryoları; süreç öldürülse de diskte kalır."""
         names = (f"video/senaryo/{x['id']}-{d}.json" for x in articles for d in oto.DILLER)
-        oto.json_yaz(self.state / 'bekleyen-yayin.json', {'deneme': 0, 'paket': articles,
+        (self.state / 'bekleyen-ariza.json').unlink(missing_ok=True)  # yeni paket eskinin arıza sayısını devralmaz
+        json_yaz_atomik(self.state / 'bekleyen-yayin.json', {'deneme': 0, 'paket': articles,
             'senaryolar': {n: (self.root / n).read_text(encoding='utf-8') for n in names if (self.root / n).exists()}})
 
     def bekleyen_yukle(self):
         """Yayımlanamayan paketi güncel tarih/tekrar/kaynak/senaryo doğrulamasından (hazirla) yeniden geçirir.
 
-        Geçmeyen veya deneme hakkı biten paket silinmez, kenara alınır ve tur olağan akışına döner.
+        Geçmeyen veya deneme hakkı biten paket silinmez, kenara alınır ve tur olağan akışına döner. Doğrulama hiç
+        çalışamadıysa (zaman aşımı, çökme, disk) paket olduğu gibi kalır, yayın hakkı harcanmaz; tur hatayla biter, sonraki
+        tur dener. Art arda BEKLEYEN_ARIZA tur böyle biterse paket yine kenara alınır: tek paket hattı süresiz durduramaz.
         """
         path = self.state / 'bekleyen-yayin.json'
         if self.deneme or not path.exists():
             return []
+        # Ayrı dosya: arıza turu onaylı paketi yeniden yazmaz.
+        sayac = self.state / 'bekleyen-ariza.json'
         try:
+            ariza = int(oku(sayac)['tur']) + 1
+        except (OSError, ValueError, KeyError, TypeError):
+            ariza = 1
+        try:
+            if ariza > BEKLEYEN_ARIZA:
+                hata(f'doğrulama art arda {BEKLEYEN_ARIZA} turda tamamlanamadı')
+            # Doğrulamadan önce yazılır: turu öldüren doğrulama da sayılır.
+            json_yaz_atomik(sayac, {'tur': ariza})
             kayit = oku(path)
             kayit['deneme'] += 1
             if kayit['deneme'] > BEKLEYEN_DENEME:
                 hata('yeniden yayın denemesi hakkı doldu')
-            oto.json_yaz(path, kayit)
             izinli = {f"video/senaryo/{x['id']}-{d}.json" for x in kayit['paket'] for d in oto.DILLER}
             for name, text in kayit['senaryolar'].items():
                 if name in izinli:
@@ -2214,12 +2385,20 @@ class Hat:
             approved = self.paket_kontrol(kayit['paket'])
             if not approved:
                 hata('paket güncel doğrulamadan geçmedi (yayında ya da günlük sınır dolu)')
-        except (ValueError, KeyError, TypeError, RuntimeError) as exc:
+            oto.json_yaz(self.state / 'onayli-paket.json', approved)
+            # Hak en son, yayına geçerken harcanır.
+            json_yaz_atomik(path, kayit)
+            sayac.unlink(missing_ok=True)
+        except (ValueError, KeyError, TypeError, RuntimeError, OSError) as exc:
+            neden = str(exc)
+            if isinstance(exc, (DogrulamaArizasi, OSError)):
+                if ariza < BEKLEYEN_ARIZA:
+                    raise
+                neden = f'doğrulama art arda {ariza} turda çalışamadı: {neden}'
             path.replace(self.state / f'bekleyen-birakildi-{time.time_ns()}.json')
-            self.sonuc['bekleyen_birakildi'] = str(exc)[:600]
+            self.sonuc['bekleyen_birakildi'] = neden[:600]
             self.snapshot.koru(set())
             return []
-        oto.json_yaz(self.state / 'onayli-paket.json', approved)
         self.tur_onayli = approved
         self.sonuc['bekleyenden'] = True
         return approved
@@ -2362,7 +2541,7 @@ class Hat:
                              'baslik.veri.baslik kısa (<=45 kr) ve baslik.veri.vurgu en az 1–2 kanca kelimesi içersin; '
                              'senaryo_sema_ornekleri yalnız alan şeması içindir, uzunluk örneği değildir.'),
         }
-        kota = []  # hazirla'nın kota/tekrar reddi model kararı değildir; hafızaya yazılmaz
+        kota = []  # günlük yayın sınırı aday kararı değildir; hafızaya yazılmaz
         scenario_errors = {}
         def validate(value):
             if value.get('cikti') == data['cikti']:
@@ -2494,10 +2673,12 @@ class Hat:
                     raise SenaryoDuzeltmesi('senaryo düzeltmesi gerekli: ' + '; '.join(pending))
                 added = self.paket_kontrol([article])
                 if not added:
-                    kota.append(True)
                     for path in paths:
                         path.unlink(missing_ok=True)
-                    return {'durum': 'atla', 'neden': 'tekrar veya günlük kota: hazirla 0 haber kabul etti'}
+                    if not self.gunluk_kalan():
+                        kota.append(True)
+                        return {'durum': 'atla', 'neden': 'günlük yayın sınırı doldu: hazirla 0 haber kabul etti'}
+                    return {'durum': 'atla', 'neden': 'tekrar: aynı haber zaten yayında'}
                 oto.json_yaz(self.state / f'yazar-{oid}.json', [article])
                 return value
             except Exception:
@@ -2505,6 +2686,7 @@ class Hat:
                     path.unlink(missing_ok=True)
                 raise
         prompt = self.prompt('yazar-gorev.txt', data)
+        ilk_kayit = len(self.sonuc['modeller'])
         result = self.zincir('yazar', self.config['yazar'], prompt, validate)
         url = adres(candidate)
         if result and result['durum'] == 'yazildi':
@@ -2515,7 +2697,7 @@ class Hat:
             self.haber_aday[result['haber']['id']] = candidate
             self.hafiza_kaydet(url, 'al', candidate.get('on_puan'), 'haber yazıldı', 'yazar')
             return result['haber']
-        neden = result['neden'] if result else ('yazar sonucu reddedildi' if self.zincir_yanit else 'yazar zinciri tükendi')
+        neden = result['neden'] if result else ('yazar sonucu reddedildi' if self.zincir_red else 'yazar zinciri tükendi')
         if result is None:
             self.zincir_sonucu_kaydet('yazar', candidate['baslik'])
         # Model 'atla' dediyse ya da zincir model çıktısıyla tükendiyse hatırla. Ortam hatası
@@ -2524,6 +2706,18 @@ class Hat:
         # karışsa bile her saat aynı adayı yeniden yazdırıp turun süresini tüketmesin (2026-12-10 arızası).
         if not kota and (result or not self.zincir_ortam or len(self.zincir_red) >= 2):
             self.hafiza_kaydet(url, 'al', candidate.get('on_puan'), neden, 'yazar')
+        elif not kota and self.zincir_red and url and url not in self.yazar_red_tur:
+            # Çalışabilen tek yazar reddedildi (diğerleri kota/tavan beklemesinde). Tek tur kesin karar sayılmaz; ikinci
+            # turda da reddedilirse hatırlanır, yoksa aday her saat iki çağrı harcayıp günlük tavanı bitirir. Kayıt yalnız
+            # kapalı yazarlardan biri açılabilene kadar sürer: iyi bir haberi tek yazarın reddi 72 saat saklamasın.
+            self.yazar_red_tur.add(url)
+            tur = self.yazar_red.get(url, {}).get('tur', 0) + 1
+            self.yazar_red[url] = {'tur': tur, 'zaman': datetime.now(timezone.utc).isoformat()}
+            if tur >= 2:
+                neden = 'yazar sonucu iki ayrı turda reddedildi'
+                self.hafiza_kaydet(url, 'al', candidate.get('on_puan'), neden, 'yazar',
+                                   self.yazar_acilisi(self.sonuc['modeller'][ilk_kayit:]))
+                del self.yazar_red[url]  # süre dolunca sayım baştan başlar
         self.sonuc['atlanan'].append({'baslik': candidate['baslik'], 'neden': neden})
         return None
 
@@ -2540,10 +2734,10 @@ class Hat:
         return butce >= min(self.cagri_suresi('yazar', s) for s in specs)
 
     def zincir_sonucu_kaydet(self, stage, baslik):
-        """Sonuçsuz biten zinciri ayırır: hiç yanıt yoksa (kota, zaman aşımı, sağlayıcı yok) altyapı arızasıdır ve
-        tur kırmızı biter; yanıt gelip içerik reddedildiyse aday düzeyinde rettir, kayda geçer. İçerik reddinin
-        süreklileşmesini 'iki ardışık tur yayınsız' ve 6 saatlik yayın bekçisi uyarıları yakalar."""
-        if self.zincir_yanit:
+        """Sonuçsuz biten zinciri ayırır: içerik yüzünden ret yoksa (kota, zaman aşımı, sağlayıcı yok, boş yanıt,
+        doğrulama süreci çöktü) altyapı arızasıdır ve tur kırmızı biter; yanıt gelip içerik reddedildiyse aday
+        düzeyinde rettir, kayda geçer. İçerik reddinin süreklileşmesini 'iki ardışık tur yayınsız' ve 6 saatlik yayın bekçisi uyarıları yakalar."""
+        if self.zincir_red:
             self.sonuc.setdefault('icerik_reddi', []).append({'asama': stage, 'baslik': baslik})
         elif getattr(self, 'zincir_butce', False):
             # Süre yayın rezervine indiği için hiçbir model başlatılmadı: altyapı arızası değil, tur bütçesi bitti.
@@ -2754,8 +2948,18 @@ class Hat:
         attempts, games = 0, set()
         game_attempts, discovery_attempts = {}, 0
         discovery_limit = oto.CONFIG['sinirlar'].get('kesif_yazim_deneme', 4)
+        # Yayımlanamayacak haber yazdırılmaz: günün sınırı doluyken her saat aynı adayları yazdırmak yazar tavanlarını
+        # boşa bitiriyor ve sınır açılınca bütün yazarlar kapalı kalıyordu (2026-12-22/25 arızası).
+        kalan = self.gunluk_kalan()
+        if not kalan:
+            self.sonuc['gunluk_sinir'] = True
+            self.sonuc['gunluk_haber'] = oto.CONFIG['sinirlar']['gunluk']
+            self.sonuc['erken_bitis'] = (f"günlük yayın sınırı doldu ({oto.CONFIG['sinirlar']['gunluk']} haber/TR günü); "
+                                         'yazar çağrılmadı, sınır 00:00 TR saatinde açılır')
+            return []
+        onay_siniri = min(oto.CONFIG['sinirlar']['tur_basina'], kalan)
         for index, candidate in enumerate(selected):
-            if len(approved) >= oto.CONFIG['sinirlar']['tur_basina']:
+            if len(approved) >= onay_siniri:
                 break
             if attempts >= limit:
                 break
@@ -2791,21 +2995,30 @@ class Hat:
             discovery_attempts += int(discovery)
             self.sonuc.setdefault('yazim_sirasi', []).append({'baslik': candidate['baslik'],
                 'resmi': not discovery, 'oyun': game})
-            article = self.yaz(candidate)
-            if article:
-                written.append(article)
-                accepted = self.denetle([article])
-                if (self.state / 'denetim.json').exists():
-                    audit.append({'id': article['id'], 'kararlar': oku(self.state / 'denetim.json')})
-                if accepted:
-                    before = len(approved)
-                    approved = self.paket_kontrol(approved + accepted)
-                    self.tur_onayli = approved
-                    if len(approved) > before and game:
-                        games.add(game)
-            oto.json_yaz(self.state / 'yazilan-paket.json', written)
-            oto.json_yaz(self.state / 'denetimler.json', audit)
-            oto.json_yaz(self.state / 'onayli-paket.json', approved)
+            try:
+                article = self.yaz(candidate)
+                if article:
+                    written.append(article)
+                    accepted = self.denetle([article])
+                    if (self.state / 'denetim.json').exists():
+                        audit.append({'id': article['id'], 'kararlar': oku(self.state / 'denetim.json')})
+                    if accepted:
+                        before = len(approved)
+                        approved = self.paket_kontrol(approved + accepted)
+                        self.tur_onayli = approved
+                        if len(approved) > before and game:
+                            games.add(game)
+                oto.json_yaz(self.state / 'yazilan-paket.json', written)
+                oto.json_yaz(self.state / 'denetimler.json', audit)
+                oto.json_yaz(self.state / 'onayli-paket.json', approved)
+            except Exception as exc:
+                # Bir adaydaki arıza önceden onaylanmış haberleri düşürmez: onlar yayımlanır, tur sonra hatayla biter.
+                # Arızalı aday kaydedilmez; sonraki turda yeniden denenir.
+                if not approved:
+                    raise
+                traceback.print_exc()
+                self.tur_arizasi = f"{candidate['baslik'][:80]}: {type(exc).__name__}: {exc}"
+                break
         return approved
 
     def yayinla(self, articles, token):
@@ -2972,9 +3185,11 @@ class Hat:
                     self.bekleyen_sakla(approved)
                 self.yayinla(approved, token)
             self.sonuc['onaylanan'] = [x['id'] for x in approved]
+            if self.tur_arizasi:
+                hata('onaylı haberler korundu, ardından arıza: ' + self.tur_arizasi)
             if self.model_zincir_hatalari and not approved:
                 hata('model zinciri geçerli sonuç üretmedi (' + ', '.join(sorted(self.model_zincir_hatalari)) +
-                     '); yayın yapılmadı, tur başarısız')
+                     '); yayın yapılmadı, tur başarısız: ' + zincir_nedenleri(self.sonuc['modeller'], self.model_zincir_hatalari))
         except YenidenBaslat as exc:
             if yeniden_head:
                 self.sonuc['hata'] = 'ikinci pull HEAD değişimi; yeniden başlatma döngüsü engellendi'
@@ -3018,6 +3233,7 @@ class Hat:
         if not self.deneme:
             # Kalıcı aday hafızası: yayın olsun olmasın, yalnız gerçek turda yazılır.
             oto.json_yaz(self.state / 'gorulen.json', self.gorulen)
+            oto.json_yaz(self.state / 'yazar-red.json', self.yazar_red)
             self.pc_esle(hafiza=True)
             # Sonuç EN SON gider: nabız "turdayım", sonuç "bitti, şu sonuçla" der.
             self.pc_esle(sonuc=True)
@@ -3026,7 +3242,9 @@ class Hat:
         with (self.state / 'hat.log').open('a', encoding='utf-8', newline='\n') as log:
             log.write(json.dumps({'zaman': self.sonuc['zaman'], 'deneme': self.deneme, 'sure': self.sonuc['sure_saniye'],
                                   'eklenen': self.sonuc['eklenen'], 'onaylanan': self.sonuc.get('onaylanan', []),
-                                  'hata': self.sonuc.get('hata')}, ensure_ascii=False) + '\n')
+                                  'hata': self.sonuc.get('hata'),
+                                  **({'model_calisti': True} if yazar_calisti(self.sonuc['modeller']) else {}),
+                                  **({'gunluk_sinir': True} if self.sonuc.get('gunluk_sinir') else {})}, ensure_ascii=False) + '\n')
 
 
 def push_kesin_red(hata_metni: str) -> bool:

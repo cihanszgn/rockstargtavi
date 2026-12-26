@@ -89,6 +89,43 @@ class AbonelikTests(unittest.TestCase):
         exc.stdout = zarf(text, True, status)
         return exc
 
+    def test_round_with_every_writer_blocked_fails_and_names_model_limit_and_opening_time(self):
+        # 2026-12-24/25 gecelerinin çevrimdışı kopyası: gerçek zincir, dolu sayaçlar ve gpt-6.1-sol 429.
+        simdi = datetime(2026, 12, 24, 21, 10, tzinfo=timezone.utc)
+        h.oto.json_yaz(self.sayac, {'gun': datetime.now(timezone.utc).date().isoformat(),
+                                    'sayilar': {'yazar/gemini-4-neon': 60, 'yazar/claude-sonnet-5-6': 90}})
+        self.hat.kotalar[SOL] = {'bitis': '2026-12-24T22:14:50+00:00'}
+        aday = {'baslik': 'Game patch', 'url': 'https://news.xbox.com/haber/1', 'ad': 'Xbox Wire', 'kaynak_metni': 'verified ' * 80}
+        with patch.object(h.oto, 'simdi', return_value=simdi), patch.object(self.hat, 'hazirlik'), \
+                patch.object(self.hat, 'pc_esle'), patch.object(self.hat, 'tara', return_value={'kaynaklar': 1, 'adaylar': [aday]}), \
+                patch.object(self.hat, 'ele', return_value=[aday]), patch.object(self.hat, 'prompt', return_value='write'), \
+                patch.object(self.hat, 'model') as model:
+            self.assertEqual(self.hat.calistir(), 1)
+        model.assert_not_called()
+        hata = self.hat.sonuc['hata']
+        self.assertTrue(hata.startswith('model zinciri geçerli sonuç üretmedi (yazar); yayın yapılmadı, tur başarısız'), hata)
+        self.assertRegex(hata, r'gemini-4-neon: günlük çağrı tavanı doldu \(60\), açılış \d\d\.\d\d 03:00 TR')
+        self.assertIn('gpt-6.1-sol: kota bekleme, açılış 25.12 01:14 TR', hata)
+        self.assertRegex(hata, r'claude-sonnet-5-6: günlük çağrı tavanı doldu \(90\), açılış \d\d\.\d\d 03:00 TR')
+
+    def test_round_with_full_publish_quota_succeeds_and_keeps_the_writer_counters(self):
+        h.oto.json_yaz(self.root / 'data/icerik.json', [
+            {'id': f'x-{i}', 'otomasyon': {'eklenme': h.oto.simdi().astimezone(h.oto.TRT).isoformat()}} for i in range(12)])
+        sayac = {'gun': datetime.now(timezone.utc).date().isoformat(), 'sayilar': {'yazar/claude-sonnet-5-6': 28}}
+        h.oto.json_yaz(self.sayac, sayac)
+        aday = {'baslik': 'Game patch', 'url': 'https://news.xbox.com/haber/1', 'ad': 'Xbox Wire', 'kaynak_metni': 'verified ' * 80}
+        self.hat.deneme = False
+        with patch.object(self.hat, 'hazirlik'), patch.object(self.hat, 'pc_esle'), \
+                patch.object(self.hat, 'tara', return_value={'kaynaklar': 1, 'adaylar': [aday]}), \
+                patch.object(self.hat, 'ele', return_value=[aday]), patch.object(self.hat, 'prompt', return_value='write'), \
+                patch.object(self.hat, 'model', return_value='{"durum": "atla", "neden": "test"}') as model:
+            self.assertEqual(self.hat.calistir(), 0)
+        model.assert_not_called()
+        self.assertEqual(h.oku(self.sayac), sayac)
+        satir = json.loads((self.hat.state / 'hat.log').read_text(encoding='utf-8').splitlines()[-1])
+        self.assertTrue(satir['gunluk_sinir'])
+        self.assertIsNone(satir['hata'])
+
     def test_server_auditor_order_and_entry(self):
         config = sunucu()
         self.assertEqual([s['ad'] for s in config['denetci']], [OPUS, SOL, NEON])

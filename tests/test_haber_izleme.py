@@ -222,6 +222,56 @@ class IzlemeTests(unittest.TestCase):
         self.assertEqual([(a, d) for a, d, _ in duzeldi], [('haber', 'ok')])
         self.assertIn('düzeldi', duzeldi[0][2])
 
+    def test_full_daily_limit_is_not_reported_as_missing_news(self):
+        an = lambda *a: h.datetime(2026, 12, *a, tzinfo=h.timezone.utc).timestamp()
+        # 25 Aralık: 12 haber 06:21 TR'de (03:21 UTC) doldu.
+        son = an(25, 3, 21)
+        self.assertEqual(h.izleme_karari(None, son, an(25, 12, 0), 6, {}, sinir=(True, False)), [])
+        self.assertEqual(h.izleme_karari(None, son, an(25, 20, 59), 6, {}, sinir=(True, True)), [])
+        # Gece yarısından sonra süre 00:00 TR'den (21:00 UTC) sayılır.
+        self.assertEqual(h.izleme_karari(None, son, an(26, 3, 0), 6, {}, sinir=(False, True)), [])
+        (anahtar, durum, metin), = h.izleme_karari(None, son, an(26, 3, 1), 6, {}, sinir=(False, True))
+        self.assertEqual((anahtar, durum), ('haber', 'yok'))
+        self.assertIn('24 saattir', metin)
+        self.assertIn("00:00'dan beri", metin)
+        self.assertEqual(h.izleme_karari(None, son, an(26, 5, 0), 6, {'haber': 'yok'}, sinir=(False, True)), [])
+        # Dün dolmadıysa ya da sınır bilinmiyorsa eski kural sürer.
+        self.assertEqual(len(h.izleme_karari(None, son, an(25, 12, 0), 6, {}, sinir=(False, False))), 1)
+        self.assertEqual(len(h.izleme_karari(None, son, an(25, 12, 0), 6, {})), 1)
+        # Bugün yayın olduysa süre ondan sayılır, dünün dolu olması uzatmaz.
+        self.assertEqual(len(h.izleme_karari(None, an(25, 22, 0), an(26, 4, 1), 6, {}, sinir=(False, True))), 1)
+
+    def test_alarm_left_from_a_full_day_closes_without_claiming_new_news(self):
+        an = lambda *a: h.datetime(2026, 12, *a, tzinfo=h.timezone.utc).timestamp()
+        for simdi, sinir in ((an(25, 12, 0), (True, False)), (an(25, 22, 0), (False, True))):
+            (anahtar, durum, metin), = h.izleme_karari(None, an(25, 3, 21), simdi, 6, {'haber': 'yok'}, sinir=sinir)
+            self.assertEqual((anahtar, durum), ('haber', 'ok'))
+            self.assertIn('günlük yayın sınırı', metin)
+            self.assertNotIn('yeni haber yayınlandı', metin)
+
+    def test_izle_reads_the_daily_limit_from_the_published_list(self):
+        uzak = self.uzak_depo('dolu')
+        gun = lambda iso, n=12: [{'otomasyon': {'eklenme': iso}}] * n
+        def yayimla(liste, saat):
+            (uzak / 'data/icerik.json').write_text(json.dumps(liste), encoding='utf-8')
+            self.git(uzak, 'add', '.')
+            self.git(uzak, 'commit', '-m', 'haber: son', tarih=saat)
+        an = lambda *a: int(h.datetime(2026, 12, *a, tzinfo=h.timezone.utc).timestamp())
+        yayimla(gun('2026-12-25T06:21:00+03:00'), an(25, 3, 21))
+        klon, durum = self.klonla(uzak, 'dolu-klon'), self.root / 'd2.json'
+        bak = lambda *a: [x[:2] for x in h.izle(klon, None, durum, esik_saat=6, now=an(*a))]
+        self.assertEqual(bak(25, 12, 0), [])
+        self.assertEqual(bak(26, 2, 0), [])
+        self.assertEqual(bak(26, 4, 0), [('haber', 'yok')])
+        yayimla(gun('2026-12-25T06:21:00+03:00', 11), an(25, 3, 22))
+        self.assertEqual(bak(25, 12, 0), [('haber', 'yok')])
+        for bozuk in ('{bozuk', '5', '[1, null, {"otomasyon": 3}]'):
+            (uzak / 'data/icerik.json').write_text(bozuk, encoding='utf-8')
+            self.git(uzak, 'add', '.')
+            self.git(uzak, 'commit', '-m', 'haber: bozuk', tarih=an(25, 3, 23))
+            with self.subTest(bozuk=bozuk):
+                self.assertEqual(bak(25, 12, 0), [('haber', 'yok')])
+
     def test_unknown_inputs_never_alert_or_change_state(self):
         # Ağ yok (son yayın bilinmiyor) ve sonuç dosyası yok: ne sahte alarm ne sahte "düzeldi".
         self.assertEqual(h.izleme_karari(None, None, 1e6, 6, {'pc': 'hata', 'haber': 'yok'}), [])

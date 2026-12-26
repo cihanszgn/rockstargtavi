@@ -273,6 +273,24 @@ def test_release_manifest_covers_panel_sources_and_server_archive():
                    for name in release.WORKFLOW_ONLY for base in release.ARCHIVE_PATHS)
 
 
+def test_release_manifest_covers_local_imports_of_the_news_pipeline():
+    """Haber hattı yeni bir yerel modül kullanırsa o da listede olmalı (haber_hatti -> haber_sunucu)."""
+    import ast
+    from panel.sunucu import release_kontrol as release
+    missing = set()
+    for name in release.RUNTIME:
+        if not (name.startswith('tools/haber_') and name.endswith('.py')):
+            continue
+        for node in ast.walk(ast.parse((ROOT / name).read_text(encoding='utf-8'))):
+            modules = [a.name for a in node.names] if isinstance(node, ast.Import) else \
+                [node.module or ''] if isinstance(node, ast.ImportFrom) else []
+            for module in modules:
+                path = f"tools/{module.removeprefix('tools.').split('.')[0]}.py"
+                if (ROOT / path).exists() and path not in release.RUNTIME:
+                    missing.add(f'{name} -> {path}')
+    assert not missing
+
+
 def test_release_ref_rejects_runtime_and_each_cut_regression_omission(tmp_path):
     from panel.sunucu import release_kontrol as release
     import pytest

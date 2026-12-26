@@ -346,6 +346,67 @@ class HatTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'hallucination-reject'):
             koruma.denetle(article, {'baslik': 'Rockstar news', 'kaynak_metni': 'Rockstar recorded dialogue.'})
 
+    def _ret(self, metin, kaynak, desen='hallucination-reject'):
+        with self.subTest(metin=metin, kaynak=kaynak), self.assertRaisesRegex(ValueError, desen):
+            koruma.denetle({'diller': {'en': {'metin': metin}}}, {'kaynak_metni': kaynak})
+
+    def test_source_guard_accepts_small_m_million_only_before_sales_words(self):
+        # 2026-12-25 yanlış reddi (Crimson Desert): kaynak "over 6m copies", taslak "6 milyondan fazla".
+        for ad in ('copies', 'units', 'sales', 'sold'):
+            with self.subTest(ad=ad):
+                koruma.denetle({'diller': {'en': {'metin': 'It passed 6 million.'}}}, {'kaynak_metni': f'It passed 6m {ad}.'})
+        for source in ('The dragon is 6m tall and drops copies.', 'Matches last 6m. Players queue again.',
+                       'The game sold over 5m copies.', 'It is 6m away from players.'):
+            self._ret('It sold over 6 million copies.', source, '6000000')
+        # Metre ve dakika: "m" bu adların önünde milyon demek değildir (bağımsız inceleme, 2026-12-25).
+        for metin, kaynak, sayi in (
+                ('It has 6 million views.', 'The tower gives 6m views of the sea.', '6000000'),
+                ('It has 5 million players.', 'Within 5m players hear the sound.', '5000000'),
+                ('It has 5 million players.', 'Queue: 5m players wait on average.', '5000000'),
+                ('It has 30 million players.', 'After 30m players get a reward.', '30000000'),
+                ('It has 6 million players.', 'The arena is wide: 6m players can hide behind walls.', '6000000'),
+                ('Lag fixed; 20 million players affected.', 'Lag fixed; for 20m players affected could not log in.', '20000000'),
+                ('It has 5 million users.', 'After 5m users are logged out.', '5000000'),
+                ('It has 5 million downloads.', 'After 5m downloads resume.', '5000000'),
+                ('It has 5 million subscribers.', 'Within 5m subscribers get a code.', '5000000'),
+                ('It has 5 million wishlists.', 'After 5m wishlists refresh.', '5000000')):
+            self._ret(metin, kaynak, sayi)
+
+    def test_source_guard_accepts_ordinal_day_of_month_dates(self):
+        # 2026-12-25 yanlış reddi (FFXIV): kaynak "On the 24th of December 2025", taslak "December 24, 2025".
+        article = {'diller': {'en': {'metin': 'The shop opened on December 24, 2025.'}}}
+        for source in ('On the 24th of December 2025 the shop opened.', 'The shop opened 24th December 2025.'):
+            with self.subTest(source=source):
+                koruma.denetle(article, {'kaynak_metni': source})
+        for source in ('On the 23rd of December 2025 the shop opened with 24 items.',
+                       'On the 24th of December 2024 the shop opened; it closed in 2025.',
+                       'On the 24th of November 2025 the shop opened before December.'):
+            with self.subTest(source=source), self.assertRaisesRegex(ValueError, 'gün/ay/yıl'):
+                koruma.denetle(article, {'kaynak_metni': source})
+
+    def test_source_guard_rejects_ordinal_dates_that_are_not_written_as_dates(self):
+        for metin, kaynak in (('The shop opened on March 3, 2025.', 'The 3rd of Marsh 2025 edition; March.'),
+                              ('The shop opened on May 3, 2025.', 'The 3rd of Mayor 2025 votes; May 2025.')):
+            self._ret(metin, kaynak, 'gün/ay/yıl')
+
+    def test_source_guard_never_derives_a_roman_numeral_from_a_number(self):
+        # Bağımsız inceleme (2026-12-25): "aynı sözcük + aynı sayı" kanıtı başka oyunun sayısını doğru sayıyordu.
+        for metin, kaynak in (
+                ('It is in the Final Fantasy XIV shop.', 'The Tactics Fantasy 14 shop. Final Fantasy is a game.'),
+                ('The Final Fantasy XIV patch.', 'Final Fantasy patch. Epic Fantasy 14 patch.'),
+                ('The Final Fantasy XIV patch.', 'The Final Fantasy 14.5 million shop. A patch.'),
+                ('The Season IV update of Diablo.', 'Diablo update, Season 4.'),
+                ('The May XIV event.', 'The event is on May 14.'),
+                ('Dragon Quest XI is out. Final Quest.', 'Final Quest 11 and Dragon Quest XII is out.'),
+                ('The Civilization VII update is out.', 'In Civilization, 7 leaders arrive. The update is out.'),
+                ('The Hades III patch is out.', 'The Hades patch is out (Hades - 3 fixes).'),
+                ('The Hades III patch is out.', 'The Hades patch is out with 3 fixes.'),
+                ('The God of War II patch is out.', 'The God of War patch is out. Gears of War 2 is out.'),
+                ('The Red Dead Part II patch is out.', 'The Red Dead patch is out. The Last of Us Part 2 is out.'),
+                ("The King's Quest XI patch is out.", "The King's Quest patch is out. Dragon Quest 11 is out."),
+                ('The Deltarune Chapter VI patch is out.', 'The Deltarune patch is out. Fortnite Chapter 6 is out.')):
+            self._ret(metin, kaynak, 'özel ad: [XVI]+')
+
     def test_source_guard_cannot_use_model_supplied_proof(self):
         candidate = {'baslik': 'GTA 6', 'kaynak_metni': 'Rockstar GTA 6.'}
         article = {'diller': {'en': {'metin': 'GTA 6 has 99 missions.'}},
@@ -1405,7 +1466,7 @@ class HatTests(unittest.TestCase):
         self.assertEqual(self.hat.sonuc['sayfa_deneme'], 8)
 
     def _scenario_writer(self, failed_lang=None, missing_lang=None, fix_on_retry=False, tarih_eki='', sarmal=False,
-                         tr_kusur=None, yanitlar=None):
+                         tr_kusur=None, yanitlar=None, mevcut=(), hype=8):
         oid = 'r6-siege-operation-vital-signal-duyuruldu-2026-11-15'
         now = datetime(2026, 11, 16, 14, tzinfo=timezone.utc)
         article = next(x for x in h.oku(h.ROOT / 'data/icerik.json') if x['id'] == oid)
@@ -1416,7 +1477,7 @@ class HatTests(unittest.TestCase):
             ayirac = '。' if lang == 'zh' else '. '
             content['metin'] = metin.replace(ayirac, ayirac.rstrip() + '\n\n', 1)
             content['etiketler'] = ['#RainbowSixSiege', '#Ubisoft', '#PC']
-        article.setdefault('otomasyon', {}).update(hype=8, konu=oid,
+        article.setdefault('otomasyon', {}).update(hype=hype, konu=oid,
             resmi_url=next(s['url'] for s in article['kaynaklar'] if h.oto.resmi(s['url'])),
             teyit_zamani=now.isoformat(), oyuncuya_fayda='Oyuncular yeni sezonun değişikliklerini öğrenir.')
         scenarios = {d: h.oku(h.ROOT / f'video/senaryo/{oid}-{d}.json') for d in h.oto.SENARYO_DILLERI}
@@ -1433,7 +1494,7 @@ class HatTests(unittest.TestCase):
             bad['haber'] = {'': ' ', 'haber': article}
         self.hat.config['yazar'] = [{'ad': 'writer'}]
         candidate = dict(self._aday(0, 'Sezon'), kaynak_metni=json.dumps(article['diller'], ensure_ascii=False) + ' PC')
-        validate = lambda xs: h.oto.hazirla([], xs, now=now, senaryo_klasoru=self.root / 'video/senaryo')[1]
+        validate = lambda xs: h.oto.hazirla(list(mevcut), xs, now=now, senaryo_klasoru=self.root / 'video/senaryo')[1]
         # fix_on_retry: ilk yanıt hatalı, düzeltme turunda doğru senaryolar gelir.
         replies = {'side_effect': [json.dumps(bad), json.dumps(good)]} if fix_on_retry else {'return_value': json.dumps(bad)}
         if yanitlar:
@@ -1583,6 +1644,416 @@ class HatTests(unittest.TestCase):
             model.assert_not_called()
         self.assertNotIn('yazar', self.hat.model_zincir_hatalari)
         self.assertEqual([x['asama'] for x in self.hat.sonuc['butce_bitti']], ['yazar'])
+
+    def _yayinlanmis(self, adet, gun=None):
+        """Bugün (TR günü) yayımlanmış `adet` haber; günlük sınır eklenme gününden sayılır."""
+        gun = gun or h.oto.simdi().astimezone(h.oto.TRT)
+        h.oto.json_yaz(self.root / 'data/icerik.json', [
+            {'id': f'eski-{i}', 'kaynaklar': [], 'diller': {'tr': {'baslik': f'Eski haber {i}'}},
+             'otomasyon': {'konu': f'eski-{i}', 'eklenme': gun.isoformat()}} for i in range(adet)])
+
+    def _resmi_adaylar(self, adet):
+        return [dict(self._aday(i, f'Game {i} patch'), url=f'https://news.xbox.com/haber/{i}', kaynak_metni='verified ' * 80)
+                for i in range(adet)]
+
+    def test_full_daily_publish_quota_spends_no_writer_call(self):
+        # 2026-12-25 kök nedeni: günün 12 haberi 06:21'de doldu; her saat aynı haberler yeniden yazdırılıp hazirla'da
+        # sessizce düştü, yazar tavanları boşa bitti ve gece turları "model zinciri geçerli sonuç üretmedi" ile düştü.
+        self._yayinlanmis(12)
+        self.hat.config['yazar'] = [{'ad': 'writer'}]
+        with patch.object(self.hat, 'prompt', return_value='write'), \
+                patch.object(self.hat, 'model', return_value='{"durum": "atla", "neden": "test"}') as model:
+            self.assertEqual(self.hat.adaylari_isle(self._resmi_adaylar(5)), [])
+        self.assertEqual(model.call_count, 0)
+        self.assertTrue(self.hat.sonuc['gunluk_sinir'])
+        self.assertEqual(self.hat.sonuc['erken_bitis'],
+                         'günlük yayın sınırı doldu (12 haber/TR günü); yazar çağrılmadı, sınır 00:00 TR saatinde açılır')
+        self.assertEqual(self.hat.gorulen, {})  # adaylar reddedilmedi; ertesi gün yazılabilir
+        self.assertEqual(self.hat.model_zincir_hatalari, set())
+
+    def test_publish_quota_of_yesterday_does_not_stop_the_writer(self):
+        self._yayinlanmis(12, h.oto.simdi().astimezone(h.oto.TRT) - timedelta(days=1))
+        self.hat.config['yazar'] = [{'ad': 'writer'}]
+        with patch.object(self.hat, 'prompt', return_value='write'), \
+                patch.object(self.hat, 'model', return_value='{"durum": "atla", "neden": "test"}') as model:
+            self.hat.adaylari_isle(self._resmi_adaylar(2))
+        self.assertEqual(model.call_count, 2)
+        self.assertNotIn('gunluk_sinir', self.hat.sonuc)
+
+    def test_round_stops_writing_when_the_last_daily_slot_is_approved(self):
+        self._yayinlanmis(11)
+        with patch.object(self.hat, 'yaz', side_effect=lambda c: {'id': c['url'].rsplit('/', 1)[1]}) as yaz, \
+                patch.object(self.hat, 'denetle', side_effect=lambda xs: xs), \
+                patch.object(self.hat, 'paket_kontrol', side_effect=lambda xs: xs[:1]):
+            self.assertEqual([x['id'] for x in self.hat.adaylari_isle(self._resmi_adaylar(5))], ['0'])
+        self.assertEqual(yaz.call_count, 1)
+
+    def test_story_that_duplicates_a_published_one_is_remembered(self):
+        # hazirla tekrarı da sessizce düşürür; hatırlanmazsa aynı haber her saat yeniden yazdırılır.
+        oid = 'r6-siege-operation-vital-signal-duyuruldu-2026-11-15'
+        result, count, _ = self._scenario_writer(mevcut=[{'id': oid, 'otomasyon': {'konu': oid}}])
+        self.assertIsNone(result)
+        self.assertEqual(count, 1)
+        self.assertEqual(self.hat.gorulen['https://www.ign.com/haber/0']['neden'], 'tekrar: aynı haber zaten yayında')
+        self.assertEqual(self.hat.sonuc['atlanan'][-1]['neden'], 'tekrar: aynı haber zaten yayında')
+
+    def test_story_dropped_by_a_quota_filled_meanwhile_is_not_remembered(self):
+        self._yayinlanmis(12, datetime(2026, 11, 16, 12, tzinfo=timezone.utc).astimezone(h.oto.TRT))
+        with patch.object(h.oto, 'simdi', return_value=datetime(2026, 11, 16, 14, tzinfo=timezone.utc)):
+            result, _, _ = self._scenario_writer(mevcut=h.oku(self.root / 'data/icerik.json'))
+        self.assertIsNone(result)
+        self.assertEqual(self.hat.gorulen, {})
+        self.assertIn('günlük yayın sınırı doldu', self.hat.sonuc['atlanan'][-1]['neden'])
+
+    def _tek_yazar_turu(self, yanit):
+        """Yalnız bir yazarın çalışabildiği tur: diğeri kota beklemesinde (gpt-6.1-sol'un 2026-12-24/25 durumu)."""
+        hat = h.Hat(self.root, config={'eleme': [], 'denetci': [], 'yazar': [{'ad': 'writer'}, {'ad': 'limited'}]})
+        hat.kotalar['limited'] = {'bitis': (h.oto.simdi() + timedelta(hours=1)).isoformat()}
+        with patch.object(hat, 'prompt', return_value='write'), patch.object(hat, 'model', side_effect=yanit) as model:
+            self.assertIsNone(hat.yaz(self._resmi_adaylar(1)[0]))
+        with patch.object(hat, 'pc_esle'):
+            hat.bitir()
+        return hat, model.call_count
+
+    def test_candidate_rejected_in_two_rounds_by_the_only_available_writer_is_remembered(self):
+        url = 'https://news.xbox.com/haber/0'
+        hat, count = self._tek_yazar_turu(['bozuk', 'bozuk'])
+        self.assertEqual(count, 2)
+        self.assertNotIn(url, hat.gorulen)  # tek turluk ret kesin karar değildir
+        hat, count = self._tek_yazar_turu(['bozuk', 'bozuk'])
+        self.assertEqual(count, 2)
+        self.assertEqual(hat.gorulen[url]['asama'], 'yazar')
+        self.assertIn('iki ayrı turda', hat.gorulen[url]['neden'])
+
+    def test_writer_outages_do_not_count_as_candidate_rejections(self):
+        for _ in range(3):
+            hat, _ = self._tek_yazar_turu(TimeoutError('zaman aşımı'))
+            self.assertNotIn('https://news.xbox.com/haber/0', hat.gorulen)
+
+    ADAY = 'https://news.xbox.com/haber/0'
+
+    def _hazirla_turu(self, sonuc, yazarlar=('writer', 'limited')):
+        """Yazar geçerli JSON döndürür; sonucu gerçek paket_kontrol içindeki hazirla süreci (sahte) belirler."""
+        hat = h.Hat(self.root, config={'eleme': [], 'denetci': [], 'yazar': [{'ad': ad} for ad in yazarlar]})
+        hat.kotalar['limited'] = {'bitis': (h.oto.simdi() + timedelta(hours=1)).isoformat()}
+        zincir = hat.zincir
+        with patch.object(hat, 'prompt', return_value='write'), patch.object(hat, 'model', return_value='{}'), \
+                patch.object(hat, 'oto', side_effect=sonuc), patch.object(hat, 'zincir', side_effect=lambda stage, models, prompt, _:
+                             zincir(stage, models, prompt, lambda value: hat.paket_kontrol([{'id': 'x'}]))):
+            self.assertIsNone(hat.yaz(self._resmi_adaylar(1)[0]))
+        with patch.object(hat, 'pc_esle'):
+            hat.bitir()
+        return hat
+
+    def test_validation_process_failures_are_not_candidate_rejections(self):
+        # hazirla'nın kendi arızası (zaman aşımı, çökme, disk/veritabanı) haberin suçu değildir.
+        for ariza in (TimeoutError('python: 120 sn zaman aşımı'), RuntimeError('python (1): MemoryError'),
+                      RuntimeError('python (-9): '), OSError('disk dolu'), ValueError('tur süre bütçesi doldu'),
+                      RuntimeError('python (1): Traceback ... KeyError: 429'),
+                      RuntimeError('python (1): {"hata": "database is locked", "altyapi": true}')):
+            for yazarlar in (('writer', 'limited'), ('writer',)):
+                for name in ('yazar-red.json', 'gorulen.json', 'model-saglik.json', 'model-kotalari.json'):
+                    (self.hat.state / name).unlink(missing_ok=True)
+                with self.subTest(ariza=repr(ariza), yazarlar=yazarlar):
+                    for _ in range(3):
+                        hat = self._hazirla_turu(ariza, yazarlar)
+                        self.assertEqual((hat.yazar_red, hat.gorulen), ({}, {}))
+                        # Arıza ne içerik reddi diye saklanır ne modele yazılır; düzeltme çağrısı da harcanmaz.
+                        self.assertNotIn('icerik_reddi', hat.sonuc)
+                        self.assertEqual([x.get('sonuc') for x in hat.sonuc['modeller'] if x['model'] == 'writer'],
+                                         ['timeout' if isinstance(ariza, TimeoutError) else 'service-error'])
+                        self.assertEqual((hat.kapali_modeller, 'writer' in hat.kotalar, 'writer' in hat.saglik.veri),
+                                         (set(), False, False))
+                        butce = 'bütçesi' in str(ariza)
+                        self.assertEqual(('butce_bitti' in hat.sonuc, hat.model_zincir_hatalari),
+                                         (butce, set() if butce else {'yazar'}))
+
+    def test_number_in_a_rejection_text_is_not_a_provider_failure(self):
+        # "429"/"503" haberin sayısı olabilir: model 12 saat kapanmamalı, ret aday reddi sayılmalı.
+        for neden in ('hallucination-reject: kaynakta olmayan sayı/tarih/fiyat: 429', 'metin 503 kelime', 'quota kelimesi yasak'):
+            hat = h.Hat(self.root, config={'eleme': [], 'denetci': [], 'yazar': []})
+            def check(value):
+                raise ValueError(neden)
+            with self.subTest(neden=neden), patch.object(hat, 'model', return_value='{}') as run:
+                self.assertIsNone(hat.zincir('yazar', [{'ad': 'writer'}], 'p', check))
+                self.assertEqual(run.call_count, 2)
+                self.assertEqual((hat.kapali_modeller, hat.kotalar, hat.zincir_red, hat.zincir_ortam),
+                                 (set(), {}, {'writer'}, False))
+
+    def test_model_that_touches_the_tree_is_blamed_but_the_story_is_not(self):
+        with patch.object(self.hat, 'model', return_value='{}'), patch.object(h.Anlik, 'koru', return_value=['data/x.json']):
+            self.assertIsNone(self.hat.zincir('yazar', [{'ad': 'writer'}], 'p', lambda value: value))
+        self.assertIn('writer', self.hat.saglik.veri)
+        self.assertIn('izinsiz değişiklik', self.hat.sonuc['modeller'][-1]['neden'])
+        self.assertNotIn('doğrulaması', self.hat.sonuc['modeller'][-1]['neden'])
+        self.assertEqual((self.hat.zincir_red, self.hat.zincir_ortam), (set(), True))
+
+    def test_valid_story_lost_to_a_validation_crash_is_not_a_rejection(self):
+        # Haber geçerliydi (yalnız senaryo düzeltmesi istendi); ikinci doğrulama süreci çöktü.
+        def check(value, sayac=[]):
+            sayac.append(1)
+            raise h.SenaryoDuzeltmesi('senaryo düzeltmesi gerekli') if len(sayac) == 1 else TimeoutError('python: zaman aşımı')
+        with patch.object(self.hat, 'model', return_value='{}'):
+            self.assertIsNone(self.hat.zincir('yazar', [{'ad': 'writer'}], 'p', check))
+        self.assertEqual((self.hat.zincir_red, self.hat.zincir_ortam), (set(), True))
+
+    def test_real_validation_rejection_still_counts(self):
+        ret = RuntimeError('python (1): {"hata": "haber tarihi 48 saatlik pencerenin dışında"}')
+        self.assertEqual(self._hazirla_turu(ret).yazar_red[self.ADAY]['tur'], 1)
+        self.assertIn(self.ADAY, self._hazirla_turu(ret).gorulen)
+
+    def test_provider_failures_reported_as_value_errors_are_not_candidate_rejections(self):
+        for yanit in (ValueError('opencode: 429 quota exceeded, rate limit'), ['', ''], [' \n', ' \n'],
+                      ValueError('model bütçesi doldu: yayın rezervi korunuyor'), ValueError('HTTP 503'),
+                      ValueError('request timed out')):
+            for name in ('yazar-red.json', 'gorulen.json', 'model-saglik.json', 'model-kotalari.json'):
+                (self.hat.state / name).unlink(missing_ok=True)
+            with self.subTest(yanit=repr(yanit)):
+                for _ in range(3):
+                    hat, _ = self._tek_yazar_turu(yanit)
+                    self.assertEqual((hat.yazar_red, hat.gorulen), ({}, {}))
+                    self.assertEqual(hat.sonuc.get('icerik_reddi'), None)  # yanıt gelmedi: içerik reddi değil
+
+    def test_two_round_memory_lasts_until_a_blocked_writer_can_reopen(self):
+        def gece():
+            return datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)
+        self._tek_yazar_turu(['bozuk', 'bozuk'])
+        hat, _ = self._tek_yazar_turu(['bozuk', 'bozuk'])
+        acilis = datetime.fromisoformat(hat.kotalar['limited']['bitis'])
+        self.assertEqual(datetime.fromisoformat(hat.gorulen[self.ADAY]['bitis']), min(acilis, gece()))
+        path = self.hat.state / 'gorulen.json'
+        self.assertIn(self.ADAY, h.Hat(self.root, config=self.hat.config).gorulen)
+        # Süre dolunca aday yeniden yazılır ve kapalı olan yazar kendi hakkını kullanır.
+        kayit = h.oku(path)
+        kayit[self.ADAY]['bitis'] = (datetime.now(timezone.utc) - timedelta(seconds=1)).isoformat()
+        h.oto.json_yaz(path, kayit)
+        hat = h.Hat(self.root, config={'eleme': [], 'denetci': [], 'yazar': [{'ad': 'writer'}, {'ad': 'limited'}]})
+        self.assertNotIn(self.ADAY, hat.gorulen)
+        self.assertEqual(hat.yazar_red, {})  # sayım baştan başlar; tek ret yeniden saklamaya yetmez
+        with patch.object(hat, 'prompt', return_value='write'), \
+                patch.object(hat, 'model', side_effect=['bozuk', 'bozuk', '{"durum": "atla", "neden": "test"}']) as model:
+            hat.kotalar = {}
+            hat.yaz(self._resmi_adaylar(1)[0])
+        self.assertEqual([c.args[0]['ad'] for c in model.call_args_list], ['writer', 'writer', 'limited'])
+        self.assertNotIn('bitis', hat.gorulen[self.ADAY])  # bütün yazarlar baktı: olağan 72 saatlik kayıt
+        # Bozuk bitiş kaydı adayı saklamaz.
+        for bozuk in ('dün', None, 5, '2099-01-01T00:00:00'):
+            kayit[self.ADAY]['bitis'] = bozuk
+            h.oto.json_yaz(path, kayit)
+            with self.subTest(bitis=bozuk):
+                self.assertNotIn(self.ADAY, h.Hat(self.root, config=self.hat.config).gorulen)
+
+    def test_two_round_memory_never_outlives_the_counter_reset(self):
+        for bitis in ((datetime.now(timezone.utc) + timedelta(days=4)).isoformat(), None):
+            for name in ('yazar-red.json', 'gorulen.json', 'model-kotalari.json'):
+                (self.hat.state / name).unlink(missing_ok=True)
+            with self.subTest(bitis=bitis):
+                for _ in range(2):
+                    hat = h.Hat(self.root, config={'eleme': [], 'denetci': [], 'yazar': [{'ad': 'writer'}, {'ad': 'limited'}]})
+                    if bitis:
+                        hat.kotalar['limited'] = {'bitis': bitis}
+                    else:
+                        hat.kapali_modeller.add('limited')  # açılış saati bilinmiyor
+                    with patch.object(hat, 'prompt', return_value='write'), patch.object(hat, 'model', return_value='bozuk'):
+                        hat.yaz(self._resmi_adaylar(1)[0])
+                    with patch.object(hat, 'pc_esle'):
+                        hat.bitir()
+                simdi = datetime.now(timezone.utc)
+                gece = simdi.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)
+                kayit = datetime.fromisoformat(hat.gorulen[self.ADAY]['bitis'])
+                if bitis:
+                    self.assertEqual(kayit, gece)
+                else:  # açılış saati bilinmeyen yazar iyi bir haberi geceye kadar saklamasın
+                    self.assertAlmostEqual(kayit, min(gece, simdi + timedelta(hours=2)), delta=timedelta(minutes=1))
+
+    def _kapali_yazarla_iki_tur(self, kapat, yazarlar=('writer', 'limited')):
+        """İki turda da yalnız 'writer' okur ve reddeder; diğerlerini kapat(hat, spec) belirler. Hafızanın bitişini döner."""
+        for name in ('yazar-red.json', 'gorulen.json', 'model-saglik.json', 'model-kotalari.json'):
+            (self.hat.state / name).unlink(missing_ok=True)
+        for _ in range(2):
+            hat = h.Hat(self.root, config={'eleme': [], 'denetci': [], 'yazar': [{'ad': ad} for ad in yazarlar]})
+            def model(spec, prompt):
+                return 'bozuk' if spec['ad'] == 'writer' else kapat(hat, spec)
+            with patch.object(hat, 'prompt', return_value='write'), patch.object(hat, 'model', side_effect=model):
+                if kapat.__name__ == 'sessiz':
+                    hat.unavailable.add(('yazar', 'limited'))  # aynı turun önceki adayında zaman aşımı: kayıtsız atlanır
+                hat.yaz(self._resmi_adaylar(1)[0])
+            with patch.object(hat, 'pc_esle'):
+                hat.bitir()
+        return datetime.fromisoformat(hat.gorulen[self.ADAY]['bitis'])
+
+    def test_memory_is_short_when_a_closed_writer_has_no_known_opening_time(self):
+        def zaman_asimi(hat, spec):
+            raise TimeoutError('zaman aşımı')
+        def bos(hat, spec):
+            return ''
+        def sessiz(hat, spec):
+            raise AssertionError('çağrılmamalıydı')
+        ogle = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=3)
+        for kapat in (zaman_asimi, bos, sessiz):
+            with self.subTest(kapat=kapat.__name__), patch.object(h, 'sayac_sifirlanma', return_value=ogle):
+                simdi = datetime.now(timezone.utc)
+                self.assertAlmostEqual(self._kapali_yazarla_iki_tur(kapat), simdi + timedelta(hours=2), delta=timedelta(minutes=2))
+
+    def test_known_opening_time_is_kept_when_every_closed_writer_has_one(self):
+        # Reddeden yazarın kendi kaydında açılış saati yoktur; bu, süreyi kısaltmaz.
+        ogle = datetime.now(timezone.utc).replace(microsecond=0) + timedelta(days=3)
+        def kota(hat, spec):
+            raise RuntimeError('429 rate limit retryAfterMs: 36000000')
+        with patch.object(h, 'sayac_sifirlanma', return_value=ogle):
+            simdi = datetime.now(timezone.utc)
+            self.assertAlmostEqual(self._kapali_yazarla_iki_tur(kota), simdi + timedelta(hours=10), delta=timedelta(minutes=2))
+
+    def test_wrongly_typed_answer_is_corrected_and_never_ends_the_round(self):
+        # kaynaklar metin listesiyse doğrulama AttributeError verir; eskiden zincirden taşıp turu bitiriyordu.
+        for hata in (AttributeError("'str' object has no attribute 'get'"), IndexError('list index out of range'),
+                     TypeError("'<' not supported between instances of 'str' and 'int'")):
+            hat = h.Hat(self.root, config={'eleme': [], 'denetci': [], 'yazar': []})
+            def check(value, sayac=[]):
+                raise hata
+            with self.subTest(hata=repr(hata)), patch.object(hat, 'model', return_value='{}') as run:
+                self.assertIsNone(hat.zincir('yazar', [{'ad': 'writer'}], 'p', check))
+                self.assertEqual(run.call_count, 2)  # bir düzeltme hakkı
+                self.assertEqual((hat.zincir_red, hat.zincir_ortam, hat.kapali_modeller, hat.kotalar), ({'writer'}, False, set(), {}))
+                self.assertFalse(hat.saglik.bekliyor('writer'))
+                self.assertEqual({x['sonuc'] for x in hat.sonuc['modeller']},
+                                 {'invalid JSON' if isinstance(hata, TypeError) else 'validation-reject'})
+            # Yalnız senaryo düzeltmesi istenen haberin son (yedek) doğrulaması da aynı kurala uyar.
+            hat = h.Hat(self.root, config={'eleme': [], 'denetci': [], 'yazar': []})
+            sira = iter([h.SenaryoDuzeltmesi('senaryo düzeltmesi gerekli'), ValueError('başka hata'), hata])
+            def yedek(value):
+                raise next(sira)
+            with self.subTest(yedek=repr(hata)), patch.object(hat, 'model', return_value='{}'):
+                self.assertIsNone(hat.zincir('yazar', [{'ad': 'writer'}], 'p', yedek))
+                self.assertEqual((hat.zincir_red, hat.zincir_ortam), ({'writer'}, False))
+
+    def test_hype_written_as_text_is_a_content_rejection(self):
+        # Gerçek haber, "hype": "8": eşik karşılaştırması TypeError verir.
+        result, count, _ = self._scenario_writer(missing_lang='fr', hype='8')
+        self.assertIsNone(result)
+        self.assertEqual(count, 2)
+        self.assertEqual({x['sonuc'] for x in self.hat.sonuc['modeller']}, {'invalid JSON'})  # içerik sınıfı, arıza değil
+        self.assertIn("'<' not supported", json.dumps(self.hat.sonuc['modeller'], ensure_ascii=False))
+        self.assertEqual((self.hat.zincir_red, self.hat.zincir_ortam), ({'writer'}, False))
+
+    def _onayli_ve_arizali(self, ariza, nerede, ilk=1):
+        """İlk `ilk` haber onaylanır, sonrakinin işlenmesi `nerede` adımında düşer."""
+        yazilan = []
+        def yaz(aday):
+            yazilan.append(aday)
+            if nerede == 'yaz' and len(yazilan) > ilk:
+                raise ariza
+            return {'id': f'h{len(yazilan) - 1}'}
+        def denetle(xs):
+            if nerede == 'denetle' and len(yazilan) > ilk:
+                raise ariza
+            return xs
+        def kontrol(xs):
+            if nerede == 'paket_kontrol' and len(xs) > ilk:
+                raise ariza
+            return xs
+        return yazilan, {'yaz': yaz, 'denetle': denetle, 'paket_kontrol': kontrol}
+
+    def test_fault_on_a_later_story_never_loses_the_approved_ones(self):
+        for nerede, ariza in (('paket_kontrol', TimeoutError('python: 120 sn zaman aşımı')),
+                              ('paket_kontrol', h.DogrulamaArizasi('hazirla çalışmadı')),
+                              ('paket_kontrol', h.AdayReddi('hazirla haberi reddetti')),
+                              ('denetle', OSError('disk dolu')), ('yaz', RuntimeError('git status (1)')),
+                              ('yaz', KeyError('beklenmeyen'))):
+            hat = h.Hat(self.root, deneme=False, config={'eleme': [], 'denetci': [], 'yazar': []})
+            yazilan, yamalar = self._onayli_ve_arizali(ariza, nerede)
+            yayin = []
+            def yayinla(articles, token):
+                yayin.append(([x['id'] for x in articles], h.oku(hat.state / 'onayli-paket.json')))
+                hat.committed, hat.sonuc['eklenen'] = True, ['h0']
+            with self.subTest(nerede=nerede, ariza=repr(ariza)), patch.object(hat, 'hazirlik'), patch.object(hat, 'pc_esle'), \
+                    patch.object(hat, 'tara', return_value={'kaynaklar': [], 'adaylar': []}), \
+                    patch.object(hat, 'ele', return_value=self._resmi_adaylar(3)), patch.object(hat, 'yayinla', side_effect=yayinla), \
+                    patch.multiple(hat, **yamalar):
+                self.assertEqual(hat.calistir(), 1)  # yayın yapılır, arıza yine bildirilir
+                self.assertEqual(yayin, [(['h0'], [{'id': 'h0'}])])
+                self.assertEqual(len(yazilan), 2)  # arızadan sonra yeni aday yazdırılmaz
+                self.assertEqual(hat.sonuc['onaylanan'], ['h0'])
+                self.assertIn(str(ariza), hat.sonuc['hata'])
+                satir = json.loads((hat.state / 'hat.log').read_text(encoding='utf-8').splitlines()[-1])
+                self.assertEqual((satir['eklenen'], bool(satir['hata'])), (['h0'], True))
+                self.assertFalse((hat.state / 'bekleyen-yayin.json').exists())
+
+    def test_disk_error_while_recording_a_story_never_loses_the_approved_ones(self):
+        gercek = h.oto.json_yaz
+        for ad in ('yazilan-paket.json', 'denetimler.json', 'onayli-paket.json'):
+            for sira in (1, 2):
+                hat = h.Hat(self.root, deneme=False, config={'eleme': [], 'denetci': [], 'yazar': []})
+                _, yamalar = self._onayli_ve_arizali(None, None)
+                dustu, yayin = [], []
+                def yaz(path, value):
+                    if path.name == ad and value and len(value) == sira and not dustu:
+                        dustu.append(ad)
+                        raise OSError(28, 'No space left on device')
+                    return gercek(path, value)
+                def yayinla(articles, token):
+                    yayin.append(([x['id'] for x in articles], [x['id'] for x in h.oku(hat.state / 'onayli-paket.json')]))
+                    hat.committed = True
+                beklenen = ['h0', 'h1'][:sira]
+                with self.subTest(ad=ad, sira=sira), patch.object(hat, 'hazirlik'), patch.object(hat, 'pc_esle'), \
+                        patch.object(hat, 'tara', return_value={'kaynaklar': [], 'adaylar': []}), \
+                        patch.object(hat, 'ele', return_value=self._resmi_adaylar(3)), patch.object(hat, 'yayinla', side_effect=yayinla), \
+                        patch.object(h.oto, 'json_yaz', side_effect=yaz), patch.multiple(hat, **yamalar):
+                    self.assertEqual(hat.calistir(), 1)
+                    self.assertEqual(dustu, [ad])
+                    self.assertEqual(yayin, [(beklenen, beklenen)])
+                    self.assertIn('No space left', hat.sonuc['hata'])
+
+    def test_fault_on_the_first_story_still_ends_the_round(self):
+        _, yamalar = self._onayli_ve_arizali(TimeoutError('python: 120 sn zaman aşımı'), 'paket_kontrol', ilk=0)
+        with patch.multiple(self.hat, **yamalar), self.assertRaisesRegex(TimeoutError, '120 sn'):
+            self.hat.adaylari_isle(self._resmi_adaylar(2))
+
+    def test_same_url_counts_once_per_round(self):
+        hat = h.Hat(self.root, config={'eleme': [], 'denetci': [], 'yazar': [{'ad': 'writer'}, {'ad': 'limited'}]})
+        hat.kotalar['limited'] = {'bitis': (h.oto.simdi() + timedelta(hours=1)).isoformat()}
+        with patch.object(hat, 'prompt', return_value='write'), patch.object(hat, 'model', return_value='bozuk'):
+            for _ in range(3):
+                hat.yaz(self._resmi_adaylar(1)[0])
+        self.assertEqual(hat.yazar_red[self.ADAY]['tur'], 1)
+        self.assertNotIn(self.ADAY, hat.gorulen)
+
+    def test_missing_corrupt_or_expired_rejection_counter_is_ignored(self):
+        path, now = self.hat.state / 'yazar-red.json', datetime.now(timezone.utc)
+        path.unlink(missing_ok=True)
+        self.assertEqual(h.Hat(self.root, config=self.hat.config).yazar_red, {})
+        kayit = lambda tur, zaman: json.dumps({'u': {'tur': tur, 'zaman': zaman}}).encode()
+        iso = lambda **k: (now + timedelta(**k)).isoformat()
+        for raw in (b'', b'null', b'[]', b'{"u":1}', b'\xff\xfe', b'{"u":', kayit(1, iso(hours=-73)), kayit(1, iso(hours=2)),
+                    kayit(1, now.replace(tzinfo=None).isoformat()), kayit(0, iso(hours=-1)), kayit(-5, iso(hours=-1)),
+                    kayit(True, iso(hours=-1)), kayit('1', iso(hours=-1)), kayit(1, None)):
+            path.write_bytes(raw)
+            with self.subTest(raw=raw[:60]):
+                self.assertEqual(h.Hat(self.root, config=self.hat.config).yazar_red, {})
+        path.write_bytes(kayit(1, iso(hours=-71)))
+        self.assertEqual(h.Hat(self.root, config=self.hat.config).yazar_red['u']['tur'], 1)
+
+    def test_blocked_model_records_carry_their_reopening_time(self):
+        def kayitlar(hat, yanit=None):
+            with patch.object(hat, 'model', side_effect=yanit):
+                hat.zincir('yazar', [{'ad': 'writer'}], 'p', lambda x: x)
+            return hat.sonuc['modeller']
+        # Yeni 429: hata kaydı kota beklemesinin bitişini taşır; aynı turdaki sonraki aday da (kapalı model) aynı saati.
+        hat = h.Hat(self.root, config=self.hat.config)
+        kayitlar(hat, RuntimeError('429 rate limit retryAfterMs: 3600000'))
+        ilk, sonraki = kayitlar(hat)
+        self.assertEqual(ilk['sonuc'], '429')
+        self.assertEqual(ilk['bitis'], hat.kotalar['writer']['bitis'])
+        kalan = datetime.fromisoformat(ilk['bitis']) - datetime.now(timezone.utc)
+        self.assertTrue(timedelta(minutes=59) < kalan <= timedelta(hours=1), kalan)
+        self.assertEqual((sonraki['atlandi'], sonraki['bitis']), ('sağlık/kota bekleme', ilk['bitis']))
+        # Sağlık beklemesi: karnedeki bitiş.
+        (self.hat.state / 'model-kotalari.json').unlink(missing_ok=True)
+        hat = h.Hat(self.root, config=self.hat.config)
+        bitis = (datetime.now(timezone.utc) + timedelta(hours=2)).isoformat()
+        hat.saglik.veri = {'writer': {'bekle_bitis': bitis}}
+        kayit = kayitlar(hat, RuntimeError('service down'))[0]
+        self.assertEqual((kayit['atlandi'], kayit['bitis']), ('sağlık/kota bekleme', bitis))
 
     def test_auditor_chain_exhausted_only_by_invalid_answers_is_not_a_chain_failure(self):
         self.hat.config['denetci'] = [{'ad': 'auditor', 'aile': 'step'}]

@@ -24,6 +24,65 @@ def article(oid='oyun-yama-1'):
                           'teyit_zamani': NOW.isoformat(), 'oyuncuya_fayda': 'Kaydetme hatası giderildi; oyuncu yamasını kurabilir.',
                           'hype': 2}}  # canlı video eşiğinin (şu an 3) altı: senaryosuz yayımlanabilen örnek
 
+class GunlukSinirTests(unittest.TestCase):
+    def test_remaining_daily_slots_follow_the_turkish_day(self):
+        def haber(eklenme):
+            return {'otomasyon': {'eklenme': eklenme}}
+        dolu = [haber('2026-11-15T06:21:00+03:00')] * 12
+        self.assertEqual(h.gunluk_kalan([], NOW), 12)
+        self.assertEqual(h.gunluk_kalan(dolu[:11] + [haber('2026-11-14T23:59:00+03:00'), {'tarih': '2026-11-15'}], NOW), 1)
+        self.assertEqual(h.gunluk_kalan(dolu, NOW), 0)
+        self.assertEqual(h.gunluk_kalan(dolu + dolu, NOW), 0)
+        self.assertEqual(h.gunluk_kalan(dolu, datetime(2026, 11, 15, 20, 59, tzinfo=timezone.utc)), 0)
+        self.assertEqual(h.gunluk_kalan(dolu, datetime(2026, 11, 15, 21, 0, tzinfo=timezone.utc)), 12)
+
+    def test_missing_or_null_date_does_not_break_the_count(self):
+        self.assertEqual(h.gunluk_kalan([{'otomasyon': {'eklenme': None}, 'tarih': None}, {'otomasyon': None}], NOW), 12)
+
+    def test_cli_error_line_separates_infrastructure_from_a_rejected_story(self):
+        import sqlite3
+        for exc, altyapi in ((ValueError('haber tarihi eski'), False), (OSError('disk dolu'), True),
+                             (sqlite3.OperationalError('database is locked'), True),
+                             (json.JSONDecodeError('bozuk icerik.json', '', 0), True)):
+            with self.subTest(exc=repr(exc)):
+                satir = json.loads(h.hata_satiri(exc))
+                self.assertEqual(satir['hata'], str(exc))
+                self.assertEqual(satir.get('altyapi', False), altyapi)
+
+    def test_wrongly_typed_story_is_a_rejection_not_a_crash(self):
+        # Modelin yanlış türde alanı haberin kusurudur: düzeltme istenir. Süreç çökerse arıza sayılıyordu.
+        def alan(**k):
+            return dict(article(), **k)
+        ic = lambda **k: alan(otomasyon=dict(article()['otomasyon'], **k))
+        for ad, x in (('konu liste', ic(konu=['a'])), ('kaynaklar metin', alan(kaynaklar=['https://a.b/c'])),
+                      ('kaynaklar sayi', alan(kaynaklar=5)), ('id liste', alan(id=['a'])), ('diller liste', alan(diller=[])),
+                      ('tr metin', alan(diller=dict(article()['diller'], tr='metin'))), ('otomasyon metin', alan(otomasyon='x')),
+                      ('kaynak url sayi', alan(kaynaklar=[{'ad': 'A', 'url': 5}]))):
+            with self.subTest(ad=ad), patch.object(h, 'hype_esigi', return_value=7):
+                with self.assertRaises(ValueError) as ret:
+                    h.hazirla([], [x], NOW)
+                self.assertNotIn('altyapi', json.loads(h.hata_satiri(ret.exception)))
+
+    def test_lookup_error_in_a_new_story_is_a_rejection(self):
+        for hata in (KeyError('tarih'), IndexError('list index out of range'), LookupError('alan yok')):
+            with self.subTest(hata=repr(hata)), patch.object(h, 'yeni_haberler', side_effect=hata), \
+                    self.assertRaisesRegex(ValueError, type(hata).__name__) as ret:
+                h.hazirla([], [article()], NOW)
+            self.assertNotIn('altyapi', json.loads(h.hata_satiri(ret.exception)))
+
+    def test_corrupt_published_list_is_still_a_crash(self):
+        # Sitedeki listenin bozukluğu yeni haberin suçu değildir.
+        for bozuk in ([{'otomasyon': {}}], ['metin'], [{'id': 'a', 'kaynaklar': ['x']}]):
+            with self.subTest(bozuk=bozuk), self.assertRaises((TypeError, KeyError, AttributeError)):
+                h.hazirla(bozuk, [article()], NOW)
+
+    def test_hazirla_drops_stories_beyond_the_daily_limit(self):
+        dolu = [{'id': f'x-{i}', 'otomasyon': {'eklenme': '2026-11-15T06:21:00+03:00'}} for i in range(12)]
+        with patch.object(h, 'hype_esigi', return_value=7):
+            self.assertEqual(h.hazirla(dolu, [article()], NOW)[1], [])
+            self.assertEqual([x['id'] for x in h.hazirla(dolu[:11], [article()], NOW)[1]], ['oyun-yama-1'])
+
+
 class HypeTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

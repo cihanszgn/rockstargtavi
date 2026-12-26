@@ -23,6 +23,7 @@ WORKFLOW_ONLY = frozenset((
     'tools/haber_kaynak_koruma.py',
     'tools/haber_model_saglik.py',
     'tools/haber_oto.py',
+    'tools/haber_sunucu.py',
     'tools/json_guvenli.py',
     'tools/klip_agac.py',
     'tools/klip_duzenle.py',

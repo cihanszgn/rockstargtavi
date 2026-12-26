@@ -759,17 +759,33 @@ def uzunluk_denetle(lang, content):
             raise ValueError(f'{lang}: başlık en fazla 100 karakter, haber 80–300 kelime olmalı; mevcut: {len(content["baslik"])} başlık karakteri, {n} kelime')
 
 
+def gunluk_kalan(existing, now=None):
+    """Bugün (Türkiye günü) daha kaç haber yayımlanabilir."""
+    today = (now or simdi()).astimezone(TRT).date().isoformat()
+    used = sum(1 for x in existing if x.get('otomasyon') and
+               str(x['otomasyon'].get('eklenme') or x.get('tarih', ''))[:10] == today)
+    return max(0, CONFIG['sinirlar']['gunluk'] - used)
+
+
 def hazirla(existing, batch, now=None, senaryo_klasoru=None):
     now = now or simdi()
     if not isinstance(batch, list) or len(batch) > CONFIG['sinirlar']['tur_basina']:
         raise ValueError('paket liste olmalı ve en fazla 3 haber içermeli')
-    today = now.astimezone(TRT).date()
-    used = sum(1 for x in existing if x.get('otomasyon') and
-               str(x['otomasyon'].get('eklenme') or x.get('tarih', ''))[:10] == today.isoformat())
+    kalan = gunluk_kalan(existing, now)
     urls = {kanonik(s['url']) for x in existing for s in x.get('kaynaklar', []) if not ortak_api(s['url'])}
     ids = {x['id'] for x in existing}
     titles = {norm(x.get('diller', {}).get('tr', {}).get('baslik', '')) for x in existing}
     topics = {x.get('otomasyon', {}).get('konu') for x in existing}
+    try:
+        added = yeni_haberler(batch, now, kalan, urls, ids, titles, topics, senaryo_klasoru)
+    except (TypeError, AttributeError, LookupError) as exc:
+        # Alan yanlış türde (ör. konu liste, kaynaklar metin listesi): model çıktısının kusurudur, süreç arızası değil.
+        raise ValueError(f'haber alanlarının türü şemaya uymuyor: {type(exc).__name__}: {exc}') from exc
+    return added + existing, added
+
+
+def yeni_haberler(batch, now, kalan, urls, ids, titles, topics, senaryo_klasoru=None):
+    today = now.astimezone(TRT).date()
     added = []
     for x in batch:
         if not isinstance(x, dict):
@@ -781,7 +797,7 @@ def hazirla(existing, batch, now=None, senaryo_klasoru=None):
         if (x.get('id') in ids or norm(tr.get('baslik', '')) in titles or
                 (auto.get('konu') and auto['konu'] in topics) or {u for u in incoming if not ortak_api(u)} & urls):
             continue
-        if used + len(added) >= CONFIG['sinirlar']['gunluk']:
+        if len(added) >= kalan:
             break
         for field in ('id', 'oyun', 'tarih', 'tur'):
             if not isinstance(x.get(field), str) or not x[field].strip():
@@ -849,7 +865,7 @@ def hazirla(existing, batch, now=None, senaryo_klasoru=None):
         new['otomasyon']['eklenme'] = now.astimezone(TRT).isoformat()
         added.append(new)
         ids.add(x['id']); titles.add(norm(tr['baslik'])); topics.add(auto['konu']); urls.update(u for u in incoming if not ortak_api(u))
-    return added + existing, added
+    return added
 
 
 class Sayfa(HTMLParser):
@@ -964,9 +980,16 @@ def main():
     print(json.dumps(result, ensure_ascii=False))
 
 
+def hata_satiri(error):
+    """Komutun stderr'deki tek satırlık hata kaydı. 'altyapi': disk, veritabanı ya da depo dosyası arızası;
+    haberin kendisi reddedilmedi (hat bunu yazarın ya da adayın suçu saymaz)."""
+    altyapi = isinstance(error, (OSError, sqlite3.Error, json.JSONDecodeError))
+    return json.dumps({'hata': str(error), **({'altyapi': True} if altyapi else {})}, ensure_ascii=False)
+
+
 if __name__ == '__main__':
     try:
         main()
     except (ValueError, OSError, sqlite3.Error) as error:
-        print(json.dumps({'hata': str(error)}, ensure_ascii=False), file=sys.stderr)
+        print(hata_satiri(error), file=sys.stderr)
         sys.exit(1)

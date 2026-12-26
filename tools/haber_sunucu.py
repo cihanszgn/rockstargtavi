@@ -5,7 +5,7 @@ import os
 import pathlib
 import re
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 
 def git_calisiyor(repo, proc=pathlib.Path('/proc')):
@@ -61,6 +61,13 @@ def uyari(state, since=0):
     result = oku(result_path, {})
     if result.get('deneme'):
         return None
+    if result.get('hata') and result.get('eklenen'):
+        # Yayından sonra arıza: tur hatayla biter ve sarmalayıcının yayın bildirimi gitmez; yayın burada söylenir.
+        key = f"kismi-{result.get('zaman')}"
+        if str(oku(state / 'uyari-durum.json', {}).get('son_seri')) == key:
+            return None
+        return key, (f"{len(result['eklenen'])} haber yayımlandı, ama tur arızayla bitti.\n"
+                     + neden_temizle(result['hata'], 400))
     rows = []
     try:
         for line in (state / 'hat.log').read_text(encoding='utf-8').splitlines():
@@ -72,9 +79,11 @@ def uyari(state, since=0):
                 continue
     except OSError:
         pass
+    # Günlük yayın sınırı dolu turlar ayrı seridir: sınır açıldıktan sonraki gerçek arıza yeni uyarı üretir.
+    sinir = bool(rows and rows[-1].get('gunluk_sinir'))
     streak = []
     for row in reversed(rows):
-        if row.get('eklenen'):
+        if row.get('eklenen') or bool(row.get('gunluk_sinir')) != sinir:
             break
         streak.append(row)
     exhausted = 'yazar' in result.get('model_zincir_hatalari', [])
@@ -84,20 +93,46 @@ def uyari(state, since=0):
         return None
     # Aynı boş yayın serisi boyunca yalnız bir uyarı; başarılı yayından sonra yeni seri.
     key = str(streak[-1].get('zaman'))
-    if oku(state / 'uyari-durum.json', {}).get('son_seri') == key:
+    son = str(oku(state / 'uyari-durum.json', {}).get('son_seri'))
+    hata = str(result.get('hata') or '')
+    if sinir:
+        # Dolu gün: "arıza yok" bilgisi günde bir kez. Aynı günün gerçek arızası ayrı anahtarla yine bildirilir.
+        key = 'sinir-' + turkiye_gunu(rows[-1].get('zaman'), key)
+        if not hata and not result.get('model_zincir_hatalari'):
+            if son.startswith(key):
+                return None
+            adet = result.get('gunluk_haber')
+            # Kırmızı yazar/denetçi alarmı sürerken "arıza yok" denmez.
+            return key, (f"Bugünün {adet} haberi" if adet else 'Bugünün bütün haberleri') + (
+                " yayımlandı.\nYazar/denetçi arızası sürüyor; gece 00:00'dan sonra yeniden denenecek." if yazar_durumu(state) is False
+                else " yayımlandı; arıza yok.\nYeni haberler gece 00:00'dan sonra devam edecek.")
+        key += ':ariza'
+    if son == key:
         return None
     stages = set(result.get('model_zincir_hatalari') or [])
-    reasons = []
+    # Zincir hatasının nedenleri aşağıda model model yazılır; diğer hatalar (git, disk) yalnız burada görünür.
+    reasons = [neden_temizle(hata)] if hata and not hata.startswith('model zinciri') else []
+    tavan = False
     for entry in result.get('modeller', []):
         if not isinstance(entry, dict) or entry.get('tuttu'):
             continue
         if stages and entry.get('asama') and entry['asama'] not in stages:
             continue
         reason = entry.get('neden') or entry.get('atlandi') or entry.get('sonuc') or '?'
-        reasons.append(f"{entry.get('model')}: {entry.get('sonuc', '')} {neden_temizle(reason)}")
+        tavan |= bool(stages) and str(reason).startswith('günlük çağrı tavanı doldu')
+        reasons.append(f"{entry.get('model')}: {entry.get('sonuc', '')} {neden_temizle(reason)}{acilis(entry)}")
     title = 'Yazar zinciri tükendi' if exhausted else 'İki ardışık tur haber yayımlamadı'
-    lines = [f'{title}.', f'Üst üste {len(streak)} tur haber yayımlanmadı.', *list(dict.fromkeys(reasons))[:UYARI_SATIR]]
+    lines = [f'{title}.', f'Üst üste {len(streak)} tur haber yayımlanmadı.',
+             # Çağrı sayaçları 00:00 UTC'de sıfırlanır; yayın sınırı ise 00:00 TR'de açılır.
+             *(["Günlük çağrı hakkı 03:00'te kendiliğinden açılır."] if tavan else []), *list(dict.fromkeys(reasons))[:UYARI_SATIR]]
     return key, '\n'.join(lines)[:UYARI_SINIR]
+
+
+def turkiye_gunu(zaman, yoksa):
+    try:
+        return datetime.fromisoformat(zaman).astimezone(timezone(timedelta(hours=3))).date().isoformat()
+    except (TypeError, ValueError):
+        return yoksa
 
 
 UYARI_SINIR = 1500
@@ -111,21 +146,72 @@ def neden_temizle(reason, sinir=160):
     return re.sub(r'\s+', ' ', text).strip()[:sinir]
 
 
+def acilis(entry):
+    """Engelin kalkacağı an, Türkiye saatiyle; bilinmiyorsa boş."""
+    try:
+        an = datetime.fromisoformat(entry['bitis']).astimezone(timezone(timedelta(hours=3)))
+    except (KeyError, TypeError, ValueError):
+        return ''
+    return f', açılış {an:%d.%m %H:%M} TR'
+
+
+def zincir_nedenleri(modeller, stages):
+    """Sonuç üretmeyen zincirdeki her model için tek neden: hangi model, hangi sınır, ne zaman açılır."""
+    nedenler = {}
+    for entry in modeller:
+        if entry.get('asama') not in stages or entry.get('tuttu'):
+            continue
+        # Çağrı hatası ve açılış saati, aynı turun sonraki adaylarındaki genel "bekleme" kaydından daha bilgilidir.
+        if entry['model'] in nedenler and not (entry.get('neden') or entry.get('bitis')):
+            continue
+        neden = entry.get('neden') or entry.get('atlandi') or entry.get('sonuc') or '?'
+        nedenler[entry['model']] = f"{entry['model']}: {neden_temizle(neden)}{acilis(entry)}"
+    return '; '.join(nedenler.values())
+
+
+def yazar_calisti(modeller):
+    return any(isinstance(x, dict) and x.get('tuttu') and x.get('asama') in ('yazar', 'denetci') for x in modeller)
+
+
+def yazar_durumu(state):
+    """Turların geçmişindeki en son yazar/denetçi durumu: True çalıştı, False arızalı, None bilinmiyor."""
+    try:
+        lines = (state / 'hat.log').read_text(encoding='utf-8').splitlines()
+    except (OSError, ValueError):
+        return None
+    for line in reversed(lines):
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(row, dict) or row.get('deneme'):
+            continue
+        zincir = re.match(r'model zinciri[^(]*\(([^)]*)\)', str(row.get('hata') or ''))
+        if zincir and re.search('yazar|denetci', zincir[1]):
+            return False
+        if row.get('eklenen') or row.get('model_calisti'):
+            return True
+    return None
+
+
 def calisma_kaniti(state, since=0):
     """Bu çalıştırmanın turu gerçekten iş gördü mü: yayın commit'i ya da yazar/denetçi modelinden geçerli sonuç.
 
     Sarmalayıcı kırmızı alarmı yalnız bu kanıtla kapatır ("yeniden çalışıyor"). Yazar hiç çalışmadan biten
     hatasız tur (aday yok, hepsi hafızada, kilit meşgulken başka turun sonucu) alarm durumunu değiştirmez;
-    yoksa her arızalı saatin arkasından sahte yeşil gelir (2026-12-06 kırmızı/yeşil salınımı)."""
+    yoksa her arızalı saatin arkasından sahte yeşil gelir (2026-12-06 kırmızı/yeşil salınımı).
+
+    Günlük sınır doluyken yazar zaten çağrılmaz. Hatasız biten böyle bir tur git/kilit gibi arızaların geçtiğini
+    kanıtlar, ama yazar ya da denetçi arızasını kapatmaz: o alarm model yeniden çalışana kadar sürer."""
     path = state / 'sonuc.json'
     if not path.exists() or path.stat().st_mtime < since:
         return False
     result = oku(path, {})
     if not isinstance(result, dict) or result.get('deneme') or result.get('hata'):
         return False
-    return bool(result.get('commit')) or any(
-        isinstance(x, dict) and x.get('tuttu') and x.get('asama') in ('yazar', 'denetci')
-        for x in result.get('modeller', []))
+    if result.get('commit') or yazar_calisti(result.get('modeller', [])):
+        return True
+    return bool(result.get('gunluk_sinir')) and not result.get('model_zincir_hatalari') and yazar_durumu(state) is True
 
 
 def main():
