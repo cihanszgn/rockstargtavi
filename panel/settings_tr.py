@@ -81,6 +81,9 @@ ACIKLAMA: dict[str, tuple[str, str]] = {
     "buyuk_model.komixi_etkin": ("Yapay zekâ kullanımı", "Komixi işlerinde büyük yapay zekâ modeli kullanılır mı."),
     "buyuk_model.neon_gunluk_tavan": ("Yapay zekâ kullanımı", "Gemini modeline günde en çok kaç istek gider."),
     "buyuk_model.astra_gunluk_tavan": ("Yapay zekâ kullanımı", "Astra modeline günde en çok kaç istek gider."),
+    "buyuk_model.claude_yedek": ("Yapay zekâ kullanımı", "Gemini'nin hakkı bitince Komixi kliplerini Claude değerlendirsin mi. Gemini geri gelince yine o kullanılır."),
+    "buyuk_model.claude_gunluk_tavan": ("Yapay zekâ kullanımı", "Komixi için Claude'a günde en çok kaç istek gider."),
+    "buyuk_model.biten_yayin": ("Yapay zekâ kullanımı", "Bitmiş Kick yayınlarından da klip çıkarılsın mı (canlıda kaçan anlar için)."),
     "buyuk_model.oncelik_paylari.*": ("Yapay zekâ kullanımı", "Bu işin günlük yapay zekâ hakkından alabileceği en büyük pay (1 = hepsi)."),
     "buyuk_model.oncelik_tabanlari.*": ("Yapay zekâ kullanımı", "Bu işe her gün ayrılan en küçük pay (0 = ayrılmaz)."),
 }
@@ -116,6 +119,8 @@ BASLIK: dict[str, str] = {
     "klip.gizli_calisma_basina_en_fazla": "Bir çalışmada en çok gizli klip", "klip.komixi_gunluk_toplam": "Komixi günlük toplam Shorts",
     "klip.juri_min_puan": "Komik an jürisi eşiği", "klip.otomatik_kuyruk_gun": "Klip sırada bekleme süresi",
     "buyuk_model.komixi_etkin": "Komixi'de büyük model", "buyuk_model.neon_gunluk_tavan": "Gemini günlük istek tavanı",
+    "buyuk_model.claude_yedek": "Gemini bitince Claude", "buyuk_model.claude_gunluk_tavan": "Claude günlük istek tavanı",
+    "buyuk_model.biten_yayin": "Biten yayından klip",
     "buyuk_model.astra_gunluk_tavan": "Astra günlük istek tavanı", "buyuk_model.oncelik_paylari.*": "En büyük pay",
     "buyuk_model.oncelik_tabanlari.*": "Ayrılan en küçük pay",
 }
