@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"d2ff05500035",
+"2c8f8f1ebbbe",
 "2026-12-26"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"9c446b342017",
+"d90ebc57af4e",
 "2026-12-26"
 ],
 "de/spiele/apex-legends.html": [
@@ -384,11 +384,11 @@
 "2026-12-26"
 ],
 "de/thema/epicgames.html": [
-"ba94e65362fb",
+"13ef10914f2a",
 "2026-12-26"
 ],
 "de/thema/epicgamesstore.html": [
-"683ad77376bf",
+"37ef1bd4e03d",
 "2026-12-26"
 ],
 "de/thema/expedition.html": [
@@ -406,6 +406,10 @@
 "de/thema/forzahorizon6.html": [
 "aebf9c2f7b55",
 "2026-12-18"
+],
+"de/thema/freegame.html": [
+"461a4087ea6e",
+"2026-12-26"
 ],
 "de/thema/freegames.html": [
 "8c4c1a39a882",
@@ -556,7 +560,7 @@
 "2026-12-25"
 ],
 "de/thema/tur-haber.html": [
-"8260bec74fd1",
+"bd91c52c2a73",
 "2026-12-26"
 ],
 "de/thema/tur-indirim.html": [
@@ -564,7 +568,7 @@
 "2026-12-24"
 ],
 "de/thema/tur-ucretsiz.html": [
-"c242bbc18dae",
+"119f2aded974",
 "2026-12-26"
 ],
 "de/thema/unruledgames.html": [
@@ -644,7 +648,7 @@
 "2026-12-26"
 ],
 "en/game-news.html": [
-"c1e8f3e209b2",
+"3ceae4df851c",
 "2026-12-26"
 ],
 "en/game/apex-legends.html": [
@@ -928,7 +932,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"cd09bad20042",
+"0914fa16cf7f",
 "2026-12-26"
 ],
 "en/languages.html": [
@@ -1012,11 +1016,11 @@
 "2026-12-26"
 ],
 "en/tag/epicgames.html": [
-"a7220b81aeae",
+"5cb6b2208c29",
 "2026-12-26"
 ],
 "en/tag/epicgamesstore.html": [
-"b42ffca6929d",
+"998baa09629a",
 "2026-12-26"
 ],
 "en/tag/expedition.html": [
@@ -1034,6 +1038,10 @@
 "en/tag/forzahorizon6.html": [
 "c56521fffc54",
 "2026-12-18"
+],
+"en/tag/freegame.html": [
+"57213ddb01cd",
+"2026-12-26"
 ],
 "en/tag/freegames.html": [
 "92e49ff327ec",
@@ -1184,7 +1192,7 @@
 "2026-12-25"
 ],
 "en/tag/tur-haber.html": [
-"234c619ed0ab",
+"9bf3b2f7e7ff",
 "2026-12-26"
 ],
 "en/tag/tur-indirim.html": [
@@ -1192,7 +1200,7 @@
 "2026-12-24"
 ],
 "en/tag/tur-ucretsiz.html": [
-"dcc1ebbb52a2",
+"87d5b3044ec2",
 "2026-12-26"
 ],
 "en/tag/unruledgames.html": [
@@ -1336,7 +1344,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"1a47dd8be57d",
+"823acf8b7bba",
 "2026-12-26"
 ],
 "es/juego/apex-legends.html": [
@@ -1552,7 +1560,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"4875e66e9b06",
+"f1725d17a2a1",
 "2026-12-26"
 ],
 "es/ofertas.html": [
@@ -1628,11 +1636,11 @@
 "2026-12-26"
 ],
 "es/tema/epicgames.html": [
-"8136d56c9d55",
+"92d09dc6bedf",
 "2026-12-26"
 ],
 "es/tema/epicgamesstore.html": [
-"57e6a25a5760",
+"3f178c2425a3",
 "2026-12-26"
 ],
 "es/tema/expedition.html": [
@@ -1650,6 +1658,10 @@
 "es/tema/forzahorizon6.html": [
 "82215f4756e7",
 "2026-12-18"
+],
+"es/tema/freegame.html": [
+"8b3a2485583d",
+"2026-12-26"
 ],
 "es/tema/freegames.html": [
 "2c0b1412f716",
@@ -1800,7 +1812,7 @@
 "2026-12-25"
 ],
 "es/tema/tur-haber.html": [
-"f30cec753eeb",
+"89404d5dedb1",
 "2026-12-26"
 ],
 "es/tema/tur-indirim.html": [
@@ -1808,7 +1820,7 @@
 "2026-12-24"
 ],
 "es/tema/tur-ucretsiz.html": [
-"d732046784a9",
+"3d8b9baf5874",
 "2026-12-26"
 ],
 "es/tema/unruledgames.html": [
@@ -1916,11 +1928,11 @@
 "2026-12-26"
 ],
 "etiket/epicgames.html": [
-"737988d22533",
+"00038ffbef12",
 "2026-12-26"
 ],
 "etiket/epicgamesstore.html": [
-"aee54dfb6849",
+"2dd46d440d93",
 "2026-12-26"
 ],
 "etiket/expedition.html": [
@@ -1938,6 +1950,10 @@
 "etiket/forzahorizon6.html": [
 "e2fec51696e8",
 "2026-12-18"
+],
+"etiket/freegame.html": [
+"f90a0ed60e23",
+"2026-12-26"
 ],
 "etiket/freegames.html": [
 "2577ffd01eff",
@@ -2088,7 +2104,7 @@
 "2026-12-25"
 ],
 "etiket/tur-haber.html": [
-"831a6a1292fe",
+"a7b283f5eeba",
 "2026-12-26"
 ],
 "etiket/tur-indirim.html": [
@@ -2096,7 +2112,7 @@
 "2026-12-24"
 ],
 "etiket/tur-ucretsiz.html": [
-"49f8e2e37e03",
+"b41fe3b1cd0a",
 "2026-12-26"
 ],
 "etiket/unruledgames.html": [
@@ -2152,7 +2168,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"25f6d8b43abb",
+"912233e4999e",
 "2026-12-26"
 ],
 "fr/calendrier-sorties.html": [
@@ -2240,7 +2256,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"334a7a22e35d",
+"59085a807bb6",
 "2026-12-26"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2528,11 +2544,11 @@
 "2026-12-26"
 ],
 "fr/sujet/epicgames.html": [
-"ada42df452d8",
+"cc6efd1eb760",
 "2026-12-26"
 ],
 "fr/sujet/epicgamesstore.html": [
-"fdba72fe64f1",
+"0a4a4b221370",
 "2026-12-26"
 ],
 "fr/sujet/expedition.html": [
@@ -2550,6 +2566,10 @@
 "fr/sujet/forzahorizon6.html": [
 "568b5a09009b",
 "2026-12-18"
+],
+"fr/sujet/freegame.html": [
+"c27beae624f2",
+"2026-12-26"
 ],
 "fr/sujet/freegames.html": [
 "503cc83a4e08",
@@ -2700,7 +2720,7 @@
 "2026-12-25"
 ],
 "fr/sujet/tur-haber.html": [
-"1ca4a82db909",
+"12f69b855e60",
 "2026-12-26"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -2708,7 +2728,7 @@
 "2026-12-24"
 ],
 "fr/sujet/tur-ucretsiz.html": [
-"3974a03a7537",
+"141b1f5d386d",
 "2026-12-26"
 ],
 "fr/sujet/unruledgames.html": [
@@ -2796,7 +2816,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"c6b05a5207eb",
+"696142d17dd8",
 "2026-12-26"
 ],
 "indirimler.html": [
@@ -2816,7 +2836,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"81c4e867e6a5",
+"ab47eab8a588",
 "2026-12-26"
 ],
 "nl/games/apex-legends.html": [
@@ -3104,7 +3124,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"d3361c57e6fd",
+"56e12bc7a42b",
 "2026-12-26"
 ],
 "nl/nieuws.html": [
@@ -3168,11 +3188,11 @@
 "2026-12-26"
 ],
 "nl/onderwerp/epicgames.html": [
-"94f25885e71b",
+"fc4ade38d4ca",
 "2026-12-26"
 ],
 "nl/onderwerp/epicgamesstore.html": [
-"fcc45b0e1b6d",
+"7733492e5109",
 "2026-12-26"
 ],
 "nl/onderwerp/expedition.html": [
@@ -3190,6 +3210,10 @@
 "nl/onderwerp/forzahorizon6.html": [
 "0e622ac93a2f",
 "2026-12-18"
+],
+"nl/onderwerp/freegame.html": [
+"ee47c3cfdc7b",
+"2026-12-26"
 ],
 "nl/onderwerp/freegames.html": [
 "9961431a4e81",
@@ -3340,7 +3364,7 @@
 "2026-12-25"
 ],
 "nl/onderwerp/tur-haber.html": [
-"dd939124d197",
+"19ea978d72df",
 "2026-12-26"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -3348,7 +3372,7 @@
 "2026-12-24"
 ],
 "nl/onderwerp/tur-ucretsiz.html": [
-"c8f1ca7dc5e9",
+"8ccb562618df",
 "2026-12-26"
 ],
 "nl/onderwerp/unruledgames.html": [
@@ -3424,7 +3448,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"822f509da2b9",
+"4b83c126ac21",
 "2026-12-26"
 ],
 "oyun/apex-legends.html": [
@@ -3868,11 +3892,11 @@
 "2026-12-26"
 ],
 "zh/huati/epicgames.html": [
-"4ca4af7e0a23",
+"fd9cecc5380b",
 "2026-12-26"
 ],
 "zh/huati/epicgamesstore.html": [
-"24675e1546ee",
+"4642df2549a6",
 "2026-12-26"
 ],
 "zh/huati/expedition.html": [
@@ -3890,6 +3914,10 @@
 "zh/huati/forzahorizon6.html": [
 "df38bf21de02",
 "2026-12-18"
+],
+"zh/huati/freegame.html": [
+"5c07d26b7f37",
+"2026-12-26"
 ],
 "zh/huati/freegames.html": [
 "7a1cbf2ccfa0",
@@ -4040,7 +4068,7 @@
 "2026-12-25"
 ],
 "zh/huati/tur-haber.html": [
-"e93fde45c92c",
+"899077c4dac5",
 "2026-12-26"
 ],
 "zh/huati/tur-indirim.html": [
@@ -4048,7 +4076,7 @@
 "2026-12-24"
 ],
 "zh/huati/tur-ucretsiz.html": [
-"25a5e30b9fe7",
+"88ed5dc0082f",
 "2026-12-26"
 ],
 "zh/huati/unruledgames.html": [
@@ -4104,7 +4132,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"1ec98d2b973e",
+"92e3a078b782",
 "2026-12-26"
 ],
 "zh/laiyuan.html": [
@@ -4128,7 +4156,7 @@
 "2026-12-26"
 ],
 "zh/youxi-xinwen.html": [
-"9073cf832c3f",
+"1783e720ea83",
 "2026-12-26"
 ],
 "zh/youxi/apex-legends.html": [

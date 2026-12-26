@@ -1,0 +1,92 @@
+{
+ "id": "final-fantasy-7-revelation-final-gizem-iddia-2026-12-26",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Un mystère du jeu original pourrait être résolu. Selon GamesRadar+, Tetsuya Nomura a évoqué la fin de Final Fantasy 7 Revelation.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Final Fantasy 7 Revelation : mystère final",
+    "vurgu": [
+     "mystère",
+     "final"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "RUMEUR DE FIN",
+    "alt": "Rapporté par GamesRadar+"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Dans un entretien avec Game Informer cité par GamesRadar+, Nomura aurait affirmé estimer avoir résolu un mystère laissé en suspens depuis près de trois décennies.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Il y avait un mystère non résolu dans la fin originale, et j'estime que nous l'avons résolu."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "TETSUYA NOMURA",
+    "alt": "Aucune confirmation officielle"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Le scénariste Kazushige Nojima aurait précisé que cette fin était prévue dès le début, tandis que l'article rappelle Red 13 devant Midgar 500 ans plus tard.",
+   "veri": {
+    "baslik": "DÉTAILS RAPPORTÉS",
+    "maddeler": [
+     {
+      "metin": "Kazushige Nojima : fin prévue dès le début"
+     },
+     {
+      "metin": "Red 13 et Midgar 500 ans après évoqués"
+     },
+     {
+      "metin": "Informations sans confirmation officielle"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DÉTAILS DU RÉCIT",
+    "alt": "Final de la trilogie"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Quel mystère aimerais-tu voir résolu ?",
+   "veri": {
+    "cagri": "Tous les détails sur le site",
+    "alt": "Final Fantasy 7 Revelation"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actualités jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

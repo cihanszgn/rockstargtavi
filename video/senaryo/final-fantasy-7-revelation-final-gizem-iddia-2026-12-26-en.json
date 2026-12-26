@@ -1,0 +1,92 @@
+{
+ "id": "final-fantasy-7-revelation-final-gizem-iddia-2026-12-26",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "One original mystery may finally be resolved. According to GamesRadar+, Tetsuya Nomura teased the ending of Final Fantasy 7 Revelation.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Final Fantasy 7 Revelation Ending Mystery",
+    "vurgu": [
+     "Ending",
+     "Mystery"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "ENDING RUMOR",
+    "alt": "Reported by GamesRadar+"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "In a Game Informer interview cited by GamesRadar+, Nomura reportedly said he feels they resolved one mystery left hanging almost three decades ago.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "There is one mystery in the original ending that was unresolved, and I feel we resolved it."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "TETSUYA NOMURA",
+    "alt": "No official confirmation yet"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Scenario writer Kazushige Nojima reportedly added the finale was planned from the start, while the report highlights Red 13 overlooking Midgar 500 years later.",
+   "veri": {
+    "baslik": "REPORTED DETAILS",
+    "maddeler": [
+     {
+      "metin": "Kazushige Nojima says ending was planned early"
+     },
+     {
+      "metin": "Red 13 and Midgar 500 years later recalled"
+     },
+     {
+      "metin": "Claims remain unverified officially"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "STORY DETAILS",
+    "alt": "Trilogy finale"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which mystery do you want answered?",
+   "veri": {
+    "cagri": "Full details on our site",
+    "alt": "Final Fantasy 7 Revelation"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Daily gaming news"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

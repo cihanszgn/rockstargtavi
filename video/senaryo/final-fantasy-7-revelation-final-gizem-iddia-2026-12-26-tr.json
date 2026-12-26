@@ -1,0 +1,92 @@
+{
+ "id": "final-fantasy-7-revelation-final-gizem-iddia-2026-12-26",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Orijinal oyundaki bir gizem finalde çözülebilir. GamesRadar+ iddiasına göre Tetsuya Nomura, Final Fantasy 7 Revelation finalini anlattı.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "Final Fantasy 7 Revelation: Final gizemi",
+    "vurgu": [
+     "Final",
+     "gizemi"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "FİNAL İDDİASI",
+    "alt": "GamesRadar+ aktarımı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Tetsuya Nomura, Game Informer röportajında neredeyse otuz yıl önceki gizemi bu sonla çözebildiklerini hissettiğini söyledi.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Orijinal finalde çözülmemiş bir gizem vardı, bunu çözebildiğimizi hissediyorum."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "TETSUYA NOMURA",
+    "alt": "Henüz resmî teyit yok"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Kazushige Nojima finalin en baştan planlandığını belirtti. Haberde 500 yıl sonrasındaki Red 13 sahnesi de hatırlatılıyor.",
+   "veri": {
+    "baslik": "ÖNE ÇIKAN İDDİALAR",
+    "maddeler": [
+     {
+      "metin": "Kazushige Nojima: Final en baştan planlandı"
+     },
+     {
+      "metin": "Red 13 ve 500 yıl sonrası sahnesi gündemde"
+     },
+     {
+      "metin": "Bilgiler henüz resmî teyit almadı"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "HİKÂYE DETAYLARI",
+    "alt": "Üçlemenin finali"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sence çözülecek gizem hangisi?",
+   "veri": {
+    "cagri": "Tüm detaylar sitede",
+    "alt": "Final Fantasy 7 Revelation"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Güncel oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}
