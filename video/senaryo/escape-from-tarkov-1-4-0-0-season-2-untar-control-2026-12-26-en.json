@@ -1,0 +1,108 @@
+{
+ "id": "escape-from-tarkov-1-4-0-0-season-2-untar-control-2026-12-26",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Six global rules and 23 new modifiers just went live. Escape from Tarkov Update 1.4.0.0 launches Season 2: UNTAR Control on Steam.",
+   "veri": {
+    "ust_etiket": "SEASON 2 UPDATE",
+    "baslik": "Tarkov 1.4.0.0: UNTAR Control",
+    "vurgu": [
+     "1.4.0.0",
+     "UNTAR Control"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SEASON 2 LIVE",
+    "alt": "UNTAR Control begins"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "UNTAR soldiers now patrol locations while trader insurance is disabled and the Flea Market runs in euros. The new 11-page Battle Pass shares progression across PvP Season, PvP Zone, and PvE Zone.",
+   "veri": {
+    "baslik": "KEY SEASON CHANGES",
+    "maddeler": [
+     {
+      "metin": "UNTAR patrols, supply caches, and mortar strikes"
+     },
+     {
+      "metin": "No trader insurance, euro-only Flea Market"
+     },
+     {
+      "metin": "11-page Battle Pass with FAMAS offers"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "SEASON RULES",
+    "alt": "PvP Season map updates"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Skill experience is 25% faster, and the KORD BREACH Battle Pass moves to the archive with progress kept.",
+   "veri": {
+    "baslik": "SEASON 2 BY THE NUMBERS",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [
+     {
+      "deger": "11",
+      "etiket": "BATTLE PASS PAGES"
+     },
+     {
+      "deger": "23",
+      "etiket": "NEW MODIFIERS"
+     },
+     {
+      "deger": "25%",
+      "etiket": "FASTER SKILLS"
+     }
+    ],
+    "not": "Released December 26"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "STEAM RELEASE",
+    "alt": "Update 1.4.0.0 out now"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Will you raid without trader insurance?",
+   "veri": {
+    "cagri": "Full patch notes on Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

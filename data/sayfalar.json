@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"2c8f8f1ebbbe",
+"3246ddcd980e",
 "2026-12-26"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"d90ebc57af4e",
+"cf4d195931d4",
 "2026-12-26"
 ],
 "de/spiele/apex-legends.html": [
@@ -176,8 +176,8 @@
 "2026-12-15"
 ],
 "de/spiele/escape-from-tarkov.html": [
-"f86b0bda071f",
-"2026-12-14"
+"1d7133688e53",
+"2026-12-26"
 ],
 "de/spiele/euro-truck-simulator-2.html": [
 "e2e622bc9082",
@@ -216,7 +216,7 @@
 "2026-12-24"
 ],
 "de/spiele/index.html": [
-"caa1eacf9fcb",
+"56d1d8609aa2",
 "2026-12-26"
 ],
 "de/spiele/knight-online.html": [
@@ -391,6 +391,10 @@
 "37ef1bd4e03d",
 "2026-12-26"
 ],
+"de/thema/escapefromtarkov.html": [
+"70a0116273cd",
+"2026-12-26"
+],
 "de/thema/expedition.html": [
 "73f09d014c14",
 "2026-12-24"
@@ -524,7 +528,7 @@
 "2026-12-26"
 ],
 "de/thema/steam.html": [
-"161e565cce48",
+"385c6c06f890",
 "2026-12-26"
 ],
 "de/thema/steamawards.html": [
@@ -556,8 +560,8 @@
 "2026-12-26"
 ],
 "de/thema/tur-guncelleme.html": [
-"7cc95cd328c4",
-"2026-12-25"
+"6aafec0b0f5f",
+"2026-12-26"
 ],
 "de/thema/tur-haber.html": [
 "bd91c52c2a73",
@@ -648,7 +652,7 @@
 "2026-12-26"
 ],
 "en/game-news.html": [
-"3ceae4df851c",
+"2d259d54cdfc",
 "2026-12-26"
 ],
 "en/game/apex-legends.html": [
@@ -704,8 +708,8 @@
 "2026-12-15"
 ],
 "en/game/escape-from-tarkov.html": [
-"cbbff4c7965c",
-"2026-12-14"
+"513f6c12621c",
+"2026-12-26"
 ],
 "en/game/euro-truck-simulator-2.html": [
 "c9ada5aa8b3a",
@@ -744,7 +748,7 @@
 "2026-12-24"
 ],
 "en/game/index.html": [
-"887b06310384",
+"bedae2a1948c",
 "2026-12-26"
 ],
 "en/game/knight-online.html": [
@@ -932,7 +936,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"0914fa16cf7f",
+"bb80f2906731",
 "2026-12-26"
 ],
 "en/languages.html": [
@@ -1021,6 +1025,10 @@
 ],
 "en/tag/epicgamesstore.html": [
 "998baa09629a",
+"2026-12-26"
+],
+"en/tag/escapefromtarkov.html": [
+"c96ccd62666b",
 "2026-12-26"
 ],
 "en/tag/expedition.html": [
@@ -1156,7 +1164,7 @@
 "2026-12-26"
 ],
 "en/tag/steam.html": [
-"f2c60a6bf1af",
+"1a40b86c4cd4",
 "2026-12-26"
 ],
 "en/tag/steamawards.html": [
@@ -1188,8 +1196,8 @@
 "2026-12-26"
 ],
 "en/tag/tur-guncelleme.html": [
-"dfab4b63cc36",
-"2026-12-25"
+"523660ec10d9",
+"2026-12-26"
 ],
 "en/tag/tur-haber.html": [
 "9bf3b2f7e7ff",
@@ -1344,7 +1352,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"823acf8b7bba",
+"5320d45db09e",
 "2026-12-26"
 ],
 "es/juego/apex-legends.html": [
@@ -1400,8 +1408,8 @@
 "2026-12-15"
 ],
 "es/juego/escape-from-tarkov.html": [
-"44b7e641656e",
-"2026-12-14"
+"fbcba2ae927c",
+"2026-12-26"
 ],
 "es/juego/euro-truck-simulator-2.html": [
 "ada5b748067e",
@@ -1440,7 +1448,7 @@
 "2026-12-24"
 ],
 "es/juego/index.html": [
-"65f7e7a35e1f",
+"38aeaecf47b2",
 "2026-12-26"
 ],
 "es/juego/knight-online.html": [
@@ -1560,7 +1568,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"f1725d17a2a1",
+"7e33ff25a5fa",
 "2026-12-26"
 ],
 "es/ofertas.html": [
@@ -1641,6 +1649,10 @@
 ],
 "es/tema/epicgamesstore.html": [
 "3f178c2425a3",
+"2026-12-26"
+],
+"es/tema/escapefromtarkov.html": [
+"b5b3b6c3ff64",
 "2026-12-26"
 ],
 "es/tema/expedition.html": [
@@ -1776,7 +1788,7 @@
 "2026-12-26"
 ],
 "es/tema/steam.html": [
-"2ef115a6787f",
+"302371bcbbfe",
 "2026-12-26"
 ],
 "es/tema/steamawards.html": [
@@ -1808,8 +1820,8 @@
 "2026-12-26"
 ],
 "es/tema/tur-guncelleme.html": [
-"26d855a0a1ff",
-"2026-12-25"
+"d8a9f2eb62dd",
+"2026-12-26"
 ],
 "es/tema/tur-haber.html": [
 "89404d5dedb1",
@@ -1933,6 +1945,10 @@
 ],
 "etiket/epicgamesstore.html": [
 "2dd46d440d93",
+"2026-12-26"
+],
+"etiket/escapefromtarkov.html": [
+"72753d7fbae7",
 "2026-12-26"
 ],
 "etiket/expedition.html": [
@@ -2068,7 +2084,7 @@
 "2026-12-26"
 ],
 "etiket/steam.html": [
-"b40e84fe6361",
+"c4188075acec",
 "2026-12-26"
 ],
 "etiket/steamawards.html": [
@@ -2100,8 +2116,8 @@
 "2026-12-26"
 ],
 "etiket/tur-guncelleme.html": [
-"c48b37ac4d6d",
-"2026-12-25"
+"ea2ef4022f2f",
+"2026-12-26"
 ],
 "etiket/tur-haber.html": [
 "a7b283f5eeba",
@@ -2168,7 +2184,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"912233e4999e",
+"88ecaa1826c0",
 "2026-12-26"
 ],
 "fr/calendrier-sorties.html": [
@@ -2256,7 +2272,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"59085a807bb6",
+"46240eefe656",
 "2026-12-26"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2312,8 +2328,8 @@
 "2026-12-15"
 ],
 "fr/jeu/escape-from-tarkov.html": [
-"5901af74940c",
-"2026-12-14"
+"c2996e090abb",
+"2026-12-26"
 ],
 "fr/jeu/euro-truck-simulator-2.html": [
 "3c41d98e13a6",
@@ -2352,7 +2368,7 @@
 "2026-12-24"
 ],
 "fr/jeu/index.html": [
-"57dd1df42e09",
+"bb6ef0e141c7",
 "2026-12-26"
 ],
 "fr/jeu/knight-online.html": [
@@ -2551,6 +2567,10 @@
 "0a4a4b221370",
 "2026-12-26"
 ],
+"fr/sujet/escapefromtarkov.html": [
+"64619e12a7d6",
+"2026-12-26"
+],
 "fr/sujet/expedition.html": [
 "11d5d042b0ab",
 "2026-12-24"
@@ -2684,7 +2704,7 @@
 "2026-12-26"
 ],
 "fr/sujet/steam.html": [
-"99c76d19c38e",
+"a6b0ef702725",
 "2026-12-26"
 ],
 "fr/sujet/steamawards.html": [
@@ -2716,8 +2736,8 @@
 "2026-12-26"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"274ff84acba6",
-"2026-12-25"
+"3ff928fdc61a",
+"2026-12-26"
 ],
 "fr/sujet/tur-haber.html": [
 "12f69b855e60",
@@ -2816,7 +2836,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"696142d17dd8",
+"df5cbd7db581",
 "2026-12-26"
 ],
 "indirimler.html": [
@@ -2836,7 +2856,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"ab47eab8a588",
+"a20899c93924",
 "2026-12-26"
 ],
 "nl/games/apex-legends.html": [
@@ -2892,8 +2912,8 @@
 "2026-12-15"
 ],
 "nl/games/escape-from-tarkov.html": [
-"d06d2a5e13a5",
-"2026-12-14"
+"411df6502639",
+"2026-12-26"
 ],
 "nl/games/euro-truck-simulator-2.html": [
 "e337bb0eccca",
@@ -2932,7 +2952,7 @@
 "2026-12-24"
 ],
 "nl/games/index.html": [
-"9d16355f2992",
+"65a73db2d135",
 "2026-12-26"
 ],
 "nl/games/knight-online.html": [
@@ -3124,7 +3144,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"56e12bc7a42b",
+"008ed1921eb3",
 "2026-12-26"
 ],
 "nl/nieuws.html": [
@@ -3193,6 +3213,10 @@
 ],
 "nl/onderwerp/epicgamesstore.html": [
 "7733492e5109",
+"2026-12-26"
+],
+"nl/onderwerp/escapefromtarkov.html": [
+"4e2febedac8f",
 "2026-12-26"
 ],
 "nl/onderwerp/expedition.html": [
@@ -3328,7 +3352,7 @@
 "2026-12-26"
 ],
 "nl/onderwerp/steam.html": [
-"502807ef8442",
+"45d1508a3224",
 "2026-12-26"
 ],
 "nl/onderwerp/steamawards.html": [
@@ -3360,8 +3384,8 @@
 "2026-12-26"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"89af7fea4d7b",
-"2026-12-25"
+"ad73d87d51e4",
+"2026-12-26"
 ],
 "nl/onderwerp/tur-haber.html": [
 "19ea978d72df",
@@ -3448,7 +3472,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"4b83c126ac21",
+"6b092cd1512f",
 "2026-12-26"
 ],
 "oyun/apex-legends.html": [
@@ -3504,8 +3528,8 @@
 "2026-12-15"
 ],
 "oyun/escape-from-tarkov.html": [
-"c90b86d1f773",
-"2026-12-14"
+"3328104e336a",
+"2026-12-26"
 ],
 "oyun/euro-truck-simulator-2.html": [
 "923e7133058d",
@@ -3544,7 +3568,7 @@
 "2026-12-24"
 ],
 "oyun/index.html": [
-"474ad1a6cd02",
+"48dab303381b",
 "2026-12-26"
 ],
 "oyun/knight-online.html": [
@@ -3899,6 +3923,10 @@
 "4642df2549a6",
 "2026-12-26"
 ],
+"zh/huati/escapefromtarkov.html": [
+"d7f4617d1df8",
+"2026-12-26"
+],
 "zh/huati/expedition.html": [
 "6cfc4c294cd5",
 "2026-12-24"
@@ -4032,7 +4060,7 @@
 "2026-12-26"
 ],
 "zh/huati/steam.html": [
-"88c652e0ca3e",
+"ad17d0958b52",
 "2026-12-26"
 ],
 "zh/huati/steamawards.html": [
@@ -4064,8 +4092,8 @@
 "2026-12-26"
 ],
 "zh/huati/tur-guncelleme.html": [
-"d06fd6a26c66",
-"2026-12-25"
+"bb049cbd9847",
+"2026-12-26"
 ],
 "zh/huati/tur-haber.html": [
 "899077c4dac5",
@@ -4132,7 +4160,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"92e3a078b782",
+"4ef06ca69a94",
 "2026-12-26"
 ],
 "zh/laiyuan.html": [
@@ -4156,7 +4184,7 @@
 "2026-12-26"
 ],
 "zh/youxi-xinwen.html": [
-"1783e720ea83",
+"28e3976cf029",
 "2026-12-26"
 ],
 "zh/youxi/apex-legends.html": [
@@ -4212,8 +4240,8 @@
 "2026-12-15"
 ],
 "zh/youxi/escape-from-tarkov.html": [
-"4767393b47b1",
-"2026-12-14"
+"3e0a98889f0f",
+"2026-12-26"
 ],
 "zh/youxi/euro-truck-simulator-2.html": [
 "17fdf5051f50",
@@ -4252,7 +4280,7 @@
 "2026-12-24"
 ],
 "zh/youxi/index.html": [
-"a4d97e62efa4",
+"98cf52dc14b3",
 "2026-12-26"
 ],
 "zh/youxi/knight-online.html": [

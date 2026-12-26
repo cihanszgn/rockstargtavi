@@ -1,0 +1,104 @@
+{
+ "id": "escape-from-tarkov-1-4-0-0-season-2-untar-control-2026-12-26",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Seis reglas globales y 23 nuevos modificadores ya están activos. La actualización 1.4.0.0 de Escape from Tarkov inicia la Temporada 2: UNTAR Control.",
+   "veri": {
+    "ust_etiket": "TEMPORADA 2",
+    "baslik": "Tarkov 1.4.0.0: UNTAR Control",
+    "vurgu": [
+     "1.4.0.0",
+     "UNTAR Control"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "TEMPORADA 2 ACTIVA",
+    "alt": "Llega UNTAR Control"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Los soldados de UNTAR patrullan los mapas, el seguro está desactivado y el Mercado opera en euros. El Pase de Batalla de 11 páginas comparte progreso en todos los modos.",
+   "veri": {
+    "baslik": "CAMBIOS PRINCIPALES",
+    "maddeler": [
+     {
+      "metin": "Soldados de UNTAR, alijos y ataques de mortero"
+     },
+     {
+      "metin": "Sin seguro y Mercado en euros"
+     },
+     {
+      "metin": "Pase de Batalla de 11 páginas con FAMAS"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "REGLAS DE TEMPORADA",
+    "alt": "Cambios en PvP Season"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "La experiencia de habilidades sube un 25% más rápido y KORD BREACH pasa al archivo manteniendo tu progreso.",
+   "veri": {
+    "baslik": "CIFRAS DE LA TEMPORADA 2",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [
+     {
+      "deger": "11",
+      "etiket": "PÁGINAS BATTLE PASS"
+     },
+     {
+      "deger": "25%",
+      "etiket": "EXPERIENCIA EXTRA"
+     }
+    ],
+    "not": "Publicado el 26 de diciembre"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "LANZAMIENTO STEAM",
+    "alt": "Actualización 1.4.0.0"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Te atreves a jugar esta temporada sin seguro?",
+   "veri": {
+    "cagri": "Notas completas en Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

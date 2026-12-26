@@ -1,0 +1,108 @@
+{
+ "id": "escape-from-tarkov-1-4-0-0-season-2-untar-control-2026-12-26",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Altı küresel kural ve 23 yeni değiştirici geldi. Escape from Tarkov 1.4.0.0 yamasıyla ikinci sezon başladı.",
+   "veri": {
+    "ust_etiket": "SEZON 2 GÜNCELLEMESİ",
+    "baslik": "Tarkov 1.4.0.0: UNTAR Control",
+    "vurgu": [
+     "1.4.0.0",
+     "UNTAR Control"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SEZON 2 BAŞLADI",
+    "alt": "UNTAR Control yayında"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "UNTAR askerleri haritalara indi, sigorta kapandı ve Flea Market artık euroyla işliyor. Battle Pass tüm modlarda ortak ilerliyor.",
+   "veri": {
+    "baslik": "ÖNE ÇIKAN DEĞİŞİKLİKLER",
+    "maddeler": [
+     {
+      "metin": "UNTAR askerleri, ikmal sandıkları ve havan atışları"
+     },
+     {
+      "metin": "Sigorta kapalı, Flea Market euro ile çalışıyor"
+     },
+     {
+      "metin": "FAMAS içeren 11 sayfalık Battle Pass"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "SEZON KURALLARI",
+    "alt": "PvP Season harita değişiklikleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Beceri deneyimi %25 hızlandı, KORD BREACH ise ilerlemesiyle arşive taşındı.",
+   "veri": {
+    "baslik": "SEZON 2 SAYILARI",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [
+     {
+      "deger": "11",
+      "etiket": "BATTLE PASS SAYFASI"
+     },
+     {
+      "deger": "23",
+      "etiket": "YENİ DEĞİŞTİRİCİ"
+     },
+     {
+      "deger": "%25",
+      "etiket": "HIZLI BECERİ"
+     }
+    ],
+    "not": "26 Aralık'ta yayımlandı"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "STEAM YAYINI",
+    "alt": "Güncelleme 1.4.0.0 aktif"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sigortasız sezonda ilk baskına hazır mısın?",
+   "veri": {
+    "cagri": "Tüm notlar Control A Game'de",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
