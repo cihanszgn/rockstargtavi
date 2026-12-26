@@ -1,0 +1,91 @@
+{
+ "id": "escape-from-tarkov-winter-twitch-drops-2026-12-26",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Watch Twitch streams to earn loot and a special questline. Escape from Tarkov is kicking off its Winter Twitch Drops campaign.",
+   "veri": {
+    "ust_etiket": "ESCAPE FROM TARKOV",
+    "baslik": "Winter Twitch Drops Start Soon",
+    "vurgu": [
+     "Twitch Drops"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "WINTER CAMPAIGN",
+    "alt": "Watch time and sub rewards"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Watching streams earns loot containers usable in all game modes. Watch 15 minutes and finish Peacekeeper's task to unlock WINTER DROPS 2027 for seasonal characters, or claim the permanent End of Line background with 5 paid subscriptions.",
+   "veri": {
+    "baslik": "Campaign Rewards",
+    "maddeler": [
+     {
+      "metin": "Loot containers usable in all game modes"
+     },
+     {
+      "metin": "15-minute watch unlocks WINTER DROPS 2027"
+     },
+     {
+      "metin": "5 paid subs grant permanent End of Line background"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "REQUIREMENTS",
+    "alt": "Link BSG and Twitch accounts"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "The campaign runs from December 27 to January 5, and accounts must be linked in the BSG account center.",
+   "veri": {
+    "etiket": "START DATE",
+    "tarih": "December 27",
+    "not": "Runs until January 5 (GMT / EST)"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "EVENT SCHEDULE",
+    "alt": "December 27 to January 5"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which reward are you aiming for?",
+   "veri": {
+    "cagri": "Full details on our site",
+    "alt": "Control A Game — Gaming News"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Latest gaming news"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

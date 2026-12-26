@@ -1,0 +1,91 @@
+{
+ "id": "escape-from-tarkov-winter-twitch-drops-2026-12-26",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Twitch izleyerek ganimet ve özel görev kazanıyorsun. Escape from Tarkov'un Kış Twitch Drops kampanyası başlıyor.",
+   "veri": {
+    "ust_etiket": "ESCAPE FROM TARKOV",
+    "baslik": "Kış Twitch Drops Başlıyor",
+    "vurgu": [
+     "Twitch Drops"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "KIŞ KAMPANYASI",
+    "alt": "İzleme ve abonelik ödülleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "15 dakika yayın izleyip Peacekeeper görevini bitirenler WINTER DROPS 2027 serisini açıyor. 5 ücretli abonelikle kalıcı End of Line arka planı veriliyor.",
+   "veri": {
+    "baslik": "Öne Çıkan Ödüller",
+    "maddeler": [
+     {
+      "metin": "Tüm modlarda geçerli ganimet konteynerleri"
+     },
+     {
+      "metin": "15 dakika izlemeyle WINTER DROPS 2027 görevi"
+     },
+     {
+      "metin": "5 ücretli abonelikle kalıcı End of Line arka planı"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ÖDÜL KOŞULLARI",
+    "alt": "BSG ve Twitch hesap bağlantısı şart"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Etkinlik 27 Aralık'ta başlıyor ve 5 Ocak'a kadar sürüyor.",
+   "veri": {
+    "etiket": "BAŞLANGIÇ",
+    "tarih": "27 Aralık",
+    "not": "5 Ocak'a kadar (GMT / EST)"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "KAMPANYA TAKVİMİ",
+    "alt": "27 Aralık – 5 Ocak"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sen hangi ödül için izleyeceksin?",
+   "veri": {
+    "cagri": "Tüm detaylar sitemizde",
+    "alt": "Control A Game — Oyun Haberleri"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Güncel oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

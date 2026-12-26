@@ -1,0 +1,91 @@
+{
+ "id": "escape-from-tarkov-winter-twitch-drops-2026-12-26",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Regardez Twitch pour gagner du butin et des quêtes spéciales. Escape from Tarkov lance sa campagne Winter Twitch Drops.",
+   "veri": {
+    "ust_etiket": "ESCAPE FROM TARKOV",
+    "baslik": "Winter Twitch Drops Arrive",
+    "vurgu": [
+     "Twitch Drops"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "CAMPAGNE HIVER",
+    "alt": "Butin et récompenses Twitch"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Le visionnage offre des conteneurs utilisables dans tous les modes. Regardez 15 minutes et terminez la tâche de Peacekeeper pour débloquer WINTER DROPS 2027, ou obtenez le fond permanent End of Line avec 5 abonnements payants.",
+   "veri": {
+    "baslik": "Récompenses Clés",
+    "maddeler": [
+     {
+      "metin": "Conteneurs de butin dans tous les modes"
+     },
+     {
+      "metin": "15 minutes pour ouvrir WINTER DROPS 2027"
+     },
+     {
+      "metin": "5 abonnements payants pour le fond End of Line"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "CONDITIONS",
+    "alt": "Lier les comptes BSG et Twitch"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "La campagne commence le 27 décembre et se termine le 5 janvier, avec liaison préalable sur le compte BSG.",
+   "veri": {
+    "etiket": "DÉBUT",
+    "tarih": "27 décembre",
+    "not": "Jusqu'au 5 janvier (GMT / EST)"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "CALENDRIER",
+    "alt": "Du 27 décembre au 5 janvier"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Quelle récompense visez-vous ?",
+   "veri": {
+    "cagri": "Tous les détails sur le site",
+    "alt": "Control A Game — Actualités"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actualités jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

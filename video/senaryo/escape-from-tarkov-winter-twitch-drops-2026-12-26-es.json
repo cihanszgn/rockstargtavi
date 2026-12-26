@@ -1,0 +1,91 @@
+{
+ "id": "escape-from-tarkov-winter-twitch-drops-2026-12-26",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Mira directos en Twitch para ganar botín y misiones especiales. Escape from Tarkov lanza su campaña invernal de Twitch Drops.",
+   "veri": {
+    "ust_etiket": "ESCAPE FROM TARKOV",
+    "baslik": "Llegan los Winter Twitch Drops",
+    "vurgu": [
+     "Twitch Drops"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "CAMPAÑA INVERNAL",
+    "alt": "Botín y recompensas en Twitch"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Ver directos otorga contenedores de botín para todos los modos. Con 15 minutos y la tarea de Peacekeeper desbloqueas WINTER DROPS 2027, mientras que 5 suscripciones de pago dan el fondo permanente End of Line.",
+   "veri": {
+    "baslik": "Recompensas Clave",
+    "maddeler": [
+     {
+      "metin": "Contenedores de botín para todos los modos"
+     },
+     {
+      "metin": "15 minutos para abrir WINTER DROPS 2027"
+     },
+     {
+      "metin": "5 suscripciones de pago por el fondo End of Line"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "REQUISITOS",
+    "alt": "Vincular cuentas de BSG y Twitch"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "La campaña empieza el 27 de diciembre y termina el 5 de enero. Antes debes vincular tu cuenta en BSG.",
+   "veri": {
+    "etiket": "INICIO",
+    "tarih": "27 de diciembre",
+    "not": "Hasta el 5 de enero (GMT / EST)"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "FECHAS DEL EVENTO",
+    "alt": "27 de diciembre al 5 de enero"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Qué recompensa vas a buscar?",
+   "veri": {
+    "cagri": "Todos los detalles en la web",
+    "alt": "Control A Game — Noticias"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias de videojuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

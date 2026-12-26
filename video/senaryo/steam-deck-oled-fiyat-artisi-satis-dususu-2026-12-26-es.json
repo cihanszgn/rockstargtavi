@@ -1,0 +1,91 @@
+{
+ "id": "steam-deck-oled-fiyat-artisi-satis-dususu-2026-12-26",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Las ventas estimadas habrían caído más del 75%. 3DJuegos recoge el informe no verificado de Boiling Steam sobre Steam Deck OLED tras la subida de mayo.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Steam Deck: ¿75% menos ventas?",
+    "vurgu": [
+     "75%"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "INFORME BOILING STEAM",
+    "alt": "Sin confirmación oficial de Valve"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Según Boiling Steam, las unidades anuales habrían bajado de 1,13 millones en 2025 a cerca de 270.000 en 2026, sin datos oficiales de Valve.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Boiling Steam estima que las ventas pasaron de 1,13 millones en 2025 a unas 270.000 en 2026."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "ESTIMACIÓN NO OFICIAL",
+    "alt": "Basada en el ranking de Steam"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Por la crisis de la RAM, el modelo de 512 GB subió de 569 a 779 euros y el de 1TB pasó de 679 a 779 euros.",
+   "veri": {
+    "baslik": "PRECIOS Y ESTIMACIONES",
+    "maddeler": [
+     {
+      "metin": "512 GB OLED: de 569 a 779 euros"
+     },
+     {
+      "metin": "1TB OLED: de 679 a 779 euros"
+     },
+     {
+      "metin": "Septiembre: 500–1.000 por semana"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "CRISIS DE LA RAM",
+    "alt": "Steam Machine supera 1.000 euros"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Pagarías 779 euros por Steam Deck OLED?",
+   "veri": {
+    "cagri": "TODOS LOS DETALLES EN LA WEB",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias de videojuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

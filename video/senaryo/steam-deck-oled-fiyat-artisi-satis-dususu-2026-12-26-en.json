@@ -1,0 +1,91 @@
+{
+ "id": "steam-deck-oled-fiyat-artisi-satis-dususu-2026-12-26",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Estimated sales reportedly plunged over 75% this year. 3DJuegos shared Boiling Steam's unverified 2026 outlook for Steam Deck OLED after May's price hike.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Steam Deck Sales Down 75%?",
+    "vurgu": [
+     "75%"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "BOILING STEAM REPORT",
+    "alt": "Not officially confirmed by Valve"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Boiling Steam estimates annual units fell from 1.13 million in 2025 to roughly 270,000 in 2026, though Valve has not confirmed these figures.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Boiling Steam estimates 2026 sales fell from 1.13 million in 2025 to around 270,000 units."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "UNVERIFIED ESTIMATE",
+    "alt": "Based on Steam revenue charts"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Rising RAM costs pushed the 512 GB model from 569 to 779 euros and the 1TB model from 679 to 779 euros.",
+   "veri": {
+    "baslik": "PRICE AND SALES DATA",
+    "maddeler": [
+     {
+      "metin": "512 GB OLED: 569 to 779 euros"
+     },
+     {
+      "metin": "1TB OLED: 679 to 779 euros"
+     },
+     {
+      "metin": "September estimate: 500–1,000 weekly"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "RAM COST IMPACT",
+    "alt": "Steam Machine now over 1,000 euros"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Would you pay 779 euros for a Steam Deck OLED?",
+   "veri": {
+    "cagri": "FULL STORY ON OUR SITE",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Daily gaming news"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

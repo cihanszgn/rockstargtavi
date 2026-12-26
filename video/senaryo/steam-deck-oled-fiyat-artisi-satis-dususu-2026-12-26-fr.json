@@ -1,0 +1,91 @@
+{
+ "id": "steam-deck-oled-fiyat-artisi-satis-dususu-2026-12-26",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Les ventes estimées chuteraient de plus de 75 %. 3DJuegos relaie le rapport non vérifié de Boiling Steam sur le Steam Deck OLED.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Steam Deck : -75 % de ventes ?",
+    "vurgu": [
+     "75 %"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "RAPPORT BOILING STEAM",
+    "alt": "Aucune confirmation de Valve"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Selon Boiling Steam, les ventes seraient passées de 1,13 million en 2025 à environ 270 000 unités en 2026, sans confirmation officielle de Valve.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Boiling Steam estime une baisse de 1,13 million d'unités en 2025 à environ 270 000 en 2026."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "ESTIMATION NON OFFICIELLE",
+    "alt": "Calculée via les revenus Steam"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Avec la hausse de la RAM, le modèle 512 GB est passé de 569 à 779 euros et le 1TB de 679 à 779 euros.",
+   "veri": {
+    "baslik": "PRIX ET ESTIMATIONS",
+    "maddeler": [
+     {
+      "metin": "512 GB OLED : de 569 à 779 euros"
+     },
+     {
+      "metin": "1TB OLED : de 679 à 779 euros"
+     },
+     {
+      "metin": "Septembre : 500–1 000 par semaine"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "HAUSSE DE LA RAM",
+    "alt": "Steam Machine au-delà de 1000 euros"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Paierais-tu 779 euros pour le Steam Deck OLED ?",
+   "veri": {
+    "cagri": "TOUT EST SUR NOTRE SITE",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actualités jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

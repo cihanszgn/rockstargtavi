@@ -1,0 +1,91 @@
+{
+ "id": "steam-deck-oled-fiyat-artisi-satis-dususu-2026-12-26",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Tahmini satışlar yüzde 75'ten fazla düştü. 3DJuegos, Steam Deck OLED zammı sonrası 2026 tablosunu aktardı.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "Steam Deck Satışları %75 Düştü mü?",
+    "vurgu": [
+     "%75"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "BOILING STEAM RAPORU",
+    "alt": "Valve resmî teyit vermedi"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Boiling Steam tahminine göre yıllık satışlar 1,13 milyondan yaklaşık 270.000 adede geriledi; Valve bu verileri doğrulamadı.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Boiling Steam, 2026 satışlarının 2025'teki 1,13 milyondan 270.000 düzeyine indiğini tahmin ediyor."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "DOĞRULANMAMIŞ TAHMİN",
+    "alt": "Steam gelir sıralaması bazlı"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "RAM kriziyle 512 GB model 779 euroya, 1TB model de 779 euroya çıktı.",
+   "veri": {
+    "baslik": "FİYAT VE SATIŞ TABLOSU",
+    "maddeler": [
+     {
+      "metin": "512 GB OLED: 569'dan 779 euroya"
+     },
+     {
+      "metin": "1TB OLED: 679'dan 779 euroya"
+     },
+     {
+      "metin": "Eylülde haftalık 500–1.000 adet tahmini"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "RAM MALİYET ETKİSİ",
+    "alt": "Steam Machine 1.000 euro üzeri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. 779 euroya Steam Deck OLED alır mısın?",
+   "veri": {
+    "cagri": "TÜM AYRINTILAR SİTEMİZDE",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Günlük oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
