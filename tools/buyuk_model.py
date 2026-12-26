@@ -115,7 +115,10 @@ class BuyukModelCliHatasi(BuyukModelHatasi):
 
 class _KotaHatasi(BuyukModelCliHatasi):
     """Internal marker: the provider itself reported a usage limit (decided once, on the CLI's own text).
-    A transport that knows more sets `bitis` (reset epoch) and `modeller` (every model the limit covers)."""
+    A transport that knows more sets `bitis` (reset epoch) and `modeller` (every model the limit covers).
+    `yerel`: our own pause, not a limit the provider answered with (never written to the shared board)."""
+
+    yerel = False
 
     def __init__(self, mesaj: str, *, cli_metni: str = "", bitis: float | None = None, modeller=()) -> None:
         super().__init__(mesaj, cli_metni=cli_metni)
@@ -2041,12 +2044,11 @@ def claude_devralabilir(rol: str = "", *, ayar: dict[str, Any] | None = None, ve
         return False
     try:
         bc.komut()
-        sayi = bc.bugun(vd, simdi)
+        hak = bc.hak_var(vd, bc.gunluk_tavan(b_ayar), simdi, rol)
         kalan = butce_ozeti(veri_dizin=vd, ayar=ayar, simdi=simdi)["oncelik_kalan"]["komixi"]["neon"]
     except (BuyukModelHatasi, KeyError, TypeError):
         return False
-    return (sayi is not None and sayi < bc.gunluk_tavan(b_ayar) and kalan > 0
-            and saglayici_musait("claude", bc.rol_modeli(rol), veri_dizin=vd, simdi=simdi))
+    return (hak and kalan > 0 and saglayici_musait("claude", bc.rol_modeli(rol), veri_dizin=vd, simdi=simdi))
 
 
 def _tutamacli_cagir(rol: str, prompt: str, medya: list, gorseller: list, kw: dict[str, Any]) -> dict[str, Any]:
@@ -2166,10 +2168,11 @@ def cagir(
         while bekletilen:
             gonderim.geri(bekletilen.pop(), iade=True)
 
-    def _claude_sogut(modeller, metin: str, bitis: float | None, *, giris: bool = False) -> float:
-        """Cool down every model the limit covers. Local file only: the shared board stays for other tools' records."""
+    def _claude_sogut(modeller, metin: str, bitis: float | None, *, giris: bool = False, pano: bool = False) -> float:
+        """Cool down every model the limit covers. `pano`: a real limit the service answered with, which every other
+        tool on this subscription hits too; our own pauses (login, warning) stay in the local file."""
         bc = _bm_claude()
-        return max(_gercek_kota_kaydet_epoch("claude", m, metin, veri_dizin=vd, simdi=simdi, pano_yaz=False, bitis=bitis,
+        return max(_gercek_kota_kaydet_epoch("claude", m, metin, veri_dizin=vd, simdi=simdi, pano_yaz=pano, bitis=bitis,
                                              varsayilan_saat=bc.GIRIS_BEKLEME_SAAT if giris else 2.0)
                    for m in (modeller or bc.MODELLER))
 
@@ -2280,7 +2283,7 @@ def cagir(
         # b) Prepare atomic pre-call budget reservation & pre-send refund callbacks
         def _claude_hak_geri():
             if saglayici == "claude":
-                _bm_claude().hak_geri(vd, simdi)
+                _bm_claude().hak_geri(vd, simdi, rol)
 
         def _ayir(mk=model_kisa):
             # v4 F4/F7: the dispatch counter is taken BEFORE the budget unit and before the subprocess; a refused
@@ -2289,11 +2292,13 @@ def cagir(
                 bekleme = saglayici_soguma_bitisi(saglayici, model, veri_dizin=vd, simdi=simdi)[0]
                 if bekleme is not None or _bm_claude().ucretli_kapali(vd):
                     # this call's own first attempt closed or paused Claude: its format retry is not sent
-                    raise _KotaHatasi("Claude bu çağrının ilk yanıtından sonra kapandı", cli_metni="usage limit",
-                                      bitis=bekleme, modeller=(model,))
+                    durdu = _KotaHatasi("Claude bu çağrının ilk yanıtından sonra kapandı", cli_metni="usage limit",
+                                        bitis=bekleme, modeller=(model,))
+                    durdu.yerel = True
+                    raise durdu
                 tavan = _bm_claude().gunluk_tavan({**buyuk_model_ayari(), **(ayar or {})})
-                if not _bm_claude().hak_al(vd, tavan, simdi):
-                    raise BuyukModelButceDoldu(f"Claude günlük tavanı dolu ({tavan})",
+                if not _bm_claude().hak_al(vd, tavan, simdi, rol):
+                    raise BuyukModelButceDoldu(f"Claude günlük tavanı dolu ({tavan}; tarama payı {tavan // 2})",
                                                en_erken_sifirlama=_ist_yarin_gece_yarisi_str(simdi))
             if mk in makbuz_devri:
                 makbuz_devri.discard(mk)
@@ -2417,7 +2422,8 @@ def cagir(
                     api_on_odeme = True
                 hepsi_butce = False
                 if saglayici == "claude":
-                    ep = _claude_sogut(e.modeller, e.cli_metni, e.bitis, giris=isinstance(e, _GirisGecersiz))
+                    giris = isinstance(e, _GirisGecersiz)
+                    ep = _claude_sogut(e.modeller, e.cli_metni, e.bitis, giris=giris, pano=not giris and not e.yerel)
                 else:
                     ep = _gercek_kota_kaydet_epoch(saglayici, model, e.cli_metni, veri_dizin=vd, simdi=simdi)
                 s_str = _ist_sonra_str(0, ep)  # IST for the caller; the board got host-local time (F2)

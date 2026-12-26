@@ -2993,7 +2993,9 @@ def tara(ayar: dict, dizin: pathlib.Path, yayinci: str | None = None, hepsi: boo
             elif engelli_bekliyor_mu(durum, v['anahtar'], simdi) and not hepsi:
                 atlanan.append(v['anahtar'])
             else:
-                bulunan.append(satir)
+                bulunan.append((v['baslangic_epoch'], satir))
+    # En yeni yayın önce: model hakkı sınırlıyken eski yayın yenisinin payını yemesin.
+    bulunan = [satir for _, satir in sorted(bulunan, key=lambda x: x[0], reverse=True)]
     if bulunan and klip_konusma.biten_yayin_kapali('kick', ayar.get('ayar')):
         # B10: büyük modelde `biten_yayin` kapalıysa biten Kick VOD'u kuyruğa girmez; neden raporda.
         desteksiz += [{'yayinci': v['yayinci'], 'platform': 'kick', 'anahtar': v['anahtar'],

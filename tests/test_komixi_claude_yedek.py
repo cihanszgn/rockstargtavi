@@ -6,7 +6,9 @@ Hiçbir test gerçek model CLI'ı ya da ffmpeg çalıştırmaz (`test_v4_h._Hat`
 from __future__ import annotations
 
 import copy
+import json
 import os
+import subprocess
 import pathlib
 import sys
 import tempfile
@@ -24,6 +26,7 @@ import klip_juri as kj  # noqa: E402
 import klip_kanit_oku as ko  # noqa: E402
 import klip_konusma as kk  # noqa: E402
 import klip_oyun  # noqa: E402
+from klip_otomatik import en_yeni_once  # noqa: E402  (conftest her testte ağsız sürümünü koyar; aslı burada denenir)
 import test_v4_duz as duz  # noqa: E402
 import test_v4_f as f  # noqa: E402
 import test_v4_h as h  # noqa: E402
@@ -312,6 +315,34 @@ class BitenKickYayini(unittest.TestCase):
                 sec, rap, neon, dokumcu = self._katman({**KICK.VOD, "platform": p})
                 self.assertEqual((sec, rap["durum"], neon.call_count, dokumcu.call_count),
                                  ([], kk.BUYUK_MODEL_VOD_DURUMU, 0, 0))
+
+    def test_en_yeni_yayin_once_taranir(self):
+        """Claude'un günlük tarama payı sınırlı: hak eski yayına gitmeden en yeni yayın taranır."""
+        def vod(n, gun):
+            return {**KICK.VOD, "anahtar": f"kick:{n}", "vod_id": str(n), "canli": False, "baslangic_epoch": gun * 86400,
+                    "tarih": f"g{gun}", "oyun": "", "baslik": "b", "vod_url": "u", "sure_sn": 10}
+        liste = {"a": [vod(1, 10), vod(2, 12)], "b": [vod(3, 13), vod(4, 11)]}
+        yy = [{"ad": k, "kanal": k, "platform": "kick", "etkin": True, "ayar": {**yk.AYAR_VARSAYILAN, "son_gun": 30}}
+              for k in liste]
+        bos = {"yeni": [], "atlanan_islenmis": [], "hata": [], "youtube_atlanan": 0, "youtube_kanallar": 0}
+        with mock.patch.object(yk, "kick_vodlar", side_effect=lambda kanal, *_: liste[kanal]), \
+             mock.patch.object(yk, "oyun_suzgeci", return_value=(True, None)), \
+             mock.patch.object(yk.klip_youtube, "tara", return_value=bos):
+            r = yk.tara({"yayincilar": yy, "ayar": {}}, self.dizin, simdi=14 * 86400)
+        self.assertEqual([v["anahtar"] for v in r["yeni"]], ["kick:3", "kick:2", "kick:4", "kick:1"])
+
+    def test_tur_en_yeni_yayini_olan_yayinciyla_baslar(self):
+        import klip_otomatik as ko
+        satir, cevap = [], {"yeni": [{"yayinci": "C"}, {"yayinci": "A"}, {"yayinci": "C"}]}
+        log = mock.Mock(yaz=satir.append)
+        with mock.patch.object(ko.subprocess, "run") as run:
+            run.return_value = mock.Mock(returncode=0, stdout=json.dumps(cevap))
+            self.assertEqual(en_yeni_once(["A", "B", "C"], log), ["C", "A", "B"])
+            self.assertEqual(run.call_args.args[0][-1], "tara")
+            for bozuk in (mock.Mock(returncode=1, stdout=""), mock.Mock(returncode=0, stdout="{"),
+                          subprocess.TimeoutExpired("x", 1), OSError("yok")):
+                run.side_effect = [bozuk]
+                self.assertEqual(en_yeni_once(["A", "B", "C"], log), ["A", "B", "C"])
 
     def test_youtube_analizi_kapali_kick_analizi_acik(self):
         vayar = {**yk.AYAR_VARSAYILAN, "konusma": True}

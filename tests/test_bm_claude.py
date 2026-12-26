@@ -95,7 +95,7 @@ def test_metin_taramasinda_claude_en_sonda(v4):
     _neon_dolu(v4.vd)
     k = _Kosucu(codex=bm.BuyukModelHatasi('HTTP 429 usage limit'))
     r = _cagir(v4.vd, k, 'komixi_vod_tara', yedek_izin=True, tek_gonderim=False)
-    assert k.sira == ['codex', 'claude'] and r['model'] == OPUS
+    assert k.sira == ['codex', 'claude'] and r['model'] == SONNET
 
 
 @pytest.mark.parametrize('ayar', [{}, {'claude_yedek': False}, {'claude_yedek': 1}, {'claude_yedek': 'true'}])
@@ -333,9 +333,12 @@ def test_uyari_sonrasi_bicim_tekrari_gonderilmez_ve_bekleme_kisalmaz(v4, video, 
     bitis = _T0 + 30 * 3600
     _, cagri = _sinyalli(monkeypatch, v4.vd, {'ucretli': False, 'uyari_bitis': bitis, 'uyari_modeller': (OPUS, SONNET)},
                          yanit='json degil')
+    pano = v4.vd / 'kota.py'
+    pano.write_text("import pathlib; pathlib.Path(__file__).with_name('pano-yazildi').touch()", encoding='utf-8')
+    monkeypatch.setenv('KOTA_PY_YOLU', str(pano))
     with pytest.raises(bm.BuyukModelHatasi):
         _cagir(v4.vd, None, medya=[video], tek_gonderim=False)
-    assert len(cagri) == 1
+    assert len(cagri) == 1 and not (v4.vd / 'pano-yazildi').exists()        # our own pause is not a real limit
     assert bm.saglayici_soguma_bitisi('claude', OPUS, veri_dizin=v4.vd, simdi=_T0)[0] == bitis
 
 
@@ -586,3 +589,75 @@ def test_tasima_videoyu_saatli_karelere_cevirir_ve_ses_yok_der(cli, tmp_path, bo
             assert f'{sn:g}s' in metin
             n += 1
     assert n == planlar.adet
+
+
+# ------------------------------------------------------------------------------------------------ tarama payı, model, pano
+def _uzun_neon_dolu(vd):
+    _sogut(vd, 'gemini', NEON_402 + ' try again in 72h')
+    _sogut(vd, 'antigravity', 'HTTP 429 quota, try again in 72h')
+
+
+@pytest.mark.parametrize('rol,model', [('komixi_klip_incele', OPUS), ('komixi_juri_ikinci_neon', SONNET),
+                                       ('komixi_vod_tara', SONNET), ('komixi_klipler', SONNET), ('komixi_dogrulama', SONNET)])
+def test_ilk_koltuk_opus_tarama_ve_canli_yargi_sonnet(v4, rol, model):
+    _neon_dolu(v4.vd)
+    k = _Kosucu()
+    _cagir(v4.vd, k, rol)
+    assert k.cagri == [('claude', model)]
+
+
+def test_taramalar_gunluk_hakkin_yarisini_gecemez(v4):
+    import bm_claude as bc
+    _uzun_neon_dolu(v4.vd)
+    ayar, k = {**ACIK, 'claude_gunluk_tavan': 5}, _Kosucu()
+    for _ in range(2):
+        _cagir(v4.vd, k, 'komixi_vod_tara', ayar=ayar)
+    with pytest.raises(bm.BuyukModelEngelli) as e:
+        _cagir(v4.vd, k, 'komixi_klipler', ayar=ayar)
+    assert e.value.en_erken_sifirlama == '2026-12-20 00:00' and 'tarama' in str(e.value)
+    durum = lambda rol: bm.claude_devralabilir(rol, ayar=ayar, veri_dizin=v4.vd, simdi=_T0)  # noqa: E731
+    assert (durum('komixi_vod_tara'), durum('komixi_klip_incele')) == (False, True)
+    for rol in ('komixi_klip_incele', 'komixi_juri_ikinci_neon', 'komixi_klip_incele'):
+        _cagir(v4.vd, k, rol, ayar=ayar)
+    with pytest.raises(bm.BuyukModelEngelli):
+        _cagir(v4.vd, k, ayar=ayar)
+    assert (len(k.cagri), bc.bugun(v4.vd, _T0)) == (5, 5)
+
+
+def test_gonderilmeyen_tarama_payini_geri_verir(v4):
+    import bm_claude as bc
+    for _ in range(3):
+        assert bc.hak_al(v4.vd, 2, _T0, 'komixi_vod_tara')
+        assert not bc.hak_al(v4.vd, 2, _T0, 'komixi_vod_tara')
+        bc.hak_geri(v4.vd, _T0, 'komixi_vod_tara')
+    assert bc.bugun(v4.vd, _T0) == 0
+
+
+def test_gercek_claude_siniri_ortak_panoya_yazilir_kendi_tavanimiz_yazilmaz(v4, video, monkeypatch, tmp_path):
+    """The real board writer (a copy, so its board file is beside it) takes the row unchanged and reads it back."""
+    import datetime
+    import shutil
+    import subprocess
+    kaynak = pathlib.Path(r'C:\Cihan.Ai\skills\orkestrasyon\kota.py')
+    if not kaynak.exists():
+        pytest.skip('ortak kota panosu bu makinede yok')
+    kpy = tmp_path / 'kota.py'
+    shutil.copy2(kaynak, kpy)
+    monkeypatch.setattr(bm, 'kota_py_yolu', lambda: kpy)     # the fixture closes the board; this test opens the copy
+    monkeypatch.setenv('KOTA_DURUMU_YOLU', str(tmp_path / 'kota_durumu.json'))
+    simdi = datetime.datetime.now().timestamp()
+
+    def dene(hata, **ek):
+        _neon_dolu(v4.vd, simdi)
+        with pytest.raises(bm.BuyukModelHatasi):
+            _cagir(v4.vd, _Kosucu(claude=hata), medya=[video], simdi=simdi, **ek)
+        yol = tmp_path / 'kota_durumu.json'
+        return json.loads(yol.read_text(encoding='utf-8')) if yol.exists() else []
+
+    assert dene(None, ayar={**ACIK, 'claude_gunluk_tavan': 0}) == []
+    assert dene(bm._GirisGecersiz('login', cli_metni='Not logged in', modeller=(OPUS, SONNET))) == []
+    (v4.vd / 'kota-soguma.json').unlink()
+    satirlar = dene(bm._KotaHatasi('limit', cli_metni="You've hit your Opus limit", bitis=simdi + 7200, modeller=(OPUS,)))
+    assert [(s['provider'], s['model'], s['by']) for s in satirlar] == [('claude', OPUS, 'buyuk-model-hat')]
+    p = subprocess.run([sys.executable, str(kpy), 'kontrol', 'claude', OPUS], capture_output=True, text=True)
+    assert p.returncode == 1 and p.stdout.startswith('DOLU claude')

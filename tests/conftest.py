@@ -228,6 +228,7 @@ def _komixi_ayari_yalit(monkeypatch):
     monkeypatch.setattr(_bm, "sosyal_ayar_oku", _izole_bm_sosyal_ayar_oku)
     monkeypatch.setattr(_ky, "sosyal_ayar_oku", _izole_ky_sosyal_ayar_oku)
     monkeypatch.setattr(_kot, "kalite_ozeti", _izole_kot_kalite_ozeti)
+    monkeypatch.setattr(_kot, "en_yeni_once", lambda adlar, log: list(adlar))  # aslı yayın listesini ağdan okur
     monkeypatch.setattr(_go, "ozet_hesapla", _izole_go_ozet_hesapla)
     monkeypatch.setattr(_sy, "AYAR", _AYARLAR_KAPALI)
     monkeypatch.setattr(_sd, "ayarlar", _izole_sd_ayarlar)

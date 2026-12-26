@@ -22,6 +22,7 @@ import time
 OPUS = "claude-opus-5-6"
 SONNET = "claude-sonnet-5-6"
 MODELLER = (OPUS, SONNET)
+ILK_KOLTUK_ROLU = "komixi_klip_incele"
 IKINCI_KOLTUK_ROLU = "komixi_juri_ikinci_neon"  # the Neon bridge seat: never the same model as the first seat
 SAYAC_AD = "claude-gunluk.json"
 UCRETLI_AD = "claude-ucretli.json"
@@ -43,7 +44,8 @@ _SISTEM = ("You are a careful video-clip reviewer inside an automated pipeline. 
 
 
 def rol_modeli(rol: str) -> str:
-    return SONNET if rol == IKINCI_KOLTUK_ROLU else OPUS
+    """Opus reviews the finished clip; transcript scans, live judging and the second seat run on Sonnet."""
+    return OPUS if rol == ILK_KOLTUK_ROLU else SONNET
 
 
 def komut() -> list[str]:
@@ -71,25 +73,47 @@ def _gun(simdi) -> str:
 
 
 def _sayac_gecerli(kayit) -> bool:
-    return (isinstance(kayit, dict) and set(kayit) == {"surum", "gun", "sayi"} and kayit["surum"] == 1
-            and isinstance(kayit["gun"], str) and type(kayit["sayi"]) is int and kayit["sayi"] >= 0)
+    return (isinstance(kayit, dict) and set(kayit) == {"surum", "gun", "sayi", "tarama"} and kayit["surum"] == 1
+            and isinstance(kayit["gun"], str) and type(kayit["sayi"]) is int and type(kayit["tarama"]) is int
+            and 0 <= kayit["tarama"] <= kayit["sayi"])
 
 
-def bugun(veri_dizin, simdi=None) -> int | None:
-    """Calls charged today (IST); None when the counter cannot be read."""
+def tarama_mi(rol: str) -> bool:
+    """Anything but the two review seats: scans may use at most half of the cap, the rest waits for finished clips."""
+    return rol not in (ILK_KOLTUK_ROLU, IKINCI_KOLTUK_ROLU)
+
+
+def _hak_var(kayit: dict, tavan: int, rol: str) -> bool:
+    return kayit["sayi"] < tavan and not (tarama_mi(rol) and kayit["tarama"] >= tavan // 2)
+
+
+def _bugunku(veri_dizin, simdi=None) -> dict | None:
+    """Today's (IST) counter record; None when it cannot be read."""
     import bm_depo
     try:
         kayit, _ = bm_depo.oku_sikica(pathlib.Path(veri_dizin) / SAYAC_AD)
     except bm_depo.DepoYok:
-        return 0
+        kayit = None
     except bm_depo.DepoBozuk:
         return None
-    if not _sayac_gecerli(kayit):
+    if kayit is not None and not _sayac_gecerli(kayit):
         return None
-    return kayit["sayi"] if kayit["gun"] == _gun(simdi) else 0
+    gun = _gun(simdi)
+    return kayit if kayit and kayit["gun"] == gun else {"surum": 1, "gun": gun, "sayi": 0, "tarama": 0}
 
 
-def hak_al(veri_dizin, tavan: int, simdi=None) -> bool:
+def bugun(veri_dizin, simdi=None) -> int | None:
+    """Calls charged today (IST); None when the counter cannot be read."""
+    kayit = _bugunku(veri_dizin, simdi)
+    return None if kayit is None else kayit["sayi"]
+
+
+def hak_var(veri_dizin, tavan: int, simdi=None, rol: str = ILK_KOLTUK_ROLU) -> bool:
+    kayit = _bugunku(veri_dizin, simdi)
+    return kayit is not None and _hak_var(kayit, tavan, rol)
+
+
+def hak_al(veri_dizin, tavan: int, simdi=None, rol: str = ILK_KOLTUK_ROLU) -> bool:
     """Take one unit of today's cap. An unreadable counter counts as full for today and starts afresh tomorrow."""
     import bm_depo
     import buyuk_model as bm
@@ -97,11 +121,11 @@ def hak_al(veri_dizin, tavan: int, simdi=None) -> bool:
 
     def al(mevcut):
         if mevcut is not None and not _sayac_gecerli(mevcut):
-            return {"surum": 1, "gun": gun, "sayi": max(tavan, VARSAYILAN_TAVAN)}, False
-        sayi = mevcut["sayi"] if mevcut and mevcut["gun"] == gun else 0
-        if sayi >= tavan:
+            return {"surum": 1, "gun": gun, "sayi": max(tavan, VARSAYILAN_TAVAN), "tarama": 0}, False
+        k = mevcut if mevcut and mevcut["gun"] == gun else {"surum": 1, "gun": gun, "sayi": 0, "tarama": 0}
+        if not _hak_var(k, tavan, rol):
             return None, False
-        return {"surum": 1, "gun": gun, "sayi": sayi + 1}, True
+        return {**k, "sayi": k["sayi"] + 1, "tarama": k["tarama"] + tarama_mi(rol)}, True
     try:
         return bm_depo.kilitli_guncelle(pathlib.Path(veri_dizin) / SAYAC_AD, al)
     except (bm_depo.KilitAlinamadi, OSError) as e:
@@ -110,7 +134,7 @@ def hak_al(veri_dizin, tavan: int, simdi=None) -> bool:
             en_erken_sifirlama=bm._ist_sonra_str(bm.KILIT_MESGUL_SIFIRLAMA_SN, simdi)) from e
 
 
-def hak_geri(veri_dizin, simdi=None) -> None:
+def hak_geri(veri_dizin, simdi=None, rol: str = ILK_KOLTUK_ROLU) -> None:
     """Give back one unit that was never sent. Failure keeps it spent (the safe side)."""
     import bm_depo
     gun = _gun(simdi)
@@ -118,7 +142,7 @@ def hak_geri(veri_dizin, simdi=None) -> None:
     def geri(mevcut):
         if not _sayac_gecerli(mevcut) or mevcut["gun"] != gun or not mevcut["sayi"]:
             return None, None
-        return {**mevcut, "sayi": mevcut["sayi"] - 1}, None
+        return {**mevcut, "sayi": mevcut["sayi"] - 1, "tarama": max(0, mevcut["tarama"] - tarama_mi(rol))}, None
     try:
         bm_depo.kilitli_guncelle(pathlib.Path(veri_dizin) / SAYAC_AD, geri)
     except (bm_depo.KilitAlinamadi, OSError):

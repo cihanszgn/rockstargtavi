@@ -38,6 +38,7 @@ BEKLEME_SN = 30 * 60               # tur 3 saatte bir tekrarlandığı için uzu
 SIRA_ADI = "klip-otomatik-sira.json"   # CALISMA altında; yol çağrı anında çözülür (testler CALISMA'yı değiştirir)
 BEKLEME_ARALIK = 30
 YAYINCI_ZAMAN_ASIMI = 3 * 3600     # bir yayıncı için üst sınır; aşarsa o yayıncı atlanır, diğerleri sürer
+TARAMA_ZAMAN_ASIMI = 10 * 60       # yalnız yayın listesi okunur; aşarsa dönen sıra kullanılır
 EN_COK_YAYIN = "2"
 
 _SIR = re.compile(r"(https?://)[^/@\s]+@|(?i:(token|belirte[cç]|key|secret|password)\s*[=:]\s*)\S+")
@@ -161,6 +162,23 @@ def sirala_doner(adlar: list[str], yol: pathlib.Path | None = None) -> list[str]
     return adlar[i:] + adlar[:i]
 
 
+def en_yeni_once(adlar: list[str], log: Gunluk) -> list[str]:
+    """Büyük modelde günlük tarama hakkı sınırlı: en yeni bekleyen yayını olan yayıncı önce. Tarama yapılamazsa ya da
+    bekleyen yayını olmayanlarda dönen sıra aynen kalır."""
+    komut = [sys.executable, str(KOK / "tools" / "yayin_klip.py"), "--ayar", str(AYAR), "--dizin", str(CALISMA), "tara"]
+    try:
+        p = subprocess.run(komut, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", timeout=TARAMA_ZAMAN_ASIMI, env={**os.environ, "PYTHONUTF8": "1"},
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        yeni = [v["yayinci"] for v in json.loads(p.stdout)["yeni"]] if p.returncode == 0 else None
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
+        yeni = None
+    if yeni is None:
+        log.yaz("UYARI: en yeni yayına göre sıralanamadı; dönen sıra kullanılıyor")
+        return list(adlar)
+    return sorted(adlar, key=lambda ad: yeni.index(ad) if ad in yeni else len(yeni))
+
+
 def sira_yaz(ad: str, yol: pathlib.Path | None = None) -> None:
     yol = yol or CALISMA / SIRA_ADI
     try:
@@ -275,6 +293,8 @@ def main(argv=None) -> int:
             hatali += 1
             gizli_hata += 1  # liste okunamazsa hat tümden durur: yükleme alarmı da sayılır
         adlar = sirala_doner(adlar)
+        if buyuk and len(adlar) > 1:
+            adlar = en_yeni_once(adlar, log)
         log.yaz(f"Etkin yayıncı (bu tur sırası): {', '.join(adlar) or '(yok)'}")
         tur = uuid.uuid4().hex
         sira = uyku.enter_context(contextlib.ExitStack())
