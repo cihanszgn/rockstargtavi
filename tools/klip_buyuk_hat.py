@@ -261,7 +261,7 @@ def _inceleme(k: _Kos, g) -> bs.Sonuc:
     r = k.cagir("komixi_klip_incele", istem, g, medya=[v], sema=klip_oyun.NEON_KLIP_SEMA, tercih="neon")
     inc = klip_oyun._inceleme_paketi_kur(r["veri"], vod, paket, k.o.get("ayar"), model_adi=r["model"], sure_sn=k.sure,
                                          cagri_sure_sn=float(r.get("sure_sn") or 0.0), onbellek=False,
-                                         ses_dinlenmedi=r["saglayici"] == "claude")
+                                         ses_dinlenmedi=r.get("saglayici") == "claude")
     return bs.Sonuc.tamam((inc, v, [k.A.sha256, v.sha256]))
 
 
@@ -319,7 +319,7 @@ def _kopru(k: _Kos, g) -> bs.Sonuc:
     r = k.cagir("komixi_juri_ikinci_neon", kj._kopru_ikinci_neon_istemi(k.jp, tohum, gorsel_mod=gorsel, izle=True), g,
                 medya=[v], sema=kj.ASTRA_IKINCI_GORUS_SEMA, tercih="neon")
     koltuk = {**_ikinci_koltuk_saatle(r["veri"], k.saat_paketi), "model": r["model"], "tamam": True, "kopru": True,
-              "tohum": tohum, "teslim": v.kayit(), **({"ses_dinlenmedi": True} if r["saglayici"] == "claude" else {})}
+              "tohum": tohum, "teslim": v.kayit(), **({"ses_dinlenmedi": True} if r.get("saglayici") == "claude" else {})}
     return bs.Sonuc.tamam((koltuk, v, [k.A.sha256, v.sha256]))
 
 

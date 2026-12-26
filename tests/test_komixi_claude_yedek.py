@@ -355,6 +355,13 @@ class BitenKickYayini(unittest.TestCase):
             r = self._tara(simdi)
             self.assertEqual((r["yeni"], r["atlanan_islenmis"]), ([], ["kick:finished"]))
 
+    def test_kendi_tavanimiz_dolduysa_claude_varken_de_beklenir(self):
+        simdi = 1_700_000_000 + 3600
+        yk.vod_engelli_isaretle(self.dizin, {"anahtar": "kick:finished", "yayinci": "x"},
+                                bm.BuyukModelButceDoldu("tavan", en_erken_sifirlama=bm._ist_sonra_str(7200, simdi)))
+        with mock.patch.object(bm, "claude_devralabilir", return_value=True):
+            self.assertEqual(self._tara(simdi)["yeni"], [])
+
     def _canli_sonra_biten(self, azami_klip):
         """Gerçek yol: canlı tur 3000. sn'yi keser → yayın biter → otomatik tarama → analiz → kesim."""
         T0 = yt_.SahteKick.T0
