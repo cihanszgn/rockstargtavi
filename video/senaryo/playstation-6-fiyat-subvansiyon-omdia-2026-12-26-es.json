@@ -1,0 +1,92 @@
+{
+ "id": "playstation-6-fiyat-subvansiyon-omdia-2026-12-26",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "PS6 podría costar menos de 1.000 euros. Según 3DJuegos, el analista James McWhirter de Omdia ve posibles fuertes subvenciones iniciales de Sony.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "PS6 podría bajar de 1.000 euros",
+    "vurgu": [
+     "PS6",
+     "1.000 euros"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PREVISIÓN OMDIA",
+    "alt": "Sin confirmación oficial"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Tras ver PS5 Pro a 900 euros en España, cree que Sony seguiría a Nintendo con Switch 2 y compensaría el margen con juegos y PS Plus.",
+   "veri": {
+    "baslik": "CLAVES DEL RUMOR",
+    "maddeler": [
+     {
+      "metin": "Subvención fuerte en los primeros meses"
+     },
+     {
+      "metin": "Ingresos a largo plazo con juegos y PS Plus"
+     },
+     {
+      "metin": "Sin anuncio oficial de Sony por ahora"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ESTRATEGIA PS6",
+    "alt": "Análisis de mercado"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "También ve posible una familia con PS6 de escritorio y portátil, ligada al abandono del formato físico para nuevos juegos desde enero de 2028.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "James McWhirter contempla una familia de dispositivos con PS6 de escritorio y portátil."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "VÍA 3DJUEGOS",
+    "alt": "Entrevista en EDGE"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Elegirías PS6 de escritorio o portátil?",
+   "veri": {
+    "cagri": "¿PS6 DE MESA O PORTÁTIL?",
+    "alt": "Todos los detalles en Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias de videojuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

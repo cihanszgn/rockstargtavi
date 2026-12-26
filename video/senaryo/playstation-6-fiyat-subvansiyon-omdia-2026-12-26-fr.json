@@ -1,0 +1,92 @@
+{
+ "id": "playstation-6-fiyat-subvansiyon-omdia-2026-12-26",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "La PS6 pourrait coûter moins de 1000 euros. Selon 3DJuegos, l'analyste James McWhirter d'Omdia juge possibles de fortes subventions de Sony.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "La PS6 sous les 1000 euros",
+    "vurgu": [
+     "PS6",
+     "1000 euros"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "ANALYSE OMDIA",
+    "alt": "Non confirmé par Sony"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Avec une PS5 Pro à 900 euros en Espagne, il estime que Sony pourrait imiter la Switch 2 et rentabiliser via les jeux et PS Plus.",
+   "veri": {
+    "baslik": "POINTS CLÉS",
+    "maddeler": [
+     {
+      "metin": "Subventions élevées durant les premiers mois"
+     },
+     {
+      "metin": "Revenus visés via jeux, accessoires et PS Plus"
+     },
+     {
+      "metin": "Aucune confirmation officielle de Sony"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "STRATÉGIE PRIX",
+    "alt": "Hypothèse d'analyste"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Il juge aussi possible une gamme mêlant PS6 de salon et portable, liée à l'abandon du format physique pour les nouveaux jeux dès janvier 2028.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "James McWhirter évoque une famille d'appareils mêlant PS6 de salon et modèle portable."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SELON 3DJUEGOS",
+    "alt": "Entretien EDGE"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Tu préfères une PS6 de salon ou portable ?",
+   "veri": {
+    "cagri": "PS6 DE SALON OU PORTABLE ?",
+    "alt": "Tout est sur Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actualité jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "playstation-6-fiyat-subvansiyon-omdia-2026-12-26",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "PS6 fiyatı 1.000 euronun altında kalabilir. 3DJuegos'a göre Omdia analisti James McWhirter, ilk aylarda sübvansiyonu olası görüyor.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "PS6 1.000 euronun altında kalabilir",
+    "vurgu": [
+     "PS6",
+     "1.000"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "ANALİST ÖNGÖRÜSÜ",
+    "alt": "Resmî Sony onayı yok"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "McWhirter, Sony'nin Switch 2 benzeri sübvansiyonla donanım kârından ödün verip oyun ve PS Plus ile gelir hedefleyebileceğini söylüyor.",
+   "veri": {
+    "baslik": "ÖNE ÇIKAN İDDİALAR",
+    "maddeler": [
+     {
+      "metin": "İlk aylarda yüksek konsol sübvansiyonu"
+     },
+     {
+      "metin": "Oyun, aksesuar ve PS Plus odaklı gelir"
+     },
+     {
+      "metin": "PS5 Pro'nun 900 euro fiyatı endişe yarattı"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "FİYAT STRATEJİSİ",
+    "alt": "Omdia değerlendirmesi"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Analist ayrıca masaüstü ve taşınabilir PS6 modellerini olası görüyor; bunu Ocak 2028'de fiziksel formatın bırakılmasına bağlıyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "James McWhirter, masaüstü ve taşınabilir PS6 ailesinin mümkün olabileceğini belirtiyor."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "3DJUEGOS AKTARIMI",
+    "alt": "EDGE röportajı"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sence PS6 kaç euro olmalı?",
+   "veri": {
+    "cagri": "PS6 İÇİN BEKLENTİN NE?",
+    "alt": "Tüm ayrıntılar Control A Game'de"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Güncel oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

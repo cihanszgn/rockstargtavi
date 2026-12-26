@@ -1,0 +1,92 @@
+{
+ "id": "playstation-6-fiyat-subvansiyon-omdia-2026-12-26",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "PS6 could stay under 1,000 euros at launch. According to 3DJuegos, Omdia analyst James McWhirter says Sony could subsidize it early.",
+   "veri": {
+    "ust_etiket": "CLAIM",
+    "baslik": "PS6 could stay under 1,000 euros",
+    "vurgu": [
+     "PS6",
+     "1,000 euros"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "ANALYST CLAIM",
+    "alt": "Unconfirmed by Sony"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "With PS5 Pro reaching 900 euros in Spain, McWhirter suggests Sony could mirror Nintendo's Switch 2 approach and recover costs through games and PS Plus.",
+   "veri": {
+    "baslik": "KEY PROJECTIONS",
+    "maddeler": [
+     {
+      "metin": "Heavy console subsidies in early months"
+     },
+     {
+      "metin": "Long-term revenue via games and PS Plus"
+     },
+     {
+      "metin": "Unconfirmed report with no Sony statement"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PRICING STRATEGY",
+    "alt": "Omdia analyst view"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "He also sees a desktop and portable PS6 family as possible, linking disc-free handhelds to Sony dropping physical formats for new games from January 2028.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "James McWhirter sees both a desktop and portable PS6 device family as possible."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "VIA 3DJUEGOS",
+    "alt": "EDGE interview"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Would you buy a desktop or portable PS6?",
+   "veri": {
+    "cagri": "DESKTOP OR PORTABLE PS6?",
+    "alt": "Full details on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Daily gaming news"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
