@@ -1,15 +1,22 @@
-# Yeni haberler için dikey haber videosu üretir (Hyperframes + Azure Speech; habere özel tema), sunucuya yükler,
+# Yeni haberler için dikey haber videosu üretir (Hyperframes; habere özel tema), sunucuya yükler,
 # data/videolar.json'a yazar. Eski Remotion yolu yalnız yerelde `--motor remotion` ile kalır (burada kurulmaz). Hesap/anahtar yoksa iş temiz biçimde boşta biter.
-# Dört dil (tr en es fr) sırayla işlenir; günlük kota dil başınadır. Bir dilin hatası diğerlerini durdurmaz,
-# iş sonunda hata olarak raporlanır (manifest ve site yine de yazılır).
-# Gerekli sırlar: MEDYA_SSH_KEY, MEDYA_SSH_BILINEN (known_hosts satırı). AZURE_SPEECH_KEY/REGION yalnız Azure sesi
-# ya da Azure tanıma kullanılan dillerde gerekir; Vlk klon sesi (whisper zamanı, Azure yedeği kapalı) anahtar istemez.
+# DILLER içindeki diller sırayla işlenir (bugün yalnız Türkçe); günlük kota dil başınadır. Bir dilin hatası diğerlerini
+# durdurmaz, iş sonunda hata olarak raporlanır (manifest ve site yine de yazılır).
+# Ses sosyal/ayarlar.json'dan seçilir: Türkçeyi Google Gemini okur (video.gemini). Gemini'den ses alınamazsa ya da ses
+# kusurluysa başka sese düşülmez, video bekler (çıkış kodu 3); yeni haber gelmese de her gün kota yenilenince yeniden
+# denenir (schedule; push ile aynı yol, aynı günlük sınır). Vlk klonu yalnız video.klon.etkin true yapılınca okur;
+# video.gemini.diller boşsa ve o anahtar kapalıysa Türkçe video üretilmez. video.gemini.baslangic'tan önce eklenen
+# habere hiçbir dilde ve hiçbir sesle video yapılmaz (Cio, 2026-12-25).
+# Gerekli sırlar: MEDYA_SSH_KEY, MEDYA_SSH_BILINEN (known_hosts satırı); GEMINI_API_KEY Gemini'nin okuduğu dillerde.
+# AZURE_SPEECH_KEY/REGION yalnız Azure sesi ya da Azure tanıma kullanan dillerde gerekir; Vlk anahtar istemez.
 name: Haber videosu
 
 on:
   push:
     branches: [main]
     paths: [data/icerik.json, 'video/senaryo/**']
+  schedule:
+    - cron: "23 8 * * *"   # Gemini'nin günlük kotası Pasifik gece yarısı yenilenir (yazın 07:00, kışın 08:00 UTC)
   workflow_dispatch:
     inputs:
       deneme:
@@ -30,8 +37,7 @@ concurrency:
 
 env:
   GUNLUK_EN_FAZLA: "4"   # günde en çok bu kadar video, HER DİL İÇİN ayrı (üretim maliyeti ve "toplu içerik" riski için)
-  # Yalnız Vlk klon sesinin okuduğu diller (sosyal/ayarlar.json video.klon.diller ile aynı tutulur). en/es/fr,
-  # sunucudaki Vlk modeli o dilleri okuyunca buraya ve klon.diller'e birlikte eklenir (Cio, 2026-12-23: "Vlk her dilde").
+  # Haber videosu üretilen diller. Başka dil, onu okuyacak ses seçilip sosyal/ayarlar.json'a yazılmadan eklenmez.
   DILLER: "tr"
   HF_SURUMU: "0.9.56"   # tools/video_hf.py HF_SURUMU ile aynı; sürüm değişince ikisi birlikte güncellenir
   HYPERFRAMES_NO_TELEMETRY: "1"
@@ -61,19 +67,27 @@ jobs:
         env:
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MEDYA_SSH_KEY: ${{ secrets.MEDYA_SSH_KEY }}
           KAPAK_YENILE: ${{ inputs.kapak_yenile }}
         run: |
-          # Ses yolu sosyal/ayarlar.json içinden okunur: "edge" anahtar istemez, "azure" iki anahtar ister.
-          ses=$(python -c "import json;print((json.load(open('sosyal/ayarlar.json',encoding='utf-8')).get('video') or {}).get('ses') or 'azure')")
-          # Vlk klon sesi whisper zamanıyla ve Azure yedeği kapalıyken bu dillerde Azure'a hiç gidilmez: anahtar gerekmez.
-          vlk=$(python -c "import json,os;k=(json.load(open('sosyal/ayarlar.json',encoding='utf-8')).get('video') or {}).get('klon') or {};print('evet' if k.get('zaman')=='whisper' and k.get('azure_yedek') is False and set(os.environ['DILLER'].split())<=set(k.get('diller') or []) else 'hayir')")
-          [ "$vlk" = evet ] && ses=vlk
-          echo "Ses yolu: $ses"
+          # Hangi dili hangi hizmetin okuduğu sosyal/ayarlar.json'dan gelir. Vlk ve Edge anahtar istemez.
+          # "bekliyor": dilin sesi kapalı (video.gemini.diller boş, video.klon.etkin false); o dile video üretilmez.
+          yollar=" $(python tools/video_uret.py ses-yollari --diller "$DILLER") "
+          echo "Ses yolu:$yollar"
+          echo "yollar=$yollar" >> "$GITHUB_OUTPUT"
+          if [ "$KAPAK_YENILE" != "true" ] && [[ "$yollar" == *" bekliyor "* ]]; then
+            echo "::warning::Sesi kapalı dil var (sosyal/ayarlar.json video.gemini.diller): o dilin videoları bekliyor."
+          fi
           if [ -z "$MEDYA_SSH_KEY" ]; then
             echo "hazir=false" >> "$GITHUB_OUTPUT"
             echo "Sunucu anahtarı girilmemiş: video üretimi atlandı (hata değil)."
-          elif [ "$KAPAK_YENILE" != "true" ] && [ "$ses" = "azure" ] && { [ -z "$AZURE_SPEECH_KEY" ] || [ -z "$AZURE_SPEECH_REGION" ]; }; then
+          elif [ "$KAPAK_YENILE" != "true" ] && [ "$yollar" = " bekliyor " ]; then
+            echo "hazir=false" >> "$GITHUB_OUTPUT"
+          elif [ "$KAPAK_YENILE" != "true" ] && [[ "$yollar" == *" gemini "* ]] && [ -z "$GEMINI_API_KEY" ]; then
+            echo "hazir=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::GEMINI_API_KEY sırrı girilmemiş: video üretimi atlandı, videolar bekliyor."
+          elif [ "$KAPAK_YENILE" != "true" ] && [[ "$yollar" == *" azure "* ]] && { [ -z "$AZURE_SPEECH_KEY" ] || [ -z "$AZURE_SPEECH_REGION" ]; }; then
             echo "hazir=false" >> "$GITHUB_OUTPUT"
             echo "Azure Speech anahtarı girilmemiş: video üretimi atlandı (hata değil)."
           else
@@ -105,7 +119,7 @@ jobs:
           echo "sayi=$(grep -cv -e '^\s*$' -e '^#' bekleyen.txt || true)" >> "$GITHUB_OUTPUT"
           [ "$hata" = 0 ] || echo "liste_hatasi=1" >> "$GITHUB_OUTPUT"
 
-      - name: Konuşma tanıma modelini önbellekten al (Vlk sesinin altyazı zamanları için)
+      - name: Konuşma tanıma modelini önbellekten al (Gemini ve Vlk seslerinin denetimi ve altyazı zamanları için)
         if: steps.kontrol.outputs.hazir == 'true' && inputs.deneme != true && inputs.kapak_yenile != true
         uses: actions/cache@v4
         with:
@@ -143,11 +157,21 @@ jobs:
         if: steps.kontrol.outputs.hazir == 'true' && inputs.deneme != true && inputs.kapak_yenile == true
         run: python tools/video_uret.py kapak-yenile --yukle
 
+      # Gelen ham Gemini sesi çalışmalar arasında saklanır: yarıda kalan video ikinci istek harcamaz (günlük sınır küçük).
+      - name: Hazır Gemini seslerini geri al
+        if: steps.kontrol.outputs.hazir == 'true' && inputs.deneme != true && inputs.kapak_yenile != true && contains(steps.kontrol.outputs.yollar, ' gemini ')
+        uses: actions/cache/restore@v4
+        with:
+          path: video/tmp/gemini-ham
+          key: gemini-ham-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: gemini-ham-
+
+      # Yalnız Vlk açıkken (video.klon.etkin true) çalışır; Gemini okurken atlanır.
       - name: Klon ses isteklerini önceden bırak (Türkçe videolar sona alınır)
-        if: steps.kontrol.outputs.hazir == 'true' && inputs.deneme != true && inputs.kapak_yenile != true
+        if: steps.kontrol.outputs.hazir == 'true' && inputs.deneme != true && inputs.kapak_yenile != true && contains(steps.kontrol.outputs.yollar, ' vlk ')
         run: |
           # Klon ses sunucuda dakikalar sürer: istek şimdi bırakılır, Türkçe videolar listenin sonunda üretilir.
-          # Klon kapalıysa klon-iste hiçbir şey yapmaz; hata üretimi durdurmaz (o videonun sesi Azure'dan alınır).
+          # Hata üretimi durdurmaz: ses gelmezse o video bekler (video.klon.azure_yedek false), sonraki çalışmada denenir.
           kalan=$(( GUNLUK_EN_FAZLA - $(python tools/video_site.py bugun tr) ))
           while read -r id dil _; do
             [ -z "$id" ] && continue
@@ -167,6 +191,7 @@ jobs:
         env:
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LISTE_HATASI: ${{ steps.bekleyen.outputs.liste_hatasi }}
         run: |
           # bekleyen.txt: her satır "<haber id> <dil>"; # ile başlayan ve boş satırlar yok sayılır.
@@ -186,13 +211,13 @@ jobs:
             fi
             echo "Üretiliyor: $id $dil"
             # </dev/null: üretim süreci döngünün okuduğu listeyi (stdin) yutmasın; yoksa sıradaki satır kaybolur.
-            # Çıkış 3: Vlk klon sesi bu çalışmada gelmedi (yedek ses kapalı); hata sayılmaz, sonraki çalışmada denenir.
+            # Çıkış 3: seçili ses (Gemini ya da Vlk) alınamadı ya da kusurluydu; başka sese düşülmez, sonra yeniden denenir.
             rc=0
             python tools/video_uret.py uret --id "$id" --dil "$dil" --yukle < /dev/null || rc=$?
             if [ "$rc" = 0 ]; then
               yapilan[$dil]=$(( ${yapilan[$dil]} + 1 ))
             elif [ "$rc" = 3 ]; then
-              echo "::warning::Vlk sesi gelmedi, sonraki çalışmada yeniden denenecek: $id $dil"
+              echo "::warning::Ses hazır değil (nedeni yukarıda), sonraki çalışmada yeniden denenecek: $id $dil"
             else
               echo "::error::Üretilemedi: $id $dil (sonrakine geçildi)"
               hatalar+=("$id $dil")
@@ -203,6 +228,14 @@ jobs:
             echo "HATA: ${#hatalar[@]} iş başarısız: ${hatalar[*]}"
             exit 1
           fi
+
+      - name: Gemini seslerini sakla
+        if: always() && hashFiles('video/tmp/gemini-ham/**') != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: video/tmp/gemini-ham
+          key: gemini-ham-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Siteyi yeniden üret ve manifesti depoya yaz
         if: always()

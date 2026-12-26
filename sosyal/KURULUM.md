@@ -216,6 +216,11 @@ birlikte bakalım**.
    Edge'de olmayan MAI sesi atlanır. Azure'da bölgenin ses adını tanımadığı durum (örn. kaldırılmış ad) üretimi durdurur;
    ayarda adı değiştirmek yeter.
 
+### 5.4 Gemini anahtarı (Türkçe video sesi için)
+
+`GEMINI_API_KEY`, **faturalandırması kapalı** (yalnız ücretsiz katman) bir Google AI Studio projesinden alınmalıdır. Kod
+projenin faturalandırmasını göremez: açık bir projenin anahtarı girilirse ses istekleri uyarı vermeden ücretli olur.
+
 ## 6. Yeni dil hesabı nasıl eklenir
 
 Varsayılan dil hesabında kod veya iş akışı değişikliği gerekmez; yalnız hesabı açıp anahtarı girersin.
@@ -245,7 +250,7 @@ Farklı içerik dili veya iki dilli Instagram açıklaması istersen o hesabın 
   - Gönderilenler `sosyal/gonderilenler.json`'a yazılır, aynı haber iki kez gitmez.
 - Anahtarı girilmemiş hesap atlanır ("anahtar yok, atlandı"). Bir hesap hata verirse GitHub sana "failed" e-postası
   atar; o e-postayı Claude'a göster.
-- Videolar: `.github/workflows/video.yml` yeni haberler için `tools/video_uret.py` ile video üretir ve
+- Videolar: `.github/workflows/video.yml` yeni haberler için (sesi gelmeyenleri her gün 11:23'te yeniden) `tools/video_uret.py` ile video üretir ve
   `data/videolar.json`'a yazar. Paylaşım yalnız video hazır olunca (`sosyal.yml`) Reels/Shorts olarak gider.
   - Her paylaşımdan önce kayda "niyet" yazılır. Yanıtı kaybolan bir paylaşım kendiliğinden yeniden
     DENENMEZ; platformdan sorgulanır, bulunamazsa `sosyal/gonderilenler.json`'da `elle_bak` olur.

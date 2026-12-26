@@ -99,6 +99,23 @@ def kayit_zamani(kayit: dict, *, once: str = "zaman") -> str:
     return ""
 
 
+def baslangictan_sonra(haber: dict, baslangic: datetime | None) -> bool:
+    """Haber, haber videolarının başlangıç anından (video.gemini.baslangic) sonra mı eklendi (Cio, 2026-12-25).
+    Eklenme saati olmayan haber (elle girilen) yalnız başlangıçtan sonraki günlerdeyse yeni sayılır."""
+    if baslangic is None:
+        return True
+    eklenme = zaman((haber.get("otomasyon") or {}).get("eklenme"))
+    if eklenme:
+        return eklenme >= baslangic
+    return str(haber.get("tarih", "")) > baslangic.astimezone(timezone(timedelta(hours=3))).date().isoformat()
+
+
+def eklenme_ani(haber: dict) -> datetime:
+    """Haberin eklenme anı; saati olmayan (elle girilen) haberde gününün sonu (Türkiye). Tarihi bozuksa ValueError."""
+    gun_sonu = datetime.fromisoformat(str(haber.get("tarih", ""))[:10]) + timedelta(days=1)
+    return zaman((haber.get("otomasyon") or {}).get("eklenme")) or gun_sonu.replace(tzinfo=timezone(timedelta(hours=3)))
+
+
 def norm(s):
     return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower())
 

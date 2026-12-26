@@ -18,7 +18,7 @@ kod_kur() {
     install -o root -g root -m 644 "$KAYNAK/$f" "$KOD/panel/$f"
   done
   install -d -o root -g root -m 755 "$KOD/tools" "$KOD/video/src/olcu"
-  for f in video_uret.py video_hf.py; do
+  for f in video_uret.py video_hf.py video_gemini.py; do
     install -o root -g root -m 644 "$KAYNAK/../tools/$f" "$KOD/tools/$f"
   done
   for f in duzen.json genislik.json; do

@@ -790,7 +790,7 @@ class AnahtarManifestTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             self.assertEqual(v.video_ayari(pathlib.Path(t) / 'yok.json'),
                              {'ses': 'azure', 'konusmaci': {}, 'yukleme_hedefi': '', 'gunluk_en_fazla': 2, 'hype_esigi': 7,
-                              'klon': None})
+                              'klon': None, 'gemini': None})
 
     def test_video_ayari_hype_esigi_dosyadan_okunur(self):
         with tempfile.TemporaryDirectory() as t:
@@ -890,16 +890,42 @@ def durdur(komut, **kw):
 class BekleyenOyunTests(unittest.TestCase):
     simdi = datetime(2026, 11, 16, 12, tzinfo=timezone.utc)
 
-    def sec(self, t, haberler, *, aralik=None, videolar=None, simdi=None):
+    def sec(self, t, haberler, *, aralik=None, videolar=None, simdi=None, dil='tr'):
         manifest = {'surum': 1, 'taban': v.TABAN, 'videolar': videolar or {}}
         with Ortam(t, manifest=manifest):
             v.AYARLAR.write_text(json.dumps({'video': {'ses': 'edge', 'hype_esigi': 6}, **(aralik or {})}), encoding='utf-8')
             v.ICERIK.write_text(json.dumps(haberler), encoding='utf-8')
             for h in haberler:
-                s = dict(senaryo(), id=h['id'])
+                s = dict(senaryo(), id=h['id'], dil=dil)
                 s['sahneler'][0]['veri']['tuslar'] = ['W']
-                (v.SENARYO / f"{h['id']}-tr.json").write_text(json.dumps(s), encoding='utf-8')
-            return v.bekleyenler('tr', cikti=lambda *_: None, motor='remotion', simdi=simdi or self.simdi)
+                (v.SENARYO / f"{h['id']}-{dil}.json").write_text(json.dumps(s), encoding='utf-8')
+            return v.bekleyenler(dil, cikti=lambda *_: None, motor='remotion', simdi=simdi or self.simdi)
+
+    def test_gemini_baslangicindan_once_eklenen_haber_videoya_girmez(self):
+        """Cio, 2026-12-25: yeni ses yalnız yayına alındıktan sonra eklenen haberlerle başlar."""
+        def h(kimlik, eklenme, tarih='2026-11-16'):
+            o = {'hype': 9} | ({'eklenme': eklenme} if eklenme else {})
+            metin = haber()['diller']['tr']
+            return dict(haber(), id=kimlik, oyun=kimlik, tarih=tarih, otomasyon=o, diller={'tr': metin, 'en': metin})
+        liste = [h('once', '2026-11-16T13:59:59+03:00'), h('sonra', '2026-11-16T11:00:00+00:00'),
+                 h('saatsiz-ayni-gun', None), h('saatsiz-onceki', None, '2026-11-15')]
+        gemini = {'diller': ['tr'], 'konusmaci': 'tr-TR-Iapetus:gemini-3.8-flash-tts'}
+        temel = {'ses': 'edge', 'hype_esigi': 6}
+        with tempfile.TemporaryDirectory() as t:
+            self.assertEqual(self.sec(t, liste, aralik={'video': {**temel, 'gemini': {
+                **gemini, 'baslangic': '2026-11-16T14:00:00+03:00'}}}), ['sonra'])
+        with tempfile.TemporaryDirectory() as t:
+            self.assertEqual(len(self.sec(t, liste, aralik={'video': {**temel, 'gemini': gemini}})), 4)
+        # Kesim sesin kendisine bağlı değildir: Gemini listesi boşken, Vlk'ya dönülmüşken, başka dilde de geçerlidir.
+        klon = {'diller': ['tr'], 'surum': 'vlk-harman-1', 'kuyruk': 'a@b.example:/k', 'etkin': True}
+        kesim = {**gemini, 'baslangic': '2026-11-16T14:00:00+03:00'}
+        for ad, dil, video in (('boş liste', 'tr', {'gemini': {**kesim, 'diller': []}}),
+                               ('vlk', 'tr', {'gemini': kesim, 'klon': klon}), ('en', 'en', {'gemini': kesim})):
+            with self.subTest(ad), tempfile.TemporaryDirectory() as t, patch.object(v, 'senaryo_hazirla'):
+                self.assertEqual(self.sec(t, liste, dil=dil, aralik={'video': {**temel, 'ses': 'azure', **video}}), ['sonra'])
+        for bozuk in ('dün', '2026-11-16', '2026-11-16T14:00:00', 5):
+            with self.subTest(bozuk=bozuk), tempfile.TemporaryDirectory() as t, self.assertRaises(v.UretimHatasi):
+                self.sec(t, liste, aralik={'video': {**temel, 'gemini': {**gemini, 'baslangic': bozuk}}})
 
     def test_gta_oncelikli_ayni_oyunun_en_yuksek_hype_haberi_rendera_girer(self):
         x = dict(haber(), id='warframe-ilk', oyun='Warframe', tarih='2026-11-14', otomasyon={'hype': 9})
@@ -1267,7 +1293,7 @@ class SahteSdk:
 
 class KlonSesTests(unittest.TestCase):
     """Türkçe videoların klon sesi: metin sunucudaki dosya kuyruğuna gider, mp3 gelir; gelmezse Azure sesi okur."""
-    KLON = {'diller': ['tr'], 'surum': 'deneme-1', 'kuyruk': 'yukle@medya.example:/srv/kuyruk',
+    KLON = {'etkin': True, 'diller': ['tr'], 'surum': 'deneme-1', 'kuyruk': 'yukle@medya.example:/srv/kuyruk',
             'bekleme_sn': 60, 'en_az_eslesme': 0.7}
     KONUSMACI = 'tr-TR-Aydin:MAI-Voice-2.1'
 
@@ -1409,12 +1435,14 @@ class KlonSesTests(unittest.TestCase):
         self.assertNotIsInstance(v.seslendirici('edge', '', 'tr', klon=self.KLON), v.KlonSes)
         self.assertEqual(tr.ayar(), {**azure.ayar(), 'klon': 'deneme-1'})
         # Klon açılmadan önce Azure sesiyle üretilmiş video hazır sayılır: arşiv baştan üretilmez.
-        self.assertEqual(tr.eski_ayarlar(), [azure.ayar()])
-        self.assertEqual(azure.eski_ayarlar(), [])
+        self.assertIn(azure.ayar(), tr.eski_ayarlar())
+        # Klon kapanınca da klonla üretilmiş video hazır sayılır (yeniden yayınlanmaz).
+        self.assertIn({**azure.ayar(), 'klon': 'vlk-harman-1'}, azure.eski_ayarlar())
         haber, senaryo = {'id': 'h1', 'baslik': 'B'}, {'sahneler': []}
         with patch.object(v, 'anahtar', lambda h, d, s, a, e=None: json.dumps(a, sort_keys=True)):
-            yeni, eski = v.hazir_anahtarlar(tr, haber, 'tr', senaryo, None)
-            self.assertEqual(v.hazir_anahtarlar(azure, haber, 'tr', senaryo, None), [eski])
+            yeni, *eskiler = v.hazir_anahtarlar(tr, haber, 'tr', senaryo, None)
+            eski = v.hazir_anahtarlar(azure, haber, 'tr', senaryo, None)[0]
+            self.assertIn(eski, eskiler)
         self.assertNotEqual(yeni, eski)
 
     def test_klon_sesi_kuyruktan_gelir(self):
@@ -1486,6 +1514,15 @@ class KlonSesTests(unittest.TestCase):
         for kotu in ('-oProxyCommand=calc:/x', 'sunucu', 'a@b:/yol; rm -rf', 'a b@c:/x'):
             with self.subTest(kotu), self.assertRaises(v.UretimHatasi):
                 v.KlonSes(self.KONUSMACI, 'tr', {**self.KLON, 'kuyruk': kotu})._kuyruk()
+
+    def test_klon_kapaninca_klonlu_video_hazir_sayilir(self):
+        haber = {'id': 'x', 'diller': {'tr': {'baslik': 'B', 'ozet': 'O', 'metin': 'M'}}}
+        klon = v.KlonSes(self.KONUSMACI, 'tr', {**self.KLON, 'surum': 'vlk-harman-1'})
+        azure = v.AzureSes(self.KONUSMACI, 'tr')
+        eski = v.anahtar(haber, 'tr', {}, klon.ayar(), None)
+        gecerli = v.hazir_anahtarlar(azure, haber, 'tr', {}, None)
+        self.assertIn(eski, gecerli, 'Vlk ile çıkan video Azure sesine dönünce yeniden üretilmez')
+        self.assertEqual(gecerli[0], v.anahtar(haber, 'tr', {}, azure.ayar(), None))
 
     def test_depodaki_klon_ayari_gecerli(self):
         if not v.AYARLAR.exists():

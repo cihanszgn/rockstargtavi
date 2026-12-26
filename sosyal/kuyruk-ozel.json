@@ -1,5 +1,9 @@
 {
  "surum": 1,
  "_aciklama": "Panelin sıra düzeltmeleri (iptal, erteleme, öncelik, metin). Elle değiştirme; panel yazar, sosyal_kuyruk.py okur.",
- "ogeler": {}
+ "ogeler": {
+  "hollow-knight-silksong-steelslayer-ucretsiz-genisleme-2026-12-23": {
+   "iptal": true
+  }
+ }
 }

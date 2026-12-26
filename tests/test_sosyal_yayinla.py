@@ -363,6 +363,92 @@ class PlatformEngeli(Temel):
         self.assertEqual((g2, hata2), (1, []))
         self.assertEqual(set(self.kayitlar()), {"oyun-yama-1|tr|instagram|reel"})
 
+    def reel_ayari(self, baslangic=None):
+        a = ayar(instagram=True, instagram_reel=True)
+        a.update(instagram_tek_gonderi=True, instagram_haber_yalniz_reel=True, video={"hype_esigi": 3})
+        if baslangic:
+            a["video"]["gemini"] = {"diller": ["tr"], "baslangic": baslangic.isoformat()}
+        return a
+
+    @staticmethod
+    def eklenen(zaman, oid="oyun-yama-1", hype=5):
+        h = haber(oid)
+        h["otomasyon"].update(hype=hype, eklenme=zaman.isoformat())
+        return h
+
+    def test_yeni_haberin_videosu_24_saatte_gelmezse_gorseli_bir_kez_cikar(self):
+        """Cio, 2026-12-25: videosu gecikirse görsel kart; sonra gelen video ikinci gönderi olmaz."""
+        saat = sy.timedelta(hours=1)
+        a, h = self.reel_ayari(SIMDI - 2 * saat), self.eklenen(SIMDI - saat)
+        ag = SahteAg()
+        self.assertEqual(self.calistir(ag, a, veri=[h], simdi=SIMDI + 22.9 * saat)[:2], (0, []))
+        self.assertEqual((ag.cagrilar, self.kayitlar()), ([], {}))
+        self.assertEqual(self.calistir(SahteAg(), a, veri=[h], simdi=SIMDI + 23.1 * saat)[:2], (1, []))
+        self.assertEqual(set(self.kayitlar()), {"oyun-yama-1|tr|instagram|gorsel"})
+        self.manifest_yaz()
+        ag = SahteAg()
+        self.assertEqual(self.calistir(ag, a, veri=[h], simdi=SIMDI + 26 * saat)[:2], (0, []))
+        self.assertEqual((ag.cagrilar, set(self.kayitlar())), ([], {"oyun-yama-1|tr|instagram|gorsel"}))
+
+    def test_videosu_hazir_yeni_haber_24_saatten_sonra_da_reels_bekler(self):
+        saat = sy.timedelta(hours=1)
+        a, h = self.reel_ayari(SIMDI - 2 * saat), self.eklenen(SIMDI - saat)
+        self.manifest_yaz()
+        a["tercih_saat"] = {"instagram_reel": [19, 20]}  # pencere kapalı: Reels bu turda çıkamaz
+        ag = SahteAg()
+        self.assertEqual(self.calistir(ag, a, veri=[h], simdi=SIMDI + 24 * saat)[:2], (0, []))
+        self.assertEqual(ag.cagrilar, [])
+
+    def test_baslangictan_once_eklenen_videosuz_haber_instagrama_hic_cikmaz(self):
+        saat = sy.timedelta(hours=1)
+        a = self.reel_ayari(SIMDI)
+        for ad, ek in (("sırada", {}), ("aynı oyunun videosu yeni çıktı", {"ayni_oyun_ara_saat": 72})):
+            with self.subTest(ad):
+                eski = self.eklenen(SIMDI - saat)
+                veri, kayitlar = [eski], {}
+                if ek:
+                    es = self.eklenen(SIMDI - saat, "oyun-baska-2")
+                    veri.append(es)
+                    kayitlar = {"oyun-baska-2|tr|instagram|reel": {
+                        "id": "oyun-baska-2", "dil": "tr", "platform": "instagram", "bicim": "reel", "durum": "tamam",
+                        "zaman": (SIMDI + 20 * saat).isoformat()}}
+                self.kayit.write_text(json.dumps(kayitlar), encoding="utf-8")
+                ag = SahteAg()
+                self.assertEqual(self.calistir(ag, {**a, **ek}, veri=veri, simdi=SIMDI + 30 * saat)[:2], (0, []))
+                self.assertEqual((ag.cagrilar, self.kayitlar()), ([], kayitlar))
+
+    def test_elle_girilen_haber_gununun_sonundan_24_saat_bekler(self):
+        """Eklenme saati olmayan haber: başlangıçtan sonraki günün haberi yeni, aynı günün haberi eski sayılır."""
+        saat = sy.timedelta(hours=1)
+        h = haber()
+        h["tarih"] = "2026-11-16"  # gün sonu 16 Kasım 21:00 UTC, 24 saat sonrası 17 Kasım 21:00 UTC
+        a = self.reel_ayari(SIMDI)
+        for son, beklenen in ((56.9, 0), (57.1, 1)):
+            an = SIMDI + son * saat
+            sonuc = sy.calistir(a, [h], kayit_yolu=self.kayit, manifest_yolu=self.manifest, tum=SIRLAR, ag=SahteAg(),
+                                dry_run=False, bugun=an.date(), simdi=an, cikti=lambda *_: None)
+            self.assertEqual(sonuc[:2], (beklenen, []), son)
+
+    def test_dusuk_puanli_eski_haber_gorselini_almayi_surdurur(self):
+        a, h = self.reel_ayari(SIMDI), self.eklenen(SIMDI - sy.timedelta(hours=1), hype=2)
+        self.assertEqual(self.calistir(SahteAg(), a, veri=[h], simdi=SIMDI)[:2], (1, []))
+        self.assertEqual(set(self.kayitlar()), {"oyun-yama-1|tr|instagram|gorsel"})
+
+    def test_bekletilen_eski_haber_arsivden_de_cikmaz_oteki_arsiv_degismez(self):
+        gun = sy.timedelta(days=1)
+        a = self.reel_ayari(SIMDI)
+        bekletilen = self.eklenen(SIMDI - gun / 24, "bekletilen")
+        eskiler = [self.eklenen(SIMDI - 9 * gun, "eski-arsiv"), haber("puansiz-arsiv"), self.eklenen(SIMDI - gun / 24, "dusuk", hype=2)]
+        for x in eskiler[:2]:
+            x["tarih"] = (SIMDI - 9 * gun).date().isoformat()
+        cikan = set()
+        for x in (bekletilen, *eskiler):  # art arda iki arşiv çıkmadığı için her biri boş kayıtla ayrı denenir
+            self.kayit.write_text("{}", encoding="utf-8")
+            sy.calistir(a, [x], kayit_yolu=self.kayit, manifest_yolu=self.manifest, tum=SIRLAR, ag=SahteAg(), dry_run=False,
+                        bugun=BUGUN, simdi=SIMDI + 7 * gun, cikti=lambda *_: None, kuyruk=[{**x, "sosyal_tur": "arsiv"}])
+            cikan |= {k.split("|")[0] for k in self.kayitlar()}
+        self.assertEqual(cikan, {"eski-arsiv", "puansiz-arsiv", "dusuk"})
+
     def test_instagram_en_az_ara_saat_pes_pese_atmaz(self):
         self.manifest_yaz("h1")
         a = ayar(instagram=True, instagram_reel=True)

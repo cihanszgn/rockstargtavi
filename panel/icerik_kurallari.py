@@ -229,7 +229,7 @@ def baglam_dogrula(kok, dosya, yeni, eski):
         # Kod yalnız kurulumdan gelir; içerik deposundan Python çalıştırılmaz.
         araclar = Path(__file__).resolve().parents[1] / "tools"
         with _MODUL_KILIDI:
-            for ad in ("video_hf", "video_uret"):
+            for ad in ("video_hf", "video_gemini", "video_uret"):
                 if ad not in sys.modules:
                     spec = importlib.util.spec_from_file_location(ad, araclar / (ad + ".py"))
                     modul = importlib.util.module_from_spec(spec)

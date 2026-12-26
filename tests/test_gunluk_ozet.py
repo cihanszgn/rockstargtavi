@@ -146,3 +146,60 @@ def test_da5_ve_da8_katman_tavanlari_ve_engelli_bekliyor_vod_gorunur(tmp_path, m
     assert "voice" not in metin and "backfill" not in metin
     assert "Engelli bekleyen VOD (1): Eray (sıfırlanma: 2026-12-16 09:00)" in metin
 
+
+def _video_bekleyen_ozeti(tmp_path, haberler, videolar=None, *, senaryosuz=(), **video):
+    """`haberler`: (id, eklenme, hype[, tarih]). Senaryo dosyaları tmp_path'te; ağ denenirse test düşer."""
+    dizin = tmp_path / "video" / "senaryo"
+    dizin.mkdir(parents=True, exist_ok=True)
+    icerik = []
+    for kimlik, eklenme, hype, *tarih in haberler:
+        if kimlik not in senaryosuz:
+            (dizin / f"{kimlik}-tr.json").write_text("{}", encoding="utf-8")
+        icerik.append({"id": kimlik, "tarih": tarih[0] if tarih else eklenme[:10], "tur": "haber",
+                       "otomasyon": {"hype": hype} | ({"eklenme": eklenme} if eklenme else {})})
+    ayar = {**_temel_ayar(), "video": {"hype_esigi": 6, "gemini": {
+        "diller": ["tr"], "konusmaci": "tr-TR-Iapetus:gemini-3.8-flash-tts", "baslangic": "2026-03-25T13:30:00+03:00", **video}}}
+    with mock.patch("socket.socket.connect", side_effect=AssertionError("ağ yok")):
+        ozet = go.ozet_hesapla(
+            kok=tmp_path, simdi=datetime.datetime(2026, 3, 27, 21, 0, tzinfo=go.IST_TZ), veri_dizin=tmp_path, gonderilenler={},
+            klipler={"ogeler": {}}, videolar={"videolar": videolar or {}}, icerik={"haberler": icerik}, ayarlar=ayar, yayin_durum={})
+    return ozet, go.ozet_metni(ozet)
+
+
+def test_videosu_bekleyen_haber_ozette_gorunur(tmp_path):
+    """DA 2 (2026-12-25): sesi gelmeyen videolar sessizce birikmesin; yalnız başlangıçtan sonraki haberler sayılır."""
+    ozet, metin = _video_bekleyen_ozeti(tmp_path, [
+        ("eski", "2026-03-25T13:29:00+03:00", 9), ("en-eski-yeni", "2026-03-25T14:30:00+03:00", 9),
+        ("yeni", "2026-03-27T10:00:00+00:00", 6), ("videolu", "2026-03-26T10:00:00+03:00", 9),
+        ("bekletilen", "2026-03-26T10:00:00+03:00", 9), ("ilgisi-dusuk", "2026-03-26T10:00:00+03:00", 5),
+        ("senaryosuz", "2026-03-26T10:00:00+03:00", 9)],
+        {"videolu": {"tr": {"uretildi": "2026-03-26T12:00:00+03:00"}},
+         "bekletilen": {"tr": {"uretildi": "2026-03-26T12:00:00+03:00", "beklet": "ses hatalı"}}}, senaryosuz=("senaryosuz",))
+    assert ozet["videosu_bekleyen"] == {"adet": 3, "en_eski_saat": 54}
+    assert "\nVideosu bekleyen haber: 3, en eskisi 54 saat\n" in metin
+
+
+def test_elle_girilen_haberin_bekleme_suresi_gununun_sonundan_sayilir(tmp_path):
+    _, metin = _video_bekleyen_ozeti(tmp_path, [("elle", None, 9, "2026-03-26")])
+    assert "Videosu bekleyen haber: 1, en eskisi 21 saat" in metin
+    _, metin = _video_bekleyen_ozeti(tmp_path, [("elle", None, 9, "2026-03-27")])
+    assert "Videosu bekleyen haber: 1, en eskisi 0 saat" in metin
+
+
+def test_bekleyen_video_yoksa_ya_da_veri_eksikse_ozet_satirsiz_cikar(tmp_path):
+    for ad, haberler, video in (("hepsi eski", [("eski", "2026-03-25T10:00:00+03:00", 9)], {}), ("haber yok", [], {}),
+                                ("başlangıç yok", [("yeni", "2026-03-26T10:00:00+03:00", 9)], {"baslangic": None}),
+                                ("başlangıç bozuk", [("yeni", "2026-03-26T10:00:00+03:00", 9)], {"baslangic": "dün"})):
+        ozet, metin = _video_bekleyen_ozeti(tmp_path, haberler, **video)
+        assert "videosu_bekleyen" not in ozet and "Videosu bekleyen" not in metin, ad
+    for bozuk in ({}, {"video": None}, {"video": {"gemini": None}}, {"video": {"gemini": []}}):
+        ozet = go.ozet_hesapla(kok=tmp_path / "yok", simdi=datetime.datetime(2026, 3, 27, 21, 0, tzinfo=go.IST_TZ),
+                               veri_dizin=tmp_path, ayarlar={**_temel_ayar(), **bozuk}, yayin_durum={})
+        assert "Videosu bekleyen" not in go.ozet_metni(ozet)
+
+
+def test_bozuk_haber_kaydi_ozeti_dusurmez_ve_gorunur(tmp_path):
+    ayar = {**_temel_ayar(), "video": {"gemini": {"baslangic": "2026-03-25T13:30:00+03:00"}}}
+    ozet = go.ozet_hesapla(kok=tmp_path, simdi=datetime.datetime(2026, 3, 27, 21, 0, tzinfo=go.IST_TZ), veri_dizin=tmp_path,
+                           videolar={"videolar": {}}, icerik={"haberler": ["bozuk"]}, ayarlar=ayar, yayin_durum={})
+    assert "Videosu bekleyen haber: okunamadı (AttributeError" in go.ozet_metni(ozet)

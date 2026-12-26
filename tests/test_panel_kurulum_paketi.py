@@ -80,12 +80,37 @@ def test_fresh_and_upgraded_sparse_mirrors_run_offline_simulation(tmp_path, monk
         assert result.returncode in (0, 1) and 'ÖZET:' in result.stdout, result.stderr + result.stdout[-1000:]
 
 
+def test_video_uret_yerel_modulleriyle_birlikte_kurulur():
+    """Panel, senaryo denetimi için video_uret'i yükler: onun içe aktardığı her tools/ modülü de her kurulum yolunda olmalı."""
+    import ast
+    from panel.sunucu import release_kontrol as release
+    gerekli, sira = [], ['video_uret']
+    while sira:
+        ad = sira.pop()
+        if ad in gerekli:
+            continue
+        gerekli.append(ad)
+        # yalnız yüklenirken çalışan içe aktarmalar; işlev içindekiler (sosyal_kuyruk) panelde çağrılmaz
+        for d in ast.parse((ROOT / 'tools' / f'{ad}.py').read_text(encoding='utf-8')).body:
+            if isinstance(d, ast.Import):
+                sira += [n.name for n in d.names if (ROOT / 'tools' / f'{n.name}.py').exists()]
+    assert 'video_hf' in gerekli
+    yukleyici = re.search(r'for ad in \(([^)]*"video_uret")\)', (ROOT / 'panel/icerik_kurallari.py').read_text(encoding='utf-8'))[1]
+    for ad in gerekli:
+        yol = f'tools/{ad}.py'
+        assert yol in release.ARCHIVE_PATHS and yol in release.RUNTIME, yol
+        assert yol in (ROOT / 'panel/sunucu/Dockerfile').read_text(encoding='utf-8'), yol
+        assert f'!{yol}' in (ROOT / 'panel/sunucu/.dockerignore').read_text(encoding='utf-8'), yol
+        assert f'{ad}.py' in (ROOT / 'panel/sunucu/yazici_kur.sh').read_text(encoding='utf-8'), yol
+        assert f'"{ad}"' in yukleyici, f'panel yükleyicisi {ad} yüklemiyor'
+
+
 def test_documented_archive_contains_installer_inputs_without_untracked_secrets(tmp_path):
     import tarfile
     from panel.sunucu import release_kontrol as release
     project = tmp_path / 'project'
     project.mkdir()
-    names = ['panel/sunucu/Dockerfile', 'panel/sunucu/docker-compose.yml', 'panel/sunucu/.dockerignore', 'panel/sunucu/yazici_kur.sh', 'tools/video_uret.py', 'tools/video_hf.py', 'video/src/olcu/duzen.json', 'video/src/olcu/genislik.json']
+    names = ['panel/sunucu/Dockerfile', 'panel/sunucu/docker-compose.yml', 'panel/sunucu/.dockerignore', 'panel/sunucu/yazici_kur.sh', 'tools/video_uret.py', 'tools/video_hf.py', 'tools/video_gemini.py', 'video/src/olcu/duzen.json', 'video/src/olcu/genislik.json']
     for name in names:
         path = project / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -129,7 +154,7 @@ def test_worktree_simulation_imports_sources_in_fresh_package(tmp_path):
     source.mkdir()
     # Source code/assets only: never copy runtime records, settings or credentials.
     for name in tracked:
-        if name.startswith('panel/') or name in required or name in ('tools/video_uret.py', 'tools/video_hf.py'):
+        if name.startswith('panel/') or name in required or name in ('tools/video_uret.py', 'tools/video_hf.py', 'tools/video_gemini.py'):
             target = source / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, target)

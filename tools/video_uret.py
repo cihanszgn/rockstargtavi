@@ -31,6 +31,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import video_gemini
 import video_hf
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,8 +74,9 @@ KAPAK_VURGU, KAPAK_VURGU_ARA = 0.16, 0.07
 KAPAK_KAMERA, KAPAK_PAY = 0.6, 0.1
 HIZ = "+0%"
 DURAK_DB, DURAK_SN = -40, 0.15  # konuşma arası sayılan sessizlik: bu düzeyin altında, en az bu kadar süren
-SES_PAKETLERI = {"edge": "edge-tts==7.3.1", "azure": "azure-cognitiveservices-speech==1.53.1"}
-WHISPER_PAKETI = "faster-whisper==1.2.1"   # klon sesin kelime zamanları için yerel tanıma (Azure'suz)
+WHISPER_PAKETI = "faster-whisper==1.2.1"   # klon ve Gemini sesinin kelime zamanları için yerel tanıma (Azure'suz)
+SES_PAKETLERI = {"edge": "edge-tts==7.3.1", "azure": "azure-cognitiveservices-speech==1.53.1",
+                 "gemini": WHISPER_PAKETI}  # Gemini'nin sesi paketsiz gelir, yalnız kelime zamanı ölçülür
 VARSAYILAN_KONUSMACI = {"tr": "tr-TR-AhmetNeural", "en": "en-US-AndrewNeural",
                         "fr": "fr-FR-HenriNeural", "es": "es-ES-AlvaroNeural", "de": "de-DE-ChristophNeural",
                         "nl": "nl-NL-MaartenNeural", "zh": "zh-CN-YunxiNeural"}
@@ -222,8 +224,12 @@ class UretimHatasi(RuntimeError):
     pass
 
 
-class KlonErtelendi(UretimHatasi):
-    """Klon ses (Vlk) bu çalışmada gelmedi ve yedek ses kapalı: video atlanır, sonraki çalışmada yeniden denenir."""
+class SesErtelendi(UretimHatasi):
+    """Seçili ses bu çalışmada alınamadı, başka sese de düşülmez: video atlanır, sonraki çalışmada yeniden denenir."""
+
+
+class KlonErtelendi(SesErtelendi):
+    """Klon ses (Vlk) bu çalışmada gelmedi ve yedek ses kapalı."""
 
 
 # ---------------------------------------------------------------- yardımcılar
@@ -1346,6 +1352,13 @@ def _soz_norm(metin: str, dil: str | None) -> str:
     return _norm(sayilari_oku(metin, dil))
 
 
+def okuma_kusuru(okunan: str, duyulan: str, dil: str | None) -> str:
+    """Sesin söylediği (Whisper dökümü) okunması istenen metinle aynı mı ("" = evet): önce harfler, sonra sayı ve anlam."""
+    iki_taraf = [video_gemini.kapi_yazimi(x, dil) for x in (okunan, duyulan)]
+    return (video_gemini.metin_kusuru(*(_soz_norm(x, dil) for x in iki_taraf))
+            or video_gemini.anlam_kusuru(*(sayilari_oku(x, dil) for x in iki_taraf)))
+
+
 def hizala(sozlu_birimler: list[str], sinirlar: list[dict], dil: str | None = None) -> list[tuple[float, float] | None]:
     """Sözlü birimleri seslendirme kelime sınırlarına harf düzeyinde eşler.
     Bir sınır birden çok birimi kapsıyorsa (ör. "1 Aralık'ta") süresi harf payına göre bölünür. Sınırlar seslendiricinin
@@ -1696,6 +1709,15 @@ def manifest_yaz(m: dict, yol: Path | None = None) -> None:
     json_yaz(yol or MANIFEST, m, sirali=True)  # tools/video_site.py ile aynı biçim
 
 
+def _zaman(metin) -> datetime | None:
+    """Saat dilimli ISO zamanı; bozuk ya da saat dilimsiz değer None."""
+    try:
+        an = datetime.fromisoformat(metin)
+    except (TypeError, ValueError):
+        return None
+    return an if an.tzinfo else None
+
+
 def video_ayari(yol: Path | None = None) -> dict:
     yol = yol or AYARLAR
     ayar = (json_oku(yol) if Path(yol).exists() else {}).get("video") or {}
@@ -1711,12 +1733,27 @@ def video_ayari(yol: Path | None = None) -> dict:
                 # zaman: kelime zamanlarını ölçen tanıma ("whisper" yerel ve anahtarsız, "azure" eski yol).
                 # azure_yedek: klon gelmezse Azure sesine düşülsün mü (false: video atlanır, sonra yeniden denenir).
                 "zaman": "whisper" if klon.get("zaman") == "whisper" else "azure",
-                "azure_yedek": klon.get("azure_yedek", True) is not False}
+                "azure_yedek": klon.get("azure_yedek", True) is not False,
+                # etkin: video.gemini varken Vlk'ya dönmenin tek yolu (varsayılan kapalı, bkz. seslendirici).
+                "etkin": klon.get("etkin", False)}
+        if type(klon["etkin"]) is not bool:
+            raise UretimHatasi("video.klon.etkin yalnız true ya da false olabilir")
     else:  # klon ayarı yok ya da eksik: bütün diller eskisi gibi Azure sesiyle okunur
         klon = None
+    gemini = ayar.get("gemini")
+    if gemini is not None:  # bozuk ayar sessizce başka sese düşmez, üretim açık hatayla durur
+        diller, ses = (gemini.get("diller"), str(gemini.get("konusmaci"))) if isinstance(gemini, dict) else (None, "")
+        if (not isinstance(diller, list) or not video_gemini.KONUSMACI.match(ses)
+                or any(d != ses.split("-")[0] for d in diller)):
+            raise UretimHatasi('video.gemini ayarı bozuk: "diller" listesi ve o dilin "tr-TR-<ses>:gemini-<model>" '
+                               'biçiminde "konusmaci" adı gerekli')
+        baslangic = gemini.get("baslangic")
+        if baslangic is not None and (baslangic := _zaman(baslangic)) is None:
+            raise UretimHatasi('video.gemini.baslangic bozuk: saat dilimli tarih gerekli (2026-12-25T14:00:00+03:00)')
+        gemini = {"diller": diller, "konusmaci": ses} | ({"baslangic": baslangic} if baslangic else {})
     return {"ses": ayar.get("ses") or "azure", "konusmaci": konusmaci,
             "yukleme_hedefi": ayar.get("yukleme_hedefi") or "", "gunluk_en_fazla": int(ayar.get("gunluk_en_fazla", 2)),
-            "hype_esigi": int(ayar.get("hype_esigi", 7)), "klon": klon}
+            "hype_esigi": int(ayar.get("hype_esigi", 7)), "klon": klon, "gemini": gemini}
 
 
 def hype_yeterli(haber: dict, esik: int) -> bool:
@@ -1754,6 +1791,18 @@ class Seslendirici:
         """Bu seslendiricinin yerini aldığı ses ayarları: onlarla üretilmiş video da hazır sayılır."""
         return []
 
+    def onbellek_kimligi(self, metin: str) -> list:
+        """Bitmiş sesin yeniden kullanılacağı koşul (GECICI/ses); video anahtarından ayrıdır."""
+        return [metin, self.ayar()]
+
+    def _whisper_tani(self, ses: Path, klasor: Path) -> list[dict]:
+        """Kelime zamanları videoya giren mp3'ün kendisinden, yerel ve anahtarsız tanımayla ölçülür."""
+        wav, girdi, olay = klasor / "tani.wav", klasor / "tani-girdi.json", klasor / "tani-olaylar.json"
+        ffmpeg("-i", str(ses), "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", str(wav))
+        json_yaz(girdi, {"dil": self.konusmaci[:5]})
+        self._yardimci("whisper", girdi, wav, olay, "konuşma tanıma", wav, paket=WHISPER_PAKETI)
+        return tanima_sonlarini_kirp(olaylari_kelimeye(json_oku(olay)), sessizlikler(ses))
+
     def on_kosul(self) -> None:
         pass
 
@@ -1788,8 +1837,24 @@ def _mai_istek_hatasi(mesaj: str) -> bool:
     return "bad mai request" in m or "invalid_request" in m or "error code: 1007" in m
 
 
+# Bugüne kadar yayınlanan videoların sesleri. Ses değişince hepsi hazır sayılır: eski video yeniden üretilip yeniden
+# paylaşılmaz. Yeni klon sürümü ya da Gemini sesi buraya eklenir, eskisi silinmez (test ayarla karşılaştırır).
+KLON_SURUMLERI = ("vlk-harman-1",)
+GEMINI_SESLERI = ("tr-TR-Iapetus:gemini-3.8-flash-tts",)
+
+
+def yayin_sesleri(azure_konusmaci: str, dil: str) -> list[dict]:
+    """Bu haberin videosu şimdiye dek hangi ses ayarlarıyla çıkmış olabilir."""
+    azure = AzureSes(azure_konusmaci, dil).ayar()
+    return [azure, *({**azure, "klon": k} for k in KLON_SURUMLERI),
+            *(GeminiSes(g, dil, azure_konusmaci).ayar() for g in GEMINI_SESLERI if g.split("-")[0] == dil)]
+
+
 class AzureSes(Seslendirici):
     ad = "azure"
+
+    def eski_ayarlar(self) -> list[dict]:
+        return [a for a in yayin_sesleri(self.konusmaci, self.dil) if a != self.ayar()]
 
     def on_kosul(self) -> None:
         eksik = [k for k in ("AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION") if not os.environ.get(k)]
@@ -1969,10 +2034,6 @@ class KlonSes(AzureSes):
     def ayar(self) -> dict:
         return {**super().ayar(), "klon": self.klon["surum"]}
 
-    def eski_ayarlar(self) -> list[dict]:
-        """Klon açılmadan önce Azure sesiyle üretilmiş video hazır sayılır (bütün arşiv yeniden üretilmesin)."""
-        return [AzureSes.ayar(self)]
-
     def on_kosul(self) -> None:
         """Azure anahtarı yalnız Azure'a gerçekten gidilecekse gerekir (Azure tanıma ya da Azure yedek sesi)."""
         if self.klon.get("zaman", "azure") == "azure" or self.klon.get("azure_yedek", True):
@@ -1981,11 +2042,7 @@ class KlonSes(AzureSes):
     def _tani(self, ses: Path, klasor: Path, konusmaci: str) -> list[dict]:
         if self.klon.get("zaman", "azure") != "whisper":
             return super()._tani(ses, klasor, konusmaci)
-        wav, girdi, olay = klasor / "tani.wav", klasor / "tani-girdi.json", klasor / "tani-olaylar.json"
-        ffmpeg("-i", str(ses), "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", str(wav))
-        json_yaz(girdi, {"dil": konusmaci[:5]})
-        self._yardimci("whisper", girdi, wav, olay, "konuşma tanıma", wav, paket=WHISPER_PAKETI)
-        return tanima_sonlarini_kirp(olaylari_kelimeye(json_oku(olay)), sessizlikler(ses))
+        return self._whisper_tani(ses, klasor)
 
     def _kuyruk(self) -> str:
         kuyruk = (os.environ.get("VIDEO_KLON_KUYRUK") or self.klon["kuyruk"]).rstrip("/")
@@ -2067,6 +2124,156 @@ class KlonSes(AzureSes):
         return super().seslendir(metin, klasor)
 
 
+_simdi = lambda: datetime.now(TZ)  # noqa: E731 (testte saat verilir)
+
+
+class GeminiSes(Seslendirici):
+    """Google Gemini sesi (video.gemini). Kusursuz ses yoksa video bekler; başka sese düşülmez (Cio, 2026-12-24).
+    Ücretsiz günlük sınır küçük olabilir: gelen ham ses denetimden önce saklanır (GECICI/gemini-ham), aynı metin için
+    yeniden istek yalnız ses kusurluysa atılır."""
+    ad = "gemini"
+    GUNLUK_SES, TOPLAM_SES = 2, 6           # metin başına gelen ses
+    GUNLUK_ISTEK = 4                        # metin başına istek; yanıtsız kalan ve reddedilen de sayılır
+    DENEME = {"gecici": 2, "dakika": 3}     # tek ses için art arda istek
+    EN_UZUN_BEKLEME = 90
+    SAKLAMA_GUN = 10
+
+    def __init__(self, konusmaci: str, dil: str, azure_konusmaci: str):
+        super().__init__(konusmaci, dil)
+        self.azure_konusmaci = azure_konusmaci
+
+    def ayar(self) -> dict:
+        return {"saglayici": self.ad, "konusmaci": self.konusmaci}
+
+    def eski_ayarlar(self) -> list[dict]:
+        return [a for a in yayin_sesleri(self.azure_konusmaci, self.dil) if a != self.ayar()]
+
+    def _istek(self, metin: str) -> dict:
+        return video_gemini.govde(video_gemini.ses_metni(metin), self.konusmaci)
+
+    def onbellek_kimligi(self, metin: str) -> list:
+        return [metin, self.ayar(), video_gemini.kimlik(self._istek(metin))]
+
+    def _iste(self, istek: dict, harca) -> bytes:
+        """harca(): isteği atılmadan önce sayar, günlük pay bittiyse SesErtelendi verir."""
+        anahtar_ = (os.environ.get("GEMINI_API_KEY") or "").strip()
+        if not anahtar_:
+            raise UretimHatasi("Gemini sesi için GEMINI_API_KEY ortam değişkeni yok")
+        kapali = GECICI / "gemini-kapali"
+        if kapali.exists() and time.time() - kapali.stat().st_mtime < KLON_KAPALI_SN:
+            raise SesErtelendi(f"Gemini bu çalışmada kapalı: {kapali.read_text(encoding='utf-8')}")
+        sayac: dict[str, int] = {}
+        while True:
+            harca()
+            try:
+                return video_gemini.iste(istek, anahtar_)
+            except video_gemini.GeminiHatasi as e:
+                if e.tur == "kalici":
+                    raise UretimHatasi(f"Gemini isteği reddetti: {e}") from None
+                sayac[e.tur] = sayac.get(e.tur, 0) + 1
+                bekle = 20.0 if e.tur == "gecici" else (60.0 if e.bekle is None else e.bekle) + 1
+                if sayac[e.tur] < self.DENEME.get(e.tur, 0) and bekle <= self.EN_UZUN_BEKLEME:
+                    print(f"uyarı: Gemini yanıt vermedi, {bekle:.0f} sn sonra yeniden: {e}", file=sys.stderr)
+                    _uyu(bekle)
+                    continue
+                # Kota, kredi ya da süren arıza: aynı çalışmanın sonraki videoları boşuna istek atmasın.
+                GECICI.mkdir(parents=True, exist_ok=True)
+                kapali.write_text(str(e), encoding="utf-8")
+                raise SesErtelendi(f"Gemini sesi alınamadı, video sonraki çalışmaya kaldı: {e}") from None
+
+    def seslendir(self, metin: str, klasor: Path) -> tuple[Path, list[dict]]:
+        istek = self._istek(metin)
+        depo = GECICI / "gemini-ham"
+        ham = depo / video_gemini.kimlik(istek)
+        ham.mkdir(parents=True, exist_ok=True)
+        durum_yolu = ham / "durum.json"
+        # sesler: [{"ad", "gun", "kusur"}]; kusur None = henüz denetlenmedi, "" = geçti
+        sesler, istekler = self._durum_oku(durum_yolu)  # istekler: {kota günü: istek sayısı}
+
+        def yaz() -> None:
+            json_yaz(durum_yolu, {"sesler": sesler, "istekler": istekler})
+
+        def harca() -> None:
+            # Google'ın günlük sınırı Pasifik gece yarısı yenilenir; sayaç da o günle döner.
+            gun = _simdi().astimezone(timezone(timedelta(hours=-8))).date().isoformat()
+            if istekler.get(gun, 0) >= self.GUNLUK_ISTEK:
+                raise SesErtelendi(f"bugün bu metin için {self.GUNLUK_ISTEK} Gemini isteği atıldı, video yarına kaldı")
+            istekler[gun] = istekler.get(gun, 0) + 1
+            yaz()
+
+        yaz()  # tarih tazelenir: beklenen metnin sesi temizlenmez
+        self._eskileri_sil(depo)
+        klasor.mkdir(parents=True, exist_ok=True)
+        while True:
+            for kayit in sesler:
+                if kayit["kusur"] or not (ham / kayit["ad"]).exists():
+                    continue
+                kayit["kusur"], ses, kelimeler = self._denetle(metin, (ham / kayit["ad"]).read_bytes(), klasor)
+                yaz()
+                if not kayit["kusur"]:
+                    return ses, kelimeler
+                print(f"uyarı: Gemini sesi elendi ({kayit['ad']}): {kayit['kusur']}", file=sys.stderr)
+            bugun = _simdi().date().isoformat()
+            son = sesler[-1]["kusur"] if sesler else ""
+            if len(sesler) >= self.TOPLAM_SES:
+                print(f"uyarı: bu metin {len(sesler)} kez kusurlu okundu, yeni istek atılmıyor; elle bakılmalı: "
+                      f"{metin[:60]!r}", file=sys.stderr)
+            if len(sesler) >= self.TOPLAM_SES or sum(k["gun"] == bugun for k in sesler) >= self.GUNLUK_SES:
+                raise SesErtelendi(f"Gemini sesi kalite kapısından geçmedi, video bekliyor: {son}")
+            ses_ham = self._iste(istek, harca)
+            ad = f"ses-{len(sesler) + 1}.wav"
+            (ham / ad).write_bytes(ses_ham)
+            sesler.append({"ad": ad, "gun": bugun, "kusur": None})
+            yaz()
+
+    @staticmethod
+    def _durum_oku(yol: Path) -> tuple[list[dict], dict[str, int]]:
+        """Dosya yoksa, okunamıyorsa ya da biçimi bozuksa henüz ses yok sayılır: önbellek videoyu çökertmez."""
+        try:
+            durum = json_oku(yol)
+        except (OSError, ValueError):
+            return [], {}
+        durum = durum if isinstance(durum, dict) else {}
+        sesler, istekler = durum.get("sesler"), durum.get("istekler")
+        if not isinstance(sesler, list) or not all(
+                isinstance(k, dict) and isinstance(k.get("ad"), str) and isinstance(k.get("gun"), str)
+                and isinstance(k.get("kusur", 0), str | None) for k in sesler):
+            sesler = []
+        if not isinstance(istekler, dict) or not all(isinstance(n, int) for n in istekler.values()):
+            istekler = {}
+        return sesler, istekler
+
+    def _denetle(self, metin: str, ham: bytes, klasor: Path) -> tuple[str, Path, list[dict]]:
+        """(kusur, videoya girecek mp3, kelime zamanları). Kusurluysa mp3 silinir."""
+        okunan = video_gemini.ses_metni(metin)
+        ses, wav = klasor / "ses.mp3", klasor / "ham.wav"
+        if kusur := video_gemini.ses_kusuru(ham, tahmini_sure(okunan, self.dil)):
+            return kusur, ses, []
+        wav.write_bytes(ham)
+        lufs, tepe = ses_duzeyi(wav)
+        ffmpeg("-i", str(wav), "-af", video_gemini.teslim_suzgeci(lufs, tepe, video_gemini.sure(ham)),
+               "-c:a", "libmp3lame", "-b:a", "128k", str(ses))
+        kelimeler = self._whisper_tani(ses, klasor)
+        kusur = okuma_kusuru(okunan, " ".join(w["k"] for w in kelimeler), self.dil)
+        if kusur:
+            ses.unlink(missing_ok=True)
+        return kusur, ses, kelimeler
+
+    def _eskileri_sil(self, depo: Path) -> None:
+        sinir = time.time() - self.SAKLAMA_GUN * 86400
+        for d in depo.iterdir():
+            durum = d / "durum.json"
+            if durum.exists() and durum.stat().st_mtime < sinir:
+                shutil.rmtree(d, ignore_errors=True)
+
+
+class BekleyenSes(GeminiSes):
+    """Dil video.gemini.diller listesinde yok ya da video.gemini hiç yok: dil sessizce başka sese geçmez, videosu bekler (Cio, 2026-12-24).
+    Ses ayarı Gemini'ninkiyle aynıdır, hazır videolar hazır sayılmayı sürdürür."""
+    def seslendir(self, metin: str, klasor: Path) -> tuple[Path, list[dict]]:
+        raise SesErtelendi("Türkçe ses kapalı (video.gemini yok ya da diller listesi boş, video.klon.etkin kapalı), video bekliyor")
+
+
 def tanima_sonlarini_kirp(kelimeler: list[dict], duraklar: list[tuple[float, float]]) -> list[dict]:
     """Konuşma tanıma kelime başlarını sesle ölçer (durak sonrası başlar konuşmanın başlangıcına ~16 ms yakın), ama
     durak önündeki kelimenin süresini durağın ~150 ms içine uzatır (ölçüm 2026-11-16). O bitiş durak başına çekilir.
@@ -2096,7 +2303,7 @@ def konusmaci_listesi(konusmaci: "str | list | dict", dil: str) -> list[str]:
 
 
 def seslendirici(ad: str, konusmaci: "str | list | dict", dil: str, haber_id: str = "",
-                 klon: dict | None = None) -> Seslendirici:
+                 klon: dict | None = None, gemini: dict | None = None) -> Seslendirici:
     """`konusmaci` dil → 3 sesli liste haritası (sosyal/ayarlar.json video.konusmaci), liste ya da tek ses adıdır.
     Hangisinin okuyacağı haber kimliğinden türeyen sabit sayıyla seçilir (aynı haber her çalışmada aynı sesi alır).
     Edge'de MAI sesi ("Ad:MAI-...") yoktur: yerel önizlemede (--ses edge) listedeki Neural seslerden biri seçilir."""
@@ -2105,9 +2312,31 @@ def seslendirici(ad: str, konusmaci: "str | list | dict", dil: str, haber_id: st
     secilen = video_hf.ses_sec(konusmaci_listesi(konusmaci, dil), haber_id, edge=ad == "edge")
     if ad == "edge" and ":" in secilen:
         secilen = VARSAYILAN_KONUSMACI.get(dil, "")
-    if ad == "azure" and klon and dil in klon["diller"]:
+    if ad == "azure" and klon and klon.get("etkin") and dil in klon["diller"]:
         return KlonSes(secilen, dil, klon)
+    if ad == "azure" and (gemini or klon):  # Gemini'nin dilini, ayarı eksik ya da kapalıyken de başka ses okumaz
+        ses = gemini["konusmaci"] if gemini else GEMINI_SESLERI[-1]
+        if dil == ses.split("-")[0]:
+            return (GeminiSes if gemini and dil in gemini["diller"] else BekleyenSes)(ses, dil, secilen)
     return SESLENDIRICILER[ad](secilen, dil)
+
+
+def ayarli_seslendirici(ayar: dict, dil: str, haber_id: str, ses: str | None = None) -> Seslendirici:
+    """Haberi okuyacak ses. Gemini sesinin dilinde (Türkçe): video.klon.etkin açıksa Vlk, değilse Gemini; dil
+    video.gemini.diller listesinde yoksa ya da video.gemini hiç yoksa video bekler. Diğer dillerde video.klon açıksa ve
+    o dili okuyorsa Vlk, yoksa video.ses."""
+    klon = ayar.get("klon") or {"diller": [], "etkin": False}
+    return seslendirici(ses or ayar["ses"], ayar["konusmaci"], dil, haber_id, klon, ayar.get("gemini"))
+
+
+def ses_yollari(ayar: dict, diller: list[str]) -> list[str]:
+    """Bu dillerin videoları hangi hizmetlere gider (iş koşucusu hangi anahtarın gerektiğini buradan öğrenir)."""
+    yollar = set()
+    for dil in diller:
+        sesci = ayarli_seslendirici(ayar, dil, "")
+        vlk = isinstance(sesci, KlonSes) and sesci.klon["zaman"] == "whisper" and not sesci.klon["azure_yedek"]
+        yollar.add("vlk" if vlk else "bekliyor" if isinstance(sesci, BekleyenSes) else sesci.ad)
+    return sorted(yollar)
 
 
 def hazir_anahtarlar(sesci: Seslendirici, haber: dict, dil: str, senaryo: dict, ek) -> list[str]:
@@ -2141,6 +2370,17 @@ def sessizlikler(yol: Path) -> list[tuple[float, float]]:
         else:
             duraklar.append((max(0.0, b), e))
     return duraklar
+
+
+def ses_duzeyi(yol: Path) -> tuple[float, float]:
+    """(ortalama ses düzeyi LUFS, tepe dB)."""
+    r = _kos([*_arac("ffmpeg"), "-hide_banner", "-nostats", "-i", str(yol), "-af", "ebur128=peak=true", "-f", "null",
+              "-"], cwd=VIDEO, timeout=300)
+    ozet = r.stderr[r.stderr.rfind("Summary:"):]
+    lufs, tepe = re.search(r"I:\s+(-?[\d.]+) LUFS", ozet), re.search(r"Peak:\s+(-?[\d.]+) dBFS", ozet)
+    if not lufs or not tepe:
+        raise UretimHatasi("ses düzeyi ölçülemedi")
+    return float(lufs[1]), float(tepe[1])
 
 
 def sesle_hizala(kelimeler: list[dict], duraklar: list[tuple[float, float]]) -> list[dict]:
@@ -2321,7 +2561,7 @@ def uret(haber_id: str, dil: str, ses: str | None = None, yukle: bool = False, z
     hazir = senaryo_hazirla(senaryo, haber, dil)
     for u in hazir["uyarilar"]:
         cikti(f"uyarı: {u}")
-    sesci = seslendirici(ses or ayar["ses"], ayar["konusmaci"], dil, haber_id, ayar.get("klon"))
+    sesci = ayarli_seslendirici(ayar, dil, haber_id, ses)
     try:
         girdi = video_hf.tema_girdisi(haber, senaryo, icerik, tema_paketi) if motor == "hyperframes" else None
     except video_hf.TemaHatasi as e:
@@ -2337,7 +2577,7 @@ def uret(haber_id: str, dil: str, ses: str | None = None, yukle: bool = False, z
                             if mevcut.get(a)], ayar["yukleme_hedefi"], cikti)
         return mevcut
     bas_zaman = time.monotonic()
-    ses_anahtari = hashlib.sha256(json.dumps([hazir["tts"], sesci.ayar()], ensure_ascii=False).encode()).hexdigest()[:12]
+    ses_anahtari = hashlib.sha256(json.dumps(sesci.onbellek_kimligi(hazir["tts"]), ensure_ascii=False).encode()).hexdigest()[:12]
     ses_klasoru = GECICI / "ses" / ses_anahtari
     if (ses_klasoru / "ses.mp3").exists() and (ses_klasoru / "kelimeler.json").exists():
         ses_yolu, sinirlar = ses_klasoru / "ses.mp3", json_oku(ses_klasoru / "kelimeler.json")
@@ -2452,6 +2692,21 @@ def bugun_uretilen_dil(m: dict, dil: str, bugun: date) -> int:
                if d == dil and not g.get("beklet") and str(g.get("uretildi", ""))[:10] == bugun.isoformat())
 
 
+def video_sirasinda(h: dict, dil: str, ayarlar: dict, baslangic: datetime | None, bugun: date, *,
+                    arsiv: bool = False, senaryo_dizini: Path | None = None) -> bool:
+    """Habere bu dilde video yapılacak mı: yaşı uygun, senaryosu yazılmış, ilgi puanı yeterli, video başlangıcından
+    sonra eklenmiş. Üretim sırası (bekleyenler) ve günlük özet (gunluk_ozet.py) aynı kuralı kullanır."""
+    import sosyal_kuyruk as sk
+
+    try:
+        gun = (bugun - date.fromisoformat(h.get("tarih", ""))).days
+    except ValueError:
+        return False
+    return ((0 <= gun <= ayarlar.get("en_eski_gun", 3) or (arsiv and gun > 0 and sk.arsive_uygun(h)))
+            and ((senaryo_dizini or SENARYO) / f"{h['id']}-{dil}.json").exists()
+            and hype_yeterli(h, uretim_esigi(ayarlar)) and sk.baslangictan_sonra(h, baslangic))
+
+
 def bekleyenler(dil: str = "tr", gunluk: bool = False, bugun: date | None = None, cikti=print,
                 motor: str = "hyperframes", arsiv: bool = False, *, simdi: datetime | None = None) -> list[str]:
     """Son günlerin (sosyal/ayarlar.json en_eski_gun, varsayılan 3) geçerli senaryolu ama hazır videosu olmayan haberleri.
@@ -2478,18 +2733,12 @@ def bekleyenler(dil: str = "tr", gunluk: bool = False, bugun: date | None = None
             bekleyen_oyunlar.add(oyun)
 
     esik = uretim_esigi(ayarlar)
+    baslangic = (ayar.get("gemini") or {}).get("baslangic")  # her dilde ve hangi ses okursa okusun geçerli
     # GTA VI ilk sırada. Her grupta daha yüksek hype, eşitlikte daha yeni haber öne geçer.
     for h in sorted(icerik, key=lambda x: (sk.gta_mi(x), sk.video_hype(x, esik), x.get("tarih", ""), x["id"]), reverse=True):
         if len(sonuc) >= kalan:
             break
-        try:
-            gun = (bugun - date.fromisoformat(h.get("tarih", ""))).days
-        except ValueError:
-            continue
-        yas_uygun = 0 <= gun <= ayarlar.get("en_eski_gun", 3) or (arsiv and gun > 0 and sk.arsive_uygun(h))
-        if not yas_uygun or not (SENARYO / f"{h['id']}-{dil}.json").exists():
-            continue
-        if not hype_yeterli(h, esik):
+        if not video_sirasinda(h, dil, ayarlar, baslangic, bugun, arsiv=arsiv):
             continue
         try:
             senaryo = senaryo_oku(h["id"], dil)
@@ -2502,8 +2751,8 @@ def bekleyenler(dil: str = "tr", gunluk: bool = False, bugun: date | None = None
         except video_hf.TemaHatasi as e:
             print(f"geçersiz tema atlandı: {h['id']}-{dil}: {e}", file=sys.stderr)
             continue
-        gecerli = hazir_anahtarlar(seslendirici(ayar["ses"], ayar["konusmaci"], dil, h["id"], ayar.get("klon")), h, dil,
-                                   senaryo, video_hf.anahtar_eki(girdi) if girdi else None)
+        gecerli = hazir_anahtarlar(ayarli_seslendirici(ayar, dil, h["id"]), h, dil, senaryo,
+                                   video_hf.anahtar_eki(girdi) if girdi else None)
         if m["videolar"].get(h["id"], {}).get(dil, {}).get("anahtar") not in gecerli:
             if (oyun := oyunlar[h["id"]]) in bekleyen_oyunlar:
                 print(f"oyun aralığı dolmadı, atlandı: {h['id']}-{dil} ({h['oyun']})", file=sys.stderr)
@@ -2590,7 +2839,7 @@ def klon_iste(haber_id: str, dil: str, cikti=print, motor: str = "hyperframes") 
     """Videonun anlatımını klon ses kuyruğuna önceden bırakır (üretim sırası gelene kadar sunucu sesi hazırlasın).
     Klon o dilde kapalıysa ya da video zaten hazırsa hiçbir şey yapmaz."""
     ayar = video_ayari()
-    sesci = seslendirici(ayar["ses"], ayar["konusmaci"], dil, haber_id, ayar.get("klon"))
+    sesci = ayarli_seslendirici(ayar, dil, haber_id)
     if not isinstance(sesci, KlonSes):
         return None
     icerik = haberler()
@@ -2634,6 +2883,8 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--gunluk", action="store_true", help="video.gunluk_en_fazla sınırını uygula")
     b.add_argument("--arsiv", action="store_true", help="kalıcı türdeki eski haberlerin geçerli senaryolarını da listele")
     b.add_argument("--motor", choices=MOTORLAR, default="hyperframes")
+    sy = alt.add_parser("ses-yollari", help="dillerin videolarının gittiği ses hizmetleri (gemini, vlk, azure, edge, bekliyor)")
+    sy.add_argument("--diller", required=True, help="boşlukla ayrılmış diller")
     ki = alt.add_parser("klon-iste", help="anlatımı klon ses kuyruğuna önceden bırak (klon o dilde açıksa)")
     ki.add_argument("--id", required=True)
     ki.add_argument("--dil", default="tr")
@@ -2645,6 +2896,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if a.komut == "dogrula":
             return dogrula(a.id, a.dil)
+        if a.komut == "ses-yollari":
+            print(*ses_yollari(video_ayari(), a.diller.split()))
+            return 0
         if a.komut == "bekleyenler":
             bekleyenler(a.dil, a.gunluk, motor=a.motor, arsiv=a.arsiv)
             return 0
@@ -2661,7 +2915,7 @@ def main(argv: list[str] | None = None) -> int:
         for h in e.hatalar:
             print(f"hata: {h}", file=sys.stderr)
         return 1
-    except KlonErtelendi as e:
+    except SesErtelendi as e:
         print(f"uyarı: {e}", file=sys.stderr)
         return 3
     except UretimHatasi as e:

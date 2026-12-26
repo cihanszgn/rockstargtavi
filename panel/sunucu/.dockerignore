@@ -6,6 +6,7 @@ panel/sunucu
 tools/*
 !tools/video_uret.py
 !tools/video_hf.py
+!tools/video_gemini.py
 !video
 video/*
 !video/src

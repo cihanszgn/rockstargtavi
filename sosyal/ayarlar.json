@@ -141,7 +141,13 @@
   },
   "yukleme_hedefi": "medyayukle@medya.ctrl-agame.com:/var/www/medya/v/",
   "gunluk_en_fazla": 4,
+  "gemini": {
+   "diller": ["tr"],
+   "konusmaci": "tr-TR-Iapetus:gemini-3.8-flash-tts",
+   "baslangic": "2026-12-26T09:30:00+03:00"
+  },
   "klon": {
+   "etkin": false,
    "diller": ["tr"],
    "surum": "vlk-harman-1",
    "kuyruk": "medyayukle@medya.ctrl-agame.com:/srv/klon-kuyruk",

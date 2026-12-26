@@ -26,6 +26,8 @@ sys.path.insert(0, str(KOK / "tools"))
 
 import buyuk_model as bm  # noqa: E402
 import klip_sosyal as ks  # noqa: E402
+import sosyal_kuyruk as sk  # noqa: E402
+import video_uret as vu  # noqa: E402
 
 IST_TZ = datetime.timezone(datetime.timedelta(hours=3))
 VARSAYILAN_ALARM_SAAT = 18
@@ -62,6 +64,28 @@ def _sessiz_saat_icinde_mi(utc_saat: int, aralik: dict[str, Any] | None) -> bool
     if bas < son:
         return bas <= utc_saat < son
     return utc_saat >= bas or utc_saat < son
+
+
+def _videosu_bekleyen(haberler: Any, videolar: Any, ayar: dict[str, Any], kok: pathlib.Path,
+                      simdi: datetime.datetime) -> dict[str, Any] | None:
+    """Üretim sırasının kuralına (video_uret.video_sirasinda) uyan ama hazır Türkçe videosu olmayan yeni haberler.
+    Veri ya da başlangıç anı yoksa veya bekleyen yoksa None. Bozuk kayıt özeti düşürmez, satırda "okunamadı" yazar."""
+    video = ayar.get("video") if isinstance(ayar.get("video"), dict) else {}
+    gemini = video.get("gemini") if isinstance(video.get("gemini"), dict) else {}
+    baslangic = sk.zaman(gemini.get("baslangic"))
+    if baslangic is None or not isinstance(haberler, list) or not isinstance(videolar, dict):
+        return None
+    saatler: list[int] = []
+    try:
+        for h in haberler:
+            if not vu.video_sirasinda(h, "tr", ayar, baslangic, simdi.date(), arsiv=True, senaryo_dizini=kok / "video" / "senaryo"):
+                continue
+            kayit = (videolar.get(h["id"]) or {}).get("tr")
+            if not kayit or kayit.get("beklet"):  # bekletilen: hatalı çıktı, yeniden üretilecek
+                saatler.append(max(0, int((simdi - sk.eklenme_ani(h)).total_seconds() // 3600)))
+    except (AttributeError, KeyError, TypeError, ValueError) as e:
+        return {"hata": f"{type(e).__name__}: {e}"}
+    return {"adet": len(saatler), "en_eski_saat": max(saatler)} if saatler else None
 
 
 def ozet_hesapla(
@@ -332,6 +356,9 @@ def ozet_hesapla(
     }
     if buyuk_hat is not None:
         sonuc["buyuk_hat"] = buyuk_hat
+    videosu_bekleyen = _videosu_bekleyen(haberler, vid_m.get("videolar"), ayar, kok, now_ist)
+    if videosu_bekleyen:
+        sonuc["videosu_bekleyen"] = videosu_bekleyen
     return sonuc
 
 
@@ -382,6 +409,9 @@ def ozet_metni(ozet: dict[str, Any]) -> str:
         satirlar.append(
             f"{durum_isaret} {k['ad']}: {k['paylasilan']} paylaşıldı, {k['bekleyen']} bekliyor ({k['neden']})"
         )
+    if v := ozet.get("videosu_bekleyen"):
+        satirlar.append(f"Videosu bekleyen haber: okunamadı ({v['hata']})" if v.get("hata") else
+                        f"Videosu bekleyen haber: {v['adet']}, en eskisi {v['en_eski_saat']} saat")
     b = ozet["butce"]
     satirlar.append("")
     satirlar.append(f"Büyük model bütçe: Neon {b['neon']}/{b['neon_tavan']} · Astra {b['astra']}/{b['astra_tavan']}")

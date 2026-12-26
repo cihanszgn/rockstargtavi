@@ -77,6 +77,8 @@ UA = "rockstargtavi-sosyal/1.0"
 IG_ETIKET_SINIRI = 5  # Instagram Aralık 2025'ten beri gönderi/Reel başına en çok 5 hashtag kabul eder
 YT_ACIKLAMA_ETIKET = 3  # açıklamadaki ilk 3 hashtag başlığın üstünde görünür
 BICIMLER = ("gorsel", "reel", "short")
+VIDEO_BEKLEME = timedelta(hours=24)  # yeni haberin videosu bu sürede gelmezse Instagram'a görseli çıkar (Cio, 2026-12-25)
+ISTANBUL = timezone(timedelta(hours=3))
 ACIL_HYPE = 9  # son dakika eşiği: GTA VI ya da bu puan ve üstü tercih saat penceresine bakılmadan yayınlanır
 MAX_VIDEO_BAYT = 256 * 1024 * 1024
 # Derleme (16:9, ~11 dk) 300-420 MB görüldü; YouTube yüklemesi baytları bellekte tutar (Actions 7 GB RAM): tavan yalnız derlemede 512 MB.
@@ -1220,6 +1222,24 @@ def video_hakki(x: dict, ayar: dict, bicim: str | None = None) -> bool:
     return type(hype) is int and hype >= esik
 
 
+def videosuz_karar(x: dict, ayar: dict, simdi: datetime) -> str:
+    """Videosu hazır olmayan Reels'lik haber Instagram'da ne yapar (Cio, 2026-12-25)?
+    "çıkmaz": video başlangıcından (video.gemini.baslangic) önce eklendi, videosu hiç yapılmayacak; görseli de arşivi de
+    çıkmaz. Başlangıçta zaten paylaşım yaşını geçmiş haber bekletilenlerden değildir, arşivden eskisi gibi çıkar.
+    "görsel": yeni haberin videosu VIDEO_BEKLEME içinde gelmedi. "bekle": video hâlâ beklenir."""
+    baslangic = sk.zaman(((ayar.get("video") or {}).get("gemini") or {}).get("baslangic"))
+    try:
+        gun = date.fromisoformat(str(x.get("tarih", "")))
+    except ValueError:
+        return "bekle"
+    if baslangic is None:
+        return "bekle"
+    if not sk.baslangictan_sonra(x, baslangic):
+        yas = (baslangic.astimezone(ISTANBUL).date() - gun).days
+        return "çıkmaz" if yas <= ayar.get("en_eski_gun", 3) else "bekle"
+    return "görsel" if simdi - sk.eklenme_ani(x) >= VIDEO_BEKLEME else "bekle"
+
+
 def paylasim_linki(dil, x, platform) -> str:
     q = urllib.parse.urlencode({"utm_source": platform, "utm_medium": "social", "utm_campaign": "oyun-haberleri"})
     return sayfa_adresi(dil, x) + f"?{q}"
@@ -1563,10 +1583,15 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                         continue
                     if ig_tek and hesapta_konu_var_mi(kayit, hesap, 'instagram', x):
                         continue  # Aynı haber Instagram'da (görsel veya Reels) ikinci kez paylaşılmaz.
-                    if (ig_haber_reel and x.get('sosyal_tur', 'haber') == 'haber' and video_hakki(x, ayar, "reel")
-                            and not oyun_engelli(x, hesap, platform)):
-                        continue  # Video adayı haber statik görsel kart olarak atılmaz; videosu hazır olunca Reels çıkar.
-                        # Aynı oyun aralığına takılan haberin Reels'i çıkmayacağı için o haber görselini alır.
+                    if (ig_haber_reel and x.get('sosyal_tur', 'haber') in ('haber', 'arsiv')
+                            and video_hakki(x, ayar, "reel")):
+                        # Hazır videosu olan haber Reels'ini bekler; videosuz kalanın kararı videosuz_karar'da.
+                        karar = "bekle" if vs.bul(manifest, x["id"], icerik_dili) else videosuz_karar(x, ayar, simdi)
+                        if karar == "çıkmaz":
+                            continue
+                        if karar == "bekle" and x.get('sosyal_tur', 'haber') == 'haber' and not oyun_engelli(x, hesap, platform):
+                            continue  # Video adayı haber statik görsel kart olarak atılmaz; videosu hazır olunca Reels çıkar.
+                            # Aynı oyun aralığına takılan haberin Reels'i çıkmayacağı için o haber görselini alır.
                     if global_ig and any(p.split('|')[1:3] == [dil, platform] and
                                          (p.split('|')[0] == konu_veya_id(x) or
                                           (x.get('sosyal_tur', 'haber') in ('haber', 'arsiv') and

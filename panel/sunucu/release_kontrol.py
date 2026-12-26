@@ -9,7 +9,7 @@ import sys
 
 # Server archive inputs. PC/workflow dependencies are checked for the release
 # but are not installed into the panel container.
-ARCHIVE_PATHS = ('panel', 'tools/video_uret.py', 'tools/video_hf.py',
+ARCHIVE_PATHS = ('panel', 'tools/video_uret.py', 'tools/video_hf.py', 'tools/video_gemini.py',
                  'video/src/olcu/duzen.json', 'video/src/olcu/genislik.json')
 # Fixed local Python dependency closure of the social workflow/publishers.
 WORKFLOW_ONLY = frozenset((
@@ -123,6 +123,7 @@ RUNTIME = (
     'panel/yazici.py',
     'panel/yazici_istemci.py',
     'panel/yazma.py',
+    'tools/video_gemini.py',
     'tools/video_hf.py',
     'tools/video_uret.py',
     'video/src/olcu/duzen.json',
