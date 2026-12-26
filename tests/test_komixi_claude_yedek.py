@@ -413,3 +413,25 @@ class BitenKickYayini(unittest.TestCase):
     def test_canlida_kesilen_an_kontenjan_da_yemez(self):
         kesilen = self._canli_sonra_biten(1)      # en yüksek puanlı an canlıda kesilmişti; sıradaki an girer
         self.assertEqual([3950 <= x <= 4000 for x in kesilen], [True], kesilen)
+
+
+class NobetSatiri(_Yedek):
+    """3 saatlik turun günlüğü: Neon hakkı bitince yerine kimin baktığı tek satırla görünür."""
+
+    def satirlar(self, ayar=ACIK, simdi=T0):
+        import klip_gozetim as kg
+        out = []
+        with mock.patch.object(bm, "buyuk_model_ayari", return_value=ayar):
+            kg.butce_gunlugu(out.append, veri_dizin=self.vd, simdi=simdi)
+        return [s for s in out if "Neon hakkı" in s]
+
+    def test_neon_dolu_claude_calisiyor_neon_donunce_satir_kalkar(self):
+        self.assertEqual(self.satirlar(), [])
+        self.neon_dolu()
+        satir, = self.satirlar()
+        self.assertIn("yerine Claude bakıyor (bugün 0/40)", satir)
+        self.assertEqual(self.satirlar(simdi=T0 + 7 * 3600), [])
+
+    def test_claude_da_yoksa_durdugu_yazilir(self):
+        self.neon_dolu()
+        self.assertIn("Claude da kullanılamıyor", self.satirlar(KAPALI)[0])

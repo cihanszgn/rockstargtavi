@@ -60,6 +60,11 @@ def butce_gunlugu(cikti, *, veri_dizin=None, simdi=None):
             return f"{m}: harcanan {toplam} ({dokum}), kalan {kal}{ek}"
 
         cikti("Komixi bütçesi: " + "; ".join(satir(m) for m in ("neon", "astra")))
+        if not any(bm.saglayici_musait(s, bm.NEON_MODEL, veri_dizin=vd, simdi=simdi) for s in ("gemini", "antigravity")):
+            import bm_claude
+            cikti("Komixi: Neon hakkı dolu, " + (
+                f"yerine Claude bakıyor (bugün {bm_claude.bugun(vd, simdi)}/{bm_claude.gunluk_tavan(bm.buyuk_model_ayari())})"
+                if bm.claude_devralabilir(veri_dizin=vd, simdi=simdi) else "Claude da kullanılamıyor; değerlendirme bekliyor"))
     except Exception as e:
         cikti(f"Komixi bütçesi: okunamadı ({type(e).__name__})")
 
