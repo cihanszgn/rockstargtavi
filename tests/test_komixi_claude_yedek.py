@@ -1,4 +1,5 @@
-"""Komixi hattında Claude yedeği (Cio, 2026-12-27): koltuklar, yayın doğrulayıcısı, dürüst kayıt, park edilmiş klipler.
+"""Komixi hattında Claude yedeği (Cio, 2026-12-27): koltuklar, yayın doğrulayıcısı, dürüst kayıt, park edilmiş klipler,
+biten Kick yayını.
 
 Hiçbir test gerçek model CLI'ı ya da ffmpeg çalıştırmaz (`test_v4_h._Hat` sahteleri).
 """
@@ -8,6 +9,7 @@ import copy
 import os
 import pathlib
 import sys
+import tempfile
 import unittest
 from unittest import mock
 
@@ -20,10 +22,14 @@ import buyuk_model as bm  # noqa: E402
 import klip_buyuk_hat as kbh  # noqa: E402
 import klip_juri as kj  # noqa: E402
 import klip_kanit_oku as ko  # noqa: E402
+import klip_konusma as kk  # noqa: E402
 import klip_oyun  # noqa: E402
+import test_v4_duz as duz  # noqa: E402
 import test_v4_f as f  # noqa: E402
 import test_v4_h as h  # noqa: E402
+import test_yayin_klip as yt_  # noqa: E402
 import v4_fikstur as fx  # noqa: E402
+import yayin_klip as yk  # noqa: E402
 
 T0, B_AYAR = h.T0, h.B_AYAR
 OPUS, SONNET, NEON = "claude-opus-5-6", "claude-sonnet-5-6", "gemini-4-neon"
@@ -247,3 +253,163 @@ class ParkEdilmisKlip(_Yedek):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+KICK = duz.B10CanliDisiKaynakKapali
+
+
+class _BitenKick(yt_.SahteKick):
+    """Yayın bittikten sonra aynı kaydın tekil adresi de okunur (kick_vod_bilgi)."""
+    def http(self, url):
+        if "/videos/" in url:
+            return {**super().http("x/videos")[0], "duration": 6000 * 1000, "channel": {"slug": "deneme"}}
+        return super().http(url)
+
+
+class BitenKickYayini(unittest.TestCase):
+    """Cio, 2026-12-27: canlı turun kaçırdığı biten Kick yayını büyük modelde de taranır; YouTube kapalı kalır (F13)."""
+
+    def setUp(self):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        self.dizin = pathlib.Path(d.name)
+        self.bolum = {"komixi_etkin": True, "biten_yayin": True, "claude_yedek": True, "claude_gunluk_tavan": 40}
+        for y in (mock.patch.object(bm, "sosyal_ayar_oku", side_effect=lambda *a: {"buyuk_model": self.bolum}),
+                  mock.patch.object(bm, "cagir", side_effect=AssertionError("gerçek model çağrısı yok")),
+                  mock.patch.dict(os.environ, {"BUYUK_MODEL_CLAUDE_BIN": sys.executable,
+                                               "BUYUK_MODEL_VERI_DIZINI": str(self.dizin / "bm")})):
+            y.start()
+            self.addCleanup(y.stop)
+        os.environ.pop("BUYUK_MODEL_KOMIXI", None)
+
+    def _katman(self, vod=KICK.VOD, **ek):
+        cfg = {"konusma_cihaz": "cpu", "konusma": True, "yontem": "sinyal", "azami_klip": 3, "ses_olay": False,
+               "konusma_kaynak_denetimi": False}
+        dokumcu = mock.Mock(return_value=(list(KICK.CUMLE), []))
+        with mock.patch.object(bm, "neon_metin", return_value=KICK.YANIT) as neon:
+            sec, rap = kk.katman(dict(vod), [], self.dizin, cfg, "ffmpeg", lambda *_: "", dokumcu=dokumcu, **ek)
+        return sec, rap, neon, dokumcu
+
+    def test_biten_kick_yayini_taranir_ve_aday_verir(self):
+        sec, rap, neon, dokumcu = self._katman()
+        self.assertEqual((rap["durum"], rap.get("buyuk_model_vod"), neon.call_count, dokumcu.call_count),
+                         ("açık", True, 1, 1))
+        self.assertEqual(neon.call_args.kwargs["rol"], "komixi_vod_tara")
+        self.assertEqual([(k["konusma_baslik"], k["klip_baslangic_sn"] <= 82.0, k["klip_bitis_sn"] >= 115.0) for k in sec],
+                         [("Kendi bombası", True, True)])
+
+    def test_anahtar_kapali_eksik_ya_da_bozuksa_kapali_kalir(self):
+        for deger in (False, None, "true", 1):
+            with self.subTest(deger):
+                self.bolum["biten_yayin"] = deger
+                sec, rap, neon, dokumcu = self._katman()
+                self.assertEqual((sec, rap["durum"], neon.call_count, dokumcu.call_count),
+                                 ([], kk.BUYUK_MODEL_VOD_DURUMU, 0, 0))
+
+    def test_youtube_ve_bilinmeyen_platform_anahtar_acikken_de_kapali(self):
+        for p in ("youtube", "twitch", None):
+            with self.subTest(p):
+                sec, rap, neon, dokumcu = self._katman({**KICK.VOD, "platform": p})
+                self.assertEqual((sec, rap["durum"], neon.call_count, dokumcu.call_count),
+                                 ([], kk.BUYUK_MODEL_VOD_DURUMU, 0, 0))
+
+    def test_youtube_analizi_kapali_kick_analizi_acik(self):
+        vayar = {**yk.AYAR_VARSAYILAN, "konusma": True}
+        for platform, kapali in (("youtube", True), ("kick", False)):
+            vod = {**KICK.VOD, "platform": platform, "kanal_id": 7}
+            with self.subTest(platform), \
+                 mock.patch.object(yk, "vod_hazirla", side_effect=lambda *a, **k: (dict(vod), vayar)), \
+                 mock.patch.object(yk, "oyun_suzgeci", return_value=(True, None)), \
+                 mock.patch.object(yk, "ffmpeg_bul", return_value="ffmpeg"), \
+                 mock.patch.object(yk, "sohbet_al", return_value=[]) as sohbet, \
+                 mock.patch.object(yk, "analiz_et", return_value={"klipler": []}), \
+                 mock.patch.object(kk, "katman", return_value=([], {"durum": "açık"})) as katman:
+                _, sonuc = yk.analiz_komutu("kick:finished", self.dizin, {"yayincilar": []})
+                self.assertEqual((sonuc["konusma"]["durum"] == kk.BUYUK_MODEL_VOD_DURUMU, sohbet.call_count, katman.call_count),
+                                 (kapali, 0 if kapali else 1, 0 if kapali else 1))
+
+    def _tara(self, simdi=1_700_000_000 + 3600):
+        yayinci = {"ad": "Eray", "kanal": "eray", "platform": "kick", "etkin": True,
+                   "ayar": {**yk.AYAR_VARSAYILAN, "son_gun": 3}}
+        v = {"canli": False, "baslangic_epoch": 1_700_000_000, "anahtar": "kick:finished", "tarih": "2026-12-15",
+             "sure_sn": 600.0, "oyun": "CS2", "baslik": "CS2", "vod_url": "https://kick.example/v", "kategoriler": ["CS2"]}
+        yt = {"yeni": [{"yayinci": "Eray", "anahtar": "youtube:abc"}], "atlanan_islenmis": [], "youtube_atlanan": [],
+              "youtube_kanallar": [], "hata": []}
+        with mock.patch.object(yk, "kick_vodlar", return_value=[v]), \
+             mock.patch.object(yk, "oyun_suzgeci", return_value=(True, None)), \
+             mock.patch.object(yk.klip_youtube, "tara", return_value=yt):
+            return yk.tara({"yayincilar": [yayinci]}, self.dizin, simdi=simdi)
+
+    def test_tarama_biten_kick_yayinini_kuyruga_alir_youtube_almaz(self):
+        r = self._tara()
+        self.assertEqual([v["anahtar"] for v in r["yeni"]], ["kick:finished"])
+        self.assertEqual([(v["platform"], v["anahtar"]) for v in r["desteksiz"]], [("youtube", "youtube:abc")])
+
+    def test_kota_bekleyen_yayin_claude_devralabiliyorsa_beklemez(self):
+        simdi = 1_700_000_000 + 3600
+        yk.durum_isaretle(self.dizin, "kick:finished", durum="engelli_bekliyor", sifirlama_epoch=simdi + 7200)
+        with mock.patch.object(bm, "claude_devralabilir", return_value=True) as devir:
+            self.assertEqual([v["anahtar"] for v in self._tara(simdi)["yeni"]], ["kick:finished"])
+            self.assertEqual(devir.call_args.args, ("komixi_vod_tara",))
+        with mock.patch.object(bm, "claude_devralabilir", return_value=False):
+            r = self._tara(simdi)
+            self.assertEqual((r["yeni"], r["atlanan_islenmis"]), ([], ["kick:finished"]))
+
+    def _canli_sonra_biten(self, azami_klip):
+        """Gerçek yol: canlı tur 3000. sn'yi keser → yayın biter → otomatik tarama → analiz → kesim."""
+        T0 = yt_.SahteKick.T0
+        ek = yt_.kahkaha_dalgasi(T0, 3000)
+        k = _BitenKick(ek)
+        vayar = {**yt_.SAYIM_AYAR, "canli_sohbet_butce_sn": 120, "konusma": False, "son_gun": 30, "azami_klip": azami_klip}
+        ayar = {"ayar": vayar, "yayincilar": [{"ad": "Deneme", "platform": "kick", "kanal": "deneme", "etkin": True,
+                                               "ayar": vayar}]}
+
+        def kesici(vod, klip, mp4, _):
+            mp4.parent.mkdir(parents=True, exist_ok=True)
+            mp4.write_bytes(b"x")
+            return {"sure_sn": 42, "genislik": 1080, "yukseklik": 1920}
+        yk.canli_komutu(ayar, self.dizin, http=k.http, http_text=k.http_text, simdi=T0 + 3150, kesici=kesici)
+        anahtar = f"kick:{k.UUID}"
+        self.assertEqual(len(yk.durum_oku(self.dizin)["vod"][anahtar]["canli_klipler"]), 1)
+
+        k.canli, k.video_sn = False, 6000
+        vayar.update(konusma=True, konusma_cihaz="cpu", ses_olay=False, konusma_kaynak_denetimi=False,
+                     konusma_zirve_proxy=False)
+        cumle = [{"bas": 2985.0, "bit": 3020.0, "metin": "Canlıda kesilen an."},
+                 {"bas": 4000.0, "bit": 4035.0, "metin": "Canlı turun kaçırdığı an."}]
+        an = {"baslik": "A", "kisa_aciklama": None, "gerekce": "g"}
+        yanit = {"veri": {"anlar": [{**an, "bas_sn": 2985.0, "bit_sn": 3020.0, "puan": 9.5},
+                                    {**an, "baslik": "B", "bas_sn": 4000.0, "bit_sn": 4035.0, "puan": 7}]}}
+        kesilen, gercek = [], yk.vod_hazirla
+
+        def klip_kes(vod, klip, hedef, *a, **kw):
+            kesilen.append(round(klip["klip_baslangic_sn"]))
+            hedef.parent.mkdir(parents=True, exist_ok=True)
+            hedef.write_bytes(b"x")
+            return {"sure_sn": 40, "genislik": 1080, "yukseklik": 1920}
+        bos = {"yeni": [], "atlanan_islenmis": [], "youtube_atlanan": [], "youtube_kanallar": [], "hata": []}
+        with mock.patch.object(yk, "vod_hazirla", side_effect=lambda a, b: gercek(a, b, http=k.http, http_text=k.http_text)), \
+             mock.patch.object(yk, "sohbet_al", return_value=yt_.zemin_sohbet(T0) + ek), \
+             mock.patch.object(yk, "ffmpeg_bul", return_value="ff"), mock.patch.object(yk, "font_bul", return_value="f"), \
+             mock.patch.object(yk, "klip_kes", side_effect=klip_kes), \
+             mock.patch.object(yk.klip_youtube, "tara", return_value=bos), \
+             mock.patch.object(kk, "dokum_al", side_effect=AssertionError("döküm sahte olmalı")), \
+             mock.patch.object(kk.katman, "__defaults__", (*kk.katman.__defaults__[:-1], lambda *a: (cumle, []))), \
+             mock.patch.object(bm, "neon_metin", return_value=yanit):
+            yeni = yk.tara(ayar, self.dizin, http=k.http, simdi=T0 + 7000)["yeni"]
+            self.assertEqual([v["anahtar"] for v in yeni], [anahtar])
+            yk.kes_komutu(anahtar, self.dizin, ayar)
+            tekrar = yk.tara(ayar, self.dizin, http=k.http, simdi=T0 + 7000)
+        kayit = yk.durum_oku(self.dizin)["vod"][anahtar]
+        self.assertEqual((tekrar["yeni"], tekrar["atlanan_islenmis"], kayit["durum"], len(kayit["canli_klipler"])),
+                         ([], [anahtar], "islendi", 1))
+        return kesilen
+
+    def test_canlida_kesilen_an_bitince_ikinci_kez_kesilmez(self):
+        kesilen = self._canli_sonra_biten(3)
+        self.assertEqual(len(kesilen), 1)
+        self.assertTrue(3950 <= kesilen[0] <= 4000, kesilen)
+
+    def test_canlida_kesilen_an_kontenjan_da_yemez(self):
+        kesilen = self._canli_sonra_biten(1)      # en yüksek puanlı an canlıda kesilmişti; sıradaki an girer
+        self.assertEqual([3950 <= x <= 4000 for x in kesilen], [True], kesilen)

@@ -1684,6 +1684,20 @@ def buyuk_model_modu(cfg=None):
     return bool(_bm.komixi_etkin_mi())
 
 
+def biten_yayin_kapali(platform, cfg=None):
+    """Büyük model modunda biten yayın kapalı mı? Kick, `buyuk_model.biten_yayin` true iken açılır (Cio, 2026-12-27:
+    canlı turun kaçırdığı yayın da klip versin); `neon_vod_tara` ile taranır. YouTube her durumda kapalıdır (heyet-1 F13)."""
+    if not buyuk_model_modu(cfg):
+        return False
+    if platform != 'kick':
+        return True
+    try:
+        import buyuk_model as _bm
+    except ImportError:
+        return True
+    return _bm.buyuk_model_ayari().get('biten_yayin') is not True
+
+
 def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
            model=None, dokumcu=dokum_al):
     """Önce bütün ASR, sonra bütün LLM: VRAM'de aynı anda tutulmazlar."""
@@ -1694,8 +1708,8 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
     report = {'durum': 'konuşma katmanı kapalı', 'adaylar': [], 'tarama_anlari': [], 'dokum': [], 'kararlar': []}
     if not cfg['konusma'] or cfg.get('yontem') == 'yogunluk':
         return son_secim(adaylar, cfg, engelli), report
-    if not canli and buyuk_model_modu(cfg):
-        # B10: döküm ve model seçiminden önce, platformdan bağımsız; canlı tur ve kapalı anahtar değişmez.
+    if not canli and biten_yayin_kapali(vod.get('platform'), cfg):
+        # B10: döküm ve model seçiminden önce; canlı tur ve kapalı anahtar değişmez.
         report.update(durum=BUYUK_MODEL_VOD_DURUMU, neden=BUYUK_MODEL_CANLI_DISI)
         return [], report
     try:

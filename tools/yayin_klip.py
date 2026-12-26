@@ -278,7 +278,11 @@ def engelli_bekliyor_mu(durum: dict, vod_anahtar: str, simdi: float | None = Non
     if ep is None:
         return False
     now = time.time() if simdi is None else float(simdi)
-    return now < float(ep)
+    if now >= float(ep):
+        return False
+    # Neon'un sıfırlanması beklenirken Claude yedeği devralabiliyorsa yayın bekletilmez.
+    import buyuk_model as _bm
+    return not _bm.claude_devralabilir('komixi_vod_tara', simdi=now)
 
 
 def vod_engelli_isaretle(dizin: pathlib.Path, vod: dict, exc: Exception) -> dict:
@@ -2713,9 +2717,9 @@ def analiz_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict 
     if not uygun and not suzgecsiz:
         raise KlipHatasi(f"yayın oyun süzgecine uymuyor (kategori: {', '.join(vod['kategoriler']) or '-'}; "
                          f"başlık: {vod['baslik'][:50]}); yine de işlemek için --suzgecsiz")
-    if klip_konusma.buyuk_model_modu(vayar):
-        # B10: büyük modelde klip yalnız canlı yayından. Önbellekteki eski analiz de dahil hiçbir şey okunmaz,
-        # indirilmez, yazılmaz; VOD analiz edilmiş/işlenmiş sayılmaz (anahtar kapanınca eskisi gibi işlenir).
+    if klip_konusma.biten_yayin_kapali(vod['platform'], vayar):
+        # B10: kapalı kaynak (YouTube; `biten_yayin` kapalıysa Kick de). Önbellekteki eski analiz de dahil hiçbir şey
+        # okunmaz, indirilmez, yazılmaz; VOD analiz edilmiş/işlenmiş sayılmaz (açılınca eskisi gibi işlenir).
         neden = (klip_youtube.BUYUK_MODEL_VOD_KAPALI if vod['platform'] == 'youtube'
                  else klip_konusma.BUYUK_MODEL_CANLI_DISI)
         return vod, {'vod': vod, 'ayar': vayar, 'klipler': [],
@@ -2755,9 +2759,11 @@ def analiz_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict 
                         vayar['konusma_aday_sayisi'])} if konusma_acik else vayar)
     if konusma_acik:
         import buyuk_model as _bm
+        # Yayın sürerken kesilen anlar ikinci kez seçilmez ve kontenjandan yer yemez (kesimde ayrıca denetlenir).
+        kesilmis = canli_aralik_listesi(durum_oku(dizin)['vod'].get(vod['anahtar'], {}), vod.get('t0_epoch') or 0)
         try:
             sonuc['klipler'], sonuc['konusma'] = klip_konusma.katman(
-                vod, sonuc['klipler'], dizin, vayar, ffmpeg_bul(), http_metin)
+                vod, sonuc['klipler'], dizin, vayar, ffmpeg_bul(), http_metin, engelli=kesilmis)
         except _bm.BuyukModelEngelli as e:
             vod_engelli_isaretle(dizin, vod, e)
             sonuc['klipler'] = []
@@ -2985,8 +2991,8 @@ def tara(ayar: dict, dizin: pathlib.Path, yayinci: str | None = None, hepsi: boo
                 atlanan.append(v['anahtar'])
             else:
                 bulunan.append(satir)
-    if bulunan and klip_konusma.buyuk_model_modu(ayar.get('ayar')):
-        # B10: büyük model modunda biten Kick VOD'u kuyruğa girmez (klip yalnız canlı yayından); neden raporda.
+    if bulunan and klip_konusma.biten_yayin_kapali('kick', ayar.get('ayar')):
+        # B10: büyük modelde `biten_yayin` kapalıysa biten Kick VOD'u kuyruğa girmez; neden raporda.
         desteksiz += [{'yayinci': v['yayinci'], 'platform': 'kick', 'anahtar': v['anahtar'],
                        'neden': klip_konusma.BUYUK_MODEL_CANLI_DISI} for v in bulunan]
         bulunan = []
