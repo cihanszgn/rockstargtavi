@@ -1,0 +1,477 @@
+"""Claude stand-in for a full Neon (owner decision 2026-12-27): order, receipts, caps, limits and the CLI transport.
+
+No test starts the real `claude` CLI: `calistirici` fakes the provider, the transport tests run a local Python child.
+"""
+import json
+import pathlib
+import sys
+
+import pytest
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import buyuk_model as bm  # noqa: E402
+from test_buyuk_model_antigravity import _OK_SEMA, _T0, v4  # noqa: E402,F401
+
+ACIK = {'claude_yedek': True}
+OPUS, SONNET = 'claude-opus-5-6', 'claude-sonnet-5-6'
+NEON_402 = 'HTTP 402: Your prepayment credits are depleted'
+
+
+def _sogut(vd, saglayici, metin='HTTP 429 quota', simdi=_T0):
+    bm._gercek_kota_kaydet_epoch(saglayici, bm.NEON_MODEL, metin, veri_dizin=vd, simdi=simdi, pano_yaz=False)
+
+
+def _neon_dolu(vd, simdi=_T0):
+    _sogut(vd, 'gemini', NEON_402, simdi)
+    _sogut(vd, 'antigravity', simdi=simdi)
+
+
+class _Kosucu:
+    """Fake provider runner: `yanit[saglayici]` is an exception to raise or a reply text."""
+
+    def __init__(self, **yanit):
+        self.yanit, self.cagri = yanit, []
+
+    def __call__(self, **kw):
+        self.cagri.append((kw['saglayici'], kw['model']))
+        y = self.yanit.get(kw['saglayici'], '{"ok":true}')
+        if isinstance(y, BaseException):
+            raise y
+        return y, {'transport': kw['saglayici']}
+
+    @property
+    def sira(self):
+        return [s for s, _ in self.cagri]
+
+
+def _cagir(vd, kosucu, rol='komixi_klip_incele', *, simdi=_T0, ayar=ACIK, **kw):
+    kw = {'sema': _OK_SEMA, 'onbellek': False, 'retry_bekle_sn': 0, 'yedek_izin': False, 'tek_gonderim': True, **kw}
+    return bm.cagir(rol, 'x', veri_dizin=vd, simdi=simdi, calistirici=kosucu, ayar=ayar, **kw)
+
+
+@pytest.fixture
+def video(tmp_path):
+    p = tmp_path / 'klip.mp4'
+    p.write_bytes(b'video')
+    return p
+
+
+# ------------------------------------------------------------------------------------------------ sıra
+def test_neon_dolu_video_cagrisi_claudea_gecer(v4, video):
+    _neon_dolu(v4.vd)
+    k = _Kosucu()
+    r = _cagir(v4.vd, k, medya=[video], gonderim=v4.g)
+    assert k.cagri == [('claude', OPUS)]
+    assert (r['saglayici'], r['model'], r['yonlendirildi']) == ('claude', OPUS, True)
+    assert v4.harcanan() == 1 and v4.sayac() == 1          # yerine geçtiği koltuğun payından düşer
+
+
+def test_neon_donunce_yine_once_neon(v4, video):
+    _neon_dolu(v4.vd)
+    k = _Kosucu()
+    assert _cagir(v4.vd, k, medya=[video])['saglayici'] == 'claude'
+    sonra = _T0 + 8 * 3600                                  # 402 beklemesi (6 sa) bitti
+    assert _cagir(v4.vd, k, medya=[video], simdi=sonra)['saglayici'] == 'gemini'
+    assert k.sira == ['claude', 'gemini']
+
+
+def test_ikinci_koltuk_sonnet_ilk_koltuk_opus(v4, video):
+    _neon_dolu(v4.vd)
+    k = _Kosucu()
+    _cagir(v4.vd, k, medya=[video])
+    _cagir(v4.vd, k, 'komixi_juri_ikinci_neon', medya=[video])
+    assert k.cagri == [('claude', OPUS), ('claude', SONNET)]
+
+
+def test_astra_koltugu_claudea_dusmez_kopru_sirasi_bozulmaz(v4):
+    k = _Kosucu(codex=bm.BuyukModelHatasi('HTTP 429 usage limit'))
+    with pytest.raises(bm.BuyukModelEngelli):
+        _cagir(v4.vd, k, 'komixi_juri_ikinci', tercih='astra')
+    assert k.sira == ['codex']
+
+
+def test_metin_taramasinda_claude_en_sonda(v4):
+    _neon_dolu(v4.vd)
+    k = _Kosucu(codex=bm.BuyukModelHatasi('HTTP 429 usage limit'))
+    r = _cagir(v4.vd, k, 'komixi_vod_tara', yedek_izin=True, tek_gonderim=False)
+    assert k.sira == ['codex', 'claude'] and r['model'] == OPUS
+
+
+@pytest.mark.parametrize('ayar', [{}, {'claude_yedek': False}, {'claude_yedek': 1}, {'claude_yedek': 'true'}])
+def test_bayrak_acik_degilse_claude_yok(v4, video, ayar):
+    _neon_dolu(v4.vd)
+    k = _Kosucu()
+    with pytest.raises(bm.BuyukModelEngelli):
+        _cagir(v4.vd, k, medya=[video], ayar=ayar)
+    assert k.sira == []
+
+
+@pytest.mark.parametrize('rol,oncelik', [('haber_denetim', 'news'), ('ses_uret', 'voice'), ('derleme_aciklama', 'news'),
+                                         ('izle', 'komixi')])
+def test_haber_ve_ses_degismez(v4, rol, oncelik):
+    _neon_dolu(v4.vd)
+    k = _Kosucu()
+    with pytest.raises(bm.BuyukModelEngelli):
+        _cagir(v4.vd, k, rol, oncelik=oncelik)
+    assert k.sira == []
+
+
+def test_claude_yaniti_neon_donunce_onbellekten_gelmez(v4):
+    _neon_dolu(v4.vd)
+    k = _Kosucu()
+    kw = dict(rol='komixi_vod_tara', onbellek=True, tek_gonderim=False)
+    assert _cagir(v4.vd, k, **kw)['saglayici'] == 'claude'
+    tekrar = _cagir(v4.vd, k, **kw)                          # Neon hâlâ dolu: Claude yanıtı yinelenmez
+    assert (tekrar['saglayici'], tekrar['onbellek'], k.sira) == ('claude', True, ['claude'])
+    assert _cagir(v4.vd, k, simdi=_T0 + 8 * 3600, **kw)['saglayici'] == 'gemini'
+
+
+# ------------------------------------------------------------------------------------------------ makbuz ve bütçe
+def test_canli_402_ve_antigravity_kotasi_ayni_cagrida_claudea_gecer(v4, video):
+    k = _Kosucu(gemini=bm.BuyukModelHatasi(NEON_402), antigravity=bm.BuyukModelHatasi('HTTP 429 quota'))
+    r = _cagir(v4.vd, k, medya=[video], gonderim=v4.g)
+    assert (k.sira, r['saglayici']) == (['gemini', 'antigravity', 'claude'], 'claude')
+    assert v4.sayac() == 1                                  # bir talep, bir makbuz
+    assert v4.harcanan() == 2                               # 402 iade edildi; antigravity ve Claude harcandı
+    assert v4.g.geri_verilen == []
+
+
+def test_gonderim_oncesi_hata_makbuzu_claudea_tasir(v4, video):
+    k = _Kosucu(gemini=bm._GonderimOncesiHata('CLI yok'))
+    r = _cagir(v4.vd, k, medya=[video], gonderim=v4.g)
+    assert (k.sira, r['saglayici']) == (['gemini', 'claude'], 'claude')
+    assert (v4.sayac(), v4.harcanan()) == (1, 1)
+    assert [s for s, _ in v4.g.alinan] == ['neon']          # makbuz bir kez alınır, geri verilip yeniden alınmaz
+
+
+def test_antigravity_alt_tavani_dolu_claude_devralir(v4, video):
+    _sogut(v4.vd, 'gemini', NEON_402)
+    k = _Kosucu()
+    r = _cagir(v4.vd, k, medya=[video], gonderim=v4.g, ayar={**ACIK, 'antigravity_gunluk_tavan': 0})
+    assert (k.sira, r['saglayici'], v4.sayac(), v4.harcanan()) == (['claude'], 'claude', 1, 1)
+
+
+def test_hic_gonderilmeyen_cagri_makbuzu_geri_verir(v4, video):
+    k = _Kosucu(gemini=bm._GonderimOncesiHata('yok'), claude=bm._GonderimOncesiHata('yok'))
+    with pytest.raises(bm.BuyukModelYerelHata):
+        _cagir(v4.vd, k, medya=[video], gonderim=v4.g)
+    assert (v4.sayac(), v4.harcanan()) == (0, 0)
+
+
+def test_claude_sogumadayken_tutulan_makbuz_geri_verilir(v4, video):
+    for m in (OPUS, SONNET):
+        bm._gercek_kota_kaydet_epoch('claude', m, 'limit', veri_dizin=v4.vd, simdi=_T0, pano_yaz=False)
+    k = _Kosucu(gemini=bm._GonderimOncesiHata('yok'))
+    with pytest.raises(bm.BuyukModelYerelHata):
+        _cagir(v4.vd, k, medya=[video], gonderim=v4.g)
+    assert (k.sira, v4.sayac(), v4.harcanan()) == (['gemini'], 0, 0)
+
+
+def test_koltugun_defteri_doluysa_claude_da_gonderemez(v4, video):
+    _neon_dolu(v4.vd)
+    k = _Kosucu()
+    with pytest.raises(bm.BuyukModelEngelli):
+        _cagir(v4.vd, k, medya=[video], gonderim=v4.g, ayar={**ACIK, 'neon_gunluk_tavan': 0})
+    assert (k.sira, v4.sayac(), v4.harcanan()) == ([], 0, 0)
+
+
+def test_claude_gunluk_tavani_ayri_ve_ertesi_gun_acilir(v4, video):
+    import bm_claude as bc
+    _sogut(v4.vd, 'gemini', NEON_402 + ' try again in 72h')
+    _sogut(v4.vd, 'antigravity', 'HTTP 429 quota, try again in 72h')
+    ayar, k = {**ACIK, 'claude_gunluk_tavan': 2}, _Kosucu()
+    for _ in range(2):
+        _cagir(v4.vd, k, medya=[video], ayar=ayar)
+    with pytest.raises(bm.BuyukModelEngelli) as e:
+        _cagir(v4.vd, k, medya=[video], ayar=ayar)
+    assert e.value.en_erken_sifirlama == '2026-12-20 00:00'
+    assert (len(k.cagri), v4.harcanan(), bc.bugun(v4.vd, _T0)) == (2, 2, 2)
+    _cagir(v4.vd, k, medya=[video], ayar=ayar, simdi=_T0 + 86400)
+    assert len(k.cagri) == 3
+
+
+@pytest.mark.parametrize('tavan', [-1, True, 'x', 2.5])
+def test_gecersiz_claude_tavani_kapali_sayilir(v4, video, tavan):
+    _neon_dolu(v4.vd)
+    k = _Kosucu()
+    with pytest.raises(bm.BuyukModelHatasi):
+        _cagir(v4.vd, k, medya=[video], ayar={**ACIK, 'claude_gunluk_tavan': tavan})
+    assert k.sira == []
+
+
+def test_bozuk_claude_sayaci_o_gun_kapali_ertesi_gun_acilir(v4, video):
+    import bm_claude as bc
+    _sogut(v4.vd, 'gemini', NEON_402 + ' try again in 72h')
+    _sogut(v4.vd, 'antigravity', 'HTTP 429 quota, try again in 72h')
+    (v4.vd / bc.SAYAC_AD).write_text('{bozuk', encoding='utf-8')
+    k = _Kosucu()
+    with pytest.raises(bm.BuyukModelEngelli):
+        _cagir(v4.vd, k, medya=[video])
+    assert k.sira == []
+    _cagir(v4.vd, k, medya=[video], simdi=_T0 + 86400)
+    assert k.sira == ['claude']
+
+
+# ------------------------------------------------------------------------------------------------ Claude sınırı
+def test_claude_sinirinda_kapali_kalir_ve_yalniz_claude_sogur(v4, video):
+    _neon_dolu(v4.vd)
+    k = _Kosucu(claude=bm._KotaHatasi('Claude sınırı', cli_metni="You've hit your session limit", bitis=_T0 + 5400,
+                                      modeller=(OPUS, SONNET)))
+    with pytest.raises(bm.BuyukModelEngelli) as e:
+        _cagir(v4.vd, k, medya=[video], gonderim=v4.g)
+    assert not isinstance(e.value, bm.BuyukModelButceDoldu)
+    assert e.value.en_erken_sifirlama == '2026-12-19 13:30'
+    for m in (OPUS, SONNET):
+        assert bm.saglayici_soguma_bitisi('claude', m, veri_dizin=v4.vd, simdi=_T0)[0] == _T0 + 5400
+    with pytest.raises(bm.BuyukModelEngelli):
+        _cagir(v4.vd, k, 'komixi_juri_ikinci_neon', medya=[video])
+    assert k.sira == ['claude']                             # soğurken ikinci istek çıkmaz
+    k.yanit = {}
+    assert _cagir(v4.vd, k, medya=[video], simdi=_T0 + 5401)['saglayici'] == 'claude'
+
+
+def test_giris_gecersizse_hak_ve_makbuz_geri_doner(v4, video):
+    _neon_dolu(v4.vd)
+    import bm_claude as bc
+    k = _Kosucu(claude=bm._GirisGecersiz('giriş yok', cli_metni='Please run /login', modeller=(OPUS, SONNET)))
+    with pytest.raises(bm.BuyukModelEngelli):
+        _cagir(v4.vd, k, medya=[video], gonderim=v4.g)
+    assert (v4.sayac(), v4.harcanan(), bc.bugun(v4.vd, _T0)) == (0, 0, 0)
+    bitis = bm.saglayici_soguma_bitisi('claude', OPUS, veri_dizin=v4.vd, simdi=_T0)[0]
+    assert 0 < bitis - _T0 <= 3600
+
+
+def test_claude_gecici_hatasi_asamaya_doner(v4, video):
+    _neon_dolu(v4.vd)
+    k = _Kosucu(claude=bm.BuyukModelCliHatasi('Claude 529', cli_metni='API Error: 529 overloaded'))
+    with pytest.raises(bm.BuyukModelHatasi) as e:
+        _cagir(v4.vd, k, medya=[video], gonderim=v4.g)
+    assert not isinstance(e.value, bm.BuyukModelEngelli)
+    assert (k.sira, v4.sayac(), v4.harcanan()) == (['claude'], 1, 1)
+
+
+def test_ucretli_ek_kullanim_gorulurse_yanit_alinir_claude_sogur(v4, video):
+    _neon_dolu(v4.vd)
+
+    def kosucu(**kw):
+        return '{"ok":true}', {'ek_kullanim_bitis': _T0 + 7200}
+    assert _cagir(v4.vd, kosucu, medya=[video])['saglayici'] == 'claude'
+    assert bm.saglayici_soguma_bitisi('claude', OPUS, veri_dizin=v4.vd, simdi=_T0)[0] == _T0 + 7200
+    assert bm.saglayici_soguma_bitisi('claude', SONNET, veri_dizin=v4.vd, simdi=_T0)[0] == _T0 + 7200
+
+
+@pytest.mark.parametrize('metin,beklenen', [
+    ("You've hit your session limit · resets 3pm (Europe/Istanbul)", _T0 + 3 * 3600),
+    ("You've hit your limit · resets 12:30pm (Europe/Istanbul)", _T0 + 1800),
+    ("You've hit your limit · resets 11am (Europe/Istanbul)", _T0 + 23 * 3600),
+    ("You've hit your weekly limit · resets Dec 23, 10am (Europe/Istanbul)", _T0 + 4 * 86400 - 2 * 3600),
+    ("You've hit your weekly limit · resets Dec 23 at 10:15am (Europe/Istanbul)", _T0 + 4 * 86400 - 2 * 3600 + 900),
+    (f'Claude AI usage limit reached|{int(_T0) + 4000}', _T0 + 4000),
+    ('usage limit, try again in 90m', _T0 + 5400),
+    ("You've hit your limit", None),
+    ("You've hit your limit · resets 45pm (Mars/Base)", None),
+])
+def test_sinir_metninden_bitis(metin, beklenen):
+    import bm_claude as bc
+    assert bc.sinir_bitisi(metin, _T0) == beklenen
+
+
+# ------------------------------------------------------------------------------------------------ taşıma
+_COCUK = r'''
+import json, os, pathlib, sys
+d = pathlib.Path(__file__).parent
+(d / "argv.json").write_text(json.dumps(sys.argv[1:]), encoding="utf-8")
+(d / "env.json").write_text(json.dumps(dict(os.environ)), encoding="utf-8")
+(d / "stdin.jsonl").write_bytes(sys.stdin.buffer.read())
+(d / "cwd.txt").write_text(os.getcwd(), encoding="utf-8")
+cevap = json.loads((d / "cevap.json").read_text(encoding="utf-8"))
+if cevap.get("uyu"):
+    import time; time.sleep(cevap["uyu"])
+for o in cevap["olaylar"]:
+    print(o if isinstance(o, str) else json.dumps(o, ensure_ascii=False), flush=True)
+sys.stderr.write(cevap.get("stderr", ""))
+sys.exit(cevap.get("kod", 0))
+'''
+
+
+def _olaylar(metin='{"ok":true}', model=OPUS, **sonuc):
+    return [{'type': 'system', 'subtype': 'init', 'model': model},
+            {'type': 'assistant', 'message': {'model': model, 'content': [{'type': 'text', 'text': metin}]}},
+            {'type': 'result', 'subtype': 'success', 'is_error': False, 'result': metin, 'num_turns': 1,
+             'usage': {'input_tokens': 10, 'output_tokens': 5}, **sonuc}]
+
+
+@pytest.fixture
+def cli(tmp_path, monkeypatch):
+    import bm_claude as bc
+    d = tmp_path / 'sahte-cli'
+    d.mkdir()
+    (d / 'cocuk.py').write_text(_COCUK, encoding='utf-8')
+    monkeypatch.setattr(bc, 'komut', lambda: [sys.executable, str(d / 'cocuk.py')])
+
+    def ayarla(olaylar=None, **ek):
+        (d / 'cevap.json').write_text(json.dumps({'olaylar': _olaylar() if olaylar is None else olaylar, **ek}),
+                                      encoding='utf-8')
+    ayarla()
+    return type('Cli', (), {'d': d, 'ayarla': staticmethod(ayarla), 'bc': bc,
+                            'oku': staticmethod(lambda ad: json.loads((d / ad).read_text(encoding='utf-8')))})
+
+
+def _icerik(cli):
+    satirlar = (cli.d / 'stdin.jsonl').read_text(encoding='utf-8').splitlines()
+    assert len(satirlar) == 1
+    mesaj = json.loads(satirlar[0])
+    assert (mesaj['type'], mesaj['message']['role']) == ('user', 'user')
+    return mesaj['message']['content']
+
+
+def test_tasima_abonelikle_yalitilmis_kosar(cli, monkeypatch):
+    monkeypatch.delenv('CLAUDE_CODE_OAUTH_TOKEN', raising=False)
+    for k in ('ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'ANTHROPIC_BASE_URL', 'CLAUDE_CODE_USE_BEDROCK',
+              'GEMINI_API_KEY', 'CLAUDECODE'):
+        monkeypatch.setenv(k, 'sahte-deger')
+    metin, meta = cli.bc.calistir('istem', model=OPUS, medyalar=[], gorseller=[], timeout=30)
+    assert metin == '{"ok":true}'
+    assert (meta['transport'], meta['model_id'], meta['usage']['output_tokens']) == ('claude-cli', OPUS, 5)
+    argv, env = cli.oku('argv.json'), cli.oku('env.json')
+    assert argv[argv.index('--model') + 1] == OPUS
+    assert argv[argv.index('--tools') + 1] == '' and argv[argv.index('--setting-sources') + 1] == ''
+    for bayrak in ('-p', '--safe-mode', '--strict-mcp-config', '--no-session-persistence', '--disable-slash-commands',
+                   '--no-chrome', '--verbose'):
+        assert bayrak in argv
+    assert '--bare' not in argv and not any('fallback' in a for a in argv)
+    assert 'istem' not in ' '.join(argv)                    # istem komut satırında görünmez
+    assert not [k for k in env if k.upper().startswith(('ANTHROPIC', 'CLAUDE', 'GEMINI'))]
+    cwd = pathlib.Path((cli.d / 'cwd.txt').read_text(encoding='utf-8'))
+    assert cwd != pathlib.Path.cwd() and not cwd.exists()   # geçici klasör, iş bitince kalkar
+    assert [b['type'] for b in _icerik(cli)] == ['text']
+
+
+def test_tasima_baska_modelin_yanitini_kabul_etmez(cli):
+    cli.ayarla(_olaylar(model='claude-haiku-5-5'))
+    with pytest.raises(bm.BuyukModelCliHatasi, match='model'):
+        cli.bc.calistir('x', model=OPUS, medyalar=[], gorseller=[], timeout=30)
+
+
+def test_tasima_tarihli_model_adini_kabul_eder(cli):
+    cli.ayarla(_olaylar(model=OPUS + '-20261101'))
+    assert cli.bc.calistir('x', model=OPUS, medyalar=[], gorseller=[], timeout=30)[0] == '{"ok":true}'
+
+
+@pytest.mark.parametrize('sonuc,kod,sinif', [
+    ({'is_error': True, 'result': "You've hit your session limit · resets 3pm (Europe/Istanbul)"}, 1, '_KotaHatasi'),
+    ({'is_error': True, 'result': 'API Error', 'api_error_status': 429}, 1, '_KotaHatasi'),
+    ({'is_error': True, 'result': 'Not logged in · Please run /login'}, 1, '_GirisGecersiz'),
+    ({'is_error': True, 'result': 'API Error: 529 overloaded', 'api_error_status': 529}, 1, 'BuyukModelCliHatasi'),
+    ({'subtype': 'error_during_execution', 'is_error': True, 'result': None}, 1, 'BuyukModelCliHatasi'),
+])
+def test_tasima_hata_siniflari(cli, sonuc, kod, sinif):
+    cli.ayarla(_olaylar(**sonuc), kod=kod)
+    with pytest.raises(bm.BuyukModelCliHatasi) as e:
+        cli.bc.calistir('x', model=OPUS, medyalar=[], gorseller=[], timeout=30)
+    assert type(e.value).__name__ == sinif
+
+
+def test_tasima_sinir_olayindan_bitis_saatini_alir(cli):
+    olay = {'type': 'rate_limit_event', 'rate_limit_info': {'status': 'rejected', 'resetsAt': 4102444800}}
+    cli.ayarla([olay, *_olaylar(is_error=True, result="You've hit your Opus limit")], kod=1)
+    with pytest.raises(bm._KotaHatasi) as e:
+        cli.bc.calistir('x', model=OPUS, medyalar=[], gorseller=[], timeout=30)
+    assert (e.value.bitis, tuple(e.value.modeller)) == (4102444800, (OPUS,))
+
+
+def test_tasima_modelin_yankiladigi_limit_sozu_kota_sayilmaz(cli):
+    metin = '{"ok":true,"not":"429 usage limit, hit your limit"}'
+    cli.ayarla(_olaylar(metin))
+    assert cli.bc.calistir('x', model=OPUS, medyalar=[], gorseller=[], timeout=30)[0] == metin
+
+
+def test_tasima_ucretli_ek_kullanimi_bildirir(cli):
+    olay = {'type': 'rate_limit_event', 'rate_limit_info': {'status': 'allowed', 'isUsingOverage': True,
+                                                            'resetsAt': 4102444800}}
+    cli.ayarla([olay, *_olaylar()])
+    _, meta = cli.bc.calistir('x', model=OPUS, medyalar=[], gorseller=[], timeout=30)
+    assert meta['ek_kullanim_bitis'] == 4102444800
+
+
+def test_tasima_zaman_asimi_sinirli(cli):
+    import subprocess
+    import time
+    cli.ayarla(uyu=30)
+    t = time.monotonic()
+    with pytest.raises(subprocess.TimeoutExpired):
+        cli.bc.calistir('x', model=OPUS, medyalar=[], gorseller=[], timeout=2)
+    assert time.monotonic() - t < 15
+
+
+def test_tasima_yalniz_ses_girdisini_gondermeden_reddeder(cli, tmp_path):
+    ses = tmp_path / 'ses.wav'
+    ses.write_bytes(b'x')
+    with pytest.raises(bm._GonderimOncesiHata, match='ses'):
+        cli.bc.calistir('x', model=OPUS, medyalar=[ses], gorseller=[], timeout=30)
+    assert not (cli.d / 'argv.json').exists()
+
+
+def test_tasima_cli_yoksa_gonderim_oncesi_hata(monkeypatch, tmp_path):
+    import bm_claude as bc
+    monkeypatch.setenv('BUYUK_MODEL_CLAUDE_BIN', str(tmp_path / 'yok.exe'))
+    with pytest.raises(bm._GonderimOncesiHata):
+        bc.calistir('x', model=OPUS, medyalar=[], gorseller=[], timeout=30)
+
+
+def test_tasima_yalniz_izinli_modeli_kosar(cli):
+    with pytest.raises(bm._GonderimOncesiHata):
+        cli.bc.calistir('x', model='claude-opus-5-5', medyalar=[], gorseller=[], timeout=30)
+
+
+def _ffmpeg():
+    import shutil
+    try:
+        yol = bm.ffmpeg_yolu()
+    except bm.BuyukModelHatasi:
+        return None
+    return yol if pathlib.Path(yol).is_file() or shutil.which(yol) else None
+
+
+@pytest.mark.parametrize('boyut,sure', [('270x480', 20), ('480x270', 75)])
+def test_tasima_videoyu_saatli_karelere_cevirir_ve_ses_yok_der(cli, tmp_path, boyut, sure):
+    """Üç dikey şeridin parlaklığı onlar, birler ve kesir: karolar, metinde yazan anın karesini göstermeli."""
+    import base64
+    import io
+    import subprocess
+    ff = _ffmpeg()
+    if ff is None:
+        pytest.skip('ffmpeg yok')
+    np, Image = pytest.importorskip('numpy'), pytest.importorskip('PIL.Image')
+    klip = tmp_path / 'saat.mp4'
+    subprocess.run([ff, '-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i',
+                    f"color=c=black:s={boyut}:r=15:d={sure},"
+                    "geq=lum='16+if(lt(X,W/3),20*floor((T+0.001)/10),if(lt(X,2*W/3),20*floor(mod(T+0.001,10)),"
+                    "200*mod(T+0.001,1)))':cb=128:cr=128",
+                    '-pix_fmt', 'yuv420p', str(klip)], check=True, timeout=120)
+    gorulen = []
+    cli.bc.calistir('SON-ISTEM', model=OPUS, medyalar=[klip], gorseller=[], timeout=60, dikis=gorulen.append)
+    assert gorulen and all(g == [klip] for g in gorulen)
+    icerik = _icerik(cli)
+    metin = '\n'.join(b['text'] for b in icerik if b['type'] == 'text')
+    assert 'NO AUDIO' in metin and 'SON-ISTEM' in metin
+    gorsel = [b for b in icerik if b['type'] == 'image']
+    assert 1 <= len(gorsel) <= 5
+    planlar = cli.bc.kare_plani(sure, *map(int, boyut.split('x')))
+    assert planlar.adet <= 49 and planlar.saniyeler[0] == 0 and planlar.saniyeler[-1] <= sure
+    n = 0
+    for s, blok in enumerate(gorsel):
+        im = Image.open(io.BytesIO(base64.b64decode(blok['source']['data']))).convert('L')
+        assert max(im.size) <= 1568
+        a = np.asarray(im, dtype=float)
+        for i, sn in enumerate(planlar.saniyeler[s * planlar.sutun * planlar.satir:][:planlar.sutun * planlar.satir]):
+            y, x = divmod(i, planlar.sutun)
+            karo = a[y * planlar.yukseklik:(y + 1) * planlar.yukseklik, x * planlar.genislik:(x + 1) * planlar.genislik]
+            orta, w = karo[karo.shape[0] * 2 // 5:karo.shape[0] * 3 // 5] * 219 / 255, karo.shape[1]
+            onlar, birler, kesir = (orta[:, w * a // 100:w * (a + 14) // 100].mean() for a in (10, 43, 76))
+            okunan = round(onlar / 20) * 10 + round(birler / 20) + kesir / 200
+            assert abs(okunan - sn) < 0.1, (sn, okunan)
+            assert f'{sn:g}s' in metin
+            n += 1
+    assert n == planlar.adet

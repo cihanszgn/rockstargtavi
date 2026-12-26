@@ -107,6 +107,8 @@ def _ayarlar_kapali_yaz(hedef: pathlib.Path) -> pathlib.Path:
             bm_bolum = {}
             veri["buyuk_model"] = bm_bolum
         bm_bolum["komixi_etkin"] = False
+        # Claude yedeği ve biten yayın da varsayılan kapalı: hiçbir test gerçek `claude` komutuna ulaşamaz.
+        bm_bolum["claude_yedek"] = bm_bolum["biten_yayin"] = False
     hedef.write_text(json.dumps(veri, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return hedef
 
