@@ -1,0 +1,92 @@
+{
+ "id": "katsura-hashino-yeni-rpg-jrpg-3-0-2026-12-26",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "El anuncio del nuevo RPG tardará todavía. Según GamesRadar+, Katsura Hashino, director de Metaphor: ReFantazio, señaló que su próximo proyecto sigue lejos.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "El nuevo RPG de Hashino aún tardará",
+    "vurgu": [
+     "nuevo RPG",
+     "tardará"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "REPORTE SIN CONFIRMAR",
+    "alt": "Sin confirmación oficial de Atlus"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "En una entrevista de fin de año con Famitsu junto a más de 100 desarrolladores, Hashino habría explicado que dirige un nuevo RPG mientras trabaja en varios títulos.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Trabajo en varios títulos, pero me centro en dirigir un nuevo RPG cuyo anuncio todavía está lejos."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "GAMESRADAR+",
+    "alt": "Entrevista de fin de año"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Tras lanzar Metaphor: ReFantazio en 2024, buscaría impulsar un JRPG 3.0, aunque todavía no hay confirmación oficial de Atlus.",
+   "veri": {
+    "baslik": "Puntos del reporte",
+    "maddeler": [
+     {
+      "metin": "Objetivo de evolucionar hacia JRPG 3.0"
+     },
+     {
+      "metin": "Metaphor: ReFantazio salió en 2024"
+     },
+     {
+      "metin": "Sin anuncio oficial de Atlus"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "CLAVES",
+    "alt": "Visión JRPG 3.0"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Qué esperas de un JRPG 3.0?",
+   "veri": {
+    "cagri": "Más detalles en Control A Game",
+    "alt": "Cuéntanos qué esperas de JRPG 3.0"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Todas las noticias en la web"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

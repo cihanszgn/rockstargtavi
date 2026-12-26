@@ -1,0 +1,92 @@
+{
+ "id": "katsura-hashino-yeni-rpg-jrpg-3-0-2026-12-26",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "The next RPG reveal is still far away. According to GamesRadar+, Metaphor: ReFantazio director Katsura Hashino is focusing on directing a new RPG.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Next RPG from Hashino still far away",
+    "vurgu": [
+     "Next RPG",
+     "far away"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "UNCONFIRMED REPORT",
+    "alt": "No official Atlus confirmation yet"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Speaking in a Famitsu year-end interview with over 100 Japanese developers, Hashino reportedly said he is directing a new RPG while working on several titles.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "While working on several titles, I am focusing on directing a new RPG, and the announcement is still some time away."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "GAMESRADAR+",
+    "alt": "Famitsu year-end interview"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "He reportedly aims for JRPG 3.0, evolving structure and presentation after releasing Metaphor: ReFantazio in 2024, though Atlus has not officially confirmed details.",
+   "veri": {
+    "baslik": "Key reported points",
+    "maddeler": [
+     {
+      "metin": "Aiming for a new JRPG 3.0 era"
+     },
+     {
+      "metin": "Metaphor: ReFantazio launched in 2024"
+     },
+     {
+      "metin": "No direct Atlus confirmation yet"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "KEY DETAILS",
+    "alt": "JRPG 3.0 ambition"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. What do you expect from JRPG 3.0?",
+   "veri": {
+    "cagri": "Full story on Control A Game",
+    "alt": "Share your JRPG 3.0 hopes below"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "More gaming news online"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

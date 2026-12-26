@@ -1,0 +1,92 @@
+{
+ "id": "katsura-hashino-yeni-rpg-jrpg-3-0-2026-12-26",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Yeni RPG duyurusu henüz yakın değil. GamesRadar+ aktarımına göre Katsura Hashino yeni bir RPG yönetmeye odaklanıyor.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "Metaphor yönetmeninin yeni RPG'si uzak",
+    "vurgu": [
+     "yeni RPG'si",
+     "uzak"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "YENİ RPG İDDİASI",
+    "alt": "Resmî Atlus teyidi henüz yok"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "GamesRadar+ haberine göre Hashino, Famitsu yıl sonu röportajında birden fazla oyun üzerinde çalışırken yeni bir RPG yönettiğini söyledi.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Birden fazla proje yürütürken yeni bir RPG yönetmeye odaklanıyorum, duyuru hâlâ biraz uzak."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "GAMESRADAR+",
+    "alt": "Famitsu yıl sonu röportajı"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Yönetmen JRPG 3.0 hedefini vurguluyor ancak Atlus'tan resmî teyit yok.",
+   "veri": {
+    "baslik": "Öne çıkan iddialar",
+    "maddeler": [
+     {
+      "metin": "Hedef: JRPG 3.0 ile türü ileri taşımak"
+     },
+     {
+      "metin": "2024'te Metaphor: ReFantazio çıkmıştı"
+     },
+     {
+      "metin": "Atlus tarafından resmî doğrulama yok"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ÖNE ÇIKANLAR",
+    "alt": "JRPG 3.0 hedefi"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sizce JRPG 3.0 nasıl bir oyun olmalı?",
+   "veri": {
+    "cagri": "Ayrıntılar Control A Game'de",
+    "alt": "Yorumlarda JRPG 3.0 beklentini paylaş"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Tüm haberler sitede"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
