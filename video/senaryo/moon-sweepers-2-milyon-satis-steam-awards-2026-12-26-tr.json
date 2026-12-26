@@ -1,0 +1,99 @@
+{
+ "id": "moon-sweepers-2-milyon-satis-steam-awards-2026-12-26",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "İki aydan biraz fazla sürede 2 milyon satış, daha fazla içerik yolda. İki arkadaşın oyunu Moon Sweepers ekibini büyüttü.",
+   "veri": {
+    "ust_etiket": "STEAM HABERİ",
+    "baslik": "Moon Sweepers 2 milyon sattı",
+    "vurgu": [
+     "2 milyon"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SATIŞ DÖNÜM NOKTASI",
+    "alt": "Resmî Steam duyurusu"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Steam duyurusuna göre Ay temizleme oyunu, 2 aydan biraz fazla sürede 2 milyon kopya sattı.",
+   "veri": {
+    "baslik": "RESMÎ RAKAMLAR",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [
+     {
+      "deger": "2 ay",
+      "etiket": "Süreyi biraz aşan"
+     }
+    ],
+    "not": "İki arkadaş tarafından geliştirildi"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "STEAM BAŞARISI",
+    "alt": "26 Aralık 2026 duyurusu"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Ekip yerel geliştiricilerle büyüdü ve yeni içerikler geliştiriyor. Oyun ayrıca Steam Awards'ta Sit Back and Relax Award adayı.",
+   "veri": {
+    "baslik": "OYUNCULARI NE BEKLİYOR",
+    "maddeler": [
+     {
+      "metin": "Yerel geliştiriciler ekibe katıldı"
+     },
+     {
+      "metin": "Oyuna daha fazla içerik geliyor"
+     },
+     {
+      "metin": "Steam Awards: Sit Back and Relax adayı"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ÖNE ÇIKANLAR",
+    "alt": "Büyüyen ekip ve ödül adaylığı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sen Steam Awards'ta oyunu Moon Sweepers'a verir misin?",
+   "veri": {
+    "cagri": "Oyunu Moon Sweepers'a verir misin?",
+    "alt": "Tüm ayrıntılar Control A Game'de"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Günlük oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

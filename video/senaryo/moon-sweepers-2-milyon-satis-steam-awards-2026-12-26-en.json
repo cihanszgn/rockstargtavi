@@ -1,0 +1,94 @@
+{
+ "id": "moon-sweepers-2-milyon-satis-steam-awards-2026-12-26",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Two friends just sold 2 million copies. Moon Sweepers is expanding its team for more content.",
+   "veri": {
+    "ust_etiket": "STEAM NEWS",
+    "baslik": "Moon Sweepers hits 2 million",
+    "vurgu": [
+     "2 million"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SALES MILESTONE",
+    "alt": "Official Steam announcement"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "According to an official Steam announcement on December 26, 2026, the silly Moon cleaning game passed 2 million copies in just over 2 months.",
+   "veri": {
+    "baslik": "OFFICIAL NUMBERS",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [],
+    "not": "Made by just two friends"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "STEAM MILESTONE",
+    "alt": "Announced December 26, 2026"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Thanks to player support, the creators hired local developers to keep building new content. Moon Sweepers is also nominated for the Sit Back and Relax Award at the Steam Awards.",
+   "veri": {
+    "baslik": "WHAT THIS MEANS",
+    "maddeler": [
+     {
+      "metin": "Local developers joined the team"
+     },
+     {
+      "metin": "More content is coming to the game"
+     },
+     {
+      "metin": "Steam Awards: Sit Back and Relax nominee"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "KEY DETAILS",
+    "alt": "Team growth and Steam Awards"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Would you vote for Moon Sweepers at the Steam Awards?",
+   "veri": {
+    "cagri": "Would you vote for Moon Sweepers?",
+    "alt": "Full coverage on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Daily gaming news"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

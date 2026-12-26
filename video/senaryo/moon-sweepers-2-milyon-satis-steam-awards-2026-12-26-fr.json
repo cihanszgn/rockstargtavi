@@ -1,0 +1,94 @@
+{
+ "id": "moon-sweepers-2-milyon-satis-steam-awards-2026-12-26",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Deux amis ont vendu 2 millions de copies. Moon Sweepers agrandit son équipe pour plus de contenu.",
+   "veri": {
+    "ust_etiket": "ACTU STEAM",
+    "baslik": "Moon Sweepers : 2 millions",
+    "vurgu": [
+     "2 millions"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "CAP DES VENTES",
+    "alt": "Annonce officielle sur Steam"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Selon l'annonce officielle publiée sur Steam le 26 décembre 2026, ce jeu de nettoyage lunaire a dépassé les 2 millions d'exemplaires en un peu plus de 2 mois.",
+   "veri": {
+    "baslik": "CHIFFRES OFFICIELS",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [],
+    "not": "Créé par seulement deux amis"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SUCCÈS STEAM",
+    "alt": "Annonce du 26 décembre 2026"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Grâce aux joueurs, l'équipe a recruté des développeurs locaux pour ajouter du contenu et décroche une nomination au Sit Back and Relax Award des Steam Awards.",
+   "veri": {
+    "baslik": "CE QUI CHANGE",
+    "maddeler": [
+     {
+      "metin": "Des développeurs locaux recrutés"
+     },
+     {
+      "metin": "Encore plus de contenu prévu"
+     },
+     {
+      "metin": "Nommé au Sit Back and Relax Award"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "POINTS CLÉS",
+    "alt": "Équipe agrandie et Steam Awards"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Voterais-tu pour Moon Sweepers aux Steam Awards ?",
+   "veri": {
+    "cagri": "Voterais-tu pour Moon Sweepers ?",
+    "alt": "Tout est sur Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actualités jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

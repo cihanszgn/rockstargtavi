@@ -1,0 +1,94 @@
+{
+ "id": "moon-sweepers-2-milyon-satis-steam-awards-2026-12-26",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Dos amigos ya vendieron 2 millones de copias. Moon Sweepers amplía su equipo para crear más contenido.",
+   "veri": {
+    "ust_etiket": "NOTICIA STEAM",
+    "baslik": "Moon Sweepers: 2 millones",
+    "vurgu": [
+     "2 millones"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "HITO DE VENTAS",
+    "alt": "Anuncio oficial en Steam"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Según el anuncio oficial publicado en Steam el 26 de diciembre de 2026, este juego de limpieza lunar superó los 2 millones de copias en poco más de 2 meses.",
+   "veri": {
+    "baslik": "CIFRAS OFICIALES",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [],
+    "not": "Creado por solo dos amigos"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "ÉXITO EN STEAM",
+    "alt": "Anuncio del 26 de diciembre de 2026"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Gracias al apoyo de la comunidad, contrataron desarrolladores locales para sumar más contenido y celebran su nominación al Sit Back and Relax Award en los Steam Awards.",
+   "veri": {
+    "baslik": "NOVEDADES CLAVE",
+    "maddeler": [
+     {
+      "metin": "Desarrolladores locales en el equipo"
+     },
+     {
+      "metin": "Más contenido en camino para el juego"
+     },
+     {
+      "metin": "Nominado al Sit Back and Relax Award"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DETALLES",
+    "alt": "Equipo ampliado y Steam Awards"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Votarías por Moon Sweepers en los Steam Awards?",
+   "veri": {
+    "cagri": "¿Votarías por Moon Sweepers?",
+    "alt": "Todos los detalles en Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias diarias de videojuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
