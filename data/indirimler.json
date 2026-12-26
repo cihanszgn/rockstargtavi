@@ -1,5 +1,5 @@
 {
- "guncel": "2026-12-25T11:40:56Z",
+ "guncel": "2026-12-26T11:09:21Z",
  "kaynak": "https://www.cheapshark.com",
  "magazalar": [
   {
@@ -87,6 +87,23 @@
    "enDusuk": 1.23
   },
   {
+   "dealID": "Rq5q1q7w6jdc8AR9z%2FSNQVM8OFID3tMIxpIEHwLU9SI%3D",
+   "gameID": "247685",
+   "title": "Marvels Midnight Suns Digital Edition",
+   "storeID": "23",
+   "salePrice": 6.78,
+   "normalPrice": 79.99,
+   "savings": 91.52,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-digitalplus-edition-steam/cover-180-1a15a6.jpg",
+   "enDusuk": 6.75
+  },
+  {
    "dealID": "RQOvZtfJANbexKgCW1RpkgzNp%2Beklz65sWIDTaoa484%3D",
    "gameID": "277506",
    "title": "Warhammer Age of Sigmar: Realms of Ruin Deluxe Edition",
@@ -136,23 +153,6 @@
    "dealRating": 10.0,
    "thumb": "https://sttc.gamersgate.com/images/product/rims-ultimate-edition/cover-180-18e225.jpg",
    "enDusuk": 3.47
-  },
-  {
-   "dealID": "SBHNYrVuxTxahGqelM6hW%2BNsuj1WJbY5BlBRT5SqBrw%3D",
-   "gameID": "324208",
-   "title": "Sea of Stars: Sunset Edition",
-   "storeID": "25",
-   "salePrice": 0.0,
-   "normalPrice": 34.99,
-   "savings": 100.0,
-   "metacriticScore": 0,
-   "steamRatingText": "Very Positive",
-   "steamRatingPercent": 88,
-   "steamAppID": "1244090",
-   "releaseDate": 0,
-   "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1244090/07c31553c860220fcdae733c9a42b2c20eb23fda/capsule_231x87.jpg?t=1796951944",
-   "enDusuk": 0.0
   },
   {
    "dealID": "ut1jqPlDrAYP%2BfA%2BWwDTf7DX%2B69aQWre5UlfuOLtLwE%3D",
@@ -227,9 +227,9 @@
    "gameID": "210040",
    "title": "One Punch Man: A Hero Nobody Knows Deluxe Edition",
    "storeID": "23",
-   "salePrice": 6.06,
+   "salePrice": 6.12,
    "normalPrice": 79.99,
-   "savings": 92.42,
+   "savings": 92.35,
    "metacriticScore": 0,
    "steamRatingText": null,
    "steamRatingPercent": 0,
@@ -244,9 +244,9 @@
    "gameID": "198716",
    "title": "ONE PIECE World Seeker Deluxe Edition",
    "storeID": "23",
-   "salePrice": 6.97,
+   "salePrice": 7.03,
    "normalPrice": 89.99,
-   "savings": 92.25,
+   "savings": 92.19,
    "metacriticScore": 0,
    "steamRatingText": null,
    "steamRatingPercent": 0,
@@ -261,9 +261,9 @@
    "gameID": "202932",
    "title": "CODE VEIN Deluxe Edition",
    "storeID": "23",
-   "salePrice": 6.51,
+   "salePrice": 6.57,
    "normalPrice": 79.99,
-   "savings": 91.86,
+   "savings": 91.79,
    "metacriticScore": 0,
    "steamRatingText": null,
    "steamRatingPercent": 0,
@@ -289,6 +289,23 @@
    "dealRating": 10.0,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/75825/capsule_231x87.jpg?t=1705948029",
    "enDusuk": 2.81
+  },
+  {
+   "dealID": "kLfuyLyZJgNuObTJCt4wjmEqDdaf23ZyHy6AQzWv0dc%3D",
+   "gameID": "287418",
+   "title": "Test Drive Unlimited Solar Crown  Gold Edition",
+   "storeID": "23",
+   "salePrice": 11.95,
+   "normalPrice": 79.99,
+   "savings": 85.06,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://sttc.gamersgate.com/images/product/test-drive-unlimited-solar-crown-gold-edition/cover-180-c93df1.jpg",
+   "enDusuk": 10.39
   },
   {
    "dealID": "U2ne5odE6WKyoSROQN8D2OX2aRN8CJrxoFxZ%2BktLaHg%3D",
@@ -325,21 +342,21 @@
    "enDusuk": 7.99
   },
   {
-   "dealID": "F8faVcyMkqQ%2F3pG%2FpBGHVLhCp4E3chFoA23zHsowhyk%3D",
-   "gameID": "247685",
-   "title": "Marvels Midnight Suns Digital Edition",
-   "storeID": "21",
-   "salePrice": 7.49,
+   "dealID": "fYnuwa6Wo4bsWJriS6m72su%2BXwtlDaqzaMQuTaQY%2Bj4%3D",
+   "gameID": "213719",
+   "title": "Omega Labyrinth Life - Deluxe Edition",
+   "storeID": "23",
+   "salePrice": 12.78,
    "normalPrice": 79.99,
-   "savings": 90.64,
+   "savings": 84.02,
    "metacriticScore": 0,
    "steamRatingText": null,
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
    "dealRating": 10.0,
-   "thumb": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-digitalplus-edition-steam/cover-180-1a15a6.jpg",
-   "enDusuk": 6.75
+   "thumb": "https://sttc.gamersgate.com/images/product/omega-labyrinth-life-deluxe-edition/cover-180-4b5d80.jpg",
+   "enDusuk": 10.65
   },
   {
    "dealID": "6FgBtLeVAhfRHQicVsUlIBV2YA4PmAQMbgcTakTWz3k%3D",
@@ -478,6 +495,23 @@
    "enDusuk": 6.27
   },
   {
+   "dealID": "90wST8tlULCWRPj8dLw4qVYmGEzueBlsqD36g5J6bRE%3D",
+   "gameID": "285770",
+   "title": "CUSTOM MECH WARS ULTIMATE EDITION",
+   "storeID": "23",
+   "salePrice": 12.98,
+   "normalPrice": 74.99,
+   "savings": 82.69,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://sttc.gamersgate.com/images/product/custom-mech-wars-ultimate-edition/cover-180-572cfa.jpg",
+   "enDusuk": 11.39
+  },
+  {
    "dealID": "GQYhHzOtQcCuICwD5sXBHG91ZHdsyxYRQbVgR%2Bs4Kbc%3D",
    "gameID": "204097",
    "title": "Need for Speed Heat Deluxe Edition",
@@ -510,6 +544,23 @@
    "dealRating": 10.0,
    "thumb": "https://cdn2.unrealengine.com/egs-battlefield2042eliteedition-dice-editions-s2-1200x1600-ba446511ada9.jpg",
    "enDusuk": 4.49
+  },
+  {
+   "dealID": "4EkSrrYLD%2FiAeRxElkRrbhbqILnmxJj22obxAna%2Bwds%3D",
+   "gameID": "222843",
+   "title": "Borderlands 3: Ultimate Edition",
+   "storeID": "23",
+   "salePrice": 16.89,
+   "normalPrice": 99.99,
+   "savings": 83.11,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://sttc.gamersgate.com/images/product/borderlands-3-ultimate-edition-steam/cover-180-4b55a5.jpg",
+   "enDusuk": 16.36
   },
   {
    "dealID": "OdeM7qNg%2BMU8PRSFbbLMRYEP33iCTpZ%2BoG1PLLyuG%2Bw%3D",
@@ -563,23 +614,6 @@
    "enDusuk": 8.95
   },
   {
-   "dealID": "FSntRT8r4zzPEj51KfIIucloVbaMvIltw03ZFe79V2I%3D",
-   "gameID": "250301",
-   "title": "Hogwarts Legacy: Digital Deluxe Edition",
-   "storeID": "23",
-   "salePrice": 5.7,
-   "normalPrice": 69.99,
-   "savings": 91.86,
-   "metacriticScore": 0,
-   "steamRatingText": null,
-   "steamRatingPercent": 0,
-   "steamAppID": null,
-   "releaseDate": 0,
-   "dealRating": 10.0,
-   "thumb": "https://cdn.fanatical.com/production/product/400x225/84c9abcd-0085-40bf-bb00-c3ff9b423e4a.jpeg",
-   "enDusuk": 5.77
-  },
-  {
    "dealID": "o1xlhLpb3VyKF7qgLENW3eVPY0GWlZJTHsDUoEY%2FUvU%3D",
    "gameID": "252842",
    "title": "LEGO Star Wars: The Skywalker Saga Galactic Edition",
@@ -614,21 +648,21 @@
    "enDusuk": 7.69
   },
   {
-   "dealID": "OdCKe107lqKxgMVPq1CjObTbgF0lF3ewrwLsKibrAS8%3D",
-   "gameID": "242112",
-   "title": "The Quarry Deluxe Edition",
+   "dealID": "FSntRT8r4zzPEj51KfIIucloVbaMvIltw03ZFe79V2I%3D",
+   "gameID": "250301",
+   "title": "Hogwarts Legacy: Digital Deluxe Edition",
    "storeID": "23",
-   "salePrice": 5.9,
+   "salePrice": 5.79,
    "normalPrice": 69.99,
-   "savings": 91.57,
+   "savings": 91.73,
    "metacriticScore": 0,
    "steamRatingText": null,
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
    "dealRating": 10.0,
-   "thumb": "https://sttc.gamersgate.com/images/product/the-quarry-deluxe-edition/cover-180-c14ad4.jpg",
-   "enDusuk": 5.86
+   "thumb": "https://cdn.fanatical.com/production/product/400x225/84c9abcd-0085-40bf-bb00-c3ff9b423e4a.jpeg",
+   "enDusuk": 5.77
   },
   {
    "dealID": "GbuwYYGcMsW8hFsmf9xqtSqxJDG2ePqShKtL%2B3hcgdM%3D",
@@ -648,21 +682,21 @@
    "enDusuk": 5.59
   },
   {
-   "dealID": "fYnuwa6Wo4bsWJriS6m72su%2BXwtlDaqzaMQuTaQY%2Bj4%3D",
-   "gameID": "213719",
-   "title": "Omega Labyrinth Life - Deluxe Edition",
+   "dealID": "OdCKe107lqKxgMVPq1CjObTbgF0lF3ewrwLsKibrAS8%3D",
+   "gameID": "242112",
+   "title": "The Quarry Deluxe Edition",
    "storeID": "23",
-   "salePrice": 11.77,
-   "normalPrice": 79.99,
-   "savings": 85.29,
+   "salePrice": 5.93,
+   "normalPrice": 69.99,
+   "savings": 91.53,
    "metacriticScore": 0,
    "steamRatingText": null,
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
    "dealRating": 10.0,
-   "thumb": "https://sttc.gamersgate.com/images/product/omega-labyrinth-life-deluxe-edition/cover-180-4b5d80.jpg",
-   "enDusuk": 10.65
+   "thumb": "https://sttc.gamersgate.com/images/product/the-quarry-deluxe-edition/cover-180-c14ad4.jpg",
+   "enDusuk": 5.86
   },
   {
    "dealID": "MPCjswiIjElCZZau8W23nE39vyXSb%2FUd00SQQrfjSyw%3D",
@@ -697,23 +731,6 @@
    "dealRating": 10.0,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/1150220/a0ced8851916c07adebcaff392330545e078fe1d/capsule_231x87.jpg?t=1738590604",
    "enDusuk": 6.09
-  },
-  {
-   "dealID": "1FgTMMUmnTfwWDP8weQUh35nmwjV0PXWMZVkdRscq9o%3D",
-   "gameID": "293097",
-   "title": "Back 4 Blood Ultimate",
-   "storeID": "30",
-   "salePrice": 8.88,
-   "normalPrice": 99.99,
-   "savings": 91.12,
-   "metacriticScore": 0,
-   "steamRatingText": null,
-   "steamRatingPercent": 0,
-   "steamAppID": null,
-   "releaseDate": 0,
-   "dealRating": 10.0,
-   "thumb": "https://www.indiegalacdn.com/get_store_img?img=store-img_game/games/medium/924970_ultimate.jpg&s=medium",
-   "enDusuk": 8.88
   }
  ]
 }
