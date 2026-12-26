@@ -14,8 +14,11 @@ import tempfile
 import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import klip_gozetim  # noqa: E402
 import klip_kilit as kk  # noqa: E402
 import klip_otomatik as ko  # noqa: E402
+import klip_sosyal as ks  # noqa: E402
+import klip_yayin  # noqa: E402
 import uyanik_tut  # noqa: E402
 import yayin_klip as yk  # noqa: E402
 
@@ -57,10 +60,29 @@ def yayinci_turu(ad: str, log: ko.Gunluk) -> tuple[int, bool]:
     return yeni, hata
 
 
+def _nobet(log: ko.Gunluk) -> None:
+    """Değerlendiren (Neon/Claude) değiştiyse Telegram'a bir satır; 3 saatlik turu beklemeden."""
+    if ks._buyuk_mod(ks.buyuk_ayar() or {}):
+        klip_gozetim.nobet_bildir(calisma=ko.CALISMA, cikti=log.yaz)
+
+
+def _gozetim(log: ko.Gunluk) -> None:
+    """3 saatlik turla aynı sessiz durma alarmı (günde bir; kaydı ortak)."""
+    if not ks._buyuk_mod(ks.buyuk_ayar() or {}):
+        return
+    try:
+        uygun = len(klip_yayin.otomatik_bekleyenler(klip_gozetim._manifest_oku()))
+    except Exception:  # noqa: BLE001 - tur_sonu okunamayan kaydı kendisi bildirir
+        uygun = 0
+    klip_gozetim.tur_sonu(calisma=ko.CALISMA, cikti=log.yaz, satirlar=log.satirlar, bekliyor=uygun, uygun=uygun,
+                          simdi=time.time(), hata_sayisi=0)
+
+
 def main() -> int:
     log = ko.Gunluk(ko.GUNLUK / f"canli-{time.strftime('%Y-%m-%d')}.log")
     hatali = False
     try:
+        _nobet(log)
         try:
             yayincilar = {y["ad"]: y for y in yk.ayar_yukle(ko.AYAR)["yayincilar"] if y["etkin"] and y["platform"] == "kick"}
         except (OSError, ValueError, KeyError, yk.KlipHatasi) as e:
@@ -95,8 +117,10 @@ def main() -> int:
                 ko.sira_yaz(ad, ko.CALISMA / SIRA_ADI)
                 if yeni:
                     ko.panel_hazir_adimi(log)
+                _nobet(log)
         return int(hatali)
     finally:
+        _gozetim(log)
         log.kapat()
 
 

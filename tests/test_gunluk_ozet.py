@@ -147,6 +147,31 @@ def test_da5_ve_da8_katman_tavanlari_ve_engelli_bekliyor_vod_gorunur(tmp_path, m
     assert "Engelli bekleyen VOD (1): Eray (sıfırlanma: 2026-12-16 09:00)" in metin
 
 
+def test_claude_durumu_ozette_yalniz_yedek_acikken_gorunur(tmp_path, monkeypatch):
+    import bm_claude as bc
+    ayar = _temel_ayar()
+    ayar["buyuk_model"].update(komixi_etkin=True, claude_yedek=True, claude_gunluk_tavan=40)
+    simdi = datetime.datetime(2026, 12, 27, 21, 0, tzinfo=go.IST_TZ)
+    monkeypatch.setattr(bm, "buyuk_model_ayari", lambda a=None: dict((a or ayar)["buyuk_model"]))
+    monkeypatch.setattr(bm, "saglayici_soguma_bitisi", lambda s, m, **kw: (simdi.timestamp() + 7200, "limit"))
+    monkeypatch.setattr(bm, "claude_devralabilir", lambda rol="", **kw: bc.ucretli_kapali(tmp_path) is None)
+    monkeypatch.setattr(bc, "bugun", lambda vd, simdi=None: 12)
+
+    def satir():
+        ozet = go.ozet_hesapla(simdi=simdi, alarm_saat=18, veri_dizin=tmp_path, gonderilenler={}, klipler={"ogeler": {}},
+                               videolar={}, icerik={}, ayarlar=ayar, yayin_dizin=tmp_path)
+        return next((s for s in go.ozet_metni(ozet).splitlines() if "Claude" in s), None)
+
+    assert satir() == "Komixi'yi şu an Claude değerlendiriyor (bugün 12/40 istek; Neon'un bekleme sonu: 27.12 23:00)"
+    bc.ucretli_kapat(tmp_path, "test", simdi.timestamp())
+    assert satir() == ("Komixi değerlendirmesi bekliyor, Claude da kullanılamıyor (bugün 12/40 istek; Neon'un bekleme sonu: "
+                       "27.12 23:00). Ücretli ek kullanım yüzünden kapalı; açmak: py tools/bm_claude.py ucretli-ac")
+    monkeypatch.setattr(bm, "saglayici_soguma_bitisi", lambda s, m, **kw: (None, None))
+    assert satir().startswith("Komixi'yi Neon değerlendiriyor (Claude bugün 12/40 istek)")
+    ayar["buyuk_model"]["claude_yedek"] = False
+    assert satir() is None
+
+
 def _video_bekleyen_ozeti(tmp_path, haberler, videolar=None, *, senaryosuz=(), **video):
     """`haberler`: (id, eklenme, hype[, tarih]). Senaryo dosyaları tmp_path'te; ağ denenirse test düşer."""
     dizin = tmp_path / "video" / "senaryo"

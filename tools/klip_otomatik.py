@@ -271,6 +271,8 @@ def main(argv=None) -> int:
     toplam, hatali = 0, 0
     gizli_hata = 0  # yalnız gizli yükleme aşaması; üretici çıkış kodu yükleme alarmı sayılmaz
     buyuk, sonuc = False, {}
+    import klip_gozetim
+    nobet = lambda: buyuk and klip_gozetim.nobet_bildir(calisma=CALISMA, cikti=log.yaz)  # noqa: E731
     uyku = contextlib.ExitStack()
     try:
         if not kuru:  # tur sürerken bilgisayar boşta uykuya geçmesin; tur bitince (hata olsa da) bırakılır
@@ -285,6 +287,7 @@ def main(argv=None) -> int:
             except (OSError, subprocess.SubprocessError):
                 commit = "okunamadı"
             log.yaz(f"Çalışan commit: {commit}")
+        nobet()
         try:
             adlar = yayincilar()
         except (OSError, ValueError, KeyError) as e:
@@ -338,6 +341,7 @@ def main(argv=None) -> int:
                 sira_yaz(ad)
             if n:
                 panel_hazir_adimi(log, kuru)
+            nobet()
         sayim = panel_hazir_adimi(log, kuru) or {}
         buyuk = not kuru and ks._buyuk_mod(ks.buyuk_ayar() or {})
         if buyuk:
@@ -362,7 +366,7 @@ def main(argv=None) -> int:
                 hatali += 1
                 gizli_hata += 1
             buyuk = ks._buyuk_mod(ks.buyuk_ayar() or {})
-            import klip_gozetim
+            nobet()
             if buyuk:
                 klip_gozetim.butce_gunlugu(log.yaz)
                 # Yapılandırılmış sonuç varsa başlık içerebilen özel tur çıktısını yorumlama.
@@ -382,7 +386,6 @@ def main(argv=None) -> int:
         if not buyuk:
             raise
         log.yaz(f"HATA: otomatik klip turu tamamlanamadı: {type(e).__name__}: {e}")
-        import klip_gozetim
         klip_gozetim.tur_sonu(calisma=CALISMA, cikti=log.yaz, satirlar=log.satirlar,
                               bekliyor=0, simdi=time.time(), hata_sayisi=gizli_hata + 1)
         log.yaz(f"Uyarı: {hatali + 1} adımda hata oldu (ayrıntı yukarıda)")

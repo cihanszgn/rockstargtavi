@@ -32,6 +32,9 @@ class CanliTur(unittest.TestCase):
         self.hazir = mock.patch.object(ko, "panel_hazir_adimi", return_value={}).start()
         mock.patch.object(yk, "canli_vod", side_effect=self.vod).start()
         self.uyanik = mock.patch.object(kc.uyanik_tut, "uyanik").start()
+        self.nobet = mock.patch.object(kc.klip_gozetim, "nobet_bildir").start()
+        self.alarm = mock.patch.object(kc.klip_gozetim, "tur_sonu").start()
+        self.buyuk = mock.patch.object(kc.ks, "_buyuk_mod", return_value=True).start()
 
     def vod(self, y, *a, **k):
         if y["ad"] in getattr(self, "bozuk", ()):
@@ -55,6 +58,22 @@ class CanliTur(unittest.TestCase):
             self.assertEqual(self.calistir(), 0)
         self.assertEqual((self.cagri, self.uyanik.call_count), ([], 0))
         self.assertIn("canlı yayın yok", self.log())
+
+    def test_canli_tur_ayni_alarmi_besler_ve_devri_hemen_bildirir(self):
+        import klip_yayin
+        with mock.patch.object(klip_yayin, "otomatik_bekleyenler", return_value=["x", "y"]):
+            self.canli = {"A", "B"}
+            self.calistir()
+        self.assertEqual(self.alarm.call_count, 1)
+        self.assertEqual({k: self.alarm.call_args.kwargs[k] for k in ("calisma", "uygun", "hata_sayisi")},
+                         {"calisma": ko.CALISMA, "uygun": 2, "hata_sayisi": 0})
+        self.assertGreaterEqual(self.nobet.call_count, 3)           # başta ve her yayıncıdan sonra
+        self.canli = set()
+        self.calistir()                                              # canlı yokken de durum bildirilir
+        self.assertEqual((self.alarm.call_count, self.nobet.call_count > 3), (2, True))
+        self.buyuk.return_value, onceki = False, self.nobet.call_count
+        self.calistir()                                              # otomatik yükleme kapalıyken alarm da yok
+        self.assertEqual((self.alarm.call_count, self.nobet.call_count), (2, onceki))
 
     def test_yalniz_canli_kick_yayincisi_kilit_altinda_islenir(self):
         self.canli = {"A", "C", "Y"}

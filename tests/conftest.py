@@ -120,6 +120,7 @@ if _TOOLS_STR not in sys.path:
 
 import buyuk_model as _bm  # noqa: E402
 import gunluk_ozet as _go  # noqa: E402
+import klip_gozetim as _kg  # noqa: E402
 import klip_otomatik as _kot  # noqa: E402
 import klip_sosyal as _ks  # noqa: E402
 import klip_yayin as _ky  # noqa: E402
@@ -229,6 +230,7 @@ def _komixi_ayari_yalit(monkeypatch):
     monkeypatch.setattr(_ky, "sosyal_ayar_oku", _izole_ky_sosyal_ayar_oku)
     monkeypatch.setattr(_kot, "kalite_ozeti", _izole_kot_kalite_ozeti)
     monkeypatch.setattr(_kot, "en_yeni_once", lambda adlar, log: list(adlar))  # aslı yayın listesini ağdan okur
+    monkeypatch.setattr(_kg, "_manifest_oku", lambda: {})  # aslı canlı data/klipler.json'u okur
     monkeypatch.setattr(_go, "ozet_hesapla", _izole_go_ozet_hesapla)
     monkeypatch.setattr(_sy, "AYAR", _AYARLAR_KAPALI)
     monkeypatch.setattr(_sd, "ayarlar", _izole_sd_ayarlar)

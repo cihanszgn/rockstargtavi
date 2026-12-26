@@ -356,6 +356,14 @@ def ozet_hesapla(
     }
     if buyuk_hat is not None:
         sonuc["buyuk_hat"] = buyuk_hat
+        if b_ayar.get("claude_yedek") is True:
+            import bm_claude
+            import klip_gozetim
+            an = now_ist.timestamp()
+            kim, bitis = klip_gozetim.degerlendiren(bm, vd, an)
+            sonuc["claude"] = {"kim": kim, "bugun": bm_claude.bugun(vd, an), "tavan": bm_claude.gunluk_tavan(b_ayar),
+                               "neon_bitis": klip_gozetim._saat(bitis) if bitis else None,
+                               "ucretli_kapali": bm_claude.ucretli_kapali(vd) is not None}
     videosu_bekleyen = _videosu_bekleyen(haberler, vid_m.get("videolar"), ayar, kok, now_ist)
     if videosu_bekleyen:
         sonuc["videosu_bekleyen"] = videosu_bekleyen
@@ -396,6 +404,18 @@ def _buyuk_hat_satirlari(h: Any) -> list[str]:
     return s
 
 
+def _claude_satiri(c: dict[str, Any]) -> str:
+    istek = f"bugün {'?' if c['bugun'] is None else c['bugun']}/{c['tavan']} istek"
+    parantez = f"({istek}; Neon'un bekleme sonu: {c['neon_bitis']})"
+    s = {"neon": f"Komixi'yi Neon değerlendiriyor (Claude {istek})",
+         "claude": f"Komixi'yi şu an Claude değerlendiriyor {parantez}",
+         "yok": f"Komixi değerlendirmesi bekliyor, Claude da kullanılamıyor {parantez}"}[c["kim"]]
+    if c["ucretli_kapali"]:
+        s += (". Ücretli ek kullanım yüzünden kapalı; açmak: " if c["kim"] == "yok" else
+              ". Claude ücretli ek kullanım yüzünden kapalı; açmak: ") + "py tools/bm_claude.py ucretli-ac"
+    return s
+
+
 def ozet_metni(ozet: dict[str, Any]) -> str:
     """Format daily summary into a concise Turkish Telegram message."""
     baslik = (
@@ -424,6 +444,8 @@ def ozet_metni(ozet: dict[str, Any]) -> str:
                 for kt, v in onc.items()
             )
             satirlar.append(f"  {ad} katmanları: {parcalar}")
+    if ozet.get("claude"):
+        satirlar.append(_claude_satiri(ozet["claude"]))
     if b.get("bozuk"):
         satirlar.append("UYARI: Bütçe defteri okunamadı/bozuk (kapalı-güvenli engelli)")
     if ozet.get("engelli"):

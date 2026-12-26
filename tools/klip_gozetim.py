@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
 import pathlib
 import re
+import time
 from collections import Counter
 from zoneinfo import ZoneInfo
 
@@ -23,6 +25,113 @@ def _epoch(zaman):
         return dt.datetime.fromisoformat(str(zaman).replace("Z", "+00:00")).timestamp()
     except (ValueError, TypeError, OSError, OverflowError):
         return 0
+
+
+def _saat(epoch) -> str:
+    return dt.datetime.fromtimestamp(epoch, ZoneInfo("Europe/Istanbul")).strftime("%d.%m %H:%M")
+
+
+def _telegram(metin: str) -> bool:
+    """The channel sends old Markdown: one bare `_` (BEKLIYOR_KOTA) would make Telegram drop the whole message."""
+    import klip_sosyal as ks
+    import klip_yayin
+    return klip_yayin.telegram_gonder(ks._telegram_kacis(metin))
+
+
+def _manifest_oku() -> dict:
+    import klip_sosyal as ks
+    import klip_yayin
+    return ks.yukle(klip_yayin.manifest_yolu(None))
+
+
+def red_ozeti(manifest: dict, simdi: float) -> dict | None:
+    """The last 24 hours' reviewed clips when every one was rejected: count, best score, pass mark; else None.
+    A clip stopped before a seat gave it a score was not reviewed."""
+    puanlar, sinir = [], (0.0, None)
+    for e in (manifest.get("ogeler") or {}).values():
+        k = e.get("kalite") if isinstance(e, dict) else None
+        zaman = _epoch(k.get("zaman")) if isinstance(k, dict) else 0
+        koltuklar = (k.get("juri") or {}).get("koltuklar") if zaman and simdi - zaman < 86400 else None
+        if not koltuklar:
+            continue
+        if k.get("onay") is True:
+            return None
+        puanlar.append(float(k.get("puan") or (koltuklar.get("neon") or {}).get("puan") or 0))
+        sinir = max(sinir, (zaman, (k.get("esikler") or {}).get("juri_min_puan")), key=lambda x: x[0])
+    return {"adet": len(puanlar), "en_yuksek": max(puanlar), "sinir": sinir[1]} if puanlar else None
+
+
+def degerlendiren(bm, vd, simdi=None) -> tuple[str, float | None]:
+    """Who judges Komixi clips right now, read-only: ("neon" | "claude" | "yok", moment Neon's pause ends)."""
+    import bm_claude
+    bitisler = [bm.saglayici_soguma_bitisi(s, bm.NEON_MODEL, veri_dizin=vd, simdi=simdi)[0] for s in ("gemini", "antigravity")]
+    if None in bitisler:
+        return "neon", None
+    return ("claude" if bm.claude_devralabilir(bm_claude.ILK_KOLTUK_ROLU, veri_dizin=vd, simdi=simdi) else "yok"), min(bitisler)
+
+
+def _neon_yanitladi(vd, sonra: float) -> bool:
+    """A Neon call that worked after `sonra`. An elapsed pause alone is no proof: the next call may be refused again."""
+    try:
+        with open(vd / "cagri-gunluk.jsonl", "rb") as f:
+            f.seek(max(0, f.seek(0, 2) - 262144))
+            satirlar = f.read().decode("utf-8", "replace").splitlines()
+    except FileNotFoundError:
+        return False
+    for s in satirlar:
+        try:
+            k = json.loads(s)
+        except ValueError:  # first line cut by the seek
+            continue
+        if (isinstance(k, dict) and k.get("ok") is True and k.get("saglayici") in ("gemini", "antigravity")
+                and not k.get("onbellek") and _epoch(k.get("zaman_utc")) > sonra):
+            return True
+    return False
+
+
+def nobet_bildir(*, calisma, cikti, simdi=None):
+    """One Telegram line per change of the judging seat (Neon, Claude, nobody) and one when paid use closed Claude.
+    The state file holds what the owner was last TOLD, so an undelivered line is retried by the next round."""
+    try:
+        import bm_claude
+        import buyuk_model as bm
+        if bm.buyuk_model_ayari().get("claude_yedek") is not True:
+            return
+        vd = bm.veri_dizini()
+        yol = pathlib.Path(calisma) / "klip-nobet.json"
+        with bm_depo.kilit(bm_depo.kilit_yolu(yol), bekle_sn=0):
+            try:
+                eski, _ = bm_depo.oku_sikica(yol)
+            except bm_depo.DepoYok:
+                eski = {}
+            an = time.time() if simdi is None else simdi
+            kim, bitis = degerlendiren(bm, vd, simdi)
+            onceki = eski.get("kim", "neon")
+            if kim == "neon" != onceki and not _neon_yanitladi(vd, eski.get("zaman", 0)):
+                kim = onceki
+            ucretli = bm_claude.ucretli_kapali(vd)
+            yeni = {"kim": kim, "ucretli": (ucretli.get("zaman") or "?") if ucretli else None,
+                    "zaman": eski.get("zaman", 0) if kim == onceki else an}
+            ne_zaman = f" (Neon'un bekleme sonu: {_saat(bitis)})" if bitis else ""
+            satirlar = []
+            if ucretli and yeni["ucretli"] != eski.get("ucretli"):
+                satirlar.append("Claude ücretli ek kullanıma geçti, kapattım. Sen açana kadar kapalı kalır "
+                                "(açmak: py tools/bm_claude.py ucretli-ac).")
+            if kim != onceki:
+                satirlar.append({"neon": "klipleri yeniden Neon değerlendiriyor.",
+                                 "claude": f"Neon'un hakkı doldu, klipleri Claude değerlendiriyor{ne_zaman}.",
+                                 "yok": f"Neon'dan sonra Claude da kullanılamıyor, klipler bekliyor{ne_zaman}."}[kim])
+            if satirlar and not _telegram("Komixi: " + "\n".join(satirlar)):
+                cikti("UYARI: değerlendiren değişikliği Telegram'a gönderilemedi; sonraki turda yeniden denenir")
+                return
+            if yeni != eski:
+                bm_depo.yaz_atomik(yol, yeni)
+            if satirlar:
+                cikti("Değerlendiren değişti, Telegram gönderildi: " + " ".join(satirlar))
+    except bm_depo.KilitAlinamadi:
+        pass  # another round is telling it right now
+    except Exception as e:  # gözlem üretim turunu düşürmez
+        cikti(f"UYARI: değerlendiren bildirimi tamamlanamadı: {type(e).__name__}")
 
 
 def _antigravity_tavani(bm) -> int:
@@ -69,14 +178,14 @@ def butce_gunlugu(cikti, *, veri_dizin=None, simdi=None):
         cikti(f"Komixi bütçesi: okunamadı ({type(e).__name__})")
 
 
-def sessiz_alarm(*, calisma, cikti, simdi, bekliyor, kayit, nedenler, sifirlama=None):
+def sessiz_alarm(*, calisma, cikti, simdi, bekliyor, kayit, nedenler, sifirlama=None, red=None):
     """Durumu göndermeden önce rezerve eder: ağ hatasında bile aynı gün ikinci deneme yoktur."""
     try:
         son = max((_epoch(v.get("zaman") or v.get("niyet_zamani")) for v in gizli_tamam(kayit).values()), default=0)
         ariza = any(nedenler.get(n) for n in ARIZA_SINIFLARI)
         if simdi - son < 86400 and not ariza:
             return
-        if not bekliyor and not ariza:
+        if not bekliyor and not ariza and not red:
             return
         gun = dt.datetime.fromtimestamp(simdi, ZoneInfo("Europe/Istanbul")).date().isoformat()
         yol = pathlib.Path(calisma) / "klip-sessiz-alarm.json"
@@ -92,11 +201,13 @@ def sessiz_alarm(*, calisma, cikti, simdi, bekliyor, kayit, nedenler, sifirlama=
                   else "otomatik gizli YouTube yükleme hatası")
         metin = (f"Komixi: {baslik}; bekleyen: {bekliyor}.\n"
                  + ("\n".join(f"{n}: {s}" for n, s in sorted(nedenler.items()) if s)
-                    or f"SINIFI_BILINMIYOR: {bekliyor}"))
+                    or ("" if red else f"SINIFI_BILINMIYOR: {bekliyor}"))).rstrip("\n")
+        if red:
+            metin += (f"\nSon 24 saatte incelenen {red['adet']} klip elendi, geçen yok: en yüksek puan {red['en_yuksek']:g}, "
+                      f"sınır {red['sinir'] if red['sinir'] is None else format(red['sinir'], 'g')}.")
         if sifirlama:
             metin += f"\nKota sıfırlanması: {sifirlama}"
-        import klip_yayin
-        ok = klip_yayin.telegram_gonder(metin)
+        ok = _telegram(metin)
         cikti("Sessiz durma alarmı: " + ("Telegram gönderildi" if ok else "Telegram gönderilemedi; günlük deneme kaydedildi"))
     except Exception as e:  # gözlem hiçbir durumda üretim turunu düşürmez
         cikti(f"UYARI: sessiz durma alarmı tamamlanamadı: {type(e).__name__}")
@@ -138,6 +249,11 @@ def tur_sonu(*, calisma, cikti, satirlar, bekliyor, simdi, kayit=None, uygun=0, 
             pass
         except Exception:
             nedenler["KanitOkunamadi"] += 1
+        red = None
+        try:
+            red = red_ozeti(_manifest_oku(), simdi)
+        except Exception:
+            nedenler["KanitOkunamadi"] += 1
         sifirlama = None
         durum = bm_engel.kanal_durumu("komixi", simdi, veri_dizin=vd)
         if durum.get("engelli"):
@@ -154,6 +270,6 @@ def tur_sonu(*, calisma, cikti, satirlar, bekliyor, simdi, kayit=None, uygun=0, 
                 nedenler["KanitOkunamadi"] += 1
         sessiz_alarm(calisma=calisma, cikti=cikti, simdi=simdi, bekliyor=uygun,
                      kayit=klip_yayin.gonderilenler_oku() if kayit is None else kayit,
-                     nedenler=nedenler, sifirlama=sifirlama)
+                     nedenler=nedenler, sifirlama=sifirlama, red=red)
     except Exception as e:
         cikti(f"UYARI: tur gözlemi tamamlanamadı: {type(e).__name__}")

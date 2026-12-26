@@ -15,7 +15,8 @@ import klip_yayin as ky
 @pytest.fixture
 def alarm(tmp_path, monkeypatch):
     messages, lines = [], []
-    monkeypatch.setattr(ky, "telegram_gonder", lambda text: messages.append(text) or True)
+    # Kept as the owner reads it: Telegram drops the backslash of an escaped character.
+    monkeypatch.setattr(ky, "telegram_gonder", lambda text: messages.append(text.replace("\\", "")) or True)
     now = dt.datetime(2026, 12, 21, 12, tzinfo=dt.timezone.utc).timestamp()
 
     def run(**kw):
@@ -234,3 +235,126 @@ def test_producer_block_is_failure_evidence(alarm, monkeypatch):
     kg.tur_sonu(calisma=work, cikti=lines.append, bekliyor=0, simdi=now, kayit={},
                 satirlar=["  A: engelli_bekliyor (en erken sıfırlanma: ?): kota"])
     assert "engelli: 1" in messages[0]
+
+
+def test_alarm_text_is_escaped_for_telegram(alarm, monkeypatch):
+    """The n8n node sends old Markdown: one bare underscore (BEKLIYOR_KOTA) makes Telegram drop the whole message."""
+    import re
+    run, *_ = alarm
+    raw = []
+    monkeypatch.setattr(ky, "telegram_gonder", lambda text: raw.append(text) or True)
+    run(nedenler={"BEKLIYOR_KOTA": 2})
+    assert "BEKLIYOR\\_KOTA: 2" in raw[0] and not re.search(r"(?<!\\)_", raw[0])
+
+
+def rejected(when, first=None, median=0, limit=7.0, approved=False):
+    seats = {"neon": {"puan": first}} if first is not None else {}
+    stamp = dt.datetime.fromtimestamp(when, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return {"tur": "klip", "kalite": {"zaman": stamp, "onay": approved, "puan": median, "esikler": {"juri_min_puan": limit},
+                                      "juri": {"onay": approved, "koltuklar": seats} if seats else None}}
+
+
+def test_reviewed_but_all_rejected_for_a_day_alerts(alarm, monkeypatch):
+    import buyuk_model as bm
+    _, messages, lines, work, now = alarm
+    monkeypatch.setattr(bm, "veri_dizini", lambda: work / "empty")
+    items = {"a": rejected(now - 60, 4.5), "b": rejected(now - 3600, 8, median=6.5), "c": rejected(now - 86000, 5),
+             "old": rejected(now - 90000, 9), "never-reviewed": rejected(now - 60), "x": {"tur": "klip", "kalite": None}}
+    monkeypatch.setattr(kg, "_manifest_oku", lambda: {"ogeler": items})
+    args = dict(calisma=work, cikti=lines.append, satirlar=[], bekliyor=0, simdi=now)
+    kg.tur_sonu(**args, kayit={"ok": record(now - 80000)})
+    assert messages == []                                            # an upload within the day: no stall
+    for _ in range(2):
+        kg.tur_sonu(**args, kayit={"ok": record(now - 90000)})
+    assert len(messages) == 1
+    for part in ("gizli YouTube yüklemesi yok", "3 klip", "en yüksek puan 6.5", "sınır 7"):
+        assert part in messages[0]
+
+
+def test_unreadable_manifest_never_breaks_the_alarm(alarm, monkeypatch):
+    import buyuk_model as bm
+    _, messages, lines, work, now = alarm
+    monkeypatch.setattr(bm, "veri_dizini", lambda: work / "empty")
+    for bad in (lambda: (_ for _ in ()).throw(OSError("disk")), lambda: {"ogeler": {"a": 3, "b": {"kalite": {"zaman": 5}}}}):
+        monkeypatch.setattr(kg, "_manifest_oku", bad)
+        kg.tur_sonu(calisma=work, cikti=lines.append, satirlar=[], bekliyor=0, simdi=now, kayit={})
+    assert messages == ["Komixi: son 24 saatte gizli YouTube yüklemesi yok; bekleyen: 0.\nKanitOkunamadi: 1"]
+
+
+@pytest.fixture
+def seat(alarm, monkeypatch):
+    """Who can judge right now: `up` holds the providers without a cooldown."""
+    import bm_claude as bc
+    import buyuk_model as bm
+    _, messages, lines, work, now = alarm
+    vd, up, flags = work / "bm", {"gemini"}, {"claude_yedek": True}
+    vd.mkdir()
+    monkeypatch.setattr(bm, "veri_dizini", lambda *a: vd)
+    monkeypatch.setattr(bm, "buyuk_model_ayari", lambda *a: dict(flags))
+    monkeypatch.setattr(bm, "saglayici_soguma_bitisi",
+                        lambda s, m, **kw: (None, None) if s in up else (now + 7200, "limit"))
+    monkeypatch.setattr(bm, "claude_devralabilir",
+                        lambda rol="", **kw: "claude" in up and not bc.ucretli_kapali(vd))
+
+    def tell(when=now):
+        kg.nobet_bildir(calisma=work, cikti=lines.append, simdi=when)
+        return len(messages)
+
+    return tell, up, flags, messages, vd, now
+
+
+def test_each_change_of_the_judging_seat_is_told_once(seat):
+    import buyuk_model as bm
+    tell, up, flags, messages, vd, now = seat
+
+    def neon_answers(ok, provider="antigravity", when=now + 1):
+        bm._gunluk_yaz(vd, {"zaman_utc": bm._utc_iso(when), "saglayici": provider, "model": "x", "ok": ok})
+
+    neon_answers(True, when=now - 60)
+    assert [tell(), tell()] == [0, 0]                                # Neon works: nothing to tell
+    up.clear(), up.add("claude")
+    assert [tell(), tell()] == [1, 1] and "Claude" in messages[0] and "17:00" in messages[0]
+    up.clear()
+    assert [tell(), tell()] == [2, 2] and "Claude da" in messages[1]
+    up.add("antigravity")
+    assert tell() == 2                                               # the pause ran out, but no Neon call has worked yet
+    neon_answers(False), neon_answers(True, "claude")
+    assert tell() == 2
+    neon_answers(True)
+    assert [tell(), tell()] == [3, 3] and "yeniden Neon" in messages[2]
+    flags["claude_yedek"] = False
+    up.clear()
+    assert tell() == 3                                               # stand-in switched off: nothing to report
+
+
+def test_paid_use_is_told_once_until_the_owner_reopens(seat):
+    import bm_claude as bc
+    tell, up, flags, messages, vd, now = seat
+    up.clear(), up.add("claude")
+    tell()
+    bc.ucretli_kapat(vd, "test", now)
+    assert [tell(), tell()] == [2, 2]
+    assert "ücretli" in messages[1] and "ucretli-ac" in messages[1] and "Claude da" in messages[1]
+    bc.ucretli_ac(vd, now)
+    assert tell() == 3 and "ücretli" not in messages[2]
+    bc.ucretli_kapat(vd, "yine", now + 60)
+    assert tell() == 4 and "ücretli" in messages[3]
+
+
+def test_undelivered_change_is_told_by_the_next_round(seat, monkeypatch):
+    tell, up, flags, messages, vd, now = seat
+    up.clear(), up.add("claude")
+    with monkeypatch.context() as m:
+        m.setattr(ky, "telegram_gonder", lambda text: False)
+        assert tell() == 0
+        m.setattr(ky, "telegram_gonder", lambda text: (_ for _ in ()).throw(OSError("net")))
+        assert tell() == 0
+    assert [tell(), tell()] == [1, 1]
+
+
+def test_seat_messages_from_parallel_rounds_are_sent_once(seat):
+    tell, up, flags, messages, vd, now = seat
+    up.clear(), up.add("claude")
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(lambda _: tell(), range(4)))
+    assert len(messages) == 1

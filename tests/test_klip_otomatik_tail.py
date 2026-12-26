@@ -70,6 +70,16 @@ def test_private_phase_keeps_awake_but_releases_daily_queue(tail, result):
     assert events == ["awake+", "queue+", "queue-", "upload", "awake-"]
 
 
+def test_seat_changes_are_told_at_the_start_after_each_publisher_and_at_the_end(tail, monkeypatch):
+    run, log, events = tail
+    import klip_gozetim
+    monkeypatch.setattr(klip_gozetim, "nobet_bildir", lambda **kw: events.append("seat"))
+    monkeypatch.setattr(ko, "yayincilar", lambda: ["A", "B"])
+    monkeypatch.setattr(ko, "yayinci_calistir", lambda ad, daily: events.append(ad) or 0)
+    run(lambda: 0)
+    assert events == ["awake+", "seat", "queue+", "A", "seat", "B", "seat", "queue-", "upload", "seat", "awake-"]
+
+
 def test_big_run_logs_checkout_commit_before_production(tail, monkeypatch):
     run, log, events = tail
     cp = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ko.KOK, capture_output=True, text=True, check=True)
@@ -139,7 +149,7 @@ def test_big_run_alerts_once_for_stall_and_records_reason_counts(tail, monkeypat
     assert run(phase) == 1
     assert len(messages) == 1
     assert "bekleyen: 0" in messages[0]
-    assert "BEKLIYOR_KOTA: 1" in messages[0]
+    assert "BEKLIYOR\\_KOTA: 1" in messages[0]                # escaped: a bare underscore makes Telegram drop it
     assert "KanitOkunamadi: 1" in messages[0]
     assert "HATA: 1" in messages[0]
 
