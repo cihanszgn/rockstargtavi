@@ -927,6 +927,27 @@ class BekleyenOyunTests(unittest.TestCase):
             with self.subTest(bozuk=bozuk), tempfile.TemporaryDirectory() as t, self.assertRaises(v.UretimHatasi):
                 self.sec(t, liste, aralik={'video': {**temel, 'gemini': {**gemini, 'baslangic': bozuk}}})
 
+    def test_bekletilen_eski_sesli_video_baslangictan_once_olsa_da_yeniden_siraya_girer(self):
+        """Cio, 2026-12-26: yayına çıkmamış Vlk videosu Iapetus ile yeniden yapılır."""
+        x = dict(haber(), id='eski-haber', oyun='Warframe', tarih='2026-11-16',
+                 otomasyon={'hype': 9, 'eklenme': '2026-11-16T10:00:00+03:00'})
+        video = {'ses': 'azure', 'hype_esigi': 6, 'gemini': {
+            'diller': ['tr'], 'konusmaci': 'tr-TR-Iapetus:gemini-3.8-flash-tts', 'baslangic': '2026-11-16T14:00:00+03:00'}}
+        s = dict(senaryo(), id=x['id'], dil='tr')
+        s['sahneler'][0]['veri']['tuslar'] = ['W']
+        yeni, *eskiler = v.hazir_anahtarlar(v.seslendirici('azure', '', 'tr', x['id'], gemini=video['gemini']), x, 'tr', s, None)
+        for ad, k, beklet, beklenen in (('eski ses', eskiler[-1], True, [x['id']]), ('tanınmayan anahtar', 'baska', True, [x['id']]),
+                                        ('yeni sesle yapılıp bekletilen', yeni, True, []), ('yayındaki eski ses', eskiler[-1], False, [])):
+            with self.subTest(ad), tempfile.TemporaryDirectory() as t:
+                rec = dict(kayit(k), uretildi=self.simdi.isoformat(), **({'beklet': True} if beklet else {}))
+                self.assertEqual(self.sec(t, [x], aralik={'video': video, 'ayni_oyun_ara_saat': 72},
+                                          videolar={x['id']: {'tr': rec}}), beklenen)
+        # uret de eski sesli bekletilen videoyu hazır saymaz; ayrım hazır sayılan iki anahtar arasındadır.
+        self.assertTrue(v.yeniden_yapilacak({'anahtar': eskiler[-1], 'beklet': True}, yeni))
+        self.assertFalse(v.yeniden_yapilacak({'anahtar': yeni, 'beklet': True}, yeni))
+        self.assertFalse(v.yeniden_yapilacak({'anahtar': eskiler[-1]}, yeni))
+        self.assertFalse(v.yeniden_yapilacak(None, yeni))
+
     def test_gta_oncelikli_ayni_oyunun_en_yuksek_hype_haberi_rendera_girer(self):
         x = dict(haber(), id='warframe-ilk', oyun='Warframe', tarih='2026-11-14', otomasyon={'hype': 9})
         y = dict(haber(), id='warframe-yeni', oyun=' warframe ', tarih='2026-11-16', otomasyon={'hype': 7})

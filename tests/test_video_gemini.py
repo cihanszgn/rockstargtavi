@@ -908,6 +908,18 @@ class IsAkisiTests(unittest.TestCase):
                                  [('bekleyen.txt', ''.join(f'haber{i} tr\n' for i in range(6)))])
         self.assertEqual((kod, cikti.count('URETILDI')), (0, 4), cikti)
 
+    def test_ek_sinir_yalniz_o_calismanin_hakkini_artirir(self):
+        python = 'case "$*" in "tools/video_site.py bugun"*) echo 2;; *) echo "URETILDI $4";; esac'
+        liste = [('bekleyen.txt', ''.join(f'haber{i} tr\n' for i in range(12)))]
+        for ek, kod, adet in (('', 0, 2), ('0', 0, 2), ('5', 0, 7), ('10', 0, 12), ('11', 1, 0), ('-1', 1, 0),
+                              ('a[$(echo kotu >&2)]', 1, 0)):
+            with self.subTest(ek=ek):
+                sonuc, cikti, _ = self.kos(self.adim('Videoları üret'), python, {'LISTE_HATASI': '', 'EK_SINIR': ek}, liste)
+                self.assertEqual((sonuc, cikti.count('URETILDI')), (kod, adet), cikti)
+                self.assertNotIn('kotu', cikti)
+        for a in self.adimlar:
+            self.assertNotIn('inputs.ek_sinir', a.get('run', ''))  # girdi kabuğa yalnız ortam değişkeniyle geçer
+
     def test_ham_sesler_kodun_yazdigi_klasorden_saklanir(self):
         yol = (v.GECICI / 'gemini-ham').relative_to(ROOT).as_posix()
         al, sakla = self.adim('Hazır Gemini seslerini geri al'), self.adim('Gemini seslerini sakla')

@@ -6,7 +6,8 @@
 # kusurluysa başka sese düşülmez, video bekler (çıkış kodu 3); yeni haber gelmese de her gün kota yenilenince yeniden
 # denenir (schedule; push ile aynı yol, aynı günlük sınır). Vlk klonu yalnız video.klon.etkin true yapılınca okur;
 # video.gemini.diller boşsa ve o anahtar kapalıysa Türkçe video üretilmez. video.gemini.baslangic'tan önce eklenen
-# habere hiçbir dilde ve hiçbir sesle video yapılmaz (Cio, 2026-12-25).
+# habere hiçbir dilde ve hiçbir sesle video yapılmaz (Cio, 2026-12-25). Tek istisna: manifestte `beklet` işaretli
+# video (yayına çıkmaz) geçerli sesle yeniden yapılır.
 # Gerekli sırlar: MEDYA_SSH_KEY, MEDYA_SSH_BILINEN (known_hosts satırı); GEMINI_API_KEY Gemini'nin okuduğu dillerde.
 # AZURE_SPEECH_KEY/REGION yalnız Azure sesi ya da Azure tanıma kullanan dillerde gerekir; Vlk anahtar istemez.
 name: Haber videosu
@@ -23,6 +24,10 @@ on:
         description: "Yalnız dene (bekleyenleri listele, video üretme)"
         type: boolean
         default: false
+      ek_sinir:
+        description: "Yalnız bu çalışmada günlük sınıra eklenecek video sayısı (0-10)"
+        type: string
+        default: "0"
       kapak_yenile:
         description: "Mevcut tüm videoların kapak afişlerini oyun görselleriyle yenileyip yükle"
         type: boolean
@@ -193,7 +198,14 @@ jobs:
           AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LISTE_HATASI: ${{ steps.bekleyen.outputs.liste_hatasi }}
+          EK_SINIR: ${{ inputs.ek_sinir }}   # yalnız elle başlatmada dolu; push ve schedule'da boş (0 sayılır)
         run: |
+          EK_SINIR="${EK_SINIR:-0}"
+          if ! [[ "$EK_SINIR" =~ ^([0-9]|10)$ ]]; then
+            echo "::error::ek_sinir 0-10 arası bir sayı olmalı."
+            exit 1
+          fi
+          GUNLUK_EN_FAZLA=$(( GUNLUK_EN_FAZLA + EK_SINIR ))
           # bekleyen.txt: her satır "<haber id> <dil>"; # ile başlayan ve boş satırlar yok sayılır.
           # Günlük kota her dil için ayrı sayılır; bir videonun hatası kaydedilir, sonraki işe geçilir, sonda iş hata verir.
           declare -A yapilan

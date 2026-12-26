@@ -2570,7 +2570,8 @@ def uret(haber_id: str, dil: str, ses: str | None = None, yukle: bool = False, z
     m = manifest_oku()
     mevcut = m["videolar"].get(haber_id, {}).get(dil)
     taban = f"{haber_id}-{dil}-{k}"
-    if mevcut and mevcut.get("anahtar") in (k, *eski) and not zorla and not onizleme:
+    if (mevcut and mevcut.get("anahtar") in (k, *eski) and not yeniden_yapilacak(mevcut, k)
+            and not zorla and not onizleme):
         cikti(f"atlandı: {haber_id} {dil} zaten hazır (anahtar {mevcut['anahtar']})")
         if yukle:
             yukle_dosyalar([CIKTI / mevcut[a] for a in ("mp4_1080", "mp4_720", "mp4_540", "kapak", "vtt")
@@ -2685,6 +2686,12 @@ def dogrula(haber_id: str, dil: str, cikti=print) -> int:
     return 0
 
 
+def yeniden_yapilacak(kayit: dict | None, gecerli: str) -> bool:
+    """Bekletilen (`beklet`) video, geçerli ses ayarıyla (ilk anahtar) yapılmamışsa yeniden üretilir: yerini aldığı eski
+    sesin anahtarı onu hazır saydırmaz. Geçerli anahtarla yapılıp bekletilen video senaryosu değişene dek bekler."""
+    return bool(kayit and kayit.get("beklet") and kayit.get("anahtar") != gecerli)
+
+
 def bugun_uretilen_dil(m: dict, dil: str, bugun: date) -> int:
     """Bugün bu dilde üretilmiş video sayısı (günlük kota dil başınadır).
     Bekletilen (hatalı çıkıp yeniden üretilecek) video sayılmaz: yerine geleni kotayı beklemesin."""
@@ -2710,7 +2717,8 @@ def video_sirasinda(h: dict, dil: str, ayarlar: dict, baslangic: datetime | None
 def bekleyenler(dil: str = "tr", gunluk: bool = False, bugun: date | None = None, cikti=print,
                 motor: str = "hyperframes", arsiv: bool = False, *, simdi: datetime | None = None) -> list[str]:
     """Son günlerin (sosyal/ayarlar.json en_eski_gun, varsayılan 3) geçerli senaryolu ama hazır videosu olmayan haberleri.
-    gunluk=True: günlük kota dil başınadır (video.gunluk_en_fazla her dil için ayrı sayılır)."""
+    gunluk=True: günlük kota dil başınadır (video.gunluk_en_fazla her dil için ayrı sayılır).
+    Bekletilen (`beklet`) video, haberi video başlangıcından önce eklenmiş olsa da yeniden sıraya girer."""
     from oyun_adi import takma_adlar
     import sosyal_kuyruk as sk
 
@@ -2729,6 +2737,8 @@ def bekleyenler(dil: str = "tr", gunluk: bool = False, bugun: date | None = None
     bekleyen_oyunlar = set()
     for hid, diller in m["videolar"].items():
         oyun = oyunlar.get(hid)
+        if diller.get(dil, {}).get("beklet"):
+            continue  # yayına çıkmayacak video oyun aralığını başlatmaz
         if oyun and sk.oyun_beklemede(diller.get(dil, {}).get("uretildi"), simdi, sk.oyun_bekleme_saati(ayarlar, oyun)):
             bekleyen_oyunlar.add(oyun)
 
@@ -2738,7 +2748,8 @@ def bekleyenler(dil: str = "tr", gunluk: bool = False, bugun: date | None = None
     for h in sorted(icerik, key=lambda x: (sk.gta_mi(x), sk.video_hype(x, esik), x.get("tarih", ""), x["id"]), reverse=True):
         if len(sonuc) >= kalan:
             break
-        if not video_sirasinda(h, dil, ayarlar, baslangic, bugun, arsiv=arsiv):
+        kayit = m["videolar"].get(h["id"], {}).get(dil, {})
+        if not video_sirasinda(h, dil, ayarlar, None if kayit.get("beklet") else baslangic, bugun, arsiv=arsiv):
             continue
         try:
             senaryo = senaryo_oku(h["id"], dil)
@@ -2753,7 +2764,7 @@ def bekleyenler(dil: str = "tr", gunluk: bool = False, bugun: date | None = None
             continue
         gecerli = hazir_anahtarlar(ayarli_seslendirici(ayar, dil, h["id"]), h, dil, senaryo,
                                    video_hf.anahtar_eki(girdi) if girdi else None)
-        if m["videolar"].get(h["id"], {}).get(dil, {}).get("anahtar") not in gecerli:
+        if kayit.get("anahtar") not in gecerli or yeniden_yapilacak(kayit, gecerli[0]):
             if (oyun := oyunlar[h["id"]]) in bekleyen_oyunlar:
                 print(f"oyun aralığı dolmadı, atlandı: {h['id']}-{dil} ({h['oyun']})", file=sys.stderr)
                 continue
