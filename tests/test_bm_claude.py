@@ -251,14 +251,103 @@ def test_claude_gecici_hatasi_asamaya_doner(v4, video):
     assert (k.sira, v4.sayac(), v4.harcanan()) == (['claude'], 1, 1)
 
 
-def test_ucretli_ek_kullanim_gorulurse_yanit_alinir_claude_sogur(v4, video):
-    _neon_dolu(v4.vd)
+def _sinyalli(monkeypatch, vd, sinyal, yanit='{"ok":true}'):
+    """The real call path with the transport replaced: Claude reports its account signal, then answers or fails."""
+    import bm_claude as bc
+    monkeypatch.setattr(bc, 'komut', lambda: ['claude'])
+    _neon_dolu(vd)
+    cagri = []
 
-    def kosucu(**kw):
-        return '{"ok":true}', {'ek_kullanim_bitis': _T0 + 7200}
-    assert _cagir(v4.vd, kosucu, medya=[video])['saglayici'] == 'claude'
-    assert bm.saglayici_soguma_bitisi('claude', OPUS, veri_dizin=v4.vd, simdi=_T0)[0] == _T0 + 7200
-    assert bm.saglayici_soguma_bitisi('claude', SONNET, veri_dizin=v4.vd, simdi=_T0)[0] == _T0 + 7200
+    def calistir(prompt, *, model, sinyal=None, **kw):
+        cagri.append(model)
+        sinyal(kayit)
+        if isinstance(yanit, BaseException):
+            raise yanit
+        return yanit, {'transport': 'claude-cli'}
+    kayit = sinyal
+    monkeypatch.setattr(bc, 'calistir', calistir)
+    return bc, cagri
+
+
+UCRETLI = {'ucretli': True, 'uyari_bitis': None, 'uyari_modeller': ()}
+
+
+def test_ucretli_ek_kullanim_claudei_sahip_acana_kadar_kapatir(v4, video, monkeypatch):
+    bc, cagri = _sinyalli(monkeypatch, v4.vd, UCRETLI)
+    assert _cagir(v4.vd, None, medya=[video])['saglayici'] == 'claude'      # the paid answer itself is kept
+    assert bc.ucretli_kapali(v4.vd)
+    for sonra in (_T0 + 60, _T0 + 8 * 86400, _T0 + 90 * 86400):             # no reset time reopens it
+        _neon_dolu(v4.vd, sonra)
+        assert not bm.claude_devralabilir('komixi_klip_incele', ayar=ACIK, veri_dizin=v4.vd, simdi=sonra)
+        with pytest.raises(bm.BuyukModelEngelli) as e:
+            _cagir(v4.vd, None, medya=[video], simdi=sonra)
+        assert e.value.saglayicilar[f'claude/{OPUS}']['durum'] == 'ucretli_kapali'
+    assert len(cagri) == 1
+    bc.ucretli_ac(v4.vd)
+    assert bc.ucretli_kapali(v4.vd) is None
+    sonra = _T0 + 91 * 86400
+    _neon_dolu(v4.vd, sonra)
+    assert _cagir(v4.vd, None, medya=[video], simdi=sonra)['saglayici'] == 'claude'
+
+
+def test_ucretli_yanit_sema_hatasinda_ikinci_ucretli_cagri_yapmaz(v4, video, monkeypatch):
+    bc, cagri = _sinyalli(monkeypatch, v4.vd, UCRETLI, yanit='json degil')
+    with pytest.raises(bm.BuyukModelHatasi):
+        _cagir(v4.vd, None, medya=[video], tek_gonderim=False)
+    assert len(cagri) == 1 and bc.ucretli_kapali(v4.vd)
+
+
+def test_ucretli_isaret_hatali_yanitta_da_kapatir(v4, video, monkeypatch):
+    bc, _ = _sinyalli(monkeypatch, v4.vd, UCRETLI, yanit=bm.BuyukModelCliHatasi('patladı', cli_metni='patladı'))
+    with pytest.raises(bm.BuyukModelHatasi):
+        _cagir(v4.vd, None, medya=[video])
+    assert bc.ucretli_kapali(v4.vd)
+
+
+def test_ucretli_kaydi_okunamazsa_claude_kapali_sayilir(v4, video):
+    import bm_claude as bc
+    _neon_dolu(v4.vd)
+    assert bc.ucretli_kapali(v4.vd) is None
+    (v4.vd / bc.UCRETLI_AD).write_text('{bozuk', encoding='utf-8')
+    assert bc.ucretli_kapali(v4.vd)
+    k = _Kosucu()
+    with pytest.raises(bm.BuyukModelEngelli):
+        _cagir(v4.vd, k, medya=[video])
+    assert k.cagri == []
+
+
+def test_limit_uyarisi_claudei_pencere_sonuna_kadar_bekletir(v4, video, monkeypatch):
+    bitis = _T0 + 3 * 3600
+    bc, cagri = _sinyalli(monkeypatch, v4.vd, {'ucretli': False, 'uyari_bitis': bitis, 'uyari_modeller': (OPUS, SONNET)})
+    assert _cagir(v4.vd, None, medya=[video])['saglayici'] == 'claude'      # the answer itself is kept
+    assert bc.ucretli_kapali(v4.vd) is None
+    for model in (OPUS, SONNET):
+        assert bm.saglayici_soguma_bitisi('claude', model, veri_dizin=v4.vd, simdi=_T0)[0] == bitis
+    with pytest.raises(bm.BuyukModelEngelli):
+        _cagir(v4.vd, None, medya=[video], simdi=_T0 + 60)
+    _neon_dolu(v4.vd, bitis + 60)
+    assert _cagir(v4.vd, None, medya=[video], simdi=bitis + 60)['saglayici'] == 'claude' and len(cagri) == 2
+
+
+def test_uyari_sonrasi_bicim_tekrari_gonderilmez_ve_bekleme_kisalmaz(v4, video, monkeypatch):
+    bitis = _T0 + 30 * 3600
+    _, cagri = _sinyalli(monkeypatch, v4.vd, {'ucretli': False, 'uyari_bitis': bitis, 'uyari_modeller': (OPUS, SONNET)},
+                         yanit='json degil')
+    with pytest.raises(bm.BuyukModelHatasi):
+        _cagir(v4.vd, None, medya=[video], tek_gonderim=False)
+    assert len(cagri) == 1
+    assert bm.saglayici_soguma_bitisi('claude', OPUS, veri_dizin=v4.vd, simdi=_T0)[0] == bitis
+
+
+def test_ucretli_komutu_durumu_soyler_ve_yalniz_acik_istekle_acar(v4, capsys, monkeypatch):
+    import bm_claude as bc
+    monkeypatch.setenv('BUYUK_MODEL_VERI_DIZINI', str(v4.vd))
+    bc.ucretli_kapat(v4.vd, 'deneme', _T0)
+    assert bc.ana(['durum']) == 0 and 'kapalı' in capsys.readouterr().out
+    assert bc.ucretli_kapali(v4.vd)
+    assert bc.ana(['ucretli-ac']) == 0 and 'açıldı' in capsys.readouterr().out
+    assert bc.ucretli_kapali(v4.vd) is None
+    assert bc.ana(['durum']) == 0 and 'açık' in capsys.readouterr().out
 
 
 @pytest.mark.parametrize('metin,beklenen', [
@@ -387,12 +476,34 @@ def test_tasima_modelin_yankiladigi_limit_sozu_kota_sayilmaz(cli):
     assert cli.bc.calistir('x', model=OPUS, medyalar=[], gorseller=[], timeout=30)[0] == metin
 
 
-def test_tasima_ucretli_ek_kullanimi_bildirir(cli):
-    olay = {'type': 'rate_limit_event', 'rate_limit_info': {'status': 'allowed', 'isUsingOverage': True,
-                                                            'resetsAt': 4102444800}}
-    cli.ayarla([olay, *_olaylar()])
-    _, meta = cli.bc.calistir('x', model=OPUS, medyalar=[], gorseller=[], timeout=30)
-    assert meta['ek_kullanim_bitis'] == 4102444800
+# Field names and values as `claude` 2.1.353 really prints them (measured 2026-12-27); its built-in schema text names
+# `allowed_warning` as "past a warning threshold" and the per-window block `unifiedWindows`.
+_GERCEK_SINIR = {'status': 'allowed', 'resetsAt': 4102444800, 'rateLimitType': 'five_hour', 'overageStatus': 'rejected',
+                 'overageDisabledReason': 'org_level_disabled', 'isUsingOverage': False,
+                 'unifiedWindows': {'five_hour': {'utilization': 0.72, 'resetsAt': 4102444800, 'status': 'allowed'},
+                                    'seven_day': {'utilization': 0.4, 'resetsAt': 4102999999, 'status': 'allowed'}}}
+
+
+@pytest.mark.parametrize('degisen,beklenen', [
+    ({}, None),
+    ({'isUsingOverage': True}, {'ucretli': True, 'uyari_bitis': None, 'uyari_modeller': ()}),
+    ({'status': 'allowed_warning'}, {'ucretli': False, 'uyari_bitis': 4102444800, 'uyari_modeller': (OPUS, SONNET)}),
+    ({'status': 'allowed_warning', 'rateLimitType': 'seven_day_opus'},
+     {'ucretli': False, 'uyari_bitis': 4102444800, 'uyari_modeller': (OPUS,)}),
+    ({'unifiedWindows': {'five_hour': {'utilization': 0.5, 'resetsAt': 4102444800, 'status': 'allowed'},
+                         'seven_day': {'utilization': 0.9, 'resetsAt': 4102999999, 'status': 'allowed_warning'}}},
+     {'ucretli': False, 'uyari_bitis': 4102999999, 'uyari_modeller': (OPUS, SONNET)}),
+])
+def test_tasima_hesap_isaretini_yanittan_once_bildirir(cli, degisen, beklenen):
+    olay = {'type': 'rate_limit_event', 'rate_limit_info': {**_GERCEK_SINIR, **degisen}}
+    for sonuc in ({}, {'is_error': True, 'result': 'API Error: 500'}):
+        gorulen = []
+        cli.ayarla([olay, *_olaylar(**sonuc)], kod=1 if sonuc else 0)
+        try:
+            cli.bc.calistir('x', model=OPUS, medyalar=[], gorseller=[], timeout=30, sinyal=gorulen.append)
+        except bm.BuyukModelHatasi:
+            assert sonuc
+        assert gorulen == ([beklenen] if beklenen else [])
 
 
 def test_tasima_zaman_asimi_sinirli(cli):

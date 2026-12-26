@@ -24,6 +24,7 @@ SONNET = "claude-sonnet-5-6"
 MODELLER = (OPUS, SONNET)
 IKINCI_KOLTUK_ROLU = "komixi_juri_ikinci_neon"  # the Neon bridge seat: never the same model as the first seat
 SAYAC_AD = "claude-gunluk.json"
+UCRETLI_AD = "claude-ucretli.json"
 VARSAYILAN_TAVAN = 40
 GIRIS_BEKLEME_SAAT = 1.0
 
@@ -122,6 +123,44 @@ def hak_geri(veri_dizin, simdi=None) -> None:
         bm_depo.kilitli_guncelle(pathlib.Path(veri_dizin) / SAYAC_AD, geri)
     except (bm_depo.KilitAlinamadi, OSError):
         pass
+
+
+# ---------------------------------------------------------------- paid extra usage: closed until the owner reopens it
+
+def ucretli_kapali(veri_dizin) -> dict | None:
+    """The closing record while Claude is shut because it ran on paid extra usage, else None. No reset time opens
+    it (only `ucretli_ac`), and a record that cannot be read counts as closed."""
+    import bm_depo
+    try:
+        kayit, _ = bm_depo.oku_sikica(pathlib.Path(veri_dizin) / UCRETLI_AD)
+    except bm_depo.DepoYok:
+        return None
+    except (bm_depo.DepoBozuk, OSError):
+        return {"surum": 1, "kapali": True, "zaman": None, "neden": "kayıt okunamadı"}
+    return None if kayit.get("kapali") is False else kayit
+
+
+def ucretli_kapat(veri_dizin, neden: str, simdi=None) -> None:
+    """Close Claude. The first record stays: its time tells the owner when the paid usage started."""
+    import bm_depo
+    import buyuk_model as bm
+    yol = pathlib.Path(veri_dizin) / UCRETLI_AD
+    yeni = {"surum": 1, "kapali": True, "zaman": bm._utc_iso(simdi), "neden": str(neden)[:200]}
+
+    def kapat(mevcut):
+        return (None if isinstance(mevcut, dict) and mevcut.get("kapali") is not False else yeni), None
+    try:
+        bm_depo.kilitli_guncelle(yol, kapat)
+    except (bm_depo.KilitAlinamadi, OSError):
+        bm_depo.yaz_atomik(yol, yeni)  # money first: a busy lock must not leave Claude open
+
+
+def ucretli_ac(veri_dizin, simdi=None) -> None:
+    """The owner's explicit reopening. Nothing in the pipeline calls this."""
+    import bm_depo
+    import buyuk_model as bm
+    bm_depo.kilitli_guncelle(pathlib.Path(veri_dizin) / UCRETLI_AD,
+                             lambda _: ({"surum": 1, "kapali": False, "zaman": bm._utc_iso(simdi), "neden": "sahip açtı"}, None))
 
 
 # ---------------------------------------------------------------- usage-limit errors
@@ -349,7 +388,32 @@ def _agaci_kapat(surec) -> None:
         pass
 
 
-def _yanit_coz(cikti: str, hata_ciktisi: str, model: str) -> tuple[str, dict]:
+def _hesap_isareti(sinirlar: list[dict]) -> dict | None:
+    """What the CLI's `rate_limit_info` blocks say about the account, or None when there is nothing to act on.
+
+    Measured on claude 2.1.353: `status` is allowed / allowed_warning / rejected, `isUsingOverage` says that paid
+    extra usage pays, `unifiedWindows` holds the same status for each window. A refused call (status rejected) is
+    the error path's business; here a window past its warning threshold pauses the models it covers."""
+    ucretli = any(s.get("isUsingOverage") is True or s.get("overageInUse") is True for s in sinirlar)
+    uyarilar = []
+    for s in sinirlar:
+        if s.get("status") == "allowed_warning":
+            uyarilar.append((s.get("rateLimitType"), s.get("resetsAt")))
+        if s.get("status") != "rejected" and isinstance(s.get("unifiedWindows"), dict):
+            uyarilar += [(ad, p.get("resetsAt")) for ad, p in s["unifiedWindows"].items()
+                         if isinstance(p, dict) and p.get("status") in ("allowed_warning", "rejected")]
+    if ucretli:
+        return {"ucretli": True, "uyari_bitis": None, "uyari_modeller": ()}
+    if not uyarilar:
+        return None
+    simdi = time.time()
+    bitisler = [float(b) for _, b in uyarilar if isinstance(b, (int, float)) and not isinstance(b, bool) and b > simdi]
+    kapsam = {m for ad, _ in uyarilar for m in {"seven_day_opus": (OPUS,), "seven_day_sonnet": (SONNET,)}.get(ad, MODELLER)}
+    return {"ucretli": False, "uyari_bitis": max(bitisler, default=simdi + 2 * 3600),
+            "uyari_modeller": tuple(m for m in MODELLER if m in kapsam)}
+
+
+def _yanit_coz(cikti: str, hata_ciktisi: str, model: str, sinyal=None) -> tuple[str, dict]:
     import buyuk_model as bm
     olaylar, dis_satir = [], []
     for satir in cikti.splitlines():
@@ -363,6 +427,9 @@ def _yanit_coz(cikti: str, hata_ciktisi: str, model: str) -> tuple[str, dict]:
             dis_satir.append(satir.strip())
     sonuc = next((o for o in reversed(olaylar) if o.get("type") == "result"), None)
     sinirlar = [o["rate_limit_info"] for o in olaylar if isinstance(o.get("rate_limit_info"), dict)]
+    isaret = _hesap_isareti(sinirlar)
+    if isaret is not None and sinyal is not None:
+        sinyal(isaret)  # before anything below can fail: a bad answer must not hide paid usage
 
     def bitis(kosul):
         an = [s.get("resetsAt") for s in sinirlar if kosul(s)]
@@ -383,14 +450,12 @@ def _yanit_coz(cikti: str, hata_ciktisi: str, model: str) -> tuple[str, dict]:
     if not modeller or not all(re.fullmatch(re.escape(model) + r"(-\d{8})?(\[1m\])?", m) for m in modeller):
         raise bm.BuyukModelCliHatasi(f"Claude yanıtı istenen modelden gelmedi ({', '.join(sorted(modeller)) or 'model yok'})")
     meta = {"transport": "claude-cli", "model_id": model, "usage": sonuc["usage"] if isinstance(sonuc.get("usage"), dict) else {}}
-    if any(s.get("isUsingOverage") is True for s in sinirlar):
-        # The subscription allowance is spent and this answer came from paid extra usage: keep it, buy no more.
-        meta["ek_kullanim_bitis"] = bitis(lambda s: s.get("isUsingOverage") is True) or time.time() + 2 * 3600
     return metin, meta
 
 
-def calistir(prompt, *, model, medyalar, gorseller, timeout=240, dikis=None):
-    """One headless run -> (reply text, meta). `_GonderimOncesiHata` = nothing left this machine."""
+def calistir(prompt, *, model, medyalar, gorseller, timeout=240, dikis=None, sinyal=None):
+    """One headless run -> (reply text, meta). `_GonderimOncesiHata` = nothing left this machine.
+    `sinyal(isaret)` is told about paid extra usage or a usage-limit warning, also when the answer is unusable."""
     import buyuk_model as bm
     if model not in MODELLER:
         raise bm._GonderimOncesiHata(f"Claude modeli izinli değil: {model}")
@@ -437,7 +502,35 @@ def calistir(prompt, *, model, medyalar, gorseller, timeout=240, dikis=None):
             metinler = [(kok / ad).read_text(encoding="utf-8", errors="replace") for ad in ("cikti", "hata")]
         except OSError as e:
             raise bm.BuyukModelCliHatasi(f"Claude çıktısı okunamadı ({type(e).__name__})") from e
-        metin, meta = _yanit_coz(*metinler, model)
+        metin, meta = _yanit_coz(*metinler, model, sinyal)
         if video_var:
             meta["ses_dinlenmedi"] = True
         return metin, meta
+
+
+# ---------------------------------------------------------------- owner's command line
+
+def ana(argv=None) -> int:
+    """`py tools/bm_claude.py durum` | `ucretli-ac`: show, and reopen Claude after it closed on paid extra usage."""
+    import argparse
+
+    import buyuk_model as bm
+    a = argparse.ArgumentParser(description="Komixi için Claude: durum ve ücretli kullanım kilidi")
+    a.add_argument("komut", choices=("durum", "ucretli-ac"))
+    komut_adi, vd = a.parse_args(argv).komut, bm.veri_dizini()
+    if komut_adi == "ucretli-ac":
+        ucretli_ac(vd)
+        print("Claude yeniden açıldı; ücretli kullanım yine görülürse kendini tekrar kapatır.")
+        return 0
+    kayit = ucretli_kapali(vd)
+    print(f"Claude kapalı: ücretli ek kullanım görüldü ({kayit.get('zaman') or 'zaman bilinmiyor'}, {kayit.get('neden')}). "
+          "Açmak için: py tools/bm_claude.py ucretli-ac" if kayit
+          else f"Claude açık; bugün {bugun(vd)}/{gunluk_tavan(bm.buyuk_model_ayari())} istek.")
+    return 0
+
+
+if __name__ == "__main__":
+    import sys
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    sys.exit(ana())

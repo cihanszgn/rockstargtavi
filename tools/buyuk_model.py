@@ -1880,6 +1880,7 @@ def _tek_saglayici_cagir(
     butce_iade=None,
     tek_gonderim: bool = False,
     dikis=None,
+    sinyal=None,
 ) -> tuple[Any, dict[str, Any]]:
     """Invoke one provider with 1x retry on JSON/schema error and 1x retry on transient 5xx.
 
@@ -1944,7 +1945,7 @@ def _tek_saglayici_cagir(
             if sadece_ses and medyalar:
                 raise _GonderimOncesiHata("Claude ses girdisini dinleyemez")
             return _bm_claude().calistir(p_metin, model=model, medyalar=medyalar, gorseller=gorseller,
-                                         timeout=timeout, dikis=dikis)
+                                         timeout=timeout, dikis=dikis, sinyal=sinyal)
         raise _GonderimOncesiHata(f"Desteklenmeyen sağlayıcı: {saglayici}")
 
     while True:
@@ -2036,7 +2037,7 @@ def claude_devralabilir(rol: str = "", *, ayar: dict[str, Any] | None = None, ve
     daily cap and the Komixi share of the seat's ledger not exhausted. Read-only; the call itself decides again."""
     bc, vd = _bm_claude(), veri_dizin or veri_dizini(ayar)
     b_ayar = {**buyuk_model_ayari(), **(ayar or {})}
-    if b_ayar.get("claude_yedek") is not True:
+    if b_ayar.get("claude_yedek") is not True or bc.ucretli_kapali(vd):
         return False
     try:
         bc.komut()
@@ -2172,6 +2173,14 @@ def cagir(
                                              varsayilan_saat=bc.GIRIS_BEKLEME_SAAT if giris else 2.0)
                    for m in (modeller or bc.MODELLER))
 
+    def _claude_isareti(isaret: dict[str, Any]) -> None:
+        """Paid extra usage closes Claude until the owner reopens it (Cio approves every spend); a usage-limit
+        warning pauses it until that window resets, before the allowance runs into paid usage."""
+        if isaret["ucretli"]:
+            _bm_claude().ucretli_kapat(vd, f"{rol}: yanıt ücretli ek kullanımdan geldi", simdi)
+        else:
+            _claude_sogut(isaret["uyari_modeller"], "Claude kullanım uyarısı: sınıra yaklaşıldı", isaret["uyari_bitis"])
+
     def _odeme_reddi_iade(mk: str) -> bool:
         """Refund the unit of a billing-refused attempt; True only with a proven ledger refund."""
         if gecis:
@@ -2235,6 +2244,11 @@ def cagir(
             cached = _onbellekten(saglayici, model)
             if cached is not None:
                 return cached
+        if saglayici == "claude" and _bm_claude().ucretli_kapali(vd):
+            hepsi_butce = False
+            durumlar[f"{saglayici}/{model}"] = {"durum": "ucretli_kapali",
+                                                "neden": "ücretli ek kullanım görüldü; sahip açana kadar kapalı"}
+            continue
         # a) Check shared quota board & local real-quota cooldowns
         soguma_ep, soguma_nedeni = saglayici_soguma_bitisi(saglayici, model, veri_dizin=vd, simdi=simdi)
         if saglayici == "gemini":
@@ -2272,6 +2286,11 @@ def cagir(
             # v4 F4/F7: the dispatch counter is taken BEFORE the budget unit and before the subprocess; a refused
             # counter (ceiling reached, claim stale) sends nothing and reserves nothing.
             if saglayici == "claude":
+                bekleme = saglayici_soguma_bitisi(saglayici, model, veri_dizin=vd, simdi=simdi)[0]
+                if bekleme is not None or _bm_claude().ucretli_kapali(vd):
+                    # this call's own first attempt closed or paused Claude: its format retry is not sent
+                    raise _KotaHatasi("Claude bu çağrının ilk yanıtından sonra kapandı", cli_metni="usage limit",
+                                      bitis=bekleme, modeller=(model,))
                 tavan = _bm_claude().gunluk_tavan({**buyuk_model_ayari(), **(ayar or {})})
                 if not _bm_claude().hak_al(vd, tavan, simdi):
                     raise BuyukModelButceDoldu(f"Claude günlük tavanı dolu ({tavan})",
@@ -2335,6 +2354,7 @@ def cagir(
                 butce_iade=_iade,
                 tek_gonderim=tek_gonderim,
                 dikis=_dikis,
+                **({"sinyal": _claude_isareti} if saglayici == "claude" else {}),
             )
             sure_sn = round(time.monotonic() - t0, 2)
             _rez_kapat(model_kisa)
@@ -2417,9 +2437,6 @@ def cagir(
 
         # Success: budget already reserved atomically before call; persist cache
         _makbuz_birak()
-        if saglayici == "claude" and isinstance(meta, dict) and meta.get("ek_kullanim_bitis"):
-            # The answer came from paid extra usage: it is kept, but no further paid call follows (Cio approves credits).
-            _claude_sogut((), "Claude ücretli ek kullanıma geçti", meta["ek_kullanim_bitis"])
         if onbellek:
             anahtar = _onbellek_anahtari(
                 rol=rol,
