@@ -1,5 +1,5 @@
 {
- "guncel": "2026-12-26T11:09:21Z",
+ "guncel": "2026-12-27T11:18:20Z",
  "kaynak": "https://www.cheapshark.com",
  "magazalar": [
   {
@@ -69,6 +69,23 @@
   }
  ],
  "firsatlar": [
+  {
+   "dealID": "EehG58d9A6HZoUzW4rtx17jiQC%2B2YAGWdLj%2BL5Q%2BSjE%3D",
+   "gameID": "302647",
+   "title": "UNBEATABLE",
+   "storeID": "25",
+   "salePrice": 0.0,
+   "normalPrice": 27.99,
+   "savings": 100.0,
+   "metacriticScore": 71,
+   "steamRatingText": "Very Positive",
+   "steamRatingPercent": 93,
+   "steamAppID": "2240620",
+   "releaseDate": 1765238400,
+   "dealRating": 10.0,
+   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2240620/edfd3b280a3327c98115f2a2b0167ec2b5f840e7/capsule_231x87.jpg?t=1795793628",
+   "enDusuk": 0.0
+  },
   {
    "dealID": "nF9%2FdPXYPajMwowT9vhxtb%2BbzqK%2FsuFSBFt5snmLx24%3D",
    "gameID": "273928",
@@ -227,9 +244,9 @@
    "gameID": "210040",
    "title": "One Punch Man: A Hero Nobody Knows Deluxe Edition",
    "storeID": "23",
-   "salePrice": 6.12,
+   "salePrice": 6.08,
    "normalPrice": 79.99,
-   "savings": 92.35,
+   "savings": 92.4,
    "metacriticScore": 0,
    "steamRatingText": null,
    "steamRatingPercent": 0,
@@ -244,9 +261,9 @@
    "gameID": "198716",
    "title": "ONE PIECE World Seeker Deluxe Edition",
    "storeID": "23",
-   "salePrice": 7.03,
+   "salePrice": 6.99,
    "normalPrice": 89.99,
-   "savings": 92.19,
+   "savings": 92.23,
    "metacriticScore": 0,
    "steamRatingText": null,
    "steamRatingPercent": 0,
@@ -261,9 +278,9 @@
    "gameID": "202932",
    "title": "CODE VEIN Deluxe Edition",
    "storeID": "23",
-   "salePrice": 6.57,
+   "salePrice": 6.53,
    "normalPrice": 79.99,
-   "savings": 91.79,
+   "savings": 91.84,
    "metacriticScore": 0,
    "steamRatingText": null,
    "steamRatingPercent": 0,
@@ -714,23 +731,6 @@
    "dealRating": 10.0,
    "thumb": "https://sttc.gamersgate.com/images/product/tekken-7-originals-edition/cover-180-80f2e1.jpg",
    "enDusuk": 7.87
-  },
-  {
-   "dealID": "R8HMZp4cBuAht96%2BmDNh3j4d6D1v6OXm2z1y33qBJnk%3D",
-   "gameID": "291975",
-   "title": "Dying Light 2: Stay Human Digital Extras Edition",
-   "storeID": "30",
-   "salePrice": 6.99,
-   "normalPrice": 69.99,
-   "savings": 90.01,
-   "metacriticScore": 0,
-   "steamRatingText": "Mostly Positive",
-   "steamRatingPercent": 79,
-   "steamAppID": "1150220",
-   "releaseDate": 0,
-   "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/1150220/a0ced8851916c07adebcaff392330545e078fe1d/capsule_231x87.jpg?t=1738590604",
-   "enDusuk": 6.09
   }
  ]
 }
