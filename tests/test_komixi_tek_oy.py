@@ -195,6 +195,8 @@ class IkinciOyVarsa(_TekOy):
                 if ad == "neon":
                     self.soguma("codex", T0 + DONUS)
                     self.ilk_cagridan_sonra(lambda: (self.neon_acil(), self.soguma("codex", T0 + DONUS)))
+                else:
+                    self.astra_sonra()
                 s = self.hat()
                 self.assertIs(s.durum, bs.Durum.KALICI, s.neden)
                 self.assertEqual([m for _, m in self.modeller], [OPUS, ASTRA if ad == "astra" else NEON])
@@ -235,6 +237,7 @@ class SayilmayanNedenler(_TekOy):
             with self.subTest(ad):
                 self.setUp()
                 self.neon_dolu()
+                self.astra_sonra()
                 self.puan(6)
                 self.yanit["astra"] = hata
                 self.bekler(self.hat())
@@ -489,7 +492,7 @@ class DonusSaati(_TekOy):
 
     def _hatalarla(self, astra, neon):
         """İki koltuk çağrısının verdiği satırlar; ilk koltuk her zamanki gibi Claude'dan."""
-        self.neon_dolu()
+        self.ikisi_dolu()
         self.puan(6)
         asil = kbh._Kos.cagir
 

@@ -18,7 +18,7 @@ Eylem = namedtuple("Eylem", "tur neden url niyet")
 KURAL_SURUM = 4
 HESAP = "klip"
 ASAMALAR = ("prob", "gorunurluk", "inceleme", "juri_neon", "juri_astra")
-KOLTUKLAR = {"neon": "gemini", "astra": "gpt"}
+KOLTUKLAR = ("neon", "astra")        # ilk ve ikinci koltuğun adı; kim oturabilir: `_ilk_koltuk`, `_ikinci_koltuk`
 GIRDI_ALANLARI = frozenset(("rol", "kural", "istem_surumu", "girdi_ozetleri", "metin_ozeti", "esikler"))
 YAYINDA_TABAN = ("zaman", "yuklenen_ozet", "sure", "mp4_1080", "mp4_720", "mp4_540", "kapak")
 DOSYA_ROLLERI = ("mp4_1080", "mp4_720", "mp4_540", "kapak")
@@ -29,15 +29,24 @@ KAYIT_DURUMLARI = ("niyet", "birakildi", "tamam", "sahipsiz")
 _HEX64 = re.compile(r"[0-9a-f]{64}")
 
 
-def _koltuk_modeli(ad: str, aile: str, oy: dict, kj) -> bool:
-    """Koltuğu dolduran modelin ailesi. Claude yalnız ilk koltukta Neon'un yerine geçer (Cio, 2026-12-27) ve sesi
-    duymadığı oyda yazılı olmalıdır; ikinci koltuk Astra'nındır, o yoksa Neon köprüsünün."""
-    model_ailesi = kj.buyuk_aile(oy.get("model"))
-    if model_ailesi == aile:
-        return True
-    if ad == "neon":
-        return model_ailesi == "claude" and oy.get("ses_dinlenmedi") is True
-    return model_ailesi == "gemini" and oy.get("kopru") is True
+def _ilk_koltuk(oy: dict, kj) -> bool:
+    """İlk koltuk Neon'undur. O yokken Astra, sonra Claude doldurur (Cio, 2026-12-27); klibin sesini duymadıkları oyda
+    yazılı olmalıdır."""
+    aile = kj.buyuk_aile(oy.get("model"))
+    return aile == "gemini" or (aile in ("gpt", "claude") and oy.get("ses_dinlenmedi") is True)
+
+
+def _ikinci_koltuk(ilk: dict, oy: dict, kj) -> bool:
+    """İkinci koltuk Astra'nın, ilk oyu Astra verdiyse Opus'undur; onlar cevap veremediyse Neon köprüsünün. Köprü dışında
+    iki koltuk hiçbir zaman aynı aileden olamaz."""
+    ilk_aile, aile = kj.buyuk_aile(ilk.get("model")), kj.buyuk_aile(oy.get("model"))
+    if aile == "gemini":
+        return oy.get("kopru") is True
+    if oy.get("kopru"):
+        return False
+    if ilk_aile == "gpt":
+        return kj.claude_modeli(oy.get("model")) == kj.TEK_OY_MODELI
+    return aile == "gpt"
 
 
 def _kanon(o) -> bytes:
@@ -279,13 +288,13 @@ def _degerlendir(oge, ayar, simdi) -> str:
         if isinstance(kanit, dict) and _hex(kanit.get("sha256")) and _hex(kanit.get("ebeveyn_sha256")):
             if ebeveynler.setdefault(kanit["sha256"], kanit["ebeveyn_sha256"]) != kanit["ebeveyn_sha256"]:
                 return "juri"  # aynı vekil için iki ayrı ebeveyn: karışık kanıt
-    for ad, aile in KOLTUKLAR.items():
+    for ad in KOLTUKLAR:
         if tek_oy and ad == "astra":
             continue
         oy, t = koltuklar[ad], teslimler[ad]
         if not isinstance(oy, dict) or oy.get("tamam") is not True:
             return "juri"
-        if not _koltuk_modeli(ad, aile, oy, kj):
+        if not (_ilk_koltuk(oy, kj) if ad == "neon" else _ikinci_koltuk(koltuklar["neon"], oy, kj)):
             return "juri"
         if not (_hex(t.get("sha256")) and t.get("tur") and t.get("donusum") and _zincir_ulasir(t["sha256"], ebeveynler, kokler)):
             return "juri"

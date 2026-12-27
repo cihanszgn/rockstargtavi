@@ -92,6 +92,7 @@ class _Esik(cy._Yedek):
     def claude(self, ilk, ikinci=8):
         """İlk koltuk Opus, ikinci koltuk Astra."""
         self.neon_dolu()
+        self.astra_sonra()
         self.puan(ilk, ikinci)
         return self.hat()
 
@@ -271,6 +272,7 @@ class AyarDegisince(_Esik):
 
     def test_ikinci_koltuk_beklerken_dusen_klip_de_dirilmez(self):
         self.neon_dolu()
+        self.astra_sonra()
         self.puan(6)
         self.yanit["astra"] = cy.bm.BuyukModelHatasi("HTTP 500")
         self.assertIs(self.hat().durum, bs.Durum.GECICI)
@@ -288,8 +290,7 @@ class AyarDegisince(_Esik):
         self.deger = 5.5
         kbh.yeni_tur("klip-1", "sahip", ort=self.ort())
         self.assertEqual(self.sinif(self.disk()), "DEGERLENDIR")
-        self.puan(6.2, 7)
-        self.assertIs(self.hat().durum, bs.Durum.TAMAM)
+        self.assertIs(self.claude(6.2, 7).durum, bs.Durum.TAMAM)
         self.assertEqual(self.sinif(self.disk()), "ONAY_GEREK")
 
     def test_modelin_yazdigi_min_puan_sayilmaz(self):

@@ -425,7 +425,7 @@ def _inceleme_paketi_kur(
 ) -> dict:
     """Ham Neon/Astra inceleme JSON'unu mevcut klip paketi alanlarına (oyun_dogrulama, kaynak_denetimi, juri_oyu) eşler.
 
-    ses_dinlenmedi: inceleyen (Claude) yalnız kareleri ve dökümü gördü. Klip bununla elenmez (Cio, 2026-12-27),
+    ses_dinlenmedi: inceleyen (Astra ya da Claude) yalnız kareleri ve dökümü gördü. Klip bununla elenmez (Cio, 2026-12-27),
     ama kayıt bunu açıkça söyler; `degraded_no_audio` ise klibi eleyen ayrı durumdur."""
     cfg = {**klip_konusma.AYAR, **(ayar or {})}
     bas = float(klip.get('klip_baslangic_sn') or 0.0)
@@ -514,7 +514,8 @@ def _inceleme_paketi_kur(
         **({'ses_dinlenmedi': True} if ses_dinlenmedi else {}),
     }
 
-    dogrulama = 'Claude kare+döküm doğrulaması (ses dinlenmedi)' if ses_dinlenmedi else 'Neon video+ses doğrulaması'
+    dogrulama = (f"{'Claude' if 'claude' in model_adi else 'Astra'} kare+döküm doğrulaması (ses dinlenmedi)"
+                 if ses_dinlenmedi else 'Neon video+ses doğrulaması')
     onay_kaynak = bool(ham.get('anlasilir') and not degraded_no_audio)
     konusma_kaynak = {
         'onay': onay_kaynak,
@@ -666,7 +667,7 @@ def neon_klip_incele(
     return _inceleme_paketi_kur(
         res['veri'], vod, klip, ayar,
         model_adi=f"{saglayici}/{res.get('model', bm.NEON_MODEL)}",
-        ses_dinlenmedi=saglayici == 'claude',
+        ses_dinlenmedi=saglayici in bm.SES_DUYMAYANLAR,
         sure_sn=sure,
         cagri_sure_sn=float(res.get('sure_sn', 0.0)),
         onbellek=bool(res.get('onbellek')),

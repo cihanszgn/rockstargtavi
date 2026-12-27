@@ -13,7 +13,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import buyuk_model as bm  # noqa: E402
 from test_buyuk_model_antigravity import _OK_SEMA, _T0, v4  # noqa: E402,F401
 
-ACIK = {'claude_yedek': True}
+ASTRALI = {'claude_yedek': True}
+ACIK = {**ASTRALI, 'astra_gunluk_tavan': 0}               # Astra'nın hakkı yok: sıra Neon'dan doğrudan Claude'a gelir
 OPUS, SONNET = 'claude-opus-5-6', 'claude-sonnet-5-6'
 NEON_402 = 'HTTP 402: Your prepayment credits are depleted'
 
@@ -91,14 +92,14 @@ def test_ikinci_koltukta_claude_yok(v4, video, rol):
 def test_astra_koltugu_claudea_dusmez_kopru_sirasi_bozulmaz(v4):
     k = _Kosucu(codex=bm.BuyukModelHatasi('HTTP 429 usage limit'))
     with pytest.raises(bm.BuyukModelEngelli):
-        _cagir(v4.vd, k, 'komixi_juri_ikinci', tercih='astra')
+        _cagir(v4.vd, k, 'komixi_juri_ikinci', tercih='astra', ayar=ASTRALI)
     assert k.sira == ['codex']
 
 
 def test_metin_taramasinda_claude_en_sonda(v4):
     _neon_dolu(v4.vd)
     k = _Kosucu(codex=bm.BuyukModelHatasi('HTTP 429 usage limit'))
-    r = _cagir(v4.vd, k, 'komixi_vod_tara', yedek_izin=True, tek_gonderim=False)
+    r = _cagir(v4.vd, k, 'komixi_vod_tara', yedek_izin=True, tek_gonderim=False, ayar=ASTRALI)
     assert k.sira == ['codex', 'claude'] and r['model'] == SONNET
 
 
@@ -138,7 +139,7 @@ def test_canli_402_ve_antigravity_kotasi_ayni_cagrida_claudea_gecer(v4, video):
     assert (k.sira, r['saglayici']) == (['gemini', 'antigravity', 'claude'], 'claude')
     assert v4.sayac() == 1                                  # bir talep, bir makbuz
     assert v4.harcanan() == 1                               # 402 iade edildi; yalnız antigravity harcandı
-    assert v4.g.geri_verilen == []
+    assert [s for s, *_ in v4.g.geri_verilen] == ['astra']  # günlük hakkı dolu Astra'nın makbuzu geri verildi
 
 
 def test_gonderim_oncesi_hata_makbuzu_claudea_tasir(v4, video):
@@ -146,7 +147,8 @@ def test_gonderim_oncesi_hata_makbuzu_claudea_tasir(v4, video):
     r = _cagir(v4.vd, k, medya=[video], gonderim=v4.g)
     assert (k.sira, r['saglayici']) == (['gemini', 'claude'], 'claude')
     assert (v4.sayac(), v4.harcanan()) == (1, 0)
-    assert [s for s, _ in v4.g.alinan] == ['neon']          # makbuz bir kez alınır, geri verilip yeniden alınmaz
+    # Neon'un makbuzu bir kez alınır, geri verilip yeniden alınmaz; hakkı dolu Astra'nınki geri verilir
+    assert [s for s, _ in v4.g.alinan] == ['neon', 'astra'] and [s for s, *_ in v4.g.geri_verilen] == ['astra']
 
 
 def test_antigravity_alt_tavani_dolu_claude_devralir(v4, video):
@@ -741,6 +743,65 @@ def test_tasima_videoyu_saatli_karelere_cevirir_ve_ses_yok_der(cli, tmp_path, bo
     assert n == planlar.adet
 
 
+def _codex_kosucu(monkeypatch, metin='{"ok":true}'):
+    """Replaces only the Codex process; ffmpeg runs for real. Keeps what Codex would have seen."""
+    gorulen, asil = {}, bm.subprocess.run
+
+    def run(cmd, **kw):
+        if cmd[0] != 'sahte-codex':
+            return asil(cmd, **kw)
+        dosyalar = [pathlib.Path(cmd[i + 1]) for i, a in enumerate(cmd) if a == '-i']
+        gorulen.update(istem=kw['input'], dosyalar=dosyalar, icerik=[d.read_bytes() for d in dosyalar],
+                       cwd=pathlib.Path(kw['cwd']), kum=cmd[cmd.index('--sandbox') + 1])
+        olay = {'type': 'item.completed', 'item': {'type': 'agent_message', 'text': metin}}
+        return bm.subprocess.CompletedProcess(cmd, 0, json.dumps(olay) + '\n', '')
+    monkeypatch.setattr(bm, 'codex_komutu', lambda: ['sahte-codex'])
+    monkeypatch.setattr(bm.subprocess, 'run', run)
+    return gorulen
+
+
+def test_codex_videoyu_claude_ile_ayni_saatli_karelerle_gorur_ve_ses_yok_denir(cli, tmp_path, monkeypatch):
+    ff = _ffmpeg()
+    if ff is None:
+        pytest.skip('ffmpeg yok')
+    import base64
+    import subprocess
+    klip, kare = tmp_path / 'k.mp4', tmp_path / 'kolaj.png'
+    kare.write_bytes(b'\x89PNG\r\n\x1a\nkolaj')
+    subprocess.run([ff, '-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc=s=270x480:r=10:d=20',
+                    '-pix_fmt', 'yuv420p', str(klip)], check=True, timeout=120)
+    gorulen, dikisler = _codex_kosucu(monkeypatch), []
+    metin, bilgi = bm._codex_cli_calistir('SON-ISTEM', medyalar=[klip], gorseller=[kare], sema=_OK_SEMA, timeout=60,
+                                          dikis=lambda y: dikisler.append((list(y), bool(gorulen))))
+    assert (metin, bilgi, gorulen['kum']) == ('{"ok":true}', {'ses_dinlenmedi': True}, 'read-only')
+    assert dikisler == [([klip, kare], False)] * 2                       # before the frames are cut and before the spawn
+    istem, dosyalar = gorulen['istem'], gorulen['dosyalar']
+    assert 'NO AUDIO' in istem and 'SON-ISTEM' in istem and dosyalar[-1] == kare and len(dosyalar) == 3
+    assert not any(d.is_relative_to(gorulen['cwd']) or d.exists() for d in dosyalar[:-1])  # not in its folder, cleaned up
+    cli.bc.calistir('SON-ISTEM', model=OPUS, medyalar=[klip], gorseller=[], timeout=60)
+    claude = _icerik(cli)
+    assert [base64.b64decode(b['source']['data']) for b in claude if b['type'] == 'image'] == gorulen['icerik'][:-1]
+    for n, b in enumerate((b for b in claude if b['type'] == 'text' and ', sheet ' in b['text']), 1):
+        assert f"Attached image {n}: {b['text']}" in istem
+
+
+def test_codex_videosuz_istemi_ve_gorselleri_degistirmez(monkeypatch, tmp_path):
+    g = tmp_path / 'g.png'
+    g.write_bytes(b'x')
+    gorulen = _codex_kosucu(monkeypatch)
+    assert bm._codex_cli_calistir('ISTEM', gorseller=[g])[1] == {}
+    assert (gorulen['istem'], gorulen['dosyalar']) == ('ISTEM', [g])
+
+
+def test_codex_kare_cikaramazsa_gonderilmemis_sayilir(monkeypatch, tmp_path):
+    bozuk = tmp_path / 'bozuk.mp4'
+    bozuk.write_bytes(b'video')
+    gorulen = _codex_kosucu(monkeypatch)
+    with pytest.raises(bm._GonderimOncesiHata):
+        bm._codex_cli_calistir('ISTEM', medyalar=[bozuk])
+    assert gorulen == {}
+
+
 # ------------------------------------------------------------------------------------------------ tarama payı, model, pano
 def _uzun_neon_dolu(vd):
     _sogut(vd, 'gemini', NEON_402 + ' try again in 72h')
@@ -784,12 +845,11 @@ def test_tarama_dolu_gunde_puanlamaya_astra_kalir_taramalar_claudela_surer(v4):
     _uzun_neon_dolu(v4.vd)
     k = _Kosucu()
     for _ in range(25):
-        _cagir(v4.vd, k, 'komixi_dogrulama', yedek_izin=True)
+        _cagir(v4.vd, k, 'komixi_dogrulama', yedek_izin=True, ayar=ASTRALI)
     assert k.cagri == [('codex', bm.ASTRA_MODEL)] * 19 + [('claude', SONNET)] * 6
     for _ in range(20):                                             # what is left for the seats: 39 - 19
-        assert _cagir(v4.vd, k, 'komixi_juri_ikinci', tercih='astra')['saglayici'] == 'codex'
-    with pytest.raises(bm.BuyukModelButceDoldu):
-        _cagir(v4.vd, k, 'komixi_juri_ikinci', tercih='astra')
+        assert _cagir(v4.vd, k, ayar=ASTRALI)['saglayici'] == 'codex'
+    assert _cagir(v4.vd, k, ayar=ASTRALI)['model'] == OPUS          # the 40th clip goes on to Claude
     assert _astra(v4.vd) == 39
     assert bm.butce_ozeti(veri_dizin=v4.vd, simdi=_T0)['oncelik_tavanlari']['komixi']['astra'] == 39    # the cap itself stays
 
@@ -800,11 +860,11 @@ def test_puanlama_astrayi_kullandiysa_tarama_ona_dokunmaz_diger_isler_etkilenmez
     _uzun_neon_dolu(v4.vd)
     k = _Kosucu()
     for _ in range(19):
-        _cagir(v4.vd, k, 'komixi_juri_ikinci', tercih='astra')
-    assert _cagir(v4.vd, k, 'komixi_dogrulama', yedek_izin=True)['saglayici'] == 'claude'
+        _cagir(v4.vd, k, ayar=ASTRALI)
+    assert _cagir(v4.vd, k, 'komixi_dogrulama', yedek_izin=True, ayar=ASTRALI)['saglayici'] == 'claude'
     assert _cagir(v4.vd, k, 'komixi_dogrulama', yedek_izin=True, ayar={'claude_yedek': False})['saglayici'] == 'codex'
     for _ in range(21):
-        assert _cagir(v4.vd, k, 'haber_yargi', yedek_izin=True, oncelik='news')['saglayici'] == 'codex'
+        assert _cagir(v4.vd, k, 'haber_yargi', yedek_izin=True, oncelik='news', ayar=ASTRALI)['saglayici'] == 'codex'
     assert (_astra(v4.vd), _astra(v4.vd, 'news')) == (20, 21)
 
 
@@ -847,18 +907,77 @@ def test_gercek_claude_siniri_ortak_panoya_yazilir_kendi_tavanimiz_yazilmaz(v4, 
     assert p.returncode == 1 and p.stdout.startswith('DOLU claude')
 
 
-def test_taramada_astra_musaitse_claudedan_once_gelir_klip_incelemede_hic_girmez(v4, video):
-    """The order scans had before Claude existed: Neon, Astra, then Claude. A finished clip never goes to Astra here."""
+def test_neon_yokken_taramada_da_klip_incelemede_de_once_astra_sonra_claude(v4, video):
+    """Scans keep the order they had before Claude existed. A video scan never goes to Astra; a finished clip does."""
     _neon_dolu(v4.vd)
     k = _Kosucu()
-    r = _cagir(v4.vd, k, 'komixi_vod_tara', yedek_izin=True)
+    r = _cagir(v4.vd, k, 'komixi_vod_tara', yedek_izin=True, ayar=ASTRALI)
     assert (r['saglayici'], k.sira) == ('codex', ['codex'])
+    assert _cagir(v4.vd, _Kosucu(), 'komixi_zirve_proxy', medya=[video], ayar=ASTRALI)['model'] == SONNET
+    k2 = _Kosucu()
+    r = _cagir(v4.vd, k2, medya=[video], ayar=ASTRALI, gonderim=v4.g)
+    assert (r['saglayici'], r['yonlendirildi'], k2.sira) == ('codex', True, ['codex'])
+    assert [s for s, _ in v4.g.alinan] == ['astra']
     _sogut_codex = lambda: bm._gercek_kota_kaydet_epoch('codex', bm.ASTRA_MODEL, 'usage limit', veri_dizin=v4.vd,  # noqa: E731
                                                         simdi=_T0, pano_yaz=False)
     _sogut_codex()
-    assert _cagir(v4.vd, k, 'komixi_vod_tara', yedek_izin=True)['saglayici'] == 'claude'
+    assert _cagir(v4.vd, k, 'komixi_vod_tara', yedek_izin=True, ayar=ASTRALI)['saglayici'] == 'claude'
     k2 = _Kosucu()
-    assert _cagir(v4.vd, k2, medya=[video], yedek_izin=True)['saglayici'] == 'claude' and k2.sira == ['claude']
+    assert _cagir(v4.vd, k2, medya=[video], ayar=ASTRALI)['model'] == OPUS and k2.sira == ['claude']
+
+
+@pytest.mark.parametrize('hata,sira', [(bm.BuyukModelHatasi('HTTP 429 usage limit'), ['codex', 'claude']),
+                                       (bm._GonderimOncesiHata('CLI yok'), ['codex', 'claude']),
+                                       (bm.BuyukModelHatasi('HTTP 500'), ['codex'])])
+def test_astra_kotadaysa_ayni_cagri_claudea_gecer_hata_verirse_gecmez(v4, video, hata, sira):
+    """A sent call that failed may have been judged: like Neon's, it is a counted attempt and is asked again later."""
+    _neon_dolu(v4.vd)
+    k = _Kosucu(codex=hata)
+    if sira[-1] == 'claude':
+        assert _cagir(v4.vd, k, medya=[video], ayar=ASTRALI, gonderim=v4.g)['model'] == OPUS
+    else:
+        with pytest.raises(bm.BuyukModelHatasi) as e:
+            _cagir(v4.vd, k, medya=[video], ayar=ASTRALI, gonderim=v4.g)
+        assert not isinstance(e.value, bm.BuyukModelEngelli)
+    assert k.sira == sira
+
+
+def test_astranin_ilk_koltuk_cevabi_onbellekten_neonun_yerine_gecmez(v4, video):
+    _neon_dolu(v4.vd)
+    k = _Kosucu()
+    kw = dict(medya=[video], ayar=ASTRALI, onbellek=True, tek_gonderim=False)
+    assert _cagir(v4.vd, k, **kw)['onbellek'] is False
+    tekrar = _cagir(v4.vd, k, **kw)
+    assert (tekrar['saglayici'], tekrar['onbellek'], k.sira) == ('codex', True, ['codex'])
+    assert _cagir(v4.vd, k, simdi=_T0 + 8 * 3600, **kw)['saglayici'] == 'gemini'          # Neon is back
+
+
+def test_claude_yedegi_kapaliyken_klip_incelemesi_astraya_gitmez(v4, video):
+    _neon_dolu(v4.vd)
+    k = _Kosucu()
+    with pytest.raises(bm.BuyukModelEngelli) as e:
+        _cagir(v4.vd, k, medya=[video], ayar={'claude_yedek': False})
+    assert k.sira == [] and not [s for s in e.value.saglayicilar if s.startswith(('codex', 'claude'))]
+
+
+def test_astradan_sonraki_ikinci_koltuk_yalniz_opusundur(v4):
+    """Its own role: no other judge stands in, the scan half does not count it, and the switch still closes it."""
+    k, kw = _Kosucu(), dict(rol='komixi_juri_ikinci_claude', tercih='claude')
+    r = _cagir(v4.vd, k, gonderim=v4.g, **kw)                              # Neon and Astra are free here
+    assert (r['model'], k.cagri, [s for s, _ in v4.g.alinan]) == (OPUS, [('claude', OPUS)], ['neon'])
+    ayar = {**ASTRALI, 'claude_gunluk_tavan': 3}
+    _cagir(v4.vd, k, ayar=ayar, **kw)
+    assert bm.claude_devralabilir('komixi_juri_ikinci_claude', ayar=ayar, veri_dizin=v4.vd, simdi=_T0)
+    _cagir(v4.vd, k, ayar=ayar, **kw)
+    for ayar, neden in ((ayar, 'butce_doldu'), ({'claude_yedek': False}, 'kapali')):
+        with pytest.raises(bm.BuyukModelEngelli) as e:
+            _cagir(v4.vd, k, ayar=ayar, **kw)
+        assert e.value.saglayicilar[f'claude/{OPUS}']['durum'] == neden
+        assert not bm.claude_devralabilir('komixi_juri_ikinci_claude', ayar=ayar, veri_dizin=v4.vd, simdi=_T0)
+    assert k.cagri == [('claude', OPUS)] * 3
+    for rol in ('komixi_juri_ikinci', 'komixi_juri_ikinci_neon'):
+        with pytest.raises(bm.BuyukModelHatasi, match='oturmaz'):
+            _cagir(v4.vd, k, rol, tercih='claude')
 
 
 def test_ayar_ve_panel_metni_gercek_sirayi_soyler():

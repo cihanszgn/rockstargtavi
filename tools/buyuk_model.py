@@ -1758,19 +1758,33 @@ def _codex_cli_calistir(
     prompt: str,
     *,
     model: str = ASTRA_MODEL,
+    medyalar: list[pathlib.Path] | None = None,
     gorseller: list[pathlib.Path] | None = None,
     sema: dict[str, Any] | None = None,
     timeout: int = 300,
     dikis=None,
 ) -> tuple[str, dict[str, Any]]:
-    """Run headless Codex CLI isolated from user config/rules, prompt on stdin."""
+    """Run headless Codex CLI isolated from user config/rules, prompt on stdin. A video travels as Claude's contact
+    sheets with the same no-audio rule; `dikis` checks the sources before they are read and again before the spawn."""
     _model_yasak_kontrol(model)
     try:
         cmd_base = codex_komutu()
     except BuyukModelHatasi as e:
         raise _GonderimOncesiHata(str(e)) from e
-    with tempfile.TemporaryDirectory(prefix="codex-iso-") as td:
+    kaynaklar = [pathlib.Path(x) for x in (*(medyalar or []), *(gorseller or []))]
+    with (tempfile.TemporaryDirectory(prefix="codex-iso-") as td,
+          tempfile.TemporaryDirectory(prefix="komixi-kare-", ignore_cleanup_errors=True) as kare_dizini):
         tdp = pathlib.Path(td)
+        if medyalar:
+            if dikis is not None:
+                dikis(kaynaklar)
+            try:
+                prompt, gorseller = _bm_claude().dosyali_girdi(prompt, medyalar, gorseller or [],
+                                                               pathlib.Path(kare_dizini), timeout)
+            except _GonderimOncesiHata:
+                raise
+            except (OSError, ValueError, subprocess.SubprocessError, BuyukModelHatasi) as e:
+                raise _GonderimOncesiHata(f"Video kareleri hazırlanamadı ({type(e).__name__})") from e
         cmd = [
             *cmd_base,
             "exec",
@@ -1804,7 +1818,7 @@ def _codex_cli_calistir(
         env = os.environ.copy()
         env["PYTHONUTF8"] = "1"
         if dikis is not None:  # v4 M9: digest of every file argument, immediately before the spawn
-            dikis([pathlib.Path(img) for img in gorseller or []])
+            dikis(kaynaklar)
         try:
             r = subprocess.run(
                 cmd,
@@ -1849,7 +1863,7 @@ def _codex_cli_calistir(
             )
         if not son_mesaj.strip():
             raise BuyukModelHatasi("Codex CLI boş yanıt döndürdü")
-        return son_mesaj.strip(), {}
+        return son_mesaj.strip(), {"ses_dinlenmedi": True} if medyalar else {}
 
 
 # ---------------------------------------------------------------- Unified Orchestration
@@ -1863,6 +1877,7 @@ def _sema_talimati(sema: dict[str, Any] | None) -> str:
     )
 
 
+SES_DUYMAYANLAR = frozenset({"claude", "codex"})  # they judge a video from still frames and the transcript
 _PROMPT_SEMA_SAGLAYICILAR = frozenset({"gemini", "antigravity", "claude"})
 
 
@@ -1933,10 +1948,13 @@ def _tek_saglayici_cagir(
                 sadece_ses=sadece_ses,
                 dikis=dikis,
             )
+        if saglayici in SES_DUYMAYANLAR and sadece_ses and medyalar:
+            raise _GonderimOncesiHata("Bu hakem ses girdisini dinleyemez")
         if saglayici == "codex":
             return _codex_cli_calistir(
                 p_metin,
                 model=model,
+                medyalar=medyalar,
                 gorseller=gorseller,
                 sema=etkin_sema,
                 timeout=timeout,
@@ -1947,8 +1965,6 @@ def _tek_saglayici_cagir(
             return bm_antigravity.calistir(p_metin, medyalar=medyalar, gorseller=gorseller,
                                            timeout=timeout, dikis=dikis)
         if saglayici == "claude":
-            if sadece_ses and medyalar:
-                raise _GonderimOncesiHata("Claude ses girdisini dinleyemez")
             return _bm_claude().calistir(p_metin, model=model, medyalar=medyalar, gorseller=gorseller,
                                          timeout=timeout, dikis=dikis, sinyal=sinyal)
         raise _GonderimOncesiHata(f"Desteklenmeyen sağlayıcı: {saglayici}")
@@ -2052,6 +2068,21 @@ def claude_devralabilir(rol: str = "", *, ayar: dict[str, Any] | None = None, ve
     return hak and saglayici_musait("claude", bc.rol_modeli(rol), veri_dizin=vd, simdi=simdi)
 
 
+def astra_devralabilir(rol: str, *, oncelik: str = "komixi", ayar: dict[str, Any] | None = None,
+                       veri_dizin: pathlib.Path | None = None, simdi: float | None = None) -> bool:
+    """True when a finished clip that Neon refuses right now would reach Astra in the first seat. Read-only; the call
+    itself decides again."""
+    vd = veri_dizin or veri_dizini(ayar)
+    if ({**buyuk_model_ayari(), **(ayar or {})}.get("claude_yedek") is not True
+            or rol != _bm_claude().ILK_KOLTUK_ROLU or not saglayici_musait("codex", ASTRA_MODEL, veri_dizin=vd, simdi=simdi)):
+        return False
+    try:
+        codex_komutu()
+        return _butce_kontrol_ve_ayir("astra", oncelik, veri_dizin=vd, ayar=ayar, simdi=simdi, tuket=False)[0]
+    except BuyukModelHatasi:
+        return False
+
+
 def _tutamacli_cagir(rol: str, prompt: str, medya: list, gorseller: list, kw: dict[str, Any]) -> dict[str, Any]:
     """v4 §3.10: handle (`Anlik`) and proof (`Kanit`) inputs. Sent from the store path inside `kullan()` or from the
     proof's private path; every file is digested at the last seam (M9); the response cache is skipped (K1)."""
@@ -2107,9 +2138,15 @@ def cagir(
     vd = veri_dizin or veri_dizini(ayar)
     proxy_bilgi = (bool(proxy), int(proxy_yukseklik), proxy_fps, bool(sadece_ses))
 
-    # Media containing video/audio requires Neon native watch+listen; Codex CLI cannot ingest video/audio.
+    # Media containing video/audio goes to Neon, the only judge that watches and listens natively.
     video_veya_ses_var = any(p.suffix.lower() in (VIDEO_UZANTI | SES_UZANTI) for p in medyalar)
-    if video_veya_ses_var:
+    claude_yedek = {**buyuk_model_ayari(), **(ayar or {})}.get("claude_yedek") is True
+    vekiller = {"claude"}  # stand-ins of this call; their cached answers never replace a judge that is back
+    if tercih == "claude":  # the second seat next to Astra's first vote; nobody stands in for it here
+        if not _bm_claude().ustlenir(rol):
+            raise BuyukModelHatasi(f"{rol}: Claude bu koltuğa oturmaz")
+        adaylar = [("claude", _bm_claude().rol_modeli(rol), "neon")]
+    elif video_veya_ses_var:
         adaylar = [("gemini", NEON_MODEL, "neon")]
     elif tercih == "astra":
         adaylar = [("codex", ASTRA_MODEL, "astra")]
@@ -2126,10 +2163,13 @@ def cagir(
         neon_var = any(aday[0] == "gemini" for aday in adaylar)
         adaylar = [a for aday in adaylar for a in
                    ([aday, ("antigravity", NEON_MODEL, "neon")] if aday[0] == "gemini" else [aday])]
-        # Cio 2026-12-27: when Neon has no allowance Claude stands in for it (never in the second jury seat), always
-        # last, so the next call goes to Neon again as soon as Neon is back.
-        if (neon_var and _bm_claude().ustlenir(rol)
-                and {**buyuk_model_ayari(), **(ayar or {})}.get("claude_yedek") is True):
+        # Cio 2026-12-27: when Neon has no allowance Claude stands in for it (never in the second seat of a Neon or
+        # Claude first vote), always last, so the next call goes to Neon again as soon as Neon is back. A finished
+        # clip goes to Astra before Claude; Claude then takes the second seat (`klip_buyuk_hat._astra`).
+        if neon_var and claude_yedek and _bm_claude().ustlenir(rol):
+            if rol == _bm_claude().ILK_KOLTUK_ROLU:
+                vekiller.add("codex")
+                adaylar = [a for a in adaylar if a[0] != "codex"] + [("codex", ASTRA_MODEL, "astra")]
             adaylar.append(("claude", _bm_claude().rol_modeli(rol), "neon"))
     api_on_odeme = False
 
@@ -2233,11 +2273,11 @@ def cagir(
                 }
         return None
 
-    # 1. Check SHA-256 content cache for primary (or fallback if primary is in cooldown). Claude's own answers are
-    #    looked up only when its turn comes: a stand-in review must not replace Neon once Neon is back.
+    # 1. Check SHA-256 content cache for primary (or fallback if primary is in cooldown). A stand-in's own answers are
+    #    looked up only when its turn comes: its review must not replace Neon once Neon is back.
     if onbellek:
         for saglayici, model, _ in adaylar:
-            cached = _onbellekten(saglayici, model) if saglayici != "claude" else None
+            cached = _onbellekten(saglayici, model) if saglayici not in vekiller else None
             if cached is not None:
                 return cached
 
@@ -2250,10 +2290,14 @@ def cagir(
         if saglayici == "antigravity" and not api_on_odeme:
             continue
         _model_yasak_kontrol(model)
-        if saglayici == "claude" and onbellek:
+        if saglayici in vekiller and onbellek:
             cached = _onbellekten(saglayici, model)
             if cached is not None:
                 return cached
+        if saglayici == "claude" and not claude_yedek:
+            hepsi_butce = False
+            durumlar[f"{saglayici}/{model}"] = {"durum": "kapali", "neden": "claude_yedek ayarı kapalı"}
+            continue
         if saglayici == "claude" and _bm_claude().ucretli_kapali(vd):
             hepsi_butce = False
             durumlar[f"{saglayici}/{model}"] = {"durum": "ucretli_kapali",
@@ -2287,8 +2331,7 @@ def cagir(
                 _makbuz_birak()
                 raise BuyukModelHatasi("Geçersiz Antigravity günlük tavanı")
             butce_ayar["_neon_transport_tavan"] = cap
-        elif (saglayici == "codex" and oncelik == "komixi" and _bm_claude().tarama_mi(rol)
-                and {**buyuk_model_ayari(), **(ayar or {})}.get("claude_yedek") is True):
+        elif saglayici == "codex" and oncelik == "komixi" and claude_yedek and _bm_claude().tarama_mi(rol):
             # While Neon is out Astra also scores the clips. A refused scan goes on to Claude by itself.
             butce_ayar = {**(ayar or {}), "_astra_tarama": True}
 

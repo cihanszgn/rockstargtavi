@@ -35,8 +35,9 @@ Kanıt yoksa düşük puan ver; olmayan söz/zaman uydurma. Başka hakemin karar
 
 
 # Onaylı jüri aileleri. Listede olmayan model oy kullanamaz.
-# gpt-6.2-sol / gpt-6.2-astra kesin yasak; gpt-6.3-astra ve gemini-4-neon izinli. Claude yalnız ilk koltukta,
-# Neon'un yerine ve yalnız CLAUDE_BUYUK'teki tam adlarla sayılır (Cio, 2026-12-27); içinde "claude" geçen başka ad sayılmaz.
+# gpt-6.2-sol / gpt-6.2-astra kesin yasak; gpt-6.3-astra ve gemini-4-neon izinli. Claude yalnız
+# CLAUDE_BUYUK'teki tam adlarla sayılır (Cio, 2026-12-27); içinde "claude" geçen başka ad sayılmaz. Hangi koltuğa ne
+# zaman oturabileceği yayın kapısındadır (`klip_kanit_oku._ilk_koltuk`, `_ikinci_koltuk`).
 YASAK = ('gpt-6.2', 'gpt-6.2-astra', 'gpt-6.2-sol', 'cliproxy', 'anthropic/')
 CLAUDE_BUYUK = ('claude-opus-5-6', 'claude-sonnet-5-6')
 # Büyük koltuk adları bütün olarak eşleşir; yalnız modelin kendi sağlayıcısının öneki atılır (`x/gemini-4-neon` sayılmaz).

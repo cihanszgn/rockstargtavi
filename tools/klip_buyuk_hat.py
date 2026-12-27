@@ -169,14 +169,21 @@ def _kanit(kayit: dict) -> kk.Kanit:
 
 
 # ---------------------------------------------------------------------------------------------------- aşama sarmalayıcı
-# Neon'a giden aşamanın çağrı rolü: Neon dolu diye bekleyen kaydı Claude devralabiliyorsa beklemesi atlanır. İkinci
-# koltuğu Claude devralmaz (Cio, 2026-12-27); o koltuk Astra ya da Neon dönene kadar bekler.
-_DEVIR_ROLU = {"inceleme": "komixi_klip_incele"}
+def _astra_ilk(depo: dict) -> bool:
+    """İlk koltuğu Astra doldurmuş (Neon yoktu): ikinci koltuk Claude'undur (Cio, 2026-12-27)."""
+    ilk = depo.get("inceleme")
+    oy = (ilk.get("sonuc") or {}).get("juri_oyu") if isinstance(ilk, dict) else None
+    return isinstance(oy, dict) and kj.buyuk_aile(oy.get("model")) == "gpt"
 
 
-def _kota_gec(ort: Ortam, ad: str) -> bool:
-    return ad in _DEVIR_ROLU and bm.claude_devralabilir(_DEVIR_ROLU[ad], ayar=ort.ayar, veri_dizin=ort.veri_dizin,
-                                                        simdi=_canli_saat(ort)())
+def _kota_gec(ort: Ortam, ad: str, depo: dict, oncelik=None) -> bool:
+    """Kota yüzünden bekleyen aşamayı şu an başka bir hakem alabilir mi; alabiliyorsa dolu olanın dönüşü beklenmez. Neon ya
+    da Claude ilk oyundan sonra ikinci koltuğu Claude devralmaz; o koltuk Astra ya da Neon dönene kadar bekler."""
+    kw = {"ayar": ort.ayar, "veri_dizin": ort.veri_dizin, "simdi": _canli_saat(ort)()}
+    if ad == "inceleme":
+        return (bm.claude_devralabilir("komixi_klip_incele", **kw)
+                or bm.astra_devralabilir("komixi_klip_incele", oncelik=oncelik or "komixi", **kw))
+    return ad == "juri_astra" and _astra_ilk(depo) and bm.claude_devralabilir("komixi_juri_ikinci_claude", **kw)
 
 
 def _asama(k: _Kos, ad: str, uret, saglayicilar=()) -> bs.Sonuc:
@@ -197,7 +204,8 @@ def _asama(k: _Kos, ad: str, uret, saglayicilar=()) -> bs.Sonuc:
         return bs.Sonuc.gecici("sirada")
     vd, an = k.ort.veri_dizin, _canli_saat(k.ort)
     kimlik = bs.Kimlik(k.o["id"], k.A.sha256, ad, KURAL_AD)
-    izin = bs.deneme_al(kimlik, veri_dizin=vd, simdi=an, saglayicilar=saglayicilar, kota_gec=_kota_gec(k.ort, ad))
+    izin = bs.deneme_al(kimlik, veri_dizin=vd, simdi=an, saglayicilar=saglayicilar,
+                         kota_gec=_kota_gec(k.ort, ad, k.depo, k.o.get("_oncelik")))
     if not izin.var:
         return bs.Sonuc.gecici(izin.neden, bekle_epoch=izin.sonraki_epoch)
 
@@ -263,7 +271,7 @@ def _inceleme(k: _Kos, g) -> bs.Sonuc:
     r = k.cagir("komixi_klip_incele", istem, g, medya=[v], sema=klip_oyun.NEON_KLIP_SEMA, tercih="neon")
     inc = klip_oyun._inceleme_paketi_kur(r["veri"], vod, paket, k.o.get("ayar"), model_adi=r["model"], sure_sn=k.sure,
                                          cagri_sure_sn=float(r.get("sure_sn") or 0.0), onbellek=False,
-                                         ses_dinlenmedi=r.get("saglayici") == "claude")
+                                         ses_dinlenmedi=r.get("saglayici") in bm.SES_DUYMAYANLAR)
     inc["juri_oyu"].update(_claude_muhru(k, r["model"]))
     return bs.Sonuc.tamam((inc, v, [k.A.sha256, v.sha256]))
 
@@ -330,7 +338,7 @@ def _ikinci_koltuk_saatle(veri: dict, paket: dict) -> dict:
 
 
 def _kopru(k: _Kos, g) -> bs.Sonuc:
-    """Astra koltuğu doldurulamadı: taze bağlamlı ikinci Neon geçişi klibin vekilini izler (sahip kararı 4)."""
+    """İkinci koltuk doldurulamadı: taze bağlamlı ikinci Neon geçişi klibin vekilini izler (sahip kararı 4)."""
     v = _vekil(k)
     tohum = hashlib.sha256(f"kopru-v2|{ko._ozet(k.jp)}".encode()).hexdigest()[:12]
     gorsel = _oy(k, _neon_koltugu(k.depo["inceleme"])[0]).get("kanit_turu") == "gorsel"
@@ -341,8 +349,9 @@ def _kopru(k: _Kos, g) -> bs.Sonuc:
 
 
 def _ikinci_oy(k: _Kos, r: dict) -> dict:
-    """The pass mark comes from the settings, never from the model's answer."""
-    veri = {a: d for a, d in _ikinci_koltuk_saatle(r["veri"], k.saat_paketi).items() if a != "min_puan"}
+    """Only the answer's own fields: who sat here, the pass mark and the bridge mark never come from the model."""
+    izinli = {*kj.ASTRA_IKINCI_GORUS_SEMA["properties"], "gorsel_saat"}
+    veri = {a: d for a, d in _ikinci_koltuk_saatle(r["veri"], k.saat_paketi).items() if a in izinli}
     return {**veri, "model": r["model"], "tamam": True}
 
 
@@ -388,6 +397,8 @@ def _tek_oy(k: _Kos, neon: dict) -> dict | None:
 
 
 def _astra(k: _Kos, g) -> bs.Sonuc:
+    """İkinci koltuk: Neon ya da Claude ilk oyundan sonra Astra, Astra ilk oyundan sonra Opus. İkisinde de aynı istem ve
+    aynı kanıt; hakem cevap veremezse Neon köprüsü."""
     if k.depo.pop("tek_oy", None) is not None:         # the evidence always describes the latest attempt
         _depo_yaz(k.ort, k.o["id"], "tek_oy", None)
     s = kk.kolaj(k.A, k.sure, k.dizin / "kolaj.jpg")
@@ -397,23 +408,27 @@ def _astra(k: _Kos, g) -> bs.Sonuc:
     kk.dikis_dogrula(kolaj.yol, kolaj, k.A)
     kesit = {"bas": k.jp["klip_baslangic_sn"], "bit": k.jp["klip_bitis_sn"], "cumleler": k.jp["dokum_cumleleri"]}
     istem = kj.TARIF + ASTRA_EK + json.dumps(kesit, ensure_ascii=False) + "</kesit>"
+    astra_ilk = _astra_ilk(k.depo)
+    rol, tercih = ("komixi_juri_ikinci_claude", "claude") if astra_ilk else ("komixi_juri_ikinci", "astra")
     try:
-        r = k.cagir("komixi_juri_ikinci", istem, g, gorseller=[kolaj], sema=kj.ASTRA_IKINCI_GORUS_SEMA,
-                    tercih="astra")
+        r = k.cagir(rol, istem, g, gorseller=[kolaj], sema=kj.ASTRA_IKINCI_GORUS_SEMA, tercih=tercih)
     except bm.BuyukModelYerelHata:
         raise
-    except bm.BuyukModelHatasi as astra:
-        # F5: Astra bekliyor ya da çağrısı düştü → aynı denemede köprü; köprünün tamamlanan sonucu kesindir,
+    except bm.BuyukModelHatasi as hakem:
+        # F5: hakem bekliyor ya da çağrısı düştü → aynı denemede köprü; köprünün tamamlanan sonucu kesindir,
         # önceki başarısız çağrı onu beklemeye çevirmez. Köprü de düşerse hata sınıflanır, oy yazılmaz (F3).
         try:
             return _kopru(k, g)
         except bm.BuyukModelEngelli as neon:
-            if isinstance(astra, bm.BuyukModelEngelli):      # ikisi de yok: hangisi önce dönerse klip onunla sürer
-                vakitler = [x for x in (astra.en_erken_sifirlama, neon.en_erken_sifirlama) if x and bm._tarih_epoch(x)]
-                neon.en_erken_sifirlama = min(vakitler, key=bm._tarih_epoch, default=None)
-            _bos_koltuk_yaz(k, astra, neon)
+            if not isinstance(hakem, bm.BuyukModelEngelli):  # hakem dolu değil, hata verdi: kısa bekleyip yine ona sorulur
+                raise hakem from neon
+            # ikisi de yok: hangisi önce dönerse klip onunla sürer
+            vakitler = [x for x in (hakem.en_erken_sifirlama, neon.en_erken_sifirlama) if x and bm._tarih_epoch(x)]
+            neon.en_erken_sifirlama = min(vakitler, key=bm._tarih_epoch, default=None)
+            if not astra_ilk:                                # tek oy yalnız Claude'undur; Astra'nın tek oyu geçmez
+                _bos_koltuk_yaz(k, hakem, neon)
             raise
-    koltuk = {**_ikinci_oy(k, r), "teslim": kolaj.kayit()}
+    koltuk = {**_ikinci_oy(k, r), **_claude_muhru(k, r["model"]), "teslim": kolaj.kayit()}
     return bs.Sonuc.tamam((koltuk, kolaj, [k.A.sha256, kolaj.sha256]))
 
 
@@ -545,7 +560,7 @@ def _hat_a(o, a, jp, esik, ort: Ortam, kuru: bool, kayit=None) -> bs.Sonuc:
         kok = types.SimpleNamespace(sha256=k.ham)
         asamalar.append(inc["kayit"])
     else:
-        s = kos("inceleme", _inceleme, ("neon",))
+        s = kos("inceleme", _inceleme, ("neon", "astra"))
         if s.durum is not bs.Durum.TAMAM:
             return s
         inc = s.deger
@@ -808,7 +823,7 @@ def _alt(o, kayit: dict, ort: Ortam) -> tuple[Uygunluk, str | None]:
     for an, k in denemeler.items():
         _, medya, asama = an.split("|")[:3]
         if medya == a.sha256 and k["sonraki_epoch"] > ort.simdi:
-            bitis = bs.bekleme_bitisi(k, kota_gec=_kota_gec(ort, asama))
+            bitis = bs.bekleme_bitisi(k, kota_gec=_kota_gec(ort, asama, _depo_oku(ort, o["id"]), o.get("_oncelik")))
             if bitis > ort.simdi:
                 bek.append((bitis, asama, k["son_neden"]))
     if bek:
@@ -1188,7 +1203,7 @@ def ham_incele(ham_mp4, vod, klip, clip_id, *, son_dosya: bool, ayar=None, oncel
         return s
     o = {"id": clip_id, "paket": klip, "vod": vod, "ayar": ayar, "_oncelik": oncelik}
     k = _Kos(o, s.deger, ort, _esikler(_esik(ort)), jp, _depo_oku(ort, clip_id), False, ham_medya=not son_dosya)
-    for ad, uret, saglayicilar in (("prob", _prob, ()), ("inceleme", _inceleme, ("neon",))):
+    for ad, uret, saglayicilar in (("prob", _prob, ()), ("inceleme", _inceleme, ("neon", "astra"))):
         s = _asama(k, ad, uret, saglayicilar)
         if s.durum is not bs.Durum.TAMAM:
             return s

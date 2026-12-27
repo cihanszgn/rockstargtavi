@@ -46,7 +46,8 @@ class _Yedek(h._Hat):
     def setUp(self):
         super().setUp()
         self.ayar, self.modeller = ACIK, []
-        y = mock.patch.dict(os.environ, {"BUYUK_MODEL_CLAUDE_BIN": sys.executable})   # var olan bir dosya; çalıştırılmaz
+        y = mock.patch.dict(os.environ, {"BUYUK_MODEL_CLAUDE_BIN": sys.executable,    # var olan bir dosya; çalıştırılmaz
+                                         "BUYUK_MODEL_CODEX_BIN": sys.executable})
         y.start()
         self.addCleanup(y.stop)
 
@@ -62,10 +63,21 @@ class _Yedek(h._Hat):
             bm._gercek_kota_kaydet_epoch(s, bm.NEON_MODEL, metin, veri_dizin=self.vd, simdi=simdi, pano_yaz=False,
                                          bitis=T0 + 6 * 3600)
 
+    def astra_sonra(self):
+        """Astra ilk koltuk sorulurken dolu, ilk oy gelince boş: ilk koltuğu Claude, ikinciyi Astra doldurur."""
+        self.soguma("codex", T0 + 8 * 3600)
+
+        def bosalt():
+            yol = self.vd / "kota-soguma.json"
+            kayitlar = json.loads(yol.read_text("utf-8")) if yol.exists() else {}
+            yol.write_text(json.dumps({a: k for a, k in kayitlar.items() if not a.startswith("codex")}), "utf-8")
+        self.ilk_cagridan_sonra(bosalt)
+
     def claude_karari(self):
-        """İlk koltuk Claude (Neon dolu), ikinci koltuk Astra."""
+        """İlk koltuk Claude (Neon ve Astra dolu), ikinci koltuk hakkı açılan Astra."""
         self.ayar = ASTRALI
         self.neon_dolu()
+        self.astra_sonra()
         return self.olumlu()
 
     def soguma(self, saglayici, bitis, simdi=T0):
@@ -274,13 +286,12 @@ class DurustKayit(_Yedek):
         self.assertIs(inc["juri_oyu"]["ses_dinlenmedi"], True)
         for ad in ("konusma_kaynak_denetimi", "sosyal_kaynak_denetimi"):
             self.assertEqual((inc[ad]["onay"], inc[ad]["model"]), (True, OPUS))
-            self.assertNotIn("Neon", inc[ad]["neden"])
-            self.assertIn("ses dinlenmedi", inc[ad]["neden"])
+            self.assertEqual(inc[ad]["neden"], "Claude kare+döküm doğrulaması (ses dinlenmedi)")
 
     def test_neon_klip_incele_gercek_saglayiciyi_yazar(self):
         yol = self.dosya("k.mp4", b"x")
         for saglayici, model, beklenen, isaret in (
-                ("claude", OPUS, f"claude/{OPUS}", True), ("gemini", NEON, f"gemini/{NEON}", None),
+                ("claude", OPUS, f"claude/{OPUS}", True), ("codex", ASTRA, f"codex/{ASTRA}", True), ("gemini", NEON, f"gemini/{NEON}", None),
                 ("antigravity", NEON, f"antigravity/{NEON}", None), (None, NEON, f"gemini/{NEON}", None)):
             res = {"veri": dict(h.INCELEME), "model": model, **({"saglayici": saglayici} if saglayici else {})}
             with self.subTest(saglayici), mock.patch.object(klip_oyun, "_sure_olcum", return_value=40.0):
@@ -337,6 +348,7 @@ class ParkEdilmisKlip(_Yedek):
     def test_ilk_koltukta_claude_siniri_bitince_neon_beklenmeden_tamamlanir(self):
         self.ayar = ASTRALI
         self.neon_dolu()
+        self.astra_sonra()
         self.claude_hatasi = bm._KotaHatasi("usage limit reached", bitis=T0 + 7200, modeller=(OPUS,))
         s = self.hat()
         self.assertEqual((s.durum, s.neden), (bs.Durum.GECICI, "saglayici_engelli"))
@@ -590,8 +602,8 @@ class NobetSatiri(_Yedek):
             with self.subTest(repr(hata)):
                 self.setUp()
                 self.ayar = ASTRALI
-                self.soguma("gemini", T0 + 100 * 3600)
-                self.soguma("antigravity", T0 + 100 * 3600)
+                for ad in ("gemini", "antigravity", "codex"):
+                    self.soguma(ad, T0 + 100 * 3600)
                 if hata == "bozuk":
                     self.yanit["inceleme"] = {"puan": "yedi"}
                 else:

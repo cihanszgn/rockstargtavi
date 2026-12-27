@@ -1,6 +1,6 @@
 """Claude stand-in for a full Neon, through the owner's `claude` CLI subscription login (Cio, 2026-12-27).
 
-Last candidate of a Komixi call only. No API key, tools, MCP, user settings, hooks or session files are used.
+Last candidate of a Komixi call only, and the second judge next to an Astra first vote. No API key, tools, MCP, user settings, hooks or session files are used.
 Claude cannot hear: a video travels as contact sheets of still frames on the clip's own clock, and the prompt says
 that no audio was available. The caller owns the budget reservations and the source-proof seam (`dikis`).
 """
@@ -24,7 +24,8 @@ OPUS = "claude-opus-5-6"
 SONNET = "claude-sonnet-5-6"
 MODELLER = (OPUS, SONNET)
 ILK_KOLTUK_ROLU = "komixi_klip_incele"
-IKINCI_KOLTUK_ONEKI = "komixi_juri_ikinci"  # the second seat is Astra's, then Neon's; Claude never takes it
+IKINCI_KOLTUK_ONEKI = "komixi_juri_ikinci"
+ASTRADAN_SONRA_ROLU = "komixi_juri_ikinci_claude"  # the only second seat Claude takes: next to Astra's first vote
 SAYAC_AD = "claude-gunluk.json"
 UCRETLI_AD = "claude-ucretli.json"
 KAYIT_OKUNAMADI = "kayıt okunamadı"
@@ -46,14 +47,15 @@ _SISTEM = ("You are a careful video-clip reviewer inside an automated pipeline. 
 
 
 def rol_modeli(rol: str) -> str:
-    """Opus reviews the finished clip; transcript scans and live judging run on Sonnet."""
-    return OPUS if rol == ILK_KOLTUK_ROLU else SONNET
+    """Opus votes on finished clips (either seat); transcript scans and live judging run on Sonnet, whose votes did not
+    tell good clips from bad ones."""
+    return SONNET if tarama_mi(rol) else OPUS
 
 
 def ustlenir(rol: str) -> bool:
-    """Claude stands in for Neon everywhere but in the second jury seat (Cio 2026-12-27: Sonnet's second votes did not
-    tell good clips from bad ones, and a refusal is final)."""
-    return not str(rol).startswith(IKINCI_KOLTUK_ONEKI)
+    """Claude stands in for Neon everywhere but in the second jury seat; that one it takes only after Astra's first vote
+    (Cio 2026-12-27), under a role of its own."""
+    return rol == ASTRADAN_SONRA_ROLU or not str(rol).startswith(IKINCI_KOLTUK_ONEKI)
 
 
 def komut() -> list[str]:
@@ -301,9 +303,9 @@ def _ffmpeg(ff: str, argumanlar, cwd: pathlib.Path, timeout: float, *, kontrol=T
         r = subprocess.run([ff, "-hide_banner", "-nostdin", "-y", *argumanlar], cwd=str(cwd), capture_output=True,
                            timeout=timeout, creationflags=bm.CREATE_NO_WINDOW)
     except (OSError, subprocess.SubprocessError) as e:
-        raise bm._GonderimOncesiHata("Claude için video kareleri çıkarılamadı") from e
+        raise bm._GonderimOncesiHata("Video kareleri çıkarılamadı") from e
     if kontrol and r.returncode:
-        raise bm._GonderimOncesiHata("Claude için video kareleri çıkarılamadı")
+        raise bm._GonderimOncesiHata("Video kareleri çıkarılamadı")
     return r.stderr.decode("utf-8", "replace")
 
 
@@ -313,18 +315,19 @@ def _video_bilgisi(ff: str, kaynak: pathlib.Path, cwd: pathlib.Path, timeout: fl
     sure = re.search(r"Duration: (\d+):(\d\d):(\d\d(?:\.\d+)?)", metin)
     boyut = re.search(r"Stream #.*Video:.*?\b(\d{2,5})x(\d{2,5})\b", metin)
     if not sure or not boyut:
-        raise bm._GonderimOncesiHata("Claude için video süresi/boyutu okunamadı")
+        raise bm._GonderimOncesiHata("Video süresi/boyutu okunamadı")
     return int(sure[1]) * 3600 + int(sure[2]) * 60 + float(sure[3]), int(boyut[1]), int(boyut[2])
 
 
-def _video_sayfalari(kaynak: pathlib.Path, sira: int, cwd: pathlib.Path, timeout: float) -> list[dict]:
-    """Contact sheets of one video. `round=up` makes output frame n the picture on screen at n*interval; the filter's
+def _video_sayfalari(kaynak: pathlib.Path, sira: int, cwd: pathlib.Path,
+                     timeout: float) -> tuple[str, list[tuple[str, pathlib.Path]]]:
+    """Contact sheets of one video: (what they are, [(caption with the clip times, sheet file)]). `round=up` makes output frame n the picture on screen at n*interval; the filter's
     default would show a picture up to half an interval late against the timed transcript."""
     import buyuk_model as bm
     ff = bm.ffmpeg_yolu()
     sure, g, y = _video_bilgisi(ff, kaynak, cwd, timeout)
     if not 0 < sure <= AZAMI_VIDEO_SN:
-        raise bm._GonderimOncesiHata(f"Claude için video süresi uygun değil ({sure:.0f} sn)")
+        raise bm._GonderimOncesiHata(f"Video süresi kare incelemesine uygun değil ({sure:.0f} sn)")
     plan = kare_plani(sure, g, y)
     dizin = cwd / f"v{sira}"
     dizin.mkdir()
@@ -340,18 +343,16 @@ def _video_sayfalari(kaynak: pathlib.Path, sira: int, cwd: pathlib.Path, timeout
                  "-frames:v", str(plan.adet), "k%04d.png"], dizin, timeout)
     adet = len(list(dizin.glob("k*.png")))
     if not adet:
-        raise bm._GonderimOncesiHata("Claude için video karesi çıkmadı")
+        raise bm._GonderimOncesiHata("Video karesi çıkmadı")
     _ffmpeg(ff, ["-loglevel", "error", "-framerate", "1", "-i", "k%04d.png", "-vf", f"tile={plan.sutun}x{plan.satir}",
                  "-q:v", "3", "s%02d.jpg"], dizin, timeout)
     sayfalar, saniyeler, boy = sorted(dizin.glob("s*.jpg")), plan.saniyeler[:adet], plan.sutun * plan.satir
     if len(sayfalar) != math.ceil(adet / boy):
-        raise bm._GonderimOncesiHata("Claude için kare sayfaları eksik")
-    icerik = [{"type": "text", "text": f"Clip {sira + 1}: {sure:.1f}s long, one still frame every {plan.aralik:g}s."}]
-    for n, sayfa in enumerate(sayfalar):
-        zamanlar = ", ".join(f"{sn:g}s" for sn in saniyeler[n * boy:(n + 1) * boy])
-        icerik += [{"type": "text", "text": f"Clip {sira + 1}, sheet {n + 1}/{len(sayfalar)}, frames left to right, top to "
-                                            f"bottom at clip times: {zamanlar}"}, _gorsel_blogu(sayfa, cwd, timeout)]
-    return icerik
+        raise bm._GonderimOncesiHata("Kare sayfaları eksik")
+    return (f"Clip {sira + 1}: {sure:.1f}s long, one still frame every {plan.aralik:g}s.",
+            [(f"Clip {sira + 1}, sheet {n + 1}/{len(sayfalar)}, frames left to right, top to bottom at clip times: "
+              + ", ".join(f"{sn:g}s" for sn in saniyeler[n * boy:(n + 1) * boy]), sayfa)
+             for n, sayfa in enumerate(sayfalar)])
 
 
 def _gorsel_blogu(yol, cwd: pathlib.Path, timeout: float) -> dict:
@@ -383,17 +384,42 @@ _SON_HATIRLATMA = ("Reminder: NO AUDIO was available. Judge only from the frames
                    "only the requested output.")
 
 
-def icerik_hazirla(prompt: str, medyalar, gorseller, cwd: pathlib.Path, timeout: float) -> tuple[list[dict], bool]:
-    """(content blocks, video present). Every failure here is local and before any send (refundable)."""
+def _girdi_ayir(medyalar) -> tuple[list[pathlib.Path], list[pathlib.Path]]:
+    """(videos, still pictures) of the media list; sound alone cannot be judged from pictures."""
     import buyuk_model as bm
     kaynaklar = [pathlib.Path(m) for m in medyalar]
     if any(k.suffix.lower() in bm.SES_UZANTI for k in kaynaklar):
-        raise bm._GonderimOncesiHata("Claude ses girdisini dinleyemez")
-    videolar = [k for k in kaynaklar if k.suffix.lower() in bm.VIDEO_UZANTI]
+        raise bm._GonderimOncesiHata("Bu hakem ses girdisini dinleyemez")
+    return tuple([k for k in kaynaklar if (k.suffix.lower() in bm.VIDEO_UZANTI) is video] for video in (True, False))
+
+
+def dosyali_girdi(prompt: str, medyalar, gorseller, cwd: pathlib.Path, timeout: float) -> tuple[str, list[pathlib.Path]]:
+    """The same sheets, clock and no-audio rule for a judge that takes one text and picture files (Astra, through the
+    Codex CLI): (prompt, pictures in the order the text numbers them)."""
+    videolar, resimler = _girdi_ayir(medyalar)
+    if not videolar:
+        return prompt, [*resimler, *map(pathlib.Path, gorseller)]
+    satirlar, dosyalar = [_SES_YOK], []
+    for sira, video in enumerate(videolar):
+        baslik, sayfalar = _video_sayfalari(video, sira, cwd, timeout)
+        satirlar.append(baslik)
+        for aciklama, sayfa in sayfalar:
+            dosyalar.append(sayfa)
+            satirlar.append(f"Attached image {len(dosyalar)}: {aciklama}")
+    return ("\n".join(satirlar) + f"\n\n{prompt}\n\n{_SON_HATIRLATMA}",
+            [*dosyalar, *resimler, *map(pathlib.Path, gorseller)])
+
+
+def icerik_hazirla(prompt: str, medyalar, gorseller, cwd: pathlib.Path, timeout: float) -> tuple[list[dict], bool]:
+    """(content blocks, video present). Every failure here is local and before any send (refundable)."""
+    videolar, resimler = _girdi_ayir(medyalar)
     icerik = [{"type": "text", "text": _SES_YOK}] if videolar else []
     for sira, video in enumerate(videolar):
-        icerik += _video_sayfalari(video, sira, cwd, timeout)
-    icerik += [_gorsel_blogu(g, cwd, timeout) for g in (*(k for k in kaynaklar if k not in videolar), *gorseller)]
+        baslik, sayfalar = _video_sayfalari(video, sira, cwd, timeout)
+        icerik.append({"type": "text", "text": baslik})
+        for aciklama, sayfa in sayfalar:
+            icerik += [{"type": "text", "text": aciklama}, _gorsel_blogu(sayfa, cwd, timeout)]
+    icerik += [_gorsel_blogu(g, cwd, timeout) for g in (*resimler, *gorseller)]
     icerik.append({"type": "text", "text": prompt})
     if videolar:
         icerik.append({"type": "text", "text": _SON_HATIRLATMA})
