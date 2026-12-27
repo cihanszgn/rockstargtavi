@@ -13,8 +13,8 @@ from zoneinfo import ZoneInfo
 import bm_depo
 import klip_kilit
 
-ARIZA_SINIFLARI = ("BEKLIYOR_KOTA", "BEKLIYOR_TEKRAR", "TIKANDI", "SURESI_DOLDU", "engelli", "engelli_bekliyor",
-                   "KanitOkunamadi", "KilitKaydiOkunamadi", "HATA")
+ARIZA_SINIFLARI = ("BEKLIYOR_KOTA", "BEKLIYOR_TEKRAR", "TIKANDI", "engelli", "engelli_bekliyor", "KanitOkunamadi",
+                   "KilitKaydiOkunamadi", "HATA")
 TEKRAR_ALARMI = 2                                   # one failed attempt is only news once the next one fails too
 SINIF_ADI = {                                       # what the owner reads; the names above stay in the code and the log
     "BEKLIYOR_KOTA": "hakem hakkı dolduğu için bekleyen klip",
@@ -338,8 +338,33 @@ def sessiz_alarm(*, calisma, cikti, simdi, bekliyor, kayit, nedenler, sifirlama=
         cikti(f"UYARI: sessiz durma alarmı tamamlanamadı: {type(e).__name__}")
 
 
-def _klip_siniflari(vd, simdi, ogeler) -> Counter:
-    """The last day's classes, one per clip. The waiting list is written before a clip is judged and does not know a raw
+def sure_doldu_bildir(*, calisma, cikti, simdi, dolan):
+    """Tells once about each clip that ran out of time, and keeps out of the daily alarm: that one is for a failure."""
+    try:
+        yol = pathlib.Path(calisma) / "klip-suresi-dolan.json"
+        with bm_depo.kilit(bm_depo.kilit_yolu(yol), bekle_sn=0):
+            try:
+                eski, _ = bm_depo.oku_sikica(yol)
+            except bm_depo.DepoYok:
+                eski = {}
+            yeni = set(dolan) - set(eski)
+            if not yeni:
+                return
+            # saved first: a full disk must not repeat the message every round. A clip is news for one day, kept for two.
+            bm_depo.yaz_atomik(yol, {**{c: t for c, t in eski.items() if simdi - t < 172800}, **dict.fromkeys(yeni, simdi)})
+            ok = False
+            try:
+                ok = _telegram(f"Komixi: {SINIF_ADI['SURESI_DOLDU']}: {len(yeni)}.")
+            finally:
+                if not ok:
+                    bm_depo.yaz_atomik(yol, eski)
+        cikti("Süresi dolan klip bildirimi: " + ("Telegram gönderildi" if ok else "Telegram gönderilemedi, sonraki tur dener"))
+    except Exception as e:
+        cikti(f"UYARI: süresi dolan klip bildirimi tamamlanamadı: {type(e).__name__}")
+
+
+def _klip_siniflari(vd, simdi, ogeler) -> dict:
+    """The last day's class of each clip. The waiting list is written before a clip is judged and does not know a raw
     cut, so whether a clip is failing is read from its attempts: a success clears their count."""
     import bm_sonuc as bs
     import klip_buyuk_hat as kbh
@@ -373,7 +398,7 @@ def _klip_siniflari(vd, simdi, ogeler) -> Counter:
             continue
         if sinif.get(c) != "TIKANDI":
             sinif[c] = "TIKANDI" if k["sayi"] >= bs.DENEME_TAVANI else "BEKLIYOR_TEKRAR"
-    return Counter(sinif.values())
+    return sinif
 
 
 def tur_sonu(*, calisma, cikti, satirlar, bekliyor, simdi, kayit=None, uygun=0, hata_sayisi=None, sonuc=None):
@@ -404,15 +429,20 @@ def tur_sonu(*, calisma, cikti, satirlar, bekliyor, simdi, kayit=None, uygun=0, 
         elif any(re.fullmatch(r"GitHub turu sonucu: (?:failure|cancelled|timed_out|beklenirken zaman aşımı)", s)
                  for s in satirlar):
             nedenler["HATA"] += 1
-        ogeler, red = {}, None
+        ogeler, red, okundu = {}, None, False
         try:
             manifest = _manifest_oku()
             ogeler = manifest.get("ogeler") or {}
+            okundu = True
             red = red_ozeti(manifest, simdi)
         except Exception:
             nedenler["KanitOkunamadi"] += 1
         try:
-            for n, s in _klip_siniflari(vd, simdi, ogeler).items():
+            siniflar = _klip_siniflari(vd, simdi, ogeler)
+            dolan = [c for c, s in siniflar.items() if s == "SURESI_DOLDU"]
+            if dolan and okundu:                     # without the manifest an uploaded clip looks expired too
+                sure_doldu_bildir(calisma=calisma, cikti=cikti, simdi=simdi, dolan=dolan)
+            for n, s in Counter(s for s in siniflar.values() if s != "SURESI_DOLDU").items():
                 nedenler[n] = max(nedenler[n], s)
         except Exception:
             nedenler["KanitOkunamadi"] += 1

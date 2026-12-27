@@ -305,6 +305,54 @@ def test_only_a_clip_that_ran_out_of_time_today_without_a_decision_alerts(stuck)
     assert "yüklenemeden süresi dolan klip: 1" in end({**quiet, "a": late}, items)
 
 
+def test_an_expired_clip_is_told_once_and_leaves_the_day_to_a_failed_upload(stuck, alarm, monkeypatch):
+    """Uploads worked, one clip ran out undecided, then the upload round failed: only the clip was ever announced."""
+    import klip_yayin as ky_
+    _, _, _, vd, now = stuck
+    _, messages, lines, work, _ = alarm
+    expired = "yüklenemeden süresi dolan klip"
+    rows, sent = {}, [True]
+    monkeypatch.setattr(kg, "_manifest_oku", lambda: {"ogeler": {}})
+    monkeypatch.setattr(ky_, "telegram_gonder", lambda text: sent[0] and (messages.append(text) or True))
+
+    def turn(hours, *log):
+        when = now + hours * 3600
+        messages.clear()
+        (vd / "bekleyenler.json").write_text(json.dumps({"surum": 2, "kayitlar": {
+            c: {"sinif": "SURESI_DOLDU", "son_epoch": when, "bitis_epoch": end} for c, end in rows.items()}}))
+        kg.tur_sonu(calisma=work, cikti=lines.append, satirlar=list(log), bekliyor=0, simdi=when,
+                    kayit={"ok": record(now - 4800)})
+        return list(messages)
+
+    failed = "GitHub turu sonucu: failure"
+    rows["a"] = now - 60
+    sent[0] = False
+    assert turn(0) == []                             # Telegram was down: the next round tells it
+    sent[0] = True
+    assert turn(1) == [f"Komixi: {expired}: 1."]
+    first = turn(3, failed)
+    assert len(first) == 1 and "gizli YouTube yükleme hatası" in first[0] and expired not in first[0]
+    assert turn(6, failed) == []                     # one failure alarm a day
+    rows["b"] = now + 6.5 * 3600
+    assert turn(7) == [f"Komixi: {expired}: 1."]     # only the new one
+    assert turn(13) == []                            # after midnight nothing is new
+    rows["c"] = now + 13.5 * 3600
+    both = turn(14, failed)
+    assert len(both) == 2 and both[0] == f"Komixi: {expired}: 1." and expired not in both[1]
+    assert not [s for s in lines if "UYARI" in s]
+
+
+def test_unreadable_manifest_calls_no_clip_expired(stuck, alarm, monkeypatch):
+    """Without the manifest a refused or uploaded clip looks the same as a lost one."""
+    _, _, _, vd, now = stuck
+    _, messages, lines, work, _ = alarm
+    monkeypatch.setattr(kg, "_manifest_oku", lambda: (_ for _ in ()).throw(OSError("x")))
+    (vd / "bekleyenler.json").write_text(json.dumps({"surum": 2, "kayitlar": {
+        "a": {"sinif": "SURESI_DOLDU", "son_epoch": now, "bitis_epoch": now - 60}}}))
+    kg.tur_sonu(calisma=work, cikti=lines.append, satirlar=[], bekliyor=0, simdi=now, kayit={"ok": record(now - 60)})
+    assert len(messages) == 1 and f"{UNREADABLE}: 1" in messages[0] and "süresi dolan" not in messages[0]
+
+
 def test_closed_attempt_store_alerts_and_a_busy_one_does_not(stuck, monkeypatch):
     import bm_sonuc as bs
     attempt, fails, end, vd, now = stuck
