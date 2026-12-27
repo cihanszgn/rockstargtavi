@@ -169,8 +169,9 @@ def _kanit(kayit: dict) -> kk.Kanit:
 
 
 # ---------------------------------------------------------------------------------------------------- aşama sarmalayıcı
-# Neon'a giden aşamanın çağrı rolü: Neon dolu diye bekleyen kaydı Claude devralabiliyorsa beklemesi atlanır.
-_DEVIR_ROLU = {"inceleme": "komixi_klip_incele", "juri_astra": "komixi_juri_ikinci_neon"}
+# Neon'a giden aşamanın çağrı rolü: Neon dolu diye bekleyen kaydı Claude devralabiliyorsa beklemesi atlanır. İkinci
+# koltuğu Claude devralmaz (Cio, 2026-12-27); o koltuk Astra ya da Neon dönene kadar bekler.
+_DEVIR_ROLU = {"inceleme": "komixi_klip_incele"}
 
 
 def _kota_gec(ort: Ortam, ad: str) -> bool:
@@ -335,11 +336,14 @@ def _kopru(k: _Kos, g) -> bs.Sonuc:
     gorsel = _oy(k, _neon_koltugu(k.depo["inceleme"])[0]).get("kanit_turu") == "gorsel"
     r = k.cagir("komixi_juri_ikinci_neon", kj._kopru_ikinci_neon_istemi(k.jp, tohum, gorsel_mod=gorsel, izle=True), g,
                 medya=[v], sema=kj.ASTRA_IKINCI_GORUS_SEMA, tercih="neon")
-    koltuk = {**_ikinci_koltuk_saatle(r["veri"], k.saat_paketi), "model": r["model"], "tamam": True, "kopru": True,
-              "tohum": tohum, "teslim": v.kayit(), **({"ses_dinlenmedi": True} if r.get("saglayici") == "claude" else {})}
-    koltuk.pop("min_puan", None)                        # the pass mark comes from the settings, never from the answer
-    koltuk.update(_claude_muhru(k, r["model"]))
+    koltuk = {**_ikinci_oy(k, r), "kopru": True, "tohum": tohum, "teslim": v.kayit()}
     return bs.Sonuc.tamam((koltuk, v, [k.A.sha256, v.sha256]))
+
+
+def _ikinci_oy(k: _Kos, r: dict) -> dict:
+    """The pass mark comes from the settings, never from the model's answer."""
+    veri = {a: d for a, d in _ikinci_koltuk_saatle(r["veri"], k.saat_paketi).items() if a != "min_puan"}
+    return {**veri, "model": r["model"], "tamam": True}
 
 
 def _astra(k: _Kos, g) -> bs.Sonuc:
@@ -355,12 +359,17 @@ def _astra(k: _Kos, g) -> bs.Sonuc:
                     tercih="astra")
     except bm.BuyukModelYerelHata:
         raise
-    except bm.BuyukModelHatasi:
+    except bm.BuyukModelHatasi as astra:
         # F5: Astra bekliyor ya da çağrısı düştü → aynı denemede köprü; köprünün tamamlanan sonucu kesindir,
         # önceki başarısız çağrı onu beklemeye çevirmez. Köprü de düşerse hata sınıflanır, oy yazılmaz (F3).
-        return _kopru(k, g)
-    koltuk = {**_ikinci_koltuk_saatle(r["veri"], k.saat_paketi), "model": r["model"], "tamam": True,
-              "teslim": kolaj.kayit()}
+        try:
+            return _kopru(k, g)
+        except bm.BuyukModelEngelli as neon:
+            if isinstance(astra, bm.BuyukModelEngelli):      # ikisi de yok: hangisi önce dönerse klip onunla sürer
+                vakitler = [x for x in (astra.en_erken_sifirlama, neon.en_erken_sifirlama) if x and bm._tarih_epoch(x)]
+                neon.en_erken_sifirlama = min(vakitler, key=bm._tarih_epoch, default=None)
+            raise
+    koltuk = {**_ikinci_oy(k, r), "teslim": kolaj.kayit()}
     return bs.Sonuc.tamam((koltuk, kolaj, [k.A.sha256, kolaj.sha256]))
 
 

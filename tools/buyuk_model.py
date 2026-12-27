@@ -2040,7 +2040,7 @@ def claude_devralabilir(rol: str = "", *, ayar: dict[str, Any] | None = None, ve
     own daily cap not used up. The Neon ledger does not matter here. Read-only; the call itself decides again."""
     bc, vd = _bm_claude(), veri_dizin or veri_dizini(ayar)
     b_ayar = {**buyuk_model_ayari(), **(ayar or {})}
-    if b_ayar.get("claude_yedek") is not True or bc.ucretli_kapali(vd):
+    if b_ayar.get("claude_yedek") is not True or not bc.ustlenir(rol) or bc.ucretli_kapali(vd):
         return False
     try:
         bc.komut()
@@ -2124,9 +2124,10 @@ def cagir(
         neon_var = any(aday[0] == "gemini" for aday in adaylar)
         adaylar = [a for aday in adaylar for a in
                    ([aday, ("antigravity", NEON_MODEL, "neon")] if aday[0] == "gemini" else [aday])]
-        # Cio 2026-12-27: when Neon has no allowance Claude stands in for the Neon seat (never for the Astra one),
-        # always last, so the next call goes to Neon again as soon as Neon is back.
-        if neon_var and {**buyuk_model_ayari(), **(ayar or {})}.get("claude_yedek") is True:
+        # Cio 2026-12-27: when Neon has no allowance Claude stands in for it (never in the second jury seat), always
+        # last, so the next call goes to Neon again as soon as Neon is back.
+        if (neon_var and _bm_claude().ustlenir(rol)
+                and {**buyuk_model_ayari(), **(ayar or {})}.get("claude_yedek") is True):
             adaylar.append(("claude", _bm_claude().rol_modeli(rol), "neon"))
     api_on_odeme = False
 

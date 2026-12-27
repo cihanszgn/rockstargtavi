@@ -37,7 +37,9 @@ import yayin_klip as yk  # noqa: E402
 T0, B_AYAR = h.T0, h.B_AYAR
 OPUS, SONNET, NEON = "claude-opus-5-6", "claude-sonnet-5-6", "gemini-4-neon"
 ACIK = {**f.AYAR, "astra_gunluk_tavan": 0, "claude_yedek": True, "claude_gunluk_tavan": 40}
+ASTRALI = {**ACIK, "astra_gunluk_tavan": 60}             # ACIK: Astra'nın hakkı yok
 KAPALI = {**ACIK, "claude_yedek": False}
+ASTRA = "gpt-6.3-astra"
 
 
 class _Yedek(h._Hat):
@@ -61,8 +63,30 @@ class _Yedek(h._Hat):
                                          bitis=T0 + 6 * 3600)
 
     def claude_karari(self):
+        """İlk koltuk Claude (Neon dolu), ikinci koltuk Astra."""
+        self.ayar = ASTRALI
         self.neon_dolu()
         return self.olumlu()
+
+    def soguma(self, saglayici, bitis, simdi=T0):
+        model = bm.ASTRA_MODEL if saglayici == "codex" else bm.NEON_MODEL
+        bm._gercek_kota_kaydet_epoch(saglayici, model, "HTTP 429 usage limit", veri_dizin=self.vd, simdi=simdi,
+                                     pano_yaz=False, bitis=bitis)
+
+    def neon_acil(self):
+        (self.vd / "kota-soguma.json").unlink(missing_ok=True)
+
+    def ilk_cagridan_sonra(self, fn):
+        asil = self.model
+
+        def model(**kw):
+            s = asil(**kw)
+            fn()
+            return s
+        self.model = model
+
+    def sinif(self, t, kayit=None):
+        return kbh.uygunluk(self.o, kayit or {}, ort=self.ort(t)).sinif
 
 
 def _yeniden_muhurle(oge):
@@ -76,12 +100,21 @@ def _yeniden_muhurle(oge):
 
 
 class Koltuklar(_Yedek):
-    def test_neon_dolu_iki_koltugu_da_claude_doldurur_ve_kayit_yayin_kapisindan_gecer(self):
+    def test_neon_dolu_ilk_koltugu_claude_ikinciyi_astra_doldurur_ve_kayit_yayin_kapisindan_gecer(self):
         kalite = self.claude_karari()
-        self.assertEqual(self.modeller, [("claude", OPUS), ("claude", SONNET)])
+        self.assertEqual(self.modeller, [("claude", OPUS), ("codex", ASTRA)])
         k = kalite["juri"]["koltuklar"]
-        self.assertEqual((k["neon"]["model"], k["astra"]["model"], k["astra"]["kopru"]), (OPUS, SONNET, True))
-        self.assertEqual((k["neon"]["ses_dinlenmedi"], k["astra"]["ses_dinlenmedi"]), (True, True))
+        self.assertEqual((k["neon"]["model"], k["astra"]["model"], k["neon"]["ses_dinlenmedi"]), (OPUS, ASTRA, True))
+        self.assertNotIn("ses_dinlenmedi", k["astra"])
+        self.assertEqual(ko._degerlendir(self.yayin_kaydi(kalite), B_AYAR, T0), "")
+
+    def test_astra_yoksa_ikinci_koltuk_neon_koprusu(self):
+        self.neon_dolu()
+        self.ilk_cagridan_sonra(self.neon_acil)
+        kalite = self.olumlu()
+        self.assertEqual(self.modeller, [("claude", OPUS), ("gemini", NEON)])
+        k = kalite["juri"]["koltuklar"]
+        self.assertEqual((k["astra"]["model"], k["astra"]["kopru"]), (NEON, True))
         self.assertEqual(ko._degerlendir(self.yayin_kaydi(kalite), B_AYAR, T0), "")
 
     def test_neon_aciksa_claude_hic_kullanilmaz_ve_isaret_yazilmaz(self):
@@ -89,23 +122,20 @@ class Koltuklar(_Yedek):
         self.assertEqual([m for _, m in self.modeller], [NEON, NEON])
         self.assertNotIn("ses_dinlenmedi", {**k["neon"], **k["astra"]})
 
-    def test_neon_arada_biterse_yalniz_ikinci_koltuk_claude(self):
-        asil = self.model
-
-        def model(**kw):
-            s = asil(**kw)
-            self.neon_dolu()                                   # ilk inceleme Neon'un son hakkıydı
-            return s
-        self.model = model
-        kalite = self.olumlu()
-        k = kalite["juri"]["koltuklar"]
-        self.assertEqual((k["neon"]["model"], k["astra"]["model"]), (NEON, SONNET))
-        self.assertNotIn("ses_dinlenmedi", k["neon"])
-        self.assertIs(k["astra"]["ses_dinlenmedi"], True)
-        self.assertEqual(ko._degerlendir(self.yayin_kaydi(kalite), B_AYAR, T0), "")
+    def test_neon_arada_biterse_claude_ikinci_koltuga_oturmaz(self):
+        self.ilk_cagridan_sonra(self.neon_dolu)                # ilk inceleme Neon'un son hakkıydı
+        self.assertIs(self.hat().durum, bs.Durum.GECICI)
+        self.assertEqual(self.modeller, [("gemini", NEON)])
+        self.assertEqual(self.sinif(T0 + 60), "BEKLIYOR_KOTA")
 
     def test_dusuk_claude_puani_ret_olur_kapi_gevsemez(self):
-        self.yanit["kopru"] = {**h.IKINCI, "onay": False, "puan": 1}
+        self.yanit["inceleme"] = {**h.INCELEME, "puan": 1}
+        self.neon_dolu()
+        self.assertIs(self.hat().durum, bs.Durum.KALICI)
+
+    def test_dusuk_ikinci_oy_ret_olur(self):
+        self.yanit["astra"] = {**h.IKINCI, "onay": False, "puan": 1}
+        self.ayar = ASTRALI
         self.neon_dolu()
         self.assertIs(self.hat().durum, bs.Durum.KALICI)
 
@@ -113,6 +143,55 @@ class Koltuklar(_Yedek):
         self.yanit["inceleme"] = {**h.INCELEME, "alinti": "dökümde hiç geçmeyen bambaşka bir cümle"}
         self.neon_dolu()
         self.assertIs(self.hat().durum, bs.Durum.KALICI)
+
+
+class IkinciKoltukBekler(_Yedek):
+    """Cio'ya sorulacak ölçüm (2026-12-27): Sonnet iyi klibi kötüden ayırmıyor. İkinci koltuk Astra, sonra Neon; ikisi
+    de yoksa klip elenmez, kota beklemesinde durur ve hangisi önce dönerse onunla sürer."""
+
+    def _bekle(self, **donus):
+        self.ayar = ASTRALI
+        self.neon_dolu()
+        for s, sn in donus.items():
+            for saglayici in (("codex",) if s == "astra" else ("gemini", "antigravity")):
+                self.soguma(saglayici, T0 + sn)
+        s = self.hat()
+        self.assertEqual((s.durum, s.neden, self.modeller), (bs.Durum.GECICI, "saglayici_engelli", [("claude", OPUS)]))
+        self.assertNotIn("juri_astra", kbh._depo_oku(self.ort(), "klip-1"))
+        return s
+
+    def _donus(self, t, *beklenen):
+        self.assertEqual(self.sinif(T0 + t - 120), "BEKLIYOR_KOTA")
+        self.assertIs(self.hat(T0 + t - 120).durum, bs.Durum.GECICI)
+        self.assertEqual(self.sinif(T0 + t + 120), "DEGERLENDIR")
+        s = self.hat(T0 + t + 120)
+        self.assertIs(s.durum, bs.Durum.TAMAM, s.neden)
+        self.assertEqual(self.modeller, [("claude", OPUS), *beklenen])       # Claude yeniden sorulmaz
+        return s.deger["juri"]["koltuklar"]["astra"]
+
+    def test_once_astra_donerse_astra_ile_surer(self):
+        s = self._bekle(astra=2 * 3600)                                      # Neon T0 + 6 saatte
+        self.assertAlmostEqual(s.bekle_epoch, T0 + 2 * 3600, delta=61)
+        self._donus(2 * 3600, ("codex", ASTRA))
+
+    def test_once_neon_donerse_neon_koprusuyle_surer(self):
+        s = self._bekle(astra=20 * 3600)
+        self.assertAlmostEqual(s.bekle_epoch, T0 + 6 * 3600, delta=61)
+        self.assertIs(self._donus(6 * 3600, ("gemini", NEON))["kopru"], True)
+
+    def test_astranin_gunluk_hakki_gece_yarisi_acilir(self):
+        self.ayar = ACIK
+        for s in ("gemini", "antigravity"):
+            self.soguma(s, T0 + 40 * 3600)
+        s = self.hat()
+        self.assertEqual(s.durum, bs.Durum.GECICI)
+        self.assertEqual(s.bekle_epoch, bm._tarih_epoch(bm._ist_yarin_gece_yarisi_str(T0)))
+
+    def test_tazelik_siniri_gecince_klip_suresi_dolar(self):
+        self._bekle(astra=5 * 3600)
+        kayit = {"tur": "klip", "otomatik": True, "buyuk": {"oto_son_epoch": T0 + 3600}}
+        self.assertEqual(self.sinif(T0 + 60, kayit), "BEKLIYOR_KOTA")
+        self.assertEqual(self.sinif(T0 + 3601, kayit), "SURESI_DOLDU")
 
 
 class Dogrulayici(_Yedek):
@@ -131,16 +210,15 @@ class Dogrulayici(_Yedek):
     def test_kontrol_yeniden_muhur_gecerli_kaydi_bozmaz(self):
         self.assertEqual(self._neden(), "")
 
-    def test_iki_koltuk_ayni_claude_modeli_olamaz(self):
-        for m in (OPUS, SONNET):
-            with self.subTest(m):
-                self.assertEqual(self._neden(neon={"model": m}, astra={"model": m}), "juri")
-        self.assertEqual(self._neden(neon={"model": OPUS}, astra={"model": f"claude/{OPUS}"}), "juri")
-
-    def test_claude_ikinci_koltukta_yalniz_kopru_olarak(self):
-        for deger in (None, False, 1, "true"):
-            with self.subTest(deger):
-                self.assertEqual(self._neden(astra={"kopru": deger}), "juri")
+    def test_claude_ikinci_koltukta_hicbir_bicimde_sayilmaz(self):
+        for m in (OPUS, SONNET, f"claude/{SONNET}"):
+            for kopru in (None, True):
+                for ses in (None, True):
+                    for ilk in (OPUS, NEON):
+                        with self.subTest(m=m, kopru=kopru, ses=ses, ilk=ilk):
+                            neon = {"model": ilk, "ses_dinlenmedi": True if ilk == OPUS else None}
+                            self.assertEqual(self._neden(neon=neon, astra={"model": m, "kopru": kopru, "ses_dinlenmedi": ses}),
+                                             "juri")
 
     def test_izinli_iki_model_disindaki_claude_sayilmaz(self):
         for m in ("claude", "claude-opus-5-5", "claude-haiku-5-5", "claude-opus-5-6-x", "x-claude-opus-5-6",
@@ -158,23 +236,24 @@ class Dogrulayici(_Yedek):
                 self.assertIsNone(kj.buyuk_aile(m))
                 for ad in ("neon", "astra"):
                     for ses in (None, True):
-                        self.assertEqual(self._neden(**{ad: {"model": m, "ses_dinlenmedi": ses}}), "juri")
+                        for kopru in (None, True):
+                            self.assertEqual(self._neden(**{ad: {"model": m, "ses_dinlenmedi": ses, "kopru": kopru}}), "juri")
                 self.assertEqual(kj.koltuk_esigi({"model": m, "min_puan": 5.5}, 7, {"buyuk_model": {"claude_min_puan": 5.5}}), 7)
 
     def test_ses_dinlenmedi_isareti_olmayan_claude_oyu_sayilmaz(self):
-        for ad in ("neon", "astra"):
-            for deger in (None, False, 1):
-                with self.subTest(ad=ad, deger=deger):
-                    self.assertEqual(self._neden(**{ad: {"ses_dinlenmedi": deger}}), "juri")
+        for deger in (None, False, 1):
+            with self.subTest(deger=deger):
+                self.assertEqual(self._neden(neon={"ses_dinlenmedi": deger}), "juri")
 
-    def test_eski_koltuk_kurallari_surer(self):
+    def test_oteki_koltuk_kurallari_surer(self):
         neon = {"model": NEON, "ses_dinlenmedi": None}
-        self.assertEqual(self._neden(neon=neon, astra=neon), "")                       # Neon + Neon köprüsü
-        self.assertEqual(self._neden(neon=neon, astra={**neon, "kopru": None}), "juri")
-        astra = {"model": "gpt-6.3-astra", "ses_dinlenmedi": None, "kopru": None}
-        self.assertEqual(self._neden(neon=neon, astra=astra), "")
-        self.assertEqual(self._neden(astra=astra), "")                                 # Opus + Astra
-        self.assertEqual(self._neden(neon=astra), "juri")
+        kopru = {"model": NEON, "kopru": True}
+        self.assertEqual(self._neden(neon=neon), "")                                   # Neon + Astra
+        self.assertEqual(self._neden(neon=neon, astra=kopru), "")                      # Neon + Neon köprüsü
+        self.assertEqual(self._neden(astra=kopru), "")                                 # Opus + Neon köprüsü
+        for deger in (None, False, 1, "true"):
+            self.assertEqual(self._neden(astra={**kopru, "kopru": deger}), "juri")
+        self.assertEqual(self._neden(neon={"model": ASTRA, "ses_dinlenmedi": None}), "juri")
 
     def test_aile_tam_adla_eslesir(self):
         for m in (OPUS, SONNET, f"claude/{OPUS}"):
@@ -214,19 +293,16 @@ class ParkEdilmisKlip(_Yedek):
 
     def _parkla(self):
         self.neon_dolu()
-        self.ayar = KAPALI
+        self.ayar = {**ASTRALI, "claude_yedek": False}
         s = self.hat()
         self.assertEqual((s.durum, s.neden, self.modeller), (bs.Durum.GECICI, "saglayici_engelli", []))
         self.assertGreater(s.bekle_epoch, T0 + 3600)
 
-    def _sinif(self, t):
-        return kbh.uygunluk(self.o, {}, ort=self.ort(t)).sinif
-
     def test_claude_acilinca_park_edilmis_klip_ilerler(self):
         self._parkla()
-        self.assertEqual(self._sinif(T0 + 60), "BEKLIYOR_KOTA")
-        self.ayar = ACIK
-        self.assertEqual(self._sinif(T0 + 60), "DEGERLENDIR")
+        self.assertEqual(self.sinif(T0 + 60), "BEKLIYOR_KOTA")
+        self.ayar = ASTRALI
+        self.assertEqual(self.sinif(T0 + 60), "DEGERLENDIR")
         self.assertIs(self.hat(T0 + 60).durum, bs.Durum.TAMAM)
 
     def test_claude_da_doluysa_kapali_kalir_ve_oy_yazilmaz(self):
@@ -235,7 +311,7 @@ class ParkEdilmisKlip(_Yedek):
         s = self.hat()
         self.assertEqual((s.durum, s.neden), (bs.Durum.GECICI, "saglayici_engelli"))
         self.assertNotIn("inceleme", kbh._depo_oku(self.ort(), "klip-1"))
-        self.assertEqual(self._sinif(T0 + 60), "BEKLIYOR_KOTA")
+        self.assertEqual(self.sinif(T0 + 60), "BEKLIYOR_KOTA")
         self.assertIs(self.hat(T0 + 60).durum, bs.Durum.GECICI)
         self.assertEqual(len(self.modeller), 1)                 # soğumadaki Claude yeniden aranmaz
 
@@ -246,7 +322,7 @@ class ParkEdilmisKlip(_Yedek):
         self.model = mock.Mock(side_effect=bm.BuyukModelHatasi("HTTP 429 usage limit"))
         s = self.hat()
         self.assertEqual((s.durum, s.neden), (bs.Durum.GECICI, "saglayici_engelli"))
-        self.model, self.ayar = asil, ACIK
+        self.model, self.ayar = asil, ASTRALI
         self.neon_dolu()
         self.assertEqual(self.hat(T0 + 60).neden, "bekleme")
         self.assertIs(self.hat(T0 + 901).durum, bs.Durum.TAMAM)
@@ -258,15 +334,16 @@ class ParkEdilmisKlip(_Yedek):
         self.claude_hatasi = None
         self.assertEqual(self.hat(T0 + 60).neden, "bekleme")
 
-    def test_ikinci_koltukta_claude_siniri_bitince_neon_beklenmeden_tamamlanir(self):
+    def test_ilk_koltukta_claude_siniri_bitince_neon_beklenmeden_tamamlanir(self):
+        self.ayar = ASTRALI
         self.neon_dolu()
-        self.yanit["kopru"] = bm._KotaHatasi("usage limit reached", bitis=T0 + 7200, modeller=(SONNET,))
+        self.claude_hatasi = bm._KotaHatasi("usage limit reached", bitis=T0 + 7200, modeller=(OPUS,))
         s = self.hat()
         self.assertEqual((s.durum, s.neden), (bs.Durum.GECICI, "saglayici_engelli"))
-        self.yanit["kopru"] = dict(h.IKINCI)
+        self.claude_hatasi = None
         self.assertIs(self.hat(T0 + 7100).durum, bs.Durum.GECICI)
         self.assertIs(self.hat(T0 + 7201).durum, bs.Durum.TAMAM)      # Neon'un dönüşü (T0 + 6 sa) beklenmedi
-        self.assertEqual([m for _, m in self.modeller], [OPUS, SONNET, SONNET])
+        self.assertEqual([m for _, m in self.modeller], [OPUS, OPUS, ASTRA])
 
 
 if __name__ == "__main__":

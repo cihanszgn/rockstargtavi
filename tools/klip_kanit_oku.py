@@ -29,16 +29,14 @@ _HEX64 = re.compile(r"[0-9a-f]{64}")
 
 
 def _koltuk_modeli(ad: str, aile: str, oy: dict, kj) -> bool:
-    """Koltuğu dolduran modelin ailesi. Claude Neon'un yerine geçer (Cio, 2026-12-27): ilk koltukta doğrudan, ikinci
-    koltukta yalnız köprü olarak; sesi duymadığı oyda yazılı olmalıdır."""
+    """Koltuğu dolduran modelin ailesi. Claude yalnız ilk koltukta Neon'un yerine geçer (Cio, 2026-12-27) ve sesi
+    duymadığı oyda yazılı olmalıdır; ikinci koltuk Astra'nındır, o yoksa Neon köprüsünün."""
     model_ailesi = kj.buyuk_aile(oy.get("model"))
     if model_ailesi == aile:
         return True
-    if ad == "astra" and oy.get("kopru") is not True:
-        return False
-    if model_ailesi == "claude":
-        return oy.get("ses_dinlenmedi") is True
-    return ad == "astra" and model_ailesi == "gemini"
+    if ad == "neon":
+        return model_ailesi == "claude" and oy.get("ses_dinlenmedi") is True
+    return model_ailesi == "gemini" and oy.get("kopru") is True
 
 
 def _kanon(o) -> bytes:
@@ -249,9 +247,6 @@ def _degerlendir(oge, ayar, simdi) -> str:
             return "juri"
         if sonuc.get("kanitli") is not True or sonuc.get("onay") is not True:
             return "juri"
-    claude = [m for m in (kj.claude_modeli(koltuklar[ad].get("model")) for ad in KOLTUKLAR) if m]
-    if len(claude) != len(set(claude)):
-        return "juri"  # aynı Claude modeli iki koltuğa oturamaz: ikinci görüş olmaz
     # 7 — görünürlük
     if not (_sayi(gor.get("yuz_orani")) and gor["yuz_orani"] >= MIN_YUZ_ORANI
             and _sayi(gor.get("medyan_yuz_alani")) and gor["medyan_yuz_alani"] >= MIN_YUZ_ALANI and gor.get("onay") is True):

@@ -81,7 +81,7 @@ ACIKLAMA: dict[str, tuple[str, str]] = {
     "buyuk_model.komixi_etkin": ("Yapay zekâ kullanımı", "Komixi işlerinde büyük yapay zekâ modeli kullanılır mı."),
     "buyuk_model.neon_gunluk_tavan": ("Yapay zekâ kullanımı", "Gemini modeline günde en çok kaç istek gider."),
     "buyuk_model.astra_gunluk_tavan": ("Yapay zekâ kullanımı", "Astra modeline günde en çok kaç istek gider."),
-    "buyuk_model.claude_yedek": ("Yapay zekâ kullanımı", "Gemini'nin hakkı bitince Komixi işini Claude sürdürsün mü. Yayın taramada önce Astra denenir. Gemini geri gelince yine o kullanılır."),
+    "buyuk_model.claude_yedek": ("Yapay zekâ kullanımı", "Gemini'nin hakkı bitince Komixi işini Claude sürdürsün mü. Yayın taramada önce Astra denenir. Bir klibin ikinci oyunu Claude vermez: onu Astra ya da Gemini verir, ikisi de yoksa klip bekler. Gemini geri gelince yine o kullanılır."),
     "buyuk_model.claude_gunluk_tavan": ("Yapay zekâ kullanımı", "Komixi için Claude'a günde en çok kaç istek gider. Yayın tarama bunun en çok yarısını kullanır. Bu istekler Gemini'nin sayacından düşmez."),
     "buyuk_model.claude_min_puan": ("Yapay zekâ kullanımı", "Komixi'de Claude'un verdiği oy en az kaç puanla geçer. \"Yok\" yazıyorsa genel jüri eşiği geçerlidir. En az 5, en çok genel eşik kadar olur; diğer hakemlerin eşiği değişmez. Yükseltilirse henüz yüklenmemiş klipler de elenebilir, düşürülürse elenmiş klip geri gelmez."),
     "buyuk_model.biten_yayin": ("Yapay zekâ kullanımı", "Bitmiş Kick yayınlarından da klip çıkarılsın mı (canlıda kaçan anlar için)."),

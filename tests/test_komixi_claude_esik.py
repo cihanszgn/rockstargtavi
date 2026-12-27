@@ -1,4 +1,4 @@
-"""`buyuk_model.claude_min_puan`: Claude koltuklarının ayrı geçme puanı (hazırlık; işlenmiş değer null).
+"""`buyuk_model.claude_min_puan`: Claude koltuğunun ayrı geçme puanı (hazırlık; işlenmiş değer null).
 
 Kural tek yerdedir (`klip_juri.koltuk_dogrula`): üretici ve GitHub'da da koşan doğrulayıcı onu çağırır. Her koltuk kendi
 sınırını geçmelidir; Claude olmayan koltuk hep genel sınırdadır. Hiçbir test gerçek model CLI'ı çalıştırmaz.
@@ -74,7 +74,7 @@ class _Esik(cy._Yedek):
 
     def setUp(self):
         super().setUp()
-        self.deger, self.genel = 5.5, 7.0
+        self.deger, self.genel, self.ayar = 5.5, 7.0, cy.ASTRALI
         self.myol = self.tmp / "klipler.json"
 
     def ort(self, t=T0):
@@ -89,7 +89,8 @@ class _Esik(cy._Yedek):
         for ad in ("kopru", "astra"):
             self.yanit[ad] = {**h.IKINCI, "puan": ilk if ikinci is None else ikinci}
 
-    def claude(self, ilk, ikinci=None):
+    def claude(self, ilk, ikinci=8):
+        """İlk koltuk Opus, ikinci koltuk Astra."""
         self.neon_dolu()
         self.puan(ilk, ikinci)
         return self.hat()
@@ -134,17 +135,18 @@ class BosDeger(_Esik):
         self.assertIsNone(ayar["buyuk_model"]["claude_min_puan"])
 
 
-class IkiClaude(_Esik):
+class ClaudeVeAstra(_Esik):
     def test_ikisi_de_kendi_sinirini_gecince_onay_ve_yayin_kapisi_ayni_sonuc(self):
-        s = self.claude(6, 5.5)
+        s = self.claude(6, 7)
         self.assertIs(s.durum, bs.Durum.TAMAM, s.neden)
         k = s.deger["juri"]["koltuklar"]
-        self.assertEqual((k["neon"]["min_puan"], k["astra"]["min_puan"], s.deger["puan"]), (5.5, 5.5, 5.75))
+        self.assertEqual((k["neon"]["min_puan"], s.deger["puan"]), (5.5, 6.5))
+        self.assertNotIn("min_puan", k["astra"])
         self.assertEqual(s.deger["esikler"]["juri_min_puan"], 7.0)
         self.assertEqual(self.oku(self.yayin_kaydi(s.deger)), "")
 
     def test_biri_sinirin_altindaysa_ortanca_yetmez(self):
-        s = self.claude(9, 5.4)                                    # ortanca 7.2
+        s = self.claude(9, 6.9)                                    # ortanca 7.95
         self.assertIs(s.durum, bs.Durum.KALICI)
         self.assertIs(s.kanit["kalite"]["juri"]["onay"], False)
 
@@ -153,54 +155,43 @@ class IkiClaude(_Esik):
         self.assertEqual((s.durum, self.modeller), (bs.Durum.KALICI, [("claude", OPUS)]))
 
     def test_taban_5(self):
-        self.deger = 2
-        self.assertIs(self.claude(5, 4.9).durum, bs.Durum.KALICI)
+        for ilk, beklenen in ((4.9, bs.Durum.KALICI), (5, bs.Durum.TAMAM)):
+            with self.subTest(ilk):
+                self.setUp()
+                self.deger = 2
+                self.assertIs(self.claude(ilk, 9).durum, beklenen)
 
 
 class KarisikJuri(_Esik):
     """Claude olmayan koltuk genel sınırın altındaysa klip hiçbir ayarla geçmez."""
 
-    def neon_ilk(self, ilk, ikinci):
-        self.puan(ilk, ikinci)
-        asil = self.model
-
-        def model(**kw):
-            s = asil(**kw)
-            self.neon_dolu()
-            return s
-        self.model = model
-        return self.hat()
-
-    def test_neon_genel_sinirda_claude_kendi_sinirinda(self):
-        s = self.neon_ilk(7, 5.5)
-        self.assertIs(s.durum, bs.Durum.TAMAM, s.neden)
-        k = s.deger["juri"]["koltuklar"]
-        self.assertEqual((k["neon"]["model"], k["astra"]["model"]), (NEON, SONNET))
-        self.assertNotIn("min_puan", k["neon"])
-        self.assertEqual((k["astra"]["min_puan"], s.deger["puan"]), (5.5, 6.25))
-        self.assertEqual(self.oku(self.yayin_kaydi(s.deger)), "")
-
     def test_neon_genel_sinirin_altindaysa_gecmez(self):
-        s = self.neon_ilk(6.9, 10)
-        self.assertEqual((s.durum, len(self.modeller)), (bs.Durum.KALICI, 1))
+        self.puan(6.9, 10)
+        self.assertEqual((self.hat().durum, len(self.modeller)), (bs.Durum.KALICI, 1))
+
+    def test_neon_koprusu_genel_sinirda(self):
+        for ikinci, beklenen in ((6.9, bs.Durum.KALICI), (7, bs.Durum.TAMAM)):
+            with self.subTest(ikinci):
+                self.setUp()
+                self.ayar = cy.ACIK                                # Astra yok, Neon arada döndü
+                self.ilk_cagridan_sonra(self.neon_acil)
+                self.assertIs(self.claude(6, ikinci).durum, beklenen)
+                self.assertEqual([m for _, m in self.modeller], [OPUS, NEON])
 
     def test_astra_genel_sinirin_altindaysa_gecmez(self):
-        self.ayar = {**cy.ACIK, "astra_gunluk_tavan": 60}
         s = self.claude(6, 6.9)
         self.assertEqual([m for _, m in self.modeller], [OPUS, ASTRA])
         self.assertIs(s.durum, bs.Durum.KALICI)
 
     def test_dogrulayici_claude_olmayan_koltukta_ayri_siniri_tanimaz(self):
-        oge = self.yayin_kaydi(self.claude(6, 6).deger)
+        oge = self.yayin_kaydi(self.claude(6, 7).deger)
         self.assertEqual(self.oku(oge), "")
-        for ad, model, ek in (("neon", NEON, {}), ("astra", NEON, {}), ("astra", ASTRA, {"kopru": None})):
+        for ad, model, ek in (("neon", NEON, {}), ("astra", NEON, {"kopru": True}), ("astra", ASTRA, {})):
             with self.subTest(ad=ad, model=model):
                 o = copy.deepcopy(oge)
                 y = o["kalite"]["juri"]["koltuklar"][ad]
-                y.update(model=model, **ek)
-                y.pop("ses_dinlenmedi")
-                if y.get("kopru", 1) is None:
-                    y.pop("kopru")
+                y.update(model=model, puan=6, min_puan=5.5, **ek)
+                y.pop("ses_dinlenmedi", None)
                 self.assertEqual(self.oku(cy._yeniden_muhurle(copy.deepcopy(o))), "juri")
                 y["puan"] = 7
                 self.assertEqual(self.oku(cy._yeniden_muhurle(o)), "")
@@ -208,7 +199,7 @@ class KarisikJuri(_Esik):
 
 class AyarDegisince(_Esik):
     def test_yukseltme_yuklenmemis_klibi_model_cagirmadan_dusurur(self):
-        kalite = self.claude(6, 6).deger
+        kalite = self.claude(6).deger
         oge = self.yayin_kaydi(copy.deepcopy(kalite))
         cagri = len(self.modeller)
         for v, sinif, neden in ((5.5, "ONAY_GEREK", ""), (6, "ONAY_GEREK", ""), (6.5, "REDDEDILDI", "juri"),
@@ -223,7 +214,7 @@ class AyarDegisince(_Esik):
             with self.subTest(ilk):
                 self.setUp()
                 self.deger = ilk
-                self.assertIs(self.claude(6, 6).durum, bs.Durum.KALICI)
+                self.assertIs(self.claude(6).durum, bs.Durum.KALICI)
                 cagri = len(self.modeller)
                 for v in (6, 5.5, 5):
                     self.deger = v
@@ -239,7 +230,7 @@ class AyarDegisince(_Esik):
         for durum in ("onayli", "yayinda", "onaysiz"):
             with self.subTest(durum):
                 self.setUp()
-                kalite = self.claude(6, 6).deger
+                kalite = self.claude(6).deger
                 oge = self.yayin_kaydi(copy.deepcopy(kalite))
                 if durum != "yayinda":
                     oge.pop("yayinda")
@@ -261,7 +252,7 @@ class AyarDegisince(_Esik):
                     self.assertEqual(self.oku({**oge, "otomatik_red": e["otomatik_red"]}), "geri_cekildi")
 
     def test_youtube_baglantili_klibe_dokunulmaz(self):
-        oge = {**self.yayin_kaydi(self.claude(6, 6).deger), "youtube": "https://youtu.be/x"}
+        oge = {**self.yayin_kaydi(self.claude(6).deger), "youtube": "https://youtu.be/x"}
         self.yaz(oge)
         self.deger = 6.5
         self._aday()
@@ -270,7 +261,7 @@ class AyarDegisince(_Esik):
     def test_ikinci_koltuk_beklerken_dusen_klip_de_dirilmez(self):
         self.neon_dolu()
         self.puan(6)
-        self.yanit["kopru"] = cy.bm.BuyukModelHatasi("HTTP 500")
+        self.yanit["astra"] = cy.bm.BuyukModelHatasi("HTTP 500")
         self.assertIs(self.hat().durum, bs.Durum.GECICI)
         self.yaz({"tur": "klip", "otomatik": True})
         self.deger = 6.5
@@ -279,24 +270,28 @@ class AyarDegisince(_Esik):
         self.assertEqual(self.sinif(self.disk()), "REDDEDILDI")
 
     def test_sahibin_yeniden_degerlendirmesi_yeni_oyla_gecebilir(self):
-        self.claude(6, 6)
+        self.claude(6)
         self.yaz({"tur": "klip", "otomatik": True})
         self.deger = 6.5
         self._aday()
         self.deger = 5.5
         kbh.yeni_tur("klip-1", "sahip", ort=self.ort())
         self.assertEqual(self.sinif(self.disk()), "DEGERLENDIR")
-        self.puan(6.2, 6.2)
+        self.puan(6.2, 7)
         self.assertIs(self.hat().durum, bs.Durum.TAMAM)
         self.assertEqual(self.sinif(self.disk()), "ONAY_GEREK")
 
     def test_modelin_yazdigi_min_puan_sayilmaz(self):
-        self.deger = None
-        self.yanit["kopru"] = {**h.IKINCI, "puan": 6, "min_puan": 5}
-        self.neon_dolu()
-        s = self.hat()
-        self.assertIs(s.durum, bs.Durum.KALICI)
-        self.assertNotIn("min_puan", s.kanit["kalite"]["juri"]["koltuklar"]["astra"])
+        for ad, ilk, ikinci in (("ilk", {"puan": 6, "min_puan": 5}, {}), ("kopru", {}, {"puan": 6, "min_puan": 5})):
+            with self.subTest(ad):
+                self.setUp()
+                self.deger, self.ayar = None, cy.ACIK
+                self.neon_dolu()
+                self.ilk_cagridan_sonra(self.neon_acil)
+                self.yanit.update(inceleme={**h.INCELEME, **ilk}, kopru={**h.IKINCI, **ikinci})
+                s = self.hat()
+                self.assertIs(s.durum, bs.Durum.KALICI)
+                self.assertNotIn('"min_puan"', json.dumps(s.kanit))
 
 
 class TekKural(_Esik):
@@ -305,7 +300,7 @@ class TekKural(_Esik):
     def test_butun_puan_ve_ayar_ciftlerinde_ayni_karar(self):
         oge = self.yayin_kaydi(self.claude(8, 8).deger)
         paket = oge["kalite"]["juri"]["paket"]
-        modeller = ((OPUS, SONNET), (NEON, SONNET), (OPUS, ASTRA), (NEON, NEON))
+        modeller = ((OPUS, ASTRA), (OPUS, NEON), (NEON, ASTRA), (NEON, NEON))
         gecen = 0
         for ilk, ikinci in modeller:
             for simdi in (None, 5, 5.5, 6.5, 9, "x"):
@@ -319,9 +314,9 @@ class TekKural(_Esik):
                             if muhur is not YOK:
                                 y["min_puan"] = muhur
                             if not kj.claude_modeli(m):
-                                y.pop("ses_dinlenmedi")
-                            if m == ASTRA:
-                                y.pop("kopru")
+                                y.pop("ses_dinlenmedi", None)
+                            if ad == "astra" and m == NEON:
+                                y["kopru"] = True
                         k = o["kalite"]["juri"]["koltuklar"]
                         ort = types.SimpleNamespace(b_ayar=_ayar(simdi))
                         kos = types.SimpleNamespace(jp=paket, esikler=o["kalite"]["esikler"], ort=ort, kayit=None)
@@ -357,7 +352,7 @@ class Istemler(_Esik):
             self.model = model
             self.assertIs(self.claude(8, 8).durum, bs.Durum.TAMAM)
             gorulen.append(istemler)
-        self.assertEqual([m for m, _ in gorulen[0]], [OPUS, SONNET])
+        self.assertEqual([m for m, _ in gorulen[0]], [OPUS, ASTRA])
         self.assertEqual(gorulen[0], gorulen[1])
         self.assertEqual(gorulen[0], gorulen[2])
 
@@ -382,7 +377,7 @@ class Bildirimler(_Esik):
         self.assertEqual(self._metin(self._ozet(self.claude(5, 5).kanit["kalite"])), "7")
 
     def test_alarm_sonradan_yukseltilen_siniri_soyler(self):
-        self.claude(6, 6)
+        self.claude(6)
         self.yaz({"tur": "klip", "otomatik": True})
         self.deger = 6.5
         kbh.aday(self.o, self.disk(), ort=self.ort())

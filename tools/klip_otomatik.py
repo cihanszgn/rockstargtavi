@@ -136,7 +136,7 @@ def yayincilar() -> list[str]:
 
 KOLTUK = {
     "neon": "Neon izle+dinle + müsaitse Astra 2. görüş",
-    "claude": "Claude izler, sesi duymaz (Neon'un hakkı dolu) + 2. görüş müsaitse Astra, değilse Claude",
+    "claude": "Claude izler, sesi duymaz (Neon'un hakkı dolu) + 2. görüş Astra; o da yoksa klip bekler",
     "yok": "şu an değerlendiren yok (Neon da Claude da kapalı), klipler bekler",
 }
 

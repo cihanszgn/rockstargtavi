@@ -76,12 +76,16 @@ def test_neon_donunce_yine_once_neon(v4, video):
     assert k.sira == ['claude', 'gemini']
 
 
-def test_ikinci_koltuk_sonnet_ilk_koltuk_opus(v4, video):
+@pytest.mark.parametrize('rol', ['komixi_juri_ikinci_neon', 'komixi_juri_ikinci'])
+def test_ikinci_koltukta_claude_yok(v4, video, rol):
+    """Ölçüm 2026-12-27: Sonnet iyi klibi kötüden ayırmıyor; ikinci koltuk Astra'nın, sonra Neon'undur."""
     _neon_dolu(v4.vd)
     k = _Kosucu()
-    _cagir(v4.vd, k, medya=[video])
-    _cagir(v4.vd, k, 'komixi_juri_ikinci_neon', medya=[video])
-    assert k.cagri == [('claude', OPUS), ('claude', SONNET)]
+    with pytest.raises(bm.BuyukModelEngelli) as e:
+        _cagir(v4.vd, k, rol, medya=[video])
+    assert k.sira == [] and not [s for s in e.value.saglayicilar if s.startswith('claude')]
+    assert not bm.claude_devralabilir(rol, ayar=ACIK, veri_dizin=v4.vd, simdi=_T0)
+    assert bm.claude_devralabilir('komixi_klip_incele', ayar=ACIK, veri_dizin=v4.vd, simdi=_T0)
 
 
 def test_astra_koltugu_claudea_dusmez_kopru_sirasi_bozulmaz(v4):
@@ -292,7 +296,7 @@ def test_claude_sinirinda_kapali_kalir_ve_yalniz_claude_sogur(v4, video):
     for m in (OPUS, SONNET):
         assert bm.saglayici_soguma_bitisi('claude', m, veri_dizin=v4.vd, simdi=_T0)[0] == _T0 + 5400
     with pytest.raises(bm.BuyukModelEngelli):
-        _cagir(v4.vd, k, 'komixi_juri_ikinci_neon', medya=[video])
+        _cagir(v4.vd, k, 'komixi_vod_tara', medya=[video])
     assert k.sira == ['claude']                             # soğurken ikinci istek çıkmaz
     k.yanit = {}
     assert _cagir(v4.vd, k, medya=[video], simdi=_T0 + 5401)['saglayici'] == 'claude'
@@ -740,8 +744,8 @@ def _uzun_neon_dolu(vd):
     _sogut(vd, 'antigravity', 'HTTP 429 quota, try again in 72h')
 
 
-@pytest.mark.parametrize('rol,model', [('komixi_klip_incele', OPUS), ('komixi_juri_ikinci_neon', SONNET),
-                                       ('komixi_vod_tara', SONNET), ('komixi_klipler', SONNET), ('komixi_dogrulama', SONNET)])
+@pytest.mark.parametrize('rol,model', [('komixi_klip_incele', OPUS), ('komixi_vod_tara', SONNET),
+                                       ('komixi_klipler', SONNET), ('komixi_dogrulama', SONNET)])
 def test_ilk_koltuk_opus_tarama_ve_canli_yargi_sonnet(v4, rol, model):
     _neon_dolu(v4.vd)
     k = _Kosucu()
@@ -760,8 +764,8 @@ def test_taramalar_gunluk_hakkin_yarisini_gecemez(v4):
     assert e.value.en_erken_sifirlama == '2026-12-20 00:00' and 'tarama' in str(e.value)
     durum = lambda rol: bm.claude_devralabilir(rol, ayar=ayar, veri_dizin=v4.vd, simdi=_T0)  # noqa: E731
     assert (durum('komixi_vod_tara'), durum('komixi_klip_incele')) == (False, True)
-    for rol in ('komixi_klip_incele', 'komixi_juri_ikinci_neon', 'komixi_klip_incele'):
-        _cagir(v4.vd, k, rol, ayar=ayar)
+    for _ in range(3):
+        _cagir(v4.vd, k, ayar=ayar)
     with pytest.raises(bm.BuyukModelEngelli):
         _cagir(v4.vd, k, ayar=ayar)
     assert (len(k.cagri), bc.bugun(v4.vd, _T0)) == (5, 5)
@@ -826,6 +830,7 @@ def test_ayar_ve_panel_metni_gercek_sirayi_soyler():
     from panel import settings_tr
     notu = json.loads((kok / 'sosyal/ayarlar.json').read_text(encoding='utf-8'))['_buyuk_model_notu']
     assert 'Neon, sonra Astra, en son Claude' in notu and 'yalnız Komixi incelemesi' not in notu
+    assert 'ikinci koltukta önce Astra, sonra Neon; Claude oturmaz' in notu
     aciklama = next(d['buyuk_model.claude_yedek'][1] for d in vars(settings_tr).values()
                     if isinstance(d, dict) and isinstance(d.get('buyuk_model.claude_yedek'), tuple))
     assert 'Astra' in aciklama and 'yarısı' in next(

@@ -24,7 +24,7 @@ OPUS = "claude-opus-5-6"
 SONNET = "claude-sonnet-5-6"
 MODELLER = (OPUS, SONNET)
 ILK_KOLTUK_ROLU = "komixi_klip_incele"
-IKINCI_KOLTUK_ROLU = "komixi_juri_ikinci_neon"  # the Neon bridge seat: never the same model as the first seat
+IKINCI_KOLTUK_ONEKI = "komixi_juri_ikinci"  # the second seat is Astra's, then Neon's; Claude never takes it
 SAYAC_AD = "claude-gunluk.json"
 UCRETLI_AD = "claude-ucretli.json"
 KAYIT_OKUNAMADI = "kayıt okunamadı"
@@ -46,8 +46,14 @@ _SISTEM = ("You are a careful video-clip reviewer inside an automated pipeline. 
 
 
 def rol_modeli(rol: str) -> str:
-    """Opus reviews the finished clip; transcript scans, live judging and the second seat run on Sonnet."""
+    """Opus reviews the finished clip; transcript scans and live judging run on Sonnet."""
     return OPUS if rol == ILK_KOLTUK_ROLU else SONNET
+
+
+def ustlenir(rol: str) -> bool:
+    """Claude stands in for Neon everywhere but in the second jury seat (Cio 2026-12-27: Sonnet's second votes did not
+    tell good clips from bad ones, and a refusal is final)."""
+    return not str(rol).startswith(IKINCI_KOLTUK_ONEKI)
 
 
 def komut() -> list[str]:
@@ -81,8 +87,8 @@ def _sayac_gecerli(kayit) -> bool:
 
 
 def tarama_mi(rol: str) -> bool:
-    """Anything but the two review seats: scans may use at most half of the cap, the rest waits for finished clips."""
-    return rol not in (ILK_KOLTUK_ROLU, IKINCI_KOLTUK_ROLU)
+    """Anything but the review of a finished clip: scans may use at most half of the cap, the rest waits for clips."""
+    return rol != ILK_KOLTUK_ROLU
 
 
 def _hak_var(kayit: dict, tavan: int, rol: str) -> bool:
