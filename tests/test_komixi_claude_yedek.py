@@ -149,6 +149,18 @@ class Dogrulayici(_Yedek):
                 self.assertEqual(self._neden(neon={"model": m}), "juri")
                 self.assertEqual(self._neden(astra={"model": m}), "juri")
 
+    def test_karisik_model_adi_hicbir_koltukta_sayilmaz(self):
+        """Ad bütün olarak eşleşir: içinde izinli bir ad geçmesi yetmez; yalnız kendi sağlayıcısının öneki atılır."""
+        for m in ("claude-haiku-5-5/gemini-4-neon", "claude/gemini-4-neon", f"{OPUS}/{NEON}", f"{NEON}/{OPUS}", "x/gemini-4-neon",
+                  "gemini-4-neon-low", "gemini/gemini/gemini-4-neon", "codex/gemini-4-neon", "gemini/gpt-6.3-astra",
+                  "claude-haiku-5-5/gpt-6.3-astra", "gpt-6.3-astra-mini", f"codex/{OPUS}", f"claude/claude/{OPUS}", [OPUS]):
+            with self.subTest(m):
+                self.assertIsNone(kj.buyuk_aile(m))
+                for ad in ("neon", "astra"):
+                    for ses in (None, True):
+                        self.assertEqual(self._neden(**{ad: {"model": m, "ses_dinlenmedi": ses}}), "juri")
+                self.assertEqual(kj.koltuk_esigi({"model": m, "min_puan": 5.5}, 7, {"buyuk_model": {"claude_min_puan": 5.5}}), 7)
+
     def test_ses_dinlenmedi_isareti_olmayan_claude_oyu_sayilmaz(self):
         for ad in ("neon", "astra"):
             for deger in (None, False, 1):
@@ -167,6 +179,9 @@ class Dogrulayici(_Yedek):
     def test_aile_tam_adla_eslesir(self):
         for m in (OPUS, SONNET, f"claude/{OPUS}"):
             self.assertEqual(kj.buyuk_aile(m), "claude")
+        for m, a in ((NEON, "gemini"), (f"gemini/{NEON}", "gemini"), (f"antigravity/{NEON}", "gemini"),
+                     ("gpt-6.3-astra", "gpt"), ("codex/gpt-6.3-astra", "gpt")):
+            self.assertEqual(kj.buyuk_aile(m), a)
         for m in ("claude", "claude-opus-5-5", "claude-haiku-5-5", "claude-opus-5-6-x", "x/claude-opus-5-6",
                   "anthropic/claude-opus-5-6", None, ""):
             self.assertIsNone(kj.buyuk_aile(m), m)

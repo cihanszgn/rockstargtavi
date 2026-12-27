@@ -38,8 +38,13 @@ Kanıt yoksa düşük puan ver; olmayan söz/zaman uydurma. Başka hakemin karar
 # gpt-6.2-sol / gpt-6.2-astra kesin yasak; gpt-6.3-astra ve gemini-4-neon izinli. Claude yalnız Neon'un yerine ve
 # yalnız CLAUDE_BUYUK'teki tam adlarla sayılır (Cio, 2026-12-27); içinde "claude" geçen başka ad sayılmaz.
 YASAK = ('gpt-6.2', 'gpt-6.2-astra', 'gpt-6.2-sol', 'cliproxy', 'anthropic/')
-BUYUK_AILELER = (('gemini-4-neon', 'gemini'), ('gpt-6.3-astra', 'gpt'))
 CLAUDE_BUYUK = ('claude-opus-5-6', 'claude-sonnet-5-6')
+# Büyük koltuk adları bütün olarak eşleşir; yalnız modelin kendi sağlayıcısının öneki atılır (`x/gemini-4-neon` sayılmaz).
+_BUYUK_ADLAR = {onek + ad: (ad, aile_adi)
+                for adlar, aile_adi, onekler in ((('gemini-4-neon',), 'gemini', ('', 'gemini/', 'antigravity/')),
+                                                 (('gpt-6.3-astra',), 'gpt', ('', 'codex/')),
+                                                 (CLAUDE_BUYUK, 'claude', ('', 'claude/')))
+                for ad in adlar for onek in onekler}
 CLAUDE_TABAN = 5.0      # buyuk_model.claude_min_puan ne olursa olsun Claude koltuğu bunun altında onay veremez
 AILELER = (
     ('gemini-4-neon', 'gemini'), ('gpt-6.3-astra', 'gpt'),
@@ -51,21 +56,13 @@ AILELER = (
 
 def claude_modeli(model):
     """Koltuk doldurabilen Claude modelinin yalın adı (`claude/` öneki atılır) ya da None."""
-    m = str(model or '').lower().removeprefix('claude/')
-    return m if m in CLAUDE_BUYUK else None
+    ad, aile_adi = _BUYUK_ADLAR.get(str(model or '').lower(), (None, None))
+    return ad if aile_adi == 'claude' else None
 
 
 def buyuk_aile(model):
     """Yalnız büyük modeller (gemini-4-neon, gpt-6.3-astra, CLAUDE_BUYUK); küçük/ücretsiz modeller None döner."""
-    m = str(model or '').lower()
-    if any(x in m for x in YASAK):
-        return None
-    if claude_modeli(m):
-        return 'claude'
-    for parca, ad in BUYUK_AILELER:
-        if parca in m:
-            return ad
-    return None
+    return _BUYUK_ADLAR.get(str(model or '').lower(), (None, None))[1]
 
 
 def aile(model):
