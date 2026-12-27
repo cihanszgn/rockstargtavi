@@ -64,7 +64,7 @@ def test_neon_dolu_video_cagrisi_claudea_gecer(v4, video):
     r = _cagir(v4.vd, k, medya=[video], gonderim=v4.g)
     assert k.cagri == [('claude', OPUS)]
     assert (r['saglayici'], r['model'], r['yonlendirildi']) == ('claude', OPUS, True)
-    assert v4.harcanan() == 1 and v4.sayac() == 1          # yerine geçtiği koltuğun payından düşer
+    assert v4.harcanan() == 0 and v4.sayac() == 1          # bir talep, bir makbuz; ortak deftere yazılmaz
 
 
 def test_neon_donunce_yine_once_neon(v4, video):
@@ -133,7 +133,7 @@ def test_canli_402_ve_antigravity_kotasi_ayni_cagrida_claudea_gecer(v4, video):
     r = _cagir(v4.vd, k, medya=[video], gonderim=v4.g)
     assert (k.sira, r['saglayici']) == (['gemini', 'antigravity', 'claude'], 'claude')
     assert v4.sayac() == 1                                  # bir talep, bir makbuz
-    assert v4.harcanan() == 2                               # 402 iade edildi; antigravity ve Claude harcandı
+    assert v4.harcanan() == 1                               # 402 iade edildi; yalnız antigravity harcandı
     assert v4.g.geri_verilen == []
 
 
@@ -141,7 +141,7 @@ def test_gonderim_oncesi_hata_makbuzu_claudea_tasir(v4, video):
     k = _Kosucu(gemini=bm._GonderimOncesiHata('CLI yok'))
     r = _cagir(v4.vd, k, medya=[video], gonderim=v4.g)
     assert (k.sira, r['saglayici']) == (['gemini', 'claude'], 'claude')
-    assert (v4.sayac(), v4.harcanan()) == (1, 1)
+    assert (v4.sayac(), v4.harcanan()) == (1, 0)
     assert [s for s, _ in v4.g.alinan] == ['neon']          # makbuz bir kez alınır, geri verilip yeniden alınmaz
 
 
@@ -149,7 +149,7 @@ def test_antigravity_alt_tavani_dolu_claude_devralir(v4, video):
     _sogut(v4.vd, 'gemini', NEON_402)
     k = _Kosucu()
     r = _cagir(v4.vd, k, medya=[video], gonderim=v4.g, ayar={**ACIK, 'antigravity_gunluk_tavan': 0})
-    assert (k.sira, r['saglayici'], v4.sayac(), v4.harcanan()) == (['claude'], 'claude', 1, 1)
+    assert (k.sira, r['saglayici'], v4.sayac(), v4.harcanan()) == (['claude'], 'claude', 1, 0)
 
 
 def test_hic_gonderilmeyen_cagri_makbuzu_geri_verir(v4, video):
@@ -168,12 +168,48 @@ def test_claude_sogumadayken_tutulan_makbuz_geri_verilir(v4, video):
     assert (k.sira, v4.sayac(), v4.harcanan()) == (['gemini'], 0, 0)
 
 
-def test_koltugun_defteri_doluysa_claude_da_gonderemez(v4, video):
-    _neon_dolu(v4.vd)
+def test_neon_defteri_doluyken_claude_kendi_sayacindan_gonderir(v4, video):
+    import bm_claude as bc
+    ayar = {**ACIK, 'neon_gunluk_tavan': 0}                 # nobody is paused: Neon has only used its own cap up
+    assert bm.claude_devralabilir('komixi_klip_incele', ayar=ayar, veri_dizin=v4.vd, simdi=_T0)
     k = _Kosucu()
-    with pytest.raises(bm.BuyukModelEngelli):
-        _cagir(v4.vd, k, medya=[video], gonderim=v4.g, ayar={**ACIK, 'neon_gunluk_tavan': 0})
-    assert (k.sira, v4.sayac(), v4.harcanan()) == ([], 0, 0)
+    r = _cagir(v4.vd, k, medya=[video], gonderim=v4.g, ayar=ayar)
+    assert (k.sira, r['saglayici'], v4.sayac(), v4.harcanan(), bc.bugun(v4.vd, _T0)) == (['claude'], 'claude', 1, 0, 1)
+
+
+@pytest.mark.parametrize('gecis', [True, False], ids=['yeni_defter', 'eski_defter'])
+def test_claude_ve_neon_sayaclari_birbirini_azaltmaz(v4, video, tmp_path, gecis):
+    """Claude calls once filled the Antigravity sub-cap and blocked the return to Neon until midnight; and Neon calls
+    left Claude a third of its own cap."""
+    vd = v4.vd if gecis else tmp_path / 'eski'
+    vd.mkdir(exist_ok=True)
+    ayar, k = {**ACIK, 'claude_gunluk_tavan': 30, 'antigravity_gunluk_tavan': 4}, _Kosucu()
+    paylar = {'oncelik_paylari': {'komixi': 1.0}, 'oncelik_tabanlari': dict.fromkeys(('voice', 'news', 'komixi', 'backfill'), 0)}
+
+    def neon():
+        return bm.butce_ozeti(veri_dizin=vd, ayar={**ayar, **paylar}, simdi=_T0)['toplam']['neon']
+
+    def cagir(n, simdi=_T0):
+        for _ in range(n):
+            _cagir(vd, k, medya=[video], ayar={**ayar, **paylar}, simdi=simdi)
+    cagir(40)                                               # the API answers; the Neon ledger is half full
+    assert (k.sira, neon()) == (['gemini'] * 40, 40)
+    _neon_dolu(vd)
+    k.cagri.clear()
+    cagir(30)                                               # every unit of Claude's own cap is still there
+    assert (k.sira, neon()) == (['claude'] * 30, 40)
+    assert not bm.claude_devralabilir('komixi_klip_incele', ayar={**ayar, **paylar}, veri_dizin=vd, simdi=_T0)
+
+
+def test_claude_cagrilari_antigravity_alt_tavanini_doldurmaz(v4, video):
+    ayar, k = {**ACIK, 'antigravity_gunluk_tavan': 8}, _Kosucu()
+    _neon_dolu(v4.vd)
+    for _ in range(10):
+        _cagir(v4.vd, k, medya=[video], ayar=ayar)
+    (v4.vd / 'kota-soguma.json').unlink()                   # the subscription seat's pause ended, the API's did not
+    _sogut(v4.vd, 'gemini', NEON_402)
+    k.cagri.clear()
+    assert _cagir(v4.vd, k, medya=[video], ayar=ayar)['saglayici'] == 'antigravity' and k.sira == ['antigravity']
 
 
 def test_claude_gunluk_tavani_ayri_ve_ertesi_gun_acilir(v4, video):
@@ -186,7 +222,7 @@ def test_claude_gunluk_tavani_ayri_ve_ertesi_gun_acilir(v4, video):
     with pytest.raises(bm.BuyukModelEngelli) as e:
         _cagir(v4.vd, k, medya=[video], ayar=ayar)
     assert e.value.en_erken_sifirlama == '2026-12-20 00:00'
-    assert (len(k.cagri), v4.harcanan(), bc.bugun(v4.vd, _T0)) == (2, 2, 2)
+    assert (len(k.cagri), v4.harcanan(), bc.bugun(v4.vd, _T0)) == (2, 0, 2)
     _cagir(v4.vd, k, medya=[video], ayar=ayar, simdi=_T0 + 86400)
     assert len(k.cagri) == 3
 
@@ -248,7 +284,7 @@ def test_claude_gecici_hatasi_asamaya_doner(v4, video):
     with pytest.raises(bm.BuyukModelHatasi) as e:
         _cagir(v4.vd, k, medya=[video], gonderim=v4.g)
     assert not isinstance(e.value, bm.BuyukModelEngelli)
-    assert (k.sira, v4.sayac(), v4.harcanan()) == (['claude'], 1, 1)
+    assert (k.sira, v4.sayac(), v4.harcanan()) == (['claude'], 1, 0)
 
 
 def _sinyalli(monkeypatch, vd, sinyal, yanit='{"ok":true}'):

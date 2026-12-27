@@ -2036,8 +2036,8 @@ def _bm_claude():
 
 def claude_devralabilir(rol: str = "", *, ayar: dict[str, Any] | None = None, veri_dizin: pathlib.Path | None = None,
                         simdi: float | None = None) -> bool:
-    """True when a Komixi call that Neon refuses right now would reach Claude: flag on, CLI present, no cooldown,
-    daily cap and the Komixi share of the seat's ledger not exhausted. Read-only; the call itself decides again."""
+    """True when a Komixi call that Neon refuses right now would reach Claude: flag on, CLI present, no cooldown, its
+    own daily cap not used up. The Neon ledger does not matter here. Read-only; the call itself decides again."""
     bc, vd = _bm_claude(), veri_dizin or veri_dizini(ayar)
     b_ayar = {**buyuk_model_ayari(), **(ayar or {})}
     if b_ayar.get("claude_yedek") is not True or bc.ucretli_kapali(vd):
@@ -2045,10 +2045,9 @@ def claude_devralabilir(rol: str = "", *, ayar: dict[str, Any] | None = None, ve
     try:
         bc.komut()
         hak = bc.hak_var(vd, bc.gunluk_tavan(b_ayar), simdi, rol)
-        kalan = butce_ozeti(veri_dizin=vd, ayar=ayar, simdi=simdi)["oncelik_kalan"]["komixi"]["neon"]
-    except (BuyukModelHatasi, KeyError, TypeError):
+    except BuyukModelHatasi:
         return False
-    return (hak and kalan > 0 and saglayici_musait("claude", bc.rol_modeli(rol), veri_dizin=vd, simdi=simdi))
+    return hak and saglayici_musait("claude", bc.rol_modeli(rol), veri_dizin=vd, simdi=simdi)
 
 
 def _tutamacli_cagir(rol: str, prompt: str, medya: list, gorseller: list, kw: dict[str, Any]) -> dict[str, Any]:
@@ -2281,10 +2280,6 @@ def cagir(
             butce_ayar["_neon_transport_tavan"] = cap
 
         # b) Prepare atomic pre-call budget reservation & pre-send refund callbacks
-        def _claude_hak_geri():
-            if saglayici == "claude":
-                _bm_claude().hak_geri(vd, simdi, rol)
-
         def _ayir(mk=model_kisa):
             # v4 F4/F7: the dispatch counter is taken BEFORE the budget unit and before the subprocess; a refused
             # counter (ceiling reached, claim stale) sends nothing and reserves nothing.
@@ -2306,8 +2301,11 @@ def cagir(
             elif mk in bekletilen:
                 bekletilen.discard(mk)  # the unsent attempt's receipt, still refundable
             elif gonderim is not None and not gonderim.al(mk):
-                _claude_hak_geri()
+                if saglayici == "claude":
+                    _bm_claude().hak_geri(vd, simdi, rol)
                 raise _GonderimTavani(f"{mk}: gönderim tavanı dolu ya da deneme talebi geçersiz")
+            if saglayici == "claude":
+                return  # Claude has its own daily counter; the ledger below is Neon's, Antigravity's and Astra's
             try:
                 if gecis:
                     _rez_kapat(mk)  # the previous attempt of this call was dispatched
@@ -2318,11 +2316,9 @@ def cagir(
                         mk, oncelik, veri_dizin=vd, ayar=butce_ayar, simdi=simdi, tuket=True
                     )
             except Exception:
-                _claude_hak_geri()
                 _gonderim_geri(mk, True)  # nothing reserved, nothing sent
                 raise
             if not ok_b:
-                _claude_hak_geri()
                 _gonderim_geri(mk, True)  # denied reservation: nothing reserved, nothing sent
                 raise BuyukModelButceDoldu(
                     b_neden,
@@ -2330,13 +2326,14 @@ def cagir(
                 )
 
         def _iade(mk=model_kisa):
-            if gecis:  # refund exactly the unit this call reserved, once (L6/L8)
+            if saglayici == "claude":
+                iade_tamam = _bm_claude().hak_geri(vd, simdi, rol)
+            elif gecis:  # refund exactly the unit this call reserved, once (L6/L8)
                 rez = acik_rez.pop(mk, None)
                 iade_tamam = rez is not None and _bm_defter().iade(rez, simdi=simdi) is True
             else:
                 iade_tamam = _butce_iade_kanitli(mk, oncelik, veri_dizin=vd, ayar=ayar, simdi=simdi) is True
-            _claude_hak_geri()
-            _gonderim_geri(mk, iade_tamam)  # the counter drops only with a proven ledger refund (F7)
+            _gonderim_geri(mk, iade_tamam)  # the counter drops only with a proven refund (F7)
 
         # c) Execute CLI call (reserves budget atomically BEFORE every subprocess attempt)
         t0 = time.monotonic()

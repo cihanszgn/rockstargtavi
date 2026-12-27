@@ -386,11 +386,13 @@ class BitenKickYayini(unittest.TestCase):
             r = self._tara(simdi)
             self.assertEqual((r["yeni"], r["atlanan_islenmis"]), ([], ["kick:finished"]))
 
-    def test_kendi_tavanimiz_dolduysa_claude_varken_de_beklenir(self):
+    def test_neon_tavani_dolduysa_claude_varken_beklenmez(self):     # Claude'un kendi sayacı var
         simdi = 1_700_000_000 + 3600
         yk.vod_engelli_isaretle(self.dizin, {"anahtar": "kick:finished", "yayinci": "x"},
                                 bm.BuyukModelButceDoldu("tavan", en_erken_sifirlama=bm._ist_sonra_str(7200, simdi)))
         with mock.patch.object(bm, "claude_devralabilir", return_value=True):
+            self.assertEqual([v["anahtar"] for v in self._tara(simdi)["yeni"]], ["kick:finished"])
+        with mock.patch.object(bm, "claude_devralabilir", return_value=False):
             self.assertEqual(self._tara(simdi)["yeni"], [])
 
     def _canli_sonra_biten(self, azami_klip):

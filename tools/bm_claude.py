@@ -134,19 +134,19 @@ def hak_al(veri_dizin, tavan: int, simdi=None, rol: str = ILK_KOLTUK_ROLU) -> bo
             en_erken_sifirlama=bm._ist_sonra_str(bm.KILIT_MESGUL_SIFIRLAMA_SN, simdi)) from e
 
 
-def hak_geri(veri_dizin, simdi=None, rol: str = ILK_KOLTUK_ROLU) -> None:
-    """Give back one unit that was never sent. Failure keeps it spent (the safe side)."""
+def hak_geri(veri_dizin, simdi=None, rol: str = ILK_KOLTUK_ROLU) -> bool:
+    """Give back one unit that was never sent; True when it is back or its day is over. Failure keeps it spent."""
     import bm_depo
     gun = _gun(simdi)
 
     def geri(mevcut):
         if not _sayac_gecerli(mevcut) or mevcut["gun"] != gun or not mevcut["sayi"]:
-            return None, None
-        return {**mevcut, "sayi": mevcut["sayi"] - 1, "tarama": max(0, mevcut["tarama"] - tarama_mi(rol))}, None
+            return None, _sayac_gecerli(mevcut) and mevcut["gun"] < gun
+        return {**mevcut, "sayi": mevcut["sayi"] - 1, "tarama": max(0, mevcut["tarama"] - tarama_mi(rol))}, True
     try:
-        bm_depo.kilitli_guncelle(pathlib.Path(veri_dizin) / SAYAC_AD, geri)
+        return bm_depo.kilitli_guncelle(pathlib.Path(veri_dizin) / SAYAC_AD, geri)
     except (bm_depo.KilitAlinamadi, OSError):
-        pass
+        return False
 
 
 # ---------------------------------------------------------------- paid extra usage: closed until the owner reopens it
