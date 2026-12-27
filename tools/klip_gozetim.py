@@ -12,6 +12,12 @@ from zoneinfo import ZoneInfo
 import bm_depo
 
 ARIZA_SINIFLARI = ("BEKLIYOR_KOTA", "engelli", "engelli_bekliyor", "KanitOkunamadi", "HATA")
+RED_ADI = {"kamera_yok": "yayıncının kamerası yeterince görünmüyor",
+           "komedi_puani_dusuk": "yeterince komik bulunmadı",
+           "kopru_ikinci_gecis_onaylamadi": "ikinci hakem onaylamadı",
+           "kurulum_ilk_uc_saniyede_degil": "şaka ilk üç saniyede kurulmuyor",
+           "juri_yetersiz": "hakemin gösterdiği söz klipte doğrulanamadı"}
+PUAN_NEDENLERI = ("komedi_puani_dusuk", "kopru_ikinci_gecis_onaylamadi")     # refusals a seat's score can explain
 
 
 def gizli_tamam(kayit):
@@ -44,27 +50,53 @@ def _manifest_oku() -> dict:
     return ks.yukle(klip_yayin.manifest_yolu(None))
 
 
+def _red_adi(neden) -> str:
+    n = str(neden or "belirsiz")
+    if n.endswith("_kurguda_kesildi") or n in ("gecersiz_puan", "zaman_kesit_disinda", "alinti_dokumde_yok"):
+        n = "juri_yetersiz"
+    return RED_ADI.get(n, f"başka neden: {n}")
+
+
 def red_ozeti(manifest: dict, simdi: float) -> dict | None:
-    """The last 24 hours' reviewed clips when every one was rejected: count, best score, pass marks; else None.
-    `sinir` is the general mark, `claude_sinir` the Claude seats' own; each is None when no seat was held to it.
-    A clip stopped before a seat gave it a score was not reviewed."""
-    puanlar, sinir, claude = [], (0.0, None), (0.0, None)
+    """The last 24 hours' decided clips when every one was rejected, at whatever stage; else None. A temporary refusal
+    is a clip still waiting, and `otomatik_red: true` is the owner's own withdrawal: neither counts.
+    `puanli` counts the clips that fell for a seat's score; `en_yuksek` is the best of the scores that failed (not the
+    median: 8 and 6 would read "best 7, mark 7"). `sinir` is the general mark and `claude_sinir` the Claude seats' own,
+    each None when no failed seat was held to it."""
+    nedenler, puanlar, sinir, claude = Counter(), [], (0.0, None), (0.0, None)
     for e in (manifest.get("ogeler") or {}).values():
-        k = e.get("kalite") if isinstance(e, dict) else None
-        zaman = _epoch(k.get("zaman")) if isinstance(k, dict) else 0
-        koltuklar = (k.get("juri") or {}).get("koltuklar") if zaman and simdi - zaman < 86400 else None
-        if not koltuklar:
+        k, red, onay = ((e.get(a) if isinstance(e, dict) and isinstance(e.get(a), dict) else {})
+                        for a in ("kalite", "otomatik_red", "onay"))
+        juri = k.get("juri") if isinstance(k.get("juri"), dict) else {}
+        zaman = max(_epoch(x.get("zaman")) for x in (k, red, onay))
+        if simdi - zaman >= 86400 or any(x.get("gecici") is True for x in (k, red, juri)):
             continue
-        if k.get("onay") is True:
+        if not red and (onay or k.get("onay") is True):
             return None
-        puanlar.append(float(k.get("puan") or (koltuklar.get("neon") or {}).get("puan") or 0))
-        ozel = [y["min_puan"] for y in koltuklar.values() if "min_puan" in y]       # sealed Claude marks
-        if len(ozel) < len(koltuklar):
-            sinir = max(sinir, (zaman, (k.get("esikler") or {}).get("juri_min_puan")), key=lambda x: x[0])
-        if ozel:                                              # the mark of a later refusal is higher than the sealed one
-            ozel.append((e.get("otomatik_red") or {}).get("claude_min_puan") or 0)
-            claude = max(claude, (zaman, max(ozel)), key=lambda x: x[0])
-    return {"adet": len(puanlar), "en_yuksek": max(puanlar), "sinir": sinir[1], "claude_sinir": claude[1]} if puanlar else None
+        if not red and k.get("onay") is not False:
+            continue
+        neden = red.get("neden") or k.get("neden")
+        nedenler[_red_adi(neden)] += 1
+        if neden not in PUAN_NEDENLERI:
+            continue
+        genel, kalan = (k.get("esikler") or {}).get("juri_min_puan"), []
+        for y in (juri.get("koltuklar") or {}).values():
+            ozel = "min_puan" in y                            # sealed Claude mark; a later refusal's mark is higher
+            m = max(y["min_puan"], red.get("claude_min_puan") or 0) if ozel else genel
+            if m is not None and y.get("puan") is not None and y["puan"] < m:
+                kalan.append(float(y["puan"]))
+                if ozel:
+                    claude = max(claude, (zaman, m), key=lambda x: x[0])
+                else:
+                    sinir = max(sinir, (zaman, m), key=lambda x: x[0])
+        if kalan:
+            puanlar.append(max(kalan))
+    if not nedenler:
+        return None
+    sira = list(RED_ADI.values())
+    return {"adet": sum(nedenler.values()),
+            "nedenler": sorted(nedenler.items(), key=lambda x: (-x[1], sira.index(x[0]) if x[0] in sira else len(sira))),
+            "puanli": len(puanlar), "en_yuksek": max(puanlar, default=None), "sinir": sinir[1], "claude_sinir": claude[1]}
 
 
 def degerlendiren(bm, vd, simdi=None) -> tuple[str, float | None]:
@@ -209,9 +241,12 @@ def sessiz_alarm(*, calisma, cikti, simdi, bekliyor, kayit, nedenler, sifirlama=
                  + ("\n".join(f"{n}: {s}" for n, s in sorted(nedenler.items()) if s)
                     or ("" if red else f"SINIFI_BILINMIYOR: {bekliyor}"))).rstrip("\n")
         if red:
-            import klip_juri
-            metin += (f"\nSon 24 saatte incelenen {red['adet']} klip elendi, geçen yok: en yüksek puan {red['en_yuksek']:g}, "
-                      f"sınır {klip_juri.sinir_metni(red['sinir'], red['claude_sinir'])}.")
+            metin += (f"\nSon 24 saatte {red['adet']} klip elendi, geçen yok. Nedeni: "
+                      + ", ".join(f"{ad} ({n})" for ad, n in red["nedenler"]) + ".")
+            if red["puanli"]:
+                import klip_juri
+                metin += (f"\nPuanı yetmeyen {red['puanli']} klipte en yüksek puan {red['en_yuksek']:g}, "
+                          f"sınır {klip_juri.sinir_metni(red['sinir'], red['claude_sinir'])}.")
         if sifirlama:
             metin += f"\nKota sıfırlanması: {sifirlama}"
         ok = _telegram(metin)

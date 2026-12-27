@@ -247,19 +247,76 @@ def test_alarm_text_is_escaped_for_telegram(alarm, monkeypatch):
     assert "BEKLIYOR\\_KOTA: 2" in raw[0] and not re.search(r"(?<!\\)_", raw[0])
 
 
-def rejected(when, first=None, median=0, limit=7.0, approved=False):
-    seats = {"neon": {"puan": first}} if first is not None else {}
+def rejected(when, first=None, second=None, limit=7.0, approved=False, why=None):
+    """A record as the line writes it. Without a score it fell at the camera check, before any seat."""
+    seats = {ad: {"puan": p} for ad, p in (("neon", first), ("astra", second)) if p is not None}
     stamp = dt.datetime.fromtimestamp(when, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    return {"tur": "klip", "kalite": {"zaman": stamp, "onay": approved, "puan": median, "esikler": {"juri_min_puan": limit},
-                                      "juri": {"onay": approved, "koltuklar": seats} if seats else None}}
+    why = why or ("komedi_puani_dusuk" if seats else "kamera_yok")
+    median = (first + second) / 2 if second is not None else 0
+    k = {"zaman": stamp, "onay": approved, "neden": why, "puan": median, "esikler": {"juri_min_puan": limit},
+         "juri": {"onay": approved, "neden": why, "koltuklar": seats} if seats else None}
+    return {"tur": "klip", "kalite": k, **({} if approved else {"otomatik_red": {"zaman": stamp, "neden": why}})}
+
+
+@pytest.fixture
+def day(alarm, monkeypatch):
+    """One round's end without an upload for 25 hours: the message it sends, or None."""
+    import buyuk_model as bm
+    _, messages, lines, work, now = alarm
+    monkeypatch.setattr(bm, "veri_dizini", lambda: work / "empty")
+
+    def end(items, waiting=0):
+        messages.clear()
+        (work / "klip-sessiz-alarm.json").unlink(missing_ok=True)
+        monkeypatch.setattr(kg, "_manifest_oku", lambda: {"ogeler": items})
+        kg.tur_sonu(calisma=work, cikti=lines.append, satirlar=[], bekliyor=waiting, simdi=now, kayit={"ok": record(now - 90000)})
+        assert (work / "klip-sessiz-alarm.json").exists() == bool(messages)
+        return messages[0] if messages else None
+    return end, now
+
+
+def test_day_of_rejections_before_any_seat_alerts_and_names_the_reason(day):
+    end, now = day
+    text = end({str(i): rejected(now - 3600 * i) for i in range(1, 9)})
+    assert "Son 24 saatte 8 klip elendi, geçen yok. Nedeni: yayıncının kamerası yeterince görünmüyor (8)." in text
+    assert "puan" not in text and "sınır" not in text                 # nothing was scored
+
+
+def test_reasons_are_counted_in_plain_turkish_and_scores_only_where_the_score_failed(day):
+    end, now = day
+    items = {f"cam{i}": rejected(now - i) for i in range(3)}
+    items |= {"low": rejected(now - 10, 4.5), "second": rejected(now - 11, 8, 6),
+              "late": rejected(now - 12, 9, why="kurulum_ilk_uc_saniyede_degil"),
+              "bridge": rejected(now - 13, 7.5, 5, why="kopru_ikinci_gecis_onaylamadi"),
+              "new": rejected(now - 14, why="yeni_bir_neden")}
+    text = end(items)
+    assert ("8 klip elendi, geçen yok. Nedeni: yayıncının kamerası yeterince görünmüyor (3), yeterince komik bulunmadı (2), "
+            "ikinci hakem onaylamadı (1), şaka ilk üç saniyede kurulmuyor (1), başka neden: yeni_bir_neden (1).") in text
+    # 8 + 6 has the median 7: "best 7, mark 7" would contradict itself. The score that failed is the 6.
+    assert "Puanı yetmeyen 3 klipte en yüksek puan 6, sınır 7." in text
+
+
+def test_waiting_or_passed_clips_do_not_make_a_day_of_rejections(day):
+    end, now = day
+    waiting = rejected(now - 60)
+    waiting["otomatik_red"]["gecici"] = True
+    unheard = rejected(now - 60, 5)
+    unheard["kalite"]["juri"]["gecici"] = True
+    withdrawn = {"tur": "klip", "otomatik_red": True}                  # the owner's own withdrawal
+    assert end({"w": waiting, "u": unheard, "o": withdrawn, "n": {"tur": "klip"}, "old": rejected(now - 90000)}) is None
+    assert "1 klip elendi" in end({"w": waiting, "u": unheard, "o": withdrawn, "r": rejected(now - 60)})
+    assert end({"r": rejected(now - 60), "p": rejected(now - 50, 8, 8, approved=True)}) is None
+    by_hand = {"tur": "klip", "onay": {"zaman": dt.datetime.fromtimestamp(now - 50, dt.timezone.utc).isoformat()}}
+    assert end({"r": rejected(now - 60), "p": by_hand}) is None
+    assert "1 klip elendi" in end({"r": rejected(now - 60)}, waiting=2)
 
 
 def test_reviewed_but_all_rejected_for_a_day_alerts(alarm, monkeypatch):
     import buyuk_model as bm
     _, messages, lines, work, now = alarm
     monkeypatch.setattr(bm, "veri_dizini", lambda: work / "empty")
-    items = {"a": rejected(now - 60, 4.5), "b": rejected(now - 3600, 8, median=6.5), "c": rejected(now - 86000, 5),
-             "old": rejected(now - 90000, 9), "never-reviewed": rejected(now - 60), "x": {"tur": "klip", "kalite": None}}
+    items = {"a": rejected(now - 60, 4.5), "b": rejected(now - 3600, 8, 6.5), "c": rejected(now - 86000, 5),
+             "old": rejected(now - 90000, 9), "x": {"tur": "klip", "kalite": None}}
     monkeypatch.setattr(kg, "_manifest_oku", lambda: {"ogeler": items})
     args = dict(calisma=work, cikti=lines.append, satirlar=[], bekliyor=0, simdi=now)
     kg.tur_sonu(**args, kayit={"ok": record(now - 80000)})
@@ -278,10 +335,11 @@ def test_all_rejected_alarm_names_the_mark_the_claude_seats_were_held_to(alarm, 
     items = {"claude": rejected(now - 60, 5), "raised": rejected(now - 30, 5.8), "neon": rejected(now - 90, 6.5)}
     for ad in ("claude", "raised"):
         items[ad]["kalite"]["juri"]["koltuklar"]["neon"]["min_puan"] = 5.5
-    items["raised"]["otomatik_red"] = {"claude_min_puan": 6.0}
+    items["raised"]["otomatik_red"]["claude_min_puan"] = 6.0
     monkeypatch.setattr(kg, "_manifest_oku", lambda: {"ogeler": items})
     kg.tur_sonu(calisma=work, cikti=lines.append, satirlar=[], bekliyor=0, simdi=now, kayit={"ok": record(now - 90000)})
-    assert "3 klip elendi, geçen yok: en yüksek puan 6.5, sınır 7, Claude için 6 (her hakem" in messages[0]
+    assert "3 klip elendi, geçen yok. Nedeni: yeterince komik bulunmadı (3).\n" in messages[0]
+    assert "Puanı yetmeyen 3 klipte en yüksek puan 6.5, sınır 7, Claude için 6 (her hakem" in messages[0]
 
 
 def test_unreadable_manifest_never_breaks_the_alarm(alarm, monkeypatch):
