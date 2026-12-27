@@ -2380,7 +2380,8 @@ def cagir(
         except BuyukModelButceDoldu as be:
             yarin_str = be.en_erken_sifirlama or _ist_yarin_gece_yarisi_str(simdi)
             durumlar[f"{saglayici}/{model}"] = {
-                "durum": "butce_kilidi_mesgul" if isinstance(be, BuyukModelKilitMesgul) else "butce_doldu",
+                "durum": ("butce_kilidi_mesgul" if isinstance(be, BuyukModelKilitMesgul)
+                          else "defter_kapali" if getattr(be, "defter_kapali", False) else "butce_doldu"),
                 "sifirlama": yarin_str,
                 "neden": _temiz_metin(be.neden, 200),
             }

@@ -131,6 +131,19 @@ class Karar(_TekOy):
         self.assertIs(s.durum, bs.Durum.TAMAM, s.neden)
         self.assertEqual({d["durum"] for d in s.deger["juri"]["koltuklar"]["astra"]["neden"]["astra"].values()}, {"butce_doldu"})
 
+    def test_kapali_defter_dolu_hakem_sayilmaz(self):
+        """Bozulan bütçe defteri o gün kimseye sordurmaz; bu, hakemin hakkının bittiğini göstermez."""
+        for ad, dolan in (("astra sorulamadı", self.neon_dolu), ("neon sorulamadı", lambda: self.soguma("codex", T0 + DONUS))):
+            with self.subTest(ad):
+                self.tearDown()
+                self.setUp()
+                dolan()
+                self.puan(6)
+                (self.vd / "defter-iz.json").write_text("{}", encoding="utf-8")
+                self.bekler(self.hat())
+                self.assertEqual(self.modeller, [("claude", OPUS)])
+                self.assertIsNone(kbh._depo_oku(self.ort(), "klip-1").get("tek_oy"))
+
     def test_otomatik_yol_gizli_yuklemeye_kadar_gider(self):
         self.kararli()
         s = self.onayla(elle=False)
@@ -260,7 +273,7 @@ class SayilmayanNedenler(_TekOy):
             self.assertEqual(kbh._bos_koltuk_nedeni(e(d), iyi), {"astra": {"s0/m": {"durum": d, "donus_epoch": None}},
                                                                  "neon": {"s0/m": {"durum": "kota_soguma", "donus_epoch": None}}})
         bozuk = bm.BuyukModelEngelli("x", saglayicilar={"s0/m": {"durum": "kota_soguma"}, "s1/m": "kota_soguma"})
-        kotu = [bozuk, e(), e("hata"), e("gonderim_tavani"), e("butce_kilidi_mesgul"), e("ucretli_kapali"), e("kota_soguma", "hata"),
+        kotu = [bozuk, e(), e("hata"), e("gonderim_tavani"), e("butce_kilidi_mesgul"), e("defter_kapali"), e("ucretli_kapali"), e("kota_soguma", "hata"),
                 e("kota_soguma", None), e("kota_soguma", sinif=bm.BuyukModelKurulmamis),
                 e("butce_doldu", sinif=bm.BuyukModelKilitMesgul), bm.BuyukModelHatasi("x"), bm.BuyukModelYerelHata("x")]
         for x in kotu:
