@@ -2201,6 +2201,11 @@ def cagir(
         if rez is not None:
             _bm_defter().kapat(rez, simdi=simdi)  # dispatched: the spend is final, a late refund cannot take it
 
+    def _kredi_isareti() -> dict[str, bool]:
+        """Marks the API row refused for billing (HTTP 402): its `sifirlama` is only our next look, since a used-up
+        prepaid credit does not come back by itself. The same decision opens the Antigravity seat below."""
+        return {"odeme_bitti": True} if saglayici == "gemini" and api_on_odeme else {}
+
     def _onbellekten(saglayici: str, model: str) -> dict[str, Any] | None:
         anahtar = _onbellek_anahtari(
             rol=rol,
@@ -2265,7 +2270,8 @@ def cagir(
                 api_on_odeme = True
             hepsi_butce = False
             s_str = _ist_sonra_str(0, soguma_ep)  # IST, like every en_erken_sifirlama (F2)
-            durumlar[f"{saglayici}/{model}"] = {"durum": "kota_soguma", "sifirlama": s_str, "neden": soguma_nedeni}
+            durumlar[f"{saglayici}/{model}"] = {"durum": "kota_soguma", "sifirlama": s_str, "neden": soguma_nedeni,
+                                                **_kredi_isareti()}
             sifirlamalar.append((soguma_ep, s_str))
             continue
 
@@ -2430,7 +2436,8 @@ def cagir(
                 else:
                     ep = _gercek_kota_kaydet_epoch(saglayici, model, e.cli_metni, veri_dizin=vd, simdi=simdi)
                 s_str = _ist_sonra_str(0, ep)  # IST for the caller; the board got host-local time (F2)
-                durumlar[f"{saglayici}/{model}"] = {"durum": "kota_hatasi", "sifirlama": s_str, "neden": _temiz_metin(hata_str, 200)}
+                durumlar[f"{saglayici}/{model}"] = {"durum": "kota_hatasi", "sifirlama": s_str, "neden": _temiz_metin(hata_str, 200),
+                                                    **_kredi_isareti()}
                 sifirlamalar.append((ep, s_str))
                 continue
             if tek_gonderim and not isinstance(e.__cause__, _GonderimOncesiHata):

@@ -347,14 +347,24 @@ def _ikinci_oy(k: _Kos, r: dict) -> dict:
 
 
 def _bos_koltuk_nedeni(astra, neon) -> dict | None:
-    """Per provider, why nobody could take the second seat. None unless both were refused for quota or our own daily
-    share (`kj.TEK_OY_NEDENLERI`): a timeout, a broken answer, a server or a local error never counts."""
+    """Per provider, why nobody could take the second seat and when it is expected back. None unless both were refused
+    for quota or our own daily share (`kj.TEK_OY_NEDENLERI`): a timeout, a broken answer, a server or a local error never
+    counts."""
     neden = {}
     for ad, hata in (("astra", astra), ("neon", neon)):
         if not isinstance(hata, bm.BuyukModelEngelli) or isinstance(hata, (bm.BuyukModelKilitMesgul, bm.BuyukModelKurulmamis)):
             return None
-        neden[ad] = {s: d.get("durum") if isinstance(d, dict) else None for s, d in hata.saglayicilar.items()}
+        neden[ad] = {s: _bos_satir(d) if isinstance(d, dict) else None for s, d in hata.saglayicilar.items()}
     return neden if kj.bos_koltuk_nedeni(neden) else None
+
+
+def _bos_satir(d: dict) -> dict:
+    if d.get("odeme_bitti") is True:                    # out until the owner pays: its time is only our next look
+        return {"durum": d.get("durum"), "sayilmadi": kj.ODEME_BITTI}
+    # The strings are rounded up to the minute; without that minute a guessed wait (2 h, or 6 h after HTTP 402) could pass
+    # for a return more than 6 hours away.
+    donus = bm._tarih_epoch(d.get("sifirlama"))
+    return {"durum": d.get("durum"), "donus_epoch": donus - 60 if donus else None}
 
 
 def _bos_koltuk_yaz(k: _Kos, astra, neon) -> None:
@@ -363,11 +373,7 @@ def _bos_koltuk_yaz(k: _Kos, astra, neon) -> None:
     neden = _bos_koltuk_nedeni(astra, neon)
     if neden is None:
         return
-    # One unknown return time makes the earlier one unknown. The strings are rounded up to the minute; without that
-    # minute a guessed wait (2 h, or 6 h after HTTP 402) can never pass for a return more than 6 hours away.
-    donus = [bm._tarih_epoch(d.get("sifirlama")) for hata in (astra, neon) for d in hata.saglayicilar.values()]
-    kayit = {"medya_sha256": k.A.sha256, "ilk_oy": ko._ozet(_neon_koltugu(k.depo["inceleme"])[0]), "neden": neden,
-             "donus_epoch": min(donus) - 60 if all(donus) else None}
+    kayit = {"medya_sha256": k.A.sha256, "ilk_oy": ko._ozet(_neon_koltugu(k.depo["inceleme"])[0]), "neden": neden}
     with contextlib.suppress(OSError, bm_depo.KilitAlinamadi, bm_depo.DepoBozuk):
         _depo_yaz(k.ort, k.o["id"], "tek_oy", kayit)
         k.depo["tek_oy"] = kayit
@@ -378,7 +384,7 @@ def _tek_oy(k: _Kos, neon: dict) -> dict | None:
     kanit = k.depo.get("tek_oy")
     if not (isinstance(kanit, dict) and kanit.get("medya_sha256") == k.A.sha256 and kanit.get("ilk_oy") == ko._ozet(neon)):
         return None
-    return {"bos": True, "neden": kanit.get("neden"), "donus_epoch": kanit.get("donus_epoch")}
+    return {"bos": True, "neden": kanit.get("neden")}
 
 
 def _astra(k: _Kos, g) -> bs.Sonuc:

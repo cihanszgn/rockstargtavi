@@ -51,6 +51,7 @@ TEK_OY_MODELI = 'claude-opus-5-6'
 # aşımı, bozuk cevap, sunucu hatası ve yerel hata burada yoktur; o klip bekler.
 TEK_OY_NEDENLERI = ('kota_soguma', 'kota_hatasi', 'butce_doldu')
 TEK_OY_EN_AZ_SN = 6 * 3600   # erken dönecek hakem onay anından sonra bu süre içinde bekleniyorsa klip onu bekler (ayar değil)
+ODEME_BITTI = 'odeme_bitti'  # dönüşü sayılmayan satırın nedeni: Gemini API'nin ön ödemeli kredisi bitmiş (HTTP 402)
 AILELER = (
     ('gemini-4-neon', 'gemini'), ('gpt-6.3-astra', 'gpt'),
     ('nemotron', 'nemotron'), ('deepseek', 'deepseek'), ('kimi', 'kimi'), ('moonshot', 'kimi'),
@@ -292,27 +293,40 @@ def tek_oy_acik(ayar) -> bool:
     return isinstance(b, dict) and b.get('claude_tek_oy') is True and _gecerli_puan(b.get('claude_min_puan'))
 
 
+def _kapali_satir(ad, satir, cagri) -> bool:
+    """Boş koltuğun bir satırı: `{"durum", "donus_epoch"}` ya da dönüşü sayılmayan `{"durum", "sayilmadi"}`. İkincisi yalnız
+    kredisi biten Gemini API'sidir: kredi kendiliğinden dönmez. Hat Antigravity'ye yalnız o ret yüzünden geçtiği için aynı
+    çağrıda onun da satırı olmalıdır; abonelikler (Codex, Antigravity) ve kendi günlük tavanımız bu işareti taşıyamaz."""
+    if not (isinstance(satir, dict) and isinstance(satir.get('durum'), str) and satir['durum'] in TEK_OY_NEDENLERI):
+        return False
+    if 'sayilmadi' not in satir:
+        return set(satir) == {'durum', 'donus_epoch'}
+    return (set(satir) == {'durum', 'sayilmadi'} and satir['sayilmadi'] == ODEME_BITTI and satir['durum'] != 'butce_doldu'
+            and ad.startswith('gemini/') and any(a.startswith('antigravity/') for a in cagri))
+
+
 def bos_koltuk_nedeni(neden) -> bool:
-    """`{"astra": {"sağlayıcı/model": durum}, "neon": {...}}`: ikisi de denenmiş ve hepsi kota ya da hak yüzünden kapalı."""
+    """`{"astra": {"sağlayıcı/model": satır}, "neon": {...}}`: ikisi de denenmiş ve hepsi kota ya da hak yüzünden kapalı."""
     return isinstance(neden, dict) and set(neden) == {'astra', 'neon'} and all(
-        isinstance(n, dict) and n and all(isinstance(d, str) and d in TEK_OY_NEDENLERI for d in n.values())
-        for n in neden.values())
+        isinstance(n, dict) and n and all(_kapali_satir(ad, s, n) for ad, s in n.items()) for n in neden.values())
 
 
-def donus_uzak(donus, an) -> bool:
-    """`donus`: iki sağlayıcıdan erken döneninin beklendiği an (epoch), belli değilse None; `an`: onay anı. Bozuk değer uzak
-    sayılmaz."""
-    return all(type(x) in (int, float) and 0 < x < 1e11 for x in (donus, an)) and donus - an > TEK_OY_EN_AZ_SN
+def donus_uzak(neden, an) -> bool:
+    """Sayılan satırların en erken dönüşü `an`dan (onay anı) sonraki süreden uzak mı. Sayılan satır yoksa ya da birinin saati
+    belli değilse (None) ya da bozuksa uzak sayılmaz."""
+    donus = [s['donus_epoch'] for n in neden.values() for s in n.values() if 'sayilmadi' not in s]
+    return (bool(donus) and all(type(x) in (int, float) and 0 < x < 1e11 for x in (*donus, an))
+            and min(donus) - an > TEK_OY_EN_AZ_SN)
 
 
 def tek_oy_gecerli(ilk, ikinci, ayar, an) -> bool:
     """Üretici (klip_buyuk_hat) ile yayın doğrulayıcısının (klip_kanit_oku) tek kuralı: ikinci koltuk boşken Opus'un oyu
-    yeter mi. Boş koltukta oydan hiçbir iz olamaz; cevap vermiş hakem boş sayılmaz. `an`: onay anı; erken dönecek hakemin
-    saati koltukta yazılıdır, doğrulayıcı bugünkü kotayı bilmeden aynı süreyi arar. İlk oyun kendisi (kanıt, sınır)
+    yeter mi. Boş koltukta oydan hiçbir iz olamaz; cevap vermiş hakem boş sayılmaz. `an`: onay anı; her satırın dönüş saati
+    koltukta yazılıdır, doğrulayıcı bugünkü kotayı bilmeden aynı süreyi arar. İlk oyun kendisi (kanıt, sınır)
     ayrıca `koltuk_dogrula` ile aranır ve onay yalnız otomatik gizli yolda geçerlidir."""
     return (tek_oy_acik(ayar) and isinstance(ilk, dict) and claude_modeli(ilk.get('model')) == TEK_OY_MODELI
-            and isinstance(ikinci, dict) and set(ikinci) == {'bos', 'neden', 'donus_epoch'} and ikinci['bos'] is True
-            and bos_koltuk_nedeni(ikinci['neden']) and donus_uzak(ikinci['donus_epoch'], an))
+            and isinstance(ikinci, dict) and set(ikinci) == {'bos', 'neden'} and ikinci['bos'] is True
+            and bos_koltuk_nedeni(ikinci['neden']) and donus_uzak(ikinci['neden'], an))
 
 
 def sinir_metni(genel, claude=None) -> str:
