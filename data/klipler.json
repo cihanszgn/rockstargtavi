@@ -9203,6 +9203,1081 @@
    "paket": "cikti/eraycan-20261227-01a2b83b/canli-03.json",
    "tur": "klip"
   },
+  "eraycan-20261227-01a2b83b-canli-04": {
+   "baglanti": {
+    "ham_sha256": "e3f4214346624eba0d6b830517ddc20584ca36cc4374c8e1a93bf7292c338644",
+    "kanitli": true,
+    "mp4_sha256": "476c488034f712a2270793edc259eddccaf34ce990b958cbd33289659f92ca69"
+   },
+   "buyuk": {
+    "onay_nesil": 1,
+    "oto_son_epoch": 1798656907.6179743
+   },
+   "hesap": "klip",
+   "kalite": {
+    "asamalar": [
+     {
+      "anahtar": "a27b77752541c477922929ee961275f983b151d2fbad7680f88540acf7db433d",
+      "asama": "prob",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 7.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "476c488034f712a2270793edc259eddccaf34ce990b958cbd33289659f92ca69"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": null,
+       "rol": "prob"
+      },
+      "kanit": null,
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "476c488034f712a2270793edc259eddccaf34ce990b958cbd33289659f92ca69",
+      "sonuc_ozeti": "0b90082ab0d61c18ecb1f600d522b5f931c4a6999b8414168d82be5a9b961f4c",
+      "zaman": "2026-12-27T18:56:50Z"
+     },
+     {
+      "anahtar": "3ba1f0e002774a54e9067f1e6810c1f1fb639438cea94664f3cb40cb16cb29d4",
+      "asama": "gorunurluk",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 7.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "476c488034f712a2270793edc259eddccaf34ce990b958cbd33289659f92ca69"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": null,
+       "rol": "gorunurluk"
+      },
+      "kanit": null,
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "476c488034f712a2270793edc259eddccaf34ce990b958cbd33289659f92ca69",
+      "sonuc_ozeti": "80fdeb6bfcdb3e6a031ff280dc66514dc122d248c5d0e2f8f5020a82d1b18942",
+      "zaman": "2026-12-27T18:56:55Z"
+     },
+     {
+      "anahtar": "683134d984d733f032d11c39e7641d66a38659915704024663df6b3b9ace9ba9",
+      "asama": "inceleme",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 7.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "e3f4214346624eba0d6b830517ddc20584ca36cc4374c8e1a93bf7292c338644",
+        "0653875bb98d8793320e106aac27492b0dcf08e8d19f0461e4589daae2c89411"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": "bf85e21455ff1005a7b72eae7632bfbd882a156373b14fa9e9a1b6323fca6bfc",
+       "rol": "inceleme"
+      },
+      "kanit": {
+       "donusum": "vekil_480",
+       "donusum_surumu": 1,
+       "ebeveyn_sha256": "e3f4214346624eba0d6b830517ddc20584ca36cc4374c8e1a93bf7292c338644",
+       "sha256": "0653875bb98d8793320e106aac27492b0dcf08e8d19f0461e4589daae2c89411",
+       "tur": "vekil"
+      },
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "e3f4214346624eba0d6b830517ddc20584ca36cc4374c8e1a93bf7292c338644",
+      "sonuc_ozeti": "cd3d08f2830d88d4c8e21fc0be46b852897eaa12e81155b6fe629c8ea53229c5",
+      "zaman": "2026-12-27T18:55:34Z"
+     },
+     {
+      "anahtar": "5ac8c4f3a095e0670b5f1c3ad92a278de67cadfd6c2c58319f011ae456a9959b",
+      "asama": "juri_neon",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 7.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "e3f4214346624eba0d6b830517ddc20584ca36cc4374c8e1a93bf7292c338644",
+        "0653875bb98d8793320e106aac27492b0dcf08e8d19f0461e4589daae2c89411"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": "992fc910ab152d6036ea7b5cb8bcb55a8f617a16e244aebf0a1fae97453988c6",
+       "rol": "juri_neon"
+      },
+      "kanit": {
+       "donusum": "vekil_480",
+       "donusum_surumu": 1,
+       "ebeveyn_sha256": "e3f4214346624eba0d6b830517ddc20584ca36cc4374c8e1a93bf7292c338644",
+       "sha256": "0653875bb98d8793320e106aac27492b0dcf08e8d19f0461e4589daae2c89411",
+       "tur": "vekil"
+      },
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "e3f4214346624eba0d6b830517ddc20584ca36cc4374c8e1a93bf7292c338644",
+      "sonuc_ozeti": "62476ddf41909d652ee49d10e882ed69c1b1766d9aa04a138035a322c2e1d864",
+      "zaman": "2026-12-27T18:57:19Z"
+     },
+     {
+      "anahtar": "5b85398fcd5604bb5e450624c33b8f21ffeb2fcddd7c499b9656a4a8aa8ea06b",
+      "asama": "juri_astra",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 7.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "476c488034f712a2270793edc259eddccaf34ce990b958cbd33289659f92ca69",
+        "9fa7d20434ea2358cfcd0c157bd99ffe5ce6489c27910a31128c24bb4ff0e5b4"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": "992fc910ab152d6036ea7b5cb8bcb55a8f617a16e244aebf0a1fae97453988c6",
+       "rol": "juri_astra"
+      },
+      "kanit": {
+       "donusum": "kolaj_6",
+       "donusum_surumu": 1,
+       "ebeveyn_sha256": "476c488034f712a2270793edc259eddccaf34ce990b958cbd33289659f92ca69",
+       "sha256": "9fa7d20434ea2358cfcd0c157bd99ffe5ce6489c27910a31128c24bb4ff0e5b4",
+       "tur": "kolaj"
+      },
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "476c488034f712a2270793edc259eddccaf34ce990b958cbd33289659f92ca69",
+      "sonuc_ozeti": "79a48920bd81f37e41eacf6799d9f3c5889abed295e2caf357e556e84ad9b54d",
+      "zaman": "2026-12-27T18:57:07Z"
+     }
+    ],
+    "esikler": {
+     "juri_min_puan": 7.0,
+     "medyan_yuz_alani": 0.01,
+     "yuz_orani": 0.8
+    },
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "bilinen_kutu",
+     "kare": 92,
+     "medya_sha256": "476c488034f712a2270793edc259eddccaf34ce990b958cbd33289659f92ca69",
+     "medyan_yuz_alani": 0.013336,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "476c488034f712a2270793edc259eddccaf34ce990b958cbd33289659f92ca69",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 92
+    },
+    "juri": {
+     "koltuklar": {
+      "astra": {
+       "alinti": "Onu kimse böyle öpmeyince tüketiciler birliğine başvurmuş.",
+       "espri_sn": 9511.16,
+       "gerekce": "Espri, reklamdaki abartılı öpüşme vaadinin kelimenin tam anlamıyla ciddiye alınmasından doğuyor: genç kolayı içip sonucu bekliyor, bir şey olmayınca 'kandırıldım' diyor ve kendinde psikolojik sorun arıyor. Ciddi haber dili ile saçma şikâyet arasındaki tezat gülünçlüğü büyütüyor; '1 lira 30 kuruşundan olmuş' küçümseyici ara vuruş, öpülmeyince tüketici birliğine başvurması ise net final. Kurulum ilk saniyede başlıyor ve bağlam bilmeyen izleyici de anlıyor. Puanı sınırlayanlar: mizah yayıncının kendi sözünden değil izlenen eski haberden geliyor, yayıncı karelerde yalnızca gülümseyerek tepki veriyor ve orta bölümde aynı fikir biraz tekrarlanıyor.",
+       "gorsel_komedi": false,
+       "gorsel_olaylar": [],
+       "kurulum_alintisi": "20 yaşındaki Beysel Dağda kolasını içerken bu sahneyi yaşamak istedi.",
+       "kurulum_sn": 9468.7,
+       "min_puan": 6.0,
+       "model": "claude-opus-5-6",
+       "onay": true,
+       "puan": 7.5,
+       "tamam": true,
+       "teslim": {
+        "donusum": "kolaj_6",
+        "donusum_surumu": 1,
+        "ebeveyn_sha256": "476c488034f712a2270793edc259eddccaf34ce990b958cbd33289659f92ca69",
+        "sha256": "9fa7d20434ea2358cfcd0c157bd99ffe5ce6489c27910a31128c24bb4ff0e5b4",
+        "tur": "kolaj"
+       }
+      },
+      "neon": {
+       "alinti": "Onu kimse böyle öpmeyince tüketiciler birliğine başvurmuş.",
+       "espri_goreli_sn": 42.81,
+       "espri_sn": 9511.16,
+       "gerekce": "Gencin kola reklamındaki öpüşme sahnesini gerçek hayatta beklemesi absürt bir kurulum oluşturuyor. Öpülmeyince psikolojisinin bozulduğunu söylemesi ve tüketiciler birliğine başvurması espriyi tamamlıyor. Eraycan'ın gülümsemesi tepkiyi destekliyor. Sesli performans değerlendirilemedi.",
+       "gorsel_komedi": false,
+       "gorsel_olaylar": [
+        {
+         "olay": "Genç kutudan kola içiyor.",
+         "sn": 1
+        },
+        {
+         "olay": "Reklamdaki çiftin yakınlaşması gösteriliyor.",
+         "sn": 5
+        },
+        {
+         "olay": "Eraycan belirgin şekilde gülümsemeye başlıyor.",
+         "sn": 27
+        },
+        {
+         "olay": "Öpüşme sahnesi gösterilirken Eraycan eliyle ağzını kapatıyor.",
+         "sn": 45
+        }
+       ],
+       "kurulum_alintisi": "20 yaşındaki Beysel Dağda kolasını içerken bu sahneyi yaşamak istedi.",
+       "kurulum_goreli_sn": 0.35,
+       "kurulum_sn": 9468.7,
+       "model": "gpt-6.3-astra",
+       "puan": 8.0,
+       "ses_dinlenmedi": true,
+       "sure_sn": 18.47,
+       "tamam": true,
+       "teslim": {
+        "donusum": "vekil_480",
+        "donusum_surumu": 1,
+        "ebeveyn_sha256": "e3f4214346624eba0d6b830517ddc20584ca36cc4374c8e1a93bf7292c338644",
+        "sha256": "0653875bb98d8793320e106aac27492b0dcf08e8d19f0461e4589daae2c89411",
+        "tur": "vekil"
+       }
+      }
+     },
+     "kural": {
+      "surum": 4,
+      "tur": "buyuk"
+     },
+     "medya_sha256": "476c488034f712a2270793edc259eddccaf34ce990b958cbd33289659f92ca69",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "paket": {
+      "dokum_cumleleri": [
+       {
+        "bas": 9468.7,
+        "bit": 9473.06,
+        "metin": "20 yaşındaki Beysel Dağda kolasını içerken bu sahneyi yaşamak istedi."
+       },
+       {
+        "bas": 9473.42,
+        "bit": 9474.3,
+        "metin": "Gözlerini kapatıp..."
+       },
+       {
+        "bas": 9474.3,
+        "bit": 9474.92,
+        "metin": "Bu ne ya?"
+       },
+       {
+        "bas": 9475.72,
+        "bit": 9477.76,
+        "metin": "...ve şişeden ilk yudumunu aldı."
+       },
+       {
+        "bas": 9477.76,
+        "bit": 9482.9,
+        "metin": "Bekledim biraz, birkaç saniye baktım bir şey yok ondan sonra kolayı bir iki yudumunu aldı."
+       },
+       {
+        "bas": 9483.28,
+        "bit": 9485.12,
+        "metin": "Sonra götürdüm çöpe attı."
+       },
+       {
+        "bas": 9485.48,
+        "bit": 9489.56,
+        "metin": "Ancak baktı ki değişen hiçbir şey yok o zaman kandırıldım diye düşündü."
+       },
+       {
+        "bas": 9489.68,
+        "bit": 9494.78,
+        "metin": "Reklamı izlediğimizde Ayşen Koyacı ilk önce çıkıyor duygusal anlamda bir öpüşme gerçekleşiyor."
+       },
+       {
+        "bas": 9494.78,
+        "bit": 9499.9,
+        "metin": "Aynı şekilde bana hiçbir şekilde değişiklik olmadı ve kendi kendime düşündüm."
+       },
+       {
+        "bas": 9500.16,
+        "bit": 9502.46,
+        "metin": "Yoksa ben de dedim bir psikolojik sorun mu var?"
+       },
+       {
+        "bas": 9502.66,
+        "bit": 9507.06,
+        "metin": "Yani psikolojimi zedeleme söz konusu oldu."
+       },
+       {
+        "bas": 9507.4,
+        "bit": 9510.92,
+        "metin": "Pendikli Üniversite öğrencisi bu genç 1 lira 30 kuruşundan olmuş."
+       },
+       {
+        "bas": 9511.16,
+        "bit": 9514.24,
+        "metin": "Onu kimse böyle öpmeyince tüketiciler birliğine başvurmuş."
+       }
+      ],
+      "dokum_kelimeleri": [
+       {
+        "bas": 9468.52,
+        "bit": 9468.7,
+        "metin": " yok.",
+        "olasilik": 0.99755859375
+       },
+       {
+        "bas": 9468.7,
+        "bit": 9469.26,
+        "metin": " 20",
+        "olasilik": 0.880859375
+       },
+       {
+        "bas": 9469.26,
+        "bit": 9469.76,
+        "metin": " yaşındaki",
+        "olasilik": 0.997314453125
+       },
+       {
+        "bas": 9469.76,
+        "bit": 9470.28,
+        "metin": " Beysel",
+        "olasilik": 0.8697916666666666
+       },
+       {
+        "bas": 9470.28,
+        "bit": 9470.66,
+        "metin": " Dağda",
+        "olasilik": 0.8689778645833334
+       },
+       {
+        "bas": 9470.66,
+        "bit": 9471.16,
+        "metin": " kolasını",
+        "olasilik": 0.8483072916666666
+       },
+       {
+        "bas": 9471.16,
+        "bit": 9471.68,
+        "metin": " içerken",
+        "olasilik": 0.99755859375
+       },
+       {
+        "bas": 9471.68,
+        "bit": 9471.96,
+        "metin": " bu",
+        "olasilik": 0.98974609375
+       },
+       {
+        "bas": 9471.96,
+        "bit": 9472.34,
+        "metin": " sahneyi",
+        "olasilik": 0.9962565104166666
+       },
+       {
+        "bas": 9472.34,
+        "bit": 9472.74,
+        "metin": " yaşamak",
+        "olasilik": 0.9998372395833334
+       },
+       {
+        "bas": 9472.74,
+        "bit": 9473.06,
+        "metin": " istedi.",
+        "olasilik": 0.99658203125
+       },
+       {
+        "bas": 9473.42,
+        "bit": 9473.76,
+        "metin": " Gözlerini",
+        "olasilik": 0.9537760416666666
+       },
+       {
+        "bas": 9473.76,
+        "bit": 9474.3,
+        "metin": " kapatıp...",
+        "olasilik": 0.51043701171875
+       },
+       {
+        "bas": 9474.3,
+        "bit": 9474.46,
+        "metin": " Bu",
+        "olasilik": 0.33984375
+       },
+       {
+        "bas": 9474.46,
+        "bit": 9474.62,
+        "metin": " ne",
+        "olasilik": 0.99755859375
+       },
+       {
+        "bas": 9474.62,
+        "bit": 9474.92,
+        "metin": " ya?",
+        "olasilik": 0.9990234375
+       },
+       {
+        "bas": 9475.72,
+        "bit": 9476.26,
+        "metin": " ...ve",
+        "olasilik": 0.6226806640625
+       },
+       {
+        "bas": 9476.26,
+        "bit": 9476.68,
+        "metin": " şişeden",
+        "olasilik": 0.99609375
+       },
+       {
+        "bas": 9476.68,
+        "bit": 9476.96,
+        "metin": " ilk",
+        "olasilik": 0.9990234375
+       },
+       {
+        "bas": 9476.96,
+        "bit": 9477.4,
+        "metin": " yudumunu",
+        "olasilik": 0.9981689453125
+       },
+       {
+        "bas": 9477.4,
+        "bit": 9477.76,
+        "metin": " aldı.",
+        "olasilik": 0.998291015625
+       },
+       {
+        "bas": 9477.76,
+        "bit": 9478.32,
+        "metin": " Bekledim",
+        "olasilik": 0.9969482421875
+       },
+       {
+        "bas": 9478.32,
+        "bit": 9478.66,
+        "metin": " biraz,",
+        "olasilik": 0.99951171875
+       },
+       {
+        "bas": 9478.98,
+        "bit": 9479.66,
+        "metin": " birkaç",
+        "olasilik": 0.9814453125
+       },
+       {
+        "bas": 9479.66,
+        "bit": 9480.0,
+        "metin": " saniye",
+        "olasilik": 0.9840494791666666
+       },
+       {
+        "bas": 9480.0,
+        "bit": 9480.38,
+        "metin": " baktım",
+        "olasilik": 0.862060546875
+       },
+       {
+        "bas": 9480.38,
+        "bit": 9480.54,
+        "metin": " bir",
+        "olasilik": 0.91943359375
+       },
+       {
+        "bas": 9480.54,
+        "bit": 9480.68,
+        "metin": " şey",
+        "olasilik": 0.99609375
+       },
+       {
+        "bas": 9480.68,
+        "bit": 9480.84,
+        "metin": " yok",
+        "olasilik": 0.93505859375
+       },
+       {
+        "bas": 9480.84,
+        "bit": 9481.06,
+        "metin": " ondan",
+        "olasilik": 0.75634765625
+       },
+       {
+        "bas": 9481.06,
+        "bit": 9481.4,
+        "metin": " sonra",
+        "olasilik": 1.0
+       },
+       {
+        "bas": 9481.4,
+        "bit": 9481.82,
+        "metin": " kolayı",
+        "olasilik": 0.9892578125
+       },
+       {
+        "bas": 9481.82,
+        "bit": 9481.94,
+        "metin": " bir",
+        "olasilik": 0.82958984375
+       },
+       {
+        "bas": 9481.94,
+        "bit": 9482.12,
+        "metin": " iki",
+        "olasilik": 0.9873046875
+       },
+       {
+        "bas": 9482.12,
+        "bit": 9482.48,
+        "metin": " yudumunu",
+        "olasilik": 0.8460693359375
+       },
+       {
+        "bas": 9482.48,
+        "bit": 9482.9,
+        "metin": " aldı.",
+        "olasilik": 0.855224609375
+       },
+       {
+        "bas": 9483.28,
+        "bit": 9483.8,
+        "metin": " Sonra",
+        "olasilik": 0.99853515625
+       },
+       {
+        "bas": 9483.8,
+        "bit": 9484.28,
+        "metin": " götürdüm",
+        "olasilik": 0.9938151041666666
+       },
+       {
+        "bas": 9484.28,
+        "bit": 9484.82,
+        "metin": " çöpe",
+        "olasilik": 0.8753255208333334
+       },
+       {
+        "bas": 9484.82,
+        "bit": 9485.12,
+        "metin": " attı.",
+        "olasilik": 0.761474609375
+       },
+       {
+        "bas": 9485.48,
+        "bit": 9485.84,
+        "metin": " Ancak",
+        "olasilik": 0.99853515625
+       },
+       {
+        "bas": 9485.84,
+        "bit": 9486.16,
+        "metin": " baktı",
+        "olasilik": 0.88232421875
+       },
+       {
+        "bas": 9486.16,
+        "bit": 9486.28,
+        "metin": " ki",
+        "olasilik": 0.9990234375
+       },
+       {
+        "bas": 9486.28,
+        "bit": 9486.74,
+        "metin": " değişen",
+        "olasilik": 0.999267578125
+       },
+       {
+        "bas": 9486.74,
+        "bit": 9487.06,
+        "metin": " hiçbir",
+        "olasilik": 0.99462890625
+       },
+       {
+        "bas": 9487.06,
+        "bit": 9487.32,
+        "metin": " şey",
+        "olasilik": 1.0
+       },
+       {
+        "bas": 9487.32,
+        "bit": 9487.58,
+        "metin": " yok",
+        "olasilik": 1.0
+       },
+       {
+        "bas": 9487.58,
+        "bit": 9487.82,
+        "metin": " o",
+        "olasilik": 0.96630859375
+       },
+       {
+        "bas": 9487.82,
+        "bit": 9488.14,
+        "metin": " zaman",
+        "olasilik": 1.0
+       },
+       {
+        "bas": 9488.14,
+        "bit": 9488.88,
+        "metin": " kandırıldım",
+        "olasilik": 0.998779296875
+       },
+       {
+        "bas": 9488.88,
+        "bit": 9489.04,
+        "metin": " diye",
+        "olasilik": 1.0
+       },
+       {
+        "bas": 9489.04,
+        "bit": 9489.56,
+        "metin": " düşündü.",
+        "olasilik": 0.9973958333333334
+       },
+       {
+        "bas": 9489.68,
+        "bit": 9490.18,
+        "metin": " Reklamı",
+        "olasilik": 0.9954833984375
+       },
+       {
+        "bas": 9490.18,
+        "bit": 9490.8,
+        "metin": " izlediğimizde",
+        "olasilik": 0.9984375
+       },
+       {
+        "bas": 9490.8,
+        "bit": 9492.12,
+        "metin": " Ayşen",
+        "olasilik": 0.4413248697916667
+       },
+       {
+        "bas": 9492.12,
+        "bit": 9492.46,
+        "metin": " Koyacı",
+        "olasilik": 0.6935221354166666
+       },
+       {
+        "bas": 9492.46,
+        "bit": 9492.62,
+        "metin": " ilk",
+        "olasilik": 0.9833984375
+       },
+       {
+        "bas": 9492.62,
+        "bit": 9492.82,
+        "metin": " önce",
+        "olasilik": 0.99951171875
+       },
+       {
+        "bas": 9492.82,
+        "bit": 9493.12,
+        "metin": " çıkıyor",
+        "olasilik": 0.99658203125
+       },
+       {
+        "bas": 9493.12,
+        "bit": 9493.48,
+        "metin": " duygusal",
+        "olasilik": 0.973876953125
+       },
+       {
+        "bas": 9493.48,
+        "bit": 9493.9,
+        "metin": " anlamda",
+        "olasilik": 0.996337890625
+       },
+       {
+        "bas": 9493.9,
+        "bit": 9494.04,
+        "metin": " bir",
+        "olasilik": 0.9990234375
+       },
+       {
+        "bas": 9494.04,
+        "bit": 9494.44,
+        "metin": " öpüşme",
+        "olasilik": 0.9986572265625
+       },
+       {
+        "bas": 9494.44,
+        "bit": 9494.78,
+        "metin": " gerçekleşiyor.",
+        "olasilik": 0.99853515625
+       },
+       {
+        "bas": 9494.78,
+        "bit": 9495.48,
+        "metin": " Aynı",
+        "olasilik": 0.917236328125
+       },
+       {
+        "bas": 9495.48,
+        "bit": 9495.84,
+        "metin": " şekilde",
+        "olasilik": 0.99951171875
+       },
+       {
+        "bas": 9495.84,
+        "bit": 9496.1,
+        "metin": " bana",
+        "olasilik": 0.99853515625
+       },
+       {
+        "bas": 9496.1,
+        "bit": 9496.42,
+        "metin": " hiçbir",
+        "olasilik": 0.99853515625
+       },
+       {
+        "bas": 9496.42,
+        "bit": 9496.88,
+        "metin": " şekilde",
+        "olasilik": 0.98779296875
+       },
+       {
+        "bas": 9496.88,
+        "bit": 9497.46,
+        "metin": " değişiklik",
+        "olasilik": 0.99951171875
+       },
+       {
+        "bas": 9497.46,
+        "bit": 9497.98,
+        "metin": " olmadı",
+        "olasilik": 0.999755859375
+       },
+       {
+        "bas": 9497.98,
+        "bit": 9498.58,
+        "metin": " ve",
+        "olasilik": 0.892578125
+       },
+       {
+        "bas": 9498.58,
+        "bit": 9498.94,
+        "metin": " kendi",
+        "olasilik": 0.99755859375
+       },
+       {
+        "bas": 9498.94,
+        "bit": 9499.38,
+        "metin": " kendime",
+        "olasilik": 0.97265625
+       },
+       {
+        "bas": 9499.38,
+        "bit": 9499.9,
+        "metin": " düşündüm.",
+        "olasilik": 0.99951171875
+       },
+       {
+        "bas": 9500.16,
+        "bit": 9500.44,
+        "metin": " Yoksa",
+        "olasilik": 0.999755859375
+       },
+       {
+        "bas": 9500.44,
+        "bit": 9500.62,
+        "metin": " ben",
+        "olasilik": 0.908203125
+       },
+       {
+        "bas": 9500.62,
+        "bit": 9500.76,
+        "metin": " de",
+        "olasilik": 0.99365234375
+       },
+       {
+        "bas": 9500.76,
+        "bit": 9500.98,
+        "metin": " dedim",
+        "olasilik": 0.93603515625
+       },
+       {
+        "bas": 9500.98,
+        "bit": 9501.22,
+        "metin": " bir",
+        "olasilik": 0.9921875
+       },
+       {
+        "bas": 9501.22,
+        "bit": 9501.86,
+        "metin": " psikolojik",
+        "olasilik": 0.99951171875
+       },
+       {
+        "bas": 9501.86,
+        "bit": 9502.18,
+        "metin": " sorun",
+        "olasilik": 0.792236328125
+       },
+       {
+        "bas": 9502.18,
+        "bit": 9502.26,
+        "metin": " mu",
+        "olasilik": 0.93017578125
+       },
+       {
+        "bas": 9502.26,
+        "bit": 9502.46,
+        "metin": " var?",
+        "olasilik": 0.966796875
+       },
+       {
+        "bas": 9502.66,
+        "bit": 9502.94,
+        "metin": " Yani",
+        "olasilik": 0.8212890625
+       },
+       {
+        "bas": 9502.94,
+        "bit": 9503.68,
+        "metin": " psikolojimi",
+        "olasilik": 0.95595703125
+       },
+       {
+        "bas": 9503.68,
+        "bit": 9504.66,
+        "metin": " zedeleme",
+        "olasilik": 0.9720052083333334
+       },
+       {
+        "bas": 9504.66,
+        "bit": 9505.8,
+        "metin": " söz",
+        "olasilik": 0.99951171875
+       },
+       {
+        "bas": 9505.8,
+        "bit": 9506.16,
+        "metin": " konusu",
+        "olasilik": 0.9990234375
+       },
+       {
+        "bas": 9506.16,
+        "bit": 9507.06,
+        "metin": " oldu.",
+        "olasilik": 0.998046875
+       },
+       {
+        "bas": 9507.4,
+        "bit": 9507.86,
+        "metin": " Pendikli",
+        "olasilik": 0.9026692708333334
+       },
+       {
+        "bas": 9507.86,
+        "bit": 9508.28,
+        "metin": " Üniversite",
+        "olasilik": 0.9085693359375
+       },
+       {
+        "bas": 9508.28,
+        "bit": 9508.76,
+        "metin": " öğrencisi",
+        "olasilik": 0.98681640625
+       },
+       {
+        "bas": 9508.76,
+        "bit": 9509.0,
+        "metin": " bu",
+        "olasilik": 0.9970703125
+       },
+       {
+        "bas": 9509.0,
+        "bit": 9509.26,
+        "metin": " genç",
+        "olasilik": 0.99853515625
+       },
+       {
+        "bas": 9509.26,
+        "bit": 9509.52,
+        "metin": " 1",
+        "olasilik": 0.93115234375
+       },
+       {
+        "bas": 9509.52,
+        "bit": 9509.7,
+        "metin": " lira",
+        "olasilik": 0.85595703125
+       },
+       {
+        "bas": 9509.7,
+        "bit": 9510.0,
+        "metin": " 30",
+        "olasilik": 0.99951171875
+       },
+       {
+        "bas": 9510.0,
+        "bit": 9510.58,
+        "metin": " kuruşundan",
+        "olasilik": 0.9989013671875
+       },
+       {
+        "bas": 9510.58,
+        "bit": 9510.92,
+        "metin": " olmuş.",
+        "olasilik": 1.0
+       },
+       {
+        "bas": 9511.16,
+        "bit": 9511.38,
+        "metin": " Onu",
+        "olasilik": 0.99951171875
+       },
+       {
+        "bas": 9511.38,
+        "bit": 9511.7,
+        "metin": " kimse",
+        "olasilik": 1.0
+       },
+       {
+        "bas": 9511.7,
+        "bit": 9512.0,
+        "metin": " böyle",
+        "olasilik": 1.0
+       },
+       {
+        "bas": 9512.0,
+        "bit": 9512.62,
+        "metin": " öpmeyince",
+        "olasilik": 0.99658203125
+       },
+       {
+        "bas": 9512.62,
+        "bit": 9513.26,
+        "metin": " tüketiciler",
+        "olasilik": 0.95849609375
+       },
+       {
+        "bas": 9513.26,
+        "bit": 9513.64,
+        "metin": " birliğine",
+        "olasilik": 0.9991861979166666
+       },
+       {
+        "bas": 9513.64,
+        "bit": 9514.24,
+        "metin": " başvurmuş.",
+        "olasilik": 0.999755859375
+       }
+      ],
+      "klip_baslangic_sn": 9468.35,
+      "klip_bitis_sn": 9514.59,
+      "video": {
+       "kurgu": {
+        "korunan_araliklar": [
+         [
+          0.0,
+          46.24
+         ]
+        ]
+       }
+      }
+     },
+     "puan": 7.75
+    },
+    "karar_imza": "fc81e1ae076bb89f842a7ddfa46872f30875ed87c284dd7bd678908fb14b79c5",
+    "kural": {
+     "surum": 4,
+     "tur": "buyuk"
+    },
+    "medya_sha256": "476c488034f712a2270793edc259eddccaf34ce990b958cbd33289659f92ca69",
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "5df8dca8729029e849514aa0228b0c3477b242237c96fca55333d350b7ad798c",
+    "puan": 7.75,
+    "zaman": "2026-12-27T18:57:19Z"
+   },
+   "kanal_url": "https://kick.com/eray",
+   "kaynak": {
+    "dokum_metni": "20 yaşındaki Beysel Dağda kolasını içerken bu sahneyi yaşamak istedi. Gözlerini kapatıp... Bu ne ya? ...ve şişeden ilk yudumunu aldı. Bekledim biraz, birkaç saniye baktım bir şey yok ondan sonra kolayı bir iki yudumunu aldı. Sonra götürdüm çöpe attı. Ancak baktı ki değişen hiçbir şey yok o zaman kandırıldım diye düşündü. Reklamı izlediğimizde Ayşen Koyacı ilk önce çıkıyor duygusal anlamda bir öpüşme gerçekleşiyor. Aynı şekilde bana hiçbir şekilde değişiklik olmadı ve kendi kendime düşündüm. Yoksa ben de dedim bir psikolojik sorun mu var? Yani psikolojimi zedeleme söz konusu oldu. Pendikli Üniversite öğrencisi bu genç 1 lira 30 kuruşundan olmuş. Onu kimse böyle öpmeyince tüketiciler birliğine başvurmuş.",
+    "kanal_url": "https://kick.com/eray",
+    "klip_baslangic_sn": 9468.35,
+    "klip_bitis_sn": 9514.59,
+    "vod_url": "https://kick.com/eray/videos/01a2b83b-d678-78f4-b652-2477f4f7619f",
+    "yayin_tarihi": "2026-12-27"
+   },
+   "metin": {
+    "aciklama": "Kola içince öpülmeyen gencin şikâyeti Eraycan'ı güldürdü.\nKaynak: https://kick.com/eray\nKomixsi",
+    "baslik": "Eraycan kola reklamı şikâyetini izliyor",
+    "etiketler": [
+     "#Eray",
+     "#Kick",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "gizli": true,
+    "medya_sha256": "476c488034f712a2270793edc259eddccaf34ce990b958cbd33289659f92ca69",
+    "metin_ozeti": "59b22161f9d9a3e747aae5545fac5246f98a8dcf063d7452ea0a77a1af19e733",
+    "muhur": "543a034b745f5c04eabb2fe6d93bb898a416eb2ae0755114c2a843cbc92c48e7",
+    "nesil": 1,
+    "otomatik": true,
+    "ozet": "5df8dca8729029e849514aa0228b0c3477b242237c96fca55333d350b7ad798c",
+    "video_sha256": "476c488034f712a2270793edc259eddccaf34ce990b958cbd33289659f92ca69",
+    "zaman": "2026-12-27T18:57:19Z"
+   },
+   "otomatik": true,
+   "oyun": "",
+   "paket": "cikti/eraycan-20261227-01a2b83b/canli-04.json",
+   "sure": 46.24,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-27",
+   "yayinci": "Eraycan",
+   "yayinda": {
+    "boyut": 16082450,
+    "dosyalar": {
+     "eraycan-20261227-01a2b83b-canli-04-kapak-c1ef24107c13916d6dfac95dbfe456a6.jpg": "c1ef24107c13916d6dfac95dbfe456a69dc6ed7a28df1a3ea5ab75b724291b20",
+     "eraycan-20261227-01a2b83b-canli-04-mp4_1080-476c488034f712a2270793edc259eddc.mp4": "476c488034f712a2270793edc259eddccaf34ce990b958cbd33289659f92ca69",
+     "eraycan-20261227-01a2b83b-canli-04-mp4_540-33b1967344ecbc6237d86b5622f102f7.mp4": "33b1967344ecbc6237d86b5622f102f7f74ebb0d0ced605b63fea786133caa4e",
+     "eraycan-20261227-01a2b83b-canli-04-mp4_720-8525e3f5f9bed6749b6a154e38f6301e.mp4": "8525e3f5f9bed6749b6a154e38f6301e5ad510e7324328e4bdcaf49313f5a9cb"
+    },
+    "hesap": "klip",
+    "kapak": "eraycan-20261227-01a2b83b-canli-04-kapak-c1ef24107c13916d6dfac95dbfe456a6.jpg",
+    "medya_sha256": "476c488034f712a2270793edc259eddccaf34ce990b958cbd33289659f92ca69",
+    "mp4_1080": "eraycan-20261227-01a2b83b-canli-04-mp4_1080-476c488034f712a2270793edc259eddc.mp4",
+    "mp4_540": "eraycan-20261227-01a2b83b-canli-04-mp4_540-33b1967344ecbc6237d86b5622f102f7.mp4",
+    "mp4_720": "eraycan-20261227-01a2b83b-canli-04-mp4_720-8525e3f5f9bed6749b6a154e38f6301e.mp4",
+    "onay_nesil": 1,
+    "sure": 46.24,
+    "video_sha256": "476c488034f712a2270793edc259eddccaf34ce990b958cbd33289659f92ca69",
+    "yuklenen_ozet": "5df8dca8729029e849514aa0228b0c3477b242237c96fca55333d350b7ad798c",
+    "zaman": "2026-12-27T18:58:29Z"
+   }
+  },
   "hype-20261116-2fe94275-klip-01": {
    "buyuk": {
     "oto_son_epoch": 1798093877.5492053
@@ -35666,7 +36741,7 @@
    "tur": "klip"
   }
  },
- "rev": 532,
+ "rev": 533,
  "surum": 1,
  "taban": "https://medya.ctrl-agame.com/v/"
 }
