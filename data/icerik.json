@@ -1,5 +1,111 @@
 [
  {
+  "id": "schedule-i-v0-4-9-visual-upgrade-2026-12-27",
+  "oyun": "Schedule I",
+  "tarih": "2026-12-27",
+  "tur": "guncelleme",
+  "platform": [
+   "Steam"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Steam",
+    "url": "https://store.steampowered.com/news/app/3164500/view/234913738898017130"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Schedule I v0.4.9 görsel güncellemesi 27 Aralık'ta yayımlandı",
+    "ozet": "Schedule I'in 2026'daki son yaması v0.4.9; GTAO, ekran alanı yansımaları, yenilenen yollar ve bellek sızıntısı düzeltmeleriyle Steam'de çıktı.",
+    "metin": "Schedule I için 2026 yılının son güncellemesi olan v0.4.9: Visual Upgrade, 27 Aralık 2026 tarihinde Steam üzerinden yayımlandı. Geliştirici Tyler tarafından paylaşılan resmi yama notlarına göre bu sürüm, oyunu görsel olarak daha tutarlı ve çekici hâle getirmek amacıyla yeni grafik özellikleri, yenilenen sanat varlıkları ve performansı korumaya yönelik özel bir occlusion culling sistemi getiriyor.\n\nGüncellemeyle birlikte ekran alanı yansımaları, Off ve SSAO'nun yanında seçilebilen daha yüksek kaliteli GTAO ortam perdeleme (ambient occlusion) modu, sis gölgeleri ile güneş ve ay sis saçılımı eklendi. Hyland Point ve başlangıç bölümündeki tüm yollar, kaldırımlar ve otoparklar yeni model ve dokularla baştan inşa edilirken güney üst geçit binası yenilendi, çamaşırhane iyileştirildi ve birçok bina için yeni materyaller hazırlandı. Ayrıca ana menüye Noel teması ve süslemeleri eklendi; yağmur efekti artık oyuncunun hareketine göre açı alıyor, sokağa çıkma yasağında yeniden doğma ise son ziyaret edilen yer yerine en yakın sahip olunan mülkte gerçekleşiyor.\n\nYeni grafik özellikleri ekran kartını biraz daha fazla çalıştırsa da geliştirici, oyunun işlemci ağırlıklı yapısı nedeniyle çoğu oyuncuda FPS düşüşü beklenmediğini ve istenirse yeni ayarların Settings -> Graphics menüsünden kapatılabileceğini belirtiyor. Uzun oturumlarda bellek kullanımını artıran çeşitli bellek sızıntıları ve gölge hataları da giderildi. Tyler, 2027 yılında harita genişletme, yeni NPC'ler, mülkler, işletmeler ve oynanış özelliklerine odaklanılacağını da açıkladı.",
+    "etiketler": [
+     "#ScheduleI",
+     "#Steam",
+     "#VisualUpgrade",
+     "#GamingNews"
+    ]
+   },
+   "en": {
+    "baslik": "Schedule I v0.4.9 Visual Upgrade Launches December 27 on Steam",
+    "ozet": "Schedule I's final 2026 update introduces GTAO, screen-space reflections, rebuilt Hyland Point roads, memory leak fixes, and 2027 roadmap details.",
+    "metin": "Schedule I received its final update of 2026, titled v0.4.9: Visual Upgrade, on December 27, 2026 via Steam. According to the official patch notes shared by developer Tyler, the release introduces multiple graphical features, replaces select art assets for greater visual cohesion, and implements a new custom occlusion culling solution designed to keep performance steady.\n\nMajor additions include screen-space reflections, fog shadows, sun and moon fog scattering, and a higher-quality GTAO ambient occlusion option alongside Off and SSAO. All roads, sidewalks, and parking lots across Hyland Point and the prologue have been rebuilt with new models and textures, while the south overpass building was rebuilt and several locations gained new materials. The patch also brings a Christmas main theme and main menu decorations, movement-angled rain, improved distant NPC visuals, and curfew respawns that now place players at their nearest owned property instead of the last-visited location.\n\nAlthough the visual upgrades push the GPU slightly harder, Tyler notes that most players should not experience an FPS drop because the game is already CPU-intensive, and the new features can be disabled under Settings -> Graphics. The update also resolves multiple long-session memory leaks affecting vehicle navigation, weed visuals, umbrellas, graffiti, and heatmaps. Looking ahead to 2027, development will shift toward expanding the map and adding new NPCs, properties, businesses, and gameplay features.",
+    "etiketler": [
+     "#ScheduleI",
+     "#Steam",
+     "#VisualUpgrade",
+     "#GamingNews"
+    ]
+   },
+   "fr": {
+    "baslik": "Schedule I : la mise à jour visuelle v0.4.9 sort le 27 décembre",
+    "ozet": "Dernier patch de 2026 pour Schedule I, la v0.4.9 ajoute le GTAO, les reflets en espace écran, des routes refaites et des correctifs de fuites mémoire.",
+    "metin": "Schedule I a reçu sa dernière mise à jour de 2026, intitulée v0.4.9: Visual Upgrade, le 27 décembre 2026 sur Steam. Selon les notes officielles publiées par le développeur Tyler, ce patch introduit plusieurs fonctionnalités graphiques inédites, remplace certains éléments artistiques pour renforcer la cohérence visuelle et ajoute un nouveau système personnalisé d'occlusion culling afin de préserver les performances.\n\nParmi les ajouts figurent les reflets en espace écran, les ombres dans le brouillard, la diffusion lumineuse du soleil et de la lune, ainsi qu'un mode d'occlusion ambiante GTAO sélectionnable aux côtés de Off et SSAO. Toutes les routes, trottoirs et parkings de Hyland Point et du prologue ont été reconstruits avec de nouveaux modèles et textures, tandis que plusieurs bâtiments reçoivent de nouveaux matériaux. La mise à jour ajoute aussi un thème de Noël dans le menu principal, une pluie inclinée selon les déplacements et une réapparition pendant le couvre-feu à la propriété possédée la plus proche.\n\nMême si ces améliorations sollicitent un peu plus le GPU, Tyler précise que la majorité des joueurs ne devraient pas subir de baisse de FPS et que les options restent désactivables dans Settings -> Graphics. Plusieurs fuites mémoire lors des longues sessions ont également été corrigées. Pour 2027, l'équipe prévoit d'agrandir la carte et d'ajouter de nouveaux PNJ, propriétés, commerces et mécaniques de jeu.",
+    "etiketler": [
+     "#ScheduleI",
+     "#Steam",
+     "#VisualUpgrade",
+     "#GamingNews"
+    ]
+   },
+   "es": {
+    "baslik": "Schedule I lanza la actualización visual v0.4.9 el 27 de diciembre",
+    "ozet": "El último parche de 2026 para Schedule I suma GTAO, reflejos en espacio de pantalla, calles renovadas, arreglos de memoria y planes para 2027.",
+    "metin": "Schedule I recibió su última actualización de 2026, titulada v0.4.9: Visual Upgrade, el 27 de diciembre de 2026 a través de Steam. Según las notas oficiales compartidas por el desarrollador Tyler, este lanzamiento incorpora varias mejoras gráficas, renueva distintos recursos artísticos para lograr una mayor cohesión visual e incluye un nuevo sistema personalizado de occlusion culling para mantener un rendimiento estable.\n\nEntre las novedades destacan los reflejos en espacio de pantalla, las sombras en la niebla, la dispersión de niebla solar y lunar, y el modo de oclusión ambiental GTAO junto a las opciones Off y SSAO. Todas las carreteras, aceras y estacionamientos de Hyland Point y del prólogo se reconstruyeron con nuevos modelos y texturas, mientras varios edificios recibieron materiales actualizados. También se añadieron tema y decoraciones navideñas en el menú principal, lluvia que se inclina con el movimiento y reaparición durante el toque de queda en la propiedad más cercana en lugar de la última visitada.\n\nAunque la tarjeta gráfica trabajará un poco más, Tyler señala que la mayoría de los jugadores no deberían notar caída de FPS y que las nuevas opciones pueden desactivarse en Settings -> Graphics. Además, se corrigieron varias fugas de memoria en sesiones largas y errores de sombras. De cara a 2027, el desarrollo se centrará en ampliar el mapa y añadir nuevos NPC, propiedades, negocios y mecánicas de juego.",
+    "etiketler": [
+     "#ScheduleI",
+     "#Steam",
+     "#VisualUpgrade",
+     "#GamingNews"
+    ]
+   },
+   "de": {
+    "baslik": "Schedule I: Grafik-Update v0.4.9 am 27. Dezember veröffentlicht",
+    "ozet": "Das letzte Update 2026 für Schedule I bringt GTAO, Screen-Space-Reflexionen, neue Straßen in Hyland Point sowie Fixes für Speicherlecks.",
+    "metin": "Schedule I hat am 27. Dezember 2026 über Steam das letzte Update des Jahres 2026 mit dem Titel v0.4.9: Visual Upgrade erhalten. Laut den offiziellen Patchnotes von Entwickler Tyler führt die Aktualisierung mehrere neue Grafikfunktionen ein, ersetzt ausgewählte Grafikelemente für ein stimmigeres Gesamtbild und integriert ein neues benutzerdefiniertes Occlusion-Culling-System, um die Leistung stabil zu halten.\n\nZu den wichtigsten Neuerungen gehören Screen-Space-Reflexionen, Nebelschatten, Sonnen- und Mond-Nebelstreuung sowie ein hochwertigerer GTAO-Modus für die Umgebungsverdeckung neben Off und SSAO. Sämtliche Straßen, Gehwege und Parkplätze in Hyland Point und im Prolog wurden mit neuen Modellen und Texturen neu aufgebaut, während mehrere Gebäude neue Materialien erhielten. Zudem bringt der Patch ein Weihnachtsthema samt Dekoration im Hauptmenü, bewegungsabhängigen Regen und eine Änderung beim Wiedereinstieg während der Ausgangssperre, der nun an der nächstgelegenen eigenen Immobilie stattfindet.\n\nObwohl die GPU durch die visuellen Neuerungen etwas stärker gefordert wird, erwartet Tyler für die meisten Spieler keinen FPS-Verlust, da das Spiel stark CPU-lastig ist; die Optionen lassen sich unter Settings -> Graphics deaktivieren. Darüber hinaus wurden mehrere Speicherlecks bei langen Sitzungen sowie Schattenfehler behoben. Für 2027 stehen Kartenerweiterungen sowie neue NPCs, Immobilien, Geschäfte und Gameplay-Funktionen auf dem Plan.",
+    "etiketler": [
+     "#ScheduleI",
+     "#Steam",
+     "#VisualUpgrade",
+     "#GamingNews"
+    ]
+   },
+   "nl": {
+    "baslik": "Schedule I v0.4.9 Visual Upgrade verschijnt op 27 december",
+    "ozet": "De laatste update van 2026 voor Schedule I voegt GTAO, reflecties, vernieuwde wegen in Hyland Point en oplossingen voor geheugenlekken toe.",
+    "metin": "Schedule I heeft op 27 december 2026 via Steam de laatste update van 2026 ontvangen, getiteld v0.4.9: Visual Upgrade. Volgens de officiële patchnotes van ontwikkelaar Tyler introduceert deze versie diverse nieuwe grafische functies, vervangt zij enkele grafische assets voor een samenhangender uiterlijk en voegt zij een nieuw eigen occlusion culling-systeem toe om de prestaties op peil te houden.\n\nTot de belangrijkste toevoegingen behoren screen-space reflecties, mistschaduwen, zon- en maanmistverstrooiing en een GTAO-optie van hogere kwaliteit voor ambient occlusion naast Off en SSAO. Alle wegen, stoepen en parkeerplaatsen in Hyland Point en de proloog zijn opnieuw opgebouwd met nieuwe modellen en texturen, en diverse gebouwen kregen nieuwe materialen. Verder brengt de update een kerstthema met decoraties in het hoofdmenu, regen die meebeweegt met je looprichting en een aanpassing waardoor je tijdens de avondklok voortaan bij je dichtstbijzijnde eigen pand terugkeert.\n\nHoewel de grafische verbeteringen de GPU iets zwaarder belasten, verwacht Tyler voor de meeste spelers geen FPS-daling en kunnen de nieuwe functies worden uitgeschakeld via Settings -> Graphics. Ook zijn meerdere geheugenlekken tijdens lange speelsessies en schaduwfouten verholpen. In 2027 verschuift de focus naar het uitbreiden van de kaart en het toevoegen van nieuwe NPC's, panden, bedrijven en gameplayfuncties.",
+    "etiketler": [
+     "#ScheduleI",
+     "#Steam",
+     "#VisualUpgrade",
+     "#GamingNews"
+    ]
+   },
+   "zh": {
+    "baslik": "Schedule I v0.4.9视觉升级更新于12月27日上线",
+    "ozet": "Schedule I在2026年最后一次更新中带来GTAO、屏幕空间反射、重制道路与多项内存泄漏修复。",
+    "metin": "《Schedule I》于2026年12月27日在Steam发布了2026年的最后一次更新“v0.4.9: Visual Upgrade”。根据开发者Tyler发布的官方更新说明，此次版本重点围绕画面表现与整体视觉一致性展开，引入了多项全新图形功能，替换了部分美术资产，并加入了全新的自定义遮挡剔除系统，以在画质提升的同时维持流畅运行表现。\n\n新版本新增了屏幕空间反射、雾效阴影、日月雾散射，以及更高质量的GTAO环境光遮蔽选项，玩家现可在Off、SSAO与GTAO之间自由切换。Hyland Point与序章中的所有道路、人行道和停车场均已使用新模型与新材质重构，多处建筑也获得了全新材质和外观改进。此外，主菜单新增了圣诞主题与节日装饰，雨滴现会根据移动方向倾斜，宵禁期间重生位置也改为距离玩家最近的自有房产，而非最后访问地点。\n\n虽然新画面特性会略微增加显卡负载，但Tyler表示由于游戏本身更偏重CPU运算，绝大多数玩家不会遇到明显帧率下降，玩家也可在Settings -> Graphics菜单中随时关闭新选项。本次补丁还修复了长时间游玩引发的多项内存泄漏以及建筑阴影缝隙等问题。展望2027年，开发重心将转向扩展地图，并陆续加入新的NPC、房产、商业内容与玩法机制。",
+    "etiketler": [
+     "#ScheduleI",
+     "#Steam",
+     "#VisualUpgrade",
+     "#GamingNews"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "schedule-i-v0-4-9-visual-upgrade-2026-12-27",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/3164500/view/234913738898017130",
+   "teyit_zamani": "2026-12-27T03:10:03.181129+00:00",
+   "oyuncuya_fayda": "Schedule I oyuncuları v0.4.9 ile GTAO, yansımalar, yenilenen yollar, sokağa çıkma yasağında en yakın mülkte doğma ve bellek sızıntısı düzeltmeleri kazanıyor.",
+   "hype": 3,
+   "senaryo_atlanan": {
+    "tr": "Düzeltme hakkı kalmadı: senaryo eksik/nesne değil"
+   },
+   "eklenme": "2026-12-27T06:14:53.938476+03:00"
+  }
+ },
+ {
   "id": "gta-vi-sixm-marka-basvurusu-roleplay-2026-12-26",
   "oyun": "GTA VI",
   "tarih": "2026-12-26",

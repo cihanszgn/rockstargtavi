@@ -1,0 +1,101 @@
+{
+ "id": "schedule-i-v0-4-9-visual-upgrade-2026-12-27",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Rebuilt roads and new graphics just dropped. Schedule I's final 2026 update, v0.4.9, is now live on Steam.",
+   "veri": {
+    "ust_etiket": "UPDATE",
+    "baslik": "Schedule I v0.4.9: Visual Upgrade",
+    "vurgu": [
+     "v0.4.9",
+     "Visual"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SCHEDULE I",
+    "alt": "v0.4.9 live on Steam"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The patch adds screen-space reflections, fog shadows, and a higher-quality GTAO mode. All Hyland Point roads and sidewalks were rebuilt, and new graphics options can be toggled off.",
+   "veri": {
+    "baslik": "Key Visual Upgrades",
+    "maddeler": [
+     {
+      "metin": "Screen-space reflections, fog shadows, and GTAO"
+     },
+     {
+      "metin": "Rebuilt Hyland Point and prologue roads"
+     },
+     {
+      "metin": "Toggle new features in Settings -> Graphics"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "GRAPHICS",
+    "alt": "New custom occlusion culling"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Curfew respawns now place you at your nearest owned property. Several long-session memory leaks are fixed, and developer Tyler plans map expansions and new businesses for 2027.",
+   "veri": {
+    "baslik": "Fixes and 2027 Plans",
+    "maddeler": [
+     {
+      "metin": "Curfew respawns at nearest owned property"
+     },
+     {
+      "metin": "Fixed long-session memory leaks and shadows"
+     },
+     {
+      "metin": "2027 focus: map expansion, NPCs, businesses"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "FIXES & 2027",
+    "alt": "Performance and roadmap"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Will you turn GTAO on or keep performance settings?",
+   "veri": {
+    "cagri": "Full details on Control A Game",
+    "alt": "Schedule I v0.4.9 patch overview"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Latest gaming news"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

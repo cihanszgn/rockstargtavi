@@ -1,0 +1,101 @@
+{
+ "id": "schedule-i-v0-4-9-visual-upgrade-2026-12-27",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Llegan carreteras renovadas y mejores gráficos. La última actualización de 2026 para Schedule I, v0.4.9, ya está en Steam.",
+   "veri": {
+    "ust_etiket": "ACTUALIZACIÓN",
+    "baslik": "Schedule I v0.4.9: Mejora Visual",
+    "vurgu": [
+     "v0.4.9",
+     "Visual"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SCHEDULE I",
+    "alt": "v0.4.9 ya en Steam"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "El parche suma reflejos en espacio de pantalla, sombras en la niebla y modo GTAO. Además, reconstruye las carreteras de Hyland Point y permite desactivar opciones gráficas.",
+   "veri": {
+    "baslik": "Novedades Visuales",
+    "maddeler": [
+     {
+      "metin": "Reflejos en pantalla, sombras de niebla y GTAO"
+     },
+     {
+      "metin": "Carreteras de Hyland Point reconstruidas"
+     },
+     {
+      "metin": "Opciones ajustables en Settings -> Graphics"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "GRÁFICOS",
+    "alt": "Nuevo sistema occlusion culling"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Durante el toque de queda ahora reapareces en tu propiedad más cercana. Se corrigen fugas de memoria en sesiones largas y en 2027 llegarán expansión de mapa y nuevos negocios.",
+   "veri": {
+    "baslik": "Arreglos y 2027",
+    "maddeler": [
+     {
+      "metin": "Reaparición en la propiedad más cercana"
+     },
+     {
+      "metin": "Fugas de memoria y errores de sombras resueltos"
+     },
+     {
+      "metin": "En 2027: mapa ampliado, NPC y negocios"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "CORRECCIONES",
+    "alt": "Rendimiento y planes 2027"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Activarás GTAO o priorizarás los FPS?",
+   "veri": {
+    "cagri": "Más detalles en Control A Game",
+    "alt": "Resumen completo de Schedule I v0.4.9"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias de videojuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

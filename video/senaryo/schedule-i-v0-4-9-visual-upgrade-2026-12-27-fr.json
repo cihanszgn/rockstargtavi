@@ -1,0 +1,101 @@
+{
+ "id": "schedule-i-v0-4-9-visual-upgrade-2026-12-27",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Des routes refaites et de nouveaux graphismes arrivent. La mise à jour v0.4.9 de Schedule I est disponible sur Steam.",
+   "veri": {
+    "ust_etiket": "MISE À JOUR",
+    "baslik": "Schedule I v0.4.9 : Mise à jour",
+    "vurgu": [
+     "v0.4.9",
+     "Schedule I"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SCHEDULE I",
+    "alt": "v0.4.9 sur Steam"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Le patch ajoute les reflets en espace écran, les ombres dans le brouillard et le mode GTAO. Les routes de Hyland Point sont reconstruites, avec options désactivables.",
+   "veri": {
+    "baslik": "Ajouts Visuels",
+    "maddeler": [
+     {
+      "metin": "Reflets en espace écran, brouillard et GTAO"
+     },
+     {
+      "metin": "Routes et trottoirs de Hyland Point refaits"
+     },
+     {
+      "metin": "Options désactivables dans Settings -> Graphics"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "GRAPHISMES",
+    "alt": "Nouveau système occlusion culling"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Pendant le couvre-feu, vous réapparaissez dans votre propriété la plus proche. Plusieurs fuites mémoire sont corrigées et 2027 apportera une carte agrandie et de nouveaux commerces.",
+   "veri": {
+    "baslik": "Correctifs et 2027",
+    "maddeler": [
+     {
+      "metin": "Réapparition à la propriété la plus proche"
+     },
+     {
+      "metin": "Fuites mémoire corrigées sur longues sessions"
+     },
+     {
+      "metin": "En 2027 : carte agrandie, PNJ et commerces"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "CORRECTIFS",
+    "alt": "Stabilité et feuille de route"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Tu actives GTAO ou tu privilégies les FPS ?",
+   "veri": {
+    "cagri": "Tout est sur Control A Game",
+    "alt": "Notes de patch Schedule I v0.4.9"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actualités jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
