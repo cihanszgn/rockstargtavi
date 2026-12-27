@@ -271,6 +271,19 @@ def test_reviewed_but_all_rejected_for_a_day_alerts(alarm, monkeypatch):
         assert part in messages[0]
 
 
+def test_all_rejected_alarm_names_the_mark_the_claude_seats_were_held_to(alarm, monkeypatch):
+    import buyuk_model as bm
+    _, messages, lines, work, now = alarm
+    monkeypatch.setattr(bm, "veri_dizini", lambda: work / "empty")
+    items = {"claude": rejected(now - 60, 5), "raised": rejected(now - 30, 5.8), "neon": rejected(now - 90, 6.5)}
+    for ad in ("claude", "raised"):
+        items[ad]["kalite"]["juri"]["koltuklar"]["neon"]["min_puan"] = 5.5
+    items["raised"]["otomatik_red"] = {"claude_min_puan": 6.0}
+    monkeypatch.setattr(kg, "_manifest_oku", lambda: {"ogeler": items})
+    kg.tur_sonu(calisma=work, cikti=lines.append, satirlar=[], bekliyor=0, simdi=now, kayit={"ok": record(now - 90000)})
+    assert "3 klip elendi, geçen yok: en yüksek puan 6.5, sınır 7, Claude için 6 (her hakem" in messages[0]
+
+
 def test_unreadable_manifest_never_breaks_the_alarm(alarm, monkeypatch):
     import buyuk_model as bm
     _, messages, lines, work, now = alarm

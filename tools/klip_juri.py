@@ -40,6 +40,7 @@ Kanıt yoksa düşük puan ver; olmayan söz/zaman uydurma. Başka hakemin karar
 YASAK = ('gpt-6.2', 'gpt-6.2-astra', 'gpt-6.2-sol', 'cliproxy', 'anthropic/')
 BUYUK_AILELER = (('gemini-4-neon', 'gemini'), ('gpt-6.3-astra', 'gpt'))
 CLAUDE_BUYUK = ('claude-opus-5-6', 'claude-sonnet-5-6')
+CLAUDE_TABAN = 5.0      # buyuk_model.claude_min_puan ne olursa olsun Claude koltuğu bunun altında onay veremez
 AILELER = (
     ('gemini-4-neon', 'gemini'), ('gpt-6.3-astra', 'gpt'),
     ('nemotron', 'nemotron'), ('deepseek', 'deepseek'), ('kimi', 'kimi'), ('moonshot', 'kimi'),
@@ -244,6 +245,48 @@ def esik_oku(ayar=None):
     except (TypeError, ValueError):
         return VARSAYILAN_ESIK
     return v if math.isfinite(v) and 0 <= v <= 10 else VARSAYILAN_ESIK
+
+
+def _claude_sinirla(deger, genel):
+    """Claude'un geçme puanı en az CLAUDE_TABAN, en çok genel sınır; boş ya da bozuk değer genel sınırdır."""
+    if type(deger) not in (int, float) or not 0 <= deger <= 10:
+        return genel
+    return min(genel, max(CLAUDE_TABAN, float(deger)))
+
+
+def claude_esigi(ayar, genel):
+    """İşlenmiş ayardaki `buyuk_model.claude_min_puan`; null/yok/bozuk = genel sınır (`klip.juri_min_puan`)."""
+    b = ayar.get('buyuk_model') if isinstance(ayar, dict) else None
+    return _claude_sinirla(b.get('claude_min_puan') if isinstance(b, dict) else None, genel)
+
+
+def claude_muhru(model, ayar, genel) -> dict:
+    """Claude koltuğunun oyuna yazılacak geçme puanı. Genel sınırla aynıysa hiçbir şey yazılmaz."""
+    esik = claude_esigi(ayar, genel)
+    return {'min_puan': esik} if claude_modeli(model) and esik != genel else {}
+
+
+def koltuk_esigi(oy, genel, ayar, taban=0):
+    """Bir koltuğun geçmesi gereken puan. Claude olmayan koltuk hep genel sınırdadır. Claude koltuğunda incelendiği
+    günkü (oya yazılan `min_puan`; yoksa genel sınır), bugünkü ve daha önce uygulanmış (`taban`) sınırların en yükseği:
+    ayarı yükseltmek bekleyen klibi de düşürür, indirmek elenmiş klibi diriltmez."""
+    if not claude_modeli(oy.get('model') if isinstance(oy, dict) else None):
+        return genel
+    return min(genel, max(claude_esigi(ayar, genel), _claude_sinirla(oy.get('min_puan'), genel), taban))
+
+
+def koltuk_dogrula(oy, paket, genel, ayar, taban=0):
+    """Üretici (klip_buyuk_hat) ile yayın doğrulayıcısının (klip_kanit_oku) tek kuralı: her koltuk kanıtlı olmalı ve
+    KENDİ sınırını geçmelidir. Ortanca ayrıca aranmaz: sınırlar eşitken sonuç aynıdır, farklıyken ortanca zayıf bir
+    koltuğu gizleyebilirdi."""
+    return _neon_oy_dogrula(oy, paket, koltuk_esigi(oy, genel, ayar, taban))
+
+
+def sinir_metni(genel, claude=None) -> str:
+    """Geçme puanının Türkçe yazımı: `7` ya da `7, Claude için 5.5 (her hakem kendi sınırını geçmeli)`."""
+    if claude is None or claude == genel:
+        return str(genel) if genel is None else f'{genel:g}'
+    return ('' if genel is None else f'{genel:g}, ') + f'Claude için {claude:g} (her hakem kendi sınırını geçmeli)'
 
 
 def sonuc_uret(oylar, paket, esik=None):

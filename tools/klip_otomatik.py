@@ -150,7 +150,10 @@ def kalite_ozeti() -> str:
         k = sy.klip_ayari(ayar)
         if bm.komixi_etkin_mi(ayar):
             import klip_gozetim
-            return (f"{KOLTUK[klip_gozetim.degerlendiren(bm, bm.veri_dizini())[0]]}; eşik ≥ {k['juri_min_puan']:g}; "
+            import klip_juri as kj
+            genel = kj.esik_oku(ayar.get("klip"))
+            return (f"{KOLTUK[klip_gozetim.degerlendiren(bm, bm.veri_dizini())[0]]}; "
+                    f"eşik ≥ {kj.sinir_metni(genel, kj.claude_esigi(ayar, genel))}; "
                     f"günlük en çok {k['gizli_gunluk_en_fazla']} gizli Shorts, degraded_no_audio yüklenmez.")
         return (f"son MP4'te yayıncı kamerası ve en az iki bağımsız aileden kanıtlı jüri zorunlu (medyan ≥ {k['juri_min_puan']:g}); "
                 f"günlük en çok {k['gizli_gunluk_en_fazla']} gizli Shorts, fazlası puan sırasıyla kuyruğa.")

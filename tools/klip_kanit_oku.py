@@ -9,7 +9,6 @@ import hashlib
 import json
 import math
 import re
-import statistics
 from collections import namedtuple
 
 Karar = namedtuple("Karar", "gecerli neden")
@@ -236,7 +235,6 @@ def _degerlendir(oge, ayar, simdi) -> str:
         if isinstance(kanit, dict) and _hex(kanit.get("sha256")) and _hex(kanit.get("ebeveyn_sha256")):
             if ebeveynler.setdefault(kanit["sha256"], kanit["ebeveyn_sha256"]) != kanit["ebeveyn_sha256"]:
                 return "juri"  # aynı vekil için iki ayrı ebeveyn: karışık kanıt
-    puanlar = []
     for ad, aile in KOLTUKLAR.items():
         oy, t = koltuklar[ad], teslimler[ad]
         if not isinstance(oy, dict) or oy.get("tamam") is not True:
@@ -246,17 +244,14 @@ def _degerlendir(oge, ayar, simdi) -> str:
         if not (_hex(t.get("sha256")) and t.get("tur") and t.get("donusum") and _zincir_ulasir(t["sha256"], ebeveynler, kokler)):
             return "juri"
         try:
-            sonuc = kj._neon_oy_dogrula(oy, paket, esik)
+            sonuc = kj.koltuk_dogrula(oy, paket, esik, ayar)
         except (TypeError, ValueError):
             return "juri"
         if sonuc.get("kanitli") is not True or sonuc.get("onay") is not True:
             return "juri"
-        puanlar.append(float(oy["puan"]))
     claude = [m for m in (kj.claude_modeli(koltuklar[ad].get("model")) for ad in KOLTUKLAR) if m]
     if len(claude) != len(set(claude)):
         return "juri"  # aynı Claude modeli iki koltuğa oturamaz: ikinci görüş olmaz
-    if statistics.median(puanlar) < esik:
-        return "juri"
     # 7 — görünürlük
     if not (_sayi(gor.get("yuz_orani")) and gor["yuz_orani"] >= MIN_YUZ_ORANI
             and _sayi(gor.get("medyan_yuz_alani")) and gor["medyan_yuz_alani"] >= MIN_YUZ_ALANI and gor.get("onay") is True):

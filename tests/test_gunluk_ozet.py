@@ -157,17 +157,23 @@ def test_claude_durumu_ozette_yalniz_yedek_acikken_gorunur(tmp_path, monkeypatch
     monkeypatch.setattr(bm, "claude_devralabilir", lambda rol="", **kw: bc.ucretli_kapali(tmp_path) is None)
     monkeypatch.setattr(bc, "bugun", lambda vd, simdi=None: 12)
 
+    ayar["klip"] = {**ayar.get("klip", {}), "juri_min_puan": 6.5}
+
     def satir():
         ozet = go.ozet_hesapla(simdi=simdi, alarm_saat=18, veri_dizin=tmp_path, gonderilenler={}, klipler={"ogeler": {}},
                                videolar={}, icerik={}, ayarlar=ayar, yayin_dizin=tmp_path)
         return next((s for s in go.ozet_metni(ozet).splitlines() if "Claude" in s), None)
 
-    assert satir() == "Komixi'yi şu an Claude değerlendiriyor (bugün 12/40 istek; Neon'un bekleme sonu: 27.12 23:00)"
+    ilk = "Komixi'yi şu an Claude değerlendiriyor (bugün 12/40 istek; Neon'un bekleme sonu: 27.12 23:00). Geçme puanı 6.5"
+    assert satir() == ilk
+    ayar["buyuk_model"]["claude_min_puan"] = 5.5
+    assert satir() == ilk + ", Claude için 5.5 (her hakem kendi sınırını geçmeli)"
+    ayar["buyuk_model"]["claude_min_puan"] = None
     bc.ucretli_kapat(tmp_path, "test", simdi.timestamp())
     assert satir() == ("Komixi değerlendirmesi bekliyor, Claude da kullanılamıyor (bugün 12/40 istek; Neon'un bekleme sonu: "
-                       "27.12 23:00). Ücretli ek kullanım yüzünden kapalı; açmak: py tools/bm_claude.py ucretli-ac")
+                       "27.12 23:00). Geçme puanı 6.5. Ücretli ek kullanım yüzünden kapalı; açmak: py tools/bm_claude.py ucretli-ac")
     monkeypatch.setattr(bm, "saglayici_soguma_bitisi", lambda s, m, **kw: (None, None))
-    assert satir().startswith("Komixi'yi Neon değerlendiriyor (Claude bugün 12/40 istek)")
+    assert satir().startswith("Komixi'yi Neon değerlendiriyor (Claude bugün 12/40 istek). Geçme puanı 6.5. Claude ücretli")
     ayar["buyuk_model"]["claude_yedek"] = False
     assert satir() is None
 

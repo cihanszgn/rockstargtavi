@@ -359,10 +359,12 @@ def ozet_hesapla(
         if b_ayar.get("claude_yedek") is True:
             import bm_claude
             import klip_gozetim
-            an = now_ist.timestamp()
+            import klip_juri
+            an, genel = now_ist.timestamp(), klip_juri.esik_oku(ayar.get("klip"))
             kim, bitis = klip_gozetim.degerlendiren(bm, vd, an)
             sonuc["claude"] = {"kim": kim, "bugun": bm_claude.bugun(vd, an), "tavan": bm_claude.gunluk_tavan(b_ayar),
                                "neon_bitis": klip_gozetim._saat(bitis) if bitis else None,
+                               "sinir": klip_juri.sinir_metni(genel, klip_juri.claude_esigi(ayar, genel)),
                                "ucretli_kapali": bm_claude.ucretli_kapali(vd) is not None}
     videosu_bekleyen = _videosu_bekleyen(haberler, vid_m.get("videolar"), ayar, kok, now_ist)
     if videosu_bekleyen:
@@ -410,6 +412,7 @@ def _claude_satiri(c: dict[str, Any]) -> str:
     s = {"neon": f"Komixi'yi Neon değerlendiriyor (Claude {istek})",
          "claude": f"Komixi'yi şu an Claude değerlendiriyor {parantez}",
          "yok": f"Komixi değerlendirmesi bekliyor, Claude da kullanılamıyor {parantez}"}[c["kim"]]
+    s += f". Geçme puanı {c['sinir']}"
     if c["ucretli_kapali"]:
         s += (". Ücretli ek kullanım yüzünden kapalı; açmak: " if c["kim"] == "yok" else
               ". Claude ücretli ek kullanım yüzünden kapalı; açmak: ") + "py tools/bm_claude.py ucretli-ac"

@@ -71,6 +71,7 @@ class _Kos:
     kuru: bool
     ham: str | None = None          # inceleme ham R'den kabul edildiyse R'nin özeti (M9)
     ham_medya: bool = False         # the reviewed file is the uncut raw cut R (no silence edit applied to it)
+    kayit: dict | None = None       # the clip's manifest record: a refusal written there keeps its Claude mark
 
     @property
     def saat_paketi(self) -> dict:
@@ -262,11 +263,27 @@ def _inceleme(k: _Kos, g) -> bs.Sonuc:
     inc = klip_oyun._inceleme_paketi_kur(r["veri"], vod, paket, k.o.get("ayar"), model_adi=r["model"], sure_sn=k.sure,
                                          cagri_sure_sn=float(r.get("sure_sn") or 0.0), onbellek=False,
                                          ses_dinlenmedi=r.get("saglayici") == "claude")
+    inc["juri_oyu"].update(_claude_muhru(k, r["model"]))
     return bs.Sonuc.tamam((inc, v, [k.A.sha256, v.sha256]))
 
 
+def _claude_muhru(k: _Kos, model) -> dict:
+    return kj.claude_muhru(model, k.ort.b_ayar, k.esikler["juri_min_puan"])
+
+
+def _ret_tabani(kayit, koltuk: dict) -> float:
+    """The Claude mark under which this very vote was already refused (`red_yaz`); 0 when it was not. A new review gives
+    a new vote, so the old refusal does not bind it."""
+    red, kalite = ((kayit or {}).get(a) for a in ("otomatik_red", "kalite"))
+    if not (isinstance(red, dict) and isinstance(kalite, dict) and _sayi(red.get("claude_min_puan"))
+            and red.get("medya_sha256") == kalite.get("medya_sha256")):
+        return 0
+    eski = (kalite.get("juri") or {}).get("koltuklar") or {}
+    return red["claude_min_puan"] if ko._ozet(koltuk) in [ko._ozet(x) for x in eski.values()] else 0
+
+
 def _oy(k: _Kos, koltuk: dict) -> dict:
-    return kj._neon_oy_dogrula(koltuk, k.jp, k.esikler["juri_min_puan"])
+    return kj.koltuk_dogrula(koltuk, k.jp, k.esikler["juri_min_puan"], k.ort.b_ayar, _ret_tabani(k.kayit, koltuk))
 
 
 def _neon_koltugu(inc: dict) -> tuple[dict, kk.Kanit]:
@@ -320,6 +337,8 @@ def _kopru(k: _Kos, g) -> bs.Sonuc:
                 medya=[v], sema=kj.ASTRA_IKINCI_GORUS_SEMA, tercih="neon")
     koltuk = {**_ikinci_koltuk_saatle(r["veri"], k.saat_paketi), "model": r["model"], "tamam": True, "kopru": True,
               "tohum": tohum, "teslim": v.kayit(), **({"ses_dinlenmedi": True} if r.get("saglayici") == "claude" else {})}
+    koltuk.pop("min_puan", None)                        # the pass mark comes from the settings, never from the answer
+    koltuk.update(_claude_muhru(k, r["model"]))
     return bs.Sonuc.tamam((koltuk, v, [k.A.sha256, v.sha256]))
 
 
@@ -445,9 +464,9 @@ def _ham_inceleme(k: _Kos) -> dict | None:
     return eski if kk.gecerli(kayit, "inceleme", types.SimpleNamespace(sha256=r), girdi) else None
 
 
-def _hat_a(o, a, jp, esik, ort: Ortam, kuru: bool) -> bs.Sonuc:
+def _hat_a(o, a, jp, esik, ort: Ortam, kuru: bool, kayit=None) -> bs.Sonuc:
     esikler = _esikler(esik)
-    k = _Kos(o, a, ort, esikler, jp, _depo_oku(ort, o["id"]), kuru)
+    k = _Kos(o, a, ort, esikler, jp, _depo_oku(ort, o["id"]), kuru, kayit=kayit)
     asamalar = []
 
     def kos(ad, uret, saglayicilar=()):
@@ -494,7 +513,7 @@ def _hat_a(o, a, jp, esik, ort: Ortam, kuru: bool) -> bs.Sonuc:
     a_oy = _oy(k, astra)
     puan = statistics.median((float(neon["puan"]), float(astra["puan"]))) if a_oy["kanitli"] else 0
     juri.update(koltuklar={"neon": neon, "astra": astra}, puan=puan)
-    if a_oy["kanitli"] and a_oy["onay"] and puan >= float(esik):
+    if a_oy["kanitli"] and a_oy["onay"]:                # each seat at its own mark; `puan` (median) is only recorded
         juri.update(onay=True, neden="kanitli_juri_kopru" if kopru else "kanitli_juri")
         return bs.Sonuc.tamam(_kalite(k, asamalar, gor, juri, juri["neden"], puan))
     juri["neden"] = ("kopru_ikinci_gecis_onaylamadi" if kopru else
@@ -524,7 +543,7 @@ def _u(sinif, neden=None, kalite=None) -> Uygunluk:
 
 
 def _esik(ort: Ortam) -> float:
-    """Büyük modun tek eşiği: işlenmiş ayardaki `klip.juri_min_puan`."""
+    """Büyük modun genel eşiği: işlenmiş ayardaki `klip.juri_min_puan` (Claude koltuğununki: `kj.koltuk_esigi`)."""
     return kj.esik_oku((ort.b_ayar or {}).get("klip"))
 
 
@@ -714,9 +733,9 @@ def _alt(o, kayit: dict, ort: Ortam) -> tuple[Uygunluk, str | None]:
         t = [x for x in tik if x["medya"] == bs.MEDYA_YOK]      # dosyasız denemeler tavanda: artık sahibin işi
         return (_tikandi(t[0]) if t else _u("MEDYA_YOK")), None
     a = s.deger
-    s = _hat_a(o, a, jp, _esik(ort), ort, True)
+    s = _hat_a(o, a, jp, _esik(ort), ort, True, kayit)
     if s.durum is bs.Durum.KALICI:
-        return (_u("SESSIZ") if s.neden == "sessiz" else _u("REDDEDILDI", s.neden)), a.sha256
+        return (_u("SESSIZ") if s.neden == "sessiz" else _u("REDDEDILDI", s.neden, s.kanit["kalite"])), a.sha256
     if s.durum is bs.Durum.TAMAM:
         return _u("HAZIR" if _onay_gecerli(kayit, s.deger, ort) else "ONAY_GEREK", None, s.deger), a.sha256
     t = [x for x in tik if x["medya"] == a.sha256]
@@ -975,6 +994,8 @@ def red_yaz(o, kalite, *, otomatik=False, ort: Ortam | None = None, manifest=Non
         return False
     import klip_sosyal as ks
     kanit = s.kanit
+    sinir = max([kj.koltuk_esigi(oy, _esik(ort), ort.b_ayar) for oy in _koltuklar(kanit["kalite"]) if "min_puan" in oy],
+                default=None)
 
     def fn(e):
         e = e if isinstance(e, dict) else {"tur": "klip", "paket": o.get("goreli")}
@@ -982,12 +1003,32 @@ def red_yaz(o, kalite, *, otomatik=False, ort: Ortam | None = None, manifest=Non
             return None, False
         e.update(kalite=kanit["kalite"], otomatik_red={
             "zaman": ks.simdi_iso(), "neden": s.neden, "medya_sha256": kanit["medya_sha256"],
-            "asama": kanit["asama"], "anahtar": kanit["anahtar"]})
+            "asama": kanit["asama"], "anahtar": kanit["anahtar"], **({} if sinir is None else {"claude_min_puan": sinir})})
         if otomatik:
             e["otomatik"] = True
         e.pop("onay", None)
         return e, True
     return _manifest_yaz(ort, o["id"], fn, manifest)
+
+
+def _koltuklar(kalite) -> list:
+    juri = kalite.get("juri") if isinstance(kalite, dict) else None
+    koltuklar = juri.get("koltuklar") if isinstance(juri, dict) else None
+    return [oy for oy in koltuklar.values() if isinstance(oy, dict)] if isinstance(koltuklar, dict) else []
+
+
+def _yukselen_sinir_reddi(o, kayit, u: Uygunluk, ort: Ortam, manifest) -> None:
+    """A raised `claude_min_puan` refuses a clip that passed under the old one. The refusal is written down here, so
+    lowering the setting again does not bring the clip back. A clip already on YouTube is left alone."""
+    kayit = kayit if isinstance(kayit, dict) else {}
+    kalite = u.kalite if u.sinif == "REDDEDILDI" else kayit.get("kalite") if u.sinif == "YAYINDA" and not kayit.get("youtube") else None
+    genel = _esik(ort)
+    if any(_sayi(oy.get("min_puan")) and _sayi(oy.get("puan"))
+           and max(oy["min_puan"], _ret_tabani(kayit, oy)) <= oy["puan"] < kj.koltuk_esigi(oy, genel, ort.b_ayar)
+           for oy in _koltuklar(kalite)):
+        s = hat(o, genel, ort, kuru=True)
+        if s.durum is bs.Durum.KALICI:
+            red_yaz(o, s.kanit["kalite"], ort=ort, manifest=manifest)
 
 
 def _tur(ort: Ortam, clip: str) -> int:
@@ -1034,7 +1075,9 @@ def aday(o, kayit, *, yeniden=False, manifest=None, ort: Ortam | None = None) ->
     """E1 kapısı: seçici ve onarım/yedek döngüleri önce sınıfı sorar. Yalnız sıradaki klip modele gider; seçici
     onay bekleyen klibi de alır (karar saklıdır, model çağrılmaz). `yeniden`: var olan klibi yeniden inceleyen döngü.
     Eski kararı olan ya da yeniden incelenen klip `backfill` payına işaretlenir (satır 10)."""
+    ort = ort or ortam()
     u = uygunluk(o, kayit, manifest=manifest, ort=ort)
+    _yukselen_sinir_reddi(o, kayit, u, ort, manifest)
     o["_sinif"] = u.sinif
     o.pop("_oncelik", None)
     if u.sinif == "DEGERLENDIR":
