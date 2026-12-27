@@ -3796,9 +3796,12 @@ def main(argv=None) -> int:
     genel = None
     kayit = False
     try:
-        if a.komut != 'tara' and not klip_kilit.alt_surec(klip_kilit.sahip_bilgisi(dizin) or {}):
+        izinli = (klip_kilit.alt_surec(klip_kilit.sahip_bilgisi(dizin) or {})
+                  or (a.komut == 'canli' and klip_kilit.canli_yetkisi(dizin)))
+        if a.komut != 'tara' and not izinli:
             genel = klip_kilit.Kilit(dizin, 'elle klip üretimi',
-                                     devreder=a.komut in ('otomatik', 'canli', 'kes', 'analiz'))
+                                     devreder=a.komut in ('otomatik', 'canli', 'kes', 'analiz'),
+                                     canliya_yol=a.komut != 'canli')
             genel.al()
             with klip_kilit.kisa_kilit(dizin / klip_kilit.DEVIR_ADI, 5):
                 klip_kilit.agac_kaydet(dizin, klip_kilit.ISCI, genel.nesil)

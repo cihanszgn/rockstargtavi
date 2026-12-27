@@ -37,6 +37,7 @@ class CanliTur(unittest.TestCase):
         self.buyuk = mock.patch.object(kc.ks, "_buyuk_mod", return_value=True).start()
         mock.patch.object(kc.klip_yayin, "gonderilenler_oku", return_value={}).start()
         self.yukle = mock.patch.object(kc.klip_yayin, "ana", return_value=0).start()
+        mock.patch.object(kc, "BEKLEME_SN", 0).start()
 
     def vod(self, y, *a, **k):
         if y["ad"] in getattr(self, "bozuk", ()):

@@ -1,13 +1,16 @@
 """Canlı klip turu (zamanlanmış görev `Komixi Canli Klip`: yarım saatte bir). O an Kick'te CANLI olan her etkin yayıncı için
 `yayin_klip.py canli` çalıştırır; canlı turun kaçırdığını biten yayından 3 saatlik tur (`klip_otomatik.py`) alır.
 
-Canlı yayın yoksa kilit almadan çıkar. Klip kilidi doluysa (3 saatlik tur, panel kesiti) beklemez, bu turu atlar; sonraki
-turda sohbet kaldığı yerden sürer. Kilit yayıncı başına alınır ve en çok AZAMI_SN tutulur: 3 saatlik tur kilidi
-BEKLEME_SN (30 dk) bekliyor, canlı tur onu hiçbir zaman atlatmamalı. Klip çıktıysa (büyük modda) tur sonunda, kilit
-bırakıldıktan sonra 3 saatlik turla aynı gizli yükleme adımı çalışır; herkese açık paylaşım yapmaz.
+Canlı yayın yoksa kilit almadan çıkar. Canlı önce gelir (Cio, 2026-12-27): 3 saatlik tur sürüyorsa ondan sıra istenir, tur
+bir sonraki güvenli noktasında (döküm parçası, klip kesimi arası) durur, canlı yayıncı bitince kaldığı yerden sürer
+(klip_kilit.CanliIstegi / DevirNoktasi). Panel kesiti ikisinden de öncedir. En çok BEKLEME_SN beklenir; olmazsa bu tur atlanır
+ve sohbet sonraki turda kaldığı yerden sürer. Kilit ya da izin yayıncı başına alınır ve en çok AZAMI_SN tutulur. Klip çıktıysa
+(büyük modda) tur sonunda 3 saatlik turla aynı gizli yükleme adımı çalışır; o sırada 3 saatlik tur sürüyorsa yüklemeyi o yapar.
+Herkese açık paylaşım yapmaz.
 Log: aynı klasörde ayrı dosya, gunluk\\canli-YYYY-MM-DD.log (iki süreç aynı dosyaya yazmasın)."""
 from __future__ import annotations
 
+import contextlib
 import json
 import pathlib
 import sys
@@ -24,6 +27,8 @@ import uyanik_tut  # noqa: E402
 import yayin_klip as yk  # noqa: E402
 
 SIRA_ADI = "klip-canli-sira.json"
+BEKLEME_SN = 30 * 60         # süren iş bu sürede yol vermezse (tek uzun kesim, panel kesiti) tur atlanır
+YOKLAMA_SN = 2.0             # verilen izin klip_kilit.DEVIR_BASLA_SN (10 sn) içinde kullanılmalı
 AZAMI_SN = 20 * 60           # bir yayıncının kilidi tutabileceği en uzun süre
 EN_COK_KLIP = "2"            # yayıncı başına, tur başına
 SOHBET_BUTCESI_SN = "480"    # ölçüm (2026-12): 1 dk indirme ≈ 7,5 dk sohbet; yarım saatlik aralığı iki kat hızla kapatır
@@ -59,6 +64,35 @@ def yayinci_turu(ad: str, log: ko.Gunluk) -> tuple[int, bool]:
         hata = hata or s.get("durum") == "hata"
         log.yaz(satir)
     return yeni, hata
+
+
+@contextlib.contextmanager
+def sirayi_al(log: ko.Gunluk):
+    """Genel kilit boşsa alınır; süren 3 saatlik tur varsa güvenli noktasında durması istenir. Süre dolarsa KilitDolu."""
+    kilit = kk.Kilit(ko.CALISMA, "canlı klip turu", devreder=True, canliya_yol=False)
+    istek = kk.CanliIstegi(ko.CALISMA, "canlı klip turu")
+    bitis, bildirildi = time.monotonic() + BEKLEME_SN, False
+    try:
+        while True:
+            try:
+                kilit.al()
+                break
+            except kk.KilitDolu as e:
+                if istek.iste() and istek.izin():
+                    log.yaz(f"Süren iş ({e.sahip}) canlı tur için durdu")
+                    break
+                if time.monotonic() >= bitis:
+                    raise
+                if not bildirildi:
+                    log.yaz(f"Başka iş çalışıyor ({e.sahip}); canlı tur için sıra istendi")
+                    bildirildi = True
+            time.sleep(YOKLAMA_SN)
+        yield
+    finally:
+        try:
+            istek.birak()
+        finally:
+            kilit.birak()
 
 
 def _nobet(log: ko.Gunluk) -> None:
@@ -110,7 +144,7 @@ def main() -> int:
                 kk.oncelige_yol_ver(ko.CALISMA)      # panelde bekleyen kesit önce
                 yeni = 0
                 try:
-                    with kk.Kilit(ko.CALISMA, "canlı klip turu", devreder=True):
+                    with sirayi_al(log):
                         yeni, hata = yayinci_turu(ad, log)
                 except kk.KilitDolu as e:
                     log.yaz(f"Canlı tur atlandı: başka iş çalışıyor ({e.sahip}); sonraki turda sürer")

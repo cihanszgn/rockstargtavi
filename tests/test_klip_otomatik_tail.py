@@ -101,6 +101,24 @@ def test_upload_runs_after_each_producing_publisher_with_the_queue_released(tail
     assert log().splitlines()[-1].endswith("4 yeni klip, 3 gizli yüklendi")
 
 
+def test_live_clips_made_inside_the_round_are_uploaded_without_waiting_for_its_end(tail, monkeypatch):
+    """The live round cannot upload while this round owns the queue (item 4), so this round does it."""
+    run, log, events = tail
+    monkeypatch.setattr(ko, "yayincilar", lambda: ["A", "B", "C"])
+
+    def publisher(ad, daily):
+        events.append(ad)
+        if ad == "A":
+            clip = ko.CALISMA / "cikti" / "x-20261227-1" / "canli-01.mp4"
+            clip.parent.mkdir(parents=True)
+            clip.write_bytes(b"live")
+        return 0
+
+    monkeypatch.setattr(ko, "yayinci_calistir", publisher)
+    run(lambda: 0)
+    assert events == ["awake+", "queue+", "A", "queue-", "upload-mid", "queue+", "B", "C", "queue-", "upload", "awake-"]
+
+
 def test_failed_mid_round_upload_counts_and_the_final_step_still_runs(tail, monkeypatch):
     import klip_gozetim
     run, log, events = tail

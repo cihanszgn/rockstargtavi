@@ -21,6 +21,7 @@ else:
     import klip_agac
 import time
 import uuid
+from typing import NamedTuple
 
 KILIT_ADI = "klip-cikar.kilit"
 PAKET_KILIT_ADI = ".paket.kilit"   # paket klasöründe (cikti/<paket>/): o klasöre yazan tek iş
@@ -41,6 +42,20 @@ ONCELIK_TAZE_SN = 60      # bu kadar tazelenmeyen istek bayat (ajan askıda/çö
 DEVIR_BASLA_SN = 10       # izin bu sürede kullanılmazsa geri alınır
 DEVIR_AZAMI_SN = 7200     # askıda kalan kesit günlük turu en çok bu kadar durdurur
 DEVIR_SAHIBI_ENV = "KLIP_DEVIR_SAHIBI"   # günlük betik alt sürecine: kilidin tek kullanımlık nesli
+
+
+class Kanal(NamedTuple):
+    """Süren turdan sıra isteyen işin dosyaları. Kurallar aynı; hepsi aynı kısa kilitle (DEVIR_ADI) korunur."""
+    istek: str
+    devir: str
+    butce: str
+    agac: str
+
+
+# Önce panel kesiti, sonra canlı tur (Cio, 2026-12-27: canlı önce; biten yayın turu canlı turu bekletmez).
+KESIT_KANALI = Kanal(ONCELIK_ADI, DEVIR_ADI, "klip-cikar.butce-v2", "klip-kesit.agac")
+CANLI_KANALI = Kanal("klip-cikar.oncelik-canli", "klip-cikar.devir-canli", "klip-cikar.butce-canli", "klip-canli.agac")
+CANLI_DEVIR = 1           # kilide yazılır: bu sahip canlı tura da yol verir (canlı turun kendisi yazmaz)
 
 
 class KilitDolu(Exception):
@@ -158,12 +173,13 @@ class Kilit:
     """`with Kilit(dizin, "panel") as k:` ya da `k.al()` / `k.birak()`. Dolu ise KilitDolu."""
 
     def __init__(self, dizin: pathlib.Path, sahip: str, bayat_sn: float = BAYAT_SN, ad: str = KILIT_ADI,
-                 devreder: bool = False, tur=None):
+                 devreder: bool = False, tur=None, canliya_yol: bool = True):
         self.dizin = pathlib.Path(dizin)
         self.yol = self.dizin / ad
         self.sahip = sahip
         self.bayat_sn = bayat_sn
         self.devreder = devreder
+        self.canliya_yol = canliya_yol
         self.tur = tur or uuid.uuid4().hex
         self.elde = False
         self.nesil = None
@@ -236,6 +252,8 @@ class Kilit:
         if self.devreder:
             # Eski ajan "devir >= 1" kabul eder. O alanı asla ilan etme.
             v.update(kesit_protokol=DEVIR, tur=self.tur)
+            if self.canliya_yol:
+                v["canli_protokol"] = CANLI_DEVIR
         return v
 
     def _yerine_yaz(self) -> bool:
@@ -377,7 +395,26 @@ def devir_destekli(bilgi: dict | None) -> bool:
         return False
 
 
+def canliya_destekli(bilgi: dict | None) -> bool:
+    return devir_destekli(bilgi) and bilgi.get("canli_protokol") == CANLI_DEVIR
+
+
+def canli_yetkisi(dizin: pathlib.Path) -> str | None:
+    """Bu süreç, durup yol veren bir turun izniyle çalışan canlı tur (ya da onun işçisi) mi? -> iznin kimliği"""
+    try:
+        v = _oku_saglam(pathlib.Path(dizin) / CANLI_KANALI.devir)
+        pid = v.get("calisan")
+        if v and not v.get("bitti") and _ayni(pid, v.get("calisan_dogum")) and (
+                pid == os.getpid() or (pid == os.getppid() and os.environ.get(DEVIR_SAHIBI_ENV) == v["kimlik"])):
+            return v["kimlik"]
+    except (OSError, ValueError, KeyError):
+        pass
+    return None
+
+
 def devir_yetkisi(dizin: pathlib.Path) -> bool:
+    if canli_yetkisi(dizin):          # turun yerine çalışan canlı tur da kendi güvenli noktasında kesite yol verir
+        return True
     bilgi = sahip_bilgisi(dizin)
     return devir_destekli(bilgi) and (
         bilgi["pid"] == os.getpid() or
@@ -418,7 +455,8 @@ def _oku_saglam(yol: pathlib.Path) -> dict:
 
 
 ISCI = "klip-isci.agac"
-KESIT = "klip-kesit.agac"
+KESIT = KESIT_KANALI.agac
+CANLI = CANLI_KANALI.agac
 
 
 def _agac_dolu(dizin, ad):
@@ -465,24 +503,27 @@ def alt_surec(bilgi):
 
 
 def isci_baslat(dizin, komut, *, env, **kwargs):
-    info = sahip_bilgisi(dizin)
-    if not info or info.get("pid") != os.getpid() or not info.get("nesil"):
-        raise KilitDolu("genel kilit alınmadı")
+    info = sahip_bilgisi(dizin) or {}
+    nesil, agac = info.get("nesil"), ISCI
+    if info.get("pid") != os.getpid() or not nesil:
+        nesil, agac = canli_yetkisi(dizin), CANLI
+        if not nesil:
+            raise KilitDolu("genel kilit alınmadı")
     if not shutil.which(komut[0]):
         raise FileNotFoundError(komut[0])
     p = subprocess.Popen([sys.executable, "-B", str(pathlib.Path(klip_agac.__file__).resolve()),
                           str(dizin.resolve()), *komut],
-                         env={**env, DEVIR_SAHIBI_ENV: info["nesil"],
+                         env={**env, DEVIR_SAHIBI_ENV: nesil,
                               'KLIP_AGAC_BASLATAN_PID': str(os.getpid()),
                               'KLIP_AGAC_BASLATAN_DOGUM': dogum(os.getpid())}, **kwargs)
-    p.klip_sahibi = (dizin, info["nesil"])
+    p.klip_sahibi, p.klip_agaci = (dizin, nesil), agac
     return p
 
 
 def isci_durdur(p):
     d, nesil = p.klip_sahibi
     try:
-        if p.poll() is None and not agac_durdur(d, p.pid, nesil):
+        if p.poll() is None and not agac_durdur(d, p.pid, nesil, ad=p.klip_agaci):
             p.kill()  # kayıt öncesi: işçi henüz iş başlatamaz
     except (KilitDolu, OSError, ValueError):
         if p.poll() is None:
@@ -491,7 +532,7 @@ def isci_durdur(p):
     son = time.monotonic() + 3
     while True:
         with kisa_kilit(d / DEVIR_ADI, 1):
-            if not _agac_dolu(d, ISCI):
+            if not _agac_dolu(d, p.klip_agaci):
                 return
         if time.monotonic() >= son:
             raise KilitDolu("işçi süreçleri kapanıyor")
@@ -500,9 +541,9 @@ def isci_durdur(p):
 
 def _bos_olmali(dizin):
     # Kabul ve geri alma ile aynı kısa kilit altında. Eski kuşağın izni de atlanmaz.
-    if _agac_dolu(dizin, KESIT) or _agac_dolu(dizin, ISCI):
+    if any(_agac_dolu(dizin, ad) for ad in (KESIT, CANLI, ISCI)):
         raise KilitDolu("başka bir klip işi")
-    for ad in (DEVIR_ADI, "klip-cikar.devir"):
+    for ad in (DEVIR_ADI, CANLI_KANALI.devir, "klip-cikar.devir"):
         yol = dizin / ad
         v = _oku_saglam(yol)
         if not v:
@@ -520,7 +561,7 @@ def _bos_olmali(dizin):
         yol.unlink(missing_ok=True)
 
 
-BUTCE = "klip-cikar.butce-v2"
+BUTCE = KESIT_KANALI.butce
 SIRA = "klip-cikar.sira-v2"
 
 
@@ -559,8 +600,13 @@ class DevirErtelendi(SystemExit):
     """Normal model/indirme hata yakalayıcıları GPU işini yeniden başlatmasın."""
 
 
-def _butce(d, info):
-    v = _oku_saglam(d / BUTCE)
+def _tur_siniri(kanal):
+    """Bir turdan alınabilecek toplam süre. Canlı tur önce gelir: toplamı sınırsız (her seferi ve arası sınırlı)."""
+    return DEVIR_AZAMI_SN if kanal is KESIT_KANALI else float("inf")
+
+
+def _butce(d, info, kanal=KESIT_KANALI):
+    v = _oku_saglam(d / kanal.butce)
     if v.get("tur") != info["tur"]:
         return dict(tur=info["tur"], toplam=0., borc=0, kredi=0., nesil=info["nesil"])
     if v["nesil"] != info["nesil"]:
@@ -568,19 +614,34 @@ def _butce(d, info):
     return v
 
 
+def _gecen(d, izin):
+    """İznin süresi. Canlı turun içinde kesite verilen süre kesitin hesabındadır, iki kez sayılmaz."""
+    sure = time.monotonic() - izin["basladi"]
+    if "kesit_kredi" in izin:
+        sure -= _kanal_kredisi(d, izin["nesil"], KESIT_KANALI) - izin["kesit_kredi"]
+    return max(0., sure)
+
+
+def _kanal_kredisi(d, nesil, kanal):
+    b = _oku_saglam(d / kanal.butce)
+    if b.get("nesil") != nesil:
+        return 0.
+    izin = _oku_saglam(d / kanal.devir)
+    ek, sinir = 0., _tur_siniri(kanal)
+    if (izin.get("nesil") == nesil and "calisan" in izin
+            and _ayni(izin["calisan"], izin.get("calisan_dogum"))
+            and _ayni(izin["veren"], izin.get("veren_dogum"))):
+        ek = _gecen(d, izin)
+    return min(sinir, b["kredi"] + min(ek, sinir - b["toplam"]))
+
+
 def devir_kredisi(d, nesil):
     """Sadece bu işçinin doğrulanmış devir süresi. Süre hesabında duvar saati kullanılmaz."""
     with kisa_kilit(d / DEVIR_ADI, .2):
-        b = _oku_saglam(d / BUTCE)
-        if b.get("nesil") != nesil:
-            return 0.
-        izin = _oku_saglam(d / DEVIR_ADI)
-        ek = 0.
-        if (izin.get("nesil") == nesil and "calisan" in izin
-                and _ayni(izin["calisan"], izin.get("calisan_dogum"))
-                and _ayni(izin["veren"], izin.get("veren_dogum"))):
-            ek = max(0., time.monotonic() - izin["basladi"])
-        return min(DEVIR_AZAMI_SN, b["kredi"] + min(ek, DEVIR_AZAMI_SN - b["toplam"]))
+        canli = _oku_saglam(d / CANLI_KANALI.devir)
+        if canli and canli.get("kimlik") == nesil:      # izinle çalışan canlı turun işçisi: içindeki kesitin süresi
+            return _kanal_kredisi(d, canli["nesil"], KESIT_KANALI)
+        return sum(_kanal_kredisi(d, nesil, kanal) for kanal in (KESIT_KANALI, CANLI_KANALI))
 
 
 def son_devir_kredisi(d, nesil, onceki, deneme=4):
@@ -594,18 +655,18 @@ def son_devir_kredisi(d, nesil, onceki, deneme=4):
     return onceki
 
 
-def _hesapla(d, izin):
+def _hesapla(d, izin, kanal):
     if "basladi" not in izin:
         return
-    b = _oku_saglam(d / BUTCE)
+    b = _oku_saglam(d / kanal.butce)
     if b.get("nesil") == izin.get("nesil") and b.get("son") != izin["kimlik"]:
-        sure = min(DEVIR_AZAMI_SN - b["toplam"], max(0., time.monotonic() - izin["basladi"]))
+        sure = min(_tur_siniri(kanal) - b["toplam"], _gecen(d, izin))
         b.update(kredi=b["kredi"] + sure, toplam=b["toplam"] + sure, son=izin["kimlik"])
-        _yaz_atomik(d / BUTCE, b)
+        _yaz_atomik(d / kanal.butce, b)
 
 
-def gecerli_istek(dizin):
-    yol = pathlib.Path(dizin) / ONCELIK_ADI
+def gecerli_istek(dizin, kanal=KESIT_KANALI):
+    yol = pathlib.Path(dizin) / kanal.istek
     try:
         v = _oku_saglam(yol)
         if (v.get("protokol") == DEVIR and type(v["protokol"]) is int and v.get("kimlik")
@@ -618,22 +679,26 @@ def gecerli_istek(dizin):
 
 
 class OncelikIstegi:
+    kanal = KESIT_KANALI
+    destekli = staticmethod(devir_destekli)
+
     def __init__(self, dizin, sahip):
         self.dizin = pathlib.Path(dizin)
         self.sahip = sahip
         self.kimlik = uuid.uuid4().hex
-        self.yol = self.dizin / DEVIR_ADI
-        self.istek = self.dizin / ONCELIK_ADI
+        self.kilit = self.dizin / DEVIR_ADI
+        self.yol = self.dizin / self.kanal.devir
+        self.istek = self.dizin / self.kanal.istek
 
     def iste(self):
-        with kisa_kilit(self.yol, 5):
-            v = gecerli_istek(self.dizin)
+        with kisa_kilit(self.kilit, 5):
+            v = gecerli_istek(self.dizin, self.kanal)
             if v and v["kimlik"] != self.kimlik:
                 return False
             info = sahip_bilgisi(self.dizin)
-            if info and not devir_destekli(info):
+            if info and not self.destekli(info):
                 return False
-            if info and _butce(self.dizin, info)["toplam"] >= DEVIR_AZAMI_SN:
+            if info and _butce(self.dizin, info, self.kanal)["toplam"] >= _tur_siniri(self.kanal):
                 return False
             _yaz_atomik(self.istek, dict(pid=os.getpid(), dogum=dogum(os.getpid()), protokol=DEVIR,
                                         nesil=(info or {}).get("nesil"), kimlik=self.kimlik,
@@ -641,7 +706,7 @@ class OncelikIstegi:
             return True
 
     def izin(self):
-        with kisa_kilit(self.yol, 5):
+        with kisa_kilit(self.kilit, 5):
             v = _oku_saglam(self.yol)
             if v.get("kimlik") != self.kimlik or "calisan" in v:
                 return False
@@ -649,44 +714,46 @@ class OncelikIstegi:
                 self.yol.unlink(missing_ok=True)
                 return False
             info = sahip_bilgisi(self.dizin)
-            req = gecerli_istek(self.dizin)
-            if (not devir_destekli(info) or not req or req["kimlik"] != self.kimlik
+            req = gecerli_istek(self.dizin, self.kanal)
+            if (not self.destekli(info) or not req or req["kimlik"] != self.kimlik
                     or req["pid"] != os.getpid() or v.get("protokol") != DEVIR
                     or type(v["protokol"]) is not int or v.get("nesil") != info["nesil"]
                     or req.get("nesil") != info["nesil"] or time.monotonic() >= v["son"]):
                 return False
             self._agac_beklet()
-            b = _butce(self.dizin, info)
+            b = _butce(self.dizin, info, self.kanal)
             b["borc"] = v["parca"]
-            _yaz_atomik(self.dizin / BUTCE, b)
+            _yaz_atomik(self.dizin / self.kanal.butce, b)
+            ek = {} if self.kanal is KESIT_KANALI else {
+                "kesit_kredi": _kanal_kredisi(self.dizin, info["nesil"], KESIT_KANALI)}
             _yaz_atomik(self.yol, dict(v, calisan=os.getpid(), calisan_dogum=dogum(os.getpid()),
-                                        basladi=time.monotonic()))
+                                        basladi=time.monotonic(), **ek))
             return True
 
     def dogrudan(self):
-        with kisa_kilit(self.yol, 5):
+        with kisa_kilit(self.kilit, 5):
             self._agac_beklet()
 
     def _agac_beklet(self):
-        if _agac_dolu(self.dizin, KESIT):
+        if _agac_dolu(self.dizin, self.kanal.agac):
             raise KilitDolu('önceki kesit kapanıyor')
-        _yaz_atomik(self.dizin / KESIT, dict(pid=os.getpid(), dogum=dogum(os.getpid()),
+        _yaz_atomik(self.dizin / self.kanal.agac, dict(pid=os.getpid(), dogum=dogum(os.getpid()),
                                             nesil=self.kimlik, bekliyor=True))
 
     def birak(self):
         for deneme in range(4):
             try:
-                with kisa_kilit(self.yol, 1):
+                with kisa_kilit(self.kilit, 1):
                     # Önce kalıcı bitiş: istek silinemese de canlı ajan çalışan kesit sayılmaz.
-                    agac = _oku_saglam(self.dizin / KESIT)
+                    agac = _oku_saglam(self.dizin / self.kanal.agac)
                     if agac.get("nesil") == self.kimlik:
-                        _yaz_atomik(self.dizin / KESIT, dict(agac, bitti=True))
+                        _yaz_atomik(self.dizin / self.kanal.agac, dict(agac, bitti=True))
                     v = _oku_saglam(self.yol)
                     if v.get("kimlik") == self.kimlik:
-                        _hesapla(self.dizin, v)
+                        _hesapla(self.dizin, v, self.kanal)
                         _yaz_atomik(self.yol, dict(v, bitti=True))
                     if agac.get("nesil") == self.kimlik:
-                        _agac_dolu(self.dizin, KESIT)
+                        _agac_dolu(self.dizin, self.kanal.agac)
                     if v.get("kimlik") == self.kimlik:
                         self.yol.unlink(missing_ok=True)
                     if _oku_saglam(self.istek).get("kimlik") == self.kimlik:
@@ -705,12 +772,19 @@ class OncelikIstegi:
         self.birak()
 
 
+class CanliIstegi(OncelikIstegi):
+    """Canlı turun isteği: ayrı dosya, panel kesitinin tek kişilik sırasını doldurmaz."""
+    kanal = CANLI_KANALI
+    destekli = staticmethod(canliya_destekli)
+
+
 class DevirNoktasi:
-    """Bir kabulden sonra en az bir gerçek iş birimi. Bütçe yayıncılar arasında turla taşınır."""
+    """Bir kabulden sonra en az bir gerçek iş birimi. Bütçe yayıncılar arasında turla taşınır.
+    Önce bekleyen kesite, sonra bekleyen canlı tura yol verilir; canlı tur da kendi noktalarında kesite yol verir."""
     def __init__(self, dizin, en_az_parca=1, basla_sn=DEVIR_BASLA_SN, azami_sn=DEVIR_AZAMI_SN,
                  aralik=1., gunluk=None, yetkili=None):
         self.dizin = pathlib.Path(dizin)
-        self.yol = self.dizin / DEVIR_ADI
+        self.kilit = self.dizin / DEVIR_ADI
         self.en_az_parca = max(1, en_az_parca)
         self.basla_sn, self.azami_sn, self.aralik = basla_sn, azami_sn, aralik
         self.gunluk = gunluk
@@ -723,15 +797,15 @@ class DevirNoktasi:
             except Exception:
                 pass
 
-    def _bekle(self, kimlik):
-        t0 = time.monotonic()
+    def _bekle(self, kimlik, kanal):
+        t0, yol = time.monotonic(), self.dizin / kanal.devir
         while True:
-            with kisa_kilit(self.yol, 5):
-                v = _oku_saglam(self.yol)
+            with kisa_kilit(self.kilit, 5):
+                v = _oku_saglam(yol)
                 simdi = time.monotonic()
                 if v and v.get("kimlik") != kimlik:
                     raise DevirErtelendi("devir kimliği değişti")
-                dolu = _agac_dolu(self.dizin, KESIT)
+                dolu = _agac_dolu(self.dizin, kanal.agac)
                 if v and "calisan" in v:
                     pid = v["calisan"]
                     if type(pid) is not int or pid <= 0:
@@ -739,20 +813,21 @@ class DevirNoktasi:
                     canli = (_ayni(pid, v["calisan_dogum"]) if v.get("calisan_dogum")
                              else dogum(pid) is not None)
                     if (not canli or v.get("bitti")) and not dolu:
-                        _hesapla(self.dizin, v)
-                        self.yol.unlink(missing_ok=True)
+                        _hesapla(self.dizin, v, kanal)
+                        yol.unlink(missing_ok=True)
                         v = {}
                 elif v:
-                    req = gecerli_istek(self.dizin)
+                    req = gecerli_istek(self.dizin, kanal)
                     if (not req or req["kimlik"] != kimlik or simdi >= v.get("son", 0)
                             or not _ayni(v.get("veren"), v.get("veren_dogum"))):
-                        self.yol.unlink(missing_ok=True)
+                        yol.unlink(missing_ok=True)
                         v = {}
                 if not v and not dolu:
                     return simdi - t0
                 if simdi - t0 >= self.azami_sn:
-                    self._yaz("kesit sürüyor; günlük iş ertelendi")
-                    raise DevirErtelendi("kesit sürüyor")
+                    is_adi = "kesit" if kanal is KESIT_KANALI else "canlı tur"
+                    self._yaz(f"{is_adi} sürüyor; günlük iş ertelendi")
+                    raise DevirErtelendi(f"{is_adi} sürüyor")
             time.sleep(self.aralik)
 
     def nokta(self, tamamlandi=False):
@@ -762,36 +837,43 @@ class DevirNoktasi:
             raise DevirErtelendi("devir güvenliği doğrulanamadı") from e
 
     def _nokta(self, tamamlandi):
-        d = self.dizin
-        if not self.yetkili() and not self.yol.exists():
+        kredi = self._kanal_noktasi(KESIT_KANALI, tamamlandi)
+        if canliya_destekli(sahip_bilgisi(self.dizin)) and self.yetkili() and not canli_yetkisi(self.dizin):
+            if canli := self._kanal_noktasi(CANLI_KANALI, tamamlandi):
+                kredi += canli + self._kanal_noktasi(KESIT_KANALI, False)   # canlı turun son adımında gelmiş kesit
+        return kredi
+
+    def _kanal_noktasi(self, kanal, tamamlandi):
+        d, yol = self.dizin, self.dizin / kanal.devir
+        if not self.yetkili() and not yol.exists():
             if os.environ.get(DEVIR_SAHIBI_ENV):
                 raise DevirErtelendi("başlatan süreç kayboldu; iş ertelendi")
             return 0.
-        with kisa_kilit(self.yol, 5):
-            v = _oku_saglam(self.yol)
+        with kisa_kilit(self.kilit, 5):
+            v = _oku_saglam(yol)
             if v:
                 kimlik = v["kimlik"]
-            elif _agac_dolu(d, KESIT):
+            elif _agac_dolu(d, kanal.agac):
                 raise DevirErtelendi("kesit süreçleri kapanıyor")
             else:
                 info = sahip_bilgisi(d)
                 if not self.yetkili() or not devir_destekli(info):
                     return 0.
-                b = _butce(d, info)
+                b = _butce(d, info, kanal)
                 if tamamlandi and b["borc"]:
                     b["borc"] -= 1
-                    _yaz_atomik(d / BUTCE, b)
-                req = gecerli_istek(d)
-                if (b["borc"] or b["toplam"] >= DEVIR_AZAMI_SN
+                    _yaz_atomik(d / kanal.butce, b)
+                req = gecerli_istek(d, kanal)
+                if (b["borc"] or b["toplam"] >= _tur_siniri(kanal)
                         or not req or req.get("nesil") != info["nesil"]):
                     return 0.
                 kimlik = req["kimlik"]
-                _yaz_atomik(d / BUTCE, b)
-                _yaz_atomik(self.yol, dict(veren=os.getpid(), veren_dogum=dogum(os.getpid()),
+                _yaz_atomik(d / kanal.butce, b)
+                _yaz_atomik(yol, dict(veren=os.getpid(), veren_dogum=dogum(os.getpid()),
                                            nesil=info["nesil"], kimlik=kimlik, protokol=DEVIR,
                                            parca=self.en_az_parca, son=time.monotonic()+self.basla_sn))
-        self._yaz("bekleyen kesit için güvenli noktada duruldu")
-        kredi = self._bekle(kimlik)
+        self._yaz(f"bekleyen {'kesit' if kanal is KESIT_KANALI else 'canlı tur'} için güvenli noktada duruldu")
+        kredi = self._bekle(kimlik, kanal)
         if not self.yetkili():
             raise DevirErtelendi("launcher authority lost after handoff")
         return kredi

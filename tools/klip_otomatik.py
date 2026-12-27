@@ -4,10 +4,11 @@ Tur çakışmaz: görev "IgnoreNew" (önceki tur sürüyorsa yenisi başlamaz) +
 döner (`klip-otomatik-sira.json`): yarıda kalan turdan sonra sıradaki tur kalan yayıncıdan başlar, baştakiler kayırılmaz.
 
 Etkin her yayıncı için `yayin_klip.py otomatik --yayinci <ad> --en-cok 2 --konusma` çalıştırır; işlenmiş yayınları o komut
-zaten atlar. Büyük modda tur sonunda otomatik-gizli çalışır. Kapalıyken klip üretimi onaylamaz, yüklemez, paylaşmaz, push yapmaz. Hat "panelde hazır"da DURUR (Faz C, 2026-12-15, Cio):
+zaten atlar. Büyük modda otomatik-gizli, klip çıkan her yayıncıdan sonra ve tur sonunda çalışır. Kapalıyken klip üretimi onaylamaz, yüklemez, paylaşmaz, push yapmaz. Hat "panelde hazır"da DURUR (Faz C, 2026-12-15, Cio):
 her yayıncıdan sonra ve tur sonunda Komixi kütüphanesi (`komixi_kutuphane.py`) yeniden yazılır; PC ajanı (`panel_ajan.py`)
 onu içerik paneline gönderir. YouTube'a yükleme YALNIZ panelden "Paylaş/Zamanla" komutuyla olur (komut kuyruğu ->
-sosyal.yml). Eski "otomatik gizli" adımı emekli: gizli/özel otomatik yükleme yapılmaz.
+sosyal.yml). Büyük mod dışında gizli/özel otomatik yükleme yapılmaz.
+Canlı tur (`klip_canli.py`) sıra isterse iş, döküm parçası ya da klip kesimi arasında durur ve sonra kaldığı yerden sürer.
 `--kuru`: üretim komutları çalıştırılmaz, yalnız sıra ve kütüphane özeti loga yazılır (yükleme çağrısı yok).
 Panelden başlatılan klip işiyle aynı anda çalışmaz (çalışma dizinindeki `klip-cikar.kilit`): kilit doluysa en çok
 BEKLEME_SN bekler, olmazsa bu tur atlanır ("0 yeni klip onay bekliyor"; sonraki turda tekrar denenir).
@@ -270,6 +271,15 @@ def panel_hazir_adimi(log: Gunluk, kuru: bool = False) -> dict | None:
         return None
 
 
+def canli_klip_var(sonra: float) -> bool:
+    """Bu tur sürerken araya giren canlı tur klip çıkardı mı? Kuyruk bu turda olduğundan yüklemesi de bu tura düşer."""
+    for p in (CALISMA / "cikti").glob("*/canli-*.mp4"):
+        with contextlib.suppress(OSError):
+            if p.stat().st_mtime > sonra:
+                return True
+    return False
+
+
 def bekleyerek_al(al, log: Gunluk) -> bool:
     """Kilit ya da sıra doluysa en çok BEKLEME_SN bekler. -> alındı mı"""
     bitis = time.monotonic() + BEKLEME_SN
@@ -354,6 +364,7 @@ def main(argv=None) -> int:
             adlar = en_yeni_once(adlar, log)
         log.yaz(f"Etkin yayıncı (bu tur sırası): {', '.join(adlar) or '(yok)'}")
         tur = uuid.uuid4().hex
+        yukleme_zamani = time.time()
         sira = uyku.enter_context(contextlib.ExitStack())
         if not kuru:
             sira.enter_context(kk.GunlukSirasi(CALISMA, tur))
@@ -382,11 +393,12 @@ def main(argv=None) -> int:
             finally:
                 kilit.birak()
                 sira_yaz(ad)
-            if n:
+            if n or canli_klip_var(yukleme_zamani):
                 panel_hazir_adimi(log, kuru)
                 if sirano < len(adlar) and ks._buyuk_mod(ks.buyuk_ayar() or {}):
                     # Klip turun sonunu beklemesin (tur saatler sürebilir). Seçici kendi kilidini alır: sıra o arada bırakılır.
                     sira.close()
+                    yukleme_zamani = time.time()
                     if gizli_yukle(log, sonuc, ara=True):
                         hatali += 1
                         gizli_hata += 1
