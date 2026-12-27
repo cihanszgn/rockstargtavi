@@ -1,5 +1,6 @@
 """Scheduled big-model tail: no network, uploads, or live working files."""
 import contextlib
+import json
 import pathlib
 import subprocess
 import sys
@@ -12,6 +13,8 @@ import klip_sosyal as ks
 import klip_yayin as ky
 import klip_kanit_oku as kko
 import buyuk_model as bm
+
+NEWEST_FIRST = ko.en_yeni_once                       # conftest replaces it in every test; the real one is used below
 
 
 @pytest.fixture
@@ -78,6 +81,29 @@ def test_seat_changes_are_told_at_the_start_after_each_publisher_and_at_the_end(
     monkeypatch.setattr(ko, "yayinci_calistir", lambda ad, daily: events.append(ad) or 0)
     run(lambda: 0)
     assert events == ["awake+", "seat", "queue+", "A", "seat", "B", "seat", "queue-", "upload", "seat", "awake-"]
+
+
+@pytest.mark.parametrize("big,order", [(True, ["C", "A", "B"]), (False, ["A", "B", "C"])])
+def test_big_model_round_starts_with_the_publisher_of_the_newest_stream(tail, monkeypatch, big, order):
+    """The daily scan allowance is small, so the round itself must ask for the newest stream before it starts."""
+    run, log, events = tail
+    monkeypatch.setattr(ko, "en_yeni_once", NEWEST_FIRST)
+    if not big:
+        monkeypatch.setattr(ks, "buyuk_ayar", lambda: {"buyuk_model": {"komixi_etkin": False}})
+    scans, produced = [], []
+
+    def command(cmd, **kw):
+        if cmd[-1] == "tara":
+            scans.append(cmd)
+            return subprocess.CompletedProcess(cmd, 0, json.dumps({"yeni": [{"yayinci": "C"}, {"yayinci": "A"}]}), "")
+        return subprocess.CompletedProcess(cmd, 0, "abc123\n", "")
+
+    monkeypatch.setattr(ko.subprocess, "run", command)
+    monkeypatch.setattr(ko, "yayincilar", lambda: ["A", "B", "C"])
+    monkeypatch.setattr(ko, "yayinci_calistir", lambda ad, daily: produced.append(ad) or 0)
+    assert run(lambda: 0) == 0
+    assert (produced, len(scans)) == (order, int(big))
+    assert f"(bu tur sırası): {', '.join(order)}" in log()
 
 
 def test_upload_runs_after_each_producing_publisher_with_the_queue_released(tail, monkeypatch):

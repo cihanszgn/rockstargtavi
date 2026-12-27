@@ -171,6 +171,30 @@ def test_waiting_panel_cut_goes_before_a_waiting_live_round(tmp_path):
     assert olay == ["kesit", "kesit:bitti", "canli", "canli:bitti"]
 
 
+def test_panel_cut_that_arrives_in_the_live_rounds_last_step_goes_before_the_finished_stream(tmp_path):
+    """The live round has no hand-over point left by then, so the finished-stream round looks once more before it goes on."""
+    olay, kesit = [], []
+
+    def canli_tur():
+        istek = kl.CanliIstegi(tmp_path, "canlı")
+        bekle(lambda: istek.iste() and istek.izin(), 20)
+        olay.append("canli")
+        kesit.append(_izin_al(kl.OncelikIstegi(tmp_path, "kesit"), olay, "kesit", .1))
+        bekle(lambda: kl.gecerli_istek(tmp_path))                    # asked while the live round still works
+        olay.append("canli:bitti")
+        istek.birak()
+
+    with kl.Kilit(tmp_path, "günlük otomatik", devreder=True):
+        t = threading.Thread(target=canli_tur, daemon=True)
+        t.start()
+        bekle(lambda: kl.gecerli_istek(tmp_path, kl.CANLI_KANALI))
+        kl.DevirNoktasi(tmp_path, aralik=.01).nokta()
+        assert olay == ["canli", "canli:bitti", "kesit", "kesit:bitti"]   # the finished stream goes on only after both
+        for x in (t, *kesit):
+            x.join(10)
+    assert protokol_kalintisi(tmp_path) == []
+
+
 def test_live_time_is_credited_once_and_leaves_the_panel_budget_alone(tmp_path, monkeypatch):
     monkeypatch.setattr(kl, "DEVIR_AZAMI_SN", .1)                  # panel cap; it must not cut the live credit
     olay = []

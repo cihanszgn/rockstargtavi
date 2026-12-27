@@ -304,6 +304,30 @@ def test_ucretli_isaret_hatali_yanitta_da_kapatir(v4, video, monkeypatch):
     assert bc.ucretli_kapali(v4.vd)
 
 
+@pytest.mark.parametrize('engel', ['kilit_mesgul', 'disk'])
+def test_ucretli_isareti_kilit_mesgulken_de_claudei_kapatir(v4, video, monkeypatch, engel):
+    """Para önce: kaydın kilidini başka süreç tutsa da ücretli kullanımdan sonra ikinci çağrı gitmez."""
+    import bm_depo
+    bc, cagri = _sinyalli(monkeypatch, v4.vd, UCRETLI)
+    yol, asil, denenen = v4.vd / bc.UCRETLI_AD, bm_depo.kilitli_guncelle, []
+
+    def guncelle(hedef, fn, **kw):
+        if hedef != yol:
+            return asil(hedef, fn, **kw)
+        denenen.append(1)
+        if engel == 'disk':
+            raise OSError('disk')
+        return asil(hedef, fn, bekle_sn=0)                                  # the real lock, without the ten-second wait
+    monkeypatch.setattr(bm_depo, 'kilitli_guncelle', guncelle)
+    with bm_depo.kilit(bm_depo.kilit_yolu(yol), bekle_sn=0):
+        assert _cagir(v4.vd, None, medya=[video])['saglayici'] == 'claude'
+        assert denenen and bc.ucretli_kapali(v4.vd)['kapali'] is True
+    _neon_dolu(v4.vd, _T0 + 60)
+    with pytest.raises(bm.BuyukModelEngelli) as e:
+        _cagir(v4.vd, None, medya=[video], simdi=_T0 + 60)
+    assert e.value.saglayicilar[f'claude/{OPUS}']['durum'] == 'ucretli_kapali' and len(cagri) == 1
+
+
 def test_ucretli_kaydi_okunamazsa_claude_kapali_sayilir(v4, video):
     import bm_claude as bc
     _neon_dolu(v4.vd)
