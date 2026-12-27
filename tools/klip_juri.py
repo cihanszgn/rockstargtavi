@@ -46,6 +46,10 @@ _BUYUK_ADLAR = {onek + ad: (ad, aile_adi)
                                                  (CLAUDE_BUYUK, 'claude', ('', 'claude/')))
                 for ad in adlar for onek in onekler}
 CLAUDE_TABAN = 5.0      # buyuk_model.claude_min_puan ne olursa olsun Claude koltuğu bunun altında onay veremez
+TEK_OY_MODELI = 'claude-opus-5-6'
+# İkinci koltuğun boş sayılabildiği sağlayıcı durumları (buyuk_model `saglayicilar`): kota ya da günlük hak. Zaman
+# aşımı, bozuk cevap, sunucu hatası ve yerel hata burada yoktur; o klip bekler.
+TEK_OY_NEDENLERI = ('kota_soguma', 'kota_hatasi', 'butce_doldu')
 AILELER = (
     ('gemini-4-neon', 'gemini'), ('gpt-6.3-astra', 'gpt'),
     ('nemotron', 'nemotron'), ('deepseek', 'deepseek'), ('kimi', 'kimi'), ('moonshot', 'kimi'),
@@ -244,11 +248,13 @@ def esik_oku(ayar=None):
     return v if math.isfinite(v) and 0 <= v <= 10 else VARSAYILAN_ESIK
 
 
+def _gecerli_puan(deger) -> bool:
+    return type(deger) in (int, float) and 0 <= deger <= 10
+
+
 def _claude_sinirla(deger, genel):
     """Claude'un geçme puanı en az CLAUDE_TABAN, en çok genel sınır; boş ya da bozuk değer genel sınırdır."""
-    if type(deger) not in (int, float) or not 0 <= deger <= 10:
-        return genel
-    return min(genel, max(CLAUDE_TABAN, float(deger)))
+    return min(genel, max(CLAUDE_TABAN, float(deger))) if _gecerli_puan(deger) else genel
 
 
 def claude_esigi(ayar, genel):
@@ -277,6 +283,28 @@ def koltuk_dogrula(oy, paket, genel, ayar, taban=0):
     KENDİ sınırını geçmelidir. Ortanca ayrıca aranmaz: sınırlar eşitken sonuç aynıdır, farklıyken ortanca zayıf bir
     koltuğu gizleyebilirdi."""
     return _neon_oy_dogrula(oy, paket, koltuk_esigi(oy, genel, ayar, taban))
+
+
+def tek_oy_acik(ayar) -> bool:
+    """`buyuk_model.claude_tek_oy` tam `true` ve `claude_min_puan` geçerli bir sayı mı; ikincisi yoksa ilkinin etkisi yok."""
+    b = ayar.get('buyuk_model') if isinstance(ayar, dict) else None
+    return isinstance(b, dict) and b.get('claude_tek_oy') is True and _gecerli_puan(b.get('claude_min_puan'))
+
+
+def bos_koltuk_nedeni(neden) -> bool:
+    """`{"astra": {"sağlayıcı/model": durum}, "neon": {...}}`: ikisi de denenmiş ve hepsi kota ya da hak yüzünden kapalı."""
+    return isinstance(neden, dict) and set(neden) == {'astra', 'neon'} and all(
+        isinstance(n, dict) and n and all(isinstance(d, str) and d in TEK_OY_NEDENLERI for d in n.values())
+        for n in neden.values())
+
+
+def tek_oy_gecerli(ilk, ikinci, ayar) -> bool:
+    """Üretici (klip_buyuk_hat) ile yayın doğrulayıcısının (klip_kanit_oku) tek kuralı: ikinci koltuk boşken Opus'un oyu
+    yeter mi. Boş koltukta oydan hiçbir iz olamaz; cevap vermiş hakem boş sayılmaz. İlk oyun kendisi (kanıt, sınır)
+    ayrıca `koltuk_dogrula` ile aranır ve onay yalnız otomatik gizli yolda geçerlidir."""
+    return (tek_oy_acik(ayar) and isinstance(ilk, dict) and claude_modeli(ilk.get('model')) == TEK_OY_MODELI
+            and isinstance(ikinci, dict) and set(ikinci) == {'bos', 'neden'} and ikinci['bos'] is True
+            and bos_koltuk_nedeni(ikinci['neden']))
 
 
 def sinir_metni(genel, claude=None) -> str:

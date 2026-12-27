@@ -367,6 +367,11 @@ def ozet_hesapla(
                                "neon_bitis": klip_gozetim._saat(bitis) if bitis else None,
                                "sinir": klip_juri.sinir_metni(genel, klip_juri.claude_esigi(ayar, genel)),
                                "ucretli_kapali": (ucretli.get("neden") or True) if ucretli else None}
+    import klip_kanit_oku
+    tek_oy = sum(1 for o in klip_ogeler.values() if klip_kanit_oku.tek_oylu(o) and isinstance(o.get("onay"), dict)
+                 and _ist_gun_tarihi(o["onay"].get("zaman") or "") == gun)
+    if tek_oy:
+        sonuc["tek_oy"] = tek_oy
     videosu_bekleyen = _videosu_bekleyen(haberler, vid_m.get("videolar"), ayar, kok, now_ist)
     if videosu_bekleyen:
         sonuc["videosu_bekleyen"] = videosu_bekleyen
@@ -452,6 +457,8 @@ def ozet_metni(ozet: dict[str, Any]) -> str:
             satirlar.append(f"  {ad} katmanları: {parcalar}")
     if ozet.get("claude"):
         satirlar.append(_claude_satiri(ozet["claude"]))
+    if ozet.get("tek_oy"):
+        satirlar.append(f"Bugün tek oyla (yalnız Claude) onaylanan klip: {ozet['tek_oy']}; Astra'nın da Gemini'nin de hakkı doluydu")
     if b.get("bozuk"):
         satirlar.append("UYARI: Bütçe defteri okunamadı/bozuk (kapalı-güvenli engelli)")
     if ozet.get("engelli"):

@@ -48,6 +48,7 @@ sys.path.insert(0, str(KOK / "tools"))
 import bm_depo  # noqa: E402
 import klip_derleme as derleme  # noqa: E402
 import klip_duzenle as kd  # noqa: E402
+import klip_kanit_oku as ko  # noqa: E402
 import klip_kilit as kk  # noqa: E402
 import klip_panel_ui as ui  # noqa: E402
 import klip_sosyal as ks  # noqa: E402
@@ -771,6 +772,8 @@ def _buyuk_onay(hat, o: dict, manifest: dict, metin: dict, ozet: str, otomatik: 
         return f"{o['id']}: " + ("otomatik onaylandı (gizli)" if otomatik else "onaylandı")
     if s.neden in ("sinif:HAZIR", "sinif:YAYINDA"):
         return f"{o['id']}: zaten onaylı"
+    if s.neden == "tek_oy_yalniz_otomatik_gizli":
+        raise Hata(f"{o['id']}: ikinci hakem henüz bakmadı; bu klip ancak otomatik turda gizli yüklenebilir, elle onaylanmadı")
     raise Hata(f"{o['id']}: {s.neden}; onaylanmadı")
 
 
@@ -2369,8 +2372,9 @@ def gizli_bildirimleri(kayit: dict, manifest: dict, bildirilen: set[str], bugun:
         zaman = str(v.get("zaman") or v.get("niyet_zamani") or "")
         if zaman[:10] < sinir:
             continue
-        baslik = ((manifest.get("ogeler") or {}).get(v.get("id")) or {}).get("metin", {}).get("baslik") or v.get("id")
-        cikti.append({"anahtar": k, "id": v.get("id"), "baslik": baslik, "kimlik": v["kimlik"], "zaman": zaman})
+        oge = (manifest.get("ogeler") or {}).get(v.get("id")) or {}
+        cikti.append({"anahtar": k, "id": v.get("id"), "baslik": oge.get("metin", {}).get("baslik") or v.get("id"),
+                      "kimlik": v["kimlik"], "zaman": zaman, **({"tek_oy": True} if ko.tek_oylu(oge) else {})})
     return cikti
 
 

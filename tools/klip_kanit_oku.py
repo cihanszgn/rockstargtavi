@@ -137,6 +137,12 @@ def _juri_esigi(esikler: dict, ayar) -> float:
     return max(ayar_esik, float(kayit_esik)) if _sayi(kayit_esik) else ayar_esik
 
 
+def tek_oylu(oge) -> bool:
+    """Kayıt ikinci koltuk boşken, yalnız Claude'un oyuyla mı onaylandı (özet ve bildirim için; geçerlilik `_degerlendir`de)."""
+    koltuklar = _s(_s(_s(_s(oge).get("kalite")).get("juri")).get("koltuklar"))
+    return _s(koltuklar.get("astra")).get("bos") is True
+
+
 def _zincir_ulasir(bas: str, ebeveynler: dict, hedefler: set) -> bool:
     gorulen, su = set(), bas
     for _ in range(ZINCIR_SINIRI):
@@ -189,6 +195,11 @@ def _degerlendir(oge, ayar, simdi) -> str:
     tutamac = asama["inceleme"].get("medya_sha256")
     koltuklar = _s(juri.get("koltuklar"))
     teslimler = {ad: _s(_s(koltuklar.get(ad)).get("teslim")) for ad in KOLTUKLAR}
+    # boş ikinci koltuk: yalnız ayar açıkken, yalnız Opus'un oyuyla ve yalnız otomatik gizli onayda
+    tek_oy = "bos" in _s(koltuklar.get("astra"))
+    if tek_oy and not (kj.tek_oy_gecerli(koltuklar.get("neon"), koltuklar["astra"], ayar)
+                       and onay.get("otomatik") is True and onay.get("gizli") is True):
+        return "tek_oy"
     kokler = {d, tutamac}
     inc = _s(asama["inceleme"].get("kanit"))
     if not (_hex(inc.get("sha256")) and inc.get("ebeveyn_sha256") == tutamac):
@@ -196,7 +207,8 @@ def _degerlendir(oge, ayar, simdi) -> str:
     if tutamac != d:
         b = _s(oge.get("baglanti"))
         if not (_hex(tutamac) and b.get("ham_sha256") == tutamac and b.get("mp4_sha256") == d and b.get("kanitli") is True
-                and teslimler["neon"].get("ebeveyn_sha256") == tutamac and teslimler["astra"].get("ebeveyn_sha256") in kokler):
+                and teslimler["neon"].get("ebeveyn_sha256") == tutamac
+                and (tek_oy or teslimler["astra"].get("ebeveyn_sha256") in kokler)):
             return "inceleme_bagi"  # Neon kaynaktan; Astra kolajı kaynaktan ya da son klipten
     for a in asamalar:  # her kanıt, aşamasının beyan ettiği girdilerden
         kn, beyan = a.get("kanit"), _s(a.get("girdi")).get("girdi_ozetleri")
@@ -219,7 +231,8 @@ def _degerlendir(oge, ayar, simdi) -> str:
     if asama["gorunurluk"]["sonuc_ozeti"] != _ozet(gor):
         return "asama_anahtari"
     for ad in KOLTUKLAR:
-        if asama["juri_" + ad]["sonuc_ozeti"] != _ozet(koltuklar.get(ad)) or asama["juri_" + ad].get("kanit") != teslimler[ad]:
+        teslim = None if tek_oy and ad == "astra" else teslimler[ad]
+        if asama["juri_" + ad]["sonuc_ozeti"] != _ozet(koltuklar.get(ad)) or asama["juri_" + ad].get("kanit") != teslim:
             return "asama_anahtari"
     if not _hex(k.get("karar_imza")) or k["karar_imza"] != karar_imza(asamalar, esikler, {"kalite": k.get("kural"), "juri": juri.get("kural")}):
         return "karar_imza"
@@ -234,6 +247,8 @@ def _degerlendir(oge, ayar, simdi) -> str:
             if ebeveynler.setdefault(kanit["sha256"], kanit["ebeveyn_sha256"]) != kanit["ebeveyn_sha256"]:
                 return "juri"  # aynı vekil için iki ayrı ebeveyn: karışık kanıt
     for ad, aile in KOLTUKLAR.items():
+        if tek_oy and ad == "astra":
+            continue
         oy, t = koltuklar[ad], teslimler[ad]
         if not isinstance(oy, dict) or oy.get("tamam") is not True:
             return "juri"

@@ -141,6 +141,13 @@ KOLTUK = {
 }
 
 
+def koltuk_metni(kim: str, ayar) -> str:
+    import klip_juri as kj
+    if kim == "claude" and kj.tek_oy_acik(ayar):
+        return KOLTUK[kim].replace("klip bekler", "klip Claude'un tek oyuyla gizli yüklenebilir")
+    return KOLTUK[kim]
+
+
 def kalite_ozeti() -> str:
     """Log satırı: kurallar sosyal/ayarlar.json'dan, klipleri şu an değerlendiren koltuk çağrı günlüğünden okunur."""
     try:
@@ -152,7 +159,7 @@ def kalite_ozeti() -> str:
             import klip_gozetim
             import klip_juri as kj
             genel = kj.esik_oku(ayar.get("klip"))
-            return (f"{KOLTUK[klip_gozetim.degerlendiren(bm, bm.veri_dizini())[0]]}; "
+            return (f"{koltuk_metni(klip_gozetim.degerlendiren(bm, bm.veri_dizini())[0], ayar)}; "
                     f"eşik ≥ {kj.sinir_metni(genel, kj.claude_esigi(ayar, genel))}; "
                     f"günlük en çok {k['gizli_gunluk_en_fazla']} gizli Shorts, degraded_no_audio yüklenmez.")
         return (f"son MP4'te yayıncı kamerası ve en az iki bağımsız aileden kanıtlı jüri zorunlu (medyan ≥ {k['juri_min_puan']:g}); "

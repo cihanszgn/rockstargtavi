@@ -473,7 +473,9 @@ def aday_uret(oge_id: str, oge: dict) -> dict:
     p = oge.get("platformlar") if isinstance(oge.get("platformlar"), dict) else {}
     # Onay panelinde seçilen platformlar; yoksa ya da bozuksa eski davranış (hepsi açık). Derleme zaten yalnız YouTube'a gider.
     platformlar = {k: p.get(k) is not False for k in ("instagram", "youtube")}
+    import klip_kanit_oku
     return {
+        **({"tek_oy": True} if klip_kanit_oku.tek_oylu(oge) else {}),
         "platformlar": platformlar,
         # Cio onaylamadan önce makine onayı (`onay.otomatik`): yalnız klip, YouTube'a GİZLİ gider; Cio Studio'dan açar.
         "otomatik_gizli": tur == "klip" and (oge.get("onay") or {}).get("otomatik") is True,
@@ -490,12 +492,14 @@ def studio_adresi(video_kimlik: str) -> str:
 
 
 def bildirim_metni(gizli: list[dict]) -> str:
-    """Otomatik gizli yüklenen Shorts için Telegram mesajı. `gizli`: [{baslik, kimlik}]. Kimliği olmayan satıra Studio adresi konmaz."""
+    """Otomatik gizli yüklenen Shorts için Telegram mesajı. `gizli`: [{baslik, kimlik, tek_oy?}]. Kimliği olmayan satıra
+    Studio adresi konmaz."""
     n = len(gizli)
     satirlar = [f"Komixsi: {n} Shorts gizli olarak yüklendi, onayını bekliyor."]
     for g in gizli:
         satirlar.append("")
-        satirlar.append(f"• {g.get('baslik') or g.get('id') or '(başlıksız)'}")
+        satirlar.append(f"• {g.get('baslik') or g.get('id') or '(başlıksız)'}"
+                        + (" (tek oyla onaylandı: yalnız Claude)" if g.get("tek_oy") else ""))
         if g.get("kimlik"):
             satirlar.append(studio_adresi(g["kimlik"]))
     return _telegram_kacis("\n".join(satirlar))
