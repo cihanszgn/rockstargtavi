@@ -87,8 +87,9 @@ def _sayac_gecerli(kayit) -> bool:
 
 
 def tarama_mi(rol: str) -> bool:
-    """Anything but the review of a finished clip: scans may use at most half of the cap, the rest waits for clips."""
-    return rol != ILK_KOLTUK_ROLU
+    """Anything but a vote on a finished clip (either seat): scans and live judging may use at most half of a daily
+    share, the rest waits for clips. Holds for this counter and for Astra's komixi share (`buyuk_model.cagir`)."""
+    return rol != ILK_KOLTUK_ROLU and not str(rol).startswith(IKINCI_KOLTUK_ONEKI)
 
 
 def _hak_var(kayit: dict, tavan: int, rol: str) -> bool:

@@ -774,6 +774,40 @@ def test_taramalar_gunluk_hakkin_yarisini_gecemez(v4):
     assert (len(k.cagri), bc.bugun(v4.vd, _T0)) == (5, 5)
 
 
+def _astra(vd, oncelik='komixi'):
+    return bm.butce_ozeti(veri_dizin=vd, simdi=_T0)['oncelikler'][oncelik]['astra']
+
+
+def test_tarama_dolu_gunde_puanlamaya_astra_kalir_taramalar_claudela_surer(v4):
+    """Cio 2026-12-27: Astra scores clips while Neon is out. Scans ask Astra before Claude, so without a share of their
+    own they would use up the komixi tier (39 of 60) before noon and leave no judge for the clips."""
+    _uzun_neon_dolu(v4.vd)
+    k = _Kosucu()
+    for _ in range(25):
+        _cagir(v4.vd, k, 'komixi_dogrulama', yedek_izin=True)
+    assert k.cagri == [('codex', bm.ASTRA_MODEL)] * 19 + [('claude', SONNET)] * 6
+    for _ in range(20):                                             # what is left for the seats: 39 - 19
+        assert _cagir(v4.vd, k, 'komixi_juri_ikinci', tercih='astra')['saglayici'] == 'codex'
+    with pytest.raises(bm.BuyukModelButceDoldu):
+        _cagir(v4.vd, k, 'komixi_juri_ikinci', tercih='astra')
+    assert _astra(v4.vd) == 39
+    assert bm.butce_ozeti(veri_dizin=v4.vd, simdi=_T0)['oncelik_tavanlari']['komixi']['astra'] == 39    # the cap itself stays
+
+
+def test_puanlama_astrayi_kullandiysa_tarama_ona_dokunmaz_diger_isler_etkilenmez(v4):
+    """The scan share is measured against everything the tier used: after 19 seat votes no scan asks Astra. Other tiers,
+    and Komixi itself with Claude switched off (nobody scores without Neon then), keep the whole share."""
+    _uzun_neon_dolu(v4.vd)
+    k = _Kosucu()
+    for _ in range(19):
+        _cagir(v4.vd, k, 'komixi_juri_ikinci', tercih='astra')
+    assert _cagir(v4.vd, k, 'komixi_dogrulama', yedek_izin=True)['saglayici'] == 'claude'
+    assert _cagir(v4.vd, k, 'komixi_dogrulama', yedek_izin=True, ayar={'claude_yedek': False})['saglayici'] == 'codex'
+    for _ in range(21):
+        assert _cagir(v4.vd, k, 'haber_yargi', yedek_izin=True, oncelik='news')['saglayici'] == 'codex'
+    assert (_astra(v4.vd), _astra(v4.vd, 'news')) == (20, 21)
+
+
 def test_gonderilmeyen_tarama_payini_geri_verir(v4):
     import bm_claude as bc
     for _ in range(3):

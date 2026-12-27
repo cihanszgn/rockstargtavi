@@ -942,6 +942,8 @@ def _tavan_pay_ve_tabanlar(
                     paylar[str(k)] = f
             except (TypeError, ValueError):
                 pass
+    if bm.get("_astra_tarama") is True:  # a scan asking Astra (`cagir`): half of the komixi share, the rest is the seats'
+        paylar["komixi"] = paylar.get("komixi", 0.0) / 2
     tabanlar = {k: float(ONCELIK_TABANLARI.get(k, 0.0)) for k in paylar}
     if isinstance(bm.get("oncelik_tabanlari"), dict):
         for k, v in bm["oncelik_tabanlari"].items():
@@ -2285,6 +2287,10 @@ def cagir(
                 _makbuz_birak()
                 raise BuyukModelHatasi("Geçersiz Antigravity günlük tavanı")
             butce_ayar["_neon_transport_tavan"] = cap
+        elif (saglayici == "codex" and oncelik == "komixi" and _bm_claude().tarama_mi(rol)
+                and {**buyuk_model_ayari(), **(ayar or {})}.get("claude_yedek") is True):
+            # While Neon is out Astra also scores the clips. A refused scan goes on to Claude by itself.
+            butce_ayar = {**(ayar or {}), "_astra_tarama": True}
 
         # b) Prepare atomic pre-call budget reservation & pre-send refund callbacks
         def _ayir(mk=model_kisa):
