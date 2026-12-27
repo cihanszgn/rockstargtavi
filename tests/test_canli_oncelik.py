@@ -223,6 +223,29 @@ def test_only_a_round_that_declares_it_is_asked_and_a_live_round_never_yields_to
         assert not kl.CanliIstegi(tmp_path, "canlı").iste()
 
 
+def test_live_grant_is_also_written_where_older_code_looks(tmp_path):
+    """The panel agent runs pinned code that does not know the live files; it does respect `klip-cikar.devir`."""
+    eski = tmp_path / "klip-cikar.devir"
+    canli, kesit = kl.CanliIstegi(tmp_path, "canlı"), kl.OncelikIstegi(tmp_path, "kesit")
+    with kl.Kilit(tmp_path, "günlük otomatik", devreder=True):
+        n = kl.DevirNoktasi(tmp_path, aralik=.01, basla_sn=5)
+        for istek in (kesit, canli):
+            assert istek.iste()
+            t = threading.Thread(target=n.nokta, daemon=True)
+            t.start()
+            bekle(istek.izin)
+            v = kl._oku(eski)
+            assert (v.get("calisan"), v.get("calisan_dogum"), v.get("kimlik")) == (
+                (os.getpid(), kl.dogum(os.getpid()), canli.kimlik) if istek is canli else (None,) * 3)
+            istek.birak()
+            t.join(10)
+            assert not t.is_alive() and not eski.exists()
+    # A live round that was killed leaves a dead mark; it stops nobody.
+    eski.write_text(json.dumps({"kimlik": "x", "calisan": os.getpid(), "calisan_dogum": "0"}))
+    with kl.Kilit(tmp_path, "içerik paneli ajanı"):
+        assert not eski.exists()
+
+
 def test_nobody_starts_beside_a_live_round_whose_finished_stream_round_died(tmp_path):
     olay, devam = [], threading.Event()
     istek = kl.CanliIstegi(tmp_path, "canlı")

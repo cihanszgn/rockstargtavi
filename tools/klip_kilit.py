@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import os
 import pathlib
+import re
 import threading
 import subprocess
 import contextlib
@@ -55,6 +56,9 @@ class Kanal(NamedTuple):
 # Önce panel kesiti, sonra canlı tur (Cio, 2026-12-27: canlı önce; biten yayın turu canlı turu bekletmez).
 KESIT_KANALI = Kanal(ONCELIK_ADI, DEVIR_ADI, "klip-cikar.butce-v2", "klip-kesit.agac")
 CANLI_KANALI = Kanal("klip-cikar.oncelik-canli", "klip-cikar.devir-canli", "klip-cikar.butce-canli", "klip-canli.agac")
+# Canlı dosyaları bilmeyen sabitlenmiş eski panel ajanı yalnız bu adı tanır: izinle çalışan canlı tur kendini buraya da
+# yazar, yoksa izni veren tur ölünce ajan onun yanında kesit başlatır.
+ESKI_DEVIR = "klip-cikar.devir"
 CANLI_DEVIR = 1           # kilide yazılır: bu sahip canlı tura da yol verir (canlı turun kendisi yazmaz)
 
 
@@ -202,8 +206,11 @@ class Kilit:
                                          and sira['pid'] == os.getpid()):
                             raise KilitDolu('günlük klip üretiminin sırası')
                         _bos_olmali(self.dizin)
+                        _hesap_onar(self.dizin)
                         self.nesil = uuid.uuid4().hex
                         return self._al_korumali()
+                except KilitDolu:       # KayitOkunamadi dahil: nedeni söyler
+                    raise
                 except (ValueError, OSError) as e:
                     raise KilitDolu("klip sahipliği doğrulanamadı") from e
             return self._al_korumali()
@@ -423,7 +430,10 @@ def devir_yetkisi(dizin: pathlib.Path) -> bool:
 
 def _yaz_atomik(yol: pathlib.Path, v: dict) -> None:
     gecici = yol.with_name(f"{yol.name}.{os.getpid()}.{threading.get_ident()}.tmp")
-    gecici.write_text(json.dumps(v, ensure_ascii=False), encoding="utf-8")
+    with gecici.open("w", encoding="utf-8") as f:
+        json.dump(v, f, ensure_ascii=False)
+        f.flush()
+        os.fsync(f.fileno())           # yoksa elektrik kesintisi yerine boş ya da NUL dolu dosya bırakır
     for _ in range(50):
         try:
             os.replace(gecici, yol)
@@ -455,13 +465,77 @@ def _oku_saglam(yol: pathlib.Path) -> dict:
 
 
 ISCI = "klip-isci.agac"
+SIRA = "klip-cikar.sira-v2"
 KESIT = KESIT_KANALI.agac
 CANLI = CANLI_KANALI.agac
+KAYIT_OKUNAMIYOR = "kilit kaydı okunamıyor"      # klip_gozetim.tur_sonu bu metni günlük alarma çevirir
+AJANIN_YAZMADIGI = (*CANLI_KANALI, SIRA)         # yalnız turlar yazar; sürekli çalışan panel ajanı bunları tutmaz
+_AJAN = re.compile(r"rockstargtavi-panel-ajan[\\/].*baslat\.py|[\\/]panel_ajan\.py", re.I)
+_BETIK = re.compile(r"(?:^|[\\/\s\"])(?!python)([^\\/\s\"]+)\.(?:pyw?|exe)(?=[\s\"]|$)", re.I)      # çalıştırılan betik
+
+
+class KayitOkunamadi(KilitDolu, ValueError):
+    """Kayıt bozuk ve onu yazmış olabilecek bir süreç hâlâ çalışıyor (ya da çalışmadığı doğrulanamadı)."""
+
+
+def _surecler():
+    """Çalışan Python süreçleri: (pid, üst pid, komut satırı ya da None, başlangıç zamanı)."""
+    import psutil       # yoksa ya da liste alınamazsa hata çağırana gider: kurtarma yapılmaz
+    liste = []
+    for p in psutil.process_iter():
+        try:
+            if not p.name().lower().startswith("python"):
+                continue
+            try:
+                komut = " ".join(p.cmdline())
+            except psutil.AccessDenied:
+                komut = None
+            liste.append((p.pid, p.ppid(), komut or None, p.create_time()))
+        except psutil.NoSuchProcess:
+            continue
+    return liste
+
+
+def _yazan_yasayabilir(yol, surecler) -> bool:
+    """Kaydı yazmış olabilecek bir süreç çalışıyor mu? Kayıttan sonra başlayan yazmış olamaz; ne olduğu
+    anlaşılamayan yazmış sayılır. Gözcü ve çoklu işlem çocukları üst süreçlerinin hükmünü alır."""
+    an = yol.stat().st_mtime + 2
+    eski = {pid: (ust, komut, bas) for pid, ust, komut, bas in surecler if bas <= an}
+
+    def yazabilir(pid, derinlik=0):
+        ust, komut, bas = eski[pid]
+        if komut is None:
+            return True
+        if _AJAN.search(komut):
+            return yol.name not in AJANIN_YAZMADIGI
+        betik = _BETIK.search(re.split(r"\s-[cm]\s", komut)[0])
+        if betik and not (betik[1].lower() == "klip_agac" and " --watch " in komut):
+            return pathlib.Path(__file__).with_name(betik[1] + ".py").exists()
+        return derinlik > 8 or ust not in eski or eski[ust][2] > bas or yazabilir(ust, derinlik + 1)
+
+    return any(yazabilir(pid) for pid in eski)
+
+
+def _oku_onar(yol: pathlib.Path) -> dict:
+    """Kısa kilit altında okur. Okunamayan kaydı (elektrik kesintisi) yalnız onu yazmış olabilecek hiçbir süreç
+    çalışmıyorsa kenara alır ve boş sayar. Yoklama yapılamazsa dokunmaz."""
+    try:
+        return _oku_saglam(yol)
+    except ValueError as e:
+        try:
+            if not _yazan_yasayabilir(yol, _surecler()):
+                kenar = yol.with_name(f"{yol.name}.bozuk-{time.time_ns()}")
+                os.replace(yol, kenar)
+                print(f"klip kilidi: okunamayan kayıt kenara alındı: {kenar.name}", file=sys.stderr)
+                return {}
+        except Exception:       # noqa: BLE001 - doğrulanamadı: kayıt yerinde kalır
+            pass
+        raise KayitOkunamadi(f"{KAYIT_OKUNAMIYOR}: {yol.name}") from e
 
 
 def _agac_dolu(dizin, ad):
     yol = dizin / ad
-    v = _oku_saglam(yol)
+    v = _oku_onar(yol)
     if not v:
         return False
     if v.get('bekliyor') and v.get('pid') and v.get('dogum') and v.get('nesil'):
@@ -543,9 +617,9 @@ def _bos_olmali(dizin):
     # Kabul ve geri alma ile aynı kısa kilit altında. Eski kuşağın izni de atlanmaz.
     if any(_agac_dolu(dizin, ad) for ad in (KESIT, CANLI, ISCI)):
         raise KilitDolu("başka bir klip işi")
-    for ad in (DEVIR_ADI, CANLI_KANALI.devir, "klip-cikar.devir"):
+    for ad in (DEVIR_ADI, CANLI_KANALI.devir, ESKI_DEVIR):
         yol = dizin / ad
-        v = _oku_saglam(yol)
+        v = _oku_onar(yol)
         if not v:
             continue
         if v.get("bitti"):
@@ -562,11 +636,18 @@ def _bos_olmali(dizin):
 
 
 BUTCE = KESIT_KANALI.butce
-SIRA = "klip-cikar.sira-v2"
+
+
+def _hesap_onar(dizin):
+    """Bozuk bütçe ya da istek kilidi almaya engel değildir; ama turun her devir noktasını düşürür."""
+    for kanal in (KESIT_KANALI, CANLI_KANALI):
+        for ad in (kanal.butce, kanal.istek):
+            with contextlib.suppress(KayitOkunamadi, OSError):
+                _oku_onar(dizin / ad)
 
 
 def _gunluk_sirasi(d):
-    v = _oku_saglam(pathlib.Path(d) / SIRA)
+    v = _oku_onar(pathlib.Path(d) / SIRA)
     if not v:
         return None
     if not all(v.get(k) for k in ('pid', 'dogum', 'tur')):
@@ -724,10 +805,11 @@ class OncelikIstegi:
             b = _butce(self.dizin, info, self.kanal)
             b["borc"] = v["parca"]
             _yaz_atomik(self.dizin / self.kanal.butce, b)
-            ek = {} if self.kanal is KESIT_KANALI else {
-                "kesit_kredi": _kanal_kredisi(self.dizin, info["nesil"], KESIT_KANALI)}
-            _yaz_atomik(self.yol, dict(v, calisan=os.getpid(), calisan_dogum=dogum(os.getpid()),
-                                        basladi=time.monotonic(), **ek))
+            ben, ek = dict(calisan=os.getpid(), calisan_dogum=dogum(os.getpid())), {}
+            if self.kanal is CANLI_KANALI:
+                ek["kesit_kredi"] = _kanal_kredisi(self.dizin, info["nesil"], KESIT_KANALI)
+                _yaz_atomik(self.dizin / ESKI_DEVIR, dict(ben, kimlik=self.kimlik))
+            _yaz_atomik(self.yol, dict(v, **ben, basladi=time.monotonic(), **ek))
             return True
 
     def dogrudan(self):
@@ -756,6 +838,8 @@ class OncelikIstegi:
                         _agac_dolu(self.dizin, self.kanal.agac)
                     if v.get("kimlik") == self.kimlik:
                         self.yol.unlink(missing_ok=True)
+                    if _oku(self.dizin / ESKI_DEVIR).get("kimlik") == self.kimlik:
+                        (self.dizin / ESKI_DEVIR).unlink(missing_ok=True)
                     if _oku_saglam(self.istek).get("kimlik") == self.kimlik:
                         _yaz_atomik(self.istek, {"kimlik": self.kimlik, "bitti": True})
                         self.istek.unlink(missing_ok=True)
@@ -897,7 +981,12 @@ def devir_noktasi(dizin: pathlib.Path, gunluk=None) -> DevirNoktasi:
 def oncelige_yol_ver(dizin: pathlib.Path, azami_sn: float = 60, aralik: float = 1.0) -> float:
     """Günlük tur bir yayıncıyı bitirip genel kilidi bıraktıktan sonra, yeniden almadan önce: taze kesit isteği varsa
     panel kilidi alana (ya da istek kalkana) dek en çok `azami_sn` bekler. Beklenen saniyeyi döndürür."""
-    if _gunluk_sirasi(dizin) or gecerli_istek(dizin) is None:
+    try:
+        with kisa_kilit(pathlib.Path(dizin) / DEVIR_ADI, 5):
+            sira = _gunluk_sirasi(dizin)
+    except (KilitDolu, OSError, ValueError):
+        return 0                # nedenini kilidi almaya çalışan söyler
+    if sira or gecerli_istek(dizin) is None:
         return 0
     t0 = time.monotonic()
     while (sahip_bilgisi(dizin) is None and gecerli_istek(dizin) is not None

@@ -10,8 +10,11 @@ from collections import Counter
 from zoneinfo import ZoneInfo
 
 import bm_depo
+import klip_kilit
 
-ARIZA_SINIFLARI = ("BEKLIYOR_KOTA", "engelli", "engelli_bekliyor", "KanitOkunamadi", "HATA")
+ARIZA_SINIFLARI = ("BEKLIYOR_KOTA", "engelli", "engelli_bekliyor", "KanitOkunamadi", "KilitKaydiOkunamadi", "HATA")
+_KILIT_BOZUK = re.compile(r"^(?:Canlı tur atlandı: başka iş|Başka iş|ATLANDI: başka klip işi) çalışıyor \("
+                          + re.escape(klip_kilit.KAYIT_OKUNAMIYOR))
 RED_ADI = {"kamera_yok": "yayıncının kamerası yeterince görünmüyor",
            "komedi_puani_dusuk": "yeterince komik bulunmadı",
            "kopru_ikinci_gecis_onaylamadi": "ikinci hakem onaylamadı",
@@ -295,6 +298,8 @@ def tur_sonu(*, calisma, cikti, satirlar, bekliyor, simdi, kayit=None, uygun=0, 
             elif re.match(r"^(?:  [^:]+: )?(?:"
                           r"engelli_bekliyor \(en erken sıfırlanma: |klip \d+ ertelendi \(engelli_bekliyor, sıfırlanma: )", s):
                 nedenler["engelli"] += 1
+            elif _KILIT_BOZUK.match(s):
+                nedenler["KilitKaydiOkunamadi"] = 1      # beklerken aynı satır defalarca yazılır
             elif hata_sayisi is None and s.startswith("HATA: "):
                 nedenler["HATA"] += 1
         if hata_sayisi:
