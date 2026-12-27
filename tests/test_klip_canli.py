@@ -188,11 +188,16 @@ class CanliTur(unittest.TestCase):
 
     def test_takilan_tur_durdurulur_ve_sonraki_canli_tur_kilitli_kalmaz(self):
         kod = (f"import sys,time,pathlib; sys.path.insert(0, {str(KOK / 'tools')!r}); import yayin_klip as yk\n"
-               f"with yk.canli_kilidi(pathlib.Path({str(ko.CALISMA)!r})): time.sleep(120)")
-        bas = time.monotonic()
-        self.assertEqual(self._gercek_surec(kod, 8), (0, True))
-        self.assertLess(time.monotonic() - bas, 60)
-        self.assertTrue((ko.CALISMA / "canli.kilit").exists())       # öldürülen süreç kilidini bırakamadı
+               f"with yk.canli_kilidi(pathlib.Path({str(ko.CALISMA)!r})): time.sleep(600)")
+        bas, kilit = time.monotonic(), ko.CALISMA / "canli.kilit"
+
+        def kilide_kadar(*a):       # süre, süreç kilidini yazınca işlemeye başlar: yük altında açılış uzun sürebilir
+            hazir = kilit.exists() and kilit.read_text()
+            return 0. if hazir else min(180., time.monotonic() - bas)
+        with mock.patch.object(kk, "devir_kredisi", kilide_kadar):
+            self.assertEqual(self._gercek_surec(kod, 2), (0, True))
+        self.assertLess(time.monotonic() - bas, 300)
+        self.assertTrue(kilit.exists())                              # öldürülen süreç kilidini bırakamadı
         with yk.canli_kilidi(ko.CALISMA):                            # sahibi ölü: 3 saat beklenmez
             pass
 

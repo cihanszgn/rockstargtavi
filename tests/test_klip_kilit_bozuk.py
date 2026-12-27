@@ -108,6 +108,17 @@ def test_kayittan_sonra_baslayan_surec_onu_yazmis_olamaz(d, surec, ad):
     assert baslar(d)
 
 
+@pytest.mark.parametrize('ad', [kl.KESIT, kl.CANLI, kl.ISCI])
+def test_yasayan_is_agaci_varken_genel_kilit_alinmaz(d, ad):
+    """The cut's, the live round's and the finished-stream round's own processes: each alone keeps the lock closed."""
+    kayit = {'pid': os.getpid(), 'dogum': kl.dogum(os.getpid()), 'nesil': 'x', 'bekliyor': True}
+    (d / ad).write_text(json.dumps(kayit))
+    with pytest.raises(kl.KilitDolu, match='başka bir klip işi'):
+        kl.Kilit(d, 'günlük otomatik', devreder=True).al()
+    (d / ad).write_text(json.dumps({**kayit, 'dogum': '0'}))        # its process is gone
+    assert baslar(d)
+
+
 def test_okunan_ama_eksik_kayit_kurtarilmaz(d):
     (d / kl.CANLI).write_text(json.dumps({'pid': os.getpid(), 'nesil': 'x'}))
     with pytest.raises(kl.KilitDolu):
