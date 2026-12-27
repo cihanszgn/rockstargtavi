@@ -175,9 +175,17 @@ def test_claude_durumu_ozette_yalniz_yedek_acikken_gorunur(tmp_path, monkeypatch
                        "27.12 23:00). Geçme puanı 6.5. Claude ücretli ek kullanım yüzünden kapalı; açmak: py tools/bm_claude.py ucretli-ac")
     bm._gunluk_yaz(tmp_path, {"zaman_utc": bm._utc_iso(simdi.timestamp() - 30), "rol": "komixi_klip_incele",
                               "saglayici": "gemini", "ok": True})
+    bc.ucretli_ac(tmp_path, simdi.timestamp())
+    assert satir() == ("Komixi'yi şu an değerlendiren yok: Neon'un hakkı dolu, Claude'dan henüz cevap yok (bugün 12/40 istek; "
+                       "Neon'un bekleme sonu: 27.12 23:00). Geçme puanı 6.5")
+    bc.ucretli_kapat(tmp_path, "test", simdi.timestamp())
+    monkeypatch.setattr(bm, "saglayici_soguma_bitisi", lambda s, m, **kw: (None, None))
     assert satir().startswith("Komixi'yi Neon değerlendiriyor (Claude bugün 12/40 istek). Geçme puanı 6.5. Claude ücretli")
     (tmp_path / bc.UCRETLI_AD).write_text("{}", encoding="utf-8")
     assert "Claude ücretli kullanım kaydı okunamadığı için kapalı; açmak: " in satir()
+    bc.ucretli_ac(tmp_path, simdi.timestamp())
+    (tmp_path / "cagri-gunluk.jsonl").unlink()
+    assert satir() == "Komixi'de son 24 saatte cevap veren hakem yok (Claude bugün 12/40 istek). Geçme puanı 6.5"
     ayar["buyuk_model"]["claude_yedek"] = False
     assert satir() is None
 

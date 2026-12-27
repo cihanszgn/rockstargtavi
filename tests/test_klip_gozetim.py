@@ -204,14 +204,101 @@ def test_failed_private_workflow_is_failure_evidence(alarm, monkeypatch):
     assert len(messages) == 1
     assert "HATA: 1" in messages[0]
 
-def test_recent_terminal_only_queue_is_quiet(alarm, monkeypatch):
+@pytest.fixture
+def stuck(alarm, monkeypatch):
+    """The end of a round over a real attempt store: `fails` runs that many failed reviews, `end` returns the message."""
+    import bm_sonuc as bs
     import buyuk_model as bm
     _, messages, lines, work, now = alarm
-    (work / "bekleyenler.json").write_text(json.dumps({"surum": 2, "kayitlar": {
-        "expired": {"sinif": "SURESI_DOLDU", "son_epoch": now}}}))
-    monkeypatch.setattr(bm, "veri_dizini", lambda: work)
-    kg.tur_sonu(calisma=work, cikti=lines.append, satirlar=[], bekliyor=321, simdi=now, kayit={})
-    assert messages == []
+    vd = work / "bm"
+    vd.mkdir()
+    monkeypatch.setattr(bm, "veri_dizini", lambda: vd)
+
+    def attempt(clip, when, result, stage="inceleme"):
+        who = bs.Kimlik(clip, "a" * 64, stage, "kural")
+        turn = bs.deneme_al(who, veri_dizin=vd, simdi=when)
+        assert turn.var, turn
+        assert bs.deneme_bitir(who, turn.talep_id, result, veri_dizin=vd, simdi=when)
+
+    def fails(clip, count, last=now - 60, why="HTTP 500", **kw):
+        waits = [sum(w + 1 for w in bs.BEKLEMELER_SN[i:count - 1]) for i in range(count)]
+        for w in waits:
+            attempt(clip, last - w, bs.Sonuc.gecici(why), **kw)
+
+    def end(rows=None, items=None, when=now):
+        messages.clear()
+        rows = {c: {"son_epoch": when, **({"sinif": r} if isinstance(r, str) else r)} for c, r in (rows or {}).items()}
+        (vd / "bekleyenler.json").write_text(json.dumps({"surum": 2, "kayitlar": rows}))
+        monkeypatch.setattr(kg, "_manifest_oku", lambda: {"ogeler": items or {}})
+        kg.tur_sonu(calisma=work, cikti=lines.append, satirlar=[], bekliyor=0, simdi=when, kayit={})
+        assert not any("UYARI" in s for s in lines), lines
+        return messages[0] if messages else None
+    return attempt, fails, end, vd, now
+
+
+def test_review_that_fails_twice_in_a_row_alerts_and_one_failure_does_not(stuck):
+    """Neon out and Opus answering HTTP 500: no clip was judged and nobody was told (the owner's complaint)."""
+    import bm_sonuc as bs
+    attempt, fails, end, vd, now = stuck
+    fails("a", 1)
+    assert end({"a": "BEKLIYOR_TEKRAR"}) is None                     # the next round may well succeed
+    attempt("a", now + 900, bs.Sonuc.tamam({}))
+    assert end({"a": "DEGERLENDIR"}, when=now + 901) is None
+    fails("b", 2)
+    assert "BEKLIYOR_TEKRAR: 1" in end({"a": "DEGERLENDIR", "b": "DEGERLENDIR"})   # the row is written before the review
+    assert end({"b": "BEKLIYOR_TEKRAR"}) is None                     # once a day
+
+
+@pytest.mark.parametrize("count,text", [(2, "BEKLIYOR_TEKRAR: 1"), (3, "BEKLIYOR_TEKRAR: 1"), (4, "TIKANDI: 1")])
+def test_a_failing_raw_cut_has_no_row_yet_and_still_alerts(stuck, count, text):
+    attempt, fails, end, vd, now = stuck
+    fails("a", count)
+    assert text in end()
+
+
+def test_a_blocked_clip_alerts_every_day_until_it_moves(stuck):
+    attempt, fails, end, vd, now = stuck
+    fails("a", 4)
+    for day in range(3):
+        assert "TIKANDI: 1" in end({"a": "TIKANDI"}, when=now + 86400 * day)
+    assert end(when=now + 86400 * 3) is None
+
+
+@pytest.mark.parametrize("row,item", [("REDDEDILDI", {}), ("ONAY_GEREK", {}), (None, {"onay": {"nesil": 1}}), (None, {"youtube": "u"})])
+def test_a_clip_that_moved_on_does_not_alert_for_its_old_failures(stuck, row, item):
+    attempt, fails, end, vd, now = stuck
+    fails("a", 3)
+    assert end({"a": row} if row else {}, {"a": item}) is None
+
+
+def test_old_or_quota_failures_are_not_a_failing_review(stuck):
+    attempt, fails, end, vd, now = stuck
+    fails("old", 3, last=now - 86401)
+    assert end() is None
+    fails("quota", 3, why="saglayici_engelli")
+    text = end({"quota": "BEKLIYOR_KOTA"})
+    assert "BEKLIYOR_KOTA: 1" in text and "BEKLIYOR_TEKRAR" not in text
+
+
+def test_only_a_clip_that_ran_out_of_time_today_without_a_decision_alerts(stuck):
+    attempt, fails, end, vd, now = stuck
+    late = {"sinif": "SURESI_DOLDU", "bitis_epoch": now - 60}
+    quiet = {"old": {**late, "bitis_epoch": now - 86401}, "unknown": {**late, "bitis_epoch": None}, "none": "SURESI_DOLDU",
+             "refused": late, "uploaded": late, "r": "REDDEDILDI", "w": "SAHIP_GERI_CEKTI"}
+    items = {"refused": {"otomatik_red": {"neden": "x"}}, "uploaded": {"youtube": "u"}}
+    assert end(quiet, items) is None
+    assert "SURESI_DOLDU: 1" in end({**quiet, "a": late}, items)
+
+
+def test_closed_attempt_store_alerts_and_a_busy_one_does_not(stuck, monkeypatch):
+    import bm_sonuc as bs
+    attempt, fails, end, vd, now = stuck
+    with monkeypatch.context() as m:
+        m.setattr(bs, "oku", lambda *a, **kw: (_ for _ in ()).throw(bs.DepoKapali("kilit_mesgul")))
+        assert end() is None
+    fails("a", 1)
+    (vd / "denemeler.json").write_text("{", encoding="utf-8")
+    assert "KanitOkunamadi: 1" in end()
 
 
 @pytest.mark.parametrize("title", ["BÜYÜK HATA YAPTILAR!", "Son engelli parkur"])
@@ -407,6 +494,29 @@ def test_only_the_first_seat_and_the_scans_show_who_judges(seat):
     assert tell(10) == 1 and kg.degerlendiren(bm, vd, now + 10)[0] == "claude"
     answers("gemini", 11, rol="komixi_vod_tara")
     assert tell(12) == 2 and "yeniden Neon" in messages[1]
+
+
+def test_no_judge_is_named_when_nobody_answered_lately_or_neon_is_out(seat, monkeypatch):
+    import bm_claude as bc
+    import buyuk_model as bm
+    tell, answers, blocked, flags, messages, vd, now = seat
+    who = lambda when=0: kg.degerlendiren(bm, vd, now + when)
+    out = now + 7200
+    assert who() == ("belirsiz", out)                                # Neon is out and every Claude review failed
+    answers("claude", 1, ok=False)
+    assert who(2) == ("belirsiz", out)
+    answers("gemini", 3)
+    assert who(4) == ("belirsiz", out)                               # that was Neon's last answer before its quota ended
+    answers("claude", 5)
+    assert who(6) == ("claude", out)
+    assert who(86406)[0] == "belirsiz"                               # a day later it says nothing about today
+    bc.ucretli_kapat(vd, "test", now + 6)
+    assert who(7) == who(86406) == ("yok", out)
+    bc.ucretli_ac(vd, now + 7)
+    monkeypatch.setattr(bm, "saglayici_soguma_bitisi", lambda s, m, **kw: (None, None))
+    assert who(86406) == ("belirsiz", None)
+    answers("gemini", 8)
+    assert who(9) == ("neon", None)
 
 
 def test_paid_use_is_told_once_until_the_owner_reopens(seat):

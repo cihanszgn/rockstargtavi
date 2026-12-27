@@ -581,3 +581,35 @@ class NobetSatiri(_Yedek):
         self.neon_dolu()
         self.gunluk(T0, olay="engelli", ok=False)
         self.assertIn("Claude da kullanılamıyor", self.satirlar(KAPALI)[0])
+
+    def test_neon_dolu_opus_hata_veriyorsa_ikinci_hatada_haber_gider_ve_hakem_adi_verilmez(self):
+        """Sahibin asıl şikâyeti: hiçbir klip değerlendirilmiyor, haber de yok."""
+        import gunluk_ozet as go
+        import klip_gozetim as kg
+        for hata in (bm.BuyukModelHatasi("HTTP 500"), bm.BuyukModelHatasi("HTTP 404 model: not_found_error"), "bozuk"):
+            with self.subTest(repr(hata)):
+                self.setUp()
+                self.ayar = ASTRALI
+                self.soguma("gemini", T0 + 100 * 3600)
+                self.soguma("antigravity", T0 + 100 * 3600)
+                if hata == "bozuk":
+                    self.yanit["inceleme"] = {"puan": "yedi"}
+                else:
+                    self.claude_hatasi = hata
+                haber = []
+                for saat, sinif in ((0, "BEKLIYOR_TEKRAR"), (0.3, "BEKLIYOR_TEKRAR"), (1.7, "BEKLIYOR_TEKRAR"), (7.3, "TIKANDI"), (55, "TIKANDI")):
+                    t = T0 + saat * 3600
+                    self.hat(t)
+                    self.assertEqual(self.sinif(t), sinif)
+                    with mock.patch.object(bm, "veri_dizini", return_value=self.vd), \
+                            mock.patch.object(bm, "buyuk_model_ayari", return_value=self.ayar), \
+                            mock.patch.object(kg, "_manifest_oku", return_value={"ogeler": {}}), \
+                            mock.patch.object(kg, "_telegram", side_effect=lambda m: haber.append((saat, m)) or True):
+                        kg.tur_sonu(calisma=self.vd / "calisma", cikti=lambda s: None, satirlar=[], bekliyor=0, simdi=t, kayit={})
+                        kim, bitis = kg.degerlendiren(bm, self.vd, t)
+                    self.assertEqual((kim, bitis), ("belirsiz", T0 + 100 * 3600))
+                    self.assertTrue(go._claude_satiri({"kim": kim, "bugun": 1, "tavan": 40, "neon_bitis": kg._saat(bitis), "sinir": "7",
+                                                       "ucretli_kapali": None}).startswith("Komixi'yi şu an değerlendiren yok: "))
+                self.assertEqual([s for s, _ in haber], [0.3, 55])                    # günde bir; tek hata sessiz
+                self.assertIn("BEKLIYOR_TEKRAR: 1", haber[0][1])
+                self.assertIn("TIKANDI: 1", haber[1][1])

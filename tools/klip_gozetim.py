@@ -12,7 +12,10 @@ from zoneinfo import ZoneInfo
 import bm_depo
 import klip_kilit
 
-ARIZA_SINIFLARI = ("BEKLIYOR_KOTA", "engelli", "engelli_bekliyor", "KanitOkunamadi", "KilitKaydiOkunamadi", "HATA")
+ARIZA_SINIFLARI = ("BEKLIYOR_KOTA", "BEKLIYOR_TEKRAR", "TIKANDI", "SURESI_DOLDU", "engelli", "engelli_bekliyor",
+                   "KanitOkunamadi", "KilitKaydiOkunamadi", "HATA")
+TEKRAR_ALARMI = 2                                   # one failed attempt is only news once the next one fails too
+ILERLEYEN_SINIFLAR = ("DEGERLENDIR", "BEKLIYOR_KOTA", "BEKLIYOR_TEKRAR", "TIKANDI")
 _KILIT_BOZUK = re.compile(r"^(?:Canlı tur atlandı: başka iş|Başka iş|ATLANDI: başka klip işi) çalışıyor \("
                           + re.escape(klip_kilit.KAYIT_OKUNAMIYOR))
 RED_ADI = {"kamera_yok": "yayıncının kamerası yeterince görünmüyor",
@@ -143,12 +146,17 @@ def _neon_donusu(bm, vd, simdi=None) -> float | None:
 
 
 def degerlendiren(bm, vd, simdi=None) -> tuple[str, float | None]:
-    """Who judges Komixi clips, read-only: ("neon" | "claude" | "yok", moment Neon can answer again)."""
+    """Who judges Komixi clips, read-only: ("neon" | "claude" | "yok" | "belirsiz", moment Neon can answer again).
+    "belirsiz": nobody has answered in the last day, or only Neon before its quota ran out. No judge is named then."""
     import bm_claude
-    kim = _son_yargic(vd) or "neon"
-    if kim == "neon":
+    an = time.time() if simdi is None else simdi
+    kim, bitis = _son_yargic(vd, an - 86400), _neon_donusu(bm, vd, simdi)
+    if kim == "neon" and bitis is None:
         return kim, None
-    return ("yok" if bm_claude.ucretli_kapali(vd) else kim), _neon_donusu(bm, vd, simdi)
+    kapali = bm_claude.ucretli_kapali(vd)
+    if kim in (None, "neon"):
+        return ("yok" if kapali and bitis else "belirsiz"), bitis
+    return ("yok" if kapali else kim), bitis
 
 
 def nobet_bildir(*, calisma, cikti, simdi=None):
@@ -233,8 +241,10 @@ def butce_gunlugu(cikti, *, veri_dizin=None, simdi=None):
             return f"{m}: harcanan {toplam} ({dokum}), kalan {kal}{ek}"
 
         cikti("Komixi bütçesi: " + "; ".join(satir(m) for m in ("neon", "astra")))
-        kim = degerlendiren(bm, vd, simdi)[0]
-        if kim != "neon":
+        kim, bitis = degerlendiren(bm, vd, simdi)
+        if kim == "belirsiz":
+            cikti("Komixi: " + ("Neon hakkı dolu, Claude'dan henüz cevap yok" if bitis else "son 24 saatte cevap veren hakem yok"))
+        elif kim != "neon":
             import bm_claude
             cikti("Komixi: Neon hakkı dolu, " + (
                 f"yerine Claude bakıyor (bugün {bm_claude.bugun(vd, simdi)}/{bm_claude.gunluk_tavan(bm.buyuk_model_ayari())})"
@@ -282,6 +292,44 @@ def sessiz_alarm(*, calisma, cikti, simdi, bekliyor, kayit, nedenler, sifirlama=
         cikti(f"UYARI: sessiz durma alarmı tamamlanamadı: {type(e).__name__}")
 
 
+def _klip_siniflari(vd, simdi, ogeler) -> Counter:
+    """The last day's classes, one per clip. The waiting list is written before a clip is judged and does not know a raw
+    cut, so whether a clip is failing is read from its attempts: a success clears their count."""
+    import bm_sonuc as bs
+    import klip_buyuk_hat as kbh
+
+    def bugun(epoch):
+        return type(epoch) in (int, float) and simdi - 86400 <= epoch <= simdi
+
+    def oge(clip):
+        return ogeler[clip] if isinstance(ogeler.get(clip), dict) else {}
+    try:
+        satirlar = bm_depo.oku_sikica(vd / "bekleyenler.json")[0].get("kayitlar", {})
+    except bm_depo.DepoYok:
+        satirlar = {}
+    sinif = {c: r.get("sinif", "BILINMIYOR") for c, r in satirlar.items() if isinstance(r, dict) and bugun(r.get("son_epoch", 0))}
+    for c, s in list(sinif.items()):
+        # every clip ends in SURESI_DOLDU, also a refused or uploaded one: only one lost today without a decision is news
+        if s == "BEKLIYOR_TEKRAR" or s == "SURESI_DOLDU" and (
+                not bugun(satirlar[c].get("bitis_epoch")) or oge(c).get("otomatik_red") or oge(c).get("youtube")):
+            del sinif[c]
+    try:
+        denemeler = bs.oku(vd)["kayitlar"]
+    except bs.DepoKapali as e:
+        if e.neden != "kilit_mesgul":
+            raise
+        denemeler = {}
+    for anahtar, k in denemeler.items():
+        c = anahtar.split("|")[0]
+        satir = satirlar[c].get("sinif") if isinstance(satirlar.get(c), dict) else None
+        if (k["sayi"] < TEKRAR_ALARMI or not bugun(k["son_epoch"]) or k["son_neden"] in kbh.KOTA_NEDENLERI
+                or (satir not in ILERLEYEN_SINIFLAR if satir else oge(c).get("onay") or oge(c).get("youtube"))):
+            continue
+        if sinif.get(c) != "TIKANDI":
+            sinif[c] = "TIKANDI" if k["sayi"] >= bs.DENEME_TAVANI else "BEKLIYOR_TEKRAR"
+    return Counter(sinif.values())
+
+
 def tur_sonu(*, calisma, cikti, satirlar, bekliyor, simdi, kayit=None, uygun=0, hata_sayisi=None, sonuc=None):
     """Kuyruk ve engel kanıtlarını yalnız okur; durum bozuksa sessiz kalmak yerine sınıfını bildirir."""
     try:
@@ -310,19 +358,16 @@ def tur_sonu(*, calisma, cikti, satirlar, bekliyor, simdi, kayit=None, uygun=0, 
         elif any(re.fullmatch(r"GitHub turu sonucu: (?:failure|cancelled|timed_out|beklenirken zaman aşımı)", s)
                  for s in satirlar):
             nedenler["HATA"] += 1
+        ogeler, red = {}, None
         try:
-            liste, _ = bm_depo.oku_sikica(vd / "bekleyenler.json")
-            siniflar = Counter(v.get("sinif", "BILINMIYOR") for v in liste.get("kayitlar", {}).values()
-                               if isinstance(v, dict) and simdi - 86400 <= v.get("son_epoch", 0) <= simdi)
-            for n, s in siniflar.items():
-                nedenler[n] = max(nedenler[n], s)
-        except bm_depo.DepoYok:
-            pass
+            manifest = _manifest_oku()
+            ogeler = manifest.get("ogeler") or {}
+            red = red_ozeti(manifest, simdi)
         except Exception:
             nedenler["KanitOkunamadi"] += 1
-        red = None
         try:
-            red = red_ozeti(_manifest_oku(), simdi)
+            for n, s in _klip_siniflari(vd, simdi, ogeler).items():
+                nedenler[n] = max(nedenler[n], s)
         except Exception:
             nedenler["KanitOkunamadi"] += 1
         sifirlama = None

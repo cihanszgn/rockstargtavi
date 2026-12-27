@@ -207,6 +207,7 @@ def test_round_log_names_the_seat_really_in_use(tail, monkeypatch):
     assert lines[0].startswith("Claude") and "sesi duymaz" in lines[0] and "Neon izle" not in lines[0]
     assert "bekler" in lines[1] and "izle+dinle" not in lines[1]
     assert lines[2].startswith("Neon izle+dinle")
+    assert "belli değil" in ko.koltuk_metni("belirsiz", {})          # every answer of `degerlendiren` has a line
 
 
 def test_big_run_logs_checkout_commit_before_production(tail, monkeypatch):
