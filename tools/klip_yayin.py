@@ -1889,12 +1889,15 @@ def gonderilenler_oku() -> dict:
 def otomatik_bekleyenler(manifest: dict, kayit: dict | None = None) -> list[str]:
     """Otomatik onaylı (geçerli) ve YouTube'a henüz paylaşılmamış öğeler: yüklenmiş ya da yüklenecek, günlük gizli hakkını kullanacaklar.
     `kayit` (güncel paylaşım kaydı) verilirse orada yüklenmiş görünen klip beklemez: bağlantıyı Actions yazar, bu
-    bilgisayardaki manifest onu ancak sonraki gönderimde öğrenir."""
+    bilgisayardaki manifest onu ancak sonraki gönderimde öğrenir. Büyük modda geçerliliği düşen onay (`ko.onay_dustu`)
+    gönderilmeyeceği için hak tutmaz."""
     from klip_gozetim import gizli_tamam
+    hat = _buyuk_hat()
+    ort = hat.ortam() if hat is not None else None
     yuklu = {v.get("id") for v in gizli_tamam(kayit).values()} if kayit else ()
     return sorted(i for i, e in (manifest.get("ogeler") or {}).items()
                   if (e.get("onay") or {}).get("otomatik") is True and ks.onay_gecerli(e) and not e.get("youtube")
-                  and i not in yuklu)
+                  and i not in yuklu and not (ort and ko.onay_dustu(e, ort.b_ayar, ort.simdi)))
 
 
 def _sayi(v) -> float | None:
@@ -1977,7 +1980,9 @@ def _buyuk_sec(hat, ogeler, manifest, sosyal, kayit, gun, ayar, en_cok, en_eski,
     takılan klip `ONAY_GEREK` sınıfında son gününe (`buyuk.oto_son_epoch`) kadar bekler ve tazelik sınırına takılmaz.
     `ara` (turun ortasındaki çağrı): eski klipler yeniden incelenmez, o pay tur başınadır ve son çağrınındır.
     `yayinci_sayisi`: aynı turun çağrıları arasında paylaşılan sayaç."""
-    hat.temizlik(hat.ortam(), manifest)             # §3.6: her turun başında, yalnız kanıtlı referans kümesiyle
+    ort = hat.ortam()
+    hat.temizlik(ort, manifest)                     # §3.6: her turun başında, yalnız kanıtlı referans kümesiyle
+    gonderilen = {v.get("id") for v in kayit.values() if isinstance(v, dict) and v.get("durum") != "birakildi"}
     k = sy.klip_ayari(sosyal)
     hak = (min(k['gizli_gunluk_en_fazla'] - sy.komixi_gizli_sayisi(kayit, gun),
                k['komixi_gunluk_toplam'] - sy.komixi_bugunku_sayi(kayit, gun)) - len(otomatik_bekleyenler(manifest, kayit)))
@@ -2003,8 +2008,10 @@ def _buyuk_sec(hat, ogeler, manifest, sosyal, kayit, gun, ayar, en_cok, en_eski,
                     continue
             except OSError:
                 continue
-        if e.get("otomatik") is not True or ks.onay_gecerli(e) or e.get("beklet") or e.get("youtube"):
+        if e.get("otomatik") is not True or e.get("beklet") or e.get("youtube"):
             continue  # Cio'nun dokunduğu kayıt: otomatik akış almaz
+        if ks.onay_gecerli(e) and (o["id"] in gonderilen or ko.onay_dustu(e, ort.b_ayar, ort.simdi) != "tek_oy"):
+            continue  # onaylı; tek oyu ayarla düşen ve hiç gönderilmemiş klip ikinci hakemle yeniden onaylanabilir
         if (o.get("platformlar") or {}).get("youtube") is False:
             continue
         paket = o.get("paket") or {}

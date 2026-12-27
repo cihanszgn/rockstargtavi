@@ -32,6 +32,7 @@ import klip_yayin as ky  # noqa: E402
 import sosyal_yayinla as sy  # noqa: E402
 import test_komixi_claude_esik as ce  # noqa: E402
 import test_komixi_claude_yedek as cy  # noqa: E402
+import test_v4_e as te  # noqa: E402
 import test_v4_h as h  # noqa: E402
 import test_v4_y as ty  # noqa: E402
 import v4_fikstur as fx  # noqa: E402
@@ -284,6 +285,62 @@ class AyarSonradanDegisince(_TekOy):
         self.assertEqual(ko.gonderim_karari(self.disk(), None, "bilinmiyor", _ayar(False), T0)[:2], ("DUR", "tek_oy"))
         self.assertEqual(len(self.modeller), cagri)
 
+    def _sunucuda(self):
+        """Tek oyla onaylanıp medya sunucusuna konmuş, YouTube'a henüz gitmemiş klip; sonra ayar kapanır."""
+        self.kararli()
+        self.assertIs(self.onayla(elle=False).durum, bs.Durum.TAMAM)
+        self.assertIs(self.yukle().durum, bs.Durum.TAMAM)
+        self.assertEqual(self.dsinif(), "YAYINDA")
+        self.tek = False
+        self.modeller.clear()
+
+    def _tur(self, t):
+        return kbh.aday(self.o, self.disk(), ort=self.ort(t))
+
+    def test_kapaninca_sunucudaki_klip_ikinci_hakemi_bekler_evet_derse_yeni_onayla_cikar(self):
+        self._sunucuda()
+        self.assertFalse(self._tur(T0))
+        self.assertEqual({i: s["sinif"] for i, s in kbh.bekleyenler(self.ort()).items()}, {"klip-1": "BEKLIYOR_KOTA"})
+        t = T0 + DONUS + 60
+        self.puan(6, 8)
+        self.assertTrue(self._tur(t))
+        self.assertIs(self.hat(t).durum, bs.Durum.TAMAM)
+        self.assertEqual(self.modeller, [("codex", ASTRA)])                          # ilk oy saklı, yalnız ikinci hakem sorulur
+        self.assertEqual((self.dsinif(t), self.onayla(elle=False, t=t).durum), ("ONAY_GEREK", bs.Durum.TAMAM))
+        e = self.disk()
+        self.assertEqual((e["onay"]["nesil"], "yayinda" in e, ko.tek_oylu(e), self.dsinif(t)), (2, False, False, "HAZIR"))
+        self.assertIs(self.yukle(t).durum, bs.Durum.TAMAM)
+        self.assertEqual(self.dsinif(t), "YAYINDA")
+        self.assertEqual(ko.gonderim_karari(self.disk(), None, "bilinmiyor", self.ort(t).b_ayar, t).tur, "YENI_NIYET")
+
+    def test_kapaninca_sunucudaki_klibe_ikinci_hakem_hayir_derse_elenir(self):
+        self._sunucuda()
+        t = T0 + DONUS + 60
+        self.puan(6, 3)
+        self.assertTrue(self._tur(t))
+        s = self.hat(t)
+        self.assertIs(s.durum, bs.Durum.KALICI)
+        self.assertTrue(kbh.red_yaz(self.o, s.kanit["kalite"], otomatik=True, ort=self.ort(t)))
+        self.assertNotIn("onay", self.disk())
+
+    def test_ayar_yeniden_acilinca_sunucudaki_klip_kaldigi_yerden_gider(self):
+        self._sunucuda()
+        self.assertEqual(self.dsinif(), "BEKLIYOR_KOTA")
+        self.tek = True
+        self.assertEqual((self.dsinif(), self.disk()["onay"]["nesil"], self.modeller), ("YAYINDA", 1, []))
+
+    def test_kapaninca_youtube_da_olan_ya_da_iki_oylu_klip_yerinde_kalir(self):
+        self._sunucuda()
+        e = {**self.disk(), "youtube": "https://youtu.be/x"}
+        self.assertEqual(self.sinif(e), "YAYINDA")
+        self.setUp()
+        self.puan(8, 8)
+        self.assertIs(self.hat().durum, bs.Durum.TAMAM)
+        self.assertIs(self.onayla(elle=False).durum, bs.Durum.TAMAM)
+        self.assertIs(self.yukle().durum, bs.Durum.TAMAM)
+        self.tek = False
+        self.assertEqual(self.dsinif(), "YAYINDA")
+
     def test_acilinca_bekleyen_klip_model_cagirmadan_ilerler(self):
         self.tek = False
         self.bekler(self.tek_oy())
@@ -315,6 +372,63 @@ class AyarSonradanDegisince(_TekOy):
         self.kararli()
         self.mp4.write_bytes(b"baska-klip" * 300)
         self.assertEqual(self.sinif(), "DEGERLENDIR")
+
+
+class YuklemeHakki(_TekOy, te._Erken):
+    """Gerçek seçici: geçerliliği düşen onay günlük yükleme hakkını tutmaz, klip yeniden seçilebilir."""
+
+    def setUp(self):
+        self.an = T0
+        super().setUp()
+
+    def ort(self, t=None):
+        return super().ort(self.an if t is None else t)
+
+    def tur(self, kayit=None):
+        m = self.manifest()
+        secilen, _ = ky.otomatik_sec(self.ogeler(), m, te.SOSYAL, kayit or {}, "2026-12-19", self.kayar)
+        ks.kaydet(m, self.myol)
+        return [o["id"] for o in secilen]
+
+    def bekleyen(self):
+        return ky.otomatik_bekleyenler(self.manifest())
+
+    def sunucuda(self):
+        i = self.klip("a")
+        self.ikisi_dolu()
+        self.puan(6, 8)
+        self.assertEqual((self.tur(), self.bekleyen()), ([i], [i]))
+        self.assertIs(kbh.yukle(self.oge(i), self.ff, self.uzak, sure=40.0, ort=self.ort()).durum, bs.Durum.TAMAM)
+        self.assertEqual((self.tur(), self.bekleyen()), ([], [i]))
+        self.modeller.clear()
+        return i
+
+    def test_ayar_kapaninca_hak_bosalir_ikinci_hakem_donunce_yeniden_secilir(self):
+        i = self.sunucuda()
+        self.tek = False
+        self.assertEqual((self.bekleyen(), self.tur(), self.modeller), ([], [], []))
+        self.tek = True
+        self.assertEqual((self.bekleyen(), self.tur()), ([i], []))
+        self.tek, self.an = False, T0 + DONUS + 60
+        self.assertEqual((self.tur(), self.modeller, self.bekleyen()), ([i], [("codex", ASTRA)], [i]))
+        self.assertEqual((self.d(i)["onay"]["nesil"], ks.yayinda_gecerli(self.d(i))), (2, False))
+
+    def test_gonderilmis_ya_da_gonderiliyor_olabilir_klip_ikinci_kez_onaylanmaz(self):
+        i = self.sunucuda()
+        self.tek, self.an = False, T0 + DONUS + 60
+        kayit = lambda durum: {f"{i}|klip|youtube|short": {"id": i, "sosyal_tur": "klip", "hesap": "klip", "platform": "youtube",
+                                                           "bicim": "short", "durum": durum, "gizli": True, "zaman": "2026-12-18T09:00:00Z"}}
+        for durum in ("niyet", "tamam", "sahipsiz", "elle_bak"):
+            with self.subTest(durum):
+                self.assertEqual((self.tur(kayit(durum)), self.modeller, self.d(i)["onay"]["nesil"]), ([], [], 1))
+        self.assertEqual((self.tur(kayit("birakildi")), self.d(i)["onay"]["nesil"]), ([i], 2))   # yükleme hiç bitmemişti
+
+    def test_suresi_dolan_onay_hakki_tutmaz_ve_yeniden_secilmez(self):
+        i = self.sunucuda()
+        self.an = self.d(i)["buyuk"]["oto_son_epoch"]
+        self.assertEqual(self.bekleyen(), [i])
+        self.an += 1
+        self.assertEqual((self.bekleyen(), self.tur(), self.modeller), ([], [], []))
 
 
 class YalnizOtomatikGizli(_TekOy):

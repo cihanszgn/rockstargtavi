@@ -166,6 +166,30 @@ def _zincir_ulasir(bas: str, ebeveynler: dict, hedefler: set) -> bool:
     return su in hedefler
 
 
+def _tek_oy_tutar(oge, ayar) -> bool:
+    """Boş ikinci koltuk: yalnız ayar açıkken, yalnız Opus'un oyuyla, yalnız otomatik gizli onayda ve onay anında erken
+    dönecek hakem 6 saat içinde beklenmiyorken."""
+    import klip_juri as kj
+    onay, koltuklar = oge["onay"], oge["kalite"]["juri"]["koltuklar"]
+    return (kj.tek_oy_gecerli(koltuklar.get("neon"), koltuklar["astra"], ayar, _an(onay.get("zaman")))
+            and onay.get("otomatik") is True and onay.get("gizli") is True)
+
+
+def _oto_suresi_tutar(oge, simdi) -> bool:
+    son = _s(oge.get("buyuk")).get("oto_son_epoch")
+    return _sayi(son) and _sayi(simdi) and simdi <= son
+
+
+def onay_dustu(oge, ayar, simdi) -> str:
+    """Verildiğinde geçerli olan otomatik onayı sonradan düşüren neden: "tek_oy" (ayar kapandı), "oto_suresi" (son günü
+    geçti) ya da "". Düşen onay gönderilmez; klip yükleme hakkı da tutmaz."""
+    if _s(_s(oge).get("onay")).get("otomatik") is not True:
+        return ""
+    if tek_oylu(oge) and not _tek_oy_tutar(oge, ayar):
+        return "tek_oy"
+    return "" if _oto_suresi_tutar(oge, simdi) else "oto_suresi"
+
+
 def _degerlendir(oge, ayar, simdi) -> str:
     """İlk tutmayan koşulun adı; hepsi tutuyorsa ''."""
     import klip_juri as kj
@@ -206,11 +230,8 @@ def _degerlendir(oge, ayar, simdi) -> str:
     tutamac = asama["inceleme"].get("medya_sha256")
     koltuklar = _s(juri.get("koltuklar"))
     teslimler = {ad: _s(_s(koltuklar.get(ad)).get("teslim")) for ad in KOLTUKLAR}
-    # boş ikinci koltuk: yalnız ayar açıkken, yalnız Opus'un oyuyla, yalnız otomatik gizli onayda ve onay anında
-    # erken dönecek hakem 6 saat içinde beklenmiyorken
     tek_oy = "bos" in _s(koltuklar.get("astra"))
-    if tek_oy and not (kj.tek_oy_gecerli(koltuklar.get("neon"), koltuklar["astra"], ayar, _an(onay["zaman"]))
-                       and onay.get("otomatik") is True and onay.get("gizli") is True):
+    if tek_oy and not _tek_oy_tutar(oge, ayar):
         return "tek_oy"
     kokler = {d, tutamac}
     inc = _s(asama["inceleme"].get("kanit"))
@@ -297,10 +318,8 @@ def _degerlendir(oge, ayar, simdi) -> str:
     if any(not _hex(dosyalar[a]) or dosyalar[a][:32] not in a for a in adlar4) or dosyalar[y["mp4_1080"]] != d:
         return "yayinda"
     # 10 — otomatik onayın son günü
-    if onay.get("otomatik") is True:
-        son = _s(oge.get("buyuk")).get("oto_son_epoch")
-        if not (_sayi(son) and _sayi(simdi) and simdi <= son):
-            return "oto_suresi"
+    if onay.get("otomatik") is True and not _oto_suresi_tutar(oge, simdi):
+        return "oto_suresi"
     return ""
 
 

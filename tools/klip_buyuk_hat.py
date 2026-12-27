@@ -826,7 +826,9 @@ def _sinifla(o, kayit, ort: Ortam, manifest=None, elle=False) -> tuple[Uygunluk,
     if kayit.get("otomatik_red") is True and not elle:
         return _u("SAHIP_GERI_CEKTI"), None
     if (isinstance(y, dict) and y.get("mp4_1080") and isinstance(onay, dict) and ko._nesil(onay.get("nesil"))
-            and y.get("onay_nesil") == onay["nesil"]):
+            and y.get("onay_nesil") == onay["nesil"]
+            # a single vote whose setting was switched off goes back to waiting for the second judge, unless it is on YouTube
+            and (kayit.get("youtube") or ko.onay_dustu(kayit, ort.b_ayar, ort.simdi) != "tek_oy")):
         return _u("YAYINDA"), None
     try:
         son, tut = _son_gun(o, kayit, ort, manifest), None
