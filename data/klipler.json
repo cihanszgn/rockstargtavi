@@ -9210,6 +9210,7 @@
     "mp4_sha256": "476c488034f712a2270793edc259eddccaf34ce990b958cbd33289659f92ca69"
    },
    "buyuk": {
+    "baglanti_nesil": 1,
     "onay_nesil": 1,
     "oto_son_epoch": 1798656907.6179743
    },
@@ -10276,7 +10277,8 @@
     "video_sha256": "476c488034f712a2270793edc259eddccaf34ce990b958cbd33289659f92ca69",
     "yuklenen_ozet": "5df8dca8729029e849514aa0228b0c3477b242237c96fca55333d350b7ad798c",
     "zaman": "2026-12-27T18:58:29Z"
-   }
+   },
+   "youtube": "https://www.youtube.com/shorts/9KVpQzNW6W0"
   },
   "hype-20261116-2fe94275-klip-01": {
    "buyuk": {
@@ -36741,7 +36743,7 @@
    "tur": "klip"
   }
  },
- "rev": 533,
+ "rev": 534,
  "surum": 1,
  "taban": "https://medya.ctrl-agame.com/v/"
 }
