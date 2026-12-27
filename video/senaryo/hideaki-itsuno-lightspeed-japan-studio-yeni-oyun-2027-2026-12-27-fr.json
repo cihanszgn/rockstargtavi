@@ -1,0 +1,92 @@
+{
+ "id": "hideaki-itsuno-lightspeed-japan-studio-yeni-oyun-2027-2026-12-27",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Un nouveau jeu d'action pourrait être dévoilé en 2027. Selon GamesRadar+, Hideaki Itsuno espère présenter bientôt le projet de LightSpeed Japan Studio.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Hideaki Itsuno vise une annonce 2027",
+    "vurgu": [
+     "annonce",
+     "2027"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "NOUVEAU JEU D'ACTION",
+    "alt": "LightSpeed Japan Studio"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "GamesRadar+ relaie des propos donnés à Famitsu et traduits par Gematsu indiquant que le développement avance bien, sans aucune confirmation officielle.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Le développement de notre nouveau jeu d'action avance bien et les personnages commencent à prendre vie."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE NON CONFIRMÉE",
+    "alt": "GamesRadar+ / Famitsu"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Parti de Capcom en 2024, Itsuno a fondé ce studio avec Tencent pour créer des mécaniques inédites.",
+   "veri": {
+    "baslik": "POINTS CLÉS",
+    "maddeler": [
+     {
+      "metin": "Départ de Capcom en 2024 après Devil May Cry"
+     },
+     {
+      "metin": "LightSpeed Japan Studio fondé avec Tencent"
+     },
+     {
+      "metin": "Aucun titre ni plateforme confirmés"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ÉTAT DU PROJET",
+    "alt": "Annonce officielle attendue"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Qu'attendez-vous du prochain jeu d'action de Hideaki Itsuno ?",
+   "veri": {
+    "cagri": "Qu'attendez-vous du jeu d'Itsuno ?",
+    "alt": "Tout lire sur Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actualité jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

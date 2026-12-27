@@ -1,0 +1,92 @@
+{
+ "id": "hideaki-itsuno-lightspeed-japan-studio-yeni-oyun-2027-2026-12-27",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "A new action game may be revealed in 2027. According to GamesRadar+, Hideaki Itsuno hopes to unveil LightSpeed Japan Studio's project soon.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Hideaki Itsuno Eyes 2027 Reveal",
+    "vurgu": [
+     "2027",
+     "Reveal"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "NEW ACTION GAME",
+    "alt": "LightSpeed Japan Studio"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "GamesRadar+ reports from Famitsu quotes translated by Gematsu that development is going well and characters are coming to life, though there is no official confirmation yet.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Development on our new action game is going well. The characters are starting to come to life!"
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "UNVERIFIED REPORT",
+    "alt": "GamesRadar+ / Famitsu"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "After leaving Capcom in 2024, Itsuno founded the studio with Tencent to pursue fresh gameplay innovations.",
+   "veri": {
+    "baslik": "KEY DETAILS",
+    "maddeler": [
+     {
+      "metin": "Left Capcom in 2024 after Devil May Cry"
+     },
+     {
+      "metin": "Formed LightSpeed Japan Studio with Tencent"
+     },
+     {
+      "metin": "No official title or platforms confirmed"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PROJECT STATUS",
+    "alt": "Awaiting formal reveal"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. What do you hope to see from Itsuno's next game?",
+   "veri": {
+    "cagri": "What do you want from Itsuno's new game?",
+    "alt": "Full story on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Gaming news"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

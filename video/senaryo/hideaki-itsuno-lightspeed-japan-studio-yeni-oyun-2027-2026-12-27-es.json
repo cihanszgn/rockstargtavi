@@ -1,0 +1,91 @@
+{
+ "id": "hideaki-itsuno-lightspeed-japan-studio-yeni-oyun-2027-2026-12-27",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Un nuevo juego de acción podría anunciarse en 2027. Según GamesRadar+, Hideaki Itsuno espera revelar pronto el proyecto de LightSpeed Japan Studio.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Hideaki Itsuno apunta a 2027",
+    "vurgu": [
+     "2027"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "NUEVO JUEGO DE ACCIÓN",
+    "alt": "LightSpeed Japan Studio"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "GamesRadar+ recoge declaraciones de Famitsu traducidas por Gematsu donde afirma que el desarrollo avanza bien y los personajes cobran vida, sin confirmación oficial todavía.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "El desarrollo de nuestro nuevo juego de acción avanza bien y los personajes comienzan a cobrar vida."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "INFORME SIN CONFIRMAR",
+    "alt": "GamesRadar+ / Famitsu"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Tras dejar Capcom en 2024, Itsuno fundó el estudio junto a Tencent buscando innovaciones jugables.",
+   "veri": {
+    "baslik": "CLAVES DEL PROYECTO",
+    "maddeler": [
+     {
+      "metin": "Dejó Capcom en 2024 tras Devil May Cry"
+     },
+     {
+      "metin": "Creó LightSpeed Japan Studio con Tencent"
+     },
+     {
+      "metin": "Sin título ni plataformas confirmadas"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ESTADO ACTUAL",
+    "alt": "A la espera de anuncio"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Qué esperas del próximo juego de Hideaki Itsuno?",
+   "veri": {
+    "cagri": "¿Qué esperas del nuevo juego de Itsuno?",
+    "alt": "Más detalles en Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias de videojuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

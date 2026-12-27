@@ -1,0 +1,92 @@
+{
+ "id": "nintendo-eshop-new-year-sale-switch-2-2026-12-27",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Deux semaines de soldes Switch seraient prévues. GAME Watch a relayé une liste non confirmée du Nintendo eShop pour Switch et Switch 2.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Soldes du Nouvel An sur eShop",
+    "vurgu": [
+     "Soldes",
+     "Nouvel An"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "RUMEUR : NINTENDO ESHOP",
+    "alt": "Relayé par GAME Watch, non confirmé"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "D'après GAME Watch, les tarifs en yens incluraient Minecraft à 3 547 yens et Tales of Eternia Remastered à 3 140 yens pour Switch et Switch 2.",
+   "veri": {
+    "baslik": "Tarifs cités en yens",
+    "maddeler": [
+     {
+      "metin": "Minecraft — 3 547 yens"
+     },
+     {
+      "metin": "Tales of Eternia Remastered — 3 140 yens"
+     },
+     {
+      "metin": "Sélection Switch et Switch 2"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "JEUX MIS EN AVANT",
+    "alt": "Sélection Switch et Switch 2"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "L'opération s'étendrait du 28 décembre au 11 janvier 2027, selon GAME Watch.",
+   "veri": {
+    "etiket": "DÉBUT ANNONCÉ",
+    "tarih": "28 décembre",
+    "not": "Jusqu'au 11 janvier 2027"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "DEUX SEMANES",
+    "alt": "28 décembre au 11 janvier 2027"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Quel titre de cette sélection vous tente le plus ?",
+   "veri": {
+    "cagri": "Tout lire sur Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actualités jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

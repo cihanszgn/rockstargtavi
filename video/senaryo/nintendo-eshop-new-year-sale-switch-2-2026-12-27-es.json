@@ -1,0 +1,92 @@
+{
+ "id": "nintendo-eshop-new-year-sale-switch-2-2026-12-27",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Se rumorean dos semanas de descuentos en Switch. GAME Watch publicó una lista no confirmada para Nintendo eShop en Switch y Switch 2.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Rebajas de Año Nuevo en eShop",
+    "vurgu": [
+     "Rebajas",
+     "Año Nuevo"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "RUMOR: NINTENDO ESHOP",
+    "alt": "Reporte de GAME Watch sin confirmar"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Según GAME Watch, destacan precios en yenes como Minecraft a 3.547 yenes y Tales of Eternia Remastered a 3.140 yenes para Switch y Switch 2.",
+   "veri": {
+    "baslik": "Precios citados en yenes",
+    "maddeler": [
+     {
+      "metin": "Minecraft — 3.547 yenes"
+     },
+     {
+      "metin": "Tales of Eternia Remastered — 3.140 yenes"
+     },
+     {
+      "metin": "Selección de Switch y Switch 2"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "TÍTULOS DESTACADOS",
+    "alt": "Selección de Switch y Switch 2"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "La campaña iría del 28 de diciembre al 11 de enero de 2027, según GAME Watch.",
+   "veri": {
+    "etiket": "INICIO REPORTADO",
+    "tarih": "28 de diciembre",
+    "not": "Hasta el 11 de enero de 2027"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "DOS SEMANAS",
+    "alt": "28 de diciembre a 11 de enero"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Qué juego de esta lista te interesa más?",
+   "veri": {
+    "cagri": "Detalles en Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias diarias de videojuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

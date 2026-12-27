@@ -1,0 +1,92 @@
+{
+ "id": "hideaki-itsuno-lightspeed-japan-studio-yeni-oyun-2027-2026-12-27",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Yeni aksiyon oyunu 2027'de duyurulabilir. GamesRadar+ haberine göre Hideaki Itsuno, LightSpeed Japan Studio projesini yakında tanıtmayı umuyor.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "Hideaki Itsuno'dan 2027 sürprizi mi?",
+    "vurgu": [
+     "2027",
+     "sürprizi"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "YENİ AKSİYON OYUNU",
+    "alt": "LightSpeed Japan Studio"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "GamesRadar+ aktarımına göre geliştirme iyi gidiyor ve karakterler hayat buluyor; ancak resmî teyit yok.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Yeni aksiyon oyunumuzun geliştirmesi iyi gidiyor, karakterler hayat bulmaya başladı."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "TEK KAYNAK İDDİASI",
+    "alt": "GamesRadar+ / Famitsu"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Itsuno, Capcom sonrası Tencent ile kurduğu stüdyoda yepyeni oynanış hedefliyor.",
+   "veri": {
+    "baslik": "ÖNE ÇIKANLAR",
+    "maddeler": [
+     {
+      "metin": "2024'te Capcom'dan ayrılıp yeni stüdyo kurdu"
+     },
+     {
+      "metin": "Tencent ile LightSpeed Japan Studio doğdu"
+     },
+     {
+      "metin": "Ad, platform ve çıkış tarihi henüz yok"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PROJE DETAYLARI",
+    "alt": "Resmî duyuru bekleniyor"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Hideaki Itsuno'nun yeni aksiyon oyunundan ne bekliyorsun?",
+   "veri": {
+    "cagri": "Yeni aksiyon oyunundan ne bekliyorsun?",
+    "alt": "Detaylar Control A Game'de"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
