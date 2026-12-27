@@ -1,6 +1,7 @@
 """Büyük mod için salt okunur tur özeti ve günde bir sessiz durma alarmı."""
 from __future__ import annotations
 
+import contextlib
 import datetime as dt
 import json
 import pathlib
@@ -15,6 +16,28 @@ import klip_kilit
 ARIZA_SINIFLARI = ("BEKLIYOR_KOTA", "BEKLIYOR_TEKRAR", "TIKANDI", "SURESI_DOLDU", "engelli", "engelli_bekliyor",
                    "KanitOkunamadi", "KilitKaydiOkunamadi", "HATA")
 TEKRAR_ALARMI = 2                                   # one failed attempt is only news once the next one fails too
+SINIF_ADI = {                                       # what the owner reads; the names above stay in the code and the log
+    "BEKLIYOR_KOTA": "hakem hakkı dolduğu için bekleyen klip",
+    "BEKLIYOR_TEKRAR": "incelemesi üst üste hata veren klip (yeniden denenecek)",
+    "TIKANDI": "4 denemede incelenemeyen klip (kendiliğinden düzelmez)",
+    "SURESI_DOLDU": "yüklenemeden süresi dolan klip",
+    "engelli": "yapay zekâ hakkı dolduğu için ertelenen iş",
+    "engelli_bekliyor": "yapay zekâ hakkının dönmesini bekleyen yayın",
+    "KanitOkunamadi": "okunamayan kayıt dosyası",
+    "KilitKaydiOkunamadi": "okunamayan kilit kaydı (yeni tur başlayamıyor)",
+    "HATA": "hata veren adım",
+    "DEGERLENDIR": "değerlendirme sırasındaki klip",
+    "ONAY_GEREK": "onay bekleyen klip",
+    "HAZIR": "yüklenmeye hazır klip",
+    "YAYINDA": "sunucuya konmuş klip",
+    "BEKLIYOR_DEPO": "geçici depo dolu olduğu için bekleyen klip",
+    "MEDYA_YOK": "video dosyası bulunamayan klip",
+    "PAKET_BOZUK": "bilgi dosyası bozuk klip",
+    "SESSIZ": "sesi olmayan klip",
+    "REDDEDILDI": "elenen klip",
+    "SAHIP_GERI_CEKTI": "senin geri çektiğin klip",
+}
+SINIFI_BELIRSIZ = "durumu belirlenemeyen klip"
 ILERLEYEN_SINIFLAR = ("DEGERLENDIR", "BEKLIYOR_KOTA", "BEKLIYOR_TEKRAR", "TIKANDI")
 _KILIT_BOZUK = re.compile(r"^(?:Canlı tur atlandı: başka iş|Başka iş|ATLANDI: başka klip işi) çalışıyor \("
                           + re.escape(klip_kilit.KAYIT_OKUNAMIYOR))
@@ -131,18 +154,33 @@ def _son_yargic(vd, sonra: float = 0) -> str | None:
     return None
 
 
+def _donus(bm, vd, simdi, saglayici, model, hak, **tavan) -> float | None:
+    """When a provider's pause or its own daily cap (`hak`, until midnight) ends; None when neither holds it."""
+    ep = bm.saglayici_soguma_bitisi(saglayici, model, veri_dizin=vd, simdi=simdi)[0]
+    kalan = bm.butce_ozeti(veri_dizin=vd, simdi=simdi, ayar=tavan).get("oncelik_kalan", {}).get("komixi", {}).get(hak, 1)
+    return ep if kalan > 0 else max(ep or 0, bm._tarih_epoch(bm._ist_yarin_gece_yarisi_str(simdi)))
+
+
 def _neon_donusu(bm, vd, simdi=None) -> float | None:
     """When a Neon seat can answer again; None when nothing stands in its way. The subscription seat is only tried
-    while the API is refused for billing, and each has its own daily cap (both end at midnight)."""
-    def bitis(saglayici, **tavan):
-        ep = bm.saglayici_soguma_bitisi(saglayici, bm.NEON_MODEL, veri_dizin=vd, simdi=simdi)[0]
-        kalan = bm.butce_ozeti(veri_dizin=vd, simdi=simdi, ayar=tavan).get("oncelik_kalan", {}).get("komixi", {}).get("neon", 1)
-        return ep if kalan > 0 else max(ep or 0, bm._tarih_epoch(bm._ist_yarin_gece_yarisi_str(simdi)))
-    api = bitis("gemini")
+    while the API is refused for billing; used-up credit does not come back by itself, so its time is then the only one."""
+    api = _donus(bm, vd, simdi, "gemini", bm.NEON_MODEL, "neon")
     if api is None or not bm.odeme_tukendi_aktif("gemini", bm.NEON_MODEL, veri_dizin=vd, simdi=simdi):
         return api
-    abonelik = bitis("antigravity", _neon_transport_tavan=_antigravity_tavani(bm))
-    return None if abonelik is None else min(api, abonelik)
+    return _donus(bm, vd, simdi, "antigravity", bm.NEON_MODEL, "neon", _neon_transport_tavan=_antigravity_tavani(bm))
+
+
+def _ikinci_hakem(bm, vd, simdi, kim) -> str:
+    """Said while Claude scores the clips but none of them can pass: both second judges are out, and one vote is not
+    enough (setting off, or one of the two is back soon). Else ""."""
+    import klip_juri as kj
+    donus = (_neon_donusu(bm, vd, simdi), _donus(bm, vd, simdi, "codex", bm.ASTRA_MODEL, "astra"))
+    if kim != "claude" or None in donus:
+        return ""
+    if kj.tek_oy_acik({"buyuk_model": bm.buyuk_model_ayari()}) and min(donus) - simdi > kj.TEK_OY_EN_AZ_SN:
+        return ""
+    return ("Puanı yeten klipler ikinci hakemi bekliyor: Astra'nın da Gemini'nin de hakkı dolu "
+            f"(en erken dönüş: {_saat(min(donus))}).")
 
 
 def degerlendiren(bm, vd, simdi=None) -> tuple[str, float | None]:
@@ -193,6 +231,8 @@ def nobet_bildir(*, calisma, cikti, simdi=None):
                 satirlar.append({"neon": "klipleri yeniden Neon değerlendiriyor.",
                                  "claude": f"Neon'un hakkı doldu, klipleri Claude değerlendiriyor{ne_zaman}.",
                                  "yok": f"Neon'dan sonra Claude da kullanılamıyor, klipler bekliyor{ne_zaman}."}[kim])
+                if ikinci := _ikinci_hakem(bm, vd, an, kim):
+                    satirlar.append(ikinci)
             if satirlar and not _telegram("Komixi: " + "\n".join(satirlar)):
                 cikti("UYARI: değerlendiren değişikliği Telegram'a gönderilemedi; sonraki turda yeniden denenir")
                 return
@@ -253,8 +293,9 @@ def butce_gunlugu(cikti, *, veri_dizin=None, simdi=None):
         cikti(f"Komixi bütçesi: okunamadı ({type(e).__name__})")
 
 
-def sessiz_alarm(*, calisma, cikti, simdi, bekliyor, kayit, nedenler, sifirlama=None, red=None):
-    """Durumu göndermeden önce rezerve eder: ağ hatasında bile aynı gün ikinci deneme yoktur."""
+def sessiz_alarm(*, calisma, cikti, simdi, bekliyor, kayit, nedenler, sifirlama=None, red=None, ikinci=""):
+    """Durumu göndermeden önce rezerve eder: ağ hatasında bile aynı gün ikinci deneme yoktur. `sifirlama`: kotanın
+    dönüş anı; `ikinci`: ikinci hakem bekleniyorsa onu söyleyen cümle."""
     try:
         son = max((_epoch(v.get("zaman") or v.get("niyet_zamani")) for v in gizli_tamam(kayit).values()), default=0)
         ariza = any(nedenler.get(n) for n in ARIZA_SINIFLARI)
@@ -274,9 +315,14 @@ def sessiz_alarm(*, calisma, cikti, simdi, bekliyor, kayit, nedenler, sifirlama=
             bm_depo.yaz_atomik(yol, {"gun": gun})
         baslik = ("son 24 saatte gizli YouTube yüklemesi yok" if simdi - son >= 86400
                   else "otomatik gizli YouTube yükleme hatası")
+        adlar = Counter()
+        for n, s in sorted(nedenler.items()):
+            adlar[SINIF_ADI.get(n, SINIFI_BELIRSIZ)] += s
         metin = (f"Komixi: {baslik}; bekleyen: {bekliyor}.\n"
-                 + ("\n".join(f"{n}: {s}" for n, s in sorted(nedenler.items()) if s)
-                    or ("" if red else f"SINIFI_BILINMIYOR: {bekliyor}"))).rstrip("\n")
+                 + ("\n".join(f"{ad}: {s}" for ad, s in adlar.items() if s)
+                    or ("" if red else f"{SINIFI_BELIRSIZ}: {bekliyor}"))).rstrip("\n")
+        if ikinci:
+            metin += f"\n{ikinci}"
         if red:
             metin += (f"\nSon 24 saatte {red['adet']} klip elendi, geçen yok. Nedeni: "
                       + ", ".join(f"{ad} ({n})" for ad, n in red["nedenler"]) + ".")
@@ -285,7 +331,7 @@ def sessiz_alarm(*, calisma, cikti, simdi, bekliyor, kayit, nedenler, sifirlama=
                 metin += (f"\nPuanı yetmeyen {red['puanli']} klipte en yüksek puan {red['en_yuksek']:g}, "
                           f"sınır {klip_juri.sinir_metni(red['sinir'], red['claude_sinir'])}.")
         if sifirlama:
-            metin += f"\nKota sıfırlanması: {sifirlama}"
+            metin += f"\nKota sıfırlanması: {_saat(sifirlama)}"
         ok = _telegram(metin)
         cikti("Sessiz durma alarmı: " + ("Telegram gönderildi" if ok else "Telegram gönderilemedi; günlük deneme kaydedildi"))
     except Exception as e:  # gözlem hiçbir durumda üretim turunu düşürmez
@@ -374,18 +420,22 @@ def tur_sonu(*, calisma, cikti, satirlar, bekliyor, simdi, kayit=None, uygun=0, 
         durum = bm_engel.kanal_durumu("komixi", simdi, veri_dizin=vd)
         if durum.get("engelli"):
             nedenler["engelli"] = max(1, nedenler["engelli"])
-            sifirlama = dt.datetime.fromtimestamp(durum["bitis_epoch"], ZoneInfo("Europe/Istanbul")).isoformat()
+            sifirlama = durum["bitis_epoch"]
         else:
             try:
                 eski, _ = bm_depo.oku_sikica(vd / "engelli.json")
-                if _epoch(eski.get("en_erken_sifirlama")) > simdi:
-                    sifirlama = eski["en_erken_sifirlama"]
+                if (an := bm._tarih_epoch(eski.get("en_erken_sifirlama")) or 0) > simdi:
+                    sifirlama = an
             except bm_depo.DepoYok:
                 pass
             except Exception:
                 nedenler["KanitOkunamadi"] += 1
+        ikinci = ""
+        with contextlib.suppress(Exception):         # the alarm goes out without this sentence rather than not at all
+            if bm.buyuk_model_ayari().get("claude_yedek") is True:
+                ikinci = _ikinci_hakem(bm, vd, simdi, degerlendiren(bm, vd, simdi)[0])
         sessiz_alarm(calisma=calisma, cikti=cikti, simdi=simdi, bekliyor=uygun,
                      kayit=klip_yayin.gonderilenler_oku() if kayit is None else kayit,
-                     nedenler=nedenler, sifirlama=sifirlama, red=red)
+                     nedenler=nedenler, sifirlama=sifirlama, red=red, ikinci=ikinci)
     except Exception as e:
         cikti(f"UYARI: tur gözlemi tamamlanamadı: {type(e).__name__}")

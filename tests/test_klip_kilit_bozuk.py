@@ -184,4 +184,4 @@ def test_kurtarilamayan_kayit_mevcut_alarmi_calar(d, surec, tmp_path, monkeypatc
         kl.Kilit(d, 'x').al()
     kg.tur_sonu(calisma=tmp_path, cikti=lambda s: None, satirlar=[satir.format(e.value.sahip)] * 3, bekliyor=0,
                 simdi=time.time(), kayit={})
-    assert len(mesajlar) == 1 and 'KilitKaydiOkunamadi: 1' in mesajlar[0]
+    assert len(mesajlar) == 1 and 'okunamayan kilit kaydı (yeni tur başlayamıyor): 1' in mesajlar[0]

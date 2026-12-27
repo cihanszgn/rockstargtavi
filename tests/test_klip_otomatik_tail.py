@@ -279,9 +279,9 @@ def test_big_run_alerts_once_for_stall_and_records_reason_counts(tail, monkeypat
     assert run(phase) == 1
     assert len(messages) == 1
     assert "bekleyen: 0" in messages[0]
-    assert "BEKLIYOR\\_KOTA: 1" in messages[0]                # escaped: a bare underscore makes Telegram drop it
-    assert "KanitOkunamadi: 1" in messages[0]
-    assert "HATA: 1" in messages[0]
+    assert "hakem hakkı dolduğu için bekleyen klip: 1" in messages[0]
+    assert "okunamayan kayıt dosyası: 1" in messages[0]
+    assert "hata veren adım: 1" in messages[0]
 
 
 def test_big_summary_counts_successful_private_uploads_from_phase_result(tail, monkeypatch):
@@ -447,7 +447,7 @@ def test_repeated_queue_failure_alerts_once_before_private_phase(tail, monkeypat
     assert [run(lambda: 0) for _ in range(2)] == [1, 1]
     assert "upload" not in events
     assert len(messages) == 1
-    assert "HATA: 1" in messages[0]
+    assert "hata veren adım: 1" in messages[0]
 
 
 @pytest.mark.parametrize("title", ["Ring Bearer Boss'u TEK ATTIM", "Bearer of Bad News"])

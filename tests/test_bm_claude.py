@@ -237,10 +237,13 @@ def test_nobet_gercekten_yanitlayani_soyler(v4, video, tmp_path, monkeypatch, du
     kg.nobet_bildir(calisma=tmp_path, cikti=satir.append, simdi=_T0 + 1)
     kg.butce_gunlugu(satir.append, veri_dizin=v4.vd, simdi=_T0 + 1)
     assert len(giden) == 1 and 'Claude değerlendiriyor' in giden[0]
-    bitis = bm.saglayici_soguma_bitisi('gemini', bm.NEON_MODEL, veri_dizin=v4.vd, simdi=_T0)[0]
-    bitis = bitis or bm._tarih_epoch(bm._ist_yarin_gece_yarisi_str(_T0))         # no pause: its own cap, until midnight
+    bitis = bm.saglayici_soguma_bitisi('gemini', bm.NEON_MODEL, veri_dizin=v4.vd, simdi=_T0)[0] if durum == 'api_429' else None
+    bitis = bitis or bm._tarih_epoch(bm._ist_yarin_gece_yarisi_str(_T0))         # its own cap, until midnight; a used-up credit has no end
     assert f'bekleme sonu: {kg._saat(bitis)}' in giden[0]
-    assert any('yerine Claude bakıyor' in s for s in satir) and ko.kalite_ozeti().startswith('Claude izler')
+    assert any('yerine Claude bakıyor' in s for s in satir)
+    with monkeypatch.context() as m:
+        m.setattr(kg.time, 'time', lambda: _T0 + 1)                              # only the last day's answers name a judge
+        assert ko.kalite_ozeti().startswith('Claude izler')
     with pytest.raises(bm.BuyukModelEngelli):
         _cagir(v4.vd, k, medya=[video], ayar={**ayar, 'claude_yedek': False}, simdi=_T0 + 2)
     kg.nobet_bildir(calisma=tmp_path, cikti=satir.append, simdi=_T0 + 3)

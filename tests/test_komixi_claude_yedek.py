@@ -611,5 +611,5 @@ class NobetSatiri(_Yedek):
                     self.assertTrue(go._claude_satiri({"kim": kim, "bugun": 1, "tavan": 40, "neon_bitis": kg._saat(bitis), "sinir": "7",
                                                        "ucretli_kapali": None}).startswith("Komixi'yi şu an değerlendiren yok: "))
                 self.assertEqual([s for s, _ in haber], [0.3, 55])                    # günde bir; tek hata sessiz
-                self.assertIn("BEKLIYOR_TEKRAR: 1", haber[0][1])
-                self.assertIn("TIKANDI: 1", haber[1][1])
+                self.assertIn("incelemesi üst üste hata veren klip (yeniden denenecek): 1", haber[0][1])
+                self.assertIn("4 denemede incelenemeyen klip (kendiliğinden düzelmez): 1", haber[1][1])

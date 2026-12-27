@@ -11,6 +11,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "tools"))
 import klip_gozetim as kg
 import klip_yayin as ky
 
+QUOTA, FAILING, BLOCKED, UNREADABLE = ("hakem hakkı dolduğu için bekleyen klip", "incelemesi üst üste hata veren klip (yeniden denenecek)",
+                                       "4 denemede incelenemeyen klip (kendiliğinden düzelmez)", "okunamayan kayıt dosyası")
+
 
 @pytest.fixture
 def alarm(tmp_path, monkeypatch):
@@ -22,7 +25,7 @@ def alarm(tmp_path, monkeypatch):
     def run(**kw):
         args = dict(calisma=tmp_path, cikti=lines.append, simdi=now, bekliyor=3,
                     kayit={}, nedenler={"BEKLIYOR_KOTA": 2, "ONAY_GEREK": 1},
-                    sifirlama="2026-12-21 18:00 Europe/Istanbul")
+                    sifirlama=now + 10800)
         args.update(kw)
         kg.sessiz_alarm(**args)
 
@@ -49,7 +52,7 @@ def test_alarm_lists_counts_reset_and_no_secrets(alarm):
     run, messages, *_ = alarm
     run()
     assert len(messages) == 1
-    for part in ("24", "bekleyen: 3", "BEKLIYOR_KOTA: 2", "ONAY_GEREK: 1", "18:00"):
+    for part in ("24", "bekleyen: 3", f"{QUOTA}: 2", "onay bekleyen klip: 1", "Kota sıfırlanması: 21.12 18:00"):
         assert part in messages[0]
 
 
@@ -72,7 +75,19 @@ def test_public_or_failed_upload_does_not_suppress_stall(alarm):
 def test_failure_class_alerts_even_without_waiting_count(alarm, reason):
     run, messages, *_ = alarm
     run(bekliyor=0, nedenler={reason: 1})
-    assert f"{reason}: 1" in messages[0]
+    assert f"{kg.SINIF_ADI[reason]}: 1" in messages[0]
+
+
+def test_owner_reads_no_class_name_and_no_machine_time(alarm):
+    """Every class the line can write, one this file does not know yet, and the time a quota ends."""
+    import re
+    run, messages, *_ = alarm
+    known = {"PAKET_BOZUK", "BEKLIYOR_DEPO", "MEDYA_YOK", "SESSIZ", "REDDEDILDI", "HAZIR", "ONAY_GEREK", "YAYINDA", "SURESI_DOLDU",
+             "SAHIP_GERI_CEKTI", "DEGERLENDIR", "BEKLIYOR_KOTA", "BEKLIYOR_TEKRAR", "TIKANDI", *kg.ARIZA_SINIFLARI}
+    run(nedenler={n: 1 for n in known | {"YENI_SINIF", "BILINMIYOR"}})
+    text = messages[0]
+    assert not re.search(r"[A-ZÇĞİÖŞÜ]{3,}|\w_\w|engelli|Okunamadi|T\d\d:|[+]03", text), text
+    assert text.count(": 1\n") == len(known) and "durumu belirlenemeyen klip: 2\n" in text   # each class has its own name
 
 
 def test_no_waiting_and_no_failure_does_not_alert(alarm):
@@ -110,7 +125,7 @@ def test_run_end_reads_queue_classes_and_known_reset(alarm, monkeypatch):
     monkeypatch.setattr(bm, "veri_dizini", lambda: vd)
     monkeypatch.setattr(bm_engel, "kanal_durumu", lambda *a, **kw: {"engelli": True, "bitis_epoch": now + 3600})
     kg.tur_sonu(calisma=work, cikti=lines.append, satirlar=[], bekliyor=0, simdi=now, kayit={})
-    for part in ("bekleyen: 0", "BEKLIYOR_KOTA: 2", "ONAY_GEREK: 1", "engelli: 1", "16:00:00+03:00"):
+    for part in ("bekleyen: 0", f"{QUOTA}: 2", "onay bekleyen klip: 1", "ertelenen iş: 1", "Kota sıfırlanması: 21.12 16:00"):
         assert part in messages[0]
 
 
@@ -121,7 +136,7 @@ def test_bad_queue_and_blocker_evidence_still_alerts(alarm, monkeypatch):
     (work / "engelli.json").write_text("broken")
     monkeypatch.setattr(bm, "veri_dizini", lambda: work)
     kg.tur_sonu(calisma=work, cikti=lines.append, satirlar=[], bekliyor=0, simdi=now, kayit={})
-    assert "KanitOkunamadi: 2" in messages[0]
+    assert f"{UNREADABLE}: 2" in messages[0]
 
 
 def test_corrupt_state_or_atomic_write_failure_never_sends(alarm, monkeypatch):
@@ -202,7 +217,7 @@ def test_failed_private_workflow_is_failure_evidence(alarm, monkeypatch):
     kg.tur_sonu(calisma=work, cikti=lines.append,
                 satirlar=["GitHub turu sonucu: failure"], bekliyor=0, simdi=now, kayit={})
     assert len(messages) == 1
-    assert "HATA: 1" in messages[0]
+    assert "hata veren adım: 1" in messages[0]
 
 @pytest.fixture
 def stuck(alarm, monkeypatch):
@@ -245,11 +260,11 @@ def test_review_that_fails_twice_in_a_row_alerts_and_one_failure_does_not(stuck)
     attempt("a", now + 900, bs.Sonuc.tamam({}))
     assert end({"a": "DEGERLENDIR"}, when=now + 901) is None
     fails("b", 2)
-    assert "BEKLIYOR_TEKRAR: 1" in end({"a": "DEGERLENDIR", "b": "DEGERLENDIR"})   # the row is written before the review
+    assert f"{FAILING}: 1" in end({"a": "DEGERLENDIR", "b": "DEGERLENDIR"})   # the row is written before the review
     assert end({"b": "BEKLIYOR_TEKRAR"}) is None                     # once a day
 
 
-@pytest.mark.parametrize("count,text", [(2, "BEKLIYOR_TEKRAR: 1"), (3, "BEKLIYOR_TEKRAR: 1"), (4, "TIKANDI: 1")])
+@pytest.mark.parametrize("count,text", [(2, f"{FAILING}: 1"), (3, f"{FAILING}: 1"), (4, f"{BLOCKED}: 1")])
 def test_a_failing_raw_cut_has_no_row_yet_and_still_alerts(stuck, count, text):
     attempt, fails, end, vd, now = stuck
     fails("a", count)
@@ -260,7 +275,7 @@ def test_a_blocked_clip_alerts_every_day_until_it_moves(stuck):
     attempt, fails, end, vd, now = stuck
     fails("a", 4)
     for day in range(3):
-        assert "TIKANDI: 1" in end({"a": "TIKANDI"}, when=now + 86400 * day)
+        assert f"{BLOCKED}: 1" in end({"a": "TIKANDI"}, when=now + 86400 * day)
     assert end(when=now + 86400 * 3) is None
 
 
@@ -277,7 +292,7 @@ def test_old_or_quota_failures_are_not_a_failing_review(stuck):
     assert end() is None
     fails("quota", 3, why="saglayici_engelli")
     text = end({"quota": "BEKLIYOR_KOTA"})
-    assert "BEKLIYOR_KOTA: 1" in text and "BEKLIYOR_TEKRAR" not in text
+    assert f"{QUOTA}: 1" in text and FAILING not in text
 
 
 def test_only_a_clip_that_ran_out_of_time_today_without_a_decision_alerts(stuck):
@@ -287,7 +302,7 @@ def test_only_a_clip_that_ran_out_of_time_today_without_a_decision_alerts(stuck)
              "refused": late, "uploaded": late, "r": "REDDEDILDI", "w": "SAHIP_GERI_CEKTI"}
     items = {"refused": {"otomatik_red": {"neden": "x"}}, "uploaded": {"youtube": "u"}}
     assert end(quiet, items) is None
-    assert "SURESI_DOLDU: 1" in end({**quiet, "a": late}, items)
+    assert "yüklenemeden süresi dolan klip: 1" in end({**quiet, "a": late}, items)
 
 
 def test_closed_attempt_store_alerts_and_a_busy_one_does_not(stuck, monkeypatch):
@@ -298,7 +313,7 @@ def test_closed_attempt_store_alerts_and_a_busy_one_does_not(stuck, monkeypatch)
         assert end() is None
     fails("a", 1)
     (vd / "denemeler.json").write_text("{", encoding="utf-8")
-    assert "KanitOkunamadi: 1" in end()
+    assert f"{UNREADABLE}: 1" in end()
 
 
 @pytest.mark.parametrize("title", ["BÜYÜK HATA YAPTILAR!", "Son engelli parkur"])
@@ -321,17 +336,17 @@ def test_producer_block_is_failure_evidence(alarm, monkeypatch):
     monkeypatch.setattr(bm, "veri_dizini", lambda: work)
     kg.tur_sonu(calisma=work, cikti=lines.append, bekliyor=0, simdi=now, kayit={},
                 satirlar=["  A: engelli_bekliyor (en erken sıfırlanma: ?): kota"])
-    assert "engelli: 1" in messages[0]
+    assert "ertelenen iş: 1" in messages[0]
 
 
 def test_alarm_text_is_escaped_for_telegram(alarm, monkeypatch):
-    """The n8n node sends old Markdown: one bare underscore (BEKLIYOR_KOTA) makes Telegram drop the whole message."""
+    """The n8n node sends old Markdown: one bare underscore (a reason without a name) makes Telegram drop the whole message."""
     import re
     run, *_ = alarm
     raw = []
     monkeypatch.setattr(ky, "telegram_gonder", lambda text: raw.append(text) or True)
-    run(nedenler={"BEKLIYOR_KOTA": 2})
-    assert "BEKLIYOR\\_KOTA: 2" in raw[0] and not re.search(r"(?<!\\)_", raw[0])
+    run(red={"adet": 1, "nedenler": [("başka neden: yeni_neden", 1)], "puanli": 0})
+    assert "yeni\\_neden" in raw[0] and not re.search(r"(?<!\\)_", raw[0])
 
 
 def rejected(when, first=None, second=None, limit=7.0, approved=False, why=None):
@@ -436,7 +451,7 @@ def test_unreadable_manifest_never_breaks_the_alarm(alarm, monkeypatch):
     for bad in (lambda: (_ for _ in ()).throw(OSError("disk")), lambda: {"ogeler": {"a": 3, "b": {"kalite": {"zaman": 5}}}}):
         monkeypatch.setattr(kg, "_manifest_oku", bad)
         kg.tur_sonu(calisma=work, cikti=lines.append, satirlar=[], bekliyor=0, simdi=now, kayit={})
-    assert messages == ["Komixi: son 24 saatte gizli YouTube yüklemesi yok; bekleyen: 0.\nKanitOkunamadi: 1"]
+    assert messages == ["Komixi: son 24 saatte gizli YouTube yüklemesi yok; bekleyen: 0.\nokunamayan kayıt dosyası: 1"]
 
 
 @pytest.fixture
@@ -517,6 +532,44 @@ def test_no_judge_is_named_when_nobody_answered_lately_or_neon_is_out(seat, monk
     assert who(86406) == ("belirsiz", None)
     answers("gemini", 8)
     assert who(9) == ("neon", None)
+
+
+def test_owner_is_told_that_clips_wait_for_the_second_judge_and_until_when(seat, monkeypatch):
+    """Neon and Astra out: Claude scores the clips, but none can pass before one of the two is back."""
+    import buyuk_model as bm
+    tell, answers, blocked, flags, messages, vd, now = seat
+    hour = 3600
+    back = {"gemini": 6 * hour, "antigravity": 25 * hour, "codex": 90 * hour}      # the API's credit is used up: only a guess
+    monkeypatch.setattr(bm, "saglayici_soguma_bitisi", lambda s, m, **kw: (now + back[s], "limit") if back.get(s) else (None, None))
+    monkeypatch.setattr(bm, "odeme_tukendi_aktif", lambda *a, **kw: True)
+
+    def both(when=2):
+        """The line for a changed seat and the daily alarm of the same round."""
+        messages.clear()
+        for name in ("klip-nobet.json", "klip-sessiz-alarm.json"):
+            (vd.parent / name).unlink(missing_ok=True)
+        tell(when)
+        kg.tur_sonu(calisma=vd.parent, cikti=lambda s: None, satirlar=["a: BEKLIYOR_KOTA"], bekliyor=0, simdi=now + when, kayit={})
+        assert len(messages) == 2, messages
+        return messages
+
+    def waits(until):
+        return f"Puanı yeten klipler ikinci hakemi bekliyor: Astra'nın da Gemini'nin de hakkı dolu (en erken dönüş: {until})."
+    answers("claude", 1)
+    assert all(waits("22.12 16:00") in m for m in both())
+    assert "bekleme sonu: 22.12 16:00" in messages[0]                # not the guess for a credit that does not come back
+    back["codex"] = 8 * hour
+    assert all(waits("21.12 23:00") in m for m in both())
+    flags.update(claude_tek_oy=True, claude_min_puan=6)              # one vote is enough while the nearer one is far away
+    assert not any("ikinci hakem" in m for m in both())
+    back["codex"] = 5 * hour
+    assert all(waits("21.12 20:00") in m for m in both())
+    flags["claude_tek_oy"] = False
+    back["codex"] = None                                             # Astra can be asked: nothing waits for a second judge
+    assert not any("ikinci hakem" in m for m in both())
+    back["codex"] = 5 * hour
+    blocked(10)                                                      # no first judge either
+    assert not any("ikinci hakem" in m for m in both(11))
 
 
 def test_paid_use_is_told_once_until_the_owner_reopens(seat):
