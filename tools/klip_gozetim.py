@@ -220,7 +220,7 @@ def nobet_bildir(*, calisma, cikti, simdi=None):
             bitis = None if kim == "neon" else _neon_donusu(bm, vd, simdi)
             yeni = {"kim": kim, "ucretli": (ucretli.get("zaman") or "?") if ucretli else None,
                     "zaman": eski.get("zaman", 0) if kim == onceki else an}
-            ne_zaman = f" (Neon'un bekleme sonu: {_saat(bitis)})" if bitis else ""
+            ne_zaman = f" (Gemini'nin bekleme sonu: {_saat(bitis)})" if bitis else ""
             satirlar = []
             if ucretli and yeni["ucretli"] != eski.get("ucretli"):
                 satirlar.append(("Claude'un ücretli kullanım kaydı okunamadı; güvenli olsun diye Claude'u kapalı sayıyorum. "
@@ -228,9 +228,9 @@ def nobet_bildir(*, calisma, cikti, simdi=None):
                                  else "Claude ücretli ek kullanıma geçti, kapattım. ")
                                 + "Sen açana kadar kapalı kalır (açmak: py tools/bm_claude.py ucretli-ac).")
             if kim != onceki:
-                satirlar.append({"neon": "klipleri yeniden Neon değerlendiriyor.",
-                                 "claude": f"Neon'un hakkı doldu, klipleri Claude değerlendiriyor{ne_zaman}.",
-                                 "yok": f"Neon'dan sonra Claude da kullanılamıyor, klipler bekliyor{ne_zaman}."}[kim])
+                satirlar.append({"neon": "klipleri yeniden Gemini değerlendiriyor.",
+                                 "claude": f"Gemini'nin hakkı doldu, klipleri Claude değerlendiriyor{ne_zaman}.",
+                                 "yok": f"Gemini'den sonra Claude da kullanılamıyor, klipler bekliyor{ne_zaman}."}[kim])
                 if ikinci := _ikinci_hakem(bm, vd, an, kim):
                     satirlar.append(ikinci)
             if satirlar and not _telegram("Komixi: " + "\n".join(satirlar)):
@@ -283,10 +283,10 @@ def butce_gunlugu(cikti, *, veri_dizin=None, simdi=None):
         cikti("Komixi bütçesi: " + "; ".join(satir(m) for m in ("neon", "astra")))
         kim, bitis = degerlendiren(bm, vd, simdi)
         if kim == "belirsiz":
-            cikti("Komixi: " + ("Neon hakkı dolu, Claude'dan henüz cevap yok" if bitis else "son 24 saatte cevap veren hakem yok"))
+            cikti("Komixi: " + ("Gemini hakkı dolu, Claude'dan henüz cevap yok" if bitis else "son 24 saatte cevap veren hakem yok"))
         elif kim != "neon":
             import bm_claude
-            cikti("Komixi: Neon hakkı dolu, " + (
+            cikti("Komixi: Gemini hakkı dolu, " + (
                 f"yerine Claude bakıyor (bugün {bm_claude.bugun(vd, simdi)}/{bm_claude.gunluk_tavan(bm.buyuk_model_ayari())})"
                 if kim == "claude" else "Claude da kullanılamıyor; değerlendirme bekliyor"))
     except Exception as e:

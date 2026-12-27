@@ -75,7 +75,7 @@ ACIKLAMA: dict[str, tuple[str, str]] = {
     "klip.gizli_gunluk_en_fazla": ("Komixi klipleri", "Günde en çok kaç gizli klip yüklenir."),
     "klip.gizli_calisma_basina_en_fazla": ("Komixi klipleri", "Her çalışmada en çok kaç gizli klip yüklenir."),
     "klip.komixi_gunluk_toplam": ("Komixi klipleri", "Komixi kanalına günde açık + gizli toplam en çok kaç Shorts gider."),
-    "klip.juri_min_puan": ("Komixi klipleri", "Komik an jürisinin onay eşiği (en az iki farklı yapay zekâ ailesinin oyları)."),
+    "klip.juri_min_puan": ("Komixi klipleri", "Komik an jürisinde bir klibin geçme puanı. Her hakem kendi sınırını geçmeli. İkinci hakem yokken ne olacağını \"Claude'un tek oyu yetsin mi\" ayarı belirler."),
     "klip.otomatik_kuyruk_gun": ("Komixi klipleri", "Günlük sınıra takılan klip sırada en çok bu kadar gün bekler."),
 
     "buyuk_model.komixi_etkin": ("Yapay zekâ kullanımı", "Komixi işlerinde büyük yapay zekâ modeli kullanılır mı."),

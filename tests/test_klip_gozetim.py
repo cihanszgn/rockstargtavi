@@ -490,7 +490,7 @@ def test_each_change_of_the_judging_seat_is_told_once(seat):
     answers("gemini", 50, ok=False)
     assert tell(60) == 2                                             # the pause ran out, but no Neon call has worked yet
     answers("gemini", 70)
-    assert [tell(80), tell(81)] == [3, 3] and "yeniden Neon" in messages[2] and "bekleme sonu" not in messages[2]
+    assert [tell(80), tell(81)] == [3, 3] and "yeniden Gemini" in messages[2] and "bekleme sonu" not in messages[2]
     flags["claude_yedek"] = False
     blocked(90)
     assert tell(100) == 3                                            # stand-in switched off: nothing to report
@@ -508,7 +508,7 @@ def test_only_the_first_seat_and_the_scans_show_who_judges(seat):
     blocked(7, rol="komixi_vod_tara"), blocked(8, rol="komixi_juri_ikinci_neon"), blocked(9, rol="haber_ozet")
     assert tell(10) == 1 and kg.degerlendiren(bm, vd, now + 10)[0] == "claude"
     answers("gemini", 11, rol="komixi_vod_tara")
-    assert tell(12) == 2 and "yeniden Neon" in messages[1]
+    assert tell(12) == 2 and "yeniden Gemini" in messages[1]
 
 
 def test_no_judge_is_named_when_nobody_answered_lately_or_neon_is_out(seat, monkeypatch):
@@ -550,7 +550,7 @@ def test_owner_is_told_that_clips_wait_for_the_second_judge_and_until_when(seat,
             (vd.parent / name).unlink(missing_ok=True)
         tell(when)
         kg.tur_sonu(calisma=vd.parent, cikti=lambda s: None, satirlar=["a: BEKLIYOR_KOTA"], bekliyor=0, simdi=now + when, kayit={})
-        assert len(messages) == 2, messages
+        assert len(messages) == 2 and "Neon" not in "".join(messages), messages       # the panel calls it Gemini
         return messages
 
     def waits(until):

@@ -566,7 +566,7 @@ class NobetSatiri(_Yedek):
         out = []
         with mock.patch.object(bm, "buyuk_model_ayari", return_value=ayar):
             kg.butce_gunlugu(out.append, veri_dizin=self.vd, simdi=simdi)
-        return [s for s in out if "Neon hakkı" in s]
+        return [s for s in out if "Gemini hakkı" in s]
 
     def test_neon_dolu_claude_calisiyor_neon_donunce_satir_kalkar(self):
         self.assertEqual(self.satirlar(), [])

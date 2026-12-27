@@ -414,11 +414,11 @@ def _buyuk_hat_satirlari(h: Any) -> list[str]:
 
 def _claude_satiri(c: dict[str, Any]) -> str:
     istek = f"bugün {'?' if c['bugun'] is None else c['bugun']}/{c['tavan']} istek"
-    parantez = f"({istek}; Neon'un bekleme sonu: {c['neon_bitis']})"
-    s = {"neon": f"Komixi'yi Neon değerlendiriyor (Claude {istek})",
+    parantez = f"({istek}; Gemini'nin bekleme sonu: {c['neon_bitis']})"
+    s = {"neon": f"Komixi'yi Gemini değerlendiriyor (Claude {istek})",
          "claude": f"Komixi'yi şu an Claude değerlendiriyor {parantez}",
          "yok": f"Komixi değerlendirmesi bekliyor, Claude da kullanılamıyor {parantez}",
-         "belirsiz": (f"Komixi'yi şu an değerlendiren yok: Neon'un hakkı dolu, Claude'dan henüz cevap yok {parantez}"
+         "belirsiz": (f"Komixi'yi şu an değerlendiren yok: Gemini'nin hakkı dolu, Claude'dan henüz cevap yok {parantez}"
                       if c["neon_bitis"] else f"Komixi'de son 24 saatte cevap veren hakem yok (Claude {istek})")}[c["kim"]]
     s += f". Geçme puanı {c['sinir']}"
     if c["ucretli_kapali"]:
@@ -447,11 +447,11 @@ def ozet_metni(ozet: dict[str, Any]) -> str:
                         f"Videosu bekleyen haber: {v['adet']}, en eskisi {v['en_eski_saat']} saat")
     b = ozet["butce"]
     satirlar.append("")
-    satirlar.append(f"Büyük model bütçe: Neon {b['neon']}/{b['neon_tavan']} · Astra {b['astra']}/{b['astra_tavan']}")
+    satirlar.append(f"Büyük model bütçe: Gemini {b['neon']}/{b['neon_tavan']} · Astra {b['astra']}/{b['astra_tavan']}")
     onc = b.get("oncelikler") or {}
     if onc:
         # Kullanılan ve bugün gerçekten kalan çağrı (diğer katmanların ayrılmış tabanı düşülmüş hâli).
-        for ad, m in (("Neon", "neon"), ("Astra", "astra")):
+        for ad, m in (("Gemini", "neon"), ("Astra", "astra")):
             parcalar = " · ".join(
                 f"{KATMAN_ETIKETI.get(kt, kt)} {v.get(m, 0)} kullanıldı, {v.get(m + '_kalan', 0)} kaldı"
                 for kt, v in onc.items()

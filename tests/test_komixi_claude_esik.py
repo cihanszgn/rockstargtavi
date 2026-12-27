@@ -405,6 +405,11 @@ class Bildirimler(_Esik):
         for parca in (f'"{st.deger_metni(None)}" yazıyorsa genel', "En az 5", "en çok genel"):
             self.assertIn(parca, metin)
         self.assertIn("buyuk_model.claude_min_puan", st.BASLIK)
+        genel = st.ACIKLAMA["klip.juri_min_puan"][1]                  # tek oy ayarı açıkken iki aile sözü tutulmuyordu
+        self.assertNotIn("aile", genel)
+        self.assertIn("Her hakem kendi", genel)
+        self.assertIn("\"%s\"" % st.BASLIK["buyuk_model.claude_tek_oy"], genel)
+        self.assertFalse([a for a, (_, m) in st.ACIKLAMA.items() if "Neon" in m + st.BASLIK.get(a, "")])
 
 
 if __name__ == "__main__":
