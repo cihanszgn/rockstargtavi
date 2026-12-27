@@ -114,7 +114,19 @@ class BuyukModelCliHatasi(BuyukModelHatasi):
 
 
 class _KotaHatasi(BuyukModelCliHatasi):
-    """Internal marker: the provider itself reported a usage limit (decided once, on the CLI's own text)."""
+    """Internal marker: the provider itself reported a usage limit (decided once, on the CLI's own text).
+    A transport that knows more sets `bitis` (reset epoch) and `modeller` (every model the limit covers).
+    `yerel`: our own pause, not a limit the provider answered with (never written to the shared board)."""
+
+    yerel = False
+
+    def __init__(self, mesaj: str, *, cli_metni: str = "", bitis: float | None = None, modeller=()) -> None:
+        super().__init__(mesaj, cli_metni=cli_metni)
+        self.bitis, self.modeller = bitis, tuple(modeller)
+
+
+class _GirisGecersiz(_KotaHatasi):
+    """The CLI login was refused: no model work was done, so everything is refunded and the provider cools down."""
 
 
 class BuyukModelEngelli(BuyukModelHatasi):
@@ -851,10 +863,12 @@ def _gercek_kota_kaydet_epoch(
     simdi: float | None = None,
     varsayilan_saat: float = 2.0,
     pano_yaz: bool = True,
+    bitis: float | None = None,
 ) -> float:
-    """Same as gercek_kota_kaydet but returns the reset moment as epoch seconds (zone-free, F2)."""
+    """Same as gercek_kota_kaydet but returns the reset moment as epoch seconds (zone-free, F2). `bitis`: a reset
+    moment the transport already knows; otherwise it is read from the error text."""
     now = time.time() if simdi is None else float(simdi)
-    bitis = kota_bitisi_coz(hata_metni, now) or (now + varsayilan_saat * 3600)
+    bitis = bitis or kota_bitisi_coz(hata_metni, now) or (now + varsayilan_saat * 3600)
     if _on_odeme_tukendi(hata_metni):
         bitis = max(bitis, now + 6 * 3600)
     bitis_yerel = _yerel_zaman_str(bitis)
@@ -928,6 +942,8 @@ def _tavan_pay_ve_tabanlar(
                     paylar[str(k)] = f
             except (TypeError, ValueError):
                 pass
+    if bm.get("_astra_tarama") is True:  # a scan asking Astra (`cagir`): half of the komixi share, the rest is the seats'
+        paylar["komixi"] = paylar.get("komixi", 0.0) / 2
     tabanlar = {k: float(ONCELIK_TABANLARI.get(k, 0.0)) for k in paylar}
     if isinstance(bm.get("oncelik_tabanlari"), dict):
         for k, v in bm["oncelik_tabanlari"].items():
@@ -1742,19 +1758,33 @@ def _codex_cli_calistir(
     prompt: str,
     *,
     model: str = ASTRA_MODEL,
+    medyalar: list[pathlib.Path] | None = None,
     gorseller: list[pathlib.Path] | None = None,
     sema: dict[str, Any] | None = None,
     timeout: int = 300,
     dikis=None,
 ) -> tuple[str, dict[str, Any]]:
-    """Run headless Codex CLI isolated from user config/rules, prompt on stdin."""
+    """Run headless Codex CLI isolated from user config/rules, prompt on stdin. A video travels as Claude's contact
+    sheets with the same no-audio rule; `dikis` checks the sources before they are read and again before the spawn."""
     _model_yasak_kontrol(model)
     try:
         cmd_base = codex_komutu()
     except BuyukModelHatasi as e:
         raise _GonderimOncesiHata(str(e)) from e
-    with tempfile.TemporaryDirectory(prefix="codex-iso-") as td:
+    kaynaklar = [pathlib.Path(x) for x in (*(medyalar or []), *(gorseller or []))]
+    with (tempfile.TemporaryDirectory(prefix="codex-iso-") as td,
+          tempfile.TemporaryDirectory(prefix="komixi-kare-", ignore_cleanup_errors=True) as kare_dizini):
         tdp = pathlib.Path(td)
+        if medyalar:
+            if dikis is not None:
+                dikis(kaynaklar)
+            try:
+                prompt, gorseller = _bm_claude().dosyali_girdi(prompt, medyalar, gorseller or [],
+                                                               pathlib.Path(kare_dizini), timeout)
+            except _GonderimOncesiHata:
+                raise
+            except (OSError, ValueError, subprocess.SubprocessError, BuyukModelHatasi) as e:
+                raise _GonderimOncesiHata(f"Video kareleri hazırlanamadı ({type(e).__name__})") from e
         cmd = [
             *cmd_base,
             "exec",
@@ -1788,7 +1818,7 @@ def _codex_cli_calistir(
         env = os.environ.copy()
         env["PYTHONUTF8"] = "1"
         if dikis is not None:  # v4 M9: digest of every file argument, immediately before the spawn
-            dikis([pathlib.Path(img) for img in gorseller or []])
+            dikis(kaynaklar)
         try:
             r = subprocess.run(
                 cmd,
@@ -1833,7 +1863,7 @@ def _codex_cli_calistir(
             )
         if not son_mesaj.strip():
             raise BuyukModelHatasi("Codex CLI boş yanıt döndürdü")
-        return son_mesaj.strip(), {}
+        return son_mesaj.strip(), {"ses_dinlenmedi": True} if medyalar else {}
 
 
 # ---------------------------------------------------------------- Unified Orchestration
@@ -1847,7 +1877,8 @@ def _sema_talimati(sema: dict[str, Any] | None) -> str:
     )
 
 
-_PROMPT_SEMA_SAGLAYICILAR = frozenset({"gemini", "antigravity"})
+SES_DUYMAYANLAR = frozenset({"claude", "codex"})  # they judge a video from still frames and the transcript
+_PROMPT_SEMA_SAGLAYICILAR = frozenset({"gemini", "antigravity", "claude"})
 
 
 def _tek_saglayici_cagir(
@@ -1869,6 +1900,7 @@ def _tek_saglayici_cagir(
     butce_iade=None,
     tek_gonderim: bool = False,
     dikis=None,
+    sinyal=None,
 ) -> tuple[Any, dict[str, Any]]:
     """Invoke one provider with 1x retry on JSON/schema error and 1x retry on transient 5xx.
 
@@ -1916,10 +1948,13 @@ def _tek_saglayici_cagir(
                 sadece_ses=sadece_ses,
                 dikis=dikis,
             )
+        if saglayici in SES_DUYMAYANLAR and sadece_ses and medyalar:
+            raise _GonderimOncesiHata("Bu hakem ses girdisini dinleyemez")
         if saglayici == "codex":
             return _codex_cli_calistir(
                 p_metin,
                 model=model,
+                medyalar=medyalar,
                 gorseller=gorseller,
                 sema=etkin_sema,
                 timeout=timeout,
@@ -1929,6 +1964,9 @@ def _tek_saglayici_cagir(
             import bm_antigravity
             return bm_antigravity.calistir(p_metin, medyalar=medyalar, gorseller=gorseller,
                                            timeout=timeout, dikis=dikis)
+        if saglayici == "claude":
+            return _bm_claude().calistir(p_metin, model=model, medyalar=medyalar, gorseller=gorseller,
+                                         timeout=timeout, dikis=dikis, sinyal=sinyal)
         raise _GonderimOncesiHata(f"Desteklenmeyen sağlayıcı: {saglayici}")
 
     while True:
@@ -1949,6 +1987,8 @@ def _tek_saglayici_cagir(
                     time.sleep(retry_bekle_sn)
                 continue
             raise BuyukModelHatasi(f"{saglayici} CLI zaman aşımı ({timeout} sn, {1 if tek_gonderim else 2} deneme)") from e
+        except _KotaHatasi:
+            raise  # the transport classified its own error (reset time, covered models)
         except (BuyukModelHatasi, OSError) as e:
             hata_str = str(e)
             # Text the CLI itself produced. A plain BuyukModelHatasi (a runner without echo, or a test fake) is
@@ -2007,6 +2047,42 @@ def _bm_anlik():
     return bm_anlik
 
 
+def _bm_claude():
+    import bm_claude
+    return bm_claude
+
+
+def claude_devralabilir(rol: str = "", *, ayar: dict[str, Any] | None = None, veri_dizin: pathlib.Path | None = None,
+                        simdi: float | None = None) -> bool:
+    """True when a Komixi call that Neon refuses right now would reach Claude: flag on, CLI present, no cooldown, its
+    own daily cap not used up. The Neon ledger does not matter here. Read-only; the call itself decides again."""
+    bc, vd = _bm_claude(), veri_dizin or veri_dizini(ayar)
+    b_ayar = {**buyuk_model_ayari(), **(ayar or {})}
+    if b_ayar.get("claude_yedek") is not True or not bc.ustlenir(rol) or bc.ucretli_kapali(vd):
+        return False
+    try:
+        bc.komut()
+        hak = bc.hak_var(vd, bc.gunluk_tavan(b_ayar), simdi, rol)
+    except BuyukModelHatasi:
+        return False
+    return hak and saglayici_musait("claude", bc.rol_modeli(rol), veri_dizin=vd, simdi=simdi)
+
+
+def astra_devralabilir(rol: str, *, oncelik: str = "komixi", ayar: dict[str, Any] | None = None,
+                       veri_dizin: pathlib.Path | None = None, simdi: float | None = None) -> bool:
+    """True when a finished clip that Neon refuses right now would reach Astra in the first seat. Read-only; the call
+    itself decides again."""
+    vd = veri_dizin or veri_dizini(ayar)
+    if ({**buyuk_model_ayari(), **(ayar or {})}.get("claude_yedek") is not True
+            or rol != _bm_claude().ILK_KOLTUK_ROLU or not saglayici_musait("codex", ASTRA_MODEL, veri_dizin=vd, simdi=simdi)):
+        return False
+    try:
+        codex_komutu()
+        return _butce_kontrol_ve_ayir("astra", oncelik, veri_dizin=vd, ayar=ayar, simdi=simdi, tuket=False)[0]
+    except BuyukModelHatasi:
+        return False
+
+
 def _tutamacli_cagir(rol: str, prompt: str, medya: list, gorseller: list, kw: dict[str, Any]) -> dict[str, Any]:
     """v4 §3.10: handle (`Anlik`) and proof (`Kanit`) inputs. Sent from the store path inside `kullan()` or from the
     proof's private path; every file is digested at the last seam (M9); the response cache is skipped (K1)."""
@@ -2062,9 +2138,15 @@ def cagir(
     vd = veri_dizin or veri_dizini(ayar)
     proxy_bilgi = (bool(proxy), int(proxy_yukseklik), proxy_fps, bool(sadece_ses))
 
-    # Media containing video/audio requires Neon native watch+listen; Codex CLI cannot ingest video/audio.
+    # Media containing video/audio goes to Neon, the only judge that watches and listens natively.
     video_veya_ses_var = any(p.suffix.lower() in (VIDEO_UZANTI | SES_UZANTI) for p in medyalar)
-    if video_veya_ses_var:
+    claude_yedek = {**buyuk_model_ayari(), **(ayar or {})}.get("claude_yedek") is True
+    vekiller = {"claude"}  # stand-ins of this call; their cached answers never replace a judge that is back
+    if tercih == "claude":  # the second seat next to Astra's first vote; nobody stands in for it here
+        if not _bm_claude().ustlenir(rol):
+            raise BuyukModelHatasi(f"{rol}: Claude bu koltuğa oturmaz")
+        adaylar = [("claude", _bm_claude().rol_modeli(rol), "neon")]
+    elif video_veya_ses_var:
         adaylar = [("gemini", NEON_MODEL, "neon")]
     elif tercih == "astra":
         adaylar = [("codex", ASTRA_MODEL, "astra")]
@@ -2078,8 +2160,17 @@ def cagir(
     # Same Neon family, subscription transport only after an API billing block. It does not enable
     # cross-family fallback, so the jury's independent GPT seat remains unchanged.
     if str(rol).startswith("komixi_") or (rol == "derleme_aciklama" and oncelik == "komixi"):
+        neon_var = any(aday[0] == "gemini" for aday in adaylar)
         adaylar = [a for aday in adaylar for a in
                    ([aday, ("antigravity", NEON_MODEL, "neon")] if aday[0] == "gemini" else [aday])]
+        # Cio 2026-12-27: when Neon has no allowance Claude stands in for it (never in the second seat of a Neon or
+        # Claude first vote), always last, so the next call goes to Neon again as soon as Neon is back. A finished
+        # clip goes to Astra before Claude; Claude then takes the second seat (`klip_buyuk_hat._astra`).
+        if neon_var and claude_yedek and _bm_claude().ustlenir(rol):
+            if rol == _bm_claude().ILK_KOLTUK_ROLU:
+                vekiller.add("codex")
+                adaylar = [a for a in adaylar if a[0] != "codex"] + [("codex", ASTRA_MODEL, "astra")]
+            adaylar.append(("claude", _bm_claude().rol_modeli(rol), "neon"))
     api_on_odeme = False
 
     # v4 §3.4/§3.10: a claim-bound call needs the cut-over ledger and never touches the cache.
@@ -2100,10 +2191,40 @@ def cagir(
     # (`devredilen`): one request did leave the machine, so the claim stays counted and cannot loop.
     makbuz_devri: set[str] = set()
     devredilen: set[str] = set()
+    # A claim can take each seat's receipt once, and a returned receipt cannot be taken again. While Claude still
+    # follows for the same seat an unsent attempt therefore keeps its receipt here instead of returning it.
+    bekletilen: set[str] = set()
+
+    def _ardil(mk: str) -> bool:
+        """Claude still follows for this seat in the current call (closure over the loop's `saglayici`)."""
+        return gonderim is not None and saglayici != "claude" and ("claude", mk) in {(a[0], a[2]) for a in adaylar}
 
     def _gonderim_geri(mk: str, iade: bool) -> None:
-        if gonderim is not None and mk not in devredilen:
+        if _ardil(mk):
+            (bekletilen if iade and mk not in devredilen else makbuz_devri).add(mk)
+        elif gonderim is not None and mk not in devredilen:
             gonderim.geri(mk, iade=iade)
+
+    def _makbuz_birak() -> None:
+        """Nothing will be sent for the held receipts any more: hand them back."""
+        while bekletilen:
+            gonderim.geri(bekletilen.pop(), iade=True)
+
+    def _claude_sogut(modeller, metin: str, bitis: float | None, *, giris: bool = False, pano: bool = False) -> float:
+        """Cool down every model given (none: all). `pano`: a real limit the service answered with, which every other
+        tool on this subscription hits too; our own pauses (login, warning) stay in the local file."""
+        bc = _bm_claude()
+        return max(_gercek_kota_kaydet_epoch("claude", m, metin, veri_dizin=vd, simdi=simdi, pano_yaz=pano, bitis=bitis,
+                                             varsayilan_saat=bc.GIRIS_BEKLEME_SAAT if giris else 2.0)
+                   for m in (modeller or bc.MODELLER))
+
+    def _claude_isareti(isaret: dict[str, Any]) -> None:
+        """Paid extra usage closes Claude until the owner reopens it (Cio approves every spend); a usage-limit
+        warning pauses each model until its own window resets, before the allowance runs into paid usage."""
+        if isaret["ucretli"]:
+            _bm_claude().ucretli_kapat(vd, f"{rol}: yanıt ücretli ek kullanımdan geldi", simdi)
+        for m, bitis in isaret["uyari"].items():
+            _claude_sogut((m,), "Claude kullanım uyarısı: sınıra yaklaşıldı", bitis)
 
     def _odeme_reddi_iade(mk: str) -> bool:
         """Refund the unit of a billing-refused attempt; True only with a proven ledger refund."""
@@ -2122,31 +2243,43 @@ def cagir(
         if rez is not None:
             _bm_defter().kapat(rez, simdi=simdi)  # dispatched: the spend is final, a late refund cannot take it
 
-    # 1. Check SHA-256 content cache for primary (or fallback if primary is in cooldown)
+    def _kredi_isareti() -> dict[str, bool]:
+        """Marks the API row refused for billing (HTTP 402): its `sifirlama` is only our next look, since a used-up
+        prepaid credit does not come back by itself. The same decision opens the Antigravity seat below."""
+        return {"odeme_bitti": True} if saglayici == "gemini" and api_on_odeme else {}
+
+    def _onbellekten(saglayici: str, model: str) -> dict[str, Any] | None:
+        anahtar = _onbellek_anahtari(
+            rol=rol,
+            model=model,
+            prompt=prompt,
+            medyalar=medyalar,
+            gorseller=gorsel_yollar,
+            sema=sema,
+            proxy_bilgi=proxy_bilgi,
+        )
+        cache_yolu = vd / "onbellek" / f"{anahtar}.json"
+        cached = _json_oku(cache_yolu, None)
+        if isinstance(cached, dict) and "veri" in cached:
+            if sema is None or not sema_dogrula(cached["veri"], sema, opsiyonel_null=True):
+                return {
+                    "veri": cached["veri"],
+                    "model": cached.get("model", model),
+                    "saglayici": cached.get("saglayici", saglayici),
+                    "onbellek": True,
+                    "sure_sn": 0.0,
+                    "degraded": False,
+                    "yonlendirildi": model != adaylar[0][1],
+                }
+        return None
+
+    # 1. Check SHA-256 content cache for primary (or fallback if primary is in cooldown). A stand-in's own answers are
+    #    looked up only when its turn comes: its review must not replace Neon once Neon is back.
     if onbellek:
         for saglayici, model, _ in adaylar:
-            anahtar = _onbellek_anahtari(
-                rol=rol,
-                model=model,
-                prompt=prompt,
-                medyalar=medyalar,
-                gorseller=gorsel_yollar,
-                sema=sema,
-                proxy_bilgi=proxy_bilgi,
-            )
-            cache_yolu = vd / "onbellek" / f"{anahtar}.json"
-            cached = _json_oku(cache_yolu, None)
-            if isinstance(cached, dict) and "veri" in cached:
-                if sema is None or not sema_dogrula(cached["veri"], sema, opsiyonel_null=True):
-                    return {
-                        "veri": cached["veri"],
-                        "model": cached.get("model", model),
-                        "saglayici": cached.get("saglayici", saglayici),
-                        "onbellek": True,
-                        "sure_sn": 0.0,
-                        "degraded": False,
-                        "yonlendirildi": model != adaylar[0][1],
-                    }
+            cached = _onbellekten(saglayici, model) if saglayici not in vekiller else None
+            if cached is not None:
+                return cached
 
     # 2. Try authorized big providers in priority order
     durumlar: dict[str, Any] = {}
@@ -2157,6 +2290,19 @@ def cagir(
         if saglayici == "antigravity" and not api_on_odeme:
             continue
         _model_yasak_kontrol(model)
+        if saglayici in vekiller and onbellek:
+            cached = _onbellekten(saglayici, model)
+            if cached is not None:
+                return cached
+        if saglayici == "claude" and not claude_yedek:
+            hepsi_butce = False
+            durumlar[f"{saglayici}/{model}"] = {"durum": "kapali", "neden": "claude_yedek ayarı kapalı"}
+            continue
+        if saglayici == "claude" and _bm_claude().ucretli_kapali(vd):
+            hepsi_butce = False
+            durumlar[f"{saglayici}/{model}"] = {"durum": "ucretli_kapali",
+                                                "neden": "ücretli ek kullanım görüldü; sahip açana kadar kapalı"}
+            continue
         # a) Check shared quota board & local real-quota cooldowns
         soguma_ep, soguma_nedeni = saglayici_soguma_bitisi(saglayici, model, veri_dizin=vd, simdi=simdi)
         if saglayici == "gemini":
@@ -2170,7 +2316,8 @@ def cagir(
                 api_on_odeme = True
             hepsi_butce = False
             s_str = _ist_sonra_str(0, soguma_ep)  # IST, like every en_erken_sifirlama (F2)
-            durumlar[f"{saglayici}/{model}"] = {"durum": "kota_soguma", "sifirlama": s_str, "neden": soguma_nedeni}
+            durumlar[f"{saglayici}/{model}"] = {"durum": "kota_soguma", "sifirlama": s_str, "neden": soguma_nedeni,
+                                                **_kredi_isareti()}
             sifirlamalar.append((soguma_ep, s_str))
             continue
 
@@ -2181,18 +2328,40 @@ def cagir(
             butce_ayar = copy.deepcopy(ayar or {})
             cap = {**buyuk_model_ayari(), **butce_ayar}.get("antigravity_gunluk_tavan", 20)
             if type(cap) is not int or cap < 0:
+                _makbuz_birak()
                 raise BuyukModelHatasi("Geçersiz Antigravity günlük tavanı")
             butce_ayar["_neon_transport_tavan"] = cap
+        elif saglayici == "codex" and oncelik == "komixi" and claude_yedek and _bm_claude().tarama_mi(rol):
+            # While Neon is out Astra also scores the clips. A refused scan goes on to Claude by itself.
+            butce_ayar = {**(ayar or {}), "_astra_tarama": True}
 
         # b) Prepare atomic pre-call budget reservation & pre-send refund callbacks
         def _ayir(mk=model_kisa):
             # v4 F4/F7: the dispatch counter is taken BEFORE the budget unit and before the subprocess; a refused
             # counter (ceiling reached, claim stale) sends nothing and reserves nothing.
+            if saglayici == "claude":
+                bekleme = saglayici_soguma_bitisi(saglayici, model, veri_dizin=vd, simdi=simdi)[0]
+                if bekleme is not None or _bm_claude().ucretli_kapali(vd):
+                    # this call's own first attempt closed or paused Claude: its format retry is not sent
+                    durdu = _KotaHatasi("Claude bu çağrının ilk yanıtından sonra kapandı", cli_metni="usage limit",
+                                        bitis=bekleme, modeller=(model,))
+                    durdu.yerel = True
+                    raise durdu
+                tavan = _bm_claude().gunluk_tavan({**buyuk_model_ayari(), **(ayar or {})})
+                if not _bm_claude().hak_al(vd, tavan, simdi, rol):
+                    raise BuyukModelButceDoldu(f"Claude günlük tavanı dolu ({tavan}; tarama payı {tavan // 2})",
+                                               en_erken_sifirlama=_ist_yarin_gece_yarisi_str(simdi))
             if mk in makbuz_devri:
                 makbuz_devri.discard(mk)
-                devredilen.add(mk)  # the billing-refused attempt's receipt carries this dispatch
+                devredilen.add(mk)  # the refused attempt's receipt carries this dispatch
+            elif mk in bekletilen:
+                bekletilen.discard(mk)  # the unsent attempt's receipt, still refundable
             elif gonderim is not None and not gonderim.al(mk):
+                if saglayici == "claude":
+                    _bm_claude().hak_geri(vd, simdi, rol)
                 raise _GonderimTavani(f"{mk}: gönderim tavanı dolu ya da deneme talebi geçersiz")
+            if saglayici == "claude":
+                return  # Claude has its own daily counter; the ledger below is Neon's, Antigravity's and Astra's
             try:
                 if gecis:
                     _rez_kapat(mk)  # the previous attempt of this call was dispatched
@@ -2213,12 +2382,14 @@ def cagir(
                 )
 
         def _iade(mk=model_kisa):
-            if gecis:  # refund exactly the unit this call reserved, once (L6/L8)
+            if saglayici == "claude":
+                iade_tamam = _bm_claude().hak_geri(vd, simdi, rol)
+            elif gecis:  # refund exactly the unit this call reserved, once (L6/L8)
                 rez = acik_rez.pop(mk, None)
                 iade_tamam = rez is not None and _bm_defter().iade(rez, simdi=simdi) is True
             else:
                 iade_tamam = _butce_iade_kanitli(mk, oncelik, veri_dizin=vd, ayar=ayar, simdi=simdi) is True
-            _gonderim_geri(mk, iade_tamam)  # the counter drops only with a proven ledger refund (F7)
+            _gonderim_geri(mk, iade_tamam)  # the counter drops only with a proven refund (F7)
 
         # c) Execute CLI call (reserves budget atomically BEFORE every subprocess attempt)
         t0 = time.monotonic()
@@ -2241,6 +2412,7 @@ def cagir(
                 butce_iade=_iade,
                 tek_gonderim=tek_gonderim,
                 dikis=_dikis,
+                **({"sinyal": _claude_isareti} if saglayici == "claude" else {}),
             )
             sure_sn = round(time.monotonic() - t0, 2)
             _rez_kapat(model_kisa)
@@ -2248,6 +2420,7 @@ def cagir(
             # The ledger lock is shared by every provider: trying the fallback would only wait for the same lock
             # again and then report "budget full until midnight". Surface it as itself — retryable in ~5 min,
             # one wait (heyet-1 F9).
+            _makbuz_birak()
             raise
         except _GonderimTavani as ge:
             hepsi_butce = False
@@ -2256,7 +2429,8 @@ def cagir(
         except BuyukModelButceDoldu as be:
             yarin_str = be.en_erken_sifirlama or _ist_yarin_gece_yarisi_str(simdi)
             durumlar[f"{saglayici}/{model}"] = {
-                "durum": "butce_kilidi_mesgul" if isinstance(be, BuyukModelKilitMesgul) else "butce_doldu",
+                "durum": ("butce_kilidi_mesgul" if isinstance(be, BuyukModelKilitMesgul)
+                          else "defter_kapali" if getattr(be, "defter_kapali", False) else "butce_doldu"),
                 "sifirlama": yarin_str,
                 "neden": _temiz_metin(be.neden, 200),
             }
@@ -2267,6 +2441,7 @@ def cagir(
             if isinstance(e.__cause__, _DikisHatasi):
                 # v4 M9: the bytes about to leave are not the expected edge. Refunded like any pre-send failure,
                 # but never retried on another provider: the stage must take a new snapshot.
+                _makbuz_birak()
                 raise _bm_anlik().AnlikBozuldu(str(e)) from e
             sure_sn = round(time.monotonic() - t0, 2)
             hata_str = str(e)
@@ -2279,8 +2454,12 @@ def cagir(
                 # the same-family subscription seat of this call if one follows (never to another family).
                 if gonderim is not None and any(a[0] == "antigravity" and a[2] == model_kisa for a in adaylar):
                     makbuz_devri.add(model_kisa)
+            elif isinstance(e, _GirisGecersiz):
+                _iade()  # refused at the door: unit, daily cap and receipt come back; the cooldown stops a loop
             else:
                 _rez_kapat(model_kisa)  # anything still open here was dispatched
+                if kota_mu and _ardil(model_kisa):
+                    makbuz_devri.add(model_kisa)  # refused for quota: the claim's one receipt also carries Claude
             _gunluk_yaz(vd, {
                 "zaman_utc": _utc_iso(simdi),
                 "rol": rol,
@@ -2296,14 +2475,25 @@ def cagir(
                 if saglayici == "gemini" and _on_odeme_tukendi(e.cli_metni):
                     api_on_odeme = True
                 hepsi_butce = False
-                ep = _gercek_kota_kaydet_epoch(saglayici, model, e.cli_metni, veri_dizin=vd, simdi=simdi)
+                if saglayici == "claude" and e.yerel:
+                    ep = e.bitis  # closed or paused by this call's own first attempt, which recorded it already
+                    if ep is None:  # paid usage: no pause of its own, or reopening would leave Claude waiting
+                        durumlar[f"{saglayici}/{model}"] = {"durum": "ucretli_kapali", "neden": _temiz_metin(hata_str, 200)}
+                        continue
+                elif saglayici == "claude":
+                    giris = isinstance(e, _GirisGecersiz)
+                    ep = _claude_sogut(e.modeller, e.cli_metni, e.bitis, giris=giris, pano=not giris)
+                else:
+                    ep = _gercek_kota_kaydet_epoch(saglayici, model, e.cli_metni, veri_dizin=vd, simdi=simdi)
                 s_str = _ist_sonra_str(0, ep)  # IST for the caller; the board got host-local time (F2)
-                durumlar[f"{saglayici}/{model}"] = {"durum": "kota_hatasi", "sifirlama": s_str, "neden": _temiz_metin(hata_str, 200)}
+                durumlar[f"{saglayici}/{model}"] = {"durum": "kota_hatasi", "sifirlama": s_str, "neden": _temiz_metin(hata_str, 200),
+                                                    **_kredi_isareti()}
                 sifirlamalar.append((ep, s_str))
                 continue
             if tek_gonderim and not isinstance(e.__cause__, _GonderimOncesiHata):
                 # v4 F4: a dispatched failure belongs to the stage (one counted attempt); no second dispatch to
                 # another provider inside the same call. Pre-send failures were refunded and may fall over.
+                _makbuz_birak()
                 raise
             hepsi_butce = False
             if isinstance(e.__cause__, _GonderimOncesiHata):
@@ -2312,6 +2502,7 @@ def cagir(
             continue
 
         # Success: budget already reserved atomically before call; persist cache
+        _makbuz_birak()
         if onbellek:
             anahtar = _onbellek_anahtari(
                 rol=rol,
@@ -2361,6 +2552,7 @@ def cagir(
         return sonuc
 
     # 3. Fail-closed: no big model succeeded
+    _makbuz_birak()
     en_erken = min(sifirlamalar, key=lambda x: x[0])[1] if sifirlamalar else None
     neden_parcalari = [f"{k}={v.get('durum')}({v.get('neden', '')[:80]})" for k, v in durumlar.items()]
     neden = f"Büyük model kullanılamıyor ({rol}): " + "; ".join(neden_parcalari)
@@ -2378,6 +2570,7 @@ def cagir(
         simdi=simdi,
         oncelik=oncelik,
     )
+    _gunluk_yaz(vd, {"zaman_utc": _utc_iso(simdi), "rol": rol, "oncelik": oncelik, "olay": "engelli", "ok": False})
     if hepsi_butce and durumlar:
         raise BuyukModelButceDoldu(neden, en_erken_sifirlama=en_erken, saglayicilar=durumlar)
     raise BuyukModelEngelli(neden, en_erken_sifirlama=en_erken, saglayicilar=durumlar, butce_siniri=False)

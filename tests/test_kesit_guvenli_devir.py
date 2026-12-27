@@ -93,13 +93,46 @@ def test_accepted_grant_survives_deadline_and_repeated_polls_need_real_progress(
             t.start()
             with pytest.raises(kl.DevirErtelendi):
                 n.nokta()
-            assert ready.wait(3)
+            assert ready.wait(30)
             assert json.loads((tmp_path / kl.DEVIR_ADI).read_text())["calisan"] == os.getpid()
         with kl.OncelikIstegi(tmp_path, "second") as second:
             assert second.iste()
             assert n.nokta() == n.nokta() == 0
-            n.basla_sn = .05
-            assert n.nokta(tamamlandi=True) >= .04
+            n.basla_sn, n.azami_sn = 2, 30                         # runs while the grant is still being flushed to disk
+            assert n.nokta(tamamlandi=True) >= .5
+
+
+@pytest.mark.parametrize("limit,held,survives", [(250, .8, True), (.1, 3, False)])
+def test_waiting_round_outlasts_a_busy_short_lock_but_not_its_own_limit(tmp_path, monkeypatch, limit, held, survives):
+    """A slow disk under the short lock ended the whole daily round after 5 s although it may wait `azami_sn`."""
+    short, scale = kl.kisa_kilit, [1]
+    monkeypatch.setattr(kl, "kisa_kilit", lambda path, wait=60.: short(path, wait / scale[0]))
+    result = []
+
+    def wait_for_cut():
+        try:
+            result.append(n.nokta())
+        except BaseException as error:
+            result.append(error)
+    with kl.Kilit(tmp_path, "daily", devreder=True):
+        n = kl.DevirNoktasi(tmp_path, basla_sn=30, azami_sn=max(30, limit), aralik=.01)
+        with kl.OncelikIstegi(tmp_path, "cut") as request:
+            assert request.iste()
+            t = threading.Thread(target=wait_for_cut, daemon=True)
+            t.start()
+            until(request.izin)
+            scale[0] = 25                                          # 5 s -> .2 s, only while the lock is held
+            time.sleep(.1)
+            with short(tmp_path / kl.DEVIR_ADI, 5):
+                n.azami_sn = limit
+                t.join(held)
+                assert t.is_alive() == survives
+            scale[0] = 1
+        t.join(10)
+    assert not t.is_alive()
+    if survives and isinstance(result[0], BaseException):
+        raise result[0]
+    assert result[0] > 0 if survives else isinstance(result[0], kl.DevirErtelendi), result
 
 
 def test_silent_worker_timeout_reaps_descendants(tmp_path, monkeypatch):

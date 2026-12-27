@@ -421,8 +421,12 @@ def _inceleme_paketi_kur(
     cagri_sure_sn: float,
     onbellek: bool,
     degraded_no_audio: bool = False,
+    ses_dinlenmedi: bool = False,
 ) -> dict:
-    """Ham Neon/Astra inceleme JSON'unu mevcut klip paketi alanlarına (oyun_dogrulama, kaynak_denetimi, juri_oyu) eşler."""
+    """Ham Neon/Astra inceleme JSON'unu mevcut klip paketi alanlarına (oyun_dogrulama, kaynak_denetimi, juri_oyu) eşler.
+
+    ses_dinlenmedi: inceleyen (Astra ya da Claude) yalnız kareleri ve dökümü gördü. Klip bununla elenmez (Cio, 2026-12-27),
+    ama kayıt bunu açıkça söyler; `degraded_no_audio` ise klibi eleyen ayrı durumdur."""
     cfg = {**klip_konusma.AYAR, **(ayar or {})}
     bas = float(klip.get('klip_baslangic_sn') or 0.0)
     bit = float(klip.get('klip_bitis_sn') or (bas + sure_sn))
@@ -507,17 +511,20 @@ def _inceleme_paketi_kur(
         'gorsel_olaylar': gorsel_olaylar,
         'gerekce': str(ham.get('gerekce') or '').strip()[:300],
         'sure_sn': cagri_sure_sn,
+        **({'ses_dinlenmedi': True} if ses_dinlenmedi else {}),
     }
 
+    dogrulama = (f"{'Claude' if 'claude' in model_adi else 'Astra'} kare+döküm doğrulaması (ses dinlenmedi)"
+                 if ses_dinlenmedi else 'Neon video+ses doğrulaması')
     onay_kaynak = bool(ham.get('anlasilir') and not degraded_no_audio)
     konusma_kaynak = {
         'onay': onay_kaynak,
-        'neden': 'Neon video+ses doğrulaması' if onay_kaynak else ('degraded_no_audio' if degraded_no_audio else 'anlaşılır bulunmadı'),
+        'neden': dogrulama if onay_kaynak else ('degraded_no_audio' if degraded_no_audio else 'anlaşılır bulunmadı'),
         'model': model_adi,
     }
     sosyal_kaynak = {
         'onay': bool(onay_kaynak and kisa),
-        'neden': 'Neon video+ses doğrulaması' if (onay_kaynak and kisa) else 'kısa açıklama doğrulanmadı',
+        'neden': dogrulama if (onay_kaynak and kisa) else 'kısa açıklama doğrulanmadı',
         'model': model_adi,
     }
 
@@ -529,6 +536,7 @@ def _inceleme_paketi_kur(
         'cagri_sure_sn': cagri_sure_sn,
         'aralik': aralik,
         'degraded_no_audio': degraded_no_audio,
+        **({'ses_dinlenmedi': True} if ses_dinlenmedi else {}),
         'oyun_dogrulama': oyun_dogrulama,
         'puan': float(ham.get('puan', 0)),
         'komik_mi': bool(ham.get('komik_mi')),
@@ -655,9 +663,11 @@ def neon_klip_incele(
         if astra_yedek and bm.saglayici_musait('codex', bm.ASTRA_MODEL):
             return astra_kolaj_incele(mp4, vod, klip, ayar, oncelik=oncelik)
         raise
+    saglayici = res.get('saglayici') or 'gemini'
     return _inceleme_paketi_kur(
         res['veri'], vod, klip, ayar,
-        model_adi=f"gemini/{res.get('model', bm.NEON_MODEL)}",
+        model_adi=f"{saglayici}/{res.get('model', bm.NEON_MODEL)}",
+        ses_dinlenmedi=saglayici in bm.SES_DUYMAYANLAR,
         sure_sn=sure,
         cagri_sure_sn=float(res.get('sure_sn', 0.0)),
         onbellek=bool(res.get('onbellek')),

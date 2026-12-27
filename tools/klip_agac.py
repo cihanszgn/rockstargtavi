@@ -165,9 +165,12 @@ def _worker():
     args = sys.argv[2:]
     with kl.kisa_kilit(d / kl.DEVIR_ADI, 5):
         info = kl.sahip_bilgisi(d)
-        if not info or not kl.alt_surec(info):
+        if info and kl.alt_surec(info):
+            kl.agac_kaydet(d, kl.ISCI, info["nesil"])
+        elif izin := kl.canli_yetkisi(d):
+            kl.agac_kaydet(d, kl.CANLI, izin)
+        else:
             raise RuntimeError("kilit sahibi değişti")
-        kl.agac_kaydet(d, kl.ISCI, info["nesil"])
     if args[:1] == [sys.executable] and Path(args[1]).name == "yayin_klip.py":
         sys.argv = args[1:]
         runpy.run_path(args[1], run_name="__main__")

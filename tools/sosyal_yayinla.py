@@ -1876,7 +1876,8 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
             if gizli_aday:
                 gizli_hak -= 1
                 if gizli_yuklenen is not None:
-                    gizli_yuklenen.append({"id": x["id"], "baslik": x["diller"][KLIP_ICERIK_DILI]["baslik"], "kimlik": sonuc.get("kimlik")})
+                    gizli_yuklenen.append({"id": x["id"], "baslik": x["diller"][KLIP_ICERIK_DILI]["baslik"], "kimlik": sonuc.get("kimlik"),
+                                           **({"tek_oy": True} if x.get("tek_oy") else {})})
             else:
                 acik_hak -= 1
     return gonderilen, hatalar, atlanan

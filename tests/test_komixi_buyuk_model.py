@@ -147,7 +147,19 @@ def test_model_yolu_buyuk_model_modunda_ucretsiz_model_kullanmaz(monkeypatch):
     monkeypatch.setenv("BUYUK_MODEL_KOMIXI", "1")
     yol = kk.ModelYolu({**kk.AYAR, "konusma_bulut": True}, rol="klipler")
     assert [s["ad"] for s in yol.specs] == ["gemini/gemini-4-neon", "codex/gpt-6.3-astra"]
-    assert "büyük model etkin" in kot.kalite_ozeti()
+    assert "degraded_no_audio yüklenmez" in kot.kalite_ozeti()
+
+
+def test_log_satiri_uygulanan_gecme_puanini_soyler(tmp_path, monkeypatch):
+    from conftest import _ORIG_KOT_KALITE_OZETI as ozet
+    ayar = {"klip": {"juri_min_puan": 6.5}, "buyuk_model": {"komixi_etkin": True}}
+    (tmp_path / "sosyal").mkdir()
+    monkeypatch.setattr(kot, "KOK", tmp_path)
+    monkeypatch.setenv("BUYUK_MODEL_VERI_DIZINI", str(tmp_path))
+    for deger, beklenen in ((None, "eşik ≥ 6.5; "), (5.5, "eşik ≥ 6.5, Claude için 5.5 (her hakem kendi sınırını geçmeli); ")):
+        ayar["buyuk_model"]["claude_min_puan"] = deger
+        (tmp_path / "sosyal" / "ayarlar.json").write_text(json.dumps(ayar), encoding="utf-8")
+        assert beklenen in ozet()
 
 
 def test_da2_neon_kirpma_kurulumu_kesmez_ve_oy_dogrula_yeniden_kosar():

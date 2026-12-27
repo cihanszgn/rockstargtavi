@@ -361,8 +361,10 @@ def _ayir_kilitli(vd, model_kisa, oncelik, ayar, simdi, tuket):
 
 def _kapali_hatasi(e: DefterBozuk, simdi):
     b = _bm()
-    return b.BuyukModelButceDoldu(f"bütçe defteri kapalı ({e.neden})",
-                                  en_erken_sifirlama=b._ist_yarin_gece_yarisi_str(simdi))
+    h = b.BuyukModelButceDoldu(f"bütçe defteri kapalı ({e.neden})",
+                               en_erken_sifirlama=b._ist_yarin_gece_yarisi_str(simdi))
+    h.defter_kapali = True                   # nobody was asked and no share was used up: `cagir` records it as such
+    return h
 
 
 def _mesgul_hatasi(e: Exception, simdi):

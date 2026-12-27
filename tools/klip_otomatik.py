@@ -4,10 +4,11 @@ Tur çakışmaz: görev "IgnoreNew" (önceki tur sürüyorsa yenisi başlamaz) +
 döner (`klip-otomatik-sira.json`): yarıda kalan turdan sonra sıradaki tur kalan yayıncıdan başlar, baştakiler kayırılmaz.
 
 Etkin her yayıncı için `yayin_klip.py otomatik --yayinci <ad> --en-cok 2 --konusma` çalıştırır; işlenmiş yayınları o komut
-zaten atlar. Büyük modda tur sonunda otomatik-gizli çalışır. Kapalıyken klip üretimi onaylamaz, yüklemez, paylaşmaz, push yapmaz. Hat "panelde hazır"da DURUR (Faz C, 2026-12-15, Cio):
+zaten atlar. Büyük modda otomatik-gizli, klip çıkan her yayıncıdan sonra ve tur sonunda çalışır. Kapalıyken klip üretimi onaylamaz, yüklemez, paylaşmaz, push yapmaz. Hat "panelde hazır"da DURUR (Faz C, 2026-12-15, Cio):
 her yayıncıdan sonra ve tur sonunda Komixi kütüphanesi (`komixi_kutuphane.py`) yeniden yazılır; PC ajanı (`panel_ajan.py`)
 onu içerik paneline gönderir. YouTube'a yükleme YALNIZ panelden "Paylaş/Zamanla" komutuyla olur (komut kuyruğu ->
-sosyal.yml). Eski "otomatik gizli" adımı emekli: gizli/özel otomatik yükleme yapılmaz.
+sosyal.yml). Büyük mod dışında gizli/özel otomatik yükleme yapılmaz.
+Canlı tur (`klip_canli.py`) sıra isterse iş, döküm parçası ya da klip kesimi arasında durur ve sonra kaldığı yerden sürer.
 `--kuru`: üretim komutları çalıştırılmaz, yalnız sıra ve kütüphane özeti loga yazılır (yükleme çağrısı yok).
 Panelden başlatılan klip işiyle aynı anda çalışmaz (çalışma dizinindeki `klip-cikar.kilit`): kilit doluysa en çok
 BEKLEME_SN bekler, olmazsa bu tur atlanır ("0 yeni klip onay bekliyor"; sonraki turda tekrar denenir).
@@ -38,6 +39,7 @@ BEKLEME_SN = 30 * 60               # tur 3 saatte bir tekrarlandığı için uzu
 SIRA_ADI = "klip-otomatik-sira.json"   # CALISMA altında; yol çağrı anında çözülür (testler CALISMA'yı değiştirir)
 BEKLEME_ARALIK = 30
 YAYINCI_ZAMAN_ASIMI = 3 * 3600     # bir yayıncı için üst sınır; aşarsa o yayıncı atlanır, diğerleri sürer
+TARAMA_ZAMAN_ASIMI = 10 * 60       # yalnız yayın listesi okunur; aşarsa dönen sıra kullanılır
 EN_COK_YAYIN = "2"
 
 _SIR = re.compile(r"(https?://)[^/@\s]+@|(?i:(token|belirte[cç]|key|secret|password)\s*[=:]\s*)\S+")
@@ -132,19 +134,39 @@ def yayincilar() -> list[str]:
     return [str(y["ad"]) for y in veri.get("yayincilar", []) if isinstance(y, dict) and y.get("etkin", True) and y.get("ad")]
 
 
+KOLTUK = {
+    "neon": "Gemini izle+dinle + müsaitse Astra 2. görüş",
+    "astra": "Astra izler, sesi duymaz (Gemini'nin hakkı dolu) + 2. görüş Claude; o yoksa klip bekler",
+    "claude": "Claude izler, sesi duymaz (Gemini'nin hakkı dolu, Astra kullanılamıyor) + dönerse 2. görüş Astra; dönmezse klip bekler",
+    "yok": "şu an değerlendiren yok (Gemini, Astra ve Claude kapalı), klipler bekler",
+    "belirsiz": "şu an değerlendiren belli değil (bir süredir cevap veren hakem yok)",
+}
+
+
+def koltuk_metni(kim: str, ayar) -> str:
+    import klip_juri as kj
+    if kim == "claude" and kj.tek_oy_acik(ayar):
+        return KOLTUK[kim].replace("klip bekler", "klip Claude'un tek oyuyla gizli yüklenebilir")
+    return KOLTUK[kim]
+
+
 def kalite_ozeti() -> str:
-    """Log satırı: kurallar sosyal/ayarlar.json'dan okunur (sabit sayı yazılmaz)."""
+    """Log satırı: kurallar sosyal/ayarlar.json'dan, klipleri şu an değerlendiren koltuk çağrı günlüğünden okunur."""
     try:
         import buyuk_model as bm
         import sosyal_yayinla as sy
         ayar = json.loads((KOK / "sosyal" / "ayarlar.json").read_text(encoding="utf-8"))
         k = sy.klip_ayari(ayar)
         if bm.komixi_etkin_mi(ayar):
-            return (f"büyük model etkin (Neon izle+dinle + müsaitse Astra 2. görüş, eşik ≥ {k['juri_min_puan']:g}); "
+            import klip_gozetim
+            import klip_juri as kj
+            genel = kj.esik_oku(ayar.get("klip"))
+            return (f"{koltuk_metni(klip_gozetim.degerlendiren(bm, bm.veri_dizini())[0], ayar)}; "
+                    f"eşik ≥ {kj.sinir_metni(genel, kj.claude_esigi(ayar, genel))}; "
                     f"günlük en çok {k['gizli_gunluk_en_fazla']} gizli Shorts, degraded_no_audio yüklenmez.")
         return (f"son MP4'te yayıncı kamerası ve en az iki bağımsız aileden kanıtlı jüri zorunlu (medyan ≥ {k['juri_min_puan']:g}); "
                 f"günlük en çok {k['gizli_gunluk_en_fazla']} gizli Shorts, fazlası puan sırasıyla kuyruğa.")
-    except (OSError, ValueError, KeyError, ImportError) as e:
+    except Exception as e:  # noqa: BLE001 - yalnız günlük satırı; üretimi durdurmaz
         return f"son MP4'te yayıncı kamerası ve iki bağımsız kanıtlı jüri zorunlu (ayar okunamadı: {type(e).__name__})."
 
 
@@ -161,6 +183,23 @@ def sirala_doner(adlar: list[str], yol: pathlib.Path | None = None) -> list[str]
     return adlar[i:] + adlar[:i]
 
 
+def en_yeni_once(adlar: list[str], log: Gunluk) -> list[str]:
+    """Büyük modelde günlük tarama hakkı sınırlı: en yeni bekleyen yayını olan yayıncı önce. Tarama yapılamazsa ya da
+    bekleyen yayını olmayanlarda dönen sıra aynen kalır."""
+    komut = [sys.executable, str(KOK / "tools" / "yayin_klip.py"), "--ayar", str(AYAR), "--dizin", str(CALISMA), "tara"]
+    try:
+        p = subprocess.run(komut, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", timeout=TARAMA_ZAMAN_ASIMI, env={**os.environ, "PYTHONUTF8": "1"},
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        yeni = [v["yayinci"] for v in json.loads(p.stdout)["yeni"]] if p.returncode == 0 else None
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
+        yeni = None
+    if yeni is None:
+        log.yaz("UYARI: en yeni yayına göre sıralanamadı; dönen sıra kullanılıyor")
+        return list(adlar)
+    return sorted(adlar, key=lambda ad: yeni.index(ad) if ad in yeni else len(yeni))
+
+
 def sira_yaz(ad: str, yol: pathlib.Path | None = None) -> None:
     yol = yol or CALISMA / SIRA_ADI
     try:
@@ -172,23 +211,26 @@ def sira_yaz(ad: str, yol: pathlib.Path | None = None) -> None:
         pass
 
 
-def yayinci_calistir(ad: str, log: Gunluk) -> int:
-    """Alt süreci satır satır loga yazar; üretilen mp4 sayısını döndürür."""
-    komut = [sys.executable, str(KOK / "tools" / "yayin_klip.py"), "--ayar", str(AYAR), "--dizin", str(CALISMA),
+def yayinci_calistir(ad: str, log: Gunluk, komut: list[str] | None = None, azami_sn: float | None = None, cikti=None) -> int:
+    """Alt süreci satır satır loga yazar; üretilen mp4 sayısını döndürür. `cikti` (dosya) verilirse standart çıktı oraya
+    gider, loga yalnız hata akışı yazılır (klip_canli)."""
+    komut = komut or [sys.executable, str(KOK / "tools" / "yayin_klip.py"), "--ayar", str(AYAR), "--dizin", str(CALISMA),
              "otomatik", "--yayinci", ad, "--en-cok", EN_COK_YAYIN, "--konusma"]
     env = {**os.environ, "PYTHONUTF8": "1", "PYTHONUNBUFFERED": "1", "KLIP_YAYINCILAR": str(AYAR),
            "YAYIN_KLIP_DIZIN": str(CALISMA)}
-    p = kk.isci_baslat(CALISMA, komut, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    p = kk.isci_baslat(CALISMA, komut, stdout=cikti or subprocess.PIPE,
+                       stderr=subprocess.PIPE if cikti else subprocess.STDOUT,
                        stdin=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace",
                        env=env, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-    bitis = time.monotonic() + YAYINCI_ZAMAN_ASIMI
+    akis = p.stderr if cikti else p.stdout
+    bitis = time.monotonic() + (azami_sn or YAYINCI_ZAMAN_ASIMI)
     ilk_kredi = kk.son_devir_kredisi(CALISMA, p.klip_sahibi[1], 0.)
     n = 0
 
     def oku():
         nonlocal n
-        with p.stdout:
-            for ham in p.stdout:
+        with akis:
+            for ham in akis:
                 s = " ".join(ham.split())[:400]
                 if s:
                     log.yaz(f"  {ad}: {s}")
@@ -241,6 +283,52 @@ def panel_hazir_adimi(log: Gunluk, kuru: bool = False) -> dict | None:
         return None
 
 
+def canli_klip_var(sonra: float) -> bool:
+    """Bu tur sürerken araya giren canlı tur klip çıkardı mı? Kuyruk bu turda olduğundan yüklemesi de bu tura düşer."""
+    for p in (CALISMA / "cikti").glob("*/canli-*.mp4"):
+        with contextlib.suppress(OSError):
+            if p.stat().st_mtime > sonra:
+                return True
+    return False
+
+
+def bekleyerek_al(al, log: Gunluk) -> bool:
+    """Kilit ya da sıra doluysa en çok BEKLEME_SN bekler. -> alındı mı"""
+    bitis = time.monotonic() + BEKLEME_SN
+    while True:
+        try:
+            al()
+            return True
+        except kk.KilitDolu as e:
+            if time.monotonic() >= bitis:
+                log.yaz(f"Başka iş çalışıyor ({e.sahip}); {BEKLEME_SN // 60} dk beklendi, kalan yayıncılar bu turda atlandı")
+                return False
+            log.yaz(f"Başka iş çalışıyor ({e.sahip}); bekleniyor")
+            time.sleep(BEKLEME_ARALIK)
+
+
+def gizli_yukle(log: Gunluk, sonuc: dict, ara: bool = False) -> bool:
+    """Gizli yükleme adımı (klip_yayin otomatik-gizli); seçici klip kilidini kendisi alır, çağıran kilit ve sıra tutmamalı.
+    Turun bütün çağrılarına aynı `sonuc` verilir: tur başına sınır onunla tutulur. -> hata oldu mu"""
+    import klip_yayin
+    akis, bas = GunlukAkisi(log), len(log.satirlar)
+    try:
+        with alt_surec_gunlugu(log), contextlib.redirect_stdout(akis), contextlib.redirect_stderr(akis):
+            try:
+                kod = klip_yayin.ana(["otomatik-gizli"] + ["--ara"] * ara, sonuc=sonuc)
+            finally:
+                akis.flush()
+        if kod:
+            log.yaz("HATA: büyük model gizli yükleme turu tamamlanamadı")
+        return bool(kod)
+    except Exception as e:  # üretim özeti korunur; KeyboardInterrupt/SystemExit yayılır
+        log.yaz(f"HATA: büyük model gizli yükleme turu tamamlanamadı: {type(e).__name__}: {e}")
+        return True
+    finally:
+        if "tur_sonucu" in sonuc:  # yapılandırılmış sonuç var: başlık içerebilen çıktı alarmın kanıtı sayılmasın
+            del log.satirlar[bas:]
+
+
 def main(argv=None) -> int:
     import argparse
     ap = argparse.ArgumentParser(description="Komixi klip çıkarma turu (büyük modda gizli yükleme)")
@@ -250,6 +338,17 @@ def main(argv=None) -> int:
     toplam, hatali = 0, 0
     gizli_hata = 0  # yalnız gizli yükleme aşaması; üretici çıkış kodu yükleme alarmı sayılmaz
     buyuk, sonuc = False, {}
+    import klip_gozetim
+    son_ozet = ""
+
+    def nobet():
+        nonlocal son_ozet
+        if buyuk:
+            klip_gozetim.nobet_bildir(calisma=CALISMA, cikti=log.yaz)
+            if (ozet := kalite_ozeti()) != son_ozet:
+                log.yaz(f"Değerlendirme: {ozet}")
+                son_ozet = ozet
+
     uyku = contextlib.ExitStack()
     try:
         if not kuru:  # tur sürerken bilgisayar boşta uykuya geçmesin; tur bitince (hata olsa da) bırakılır
@@ -264,6 +363,7 @@ def main(argv=None) -> int:
             except (OSError, subprocess.SubprocessError):
                 commit = "okunamadı"
             log.yaz(f"Çalışan commit: {commit}")
+        nobet()
         try:
             adlar = yayincilar()
         except (OSError, ValueError, KeyError) as e:
@@ -272,12 +372,15 @@ def main(argv=None) -> int:
             hatali += 1
             gizli_hata += 1  # liste okunamazsa hat tümden durur: yükleme alarmı da sayılır
         adlar = sirala_doner(adlar)
+        if buyuk and len(adlar) > 1:
+            adlar = en_yeni_once(adlar, log)
         log.yaz(f"Etkin yayıncı (bu tur sırası): {', '.join(adlar) or '(yok)'}")
         tur = uuid.uuid4().hex
+        yukleme_zamani = time.time()
         sira = uyku.enter_context(contextlib.ExitStack())
         if not kuru:
             sira.enter_context(kk.GunlukSirasi(CALISMA, tur))
-        for ad in adlar:
+        for sirano, ad in enumerate(adlar, 1):
             if kuru:
                 log.yaz(f"[kuru] {ad}: yayin_klip otomatik çalıştırılmadı (sıra kaydı değişmez)")
                 continue
@@ -285,18 +388,7 @@ def main(argv=None) -> int:
             kk.oncelige_yol_ver(CALISMA)
             # devreder: alt süreç döküm/kesim arasında bekleyen kesite yol verir (klip_kilit.DevirNoktasi)
             kilit = kk.Kilit(CALISMA, "günlük otomatik", devreder=True, tur=tur)
-            bitis = time.monotonic() + BEKLEME_SN
-            while True:
-                try:
-                    kilit.al()
-                    break
-                except kk.KilitDolu as e:
-                    if time.monotonic() >= bitis:
-                        log.yaz(f"Başka iş çalışıyor ({e.sahip}); {BEKLEME_SN // 60} dk beklendi, kalan yayıncılar bu turda atlandı")
-                        break
-                    log.yaz(f"Başka iş çalışıyor ({e.sahip}); bekleniyor")
-                    time.sleep(BEKLEME_ARALIK)
-            if not kilit.elde:
+            if not bekleyerek_al(kilit.al, log):
                 break
             n = 0
             try:
@@ -313,39 +405,33 @@ def main(argv=None) -> int:
             finally:
                 kilit.birak()
                 sira_yaz(ad)
-            if n:
+            if n or canli_klip_var(yukleme_zamani):
                 panel_hazir_adimi(log, kuru)
+                if sirano < len(adlar) and ks._buyuk_mod(ks.buyuk_ayar() or {}):
+                    # Klip turun sonunu beklemesin (tur saatler sürebilir). Seçici kendi kilidini alır: sıra o arada bırakılır.
+                    sira.close()
+                    yukleme_zamani = time.time()
+                    if gizli_yukle(log, sonuc, ara=True):
+                        hatali += 1
+                        gizli_hata += 1
+                    if not bekleyerek_al(lambda: sira.enter_context(kk.GunlukSirasi(CALISMA, tur)), log):
+                        nobet()
+                        break
+            nobet()
         sayim = panel_hazir_adimi(log, kuru) or {}
         buyuk = not kuru and ks._buyuk_mod(ks.buyuk_ayar() or {})
         if buyuk:
             # Release GunlukSirasi before the selector takes its own clip lock.
             sira.close()
-            import klip_yayin
-            uretim_satirlari = log.satirlar.copy()
-            akis = GunlukAkisi(log)
-            sonuc = {}
-            try:
-                with alt_surec_gunlugu(log), contextlib.redirect_stdout(akis), contextlib.redirect_stderr(akis):
-                    try:
-                        kod = klip_yayin.ana(["otomatik-gizli"], sonuc=sonuc)
-                    finally:
-                        akis.flush()
-                if kod:
-                    log.yaz("HATA: büyük model gizli yükleme turu tamamlanamadı")
-                    hatali += 1
-                    gizli_hata += 1
-            except Exception as e:  # üretim özeti korunur; KeyboardInterrupt/SystemExit yayılır
-                log.yaz(f"HATA: büyük model gizli yükleme turu tamamlanamadı: {type(e).__name__}: {e}")
+            if gizli_yukle(log, sonuc):
                 hatali += 1
                 gizli_hata += 1
             buyuk = ks._buyuk_mod(ks.buyuk_ayar() or {})
-            import klip_gozetim
+            nobet()
             if buyuk:
                 klip_gozetim.butce_gunlugu(log.yaz)
-                # Yapılandırılmış sonuç varsa başlık içerebilen özel tur çıktısını yorumlama.
                 klip_gozetim.tur_sonu(
-                    calisma=CALISMA, cikti=log.yaz, simdi=time.time(),
-                    satirlar=uretim_satirlari if "tur_sonucu" in sonuc else log.satirlar,
+                    calisma=CALISMA, cikti=log.yaz, simdi=time.time(), satirlar=log.satirlar,
                     bekliyor=sayim.get("bekliyor", 0), kayit=sonuc.get("kayit"),
                     hata_sayisi=gizli_hata, sonuc=sonuc, uygun=sonuc.get("uygun", 0))
         if not buyuk:
@@ -359,7 +445,6 @@ def main(argv=None) -> int:
         if not buyuk:
             raise
         log.yaz(f"HATA: otomatik klip turu tamamlanamadı: {type(e).__name__}: {e}")
-        import klip_gozetim
         klip_gozetim.tur_sonu(calisma=CALISMA, cikti=log.yaz, satirlar=log.satirlar,
                               bekliyor=0, simdi=time.time(), hata_sayisi=gizli_hata + 1)
         log.yaz(f"Uyarı: {hatali + 1} adımda hata oldu (ayrıntı yukarıda)")

@@ -320,8 +320,19 @@ def _tavanda(sayac: dict | None, saglayici: str) -> bool:
     return saglayici not in GONDERIM_TAVANI or (sayac or {}).get(saglayici, 0) >= GONDERIM_TAVANI[saglayici]
 
 
-def deneme_al(kimlik: Kimlik, *, veri_dizin, simdi=None, sure_sn=240, saglayicilar=("neon", "astra")) -> Izin:
-    """Aşama koşmadan önce deneme talebi alır. `saglayicilar`: aşamanın gönderebileceği sağlayıcılar."""
+def bekleme_bitisi(kayit: dict, *, kota_gec=False) -> float:
+    """Kaydın bekleme bitişi. `kota_gec`: çağıran, dolan sağlayıcının yerine geçecek birini buldu (Claude); o zaman
+    kota beklemesi sağlayıcının dönüşünü değil, sayılmış denemenin kendi kısa beklemesini bekler."""
+    son = kayit["sonraki_epoch"]
+    if kota_gec and kayit["son_neden"] == "saglayici_engelli":
+        return min(son, kayit["son_epoch"] + _bekleme_sn(kayit["sayi"]) if kayit["sayi"] else 0)
+    return son
+
+
+def deneme_al(kimlik: Kimlik, *, veri_dizin, simdi=None, sure_sn=240, saglayicilar=("neon", "astra"),
+              kota_gec=False) -> Izin:
+    """Aşama koşmadan önce deneme talebi alır. `saglayicilar`: aşamanın gönderebileceği sağlayıcılar;
+    `kota_gec`: bkz. `bekleme_bitisi`."""
     def fn(veri, an):
         kayit = veri["kayitlar"].get(kimlik.anahtar)
         degisti = False
@@ -334,8 +345,8 @@ def deneme_al(kimlik: Kimlik, *, veri_dizin, simdi=None, sure_sn=240, saglayicil
         sayac = veri["gonderimler"].get(kimlik.gonderim_anahtari)
         if saglayicilar and all(_tavanda(sayac, s) for s in saglayicilar):     # yerel aşama tavana takılmaz
             return degisti, Izin(False, "gonderim_tavani", None, None)
-        if kayit is not None and an < kayit["sonraki_epoch"]:
-            return degisti, Izin(False, "bekleme", kayit["sonraki_epoch"], None)
+        if kayit is not None and an < (bitis := bekleme_bitisi(kayit, kota_gec=kota_gec)):
+            return degisti, Izin(False, "bekleme", bitis, None)
         if kayit is None:
             kayit = veri["kayitlar"][kimlik.anahtar] = {
                 "sayi": 0, "ilk_epoch": an, "son_epoch": an, "sonraki_epoch": 0, "son_neden": "", "talep": None}

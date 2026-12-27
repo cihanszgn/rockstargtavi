@@ -5,11 +5,11 @@ Yayın kararı yalnız manifest kaydının O ANKİ alanlarından ve çağıranı
 """
 from __future__ import annotations
 
+import datetime
 import hashlib
 import json
 import math
 import re
-import statistics
 from collections import namedtuple
 
 Karar = namedtuple("Karar", "gecerli neden")
@@ -18,7 +18,7 @@ Eylem = namedtuple("Eylem", "tur neden url niyet")
 KURAL_SURUM = 4
 HESAP = "klip"
 ASAMALAR = ("prob", "gorunurluk", "inceleme", "juri_neon", "juri_astra")
-KOLTUKLAR = {"neon": "gemini", "astra": "gpt"}
+KOLTUKLAR = ("neon", "astra")        # ilk ve ikinci koltuğun adı; kim oturabilir: `_ilk_koltuk`, `_ikinci_koltuk`
 GIRDI_ALANLARI = frozenset(("rol", "kural", "istem_surumu", "girdi_ozetleri", "metin_ozeti", "esikler"))
 YAYINDA_TABAN = ("zaman", "yuklenen_ozet", "sure", "mp4_1080", "mp4_720", "mp4_540", "kapak")
 DOSYA_ROLLERI = ("mp4_1080", "mp4_720", "mp4_540", "kapak")
@@ -27,6 +27,26 @@ ZINCIR_SINIRI = 8
 OTURUM_DURUMLARI = ("bilinmiyor", "eksik", "yok", "tamam")
 KAYIT_DURUMLARI = ("niyet", "birakildi", "tamam", "sahipsiz")
 _HEX64 = re.compile(r"[0-9a-f]{64}")
+
+
+def _ilk_koltuk(oy: dict, kj) -> bool:
+    """İlk koltuk Neon'undur. O yokken Astra, sonra Claude doldurur (Cio, 2026-12-27); klibin sesini duymadıkları oyda
+    yazılı olmalıdır."""
+    aile = kj.buyuk_aile(oy.get("model"))
+    return aile == "gemini" or (aile in ("gpt", "claude") and oy.get("ses_dinlenmedi") is True)
+
+
+def _ikinci_koltuk(ilk: dict, oy: dict, kj) -> bool:
+    """İkinci koltuk Astra'nın, ilk oyu Astra verdiyse Opus'undur; onlar cevap veremediyse Neon köprüsünün. Köprü dışında
+    iki koltuk hiçbir zaman aynı aileden olamaz."""
+    ilk_aile, aile = kj.buyuk_aile(ilk.get("model")), kj.buyuk_aile(oy.get("model"))
+    if aile == "gemini":
+        return oy.get("kopru") is True
+    if oy.get("kopru"):
+        return False
+    if ilk_aile == "gpt":
+        return kj.claude_modeli(oy.get("model")) == kj.TEK_OY_MODELI
+    return aile == "gpt"
 
 
 def _kanon(o) -> bytes:
@@ -105,14 +125,24 @@ def _metin_ozeti(metin) -> str:
 
 
 def onay_muhru(oge) -> str:
-    """Kaydın O ANKİ alanlarından mühür: onaydan sonra değişen her mühürlü alan mührü bozar."""
+    """Kaydın O ANKİ alanlarından mühür: onaydan sonra değişen her mühürlü alan mührü bozar. Onay anı yalnız tek oylu
+    kayıtta mühürlüdür (kuralı ona bakar); öteki kayıtların mührü eskisiyle aynıdır."""
     oge = _s(oge)
     onay, p = _s(oge.get("onay")), _s(oge.get("platformlar"))
     return _ozet({"nesil": onay.get("nesil"), "medya_sha256": onay.get("medya_sha256"),
                   "karar_imza": _s(oge.get("kalite")).get("karar_imza"), "metin_ozeti": _metin_ozeti(oge.get("metin")),
                   "hesap": oge.get("hesap"), "platformlar": {k: p.get(k) is not False for k in ("instagram", "youtube")},
                   "otomatik": onay.get("otomatik") is True, "gizli": onay.get("gizli") is True,
-                  "oto_son_epoch": _s(oge.get("buyuk")).get("oto_son_epoch"), "ozet": onay.get("ozet")})
+                  "oto_son_epoch": _s(oge.get("buyuk")).get("oto_son_epoch"), "ozet": onay.get("ozet"),
+                  **({"onay_zamani": onay.get("zaman")} if tek_oylu(oge) else {})})
+
+
+def _an(zaman) -> float | None:
+    """Hattın yazdığı UTC saatin (`2026-12-27T10:00:00Z`) epoch'u; başka biçim None."""
+    try:
+        return datetime.datetime.strptime(zaman, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc).timestamp()
+    except (TypeError, ValueError):
+        return None
 
 
 def _nesil(v) -> bool:
@@ -127,6 +157,12 @@ def _juri_esigi(esikler: dict, ayar) -> float:
     return max(ayar_esik, float(kayit_esik)) if _sayi(kayit_esik) else ayar_esik
 
 
+def tek_oylu(oge) -> bool:
+    """Kayıt ikinci koltuk boşken, yalnız Claude'un oyuyla mı onaylandı (özet ve bildirim için; geçerlilik `_degerlendir`de)."""
+    koltuklar = _s(_s(_s(_s(oge).get("kalite")).get("juri")).get("koltuklar"))
+    return _s(koltuklar.get("astra")).get("bos") is True
+
+
 def _zincir_ulasir(bas: str, ebeveynler: dict, hedefler: set) -> bool:
     gorulen, su = set(), bas
     for _ in range(ZINCIR_SINIRI):
@@ -137,6 +173,30 @@ def _zincir_ulasir(bas: str, ebeveynler: dict, hedefler: set) -> bool:
         gorulen.add(su)
         su = ebeveynler[su]
     return su in hedefler
+
+
+def _tek_oy_tutar(oge, ayar) -> bool:
+    """Boş ikinci koltuk: yalnız ayar açıkken, yalnız Opus'un oyuyla, yalnız otomatik gizli onayda ve onay anında erken
+    dönecek hakem 6 saat içinde beklenmiyorken."""
+    import klip_juri as kj
+    onay, koltuklar = oge["onay"], oge["kalite"]["juri"]["koltuklar"]
+    return (kj.tek_oy_gecerli(koltuklar.get("neon"), koltuklar["astra"], ayar, _an(onay.get("zaman")))
+            and onay.get("otomatik") is True and onay.get("gizli") is True)
+
+
+def _oto_suresi_tutar(oge, simdi) -> bool:
+    son = _s(oge.get("buyuk")).get("oto_son_epoch")
+    return _sayi(son) and _sayi(simdi) and simdi <= son
+
+
+def onay_dustu(oge, ayar, simdi) -> str:
+    """Verildiğinde geçerli olan otomatik onayı sonradan düşüren neden: "tek_oy" (ayar kapandı), "oto_suresi" (son günü
+    geçti) ya da "". Düşen onay gönderilmez; klip yükleme hakkı da tutmaz."""
+    if _s(_s(oge).get("onay")).get("otomatik") is not True:
+        return ""
+    if tek_oylu(oge) and not _tek_oy_tutar(oge, ayar):
+        return "tek_oy"
+    return "" if _oto_suresi_tutar(oge, simdi) else "oto_suresi"
 
 
 def _degerlendir(oge, ayar, simdi) -> str:
@@ -179,6 +239,9 @@ def _degerlendir(oge, ayar, simdi) -> str:
     tutamac = asama["inceleme"].get("medya_sha256")
     koltuklar = _s(juri.get("koltuklar"))
     teslimler = {ad: _s(_s(koltuklar.get(ad)).get("teslim")) for ad in KOLTUKLAR}
+    tek_oy = "bos" in _s(koltuklar.get("astra"))
+    if tek_oy and not _tek_oy_tutar(oge, ayar):
+        return "tek_oy"
     kokler = {d, tutamac}
     inc = _s(asama["inceleme"].get("kanit"))
     if not (_hex(inc.get("sha256")) and inc.get("ebeveyn_sha256") == tutamac):
@@ -186,7 +249,8 @@ def _degerlendir(oge, ayar, simdi) -> str:
     if tutamac != d:
         b = _s(oge.get("baglanti"))
         if not (_hex(tutamac) and b.get("ham_sha256") == tutamac and b.get("mp4_sha256") == d and b.get("kanitli") is True
-                and teslimler["neon"].get("ebeveyn_sha256") == tutamac and teslimler["astra"].get("ebeveyn_sha256") in kokler):
+                and teslimler["neon"].get("ebeveyn_sha256") == tutamac
+                and (tek_oy or teslimler["astra"].get("ebeveyn_sha256") in kokler)):
             return "inceleme_bagi"  # Neon kaynaktan; Astra kolajı kaynaktan ya da son klipten
     for a in asamalar:  # her kanıt, aşamasının beyan ettiği girdilerden
         kn, beyan = a.get("kanit"), _s(a.get("girdi")).get("girdi_ozetleri")
@@ -209,7 +273,8 @@ def _degerlendir(oge, ayar, simdi) -> str:
     if asama["gorunurluk"]["sonuc_ozeti"] != _ozet(gor):
         return "asama_anahtari"
     for ad in KOLTUKLAR:
-        if asama["juri_" + ad]["sonuc_ozeti"] != _ozet(koltuklar.get(ad)) or asama["juri_" + ad].get("kanit") != teslimler[ad]:
+        teslim = None if tek_oy and ad == "astra" else teslimler[ad]
+        if asama["juri_" + ad]["sonuc_ozeti"] != _ozet(koltuklar.get(ad)) or asama["juri_" + ad].get("kanit") != teslim:
             return "asama_anahtari"
     if not _hex(k.get("karar_imza")) or k["karar_imza"] != karar_imza(asamalar, esikler, {"kalite": k.get("kural"), "juri": juri.get("kural")}):
         return "karar_imza"
@@ -223,25 +288,22 @@ def _degerlendir(oge, ayar, simdi) -> str:
         if isinstance(kanit, dict) and _hex(kanit.get("sha256")) and _hex(kanit.get("ebeveyn_sha256")):
             if ebeveynler.setdefault(kanit["sha256"], kanit["ebeveyn_sha256"]) != kanit["ebeveyn_sha256"]:
                 return "juri"  # aynı vekil için iki ayrı ebeveyn: karışık kanıt
-    puanlar = []
-    for ad, aile in KOLTUKLAR.items():
+    for ad in KOLTUKLAR:
+        if tek_oy and ad == "astra":
+            continue
         oy, t = koltuklar[ad], teslimler[ad]
         if not isinstance(oy, dict) or oy.get("tamam") is not True:
             return "juri"
-        model_ailesi = kj.buyuk_aile(oy.get("model"))
-        if model_ailesi != aile and not (ad == "astra" and model_ailesi == "gemini" and oy.get("kopru") is True):
+        if not (_ilk_koltuk(oy, kj) if ad == "neon" else _ikinci_koltuk(koltuklar["neon"], oy, kj)):
             return "juri"
         if not (_hex(t.get("sha256")) and t.get("tur") and t.get("donusum") and _zincir_ulasir(t["sha256"], ebeveynler, kokler)):
             return "juri"
         try:
-            sonuc = kj._neon_oy_dogrula(oy, paket, esik)
+            sonuc = kj.koltuk_dogrula(oy, paket, esik, ayar)
         except (TypeError, ValueError):
             return "juri"
         if sonuc.get("kanitli") is not True or sonuc.get("onay") is not True:
             return "juri"
-        puanlar.append(float(oy["puan"]))
-    if statistics.median(puanlar) < esik:
-        return "juri"
     # 7 — görünürlük
     if not (_sayi(gor.get("yuz_orani")) and gor["yuz_orani"] >= MIN_YUZ_ORANI
             and _sayi(gor.get("medyan_yuz_alani")) and gor["medyan_yuz_alani"] >= MIN_YUZ_ALANI and gor.get("onay") is True):
@@ -265,10 +327,8 @@ def _degerlendir(oge, ayar, simdi) -> str:
     if any(not _hex(dosyalar[a]) or dosyalar[a][:32] not in a for a in adlar4) or dosyalar[y["mp4_1080"]] != d:
         return "yayinda"
     # 10 — otomatik onayın son günü
-    if onay.get("otomatik") is True:
-        son = _s(oge.get("buyuk")).get("oto_son_epoch")
-        if not (_sayi(son) and _sayi(simdi) and simdi <= son):
-            return "oto_suresi"
+    if onay.get("otomatik") is True and not _oto_suresi_tutar(oge, simdi):
+        return "oto_suresi"
     return ""
 
 

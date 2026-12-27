@@ -35,9 +35,24 @@ Kanıt yoksa düşük puan ver; olmayan söz/zaman uydurma. Başka hakemin karar
 
 
 # Onaylı jüri aileleri. Listede olmayan model oy kullanamaz.
-# gpt-6.2-sol / gpt-6.2-astra kesin yasak; gpt-6.3-astra ve gemini-4-neon izinli.
+# gpt-6.2-sol / gpt-6.2-astra kesin yasak; gpt-6.3-astra ve gemini-4-neon izinli. Claude yalnız
+# CLAUDE_BUYUK'teki tam adlarla sayılır (Cio, 2026-12-27); içinde "claude" geçen başka ad sayılmaz. Hangi koltuğa ne
+# zaman oturabileceği yayın kapısındadır (`klip_kanit_oku._ilk_koltuk`, `_ikinci_koltuk`).
 YASAK = ('gpt-6.2', 'gpt-6.2-astra', 'gpt-6.2-sol', 'cliproxy', 'anthropic/')
-BUYUK_AILELER = (('gemini-4-neon', 'gemini'), ('gpt-6.3-astra', 'gpt'))
+CLAUDE_BUYUK = ('claude-opus-5-6', 'claude-sonnet-5-6')
+# Büyük koltuk adları bütün olarak eşleşir; yalnız modelin kendi sağlayıcısının öneki atılır (`x/gemini-4-neon` sayılmaz).
+_BUYUK_ADLAR = {onek + ad: (ad, aile_adi)
+                for adlar, aile_adi, onekler in ((('gemini-4-neon',), 'gemini', ('', 'gemini/', 'antigravity/')),
+                                                 (('gpt-6.3-astra',), 'gpt', ('', 'codex/')),
+                                                 (CLAUDE_BUYUK, 'claude', ('', 'claude/')))
+                for ad in adlar for onek in onekler}
+CLAUDE_TABAN = 5.0      # buyuk_model.claude_min_puan ne olursa olsun Claude koltuğu bunun altında onay veremez
+TEK_OY_MODELI = 'claude-opus-5-6'
+# İkinci koltuğun boş sayılabildiği sağlayıcı durumları (buyuk_model `saglayicilar`): kota ya da günlük hak. Zaman
+# aşımı, bozuk cevap, sunucu hatası ve yerel hata burada yoktur; o klip bekler.
+TEK_OY_NEDENLERI = ('kota_soguma', 'kota_hatasi', 'butce_doldu')
+TEK_OY_EN_AZ_SN = 6 * 3600   # erken dönecek hakem onay anından sonra bu süre içinde bekleniyorsa klip onu bekler (ayar değil)
+ODEME_BITTI = 'odeme_bitti'  # dönüşü sayılmayan satırın nedeni: Gemini API'nin ön ödemeli kredisi bitmiş (HTTP 402)
 AILELER = (
     ('gemini-4-neon', 'gemini'), ('gpt-6.3-astra', 'gpt'),
     ('nemotron', 'nemotron'), ('deepseek', 'deepseek'), ('kimi', 'kimi'), ('moonshot', 'kimi'),
@@ -46,15 +61,15 @@ AILELER = (
 )
 
 
+def claude_modeli(model):
+    """Koltuk doldurabilen Claude modelinin yalın adı (`claude/` öneki atılır) ya da None."""
+    ad, aile_adi = _BUYUK_ADLAR.get(str(model or '').lower(), (None, None))
+    return ad if aile_adi == 'claude' else None
+
+
 def buyuk_aile(model):
-    """Yalnız büyük modeller (gemini-4-neon, gpt-6.3-astra); küçük/ücretsiz modeller None döner."""
-    m = str(model or '').lower()
-    if any(x in m for x in YASAK):
-        return None
-    for parca, ad in BUYUK_AILELER:
-        if parca in m:
-            return ad
-    return None
+    """Yalnız büyük modeller (gemini-4-neon, gpt-6.3-astra, CLAUDE_BUYUK); küçük/ücretsiz modeller None döner."""
+    return _BUYUK_ADLAR.get(str(model or '').lower(), (None, None))[1]
 
 
 def aile(model):
@@ -234,6 +249,92 @@ def esik_oku(ayar=None):
     except (TypeError, ValueError):
         return VARSAYILAN_ESIK
     return v if math.isfinite(v) and 0 <= v <= 10 else VARSAYILAN_ESIK
+
+
+def _gecerli_puan(deger) -> bool:
+    return type(deger) in (int, float) and 0 <= deger <= 10
+
+
+def _claude_sinirla(deger, genel):
+    """Claude'un geçme puanı en az CLAUDE_TABAN, en çok genel sınır; boş ya da bozuk değer genel sınırdır."""
+    return min(genel, max(CLAUDE_TABAN, float(deger))) if _gecerli_puan(deger) else genel
+
+
+def claude_esigi(ayar, genel):
+    """İşlenmiş ayardaki `buyuk_model.claude_min_puan`; null/yok/bozuk = genel sınır (`klip.juri_min_puan`)."""
+    b = ayar.get('buyuk_model') if isinstance(ayar, dict) else None
+    return _claude_sinirla(b.get('claude_min_puan') if isinstance(b, dict) else None, genel)
+
+
+def claude_muhru(model, ayar, genel) -> dict:
+    """Claude koltuğunun oyuna yazılacak geçme puanı. Genel sınırla aynıysa hiçbir şey yazılmaz."""
+    esik = claude_esigi(ayar, genel)
+    return {'min_puan': esik} if claude_modeli(model) and esik != genel else {}
+
+
+def koltuk_esigi(oy, genel, ayar, taban=0):
+    """Bir koltuğun geçmesi gereken puan. Claude olmayan koltuk hep genel sınırdadır. Claude koltuğunda incelendiği
+    günkü (oya yazılan `min_puan`; yoksa genel sınır), bugünkü ve daha önce uygulanmış (`taban`) sınırların en yükseği:
+    ayarı yükseltmek bekleyen klibi de düşürür, indirmek elenmiş klibi diriltmez."""
+    if not claude_modeli(oy.get('model') if isinstance(oy, dict) else None):
+        return genel
+    return min(genel, max(claude_esigi(ayar, genel), _claude_sinirla(oy.get('min_puan'), genel), taban))
+
+
+def koltuk_dogrula(oy, paket, genel, ayar, taban=0):
+    """Üretici (klip_buyuk_hat) ile yayın doğrulayıcısının (klip_kanit_oku) tek kuralı: her koltuk kanıtlı olmalı ve
+    KENDİ sınırını geçmelidir. Ortanca ayrıca aranmaz: sınırlar eşitken sonuç aynıdır, farklıyken ortanca zayıf bir
+    koltuğu gizleyebilirdi."""
+    return _neon_oy_dogrula(oy, paket, koltuk_esigi(oy, genel, ayar, taban))
+
+
+def tek_oy_acik(ayar) -> bool:
+    """`buyuk_model.claude_tek_oy` tam `true` ve `claude_min_puan` geçerli bir sayı mı; ikincisi yoksa ilkinin etkisi yok."""
+    b = ayar.get('buyuk_model') if isinstance(ayar, dict) else None
+    return isinstance(b, dict) and b.get('claude_tek_oy') is True and _gecerli_puan(b.get('claude_min_puan'))
+
+
+def _kapali_satir(ad, satir, cagri) -> bool:
+    """Boş koltuğun bir satırı: `{"durum", "donus_epoch"}` ya da dönüşü sayılmayan `{"durum", "sayilmadi"}`. İkincisi yalnız
+    kredisi biten Gemini API'sidir: kredi kendiliğinden dönmez. Hat Antigravity'ye yalnız o ret yüzünden geçtiği için aynı
+    çağrıda onun da satırı olmalıdır; abonelikler (Codex, Antigravity) ve kendi günlük tavanımız bu işareti taşıyamaz."""
+    if not (isinstance(satir, dict) and isinstance(satir.get('durum'), str) and satir['durum'] in TEK_OY_NEDENLERI):
+        return False
+    if 'sayilmadi' not in satir:
+        return set(satir) == {'durum', 'donus_epoch'}
+    return (set(satir) == {'durum', 'sayilmadi'} and satir['sayilmadi'] == ODEME_BITTI and satir['durum'] != 'butce_doldu'
+            and ad.startswith('gemini/') and any(a.startswith('antigravity/') for a in cagri))
+
+
+def bos_koltuk_nedeni(neden) -> bool:
+    """`{"astra": {"sağlayıcı/model": satır}, "neon": {...}}`: ikisi de denenmiş ve hepsi kota ya da hak yüzünden kapalı."""
+    return isinstance(neden, dict) and set(neden) == {'astra', 'neon'} and all(
+        isinstance(n, dict) and n and all(_kapali_satir(ad, s, n) for ad, s in n.items()) for n in neden.values())
+
+
+def donus_uzak(neden, an) -> bool:
+    """Sayılan satırların en erken dönüşü `an`dan (onay anı) sonraki süreden uzak mı. Sayılan satır yoksa ya da birinin saati
+    belli değilse (None) ya da bozuksa uzak sayılmaz."""
+    donus = [s['donus_epoch'] for n in neden.values() for s in n.values() if 'sayilmadi' not in s]
+    return (bool(donus) and all(type(x) in (int, float) and 0 < x < 1e11 for x in (*donus, an))
+            and min(donus) - an > TEK_OY_EN_AZ_SN)
+
+
+def tek_oy_gecerli(ilk, ikinci, ayar, an) -> bool:
+    """Üretici (klip_buyuk_hat) ile yayın doğrulayıcısının (klip_kanit_oku) tek kuralı: ikinci koltuk boşken Opus'un oyu
+    yeter mi. Boş koltukta oydan hiçbir iz olamaz; cevap vermiş hakem boş sayılmaz. `an`: onay anı; her satırın dönüş saati
+    koltukta yazılıdır, doğrulayıcı bugünkü kotayı bilmeden aynı süreyi arar. İlk oyun kendisi (kanıt, sınır)
+    ayrıca `koltuk_dogrula` ile aranır ve onay yalnız otomatik gizli yolda geçerlidir."""
+    return (tek_oy_acik(ayar) and isinstance(ilk, dict) and claude_modeli(ilk.get('model')) == TEK_OY_MODELI
+            and isinstance(ikinci, dict) and set(ikinci) == {'bos', 'neden'} and ikinci['bos'] is True
+            and bos_koltuk_nedeni(ikinci['neden']) and donus_uzak(ikinci['neden'], an))
+
+
+def sinir_metni(genel, claude=None) -> str:
+    """Geçme puanının Türkçe yazımı: `7` ya da `7, Claude için 5.5 (her hakem kendi sınırını geçmeli)`."""
+    if claude is None or claude == genel:
+        return str(genel) if genel is None else f'{genel:g}'
+    return ('' if genel is None else f'{genel:g}, ') + f'Claude için {claude:g} (her hakem kendi sınırını geçmeli)'
 
 
 def sonuc_uret(oylar, paket, esik=None):

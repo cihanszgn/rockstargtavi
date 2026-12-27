@@ -65,13 +65,19 @@ def imza_hesapla(asamalar: list, esikler: dict, kurallar: dict) -> str:
     return ozet({"asamalar": kayitlar, "esikler": esikler, "kurallar": kurallar})
 
 
+def _tek_oylu(oge: dict) -> bool:
+    astra = (((oge.get("kalite") or {}).get("juri") or {}).get("koltuklar") or {}).get("astra")
+    return isinstance(astra, dict) and astra.get("bos") is True
+
+
 def muhur_hesapla(oge: dict) -> str:
     onay, p = oge.get("onay") or {}, oge.get("platformlar") if isinstance(oge.get("platformlar"), dict) else {}
     return ozet({"nesil": onay.get("nesil"), "medya_sha256": onay.get("medya_sha256"),
                  "karar_imza": (oge.get("kalite") or {}).get("karar_imza"), "metin_ozeti": metin_ozeti(oge.get("metin") or {}),
                  "hesap": oge.get("hesap"), "platformlar": {k: p.get(k) is not False for k in ("instagram", "youtube")},
                  "otomatik": onay.get("otomatik") is True, "gizli": onay.get("gizli") is True,
-                 "oto_son_epoch": (oge.get("buyuk") or {}).get("oto_son_epoch"), "ozet": onay.get("ozet")})
+                 "oto_son_epoch": (oge.get("buyuk") or {}).get("oto_son_epoch"), "ozet": onay.get("ozet"),
+                 **({"onay_zamani": onay.get("zaman")} if _tek_oylu(oge) else {})})
 
 
 def teslim(ebeveyn: str = R) -> dict:

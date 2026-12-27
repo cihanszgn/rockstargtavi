@@ -3410,7 +3410,7 @@
   ]
  },
  "gunluk_ozet": {
-  "metin": "ALARM · Günlük Paylaşım Özeti (2026-12-19 19:00 TR)\n\n! Komixi YT Shorts: 0 paylaşıldı, 10 bekliyor (onaylı klip sosyal.yml turunu bekliyor)\n! CTRL IG Kartlar: 0 paylaşıldı, 0 bekliyor (kuyrukta yeni aday yok)\n! CTRL IG Reels: 0 paylaşıldı, 0 bekliyor (kuyrukta yeni aday yok)\n! CTRL YT Video/Shorts: 0 paylaşıldı, 0 bekliyor (kuyrukta yeni aday yok)\n\nBüyük model bütçe: Neon 0/90 · Astra 0/60\n  Neon katmanları: ses 0 kullanıldı, 55 kaldı · haber 0 kullanıldı, 59 kaldı · komixi 0 kullanıldı, 58 kaldı · geri dolgu 0 kullanıldı, 45 kaldı\n  Astra katmanları: ses 0 kullanıldı, 36 kaldı · haber 0 kullanıldı, 39 kaldı · komixi 0 kullanıldı, 39 kaldı · geri dolgu 0 kullanıldı, 30 kaldı\nALARM (saat ≥ 18:00, 0 paylaşım): Komixi YT Shorts, CTRL IG Kartlar, CTRL IG Reels, CTRL YT Video/Shorts",
+  "metin": "ALARM · Günlük Paylaşım Özeti (2026-12-19 19:00 TR)\n\n! Komixi YT Shorts: 0 paylaşıldı, 10 bekliyor (onaylı klip sosyal.yml turunu bekliyor)\n! CTRL IG Kartlar: 0 paylaşıldı, 0 bekliyor (kuyrukta yeni aday yok)\n! CTRL IG Reels: 0 paylaşıldı, 0 bekliyor (kuyrukta yeni aday yok)\n! CTRL YT Video/Shorts: 0 paylaşıldı, 0 bekliyor (kuyrukta yeni aday yok)\n\nBüyük model bütçe: Gemini 0/90 · Astra 0/60\n  Gemini katmanları: ses 0 kullanıldı, 55 kaldı · haber 0 kullanıldı, 59 kaldı · komixi 0 kullanıldı, 58 kaldı · geri dolgu 0 kullanıldı, 45 kaldı\n  Astra katmanları: ses 0 kullanıldı, 36 kaldı · haber 0 kullanıldı, 39 kaldı · komixi 0 kullanıldı, 39 kaldı · geri dolgu 0 kullanıldı, 30 kaldı\nALARM (saat ≥ 18:00, 0 paylaşım): Komixi YT Shorts, CTRL IG Kartlar, CTRL IG Reels, CTRL YT Video/Shorts",
   "ozet": {
    "alarm_saat": 18,
    "alarm_var": true,

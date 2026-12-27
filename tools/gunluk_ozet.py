@@ -356,6 +356,22 @@ def ozet_hesapla(
     }
     if buyuk_hat is not None:
         sonuc["buyuk_hat"] = buyuk_hat
+        if b_ayar.get("claude_yedek") is True:
+            import bm_claude
+            import klip_gozetim
+            import klip_juri
+            an, genel = now_ist.timestamp(), klip_juri.esik_oku(ayar.get("klip"))
+            kim, bitis = klip_gozetim.degerlendiren(bm, vd, an)
+            ucretli = bm_claude.ucretli_kapali(vd)
+            sonuc["claude"] = {"kim": kim, "bugun": bm_claude.bugun(vd, an), "tavan": bm_claude.gunluk_tavan(b_ayar),
+                               "neon_bitis": klip_gozetim._saat(bitis) if bitis else None,
+                               "sinir": klip_juri.sinir_metni(genel, klip_juri.claude_esigi(ayar, genel)),
+                               "ucretli_kapali": (ucretli.get("neden") or True) if ucretli else None}
+    import klip_kanit_oku
+    tek_oy = sum(1 for o in klip_ogeler.values() if klip_kanit_oku.tek_oylu(o) and isinstance(o.get("onay"), dict)
+                 and _ist_gun_tarihi(o["onay"].get("zaman") or "") == gun)
+    if tek_oy:
+        sonuc["tek_oy"] = tek_oy
     videosu_bekleyen = _videosu_bekleyen(haberler, vid_m.get("videolar"), ayar, kok, now_ist)
     if videosu_bekleyen:
         sonuc["videosu_bekleyen"] = videosu_bekleyen
@@ -396,6 +412,24 @@ def _buyuk_hat_satirlari(h: Any) -> list[str]:
     return s
 
 
+def _claude_satiri(c: dict[str, Any]) -> str:
+    istek = f"bugün {'?' if c['bugun'] is None else c['bugun']}/{c['tavan']} istek"
+    parantez = f"({istek}; Gemini'nin bekleme sonu: {c['neon_bitis']})"
+    s = {"neon": f"Komixi'yi Gemini değerlendiriyor (Claude {istek})",
+         "astra": f"Komixi'yi şu an Astra değerlendiriyor, ikinci hakem Claude {parantez}",
+         "claude": f"Komixi'yi şu an Claude değerlendiriyor {parantez}",
+         "yok": f"Komixi değerlendirmesi bekliyor, Astra da Claude da kullanılamıyor {parantez}",
+         "belirsiz": (f"Komixi'yi şu an değerlendiren yok: Gemini'nin hakkı dolu, yerine geçen hakemden henüz cevap yok {parantez}"
+                      if c["neon_bitis"] else f"Komixi'de son 24 saatte cevap veren hakem yok (Claude {istek})")}[c["kim"]]
+    s += f". Geçme puanı {c['sinir']}"
+    if c["ucretli_kapali"]:
+        import bm_claude
+        neden = ("ücretli kullanım kaydı okunamadığı için" if c["ucretli_kapali"] == bm_claude.KAYIT_OKUNAMADI
+                 else "ücretli ek kullanım yüzünden")
+        s += f". Claude {neden} kapalı; açmak: py tools/bm_claude.py ucretli-ac"
+    return s
+
+
 def ozet_metni(ozet: dict[str, Any]) -> str:
     """Format daily summary into a concise Turkish Telegram message."""
     baslik = (
@@ -414,16 +448,20 @@ def ozet_metni(ozet: dict[str, Any]) -> str:
                         f"Videosu bekleyen haber: {v['adet']}, en eskisi {v['en_eski_saat']} saat")
     b = ozet["butce"]
     satirlar.append("")
-    satirlar.append(f"Büyük model bütçe: Neon {b['neon']}/{b['neon_tavan']} · Astra {b['astra']}/{b['astra_tavan']}")
+    satirlar.append(f"Büyük model bütçe: Gemini {b['neon']}/{b['neon_tavan']} · Astra {b['astra']}/{b['astra_tavan']}")
     onc = b.get("oncelikler") or {}
     if onc:
         # Kullanılan ve bugün gerçekten kalan çağrı (diğer katmanların ayrılmış tabanı düşülmüş hâli).
-        for ad, m in (("Neon", "neon"), ("Astra", "astra")):
+        for ad, m in (("Gemini", "neon"), ("Astra", "astra")):
             parcalar = " · ".join(
                 f"{KATMAN_ETIKETI.get(kt, kt)} {v.get(m, 0)} kullanıldı, {v.get(m + '_kalan', 0)} kaldı"
                 for kt, v in onc.items()
             )
             satirlar.append(f"  {ad} katmanları: {parcalar}")
+    if ozet.get("claude"):
+        satirlar.append(_claude_satiri(ozet["claude"]))
+    if ozet.get("tek_oy"):
+        satirlar.append(f"Bugün tek oyla (yalnız Claude) onaylanan klip: {ozet['tek_oy']}; Astra'nın da Gemini'nin de hakkı doluydu")
     if b.get("bozuk"):
         satirlar.append("UYARI: Bütçe defteri okunamadı/bozuk (kapalı-güvenli engelli)")
     if ozet.get("engelli"):

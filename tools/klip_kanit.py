@@ -308,12 +308,13 @@ def kareler(anlik, cikti, *, sure_sn, paket=None, bulucu=None) -> bs.Sonuc:
 
 
 # ---------------------------------------------------------------------------------------------------- aşama kayıtları
-def asama_kaydi(asama, anlik, girdi, sonuc, kanit, *, simdi=None) -> dict:
-    """Aşama kaydını damgalar (M4). Medyalı model aşaması, tutamaca bağlı teslim kanıtı olmadan kayıt alamaz (F3)."""
+def asama_kaydi(asama, anlik, girdi, sonuc, kanit, *, simdi=None, bos_koltuk=False) -> dict:
+    """Aşama kaydını damgalar (M4). Medyalı model aşaması, tutamaca bağlı teslim kanıtı olmadan kayıt alamaz (F3).
+    `bos_koltuk`: ikinci koltuk doldurulamadı (`kj.tek_oy_gecerli`); hiçbir modele bir şey gitmediği için kanıt da yok."""
     medya = None if anlik is METIN_YALNIZ else anlik.sha256
     ozetler = girdi.get("girdi_ozetleri") or []
     if kanit is None:
-        if medya is not None and asama in MODEL_ASAMALARI:
+        if medya is not None and asama in MODEL_ASAMALARI and not (bos_koltuk and asama == "juri_astra"):
             raise KanitYok(f"{asama}: teslim kanıtı yok")
     elif kanit.ebeveyn_sha256 != medya or kanit.sha256 not in ozetler or medya not in ozetler:
         raise KanitYok(f"{asama}: kanıt bu tutamaca bağlı değil")

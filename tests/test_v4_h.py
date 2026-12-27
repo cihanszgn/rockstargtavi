@@ -91,10 +91,12 @@ class _Hat(k7._Taban):
         return self._turet(anlik, "kolaj", "kolaj_6", ".jpg", pathlib.Path(cikti).parent)
 
     def model(self, **kw):
-        if kw["saglayici"] == "codex":
-            y = self.yanit["astra"]
+        if "oyun_karar" in kw["sema"]["properties"]:
+            y = self.yanit["inceleme"]                      # ilk koltuk, kim doldurursa doldursun
+        elif kw["saglayici"] == "claude":
+            y = self.yanit.get("claude", self.yanit["astra"])
         else:
-            y = self.yanit["inceleme" if "oyun_karar" in kw["sema"]["properties"] else "kopru"]
+            y = self.yanit["astra" if kw["saglayici"] == "codex" else "kopru"]
         if isinstance(y, Exception):
             raise y
         return json.dumps(y, ensure_ascii=False), {}
