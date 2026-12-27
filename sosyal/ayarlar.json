@@ -202,8 +202,8 @@
   "astra_gunluk_tavan": 60,
   "claude_yedek": true,
   "claude_gunluk_tavan": 40,
-  "claude_min_puan": null,
-  "claude_tek_oy": false,
+  "claude_min_puan": 6,
+  "claude_tek_oy": true,
   "biten_yayin": true,
   "oncelik_paylari": {
    "voice": 1.0,
