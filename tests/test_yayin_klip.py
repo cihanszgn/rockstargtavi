@@ -1,6 +1,9 @@
 """Yayın klip hattı testleri. Ağ ve ffmpeg gerekmez; örnek sohbet verisi testin içinde üretilir."""
+import contextlib
+import io
 import json
 import pathlib
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -1251,6 +1254,63 @@ class CanliKomutuUctanUca(unittest.TestCase):
             self.assertEqual(self.tur(k, d, kesilenler, self.T0 + 5250, kanal='baska'), [])
             self.tur(k, d, kesilenler, self.T0 + 5250, en_cok=1)
             self.assertEqual(len(kesilenler), 1)
+
+    def _hep_bozuk(self, d, hata, turlar=4, azami=6, en_cok=2):
+        """Rounds of a stream whose waves at 1500 and 2100 can never be cut; (tried cut starts per round, reports)."""
+        from unittest import mock
+        k = SahteKick(sum((kahkaha_dalgasi(self.T0, s) for s in (1500, 2100, 2700, 3300, 3900)), []))
+        k.video_sn = 4200
+        ayar = self.ayar()
+        ayar['yayincilar'][0]['ayar'] = {**ayar['ayar'], 'canli_azami_klip': azami}
+        denenen, rapor = [], []
+
+        def kesici(vod, klip, mp4, _):
+            denenen[-1].append(klip['klip_baslangic_sn'])
+            if klip['klip_baslangic_sn'] < 2600:
+                raise hata
+            mp4.parent.mkdir(parents=True, exist_ok=True)
+            mp4.write_bytes(b'x')
+            return {'sure_sn': 40, 'genislik': 1080, 'yukseklik': 1920}
+        for tur in range(turlar):
+            denenen.append([])
+            with mock.patch('sys.stderr', new_callable=io.StringIO) as err, contextlib.suppress(yk.klip_kilit.DevirErtelendi):
+                rapor.append(yk.canli_komutu(ayar, d, http=k.http, http_text=k.http_text, kesici=kesici, en_cok=en_cok,
+                                             simdi=self.T0 + 4250 + tur * 1800)[0])
+            self.err = getattr(self, 'err', '') + err.getvalue()
+        return denenen, rapor, yk.durum_oku(d)['vod'][f'kick:{k.UUID}']
+
+    def test_hep_basarisiz_an_iki_denemede_birakilir_sonrakilerin_yerini_almaz(self):
+        for hata in (yk.KlipHatasi('ham kesim bozuk'), subprocess.TimeoutExpired(['ffmpeg', 'uzun komut'], 1200)):
+            with self.subTest(hata=type(hata).__name__), tempfile.TemporaryDirectory() as t:
+                self.err = ''
+                denenen, rapor, kayit = self._hep_bozuk(pathlib.Path(t), hata)
+                # round 1 finds out; round 2 cuts the fresh moment first and tries the failed ones last; then never again
+                self.assertEqual(denenen, [[1480.0, 2080.0, 2680.0, 3280.0], [3880.0, 1480.0, 2080.0], [], []])
+                self.assertEqual([x['deneme'] for x in kayit['canli_basarisiz'] if x['bas_epoch'] < self.T0 + 2600], [2, 2])
+                self.assertEqual(len(kayit['canli_klipler']), 3)
+                self.assertEqual([r['canli_vazgecilen'] for r in rapor], [0, 0, 2, 2])
+                neden = 'ham kesim bozuk' if isinstance(hata, yk.KlipHatasi) else 'zaman aşımı'
+                self.assertEqual(self.err.count(neden), 4)
+                self.assertEqual(self.err.count('vazgeçildi'), 2)
+                self.assertNotIn('uzun komut', self.err)
+
+    def test_basarisiz_an_kalan_tek_kesim_hakkini_tutmaz(self):
+        with tempfile.TemporaryDirectory() as t:
+            denenen, _, kayit = self._hep_bozuk(pathlib.Path(t), yk.KlipHatasi('bozuk'), azami=1, turlar=3)
+        self.assertEqual(denenen[0], [1480.0])            # the only slot goes to a moment nobody knows to be broken
+        self.assertEqual(denenen[1], [2080.0])            # then a fresh one is tried before the failed one
+        self.assertEqual((denenen[2], len(kayit['canli_klipler'])), ([2680.0], 1))
+
+    def test_kesim_sirasinda_olen_tur_da_deneme_sayilir_devir_ve_kota_sayilmaz(self):
+        import buyuk_model as bm
+        class Olum(BaseException):
+            pass
+        for hata, sayilir in ((Olum(), True), (yk.klip_kilit.DevirErtelendi(0), False), (bm.BuyukModelEngelli('dolu'), False)):
+            with self.subTest(hata=type(hata).__name__), tempfile.TemporaryDirectory() as t:
+                with contextlib.suppress(Olum):
+                    self._hep_bozuk(pathlib.Path(t), hata, turlar=1)
+                kayit = next(iter(yk.durum_oku(pathlib.Path(t))['vod'].values()))
+                self.assertEqual([x['deneme'] for x in kayit.get('canli_basarisiz', [])], [1] if sayilir else [])
 
     def test_kilit(self):
         import os

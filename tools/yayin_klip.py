@@ -3085,11 +3085,15 @@ def sohbet_canli_guncelle(vod: dict, dizin: pathlib.Path, http=http_json, butce_
     return mesajlar, sohbet_hazir_sn(part, vod['t0_epoch'])
 
 
-def canli_adaylar(klipler: list[dict], toplam_sn: float, ayar: dict,
-                  engelli: list[tuple[float, float]], kota: int) -> list[dict]:
+CANLI_KESIM_DENEME = 2   # a moment whose live cut failed this often is left to the normal analysis after the stream
+
+
+def canli_adaylar(klipler: list[dict], toplam_sn: float, ayar: dict, engelli: list[tuple[float, float]], kota: int,
+                  denenmis: list[tuple[float, float]] | None = None) -> list[dict]:
     """Analizdeki zirvelerden şimdi kesilebilecekler: dalga KAPANMIŞ (son dilimden sonra kümeleme penceresi ve
     bekleme payı geçmiş, klibin bitişi de videoda var), puanı yeterli, daha önce kesilen aralıkla örtüşmeyen.
-    En yüksek puanlı kota tanesi zaman sırasıyla döner."""
+    En yüksek puanlı kota tanesi zaman sırasıyla döner. `denenmis`: moments whose cut failed before; they come after
+    every fresh one, both for a slot and in the order."""
     dilim = ayar['dilim_sn']
     uygun = []
     for k in klipler:
@@ -3099,9 +3103,9 @@ def canli_adaylar(klipler: list[dict], toplam_sn: float, ayar: dict,
             continue
         if araliklar_orter(k['klip_baslangic_sn'], k['klip_bitis_sn'], engelli):
             continue
-        uygun.append(k)
-    uygun.sort(key=lambda k: (-k['puan'], k['zirve_sn']))
-    return sorted(uygun[:max(kota, 0)], key=lambda k: k['zirve_sn'])
+        uygun.append((araliklar_orter(k['klip_baslangic_sn'], k['klip_bitis_sn'], denenmis), k))
+    uygun.sort(key=lambda x: (x[0], -x[1]['puan'], x[1]['zirve_sn']))
+    return [k for _, k in sorted(uygun[:max(kota, 0)], key=lambda x: (x[0], x[1]['zirve_sn']))]
 
 
 def canli_kesim_kaydet(dizin: pathlib.Path, vod: dict, kayit: dict) -> None:
@@ -3113,6 +3117,25 @@ def canli_kesim_kaydet(dizin: pathlib.Path, vod: dict, kayit: dict) -> None:
     k.setdefault('canli_klipler', []).append(kayit)
     k['guncellendi'] = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     durum_yaz(dizin, d)
+
+
+def canli_deneme_yaz(dizin: pathlib.Path, vod: dict, klip: dict, degisim: int, neden: str) -> int:
+    """Counts the tries of a live cut in durum.json and returns how many this moment has had. +1 is written before the
+    cut starts, so a cut that kills the round counts too; 0 only names the reason; -1 takes back a try that was
+    interrupted for something else (quota, hand-over)."""
+    d = durum_oku(dizin)
+    liste = d['vod'].setdefault(vod['anahtar'], {}).setdefault('canli_basarisiz', [])
+    bas, bit = (vod['t0_epoch'] + klip[a] for a in ('klip_baslangic_sn', 'klip_bitis_sn'))
+    kayit = next((x for x in liste if araliklar_orter(bas, bit, [(x['bas_epoch'], x['bit_epoch'])])), None)
+    if kayit is None:
+        kayit = {'bas_epoch': bas, 'bit_epoch': bit, 'deneme': 0}
+        liste.append(kayit)
+    kayit.update(deneme=kayit['deneme'] + degisim, neden=neden,
+                 son=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
+    if kayit['deneme'] <= 0:
+        liste.remove(kayit)
+    durum_yaz(dizin, d)
+    return kayit['deneme']
 
 
 def canli_aralik_listesi(kayit: dict, t0: float) -> list[tuple[float, float]]:
@@ -3203,11 +3226,17 @@ def canli_komutu(ayar: dict, dizin: pathlib.Path, kanal: str | None = None, en_c
             vetolar = konusma_veto_araliklari(kayit, vod['t0_epoch'], vayar)
             engelli += vetolar
             satir['konusma_veto_atlanan'] = len(vetolar)
+            denenen = [(x['deneme'], (x['bas_epoch'] - vod['t0_epoch'], x['bit_epoch'] - vod['t0_epoch']))
+                       for x in kayit.get('canli_basarisiz', [])]
+            vazgecilen = [r for n, r in denenen if n >= CANLI_KESIM_DENEME and not araliklar_orter(*r, engelli)]
+            denenmis = [r for n, r in denenen if n < CANLI_KESIM_DENEME]
+            engelli += vazgecilen
+            satir['canli_vazgecilen'] = len(vazgecilen)
             sonuc = analiz_et({**vod, 'sure_sn': toplam}, mesajlar,
                               {**vayar, 'azami_klip': 50, 'son_dislama_sn': 0}, engelli=engelli)
             adaylar = canli_adaylar(sonuc['klipler'], toplam, vayar, engelli,
                                     vayar.get('konusma_canli_aday_sayisi', 6)
-                                    if vayar.get('konusma') else vayar['canli_azami_klip'] - len(kesilmis))
+                                    if vayar.get('konusma') else vayar['canli_azami_klip'] - len(kesilmis), denenmis)
             acik_zirve = len(sonuc['klipler']) - len(adaylar)
             if vayar.get('konusma') and adaylar:
                 import buyuk_model as _bm
@@ -3232,7 +3261,7 @@ def canli_komutu(ayar: dict, dizin: pathlib.Path, kanal: str | None = None, en_c
                     satir['konusma_veto_yeni'] = konusma_veto_kaydet(dizin, vod, satir['konusma'], vayar)
                 # Cümleye oturtma aralığı uzatabilir: kapanış ve epoch çakışması yeniden denetlenir.
                 adaylar = canli_adaylar(adaylar, toplam, vayar, engelli,
-                                        vayar['canli_azami_klip'] - len(kesilmis))
+                                        vayar['canli_azami_klip'] - len(kesilmis), denenmis)
             else:
                 satir['konusma'] = {'durum': 'konuşma katmanı kapalı' if not vayar.get('konusma') else 'kapalı aday yok'}
             satir['durum'] = 'tamam'
@@ -3252,6 +3281,7 @@ def canli_komutu(ayar: dict, dizin: pathlib.Path, kanal: str | None = None, en_c
                 mp4 = cikti_dizini / f'canli-{no:02d}.mp4'
                 print(f"  {y['ad']} canlı klip {no}: {zaman_metni(k['klip_baslangic_sn'])}–{zaman_metni(k['klip_bitis_sn'])}",
                       file=sys.stderr, flush=True)
+                deneme = canli_deneme_yaz(dizin, vod, k, 1, 'kesim yarıda kaldı')
                 try:
                     import buyuk_model as _bm
                     vod_kes = {**vod, 'sure_sn': toplam}
@@ -3262,15 +3292,25 @@ def canli_komutu(ayar: dict, dizin: pathlib.Path, kanal: str | None = None, en_c
                         ekstra={'canli_kesim': True, 'kesimde_video_sn': round(vod['video_sn']),
                                 'kesimde_sohbet_sn': hazir, 'hiz_kaymasi_sn': vod['kayma_sn']}),
                         ensure_ascii=False, indent=2), encoding='utf-8')
+                except klip_kilit.DevirErtelendi:
+                    canli_deneme_yaz(dizin, vod, k, -1, 'devir')
+                    raise
                 except _bm.BuyukModelEngelli as e:
+                    canli_deneme_yaz(dizin, vod, k, -1, 'kota')
                     vod_engelli_isaretle(dizin, vod, e)
                     bilgi_satiri['durum'] = 'engelli_bekliyor'
                     bilgi_satiri['en_erken_sifirlama'] = e.en_erken_sifirlama
                     satir['durum'] = 'engelli_bekliyor'
                     satir['en_erken_sifirlama'] = e.en_erken_sifirlama
                     break
-                except KlipHatasi as e:
-                    bilgi_satiri['hata'] = str(e)
+                except (KlipHatasi, subprocess.TimeoutExpired) as e:
+                    neden = str(e) if isinstance(e, KlipHatasi) else f'kesim zaman aşımı ({e.timeout:.0f} sn)'
+                    bilgi_satiri['hata'] = neden
+                    canli_deneme_yaz(dizin, vod, k, 0, neden[:300])
+                    son = ('canlı kesimden vazgeçildi, yayın bitince normal analiz bakar' if deneme >= CANLI_KESIM_DENEME
+                           else 'bir kez daha denenecek')
+                    print(f"  {y['ad']} {k['zirve_zaman']} anı kesilemedi ({deneme}. deneme): {neden[:200]}; {son}",
+                          file=sys.stderr, flush=True)
                     continue
                 t0 = vod['t0_epoch']
                 kayit_yeni = {'no': no, 'dosya': str(mp4), 'bas_sn': k['klip_baslangic_sn'], 'bit_sn': k['klip_bitis_sn'],
