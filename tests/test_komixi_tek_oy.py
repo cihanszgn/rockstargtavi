@@ -232,6 +232,7 @@ class SayilmayanNedenler(_TekOy):
         self.yanit["astra"] = bm.BuyukModelHatasi("HTTP 500")
         t = T0 + 2 * SAAT + 120
         self.bekler(self.hat(t), t)
+        self.assertIsNone(kbh._depo_oku(self.ort(t), "klip-1").get("tek_oy"))        # kanıt hep son denemenindir
         self.tek = True
         self.bekler(self.hat(t + 60, kuru=True), t + 60)
 
@@ -278,6 +279,17 @@ class AyarSonradanDegisince(_TekOy):
         self.deger = 6.5
         self.assertFalse(kbh.aday(self.o, self.disk(), ort=self.ort()))
         self.assertEqual(self.disk()["otomatik_red"]["claude_min_puan"], 6.5)
+
+    def test_kanit_yalniz_o_dosya_ve_o_ilk_oy_icindir(self):
+        self.kararli()
+        kanit = kbh._depo_oku(self.ort(), "klip-1")["tek_oy"]
+        for alan, v in (("medya_sha256", "a" * 64), ("ilk_oy", "b" * 64), ("bitis_epoch", None), ("bitis_epoch", T0),
+                        ("neden", {**kanit["neden"], "astra": {"codex/m": "hata"}})):
+            with self.subTest(alan=alan, v=v):
+                kbh._depo_yaz(self.ort(), "klip-1", "tek_oy", {**kanit, alan: v})
+                self.bekler(self.hat(kuru=True))
+        kbh._depo_yaz(self.ort(), "klip-1", "tek_oy", kanit)
+        self.assertEqual(self.sinif(), "ONAY_GEREK")
 
     def test_kanit_baska_dosyaya_ya_da_yeni_tura_gecmez(self):
         self.kararli()
