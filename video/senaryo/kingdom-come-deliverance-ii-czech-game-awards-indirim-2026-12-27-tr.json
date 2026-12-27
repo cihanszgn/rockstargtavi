@@ -1,0 +1,92 @@
+{
+ "id": "kingdom-come-deliverance-ii-czech-game-awards-indirim-2026-12-27",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Steam'de %80'e varan seri indirimi başladı. Kingdom Come: Deliverance II üç ödülle indirime girdi.",
+   "veri": {
+    "ust_etiket": "STEAM İNDİRİMİ",
+    "baslik": "Kingdom Come II: %70'e Varan İndirim",
+    "vurgu": [
+     "%70'e",
+     "İndirim"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SERİ İNDİRİMDE",
+    "alt": "Steam kampanyası başladı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "İkinci oyun ve ek paketleri %70'e, ilk oyun %80'e varan indirimde. İkinci oyun, Czech Game Awards'ta üç ödül kazandı.",
+   "veri": {
+    "baslik": "İNDİRİM VE ÖDÜLLER",
+    "maddeler": [
+     {
+      "metin": "Kingdom Come: Deliverance II %70'e varan indirimde"
+     },
+     {
+      "metin": "İlk oyun ve paketleri %80'e varan indirimde"
+     },
+     {
+      "metin": "Best Design '25, Best Czech Game '25, People's Choice"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ÖNE ÇIKANLAR",
+    "alt": "İki oyun ve DLC paketleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Steam'deki seri indirimi 4 Ocak 2027'de sona eriyor.",
+   "veri": {
+    "etiket": "İNDİRİM BİTİŞİ",
+    "tarih": "4 Ocak 2027",
+    "not": "Steam üzerinden erişilebilir"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "SON TARİH",
+    "alt": "4 Ocak 2027"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. İlk oyundan mı başlarsın, doğrudan ikinciye mi geçersin?",
+   "veri": {
+    "cagri": "Tamamı Control A Game'de",
+    "alt": "İlk oyun mu, ikinci oyun mu?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

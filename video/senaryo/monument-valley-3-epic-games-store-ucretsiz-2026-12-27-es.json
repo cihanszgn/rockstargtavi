@@ -1,0 +1,88 @@
+{
+ "id": "monument-valley-3-epic-games-store-ucretsiz-2026-12-27",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Ya hay un juego gratis disponible. Monument Valley 3 tiene un 100 % de descuento en Epic Games Store.",
+   "veri": {
+    "ust_etiket": "JUEGO GRATIS",
+    "baslik": "Monument Valley 3 Gratis",
+    "vurgu": [
+     "Gratis"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "EPIC GAMES STORE",
+    "alt": "100 % DE DESCUENTO"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "La oferta está confirmada para la región TR, empezó el 27 de diciembre a las 16:00 UTC y está activa por tiempo limitado.",
+   "veri": {
+    "baslik": "RESUMEN DE LA OFERTA",
+    "platformlar": [],
+    "sayilar": [
+     {
+      "deger": "TR",
+      "etiket": "REGIÓN"
+     }
+    ],
+    "not": "Epic Games Store • TR"
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "TIEMPO LIMITADO",
+    "alt": "CONFIRMADA PARA REGIÓN TR"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Tienes hasta el 28 de diciembre a las 16:00 UTC para reclamar Monument Valley 3 en la tienda antes del cierre.",
+   "veri": {
+    "etiket": "TERMINA EL",
+    "tarih": "28 de diciembre",
+    "not": "16:00 UTC"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "28 DE DICIEMBRE 16:00",
+    "alt": "CIERRE DE LA PROMOCIÓN"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Vas a reclamar Monument Valley 3 antes del cierre?",
+   "veri": {
+    "cagri": "DETALLES EN NUESTRA WEB",
+    "alt": "Cuéntanos en comentarios"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "MÁS NOTICIAS EN LA WEB"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

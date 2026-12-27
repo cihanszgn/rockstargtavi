@@ -1,0 +1,88 @@
+{
+ "id": "monument-valley-3-epic-games-store-ucretsiz-2026-12-27",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Ücretsiz oyun fırsatı başladı. Monument Valley 3, Epic Games Store'da yüzde 100 indirimle açıldı.",
+   "veri": {
+    "ust_etiket": "ÜCRETSİZ OYUN",
+    "baslik": "Monument Valley 3 Ücretsiz",
+    "vurgu": [
+     "Ücretsiz"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "EPIC GAMES STORE",
+    "alt": "YÜZDE 100 İNDİRİM"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "TR bölgesinde geçerli kampanya 27 Aralık 16:00 UTC'de başladı ve sınırlı süreyle açık.",
+   "veri": {
+    "baslik": "KAMPANYA ÖZETİ",
+    "platformlar": [],
+    "sayilar": [
+     {
+      "deger": "TR",
+      "etiket": "BÖLGE"
+     }
+    ],
+    "not": "Epic Games Store • TR"
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "SINIRLI SÜRE",
+    "alt": "TR BÖLGESİNDE GEÇERLİ"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Fırsat 28 Aralık saat 16:00 UTC'de sona eriyor, kaçırmamak için hemen kontrol et.",
+   "veri": {
+    "etiket": "SON GÜN",
+    "tarih": "28 Aralık",
+    "not": "16:00 UTC"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "28 ARALIK 16:00 UTC",
+    "alt": "KAMPANYA BİTİŞİ"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Monument Valley 3'ü kütüphanene ekleyecek misin?",
+   "veri": {
+    "cagri": "DETAYLAR SİTEMİZDE",
+    "alt": "Yorumda fikrini paylaş"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "TÜM HABERLER SİTEMİZDE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

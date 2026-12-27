@@ -1,0 +1,91 @@
+{
+ "id": "kingdom-come-deliverance-ii-czech-game-awards-indirim-2026-12-27",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Save up to 80% on the franchise on Steam. Kingdom Come: Deliverance II won three Czech Game Awards and launched a sale.",
+   "veri": {
+    "ust_etiket": "STEAM SALE",
+    "baslik": "Kingdom Come II: Up to 70% Off",
+    "vurgu": [
+     "70% Off"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "FRANCHISE SALE",
+    "alt": "Up to 80% off on Steam"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Kingdom Come: Deliverance II, winner of Best Design '25, Best Czech Game '25, and People's Choice, is up to 70% off with its DLCs, while the first game is up to 80% off.",
+   "veri": {
+    "baslik": "SALE & AWARDS",
+    "maddeler": [
+     {
+      "metin": "Kingdom Come: Deliverance II up to 70% off"
+     },
+     {
+      "metin": "Original Kingdom Come: Deliverance up to 80% off"
+     },
+     {
+      "metin": "Three wins at the Czech Game Awards"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "HIGHLIGHTS",
+    "alt": "Base games, editions and DLC"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "The Steam franchise sale runs through January 4, 2027.",
+   "veri": {
+    "etiket": "SALE ENDS",
+    "tarih": "January 4, 2027",
+    "not": "Available now on Steam"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "DEADLINE",
+    "alt": "January 4, 2027"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Starting with the first game or jumping straight into the sequel?",
+   "veri": {
+    "cagri": "Read more on Control A Game",
+    "alt": "First game or straight to the sequel?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

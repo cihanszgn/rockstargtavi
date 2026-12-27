@@ -1,0 +1,88 @@
+{
+ "id": "monument-valley-3-epic-games-store-ucretsiz-2026-12-27",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "A new free game is live right now. Monument Valley 3 is available at a 100% discount on the Epic Games Store.",
+   "veri": {
+    "ust_etiket": "FREE GAME",
+    "baslik": "Monument Valley 3 Is Free",
+    "vurgu": [
+     "Free"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "EPIC GAMES STORE",
+    "alt": "100% DISCOUNT ACTIVE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "The promotion is confirmed for the TR region, started on December 27 at 16:00 UTC, and gives players a limited window to claim it.",
+   "veri": {
+    "baslik": "OFFER SUMMARY",
+    "platformlar": [],
+    "sayilar": [
+     {
+      "deger": "TR",
+      "etiket": "REGION"
+     }
+    ],
+    "not": "Epic Games Store • TR"
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "LIMITED WINDOW",
+    "alt": "CONFIRMED FOR TR REGION"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "You have until December 28 at 16:00 UTC to claim Monument Valley 3 on the store page before the offer ends.",
+   "veri": {
+    "etiket": "ENDS ON",
+    "tarih": "December 28",
+    "not": "16:00 UTC"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "DECEMBER 28 16:00 UTC",
+    "alt": "PROMOTION DEADLINE"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Will you claim Monument Valley 3 before the deadline?",
+   "veri": {
+    "cagri": "FULL STORY ON OUR SITE",
+    "alt": "Tell us in the comments"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "MORE GAMING NEWS ONLINE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

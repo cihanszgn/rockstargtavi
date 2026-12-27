@@ -1,0 +1,92 @@
+{
+ "id": "kingdom-come-deliverance-ii-czech-game-awards-indirim-2026-12-27",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Ahorra hasta un 80% en la saga en Steam. Kingdom Come: Deliverance II ganó tres premios y lanzó una oferta.",
+   "veri": {
+    "ust_etiket": "OFERTA STEAM",
+    "baslik": "Kingdom Come II: Hasta 70% en Steam",
+    "vurgu": [
+     "70%",
+     "Steam"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SAGA EN OFERTA",
+    "alt": "Hasta 80% de descuento en Steam"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Kingdom Come: Deliverance II, ganador de Best Design '25, Best Czech Game '25 y People's Choice, baja hasta un 70% con sus DLC, y el primer juego hasta un 80%.",
+   "veri": {
+    "baslik": "OFERTA Y PREMIOS",
+    "maddeler": [
+     {
+      "metin": "Kingdom Come: Deliverance II hasta 70% menos"
+     },
+     {
+      "metin": "Primer Kingdom Come: Deliverance hasta 80% menos"
+     },
+     {
+      "metin": "Tres premios en los Czech Game Awards"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DESTACADOS",
+    "alt": "Juegos base, ediciones y DLC"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "La oferta de la franquicia en Steam termina el 4 de enero de 2027.",
+   "veri": {
+    "etiket": "FIN DE OFERTA",
+    "tarih": "4 de enero de 2027",
+    "not": "Disponible en Steam"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "FECHA LÍMITE",
+    "alt": "4 de enero de 2027"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Empiezas por el primero o vas directo a la secuela?",
+   "veri": {
+    "cagri": "Más detalles en Control A Game",
+    "alt": "¿Primero el original o la secuela?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

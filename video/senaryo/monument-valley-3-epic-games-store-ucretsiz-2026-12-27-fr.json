@@ -1,0 +1,88 @@
+{
+ "id": "monument-valley-3-epic-games-store-ucretsiz-2026-12-27",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Un jeu gratuit est disponible dès maintenant. Monument Valley 3 profite de 100 % de réduction sur l'Epic Games Store.",
+   "veri": {
+    "ust_etiket": "JEU GRATUIT",
+    "baslik": "Monument Valley 3 Gratuit",
+    "vurgu": [
+     "Gratuit"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "EPIC GAMES STORE",
+    "alt": "100 % DE RÉDUCTION"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "L'offre est confirmée pour la région TR, a débuté le 27 décembre à 16:00 UTC et reste active pour une durée limitée.",
+   "veri": {
+    "baslik": "RÉSUMÉ DE L'OFFRE",
+    "platformlar": [],
+    "sayilar": [
+     {
+      "deger": "TR",
+      "etiket": "RÉGION"
+     }
+    ],
+    "not": "Epic Games Store • TR"
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DURÉE LIMITÉE",
+    "alt": "CONFIRMÉE POUR LA RÉGION TR"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Vous avez jusqu'au 28 décembre à 16:00 UTC pour récupérer Monument Valley 3 sur la boutique avant la fin.",
+   "veri": {
+    "etiket": "FIN LE",
+    "tarih": "28 décembre",
+    "not": "16:00 UTC"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "28 DÉCEMBRE 16:00 UTC",
+    "alt": "FIN DE LA PROMOTION"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Allez-vous récupérer Monument Valley 3 avant la fin ?",
+   "veri": {
+    "cagri": "TOUT EST SUR NOTRE SITE",
+    "alt": "Dites-le en commentaire"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "TOUTE L'ACTU SUR LE SITE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

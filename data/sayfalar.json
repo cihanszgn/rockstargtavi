@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"3413a3f14b48",
+"c553121e75f7",
 "2026-12-27"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"cd8a141d84c4",
+"86b0d437714d",
 "2026-12-27"
 ],
 "de/spiele/apex-legends.html": [
@@ -331,6 +331,10 @@
 "6cfd6b41ef9c",
 "2026-12-27"
 ],
+"de/thema/americantrucksimulator.html": [
+"49e1f8924f30",
+"2026-12-27"
+],
 "de/thema/android.html": [
 "427ecdae0a8f",
 "2026-12-26"
@@ -371,6 +375,10 @@
 "97b13e434bce",
 "2026-12-26"
 ],
+"de/thema/dlc.html": [
+"cd43f11c9ffc",
+"2026-12-27"
+],
 "de/thema/dota2.html": [
 "da914cb28a78",
 "2026-12-13"
@@ -388,7 +396,7 @@
 "2026-12-27"
 ],
 "de/thema/epicgamesstore.html": [
-"d8f29ca4e25f",
+"7caf0a120778",
 "2026-12-27"
 ],
 "de/thema/escapefromtarkov.html": [
@@ -412,7 +420,7 @@
 "2026-12-18"
 ],
 "de/thema/freegame.html": [
-"8b603b100886",
+"43ac313a6f4b",
 "2026-12-27"
 ],
 "de/thema/freegames.html": [
@@ -532,7 +540,7 @@
 "2026-12-27"
 ],
 "de/thema/steam.html": [
-"46838a043e30",
+"0e2093ce6777",
 "2026-12-27"
 ],
 "de/thema/steamawards.html": [
@@ -568,15 +576,15 @@
 "2026-12-27"
 ],
 "de/thema/tur-haber.html": [
-"0c39a1e2b3e2",
+"b21cb36415c6",
 "2026-12-27"
 ],
 "de/thema/tur-indirim.html": [
-"d1944f2d3a08",
+"ea97d74cc125",
 "2026-12-27"
 ],
 "de/thema/tur-ucretsiz.html": [
-"a09931a6bcd8",
+"d277e40af412",
 "2026-12-27"
 ],
 "de/thema/unruledgames.html": [
@@ -656,7 +664,7 @@
 "2026-12-27"
 ],
 "en/game-news.html": [
-"30ee072d90f0",
+"146bd42fc886",
 "2026-12-27"
 ],
 "en/game/apex-legends.html": [
@@ -940,7 +948,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"5db842063025",
+"5cc6b2121545",
 "2026-12-27"
 ],
 "en/languages.html": [
@@ -969,6 +977,10 @@
 ],
 "en/tag/aion2.html": [
 "6d1a2f4bfa1b",
+"2026-12-27"
+],
+"en/tag/americantrucksimulator.html": [
+"2480d0787bb6",
 "2026-12-27"
 ],
 "en/tag/android.html": [
@@ -1011,6 +1023,10 @@
 "2354fcfa0d89",
 "2026-12-26"
 ],
+"en/tag/dlc.html": [
+"d5b7b5946e7c",
+"2026-12-27"
+],
 "en/tag/dota2.html": [
 "c73396f663c4",
 "2026-12-13"
@@ -1028,7 +1044,7 @@
 "2026-12-27"
 ],
 "en/tag/epicgamesstore.html": [
-"8bef7d907d25",
+"ac3cc56ae030",
 "2026-12-27"
 ],
 "en/tag/escapefromtarkov.html": [
@@ -1052,7 +1068,7 @@
 "2026-12-18"
 ],
 "en/tag/freegame.html": [
-"c9533b679225",
+"21353eed5082",
 "2026-12-27"
 ],
 "en/tag/freegames.html": [
@@ -1172,7 +1188,7 @@
 "2026-12-27"
 ],
 "en/tag/steam.html": [
-"dabac44698c0",
+"0930650a5a27",
 "2026-12-27"
 ],
 "en/tag/steamawards.html": [
@@ -1208,15 +1224,15 @@
 "2026-12-27"
 ],
 "en/tag/tur-haber.html": [
-"5d18ec98c2d5",
+"6e4ae13bb871",
 "2026-12-27"
 ],
 "en/tag/tur-indirim.html": [
-"4fab762aff55",
+"888517621383",
 "2026-12-27"
 ],
 "en/tag/tur-ucretsiz.html": [
-"286dd2730a90",
+"6b534cc6f272",
 "2026-12-27"
 ],
 "en/tag/unruledgames.html": [
@@ -1360,7 +1376,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"7c0e127a6c70",
+"ccd4bd3dc875",
 "2026-12-27"
 ],
 "es/juego/apex-legends.html": [
@@ -1576,7 +1592,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"6f51e6b1669e",
+"b4e1db08a765",
 "2026-12-27"
 ],
 "es/ofertas.html": [
@@ -1597,6 +1613,10 @@
 ],
 "es/tema/aion2.html": [
 "cce3710fc0c6",
+"2026-12-27"
+],
+"es/tema/americantrucksimulator.html": [
+"d69c548806db",
 "2026-12-27"
 ],
 "es/tema/android.html": [
@@ -1639,6 +1659,10 @@
 "42fb234d6f05",
 "2026-12-26"
 ],
+"es/tema/dlc.html": [
+"42dad1debfed",
+"2026-12-27"
+],
 "es/tema/dota2.html": [
 "eae9e8e549fb",
 "2026-12-13"
@@ -1656,7 +1680,7 @@
 "2026-12-27"
 ],
 "es/tema/epicgamesstore.html": [
-"3352f19c381a",
+"e98149284ba8",
 "2026-12-27"
 ],
 "es/tema/escapefromtarkov.html": [
@@ -1680,7 +1704,7 @@
 "2026-12-18"
 ],
 "es/tema/freegame.html": [
-"265952ab93d1",
+"b0771f22ca49",
 "2026-12-27"
 ],
 "es/tema/freegames.html": [
@@ -1800,7 +1824,7 @@
 "2026-12-27"
 ],
 "es/tema/steam.html": [
-"dbbadc9eb7d8",
+"3fe5b33f6396",
 "2026-12-27"
 ],
 "es/tema/steamawards.html": [
@@ -1836,15 +1860,15 @@
 "2026-12-27"
 ],
 "es/tema/tur-haber.html": [
-"a31d6fe98cc3",
+"feac961b5a96",
 "2026-12-27"
 ],
 "es/tema/tur-indirim.html": [
-"a584c458a58e",
+"ef8055e8d41a",
 "2026-12-27"
 ],
 "es/tema/tur-ucretsiz.html": [
-"933d4626c419",
+"a98c728a9796",
 "2026-12-27"
 ],
 "es/tema/unruledgames.html": [
@@ -1899,6 +1923,10 @@
 "8a65fe8f0e32",
 "2026-12-27"
 ],
+"etiket/americantrucksimulator.html": [
+"3ab2f5cc9d9d",
+"2026-12-27"
+],
 "etiket/android.html": [
 "3c487074d756",
 "2026-12-26"
@@ -1939,6 +1967,10 @@
 "89100ea80b87",
 "2026-12-26"
 ],
+"etiket/dlc.html": [
+"6c55b9dad814",
+"2026-12-27"
+],
 "etiket/dota2.html": [
 "04acae2163d2",
 "2026-12-13"
@@ -1956,7 +1988,7 @@
 "2026-12-27"
 ],
 "etiket/epicgamesstore.html": [
-"92a48823fc5d",
+"2d3a09de49db",
 "2026-12-27"
 ],
 "etiket/escapefromtarkov.html": [
@@ -1980,7 +2012,7 @@
 "2026-12-18"
 ],
 "etiket/freegame.html": [
-"6ada36666e5d",
+"a9985dceaee0",
 "2026-12-27"
 ],
 "etiket/freegames.html": [
@@ -2100,7 +2132,7 @@
 "2026-12-27"
 ],
 "etiket/steam.html": [
-"fd27a845ee60",
+"57e01c0ce6d0",
 "2026-12-27"
 ],
 "etiket/steamawards.html": [
@@ -2136,15 +2168,15 @@
 "2026-12-27"
 ],
 "etiket/tur-haber.html": [
-"687c41462808",
+"2518b968e278",
 "2026-12-27"
 ],
 "etiket/tur-indirim.html": [
-"428099876ac2",
+"5e9402aac91e",
 "2026-12-27"
 ],
 "etiket/tur-ucretsiz.html": [
-"a8e907e52106",
+"c6ca070c4820",
 "2026-12-27"
 ],
 "etiket/unruledgames.html": [
@@ -2200,7 +2232,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"3dc21817a6a5",
+"60028e3bdd96",
 "2026-12-27"
 ],
 "fr/calendrier-sorties.html": [
@@ -2288,7 +2320,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"11735a1f2a89",
+"c4a26bb9597a",
 "2026-12-27"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2523,6 +2555,10 @@
 "9d8744fc30ed",
 "2026-12-27"
 ],
+"fr/sujet/americantrucksimulator.html": [
+"ddd939a72d03",
+"2026-12-27"
+],
 "fr/sujet/android.html": [
 "7004811ee4f5",
 "2026-12-26"
@@ -2563,6 +2599,10 @@
 "eca962a92637",
 "2026-12-26"
 ],
+"fr/sujet/dlc.html": [
+"c700c39dc273",
+"2026-12-27"
+],
 "fr/sujet/dota2.html": [
 "8b4f6fd434d3",
 "2026-12-13"
@@ -2580,7 +2620,7 @@
 "2026-12-27"
 ],
 "fr/sujet/epicgamesstore.html": [
-"53cf3f9f5630",
+"006e8794944a",
 "2026-12-27"
 ],
 "fr/sujet/escapefromtarkov.html": [
@@ -2604,7 +2644,7 @@
 "2026-12-18"
 ],
 "fr/sujet/freegame.html": [
-"c273f391a1b3",
+"86dfa557d933",
 "2026-12-27"
 ],
 "fr/sujet/freegames.html": [
@@ -2724,7 +2764,7 @@
 "2026-12-27"
 ],
 "fr/sujet/steam.html": [
-"16175d9f74a3",
+"407ef32ca2d1",
 "2026-12-27"
 ],
 "fr/sujet/steamawards.html": [
@@ -2760,15 +2800,15 @@
 "2026-12-27"
 ],
 "fr/sujet/tur-haber.html": [
-"444e4ce152ca",
+"949d55bd509a",
 "2026-12-27"
 ],
 "fr/sujet/tur-indirim.html": [
-"422fca42781f",
+"08074b138540",
 "2026-12-27"
 ],
 "fr/sujet/tur-ucretsiz.html": [
-"0d80478e0a28",
+"47cf7e04843e",
 "2026-12-27"
 ],
 "fr/sujet/unruledgames.html": [
@@ -2856,7 +2896,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"8a37cae949ea",
+"1632f78c7f37",
 "2026-12-27"
 ],
 "indirimler.html": [
@@ -2876,7 +2916,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"ffde3577bfcf",
+"a56497c74fbc",
 "2026-12-27"
 ],
 "nl/games/apex-legends.html": [
@@ -3164,7 +3204,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"339d52c983b8",
+"54560399398c",
 "2026-12-27"
 ],
 "nl/nieuws.html": [
@@ -3173,6 +3213,10 @@
 ],
 "nl/onderwerp/aion2.html": [
 "d2c2aeb5a429",
+"2026-12-27"
+],
+"nl/onderwerp/americantrucksimulator.html": [
+"a95ba88072fd",
 "2026-12-27"
 ],
 "nl/onderwerp/android.html": [
@@ -3215,6 +3259,10 @@
 "c927c973c535",
 "2026-12-26"
 ],
+"nl/onderwerp/dlc.html": [
+"8e8b112ab547",
+"2026-12-27"
+],
 "nl/onderwerp/dota2.html": [
 "b4e6cd5425f8",
 "2026-12-13"
@@ -3232,7 +3280,7 @@
 "2026-12-27"
 ],
 "nl/onderwerp/epicgamesstore.html": [
-"846b9d8515df",
+"e368242b8eb1",
 "2026-12-27"
 ],
 "nl/onderwerp/escapefromtarkov.html": [
@@ -3256,7 +3304,7 @@
 "2026-12-18"
 ],
 "nl/onderwerp/freegame.html": [
-"164d8801dadb",
+"4089e38b4a5f",
 "2026-12-27"
 ],
 "nl/onderwerp/freegames.html": [
@@ -3376,7 +3424,7 @@
 "2026-12-27"
 ],
 "nl/onderwerp/steam.html": [
-"2766a43904c7",
+"da1a6b6ba7ad",
 "2026-12-27"
 ],
 "nl/onderwerp/steamawards.html": [
@@ -3412,15 +3460,15 @@
 "2026-12-27"
 ],
 "nl/onderwerp/tur-haber.html": [
-"ae2920e1111c",
+"bca595eda2be",
 "2026-12-27"
 ],
 "nl/onderwerp/tur-indirim.html": [
-"c8cf30874e21",
+"0c37f6fedb5a",
 "2026-12-27"
 ],
 "nl/onderwerp/tur-ucretsiz.html": [
-"9a6e0ac97de6",
+"79b84fca64c5",
 "2026-12-27"
 ],
 "nl/onderwerp/unruledgames.html": [
@@ -3496,7 +3544,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"cd0465a5b9fd",
+"63714601ffc4",
 "2026-12-27"
 ],
 "oyun/apex-legends.html": [
@@ -3887,6 +3935,10 @@
 "49fd884b3e5d",
 "2026-12-27"
 ],
+"zh/huati/americantrucksimulator.html": [
+"8a035db25445",
+"2026-12-27"
+],
 "zh/huati/android.html": [
 "6ef04bcf3fa8",
 "2026-12-26"
@@ -3927,6 +3979,10 @@
 "709fb95d61db",
 "2026-12-26"
 ],
+"zh/huati/dlc.html": [
+"f6b0f6657763",
+"2026-12-27"
+],
 "zh/huati/dota2.html": [
 "a0e8d8e42cec",
 "2026-12-13"
@@ -3944,7 +4000,7 @@
 "2026-12-27"
 ],
 "zh/huati/epicgamesstore.html": [
-"39d177d2ff7f",
+"09eedc5556b1",
 "2026-12-27"
 ],
 "zh/huati/escapefromtarkov.html": [
@@ -3968,7 +4024,7 @@
 "2026-12-18"
 ],
 "zh/huati/freegame.html": [
-"34453538ebd0",
+"282254f13b10",
 "2026-12-27"
 ],
 "zh/huati/freegames.html": [
@@ -4088,7 +4144,7 @@
 "2026-12-27"
 ],
 "zh/huati/steam.html": [
-"dc7f715163b7",
+"afd2eb874be7",
 "2026-12-27"
 ],
 "zh/huati/steamawards.html": [
@@ -4124,15 +4180,15 @@
 "2026-12-27"
 ],
 "zh/huati/tur-haber.html": [
-"596804381606",
+"1ed268d8c428",
 "2026-12-27"
 ],
 "zh/huati/tur-indirim.html": [
-"85b9c8a8426b",
+"f4c7d296b8f2",
 "2026-12-27"
 ],
 "zh/huati/tur-ucretsiz.html": [
-"e2397b8c9042",
+"ea9096d73f22",
 "2026-12-27"
 ],
 "zh/huati/unruledgames.html": [
@@ -4188,7 +4244,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"90ddc32ba5b6",
+"1797e507a279",
 "2026-12-27"
 ],
 "zh/laiyuan.html": [
@@ -4212,7 +4268,7 @@
 "2026-12-27"
 ],
 "zh/youxi-xinwen.html": [
-"51d0a1ad9d08",
+"b0eaad642502",
 "2026-12-27"
 ],
 "zh/youxi/apex-legends.html": [
