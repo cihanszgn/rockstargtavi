@@ -7,9 +7,11 @@ bir sonraki güvenli noktasında (döküm parçası, klip kesimi arası) durur, 
 ve sohbet sonraki turda kaldığı yerden sürer. Kilit ya da izin yayıncı başına alınır ve en çok AZAMI_SN tutulur. Klip çıktıysa
 (büyük modda) tur sonunda 3 saatlik turla aynı gizli yükleme adımı çalışır; o sırada 3 saatlik tur sürüyorsa yüklemeyi o yapar.
 Herkese açık paylaşım yapmaz.
+`--kuru`: yalnız o an canlı olan yayıncılar loga yazılır; kilit, model, kesim, yükleme ve bildirim yok.
 Log: aynı klasörde ayrı dosya, gunluk\\canli-YYYY-MM-DD.log (iki süreç aynı dosyaya yazmasın)."""
 from __future__ import annotations
 
+import argparse
 import contextlib
 import json
 import pathlib
@@ -115,11 +117,15 @@ def _gozetim(log: ko.Gunluk, yukleme_hatasi: int = 0) -> None:
                           kayit=kayit, simdi=time.time(), hata_sayisi=yukleme_hatasi)
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="O an canlı olan Kick yayıncılarından klip çıkarır.")
+    ap.add_argument("--kuru", action="store_true", help="yalnız canlı yayıncıları loga yazar; üretim, yükleme, bildirim yok")
+    kuru = ap.parse_args([] if argv is None else argv).kuru
     log = ko.Gunluk(ko.GUNLUK / f"canli-{time.strftime('%Y-%m-%d')}.log")
     hatali, toplam, yukleme_hatasi = False, 0, 0
     try:
-        _nobet(log)
+        if not kuru:
+            _nobet(log)
         try:
             yayincilar = {y["ad"]: y for y in yk.ayar_yukle(ko.AYAR)["yayincilar"] if y["etkin"] and y["platform"] == "kick"}
         except (OSError, ValueError, KeyError, yk.KlipHatasi) as e:
@@ -133,6 +139,9 @@ def main() -> int:
             except (OSError, ValueError, yk.KlipHatasi) as e:
                 log.yaz(f"HATA: {ad}: {e}")
                 hatali = True
+        if kuru:
+            log.yaz(f"Kuru deneme: canlı olan: {', '.join(canli) or 'yok'}; üretim, yükleme ve bildirim yapılmadı")
+            return int(hatali)
         if not canli:
             log.yaz("Canlı tur: canlı yayın yok")
             return int(hatali)
@@ -163,9 +172,10 @@ def main() -> int:
                 _nobet(log)
         return int(hatali or bool(yukleme_hatasi))
     finally:
-        _gozetim(log, yukleme_hatasi)
+        if not kuru:
+            _gozetim(log, yukleme_hatasi)
         log.kapat()
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

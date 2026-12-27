@@ -44,13 +44,13 @@ class CanliTur(unittest.TestCase):
             raise yk.KlipHatasi("Kick okunamadı")
         return {"anahtar": "kick:1"} if y["ad"] in self.canli else None
 
-    def calistir(self, rapor=None, rc=0):
+    def calistir(self, rapor=None, rc=0, argv=()):
         def sahte(ad, log, komut=None, azami_sn=None, cikti=None):
             self.cagri.append((ad, komut, azami_sn, (ko.CALISMA / kk.KILIT_ADI).exists()))
             cikti.write(json.dumps([rapor or {"yayinci": ad, "durum": "tamam", "klipler": []}], indent=2).encode("utf-8"))
             return rc
         with mock.patch.object(ko, "yayinci_calistir", sahte):
-            return kc.main()
+            return kc.main(*argv)
 
     def log(self):
         return next((self.kok / "gunluk").glob("canli-*.log")).read_text(encoding="utf-8")
@@ -61,6 +61,17 @@ class CanliTur(unittest.TestCase):
             self.assertEqual(self.calistir(), 0)
         self.assertEqual((self.cagri, self.uyanik.call_count), ([], 0))
         self.assertIn("canlı yayın yok", self.log())
+
+    def test_kuru_denemede_yalniz_canlilar_listelenir_hicbir_sey_uretilmez_ve_bildirilmez(self):
+        self.canli = {"A", "B"}
+        with mock.patch.object(kk, "Kilit", side_effect=AssertionError("kilit alınmamalı")), \
+                mock.patch.object(kk, "CanliIstegi", side_effect=AssertionError("sıra istenmemeli")):
+            self.assertEqual(self.calistir(argv=(["--kuru"],)), 0)
+        self.assertEqual(self.cagri, [])
+        for m in (self.uyanik, self.nobet, self.alarm, self.yukle, self.hazir):
+            self.assertEqual(m.call_count, 0)
+        self.assertFalse(ko.CALISMA.exists())
+        self.assertRegex(self.log(), r"Kuru deneme: canlı olan: A, B;")
 
     def test_canli_tur_ayni_alarmi_besler_ve_devri_hemen_bildirir(self):
         import klip_yayin
