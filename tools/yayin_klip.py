@@ -280,6 +280,8 @@ def engelli_bekliyor_mu(durum: dict, vod_anahtar: str, simdi: float | None = Non
     now = time.time() if simdi is None else float(simdi)
     if now >= float(ep):
         return False
+    if rec.get('kilit_mesgul') is True:      # defter meşgulken çağrı Claude'a geçmeden biter; birkaç dakika beklenir
+        return True
     # Neon'un sıfırlanması ya da kendi tavanı beklenirken Claude yedeği (kendi sayacıyla) devralabiliyorsa beklenmez.
     import buyuk_model as _bm
     return not _bm.claude_devralabilir('komixi_vod_tara', simdi=now)
@@ -295,7 +297,7 @@ def vod_engelli_isaretle(dizin: pathlib.Path, vod: dict, exc: Exception) -> dict
         'yayinci': vod.get('yayinci'),
         'en_erken_sifirlama': sifirlama,
         'sifirlama_epoch': ep,
-        'butce_siniri': getattr(exc, 'butce_siniri', False) is True,
+        'kilit_mesgul': isinstance(exc, _bm.BuyukModelKilitMesgul),
         'engelli_nedeni': ' '.join(str(exc).split())[:300],
     }
     durum_isaretle(dizin, vod['anahtar'], **bilgi)

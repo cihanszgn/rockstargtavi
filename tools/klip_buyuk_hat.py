@@ -269,7 +269,7 @@ def _inceleme(k: _Kos, g) -> bs.Sonuc:
 
 
 def _claude_muhru(k: _Kos, model) -> dict:
-    return kj.claude_muhru(model, k.ort.b_ayar, k.esikler["juri_min_puan"])
+    return kj.claude_muhru(model, k.ort.b_ayar, k.esikler["juri_min_puan"]) if kj.claude_modeli(model) else {}
 
 
 def _ret_tabani(kayit, koltuk: dict) -> float:

@@ -487,6 +487,14 @@ class BitenKickYayini(unittest.TestCase):
         with mock.patch.object(bm, "claude_devralabilir", return_value=False):
             self.assertEqual(self._tara(simdi)["yeni"], [])
 
+    def test_mesgul_defter_beklenir_claude_varken_de(self):         # çağrı o anda Claude'a hiç geçmez, kendisi biter
+        simdi = 1_700_000_000 + 3600
+        yk.vod_engelli_isaretle(self.dizin, {"anahtar": "kick:finished", "yayinci": "x"},
+                                bm.BuyukModelKilitMesgul("mesgul", en_erken_sifirlama=bm._ist_sonra_str(300, simdi)))
+        with mock.patch.object(bm, "claude_devralabilir", return_value=True):
+            self.assertEqual(self._tara(simdi)["yeni"], [])
+            self.assertEqual([v["anahtar"] for v in self._tara(simdi + 600)["yeni"]], ["kick:finished"])
+
     def _canli_sonra_biten(self, azami_klip):
         """Gerçek yol: canlı tur 3000. sn'yi keser → yayın biter → otomatik tarama → analiz → kesim."""
         T0 = yt_.SahteKick.T0
