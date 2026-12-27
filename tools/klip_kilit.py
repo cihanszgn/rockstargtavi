@@ -884,7 +884,8 @@ class DevirNoktasi:
     def _bekle(self, kimlik, kanal):
         t0, yol = time.monotonic(), self.dizin / kanal.devir
         while True:
-            with kisa_kilit(self.kilit, 5):
+            # a slow disk under the short lock must not end a round that may still wait
+            with kisa_kilit(self.kilit, max(5, t0 + self.azami_sn - time.monotonic())):
                 v = _oku_saglam(yol)
                 simdi = time.monotonic()
                 if v and v.get("kimlik") != kimlik:
