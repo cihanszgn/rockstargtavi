@@ -129,10 +129,21 @@ class BosDeger(_Esik):
         self.assertEqual((s.durum, s.neden, self.modeller), (bs.Durum.KALICI, "komedi_puani_dusuk", [("claude", OPUS)]))
         self.assertNotIn('"min_puan"', json.dumps(s.kanit))
 
-    def test_islenmis_ayarda_deger_bostur(self):
+    def test_islenmis_ayarda_sahibin_degerleri_gecerli_turdedir(self):
+        """Hangisini seçtiği sahibin işi (null/6, true/false); burada yalnız kodun yok sayacağı bir değer yakalanır."""
         ayar = json.loads((KOK / "sosyal" / "ayarlar.json").read_text(encoding="utf-8"))
-        self.assertIn("claude_min_puan", ayar["buyuk_model"])
-        self.assertIsNone(ayar["buyuk_model"]["claude_min_puan"])
+        b, genel = ayar["buyuk_model"], kj.esik_oku(ayar["klip"])
+        for ad in ("claude_tek_oy", "claude_yedek", "biten_yayin"):
+            self.assertIs(type(b[ad]), bool, ad)
+        self.assertTrue(type(b["claude_gunluk_tavan"]) is int and b["claude_gunluk_tavan"] >= 0, b["claude_gunluk_tavan"])
+        puan = b["claude_min_puan"]
+        self.assertTrue(puan is None or type(puan) in (int, float) and kj.CLAUDE_TABAN <= puan <= genel, puan)
+
+    def test_deger_yoksa_ya_da_bossa_genel_sinir_ve_iki_hakem(self):
+        for b in ({}, {"claude_min_puan": None}, {"claude_min_puan": None, "claude_tek_oy": False}, {"claude_min_puan": 6}):
+            with self.subTest(b):
+                self.assertEqual(kj.claude_esigi({"buyuk_model": b}, 7), b.get("claude_min_puan") or 7)
+                self.assertIs(kj.tek_oy_acik({"buyuk_model": b}), False)
 
 
 class ClaudeVeAstra(_Esik):

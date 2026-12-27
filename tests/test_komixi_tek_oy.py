@@ -903,7 +903,6 @@ class Bildirimler(_TekOy):
 
     def test_ayar_panel_ve_gunluk_metinleri(self):
         ayar = json.loads((KOK / "sosyal" / "ayarlar.json").read_text(encoding="utf-8"))
-        self.assertIs(ayar["buyuk_model"]["claude_tek_oy"], False)
         self.assertIn("claude_tek_oy", ayar["_buyuk_model_notu"])
         self.assertIn("6 saat", ayar["_buyuk_model_notu"])
         self.assertIn("kredisi bitmiş Gemini API", ayar["_buyuk_model_notu"])
