@@ -1,4 +1,4 @@
-# Zamanlanmış görev "Komixi Canli Klip" bunu çalıştırır: yarım saatte bir, yalnız o an canlı olan Kick yayıncılarından klip (yükleme/paylaşım yok).
+# Zamanlanmış görev "Komixi Canli Klip" bunu çalıştırır: yarım saatte bir, yalnız o an canlı olan Kick yayıncılarından klip (klip çıktıysa gizli yükleme; herkese açık paylaşım yok).
 $ErrorActionPreference = 'Stop'
 $kok = Split-Path -Parent $PSScriptRoot
 $betik = Join-Path $PSScriptRoot 'klip_canli.py'

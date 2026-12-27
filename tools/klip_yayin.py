@@ -7,10 +7,11 @@
   py tools/klip_yayin.py geri-cek 3             onayı geri alır (sunucudaki dosya silinmez)
   py tools/klip_yayin.py yukle [--kuru]         onaylı klipleri medya sunucusuna yükler (--kuru: yalnız yazdırır)
   py tools/klip_yayin.py durum                  manifestin özeti
-  py tools/klip_yayin.py otomatik-gizli [--kuru] [--en-cok N]   (büyük mod açıkken) Cio onayını beklemeden
+  py tools/klip_yayin.py otomatik-gizli [--kuru] [--ara] [--en-cok N]   (büyük mod açıkken) Cio onayını beklemeden
                                                 yeni klipleri onay.otomatik=true ile onaylar, sunucuya yükler, klipler.json'ı push eder, sosyal.yml
                                                 turunu başlatır (YouTube'a HER ZAMAN gizli) ve en az 1 gizli Shorts yüklendiyse Telegram'a tek mesaj yollar.
-                                                Gizliyi herkese açmak Cio'nun işidir (YouTube Studio). Günlük otomatik klip işinin sonunda kendiliğinden çalışır.
+                                                Gizliyi herkese açmak Cio'nun işidir (YouTube Studio). Günlük otomatik klip işinde klip çıkaran her
+                                                yayıncıdan sonra (--ara) ve işin sonunda, canlı turda klip çıktıysa sonunda kendiliğinden çalışır.
   py tools/klip_yayin.py sayfa [--kapi 8765] [--acma]   yerel onay sayfası: Onayla / Onayı geri al düğmeleri
                                                 (yalnız 127.0.0.1; yükleme ya da paylaşım yapmaz; --acma tarayıcıyı AÇMAZ)
 
@@ -1879,10 +1880,15 @@ def gonderilenler_oku() -> dict:
     return json_oku(sy.KAYIT) or {}
 
 
-def otomatik_bekleyenler(manifest: dict) -> list[str]:
-    """Otomatik onaylı (geçerli) ve YouTube'a henüz paylaşılmamış öğeler: yüklenmiş ya da yüklenecek, günlük gizli hakkını kullanacaklar."""
+def otomatik_bekleyenler(manifest: dict, kayit: dict | None = None) -> list[str]:
+    """Otomatik onaylı (geçerli) ve YouTube'a henüz paylaşılmamış öğeler: yüklenmiş ya da yüklenecek, günlük gizli hakkını kullanacaklar.
+    `kayit` (güncel paylaşım kaydı) verilirse orada yüklenmiş görünen klip beklemez: bağlantıyı Actions yazar, bu
+    bilgisayardaki manifest onu ancak sonraki gönderimde öğrenir."""
+    from klip_gozetim import gizli_tamam
+    yuklu = {v.get("id") for v in gizli_tamam(kayit).values()} if kayit else ()
     return sorted(i for i, e in (manifest.get("ogeler") or {}).items()
-                  if (e.get("onay") or {}).get("otomatik") is True and ks.onay_gecerli(e) and not e.get("youtube"))
+                  if (e.get("onay") or {}).get("otomatik") is True and ks.onay_gecerli(e) and not e.get("youtube")
+                  and i not in yuklu)
 
 
 def _sayi(v) -> float | None:
@@ -1958,14 +1964,17 @@ def kuyruga_yaz(o: dict, manifest: dict) -> int:
     return 0 if eski else 1
 
 
-def _buyuk_sec(hat, ogeler, manifest, sosyal, kayit, gun, ayar, en_cok, en_eski) -> tuple[list[dict], list[str]]:
+def _buyuk_sec(hat, ogeler, manifest, sosyal, kayit, gun, ayar, en_cok, en_eski, ara=False,
+               yayinci_sayisi=None) -> tuple[list[dict], list[str]]:
     """`otomatik_sec` erken dalı (E1): her klip için önce hattın sınıfı sorulur, seçicinin kendi süzgeçleri ondan
     sonra gelir. Kırpma, kuyruk kaydı ve saklı eski oylar yoktur: karar hattın aşama deposundadır; günlük tavana
-    takılan klip `ONAY_GEREK` sınıfında son gününe (`buyuk.oto_son_epoch`) kadar bekler ve tazelik sınırına takılmaz."""
+    takılan klip `ONAY_GEREK` sınıfında son gününe (`buyuk.oto_son_epoch`) kadar bekler ve tazelik sınırına takılmaz.
+    `ara` (turun ortasındaki çağrı): eski klipler yeniden incelenmez, o pay tur başınadır ve son çağrınındır.
+    `yayinci_sayisi`: aynı turun çağrıları arasında paylaşılan sayaç."""
     hat.temizlik(hat.ortam(), manifest)             # §3.6: her turun başında, yalnız kanıtlı referans kümesiyle
     k = sy.klip_ayari(sosyal)
     hak = (min(k['gizli_gunluk_en_fazla'] - sy.komixi_gizli_sayisi(kayit, gun),
-               k['komixi_gunluk_toplam'] - sy.komixi_bugunku_sayi(kayit, gun)) - len(otomatik_bekleyenler(manifest)))
+               k['komixi_gunluk_toplam'] - sy.komixi_bugunku_sayi(kayit, gun)) - len(otomatik_bekleyenler(manifest, kayit)))
     if en_cok is not None:
         hak = min(hak, en_cok)
     secilen, notlar, adaylar = [], [], []
@@ -2012,7 +2021,7 @@ def _buyuk_sec(hat, ogeler, manifest, sosyal, kayit, gun, ayar, en_cok, en_eski)
                for b in map(ks.sade, (paket.get("baslik"), o["metin"]["baslik"]))):
             sayi["jenerik"] += 1
             continue
-        if not hat.yeniden_hak(o, sayac):
+        if ara and o.get("_oncelik") == "backfill" or not hat.yeniden_hak(o, sayac):
             continue
         sayi["yeniden"] += o.get("_oncelik") == "backfill"
         kalite = kalite_denetle(o, ayar)
@@ -2022,7 +2031,7 @@ def _buyuk_sec(hat, ogeler, manifest, sosyal, kayit, gun, ayar, en_cok, en_eski)
             continue
         adaylar.append((kalite['puan'], icerik, o))
     adaylar.sort(key=lambda aday: aday[:2], reverse=True)
-    yayinci_sayisi: dict[str, int] = {}
+    yayinci_sayisi = {} if yayinci_sayisi is None else yayinci_sayisi
     for _, _, o in adaylar:
         yayinci = str(o.get("yayinci") or "")
         if hak <= 0 or (k["otomatik_yayinci_basina"] and yayinci_sayisi.get(yayinci, 0) >= k["otomatik_yayinci_basina"]):
@@ -2049,7 +2058,8 @@ def _buyuk_sec(hat, ogeler, manifest, sosyal, kayit, gun, ayar, en_cok, en_eski)
 
 
 def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, gun: str, ayar: dict,
-                 en_cok: int | None = None, en_eski: float | None = None, kirpma_izin=True) -> tuple[list[dict], list[str]]:
+                 en_cok: int | None = None, en_eski: float | None = None, kirpma_izin=True, *, ara=False,
+                 yayinci_sayisi: dict | None = None) -> tuple[list[dict], list[str]]:
     """Otomatik onaylanacak klipleri seçer ve MANIFESTE işler (kuru çalışmada kopya verilir).
     Hak = İstanbul günü ortak en çok 2 − bugün yüklenen açık/gizli − henüz paylaşılmamış otomatik; `en_cok` ile kısılır.
     Cio'nun kararı korunur: manifestte kaydı olan klip yalnız KENDİ otomatik kaydıysa (ve geri çekilmediyse) yeniden onaylanır.
@@ -2066,7 +2076,7 @@ def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, 
     -> (onaylananlar, atlama notları)"""
     hat = _buyuk_hat()
     if hat is not None:
-        return _buyuk_sec(hat, ogeler, manifest, sosyal, kayit, gun, ayar, en_cok, en_eski)
+        return _buyuk_sec(hat, ogeler, manifest, sosyal, kayit, gun, ayar, en_cok, en_eski, ara, yayinci_sayisi)
     import klip_juri as kj
     k = sy.klip_ayari(sosyal)
     kullanilan = sy.komixi_bugunku_sayi(kayit, gun)
@@ -2546,6 +2556,10 @@ def komut_otomatik_gizli(args) -> int:
 
 
 def _otomatik_tur(args, sosyal, buyuk):
+    """`args.sonuc` aynı turun bütün çağrılarına verilen TEK sözlüktür: çalışma ve yayıncı başına sınırlar onunla çağrılar
+    arasında da tutar. `args.ara`: tur sürüyor, sonra bir çağrı daha gelecek."""
+    if getattr(args, "sonuc", None) is not None:
+        args.sonuc.pop("tur_sonucu", None)      # bu çağrı kilitte kalırsa öncekinin sonucu onunki sanılmasın
     if getattr(args, "buyuk_model", False):
         os.environ["BUYUK_MODEL_KOMIXI"] = "1"
     if args.kuru and _buyuk_hat() is not None:
@@ -2567,33 +2581,41 @@ def _otomatik_tur(args, sosyal, buyuk):
         except kk.KilitDolu as e:
             print(f"ATLANDI: başka klip işi çalışıyor ({e.sahip}); sonraki çalışmada denenir")
             return 0
-    hata = 0
+    hata, ara = 0, bool(getattr(args, "ara", False))
     try:
         ayar = ayar_oku()
         ogeler = tara(d, ayar)
         manifest = ks.yukle(yol)
         kayit = gonderilenler_oku()
         sonuc_cikti = getattr(args, "sonuc", None) if buyuk and not args.kuru else None
+        en_cok, tur_hak, tur_azami, ortak = args.en_cok, None, 0, {"ara": True} if ara else {}
         if sonuc_cikti is not None:
             from klip_gozetim import gizli_tamam
-            onceki_gizli = set(gizli_tamam(kayit))
+            tur_basindaki = sonuc_cikti.setdefault("tur_basindaki", set(gizli_tamam(kayit)))
+            # Bu turda başlatılan GitHub turlarının toplam yükleme hakkı; sonucu bilinmeyen tur hakkını harcamış sayılır.
+            tur_azami = sy.klip_ayari(sosyal)["gizli_calisma_basina_en_fazla"]
+            tur_hak = max(0, tur_azami - len(set(gizli_tamam(kayit)) - tur_basindaki) - sonuc_cikti.get("belirsiz", 0))
+            ortak["yayinci_sayisi"] = sonuc_cikti.setdefault("yayinci_sayisi", {})
+            if ara:
+                kalan = max(0, tur_hak - len(otomatik_bekleyenler(manifest, kayit)))
+                en_cok = kalan if en_cok is None else min(en_cok, kalan)
         gun = sy.komixi_gun()
         calisma = copy.deepcopy(manifest) if args.kuru else manifest
         taze_saat = sy.klip_ayari(sosyal)["otomatik_taze_saat"]
         en_eski = time.time() - taze_saat * 3600 if taze_saat else None
-        if not args.kuru:
+        if not args.kuru and not ara:
             tamam_bilgi, tamam_not = eksik_kaynak_denetimi_tamamla(ogeler, calisma, sosyal, ayar, en_eski)
             for b in tamam_bilgi:
                 print(b)
             for n in tamam_not:
                 print(f"ATLANDI {n}")
-        secilen, notlar = otomatik_sec(ogeler, calisma, sosyal, kayit, gun, ayar, args.en_cok, en_eski, not args.kuru)
+        secilen, notlar = otomatik_sec(ogeler, calisma, sosyal, kayit, gun, ayar, en_cok, en_eski, not args.kuru, **ortak)
         for n in notlar:
             print(f"ATLANDI {n}")
         etiket = "[kuru] " if args.kuru else ""
         for o in secilen:
             print(f"{etiket}otomatik onay: {o['id']}  {o['yayinci']} / {o['oyun']}  \"{o['metin']['baslik']}\"")
-        bekleyen = otomatik_bekleyenler(calisma)
+        bekleyen = otomatik_bekleyenler(calisma, kayit)
         if sonuc_cikti is not None:
             sonuc_cikti.update(uygun=len(bekleyen), tur_sonucu=None)
         yuklenecek = [i for i in bekleyen if not ks.yayinda_gecerli(calisma["ogeler"][i])]
@@ -2611,7 +2633,7 @@ def _otomatik_tur(args, sosyal, buyuk):
         if kilit is not None:
             kilit.birak()
     manifest = ks.yukle(yol)
-    hazir = [i for i in otomatik_bekleyenler(manifest) if ks.yayinda_gecerli(manifest["ogeler"][i])]
+    hazir = [i for i in otomatik_bekleyenler(manifest, kayit) if ks.yayinda_gecerli(manifest["ogeler"][i])]
     tur_basi = None
     tur_satirlari: list[str] = []
     try:
@@ -2622,9 +2644,14 @@ def _otomatik_tur(args, sosyal, buyuk):
             gonderildi = e.degisti
         if gonderildi:
             print("klipler.json commit edildi ve GitHub'a gönderildi")
-        if hazir:
+        if tur_hak is not None and min(tur_azami, len(hazir)) > tur_hak:
+            print(f"bu turun gizli yükleme hakkı ({tur_azami}) doldu; onaylı {len(hazir)} klip GitHub'ın kendi turuna "
+                  "(iki saatte bir) kaldı")
+        elif hazir:
             tur_basi = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
             tur_id = paylasim_turu_baslat()
+            if sonuc_cikti is not None:
+                sonuc_cikti["belirsiz"] = sonuc_cikti.get("belirsiz", 0) + min(tur_azami, len(hazir))
             if tur_id is None:
                 print("UYARI: başlatılan GitHub turu bulunamadı; saatlik tur paylaşımı yapar")
             else:
@@ -2634,6 +2661,8 @@ def _otomatik_tur(args, sosyal, buyuk):
                     print(f"GitHub turu sonucu: {sonuc or 'beklenirken zaman aşımı'}")
                     if sonuc_cikti is not None:
                         sonuc_cikti["tur_sonucu"] = sonuc or "timed_out"
+                        if sonuc:                     # bitti: harcanan hak artık kayıttan sayılır
+                            sonuc_cikti["belirsiz"] -= min(tur_azami, len(hazir))
                     if buyuk and sonuc != "success":
                         hata = 1
                     tur_satirlari = paylasim_turu_satirlari(tur_id) if sonuc else []
@@ -2645,7 +2674,7 @@ def _otomatik_tur(args, sosyal, buyuk):
     try:
         if sonuc_cikti is not None:
             son_kayit = gonderilenler_oku()
-            sonuc_cikti.update(kayit=son_kayit, gizli_yuklenen=len(set(gizli_tamam(son_kayit)) - onceki_gizli))
+            sonuc_cikti.update(kayit=son_kayit, gizli_yuklenen=len(set(gizli_tamam(son_kayit)) - tur_basindaki))
             gizli_bildir(ks.yukle(yol), tur_basi, tur_satirlari, kayit=son_kayit)
         else:
             gizli_bildir(ks.yukle(yol), tur_basi, tur_satirlari)
@@ -2718,6 +2747,7 @@ def ana(argv=None, *, sonuc=None) -> int:
     alt.add_parser("durum", help="manifest özeti")
     p = alt.add_parser("otomatik-gizli", help="Cio onayını beklemeden: otomatik onayla, yükle, push, GitHub turu, Telegram (YouTube'a yalnız gizli)")
     p.add_argument("--kuru", action="store_true", help="hiçbir şey yazmaz/yüklemez/göndermez; yalnız neyin onaylanacağını yazdırır")
+    p.add_argument("--ara", action="store_true", help="tur sürerken ara yükleme: eski klipler yeniden incelenmez (sondaki çağrı yapar)")
     p.add_argument("--en-cok", type=int, default=None, help="bu çalışmada en çok kaç YENİ klip onaylansın (günlük gizli sınır yine geçerli)")
     p.add_argument("--hedef", help="kullanici@sunucu:/yol/ (varsayılan oracle:/var/www/medya/v/)")
     p.add_argument("--calisma-bekle", type=int, default=CALISMA_BEKLE_DK, help=f"GitHub turunu en çok kaç dakika beklesin (varsayılan {CALISMA_BEKLE_DK}; 0: bekleme)")

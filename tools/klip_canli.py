@@ -3,7 +3,8 @@
 
 Canlı yayın yoksa kilit almadan çıkar. Klip kilidi doluysa (3 saatlik tur, panel kesiti) beklemez, bu turu atlar; sonraki
 turda sohbet kaldığı yerden sürer. Kilit yayıncı başına alınır ve en çok AZAMI_SN tutulur: 3 saatlik tur kilidi
-BEKLEME_SN (30 dk) bekliyor, canlı tur onu hiçbir zaman atlatmamalı. Onaylamaz, yüklemez, paylaşmaz.
+BEKLEME_SN (30 dk) bekliyor, canlı tur onu hiçbir zaman atlatmamalı. Klip çıktıysa (büyük modda) tur sonunda, kilit
+bırakıldıktan sonra 3 saatlik turla aynı gizli yükleme adımı çalışır; herkese açık paylaşım yapmaz.
 Log: aynı klasörde ayrı dosya, gunluk\\canli-YYYY-MM-DD.log (iki süreç aynı dosyaya yazmasın)."""
 from __future__ import annotations
 
@@ -66,21 +67,23 @@ def _nobet(log: ko.Gunluk) -> None:
         klip_gozetim.nobet_bildir(calisma=ko.CALISMA, cikti=log.yaz)
 
 
-def _gozetim(log: ko.Gunluk) -> None:
+def _gozetim(log: ko.Gunluk, yukleme_hatasi: int = 0) -> None:
     """3 saatlik turla aynı sessiz durma alarmı (günde bir; kaydı ortak)."""
     if not ks._buyuk_mod(ks.buyuk_ayar() or {}):
         return
+    uygun, kayit = 0, None
     try:
-        uygun = len(klip_yayin.otomatik_bekleyenler(klip_gozetim._manifest_oku()))
+        kayit = klip_yayin.gonderilenler_oku()
+        uygun = len(klip_yayin.otomatik_bekleyenler(klip_gozetim._manifest_oku(), kayit))
     except Exception:  # noqa: BLE001 - tur_sonu okunamayan kaydı kendisi bildirir
-        uygun = 0
+        pass
     klip_gozetim.tur_sonu(calisma=ko.CALISMA, cikti=log.yaz, satirlar=log.satirlar, bekliyor=uygun, uygun=uygun,
-                          simdi=time.time(), hata_sayisi=0)
+                          kayit=kayit, simdi=time.time(), hata_sayisi=yukleme_hatasi)
 
 
 def main() -> int:
     log = ko.Gunluk(ko.GUNLUK / f"canli-{time.strftime('%Y-%m-%d')}.log")
-    hatali = False
+    hatali, toplam, yukleme_hatasi = False, 0, 0
     try:
         _nobet(log)
         try:
@@ -118,11 +121,15 @@ def main() -> int:
                 hatali = hatali or hata
                 ko.sira_yaz(ad, ko.CALISMA / SIRA_ADI)
                 if yeni:
+                    toplam += yeni
                     ko.panel_hazir_adimi(log)
                 _nobet(log)
-        return int(hatali)
+            if toplam and ks._buyuk_mod(ks.buyuk_ayar() or {}):
+                yukleme_hatasi = int(ko.gizli_yukle(log, {}))
+                _nobet(log)
+        return int(hatali or bool(yukleme_hatasi))
     finally:
-        _gozetim(log)
+        _gozetim(log, yukleme_hatasi)
         log.kapat()
 
 

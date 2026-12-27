@@ -35,6 +35,8 @@ class CanliTur(unittest.TestCase):
         self.nobet = mock.patch.object(kc.klip_gozetim, "nobet_bildir").start()
         self.alarm = mock.patch.object(kc.klip_gozetim, "tur_sonu").start()
         self.buyuk = mock.patch.object(kc.ks, "_buyuk_mod", return_value=True).start()
+        mock.patch.object(kc.klip_yayin, "gonderilenler_oku", return_value={}).start()
+        self.yukle = mock.patch.object(kc.klip_yayin, "ana", return_value=0).start()
 
     def vod(self, y, *a, **k):
         if y["ad"] in getattr(self, "bozuk", ()):
@@ -110,6 +112,26 @@ class CanliTur(unittest.TestCase):
         self.calistir({"yayinci": "A", "durum": "tamam", "video_sn": 3600, "klipler": [{"dosya": "x/canli-01.mp4"}, {"hata": "h"}]})
         self.hazir.assert_called_once()
         self.assertIn("A: tamam, 1 yeni klip", self.log())
+
+    def test_klip_ureten_canli_tur_kilit_birakilinca_bir_kez_gizli_yukler(self):
+        klipli = {"yayinci": "A", "durum": "tamam", "klipler": [{"dosya": "x/canli-01.mp4"}]}
+        self.canli, cagri = {"A", "B"}, []
+
+        def ana(argv, *, sonuc):
+            cagri.append((argv, (ko.CALISMA / kk.KILIT_ADI).exists()))
+            return self.kod
+        self.kod = 0
+        with mock.patch.object(kc.klip_yayin, "ana", ana):
+            self.calistir()
+            self.assertEqual(cagri, [])                                  # klip yok: yükleme adımı da yok
+            self.assertEqual(self.calistir(klipli), 0)
+            self.assertEqual(cagri, [(["otomatik-gizli"], False)])
+            self.kod = 1                                                 # yükleme hatası alarmı besler ve çıkışı 1 yapar
+            self.assertEqual(self.calistir(klipli), 1)
+            self.assertEqual(self.alarm.call_args.kwargs["hata_sayisi"], 1)
+            self.buyuk.return_value = False
+            self.calistir(klipli)                                        # otomatik yükleme kapalı: hiç çağrılmaz
+        self.assertEqual(len(cagri), 2)
 
     def test_yayincilar_sirayla_doner(self):
         self.canli = {"A", "B"}

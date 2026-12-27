@@ -48,8 +48,8 @@ def tail(tmp_path, monkeypatch):
 
     def run(phase, uploaded=0):
         def upload(argv, *, sonuc=None):
-            assert argv == ["otomatik-gizli"]
-            events.append("upload")
+            assert argv in (["otomatik-gizli"], ["otomatik-gizli", "--ara"])
+            events.append("upload" if len(argv) == 1 else "upload-mid")
             if sonuc is not None:
                 sonuc["gizli_yuklenen"] = uploaded
             return phase()
@@ -78,6 +78,70 @@ def test_seat_changes_are_told_at_the_start_after_each_publisher_and_at_the_end(
     monkeypatch.setattr(ko, "yayinci_calistir", lambda ad, daily: events.append(ad) or 0)
     run(lambda: 0)
     assert events == ["awake+", "seat", "queue+", "A", "seat", "B", "seat", "queue-", "upload", "seat", "awake-"]
+
+
+def test_upload_runs_after_each_producing_publisher_with_the_queue_released(tail, monkeypatch):
+    """Item 10: clips do not wait for the end of a round that can take hours."""
+    run, log, events = tail
+    rounds, seen = [], []
+    monkeypatch.setattr(ko, "yayincilar", lambda: ["A", "B", "C", "D"])
+    monkeypatch.setattr(ko, "yayinci_calistir",
+                        lambda ad, daily: events.append(ad) or {"A": 2, "B": 0, "C": -1001, "D": 1}[ad])
+    real_queue = ko.kk.GunlukSirasi
+    monkeypatch.setattr(ko.kk, "GunlukSirasi", lambda d, tur: rounds.append(tur) or real_queue(d, tur))
+
+    def phase():
+        seen.append((ko.CALISMA / ko.kk.KILIT_ADI).exists())
+        return 0
+
+    run(phase, uploaded=3)
+    assert events == ["awake+", "queue+", "A", "queue-", "upload-mid", "queue+", "B", "C", "queue-", "upload-mid",
+                      "queue+", "D", "queue-", "upload", "awake-"]       # D is the last one: the final step takes it
+    assert seen == [False] * 3 and len(set(rounds)) == 1                 # no clip lock held; one round identity
+    assert log().splitlines()[-1].endswith("4 yeni klip, 3 gizli yüklendi")
+
+
+def test_failed_mid_round_upload_counts_and_the_final_step_still_runs(tail, monkeypatch):
+    import klip_gozetim
+    run, log, events = tail
+    ends, results = [], []
+    monkeypatch.setattr(klip_gozetim, "tur_sonu", lambda **kw: ends.append(kw))
+    monkeypatch.setattr(ko, "yayincilar", lambda: ["A", "B"])
+    monkeypatch.setattr(ko, "yayinci_calistir", lambda ad, daily: 1)
+
+    def upload(argv, *, sonuc):
+        results.append(sonuc)
+        print('otomatik onay: x  A / Oyun  "  A: engelli_bekliyor (en erken sıfırlanma: ?): kota"')
+        if "--ara" in argv:
+            raise OSError("disk full")
+        sonuc["tur_sonucu"] = "success"
+        return 0
+
+    monkeypatch.setattr(ky, "ana", upload)
+    assert ko.main([]) == 1
+    assert len(results) == 2 and results[0] is results[1]                # one dictionary: limits hold across the calls
+    assert ends[0]["hata_sayisi"] == 1
+    assert log().count("HATA: büyük model gizli yükleme turu tamamlanamadı: OSError: disk full") == 1
+    assert not any("otomatik onay" in s for s in ends[0]["satirlar"][-1:])
+
+
+def test_queue_taken_by_another_round_after_a_mid_upload_ends_the_publisher_loop(tail, monkeypatch):
+    run, log, events = tail
+    real_queue, entries = ko.kk.GunlukSirasi, []
+
+    def queue(d, tur):
+        entries.append(tur)
+        if len(entries) > 1:
+            raise ko.kk.KilitDolu("günlük klip üretiminin sırası")
+        return real_queue(d, tur)
+
+    monkeypatch.setattr(ko.kk, "GunlukSirasi", queue)
+    monkeypatch.setattr(ko, "BEKLEME_SN", 0)
+    monkeypatch.setattr(ko, "yayincilar", lambda: ["A", "B"])
+    monkeypatch.setattr(ko, "yayinci_calistir", lambda ad, daily: events.append(ad) or 1)
+    assert run(lambda: 0) == 0
+    assert events == ["awake+", "queue+", "A", "queue-", "upload-mid", "upload", "awake-"]
+    assert "kalan yayıncılar bu turda atlandı" in log()
 
 
 def test_round_log_names_the_seat_really_in_use(tail, monkeypatch):
