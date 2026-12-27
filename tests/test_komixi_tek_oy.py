@@ -432,8 +432,10 @@ class SahteKayit(_TekOy):
 
         def kanitli(o):
             a = next(a for a in o["kalite"]["asamalar"] if a["asama"] == "juri_astra")
-            a["kanit"] = copy.deepcopy(o["kalite"]["juri"]["koltuklar"]["neon"]["teslim"])
-        self.assertNotEqual(self._dene(kanitli), "")
+            t = a["kanit"] = copy.deepcopy(o["kalite"]["juri"]["koltuklar"]["neon"]["teslim"])
+            a["girdi"]["girdi_ozetleri"] = [o["kalite"]["medya_sha256"], t["sha256"]]
+            a["anahtar"] = ko.asama_anahtari("juri_astra", a["girdi"])
+        self.assertEqual(self._dene(kanitli), "asama_anahtari")                      # teslim edilmiş ama boş denmiş
 
     def test_ilk_koltuk_yalniz_opus(self):
         for m in (SONNET, f"claude/{SONNET}", NEON, ASTRA, "claude-opus-5-5", f"{OPUS}/{NEON}", f"x/{OPUS}", None):
