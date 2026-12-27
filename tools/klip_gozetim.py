@@ -129,9 +129,10 @@ def red_ozeti(manifest: dict, simdi: float) -> dict | None:
 
 
 def _son_yargic(vd, sonra: float = 0) -> str | None:
-    """Who judged Komixi's latest call after `sonra`, from the call log: "neon", "claude", "yok" (a clip review found
+    """Who judges Komixi's clips after `sonra`, from the call log: "neon", "astra", "claude", "yok" (a clip review found
     nobody) or None (no evidence). Cooldowns do not decide: a seat without one can still be skipped or refused.
-    Second votes say nothing about the first seat, and a scan that finds nobody may only have used up its own share."""
+    Second votes say nothing about the first seat. A scan only counts when Neon answered it: Neon is first everywhere,
+    but the scans' stand-ins have their own shares, so theirs is no evidence about the clips."""
     try:
         with open(vd / "cagri-gunluk.jsonl", "rb") as f:
             f.seek(max(0, f.seek(0, 2) - 262144))
@@ -148,8 +149,8 @@ def _son_yargic(vd, sonra: float = 0) -> str | None:
             continue
         if k.get("olay") == "engelli" and rol == "komixi_klip_incele":
             return "yok"
-        kim = {"gemini": "neon", "antigravity": "neon", "claude": "claude"}.get(k.get("saglayici"))
-        if kim and k.get("ok") is True and not k.get("onbellek"):
+        kim = {"gemini": "neon", "antigravity": "neon", "codex": "astra", "claude": "claude"}.get(k.get("saglayici"))
+        if kim and (kim == "neon" or rol == "komixi_klip_incele") and k.get("ok") is True and not k.get("onbellek"):
             return kim
     return None
 
@@ -171,10 +172,23 @@ def _neon_donusu(bm, vd, simdi=None) -> float | None:
 
 
 def _ikinci_hakem(bm, vd, simdi, kim) -> str:
-    """Said while Claude scores the clips but none of them can pass: both second judges are out, and one vote is not
-    enough (setting off, or one of the two is back soon). Else ""."""
+    """Said while a judge scores the clips but none of them can pass. Claude scores: both second judges are out, and one
+    vote is not enough (setting off, or one of the two is back soon). Astra scores: Claude cannot answer. Else ""."""
+    import bm_claude as bc
     import klip_juri as kj
-    donus = (_neon_donusu(bm, vd, simdi), _donus(bm, vd, simdi, "codex", bm.ASTRA_MODEL, "astra"))
+    neon = _neon_donusu(bm, vd, simdi)
+    if kim == "astra" and neon is not None:
+        rol = bc.ASTRADAN_SONRA_ROLU
+        if bm.claude_devralabilir(rol, veri_dizin=vd, simdi=simdi):
+            return ""
+        ep = None
+        if not bc.ucretli_kapali(vd):                # that closing has no end
+            ep = bm.saglayici_soguma_bitisi("claude", bc.rol_modeli(rol), veri_dizin=vd, simdi=simdi)[0]
+            if not bc.hak_var(vd, bc.gunluk_tavan(bm.buyuk_model_ayari()), simdi, rol):
+                ep = max(ep or 0, bm._tarih_epoch(bm._ist_yarin_gece_yarisi_str(simdi)))
+        return ("Astra'nın geçirdiği klipler ikinci hakem Claude'u bekliyor: Claude şu an kullanılamıyor"
+                + (f" (dönüş: {_saat(ep)})." if ep else "."))
+    donus = (neon, _donus(bm, vd, simdi, "codex", bm.ASTRA_MODEL, "astra"))
     if kim != "claude" or None in donus:
         return ""
     if kj.tek_oy_acik({"buyuk_model": bm.buyuk_model_ayari()}) and min(donus) - simdi > kj.TEK_OY_EN_AZ_SN:
@@ -184,7 +198,7 @@ def _ikinci_hakem(bm, vd, simdi, kim) -> str:
 
 
 def degerlendiren(bm, vd, simdi=None) -> tuple[str, float | None]:
-    """Who judges Komixi clips, read-only: ("neon" | "claude" | "yok" | "belirsiz", moment Neon can answer again).
+    """Who judges Komixi clips, read-only: ("neon" | "astra" | "claude" | "yok" | "belirsiz", moment Neon can answer again).
     "belirsiz": nobody has answered in the last day, or only Neon before its quota ran out. No judge is named then."""
     import bm_claude
     an = time.time() if simdi is None else simdi
@@ -192,13 +206,18 @@ def degerlendiren(bm, vd, simdi=None) -> tuple[str, float | None]:
     if kim == "neon" and bitis is None:
         return kim, None
     kapali = bm_claude.ucretli_kapali(vd)
+    sirada = "belirsiz" if _astra_var(bm, vd, simdi) else "yok"      # who is left once paid use has closed Claude
     if kim in (None, "neon"):
-        return ("yok" if kapali and bitis else "belirsiz"), bitis
-    return ("yok" if kapali else kim), bitis
+        return (sirada if kapali and bitis else "belirsiz"), bitis
+    return (sirada if kapali and kim == "claude" else kim), bitis
+
+
+def _astra_var(bm, vd, simdi) -> bool:
+    return bm.astra_devralabilir("komixi_klip_incele", veri_dizin=vd, simdi=simdi)
 
 
 def nobet_bildir(*, calisma, cikti, simdi=None):
-    """One Telegram line per change of the judging seat (Neon, Claude, nobody) and one when paid use closed Claude.
+    """One Telegram line per change of the judging seat (Neon, Astra, Claude, nobody) and one when paid use closed Claude.
     The state file holds what the owner was last TOLD, so an undelivered line is retried by the next round."""
     try:
         import bm_claude
@@ -215,7 +234,7 @@ def nobet_bildir(*, calisma, cikti, simdi=None):
             an = time.time() if simdi is None else simdi
             onceki, ucretli = eski.get("kim", "neon"), bm_claude.ucretli_kapali(vd)
             kim = _son_yargic(vd, eski.get("zaman", 0)) or onceki  # only an answer after the last told change is news
-            if kim == "claude" and ucretli:
+            if kim == "claude" and ucretli and not _astra_var(bm, vd, simdi):
                 kim = "yok"
             bitis = None if kim == "neon" else _neon_donusu(bm, vd, simdi)
             yeni = {"kim": kim, "ucretli": (ucretli.get("zaman") or "?") if ucretli else None,
@@ -229,10 +248,12 @@ def nobet_bildir(*, calisma, cikti, simdi=None):
                                 + "Sen açana kadar kapalı kalır (açmak: py tools/bm_claude.py ucretli-ac).")
             if kim != onceki:
                 satirlar.append({"neon": "klipleri yeniden Gemini değerlendiriyor.",
-                                 "claude": f"Gemini'nin hakkı doldu, klipleri Claude değerlendiriyor{ne_zaman}.",
-                                 "yok": f"Gemini'den sonra Claude da kullanılamıyor, klipler bekliyor{ne_zaman}."}[kim])
-                if ikinci := _ikinci_hakem(bm, vd, an, kim):
-                    satirlar.append(ikinci)
+                                 "astra": f"Gemini'nin hakkı dolu, klipleri Astra değerlendiriyor, ikinci hakem Claude{ne_zaman}.",
+                                 "claude": "Gemini'nin hakkı dolu, Astra da kullanılamıyor, "
+                                           f"klipleri Claude değerlendiriyor{ne_zaman}.",
+                                 "yok": f"Gemini'den sonra Astra da Claude da kullanılamıyor, klipler bekliyor{ne_zaman}."}[kim])
+            if satirlar and (ikinci := _ikinci_hakem(bm, vd, an, kim)):
+                satirlar.append(ikinci)
             if satirlar and not _telegram("Komixi: " + "\n".join(satirlar)):
                 cikti("UYARI: değerlendiren değişikliği Telegram'a gönderilemedi; sonraki turda yeniden denenir")
                 return
@@ -283,12 +304,15 @@ def butce_gunlugu(cikti, *, veri_dizin=None, simdi=None):
         cikti("Komixi bütçesi: " + "; ".join(satir(m) for m in ("neon", "astra")))
         kim, bitis = degerlendiren(bm, vd, simdi)
         if kim == "belirsiz":
-            cikti("Komixi: " + ("Gemini hakkı dolu, Claude'dan henüz cevap yok" if bitis else "son 24 saatte cevap veren hakem yok"))
+            cikti("Komixi: " + ("Gemini hakkı dolu, yerine geçen hakemden henüz cevap yok" if bitis
+                                else "son 24 saatte cevap veren hakem yok"))
         elif kim != "neon":
             import bm_claude
-            cikti("Komixi: Gemini hakkı dolu, " + (
-                f"yerine Claude bakıyor (bugün {bm_claude.bugun(vd, simdi)}/{bm_claude.gunluk_tavan(bm.buyuk_model_ayari())})"
-                if kim == "claude" else "Claude da kullanılamıyor; değerlendirme bekliyor"))
+            istek = f"(bugün {bm_claude.bugun(vd, simdi)}/{bm_claude.gunluk_tavan(bm.buyuk_model_ayari())})"
+            cikti("Komixi: Gemini hakkı dolu, " + {
+                "astra": f"yerine Astra bakıyor, ikinci hakem Claude {istek}",
+                "claude": f"Astra da kullanılamıyor, yerine Claude bakıyor {istek}",
+                "yok": "Astra da Claude da kullanılamıyor; değerlendirme bekliyor"}[kim])
     except Exception as e:
         cikti(f"Komixi bütçesi: okunamadı ({type(e).__name__})")
 

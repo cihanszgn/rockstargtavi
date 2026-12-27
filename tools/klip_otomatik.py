@@ -136,8 +136,9 @@ def yayincilar() -> list[str]:
 
 KOLTUK = {
     "neon": "Gemini izle+dinle + müsaitse Astra 2. görüş",
-    "claude": "Claude izler, sesi duymaz (Gemini'nin hakkı dolu) + 2. görüş Astra; o da yoksa klip bekler",
-    "yok": "şu an değerlendiren yok (Gemini de Claude da kapalı), klipler bekler",
+    "astra": "Astra izler, sesi duymaz (Gemini'nin hakkı dolu) + 2. görüş Claude; o yoksa klip bekler",
+    "claude": "Claude izler, sesi duymaz (Gemini'nin hakkı dolu, Astra kullanılamıyor) + dönerse 2. görüş Astra; dönmezse klip bekler",
+    "yok": "şu an değerlendiren yok (Gemini, Astra ve Claude kapalı), klipler bekler",
     "belirsiz": "şu an değerlendiren belli değil (bir süredir cevap veren hakem yok)",
 }
 

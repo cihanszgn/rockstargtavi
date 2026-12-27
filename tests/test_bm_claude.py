@@ -802,6 +802,103 @@ def test_codex_kare_cikaramazsa_gonderilmemis_sayilir(monkeypatch, tmp_path):
     assert gorulen == {}
 
 
+# ------------------------------------------------------------------------------------------------ nöbet: klibe kim bakıyor
+def test_nobet_zincirde_gercekten_bakani_soyler_taramayla_degismez(v4, video, tmp_path, monkeypatch):
+    import klip_gozetim as kg
+    import klip_otomatik as ko
+    _uzun_neon_dolu(v4.vd)
+    ayar = {**ASTRALI, 'claude_gunluk_tavan': 4}
+    monkeypatch.setattr(bm, 'veri_dizini', lambda *a: v4.vd)
+    monkeypatch.setattr(bm, 'buyuk_model_ayari', lambda *a: dict(ayar))
+    monkeypatch.setenv('BUYUK_MODEL_KOMIXI', '1')
+    giden, k = [], _Kosucu()
+    monkeypatch.setattr(kg, '_telegram', lambda m: giden.append(m) or True)
+
+    def an(t, rol='komixi_klip_incele', **kw):
+        giden.clear()
+        try:
+            _cagir(v4.vd, k, rol, simdi=_T0 + t, ayar=ayar, **kw)
+        except bm.BuyukModelEngelli:
+            pass
+        kg.nobet_bildir(calisma=tmp_path, cikti=lambda s: None, simdi=_T0 + t + 1)
+        return giden[0] if giden else ''
+
+    def log(t):
+        satir = []
+        kg.butce_gunlugu(satir.append, veri_dizin=v4.vd, simdi=_T0 + t)
+        with monkeypatch.context() as m:
+            m.setattr(kg.time, 'time', lambda: _T0 + t)
+            return satir[-1], ko.kalite_ozeti()
+
+    ilk = an(10, medya=[video])
+    assert 'klipleri Astra değerlendiriyor' in ilk and 'ikinci hakem Claude' in ilk and 'bekliyor' not in ilk
+    satir, ozet = log(12)
+    assert 'yerine Astra bakıyor, ikinci hakem Claude (bugün 0/4)' in satir and ozet.startswith('Astra izler')
+    assert an(20, 'komixi_zirve_proxy', medya=[video]) == an(30, 'komixi_vod_tara', yedek_izin=True) == ''
+    assert [s for s, _ in k.cagri] == ['codex', 'claude', 'codex']            # both scans answered, neither is news
+    bm._gercek_kota_kaydet_epoch('codex', bm.ASTRA_MODEL, 'usage limit', veri_dizin=v4.vd, simdi=_T0 + 40, pano_yaz=False,
+                                 bitis=_T0 + 7200)
+    assert 'Astra da kullanılamıyor, klipleri Claude değerlendiriyor' in an(50, medya=[video])
+    assert log(52)[1].startswith('Claude izler')
+    donus = an(7300, medya=[video])
+    assert 'klipleri Astra değerlendiriyor' in donus and 'bekliyor' not in donus
+    for t in (7310, 7320):                                                    # Claude's own cap runs out
+        _cagir(v4.vd, k, 'komixi_juri_ikinci_claude', tercih='claude', simdi=_T0 + t, ayar=ayar)
+    gece = kg._saat(bm._tarih_epoch(bm._ist_yarin_gece_yarisi_str(_T0)))
+    assert kg._ikinci_hakem(bm, v4.vd, _T0 + 7330, 'astra') == (
+        f"Astra'nın geçirdiği klipler ikinci hakem Claude'u bekliyor: Claude şu an kullanılamıyor (dönüş: {gece}).")
+    bm._gercek_kota_kaydet_epoch('codex', bm.ASTRA_MODEL, 'usage limit', veri_dizin=v4.vd, simdi=_T0 + 7340, pano_yaz=False,
+                                 bitis=_T0 + 9000)
+    assert 'klipler bekliyor' in an(7350, medya=[video])
+
+
+def test_ucretli_kapaninca_astranin_oyu_olan_kliplerin_bekledigi_de_soylenir(v4, video, tmp_path, monkeypatch):
+    import klip_gozetim as kg
+    _uzun_neon_dolu(v4.vd)
+    monkeypatch.setattr(bm, 'veri_dizini', lambda *a: v4.vd)
+    monkeypatch.setattr(bm, 'buyuk_model_ayari', lambda *a: dict(ASTRALI))
+    giden = []
+    monkeypatch.setattr(kg, '_telegram', lambda m: giden.append(m) or True)
+    _cagir(v4.vd, _Kosucu(), medya=[video], ayar=ASTRALI)
+    kg.nobet_bildir(calisma=tmp_path, cikti=lambda s: None, simdi=_T0 + 1)
+    import bm_claude as bc
+    import bm_depo
+    bm_depo.yaz_atomik(v4.vd / bc.UCRETLI_AD, {'kapali': True, 'zaman': 'x'})
+    kg.nobet_bildir(calisma=tmp_path, cikti=lambda s: None, simdi=_T0 + 2)
+    assert len(giden) == 2 and 'ücretli ek kullanıma geçti' in giden[1]
+    assert "Astra'nın geçirdiği klipler ikinci hakem Claude'u bekliyor" in giden[1] and 'dönüş:' not in giden[1]
+    assert kg.degerlendiren(bm, v4.vd, _T0 + 3)[0] == 'astra'
+
+
+@pytest.mark.parametrize('astra_dolu', [False, True])
+def test_ucretli_kapaninca_astra_musaitse_kimse_yok_denmez(v4, video, tmp_path, monkeypatch, astra_dolu):
+    import bm_claude as bc
+    import bm_depo
+    import klip_gozetim as kg
+    _uzun_neon_dolu(v4.vd)
+    monkeypatch.setattr(bm, 'veri_dizini', lambda *a: v4.vd)
+    monkeypatch.setattr(bm, 'buyuk_model_ayari', lambda *a: dict(ASTRALI))
+    giden = []
+    monkeypatch.setattr(kg, '_telegram', lambda m: giden.append(m) or True)
+    _cagir(v4.vd, _Kosucu(), medya=[video], ayar={**ASTRALI, 'astra_gunluk_tavan': 0})   # Claude judged the last clip
+    kg.nobet_bildir(calisma=tmp_path, cikti=lambda s: None, simdi=_T0 + 1)
+    bm_depo.yaz_atomik(v4.vd / bc.UCRETLI_AD, {'kapali': True, 'zaman': 'x'})
+    if astra_dolu:
+        bm._gercek_kota_kaydet_epoch('codex', bm.ASTRA_MODEL, 'usage limit', veri_dizin=v4.vd, simdi=_T0, pano_yaz=False,
+                                     bitis=_T0 + 9000)
+    kg.nobet_bildir(calisma=tmp_path, cikti=lambda s: None, simdi=_T0 + 2)
+    assert len(giden) == 2 and ('klipler bekliyor' in giden[1]) is astra_dolu
+    assert kg.degerlendiren(bm, v4.vd, _T0 + 3)[0] == ('yok' if astra_dolu else 'belirsiz')
+
+
+def test_koltuk_metinleri_zinciri_soyler():
+    import klip_otomatik as ko
+    acik, kapali = ({'buyuk_model': {'claude_yedek': True, 'claude_tek_oy': d, 'claude_min_puan': 6}} for d in (True, False))
+    assert '2. görüş Claude' in ko.koltuk_metni('astra', acik) and 'tek oy' not in ko.koltuk_metni('astra', acik)
+    assert ko.koltuk_metni('claude', kapali).endswith('dönmezse klip bekler')
+    assert ko.koltuk_metni('claude', acik).endswith("dönmezse klip Claude'un tek oyuyla gizli yüklenebilir")
+
+
 # ------------------------------------------------------------------------------------------------ tarama payı, model, pano
 def _uzun_neon_dolu(vd):
     _sogut(vd, 'gemini', NEON_402 + ' try again in 72h')
@@ -985,10 +1082,11 @@ def test_ayar_ve_panel_metni_gercek_sirayi_soyler():
     sys.path.insert(0, str(kok))
     from panel import settings_tr
     notu = json.loads((kok / 'sosyal/ayarlar.json').read_text(encoding='utf-8'))['_buyuk_model_notu']
-    assert 'Neon, sonra Astra, en son Claude' in notu and 'yalnız Komixi incelemesi' not in notu
-    assert 'ikinci koltukta önce Astra, sonra Neon; Claude oturmaz' in notu
+    assert "klibin ilk oyunda Neon, sonra Astra (genel sınır), en son Claude (claude-opus-5-6)" in notu
+    assert "ilk oy Astra'nınsa ikinci oy Claude'un" in notu and 'Claude oturmaz' not in notu
+    assert "canlı yargıda Neon, sonra Astra, en son Claude" in notu and "Astra'nın Komixi payının en çok yarısını" in notu
     aciklama = next(d['buyuk_model.claude_yedek'][1] for d in vars(settings_tr).values()
                     if isinstance(d, dict) and isinstance(d.get('buyuk_model.claude_yedek'), tuple))
-    assert 'Astra' in aciklama and 'yarısı' in next(
+    assert 'önce Astra' in aciklama and 'Claude vermez' not in aciklama and 'yarısı' in next(
         d['buyuk_model.claude_gunluk_tavan'][1] for d in vars(settings_tr).values()
         if isinstance(d, dict) and isinstance(d.get('buyuk_model.claude_gunluk_tavan'), tuple))

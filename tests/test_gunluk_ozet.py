@@ -163,7 +163,7 @@ def test_claude_durumu_ozette_yalniz_yedek_acikken_gorunur(tmp_path, monkeypatch
     def satir():
         ozet = go.ozet_hesapla(simdi=simdi, alarm_saat=18, veri_dizin=tmp_path, gonderilenler={}, klipler={"ogeler": {}},
                                videolar={}, icerik={}, ayarlar=ayar, yayin_dizin=tmp_path)
-        return next((s for s in go.ozet_metni(ozet).splitlines() if "Claude" in s), None)
+        return next((s for s in go.ozet_metni(ozet).splitlines() if "Geçme puanı" in s), None)
 
     ilk = "Komixi'yi şu an Claude değerlendiriyor (bugün 12/40 istek; Gemini'nin bekleme sonu: 27.12 23:00). Geçme puanı 6.5"
     assert satir() == ilk
@@ -171,13 +171,22 @@ def test_claude_durumu_ozette_yalniz_yedek_acikken_gorunur(tmp_path, monkeypatch
     assert satir() == ilk + ", Claude için 5.5 (her hakem kendi sınırını geçmeli)"
     ayar["buyuk_model"]["claude_min_puan"] = None
     bc.ucretli_kapat(tmp_path, "test", simdi.timestamp())
-    assert satir() == ("Komixi değerlendirmesi bekliyor, Claude da kullanılamıyor (bugün 12/40 istek; Gemini'nin bekleme sonu: "
+    assert satir() == ("Komixi değerlendirmesi bekliyor, Astra da Claude da kullanılamıyor (bugün 12/40 istek; Gemini'nin bekleme sonu: "
                        "27.12 23:00). Geçme puanı 6.5. Claude ücretli ek kullanım yüzünden kapalı; açmak: py tools/bm_claude.py ucretli-ac")
     bm._gunluk_yaz(tmp_path, {"zaman_utc": bm._utc_iso(simdi.timestamp() - 30), "rol": "komixi_klip_incele",
                               "saglayici": "gemini", "ok": True})
     bc.ucretli_ac(tmp_path, simdi.timestamp())
-    assert satir() == ("Komixi'yi şu an değerlendiren yok: Gemini'nin hakkı dolu, Claude'dan henüz cevap yok (bugün 12/40 istek; "
+    assert satir() == ("Komixi'yi şu an değerlendiren yok: Gemini'nin hakkı dolu, yerine geçen hakemden henüz cevap yok (bugün 12/40 istek; "
                        "Gemini'nin bekleme sonu: 27.12 23:00). Geçme puanı 6.5")
+    bm._gunluk_yaz(tmp_path, {"zaman_utc": bm._utc_iso(simdi.timestamp() - 20), "rol": "komixi_klip_incele",
+                              "saglayici": "codex", "ok": True})
+    astra = "Komixi'yi şu an Astra değerlendiriyor, ikinci hakem Claude (bugün 12/40 istek; Gemini'nin bekleme sonu: 27.12 23:00)"
+    assert satir() == astra + ". Geçme puanı 6.5"
+    bc.ucretli_kapat(tmp_path, "test", simdi.timestamp())       # paid use closes Claude, not Astra
+    assert satir().startswith(astra) and "Claude ücretli ek kullanım yüzünden kapalı" in satir()
+    bc.ucretli_ac(tmp_path, simdi.timestamp())
+    bm._gunluk_yaz(tmp_path, {"zaman_utc": bm._utc_iso(simdi.timestamp() - 10), "rol": "komixi_klip_incele",
+                              "saglayici": "gemini", "ok": True})
     bc.ucretli_kapat(tmp_path, "test", simdi.timestamp())
     monkeypatch.setattr(bm, "saglayici_soguma_bitisi", lambda s, m, **kw: (None, None))
     assert satir().startswith("Komixi'yi Gemini değerlendiriyor (Claude bugün 12/40 istek). Geçme puanı 6.5. Claude ücretli")

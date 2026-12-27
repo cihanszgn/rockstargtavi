@@ -416,9 +416,10 @@ def _claude_satiri(c: dict[str, Any]) -> str:
     istek = f"bugün {'?' if c['bugun'] is None else c['bugun']}/{c['tavan']} istek"
     parantez = f"({istek}; Gemini'nin bekleme sonu: {c['neon_bitis']})"
     s = {"neon": f"Komixi'yi Gemini değerlendiriyor (Claude {istek})",
+         "astra": f"Komixi'yi şu an Astra değerlendiriyor, ikinci hakem Claude {parantez}",
          "claude": f"Komixi'yi şu an Claude değerlendiriyor {parantez}",
-         "yok": f"Komixi değerlendirmesi bekliyor, Claude da kullanılamıyor {parantez}",
-         "belirsiz": (f"Komixi'yi şu an değerlendiren yok: Gemini'nin hakkı dolu, Claude'dan henüz cevap yok {parantez}"
+         "yok": f"Komixi değerlendirmesi bekliyor, Astra da Claude da kullanılamıyor {parantez}",
+         "belirsiz": (f"Komixi'yi şu an değerlendiren yok: Gemini'nin hakkı dolu, yerine geçen hakemden henüz cevap yok {parantez}"
                       if c["neon_bitis"] else f"Komixi'de son 24 saatte cevap veren hakem yok (Claude {istek})")}[c["kim"]]
     s += f". Geçme puanı {c['sinir']}"
     if c["ucretli_kapali"]:
