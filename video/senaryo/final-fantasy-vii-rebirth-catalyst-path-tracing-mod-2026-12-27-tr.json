@@ -1,0 +1,91 @@
+{
+ "id": "final-fantasy-vii-rebirth-catalyst-path-tracing-mod-2026-12-27",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Aydınlatmanın bir bölümü değişiyor. 3DJuegos'a göre Final Fantasy VII Rebirth için path tracing modu geliştiriliyor.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "FF VII Rebirth: Path Tracing Modu",
+    "vurgu": [
+     "Path Tracing"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "AYDINLATMA MODU",
+    "alt": "Resmî teyit yok"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos, modun RTX 5090'da 60 fps gördüğünü ve RTX 3080 için optimize edildiğini aktarıyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Digital Foundry analizi, Catalyst'in RTX 5090'da 60 fps gören modunu öne çıkardı."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "3DJUEGOS",
+    "alt": "Digital Foundry analizi"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Henüz indirmeye açılmayan modun yanında Shader Injector 3.0 da geliştiriliyor. İki mod geliştiricisi projelerini 8 Nisan 2027'de gelecek oyuna uyarlamak istiyor.",
+   "veri": {
+    "baslik": "Öne Çıkan Ayrıntılar",
+    "maddeler": [
+     {
+      "metin": "Hedef şimdilik RTX 40 ve 50 serisi"
+     },
+     {
+      "metin": "Mod henüz indirmeye açılmadı"
+     },
+     {
+      "metin": "Shader Injector 3.0 yolda"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DURUM",
+    "alt": "Geliştirme sürüyor"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sen bu modu dener misin?",
+   "veri": {
+    "cagri": "Detaylar Control A Game'de",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Tam haber sitemizde"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

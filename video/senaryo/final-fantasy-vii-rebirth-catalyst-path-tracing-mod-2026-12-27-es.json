@@ -1,0 +1,91 @@
+{
+ "id": "final-fantasy-vii-rebirth-catalyst-path-tracing-mod-2026-12-27",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Parte de la iluminación cambia. Según 3DJuegos, el modder Catalyst desarrolla un mod de path tracing para Final Fantasy VII Rebirth.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "FF VII Rebirth: Mod Path Tracing",
+    "vurgu": [
+     "Path Tracing"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "MOD DE LUZ",
+    "alt": "Sin confirmación oficial"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos indica que Digital Foundry elogió el proyecto tras pruebas a 60 fps en una RTX 5090, mientras trabajan para optimizarlo en tarjetas como la RTX 3080.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Digital Foundry destacó las pruebas a 60 fps en una RTX 5090 con reescalado."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "3DJUEGOS",
+    "alt": "Análisis técnico"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "El mod apunta a las RTX de las series 40 y 50 y aún no se puede descargar, mientras David Matos prepara Shader Injector 3.0.",
+   "veri": {
+    "baslik": "Detalles Clave",
+    "maddeler": [
+     {
+      "metin": "Objetivo: RTX series 40 y 50"
+     },
+     {
+      "metin": "Aún no disponible para descarga"
+     },
+     {
+      "metin": "Shader Injector 3.0 en marcha"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ESTADO",
+    "alt": "En desarrollo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Probarías este mod de iluminación?",
+   "veri": {
+    "cagri": "Más detalles en Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Lee la noticia completa"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

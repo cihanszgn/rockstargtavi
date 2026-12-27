@@ -1,0 +1,91 @@
+{
+ "id": "final-fantasy-vii-rebirth-catalyst-path-tracing-mod-2026-12-27",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Une partie de l'éclairage est remplacée. Selon 3DJuegos, le moddeur Catalyst développe un mod de path tracing pour Final Fantasy VII Rebirth.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "FF VII Rebirth : Mod Path Tracing",
+    "vurgu": [
+     "Path Tracing"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "MOD ÉCLAIRAGE",
+    "alt": "Non confirmé officiellement"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos rapporte que Digital Foundry a salué ces essais à 60 fps sur une RTX 5090, pendant que le mod est optimisé pour des cartes comme la RTX 3080.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Digital Foundry salue un mod testé à 60 fps sur RTX 5090 avec mise à l'échelle."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "3DJUEGOS",
+    "alt": "Analyse Digital Foundry"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Le projet vise les cartes RTX séries 40 et 50 sans téléchargement disponible pour le moment, tandis que David Matos prépare Shader Injector 3.0.",
+   "veri": {
+    "baslik": "Points Clés",
+    "maddeler": [
+     {
+      "metin": "Cible les RTX séries 40 et 50"
+     },
+     {
+      "metin": "Pas encore téléchargeable"
+     },
+     {
+      "metin": "Shader Injector 3.0 en cours"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "STATUT",
+    "alt": "En développement"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Tu testerais ce mod d'éclairage ?",
+   "veri": {
+    "cagri": "Tout lire sur Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Article complet en ligne"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

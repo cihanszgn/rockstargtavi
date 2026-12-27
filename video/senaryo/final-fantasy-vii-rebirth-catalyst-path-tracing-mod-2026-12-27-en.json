@@ -1,0 +1,91 @@
+{
+ "id": "final-fantasy-vii-rebirth-catalyst-path-tracing-mod-2026-12-27",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Part of the lighting is being replaced. According to 3DJuegos, modder Catalyst is building a path tracing mod for Final Fantasy VII Rebirth.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "FF VII Rebirth: Path Tracing Mod",
+    "vurgu": [
+     "Path Tracing"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "LIGHTING MOD",
+    "alt": "Not officially confirmed"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos reports Digital Foundry praised the project after early tests hit 60 fps on an RTX 5090 using upscaling, with optimization underway for cards like the RTX 3080.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Digital Foundry highlighted early tests hitting 60 fps on an RTX 5090 with upscaling."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "3DJUEGOS",
+    "alt": "Digital Foundry analysis"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The mod currently targets RTX 40 and 50 series cards and cannot be downloaded yet, while David Matos prepares Shader Injector version 3.0.",
+   "veri": {
+    "baslik": "Key Project Details",
+    "maddeler": [
+     {
+      "metin": "Targets RTX 40 and 50 series"
+     },
+     {
+      "metin": "Not yet available to download"
+     },
+     {
+      "metin": "Shader Injector 3.0 in progress"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "STATUS",
+    "alt": "Still in development"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Would you try a path tracing mod?",
+   "veri": {
+    "cagri": "Full details on Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Read the full story"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

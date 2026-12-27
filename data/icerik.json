@@ -1,5 +1,113 @@
 [
  {
+  "id": "final-fantasy-vii-rebirth-catalyst-path-tracing-mod-2026-12-27",
+  "oyun": "Final Fantasy VII Rebirth",
+  "tarih": "2026-12-27",
+  "tur": "haber",
+  "platform": [],
+  "kaynaklar": [
+   {
+    "ad": "3DJuegos",
+    "url": "https://www.3djuegos.com/juegos/final-fantasy-vii-rebirth/noticias/modder-ha-conseguido-que-square-enix-no-logro-final-fantasy-vii-rebirth-digital-foundry-alucina-su-nueva-iluminacion"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "İddia: Final Fantasy VII Rebirth için path tracing aydınlatma modu geliştiriliyor",
+    "ozet": "3DJuegos'a göre Catalyst'in geliştirdiği path tracing modu RTX 5090'da 60 fps gördü; çalışma henüz indirmeye açılmadı.",
+    "metin": "3DJuegos'un 27 Aralık 2026 tarihli haberine göre, Catalyst adlı bağımsız bir mod geliştiricisi Final Fantasy VII Rebirth için path tracing tabanlı yeni bir aydınlatma modu üzerinde çalışıyor. Bu bilgiler için Square Enix'ten resmî bir teyit bulunmuyor. 3DJuegos, Digital Foundry'nin son teknik analizinde Oliver Mackenzie'nin bu çalışmayı hayatında gördüğü en derin aydınlatma iyileştirmelerinden biri olarak nitelendirdiğini ve bunun tek başına çalışan bir mod geliştiricisinden geldiğini vurguladığını bildiriyor. Analize göre Square Enix'in Final Fantasy VII Rebirth'te açık dünyaya geçerken FFVII Remake'in aydınlatma sistemini değiştirmek zorunda kalması bazı görsel kayıplara yol açtı.\n\n3DJuegos'un paylaştığı ayrıntılara göre Catalyst'in modu, özgün aydınlatma yönteminin bir bölümünü ışın izlemeden daha gelişmiş bir teknik olan path tracing ile değiştiriyor. Bu yaklaşımın karakterlerin cilt, kıyafet, göz ve saç aydınlatmasının yanı sıra bitki örtüsü, küçük dünya nesneleri ve gölge doğruluğunda belirgin iyileştirmeler sunduğu belirtiliyor. İlk testlerin ölçeklendirme teknolojileri kullanılarak bir RTX 5090 üzerinde 60 fps seviyesinde gerçekleştirildiği aktarılıyor. Wccftech üzerinden aktarılan açıklamasında Catalyst, mevcut hedefin RTX 40 ve 50 serisi ekran kartlarıyla sınırlı olduğunu ifade etti; ayrıca RTX 3080 gibi daha düşük güçteki kartlarda çalışması için David Matos ile optimizasyon yürüttüğünü doğruladı. Modun henüz indirmeye açılmadığı ve geliştirme sürecinin sürdüğü vurgulanıyor.\n\nHabere göre daha mütevazı ekran kartı kullanan oyuncular için David Matos'un ışın izleme gerektirmeden yansıma, temas gölgesi ve su görünümünü iyileştiren Shader Injector adlı çalışması öne çıkıyor. Matos'un dinamik gökyüzü, gece-gündüz döngüsü, daha belirgin materyaller ve doğal aydınlatma ekleyecek 3.0 sürümü üzerinde çalıştığı bildiriliyor. 3DJuegos, hem Catalyst'in hem de David Matos'un modlarını 8 Nisan 2027'de tüm platformlarda çıkması planlanan Final Fantasy VII Revelation'a uyarlamayı amaçladığını aktarıyor. Bu bilgiler resmî teyit taşımadığı için oyuncuların çıkış ve uyumluluk ayrıntılarını temkinle takip etmesi gerekiyor.",
+    "etiketler": [
+     "#FinalFantasyVIIRebirth",
+     "#SquareEnix",
+     "#PathTracing",
+     "#DigitalFoundry"
+    ]
+   },
+   "en": {
+    "baslik": "Rumor: Final Fantasy VII Rebirth path tracing lighting mod is in development",
+    "ozet": "According to 3DJuegos, modder Catalyst's path tracing project hit 60 fps on an RTX 5090 and remains unavailable to download.",
+    "metin": "According to a December 27, 2026 report by 3DJuegos, a solo modder named Catalyst is reportedly developing a path tracing lighting mod for Final Fantasy VII Rebirth. This report has no official confirmation from Square Enix and remains unverified. 3DJuegos notes that Digital Foundry featured the project in its latest technical analysis, where Oliver Mackenzie called it one of the deepest lighting improvements he has seen. The analysis explains that shifting to an open world forced Square Enix to modify FFVII Remake's lighting system.\n\n3DJuegos reports that Catalyst's mod replaces part of the original lighting setup with path tracing, a technique more advanced than ray tracing that improves shadow accuracy and light behavior across skin, clothing, eyes, hair, vegetation, and small world objects. Early tests reportedly ran on an RTX 5090 at 60 fps using upscaling technologies. Speaking via Wccftech, Catalyst said the current target is limited to RTX 40 and 50 series graphics cards, though they are collaborating with modder David Matos to optimize it for cards like the RTX 3080. The mod is still in development and unavailable to download.\n\nFor players with less powerful cards, 3DJuegos points to David Matos's Shader Injector, which improves reflections, contact shadows, and water without ray tracing. Matos is reportedly preparing version 3.0 with dynamic skies, a day-night cycle, more defined materials, and natural lighting. Both creators reportedly aim to adapt their mods for Final Fantasy VII Revelation, scheduled for April 8, 2027 on all platforms, though players should await official updates as development continues.",
+    "etiketler": [
+     "#FinalFantasyVIIRebirth",
+     "#SquareEnix",
+     "#PathTracing",
+     "#DigitalFoundry"
+    ]
+   },
+   "fr": {
+    "baslik": "Rumeur : Un mod de path tracing en développement pour Final Fantasy VII Rebirth",
+    "ozet": "Selon 3DJuegos, le mod de path tracing de Catalyst a atteint 60 fps sur RTX 5090 et n'est pas encore téléchargeable.",
+    "metin": "Selon un article publié par 3DJuegos le 27 décembre 2026, le moddeur indépendant Catalyst développerait un mod d'éclairage en path tracing pour Final Fantasy VII Rebirth. Ces informations ne disposent d'aucune confirmation officielle de Square Enix et restent non vérifiées. 3DJuegos rapporte que Digital Foundry a salué le projet dans sa dernière analyse technique, Oliver Mackenzie évoquant l'une des améliorations d'éclairage les plus profondes qu'il ait jamais vues, œuvre d'un moddeur travaillant seul, alors que le passage au monde ouvert aurait affecté le rendu hérité de FFVII Remake.\n\nD'après 3DJuegos, le mod de Catalyst remplace une partie du système d'origine par le path tracing, une méthode plus avancée que le ray tracing qui rend la lumière et les ombres plus réalistes sur la peau, les vêtements, les yeux, les cheveux, la végétation et les petits objets. Les premiers essais auraient atteint 60 fps sur une RTX 5090 avec des technologies de mise à l'échelle. Cité via Wccftech, Catalyst vise pour l'instant les cartes RTX séries 40 et 50, tout en collaborant avec David Matos pour optimiser le mod sur des cartes comme la RTX 3080. Aucun téléchargement n'est encore disponible.\n\nPour les configurations moins puissantes, 3DJuegos mentionne Shader Injector de David Matos, qui améliore reflets, ombres de contact et eau sans ray tracing, avec une version 3.0 en préparation incluant ciel dynamique, cycle jour-nuit et matériaux plus précis. Les deux créateurs envisageraient aussi d'adapter leurs mods à Final Fantasy VII Revelation, attendu le 8 avril 2027 sur toutes les plateformes, même si tout reste à confirmer au fil du développement.",
+    "etiketler": [
+     "#FinalFantasyVIIRebirth",
+     "#SquareEnix",
+     "#PathTracing",
+     "#DigitalFoundry"
+    ]
+   },
+   "es": {
+    "baslik": "Rumor: Un mod de path tracing mejora la iluminación de Final Fantasy VII Rebirth",
+    "ozet": "Según 3DJuegos, el mod de path tracing de Catalyst alcanzó 60 fps en una RTX 5090 y todavía no está disponible para descarga.",
+    "metin": "Según informó 3DJuegos el 27 de diciembre de 2026, el modder independiente Catalyst estaría desarrollando un mod de iluminación con path tracing para Final Fantasy VII Rebirth. Esta información no cuenta con confirmación oficial de Square Enix y permanece sin verificar por otras fuentes. De acuerdo con 3DJuegos, el proyecto impresionó a Digital Foundry en su último análisis técnico, donde Oliver Mackenzie lo describió como una de las mejoras de iluminación más profundas que ha visto en su vida, obra de un modder que trabaja en solitario. Según el análisis, el salto al mundo abierto obligó a modificar el sistema de iluminación de FFVII Remake, con cierta pérdida de calidad visual.\n\n3DJuegos señala que el mod sustituye parte del sistema original por path tracing, una técnica más avanzada que el trazado de rayos que mejora la luz y las sombras en piel, ropa, ojos, cabello, vegetación y pequeños objetos del escenario. Las primeras pruebas se habrían realizado en una RTX 5090 alcanzando 60 fps mediante tecnologías de reescalado. Según declaraciones recogidas vía Wccftech, Catalyst limita por ahora su objetivo a las RTX de las series 40 y 50, aunque colabora con David Matos para optimizarlo en tarjetas como la RTX 3080. El mod aún no se puede descargar.\n\nComo alternativa sin ray tracing, 3DJuegos recuerda que David Matos creó Shader Injector para mejorar reflejos, sombras de contacto y agua, y estaría preparando su versión 3.0 con cielo dinámico, ciclo día-noche y materiales más definidos. Además, el medio indica que ambos modders planean adaptar sus trabajos a Final Fantasy VII Revelation, previsto para el 8 de abril de 2027 en todas las plataformas, por lo que conviene esperar avances confirmados antes de dar por cerradas estas mejoras.",
+    "etiketler": [
+     "#FinalFantasyVIIRebirth",
+     "#SquareEnix",
+     "#PathTracing",
+     "#DigitalFoundry"
+    ]
+   },
+   "de": {
+    "baslik": "Gerücht: Path-Tracing-Beleuchtungsmod für Final Fantasy VII Rebirth in Arbeit",
+    "ozet": "Laut 3DJuegos erreichte Catalysts Path-Tracing-Mod 60 fps auf einer RTX 5090 und ist derzeit noch nicht zum Download verfügbar.",
+    "metin": "Laut einem Bericht von 3DJuegos vom 27. Dezember 2026 arbeitet der Solo-Modder Catalyst offenbar an einer Path-Tracing-Beleuchtungsmod für Final Fantasy VII Rebirth. Eine offizielle Bestätigung von Square Enix liegt nicht vor, weshalb die Angaben weiterhin unbestätigt sind. Wie 3DJuegos berichtet, würdigte Digital Foundry das Projekt in seiner aktuellen technischen Analyse: Oliver Mackenzie bezeichnete es als eine der tiefgreifendsten Beleuchtungsverbesserungen, die er je gesehen habe, und zwar von einem allein arbeitenden Modder, nachdem der Wechsel zur offenen Welt das Beleuchtungssystem aus FFVII Remake beeinträchtigt hatte.\n\nWie 3DJuegos ausführt, ersetzt Catalysts Mod Teile der ursprünglichen Beleuchtung durch Path Tracing, eine fortschrittlichere Technik als Raytracing für realistischere Licht- und Schatteneffekte bei Haut, Kleidung, Augen, Haaren, Vegetation und kleinen Objekten. Erste Tests liefen demnach auf einer RTX 5090 mit 60 fps unter Einsatz von Upscaling-Technologien. Über Wccftech zitierte Aussagen von Catalyst nennen derzeit Karten der RTX-40- und RTX-50-Serie als Ziel. Gemeinsam mit Modder David Matos wird jedoch an Optimierungen für schwächere Karten wie die RTX 3080 gearbeitet; ein Download steht noch nicht bereit.\n\nFür Spieler ohne Spitzenhardware verweist 3DJuegos auf David Matos' Shader Injector, der Reflexionen, Kontaktschatten und Wasser ohne Raytracing verbessert und in Version 3.0 dynamischen Himmel, Tag-Nacht-Zyklus sowie klarere Materialien bieten soll. Zudem planen beide Modder laut dem Bericht, ihre Projekte an Final Fantasy VII Revelation anzupassen, das am 8. April 2027 für alle Plattformen erscheinen soll. Da es sich um laufende Entwicklungsarbeiten ohne offizielle Bestätigung handelt, bleiben Zeitplan und Umfang offen.",
+    "etiketler": [
+     "#FinalFantasyVIIRebirth",
+     "#SquareEnix",
+     "#PathTracing",
+     "#DigitalFoundry"
+    ]
+   },
+   "nl": {
+    "baslik": "Gerucht: Path tracing-lichtmod voor Final Fantasy VII Rebirth in ontwikkeling",
+    "ozet": "Volgens 3DJuegos haalde Catalysts path tracing-mod 60 fps op een RTX 5090 en is het project nog niet te downloaden.",
+    "metin": "Volgens een bericht van 3DJuegos op 27 december 2026 werkt de zelfstandige modder Catalyst aan een path tracing-lichtmod voor Final Fantasy VII Rebirth. Deze informatie is niet officieel bevestigd door Square Enix en blijft vooralsnog onbevestigd. 3DJuegos meldt dat Digital Foundry het project besprak in zijn nieuwste technische analyse, waarin Oliver Mackenzie het een van de meest ingrijpende lichtverbeteringen noemde die hij ooit zag, en dat van een modder die alleen werkt, nadat de overstap naar een open wereld het lichtsysteem uit FFVII Remake had aangetast.\n\nVolgens 3DJuegos vervangt Catalysts mod een deel van de oorspronkelijke verlichting door path tracing, een geavanceerdere techniek dan raytracing voor realistischer licht en nauwkeurigere schaduwen op huid, kleding, ogen, haar, vegetatie en kleine objecten. Eerste tests zouden op een RTX 5090 draaien op 60 fps met upscaling-technologieën. Via Wccftech gaf Catalyst aan dat het huidige doel beperkt blijft tot RTX 40- en 50-serie kaarten, al werkt hij samen met modder David Matos om de mod te optimaliseren voor kaarten zoals de RTX 3080. De mod is nog niet te downloaden.\n\nVoor spelers met minder krachtige grafische kaarten noemt 3DJuegos Shader Injector van David Matos, dat reflecties, contactschaduwen en water verbetert zonder raytracing. Matos zou werken aan versie 3.0 met een dynamische lucht, dag-nachtcyclus en scherpere materialen. Beide modders zouden bovendien van plan zijn hun mods aan te passen voor Final Fantasy VII Revelation, dat op 8 april 2027 op alle platformen verschijnt. Spelers moeten officiële en verdere updates afwachten terwijl de ontwikkeling doorgaat.",
+    "etiketler": [
+     "#FinalFantasyVIIRebirth",
+     "#SquareEnix",
+     "#PathTracing",
+     "#DigitalFoundry"
+    ]
+   },
+   "zh": {
+    "baslik": "传闻：《Final Fantasy VII Rebirth》路径追踪光照模组开发中",
+    "ozet": "据3DJuegos报道，Catalyst开发的路径追踪模组在RTX 5090上达到60 fps，目前尚未开放下载。",
+    "metin": "据3DJuegos于2026年12月27日报道，名为Catalyst的独立模组作者据称正在为《Final Fantasy VII Rebirth》开发一款路径追踪光照模组。目前该消息尚未获得Square Enix的官方证实，属于未经独立验证的单方报道。3DJuegos指出，Digital Foundry在其最新技术分析中重点评价了该项目，Oliver Mackenzie称这是他见过的最深入的光照改进之一，且出自一位独立工作的模组作者，并解释称本作转向开放世界迫使Square Enix改动了《FFVII Remake》原有的光照系统。\n\n报道称，Catalyst的模组用比光线追踪更先进的路径追踪技术替代了部分原有光照方案，使角色皮肤、服装、眼睛和头发，以及植被与场景小物体的光影表现更加真实，阴影也更精准。早期测试据称在RTX 5090显卡上配合超分辨率缩放技术达到了60 fps。Catalyst通过Wccftech表示，当前开发目标仅限RTX 40与50系列显卡，但他正与另一位模组作者David Matos合作优化性能，希望让RTX 3080等显卡也能运行；目前该模组仍在开发中，尚未开放下载。\n\n对于显卡性能较低的玩家，3DJuegos提到David Matos此前推出的Shader Injector无需光线追踪即可改善反射、接触阴影和水面表现，目前他正在开发3.0版本，计划加入动态天空、昼夜循环、更清晰的材质与更自然的光照。报道还称，Catalyst与David Matos均有意将各自模组适配到预计于2027年4月8日登陆全平台的《Final Fantasy VII Revelation》。由于相关进展尚无官方确认，玩家仍需关注后续开发动态。",
+    "etiketler": [
+     "#FinalFantasyVIIRebirth",
+     "#SquareEnix",
+     "#PathTracing",
+     "#DigitalFoundry"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "final-fantasy-vii-rebirth-catalyst-path-tracing-mod-2026-12-27",
+   "teyit_turu": "tek_kaynak",
+   "resmi_url": "",
+   "dogrulanmamis": true,
+   "tek_kaynak": {
+    "ad": "3DJuegos",
+    "url": "https://www.3djuegos.com/juegos/final-fantasy-vii-rebirth/noticias/modder-ha-conseguido-que-square-enix-no-logro-final-fantasy-vii-rebirth-digital-foundry-alucina-su-nueva-iluminacion",
+    "iddia": "3DJuegos'un aktardığına göre Catalyst adlı mod geliştiricisi Final Fantasy VII Rebirth için path tracing aydınlatma modu geliştiriyor ve proje Digital Foundry'nin teknik analizinde öne çıktı.",
+    "aktaran": "Digital Foundry, Catalyst, David Matos, Wccftech"
+   },
+   "teyit_zamani": "2026-12-27T13:10:03.798120+00:00",
+   "oyuncuya_fayda": "Final Fantasy VII Rebirth oyuncuları, geliştirme aşamasındaki path tracing modu ve Shader Injector 3.0'ın donanım gereksinimleri ile erişim durumu hakkında bilgi ediniyor.",
+   "hype": 4,
+   "eklenme": "2026-12-27T16:14:06.562962+03:00"
+  }
+ },
+ {
   "id": "schedule-i-v0-4-9-visual-upgrade-2026-12-27",
   "oyun": "Schedule I",
   "tarih": "2026-12-27",
