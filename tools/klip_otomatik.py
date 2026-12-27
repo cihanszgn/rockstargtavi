@@ -133,19 +133,27 @@ def yayincilar() -> list[str]:
     return [str(y["ad"]) for y in veri.get("yayincilar", []) if isinstance(y, dict) and y.get("etkin", True) and y.get("ad")]
 
 
+KOLTUK = {
+    "neon": "Neon izle+dinle + müsaitse Astra 2. görüş",
+    "claude": "Claude izler, sesi duymaz (Neon'un hakkı dolu) + 2. görüş müsaitse Astra, değilse Claude",
+    "yok": "şu an değerlendiren yok (Neon da Claude da kapalı), klipler bekler",
+}
+
+
 def kalite_ozeti() -> str:
-    """Log satırı: kurallar sosyal/ayarlar.json'dan okunur (sabit sayı yazılmaz)."""
+    """Log satırı: kurallar sosyal/ayarlar.json'dan, klipleri şu an değerlendiren koltuk hak durumundan okunur."""
     try:
         import buyuk_model as bm
         import sosyal_yayinla as sy
         ayar = json.loads((KOK / "sosyal" / "ayarlar.json").read_text(encoding="utf-8"))
         k = sy.klip_ayari(ayar)
         if bm.komixi_etkin_mi(ayar):
-            return (f"büyük model etkin (Neon izle+dinle + müsaitse Astra 2. görüş, eşik ≥ {k['juri_min_puan']:g}); "
+            import klip_gozetim
+            return (f"{KOLTUK[klip_gozetim.degerlendiren(bm, bm.veri_dizini())[0]]}; eşik ≥ {k['juri_min_puan']:g}; "
                     f"günlük en çok {k['gizli_gunluk_en_fazla']} gizli Shorts, degraded_no_audio yüklenmez.")
         return (f"son MP4'te yayıncı kamerası ve en az iki bağımsız aileden kanıtlı jüri zorunlu (medyan ≥ {k['juri_min_puan']:g}); "
                 f"günlük en çok {k['gizli_gunluk_en_fazla']} gizli Shorts, fazlası puan sırasıyla kuyruğa.")
-    except (OSError, ValueError, KeyError, ImportError) as e:
+    except Exception as e:  # noqa: BLE001 - yalnız günlük satırı; üretimi durdurmaz
         return f"son MP4'te yayıncı kamerası ve iki bağımsız kanıtlı jüri zorunlu (ayar okunamadı: {type(e).__name__})."
 
 
@@ -272,7 +280,16 @@ def main(argv=None) -> int:
     gizli_hata = 0  # yalnız gizli yükleme aşaması; üretici çıkış kodu yükleme alarmı sayılmaz
     buyuk, sonuc = False, {}
     import klip_gozetim
-    nobet = lambda: buyuk and klip_gozetim.nobet_bildir(calisma=CALISMA, cikti=log.yaz)  # noqa: E731
+    son_ozet = ""
+
+    def nobet():
+        nonlocal son_ozet
+        if buyuk:
+            klip_gozetim.nobet_bildir(calisma=CALISMA, cikti=log.yaz)
+            if (ozet := kalite_ozeti()) != son_ozet:
+                log.yaz(f"Değerlendirme: {ozet}")
+                son_ozet = ozet
+
     uyku = contextlib.ExitStack()
     try:
         if not kuru:  # tur sürerken bilgisayar boşta uykuya geçmesin; tur bitince (hata olsa da) bırakılır

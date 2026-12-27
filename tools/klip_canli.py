@@ -100,6 +100,8 @@ def main() -> int:
             log.yaz("Canlı tur: canlı yayın yok")
             return int(hatali)
         log.yaz(f"Canlı tur: {', '.join(canli)}")
+        if ks._buyuk_mod(ks.buyuk_ayar() or {}):
+            log.yaz(f"Değerlendirme: {ko.kalite_ozeti()}")
         with uyanik_tut.uyanik("Komixi canlı klip turu", gunluk=log.yaz):
             for ad in canli:
                 kk.oncelige_yol_ver(ko.CALISMA)      # panelde bekleyen kesit önce

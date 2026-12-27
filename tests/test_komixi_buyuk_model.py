@@ -147,7 +147,7 @@ def test_model_yolu_buyuk_model_modunda_ucretsiz_model_kullanmaz(monkeypatch):
     monkeypatch.setenv("BUYUK_MODEL_KOMIXI", "1")
     yol = kk.ModelYolu({**kk.AYAR, "konusma_bulut": True}, rol="klipler")
     assert [s["ad"] for s in yol.specs] == ["gemini/gemini-4-neon", "codex/gpt-6.3-astra"]
-    assert "büyük model etkin" in kot.kalite_ozeti()
+    assert "degraded_no_audio yüklenmez" in kot.kalite_ozeti()
 
 
 def test_da2_neon_kirpma_kurulumu_kesmez_ve_oy_dogrula_yeniden_kosar():

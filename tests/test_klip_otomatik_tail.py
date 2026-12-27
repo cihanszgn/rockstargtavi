@@ -80,6 +80,27 @@ def test_seat_changes_are_told_at_the_start_after_each_publisher_and_at_the_end(
     assert events == ["awake+", "seat", "queue+", "A", "seat", "B", "seat", "queue-", "upload", "seat", "awake-"]
 
 
+def test_round_log_names_the_seat_really_in_use(tail, monkeypatch):
+    import klip_gozetim
+    run, log, events = tail
+    seat = ["claude"]
+    monkeypatch.setattr(klip_gozetim, "degerlendiren", lambda bm, vd, simdi=None: (seat[0], None))
+    monkeypatch.setenv("BUYUK_MODEL_KOMIXI", "1")
+    monkeypatch.setattr(ko, "yayincilar", lambda: ["A", "B", "C"])
+
+    def produce(ad, daily):
+        seat[0] = {"A": "claude", "B": "yok", "C": "neon"}[ad]
+        return 0
+
+    monkeypatch.setattr(ko, "yayinci_calistir", produce)
+    run(lambda: 0)
+    lines = [s.split("Değerlendirme: ", 1)[1] for s in log().splitlines() if "Değerlendirme: " in s]
+    assert len(lines) == 3                                          # once at the start, then only when it changes
+    assert lines[0].startswith("Claude") and "sesi duymaz" in lines[0] and "Neon izle" not in lines[0]
+    assert "bekler" in lines[1] and "izle+dinle" not in lines[1]
+    assert lines[2].startswith("Neon izle+dinle")
+
+
 def test_big_run_logs_checkout_commit_before_production(tail, monkeypatch):
     run, log, events = tail
     cp = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ko.KOK, capture_output=True, text=True, check=True)
