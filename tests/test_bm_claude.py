@@ -212,6 +212,37 @@ def test_claude_cagrilari_antigravity_alt_tavanini_doldurmaz(v4, video):
     assert _cagir(v4.vd, k, medya=[video], ayar=ayar)['saglayici'] == 'antigravity' and k.sira == ['antigravity']
 
 
+@pytest.mark.parametrize('durum', ['api_429', 'antigravity_tavani', 'neon_tavani'])
+def test_nobet_gercekten_yanitlayani_soyler(v4, video, tmp_path, monkeypatch, durum):
+    """Supervision read cooldowns only and said "Neon" while Claude judged: an ordinary 429 on the API (the subscription
+    seat is not tried then), the subscription seat's own cap, or Neon's cap."""
+    import klip_gozetim as kg
+    import klip_otomatik as ko
+    ayar = {**ACIK, **{'antigravity_tavani': {'antigravity_gunluk_tavan': 2}, 'neon_tavani': {'neon_gunluk_tavan': 0}}.get(durum, {})}
+    if durum != 'neon_tavani':
+        _sogut(v4.vd, 'gemini', NEON_402 if durum == 'antigravity_tavani' else 'HTTP 429 quota exceeded, retry in 5h')
+    monkeypatch.setattr(bm, 'veri_dizini', lambda *a: v4.vd)
+    monkeypatch.setattr(bm, 'buyuk_model_ayari', lambda *a: dict(ayar))
+    monkeypatch.setenv('BUYUK_MODEL_KOMIXI', '1')
+    giden, satir = [], []
+    monkeypatch.setattr(kg, '_telegram', lambda m: giden.append(m) or True)
+    k = _Kosucu()
+    while 'claude' not in k.sira:
+        _cagir(v4.vd, k, medya=[video], ayar=ayar)
+    assert set(k.sira[:-1]) == ({'antigravity'} if durum == 'antigravity_tavani' else set())
+    kg.nobet_bildir(calisma=tmp_path, cikti=satir.append, simdi=_T0 + 1)
+    kg.butce_gunlugu(satir.append, veri_dizin=v4.vd, simdi=_T0 + 1)
+    assert len(giden) == 1 and 'Claude değerlendiriyor' in giden[0]
+    bitis = bm.saglayici_soguma_bitisi('gemini', bm.NEON_MODEL, veri_dizin=v4.vd, simdi=_T0)[0]
+    bitis = bitis or bm._tarih_epoch(bm._ist_yarin_gece_yarisi_str(_T0))         # no pause: its own cap, until midnight
+    assert f'bekleme sonu: {kg._saat(bitis)}' in giden[0]
+    assert any('yerine Claude bakıyor' in s for s in satir) and ko.kalite_ozeti().startswith('Claude izler')
+    with pytest.raises(bm.BuyukModelEngelli):
+        _cagir(v4.vd, k, medya=[video], ayar={**ayar, 'claude_yedek': False}, simdi=_T0 + 2)
+    kg.nobet_bildir(calisma=tmp_path, cikti=satir.append, simdi=_T0 + 3)
+    assert len(giden) == 2 and 'klipler bekliyor' in giden[1]
+
+
 def test_claude_gunluk_tavani_ayri_ve_ertesi_gun_acilir(v4, video):
     import bm_claude as bc
     _sogut(v4.vd, 'gemini', NEON_402 + ' try again in 72h')

@@ -2507,6 +2507,7 @@ def cagir(
         simdi=simdi,
         oncelik=oncelik,
     )
+    _gunluk_yaz(vd, {"zaman_utc": _utc_iso(simdi), "rol": rol, "oncelik": oncelik, "olay": "engelli", "ok": False})
     if hepsi_butce and durumlar:
         raise BuyukModelButceDoldu(neden, en_erken_sifirlama=en_erken, saglayicilar=durumlar)
     raise BuyukModelEngelli(neden, en_erken_sifirlama=en_erken, saglayicilar=durumlar, butce_siniri=False)

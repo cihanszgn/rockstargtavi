@@ -142,7 +142,7 @@ KOLTUK = {
 
 
 def kalite_ozeti() -> str:
-    """Log satırı: kurallar sosyal/ayarlar.json'dan, klipleri şu an değerlendiren koltuk hak durumundan okunur."""
+    """Log satırı: kurallar sosyal/ayarlar.json'dan, klipleri şu an değerlendiren koltuk çağrı günlüğünden okunur."""
     try:
         import buyuk_model as bm
         import sosyal_yayinla as sy

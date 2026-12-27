@@ -354,67 +354,80 @@ def test_unreadable_manifest_never_breaks_the_alarm(alarm, monkeypatch):
 
 @pytest.fixture
 def seat(alarm, monkeypatch):
-    """Who can judge right now: `up` holds the providers without a cooldown."""
-    import bm_claude as bc
+    """Who judges is read from the call log: `answers`/`blocked` write the lines a real call leaves there."""
     import buyuk_model as bm
     _, messages, lines, work, now = alarm
-    vd, up, flags = work / "bm", {"gemini"}, {"claude_yedek": True}
+    vd, flags = work / "bm", {"claude_yedek": True}
     vd.mkdir()
     monkeypatch.setattr(bm, "veri_dizini", lambda *a: vd)
     monkeypatch.setattr(bm, "buyuk_model_ayari", lambda *a: dict(flags))
-    monkeypatch.setattr(bm, "saglayici_soguma_bitisi",
-                        lambda s, m, **kw: (None, None) if s in up else (now + 7200, "limit"))
-    monkeypatch.setattr(bm, "claude_devralabilir",
-                        lambda rol="", **kw: "claude" in up and not bc.ucretli_kapali(vd))
+    monkeypatch.setattr(bm, "saglayici_soguma_bitisi", lambda s, m, **kw: (now + 7200, "limit"))
 
-    def tell(when=now):
-        kg.nobet_bildir(calisma=work, cikti=lines.append, simdi=when)
+    def log(when, rol="komixi_klip_incele", **kw):
+        bm._gunluk_yaz(vd, {"zaman_utc": bm._utc_iso(now + when), "rol": rol, **kw})
+
+    def answers(provider, when, ok=True, **kw):
+        log(when, saglayici=provider, model="x", ok=ok, **kw)
+
+    def tell(when=0):
+        kg.nobet_bildir(calisma=work, cikti=lines.append, simdi=now + when)
         return len(messages)
 
-    return tell, up, flags, messages, vd, now
+    return tell, answers, lambda when, **kw: log(when, olay="engelli", ok=False, **kw), flags, messages, vd, now
 
 
 def test_each_change_of_the_judging_seat_is_told_once(seat):
-    import buyuk_model as bm
-    tell, up, flags, messages, vd, now = seat
-
-    def neon_answers(ok, provider="antigravity", when=now + 1):
-        bm._gunluk_yaz(vd, {"zaman_utc": bm._utc_iso(when), "saglayici": provider, "model": "x", "ok": ok})
-
-    neon_answers(True, when=now - 60)
+    tell, answers, blocked, flags, messages, vd, now = seat
+    assert tell() == 0                                               # nobody has answered yet
+    answers("antigravity", -60)
     assert [tell(), tell()] == [0, 0]                                # Neon works: nothing to tell
-    up.clear(), up.add("claude")
-    assert [tell(), tell()] == [1, 1] and "Claude" in messages[0] and "17:00" in messages[0]
-    up.clear()
-    assert [tell(), tell()] == [2, 2] and "Claude da" in messages[1]
-    up.add("antigravity")
-    assert tell() == 2                                               # the pause ran out, but no Neon call has worked yet
-    neon_answers(False), neon_answers(True, "claude")
-    assert tell() == 2
-    neon_answers(True)
-    assert [tell(), tell()] == [3, 3] and "yeniden Neon" in messages[2]
+    answers("claude", 10)
+    assert [tell(20), tell(21)] == [1, 1] and "Claude" in messages[0] and "17:00" in messages[0]
+    blocked(30)
+    assert [tell(40), tell(41)] == [2, 2] and "Claude da" in messages[1]
+    answers("gemini", 50, ok=False)
+    assert tell(60) == 2                                             # the pause ran out, but no Neon call has worked yet
+    answers("gemini", 70)
+    assert [tell(80), tell(81)] == [3, 3] and "yeniden Neon" in messages[2] and "bekleme sonu" not in messages[2]
     flags["claude_yedek"] = False
-    up.clear()
-    assert tell() == 3                                               # stand-in switched off: nothing to report
+    blocked(90)
+    assert tell(100) == 3                                            # stand-in switched off: nothing to report
+
+
+def test_only_the_first_seat_and_the_scans_show_who_judges(seat):
+    """Astra's second vote, another pipeline's call and a repeated cached reply say nothing about it; a scan or a
+    second seat that finds nobody does not mean that clips cannot be reviewed."""
+    import buyuk_model as bm
+    tell, answers, blocked, flags, messages, vd, now = seat
+    answers("claude", 1)
+    assert tell(2) == 1
+    answers("gemini", 3, rol="haber_ozet"), answers("codex", 4, rol="komixi_vod_tara"), answers("gemini", 5, onbellek=True)
+    answers("antigravity", 6, rol="komixi_juri_ikinci_neon")
+    blocked(7, rol="komixi_vod_tara"), blocked(8, rol="komixi_juri_ikinci_neon"), blocked(9, rol="haber_ozet")
+    assert tell(10) == 1 and kg.degerlendiren(bm, vd, now + 10)[0] == "claude"
+    answers("gemini", 11, rol="komixi_vod_tara")
+    assert tell(12) == 2 and "yeniden Neon" in messages[1]
 
 
 def test_paid_use_is_told_once_until_the_owner_reopens(seat):
     import bm_claude as bc
-    tell, up, flags, messages, vd, now = seat
-    up.clear(), up.add("claude")
-    tell()
-    bc.ucretli_kapat(vd, "test", now)
-    assert [tell(), tell()] == [2, 2]
+    tell, answers, blocked, flags, messages, vd, now = seat
+    answers("claude", 1)
+    tell(2)
+    bc.ucretli_kapat(vd, "test", now + 3)                            # by the very answer that was logged last
+    assert [tell(4), tell(5)] == [2, 2]
     assert "ücretli" in messages[1] and "ucretli-ac" in messages[1] and "Claude da" in messages[1]
-    bc.ucretli_ac(vd, now)
-    assert tell() == 3 and "ücretli" not in messages[2]
+    bc.ucretli_ac(vd, now + 6)
+    assert tell(7) == 2                                              # open again, but it has not judged anything yet
+    answers("claude", 8)
+    assert tell(9) == 3 and "ücretli" not in messages[2] and "Claude değerlendiriyor" in messages[2]
     bc.ucretli_kapat(vd, "yine", now + 60)
-    assert tell() == 4 and "ücretli" in messages[3]
+    assert tell(61) == 4 and "ücretli" in messages[3]
 
 
 def test_undelivered_change_is_told_by_the_next_round(seat, monkeypatch):
-    tell, up, flags, messages, vd, now = seat
-    up.clear(), up.add("claude")
+    tell, answers, blocked, flags, messages, vd, now = seat
+    answers("claude", -1)
     with monkeypatch.context() as m:
         m.setattr(ky, "telegram_gonder", lambda text: False)
         assert tell() == 0
@@ -424,8 +437,8 @@ def test_undelivered_change_is_told_by_the_next_round(seat, monkeypatch):
 
 
 def test_seat_messages_from_parallel_rounds_are_sent_once(seat):
-    tell, up, flags, messages, vd, now = seat
-    up.clear(), up.add("claude")
+    tell, answers, blocked, flags, messages, vd, now = seat
+    answers("claude", -1)
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(lambda _: tell(), range(4)))
     assert len(messages) == 1

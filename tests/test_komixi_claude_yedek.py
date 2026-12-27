@@ -458,6 +458,9 @@ class BitenKickYayini(unittest.TestCase):
 class NobetSatiri(_Yedek):
     """3 saatlik turun günlüğü: Neon hakkı bitince yerine kimin baktığı tek satırla görünür."""
 
+    def gunluk(self, an, **kw):
+        bm._gunluk_yaz(self.vd, {"zaman_utc": bm._utc_iso(an), "rol": "komixi_klip_incele", **kw})
+
     def satirlar(self, ayar=ACIK, simdi=T0):
         import klip_gozetim as kg
         out = []
@@ -468,10 +471,13 @@ class NobetSatiri(_Yedek):
     def test_neon_dolu_claude_calisiyor_neon_donunce_satir_kalkar(self):
         self.assertEqual(self.satirlar(), [])
         self.neon_dolu()
+        self.gunluk(T0, saglayici="claude", ok=True)
         satir, = self.satirlar()
         self.assertIn("yerine Claude bakıyor (bugün 0/40)", satir)
+        self.gunluk(T0 + 7 * 3600, saglayici="gemini", ok=True)
         self.assertEqual(self.satirlar(simdi=T0 + 7 * 3600), [])
 
     def test_claude_da_yoksa_durdugu_yazilir(self):
         self.neon_dolu()
+        self.gunluk(T0, olay="engelli", ok=False)
         self.assertIn("Claude da kullanılamıyor", self.satirlar(KAPALI)[0])

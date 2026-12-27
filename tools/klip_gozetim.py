@@ -99,32 +99,53 @@ def red_ozeti(manifest: dict, simdi: float) -> dict | None:
             "puanli": len(puanlar), "en_yuksek": max(puanlar, default=None), "sinir": sinir[1], "claude_sinir": claude[1]}
 
 
-def degerlendiren(bm, vd, simdi=None) -> tuple[str, float | None]:
-    """Who judges Komixi clips right now, read-only: ("neon" | "claude" | "yok", moment Neon's pause ends)."""
-    import bm_claude
-    bitisler = [bm.saglayici_soguma_bitisi(s, bm.NEON_MODEL, veri_dizin=vd, simdi=simdi)[0] for s in ("gemini", "antigravity")]
-    if None in bitisler:
-        return "neon", None
-    return ("claude" if bm.claude_devralabilir(bm_claude.ILK_KOLTUK_ROLU, veri_dizin=vd, simdi=simdi) else "yok"), min(bitisler)
-
-
-def _neon_yanitladi(vd, sonra: float) -> bool:
-    """A Neon call that worked after `sonra`. An elapsed pause alone is no proof: the next call may be refused again."""
+def _son_yargic(vd, sonra: float = 0) -> str | None:
+    """Who judged Komixi's latest call after `sonra`, from the call log: "neon", "claude", "yok" (a clip review found
+    nobody) or None (no evidence). Cooldowns do not decide: a seat without one can still be skipped or refused.
+    Second votes say nothing about the first seat, and a scan that finds nobody may only have used up its own share."""
     try:
         with open(vd / "cagri-gunluk.jsonl", "rb") as f:
             f.seek(max(0, f.seek(0, 2) - 262144))
             satirlar = f.read().decode("utf-8", "replace").splitlines()
     except FileNotFoundError:
-        return False
-    for s in satirlar:
+        return None
+    for s in reversed(satirlar):
         try:
             k = json.loads(s)
         except ValueError:  # first line cut by the seek
             continue
-        if (isinstance(k, dict) and k.get("ok") is True and k.get("saglayici") in ("gemini", "antigravity")
-                and not k.get("onbellek") and _epoch(k.get("zaman_utc")) > sonra):
-            return True
-    return False
+        rol = str(k.get("rol")) if isinstance(k, dict) else ""
+        if not rol.startswith("komixi_") or rol.startswith("komixi_juri_ikinci") or _epoch(k.get("zaman_utc")) <= sonra:
+            continue
+        if k.get("olay") == "engelli" and rol == "komixi_klip_incele":
+            return "yok"
+        kim = {"gemini": "neon", "antigravity": "neon", "claude": "claude"}.get(k.get("saglayici"))
+        if kim and k.get("ok") is True and not k.get("onbellek"):
+            return kim
+    return None
+
+
+def _neon_donusu(bm, vd, simdi=None) -> float | None:
+    """When a Neon seat can answer again; None when nothing stands in its way. The subscription seat is only tried
+    while the API is refused for billing, and each has its own daily cap (both end at midnight)."""
+    def bitis(saglayici, **tavan):
+        ep = bm.saglayici_soguma_bitisi(saglayici, bm.NEON_MODEL, veri_dizin=vd, simdi=simdi)[0]
+        kalan = bm.butce_ozeti(veri_dizin=vd, simdi=simdi, ayar=tavan).get("oncelik_kalan", {}).get("komixi", {}).get("neon", 1)
+        return ep if kalan > 0 else max(ep or 0, bm._tarih_epoch(bm._ist_yarin_gece_yarisi_str(simdi)))
+    api = bitis("gemini")
+    if api is None or not bm.odeme_tukendi_aktif("gemini", bm.NEON_MODEL, veri_dizin=vd, simdi=simdi):
+        return api
+    abonelik = bitis("antigravity", _neon_transport_tavan=_antigravity_tavani(bm))
+    return None if abonelik is None else min(api, abonelik)
+
+
+def degerlendiren(bm, vd, simdi=None) -> tuple[str, float | None]:
+    """Who judges Komixi clips, read-only: ("neon" | "claude" | "yok", moment Neon can answer again)."""
+    import bm_claude
+    kim = _son_yargic(vd) or "neon"
+    if kim == "neon":
+        return kim, None
+    return ("yok" if bm_claude.ucretli_kapali(vd) else kim), _neon_donusu(bm, vd, simdi)
 
 
 def nobet_bildir(*, calisma, cikti, simdi=None):
@@ -143,11 +164,11 @@ def nobet_bildir(*, calisma, cikti, simdi=None):
             except bm_depo.DepoYok:
                 eski = {}
             an = time.time() if simdi is None else simdi
-            kim, bitis = degerlendiren(bm, vd, simdi)
-            onceki = eski.get("kim", "neon")
-            if kim == "neon" != onceki and not _neon_yanitladi(vd, eski.get("zaman", 0)):
-                kim = onceki
-            ucretli = bm_claude.ucretli_kapali(vd)
+            onceki, ucretli = eski.get("kim", "neon"), bm_claude.ucretli_kapali(vd)
+            kim = _son_yargic(vd, eski.get("zaman", 0)) or onceki  # only an answer after the last told change is news
+            if kim == "claude" and ucretli:
+                kim = "yok"
+            bitis = None if kim == "neon" else _neon_donusu(bm, vd, simdi)
             yeni = {"kim": kim, "ucretli": (ucretli.get("zaman") or "?") if ucretli else None,
                     "zaman": eski.get("zaman", 0) if kim == onceki else an}
             ne_zaman = f" (Neon'un bekleme sonu: {_saat(bitis)})" if bitis else ""
@@ -207,11 +228,12 @@ def butce_gunlugu(cikti, *, veri_dizin=None, simdi=None):
             return f"{m}: harcanan {toplam} ({dokum}), kalan {kal}{ek}"
 
         cikti("Komixi bütçesi: " + "; ".join(satir(m) for m in ("neon", "astra")))
-        if not any(bm.saglayici_musait(s, bm.NEON_MODEL, veri_dizin=vd, simdi=simdi) for s in ("gemini", "antigravity")):
+        kim = degerlendiren(bm, vd, simdi)[0]
+        if kim != "neon":
             import bm_claude
             cikti("Komixi: Neon hakkı dolu, " + (
                 f"yerine Claude bakıyor (bugün {bm_claude.bugun(vd, simdi)}/{bm_claude.gunluk_tavan(bm.buyuk_model_ayari())})"
-                if bm.claude_devralabilir(veri_dizin=vd, simdi=simdi) else "Claude da kullanılamıyor; değerlendirme bekliyor"))
+                if kim == "claude" else "Claude da kullanılamıyor; değerlendirme bekliyor"))
     except Exception as e:
         cikti(f"Komixi bütçesi: okunamadı ({type(e).__name__})")
 

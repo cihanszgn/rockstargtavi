@@ -154,7 +154,8 @@ def test_claude_durumu_ozette_yalniz_yedek_acikken_gorunur(tmp_path, monkeypatch
     simdi = datetime.datetime(2026, 12, 27, 21, 0, tzinfo=go.IST_TZ)
     monkeypatch.setattr(bm, "buyuk_model_ayari", lambda a=None: dict((a or ayar)["buyuk_model"]))
     monkeypatch.setattr(bm, "saglayici_soguma_bitisi", lambda s, m, **kw: (simdi.timestamp() + 7200, "limit"))
-    monkeypatch.setattr(bm, "claude_devralabilir", lambda rol="", **kw: bc.ucretli_kapali(tmp_path) is None)
+    bm._gunluk_yaz(tmp_path, {"zaman_utc": bm._utc_iso(simdi.timestamp() - 60), "rol": "komixi_klip_incele",
+                              "saglayici": "claude", "ok": True})
     monkeypatch.setattr(bc, "bugun", lambda vd, simdi=None: 12)
 
     ayar["klip"] = {**ayar.get("klip", {}), "juri_min_puan": 6.5}
@@ -172,7 +173,8 @@ def test_claude_durumu_ozette_yalniz_yedek_acikken_gorunur(tmp_path, monkeypatch
     bc.ucretli_kapat(tmp_path, "test", simdi.timestamp())
     assert satir() == ("Komixi değerlendirmesi bekliyor, Claude da kullanılamıyor (bugün 12/40 istek; Neon'un bekleme sonu: "
                        "27.12 23:00). Geçme puanı 6.5. Ücretli ek kullanım yüzünden kapalı; açmak: py tools/bm_claude.py ucretli-ac")
-    monkeypatch.setattr(bm, "saglayici_soguma_bitisi", lambda s, m, **kw: (None, None))
+    bm._gunluk_yaz(tmp_path, {"zaman_utc": bm._utc_iso(simdi.timestamp() - 30), "rol": "komixi_klip_incele",
+                              "saglayici": "gemini", "ok": True})
     assert satir().startswith("Komixi'yi Neon değerlendiriyor (Claude bugün 12/40 istek). Geçme puanı 6.5. Claude ücretli")
     ayar["buyuk_model"]["claude_yedek"] = False
     assert satir() is None
