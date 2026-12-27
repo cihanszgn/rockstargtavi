@@ -1,0 +1,94 @@
+{
+ "id": "intergalactic-the-heretic-prophet-2027-sonbahar-iddiasi-2026-12-27",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Il pourrait sortir à l'automne 2027. GamesRadar+ évoque cette fenêtre pour le prochain jeu PS5 de Naughty Dog.",
+   "veri": {
+    "ust_etiket": "RUMEUR • PS5",
+    "baslik": "SORTIE À L'AUTOMNE 2027 ?",
+    "vurgu": [
+     "AUTOMNE 2027"
+    ]
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "RUMEUR DE SORTIE",
+    "alt": "Aucune confirmation officielle"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "GamesRadar+ relaie un rapport de Bonus XP situant Intergalactic: The Heretic Prophet entre septembre et décembre 2027, sans confirmation officielle de PlayStation.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Selon Bonus XP, Intergalactic: The Heretic Prophet pourrait sortir entre septembre et décembre 2027."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "RAPPORT GAMESRADAR+",
+    "alt": "Fenêtre non confirmée"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Pourtant, c'est son premier jeu inédit depuis 2020, le tournage s'est fini en août et Neil Druckmann parle des dernières phases de production.",
+   "veri": {
+    "baslik": "AVANCÉE CONFIRMÉE",
+    "maddeler": [
+     {
+      "metin": "Premier jeu inédit depuis 2020",
+      "tetik": "2020"
+     },
+     {
+      "metin": "Neil Druckmann : dernières phases",
+      "tetik": "dernières"
+     },
+     {
+      "metin": "Tournage achevé en août",
+      "tetik": "août"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ÉTAT DU PROJET",
+    "alt": "Naughty Dog • PS5"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Penses-tu qu'il sortira en 2027 ?",
+   "veri": {
+    "cagri": "TOUT SUR NOTRE SITE",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actu jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

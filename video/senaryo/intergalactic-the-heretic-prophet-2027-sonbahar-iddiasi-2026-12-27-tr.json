@@ -1,0 +1,95 @@
+{
+ "id": "intergalactic-the-heretic-prophet-2027-sonbahar-iddiasi-2026-12-27",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "2027 sonbaharında çıkış yapabilir. GamesRadar+ haberi, Naughty Dog'un yeni PS5 oyunu için bu iddiayı aktarıyor.",
+   "veri": {
+    "ust_etiket": "İDDİA • PS5",
+    "baslik": "2027 SONBAHARINDA ÇIKABİLİR",
+    "vurgu": [
+     "2027",
+     "SONBAHARINDA"
+    ]
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "ÇIKIŞ İDDİASI",
+    "alt": "Resmî teyit henüz yok"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "GamesRadar+, Bonus XP'nin isimsiz kaynaklarına göre oyunun Eylül ile Aralık 2027 arasında çıkabileceğini belirtiyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Bonus XP raporuna göre Intergalactic: The Heretic Prophet, Eylül–Aralık 2027 arasında çıkabilir."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "GAMESRADAR+ RAPORU",
+    "alt": "İddia henüz doğrulanmadı"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "2020'den bu yana ilk yeni PS5 oyununda çekimler ağustos ayında bitti ve ekip son aşamada.",
+   "veri": {
+    "baslik": "BİLİNEN RESMÎ DETAYLAR",
+    "maddeler": [
+     {
+      "metin": "2020'den beri ilk yeni PS5 oyunu",
+      "tetik": "2020'den"
+     },
+     {
+      "metin": "Neil Druckmann: yapımın son aşaması",
+      "tetik": "son"
+     },
+     {
+      "metin": "Çekimler ağustos ayında tamamlandı",
+      "tetik": "ağustos"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "GELİŞTİRME DURUMU",
+    "alt": "Naughty Dog • PS5"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sence oyun 2027'de yetişir mi?",
+   "veri": {
+    "cagri": "DETAYLAR SİTEMİZDE",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Güncel oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

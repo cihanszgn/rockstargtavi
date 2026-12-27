@@ -1,0 +1,94 @@
+{
+ "id": "intergalactic-the-heretic-prophet-2027-sonbahar-iddiasi-2026-12-27",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Podría llegar en otoño de 2027. GamesRadar+ recoge esta ventana para lo próximo de Naughty Dog en PS5.",
+   "veri": {
+    "ust_etiket": "RUMOR • PS5",
+    "baslik": "¿ESTRENO EN OTOÑO DE 2027?",
+    "vurgu": [
+     "OTOÑO DE 2027"
+    ]
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "RUMOR DE ESTRENO",
+    "alt": "Sin confirmación oficial"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "GamesRadar+ cita un informe de Bonus XP que sitúa Intergalactic: The Heretic Prophet entre septiembre y diciembre de 2027, sin confirmación oficial de PlayStation.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Bonus XP cita fuentes anónimas y sitúa Intergalactic: The Heretic Prophet entre septiembre y diciembre de 2027."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "INFORME GAMESRADAR+",
+    "alt": "Ventana aún sin confirmar"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Aun así, es su primer título nuevo desde 2020, el rodaje terminó en agosto y Neil Druckmann asegura que está en las últimas fases.",
+   "veri": {
+    "baslik": "AVANCES CONFIRMADOS",
+    "maddeler": [
+     {
+      "metin": "Primer juego inédito desde 2020",
+      "tetik": "2020"
+     },
+     {
+      "metin": "Neil Druckmann: últimas fases de producción",
+      "tetik": "últimas"
+     },
+     {
+      "metin": "El rodaje concluyó en agosto",
+      "tetik": "agosto"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ESTADO DEL DESARROLLO",
+    "alt": "Naughty Dog • PS5"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Crees que llegará en 2027?",
+   "veri": {
+    "cagri": "TODOS LOS DETALLES",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias de videojuegos"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

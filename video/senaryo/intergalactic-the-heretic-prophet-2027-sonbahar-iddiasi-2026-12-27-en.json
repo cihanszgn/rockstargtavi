@@ -1,0 +1,94 @@
+{
+ "id": "intergalactic-the-heretic-prophet-2027-sonbahar-iddiasi-2026-12-27",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "It could launch in Fall 2027. A new GamesRadar+ report points to that window for Naughty Dog's upcoming PS5 sci-fi game.",
+   "veri": {
+    "ust_etiket": "RUMOR • PS5",
+    "baslik": "FALL 2027 RELEASE WINDOW?",
+    "vurgu": [
+     "FALL 2027"
+    ]
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "RELEASE RUMOR",
+    "alt": "No official confirmation yet"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "GamesRadar+ cites Bonus XP, claiming Intergalactic: The Heretic Prophet may arrive between September and December 2027, though PlayStation has not confirmed it.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Bonus XP cites anonymous sources claiming Intergalactic: The Heretic Prophet could launch between September and December 2027."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "GAMESRADAR+ REPORT",
+    "alt": "Unconfirmed launch window"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Still, it is Naughty Dog's first all-new game since 2020, filming wrapped in August, and Neil Druckmann says it is in late production.",
+   "veri": {
+    "baslik": "CONFIRMED PROGRESS",
+    "maddeler": [
+     {
+      "metin": "First all-new PS5 game since 2020",
+      "tetik": "2020"
+     },
+     {
+      "metin": "Neil Druckmann: late stages of production",
+      "tetik": "late"
+     },
+     {
+      "metin": "Filming wrapped back in August",
+      "tetik": "August"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DEVELOPMENT STATUS",
+    "alt": "Naughty Dog • PS5"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Do you think it will make 2027?",
+   "veri": {
+    "cagri": "FULL STORY ON OUR SITE",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Daily gaming news"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}
