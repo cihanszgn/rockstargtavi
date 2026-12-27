@@ -22,6 +22,7 @@ Onay, onay anındaki paket+mp4 özetine bağlıdır; dosya sonradan değişirse 
 from __future__ import annotations
 
 import argparse
+import contextlib
 import copy
 import datetime
 import hmac
@@ -44,6 +45,7 @@ import webbrowser
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(KOK / "tools"))
+import bm_depo  # noqa: E402
 import klip_derleme as derleme  # noqa: E402
 import klip_duzenle as kd  # noqa: E402
 import klip_kilit as kk  # noqa: E402
@@ -1834,6 +1836,7 @@ BILDIRIM_ADRES_DOSYASI = "/home/haberci/.bildirim-adresi"   # n8n webhook adresi
 BILDIRIM_SON_GUN = 3                                 # gönderilenler kaydında yalnız son N günün gizli yüklemeleri bildirilir
 CALISMA_BEKLE_DK = 20                                # `sosyal.yml` turunu en çok bu kadar bekler (0: bekleme)
 GITHUB_ISLEM_ZAMAN_ASIMI = 120
+GONDERIM_BEKLE_SN = 300                              # canlı tur, 3 saatlik tur ve panel ajanı aynı kopyadan sırayla gönderir
 
 
 def _git(*arg: str, zaman_asimi: float = 300) -> subprocess.CompletedProcess:
@@ -2214,8 +2217,23 @@ def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, 
     return secilen, notlar
 
 
+@contextlib.contextmanager
+def gonderim_sirasi(yol: pathlib.Path):
+    """Aynı depo kopyasından tek gönderim: iki tur aynı anda commit atarsa git'in kendi kilidi birini hataya düşürür."""
+    try:
+        with bm_depo.kilit(bm_depo.kilit_yolu(yol.with_name(yol.name + ".gonder")), GONDERIM_BEKLE_SN):
+            yield
+    except bm_depo.KilitAlinamadi:
+        raise TeslimEdilemedi("manifest gönderilemedi: başka bir gönderim bitmedi; değişiklik bu bilgisayarda duruyor") from None
+
+
 def manifesti_gonder(yol: pathlib.Path, mesaj: str) -> bool:
     """`klipler.json` commit + `pull --rebase` + push (panel düğmesiyle aynı adımlar). -> commit atıldı mı"""
+    with gonderim_sirasi(yol):
+        return _manifesti_gonder(yol, mesaj)
+
+
+def _manifesti_gonder(yol: pathlib.Path, mesaj: str) -> bool:
     r = _git("add", "--", str(yol))
     if r.returncode != 0:
         raise Hata(f"git add başarısız: {ky_l._son_satirlar(r)}")
@@ -2247,21 +2265,35 @@ def manifesti_gonder(yol: pathlib.Path, mesaj: str) -> bool:
     return degisti
 
 
+def _turlar() -> list[dict]:
+    r = _gh("run", "list", "--workflow", "sosyal.yml", "--event", "workflow_dispatch", "--limit", "5",
+            "--json", "databaseId,createdAt")
+    try:
+        return [x for x in json.loads(r.stdout or "[]") if isinstance(x, dict)]
+    except ValueError:
+        return []
+
+
 def paylasim_turu_baslat() -> int | None:
-    """`gh workflow run sosyal.yml` (klipler.json push'u turu kendiliğinden tetiklemez). -> yeni turun kimliği (bulunamazsa None)."""
+    """`gh workflow run sosyal.yml` (klipler.json push'u turu kendiliğinden tetiklemez). -> yeni turun kimliği (bulunamazsa None).
+    Başlatma ve arama sırayla yapılır, önceden var olan turlar sayılmaz: yoksa iki tur birbirinin sonucunu beklerdi."""
+    with contextlib.ExitStack() as sira:
+        with contextlib.suppress(TeslimEdilemedi):       # sıra gelmezse yine başlatılır, yalnız kimlik karışabilir
+            sira.enter_context(gonderim_sirasi(KOK / "data" / "klipler.json.tur"))
+        return _turu_baslat()
+
+
+def _turu_baslat() -> int | None:
+    eski = {x.get("databaseId") for x in _turlar()}
     t0 = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(seconds=30)
     r = _gh("workflow", "run", "sosyal.yml", "--ref", "main")
     if r.returncode != 0:
         raise Hata(f"gh workflow run başarısız: {ky_l._son_satirlar(r)}")
     for _ in range(12):
         _uyu(5)
-        r = _gh("run", "list", "--workflow", "sosyal.yml", "--event", "workflow_dispatch", "--limit", "5",
-                "--json", "databaseId,createdAt")
-        try:
-            tur = json.loads(r.stdout or "[]")
-        except ValueError:
-            continue
-        for x in tur:
+        for x in _turlar():
+            if x.get("databaseId") in eski:
+                continue
             try:
                 zaman = datetime.datetime.fromisoformat(str(x["createdAt"]).replace("Z", "+00:00"))
             except (KeyError, ValueError):
@@ -2285,6 +2317,17 @@ def paylasim_turu_bekle(tur_id: int, dakika: int) -> str | None:
         if time.monotonic() > bitis:
             return None
         _uyu(20)
+
+
+def tur_hic_baslamadi(tur_id: int) -> bool:
+    """GitHub grupta tek bekleyen tur tutar: sıradaki turumuz yenisi gelince hiç adım çalıştırmadan "cancelled" biter ve
+    aynı klipleri yeni tur yükler. Okunamayan cevap başlamadı sayılmaz."""
+    r = _gh("run", "view", str(tur_id), "--json", "jobs")
+    try:
+        isler = json.loads(r.stdout or "")["jobs"]
+        return isinstance(isler, list) and not any(i.get("steps") for i in isler)
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return False
 
 
 def paylasim_turu_satirlari(tur_id: int) -> list[str]:
@@ -2659,11 +2702,14 @@ def _otomatik_tur(args, sosyal, buyuk):
                 if args.calisma_bekle > 0:
                     sonuc = paylasim_turu_bekle(tur_id, args.calisma_bekle)
                     print(f"GitHub turu sonucu: {sonuc or 'beklenirken zaman aşımı'}")
+                    degisti = sonuc == "cancelled" and tur_hic_baslamadi(tur_id)
+                    if degisti:
+                        print("Bu tur sırada beklerken yerine yenisi geldi; klipleri yeni tur yükler")
                     if sonuc_cikti is not None:
-                        sonuc_cikti["tur_sonucu"] = sonuc or "timed_out"
-                        if sonuc:                     # bitti: harcanan hak artık kayıttan sayılır
+                        sonuc_cikti["tur_sonucu"] = None if degisti else sonuc or "timed_out"
+                        if sonuc and not degisti:     # bitti: harcanan hak artık kayıttan sayılır
                             sonuc_cikti["belirsiz"] -= min(tur_azami, len(hazir))
-                    if buyuk and sonuc != "success":
+                    if buyuk and sonuc != "success" and not degisti:
                         hata = 1
                     tur_satirlari = paylasim_turu_satirlari(tur_id) if sonuc else []
                     for s in tur_satirlari:

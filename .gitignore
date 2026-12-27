@@ -8,3 +8,6 @@ __pycache__/
 /.test-ses-final-guard/
 /.test-ses-sol-direct/
 /.scratch/ig-follow-1797678445238/
+
+# Kernel lock files beside the manifest (bm_depo.kilit); never content.
+/data/klipler.json*.lock

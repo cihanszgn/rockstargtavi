@@ -6,8 +6,13 @@ import contextlib
 import copy
 import datetime
 import io
+import json
 import pathlib
 import sys
+import tempfile
+import threading
+import time
+import unittest
 from unittest import mock
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
@@ -123,6 +128,21 @@ class AraYukleme(te._Erken):
         self.adim()
         self.assertEqual([len(t) for t in self.turlar], [3])
 
+    def test_sirada_yenisiyle_degisen_github_turu_hata_sayilmaz(self):
+        """GitHub keeps one waiting run per group: a newer one cancels ours before it starts and uploads the same clips."""
+        for isler, kod, sonuc in (([], 0, None), ([{"name": "paylas", "steps": []}], 0, None),
+                                  ([{"name": "paylas", "steps": [{"name": "Set up job"}]}], 1, "cancelled"),
+                                  (None, 1, "cancelled")):
+            with self.subTest(isler=isler):
+                self.tur_sonucu, self.sonuc, self.turlar[:] = "cancelled", {}, []
+                self.klip("a")
+                cevap = "" if isler is None else json.dumps({"jobs": isler})
+                with mock.patch.object(ky, "_gh", lambda *a, **k: mock.Mock(returncode=0, stdout=cevap)), \
+                        contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(ky.ana(["otomatik-gizli", "--ara"], sonuc=self.sonuc), kod)
+                self.assertEqual((len(self.turlar), self.sonuc["tur_sonucu"]), (1, sonuc))
+                self.assertEqual(self.sonuc["belirsiz"], 0 if kod else 1)       # the newer run may still use our share
+
     def test_kilit_doluysa_sonuc_calismadi_der(self):
         self.klip("a")
         with kk.Kilit(self.dizin, "başka iş"):
@@ -135,6 +155,50 @@ class AraYukleme(te._Erken):
         self.assertNotIn("tur_sonucu", self.sonuc)                                              # stale success must not stay
 
 
+class TurKimligi(unittest.TestCase):
+    """`gh workflow run` gives no run id here, so it is looked up; every caller must find its own run."""
+
+    def setUp(self):
+        self.turlar, self.kilit, self.liste_bozuk, self.gecikme = [], threading.Lock(), 0, 0
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        for ad, yeni in {"_gh": self.gh, "_uyu": lambda sn: time.sleep(.05), "KOK": pathlib.Path(self.tmp.name)}.items():
+            y = mock.patch.object(ky, ad, yeni)
+            y.start()
+            self.addCleanup(y.stop)
+
+    def gh(self, *arg, **_):
+        with self.kilit:
+            if arg[:2] == ("workflow", "run"):
+                self.turlar.insert(0, {"databaseId": 100 + len(self.turlar), "createdAt":
+                                       datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                       "acan": threading.get_ident(), "gizli_kalan": self.gecikme})
+                return mock.Mock(returncode=0, stdout="")
+            if self.liste_bozuk:
+                self.liste_bozuk -= 1
+                return mock.Mock(returncode=1, stdout="")
+            gorunen = [t for t in self.turlar if not t["gizli_kalan"]]
+            for t in self.turlar:
+                t["gizli_kalan"] = max(0, t["gizli_kalan"] - 1)
+            return mock.Mock(returncode=0, stdout=json.dumps(gorunen[:5]))
+
+    def test_az_once_baslatilan_baskasinin_turu_alinmaz(self):
+        self.gh("workflow", "run")
+        self.gecikme = 2                                                                        # GitHub lists a new run late
+        self.assertEqual(ky.paylasim_turu_baslat(), 101)
+        self.gecikme, self.liste_bozuk = 0, 1                                                   # unknown list: time rule as before
+        self.assertEqual(ky.paylasim_turu_baslat(), 102)
+
+    def test_ayni_anda_baslatan_iki_tur_kendi_turunu_bulur(self):
+        bulunan, bas = {}, threading.Barrier(2)
+
+        def baslat():
+            bas.wait()
+            bulunan[threading.get_ident()] = ky.paylasim_turu_baslat()
+        isler = [threading.Thread(target=baslat) for _ in range(2)]
+        [i.start() for i in isler], [i.join() for i in isler]
+        self.assertEqual(bulunan, {t["acan"]: t["databaseId"] for t in self.turlar})
+
+
 if __name__ == "__main__":
-    import unittest
     unittest.main()

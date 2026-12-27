@@ -280,6 +280,37 @@ class PanelTransport(z.AE10DefterNesil):
         self.assertTrue(ctx.exception.degisti)
         self.assertEqual(self.ana(o)["ogeler"]["k4"]["metin"]["baslik"], "Other title")
 
+    def test_two_rounds_sending_from_one_checkout_take_turns(self):
+        """The live round and the three-hour round send after they released the clip lock, so both can be here at once."""
+        import threading
+        import klip_yayin as ky
+        o, pc, _ = self.kur(ON)
+        failed, start = [], threading.Barrier(2)
+
+        def send(oid):
+            km.guncelle(oid, self.title(f"{oid} new"), yol=pc / dg.KLIP)
+            start.wait()
+            try:
+                ky.manifesti_gonder(pc / dg.KLIP, oid)
+            except Exception as e:                                # noqa: BLE001 - the test reports it
+                failed.append(str(e))
+        with mock.patch.object(ky, "KOK", pc):
+            rounds = [threading.Thread(target=send, args=(x,)) for x in ("k4", "diger")]
+            [t.start() for t in rounds], [t.join() for t in rounds]
+        self.assertEqual(failed, [])
+        self.assertEqual([self.ana(o)["ogeler"][x]["metin"]["baslik"] for x in ("k4", "diger")], ["k4 new", "diger new"])
+        self.assertEqual(self.ahead(pc), 0)
+
+    def test_a_send_that_never_gets_its_turn_is_named_and_commits_nothing(self):
+        import klip_yayin as ky
+        o, pc, _ = self.kur(ON)
+        km.guncelle("k4", self.title("late"), yol=pc / dg.KLIP)
+        head = self.g(pc, "rev-parse", "HEAD")
+        with mock.patch.object(ky, "KOK", pc), mock.patch.object(ky, "GONDERIM_BEKLE_SN", 0.2), \
+                ky.gonderim_sirasi(pc / dg.KLIP), self.assertRaises(ky.TeslimEdilemedi):
+            ky.manifesti_gonder(pc / dg.KLIP, "late")
+        self.assertEqual((self.g(pc, "rev-parse", "HEAD"), self.g(pc, "diff", "--cached", "--name-only")), (head, ""))
+
     def test_failed_big_mode_delivery_is_named_and_readable(self):
         import klip_yayin as ky
         o, pc, _ = self.kur(ON)
