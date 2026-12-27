@@ -425,6 +425,16 @@ def test_paid_use_is_told_once_until_the_owner_reopens(seat):
     assert tell(61) == 4 and "ücretli" in messages[3]
 
 
+def test_unreadable_paid_record_is_not_told_as_paid_use(seat):
+    import bm_claude as bc
+    tell, answers, blocked, flags, messages, vd, now = seat
+    (vd / bc.UCRETLI_AD).write_text("{", encoding="utf-8")
+    assert [tell(1), tell(2)] == [1, 1]
+    assert "okunamadı" in messages[0] and "geçti" not in messages[0] and "ucretli-ac" in messages[0]
+    bc.ucretli_kapat(vd, "test", now + 3)                            # the real thing is news again
+    assert tell(4) == 2 and "ücretli ek kullanıma geçti" in messages[1]
+
+
 def test_undelivered_change_is_told_by_the_next_round(seat, monkeypatch):
     tell, answers, blocked, flags, messages, vd, now = seat
     answers("claude", -1)

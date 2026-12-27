@@ -336,7 +336,7 @@ def _sinyalli(monkeypatch, vd, sinyal, yanit='{"ok":true}'):
     return bc, cagri
 
 
-UCRETLI = {'ucretli': True, 'uyari_bitis': None, 'uyari_modeller': ()}
+UCRETLI = {'ucretli': True, 'uyari': {}}
 
 
 def test_ucretli_ek_kullanim_claudei_sahip_acana_kadar_kapatir(v4, video, monkeypatch):
@@ -362,6 +362,18 @@ def test_ucretli_yanit_sema_hatasinda_ikinci_ucretli_cagri_yapmaz(v4, video, mon
     with pytest.raises(bm.BuyukModelHatasi):
         _cagir(v4.vd, None, medya=[video], tek_gonderim=False)
     assert len(cagri) == 1 and bc.ucretli_kapali(v4.vd)
+    bc.ucretli_ac(v4.vd)                                                    # reopening leaves no pause of the closing behind
+    for model in (OPUS, SONNET):
+        assert bm.saglayici_musait('claude', model, veri_dizin=v4.vd, simdi=_T0 + 60)
+
+
+def test_yeniden_acma_gercek_beklemeyi_silmez(v4, video, monkeypatch):
+    bc, _ = _sinyalli(monkeypatch, v4.vd, UCRETLI, yanit='json degil')
+    bm._gercek_kota_kaydet_epoch('claude', SONNET, 'limit', veri_dizin=v4.vd, simdi=_T0, pano_yaz=False, bitis=_T0 + 9000)
+    with pytest.raises(bm.BuyukModelHatasi):
+        _cagir(v4.vd, None, medya=[video], tek_gonderim=False)
+    bc.ucretli_ac(v4.vd)
+    assert bm.saglayici_soguma_bitisi('claude', SONNET, veri_dizin=v4.vd, simdi=_T0 + 60)[0] == _T0 + 9000
 
 
 def test_ucretli_isaret_hatali_yanitta_da_kapatir(v4, video, monkeypatch):
@@ -407,9 +419,21 @@ def test_ucretli_kaydi_okunamazsa_claude_kapali_sayilir(v4, video):
     assert k.cagri == []
 
 
+@pytest.mark.parametrize('ham', ['{}', '', '[]', 'null', '{"kapali": true', '{"kapali": 0}', '{"kapali": null}',
+                                 '{"kapali": "false"}', '{"surum": 1}'])
+def test_ucretli_kaydinda_acikca_acik_yazmayan_her_sey_kapalidir(tmp_path, ham):
+    import bm_claude as bc
+    (tmp_path / bc.UCRETLI_AD).write_text(ham, encoding='utf-8')
+    assert bc.ucretli_kapali(tmp_path)['neden'] == 'kayıt okunamadı'
+    bc.ucretli_kapat(tmp_path, 'deneme', _T0)
+    assert (bc.ucretli_kapali(tmp_path)['neden'], bc.ucretli_kapali(tmp_path)['zaman']) == ('deneme', bm._utc_iso(_T0))
+    bc.ucretli_ac(tmp_path, _T0)
+    assert bc.ucretli_kapali(tmp_path) is None
+
+
 def test_limit_uyarisi_claudei_pencere_sonuna_kadar_bekletir(v4, video, monkeypatch):
     bitis = _T0 + 3 * 3600
-    bc, cagri = _sinyalli(monkeypatch, v4.vd, {'ucretli': False, 'uyari_bitis': bitis, 'uyari_modeller': (OPUS, SONNET)})
+    bc, cagri = _sinyalli(monkeypatch, v4.vd, {'ucretli': False, 'uyari': {OPUS: bitis, SONNET: bitis}})
     assert _cagir(v4.vd, None, medya=[video])['saglayici'] == 'claude'      # the answer itself is kept
     assert bc.ucretli_kapali(v4.vd) is None
     for model in (OPUS, SONNET):
@@ -422,7 +446,7 @@ def test_limit_uyarisi_claudei_pencere_sonuna_kadar_bekletir(v4, video, monkeypa
 
 def test_uyari_sonrasi_bicim_tekrari_gonderilmez_ve_bekleme_kisalmaz(v4, video, monkeypatch):
     bitis = _T0 + 30 * 3600
-    _, cagri = _sinyalli(monkeypatch, v4.vd, {'ucretli': False, 'uyari_bitis': bitis, 'uyari_modeller': (OPUS, SONNET)},
+    _, cagri = _sinyalli(monkeypatch, v4.vd, {'ucretli': False, 'uyari': {OPUS: bitis, SONNET: bitis}},
                          yanit='json degil')
     pano = v4.vd / 'kota.py'
     pano.write_text("import pathlib; pathlib.Path(__file__).with_name('pano-yazildi').touch()", encoding='utf-8')
@@ -442,6 +466,9 @@ def test_ucretli_komutu_durumu_soyler_ve_yalniz_acik_istekle_acar(v4, capsys, mo
     assert bc.ana(['ucretli-ac']) == 0 and 'açıldı' in capsys.readouterr().out
     assert bc.ucretli_kapali(v4.vd) is None
     assert bc.ana(['durum']) == 0 and 'açık' in capsys.readouterr().out
+    (v4.vd / bc.UCRETLI_AD).write_text('{}', encoding='utf-8')
+    cikti = (bc.ana(['durum']), capsys.readouterr().out)[1]
+    assert 'okunamadı' in cikti and 'görüldü' not in cikti
 
 
 @pytest.mark.parametrize('metin,beklenen', [
@@ -468,7 +495,10 @@ d = pathlib.Path(__file__).parent
 (d / "env.json").write_text(json.dumps(dict(os.environ)), encoding="utf-8")
 (d / "stdin.jsonl").write_bytes(sys.stdin.buffer.read())
 (d / "cwd.txt").write_text(os.getcwd(), encoding="utf-8")
+(d / "kosu.txt").open("a").write("x")
 cevap = json.loads((d / "cevap.json").read_text(encoding="utf-8"))
+for o in cevap.get("once", []):
+    print(json.dumps(o), flush=True)
 if cevap.get("uyu"):
     import time; time.sleep(cevap["uyu"])
 for o in cevap["olaylar"]:
@@ -580,13 +610,15 @@ _GERCEK_SINIR = {'status': 'allowed', 'resetsAt': 4102444800, 'rateLimitType': '
 
 @pytest.mark.parametrize('degisen,beklenen', [
     ({}, None),
-    ({'isUsingOverage': True}, {'ucretli': True, 'uyari_bitis': None, 'uyari_modeller': ()}),
-    ({'status': 'allowed_warning'}, {'ucretli': False, 'uyari_bitis': 4102444800, 'uyari_modeller': (OPUS, SONNET)}),
-    ({'status': 'allowed_warning', 'rateLimitType': 'seven_day_opus'},
-     {'ucretli': False, 'uyari_bitis': 4102444800, 'uyari_modeller': (OPUS,)}),
+    ({'isUsingOverage': True}, {'ucretli': True, 'uyari': {}}),
+    ({'status': 'allowed_warning'}, {'ucretli': False, 'uyari': dict.fromkeys((OPUS, SONNET), 4102444800)}),
+    ({'status': 'allowed_warning', 'rateLimitType': 'seven_day_opus'}, {'ucretli': False, 'uyari': {OPUS: 4102444800}}),
     ({'unifiedWindows': {'five_hour': {'utilization': 0.5, 'resetsAt': 4102444800, 'status': 'allowed'},
                          'seven_day': {'utilization': 0.9, 'resetsAt': 4102999999, 'status': 'allowed_warning'}}},
-     {'ucretli': False, 'uyari_bitis': 4102999999, 'uyari_modeller': (OPUS, SONNET)}),
+     {'ucretli': False, 'uyari': dict.fromkeys((OPUS, SONNET), 4102999999)}),
+    ({'unifiedWindows': {'five_hour': {'resetsAt': 4102444800, 'status': 'allowed_warning'},
+                         'seven_day_opus': {'resetsAt': 4102999999, 'status': 'allowed_warning'}}},
+     {'ucretli': False, 'uyari': {OPUS: 4102999999, SONNET: 4102444800}}),       # each model waits for its own window
 ])
 def test_tasima_hesap_isaretini_yanittan_once_bildirir(cli, degisen, beklenen):
     olay = {'type': 'rate_limit_event', 'rate_limit_info': {**_GERCEK_SINIR, **degisen}}
@@ -608,6 +640,26 @@ def test_tasima_zaman_asimi_sinirli(cli):
     with pytest.raises(subprocess.TimeoutExpired):
         cli.bc.calistir('x', model=OPUS, medyalar=[], gorseller=[], timeout=2)
     assert time.monotonic() - t < 15
+
+
+@pytest.mark.parametrize('tek', [True, False], ids=['tek_gonderim', 'tekrarli'])
+@pytest.mark.parametrize('sinir', ['ucretli', 'uyari'])
+def test_zaman_asiminda_yarim_ciktidaki_hesap_isareti_kaybolmaz(v4, cli, video, monkeypatch, sinir, tek):
+    """The run hangs after its account line: paid use still closes Claude, a warning still pauses it, no retry."""
+    import time
+    simdi = time.time()
+    _neon_dolu(v4.vd, simdi)
+    monkeypatch.setattr(cli.bc, 'icerik_hazirla', lambda *a: ([{'type': 'text', 'text': 'x'}], True))
+    ek = {'isUsingOverage': True} if sinir == 'ucretli' else {'status': 'allowed_warning'}
+    cli.ayarla(once=[{'type': 'rate_limit_event', 'rate_limit_info': {**_GERCEK_SINIR, 'resetsAt': int(simdi) + 9000, **ek}}], uyu=60)
+    with pytest.raises(bm.BuyukModelHatasi):
+        _cagir(v4.vd, None, medya=[video], timeout=2, tek_gonderim=tek, simdi=simdi)
+    assert (cli.d / 'kosu.txt').read_text() == 'x'
+    bekleme = bm.saglayici_soguma_bitisi('claude', OPUS, veri_dizin=v4.vd, simdi=simdi)[0]
+    if sinir == 'ucretli':
+        assert cli.bc.ucretli_kapali(v4.vd) and bekleme is None
+    else:
+        assert cli.bc.ucretli_kapali(v4.vd) is None and bekleme == int(simdi) + 9000
 
 
 def test_tasima_yalniz_ses_girdisini_gondermeden_reddeder(cli, tmp_path):

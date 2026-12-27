@@ -172,10 +172,12 @@ def test_claude_durumu_ozette_yalniz_yedek_acikken_gorunur(tmp_path, monkeypatch
     ayar["buyuk_model"]["claude_min_puan"] = None
     bc.ucretli_kapat(tmp_path, "test", simdi.timestamp())
     assert satir() == ("Komixi değerlendirmesi bekliyor, Claude da kullanılamıyor (bugün 12/40 istek; Neon'un bekleme sonu: "
-                       "27.12 23:00). Geçme puanı 6.5. Ücretli ek kullanım yüzünden kapalı; açmak: py tools/bm_claude.py ucretli-ac")
+                       "27.12 23:00). Geçme puanı 6.5. Claude ücretli ek kullanım yüzünden kapalı; açmak: py tools/bm_claude.py ucretli-ac")
     bm._gunluk_yaz(tmp_path, {"zaman_utc": bm._utc_iso(simdi.timestamp() - 30), "rol": "komixi_klip_incele",
                               "saglayici": "gemini", "ok": True})
     assert satir().startswith("Komixi'yi Neon değerlendiriyor (Claude bugün 12/40 istek). Geçme puanı 6.5. Claude ücretli")
+    (tmp_path / bc.UCRETLI_AD).write_text("{}", encoding="utf-8")
+    assert "Claude ücretli kullanım kaydı okunamadığı için kapalı; açmak: " in satir()
     ayar["buyuk_model"]["claude_yedek"] = False
     assert satir() is None
 

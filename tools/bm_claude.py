@@ -7,6 +7,7 @@ that no audio was available. The caller owns the budget reservations and the sou
 from __future__ import annotations
 
 import base64
+import contextlib
 import dataclasses
 import datetime
 import json
@@ -26,6 +27,7 @@ ILK_KOLTUK_ROLU = "komixi_klip_incele"
 IKINCI_KOLTUK_ROLU = "komixi_juri_ikinci_neon"  # the Neon bridge seat: never the same model as the first seat
 SAYAC_AD = "claude-gunluk.json"
 UCRETLI_AD = "claude-ucretli.json"
+KAYIT_OKUNAMADI = "kayıt okunamadı"
 VARSAYILAN_TAVAN = 40
 GIRIS_BEKLEME_SAAT = 1.0
 
@@ -153,15 +155,18 @@ def hak_geri(veri_dizin, simdi=None, rol: str = ILK_KOLTUK_ROLU) -> bool:
 
 def ucretli_kapali(veri_dizin) -> dict | None:
     """The closing record while Claude is shut because it ran on paid extra usage, else None. No reset time opens
-    it (only `ucretli_ac`), and a record that cannot be read counts as closed."""
+    it (only `ucretli_ac`), and any record that does not plainly say `kapali: false` counts as closed; one that does
+    not say `true` either carries `KAYIT_OKUNAMADI`: it is no evidence that anything was paid."""
     import bm_depo
     try:
         kayit, _ = bm_depo.oku_sikica(pathlib.Path(veri_dizin) / UCRETLI_AD)
     except bm_depo.DepoYok:
         return None
     except (bm_depo.DepoBozuk, OSError):
-        return {"surum": 1, "kapali": True, "zaman": None, "neden": "kayıt okunamadı"}
-    return None if kayit.get("kapali") is False else kayit
+        kayit = {}
+    if kayit.get("kapali") is False:
+        return None
+    return kayit if kayit.get("kapali") is True else {"surum": 1, "kapali": True, "zaman": None, "neden": KAYIT_OKUNAMADI}
 
 
 def ucretli_kapat(veri_dizin, neden: str, simdi=None) -> None:
@@ -172,7 +177,7 @@ def ucretli_kapat(veri_dizin, neden: str, simdi=None) -> None:
     yeni = {"surum": 1, "kapali": True, "zaman": bm._utc_iso(simdi), "neden": str(neden)[:200]}
 
     def kapat(mevcut):
-        return (None if isinstance(mevcut, dict) and mevcut.get("kapali") is not False else yeni), None
+        return (None if isinstance(mevcut, dict) and mevcut.get("kapali") is True else yeni), None
     try:
         bm_depo.kilitli_guncelle(yol, kapat)
     except (bm_depo.KilitAlinamadi, OSError):
@@ -416,7 +421,8 @@ def _hesap_isareti(sinirlar: list[dict]) -> dict | None:
 
     Measured on claude 2.1.353: `status` is allowed / allowed_warning / rejected, `isUsingOverage` says that paid
     extra usage pays, `unifiedWindows` holds the same status for each window. A refused call (status rejected) is
-    the error path's business; here a window past its warning threshold pauses the models it covers."""
+    the error path's business; here a window past its warning threshold pauses the models it covers, each until the
+    last of its own windows resets."""
     ucretli = any(s.get("isUsingOverage") is True or s.get("overageInUse") is True for s in sinirlar)
     uyarilar = []
     for s in sinirlar:
@@ -426,18 +432,18 @@ def _hesap_isareti(sinirlar: list[dict]) -> dict | None:
             uyarilar += [(ad, p.get("resetsAt")) for ad, p in s["unifiedWindows"].items()
                          if isinstance(p, dict) and p.get("status") in ("allowed_warning", "rejected")]
     if ucretli:
-        return {"ucretli": True, "uyari_bitis": None, "uyari_modeller": ()}
-    if not uyarilar:
-        return None
-    simdi = time.time()
-    bitisler = [float(b) for _, b in uyarilar if isinstance(b, (int, float)) and not isinstance(b, bool) and b > simdi]
-    kapsam = {m for ad, _ in uyarilar for m in {"seven_day_opus": (OPUS,), "seven_day_sonnet": (SONNET,)}.get(ad, MODELLER)}
-    return {"ucretli": False, "uyari_bitis": max(bitisler, default=simdi + 2 * 3600),
-            "uyari_modeller": tuple(m for m in MODELLER if m in kapsam)}
+        return {"ucretli": True, "uyari": {}}
+    simdi, uyari = time.time(), {}
+    for ad, b in uyarilar:
+        bitis = float(b) if isinstance(b, (int, float)) and not isinstance(b, bool) and b > simdi else simdi + 2 * 3600
+        for m in {"seven_day_opus": (OPUS,), "seven_day_sonnet": (SONNET,)}.get(ad, MODELLER):
+            uyari[m] = max(uyari.get(m, 0), bitis)
+    return {"ucretli": False, "uyari": uyari} if uyari else None
 
 
-def _yanit_coz(cikti: str, hata_ciktisi: str, model: str, sinyal=None) -> tuple[str, dict]:
-    import buyuk_model as bm
+def _olaylari_ayir(cikti: str, sinyal=None) -> tuple[list[dict], list[str], list[dict]]:
+    """(events, non-JSON lines, rate-limit blocks) of the CLI's output, whole or cut off. `sinyal` hears about paid
+    usage or a limit warning here, before anything else can fail: a bad or missing answer must not hide it."""
     olaylar, dis_satir = [], []
     for satir in cikti.splitlines():
         try:
@@ -448,11 +454,17 @@ def _yanit_coz(cikti: str, hata_ciktisi: str, model: str, sinyal=None) -> tuple[
             olaylar.append(olay)
         elif satir.strip():
             dis_satir.append(satir.strip())
-    sonuc = next((o for o in reversed(olaylar) if o.get("type") == "result"), None)
     sinirlar = [o["rate_limit_info"] for o in olaylar if isinstance(o.get("rate_limit_info"), dict)]
     isaret = _hesap_isareti(sinirlar)
     if isaret is not None and sinyal is not None:
-        sinyal(isaret)  # before anything below can fail: a bad answer must not hide paid usage
+        sinyal(isaret)
+    return olaylar, dis_satir, sinirlar
+
+
+def _yanit_coz(cikti: str, hata_ciktisi: str, model: str, sinyal=None) -> tuple[str, dict]:
+    import buyuk_model as bm
+    olaylar, dis_satir, sinirlar = _olaylari_ayir(cikti, sinyal)
+    sonuc = next((o for o in reversed(olaylar) if o.get("type") == "result"), None)
 
     def bitis(kosul):
         an = [s.get("resetsAt") for s in sinirlar if kosul(s)]
@@ -520,6 +532,8 @@ def calistir(prompt, *, model, medyalar, gorseller, timeout=240, dikis=None, sin
             surec.wait(timeout=timeout)
         except BaseException:
             _agaci_kapat(surec)
+            with contextlib.suppress(OSError):  # the account line comes first: a run that hung may still have been paid for
+                _olaylari_ayir((kok / "cikti").read_text(encoding="utf-8", errors="replace"), sinyal)
             raise
         try:
             metinler = [(kok / ad).read_text(encoding="utf-8", errors="replace") for ad in ("cikti", "hata")]
@@ -546,8 +560,9 @@ def ana(argv=None) -> int:
         print("Claude yeniden açıldı; ücretli kullanım yine görülürse kendini tekrar kapatır.")
         return 0
     kayit = ucretli_kapali(vd)
-    print(f"Claude kapalı: ücretli ek kullanım görüldü ({kayit.get('zaman') or 'zaman bilinmiyor'}, {kayit.get('neden')}). "
-          "Açmak için: py tools/bm_claude.py ucretli-ac" if kayit
+    neden = ("ücretli kullanım kaydı okunamadı" if kayit and kayit.get("neden") == KAYIT_OKUNAMADI else
+             f"ücretli ek kullanım görüldü ({kayit.get('zaman')}, {kayit.get('neden')})" if kayit else "")
+    print(f"Claude kapalı: {neden}. Açmak için: py tools/bm_claude.py ucretli-ac" if kayit
           else f"Claude açık; bugün {bugun(vd)}/{gunluk_tavan(bm.buyuk_model_ayari())} istek.")
     return 0
 

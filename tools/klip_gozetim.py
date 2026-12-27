@@ -174,8 +174,10 @@ def nobet_bildir(*, calisma, cikti, simdi=None):
             ne_zaman = f" (Neon'un bekleme sonu: {_saat(bitis)})" if bitis else ""
             satirlar = []
             if ucretli and yeni["ucretli"] != eski.get("ucretli"):
-                satirlar.append("Claude ücretli ek kullanıma geçti, kapattım. Sen açana kadar kapalı kalır "
-                                "(açmak: py tools/bm_claude.py ucretli-ac).")
+                satirlar.append(("Claude'un ücretli kullanım kaydı okunamadı; güvenli olsun diye Claude'u kapalı sayıyorum. "
+                                 "Ücret çıktığı anlamına gelmez. " if ucretli.get("neden") == bm_claude.KAYIT_OKUNAMADI
+                                 else "Claude ücretli ek kullanıma geçti, kapattım. ")
+                                + "Sen açana kadar kapalı kalır (açmak: py tools/bm_claude.py ucretli-ac).")
             if kim != onceki:
                 satirlar.append({"neon": "klipleri yeniden Neon değerlendiriyor.",
                                  "claude": f"Neon'un hakkı doldu, klipleri Claude değerlendiriyor{ne_zaman}.",

@@ -2168,7 +2168,7 @@ def cagir(
             gonderim.geri(bekletilen.pop(), iade=True)
 
     def _claude_sogut(modeller, metin: str, bitis: float | None, *, giris: bool = False, pano: bool = False) -> float:
-        """Cool down every model the limit covers. `pano`: a real limit the service answered with, which every other
+        """Cool down every model given (none: all). `pano`: a real limit the service answered with, which every other
         tool on this subscription hits too; our own pauses (login, warning) stay in the local file."""
         bc = _bm_claude()
         return max(_gercek_kota_kaydet_epoch("claude", m, metin, veri_dizin=vd, simdi=simdi, pano_yaz=pano, bitis=bitis,
@@ -2177,11 +2177,11 @@ def cagir(
 
     def _claude_isareti(isaret: dict[str, Any]) -> None:
         """Paid extra usage closes Claude until the owner reopens it (Cio approves every spend); a usage-limit
-        warning pauses it until that window resets, before the allowance runs into paid usage."""
+        warning pauses each model until its own window resets, before the allowance runs into paid usage."""
         if isaret["ucretli"]:
             _bm_claude().ucretli_kapat(vd, f"{rol}: yanıt ücretli ek kullanımdan geldi", simdi)
-        else:
-            _claude_sogut(isaret["uyari_modeller"], "Claude kullanım uyarısı: sınıra yaklaşıldı", isaret["uyari_bitis"])
+        for m, bitis in isaret["uyari"].items():
+            _claude_sogut((m,), "Claude kullanım uyarısı: sınıra yaklaşıldı", bitis)
 
     def _odeme_reddi_iade(mk: str) -> bool:
         """Refund the unit of a billing-refused attempt; True only with a proven ledger refund."""
@@ -2418,9 +2418,14 @@ def cagir(
                 if saglayici == "gemini" and _on_odeme_tukendi(e.cli_metni):
                     api_on_odeme = True
                 hepsi_butce = False
-                if saglayici == "claude":
+                if saglayici == "claude" and e.yerel:
+                    ep = e.bitis  # closed or paused by this call's own first attempt, which recorded it already
+                    if ep is None:  # paid usage: no pause of its own, or reopening would leave Claude waiting
+                        durumlar[f"{saglayici}/{model}"] = {"durum": "ucretli_kapali", "neden": _temiz_metin(hata_str, 200)}
+                        continue
+                elif saglayici == "claude":
                     giris = isinstance(e, _GirisGecersiz)
-                    ep = _claude_sogut(e.modeller, e.cli_metni, e.bitis, giris=giris, pano=not giris and not e.yerel)
+                    ep = _claude_sogut(e.modeller, e.cli_metni, e.bitis, giris=giris, pano=not giris)
                 else:
                     ep = _gercek_kota_kaydet_epoch(saglayici, model, e.cli_metni, veri_dizin=vd, simdi=simdi)
                 s_str = _ist_sonra_str(0, ep)  # IST for the caller; the board got host-local time (F2)
