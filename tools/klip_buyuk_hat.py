@@ -363,27 +363,22 @@ def _bos_koltuk_yaz(k: _Kos, astra, neon) -> None:
     neden = _bos_koltuk_nedeni(astra, neon)
     if neden is None:
         return
-    bitis = bm._tarih_epoch(neon.en_erken_sifirlama) if neon.en_erken_sifirlama else None
+    # One unknown return time makes the earlier one unknown. The strings are rounded up to the minute; without that
+    # minute a guessed wait (2 h, or 6 h after HTTP 402) can never pass for a return more than 6 hours away.
+    donus = [bm._tarih_epoch(d.get("sifirlama")) for hata in (astra, neon) for d in hata.saglayicilar.values()]
     kayit = {"medya_sha256": k.A.sha256, "ilk_oy": ko._ozet(_neon_koltugu(k.depo["inceleme"])[0]), "neden": neden,
-             "bitis_epoch": bitis or _canli_saat(k.ort)() + bs.VARSAYILAN_BEKLE_SN}
+             "donus_epoch": min(donus) - 60 if all(donus) else None}
     with contextlib.suppress(OSError, bm_depo.KilitAlinamadi, bm_depo.DepoBozuk):
         _depo_yaz(k.ort, k.o["id"], "tek_oy", kayit)
         k.depo["tek_oy"] = kayit
 
 
 def _tek_oy(k: _Kos, neon: dict) -> dict | None:
-    """The empty second seat of a single-vote approval, or None (the clip waits). Good until one of the two providers is
-    due back; a clip approved before that keeps its approval."""
+    """The empty second seat for this file and this first vote, or None. Whether it may stand is `kj.tek_oy_gecerli`."""
     kanit = k.depo.get("tek_oy")
     if not (isinstance(kanit, dict) and kanit.get("medya_sha256") == k.A.sha256 and kanit.get("ilk_oy") == ko._ozet(neon)):
         return None
-    bos = {"bos": True, "neden": kanit.get("neden")}
-    if not kj.tek_oy_gecerli(neon, bos, k.ort.b_ayar):
-        return None
-    kayit = k.kayit or {}
-    onayli = isinstance(kayit.get("onay"), dict) and (
-        ko._s(ko._s(kayit.get("kalite")).get("juri")).get("koltuklar") == {"neon": neon, "astra": bos})
-    return bos if onayli or (_sayi(kanit.get("bitis_epoch")) and _canli_saat(k.ort)() < kanit["bitis_epoch"]) else None
+    return {"bos": True, "neden": kanit.get("neden"), "donus_epoch": kanit.get("donus_epoch")}
 
 
 def _astra(k: _Kos, g) -> bs.Sonuc:
@@ -565,7 +560,11 @@ def _hat_a(o, a, jp, esik, ort: Ortam, kuru: bool, kayit=None) -> bs.Sonuc:
         asamalar.append(kk.asama_kaydi("juri_astra", a, k.girdi("juri_astra", [a.sha256]), bos, None, simdi=ort.simdi,
                                        bos_koltuk=True))
         juri.update(koltuklar={"neon": neon, "astra": bos}, puan=neon["puan"], onay=True, neden="tek_oy_claude")
-        return bs.Sonuc.tamam(_kalite(k, asamalar, gor, juri, juri["neden"], juri["puan"]))
+        kalite = _kalite(k, asamalar, gor, juri, juri["neden"], juri["puan"])
+        # judged at the moment of approval: a valid approval stands, anything else is judged now
+        if _onay_gecerli(k.kayit or {}, kalite, ort) or kj.tek_oy_gecerli(neon, bos, ort.b_ayar, _canli_saat(ort)()):
+            return bs.Sonuc.tamam(kalite)
+        return s
     astra = s.deger["sonuc"]
     kopru = astra.get("kopru") is True
     a_oy = _oy(k, astra)
@@ -963,6 +962,8 @@ def onay_kaydi(o, yeni, ozet, *, elle, ort: Ortam | None = None, manifest=None) 
     if ret is not None:
         return ret
     disk = km.oku(ort.manifest_yol)["ogeler"].get(o["id"])
+    # read before the class: a single vote that is still allowed then was allowed at the moment sealed here
+    zaman = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(_canli_saat(ort)()))
     u, medya = _sinifla(o, disk, ort, manifest, elle=bool(elle))
     if u.sinif != "ONAY_GEREK":
         return bs.Sonuc.gecici(f"sinif:{u.sinif}")
@@ -972,7 +973,6 @@ def onay_kaydi(o, yeni, ozet, *, elle, ort: Ortam | None = None, manifest=None) 
     canli = lambda: ba.canli_esit(s.deger, o["mp4"]).deger is True  # noqa: E731  B04: Sonuc[False] onay değildir
     if s.durum is not bs.Durum.TAMAM or s.deger.sha256 != medya or not canli():
         return bs.Sonuc.gecici("medya_degisti")
-    import klip_sosyal as ks
     karar = lambda e: [(e or {}).get(a) for a in ("onay", "otomatik_red", "youtube")] + [_nesil_son(e or {})]  # noqa: E731
 
     def fn(e):
@@ -999,7 +999,7 @@ def onay_kaydi(o, yeni, ozet, *, elle, ort: Ortam | None = None, manifest=None) 
         k["kalite"] = {**{a: v for a, v in u.kalite.items() if a != "baglanti"}, "onay_ozeti": ozet}
         if u.kalite.get("baglanti"):
             k["baglanti"] = dict(u.kalite["baglanti"])          # kenar R → F: okuyucunun inceleme bağı (§3.2/4)
-        k["onay"] = {"zaman": ks.simdi_iso(), "ozet": ozet, "video_sha256": medya, "medya_sha256": medya,
+        k["onay"] = {"zaman": zaman, "ozet": ozet, "video_sha256": medya, "medya_sha256": medya,
                      "nesil": nesil, "gizli": True}       # büyük modda her gönderim gizlidir (§3.2)
         if not elle:
             k["onay"]["otomatik"] = k["otomatik"] = True

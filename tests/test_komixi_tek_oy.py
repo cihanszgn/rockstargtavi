@@ -39,7 +39,11 @@ from panel import settings_tr as st  # noqa: E402
 
 T0, OPUS, SONNET, NEON, ASTRA, YOK = h.T0, cy.OPUS, cy.SONNET, cy.NEON, cy.ASTRA, ce.YOK
 SAAT = 3600
+SINIR = 6 * SAAT                      # daha erken dönecek hakem beklenir
+DONUS = 8 * SAAT                      # Astra'nın bu dosyadaki olağan dönüşü; Neon'unki 12 saat
 KAPALI_DEGERLER = (YOK, None, False, "true", 1, [True])
+BOZUK_SAAT = (None, True, "", str(T0 + DONUS), [T0 + DONUS], float("nan"), float("inf"), -1, 0, T0, T0 + 300, T0 + SINIR,
+              (T0 + DONUS) * 1000, 10 ** 400)
 
 
 def _ayar(tek=True, puan=5.5, genel=7.0):
@@ -47,6 +51,10 @@ def _ayar(tek=True, puan=5.5, genel=7.0):
     if tek is not YOK:
         a["buyuk_model"]["claude_tek_oy"] = tek
     return a
+
+
+def _iso(epoch):
+    return datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 class _TekOy(ce._Esik, h._Uretim):
@@ -63,13 +71,18 @@ class _TekOy(ce._Esik, h._Uretim):
     def sinif(self, kayit=None, t=T0):
         return kbh.uygunluk(self.o, kayit or {}, ort=self.ort(t)).sinif
 
-    def ikisi_dolu(self, astra=2 * SAAT, simdi=T0):
-        """Neon T0 + 6 saate, Astra T0 + `astra` saniyeye kadar kotada."""
+    def neon_dolu(self, simdi=T0):
+        for s, metin in (("gemini", "HTTP 402: Your prepayment credits are depleted"), ("antigravity", "HTTP 429 quota")):
+            bm._gercek_kota_kaydet_epoch(s, bm.NEON_MODEL, metin, veri_dizin=self.vd, simdi=simdi, pano_yaz=False,
+                                         bitis=T0 + 12 * SAAT)
+
+    def ikisi_dolu(self, astra=DONUS, simdi=T0):
+        """Neon T0 + 12 saate, Astra T0 + `astra` saniyeye kadar kotada."""
         self.neon_dolu(simdi)
         self.soguma("codex", T0 + astra, simdi)
 
-    def tek_oy(self, ilk=6, t=T0):
-        self.ikisi_dolu()
+    def tek_oy(self, ilk=6, t=T0, astra=DONUS):
+        self.ikisi_dolu(astra)
         self.puan(ilk)
         return self.hat(t)
 
@@ -82,7 +95,7 @@ class _TekOy(ce._Esik, h._Uretim):
         """Otomatik yolun yükleyip mühürlediği kayıt."""
         oge = self.yayin_kaydi(copy.deepcopy(self.kararli() if kalite is None else kalite))
         oge["buyuk"] = {"oto_son_epoch": T0 + SAAT}
-        oge["onay"]["otomatik"] = True
+        oge["onay"].update(otomatik=True, zaman=_iso(T0))
         return fx.onay_muhurle(oge)
 
     def dogrula(self, oge, ayar=None):
@@ -99,7 +112,7 @@ class Karar(_TekOy):
         self.assertEqual(self.modeller, [("claude", OPUS)])
         self.assertEqual((k["juri"]["neden"], k["juri"]["onay"], k["puan"]), ("tek_oy_claude", True, 6))
         bos = k["juri"]["koltuklar"]["astra"]
-        self.assertEqual((set(bos), bos["bos"], set(bos["neden"])), ({"bos", "neden"}, True, {"astra", "neon"}))
+        self.assertEqual((set(bos), bos["bos"], set(bos["neden"])), ({"bos", "neden", "donus_epoch"}, True, {"astra", "neon"}))
         self.assertEqual({d for n in bos["neden"].values() for d in n.values()}, {"kota_soguma"})
         self.assertIn("codex", " ".join(bos["neden"]["astra"]))
         self.assertIn("gemini", " ".join(bos["neden"]["neon"]))
@@ -164,8 +177,8 @@ class IkinciOyVarsa(_TekOy):
                 self.puan(9, 6.9)
                 self.neon_dolu()
                 if ad == "neon":
-                    self.soguma("codex", T0 + 2 * SAAT)
-                    self.ilk_cagridan_sonra(lambda: (self.neon_acil(), self.soguma("codex", T0 + 2 * SAAT)))
+                    self.soguma("codex", T0 + DONUS)
+                    self.ilk_cagridan_sonra(lambda: (self.neon_acil(), self.soguma("codex", T0 + DONUS)))
                 s = self.hat()
                 self.assertIs(s.durum, bs.Durum.KALICI, s.neden)
                 self.assertEqual([m for _, m in self.modeller], [OPUS, ASTRA if ad == "astra" else NEON])
@@ -174,7 +187,7 @@ class IkinciOyVarsa(_TekOy):
         self.tek = False
         self.bekler(self.tek_oy(6))
         self.yanit["astra"] = {**h.IKINCI, "puan": 4}
-        t = T0 + 2 * SAAT + 120
+        t = T0 + DONUS + 120
         self.assertIs(self.hat(t).durum, bs.Durum.KALICI)
         self.tek = True
         self.assertIs(self.hat(t).durum, bs.Durum.KALICI)
@@ -182,8 +195,8 @@ class IkinciOyVarsa(_TekOy):
 
     def test_onaylanmadan_donen_hakeme_sorulur(self):
         self.kararli()
-        t = T0 + 2 * SAAT + 120
-        self.assertEqual((self.sinif(t=t - 240), self.sinif(t=t)), ("ONAY_GEREK", "DEGERLENDIR"))
+        t = T0 + DONUS + 120
+        self.assertEqual((self.sinif(t=t - 240), self.sinif(t=t)), ("BEKLIYOR_KOTA", "DEGERLENDIR"))
         self.yanit["astra"] = {**h.IKINCI, "puan": 8}
         s = self.hat(t)
         self.assertEqual((s.durum, self.modeller[1:]), (bs.Durum.TAMAM, [("codex", ASTRA)]))
@@ -192,7 +205,7 @@ class IkinciOyVarsa(_TekOy):
     def test_onaylanmis_klip_hakem_donunce_dusmez(self):
         self.kararli()
         self.assertIs(self.onayla(elle=False).durum, bs.Durum.TAMAM)
-        self.assertEqual(self.dsinif(T0 + 3 * SAAT), "HAZIR")
+        self.assertEqual(self.dsinif(T0 + DONUS + SAAT), "HAZIR")
 
 
 class SayilmayanNedenler(_TekOy):
@@ -217,7 +230,7 @@ class SayilmayanNedenler(_TekOy):
                 self.ikisi_dolu()
                 self.puan(6)
                 self.yanit["kopru"] = hata
-                self.ilk_cagridan_sonra(lambda: (self.neon_acil(), self.soguma("codex", T0 + 2 * SAAT)))
+                self.ilk_cagridan_sonra(lambda: (self.neon_acil(), self.soguma("codex", T0 + DONUS)))
                 self.bekler(self.hat())
 
     def test_kolaj_dosyasi_yoksa(self):
@@ -230,7 +243,7 @@ class SayilmayanNedenler(_TekOy):
         self.tek = False
         self.bekler(self.tek_oy())
         self.yanit["astra"] = bm.BuyukModelHatasi("HTTP 500")
-        t = T0 + 2 * SAAT + 120
+        t = T0 + DONUS + 120
         self.bekler(self.hat(t), t)
         self.assertIsNone(kbh._depo_oku(self.ort(t), "klip-1").get("tek_oy"))        # kanıt hep son denemenindir
         self.tek = True
@@ -283,8 +296,7 @@ class AyarSonradanDegisince(_TekOy):
     def test_kanit_yalniz_o_dosya_ve_o_ilk_oy_icindir(self):
         self.kararli()
         kanit = kbh._depo_oku(self.ort(), "klip-1")["tek_oy"]
-        for alan, v in (("medya_sha256", "a" * 64), ("ilk_oy", "b" * 64), ("bitis_epoch", None), ("bitis_epoch", T0),
-                        ("neden", {**kanit["neden"], "astra": {"codex/m": "hata"}})):
+        for alan, v in (("medya_sha256", "a" * 64), ("ilk_oy", "b" * 64), ("neden", {**kanit["neden"], "astra": {"codex/m": "hata"}})):
             with self.subTest(alan=alan, v=v):
                 kbh._depo_yaz(self.ort(), "klip-1", "tek_oy", {**kanit, alan: v})
                 self.bekler(self.hat(kuru=True))
@@ -305,7 +317,7 @@ class YalnizOtomatikGizli(_TekOy):
     def test_baska_karara_verilmis_onay_suresi_dolan_kaniti_tasimaz(self):
         self.kararli()
         self.assertIs(self.onayla(elle=False).durum, bs.Durum.TAMAM)
-        t = T0 + 3 * SAAT
+        t = T0 + DONUS + SAAT
         self.assertEqual(self.dsinif(t), "HAZIR")
         for ad in ("neon", "astra"):
             e = copy.deepcopy(self.disk())
@@ -333,6 +345,135 @@ class YalnizOtomatikGizli(_TekOy):
                     if v is not YOK:
                         o["onay"][alan] = v
                     self.assertEqual(self.dogrula(fx.onay_muhurle(o)), "tek_oy")
+
+
+class DonusSaati(_TekOy):
+    """Tek oy, erken dönecek hakem onay anından sonraki 6 saat içinde beklenmiyorsa yeter; yakınsa ya da belli değilse
+    klip kotada bekler."""
+
+    def bekler(self, s, t=T0):
+        super().bekler(s, t)
+        self.assertIn(s.neden, ("saglayici_engelli", "sirada"))                      # "sirada": iş yapmayan (kuru) bakış
+        self.assertEqual(self.sinif(t=t), "BEKLIYOR_KOTA")
+
+    def _hatalarla(self, astra, neon):
+        """İki koltuk çağrısının verdiği satırlar; ilk koltuk her zamanki gibi Claude'dan."""
+        self.neon_dolu()
+        self.puan(6)
+        asil = kbh._Kos.cagir
+
+        def cagir(k, rol, *a, **kw):
+            if not rol.startswith("komixi_juri_ikinci"):
+                return asil(k, rol, *a, **kw)
+            satirlar = neon if rol.endswith("neon") else astra
+            raise bm.BuyukModelEngelli("x", en_erken_sifirlama=bm._ist_sonra_str(DONUS, T0), saglayicilar=satirlar)
+        with mock.patch.object(kbh._Kos, "cagir", cagir):
+            return self.hat()
+
+    def test_yakin_donus_beklenir_uzak_donus_beklenmez(self):
+        for ad in ("codex", "gemini"):
+            for sn, onay in ((5 * 60, False), (SINIR - 120, False), (SINIR, False), (SINIR + 120, True)):
+                with self.subTest(ad=ad, sn=sn):
+                    self.setUp()
+                    self.ikisi_dolu()
+                    self.soguma(ad, T0 + sn)
+                    self.puan(6)
+                    s = self.hat()
+                    if onay:
+                        self.assertIs(s.durum, bs.Durum.TAMAM, s.neden)
+                        self.assertEqual(self.sinif(), "ONAY_GEREK")
+                    else:
+                        self.bekler(s)
+                    self.assertEqual(self.modeller, [("claude", OPUS)])
+
+    def test_kendi_gunluk_hakkimiz_sifirlanana_kadar_sayilir(self):
+        self.assertEqual(bm._tarih_epoch(bm._ist_yarin_gece_yarisi_str(T0)), T0 + 12 * SAAT)
+        for t, onay in ((T0 + 5 * SAAT, True), (T0 + 7 * SAAT, False)):
+            with self.subTest(onay=onay):
+                self.setUp()
+                self.ayar = cy.ACIK                                                  # Astra'nın günlük hakkı 0
+                for s in ("gemini", "antigravity"):
+                    self.soguma(s, T0 + 48 * SAAT)
+                self.puan(6)
+                s = self.hat(t)
+                if onay:
+                    self.assertIs(s.durum, bs.Durum.TAMAM, s.neden)
+                else:
+                    self.bekler(s, t)
+
+    def test_bekleyen_klibe_vakti_gelince_yeniden_bakilir(self):
+        for cevap in (True, False):
+            with self.subTest(cevap=cevap):
+                self.setUp()
+                self.bekler(self.tek_oy(astra=5 * 60))
+                t = T0 + 7 * 60
+                self.assertEqual(self.sinif(t=t), "DEGERLENDIR")
+                if cevap:
+                    self.yanit["astra"] = {**h.IKINCI, "puan": 8}
+                else:
+                    self.soguma("codex", t + DONUS, t)
+                s = self.hat(t)
+                self.assertIs(s.durum, bs.Durum.TAMAM, s.neden)
+                self.assertEqual(s.deger["juri"]["neden"], "kanitli_juri" if cevap else "tek_oy_claude")
+
+    def test_donus_saati_bilinmiyorsa_beklenir(self):
+        uzak = {"durum": "kota_soguma", "sifirlama": bm._ist_sonra_str(DONUS, T0)}
+        tam = {"a/m": uzak, "b/m": uzak}
+        self.assertIs(self._hatalarla(tam, tam).durum, bs.Durum.TAMAM)
+        for v in (YOK, None, "", "bilinmiyor"):
+            eksik = {**tam, "b/m": {**uzak, "sifirlama": v}}
+            if v is YOK:
+                del eksik["b/m"]["sifirlama"]
+            for satirlar in ((eksik, tam), (tam, eksik)):
+                with self.subTest(v=repr(v), astra=satirlar[0] is eksik):
+                    self.setUp()
+                    self.bekler(self._hatalarla(*satirlar))
+
+    def test_saati_yazmayan_kota_hatasinin_varsayilan_suresi_donus_saati_sayilmaz(self):
+        """Hata metninde saat yoksa bekleme varsayımdır: 2 saat, krediyse (402) tam 6 saat."""
+        t = T0 + 30                                                                  # yazılan saat dakikaya yukarı yuvarlanır
+        for metin in ("HTTP 429 quota", "HTTP 402: Your prepayment credits are depleted"):
+            with self.subTest(metin):
+                self.setUp()
+                self.ikisi_dolu()
+                bm._gercek_kota_kaydet_epoch("gemini", NEON, metin, veri_dizin=self.vd, simdi=t, pano_yaz=False)
+                self.puan(6)
+                self.bekler(self.hat(t), t)
+
+    def test_kural_onay_aninda_aranir(self):
+        self.kararli()
+        for t, onay in ((T0 + 2 * SAAT, False), (T0 + SAAT, True)):                  # Astra T0 + 8 saatte
+            s = self.onayla(elle=False, t=t)
+            self.assertEqual((s.durum, s.neden), (bs.Durum.TAMAM, "") if onay else (bs.Durum.GECICI, "sinif:BEKLIYOR_KOTA"))
+        self.assertEqual(self.disk()["onay"]["zaman"], _iso(T0 + SAAT))
+        self.assertIs(self.yukle(T0 + 3 * SAAT).durum, bs.Durum.TAMAM)               # onaylı klip artık beklemez
+        self.assertEqual(ko._degerlendir(self.disk(), _ayar(), T0 + DONUS + SAAT), "")
+
+    def test_ayar_gec_acilirsa_kalan_sureye_bakilir(self):
+        self.tek = False
+        self.bekler(self.tek_oy())
+        self.tek = True
+        self.assertEqual((self.sinif(t=T0 + SAAT), self.sinif(t=T0 + 2 * SAAT)), ("ONAY_GEREK", "BEKLIYOR_KOTA"))
+
+    def test_bozulan_onay_yerine_yenisi_eski_saate_gore_verilmez(self):
+        self.kararli()
+        self.assertIs(self.onayla(elle=False).durum, bs.Durum.TAMAM)
+        e = self.disk()
+        e["metin"]["baslik"] += " x"
+        self.yaz(e)
+        self.assertEqual((self.dsinif(T0 + SAAT), self.dsinif(T0 + 3 * SAAT)), ("ONAY_GEREK", "BEKLIYOR_KOTA"))
+        self.assertEqual(self.onayla(elle=False, t=T0 + 3 * SAAT).neden, "sinif:BEKLIYOR_KOTA")
+
+    def test_sakli_kanitta_bozuk_saat(self):
+        self.kararli()
+        kanit = kbh._depo_oku(self.ort(), "klip-1")["tek_oy"]
+        self.assertEqual(kanit["donus_epoch"], T0 + DONUS - 60)
+        for v in (YOK, *BOZUK_SAAT):
+            if isinstance(v, float):
+                continue                                                             # depo sonlu olmayan sayıyı yazmaz
+            with self.subTest(repr(v)[:20]):
+                kbh._depo_yaz(self.ort(), "klip-1", "tek_oy", {a: d for a, d in {**kanit, "donus_epoch": v}.items() if d is not YOK})
+                self.bekler(self.hat(kuru=True))
 
 
 class HamdanGelen(_TekOy):
@@ -370,7 +511,7 @@ class Gonderim(ty.Y1Yayin):
         u.setUp()
         self.addCleanup(u.doCleanups)
         for s in ("gemini", "antigravity", "codex"):
-            u.soguma(s, fx.SIMDI + 2 * SAAT, fx.SIMDI)
+            u.soguma(s, fx.SIMDI + DONUS, fx.SIMDI)
         u.puan(6)
         s = u.hat(fx.SIMDI)
         self.assertIs(s.durum, bs.Durum.TAMAM, s.neden)
@@ -436,6 +577,32 @@ class SahteKayit(_TekOy):
             with self.subTest(bos=bos):
                 self.assertEqual(self._koltuk("astra", bos=bos), "tek_oy")
         self.assertNotEqual(self._koltuk("astra", bos=YOK), "")
+
+    def test_donus_saati_uydurulamaz(self):
+        for v in (YOK, *BOZUK_SAAT):
+            with self.subTest(repr(v)[:20]):
+                self.assertEqual(self._koltuk("astra", donus_epoch=v), "tek_oy")
+        self.assertEqual(self._koltuk("astra", donus_epoch=T0 + SINIR + 1), "")
+        self.assertEqual(self._koltuk("astra", bitis_epoch=T0 + DONUS), "tek_oy")
+
+        def uzat(o):
+            o["kalite"]["juri"]["koltuklar"]["astra"]["donus_epoch"] += SAAT
+        self.assertEqual(self._dene(uzat, muhurle=False), "asama_anahtari")
+
+    def test_onay_ani_uydurulamaz(self):
+        def an(v, muhurle=True):
+            return self._dene(lambda o: o["onay"].update(zaman=v), muhurle)
+        self.assertEqual((an(_iso(T0 + SAAT)), an(_iso(T0 + 2 * SAAT))), ("", "tek_oy"))
+        for v in ("x", "2026-12-19", "2026-12-19T09:00:00", "2026-12-19T09:00:00+03:00", T0, True, ["2026-12-19T09:00:00Z"]):
+            with self.subTest(repr(v)):
+                self.assertEqual(an(v), "tek_oy")
+        self.assertEqual(an(_iso(T0 - SAAT), muhurle=False), "muhur")                # tek oylu kayıtta onay anı mühürlüdür
+
+    def test_iki_oylu_kaydin_muhru_degismedi(self):
+        _TekOy.setUp(self)
+        self.neon_dolu()
+        self.oge = self.oto_kayit(self.claude(6, 7).deger)
+        self.assertEqual(self._dene(lambda o: o["onay"].update(zaman=_iso(T0 - SAAT)), muhurle=False), "")
 
     def test_cevap_vermis_hakem_bos_gosterilemez(self):
         for ek in ({"puan": 2}, {"onay": False}, {"model": ASTRA}, {"tamam": True}, {"teslim": {"sha256": "a" * 64}}, {"hata": "x"}):
@@ -519,9 +686,12 @@ class Bildirimler(_TekOy):
         ayar = json.loads((KOK / "sosyal" / "ayarlar.json").read_text(encoding="utf-8"))
         self.assertIs(ayar["buyuk_model"]["claude_tek_oy"], False)
         self.assertIn("claude_tek_oy", ayar["_buyuk_model_notu"])
+        self.assertIn("6 saat", ayar["_buyuk_model_notu"])
+        self.assertEqual(kj.TEK_OY_EN_AZ_SN, SINIR)
+        self.assertFalse([a for a in ayar["buyuk_model"] if "saat" in a])            # sabit koddadır, ayar değildir
         grup, metin = st.ACIKLAMA["buyuk_model.claude_tek_oy"]
         self.assertEqual(grup, "Yapay zekâ kullanımı")
-        for parca in ("gizli", "Claude'un geçme puanı"):
+        for parca in ("gizli", "Claude'un geçme puanı", "6 saat"):
             self.assertIn(parca, metin)
         self.assertIn("buyuk_model.claude_tek_oy", st.BASLIK)
         self.assertIn("tek oyuyla gizli", kot.koltuk_metni("claude", _ayar()))

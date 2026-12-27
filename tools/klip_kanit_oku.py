@@ -5,6 +5,7 @@ Yayın kararı yalnız manifest kaydının O ANKİ alanlarından ve çağıranı
 """
 from __future__ import annotations
 
+import datetime
 import hashlib
 import json
 import math
@@ -115,14 +116,24 @@ def _metin_ozeti(metin) -> str:
 
 
 def onay_muhru(oge) -> str:
-    """Kaydın O ANKİ alanlarından mühür: onaydan sonra değişen her mühürlü alan mührü bozar."""
+    """Kaydın O ANKİ alanlarından mühür: onaydan sonra değişen her mühürlü alan mührü bozar. Onay anı yalnız tek oylu
+    kayıtta mühürlüdür (kuralı ona bakar); öteki kayıtların mührü eskisiyle aynıdır."""
     oge = _s(oge)
     onay, p = _s(oge.get("onay")), _s(oge.get("platformlar"))
     return _ozet({"nesil": onay.get("nesil"), "medya_sha256": onay.get("medya_sha256"),
                   "karar_imza": _s(oge.get("kalite")).get("karar_imza"), "metin_ozeti": _metin_ozeti(oge.get("metin")),
                   "hesap": oge.get("hesap"), "platformlar": {k: p.get(k) is not False for k in ("instagram", "youtube")},
                   "otomatik": onay.get("otomatik") is True, "gizli": onay.get("gizli") is True,
-                  "oto_son_epoch": _s(oge.get("buyuk")).get("oto_son_epoch"), "ozet": onay.get("ozet")})
+                  "oto_son_epoch": _s(oge.get("buyuk")).get("oto_son_epoch"), "ozet": onay.get("ozet"),
+                  **({"onay_zamani": onay.get("zaman")} if tek_oylu(oge) else {})})
+
+
+def _an(zaman) -> float | None:
+    """Hattın yazdığı UTC saatin (`2026-12-27T10:00:00Z`) epoch'u; başka biçim None."""
+    try:
+        return datetime.datetime.strptime(zaman, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc).timestamp()
+    except (TypeError, ValueError):
+        return None
 
 
 def _nesil(v) -> bool:
@@ -195,9 +206,10 @@ def _degerlendir(oge, ayar, simdi) -> str:
     tutamac = asama["inceleme"].get("medya_sha256")
     koltuklar = _s(juri.get("koltuklar"))
     teslimler = {ad: _s(_s(koltuklar.get(ad)).get("teslim")) for ad in KOLTUKLAR}
-    # boş ikinci koltuk: yalnız ayar açıkken, yalnız Opus'un oyuyla ve yalnız otomatik gizli onayda
+    # boş ikinci koltuk: yalnız ayar açıkken, yalnız Opus'un oyuyla, yalnız otomatik gizli onayda ve onay anında
+    # erken dönecek hakem 6 saat içinde beklenmiyorken
     tek_oy = "bos" in _s(koltuklar.get("astra"))
-    if tek_oy and not (kj.tek_oy_gecerli(koltuklar.get("neon"), koltuklar["astra"], ayar)
+    if tek_oy and not (kj.tek_oy_gecerli(koltuklar.get("neon"), koltuklar["astra"], ayar, _an(onay["zaman"]))
                        and onay.get("otomatik") is True and onay.get("gizli") is True):
         return "tek_oy"
     kokler = {d, tutamac}
