@@ -8,6 +8,7 @@ import datetime
 import io
 import json
 import pathlib
+import subprocess
 import sys
 import tempfile
 import threading
@@ -159,7 +160,7 @@ class TurKimligi(unittest.TestCase):
     """`gh workflow run` gives no run id here, so it is looked up; every caller must find its own run."""
 
     def setUp(self):
-        self.turlar, self.kilit, self.liste_bozuk, self.gecikme = [], threading.Lock(), 0, 0
+        self.turlar, self.kilit, self.liste_bozuk, self.gecikme, self.liste_asili = [], threading.Lock(), 0, 0, 0
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         for ad, yeni in {"_gh": self.gh, "_uyu": lambda sn: time.sleep(.05), "KOK": pathlib.Path(self.tmp.name)}.items():
@@ -167,13 +168,17 @@ class TurKimligi(unittest.TestCase):
             y.start()
             self.addCleanup(y.stop)
 
-    def gh(self, *arg, **_):
+    def gh(self, *arg, **kw):
         with self.kilit:
             if arg[:2] == ("workflow", "run"):
                 self.turlar.insert(0, {"databaseId": 100 + len(self.turlar), "createdAt":
                                        datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                                        "acan": threading.get_ident(), "gizli_kalan": self.gecikme})
                 return mock.Mock(returncode=0, stdout="")
+            if self.liste_asili:
+                self.liste_asili -= 1
+                self.sureler.append(kw.get("zaman_asimi", ky.GITHUB_ISLEM_ZAMAN_ASIMI))
+                raise subprocess.TimeoutExpired("gh", 1)
             if self.liste_bozuk:
                 self.liste_bozuk -= 1
                 return mock.Mock(returncode=1, stdout="")
@@ -188,6 +193,14 @@ class TurKimligi(unittest.TestCase):
         self.assertEqual(ky.paylasim_turu_baslat(), 101)
         self.gecikme, self.liste_bozuk = 0, 1                                                   # unknown list: time rule as before
         self.assertEqual(ky.paylasim_turu_baslat(), 102)
+
+    def test_liste_asili_kalirsa_tur_yine_baslar(self):
+        self.sureler, self.liste_asili = [], 2                                                  # before the dispatch and once after
+        self.assertEqual(ky.paylasim_turu_baslat(), 100)
+        self.liste_asili = 99
+        self.assertIsNone(ky.paylasim_turu_baslat())                                            # only the run id is lost
+        self.assertEqual(len(self.turlar), 2)
+        self.assertLess(sum(self.sureler[2:]) + 60, ky.GONDERIM_BEKLE_SN)                       # the next in the queue still waits
 
     def test_ayni_anda_baslatan_iki_tur_kendi_turunu_bulur(self):
         bulunan, bas = {}, threading.Barrier(2)

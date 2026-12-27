@@ -2276,11 +2276,12 @@ def _manifesti_gonder(yol: pathlib.Path, mesaj: str) -> bool:
 
 
 def _turlar() -> list[dict]:
-    r = _gh("run", "list", "--workflow", "sosyal.yml", "--event", "workflow_dispatch", "--limit", "5",
-            "--json", "databaseId,createdAt")
+    """Only finds the run id: a list that hangs or fails must not cost the dispatch, nor outlast GONDERIM_BEKLE_SN."""
     try:
+        r = _gh("run", "list", "--workflow", "sosyal.yml", "--event", "workflow_dispatch", "--limit", "5",
+                "--json", "databaseId,createdAt", zaman_asimi=15)
         return [x for x in json.loads(r.stdout or "[]") if isinstance(x, dict)]
-    except ValueError:
+    except (OSError, subprocess.SubprocessError, ValueError):
         return []
 
 
