@@ -286,7 +286,7 @@ def test_reasons_are_counted_in_plain_turkish_and_scores_only_where_the_score_fa
     end, now = day
     items = {f"cam{i}": rejected(now - i) for i in range(3)}
     items |= {"low": rejected(now - 10, 4.5), "second": rejected(now - 11, 8, 6),
-              "late": rejected(now - 12, 9, why="kurulum_ilk_uc_saniyede_degil"),
+              "late": rejected(now - 12, 6.8, why="kurulum_ilk_uc_saniyede_degil"),   # its score is not why it fell
               "bridge": rejected(now - 13, 7.5, 5, why="kopru_ikinci_gecis_onaylamadi"),
               "new": rejected(now - 14, why="yeni_bir_neden")}
     text = end(items)
