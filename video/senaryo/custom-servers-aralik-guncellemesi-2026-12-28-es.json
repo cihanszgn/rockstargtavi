@@ -1,0 +1,94 @@
+{
+ "id": "custom-servers-aralik-guncellemesi-2026-12-28",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Llegan cuatro nuevas plantillas de eventos para servidores. Once Human estrena un sistema de eventos con recompensas propias.",
+   "veri": {
+    "ust_etiket": "ACTUALIZACIÓN",
+    "baslik": "Once Human: Custom Servers se renueva",
+    "vurgu": [
+     "Custom Servers"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "CUSTOM SERVERS",
+    "alt": "Nuevo Event System en servidores"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Los anfitriones pueden actuar como jefe, activar Glory Raid en todos los escenarios o lanzar Hyper Brawl de hasta 10 fases en RaidZone. Cada evento admite hasta 3 reglas y envía recompensas por correo.",
+   "veri": {
+    "baslik": "Cuatro Plantillas",
+    "maddeler": [
+     {
+      "metin": "Challenge the Server Host: Jefe PvP asimétrico"
+     },
+     {
+      "metin": "Glory Raid: Clasificación de Hive e individual"
+     },
+     {
+      "metin": "Hyper Brawl: Safe Zone de hasta 10 fases"
+     },
+     {
+      "metin": "Leaderboard: Nuevas tablas de pesca"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "EVENT SYSTEM",
+    "alt": "Hasta 3 reglas por evento"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "La actualización llega el 30 de diciembre PT y exigirá reconfigurar los ajustes antiguos en Event Settings.",
+   "veri": {
+    "etiket": "FECHA DE SALIDA",
+    "tarih": "30 de diciembre",
+    "not": "Disponible el 30 de diciembre PT"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "30 DE DICIEMBRE",
+    "alt": "El cierre empieza unos 10 min después"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Qué plantilla probarás primero?",
+   "veri": {
+    "cagri": "Todos los detalles en la web",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

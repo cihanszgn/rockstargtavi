@@ -1,0 +1,95 @@
+{
+ "id": "custom-servers-aralik-guncellemesi-2026-12-28",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Quatre nouveaux modèles d'événements arrivent sur les serveurs. Once Human déploie un nouvel Event System avec classements et récompenses.",
+   "veri": {
+    "ust_etiket": "MISE À JOUR",
+    "baslik": "Once Human : Custom Servers évolue",
+    "vurgu": [
+     "Custom Servers",
+     "évolue"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "CUSTOM SERVERS",
+    "alt": "Nouvel Event System sur serveurs"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Les hôtes peuvent devenir boss, lancer Glory Raid dans tous les scénarios ou activer Hyper Brawl jusqu'à 10 phases dans RaidZone. Chaque événement accepte jusqu'à 3 règles et envoie les récompenses par courrier.",
+   "veri": {
+    "baslik": "Quatre Modèles",
+    "maddeler": [
+     {
+      "metin": "Challenge the Server Host : Boss PvP asymétrique"
+     },
+     {
+      "metin": "Glory Raid : Classement Hive et individuel"
+     },
+     {
+      "metin": "Hyper Brawl : Safe Zone jusqu'à 10 phases"
+     },
+     {
+      "metin": "Leaderboard : Nouveaux classements de pêche"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "EVENT SYSTEM",
+    "alt": "Jusqu'à 3 règles par événement"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "La mise à jour sort le 30 décembre PT et demande de recréer les anciens réglages dans Event Settings.",
+   "veri": {
+    "etiket": "DATE DE SORTIE",
+    "tarih": "30 décembre",
+    "not": "En ligne le 30 décembre PT"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "30 DÉCEMBRE PT",
+    "alt": "Finalisation environ 10 min après"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Quel modèle testeras-tu en premier ?",
+   "veri": {
+    "cagri": "Tout est sur notre site",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
