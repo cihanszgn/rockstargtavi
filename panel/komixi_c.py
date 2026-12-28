@@ -106,6 +106,7 @@ class Merkez:
         self.son_mesaj = 0.0
         self.baglandi = 0.0
         self.ajan: dict = {}
+        self._temizlik_paylas_rez=set()
         self._k = threading.RLock()
         # Ajandan gelen her merhaba/durum mesajı sayılır: kirası dolan iş, ajan hâlâ bağlıyken ondan haber gelmeden
         # yeniden kiralanmaz (uykudan uyanan bilgisayar önce iş isteyip sonra durum yollayabilir).
@@ -148,6 +149,53 @@ class Merkez:
             self._isler = [i for i in self._isler if i["id"] not in at]
         _yaz_atomik(self.kok / "isler.json", {"surum": 1, "isler": self._isler})
 
+    def _temizlik_izinleri(self):
+        yol = self.kok / "temizlik-izinleri.json"
+        if not yol.exists(): return {}
+        veri = json.loads(yol.read_text(encoding="utf-8"))
+        if not isinstance(veri,dict): raise ValueError("temizlik izinleri bozuk")
+        return veri
+
+    def temizlik_donuk(self, kimlik):
+        with self._k:
+            try: return kimlik in self._temizlik_izinleri()
+            except (OSError,ValueError,TypeError): return True
+
+    def temizlik_paylas_onay_al(self, komut):
+        """Reserve the same clip under the cleanup lock before async durable queue writing."""
+        i=komut.get("oge")
+        with self._k:
+            o=self.oge(i)
+            if i in self._temizlik_paylas_rez or self.temizlik_donuk(i) or not surum_tutuyor(o,komut) or o.get("durum") in ("yayinda","kaldirildi","elendi") or o.get("yerel_medya") is False:
+                return False
+            self._temizlik_paylas_rez.add(i)
+            return True
+
+    def temizlik_paylas_onay_birak(self, komut):
+        with self._k:self._temizlik_paylas_rez.discard(komut.get("oge"))
+
+    def temizlik_izni(self, veri: dict, *, queue_clear=None) -> bool:
+        """Atomic server-side queue freeze; survives disconnect/crash. Never grant on unknown."""
+        if not isinstance(veri,dict) or set(veri)!={"id","video_id","channel_id","media_sha256","generation"}: return False
+        i, vid, channel, sha, gen = (veri[k] for k in ("id","video_id","channel_id","media_sha256","generation"))
+        if not (isinstance(i,str) and KLIP_KIMLIK.fullmatch(i) and isinstance(vid,str) and re.fullmatch(r"[A-Za-z0-9_-]{11}",vid)
+                and isinstance(channel,str) and re.fullmatch(r"UC[A-Za-z0-9_-]+",channel)
+                and isinstance(sha,str) and re.fullmatch(r"[0-9a-f]{64}",sha) and type(gen) is int and gen>0): return False
+        with self._k:
+            if not self.ajan_acik() or "temizlik-v1" not in str(self.ajan.get("surum") or "") or i in self._temizlik_paylas_rez: return False
+            if not callable(queue_clear) or queue_clear(i) is not True: return False
+            if any(j.get("oge")==i and j.get("durum") in ("bekliyor","calisiyor") for j in self._isler): return False
+            o=self.oge(i)
+            if not (isinstance(o,dict) and o.get("durum")=="yayinda" and o.get("video_sha256")==sha
+                    and o.get("youtube_url")==f"https://www.youtube.com/shorts/{vid}"): return False
+            try:
+                izin=self._temizlik_izinleri()
+                if i in izin: return izin[i]==veri
+                izin[i]=dict(veri)
+                _yaz_atomik(self.kok / "temizlik-izinleri.json", izin)
+            except (OSError,ValueError,TypeError): return False
+            return True
+
     def is_ekle(self, tur: str, veri: dict, kim: str = "", anahtar: str = "", onbellek: bool = False) -> dict:
         """Yeni iş (ya da aynı anahtarla zaten sırada/çalışan iş). onbellek=True: aynı anahtarla biten ve medyası
         duran iş yeniden kullanılır (önizleme kareleri)."""
@@ -155,6 +203,8 @@ class Merkez:
             raise ValueError("izin verilmeyen iş türü")
         anahtar = anahtar or f"{tur}:{json.dumps(veri, sort_keys=True, ensure_ascii=False)}"
         with self._k:
+            if veri.get("oge") and self.temizlik_donuk(veri["oge"]):
+                raise ValueError("Klip gizli yüklendi; yerel medya temizleme korumasında.")
             for i in reversed(self._isler):
                 if i["anahtar"] != anahtar:
                     continue
@@ -553,6 +603,19 @@ def _ajan_yetkili(request: Request) -> bool:
     return merkez(request.app).anahtar_dogru(request.headers.get("authorization"))
 
 
+async def ajan_temizlik_izni(request: Request):
+    if not _ajan_yetkili(request):
+        return JSONResponse({"tamam":False},401)
+    try:
+        veri=await request.json()
+        if not isinstance(veri,dict): return JSONResponse({"tamam":False},400)
+        p=request.app.state.panel
+        ok=await run_in_threadpool(merkez(request.app).temizlik_izni,veri,queue_clear=lambda cid:temizlik_kuyruk_bos(p,cid))
+        return JSONResponse({"tamam":ok})
+    except (OSError,ValueError,TypeError,KeyError):
+        return JSONResponse({"tamam":False},409)
+
+
 async def ajan_kutuphane(request: Request):
     if not _ajan_yetkili(request):
         return JSONResponse({"hata": "yetkisiz"}, 401)
@@ -694,6 +757,22 @@ def _paylasim_gorunumu(pay: dict, hazirlik: dict | None) -> dict:
     return {"baslik": "Paylaşım komutu bekliyor", "mesaj": mesaj, "sinif": "bilgi", "zaman": zaman,
             "sonraki": "GitHub akışı her turda komutu dener; bilgisayar klibi hazırlayınca yükler. Genelde 5–15 dakika "
                        "sürer. Vazgeçersen 'Paylaşımı iptal et'e bas."}
+
+
+def temizlik_kuyruk_bos(p,kimlik):
+    """Strict server snapshot and durable writer outbox: missing/invalid is not an empty queue."""
+    from . import dogrula,yazma
+    try:
+        commands=json.loads(yazma._dosya_metni(p,dogrula.KOMUT));results=json.loads(yazma._dosya_metni(p,dogrula.SONUC))
+        if not isinstance(commands.get("komutlar"),list) or not isinstance(results.get("sonuclar"),dict):return False
+        if p.denetim.bekleyenler(): return False  # conservative across all queued writes
+        for c in commands["komutlar"]:
+            if not isinstance(c,dict):return False
+            if c.get("oge")==kimlik:
+                r=results["sonuclar"].get(c.get("id"))
+                if not isinstance(r,dict) or r.get("durum") not in PAYLASIM_BITTI:return False
+        return True
+    except (OSError,ValueError,TypeError,AttributeError):return False
 
 
 def paylasim_durumu(p, kimlik: str) -> dict | None:
@@ -1126,6 +1205,8 @@ async def klip_islem(request: Request):
     o = m.oge(kimlik) if KLIP_KIMLIK.match(kimlik) else None
     if o is None:
         return A.sayfa(request, "hata.html", {"baslik": "Klip bulunamadı", "mesaj": "Bu klip kütüphanede yok."}, 404)
+    if o.get("yerel_medya") is False or m.temizlik_donuk(kimlik):
+        return yazma._yonlendir(_geri(kimlik), {"mesaj":"Yerel medya gizli yükleme sonrası temizlendi; video değiştirilemez."})
     islem = str(form.get("islem") or "")
     satir = None
     if re.fullmatch(r"altyazi_onizle-\d{1,3}", islem):          # satır başına “Önizle” düğmesi
@@ -1204,8 +1285,11 @@ async def klip_islem(request: Request):
         tur = islem
     else:
         tur = islem
-    i = await run_in_threadpool(lambda: m.is_ekle(tur, veri, kim, anahtar="" if tur not in ("onizleme", "temiz_uret")
-                                                  else f"{tur}:{kimlik}:{o.get('imza')}"))
+    try:
+        i = await run_in_threadpool(lambda: m.is_ekle(tur, veri, kim, anahtar="" if tur not in ("onizleme", "temiz_uret")
+                                                      else f"{tur}:{kimlik}:{o.get('imza')}"))
+    except ValueError as exc:
+        return yazma._yonlendir(_geri(kimlik), {"mesaj":str(exc)})
     await m.uyar()
     mesaj = f"{ISLEM_AD.get(islem) or IS_AD[tur]} sıraya alındı." + ("" if m.ajan_acik() else " Bilgisayar kapalı: açılınca yapılır.")
     return RedirectResponse(f"{_geri(kimlik)}?is={i['id']}&{_q({'uyari': mesaj})}", status_code=303)
@@ -1229,6 +1313,8 @@ async def klip_paylas(request: Request):
     o = m.oge(kimlik) if KLIP_KIMLIK.match(kimlik) else None
     if o is None:
         return A.sayfa(request, "hata.html", {"baslik": "Klip bulunamadı", "mesaj": "Bu klip kütüphanede yok."}, 404)
+    if o.get("yerel_medya") is False or m.temizlik_donuk(kimlik):
+        return yazma._yonlendir(_geri(kimlik), {"mesaj":"Yerel medya gizli yükleme sonrası temizlendi."})
     if o.get("durum") in ("yayinda", "kaldirildi", "elendi"):
         return yazma._yonlendir(_geri(kimlik), {"mesaj": f"{DURUM_AD[o['durum']]} klip paylaşılamaz."
                                                 + (" Önce 'Kurtar' ile geri al." if o["durum"] == "elendi" else "")})
@@ -1581,6 +1667,7 @@ def rotalar(girisli) -> list:
     return [
         WebSocketRoute("/ajan/ws", ajan_ws),
         Route("/ajan/kutuphane", ajan_kutuphane, methods=["POST"]),
+        Route("/ajan/temizlik-izni", ajan_temizlik_izni, methods=["POST"]),
         Route("/ajan/medya/{ad}", ajan_medya_koy, methods=["PUT"]),
         Route("/ajan/medya-var", ajan_medya_var),
         Route("/ajan/stiller", ajan_stiller),

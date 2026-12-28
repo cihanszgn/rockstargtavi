@@ -189,7 +189,7 @@ def sirala_doner(adlar: list[str], yol: pathlib.Path | None = None) -> list[str]
     return adlar[i:] + adlar[:i]
 
 
-def en_yeni_once(adlar: list[str], log: Gunluk) -> list[str]:
+def en_yeni_once(adlar: list[str], log: Gunluk, *, cesitli=False, azami=3) -> list[str]:
     """Büyük modelde günlük tarama hakkı sınırlı: en yeni bekleyen yayını olan yayıncı önce. Tarama yapılamazsa ya da
     bekleyen yayını olmayanlarda dönen sıra aynen kalır."""
     komut = [sys.executable, str(KOK / "tools" / "yayin_klip.py"), "--ayar", str(AYAR), "--dizin", str(CALISMA), "tara"]
@@ -197,13 +197,100 @@ def en_yeni_once(adlar: list[str], log: Gunluk) -> list[str]:
         p = subprocess.run(komut, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8",
                            errors="replace", timeout=TARAMA_ZAMAN_ASIMI, env={**os.environ, "PYTHONUTF8": "1"},
                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        yeni = [v["yayinci"] for v in json.loads(p.stdout)["yeni"]] if p.returncode == 0 else None
+        rows = json.loads(p.stdout)["yeni"] if p.returncode == 0 else None
+        yeni = [v["yayinci"] for v in rows] if isinstance(rows,list) else None
     except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
         yeni = None
     if yeni is None:
         log.yaz("UYARI: en yeni yayına göre sıralanamadı; dönen sıra kullanılıyor")
-        return list(adlar)
+        return list(adlar)[:azami] if cesitli else list(adlar)
+    if cesitli:
+        return cesitli_sec(adlar,rows,azami=azami)
     return sorted(adlar, key=lambda ad: yeni.index(ad) if ad in yeni else len(yeni))
+
+
+def cesitli_sec(adlar, rows, *, azami=3, yol=None):
+    """Oldest attempted eligible source first; category diversity only among least-sampled sources."""
+    yol=yol or CALISMA / SIRA_ADI
+    try:
+        seen=(json.loads(yol.read_text(encoding="utf-8")).get("denenen") or {})
+        if not isinstance(seen,dict): seen={}
+    except (OSError,ValueError,AttributeError): seen={}
+    latest={}
+    for r in rows:
+        if isinstance(r,dict) and r.get("yayinci") in adlar and r.get("anahtar"):
+            latest.setdefault(r["yayinci"],r)
+    def category(ad):
+        v=str(latest[ad].get("oyun") or "").casefold()
+        if any(w in v for w in ("just chatting","irl","talk","sohbet")): return "chat/irl"
+        if any(w in v for w in ("roleplay","gta","red dead")): return "roleplay"
+        if any(w in v for w in ("party","quiz","jackbox","among us","fall guys")): return "party"
+        return "gaming" if v else "unknown"
+    def age(ad):
+        v=seen.get(ad,0)
+        return v if type(v) in (int,float) and v>=0 else 0
+    available=[ad for ad in adlar if ad in latest]; result=[]; cats=set()
+    while available and len(result)<azami:
+        # Reserve oldest source before category consideration, then prefer diversity among
+        # never/least-recently sampled sources only. No repeatedly popular creator monopolizes slots.
+        oldest=min(age(a) for a in available)
+        fair=[a for a in available if age(a)==oldest]
+        ad=min(fair,key=lambda a:(category(a) in cats,adlar.index(a)))
+        available.remove(ad);result.append(ad);cats.add(category(ad))
+    return result
+
+
+def cesitlilik_ayar(ayar):
+    b=ayar.get("buyuk_model") if isinstance(ayar,dict) else None
+    if not isinstance(b,dict) or b.get("yayinci_cesitlilik") is not True:return 0
+    v=b.get("yayinci_tur_azami",3)
+    return min(3,max(1,v)) if type(v) is int else 3
+
+
+def tarama_kota_engeli():
+    """Positive existing local quota closure on both actual finished-VOD scan providers."""
+    try:
+        import buyuk_model as bm, klip_gozetim as kg
+        vd=bm.veri_dizini(); now=time.time()
+        return kg._neon_donusu(bm,vd,now) is not None and not bm.claude_devralabilir("komixi_zirve_proxy",veri_dizin=vd,simdi=now)
+    except Exception: return False  # unknown evidence must not redefine the provider policy
+
+
+def kapasite_kalan(baseline=None):
+    """Existing selector's daily private/total cap and pending approvals (no upload)."""
+    try:
+        import klip_yayin as ky, klip_sosyal as ks, sosyal_yayinla as sy
+        config=sy.klip_ayari(ky.sosyal_ayar_oku()); ledger=ky.gonderilenler_oku(); gun=sy.komixi_gun()
+        manifest=ks.yukle_siki(ky.manifest_yolu())
+        if baseline is not None: baseline.update(manifest=manifest,ledger=ledger)
+        return max(0,min(config["gizli_gunluk_en_fazla"]-sy.komixi_gizli_sayisi(ledger,gun),config["komixi_gunluk_toplam"]-sy.komixi_bugunku_sayi(ledger,gun))-len(ky.otomatik_bekleyenler(manifest,ledger)))
+    except Exception: return None  # final selector remains authoritative on incomplete local evidence
+
+
+def cesitli_olcum(manifest, ledger, *, kalite_gecerli):
+    """Separate stage identities; only server-authenticated receipt counts as verified private."""
+    out={}
+    for cid,e in (manifest.get("ogeler") or {}).items():
+        if not isinstance(e,dict) or e.get("tur")!="klip" or not e.get("yayinci"):continue
+        ad=e["yayinci"]; m=out.setdefault(ad,{"kalite":set(),"kuyruk":set(),"dogrulanmis_gizli":set()})
+        if kalite_gecerli(e): m["kalite"].add(cid)
+        a=e.get("onay") or {}
+        if a.get("otomatik") is True and a.get("gizli") is True:m["kuyruk"].add(cid)
+    for r in ledger.values() if isinstance(ledger,dict) else ():
+        if not isinstance(r,dict):continue
+        e=(manifest.get("ogeler") or {}).get(r.get("id")) or {}; ad=e.get("yayinci")
+        q=r.get("temizlik_kaniti") or {}
+        if ad in out and r.get("durum")=="tamam" and r.get("gizli") is True and q.get("source")=="youtube.videos.list" and q.get("privacy")=="private" and q.get("upload_status")=="processed" and q.get("video_id")==r.get("kimlik") and q.get("media_sha256")==r.get("medya_sha256") and q.get("generation")==r.get("onay_nesil"):
+            out[ad]["dogrulanmis_gizli"].add(r["id"])
+    return out
+
+
+def cesitli_olcum_log(log, before, after, attempted):
+    for ad in attempted:
+        msg=[]
+        for k in ("kalite","kuyruk","dogrulanmis_gizli"):
+            msg.append(f"{k}_yeni={len(after.get(ad,{}).get(k,set())-before.get(ad,{}).get(k,set()))}")
+        log.yaz(f"Cesitli kaynak olcumu: {ad}; tarama_denendi=1, "+", ".join(msg))
 
 
 def sira_yaz(ad: str, yol: pathlib.Path | None = None) -> None:
@@ -211,7 +298,12 @@ def sira_yaz(ad: str, yol: pathlib.Path | None = None) -> None:
     try:
         yol.parent.mkdir(parents=True, exist_ok=True)
         gecici = yol.with_suffix(".tmp")
-        gecici.write_text(json.dumps({"son": ad, "zaman": time.strftime("%Y-%m-%dT%H:%M:%S")}), encoding="utf-8")
+        try:
+            seen=json.loads(yol.read_text(encoding="utf-8")).get("denenen") or {}
+            if not isinstance(seen,dict):seen={}
+        except (OSError,ValueError,AttributeError):seen={}
+        seen[ad]=time.time()
+        gecici.write_text(json.dumps({"son": ad, "zaman": time.strftime("%Y-%m-%dT%H:%M:%S"),"denenen":seen}), encoding="utf-8")
         os.replace(gecici, yol)
     except OSError:
         pass
@@ -431,7 +523,20 @@ def main(argv=None) -> int:
             hatali += 1
             gizli_hata += 1  # liste okunamazsa hat tümden durur: yükleme alarmı da sayılır
         adlar = sirala_doner(adlar)
-        if buyuk and len(adlar) > 1:
+        azami=cesitlilik_ayar(ayar) if buyuk else 0
+        attempted=[]; before=None
+        if azami:
+            baseline={}
+            kalan=kapasite_kalan(baseline)
+            if baseline:
+                try: before=cesitli_olcum(baseline["manifest"],baseline["ledger"],kalite_gecerli=ks.kalite_gecerli)
+                except Exception: pass
+            if tarama_kota_engeli() or kalan==0:
+                log.yaz("Cesitli tarama bekliyor: mevcut kota veya gizli gunluk kapasite dolu; mevcut onaylar yine islenecek")
+                adlar=[]
+            elif adlar:
+                adlar=en_yeni_once(adlar,log,cesitli=True,azami=min(azami,kalan) if kalan is not None else azami)
+        elif buyuk and len(adlar) > 1:
             adlar = en_yeni_once(adlar, log)
         log.yaz(f"Etkin yayıncı (bu tur sırası): {', '.join(adlar) or '(yok)'}")
         tur = uuid.uuid4().hex
@@ -454,6 +559,7 @@ def main(argv=None) -> int:
                 break
             n = 0
             try:
+                attempted.append(ad)
                 log.yaz(f"{ad}: yeni yayınlar taranıyor")
                 try:
                     n = yayinci_calistir(ad, log, **({"en_cok": EN_COK_YAYIN_BUYUK, "son_an": basla + TUR_SON_AN} if buyuk else {}))
@@ -464,6 +570,7 @@ def main(argv=None) -> int:
                     hatali += 1
                     n = -n - 1000
                 toplam += n
+                if azami: log.yaz(f"Cesitli kaynak: {ad}; tarama_denendi=1, yeni_klip={n}")
             finally:
                 kilit.birak()
                 sira_yaz(ad)
@@ -498,6 +605,11 @@ def main(argv=None) -> int:
                     hata_sayisi=gizli_hata, sonuc=sonuc, uygun=sonuc.get("uygun", 0))
         if not buyuk:
             log.yaz("Klip hattı panelde durdu: paylaşım yalnız içerik panelinden 'Paylaş' komutuyla (bu tur yükleme yok)")
+        if azami and attempted and before is not None:
+            try:
+                after=cesitli_olcum(ks.yukle_siki(),sonuc.get("kayit") or baseline["ledger"],kalite_gecerli=ks.kalite_gecerli)
+                cesitli_olcum_log(log,before,after,attempted)
+            except Exception: log.yaz("Cesitli kaynak olcumu: veri okunamadi")
         if hatali:
             log.yaz(f"Uyarı: {hatali} adımda hata oldu (ayrıntı yukarıda)")
         log.yaz(f"{toplam} yeni klip, {sonuc.get('gizli_yuklenen', 0)} gizli yüklendi" if buyuk

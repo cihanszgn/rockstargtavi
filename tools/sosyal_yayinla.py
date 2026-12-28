@@ -616,6 +616,36 @@ def yt_erisim(ag, sir) -> str:
     return tok
 
 
+def komixi_temizlik_dogrula(ag, sir, rec, simdi, *, expected_channel=None) -> bool:
+    """Only a new, completed automatic private upload; status check failure never reopens it."""
+    import komixi_yukleme_temizlik as kt
+    if (not isinstance(rec, dict) or rec.get("temizlik_adayi") is not True
+            or rec.get("temizlik_kaniti") or rec.get("durum") != "tamam"
+            or rec.get("hesap") != KLIP_HESABI or rec.get("gizli") is not True
+            or rec.get("sosyal_tur") != "klip" or rec.get("platform") != "youtube"
+            or rec.get("bicim") != "short" or not sir):
+        return False
+    vid = rec.get("kimlik")
+    if not isinstance(vid, str) or not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid):
+        return False
+    try:
+        if expected_channel is None:
+            import sosyal_olcum as so
+            expected_channel=so.yt_kanal_bagi(json.loads((KOK/"sosyal"/"marka-kimlik.json").read_text(encoding="utf-8")),KLIP_HESABI)
+        if not isinstance(expected_channel,str) or not re.fullmatch(r"UC[A-Za-z0-9_-]+",expected_channel):
+            return False
+        tok = yt_erisim(ag, sir)
+        _, response = ag.istek("GET", "https://www.googleapis.com/youtube/v3/videos?part=status,snippet&id=" + vid,
+                               basliklar={"Authorization": f"Bearer {tok}"}, zaman=30)
+        receipt = kt.youtube_receipt(rec, response, simdi, expected_channel=expected_channel)
+    except (PaylasimHatasi, OSError, ValueError, TypeError):
+        return False
+    if receipt is None:
+        return False
+    rec["temizlik_kaniti"] = receipt
+    return True
+
+
 def _yt_sonuc(durum, metin, *, acik=False) -> dict:
     try:
         d = json.loads(metin)
@@ -1271,6 +1301,10 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
                 and not rec.get("panel_komut")):
             # v4 (anahtar açık): büyük hattın kendi gizli YouTube kaydı. Ana dalın temizliği buna uygulanmaz.
             if rec.get("durum") != "niyet":
+                if (rec.get("temizlik_adayi") is True and not rec.get("temizlik_kaniti")
+                        and _buyuk_durum() is True
+                        and komixi_temizlik_dogrula(ag, hesap_sirri(tum, "youtube", KLIP_HESABI), rec, simdi)):
+                    kaydet()
                 continue
             if _buyuk_durum() is not True:
                 continue  # F3-06: the run snapshot picks the mode; touching a half-open session also needs a live ON
@@ -1284,7 +1318,11 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
             elif e.tur == "BAGLA":
                 bagli, uyari = _buyuk_bagla(klip_yolu, rec, e.url, simdi)
                 if bagli:
-                    _tamamla(rec, {"kimlik": (s or {}).get("kimlik"), "url": e.url}, simdi)
+                    kimlik=(s or {}).get("kimlik")
+                    if rec.get("temizlik_adayi") is True and not kimlik:
+                        match=re.fullmatch(r"https://www.youtube.com/shorts/([A-Za-z0-9_-]{11})",str(e.url or ""))
+                        kimlik=match.group(1) if match else None
+                    _tamamla(rec, {"kimlik": kimlik, "url": e.url}, simdi)
                 elif uyari:
                     mesajlar.append(uyari)
                 kaydet()
@@ -1833,6 +1871,8 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
             rec = {"id": x["id"], "dil": KLIP_HESABI, "hesap": KLIP_HESABI, "platform": platform, "bicim": bicim,
                    "durum": "niyet", "sosyal_tur": tur, "niyet_zamani": simdi.isoformat(timespec="seconds")}
             rec.update(niyet)
+            if gizli_aday:
+                rec["temizlik_adayi"] = True
             if not _sahiplen(kayit_yolu, kayit, [k, anahtar(x, KLIP_ICERIK_DILI, platform, bicim)], rec):
                 continue   # B09: aynı onayı başka gönderici aldı (ya da kayıt kilitli/okunamadı); yan etki yok
             kayit[k] = rec
@@ -1875,6 +1915,8 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                 continue
             _tamamla(rec, sonuc, simdi)
             kaydet()
+            if komixi_temizlik_dogrula(ag, sir, rec, simdi):
+                kaydet()
             cikti(f"Paylaşıldı: {ad}/{KLIP_HESABI} {x['id']} {sonuc.get('url') or sonuc.get('kimlik')}" + (" [gizli]" if gizli_aday else ""))
             gonderilen += 1
             if gizli_aday:

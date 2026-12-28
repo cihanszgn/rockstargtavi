@@ -58,7 +58,7 @@ import uyanik_tut  # noqa: E402
 import kesit_uret  # noqa: E402
 import json_guvenli as jg
 
-SURUM = "faz-c-1"
+SURUM = "faz-c-1+temizlik-v1"
 AGIR = frozenset({"temiz_uret", "onizleme", "yeniden_isle", "surum_geri", "paylas_hazirla", "kesit_isle",
                   "kesit_hazirla"})
 HAFIF = frozenset({"esitle", "yazi_onizle", "stil_kare", "metin_kaydet", "kaldir", "kurtar", "geri_getir"})
@@ -570,6 +570,13 @@ class Istemci:
     def kutuphane_gonder(self, belge: dict) -> None:
         self._json("POST", "/ajan/kutuphane", belge, zaman=120)
 
+    def temizlik_izni(self, identity: dict) -> bool:
+        try:
+            return self._json("POST", "/ajan/temizlik-izni", identity, zaman=20).get("tamam") is True
+        except (Gecici, OSError, ValueError, TypeError):
+            return False
+
+
     def stiller(self) -> dict:
         return self._json("GET", "/ajan/stiller")
 
@@ -840,6 +847,70 @@ class Ajan:
     def _onbellek(self) -> dict:
         return _json_oku(kok() / "medya_onbellek.json", {})
 
+    def gizli_medya_temizle(self, d, belge):
+        """Natural sync only. A fresh receipt AND durable server queue freeze AND strict local lease."""
+        import komixi_yukleme_temizlik as kt
+        # A pinned old agent never runs this code; server additionally checks its WS capability.
+        if self.dur.is_set() or any(v not in ("","esitle",None) for v in self.etkin.values()):
+            return False
+        if not _panel_is_k.acquire(blocking=False):
+            return False
+        lock=kl.Kilit(d,"gizli medya temizlik")
+        try:
+            try: lock.al()
+            except (kl.KilitDolu,OSError): return False
+            def lease():
+                info=kl.sahip_bilgisi(d) or {}
+                return bool(lock.elde and info.get("pid")==os.getpid() and info.get("nesil")==lock.nesil)
+            # Use one fresh, exact Git commit; no local fallback ledger.
+            if ky._git("fetch","--quiet","origin","main").returncode!=0: return False
+            g=ky._git("rev-parse","FETCH_HEAD")
+            sha=g.stdout.strip()
+            if g.returncode!=0 or not re.fullmatch(r"[0-9a-f]{40}",sha): return False
+            main=ky._git("rev-parse","origin/main")
+            if main.returncode!=0 or main.stdout.strip()!=sha: return False
+            def read(path):
+                z=ky._git("show",sha+":"+path)
+                if z.returncode!=0: raise ValueError("origin snapshot unavailable")
+                return json.loads(z.stdout,object_pairs_hook=ks._tek_anahtar)
+            try:
+                remote=read("data/klipler.json")
+                ledger=read("sosyal/gonderilenler.json")
+                queue=read("sosyal/panel-komut-kuyruk.json")
+                import sosyal_olcum as so
+                channel=so.yt_kanal_bagi(read("sosyal/marka-kimlik.json"),"klip")
+                if not channel: return False
+                local=ks.yukle(ky.manifest_yolu())
+                commands=queue.get("komutlar")
+                if not isinstance(commands,list) or not all(isinstance(x,dict) for x in commands): return False
+                pending_ids={str(x.get("oge") or "") for x in commands}
+                if not all(isinstance(x,dict) for x in (remote,ledger,local)): return False
+            except (OSError,ValueError,TypeError,AttributeError): return False
+            changed=False
+            for row in belge.get("ogeler") or []:
+                cid=row.get("kimlik")
+                if cid in pending_ids or row.get("durum")!="yayinda": continue
+                # Confirm no in-flight local work each time; server grant excludes all queued clip jobs.
+                def pending():
+                    return self.dur.is_set() or cid in pending_ids or any(v not in ("","esitle",None) for v in self.etkin.values())
+                try:
+                    result=kt.cleanup_after_authorization(d/"cikti",cid,(local.get("ogeler") or {}).get(cid),
+                             (remote.get("ogeler") or {}).get(cid),ledger,row,authorize=self.istemci.temizlik_izni,
+                             lease=lease,pending=pending,expected_channel=channel,verify_current=kt.currently_private)
+                    if "deleted" in result.values():
+                        changed=True
+                        gunluk(f"Gizli yükleme kanıtlı yerel medya temizlendi: {cid}")
+                except (OSError,ValueError,TypeError,AttributeError):
+                    continue
+            if changed:
+                archive=kt.cleaned_library_rows(d/"cikti",local,set())
+                byid={o["kimlik"]:o for o in archive}
+                belge["ogeler"]=[byid.get(o["kimlik"],o) for o in belge["ogeler"]]
+            return changed
+        finally:
+            if lock.elde: lock.birak()
+            _panel_is_k.release()
+
     def esitle(self) -> dict:
         """Kütüphaneyi kurar, eksik kapakları üretip yükler, sunucuya gönderir. Sunucuda olmayan medya adı yazılmaz."""
         with self._esitle_k:
@@ -859,6 +930,8 @@ class Ajan:
             try:
                 with tempfile.TemporaryDirectory(prefix="panel-ajan-") as gecici:
                     for o in sorted(belge["ogeler"], key=lambda x: str(x.get("uretim") or ""), reverse=True):
+                        if o.get("yerel_medya") is False:
+                            continue
                         m = onb.setdefault(o["imza"], {})
                         if m.get("poster") in var or dolu or time.monotonic() > son or self.dur.is_set():
                             continue
@@ -911,6 +984,9 @@ class Ajan:
             belge["ajan"] = {"surum": SURUM, "kapak_uretilen": uretilen}
             kk.yaz(belge)
             self.istemci.kutuphane_gonder(belge)
+            if self.gizli_medya_temizle(d,belge):
+                kk.yaz(belge)
+                self.istemci.kutuphane_gonder(belge)
             self.son_esitle = time.monotonic()
             if uretilen:
                 gunluk(f"eşitlendi: {len(belge['ogeler'])} klip, {uretilen} yeni kapak")

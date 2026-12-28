@@ -254,6 +254,9 @@ async def onay(request: Request):
         engel = await run_in_threadpool(yayinda.onay_al, p, o["komut"], o.get("yayin_kaniti"))
         if engel:
             return _yonlendir(o["geri"], {"durum": "cakisma", "mesaj": engel})
+    komixi_k = o["komut"] is not None and o["komut"].get("tur") == "komixi_paylas"
+    if komixi_k and not p.komixi.temizlik_paylas_onay_al(o["komut"]):
+        return _yonlendir(o["geri"], {"durum":"cakisma","mesaj":"Klip yayinda veya yerel medya temizleme korumasinda; komut yazilmadi."})
     sonuc = None
     try:
         if o["komut"] is not None:
@@ -267,7 +270,10 @@ async def onay(request: Request):
         if kesit_k:
             # Bilgisayar sürümü denetleyip medyayı genel medya dizinine koysun (kapalıysa açılınca).
             await run_in_threadpool(kesit.paylasim_onaylandi, p, o["komut"], _kim(request), sonuc)
+        if komixi_k:
+            await run_in_threadpool(komixi_c.paylasim_onaylandi,p,o["komut"],_kim(request),sonuc)
     finally:
+        if komixi_k:p.komixi.temizlik_paylas_onay_birak(o["komut"])
         if kesit_k:
             kesit.onay_birak(o["komut"])
         if yayin_k:
@@ -278,7 +284,6 @@ async def onay(request: Request):
         await p.komixi.uyar()
     if o["komut"] is not None and o["komut"].get("tur") == "komixi_paylas":
         # Bilgisayar klibi son kez denetleyip medyayı koysun ve manifesti göndersin (kapalıysa açılınca).
-        await run_in_threadpool(komixi_c.paylasim_onaylandi, p, o["komut"], _kim(request), sonuc)
         await p.komixi.uyar()
     return _yonlendir(o["geri"], sonuc)
 

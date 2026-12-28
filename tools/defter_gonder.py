@@ -579,6 +579,20 @@ def defter_birlestir(ana: dict, yedek: dict, *, buyuk=False) -> bool:
                 vn == mn and GUC.get(v.get("durum"), 0) > GUC.get(mevcut.get("durum"), 0)):
             ana[k] = v
             degisti = True
+        elif buyuk and isinstance(mevcut,dict) and mevcut.get("temizlik_adayi") is True and v.get("temizlik_adayi") is True:
+            # A receipt arriving after a completed ledger save is evidence, not a new upload.
+            # Only same immutable identity (no generation or account change) can enrich it.
+            fields=("id","kimlik","url","durum","gizli","platform","bicim","medya_sha256","onay_nesil","hesap","sosyal_tur")
+            q=v.get("temizlik_kaniti")
+            if (mevcut.get("durum")=="tamam" and not mevcut.get("temizlik_kaniti")
+                    and all(mevcut.get(f)==v.get(f) for f in fields) and isinstance(q,dict)
+                    and q.get("source")=="youtube.videos.list" and q.get("privacy")=="private" and q.get("upload_status")=="processed"
+                    and q.get("id")==v.get("id") and q.get("video_id")==v.get("kimlik")
+                    and q.get("media_sha256")==v.get("medya_sha256") and q.get("generation")==v.get("onay_nesil")
+                    and q.get("account")==v.get("hesap") and isinstance(q.get("channel_id"),str)
+                    and re.fullmatch(r"UC[A-Za-z0-9_-]+",q["channel_id"])):
+                ana[k]={**mevcut,"temizlik_kaniti":dict(q)}
+                degisti=True
     return degisti
 
 

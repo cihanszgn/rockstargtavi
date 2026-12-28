@@ -4,7 +4,7 @@
 {% block baslik %}{{ o.baslik|kirp(60) or o.kimlik }} · Komixi{% endblock %}
 {% set csrf = istek.state.csrf %}
 {% set m = o.medya or {} %}
-{% set degisebilir = not kilitli %}
+{% set degisebilir = not kilitli and o.yerel_medya is not sameas false %}
 {% set paylasilabilir = o.durum in ("bekliyor", "hazir") and not kilitli and o.dikey and o.sure_sn <= 180 %}
 {% macro islem_dugmesi(islem, etiket, ikon, sinif="dugme ikincil", onay="") %}
 <form method="post" action="/komixi/klip/{{ o.kimlik }}/islem"{% if onay %} data-onay="{{ onay }}"{% endif %}>
@@ -61,7 +61,7 @@
       <div class="telefon telefon-bos"><p>Önizleme henüz yok.</p></div>
       {% endif %}
       <p class="ara-bilgi">{% if m.onizleme or o.onizleme_url %}Telefonda görüneceği gibi, küçültülmüş kopya. Ses değişmez.{% else %}Bilgisayar açıkken “Telefon önizlemesi üret” ile hazırlanır.{% endif %}</p>
-      {% if not (m.onizleme or o.onizleme_url) %}{{ islem_dugmesi("onizleme", "Telefon önizlemesi üret", "goz") }}{% endif %}
+      {% if not (m.onizleme or o.onizleme_url) and o.yerel_medya is not sameas false %}{{ islem_dugmesi("onizleme", "Telefon önizlemesi üret", "goz") }}{% endif %}
     </section>
     {% if son_kare %}
     <figure class="blok kare-blok">
@@ -279,7 +279,7 @@
     <section class="blok" aria-labelledby="diger-baslik">
       <h2 id="diger-baslik">Diğer işlemler</h2>
       <div class="islem-satiri">
-        {% if m.onizleme or o.onizleme_url %}{{ islem_dugmesi("onizleme", "Önizlemeyi yenile", "goz") }}{% endif %}
+        {% if (m.onizleme or o.onizleme_url) and o.yerel_medya is not sameas false %}{{ islem_dugmesi("onizleme", "Önizlemeyi yenile", "goz") }}{% endif %}
         {% if o.durum in ("bekliyor", "hazir") and degisebilir %}{{ islem_dugmesi("kaldir", "Bekleyenlerden kaldır", "carpi", "dugme ikincil tehlikeli-cizgi", "Klip bekleyenler listesinden çıkarılsın mı? Dosya silinmez; istersen geri getirebilirsin.") }}{% endif %}
         {% if o.durum == "elendi" %}{{ islem_dugmesi("kurtar", "Kurtar", "geri", "dugme ikincil", "Elenen klip bekleyenlere alınsın mı? Paylaşırsan jüri kararı senin adına geçersiz sayılır.") }}{% endif %}
         {% if o.durum == "kaldirildi" %}{{ islem_dugmesi("geri_getir", "Bekleyenlere geri getir", "geri") }}{% endif %}

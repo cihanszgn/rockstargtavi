@@ -206,6 +206,8 @@
   "claude_tek_oy": true,
   "biten_yayin": true,
   "tur_suresi": 5,
+  "yayinci_cesitlilik": true,
+  "yayinci_tur_azami": 3,
   "oncelik_paylari": {
    "voice": 1.0,
    "news": 0.8,

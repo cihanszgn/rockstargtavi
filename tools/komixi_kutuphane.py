@@ -231,8 +231,10 @@ def kur(d: pathlib.Path | None = None, manifest_yolu: pathlib.Path | None = None
             ozet.append(oge_ozeti(o, manifest, simdi, hakemler.get(o["id"], "")))
         except (OSError, ValueError, KeyError, TypeError) as e:
             hatalar.append(f"{o['id']}: {type(e).__name__}")
+    import komixi_yukleme_temizlik as kt
+    ozet.extend(kt.cleaned_library_rows(d / "cikti", manifest, {x["kimlik"] for x in ozet}))
     sayim = {k: sum(1 for x in ozet if x["durum"] == k) for k in DURUMLAR}
-    return {"surum": SURUM, "olusturma": _zaman(simdi), "paket_sayisi": len(ogeler), "sayim": sayim,
+    return {"surum": SURUM, "olusturma": _zaman(simdi), "paket_sayisi": len(ozet), "sayim": sayim,
             "ogeler": ozet, "hatalar": hatalar[:20]}
 
 
