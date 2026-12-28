@@ -1,5 +1,101 @@
 [
  {
+  "id": "wizardry-variants-daphne-2-6-5-guncelleme-2026-12-28",
+  "oyun": "Wizardry Variants Daphne",
+  "tarih": "2026-12-28",
+  "tur": "guncelleme",
+  "platform": [
+   "Steam"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Steam",
+    "url": "https://store.steampowered.com/news/app/2379740/view/234913738898017275"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Wizardry Variants Daphne 2.6.5 çıktı: Güncelleme zorunlu",
+    "ozet": "28 Aralık saat 14:00 (JST) itibarıyla oynamak için gereken sürüm, ilerlemeyi durdurabilen savaş hatasını da düzeltiyor.",
+    "metin": "Wizardry Variants Daphne için 2.6.5 güncellemesi 28 Aralık'ta yayımlandı. Duyuruya göre aynı gün Japonya saatiyle (JST) 14:00 itibarıyla oyuna devam edebilmek için bu sürüme geçmek gerekiyor. Steam'de paylaşılan yama notları, savaş sırasında ilerlemeyi engelleyen bir sorunun yanı sıra yeteneklerin işleyişi, ekrandaki etki metinleri ve hesap bağlantısıyla ilgili düzeltmeleri açıklıyor.\n\nDüzeltilen sorunlar arasında ボルダオン savaşında keşiş sınıfının bazı yetenekleri kullanıldığında ilerlemenin durabilmesi bulunuyor. 「鷹の目」 yeteneği kapının ötesine etki ettiğinde kapı arkasında savaş veya tuzak etkisi oluşabilmesi de giderilen hatalardan biri. Savaşta 「逆転の右手」 ile diriltme başarısız olduğunda, ölüme yol açan saldırının etki metninin geç görünmesi düzeltildi. Google Play ゲーム bağlantısını kaldırmayı engelleyebilen hata mesajı ve diğer küçük sorunlar da güncelleme kapsamında ele alındı.\n\nİlerleme engeline takılan oyuncular için başlık ekranındaki seçenekler bölümünden 「強制復旧」 işleminin denenmesi öneriliyor. Mağazada güncelleme düğmesi görünmüyorsa cihazı veya mağaza uygulamasını yeniden başlatıp bir süre sonra tekrar denemek gerekiyor. Oyuncuların belirtilen saatten sonra oyuna girebilmesi için sürümünü güncellemesi gerekiyor.",
+    "etiketler": [
+     "#WizardryVariantsDaphne",
+     "#Steam",
+     "#BugFixes"
+    ]
+   },
+   "en": {
+    "baslik": "Wizardry Variants Daphne 2.6.5 released; update required to play",
+    "ozet": "The required update fixes a battle progression blocker, with version 2.6.5 needed to keep playing from December 28 at 14:00 JST.",
+    "metin": "Wizardry Variants Daphne released its version 2.6.5 update on December 28. Players must install this version to continue playing from 14:00 JST that day. The announcement on Steam details fixes affecting battle progression, skill interactions, the timing of combat messages and the ability to remove an existing account connection.\n\nOne fix addresses battles against ボルダオン, where using certain monk skills could prevent further progress. Another concerns 「鷹の目」: when the skill activated beyond a door, battles or trap effects could occur through that door. The update also corrects delayed display of the fatal attack's effect text after an unsuccessful revival using 「逆転の右手」. An error that could prevent unlinking Google Play ゲーム through the data-linking options has also been addressed, alongside other minor bugs.\n\nPlayers who encounter the progression problem are advised to try 「強制復旧」 from the title screen's options. If the store does not display an update button, the announcement recommends restarting the device or store application and trying again after waiting. Installing the required version is necessary to resume play after the stated cutoff.",
+    "etiketler": [
+     "#WizardryVariantsDaphne",
+     "#Steam",
+     "#BugFixes"
+    ]
+   },
+   "es": {
+    "baslik": "Wizardry Variants Daphne lanza la versión obligatoria 2.6.5",
+    "ozet": "La actualización corrige un bloqueo en combate y es necesaria para seguir jugando desde el 28 de diciembre a las 14:00 (JST).",
+    "metin": "Wizardry Variants Daphne publicó la actualización 2.6.5 el 28 de diciembre. Desde las 14:00 (hora de Japón, JST) de ese mismo día, es necesario instalar esta versión para seguir jugando. El anuncio difundido en Steam detalla correcciones relacionadas con el avance durante los combates, el funcionamiento de habilidades, los mensajes de efectos y la vinculación de cuentas.\n\nEntre los errores corregidos figura un bloqueo que podía impedir continuar al utilizar determinadas habilidades de monje contra ボルダオン. También se ha solucionado que 「鷹の目」 provocara combates o efectos de trampas a través de una puerta al activarse al otro lado. Otro ajuste corrige la aparición tardía del texto de la acción mortal cuando fallaba una resurrección mediante 「逆転の右手」. Además, se ha corregido un error que podía impedir desvincular Google Play ゲーム desde las opciones de vinculación de datos, junto con otros fallos menores.\n\nPara quienes sufran el bloqueo de progreso, el anuncio recomienda probar 「強制復旧」 desde las opciones de la pantalla inicial. Si la tienda no muestra el botón de actualización, aconseja reiniciar el dispositivo o la aplicación de la tienda, esperar y volver a intentarlo.",
+    "etiketler": [
+     "#WizardryVariantsDaphne",
+     "#Steam",
+     "#BugFixes"
+    ]
+   },
+   "fr": {
+    "baslik": "Wizardry Variants Daphne : la mise à jour 2.6.5 devient obligatoire",
+    "ozet": "Le correctif élimine un blocage en combat et doit être installé pour continuer à jouer dès le 28 décembre à 14:00 (JST).",
+    "metin": "Wizardry Variants Daphne a publié sa mise à jour 2.6.5 le 28 décembre. Cette version est nécessaire pour continuer à jouer à partir de 14:00, heure du Japon (JST), le même jour. L'annonce diffusée sur Steam présente des corrections concernant la progression en combat, certaines compétences, l'affichage des effets et la suppression d'une liaison de compte.\n\nLe correctif traite notamment un blocage pouvant survenir lorsque certaines compétences de moine sont utilisées contre ボルダオン. Il corrige également le déclenchement de combats ou d'effets de pièges à travers une porte lorsque 「鷹の目」 s'active de l'autre côté. Un autre problème retardait l'affichage du texte de l'attaque mortelle après l'échec d'une résurrection avec 「逆転の右手」. Une erreur pouvant empêcher de dissocier Google Play ゲーム depuis les options de liaison des données a aussi été corrigée, avec d'autres anomalies mineures.\n\nLes joueurs touchés par le blocage de progression sont invités à essayer 「強制復旧」 dans les options de l'écran titre. Si le bouton de mise à jour n'apparaît pas, l'annonce conseille de redémarrer l'appareil ou l'application de la boutique, puis de réessayer après un délai.",
+    "etiketler": [
+     "#WizardryVariantsDaphne",
+     "#Steam",
+     "#BugFixes"
+    ]
+   },
+   "de": {
+    "baslik": "Wizardry Variants Daphne: Update 2.6.5 ist zum Spielen erforderlich",
+    "ozet": "Der Patch behebt einen Fortschrittsblocker im Kampf und ist seit dem 28. Dezember um 14:00 Uhr (JST) zum Weiterspielen nötig.",
+    "metin": "Wizardry Variants Daphne hat am 28. Dezember das Update 2.6.5 veröffentlicht. Seit 14:00 Uhr japanischer Zeit (JST) desselben Tages ist diese Version erforderlich, um weiterzuspielen. Die auf Steam veröffentlichte Mitteilung beschreibt Korrekturen für blockierten Kampffortschritt, das Verhalten bestimmter Fähigkeiten, die Anzeige von Angriffseffekten und Probleme beim Aufheben einer bestehenden Kontoverknüpfung innerhalb der entsprechenden Optionen.\n\nEin behobener Fehler konnte den Fortschritt im Kampf gegen ボルダオン stoppen, wenn bestimmte Mönchsfähigkeiten eingesetzt wurden. Außerdem konnten Kämpfe oder Falleneffekte durch eine Tür ausgelöst werden, wenn 「鷹の目」 auf der anderen Seite wirkte. Nach einer fehlgeschlagenen Wiederbelebung mit 「逆転の右手」 erschien mitunter der Effekttext des tödlichen Angriffs verspätet; auch dies wurde korrigiert. Hinzu kommt eine Fehlerbehebung für das Aufheben der Verknüpfung mit Google Play ゲーム über die Datenverknüpfungsoptionen. Weitere kleinere Fehler wurden ebenfalls behoben.\n\nBei dem Fortschrittsproblem empfiehlt die Mitteilung, 「強制復旧」 in den Optionen des Titelbildschirms auszuprobieren. Falls die Schaltfläche zum Aktualisieren im Store fehlt, sollen Spieler das Gerät oder die Store-Anwendung neu starten, etwas warten und es erneut versuchen. Die Installation der erforderlichen Version ermöglicht das Weiterspielen nach dem genannten Zeitpunkt.",
+    "etiketler": [
+     "#WizardryVariantsDaphne",
+     "#Steam",
+     "#BugFixes"
+    ]
+   },
+   "nl": {
+    "baslik": "Wizardry Variants Daphne: update 2.6.5 verplicht om verder te spelen",
+    "ozet": "De patch verhelpt vastlopende gevechten en is vanaf 28 december om 14:00 (JST) nodig om toegang tot het spel te houden.",
+    "metin": "Wizardry Variants Daphne heeft op 28 december update 2.6.5 uitgebracht. Vanaf 14:00 Japanse tijd (JST) op diezelfde dag moeten spelers deze versie installeren om verder te kunnen spelen. De aankondiging op Steam beschrijft oplossingen voor vastlopende gevechten, onbedoelde effecten van vaardigheden, vertraagde gevechtsteksten en een fout bij het verwijderen van een accountkoppeling.\n\nEen van de opgeloste problemen kon de voortgang blokkeren wanneer bepaalde monniksvaardigheden tijdens het gevecht tegen ボルダオン werden gebruikt. Ook kon 「鷹の目」 gevechten of valeffecten door een deur heen veroorzaken als de vaardigheid aan de andere kant werd geactiveerd. Daarnaast verscheen de effecttekst van de dodelijke aanval soms te laat na een mislukte wederopstanding met 「逆転の右手」. Verder is een fout aangepakt die het ontkoppelen van Google Play ゲーム via de opties voor gegevenskoppeling kon verhinderen. Ook andere kleine fouten zijn verholpen.\n\nSpelers die door het voortgangsprobleem vastlopen, krijgen het advies om 「強制復旧」 via de opties op het titelscherm te proberen. Verschijnt er geen updateknop in de winkel, dan wordt aangeraden het apparaat of de winkelapp opnieuw te starten, even te wachten en opnieuw te proberen.",
+    "etiketler": [
+     "#WizardryVariantsDaphne",
+     "#Steam",
+     "#BugFixes"
+    ]
+   },
+   "zh": {
+    "baslik": "Wizardry Variants Daphne 2.6.5上线，继续游玩须更新",
+    "ozet": "新补丁修复战斗卡关等问题；自日本时间12月28日14:00起，玩家必须更新至2.6.5才能继续游玩。",
+    "metin": "Wizardry Variants Daphne于12月28日发布2.6.5版本，并要求玩家自当天日本时间14:00起更新后才能继续游玩。Steam上的公告列出了战斗流程、技能效果、战斗文字显示及账号关联方面的修复。对于准备进入游戏的玩家，安装指定版本已经成为继续游玩的必要条件。\n\n本次修复包括在ボルダオン战斗中使用部分武僧技能后，流程可能无法继续的问题。「鷹の目」对门另一侧生效时，可能隔门触发战斗或陷阱效果的异常也已处理。此外，使用「逆転の右手」复活失败后，致死攻击的效果文字可能延迟显示；已关联Google Play ゲーム时，操作解除关联可能报错。上述问题及其他轻微故障均在修复范围内。\n\n如果遇到战斗流程无法继续的情况，公告建议从标题画面的选项中尝试「強制復旧」。若商店没有出现更新按钮，可以重启设备或商店应用，等待一段时间后再次尝试更新。对玩家而言，这次更新既处理了可能阻碍战斗推进的问题，也是指定时间后继续进入游戏所需的操作。",
+    "etiketler": [
+     "#WizardryVariantsDaphne",
+     "#Steam",
+     "#BugFixes"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "wizardry-variants-daphne-2-6-5-guncelleme-2026-12-28",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/2379740/view/234913738898017275",
+   "teyit_zamani": "2026-12-28T09:10:02.913224+00:00",
+   "oyuncuya_fayda": "Oynamaya devam etmek için gereken sürümü, savaşta ilerlemeyi durduran hatanın düzeltmesini ve güncelleme düğmesi görünmediğinde uygulanabilecek adımları öğrenmesini sağlar.",
+   "hype": 3,
+   "eklenme": "2026-12-28T12:17:56.978109+03:00"
+  }
+ },
+ {
   "id": "xbox-series-x25-cekilis-2026-12-28",
   "oyun": "XBOX Series X",
   "tarih": "2026-12-28",
