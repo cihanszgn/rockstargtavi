@@ -1777,6 +1777,10 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                 if platform != "youtube" or anahtar(x, KLIP_ICERIK_DILI, platform, bicim) in kayit:
                     continue
                 e = buyuk_eylem(klip_yolu, x["id"], kayit.get(k), "bilinmiyor")
+                if (e.neden in ("tamamlandi", "sahipsiz_kopya") and not kayit[k].get("bekleyen_url")
+                        and not (ks.bul(klip_manifest, x["id"]) or {}).get("youtube")):
+                    cikti(f"UYARI: {x['id']}: bu dosya daha önce YouTube'a yüklendi ama klipte bağlantısı yok; otomatik onay ikinci "
+                          "kopya yüklemez. Yeniden yüklenecekse klibi elle onaylayın.")
                 if e.tur != "YENI_NIYET":
                     continue  # B06: aday metni niyetteki onaylı sürüm değilse gönderim ertelenir
                 niyet = e.niyet

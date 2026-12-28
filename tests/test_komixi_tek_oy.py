@@ -76,7 +76,7 @@ class _TekOy(ce._Esik, h._Uretim):
         return kbh.uygunluk(self.o, kayit or {}, ort=self.ort(t)).sinif
 
     def neon_dolu(self, simdi=T0):
-        for s, metin in (("gemini", "HTTP 402: Your prepayment credits are depleted"), ("antigravity", "HTTP 429 quota")):
+        for s, metin in (("gemini", "HTTP 402: Your prepayment credits are depleted"), ("antigravity", "HTTP 429 quota exhausted")):
             bm._gercek_kota_kaydet_epoch(s, bm.NEON_MODEL, metin, veri_dizin=self.vd, simdi=simdi, pano_yaz=False,
                                          bitis=T0 + 12 * SAAT)
 
@@ -111,6 +111,13 @@ class _TekOy(ce._Esik, h._Uretim):
 
 
 class Karar(_TekOy):
+
+    def test_eski_belirsiz_429_sogumasi_tek_oy_kaniti_degil(self):
+        self.neon_dolu()
+        bm._gercek_kota_kaydet_epoch("codex", ASTRA, "HTTP 429", veri_dizin=self.vd, simdi=T0,
+                                     pano_yaz=False, bitis=T0+DONUS)
+        self.puan(8)
+        self.bekler(self.hat(T0))
     def test_ikisi_de_kotadaysa_opus_oyuyla_onaylanir_ve_kayit_bunu_acikca_soyler(self):
         k = self.kararli()
         self.assertEqual(self.modeller, [("claude", OPUS)])
@@ -567,7 +574,7 @@ class DonusSaati(_TekOy):
         """Hata metninde saat yoksa bekleme varsayımdır: 2 saat, 402'de tam 6 saat. Kredisi biten API'nin dışındaki satırlarda
         varsayım da sayılır."""
         t = T0 + 30                                                                  # yazılan saat dakikaya yukarı yuvarlanır
-        for ad, metin in (("gemini", "HTTP 429 quota"), ("antigravity", "HTTP 429 quota"), ("antigravity", KREDI), ("codex", KREDI)):
+        for ad, metin in (("gemini", "HTTP 429 quota exhausted"), ("antigravity", "HTTP 429 quota exhausted"), ("antigravity", KREDI), ("codex", KREDI)):
             with self.subTest(ad=ad, metin=metin):
                 self.setUp()
                 self.ikisi_dolu()

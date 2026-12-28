@@ -516,6 +516,21 @@ class X5Gonderici(_Gonderici):
         self.assertEqual(self.k4()["youtube"], rec["url"])
         self.assertEqual(self.k4()["buyuk"]["sahipsiz_video"], [])
 
+    def test_baglantisiz_eski_yukleme_bir_satirla_soylenir(self):
+        """Otomatik onay aynı dosyayı ikinci kez yüklemez; klip YAYINDA görünüp sessizce bağlantısız kalmasın."""
+        url = "https://www.youtube.com/shorts/YT1"
+        for durum, ek, satir in (("tamam", {}, 1), ("sahipsiz", {}, 1), ("tamam", {"bekleyen_url": url}, 0)):
+            with self.subTest(durum=durum, **ek):
+                o = self.oge(otomatik=True)
+                self.klip_yaz({"k4": o})
+                self.niyet_yaz(o, durum=durum, url=url, gizli=True, oturum=None, **ek)
+                ag, satirlar = OturumAg(), []
+                sy.calistir(self.ayarlar(), [], kayit_yolu=self.kayit, manifest_yolu=self.manifest,
+                            tum={**tsy.SIRLAR, **tky.KLIP_SIRLARI}, ag=ag, dry_run=False, bugun=SIMDI_DT.date(), simdi=SIMDI_DT,
+                            cikti=satirlar.append, klip_yolu=self.klip, klip_yalniz={"k4"})
+                self.assertEqual(ag.govdeler, [])
+                self.assertEqual(len([s for s in satirlar if "daha önce" in s and "k4" in s]), satir, satirlar)
+
     def test_t_x5f_oturum_sorgusu_dort_duruma_cevrilir(self):            # B3
         ag = OturumAg()
         rec = {"oturum": ESKI, "boyut": 10}

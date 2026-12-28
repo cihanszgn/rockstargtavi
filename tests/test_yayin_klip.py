@@ -2053,3 +2053,16 @@ class SosyalKaynakDenetimi(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+def test_canli_konusma_zorunluyken_dokum_hatasi_ham_sohbetten_kesmez(tmp_path, monkeypatch):
+    test=CanliKomutuUctanUca()
+    sahte=SahteKick(kahkaha_dalgasi(test.T0,3000))
+    kesilenler=[]
+    def failed(vod, adaylar, *args, **kwargs):
+        assert adaylar, "test must find a raw chat candidate"
+        return adaylar, {"durum":"konuşma katmanı kapalı", "neden":"ses eksik"}
+    monkeypatch.setattr(yk.klip_konusma,"katman",failed)
+    monkeypatch.setattr(yk,"ffmpeg_bul",lambda:"ff")
+    r=test.tur(sahte,tmp_path,kesilenler,test.T0+3150,gecersiz={"konusma":True})[0]
+    assert not kesilenler
+    assert r["konusma"]["durum"] == "konuşma katmanı kapalı"

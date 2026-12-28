@@ -482,8 +482,9 @@ class ScheduledPublisher(x._Gonderici):
               mock.patch.object(ky, "_buyuk_manifest"),
               mock.patch.object(ky, "ayar_oku", return_value={}),
               mock.patch.object(ky, "tara", side_effect=ky.Hata("offline stop")) as selector,
-              mock.patch.object(ky, "manifesti_gonder", side_effect=AssertionError)):
-            self.anahtar(x.KAPALI)
+              mock.patch.object(ky, "manifesti_gonder", side_effect=AssertionError),
+              mock.patch.object(ky, "telegram_gonder", return_value=True) as telegram):  # the failed round raises the alarm:
+            self.anahtar(x.KAPALI)                                                       # it used to reach the owner's phone
             self.assertEqual(job.main([]), 0)
             self.assertEqual(ky.ana(["otomatik-gizli", "--buyuk-model"]), 0)
             self.anahtar(x.ACIK)
@@ -491,6 +492,7 @@ class ScheduledPublisher(x._Gonderici):
             selector.assert_not_called()
             self.assertEqual(job.main([]), 1)
             selector.assert_called_once_with(work, {})
+            telegram.assert_called_once()
 
     def test_scheduled_private_upload_once_and_off_preserves_stores(self):
         sy, ag = x.sy, x.OturumAg()

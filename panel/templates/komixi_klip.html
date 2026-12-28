@@ -75,7 +75,7 @@
     <section class="blok" aria-labelledby="bilgi-baslik">
       <h2 id="bilgi-baslik">Bilgiler</h2>
       <dl class="ozellik">
-        <dt>Durum</dt><dd>{{ DURUM_AD.get(o.durum, o.durum) }}{% if o.onay_durumu and o.onay_durumu != DURUM_AD.get(o.durum) %} <span class="metin-soluk">({{ o.onay_durumu }})</span>{% endif %}</dd>
+        <dt>Durum</dt><dd>{% if o.onay_durumu in ("İkinci hakemi bekliyor", "Hakem bekliyor") %}{{ o.onay_durumu }}{% else %}{{ DURUM_AD.get(o.durum, o.durum) }}{% endif %}{% if o.onay_durumu and o.onay_durumu not in ("İkinci hakemi bekliyor", "Hakem bekliyor") and o.onay_durumu != DURUM_AD.get(o.durum) %} <span class="metin-soluk">({{ o.onay_durumu }})</span>{% endif %}</dd>
         {% if o.neden %}<dt>Neden</dt><dd>{{ o.neden }}</dd>{% endif %}
         <dt>Süre</dt><dd>{{ o.sure_sn|sure }}{% if o.sure_sn > 180 %} <span class="durum-yazi kotu">Shorts sınırı 3 dakika: paylaşılamaz</span>{% endif %}</dd>
         <dt>Görüntü</dt><dd>{{ o.boyut[0] }}×{{ o.boyut[1] }}{% if not o.dikey %} <span class="durum-yazi kotu">dikey değil: Shorts olarak paylaşılamaz</span>{% endif %}</dd>

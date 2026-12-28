@@ -6,6 +6,7 @@ Bu dosya model çalıştırır; haber hattının yayın/commit akışını çal�
 from __future__ import annotations
 
 import hashlib
+import http.client
 from contextlib import closing
 import json
 import math
@@ -126,22 +127,77 @@ def hls_bolumleri(url, metin):
     return result
 
 
-def hls_pencere(bolumler, bas, bit, hedef):
+DILIM_BEKLE = (2, 8)   # sn; inmeyen HLS dilimi bu aralarla yeniden istenir
+
+
+def dilim_indir(url, hedef):
+    """Tek HLS dilimini bütün indirir. None = indi; yoksa son hatanın metni.
+    ffmpeg inmeyen dilimi çıkış kodu 0 ile ve ses çıkarmadan atlar (27.12.2026): eksik ancak burada kesin bilinir."""
+    for bekle in (*DILIM_BEKLE, None):
+        try:
+            bitis, inen = time.monotonic() + 120, 0
+            istek = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+            with urllib.request.urlopen(istek, timeout=20) as r, open(hedef, 'wb') as f:
+                while veri := r.read(1 << 18):
+                    inen += f.write(veri)
+                    if time.monotonic() > bitis:
+                        raise TimeoutError('dilim 120 sn içinde inmedi')
+                boy = r.headers.get('Content-Length')
+            if not inen or boy and inen != int(boy):
+                raise OSError(f'yarım dilim: {inen}/{boy} bayt')
+            return None
+        except (OSError, http.client.HTTPException) as e:
+            hata = f'{type(e).__name__}: {e}'
+        if bekle is not None:
+            time.sleep(bekle)
+    return hata
+
+
+def hls_pencere(bolumler, bas, bit, hedef, indir=False):
+    """Aralığın yerel çalma listesi. indir: dilimler de yanına iner; biri inmezse atlamalı kesim yerine hata."""
+    hedef = pathlib.Path(hedef)
     chosen = [s for s in bolumler if s['bas'] < bit and s['bit'] > bas]
-    if not chosen:
-        raise RuntimeError(f'HLS aralığı yok: {bas:.2f}–{bit:.2f}')
+    if not chosen or bas < chosen[0]['bas'] - .001 or bit > chosen[-1]['bit'] + .001:
+        raise RuntimeError(f'HLS aralığı tam kapsanmıyor: {bas:.2f}–{bit:.2f}')
     for prev, cur in zip(chosen, chosen[1:]):
         if cur['kesinti'] or abs(cur['bas'] - prev['bit']) > .3:
             raise RuntimeError('klip aralığı HLS kesintisini aşıyor')
+    if indir:
+        yerel = []
+        for i, s in enumerate(chosen):
+            ad = f'{hedef.stem}-{i}.ts'
+            hata = dilim_indir(s['url'], hedef.with_name(ad))
+            if hata:
+                raise RuntimeError(f'HLS dilimi inmedi ({s["bas"]:.0f}–{s["bit"]:.0f} sn): {hata}')
+            yerel.append({**s, 'url': ad})
+        chosen = yerel
     text = '#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-PLAYLIST-TYPE:VOD\n'
     text += f'#EXT-X-TARGETDURATION:{math.ceil(max(s["sure"] for s in chosen))}\n#EXT-X-MEDIA-SEQUENCE:0\n'
     text += ''.join(f'#EXTINF:{s["sure"]:.6f},\n{s["url"]}\n' for s in chosen) + '#EXT-X-ENDLIST\n'
-    pathlib.Path(hedef).write_text(text, encoding='utf-8')
+    hedef.write_text(text, encoding='utf-8')
     return max(0, bas-chosen[0]['bas'])
 
 
+def _grup_coz(ff, group, bas, td):
+    """Yerel dilimleri `bas` saniyesinden grubun sonuna kadar çözer. (pcm, hata): uzunluk listeyle tutmazsa hata dolu."""
+    audio = td / 'grup.wav'
+    audio.unlink(missing_ok=True)
+    seek = hls_pencere(group, bas, group[-1]['bit'], td / 'grup.m3u8')
+    r = subprocess.run([ff, '-hide_banner', '-loglevel', 'error', '-y', '-protocol_whitelist', 'file',
+        '-i', str(td / 'grup.m3u8'), '-ss', str(seek), '-vn', '-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le',
+        str(audio)], capture_output=True, timeout=300)
+    ileti = r.stderr.decode('utf-8', 'replace').strip()[-300:]
+    if r.returncode or not audio.exists():
+        return b'', f'ses çözülemedi: {ileti}'
+    with wave.open(str(audio)) as wav:
+        frames = wav.readframes(wav.getnframes())
+    var, olmali = len(frames)/32000, group[-1]['bit'] - bas
+    return frames, f'ses {var:.2f}/{olmali:.2f} sn {ileti}'.strip() if abs(var-olmali) > .5 else None
+
+
 def ses_zamanli(ff, kaynak, bas, bit, hedef):
-    """Kesintiler arasını ayrı indirir, PDT boşluğunu sessizlikle aynı saat ekseninde korur."""
+    """Kesintiler arasını ayrı çözer, boşluğu (listedeki ya da inmeyen dilim) sessizlikle aynı saat ekseninde korur.
+    Dilim eksikse ses `hedef`e değil `.delikli.wav`a yazılır (sonraki tur yeniden indirsin); yol ve delikler döner."""
     hedef = pathlib.Path(hedef)
     if hedef.exists():
         return {'onbellek': True, 'sure_sn': 0}
@@ -150,31 +206,53 @@ def ses_zamanli(ff, kaynak, bas, bit, hedef):
     parts = [s for s in kaynak['bolumler'] if s['bas'] < bit and s['bit'] > bas]
     if not parts:
         raise RuntimeError('istenen ses HLS içinde yok')
-    groups = []
+    delikler, pcm = [], bytearray(round((bit-bas)*16000)*2)
+    # Missing playlist coverage has no segment to fail download; record it explicitly.
+    kapsanan = bas
     for s in parts:
-        if not groups or s['kesinti'] or abs(s['bas']-groups[-1][-1]['bit']) > .3:
-            groups.append([])
-        groups[-1].append(s)
-    pcm = bytearray(round((bit-bas)*16000)*2)
+        if s['bas'] - kapsanan > .001:
+            delikler.append([kapsanan, min(bit, s['bas']), 'HLS listesi aralığı kapsamıyor'])
+        kapsanan = max(kapsanan, s['bit'])
+    if bit - kapsanan > .001:
+        delikler.append([kapsanan, bit, 'HLS listesi aralığı kapsamıyor'])
+
+    def yerlestir(frames, a):
+        offset = round((a-bas)*16000)*2
+        frames = frames[max(0, -offset):]
+        offset = max(0, offset)
+        frames = frames[:len(pcm)-offset]
+        pcm[offset:offset+len(frames)] = frames
+
     with tempfile.TemporaryDirectory(prefix='klip-ses-') as td:
-        for i, group in enumerate(groups):
-            a, b = max(bas, group[0]['bas']), min(bit, group[-1]['bit'])
-            local = pathlib.Path(td) / f'{i}.m3u8'
-            audio = pathlib.Path(td) / f'{i}.wav'
-            seek = hls_pencere(group, a, b, local)
-            r = subprocess.run([ff, '-hide_banner', '-loglevel', 'error', '-y',
-                '-protocol_whitelist', 'file,http,https,tcp,tls,crypto', '-i', str(local), '-ss', str(seek),
-                '-t', str(b-a), '-vn', '-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le', str(audio)],
-                capture_output=True, timeout=300)
-            if r.returncode or not audio.exists():
-                raise RuntimeError('ses indirilemedi: '+r.stderr.decode('utf-8', 'replace')[-500:])
-            with wave.open(str(audio)) as wav:
-                frames = wav.readframes(wav.getnframes())
-            if len(frames)/32000 < b-a-.5:
-                raise RuntimeError(f'yarım zamanlı ses reddedildi: {len(frames)/32000:.2f}/{b-a:.2f}')
-            offset = round((a-bas)*16000)*2
-            frames = frames[:round((b-a)*16000)*2]
-            pcm[offset:offset+len(frames)] = frames
+        td = pathlib.Path(td)
+        groups, onceki_yok, harcanan, neden = [], False, 0, None
+        for i, s in enumerate(parts):
+            # İnmeyen dilimlere pencere başına 3 dk: sunucu yanıt vermiyorsa kalanı da aynı nedenle eksik sayılır.
+            t = time.monotonic()
+            hata = dilim_indir(s['url'], td / f'{i}.ts') if harcanan < 180 else neden
+            if hata:
+                harcanan, neden, onceki_yok = harcanan + time.monotonic() - t, hata, True
+                delikler.append([s['bas'], s['bit'], hata])
+                continue
+            if not groups or onceki_yok or s['kesinti'] or abs(s['bas']-groups[-1][-1]['bit']) > .3:
+                groups.append([])
+            onceki_yok = False
+            groups[-1].append({**s, 'url': f'{i}.ts'})
+        for group in groups:
+            a = max(bas, group[0]['bas'])
+            frames, hata = _grup_coz(ff, group, a, td)
+            if not hata:
+                yerlestir(frames, a)
+                continue
+            # Hangi dilimin kısa olduğu bilinmiyor: her biri kendi saatine ayrı konur, sonrası kaymaz.
+            for s in group:
+                frames, hata = _grup_coz(ff, [s], s['bas'], td)
+                if hata:
+                    delikler.append([s['bas'], s['bit'], hata])
+                else:
+                    yerlestir(frames, s['bas'])
+    if delikler:
+        hedef = hedef.with_suffix('.delikli.wav')
     tmp = hedef.with_suffix('.part.wav')
     with wave.open(str(tmp), 'wb') as wav:
         wav.setnchannels(1)
@@ -182,7 +260,8 @@ def ses_zamanli(ff, kaynak, bas, bit, hedef):
         wav.setframerate(16000)
         wav.writeframes(pcm)
     tmp.replace(hedef)
-    return {'onbellek': False, 'sure_sn': round(time.monotonic()-started, 3)}
+    return {'onbellek': False, 'sure_sn': round(time.monotonic()-started, 3), 'yol': str(hedef),
+            'delikler': sorted(delikler)}
 
 
 def ses_al(ff, url, bas, bit, hedef):
@@ -330,29 +409,42 @@ def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir
     nokta()
     url, bw = ucuz_hls(vod['kaynak'], http)
     bolumler = hls_bolumleri(url, http(url))
-    all_words, measurements = [], []
+    all_words, measurements, eksik = [], [], {}
+    istenen = sum(min((i + 1) * step, vod['sure_sn']) - i * step for i in chunks)
     for i in sorted(chunks):
         core_a, core_b = i * step, min((i + 1) * step, vod['sure_sn'])
         a, b = max(0, core_a - 15), min(vod['sure_sn'], core_b + 15)
         # Global HLS seek, ilerideki bir PTS sıfırlanmasından önce de yanlış yere gidebilir.
         # Kesintili VOD'un eski global-seek önbelleğinin TAMAMI ayrı tutulur.
         pdt = any(s['kesinti'] for s in bolumler)
-        path = folder / (signature + ('-pdt2' if pdt else '')) / f'{i:05d}.json'
+        # HLS guarded-timeline v3 invalidates only requested HLS ASR/WAV chunks; non-HLS and manifests untouched.
+        hls_tag = ['hls3'] if bolumler else []
+        path = folder / (signature + ('-hls3' if bolumler else '') + ('-pdt2' if pdt else '')) / f'{i:05d}.json'
         value = None
         if path.exists():
             value = json.loads(path.read_text(encoding='utf-8'))
-            if value.get('aralik') != [core_a, core_b]:
-                value = None  # eski canlı kuyruğu kısaydı; tamamlanmış parça sanılmaz
+            if value.get('aralik') != [core_a, core_b] or value.get('delikler'):
+                value = None  # eski canlı kuyruğu kısaydı ya da sesi eksikti; tamamlanmış parça sanılmaz
         if value is not None:
             measurements.append({**value['olcum'], 'onbellek': True, 'parca_yolu': str(path)})
         else:
             nokta()
-            key = [SURUM, vod['t0_epoch'], a, b] + (['pdt2'] if pdt else [])
+            key = [SURUM, vod['t0_epoch'], a, b] + hls_tag + (['pdt2'] if pdt else [])
             audio = folder / 'ses' / f'{imza(key)}.wav'
             dl = indir(ff, {'url': url, 'bolumler': bolumler} if bolumler else url, a, b, audio)
+            delikler = dl.get('delikler') or []
+            audio = pathlib.Path(dl.get('yol') or audio)
+            for x, y, neden in delikler:
+                if (x, y) not in eksik:
+                    print(f'  yayın sesi eksik {x:.0f}–{y:.0f} sn (bu aralıktan klip çıkmaz): {neden}',
+                          file=sys.stderr, flush=True)
+                eksik[x, y] = neden
+            toplam = sum(y - x for x, y in eksik)
+            if toplam > max(60, istenen * .1):
+                raise RuntimeError(f'yayın sesinin çoğu inmedi: {toplam:.0f}/{istenen:.0f} sn eksik; {neden}')
             nokta()  # indirme sırasında gelen istek, Whisper yüklenmeden alınır
-            worker = path.with_suffix('.worker.json')
-            if worker.exists():
+            worker = path.with_suffix('.delikli.worker.json' if delikler else '.worker.json')
+            if worker.exists() and not delikler:
                 # Alt süreç bitmiş ama üst süreç çekirdek JSON'unu yazamadan kapanmış olabilir.
                 raw = json.loads(worker.read_text(encoding='utf-8'))
             else:
@@ -368,7 +460,7 @@ def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir
                      'olcum': {**raw['olcum'], 'indirme_sn': dl['sure_sn'],
                      'tahmini_indirme_bayt': int((b-a)*bw/8), 'model': raw['model'],
                      'cihaz': raw['cihaz'], 'geri_dusme': raw.get('geri_dusme', [])},
-                     'aralik': [core_a, core_b]}
+                     'aralik': [core_a, core_b], **({'delikler': delikler} if delikler else {})}
             json_yaz(path, value)
             measurements.append({**value['olcum'], 'onbellek': False, 'parca_yolu': str(path)})
             nokta(tamamlandi=True)  # son parça dahil; yalnız kalıcı kayıt gerçek ilerlemedir
@@ -377,7 +469,7 @@ def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir
         measurements[0]['hls_kesintileri'] = [
             [min(prev['bit'], cur['bas']-.001), max(cur['bas'], prev['bit']+.001)]
             for prev, cur in zip(bolumler, bolumler[1:])
-            if cur['kesinti'] or abs(cur['bas']-prev['bit']) > .3]
+            if cur['kesinti'] or abs(cur['bas']-prev['bit']) > .3] + [list(x) for x in sorted(eksik)]
     return cumleler(all_words), measurements
 
 
@@ -1632,6 +1724,9 @@ def neon_vod_tara(
                     continue
                 if cagir_izle is not None and not proxy_yol.exists():
                     proxy_yol.write_bytes(b'proxy')
+                # Astra ile Claude kesiti karelerden görür, sesini duymaz: pencerenin sözleri yazıyla gider.
+                z_sozler = '\n'.join(f"[{max(0.0, s['bas'] - p_bas):.1f}-{min(proxy_sure, s['bit'] - p_bas):.1f}] {s['metin']}"
+                                     for s in sentences if s['bit'] > p_bas and s['bas'] < p_bit)
                 z_istem = (
                     f'Watch and listen to this low-fps proxy around a chat/laughter peak for streamer "{ad}" '
                     f'(proxy duration {proxy_sure:.1f}s, from t=0.0 to t={proxy_sure:.1f}).\n'
@@ -1640,6 +1735,8 @@ def neon_vod_tara(
                     f'IMPORTANT: Return bas_sn and bit_sn in PROXY-RELATIVE seconds ONLY (between 0.0 and {proxy_sure:.1f}). '
                     'Do NOT add any VOD offset yourself; the caller adds the VOD start offset in code. '
                     'Set gorsel_komedi=true for non-speech comedy.'
+                    + (f'\nTranscript of this proxy, in the same proxy-relative seconds:\n<dokum>\n{z_sozler}\n</dokum>'
+                       if z_sozler else '')
                 )
                 try:
                     z_res = (
@@ -1659,8 +1756,13 @@ def neon_vod_tara(
                         pencere_aralik=(p_bas, p_bit),
                         cumleler=sentences,
                     ))
-                except bm.BuyukModelEngelli:
-                    raise
+                except bm.BuyukModelEngelli as e:
+                    if not judged:
+                        raise
+                    # Bu adım seçmeli ek malzeme: dökümden bulunan anlar onun yüzünden atılmaz (27.12.2026).
+                    print(f'  zirve incelemesi atlandı, dökümden bulunan {len(judged)} an kalıyor: {e}',
+                          file=sys.stderr, flush=True)
+                    break
                 except (OSError, RuntimeError, ValueError):
                     pass
                 finally:

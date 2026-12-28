@@ -630,6 +630,8 @@ def klip_coz(kid: str, k: dict, taban: str, kanal_gor: dict[str, str], kanal_var
         neden = RED_NEDEN.get(str(red.get("neden")), str(red.get("neden") or "").replace("_", " "))
     elif onay:
         durum, durum_ad = "bekliyor", "Onaylandı, hazırlanıyor"
+    elif k.get("otomatik") is True and isinstance(k.get("buyuk"), dict):     # büyük model: karar hakemlerin, Cio'nun değil
+        durum, durum_ad = "bekliyor", "Hakem bekliyor"
     else:
         durum, durum_ad = "bekliyor", "Onay bekliyor"
     if k.get("beklet"):

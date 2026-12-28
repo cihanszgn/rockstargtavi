@@ -15,6 +15,7 @@ import klip_kilit
 
 ARIZA_SINIFLARI = ("BEKLIYOR_KOTA", "BEKLIYOR_TEKRAR", "TIKANDI", "engelli", "engelli_bekliyor", "KanitOkunamadi",
                    "KilitKaydiOkunamadi", "HATA")
+OKUNAMAYAN = ("KanitOkunamadi", "KilitKaydiOkunamadi")
 TEKRAR_ALARMI = 2                                   # one failed attempt is only news once the next one fails too
 SINIF_ADI = {                                       # what the owner reads; the names above stay in the code and the log
     "BEKLIYOR_KOTA": "hakem hakkı dolduğu için bekleyen klip",
@@ -46,6 +47,13 @@ RED_ADI = {"kamera_yok": "yayıncının kamerası yeterince görünmüyor",
            "kopru_ikinci_gecis_onaylamadi": "ikinci hakem onaylamadı",
            "kurulum_ilk_uc_saniyede_degil": "şaka ilk üç saniyede kurulmuyor",
            "juri_yetersiz": "hakemin gösterdiği söz klipte doğrulanamadı"}
+ASTRA_ARIZA_ADI = {                                 # Astra's own faults (`buyuk_model.astra_arizasi`), as the owner reads them
+    "giris": "Astra cevap veremiyor: Codex'in oturumu kapanmış. Codex'i açıp yeniden giriş yapman gerekiyor; "
+             "sonra kendiliğinden devam eder.",
+    "model": "Astra cevap veremiyor: Codex bu modeli tanımıyor. Codex'i güncellemen gerekiyor; sonra kendiliğinden devam eder.",
+    "kurulum": "Astra cevap veremiyor: Codex programı bu bilgisayarda açılmıyor.",
+    "hata": "Astra cevap veremiyor: üst üste hata verdi (hakkı dolmadı). Kendiliğinden yeniden denenecek.",
+}
 PUAN_NEDENLERI = ("komedi_puani_dusuk", "kopru_ikinci_gecis_onaylamadi")     # refusals a seat's score can explain
 
 
@@ -171,9 +179,16 @@ def _neon_donusu(bm, vd, simdi=None) -> float | None:
     return _donus(bm, vd, simdi, "antigravity", bm.NEON_MODEL, "neon", _neon_transport_tavan=_antigravity_tavani(bm))
 
 
+def _astra_ariza_adi(bm, vd, simdi) -> str:
+    """The sentence about Astra's own fault, or "". Every round asks Astra again, so a day-old fault is no evidence."""
+    k = bm.astra_arizasi(vd)
+    return ASTRA_ARIZA_ADI[k["tur"]] if k and simdi - k["zaman_epoch"] < 86400 else ""
+
+
 def _ikinci_hakem(bm, vd, simdi, kim) -> str:
     """Said while a judge scores the clips but none of them can pass. Claude scores: both second judges are out, and one
-    vote is not enough (setting off, or one of the two is back soon). Astra scores: Claude cannot answer. Else ""."""
+    vote is not enough (setting off, one of the two is back soon, or Astra is not out of quota but faulty). Astra scores:
+    Claude cannot answer. Else ""."""
     import bm_claude as bc
     import klip_juri as kj
     neon = _neon_donusu(bm, vd, simdi)
@@ -187,14 +202,54 @@ def _ikinci_hakem(bm, vd, simdi, kim) -> str:
             if not bc.hak_var(vd, bc.gunluk_tavan(bm.buyuk_model_ayari()), simdi, rol):
                 ep = max(ep or 0, bm._tarih_epoch(bm._ist_yarin_gece_yarisi_str(simdi)))
         return ("Astra'nın geçirdiği klipler ikinci hakem Claude'u bekliyor: Claude şu an kullanılamıyor"
-                + (f" (dönüş: {_saat(ep)})." if ep else "."))
+                + (f" (dönüş: {_saat(ep)})." if ep else f"; Gemini'nin dönüşü: {_saat(neon)}."))
     donus = (neon, _donus(bm, vd, simdi, "codex", bm.ASTRA_MODEL, "astra"))
+    if kim == "claude" and neon is not None and donus[1] is None and _astra_ariza_adi(bm, vd, simdi):
+        return f"Puanı yeten klipler ikinci hakemi bekliyor: Gemini'nin hakkı dolu (dönüş: {_saat(neon)}), Astra cevap veremiyor."
     if kim != "claude" or None in donus:
         return ""
     if kj.tek_oy_acik({"buyuk_model": bm.buyuk_model_ayari()}) and min(donus) - simdi > kj.TEK_OY_EN_AZ_SN:
         return ""
     return ("Puanı yeten klipler ikinci hakemi bekliyor: Astra'nın da Gemini'nin de hakkı dolu "
             f"(en erken dönüş: {_saat(min(donus))}).")
+
+
+def bekleme(bm, vd, simdi) -> tuple[list[str], float | None, bool | None]:
+    """What the waiting clips wait for, for the daily alarm and the daily summary alike: (sentences, quota return, blocked;
+    None when that record cannot be read).
+    The sentence about the second judge names its own hour, so no other one is given beside it."""
+    import bm_engel
+    durum = bm_engel.kanal_durumu("komixi", simdi, veri_dizin=vd)
+    engelli, bitis = bool(durum.get("engelli")), durum.get("bitis_epoch")
+    if engelli and bm.astra_arizasi(vd):
+        bitis = max(filter(None, (_kota_bitisi(bm, k) for k in bm_engel.aktif(simdi, veri_dizin=vd)
+                                  if k.kanal in ("komixi", "hepsi"))), default=None)
+    if not engelli:
+        try:
+            an = bm._tarih_epoch(bm_depo.oku_sikica(vd / "engelli.json")[0].get("en_erken_sifirlama")) or 0
+            bitis = an if an > simdi else None
+        except bm_depo.DepoYok:
+            pass
+        except Exception:
+            engelli = None
+    cumleler = []
+    with contextlib.suppress(Exception):             # the report goes out without these sentences rather than not at all
+        if bm.buyuk_model_ayari().get("claude_yedek") is True:
+            if ikinci := _ikinci_hakem(bm, vd, simdi, degerlendiren(bm, vd, simdi)[0]):
+                cumleler, bitis = [ikinci], None
+            if ariza := _astra_ariza_adi(bm, vd, simdi):
+                cumleler.append(ariza)
+    return cumleler, bitis, engelli
+
+
+def _kota_bitisi(bm, k) -> float | None:
+    """When a blocked call's quota returns. The pause after Astra's own fault is no quota, though the call may be
+    repeated at its end: the hour then comes from the other providers, if there is one."""
+    satirlar = [s for s in (k.saglayicilar or {}).values() if isinstance(s, dict)]
+    if not any(s.get("durum") == "ariza" for s in satirlar):
+        return k.bitis_epoch
+    return min(filter(None, (bm._tarih_epoch(str(s.get("sifirlama") or "")) for s in satirlar if s.get("durum") != "ariza")),
+               default=None)
 
 
 def degerlendiren(bm, vd, simdi=None) -> tuple[str, float | None]:
@@ -217,7 +272,8 @@ def _astra_var(bm, vd, simdi) -> bool:
 
 
 def nobet_bildir(*, calisma, cikti, simdi=None):
-    """One Telegram line per change of the judging seat (Neon, Astra, Claude, nobody) and one when paid use closed Claude.
+    """One Telegram line per change of the judging seat (Neon, Astra, Claude, nobody), one when paid use closed Claude and
+    one when Astra meets a fault that cannot clear by itself (a passing one is left to the daily alarm) or is over it.
     The state file holds what the owner was last TOLD, so an undelivered line is retried by the next round."""
     try:
         import bm_claude
@@ -239,6 +295,11 @@ def nobet_bildir(*, calisma, cikti, simdi=None):
             bitis = None if kim == "neon" else _neon_donusu(bm, vd, simdi)
             yeni = {"kim": kim, "ucretli": (ucretli.get("zaman") or "?") if ucretli else None,
                     "zaman": eski.get("zaman", 0) if kim == onceki else an}
+            ariza, soylenen = (bm.astra_arizasi(vd) or {}).get("tur"), eski.get("ariza")
+            if ariza == "hata":
+                ariza = soylenen
+            if ariza:
+                yeni["ariza"] = ariza
             ne_zaman = f" (Gemini'nin bekleme sonu: {_saat(bitis)})" if bitis else ""
             satirlar = []
             if ucretli and yeni["ucretli"] != eski.get("ucretli"):
@@ -252,6 +313,8 @@ def nobet_bildir(*, calisma, cikti, simdi=None):
                                  "claude": "Gemini'nin hakkı dolu, Astra da kullanılamıyor, "
                                            f"klipleri Claude değerlendiriyor{ne_zaman}.",
                                  "yok": f"Gemini'den sonra Astra da Claude da kullanılamıyor, klipler bekliyor{ne_zaman}."}[kim])
+            if ariza != soylenen:
+                satirlar.append(ASTRA_ARIZA_ADI[ariza] if ariza else "Astra yeniden cevap veriyor.")
             if satirlar and (ikinci := _ikinci_hakem(bm, vd, an, kim)):
                 satirlar.append(ikinci)
             if satirlar and not _telegram("Komixi: " + "\n".join(satirlar)):
@@ -317,9 +380,9 @@ def butce_gunlugu(cikti, *, veri_dizin=None, simdi=None):
         cikti(f"Komixi bütçesi: okunamadı ({type(e).__name__})")
 
 
-def sessiz_alarm(*, calisma, cikti, simdi, bekliyor, kayit, nedenler, sifirlama=None, red=None, ikinci=""):
+def sessiz_alarm(*, calisma, cikti, simdi, bekliyor, kayit, nedenler, sifirlama=None, red=None, bekleme=()):
     """Durumu göndermeden önce rezerve eder: ağ hatasında bile aynı gün ikinci deneme yoktur. `sifirlama`: kotanın
-    dönüş anı; `ikinci`: ikinci hakem bekleniyorsa onu söyleyen cümle."""
+    dönüş anı; `bekleme`: kliplerin neyi beklediğini söyleyen cümleler."""
     try:
         son = max((_epoch(v.get("zaman") or v.get("niyet_zamani")) for v in gizli_tamam(kayit).values()), default=0)
         ariza = any(nedenler.get(n) for n in ARIZA_SINIFLARI)
@@ -338,15 +401,16 @@ def sessiz_alarm(*, calisma, cikti, simdi, bekliyor, kayit, nedenler, sifirlama=
                 return
             bm_depo.yaz_atomik(yol, {"gun": gun})
         baslik = ("son 24 saatte gizli YouTube yüklemesi yok" if simdi - son >= 86400
-                  else "otomatik gizli YouTube yükleme hatası")
+                  else "otomatik gizli YouTube yükleme hatası" if nedenler.get("HATA")
+                  else "klip hattında okunamayan kayıt var" if any(nedenler.get(n) for n in OKUNAMAYAN)
+                  else "klipler bekliyor, yükleme hatası yok")
         adlar = Counter()
         for n, s in sorted(nedenler.items()):
             adlar[SINIF_ADI.get(n, SINIFI_BELIRSIZ)] += s
         metin = (f"Komixi: {baslik}; bekleyen: {bekliyor}.\n"
                  + ("\n".join(f"{ad}: {s}" for ad, s in adlar.items() if s)
                     or ("" if red else f"{SINIFI_BELIRSIZ}: {bekliyor}"))).rstrip("\n")
-        if ikinci:
-            metin += f"\n{ikinci}"
+        metin += "".join(f"\n{c}" for c in bekleme)
         if red:
             metin += (f"\nSon 24 saatte {red['adet']} klip elendi, geçen yok. Nedeni: "
                       + ", ".join(f"{ad} ({n})" for ad, n in red["nedenler"]) + ".")
@@ -429,7 +493,6 @@ def tur_sonu(*, calisma, cikti, satirlar, bekliyor, simdi, kayit=None, uygun=0, 
     """Kuyruk ve engel kanıtlarını yalnız okur; durum bozuksa sessiz kalmak yerine sınıfını bildirir."""
     try:
         import buyuk_model as bm
-        import bm_engel
         import klip_yayin
         vd = bm.veri_dizini()
         nedenler = Counter()
@@ -470,26 +533,13 @@ def tur_sonu(*, calisma, cikti, satirlar, bekliyor, simdi, kayit=None, uygun=0, 
                 nedenler[n] = max(nedenler[n], s)
         except Exception:
             nedenler["KanitOkunamadi"] += 1
-        sifirlama = None
-        durum = bm_engel.kanal_durumu("komixi", simdi, veri_dizin=vd)
-        if durum.get("engelli"):
+        cumleler, sifirlama, engelli = bekleme(bm, vd, simdi)
+        if engelli:
             nedenler["engelli"] = max(1, nedenler["engelli"])
-            sifirlama = durum["bitis_epoch"]
-        else:
-            try:
-                eski, _ = bm_depo.oku_sikica(vd / "engelli.json")
-                if (an := bm._tarih_epoch(eski.get("en_erken_sifirlama")) or 0) > simdi:
-                    sifirlama = an
-            except bm_depo.DepoYok:
-                pass
-            except Exception:
-                nedenler["KanitOkunamadi"] += 1
-        ikinci = ""
-        with contextlib.suppress(Exception):         # the alarm goes out without this sentence rather than not at all
-            if bm.buyuk_model_ayari().get("claude_yedek") is True:
-                ikinci = _ikinci_hakem(bm, vd, simdi, degerlendiren(bm, vd, simdi)[0])
+        elif engelli is None:
+            nedenler["KanitOkunamadi"] += 1
         sessiz_alarm(calisma=calisma, cikti=cikti, simdi=simdi, bekliyor=uygun,
                      kayit=klip_yayin.gonderilenler_oku() if kayit is None else kayit,
-                     nedenler=nedenler, sifirlama=sifirlama, red=red, ikinci=ikinci)
+                     nedenler=nedenler, sifirlama=sifirlama, red=red, bekleme=cumleler)
     except Exception as e:
         cikti(f"UYARI: tur gözlemi tamamlanamadı: {type(e).__name__}")

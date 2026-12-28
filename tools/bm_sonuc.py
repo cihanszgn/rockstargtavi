@@ -169,6 +169,8 @@ def siniflandir(exc, *, simdi=None) -> Sonuc:
         return Sonuc.gecici("zaman_asimi")
     if isinstance(exc, OSError):
         return Sonuc.gecici(f"os_hatasi:{type(exc).__name__}")
+    if getattr(exc, "astra_ariza", False):  # Astra'nın kendi arızası klibin denemesi değildir (gönderim makbuzu geri verildi)
+        return Sonuc.gecici(f"hata:{type(exc).__name__}", bekle_epoch=_an(simdi) + _bekleme_sn(1))
     return Sonuc.gecici(f"hata:{type(exc).__name__}")
 
 

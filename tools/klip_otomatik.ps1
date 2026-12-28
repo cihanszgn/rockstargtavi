@@ -9,6 +9,12 @@ foreach ($ad in 'py', 'python') {
 }
 if (-not $py) { Write-Error 'Python bulunamadi (py/python).'; exit 2 }
 $env:PYTHONUTF8 = '1'
+# Gorev durdurulunca Windows yalniz conhost'u kapatir: tur bu sureclerden biri kapaninca kendini kapatir (gorev_bekcisi).
+$env:KLIP_TUR_BASLATAN = "$PID"
+try {
+    $ust = Get-Process -Id (Get-CimInstance Win32_Process -Filter "ProcessId=$PID").ParentProcessId
+    if ($ust.ProcessName -eq 'conhost') { $env:KLIP_TUR_BASLATAN = "$PID,$($ust.Id)" }
+} catch { }
 Set-Location $kok
 if ((Split-Path -Leaf $py) -ieq 'py.exe') { & $py -3 $betik } else { & $py $betik }
 exit $LASTEXITCODE

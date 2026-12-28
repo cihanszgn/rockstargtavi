@@ -3,6 +3,7 @@ import datetime as dt
 import json
 import pathlib
 import sys
+import types
 from concurrent.futures import ThreadPoolExecutor
 
 import pytest
@@ -618,6 +619,121 @@ def test_owner_is_told_that_clips_wait_for_the_second_judge_and_until_when(seat,
     back["codex"] = 5 * hour
     blocked(10)                                                      # no first judge either
     assert not any("ikinci hakem" in m for m in both(11))
+
+
+# ------------------------------------------------------------------------------ Astra'nın kendi arızası, tek dönüş saati, başlık
+@pytest.fixture
+def fault(seat, monkeypatch):
+    """Neon out until 16:00 tomorrow, Astra not on any quota pause; `ends(...)` gives the texts of one round's end."""
+    import buyuk_model as bm
+    tell, answers, blocked, flags, messages, vd, now = seat
+    monkeypatch.setattr(bm, "saglayici_soguma_bitisi",
+                        lambda s, m, **kw: (now + 25 * 3600, "limit") if s in ("gemini", "antigravity") else (None, None))
+
+    def ends(when, rows=("a: BEKLIYOR_KOTA",), kayit=None):
+        messages.clear()
+        (vd.parent / "klip-sessiz-alarm.json").unlink(missing_ok=True)
+        kg.tur_sonu(calisma=vd.parent, cikti=lambda s: None, satirlar=list(rows), bekliyor=0, simdi=now + when, kayit=kayit or {})
+        return "".join(messages)
+
+    return ends, lambda kind, when: bm._astra_ariza_yaz(vd, kind, now + when)
+
+
+def test_astra_login_fault_is_named_once_and_its_end_too(seat, fault):
+    import buyuk_model as bm
+    tell, answers, blocked, flags, messages, vd, now = seat
+    ends, breaks = fault
+    answers("claude", 1)
+    assert tell(2) == 1 and "ikinci hakem" not in messages[0]
+    breaks("giris", 3)
+    assert [tell(4), tell(5)] == [2, 2]                              # the judge is the same; the fault is the news
+    for part in ("Astra", "Codex", "yeniden giriş", "ikinci hakemi bekliyor"):
+        assert part in messages[1]
+    assert "Gemini'nin hakkı dolu, Astra da" not in messages[1]
+    breaks("giris", 3 * 3600)
+    assert tell(3 * 3600 + 1) == 2                                   # the next round met the same fault
+    breaks("hata", 6 * 3600)
+    assert tell(6 * 3600 + 1) == 2                                   # nothing the owner could do; the daily alarm has it
+    (vd / bm.ASTRA_ARIZA_AD).unlink()                                # Astra answered
+    assert [tell(7 * 3600), tell(7 * 3600 + 1)] == [3, 3] and "Astra yeniden cevap veriyor" in messages[2]
+    breaks("model", 8 * 3600)
+    assert tell(8 * 3600 + 1) == 4 and "Codex" in messages[3] and "güncel" in messages[3] and "giriş" not in messages[3]
+    flags["claude_yedek"] = False
+    breaks("kurulum", 9 * 3600)
+    assert tell(9 * 3600 + 1) == 4
+
+
+@pytest.mark.parametrize("kind,word", [("giris", "yeniden giriş"), ("model", "güncel"), ("kurulum", "açılmıyor"),
+                                       ("hata", "üst üste hata")])
+def test_daily_alarm_names_astras_fault_with_only_geminis_return_time(seat, fault, kind, word):
+    ends, breaks = fault
+    seat[1]("claude", 1)
+    breaks(kind, 2)
+    text = ends(3)
+    assert "Astra" in text and word in text
+    assert "ikinci hakemi bekliyor: Gemini'nin hakkı dolu (dönüş: 22.12 16:00), Astra cevap veremiyor." in text
+    assert text.count(":00)") == 1 and "Kota sıfırlanması" not in text
+    assert "Astra" not in ends(2 + 86400)                            # not asked for a day: an old fault is no news
+
+
+def test_astras_fault_does_not_count_as_the_single_vote_case(seat, fault):
+    ends, breaks = fault
+    seat[3].update(claude_tek_oy=True, claude_min_puan=6)
+    seat[1]("claude", 1)
+    breaks("giris", 2)
+    assert "ikinci hakemi bekliyor" in ends(3)
+
+
+def test_the_alarm_gives_one_return_time(seat, fault, monkeypatch):
+    """The blocked-channel record is older than the sentence about the second judge and named another hour beside it."""
+    import bm_claude as bc
+    import buyuk_model as bm
+    import bm_engel
+    ends, _ = fault
+    now = seat[-1]
+    seat[1]("claude", 1)
+    event = dict(kanal="komixi", saglayicilar={}, bitis_epoch=now + 7200)
+    monkeypatch.setattr(bm_engel, "aktif", lambda *a, **kw: [types.SimpleNamespace(**event)])
+    assert "Kota sıfırlanması: 21.12 17:00" in ends(3)
+    monkeypatch.setattr(bm, "saglayici_soguma_bitisi", lambda s, m, **kw: (now + 25 * 3600, "limit"))
+    text = ends(4)
+    assert "(en erken dönüş: 22.12 16:00)" in text and "Kota sıfırlanması" not in text
+    bc.ucretli_kapat(seat[-2], "test", now)                          # Astra scores, Claude is closed without an end
+    seat[1]("codex", 5)
+    text = ends(6)
+    assert "Claude'u bekliyor: Claude şu an kullanılamıyor; Gemini'nin dönüşü: 22.12 16:00." in text
+    assert "Kota sıfırlanması" not in text
+
+
+def test_the_end_of_astras_pause_is_not_called_a_quota_reset(seat, fault, monkeypatch):
+    import buyuk_model as bm
+    import bm_engel
+    ends, breaks = fault
+    now = seat[-1]
+    rows = {"codex/a": {"durum": "ariza", "sifirlama": bm._ist_sonra_str(0, now + 7200)},
+            "gemini/n": {"durum": "kota_soguma", "sifirlama": bm._ist_sonra_str(0, now + 90000)}}
+    event = types.SimpleNamespace(kanal="komixi", saglayicilar=rows, bitis_epoch=now + 7200)
+    monkeypatch.setattr(bm_engel, "aktif", lambda *a, **kw: [event])
+    breaks("giris", 2)
+    assert "Kota sıfırlanması: 22.12 16:00" in ends(3)
+    del rows["gemini/n"]
+    assert "Kota sıfırlanması" not in ends(4) and "yeniden giriş" in ends(5)
+
+
+def test_headline_says_what_happened(alarm):
+    run, messages, _, work, now = alarm
+
+    def head(age, **reasons):
+        (work / "klip-sessiz-alarm.json").unlink(missing_ok=True)
+        run(kayit={"a": record(now - age)}, nedenler=reasons)
+        return messages[-1].split(";")[0]
+    failed = "Komixi: otomatik gizli YouTube yükleme hatası"
+    for name in ("BEKLIYOR_KOTA", "BEKLIYOR_TEKRAR", "TIKANDI", "engelli", "engelli_bekliyor"):
+        assert head(3600, **{name: 1}) == "Komixi: klipler bekliyor, yükleme hatası yok"
+        assert head(3600, **{name: 1, "HATA": 1}) == failed
+    assert head(3600, HATA=1) == failed
+    assert head(3600, KanitOkunamadi=1) == "Komixi: klip hattında okunamayan kayıt var"
+    assert head(90000, BEKLIYOR_KOTA=1, HATA=1) == "Komixi: son 24 saatte gizli YouTube yüklemesi yok"
 
 
 def test_paid_use_is_told_once_until_the_owner_reopens(seat):

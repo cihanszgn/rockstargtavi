@@ -10,6 +10,7 @@ import contextlib
 import copy
 import dataclasses
 import hashlib
+import inspect
 import json
 import os
 import pathlib
@@ -118,8 +119,23 @@ class _Kos:
     def cagir(self, rol, istem, gonderim, **kw) -> dict:
         if self.o.get("_oncelik"):
             kw["oncelik"] = self.o["_oncelik"]                  # geçiş yeniden incelemesi `backfill` payından (satır 10)
-        return bm.cagir(rol, istem, yedek_izin=False, tek_gonderim=True, gonderim=gonderim, ayar=self.ort.ayar,
-                        veri_dizin=self.ort.veri_dizin, simdi=_canli_saat(self.ort)(), calistirici=self.ort.calistirici, **kw)
+        an = _canli_saat(self.ort)()
+        try:
+            return bm.cagir(rol, istem, yedek_izin=False, tek_gonderim=True, gonderim=gonderim, ayar=self.ort.ayar,
+                            veri_dizin=self.ort.veri_dizin, simdi=an, calistirici=self.ort.calistirici,
+                            astra_ariza=bool(self.depo.get("astra_ariza")), astra_bekle=_astra_bekle(self.depo, self.A.sha256, an),
+                            astra_bekle_yaz=self._astra_ariza_yaz, **kw)
+        except bm.BuyukModelHatasi as e:
+            if getattr(e, "astra_ariza", False):
+                self._astra_ariza_yaz()                         # ilk arıza: kısa bekleyip Astra'ya bir kez daha sorulur
+            raise
+
+    def _astra_ariza_yaz(self, bekle_epoch=None) -> None:
+        """Klip Astra'nın bir arızasıyla karşılaştı. `bekle_epoch`: yerine başkasına geçildi; bu klip için Astra'ya o saate
+        kadar hangi koltukta olursa olsun yeniden sorulmaz."""
+        self.depo["astra_ariza"] = {"medya_sha256": self.A.sha256, "bekle_epoch": bekle_epoch}
+        with contextlib.suppress(OSError, bm_depo.KilitAlinamadi, bm_depo.DepoBozuk):
+            _depo_yaz(self.ort, self.o["id"], "astra_ariza", self.depo["astra_ariza"])
 
 
 # ---------------------------------------------------------------------------------------------------- aşama deposu (F8)
@@ -134,7 +150,7 @@ def _depo_oku(ort: Ortam, clip: str) -> dict:
     except (bm_depo.DepoYok, bm_depo.DepoBozuk):
         return {}                                   # okunamayan depo = sonuç yok: yeniden değerlendirilir
     return {ad: deger for ad, deger in kayitlar.items()
-            if ad in ("baglanti", "tek_oy") or _tamamlanmis(ort, deger)} if isinstance(kayitlar, dict) else {}
+            if ad in ("baglanti", "tek_oy", "astra_ariza") or _tamamlanmis(ort, deger)} if isinstance(kayitlar, dict) else {}
 
 
 def _tamamlanmis(ort, deger):
@@ -169,6 +185,23 @@ def _kanit(kayit: dict) -> kk.Kanit:
 
 
 # ---------------------------------------------------------------------------------------------------- aşama sarmalayıcı
+def _surum_uyumlu(cagir) -> bool:
+    try:
+        return {"astra_ariza", "astra_bekle", "astra_bekle_yaz"} <= set(inspect.signature(cagir).parameters)
+    except (TypeError, ValueError):
+        return False
+
+
+SURUM_UYUMLU = _surum_uyumlu(bm.cagir)      # tur sürerken kod değişirse yeni hat eski `buyuk_model`i yüklü bulabilir
+
+
+def _astra_bekle(depo: dict, sha: str, an: float) -> float | None:
+    """Bu dosya için Astra'ya yeniden sorulacak an; beklenmiyorsa None. Yeniden üretilen klip beklemeyi devralmaz."""
+    k = depo.get("astra_ariza")
+    ep = k.get("bekle_epoch") if isinstance(k, dict) and k.get("medya_sha256") == sha else None
+    return float(ep) if _sayi(ep) and 0 < ep - an <= bm.ASTRA_KLIP_BEKLE_SN else None
+
+
 def _astra_ilk(depo: dict) -> bool:
     """İlk koltuğu Astra doldurmuş (Neon yoktu): ikinci koltuk Claude'undur (Cio, 2026-12-27)."""
     ilk = depo.get("inceleme")
@@ -176,13 +209,14 @@ def _astra_ilk(depo: dict) -> bool:
     return isinstance(oy, dict) and kj.buyuk_aile(oy.get("model")) == "gpt"
 
 
-def _kota_gec(ort: Ortam, ad: str, depo: dict, oncelik=None) -> bool:
+def _kota_gec(ort: Ortam, ad: str, depo: dict, sha: str, oncelik=None) -> bool:
     """Kota yüzünden bekleyen aşamayı şu an başka bir hakem alabilir mi; alabiliyorsa dolu olanın dönüşü beklenmez. Neon ya
     da Claude ilk oyundan sonra ikinci koltuğu Claude devralmaz; o koltuk Astra ya da Neon dönene kadar bekler."""
     kw = {"ayar": ort.ayar, "veri_dizin": ort.veri_dizin, "simdi": _canli_saat(ort)()}
     if ad == "inceleme":
         return (bm.claude_devralabilir("komixi_klip_incele", **kw)
-                or bm.astra_devralabilir("komixi_klip_incele", oncelik=oncelik or "komixi", **kw))
+                or (_astra_bekle(depo, sha, kw["simdi"]) is None
+                    and bm.astra_devralabilir("komixi_klip_incele", oncelik=oncelik or "komixi", **kw)))
     return ad == "juri_astra" and _astra_ilk(depo) and bm.claude_devralabilir("komixi_juri_ikinci_claude", **kw)
 
 
@@ -202,10 +236,12 @@ def _asama(k: _Kos, ad: str, uret, saglayicilar=()) -> bs.Sonuc:
             return bs.Sonuc.tamam(eski)
     if k.kuru:
         return bs.Sonuc.gecici("sirada")
+    if not SURUM_UYUMLU:
+        return bs.Sonuc.gecici("surum_karisik")     # deneme alınmadan: klip sıradaki turu bekler
     vd, an = k.ort.veri_dizin, _canli_saat(k.ort)
     kimlik = bs.Kimlik(k.o["id"], k.A.sha256, ad, KURAL_AD)
     izin = bs.deneme_al(kimlik, veri_dizin=vd, simdi=an, saglayicilar=saglayicilar,
-                         kota_gec=_kota_gec(k.ort, ad, k.depo, k.o.get("_oncelik")))
+                         kota_gec=_kota_gec(k.ort, ad, k.depo, k.A.sha256, k.o.get("_oncelik")))
     if not izin.var:
         return bs.Sonuc.gecici(izin.neden, bekle_epoch=izin.sonraki_epoch)
 
@@ -823,7 +859,7 @@ def _alt(o, kayit: dict, ort: Ortam) -> tuple[Uygunluk, str | None]:
     for an, k in denemeler.items():
         _, medya, asama = an.split("|")[:3]
         if medya == a.sha256 and k["sonraki_epoch"] > ort.simdi:
-            bitis = bs.bekleme_bitisi(k, kota_gec=_kota_gec(ort, asama, _depo_oku(ort, o["id"]), o.get("_oncelik")))
+            bitis = bs.bekleme_bitisi(k, kota_gec=_kota_gec(ort, asama, _depo_oku(ort, o["id"]), a.sha256, o.get("_oncelik")))
             if bitis > ort.simdi:
                 bek.append((bitis, asama, k["son_neden"]))
     if bek:

@@ -119,7 +119,19 @@ def _juri_puani(paket: dict, kayit: dict) -> float | None:
     return None
 
 
-def oge_ozeti(o: dict, manifest: dict, simdi: float | None = None) -> dict:
+def hakem_bekleyenler() -> dict[str, str]:
+    """{klip: yazı}: büyük modelde hakemin cevabını bekleyen klipler (hattın yerel bekleme listesinden); okunamazsa boş."""
+    import bm_depo
+    import buyuk_model as bm
+    try:
+        satirlar = bm_depo.oku_sikica(bm.veri_dizini() / "bekleyenler.json")[0]["kayitlar"] if bm.komixi_etkin_mi() else {}
+        return {c: "İkinci hakemi bekliyor" if "(juri_astra," in str(r.get("neden")) else "Hakem bekliyor"
+                for c, r in satirlar.items() if isinstance(r, dict) and r.get("sinif") in ("BEKLIYOR_KOTA", "BEKLIYOR_TEKRAR")}
+    except Exception:                                # bilgi amaçlı yazı; kütüphaneyi durdurmaz
+        return {}
+
+
+def oge_ozeti(o: dict, manifest: dict, simdi: float | None = None, hakem: str = "") -> dict:
     simdi = simdi if simdi is not None else dt.datetime.now(dt.timezone.utc).timestamp()
     kayit = (manifest.get("ogeler") or {}).get(o["id"]) or {}
     paket = o["paket"]
@@ -159,6 +171,8 @@ def oge_ozeti(o: dict, manifest: dict, simdi: float | None = None) -> dict:
             neden = "Önceki onay geçersiz: klip sonradan değişti; Paylaş'ta yeniden denetlenir."
         elif kurtar:
             neden = "Cio elendi kararını geri aldı; Paylaş'ta jüri kararı Cio adına geçersiz sayılır."
+        elif hakem and sinif == "yok":
+            etiket = hakem
     yas_gun = (simdi - uretim) / 86400
     saklama = YAYIN_SAKLAMA_GUN if durum == "yayinda" else BEKLEME_SAKLAMA_GUN
     yayinda = kayit.get("yayinda") if isinstance(kayit.get("yayinda"), dict) else {}
@@ -187,7 +201,7 @@ def oge_ozeti(o: dict, manifest: dict, simdi: float | None = None) -> dict:
         "elle_metin": "metin" in (o.get("elle") or {}),
         "sure_sn": round(sure_kalan, 1), "sure_ozgun": round(sure_ozgun, 1), "boyut": [gen, yuk], "dikey": dikey,
         "juri_puani": _juri_puani(paket, kayit),
-        "durum": durum, "durum_ad": DURUM_AD[durum], "neden": neden, "onay_durumu": etiket,
+        "durum": durum, "durum_ad": etiket if hakem and etiket == hakem else DURUM_AD[durum], "neden": neden, "onay_durumu": etiket,
         "kurtarildi": kurtar,
         "temiz": bool(yan), "temiz_neden": temiz_neden, "temiz_uretilebilir": not yan and not engel,
         "yazi": {"metin": aciklama.get("metin") or "", "stil": aciklama.get("stil") or "",
@@ -211,9 +225,10 @@ def kur(d: pathlib.Path | None = None, manifest_yolu: pathlib.Path | None = None
     simdi = dt.datetime.now(dt.timezone.utc).timestamp()
     ozet = []
     hatalar = []
+    hakemler = hakem_bekleyenler()
     for o in ogeler:
         try:
-            ozet.append(oge_ozeti(o, manifest, simdi))
+            ozet.append(oge_ozeti(o, manifest, simdi, hakemler.get(o["id"], "")))
         except (OSError, ValueError, KeyError, TypeError) as e:
             hatalar.append(f"{o['id']}: {type(e).__name__}")
     sayim = {k: sum(1 for x in ozet if x["durum"] == k) for k in DURUMLAR}

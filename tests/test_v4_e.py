@@ -8,6 +8,7 @@ from __future__ import annotations
 import ast
 import contextlib
 import copy
+import dataclasses
 import hashlib
 import io
 import json
@@ -372,7 +373,7 @@ class Yedek(_Erken):
         i = self.klip("a")
         bilgiler, notlar = self.yedek()
         p = self.paket("a")
-        self.assertEqual((bilgiler, notlar, self.cagrilar), ([f"Neon inceleme onaylandı: {i}"], [], ["gemini"]))
+        self.assertEqual((bilgiler, notlar, self.cagrilar), ([f"Gemini incelemesi onaylandı: {i}"], [], ["gemini"]))
         self.assertEqual((p["neon_inceleme"]["juri_oyu"]["puan"], p["konusma_kaynak_denetimi"]["onay"]), (8.0, True))
         self.assertEqual((self.sec()[0], self.cagrilar.count("gemini")), ([i], 1))        # seçici aynı incelemeyi kullanır
 
@@ -401,7 +402,20 @@ class Yedek(_Erken):
         self.yanit["inceleme"] = h._hata()
         bilgiler, notlar = self.yedek()
         self.assertEqual((bilgiler, len(notlar), "neon_inceleme" in self.paket("a")), ([], 1, False))
-        self.assertIn(f"{i}: Neon inceleme tamamlanamadı", notlar[0])
+        self.assertIn(f"{i}: inceleme tamamlanamadı", notlar[0])
+
+    def test_gunluk_incelemeyi_yapan_hakemi_adiyla_yazar(self):
+        for model, ad in (("gemini-4-neon", "Gemini"), ("gpt-6.3-astra", "Astra"), ("claude-opus-5-6", "Claude"),
+                          ("claude/claude-sonnet-5-6", "Claude"), ("", "Hakem")):
+            self.assertEqual(ky.hakem_adi(model), ad)
+        i = self.klip("a")
+        gercek = kbh.ham_incele
+
+        def claude(*a, **kw):
+            s = gercek(*a, **kw)
+            return dataclasses.replace(s, deger={**s.deger, "model": "claude-opus-5-6"})
+        with mock.patch.object(kbh, "ham_incele", claude):
+            self.assertEqual(self.yedek(), ([f"Claude incelemesi onaylandı: {i}"], []))
 
 
 class Render(_Erken):

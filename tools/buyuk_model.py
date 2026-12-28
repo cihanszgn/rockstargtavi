@@ -98,6 +98,10 @@ class _GonderimOncesiHata(BuyukModelHatasi):
     """Pre-send setup failure before any CLI subprocess is spawned (safe to refund reserved budget)."""
 
 
+class _CliYok(_GonderimOncesiHata):
+    """The provider's program is missing or does not start: no call can work until somebody repairs it."""
+
+
 class BuyukModelYerelHata(BuyukModelHatasi):
     """v4 F4 (tek_gonderim): local preparation failed before any dispatch; every unit was refunded. It is a
     counted stage failure, not provider unavailability, so it is deliberately NOT a BuyukModelEngelli."""
@@ -371,6 +375,22 @@ def kota_durumu_yolu() -> pathlib.Path:
     return pathlib.Path.home() / ".cio" / "kota_durumu.json"
 
 
+# The live pipeline's own data folder; the panel agent's pinned copies link to it.
+CANLI_VERI = pathlib.Path(r"C:\Cihan.Ai\03-Web\rockstargtavi\otomasyon\buyuk-model")
+
+
+def pano_bizim(veri_dizin: pathlib.Path) -> bool:
+    """Whether a limit met with this data folder may go to the board every tool on this machine reads. Only the live
+    pipeline's may: a test's or a copy's limit once held a real stream for four hours (2026-12-27). A run that names a
+    writer of its own (KOTA_PY_YOLU) gets that one. KOTA_DURUMU_YOLU alone closes the board: `kota.py` does not know
+    that variable and always writes the file beside itself."""
+    if (os.environ.get("KOTA_PY_YOLU") or "").strip():
+        return True
+    if (os.environ.get("KOTA_DURUMU_YOLU") or "").strip():
+        return False
+    return os.path.normcase(os.path.realpath(veri_dizin)) == os.path.normcase(os.path.realpath(CANLI_VERI))
+
+
 def kota_py_yolu() -> pathlib.Path | None:
     ortam = os.environ.get("KOTA_PY_YOLU")
     if ortam and ortam.strip():
@@ -640,23 +660,43 @@ def _on_odeme_tukendi(metin: str) -> bool:
     return bool(re.search(r"\b402\b|prepayment credits are depleted", str(metin or ""), re.I))
 
 
+def gecici_sinir_mi(metin: str) -> bool:
+    """Explicit server-side throttle; these words outweigh ambiguous quota terms."""
+    return bool(re.search(
+        r"temporarily limiting requests|not your usage limit|temporary capacity issue|"
+        r"temporarily at capacity|temporarily overloaded|server (?:busy|overloaded)", str(metin or ""), re.I))
+
+
 def kota_hatasi_mi(metin: str) -> bool:
-    s = str(metin or "").lower()
+    """Positive exhausted allowance evidence, not a generic HTTP429 or transport rate limit."""
+    s = re.sub(r"disk quota|edquot|not enough quota is available", " ", str(metin or "").lower())
     if not s:
         return False
-    return _on_odeme_tukendi(s) or bool(re.search(
-        r"\b429\b|resource_exhausted|quota|usage[\s_-]*limit|rate[\s_-]*limit|too many requests|"
-        r"you've hit your limit|exhausted your capacity|capacity exceeded|freeusagelimit",
-        s,
-    ))
+    if re.search(r"rate_limit_info:\s*rejected", s):
+        return True  # structured provider rejection kept by bm_claude, not generic 429 text
+    if gecici_sinir_mi(s):
+        return False
+    if _on_odeme_tukendi(s):
+        return True
+    return bool(re.search(
+        r"(?:quota|usage[\s_-]*limit|allowance|credits)\s*(?:is |has been |was )?"
+        r"(?:exceeded|exhausted|depleted|reached|used up|runs? out)|"
+        r"(?:exceeded|exhausted|reached|hit)\s+(?:your |the |its )?(?:[\w-]+\s+){0,3}"
+        r"(?:quota|usage[\s_-]*limit|allowance)|"
+        r"(?:you've|you have)\s+(?:hit|reached)\s+your\s+(?:[\w-]+\s+){0,4}limit|"
+        r"exhausted your capacity|freeusagelimit|individual quota|"
+        r"rate_limit_info:\s*rejected|out of (?:usage )?credits|"
+        r"(?:quota|usage[\s_-]*limit)\s*[,.:;]?\s*(?:resets? in|try again in|retry after)",
+        s))
 
 
 def gecici_hata_mi(metin: str) -> bool:
     s = str(metin or "").lower()
-    return bool(re.search(
+    return not kota_hatasi_mi(s) and (gecici_sinir_mi(s) or bool(re.search(
+        r"\b429\b|resource_exhausted|rate[\s_-]*limit|too many requests|capacity exceeded|"
         r"\b50[0234]\b|internal error|service unavailable|bad gateway|overloaded|timed out|timeout|econnreset|etimedout",
         s,
-    ))
+    )))
 
 
 def kota_bitisi_coz(metin: str, simdi: float | None = None) -> float | None:
@@ -866,8 +906,11 @@ def _gercek_kota_kaydet_epoch(
     bitis: float | None = None,
 ) -> float:
     """Same as gercek_kota_kaydet but returns the reset moment as epoch seconds (zone-free, F2). `bitis`: a reset
-    moment the transport already knows; otherwise it is read from the error text."""
+    moment the transport already knows; otherwise it is read from the error text. No text is no evidence: nothing is
+    recorded and nobody pauses."""
     now = time.time() if simdi is None else float(simdi)
+    if not str(hata_metni or "").strip():
+        return now
     bitis = bitis or kota_bitisi_coz(hata_metni, now) or (now + varsayilan_saat * 3600)
     if _on_odeme_tukendi(hata_metni):
         bitis = max(bitis, now + 6 * 3600)
@@ -898,7 +941,7 @@ def _gercek_kota_kaydet_epoch(
         # with this reset time and the shared board below is still written; never a raw error from here.
         pass
 
-    if pano_yaz:
+    if pano_yaz and pano_bizim(vd):
         kpy = kota_py_yolu()
         if kpy is not None:
             env = {**os.environ, "KOTA_YAZAN": "buyuk-model-hat", "PYTHONUTF8": "1"}
@@ -1770,7 +1813,7 @@ def _codex_cli_calistir(
     try:
         cmd_base = codex_komutu()
     except BuyukModelHatasi as e:
-        raise _GonderimOncesiHata(str(e)) from e
+        raise _CliYok(str(e)) from e
     kaynaklar = [pathlib.Path(x) for x in (*(medyalar or []), *(gorseller or []))]
     with (tempfile.TemporaryDirectory(prefix="codex-iso-") as td,
           tempfile.TemporaryDirectory(prefix="komixi-kare-", ignore_cleanup_errors=True) as kare_dizini):
@@ -1833,7 +1876,7 @@ def _codex_cli_calistir(
                 creationflags=CREATE_NO_WINDOW,
             )
         except (FileNotFoundError, PermissionError) as e:
-            raise _GonderimOncesiHata(f"Codex CLI başlatılamadı: {e}") from e
+            raise _CliYok(f"Codex CLI başlatılamadı: {e}") from e
         son_mesaj = ""
         hata_metinleri: list[str] = []
         for line in (r.stdout or "").splitlines():
@@ -2052,6 +2095,80 @@ def _bm_claude():
     return bm_claude
 
 
+# ---- Astra's own faults (login, model, server, time-out). Not a quota: never a cooldown, never on the shared board, and
+#      never a reason for the single vote (`klip_juri.TEK_OY_NEDENLERI`).
+ASTRA_ARIZA_AD = "astra-ariza.json"
+ASTRA_ARIZA_GUN_AD = "astra-ariza-gun.json"  # {"gun"}: the last budget day on which a fault used up one of Astra's units
+ASTRA_ARIZA_SN = 2 * 3600       # Astra's pause; shorter than the 3-hourly round, so that every round asks once again
+ASTRA_KLIP_BEKLE_SN = 4 * 3600  # the clip that met a passing fault sits one round out: a clip which itself breaks Astra
+                                # must not pause it for all the others in every round
+ASTRA_KALICI = ("giris", "model", "kurulum")
+# A refresh that failed on the way (network, 5xx) clears by itself; one that was refused does not.
+_ASTRA_GIRIS = re.compile(r"unauthori[sz]ed|\b(?:http|status|code|error)\W{0,3}401\b|(?:log|sign)(?:ing)? in again|not logged in"
+                          r"|codex login|codex to authenticate|\byour (?:\w+ )?session has (?:expired|ended)"
+                          r"|refresh[ _]token\b[^\n]{0,40}\b(?:40[01]|reused|already been used|expired|revoked|invalid|rejected)"
+                          r"|refresh_token_\w+|token[ _](?:is |was |has )?(?:been )?(?:expired|revoked|invalidated)", re.I)
+# The sentence must be about the model itself ("model `x` does not exist"), not about its output, stream or input.
+_MODEL_ADI = r"(?:[`'\"][^`'\"\n]{1,60}[`'\"]|[\w./-]*\d[\w./-]*)"
+_ASTRA_MODEL_YOK = re.compile(
+    r"model_not_found|\b(?:unknown|invalid|unsupported) model(?: (?:name|id|slug))?(?=\s*(?:$|[:.,;)]|" + _MODEL_ADI + r"))"
+    r"|\bmodel(?: provider)?(?: " + _MODEL_ADI + r")? (?:is |was )?(?:does not exist|not found|not supported|requires a newer version)",
+    re.I | re.M)
+
+
+def _astra_ariza_turu(e: Exception) -> str:
+    """Which fault a failed Astra call met, read from the CLI's own text only. "giris" (login expired), "model" (unknown
+    model, or a program too old for it) and "kurulum" (no program) cannot clear by themselves; "hata" (server, time-out)
+    can; "cevap" is an unusable answer, perhaps the clip's own doing. "" is a local failure of ours, not Astra's."""
+    asil = e.__cause__
+    if isinstance(asil, _CliYok):
+        return "kurulum"
+    if isinstance(asil, _GonderimOncesiHata):
+        return ""
+    if isinstance(asil, ValueError):
+        return "cevap"
+    metin = asil.cli_metni if isinstance(asil, BuyukModelCliHatasi) else str(asil) if isinstance(asil, BuyukModelHatasi) else ""
+    return "giris" if _ASTRA_GIRIS.search(metin) else "model" if _ASTRA_MODEL_YOK.search(metin) else "hata"
+
+
+def astra_arizasi(veri_dizin: pathlib.Path) -> dict[str, Any] | None:
+    """The fault Astra was last paused for: {"tur", "zaman_epoch", "bitis_epoch"}. It stays after the pause, until Astra
+    answers again; None when there is none (or the record cannot be read: Astra is then simply asked)."""
+    k = _json_oku(veri_dizin / ASTRA_ARIZA_AD, None)
+    if (isinstance(k, dict) and k.get("tur") in (*ASTRA_KALICI, "hata")
+            and all(type(k.get(a)) in (int, float) for a in ("zaman_epoch", "bitis_epoch"))):
+        return k
+    return None
+
+
+def _astra_ariza_bitisi(veri_dizin: pathlib.Path, simdi: float | None) -> float | None:
+    """End of Astra's running pause, or None."""
+    k, an = astra_arizasi(veri_dizin), time.time() if simdi is None else simdi
+    return k["bitis_epoch"] if k and 0 < k["bitis_epoch"] - an <= ASTRA_ARIZA_SN else None
+
+
+def _astra_ariza_yaz(veri_dizin: pathlib.Path, tur: str, simdi: float | None) -> float:
+    an = time.time() if simdi is None else simdi
+    with contextlib.suppress(OSError):  # unwritten: the next clip meets the fault itself
+        _atomik_json_yaz(veri_dizin / ASTRA_ARIZA_AD, {"tur": tur, "zaman_epoch": an, "bitis_epoch": an + ASTRA_ARIZA_SN})
+    return an + ASTRA_ARIZA_SN
+
+
+def _astra_ariza_gunu_yaz(veri_dizin: pathlib.Path, simdi: float | None) -> None:
+    """A fault used up a unit of Astra's share today (it is not given back). From then on a full share is no quota reason:
+    the refusal reads `butce_ariza`, which never opens the single vote (`klip_juri.TEK_OY_NEDENLERI`)."""
+    with contextlib.suppress(OSError):
+        _atomik_json_yaz(veri_dizin / ASTRA_ARIZA_GUN_AD, {"gun": _ist_gun(simdi)})
+
+
+def _astra_ariza_gunu_mu(veri_dizin: pathlib.Path, simdi: float | None) -> bool:
+    """An unreadable record counts as a fault: the clip then waits for its second judge."""
+    yol = veri_dizin / ASTRA_ARIZA_GUN_AD
+    k = _json_oku(yol, None)
+    gun = k.get("gun") if isinstance(k, dict) else None
+    return gun == _ist_gun(simdi) if isinstance(gun, str) else yol.exists()
+
+
 def claude_devralabilir(rol: str = "", *, ayar: dict[str, Any] | None = None, veri_dizin: pathlib.Path | None = None,
                         simdi: float | None = None) -> bool:
     """True when a Komixi call that Neon refuses right now would reach Claude: flag on, CLI present, no cooldown, its
@@ -2074,7 +2191,8 @@ def astra_devralabilir(rol: str, *, oncelik: str = "komixi", ayar: dict[str, Any
     itself decides again."""
     vd = veri_dizin or veri_dizini(ayar)
     if ({**buyuk_model_ayari(), **(ayar or {})}.get("claude_yedek") is not True
-            or rol != _bm_claude().ILK_KOLTUK_ROLU or not saglayici_musait("codex", ASTRA_MODEL, veri_dizin=vd, simdi=simdi)):
+            or rol != _bm_claude().ILK_KOLTUK_ROLU or _astra_ariza_bitisi(vd, simdi) is not None
+            or not saglayici_musait("codex", ASTRA_MODEL, veri_dizin=vd, simdi=simdi)):
         return False
     try:
         codex_komutu()
@@ -2092,7 +2210,8 @@ def _tutamacli_cagir(rol: str, prompt: str, medya: list, gorseller: list, kw: di
     if kw["sadece_ses"] or (medya and kw["tercih"] == "astra"):
         raise BuyukModelHatasi(f"{rol}: tutamaçlı çağrıda desteklenmeyen girdi (sadece_ses / Astra'ya medya)")
     gecen = {a: kw[a] for a in ("sema", "tercih", "oncelik", "timeout", "proxy_yukseklik", "proxy_fps", "ayar",
-                                "veri_dizin", "simdi", "retry_bekle_sn", "calistirici", "tek_gonderim", "gonderim")}
+                                "veri_dizin", "simdi", "retry_bekle_sn", "calistirici", "tek_gonderim", "gonderim", "astra_ariza",
+                                "astra_bekle", "astra_bekle_yaz")}
     with contextlib.ExitStack() as yigin:
         # a proof travels as its own file; a snapshot is opened (and re-verified on close) by its store
         yollar = [pathlib.Path(x.yol) if hasattr(x, "ebeveyn_sha256") else yigin.enter_context(_bm_anlik().kullan(x))
@@ -2125,9 +2244,15 @@ def cagir(
     calistirici=None,
     tek_gonderim: bool = False,
     gonderim=None,
+    astra_ariza: bool = False,
+    astra_bekle: float | None = None,
+    astra_bekle_yaz=None,
     _dikis=None,
 ) -> dict[str, Any]:
-    """Unified big-model call with caching, priority daily budget, quota failover, and fail-closed errors."""
+    """Unified big-model call with caching, priority daily budget, quota failover, and fail-closed errors.
+    `astra_ariza`: this clip has already met one fault of Astra's own (raised with `astra_ariza` set on the error).
+    `astra_bekle`: until then Astra is not asked for this clip; `astra_bekle_yaz(epoch)` gets that time from a fault that
+    was passed on."""
     medyalar: list[pathlib.Path] = []
     ham_liste = [] if medya is None else (list(medya) if isinstance(medya, (list, tuple)) else [medya])
     if _dikis is None and any(hasattr(x, "sha256") for x in (*ham_liste, *(gorseller or []))):
@@ -2163,15 +2288,19 @@ def cagir(
         neon_var = any(aday[0] == "gemini" for aday in adaylar)
         adaylar = [a for aday in adaylar for a in
                    ([aday, ("antigravity", NEON_MODEL, "neon")] if aday[0] == "gemini" else [aday])]
-        # Cio 2026-12-27: when Neon has no allowance Claude stands in for it (never in the second seat of a Neon or
-        # Claude first vote), always last, so the next call goes to Neon again as soon as Neon is back. A finished
-        # clip goes to Astra before Claude; Claude then takes the second seat (`klip_buyuk_hat._astra`).
+        # Cio 2026-12-27: Neon, then Astra, then Claude, in every Komixi step (never in the second seat of a Neon or
+        # Claude first vote). The stand-ins come last, so the next call goes to Neon again as soon as Neon is back.
+        # On a finished clip Claude then takes the second seat (`klip_buyuk_hat._astra`).
         if neon_var and claude_yedek and _bm_claude().ustlenir(rol):
             if rol == _bm_claude().ILK_KOLTUK_ROLU:
+                adaylar = [a for a in adaylar if a[0] != "codex"]
+            if not any(a[0] == "codex" for a in adaylar):
                 vekiller.add("codex")
-                adaylar = [a for a in adaylar if a[0] != "codex"] + [("codex", ASTRA_MODEL, "astra")]
+                adaylar.append(("codex", ASTRA_MODEL, "astra"))
             adaylar.append(("claude", _bm_claude().rol_modeli(rol), "neon"))
     api_on_odeme = False
+    # Cio 2026-12-27: the system switches by itself, so Astra's own faults must not hold Komixi's clips either
+    astra_kurali = claude_yedek and str(rol).startswith("komixi_")
 
     # v4 §3.4/§3.10: a claim-bound call needs the cut-over ledger and never touches the cache.
     gecis = bm_gecis_var(vd)
@@ -2316,9 +2445,19 @@ def cagir(
                 api_on_odeme = True
             hepsi_butce = False
             s_str = _ist_sonra_str(0, soguma_ep)  # IST, like every en_erken_sifirlama (F2)
-            durumlar[f"{saglayici}/{model}"] = {"durum": "kota_soguma", "sifirlama": s_str, "neden": soguma_nedeni,
-                                                **_kredi_isareti()}
+            durumlar[f"{saglayici}/{model}"] = {"durum": ("kota_soguma" if kota_hatasi_mi(soguma_nedeni) else "soguma_belirsiz"),
+                                                "sifirlama": s_str, "neden": soguma_nedeni, **_kredi_isareti()}
             sifirlamalar.append((soguma_ep, s_str))
+            continue
+
+        ariza_ep = _astra_ariza_bitisi(vd, simdi) if saglayici == "codex" and astra_kurali else None
+        if saglayici == "codex" and astra_kurali and astra_bekle is not None:
+            ariza_ep = max(astra_bekle, ariza_ep or 0)
+        if ariza_ep is not None:
+            hepsi_butce = False
+            s_str = _ist_sonra_str(0, ariza_ep)
+            durumlar[f"{saglayici}/{model}"] = {"durum": "ariza", "sifirlama": s_str, "neden": "Astra arızalı, ara verildi"}
+            sifirlamalar.append((ariza_ep, s_str))
             continue
 
         # A conservative subscription sub-cap uses the SAME witnessed Neon ledger: API calls also
@@ -2336,7 +2475,11 @@ def cagir(
             butce_ayar = {**(ayar or {}), "_astra_tarama": True}
 
         # b) Prepare atomic pre-call budget reservation & pre-send refund callbacks
+        harcanan: list[bool] = []  # this provider's units not given back; one that no answer paid for was a fault
+
         def _ayir(mk=model_kisa):
+            if saglayici == "codex" and harcanan:
+                _astra_ariza_gunu_yaz(vd, simdi)  # asked again in the same call: the attempt before it failed
             # v4 F4/F7: the dispatch counter is taken BEFORE the budget unit and before the subprocess; a refused
             # counter (ceiling reached, claim stale) sends nothing and reserves nothing.
             if saglayici == "claude":
@@ -2380,6 +2523,7 @@ def cagir(
                     b_neden,
                     en_erken_sifirlama=_ist_yarin_gece_yarisi_str(simdi),
                 )
+            harcanan.append(True)
 
         def _iade(mk=model_kisa):
             if saglayici == "claude":
@@ -2389,6 +2533,8 @@ def cagir(
                 iade_tamam = rez is not None and _bm_defter().iade(rez, simdi=simdi) is True
             else:
                 iade_tamam = _butce_iade_kanitli(mk, oncelik, veri_dizin=vd, ayar=ayar, simdi=simdi) is True
+            if iade_tamam and harcanan:
+                harcanan.pop()
             _gonderim_geri(mk, iade_tamam)  # the counter drops only with a proven refund (F7)
 
         # c) Execute CLI call (reserves budget atomically BEFORE every subprocess attempt)
@@ -2430,7 +2576,8 @@ def cagir(
             yarin_str = be.en_erken_sifirlama or _ist_yarin_gece_yarisi_str(simdi)
             durumlar[f"{saglayici}/{model}"] = {
                 "durum": ("butce_kilidi_mesgul" if isinstance(be, BuyukModelKilitMesgul)
-                          else "defter_kapali" if getattr(be, "defter_kapali", False) else "butce_doldu"),
+                          else "defter_kapali" if getattr(be, "defter_kapali", False)
+                          else "butce_ariza" if saglayici == "codex" and _astra_ariza_gunu_mu(vd, simdi) else "butce_doldu"),
                 "sifirlama": yarin_str,
                 "neden": _temiz_metin(be.neden, 200),
             }
@@ -2447,19 +2594,29 @@ def cagir(
             hata_str = str(e)
             # Decided once, on the CLI's own error text, inside _tek_saglayici_cagir. Re-scanning str(e) here
             # would see the model's reply echoed by "invalid JSON"/schema errors (heyet-1 F8).
-            kota_mu = isinstance(e, _KotaHatasi)
+            # A limit nobody can quote is no limit: it stays an ordinary error and pauses no model (2026-12-27).
+            kota_mu = isinstance(e, _KotaHatasi) and bool(e.cli_metni.strip())
+            # A fault of Astra's own is passed on like a refusal: at once when it cannot clear by itself, else from the
+            # clip's second one on. It is no attempt of the clip, and the clip goes on needing its second judge.
+            ariza = _astra_ariza_turu(e) if saglayici == "codex" and astra_kurali and not kota_mu else ""
+            if ariza not in ASTRA_KALICI and not (tek_gonderim and astra_ariza):
+                ariza = ""
             odeme_reddi = kota_mu and saglayici == "gemini" and _on_odeme_tukendi(e.cli_metni)
             if odeme_reddi and _odeme_reddi_iade(model_kisa):
                 # The provider refused billing before any model work: the unit is back, and the receipt goes to
                 # the same-family subscription seat of this call if one follows (never to another family).
                 if gonderim is not None and any(a[0] == "antigravity" and a[2] == model_kisa for a in adaylar):
                     makbuz_devri.add(model_kisa)
-            elif isinstance(e, _GirisGecersiz):
+            elif isinstance(e, _GirisGecersiz) or ariza in ("giris", "model"):
                 _iade()  # refused at the door: unit, daily cap and receipt come back; the cooldown stops a loop
             else:
                 _rez_kapat(model_kisa)  # anything still open here was dispatched
                 if kota_mu and _ardil(model_kisa):
                     makbuz_devri.add(model_kisa)  # refused for quota: the claim's one receipt also carries Claude
+                elif kota_mu and saglayici == "claude" and any(d.get("durum") == "ariza" for d in durumlar.values()):
+                    _gonderim_geri(model_kisa, True)  # Astra's fault brought the clip here: still no attempt of the clip
+            if saglayici == "codex" and not kota_mu and harcanan:
+                _astra_ariza_gunu_yaz(vd, simdi)
             _gunluk_yaz(vd, {
                 "zaman_utc": _utc_iso(simdi),
                 "rol": rol,
@@ -2490,7 +2647,23 @@ def cagir(
                                                     **_kredi_isareti()}
                 sifirlamalar.append((ep, s_str))
                 continue
+            if ariza:
+                hepsi_butce = False
+                if ariza in ("hata", "cevap"):
+                    _gonderim_geri(model_kisa, True)  # the unit stays spent; only the attempt is handed back
+                ep = _astra_ariza_yaz(vd, ariza, simdi) if ariza != "cevap" else None
+                if ariza not in ASTRA_KALICI:
+                    ep = (time.time() if simdi is None else simdi) + ASTRA_KLIP_BEKLE_SN
+                    if astra_bekle_yaz is not None:
+                        astra_bekle_yaz(ep)
+                s_str = _ist_sonra_str(0, ep)
+                durumlar[f"{saglayici}/{model}"] = {"durum": "ariza", "sifirlama": s_str, "neden": _temiz_metin(hata_str, 200)}
+                sifirlamalar.append((ep, s_str))
+                continue
             if tek_gonderim and not isinstance(e.__cause__, _GonderimOncesiHata):
+                e.astra_ariza = saglayici == "codex" and astra_kurali
+                if e.astra_ariza:
+                    _gonderim_geri(model_kisa, True)  # the unit stays spent, but it is no attempt of the clip
                 # v4 F4: a dispatched failure belongs to the stage (one counted attempt); no second dispatch to
                 # another provider inside the same call. Pre-send failures were refunded and may fall over.
                 _makbuz_birak()
@@ -2503,6 +2676,9 @@ def cagir(
 
         # Success: budget already reserved atomically before call; persist cache
         _makbuz_birak()
+        if saglayici == "codex":
+            with contextlib.suppress(OSError):
+                (vd / ASTRA_ARIZA_AD).unlink(missing_ok=True)
         if onbellek:
             anahtar = _onbellek_anahtari(
                 rol=rol,

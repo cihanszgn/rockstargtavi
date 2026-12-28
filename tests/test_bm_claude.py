@@ -4,6 +4,7 @@ No test starts the real `claude` CLI: `calistirici` fakes the provider, the tran
 """
 import json
 import pathlib
+import subprocess
 import sys
 
 import pytest
@@ -19,7 +20,7 @@ OPUS, SONNET = 'claude-opus-5-6', 'claude-sonnet-5-6'
 NEON_402 = 'HTTP 402: Your prepayment credits are depleted'
 
 
-def _sogut(vd, saglayici, metin='HTTP 429 quota', simdi=_T0):
+def _sogut(vd, saglayici, metin='HTTP 429 quota exhausted', simdi=_T0):
     bm._gercek_kota_kaydet_epoch(saglayici, bm.NEON_MODEL, metin, veri_dizin=vd, simdi=simdi, pano_yaz=False)
 
 
@@ -90,7 +91,7 @@ def test_ikinci_koltukta_claude_yok(v4, video, rol):
 
 
 def test_astra_koltugu_claudea_dusmez_kopru_sirasi_bozulmaz(v4):
-    k = _Kosucu(codex=bm.BuyukModelHatasi('HTTP 429 usage limit'))
+    k = _Kosucu(codex=bm.BuyukModelHatasi('HTTP 429 usage limit reached'))
     with pytest.raises(bm.BuyukModelEngelli):
         _cagir(v4.vd, k, 'komixi_juri_ikinci', tercih='astra', ayar=ASTRALI)
     assert k.sira == ['codex']
@@ -98,7 +99,7 @@ def test_astra_koltugu_claudea_dusmez_kopru_sirasi_bozulmaz(v4):
 
 def test_metin_taramasinda_claude_en_sonda(v4):
     _neon_dolu(v4.vd)
-    k = _Kosucu(codex=bm.BuyukModelHatasi('HTTP 429 usage limit'))
+    k = _Kosucu(codex=bm.BuyukModelHatasi('HTTP 429 usage limit reached'))
     r = _cagir(v4.vd, k, 'komixi_vod_tara', yedek_izin=True, tek_gonderim=False, ayar=ASTRALI)
     assert k.sira == ['codex', 'claude'] and r['model'] == SONNET
 
@@ -134,7 +135,7 @@ def test_claude_yaniti_neon_donunce_onbellekten_gelmez(v4):
 
 # ------------------------------------------------------------------------------------------------ makbuz ve bütçe
 def test_canli_402_ve_antigravity_kotasi_ayni_cagrida_claudea_gecer(v4, video):
-    k = _Kosucu(gemini=bm.BuyukModelHatasi(NEON_402), antigravity=bm.BuyukModelHatasi('HTTP 429 quota'))
+    k = _Kosucu(gemini=bm.BuyukModelHatasi(NEON_402), antigravity=bm.BuyukModelHatasi('HTTP 429 quota exhausted'))
     r = _cagir(v4.vd, k, medya=[video], gonderim=v4.g)
     assert (k.sira, r['saglayici']) == (['gemini', 'antigravity', 'claude'], 'claude')
     assert v4.sayac() == 1                                  # bir talep, bir makbuz
@@ -255,7 +256,7 @@ def test_nobet_gercekten_yanitlayani_soyler(v4, video, tmp_path, monkeypatch, du
 def test_claude_gunluk_tavani_ayri_ve_ertesi_gun_acilir(v4, video):
     import bm_claude as bc
     _sogut(v4.vd, 'gemini', NEON_402 + ' try again in 72h')
-    _sogut(v4.vd, 'antigravity', 'HTTP 429 quota, try again in 72h')
+    _sogut(v4.vd, 'antigravity', 'HTTP 429 quota exhausted, try again in 72h')
     ayar, k = {**ACIK, 'claude_gunluk_tavan': 2}, _Kosucu()
     for _ in range(2):
         _cagir(v4.vd, k, medya=[video], ayar=ayar)
@@ -279,7 +280,7 @@ def test_gecersiz_claude_tavani_kapali_sayilir(v4, video, tavan):
 def test_bozuk_claude_sayaci_o_gun_kapali_ertesi_gun_acilir(v4, video):
     import bm_claude as bc
     _sogut(v4.vd, 'gemini', NEON_402 + ' try again in 72h')
-    _sogut(v4.vd, 'antigravity', 'HTTP 429 quota, try again in 72h')
+    _sogut(v4.vd, 'antigravity', 'HTTP 429 quota exhausted, try again in 72h')
     (v4.vd / bc.SAYAC_AD).write_text('{bozuk', encoding='utf-8')
     k = _Kosucu()
     with pytest.raises(bm.BuyukModelEngelli):
@@ -583,7 +584,7 @@ def test_tasima_tarihli_model_adini_kabul_eder(cli):
 
 @pytest.mark.parametrize('sonuc,kod,sinif', [
     ({'is_error': True, 'result': "You've hit your session limit · resets 3pm (Europe/Istanbul)"}, 1, '_KotaHatasi'),
-    ({'is_error': True, 'result': 'API Error', 'api_error_status': 429}, 1, '_KotaHatasi'),
+    ({'is_error': True, 'result': 'API Error', 'api_error_status': 429}, 1, 'BuyukModelCliHatasi'),
     ({'is_error': True, 'result': 'Not logged in · Please run /login'}, 1, '_GirisGecersiz'),
     ({'is_error': True, 'result': 'API Error: 529 overloaded', 'api_error_status': 529}, 1, 'BuyukModelCliHatasi'),
     ({'subtype': 'error_during_execution', 'is_error': True, 'result': None}, 1, 'BuyukModelCliHatasi'),
@@ -835,14 +836,14 @@ def test_nobet_zincirde_gercekten_bakani_soyler_taramayla_degismez(v4, video, tm
     satir, ozet = log(12)
     assert 'yerine Astra bakıyor, ikinci hakem Claude (bugün 0/4)' in satir and ozet.startswith('Astra izler')
     assert an(20, 'komixi_zirve_proxy', medya=[video]) == an(30, 'komixi_vod_tara', yedek_izin=True) == ''
-    assert [s for s, _ in k.cagri] == ['codex', 'claude', 'codex']            # both scans answered, neither is news
+    assert [s for s, _ in k.cagri] == ['codex', 'codex', 'codex']             # both scans answered, neither is news
     bm._gercek_kota_kaydet_epoch('codex', bm.ASTRA_MODEL, 'usage limit', veri_dizin=v4.vd, simdi=_T0 + 40, pano_yaz=False,
                                  bitis=_T0 + 7200)
     assert 'Astra da kullanılamıyor, klipleri Claude değerlendiriyor' in an(50, medya=[video])
     assert log(52)[1].startswith('Claude izler')
     donus = an(7300, medya=[video])
     assert 'klipleri Astra değerlendiriyor' in donus and 'bekliyor' not in donus
-    for t in (7310, 7320):                                                    # Claude's own cap runs out
+    for t in (7310, 7320, 7325):                                                 # Claude's own cap runs out
         _cagir(v4.vd, k, 'komixi_juri_ikinci_claude', tercih='claude', simdi=_T0 + t, ayar=ayar)
     gece = kg._saat(bm._tarih_epoch(bm._ist_yarin_gece_yarisi_str(_T0)))
     assert kg._ikinci_hakem(bm, v4.vd, _T0 + 7330, 'astra') == (
@@ -878,6 +879,7 @@ def test_ucretli_kapaninca_astra_musaitse_kimse_yok_denmez(v4, video, tmp_path, 
     _uzun_neon_dolu(v4.vd)
     monkeypatch.setattr(bm, 'veri_dizini', lambda *a: v4.vd)
     monkeypatch.setattr(bm, 'buyuk_model_ayari', lambda *a: dict(ASTRALI))
+    monkeypatch.setattr(bm, 'codex_komutu', lambda: ['sahte-codex'])                          # Codex kurulu olmayan makine
     giden = []
     monkeypatch.setattr(kg, '_telegram', lambda m: giden.append(m) or True)
     _cagir(v4.vd, _Kosucu(), medya=[video], ayar={**ASTRALI, 'astra_gunluk_tavan': 0})   # Claude judged the last clip
@@ -902,7 +904,7 @@ def test_koltuk_metinleri_zinciri_soyler():
 # ------------------------------------------------------------------------------------------------ tarama payı, model, pano
 def _uzun_neon_dolu(vd):
     _sogut(vd, 'gemini', NEON_402 + ' try again in 72h')
-    _sogut(vd, 'antigravity', 'HTTP 429 quota, try again in 72h')
+    _sogut(vd, 'antigravity', 'HTTP 429 quota exhausted, try again in 72h')
 
 
 @pytest.mark.parametrize('rol,model', [('komixi_klip_incele', OPUS), ('komixi_vod_tara', SONNET),
@@ -985,6 +987,7 @@ def test_gercek_claude_siniri_ortak_panoya_yazilir_kendi_tavanimiz_yazilmaz(v4, 
     kpy = tmp_path / 'kota.py'
     shutil.copy2(kaynak, kpy)
     monkeypatch.setattr(bm, 'kota_py_yolu', lambda: kpy)     # the fixture closes the board; this test opens the copy
+    monkeypatch.setenv('KOTA_PY_YOLU', str(kpy))
     monkeypatch.setenv('KOTA_DURUMU_YOLU', str(tmp_path / 'kota_durumu.json'))
     simdi = datetime.datetime.now().timestamp()
 
@@ -1005,12 +1008,12 @@ def test_gercek_claude_siniri_ortak_panoya_yazilir_kendi_tavanimiz_yazilmaz(v4, 
 
 
 def test_neon_yokken_taramada_da_klip_incelemede_de_once_astra_sonra_claude(v4, video):
-    """Scans keep the order they had before Claude existed. A video scan never goes to Astra; a finished clip does."""
+    """Every Komixi step, with or without video: Neon, then Astra, then Claude."""
     _neon_dolu(v4.vd)
     k = _Kosucu()
     r = _cagir(v4.vd, k, 'komixi_vod_tara', yedek_izin=True, ayar=ASTRALI)
     assert (r['saglayici'], k.sira) == ('codex', ['codex'])
-    assert _cagir(v4.vd, _Kosucu(), 'komixi_zirve_proxy', medya=[video], ayar=ASTRALI)['model'] == SONNET
+    assert _cagir(v4.vd, _Kosucu(), 'komixi_zirve_proxy', medya=[video], ayar=ASTRALI)['model'] == bm.ASTRA_MODEL
     k2 = _Kosucu()
     r = _cagir(v4.vd, k2, medya=[video], ayar=ASTRALI, gonderim=v4.g)
     assert (r['saglayici'], r['yonlendirildi'], k2.sira) == ('codex', True, ['codex'])
@@ -1023,7 +1026,7 @@ def test_neon_yokken_taramada_da_klip_incelemede_de_once_astra_sonra_claude(v4, 
     assert _cagir(v4.vd, k2, medya=[video], ayar=ASTRALI)['model'] == OPUS and k2.sira == ['claude']
 
 
-@pytest.mark.parametrize('hata,sira', [(bm.BuyukModelHatasi('HTTP 429 usage limit'), ['codex', 'claude']),
+@pytest.mark.parametrize('hata,sira', [(bm.BuyukModelHatasi('HTTP 429 usage limit reached'), ['codex', 'claude']),
                                        (bm._GonderimOncesiHata('CLI yok'), ['codex', 'claude']),
                                        (bm.BuyukModelHatasi('HTTP 500'), ['codex'])])
 def test_astra_kotadaysa_ayni_cagri_claudea_gecer_hata_verirse_gecmez(v4, video, hata, sira):
@@ -1035,8 +1038,86 @@ def test_astra_kotadaysa_ayni_cagri_claudea_gecer_hata_verirse_gecmez(v4, video,
     else:
         with pytest.raises(bm.BuyukModelHatasi) as e:
             _cagir(v4.vd, k, medya=[video], ayar=ASTRALI, gonderim=v4.g)
-        assert not isinstance(e.value, bm.BuyukModelEngelli)
+        assert not isinstance(e.value, bm.BuyukModelEngelli) and e.value.astra_ariza is True
     assert k.sira == sira
+
+
+# ------------------------------------------------------------------------------------------------ Astra'nın kendi arızası
+GIRIS_401 = bm.BuyukModelHatasi('codex exec failed: 401 Unauthorized: Please log in again')
+
+
+def _astra_harcanan(vd):
+    return bm.butce_ozeti(veri_dizin=vd, simdi=_T0)['toplam'].get('astra', 0)
+
+
+@pytest.mark.parametrize('hata,onceki,tur,astra_birimi', [
+    (GIRIS_401, False, 'giris', 0), (bm._CliYok('Codex CLI başlatılamadı'), False, 'kurulum', 0),
+    (bm.BuyukModelHatasi('model_not_found'), False, 'model', 0), (bm.BuyukModelHatasi('HTTP 500'), True, 'hata', 1),
+    (subprocess.TimeoutExpired(['codex', 'please log in again'], 240), True, 'hata', 1)])
+def test_astra_arizasi_kota_reddi_gibi_gecilir_ama_kota_sayilmaz(v4, video, monkeypatch, hata, onceki, tur, astra_birimi):
+    monkeypatch.setattr(bm, 'codex_komutu', lambda: ['sahte-codex'])                          # Codex kurulu olmayan makine
+    _neon_dolu(v4.vd)
+    k = _Kosucu(codex=hata)
+    assert _cagir(v4.vd, k, medya=[video], ayar=ASTRALI, gonderim=v4.g, astra_ariza=onceki)['model'] == OPUS
+    assert k.sira == ['codex', 'claude'] and ('astra', True, True) in v4.g.geri_verilen
+    assert _astra_harcanan(v4.vd) == astra_birimi             # giden istek harcanmış kalır, kapıdan dönen iade edilir
+    assert bm.astra_arizasi(v4.vd) == {'tur': tur, 'zaman_epoch': _T0, 'bitis_epoch': _T0 + bm.ASTRA_ARIZA_SN}
+    assert bm.saglayici_musait('codex', bm.ASTRA_MODEL, veri_dizin=v4.vd, simdi=_T0)          # kota kaydı değil
+    assert not (v4.vd / 'board.json').exists()
+    assert not bm.astra_devralabilir('komixi_klip_incele', ayar=ASTRALI, veri_dizin=v4.vd, simdi=_T0 + 60)
+    assert bm.astra_devralabilir('komixi_klip_incele', ayar=ASTRALI, veri_dizin=v4.vd, simdi=_T0 + bm.ASTRA_ARIZA_SN)
+
+
+def test_arizali_astra_ikinci_koltukta_beklenir_yerel_hata_sayilmaz(v4):
+    for hata in (GIRIS_401, bm._CliYok('Codex CLI bulunamadı')):
+        (v4.vd / bm.ASTRA_ARIZA_AD).unlink(missing_ok=True)
+        for k in (_Kosucu(codex=hata), _Kosucu()):            # ikincisinde sorulmaz: ara verildi
+            with pytest.raises(bm.BuyukModelEngelli) as e:
+                _cagir(v4.vd, k, 'komixi_juri_ikinci', tercih='astra', ayar=ASTRALI)
+            assert [s['durum'] for s in e.value.saglayicilar.values()] == ['ariza']
+            assert bm._tarih_epoch(e.value.en_erken_sifirlama) >= _T0 + bm.ASTRA_ARIZA_SN
+        assert k.sira == []
+
+
+def test_modelin_sozu_giris_arizasi_sayilmaz(v4, video):
+    """Yalnız CLI'nın kendi hata metni okunur; modelin cevabında ya da istemde geçen söz okunmaz."""
+    _neon_dolu(v4.vd)
+    for hata in (bm.BuyukModelCliHatasi('çıkış 1: please log in again', cli_metni='stream disconnected'),
+                 bm.BuyukModelCliHatasi('çıkış 1: unknown model', cli_metni='')):
+        with pytest.raises(bm.BuyukModelHatasi) as e:
+            _cagir(v4.vd, _Kosucu(codex=hata), medya=[video], ayar=ASTRALI)
+        assert e.value.astra_ariza is True and bm.astra_arizasi(v4.vd) is None
+
+
+def test_astra_arasi_yalniz_komixi_icindir_ve_cevapla_kalkar(v4):
+    _neon_dolu(v4.vd)
+    with pytest.raises(bm.BuyukModelEngelli):
+        _cagir(v4.vd, _Kosucu(codex=GIRIS_401), 'komixi_juri_ikinci', tercih='astra', ayar=ASTRALI)
+    k = _Kosucu()
+    assert _cagir(v4.vd, k, 'haber_denetim', tercih='astra', ayar=ASTRALI, oncelik='news')['saglayici'] == 'codex'
+    assert bm.astra_arizasi(v4.vd) is None                    # cevap verdi: arıza bitti
+
+
+def test_arizali_astra_taramada_da_claudea_birakir(v4):
+    _neon_dolu(v4.vd)
+    kw = dict(rol='komixi_vod_tara', yedek_izin=True, ayar=ASTRALI, tek_gonderim=False)
+    k = _Kosucu(codex=GIRIS_401)
+    assert _cagir(v4.vd, k, **kw)['saglayici'] == 'claude' and k.sira == ['codex', 'claude']
+    assert _cagir(v4.vd, k, **kw)['saglayici'] == 'claude' and k.sira == ['codex', 'claude', 'claude']
+
+
+def test_claude_yedegi_kapaliyken_astra_arizasi_eskisi_gibi(v4):
+    with pytest.raises(bm.BuyukModelHatasi) as e:
+        _cagir(v4.vd, _Kosucu(codex=GIRIS_401), 'komixi_juri_ikinci', tercih='astra', ayar={'claude_yedek': False})
+    assert not isinstance(e.value, bm.BuyukModelEngelli) and bm.astra_arizasi(v4.vd) is None
+
+
+@pytest.mark.parametrize('kayit', ['{', '[]', '{"tur":"baska","zaman_epoch":1,"bitis_epoch":9e9}',
+                                   '{"tur":"giris","zaman_epoch":1,"bitis_epoch":9e9}'])
+def test_okunamayan_ya_da_uzak_ariza_kaydi_astrayi_kapatmaz(v4, video, kayit):
+    _neon_dolu(v4.vd)
+    (v4.vd / bm.ASTRA_ARIZA_AD).write_text(kayit, encoding='utf-8')
+    assert _cagir(v4.vd, _Kosucu(), medya=[video], ayar=ASTRALI)['saglayici'] == 'codex'
 
 
 def test_astranin_ilk_koltuk_cevabi_onbellekten_neonun_yerine_gecmez(v4, video):

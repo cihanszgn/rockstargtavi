@@ -257,18 +257,21 @@ def _sinir_modelleri(metin: str) -> tuple[str, ...]:
 
 
 def _hata(metin: str, durum, reddedilen_bitis):
-    """Classify the CLI's own error text (never a model reply)."""
+    """Classify the CLI's own error text (never a model reply). A limit needs positive evidence: the service's own
+    `rejected` block or a sentence that says so. A bare 429 is a short throttle, like 529."""
     import buyuk_model as bm
     dusuk = metin.lower()
     if durum in (401, 403) or any(x in dusuk for x in ("run /login", "oauth token", "authentication_error", "not logged in",
                                                       "invalid api key")):
-        return bm._GirisGecersiz("Claude girişi geçersiz veya süresi dolmuş", cli_metni=metin, modeller=MODELLER)
-    if (durum == 429 or reddedilen_bitis is not None or bm.kota_hatasi_mi(dusuk)
+        return bm._GirisGecersiz("Claude girişi geçersiz veya süresi dolmuş", cli_metni=metin or f"HTTP {durum}",
+                                 modeller=MODELLER)
+    if (reddedilen_bitis is not None or bm.kota_hatasi_mi(dusuk)
             or re.search(r"hit your [\w\s]{0,30}limit|out of (?:usage )?credits|monthly (?:spend|usage) limit", dusuk)):
         bitis = reddedilen_bitis or sinir_bitisi(metin, time.time())
-        return bm._KotaHatasi("Claude kullanım sınırı doldu", cli_metni=metin or "usage limit", bitis=bitis,
+        kanit = ("rate_limit_info: rejected; " + metin) if reddedilen_bitis is not None else metin
+        return bm._KotaHatasi("Claude kullanım sınırı doldu", cli_metni=kanit, bitis=bitis,
                               modeller=_sinir_modelleri(metin))
-    if (isinstance(durum, int) and durum >= 500) or "overloaded" in dusuk:
+    if durum == 429 or (isinstance(durum, int) and durum >= 500) or "overloaded" in dusuk or bm.gecici_sinir_mi(dusuk):
         return bm.BuyukModelCliHatasi("Claude geçici hatası (overloaded)", cli_metni=metin + " overloaded")
     return bm.BuyukModelCliHatasi(f"Claude CLI hatası: {bm._temiz_metin(metin, 200) or 'yanıt yok'}", cli_metni=metin)
 

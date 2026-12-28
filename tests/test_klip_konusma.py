@@ -634,13 +634,14 @@ class Onbellek(unittest.TestCase):
             value = 7 if args.index('-ss') > args.index('-i') else 0
             with wave.open(args[-1], 'wb') as w:
                 w.setparams((1, 2, 16000, 0, 'NONE', 'not compressed'))
-                w.writeframes(struct.pack('<h', value)*10*16000)
+                w.writeframes(struct.pack('<h', value)*13*16000)
             return subprocess.CompletedProcess(args, 0, b'', b'')
         with tempfile.TemporaryDirectory() as d:
             target = pathlib.Path(d)/'audio.wav'
             source = {'bolumler': [{'bas': 0, 'bit': 20, 'sure': 20,
                                    'url': 'https://example.test/1.ts', 'kesinti': False}]}
-            with patch.object(k.subprocess, 'run', side_effect=decoder):
+            with patch.object(k.subprocess, 'run', side_effect=decoder), \
+                 patch.object(k, 'dilim_indir', return_value=None):
                 k.ses_zamanli('ff', source, 7, 17, target)
             with wave.open(str(target)) as w:
                 self.assertEqual(struct.unpack('<h', w.readframes(1))[0], 7)

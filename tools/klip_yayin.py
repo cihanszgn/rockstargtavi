@@ -2147,7 +2147,7 @@ def otomatik_sec(ogeler: list[dict], manifest: dict, sosyal: dict, kayit: dict, 
                 'surum': 1, 'onay': False, 'neden': 'degraded_no_audio',
                 'juri': {'onay': False, 'gecici': True, 'degraded_no_audio': True, 'neden': 'degraded_no_audio'},
             }, otomatik=True)
-            notlar.append(f"{o['id']}: degraded_no_audio (Neon ses incelemesi bekleniyor; otomatik yüklenmedi)")
+            notlar.append(f"{o['id']}: degraded_no_audio (Gemini'nin ses incelemesi bekleniyor; otomatik yüklenmedi)")
             continue
         icerik = paket.get("konusma_puani")
         if type(icerik) not in (int, float) or not k["otomatik_min_konusma_puani"] <= icerik <= 10:
@@ -2409,6 +2409,12 @@ def gizli_bildir(manifest: dict, tur_basi: str | None, tur_satirlari: list[str],
     return len(bekleyen)
 
 
+def hakem_adi(model) -> str:
+    """Günlük satırlarında incelemeyi gerçekten yapan hakemin adı."""
+    m = str(model or "").lower()
+    return next((ad for parca, ad in (("gemini", "Gemini"), ("astra", "Astra"), ("claude", "Claude")) if parca in m), "Hakem")
+
+
 def _buyuk_yedek(hat, ogeler, manifest, sosyal, ay, en_eski) -> tuple[list[str], list[str]]:
     """`eksik_kaynak_denetimi_tamamla` erken dalı (E1): önce hattın sınıfı; inceleme hattın tek girişinden (`ham_incele`,
     `backfill` payı, tur başına tavan) alınır ve yalnız pakete yazılır. Manifeste red yazılmaz: karar hattındır."""
@@ -2446,20 +2452,21 @@ def _buyuk_yedek(hat, ogeler, manifest, sosyal, ay, en_eski) -> tuple[list[str],
         s = hat.ham_incele(o['mp4'], {'yayinci': o.get('yayinci'), 'oyun': o.get('oyun')}, paket, o['id'],
                            son_dosya=True, ayar=ay, oncelik='backfill')
         if s.durum.name != "TAMAM":
-            notlar.append(f"{o['id']}: Neon inceleme tamamlanamadı ({s.neden})")
+            notlar.append(f"{o['id']}: inceleme tamamlanamadı ({s.neden})")
             continue
         inc = s.deger
+        hakem = hakem_adi(inc.get('model'))
         paket.update(neon_inceleme=inc, degraded_no_audio=bool(inc.get('degraded_no_audio')),
                      oyun_dogrulama=inc['oyun_dogrulama'], konusma_kaynak_denetimi=inc['konusma_kaynak_denetimi'],
                      sosyal_kaynak_denetimi=inc['sosyal_kaynak_denetimi'])
         if inc['konusma_kaynak_denetimi'].get('onay') is True:
-            bilgiler.append(f"Neon inceleme onaylandı: {o['id']}")
+            bilgiler.append(f"{hakem} incelemesi onaylandı: {o['id']}")
         else:
-            notlar.append(f"{o['id']}: kaynak_vetosu ({inc['konusma_kaynak_denetimi'].get('neden') or 'Neon incelemesi onaylamadı'})")
+            notlar.append(f"{o['id']}: kaynak_vetosu ({inc['konusma_kaynak_denetimi'].get('neden') or f'{hakem} incelemesi onaylamadı'})")
         try:
             kk.json_yaz(o['json'], paket)
         except OSError as h:
-            notlar.append(f"{o['id']}: Neon incelemesi pakete yazılamadı ({h})")
+            notlar.append(f"{o['id']}: {hakem} incelemesi pakete yazılamadı ({h})")
     return bilgiler, notlar
 
 

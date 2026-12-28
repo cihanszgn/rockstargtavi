@@ -229,7 +229,7 @@ class OncelikSizmasiVeGeciciHata(e._Erken):
         m = self.manifest()
         ogeler = self.ogeler()
         _, notlar = ky.eksik_kaynak_denetimi_tamamla(ogeler, m, e.SOSYAL, {"ayar": {"konusma_kaynak_denetimi": True}})
-        self.assertTrue(any("Neon inceleme tamamlanamadı" in n for n in notlar), notlar)
+        self.assertTrue(any("inceleme tamamlanamadı" in n and "Neon" not in n for n in notlar), notlar)
         # Must NOT write permanent otomatik_red to manifest; class becomes BEKLIYOR_TEKRAR.
         self.assertNotIn("otomatik_red", self.d(i) or {})
         self.assertEqual(self.sn(i), "BEKLIYOR_TEKRAR")

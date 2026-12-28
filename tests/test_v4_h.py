@@ -1416,8 +1416,8 @@ class Ozet(_Uygun):
         self.assertEqual(metin[:len(taban)], taban)
         self.assertEqual(metin[len(taban):].split("\n")[1:], [
             "Büyük hat bekleyenler:",
-            f"  BEKLIYOR_KOTA: 1 ({KOTA_NEDEN} → kota açılınca kendiliğinden)",
-            "  ONAY_GEREK: 2 (onayın gerekiyor → `onayla <id>`)",
+            "  hakem hakkı dolduğu için bekleyen klip: 1 (kota açılınca kendiliğinden)",
+            "  onay bekleyen klip: 2 (onayın gerekiyor → `onayla <id>`)",
             "Tıkanan klip (2): k4, k9",
             "Sahipsiz video (1): https://youtu.be/s1 (k8)",
             "UYARI: anlık depo duraklatıldı (anlik_depo_dolu): 21.0/20.0 GB, 7 referanslı klip, en eski: k1",

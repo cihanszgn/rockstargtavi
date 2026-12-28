@@ -184,14 +184,33 @@ class GonderimKarari(unittest.TestCase):
 
     def test_kapanmis_niyet_kayitlari(self):
         o = fx.oge4(otomatik=True)
-        for durum in ("birakildi", "sahipsiz"):
-            self.assertEqual(self.karar(o, niyet_kaydi(durum=durum), "yok").tur, "YENI_NIYET")
+        self.assertEqual(self.karar(o, niyet_kaydi(durum="birakildi"), "yok").tur, "YENI_NIYET")
         self.assertEqual(self.karar(o, niyet_kaydi(durum="tamam", url=URL), "yok")[:2], ("DUR", "tamamlandi"))
-        # yeniden onay (yeni nesil) taze yükleme ister
-        o["onay"]["nesil"] = 2
-        o["yayinda"]["onay_nesil"] = 2
-        fx.onay_muhurle(o)
-        self.assertEqual(self.karar(o, niyet_kaydi(durum="tamam", url=URL), "yok").tur, "YENI_NIYET")
+
+    def test_ayni_dosya_otomatik_onayla_ikinci_kez_yuklenmez(self):
+        """Yeni onay (nesil 2) taze yükleme ister; aynı dosyada bunu yalnız Cio'nun kendi onayı yapar. PC, GitHub'daki
+        gönderim kaydını görmeden klibi yeniden onaylarsa kanala ikinci kopya çıkmaz."""
+        for otomatik, dosya, beklenen in ((True, fx.D, ("DUR", "tamamlandi")), (True, fx.h("eski dosya"), ("YENI_NIYET", "")),
+                                          (False, fx.D, ("YENI_NIYET", ""))):
+            with self.subTest(otomatik=otomatik, dosya=dosya[:6]):
+                o = fx.oge4(otomatik=otomatik)
+                o["onay"]["nesil"] = o["yayinda"]["onay_nesil"] = 2
+                fx.onay_muhurle(o)
+                rec = niyet_kaydi(durum="tamam", url=URL, medya_sha256=dosya)
+                self.assertEqual(self.karar(o, rec, "yok")[:2], beklenen)
+        for durum in ("birakildi", "sahipsiz"):             # yarım ya da bağlanamayan yükleme elle onayı kapatmaz
+            self.assertEqual(self.karar(o, niyet_kaydi(durum=durum), "yok").tur, "YENI_NIYET")
+
+    def test_baglanamayan_yuklemenin_dosyasi_otomatik_onayla_yeniden_yuklenmez(self):
+        """Sahipsiz kalan video da kanaldadır: aynı dosyanın ikinci kopyasını yalnız Cio'nun kendi onayı ister."""
+        for nesil in (1, 2):
+            for otomatik, dosya, beklenen in ((True, fx.D, ("DUR", "sahipsiz_kopya")), (True, fx.h("eski dosya"), ("YENI_NIYET", "")),
+                                              (False, fx.D, ("YENI_NIYET", ""))):
+                with self.subTest(nesil=nesil, otomatik=otomatik, dosya=dosya[:6]):
+                    o = fx.oge4(otomatik=otomatik)
+                    o["onay"]["nesil"] = o["yayinda"]["onay_nesil"] = nesil
+                    fx.onay_muhurle(o)
+                    self.assertEqual(self.karar(o, niyet_kaydi(durum="sahipsiz", url=URL, medya_sha256=dosya), "yok")[:2], beklenen)
 
     def test_girdiler_degistirilmez(self):
         o, rec = fx.oge4(otomatik=True), niyet_kaydi()

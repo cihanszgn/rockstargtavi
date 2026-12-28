@@ -59,7 +59,7 @@ class _Yedek(h._Hat):
         return super().model(**kw)
 
     def neon_dolu(self, simdi=T0):
-        for s, metin in (("gemini", "HTTP 402: Your prepayment credits are depleted"), ("antigravity", "HTTP 429 quota")):
+        for s, metin in (("gemini", "HTTP 402: Your prepayment credits are depleted"), ("antigravity", "HTTP 429 quota exhausted")):
             bm._gercek_kota_kaydet_epoch(s, bm.NEON_MODEL, metin, veri_dizin=self.vd, simdi=simdi, pano_yaz=False,
                                          bitis=T0 + 6 * 3600)
 
@@ -82,7 +82,7 @@ class _Yedek(h._Hat):
 
     def soguma(self, saglayici, bitis, simdi=T0):
         model = bm.ASTRA_MODEL if saglayici == "codex" else bm.NEON_MODEL
-        bm._gercek_kota_kaydet_epoch(saglayici, model, "HTTP 429 usage limit", veri_dizin=self.vd, simdi=simdi,
+        bm._gercek_kota_kaydet_epoch(saglayici, model, "HTTP 429 usage limit reached", veri_dizin=self.vd, simdi=simdi,
                                      pano_yaz=False, bitis=bitis)
 
     def neon_acil(self):
@@ -318,7 +318,7 @@ class ParkEdilmisKlip(_Yedek):
 
     def test_claude_da_doluysa_kapali_kalir_ve_oy_yazilmaz(self):
         self.neon_dolu()
-        self.claude_hatasi = bm._KotaHatasi("usage limit reached", bitis=T0 + 7200, modeller=(OPUS, SONNET))
+        self.claude_hatasi = bm._KotaHatasi("limit", cli_metni="usage limit reached", bitis=T0 + 7200, modeller=(OPUS, SONNET))
         s = self.hat()
         self.assertEqual((s.durum, s.neden), (bs.Durum.GECICI, "saglayici_engelli"))
         self.assertNotIn("inceleme", kbh._depo_oku(self.ort(), "klip-1"))
@@ -330,7 +330,7 @@ class ParkEdilmisKlip(_Yedek):
         """Sayılan bir deneme (gönderim yapıldı) kendi 15 dakikasını bekler; atlanan yalnız Neon'un dönüş saatidir."""
         self.ayar = KAPALI
         asil = self.model
-        self.model = mock.Mock(side_effect=bm.BuyukModelHatasi("HTTP 429 usage limit"))
+        self.model = mock.Mock(side_effect=bm.BuyukModelHatasi("HTTP 429 usage limit reached"))
         s = self.hat()
         self.assertEqual((s.durum, s.neden), (bs.Durum.GECICI, "saglayici_engelli"))
         self.model, self.ayar = asil, ASTRALI
@@ -349,7 +349,7 @@ class ParkEdilmisKlip(_Yedek):
         self.ayar = ASTRALI
         self.neon_dolu()
         self.astra_sonra()
-        self.claude_hatasi = bm._KotaHatasi("usage limit reached", bitis=T0 + 7200, modeller=(OPUS,))
+        self.claude_hatasi = bm._KotaHatasi("limit", cli_metni="usage limit reached", bitis=T0 + 7200, modeller=(OPUS,))
         s = self.hat()
         self.assertEqual((s.durum, s.neden), (bs.Durum.GECICI, "saglayici_engelli"))
         self.claude_hatasi = None

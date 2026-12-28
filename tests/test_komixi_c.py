@@ -61,6 +61,16 @@ def csrf_al(c, adres="/komixi/kutuphane"):
     return jeton(c.get(adres).text)
 
 
+def test_card_says_second_judge_instead_of_approval(kortam):
+    c, _, _ = kortam
+    giris(c)
+    esitle(c, oge('kl1', durum_ad='İkinci hakemi bekliyor', onay_durumu='İkinci hakemi bekliyor'),
+           oge('kl2', onay_durumu='Henüz onaylanmadı'))
+    bir, iki = (re.search(r"<dt>Durum</dt><dd>(.*?)</dd>", c.get(f'/komixi/klip/{k}').text)[1] for k in ('kl1', 'kl2'))
+    assert bir == 'İkinci hakemi bekliyor'
+    assert 'Onay bekliyor' in iki and 'Henüz onaylanmadı' in iki
+
+
 def test_detail_renders_next_publication_estimate_and_editor_links(kortam, monkeypatch):
     c, _, _ = kortam
     giris(c)

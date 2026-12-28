@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime
+import json
 import pathlib
 import sys
 from unittest import mock
@@ -255,3 +256,46 @@ def test_bozuk_haber_kaydi_ozeti_dusurmez_ve_gorunur(tmp_path):
     ozet = go.ozet_hesapla(kok=tmp_path, simdi=datetime.datetime(2026, 3, 27, 21, 0, tzinfo=go.IST_TZ), veri_dizin=tmp_path,
                            videolar={"videolar": {}}, icerik={"haberler": ["bozuk"]}, ayarlar=ayar, yayin_durum={})
     assert "Videosu bekleyen haber: okunamadı (AttributeError" in go.ozet_metni(ozet)
+
+
+def test_gemini_beklemiyorsa_ozet_none_yazmaz():
+    for kim in ("astra", "claude", "yok", "belirsiz", "neon"):
+        s = go._claude_satiri({"kim": kim, "bugun": 3, "tavan": 40, "neon_bitis": None, "sinir": "7", "ucretli_kapali": None})
+        assert "None" not in s and "bekleme sonu" not in s and "bugün 3/40 istek)" in s
+
+
+def test_bekleyen_klipler_duz_adla_ve_alarmdaki_saatle_yazilir(tmp_path, monkeypatch):
+    """Sınıf adı kodda kalır; saat, Telegram alarmının söylediği saattir (klibin kendi deneme saati değil)."""
+    import klip_gozetim as kg
+    ayar = _temel_ayar()
+    ayar["buyuk_model"].update(komixi_etkin=True, claude_yedek=True)
+    simdi = datetime.datetime(2026, 12, 27, 21, 0, tzinfo=go.IST_TZ)
+    an = simdi.timestamp()
+    monkeypatch.setattr(bm, "buyuk_model_ayari", lambda a=None: dict((a or ayar)["buyuk_model"]))
+    monkeypatch.setattr(bm, "saglayici_soguma_bitisi", lambda s, m, **kw: (an + 7200, "limit") if s != "codex" else (None, None))
+    bm._gunluk_yaz(tmp_path, {"zaman_utc": bm._utc_iso(an - 60), "rol": "komixi_klip_incele", "saglayici": "claude", "ok": True})
+    satir = {"ilk_epoch": an, "son_epoch": an, "medya_sha256": "a" * 64}
+    (tmp_path / "bekleyenler.json").write_text(json.dumps({"surum": 2, "kayitlar": {
+        "k1": {**satir, "sinif": "BEKLIYOR_KOTA", "neden": "kota bekleniyor 04:00 (juri_astra, saglayici_engelli)"},
+        "k2": {**satir, "sinif": "BEKLIYOR_TEKRAR", "neden": "tekrar denenecek 22:00 (inceleme, bozuk_yanit)"},
+        "k3": {**satir, "sinif": "DEGERLENDIR", "neden": None}}}), encoding="utf-8")
+
+    def satirlar():
+        ozet = go.ozet_hesapla(simdi=simdi, alarm_saat=18, veri_dizin=tmp_path, gonderilenler={}, klipler={"ogeler": {}},
+                               videolar={}, icerik={}, ayarlar=ayar, yayin_dizin=tmp_path)
+        s = go.ozet_metni(ozet).splitlines()
+        return s[s.index("Büyük hat bekleyenler:") + 1:]
+
+    with monkeypatch.context() as m:
+        m.setattr(kg, "bekleme", lambda *a: ([], an + 3600, True))
+        s = satirlar()
+    assert s[0] == f"  {kg.SINIF_ADI['BEKLIYOR_KOTA']}: 1 (kota sıfırlanması: 27.12 22:00 → kota açılınca kendiliğinden)"
+    assert s[1] == f"  {kg.SINIF_ADI['BEKLIYOR_TEKRAR']}: 1 (tekrar denenecek 22:00 → kendiliğinden yeniden denenir)"
+    assert s[2] == f"  {kg.SINIF_ADI['DEGERLENDIR']}: 1 (sıradaki turda değerlendirilir)"
+    bm._astra_ariza_yaz(tmp_path, "giris", an - 60)
+    cumleler, bitis, _ = kg.bekleme(bm, tmp_path, an)
+    assert bitis is None and len(cumleler) == 2
+    s = satirlar()
+    assert s[0] == f"  {kg.SINIF_ADI['BEKLIYOR_KOTA']}: 1 (kota açılınca kendiliğinden)"
+    assert s[3:5] == ["  " + c for c in cumleler] and "27.12 23:00" in s[3] and "yeniden giriş" in s[4]
+    assert not any(ad in "\n".join(s) for ad in (*kg.SINIF_ADI, "None", "04:00", "saglayici_engelli"))

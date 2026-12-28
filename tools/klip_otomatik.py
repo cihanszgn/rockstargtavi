@@ -4,7 +4,8 @@ Tur çakışmaz: görev "IgnoreNew" (önceki tur sürüyorsa yenisi başlamaz) +
 döner (`klip-otomatik-sira.json`): yarıda kalan turdan sonra sıradaki tur kalan yayıncıdan başlar, baştakiler kayırılmaz.
 
 Etkin her yayıncı için `yayin_klip.py otomatik --yayinci <ad> --en-cok 2 --konusma` çalıştırır; işlenmiş yayınları o komut
-zaten atlar. Büyük modda otomatik-gizli, klip çıkan her yayıncıdan sonra ve tur sonunda çalışır. Kapalıyken klip üretimi onaylamaz, yüklemez, paylaşmaz, push yapmaz. Hat "panelde hazır"da DURUR (Faz C, 2026-12-15, Cio):
+zaten atlar. Büyük modda tur başına yayıncı başına tek yayın işlenir (`--en-cok 1`) ve `buyuk_model.tur_suresi` dolunca yeni
+yayına başlanmaz: yarım iş sonraki turda önbellekten sürer. Büyük modda otomatik-gizli, klip çıkan her yayıncıdan sonra ve tur sonunda çalışır. Kapalıyken klip üretimi onaylamaz, yüklemez, paylaşmaz, push yapmaz. Hat "panelde hazır"da DURUR (Faz C, 2026-12-15, Cio):
 her yayıncıdan sonra ve tur sonunda Komixi kütüphanesi (`komixi_kutuphane.py`) yeniden yazılır; PC ajanı (`panel_ajan.py`)
 onu içerik paneline gönderir. YouTube'a yükleme YALNIZ panelden "Paylaş/Zamanla" komutuyla olur (komut kuyruğu ->
 sosyal.yml). Büyük mod dışında gizli/özel otomatik yükleme yapılmaz.
@@ -41,6 +42,11 @@ BEKLEME_ARALIK = 30
 YAYINCI_ZAMAN_ASIMI = 3 * 3600     # bir yayıncı için üst sınır; aşarsa o yayıncı atlanır, diğerleri sürer
 TARAMA_ZAMAN_ASIMI = 10 * 60       # yalnız yayın listesi okunur; aşarsa dönen sıra kullanılır
 EN_COK_YAYIN = "2"
+EN_COK_YAYIN_BUYUK = "1"           # büyük modda bir yayın saatler sürebilir: önce herkesin en yeni yayını
+TUR_SAAT, TUR_SAAT_AZAMI = 5, 6    # buyuk_model.tur_suresi: bu süreden sonra yeni yayına başlanmaz
+TUR_SON_AN = 7 * 3600              # başlamış son yayın da burada durur; görev 8 saatte sonlandırılır, kalanı yükleme ve özete
+SAAT = time.monotonic
+BASLATAN_ENV = "KLIP_TUR_BASLATAN"  # klip_otomatik.ps1: turu başlatan süreçlerin numaraları
 
 _SIR = re.compile(r"(https?://)[^/@\s]+@|(?i:(token|belirte[cç]|key|secret|password)\s*[=:]\s*)\S+")
 
@@ -211,19 +217,66 @@ def sira_yaz(ad: str, yol: pathlib.Path | None = None) -> None:
         pass
 
 
-def yayinci_calistir(ad: str, log: Gunluk, komut: list[str] | None = None, azami_sn: float | None = None, cikti=None) -> int:
+def tur_saati(ayar) -> float:
+    """`buyuk_model.tur_suresi`; bozuksa TUR_SAAT, en çok TUR_SAAT_AZAMI."""
+    blok = ayar.get("buyuk_model") if isinstance(ayar, dict) else None
+    v = blok.get("tur_suresi") if isinstance(blok, dict) else None
+    return min(v, TUR_SAAT_AZAMI) if type(v) in (int, float) and v > 0 else TUR_SAAT
+
+
+def gorev_bekcisi(log: Gunluk) -> None:
+    """Görev durdurulunca ya da 8 saat sınırına gelince Windows yalnız ilk süreci (conhost) kapatır; tur sınırsız sürer ve
+    sonraki her tur sıra dolu diye biterdi. Başlatan süreçlerden biri kapanırsa tur da kapanır; işçileri
+    `klip_agac` gözcüsü bu sürecin ölümüyle kapatır, kilitler ölü sürecinki sayılıp geri alınır."""
+    baslatan = os.environ.pop(BASLATAN_ENV, "")      # alt süreçlere geçmez
+    if os.name != "nt" or not re.fullmatch(r"\d{1,9}(,\d{1,9})*", baslatan):
+        return
+    import ctypes as c
+    k = c.WinDLL("kernel32", use_last_error=True)
+    k.OpenProcess.restype = c.c_void_p
+    acik, kapandi = [], False
+    for pid in baslatan.split(","):
+        if h := k.OpenProcess(0x100000, False, int(pid)):       # SYNCHRONIZE
+            acik.append(h)
+        else:
+            kapandi |= c.get_last_error() == 87                 # böyle bir süreç yok: tur başlarken kapanmış
+
+    def bekle():
+        if not kapandi and k.WaitForMultipleObjects(len(acik), (c.c_void_p * len(acik))(*acik), False, -1) not in range(len(acik)):
+            return                                              # bekleme başarısız (-1): sağlıklı tur kapatılmaz
+        try:
+            log.yaz("Tur durduruldu: zamanlanmış görev sonlandırıldı; yarım iş sonraki turda sürer")
+        finally:
+            os._exit(1)
+
+    if acik or kapandi:
+        threading.Thread(target=bekle, daemon=True).start()
+
+
+def sure_asimi_isaretle(basla: int) -> None:
+    """Öldürülen süreç hatasını yazamaz: `basla`dan sonra en son başlayan yayın, hata veren yayın gibi sona geçer."""
+    import yayin_klip as yk
+    adaylar = {a: k["basladi_epoch"] for a, k in yk.durum_oku(CALISMA)["vod"].items() if k.get("basladi_epoch", 0) >= basla}
+    if adaylar:
+        yk.durum_isaretle(CALISMA, max(adaylar, key=adaylar.get), hata_epoch=int(time.time()))
+
+
+def yayinci_calistir(ad: str, log: Gunluk, komut: list[str] | None = None, azami_sn: float | None = None, cikti=None,
+                     *, en_cok: str = EN_COK_YAYIN, son_an: float | None = None) -> int:
     """Alt süreci satır satır loga yazar; üretilen mp4 sayısını döndürür. `cikti` (dosya) verilirse standart çıktı oraya
-    gider, loga yalnız hata akışı yazılır (klip_canli)."""
+    gider, loga yalnız hata akışı yazılır (klip_canli). `son_an` (monotonic): devir süresi eklense de aşılmaz."""
     komut = komut or [sys.executable, str(KOK / "tools" / "yayin_klip.py"), "--ayar", str(AYAR), "--dizin", str(CALISMA),
-             "otomatik", "--yayinci", ad, "--en-cok", EN_COK_YAYIN, "--konusma"]
+             "otomatik", "--yayinci", ad, "--en-cok", en_cok, "--konusma"]
     env = {**os.environ, "PYTHONUTF8": "1", "PYTHONUNBUFFERED": "1", "KLIP_YAYINCILAR": str(AYAR),
            "YAYIN_KLIP_DIZIN": str(CALISMA)}
+    basla = int(time.time())
     p = kk.isci_baslat(CALISMA, komut, stdout=cikti or subprocess.PIPE,
                        stderr=subprocess.PIPE if cikti else subprocess.STDOUT,
                        stdin=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace",
                        env=env, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     akis = p.stderr if cikti else p.stdout
     bitis = time.monotonic() + (azami_sn or YAYINCI_ZAMAN_ASIMI)
+    son_an = float("inf") if son_an is None else son_an
     ilk_kredi = kk.son_devir_kredisi(CALISMA, p.klip_sahibi[1], 0.)
     n = 0
 
@@ -246,10 +299,10 @@ def yayinci_calistir(ad: str, log: Gunluk, komut: list[str] | None = None, azami
                 kredi = max(kredi, kk.devir_kredisi(CALISMA, p.klip_sahibi[1]) - ilk_kredi)
             except (kk.KilitDolu, OSError, ValueError, KeyError, TypeError):
                 pass  # doğrulanmamış süre eklenmez
-            kalan = bitis + kredi - time.monotonic()
+            kalan = min(bitis + kredi, son_an) - time.monotonic()
             if kalan <= 0:
                 kredi = max(kredi, kk.son_devir_kredisi(CALISMA, p.klip_sahibi[1], ilk_kredi + kredi) - ilk_kredi)
-                if bitis + kredi > time.monotonic():
+                if min(bitis + kredi, son_an) > time.monotonic():
                     continue
                 asim = True
                 break
@@ -259,6 +312,8 @@ def yayinci_calistir(ad: str, log: Gunluk, komut: list[str] | None = None, azami
         kk.isci_durdur(p)
         okuyucu.join(timeout=2)
     rc = p.returncode
+    if asim and cikti is None and time.monotonic() < son_an:   # yayının kendi hakkı doldu; turun sonu onun hatası değil
+        sure_asimi_isaretle(basla)
     if asim or okuyucu.is_alive():
         log.yaz(f"  {ad}: zaman aşımı; süreç ağacı durduruldu, devir süresi {kredi:.1f} sn")
         rc = 124
@@ -338,6 +393,7 @@ def main(argv=None) -> int:
     toplam, hatali = 0, 0
     gizli_hata = 0  # yalnız gizli yükleme aşaması; üretici çıkış kodu yükleme alarmı sayılmaz
     buyuk, sonuc = False, {}
+    basla = SAAT()
     import klip_gozetim
     son_ozet = ""
 
@@ -353,9 +409,12 @@ def main(argv=None) -> int:
     try:
         if not kuru:  # tur sürerken bilgisayar boşta uykuya geçmesin; tur bitince (hata olsa da) bırakılır
             uyku.enter_context(uyanik_tut.uyanik("Komixi günlük klip üretimi", gunluk=log.yaz))
+            gorev_bekcisi(log)
         log.yaz("Klip çıkarma turu başladı")
         import klip_sosyal as ks
-        buyuk = not kuru and ks._buyuk_mod(ks.buyuk_ayar() or {})
+        ayar = ks.buyuk_ayar() or {}
+        buyuk = not kuru and ks._buyuk_mod(ayar)
+        tur_saat = tur_saati(ayar)
         if buyuk:
             try:
                 commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=KOK, capture_output=True,
@@ -384,6 +443,9 @@ def main(argv=None) -> int:
             if kuru:
                 log.yaz(f"[kuru] {ad}: yayin_klip otomatik çalıştırılmadı (sıra kaydı değişmez)")
                 continue
+            if buyuk and SAAT() - basla >= tur_saat * 3600:
+                log.yaz(f"Tur süresi ({tur_saat:g} saat) doldu; sonraki tura kalan: {', '.join(adlar[sirano - 1:])}")
+                break
             # Panelde bekleyen yüklenen kesit varsa önce o kilidi alsın (yayıncılar arası boşluk 10 sn'lik yoklamaya kalmaz).
             kk.oncelige_yol_ver(CALISMA)
             # devreder: alt süreç döküm/kesim arasında bekleyen kesite yol verir (klip_kilit.DevirNoktasi)
@@ -394,7 +456,7 @@ def main(argv=None) -> int:
             try:
                 log.yaz(f"{ad}: yeni yayınlar taranıyor")
                 try:
-                    n = yayinci_calistir(ad, log)
+                    n = yayinci_calistir(ad, log, **({"en_cok": EN_COK_YAYIN_BUYUK, "son_an": basla + TUR_SON_AN} if buyuk else {}))
                 except Exception as e:  # bir yayıncı patlarsa diğerleri sürsün
                     log.yaz(f"HATA: {ad}: {type(e).__name__}: {e}")
                     hatali += 1

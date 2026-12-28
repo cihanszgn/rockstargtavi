@@ -78,7 +78,7 @@ def test_seat_changes_are_told_at_the_start_after_each_publisher_and_at_the_end(
     import klip_gozetim
     monkeypatch.setattr(klip_gozetim, "nobet_bildir", lambda **kw: events.append("seat"))
     monkeypatch.setattr(ko, "yayincilar", lambda: ["A", "B"])
-    monkeypatch.setattr(ko, "yayinci_calistir", lambda ad, daily: events.append(ad) or 0)
+    monkeypatch.setattr(ko, "yayinci_calistir", lambda ad, daily, **kw: events.append(ad) or 0)
     run(lambda: 0)
     assert events == ["awake+", "seat", "queue+", "A", "seat", "B", "seat", "queue-", "upload", "seat", "awake-"]
 
@@ -100,7 +100,7 @@ def test_big_model_round_starts_with_the_publisher_of_the_newest_stream(tail, mo
 
     monkeypatch.setattr(ko.subprocess, "run", command)
     monkeypatch.setattr(ko, "yayincilar", lambda: ["A", "B", "C"])
-    monkeypatch.setattr(ko, "yayinci_calistir", lambda ad, daily: produced.append(ad) or 0)
+    monkeypatch.setattr(ko, "yayinci_calistir", lambda ad, daily, **kw: produced.append(ad) or 0)
     assert run(lambda: 0) == 0
     assert (produced, len(scans)) == (order, int(big))
     assert f"(bu tur sırası): {', '.join(order)}" in log()
@@ -112,7 +112,7 @@ def test_upload_runs_after_each_producing_publisher_with_the_queue_released(tail
     rounds, seen = [], []
     monkeypatch.setattr(ko, "yayincilar", lambda: ["A", "B", "C", "D"])
     monkeypatch.setattr(ko, "yayinci_calistir",
-                        lambda ad, daily: events.append(ad) or {"A": 2, "B": 0, "C": -1001, "D": 1}[ad])
+                        lambda ad, daily, **kw: events.append(ad) or {"A": 2, "B": 0, "C": -1001, "D": 1}[ad])
     real_queue = ko.kk.GunlukSirasi
     monkeypatch.setattr(ko.kk, "GunlukSirasi", lambda d, tur: rounds.append(tur) or real_queue(d, tur))
 
@@ -132,7 +132,7 @@ def test_live_clips_made_inside_the_round_are_uploaded_without_waiting_for_its_e
     run, log, events = tail
     monkeypatch.setattr(ko, "yayincilar", lambda: ["A", "B", "C"])
 
-    def publisher(ad, daily):
+    def publisher(ad, daily, **kw):
         events.append(ad)
         if ad == "A":
             clip = ko.CALISMA / "cikti" / "x-20261227-1" / "canli-01.mp4"
@@ -151,7 +151,7 @@ def test_failed_mid_round_upload_counts_and_the_final_step_still_runs(tail, monk
     ends, results = [], []
     monkeypatch.setattr(klip_gozetim, "tur_sonu", lambda **kw: ends.append(kw))
     monkeypatch.setattr(ko, "yayincilar", lambda: ["A", "B"])
-    monkeypatch.setattr(ko, "yayinci_calistir", lambda ad, daily: 1)
+    monkeypatch.setattr(ko, "yayinci_calistir", lambda ad, daily, **kw: 1)
 
     def upload(argv, *, sonuc):
         results.append(sonuc)
@@ -182,7 +182,7 @@ def test_queue_taken_by_another_round_after_a_mid_upload_ends_the_publisher_loop
     monkeypatch.setattr(ko.kk, "GunlukSirasi", queue)
     monkeypatch.setattr(ko, "BEKLEME_SN", 0)
     monkeypatch.setattr(ko, "yayincilar", lambda: ["A", "B"])
-    monkeypatch.setattr(ko, "yayinci_calistir", lambda ad, daily: events.append(ad) or 1)
+    monkeypatch.setattr(ko, "yayinci_calistir", lambda ad, daily, **kw: events.append(ad) or 1)
     assert run(lambda: 0) == 0
     assert events == ["awake+", "queue+", "A", "queue-", "upload-mid", "upload", "awake-"]
     assert "kalan yayıncılar bu turda atlandı" in log()
@@ -196,7 +196,7 @@ def test_round_log_names_the_seat_really_in_use(tail, monkeypatch):
     monkeypatch.setenv("BUYUK_MODEL_KOMIXI", "1")
     monkeypatch.setattr(ko, "yayincilar", lambda: ["A", "B", "C"])
 
-    def produce(ad, daily):
+    def produce(ad, daily, **kw):
         seat[0] = {"A": "claude", "B": "yok", "C": "neon"}[ad]
         return 0
 
@@ -214,7 +214,7 @@ def test_big_run_logs_checkout_commit_before_production(tail, monkeypatch):
     run, log, events = tail
     cp = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ko.KOK, capture_output=True, text=True, check=True)
 
-    def produce(ad, daily):
+    def produce(ad, daily, **kw):
         assert cp.stdout.strip() in log()
         return 0
 
@@ -287,7 +287,7 @@ def test_big_run_alerts_once_for_stall_and_records_reason_counts(tail, monkeypat
 def test_big_summary_counts_successful_private_uploads_from_phase_result(tail, monkeypatch):
     run, log, events = tail
     monkeypatch.setattr(ko, "yayincilar", lambda: ["A"])
-    monkeypatch.setattr(ko, "yayinci_calistir", lambda *a: 3)
+    monkeypatch.setattr(ko, "yayinci_calistir", lambda *a, **kw: 3)
     assert run(lambda: 0, uploaded=2) == 0
     assert log().splitlines()[-1].endswith("3 yeni klip, 2 gizli yüklendi")
 
@@ -529,7 +529,7 @@ def test_producer_failure_does_not_alert_or_burn_daily_slot(tail, monkeypatch):
     monkeypatch.setattr(ko.kk, "oncelige_yol_ver", lambda *args: None)
     monkeypatch.setattr(ko, "sira_yaz", lambda *args, **kwargs: None)
     monkeypatch.setattr(ko, "panel_hazir_adimi", lambda *args: {"bekliyor": 3})
-    monkeypatch.setattr(ko, "yayinci_calistir", lambda ad, log: -1000 if ad == "A" else 1)
+    monkeypatch.setattr(ko, "yayinci_calistir", lambda ad, log, **kw: -1000 if ad == "A" else 1)
     fresh = dt.datetime.fromtimestamp(_time.time() - 60, dt.timezone.utc).isoformat(timespec="seconds")
     receipt = {"k": {"gizli": True, "sosyal_tur": "klip", "platform": "youtube", "durum": "tamam",
                      "kimlik": "x", "zaman": fresh}}
@@ -543,7 +543,7 @@ def test_producer_failure_does_not_alert_or_burn_daily_slot(tail, monkeypatch):
     monkeypatch.setattr(ky, "ana", phase("success", 0, 1))
     assert ko.main([]) == 1
     assert messages == []
-    monkeypatch.setattr(ko, "yayinci_calistir", lambda ad, log: 0)
+    monkeypatch.setattr(ko, "yayinci_calistir", lambda ad, log, **kw: 0)
     monkeypatch.setattr(ky, "ana", phase("failure", 1, 0))
     assert ko.main([]) == 1
     assert len(messages) == 1

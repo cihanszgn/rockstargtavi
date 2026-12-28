@@ -15,6 +15,31 @@ import pytest
 
 KOK = pathlib.Path(__file__).resolve().parents[1]
 
+# Fail closed for native SSH/CURL from collection through interpreter exit. The actual Telegram
+# transport invokes ssh.exe, not Python sockets. Unit tests can still mock subprocess.run.
+def _yasak_dis_komut(event, args):
+    if event != "subprocess.Popen":
+        return
+    executable, argv, _, _ = args
+    # Windows audit executable can be None; only argv[0] is relevant. Python -c
+    # and other arguments contain valid nested Windows quoting incompatible with shlex.
+    komut = argv[0] if isinstance(argv, (list, tuple)) and argv else ""
+    if isinstance(argv, str) and argv.strip():
+        line = argv.lstrip()
+        if line.startswith('"'):
+            end = line.find('"', 1)
+            if end < 0:
+                raise AssertionError("Invalid quoted test executable")
+            komut = line[1:end]
+        else:
+            komut = line.split(None, 1)[0]
+    names = {pathlib.PureWindowsPath(str(x)).name.lower().removesuffix(".exe").removesuffix(".cmd")
+             for x in (executable, komut)}
+    if names.intersection({"ssh", "scp", "sftp", "plink", "rsync", "curl"}):
+        raise AssertionError("Test gerçek dış komut çalıştıramaz")
+
+sys.addaudithook(_yasak_dis_komut)
+
 # Yalıtım: testler canlı `otomasyon/stiller.json`, `otomasyon/klip-yayincilar.json` ve kullanıcının
 # `~/.icerik-paneli/stiller.json` önbelleği yerine oturumluk geçici kopyaları okur/yazar; kilitleri de orada açılır.
 # Test modülleri bu dosyadan sonra içe aktarıldığı için modül sabitleri (klip_stil.STILLER/ONBELLEK) bu yolları alır.
@@ -91,6 +116,9 @@ for _ad, _env in (("stiller.json", "KLIP_STILLER"), ("klip-yayincilar.json", "KL
     if _kaynak.exists():
         shutil.copy2(_kaynak, _YALITIM / _ad)
     os.environ[_env] = str(_YALITIM / _ad)
+# Ortak kota panosu: testler ne okur ne yazar. `kota.py` yalnız KOTA_PY_YOLU ile çevrilir, KOTA_DURUMU_YOLU okuyana özgüdür.
+os.environ["KOTA_DURUMU_YOLU"] = str(_YALITIM / "kota_durumu.json")
+os.environ["KOTA_PY_YOLU"] = str(_YALITIM / "kota-yok.py")
 os.environ["KLIP_STIL_ONBELLEK"] = str(_YALITIM / "onbellek" / "stiller.json")
 os.environ["KLIP_YAYINCI_YEDEK"] = str(_YALITIM / "yayinci-yedek")
 

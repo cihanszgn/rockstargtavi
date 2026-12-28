@@ -679,9 +679,9 @@ def kick_sohbet_indir(http, kanal_id: int, bas: int, sure_sn: int, part: pathlib
     part.parent.mkdir(parents=True, exist_ok=True)
     sayac = 0
     bitis = None if butce_sn is None else saat() + butce_sn
-    grup = len(kalan) if bitis is None else max(is_parcacigi * 4, 1)
+    grup = 200 if bitis is None else max(is_parcacigi * 4, 1)     # her grup diske yazılır; hatada kalan gruplar istenmez
     with part.open('a', encoding='utf-8') as f, ThreadPoolExecutor(max_workers=is_parcacigi) as havuz:
-        for g0 in range(0, len(kalan), max(grup, 1)):
+        for g0 in range(0, len(kalan), grup):
             if bitis is not None and saat() >= bitis:
                 break
             parca = kalan[g0:g0 + grup]
@@ -691,7 +691,7 @@ def kick_sohbet_indir(http, kanal_id: int, bas: int, sure_sn: int, part: pathlib
                     mesajlar[i] = (t, x, g)
                 sayac += 1
                 if ilerleme and sayac % 200 == 0:
-                    ilerleme(sayac, len(kalan))
+                    ilerleme(len(pencereler) - len(kalan) + sayac, len(pencereler))   # önceki turdan kalanlar dahil
             f.flush()
     return sorted(mesajlar.values(), key=lambda m: (m[0], m[1]))
 
@@ -2435,14 +2435,16 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
             try:
                 bolumler = klip_konusma.hls_bolumleri(kaynak, http_metin(kaynak))
                 playlist = tmp_yol / 'klip.m3u8'
-                # Aynı yerel listenin başlangıcı düzeltme denemeleri arasında sabit kalsın.
+                # Aynı yerel listenin başlangıcı düzeltme denemeleri arasında sabit kalsın. Dilimler önce iner:
+                # ffmpeg inmeyen dilimi sessizce atlar, hizalama da klibi kısaltıp ortası atlamalı klibi geçirirdi.
                 padding = 35 if klip.get('konusma_ses_referansi') else 5
                 pre = max(0, bas-padding)
                 try:
-                    seek = klip_konusma.hls_pencere(bolumler, pre, min(vod['sure_sn'],bas+sure+padding), playlist)
+                    seek = klip_konusma.hls_pencere(bolumler, pre, min(vod['sure_sn'],bas+sure+padding), playlist,
+                                                     indir=True)
                 except RuntimeError:
                     pre = bas
-                    seek = klip_konusma.hls_pencere(bolumler, pre, pre+sure, playlist)
+                    seek = klip_konusma.hls_pencere(bolumler, pre, pre+sure, playlist, indir=True)
                 origin = pre-seek
                 kaynak, yerel = str(playlist), True
             except (RuntimeError, ValueError) as e:
@@ -2944,9 +2946,10 @@ def kes_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict | N
     finally:
         paket_kilidi.birak()
     if not engelli_oldu:
-        durum_isaretle(dizin, vod['anahtar'], durum=('kesim_hatasi' if not uretilen and sonuc.get('kesimde_elenen') else 'islendi'),
+        hatali = not uretilen and sonuc.get('kesimde_elenen')
+        durum_isaretle(dizin, vod['anahtar'], durum='kesim_hatasi' if hatali else 'islendi',
                        yayinci=vod['yayinci'], klip=len(uretilen),
-                       cikti=str(cikti_dizini))
+                       cikti=str(cikti_dizini), **({'hata_epoch': int(time.time())} if hatali else {}))
     if vayar.get('konusma'):
         for k in sonuc['klipler']:
             k.pop('_engelli', None)
@@ -2954,6 +2957,9 @@ def kes_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict | N
         (dizin/'analiz'/f"{vod['platform']}-{vod['vod_id']}.json").write_text(
             json.dumps(sonuc,ensure_ascii=False,indent=1),encoding='utf-8')
     return uretilen
+
+
+HATA_ARASI_SN = 12 * 3600     # hata veren yayın bu süre boyunca hata vermeyenlerin arkasında bekler
 
 
 def tara(ayar: dict, dizin: pathlib.Path, yayinci: str | None = None, hepsi: bool = False,
@@ -2977,7 +2983,8 @@ def tara(ayar: dict, dizin: pathlib.Path, yayinci: str | None = None, hepsi: boo
             hatalar.append({'yayinci': y['ad'], 'hata': str(e)})
             continue
         sinir = simdi - y['ayar']['son_gun'] * 86400
-        for v in vodlar:
+        sira = 0
+        for v in sorted(vodlar, key=lambda v: v['baslangic_epoch'], reverse=True):
             if v['canli'] or v['baslangic_epoch'] < sinir:
                 continue
             satir = {'yayinci': y['ad'], 'anahtar': v['anahtar'], 'tarih': v['tarih'], 'sure_sn': v['sure_sn'],
@@ -2988,14 +2995,17 @@ def tara(ayar: dict, dizin: pathlib.Path, yayinci: str | None = None, hepsi: boo
                 continue
             if eslesen:
                 satir['eslesen_oyun'] = eslesen
+            sira += 1       # yayıncının kaçıncı en yeni uygun yayını (işlenmişler dahil)
             if islendi_mi(durum, v['anahtar']) and not hepsi:
                 atlanan.append(v['anahtar'])
             elif engelli_bekliyor_mu(durum, v['anahtar'], simdi) and not hepsi:
                 atlanan.append(v['anahtar'])
             else:
-                bulunan.append((v['baslangic_epoch'], satir))
-    # En yeni yayın önce: model hakkı sınırlıyken eski yayın yenisinin payını yemesin.
-    bulunan = [satir for _, satir in sorted(bulunan, key=lambda x: x[0], reverse=True)]
+                hata = durum.get('vod', {}).get(v['anahtar'], {}).get('hata_epoch') or 0
+                bulunan.append(((simdi - hata < HATA_ARASI_SN, sira, -v['baslangic_epoch']), satir))
+    # Önce her yayıncının en yeni yayını: model hakkı sınırlıyken eski yayın ötekinin yenisinin payını yemesin.
+    # Az önce hata veren yayın sona: tur başına tek yayın işlenirken yayıncının yerini tutmasın.
+    bulunan = [satir for _, satir in sorted(bulunan, key=lambda x: x[0])]
     if bulunan and klip_konusma.biten_yayin_kapali('kick', ayar.get('ayar')):
         # B10: büyük modelde `biten_yayin` kapalıysa biten Kick VOD'u kuyruğa girmez; neden raporda.
         desteksiz += [{'yayinci': v['yayinci'], 'platform': 'kick', 'anahtar': v['anahtar'],
@@ -3259,6 +3269,11 @@ def canli_komutu(ayar: dict, dizin: pathlib.Path, kanal: str | None = None, en_c
                     continue
                 except (KlipHatasi, klip_konusma.ModelKotasi) as e:
                     satir['konusma'] = {'durum': 'konuşma katmanı kapalı', 'neden': str(e)}
+                if satir['konusma'].get('durum') != 'açık':
+                    # Requested speech validation did not succeed; never cut raw chat fallback in the live path.
+                    satir['durum'] = 'konuşma doğrulanamadı (sonraki turda yeniden denenir)'
+                    satir['klipler'] = []
+                    continue
                 if not kuru:
                     satir['konusma_veto_yeni'] = konusma_veto_kaydet(dizin, vod, satir['konusma'], vayar)
                 # Cümleye oturtma aralığı uzatabilir: kapanış ve epoch çakışması yeniden denetlenir.
@@ -3904,10 +3919,16 @@ def main(argv=None) -> int:
             for v in rapor['yeni'][:a.en_cok]:
                 print(f"{v['yayinci']} {v['tarih']} {v['baslik'][:50]}", file=sys.stderr)
                 hedef = v['vod_url'] if v.get('vod_url') and str(v.get('anahtar', '')).startswith('kick:') else v['anahtar']
+                durum_isaretle(dizin, v['anahtar'], basladi_epoch=int(time.time()))   # süre aşımında kimin yandığı bilinsin
                 try:
                     for m in kes_komutu(hedef, dizin, ayar, _gecersiz(a)):
                         print(m)
-                except KlipHatasi as e:
+                except Exception as e:
+                    import buyuk_model as _bm
+                    if not isinstance(e, (_bm.BuyukModelEngelli, klip_kilit.KilitDolu)):
+                        durum_isaretle(dizin, v['anahtar'], hata_epoch=int(time.time()))
+                    if not isinstance(e, KlipHatasi):
+                        raise
                     hatali += 1
                     print(f"  atlandı: {e}", file=sys.stderr)
             if hatali:

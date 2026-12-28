@@ -1,4 +1,5 @@
 """Komixi kütüphanesi (panel klip listesi) ve panelden elle kurtarma. Geçici klasör; ağ ve model yok."""
+import json
 import pathlib
 import sys
 from unittest import mock
@@ -57,6 +58,33 @@ class Kutuphane(KlipYayinTemel):
         # Temiz kesim yoksa nedeni yazılır (sahte mp4: üretilemez ya da eski klip).
         self.assertFalse(self.tek(belge, "klip-01")["temiz"])
         self.assertTrue(self.tek(belge, "klip-01")["temiz_neden"])
+
+    def test_hakem_bekleyen_klip_onay_bekliyor_demez(self):
+        import buyuk_model as bm
+        for i in range(1, 6):
+            self.paket_yaz(klasor=f"eray-20261112-{'abcde'[i - 1] * 3}", ad=f"klip-0{i}",
+                           vod=f"https://kick.com/eray/videos/{i}")
+        kimlik = {o["id"][-7:]: o["id"] for o in ky.tara()}
+        vd = self.dizin / "bm"
+        vd.mkdir()
+        (vd / "bekleyenler.json").write_text(json.dumps({"surum": 2, "kayitlar": {
+            kimlik["klip-01"]: {"sinif": "BEKLIYOR_KOTA", "neden": "kota bekleniyor 14:00 (juri_astra, saglayici_engelli)"},
+            kimlik["klip-02"]: {"sinif": "BEKLIYOR_TEKRAR", "neden": "tekrar denenecek 14:00 (inceleme, bozuk_yanit)"},
+            kimlik["klip-03"]: {"sinif": "ONAY_GEREK", "neden": None},
+            kimlik["klip-04"]: {"sinif": "BEKLIYOR_KOTA", "neden": "kota bekleniyor 14:00 (juri_astra, saglayici_engelli)"}}}))
+        m = ks.bos_manifest()
+        m["ogeler"][kimlik["klip-04"]] = {"tur": "klip", "otomatik_red": {"zaman": "2026-12-15T10:00:00Z", "neden": "kamera_yok"}}
+
+        def adlar():
+            belge = self.kur(m)
+            return [(x["durum_ad"], x["onay_durumu"]) for x in (self.tek(belge, f"klip-0{i}") for i in range(1, 6))]
+        with mock.patch.object(bm, "veri_dizini", lambda: vd), mock.patch.object(bm, "komixi_etkin_mi", lambda *a: True):
+            bir, iki, uc, dort, bes = adlar()
+            self.assertEqual((bir, iki), (("İkinci hakemi bekliyor",) * 2, ("Hakem bekliyor",) * 2))
+            self.assertEqual((uc, bes), (("Panelde bekliyor", "Henüz onaylanmadı"),) * 2)
+            self.assertEqual(dort[0], "Elendi")
+            (vd / "bekleyenler.json").write_text("{")               # okunamazsa eski yazı
+            self.assertEqual(adlar()[0], ("Panelde bekliyor", "Henüz onaylanmadı"))
 
     def test_kaldir_ve_kurtar_yan_dosyadan_okunur_silinmez(self):
         j = self.paket_yaz(klasor="eray-20261112-aaa", ad="klip-01")

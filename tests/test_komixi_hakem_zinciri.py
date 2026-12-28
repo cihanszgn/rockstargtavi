@@ -9,9 +9,12 @@ from __future__ import annotations
 
 import copy
 import datetime
+import hashlib
+import json
 import pathlib
 import sys
 import unittest
+from unittest import mock
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(KOK / "tools"))
@@ -122,7 +125,7 @@ class AstraOyVerdiClaudeYok(_Zincir):
         self.assertEqual(self.modeller.count(C_ASTRA), 1)
 
     def test_kullanim_siniri(self):
-        self.astra_oyu_bekliyor(bm._KotaHatasi("usage limit reached", bitis=T0 + 2 * SAAT, modeller=(OPUS, SONNET)))
+        self.astra_oyu_bekliyor(bm._KotaHatasi("limit", cli_metni="usage limit reached", bitis=T0 + 2 * SAAT, modeller=(OPUS, SONNET)))
         self.assertEqual(self.sinif(t=T0 + SAAT), "BEKLIYOR_KOTA")
         self.bekler(self.hat(T0 + SAAT), t=T0 + SAAT)
         self.assertEqual(self.modeller, [C_ASTRA, C_OPUS])      # soğuyan Claude yeniden aranmaz
@@ -158,7 +161,7 @@ class AstraOyVerdiClaudeYok(_Zincir):
         self._tamamlanir(T0 + 901)
 
     def test_neon_donerse_ikinci_koltugu_neon_doldurur(self):
-        self.astra_oyu_bekliyor(bm._KotaHatasi("usage limit reached", bitis=T0 + 20 * SAAT, modeller=(OPUS, SONNET)))
+        self.astra_oyu_bekliyor(bm._KotaHatasi("limit", cli_metni="usage limit reached", bitis=T0 + 20 * SAAT, modeller=(OPUS, SONNET)))
         self.yanit["kopru"] = {**h.IKINCI, "puan": 7}            # köprü genel notla (7) geçer, Claude'unkiyle değil
         ilk, ikinci = self.koltuklar(self.hat(T0 + 12 * SAAT + 60))
         self.assertEqual((ilk["model"], ikinci["model"], ikinci["kopru"]), (ASTRA, NEON, True))
@@ -167,14 +170,9 @@ class AstraOyVerdiClaudeYok(_Zincir):
     def test_astranin_gonderim_tavani_claudeun_koltugunu_kapatmaz(self):
         self.neon_dolu()
         self.puanlar(7, 6)
-        self.yanit["inceleme"] = bm.BuyukModelHatasi("HTTP 500 server error")
-        t = T0
-        for bekleme in (901, 3601, 14401):                      # üç hata, dördüncü gönderim oy olur
-            self.bekler(self.hat(t), t=t)
-            t += bekleme
-        self.puanlar(7, 6)
-        self.assertEqual([k["model"] for k in self.koltuklar(self.hat(t))], [ASTRA, OPUS])
-        self.assertEqual(self.modeller, [C_ASTRA] * 4 + [C_OPUS])
+        with mock.patch.dict(bs.GONDERIM_TAVANI, astra=1):      # Astra'nın oyu bu klipteki son gönderimidir
+            self.assertEqual([k["model"] for k in self.koltuklar(self.hat())], [ASTRA, OPUS])
+        self.assertEqual(self.modeller, [C_ASTRA, C_OPUS])
 
     def test_claudeun_cevabina_eklenen_alan_oya_girmez(self):
         self.neon_dolu()
@@ -239,6 +237,384 @@ class AstraBiterse(_Zincir):
         self.assertEqual(self.modeller, [C_ASTRA])
         self.puanlar(7, 6)
         self.assertEqual([k["model"] for k in self.koltuklar(self.hat(T0 + 901))], [ASTRA, OPUS])
+
+SEMA = {"type": "object", "properties": {"puan": {"type": "number"}}, "required": ["puan"], "additionalProperties": False}
+CLAUDE_DOLU = bm._KotaHatasi("limit", cli_metni="usage limit reached", bitis=T0 + 200 * SAAT, modeller=(OPUS, SONNET))
+BOZUK_CEVAP = '{"puan": "bilmiyorum, please log in again"}'
+GECICI_ARIZA = ("HTTP 500 server error", "codex CLI zaman aşımı (240 sn, 1 deneme)")
+KALICI_ARIZA = (("codex exec failed: 401 Unauthorized: Please log in again", "giris"),
+                ("Your access token could not be refreshed. Please log out and sign in again.", "giris"),
+                ("Not logged in. Run `codex login`.", "giris"),
+                ("The model `gpt-6.3-astra` does not exist or you do not have access to it.", "model"),
+                ("The 'gpt-6.3-astra' model is not supported when using Codex with a ChatGPT account.", "model"),
+                ("The 'gpt-6.3-astra' model requires a newer version of Codex.", "model"))
+
+
+class AstraArizali(_Zincir):
+    """Astra'nın kota olmayan arızası: ilk koltuğu Claude alır, Astra ikinci koltukta beklenir, klip Astra yüzünden
+    TIKANDI olmaz, tek oy açılmaz (kural: sistem kendiliğinden geçer)."""
+
+    def setUp(self):
+        super().setUp()
+        self.astra_hatasi, asil = None, self.model
+
+        def model(**kw):
+            if kw["saglayici"] == "codex" and self.astra_hatasi is not None:
+                self.modeller.append((kw["saglayici"], kw["model"]))
+                if isinstance(self.astra_hatasi, str):
+                    return self.astra_hatasi, {}
+                raise self.astra_hatasi
+            return asil(**kw)
+        self.model = model
+
+    def neon_dolu(self, simdi=T0):
+        for s, metin in (("gemini", "HTTP 402: Your prepayment credits are depleted"), ("antigravity", "HTTP 429 quota exhausted")):
+            bm._gercek_kota_kaydet_epoch(s, NEON, metin, veri_dizin=self.vd, simdi=simdi, pano_yaz=False,
+                                         bitis=T0 + 400 * SAAT)
+
+    def arizali(self, metin, ilk=8, ikinci=8):
+        self.neon_dolu()
+        self.puanlar(ilk, ikinci)
+        self.astra_hatasi = metin if metin == BOZUK_CEVAP else bm.BuyukModelHatasi(metin)
+
+    def sayilar(self):
+        return {a.split("|")[2]: k["sayi"] for a, k in bs.oku(self.vd)["kayitlar"].items() if k["sayi"]}
+
+    def turlar(self, bas, adet=9):
+        """Üç saatlik turlar; klip hiçbirinde bitmiş, elenmiş ya da takılmış olmamalı."""
+        for n in range(adet):
+            t = bas + n * 3 * SAAT
+            self.bekler(self.hat(t), t=t)
+            self.assertNotEqual(self.sinif(t=t), "TIKANDI", f"tur {n}")
+        return t
+
+    def baska_klip(self, ad):
+        self.o = {**self.o, "id": ad, "mp4": self.dosya(f"{ad}.mp4", ad.encode() * 300)}
+        self.modeller.clear()
+
+    def test_gecici_ariza_ikinci_kez_olunca_ayni_cagrida_claude_ilk_koltuga_oturur(self):
+        for metin in GECICI_ARIZA:
+            with self.subTest(metin):
+                self.setUp()
+                self.arizali(metin)
+                self.bekler(self.hat())
+                self.assertEqual((self.modeller, self.sayilar()), ([C_ASTRA], {}))     # arıza klibin denemesi değildir
+                self.bekler(self.hat(T0 + 901), t=T0 + 901)
+                self.assertEqual(self.modeller, [C_ASTRA, C_ASTRA, C_OPUS])
+                depo = kbh._depo_oku(self.ort(), "klip-1")
+                self.assertEqual(depo["inceleme"]["sonuc"]["model"], OPUS)
+                self.assertNotIn("juri_astra", depo)
+                self.assertEqual(self.sayilar(), {})             # ikinci koltuk sorulmadı: sayılmış deneme yok
+
+    def test_kendiliginden_duzelmeyen_ariza_ilk_seferde_claudea_gecer_ve_sayilmaz(self):
+        for metin, tur in KALICI_ARIZA:
+            with self.subTest(metin):
+                self.setUp()
+                self.arizali(metin)
+                self.bekler(self.hat())
+                self.assertEqual((self.modeller, self.sayilar()), ([C_ASTRA, C_OPUS], {}))
+                self.assertEqual(bm.astra_arizasi(self.vd)["tur"], tur)
+                self.assertEqual(bm.butce_ozeti(veri_dizin=self.vd, simdi=T0)["toplam"].get("astra", 0), 0)
+
+    def test_klip_astra_yuzunden_hic_takilmaz_astra_duzelince_surer(self):
+        for metin in (*GECICI_ARIZA, KALICI_ARIZA[0][0], BOZUK_CEVAP):
+            with self.subTest(metin):
+                self.setUp()
+                self.arizali(metin)
+                son = self.turlar(T0)
+                self.assertEqual(self.modeller.count(C_OPUS), 1)
+                self.assertLessEqual(self.modeller.count(C_ASTRA), 10)
+                self.astra_hatasi = None
+                ilk, ikinci = self.koltuklar(self.hat(son + 6 * SAAT))
+                self.assertEqual((ilk["model"], ikinci["model"], self.modeller[-1]), (OPUS, ASTRA, C_ASTRA))
+                self.assertIsNone(bm.astra_arizasi(self.vd))    # cevap verince arıza kaydı kalkar
+
+    def test_neon_donerse_ikinci_koltugu_neon_doldurur(self):
+        self.arizali(KALICI_ARIZA[0][0])
+        self.bekler(self.hat())
+        self.neon_acil()
+        ilk, ikinci = self.koltuklar(self.hat(T0 + 3 * SAAT))
+        self.assertEqual((ilk["model"], ikinci["model"], ikinci["kopru"]), (OPUS, NEON, True))
+
+    def test_ariza_tek_oyu_acmaz(self):
+        """Tek oy açık, Neon'un dönüşü günler sonra, Claude geçme puanını verdi: arıza hak dolması sayılmaz."""
+        for metin in (GECICI_ARIZA[0], KALICI_ARIZA[0][0], KALICI_ARIZA[3][0]):
+            with self.subTest(metin):
+                self.setUp()
+                self.arizali(metin, ilk=9)
+                for t in (T0, T0 + 901, T0 + 1000, T0 + 3 * SAAT):
+                    self.bekler(self.hat(t), t=t)
+                self.assertIsNone(kbh._depo_oku(self.ort(), "klip-1").get("tek_oy"))
+
+    def test_sonraki_klipler_arizali_astraya_sormaz_sure_dolunca_yine_sorulur(self):
+        self.arizali(KALICI_ARIZA[0][0])
+        self.bekler(self.hat())
+        for n in (2, 3):
+            self.baska_klip(f"klip-{n}")
+            self.bekler(self.hat(T0 + 60 * n), t=T0 + 60 * n)
+            self.assertEqual((self.modeller, self.sayilar()), ([C_OPUS], {}))
+        self.baska_klip("klip-4")
+        self.astra_hatasi = None
+        self.assertEqual([k["model"] for k in self.koltuklar(self.hat(T0 + 3 * SAAT))], [ASTRA, OPUS])
+
+    def test_gecici_ariza_da_sonraki_klibi_astraya_sordurmaz(self):
+        self.arizali(GECICI_ARIZA[0])
+        self.hat()
+        self.hat(T0 + 901)
+        self.baska_klip("klip-2")
+        self.bekler(self.hat(T0 + 960), t=T0 + 960)
+        self.assertEqual((self.modeller, self.sayilar()), ([C_OPUS], {}))
+
+    def test_bozuk_cevap_yalniz_kendi_klibini_etkiler(self):
+        """Astra'nın bir klibe verdiği bozuk cevap öteki kliplerin hakemini kapatmaz."""
+        self.arizali(BOZUK_CEVAP)
+        self.hat()
+        self.bekler(self.hat(T0 + 901), t=T0 + 901)
+        self.assertEqual(self.modeller, [C_ASTRA, C_ASTRA, C_OPUS])            # bu klip Astra'yı 4 saat bekler
+        self.assertIsNone(bm.astra_arizasi(self.vd))
+        self.astra_hatasi = None
+        self.baska_klip("klip-2")
+        self.koltuklar(self.hat(T0 + 960))
+        self.assertEqual(self.modeller, [C_ASTRA, C_OPUS])
+
+    def test_hep_hata_verdiren_klip_her_tur_astrayi_kapatmaz(self):
+        """Arıza klibin kendisindeyse sıradaki turda önce ötekiler sorar; o klip bir tur bekler."""
+        self.arizali(GECICI_ARIZA[1])
+        self.hat()
+        self.hat(T0 + 901)
+        for saat, sorulan in ((3, []), (6, [C_ASTRA]), (9, []), (12, [C_ASTRA])):
+            with self.subTest(saat=saat):
+                t = T0 + saat * SAAT + 901
+                self.modeller.clear()
+                self.bekler(self.hat(t), t=t)
+                self.assertEqual(self.modeller, sorulan)
+                if not sorulan:                                  # bu klip beklerken Astra ötekilere açık
+                    self.assertTrue(bm.astra_devralabilir("komixi_klip_incele", ayar=self.ayar, veri_dizin=self.vd, simdi=t))
+
+    def test_ikinci_koltukta_da_takilmaz(self):
+        """İlk oyu Neon verdi, sonra Neon'un hakkı bitti; Astra arızalı."""
+        for metin in (GECICI_ARIZA[0], KALICI_ARIZA[0][0]):
+            with self.subTest(metin):
+                self.setUp()
+                self.puanlar(8, 8)
+                self.ilk_cagridan_sonra(self.neon_dolu)
+                self.astra_hatasi = bm.BuyukModelHatasi(metin)
+                self.bekler(self.hat())
+                self.assertEqual((self.modeller, self.sayilar()), ([C_NEON, C_ASTRA], {}))
+                son = self.turlar(T0 + 3 * SAAT)
+                self.assertNotIn(C_OPUS, self.modeller)
+                self.astra_hatasi = None
+                self.assertEqual([k["model"] for k in self.koltuklar(self.hat(son + 6 * SAAT))], [NEON, ASTRA])
+
+    def test_claude_da_yoksa_klip_bekler_sayilmaz(self):
+        self.arizali(KALICI_ARIZA[0][0])
+        self.claude_hatasi = bm._KotaHatasi("limit", cli_metni="usage limit reached", bitis=T0 + 200 * SAAT, modeller=(OPUS, SONNET))
+        self.turlar(T0)
+        self.assertEqual((self.modeller.count(C_OPUS), self.sayilar()), (1, {}))   # klibi Claude'a Astra'nın arızası getirdi
+
+    def test_claude_yedek_kapaliyken_eski_kural(self):
+        self.ayar = {**cy.ASTRALI, "claude_yedek": False}
+        self.puanlar(8, 8)
+        self.ilk_cagridan_sonra(self.neon_dolu)
+        self.astra_hatasi = bm.BuyukModelHatasi(KALICI_ARIZA[0][0])
+        self.bekler(self.hat())
+        self.assertEqual(self.sayilar(), {"juri_astra": 1})
+        self.assertIsNone(bm.astra_arizasi(self.vd))
+
+
+class AstraPayi(AstraArizali):
+    """Astra'nın günlük payını kendi arızaları bitirdiyse bu kota değildir: tek oy açılmaz (2026-12-27 heyeti)."""
+
+    def setUp(self):
+        super().setUp()
+        self.ayar = {**cy.ASTRALI, "astra_gunluk_tavan": 4}         # Komixi'nin payı: 2 çağrı
+
+    def astra_satiri(self, t):
+        with self.assertRaises(bm.BuyukModelEngelli) as h_:
+            bm.cagir("komixi_juri_ikinci", "x", sema=SEMA, tercih="astra", yedek_izin=False,
+                     ayar=self.ayar, veri_dizin=self.vd, simdi=t, onbellek=False, calistirici=self.model)
+        return h_.exception.saglayicilar[f"codex/{ASTRA}"]["durum"]
+
+    def tek_oy_yok(self, t):
+        self.bekler(self.hat(t), t=t)
+        self.assertIsNone(kbh._depo_oku(self.ort(t), self.o["id"]).get("tek_oy"))
+
+    def test_payi_arizayla_biten_astra_tek_oyu_acmaz(self):
+        for metin in (BOZUK_CEVAP, *GECICI_ARIZA):
+            with self.subTest(metin):
+                self.setUp()
+                self.arizali(metin, ilk=9, ikinci=9)
+                self.tek_oy_yok(T0)
+                self.tek_oy_yok(T0 + 901)
+                self.assertEqual(bm.butce_ozeti(veri_dizin=self.vd, simdi=T0 + 901)["toplam"]["astra"], 2)
+                for n, t in ((2, T0 + 3 * SAAT), (3, T0 + 6 * SAAT)):
+                    self.baska_klip(f"klip-{n}")
+                    self.tek_oy_yok(t)
+                    self.assertNotIn(C_ASTRA, self.modeller)
+                self.assertEqual(self.astra_satiri(T0 + 6 * SAAT), "butce_ariza")
+
+    def test_taramanin_arizasi_da_payi_arizali_yapar(self):
+        """Madde 2'den beri Astra tarama adımlarına da bakıyor; oradaki yeniden deneme de aynı paydan harcar."""
+        iyi = json.dumps({"puan": 5})
+        for ad, yanitlar in (("zaman aşımı", None), ("ilk cevap bozuk, ikincisi iyi", ["bozuk", iyi])):
+            with self.subTest(ad):
+                self.setUp()
+                self.ayar = {**cy.ASTRALI, "astra_gunluk_tavan": 7}  # pay 4, taramanınki 2
+                self.neon_dolu()
+
+                def tarama(**kw):
+                    if kw["saglayici"] == "claude":
+                        return iyi, {}
+                    if yanitlar is None:
+                        raise bm.BuyukModelHatasi(GECICI_ARIZA[1])
+                    return yanitlar.pop(0), {}
+                for _ in range(2):
+                    bm.cagir("komixi_sohbet_tara", "x", sema=SEMA, ayar=self.ayar, veri_dizin=self.vd, simdi=T0, onbellek=False,
+                             retry_bekle_sn=0, calistirici=tarama)
+                self.assertEqual(bm.butce_ozeti(veri_dizin=self.vd, simdi=T0)["toplam"]["astra"], 2)
+                self.ayar = {**self.ayar, "astra_gunluk_tavan": 4}   # pay bitti
+                self.puanlar(9, 9)
+                self.tek_oy_yok(T0 + 60)
+
+    def test_isle_biten_pay_tek_oyu_yine_acar(self):
+        """Arızasız dolan pay gerçek haktır; dünkü arıza da bugünü kapatmaz."""
+        for dun in (False, True):
+            with self.subTest(dun=dun):
+                self.setUp()
+                self.neon_dolu()
+                t = T0
+                if dun:
+                    self.arizali(BOZUK_CEVAP)
+                    self.hat()
+                    self.assertEqual(self.modeller, [C_ASTRA])
+                    self.astra_hatasi, t = None, T0 + 24 * SAAT
+                self.puanlar(8, 8)
+                for n in (1, 2):
+                    self.baska_klip(f"is-{n}")
+                    self.koltuklar(self.hat(t + n))
+                self.puanlar(9, 9)
+                self.baska_klip("is-3")
+                k = self.koltuklar(self.hat(t + 60))
+                self.assertEqual((k[0]["model"], k[1]["bos"]), (OPUS, True))
+                self.assertEqual(k[1]["neden"]["astra"][f"codex/{ASTRA}"]["durum"], "butce_doldu")
+
+    def test_okunamayan_ariza_gunu_tek_oyu_kapali_tutar(self):
+        (self.vd / "astra-ariza-gun.json").write_text("{", encoding="utf-8")
+        self.ayar = cy.ACIK                                          # Astra'nın hakkı 0
+        self.neon_dolu()
+        self.puanlar(9, 9)
+        self.tek_oy_yok(T0)
+
+    def test_dogrulayici_arizayla_biten_payi_kabul_etmez(self):
+        self.ayar = cy.ACIK
+        self.neon_dolu()
+        self.puanlar(9, 9)
+        oge = self.oto_kayit(self.hat().deger)
+        satir = oge["kalite"]["juri"]["koltuklar"]["astra"]["neden"]["astra"][f"codex/{ASTRA}"]
+        self.assertEqual((satir["durum"], self.dogrula(oge)), ("butce_doldu", ""))
+        satir["durum"] = "butce_ariza"
+        self.assertNotEqual(self.dogrula(cy._yeniden_muhurle(oge)), "")
+
+    def test_bozuk_cevap_alan_klip_dort_saat_yeniden_sormaz(self):
+        """Claude da yokken yarım saatlik turlar: 6 klip Astra'nın 39 çağrısını 3 saatte bitiriyordu."""
+        self.ayar = cy.ASTRALI
+        self.arizali(BOZUK_CEVAP)
+        self.claude_hatasi = CLAUDE_DOLU
+        for tur in range(8):
+            for n in range(6):
+                self.o = {**self.o, "id": f"klip-{n}", "mp4": self.dosya(f"klip-{n}.mp4", b"%d" % n * 300)}
+                t = T0 + tur * 1800 + n
+                self.bekler(self.hat(t), t=t)
+        self.assertEqual(self.modeller.count(C_ASTRA), 12)           # klip başına iki: ilki ve 15 dakika sonraki
+        self.astra_hatasi = self.claude_hatasi = None
+        t = T0 + 5 * SAAT
+        self.assertEqual(self.sinif(t=t), "DEGERLENDIR")
+        self.modeller.clear()
+        self.hat(t)
+        self.assertEqual(self.modeller[0], C_ASTRA)
+
+    def test_bekleme_yalniz_o_dosyanindir_ve_dort_saati_asmaz(self):
+        self.ayar = cy.ASTRALI
+        self.arizali(BOZUK_CEVAP)
+        self.hat()
+        self.hat(T0 + 901)
+        self.astra_hatasi, t = None, T0 + 960
+        eski = self.o
+        self.modeller.clear()
+        self.o = {**eski, "mp4": self.dosya("yeniden.mp4", b"yeni" * 90)}   # aynı klip yeniden üretildi
+        self.koltuklar(self.hat(t))
+        self.assertEqual(self.modeller, [C_ASTRA, C_OPUS])
+        depo = {"astra_ariza": {"medya_sha256": "a", "bekle_epoch": t + 4 * SAAT}}
+        self.assertEqual([kbh._astra_bekle(depo, *k) for k in (("a", t), ("b", t), ("a", t - 1), ("a", t + 4 * SAAT))],
+                         [t + 4 * SAAT, None, None, None])       # ileri kaymış bir saatin yazdığı bekleme de geçersizdir
+
+    def test_eski_sayac_ucteyken_astra_arizasi_klibi_bitirmez(self):
+        sha = hashlib.sha256(pathlib.Path(self.mp4).read_bytes()).hexdigest()
+        for metin in (BOZUK_CEVAP, *GECICI_ARIZA, KALICI_ARIZA[0][0]):
+            for claude in (None, CLAUDE_DOLU):
+                with self.subTest(metin, claude=claude):
+                    self.setUp()
+                    self.ayar = cy.ASTRALI
+                    kimlik = bs.Kimlik("klip-1", sha, "inceleme", kbh.KURAL_AD)
+                    for n in range(3):                               # eski kod: her arıza sayılı bir deneme ve gönderim
+                        an = T0 - 40 * SAAT + n * 10 * SAAT
+                        izin = bs.deneme_al(kimlik, veri_dizin=self.vd, simdi=an)
+                        self.assertTrue(bs.gonderim_al(kimlik, izin.talep_id, "astra", veri_dizin=self.vd, simdi=an))
+                        bs.deneme_bitir(kimlik, izin.talep_id, bs.Sonuc.gecici("hata:BuyukModelHatasi"), veri_dizin=self.vd, simdi=an)
+                    self.arizali(metin)
+                    self.claude_hatasi = claude
+                    self.bekler(self.hat(T0))
+                    son = self.turlar(T0 + 901)
+                    self.assertEqual(self.sayilar().get("inceleme", 0), 3 if claude else 0)
+                    self.astra_hatasi = self.claude_hatasi = None
+                    self.koltuklar(self.hat(son + 200 * SAAT))
+
+
+for _ad in [n for n in dir(AstraArizali) if n.startswith("test_")]:
+    setattr(AstraPayi, _ad, None)
+
+
+class KarisikSurum(_Zincir):
+    """Bir tur sürerken kod değişirse yeni hat eski `buyuk_model` ile çalışabilir: klip bekler, deneme sayılmaz."""
+
+    def test_karisik_surumde_deneme_sayilmaz(self):
+        self.puanlar(8, 8)
+        with mock.patch.object(kbh, "SURUM_UYUMLU", False):
+            s = self.hat()
+        self.bekler(s)
+        self.assertEqual((s.neden, self.modeller, [k for k in bs.oku(self.vd)["kayitlar"].values() if k["sayi"]]), ("surum_karisik", [], []))
+        self.koltuklar(self.hat(T0 + 1))
+
+    def test_uyum_cagrinin_imzasindan_okunur(self):
+        self.assertIs(kbh.SURUM_UYUMLU, True)
+        self.assertFalse(kbh._surum_uyumlu(lambda rol, prompt, *, tek_gonderim=False, gonderim=None: None))
+        self.assertFalse(kbh._surum_uyumlu(lambda rol, prompt, *, astra_ariza=False: None))
+
+
+ASTRA_SOZLERI = (
+    ("giris", ("Your session has expired. Run codex to authenticate.", "Your access token has expired",
+               "Failed to refresh token: 400 Bad Request: refresh_token_reused", "Codex account has no refresh token; sign in again",
+               "unexpected status 401 Unauthorized: Missing bearer or basic authentication in header")),
+    ("model", ("invalid model: gpt-6.3-astra", "Unknown model `gpt-6.3-astra`", '{"code": "model_not_found"}',
+               "model not found: gpt-6.3-astra", "The requested model 'gpt-6.3-astra' does not exist.")),
+    ("hata", ("invalid model output: stream disconnected before completion",
+              "The model stream for this response was not found, please retry",
+              "The model could not process this image: format not supported",
+              "Model metadata for `gpt-6.3-astra` not found. Defaulting to fallback metadata; stream disconnected",
+              "Failed to refresh token: error sending request for url", "Failed to refresh token: 503 Service Unavailable",
+              "Selected model is at capacity. Please try a different model.")))
+
+
+class ArizaMetni(unittest.TestCase):
+    """Yanlış okunan metin Astra'yı bütün kliplere kapatır ya da süresi dolan girişi gizler."""
+
+    def test_sozler(self):
+        for tur, metinler in (*ASTRA_SOZLERI, *((t, (m,)) for m, t in KALICI_ARIZA), *(("hata", (m,)) for m in GECICI_ARIZA)):
+            for metin in metinler:
+                with self.subTest(metin):
+                    e = bm.BuyukModelHatasi("Astra hatası")
+                    e.__cause__ = bm.BuyukModelCliHatasi("codex hatası", cli_metni=metin)
+                    self.assertEqual(bm._astra_ariza_turu(e), tur)
 
 
 class EskiKayit(_Zincir):

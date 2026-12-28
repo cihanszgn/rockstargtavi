@@ -384,8 +384,13 @@ def gonderim_karari(oge, rec, oturum_durumu, ayar, simdi) -> Eylem:
         return Eylem("BAGLA", "", url, None) if ayni else Eylem("SAHIPSIZ", karar.neden or "kimlik_uyusmuyor", url, None)
     if not karar.gecerli:
         return Eylem("DUR", karar.neden, None, None)
-    if rec is not None and rec["durum"] == "tamam" and rec.get("onay_nesil") == onay.get("nesil"):
+    # Yüklenmiş dosyanın yeni nesli: ikinci kopyayı yalnız Cio'nun kendi onayı ister, otomatik onay hiçbir zaman.
+    # Sahipsiz kalan video da kanaldadır. (`medya_sha256` taşımayan eski kayıtta dosya karşılaştırılamaz.)
+    ayni_dosya = rec is not None and onay.get("otomatik") is True and rec.get("medya_sha256") == kimlik["medya_sha256"]
+    if rec is not None and rec["durum"] == "tamam" and (rec.get("onay_nesil") == onay.get("nesil") or ayni_dosya):
         return Eylem("DUR", "tamamlandi", None, None)
+    if ayni_dosya and rec["durum"] == "sahipsiz":
+        return Eylem("DUR", "sahipsiz_kopya", None, None)
     if onay.get("gizli") is not True:
         return Eylem("DUR", "gizli_degil", None, None)
     if _s(oge.get("platformlar")).get("youtube") is False:

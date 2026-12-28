@@ -18,6 +18,7 @@ import datetime
 import json
 import os
 import pathlib
+import re
 import sys
 from typing import Any
 
@@ -355,10 +356,11 @@ def ozet_hesapla(
         "engelli_vodlar": engelli_vodlar,
     }
     if buyuk_hat is not None:
+        import klip_gozetim
+        buyuk_hat["bekleme"] = klip_gozetim.bekleme(bm, vd, now_ist.timestamp())[:2]
         sonuc["buyuk_hat"] = buyuk_hat
         if b_ayar.get("claude_yedek") is True:
             import bm_claude
-            import klip_gozetim
             import klip_juri
             an, genel = now_ist.timestamp(), klip_juri.esik_oku(ayar.get("klip"))
             kim, bitis = klip_gozetim.degerlendiren(bm, vd, an)
@@ -387,8 +389,15 @@ def _buyuk_hat_satirlari(h: Any) -> list[str]:
         return []
     s: list[str] = []
     if h.get("bekleyen"):
+        import klip_gozetim
+        cumleler, bitis = h.get("bekleme") or ([], None)
         s.append("Büyük hat bekleyenler:")
-        s += [f"  {sinif}: {b['adet']} ({b['neden']} → {b['sonraki']})" for sinif, b in h["bekleyen"].items()]
+        for sinif, b in h["bekleyen"].items():
+            neden = re.sub(r" \([a-z_0-9]+, [a-z_0-9]+\)$", "", b["neden"] or "")     # the stage and the reason code
+            if sinif == "BEKLIYOR_KOTA":              # the hour of the Telegram alarm, not that of one clip's next attempt
+                neden = f"kota sıfırlanması: {klip_gozetim._saat(bitis)}" if bitis else ""
+            s.append(f"  {klip_gozetim.SINIF_ADI.get(sinif, sinif)}: {b['adet']} ({neden}{' → ' if neden else ''}{b['sonraki']})")
+        s += [f"  {c}" for c in cumleler]
     if h.get("tikanan"):
         s.append(f"Tıkanan klip ({len(h['tikanan'])}): {', '.join(h['tikanan'])}")
     if h.get("sahipsiz_video"):
@@ -414,7 +423,7 @@ def _buyuk_hat_satirlari(h: Any) -> list[str]:
 
 def _claude_satiri(c: dict[str, Any]) -> str:
     istek = f"bugün {'?' if c['bugun'] is None else c['bugun']}/{c['tavan']} istek"
-    parantez = f"({istek}; Gemini'nin bekleme sonu: {c['neon_bitis']})"
+    parantez = f"({istek}; Gemini'nin bekleme sonu: {c['neon_bitis']})" if c["neon_bitis"] else f"({istek})"
     s = {"neon": f"Komixi'yi Gemini değerlendiriyor (Claude {istek})",
          "astra": f"Komixi'yi şu an Astra değerlendiriyor, ikinci hakem Claude {parantez}",
          "claude": f"Komixi'yi şu an Claude değerlendiriyor {parantez}",

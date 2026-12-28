@@ -118,6 +118,19 @@ def test_klip_durumlari(veri):
     assert set(dl.KLIP_DURUM_AD) == {"yayinda", "hazir", "bekliyor", "elendi"}
 
 
+def test_buyuk_modeldeki_klip_onay_degil_hakem_bekler():
+    """Manifest hangi hakemin beklendiğini bilmez; Cio'dan bir şey beklenmediğini bilir."""
+    def ad(**k):
+        return dl.klip_coz("eraycan-20261214-d38999bc-klip-09", k, "", {}, False).durum_ad
+    assert ad(otomatik=True, buyuk={"oto_son_epoch": 1}) == "Hakem bekliyor"
+    assert ad(otomatik=True) == ad(buyuk={}) == "Onay bekliyor"
+    assert ad(otomatik=True, buyuk={}, onay={"zaman": "x"}) == "Onaylandı, hazırlanıyor"
+
+
+def test_gizli_yukleme_anahtari_buyuk_model_acikken_etkisiz_denir():
+    assert "büyük model açıkken bu anahtarın etkisi yok" in settings_tr.ACIKLAMA["klip.otomatik_gizli"][1].lower()
+
+
 def test_bozuk_dosya_hata_olarak_kaydedilir(tmp_path):
     kok = ornek_depo(tmp_path)
     (kok / "sosyal" / "olcum.json").write_text("{bozuk", encoding="utf-8")

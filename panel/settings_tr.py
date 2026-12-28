@@ -66,7 +66,7 @@ ACIKLAMA: dict[str, tuple[str, str]] = {
     "klip.youtube": ("Komixi klipleri", "Klipler YouTube Shorts'a gider mi."),
     "klip.instagram": ("Komixi klipleri", "Klipler Instagram'a gider mi (ayrı hesap anahtarı ister)."),
     "klip.youtube_kategori": ("Komixi klipleri", "YouTube kategori numarası: 20 = Oyun, 24 = Eğlence."),
-    "klip.otomatik_gizli": ("Komixi klipleri", "Açıksa yeni klipler onay beklemeden YouTube'a gizli yüklenir. Kapalıysa senin onayını bekler."),
+    "klip.otomatik_gizli": ("Komixi klipleri", "Açıksa yeni klipler onay beklemeden YouTube'a gizli yüklenir. Kapalıysa senin onayını bekler. Komixi'de büyük model açıkken bu anahtarın etkisi yok: hakemlerin geçirdiği klip her durumda gizli yüklenir."),
     "klip.otomatik_taze_saat": ("Komixi klipleri", "Otomatik akışta bundan eski klipler alınmaz (saat)."),
     "klip.otomatik_min_konusma_puani": ("Komixi klipleri", "Otomatik seçimde gereken en düşük konuşma puanı."),
     "klip.otomatik_kufurlu_izin": ("Komixi klipleri", "Küfür içeren klipler otomatik akışa girebilir mi."),
@@ -86,6 +86,7 @@ ACIKLAMA: dict[str, tuple[str, str]] = {
     "buyuk_model.claude_min_puan": ("Yapay zekâ kullanımı", "Komixi'de Claude'un verdiği oy en az kaç puanla geçer. \"Yok\" yazıyorsa genel jüri eşiği geçerlidir. En az 5, en çok genel eşik kadar olur; diğer hakemlerin eşiği değişmez. Yükseltilirse henüz yüklenmemiş klipler de elenebilir, düşürülürse elenmiş klip geri gelmez."),
     "buyuk_model.claude_tek_oy": ("Yapay zekâ kullanımı", "Astra'nın da Gemini'nin de hakkı doluyken klip yalnız Claude'un oyuyla gizli yüklensin mi. Kapalıyken klip ikinci hakemi bekler. Yalnız Claude'un geçme puanı ayarlıysa çalışır; ikinci hakem cevap verdiyse onun oyu yine gerekir. Hakemlerden biri 6 saat içinde dönecekse ya da ne zaman döneceği belli değilse klip yine bekler. Kredisi bitmiş Gemini API beklenmez. Klip YouTube'da gizli kalır, açmak sana aittir."),
     "buyuk_model.biten_yayin": ("Yapay zekâ kullanımı", "Bitmiş Kick yayınlarından da klip çıkarılsın mı (canlıda kaçan anlar için)."),
+    "buyuk_model.tur_suresi": ("Yapay zekâ kullanımı", "Komixi klip turu bu kadar saatten sonra yeni yayına başlamaz; kalan yayıncılar sonraki tura kalır. En çok 6."),
     "buyuk_model.oncelik_paylari.*": ("Yapay zekâ kullanımı", "Bu işin günlük yapay zekâ hakkından alabileceği en büyük pay (1 = hepsi)."),
     "buyuk_model.oncelik_tabanlari.*": ("Yapay zekâ kullanımı", "Bu işe her gün ayrılan en küçük pay (0 = ayrılmaz)."),
 }
@@ -123,7 +124,7 @@ BASLIK: dict[str, str] = {
     "buyuk_model.komixi_etkin": "Komixi'de büyük model", "buyuk_model.neon_gunluk_tavan": "Gemini günlük istek tavanı",
     "buyuk_model.claude_yedek": "Gemini bitince Astra ve Claude", "buyuk_model.claude_gunluk_tavan": "Claude günlük istek tavanı",
     "buyuk_model.claude_min_puan": "Claude'un geçme puanı", "buyuk_model.claude_tek_oy": "Claude'un tek oyu yetsin mi",
-    "buyuk_model.biten_yayin": "Biten yayından klip",
+    "buyuk_model.biten_yayin": "Biten yayından klip", "buyuk_model.tur_suresi": "Klip turunun süresi (saat)",
     "buyuk_model.astra_gunluk_tavan": "Astra günlük istek tavanı", "buyuk_model.oncelik_paylari.*": "En büyük pay",
     "buyuk_model.oncelik_tabanlari.*": "Ayrılan en küçük pay",
 }
