@@ -32,11 +32,11 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"4c8b0cb7e8b4",
+"a9d1cc3781d0",
 "2026-12-28"
 ],
 "de/kostenlose-spiele.html": [
-"d5b0c88e500b",
+"750c286745a4",
 "2026-12-28"
 ],
 "de/nachrichten.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"0a20a5eb6a85",
+"36e7addc7a76",
 "2026-12-28"
 ],
 "de/spiele/apex-legends.html": [
@@ -216,8 +216,8 @@
 "2026-12-24"
 ],
 "de/spiele/index.html": [
-"654693bd6d7b",
-"2026-12-26"
+"993293447ace",
+"2026-12-28"
 ],
 "de/spiele/knight-online.html": [
 "060ffcc8781a",
@@ -260,8 +260,8 @@
 "2026-11-16"
 ],
 "de/spiele/palworld.html": [
-"579c28104755",
-"2026-12-18"
+"ce68182a0603",
+"2026-12-28"
 ],
 "de/spiele/path-of-exile-2.html": [
 "2937c3b81245",
@@ -487,6 +487,10 @@
 "39d55d271aab",
 "2026-12-04"
 ],
+"de/thema/palworld.html": [
+"1310358a6d34",
+"2026-12-28"
+],
 "de/thema/pathofexile2.html": [
 "27a51564d790",
 "2026-12-28"
@@ -544,7 +548,7 @@
 "2026-12-28"
 ],
 "de/thema/steam.html": [
-"d9c078ec8802",
+"825ab3268983",
 "2026-12-28"
 ],
 "de/thema/steamawards.html": [
@@ -580,7 +584,7 @@
 "2026-12-28"
 ],
 "de/thema/tur-haber.html": [
-"ac173515ca3c",
+"136c59e809f8",
 "2026-12-28"
 ],
 "de/thema/tur-indirim.html": [
@@ -600,7 +604,7 @@
 "2026-12-28"
 ],
 "de/thema/valve.html": [
-"d6af31579e6f",
+"6e151e1c5c83",
 "2026-12-28"
 ],
 "de/thema/warframe.html": [
@@ -664,11 +668,11 @@
 "2026-12-28"
 ],
 "en/free-games.html": [
-"0781fa5df920",
+"04074854cc9c",
 "2026-12-28"
 ],
 "en/game-news.html": [
-"b5adce82b268",
+"e1ef03c523f8",
 "2026-12-28"
 ],
 "en/game/apex-legends.html": [
@@ -764,8 +768,8 @@
 "2026-12-24"
 ],
 "en/game/index.html": [
-"f9a285900dc7",
-"2026-12-26"
+"5593c3eb4491",
+"2026-12-28"
 ],
 "en/game/knight-online.html": [
 "7459042a3f7d",
@@ -808,8 +812,8 @@
 "2026-11-16"
 ],
 "en/game/palworld.html": [
-"4754c141ea39",
-"2026-12-18"
+"be50e105a5e1",
+"2026-12-28"
 ],
 "en/game/path-of-exile-2.html": [
 "5776b2da4d46",
@@ -952,7 +956,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"036c48742d05",
+"c0994164ac05",
 "2026-12-28"
 ],
 "en/languages.html": [
@@ -1139,6 +1143,10 @@
 "0727e4600e4a",
 "2026-12-04"
 ],
+"en/tag/palworld.html": [
+"e4ea36cfead7",
+"2026-12-28"
+],
 "en/tag/pathofexile2.html": [
 "ab9290acfaf4",
 "2026-12-28"
@@ -1196,7 +1204,7 @@
 "2026-12-28"
 ],
 "en/tag/steam.html": [
-"f353727bc620",
+"e58a375c0e98",
 "2026-12-28"
 ],
 "en/tag/steamawards.html": [
@@ -1232,7 +1240,7 @@
 "2026-12-28"
 ],
 "en/tag/tur-haber.html": [
-"531dd31b51e0",
+"6545f53481fb",
 "2026-12-28"
 ],
 "en/tag/tur-indirim.html": [
@@ -1252,7 +1260,7 @@
 "2026-12-28"
 ],
 "en/tag/valve.html": [
-"5f9c2b9929fc",
+"5b3331c5d0dd",
 "2026-12-28"
 ],
 "en/tag/warframe.html": [
@@ -1384,7 +1392,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"e86cf11a8e61",
+"3f7207146ba6",
 "2026-12-28"
 ],
 "es/juego/apex-legends.html": [
@@ -1480,8 +1488,8 @@
 "2026-12-24"
 ],
 "es/juego/index.html": [
-"84d00d806c76",
-"2026-12-26"
+"8523f8a8bfaf",
+"2026-12-28"
 ],
 "es/juego/knight-online.html": [
 "ddcfe4f0d44b",
@@ -1524,8 +1532,8 @@
 "2026-11-16"
 ],
 "es/juego/palworld.html": [
-"3b6dfe578198",
-"2026-12-18"
+"5e960303996c",
+"2026-12-28"
 ],
 "es/juego/path-of-exile-2.html": [
 "7abdcf2e8092",
@@ -1588,7 +1596,7 @@
 "2026-11-20"
 ],
 "es/juegos-gratis.html": [
-"2fb64a0383d1",
+"e1f2f21546e3",
 "2026-12-28"
 ],
 "es/languages.html": [
@@ -1600,7 +1608,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"2e51e5051007",
+"ac4c01065902",
 "2026-12-28"
 ],
 "es/ofertas.html": [
@@ -1779,6 +1787,10 @@
 "27a4f79d6218",
 "2026-12-04"
 ],
+"es/tema/palworld.html": [
+"a7d5eb0c8a76",
+"2026-12-28"
+],
 "es/tema/pathofexile2.html": [
 "2dabb5368d60",
 "2026-12-28"
@@ -1836,7 +1848,7 @@
 "2026-12-28"
 ],
 "es/tema/steam.html": [
-"e16b1490942b",
+"fc1dd9ced608",
 "2026-12-28"
 ],
 "es/tema/steamawards.html": [
@@ -1872,7 +1884,7 @@
 "2026-12-28"
 ],
 "es/tema/tur-haber.html": [
-"8afa09a64bd6",
+"38fdcadc7b75",
 "2026-12-28"
 ],
 "es/tema/tur-indirim.html": [
@@ -1888,7 +1900,7 @@
 "2026-12-04"
 ],
 "es/tema/valve.html": [
-"d709df4922bd",
+"b729268f3a17",
 "2026-12-28"
 ],
 "es/tema/warframe.html": [
@@ -2091,6 +2103,10 @@
 "0d5829f0dec9",
 "2026-12-04"
 ],
+"etiket/palworld.html": [
+"b3ab6de8e377",
+"2026-12-28"
+],
 "etiket/pathofexile2.html": [
 "05a4554c5d90",
 "2026-12-28"
@@ -2148,7 +2164,7 @@
 "2026-12-28"
 ],
 "etiket/steam.html": [
-"e3002994dbe0",
+"e4ad4f07bbb4",
 "2026-12-28"
 ],
 "etiket/steamawards.html": [
@@ -2184,7 +2200,7 @@
 "2026-12-28"
 ],
 "etiket/tur-haber.html": [
-"f8901d9bde63",
+"662844110463",
 "2026-12-28"
 ],
 "etiket/tur-indirim.html": [
@@ -2200,7 +2216,7 @@
 "2026-12-04"
 ],
 "etiket/valve.html": [
-"385e192f5f98",
+"97a27fa01edd",
 "2026-12-28"
 ],
 "etiket/warframe.html": [
@@ -2248,7 +2264,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"21ed2b61f1d1",
+"50309bed4ffd",
 "2026-12-28"
 ],
 "fr/calendrier-sorties.html": [
@@ -2336,7 +2352,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"6c9cbb9c1941",
+"4adb34022137",
 "2026-12-28"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2432,8 +2448,8 @@
 "2026-12-24"
 ],
 "fr/jeu/index.html": [
-"ba02053385c7",
-"2026-12-26"
+"3679df452272",
+"2026-12-28"
 ],
 "fr/jeu/knight-online.html": [
 "8be189bb5bf2",
@@ -2476,8 +2492,8 @@
 "2026-11-16"
 ],
 "fr/jeu/palworld.html": [
-"7a517864f144",
-"2026-12-18"
+"0801b858e6a5",
+"2026-12-28"
 ],
 "fr/jeu/path-of-exile-2.html": [
 "6cbbe32d4dda",
@@ -2540,7 +2556,7 @@
 "2026-11-20"
 ],
 "fr/jeux-gratuits.html": [
-"74096adb7ebf",
+"56d4db9db9db",
 "2026-12-28"
 ],
 "fr/languages.html": [
@@ -2727,6 +2743,10 @@
 "1e50012901cb",
 "2026-12-04"
 ],
+"fr/sujet/palworld.html": [
+"b59e8ce7a49f",
+"2026-12-28"
+],
 "fr/sujet/pathofexile2.html": [
 "da7a3e49dccc",
 "2026-12-28"
@@ -2784,7 +2804,7 @@
 "2026-12-28"
 ],
 "fr/sujet/steam.html": [
-"93a020a5d66e",
+"a6657cb977dc",
 "2026-12-28"
 ],
 "fr/sujet/steamawards.html": [
@@ -2820,7 +2840,7 @@
 "2026-12-28"
 ],
 "fr/sujet/tur-haber.html": [
-"9eea4169fa87",
+"612748f449a6",
 "2026-12-28"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -2836,7 +2856,7 @@
 "2026-12-04"
 ],
 "fr/sujet/valve.html": [
-"85d900646e73",
+"196a6abefcc2",
 "2026-12-28"
 ],
 "fr/sujet/warframe.html": [
@@ -2916,7 +2936,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"33ba024210c9",
+"d92e9c3e15e1",
 "2026-12-28"
 ],
 "indirimler.html": [
@@ -2936,7 +2956,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"05afdcf703a8",
+"3b5ccf15b247",
 "2026-12-28"
 ],
 "nl/games/apex-legends.html": [
@@ -3032,8 +3052,8 @@
 "2026-12-24"
 ],
 "nl/games/index.html": [
-"876b179f36f0",
-"2026-12-26"
+"d42f0eb6c519",
+"2026-12-28"
 ],
 "nl/games/knight-online.html": [
 "038174e91975",
@@ -3076,8 +3096,8 @@
 "2026-11-16"
 ],
 "nl/games/palworld.html": [
-"e6878f11cfd0",
-"2026-12-18"
+"b4f64fd1e5b2",
+"2026-12-28"
 ],
 "nl/games/path-of-exile-2.html": [
 "fbe32461b161",
@@ -3216,7 +3236,7 @@
 "2026-11-22"
 ],
 "nl/gratis-games.html": [
-"0bb71dbe3052",
+"f6e8649717c4",
 "2026-12-28"
 ],
 "nl/gta-6.html": [
@@ -3224,7 +3244,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"c4b4c9ff674d",
+"f0e557b80069",
 "2026-12-28"
 ],
 "nl/nieuws.html": [
@@ -3391,6 +3411,10 @@
 "32cbb5a1b4b6",
 "2026-12-04"
 ],
+"nl/onderwerp/palworld.html": [
+"2384ad4c75c6",
+"2026-12-28"
+],
 "nl/onderwerp/pathofexile2.html": [
 "f45119616908",
 "2026-12-28"
@@ -3448,7 +3472,7 @@
 "2026-12-28"
 ],
 "nl/onderwerp/steam.html": [
-"37ec6a68628b",
+"d8620b4011c3",
 "2026-12-28"
 ],
 "nl/onderwerp/steamawards.html": [
@@ -3484,7 +3508,7 @@
 "2026-12-28"
 ],
 "nl/onderwerp/tur-haber.html": [
-"9b9f5dfedfbd",
+"7d0c3ba6bc9a",
 "2026-12-28"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -3504,7 +3528,7 @@
 "2026-12-28"
 ],
 "nl/onderwerp/valve.html": [
-"d50695844722",
+"26446146e12f",
 "2026-12-28"
 ],
 "nl/onderwerp/warframe.html": [
@@ -3568,7 +3592,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"a3266151d400",
+"4bcf9ed2fe8b",
 "2026-12-28"
 ],
 "oyun/apex-legends.html": [
@@ -3664,8 +3688,8 @@
 "2026-12-24"
 ],
 "oyun/index.html": [
-"86651484c828",
-"2026-12-26"
+"99fabecf936e",
+"2026-12-28"
 ],
 "oyun/knight-online.html": [
 "41fccc577cd1",
@@ -3708,8 +3732,8 @@
 "2026-11-16"
 ],
 "oyun/palworld.html": [
-"deb9a0858217",
-"2026-12-18"
+"a0890ec65f79",
+"2026-12-28"
 ],
 "oyun/path-of-exile-2.html": [
 "f2fbbd74197a",
@@ -3860,7 +3884,7 @@
 "2026-11-09"
 ],
 "ucretsiz-oyunlar.html": [
-"ee80aa890de2",
+"5dbe8c0ab83a",
 "2026-12-28"
 ],
 "zh/chuanyan.html": [
@@ -4115,6 +4139,10 @@
 "371ce3051994",
 "2026-12-04"
 ],
+"zh/huati/palworld.html": [
+"b984928dfe41",
+"2026-12-28"
+],
 "zh/huati/pathofexile2.html": [
 "23eec2a00d71",
 "2026-12-28"
@@ -4172,7 +4200,7 @@
 "2026-12-28"
 ],
 "zh/huati/steam.html": [
-"589f845ec15d",
+"a0d8ce276bd8",
 "2026-12-28"
 ],
 "zh/huati/steamawards.html": [
@@ -4208,7 +4236,7 @@
 "2026-12-28"
 ],
 "zh/huati/tur-haber.html": [
-"ca1a7590a855",
+"ae76aeb7add3",
 "2026-12-28"
 ],
 "zh/huati/tur-indirim.html": [
@@ -4228,7 +4256,7 @@
 "2026-12-28"
 ],
 "zh/huati/valve.html": [
-"962c328a698a",
+"d7bbdec99590",
 "2026-12-28"
 ],
 "zh/huati/warframe.html": [
@@ -4272,7 +4300,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"6695aa2a648c",
+"f05a72b5fe4d",
 "2026-12-28"
 ],
 "zh/laiyuan.html": [
@@ -4280,7 +4308,7 @@
 "2026-11-16"
 ],
 "zh/mianfei-youxi.html": [
-"766fd44a926e",
+"c120edc0b5ea",
 "2026-12-28"
 ],
 "zh/xinwen.html": [
@@ -4296,7 +4324,7 @@
 "2026-12-28"
 ],
 "zh/youxi-xinwen.html": [
-"41c0803a4107",
+"e0e472f85a1a",
 "2026-12-28"
 ],
 "zh/youxi/apex-legends.html": [
@@ -4392,8 +4420,8 @@
 "2026-12-24"
 ],
 "zh/youxi/index.html": [
-"7af67b44d4fa",
-"2026-12-26"
+"848dc7cd5e4a",
+"2026-12-28"
 ],
 "zh/youxi/knight-online.html": [
 "58e368b9bbf6",
@@ -4436,8 +4464,8 @@
 "2026-11-16"
 ],
 "zh/youxi/palworld.html": [
-"4f8d046ba1a7",
-"2026-12-18"
+"3d09f64b7950",
+"2026-12-28"
 ],
 "zh/youxi/path-of-exile-2.html": [
 "eb9e01555a07",

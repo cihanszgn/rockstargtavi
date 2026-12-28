@@ -1,0 +1,92 @@
+{
+ "id": "palworld-pocketpair-steam-yapay-zeka-etiketi-2026-12-28",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Pronto podrías filtrar los juegos con IA en Steam. El responsable de Palworld compartió esta afirmación sin confirmar con GamesRadar+.",
+   "veri": {
+    "ust_etiket": "RUMOR • PALWORLD",
+    "baslik": "Esperan Etiqueta de IA en Steam",
+    "vurgu": [
+     "Etiqueta de IA",
+     "Steam"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "IA EN STEAM",
+    "alt": "SIN CONFIRMACIÓN OFICIAL"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Según GamesRadar+, John Buckley, de Pocketpair, prevé mayores controles algorítmicos y una etiqueta de IA ignorable, aún sin confirmación oficial de Valve.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Buckley prevé una etiqueta obligatoria de IA ignorable en Steam en semanas, sin confirmación oficial de Valve."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "ENTREVISTA GAMESRADAR+",
+    "alt": "DECLARACIONES DE POCKETPAIR"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Buckley defendió que Steam no debe actuar como guardián ante juegos hechos con IA. Además, Valve canceló el Steam Next Fest de febrero de 2027.",
+   "veri": {
+    "baslik": "CLAVES DEL RUMOR",
+    "maddeler": [
+     {
+      "metin": "Mentir en la casilla IA no retira juegos"
+     },
+     {
+      "metin": "El mercado debe juzgar juegos 100% IA"
+     },
+     {
+      "metin": "Steam Next Fest de febrero 2027 cancelado"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PUNTOS PRINCIPALES",
+    "alt": "DEBATE SOBRE STEAM Y VALVE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Filtrarías los juegos con IA en Steam?",
+   "veri": {
+    "cagri": "NOTICIA COMPLETA EN LA WEB",
+    "alt": "CTRL-AGAME.COM"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "LEE MÁS EN NUESTRA WEB"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

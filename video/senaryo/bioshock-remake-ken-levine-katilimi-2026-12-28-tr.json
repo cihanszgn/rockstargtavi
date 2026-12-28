@@ -1,0 +1,91 @@
+{
+ "id": "bioshock-remake-ken-levine-katilimi-2026-12-28",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Ken Levine, BioShock remake projesinde yer almıyor. 3DJuegos'a göre serinin yaratıcısı 2K ekibiyle yalnızca 30 dakika görüştü.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "BioShock Remake: Levine Yok",
+    "vurgu": [
+     "Levine Yok"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "BIOSHOCK REMAKE",
+    "alt": "30 dakikalık görüşme iddiası"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "IGN röportajını aktaran 3DJuegos, 2K çalışanlarının Levine'e neleri düzelteceğini sorduğunu ancak resmî teyit olmadığını yazdı.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Yarım saat ayırarak bir projeye dahil olamazsınız; projede yer almıyorum ama gördüklerimi beğendim."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "TEK KAYNAK",
+    "alt": "3DJuegos / IGN röportajı"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "İlk oyunun remake sürümü 2028 başında planlanıyor. Seriyi Rod Fergusson yönetirken Levine, Judas üzerinde çalışıyor.",
+   "veri": {
+    "baslik": "ÖNE ÇIKANLAR",
+    "maddeler": [
+     {
+      "metin": "İlk BioShock remake 2028 başında geliyor"
+     },
+     {
+      "metin": "Serinin geleceğini Rod Fergusson yönetiyor"
+     },
+     {
+      "metin": "Ken Levine, Judas projesine odaklanıyor"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PROJE DETAYI",
+    "alt": "2K Games ve yeni ekip"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Levine olmadan BioShock remake seni heyecanlandırıyor mu?",
+   "veri": {
+    "cagri": "Levine olmadan remake oynar mısın?",
+    "alt": "Tüm ayrıntılar Control A Game'de"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Yorumlarda fikrini paylaş"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "palworld-pocketpair-steam-yapay-zeka-etiketi-2026-12-28",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Vous pourrez peut-être bientôt filtrer les jeux IA sur Steam. Le responsable de Palworld a confié cette prédiction non confirmée à GamesRadar+.",
+   "veri": {
+    "ust_etiket": "RUMEUR • PALWORLD",
+    "baslik": "Un Tag IA Attendu sur Steam",
+    "vurgu": [
+     "Tag IA",
+     "Steam"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "IA SUR STEAM",
+    "alt": "AUCUNE CONFIRMATION DE VALVE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Selon GamesRadar+, John Buckley de Pocketpair attend des garde-fous algorithmiques et un tag IA ignorable, sans aucune confirmation officielle de Valve.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Buckley prédit un tag IA obligatoire et ignorable sur Steam sous peu, sans confirmation officielle de Valve."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "ARTICLE GAMESRADAR+",
+    "alt": "PROPOS DE POCKETPAIR"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Buckley estime que Steam ne doit pas filtrer les studios en amont. GamesRadar+ rappelle aussi l'annulation du Steam Next Fest de février 2027.",
+   "veri": {
+    "baslik": "POINTS CLÉS",
+    "maddeler": [
+     {
+      "metin": "Mentir sur la case IA ne retire pas le jeu"
+     },
+     {
+      "metin": "Le public doit juger les jeux 100% IA"
+     },
+     {
+      "metin": "Steam Next Fest de février 2027 annulé"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "L'ESSENTIEL DU DÉBAT",
+    "alt": "STEAM ET LES JEUX IA"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Filtreriez-vous les jeux IA sur Steam ?",
+   "veri": {
+    "cagri": "ARTICLE COMPLET SUR LE SITE",
+    "alt": "CTRL-AGAME.COM"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "PLUS D'INFOS SUR LE SITE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

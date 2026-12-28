@@ -1,0 +1,91 @@
+{
+ "id": "bioshock-remake-ken-levine-katilimi-2026-12-28",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Ken Levine ne travaille pas sur le remake de BioShock. Selon 3DJuegos, il a seulement discuté 30 minutes avec 2K.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "BioShock Remake sans Levine",
+    "vurgu": [
+     "sans Levine"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "BIOSHOCK REMAKE",
+    "alt": "Discussion de 30 minutes"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Citant un entretien avec IGN, 3DJuegos indique que 2K a demandé à Levine quoi corriger, sans confirmation officielle de 2K Games.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Je ne suis pas impliqué dans le projet après une demi-heure, mais j'ai aimé ce que j'ai vu."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE UNIQUE",
+    "alt": "3DJuegos citant IGN"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Le remake du premier BioShock est attendu début 2028, avant BioShock Memento Mori. Rod Fergusson dirige la série pendant que Levine se concentre sur Judas.",
+   "veri": {
+    "baslik": "ESSENTIEL",
+    "maddeler": [
+     {
+      "metin": "Remake de BioShock attendu début 2028"
+     },
+     {
+      "metin": "Rod Fergusson supervise la licence chez 2K"
+     },
+     {
+      "metin": "Ken Levine reste concentré sur Judas"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PROJET 2K",
+    "alt": "Nouvelle direction créative"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Un remake de BioShock sans Ken Levine vous tente-t-il ?",
+   "veri": {
+    "cagri": "BioShock sans Ken Levine, votre avis ?",
+    "alt": "Tout est sur Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Répondez en commentaire"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

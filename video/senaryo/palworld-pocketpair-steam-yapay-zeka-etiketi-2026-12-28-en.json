@@ -1,0 +1,92 @@
+{
+ "id": "palworld-pocketpair-steam-yapay-zeka-etiketi-2026-12-28",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Steam players could soon filter out AI-made games. Palworld publishing lead John Buckley shared this unverified claim with GamesRadar+.",
+   "veri": {
+    "ust_etiket": "CLAIM • PALWORLD",
+    "baslik": "AI Filter Tag Expected on Steam",
+    "vurgu": [
+     "AI Filter",
+     "Steam"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "STEAM AI POLICY",
+    "alt": "UNVERIFIED PREDICTION"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "According to GamesRadar+, the Pocketpair lead expects stronger algorithm guardrails and an ignorable AI tag soon, with no official Valve confirmation.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Buckley predicts a mandatory, ignorable AI tag on Steam within weeks, though Valve has not confirmed it."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "GAMESRADAR+ REPORT",
+    "alt": "POCKETPAIR LEAD COMMENTS"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Buckley argued Steam should not gatekeep developers and should let players judge AI releases. GamesRadar+ also noted February 2027's Steam Next Fest was cancelled.",
+   "veri": {
+    "baslik": "KEY CLAIMS",
+    "maddeler": [
+     {
+      "metin": "Lying on AI boxes won't remove games"
+     },
+     {
+      "metin": "Let the market judge 100% AI releases"
+     },
+     {
+      "metin": "February 2027 Steam Next Fest cancelled"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "MAIN HIGHLIGHTS",
+    "alt": "STEAM AND VALVE DEBATE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Would you filter out AI games on Steam?",
+   "veri": {
+    "cagri": "FULL STORY ON OUR SITE",
+    "alt": "CTRL-AGAME.COM"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "READ MORE ON OUR SITE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

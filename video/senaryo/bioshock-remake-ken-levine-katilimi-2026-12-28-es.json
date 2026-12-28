@@ -1,0 +1,91 @@
+{
+ "id": "bioshock-remake-ken-levine-katilimi-2026-12-28",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Ken Levine no participa en el remake de BioShock. Según 3DJuegos, su aporte se limitó a una charla de 30 minutos con 2K.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Remake de BioShock sin Levine",
+    "vurgu": [
+     "sin Levine"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "BIOSHOCK REMAKE",
+    "alt": "Charla de 30 minutos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Citando una entrevista con IGN, 3DJuegos señala que 2K preguntó a Levine qué arreglaría, aunque 2K Games aún no lo confirma oficialmente.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "No puedes implicarte dedicando media hora. No estoy involucrado, pero me gustó lo que vi."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "FUENTE ÚNICA",
+    "alt": "3DJuegos citando a IGN"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "El remake del primer BioShock llegará a principios de 2028, antes que BioShock Memento Mori. Rod Fergusson dirige la saga y Levine sigue con Judas.",
+   "veri": {
+    "baslik": "CLAVES",
+    "maddeler": [
+     {
+      "metin": "Remake de BioShock previsto para principios de 2028"
+     },
+     {
+      "metin": "Rod Fergusson lidera la saga en 2K Games"
+     },
+     {
+      "metin": "Ken Levine continúa centrado en Judas"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DETALLES",
+    "alt": "Futuro de la saga en 2K"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Te convence un remake de BioShock sin Ken Levine?",
+   "veri": {
+    "cagri": "¿Remake de BioShock sin Levine?",
+    "alt": "Todos los detalles en Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Cuéntanos en comentarios"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

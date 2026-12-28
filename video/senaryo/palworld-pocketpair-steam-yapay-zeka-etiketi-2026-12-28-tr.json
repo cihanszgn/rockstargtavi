@@ -1,0 +1,92 @@
+{
+ "id": "palworld-pocketpair-steam-yapay-zeka-etiketi-2026-12-28",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Steam'de yapay zekâ oyunlarını gizlemek yakında mümkün olabilir. Palworld yetkilisi John Buckley, GamesRadar+'a bu iddiayı paylaştı.",
+   "veri": {
+    "ust_etiket": "İDDİA • PALWORLD",
+    "baslik": "Steam'e Yapay Zekâ Etiketi Beklentisi",
+    "vurgu": [
+     "Yapay Zekâ",
+     "Steam'e"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "STEAM YAPAY ZEKÂ",
+    "alt": "RESMÎ TEYİT HENÜZ YOK"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "GamesRadar+'a göre Pocketpair yetkilisi, Valve'ın henüz doğrulamadığı zorunlu bir yapay zekâ etiketi öngörüyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Buckley, Steam'de yakında yok sayılabilen zorunlu bir yapay zekâ etiketi bekliyor; ancak Valve'dan resmî teyit yok."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "GAMESRADAR+ RÖPORTAJI",
+    "alt": "POCKETPAIR YETKİLİSİ KONUŞTU"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Buckley, Steam'in kapı bekçiliği yapmaması gerektiğini savundu. Ayrıca Şubat 2027 Steam Next Fest'in iptali hatırlatıldı.",
+   "veri": {
+    "baslik": "ÖNE ÇIKAN İDDİALAR",
+    "maddeler": [
+     {
+      "metin": "Bildirim kutusunda yalan oyunu kaldırtmaz"
+     },
+     {
+      "metin": "%100 yapay zekâ oyununa piyasa karar versin"
+     },
+     {
+      "metin": "Şubat 2027 Steam Next Fest iptal edildi"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "GÜNDEMDEKİ BAŞLIKLAR",
+    "alt": "POCKETPAIR VE VALVE TARTIŞMASI"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sen Steam'de yapay zekâ oyunlarını filtrelemek ister misin?",
+   "veri": {
+    "cagri": "TÜM AYRINTILAR SİTEMİZDE",
+    "alt": "CTRL-AGAME.COM"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "HABERİN TAMAMI SİTEDE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

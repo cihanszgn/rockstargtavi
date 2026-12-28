@@ -1,0 +1,91 @@
+{
+ "id": "bioshock-remake-ken-levine-katilimi-2026-12-28",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Ken Levine is not working on the BioShock remake. According to 3DJuegos, the creator only had a 30-minute chat with 2K.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "BioShock Remake: No Ken Levine",
+    "vurgu": [
+     "No Ken Levine"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "BIOSHOCK REMAKE",
+    "alt": "30-minute chat reported"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Citing an IGN interview, 3DJuegos reports that 2K asked Levine what he would fix, though 2K Games has not officially confirmed this.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "You cannot truly be involved in 30 minutes. I am not involved, though I liked what I saw."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SINGLE SOURCE",
+    "alt": "3DJuegos citing IGN"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The first BioShock remake is slated for early 2028, followed by BioShock Memento Mori. Rod Fergusson leads the series while Levine focuses on Judas.",
+   "veri": {
+    "baslik": "KEY DETAILS",
+    "maddeler": [
+     {
+      "metin": "First BioShock remake slated for early 2028"
+     },
+     {
+      "metin": "Rod Fergusson leads the franchise at 2K Games"
+     },
+     {
+      "metin": "Ken Levine remains focused on Judas"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PROJECT STATUS",
+    "alt": "2K Games new leadership"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Would you play a BioShock remake without Ken Levine?",
+   "veri": {
+    "cagri": "Play BioShock without Ken Levine?",
+    "alt": "Full details on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Share your take below"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
