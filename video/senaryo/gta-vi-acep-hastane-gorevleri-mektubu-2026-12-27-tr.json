@@ -1,0 +1,91 @@
+{
+ "id": "gta-vi-acep-hastane-gorevleri-mektubu-2026-12-27",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Acil tıp doktorları hastane görevlerinin kaldırılmasını istedi. IGN'e göre 38.000 üyeli ACEP, Rockstar Games'e mektup yazdı.",
+   "veri": {
+    "ust_etiket": "GTA VI İDDİA",
+    "baslik": "GTA VI Hastane Görevleri Tepkisi",
+    "vurgu": [
+     "Hastane Görevleri"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "ACEP MEKTUBU",
+    "alt": "Rockstar'dan resmî yanıt yok"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "ACEP, hastane şiddeti görevlerinin çıkmasını, Vice City hastanelerinin güvenli bölge olmasını ve iş yeri şiddetinin kabul edilmesini talep ediyor.",
+   "veri": {
+    "baslik": "ACEP'in Üç Talebi",
+    "maddeler": [
+     {
+      "metin": "Hastane şiddeti görevlerini kaldırın"
+     },
+     {
+      "metin": "Vice City hastaneleri güvenli bölge olsun"
+     },
+     {
+      "metin": "Sağlık çalışanlarına şiddeti kabul edin"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ÜÇ TALEP",
+    "alt": "15 Aralık 2026 tarihli mektup"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "IGN, hedefin Discharge Time görevi olabileceğini belirtiyor. Rockstar Games ise henüz resmi bir yanıt vermedi.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "Discharge Time görevini değiştirmek ve hastaneleri güvenli bölge yapmak karmaşık ve maliyetli olabilir."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "TEK KAYNAK",
+    "alt": "IGN aktarımı, resmî teyit yok"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sence Rockstar bu görevleri değiştirmeli mi?",
+   "veri": {
+    "cagri": "Sence Rockstar görevleri değiştirmeli mi?",
+    "alt": "Detaylar Control A Game'de"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Güncel oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
