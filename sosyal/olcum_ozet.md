@@ -1,10 +1,10 @@
 # Sosyal ölçüm özeti
 
-Son ölçüm: 2026-12-27 10:41 UTC. Ham veri: `sosyal/olcum.json`.
+Son ölçüm: 2026-12-28 12:22 UTC. Ham veri: `sosyal/olcum.json`.
 
 ## Hesaplar
 
-- instagram / tr: takipçi 17, önceki günden +1, ilk ölçümden +15, medya 255, son gün reach 419, son gün views 500
+- instagram / tr: takipçi 17, önceki günden +0, ilk ölçümden +15, medya 262, son gün reach 529, son gün views 652
 
 ## En çok izlenen 10 içerik
 
@@ -25,19 +25,19 @@ Son ölçüm: 2026-12-27 10:41 UTC. Ham veri: `sosyal/olcum.json`.
 
 | Platform / biçim | Gönderi | Ort. izlenme | Ort. etkileşim |
 |---|---|---|---|
-| instagram / gorsel | 158 | 5.3 | 0.2 |
-| instagram / reel | 80 | 277.6 | 2.7 |
+| instagram / gorsel | 162 | 5.4 | 0.2 |
+| instagram / reel | 83 | 274.6 | 2.6 |
 
 ## Yayın saatine göre (Türkiye saati)
 
 | Saat dilimi | Gönderi | Ort. izlenme |
 |---|---|---|
-| 00-03 | 34 | 10.6 |
-| 04-07 | 46 | 14.4 |
-| 08-11 | 56 | 49.4 |
+| 00-03 | 35 | 10.5 |
+| 04-07 | 48 | 14.1 |
+| 08-11 | 57 | 48.9 |
 | 12-15 | 30 | 63.7 |
-| 16-19 | 44 | 167.0 |
-| 20-23 | 28 | 356.8 |
+| 16-19 | 45 | 166.6 |
+| 20-23 | 30 | 347.8 |
 
 Not: Instagram izlenmesi `views` (yoksa `reach`; alınamazsa tabloda eksik; etkileşim beğeni+yorum'a düşer), YouTube izlenmesi `viewCount`. Yeni gönderide sayılar henüz küçüktür; yaşa dikkat.
 
