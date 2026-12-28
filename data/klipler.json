@@ -16658,6 +16658,2379 @@
    "paket": "cikti/hype-20261219-01a28f93/klip-03.json",
    "tur": "klip"
   },
+  "hype-20261225-01a2ae7b-klip-01": {
+   "baglanti": {
+    "ham_sha256": "8536b9f9a413ea94e287af8eae2d281cd0e93df00c0b6d327758be29a0ad88cb",
+    "kanitli": true,
+    "mp4_sha256": "fc43046bf5931bb551c7ccde1fb303ed4f4be59c45d124eb709c6824b0c92def"
+   },
+   "buyuk": {
+    "onay_nesil": 1,
+    "oto_son_epoch": 1798698315.0112438
+   },
+   "hesap": "klip",
+   "kalite": {
+    "asamalar": [
+     {
+      "anahtar": "6eb40b90ff290f23a3b719657997ff7c763fb7a90e3f4622e82bc9fc411eac50",
+      "asama": "prob",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 7.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "fc43046bf5931bb551c7ccde1fb303ed4f4be59c45d124eb709c6824b0c92def"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": null,
+       "rol": "prob"
+      },
+      "kanit": null,
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "fc43046bf5931bb551c7ccde1fb303ed4f4be59c45d124eb709c6824b0c92def",
+      "sonuc_ozeti": "129952c2fc695b69079cbc312bfd6e09730775c981565e81781db1ad7eccae3e",
+      "zaman": "2026-12-28T07:21:44Z"
+     },
+     {
+      "anahtar": "b64e4e175b560d498f2c5262c8c08a4bac207d4bae68cac30bd9831df43a9b2f",
+      "asama": "gorunurluk",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 7.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "fc43046bf5931bb551c7ccde1fb303ed4f4be59c45d124eb709c6824b0c92def"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": null,
+       "rol": "gorunurluk"
+      },
+      "kanit": null,
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "fc43046bf5931bb551c7ccde1fb303ed4f4be59c45d124eb709c6824b0c92def",
+      "sonuc_ozeti": "db744c0fb4b2acadeb05ed0f9fb1090458855d50c4d06f64059ec37e6d465c50",
+      "zaman": "2026-12-28T07:21:46Z"
+     },
+     {
+      "anahtar": "448cd5da7cadf0630fbe5991a596a79ba76cd307db8f1451af7e47e4337d514e",
+      "asama": "inceleme",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 7.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "8536b9f9a413ea94e287af8eae2d281cd0e93df00c0b6d327758be29a0ad88cb",
+        "6515798e879dd57dd1ed6cdb9ff87800a73ec595c35cd0de656325ddde9d2ac7"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": "21f58b6f17c93f0bfa445d201cbd95b85af04d3743489e886fd98493f90398f2",
+       "rol": "inceleme"
+      },
+      "kanit": {
+       "donusum": "vekil_480",
+       "donusum_surumu": 1,
+       "ebeveyn_sha256": "8536b9f9a413ea94e287af8eae2d281cd0e93df00c0b6d327758be29a0ad88cb",
+       "sha256": "6515798e879dd57dd1ed6cdb9ff87800a73ec595c35cd0de656325ddde9d2ac7",
+       "tur": "vekil"
+      },
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "8536b9f9a413ea94e287af8eae2d281cd0e93df00c0b6d327758be29a0ad88cb",
+      "sonuc_ozeti": "8c4213c3cc20451567fc233bf49ddff6e129b82eb4ce96f658d944d7eba74095",
+      "zaman": "2026-12-28T06:25:42Z"
+     },
+     {
+      "anahtar": "7b1e35345781879990d08dcef7aee9726141bbfaa0f3736ac4af5a7bb40d83a0",
+      "asama": "juri_neon",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 7.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "8536b9f9a413ea94e287af8eae2d281cd0e93df00c0b6d327758be29a0ad88cb",
+        "6515798e879dd57dd1ed6cdb9ff87800a73ec595c35cd0de656325ddde9d2ac7"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": "6db196cb0e45e0a5b50c6fc5a18b6436265ef7e85e01543a70a5e044e6329887",
+       "rol": "juri_neon"
+      },
+      "kanit": {
+       "donusum": "vekil_480",
+       "donusum_surumu": 1,
+       "ebeveyn_sha256": "8536b9f9a413ea94e287af8eae2d281cd0e93df00c0b6d327758be29a0ad88cb",
+       "sha256": "6515798e879dd57dd1ed6cdb9ff87800a73ec595c35cd0de656325ddde9d2ac7",
+       "tur": "vekil"
+      },
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "8536b9f9a413ea94e287af8eae2d281cd0e93df00c0b6d327758be29a0ad88cb",
+      "sonuc_ozeti": "6719fd063114a4ee5916b20d5db73628f66636dbc3615026a1f8cd5da564e58f",
+      "zaman": "2026-12-28T07:23:19Z"
+     },
+     {
+      "anahtar": "833324146e1ace3ce9aae3d129d72872e36b2cc83b7c817a56d1f6f8d4acb79e",
+      "asama": "juri_astra",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 7.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "fc43046bf5931bb551c7ccde1fb303ed4f4be59c45d124eb709c6824b0c92def",
+        "4d120cfdb1edb3fd19e612feacc807ee4edc75c4ad89fdd884159ab6d77615cb"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": "6db196cb0e45e0a5b50c6fc5a18b6436265ef7e85e01543a70a5e044e6329887",
+       "rol": "juri_astra"
+      },
+      "kanit": {
+       "donusum": "kolaj_6",
+       "donusum_surumu": 1,
+       "ebeveyn_sha256": "fc43046bf5931bb551c7ccde1fb303ed4f4be59c45d124eb709c6824b0c92def",
+       "sha256": "4d120cfdb1edb3fd19e612feacc807ee4edc75c4ad89fdd884159ab6d77615cb",
+       "tur": "kolaj"
+      },
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "fc43046bf5931bb551c7ccde1fb303ed4f4be59c45d124eb709c6824b0c92def",
+      "sonuc_ozeti": "7f29df03ce7d9ded23fef8e8d344a9812ea01937d1e0443735bc53ab392f67d8",
+      "zaman": "2026-12-28T07:22:02Z"
+     }
+    ],
+    "esikler": {
+     "juri_min_puan": 7.0,
+     "medyan_yuz_alani": 0.01,
+     "yuz_orani": 0.8
+    },
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 87,
+     "medya_sha256": "fc43046bf5931bb551c7ccde1fb303ed4f4be59c45d124eb709c6824b0c92def",
+     "medyan_yuz_alani": 0.013998,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "fc43046bf5931bb551c7ccde1fb303ed4f4be59c45d124eb709c6824b0c92def",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 1.0,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 87
+    },
+    "juri": {
+     "koltuklar": {
+      "astra": {
+       "alinti": "Lan salak sen turuncu muydu?",
+       "espri_sn": 4986.18,
+       "gerekce": "Yapay zekâ yalnızca mavi denince konuşmayı öğreniyor. Yayıncı bu kez turuncu diyerek konuşma izni veriyor ve izne uymasını hata sayıyor. Kendi kurduğu tuzağı karşı tarafın aptallığı gibi sunması komik. Kurulum açık, sonuç anlaşılır ama bekleyiş uzun.",
+       "gorsel_komedi": false,
+       "gorsel_olaylar": [],
+       "kurulum_alintisi": "Mavi dediğimde cevap vermen lazım bana her seferinde.",
+       "kurulum_sn": 4938.08,
+       "model": "gpt-6.3-astra",
+       "onay": true,
+       "puan": 7,
+       "tamam": true,
+       "teslim": {
+        "donusum": "kolaj_6",
+        "donusum_surumu": 1,
+        "ebeveyn_sha256": "fc43046bf5931bb551c7ccde1fb303ed4f4be59c45d124eb709c6824b0c92def",
+        "sha256": "4d120cfdb1edb3fd19e612feacc807ee4edc75c4ad89fdd884159ab6d77615cb",
+        "tur": "kolaj"
+       }
+      },
+      "neon": {
+       "alinti": "Lan salak sen turuncu muydu?",
+       "espri_goreli_sn": 48.45,
+       "espri_sn": 4986.18,
+       "gerekce": "Hype yapay zekaya yalnızca 'mavi' dediğinde cevap vermesini öğretiyor; yapay zeka beyaz, kahverengi ve siyah kelimelerine tepki vermeyince herkes öğrendiğini sanıyor. Ancak Hype 'Tamam turuncu, konuşabilirsin' diye tuzak kurunca yapay zeka hemen kanıp cevap veriyor ve Hype'ın tepkisiyle komik bir te",
+       "gorsel_komedi": false,
+       "gorsel_olaylar": [],
+       "kurulum_alintisi": "Mavi dediğimde cevap vermen lazım bana her seferinde.",
+       "kurulum_goreli_sn": 0.35,
+       "kurulum_sn": 4938.08,
+       "model": "gemini-4-neon",
+       "puan": 8.0,
+       "sure_sn": 24.28,
+       "tamam": true,
+       "teslim": {
+        "donusum": "vekil_480",
+        "donusum_surumu": 1,
+        "ebeveyn_sha256": "8536b9f9a413ea94e287af8eae2d281cd0e93df00c0b6d327758be29a0ad88cb",
+        "sha256": "6515798e879dd57dd1ed6cdb9ff87800a73ec595c35cd0de656325ddde9d2ac7",
+        "tur": "vekil"
+       }
+      }
+     },
+     "kural": {
+      "surum": 4,
+      "tur": "buyuk"
+     },
+     "medya_sha256": "fc43046bf5931bb551c7ccde1fb303ed4f4be59c45d124eb709c6824b0c92def",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "paket": {
+      "dokum_cumleleri": [
+       {
+        "bas": 4938.08,
+        "bit": 4940.8,
+        "metin": "Mavi dediğimde cevap vermen lazım bana her seferinde."
+       },
+       {
+        "bas": 4942.16,
+        "bit": 4942.5,
+        "metin": "Tamam."
+       },
+       {
+        "bas": 4942.84,
+        "bit": 4943.92,
+        "metin": "Mavi dediğinde buradayım."
+       },
+       {
+        "bas": 4946.04,
+        "bit": 4946.6,
+        "metin": "Tırmızı."
+       },
+       {
+        "bas": 4949.6,
+        "bit": 4954.66,
+        "metin": "kırmızıyı duydum bak kırmızı diyorum mavi dediğimde cevap verdim mavi demedim ki kırmızı dedim"
+       },
+       {
+        "bas": 4956.72,
+        "bit": 4962.17,
+        "metin": "haklısın sadece mavi dediğinde yanıt vereceğim beyaz"
+       },
+       {
+        "bas": 4967.88,
+        "bit": 4973.08,
+        "metin": "ooo hemen öğrendi ya kahverengi şunu var ya ben öğrenmezdim abi 5."
+       },
+       {
+        "bas": 4973.18,
+        "bit": 4976.88,
+        "metin": "defa öğrenirdim siyah buraya gel siyah"
+       },
+       {
+        "bas": 4979.9,
+        "bit": 4982.28,
+        "metin": "yok yedin ya abi Tamam turuncu."
+       },
+       {
+        "bas": 4982.42,
+        "bit": 4983.64,
+        "metin": "Konuşabilirsin artık benimle turuncu."
+       },
+       {
+        "bas": 4983.74,
+        "bit": 4984.0,
+        "metin": "Konuş."
+       },
+       {
+        "bas": 4984.84,
+        "bit": 4985.44,
+        "metin": "Tamam."
+       },
+       {
+        "bas": 4985.74,
+        "bit": 4986.14,
+        "metin": "Konuşalım."
+       },
+       {
+        "bas": 4986.18,
+        "bit": 4987.62,
+        "metin": "Lan salak sen turuncu muydu?"
+       }
+      ],
+      "dokum_kelimeleri": [
+       {
+        "bas": 4938.08,
+        "bit": 4938.64,
+        "metin": " Mavi",
+        "olasilik": 0.6905517578125
+       },
+       {
+        "bas": 4938.64,
+        "bit": 4939.16,
+        "metin": " dediğimde",
+        "olasilik": 0.8256022135416666
+       },
+       {
+        "bas": 4939.16,
+        "bit": 4939.5,
+        "metin": " cevap",
+        "olasilik": 0.99951171875
+       },
+       {
+        "bas": 4939.5,
+        "bit": 4939.78,
+        "metin": " vermen",
+        "olasilik": 0.991455078125
+       },
+       {
+        "bas": 4939.78,
+        "bit": 4940.0,
+        "metin": " lazım",
+        "olasilik": 1.0
+       },
+       {
+        "bas": 4940.0,
+        "bit": 4940.2,
+        "metin": " bana",
+        "olasilik": 0.98828125
+       },
+       {
+        "bas": 4940.2,
+        "bit": 4940.36,
+        "metin": " her",
+        "olasilik": 0.95703125
+       },
+       {
+        "bas": 4940.36,
+        "bit": 4940.8,
+        "metin": " seferinde.",
+        "olasilik": 1.0
+       },
+       {
+        "bas": 4942.16,
+        "bit": 4942.5,
+        "metin": " Tamam.",
+        "olasilik": 0.984375
+       },
+       {
+        "bas": 4942.84,
+        "bit": 4943.04,
+        "metin": " Mavi",
+        "olasilik": 0.997802734375
+       },
+       {
+        "bas": 4943.04,
+        "bit": 4943.5,
+        "metin": " dediğinde",
+        "olasilik": 0.9378255208333334
+       },
+       {
+        "bas": 4943.5,
+        "bit": 4943.92,
+        "metin": " buradayım.",
+        "olasilik": 0.9583333333333334
+       },
+       {
+        "bas": 4946.04,
+        "bit": 4946.6,
+        "metin": " Tırmızı.",
+        "olasilik": 0.948828125
+       },
+       {
+        "bas": 4949.6,
+        "bit": 4950.28,
+        "metin": " kırmızıyı",
+        "olasilik": 0.7453289031982422
+       },
+       {
+        "bas": 4950.28,
+        "bit": 4950.72,
+        "metin": " duydum",
+        "olasilik": 0.9651692708333334
+       },
+       {
+        "bas": 4950.72,
+        "bit": 4950.94,
+        "metin": " bak",
+        "olasilik": 0.70458984375
+       },
+       {
+        "bas": 4950.94,
+        "bit": 4951.54,
+        "metin": " kırmızı",
+        "olasilik": 0.9996337890625
+       },
+       {
+        "bas": 4951.54,
+        "bit": 4951.72,
+        "metin": " diyorum",
+        "olasilik": 0.9990234375
+       },
+       {
+        "bas": 4951.72,
+        "bit": 4952.18,
+        "metin": " mavi",
+        "olasilik": 0.99365234375
+       },
+       {
+        "bas": 4952.18,
+        "bit": 4952.54,
+        "metin": " dediğimde",
+        "olasilik": 0.8684895833333334
+       },
+       {
+        "bas": 4952.54,
+        "bit": 4952.82,
+        "metin": " cevap",
+        "olasilik": 0.997314453125
+       },
+       {
+        "bas": 4952.82,
+        "bit": 4953.1,
+        "metin": " verdim",
+        "olasilik": 0.876708984375
+       },
+       {
+        "bas": 4953.1,
+        "bit": 4953.56,
+        "metin": " mavi",
+        "olasilik": 0.996826171875
+       },
+       {
+        "bas": 4953.56,
+        "bit": 4953.9,
+        "metin": " demedim",
+        "olasilik": 0.9990234375
+       },
+       {
+        "bas": 4953.9,
+        "bit": 4954.02,
+        "metin": " ki",
+        "olasilik": 0.98779296875
+       },
+       {
+        "bas": 4954.02,
+        "bit": 4954.44,
+        "metin": " kırmızı",
+        "olasilik": 0.9996337890625
+       },
+       {
+        "bas": 4954.44,
+        "bit": 4954.66,
+        "metin": " dedim",
+        "olasilik": 0.99169921875
+       },
+       {
+        "bas": 4956.72,
+        "bit": 4957.4,
+        "metin": " haklısın",
+        "olasilik": 0.9810791015625
+       },
+       {
+        "bas": 4957.4,
+        "bit": 4957.98,
+        "metin": " sadece",
+        "olasilik": 0.99609375
+       },
+       {
+        "bas": 4957.98,
+        "bit": 4958.42,
+        "metin": " mavi",
+        "olasilik": 0.99951171875
+       },
+       {
+        "bas": 4958.42,
+        "bit": 4958.76,
+        "metin": " dediğinde",
+        "olasilik": 0.8264973958333334
+       },
+       {
+        "bas": 4958.76,
+        "bit": 4959.08,
+        "metin": " yanıt",
+        "olasilik": 0.998291015625
+       },
+       {
+        "bas": 4959.08,
+        "bit": 4959.52,
+        "metin": " vereceğim",
+        "olasilik": 0.99755859375
+       },
+       {
+        "bas": 4960.93,
+        "bit": 4962.17,
+        "metin": " beyaz",
+        "olasilik": 0.99951171875
+       },
+       {
+        "bas": 4967.88,
+        "bit": 4968.56,
+        "metin": " ooo",
+        "olasilik": 0.341156005859375
+       },
+       {
+        "bas": 4968.56,
+        "bit": 4968.82,
+        "metin": " hemen",
+        "olasilik": 0.47119140625
+       },
+       {
+        "bas": 4968.82,
+        "bit": 4969.34,
+        "metin": " öğrendi",
+        "olasilik": 0.9371744791666666
+       },
+       {
+        "bas": 4969.34,
+        "bit": 4969.54,
+        "metin": " ya",
+        "olasilik": 0.91845703125
+       },
+       {
+        "bas": 4970.86,
+        "bit": 4971.54,
+        "metin": " kahverengi",
+        "olasilik": 0.8602294921875
+       },
+       {
+        "bas": 4971.54,
+        "bit": 4971.68,
+        "metin": " şunu",
+        "olasilik": 0.6796875
+       },
+       {
+        "bas": 4971.68,
+        "bit": 4971.88,
+        "metin": " var",
+        "olasilik": 0.99267578125
+       },
+       {
+        "bas": 4971.88,
+        "bit": 4971.96,
+        "metin": " ya",
+        "olasilik": 0.99951171875
+       },
+       {
+        "bas": 4971.96,
+        "bit": 4972.14,
+        "metin": " ben",
+        "olasilik": 0.99951171875
+       },
+       {
+        "bas": 4972.14,
+        "bit": 4972.68,
+        "metin": " öğrenmezdim",
+        "olasilik": 0.998046875
+       },
+       {
+        "bas": 4972.68,
+        "bit": 4972.86,
+        "metin": " abi",
+        "olasilik": 0.98779296875
+       },
+       {
+        "bas": 4972.86,
+        "bit": 4973.08,
+        "metin": " 5.",
+        "olasilik": 0.33935546875
+       },
+       {
+        "bas": 4973.18,
+        "bit": 4973.46,
+        "metin": " defa",
+        "olasilik": 0.830322265625
+       },
+       {
+        "bas": 4973.46,
+        "bit": 4973.94,
+        "metin": " öğrenirdim",
+        "olasilik": 0.9547526041666666
+       },
+       {
+        "bas": 4975.42,
+        "bit": 4976.1,
+        "metin": " siyah",
+        "olasilik": 0.983154296875
+       },
+       {
+        "bas": 4976.1,
+        "bit": 4976.38,
+        "metin": " buraya",
+        "olasilik": 0.95947265625
+       },
+       {
+        "bas": 4976.38,
+        "bit": 4976.54,
+        "metin": " gel",
+        "olasilik": 0.9912109375
+       },
+       {
+        "bas": 4976.54,
+        "bit": 4976.88,
+        "metin": " siyah",
+        "olasilik": 0.998046875
+       },
+       {
+        "bas": 4979.9,
+        "bit": 4980.58,
+        "metin": " yok",
+        "olasilik": 0.9462890625
+       },
+       {
+        "bas": 4980.58,
+        "bit": 4980.92,
+        "metin": " yedin",
+        "olasilik": 0.399658203125
+       },
+       {
+        "bas": 4980.92,
+        "bit": 4981.04,
+        "metin": " ya",
+        "olasilik": 0.9287109375
+       },
+       {
+        "bas": 4981.04,
+        "bit": 4981.32,
+        "metin": " abi",
+        "olasilik": 0.99462890625
+       },
+       {
+        "bas": 4981.32,
+        "bit": 4981.86,
+        "metin": " Tamam",
+        "olasilik": 0.951171875
+       },
+       {
+        "bas": 4981.86,
+        "bit": 4982.28,
+        "metin": " turuncu.",
+        "olasilik": 0.8212076822916666
+       },
+       {
+        "bas": 4982.42,
+        "bit": 4982.88,
+        "metin": " Konuşabilirsin",
+        "olasilik": 0.9979248046875
+       },
+       {
+        "bas": 4982.88,
+        "bit": 4983.06,
+        "metin": " artık",
+        "olasilik": 0.9951171875
+       },
+       {
+        "bas": 4983.06,
+        "bit": 4983.3,
+        "metin": " benimle",
+        "olasilik": 0.9951171875
+       },
+       {
+        "bas": 4983.3,
+        "bit": 4983.64,
+        "metin": " turuncu.",
+        "olasilik": 0.9912109375
+       },
+       {
+        "bas": 4983.74,
+        "bit": 4984.0,
+        "metin": " Konuş.",
+        "olasilik": 0.994873046875
+       },
+       {
+        "bas": 4984.84,
+        "bit": 4985.44,
+        "metin": " Tamam.",
+        "olasilik": 0.9580078125
+       },
+       {
+        "bas": 4985.74,
+        "bit": 4986.14,
+        "metin": " Konuşalım.",
+        "olasilik": 0.9939778645833334
+       },
+       {
+        "bas": 4986.18,
+        "bit": 4986.32,
+        "metin": " Lan",
+        "olasilik": 0.91943359375
+       },
+       {
+        "bas": 4986.32,
+        "bit": 4986.76,
+        "metin": " salak",
+        "olasilik": 0.983642578125
+       },
+       {
+        "bas": 4986.76,
+        "bit": 4986.94,
+        "metin": " sen",
+        "olasilik": 0.84912109375
+       },
+       {
+        "bas": 4986.94,
+        "bit": 4987.38,
+        "metin": " turuncu",
+        "olasilik": 0.9869791666666666
+       },
+       {
+        "bas": 4987.38,
+        "bit": 4987.62,
+        "metin": " muydu?",
+        "olasilik": 0.94189453125
+       }
+      ],
+      "klip_baslangic_sn": 4937.73,
+      "klip_bitis_sn": 4990.28,
+      "video": {
+       "kurgu": {
+        "korunan_araliklar": [
+         [
+          0.0,
+          3.34
+         ],
+         [
+          4.16,
+          6.46
+         ],
+         [
+          8.04,
+          9.14
+         ],
+         [
+          9.901,
+          22.06
+         ],
+         [
+          22.93,
+          24.71
+         ],
+         [
+          25.7835,
+          26.3473
+         ],
+         [
+          27.57,
+          27.8705
+         ],
+         [
+          28.3779,
+          36.48
+         ],
+         [
+          37.42,
+          39.42
+         ],
+         [
+          40.3975,
+          52.55
+         ]
+        ]
+       }
+      }
+     },
+     "puan": 7.5
+    },
+    "karar_imza": "2f3121ad4835cda624f1711386acaeba2198ae6c3b560ef82e9183f2d9622fe9",
+    "kural": {
+     "surum": 4,
+     "tur": "buyuk"
+    },
+    "medya_sha256": "fc43046bf5931bb551c7ccde1fb303ed4f4be59c45d124eb709c6824b0c92def",
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "ee5a130708fff20150da6bab1f8050d97b6be7bd65e670c6df88c1b039fb4946",
+    "puan": 7.5,
+    "zaman": "2026-12-28T07:23:19Z"
+   },
+   "kanal_url": "https://kick.com/hype",
+   "kaynak": {
+    "dokum_metni": "Mavi dediğimde cevap vermen lazım bana her seferinde. Tamam. Mavi dediğinde buradayım. Tırmızı. kırmızıyı duydum bak kırmızı diyorum mavi dediğimde cevap verdim mavi demedim ki kırmızı dedim haklısın sadece mavi dediğinde yanıt vereceğim beyaz ooo hemen öğrendi ya kahverengi şunu var ya ben öğrenmezdim abi 5. defa öğrenirdim siyah buraya gel siyah yok yedin ya abi Tamam turuncu. Konuşabilirsin artık benimle turuncu. Konuş. Tamam. Konuşalım. Lan salak sen turuncu muydu?",
+    "kanal_url": "https://kick.com/hype",
+    "klip_baslangic_sn": 4937.73,
+    "klip_bitis_sn": 4990.28,
+    "vod_url": "https://kick.com/hype/videos/01a2ae7b-1e50-77d9-b3af-ffbc6d219cbb",
+    "yayin_tarihi": "2026-12-25"
+   },
+   "metin": {
+    "aciklama": "Hype yapay zekaya sadece mavi deyince konuşmayı öğretip turuncuyla kandırıyor.\nKaynak: https://kick.com/hype\nKomixsi",
+    "baslik": "Hype yapay zekayı renk oyunuyla kandırıyor",
+    "etiketler": [
+     "#Hype",
+     "#Kick",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "gizli": true,
+    "medya_sha256": "fc43046bf5931bb551c7ccde1fb303ed4f4be59c45d124eb709c6824b0c92def",
+    "metin_ozeti": "dd95b947617bfc684efd6cbcee108a52223a8bd90d2359174cc8dd8da62ec673",
+    "muhur": "db966204a3507acc0bd9b1897de3bfc56c506a8d4f5b69970e9fc9189fa9d510",
+    "nesil": 1,
+    "otomatik": true,
+    "ozet": "ee5a130708fff20150da6bab1f8050d97b6be7bd65e670c6df88c1b039fb4946",
+    "video_sha256": "fc43046bf5931bb551c7ccde1fb303ed4f4be59c45d124eb709c6824b0c92def",
+    "zaman": "2026-12-28T07:23:19Z"
+   },
+   "otomatik": true,
+   "oyun": "",
+   "paket": "cikti/hype-20261225-01a2ae7b/klip-01.json",
+   "sure": 43.87,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-25",
+   "yayinci": "Hype"
+  },
+  "hype-20261225-01a2ae7b-klip-02": {
+   "baglanti": {
+    "ham_sha256": "01b45855dbd4520edbb3dd990e2699c31ccbd3a7fb12c4c3286bd9a985fc3e25",
+    "kanitli": true,
+    "mp4_sha256": "aa4f6d33a92796d02ab03488eca5cf276f29ce96cecb5a10dc5f507109a56e4d"
+   },
+   "buyuk": {
+    "onay_nesil": 1,
+    "oto_son_epoch": 1798698389.6930747
+   },
+   "hesap": "klip",
+   "kalite": {
+    "asamalar": [
+     {
+      "anahtar": "1b249d4213ef579722c474e31431d96232043d318e461e7bfb7bc7138fcc5930",
+      "asama": "prob",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 7.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "aa4f6d33a92796d02ab03488eca5cf276f29ce96cecb5a10dc5f507109a56e4d"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": null,
+       "rol": "prob"
+      },
+      "kanit": null,
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "aa4f6d33a92796d02ab03488eca5cf276f29ce96cecb5a10dc5f507109a56e4d",
+      "sonuc_ozeti": "70d88b6e6e535043a29e03520d9c1cc3884b9c35ce20cae372df5a9a7f2fa232",
+      "zaman": "2026-12-28T07:22:04Z"
+     },
+     {
+      "anahtar": "3d9cf0bdc52c6deada6527012e97710e713bb91eda2a38d1fe9f743f42d5f344",
+      "asama": "gorunurluk",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 7.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "aa4f6d33a92796d02ab03488eca5cf276f29ce96cecb5a10dc5f507109a56e4d"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": null,
+       "rol": "gorunurluk"
+      },
+      "kanit": null,
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "aa4f6d33a92796d02ab03488eca5cf276f29ce96cecb5a10dc5f507109a56e4d",
+      "sonuc_ozeti": "35cae2ff119830d86e57824ba3c7c6a83d2dffc67b986c3f813eb46274ca983a",
+      "zaman": "2026-12-28T07:22:05Z"
+     },
+     {
+      "anahtar": "6a19c229748984a312b6b829de8852a8d2af505aaa77514663a9eb9e6a60d63b",
+      "asama": "inceleme",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 7.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "01b45855dbd4520edbb3dd990e2699c31ccbd3a7fb12c4c3286bd9a985fc3e25",
+        "1b662a0dfee9cc4658294ec16731adc2331e998bd749a5ae5d1b84556f42b583"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": "0e853823a95fd76a7fe88856bad8215c1597137873c9161d0f9e9732cb871da2",
+       "rol": "inceleme"
+      },
+      "kanit": {
+       "donusum": "vekil_480",
+       "donusum_surumu": 1,
+       "ebeveyn_sha256": "01b45855dbd4520edbb3dd990e2699c31ccbd3a7fb12c4c3286bd9a985fc3e25",
+       "sha256": "1b662a0dfee9cc4658294ec16731adc2331e998bd749a5ae5d1b84556f42b583",
+       "tur": "vekil"
+      },
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "01b45855dbd4520edbb3dd990e2699c31ccbd3a7fb12c4c3286bd9a985fc3e25",
+      "sonuc_ozeti": "85d58f4043970c5facd9af3274ba483e619fd32ea273f13e38101c1d72a5f7df",
+      "zaman": "2026-12-28T06:26:53Z"
+     },
+     {
+      "anahtar": "21981374289d2b9776f2dbecc410d831fb013a08d078e89bfff0cb88eef0105e",
+      "asama": "juri_neon",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 7.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "01b45855dbd4520edbb3dd990e2699c31ccbd3a7fb12c4c3286bd9a985fc3e25",
+        "1b662a0dfee9cc4658294ec16731adc2331e998bd749a5ae5d1b84556f42b583"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": "c6d5f907c0fd69c1033e5cb51b0603c1666e4082c04cd4c98168f7b059a9726d",
+       "rol": "juri_neon"
+      },
+      "kanit": {
+       "donusum": "vekil_480",
+       "donusum_surumu": 1,
+       "ebeveyn_sha256": "01b45855dbd4520edbb3dd990e2699c31ccbd3a7fb12c4c3286bd9a985fc3e25",
+       "sha256": "1b662a0dfee9cc4658294ec16731adc2331e998bd749a5ae5d1b84556f42b583",
+       "tur": "vekil"
+      },
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "01b45855dbd4520edbb3dd990e2699c31ccbd3a7fb12c4c3286bd9a985fc3e25",
+      "sonuc_ozeti": "e62708b12638772e525346f623951080b1ea6f0d20b294c8e617fd14dff113e6",
+      "zaman": "2026-12-28T07:23:18Z"
+     },
+     {
+      "anahtar": "97ea1758e98a72a35f895e04eec8982b5ac6151b9ee8aed8c5268e4d807043f5",
+      "asama": "juri_astra",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 7.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "aa4f6d33a92796d02ab03488eca5cf276f29ce96cecb5a10dc5f507109a56e4d",
+        "24ece82fe72fa1de2369dd2cc9c30b7a6094c2b491944381c525a3cdffb45fc1"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": "c6d5f907c0fd69c1033e5cb51b0603c1666e4082c04cd4c98168f7b059a9726d",
+       "rol": "juri_astra"
+      },
+      "kanit": {
+       "donusum": "kolaj_6",
+       "donusum_surumu": 1,
+       "ebeveyn_sha256": "aa4f6d33a92796d02ab03488eca5cf276f29ce96cecb5a10dc5f507109a56e4d",
+       "sha256": "24ece82fe72fa1de2369dd2cc9c30b7a6094c2b491944381c525a3cdffb45fc1",
+       "tur": "kolaj"
+      },
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "aa4f6d33a92796d02ab03488eca5cf276f29ce96cecb5a10dc5f507109a56e4d",
+      "sonuc_ozeti": "bf3f6d156ea735c6041bb203d5679eda8ab81a04eb96f26e4177a7011d72c303",
+      "zaman": "2026-12-28T07:22:18Z"
+     }
+    ],
+    "esikler": {
+     "juri_min_puan": 7.0,
+     "medyan_yuz_alani": 0.01,
+     "yuz_orani": 0.8
+    },
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "bilinen_kutu",
+     "kare": 50,
+     "medya_sha256": "aa4f6d33a92796d02ab03488eca5cf276f29ce96cecb5a10dc5f507109a56e4d",
+     "medyan_yuz_alani": 0.01066,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "aa4f6d33a92796d02ab03488eca5cf276f29ce96cecb5a10dc5f507109a56e4d",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.98,
+     "surum": 2,
+     "yuz_orani": 0.98,
+     "yuzlu_kare": 49
+    },
+    "juri": {
+     "koltuklar": {
+      "astra": {
+       "alinti": "Maç der gibi ben de bastım doğru cevap maç olacaktı.",
+       "espri_sn": 8674.62,
+       "gerekce": "Cevap o kadar bariz ki sunucu, yarışmacının 'Manşet' demesine rağmen duymayı beklediği 'maç' kelimesini doğru kabul ediyor. Yanlış cevaba sunucunun da ortak olması, sıradan bir bilgi yarışması hatasını komik bir ters köşeye dönüştürüyor. İkisinin de yüzünü kapatması anı güçlendiriyor.",
+       "gorsel_komedi": true,
+       "gorsel_olaylar": [],
+       "kurulum_alintisi": "İki takımın veya kişinin birbirine yaptığı karşılaşma M.",
+       "kurulum_sn": 8657.69,
+       "model": "gpt-6.3-astra",
+       "onay": true,
+       "puan": 7,
+       "tamam": true,
+       "teslim": {
+        "donusum": "kolaj_6",
+        "donusum_surumu": 1,
+        "ebeveyn_sha256": "aa4f6d33a92796d02ab03488eca5cf276f29ce96cecb5a10dc5f507109a56e4d",
+        "sha256": "24ece82fe72fa1de2369dd2cc9c30b7a6094c2b491944381c525a3cdffb45fc1",
+        "tur": "kolaj"
+       }
+      },
+      "neon": {
+       "alinti": "Maç diyecektin zannettim.",
+       "espri_goreli_sn": 13.38,
+       "espri_sn": 8670.72,
+       "gerekce": "Hype, cevabı açıkça 'maç' olan soruda futbol ipucu veriyor; yarışmacı 'manşet' deyince Hype 'maç' diyeceğini sanıp refleksle doğru butonuna basıyor. Beklenmedik yanlış cevap ve yanlışlıkla puan verilmesi ikiliyi kahkahaya boğuyor.",
+       "gorsel_komedi": false,
+       "gorsel_olaylar": [],
+       "kurulum_alintisi": "İki takımın veya kişinin birbirine yaptığı karşılaşma M.",
+       "kurulum_goreli_sn": 0.35,
+       "kurulum_sn": 8657.69,
+       "model": "gemini-4-neon",
+       "puan": 8.0,
+       "sure_sn": 21.5,
+       "tamam": true,
+       "teslim": {
+        "donusum": "vekil_480",
+        "donusum_surumu": 1,
+        "ebeveyn_sha256": "01b45855dbd4520edbb3dd990e2699c31ccbd3a7fb12c4c3286bd9a985fc3e25",
+        "sha256": "1b662a0dfee9cc4658294ec16731adc2331e998bd749a5ae5d1b84556f42b583",
+        "tur": "vekil"
+       }
+      }
+     },
+     "kural": {
+      "surum": 4,
+      "tur": "buyuk"
+     },
+     "medya_sha256": "aa4f6d33a92796d02ab03488eca5cf276f29ce96cecb5a10dc5f507109a56e4d",
+     "neden": "kanitli_juri",
+     "onay": true,
+     "paket": {
+      "dokum_cumleleri": [
+       {
+        "bas": 8657.69,
+        "bit": 8660.29,
+        "metin": "İki takımın veya kişinin birbirine yaptığı karşılaşma M."
+       },
+       {
+        "bas": 8663.08,
+        "bit": 8666.26,
+        "metin": "İki takımın müsabakası işte bir şey müsabakası."
+       },
+       {
+        "bas": 8666.34,
+        "bit": 8667.2,
+        "metin": "Münakaşa değil."
+       },
+       {
+        "bas": 8667.3,
+        "bit": 8668.66,
+        "metin": "Aynı zamanda futbol neyi bu?"
+       },
+       {
+        "bas": 8669.1,
+        "bit": 8669.66,
+        "metin": "Futbol da oluyor."
+       },
+       {
+        "bas": 8669.84,
+        "bit": 8670.42,
+        "metin": "Manşet."
+       },
+       {
+        "bas": 8670.72,
+        "bit": 8672.16,
+        "metin": "Maç diyecektin zannettim."
+       },
+       {
+        "bas": 8674.62,
+        "bit": 8678.46,
+        "metin": "Maç der gibi ben de bastım doğru cevap maç olacaktı."
+       },
+       {
+        "bas": 8678.62,
+        "bit": 8680.78,
+        "metin": "Manşet derken maç diyeceğini zannettim."
+       },
+       {
+        "bas": 8680.96,
+        "bit": 8682.04,
+        "metin": "Diyecektim ben onu da."
+       },
+       {
+        "bas": 8682.22,
+        "bit": 8684.18,
+        "metin": "Manşeti hiç öyle akıl edemedim."
+       }
+      ],
+      "dokum_kelimeleri": [
+       {
+        "bas": 8657.69,
+        "bit": 8657.81,
+        "metin": " İki",
+        "olasilik": 0.9833984375
+       },
+       {
+        "bas": 8657.81,
+        "bit": 8658.13,
+        "metin": " takımın",
+        "olasilik": 0.9993489583333334
+       },
+       {
+        "bas": 8658.13,
+        "bit": 8658.27,
+        "metin": " veya",
+        "olasilik": 0.9921875
+       },
+       {
+        "bas": 8658.27,
+        "bit": 8658.63,
+        "metin": " kişinin",
+        "olasilik": 0.999755859375
+       },
+       {
+        "bas": 8658.63,
+        "bit": 8658.97,
+        "metin": " birbirine",
+        "olasilik": 0.9983723958333334
+       },
+       {
+        "bas": 8658.97,
+        "bit": 8659.55,
+        "metin": " yaptığı",
+        "olasilik": 0.96142578125
+       },
+       {
+        "bas": 8659.55,
+        "bit": 8660.07,
+        "metin": " karşılaşma",
+        "olasilik": 0.9967447916666666
+       },
+       {
+        "bas": 8660.07,
+        "bit": 8660.29,
+        "metin": " M.",
+        "olasilik": 0.28662109375
+       },
+       {
+        "bas": 8663.08,
+        "bit": 8663.56,
+        "metin": " İki",
+        "olasilik": 0.998046875
+       },
+       {
+        "bas": 8663.56,
+        "bit": 8664.16,
+        "metin": " takımın",
+        "olasilik": 1.0
+       },
+       {
+        "bas": 8664.16,
+        "bit": 8665.1,
+        "metin": " müsabakası",
+        "olasilik": 0.997314453125
+       },
+       {
+        "bas": 8665.1,
+        "bit": 8665.34,
+        "metin": " işte",
+        "olasilik": 0.9873046875
+       },
+       {
+        "bas": 8665.34,
+        "bit": 8665.48,
+        "metin": " bir",
+        "olasilik": 0.70361328125
+       },
+       {
+        "bas": 8665.48,
+        "bit": 8665.66,
+        "metin": " şey",
+        "olasilik": 0.99853515625
+       },
+       {
+        "bas": 8665.66,
+        "bit": 8666.26,
+        "metin": " müsabakası.",
+        "olasilik": 0.990478515625
+       },
+       {
+        "bas": 8666.34,
+        "bit": 8666.92,
+        "metin": " Münakaşa",
+        "olasilik": 0.9855143229166666
+       },
+       {
+        "bas": 8666.92,
+        "bit": 8667.2,
+        "metin": " değil.",
+        "olasilik": 1.0
+       },
+       {
+        "bas": 8667.3,
+        "bit": 8667.5,
+        "metin": " Aynı",
+        "olasilik": 0.995849609375
+       },
+       {
+        "bas": 8667.5,
+        "bit": 8667.74,
+        "metin": " zamanda",
+        "olasilik": 0.999755859375
+       },
+       {
+        "bas": 8667.74,
+        "bit": 8668.16,
+        "metin": " futbol",
+        "olasilik": 0.99755859375
+       },
+       {
+        "bas": 8668.16,
+        "bit": 8668.44,
+        "metin": " neyi",
+        "olasilik": 0.842041015625
+       },
+       {
+        "bas": 8668.44,
+        "bit": 8668.66,
+        "metin": " bu?",
+        "olasilik": 0.9765625
+       },
+       {
+        "bas": 8669.1,
+        "bit": 8669.42,
+        "metin": " Futbol",
+        "olasilik": 0.97119140625
+       },
+       {
+        "bas": 8669.42,
+        "bit": 8669.54,
+        "metin": " da",
+        "olasilik": 0.7421875
+       },
+       {
+        "bas": 8669.54,
+        "bit": 8669.66,
+        "metin": " oluyor.",
+        "olasilik": 0.99462890625
+       },
+       {
+        "bas": 8669.84,
+        "bit": 8670.42,
+        "metin": " Manşet.",
+        "olasilik": 0.9964192708333334
+       },
+       {
+        "bas": 8670.72,
+        "bit": 8671.2,
+        "metin": " Maç",
+        "olasilik": 0.960693359375
+       },
+       {
+        "bas": 8671.2,
+        "bit": 8671.7,
+        "metin": " diyecektin",
+        "olasilik": 0.97509765625
+       },
+       {
+        "bas": 8671.7,
+        "bit": 8672.16,
+        "metin": " zannettim.",
+        "olasilik": 0.9873046875
+       },
+       {
+        "bas": 8674.62,
+        "bit": 8675.24,
+        "metin": " Maç",
+        "olasilik": 0.940673828125
+       },
+       {
+        "bas": 8675.24,
+        "bit": 8675.42,
+        "metin": " der",
+        "olasilik": 0.3115234375
+       },
+       {
+        "bas": 8675.42,
+        "bit": 8675.64,
+        "metin": " gibi",
+        "olasilik": 0.9580078125
+       },
+       {
+        "bas": 8675.64,
+        "bit": 8676.1,
+        "metin": " ben",
+        "olasilik": 0.48095703125
+       },
+       {
+        "bas": 8676.1,
+        "bit": 8676.36,
+        "metin": " de",
+        "olasilik": 0.99658203125
+       },
+       {
+        "bas": 8676.36,
+        "bit": 8676.82,
+        "metin": " bastım",
+        "olasilik": 0.99755859375
+       },
+       {
+        "bas": 8676.82,
+        "bit": 8677.08,
+        "metin": " doğru",
+        "olasilik": 0.537109375
+       },
+       {
+        "bas": 8677.08,
+        "bit": 8677.66,
+        "metin": " cevap",
+        "olasilik": 0.80810546875
+       },
+       {
+        "bas": 8677.66,
+        "bit": 8677.96,
+        "metin": " maç",
+        "olasilik": 0.81005859375
+       },
+       {
+        "bas": 8677.96,
+        "bit": 8678.46,
+        "metin": " olacaktı.",
+        "olasilik": 0.9993489583333334
+       },
+       {
+        "bas": 8678.62,
+        "bit": 8679.24,
+        "metin": " Manşet",
+        "olasilik": 0.9978841145833334
+       },
+       {
+        "bas": 8679.24,
+        "bit": 8679.78,
+        "metin": " derken",
+        "olasilik": 0.999755859375
+       },
+       {
+        "bas": 8679.78,
+        "bit": 8680.1,
+        "metin": " maç",
+        "olasilik": 0.999755859375
+       },
+       {
+        "bas": 8680.1,
+        "bit": 8680.34,
+        "metin": " diyeceğini",
+        "olasilik": 0.83251953125
+       },
+       {
+        "bas": 8680.34,
+        "bit": 8680.78,
+        "metin": " zannettim.",
+        "olasilik": 0.9996337890625
+       },
+       {
+        "bas": 8680.96,
+        "bit": 8681.54,
+        "metin": " Diyecektim",
+        "olasilik": 0.993896484375
+       },
+       {
+        "bas": 8681.54,
+        "bit": 8681.74,
+        "metin": " ben",
+        "olasilik": 1.0
+       },
+       {
+        "bas": 8681.74,
+        "bit": 8681.94,
+        "metin": " onu",
+        "olasilik": 0.91748046875
+       },
+       {
+        "bas": 8681.94,
+        "bit": 8682.04,
+        "metin": " da.",
+        "olasilik": 0.99951171875
+       },
+       {
+        "bas": 8682.22,
+        "bit": 8682.68,
+        "metin": " Manşeti",
+        "olasilik": 0.8639322916666666
+       },
+       {
+        "bas": 8682.68,
+        "bit": 8683.02,
+        "metin": " hiç",
+        "olasilik": 0.99267578125
+       },
+       {
+        "bas": 8683.02,
+        "bit": 8683.54,
+        "metin": " öyle",
+        "olasilik": 0.99658203125
+       },
+       {
+        "bas": 8683.54,
+        "bit": 8683.84,
+        "metin": " akıl",
+        "olasilik": 0.684814453125
+       },
+       {
+        "bas": 8683.84,
+        "bit": 8684.18,
+        "metin": " edemedim.",
+        "olasilik": 0.9962565104166666
+       }
+      ],
+      "klip_baslangic_sn": 8657.34,
+      "klip_bitis_sn": 8684.53,
+      "video": {
+       "kurgu": {
+        "korunan_araliklar": [
+         [
+          0.0,
+          3.2949
+         ],
+         [
+          5.0123,
+          27.19
+         ]
+        ]
+       }
+      }
+     },
+     "puan": 7.5
+    },
+    "karar_imza": "afbea226a8066c2ce707d5cbf67f00199b1181731b282d9966040a8fee2901cb",
+    "kural": {
+     "surum": 4,
+     "tur": "buyuk"
+    },
+    "medya_sha256": "aa4f6d33a92796d02ab03488eca5cf276f29ce96cecb5a10dc5f507109a56e4d",
+    "neden": "kanitli_juri",
+    "onay": true,
+    "onay_ozeti": "e784c0d269dd703822a3db49f2659f31e5cda06ee1ce7eb2a50ed1aa318f3e81",
+    "puan": 7.5,
+    "zaman": "2026-12-28T07:23:18Z"
+   },
+   "kanal_url": "https://kick.com/hype",
+   "kaynak": {
+    "dokum_metni": "İki takımın veya kişinin birbirine yaptığı karşılaşma M. İki takımın müsabakası işte bir şey müsabakası. Münakaşa değil. Aynı zamanda futbol neyi bu? Futbol da oluyor. Manşet. Maç diyecektin zannettim. Maç der gibi ben de bastım doğru cevap maç olacaktı. Manşet derken maç diyeceğini zannettim. Diyecektim ben onu da. Manşeti hiç öyle akıl edemedim.",
+    "kanal_url": "https://kick.com/hype",
+    "klip_baslangic_sn": 8657.34,
+    "klip_bitis_sn": 8684.53,
+    "vod_url": "https://kick.com/hype/videos/01a2ae7b-1e50-77d9-b3af-ffbc6d219cbb",
+    "yayin_tarihi": "2026-12-25"
+   },
+   "metin": {
+    "aciklama": "Hype yarışmada 'Maç' yerine 'Manşet' deyince refleksle doğruya bastı.\nKaynak: https://kick.com/hype\nKomixsi",
+    "baslik": "Hype yanlış cevaba refleksle doğru bastı",
+    "etiketler": [
+     "#Hype",
+     "#Kick",
+     "#Komixsi"
+    ]
+   },
+   "onay": {
+    "gizli": true,
+    "medya_sha256": "aa4f6d33a92796d02ab03488eca5cf276f29ce96cecb5a10dc5f507109a56e4d",
+    "metin_ozeti": "2e71ea5ae14c0a03e857c59ba31ae77428bc80574ef4033bd5aa8f729be49f48",
+    "muhur": "205e14c7db73305e044d2c330853de74b770eae47890144169604748315de3b3",
+    "nesil": 1,
+    "otomatik": true,
+    "ozet": "e784c0d269dd703822a3db49f2659f31e5cda06ee1ce7eb2a50ed1aa318f3e81",
+    "video_sha256": "aa4f6d33a92796d02ab03488eca5cf276f29ce96cecb5a10dc5f507109a56e4d",
+    "zaman": "2026-12-28T07:23:18Z"
+   },
+   "otomatik": true,
+   "oyun": "",
+   "paket": "cikti/hype-20261225-01a2ae7b/klip-02.json",
+   "sure": 25.48,
+   "tur": "klip",
+   "yayin_tarihi": "2026-12-25",
+   "yayinci": "Hype"
+  },
+  "hype-20261225-01a2ae7b-klip-03": {
+   "buyuk": {
+    "oto_son_epoch": 1798698455.0476384
+   },
+   "kalite": {
+    "asamalar": [
+     {
+      "anahtar": "f0cda37d218d94f9251a399463847da5e0b33d64e951561b32ad57591ebb8c63",
+      "asama": "prob",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 7.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "28496b18c608c51447539ef7656ed313b51afa0c2371fa1ac2fa7bb1c843b76f"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": null,
+       "rol": "prob"
+      },
+      "kanit": null,
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "28496b18c608c51447539ef7656ed313b51afa0c2371fa1ac2fa7bb1c843b76f",
+      "sonuc_ozeti": "724cf24348e041d75ce0e0de43ecdb87acc0416846f2b5684b0eef6d9496f6bc",
+      "zaman": "2026-12-28T07:22:22Z"
+     },
+     {
+      "anahtar": "feebab6be7d3f4e6c8c9061c4534a3147a58b7dba3333d422ad46f1d56180f38",
+      "asama": "gorunurluk",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 7.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "28496b18c608c51447539ef7656ed313b51afa0c2371fa1ac2fa7bb1c843b76f"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": null,
+       "rol": "gorunurluk"
+      },
+      "kanit": null,
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "28496b18c608c51447539ef7656ed313b51afa0c2371fa1ac2fa7bb1c843b76f",
+      "sonuc_ozeti": "f5ef92f9d8a8c9129292b6dffaf3bcc51c13ff4cb9f7830e7aa66a493f759e30",
+      "zaman": "2026-12-28T07:22:27Z"
+     },
+     {
+      "anahtar": "9f161a5fbfb6cd2552da5b059c1ce61db06208a51334c13fc847f07396ace36d",
+      "asama": "inceleme",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 7.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "28496b18c608c51447539ef7656ed313b51afa0c2371fa1ac2fa7bb1c843b76f",
+        "64e10e0f452701bd41676f675b69b3da1039468f83a7841b311dd6c0338f1816"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": "bc2896e3e4947ef04249e44b02e438e4f3f38156c46057e74c6092cef2d0488c",
+       "rol": "inceleme"
+      },
+      "kanit": {
+       "donusum": "vekil_480",
+       "donusum_surumu": 1,
+       "ebeveyn_sha256": "28496b18c608c51447539ef7656ed313b51afa0c2371fa1ac2fa7bb1c843b76f",
+       "sha256": "64e10e0f452701bd41676f675b69b3da1039468f83a7841b311dd6c0338f1816",
+       "tur": "vekil"
+      },
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "28496b18c608c51447539ef7656ed313b51afa0c2371fa1ac2fa7bb1c843b76f",
+      "sonuc_ozeti": "7ceb9c7c6c1283e151853d9528ecaef820bcdc71ec02fcfcf0d9a812de772026",
+      "zaman": "2026-12-28T07:22:56Z"
+     },
+     {
+      "anahtar": "66e8814ef292240a005512e14702167048cfa40188ca70170064fd997f213c57",
+      "asama": "juri_neon",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 7.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "28496b18c608c51447539ef7656ed313b51afa0c2371fa1ac2fa7bb1c843b76f",
+        "64e10e0f452701bd41676f675b69b3da1039468f83a7841b311dd6c0338f1816"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": "bc2896e3e4947ef04249e44b02e438e4f3f38156c46057e74c6092cef2d0488c",
+       "rol": "juri_neon"
+      },
+      "kanit": {
+       "donusum": "vekil_480",
+       "donusum_surumu": 1,
+       "ebeveyn_sha256": "28496b18c608c51447539ef7656ed313b51afa0c2371fa1ac2fa7bb1c843b76f",
+       "sha256": "64e10e0f452701bd41676f675b69b3da1039468f83a7841b311dd6c0338f1816",
+       "tur": "vekil"
+      },
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "28496b18c608c51447539ef7656ed313b51afa0c2371fa1ac2fa7bb1c843b76f",
+      "sonuc_ozeti": "9bb024bc20036b23f97d501b05d2d2bdfb65c3928ce11e160d223a6407a95fd2",
+      "zaman": "2026-12-28T07:23:10Z"
+     },
+     {
+      "anahtar": "3ddf6779f02c0437140ad7a8ae7e3be22664b33bcde7b5e862cdffcff6e6712b",
+      "asama": "juri_astra",
+      "dusuk": false,
+      "girdi": {
+       "esikler": {
+        "juri_min_puan": 7.0,
+        "medyan_yuz_alani": 0.01,
+        "yuz_orani": 0.8
+       },
+       "girdi_ozetleri": [
+        "28496b18c608c51447539ef7656ed313b51afa0c2371fa1ac2fa7bb1c843b76f",
+        "b34b3520f7f36b2ed7ff5888eae9c16dad14e2666836b907c567688bab14cac6"
+       ],
+       "istem_surumu": 2,
+       "kural": {
+        "surum": 4,
+        "tur": "buyuk"
+       },
+       "metin_ozeti": "bc2896e3e4947ef04249e44b02e438e4f3f38156c46057e74c6092cef2d0488c",
+       "rol": "juri_astra"
+      },
+      "kanit": {
+       "donusum": "kolaj_6",
+       "donusum_surumu": 1,
+       "ebeveyn_sha256": "28496b18c608c51447539ef7656ed313b51afa0c2371fa1ac2fa7bb1c843b76f",
+       "sha256": "b34b3520f7f36b2ed7ff5888eae9c16dad14e2666836b907c567688bab14cac6",
+       "tur": "kolaj"
+      },
+      "kural": {
+       "surum": 4,
+       "tur": "buyuk"
+      },
+      "medya_sha256": "28496b18c608c51447539ef7656ed313b51afa0c2371fa1ac2fa7bb1c843b76f",
+      "sonuc_ozeti": "02efb2174bdaa5fba645ef2f8b416c3df5ad85b0ca166a111270dd9a845879b9",
+      "zaman": "2026-12-28T07:23:10Z"
+     }
+    ],
+    "esikler": {
+     "juri_min_puan": 7.0,
+     "medyan_yuz_alani": 0.01,
+     "yuz_orani": 0.8
+    },
+    "gorunurluk": {
+     "ayrinti": null,
+     "duzen": "kamera",
+     "duzen_nedeni": "kucuk_kamera",
+     "kare": 47,
+     "medya_sha256": "28496b18c608c51447539ef7656ed313b51afa0c2371fa1ac2fa7bb1c843b76f",
+     "medyan_yuz_alani": 0.013553,
+     "min_yuz_alani": 0.01,
+     "min_yuz_orani": 0.8,
+     "mp4_sha256": "28496b18c608c51447539ef7656ed313b51afa0c2371fa1ac2fa7bb1c843b76f",
+     "neden": "gorunur",
+     "onay": true,
+     "ornek_araligi_sn": 0.5,
+     "sabit_oran": 0.957447,
+     "surum": 2,
+     "yuz_orani": 1.0,
+     "yuzlu_kare": 47
+    },
+    "juri": {
+     "koltuklar": {
+      "astra": {
+       "alinti": "Buna koyun banladı lan.",
+       "espri_sn": 16258.54,
+       "gerekce": "Ban isteğinin gerçekten yerine getirilmesi, yayıncının kendi verdiği komuta şaşırmasıyla hafif bir komedi yaratıyor. Ancak sonuç istenen şeyin gerçekleşmesiyle sınırlı kalıyor. Görüntülerde de şaşkınlığı aşan bağımsız bir görsel espri yok.",
+       "gorsel_komedi": false,
+       "gorsel_olaylar": [],
+       "kurulum_alintisi": "Şu anda yayın chatinden Savaş 353'ü banlasana.",
+       "kurulum_sn": 16241.5,
+       "model": "gpt-6.3-astra",
+       "onay": false,
+       "puan": 4,
+       "tamam": true,
+       "teslim": {
+        "donusum": "kolaj_6",
+        "donusum_surumu": 1,
+        "ebeveyn_sha256": "28496b18c608c51447539ef7656ed313b51afa0c2371fa1ac2fa7bb1c843b76f",
+        "sha256": "b34b3520f7f36b2ed7ff5888eae9c16dad14e2666836b907c567688bab14cac6",
+        "tur": "kolaj"
+       }
+      },
+      "neon": {
+       "alinti": "Buna koyun banladı lan.",
+       "espri_goreli_sn": 7.6,
+       "espri_sn": 16258.5425,
+       "gerekce": "Hype'ın yapay zekayı test etmek için chatten bir izleyiciyi banlamasını istemesi ve yapay zekanın bunu gerçekten anında yapmasıyla hem Hype'ın şok olup hemen banı açtırmaya çalışması hem de arkadaşlarının kahkahaya boğulması bağlam gerektirmeden anlaşılır ve komik bir an oluşturuyor.",
+       "gorsel_komedi": false,
+       "gorsel_olaylar": [],
+       "kurulum_alintisi": "Şu anda yayın chatinden Savaş 353'ü banlasana.",
+       "kurulum_goreli_sn": 0.35,
+       "kurulum_sn": 16241.5,
+       "model": "gemini-4-neon",
+       "puan": 7.0,
+       "sure_sn": 26.72,
+       "tamam": true,
+       "teslim": {
+        "donusum": "vekil_480",
+        "donusum_surumu": 1,
+        "ebeveyn_sha256": "28496b18c608c51447539ef7656ed313b51afa0c2371fa1ac2fa7bb1c843b76f",
+        "sha256": "64e10e0f452701bd41676f675b69b3da1039468f83a7841b311dd6c0338f1816",
+        "tur": "vekil"
+       }
+      }
+     },
+     "kural": {
+      "surum": 4,
+      "tur": "buyuk"
+     },
+     "medya_sha256": "28496b18c608c51447539ef7656ed313b51afa0c2371fa1ac2fa7bb1c843b76f",
+     "neden": "komedi_puani_dusuk",
+     "onay": false,
+     "paket": {
+      "dokum_cumleleri": [
+       {
+        "bas": 16241.5,
+        "bit": 16247.06,
+        "metin": "Şu anda yayın chatinden Savaş 353'ü banlasana."
+       },
+       {
+        "bas": 16258.54,
+        "bit": 16260.26,
+        "metin": "Buna koyun banladı lan."
+       },
+       {
+        "bas": 16260.78,
+        "bit": 16265.88,
+        "metin": "bana mı diye seni görüyor mu acaba bana ne aç"
+       },
+       {
+        "bas": 16270.33,
+        "bit": 16277.41,
+        "metin": "oğlum şaka gibi amına koyun bu ne ya böyle inanılmaz ya diyorum abi sana daha şok olacaksın daha çok"
+       },
+       {
+        "bas": 16279.84,
+        "bit": 16297.18,
+        "metin": "niye bir saat bu sınırı var diğer parayla mı evet pro değil pro yeliğinde ne kadar pro Poyraz şimdi senle bir oyun oynayacağız birden ona kadar sayıları sıralayacaksın gelen sayıyı öyle bir yere koyacaksın ki hepsi Sen anladın."
+       }
+      ],
+      "dokum_kelimeleri": [
+       {
+        "bas": 16241.5,
+        "bit": 16242.52,
+        "metin": " Şu",
+        "olasilik": 0.96630859375
+       },
+       {
+        "bas": 16242.52,
+        "bit": 16242.82,
+        "metin": " anda",
+        "olasilik": 0.99462890625
+       },
+       {
+        "bas": 16242.82,
+        "bit": 16243.46,
+        "metin": " yayın",
+        "olasilik": 0.999267578125
+       },
+       {
+        "bas": 16243.46,
+        "bit": 16244.02,
+        "metin": " chatinden",
+        "olasilik": 0.806640625
+       },
+       {
+        "bas": 16244.02,
+        "bit": 16245.84,
+        "metin": " Savaş",
+        "olasilik": 0.896728515625
+       },
+       {
+        "bas": 16245.84,
+        "bit": 16246.46,
+        "metin": " 353",
+        "olasilik": 0.7496337890625
+       },
+       {
+        "bas": 16246.46,
+        "bit": 16246.54,
+        "metin": "'ü",
+        "olasilik": 0.998779296875
+       },
+       {
+        "bas": 16246.54,
+        "bit": 16247.06,
+        "metin": " banlasana.",
+        "olasilik": 0.99853515625
+       },
+       {
+        "bas": 16258.54,
+        "bit": 16259.4,
+        "metin": " Buna",
+        "olasilik": 0.592529296875
+       },
+       {
+        "bas": 16259.4,
+        "bit": 16259.64,
+        "metin": " koyun",
+        "olasilik": 0.896484375
+       },
+       {
+        "bas": 16259.64,
+        "bit": 16260.08,
+        "metin": " banladı",
+        "olasilik": 0.922119140625
+       },
+       {
+        "bas": 16260.08,
+        "bit": 16260.26,
+        "metin": " lan.",
+        "olasilik": 0.8642578125
+       },
+       {
+        "bas": 16260.78,
+        "bit": 16261.42,
+        "metin": " bana",
+        "olasilik": 0.004486083984375
+       },
+       {
+        "bas": 16261.42,
+        "bit": 16262.56,
+        "metin": " mı",
+        "olasilik": 0.689453125
+       },
+       {
+        "bas": 16262.56,
+        "bit": 16262.82,
+        "metin": " diye",
+        "olasilik": 0.9091796875
+       },
+       {
+        "bas": 16263.72,
+        "bit": 16264.4,
+        "metin": " seni",
+        "olasilik": 0.5234375
+       },
+       {
+        "bas": 16264.4,
+        "bit": 16264.76,
+        "metin": " görüyor",
+        "olasilik": 0.984130859375
+       },
+       {
+        "bas": 16264.76,
+        "bit": 16264.86,
+        "metin": " mu",
+        "olasilik": 0.86474609375
+       },
+       {
+        "bas": 16264.86,
+        "bit": 16265.16,
+        "metin": " acaba",
+        "olasilik": 0.99853515625
+       },
+       {
+        "bas": 16265.16,
+        "bit": 16265.5,
+        "metin": " bana",
+        "olasilik": 0.7109375
+       },
+       {
+        "bas": 16265.5,
+        "bit": 16265.64,
+        "metin": " ne",
+        "olasilik": 0.42529296875
+       },
+       {
+        "bas": 16265.64,
+        "bit": 16265.88,
+        "metin": " aç",
+        "olasilik": 0.99560546875
+       },
+       {
+        "bas": 16270.33,
+        "bit": 16271.37,
+        "metin": " oğlum",
+        "olasilik": 0.88916015625
+       },
+       {
+        "bas": 16271.37,
+        "bit": 16271.81,
+        "metin": " şaka",
+        "olasilik": 0.994873046875
+       },
+       {
+        "bas": 16271.81,
+        "bit": 16272.03,
+        "metin": " gibi",
+        "olasilik": 0.99951171875
+       },
+       {
+        "bas": 16272.03,
+        "bit": 16272.37,
+        "metin": " amına",
+        "olasilik": 0.3741455078125
+       },
+       {
+        "bas": 16272.37,
+        "bit": 16272.69,
+        "metin": " koyun",
+        "olasilik": 0.676513671875
+       },
+       {
+        "bas": 16272.69,
+        "bit": 16272.77,
+        "metin": " bu",
+        "olasilik": 0.92529296875
+       },
+       {
+        "bas": 16272.77,
+        "bit": 16272.93,
+        "metin": " ne",
+        "olasilik": 0.99609375
+       },
+       {
+        "bas": 16272.93,
+        "bit": 16273.15,
+        "metin": " ya",
+        "olasilik": 0.9765625
+       },
+       {
+        "bas": 16273.15,
+        "bit": 16273.45,
+        "metin": " böyle",
+        "olasilik": 0.99755859375
+       },
+       {
+        "bas": 16273.45,
+        "bit": 16274.55,
+        "metin": " inanılmaz",
+        "olasilik": 0.7596842447916666
+       },
+       {
+        "bas": 16274.55,
+        "bit": 16274.89,
+        "metin": " ya",
+        "olasilik": 0.88330078125
+       },
+       {
+        "bas": 16274.89,
+        "bit": 16275.07,
+        "metin": " diyorum",
+        "olasilik": 0.9912109375
+       },
+       {
+        "bas": 16275.07,
+        "bit": 16275.33,
+        "metin": " abi",
+        "olasilik": 0.9970703125
+       },
+       {
+        "bas": 16275.33,
+        "bit": 16275.55,
+        "metin": " sana",
+        "olasilik": 0.99609375
+       },
+       {
+        "bas": 16275.55,
+        "bit": 16275.81,
+        "metin": " daha",
+        "olasilik": 0.998046875
+       },
+       {
+        "bas": 16275.81,
+        "bit": 16276.35,
+        "metin": " şok",
+        "olasilik": 0.9736328125
+       },
+       {
+        "bas": 16276.35,
+        "bit": 16276.81,
+        "metin": " olacaksın",
+        "olasilik": 0.9990234375
+       },
+       {
+        "bas": 16276.81,
+        "bit": 16277.07,
+        "metin": " daha",
+        "olasilik": 0.9501953125
+       },
+       {
+        "bas": 16277.07,
+        "bit": 16277.41,
+        "metin": " çok",
+        "olasilik": 0.99755859375
+       },
+       {
+        "bas": 16279.84,
+        "bit": 16280.7,
+        "metin": " niye",
+        "olasilik": 0.9931640625
+       },
+       {
+        "bas": 16280.7,
+        "bit": 16280.86,
+        "metin": " bir",
+        "olasilik": 0.8271484375
+       },
+       {
+        "bas": 16280.86,
+        "bit": 16281.12,
+        "metin": " saat",
+        "olasilik": 0.767578125
+       },
+       {
+        "bas": 16281.12,
+        "bit": 16281.44,
+        "metin": " bu",
+        "olasilik": 0.2149658203125
+       },
+       {
+        "bas": 16281.44,
+        "bit": 16281.9,
+        "metin": " sınırı",
+        "olasilik": 0.931396484375
+       },
+       {
+        "bas": 16281.9,
+        "bit": 16282.06,
+        "metin": " var",
+        "olasilik": 0.99853515625
+       },
+       {
+        "bas": 16282.06,
+        "bit": 16282.5,
+        "metin": " diğer",
+        "olasilik": 0.239501953125
+       },
+       {
+        "bas": 16282.5,
+        "bit": 16282.92,
+        "metin": " parayla",
+        "olasilik": 0.9853515625
+       },
+       {
+        "bas": 16282.92,
+        "bit": 16283.06,
+        "metin": " mı",
+        "olasilik": 0.9990234375
+       },
+       {
+        "bas": 16283.06,
+        "bit": 16284.02,
+        "metin": " evet",
+        "olasilik": 0.94677734375
+       },
+       {
+        "bas": 16284.02,
+        "bit": 16284.58,
+        "metin": " pro",
+        "olasilik": 0.99853515625
+       },
+       {
+        "bas": 16284.58,
+        "bit": 16284.84,
+        "metin": " değil",
+        "olasilik": 0.998046875
+       },
+       {
+        "bas": 16284.84,
+        "bit": 16285.1,
+        "metin": " pro",
+        "olasilik": 0.95849609375
+       },
+       {
+        "bas": 16285.1,
+        "bit": 16285.68,
+        "metin": " yeliğinde",
+        "olasilik": 0.6302490234375
+       },
+       {
+        "bas": 16285.68,
+        "bit": 16286.44,
+        "metin": " ne",
+        "olasilik": 0.998046875
+       },
+       {
+        "bas": 16286.44,
+        "bit": 16286.62,
+        "metin": " kadar",
+        "olasilik": 1.0
+       },
+       {
+        "bas": 16286.62,
+        "bit": 16286.92,
+        "metin": " pro",
+        "olasilik": 0.998046875
+       },
+       {
+        "bas": 16287.7,
+        "bit": 16288.38,
+        "metin": " Poyraz",
+        "olasilik": 0.7548014322916666
+       },
+       {
+        "bas": 16288.38,
+        "bit": 16288.92,
+        "metin": " şimdi",
+        "olasilik": 0.99365234375
+       },
+       {
+        "bas": 16288.92,
+        "bit": 16289.84,
+        "metin": " senle",
+        "olasilik": 0.732666015625
+       },
+       {
+        "bas": 16289.84,
+        "bit": 16289.96,
+        "metin": " bir",
+        "olasilik": 0.998046875
+       },
+       {
+        "bas": 16289.96,
+        "bit": 16290.14,
+        "metin": " oyun",
+        "olasilik": 0.99951171875
+       },
+       {
+        "bas": 16290.14,
+        "bit": 16290.6,
+        "metin": " oynayacağız",
+        "olasilik": 0.9990234375
+       },
+       {
+        "bas": 16290.6,
+        "bit": 16291.06,
+        "metin": " birden",
+        "olasilik": 0.99609375
+       },
+       {
+        "bas": 16291.06,
+        "bit": 16291.18,
+        "metin": " ona",
+        "olasilik": 0.9306640625
+       },
+       {
+        "bas": 16291.18,
+        "bit": 16291.52,
+        "metin": " kadar",
+        "olasilik": 0.99951171875
+       },
+       {
+        "bas": 16291.52,
+        "bit": 16292.08,
+        "metin": " sayıları",
+        "olasilik": 0.9977213541666666
+       },
+       {
+        "bas": 16292.08,
+        "bit": 16292.74,
+        "metin": " sıralayacaksın",
+        "olasilik": 0.999755859375
+       },
+       {
+        "bas": 16292.74,
+        "bit": 16293.04,
+        "metin": " gelen",
+        "olasilik": 0.9990234375
+       },
+       {
+        "bas": 16293.04,
+        "bit": 16293.58,
+        "metin": " sayıyı",
+        "olasilik": 0.99951171875
+       },
+       {
+        "bas": 16293.58,
+        "bit": 16293.92,
+        "metin": " öyle",
+        "olasilik": 0.99853515625
+       },
+       {
+        "bas": 16293.92,
+        "bit": 16294.06,
+        "metin": " bir",
+        "olasilik": 0.99951171875
+       },
+       {
+        "bas": 16294.06,
+        "bit": 16294.18,
+        "metin": " yere",
+        "olasilik": 1.0
+       },
+       {
+        "bas": 16294.18,
+        "bit": 16294.66,
+        "metin": " koyacaksın",
+        "olasilik": 0.999755859375
+       },
+       {
+        "bas": 16294.66,
+        "bit": 16294.98,
+        "metin": " ki",
+        "olasilik": 0.99951171875
+       },
+       {
+        "bas": 16295.98,
+        "bit": 16296.66,
+        "metin": " hepsi",
+        "olasilik": 0.98779296875
+       },
+       {
+        "bas": 16296.66,
+        "bit": 16296.88,
+        "metin": " Sen",
+        "olasilik": 0.358154296875
+       },
+       {
+        "bas": 16296.88,
+        "bit": 16297.18,
+        "metin": " anladın.",
+        "olasilik": 0.9357096354166666
+       },
+       {
+        "bas": 16297.2,
+        "bit": 16297.26,
+        "metin": " İyi",
+        "olasilik": 0.88818359375
+       }
+      ],
+      "klip_baslangic_sn": 16241.15,
+      "klip_bitis_sn": 16278.53,
+      "video": {
+       "kurgu": {
+        "korunan_araliklar": [
+         [
+          0.0,
+          6.18
+         ],
+         [
+          13.0472,
+          14.1947
+         ],
+         [
+          17.12,
+          25.0
+         ],
+         [
+          28.91,
+          37.38
+         ]
+        ]
+       }
+      }
+     },
+     "puan": 5.5
+    },
+    "karar_imza": "88b4ba7149ddf1509f6712ea14eeb90b7d089550b4da04f37b8f5268c30771e1",
+    "kural": {
+     "surum": 4,
+     "tur": "buyuk"
+    },
+    "medya_sha256": "28496b18c608c51447539ef7656ed313b51afa0c2371fa1ac2fa7bb1c843b76f",
+    "neden": "komedi_puani_dusuk",
+    "onay": false,
+    "puan": 5.5,
+    "zaman": "2026-12-28T07:23:10Z"
+   },
+   "otomatik": true,
+   "otomatik_red": {
+    "anahtar": "3ddf6779f02c0437140ad7a8ae7e3be22664b33bcde7b5e862cdffcff6e6712b",
+    "asama": "juri_astra",
+    "medya_sha256": "28496b18c608c51447539ef7656ed313b51afa0c2371fa1ac2fa7bb1c843b76f",
+    "neden": "komedi_puani_dusuk",
+    "zaman": "2026-12-28T07:23:10Z"
+   },
+   "paket": "cikti/hype-20261225-01a2ae7b/klip-03.json",
+   "tur": "klip"
+  },
   "jahrein-20261116-82e22279-klip-01": {
    "buyuk": {
     "oto_son_epoch": 1798093877.8223658
@@ -39168,7 +41541,7 @@
    "tur": "klip"
   }
  },
- "rev": 535,
+ "rev": 543,
  "surum": 1,
  "taban": "https://medya.ctrl-agame.com/v/"
 }
