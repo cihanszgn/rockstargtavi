@@ -1,0 +1,91 @@
+{
+ "id": "pm-studios-stellar-blade-dispatch-switch-2-tam-kartus-2026-12-28",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Dört Switch 2 oyunu tam kartuşla gelebilir. GamesRadar+ iddiasına göre PM Studios, Game-Key Card'ı reddetti.",
+   "veri": {
+    "ust_etiket": "İDDİA • SWITCH 2",
+    "baslik": "Stellar Blade'de tam kartuş iddiası",
+    "vurgu": [
+     "tam kartuş"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "FİZİKSEL SÜRÜM İDDİASI",
+    "alt": "GamesRadar+ tek kaynaklı aktarım"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "CEO Michael Yum'un ilk günden beri kimsenin Game-Key Card sevmediğini söylediği aktarılıyor; resmî teyit henüz yok.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Michael Yum'un, Game-Key Card formatını hiç düşünmediklerini ve ortaklarını tam kartuşa ikna ettiğini söylediği aktarılıyor."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "GAMESRADAR+ AKTARIMI",
+    "alt": "Doğrudan resmî teyit bulunmuyor"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "İddiada Stellar Blade, Dispatch, Yooka-Re-Playlee ve Avatar Legends öne çıkıyor; ancak başka bölgelerde format değişebilir.",
+   "veri": {
+    "baslik": "İDDİADAKİ OYUNLAR",
+    "maddeler": [
+     {
+      "metin": "Stellar Blade ve Dispatch tam kartuşta"
+     },
+     {
+      "metin": "Yooka-Re-Playlee ve Avatar Legends da listede"
+     },
+     {
+      "metin": "PM Studios dışı bölgelerde Game-Key Card olabilir"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "BÖLGESEL FARK UYARISI",
+    "alt": "Yayıncı bölgeye göre değişebilir"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sen tam kartuşu mu beklersin, dijital mi alırsın?",
+   "veri": {
+    "cagri": "Tam kartuş mu, dijital mi?",
+    "alt": "Ayrıntılar Control A Game'de"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Güncel oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "id": "pm-studios-stellar-blade-dispatch-switch-2-tam-kartus-2026-12-28",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Four Switch 2 games could get full cartridges. According to GamesRadar+, PM Studios reportedly skipped Game-Key Cards.",
+   "veri": {
+    "ust_etiket": "RUMOR • SWITCH 2",
+    "baslik": "Stellar Blade full cartridge claim",
+    "vurgu": [
+     "full cartridge"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PHYSICAL FORMAT CLAIM",
+    "alt": "Single-source GamesRadar+ report"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "CEO Michael Yum reportedly told Nintendo Everything that nobody liked Game-Key Cards, so he convinced partners to ship full cartridges instead, though official confirmation is still missing.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Michael Yum reportedly said PM Studios never considered Game-Key Cards and convinced partners to use full cartridges."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "GAMESRADAR+ REPORT",
+    "alt": "No direct official confirmation yet"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The report names Stellar Blade, Dispatch, Yooka-Re-Playlee, and Avatar Legends: The Fighting Game, while warning that regions outside PM Studios could still use Game-Key Cards.",
+   "veri": {
+    "baslik": "TITLES IN THE CLAIM",
+    "maddeler": [
+     {
+      "metin": "Stellar Blade and Dispatch on full cards"
+     },
+     {
+      "metin": "Yooka-Re-Playlee and Avatar Legends included"
+     },
+     {
+      "metin": "Other regions may still get Game-Key Cards"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "REGIONAL DIFFERENCES",
+    "alt": "Check the publisher in your region"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Would you wait for a full cartridge or go digital?",
+   "veri": {
+    "cagri": "Full cartridge or digital?",
+    "alt": "Full details on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Latest gaming news"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

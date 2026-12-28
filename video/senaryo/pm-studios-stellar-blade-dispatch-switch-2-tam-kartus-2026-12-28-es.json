@@ -1,0 +1,91 @@
+{
+ "id": "pm-studios-stellar-blade-dispatch-switch-2-tam-kartus-2026-12-28",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Cuatro juegos de Switch 2 llegarían en cartucho completo. Según GamesRadar+, PM Studios habría evitado las Game-Key Cards.",
+   "veri": {
+    "ust_etiket": "RUMOR • SWITCH 2",
+    "baslik": "Cartucho completo en Stellar Blade",
+    "vurgu": [
+     "Cartucho completo"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "RUMOR DE FORMATO FÍSICO",
+    "alt": "Reporte único de GamesRadar+"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "El CEO Michael Yum habría dicho a Nintendo Everything que a nadie le gustaban las Game-Key Cards y convenció a sus socios, aunque aún falta confirmación oficial.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Michael Yum habría afirmado que nunca consideraron las Game-Key Cards y priorizaron cartuchos completos."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "REPORTE DE GAMESRADAR+",
+    "alt": "Sin confirmación oficial directa"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "La lista incluye Stellar Blade, Dispatch, Yooka-Re-Playlee y Avatar Legends, pero advierte que en regiones fuera de PM Studios podrían salir como Game-Key Card.",
+   "veri": {
+    "baslik": "JUEGOS MENCIONADOS",
+    "maddeler": [
+     {
+      "metin": "Stellar Blade y Dispatch en cartucho completo"
+     },
+     {
+      "metin": "Yooka-Re-Playlee y Avatar Legends en la lista"
+     },
+     {
+      "metin": "Otras regiones podrían usar Game-Key Card"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DIFERENCIA REGIONAL",
+    "alt": "Revisa qué editor distribuye tu región"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Prefieres cartucho completo o formato digital?",
+   "veri": {
+    "cagri": "¿Cartucho completo o digital?",
+    "alt": "Más información en Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias de videojuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
