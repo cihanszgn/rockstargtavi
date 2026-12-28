@@ -1,0 +1,82 @@
+{
+ "id": "alien-isolation-epic-games-store-ucretsiz-2026-12-28",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Un regalo de terror de 24 horas genera atención. Según 3DJuegos, Alien: Isolation estaría gratis en PC en Epic Games Store.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Alien: Isolation gratis en PC",
+    "vurgu": [
+     "gratis"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "EPIC GAMES STORE",
+    "alt": "Reporte sin confirmar"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Todavía no hay confirmación oficial, pero 3DJuegos señala que el título de Creative Assembly aparece a 0,00 € en la app o web oficial.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Alien: Isolation figura a 0,00 € en PC durante 24 horas en Epic Games Store."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "FUENTE ÚNICA",
+    "alt": "Sin confirmación oficial"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "El reporte indica que el plazo termina el 29 de diciembre a las 17:00, hora peninsular española, antes del próximo regalo misterioso.",
+   "veri": {
+    "etiket": "FECHA LÍMITE",
+    "tarih": "29 de diciembre",
+    "not": "17:00 hora peninsular española"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "TIEMPO LIMITADO",
+    "alt": "Ventana de 24 horas"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Reclamarías este juego de terror?",
+   "veri": {
+    "cagri": "DETALLES EN NUESTRA WEB",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias de videojuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

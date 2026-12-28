@@ -1,0 +1,82 @@
+{
+ "id": "alien-isolation-epic-games-store-ucretsiz-2026-12-28",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "A 24-hour free horror offer is circulating. According to 3DJuegos, Alien: Isolation may be free on PC via the Epic Games Store.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Alien: Isolation Free on PC?",
+    "vurgu": [
+     "Free"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "EPIC GAMES STORE",
+    "alt": "Unverified PC report"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "There is no official confirmation yet, but 3DJuegos reports Creative Assembly's game is listed at 0.00 € on the official app and website.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Alien: Isolation is reportedly available at 0.00 € on PC for 24 hours."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SINGLE SOURCE",
+    "alt": "Official confirmation pending"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "According to the report, the offer ends December 29 at 17:00 Spanish peninsular time before a new mystery gift arrives.",
+   "veri": {
+    "etiket": "REPORTED DEADLINE",
+    "tarih": "December 29",
+    "not": "17:00 Spanish peninsular time"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "LIMITED WINDOW",
+    "alt": "24-hour PC giveaway"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Would you claim this survival horror game?",
+   "veri": {
+    "cagri": "FULL STORY ON OUR SITE",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Daily gaming news"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

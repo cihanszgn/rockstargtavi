@@ -120,6 +120,13 @@
   "en": 460,
   "boy": 215
  },
+ "alien-isolation-epic-games-store-ucretsiz-2026-12-28": {
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/214490/capsule_616x353.jpg",
+  "kaynak": "Steam",
+  "en": 616,
+  "boy": 353,
+  "genis": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/214490/library_hero.jpg"
+ },
  "american-truck-simulator-north-dakota-ekran-goruntuleri-2026-12-27": {
   "url": "https://clan.fastly.steamstatic.com/images/9084219/c793eb5cb0554d488554bd4d180c887e5a14dd72.jpg",
   "kaynak": "Steam",
@@ -1471,6 +1478,12 @@
   "kaynak": "Steam",
   "en": 800,
   "boy": 450
+ },
+ "the-elder-scrolls-yenilik-mirasi-xbox-wire-2026-12-28": {
+  "url": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/TES-VI-Hero-Scenic-afa83ba15ef7f4d7e305.jpg",
+  "kaynak": "Xbox Wire",
+  "en": 1920,
+  "boy": 1080
  },
  "the-game-awards-2026-adaylari-nintendo-2026-11-17": {
   "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/c_fill,w_1200/ncom/en_US/articles/2026/congrats-to-the-game-awards-2026-nominees/TGA26_KeyArt_16x9_wdate",

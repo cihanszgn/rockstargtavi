@@ -1,0 +1,82 @@
+{
+ "id": "alien-isolation-epic-games-store-ucretsiz-2026-12-28",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "24 saatlik ücretsiz korku fırsatı gündemde. 3DJuegos'a göre Alien: Isolation, Epic Games Store'da ücretsiz olabilir.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "Alien: Isolation Ücretsiz Olabilir",
+    "vurgu": [
+     "Ücretsiz"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "EPIC GAMES STORE",
+    "alt": "24 saatlik iddia"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Resmî teyit henüz yok; 3DJuegos, PC sürümünün 0,00 € fiyatla listelendiğini aktarıyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Creative Assembly yapımı oyun PC'de 24 saat boyunca 0,00 € ile alınabiliyor."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "TEK KAYNAK",
+    "alt": "Resmî teyit bekleniyor"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "İddiaya göre süre 29 Aralık saat 17:00'de, İspanya yarımada saatinde bitiyor.",
+   "veri": {
+    "etiket": "SON TARİH",
+    "tarih": "29 Aralık",
+    "not": "17:00 İspanya yarımada saati"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "SINIRLI SÜRE",
+    "alt": "24 saatlik pencere"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Bu korku oyununu kütüphanene ekler misin?",
+   "veri": {
+    "cagri": "DETAYLAR SİTEMİZDE",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Güncel oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

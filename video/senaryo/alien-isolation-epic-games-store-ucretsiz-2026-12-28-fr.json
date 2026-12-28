@@ -1,0 +1,82 @@
+{
+ "id": "alien-isolation-epic-games-store-ucretsiz-2026-12-28",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Un jeu d'horreur gratuit pendant 24 heures fait parler. Selon 3DJuegos, Alien: Isolation serait offert sur PC sur l'Epic Games Store.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Alien: Isolation gratuit sur PC",
+    "vurgu": [
+     "gratuit"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "EPIC GAMES STORE",
+    "alt": "Offre non confirmée"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Aucune confirmation officielle n'existe encore, mais 3DJuegos rapporte que le jeu de Creative Assembly s'affiche à 0,00 € sur l'application et le site officiels.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Alien: Isolation serait proposé à 0,00 € sur PC pendant 24 heures."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE UNIQUE",
+    "alt": "En attente de confirmation"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "D'après cet article, l'offre se terminerait le 29 décembre à 17:00, heure péninsulaire espagnole, avant l'arrivée d'un nouveau cadeau mystère.",
+   "veri": {
+    "etiket": "DATE LIMITE",
+    "tarih": "29 décembre",
+    "not": "17:00 heure péninsulaire espagnole"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "DURÉE LIMITÉE",
+    "alt": "Fenêtre de 24 heures"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Ajouterais-tu ce jeu d'horreur à ta bibliothèque ?",
+   "veri": {
+    "cagri": "TOUT EST SUR NOTRE SITE",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actualités jeux vidéo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
