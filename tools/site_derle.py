@@ -29,6 +29,7 @@ from urllib.parse import quote
 from xml.sax.saxutils import escape as xml_kacis
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from indirim_cek import aktif_epic, editor_epic, gercek_epic  # noqa: E402
 import oyun_tema as ot  # noqa: E402
 import site_oyun as so  # noqa: E402
 import sosyal_derle as sd  # noqa: E402
@@ -75,6 +76,7 @@ IK = {
 UYARILAR: list[str] = []
 BUGUN = date.today()
 SIMDI = datetime.now(TRT)
+EPIC_SIMDI = SIMDI
 URETILEN: dict[str, dict] = {}
 GORSEL: dict[str, dict] = {}  # haber id -> {"url", "kaynak", "en", "boy"} (data/gorseller.json, tools/gorsel_cek.py yazar)
 OYUN_GORSEL: dict[str, dict[str, dict]] = {"takvim": {}, "oyun": {}}  # data/oyun_gorselleri.json
@@ -231,8 +233,8 @@ def kalan_gun(dil: str, hedef: date) -> str:
     return birim(dil, g, 0)
 
 
-def kalan_zaman(dil: str, hedef: datetime) -> str:
-    sn = int((hedef - SIMDI).total_seconds())
+def kalan_zaman(dil: str, hedef: datetime, simdi=None) -> str:
+    sn = int((hedef - (simdi or SIMDI)).total_seconds())
     if sn <= 0:
         return T[dil]["gecti"]
     g, s = sn // 86400, (sn % 86400) // 3600
@@ -389,16 +391,67 @@ def takvim_yukle() -> list[dict]:
     return sonuc
 
 
+# A cached Epic $0 row can outlive a verified dated promotion. Filter recent identities and
+# exact old deal IDs when their source snapshot is stale, without hiding unrelated permanent free games.
+EPIC_TEKRAR_GECMIS_SAAT = 48
+
+
+def epic_cs_ids(mag):
+    return {str(m["id"]) for m in mag if isinstance(m, dict) and m.get("id") and
+            str(m.get("ad") or "").strip().lower() == "epic games store"}
+
+
+def epic_cs_tekrar(f, epic_ids, adlar, eski_idler=()):
+    try:
+        return (str(f.get("storeID")) in epic_ids and
+                (norm(f.get("title", "")) in adlar or str(f.get("dealID")) in eski_idler) and
+                float(f.get("salePrice")) <= .001)
+    except (TypeError, ValueError):
+        return False
+
+
+def epic_tekrar_kimlikleri(simdi, v=None, site=None, ind=None):
+    v = _json("ucretsiz.json", False) if v is None else v
+    site = _json("epic-site.json", False) if site is None else site
+    ind = _json("indirimler.json", False) if ind is None else ind
+    v, ind = (k if isinstance(k, dict) else {} for k in (v, ind))
+    editor, _ = editor_epic(simdi, gecmis_saat=None)
+    rows = [x for k in (v, site) if isinstance(k, dict) for x in (k.get("epic") or [])] + editor
+    bitisler = {}
+    for x in rows:
+        if not isinstance(x, dict) or x.get("durum") != "simdi" or not gercek_epic(x.get("baslik"), x.get("slug")):
+            continue
+        bas, bit = zaman_al(x.get("baslangic")), zaman_al(x.get("bitis"))
+        if bas and bit and bas < bit and bas <= simdi:
+            ad = norm(x["baslik"])
+            bitisler[ad] = max(bitisler.get(ad, bit), bit)
+    adlar = {ad for ad, bit in bitisler.items() if simdi < bit + timedelta(hours=EPIC_TEKRAR_GECMIS_SAAT)}
+    epic_ids = epic_cs_ids(ind.get("magazalar") or [])
+    eski_idler = set()
+    for ls, t in ((v.get("cheapshark") or [], zaman_al(v.get("cheapshark_guncel"))),
+                  (ind.get("firsatlar") or [], zaman_al(ind.get("guncel")))):
+        for f in ls:
+            if not isinstance(f, dict) or not f.get("dealID"):
+                continue
+            bit = bitisler.get(norm(f.get("title", "")))
+            # A legacy unknown-date list also cannot demonstrate an expired giveaway was refreshed.
+            if bit and (t is None or t <= bit) and epic_cs_tekrar(f, epic_ids, bitisler):
+                eski_idler.add(str(f["dealID"]))
+    return adlar, eski_idler
+
+
 def indirim_yukle() -> dict:
     v = _json("indirimler.json", False)
     v = v if isinstance(v, dict) else {}
     mag = [{"id": str(m["id"]), "ad": str(m["ad"]), "ikon": str(m.get("ikon") or "")}
            for m in v.get("magazalar") or [] if isinstance(m, dict) and m.get("id") and m.get("ad")]
     izin = {m["id"] for m in mag}
+    epic_ids = epic_cs_ids(mag)
+    epic_adlar, epic_eski_idler = epic_tekrar_kimlikleri(EPIC_SIMDI, ind=v)
     fl = []
     for f in v.get("firsatlar") or []:
         try:
-            if str(f["storeID"]) not in izin or not f.get("dealID") or not str(f.get("title") or "").strip():
+            if str(f["storeID"]) not in izin or epic_cs_tekrar(f, epic_ids, epic_adlar, epic_eski_idler) or not f.get("dealID") or not str(f.get("title") or "").strip():
                 continue
             x = {"dealID": str(f["dealID"]), "gameID": str(f.get("gameID") or ""), "title": str(f["title"]).strip(),
                  "storeID": str(f["storeID"]), "salePrice": float(f["salePrice"]), "normalPrice": float(f["normalPrice"]),
@@ -408,20 +461,35 @@ def indirim_yukle() -> dict:
             fl.append(x)
         except (KeyError, TypeError, ValueError):
             continue
-    return {"guncel": str(v.get("guncel") or ""), "magazalar": mag, "firsatlar": fl}
+    return {"guncel": str(v.get("guncel") or ""), "magazalar": mag, "firsatlar": fl, "epic": sorted(epic_adlar), "epic_eski_deal": sorted(epic_eski_idler)}
 
 
-def ucretsiz_yukle() -> dict:
+def ucretsiz_yukle(ind=None, simdi=None) -> dict:
     v = _json("ucretsiz.json", False)
     v = v if isinstance(v, dict) else {}
+    simdi = simdi or EPIC_SIMDI
+    site = _json("epic-site.json", False)
+    site = site if isinstance(site, dict) else {}
+    # Prefer a source with a verified active identity. If both know the current game, choose the
+    # newer independently dated snapshot (undated legacy does not override a dated one).
+    def kaynak_sirasi(k):
+        rows = k.get("epic") or []
+        return (any(aktif_epic(x, simdi) for x in rows),
+                zaman_al(k.get("epic_guncel")) or datetime.min.replace(tzinfo=timezone.utc))
+    kaynak = max((v, site), key=kaynak_sirasi)
     epic = []
-    for x in v.get("epic") or []:
+    for x in kaynak.get("epic") or []:
         if not isinstance(x, dict) or not str(x.get("baslik") or "").strip():
             continue
         bas, bit = zaman_al(x.get("baslangic")), zaman_al(x.get("bitis"))
-        if not bas or not bit or bit <= SIMDI:
+        if not bas or not bit or bas >= bit or bit <= simdi:
             continue
-        durum = "simdi" if bas <= SIMDI else "yakinda"
+        if aktif_epic(x, simdi):
+            durum = "simdi"
+        elif bas > simdi and x.get("durum") == "yakinda":
+            durum = "yakinda"
+        else:
+            continue  # time passing cannot turn a teaser or unverified identity into a real promotion
         try:
             normal = float(x.get("normal") or 0)
         except (TypeError, ValueError):
@@ -431,18 +499,24 @@ def ucretsiz_yukle() -> dict:
                      "bitis": bit.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
                      "durum": durum, "normal": normal, "para": str(x.get("para") or "")})
     epic.sort(key=lambda x: (x["durum"] != "simdi", x["baslangic"], x["baslik"]))
-    basliklar = {norm(x["baslik"]) for x in epic}
+    ind = ind or indirim_yukle()
+    epic_ids = epic_cs_ids(ind["magazalar"])
+    ham_ind = _json("indirimler.json", False)
+    ham_ind = ham_ind if isinstance(ham_ind, dict) and ham_ind.get("magazalar") else ind
+    epic_adlar, epic_eski_idler = epic_tekrar_kimlikleri(simdi, v, site, ham_ind)
     cs = []
     for f in v.get("cheapshark") or []:
         try:
-            if not f.get("dealID") or norm(f.get("title", "")) in basliklar:
+            if not f.get("dealID") or epic_cs_tekrar(f, epic_ids, epic_adlar, epic_eski_idler):
                 continue
             cs.append({"dealID": str(f["dealID"]), "gameID": str(f.get("gameID") or ""), "title": str(f["title"]).strip(),
                        "storeID": str(f["storeID"]), "salePrice": float(f["salePrice"]), "normalPrice": float(f["normalPrice"]),
                        "savings": float(f.get("savings") or 0), "thumb": str(f.get("thumb") or "")})
         except (KeyError, TypeError, ValueError):
             continue
-    return {"guncel": str(v.get("guncel") or ""), "epic": epic, "cheapshark": cs}
+    # Legacy timestamp cannot prove either source was refreshed. New writes track them independently.
+    return {"guncel": str(v.get("cheapshark_guncel") or ""), "epic_guncel": str(kaynak.get("epic_guncel") or ""),
+            "epic": epic, "cheapshark": cs, "epic_adlari": sorted(epic_adlar), "epic_eski_deal": sorted(epic_eski_idler)}
 
 
 # ---------------------------------------------------------------- eski (elle yazılmış) sayfalar
@@ -925,6 +999,33 @@ def epic_resim(r: str) -> str:
     return r + ("&" if "?" in r else "?") + "h=270&w=480&resize=1" if r else ""
 
 
+EPIC_BEKLIYOR = {
+    "tr": "Türkiye için güncel Epic oyunu henüz doğrulanmadı. Resmî mağazayı kontrol edin.",
+    "en": "The current Epic offer for Türkiye is not yet verified. Check the official store.",
+    "es": "La oferta actual de Epic para Turquía aún no está verificada. Consulta la tienda oficial.",
+    "fr": "L'offre Epic actuelle pour la Turquie n'est pas encore vérifiée. Consultez la boutique officielle.",
+    "de": "Das aktuelle Epic-Angebot für die Türkei ist noch nicht bestätigt. Prüfe den offiziellen Store.",
+    "nl": "Het huidige Epic-aanbod voor Turkije is nog niet bevestigd. Bekijk de officiële winkel.",
+    "zh": "土耳其区当前 Epic 优惠尚未确认，请查看官方商店。",
+}
+
+
+CS_BEKLIYOR = {
+    "tr": "Canlı fiyatlar alınamazsa son listenin doğrulanmış güncelleme tarihi bilinmiyor.",
+    "en": "If live prices are unavailable, the last verified snapshot date is unknown.",
+    "es": "Si no hay precios en directo, se desconoce la fecha de la última lista verificada.",
+    "fr": "Si les prix en direct sont indisponibles, la date du dernier relevé vérifié est inconnue.",
+    "de": "Falls Livepreise fehlen, ist das Datum der letzten bestätigten Liste unbekannt.",
+    "nl": "Als liveprijzen niet beschikbaar zijn, is de datum van de laatst geverifieerde lijst onbekend.",
+    "zh": "若无法获取实时价格，则最近一次已验证列表的日期未知。",
+}
+
+
+def epic_bos(dil, aktif):
+    return (f'<p class="bos" data-epic-bos{" hidden" if aktif else ""}>{e(EPIC_BEKLIYOR[dil])} '
+            f'<a class="dugme" href="https://store.epicgames.com/free-games" rel="noopener">{e(T[dil]["epic_ac"])}</a></p>\n')
+
+
 def epic_oge(dil: str, x: dict, h: str = "h3") -> str:
     t = T[dil]
     href = f"https://store.epicgames.com/p/{x['slug']}" if x.get("slug") else "https://store.epicgames.com/free-games"
@@ -942,10 +1043,10 @@ def epic_oge(dil: str, x: dict, h: str = "h3") -> str:
         normal = f'<p class="u-normal">{e(et)} <del>{fiyat(dil, x["normal"], para)}</del></p>'
     return (f'<li class="ucretsiz" data-epic data-bas="{x["baslangic"]}" data-bit="{x["bitis"]}" data-durum="{x["durum"]}">{img}'
             f'<div class="u-bilgi"><p class="meta"><span class="cip {"cip-ucretsiz" if simdi else "cip-yakinda"}" data-durum-yazi>'
-            f'{e(t["simdi"] if simdi else t["yakinda"])}</span><span class="cip cip-oyun">Epic Games Store</span></p>'
+            f'{e(t["simdi"] if simdi else t["yakinda"])}</span><span class="cip cip-oyun">Epic Games Store · TR</span></p>'
             f'<{h} class="u-ad">{e(x["baslik"])}</{h}>'
             f'<p class="u-kalan"><span data-kalan-etiket>{e(t["bitise"] if simdi else t["baslangica"])}</span> '
-            f'<span class="kalan" data-kalan data-hedef="{hedef}" data-gecti="{e(t["gecti"])}">{e(kalan_zaman(dil, hz))}</span></p>'
+            f'<span class="kalan" data-kalan data-hedef="{hedef}" data-gecti="{e(t["gecti"])}">{e(kalan_zaman(dil, hz, EPIC_SIMDI.replace(minute=0, second=0, microsecond=0)))}</span></p>'
             f'<p class="u-saat"><span data-saat-etiket>{e(t["bitis"] if simdi else t["baslangic"])}</span>: '
             f'<time datetime="{hedef}" data-yerel>{utc_yaz(dil, hz)}</time></p>{normal}'
             f'<p><a class="dugme" href="{e(href)}" rel="noopener">{e(t["epic_ac"])}</a></p></div></li>\n')
@@ -1113,7 +1214,7 @@ def ana_sayfa(dil: str, veri: list, ind: dict, ucr: dict, soy: list, tak: list) 
                   f'<div class="durum-cubugu" role="group" aria-label="{e(t["hafta"])}">'
                   f'<a href="{u(SAYFA["haber"][dil])}"><b>{hafta_haber}</b><span>{e(t["hafta_haber"])}</span></a>'
                   f'<a href="{u(SAYFA["takvim"][dil])}"><b>{hafta_cikis}</b><span>{e(t["hafta_cikis"])}</span></a>'
-                  f'<a href="{u(SAYFA["ucretsiz"][dil])}"><b>{ucretsiz_say}</b><span>{e(t["hafta_ucretsiz"])}</span></a></div>\n'
+                  f'<a href="{u(SAYFA["ucretsiz"][dil])}"><b data-epic-sayi data-diger="{len(ucr["cheapshark"])}">{ucretsiz_say}</b><span>{e(t["hafta_ucretsiz"])}</span></a></div>\n'
                   '</div></section>\n')
 
     if veri:
@@ -1193,16 +1294,17 @@ def ana_sayfa(dil: str, veri: list, ind: dict, ucr: dict, soy: list, tak: list) 
     f_bos = f'<p class="bos" data-firsat-bos{"" if not ind["firsatlar"] else " hidden"}>{e(t["bos_firsat"])}</p>\n'
     f_durum = (f'<p class="durum-satir" data-firsat-durum aria-live="polite">'
                f'{e(t["durum_statik"].format(tarih=tarih(dil, ind["guncel"][:10]))) if iso_gun(ind["guncel"][:10]) else ""}</p>\n')
-    mini = {"guncel": ind["guncel"], "magazalar": ind["magazalar"], "firsatlar": ind["firsatlar"][:12]}
+    mini = {"guncel": ind["guncel"], "magazalar": ind["magazalar"], "firsatlar": ind["firsatlar"][:12],
+            "epic": ind.get("epic", []), "epic_eski_deal": ind.get("epic_eski_deal", [])}
     firsatlar = (f'<section class="panel blok-panel" id="firsatlar" aria-labelledby="b-firsat" data-firsat="mini" data-boyut="5">\n'
                  f'<div class="panel-bas"><h2 id="b-firsat">{e(t["firsat_baslik"])}</h2>'
                  f'<a class="panel-link" href="{u(SAYFA["indirim"][dil])}">{e(t["tum_firsatlar"])}</a></div>\n'
                  f'{f_ic}{f_bos}{f_durum}<script type="application/json" id="indirim-veri">{gom(mini)}</script>\n</section>\n')
 
-    if simdi_epic or ucr["epic"]:
-        u_ic = '<ul class="ucretsiz-liste kompakt">\n' + "".join(epic_oge(dil, x) for x in (simdi_epic or ucr["epic"])[:2]) + "</ul>\n"
-    else:
-        u_ic = bos_kutu(t["bos_ucretsiz"])
+    # All active cards are shown so the homepage counter remains correct as each expires.
+    kartlar = simdi_epic + [x for x in ucr["epic"] if x["durum"] == "yakinda"][:2]
+    u_ic = ('<ul class="ucretsiz-liste kompakt">\n' + "".join(epic_oge(dil, x) for x in kartlar) + "</ul>\n") if kartlar else ""
+    u_ic += epic_bos(dil, simdi_epic)
     ucretsiz = (f'<section class="panel blok-panel" id="ucretsiz" aria-labelledby="b-ucretsiz">\n'
                 f'<div class="panel-bas"><h2 id="b-ucretsiz">{e(t["ucretsiz_baslik"])}</h2>'
                 f'<a class="panel-link" href="{u(SAYFA["ucretsiz"][dil])}">{e(t["tum_ucretsiz"])}</a></div>\n{u_ic}</section>\n')
@@ -1577,16 +1679,17 @@ def indirim_sayfasi(dil: str, ind: dict) -> str:
 def ucretsiz_sayfasi(dil: str, ucr: dict, ind: dict) -> str:
     t = T[dil]
     mag = magaza_haritasi(ind)
-    epic = ('<ul class="ucretsiz-liste">\n' + "".join(epic_oge(dil, x) for x in ucr["epic"]) + "</ul>\n") if ucr["epic"] else bos_kutu(t["bos_epic"])
+    epic = ('<ul class="ucretsiz-liste">\n' + "".join(epic_oge(dil, x) for x in ucr["epic"]) + "</ul>\n") if ucr["epic"] else ""
+    epic += epic_bos(dil, any(x["durum"] == "simdi" for x in ucr["epic"]))
     cs = "".join(firsat_satir(dil, f, mag) for f in ucr["cheapshark"])
-    gomu = {"epic": [norm(x["baslik"]) for x in ucr["epic"]], "magazalar": ind["magazalar"], "firsatlar": ucr["cheapshark"],
+    gomu = {"epic": ucr.get("epic_adlari", []), "epic_eski_deal": ucr.get("epic_eski_deal", []), "magazalar": ind["magazalar"], "firsatlar": ucr["cheapshark"],
             "guncel": ucr["guncel"]}
     govde = (sayfa_bas(dil, "ucretsiz", t["ucretsiz_h1"], e(t["ucretsiz_giris"]), firsat_sekme(dil, "ucretsiz"))
              + f'<div class="wrap">\n<section class="blok-ic" aria-labelledby="b-epic"><h2 id="b-epic">{e(t["epic_baslik"])}</h2>\n{epic}</section>\n'
              + f'<section class="blok-ic" aria-labelledby="b-cs" data-firsat="ucretsiz" data-boyut="60"><h2 id="b-cs">{e(t["cs_baslik"])}</h2>\n'
              + f'<ul class="firsatlar panel" data-firsat-liste>\n{cs}</ul>\n'
              + f'<p class="bos" data-firsat-bos{" hidden" if cs else ""}>{e(t["bos_cs"])}</p>\n'
-             + '<p class="durum-satir" data-firsat-durum aria-live="polite"></p>\n'
+             + f'<p class="durum-satir" data-firsat-durum aria-live="polite">{e(CS_BEKLIYOR[dil]) if not iso_gun(ucr["guncel"][:10]) else ""}</p>\n'
              + f'<script type="application/json" id="indirim-veri">{gom(gomu)}</script>\n</section>\n'
              + f'<p class="not">{e(t["firsat_not"])} {e(t["usd_not"])}</p>\n</div>\n')
     yol = SAYFA["ucretsiz"][dil]
@@ -1802,15 +1905,40 @@ def surum_al(yol: str) -> str:
 
 
 # ---------------------------------------------------------------- ana akış
-def derle(veri: list) -> dict:
+def derle_firsatlar(veri, soy, tak, ind, ucr, mp):
+    """Update only the 21 deal-related pages and their existing manifest/sitemap entries."""
+    so.bagla(sys.modules[__name__])
+    so.yukle()
+    degisen = 0
+    for d in DILLER:
+        SURUM["ara-" + d] = surum_al("ara-" + d + ".json")
+        degisen += sayfa_yaz(SAYFA["ana"][d], ana_sayfa(d, veri, ind, ucr, soy, tak), esler=SAYFA["ana"])
+        degisen += sayfa_yaz(SAYFA["indirim"][d], indirim_sayfasi(d, ind), esler=SAYFA["indirim"])
+        degisen += sayfa_yaz(SAYFA["ucretsiz"][d], ucretsiz_sayfasi(d, ucr, ind), esler=SAYFA["ucretsiz"])
+    # Preserve all unrelated sitemap/video entries byte-for-byte, changing only the dates for these pages.
+    harita = KOK / "sitemap.xml"
+    xml = harita.read_text(encoding="utf-8")
+    for yol, bilgi in URETILEN.items():
+        pattern = r"(<loc>" + re.escape(tam(yol)) + r"</loc><lastmod>)[^<]+(</lastmod>)"
+        xml, n = re.subn(pattern, lambda m: m[1] + bilgi["lastmod"] + m[2], xml)
+        if n != 1:
+            raise RuntimeError(f"Fırsat sayfasının sitemap kaydı tek değil: {yol}")
+    degisen += int(sd.yaz(mp, json.dumps(dict(sorted(MANIFEST.items())), ensure_ascii=False, indent=0) + "\n"))
+    degisen += int(sd.yaz(harita, xml))
+    return {"sayfa": len(URETILEN), "degisen": degisen, "epic": len(ucr["epic"])}
+
+
+def derle(veri: list, *, yalniz_firsatlar=False) -> dict:
     if str(pathlib.Path(__file__).resolve().parents[1]) not in sys.path:
         sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
     from tools import panel_icerik
     veri = panel_icerik.haberler(KOK, veri)
-    global BUGUN, SIMDI
+    global BUGUN, SIMDI, EPIC_SIMDI
     s = os.environ.get("SITE_BUGUN")
     BUGUN = date.fromisoformat(s) if s else datetime.now(TRT).date()
     SIMDI = datetime.combine(BUGUN, time(0), TRT)
+    # Other daily counters remain deterministic at midnight. Epic promotions change during the day.
+    EPIC_SIMDI = zaman_al(os.environ.get("SITE_SIMDI")) or (SIMDI if s else datetime.now(TRT))
     UYARILAR.clear()
     URETILEN.clear()
     MANIFEST.clear()
@@ -1825,7 +1953,8 @@ def derle(veri: list) -> dict:
             uyar("data/sayfalar.json bozuk; yeniden oluşturuldu.")
     eski_haritayi_oku()
 
-    soy, tak, ind, ucr = soylentiler_yukle(), takvim_yukle(), indirim_yukle(), ucretsiz_yukle()
+    soy, tak, ind = soylentiler_yukle(), takvim_yukle(), indirim_yukle()
+    ucr = ucretsiz_yukle(ind)
     GORSEL.clear()
     GORSEL.update(gorseller_yukle())
     OYUN_GORSEL.clear()
@@ -1833,6 +1962,8 @@ def derle(veri: list) -> dict:
     VIDEO.clear()
     VIDEO.update(vs.yukle())
     SURUM["css"], SURUM["js"] = surum_al("style.css"), surum_al("site.js")
+    if yalniz_firsatlar:
+        return derle_firsatlar(veri, soy, tak, ind, ucr, mp)
 
     # elle yazılmış sayfalar
     eski_gruplar = []
@@ -1899,7 +2030,14 @@ def derle(veri: list) -> dict:
 
 
 def main() -> None:
-    sonuc = derle(sd.yukle())
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--firsatlar", action="store_true", help="Yalnız ana sayfa, indirim ve ücretsiz oyun sayfaları")
+    args = parser.parse_args()
+    sonuc = derle(sd.yukle(), yalniz_firsatlar=args.firsatlar)
+    if args.firsatlar:
+        print(f"Fırsatlar: {sonuc['sayfa']} sayfa, {sonuc['degisen']} değişiklik, {sonuc['epic']} Epic kartı")
+        return
     print(f"Site: {sonuc['sayfa']} sayfa, {sonuc['degisen']} dosya değişti; {sonuc['soylenti']} söylenti, "
           f"{sonuc['takvim']} çıkış, {sonuc['firsat']} fırsat, {sonuc['epic']} Epic oyunu, {sonuc['oyun']} oyun, "
           f"{sonuc['rehber']} rehber, {sonuc['uyari']} uyarı.")
