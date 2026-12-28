@@ -1,25 +1,25 @@
 {
  "epic": [
   {
-   "baslik": "Monument Valley 3",
-   "slug": "monument-valley-3-e8f642",
-   "resim": "https://cdn1.epicgames.com/spt-assets/4b555b48044646f78cb7a98425cc083e/monument-valley-3-128ta.png",
-   "baslangic": "2026-12-27T16:00:00.000Z",
-   "bitis": "2026-12-28T16:00:00.000Z",
+   "baslik": "Alien: Isolation",
+   "slug": "alien-isolation",
+   "resim": "https://cdn1.epicgames.com/df37f065c3f14eadbf011177396e2966/offer/EGS_AlienIsolation_CreativeAssembly_S5-1920x1080-1cf3b9a86adcefeebf903451b1b3fb49.jpg",
+   "baslangic": "2026-12-28T16:00:00.000Z",
+   "bitis": "2026-12-29T16:00:00.000Z",
    "durum": "simdi",
    "normal": 0.0,
    "para": "TRY"
   },
   {
-   "baslik": "Mystery Game 13 - Holiday Sale 2026",
+   "baslik": "Mystery Game 14 - Holiday Sale 2026",
    "slug": "",
    "resim": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
-   "baslangic": "2026-12-28T16:00:00.000Z",
-   "bitis": "2026-12-29T16:00:00.000Z",
+   "baslangic": "2026-12-29T16:00:00.000Z",
+   "bitis": "2026-12-30T16:00:00.000Z",
    "durum": "yakinda",
    "normal": 0.0,
    "para": "TRY"
   }
  ],
- "epic_guncel": "2026-12-28T10:17:29Z"
+ "epic_guncel": "2026-12-28T16:36:52Z"
 }
