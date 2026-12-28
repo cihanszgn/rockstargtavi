@@ -1,0 +1,91 @@
+{
+ "id": "gta-vi-acep-hastane-gorevleri-mektubu-2026-12-27",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Emergency doctors want violent hospital missions cut. According to IGN, the 38,000-member ACEP sent a public letter to Rockstar Games over GTA VI.",
+   "veri": {
+    "ust_etiket": "GTA VI RUMOR",
+    "baslik": "Doctors Urge GTA VI Mission Cut",
+    "vurgu": [
+     "Mission Cut"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "ACEP LETTER",
+    "alt": "No official Rockstar response"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "ACEP asks Rockstar to remove violent hospital missions, turn Vice City hospitals into protected safe zones, and publicly acknowledge workplace violence against health care workers.",
+   "veri": {
+    "baslik": "ACEP's Three Requests",
+    "maddeler": [
+     {
+      "metin": "Remove violent hospital missions"
+     },
+     {
+      "metin": "Make Vice City hospitals safe zones"
+     },
+     {
+      "metin": "Acknowledge workplace violence"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "THREE DEMANDS",
+    "alt": "Letter dated December 15, 2026"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "IGN points to the Chapter 1 mission Discharge Time, noting that reworking it would be costly. Rockstar Games has not responded yet.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "Adding hospitals to safe zones and reworking Discharge Time would likely be complicated and costly."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SINGLE SOURCE",
+    "alt": "Reported by IGN, unconfirmed"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Should Rockstar change these missions?",
+   "veri": {
+    "cagri": "Should Rockstar change these missions?",
+    "alt": "Full details on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Daily gaming news"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

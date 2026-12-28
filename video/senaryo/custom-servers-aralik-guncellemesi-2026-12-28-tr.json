@@ -1,0 +1,95 @@
+{
+ "id": "custom-servers-aralik-guncellemesi-2026-12-28",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Dört yeni etkinlik şablonu geliyor. Once Human Custom Servers için yeni Event System araçları duyuruldu.",
+   "veri": {
+    "ust_etiket": "GÜNCELLEME",
+    "baslik": "Once Human: Custom Servers Yenileniyor",
+    "vurgu": [
+     "Custom Servers",
+     "Yenileniyor"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "CUSTOM SERVERS",
+    "alt": "Custom Servers Güncellemesi"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Sunucu sahipleri artık boss olabiliyor, Glory Raid ve 10 aşamaya kadar Hyper Brawl kurabiliyor. Yeni balıkçılık liderlik tabloları ekleniyor; her etkinlikte en fazla 3 kural ayarlanabiliyor.",
+   "veri": {
+    "baslik": "Dört Yeni Şablon",
+    "maddeler": [
+     {
+      "metin": "Challenge the Server Host: Sunucu sahibi boss oluyor"
+     },
+     {
+      "metin": "Glory Raid: Hive ve bireysel puan sıralaması"
+     },
+     {
+      "metin": "Hyper Brawl: 10 aşamaya kadar daralan Safe Zone"
+     },
+     {
+      "metin": "Leaderboard: Yeni balıkçılık sıralamaları"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "EVENT SYSTEM",
+    "alt": "En fazla 3 kural, posta ödülü"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Güncelleme 30 Aralık PT'de açılıyor; eski ayarların Event Settings altında yeniden kurulması gerekiyor.",
+   "veri": {
+    "etiket": "YAYIN TARİHİ",
+    "tarih": "30 Aralık",
+    "not": "PT saatine göre canlıya alınacak"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "30 ARALIK PT",
+    "alt": "Ödüller oyun içi postayla gelir"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sen önce hangi şablonu denersin?",
+   "veri": {
+    "cagri": "Ayrıntılar sitemizde",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

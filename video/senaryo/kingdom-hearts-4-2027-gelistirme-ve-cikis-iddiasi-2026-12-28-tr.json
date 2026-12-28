@@ -1,0 +1,88 @@
+{
+ "id": "kingdom-hearts-4-2027-gelistirme-ve-cikis-iddiasi-2026-12-28",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "2027'de tamamlanıp çıkabileceği iddia ediliyor. Eurogamer, Kingdom Hearts 4 ortak yönetmeninin yeni sözlerini aktardı.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "İddia: Kingdom Hearts 4 2027'de",
+    "vurgu": [
+     "İddia",
+     "2027'de"
+    ]
+   },
+   "alt_kart": {
+    "simge": "haber",
+    "baslik": "RESMÎ TEYİT YOK",
+    "alt": "Eurogamer aktarımı, 28 Aralık 2026"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Eurogamer'a göre Tai Yasue, geliştirmenin 2027'de biteceğini ve oynanışın dünyalara göre değişeceğini söyledi.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Eurogamer",
+    "alinti": "Tai Yasue, geliştirmenin 2027'de tamamlanıp oyunun çıkacağını ve oynanışın dünyalara göre değişeceğini aktardı."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "FAMİTSU DOSYASI",
+    "alt": "Gematsu çevirisiyle aktarıldı"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Oyun PS5, Xbox Series X/S, Switch 2 ve PC için planlanıyor; yeni resmî teyit yok.",
+   "veri": {
+    "baslik": "PLANLANAN PLATFORMLAR",
+    "platformlar": [
+     "PS5",
+     "Switch 2",
+     "PC"
+    ],
+    "sayilar": [],
+    "not": "2027 hedefi — yeni resmî teyit yok"
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DÖRT PLATFORM",
+    "alt": "Pixar Coco dünyası da anıldı"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sence Kingdom Hearts 4 2027'ye yetişir mi?",
+   "veri": {
+    "cagri": "Tamamı Control A Game'de",
+    "alt": "ctrl-agame.com — Sence 2027'ye yetişir mi?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Ayrıntılar sitemizde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

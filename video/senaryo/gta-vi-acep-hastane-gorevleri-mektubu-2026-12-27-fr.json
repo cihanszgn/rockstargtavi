@@ -1,0 +1,91 @@
+{
+ "id": "gta-vi-acep-hastane-gorevleri-mektubu-2026-12-27",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Des urgentistes veulent retirer des missions d'hôpital. Selon IGN, l'ACEP a envoyé une lettre publique à Rockstar Games au sujet de GTA VI.",
+   "veri": {
+    "ust_etiket": "RUMEUR GTA VI",
+    "baslik": "Retrait Demandé Dans GTA VI",
+    "vurgu": [
+     "Retrait Demandé"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "LETTRE ACEP",
+    "alt": "Aucune réponse de Rockstar"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "L'organisation de 38 000 membres demande de supprimer ces missions violentes, de faire des hôpitaux de Vice City des zones sûres et de reconnaître la violence au travail.",
+   "veri": {
+    "baslik": "Les Trois Demandes",
+    "maddeler": [
+     {
+      "metin": "Supprimer les missions violentes en hôpital"
+     },
+     {
+      "metin": "Hôpitaux de Vice City en zones sûres"
+     },
+     {
+      "metin": "Reconnaître la violence contre les soignants"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "TROIS DEMANDES",
+    "alt": "Lettre du 15 décembre 2026"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "IGN évoque la mission Discharge Time et juge ce changement complexe. Rockstar Games n'a encore publié aucune réponse officielle.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "Modifier Discharge Time et transformer les hôpitaux en zones sûres serait complexe et coûteux."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE UNIQUE",
+    "alt": "Relayé par IGN, non confirmé"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Rockstar devrait-il modifier ces missions ?",
+   "veri": {
+    "cagri": "Rockstar devrait-il modifier ces missions ?",
+    "alt": "Tout est sur Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actualités jeux vidéo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

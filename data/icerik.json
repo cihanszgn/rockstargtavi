@@ -1,5 +1,641 @@
 [
  {
+  "id": "custom-servers-aralik-guncellemesi-2026-12-28",
+  "oyun": "Once Human",
+  "tarih": "2026-12-28",
+  "tur": "guncelleme",
+  "platform": [
+   "Steam"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Steam",
+    "url": "https://store.steampowered.com/news/app/2139460/view/233787838991174579"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Once Human: Custom Servers güncellemesi 30 Aralık PT'de geliyor",
+    "ozet": "Steam'de paylaşılan geliştirici günlüğü, dört şablonlu yeni etkinlik sistemini ve 30 Aralık PT'de gelecek sunucu araçlarını detaylandırdı.",
+    "metin": "Steam üzerinden yayımlanan geliştirici günlüğü, Once Human'ın Custom Servers özelliğine gelecek Aralık güncellemesinin 30 Aralık PT tarihinde canlıya alınacağını duyurdu. Yeni güncelleme, sunucu sahipleri ve içerik üreticileri için etkinlik düzenleme, özel oyun modları oluşturma ve sunucu yönetimi alanlarında kapsamlı araçlar getiriyor. Ayrıca üs tasarımı, liderlik tabloları, ödül kurgusu ve sunucu açılış saatlerini planlama konusunda daha fazla esneklik sunuluyor.\n\nGüncellemenin merkezindeki yeni Event System, sunucu sahiplerinin Event Settings menüsünden etkinlik oluşturmasına, kural belirlemesine ve sıralama ödülleri tanımlamasına imkân tanıyor. İlk aşamada dört oyun modu şablonu sunuluyor: Challenge the Server Host ile sunucu sahibi özelleştirilebilir istatistiklerle diğer Metas oyuncularına karşı boss rolüne girebiliyor; Glory Raid tüm senaryolarda Hive ve bireysel puan yarışını destekliyor; Hyper Brawl ise şimdilik yalnızca RaidZone senaryolarında 10 aşamaya kadar daralan Safe Zone çatışmaları sunuyor. Leaderboard şablonu ise Total Fish Caught ve Emperor Fish Caught gibi yeni tablolar ekliyor.\n\nHer şablon için aynı anda bir etkinlik ve en fazla 3 sonuçlandırma kuralı ayarlanabiliyor; sunucu sahipleri sonuçlandırmayı kapatarak şablonları birleştirebiliyor. Güncelleme sonrasında eski Glory Raid, Hyper Brawl ve liderlik tablosu ayarları devre dışı kalacağından bu etkinliklerin Event Settings altında yeniden kurulması gerekecek. Bir etkinlik planlanan saatte bittiğinde sistem yaklaşık 10 dakika sonra sıralamaları kesinleştirmeye başlıyor ve kazanılan ödüller oyun içi posta kutusuna gönderiliyor.",
+    "etiketler": [
+     "#CustomServers",
+     "#Steam",
+     "#OnceHuman",
+     "#Update"
+    ]
+   },
+   "en": {
+    "baslik": "Once Human: Custom Servers Update Launches December 30 PT",
+    "ozet": "A new Steam dev blog details a rebuilt Event System with four game mode templates, ranking rewards, and management tools arriving December 30 PT.",
+    "metin": "The Once Human December update for Custom Servers is launching on December 30 PT, according to an official dev blog published on Steam. The update introduces a wide set of upgrades for event organization, custom game modes, and server management so hosts and creators can shape their communities more freely. Players, known as Metas, will also gain access to a broader mix of host-created competitions across different servers.\n\nAt the core of the patch is a new Event System accessible under Event Settings, launching with four game mode templates and more planned later. Challenge the Server Host creates an asymmetric PvP match where the host becomes a boss with customizable damage, health, and stamina settings. Glory Raid works across all scenarios and adds individual point rankings alongside Hive leaderboards. Hyper Brawl brings shrinking Safe Zone battles with up to 10 phases, initially limited to RaidZone scenarios, while the Leaderboard template adds categories such as Total Fish Caught and Emperor Fish Caught.\n\nHosts can create one event per template with up to 3 settlement rules, push notifications, pause score tracking, or combine templates by disabling settlements. Because old Glory Raid, Hyper Brawl, and leaderboard settings will no longer apply after the update, hosts must recreate them in Event Settings. Once an event ends on schedule, rankings begin finalizing about 10 minutes later and rewards are delivered by in-game mail.",
+    "etiketler": [
+     "#CustomServers",
+     "#Steam",
+     "#OnceHuman",
+     "#Update"
+    ]
+   },
+   "es": {
+    "baslik": "Once Human actualiza sus Custom Servers el 30 de diciembre PT",
+    "ozet": "El blog de desarrollo en Steam detalla el nuevo sistema de eventos con cuatro plantillas, recompensas de clasificación y gestión de servidores.",
+    "metin": "La actualización de diciembre para los Custom Servers de Once Human se lanzará el 30 de diciembre PT, según anunció el blog oficial de desarrollo publicado en Steam. Esta actualización introduce nuevas herramientas de organización de eventos, modos de juego personalizados y gestión de servidores para que los anfitriones tengan mayor flexibilidad al diseñar fortalezas, configurar tablas de clasificación y programar horarios de apertura.\n\nLa novedad principal es el Event System en Event Settings, que debuta con cuatro plantillas de modo de juego. Challenge the Server Host plantea combates PvP asimétricos donde el anfitrión actúa como jefe con estadísticas ajustables de daño, salud y resistencia. Glory Raid estará disponible en todos los escenarios y suma clasificaciones individuales junto a las de Hive. Hyper Brawl ofrece una Safe Zone que se reduce hasta en 10 fases, por ahora solo en escenarios RaidZone, mientras que Leaderboard incorpora categorías como Total Fish Caught y Emperor Fish Caught.\n\nCada plantilla permite crear un evento con hasta 3 reglas de liquidación, y los anfitriones pueden combinar plantillas desactivando dichas liquidaciones o pausar el registro de puntuaciones. Tras la actualización, los ajustes antiguos de Glory Raid, Hyper Brawl y clasificaciones dejarán de aplicarse y deberán configurarse de nuevo en Event Settings. Al finalizar un evento, las clasificaciones comienzan a cerrarse unos 10 minutos después y las recompensas llegan por correo dentro del juego.",
+    "etiketler": [
+     "#CustomServers",
+     "#Steam",
+     "#OnceHuman",
+     "#Update"
+    ]
+   },
+   "fr": {
+    "baslik": "Once Human : la mise à jour des Custom Servers arrive le 30 décembre PT",
+    "ozet": "Le billet publié sur Steam présente le nouveau système d'événements à quatre modèles, les récompenses de classement et les outils d'hôte.",
+    "metin": "La mise à jour de décembre dédiée aux Custom Servers de Once Human sera déployée le 30 décembre PT, comme l'annonce un billet de développement officiel publié sur Steam. Cette mise à jour apporte de nouveaux outils pour l'organisation d'événements, la création de modes de jeu personnalisés et la gestion des serveurs, offrant aux hôtes davantage de souplesse pour configurer les récompenses et les horaires d'ouverture.\n\nAu cœur du contenu figure le nouvel Event System dans Event Settings, qui démarre avec quatre modèles de jeu. Challenge the Server Host propose un affrontement PvP asymétrique où l'hôte devient le boss avec des statistiques réglables de dégâts, de points de vie et d'endurance. Glory Raid est accessible dans tous les scénarios et ajoute un classement individuel en plus des classements Hive. Hyper Brawl repose sur une Safe Zone qui rétrécit jusqu'à 10 phases, uniquement dans les scénarios RaidZone pour le moment, tandis que Leaderboard ajoute Total Fish Caught et Emperor Fish Caught.\n\nLes hôtes peuvent créer un événement par modèle avec jusqu'à 3 règles de règlement, combiner plusieurs modèles en désactivant le règlement ou mettre en pause le suivi des scores. Les anciens paramètres de Glory Raid, Hyper Brawl et des classements ne s'appliqueront plus après la mise à jour et devront être recréés dans Event Settings. À la fin d'un événement, le classement commence à être finalisé environ 10 minutes plus tard et les récompenses sont envoyées par courrier en jeu.",
+    "etiketler": [
+     "#CustomServers",
+     "#Steam",
+     "#OnceHuman",
+     "#Update"
+    ]
+   },
+   "de": {
+    "baslik": "Once Human: Custom-Servers-Update erscheint am 30. Dezember PT",
+    "ozet": "Ein offizieller Steam-Entwicklerblog stellt das neue Event-System mit vier Modusvorlagen, Rangbelohnungen und erweiterten Server-Tools vor.",
+    "metin": "Das Dezember-Update für die Custom Servers von Once Human erscheint am 30. Dezember PT, wie aus einem offiziellen Entwicklerblog auf Steam hervorgeht. Die Aktualisierung erweitert die Werkzeuge für Event-Organisation, benutzerdefinierte Spielmodi und Serververwaltung, damit Server-Hosts Regeln, Ranglisten, Belohnungen sowie Öffnungszeiten ihrer Server deutlich flexibler planen und verwalten können.\n\nIm Mittelpunkt steht das neue Event System unter Event Settings, das zum Start vier Spielmodus-Vorlagen bietet. Mit Challenge the Server Host tritt der Host in einem asymmetrischen PvP-Match mit anpassbaren Werten für Schaden, Lebenspunkte und Ausdauer als Boss gegen andere Metas an. Glory Raid steht in allen Szenarien bereit und ergänzt Hive-Ranglisten um eine Einzelwertung. Hyper Brawl verkleinert eine Safe Zone in bis zu 10 Phasen und startet zunächst nur in RaidZone-Szenarien, während die Leaderboard-Vorlage neue Kategorien wie Total Fish Caught und Emperor Fish Caught einführt.\n\nPro Vorlage lässt sich ein Event mit bis zu 3 Abrechnungsregeln anlegen, und durch Deaktivieren der Abrechnung können Hosts mehrere Vorlagen kombinieren. Alte Einstellungen für Glory Raid, Hyper Brawl und Ranglisten gelten nach dem Update nicht mehr und müssen in den Event Settings neu eingerichtet werden. Nach dem geplanten Event-Ende beginnt die Finalisierung der Ranglisten etwa 10 Minuten später, und die Belohnungen werden per In-Game-Post zugestellt.",
+    "etiketler": [
+     "#CustomServers",
+     "#Steam",
+     "#OnceHuman",
+     "#Update"
+    ]
+   },
+   "nl": {
+    "baslik": "Once Human: Custom Servers-update verschijnt op 30 december PT",
+    "ozet": "Een nieuwe Steam-devblog onthult het vernieuwde Event System met vier spelmodussjablonen, rangbeloningen en uitgebreide servertools.",
+    "metin": "Op 30 december PT verschijnt de decemberupdate voor de Custom Servers van Once Human, zo blijkt uit een officiële devblog op Steam. De update introduceert uitgebreidere hulpmiddelen voor het organiseren van evenementen, het instellen van aangepaste spelmodi en het beheren van servers, zodat hosts meer flexibiliteit krijgen bij het plannen van openingstijden, klassementen en beloningen.\n\nCentraal staat het nieuwe Event System onder Event Settings, dat direct start met vier sjablonen. Met Challenge the Server Host wordt de serverhost een eindbaas in een asymmetrisch PvP-gevecht met aanpasbare schade-, HP- en uithoudingsinstellingen. Glory Raid is beschikbaar in alle scenario's en voegt een individueel klassement toe naast Hive-ranglijsten. Hyper Brawl laat een Safe Zone in maximaal 10 fasen krimpen en is voorlopig alleen beschikbaar in RaidZone-scenario's, terwijl het Leaderboard-sjabloon nieuwe categorieën zoals Total Fish Caught en Emperor Fish Caught toevoegt.\n\nHosts kunnen één evenement per sjabloon maken met maximaal 3 afwikkelingsregels en sjablonen combineren door de afwikkeling uit te schakelen. Oude instellingen voor Glory Raid, Hyper Brawl en klassementen vervallen na de update en moeten opnieuw worden aangemaakt onder Event Settings. Zodra een evenement volgens planning eindigt, start de definitieve verwerking van de ranglijsten na ongeveer 10 minuten en worden beloningen via de in-game post verstuurd.",
+    "etiketler": [
+     "#CustomServers",
+     "#Steam",
+     "#OnceHuman",
+     "#Update"
+    ]
+   },
+   "zh": {
+    "baslik": "《Once Human》Custom Servers 12月更新将于12月30日PT上线",
+    "ozet": "Steam官方开发者日志公布全新活动系统，含四种模式模板、排名奖励与服务器管理工具，12月30日PT上线。",
+    "metin": "Steam官方开发者日志宣布，《Once Human》面向Custom Servers的12月更新将于12月30日PT正式上线。本次更新旨在为服务器主机与创作者提供更完整的活动组织、自定义游戏模式及服务器管理工具，进一步提升据点设计、排行榜配置、奖励发放以及服务器开放时间安排的灵活度，让广大Metas能够在不同服务器中体验更丰富的社区自创玩法。\n\n更新的核心内容是在Event Settings中推出的全新Event System，上线初期将提供4种游戏模式模板。Challenge the Server Host支持非对称PvP对决，主机可化身首领并自定义伤害、生命值与耐力消耗；Glory Raid适用于所有剧本，在保留Hive排名的同时新增个人积分榜；Hyper Brawl通过最多10个阶段的收缩Safe Zone强化战斗，目前仅限RaidZone剧本；Leaderboard模板则新增Total Fish Caught与Emperor Fish Caught等榜单。\n\n每个模板同时仅可创建1个活动并设置最多3条结算规则，主机也可关闭结算以自由组合不同模板的玩法机制，或随时暂停计分与推送通知。需要注意，本次更新后旧版Glory Raid、Hyper Brawl及排行榜设置将失效，主机需在Event Settings中重新配置。活动按计划结束后，系统约在10分钟后开始结算最终排名，并通过游戏内邮件向获奖玩家发放排名奖励。",
+    "etiketler": [
+     "#CustomServers",
+     "#Steam",
+     "#OnceHuman",
+     "#Update"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "custom-servers-december-30-update-2026-12-28",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/2139460/view/233787838991174579",
+   "teyit_zamani": "2026-12-28T11:10:09.268570+00:00",
+   "oyuncuya_fayda": "Once Human Custom Servers oyuncuları ve sunucu sahipleri, 30 Aralık PT güncellemesiyle dört şablonlu yeni etkinlik sistemi, özel ödüller ve yeni liderlik tablolarına kavuşuyor.",
+   "hype": 4,
+   "eklenme": "2026-12-28T14:24:53.509773+03:00"
+  }
+ },
+ {
+  "id": "er-emotes-bundles-gecici-kaldirildi-2026-12-28",
+  "oyun": "Eternal Return",
+  "tarih": "2026-12-28",
+  "tur": "haber",
+  "platform": [
+   "Steam"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Steam",
+    "url": "https://store.steampowered.com/news/app/1049590/view/448834719639931907"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Eternal Return: Animasyonlu emote paketleri geçici olarak kaldırıldı",
+    "ozet": "Fiyatlandırma hatası nedeniyle animasyonlu emote paketleri mağazadan geçici olarak çekildi ve etkilenen oyunculara iade yapılacağı açıklandı.",
+    "metin": "Eternal Return için Steam üzerinden 28 Aralık 2026 tarihinde saat 07:41 UTC'de yayımlanan resmî duyuruda, animasyonlu emote paketlerinin mağazadan geçici olarak kaldırıldığı açıklandı. Geliştirici ekip, paketlerde yer alan bazı eşyalara hâlihazırda sahip olan oyuncular için fiyatların doğru uygulanmadığını doğruladı. Bu tespitin ardından sorunun giderilmesi sürecinde söz konusu paketlerin satışının durdurulmasına karar verildi.\n\nYapılan açıklamaya göre fiyatlandırma hatası, oyuncuların bir paketteki eşyalardan bazılarına önceden sahip olduğu durumlarda ortaya çıkıyor. Ekip düzeltme üzerinde çalışırken mağazada geçici olarak erişime kapatılan paketler şu şekilde sıralandı: (Animated) ER Emotes Bundle, (Animated) Distorted Emotes Bundle, (Animated) Chibi Emotes Bundle ve (Animated) Today on Lumia Emotes Bundle. Duyuruda paketlerin mağazaya yeniden ne zaman döneceğine dair belirli bir tarih paylaşılmadı.\n\nSorundan etkilenen oyuncular için ilgili iadelerin yapılacağı resmen bildirildi. Yaşanan aksaklık nedeniyle oyunculardan özür dileyen ve sabırları için teşekkür eden ekip, düzeltme süreci ile paketlerin durumuna ilişkin yeni bilgilerin gelecek duyurular aracılığıyla paylaşılacağını belirtti. Söz konusu paketler, düzeltme üzerinde çalışılırken mağazada geçici olarak bulunmuyor.",
+    "etiketler": [
+     "#EternalReturn",
+     "#Steam",
+     "#Emotes",
+     "#StoreUpdate"
+    ]
+   },
+   "en": {
+    "baslik": "Eternal Return: Animated Emotes Bundles Temporarily Removed",
+    "ozet": "Animated emote bundles were pulled from the Store over a pricing error affecting partial owners, with refunds confirmed for impacted players.",
+    "metin": "An official Eternal Return announcement published on Steam on December 28, 2026, at 07:41 UTC confirmed that animated emote bundles have been temporarily removed from the Store. The development team stated that prices for the (Animated) ER Emotes Bundles were not being applied correctly when players already owned some of the included items. As a result, the bundles were taken down while a fix is being prepared.\n\nAccording to the Steam notice, the temporary removal applies to the following specific listings while the pricing issue is being resolved: (Animated) ER Emotes Bundle, (Animated) Distorted Emotes Bundle, (Animated) Chibi Emotes Bundle, and (Animated) Today on Lumia Emotes Bundle. The problem specifically affects purchases where players already own part of a bundle's contents. No specific date or timeline was provided for when these bundles will be back in the Store.\n\nFor players affected by the incorrect pricing, the team confirmed that corresponding refunds will be issued. The notice apologized for the inconvenience caused and thanked players for their patience while work on the fix continues. Further updates regarding the resolution and the availability of the bundles will be shared through future official announcements.",
+    "etiketler": [
+     "#EternalReturn",
+     "#Steam",
+     "#Emotes",
+     "#StoreUpdate"
+    ]
+   },
+   "es": {
+    "baslik": "Eternal Return retira temporalmente paquetes de emotes animados",
+    "ozet": "Un error de precio para quienes ya poseen objetos incluidos llevó a retirar paquetes de emotes de la tienda, con reembolsos confirmados para afectados.",
+    "metin": "Un anuncio oficial de Eternal Return publicado en Steam el 28 de diciembre de 2026 a las 07:41 UTC confirmó la retirada temporal de paquetes de emotes animados de la tienda. El equipo confirmó que los precios de los (Animated) ER Emotes Bundles no se aplicaban correctamente cuando los jugadores ya poseían algunos de los objetos incluidos. Por este motivo, los paquetes dejaron de estar disponibles mientras se trabaja en una solución.\n\nSegún el comunicado publicado en Steam, los artículos retirados temporalmente de la tienda son: (Animated) ER Emotes Bundle, (Animated) Distorted Emotes Bundle, (Animated) Chibi Emotes Bundle y (Animated) Today on Lumia Emotes Bundle. El fallo de cálculo afectaba concretamente a quienes ya tenían en su cuenta parte del contenido de estos paquetes. El anuncio no especifica una fecha concreta para el regreso de los lotes a la tienda.\n\nEl equipo aseguró que se emitirán los reembolsos correspondientes a los jugadores afectados por este error de precio. Además, pidió disculpas por las molestias ocasionadas y agradeció la paciencia de la comunidad mientras avanza la corrección. Las próximas novedades sobre el arreglo y la disponibilidad de los paquetes se comunicarán mediante futuros anuncios oficiales.",
+    "etiketler": [
+     "#EternalReturn",
+     "#Steam",
+     "#Emotes",
+     "#StoreUpdate"
+    ]
+   },
+   "fr": {
+    "baslik": "Eternal Return : Des packs d'emotes animés retirés temporairement",
+    "ozet": "Une erreur de prix pour les joueurs possédant déjà certains objets a entraîné le retrait de packs de la boutique, avec remboursements prévus.",
+    "metin": "Une annonce officielle d'Eternal Return publiée sur Steam le 28 décembre 2026 à 07:41 UTC a confirmé le retrait temporaire de packs d'emotes animés de la boutique. L'équipe a constaté que les prix des (Animated) ER Emotes Bundles ne s'appliquaient pas correctement lorsque les joueurs possédaient déjà certains des objets inclus. En conséquence, ces packs ont été rendus indisponibles le temps de préparer un correctif.\n\nD'après le communiqué diffusé sur Steam, les articles temporairement retirés de la boutique sont les suivants : (Animated) ER Emotes Bundle, (Animated) Distorted Emotes Bundle, (Animated) Chibi Emotes Bundle et (Animated) Today on Lumia Emotes Bundle. Le problème de tarification concernait précisément les achats effectués par des joueurs disposant déjà d'une partie du contenu inclus. Aucune date précise n'a été communiquée quant au retour de ces packs.\n\nL'équipe a confirmé que les remboursements correspondants seront versés aux joueurs concernés par cette anomalie de prix. Elle s'est excusée pour la gêne occasionnée et a remercié la communauté pour sa patience durant la correction du problème. De nouvelles informations sur l'avancement du correctif et le retour des packs seront publiées dans de prochaines annonces officielles.",
+    "etiketler": [
+     "#EternalReturn",
+     "#Steam",
+     "#Emotes",
+     "#StoreUpdate"
+    ]
+   },
+   "de": {
+    "baslik": "Eternal Return: Animierte Emote-Pakete vorübergehend entfernt",
+    "ozet": "Wegen eines Preisfehlers für Teilbesitzer wurden Emote-Pakete aus dem Store genommen, betroffene Spieler erhalten Rückerstattungen.",
+    "metin": "In einer offiziellen Ankündigung zu Eternal Return auf Steam vom 28. Dezember 2026 um 07:41 UTC wurde die vorübergehende Entfernung von animierten Emote-Paketen aus dem Store bestätigt. Das Team stellte fest, dass die Preise der (Animated) ER Emotes Bundles nicht korrekt angewendet wurden, wenn Spieler bereits einzelne enthaltene Gegenstände besaßen. Daher wurden die Pakete während der Arbeit an einer Lösung vorläufig entfernt.\n\nLaut der Steam-Mitteilung sind folgende Angebote vorübergehend nicht verfügbar: (Animated) ER Emotes Bundle, (Animated) Distorted Emotes Bundle, (Animated) Chibi Emotes Bundle und (Animated) Today on Lumia Emotes Bundle. Der Preisfehler trat gezielt dann auf, wenn Käufer bereits einen Teil der jeweiligen Paketgegenstände im Besitz hatten. Ein konkretes Datum für die Rückkehr der Pakete in den Store wurde in der Mitteilung nicht genannt.\n\nBetroffene Spieler erhalten laut Ankündigung die entsprechenden Rückerstattungen für die fehlerhafte Preisberechnung. Das Team entschuldigte sich für die entstandenen Unannehmlichkeiten und bedankte sich für die Geduld der Community während der Fehlerbehebung. Weitere Informationen zum Fortschritt des Fixes und zur erneuten Verfügbarkeit der Pakete sollen über künftige offizielle Ankündigungen folgen.",
+    "etiketler": [
+     "#EternalReturn",
+     "#Steam",
+     "#Emotes",
+     "#StoreUpdate"
+    ]
+   },
+   "nl": {
+    "baslik": "Eternal Return verwijdert tijdelijk geanimeerde emote-bundels",
+    "ozet": "Door een prijsfout voor spelers die een deel van de inhoud al bezaten, zijn emote-bundels uit de winkel gehaald; getroffen spelers krijgen een terugbetaling.",
+    "metin": "In een officiële aankondiging voor Eternal Return op Steam op 28 december 2026 om 07:41 UTC is bevestigd dat geanimeerde emote-bundels tijdelijk uit de winkel zijn verwijderd. Het team bevestigde dat de prijzen van de (Animated) ER Emotes Bundles niet correct werden toegepast wanneer spelers al enkele van de inbegrepen voorwerpen bezaten. Daarom zijn de bundels offline gehaald terwijl aan een oplossing wordt gewerkt.\n\nVolgens het bericht op Steam gaat het om de volgende pakketten die tijdelijk niet beschikbaar zijn: (Animated) ER Emotes Bundle, (Animated) Distorted Emotes Bundle, (Animated) Chibi Emotes Bundle en (Animated) Today on Lumia Emotes Bundle. De prijsfout deed zich specifiek voor bij spelers die een deel van de inhoud van een bundel al in bezit hadden. In de aankondiging wordt geen datum genoemd waarop de bundels terugkeren.\n\nHet team heeft bevestigd dat de bijbehorende terugbetalingen zullen worden uitgekeerd aan spelers die door deze prijsfout zijn getroffen. Daarnaast bood het team excuses aan voor het ongemak en bedankte het spelers voor hun geduld tijdens het oplossen van het probleem. Verdere updates over de voortgang en de terugkeer van de bundels worden via toekomstige officiële aankondigingen gedeeld.",
+    "etiketler": [
+     "#EternalReturn",
+     "#Steam",
+     "#Emotes",
+     "#StoreUpdate"
+    ]
+   },
+   "zh": {
+    "baslik": "Eternal Return 临时下架动态表情礼包",
+    "ozet": "因部分已拥有物品的玩家未能获得正确定价，多款动态表情礼包已从商店暂时下架，受影响玩家将获退款。",
+    "metin": "2026年12月28日07:41 UTC，Eternal Return通过Steam发布官方公告，确认已将多款动态表情礼包暂时从商店下架。官方团队表示，经核实发现，当玩家已经拥有礼包内包含的部分物品时，(Animated) ER Emotes Bundles的售价未能正确计算与应用。因此，官方在修复问题期间暂时下架了相关礼包。\n\n根据Steam官方公告说明，此次在修复完成前暂时无法购买的礼包具体包括：(Animated) ER Emotes Bundle、(Animated) Distorted Emotes Bundle、(Animated) Chibi Emotes Bundle以及(Animated) Today on Lumia Emotes Bundle。此次价格计算错误主要出现在玩家账号中已持有礼包内部分道具的情况下，官方目前正在推进修复工作，但尚未在公告中公布相关礼包重新上架的具体日期。\n\n针对此前因定价错误而受到影响的玩家，官方已明确表示将会发放相应的退款。同时，团队也就此次商店异常带来的不便向所有玩家致歉，并感谢大家在修复期间的耐心等待。关于问题修复进展以及上述动态表情礼包何时恢复上架的后续消息，官方将通过今后的公告另行通知，有购买计划的玩家需留意后续官方更新。",
+    "etiketler": [
+     "#EternalReturn",
+     "#Steam",
+     "#Emotes",
+     "#StoreUpdate"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "er-animated-emotes-bundles-removed-2026-12-28",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/1049590/view/448834719639931907",
+   "teyit_zamani": "2026-12-28T11:10:09.268570+00:00",
+   "oyuncuya_fayda": "Paketlerdeki bazı eşyalara sahipken fiyat hatasından etkilenen oyuncular iade alacak ve paketlerin mağazada neden geçici olarak bulunmadığını öğrenecek.",
+   "hype": 3,
+   "eklenme": "2026-12-28T14:24:53.509773+03:00"
+  }
+ },
+ {
+  "id": "kingdom-hearts-4-2027-gelistirme-ve-cikis-iddiasi-2026-12-28",
+  "oyun": "Kingdom Hearts 4",
+  "tarih": "2026-12-28",
+  "tur": "haber",
+  "platform": [
+   "PS5",
+   "Xbox Series X/S",
+   "Switch 2",
+   "PC"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Eurogamer",
+    "url": "https://www.eurogamer.net/kingdom-hearts-4-2027-gold-master-yasue"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "İddia: Kingdom Hearts 4 2027'de tamamlanıp çıkabilir",
+    "ozet": "Eurogamer, ortak yönetmen Tai Yasue'nin Famitsu'da oyunun 2027'de tamamlanıp yayımlanacağını söylediğini aktardı; yeni resmî teyit yok.",
+    "metin": "Eurogamer'ın 28 Aralık 2026 tarihli haberine göre Kingdom Hearts 4 ortak yönetmeni Tai Yasue, oyunun geliştirme sürecinin 2027 yılında tamamlanacağını ve oyunun piyasaya sürüleceğini söyledi. Ancak Eurogamer'ın aktardığı bu yeni açıklamalar henüz bağımsız kaynaklarca doğrulanmış değil ve konu hakkında Square Enix tarafından yayımlanmış yeni bir resmî teyit bulunmuyor.\n\nEurogamer'ın Gematsu çevirisine dayandırdığı aktarıma göre Yasue, 182 Japon oyun geliştiricisinin yeni yıl planlarını paylaştığı Famitsu yıl sonu dosyasında 2027'nin Kingdom Hearts 4'ün geliştirilmesinin tamamlanıp yayımlanacağı yıl olacağını ifade etti. Tüm geliştirme ekibinin oyunu bitirmek ve herkese iyi bir deneyim sunmak için elinden geleni yapacağını belirten Yasue, yapımın serinin en büyük oyunlarından biri olacağını ve oynanışın bulunulan dünyaya göre değişeceğini de dile getirdi. Haberde, Square Enix'in ağustos ayındaki D23 etkinliğinde Pixar'ın Coco dünyasıyla birlikte 2027 sonu çıkış aralığını paylaştığı, oyunun PS5, Xbox Series X/S, Switch 2 ve PC için planlandığı ve Naoki Hamaguchi'nin ekibi Creative Studio 1'in de oyunun arkasındaki stüdyo olduğu hatırlatıldı.\n\nBu aktarım doğrulanmamış bir tek kaynaklı haber olarak değerlendirilse de Kingdom Hearts 4 bekleyen oyuncular için 2027 takviminin korunduğuna işaret ediyor. Oynanışın ziyaret edilen dünyalara göre değişmesi beklentisi ve oyunun dört platformda planlanması, oyuncuların takip edeceği temel ayrıntılar arasında yer alıyor.",
+    "etiketler": [
+     "#KingdomHearts4",
+     "#SquareEnix",
+     "#PS5",
+     "#Switch2",
+     "#PC"
+    ]
+   },
+   "en": {
+    "baslik": "Claim: Kingdom Hearts 4 could finish and launch in 2027",
+    "ozet": "Eurogamer reports co-director Tai Yasue told Famitsu development could wrap up in 2027, though the new remarks lack official confirmation.",
+    "metin": "According to a December 28, 2026 report by Eurogamer, Kingdom Hearts 4 co-director Tai Yasue reportedly said that 2027 will be the year the game finishes development and launches. This claim has not been independently verified, and there is no new official confirmation from Square Enix regarding these latest remarks.\n\nAs reported by Eurogamer via a translation by Gematsu, Yasue shared the update in Famitsu's annual year-end feature featuring 182 Japanese game creators discussing their plans for the coming year. Yasue reportedly stated that the entire development team will give it their all to finish Kingdom Hearts 4 and deliver a great experience, while also teasing that it will be one of the biggest games in the series with gameplay changing depending on which world players inhabit. Eurogamer also notes that Square Enix previously outlined a late 2027 release window at Disney's D23 event in August alongside a world based on Pixar's Coco, with the game coming to PS5, Xbox Series X/S, Switch 2, and PC, and Creative Studio 1 under Naoki Hamaguchi also involved.\n\nWhile these new comments remain unconfirmed outside Eurogamer's report, they give Kingdom Hearts 4 players a closer look at how the team views its 2027 target. The mention of world-dependent gameplay and broad release across PS5, Xbox Series X/S, Switch 2, and PC highlights what fans will be watching for once official updates arrive.",
+    "etiketler": [
+     "#KingdomHearts4",
+     "#SquareEnix",
+     "#PS5",
+     "#Switch2",
+     "#PC"
+    ]
+   },
+   "fr": {
+    "baslik": "Rumeur : Kingdom Hearts 4 pourrait sortir en 2027",
+    "ozet": "Selon Eurogamer, le codirecteur Tai Yasue aurait évoqué dans Famitsu la fin du développement en 2027, sans confirmation officielle.",
+    "metin": "Selon un article d'Eurogamer publié le 28 décembre 2026, Tai Yasue, codirecteur de Kingdom Hearts 4, aurait indiqué que 2027 serait l'année où le développement du jeu s'achèverait pour une sortie. Cette information reste toutefois non vérifiée de manière indépendante et ne fait l'objet d'aucune nouvelle confirmation officielle de la part de Square Enix.\n\nD'après Eurogamer, qui s'appuie sur une traduction de Gematsu, Tai Yasue s'est exprimé dans le dossier annuel de fin d'année de Famitsu réunissant 182 créateurs japonais. Il aurait affirmé que toute l'équipe de développement donnera le maximum pour terminer Kingdom Hearts 4 et offrir une grande expérience, tout en laissant entendre que le titre serait l'un des plus vastes de la série, avec un gameplay qui évolue selon le monde exploré. Eurogamer rappelle également que Square Enix avait évoqué fin 2027 lors du salon D23 en août, avec un monde inspiré de Coco de Pixar, une sortie prévue sur PS5, Xbox Series X/S, Switch 2 et PC, et l'implication de Creative Studio 1 dirigé par Naoki Hamaguchi.\n\nMême si ces déclarations restent au stade de la rumeur non confirmée en dehors du relais d'Eurogamer, elles éclairent les joueurs qui attendent Kingdom Hearts 4 sur l'objectif de 2027. La perspective d'un gameplay adapté à chaque monde sur PS5, Xbox Series X/S, Switch 2 et PC constitue un point d'attention majeur en attendant une prise de parole officielle.",
+    "etiketler": [
+     "#KingdomHearts4",
+     "#SquareEnix",
+     "#PS5",
+     "#Switch2",
+     "#PC"
+    ]
+   },
+   "es": {
+    "baslik": "Rumor: Kingdom Hearts 4 podría terminarse y salir en 2027",
+    "ozet": "Según Eurogamer, el codirector Tai Yasue comentó en Famitsu que el desarrollo concluiría en 2027, aunque no hay confirmación oficial.",
+    "metin": "Según un artículo de Eurogamer publicado el 28 de diciembre de 2026, el codirector de Kingdom Hearts 4, Tai Yasue, habría señalado que 2027 será el año en que el juego complete su desarrollo y llegue al mercado. No obstante, esta afirmación no ha sido verificada de forma independiente y carece de una nueva confirmación oficial por parte de Square Enix.\n\nDe acuerdo con Eurogamer, citando una traducción de Gematsu, Yasue participó en el especial anual de fin de año de Famitsu, que reúne a 182 creadores japoneses. Allí habría declarado que todo el equipo dará lo máximo para terminar Kingdom Hearts 4 y ofrecer una gran experiencia, además de adelantar que sería uno de los títulos más grandes de la saga y que la jugabilidad cambiaría según el mundo en el que se encuentre el jugador. Eurogamer también recuerda que Square Enix ya había fijado una ventana de finales de 2027 en el evento D23 de agosto junto a un mundo basado en Coco de Pixar, con lanzamiento previsto para PS5, Xbox Series X/S, Switch 2 y PC, y con Creative Studio 1, el equipo de Naoki Hamaguchi, vinculado al proyecto.\n\nAunque estas declaraciones siguen sin confirmación oficial más allá del reporte de Eurogamer, ofrecen a los jugadores de Kingdom Hearts 4 una señal sobre el calendario de 2027. La idea de una jugabilidad variable según cada mundo y su llegada a PS5, Xbox Series X/S, Switch 2 y PC serán claves a seguir.",
+    "etiketler": [
+     "#KingdomHearts4",
+     "#SquareEnix",
+     "#PS5",
+     "#Switch2",
+     "#PC"
+    ]
+   },
+   "de": {
+    "baslik": "Gerücht: Kingdom Hearts 4 könnte 2027 fertig werden",
+    "ozet": "Laut Eurogamer soll Co-Director Tai Yasue in der Famitsu den Entwicklungsabschluss für 2027 genannt haben; eine offizielle Bestätigung fehlt.",
+    "metin": "Laut einem Bericht von Eurogamer vom 28. Dezember 2026 soll Kingdom Hearts 4 Co-Director Tai Yasue erklärt haben, dass die Entwicklung des Spiels im Jahr 2027 abgeschlossen und der Titel veröffentlicht wird. Diese Aussagen sind jedoch bislang nicht unabhängig überprüft worden und es gibt keine neue offizielle Bestätigung von Square Enix.\n\nWie Eurogamer unter Berufung auf eine Übersetzung von Gematsu berichtet, äußerte sich Yasue im jährlichen Jahresend-Special der Famitsu, an dem 182 japanische Spieleentwickler teilnahmen. Demnach wolle das gesamte Entwicklerteam alles geben, um Kingdom Hearts 4 fertigzustellen und ein großartiges Erlebnis zu bieten. Zudem deutete Yasue laut Bericht an, dass es sich um eines der größten Spiele der Reihe handeln soll und sich das Gameplay je nach besuchter Welt verändert. Eurogamer verweist außerdem darauf, dass Square Enix bereits im August auf der D23 ein Zeitfenster für Ende 2027 sowie eine Welt rund um Pixars Coco genannt habe, während das Spiel für PS5, Xbox Series X/S, Switch 2 und PC geplant sei und Naoki Hamaguchis Team Creative Studio 1 beteiligt ist.\n\nAuch wenn die neuen Aussagen außerhalb des Eurogamer-Berichts unbestätigt bleiben, liefern sie wartenden Spielern einen wichtigen Hinweis auf das Zieljahr 2027. Besonders das weltabhängige Gameplay und die breite Plattformauswahl aus PS5, Xbox Series X/S, Switch 2 und PC dürften für Fans im Mittelpunkt stehen.",
+    "etiketler": [
+     "#KingdomHearts4",
+     "#SquareEnix",
+     "#PS5",
+     "#Switch2",
+     "#PC"
+    ]
+   },
+   "nl": {
+    "baslik": "Gerucht: Kingdom Hearts 4 zou in 2027 kunnen verschijnen",
+    "ozet": "Volgens Eurogamer zei co-regisseur Tai Yasue in Famitsu dat de ontwikkeling in 2027 wordt afgerond, maar officiële bevestiging ontbreekt.",
+    "metin": "Volgens een bericht van Eurogamer van 28 december 2026 zou Kingdom Hearts 4 co-regisseur Tai Yasue hebben gezegd dat 2027 het jaar wordt waarin de ontwikkeling wordt afgerond en het spel uitkomt. Deze uitspraak is echter nog niet onafhankelijk geverifieerd en er is geen nieuwe officiële bevestiging van Square Enix over dit bericht.\n\nEurogamer schrijft, op basis van een vertaling door Gematsu, dat Yasue dit deelde in de jaarlijkse eindejaarsspecial van Famitsu met 182 Japanse gamemakers. Hij zou hebben gezegd dat het hele ontwikkelteam alles op alles zet om Kingdom Hearts 4 af te maken en een geweldige ervaring te bieden. Daarnaast hintte Yasue volgens het verslag op een van de grootste delen in de reeks, waarbij de gameplay verandert afhankelijk van de wereld waarin je je bevindt. Eurogamer herinnert er ook aan dat Square Enix in augustus tijdens D23 al een periode van eind 2027 en een wereld gebaseerd op Pixars Coco noemde, met geplande versies voor PS5, Xbox Series X/S, Switch 2 en PC en betrokkenheid van Creative Studio 1 onder Naoki Hamaguchi.\n\nHoewel deze nieuwe opmerkingen buiten het artikel van Eurogamer onbevestigd blijven, geven ze spelers die wachten op Kingdom Hearts 4 extra zicht op het streefjaar 2027. De beloofde variatie in gameplay per wereld en de verschijning op PS5, Xbox Series X/S, Switch 2 en PC blijven belangrijke punten om te volgen.",
+    "etiketler": [
+     "#KingdomHearts4",
+     "#SquareEnix",
+     "#PS5",
+     "#Switch2",
+     "#PC"
+    ]
+   },
+   "zh": {
+    "baslik": "传闻：Kingdom Hearts 4或于2027年完成开发并推出",
+    "ozet": "据Eurogamer报道，联合导演Tai Yasue在Famitsu年终企划中称2027年将完成开发并发售，但目前尚未获官方证实。",
+    "metin": "据Eurogamer于2026年12月28日发布的报道，Kingdom Hearts 4联合导演Tai Yasue被传表示2027年将是这款游戏最终完成开发并推出的一年。不过，需要明确指出的是，上述说法目前仅来自单篇媒体报道，尚未经过其他独立渠道核实，Square Enix方面也未针对这番最新表态发布新的官方确认。\n\n报道援引Gematsu对Famitsu年度年终企划的翻译称，该企划汇总了182位日本游戏创作者对新一年的计划。Tai Yasue在其中表示，整个开发团队将全力以赴完成Kingdom Hearts 4的开发，力求为所有玩家带来出色体验，并透露本作有望成为系列规模最大的作品之一，玩法会随着玩家所处世界而发生变化。Eurogamer同时提到，Square Enix此前已在8月的D23活动上提及2027年末的发售窗口及基于皮克斯《Coco》的新世界，游戏计划登陆PS5、Xbox Series X/S、Switch 2与PC平台，Naoki Hamaguchi的团队Creative Studio 1也参与其中。\n\n尽管这番表态目前仍属于未经官方证实的传闻，但对长期关注Kingdom Hearts 4的玩家而言，这一消息进一步凸显了2027年这一时间节点的重要性。玩法随世界变化的设计方向以及覆盖PS5、Xbox Series X/S、Switch 2和PC的多平台规划，也将成为玩家等待官方后续公告时重点关注的内容。",
+    "etiketler": [
+     "#KingdomHearts4",
+     "#SquareEnix",
+     "#PS5",
+     "#Switch2",
+     "#PC"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "kingdom-hearts-4-2027-tai-yasue-famitsu-2026-12-28",
+   "teyit_turu": "tek_kaynak",
+   "resmi_url": "",
+   "dogrulanmamis": true,
+   "tek_kaynak": {
+    "ad": "Eurogamer",
+    "url": "https://www.eurogamer.net/kingdom-hearts-4-2027-gold-master-yasue",
+    "iddia": "Kingdom Hearts 4 ortak yönetmeni Tai Yasue'nin oyunun geliştirme sürecinin 2027'de tamamlanıp piyasaya sürüleceğini söylediği aktarılıyor.",
+    "aktaran": "Tai Yasue (Famitsu, Gematsu çevirisi)"
+   },
+   "teyit_zamani": "2026-12-28T11:21:32.417518+00:00",
+   "oyuncuya_fayda": "Kingdom Hearts 4 bekleyen oyuncular için 2027 hedefi, oynanışın dünyalara göre değişeceği bilgisi ve PS5, Xbox Series X/S, Switch 2 ile PC platformlarını özetler.",
+   "hype": 6,
+   "eklenme": "2026-12-28T14:24:53.509773+03:00"
+  }
+ },
+ {
+  "id": "wizardry-variants-daphne-2-6-5-guncelleme-2026-12-28",
+  "oyun": "Wizardry Variants Daphne",
+  "tarih": "2026-12-28",
+  "tur": "guncelleme",
+  "platform": [
+   "Steam"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Steam",
+    "url": "https://store.steampowered.com/news/app/2379740/view/234913738898017275"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Wizardry Variants Daphne 2.6.5 çıktı: Güncelleme zorunlu",
+    "ozet": "28 Aralık saat 14:00 (JST) itibarıyla oynamak için gereken sürüm, ilerlemeyi durdurabilen savaş hatasını da düzeltiyor.",
+    "metin": "Wizardry Variants Daphne için 2.6.5 güncellemesi 28 Aralık'ta yayımlandı. Duyuruya göre aynı gün Japonya saatiyle (JST) 14:00 itibarıyla oyuna devam edebilmek için bu sürüme geçmek gerekiyor. Steam'de paylaşılan yama notları, savaş sırasında ilerlemeyi engelleyen bir sorunun yanı sıra yeteneklerin işleyişi, ekrandaki etki metinleri ve hesap bağlantısıyla ilgili düzeltmeleri açıklıyor.\n\nDüzeltilen sorunlar arasında ボルダオン savaşında keşiş sınıfının bazı yetenekleri kullanıldığında ilerlemenin durabilmesi bulunuyor. 「鷹の目」 yeteneği kapının ötesine etki ettiğinde kapı arkasında savaş veya tuzak etkisi oluşabilmesi de giderilen hatalardan biri. Savaşta 「逆転の右手」 ile diriltme başarısız olduğunda, ölüme yol açan saldırının etki metninin geç görünmesi düzeltildi. Google Play ゲーム bağlantısını kaldırmayı engelleyebilen hata mesajı ve diğer küçük sorunlar da güncelleme kapsamında ele alındı.\n\nİlerleme engeline takılan oyuncular için başlık ekranındaki seçenekler bölümünden 「強制復旧」 işleminin denenmesi öneriliyor. Mağazada güncelleme düğmesi görünmüyorsa cihazı veya mağaza uygulamasını yeniden başlatıp bir süre sonra tekrar denemek gerekiyor. Oyuncuların belirtilen saatten sonra oyuna girebilmesi için sürümünü güncellemesi gerekiyor.",
+    "etiketler": [
+     "#WizardryVariantsDaphne",
+     "#Steam",
+     "#BugFixes"
+    ]
+   },
+   "en": {
+    "baslik": "Wizardry Variants Daphne 2.6.5 released; update required to play",
+    "ozet": "The required update fixes a battle progression blocker, with version 2.6.5 needed to keep playing from December 28 at 14:00 JST.",
+    "metin": "Wizardry Variants Daphne released its version 2.6.5 update on December 28. Players must install this version to continue playing from 14:00 JST that day. The announcement on Steam details fixes affecting battle progression, skill interactions, the timing of combat messages and the ability to remove an existing account connection.\n\nOne fix addresses battles against ボルダオン, where using certain monk skills could prevent further progress. Another concerns 「鷹の目」: when the skill activated beyond a door, battles or trap effects could occur through that door. The update also corrects delayed display of the fatal attack's effect text after an unsuccessful revival using 「逆転の右手」. An error that could prevent unlinking Google Play ゲーム through the data-linking options has also been addressed, alongside other minor bugs.\n\nPlayers who encounter the progression problem are advised to try 「強制復旧」 from the title screen's options. If the store does not display an update button, the announcement recommends restarting the device or store application and trying again after waiting. Installing the required version is necessary to resume play after the stated cutoff.",
+    "etiketler": [
+     "#WizardryVariantsDaphne",
+     "#Steam",
+     "#BugFixes"
+    ]
+   },
+   "es": {
+    "baslik": "Wizardry Variants Daphne lanza la versión obligatoria 2.6.5",
+    "ozet": "La actualización corrige un bloqueo en combate y es necesaria para seguir jugando desde el 28 de diciembre a las 14:00 (JST).",
+    "metin": "Wizardry Variants Daphne publicó la actualización 2.6.5 el 28 de diciembre. Desde las 14:00 (hora de Japón, JST) de ese mismo día, es necesario instalar esta versión para seguir jugando. El anuncio difundido en Steam detalla correcciones relacionadas con el avance durante los combates, el funcionamiento de habilidades, los mensajes de efectos y la vinculación de cuentas.\n\nEntre los errores corregidos figura un bloqueo que podía impedir continuar al utilizar determinadas habilidades de monje contra ボルダオン. También se ha solucionado que 「鷹の目」 provocara combates o efectos de trampas a través de una puerta al activarse al otro lado. Otro ajuste corrige la aparición tardía del texto de la acción mortal cuando fallaba una resurrección mediante 「逆転の右手」. Además, se ha corregido un error que podía impedir desvincular Google Play ゲーム desde las opciones de vinculación de datos, junto con otros fallos menores.\n\nPara quienes sufran el bloqueo de progreso, el anuncio recomienda probar 「強制復旧」 desde las opciones de la pantalla inicial. Si la tienda no muestra el botón de actualización, aconseja reiniciar el dispositivo o la aplicación de la tienda, esperar y volver a intentarlo.",
+    "etiketler": [
+     "#WizardryVariantsDaphne",
+     "#Steam",
+     "#BugFixes"
+    ]
+   },
+   "fr": {
+    "baslik": "Wizardry Variants Daphne : la mise à jour 2.6.5 devient obligatoire",
+    "ozet": "Le correctif élimine un blocage en combat et doit être installé pour continuer à jouer dès le 28 décembre à 14:00 (JST).",
+    "metin": "Wizardry Variants Daphne a publié sa mise à jour 2.6.5 le 28 décembre. Cette version est nécessaire pour continuer à jouer à partir de 14:00, heure du Japon (JST), le même jour. L'annonce diffusée sur Steam présente des corrections concernant la progression en combat, certaines compétences, l'affichage des effets et la suppression d'une liaison de compte.\n\nLe correctif traite notamment un blocage pouvant survenir lorsque certaines compétences de moine sont utilisées contre ボルダオン. Il corrige également le déclenchement de combats ou d'effets de pièges à travers une porte lorsque 「鷹の目」 s'active de l'autre côté. Un autre problème retardait l'affichage du texte de l'attaque mortelle après l'échec d'une résurrection avec 「逆転の右手」. Une erreur pouvant empêcher de dissocier Google Play ゲーム depuis les options de liaison des données a aussi été corrigée, avec d'autres anomalies mineures.\n\nLes joueurs touchés par le blocage de progression sont invités à essayer 「強制復旧」 dans les options de l'écran titre. Si le bouton de mise à jour n'apparaît pas, l'annonce conseille de redémarrer l'appareil ou l'application de la boutique, puis de réessayer après un délai.",
+    "etiketler": [
+     "#WizardryVariantsDaphne",
+     "#Steam",
+     "#BugFixes"
+    ]
+   },
+   "de": {
+    "baslik": "Wizardry Variants Daphne: Update 2.6.5 ist zum Spielen erforderlich",
+    "ozet": "Der Patch behebt einen Fortschrittsblocker im Kampf und ist seit dem 28. Dezember um 14:00 Uhr (JST) zum Weiterspielen nötig.",
+    "metin": "Wizardry Variants Daphne hat am 28. Dezember das Update 2.6.5 veröffentlicht. Seit 14:00 Uhr japanischer Zeit (JST) desselben Tages ist diese Version erforderlich, um weiterzuspielen. Die auf Steam veröffentlichte Mitteilung beschreibt Korrekturen für blockierten Kampffortschritt, das Verhalten bestimmter Fähigkeiten, die Anzeige von Angriffseffekten und Probleme beim Aufheben einer bestehenden Kontoverknüpfung innerhalb der entsprechenden Optionen.\n\nEin behobener Fehler konnte den Fortschritt im Kampf gegen ボルダオン stoppen, wenn bestimmte Mönchsfähigkeiten eingesetzt wurden. Außerdem konnten Kämpfe oder Falleneffekte durch eine Tür ausgelöst werden, wenn 「鷹の目」 auf der anderen Seite wirkte. Nach einer fehlgeschlagenen Wiederbelebung mit 「逆転の右手」 erschien mitunter der Effekttext des tödlichen Angriffs verspätet; auch dies wurde korrigiert. Hinzu kommt eine Fehlerbehebung für das Aufheben der Verknüpfung mit Google Play ゲーム über die Datenverknüpfungsoptionen. Weitere kleinere Fehler wurden ebenfalls behoben.\n\nBei dem Fortschrittsproblem empfiehlt die Mitteilung, 「強制復旧」 in den Optionen des Titelbildschirms auszuprobieren. Falls die Schaltfläche zum Aktualisieren im Store fehlt, sollen Spieler das Gerät oder die Store-Anwendung neu starten, etwas warten und es erneut versuchen. Die Installation der erforderlichen Version ermöglicht das Weiterspielen nach dem genannten Zeitpunkt.",
+    "etiketler": [
+     "#WizardryVariantsDaphne",
+     "#Steam",
+     "#BugFixes"
+    ]
+   },
+   "nl": {
+    "baslik": "Wizardry Variants Daphne: update 2.6.5 verplicht om verder te spelen",
+    "ozet": "De patch verhelpt vastlopende gevechten en is vanaf 28 december om 14:00 (JST) nodig om toegang tot het spel te houden.",
+    "metin": "Wizardry Variants Daphne heeft op 28 december update 2.6.5 uitgebracht. Vanaf 14:00 Japanse tijd (JST) op diezelfde dag moeten spelers deze versie installeren om verder te kunnen spelen. De aankondiging op Steam beschrijft oplossingen voor vastlopende gevechten, onbedoelde effecten van vaardigheden, vertraagde gevechtsteksten en een fout bij het verwijderen van een accountkoppeling.\n\nEen van de opgeloste problemen kon de voortgang blokkeren wanneer bepaalde monniksvaardigheden tijdens het gevecht tegen ボルダオン werden gebruikt. Ook kon 「鷹の目」 gevechten of valeffecten door een deur heen veroorzaken als de vaardigheid aan de andere kant werd geactiveerd. Daarnaast verscheen de effecttekst van de dodelijke aanval soms te laat na een mislukte wederopstanding met 「逆転の右手」. Verder is een fout aangepakt die het ontkoppelen van Google Play ゲーム via de opties voor gegevenskoppeling kon verhinderen. Ook andere kleine fouten zijn verholpen.\n\nSpelers die door het voortgangsprobleem vastlopen, krijgen het advies om 「強制復旧」 via de opties op het titelscherm te proberen. Verschijnt er geen updateknop in de winkel, dan wordt aangeraden het apparaat of de winkelapp opnieuw te starten, even te wachten en opnieuw te proberen.",
+    "etiketler": [
+     "#WizardryVariantsDaphne",
+     "#Steam",
+     "#BugFixes"
+    ]
+   },
+   "zh": {
+    "baslik": "Wizardry Variants Daphne 2.6.5上线，继续游玩须更新",
+    "ozet": "新补丁修复战斗卡关等问题；自日本时间12月28日14:00起，玩家必须更新至2.6.5才能继续游玩。",
+    "metin": "Wizardry Variants Daphne于12月28日发布2.6.5版本，并要求玩家自当天日本时间14:00起更新后才能继续游玩。Steam上的公告列出了战斗流程、技能效果、战斗文字显示及账号关联方面的修复。对于准备进入游戏的玩家，安装指定版本已经成为继续游玩的必要条件。\n\n本次修复包括在ボルダオン战斗中使用部分武僧技能后，流程可能无法继续的问题。「鷹の目」对门另一侧生效时，可能隔门触发战斗或陷阱效果的异常也已处理。此外，使用「逆転の右手」复活失败后，致死攻击的效果文字可能延迟显示；已关联Google Play ゲーム时，操作解除关联可能报错。上述问题及其他轻微故障均在修复范围内。\n\n如果遇到战斗流程无法继续的情况，公告建议从标题画面的选项中尝试「強制復旧」。若商店没有出现更新按钮，可以重启设备或商店应用，等待一段时间后再次尝试更新。对玩家而言，这次更新既处理了可能阻碍战斗推进的问题，也是指定时间后继续进入游戏所需的操作。",
+    "etiketler": [
+     "#WizardryVariantsDaphne",
+     "#Steam",
+     "#BugFixes"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "wizardry-variants-daphne-2-6-5-guncelleme-2026-12-28",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/2379740/view/234913738898017275",
+   "teyit_zamani": "2026-12-28T09:10:02.913224+00:00",
+   "oyuncuya_fayda": "Oynamaya devam etmek için gereken sürümü, savaşta ilerlemeyi durduran hatanın düzeltmesini ve güncelleme düğmesi görünmediğinde uygulanabilecek adımları öğrenmesini sağlar.",
+   "hype": 3,
+   "eklenme": "2026-12-28T12:17:56.978109+03:00"
+  }
+ },
+ {
+  "id": "xbox-series-x25-cekilis-2026-12-28",
+  "oyun": "XBOX Series X",
+  "tarih": "2026-12-28",
+  "tur": "haber",
+  "platform": [
+   "Xbox Series X"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "GAME Watch",
+    "url": "https://game.watch.impress.co.jp/docs/news/2168582.html"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "İddia: XBOX Series X25 çekilişi 10 Ocak 2027'ye kadar",
+    "ozet": "GAME Watch'un aktardığına göre XBOX Japan, 25. yıl özel yarı saydam yeşil XBOX Series X25 konsol ve kumanda için çekiliş başlattı.",
+    "metin": "GAME Watch'un 28 Aralık 2026 tarihli haberinde aktardığına göre XBOX Japan resmî hesabı, XBOX Series X25 sınırlı sürümü için bir yıl sonu hediye kampanyası başlattığını duyurmuş görünüyor. Haberde kampanyanın 28 Aralık 2026 ile 10 Ocak 2027 saat 23:59 arasında devam edeceği öne sürülüyor. Bu bilgiler şimdilik yalnızca tek bir kaynağa dayanıyor; bağımsız bir resmî teyit henüz bulunmuyor ve ayrıntılar doğrulanmamış durumda.\n\nGAME Watch'un paylaştığı ayrıntılara göre söz konusu sınırlı sürüm, ilk Xbox konsolunun çıkışının 25. yılını anmak amacıyla hazırlanmış ve hem konsolda hem de kumandada yarı saydam orijinal yeşil tasarım kullanıyor. Aktarılan ödül listesinde çekilişle 1 kişiye XBOX Series X25 sınırlı sürüm konsol ve kumanda seti, 3 kişiye ise XBOX kablosuz kumanda X25 özel sürümü verileceği belirtiliyor. Katılım için @Xbox_JP hesabını takip etmek, ilgili paylaşımı alıntılayıp yeniden paylaşmak ve Xbox'ta ilk oynanan oyun adını yorum olarak yazmak gerektiği ifade ediliyor.\n\nKampanyanın doğrulanması hâlinde yıl sonu ve yeni yıl döneminde Xbox topluluğundan şanslı katılımcılar 25. yıla özel yarı saydam yeşil donanımı ücretsiz kazanma fırsatı yakalayabilir. Ödül sayısının toplam dört kişiyle sınırlı olması nedeniyle çekilişte rekabetin yüksek olması beklenebilir. İlgilenen oyuncuların katılmadan önce paylaşımda işaret edilen kampanya kuralları sayfasını ve resmî kanallardan gelecek doğrudan teyidi kontrol etmesi yerinde olacaktır.",
+    "etiketler": [
+     "#XboxSeriesX",
+     "#Xbox",
+     "#Xbox25",
+     "#Giveaway"
+    ]
+   },
+   "en": {
+    "baslik": "Rumor: XBOX Series X25 giveaway reportedly runs until January 10, 2027",
+    "ozet": "According to GAME Watch, XBOX Japan is hosting a lottery for a translucent green 25th-anniversary XBOX Series X25 console and gamepads.",
+    "metin": "According to a December 28, 2026 report by GAME Watch, the XBOX Japan account is reportedly running a year-end giveaway for the XBOX Series X25 anniversary console and gamepads. The outlet states that the entry window runs from December 28, 2026 through January 10, 2027 at 23:59. These details currently rely on a single report, remain unverified, and have not yet received independent official confirmation.\n\nGAME Watch reports that the anniversary model commemorates the 25th anniversary of the original Xbox launch, featuring a translucent original green design across both the console and gamepad. The stated prizes include a first prize of one XBOX Series X25 console and gamepad bundle for a single lottery winner, and a second prize of the XBOX X25 anniversary gamepad for three winners. To enter, participants reportedly follow @Xbox_JP, quote-repost the campaign post, and comment with the first game title they played on Xbox.\n\nIf confirmed, the promotion would give Xbox fans a seasonal chance to win commemorative 25th-anniversary hardware at no cost. Because only one console bundle and three anniversary gamepads are listed for the draw, individual odds would remain tight. Players interested in participating should review the campaign rules page referenced in the post and wait for direct official confirmation.",
+    "etiketler": [
+     "#XboxSeriesX",
+     "#Xbox",
+     "#Xbox25",
+     "#Giveaway"
+    ]
+   },
+   "fr": {
+    "baslik": "Rumeur : Un tirage XBOX Series X25 ouvert jusqu'au 10 janvier 2027",
+    "ozet": "Selon GAME Watch, XBOX Japan lancerait un concours offrant une XBOX Series X25 vert translucide et trois manettes pour les 25 ans d'Xbox.",
+    "metin": "Selon un article publié par GAME Watch le 28 décembre 2026, le compte XBOX Japan organiserait un concours de fin d'année mettant en jeu la XBOX Series X25 commémorative. Le média avance que les participations seraient ouvertes du 28 décembre 2026 au 10 janvier 2027 à 23h59. Ces informations reposent pour l'instant sur une seule source, ne sont pas vérifiées et ne disposent d'aucune confirmation officielle indépendante.\n\nD'après GAME Watch, ce modèle spécial célèbre les 25 ans de la première console Xbox avec un habillage vert d'origine translucide sur la console et la manette. Le premier prix comprendrait un ensemble console et manette XBOX Series X25 commémorative pour un gagnant tiré au sort, tandis que trois autres participants remporteraient une manette sans fil XBOX X25 commémorative. Pour tenter sa chance, il faudrait suivre @Xbox_JP, citer la publication dédiée et indiquer en commentaire le premier jeu auquel on a joué sur Xbox.\n\nSi cette opération est confirmée, les amateurs de la marque pourraient tenter de remporter du matériel anniversaire pendant les fêtes. Avec seulement une console et trois manettes en jeu, les chances de gain resteraient toutefois très limitées. Les joueurs intéressés auront intérêt à consulter le règlement mentionné dans la publication et à attendre une confirmation officielle directe.",
+    "etiketler": [
+     "#XboxSeriesX",
+     "#Xbox",
+     "#Xbox25",
+     "#Giveaway"
+    ]
+   },
+   "es": {
+    "baslik": "Rumor: El sorteo de XBOX Series X25 duraría hasta el 10 de enero de 2027",
+    "ozet": "Según GAME Watch, XBOX Japan sortearía una consola XBOX Series X25 verde translúcida y mandos por el 25.º aniversario de Xbox.",
+    "metin": "Según un reporte publicado por GAME Watch el 28 de diciembre de 2026, la cuenta de XBOX Japan estaría organizando una campaña de sorteo de fin de año para la edición limitada XBOX Series X25. El medio indica que el periodo de participación abarcaría del 28 de diciembre de 2026 al 10 de enero de 2027 a las 23:59. Esta información procede de una sola fuente, no está verificada y carece por ahora de confirmación oficial independiente.\n\nDe acuerdo con GAME Watch, esta edición conmemora el 25.º aniversario del lanzamiento de la Xbox original y destaca por un diseño en verde original translúcido tanto en la consola como en el mando. Los premios mencionados incluyen un primer premio con una consola y mando XBOX Series X25 de edición limitada para un ganador por sorteo, y un segundo premio de un mando inalámbrico XBOX X25 de edición especial para tres ganadores. Para participar se indicaría seguir a @Xbox_JP, citar la publicación del sorteo y comentar el primer juego jugado en Xbox.\n\nDe confirmarse la iniciativa, los seguidores de Xbox tendrían la oportunidad de conseguir hardware conmemorativo del 25.º aniversario durante el cambio de año sin coste. No obstante, al limitarse el sorteo a una consola y tres mandos en total, las probabilidades de ganar serían reducidas. Quienes deseen participar deberían revisar las bases mencionadas en la publicación y aguardar confirmación oficial directa.",
+    "etiketler": [
+     "#XboxSeriesX",
+     "#Xbox",
+     "#Xbox25",
+     "#Giveaway"
+    ]
+   },
+   "de": {
+    "baslik": "Gerücht: XBOX Series X25 Gewinnspiel läuft wohl bis 10. Januar 2027",
+    "ozet": "Laut GAME Watch verlost XBOX Japan zum 25. Xbox-Jubiläum wohl eine halbtransparente grüne XBOX Series X25 samt Controllern.",
+    "metin": "Laut einem Bericht von GAME Watch vom 28. Dezember 2026 veranstaltet der Account XBOX Japan derzeit wohl ein Jahresend-Gewinnspiel rund um die limitierte XBOX Series X25. Dem Beitrag zufolge soll der Teilnahmezeitraum vom 28. Dezember 2026 bis zum 10. Januar 2027 um 23:59 Uhr laufen. Diese Angaben stammen bislang nur aus einer Quelle, sind nicht verifiziert und wurden noch nicht unabhängig offiziell bestätigt.\n\nWie GAME Watch schildert, erinnert die Sonderedition an das 25-jährige Jubiläum der ersten Xbox und setzt bei Konsole und Controller auf ein halbtransparentes Originalgrün. Als Hauptpreis soll einmal die limitierte XBOX Series X25 aus Konsole und Controller verlost werden, während der zweite Preis dreimal den XBOX Wireless Controller X25 Special Edition vorsieht. Zur Teilnahme müssten Interessierte laut Bericht @Xbox_JP folgen, den Kampagnenbeitrag zitieren und ihren ersten auf Xbox gespielten Titel kommentieren.\n\nSollte sich die Aktion bestätigen, bietet sie Xbox-Fans zum Jahreswechsel die Chance auf limitierte Jubiläums-Hardware. Da insgesamt nur eine Konsole und drei Controller verlost werden sollen, dürften die Gewinnchancen entsprechend gering ausfallen. Interessierte Spieler sollten vor einer Teilnahme die im Beitrag verlinkten Teilnahmebedingungen prüfen und eine direkte offizielle Bestätigung abwarten.",
+    "etiketler": [
+     "#XboxSeriesX",
+     "#Xbox",
+     "#Xbox25",
+     "#Giveaway"
+    ]
+   },
+   "nl": {
+    "baslik": "Gerucht: XBOX Series X25 winactie loopt mogelijk tot 10 januari 2027",
+    "ozet": "Volgens GAME Watch verloot XBOX Japan een halftransparante groene XBOX Series X25-console en gamepads voor 25 jaar Xbox.",
+    "metin": "Volgens een bericht van GAME Watch op 28 december 2026 organiseert het account XBOX Japan rond de jaarwisseling mogelijk een winactie voor de beperkte XBOX Series X25-uitgave. De deelnameperiode zou lopen van 28 december 2026 tot en met 10 januari 2027 om 23:59 uur. Deze informatie is vooralsnog afkomstig van één bron, is niet geverifieerd en heeft nog geen onafhankelijke officiële bevestiging gekregen.\n\nGAME Watch meldt dat deze beperkte uitgave het 25-jarig jubileum van de oorspronkelijke Xbox viert met een halftransparant origineel groen ontwerp voor zowel de console als de gamepad. De eerste prijs zou bestaan uit één beperkte XBOX Series X25-bundel met console en gamepad voor één winnaar, en de tweede prijs uit een draadloze XBOX X25-gamepad in speciale uitgave voor drie winnaars. Deelnemen zou kunnen door @Xbox_JP te volgen, het actiebericht te citeren en de eerste ooit op Xbox gespeelde game te noemen.\n\nAls de actie wordt bevestigd, krijgen Xbox-liefhebbers een kans om zonder kosten jubileumhardware in huis te halen. Omdat er in totaal slechts één console en drie gamepads worden verloot, blijft de winstkans vermoedelijk klein. Spelers die willen meedoen, kunnen het best eerst de genoemde actievoorwaarden bekijken en wachten op directe officiële bevestiging.",
+    "etiketler": [
+     "#XboxSeriesX",
+     "#Xbox",
+     "#Xbox25",
+     "#Giveaway"
+    ]
+   },
+   "zh": {
+    "baslik": "传闻：XBOX Series X25限定版抽奖活动据称持续至2027年1月10日",
+    "ozet": "据GAME Watch报道，XBOX Japan疑似推出Xbox 25周年半透明绿色限定主机与手柄抽奖。",
+    "metin": "据GAME Watch于2026年12月28日报道，XBOX Japan官方账号疑似面向玩家开启了XBOX Series X25限定版年末年初抽奖赠送活动。该媒体称，本次活动的报名时间为2026年12月28日至2027年1月10日23时59分。需要说明的是，上述消息目前仅来自单一媒体报道，尚未经过独立核实，也还没有获得官方渠道的直接确认。\n\n根据GAME Watch披露的细节，这款XBOX Series X25限定版旨在纪念初代Xbox发售25周年，主机本体与手柄均采用半透明原版绿色外观设计。报道中提到的奖品包括一等奖1名，可获得XBOX Series X25限定版主机加手柄套装，以及二等奖3名，各获得一只XBOX无线控制器X25特别版。参与方式据称为关注@Xbox_JP账号、引用转发指定帖文，并在评论中写下自己在Xbox上玩过的第一款游戏名称。\n\n如果该活动最终得到确认，关注Xbox品牌的玩家将在岁末年初获得免费赢取25周年纪念款限定硬件的机会。不过从报道列出的奖品数量来看，抽选名额合计仅有四位，整体中奖概率预计会相对较低。有意参与的玩家建议先查阅帖文中提及的活动细则页面，并留意官方后续发布的直接确认信息。",
+    "etiketler": [
+     "#XboxSeriesX",
+     "#Xbox",
+     "#Xbox25",
+     "#Giveaway"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "xbox-series-x25-giveaway-2026-12-28",
+   "teyit_turu": "tek_kaynak",
+   "resmi_url": "",
+   "dogrulanmamis": true,
+   "tek_kaynak": {
+    "ad": "GAME Watch",
+    "url": "https://game.watch.impress.co.jp/docs/news/2168582.html",
+    "iddia": "XBOX Japan, 28 Aralık 2026–10 Ocak 2027 arasında XBOX Series X25 sınırlı sürüm konsol ve kumanda çekilişi düzenliyor.",
+    "aktaran": "XBOX Japan (@Xbox_JP)"
+   },
+   "teyit_zamani": "2026-12-28T07:10:34.560788+00:00",
+   "oyuncuya_fayda": "Oyuncular, 10 Ocak 2027'ye kadar @Xbox_JP paylaşımını alıntılayıp ilk Xbox oyununu yorumlayarak 25. yıl özel konsol ve kumanda çekilişine katılabiliyor.",
+   "hype": 3,
+   "eklenme": "2026-12-28T10:14:25.710222+03:00"
+  }
+ },
+ {
+  "id": "gta-vi-acep-hastane-gorevleri-mektubu-2026-12-27",
+  "oyun": "GTA VI",
+  "tarih": "2026-12-27",
+  "tur": "haber",
+  "platform": [
+   "PlayStation 5",
+   "Xbox Series X/S"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "IGN",
+    "url": "https://www.ign.com/articles/emergency-doctors-say-they-want-violent-hospital-missions-removed-from-gta-6-in-letter-to-rockstar"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "İddia: Acil tıp doktorları GTA VI hastane görevlerinin kaldırılmasını istedi",
+    "ozet": "IGN'in aktardığına göre 38.000 üyeli ACEP, Rockstar Games'e yazdığı mektupta GTA VI'daki hastane şiddeti içeren görevlerin kaldırılmasını talep etti.",
+    "metin": "IGN’in 27 Aralık 2026 tarihli haberine göre, 38.000 üyeyi temsil eden The American College of Emergency Physicians (ACEP), 15 Aralık 2026’da yayımladığı açık mektupta Rockstar Games’ten GTA VI içindeki şiddet içeren hastane görevlerini kaldırmasını istedi. Bu aktarım henüz resmî olarak doğrulanmamış bir iddia niteliği taşıyor ve Rockstar Games cephesinden konuya dair resmî bir teyit ya da açıklama gelmiş değil.\n\nIGN’in aktardığı bilgilere göre ACEP Başkanı ve acil tıp hekimi Dr. Ryan A. Stanton, doğrudan stüdyo kurucusu ve başkanı Sam Houser’a hitap ederek üç somut adım talep etti: sağlık çalışanlarına veya hastane içine yönelik şiddet görevlerinin çıkarılması, Vice City hastanelerinin şiddete kapalı güvenli bölgeler yapılması ve sağlık çalışanlarına yönelik iş yeri şiddetinin kamuya açık biçimde kabul edilmesi. Mektupta belirli bir görev adı geçmese de IGN, GTA VI’nın 1. Bölüm finalindeki Vice City Hospital görevi “Discharge Time” ile Jason ve Lucia’nın Criminal Profile ahlak sistemine dikkat çekiyor. Mektupta ayrıca 2021–2022 dönemi U.S. Bureau of Labor Statistics verilerinde özel sektördeki ciddi ölümcül olmayan iş yeri şiddeti yaralanmalarının yaklaşık %73’ünün sağlık ve sosyal yardım alanında görüldüğü, 2024 ACEP anketinde ise acil hekimlerinin %91’inin kendisinin veya bir meslektaşının tehdit edildiğini ya da saldırıya uğradığını bildirdiği, %71’inin şiddetin arttığını belirttiği aktarılıyor.\n\nRockstar Games’in bu taleplere yanıt verip vermeyeceği henüz belirsizliğini koruyor. IGN, Vice City hastanelerini güvenli bölgeye dönüştürmenin ve “Discharge Time” görevini yeniden tasarlamanın karmaşık ve maliyetli olabileceğini değerlendiriyor. 19 Kasım’da PlayStation 5 ve Xbox Series X/S için çıkan GTA VI oyuncuları açısından şu aşamada doğrulanmış bir içerik değişikliği bulunmuyor.",
+    "etiketler": [
+     "#GTAVI",
+     "#RockstarGames",
+     "#XboxSeriesXS"
+    ]
+   },
+   "en": {
+    "baslik": "Rumor: Emergency doctors urge Rockstar to cut GTA VI hospital missions",
+    "ozet": "According to IGN, the 38,000-member ACEP sent a public letter to Rockstar Games requesting the removal of violent hospital missions from GTA VI.",
+    "metin": "According to a December 27, 2026 report by IGN, The American College of Emergency Physicians (ACEP), which represents 38,000 members, published a public letter on December 15, 2026 calling on Rockstar Games to remove violent hospital missions from GTA VI. This report remains unverified by an official source, as Rockstar Games has not issued any official confirmation or public response regarding the letter.\n\nAs reported by IGN, ACEP president and emergency physician Dr. Ryan A. Stanton addressed studio founder and president Sam Houser directly with three specific requests: removing missions and scenarios that encourage violence inside hospitals or against health care workers, turning Vice City hospitals into protected safe zones where violence is not permitted, and publicly acknowledging workplace violence against health care workers. Although Stanton’s letter did not name a specific mission, IGN points to the GTA VI Chapter 1 closing mission “Discharge Time” at Vice City Hospital featuring Jason and Lucia, alongside the game’s Criminal Profile morality system. The letter also cites 2021–2022 U.S. Bureau of Labor Statistics figures showing health care and social assistance accounted for nearly 73% of significant nonfatal private-sector workplace violence injuries, plus a 2024 ACEP poll where 91% of emergency physicians reported that they or a colleague had been threatened or attacked and 71% said violence was increasing.\n\nWhether Rockstar Games will respond to the ACEP’s requests remains unclear. IGN notes that reworking “Discharge Time” and designating hospitals as safe zones would likely be complicated and costly. For players on PlayStation 5 and Xbox Series X/S, where GTA VI launched on November 19, no confirmed in-game changes have been announced.",
+    "etiketler": [
+     "#GTAVI",
+     "#RockstarGames",
+     "#XboxSeriesXS"
+    ]
+   },
+   "es": {
+    "baslik": "Rumor: Médicos de urgencias piden retirar misiones de hospital de GTA VI",
+    "ozet": "Según IGN, la ACEP envió una carta pública a Rockstar Games pidiendo eliminar misiones violentas en hospitales y crear zonas seguras en GTA VI.",
+    "metin": "Según informó IGN el 27 de diciembre de 2026, The American College of Emergency Physicians (ACEP), organización que representa a 38.000 miembros, publicó una carta abierta el 15 de diciembre de 2026 pidiendo a Rockstar Games retirar de GTA VI las misiones violentas en hospitales. Esta información no cuenta por ahora con confirmación oficial, ya que Rockstar Games no se ha pronunciado públicamente sobre la solicitud.\n\nDe acuerdo con IGN, el presidente de la ACEP y médico de urgencias Dr. Ryan A. Stanton dirigió la carta al fundador y presidente del estudio, Sam Houser, con tres peticiones concretas: eliminar misiones y escenarios que fomenten la violencia en hospitales o contra personal sanitario, convertir los hospitales de Vice City en zonas seguras protegidas donde no se permita la violencia y reconocer públicamente la violencia laboral contra los trabajadores de la salud. Aunque la carta no menciona una misión concreta, IGN señala “Discharge Time”, al final del Capítulo 1 en Vice City Hospital con Jason y Lucia, además del sistema moral Criminal Profile. La carta cita datos de 2021–2022 del U.S. Bureau of Labor Statistics (la sanidad y la asistencia social concentraron casi el 73% de las lesiones graves no mortales por violencia laboral en el sector privado) y una encuesta de la ACEP de 2024 donde el 91% de los médicos de urgencias indicó que ellos o un colega habían sufrido amenazas o ataques y el 71% indicó un aumento.\n\nAún se desconoce si Rockstar Games responderá a estas demandas. IGN señala que rehacer “Discharge Time” y convertir los hospitales en zonas seguras sería complejo y costoso. Para los jugadores de PlayStation 5 y Xbox Series X/S, donde GTA VI se lanzó el 19 de noviembre, no hay cambios confirmados.",
+    "etiketler": [
+     "#GTAVI",
+     "#RockstarGames",
+     "#XboxSeriesXS"
+    ]
+   },
+   "fr": {
+    "baslik": "Rumeur : Des urgentistes demandent le retrait de missions d'hôpital de GTA VI",
+    "ozet": "Selon IGN, l'ACEP demande dans une lettre publique à Rockstar Games de retirer les missions violentes en hôpital dans GTA VI.",
+    "metin": "Selon un article d’IGN publié le 27 décembre 2026, The American College of Emergency Physicians (ACEP), qui représente 38 000 membres, a adressé le 15 décembre 2026 une lettre publique à Rockstar Games pour demander le retrait des missions violentes en milieu hospitalier dans GTA VI. Cette information reste non vérifiée par une source officielle, Rockstar Games n’ayant publié aucune confirmation ni réponse à ce stade.\n\nD’après IGN, le président de l’ACEP et médecin urgentiste Dr. Ryan A. Stanton s’est directement adressé au fondateur et président du studio, Sam Houser, avec trois demandes : supprimer les missions et scénarios encourageant la violence dans les hôpitaux ou contre les soignants, transformer les hôpitaux de Vice City en zones sûres protégées et reconnaître publiquement la violence au travail contre le personnel de santé. Bien que la lettre ne cite pas de mission précise, IGN évoque la fin du Chapitre 1, « Discharge Time », au Vice City Hospital avec Jason et Lucia, ainsi que le système moral Criminal Profile. Le courrier cite aussi les chiffres 2021–2022 du U.S. Bureau of Labor Statistics (la santé et l’aide sociale représentent près de 73 % des blessures graves non mortelles liées à la violence au travail dans le secteur privé) et un sondage ACEP de 2024 où 91 % des urgentistes déclarent qu’eux-mêmes ou un collègue ont été menacés ou agressés et 71 % signalent une hausse.\n\nOn ignore encore si Rockstar Games répondra à l’ACEP. IGN estime que modifier « Discharge Time » et rendre les hôpitaux sûrs serait complexe et coûteux. Pour les joueurs sur PlayStation 5 et Xbox Series X/S, où GTA VI est sorti le 19 novembre, aucun changement officiel n’est confirmé.",
+    "etiketler": [
+     "#GTAVI",
+     "#RockstarGames",
+     "#XboxSeriesXS"
+    ]
+   },
+   "de": {
+    "baslik": "Gerücht: Notärzte fordern Streichung von Krankenhaus-Missionen in GTA VI",
+    "ozet": "Laut IGN fordert das ACEP Rockstar Games in einem offenen Brief auf, gewalttätige Krankenhaus-Missionen aus GTA VI zu entfernen.",
+    "metin": "Wie IGN am 27. Dezember 2026 berichtete, hat The American College of Emergency Physicians (ACEP) mit 38.000 Mitgliedern am 15. Dezember 2026 einen offenen Brief an Rockstar Games veröffentlicht, um gewalttätige Krankenhaus-Missionen aus GTA VI entfernen zu lassen. Diese Darstellung ist bislang nicht offiziell bestätigt, da von Rockstar Games noch keine offizielle Stellungnahme oder Bestätigung vorliegt.\n\nLaut IGN richtete sich ACEP-Präsident und Notarzt Dr. Ryan A. Stanton direkt an Studiogründer und Präsident Sam Houser mit drei Forderungen: Missionen und Szenarien zu entfernen, die zu Gewalt in Krankenhäusern oder gegen medizinisches Personal ermutigen, Krankenhäuser in Vice City als geschützte sichere Zonen einzurichten und Gewalt am Arbeitsplatz gegen Beschäftigte im Gesundheitswesen öffentlich anzuerkennen. Obwohl der Brief keine einzelne Mission nennt, verweist IGN auf „Discharge Time“ am Ende von Kapitel 1 im Vice City Hospital mit Jason und Lucia sowie auf das Moralsystem Criminal Profile. Zudem zitiert der Brief Daten des U.S. Bureau of Labor Statistics für 2021–2022, wonach fast 73 % der schweren nicht-tödlichen Verletzungen durch Gewalt am Arbeitsplatz im Privatsektor auf das Gesundheits- und Sozialwesen entfielen, sowie eine ACEP-Umfrage von 2024, laut der 91 % der Notärzte angaben, dass sie selbst oder Kollegen bedroht oder angegriffen wurden, und 71 % eine Zunahme sahen.\n\nOb Rockstar Games auf den Brief reagiert, bleibt abzuwarten. IGN schätzt eine Überarbeitung von „Discharge Time“ und die Umwandlung von Krankenhäusern in sichere Zonen als aufwendig und kostspielig ein. Für Spieler auf PlayStation 5 und Xbox Series X/S, wo GTA VI am 19. November erschien, sind derzeit keine Änderungen bestätigt.",
+    "etiketler": [
+     "#GTAVI",
+     "#RockstarGames",
+     "#XboxSeriesXS"
+    ]
+   },
+   "nl": {
+    "baslik": "Gerucht: Spoedartsen vragen schrappen ziekenhuismissies in GTA VI",
+    "ozet": "Volgens IGN vraagt ACEP in een open brief aan Rockstar Games om gewelddadige ziekenhuismissies uit GTA VI te verwijderen.",
+    "metin": "Volgens een bericht van IGN op 27 december 2026 heeft The American College of Emergency Physicians (ACEP), dat 38.000 leden vertegenwoordigt, op 15 december 2026 een open brief gepubliceerd waarin Rockstar Games wordt opgeroepen gewelddadige ziekenhuismissies uit GTA VI te verwijderen. Dit bericht is nog niet officieel bevestigd, omdat Rockstar Games tot nu toe geen officiële reactie of bevestiging heeft gegeven.\n\nZoals IGN meldt, richtte ACEP-voorzitter en spoedarts Dr. Ryan A. Stanton zich rechtstreeks tot oprichter en president Sam Houser met drie concrete verzoeken: missies en scenario’s verwijderen die geweld in ziekenhuizen of tegen zorgverleners aanmoedigen, ziekenhuizen in Vice City aanwijzen als beschermde veilige zones waar geweld niet is toegestaan, en geweld op de werkvloer tegen zorgpersoneel publiekelijk erkennen. Hoewel de brief geen specifieke missie noemt, wijst IGN op “Discharge Time” aan het einde van Hoofdstuk 1 in Vice City Hospital met Jason en Lucia, evenals het Criminal Profile-moraalsysteem. De brief haalt daarnaast cijfers van het U.S. Bureau of Labor Statistics uit 2021–2022 aan (de zorg en sociale hulpverlening waren goed voor bijna 73% van de ernstige niet-dodelijke verwondingen door werkplekgeweld in de private sector) en een ACEP-peiling uit 2024 waarin 91% van de spoedartsen meldde dat zijzelf of een collega waren bedreigd of aangevallen en 71% een toename zag.\n\nHet is nog onduidelijk of Rockstar Games op de verzoeken zal reageren. IGN merkt op dat het aanpassen van “Discharge Time” en het invoeren van veilige zones ingewikkeld en kostbaar zou zijn. Voor spelers op PlayStation 5 en Xbox Series X/S, waar GTA VI op 19 november verscheen, zijn geen wijzigingen bevestigd.",
+    "etiketler": [
+     "#GTAVI",
+     "#RockstarGames",
+     "#XboxSeriesXS"
+    ]
+   },
+   "zh": {
+    "baslik": "传闻：急诊医师组织致信Rockstar要求移除GTA VI医院暴力任务",
+    "ozet": "据IGN报道，拥有38,000名成员的ACEP致信Rockstar Games，呼吁移除GTA VI医院暴力任务并设为安全区。",
+    "metin": "据IGN于2026年12月27日报道，代表38,000名成员的美国急诊医师学会（The American College of Emergency Physicians，简称ACEP）已于2026年12月15日发表公开信，呼吁Rockstar Games从GTA VI中移除涉及医院和医护人员的暴力任务。需要明确的是，相关消息目前尚未获得官方证实，Rockstar Games尚未就公开信内容发布正式回应或确认。\n\n据IGN转述，ACEP主席兼急诊医师Dr. Ryan A. Stanton直接致信工作室创始人兼总裁Sam Houser，提出三项诉求：移除鼓励在医院内或针对医护人员施暴的任务与场景、将Vice City的医院改造为禁止暴力的受保护安全区，以及公开承认针对医护人员的职场暴力问题并表达支持。信中未点名具体任务，但IGN指出这可能指向GTA VI第一章结尾发生在Vice City Hospital的“Discharge Time”任务，玩家在该任务中操控Jason和Lucia，游戏还包含记录玩家行为的Criminal Profile道德系统。公开信还引用了U.S. Bureau of Labor Statistics的2021–2022年数据，称医疗与社会援助行业占私营部门严重非致命职场暴力伤害的近73%，并提到2024年ACEP调查显示91%的急诊医师曾报告本人或同事遭遇威胁或袭击，71%表示暴力事件正在增加。\n\n目前尚不清楚Rockstar Games是否会回应ACEP的请求。IGN认为，重做“Discharge Time”任务并将医院设为安全区在开发上可能既复杂又耗费成本。对于11月19日在PlayStation 5和Xbox Series X/S平台发售的GTA VI玩家而言，目前尚无任何官方确认的游戏内容改动。",
+    "etiketler": [
+     "#GTAVI",
+     "#RockstarGames",
+     "#XboxSeriesXS"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "gta-vi-acep-hastane-gorevleri-mektubu-2026-12-27",
+   "teyit_turu": "tek_kaynak",
+   "resmi_url": "",
+   "dogrulanmamis": true,
+   "tek_kaynak": {
+    "ad": "IGN",
+    "url": "https://www.ign.com/articles/emergency-doctors-say-they-want-violent-hospital-missions-removed-from-gta-6-in-letter-to-rockstar",
+    "iddia": "The American College of Emergency Physicians (ACEP), 15 Aralık 2026 tarihli açık mektupta Rockstar Games'ten GTA VI'daki hastane şiddeti içeren görevleri kaldırmasını ve Vice City hastanelerini güvenli bölge yapmasını istedi.",
+    "aktaran": "The American College of Emergency Physicians (ACEP)"
+   },
+   "teyit_zamani": "2026-12-28T00:10:06.953961+00:00",
+   "oyuncuya_fayda": "GTA VI oyuncularını, oyundaki hastane görevleri ve Vice City hastanelerinin güvenli bölgeye dönüştürülmesi talebiyle ilgili olası içerik tartışması konusunda bilgilendirir.",
+   "hype": 5,
+   "eklenme": "2026-12-28T03:15:16.893335+03:00"
+  }
+ },
+ {
   "id": "beast-of-reincarnation-kota-furushima-roportaj-2026-12-27",
   "oyun": "Beast of Reincarnation",
   "tarih": "2026-12-27",

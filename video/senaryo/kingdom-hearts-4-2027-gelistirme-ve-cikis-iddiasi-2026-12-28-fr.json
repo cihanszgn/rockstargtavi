@@ -1,0 +1,88 @@
+{
+ "id": "kingdom-hearts-4-2027-gelistirme-ve-cikis-iddiasi-2026-12-28",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Le développement pourrait s'achever pour une sortie en 2027. Eurogamer relaie les propos du codirecteur de Kingdom Hearts 4, sans confirmation officielle.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Rumeur : Kingdom Hearts 4 en 2027",
+    "vurgu": [
+     "Rumeur",
+     "2027"
+    ]
+   },
+   "alt_kart": {
+    "simge": "haber",
+    "baslik": "NON CONFIRMÉ",
+    "alt": "Relai d'Eurogamer, 28 déc. 2026"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Selon Eurogamer, Tai Yasue a indiqué dans Famitsu que l'équipe veut boucler le jeu en 2027, avec un gameplay qui change selon chaque monde.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Eurogamer",
+    "alinti": "Tai Yasue aurait indiqué dans Famitsu viser la fin du développement en 2027, avec un gameplay adapté à chaque monde."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "DOSSIER FAMITSU",
+    "alt": "Traduction relayée via Gematsu"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Eurogamer rappelle que le titre est prévu sur PS5, Xbox Series X/S, Switch 2 et PC, avec un monde inspiré de Coco.",
+   "veri": {
+    "baslik": "PLATEFORMES PRÉVUES",
+    "platformlar": [
+     "PS5",
+     "Switch 2",
+     "PC"
+    ],
+    "sayilar": [],
+    "not": "Objectif 2027 — sans confirmation"
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "QUATRE PLATEFORMES",
+    "alt": "Un monde inspiré de Coco évoqué"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Pensez-vous que Kingdom Hearts 4 sortira vraiment en 2027 ?",
+   "veri": {
+    "cagri": "Tout est sur Control A Game",
+    "alt": "ctrl-agame.com — Sortie en 2027 ?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Tous les détails sur le site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

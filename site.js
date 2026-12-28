@@ -445,26 +445,25 @@
     });
   }
 
-  // Epic: süresi dolanı gizle, başlayanı "şu an" yap, saati yerel saate çevir
+  // Epic: only a freshly verified current identity may be labelled free.
+  // A timer crossing a teaser start is not evidence; hide it until the refreshed page is loaded.
   var yerelBicim = (function () {
     try { return new Intl.DateTimeFormat(DIL, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }); } catch (e) { return null; }
   })();
   function epicGuncelle() {
-    var simdi = Date.now();
+    var simdi = Date.now(), aktif = 0;
     $$('[data-epic]').forEach(function (li) {
       var bas = Date.parse(li.getAttribute('data-bas')), bit = Date.parse(li.getAttribute('data-bit'));
-      if (bit && simdi >= bit) { li.hidden = true; return; }
-      if (li.getAttribute('data-durum') === 'yakinda' && bas && simdi >= bas) {
-        li.setAttribute('data-durum', 'simdi');
-        var c = $('[data-durum-yazi]', li);
-        if (c) { c.textContent = M.simdi; c.className = 'cip cip-ucretsiz'; }
-        var ke = $('[data-kalan-etiket]', li), kl = $('[data-kalan]', li), se = $('[data-saat-etiket]', li), tm = $('time[data-yerel]', li);
-        if (ke) ke.textContent = M.bitise;
-        if (kl) kl.setAttribute('data-hedef', li.getAttribute('data-bit'));
-        if (se) se.textContent = M.bitis;
-        if (tm) tm.setAttribute('datetime', li.getAttribute('data-bit'));
-      }
+      var durum = li.getAttribute('data-durum');
+      var gecerli = !isNaN(bas) && !isNaN(bit) && bas < bit && simdi < bit;
+      if (durum === 'simdi') gecerli = gecerli && bas <= simdi;
+      else if (durum === 'yakinda') gecerli = gecerli && bas > simdi;
+      else gecerli = false;
+      li.hidden = !gecerli;
+      if (gecerli && durum === 'simdi') aktif++;
     });
+    $$('[data-epic-bos]').forEach(function (p) { p.hidden = aktif > 0; });
+    $$('[data-epic-sayi]').forEach(function (b) { b.textContent = String((+b.getAttribute('data-diger') || 0) + aktif); });
     if (yerelBicim) {
       $$('time[data-yerel]').forEach(function (t) {
         var z = Date.parse(t.getAttribute('datetime'));
@@ -728,9 +727,16 @@
     (veri.magazalar || []).forEach(function (m) { mag[String(m.id)] = m; });
     var izinli = Object.keys(mag);
     if (!izinli.length) return;
-    var epicAd = {};
+    // Suppress duplicate $0 rows only for a known dated Epic promotion, not other Epic/Steam free games.
+    var epicAd = Object.create(null), epicEskiDeal = Object.create(null);
     (veri.epic || []).forEach(function (t) { epicAd[t] = 1; });
-    var bosIlk = bos ? bos.textContent : '';
+    (veri.epic_eski_deal || []).forEach(function (id) { epicEskiDeal[id] = 1; });
+    function epicSifir(f) {
+      var m = mag[f.storeID];
+      return !!m && String(m.ad || '').trim().toLowerCase() === 'epic games store' &&
+        (!!epicAd[norm(f.title)] || !!epicEskiDeal[f.dealID]) && f.salePrice <= 0.001;
+    }
+    var bosIlk = bos ? bos.textContent : '', durumIlk = durum ? durum.textContent : '';
     var sayfa = 0, sonListe = [], gorulen = {}, istekNo = 0, enDusuk = {};
 
     function satir(f) {
@@ -765,7 +771,7 @@
     function yerelSuz(ls, s) {
       var tok = norm(s.q).split(' ').filter(Boolean);
       return ls.filter(function (f) {
-        if (mod === 'ucretsiz' && epicAd[norm(f.title)]) return false;
+        if (epicSifir(f)) return false;
         if (s.magaza && f.storeID !== s.magaza) return false;
         if (s.fiyat && f.salePrice > +s.fiyat) return false;
         if (s.indirim && f.savings < +s.indirim) return false;
@@ -816,7 +822,7 @@
       ciz(ls, s);
       if (daha) daha.hidden = true;
       var g = String(veri.guncel || '').slice(0, 10);
-      durumYaz(g ? String(M.hata_canli || '').replace('{tarih}', gunYaz(g, true)) : '');
+      durumYaz(g ? String(M.hata_canli || '').replace('{tarih}', gunYaz(g, true)) : durumIlk);
     }
     function enDusukGetir(ls, no) {
       var ids = ls.map(function (f) { return f.gameID; }).filter(function (id) { return id && !(id in enDusuk); });
@@ -860,7 +866,7 @@
         if (!Array.isArray(o.v)) throw new Error('bicim');
         if (!o.v.length && !ekle && !aktifMi(s)) throw new Error('bos');
         var ham = o.v.map(sade).filter(function (f) {
-          if (!mag[f.storeID] || gorulen[f.gameID]) return false;
+          if (!mag[f.storeID] || epicSifir(f) || gorulen[f.gameID]) return false;
           gorulen[f.gameID] = 1;
           return true;
         });

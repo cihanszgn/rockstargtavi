@@ -358,6 +358,12 @@
   "en": 800,
   "boy": 450
  },
+ "custom-servers-aralik-guncellemesi-2026-12-28": {
+  "url": "https://clan.fastly.steamstatic.com/images/42949884/725dc33fcd76867140d5b9bcb473bdbe08f0ce56.jpg",
+  "kaynak": "Steam",
+  "en": 800,
+  "boy": 450
+ },
  "cygames-uma-musu-23-aralik-hizmet-donusu-2026-12-22": {
   "url": "https://game.watch.impress.co.jp/img/gmw/list/2167/066/1.jpg",
   "kaynak": "GAME Watch",
@@ -478,6 +484,12 @@
   "en": 1920,
   "boy": 1080,
   "kilit": true
+ },
+ "er-emotes-bundles-gecici-kaldirildi-2026-12-28": {
+  "url": "https://clan.fastly.steamstatic.com/images/34875433/1a23269061981377419ab7b3cfdef2952d3de082.png",
+  "kaynak": "Steam",
+  "en": 800,
+  "boy": 450
  },
  "escape-from-tarkov-1-3-5-0-teknik-guncelleme-2026-11-18": {
   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3932890/ce1407465e6207a69dafd22e7e071097c4a56757/ss_ce1407465e6207a69dafd22e7e071097c4a56757.1920x1080.jpg?t=1794590253",
@@ -1652,6 +1664,12 @@
  },
  "witchfire-1-0-hikaye-gorev-ve-kayit-sifirlamasi-2026-12-16": {
   "url": "https://clan.fastly.steamstatic.com/images/45147727/d2bed31ad064336598067a02d9e61162b68e254b.png",
+  "kaynak": "Steam",
+  "en": 800,
+  "boy": 450
+ },
+ "wizardry-variants-daphne-2-6-5-guncelleme-2026-12-28": {
+  "url": "https://clan.fastly.steamstatic.com/images/45488637/e61ad0bc3d3c4df639d453a20c58270771e22519.png",
   "kaynak": "Steam",
   "en": 800,
   "boy": 450

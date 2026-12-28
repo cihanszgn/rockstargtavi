@@ -1,0 +1,73 @@
+# Epic TR günlük/haftalık geçiş saatinde yalnız fırsatları yenile; haber, video, sosyal kuyruk yok.
+name: Epic ücretsiz oyun geçişi
+on:
+  schedule:
+    - cron: "9 16 * * *"   # 19:09 TSİ; kampanya değiştiyse doğrula
+    - cron: "29 16 * * *"  # 19:29 TSİ; boş/teaser/ağ hatası için sınırlı ikinci deneme
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: indirim-verisi
+  cancel-in-progress: false
+jobs:
+  yenile:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ağsız sözleşme testleri
+        run: |
+          python -m unittest discover -s tests -p test_epic_reveal.py
+          node tests/test_epic_timer.js
+      - name: Epic TR verisi
+        # Başarısızlıkta eski kayıt korunur, süresi dolan kart nötr duruma geçer.
+        env:
+          RETRY: ${{ github.event.schedule == '29 16 * * *' }}
+        run: |
+          args=(--epic-only)
+          if [[ "$RETRY" == "true" ]]; then args+=(--if-needed); fi
+          python tools/indirim_cek.py "${args[@]}" || echo "Epic henüz doğrulanamadı; tarafsız görünüm."
+      - name: Yalnız fırsat sayfaları
+        run: python tools/site_derle.py --firsatlar
+      - name: Dar değişiklik listesi
+        run: |
+          allow=(data/epic-site.json data/sayfalar.json sitemap.xml
+            index.html ucretsiz-oyunlar.html indirimler.html
+            en/index.html en/free-games.html en/deals.html
+            fr/index.html fr/jeux-gratuits.html fr/promos.html
+            es/index.html es/juegos-gratis.html es/ofertas.html
+            de/index.html de/kostenlose-spiele.html de/angebote.html
+            nl/index.html nl/gratis-games.html nl/aanbiedingen.html
+            zh/index.html zh/mianfei-youxi.html zh/youhui.html)
+          while IFS= read -r -d '' name; do
+            found=0
+            for permitted in "${allow[@]}"; do
+              if [[ "$name" == "$permitted" ]]; then found=1; break; fi
+            done
+            if (( ! found )); then echo "İzin dışı değişiklik: $name"; exit 1; fi
+          done < <(git diff --name-only -z; git ls-files --others --exclude-standard -z)
+          for permitted in "${allow[@]}"; do
+            # No site-only snapshot yet if the first reveal check failed.
+            if [[ -e "$permitted" ]]; then git add -- "$permitted"; fi
+          done
+          if git diff --cached --quiet; then exit 0; fi
+          # Haber derlemesi eşzamanlı değiştiyse eski sayfaların üstüne yazma. Sonraki saat denemesi yeniden okur.
+          git fetch origin main
+          if [[ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]]; then
+            echo "Ana dal değişti; bu koşunun çıktısı gönderilmeyecek."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "epic: doğrulanmış TR fırsatları"
+          git push origin HEAD:main
+

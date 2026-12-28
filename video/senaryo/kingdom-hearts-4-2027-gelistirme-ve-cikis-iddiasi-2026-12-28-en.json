@@ -1,0 +1,88 @@
+{
+ "id": "kingdom-hearts-4-2027-gelistirme-ve-cikis-iddiasi-2026-12-28",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Development could finish and launch in 2027. Eurogamer reports new comments from Kingdom Hearts 4 co-director Tai Yasue, though unconfirmed.",
+   "veri": {
+    "ust_etiket": "CLAIM",
+    "baslik": "Claim: Kingdom Hearts 4 in 2027",
+    "vurgu": [
+     "Claim",
+     "2027"
+    ]
+   },
+   "alt_kart": {
+    "simge": "haber",
+    "baslik": "UNCONFIRMED REPORT",
+    "alt": "Reported by Eurogamer, Dec 28, 2026"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "According to Eurogamer, Yasue told Famitsu the team will give its all to finish in 2027, teasing one of the series' biggest games with world-based gameplay.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Eurogamer",
+    "alinti": "Yasue reportedly said 2027 will be the year they finish development and release the game, with gameplay changing by world."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "FAMITSU FEATURE",
+    "alt": "Translated by Gematsu"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Eurogamer notes the game is coming to PS5, Xbox Series X/S, Switch 2, and PC, alongside a Pixar Coco world.",
+   "veri": {
+    "baslik": "PLANNED PLATFORMS",
+    "platformlar": [
+     "PS5",
+     "Switch 2",
+     "PC"
+    ],
+    "sayilar": [],
+    "not": "2027 target — no new official confirmation"
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "FOUR PLATFORMS",
+    "alt": "Pixar Coco world also noted"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Do you think Kingdom Hearts 4 will make 2027?",
+   "veri": {
+    "cagri": "Full story on Control A Game",
+    "alt": "ctrl-agame.com — Will it make 2027?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Full details on our site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

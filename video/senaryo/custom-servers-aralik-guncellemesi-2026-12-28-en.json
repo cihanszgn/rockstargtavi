@@ -1,0 +1,95 @@
+{
+ "id": "custom-servers-aralik-guncellemesi-2026-12-28",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Four new event templates are coming to Once Human Custom Servers. A rebuilt Event System brings custom rewards and leaderboards.",
+   "veri": {
+    "ust_etiket": "UPDATE",
+    "baslik": "Once Human: Custom Servers Update",
+    "vurgu": [
+     "Custom Servers",
+     "Update"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "CUSTOM SERVERS",
+    "alt": "New Custom Servers Event System"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Hosts can play as a boss, run Glory Raid across all scenarios, or launch Hyper Brawl with up to 10 phases in RaidZone. Each event supports up to 3 settlement rules, with rewards sent by in-game mail.",
+   "veri": {
+    "baslik": "Four Launch Templates",
+    "maddeler": [
+     {
+      "metin": "Challenge the Server Host: Asymmetric boss PvP"
+     },
+     {
+      "metin": "Glory Raid: Hive and individual rankings"
+     },
+     {
+      "metin": "Hyper Brawl: Up to 10 Safe Zone phases"
+     },
+     {
+      "metin": "Leaderboard: New fishing catch categories"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "EVENT SYSTEM",
+    "alt": "Up to 3 rules per event"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "The update goes live on December 30 PT, and older event settings must be recreated under Event Settings.",
+   "veri": {
+    "etiket": "RELEASE DATE",
+    "tarih": "December 30",
+    "not": "Launching December 30 PT"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "DECEMBER 30 PT",
+    "alt": "Finalizing starts about 10 min later"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which template will you try first?",
+   "veri": {
+    "cagri": "Full details on our site",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
