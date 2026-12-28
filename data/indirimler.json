@@ -1,5 +1,5 @@
 {
- "guncel": "2026-12-27T11:18:20Z",
+ "guncel": "2026-12-28T13:29:56Z",
  "kaynak": "https://www.cheapshark.com",
  "magazalar": [
   {
@@ -70,23 +70,6 @@
  ],
  "firsatlar": [
   {
-   "dealID": "EehG58d9A6HZoUzW4rtx17jiQC%2B2YAGWdLj%2BL5Q%2BSjE%3D",
-   "gameID": "302647",
-   "title": "UNBEATABLE",
-   "storeID": "25",
-   "salePrice": 0.0,
-   "normalPrice": 27.99,
-   "savings": 100.0,
-   "metacriticScore": 71,
-   "steamRatingText": "Very Positive",
-   "steamRatingPercent": 93,
-   "steamAppID": "2240620",
-   "releaseDate": 1765238400,
-   "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2240620/edfd3b280a3327c98115f2a2b0167ec2b5f840e7/capsule_231x87.jpg?t=1795793628",
-   "enDusuk": 0.0
-  },
-  {
    "dealID": "nF9%2FdPXYPajMwowT9vhxtb%2BbzqK%2FsuFSBFt5snmLx24%3D",
    "gameID": "273928",
    "title": "Suicide Squad: Kill the Justice League",
@@ -119,6 +102,23 @@
    "dealRating": 10.0,
    "thumb": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-digitalplus-edition-steam/cover-180-1a15a6.jpg",
    "enDusuk": 6.75
+  },
+  {
+   "dealID": "CY0qkv0hCaks4qtSWhqd1Y0V4px%2B2%2BKDVuagr%2FKS7FE%3D",
+   "gameID": "233317",
+   "title": "Watch Dogs Legion Deluxe Edition",
+   "storeID": "27",
+   "salePrice": 9.69,
+   "normalPrice": 69.99,
+   "savings": 86.16,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://store.ubisoft.com/dw/image/v2/ABBS_PRD/on/demandware.static/-/Sites-masterCatalog/default/dw4954dda5/images/large/60c1d9160d253c133844ea16.jpg?sw=197&amp;sh=261&amp;sm=fit",
+   "enDusuk": 6.49
   },
   {
    "dealID": "RQOvZtfJANbexKgCW1RpkgzNp%2Beklz65sWIDTaoa484%3D",
@@ -155,6 +155,23 @@
    "enDusuk": 5.68
   },
   {
+   "dealID": "RxxggACqRHgsu0EmJuCXPgQJRla%2FEXe5VOGtDIGQsRs%3D",
+   "gameID": "153679",
+   "title": "Watch_Dogs 2 Gold Edition",
+   "storeID": "27",
+   "salePrice": 10.99,
+   "normalPrice": 79.99,
+   "savings": 86.26,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://images.greenmangaming.com/b862c5cae355443f879809fc20eec404/e1d34e22dd2e4d3196a8e0c77b07c778.jpg",
+   "enDusuk": 3.6
+  },
+  {
    "dealID": "r5WMNvjeIMvCavj0Pe1YLAdiIdKLxN%2FdfvROJbUNLH4%3D",
    "gameID": "233552",
    "title": "RiMS Ultimate Edition",
@@ -170,6 +187,57 @@
    "dealRating": 10.0,
    "thumb": "https://sttc.gamersgate.com/images/product/rims-ultimate-edition/cover-180-18e225.jpg",
    "enDusuk": 3.47
+  },
+  {
+   "dealID": "qCU4ZgDcHl8kipBvsaApVzExeaEGqC02x70M225%2Fo78%3D",
+   "gameID": "169242",
+   "title": "Far Cry 5 Gold Edition",
+   "storeID": "27",
+   "salePrice": 12.4,
+   "normalPrice": 89.99,
+   "savings": 86.22,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://images.greenmangaming.com/343728a3ccce4911b335aad397b6cae3/a3b2074aa80e4e81b525aa0ec4a3acdc.jpg",
+   "enDusuk": 9.0
+  },
+  {
+   "dealID": "HLnRXZSdtCMgnu3kLeWF638PDaJL0L4bXsY6rD7AgMw%3D",
+   "gameID": "283720",
+   "title": "FOR HONOR Year 8 Ultimate Edition",
+   "storeID": "27",
+   "salePrice": 12.4,
+   "normalPrice": 89.99,
+   "savings": 86.22,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://images.greenmangaming.com/f6af9f2dcf394f3baed307615e8e8434/9e90ef09574d4bd092fdd998007a444b.jpg",
+   "enDusuk": 8.1
+  },
+  {
+   "dealID": "T5Wru6uGF5MuMNBPdQA8I9kKTclq0NR2bjOZR7FarP4%3D",
+   "gameID": "198630",
+   "title": "Far Cry 5 and Far Cry New Dawn Deluxe Edition Bundle",
+   "storeID": "27",
+   "salePrice": 13.75,
+   "normalPrice": 99.99,
+   "savings": 86.25,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://us.gamesplanet.com/acache/38/84/3/us/packshot-15e4521b618ad2aeaf5d8e1a318da076.jpg",
+   "enDusuk": 13.5
   },
   {
    "dealID": "ut1jqPlDrAYP%2BfA%2BWwDTf7DX%2B69aQWre5UlfuOLtLwE%3D",
@@ -238,6 +306,23 @@
    "dealRating": 10.0,
    "thumb": "https://sttc.gamersgate.com/images/product/the-book-of-unwritten-tales-collection/cover-180-72dc4c.jpg",
    "enDusuk": 3.99
+  },
+  {
+   "dealID": "EmJ2sFwIVwBIsvgbzfxl%2B8ukwrscS7sB6wam4YzwCzw%3D",
+   "gameID": "233349",
+   "title": "Far Cry New Dawn Ultimate Edition",
+   "storeID": "27",
+   "salePrice": 17.81,
+   "normalPrice": 129.99,
+   "savings": 86.3,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://store.ubisoft.com/dw/image/v2/ABBS_PRD/on/demandware.static/-/Sites-masterCatalog/en_US/dw4bb6e192/images/large/5c462fff88a7e33b38290e49.jpg?sw=197&amp;sh=261&amp;sm=fit",
+   "enDusuk": 13.0
   },
   {
    "dealID": "Bq2LLzlAGJK5DYlt2NV7xu14hAR%2Fbw%2FkIiACu1nXROE%3D",
@@ -359,6 +444,23 @@
    "enDusuk": 7.99
   },
   {
+   "dealID": "JNQDQFegQby4K%2BRz6Wm8iQ7vrA44SVegf7vZXoedke0%3D",
+   "gameID": "278173",
+   "title": "The Crew Motorfest Deluxe Edition",
+   "storeID": "27",
+   "salePrice": 14.65,
+   "normalPrice": 79.99,
+   "savings": 81.69,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://images.greenmangaming.com/1aee68657c394446a9c7f50ea9ebe0ae/63a3d6ebed764c71835119b2bac0829a.jpg",
+   "enDusuk": 7.2
+  },
+  {
    "dealID": "fYnuwa6Wo4bsWJriS6m72su%2BXwtlDaqzaMQuTaQY%2Bj4%3D",
    "gameID": "213719",
    "title": "Omega Labyrinth Life - Deluxe Edition",
@@ -384,12 +486,12 @@
    "normalPrice": 99.99,
    "savings": 90.01,
    "metacriticScore": 0,
-   "steamRatingText": "Overwhelmingly Positive",
-   "steamRatingPercent": 95,
+   "steamRatingText": "Very Positive",
+   "steamRatingPercent": 92,
    "steamAppID": "1572270",
    "releaseDate": 1616630400,
    "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4312850/debd684f836f828c88ac9b9997cc619a16350181/capsule_231x87.jpg?t=1796970338",
+   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1572270/capsule_231x87.jpg?t=1678492398",
    "enDusuk": 3.99
   },
   {
@@ -529,6 +631,40 @@
    "enDusuk": 11.39
   },
   {
+   "dealID": "ruE3EUqgjlVU9KYE%2Bqlt76%2BRfutGLY6IvRigl%2FrUyY8%3D",
+   "gameID": "202373",
+   "title": "Watch Dogs: Legion Gold Edition",
+   "storeID": "27",
+   "salePrice": 18.26,
+   "normalPrice": 99.99,
+   "savings": 81.74,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://store.ubisoft.com/dw/image/v2/ABBS_PRD/on/demandware.static/-/Sites-masterCatalog/en_US/dw5ddf69eb/images/large/5cec2d8639798c0870c07699.jpg?sw=197&amp;sh=261&amp;sm=fit",
+   "enDusuk": 10.0
+  },
+  {
+   "dealID": "WQtSpdF4JKinnj2zU6sG3plCHOVi3bpm1qXvcKDGWx8%3D",
+   "gameID": "283120",
+   "title": "Unite Special Edition",
+   "storeID": "25",
+   "salePrice": 23.99,
+   "normalPrice": 159.99,
+   "savings": 85.01,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://cdn1.epicgames.com/spt-assets/6bbb1f28256f4487861ade0140405ef3/rpg-maker-unite-x75y7.png",
+   "enDusuk": 23.99
+  },
+  {
    "dealID": "GQYhHzOtQcCuICwD5sXBHG91ZHdsyxYRQbVgR%2Bs4Kbc%3D",
    "gameID": "204097",
    "title": "Need for Speed Heat Deluxe Edition",
@@ -580,6 +716,23 @@
    "enDusuk": 16.36
   },
   {
+   "dealID": "QBVpy%2Fp4CF2Ipz6aG%2BWdXuKAJ0D1PZTaAx2ZzaTXQPA%3D",
+   "gameID": "202374",
+   "title": "Watch Dogs: Legion Ultimate Edition",
+   "storeID": "27",
+   "salePrice": 21.87,
+   "normalPrice": 119.99,
+   "savings": 81.77,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://us.gamesplanet.com/acache/53/84/4/us/packshot-3135abc6c60409ceee405e0c43121776.jpg",
+   "enDusuk": 16.49
+  },
+  {
    "dealID": "OdeM7qNg%2BMU8PRSFbbLMRYEP33iCTpZ%2BoG1PLLyuG%2Bw%3D",
    "gameID": "250309",
    "title": "Hogwarts Legacy: Deluxe Edition",
@@ -595,6 +748,23 @@
    "dealRating": 10.0,
    "thumb": "https://sttc.gamersgate.com/images/product/hogwarts-legacy-deluxe-edition/cover-180-5788a0.jpg",
    "enDusuk": 5.81
+  },
+  {
+   "dealID": "ZKLYesQuINLsPYYugahi%2FWBHrLLj19YOoeZ4l5AXNQk%3D",
+   "gameID": "288410",
+   "title": "X4: Community of Planets Edition (2024)",
+   "storeID": "2",
+   "salePrice": 20.0,
+   "normalPrice": 99.99,
+   "savings": 80.0,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://sttc.gamersgate.com/images/product/x4-community-of-planets-edition-2024/cover-180-1f1c61.jpg",
+   "enDusuk": 20.0
   },
   {
    "dealID": "1B13cehLIR625D7BKAyCQgIzwyPAK7%2BT2J6beGDwJmg%3D",
@@ -614,21 +784,21 @@
    "enDusuk": 9.35
   },
   {
-   "dealID": "KKwQ6766FtagX2nPLLoyc%2FpWQ9Qv2TKRK%2F52mxgXxEw%3D",
-   "gameID": "227495",
-   "title": "SCARLET NEXUS Deluxe Edition",
-   "storeID": "27",
-   "salePrice": 10.37,
-   "normalPrice": 79.99,
-   "savings": 87.04,
+   "dealID": "4ULWVn7y7r3lDsGPrz626CbCK0IDgViVUmdWOT6NcR0%3D",
+   "gameID": "151359",
+   "title": "Egosoft Collection",
+   "storeID": "2",
+   "salePrice": 18.0,
+   "normalPrice": 89.99,
+   "savings": 80.0,
    "metacriticScore": 0,
    "steamRatingText": null,
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
    "dealRating": 10.0,
-   "thumb": "https://sttc.gamersgate.com/images/product/scarlet-nexus-deluxe/cover-180-b1cf17.jpg",
-   "enDusuk": 8.95
+   "thumb": "https://sttc.gamersgate.com/images/product/egosoft-collection/cover-180-9675c7.jpg",
+   "enDusuk": 17.84
   },
   {
    "dealID": "o1xlhLpb3VyKF7qgLENW3eVPY0GWlZJTHsDUoEY%2FUvU%3D",
@@ -680,57 +850,6 @@
    "dealRating": 10.0,
    "thumb": "https://cdn.fanatical.com/production/product/400x225/84c9abcd-0085-40bf-bb00-c3ff9b423e4a.jpeg",
    "enDusuk": 5.77
-  },
-  {
-   "dealID": "GbuwYYGcMsW8hFsmf9xqtSqxJDG2ePqShKtL%2B3hcgdM%3D",
-   "gameID": "237067",
-   "title": "Middle-earth: The Shadow Bundle",
-   "storeID": "23",
-   "salePrice": 5.9,
-   "normalPrice": 69.99,
-   "savings": 91.57,
-   "metacriticScore": 0,
-   "steamRatingText": "Very Positive",
-   "steamRatingPercent": 90,
-   "steamAppID": "648168",
-   "releaseDate": 0,
-   "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/648168/capsule_231x87.jpg?t=1773778564",
-   "enDusuk": 5.59
-  },
-  {
-   "dealID": "OdCKe107lqKxgMVPq1CjObTbgF0lF3ewrwLsKibrAS8%3D",
-   "gameID": "242112",
-   "title": "The Quarry Deluxe Edition",
-   "storeID": "23",
-   "salePrice": 5.93,
-   "normalPrice": 69.99,
-   "savings": 91.53,
-   "metacriticScore": 0,
-   "steamRatingText": null,
-   "steamRatingPercent": 0,
-   "steamAppID": null,
-   "releaseDate": 0,
-   "dealRating": 10.0,
-   "thumb": "https://sttc.gamersgate.com/images/product/the-quarry-deluxe-edition/cover-180-c14ad4.jpg",
-   "enDusuk": 5.86
-  },
-  {
-   "dealID": "MPCjswiIjElCZZau8W23nE39vyXSb%2FUd00SQQrfjSyw%3D",
-   "gameID": "237593",
-   "title": "TEKKEN 7 - Originals Edition",
-   "storeID": "23",
-   "salePrice": 11.6,
-   "normalPrice": 89.99,
-   "savings": 87.11,
-   "metacriticScore": 0,
-   "steamRatingText": null,
-   "steamRatingPercent": 0,
-   "steamAppID": null,
-   "releaseDate": 0,
-   "dealRating": 10.0,
-   "thumb": "https://sttc.gamersgate.com/images/product/tekken-7-originals-edition/cover-180-80f2e1.jpg",
-   "enDusuk": 7.87
   }
  ]
 }
