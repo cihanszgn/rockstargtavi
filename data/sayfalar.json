@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"a984179c93fe",
+"155f9e751a05",
 "2026-12-28"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"e3729e2453a2",
+"83b1f25ea2fd",
 "2026-12-28"
 ],
 "de/spiele/apex-legends.html": [
@@ -431,6 +431,10 @@
 "e3bbccdb697e",
 "2026-12-15"
 ],
+"de/thema/giveaway.html": [
+"5f6161db5e46",
+"2026-12-28"
+],
 "de/thema/grindinggeargames.html": [
 "509e4c6c69c1",
 "2026-12-28"
@@ -576,7 +580,7 @@
 "2026-12-28"
 ],
 "de/thema/tur-haber.html": [
-"bd92d270fa30",
+"9f620fdbf1c4",
 "2026-12-28"
 ],
 "de/thema/tur-indirim.html": [
@@ -616,7 +620,7 @@
 "2026-11-22"
 ],
 "de/thema/xbox.html": [
-"ece3d707dfd5",
+"01540e371667",
 "2026-12-28"
 ],
 "de/thema/xboxgamepass.html": [
@@ -664,7 +668,7 @@
 "2026-12-28"
 ],
 "en/game-news.html": [
-"a711a8b1512f",
+"789ff4f1bc87",
 "2026-12-28"
 ],
 "en/game/apex-legends.html": [
@@ -948,7 +952,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"3676f0eaab0b",
+"296c17abfbb6",
 "2026-12-28"
 ],
 "en/languages.html": [
@@ -1078,6 +1082,10 @@
 "en/tag/gamepass.html": [
 "5156a59b837c",
 "2026-12-15"
+],
+"en/tag/giveaway.html": [
+"776065b3f908",
+"2026-12-28"
 ],
 "en/tag/grindinggeargames.html": [
 "c70aaa2bbfa1",
@@ -1224,7 +1232,7 @@
 "2026-12-28"
 ],
 "en/tag/tur-haber.html": [
-"c2f26d2488ac",
+"a60a0601ee02",
 "2026-12-28"
 ],
 "en/tag/tur-indirim.html": [
@@ -1264,7 +1272,7 @@
 "2026-11-22"
 ],
 "en/tag/xbox.html": [
-"ce103ad9c080",
+"1aa3c26bfe1c",
 "2026-12-28"
 ],
 "en/tag/xboxgamepass.html": [
@@ -1376,7 +1384,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"598a28336434",
+"a6089a3ec47f",
 "2026-12-28"
 ],
 "es/juego/apex-legends.html": [
@@ -1592,7 +1600,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"f703cd15f630",
+"9920130f86d2",
 "2026-12-28"
 ],
 "es/ofertas.html": [
@@ -1714,6 +1722,10 @@
 "es/tema/gamepass.html": [
 "d34401f6362c",
 "2026-12-15"
+],
+"es/tema/giveaway.html": [
+"7e4376b93780",
+"2026-12-28"
 ],
 "es/tema/grindinggeargames.html": [
 "ba25cbe4d1a8",
@@ -1860,7 +1872,7 @@
 "2026-12-28"
 ],
 "es/tema/tur-haber.html": [
-"a783093e637e",
+"6c2b87b4e787",
 "2026-12-28"
 ],
 "es/tema/tur-indirim.html": [
@@ -1896,7 +1908,7 @@
 "2026-11-22"
 ],
 "es/tema/xbox.html": [
-"d57425988862",
+"b54b7229106e",
 "2026-12-28"
 ],
 "es/tema/xboxgamepass.html": [
@@ -2022,6 +2034,10 @@
 "etiket/gamepass.html": [
 "ce8c8a532b84",
 "2026-12-15"
+],
+"etiket/giveaway.html": [
+"3d9f13da52e8",
+"2026-12-28"
 ],
 "etiket/grindinggeargames.html": [
 "3f2ec35b1020",
@@ -2168,7 +2184,7 @@
 "2026-12-28"
 ],
 "etiket/tur-haber.html": [
-"eabf7ae17f68",
+"50db72e75997",
 "2026-12-28"
 ],
 "etiket/tur-indirim.html": [
@@ -2204,7 +2220,7 @@
 "2026-11-22"
 ],
 "etiket/xbox.html": [
-"3c4c8ccb33eb",
+"e3ac26c35960",
 "2026-12-28"
 ],
 "etiket/xboxgamepass.html": [
@@ -2232,7 +2248,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"cf31ca9d3373",
+"a62f05bb3aea",
 "2026-12-28"
 ],
 "fr/calendrier-sorties.html": [
@@ -2320,7 +2336,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"584cdc25f1c5",
+"7f61d39ac1c5",
 "2026-12-28"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2655,6 +2671,10 @@
 "abd05035d588",
 "2026-12-15"
 ],
+"fr/sujet/giveaway.html": [
+"cf952b901447",
+"2026-12-28"
+],
 "fr/sujet/grindinggeargames.html": [
 "5e221f08c83b",
 "2026-12-28"
@@ -2800,7 +2820,7 @@
 "2026-12-28"
 ],
 "fr/sujet/tur-haber.html": [
-"6c3a6226e21f",
+"fce71aa94afb",
 "2026-12-28"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -2836,7 +2856,7 @@
 "2026-11-22"
 ],
 "fr/sujet/xbox.html": [
-"58707e9716c3",
+"78e4c8a41440",
 "2026-12-28"
 ],
 "fr/sujet/xboxgamepass.html": [
@@ -2896,7 +2916,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"383bd1ff1e14",
+"49a98a960ef1",
 "2026-12-28"
 ],
 "indirimler.html": [
@@ -2916,7 +2936,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"8ec76436daee",
+"d2443c08c6f2",
 "2026-12-28"
 ],
 "nl/games/apex-legends.html": [
@@ -3204,7 +3224,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"51b707289af5",
+"e259b914ddb9",
 "2026-12-28"
 ],
 "nl/nieuws.html": [
@@ -3314,6 +3334,10 @@
 "nl/onderwerp/gamepass.html": [
 "ce64bb127f5e",
 "2026-12-15"
+],
+"nl/onderwerp/giveaway.html": [
+"5ccc6898720b",
+"2026-12-28"
 ],
 "nl/onderwerp/grindinggeargames.html": [
 "1fca8f5fbe5a",
@@ -3460,7 +3484,7 @@
 "2026-12-28"
 ],
 "nl/onderwerp/tur-haber.html": [
-"49835d6f1e2f",
+"e19dec1a067c",
 "2026-12-28"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -3500,7 +3524,7 @@
 "2026-11-22"
 ],
 "nl/onderwerp/xbox.html": [
-"3262e5d71fa9",
+"f96a038f3744",
 "2026-12-28"
 ],
 "nl/onderwerp/xboxgamepass.html": [
@@ -3544,7 +3568,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"4d26ac54e3f8",
+"6cd8cf6cbc83",
 "2026-12-28"
 ],
 "oyun/apex-legends.html": [
@@ -4035,6 +4059,10 @@
 "5d1f1a44b2b5",
 "2026-12-15"
 ],
+"zh/huati/giveaway.html": [
+"79616623cabd",
+"2026-12-28"
+],
 "zh/huati/grindinggeargames.html": [
 "c93a67fdee29",
 "2026-12-28"
@@ -4180,7 +4208,7 @@
 "2026-12-28"
 ],
 "zh/huati/tur-haber.html": [
-"904d0efa75c7",
+"41f2905f1c4c",
 "2026-12-28"
 ],
 "zh/huati/tur-indirim.html": [
@@ -4220,7 +4248,7 @@
 "2026-11-22"
 ],
 "zh/huati/xbox.html": [
-"938752d9c3b1",
+"14711e07cd17",
 "2026-12-28"
 ],
 "zh/huati/xboxgamepass.html": [
@@ -4244,7 +4272,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"f480cb1e3268",
+"1fce2e53258d",
 "2026-12-28"
 ],
 "zh/laiyuan.html": [
@@ -4268,7 +4296,7 @@
 "2026-12-27"
 ],
 "zh/youxi-xinwen.html": [
-"6da0f1af1db7",
+"4ab1675a536b",
 "2026-12-28"
 ],
 "zh/youxi/apex-legends.html": [
