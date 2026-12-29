@@ -1,5 +1,5 @@
 {
- "guncel": "2026-12-28T13:29:56Z",
+ "guncel": "2026-12-29T12:53:06Z",
  "kaynak": "https://www.cheapshark.com",
  "magazalar": [
   {
@@ -325,6 +325,23 @@
    "enDusuk": 13.0
   },
   {
+   "dealID": "kLfuyLyZJgNuObTJCt4wjmEqDdaf23ZyHy6AQzWv0dc%3D",
+   "gameID": "287418",
+   "title": "Test Drive Unlimited Solar Crown  Gold Edition",
+   "storeID": "23",
+   "salePrice": 14.36,
+   "normalPrice": 79.99,
+   "savings": 82.05,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://sttc.gamersgate.com/images/product/test-drive-unlimited-solar-crown-gold-edition/cover-180-c93df1.jpg",
+   "enDusuk": 10.39
+  },
+  {
    "dealID": "Bq2LLzlAGJK5DYlt2NV7xu14hAR%2Fbw%2FkIiACu1nXROE%3D",
    "gameID": "210040",
    "title": "One Punch Man: A Hero Nobody Knows Deluxe Edition",
@@ -391,23 +408,6 @@
    "dealRating": 10.0,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/75825/capsule_231x87.jpg?t=1705948029",
    "enDusuk": 2.81
-  },
-  {
-   "dealID": "kLfuyLyZJgNuObTJCt4wjmEqDdaf23ZyHy6AQzWv0dc%3D",
-   "gameID": "287418",
-   "title": "Test Drive Unlimited Solar Crown  Gold Edition",
-   "storeID": "23",
-   "salePrice": 11.95,
-   "normalPrice": 79.99,
-   "savings": 85.06,
-   "metacriticScore": 0,
-   "steamRatingText": null,
-   "steamRatingPercent": 0,
-   "steamAppID": null,
-   "releaseDate": 0,
-   "dealRating": 10.0,
-   "thumb": "https://sttc.gamersgate.com/images/product/test-drive-unlimited-solar-crown-gold-edition/cover-180-c93df1.jpg",
-   "enDusuk": 10.39
   },
   {
    "dealID": "U2ne5odE6WKyoSROQN8D2OX2aRN8CJrxoFxZ%2BktLaHg%3D",
@@ -486,12 +486,12 @@
    "normalPrice": 99.99,
    "savings": 90.01,
    "metacriticScore": 0,
-   "steamRatingText": "Very Positive",
-   "steamRatingPercent": 92,
+   "steamRatingText": "Overwhelmingly Positive",
+   "steamRatingPercent": 95,
    "steamAppID": "1572270",
    "releaseDate": 1616630400,
    "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1572270/capsule_231x87.jpg?t=1678492398",
+   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4312850/debd684f836f828c88ac9b9997cc619a16350181/capsule_231x87.jpg?t=1796970338",
    "enDusuk": 3.99
   },
   {
@@ -594,7 +594,7 @@
    "releaseDate": 0,
    "dealRating": 10.0,
    "thumb": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-legendary-edition-steam/cover-180-27439c.jpg",
-   "enDusuk": 8.45
+   "enDusuk": 8.49
   },
   {
    "dealID": "IZE0Ktezh1S5r0%2BqSsR5WLWa1iGWK1%2ByLqV5ThFmzUM%3D",
@@ -728,7 +728,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://us.gamesplanet.com/acache/53/84/4/us/packshot-3135abc6c60409ceee405e0c43121776.jpg",
    "enDusuk": 16.49
   },
@@ -745,7 +745,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://sttc.gamersgate.com/images/product/hogwarts-legacy-deluxe-edition/cover-180-5788a0.jpg",
    "enDusuk": 5.81
   },
@@ -762,7 +762,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://sttc.gamersgate.com/images/product/x4-community-of-planets-edition-2024/cover-180-1f1c61.jpg",
    "enDusuk": 20.0
   },
@@ -779,7 +779,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.8,
    "thumb": "https://sttc.gamersgate.com/images/product/ni-no-kunitm-ii-revenant-kingdom-the-princes-edition/cover-180-b6d878.jpg",
    "enDusuk": 9.35
   },
@@ -796,7 +796,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.8,
    "thumb": "https://sttc.gamersgate.com/images/product/egosoft-collection/cover-180-9675c7.jpg",
    "enDusuk": 17.84
   },
@@ -813,7 +813,7 @@
    "steamRatingPercent": 90,
    "steamAppID": "785847",
    "releaseDate": 1667260800,
-   "dealRating": 10.0,
+   "dealRating": 9.8,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/785847/capsule_231x87.jpg?t=1698432746",
    "enDusuk": 5.77
   },
@@ -830,7 +830,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.8,
    "thumb": "https://www.indiegalacdn.com/get_store_img?img=store-img_game/games/medium/924970_deluxe.jpg&s=medium",
    "enDusuk": 7.69
   },
@@ -847,7 +847,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.8,
    "thumb": "https://cdn.fanatical.com/production/product/400x225/84c9abcd-0085-40bf-bb00-c3ff9b423e4a.jpeg",
    "enDusuk": 5.77
   }
