@@ -1,0 +1,91 @@
+{
+ "id": "silent-hill-ikinci-ucuncu-dalga-remake-2026-12-29",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Des nouvelles du remake de Silent Hill 1 se préparent. Selon Eurogamer, Konami vise une deuxième et une troisième vague de jeux.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Nouvelles vagues Silent Hill et remake",
+    "vurgu": [
+     "Nouvelles vagues"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "RUMEUR SILENT HILL",
+    "alt": "Rapporté par Eurogamer"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Eurogamer s'appuie sur le dossier de Famitsu, où le producteur Motoi Okamoto évoque ses projets pour 2027 sans confirmation officielle indépendante.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Eurogamer",
+    "alinti": "Motoi Okamoto a choisi la prochaine vague et celle d'après comme mot-clé pour 2027 dans Famitsu."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE : EUROGAMER",
+    "alt": "Sans confirmation officielle"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Après Silent Hill: Townfall, Konami aurait livré tous les jeux annoncés en 2022. Bloober Team travaille sur le remake de 1999, sans date précise pour les prochaines annonces.",
+   "veri": {
+    "baslik": "POINTS CLÉS",
+    "maddeler": [
+     {
+      "metin": "Tous les jeux annoncés en 2022 sont sortis"
+     },
+     {
+      "metin": "Bloober Team développe le remake de 1999"
+     },
+     {
+      "metin": "Aucune date pour les prochaines infos"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "LES FAITS CLÉS",
+    "alt": "Bloober Team et 2027"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Qu'attendez-vous le plus du remake de Silent Hill 1 ?",
+   "veri": {
+    "cagri": "Prêt pour le remake de Silent Hill 1 ?",
+    "alt": "Tout est sur notre site, Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Tout est sur notre site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

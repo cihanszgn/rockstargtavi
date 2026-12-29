@@ -1,0 +1,91 @@
+{
+ "id": "gta-vi-mallory-wu-rockstar-nda-afisleri-2026-12-29",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Seis años de secreto y ninguna foto en el estudio. Según IGN, Mallory Wu detalló las estrictas reglas de confidencialidad de GTA VI.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "GTA VI: Estricto NDA y veto a fotos",
+    "vurgu": [
+     "veto a fotos"
+    ]
+   },
+   "alt_kart": {
+    "simge": "haber",
+    "baslik": "GTA VI ENTRE BASTIDORES",
+    "alt": "Informe sobre el NDA vía IGN"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "IGN informa que, tras una infracción del acuerdo, el reparto recibió un correo recordatorio sobre el NDA aproximadamente un mes antes del lanzamiento.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "Tras una infracción del acuerdo, todos habrían recibido un correo recordatorio un mes antes del lanzamiento."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "FUENTE: IGN",
+    "alt": "Sin confirmación oficial"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Wu habría empezado en 2020 con audiciones bajo nombres en clave, personajes falsos y carteles contra fotografías en el estudio de Long Island.",
+   "veri": {
+    "baslik": "DETALLES REPORTADOS",
+    "maddeler": [
+     {
+      "metin": "Seis años de secreto desde 2020"
+     },
+     {
+      "metin": "Carteles contra fotos en el estudio de Long Island"
+     },
+     {
+      "metin": "Audiciones con nombres en clave y diálogos falsos"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "REGLAS DE SECRETO",
+    "alt": "Declaraciones de Mallory Wu"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Podrías guardar un secreto así durante seis años?",
+   "veri": {
+    "cagri": "Todos los detalles en nuestra web",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias diarias de juegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

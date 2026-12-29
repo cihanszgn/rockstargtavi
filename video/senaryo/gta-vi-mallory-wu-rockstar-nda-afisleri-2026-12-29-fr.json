@@ -1,0 +1,91 @@
+{
+ "id": "gta-vi-mallory-wu-rockstar-nda-afisleri-2026-12-29",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Six ans de secret, aucune photo dans le studio. Selon IGN, Mallory Wu a décrit le strict accord de confidentialité de GTA VI.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "GTA VI : NDA strict et photos interdites",
+    "vurgu": [
+     "photos interdites"
+    ]
+   },
+   "alt_kart": {
+    "simge": "haber",
+    "baslik": "COULISSES DE GTA VI",
+    "alt": "Récit sur le NDA via IGN"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "D'après IGN, après une infraction à l'accord, toute la distribution aurait reçu un courriel de rappel environ un mois avant la sortie du jeu.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "Après une infraction au NDA, toute la distribution aurait reçu un courriel de rappel un mois avant la sortie."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE : IGN",
+    "alt": "Sans confirmation officielle"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Elle aurait débuté en 2020 avec des auditions sous noms de code, de faux personnages et des affiches d'interdiction dans le studio de Long Island.",
+   "veri": {
+    "baslik": "DÉTAILS RAPPORTÉS",
+    "maddeler": [
+     {
+      "metin": "Six ans de secret depuis 2020"
+     },
+     {
+      "metin": "Affiches anti-photos au studio de Long Island"
+     },
+     {
+      "metin": "Auditions avec noms de code et fausses répliques"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "RÈGLES DE SECRET",
+    "alt": "Propos de Mallory Wu"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Pourrais-tu garder un tel secret pendant six ans ?",
+   "veri": {
+    "cagri": "Tout est sur notre site",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actualités jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

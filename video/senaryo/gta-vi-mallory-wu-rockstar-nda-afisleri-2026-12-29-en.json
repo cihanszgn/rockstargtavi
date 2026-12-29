@@ -1,0 +1,91 @@
+{
+ "id": "gta-vi-mallory-wu-rockstar-nda-afisleri-2026-12-29",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Six years of secrecy, no photos in the studio. According to IGN, GTA VI actor Mallory Wu detailed Rockstar Games' strict NDA rules.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "GTA VI: Strict NDA and Photo Ban",
+    "vurgu": [
+     "Photo Ban"
+    ]
+   },
+   "alt_kart": {
+    "simge": "haber",
+    "baslik": "GTA VI BEHIND THE SCENES",
+    "alt": "Unverified NDA report via IGN"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "IGN reports that after someone broke the nondisclosure agreement, Rockstar Games emailed the entire cast a reminder about a month before launch.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "After someone broke NDA, everyone reportedly got a reminder email roughly a month before launch."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE: IGN",
+    "alt": "Not officially confirmed"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Wu reportedly joined the project in 2020, auditioned with codenames and fake lines, and worked inside a Long Island studio filled with warning posters.",
+   "veri": {
+    "baslik": "REPORTED DETAILS",
+    "maddeler": [
+     {
+      "metin": "Six years of secrecy starting in 2020"
+     },
+     {
+      "metin": "No-photo posters across the Long Island studio"
+     },
+     {
+      "metin": "Auditions using codenames and fake characters"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "SECRECY RULES",
+    "alt": "From Mallory Wu's interview"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Could you keep a secret like this for six years?",
+   "veri": {
+    "cagri": "Read the full story on our site",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Daily gaming news"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "id": "gta-vi-mallory-wu-rockstar-nda-afisleri-2026-12-29",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Altı yıl süren sır, stüdyoda fotoğraf yasağı. IGN'e göre GTA VI oyuncusu Mallory Wu, Rockstar'ın katı kurallarını anlattı.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "GTA VI: Gizlilik ve Fotoğraf Yasağı",
+    "vurgu": [
+     "Fotoğraf Yasağı"
+    ]
+   },
+   "alt_kart": {
+    "simge": "haber",
+    "baslik": "GTA VI SAHNE ARKASI",
+    "alt": "IGN kaynaklı NDA iddiası"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "IGN'in aktardığına göre bir ihlal sonrası tüm kadroya hatırlatma e-postası gitti.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "Bir kişi gizlilik sözleşmesini ihlal edince çıkıştan yaklaşık bir ay önce herkese hatırlatma e-postası gönderildi."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "KAYNAK: IGN",
+    "alt": "Resmî teyit bulunmuyor"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Çalışmalar 2020'de başladı, seçmeler kod adlarıyla ve sahte rollerle yürütüldü.",
+   "veri": {
+    "baslik": "ÖNE ÇIKAN İDDİALAR",
+    "maddeler": [
+     {
+      "metin": "2020'de başlayan altı yıllık gizli çalışma"
+     },
+     {
+      "metin": "Long Island stüdyosunda fotoğraf yasağı afişleri"
+     },
+     {
+      "metin": "Kod adları ve sahte repliklerle seçmeler"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "GİZLİLİK KURALLARI",
+    "alt": "Mallory Wu açıklamaları"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sence altı yıl boyunca böyle bir sırrı saklayabilir miydin?",
+   "veri": {
+    "cagri": "Tüm detaylar sitemizde",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Günlük oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

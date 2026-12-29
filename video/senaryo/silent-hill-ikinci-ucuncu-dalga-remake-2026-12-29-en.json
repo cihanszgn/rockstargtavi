@@ -1,0 +1,91 @@
+{
+ "id": "silent-hill-ikinci-ucuncu-dalga-remake-2026-12-29",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "More Silent Hill 1 remake news is reportedly coming. According to Eurogamer, Konami wants second and third waves of games.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "New Silent Hill waves and remake news",
+    "vurgu": [
+     "remake news"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SILENT HILL RUMOR",
+    "alt": "Reported by Eurogamer"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Eurogamer cites Famitsu's year-end feature, where series producer Motoi Okamoto shared his 2027 ambitions without an independent official confirmation.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Eurogamer",
+    "alinti": "Producer Motoi Okamoto chose the next wave and the wave after that as his 2027 keyword in Famitsu."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE: EUROGAMER",
+    "alt": "No official confirmation"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Konami has delivered every title announced in 2022, including Silent Hill: Townfall. Bloober Team is developing the remake of the 1999 original, though no date was given for new details.",
+   "veri": {
+    "baslik": "KEY DETAILS",
+    "maddeler": [
+     {
+      "metin": "Every title announced in 2022 has launched"
+     },
+     {
+      "metin": "Bloober Team is remaking the 1999 original"
+     },
+     {
+      "metin": "No timeframe given for remake news"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "WHAT WE KNOW",
+    "alt": "Bloober Team and 2027"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. What do you want to see most in the Silent Hill 1 remake?",
+   "veri": {
+    "cagri": "Ready for the Silent Hill 1 remake?",
+    "alt": "Read the full story on Control A Game."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Full story on our site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

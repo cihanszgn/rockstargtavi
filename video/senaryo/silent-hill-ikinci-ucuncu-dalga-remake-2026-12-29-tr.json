@@ -1,0 +1,91 @@
+{
+ "id": "silent-hill-ikinci-ucuncu-dalga-remake-2026-12-29",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Silent Hill 1 remake için yeni bilgiler hazırlanıyor. Eurogamer'a göre Konami, seride yeni oyun dalgaları planlıyor.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "Silent Hill'de yeni dalgalar yolda",
+    "vurgu": [
+     "yeni dalgalar"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SILENT HILL İDDİASI",
+    "alt": "Eurogamer aktarımı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Eurogamer'ın Famitsu'ya dayandırdığı habere göre yapımcı Motoi Okamoto, 2027 odağını sonraki dalgalar olarak özetledi.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Eurogamer",
+    "alinti": "Motoi Okamoto, 2027 anahtar ifadesini sonraki dalga ve ondan sonraki dalga olarak seçti."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "KAYNAK: EUROGAMER",
+    "alt": "Resmî doğrulama yok"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "2022'de duyurulan tüm oyunlar çıktı. 1999 yapımı ilk oyunu Bloober Team yeniliyor, ancak yeni haberler için tarih verilmedi.",
+   "veri": {
+    "baslik": "ÖNE ÇIKANLAR",
+    "maddeler": [
+     {
+      "metin": "2022'de duyurulan tüm oyunlar çıktı"
+     },
+     {
+      "metin": "1999 yapımı ilk oyunu Bloober Team yeniliyor"
+     },
+     {
+      "metin": "Yeni haberler için tarih verilmedi"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "TEMEL DETAYLAR",
+    "alt": "Bloober Team ve 2027"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. İlk oyunun yeniden yapımında en çok neyi görmek istersin?",
+   "veri": {
+    "cagri": "Silent Hill 1 remake için hazır mısın?",
+    "alt": "Tamamı sitemizde, Control A Game'de."
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Tüm detaylar sitede"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
