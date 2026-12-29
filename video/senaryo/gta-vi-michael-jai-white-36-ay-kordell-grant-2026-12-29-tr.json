@@ -1,0 +1,92 @@
+{
+ "id": "gta-vi-michael-jai-white-36-ay-kordell-grant-2026-12-29",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "36 ay çalıştı ama hiç oyun oynamıyor. 3DJuegos'a göre Michael Jai White, GTA VI'da Kordell Grant'i canlandırdı.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "GTA VI İÇİN 36 AY ÇALIŞTI, OYNAMIYOR",
+    "vurgu": [
+     "36 AY",
+     "OYNAMIYOR"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GTA VI",
+    "alt": "Tek kaynaklı iddia"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos, VladTV röportajında White'ın yetişkin olarak oyun oynamayı zaman kaybı saydığını aktarıyor; Rockstar'dan resmî teyit yok.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "VladTV'ye konuşan White, yetişkin olarak oyun oynamayı zaman kaybı gördüğünü ancak oyunculara saygı duyduğunu söyledi."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "3DJUEGOS",
+    "alt": "Resmî teyit bulunmuyor"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "14 gün süreceğini sandığı proje 36 aya uzamış, hareket yakalama ve dövüş danışmanlığı da yapmış.",
+   "veri": {
+    "baslik": "PERDE ARKASI AYRINTILAR",
+    "maddeler": [
+     {
+      "metin": "14 gün sandığı iş 36 aya yayıldı"
+     },
+     {
+      "metin": "Hareket yakalama ve dövüş danışmanlığı yaptı"
+     },
+     {
+      "metin": "New York sokak ifadelerini repliklere ekledi"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "KORDELL GRANT",
+    "alt": "Ajax spor salonu ve soygun"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Oyun oynamayan bir oyuncunun GTA VI'da rol alması sence şaşırtıcı mı?",
+   "veri": {
+    "cagri": "SENCE ŞAŞIRTICI MI?",
+    "alt": "Tüm ayrıntılar Control A Game'de"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

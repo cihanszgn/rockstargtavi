@@ -1,0 +1,92 @@
+{
+ "id": "gta-vi-michael-jai-white-36-ay-kordell-grant-2026-12-29",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Trabajó 36 meses pero nunca juega videojuegos. Según 3DJuegos, Michael Jai White interpreta a Kordell Grant en GTA VI.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "36 MESES EN GTA VI Y NO JUEGA",
+    "vurgu": [
+     "36 MESES",
+     "NO JUEGA"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GTA VI",
+    "alt": "Reporte de una sola fuente"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos señala que White dijo a VladTV que jugar siendo adulto es perder el tiempo, sin confirmación oficial de Rockstar.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "En VladTV, White habría dicho que jugar siendo adulto es perder el tiempo, aunque respeta a quienes disfrutan los juegos."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "3DJUEGOS",
+    "alt": "Sin confirmación de Rockstar"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Lo que creyó serían 14 días duró 36 meses, sumando captura de movimiento, asesoría en peleas y frases de Nueva York.",
+   "veri": {
+    "baslik": "DETALLES DEL RODAJE",
+    "maddeler": [
+     {
+      "metin": "Creyó trabajar 14 días y fueron 36 meses"
+     },
+     {
+      "metin": "Hizo captura de movimiento y asesoró luchas"
+     },
+     {
+      "metin": "Añadió expresiones callejeras de Nueva York"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "KORDELL GRANT",
+    "alt": "Gimnasio Ajax y gran golpe"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Te sorprende que un actor de GTA VI no juegue videojuegos?",
+   "veri": {
+    "cagri": "¿TE SORPRENDE SU POSTURA?",
+    "alt": "Detalles en Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "gta-vi-michael-jai-white-36-ay-kordell-grant-2026-12-29",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "He worked 36 months yet never plays games. According to 3DJuegos, Michael Jai White plays Kordell Grant in GTA VI.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "36 MONTHS ON GTA VI, ZERO GAMING",
+    "vurgu": [
+     "36 MONTHS",
+     "ZERO GAMING"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GTA VI",
+    "alt": "Unverified single-source report"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos reports that White told VladTV playing games as an adult feels like a waste of time, though Rockstar has not confirmed this.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Speaking to VladTV, White reportedly called playing video games as an adult a waste of time while respecting players."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "3DJUEGOS",
+    "alt": "No official Rockstar confirmation"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "What he expected to be 14 days stretched to 36 months, including motion capture, fight choreography advice, and New York street lines.",
+   "veri": {
+    "baslik": "BEHIND THE SCENES",
+    "maddeler": [
+     {
+      "metin": "Expected 14 days stretched to 36 months"
+     },
+     {
+      "metin": "Did motion capture and fight advising"
+     },
+     {
+      "metin": "Added New York street expressions to lines"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "KORDELL GRANT",
+    "alt": "Ajax gym and major heist"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Does it surprise you that a GTA VI actor never plays games?",
+   "veri": {
+    "cagri": "DOES THIS SURPRISE YOU?",
+    "alt": "Full story on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "gta-vi-michael-jai-white-36-ay-kordell-grant-2026-12-29",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Il a travaillé 36 mois sans jamais jouer. Selon 3DJuegos, Michael Jai White incarne Kordell Grant dans GTA VI.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "36 MOIS SUR GTA VI, ZÉRO JEU",
+    "vurgu": [
+     "36 MOIS",
+     "ZÉRO JEU"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GTA VI",
+    "alt": "Information d'une seule source"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "D'après 3DJuegos, White a déclaré à VladTV que jouer adulte reste une perte de temps, sans confirmation officielle de Rockstar.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Face à VladTV, White aurait jugé que jouer à l'âge adulte est une perte de temps, tout en respectant les joueurs."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "3DJUEGOS",
+    "alt": "Aucune confirmation officielle"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Ce qui devait durer 14 jours s'est étiré sur 36 mois, avec capture de mouvement, conseil combat et expressions de New York.",
+   "veri": {
+    "baslik": "COULISSES DU RÔLE",
+    "maddeler": [
+     {
+      "metin": "14 jours prévus devenus 36 mois"
+     },
+     {
+      "metin": "Capture de mouvement et conseil combat"
+     },
+     {
+      "metin": "Expressions de New York dans ses répliques"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "KORDELL GRANT",
+    "alt": "Salle Ajax et grand braquage"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Cela vous surprend-il qu'un acteur de GTA VI ne joue jamais ?",
+   "veri": {
+    "cagri": "CELA VOUS SURPREND-IL ?",
+    "alt": "Tout lire sur Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
