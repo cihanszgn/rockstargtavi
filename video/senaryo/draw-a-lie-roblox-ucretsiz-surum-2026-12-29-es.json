@@ -1,0 +1,95 @@
+{
+ "id": "draw-a-lie-roblox-ucretsiz-surum-2026-12-29",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Ya se puede jugar gratis antes de Steam. Según 3DJuegos, Draw a Lie llegó a Roblox.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Draw a Lie gratis en Roblox",
+    "vurgu": [
+     "gratis",
+     "Roblox"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "DRAW A LIE",
+    "alt": "GRATIS EN ROBLOX ANTES DE STEAM"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos señala que Bluespy Studios lanzó esta versión para adelantarse a clones hechos con IA, aunque aún no hay confirmación oficial.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Bluespy Studios habría lanzado su versión en Roblox para adelantarse a clones creados con IA."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "FUENTE ÚNICA",
+    "alt": "SIN CONFIRMACIÓN OFICIAL"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Este juego de cartas donde pintas para engañar superó tres millones de vistas en X. Permite practicar contra bots antes del 14 de enero en Steam.",
+   "veri": {
+    "baslik": "DATOS CLAVE",
+    "maddeler": [
+     {
+      "metin": "Multijugador de cartas pintando para engañar"
+     },
+     {
+      "metin": "Vídeo viral en X con tres millones de vistas"
+     },
+     {
+      "metin": "Práctica contra bots en Roblox"
+     },
+     {
+      "metin": "Estreno en Steam el 14 de enero"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "SEGÚN 3DJUEGOS",
+    "alt": "ESTRATEGIA DE BLUESPY"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Lo probarías en Roblox o esperarías a Steam?",
+   "veri": {
+    "cagri": "DETALLES EN LA WEB",
+    "alt": "¿ROBLOX O STEAM? CUÉNTANOS"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "NOTICIA COMPLETA EN LA WEB"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

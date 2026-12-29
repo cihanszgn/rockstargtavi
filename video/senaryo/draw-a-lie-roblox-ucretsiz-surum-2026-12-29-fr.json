@@ -1,0 +1,95 @@
+{
+ "id": "draw-a-lie-roblox-ucretsiz-surum-2026-12-29",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Le jeu est jouable gratuitement avant Steam. Selon 3DJuegos, Draw a Lie arrive sur Roblox.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Draw a Lie gratuit sur Roblox",
+    "vurgu": [
+     "gratuit",
+     "Roblox"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "DRAW A LIE",
+    "alt": "GRATUIT SUR ROBLOX AVANT STEAM"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos indique que Bluespy Studios aurait publié cette version pour devancer les clones par IA, sans confirmation officielle à ce stade.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Bluespy Studios aurait publié sa version Roblox pour devancer les clones générés par IA."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE UNIQUE",
+    "alt": "SANS CONFIRMATION OFFICIELLE"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Ce jeu de cartes où l'on peint pour bluffer a dépassé trois millions de vues sur X. On peut s'entraîner contre des bots avant la sortie Steam du 14 janvier.",
+   "veri": {
+    "baslik": "POINTS CLÉS",
+    "maddeler": [
+     {
+      "metin": "Jeu de cartes multijoueur basé sur le bluff"
+     },
+     {
+      "metin": "Vidéo X au-delà de trois millions de vues"
+     },
+     {
+      "metin": "Entraînement contre des bots sur Roblox"
+     },
+     {
+      "metin": "Sortie Steam annoncée au 14 janvier"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "SELON 3DJUEGOS",
+    "alt": "STRATÉGIE BLUESPY STUDIOS"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Tu testes sur Roblox ou tu attends Steam ?",
+   "veri": {
+    "cagri": "TOUT SUR NOTRE SITE",
+    "alt": "ROBLOX OU STEAM ? DIS-LE-NOUS"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ARTICLE COMPLET EN LIGNE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "id": "gta-vi-bobby-moynihan-mocap-selfie-2026-12-29",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Son selfie a fait réagir Rockstar en cinq minutes. Selon IGN, Rockstar aurait demandé à l'acteur de GTA VI Bobby Moynihan de l'effacer.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "GTA VI : Retrait demandé après cinq minutes",
+    "vurgu": [
+     "cinq minutes"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "RUMEUR GTA VI",
+    "alt": "AUCUNE CONFIRMATION OFFICIELLE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "IGN relaie un entretien avec Joint Venture où Moynihan dit n'avoir pris qu'une photo en six ans avant la sortie.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "En six ans, il n'aurait pris qu'une seule photo en tenue de capture de mouvement avant le lancement."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE : IGN",
+    "alt": "ENTRETIEN JOINT VENTURE"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "IGN ajoute que Manny Perez a acheté une PS5 pour jouer et qu'Issa Lopez a décrit un accord de confidentialité très strict.",
+   "veri": {
+    "baslik": "DÉTAILS CLÉS",
+    "maddeler": [
+     {
+      "metin": "Cal Hampton est l'ami de Jason Duval"
+     },
+     {
+      "metin": "Manny Perez a acheté une PS5 pour jouer"
+     },
+     {
+      "metin": "Issa Lopez évoque un strict accord de secret"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "COULISSES DU JEU",
+    "alt": "PAS DE RÉACTION OFFICIELLE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Penses-tu que ce niveau de secret reste utile après la sortie ?",
+   "veri": {
+    "cagri": "Tout lire sur Control A Game",
+    "alt": "Donne ton avis en commentaire"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ACTU JEU VIDÉO"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

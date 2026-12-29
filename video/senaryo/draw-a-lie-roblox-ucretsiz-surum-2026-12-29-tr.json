@@ -1,0 +1,95 @@
+{
+ "id": "draw-a-lie-roblox-ucretsiz-surum-2026-12-29",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Steam çıkışı öncesi ücretsiz oynanabiliyor. 3DJuegos'a göre Draw a Lie, Roblox'ta yayımlandı.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "Draw a Lie Roblox'ta ücretsiz",
+    "vurgu": [
+     "Roblox'ta",
+     "ücretsiz"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "DRAW A LIE",
+    "alt": "STEAM ÖNCESİ ROBLOX SÜRÜMÜ"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos, Bluespy Studios'un yapay zekâ klonlarının önüne geçmek için bu adımı attığını aktarıyor; resmî teyit yok.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Bluespy Studios'un yapay zekâ klonlarından önce davranmak için Roblox sürümünü yayımladığı aktarılıyor."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "TEK KAYNAK",
+    "alt": "RESMÎ TEYİT BULUNMUYOR"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Kart boyama mekanikli oyun X'te üç milyon izlenmeyi geçti. Roblox sürümü botlarla pratik sunuyor, Steam çıkışı 14 Ocak'ta.",
+   "veri": {
+    "baslik": "ÖNE ÇIKAN DETAYLAR",
+    "maddeler": [
+     {
+      "metin": "Kart boyama odaklı çok oyunculu oyun"
+     },
+     {
+      "metin": "X videosu üç milyon izlenmeyi geçti"
+     },
+     {
+      "metin": "Roblox'ta botlara karşı pratik imkânı"
+     },
+     {
+      "metin": "Steam çıkışı 14 Ocak olarak aktarıldı"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "3DJUEGOS AKTARIMI",
+    "alt": "BLUESPY STUDIOS HAMLESİ"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Önce Roblox sürümünü mü denersin, Steam'i mi beklersin?",
+   "veri": {
+    "cagri": "DETAYLAR SİTEMİZDE",
+    "alt": "ROBLOX MI, STEAM Mİ? YORUMA YAZ"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "HABERİN TAMAMI SİTEDE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

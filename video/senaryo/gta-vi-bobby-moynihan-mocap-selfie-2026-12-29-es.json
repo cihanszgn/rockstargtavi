@@ -1,0 +1,91 @@
+{
+ "id": "gta-vi-bobby-moynihan-mocap-selfie-2026-12-29",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Su selfie provocó una reacción en cinco minutos. Según IGN, Rockstar pidió al actor de GTA VI Bobby Moynihan que retirara la foto.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "GTA VI: Piden borrar selfie a los cinco minutos",
+    "vurgu": [
+     "cinco minutos"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "RUMOR DE GTA VI",
+    "alt": "SIN CONFIRMACIÓN OFICIAL"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "IGN recoge de Joint Venture que Moynihan solo tomó una foto en seis años y esperó a la noche de lanzamiento.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "En seis años solo tomó una foto con traje de captura de movimiento y esperó al lanzamiento para publicarla."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "FUENTE: IGN",
+    "alt": "ENTREVISTA EN JOINT VENTURE"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "El informe también señala que Manny Perez compró una PS5 para jugar y que Issa Lopez firmó un estricto acuerdo de confidencialidad.",
+   "veri": {
+    "baslik": "DETALLES CLAVE",
+    "maddeler": [
+     {
+      "metin": "Cal Hampton es el mejor amigo de Jason Duval"
+     },
+     {
+      "metin": "Manny Perez compró una PS5 para jugar"
+     },
+     {
+      "metin": "Issa Lopez describió un acuerdo estricto"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ENTRE BASTIDORES",
+    "alt": "SIN RESPUESTA OFICIAL"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Crees que los estudios deben ser tan estrictos tras el lanzamiento?",
+   "veri": {
+    "cagri": "Más detalles en Control A Game",
+    "alt": "Cuéntanos tu opinión en comentarios"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "NOTICIAS DE VIDEOJUEGOS"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

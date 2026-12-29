@@ -1,0 +1,92 @@
+{
+ "id": "gta-vi-bobby-moynihan-mocap-selfie-2026-12-29",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Selfiesini paylaştı, beş dakika sonra kaldırması istendi. İddiaya göre GTA VI oyuncusu Bobby Moynihan, Rockstar tarafından uyarıldı.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "GTA VI: Beş Dakikada Silme Talebi",
+    "vurgu": [
+     "Beş Dakikada",
+     "Silme Talebi"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GTA VI İDDİASI",
+    "alt": "RESMÎ TEYİT BULUNMUYOR"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "IGN'in Joint Venture röportajından aktardığına göre Moynihan, altı yılda yalnızca bir fotoğraf çektiğini ve çıkış gecesi paylaştığını söylüyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "Altı yılda hareket yakalama kıyafetiyle tek fotoğraf çektim, çıkış gecesi paylaşınca kaldırmamı istediler."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "KAYNAK: IGN",
+    "alt": "JOINT VENTURE RÖPORTAJI"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Haberde Cal Hampton karakterinin ayrıntıları, Manny Perez'in PS5 alması ve Issa Lopez'in gizlilik sözleşmesi de yer alıyor.",
+   "veri": {
+    "baslik": "ÖNE ÇIKAN DETAYLAR",
+    "maddeler": [
+     {
+      "metin": "Cal Hampton, Jason Duval'ın en yakın arkadaşı"
+     },
+     {
+      "metin": "Manny Perez oyunu oynamak için PS5 aldı"
+     },
+     {
+      "metin": "Issa Lopez sıkı gizlilik sözleşmesini anlattı"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "KAMERA ARKASI",
+    "alt": "RESMÎ AÇIKLAMA YOK"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sence çıkış sonrası bu kadar gizlilik gerekli mi?",
+   "veri": {
+    "cagri": "Ayrıntılar Control A Game'de",
+    "alt": "Yorumda fikrini paylaş"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "GÜNCEL OYUN HABERLERİ"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

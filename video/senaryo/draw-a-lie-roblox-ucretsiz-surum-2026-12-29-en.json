@@ -1,0 +1,95 @@
+{
+ "id": "draw-a-lie-roblox-ucretsiz-surum-2026-12-29",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "You can play it free before Steam. According to 3DJuegos, Draw a Lie is now on Roblox.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Draw a Lie free on Roblox",
+    "vurgu": [
+     "free",
+     "Roblox"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "DRAW A LIE",
+    "alt": "FREE ON ROBLOX BEFORE STEAM"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos reports that Bluespy Studios launched this official version to stay ahead of artificial intelligence clones, though there is no official confirmation yet.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Bluespy Studios reportedly published its Roblox version to get ahead of artificial intelligence clones before launch."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SINGLE SOURCE",
+    "alt": "NO OFFICIAL CONFIRMATION"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The card-painting game passed three million views on X. Its Roblox version lets players practice against bots ahead of the January 14 Steam launch.",
+   "veri": {
+    "baslik": "KEY DETAILS",
+    "maddeler": [
+     {
+      "metin": "Multiplayer card-painting bluff game"
+     },
+     {
+      "metin": "Viral X video passed three million views"
+     },
+     {
+      "metin": "Practice against bots on Roblox"
+     },
+     {
+      "metin": "Steam launch reported for January 14"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "3DJUEGOS REPORT",
+    "alt": "BLUESPY STUDIOS MOVE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Would you try it on Roblox or wait for Steam?",
+   "veri": {
+    "cagri": "FULL STORY ON SITE",
+    "alt": "TRY ON ROBLOX OR WAIT FOR STEAM?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "READ MORE ON OUR SITE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

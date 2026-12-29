@@ -1,0 +1,91 @@
+{
+ "id": "gta-vi-bobby-moynihan-mocap-selfie-2026-12-29",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Five minutes after posting, he got a takedown request. According to IGN, GTA VI actor Bobby Moynihan was told by Rockstar to remove his selfie.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "GTA VI: Takedown Call After Five Minutes",
+    "vurgu": [
+     "Five Minutes"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GTA VI RUMOR",
+    "alt": "NOT OFFICIALLY CONFIRMED"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "IGN reports from a Joint Venture interview that Moynihan took only one photo in his motion capture outfit over six years.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "In six years he took one motion capture photo and waited until launch night to post it online."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE: IGN",
+    "alt": "JOINT VENTURE INTERVIEW"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The report also notes Manny Perez bought a PS5 to play, while Issa Lopez recalled signing a strict non-disclosure agreement.",
+   "veri": {
+    "baslik": "KEY DETAILS",
+    "maddeler": [
+     {
+      "metin": "Cal Hampton is Jason Duval's best friend"
+     },
+     {
+      "metin": "Manny Perez bought a PS5 to play GTA VI"
+     },
+     {
+      "metin": "Issa Lopez described a strict NDA"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "BEHIND THE SCENES",
+    "alt": "NO OFFICIAL ROCKSTAR COMMENT"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Do you think studios should stay this secretive after launch?",
+   "veri": {
+    "cagri": "Full details on Control A Game",
+    "alt": "Share your take in the comments"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "DAILY GAMING NEWS"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
