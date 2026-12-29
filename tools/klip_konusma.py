@@ -130,15 +130,20 @@ def hls_bolumleri(url, metin):
 DILIM_BEKLE = (2, 8)   # sn; inmeyen HLS dilimi bu aralarla yeniden istenir
 
 
-def dilim_indir(url, hedef):
+def dilim_indir(url, hedef, *, max_bytes=None, budget=None):
     """Tek HLS dilimini bütün indirir. None = indi; yoksa son hatanın metni.
     ffmpeg inmeyen dilimi çıkış kodu 0 ile ve ses çıkarmadan atlar (27.12.2026): eksik ancak burada kesin bilinir."""
     for bekle in (*DILIM_BEKLE, None):
         try:
             bitis, inen = time.monotonic() + 120, 0
             istek = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+            if budget is not None:budget.before_write(4096)
             with urllib.request.urlopen(istek, timeout=20) as r, open(hedef, 'wb') as f:
                 while veri := r.read(1 << 18):
+                    if max_bytes is not None and inen+len(veri)>max_bytes:
+                        from komixi_audio_cache import CacheBlocked
+                        raise CacheBlocked('HLS segment byte budget exceeded')
+                    if budget is not None:budget.before_write(len(veri))
                     inen += f.write(veri)
                     if time.monotonic() > bitis:
                         raise TimeoutError('dilim 120 sn içinde inmedi')
@@ -153,7 +158,7 @@ def dilim_indir(url, hedef):
     return hata
 
 
-def hls_pencere(bolumler, bas, bit, hedef, indir=False):
+def hls_pencere(bolumler, bas, bit, hedef, indir=False, *, budget=None):
     """Aralığın yerel çalma listesi. indir: dilimler de yanına iner; biri inmezse atlamalı kesim yerine hata."""
     hedef = pathlib.Path(hedef)
     chosen = [s for s in bolumler if s['bas'] < bit and s['bit'] > bas]
@@ -174,18 +179,36 @@ def hls_pencere(bolumler, bas, bit, hedef, indir=False):
     text = '#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-PLAYLIST-TYPE:VOD\n'
     text += f'#EXT-X-TARGETDURATION:{math.ceil(max(s["sure"] for s in chosen))}\n#EXT-X-MEDIA-SEQUENCE:0\n'
     text += ''.join(f'#EXTINF:{s["sure"]:.6f},\n{s["url"]}\n' for s in chosen) + '#EXT-X-ENDLIST\n'
+    if budget is not None:budget.before_write(len(text.encode('utf-8'))+text.count('\n')+4096)
     hedef.write_text(text, encoding='utf-8')
     return max(0, bas-chosen[0]['bas'])
 
 
-def _grup_coz(ff, group, bas, td):
+def _grup_coz(ff, group, bas, td, *, budget=None, bit=None):
     """Yerel dilimleri `bas` saniyesinden grubun sonuna kadar çözer. (pcm, hata): uzunluk listeyle tutmazsa hata dolu."""
     audio = td / 'grup.wav'
     audio.unlink(missing_ok=True)
-    seek = hls_pencere(group, bas, group[-1]['bit'], td / 'grup.m3u8')
+    end=min(bit,group[-1]['bit']) if budget is not None and bit is not None else group[-1]['bit']
+    seek = hls_pencere(group, bas, end, td / 'grup.m3u8', **({'budget':budget} if budget is not None else {}))
+    if budget is not None:
+        from komixi_audio_cache import CacheBlocked
+        # FFmpeg -fs is only approximate. Do not give it a disk output path:
+        # bounded-duration PCM is captured, and only Python writes checked bytes.
+        expected=end-bas
+        cap=budget.group_capacity(expected)
+        r=subprocess.run([ff,'-hide_banner','-loglevel','error','-protocol_whitelist','file',
+            '-i',str(td/'grup.m3u8'),'-ss',str(seek),'-t',str(expected),'-vn','-ac','1','-ar','16000',
+            '-c:a','pcm_s16le','-f','s16le','-fs',str(cap),'pipe:1'],capture_output=True,timeout=300)
+        frames=r.stdout
+        if len(frames)>cap or len(frames)%2:raise CacheBlocked('HLS ffmpeg PCM exceeds reserved bound')
+        msg=r.stderr.decode('utf-8','replace').strip()[-300:]
+        if r.returncode:return b'',f'ses çözülemedi: {msg}'
+        actual=len(frames)/32000
+        return frames,f'ses {actual:.2f}/{expected:.2f} sn {msg}'.strip() if abs(actual-expected)>.5 else None
+    size_limit=[]
     r = subprocess.run([ff, '-hide_banner', '-loglevel', 'error', '-y', '-protocol_whitelist', 'file',
         '-i', str(td / 'grup.m3u8'), '-ss', str(seek), '-vn', '-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le',
-        str(audio)], capture_output=True, timeout=300)
+        *size_limit,str(audio)], capture_output=True, timeout=300)
     ileti = r.stderr.decode('utf-8', 'replace').strip()[-300:]
     if r.returncode or not audio.exists():
         return b'', f'ses çözülemedi: {ileti}'
@@ -195,7 +218,7 @@ def _grup_coz(ff, group, bas, td):
     return frames, f'ses {var:.2f}/{olmali:.2f} sn {ileti}'.strip() if abs(var-olmali) > .5 else None
 
 
-def ses_zamanli(ff, kaynak, bas, bit, hedef):
+def ses_zamanli(ff, kaynak, bas, bit, hedef, *, budget=None):
     """Kesintiler arasını ayrı çözer, boşluğu (listedeki ya da inmeyen dilim) sessizlikle aynı saat ekseninde korur.
     Dilim eksikse ses `hedef`e değil `.delikli.wav`a yazılır (sonraki tur yeniden indirsin); yol ve delikler döner."""
     hedef = pathlib.Path(hedef)
@@ -223,13 +246,15 @@ def ses_zamanli(ff, kaynak, bas, bit, hedef):
         frames = frames[:len(pcm)-offset]
         pcm[offset:offset+len(frames)] = frames
 
-    with tempfile.TemporaryDirectory(prefix='klip-ses-') as td:
+    with tempfile.TemporaryDirectory(prefix='klip-ses-', **({'dir':hedef.parent} if budget is not None else {})) as td:
         td = pathlib.Path(td)
         groups, onceki_yok, harcanan, neden = [], False, 0, None
         for i, s in enumerate(parts):
             # İnmeyen dilimlere pencere başına 3 dk: sunucu yanıt vermiyorsa kalanı da aynı nedenle eksik sayılır.
             t = time.monotonic()
-            hata = dilim_indir(s['url'], td / f'{i}.ts') if harcanan < 180 else neden
+            segment=td/f'{i}.ts'
+            ek={'max_bytes':budget.temp_capacity(td,segment),'budget':budget} if budget is not None and harcanan<180 else {}
+            hata = dilim_indir(s['url'], segment, **ek) if harcanan < 180 else neden
             if hata:
                 harcanan, neden, onceki_yok = harcanan + time.monotonic() - t, hata, True
                 delikler.append([s['bas'], s['bit'], hata])
@@ -240,51 +265,69 @@ def ses_zamanli(ff, kaynak, bas, bit, hedef):
             groups[-1].append({**s, 'url': f'{i}.ts'})
         for group in groups:
             a = max(bas, group[0]['bas'])
-            frames, hata = _grup_coz(ff, group, a, td)
+            frames, hata = _grup_coz(ff, group, a, td, **({'budget':budget,'bit':bit} if budget is not None else {}))
             if not hata:
                 yerlestir(frames, a)
                 continue
             # Hangi dilimin kısa olduğu bilinmiyor: her biri kendi saatine ayrı konur, sonrası kaymaz.
             for s in group:
-                frames, hata = _grup_coz(ff, [s], s['bas'], td)
+                sa=max(bas,s['bas']) if budget is not None else s['bas']
+                sb=min(bit,s['bit']) if budget is not None else s['bit']
+                frames, hata = _grup_coz(ff, [s], sa, td, **({'budget':budget,'bit':sb} if budget is not None else {}))
                 if hata:
-                    delikler.append([s['bas'], s['bit'], hata])
+                    delikler.append([sa, sb, hata])
                 else:
-                    yerlestir(frames, s['bas'])
+                    yerlestir(frames, sa)
     if delikler:
-        hedef = hedef.with_suffix('.delikli.wav')
-    tmp = hedef.with_suffix('.part.wav')
+        hedef = hedef.with_suffix(f'.delikli-{budget.rid}.wav' if budget is not None else '.delikli.wav')
+    tmp = hedef.with_suffix(f'.{budget.rid}.part.wav' if budget is not None else '.part.wav')
+    if budget is not None:budget.before_final(len(pcm)+65536)
     with wave.open(str(tmp), 'wb') as wav:
         wav.setnchannels(1)
         wav.setsampwidth(2)
         wav.setframerate(16000)
         wav.writeframes(pcm)
-    tmp.replace(hedef)
+    if budget is not None:budget.publish(tmp,hedef)
+    else:tmp.replace(hedef)
     return {'onbellek': False, 'sure_sn': round(time.monotonic()-started, 3), 'yol': str(hedef),
             'delikler': sorted(delikler)}
 
 
-def ses_al(ff, url, bas, bit, hedef):
+def ses_al(ff, url, bas, bit, hedef, *, budget=None):
     """Önbelleğe atomik WAV, 16 kHz mono; yarım dosya hazır sayılmaz."""
     if isinstance(url, dict):
-        return ses_zamanli(ff, url, bas, bit, hedef)
+        return ses_zamanli(ff, url, bas, bit, hedef, **({'budget':budget} if budget is not None else {}))
     hedef = pathlib.Path(hedef)
     if hedef.exists():
         return {'onbellek': True, 'sure_sn': 0}
     hedef.parent.mkdir(parents=True, exist_ok=True)
-    gecici = hedef.with_suffix('.part.wav')
+    gecici = hedef.with_suffix(f'.{budget.rid}.part.wav' if budget is not None else '.part.wav')
     t = time.monotonic()
+    if budget is not None:
+        from komixi_audio_cache import CacheBlocked
+        budget.before_final(budget.wav_bytes)
+        r=subprocess.run([ff,'-hide_banner','-loglevel','error','-ss',str(bas),'-i',url,'-t',str(bit-bas),
+            '-vn','-ac','1','-ar','16000','-c:a','pcm_s16le','-f','s16le','-fs',str(budget.wav_bytes-44),'pipe:1'],
+            capture_output=True,timeout=300)
+        frames=r.stdout
+        if r.returncode:raise RuntimeError('ses indirilemedi: '+r.stderr.decode('utf-8','replace')[-500:])
+        if len(frames)%2 or len(frames)+44>budget.wav_bytes or len(frames)/32000<bit-bas-1:raise CacheBlocked('audio PCM output exceeds bound or incomplete')
+        with wave.open(str(gecici),'wb') as wf:
+            wf.setnchannels(1);wf.setsampwidth(2);wf.setframerate(16000);wf.writeframes(frames)
+        budget.publish(gecici,hedef)
+        return {'onbellek':False,'sure_sn':round(time.monotonic()-t,3)}
+    size_limit=[]
     r = subprocess.run([ff, '-hide_banner', '-loglevel', 'error', '-y', '-ss', str(bas),
                         '-i', url, '-t', str(bit - bas), '-vn', '-ac', '1', '-ar', '16000',
-                        '-c:a', 'pcm_s16le', str(gecici)], capture_output=True, timeout=300)
+                        '-c:a', 'pcm_s16le', *size_limit,str(gecici)], capture_output=True, timeout=300)
     if r.returncode or not gecici.exists():
         raise RuntimeError('ses indirilemedi: ' + r.stderr.decode('utf-8', 'replace')[-500:])
-    import wave
     with wave.open(str(gecici)) as wav:
         sure = wav.getnframes() / wav.getframerate()
     if sure < bit - bas - 1:
         raise RuntimeError(f'yarım ses reddedildi: {sure:.2f}/{bit-bas:.2f} sn')
-    gecici.replace(hedef)
+    if budget is not None:budget.publish(gecici,hedef)
+    else:gecici.replace(hedef)
     return {'onbellek': False, 'sure_sn': round(time.monotonic() - t, 3)}
 
 
@@ -401,6 +444,8 @@ def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir
     cpu = cfg['konusma_cihaz'] == 'cpu' or (cfg['konusma_cihaz'] == 'auto' and gpu_bellek() is None)
     asr_model = cfg['konusma_kucuk_model'] if cpu else cfg['konusma_model']
     folder = pathlib.Path(dizin) / 'dokum' / vod['anahtar'].replace(':', '-')
+    from komixi_audio_cache import production_policy, require_managed
+    audio_policy=production_policy(dizin,cfg) if vod.get("platform")=="kick" else None
     signature = imza({'surum': SURUM, 'model': asr_model, 'cihaz': cfg['konusma_cihaz'],
                       'yedek': cfg['konusma_kucuk_model'], 'parca': step, 't0': vod['t0_epoch']})
     chunks = set()
@@ -426,14 +471,17 @@ def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir
             if value.get('aralik') != [core_a, core_b] or value.get('delikler'):
                 value = None  # eski canlı kuyruğu kısaydı ya da sesi eksikti; tamamlanmış parça sanılmaz
         if value is not None:
+            if value.get('ses_yolu'):require_managed(value['ses_yolu'])
             measurements.append({**value['olcum'], 'onbellek': True, 'parca_yolu': str(path)})
         else:
             nokta()
             key = [SURUM, vod['t0_epoch'], a, b] + hls_tag + (['pdt2'] if pdt else [])
-            audio = folder / 'ses' / f'{imza(key)}.wav'
-            dl = indir(ff, {'url': url, 'bolumler': bolumler} if bolumler else url, a, b, audio)
+            name=f'{imza(key)}.wav'
+            audio,budget=audio_policy.path(folder,name,b-a) if audio_policy is not None else (folder/'ses'/name,None)
+            dl = indir(ff, {'url': url, 'bolumler': bolumler} if bolumler else url, a, b, audio, **({'budget':budget} if budget is not None else {}))
             delikler = dl.get('delikler') or []
             audio = pathlib.Path(dl.get('yol') or audio)
+            if budget is not None:budget.complete(audio)
             for x, y, neden in delikler:
                 if (x, y) not in eksik:
                     print(f'  yayın sesi eksik {x:.0f}–{y:.0f} sn (bu aralıktan klip çıkmaz): {neden}',
@@ -1316,7 +1364,8 @@ def ses_referansi(vod, bas, olcumler):
         a, b = value['aralik']
         if a <= bas < b:
             if value.get('ses_yolu'):
-                wav = pathlib.Path(value['ses_yolu'])
+                from komixi_audio_cache import require_managed
+                wav = require_managed(value['ses_yolu'])
                 if wav.exists():
                     return {'dosya': str(wav), 'bas_sn': value['ses_bas_sn'], 'hedef_bas_sn': bas}
                 return None
@@ -1332,6 +1381,8 @@ def dalga_hizasi(referans, klip, beklenen_bas_sn, arama_sn=5, ornek_hz=4000):
     """Aynı konuşmanın dalga biçimi. Pozitif sonuç: klip istenenden geç başlıyor.
     Sessizlikte/tesadüfi eşleşmede puanı düşük tutan normalize korelasyon kullanılır.
     """
+    from komixi_audio_cache import require_managed
+    require_managed(referans);require_managed(klip)
     import numpy as np
     start_seconds = max(0, beklenen_bas_sn-arama_sn)
     def oku(path, bas=0, sure=15):
@@ -1442,6 +1493,8 @@ def ses_katmani(vod, dizin, cfg, report):
     try:
         c = klip_ses_olay.zaman_cizelgesi(folder, vod, imza, cfg)
     except (OSError, ValueError, RuntimeError, ImportError) as e:
+        from komixi_audio_cache import CacheBlocked
+        if isinstance(e,CacheBlocked):raise
         report['ses_olay'] = {'durum': 'hata', 'neden': f'{type(e).__name__}: {e}'[:300]}
         return None
     if not c:
@@ -2012,6 +2065,8 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
     except ModelKotasi:
         raise
     except Exception as e:
+        from komixi_audio_cache import CacheBlocked
+        if isinstance(e,CacheBlocked):raise
         try:
             import buyuk_model as _bm
             if isinstance(e, _bm.BuyukModelEngelli):

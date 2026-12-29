@@ -38,6 +38,8 @@ WORKFLOW_ONLY = frozenset((
     'tools/klip_stil.py',
     'tools/klip_yayincilar.py',
     'tools/klip_youtube.py',
+    'tools/komixi_audio_cache.py',
+    'tools/komixi_yukleme_temizlik.py',
     'tools/oyun_adi.py',
     'tools/oyun_gorsel_cek.py',
     'tools/oyun_tema.py',
@@ -142,6 +144,8 @@ REGRESSION = (
     'tests/test_kesit_oncelik_baglanti.py', 'tests/test_kesit_poll_terminal.py',
     'tests/test_kesit_ses.py',
     'tests/test_panel_ig_gorsel.py', 'tests/test_panel_sparse_settings.py',
+    'tests/test_komixi_audio_cache.py', 'tests/test_komixi_yukleme_temizlik.py',
+    'tests/test_komixi_rotation.py',
 )
 
 

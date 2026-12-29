@@ -311,6 +311,9 @@ def test_release_ref_rejects_runtime_and_each_cut_regression_omission(tmp_path):
                'tests/test_panel_ig_gorsel.py', 'tests/test_panel_sparse_settings.py',
                '.github/workflows/sosyal.yml', 'tools/sosyal_yayinla.py',
                'tools/panel_komut.py', 'tools/yayin_klip.py',
+               'tools/komixi_audio_cache.py', 'tools/komixi_yukleme_temizlik.py',
+               'tests/test_komixi_audio_cache.py', 'tests/test_komixi_yukleme_temizlik.py',
+               'tests/test_komixi_rotation.py',
                *(f'tests/test_kesit_{name}.py' for name in
                ('bekleme', 'guvenli_devir', 'oncelik_baglanti', 'poll_terminal', 'ses')))
     for name in omitted:
@@ -434,3 +437,15 @@ def test_publication_jpeg_pin_matches_python_312_panel_and_reports_decoders():
     assert installs and all('pillow==' + pin in command.lower() for command in installs)
     assert any("features.version_codec('jpg')" in step.get('run', '')
                and "features.version_feature('libjpeg_turbo')" in step['run'] for step in steps)
+
+
+def test_komixi_new_runtime_and_regressions_are_fixed_release_requirements():
+    from panel.sunucu import release_kontrol as release
+    modules={'tools/komixi_audio_cache.py','tools/komixi_yukleme_temizlik.py'}
+    tests={'tests/test_komixi_audio_cache.py','tests/test_komixi_yukleme_temizlik.py',
+           'tests/test_komixi_rotation.py'}
+    assert modules <= release.WORKFLOW_ONLY
+    assert modules <= set(release.RUNTIME)
+    assert tests <= set(release.REGRESSION)
+    assert not (modules | tests) & set(release.ARCHIVE_PATHS)
+    assert all((ROOT / path).is_file() for path in modules | tests)

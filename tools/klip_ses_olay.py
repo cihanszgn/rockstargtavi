@@ -59,7 +59,8 @@ def wav_parcalari(folder, vod, imza):
             continue
         left, right = max(0, a - 15), min(vod['sure_sn'], b + 15)
         if value.get('ses_yolu'):
-            wav = pathlib.Path(value['ses_yolu'])
+            from komixi_audio_cache import require_managed
+            wav = require_managed(value['ses_yolu'])
             left = value['ses_bas_sn']
             version = value.get('ses_surum', 2)
         else:

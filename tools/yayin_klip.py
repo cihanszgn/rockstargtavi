@@ -2410,6 +2410,8 @@ def temiz_kaydet(temiz_mp4: pathlib.Path, klip_mp4: pathlib.Path, kayit: dict) -
 
 def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, ayar: dict | None = None) -> dict:
     """Yalnız klip aralığını HLS'ten çeker ve 1080x1920 H.264+AAC olarak yazar. ayar: duzen, kadraj_oran."""
+    from komixi_audio_cache import CacheBlocked,validate_clip_refs
+    validate_clip_refs(klip)
     kaynak = vod.get('hls') or vod['kaynak']
     sure = min(klip['klip_bitis_sn'], vod['sure_sn']) - klip['klip_baslangic_sn']
     hedef.parent.mkdir(parents=True, exist_ok=True)
@@ -2546,6 +2548,7 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
                 raise KlipHatasi('klibin hizalama sesi okunamadı')
             try:
                 hiza = klip_konusma.dalga_hizasi(ref['dosya'], ses, ref['hedef_bas_sn']-ref['bas_sn'])
+            except CacheBlocked:raise
             except (OSError, RuntimeError, ValueError) as e:
                 raise KlipHatasi(f'konuşma ses hizası: {e}') from e
             hizalar.append({**hiza, 'uc': 'bas'})
@@ -2565,6 +2568,7 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
                 try:
                     end = klip_konusma.dalga_hizasi(end_ref['dosya'],tail,
                         end_ref['hedef_bitis_sn']-10-end_ref['bas_sn'])
+                except CacheBlocked:raise
                 except (OSError,RuntimeError,ValueError) as e:
                     raise KlipHatasi(f'konuşma sonu ses hizası: {e}') from e
                 hizalar.append({**end,'uc':'son'})
@@ -2711,7 +2715,7 @@ def vod_hazirla(arguman: str, ayar: dict, http=http_json, http_text=http_metin,
 
 def gorselsiz(ayar: dict | None) -> dict | None:
     """Analiz önbelleği karşılaştırması için yalnız görünümü etkileyen ayarlar atılır (GORSEL_AYAR)."""
-    return {k: v for k, v in ayar.items() if k not in GORSEL_AYAR} if isinstance(ayar, dict) else ayar
+    return {k: v for k, v in ayar.items() if k not in GORSEL_AYAR and k not in ('audio_cache_d','audio_cache_hold')} if isinstance(ayar, dict) else ayar
 
 
 def analiz_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict | None = None,
@@ -2735,6 +2739,8 @@ def analiz_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict 
         if gorselsiz(sonuc.get('ayar')) == gorselsiz(vayar) and (not vayar.get('konusma') or
                 (sonuc.get('konusma', {}).get('durum') == 'açık' and
                  sonuc.get('konusma_surumu') == klip_konusma.SURUM)):
+            from komixi_audio_cache import validate_clip_refs
+            for clip in sonuc.get('klipler',[]):validate_clip_refs(clip)
             sonuc['ayar'] = vayar   # görünüm ayarı (açıklama yazısı vb.) bu çalıştırmanınki; diske yazılmaz
             return vod, sonuc
     def ilerleme(a, b):
@@ -3298,6 +3304,8 @@ def canli_komutu(ayar: dict, dizin: pathlib.Path, kanal: str | None = None, en_c
                 mp4 = cikti_dizini / f'canli-{no:02d}.mp4'
                 print(f"  {y['ad']} canlı klip {no}: {zaman_metni(k['klip_baslangic_sn'])}–{zaman_metni(k['klip_bitis_sn'])}",
                       file=sys.stderr, flush=True)
+                from komixi_audio_cache import CacheBlocked,validate_clip_refs
+                validate_clip_refs(k)
                 deneme = canli_deneme_yaz(dizin, vod, k, 1, 'kesim yarıda kaldı')
                 try:
                     import buyuk_model as _bm
@@ -3309,6 +3317,9 @@ def canli_komutu(ayar: dict, dizin: pathlib.Path, kanal: str | None = None, en_c
                         ekstra={'canli_kesim': True, 'kesimde_video_sn': round(vod['video_sn']),
                                 'kesimde_sohbet_sn': hazir, 'hiz_kaymasi_sn': vod['kayma_sn']}),
                         ensure_ascii=False, indent=2), encoding='utf-8')
+                except CacheBlocked:
+                    canli_deneme_yaz(dizin,vod,k,-1,'audio storage hold')
+                    raise
                 except klip_kilit.DevirErtelendi:
                     canli_deneme_yaz(dizin, vod, k, -1, 'devir')
                     raise
@@ -3772,6 +3783,36 @@ def _konusma_bayraklari(parser):
     g.add_argument('--konusmasiz',action='store_true',help='konuşma katmanını bu çalıştırmada kapat')
 
 
+def _otomatik_vod(dizin,v,hedef,ayar,gecersiz):
+    from komixi_audio_cache import CacheBlocked
+    import buyuk_model as _bm
+    key=v['anahtar'];before=durum_oku(dizin).get('vod',{}).get(key)
+    old=dict(before) if before is not None else None
+    stamp=int(time.time())
+    durum_isaretle(dizin,key,basladi_epoch=stamp)
+    marked=dict(durum_oku(dizin)['vod'][key])
+    try:
+        for m in kes_komutu(hedef,dizin,ayar,gecersiz):print(m)
+    except CacheBlocked:
+        # Undo only this attempt marker, not legitimate checkpoints made
+        # during processing. Preserve all existing VOD and clip references.
+        current=durum_oku(dizin);row=current['vod'].get(key)
+        if isinstance(row,dict) and row.get('basladi_epoch')==stamp:
+            if row==marked:
+                if old is None:current['vod'].pop(key)
+                else:current['vod'][key]=old
+            elif old is not None and 'basladi_epoch' in old:row['basladi_epoch']=old['basladi_epoch']
+            else:row.pop('basladi_epoch',None)
+            durum_yaz(dizin,current)
+        raise
+    except Exception as e:
+        if not isinstance(e,(_bm.BuyukModelEngelli,klip_kilit.KilitDolu)):durum_isaretle(dizin,key,hata_epoch=int(time.time()))
+        if not isinstance(e,KlipHatasi):raise
+        print(f'  atlandı: {e}',file=sys.stderr)
+        return 1
+    return 0
+
+
 def main(argv=None) -> int:
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
@@ -3919,24 +3960,17 @@ def main(argv=None) -> int:
             for v in rapor['yeni'][:a.en_cok]:
                 print(f"{v['yayinci']} {v['tarih']} {v['baslik'][:50]}", file=sys.stderr)
                 hedef = v['vod_url'] if v.get('vod_url') and str(v.get('anahtar', '')).startswith('kick:') else v['anahtar']
-                durum_isaretle(dizin, v['anahtar'], basladi_epoch=int(time.time()))   # süre aşımında kimin yandığı bilinsin
-                try:
-                    for m in kes_komutu(hedef, dizin, ayar, _gecersiz(a)):
-                        print(m)
-                except Exception as e:
-                    import buyuk_model as _bm
-                    if not isinstance(e, (_bm.BuyukModelEngelli, klip_kilit.KilitDolu)):
-                        durum_isaretle(dizin, v['anahtar'], hata_epoch=int(time.time()))
-                    if not isinstance(e, KlipHatasi):
-                        raise
-                    hatali += 1
-                    print(f"  atlandı: {e}", file=sys.stderr)
+                hatali += _otomatik_vod(dizin,v,hedef,ayar,_gecersiz(a))
             if hatali:
                 return 1
     except (KlipHatasi, klip_kilit.KilitDolu) as e:
         print('HATA: ' + ' '.join(str(e).split()), file=sys.stderr)
         return 1
     except Exception as e:
+        from komixi_audio_cache import CacheBlocked
+        if isinstance(e,CacheBlocked):
+            print('audio_storage_hold: '+str(e),file=sys.stderr,flush=True)
+            return 0
         import buyuk_model as _bm
         if isinstance(e, _bm.BuyukModelEngelli):
             print(f"engelli_bekliyor (en erken sıfırlanma: {e.en_erken_sifirlama or '?'}): {' '.join(str(e).split())}",

@@ -62,6 +62,7 @@
     "konusma_kucuk_model": "small",
     "konusma_aday_sayisi": 15,
     "konusma_canli_aday_sayisi": 6,
+    "audio_cache_d": true,
     "konusma_parca_sn": 300,
     "konusma_aday_parca_sn": 60,
     "konusma_pencere_sn": 1200,
