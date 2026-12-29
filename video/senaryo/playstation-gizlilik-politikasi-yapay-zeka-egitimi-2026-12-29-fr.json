@@ -1,0 +1,92 @@
+{
+ "id": "playstation-gizlilik-politikasi-yapay-zeka-egitimi-2026-12-29",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Vos données pourraient entraîner l'IA sans option de refus. 3DJuegos rapporte cette rumeur sur la politique PlayStation version 10.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Données PlayStation pour entraîner l'IA ?",
+    "vurgu": [
+     "entraîner l'IA",
+     "Données"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "CONFIDENTIALITÉ",
+    "alt": "Rumeur version 10"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Selon 3DJuegos, Sony a modifié le document le 29 septembre 2026, mais aucune confirmation officielle indépendante n'existe encore.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "La version 10 prévoirait l'usage de données personnelles pour développer et entraîner des modèles d'IA et d'apprentissage automatique."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE UNIQUE",
+    "alt": "Rapporté par 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Le site indique qu'aucun refus direct n'est prévu et qu'en Europe, au Royaume-Uni et en Suisse, s'opposer oblige à contacter PlayStation.",
+   "veri": {
+    "baslik": "Points Rapportés",
+    "maddeler": [
+     {
+      "metin": "Clauses en vigueur depuis le 29 septembre 2026"
+     },
+     {
+      "metin": "Aucune option directe pour refuser l'entraînement IA"
+     },
+     {
+      "metin": "En Europe, s'opposer impose de contacter PlayStation"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "POINTS CLÉS",
+    "alt": "Infos non vérifiées"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Accepteriez-vous que vos données entraînent une IA ?",
+   "veri": {
+    "cagri": "Tous les détails sur le site",
+    "alt": "Suivez l'actu jeu vidéo"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Article complet"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "playstation-gizlilik-politikasi-yapay-zeka-egitimi-2026-12-29",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Verilerin yapay zekâ eğitiminde kullanılabilir. 3DJuegos, PlayStation gizlilik politikası Sürüm 10 iddiasını aktardı.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "PlayStation: Yapay zekâ veri iddiası",
+    "vurgu": [
+     "Yapay zekâ",
+     "veri"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GİZLİLİK POLİTİKASI",
+    "alt": "Sürüm 10 hakkında iddia"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos'a göre Sony belgeyi 29 Eylül 2026'da değiştirdi, fakat resmî ek teyit yok.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Sony, Sürüm 10 ile kişisel verilerin yapay zekâ modellerini eğitmek için kullanılabileceğini bildirdi."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "TEK KAYNAK İDDİASI",
+    "alt": "3DJuegos aktarımı"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Doğrudan çıkış seçeneği bulunmuyor. Avrupa, Birleşik Krallık ve İsviçre'de itiraz için PlayStation'la iletişim gerekiyor.",
+   "veri": {
+    "baslik": "Öne Çıkan İddialar",
+    "maddeler": [
+     {
+      "metin": "29 Eylül 2026'dan beri yürürlükte olduğu aktarılıyor"
+     },
+     {
+      "metin": "Yapay zekâ eğitimi için doğrudan çıkış yok"
+     },
+     {
+      "metin": "Avrupa'da itiraz için PlayStation'la iletişim şart"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "KRİTİK DETAYLAR",
+    "alt": "Doğrulanmamış aktarım"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Verilerinin yapay zekâ eğitiminde kullanılmasına ne dersin?",
+   "veri": {
+    "cagri": "Tüm ayrıntılar sitemizde",
+    "alt": "Güncel oyun haberleri için takip et"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Haberin tamamı yayında"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "id": "granblue-fantasy-ataque-a-los-titanes-titanic-yeager-2026-12-29",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Cet événement reviendrait sans limite de temps. Selon 3DJuegos, Granblue Fantasy rendrait la collaboration Titanic Yeager permanente.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Titanic Yeager En Permanent",
+    "vurgu": [
+     "Permanent"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GRANBLUE FANTASY",
+    "alt": "Aucune confirmation officielle"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Sorti en 2017 pour 12 jours, le récit réunissait Mikasa, Levi et Eren, sans date de retour confirmée pour l'instant.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Cygames prévoirait d'ajouter la collaboration L'Attaque des Titans de 2017 aux histoires secondaires permanentes."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE UNIQUE",
+    "alt": "Rapporté par 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "L'article cite aussi Shaman King le 15 janvier 2027, Shangri-La Frontier en juillet ainsi que d'autres retours d'anime.",
+   "veri": {
+    "baslik": "AUTRES COLLABORATIONS",
+    "maddeler": [
+     {
+      "metin": "Shaman King : 15 janvier 2027"
+     },
+     {
+      "metin": "Shangri-La Frontier : en juillet"
+     },
+     {
+      "metin": "Retours de Sakura et Slime"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PROGRAMME ANIME",
+    "alt": "Mobile et navigateur PC"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Quelle collaboration d'anime aimerais-tu découvrir en premier ?",
+   "veri": {
+    "cagri": "TOUT SUR NOTRE SITE",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actualité jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

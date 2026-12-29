@@ -1,0 +1,92 @@
+{
+ "id": "playstation-gizlilik-politikasi-yapay-zeka-egitimi-2026-12-29",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Your player data could train artificial intelligence without an opt-out. 3DJuegos reports this claim about PlayStation global privacy policy Version 10.",
+   "veri": {
+    "ust_etiket": "CLAIM",
+    "baslik": "PlayStation Data Used for Training?",
+    "vurgu": [
+     "Training",
+     "Data"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "VERSION 10",
+    "alt": "Claim by 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "According to 3DJuegos, Sony updated the legal document on September 29, 2026, though no independent official confirmation exists yet.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Sony notified users that Version 10 allows personal data use for developing and training artificial intelligence and machine learning models."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "UNVERIFIED REPORT",
+    "alt": "Reported by 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The report says no direct opt-out exists, while users covered by the regional appendix must contact PlayStation to object.",
+   "veri": {
+    "baslik": "Key Reported Details",
+    "maddeler": [
+     {
+      "metin": "Clauses reportedly active since September 29, 2026"
+     },
+     {
+      "metin": "No direct opt-out for model training"
+     },
+     {
+      "metin": "Objection requests require contacting PlayStation"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "KEY POINTS",
+    "alt": "Unconfirmed details"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Would you keep using services without an opt-out?",
+   "veri": {
+    "cagri": "Full details on our site",
+    "alt": "Follow for daily gaming news"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Full report online"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

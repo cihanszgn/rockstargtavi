@@ -1,0 +1,91 @@
+{
+ "id": "granblue-fantasy-ataque-a-los-titanes-titanic-yeager-2026-12-29",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Süre sınırı olmadan oynanabileceği bildiriliyor. 3DJuegos'a göre Granblue Fantasy, Titanic Yeager etkinliğini kalıcı hale getirebilir.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "Titanic Yeager Kalıcı Olabilir",
+    "vurgu": [
+     "Kalıcı"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GRANBLUE FANTASY",
+    "alt": "Resmî teyit henüz yok"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "2017'de 12 gün süren etkinlikte Mikasa, Levi ve Eren yer alıyordu; henüz kesin tarih yok.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Cygames'in 2017 tarihli Attack on Titan iş birliğini yan hikâyelere kalıcı olarak ekleyeceği aktarılıyor."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "TEK KAYNAK",
+    "alt": "3DJuegos haberi"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Haberde ayrıca 15 Ocak 2027'de Shaman King ve temmuzda Shangri-La Frontier etkinlikleri de aktarılıyor.",
+   "veri": {
+    "baslik": "DİĞER ANİME ETKİNLİKLERİ",
+    "maddeler": [
+     {
+      "metin": "Shaman King etkinliği: 15 Ocak 2027"
+     },
+     {
+      "metin": "Shangri-La Frontier etkinliği: Temmuz"
+     },
+     {
+      "metin": "Sakura ve Slime iş birliklerinin dönüşü"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ETKİNLİK TAKVİMİ",
+    "alt": "Mobil ve PC tarayıcı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sen hangi anime iş birliğini ilk oynarsın?",
+   "veri": {
+    "cagri": "TÜM AYRINTILAR SİTEMİZDE",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Günlük oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -32,11 +32,11 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"0d08e0fa5beb",
+"670fa809ab76",
 "2026-12-29"
 ],
 "de/kostenlose-spiele.html": [
-"69fc4ff39193",
+"3ad728a5cd84",
 "2026-12-29"
 ],
 "de/nachrichten.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"962bd490540f",
+"01a7ff1de828",
 "2026-12-29"
 ],
 "de/spiele/apex-legends.html": [
@@ -464,7 +464,7 @@
 "2026-12-28"
 ],
 "de/thema/mobil.html": [
-"a9d31a986fa7",
+"e556bad553df",
 "2026-12-29"
 ],
 "de/thema/modding.html": [
@@ -496,7 +496,7 @@
 "2026-12-28"
 ],
 "de/thema/pc.html": [
-"bb4067872ef7",
+"dd8ba14181a1",
 "2026-12-29"
 ],
 "de/thema/pcstoretogether.html": [
@@ -504,8 +504,8 @@
 "2026-12-04"
 ],
 "de/thema/playstation.html": [
-"e8e43a2f8898",
-"2026-12-28"
+"15c2bc624491",
+"2026-12-29"
 ],
 "de/thema/playstation5.html": [
 "2d16725b20bc",
@@ -536,8 +536,8 @@
 "2026-12-29"
 ],
 "de/thema/rpg.html": [
-"ff81cde8fbbc",
-"2026-12-27"
+"797630957eeb",
+"2026-12-29"
 ],
 "de/thema/slaythespire2.html": [
 "f25eb0717551",
@@ -584,7 +584,7 @@
 "2026-12-29"
 ],
 "de/thema/tur-haber.html": [
-"9c15036c733f",
+"4979883f7b99",
 "2026-12-29"
 ],
 "de/thema/tur-indirim.html": [
@@ -668,11 +668,11 @@
 "2026-12-29"
 ],
 "en/free-games.html": [
-"cbe0ca19ddf1",
+"e82e38d67556",
 "2026-12-29"
 ],
 "en/game-news.html": [
-"25c274622333",
+"e31186d5a8c2",
 "2026-12-29"
 ],
 "en/game/apex-legends.html": [
@@ -956,7 +956,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"35a84471bd4b",
+"368393c94bc6",
 "2026-12-29"
 ],
 "en/languages.html": [
@@ -1120,7 +1120,7 @@
 "2026-12-28"
 ],
 "en/tag/mobil.html": [
-"d8f2de474f60",
+"bc30495bf7fc",
 "2026-12-29"
 ],
 "en/tag/modding.html": [
@@ -1152,7 +1152,7 @@
 "2026-12-28"
 ],
 "en/tag/pc.html": [
-"cf4139d44622",
+"04eacc1ca9ef",
 "2026-12-29"
 ],
 "en/tag/pcstoretogether.html": [
@@ -1160,8 +1160,8 @@
 "2026-12-04"
 ],
 "en/tag/playstation.html": [
-"11a69cfb093f",
-"2026-12-28"
+"8d0d4fa90acf",
+"2026-12-29"
 ],
 "en/tag/playstation5.html": [
 "b7e52f6778e1",
@@ -1192,8 +1192,8 @@
 "2026-12-29"
 ],
 "en/tag/rpg.html": [
-"b767c0907825",
-"2026-12-27"
+"d359d1635589",
+"2026-12-29"
 ],
 "en/tag/slaythespire2.html": [
 "4b972a453073",
@@ -1240,7 +1240,7 @@
 "2026-12-29"
 ],
 "en/tag/tur-haber.html": [
-"37cc2e9222aa",
+"0a01a826b211",
 "2026-12-29"
 ],
 "en/tag/tur-indirim.html": [
@@ -1392,7 +1392,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"43021b71f1dd",
+"be209345ab8c",
 "2026-12-29"
 ],
 "es/juego/apex-legends.html": [
@@ -1596,7 +1596,7 @@
 "2026-11-20"
 ],
 "es/juegos-gratis.html": [
-"6b6931d32472",
+"b9188514fc5a",
 "2026-12-29"
 ],
 "es/languages.html": [
@@ -1608,7 +1608,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"90627cc5326b",
+"3bd89fa952ae",
 "2026-12-29"
 ],
 "es/ofertas.html": [
@@ -1764,7 +1764,7 @@
 "2026-12-28"
 ],
 "es/tema/mobil.html": [
-"9b50839ca24e",
+"95d0cb1ad9a6",
 "2026-12-29"
 ],
 "es/tema/modding.html": [
@@ -1796,7 +1796,7 @@
 "2026-12-28"
 ],
 "es/tema/pc.html": [
-"afbd05270bb1",
+"8ae887fca41c",
 "2026-12-29"
 ],
 "es/tema/pcstoretogether.html": [
@@ -1804,8 +1804,8 @@
 "2026-12-04"
 ],
 "es/tema/playstation.html": [
-"72e9ec5c7fdb",
-"2026-12-28"
+"0d905038e5d2",
+"2026-12-29"
 ],
 "es/tema/playstation5.html": [
 "e3cf34dfd7c7",
@@ -1836,8 +1836,8 @@
 "2026-12-29"
 ],
 "es/tema/rpg.html": [
-"9620f56f7dec",
-"2026-12-27"
+"4f3eaff42ed1",
+"2026-12-29"
 ],
 "es/tema/slaythespire2.html": [
 "61dec012fa65",
@@ -1884,7 +1884,7 @@
 "2026-12-29"
 ],
 "es/tema/tur-haber.html": [
-"f873f6ae96fd",
+"be4cf4e913de",
 "2026-12-29"
 ],
 "es/tema/tur-indirim.html": [
@@ -2084,7 +2084,7 @@
 "2026-12-28"
 ],
 "etiket/mobil.html": [
-"e402333ef2f9",
+"6c81127f7cf2",
 "2026-12-29"
 ],
 "etiket/modding.html": [
@@ -2116,7 +2116,7 @@
 "2026-12-28"
 ],
 "etiket/pc.html": [
-"ba6087ff6b09",
+"6e2151eb22d0",
 "2026-12-29"
 ],
 "etiket/pcstoretogether.html": [
@@ -2124,8 +2124,8 @@
 "2026-12-04"
 ],
 "etiket/playstation.html": [
-"de4fcc5a8c87",
-"2026-12-28"
+"93386b64d107",
+"2026-12-29"
 ],
 "etiket/playstation5.html": [
 "6d42b48d8f9f",
@@ -2156,8 +2156,8 @@
 "2026-12-29"
 ],
 "etiket/rpg.html": [
-"9379d39cba81",
-"2026-12-27"
+"94f09968b4a6",
+"2026-12-29"
 ],
 "etiket/slaythespire2.html": [
 "a2b6f2a51158",
@@ -2204,7 +2204,7 @@
 "2026-12-29"
 ],
 "etiket/tur-haber.html": [
-"8a95daa39cfc",
+"4fe46012c018",
 "2026-12-29"
 ],
 "etiket/tur-indirim.html": [
@@ -2272,7 +2272,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"8441d95910de",
+"cc5dbd20a18f",
 "2026-12-29"
 ],
 "fr/calendrier-sorties.html": [
@@ -2360,7 +2360,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"3de7a299764a",
+"089159162650",
 "2026-12-29"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2564,7 +2564,7 @@
 "2026-11-20"
 ],
 "fr/jeux-gratuits.html": [
-"406026713e5d",
+"986dc23693e4",
 "2026-12-29"
 ],
 "fr/languages.html": [
@@ -2728,7 +2728,7 @@
 "2026-12-28"
 ],
 "fr/sujet/mobil.html": [
-"bc9f4b644f07",
+"9e9d29daa8dd",
 "2026-12-29"
 ],
 "fr/sujet/modding.html": [
@@ -2760,7 +2760,7 @@
 "2026-12-28"
 ],
 "fr/sujet/pc.html": [
-"b03e1a39c7be",
+"5fd41ff4e4c4",
 "2026-12-29"
 ],
 "fr/sujet/pcstoretogether.html": [
@@ -2768,8 +2768,8 @@
 "2026-12-04"
 ],
 "fr/sujet/playstation.html": [
-"f76dcebb36d6",
-"2026-12-28"
+"936dd645f94a",
+"2026-12-29"
 ],
 "fr/sujet/playstation5.html": [
 "4bf4ff0419d7",
@@ -2800,8 +2800,8 @@
 "2026-12-29"
 ],
 "fr/sujet/rpg.html": [
-"7d34b071e672",
-"2026-12-27"
+"12e56b84eafe",
+"2026-12-29"
 ],
 "fr/sujet/slaythespire2.html": [
 "a4ba4f79e55b",
@@ -2848,7 +2848,7 @@
 "2026-12-29"
 ],
 "fr/sujet/tur-haber.html": [
-"d9f14f49cca6",
+"b9db950cabb7",
 "2026-12-29"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -2948,7 +2948,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"532532eb35b1",
+"5c99efa273ff",
 "2026-12-29"
 ],
 "indirimler.html": [
@@ -2968,7 +2968,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"cf043d07913a",
+"347d9a71c2ec",
 "2026-12-29"
 ],
 "nl/games/apex-legends.html": [
@@ -3248,7 +3248,7 @@
 "2026-11-22"
 ],
 "nl/gratis-games.html": [
-"121c02f79ca5",
+"1be8545ded15",
 "2026-12-29"
 ],
 "nl/gta-6.html": [
@@ -3256,7 +3256,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"5b3432ffaa66",
+"0c630dc524fa",
 "2026-12-29"
 ],
 "nl/nieuws.html": [
@@ -3400,7 +3400,7 @@
 "2026-12-28"
 ],
 "nl/onderwerp/mobil.html": [
-"41fa44b9542a",
+"9cbea0035c06",
 "2026-12-29"
 ],
 "nl/onderwerp/modding.html": [
@@ -3432,7 +3432,7 @@
 "2026-12-28"
 ],
 "nl/onderwerp/pc.html": [
-"4baf71ea67ec",
+"6a219af73914",
 "2026-12-29"
 ],
 "nl/onderwerp/pcstoretogether.html": [
@@ -3440,8 +3440,8 @@
 "2026-12-04"
 ],
 "nl/onderwerp/playstation.html": [
-"f52e1180aa7f",
-"2026-12-28"
+"7fe1475d1957",
+"2026-12-29"
 ],
 "nl/onderwerp/playstation5.html": [
 "154e38e12a27",
@@ -3472,8 +3472,8 @@
 "2026-12-29"
 ],
 "nl/onderwerp/rpg.html": [
-"485693791d7f",
-"2026-12-27"
+"6ad11e1c79b7",
+"2026-12-29"
 ],
 "nl/onderwerp/slaythespire2.html": [
 "78f3ae845201",
@@ -3520,7 +3520,7 @@
 "2026-12-29"
 ],
 "nl/onderwerp/tur-haber.html": [
-"f066e38331b0",
+"65f498ea687a",
 "2026-12-29"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -3604,7 +3604,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"244910e3269e",
+"9483f8e43644",
 "2026-12-29"
 ],
 "oyun/apex-legends.html": [
@@ -3896,7 +3896,7 @@
 "2026-11-09"
 ],
 "ucretsiz-oyunlar.html": [
-"feb6538b86c2",
+"229ce2a5199f",
 "2026-12-29"
 ],
 "zh/chuanyan.html": [
@@ -4128,7 +4128,7 @@
 "2026-12-28"
 ],
 "zh/huati/mobil.html": [
-"a03380c28e3c",
+"8bf67fba0296",
 "2026-12-29"
 ],
 "zh/huati/modding.html": [
@@ -4160,7 +4160,7 @@
 "2026-12-28"
 ],
 "zh/huati/pc.html": [
-"84a29553f5eb",
+"878246e449b7",
 "2026-12-29"
 ],
 "zh/huati/pcstoretogether.html": [
@@ -4168,8 +4168,8 @@
 "2026-12-04"
 ],
 "zh/huati/playstation.html": [
-"17020d5829fd",
-"2026-12-28"
+"acb85e7e8df2",
+"2026-12-29"
 ],
 "zh/huati/playstation5.html": [
 "0dfaec2ee698",
@@ -4200,8 +4200,8 @@
 "2026-12-29"
 ],
 "zh/huati/rpg.html": [
-"092ffbcaf17b",
-"2026-12-27"
+"db4a199de66d",
+"2026-12-29"
 ],
 "zh/huati/slaythespire2.html": [
 "5fe834135b6f",
@@ -4248,7 +4248,7 @@
 "2026-12-29"
 ],
 "zh/huati/tur-haber.html": [
-"3b5294fd9f6a",
+"b0189eb87406",
 "2026-12-29"
 ],
 "zh/huati/tur-indirim.html": [
@@ -4312,7 +4312,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"343751e277b2",
+"08b1ff53902a",
 "2026-12-29"
 ],
 "zh/laiyuan.html": [
@@ -4320,7 +4320,7 @@
 "2026-11-16"
 ],
 "zh/mianfei-youxi.html": [
-"e9e6f27f9151",
+"74430ab6f695",
 "2026-12-29"
 ],
 "zh/xinwen.html": [
@@ -4336,7 +4336,7 @@
 "2026-12-29"
 ],
 "zh/youxi-xinwen.html": [
-"55c4439d6845",
+"ce6d3f64a20f",
 "2026-12-29"
 ],
 "zh/youxi/apex-legends.html": [

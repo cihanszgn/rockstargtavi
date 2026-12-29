@@ -1,0 +1,91 @@
+{
+ "id": "granblue-fantasy-ataque-a-los-titanes-titanic-yeager-2026-12-29",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "A limited anime event may return without time limits. According to 3DJuegos, Granblue Fantasy could make Titanic Yeager permanent.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Titanic Yeager May Go Permanent",
+    "vurgu": [
+     "Permanent"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GRANBLUE FANTASY",
+    "alt": "No official confirmation yet"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Originally launched in 2017 for 12 days, the event featured Mikasa, Levi, and Eren, with no return date yet.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Cygames reportedly plans to bring back the 2017 Attack on Titan crossover as a permanent side story."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SINGLE SOURCE",
+    "alt": "Reported by 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The report also mentions Shaman King on January 15, 2027, Shangri-La Frontier in July, and returning anime crossovers.",
+   "veri": {
+    "baslik": "OTHER ANIME CROSSOVERS",
+    "maddeler": [
+     {
+      "metin": "Shaman King event: January 15, 2027"
+     },
+     {
+      "metin": "Shangri-La Frontier event: July"
+     },
+     {
+      "metin": "Sakura and Slime returns"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "EVENT LINEUP",
+    "alt": "Mobile and PC browser"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which anime crossover would you play first?",
+   "veri": {
+    "cagri": "FULL DETAILS ON OUR SITE",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Daily gaming news"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

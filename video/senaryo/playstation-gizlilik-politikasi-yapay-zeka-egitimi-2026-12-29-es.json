@@ -1,0 +1,92 @@
+{
+ "id": "playstation-gizlilik-politikasi-yapay-zeka-egitimi-2026-12-29",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Tus datos podrían entrenar modelos de IA sin exclusión directa. 3DJuegos informa sobre la Política de Privacidad Versión 10 de PlayStation.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "¿Datos de PlayStation para entrenar IA?",
+    "vurgu": [
+     "entrenar IA",
+     "Datos"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PRIVACIDAD",
+    "alt": "Reporte sobre Versión 10"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Según 3DJuegos, Sony modificó el documento el 29 de septiembre de 2026, pero aún no hay confirmación oficial independiente.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "La Versión 10 contempla usar información personal para desarrollar, optimizar y entrenar inteligencia artificial y aprendizaje automático."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "FUENTE ÚNICA",
+    "alt": "Según 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "El medio señala que no existe exclusión directa y que en Europa, Reino Unido y Suiza oponerse exige contactar con PlayStation.",
+   "veri": {
+    "baslik": "Puntos del Reporte",
+    "maddeler": [
+     {
+      "metin": "Cláusulas activas desde el 29 de septiembre de 2026"
+     },
+     {
+      "metin": "Sin opción directa para rechazar el entrenamiento de IA"
+     },
+     {
+      "metin": "En Europa, oponerse exige contactar con PlayStation"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DETALLES CLAVE",
+    "alt": "Información sin confirmar"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Aceptarías que usen tus datos para entrenar IA?",
+   "veri": {
+    "cagri": "Todos los detalles en la web",
+    "alt": "Sigue la actualidad gaming"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Noticia completa"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
