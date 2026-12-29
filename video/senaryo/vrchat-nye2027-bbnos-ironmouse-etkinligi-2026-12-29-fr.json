@@ -1,0 +1,91 @@
+{
+ "id": "vrchat-nye2027-bbnos-ironmouse-etkinligi-2026-12-29",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Un objet gratuit offre le double saut à tous. VRChat célèbre NYE2027 le 31 décembre avec bbno$ et Ironmouse.",
+   "veri": {
+    "ust_etiket": "VRCHAT NYE2027",
+    "baslik": "VRChat : Objet Gratuit et Concert",
+    "vurgu": [
+     "Objet Gratuit"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "VRCHAT NYE2027",
+    "alt": "CONCERT LE 31 DÉCEMBRE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Fruitiger Shoey reste utilisable jusqu'au 2 janvier, puis nécessite VRC+. Assister au concert offre un Burger Blaster, et inviter un ami avec un billet débloque Foldy the Binderclip.",
+   "veri": {
+    "baslik": "RÉCOMPENSES DE L'ÉVÉNEMENT",
+    "maddeler": [
+     {
+      "metin": "Double saut Fruitiger Shoey jusqu'au 2 janvier"
+     },
+     {
+      "metin": "Burger Blaster en assistant au concert de bbno$"
+     },
+     {
+      "metin": "Foldy the Binderclip avec billet et invitation"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "RÉCOMPENSES",
+    "alt": "PARCOURS VRCHAT NYE WORLD"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Le concert a lieu le 31 décembre et la boutique rétro de 2002 reste ouverte jusqu'au 5 février.",
+   "veri": {
+    "etiket": "CONCERT DU NOUVEL AN",
+    "tarih": "31 décembre",
+    "not": "BOUTIQUE OUVERTE JUSQU'AU 5 FÉVRIER"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "DATES CLÉS",
+    "alt": "ANNONCÉ SUR STEAM"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Tu comptes assister au concert ?",
+   "veri": {
+    "cagri": "Tout est sur Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "TOUS LES DÉTAILS EN LIGNE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

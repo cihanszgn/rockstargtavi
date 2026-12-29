@@ -1,0 +1,82 @@
+{
+ "id": "stranger-than-heaven-1-5-milyon-istek-listesi-2026-12-29",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "1,5 milyondan fazla oyuncu istek listesine ekledi. 3DJuegos'a göre Stranger Than Heaven stüdyo rekoru kırdı.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "1,5 Milyon İstek Listesi",
+    "vurgu": [
+     "1,5 Milyon"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "STRANGER THAN HEAVEN",
+    "alt": "RGG Studio rekoru iddiası"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos haberine göre demo eleştirilerine karşın erteleme yok; bu iddia henüz resmen doğrulanmadı.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Demo eleştirilerine karşın RGG Studio, 15 Ocak 2027 tarihini ve Game Pass çıkışını koruyor."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "TEK KAYNAK İDDİA",
+    "alt": "3DJuegos aktarımı"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Haber, 15 Ocak 2027 tarihinde PC, PS5, XBOX Series ve Game Pass çıkışının sürdüğünü aktarıyor.",
+   "veri": {
+    "etiket": "HEDEF ÇIKIŞ TARİHİ",
+    "tarih": "15 Ocak 2027",
+    "not": "PC, PS5, XBOX Series ve Game Pass"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "15 OCAK 2027",
+    "alt": "PC, PS5, XBOX Series"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sen ilk günden Game Pass'te oynar mısın?",
+   "veri": {
+    "cagri": "Ayrıntılar Control A Game'de",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Tüm oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

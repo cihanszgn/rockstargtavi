@@ -1,0 +1,82 @@
+{
+ "id": "stranger-than-heaven-1-5-milyon-istek-listesi-2026-12-29",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Plus de 1,5 million de joueurs l'auraient ajouté en liste. Selon 3DJuegos, Stranger Than Heaven établit un record pour RGG Studio.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "1,5 Million de Wishlists",
+    "vurgu": [
+     "1,5 Million"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "STRANGER THAN HEAVEN",
+    "alt": "Record rapporté par 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "D'après 3DJuegos, aucun report n'est prévu malgré les critiques sur la démo, mais cette information reste sans confirmation officielle.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Malgré les critiques sur la démo, RGG Studio maintiendrait le 15 janvier 2027 et le Game Pass."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "RUMEUR NON CONFIRMÉE",
+    "alt": "Rapporté par 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Le média précise que l'action-RPG historique reste attendu le 15 janvier 2027 sur PC, PS5, XBOX Series et dans le Game Pass.",
+   "veri": {
+    "etiket": "SORTIE ANNONCÉE",
+    "tarih": "15 janvier 2027",
+    "not": "PC, PS5, XBOX Series et Game Pass"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "15 JANVIER 2027",
+    "alt": "PC, PS5, XBOX Series"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Comptes-tu l'essayer dès sa sortie sur Game Pass ?",
+   "veri": {
+    "cagri": "Tout lire sur Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actualités jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

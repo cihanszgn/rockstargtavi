@@ -1,0 +1,92 @@
+{
+ "id": "warhammer-40000-dark-heresy-25-subat-2027-ertelendi-2026-12-29",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Beta 11 Şubat'a kadar uzadı, çıkış tarihi değişti. Owlcat Games, Warhammer 40,000: Dark Heresy'yi 25 Şubat 2027'ye erteledi.",
+   "veri": {
+    "ust_etiket": "ÇIKIŞ TARİHİ",
+    "baslik": "Dark Heresy 25 Şubat 2027'ye ertelendi",
+    "vurgu": [
+     "25 Şubat 2027",
+     "ertelendi"
+    ]
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "YENİ ÇIKIŞ TARİHİ",
+    "alt": "25 Şubat 2027 • Steam"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Ocak ayında çıkması planlanan oyun, Calixis Sector'daki görev ve mekanik iyileştirmeleri için 25 Şubat 2027'ye alındı.",
+   "veri": {
+    "etiket": "YENİ ÇIKIŞ TARİHİ",
+    "tarih": "25 Şubat 2027",
+    "not": "Mekanikler için ek geliştirme süresi"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "OWLCAT GAMES",
+    "alt": "Resmî Steam duyurusu"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Founder's Pack 4 Şubat'a, Scintilla betası 11 Şubat'a kadar açık. Collector's Editions ise 25 Şubat sonrası gönderilecek.",
+   "veri": {
+    "baslik": "UZATILAN TARİHLER",
+    "maddeler": [
+     {
+      "metin": "Founder's Pack son gün: 4 Şubat"
+     },
+     {
+      "metin": "Scintilla beta testi: 11 Şubat'a kadar"
+     },
+     {
+      "metin": "Collector's Editions: 25 Şubat sonrası"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ÖNEMLİ TARİHLER",
+    "alt": "Beta ve Founder süreleri uzadı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sen 11 Şubat'a kadar betayı deneyecek misin?",
+   "veri": {
+    "cagri": "DETAYLAR SİTEMİZDE",
+    "alt": "Control A Game • Yeni çıkış 25 Şubat 2027"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Güncel oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

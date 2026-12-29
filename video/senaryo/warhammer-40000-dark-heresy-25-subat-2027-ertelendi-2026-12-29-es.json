@@ -1,0 +1,91 @@
+{
+ "id": "warhammer-40000-dark-heresy-25-subat-2027-ertelendi-2026-12-29",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "La beta sigue hasta el 11 de febrero con nueva fecha. Owlcat Games retrasó Warhammer 40,000: Dark Heresy al 25 de febrero de 2027.",
+   "veri": {
+    "ust_etiket": "LANZAMIENTO",
+    "baslik": "Dark Heresy: 25 de febrero de 2027",
+    "vurgu": [
+     "25 de febrero de 2027"
+    ]
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "NUEVA FECHA",
+    "alt": "25 de febrero de 2027 • Steam"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Previsto para enero, el juego llega ahora el 25 de febrero de 2027 para pulir mecánicas y preparar el Calixis Sector.",
+   "veri": {
+    "etiket": "NUEVO ESTRENO",
+    "tarih": "25 de febrero de 2027",
+    "not": "Más tiempo para pulir mecánicas"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "OWLCAT GAMES",
+    "alt": "Anuncio oficial en Steam"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "El Founder's Pack sigue abierto hasta el 4 de febrero, la beta en Scintilla hasta el 11 de febrero y las Collector's Editions salen tras el 25 de febrero.",
+   "veri": {
+    "baslik": "PLAZOS AMPLIADOS",
+    "maddeler": [
+     {
+      "metin": "Founder's Pack hasta el 4 de febrero"
+     },
+     {
+      "metin": "Beta de Scintilla hasta el 11 de febrero"
+     },
+     {
+      "metin": "Collector's Editions tras el 25 de febrero"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "FECHAS CLAVE",
+    "alt": "Más tiempo para beta y fundadores"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Probarás la beta antes del 11 de febrero?",
+   "veri": {
+    "cagri": "LEE TODO EN LA WEB",
+    "alt": "Control A Game • Estreno 25 de febrero"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias de videojuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

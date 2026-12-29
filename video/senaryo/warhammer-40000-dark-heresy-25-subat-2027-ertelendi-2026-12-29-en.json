@@ -1,0 +1,91 @@
+{
+ "id": "warhammer-40000-dark-heresy-25-subat-2027-ertelendi-2026-12-29",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "The beta runs until February 11, with a later launch. Owlcat Games delayed Warhammer 40,000: Dark Heresy to February 25, 2027.",
+   "veri": {
+    "ust_etiket": "RELEASE DATE",
+    "baslik": "Dark Heresy: February 25, 2027",
+    "vurgu": [
+     "February 25, 2027"
+    ]
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "NEW RELEASE DATE",
+    "alt": "February 25, 2027 • Steam"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Originally planned for January, the game now launches on February 25, 2027, so the team can further refine mechanics and other aspects in the Calixis Sector.",
+   "veri": {
+    "etiket": "NEW LAUNCH DATE",
+    "tarih": "February 25, 2027",
+    "not": "Extra time to refine mechanics"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "OWLCAT GAMES",
+    "alt": "Official Steam announcement"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Founder's Pack claims stay open until February 4, Scintilla beta runs through February 11, and Collector's Editions ship shortly after February 25, 2027.",
+   "veri": {
+    "baslik": "EXTENDED DEADLINES",
+    "maddeler": [
+     {
+      "metin": "Founder's Pack open until February 4"
+     },
+     {
+      "metin": "Scintilla beta runs until February 11"
+     },
+     {
+      "metin": "Collector's Editions ship after February 25"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "IMPORTANT DATES",
+    "alt": "Extended beta and Founder windows"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Will you try the beta before February 11?",
+   "veri": {
+    "cagri": "READ ON OUR SITE",
+    "alt": "Control A Game • Launch February 25, 2027"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Daily gaming news"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

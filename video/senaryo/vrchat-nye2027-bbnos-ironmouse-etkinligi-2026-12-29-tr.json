@@ -1,0 +1,91 @@
+{
+ "id": "vrchat-nye2027-bbnos-ironmouse-etkinligi-2026-12-29",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Ücretsiz çift zıplama eşyası herkese açıldı. VRChat'in NYE2027 etkinliği 31 Aralık'ta bbno$ ve Ironmouse konseriyle geliyor.",
+   "veri": {
+    "ust_etiket": "VRCHAT NYE2027",
+    "baslik": "VRChat'te Ücretsiz Eşya ve Konser",
+    "vurgu": [
+     "Ücretsiz Eşya"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "VRCHAT NYE2027",
+    "alt": "31 ARALIK KONSER VE ÖDÜLLER"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Fruitiger Shoey 2 Ocak'a kadar ücretsiz; sonrasında VRC+ gerekiyor. Konsere katılanlar Burger Blaster, bilet alıp arkadaş davet edenler Foldy the Binderclip kazanıyor.",
+   "veri": {
+    "baslik": "ETKİNLİK ÖDÜLLERİ",
+    "maddeler": [
+     {
+      "metin": "Fruitiger Shoey ile 2 Ocak'a dek çift zıplama"
+     },
+     {
+      "metin": "bbno$ konserine katılana Burger Blaster"
+     },
+     {
+      "metin": "Bilet ve arkadaş davetine Foldy the Binderclip"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "SINIRLI SÜRELİ ÖDÜL",
+    "alt": "VRCHAT NYE WORLD PARKURU"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Konser 31 Aralık'ta, mağaza eşyaları ise 5 Şubat'a kadar VRChat Shop'ta.",
+   "veri": {
+    "etiket": "YILBAŞI KONSERİ",
+    "tarih": "31 Aralık",
+    "not": "MAĞAZA İÇERİĞİ 5 ŞUBAT'A KADAR"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "ETKİNLİK TAKVİMİ",
+    "alt": "STEAM ÜZERİNDEN DUYURULDU"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Konserde yerini alacak mısın?",
+   "veri": {
+    "cagri": "Detaylar Control A Game'de",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "TÜM AYRINTILAR SİTEMİZDE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

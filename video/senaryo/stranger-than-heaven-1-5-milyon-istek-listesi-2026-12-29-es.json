@@ -1,0 +1,82 @@
+{
+ "id": "stranger-than-heaven-1-5-milyon-istek-listesi-2026-12-29",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Superaría los 1,5 millones de jugadores en listas de deseados. Según 3DJuegos, Stranger Than Heaven bate un récord para RGG Studio.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "1,5 Millones de Deseados",
+    "vurgu": [
+     "1,5 Millones"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "STRANGER THAN HEAVEN",
+    "alt": "Récord reportado de RGG Studio"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos informa que no habría retraso pese a las críticas a la demo, aunque la noticia aún no tiene confirmación oficial.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Pese a las críticas a la demo, RGG Studio mantendría el 15 de enero de 2027 y Game Pass."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "RUMOR SIN CONFIRMAR",
+    "alt": "Información de 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Según el medio, el RPG de acción histórica sigue previsto para el 15 de enero de 2027 en PC, PS5, XBOX Series y Game Pass.",
+   "veri": {
+    "etiket": "ESTRENO PREVISTO",
+    "tarih": "15 de enero de 2027",
+    "not": "PC, PS5, XBOX Series y Game Pass"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "15 DE ENERO DE 2027",
+    "alt": "PC, PS5, XBOX Series"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Lo probarás el primer día en Game Pass?",
+   "veri": {
+    "cagri": "Detalles en Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias de videojuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

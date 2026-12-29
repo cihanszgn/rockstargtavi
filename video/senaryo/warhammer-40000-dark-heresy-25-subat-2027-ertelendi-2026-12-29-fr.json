@@ -1,0 +1,92 @@
+{
+ "id": "warhammer-40000-dark-heresy-25-subat-2027-ertelendi-2026-12-29",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "La bêta continue jusqu'au 11 février, sortie décalée. Owlcat Games reporte Warhammer 40,000: Dark Heresy au 25 février 2027.",
+   "veri": {
+    "ust_etiket": "DATE DE SORTIE",
+    "baslik": "Dark Heresy reporté au 25 février 2027",
+    "vurgu": [
+     "reporté",
+     "25 février 2027"
+    ]
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "NOUVELLE DATE",
+    "alt": "25 février 2027 • Steam"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Initialement prévu en janvier, le jeu sortira le 25 février 2027 afin de peaufiner les mécaniques et préparer le Calixis Sector.",
+   "veri": {
+    "etiket": "NOUVELLE SORTIE",
+    "tarih": "25 février 2027",
+    "not": "Temps supplémentaire de finition"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "OWLCAT GAMES",
+    "alt": "Annonce officielle sur Steam"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Le Founder's Pack reste ouvert jusqu'au 4 février, la bêta sur Scintilla jusqu'au 11 février, et les Collector's Editions partent après le 25 février.",
+   "veri": {
+    "baslik": "DÉLAIS PROLONGÉS",
+    "maddeler": [
+     {
+      "metin": "Founder's Pack jusqu'au 4 février"
+     },
+     {
+      "metin": "Bêta sur Scintilla jusqu'au 11 février"
+     },
+     {
+      "metin": "Collector's Editions après le 25 février"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DATES CLÉS",
+    "alt": "Bêta et Founder prolongés"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Vas-tu tester la bêta avant le 11 février ?",
+   "veri": {
+    "cagri": "TOUT EST SUR LE SITE",
+    "alt": "Control A Game • Sortie 25 février 2027"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actualités jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
