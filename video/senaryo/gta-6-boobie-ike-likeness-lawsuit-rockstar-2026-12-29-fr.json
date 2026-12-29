@@ -1,0 +1,92 @@
+{
+ "id": "gta-6-boobie-ike-likeness-lawsuit-rockstar-2026-12-29",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Rockstar Games visé par un procès sur GTA 6. Selon IGN, un acteur revendique l'apparence du personnage Boobie Ike.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Procès Boobie Ike dans GTA 6",
+    "vurgu": [
+     "Procès",
+     "Boobie Ike"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "RUMEUR GTA 6",
+    "alt": "Aucune réaction officielle"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "D'après IGN citant TMZ, George Anthony Richardson a saisi la justice à New York après avoir collaboré dès juin 2022.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "Richardson accuse Rockstar d'avoir utilisé ses traits hors des termes négociés."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE : IGN",
+    "alt": "Allégation non confirmée"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Il dénonce une rupture de contrat et un enrichissement sans cause, sans mise à jour de ses crédits. Rockstar Games reste silencieux.",
+   "veri": {
+    "baslik": "POINTS CLÉS",
+    "maddeler": [
+     {
+      "metin": "Plainte déposée à New York"
+     },
+     {
+      "metin": "Capture de mouvement dès juin 2022"
+     },
+     {
+      "metin": "Rockstar Games n'a pas réagi"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DÉTAILS DU CAS",
+    "alt": "Information non vérifiée"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Selon toi, quelle sera l'issue de ce procès ?",
+   "veri": {
+    "cagri": "Quelle sera l'issue de ce procès ?",
+    "alt": "Donne ton avis en commentaire"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Article complet sur le site"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

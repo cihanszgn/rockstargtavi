@@ -1,0 +1,92 @@
+{
+ "id": "gta-6-boobie-ike-likeness-lawsuit-rockstar-2026-12-29",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Rockstar Games faces a new GTA 6 likeness lawsuit. According to IGN, an actor claims his face was used for Boobie Ike.",
+   "veri": {
+    "ust_etiket": "CLAIM",
+    "baslik": "GTA 6 Boobie Ike Lawsuit",
+    "vurgu": [
+     "Boobie Ike",
+     "Lawsuit"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GTA 6 CLAIM",
+    "alt": "No official comment yet"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Citing TMZ, IGN reports George Anthony Richardson filed the suit in New York after working on motion capture since June 2022.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "Richardson alleges Rockstar used his facial and performance traits outside their deal."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE: IGN",
+    "alt": "Unconfirmed allegation"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "He alleges breach of contract and unjust enrichment, noting his credits were not updated. Rockstar Games has not commented publicly yet.",
+   "veri": {
+    "baslik": "KEY ALLEGATIONS",
+    "maddeler": [
+     {
+      "metin": "Lawsuit filed in New York"
+     },
+     {
+      "metin": "Motion capture work from June 2022"
+     },
+     {
+      "metin": "Rockstar Games has not commented"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "CASE DETAILS",
+    "alt": "Unverified report"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. How do you think this lawsuit will end?",
+   "veri": {
+    "cagri": "How will this lawsuit end?",
+    "alt": "Share your take in the comments"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Full story on our site"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

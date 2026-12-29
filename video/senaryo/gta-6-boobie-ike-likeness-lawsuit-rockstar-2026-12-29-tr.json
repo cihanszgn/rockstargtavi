@@ -1,0 +1,92 @@
+{
+ "id": "gta-6-boobie-ike-likeness-lawsuit-rockstar-2026-12-29",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "GTA 6'daki Boobie Ike için dava açıldı. IGN'in aktardığına göre oyuncu, Rockstar Games'i izinsiz görünüm kullanmakla suçluyor.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "GTA 6'da Boobie Ike davası",
+    "vurgu": [
+     "Boobie Ike",
+     "davası"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GTA 6 İDDİASI",
+    "alt": "Rockstar Games sessiz"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "IGN'in TMZ'ye dayandırdığı iddiaya göre George Anthony Richardson, 2022'den beri ekiple çalıştığını söylüyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "Richardson, izinsiz yüz ve performans kullanımı iddiasıyla New York'ta dava açtı."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "KAYNAK: IGN",
+    "alt": "Resmî teyit yok"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Sözleşme ihlali ve haksız zenginleşme iddiaları öne çıkıyor. Rockstar Games henüz açıklama yapmadı.",
+   "veri": {
+    "baslik": "İDDİANIN AYRINTILARI",
+    "maddeler": [
+     {
+      "metin": "New York'ta sözleşme ihlali davası"
+     },
+     {
+      "metin": "Haziran 2022'den beri hareket yakalama"
+     },
+     {
+      "metin": "Rockstar Games henüz yorum yapmadı"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DAVA ÖZETİ",
+    "alt": "Doğrulanmamış iddia"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sence bu dava nasıl sonuçlanır?",
+   "veri": {
+    "cagri": "Sence bu dava nasıl sonuçlanır?",
+    "alt": "Yorumlarda fikrini paylaş"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Haberin tamamı sitede"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

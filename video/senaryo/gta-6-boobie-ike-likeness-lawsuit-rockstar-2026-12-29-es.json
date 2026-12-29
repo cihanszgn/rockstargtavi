@@ -1,0 +1,92 @@
+{
+ "id": "gta-6-boobie-ike-likeness-lawsuit-rockstar-2026-12-29",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Demandan a Rockstar Games por un personaje de GTA 6. Según IGN, un actor alega uso sin permiso para Boobie Ike.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Demanda por Boobie Ike en GTA 6",
+    "vurgu": [
+     "Demanda",
+     "Boobie Ike"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "RUMOR DE GTA 6",
+    "alt": "Sin respuesta oficial"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Citando a TMZ, IGN señala que George Anthony Richardson presentó la demanda en Nueva York tras colaborar desde junio de 2022.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "Richardson alega que Rockstar usó rasgos faciales y de actuación fuera del acuerdo."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "FUENTE: IGN",
+    "alt": "Reclamación no confirmada"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Acusa incumplimiento de contrato y enriquecimiento injusto, y afirma que no actualizaron sus créditos. Rockstar Games aún no comenta el caso.",
+   "veri": {
+    "baslik": "PUNTOS DEL CASO",
+    "maddeler": [
+     {
+      "metin": "Demanda presentada en Nueva York"
+     },
+     {
+      "metin": "Trabajo de captura desde junio 2022"
+     },
+     {
+      "metin": "Rockstar Games aún no responde"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DETALLES CLAVE",
+    "alt": "Reporte sin confirmar"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Cómo crees que terminará esta demanda?",
+   "veri": {
+    "cagri": "¿Cómo terminará esta demanda?",
+    "alt": "Déjanos tu opinión en comentarios"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticia completa en la web"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}
