@@ -1,0 +1,91 @@
+{
+ "id": "marbles-on-stream-pixel-by-pixel-ai-yaniti-2026-12-29",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "El estudio no dejaría sus herramientas de IA. Según Eurogamer, Marbles on Stream afronta un boicot en Twitch y críticas en Steam.",
+   "veri": {
+    "ust_etiket": "RUMOR • STEAM",
+    "baslik": "Polémica de IA en Marbles on Stream",
+    "vurgu": [
+     "Polémica de IA"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "MARBLES ON STREAM",
+    "alt": "Según Eurogamer"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Eurogamer señala que el aviso de IA generativa en Steam llevó las reseñas recientes a Extremadamente Negativas y alejó a varios streamers.",
+   "veri": {
+    "baslik": "CLAVES DEL CASO",
+    "maddeler": [
+     {
+      "metin": "Aviso de IA generativa en Steam"
+     },
+     {
+      "metin": "Reseñas recientes Extremadamente Negativas"
+     },
+     {
+      "metin": "Varios streamers dejan de emitirlo"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "STEAM Y TWITCH",
+    "alt": "Fuente única sin confirmar"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "El CEO Unknown Marbler habría afirmado que su equipo de seis personas no abandonará estas herramientas solo por la presión externa.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Eurogamer",
+    "alinti": "Unknown Marbler habría señalado que el equipo de seis personas no dejará la IA por presión."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "EUROGAMER",
+    "alt": "29 de diciembre de 2026"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Deberían los estudios pequeños usar IA?",
+   "veri": {
+    "cagri": "TODOS LOS DETALLES EN LA WEB",
+    "alt": "Léelo en Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Cuéntanos tu opinión"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

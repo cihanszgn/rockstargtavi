@@ -1,0 +1,91 @@
+{
+ "id": "marbles-on-stream-pixel-by-pixel-ai-yaniti-2026-12-29",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Tepkilere rağmen yapay zekâ araçları bırakılmıyor. Eurogamer'a göre Marbles on Stream stüdyosu geri adım atmıyor.",
+   "veri": {
+    "ust_etiket": "İDDİA • STEAM",
+    "baslik": "Marbles on Stream'de AI tepkisi",
+    "vurgu": [
+     "AI tepkisi"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "MARBLES ON STREAM",
+    "alt": "Eurogamer aktarımı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Habere göre Steam'deki yapay zekâ bildirimi sonrası son incelemeler Aşırı Olumsuz'a düştü, bazı Twitch yayıncıları ise oyunu yayınlamayı bırakacağını duyurdu.",
+   "veri": {
+    "baslik": "TEPKİLERİN NEDENİ",
+    "maddeler": [
+     {
+      "metin": "Steam'de üretken yapay zekâ bildirimi"
+     },
+     {
+      "metin": "Son incelemeler Aşırı Olumsuz oldu"
+     },
+     {
+      "metin": "Bazı yayıncılar oyunu yayınlamayacak"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "STEAM VE TWITCH",
+    "alt": "Doğrulanmamış tek kaynak"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Eurogamer'ın aktardığı CEO Unknown Marbler, altı kişilik ekibe yardım eden araçları baskı yüzünden bırakmayacağını söylüyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Eurogamer",
+    "alinti": "Unknown Marbler, baskı nedeniyle ekibe yardımcı olan yapay zekâ araçlarını terk etmeyeceğini belirtti."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "EUROGAMER",
+    "alt": "29 Aralık 2026"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sizce küçük stüdyolar yapay zekâ kullanmalı mı?",
+   "veri": {
+    "cagri": "TÜM AYRINTILAR SİTEMİZDE",
+    "alt": "Control A Game'de oku"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Yorumlarda fikrini yaz"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

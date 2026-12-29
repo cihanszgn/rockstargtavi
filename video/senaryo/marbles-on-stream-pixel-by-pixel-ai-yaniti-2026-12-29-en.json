@@ -1,0 +1,91 @@
+{
+ "id": "marbles-on-stream-pixel-by-pixel-ai-yaniti-2026-12-29",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "The studio reportedly refuses to drop its AI tools. According to Eurogamer, Marbles on Stream faces backlash on Steam and Twitch.",
+   "veri": {
+    "ust_etiket": "RUMOR • STEAM",
+    "baslik": "Marbles on Stream AI Backlash",
+    "vurgu": [
+     "AI Backlash"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "MARBLES ON STREAM",
+    "alt": "Reported by Eurogamer"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Eurogamer reports that a new generative AI disclosure on Steam triggered Overwhelmingly Negative recent reviews, while several Twitch streamers announced a boycott.",
+   "veri": {
+    "baslik": "WHAT HAPPENED",
+    "maddeler": [
+     {
+      "metin": "Generative AI disclosure added on Steam"
+     },
+     {
+      "metin": "Recent reviews hit Overwhelmingly Negative"
+     },
+     {
+      "metin": "Several streamers say they'll stop streaming it"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "STEAM & TWITCH",
+    "alt": "Single-source report"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "CEO Unknown Marbler reportedly told readers that the six-person team will not abandon helpful AI tools simply because of outside pressure.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Eurogamer",
+    "alinti": "Unknown Marbler reportedly said the six-person team will not abandon AI tools due to pressure."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "EUROGAMER",
+    "alt": "December 29, 2026"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Should small studios use generative AI?",
+   "veri": {
+    "cagri": "FULL STORY ON OUR SITE",
+    "alt": "Read on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Share your take below"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
