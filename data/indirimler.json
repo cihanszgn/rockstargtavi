@@ -1,5 +1,5 @@
 {
- "guncel": "2026-12-29T12:53:06Z",
+ "guncel": "2026-12-30T12:03:15Z",
  "kaynak": "https://www.cheapshark.com",
  "magazalar": [
   {
@@ -70,6 +70,23 @@
  ],
  "firsatlar": [
   {
+   "dealID": "IOl9l9nYSRxj3GCBBCgYFpdcSSDX8MWqkr7PQyMMBcQ%3D",
+   "gameID": "218721",
+   "title": "The Survivalists",
+   "storeID": "25",
+   "salePrice": 0.0,
+   "normalPrice": 24.99,
+   "savings": 100.0,
+   "metacriticScore": 69,
+   "steamRatingText": "Mostly Positive",
+   "steamRatingPercent": 75,
+   "steamAppID": "897450",
+   "releaseDate": 1602201600,
+   "dealRating": 10.0,
+   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/897450/capsule_231x87.jpg?t=1784119159",
+   "enDusuk": 0.0
+  },
+  {
    "dealID": "nF9%2FdPXYPajMwowT9vhxtb%2BbzqK%2FsuFSBFt5snmLx24%3D",
    "gameID": "273928",
    "title": "Suicide Squad: Kill the Justice League",
@@ -85,6 +102,23 @@
    "dealRating": 10.0,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
    "enDusuk": 1.23
+  },
+  {
+   "dealID": "MKlJV9xijYKIwajbnA%2FDSSzrWmgE0ZXJItRZ63MdPDg%3D",
+   "gameID": "261096",
+   "title": "Secret Doctrine",
+   "storeID": "25",
+   "salePrice": 9.99,
+   "normalPrice": 99.99,
+   "savings": 90.01,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 1496361600,
+   "dealRating": 10.0,
+   "thumb": "https://cdn1.epicgames.com/spt-assets/c77de8d27b034c3f9417dc1b25292999/secret-doctrine-biyyb.png",
+   "enDusuk": 2.29
   },
   {
    "dealID": "Rq5q1q7w6jdc8AR9z%2FSNQVM8OFID3tMIxpIEHwLU9SI%3D",
@@ -410,6 +444,23 @@
    "enDusuk": 2.81
   },
   {
+   "dealID": "1vyW4s%2FGlAPdfnHgKED0yjaNecvWkF0FUp0jgZ4mbrE%3D",
+   "gameID": "306517",
+   "title": "Titan Quest II",
+   "storeID": "25",
+   "salePrice": 26.39,
+   "normalPrice": 39.99,
+   "savings": 34.01,
+   "metacriticScore": 0,
+   "steamRatingText": "Very Positive",
+   "steamRatingPercent": 81,
+   "steamAppID": "1154030",
+   "releaseDate": 1800316800,
+   "dealRating": 10.0,
+   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1154030/3e42d1a279636ae43a0c9a6e021c86e42484d3b2/capsule_231x87.jpg?t=1798034373",
+   "enDusuk": 23.99
+  },
+  {
    "dealID": "U2ne5odE6WKyoSROQN8D2OX2aRN8CJrxoFxZ%2BktLaHg%3D",
    "gameID": "278533",
    "title": "Suicide Squad: Kill the Justice League - Digital Deluxe Edition",
@@ -476,23 +527,6 @@
    "dealRating": 10.0,
    "thumb": "https://sttc.gamersgate.com/images/product/omega-labyrinth-life-deluxe-edition/cover-180-4b5d80.jpg",
    "enDusuk": 10.65
-  },
-  {
-   "dealID": "6FgBtLeVAhfRHQicVsUlIBV2YA4PmAQMbgcTakTWz3k%3D",
-   "gameID": "227763",
-   "title": "F.I.S.H.",
-   "storeID": "25",
-   "salePrice": 9.99,
-   "normalPrice": 99.99,
-   "savings": 90.01,
-   "metacriticScore": 0,
-   "steamRatingText": "Overwhelmingly Positive",
-   "steamRatingPercent": 95,
-   "steamAppID": "1572270",
-   "releaseDate": 1616630400,
-   "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4312850/debd684f836f828c88ac9b9997cc619a16350181/capsule_231x87.jpg?t=1796970338",
-   "enDusuk": 3.99
   },
   {
    "dealID": "Vxh3CX2udAzzCzvvEBrax6dN93%2F45uwRSje4RbNhiKs%3D",
@@ -660,7 +694,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://cdn1.epicgames.com/spt-assets/6bbb1f28256f4487861ade0140405ef3/rpg-maker-unite-x75y7.png",
    "enDusuk": 23.99
   },
@@ -677,7 +711,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://cdn1.epicgames.com/spt-assets/f4241a8649244c5693450ebda42f935b/need-for-speed-heat-1lhdh.jpg",
    "enDusuk": 3.49
   },
@@ -694,7 +728,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.8,
    "thumb": "https://cdn2.unrealengine.com/egs-battlefield2042eliteedition-dice-editions-s2-1200x1600-ba446511ada9.jpg",
    "enDusuk": 4.49
   },
@@ -711,7 +745,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.8,
    "thumb": "https://sttc.gamersgate.com/images/product/borderlands-3-ultimate-edition-steam/cover-180-4b55a5.jpg",
    "enDusuk": 16.36
   },
@@ -728,7 +762,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.9,
+   "dealRating": 9.8,
    "thumb": "https://us.gamesplanet.com/acache/53/84/4/us/packshot-3135abc6c60409ceee405e0c43121776.jpg",
    "enDusuk": 16.49
   },
@@ -745,7 +779,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.9,
+   "dealRating": 9.8,
    "thumb": "https://sttc.gamersgate.com/images/product/hogwarts-legacy-deluxe-edition/cover-180-5788a0.jpg",
    "enDusuk": 5.81
   },
@@ -762,7 +796,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.9,
+   "dealRating": 9.7,
    "thumb": "https://sttc.gamersgate.com/images/product/x4-community-of-planets-edition-2024/cover-180-1f1c61.jpg",
    "enDusuk": 20.0
   },
@@ -779,7 +813,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.8,
+   "dealRating": 9.7,
    "thumb": "https://sttc.gamersgate.com/images/product/ni-no-kunitm-ii-revenant-kingdom-the-princes-edition/cover-180-b6d878.jpg",
    "enDusuk": 9.35
   },
@@ -796,60 +830,9 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.8,
+   "dealRating": 9.7,
    "thumb": "https://sttc.gamersgate.com/images/product/egosoft-collection/cover-180-9675c7.jpg",
    "enDusuk": 17.84
-  },
-  {
-   "dealID": "o1xlhLpb3VyKF7qgLENW3eVPY0GWlZJTHsDUoEY%2FUvU%3D",
-   "gameID": "252842",
-   "title": "LEGO Star Wars: The Skywalker Saga Galactic Edition",
-   "storeID": "23",
-   "salePrice": 5.77,
-   "normalPrice": 69.99,
-   "savings": 91.76,
-   "metacriticScore": 0,
-   "steamRatingText": "Very Positive",
-   "steamRatingPercent": 90,
-   "steamAppID": "785847",
-   "releaseDate": 1667260800,
-   "dealRating": 9.8,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/785847/capsule_231x87.jpg?t=1698432746",
-   "enDusuk": 5.77
-  },
-  {
-   "dealID": "QP6em8WtgtgOaxwGaGnzPv%2BQbXmJ1dYi9B%2B6ORb%2BuVk%3D",
-   "gameID": "293096",
-   "title": "Back 4 Blood Deluxe",
-   "storeID": "30",
-   "salePrice": 7.99,
-   "normalPrice": 89.99,
-   "savings": 91.12,
-   "metacriticScore": 0,
-   "steamRatingText": null,
-   "steamRatingPercent": 0,
-   "steamAppID": null,
-   "releaseDate": 0,
-   "dealRating": 9.8,
-   "thumb": "https://www.indiegalacdn.com/get_store_img?img=store-img_game/games/medium/924970_deluxe.jpg&s=medium",
-   "enDusuk": 7.69
-  },
-  {
-   "dealID": "FSntRT8r4zzPEj51KfIIucloVbaMvIltw03ZFe79V2I%3D",
-   "gameID": "250301",
-   "title": "Hogwarts Legacy: Digital Deluxe Edition",
-   "storeID": "23",
-   "salePrice": 5.79,
-   "normalPrice": 69.99,
-   "savings": 91.73,
-   "metacriticScore": 0,
-   "steamRatingText": null,
-   "steamRatingPercent": 0,
-   "steamAppID": null,
-   "releaseDate": 0,
-   "dealRating": 9.8,
-   "thumb": "https://cdn.fanatical.com/production/product/400x225/84c9abcd-0085-40bf-bb00-c3ff9b423e4a.jpeg",
-   "enDusuk": 5.77
   }
  ]
 }
