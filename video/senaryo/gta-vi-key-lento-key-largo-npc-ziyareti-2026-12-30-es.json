@@ -1,0 +1,92 @@
+{
+ "id": "gta-vi-key-lento-key-largo-npc-ziyareti-2026-12-30",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Un YouTuber habría conocido a personajes reales de GTA VI. Según IGN, The Scenic Gamer recorrió Key Largo en Florida.",
+   "veri": {
+    "ust_etiket": "RUMOR • GTA VI",
+    "baslik": "Key Lento real y NPC de GTA VI",
+    "vurgu": [
+     "Key Lento",
+     "NPC"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "RECORRIDO REAL",
+    "alt": "Según IGN, sin confirmación"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "El informe de IGN del 30 de diciembre no cuenta con confirmación oficial. El bar The Rusty Anchor luciría un neón VI, cerveza Patriot y una foto de Jason.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "The Scenic Gamer habría conocido a Jimmy, cliente desde hace 42 años, y a la presunta voz de Skunk Ape."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "FUENTE: IGN",
+    "alt": "Relato sin verificación oficial"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "El video también comparó la torre de AT&T, Key Largo Chocolates y Betsy the Lobster con los lugares de Key Lento.",
+   "veri": {
+    "baslik": "PARADAS DESTACADAS",
+    "maddeler": [
+     {
+      "metin": "Jimmy, cliente habitual desde hace 42 años"
+     },
+     {
+      "metin": "Torre de AT&T y Betsy the Lobster"
+     },
+     {
+      "metin": "Vecino que afirmó dar voz a Skunk Ape"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "LUGARES REALES",
+    "alt": "Key Largo frente a Key Lento"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Visitarías estos lugares reales de Key Largo?",
+   "veri": {
+    "cagri": "TODOS LOS DETALLES EN LA WEB",
+    "alt": "¿Visitarías el verdadero Key Largo?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Lee la noticia completa"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

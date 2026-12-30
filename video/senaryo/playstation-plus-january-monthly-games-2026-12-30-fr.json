@@ -1,0 +1,94 @@
+{
+ "id": "playstation-plus-january-monthly-games-2026-12-30",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Quatre jeux mensuels arrivent dans votre bibliothèque. PlayStation Plus dévoile sa sélection de janvier sur PS5 et PS4.",
+   "veri": {
+    "ust_etiket": "PLAYSTATION PLUS",
+    "baslik": "Jeux de janvier dès le 5 janvier",
+    "vurgu": [
+     "5 janvier"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SÉLECTION DE JANVIER",
+    "alt": "Quatre jeux sur PS5 et PS4"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Sur PS5, retrouvez le multijoueur autonome Ghost of Yōtei Legends et Party Animals, ainsi que Kena: Bridge of Spirits et Tails of Iron 2: Whiskers of Winter sur PS5 et PS4.",
+   "veri": {
+    "baslik": "JEUX DE JANVIER",
+    "maddeler": [
+     {
+      "metin": "Ghost of Yōtei Legends (PS5)"
+     },
+     {
+      "metin": "Kena: Bridge of Spirits (PS5, PS4)"
+     },
+     {
+      "metin": "Party Animals (PS5)"
+     },
+     {
+      "metin": "Tails of Iron 2: Whiskers of Winter"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "QUATRE TITRES",
+    "alt": "Pour tous les abonnés"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Ils seront disponibles du 5 janvier au 1er février. Il vous reste jusqu'au 4 janvier pour récupérer les titres de décembre.",
+   "veri": {
+    "etiket": "DISPONIBLES DÈS LE",
+    "tarih": "5 janvier",
+    "not": "Jusqu'au 1er février ; décembre finit le 4 janvier"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "JUSQU'AU 1ER FÉVRIER",
+    "alt": "Jeux de décembre jusqu'au 4 janvier"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Quel jeu allez-vous télécharger en premier ?",
+   "veri": {
+    "cagri": "TOUT EST SUR NOTRE SITE",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actualités jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

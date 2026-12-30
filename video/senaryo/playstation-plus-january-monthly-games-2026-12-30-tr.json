@@ -1,0 +1,94 @@
+{
+ "id": "playstation-plus-january-monthly-games-2026-12-30",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Dört yeni oyun kütüphanene geliyor. PlayStation Plus Ocak seçkisi 5 Ocak'ta açılıyor.",
+   "veri": {
+    "ust_etiket": "PLAYSTATION PLUS",
+    "baslik": "Ocak Oyunları 5 Ocak'ta Geliyor",
+    "vurgu": [
+     "5 Ocak'ta"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "OCAK SEÇKİSİ",
+    "alt": "PS5 ve PS4 için 4 oyun"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "PS5'te bağımsız Ghost of Yōtei Legends ve Party Animals, PS5 ile PS4'te Kena: Bridge of Spirits ve Tails of Iron 2 geliyor.",
+   "veri": {
+    "baslik": "OCAK AYI OYUNLARI",
+    "maddeler": [
+     {
+      "metin": "Ghost of Yōtei Legends (PS5)"
+     },
+     {
+      "metin": "Kena: Bridge of Spirits (PS5, PS4)"
+     },
+     {
+      "metin": "Party Animals (PS5)"
+     },
+     {
+      "metin": "Tails of Iron 2: Whiskers of Winter"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DÖRT YENİ OYUN",
+    "alt": "Tüm PlayStation Plus üyelerine"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Oyunlar 5 Ocak'tan 1 Şubat'a kadar kütüphaneye eklenebilecek. Aralık oyunları için son gün 4 Ocak.",
+   "veri": {
+    "etiket": "ERİŞİM BAŞLANGICI",
+    "tarih": "5 Ocak",
+    "not": "1 Şubat'a kadar; Aralık listesi 4 Ocak'ta bitiyor"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "SON TARİH 1 ŞUBAT",
+    "alt": "Aralık oyunları için son gün 4 Ocak"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. İlk hangi oyunu indireceksin?",
+   "veri": {
+    "cagri": "TÜM DETAYLAR SİTEMİZDE",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Güncel oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

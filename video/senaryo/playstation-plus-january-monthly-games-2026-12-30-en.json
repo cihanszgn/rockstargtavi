@@ -1,0 +1,94 @@
+{
+ "id": "playstation-plus-january-monthly-games-2026-12-30",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Four monthly games are coming to your library. PlayStation Plus reveals its January lineup for PS5 and PS4.",
+   "veri": {
+    "ust_etiket": "PLAYSTATION PLUS",
+    "baslik": "January Games Arrive January 5",
+    "vurgu": [
+     "January 5"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "JANUARY LINEUP",
+    "alt": "Four games on PS5 and PS4"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "PS5 players get the standalone multiplayer Ghost of Yōtei Legends and Party Animals, while PS5 and PS4 members also receive Kena: Bridge of Spirits and Tails of Iron 2: Whiskers of Winter.",
+   "veri": {
+    "baslik": "JANUARY MONTHLY GAMES",
+    "maddeler": [
+     {
+      "metin": "Ghost of Yōtei Legends (PS5)"
+     },
+     {
+      "metin": "Kena: Bridge of Spirits (PS5, PS4)"
+     },
+     {
+      "metin": "Party Animals (PS5)"
+     },
+     {
+      "metin": "Tails of Iron 2: Whiskers of Winter"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "FOUR MONTHLY TITLES",
+    "alt": "Included for all PlayStation Plus tiers"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "All four titles will be available from January 5 through February 1. You also have until January 4 to claim December's monthly games.",
+   "veri": {
+    "etiket": "AVAILABLE FROM",
+    "tarih": "January 5",
+    "not": "Until February 1; December lineup ends January 4"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "CLAIM BY FEBRUARY 1",
+    "alt": "December games leave January 4"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which game are you downloading first?",
+   "veri": {
+    "cagri": "FULL STORY ON OUR SITE",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Daily gaming news"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

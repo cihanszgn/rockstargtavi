@@ -1,0 +1,92 @@
+{
+ "id": "gta-vi-key-lento-key-largo-npc-ziyareti-2026-12-30",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "A YouTuber reportedly met real GTA VI background characters. According to IGN, The Scenic Gamer toured Florida's Key Largo.",
+   "veri": {
+    "ust_etiket": "RUMOR • GTA VI",
+    "baslik": "Real Key Lento and GTA VI NPCs",
+    "vurgu": [
+     "Key Lento",
+     "NPCs"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "KEY LARGO TOUR",
+    "alt": "Reported by IGN, unverified"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "The December 30 IGN report carries no official confirmation. Inside the rebranded Rusty Anchor bar, neon VI signs, Patriot beer, and Jason's photo are reportedly displayed.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "The Scenic Gamer reportedly met 42-year bar regular Jimmy and a local claiming to voice Skunk Ape."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE: IGN",
+    "alt": "Unverified single-source report"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The tour also compared the AT&T tower, Key Largo Chocolates, and Betsy the Lobster with Key Lento's in-game spots.",
+   "veri": {
+    "baslik": "NOTABLE STOPS",
+    "maddeler": [
+     {
+      "metin": "42-year Rusty Anchor regular Jimmy"
+     },
+     {
+      "metin": "AT&T tower and Betsy the Lobster"
+     },
+     {
+      "metin": "Local claiming to voice Skunk Ape"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "REAL LOCATIONS",
+    "alt": "Key Largo vs Key Lento spots"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Would you visit these real Key Largo spots?",
+   "veri": {
+    "cagri": "FULL STORY ON OUR SITE",
+    "alt": "Would you tour real Key Largo spots?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Read more on our site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

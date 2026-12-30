@@ -1,0 +1,92 @@
+{
+ "id": "gta-vi-key-lento-key-largo-npc-ziyareti-2026-12-30",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "GTA VI'daki barın gerçek müdavimleriyle tanıştı. IGN'e göre YouTuber The Scenic Gamer, Key Largo'yu gezdi.",
+   "veri": {
+    "ust_etiket": "İDDİA • GTA VI",
+    "baslik": "Gerçek Key Lento ve NPC'ler",
+    "vurgu": [
+     "Key Lento",
+     "NPC'ler"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "KEY LARGO TURU",
+    "alt": "IGN aktardı, resmî teyit yok"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "IGN'in 30 Aralık haberindeki iddialar henüz doğrulanmadı. The Rusty Anchor barında neon VI tabelası ve Patriot birası bulunuyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "The Scenic Gamer, Key Largo'daki The Rusty Anchor barında 42 yıllık müdavim Jimmy ile tanıştı."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "TEK KAYNAK: IGN",
+    "alt": "Resmî doğrulama bulunmuyor"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Gezide AT&T kulesi, Betsy the Lobster heykeli ve Skunk Ape'i seslendirdiğini söyleyen yerel kişi de yer aldı.",
+   "veri": {
+    "baslik": "ÖNE ÇIKAN DETAYLAR",
+    "maddeler": [
+     {
+      "metin": "The Rusty Anchor'da 42 yıllık müdavim Jimmy"
+     },
+     {
+      "metin": "AT&T kulesi ve Betsy the Lobster heykeli"
+     },
+     {
+      "metin": "Skunk Ape'i seslendirdiğini söyleyen yerel kişi"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "GERÇEK MEKANLAR",
+    "alt": "Key Largo ve Key Lento farkları"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. GTA VI'daki bu gerçek mekanları gezmek ister miydin?",
+   "veri": {
+    "cagri": "TÜM DETAYLAR SİTEMİZDE",
+    "alt": "Gerçek Key Largo mekanları seni şaşırttı mı?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Tüm haberler sitemizde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

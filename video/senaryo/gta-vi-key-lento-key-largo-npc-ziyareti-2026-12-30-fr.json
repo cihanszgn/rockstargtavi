@@ -1,0 +1,92 @@
+{
+ "id": "gta-vi-key-lento-key-largo-npc-ziyareti-2026-12-30",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Un YouTuber aurait rencontré de vrais PNJ de GTA VI. Selon IGN, The Scenic Gamer a visité Key Largo en Floride.",
+   "veri": {
+    "ust_etiket": "RUMEUR • GTA VI",
+    "baslik": "Le vrai Key Lento et ses PNJ",
+    "vurgu": [
+     "Key Lento",
+     "PNJ"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "VISITE KEY LARGO",
+    "alt": "Selon IGN, non vérifié"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "L'article d'IGN du 30 décembre ne repose sur aucune confirmation officielle. Le bar The Rusty Anchor afficherait un néon VI, de la bière Patriot et un portrait de Jason.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "Le YouTuber aurait rencontré Jimmy, habitué depuis 42 ans, et un habitant affirmant doubler Skunk Ape."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE : IGN",
+    "alt": "Récit sans confirmation officielle"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "La vidéo compare aussi la tour d'AT&T, Key Largo Chocolates et Betsy the Lobster aux lieux de Key Lento.",
+   "veri": {
+    "baslik": "POINTS MARQUANTS",
+    "maddeler": [
+     {
+      "metin": "Jimmy, habitué du bar depuis 42 ans"
+     },
+     {
+      "metin": "Tour d'AT&T et Betsy the Lobster"
+     },
+     {
+      "metin": "Habitant affirmant doubler Skunk Ape"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "LIEUX RÉELS",
+    "alt": "Key Largo comparé à Key Lento"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Aimeriez-vous visiter ces lieux réels de Key Largo ?",
+   "veri": {
+    "cagri": "TOUT EST SUR NOTRE SITE",
+    "alt": "Visiteriez-vous le vrai Key Largo ?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "L'article complet sur le site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

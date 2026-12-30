@@ -189,6 +189,13 @@
   "boy": 1080,
   "kilit": true
  },
+ "another-crabs-treasure-epic-games-store-ucretsiz-2026-12-30": {
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1887840/capsule_616x353.jpg",
+  "kaynak": "Steam",
+  "en": 616,
+  "boy": 353,
+  "genis": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1887840/library_hero.jpg"
+ },
  "apex-legends-ag-baglanti-sorunu-arastiriliyor-14-aralik-2026": {
   "url": "https://clan.fastly.steamstatic.com/images/38098458/ec006e0345a056dd3eec52af3b47b39e149c4f2f.jpg",
   "kaynak": "Steam",
@@ -1261,6 +1268,12 @@
   "kaynak": "Steam",
   "en": 800,
   "boy": 450
+ },
+ "playstation-plus-january-monthly-games-2026-12-30": {
+  "url": "https://blog.playstation.com/tachyon/2026/12/28dedf9cdd3d160debca86f37d18345284a5d4c8.jpg",
+  "kaynak": "PlayStation Blog",
+  "en": 1920,
+  "boy": 1080
  },
  "playstation-portal-cloud-streaming-child-accounts-update": {
   "url": "https://blog.playstation.com/tachyon/2026/12/71363abdd61284f9b20c056c04502317c93e9076.jpg",

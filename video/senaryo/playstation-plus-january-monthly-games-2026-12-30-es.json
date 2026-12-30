@@ -1,0 +1,94 @@
+{
+ "id": "playstation-plus-january-monthly-games-2026-12-30",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Cuatro juegos mensuales llegan a tu biblioteca. PlayStation Plus presenta su catálogo de enero para PS5 y PS4.",
+   "veri": {
+    "ust_etiket": "PLAYSTATION PLUS",
+    "baslik": "Juegos de enero el 5 de enero",
+    "vurgu": [
+     "5 de enero"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "CATÁLOGO DE ENERO",
+    "alt": "Cuatro títulos en PS5 y PS4"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "En PS5 llegan el multijugador independiente Ghost of Yōtei Legends y Party Animals, mientras que PS5 y PS4 suman Kena: Bridge of Spirits y Tails of Iron 2: Whiskers of Winter.",
+   "veri": {
+    "baslik": "JUEGOS DE ENERO",
+    "maddeler": [
+     {
+      "metin": "Ghost of Yōtei Legends (PS5)"
+     },
+     {
+      "metin": "Kena: Bridge of Spirits (PS5, PS4)"
+     },
+     {
+      "metin": "Party Animals (PS5)"
+     },
+     {
+      "metin": "Tails of Iron 2: Whiskers of Winter"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "CUATRO JUEGOS",
+    "alt": "Para todos los miembros"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Podrás reclamarlos del 5 de enero al 1 de febrero. Además, tienes hasta el 4 de enero para añadir los juegos de diciembre.",
+   "veri": {
+    "etiket": "DISPONIBLES DESDE",
+    "tarih": "5 de enero",
+    "not": "Hasta el 1 de febrero; diciembre cierra el 4 de enero"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "HASTA EL 1 DE FEBRERO",
+    "alt": "Diciembre termina el 4 de enero"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Cuál vas a descargar primero?",
+   "veri": {
+    "cagri": "TODOS LOS DETALLES EN LA WEB",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias de videojuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
