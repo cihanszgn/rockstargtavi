@@ -1,0 +1,94 @@
+{
+ "id": "steam-2026-en-cok-kazanan-12-oyun-2026-12-30",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Half of Steam's top 12 earners are reportedly free. 3DJuegos shared Valve's 2026 Steam lists, though official confirmation is still pending.",
+   "veri": {
+    "ust_etiket": "RUMOR • STEAM 2026",
+    "baslik": "Steam 2026 Top 12: Half Are Free",
+    "vurgu": [
+     "Half Are Free"
+    ]
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "REPORTED BY 3DJUEGOS",
+    "alt": "Not yet officially confirmed"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The top tier reportedly pairs free titles like Counter-Strike 2, Dota 2, and Marvel Rivals with paid hits including Forza Horizon 6 and Resident Evil Requiem.",
+   "veri": {
+    "baslik": "TOP TIER HIGHLIGHTS",
+    "maddeler": [
+     {
+      "metin": "Free: Counter-Strike 2, Dota 2, Marvel Rivals, Warframe",
+      "tetik": "free"
+     },
+     {
+      "metin": "Paid: Forza Horizon 6, Crimson Desert, Resident Evil Requiem",
+      "tetik": "paid"
+     },
+     {
+      "metin": "Dedicated Steam Machine and Steam Deck charts",
+      "tetik": "top"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "4 UNRANKED TIERS",
+    "alt": "1-12, 13-24, 25-50, and 51-100"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "The 8 rankings also add a Steam Machine chart and update on January 1, 2027.",
+   "veri": {
+    "etiket": "CHART UPDATE DATE",
+    "tarih": "January 1, 2027",
+    "not": "General 2026 rankings are not final"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "8 SEPARATE RANKINGS",
+    "alt": "Steam, Steam Deck, Steam Machine"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which Steam game did you play most in 2026?",
+   "veri": {
+    "cagri": "Which Steam game did you play most in 2026?",
+    "alt": "Full list on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

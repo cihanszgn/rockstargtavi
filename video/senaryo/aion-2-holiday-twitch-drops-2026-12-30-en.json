@@ -1,0 +1,92 @@
+{
+ "id": "aion-2-holiday-twitch-drops-2026-12-30",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Watch Twitch streams to unlock seven free in-game rewards. AION 2 launches its Holiday Twitch Drops event on December 30.",
+   "veri": {
+    "ust_etiket": "TWITCH DROPS",
+    "baslik": "AION 2: 7 Free Twitch Rewards",
+    "vurgu": [
+     "7 Free",
+     "Rewards"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "AION 2",
+    "alt": "Holiday Twitch Drops"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Watch 30 minutes for Resurrection Spiritstone, 2 hours for an Appearance Change Voucher, and 10 hours for 6 Sync Stone across all participating channels.",
+   "veri": {
+    "baslik": "Key Watch Rewards",
+    "maddeler": [
+     {
+      "metin": "30 min: Resurrection Spiritstone"
+     },
+     {
+      "metin": "2 hr: Appearance Change Voucher"
+     },
+     {
+      "metin": "10 hr: 6 Sync Stone"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "UP TO 10 HOURS",
+    "alt": "All participating channels"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "The event runs from December 30 to January 5 PST, or January 6 CET, and rewards must be claimed before January 19 PST.",
+   "veri": {
+    "etiket": "EVENT SCHEDULE",
+    "tarih": "December 30",
+    "not": "Ends Jan 5 PST / Jan 6 CET"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "CLAIM DEADLINE",
+    "alt": "January 19, 2027 PST"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Will you watch all 10 hours for every reward?",
+   "veri": {
+    "cagri": "Full reward list on our site",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Full details on our site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

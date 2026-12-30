@@ -1,0 +1,92 @@
+{
+ "id": "aion-2-holiday-twitch-drops-2026-12-30",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Consigue siete recompensas gratis viendo directos en Twitch. AION 2 inicia su evento Holiday Twitch Drops el 30 de diciembre.",
+   "veri": {
+    "ust_etiket": "TWITCH DROPS",
+    "baslik": "AION 2: 7 Premios en Twitch",
+    "vurgu": [
+     "7 Premios",
+     "Twitch"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "AION 2",
+    "alt": "Holiday Twitch Drops"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Con 30 minutos recibes Resurrection Spiritstone, con 2 horas un Appearance Change Voucher y con 10 horas obtienes 6 Sync Stone en todos los canales.",
+   "veri": {
+    "baslik": "Recompensas Destacadas",
+    "maddeler": [
+     {
+      "metin": "30 min: Resurrection Spiritstone"
+     },
+     {
+      "metin": "2 h: Appearance Change Voucher"
+     },
+     {
+      "metin": "10 h: 6 Sync Stone"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "HASTA 10 HORAS",
+    "alt": "Todos los canales participantes"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "El evento va del 30 de diciembre al 5 de enero PST o 6 de enero CET, con reclamo hasta el 20 de enero CET.",
+   "veri": {
+    "etiket": "CALENDARIO",
+    "tarih": "30 de diciembre",
+    "not": "Hasta el 6 de enero CET"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "FECHA LÍMITE",
+    "alt": "20 de enero de 2027 CET"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Vas a completar las 10 horas por todos los premios?",
+   "veri": {
+    "cagri": "Lista completa en nuestra web",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Todos los detalles en la web"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "aion-2-holiday-twitch-drops-2026-12-30",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Yayın izleyerek yedi kademe ücretsiz ödül kazanabilirsiniz. AION 2'nin Holiday Twitch Drops etkinliği 30 Aralık'ta başlıyor.",
+   "veri": {
+    "ust_etiket": "TWITCH DROPS",
+    "baslik": "AION 2'de 7 Kademe Ücretsiz Ödül",
+    "vurgu": [
+     "7 Kademe",
+     "Ücretsiz Ödül"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "AION 2",
+    "alt": "Holiday Twitch Drops"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "30 dakikada Resurrection Spiritstone, 2 saatte Appearance Change Voucher, 10 saatte ise 6 Sync Stone veriliyor.",
+   "veri": {
+    "baslik": "Öne Çıkan Ödüller",
+    "maddeler": [
+     {
+      "metin": "30 dk: Resurrection Spiritstone"
+     },
+     {
+      "metin": "2 saat: Appearance Change Voucher"
+     },
+     {
+      "metin": "10 saat: 6 Sync Stone"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "10 SAATE KADAR",
+    "alt": "Tüm katılımcı Twitch kanalları"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Etkinlik 30 Aralık ile 6 Ocak CET arasında sürüyor; ödülleri 20 Ocak'tan önce envanterden alın.",
+   "veri": {
+    "etiket": "ETKİNLİK TAKVİMİ",
+    "tarih": "30 Aralık",
+    "not": "Bitiş 6 Ocak CET, son alım 20 Ocak"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "SON TALEP TARİHİ",
+    "alt": "20 Ocak 2027 CET"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. 10 saatlik ödülün tamamını alacak mısın?",
+   "veri": {
+    "cagri": "Tüm ödül listesi sitemizde",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Tüm ayrıntılar sitemizde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

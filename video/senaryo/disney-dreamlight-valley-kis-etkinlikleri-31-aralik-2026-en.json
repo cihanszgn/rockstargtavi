@@ -1,0 +1,95 @@
+{
+ "id": "disney-dreamlight-valley-kis-etkinlikleri-31-aralik-2026",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Final days remain for special rewards and crafting recipes. Two seasonal events in Disney Dreamlight Valley end on December 31.",
+   "veri": {
+    "ust_etiket": "LAST CHANCE",
+    "baslik": "Dreamlight Valley: December 31 deadline",
+    "vurgu": [
+     "December 31",
+     "deadline"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "WINTER EVENTS",
+    "alt": "Two seasonal events end soon"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "In The Winter Floating Festival, players help Mickey and friends restore a floating island for rewards, while Gift of Giving lets players give presents, help Scrooge McDuck decorate his store, and earn new crafting recipes.",
+   "veri": {
+    "baslik": "ENDING SOON",
+    "maddeler": [
+     {
+      "metin": "Winter Floating Festival: floating island rewards",
+      "tetik": "Mickey"
+     },
+     {
+      "metin": "Gift of Giving: presents and store decorating",
+      "tetik": "Scrooge"
+     },
+     {
+      "metin": "Unlock new crafting recipes before it ends",
+      "tetik": "recipes"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "EVENT REWARDS",
+    "alt": "Finish tasks before December 31"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Both seasonal events wrap up on December 31, while Stitchmas continues on Dazzle Beach until January 8.",
+   "veri": {
+    "etiket": "DEADLINE",
+    "tarih": "December 31",
+    "not": "Stitchmas runs until January 8"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "EVENT SCHEDULE",
+    "alt": "Closing December 31, 2026"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which rewards did you unlock?",
+   "veri": {
+    "cagri": "FULL DETAILS ON OUR SITE",
+    "alt": "Read on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Full story available now"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

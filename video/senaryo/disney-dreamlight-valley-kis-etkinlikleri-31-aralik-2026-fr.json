@@ -1,0 +1,94 @@
+{
+ "id": "disney-dreamlight-valley-kis-etkinlikleri-31-aralik-2026",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Derniers jours pour débloquer des récompenses et recettes. Deux événements saisonniers de Disney Dreamlight Valley se terminent le 31 décembre.",
+   "veri": {
+    "ust_etiket": "DERNIÈRE CHANCE",
+    "baslik": "Dreamlight Valley : fin le 31 décembre",
+    "vurgu": [
+     "31 décembre"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "ÉVÉNEMENTS D'HIVER",
+    "alt": "Fin imminente de deux événements"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Dans The Winter Floating Festival, aidez Mickey et ses amis à décorer une île flottante pour obtenir des récompenses, et dans Gift of Giving, offrez des cadeaux et aidez Scrooge McDuck à décorer sa boutique pour gagner des recettes.",
+   "veri": {
+    "baslik": "BIENTÔT TERMINÉS",
+    "maddeler": [
+     {
+      "metin": "Winter Floating Festival : île flottante et cadeaux",
+      "tetik": "Mickey"
+     },
+     {
+      "metin": "Gift of Giving : présents et décoration de boutique",
+      "tetik": "Scrooge"
+     },
+     {
+      "metin": "Nouvelles recettes d'artisanat à débloquer",
+      "tetik": "recettes"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "RÉCOMPENSES",
+    "alt": "Terminez les quêtes avant le 31 décembre"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Les deux événements se concluent le 31 décembre, tandis que Stitchmas continue sur Dazzle Beach jusqu'au 8 janvier.",
+   "veri": {
+    "etiket": "DATE LIMITE",
+    "tarih": "31 décembre",
+    "not": "Stitchmas continue jusqu'au 8 janvier"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "CALENDRIER",
+    "alt": "Clôture le 31 décembre 2026"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Quelles récompenses as-tu déjà débloquées ?",
+   "veri": {
+    "cagri": "TOUS LES DÉTAILS SUR LE SITE",
+    "alt": "À lire sur Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Article complet en ligne"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

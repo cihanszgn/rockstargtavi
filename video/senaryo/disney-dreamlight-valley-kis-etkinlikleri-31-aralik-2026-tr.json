@@ -1,0 +1,95 @@
+{
+ "id": "disney-dreamlight-valley-kis-etkinlikleri-31-aralik-2026",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Özel ödüller ve üretim tarifleri için son günler. Disney Dreamlight Valley'de iki mevsimlik etkinlik 31 Aralık'ta sona eriyor.",
+   "veri": {
+    "ust_etiket": "SON ÇAĞRI",
+    "baslik": "Dreamlight Valley: 31 Aralık son gün",
+    "vurgu": [
+     "31 Aralık",
+     "son gün"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "KIŞ ETKİNLİKLERİ",
+    "alt": "İki etkinlik 31 Aralık'ta bitiyor"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The Winter Floating Festival'da Mickey ile yüzen adayı dekore ederek ödüller, Gift of Giving'de ise Scrooge McDuck'a yardım ederek yeni üretim tarifleri kazanılıyor.",
+   "veri": {
+    "baslik": "BİTMEK ÜZERE OLANLAR",
+    "maddeler": [
+     {
+      "metin": "Winter Floating Festival: yüzen ada ve özel ödüller",
+      "tetik": "Mickey"
+     },
+     {
+      "metin": "Gift of Giving: köylülere hediye ve mağaza süsleme",
+      "tetik": "Scrooge"
+     },
+     {
+      "metin": "Etkinlik görevleriyle yeni üretim tarifleri açılıyor",
+      "tetik": "tarifleri"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ETKİNLİK ÖDÜLLERİ",
+    "alt": "Görevleri bitirmek için son saatler"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "İki etkinlik 31 Aralık'ta bitiyor; Stitchmas ise 8 Ocak'a kadar sürüyor.",
+   "veri": {
+    "etiket": "SON TARİH",
+    "tarih": "31 Aralık",
+    "not": "Stitchmas 8 Ocak'a kadar devam ediyor"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "ETKİNLİK TAKVİMİ",
+    "alt": "31 Aralık 2026 kapanış"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sen hangi ödülleri aldın?",
+   "veri": {
+    "cagri": "TÜM AYRINTILAR SİTEMİZDE",
+    "alt": "Control A Game'de oku"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Haberin tamamı yayında"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
