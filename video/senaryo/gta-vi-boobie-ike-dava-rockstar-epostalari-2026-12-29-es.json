@@ -1,0 +1,92 @@
+{
+ "id": "gta-vi-boobie-ike-dava-rockstar-epostalari-2026-12-29",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Rockstar negó haber escaneado el rostro del actor. Según IGN, un correo del 29 de junio de 2026 surgió en la demanda de GTA VI.",
+   "veri": {
+    "ust_etiket": "RUMOR GTA VI",
+    "baslik": "Correos de Rockstar en demanda GTA VI",
+    "vurgu": [
+     "Correos",
+     "Rockstar"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "DOCUMENTOS",
+    "alt": "Informe de IGN sin confirmar"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "IGN señala que la directora de casting Cali Elizabeth Moore escribió que solo la voz de George Anthony Richardson figura en el proyecto.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "Un correo del 29 de junio de 2026 afirma que su parecido nunca fue escaneado."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "INFORME DE IGN",
+    "alt": "Citando al New York Post"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Richardson objetó citando sesiones de captura de movimiento. Take-Two Interactive reiteró que recibió su pago y Mike Forbs afirmó ser el único actor de Boobie Ike.",
+   "veri": {
+    "baslik": "CLAVES DEL CASO",
+    "maddeler": [
+     {
+      "metin": "Moore: Solo se usó su voz"
+     },
+     {
+      "metin": "Richardson cita captura de movimiento"
+     },
+     {
+      "metin": "Mike Forbs interpreta a Boobie Ike"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "VERSIONES",
+    "alt": "Sin confirmación oficial"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Quién crees que tiene razón en este caso?",
+   "veri": {
+    "cagri": "TODOS LOS DETALLES",
+    "alt": "Léelo en Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias de GTA VI"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

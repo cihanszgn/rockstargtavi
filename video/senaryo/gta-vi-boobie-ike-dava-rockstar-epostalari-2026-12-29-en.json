@@ -1,0 +1,92 @@
+{
+ "id": "gta-vi-boobie-ike-dava-rockstar-epostalari-2026-12-29",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Rockstar said the actor's face was never scanned. According to IGN, a June 29, 2026 email just surfaced in the GTA VI lawsuit.",
+   "veri": {
+    "ust_etiket": "GTA VI CLAIM",
+    "baslik": "Rockstar Emails Surface in GTA VI Suit",
+    "vurgu": [
+     "Rockstar",
+     "Emails"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "COURT FILINGS",
+    "alt": "Reported by IGN, unconfirmed"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "IGN reports casting director Cali Elizabeth Moore wrote that only George Anthony Richardson's voice appears in the project.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "Filings cite a June 29, 2026 email saying Richardson's likeness was never scanned."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "IGN REPORT",
+    "alt": "Citing New York Post"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Richardson pushed back, citing motion capture sessions. Take-Two Interactive counsel reiterated he was paid, while credited actor Mike Forbs said he alone plays Boobie Ike.",
+   "veri": {
+    "baslik": "KEY CASE CLAIMS",
+    "maddeler": [
+     {
+      "metin": "Moore: Only voice was used"
+     },
+     {
+      "metin": "Richardson cites motion capture"
+     },
+     {
+      "metin": "Mike Forbs credited as Boobie Ike"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DISPUTE DETAILS",
+    "alt": "No official confirmation"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Who do you think has the stronger case?",
+   "veri": {
+    "cagri": "READ THE FULL STORY",
+    "alt": "Available on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Latest GTA VI coverage"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

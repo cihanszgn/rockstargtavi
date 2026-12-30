@@ -1,0 +1,92 @@
+{
+ "id": "gta-vi-boobie-ike-dava-rockstar-epostalari-2026-12-29",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Rockstar affirme ne jamais avoir scanné son visage. Selon IGN, un e-mail du 29 juin 2026 ressort dans le procès GTA VI.",
+   "veri": {
+    "ust_etiket": "RUMEUR GTA VI",
+    "baslik": "E-mails Rockstar dans le procès GTA VI",
+    "vurgu": [
+     "E-mails",
+     "Rockstar"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PIÈCES DU PROCÈS",
+    "alt": "Rapporté par IGN, non confirmé"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "D'après IGN, la directrice de casting Cali Elizabeth Moore a écrit que seule la voix de George Anthony Richardson figure dans le jeu.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "Un e-mail du 29 juin 2026 indique que son apparence n'a jamais été scannée."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "ARTICLE IGN",
+    "alt": "Via le New York Post"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Richardson conteste en évoquant la capture de mouvement. Take-Two Interactive confirme son paiement et Mike Forbs rappelle incarner seul Boobie Ike.",
+   "veri": {
+    "baslik": "POINTS CLÉS",
+    "maddeler": [
+     {
+      "metin": "Moore : seule sa voix est utilisée"
+     },
+     {
+      "metin": "Richardson cite la capture"
+     },
+     {
+      "metin": "Mike Forbs crédité pour Boobie Ike"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "POSITIONS",
+    "alt": "Aucune confirmation officielle"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Selon vous, qui a raison dans cette affaire ?",
+   "veri": {
+    "cagri": "TOUT EST SUR NOTRE SITE",
+    "alt": "À lire sur Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actualités GTA VI"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

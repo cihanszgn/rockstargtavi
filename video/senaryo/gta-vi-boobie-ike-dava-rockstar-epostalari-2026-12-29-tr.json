@@ -1,0 +1,92 @@
+{
+ "id": "gta-vi-boobie-ike-dava-rockstar-epostalari-2026-12-29",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Rockstar, oyuncunun yüzünün taranmadığını yazdı. IGN'e göre GTA VI davasında 29 Haziran 2026 tarihli e-posta ortaya çıktı.",
+   "veri": {
+    "ust_etiket": "GTA VI İDDİA",
+    "baslik": "GTA VI Davasında Rockstar E-Postaları",
+    "vurgu": [
+     "Rockstar",
+     "E-Postaları"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "MAHKEME BELGELERİ",
+    "alt": "IGN haberi, resmi teyit yok"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "IGN'in aktardığına göre Cali Elizabeth Moore, projede yalnızca sesin kullanıldığını belirtti.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "IGN",
+    "alinti": "Belgeler, Moore'un 29 Haziran 2026'da yüz taraması yapılmadığını yazdığını aktarıyor."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "IGN HABERİ",
+    "alt": "New York Post belgeleri"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Richardson hareket yakalamaya katıldığını savundu. Take-Two Interactive avukatları ödemenin yapıldığını iletti. Mike Forbs ise Boobie Ike'ın arkasındaki tek kişi olduğunu belirtti.",
+   "veri": {
+    "baslik": "DAVADA ÖNE ÇIKANLAR",
+    "maddeler": [
+     {
+      "metin": "Moore: Yüz taraması yapılmadı"
+     },
+     {
+      "metin": "Richardson hareket yakalama dedi"
+     },
+     {
+      "metin": "Boobie Ike oyuncusu Mike Forbs"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "TARAFLARIN İDDİASI",
+    "alt": "Resmi teyit bulunmuyor"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sizce bu davada kim haklı?",
+   "veri": {
+    "cagri": "TÜM DETAYLAR SİTEMİZDE",
+    "alt": "Control A Game'de okuyun"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "GTA VI dava haberleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
