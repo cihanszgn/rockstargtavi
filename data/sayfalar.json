@@ -32,11 +32,11 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"2d48280f6722",
+"312d058ec718",
 "2026-12-31"
 ],
 "de/kostenlose-spiele.html": [
-"c828dba37325",
+"fd3e2bfe7460",
 "2026-12-31"
 ],
 "de/nachrichten.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"15d9a4190450",
+"a5e3ebb8eeda",
 "2026-12-31"
 ],
 "de/spiele/apex-legends.html": [
@@ -552,7 +552,7 @@
 "2026-12-31"
 ],
 "de/thema/steam.html": [
-"bbf0638f06fd",
+"81c332600d3d",
 "2026-12-31"
 ],
 "de/thema/steamawards.html": [
@@ -564,7 +564,7 @@
 "2026-12-31"
 ],
 "de/thema/switch2.html": [
-"ece47a49f481",
+"5caf656a9307",
 "2026-12-31"
 ],
 "de/thema/tau.html": [
@@ -588,7 +588,7 @@
 "2026-12-31"
 ],
 "de/thema/tur-haber.html": [
-"f1fa5f32531e",
+"54729dd91724",
 "2026-12-31"
 ],
 "de/thema/tur-indirim.html": [
@@ -676,11 +676,11 @@
 "2026-12-30"
 ],
 "en/free-games.html": [
-"46b542e22294",
+"07807bc6444c",
 "2026-12-31"
 ],
 "en/game-news.html": [
-"5c53e0282b71",
+"cb8a9e226995",
 "2026-12-31"
 ],
 "en/game/apex-legends.html": [
@@ -964,7 +964,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"a88b1806f1c2",
+"99f481a4d955",
 "2026-12-31"
 ],
 "en/languages.html": [
@@ -1216,7 +1216,7 @@
 "2026-12-31"
 ],
 "en/tag/steam.html": [
-"5a661b1118a7",
+"daaa51f9b9dd",
 "2026-12-31"
 ],
 "en/tag/steamawards.html": [
@@ -1228,7 +1228,7 @@
 "2026-12-31"
 ],
 "en/tag/switch2.html": [
-"dca9034b04b7",
+"4a1cadbd6786",
 "2026-12-31"
 ],
 "en/tag/tau.html": [
@@ -1252,7 +1252,7 @@
 "2026-12-31"
 ],
 "en/tag/tur-haber.html": [
-"7b3d6719f9cd",
+"f42024d71ffc",
 "2026-12-31"
 ],
 "en/tag/tur-indirim.html": [
@@ -1408,7 +1408,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"e52d38c0ab2f",
+"bf7701212914",
 "2026-12-31"
 ],
 "es/juego/apex-legends.html": [
@@ -1612,7 +1612,7 @@
 "2026-11-20"
 ],
 "es/juegos-gratis.html": [
-"bf7080fed89a",
+"bf7d99b1075d",
 "2026-12-31"
 ],
 "es/languages.html": [
@@ -1624,7 +1624,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"06937dfc5f7e",
+"d28974f93d0e",
 "2026-12-31"
 ],
 "es/ofertas.html": [
@@ -1868,7 +1868,7 @@
 "2026-12-31"
 ],
 "es/tema/steam.html": [
-"1e98901b95dc",
+"5a77b9f8420e",
 "2026-12-31"
 ],
 "es/tema/steamawards.html": [
@@ -1880,7 +1880,7 @@
 "2026-12-31"
 ],
 "es/tema/switch2.html": [
-"70b0c15f2e54",
+"6c78a4cf27ce",
 "2026-12-31"
 ],
 "es/tema/tau.html": [
@@ -1904,7 +1904,7 @@
 "2026-12-31"
 ],
 "es/tema/tur-haber.html": [
-"842e1b02bf2a",
+"0c160d594eeb",
 "2026-12-31"
 ],
 "es/tema/tur-indirim.html": [
@@ -2196,7 +2196,7 @@
 "2026-12-31"
 ],
 "etiket/steam.html": [
-"062969c5ae5b",
+"dd1ea742c37c",
 "2026-12-31"
 ],
 "etiket/steamawards.html": [
@@ -2208,7 +2208,7 @@
 "2026-12-31"
 ],
 "etiket/switch2.html": [
-"e1df48da3bc2",
+"92348de28fb7",
 "2026-12-31"
 ],
 "etiket/tau.html": [
@@ -2232,7 +2232,7 @@
 "2026-12-31"
 ],
 "etiket/tur-haber.html": [
-"11e35099c6ca",
+"780082cab3e4",
 "2026-12-31"
 ],
 "etiket/tur-indirim.html": [
@@ -2304,7 +2304,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"bb519797d64e",
+"000bc18c6e57",
 "2026-12-31"
 ],
 "fr/calendrier-sorties.html": [
@@ -2392,7 +2392,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"5b62e4db11ea",
+"da6f8b24bdd3",
 "2026-12-31"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2596,7 +2596,7 @@
 "2026-11-20"
 ],
 "fr/jeux-gratuits.html": [
-"0967375fd420",
+"07eed7da00aa",
 "2026-12-31"
 ],
 "fr/languages.html": [
@@ -2848,7 +2848,7 @@
 "2026-12-31"
 ],
 "fr/sujet/steam.html": [
-"ed90eca386ca",
+"84d43d0d5dda",
 "2026-12-31"
 ],
 "fr/sujet/steamawards.html": [
@@ -2860,7 +2860,7 @@
 "2026-12-31"
 ],
 "fr/sujet/switch2.html": [
-"2e45293ef65b",
+"1fefdf24a62b",
 "2026-12-31"
 ],
 "fr/sujet/tau.html": [
@@ -2884,7 +2884,7 @@
 "2026-12-31"
 ],
 "fr/sujet/tur-haber.html": [
-"2ecbedebe093",
+"8e504ed4208a",
 "2026-12-31"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -2988,7 +2988,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"72b92279156e",
+"81610d7d8303",
 "2026-12-31"
 ],
 "indirimler.html": [
@@ -3008,7 +3008,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"80f6f15a02fd",
+"a8f7208e2ac9",
 "2026-12-31"
 ],
 "nl/games/apex-legends.html": [
@@ -3288,7 +3288,7 @@
 "2026-11-22"
 ],
 "nl/gratis-games.html": [
-"ab149d65461a",
+"5ec07892c03e",
 "2026-12-31"
 ],
 "nl/gta-6.html": [
@@ -3296,7 +3296,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"8b32b57570dd",
+"1ec426d065d1",
 "2026-12-31"
 ],
 "nl/nieuws.html": [
@@ -3528,7 +3528,7 @@
 "2026-12-31"
 ],
 "nl/onderwerp/steam.html": [
-"9061dbe943c5",
+"af749967053d",
 "2026-12-31"
 ],
 "nl/onderwerp/steamawards.html": [
@@ -3540,7 +3540,7 @@
 "2026-12-31"
 ],
 "nl/onderwerp/switch2.html": [
-"ef56a820ba06",
+"36067dd21c4b",
 "2026-12-31"
 ],
 "nl/onderwerp/tau.html": [
@@ -3564,7 +3564,7 @@
 "2026-12-31"
 ],
 "nl/onderwerp/tur-haber.html": [
-"5cfe160fdf7a",
+"bd6053ad9780",
 "2026-12-31"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -3652,7 +3652,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"ad2f178f67ea",
+"6948334eaacd",
 "2026-12-31"
 ],
 "oyun/apex-legends.html": [
@@ -3944,7 +3944,7 @@
 "2026-11-09"
 ],
 "ucretsiz-oyunlar.html": [
-"6224773547e9",
+"247f458fbb71",
 "2026-12-31"
 ],
 "zh/chuanyan.html": [
@@ -4264,7 +4264,7 @@
 "2026-12-31"
 ],
 "zh/huati/steam.html": [
-"b3876d6e9b1b",
+"dd901fccbedb",
 "2026-12-31"
 ],
 "zh/huati/steamawards.html": [
@@ -4276,7 +4276,7 @@
 "2026-12-31"
 ],
 "zh/huati/switch2.html": [
-"90923b92e662",
+"acc0816776c6",
 "2026-12-31"
 ],
 "zh/huati/tau.html": [
@@ -4300,7 +4300,7 @@
 "2026-12-31"
 ],
 "zh/huati/tur-haber.html": [
-"cb19bc797f94",
+"c4722799e076",
 "2026-12-31"
 ],
 "zh/huati/tur-indirim.html": [
@@ -4368,7 +4368,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"0d4d10bad71c",
+"ae6ff085f717",
 "2026-12-31"
 ],
 "zh/laiyuan.html": [
@@ -4376,7 +4376,7 @@
 "2026-11-16"
 ],
 "zh/mianfei-youxi.html": [
-"cf45a0cdad9f",
+"b776f68a86b4",
 "2026-12-31"
 ],
 "zh/xinwen.html": [
@@ -4392,7 +4392,7 @@
 "2026-12-30"
 ],
 "zh/youxi-xinwen.html": [
-"1e3416be41b3",
+"1e96c173e3fb",
 "2026-12-31"
 ],
 "zh/youxi/apex-legends.html": [
