@@ -1,0 +1,95 @@
+{
+ "id": "aion-2-30-aralik-guncellemesi-abyss-outland-2026-12-30",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Solo PvP for 100 players is now live. The December 30 update for AION 2 adds a new region and New Year events.",
+   "veri": {
+    "ust_etiket": "UPDATE",
+    "baslik": "AION 2 Adds 100-Player Solo PvP",
+    "vurgu": [
+     "100-Player",
+     "Solo PvP"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "AION 2",
+    "alt": "December 30, 2026 patch notes"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Abyss Outland requires Character Level 45 and Item Level 1,000, rewarding Wanderer's Coins for Stigma Shards. Middle Abyss Reshanta opens for 1 hour weekly with new bosses.",
+   "veri": {
+    "baslik": "KEY ADDITIONS",
+    "maddeler": [
+     {
+      "metin": "Abyss Outland: ~100-player solo PvP",
+      "tetik": "Abyss"
+     },
+     {
+      "metin": "Entry: Level 45+ and Item Level 1,000+",
+      "tetik": "Level"
+     },
+     {
+      "metin": "Middle Abyss Reshanta: 1 hour weekly",
+      "tetik": "Reshanta"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "NEW CONTENT",
+    "alt": "Abyss UI and new bosses"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Two Happy New Year chests cost 2,027 Kina each until January 20, while the 28-day attendance event runs through February 3.",
+   "veri": {
+    "etiket": "28-DAY ATTENDANCE",
+    "tarih": "February 3",
+    "not": "December 30, 2026 - February 3, 2027"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "NEW YEAR EVENTS",
+    "alt": "Two chests for 2,027 Kina"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Will you queue for Abyss Outland or explore Reshanta first?",
+   "veri": {
+    "cagri": "Full AION 2 patch breakdown",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "PvP or Reshanta first?"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

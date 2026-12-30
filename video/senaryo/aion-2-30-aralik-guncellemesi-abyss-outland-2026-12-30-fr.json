@@ -1,0 +1,95 @@
+{
+ "id": "aion-2-30-aralik-guncellemesi-abyss-outland-2026-12-30",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Un mode PvP solo pour 100 joueurs est disponible. La mise à jour du 30 décembre d'AION 2 ajoute une zone et trois événements.",
+   "veri": {
+    "ust_etiket": "MISE À JOUR",
+    "baslik": "AION 2 ajoute un PvP à 100 joueurs",
+    "vurgu": [
+     "PvP",
+     "100 joueurs"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "AION 2",
+    "alt": "Mise à jour du 30 décembre 2026"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Abyss Outland demande le niveau 45 et 1 000 de niveau d'objet pour gagner des récompenses. Middle Abyss Reshanta s'ouvre 1 heure par semaine avec de nouveaux boss.",
+   "veri": {
+    "baslik": "NOUVEAUTÉS CLÉS",
+    "maddeler": [
+     {
+      "metin": "Abyss Outland : PvP solo à 100 joueurs",
+      "tetik": "Abyss"
+     },
+     {
+      "metin": "Accès : niveau 45+ et objet 1 000+",
+      "tetik": "niveau"
+     },
+     {
+      "metin": "Middle Abyss Reshanta : 1 heure par semaine",
+      "tetik": "Reshanta"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "NOUVEAU CONTENU",
+    "alt": "Interface Abyss et nouveaux boss"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Deux coffres du Nouvel An coûtent 2 027 Kina chacun jusqu'au 20 janvier, et l'événement de 28 jours se poursuit jusqu'au 3 février.",
+   "veri": {
+    "etiket": "ÉVÉNEMENT 28 JOURS",
+    "tarih": "3 février",
+    "not": "30 décembre 2026 - 3 février 2027"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "ÉVÉNEMENTS NOUVEL AN",
+    "alt": "Deux coffres à 2 027 Kina"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Vous commencez par le PvP solo ou par Middle Abyss Reshanta ?",
+   "veri": {
+    "cagri": "Toutes les notes du patch AION 2",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "PvP solo ou Reshanta d'abord ?"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

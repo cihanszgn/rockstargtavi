@@ -1,0 +1,95 @@
+{
+ "id": "aion-2-30-aralik-guncellemesi-abyss-outland-2026-12-30",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Un modo PvP para 100 jugadores ya está disponible. La actualización del 30 de diciembre de AION 2 añade una nueva región y eventos.",
+   "veri": {
+    "ust_etiket": "ACTUALIZACIÓN",
+    "baslik": "AION 2 suma PvP para 100 jugadores",
+    "vurgu": [
+     "PvP",
+     "100 jugadores"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "AION 2",
+    "alt": "Parche del 30 de diciembre de 2026"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Abyss Outland exige nivel 45 y nivel de objeto 1.000, con recompensas en la tienda. Middle Abyss Reshanta ofrece 1 hora semanal y nuevos jefes.",
+   "veri": {
+    "baslik": "NOVEDADES PRINCIPALES",
+    "maddeler": [
+     {
+      "metin": "Abyss Outland: PvP solo para 100 jugadores",
+      "tetik": "Abyss"
+     },
+     {
+      "metin": "Acceso: nivel 45+ y objeto 1.000+",
+      "tetik": "nivel"
+     },
+     {
+      "metin": "Middle Abyss Reshanta: 1 hora semanal",
+      "tetik": "Reshanta"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "NUEVO CONTENIDO",
+    "alt": "Interfaz Abyss y nuevos jefes"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Dos cofres de Año Nuevo cuestan 2.027 Kina cada uno hasta el 20 de enero, y el evento de 28 días dura hasta el 3 de febrero.",
+   "veri": {
+    "etiket": "EVENTO DE 28 DÍAS",
+    "tarih": "3 de febrero",
+    "not": "30 de diciembre de 2026 - 3 de febrero de 2027"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "EVENTOS DE AÑO NUEVO",
+    "alt": "Dos cofres por 2.027 Kina"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Probarás primero el PvP en solitario o la nueva región?",
+   "veri": {
+    "cagri": "Notas completas del parche de AION 2",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "¿PvP solo o nueva región?"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

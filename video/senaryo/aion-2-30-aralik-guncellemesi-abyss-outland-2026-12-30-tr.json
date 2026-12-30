@@ -1,0 +1,95 @@
+{
+ "id": "aion-2-30-aralik-guncellemesi-abyss-outland-2026-12-30",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Yaklaşık 100 kişilik solo PvP modu oyuna eklendi. AION 2, 30 Aralık yamasıyla yeni bölge ve etkinlikler getirdi.",
+   "veri": {
+    "ust_etiket": "GÜNCELLEME",
+    "baslik": "AION 2'ye 100 Kişilik PvP Modu",
+    "vurgu": [
+     "100 Kişilik",
+     "PvP"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "AION 2",
+    "alt": "30 Aralık 2026 güncellemesi"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Abyss Outland için seviye 45 ve 1.000 eşya seviyesi gerekiyor. Middle Abyss Reshanta haftada 1 saat açılıyor.",
+   "veri": {
+    "baslik": "ÖNE ÇIKAN YENİLİKLER",
+    "maddeler": [
+     {
+      "metin": "Abyss Outland: 100 kişilik solo PvP",
+      "tetik": "Abyss"
+     },
+     {
+      "metin": "Giriş: Seviye 45+ ve 1.000 eşya seviyesi",
+      "tetik": "seviye"
+     },
+     {
+      "metin": "Middle Abyss Reshanta: Haftada 1 saat",
+      "tetik": "Reshanta"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "YENİ İÇERİKLER",
+    "alt": "Abyss arayüzü ve yeni bosslar"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Yeni Yıl sandıkları 2.027 Kina'dan satışta. 28 günlük giriş etkinliği 3 Şubat'a kadar sürüyor.",
+   "veri": {
+    "etiket": "28 GÜNLÜK ETKİNLİK",
+    "tarih": "3 Şubat",
+    "not": "30 Aralık 2026 - 3 Şubat 2027 (PST/CET)"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "YENİ YIL ÖDÜLLERİ",
+    "alt": "İki sandık 2.027 Kina"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Önce solo PvP'ye mi yoksa yeni bölgeye mi girersin?",
+   "veri": {
+    "cagri": "AION 2 yama notlarının tamamı",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Önce PvP mi, yeni bölge mi?"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
