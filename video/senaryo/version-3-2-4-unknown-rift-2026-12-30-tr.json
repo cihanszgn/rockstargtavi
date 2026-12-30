@@ -1,0 +1,122 @@
+{
+ "id": "version-3-2-4-unknown-rift-2026-12-30",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "100 aşamalık yeni solo PvE modu açılıyor. Once Human'ın 3.2.4 güncellemesi 30 Aralık'ta geliyor.",
+   "veri": {
+    "ust_etiket": "GÜNCELLEME 3.2.4",
+    "baslik": "Version 3.2.4: Unknown Rift Geliyor",
+    "vurgu": [
+     "Unknown Rift"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "VERSION 3.2.4",
+    "alt": "Yeni solo PvE modu ve ödüller"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Unknown Rift, her 10 aşamada Alpha savaşı, 7 aşama türü ve 1.000 Starchrom ödülü getiriyor.",
+   "veri": {
+    "baslik": "ÖNE ÇIKAN YENİLİKLER",
+    "maddeler": [
+     {
+      "metin": "100 solo aşama, her 10 aşamada Alpha savaşı"
+     },
+     {
+      "metin": "Bakım sonrası 1.000 Starchrom ve sandık ödülü"
+     },
+     {
+      "metin": "Custom Servers için yeni etkinlik sistemi"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "UNKNOWN RIFT",
+    "alt": "Solo meydan okuma ve ödüller"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Güncelleme PC, Android ve iOS için geliyor; her bölgede ilk 500 oyuncu sıralama ödülü alacak.",
+   "veri": {
+    "baslik": "PLATFORMLAR VE SAYILAR",
+    "platformlar": [
+     "PC",
+     "Android",
+     "iOS"
+    ],
+    "sayilar": [
+     {
+      "deger": "100",
+      "etiket": "Solo Aşama"
+     },
+     {
+      "deger": "500",
+      "etiket": "İlk Sıra"
+     }
+    ],
+    "not": "Yaklaşık 2 saatlik bakım bekleniyor"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "TÜM PLATFORMLAR",
+    "alt": "PC, Android ve iOS güncellemesi"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Bakım 30 Aralık PT'de başlıyor; mod 16 Şubat'a kadar açık.",
+   "veri": {
+    "etiket": "GÜNCELLEME TARİHİ",
+    "tarih": "30 Aralık",
+    "not": "16 Şubat 2027 PT'ye kadar erişimde"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "SINIRLI SÜRE",
+    "alt": "30 Aralık - 16 Şubat PT"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Unknown Rift'te kaçıncı aşamaya kadar çıkabilirsin?",
+   "veri": {
+    "cagri": "Tüm 3.2.4 detayları Control A Game'de",
+    "alt": "Ödüller ve indirme boyutları sitemizde"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Güncel oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

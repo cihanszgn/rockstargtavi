@@ -1,0 +1,122 @@
+{
+ "id": "version-3-2-4-unknown-rift-2026-12-30",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "A 100-stage solo PvE mode launches with free rewards. Once Human 3.2.4 arrives on December 30 PT.",
+   "veri": {
+    "ust_etiket": "UPDATE 3.2.4",
+    "baslik": "Version 3.2.4: Unknown Rift Mode",
+    "vurgu": [
+     "Unknown Rift"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "VERSION 3.2.4",
+    "alt": "Solo PvE mode and free rewards"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Unknown Rift brings 7 stage types, an Alpha fight every 10 stages, plus 1,000 Starchrom and crates after maintenance.",
+   "veri": {
+    "baslik": "WHAT IS NEW",
+    "maddeler": [
+     {
+      "metin": "100 solo stages, Alpha fight every 10 stages"
+     },
+     {
+      "metin": "1,000 Starchrom and crates after maintenance"
+     },
+     {
+      "metin": "New event system for Custom Servers"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "UNKNOWN RIFT",
+    "alt": "Challenge rules and rewards"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "The update hits PC, Android, and iOS, and the top 500 players per region earn leaderboard rewards.",
+   "veri": {
+    "baslik": "PLATFORMS & STATS",
+    "platformlar": [
+     "PC",
+     "Android",
+     "iOS"
+    ],
+    "sayilar": [
+     {
+      "deger": "100",
+      "etiket": "Solo Stages"
+     },
+     {
+      "deger": "500",
+      "etiket": "Top Ranks"
+     }
+    ],
+    "not": "Expected 2-hour server maintenance"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "ALL PLATFORMS",
+    "alt": "PC, Android, and iOS patch"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Maintenance starts December 30 PT, and Unknown Rift runs through February 16.",
+   "veri": {
+    "etiket": "RELEASE DATE",
+    "tarih": "December 30",
+    "not": "Open through February 16, 2027 PT"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "LIMITED TIME",
+    "alt": "December 30 - February 16 PT"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. How far can you get in Unknown Rift?",
+   "veri": {
+    "cagri": "Full 3.2.4 details on Control A Game",
+    "alt": "Rewards and download sizes on our site"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Latest gaming news"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

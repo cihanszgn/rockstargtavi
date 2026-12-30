@@ -1,0 +1,122 @@
+{
+ "id": "version-3-2-4-unknown-rift-2026-12-30",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Llega un modo PvE en solitario de 100 fases. Once Human 3.2.4 aterriza el 30 de diciembre PT.",
+   "veri": {
+    "ust_etiket": "ACTUALIZACIÓN 3.2.4",
+    "baslik": "Version 3.2.4: Modo Unknown Rift",
+    "vurgu": [
+     "Unknown Rift"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "VERSIÓN 3.2.4",
+    "alt": "Modo PvE solo y recompensas"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Unknown Rift ofrece 7 tipos de desafío, combate Alpha cada 10 fases y 1.000 Starchrom tras el mantenimiento.",
+   "veri": {
+    "baslik": "NOVEDADES CLAVE",
+    "maddeler": [
+     {
+      "metin": "100 fases solo y combate Alpha cada 10 fases"
+     },
+     {
+      "metin": "1.000 Starchrom y cajas tras el mantenimiento"
+     },
+     {
+      "metin": "Nuevo sistema de eventos en Custom Servers"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "UNKNOWN RIFT",
+    "alt": "Reglas y recompensas del modo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "El parche llega a PC, Android e iOS, con premios de clasificación para los mejores 500 por región.",
+   "veri": {
+    "baslik": "PLATAFORMAS Y DATOS",
+    "platformlar": [
+     "PC",
+     "Android",
+     "iOS"
+    ],
+    "sayilar": [
+     {
+      "deger": "100",
+      "etiket": "Fases Solo"
+     },
+     {
+      "deger": "500",
+      "etiket": "Mejores"
+     }
+    ],
+    "not": "Mantenimiento previsto de 2 horas"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PLATAFORMAS",
+    "alt": "Actualización en PC, Android e iOS"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "El mantenimiento empieza el 30 de diciembre PT y el modo sigue hasta el 16 de febrero.",
+   "veri": {
+    "etiket": "FECHA DE SALIDA",
+    "tarih": "30 de diciembre",
+    "not": "Disponible hasta el 16 de febrero de 2027 PT"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "TIEMPO LIMITADO",
+    "alt": "30 de diciembre - 16 de febrero PT"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Hasta qué fase crees que llegarás en Unknown Rift?",
+   "veri": {
+    "cagri": "Todos los detalles 3.2.4 en Control A Game",
+    "alt": "Recompensas y tamaños de descarga en la web"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Noticias de videojuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

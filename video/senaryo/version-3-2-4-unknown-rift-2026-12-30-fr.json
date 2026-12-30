@@ -1,0 +1,126 @@
+{
+ "id": "version-3-2-4-unknown-rift-2026-12-30",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Un mode PvE solo de 100 étages débarque. La mise à jour 3.2.4 de Once Human arrive le 30 décembre PT.",
+   "veri": {
+    "ust_etiket": "MISE À JOUR 3.2.4",
+    "baslik": "Version 3.2.4 : Mode Unknown Rift",
+    "vurgu": [
+     "Unknown Rift"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "VERSION 3.2.4",
+    "alt": "Mode PvE solo et récompenses"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Unknown Rift propose 7 types d'épreuves, un combat Alpha tous les 10 étages et 1 000 Starchrom offerts.",
+   "veri": {
+    "baslik": "NOUVEAUTÉS CLÉS",
+    "maddeler": [
+     {
+      "metin": "100 étages solo, combat Alpha tous les 10 étages"
+     },
+     {
+      "metin": "1 000 Starchrom et caisses après maintenance"
+     },
+     {
+      "metin": "Nouveau système d'événements Custom Servers"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "UNKNOWN RIFT",
+    "alt": "Règles et récompenses du défi"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Le patch sort sur PC, Android et iOS, avec des récompenses pour le top 500 de chaque région.",
+   "veri": {
+    "baslik": "PLATEFORMES ET CHIFFRES",
+    "platformlar": [
+     "PC",
+     "Android",
+     "iOS"
+    ],
+    "sayilar": [
+     {
+      "deger": "100",
+      "etiket": "Étages Solo"
+     },
+     {
+      "deger": "1 000",
+      "etiket": "Starchrom"
+     },
+     {
+      "deger": "500",
+      "etiket": "Top Classement"
+     }
+    ],
+    "not": "Maintenance estimée à 2 heures"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PLATEFORMES",
+    "alt": "Mise à jour PC, Android et iOS"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "La maintenance débute le 30 décembre PT et le mode reste ouvert jusqu'au 16 février.",
+   "veri": {
+    "etiket": "DATE DE SORTIE",
+    "tarih": "30 décembre",
+    "not": "Ouvert jusqu'au 16 février 2027 PT"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "DURÉE LIMITÉE",
+    "alt": "30 décembre - 16 février PT"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Jusqu'à quel étage penses-tu aller dans Unknown Rift ?",
+   "veri": {
+    "cagri": "Tous les détails 3.2.4 sur Control A Game",
+    "alt": "Récompenses et tailles de téléchargement"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Actualités jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

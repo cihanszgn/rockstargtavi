@@ -32,11 +32,11 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"a2fd2b34d090",
+"fc3e93c2839a",
 "2026-12-30"
 ],
 "de/kostenlose-spiele.html": [
-"c254a2b0781f",
+"c787a5c47dca",
 "2026-12-30"
 ],
 "de/nachrichten.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"4a3d86e0fe15",
+"8051c873fa82",
 "2026-12-30"
 ],
 "de/spiele/apex-legends.html": [
@@ -336,8 +336,8 @@
 "2026-12-28"
 ],
 "de/thema/android.html": [
-"aec48074cf6f",
-"2026-12-28"
+"2f1d45d966a2",
+"2026-12-30"
 ],
 "de/thema/aniimo.html": [
 "1fa25be6024c",
@@ -448,8 +448,8 @@
 "2026-12-22"
 ],
 "de/thema/ios.html": [
-"66aef483f834",
-"2026-12-28"
+"90000d9213e3",
+"2026-12-30"
 ],
 "de/thema/marathon.html": [
 "4b4335a9c428",
@@ -487,6 +487,10 @@
 "39d55d271aab",
 "2026-12-04"
 ],
+"de/thema/oncehuman.html": [
+"f042de53c8a6",
+"2026-12-30"
+],
 "de/thema/palworld.html": [
 "d6c0931e0385",
 "2026-12-29"
@@ -496,7 +500,7 @@
 "2026-12-28"
 ],
 "de/thema/pc.html": [
-"946f0458421e",
+"83db2486ebac",
 "2026-12-30"
 ],
 "de/thema/pcstoretogether.html": [
@@ -548,11 +552,11 @@
 "2026-12-29"
 ],
 "de/thema/steam.html": [
-"a47e69e96ed0",
+"63820b53ccea",
 "2026-12-30"
 ],
 "de/thema/steamawards.html": [
-"b16b54c35c86",
+"7f77aab4ccf2",
 "2026-12-30"
 ],
 "de/thema/switch.html": [
@@ -580,11 +584,11 @@
 "2026-12-26"
 ],
 "de/thema/tur-guncelleme.html": [
-"bda3a279e6b9",
+"b35c1d23b62d",
 "2026-12-30"
 ],
 "de/thema/tur-haber.html": [
-"a54423494786",
+"9f88f4505d21",
 "2026-12-30"
 ],
 "de/thema/tur-indirim.html": [
@@ -672,11 +676,11 @@
 "2026-12-29"
 ],
 "en/free-games.html": [
-"94138f767f71",
+"2088feaba38a",
 "2026-12-30"
 ],
 "en/game-news.html": [
-"6bcf52afd147",
+"5321505caeb0",
 "2026-12-30"
 ],
 "en/game/apex-legends.html": [
@@ -960,7 +964,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"17f7323a2ccc",
+"104ef33f6ce7",
 "2026-12-30"
 ],
 "en/languages.html": [
@@ -996,8 +1000,8 @@
 "2026-12-28"
 ],
 "en/tag/android.html": [
-"b90202dd1918",
-"2026-12-28"
+"c1b57732298e",
+"2026-12-30"
 ],
 "en/tag/aniimo.html": [
 "27ef0a436b15",
@@ -1108,8 +1112,8 @@
 "2026-12-22"
 ],
 "en/tag/ios.html": [
-"9bbe93bd9a7d",
-"2026-12-28"
+"d7b549f9a9ad",
+"2026-12-30"
 ],
 "en/tag/marathon.html": [
 "14ded75969ff",
@@ -1147,6 +1151,10 @@
 "0727e4600e4a",
 "2026-12-04"
 ],
+"en/tag/oncehuman.html": [
+"3fdeb6722c79",
+"2026-12-30"
+],
 "en/tag/palworld.html": [
 "3863ea357791",
 "2026-12-29"
@@ -1156,7 +1164,7 @@
 "2026-12-28"
 ],
 "en/tag/pc.html": [
-"b342d01b01dc",
+"e1cda744a1a5",
 "2026-12-30"
 ],
 "en/tag/pcstoretogether.html": [
@@ -1208,11 +1216,11 @@
 "2026-12-29"
 ],
 "en/tag/steam.html": [
-"3239bd8ee93c",
+"d1ca47b56d97",
 "2026-12-30"
 ],
 "en/tag/steamawards.html": [
-"e9cd5ffec30d",
+"c6627694b6a1",
 "2026-12-30"
 ],
 "en/tag/switch.html": [
@@ -1240,11 +1248,11 @@
 "2026-12-26"
 ],
 "en/tag/tur-guncelleme.html": [
-"e6b811317a53",
+"81375e93f934",
 "2026-12-30"
 ],
 "en/tag/tur-haber.html": [
-"e0b59065d83c",
+"22441aff0cc0",
 "2026-12-30"
 ],
 "en/tag/tur-indirim.html": [
@@ -1400,7 +1408,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"52b534640880",
+"e54b0f73b1c1",
 "2026-12-30"
 ],
 "es/juego/apex-legends.html": [
@@ -1604,7 +1612,7 @@
 "2026-11-20"
 ],
 "es/juegos-gratis.html": [
-"573af6e084ac",
+"ae7449aad2c0",
 "2026-12-30"
 ],
 "es/languages.html": [
@@ -1616,7 +1624,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"4be568c99002",
+"e5d8a0bf31de",
 "2026-12-30"
 ],
 "es/ofertas.html": [
@@ -1644,8 +1652,8 @@
 "2026-12-28"
 ],
 "es/tema/android.html": [
-"754254217339",
-"2026-12-28"
+"e56d6595b073",
+"2026-12-30"
 ],
 "es/tema/aniimo.html": [
 "3e054885b9c0",
@@ -1756,8 +1764,8 @@
 "2026-12-22"
 ],
 "es/tema/ios.html": [
-"41478ab080a7",
-"2026-12-28"
+"21e614e98bec",
+"2026-12-30"
 ],
 "es/tema/marathon.html": [
 "35b651ada6ed",
@@ -1795,6 +1803,10 @@
 "27a4f79d6218",
 "2026-12-04"
 ],
+"es/tema/oncehuman.html": [
+"ed1792741aaa",
+"2026-12-30"
+],
 "es/tema/palworld.html": [
 "358d909163c5",
 "2026-12-29"
@@ -1804,7 +1816,7 @@
 "2026-12-28"
 ],
 "es/tema/pc.html": [
-"83208783a335",
+"dec631d6fccf",
 "2026-12-30"
 ],
 "es/tema/pcstoretogether.html": [
@@ -1856,11 +1868,11 @@
 "2026-12-29"
 ],
 "es/tema/steam.html": [
-"0a73059dbd32",
+"844a1c36314b",
 "2026-12-30"
 ],
 "es/tema/steamawards.html": [
-"612d688cbb56",
+"e2df17aa0a0f",
 "2026-12-30"
 ],
 "es/tema/switch.html": [
@@ -1888,11 +1900,11 @@
 "2026-12-26"
 ],
 "es/tema/tur-guncelleme.html": [
-"054c74f35b09",
+"56687ebc2690",
 "2026-12-30"
 ],
 "es/tema/tur-haber.html": [
-"f625d6f877c7",
+"78d93018f87e",
 "2026-12-30"
 ],
 "es/tema/tur-indirim.html": [
@@ -1968,8 +1980,8 @@
 "2026-12-28"
 ],
 "etiket/android.html": [
-"fa31f7192aeb",
-"2026-12-28"
+"2b273cc5ae78",
+"2026-12-30"
 ],
 "etiket/aniimo.html": [
 "3b84e0408668",
@@ -2080,8 +2092,8 @@
 "2026-12-22"
 ],
 "etiket/ios.html": [
-"d59b5805e4c1",
-"2026-12-28"
+"1307a9c53d4f",
+"2026-12-30"
 ],
 "etiket/marathon.html": [
 "50f39b1ad64b",
@@ -2119,6 +2131,10 @@
 "0d5829f0dec9",
 "2026-12-04"
 ],
+"etiket/oncehuman.html": [
+"cd9739200c0f",
+"2026-12-30"
+],
 "etiket/palworld.html": [
 "611b37d49442",
 "2026-12-29"
@@ -2128,7 +2144,7 @@
 "2026-12-28"
 ],
 "etiket/pc.html": [
-"085275a78ddd",
+"aa99ce4c6465",
 "2026-12-30"
 ],
 "etiket/pcstoretogether.html": [
@@ -2180,11 +2196,11 @@
 "2026-12-29"
 ],
 "etiket/steam.html": [
-"ea9b618e151e",
+"f0fbcbc3c334",
 "2026-12-30"
 ],
 "etiket/steamawards.html": [
-"3808d1581598",
+"ac2e57287b4b",
 "2026-12-30"
 ],
 "etiket/switch.html": [
@@ -2212,11 +2228,11 @@
 "2026-12-26"
 ],
 "etiket/tur-guncelleme.html": [
-"56bffdfe4a45",
+"ee28d6a31d9c",
 "2026-12-30"
 ],
 "etiket/tur-haber.html": [
-"af36fe95c001",
+"a6515eafcd9d",
 "2026-12-30"
 ],
 "etiket/tur-indirim.html": [
@@ -2288,7 +2304,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"1c51857cdb60",
+"1a3596e2682e",
 "2026-12-30"
 ],
 "fr/calendrier-sorties.html": [
@@ -2376,7 +2392,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"e6d107cba88f",
+"e957cc177613",
 "2026-12-30"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2580,7 +2596,7 @@
 "2026-11-20"
 ],
 "fr/jeux-gratuits.html": [
-"8cc5a3cd0c3a",
+"c850b85ea9d1",
 "2026-12-30"
 ],
 "fr/languages.html": [
@@ -2616,8 +2632,8 @@
 "2026-12-28"
 ],
 "fr/sujet/android.html": [
-"1df22b04b769",
-"2026-12-28"
+"f9f3efcb2dbf",
+"2026-12-30"
 ],
 "fr/sujet/aniimo.html": [
 "fa29a4a2ba93",
@@ -2728,8 +2744,8 @@
 "2026-12-22"
 ],
 "fr/sujet/ios.html": [
-"09222984300f",
-"2026-12-28"
+"d505e6d58e0c",
+"2026-12-30"
 ],
 "fr/sujet/marathon.html": [
 "43e993d100c9",
@@ -2767,6 +2783,10 @@
 "1e50012901cb",
 "2026-12-04"
 ],
+"fr/sujet/oncehuman.html": [
+"a2c5786c5ceb",
+"2026-12-30"
+],
 "fr/sujet/palworld.html": [
 "424cc9e385a6",
 "2026-12-29"
@@ -2776,7 +2796,7 @@
 "2026-12-28"
 ],
 "fr/sujet/pc.html": [
-"b9fa84901217",
+"e900b9a6df12",
 "2026-12-30"
 ],
 "fr/sujet/pcstoretogether.html": [
@@ -2828,11 +2848,11 @@
 "2026-12-29"
 ],
 "fr/sujet/steam.html": [
-"946aa6df4fb2",
+"e8270a8ef614",
 "2026-12-30"
 ],
 "fr/sujet/steamawards.html": [
-"81af1f50ed11",
+"7edf52c1746c",
 "2026-12-30"
 ],
 "fr/sujet/switch.html": [
@@ -2860,11 +2880,11 @@
 "2026-12-26"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"a6245a61336c",
+"9f44f6bf0b8d",
 "2026-12-30"
 ],
 "fr/sujet/tur-haber.html": [
-"53987a4ce784",
+"bc160c441611",
 "2026-12-30"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -2968,7 +2988,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"425fbcede02c",
+"f56ce3895ef9",
 "2026-12-30"
 ],
 "indirimler.html": [
@@ -2988,7 +3008,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"350d04045990",
+"a640efda6883",
 "2026-12-30"
 ],
 "nl/games/apex-legends.html": [
@@ -3268,7 +3288,7 @@
 "2026-11-22"
 ],
 "nl/gratis-games.html": [
-"0a606e9e8559",
+"674281e78164",
 "2026-12-30"
 ],
 "nl/gta-6.html": [
@@ -3276,7 +3296,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"c59fab1af1d5",
+"966d79bde28b",
 "2026-12-30"
 ],
 "nl/nieuws.html": [
@@ -3292,8 +3312,8 @@
 "2026-12-28"
 ],
 "nl/onderwerp/android.html": [
-"538f28441458",
-"2026-12-28"
+"639aef7d1c9e",
+"2026-12-30"
 ],
 "nl/onderwerp/aniimo.html": [
 "f684161eae57",
@@ -3404,8 +3424,8 @@
 "2026-12-22"
 ],
 "nl/onderwerp/ios.html": [
-"2940ecc30dfe",
-"2026-12-28"
+"e74b8009ec4b",
+"2026-12-30"
 ],
 "nl/onderwerp/marathon.html": [
 "8da660d4e4c9",
@@ -3443,6 +3463,10 @@
 "32cbb5a1b4b6",
 "2026-12-04"
 ],
+"nl/onderwerp/oncehuman.html": [
+"ecbf46655536",
+"2026-12-30"
+],
 "nl/onderwerp/palworld.html": [
 "bbcae9e7df43",
 "2026-12-29"
@@ -3452,7 +3476,7 @@
 "2026-12-28"
 ],
 "nl/onderwerp/pc.html": [
-"bee4a9ada6a3",
+"1b7794a03162",
 "2026-12-30"
 ],
 "nl/onderwerp/pcstoretogether.html": [
@@ -3504,11 +3528,11 @@
 "2026-12-29"
 ],
 "nl/onderwerp/steam.html": [
-"0b6380e0e552",
+"d258864ac9cf",
 "2026-12-30"
 ],
 "nl/onderwerp/steamawards.html": [
-"944ace244e74",
+"390d4d61d8bc",
 "2026-12-30"
 ],
 "nl/onderwerp/switch.html": [
@@ -3536,11 +3560,11 @@
 "2026-12-26"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"be6b1ac6607c",
+"5dc43fe327be",
 "2026-12-30"
 ],
 "nl/onderwerp/tur-haber.html": [
-"cf0d7c56f1ee",
+"46809ad3ed12",
 "2026-12-30"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -3628,7 +3652,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"472fd43ab35d",
+"26c92f094c99",
 "2026-12-30"
 ],
 "oyun/apex-legends.html": [
@@ -3920,7 +3944,7 @@
 "2026-11-09"
 ],
 "ucretsiz-oyunlar.html": [
-"2373636a8e5c",
+"1a637c95b7ba",
 "2026-12-30"
 ],
 "zh/chuanyan.html": [
@@ -4024,8 +4048,8 @@
 "2026-12-28"
 ],
 "zh/huati/android.html": [
-"580fdc1d8e6c",
-"2026-12-28"
+"628fd3e58b43",
+"2026-12-30"
 ],
 "zh/huati/aniimo.html": [
 "21b22682fcc4",
@@ -4136,8 +4160,8 @@
 "2026-12-22"
 ],
 "zh/huati/ios.html": [
-"b82e797a1f82",
-"2026-12-28"
+"c2cc3513148f",
+"2026-12-30"
 ],
 "zh/huati/marathon.html": [
 "c2bc512d0a2f",
@@ -4175,6 +4199,10 @@
 "371ce3051994",
 "2026-12-04"
 ],
+"zh/huati/oncehuman.html": [
+"8d49bb4b4fda",
+"2026-12-30"
+],
 "zh/huati/palworld.html": [
 "ad1e3c339211",
 "2026-12-29"
@@ -4184,7 +4212,7 @@
 "2026-12-28"
 ],
 "zh/huati/pc.html": [
-"7fd1c8fee15f",
+"345ca68800bd",
 "2026-12-30"
 ],
 "zh/huati/pcstoretogether.html": [
@@ -4236,11 +4264,11 @@
 "2026-12-29"
 ],
 "zh/huati/steam.html": [
-"1286d4c21fbf",
+"8013cb86f93d",
 "2026-12-30"
 ],
 "zh/huati/steamawards.html": [
-"1f092dc1faf7",
+"8816b2d9d6d3",
 "2026-12-30"
 ],
 "zh/huati/switch.html": [
@@ -4268,11 +4296,11 @@
 "2026-12-26"
 ],
 "zh/huati/tur-guncelleme.html": [
-"0162b4b1dbaa",
+"ec47510e80cc",
 "2026-12-30"
 ],
 "zh/huati/tur-haber.html": [
-"f2a8b65b29d5",
+"7bf30e248289",
 "2026-12-30"
 ],
 "zh/huati/tur-indirim.html": [
@@ -4340,7 +4368,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"f082434cad02",
+"f9de0816d9f2",
 "2026-12-30"
 ],
 "zh/laiyuan.html": [
@@ -4348,7 +4376,7 @@
 "2026-11-16"
 ],
 "zh/mianfei-youxi.html": [
-"ef3d1b1483a9",
+"5c4fe398f478",
 "2026-12-30"
 ],
 "zh/xinwen.html": [
@@ -4364,7 +4392,7 @@
 "2026-12-29"
 ],
 "zh/youxi-xinwen.html": [
-"11e3627320f5",
+"c2eba7057402",
 "2026-12-30"
 ],
 "zh/youxi/apex-legends.html": [
