@@ -1,5 +1,5 @@
 {
- "guncel": "2026-12-31T12:32:50Z",
+ "guncel": "2026-12-31T21:49:43Z",
  "kaynak": "https://www.cheapshark.com",
  "magazalar": [
   {
@@ -70,20 +70,20 @@
  ],
  "firsatlar": [
   {
-   "dealID": "RnwCH87dyfQEmgqtS5qhlBzmvmwMQl6pLBl3fZ4isC8%3D",
-   "gameID": "285486",
-   "title": "Another Crabs Treasure",
+   "dealID": "lVDNq2ki%2FwvKHmgg4WLZsEAtKL%2FdnNp2KhpfUvqIhbk%3D",
+   "gameID": "264417",
+   "title": "PAYDAY 3",
    "storeID": "25",
    "salePrice": 0.0,
    "normalPrice": 29.99,
    "savings": 100.0,
-   "metacriticScore": 78,
-   "steamRatingText": "Very Positive",
-   "steamRatingPercent": 94,
-   "steamAppID": "1887840",
-   "releaseDate": 1714003200,
+   "metacriticScore": 66,
+   "steamRatingText": "Mixed",
+   "steamRatingPercent": 46,
+   "steamAppID": "1272080",
+   "releaseDate": 1695254400,
    "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1887840/capsule_231x87.jpg?t=1785949147",
+   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1272080/42fb3a4c0a02e16c597a1b8a8490441a324e9863/capsule_231x87.jpg?t=1797524403",
    "enDusuk": 0.0
   },
   {

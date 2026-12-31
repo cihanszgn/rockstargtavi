@@ -1,43 +1,33 @@
 {
- "guncel": "2026-12-31T12:32:50Z",
+ "guncel": "2026-12-31T21:49:43Z",
  "epic": [
   {
-   "baslik": "Another Crab's Treasure",
-   "slug": "another-crabs-treasure-643c46",
-   "resim": "https://cdn1.epicgames.com/spt-assets/5511fb078e7a4e948cb979268b3628e3/another-crabs-treasure-18jae.jpg",
-   "baslangic": "2026-12-30T16:00:00.000Z",
-   "bitis": "2026-12-31T16:00:00.000Z",
-   "durum": "simdi",
-   "normal": 0.0,
-   "para": "TRY"
-  },
-  {
-   "baslik": "Mystery Game 16 - Holiday Sale 2026",
-   "slug": "",
-   "resim": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+   "baslik": "PAYDAY 3",
+   "slug": "payday-3",
+   "resim": "https://cdn1.epicgames.com/spt-assets/9e95cc2275034ed6b2e3786f8d50110e/payday-3-xcwwt.jpg",
    "baslangic": "2026-12-31T16:00:00.000Z",
    "bitis": "2027-01-07T16:00:00.000Z",
-   "durum": "yakinda",
+   "durum": "simdi",
    "normal": 0.0,
    "para": "TRY"
   }
  ],
  "cheapshark": [
   {
-   "dealID": "RnwCH87dyfQEmgqtS5qhlBzmvmwMQl6pLBl3fZ4isC8%3D",
-   "gameID": "285486",
-   "title": "Another Crabs Treasure",
+   "dealID": "lVDNq2ki%2FwvKHmgg4WLZsEAtKL%2FdnNp2KhpfUvqIhbk%3D",
+   "gameID": "264417",
+   "title": "PAYDAY 3",
    "storeID": "25",
    "salePrice": 0.0,
    "normalPrice": 29.99,
    "savings": 100.0,
-   "metacriticScore": 78,
-   "steamRatingText": "Very Positive",
-   "steamRatingPercent": 94,
-   "steamAppID": "1887840",
-   "releaseDate": 1714003200,
+   "metacriticScore": 66,
+   "steamRatingText": "Mixed",
+   "steamRatingPercent": 46,
+   "steamAppID": "1272080",
+   "releaseDate": 1695254400,
    "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1887840/capsule_231x87.jpg?t=1785949147"
+   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1272080/7c1b84d4a33c04aba797b22f3c31b3f6a4b317a1/capsule_231x87_alt_assets_9.jpg?t=1797524403"
   },
   {
    "dealID": "Okz1GxxPj6RxykhoDzTgY%2Bq%2Fm3%2B1lxYANYA%2FoxX9Zgg%3D",
@@ -152,6 +142,6 @@
    "thumb": "https://cdn1.epicgames.com/offer/58eb386001624553a5c2c6fdd9b47fd5/EGS_TrainSimWorld7MetrolinkHolidayTrainPack_DovetailGames_DLC_S2_1200x1600-731889299e8045eea823973a6de48cca"
   }
  ],
- "epic_guncel": "2026-12-31T12:32:50Z",
- "cheapshark_guncel": "2026-12-31T12:32:50Z"
+ "epic_guncel": "2026-12-31T21:49:43Z",
+ "cheapshark_guncel": "2026-12-31T21:49:43Z"
 }
