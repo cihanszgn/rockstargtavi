@@ -1,0 +1,92 @@
+{
+ "id": "marvel-rivals-20261231-yamasi-2026-12-31",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Mettez à jour et jouez sans coupure serveur. La version 20261231 de Marvel Rivals arrive le 31 décembre à 09:00 UTC.",
+   "veri": {
+    "ust_etiket": "NOTES DE PATCH",
+    "baslik": "Marvel Rivals : Patch 20261231",
+    "vurgu": [
+     "Patch",
+     "20261231"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SANS COUPURE",
+    "alt": "31 décembre à 09:00 UTC"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Sur PC, le cache de shaders est reconstruit pour les pilotes NVIDIA et Windows 11. Des bugs de Mister Fantastic, Loki et Deadpool sont aussi corrigés.",
+   "veri": {
+    "baslik": "POINTS CLÉS",
+    "maddeler": [
+     {
+      "metin": "Sans coupure serveur dès 09:00 UTC"
+     },
+     {
+      "metin": "Titre New Year 2027 à Times Square"
+     },
+     {
+      "metin": "Cache shaders PC NVIDIA reconstruit"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "POINTS CLÉS",
+    "alt": "Cache PC et correctifs de héros"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Entrez dans Times Square du 1er janvier au 3 janvier EST pour le titre New Year 2027. Festive Throwback est prolongé jusqu'au 15 janvier.",
+   "veri": {
+    "etiket": "DATE DU PATCH",
+    "tarih": "31 décembre",
+    "not": "09:00 UTC • Sans coupure"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "DATES CLÉS",
+    "alt": "Times Square et Festive Throwback"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Quel correctif attendiez-vous le plus ?",
+   "veri": {
+    "cagri": "Notes complètes sur notre site",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Notes complètes sur notre site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

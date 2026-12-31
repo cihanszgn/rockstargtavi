@@ -1,0 +1,92 @@
+{
+ "id": "marvel-rivals-20261231-yamasi-2026-12-31",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Sunucu kesintisi yok, hemen oynayabilirsin. Marvel Rivals 20261231 yaması 31 Aralık'ta 09:00 UTC'de geliyor.",
+   "veri": {
+    "ust_etiket": "YAMA NOTLARI",
+    "baslik": "Marvel Rivals 20261231 Yaması",
+    "vurgu": [
+     "20261231",
+     "Yaması"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SIFIR KESİNTİ",
+    "alt": "31 Aralık 09:00 UTC"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "PC'de NVIDIA ve Windows 11 gölgelendirici önbellek sistemi yenilendi. Kahraman hataları ve kostüm sorunları da düzeltildi.",
+   "veri": {
+    "baslik": "ÖNE ÇIKAN DÜZELTMELER",
+    "maddeler": [
+     {
+      "metin": "Sunucu kesintisi olmadan 09:00 UTC'de"
+     },
+     {
+      "metin": "Times Square'de New Year 2027 unvanı"
+     },
+     {
+      "metin": "PC NVIDIA gölgelendirici önbellek onarımı"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "YAMA ÖZETİ",
+    "alt": "PC önbellek ve kahraman düzeltmeleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "1 Ocak ile 3 Ocak arasında Times Square'e girerek New Year 2027 unvanını alabilirsin. Festive Throwback 15 Ocak'a uzatıldı.",
+   "veri": {
+    "etiket": "YAMA TARİHİ",
+    "tarih": "31 Aralık",
+    "not": "09:00 UTC • Kesintisiz geçiş"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "YILBAŞI TAKVİMİ",
+    "alt": "Times Square ve Festive Throwback"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. En çok hangi düzeltmeyi bekliyordun?",
+   "veri": {
+    "cagri": "Tüm yama notları sitemizde",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Tüm yama notları sitemizde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

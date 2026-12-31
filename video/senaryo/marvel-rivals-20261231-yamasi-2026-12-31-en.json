@@ -1,0 +1,92 @@
+{
+ "id": "marvel-rivals-20261231-yamasi-2026-12-31",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Patch and play with zero server downtime. Marvel Rivals Version 20261231 drops December 31 at 09:00 UTC.",
+   "veri": {
+    "ust_etiket": "PATCH NOTES",
+    "baslik": "Marvel Rivals Patch 20261231",
+    "vurgu": [
+     "Patch",
+     "20261231"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "NO DOWNTIME",
+    "alt": "December 31 at 09:00 UTC"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "PC gets a rebuilt shader cache system for NVIDIA drivers and Windows 11. Hero fixes for Mister Fantastic, Loki, and Deadpool also arrive.",
+   "veri": {
+    "baslik": "PATCH HIGHLIGHTS",
+    "maddeler": [
+     {
+      "metin": "No server downtime at 09:00 UTC"
+     },
+     {
+      "metin": "New Year 2027 Title via Times Square"
+     },
+     {
+      "metin": "PC NVIDIA shader cache system rebuilt"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PATCH HIGHLIGHTS",
+    "alt": "PC shader cache and hero fixes"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Enter Times Square from January 1 to January 3 EST for the New Year 2027 Title. Festive Throwback extends to January 15.",
+   "veri": {
+    "etiket": "PATCH DATE",
+    "tarih": "December 31",
+    "not": "09:00 UTC • No server downtime"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "EVENT DATES",
+    "alt": "Times Square and Festive Throwback"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which fix did you need most?",
+   "veri": {
+    "cagri": "Full patch notes on our site",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Full patch notes on our site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
