@@ -1,5 +1,216 @@
 [
  {
+  "id": "aion-2-hesap-kisitlamalari-31-aralik-2026",
+  "oyun": "AION 2",
+  "tarih": "2026-12-31",
+  "tur": "haber",
+  "platform": [
+   "Steam"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Steam",
+    "url": "https://store.steampowered.com/news/app/3393110/view/478108116433506186"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "AION 2'de 31 Aralık'ta bot ve RMT nedeniyle hesap kısıtlaması yapıldı",
+    "ozet": "AION 2 ekibi 31 Aralık'ta bot, RMT ve izinsiz program kullanan hesapları kısıtlarken normal oynanışın etkilenmediğini duyurdu.",
+    "metin": "AION 2 ekibi, 31 Aralık 2026 tarihinde Steam üzerinden yayımladığı resmî duyuruyla oyun içi kuralları ihlal eden bir dizi hesaba kısıtlama uygulandığını açıkladı. Yaptırımlar, oyun içi etkinliğin ve genel hizmet ortamının sürekli izlenmesiyle yürütülen kapsamlı bir incelemenin ardından 31 Aralık saat 02:00 PST / 11:00 CET itibarıyla devreye alındı. Geliştirici ekip, bu adımın AION 2 deneyimini tüm oyuncular için adil ve güvenli tutma amacıyla atıldığını vurguladı.\n\nDuyuruda paylaşılan kısıtlama ayrıntılarına göre yaptırımlar, AION 2 Operation Policy kapsamındaki Sanctions Table kurallarına dayanıyor. İnceleme sonucunda üç temel ihlal kategorisinde işlem yapıldı: makro, bot veya diğer izinsiz programların kullanımıyla altın toplama ya da gerçek parayla ticaret (RMT) örüntüleri; oyun ekonomisini bozan anormal ticaret davranışları; teknik koruma önlemlerini aşan veya normal işleyişe müdahale eden bilgisayar programları, cihazlar ya da ekipmanların kullanımı.\n\nAION 2 ekibi, kısıtlamaların yalnızca Operation Policy doğrultusunda yapılan incelemelerin ardından uygulandığını ve uzun süreli kasma oturumları dâhil normal oynanışın bu işlemlerden etkilenmediğini belirtti. Hesabının hatalı şekilde kısıtlandığını veya kilitlendiğini düşünen oyuncular, en kısa sürede Customer Support üzerinden destek bileti göndererek inceleme talep edebiliyor ve her başvuru bireysel olarak değerlendiriliyor.",
+    "etiketler": [
+     "#AION2",
+     "#Steam",
+     "#RMT",
+     "#OperationPolicy"
+    ]
+   },
+   "en": {
+    "baslik": "AION 2 Restricts Accounts on December 31 for Botting and RMT",
+    "ozet": "The AION 2 Team applied Operation Policy sanctions on December 31 at 02:00 PST / 11:00 CET, confirming normal play remains unaffected.",
+    "metin": "The AION 2 Team announced on Steam on December 31, 2026, that a number of accounts have been restricted for violating the game's Operation Policy. The enforcement action took effect on December 31 at 02:00 PST / 11:00 CET following a thorough review of in-game activity and the overall service environment. According to the official notice, the team continuously monitors activity to keep AION 2 fair and secure for all players.\n\nUnder the restriction details referencing the Operation Policy Sanctions Table, action was taken across three specific violation categories. These include botting and gold farming through macros, bots, unauthorized programs, or organized play patterns linked to gold farming and real-money trading (RMT). The review also targeted economy abuse involving abnormal trading patterns that disrupt the in-game economy, as well as the use of unauthorized computer programs, devices, or equipment that circumvent technical protections or interfere with normal operations.\n\nThe AION 2 Team emphasized that restrictions are only applied after a policy-compliant review and that normal gameplay, including long grinding sessions, is not affected. Players who believe their account was restricted or locked in error are advised to submit a Customer Support ticket as soon as possible, with every request reviewed individually.",
+    "etiketler": [
+     "#AION2",
+     "#Steam",
+     "#RMT",
+     "#OperationPolicy"
+    ]
+   },
+   "fr": {
+    "baslik": "AION 2 restreint des comptes le 31 décembre pour bots et RMT",
+    "ozet": "L'équipe d'AION 2 applique des sanctions le 31 décembre à 02:00 PST / 11:00 CET tout en assurant que le jeu normal n'est pas affecté.",
+    "metin": "L'équipe d'AION 2 a annoncé sur Steam le 31 décembre 2026 avoir restreint plusieurs comptes ayant enfreint l'Operation Policy du jeu. Ces mesures sont entrées en vigueur le 31 décembre à 02:00 PST / 11:00 CET à la suite d'un examen approfondi de l'activité en jeu et de l'environnement de service. Dans son communiqué officiel, l'équipe précise surveiller continuellement l'activité afin de maintenir un environnement équitable et sécurisé pour tous les joueurs.\n\nSelon les détails communiqués en référence à la Sanctions Table de l'Operation Policy, les sanctions visent trois catégories précises d'infractions. Elles concernent le botting et le gold farming via des macros, des bots ou des programmes non autorisés ainsi que des schémas de jeu organisés liés au real-money trading (RMT). Elles ciblent également les abus économiques reposant sur des échanges anormaux perturbant l'économie du jeu, et l'usage de programmes informatiques, d'appareils ou d'équipements contournant les protections techniques ou perturbant le fonctionnement normal.\n\nL'équipe d'AION 2 assure que les restrictions ne sont appliquées qu'après examen conformément à l'Operation Policy et que le jeu normal, y compris les longues sessions de grind, n'est pas concerné. Les joueurs estimant que leur compte a été restreint ou bloqué par erreur peuvent ouvrir un ticket auprès du Customer Support dès que possible, chaque demande étant examinée individuellement.",
+    "etiketler": [
+     "#AION2",
+     "#Steam",
+     "#RMT",
+     "#OperationPolicy"
+    ]
+   },
+   "es": {
+    "baslik": "AION 2 restringe cuentas el 31 de diciembre por bots y RMT",
+    "ozet": "El equipo de AION 2 aplicó sanciones el 31 de diciembre a las 02:00 PST / 11:00 CET y aclaró que el juego normal no se ve afectado.",
+    "metin": "El equipo de AION 2 anunció en Steam el 31 de diciembre de 2026 la restricción de varias cuentas por infringir la Operation Policy del juego. La medida se aplicó el 31 de diciembre a las 02:00 PST / 11:00 CET tras una revisión exhaustiva de la actividad dentro del juego y del entorno general del servicio. Según el aviso oficial, la supervisión continua busca mantener un entorno justo y seguro para todos los jugadores.\n\nDe acuerdo con los detalles publicados sobre la Sanctions Table de la Operation Policy, las sanciones abarcan tres tipos de infracciones. En primer lugar, el uso de bots y gold farming mediante macros, programas no autorizados o patrones organizados vinculados al real-money trading (RMT). En segundo lugar, el abuso económico basado en patrones de comercio anómalos que alteran la economía del juego. Por último, el uso de programas informáticos, dispositivos o equipos que eluden protecciones técnicas o interfieren con el funcionamiento normal.\n\nEl equipo de AION 2 recalcó que las restricciones solo se imponen tras una revisión ajustada a la Operation Policy y que el juego normal, incluidas las largas sesiones de farmeo, no se ve afectado. Quienes consideren que su cuenta fue restringida o bloqueada por error pueden enviar una solicitud a Customer Support cuanto antes, ya que cada caso se revisa de forma individual.",
+    "etiketler": [
+     "#AION2",
+     "#Steam",
+     "#RMT",
+     "#OperationPolicy"
+    ]
+   },
+   "de": {
+    "baslik": "AION 2 schränkt am 31. Dezember Konten wegen Bots und RMT ein",
+    "ozet": "Das AION 2-Team verhängte am 31. Dezember um 02:00 PST / 11:00 CET Sanktionen nach der Operation Policy; normales Spielen bleibt unberührt.",
+    "metin": "Das AION 2-Team hat am 31. Dezember 2026 auf Steam bekannt gegeben, dass mehrere Konten wegen Verstößen gegen die Operation Policy eingeschränkt wurden. Die Maßnahmen traten am 31. Dezember um 02:00 PST / 11:00 CET nach einer gründlichen Überprüfung der Spielaktivitäten und der gesamten Dienstumgebung in Kraft. Laut der offiziellen Mitteilung überwacht das Team das Geschehen laufend, um AION 2 für alle Spieler fair und sicher zu halten.\n\nDen veröffentlichten Details zufolge stützen sich die Sanktionen auf die Sanctions Table der Operation Policy und betreffen drei konkrete Verstöße. Dazu gehören Botting und Gold-Farming durch Makros, Bots oder andere nicht autorisierte Programme sowie organisierte Spielmuster im Zusammenhang mit Real-Money Trading (RMT). Ebenfalls sanktioniert wurden wirtschaftlicher Missbrauch durch ungewöhnliche Handelsmuster, die die Spielwirtschaft stören, sowie Computerprogramme, Geräte oder Ausrüstung, die technische Schutzmaßnahmen umgehen oder den normalen Betrieb beeinträchtigen.\n\nDas AION 2-Team betont, dass Einschränkungen ausschließlich nach einer Prüfung gemäß der Operation Policy erfolgen und normales Spielen einschließlich langer Grinding-Sitzungen nicht betroffen ist. Spieler, deren Konto ihrer Ansicht nach irrtümlich eingeschränkt oder gesperrt wurde, können so bald wie möglich ein Ticket beim Customer Support einreichen; jede Anfrage wird einzeln geprüft.",
+    "etiketler": [
+     "#AION2",
+     "#Steam",
+     "#RMT",
+     "#OperationPolicy"
+    ]
+   },
+   "nl": {
+    "baslik": "AION 2 beperkt op 31 december accounts wegens bots en RMT",
+    "ozet": "Het AION 2-team voerde op 31 december om 02:00 PST / 11:00 CET sancties uit volgens de Operation Policy; normaal spelen blijft onaangetast.",
+    "metin": "Het AION 2-team heeft op 31 december 2026 via Steam bekendgemaakt dat een aantal accounts is beperkt wegens overtreding van de Operation Policy. De maatregelen gingen in op 31 december om 02:00 PST / 11:00 CET na een grondige controle van de activiteit in het spel en de algehele serviceomgeving. Volgens de officiële verklaring monitort het team continu om AION 2 eerlijk en veilig te houden voor alle spelers.\n\nVolgens de gedeelde details op basis van de Sanctions Table van de Operation Policy richtten de sancties zich op drie specifieke categorieën. Het gaat om botting en gold farming met macro's, bots of andere ongeautoriseerde programma's en georganiseerde speelpatronen rond real-money trading (RMT). Daarnaast werd opgetreden tegen economisch misbruik door afwijkende handelspatronen die de speleconomie verstoren, en tegen computerprogramma's, apparaten of apparatuur die technische beveiligingen omzeilen of de normale werking verstoren.\n\nHet AION 2-team benadrukt dat beperkingen uitsluitend na beoordeling volgens de Operation Policy worden opgelegd en dat normaal spelen, inclusief lange grindsessies, niet wordt getroffen. Spelers die menen dat hun account ten onrechte is beperkt of vergrendeld, kunnen zo snel mogelijk een ticket indienen bij Customer Support, waarna elk verzoek afzonderlijk wordt beoordeeld.",
+    "etiketler": [
+     "#AION2",
+     "#Steam",
+     "#RMT",
+     "#OperationPolicy"
+    ]
+   },
+   "zh": {
+    "baslik": "《AION 2》12月31日因外挂与RMT违规限制部分账号",
+    "ozet": "《AION 2》团队于12月31日02:00 PST / 11:00 CET依据运营政策处罚违规账号，并确认正常游玩不受影响。",
+    "metin": "《AION 2》团队于2026年12月31日在Steam发布官方公告，宣布已对一批违反游戏Operation Policy（运营政策）的账号采取限制措施。本次处罚在团队对游戏内行为及整体服务环境进行全面审查后，于12月31日02:00 PST / 11:00 CET正式生效。官方在公告中表示，团队持续监测游戏内活动，旨在为所有玩家维持公平且安全的游玩环境。\n\n根据公告披露的限制详情，此次行动依据Operation Policy中的Sanctions Table（处罚表）执行，重点针对三类违规行为。第一类为使用机器人程序与打金行为，包括使用宏、机器人或其他未经授权的程序，以及与打金或真实货币交易（RMT）相符的有组织游玩模式；第二类为破坏游戏经济秩序的异常交易行为；第三类为使用绕过技术保护措施或干扰正常运行的计算机程序、设备或器材。\n\n《AION 2》团队强调，所有账号限制均严格按照Operation Policy经审查后才会实施，包括长时间刷怪在内的正常游玩行为不会受到任何影响。如果玩家的账号被限制或锁定且认为属于误判，官方建议尽快通过Customer Support（客户支持）提交工单申诉，每一份申诉请求都将由团队逐一单独审核，相关细则也可在AION 2运营政策页面查阅。",
+    "etiketler": [
+     "#AION2",
+     "#Steam",
+     "#RMT",
+     "#OperationPolicy"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "aion-2-account-restrictions-2026-12-31",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/3393110/view/478108116433506186",
+   "teyit_zamani": "2026-12-31T11:10:03.258051+00:00",
+   "oyuncuya_fayda": "AION 2 oyuncuları 31 Aralık hesap kısıtlamalarının gerekçelerini, normal oynanışın etkilenmediğini ve hatalı yaptırım için itiraz yolunu öğreniyor.",
+   "hype": 3,
+   "eklenme": "2026-12-31T14:16:17.418580+03:00"
+  }
+ },
+ {
+  "id": "pragmata-yonetmeni-cho-yonghee-yapay-zeka-tasarimi-2026-12-31",
+  "oyun": "Pragmata",
+  "tarih": "2026-12-31",
+  "tur": "haber",
+  "platform": [],
+  "kaynaklar": [
+   {
+    "ad": "IGN",
+    "url": "https://www.ign.com/articles/pragmata-director-says-its-up-to-the-player-to-decide-whether-to-accept-diana-as-a-real-person-reveals-his-stance"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "İddia: Pragmata yönetmeni Cho Yonghee yapay zekâ tasarımını anlattı",
+    "ozet": "IGN'in 31 Aralık 2026 tarihli haberine göre Pragmata yönetmeni Cho Yonghee, robotların ve çevrelerin yapay zekâ mantığıyla tasarlandığını aktardı.",
+    "metin": "IGN'in 31 Aralık 2026 tarihli haberine göre Capcom'un aksiyon oyunu Pragmata'nın yönetmeni Cho Yonghee, oyunun hikâyesi, karakter dinamikleri ve görsel tasarım yaklaşımı hakkında ayrıntılar paylaştı. Aktarılan bu röportaj bilgileri yalnızca IGN'in haberine dayanıyor ve Capcom tarafından yayımlanmış bağımsız bir resmî teyit henüz bulunmuyor. Haberde oyunun Ay'daki bir araştırma tesisinde geçtiği ve başrollerde astronot Hugh Williams ile küçük bir kız görünümündeki android Diana'nın yer aldığı belirtiliyor.\n\nIGN'in aktardığına göre tesis, Lunafiliment baskı teknolojisiyle çalışan ve endüstriyel ölçekli bir üç boyutlu yazıcı gibi davranan IDUS adlı başıboş bir yapay zekâ tarafından ele geçirilmiş durumda. IDUS, baskı yapmaya devam edebilmek için insanlar dâhil tüm değişkenleri ortadan kaldırmayı hedefliyor; Hugh Williams ise açık ağ yerine kendi rehberliğiyle Diana'ya dünyayı öğretiyor. Cho Yonghee, IGN'e verdiği röportajda karakterler arasındaki ilişki konusunda Logan ve Green Book filmlerinden etkilendiğini söylüyor; IGN ayrıca Oblivion ve Black Mirror yapımlarının yönetmende iz bıraktığını yazıyor. Ayrıca oyundaki robotların ve kablolarla sarkan bilgisayar çekirdeği, hiçbir yere açılmayan havalandırmalar ve mantıksız iskeleler içeren New York taklidi çevrelerin, insan dışı bir zekânın ürünü gibi tasarlandığı ifade ediliyor; Yonghee, erken dönem yapay zekâ görsellerinde de benzer bir bozuk mantık bulunduğunu söylüyor.\n\nOynanış tarafında robotlarla çatışma, atılarak sıçrama ve hack mini oyunlarının bulunduğu aktarılan Pragmata, bu tasarım yaklaşımıyla oyunculara sıradan bilimkurgu robotlarından farklı, tekinsiz bir atmosfer sunmayı amaçlıyor. Empati temasını hem insan hem makine açısından ele aldığı belirtilen bu ayrıntılar, oyunun tonunu merak edenler için yol gösterici olsa da resmî kaynaklarca doğrulanmadığı için şimdilik yalnızca IGN'in aktardığı röportaj bilgileri olarak değerlendirilmeli.",
+    "etiketler": [
+     "#Pragmata",
+     "#Capcom",
+     "#ActionGame",
+     "#AI"
+    ]
+   },
+   "en": {
+    "baslik": "Rumor: Pragmata Director Cho Yonghee Details AI Robot Design",
+    "ozet": "According to IGN on December 31, 2026, Pragmata director Cho Yonghee explained how rogue AI logic shaped the game's uncanny robots and environments.",
+    "metin": "According to a December 31, 2026 report from IGN, Pragmata game director Cho Yonghee discussed the narrative themes, character dynamics, and visual design philosophy behind Capcom's action game. These details are based solely on IGN's coverage and have not been independently verified through an official Capcom statement. The report describes the game as following astronaut Hugh Williams and Diana, an android shaped like a little girl, trying to escape a lunar research facility.\n\nAs reported by IGN, the facility is overrun by IDUS, a rogue AI acting like an industrial-scale 3D printer powered by Lunafiliment printing tech that tries to remove variables—including humans—so it can keep printing. Williams reportedly serves as Diana's grounding force and training data while players shoot robots, dash jump, and solve hacking minigames. In the IGN interview, Yonghee cited Logan and Green Book when discussing the central relationship, while IGN writes that Oblivion and Black Mirror also left a mark on him. He also reportedly explained that the base's overseer AI designed the robots and a flawed New York facsimile—complete with misplaced scaffolding, dead-end air vents, and a dangling computer core. He also noted that the earliest AI-generated images had a similarly distorted logic.\n\nFor players following Pragmata, these reported remarks highlight how Capcom's action game aims to pair combat and hacking mechanics with an intentionally uncanny, non-human visual identity and questions about empathy. However, because the information currently rests on a single publication's interview report without separate official confirmation, players should treat these design details as unverified until confirmed directly by Capcom.",
+    "etiketler": [
+     "#Pragmata",
+     "#Capcom",
+     "#ActionGame",
+     "#AI"
+    ]
+   },
+   "fr": {
+    "baslik": "Rumeur : Le réalisateur de Pragmata évoque le design des robots par une IA fictive",
+    "ozet": "Selon IGN le 31 décembre 2026, Cho Yonghee aurait expliqué comment une intelligence artificielle fictive a façonné les robots et décors troublants du jeu d'action Pragmata.",
+    "metin": "Selon un article publié par IGN le 31 décembre 2026, le réalisateur de Pragmata, Cho Yonghee, aurait détaillé les thèmes narratifs, les inspirations et la direction visuelle du jeu d'action de Capcom. Ces éléments reposent uniquement sur le récit d'IGN et ne disposent d'aucune confirmation officielle indépendante à ce stade. D'après le média, l'intrigue suit l'astronaute Hugh Williams et Diana, une androïde à l'apparence d'une fillette, tentant de fuir une base lunaire.\n\nComme le rapporte IGN, cette installation est contrôlée par IDUS, une intelligence artificielle rebelle fonctionnant telle une imprimante 3D industrielle alimentée par la technologie Lunafiliment, qui cherche à supprimer les variables humaines pour continuer à imprimer. Williams servirait de repère à Diana dans un gameplay mêlant tirs contre des robots, sauts propulsés et mini-jeux de piratage. Dans cet entretien avec IGN, Yonghee aurait cité Logan et Green Book à propos de la relation entre les personnages, tandis qu'IGN écrit qu'Oblivion et Black Mirror l'ont aussi marqué. Il aurait aussi indiqué que l'intelligence artificielle de la base a conçu les robots ainsi qu'une réplique imparfaite de New York — avec échafaudages incohérents, conduits sans issue et cœur informatique suspendu. Il aurait également relevé que les premières images générées par intelligence artificielle présentaient une logique déformée comparable.\n\nPour les joueurs qui suivent Pragmata, ces propos rapportés éclairent l'ambition du jeu d'explorer l'empathie tout en proposant des machines et des décors volontairement étranges, conçus selon une intelligence non humaine. Toutefois, ces informations n'étant pas confirmées officiellement par Capcom, elles restent à considérer comme des déclarations relayées par une seule source.",
+    "etiketler": [
+     "#Pragmata",
+     "#Capcom",
+     "#ActionGame",
+     "#AI"
+    ]
+   },
+   "es": {
+    "baslik": "Rumor: El director de Pragmata detalla el diseño de robots por una IA ficticia",
+    "ozet": "Según IGN el 31 de diciembre de 2026, Cho Yonghee explicó cómo la lógica de una inteligencia artificial ficticia moldeó los robots y escenarios inquietantes de Pragmata.",
+    "metin": "Según un reportaje publicado por IGN el 31 de diciembre de 2026, el director de Pragmata, Cho Yonghee, compartió detalles sobre la narrativa, los personajes y el enfoque artístico del juego de acción de Capcom. Esta información procede únicamente del artículo de IGN y no cuenta todavía con confirmación oficial independiente. De acuerdo con el medio, la historia sigue al astronauta Hugh Williams y a Diana, una androide con aspecto de niña, mientras intentan escapar de una instalación lunar.\n\nTal como recoge IGN, el complejo está dominado por IDUS, una inteligencia artificial rebelde que funciona como una impresora 3D industrial impulsada por tecnología Lunafiliment y busca eliminar variables, incluidos los humanos, para seguir imprimiendo. Williams actuaría como guía y datos de entrenamiento para Diana en una aventura que combina disparos contra robots, saltos con impulso y minijuegos de hackeo. En la entrevista con IGN, Yonghee habría mencionado Logan y Green Book al hablar del vínculo entre los protagonistas, mientras que IGN escribe que Oblivion y Black Mirror también le dejaron huella. Además, habría señalado que la inteligencia artificial supervisora diseñó los robots y una réplica defectuosa de Nueva York —con andamios sin sentido, conductos sin salida y un núcleo informático colgando del cielo—. También habría comentado que las primeras imágenes generadas por inteligencia artificial tenían una lógica distorsionada similar.\n\nPara los jugadores interesados en Pragmata, estas declaraciones atribuidas al director ofrecen una pista sobre cómo el título buscaría explorar la empatía y diferenciarse mediante máquinas y entornos deliberadamente inquietantes. No obstante, al tratarse de detalles recogidos únicamente por IGN y sin verificación oficial de Capcom, conviene tomarlos con cautela hasta que la compañía los confirme.",
+    "etiketler": [
+     "#Pragmata",
+     "#Capcom",
+     "#ActionGame",
+     "#AI"
+    ]
+   },
+   "de": {
+    "baslik": "Gerücht: Pragmata-Regisseur erklärt Roboter-Design einer fiktiven KI",
+    "ozet": "Laut IGN vom 31. Dezember 2026 schilderte Pragmata-Regisseur Cho Yonghee, wie eine fiktive KI die unheimlichen Roboter und New-York-Kulissen prägte.",
+    "metin": "Laut einem Bericht von IGN vom 31. Dezember 2026 soll Pragmata-Regisseur Cho Yonghee Einblicke in die Handlung, die Charakterbeziehung und die visuelle Gestaltung von Capcoms Actionspiel gegeben haben. Diese Angaben stützen sich ausschließlich auf den Artikel von IGN und wurden bislang nicht offiziell von Capcom bestätigt. Dem Bericht zufolge verfolgt das Spiel den Astronauten Hugh Williams und die Androidin Diana bei ihrer Flucht aus einer Mondforschungsanlage.\n\nWie IGN berichtet, wird die Anlage von der abtrünnigen KI IDUS beherrscht, die mithilfe der Lunafiliment-Drucktechnologie wie ein industrieller 3D-Drucker arbeitet und Menschen als störende Variable entfernen will. Williams soll Diana als Bezugspunkt dienen, während Spieler Roboter bekämpfen, Sprung-Dashes nutzen und Hacking-Minispiele lösen. Im Interview mit IGN nannte Yonghee Logan und Green Book mit Blick auf die Beziehung der Figuren; IGN schreibt zudem, dass Oblivion und Black Mirror ihn geprägt haben. Zudem habe die Basis-KI sowohl die unheimlich wirkenden Roboter als auch eine fehlerhafte Nachbildung von New York mit sinnlosen Gerüsten, ins Leere führenden Lüftungsschächten und einem herabhängenden Computerkern entworfen; frühe KI-Bilder hätten laut Yonghee eine ähnlich verzerrte Logik gehabt.\n\nFür interessierte Spieler liefern diese geschilderten Aussagen einen Eindruck davon, wie Pragmata Empathie thematisieren und sich durch bewusst fremdartige Maschinen und Umgebungen von klassischer Science-Fiction abheben möchte. Da jedoch keine unabhängige oder offizielle Bestätigung durch Capcom vorliegt, bleiben die genannten Details vorerst unbestätigte Angaben aus dem IGN-Bericht.",
+    "etiketler": [
+     "#Pragmata",
+     "#Capcom",
+     "#ActionGame",
+     "#AI"
+    ]
+   },
+   "nl": {
+    "baslik": "Gerucht: Pragmata-regisseur licht AI-ontwerp van robots toe",
+    "ozet": "Volgens IGN op 31 december 2026 legde Pragmata-regisseur Cho Yonghee uit hoe een fictieve AI de verontrustende robots en omgevingen vormgaf.",
+    "metin": "Volgens een bericht van IGN van 31 december 2026 heeft Pragmata-regisseur Cho Yonghee toelichting gegeven op het verhaal, de personages en de visuele aanpak van de actiegame van Capcom. Deze informatie is uitsluitend gebaseerd op het verslag van IGN en is nog niet officieel bevestigd door Capcom. Het artikel meldt dat het verhaal draait om astronaut Hugh Williams en de androïde Diana, die willen ontsnappen uit een onderzoeksfaciliteit op de maan.\n\nZoals IGN meldt, wordt de basis beheerst door IDUS, een op hol geslagen AI die werkt als een industriële 3D-printer met Lunafiliment-technologie en mensen als variabele wil verwijderen om te blijven printen. Williams fungeert volgens het verslag als houvast voor Diana, terwijl spelers robots beschieten, dash-sprongen maken en hack-minigames oplossen. In het interview met IGN noemde Yonghee Logan en Green Book in verband met de relatie tussen de personages; IGN schrijft daarnaast dat Oblivion en Black Mirror indruk op hem maakten. Ook zouden de robots en een gebrekkige kopie van New York — met misplaatste steigers, doodlopende ventilatiekanalen en een hangende computerkern — door de AI zijn ontworpen. Volgens Yonghee hadden de vroegste AI-afbeeldingen een vergelijkbare vervormde logica.\n\nVoor spelers die Pragmata volgen, geven deze gemelde uitspraken een beeld van hoe het spel empathie wil verkennen en zich met bewust ongemakkelijke, niet-menselijke ontwerpen wil onderscheiden. Omdat de details alleen door IGN zijn gemeld en officiële bevestiging van Capcom ontbreekt, blijven deze punten vooralsnog onbevestigd.",
+    "etiketler": [
+     "#Pragmata",
+     "#Capcom",
+     "#ActionGame",
+     "#AI"
+    ]
+   },
+   "zh": {
+    "baslik": "传闻：Pragmata总监Cho Yonghee谈AI机器人与场景设计",
+    "ozet": "据IGN 2026年12月31日报道，Pragmata总监Cho Yonghee介绍了剧情中的虚构AI如何塑造游戏中的诡异机器人与环境。",
+    "metin": "据IGN于2026年12月31日报道，Capcom动作游戏Pragmata的总监Cho Yonghee在受访时分享了该作的叙事主题、角色关系以及视觉设计理念。目前相关内容仅来自IGN的单方报道，尚未获得Capcom官方独立证实。报道称，游戏围绕宇航员Hugh Williams与外形如小女孩的仿生人Diana展开，两人试图逃离一座被失控人工智能IDUS占据的月球研究设施。\n\n据IGN转述，IDUS依托月球科学家开发的Lunafiliment打印技术，如工业级3D打印机般不断复制造物，并试图清除包括人类在内的变量以维持运转；而Williams则成为Diana认识世界的引导者，玩家在流程中需要射击机器人、冲刺跳跃并完成黑客小游戏。Cho Yonghee在采访中谈到角色关系时提及Logan和Green Book对他的影响；IGN还写道，Oblivion与Black Mirror也给他留下了印记。他还称，基地监控AI亲自设计了带有恐怖谷感的非人类逻辑机器人，以及存在错位脚手架、不通向任何地方的通风口和悬挂计算机核心的纽约仿制场景，并提到最早期的AI生成图像也有类似的扭曲逻辑。\n\n对于关注Pragmata的玩家而言，这些传闻内容有助于了解作品如何探讨共情主题，并借助非人类智能的设计思路营造不同于传统科幻作品的诡异氛围。不过在Capcom发布正式官方声明前，上述采访细节仍属于未经官方证实的消息，建议玩家理性参考。",
+    "etiketler": [
+     "#Pragmata",
+     "#Capcom",
+     "#ActionGame",
+     "#AI"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "pragmata-cho-yonghee-ai-robot-ve-dunya-tasarimi-2026-12-31",
+   "teyit_turu": "tek_kaynak",
+   "resmi_url": "",
+   "dogrulanmamis": true,
+   "tek_kaynak": {
+    "ad": "IGN",
+    "url": "https://www.ign.com/articles/pragmata-director-says-its-up-to-the-player-to-decide-whether-to-accept-diana-as-a-real-person-reveals-his-stance",
+    "iddia": "IGN'in aktardığına göre Pragmata yönetmeni Cho Yonghee, oyundaki robotların ve New York benzeri çevrelerin yapay zekâ mantığıyla tasarlandığını, karakter bağının ise Logan ve Green Book filmlerinden esinlendiğini söyledi.",
+    "aktaran": "Cho Yonghee (Pragmata yönetmeni)"
+   },
+   "teyit_zamani": "2026-12-31T11:10:03.258051+00:00",
+   "oyuncuya_fayda": "Pragmata oyuncularına oyunun Ay üssündeki IDUS yapay zekâsı, robotların tekinsiz tasarımı, New York benzeri çevreleri ve Hugh Williams ile Diana ilişkisi hakkında yönetmenin aktarılan tasarım yaklaşımını sunuyor.",
+   "hype": 3,
+   "eklenme": "2026-12-31T14:16:17.418580+03:00"
+  }
+ },
+ {
   "id": "steam-2027-indirim-takvimi-2026-12-31",
   "oyun": "Steam",
   "tarih": "2026-12-31",
