@@ -1,0 +1,92 @@
+{
+ "id": "stalker-2-make-a-wish-dlc-2027-2026-12-30",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "2027 için yeni bir DLC iddiası gündemde. 3DJuegos, STALKER 2 için Make a Wish tanıtımını aktarıyor.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "STALKER 2: 2027 İçin Yeni DLC İddiası",
+    "vurgu": [
+     "2027",
+     "Yeni DLC"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "RESMİ TEYİT YOK",
+    "alt": "3DJuegos kaynaklı iddia"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos'a göre GSC Game World, YouTube'da beş dakikadan uzun bir tanıtım paylaştı. Resmî teyit henüz yok.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "GSC Game World, Make a Wish videosunu STALKER 2'nin sonraki bölümünden küçük bir önizleme diye tanıttı."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "3DJUEGOS AKTARIYOR",
+    "alt": "Tek kaynaklı haber"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Videoda kamp ateşi başındaki üç asker ve Monolith göndermesi öne çıkıyor; oyuncular Pripyat diyor.",
+   "veri": {
+    "baslik": "Videodaki İpuçları",
+    "maddeler": [
+     {
+      "metin": "Hedeflenen yıl: 2027, kesin tarih yok"
+     },
+     {
+      "metin": "Monolith göndermesi ve kamp ateşi sahnesi"
+     },
+     {
+      "metin": "Oyuncular sahneyi Pripyat'a bağlıyor"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ÖNE ÇIKANLAR",
+    "alt": "Make a Wish ayrıntıları"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sence yeni DLC Pripyat'ta mı geçecek?",
+   "veri": {
+    "cagri": "Detaylar Control A Game'de",
+    "alt": "Yeni DLC beklentini yorumlara yaz"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Tüm ayrıntılar sitede"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

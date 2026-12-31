@@ -1,0 +1,92 @@
+{
+ "id": "stalker-2-make-a-wish-dlc-2027-2026-12-30",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Un nuevo DLC podría llegar en 2027. Según 3DJuegos, GSC Game World publicó el adelanto Make a Wish para STALKER 2.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "STALKER 2: Make a Wish adelanta DLC en 2027",
+    "vurgu": [
+     "Make a Wish",
+     "2027"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SIN CONFIRMACIÓN",
+    "alt": "Información de 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos indica que el vídeo de YouTube supera los cinco minutos y adelanta el próximo capítulo, sin confirmación oficial independiente.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "GSC Game World describió el vídeo como un pequeño adelanto del próximo capítulo."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "FUENTE: 3DJUEGOS",
+    "alt": "Reporte de fuente única"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "El avance muestra a tres soldados junto a una hoguera y menciona a Monolith, por lo que jugadores señalan a Pripyat.",
+   "veri": {
+    "baslik": "Claves del adelanto",
+    "maddeler": [
+     {
+      "metin": "Ventana prevista en 2027, sin fecha exacta"
+     },
+     {
+      "metin": "Escena de hoguera y mención a Monolith"
+     },
+     {
+      "metin": "Jugadores señalan Pripyat y School Stadium"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DETALLES CLAVE",
+    "alt": "Pistas de Make a Wish"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Volverías a Pripyat con este DLC?",
+   "veri": {
+    "cagri": "Más detalles en Control A Game",
+    "alt": "Cuéntanos tu opinión en comentarios"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Artículo completo en la web"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
