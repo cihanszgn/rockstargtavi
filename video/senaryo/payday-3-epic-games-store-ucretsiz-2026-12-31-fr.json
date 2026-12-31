@@ -1,0 +1,91 @@
+{
+ "id": "payday-3-epic-games-store-ucretsiz-2026-12-31",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Récupérez un jeu gratuit avec 100 % de réduction. PAYDAY 3 est désormais offert sur l'Epic Games Store.",
+   "veri": {
+    "ust_etiket": "JEU GRATUIT",
+    "baslik": "PAYDAY 3 EST GRATUIT",
+    "vurgu": [
+     "GRATUIT"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "EPIC GAMES STORE",
+    "alt": "RÉDUCTION DE 100 %"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "L'offre a débuté le 31 décembre 2026 à 16:00 UTC et est active pour la région TR. Il suffit de passer par la page officielle de l'Epic Games Store pour en profiter.",
+   "veri": {
+    "baslik": "DÉTAILS DE L'OFFRE",
+    "maddeler": [
+     {
+      "metin": "100 % de réduction sur PAYDAY 3"
+     },
+     {
+      "metin": "Active en Turquie (région TR)"
+     },
+     {
+      "metin": "Disponible sur l'Epic Games Store"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "INFOS CLÉS",
+    "alt": "ACTIVE EN RÉGION TR"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "La campagne se termine le 7 janvier 2027 à 16:00 UTC, pensez à valider l'offre avant cette date limite.",
+   "veri": {
+    "etiket": "DATE LIMITE",
+    "tarih": "7 janvier 2027",
+    "not": "Jusqu'à 16:00 UTC"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "FIN DE L'OFFRE",
+    "alt": "7 JANVIER 2027 16:00 UTC"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Allez-vous ajouter PAYDAY 3 à votre bibliothèque ?",
+   "veri": {
+    "cagri": "PROFITEZ-EN AVANT LE 7 JANVIER",
+    "alt": "Tous les détails sur Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ACTUALITÉS JEU VIDÉO"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

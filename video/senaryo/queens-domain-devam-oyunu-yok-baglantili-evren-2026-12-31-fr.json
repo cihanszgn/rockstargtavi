@@ -1,0 +1,94 @@
+{
+ "id": "queens-domain-devam-oyunu-yok-baglantili-evren-2026-12-31",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Aucune suite directe ne serait prévue. Selon PC Gamer, les développeurs de Queen's Domain visent plutôt un univers connecté.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Pas de Suite à Queen's Domain",
+    "vurgu": [
+     "Pas de Suite"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "QUEEN'S DOMAIN",
+    "alt": "RUMEUR D'UNIVERS CONNECTÉ"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Eric Berger de Freshly Baked Games aurait confié que lui et Bradley Boothe préfèrent éviter les suites classiques et réunir leurs jeux dans un même univers.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "PC Gamer",
+    "alinti": "Eric Berger et Bradley Boothe souhaitent inscrire tous leurs projets dans un univers connecté."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "ARTICLE PC GAMER",
+    "alt": "AUCUNE CONFIRMATION"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Un futur titre pourrait s'inspirer de l'action de Resident Evil 4 et 5. Berger aimerait aussi voir plus de RPG où les joueurs montent leurs statistiques pour devenir très puissants.",
+   "veri": {
+    "baslik": "POINTS CLÉS",
+    "maddeler": [
+     {
+      "metin": "Action inspirée de Resident Evil 4 et 5",
+      "tetik": "Resident Evil"
+     },
+     {
+      "metin": "Nouvelles histoires dans le même univers",
+      "tetik": "futur"
+     },
+     {
+      "metin": "Montée en puissance par statistiques",
+      "tetik": "statistiques"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "NOUVEAU CAP",
+    "alt": "ACTION ET PUISSANCE RPG"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Tu préfères une suite directe ou un autre genre ?",
+   "veri": {
+    "cagri": "SUITE OU AUTRE GENRE ?",
+    "alt": "Tout est sur Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "TOUS LES DÉTAILS EN LIGNE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

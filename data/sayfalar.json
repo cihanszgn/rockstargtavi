@@ -8,20 +8,20 @@
 "2026-11-22"
 ],
 "cikis-takvimi.html": [
-"a74723fa0e54",
-"2026-12-31"
+"cc3ad08a7a8d",
+"2027-01-01"
 ],
 "de/angebote.html": [
-"af667e8abdbf",
-"2026-12-31"
+"babea653ec89",
+"2027-01-01"
 ],
 "de/datenschutz.html": [
 "939bff9dd5f8",
 "2026-11-16"
 ],
 "de/erscheinungskalender.html": [
-"c11c1f10866d",
-"2026-12-31"
+"08c6a1dbe8fc",
+"2027-01-01"
 ],
 "de/geruechte.html": [
 "10fecf40eeec",
@@ -32,12 +32,12 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"b9d5a13282eb",
-"2026-12-31"
+"b4d07daa4575",
+"2027-01-01"
 ],
 "de/kostenlose-spiele.html": [
-"df4342974086",
-"2026-12-31"
+"fcad8361d494",
+"2027-01-01"
 ],
 "de/nachrichten.html": [
 "b5d260365596",
@@ -120,8 +120,8 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"05e7a380d229",
-"2026-12-31"
+"475496f92248",
+"2027-01-01"
 ],
 "de/spiele/apex-legends.html": [
 "fba0acba567e",
@@ -328,8 +328,8 @@
 "2026-11-16"
 ],
 "de/thema/aion2.html": [
-"9e1138835de1",
-"2026-12-31"
+"628774ad099f",
+"2027-01-01"
 ],
 "de/thema/americantrucksimulator.html": [
 "cefb827a3b70",
@@ -360,8 +360,8 @@
 "2026-12-20"
 ],
 "de/thema/capcom.html": [
-"b79c9d03e40a",
-"2026-12-31"
+"8af393e0f538",
+"2027-01-01"
 ],
 "de/thema/cdprojektred.html": [
 "7a996ce90371",
@@ -400,8 +400,8 @@
 "2026-12-31"
 ],
 "de/thema/epicgamesstore.html": [
-"71b5e840dd8b",
-"2026-12-31"
+"629c831f3504",
+"2027-01-01"
 ],
 "de/thema/escapefromtarkov.html": [
 "30d6ce60e16d",
@@ -424,8 +424,8 @@
 "2026-12-18"
 ],
 "de/thema/freegame.html": [
-"26bcc7d7c4d3",
-"2026-12-31"
+"8c6aec65941a",
+"2027-01-01"
 ],
 "de/thema/freegames.html": [
 "71d8c9e8f313",
@@ -436,8 +436,8 @@
 "2026-12-30"
 ],
 "de/thema/giveaway.html": [
-"83f65fe0b9cc",
-"2026-12-31"
+"e3a16efa4174",
+"2027-01-01"
 ],
 "de/thema/grindinggeargames.html": [
 "509e4c6c69c1",
@@ -460,8 +460,8 @@
 "2026-12-20"
 ],
 "de/thema/marvelrivals.html": [
-"347beb4f56bb",
-"2026-12-31"
+"6b2fe6787e93",
+"2027-01-01"
 ],
 "de/thema/minecraft.html": [
 "eb395feacbc7",
@@ -492,20 +492,20 @@
 "2026-12-04"
 ],
 "de/thema/oncehuman.html": [
-"af13cab400e6",
-"2026-12-31"
+"0e51847644bc",
+"2027-01-01"
 ],
 "de/thema/palworld.html": [
-"d6c0931e0385",
-"2026-12-29"
+"49e0a142db45",
+"2027-01-01"
 ],
 "de/thema/pathofexile2.html": [
 "27a51564d790",
 "2026-12-28"
 ],
 "de/thema/pc.html": [
-"ab1e06eb8f89",
-"2026-12-31"
+"1b55cc8e83a9",
+"2027-01-01"
 ],
 "de/thema/pcstoretogether.html": [
 "814f2d0dd443",
@@ -524,40 +524,44 @@
 "2026-12-31"
 ],
 "de/thema/ps5.html": [
-"4923b0c590df",
-"2026-12-31"
+"9f03b7bbfe30",
+"2027-01-01"
+],
+"de/thema/queensdomain.html": [
+"6957f76e1955",
+"2027-01-01"
 ],
 "de/thema/riotgames.html": [
 "ffecc06c4733",
 "2026-11-22"
 ],
 "de/thema/rmt.html": [
-"08994623d379",
-"2026-12-31"
+"c8b7c824ba9f",
+"2027-01-01"
 ],
 "de/thema/rockstar.html": [
-"bdb50cd6c71c",
-"2026-12-30"
+"5a96659df4da",
+"2027-01-01"
 ],
 "de/thema/rockstargames.html": [
 "30d4da932464",
 "2026-12-31"
 ],
 "de/thema/rpg.html": [
-"8f0b1dd4b7d5",
-"2026-12-30"
+"aab25f98da24",
+"2027-01-01"
 ],
 "de/thema/slaythespire2.html": [
 "f25eb0717551",
 "2026-12-27"
 ],
 "de/thema/squareenix.html": [
-"65b63cbcea7f",
-"2026-12-31"
+"a2826ad13534",
+"2027-01-01"
 ],
 "de/thema/steam.html": [
-"fb253f6ababc",
-"2026-12-31"
+"e48f42dae0f4",
+"2027-01-01"
 ],
 "de/thema/steamawards.html": [
 "dd2fadae008d",
@@ -568,8 +572,8 @@
 "2026-12-31"
 ],
 "de/thema/switch2.html": [
-"5caf656a9307",
-"2026-12-31"
+"3ce2fd528e9e",
+"2027-01-01"
 ],
 "de/thema/tau.html": [
 "e771f7da9351",
@@ -588,20 +592,20 @@
 "2026-12-26"
 ],
 "de/thema/tur-guncelleme.html": [
-"68dbb5336578",
-"2026-12-31"
+"4d4d13b11270",
+"2027-01-01"
 ],
 "de/thema/tur-haber.html": [
-"6c39abf78870",
-"2026-12-31"
+"472e16cdc3c6",
+"2027-01-01"
 ],
 "de/thema/tur-indirim.html": [
 "dfaa5dfdb72e",
 "2026-12-31"
 ],
 "de/thema/tur-ucretsiz.html": [
-"17090f2b3233",
-"2026-12-31"
+"8acd2132ed5d",
+"2027-01-01"
 ],
 "de/thema/twitchdrops.html": [
 "77b72e9677b5",
@@ -612,12 +616,12 @@
 "2026-12-04"
 ],
 "de/thema/update.html": [
-"6cae9c0e184a",
-"2026-12-29"
+"2a2d67b453a4",
+"2027-01-01"
 ],
 "de/thema/valve.html": [
-"17cf760cffb6",
-"2026-12-31"
+"0c27f925f7a6",
+"2027-01-01"
 ],
 "de/thema/warframe.html": [
 "082390e1d26d",
@@ -636,8 +640,8 @@
 "2026-11-22"
 ],
 "de/thema/xbox.html": [
-"20952ebfaaab",
-"2026-12-29"
+"a6efcb284f6f",
+"2027-01-01"
 ],
 "de/thema/xboxgamepass.html": [
 "59841f0dfcdd",
@@ -652,8 +656,8 @@
 "2026-12-18"
 ],
 "de/thema/xboxseriesxs.html": [
-"b9905e08ae5d",
-"2026-12-31"
+"916e9e0dfe74",
+"2027-01-01"
 ],
 "de/thema/xboxwire.html": [
 "859df869913b",
@@ -676,16 +680,16 @@
 "2026-11-15"
 ],
 "en/deals.html": [
-"4aca352f273b",
-"2026-12-31"
+"841e1b2c43c2",
+"2027-01-01"
 ],
 "en/free-games.html": [
-"df3a85e6f8ac",
-"2026-12-31"
+"7e483d15b009",
+"2027-01-01"
 ],
 "en/game-news.html": [
-"82ff1568d42f",
-"2026-12-31"
+"46e96eb92f70",
+"2027-01-01"
 ],
 "en/game/apex-legends.html": [
 "2bb59130f9c5",
@@ -968,8 +972,8 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"c36793a3bfe0",
-"2026-12-31"
+"9604c27da917",
+"2027-01-01"
 ],
 "en/languages.html": [
 "c4ea9df84208",
@@ -984,8 +988,8 @@
 "2026-11-15"
 ],
 "en/release-calendar.html": [
-"1ce931ece859",
-"2026-12-31"
+"3a98376600f0",
+"2027-01-01"
 ],
 "en/rumors.html": [
 "ebe69f8668a0",
@@ -996,8 +1000,8 @@
 "2026-11-09"
 ],
 "en/tag/aion2.html": [
-"e6540818d517",
-"2026-12-31"
+"10e7c05b0075",
+"2027-01-01"
 ],
 "en/tag/americantrucksimulator.html": [
 "981a3fd0c946",
@@ -1028,8 +1032,8 @@
 "2026-12-20"
 ],
 "en/tag/capcom.html": [
-"96fc02d6167a",
-"2026-12-31"
+"98ab81bca6c1",
+"2027-01-01"
 ],
 "en/tag/cdprojektred.html": [
 "0fee5a911865",
@@ -1068,8 +1072,8 @@
 "2026-12-31"
 ],
 "en/tag/epicgamesstore.html": [
-"3dd9ad63c1a7",
-"2026-12-31"
+"d8a4dc3e7a98",
+"2027-01-01"
 ],
 "en/tag/escapefromtarkov.html": [
 "775043fc71f0",
@@ -1092,8 +1096,8 @@
 "2026-12-18"
 ],
 "en/tag/freegame.html": [
-"3e809ecb6079",
-"2026-12-31"
+"2195d74d58b7",
+"2027-01-01"
 ],
 "en/tag/freegames.html": [
 "45b0d1667778",
@@ -1104,8 +1108,8 @@
 "2026-12-30"
 ],
 "en/tag/giveaway.html": [
-"87b7b2cd72d8",
-"2026-12-31"
+"33323cf2777e",
+"2027-01-01"
 ],
 "en/tag/grindinggeargames.html": [
 "c70aaa2bbfa1",
@@ -1128,8 +1132,8 @@
 "2026-12-20"
 ],
 "en/tag/marvelrivals.html": [
-"11afe1368b3f",
-"2026-12-31"
+"6a11c20ccfe1",
+"2027-01-01"
 ],
 "en/tag/minecraft.html": [
 "ba145700e76a",
@@ -1160,20 +1164,20 @@
 "2026-12-04"
 ],
 "en/tag/oncehuman.html": [
-"ec8b4125d9f3",
-"2026-12-31"
+"6a1a69e144ca",
+"2027-01-01"
 ],
 "en/tag/palworld.html": [
-"3863ea357791",
-"2026-12-29"
+"c652ca62b714",
+"2027-01-01"
 ],
 "en/tag/pathofexile2.html": [
 "ab9290acfaf4",
 "2026-12-28"
 ],
 "en/tag/pc.html": [
-"ed324a36072b",
-"2026-12-31"
+"cbbb613e2602",
+"2027-01-01"
 ],
 "en/tag/pcstoretogether.html": [
 "f62ec96138de",
@@ -1192,40 +1196,44 @@
 "2026-12-31"
 ],
 "en/tag/ps5.html": [
-"d8b2727eefa9",
-"2026-12-31"
+"046dbf66e8ec",
+"2027-01-01"
+],
+"en/tag/queensdomain.html": [
+"3a2ad92c2c40",
+"2027-01-01"
 ],
 "en/tag/riotgames.html": [
 "b962edac83a6",
 "2026-11-22"
 ],
 "en/tag/rmt.html": [
-"077a22ef8c91",
-"2026-12-31"
+"73928973a43d",
+"2027-01-01"
 ],
 "en/tag/rockstar.html": [
-"3a05bd93f5a1",
-"2026-12-30"
+"397152464162",
+"2027-01-01"
 ],
 "en/tag/rockstargames.html": [
 "21fd9e94686d",
 "2026-12-31"
 ],
 "en/tag/rpg.html": [
-"1e5dd3bb5c18",
-"2026-12-30"
+"d119cb78d84d",
+"2027-01-01"
 ],
 "en/tag/slaythespire2.html": [
 "4b972a453073",
 "2026-12-27"
 ],
 "en/tag/squareenix.html": [
-"042e6c507182",
-"2026-12-31"
+"4cf33acacda7",
+"2027-01-01"
 ],
 "en/tag/steam.html": [
-"a56ef8eeea91",
-"2026-12-31"
+"1ba5dda48d33",
+"2027-01-01"
 ],
 "en/tag/steamawards.html": [
 "94f68f78d0f6",
@@ -1236,8 +1244,8 @@
 "2026-12-31"
 ],
 "en/tag/switch2.html": [
-"4a1cadbd6786",
-"2026-12-31"
+"1da1ec3de92a",
+"2027-01-01"
 ],
 "en/tag/tau.html": [
 "bb87ab897d5d",
@@ -1256,20 +1264,20 @@
 "2026-12-26"
 ],
 "en/tag/tur-guncelleme.html": [
-"2ba186f9dd3d",
-"2026-12-31"
+"9b36d7031983",
+"2027-01-01"
 ],
 "en/tag/tur-haber.html": [
-"4ae941d8ad5a",
-"2026-12-31"
+"f244d62ddf39",
+"2027-01-01"
 ],
 "en/tag/tur-indirim.html": [
 "baf5a59927f5",
 "2026-12-31"
 ],
 "en/tag/tur-ucretsiz.html": [
-"035200250b53",
-"2026-12-31"
+"9b33817722cb",
+"2027-01-01"
 ],
 "en/tag/twitchdrops.html": [
 "dbfaca9679fa",
@@ -1280,12 +1288,12 @@
 "2026-12-04"
 ],
 "en/tag/update.html": [
-"d6ef31336315",
-"2026-12-29"
+"a575b5aa7595",
+"2027-01-01"
 ],
 "en/tag/valve.html": [
-"db34b34313b0",
-"2026-12-31"
+"6948de28bcab",
+"2027-01-01"
 ],
 "en/tag/warframe.html": [
 "25c665f88d26",
@@ -1304,8 +1312,8 @@
 "2026-11-22"
 ],
 "en/tag/xbox.html": [
-"3561af0caaf9",
-"2026-12-29"
+"426d2b3d5ec2",
+"2027-01-01"
 ],
 "en/tag/xboxgamepass.html": [
 "4e4b2d140819",
@@ -1320,8 +1328,8 @@
 "2026-12-18"
 ],
 "en/tag/xboxseriesxs.html": [
-"087115cabc7c",
-"2026-12-31"
+"f9c650c79794",
+"2027-01-01"
 ],
 "en/tag/xboxwire.html": [
 "3ce0f67ce334",
@@ -1332,8 +1340,8 @@
 "2026-11-15"
 ],
 "es/calendario-lanzamientos.html": [
-"d04500bed2f7",
-"2026-12-31"
+"3866220b611b",
+"2027-01-01"
 ],
 "es/gta-6.html": [
 "1d297fe067a2",
@@ -1416,8 +1424,8 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"f45f666912b5",
-"2026-12-31"
+"20bf6bbc28a6",
+"2027-01-01"
 ],
 "es/juego/apex-legends.html": [
 "d82c2f722d8e",
@@ -1620,8 +1628,8 @@
 "2026-11-20"
 ],
 "es/juegos-gratis.html": [
-"91919b8b1ed9",
-"2026-12-31"
+"c62a4b267433",
+"2027-01-01"
 ],
 "es/languages.html": [
 "f53ed671bbf6",
@@ -1632,12 +1640,12 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"2f9240cb38fa",
-"2026-12-31"
+"939889d7cedf",
+"2027-01-01"
 ],
 "es/ofertas.html": [
-"6a4322760387",
-"2026-12-31"
+"4ded059839a1",
+"2027-01-01"
 ],
 "es/privacy.html": [
 "4f08edb03d1e",
@@ -1652,8 +1660,8 @@
 "2026-11-09"
 ],
 "es/tema/aion2.html": [
-"e1b3b210208e",
-"2026-12-31"
+"60f2b944340e",
+"2027-01-01"
 ],
 "es/tema/americantrucksimulator.html": [
 "e49a3337e052",
@@ -1684,8 +1692,8 @@
 "2026-12-20"
 ],
 "es/tema/capcom.html": [
-"f739d9003299",
-"2026-12-31"
+"da2828940580",
+"2027-01-01"
 ],
 "es/tema/cdprojektred.html": [
 "4f3933f63138",
@@ -1724,8 +1732,8 @@
 "2026-12-31"
 ],
 "es/tema/epicgamesstore.html": [
-"7ff77553ea04",
-"2026-12-31"
+"6257a2154a0f",
+"2027-01-01"
 ],
 "es/tema/escapefromtarkov.html": [
 "1604b86b78d9",
@@ -1748,8 +1756,8 @@
 "2026-12-18"
 ],
 "es/tema/freegame.html": [
-"1435f3902fe0",
-"2026-12-31"
+"2811a346026f",
+"2027-01-01"
 ],
 "es/tema/freegames.html": [
 "deb46b5720ca",
@@ -1760,8 +1768,8 @@
 "2026-12-30"
 ],
 "es/tema/giveaway.html": [
-"fbac1b71a3c9",
-"2026-12-31"
+"6d88e23efafd",
+"2027-01-01"
 ],
 "es/tema/grindinggeargames.html": [
 "ba25cbe4d1a8",
@@ -1784,8 +1792,8 @@
 "2026-12-20"
 ],
 "es/tema/marvelrivals.html": [
-"cb58b4433684",
-"2026-12-31"
+"0a68540089f0",
+"2027-01-01"
 ],
 "es/tema/minecraft.html": [
 "11bcec915a10",
@@ -1816,20 +1824,20 @@
 "2026-12-04"
 ],
 "es/tema/oncehuman.html": [
-"94d0dec4621b",
-"2026-12-31"
+"97fce15930ad",
+"2027-01-01"
 ],
 "es/tema/palworld.html": [
-"358d909163c5",
-"2026-12-29"
+"76da9d7e875a",
+"2027-01-01"
 ],
 "es/tema/pathofexile2.html": [
 "2dabb5368d60",
 "2026-12-28"
 ],
 "es/tema/pc.html": [
-"9b46f37cc2ac",
-"2026-12-31"
+"0c10c4839a78",
+"2027-01-01"
 ],
 "es/tema/pcstoretogether.html": [
 "a07e59b8a093",
@@ -1848,40 +1856,44 @@
 "2026-12-31"
 ],
 "es/tema/ps5.html": [
-"b470502cfa76",
-"2026-12-31"
+"94b8241d7478",
+"2027-01-01"
+],
+"es/tema/queensdomain.html": [
+"f197c909045b",
+"2027-01-01"
 ],
 "es/tema/riotgames.html": [
 "fd502fa6da5d",
 "2026-11-22"
 ],
 "es/tema/rmt.html": [
-"19ad5b3de952",
-"2026-12-31"
+"ee1f5bcb5bae",
+"2027-01-01"
 ],
 "es/tema/rockstar.html": [
-"3e01a6d2b4c3",
-"2026-12-30"
+"c20caa95cd15",
+"2027-01-01"
 ],
 "es/tema/rockstargames.html": [
 "c9318cc2b8e4",
 "2026-12-31"
 ],
 "es/tema/rpg.html": [
-"48d116bef689",
-"2026-12-30"
+"681e03d9bca7",
+"2027-01-01"
 ],
 "es/tema/slaythespire2.html": [
 "61dec012fa65",
 "2026-12-27"
 ],
 "es/tema/squareenix.html": [
-"3e2ba210042e",
-"2026-12-31"
+"4078a6a75ac1",
+"2027-01-01"
 ],
 "es/tema/steam.html": [
-"91a4ece37035",
-"2026-12-31"
+"fac5186df271",
+"2027-01-01"
 ],
 "es/tema/steamawards.html": [
 "0cdf6b042d59",
@@ -1892,8 +1904,8 @@
 "2026-12-31"
 ],
 "es/tema/switch2.html": [
-"6c78a4cf27ce",
-"2026-12-31"
+"800175319ab5",
+"2027-01-01"
 ],
 "es/tema/tau.html": [
 "07bbae5c3cf4",
@@ -1912,20 +1924,20 @@
 "2026-12-26"
 ],
 "es/tema/tur-guncelleme.html": [
-"956d7574af0a",
-"2026-12-31"
+"fc88e5bcdab3",
+"2027-01-01"
 ],
 "es/tema/tur-haber.html": [
-"b77eb950e0c3",
-"2026-12-31"
+"976bd0d2e112",
+"2027-01-01"
 ],
 "es/tema/tur-indirim.html": [
 "e0f6c2439674",
 "2026-12-31"
 ],
 "es/tema/tur-ucretsiz.html": [
-"165c16989ffa",
-"2026-12-31"
+"7ea66445548f",
+"2027-01-01"
 ],
 "es/tema/twitchdrops.html": [
 "0137a1501cc1",
@@ -1936,12 +1948,12 @@
 "2026-12-04"
 ],
 "es/tema/update.html": [
-"7e2193d8184e",
-"2026-12-29"
+"18b405098c74",
+"2027-01-01"
 ],
 "es/tema/valve.html": [
-"7f50ad34d521",
-"2026-12-31"
+"092f23a0ab0e",
+"2027-01-01"
 ],
 "es/tema/warframe.html": [
 "da779e5a1380",
@@ -1960,8 +1972,8 @@
 "2026-11-22"
 ],
 "es/tema/xbox.html": [
-"a703d03e8fe9",
-"2026-12-29"
+"42ac7fe35aa5",
+"2027-01-01"
 ],
 "es/tema/xboxgamepass.html": [
 "a8347040140c",
@@ -1976,16 +1988,16 @@
 "2026-12-18"
 ],
 "es/tema/xboxseriesxs.html": [
-"310228c07f4b",
-"2026-12-31"
+"9e6c68af2070",
+"2027-01-01"
 ],
 "es/tema/xboxwire.html": [
 "92ddc456b058",
 "2026-12-21"
 ],
 "etiket/aion2.html": [
-"5679c435e95d",
-"2026-12-31"
+"a48d6fba9f12",
+"2027-01-01"
 ],
 "etiket/americantrucksimulator.html": [
 "b1d9a0a4bc72",
@@ -2016,8 +2028,8 @@
 "2026-12-20"
 ],
 "etiket/capcom.html": [
-"4fc8583d3e7c",
-"2026-12-31"
+"652600b7d657",
+"2027-01-01"
 ],
 "etiket/cdprojektred.html": [
 "eb51bdbb99e0",
@@ -2056,8 +2068,8 @@
 "2026-12-31"
 ],
 "etiket/epicgamesstore.html": [
-"3523c987f2d6",
-"2026-12-31"
+"2ae7c3ddd763",
+"2027-01-01"
 ],
 "etiket/escapefromtarkov.html": [
 "dff8bccb7c84",
@@ -2080,8 +2092,8 @@
 "2026-12-18"
 ],
 "etiket/freegame.html": [
-"00de94197a14",
-"2026-12-31"
+"5ada6a08f39c",
+"2027-01-01"
 ],
 "etiket/freegames.html": [
 "c4610b3ee466",
@@ -2092,8 +2104,8 @@
 "2026-12-30"
 ],
 "etiket/giveaway.html": [
-"4409f62e0720",
-"2026-12-31"
+"34202d279edc",
+"2027-01-01"
 ],
 "etiket/grindinggeargames.html": [
 "3f2ec35b1020",
@@ -2116,8 +2128,8 @@
 "2026-12-20"
 ],
 "etiket/marvelrivals.html": [
-"60baff407e6a",
-"2026-12-31"
+"e02372ffd598",
+"2027-01-01"
 ],
 "etiket/minecraft.html": [
 "1202b474c25b",
@@ -2148,20 +2160,20 @@
 "2026-12-04"
 ],
 "etiket/oncehuman.html": [
-"cf7a4fd8cec0",
-"2026-12-31"
+"2f81b99e197e",
+"2027-01-01"
 ],
 "etiket/palworld.html": [
-"611b37d49442",
-"2026-12-29"
+"1ec88530b5d5",
+"2027-01-01"
 ],
 "etiket/pathofexile2.html": [
 "05a4554c5d90",
 "2026-12-28"
 ],
 "etiket/pc.html": [
-"e9bf27de15ce",
-"2026-12-31"
+"306f9e21b780",
+"2027-01-01"
 ],
 "etiket/pcstoretogether.html": [
 "5ab706fa9938",
@@ -2180,40 +2192,44 @@
 "2026-12-31"
 ],
 "etiket/ps5.html": [
-"85fed6e3b66a",
-"2026-12-31"
+"f69215f4440c",
+"2027-01-01"
+],
+"etiket/queensdomain.html": [
+"531a1c7c0cf6",
+"2027-01-01"
 ],
 "etiket/riotgames.html": [
 "b0943170e90a",
 "2026-11-22"
 ],
 "etiket/rmt.html": [
-"3635a0a792cc",
-"2026-12-31"
+"2492a971e0ee",
+"2027-01-01"
 ],
 "etiket/rockstar.html": [
-"7c0cc62698f0",
-"2026-12-30"
+"1ea9ead39d7e",
+"2027-01-01"
 ],
 "etiket/rockstargames.html": [
 "3eeaad004e22",
 "2026-12-31"
 ],
 "etiket/rpg.html": [
-"62f796e94108",
-"2026-12-30"
+"0aa5f073c414",
+"2027-01-01"
 ],
 "etiket/slaythespire2.html": [
 "a2b6f2a51158",
 "2026-12-27"
 ],
 "etiket/squareenix.html": [
-"798e96da5769",
-"2026-12-31"
+"fe095a17ce2f",
+"2027-01-01"
 ],
 "etiket/steam.html": [
-"6132df763c66",
-"2026-12-31"
+"977a8e8a2387",
+"2027-01-01"
 ],
 "etiket/steamawards.html": [
 "742543ed34d1",
@@ -2224,8 +2240,8 @@
 "2026-12-31"
 ],
 "etiket/switch2.html": [
-"92348de28fb7",
-"2026-12-31"
+"65d98855a2ba",
+"2027-01-01"
 ],
 "etiket/tau.html": [
 "62925c6db80d",
@@ -2244,20 +2260,20 @@
 "2026-12-26"
 ],
 "etiket/tur-guncelleme.html": [
-"6702e233fc00",
-"2026-12-31"
+"8e2e08f90d8c",
+"2027-01-01"
 ],
 "etiket/tur-haber.html": [
-"ebaadd2346a1",
-"2026-12-31"
+"dd489170339c",
+"2027-01-01"
 ],
 "etiket/tur-indirim.html": [
 "37777291e283",
 "2026-12-31"
 ],
 "etiket/tur-ucretsiz.html": [
-"78b5b0f38356",
-"2026-12-31"
+"9b74fbf5df2d",
+"2027-01-01"
 ],
 "etiket/twitchdrops.html": [
 "7e06f7e6eb7f",
@@ -2268,12 +2284,12 @@
 "2026-12-04"
 ],
 "etiket/update.html": [
-"14fb7cce406f",
-"2026-12-29"
+"c50029fadcb2",
+"2027-01-01"
 ],
 "etiket/valve.html": [
-"f3b93448a315",
-"2026-12-31"
+"1df1bb04b8ad",
+"2027-01-01"
 ],
 "etiket/warframe.html": [
 "0f8f3b5d8912",
@@ -2292,8 +2308,8 @@
 "2026-11-22"
 ],
 "etiket/xbox.html": [
-"e47de826b728",
-"2026-12-29"
+"2fa96e1c9b7f",
+"2027-01-01"
 ],
 "etiket/xboxgamepass.html": [
 "74597711f5f7",
@@ -2308,8 +2324,8 @@
 "2026-12-18"
 ],
 "etiket/xboxseriesxs.html": [
-"addce03bc0a8",
-"2026-12-31"
+"f2402103f114",
+"2027-01-01"
 ],
 "etiket/xboxwire.html": [
 "9cfad625c35a",
@@ -2320,12 +2336,12 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"f7dc96027273",
-"2026-12-31"
+"5148f28bd15d",
+"2027-01-01"
 ],
 "fr/calendrier-sorties.html": [
-"11583071c3e4",
-"2026-12-31"
+"777985beea53",
+"2027-01-01"
 ],
 "fr/gta-6.html": [
 "8789278dfd2d",
@@ -2408,8 +2424,8 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"d506b4f4db6a",
-"2026-12-31"
+"4665bd6fc34a",
+"2027-01-01"
 ],
 "fr/jeu/apex-legends.html": [
 "0cff3a8c6f44",
@@ -2612,8 +2628,8 @@
 "2026-11-20"
 ],
 "fr/jeux-gratuits.html": [
-"ee1301cf5111",
-"2026-12-31"
+"e69fcf0302bf",
+"2027-01-01"
 ],
 "fr/languages.html": [
 "8947bedb5387",
@@ -2628,8 +2644,8 @@
 "2026-11-15"
 ],
 "fr/promos.html": [
-"6e74b3321bbc",
-"2026-12-31"
+"ee24d2d111db",
+"2027-01-01"
 ],
 "fr/rumeurs.html": [
 "0e87dfe88620",
@@ -2640,8 +2656,8 @@
 "2026-11-09"
 ],
 "fr/sujet/aion2.html": [
-"95b4303bae1c",
-"2026-12-31"
+"3b294b65e417",
+"2027-01-01"
 ],
 "fr/sujet/americantrucksimulator.html": [
 "f1acddf3fa28",
@@ -2672,8 +2688,8 @@
 "2026-12-20"
 ],
 "fr/sujet/capcom.html": [
-"001b43038434",
-"2026-12-31"
+"c51e06db86dc",
+"2027-01-01"
 ],
 "fr/sujet/cdprojektred.html": [
 "50a9ba70d835",
@@ -2712,8 +2728,8 @@
 "2026-12-31"
 ],
 "fr/sujet/epicgamesstore.html": [
-"cf2ab6657833",
-"2026-12-31"
+"3057ffeff893",
+"2027-01-01"
 ],
 "fr/sujet/escapefromtarkov.html": [
 "2ce7d317e3a2",
@@ -2736,8 +2752,8 @@
 "2026-12-18"
 ],
 "fr/sujet/freegame.html": [
-"98d4018896b6",
-"2026-12-31"
+"be6f060e1224",
+"2027-01-01"
 ],
 "fr/sujet/freegames.html": [
 "f98051416607",
@@ -2748,8 +2764,8 @@
 "2026-12-30"
 ],
 "fr/sujet/giveaway.html": [
-"13dedf6eda41",
-"2026-12-31"
+"41d4eff51d3d",
+"2027-01-01"
 ],
 "fr/sujet/grindinggeargames.html": [
 "5e221f08c83b",
@@ -2772,8 +2788,8 @@
 "2026-12-20"
 ],
 "fr/sujet/marvelrivals.html": [
-"cae2dd4b3e01",
-"2026-12-31"
+"202dfcb75db2",
+"2027-01-01"
 ],
 "fr/sujet/minecraft.html": [
 "391864be0f36",
@@ -2804,20 +2820,20 @@
 "2026-12-04"
 ],
 "fr/sujet/oncehuman.html": [
-"69ee4c9669d9",
-"2026-12-31"
+"cf2456625adb",
+"2027-01-01"
 ],
 "fr/sujet/palworld.html": [
-"424cc9e385a6",
-"2026-12-29"
+"3de82b8e6462",
+"2027-01-01"
 ],
 "fr/sujet/pathofexile2.html": [
 "da7a3e49dccc",
 "2026-12-28"
 ],
 "fr/sujet/pc.html": [
-"cc6b681a0050",
-"2026-12-31"
+"bcb4287c0a43",
+"2027-01-01"
 ],
 "fr/sujet/pcstoretogether.html": [
 "d3fa2ec5d33a",
@@ -2836,40 +2852,44 @@
 "2026-12-31"
 ],
 "fr/sujet/ps5.html": [
-"ac8f438226bb",
-"2026-12-31"
+"8ba8e3258d19",
+"2027-01-01"
+],
+"fr/sujet/queensdomain.html": [
+"47013cad74dc",
+"2027-01-01"
 ],
 "fr/sujet/riotgames.html": [
 "c85b57f24851",
 "2026-11-22"
 ],
 "fr/sujet/rmt.html": [
-"87b2205ca5ff",
-"2026-12-31"
+"4b10ece5518e",
+"2027-01-01"
 ],
 "fr/sujet/rockstar.html": [
-"d0f081886fd4",
-"2026-12-30"
+"a22f16f23f74",
+"2027-01-01"
 ],
 "fr/sujet/rockstargames.html": [
 "f1ccbaadad64",
 "2026-12-31"
 ],
 "fr/sujet/rpg.html": [
-"eab6743e6c41",
-"2026-12-30"
+"ae48d2898efc",
+"2027-01-01"
 ],
 "fr/sujet/slaythespire2.html": [
 "a4ba4f79e55b",
 "2026-12-27"
 ],
 "fr/sujet/squareenix.html": [
-"fb61ede5412e",
-"2026-12-31"
+"5fbe98548479",
+"2027-01-01"
 ],
 "fr/sujet/steam.html": [
-"dbab4a0814c9",
-"2026-12-31"
+"eadeb4e7b96a",
+"2027-01-01"
 ],
 "fr/sujet/steamawards.html": [
 "9f9f3db85005",
@@ -2880,8 +2900,8 @@
 "2026-12-31"
 ],
 "fr/sujet/switch2.html": [
-"1fefdf24a62b",
-"2026-12-31"
+"a09e845cef59",
+"2027-01-01"
 ],
 "fr/sujet/tau.html": [
 "2b7387afaf1a",
@@ -2900,20 +2920,20 @@
 "2026-12-26"
 ],
 "fr/sujet/tur-guncelleme.html": [
-"0afd7250d378",
-"2026-12-31"
+"fa1f9f1aeb27",
+"2027-01-01"
 ],
 "fr/sujet/tur-haber.html": [
-"503f09a98b6f",
-"2026-12-31"
+"459d5b899fd0",
+"2027-01-01"
 ],
 "fr/sujet/tur-indirim.html": [
 "df2ac315921b",
 "2026-12-31"
 ],
 "fr/sujet/tur-ucretsiz.html": [
-"cd28bfc9949c",
-"2026-12-31"
+"0f65a40dfea2",
+"2027-01-01"
 ],
 "fr/sujet/twitchdrops.html": [
 "ba99fdf63a34",
@@ -2924,12 +2944,12 @@
 "2026-12-04"
 ],
 "fr/sujet/update.html": [
-"71779bc0b2b7",
-"2026-12-29"
+"660f85a1fd86",
+"2027-01-01"
 ],
 "fr/sujet/valve.html": [
-"47ea907fff29",
-"2026-12-31"
+"053cb7439bf2",
+"2027-01-01"
 ],
 "fr/sujet/warframe.html": [
 "e84831af7d0d",
@@ -2948,8 +2968,8 @@
 "2026-11-22"
 ],
 "fr/sujet/xbox.html": [
-"083d251a6f81",
-"2026-12-29"
+"c4925c498c7d",
+"2027-01-01"
 ],
 "fr/sujet/xboxgamepass.html": [
 "47cf26c3d4a8",
@@ -2964,8 +2984,8 @@
 "2026-12-18"
 ],
 "fr/sujet/xboxseriesxs.html": [
-"5873fbf657a6",
-"2026-12-31"
+"af90cc3f8ef6",
+"2027-01-01"
 ],
 "fr/sujet/xboxwire.html": [
 "4a7c86e4c150",
@@ -3008,28 +3028,28 @@
 "2026-11-15"
 ],
 "index.html": [
-"e41f15b0cee6",
-"2026-12-31"
+"4b73b5b9b6e6",
+"2027-01-01"
 ],
 "indirimler.html": [
-"20f2f7a29b0a",
-"2026-12-31"
+"cd15220701e7",
+"2027-01-01"
 ],
 "kaynaklar.html": [
 "cc0ce3566f46",
 "2026-11-09"
 ],
 "nl/aanbiedingen.html": [
-"d827d2bb79bb",
-"2026-12-31"
+"30f5815e4bfe",
+"2027-01-01"
 ],
 "nl/bronnen.html": [
 "d17f8f52cd82",
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"3d18fd15acc6",
-"2026-12-31"
+"28f99bf77277",
+"2027-01-01"
 ],
 "nl/games/apex-legends.html": [
 "de6df77e7c7a",
@@ -3308,24 +3328,24 @@
 "2026-11-22"
 ],
 "nl/gratis-games.html": [
-"4a22da8ac273",
-"2026-12-31"
+"ae35ac9aa6de",
+"2027-01-01"
 ],
 "nl/gta-6.html": [
 "4b9ad521566c",
 "2026-11-19"
 ],
 "nl/index.html": [
-"aa80108e7f6b",
-"2026-12-31"
+"c90736e20da7",
+"2027-01-01"
 ],
 "nl/nieuws.html": [
 "6172026c5fc0",
 "2026-11-17"
 ],
 "nl/onderwerp/aion2.html": [
-"277794ea0bdc",
-"2026-12-31"
+"15184646bef2",
+"2027-01-01"
 ],
 "nl/onderwerp/americantrucksimulator.html": [
 "a0a1d70aa869",
@@ -3356,8 +3376,8 @@
 "2026-12-20"
 ],
 "nl/onderwerp/capcom.html": [
-"62a939f30e6f",
-"2026-12-31"
+"37121b082d24",
+"2027-01-01"
 ],
 "nl/onderwerp/cdprojektred.html": [
 "f0d781945a52",
@@ -3396,8 +3416,8 @@
 "2026-12-31"
 ],
 "nl/onderwerp/epicgamesstore.html": [
-"3f8a73208af1",
-"2026-12-31"
+"bfcbd9f98527",
+"2027-01-01"
 ],
 "nl/onderwerp/escapefromtarkov.html": [
 "3b2722515300",
@@ -3420,8 +3440,8 @@
 "2026-12-18"
 ],
 "nl/onderwerp/freegame.html": [
-"2b22727e4269",
-"2026-12-31"
+"ae70d0a472c5",
+"2027-01-01"
 ],
 "nl/onderwerp/freegames.html": [
 "601286fece66",
@@ -3432,8 +3452,8 @@
 "2026-12-30"
 ],
 "nl/onderwerp/giveaway.html": [
-"9ef62a00a23b",
-"2026-12-31"
+"9ba1099b471f",
+"2027-01-01"
 ],
 "nl/onderwerp/grindinggeargames.html": [
 "1fca8f5fbe5a",
@@ -3456,8 +3476,8 @@
 "2026-12-20"
 ],
 "nl/onderwerp/marvelrivals.html": [
-"99015f3735df",
-"2026-12-31"
+"d3b62121c803",
+"2027-01-01"
 ],
 "nl/onderwerp/minecraft.html": [
 "f06c697f4bef",
@@ -3488,20 +3508,20 @@
 "2026-12-04"
 ],
 "nl/onderwerp/oncehuman.html": [
-"cdf2f4b059b7",
-"2026-12-31"
+"565404cbe5ae",
+"2027-01-01"
 ],
 "nl/onderwerp/palworld.html": [
-"bbcae9e7df43",
-"2026-12-29"
+"8e26e217b1a5",
+"2027-01-01"
 ],
 "nl/onderwerp/pathofexile2.html": [
 "f45119616908",
 "2026-12-28"
 ],
 "nl/onderwerp/pc.html": [
-"f0c5a4bedfe9",
-"2026-12-31"
+"0013cb8ad416",
+"2027-01-01"
 ],
 "nl/onderwerp/pcstoretogether.html": [
 "2449ee71f76e",
@@ -3520,40 +3540,44 @@
 "2026-12-31"
 ],
 "nl/onderwerp/ps5.html": [
-"f59d4bd27ffa",
-"2026-12-31"
+"fbe1fb043c98",
+"2027-01-01"
+],
+"nl/onderwerp/queensdomain.html": [
+"ba03d3a371b4",
+"2027-01-01"
 ],
 "nl/onderwerp/riotgames.html": [
 "5607d968385a",
 "2026-11-22"
 ],
 "nl/onderwerp/rmt.html": [
-"19959d3d712e",
-"2026-12-31"
+"375f712b88ee",
+"2027-01-01"
 ],
 "nl/onderwerp/rockstar.html": [
-"01042d9725a8",
-"2026-12-30"
+"11f840f9587c",
+"2027-01-01"
 ],
 "nl/onderwerp/rockstargames.html": [
 "7ecac509b502",
 "2026-12-31"
 ],
 "nl/onderwerp/rpg.html": [
-"de539fc1df57",
-"2026-12-30"
+"7387e5381eb7",
+"2027-01-01"
 ],
 "nl/onderwerp/slaythespire2.html": [
 "78f3ae845201",
 "2026-12-27"
 ],
 "nl/onderwerp/squareenix.html": [
-"bed1939b10fa",
-"2026-12-31"
+"2cf81cc68d34",
+"2027-01-01"
 ],
 "nl/onderwerp/steam.html": [
-"873102a9c91d",
-"2026-12-31"
+"27eb337efba1",
+"2027-01-01"
 ],
 "nl/onderwerp/steamawards.html": [
 "ede1b038136f",
@@ -3564,8 +3588,8 @@
 "2026-12-31"
 ],
 "nl/onderwerp/switch2.html": [
-"36067dd21c4b",
-"2026-12-31"
+"ad2c36c88305",
+"2027-01-01"
 ],
 "nl/onderwerp/tau.html": [
 "d035881de810",
@@ -3584,20 +3608,20 @@
 "2026-12-26"
 ],
 "nl/onderwerp/tur-guncelleme.html": [
-"bb6853b8a717",
-"2026-12-31"
+"5b3be59f2206",
+"2027-01-01"
 ],
 "nl/onderwerp/tur-haber.html": [
-"af7b09822d99",
-"2026-12-31"
+"c5aab9e8e9eb",
+"2027-01-01"
 ],
 "nl/onderwerp/tur-indirim.html": [
 "301b019ef1cc",
 "2026-12-31"
 ],
 "nl/onderwerp/tur-ucretsiz.html": [
-"6ce12729a4be",
-"2026-12-31"
+"e939ff1e3881",
+"2027-01-01"
 ],
 "nl/onderwerp/twitchdrops.html": [
 "a92b1ad9d9b3",
@@ -3608,12 +3632,12 @@
 "2026-12-04"
 ],
 "nl/onderwerp/update.html": [
-"7e635f2958b7",
-"2026-12-29"
+"a88a07e48ec9",
+"2027-01-01"
 ],
 "nl/onderwerp/valve.html": [
-"a5e45d2f586c",
-"2026-12-31"
+"dcf1fbe5c7b0",
+"2027-01-01"
 ],
 "nl/onderwerp/warframe.html": [
 "2587bdd730ab",
@@ -3632,8 +3656,8 @@
 "2026-11-22"
 ],
 "nl/onderwerp/xbox.html": [
-"47e36503098d",
-"2026-12-29"
+"08578fc88652",
+"2027-01-01"
 ],
 "nl/onderwerp/xboxgamepass.html": [
 "5ee26672cf9f",
@@ -3648,8 +3672,8 @@
 "2026-12-18"
 ],
 "nl/onderwerp/xboxseriesxs.html": [
-"7d49107da861",
-"2026-12-31"
+"3097e981dcbd",
+"2027-01-01"
 ],
 "nl/onderwerp/xboxwire.html": [
 "f34b1e131f77",
@@ -3664,8 +3688,8 @@
 "2026-11-16"
 ],
 "nl/releasekalender.html": [
-"40f1fee1221d",
-"2026-12-31"
+"33b589cb0ab4",
+"2027-01-01"
 ],
 "nl/talen.html": [
 "0fda2155224a",
@@ -3676,8 +3700,8 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"5018012a9ac4",
-"2026-12-31"
+"edd92813cf4b",
+"2027-01-01"
 ],
 "oyun/apex-legends.html": [
 "275d0d29898b",
@@ -3968,16 +3992,16 @@
 "2026-11-09"
 ],
 "ucretsiz-oyunlar.html": [
-"76cabead53c9",
-"2026-12-31"
+"c62b4614b0ce",
+"2027-01-01"
 ],
 "zh/chuanyan.html": [
 "fb1cc03824b7",
 "2026-11-22"
 ],
 "zh/fashou-rili.html": [
-"fa69d7c325d5",
-"2026-12-31"
+"8e313a9119b5",
+"2027-01-01"
 ],
 "zh/fashou-zhinan.html": [
 "9acd3850b616",
@@ -4064,8 +4088,8 @@
 "2026-11-16"
 ],
 "zh/huati/aion2.html": [
-"23a291f5c5de",
-"2026-12-31"
+"387446614a3c",
+"2027-01-01"
 ],
 "zh/huati/americantrucksimulator.html": [
 "c809f96528b7",
@@ -4096,8 +4120,8 @@
 "2026-12-20"
 ],
 "zh/huati/capcom.html": [
-"445cf610777b",
-"2026-12-31"
+"9ffc04e6c8a4",
+"2027-01-01"
 ],
 "zh/huati/cdprojektred.html": [
 "775059e77968",
@@ -4136,8 +4160,8 @@
 "2026-12-31"
 ],
 "zh/huati/epicgamesstore.html": [
-"a920b739efdf",
-"2026-12-31"
+"7e566cb4c43c",
+"2027-01-01"
 ],
 "zh/huati/escapefromtarkov.html": [
 "c97ebc136a4e",
@@ -4160,8 +4184,8 @@
 "2026-12-18"
 ],
 "zh/huati/freegame.html": [
-"ee57eb212d89",
-"2026-12-31"
+"a3336981a15d",
+"2027-01-01"
 ],
 "zh/huati/freegames.html": [
 "51cb92ff5c8e",
@@ -4172,8 +4196,8 @@
 "2026-12-30"
 ],
 "zh/huati/giveaway.html": [
-"0b962cc4250c",
-"2026-12-31"
+"a6e9768f2429",
+"2027-01-01"
 ],
 "zh/huati/grindinggeargames.html": [
 "c93a67fdee29",
@@ -4196,8 +4220,8 @@
 "2026-12-20"
 ],
 "zh/huati/marvelrivals.html": [
-"0680c8c460b2",
-"2026-12-31"
+"224a366c57a2",
+"2027-01-01"
 ],
 "zh/huati/minecraft.html": [
 "454ad589762a",
@@ -4228,20 +4252,20 @@
 "2026-12-04"
 ],
 "zh/huati/oncehuman.html": [
-"d78705fed3d7",
-"2026-12-31"
+"2879b23cc92b",
+"2027-01-01"
 ],
 "zh/huati/palworld.html": [
-"ad1e3c339211",
-"2026-12-29"
+"fab48bbdccd1",
+"2027-01-01"
 ],
 "zh/huati/pathofexile2.html": [
 "23eec2a00d71",
 "2026-12-28"
 ],
 "zh/huati/pc.html": [
-"eca20eaa2158",
-"2026-12-31"
+"7bcc5b9432e2",
+"2027-01-01"
 ],
 "zh/huati/pcstoretogether.html": [
 "104acad386fa",
@@ -4260,40 +4284,44 @@
 "2026-12-31"
 ],
 "zh/huati/ps5.html": [
-"ba332451b1cd",
-"2026-12-31"
+"d7dd31f3fc43",
+"2027-01-01"
+],
+"zh/huati/queensdomain.html": [
+"981f28be20ac",
+"2027-01-01"
 ],
 "zh/huati/riotgames.html": [
 "20595fdefca7",
 "2026-11-22"
 ],
 "zh/huati/rmt.html": [
-"57cfdb5d64f3",
-"2026-12-31"
+"4d977af4d8dd",
+"2027-01-01"
 ],
 "zh/huati/rockstar.html": [
-"91eb16176428",
-"2026-12-30"
+"b4f2760aa592",
+"2027-01-01"
 ],
 "zh/huati/rockstargames.html": [
 "0c626e8b8d4c",
 "2026-12-31"
 ],
 "zh/huati/rpg.html": [
-"9c94e4fa60fb",
-"2026-12-30"
+"d58d80241387",
+"2027-01-01"
 ],
 "zh/huati/slaythespire2.html": [
 "5fe834135b6f",
 "2026-12-27"
 ],
 "zh/huati/squareenix.html": [
-"0f088e86bbb0",
-"2026-12-31"
+"6cdb166a5770",
+"2027-01-01"
 ],
 "zh/huati/steam.html": [
-"2cb0699d0fd2",
-"2026-12-31"
+"406bdb407b39",
+"2027-01-01"
 ],
 "zh/huati/steamawards.html": [
 "2afdebfd5c27",
@@ -4304,8 +4332,8 @@
 "2026-12-31"
 ],
 "zh/huati/switch2.html": [
-"acc0816776c6",
-"2026-12-31"
+"597caa340e3c",
+"2027-01-01"
 ],
 "zh/huati/tau.html": [
 "839d292dfd56",
@@ -4324,20 +4352,20 @@
 "2026-12-26"
 ],
 "zh/huati/tur-guncelleme.html": [
-"deb6d34c183d",
-"2026-12-31"
+"ea7c33b4bd46",
+"2027-01-01"
 ],
 "zh/huati/tur-haber.html": [
-"bcb9fb378000",
-"2026-12-31"
+"9d2a77d3b55d",
+"2027-01-01"
 ],
 "zh/huati/tur-indirim.html": [
 "6f9ae3d6d470",
 "2026-12-31"
 ],
 "zh/huati/tur-ucretsiz.html": [
-"34e7188c9b1d",
-"2026-12-31"
+"a5f81f8bfa84",
+"2027-01-01"
 ],
 "zh/huati/twitchdrops.html": [
 "400ccd12a0cc",
@@ -4348,12 +4376,12 @@
 "2026-12-04"
 ],
 "zh/huati/update.html": [
-"1887d247a193",
-"2026-12-29"
+"e69218103520",
+"2027-01-01"
 ],
 "zh/huati/valve.html": [
-"c36c197ff16c",
-"2026-12-31"
+"52008ed4e577",
+"2027-01-01"
 ],
 "zh/huati/warframe.html": [
 "7e1b7e1deea1",
@@ -4372,8 +4400,8 @@
 "2026-11-22"
 ],
 "zh/huati/xbox.html": [
-"be9a6760d1b0",
-"2026-12-29"
+"c6f23b87a8e3",
+"2027-01-01"
 ],
 "zh/huati/xboxgamepass.html": [
 "f74bb41b127a",
@@ -4388,24 +4416,24 @@
 "2026-12-18"
 ],
 "zh/huati/xboxseriesxs.html": [
-"2a7393795b44",
-"2026-12-31"
+"870733019cde",
+"2027-01-01"
 ],
 "zh/huati/xboxwire.html": [
 "74e91bcdbd24",
 "2026-12-21"
 ],
 "zh/index.html": [
-"0e84f5e13a12",
-"2026-12-31"
+"35bbc573d8d0",
+"2027-01-01"
 ],
 "zh/laiyuan.html": [
 "58e029aba784",
 "2026-11-16"
 ],
 "zh/mianfei-youxi.html": [
-"f8e0eab68bdb",
-"2026-12-31"
+"79f66e4c5d6f",
+"2027-01-01"
 ],
 "zh/xinwen.html": [
 "f006025febfc",
@@ -4416,12 +4444,12 @@
 "2026-11-16"
 ],
 "zh/youhui.html": [
-"7829748c5b7b",
-"2026-12-31"
+"d53c0310450f",
+"2027-01-01"
 ],
 "zh/youxi-xinwen.html": [
-"2d8bd396add0",
-"2026-12-31"
+"66fe4ef3e7dc",
+"2027-01-01"
 ],
 "zh/youxi/apex-legends.html": [
 "a83fb1e11b3b",

@@ -1,0 +1,94 @@
+{
+ "id": "queens-domain-devam-oyunu-yok-baglantili-evren-2026-12-31",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "No habría secuela directa en camino. Según PC Gamer, los creadores de Queen's Domain prefieren construir un universo conectado.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Queen's Domain Sin Secuela",
+    "vurgu": [
+     "Sin Secuela"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "QUEEN'S DOMAIN",
+    "alt": "RUMOR DE UNIVERSO CONECTADO"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Eric Berger, de Freshly Baked Games, habría explicado que él y Bradley Boothe acordaron evitar secuelas tradicionales y unir todos sus juegos en un mismo mundo.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "PC Gamer",
+    "alinti": "Eric Berger y Bradley Boothe buscan situar todos sus proyectos en un mismo universo conectado."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "REPORTE PC GAMER",
+    "alt": "SIN CONFIRMACIÓN OFICIAL"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Un futuro juego podría inspirarse en la acción de Resident Evil 4 y 5. A Berger también le gustaría ver más RPG donde los jugadores acumulan estadísticas para volverse muy poderosos.",
+   "veri": {
+    "baslik": "DETALLES CLAVE",
+    "maddeler": [
+     {
+      "metin": "Acción inspirada en Resident Evil 4 y 5",
+      "tetik": "Resident Evil"
+     },
+     {
+      "metin": "Nuevas historias en el mismo universo",
+      "tetik": "futuro"
+     },
+     {
+      "metin": "Progresión RPG con estadísticas altas",
+      "tetik": "estadísticas"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "NUEVO RUMBO",
+    "alt": "ACCIÓN Y PROGRESIÓN RPG"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Prefieres una secuela directa o un género distinto?",
+   "veri": {
+    "cagri": "¿SECUELA O NUEVO GÉNERO?",
+    "alt": "Todos los detalles en Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "LEER MÁS EN NUESTRA WEB"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

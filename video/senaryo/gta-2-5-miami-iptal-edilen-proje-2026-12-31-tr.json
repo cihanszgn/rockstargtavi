@@ -1,0 +1,92 @@
+{
+ "id": "gta-2-5-miami-iptal-edilen-proje-2026-12-31",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Vice City öncesi bir Miami oyunu iptal edilmiş. 3DJuegos'a göre eski Rockstar geliştiricisi bunu yeni anlattı.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "İptal Edilen GTA 2.5 Miami İddiası",
+    "vurgu": [
+     "GTA 2.5",
+     "Miami"
+    ]
+   },
+   "alt_kart": {
+    "simge": "haber",
+    "baslik": "İDDİA: GTA 2.5",
+    "alt": "Resmî doğrulama yok"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Obbe Vermeij, Digital Foundry sohbetinde Dundee ekibinin GTA 3 öncesi izometrik GTA 2.5 yaptığını söyledi.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Orijinal GTA 2 ekibi, Dundee ofisi kapanana kadar Miami'de geçen izometrik GTA 2.5 üzerinde çalıştı."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "3DJUEGOS",
+    "alt": "Obbe Vermeij açıklaması"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "İddiaya göre proje Dundee ofisinin kapanmasıyla rafa kalktı, uydu stüdyo ekibi ise Rockstar North oldu.",
+   "veri": {
+    "baslik": "İddianın Ayrıntıları",
+    "maddeler": [
+     {
+      "metin": "İzometrik kamera ve Miami ortamı"
+     },
+     {
+      "metin": "GTA 3 ve Manhunt dönemine denk geldi"
+     },
+     {
+      "metin": "Dundee ofisi kapanınca iptal edildi"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ARŞİV NOTLARI",
+    "alt": "Take-Two 1999 dönemi"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. İzometrik bir Miami GTA oyunu oynamak ister miydin?",
+   "veri": {
+    "cagri": "İzometrik bir Miami GTA ister miydin?",
+    "alt": "Yorumlarda görüşünü yaz"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Tüm ayrıntılar sitede"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

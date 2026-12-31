@@ -1,0 +1,91 @@
+{
+ "id": "payday-3-epic-games-store-ucretsiz-2026-12-31",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "%100 indirimle bedava oyun fırsatı başladı. PAYDAY 3, Epic Games Store'da ücretsiz oldu.",
+   "veri": {
+    "ust_etiket": "ÜCRETSİZ OYUN",
+    "baslik": "PAYDAY 3 ÜCRETSİZ OLDU",
+    "vurgu": [
+     "ÜCRETSİZ"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "EPIC GAMES STORE",
+    "alt": "%100 İNDİRİM AKTİF"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Kampanya 31 Aralık 2026 saat 16:00 UTC'de başladı ve Türkiye bölgesinde aktif durumda. Oyunu mağaza sayfasından ücretsiz alabilirsiniz.",
+   "veri": {
+    "baslik": "KAMPANYA AYRINTILARI",
+    "maddeler": [
+     {
+      "metin": "%100 indirimle ücretsiz"
+     },
+     {
+      "metin": "Türkiye bölgesi (TR) aktif"
+     },
+     {
+      "metin": "Epic Games Store mağaza sayfası"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "KAMPANYA BİLGİSİ",
+    "alt": "TR BÖLGESİNDE GEÇERLİ"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Fırsat 7 Ocak 2027 saat 16:00 UTC'ye kadar sürüyor. Süre dolmadan kütüphanenize eklemeyi unutmayın.",
+   "veri": {
+    "etiket": "SON TARİH",
+    "tarih": "7 Ocak 2027",
+    "not": "16:00 UTC'ye kadar"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "KAMPANYA BİTİŞİ",
+    "alt": "7 OCAK 2027 16:00 UTC"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. PAYDAY 3'ü kütüphanene ekleyecek misin?",
+   "veri": {
+    "cagri": "ÜCRETSİZ ALMAYI UNUTMA",
+    "alt": "Detaylar Control A Game'de"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "OYUN HABERLERİ"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

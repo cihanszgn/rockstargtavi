@@ -1,0 +1,92 @@
+{
+ "id": "gta-2-5-miami-iptal-edilen-proje-2026-12-31",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Un GTA à Miami a été annulé avant Vice City. Selon 3DJuegos, un ancien de Rockstar vient de le révéler.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Le Projet Annulé GTA 2.5 à Miami",
+    "vurgu": [
+     "GTA 2.5",
+     "Miami"
+    ]
+   },
+   "alt_kart": {
+    "simge": "haber",
+    "baslik": "RUMEUR : GTA 2.5",
+    "alt": "Sans confirmation officielle"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Dans un échange avec Digital Foundry sur YouTube, Obbe Vermeij évoque un GTA 2.5 isométrique lancé avant GTA 3.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "L'équipe d'origine de GTA 2 travaillait sur un GTA 2.5 isométrique à Miami avant la fermeture de Dundee."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "3DJUEGOS",
+    "alt": "Propos d'Obbe Vermeij"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Il précise ne jamais l'avoir vu : le jeu fut annulé à la fermeture de Dundee, et Édimbourg devint Rockstar North.",
+   "veri": {
+    "baslik": "Points Clés du Récit",
+    "maddeler": [
+     {
+      "metin": "Caméra isométrique située à Miami"
+     },
+     {
+      "metin": "Période de GTA 3 et Manhunt"
+     },
+     {
+      "metin": "Annulé après la fermeture à Dundee"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "REPÈRES ARCHIVES",
+    "alt": "Époque DMA Design 1999"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Aurais-tu aimé jouer à un GTA isométrique à Miami ?",
+   "veri": {
+    "cagri": "Aurais-tu joué à un GTA isométrique ?",
+    "alt": "Dis-le en commentaire"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Article complet sur le site"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

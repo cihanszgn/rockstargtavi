@@ -1,0 +1,91 @@
+{
+ "id": "payday-3-epic-games-store-ucretsiz-2026-12-31",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Claim a free game with a 100% discount right now. PAYDAY 3 is officially free on the Epic Games Store.",
+   "veri": {
+    "ust_etiket": "FREE GAME",
+    "baslik": "PAYDAY 3 IS FREE NOW",
+    "vurgu": [
+     "FREE"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "EPIC GAMES STORE",
+    "alt": "100% DISCOUNT ACTIVE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The promotion went live on December 31, 2026 at 16:00 UTC and is active for the TR region. Players can visit the Epic Games Store page to claim it at no cost.",
+   "veri": {
+    "baslik": "PROMOTION DETAILS",
+    "maddeler": [
+     {
+      "metin": "100% discount on PAYDAY 3"
+     },
+     {
+      "metin": "Active in Turkey (TR region)"
+     },
+     {
+      "metin": "Available on Epic Games Store"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "OFFER DETAILS",
+    "alt": "ACTIVE IN TR REGION"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "This limited-time offer runs until January 7, 2027 at 16:00 UTC, so make sure to claim it before the deadline.",
+   "veri": {
+    "etiket": "ENDS ON",
+    "tarih": "January 7, 2027",
+    "not": "Until 16:00 UTC"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "OFFER DEADLINE",
+    "alt": "JANUARY 7, 2027 16:00 UTC"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Will you claim PAYDAY 3 before it ends?",
+   "veri": {
+    "cagri": "CLAIM IT BEFORE IT ENDS",
+    "alt": "Full details on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "GAMING NEWS"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

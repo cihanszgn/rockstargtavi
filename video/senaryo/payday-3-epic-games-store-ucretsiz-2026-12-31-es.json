@@ -1,0 +1,91 @@
+{
+ "id": "payday-3-epic-games-store-ucretsiz-2026-12-31",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Consigue un juego gratis con 100 % de descuento. PAYDAY 3 ya está disponible sin coste en Epic Games Store.",
+   "veri": {
+    "ust_etiket": "JUEGO GRATIS",
+    "baslik": "PAYDAY 3 ES GRATIS",
+    "vurgu": [
+     "GRATIS"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "EPIC GAMES STORE",
+    "alt": "100 % DE DESCUENTO"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "La promoción comenzó el 31 de diciembre de 2026 a las 16:00 UTC y está activa en la región TR. Puedes reclamarlo directamente en la página de Epic Games Store.",
+   "veri": {
+    "baslik": "DETALLES DE LA OFERTA",
+    "maddeler": [
+     {
+      "metin": "100 % de descuento en PAYDAY 3"
+     },
+     {
+      "metin": "Activa en Turquía (región TR)"
+     },
+     {
+      "metin": "Disponible en Epic Games Store"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DATOS CLAVE",
+    "alt": "ACTIVA EN LA REGIÓN TR"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "La oferta termina el 7 de enero de 2027 a las 16:00 UTC, así que no dejes pasar la fecha límite.",
+   "veri": {
+    "etiket": "FECHA LÍMITE",
+    "tarih": "7 de enero de 2027",
+    "not": "Hasta las 16:00 UTC"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "FIN DE PROMOCIÓN",
+    "alt": "7 DE ENERO DE 2027 16:00 UTC"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Vas a reclamar PAYDAY 3 antes de que termine?",
+   "veri": {
+    "cagri": "RECLÁMALO ANTES DEL 7 DE ENERO",
+    "alt": "Más detalles en Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "NOTICIAS DE VIDEOJUEGOS"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "gta-2-5-miami-iptal-edilen-proje-2026-12-31",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "A Miami GTA game was canceled before Vice City. According to 3DJuegos, a former Rockstar developer just revealed it.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Canceled GTA 2.5 in Miami",
+    "vurgu": [
+     "GTA 2.5",
+     "Miami"
+    ]
+   },
+   "alt_kart": {
+    "simge": "haber",
+    "baslik": "RUMOR: GTA 2.5",
+    "alt": "No official confirmation"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Speaking with Digital Foundry on YouTube, Obbe Vermeij claimed the Dundee team started an isometric GTA 2.5 before GTA 3.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "The original GTA 2 team worked on an isometric Miami project called GTA 2.5 before the Dundee studio closed."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "3DJUEGOS",
+    "alt": "Obbe Vermeij interview"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "He said he never saw the game, which was canceled when Dundee shut down and the satellite studio became Rockstar North.",
+   "veri": {
+    "baslik": "Key Claim Details",
+    "maddeler": [
+     {
+      "metin": "Isometric camera set in Miami"
+     },
+     {
+      "metin": "Overlap with GTA 3 and Manhunt"
+     },
+     {
+      "metin": "Canceled after Dundee office closed"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ARCHIVE DETAILS",
+    "alt": "1999 DMA Design era"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Would you have played an isometric Miami GTA?",
+   "veri": {
+    "cagri": "Would you play an isometric Miami GTA?",
+    "alt": "Share your thoughts below"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Full report on our site"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

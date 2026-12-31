@@ -1,0 +1,95 @@
+{
+ "id": "queens-domain-devam-oyunu-yok-baglantili-evren-2026-12-31",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Doğrudan devam oyunu gelmeyebilir. PC Gamer'a göre Queen's Domain ekibi aynı evrende yeni oyunlar planlıyor.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "Queen's Domain'e Devam Oyunu Yok",
+    "vurgu": [
+     "Devam Oyunu",
+     "Yok"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "QUEEN'S DOMAIN",
+    "alt": "BAĞLANTILI EVREN İDDİASI"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Freshly Baked Games geliştiricisi Eric Berger, tüm projelerini tek bir bağlantılı evrende toplamayı seçtiklerini söyledi.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "PC Gamer",
+    "alinti": "Eric Berger ve Bradley Boothe, devam oyunları yerine bağlantılı bir evren kurmayı ilke edindi."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "PC GAMER HABERİ",
+    "alt": "RESMÎ DUYURU HENÜZ YOK"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "İddiaya göre gelecek projelerden biri Resident Evil 4 ve 5'in aksiyon tarzından esinlenebilir. Berger, oyuncuların güçlenebildiği sistemleri öne çıkarıyor.",
+   "veri": {
+    "baslik": "ÖNE ÇIKAN DETAYLAR",
+    "maddeler": [
+     {
+      "metin": "Resident Evil 4 ve 5 aksiyon esintisi",
+      "tetik": "Resident Evil"
+     },
+     {
+      "metin": "Doğrudan devam yerine aynı evren",
+      "tetik": "projelerden"
+     },
+     {
+      "metin": "İstatistikleri yükselten RPG yaklaşımı",
+      "tetik": "güçlenebildiği"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "YENİ YÖN",
+    "alt": "AKSİYON VE GÜÇ ODAKLI"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sence devam oyunu mu yoksa aynı evrende farklı tür mü?",
+   "veri": {
+    "cagri": "DEVAM OYUNU MU, YENİ TÜR MÜ?",
+    "alt": "Tamamı Control A Game'de"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "TÜM DETAYLAR SİTEMİZDE"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

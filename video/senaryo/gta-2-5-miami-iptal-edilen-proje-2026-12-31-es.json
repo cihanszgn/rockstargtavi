@@ -1,0 +1,92 @@
+{
+ "id": "gta-2-5-miami-iptal-edilen-proje-2026-12-31",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Un GTA en Miami se canceló antes de Vice City. Según 3DJuegos, un exdesarrollador de Rockstar lo acaba de contar.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "El Cancelado GTA 2.5 en Miami",
+    "vurgu": [
+     "GTA 2.5",
+     "Miami"
+    ]
+   },
+   "alt_kart": {
+    "simge": "haber",
+    "baslik": "RUMOR: GTA 2.5",
+    "alt": "Sin confirmación oficial"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "En una charla con Digital Foundry en YouTube, Obbe Vermeij dijo que Dundee empezó un GTA 2.5 isométrico antes de GTA 3.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "El equipo original de GTA 2 trabajó en un GTA 2.5 isométrico en Miami hasta el cierre del estudio de Dundee."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "3DJUEGOS",
+    "alt": "Charla de Obbe Vermeij"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Aclaró que nunca lo vio y que se canceló al cerrar Dundee, mientras el equipo de Edimburgo pasó a ser Rockstar North.",
+   "veri": {
+    "baslik": "Detalles del Relato",
+    "maddeler": [
+     {
+      "metin": "Cámara isométrica y ambientación en Miami"
+     },
+     {
+      "metin": "Coincidió con GTA 3 y Manhunt"
+     },
+     {
+      "metin": "Cancelado tras cerrar el estudio de Dundee"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DATOS HISTÓRICOS",
+    "alt": "Etapa DMA Design 1999"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Habrías jugado un GTA isométrico en Miami?",
+   "veri": {
+    "cagri": "¿Jugarías un GTA isométrico en Miami?",
+    "alt": "Cuéntanos en comentarios"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Historia completa en la web"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}
