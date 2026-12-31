@@ -1,5 +1,5 @@
 {
- "guncel": "2026-12-30T12:03:15Z",
+ "guncel": "2026-12-31T12:32:50Z",
  "kaynak": "https://www.cheapshark.com",
  "magazalar": [
   {
@@ -70,20 +70,20 @@
  ],
  "firsatlar": [
   {
-   "dealID": "IOl9l9nYSRxj3GCBBCgYFpdcSSDX8MWqkr7PQyMMBcQ%3D",
-   "gameID": "218721",
-   "title": "The Survivalists",
+   "dealID": "RnwCH87dyfQEmgqtS5qhlBzmvmwMQl6pLBl3fZ4isC8%3D",
+   "gameID": "285486",
+   "title": "Another Crabs Treasure",
    "storeID": "25",
    "salePrice": 0.0,
-   "normalPrice": 24.99,
+   "normalPrice": 29.99,
    "savings": 100.0,
-   "metacriticScore": 69,
-   "steamRatingText": "Mostly Positive",
-   "steamRatingPercent": 75,
-   "steamAppID": "897450",
-   "releaseDate": 1602201600,
+   "metacriticScore": 78,
+   "steamRatingText": "Very Positive",
+   "steamRatingPercent": 94,
+   "steamAppID": "1887840",
+   "releaseDate": 1714003200,
    "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/897450/capsule_231x87.jpg?t=1784119159",
+   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1887840/capsule_231x87.jpg?t=1785949147",
    "enDusuk": 0.0
   },
   {
@@ -524,7 +524,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://sttc.gamersgate.com/images/product/omega-labyrinth-life-deluxe-edition/cover-180-4b5d80.jpg",
    "enDusuk": 10.65
   },
@@ -541,7 +541,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://images.greenmangaming.com/8178012beda34591830be2d4bc1268d2/57f195d5acb8494e8c28b3f273903cf3.jpg",
    "enDusuk": 6.99
   },
@@ -558,7 +558,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://images.greenmangaming.com/1837294240fc448e8afa6ec2c11cd29e/8090bc416fe74039a2c1cd3d0807eeff.jpg",
    "enDusuk": 6.99
   },
@@ -575,7 +575,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://sttc.gamersgate.com/images/product/tennis-world-tour-legends-edition/cover-180-641a7e.jpg",
    "enDusuk": 5.93
   },
@@ -592,7 +592,7 @@
    "steamRatingPercent": 55,
    "steamAppID": "1677350",
    "releaseDate": 1680739200,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1677350/capsule_231x87.jpg?t=1777395708",
    "enDusuk": 6.99
   },
@@ -609,7 +609,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://images.greenmangaming.com/98fb0e76d36341cea0f0ca36ce9c08c6/f08e60d2766549d6b1e89e25444a00e8.jpg",
    "enDusuk": 3.88
   },
@@ -626,7 +626,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-legendary-edition-steam/cover-180-27439c.jpg",
    "enDusuk": 8.49
   },
@@ -643,7 +643,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 1472688000,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://sttc.gamersgate.com/images/product/one-piece-burning-blood-gold-edition/cover-180-1732a9.jpg",
    "enDusuk": 6.27
   },
@@ -660,7 +660,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.8,
    "thumb": "https://sttc.gamersgate.com/images/product/custom-mech-wars-ultimate-edition/cover-180-572cfa.jpg",
    "enDusuk": 11.39
   },
@@ -677,7 +677,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.8,
    "thumb": "https://store.ubisoft.com/dw/image/v2/ABBS_PRD/on/demandware.static/-/Sites-masterCatalog/en_US/dw5ddf69eb/images/large/5cec2d8639798c0870c07699.jpg?sw=197&amp;sh=261&amp;sm=fit",
    "enDusuk": 10.0
   },
@@ -694,7 +694,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.9,
+   "dealRating": 9.8,
    "thumb": "https://cdn1.epicgames.com/spt-assets/6bbb1f28256f4487861ade0140405ef3/rpg-maker-unite-x75y7.png",
    "enDusuk": 23.99
   },
@@ -711,9 +711,26 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.9,
+   "dealRating": 9.7,
    "thumb": "https://cdn1.epicgames.com/spt-assets/f4241a8649244c5693450ebda42f935b/need-for-speed-heat-1lhdh.jpg",
    "enDusuk": 3.49
+  },
+  {
+   "dealID": "8v8uFHQN%2F%2FkcQm10RNaXmzbChIN%2Fl%2BS0d7UTWpH%2BZqQ%3D",
+   "gameID": "217962",
+   "title": "WRC 9 FIA World Rally Championship",
+   "storeID": "3",
+   "salePrice": 2.92,
+   "normalPrice": 39.99,
+   "savings": 92.7,
+   "metacriticScore": 80,
+   "steamRatingText": "Mostly Positive",
+   "steamRatingPercent": 79,
+   "steamAppID": "1267540",
+   "releaseDate": 1599091200,
+   "dealRating": 9.7,
+   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1267540/capsule_231x87.jpg?t=1725354407",
+   "enDusuk": 2.34
   },
   {
    "dealID": "R5%2BjR4JAIKfsladpdimmTohNsOEZvvqE%2Fd1PVTV6eUQ%3D",
@@ -728,7 +745,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.8,
+   "dealRating": 9.7,
    "thumb": "https://cdn2.unrealengine.com/egs-battlefield2042eliteedition-dice-editions-s2-1200x1600-ba446511ada9.jpg",
    "enDusuk": 4.49
   },
@@ -745,7 +762,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.8,
+   "dealRating": 9.7,
    "thumb": "https://sttc.gamersgate.com/images/product/borderlands-3-ultimate-edition-steam/cover-180-4b55a5.jpg",
    "enDusuk": 16.36
   },
@@ -762,7 +779,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.8,
+   "dealRating": 9.7,
    "thumb": "https://us.gamesplanet.com/acache/53/84/4/us/packshot-3135abc6c60409ceee405e0c43121776.jpg",
    "enDusuk": 16.49
   },
@@ -779,7 +796,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.8,
+   "dealRating": 9.6,
    "thumb": "https://sttc.gamersgate.com/images/product/hogwarts-legacy-deluxe-edition/cover-180-5788a0.jpg",
    "enDusuk": 5.81
   },
@@ -796,7 +813,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.7,
+   "dealRating": 9.6,
    "thumb": "https://sttc.gamersgate.com/images/product/x4-community-of-planets-edition-2024/cover-180-1f1c61.jpg",
    "enDusuk": 20.0
   },
@@ -813,7 +830,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.7,
+   "dealRating": 9.6,
    "thumb": "https://sttc.gamersgate.com/images/product/ni-no-kunitm-ii-revenant-kingdom-the-princes-edition/cover-180-b6d878.jpg",
    "enDusuk": 9.35
   },
@@ -830,7 +847,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.7,
+   "dealRating": 9.5,
    "thumb": "https://sttc.gamersgate.com/images/product/egosoft-collection/cover-180-9675c7.jpg",
    "enDusuk": 17.84
   }
