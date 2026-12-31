@@ -1,0 +1,92 @@
+{
+ "id": "steam-2027-indirim-takvimi-2026-12-31",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Steam 2027 indirim takvimi belli oldu iddiası. 3DJuegos, İlkbahar İndirimi ve ilk dönem festivallerini aktardı.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "Steam 2027 İndirim Takvimi",
+    "vurgu": [
+     "2027",
+     "İndirim"
+    ]
+   },
+   "alt_kart": {
+    "simge": "haber",
+    "baslik": "STEAM 2027",
+    "alt": "3DJuegos haberi, resmî teyit yok"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Habere göre 2027'nin ilk mevsimsel kampanyası İlkbahar İndirimi, 18–25 Mart tarihleri arasında yapılacak.",
+   "veri": {
+    "etiket": "İLKBAHAR İNDİRİMİ",
+    "tarih": "18–25 Mart",
+    "not": "PC oyuncuları için ilk mevsimsel kampanya"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "İLKBAHAR İNDİRİMİ",
+    "alt": "18–25 Mart"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Takvimde Yerel Eşli Oyunlar, Ritim ve Yarış festivalleri de var. İlk Steam Next Fest ise iptal edildi.",
+   "veri": {
+    "baslik": "ÖNE ÇIKAN FESTİVALLER",
+    "maddeler": [
+     {
+      "metin": "8–15 Şubat: Yerel Eşli Oyunlar Festivali"
+     },
+     {
+      "metin": "8–15 Mart: Ritim Festivali"
+     },
+     {
+      "metin": "12–19 Nisan: Yarış Festivali"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "TEMATİK FESTİVALLER",
+    "alt": "Ocak–Nisan 2027 dönemi"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Hangi 2027 festivalini bekliyorsun?",
+   "veri": {
+    "cagri": "TÜM TARİHLER SİTEMİZDE",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

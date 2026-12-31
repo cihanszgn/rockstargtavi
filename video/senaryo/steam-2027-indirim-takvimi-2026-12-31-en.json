@@ -1,0 +1,92 @@
+{
+ "id": "steam-2027-indirim-takvimi-2026-12-31",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Steam's early 2027 sale dates have reportedly surfaced. According to 3DJuegos, Valve outlined the Spring Sale and several themed PC festivals.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Steam 2027 Sale Calendar",
+    "vurgu": [
+     "2027",
+     "Sale"
+    ]
+   },
+   "alt_kart": {
+    "simge": "haber",
+    "baslik": "STEAM 2027",
+    "alt": "Reported by 3DJuegos, unconfirmed"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "According to the report, the first major seasonal sale of 2027, the Spring Sale, is scheduled for March 18–25.",
+   "veri": {
+    "etiket": "SPRING SALE 2027",
+    "tarih": "March 18–25",
+    "not": "First seasonal PC sale of 2027"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "SPRING SALE",
+    "alt": "March 18–25"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The lineup also lists local cooperative, rhythm, and racing festivals, while the first 2027 Steam Next Fest was reportedly cancelled to rethink the showcase.",
+   "veri": {
+    "baslik": "THEMED FESTIVALS",
+    "maddeler": [
+     {
+      "metin": "February 8–15: Local Cooperative Fest"
+     },
+     {
+      "metin": "March 8–15: Rhythm Festival"
+     },
+     {
+      "metin": "April 12–19: Racing Festival"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "EARLY 2027 EVENTS",
+    "alt": "January to April PC lineup"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which 2027 Steam festival are you waiting for?",
+   "veri": {
+    "cagri": "FULL 2027 SCHEDULE ON SITE",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
