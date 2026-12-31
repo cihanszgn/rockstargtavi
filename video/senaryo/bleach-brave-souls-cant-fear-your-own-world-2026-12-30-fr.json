@@ -1,0 +1,91 @@
+{
+ "id": "bleach-brave-souls-cant-fear-your-own-world-2026-12-30",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "De nouvelles invocations liées aux romans arriveraient bientôt. Selon 3DJuegos, Bleach: Brave Souls étendrait sa collaboration avec les romans.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Brave Souls Étend sa Collab",
+    "vurgu": [
+     "Étend"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "ARTICLE 3DJUEGOS",
+    "alt": "Sans confirmation officielle"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "La bande-annonce mentionnée met en avant Tokinada, Harribel et Starrk de Can't Fear Your Own World. Il s'agirait de l'extension d'une collaboration lancée en 2019 et non d'une adaptation complète.",
+   "veri": {
+    "baslik": "Points Clés",
+    "maddeler": [
+     {
+      "metin": "Tokinada, Harribel et Starrk"
+     },
+     {
+      "metin": "Can't Fear Your Own World"
+     },
+     {
+      "metin": "Collaboration présente depuis 2019"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DÉTAILS KLAB",
+    "alt": "Personnages annoncés"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "D'après 3DJuegos, ces invocations arriveraient de façon échelonnée entre le 31 décembre et le 20 janvier.",
+   "veri": {
+    "etiket": "DATES ÉVOQUÉES",
+    "tarih": "31 décembre",
+    "not": "Échelonnées jusqu'au 20 janvier"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "CALENDRIER",
+    "alt": "31 décembre au 20 janvier"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Quel personnage aimerais-tu invoquer en premier ?",
+   "veri": {
+    "cagri": "Tous les détails sur Control A Game",
+    "alt": "Quel personnage vises-tu ?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actualité jeux vidéo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

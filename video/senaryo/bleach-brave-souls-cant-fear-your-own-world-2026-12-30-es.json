@@ -1,0 +1,91 @@
+{
+ "id": "bleach-brave-souls-cant-fear-your-own-world-2026-12-30",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Nuevas invocaciones de novela llegarían de forma escalonada. Según 3DJuegos, Bleach: Brave Souls ampliaría su colaboración con las novelas.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Brave Souls Amplía su Collab",
+    "vurgu": [
+     "Amplía"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "REPORTE 3DJUEGOS",
+    "alt": "Sin confirmación oficial"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "El tráiler citado muestra a Tokinada, Harribel y Starrk de Can't Fear Your Own World. Se trataría de una ampliación de la colaboración iniciada en 2019, no de una adaptación íntegra.",
+   "veri": {
+    "baslik": "Claves del Reporte",
+    "maddeler": [
+     {
+      "metin": "Tokinada, Harribel y Starrk"
+     },
+     {
+      "metin": "Can't Fear Your Own World"
+     },
+     {
+      "metin": "Colaboración presente desde 2019"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DETALLES KLAB",
+    "alt": "Personajes del tráiler"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Según 3DJuegos, las invocaciones llegarían de forma escalonada entre el 31 de diciembre y el 20 de enero.",
+   "veri": {
+    "etiket": "FECHAS CITADAS",
+    "tarih": "31 de diciembre",
+    "not": "Escalonadas hasta el 20 de enero"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "CALENDARIO",
+    "alt": "31 de diciembre al 20 de enero"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿A qué personaje quieres invocar primero?",
+   "veri": {
+    "cagri": "Más detalles en Control A Game",
+    "alt": "¿A quién invocarías primero?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias de videojuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

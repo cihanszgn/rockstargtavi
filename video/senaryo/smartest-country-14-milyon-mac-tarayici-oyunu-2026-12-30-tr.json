@@ -1,0 +1,91 @@
+{
+ "id": "smartest-country-14-milyon-mac-tarayici-oyunu-2026-12-30",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Ülkeni bilgi yarışmasında temsil et. 3DJuegos'a göre Smartest Country, 14 milyon maçı ve 10.000 eşzamanlı oyuncuyu aştı.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "Smartest Country: 14 Milyon Maç",
+    "vurgu": [
+     "14 Milyon"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "TARAYICI OYUNU",
+    "alt": "3DJuegos aktarımı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "İki farklı ülkeden oyuncu sekiz kategoride beş soruyla yarışıyor, hız eşitliği bozuyor ve ELO puanı ülkeyi yükseltiyor.",
+   "veri": {
+    "baslik": "NASIL OYNANIYOR?",
+    "maddeler": [
+     {
+      "metin": "Sekiz kategoriden beş soruyla anlık ülke maçları"
+     },
+     {
+      "metin": "Eşitlikte daha hızlı yanıtlayan kazanıyor"
+     },
+     {
+      "metin": "ELO puanları küresel ülke sıralamasını belirliyor"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "OYNANIŞ",
+    "alt": "Tarayıcı üzerinden erişim"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Geliştirici Nado, bunun bilimsel ölçüm değil eğlenceli bir skor tablosu olduğunu söylüyor; veriler henüz resmî doğrulanmadı.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Nado, sıralamanın bilimsel bir zekâ ölçümü değil eğlenceli ve rekabetçi bir skor tablosu olduğunu belirtti."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "3DJUEGOS",
+    "alt": "Resmî doğrulama henüz yok"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sen hangi kategoride en iyisin?",
+   "veri": {
+    "cagri": "TÜM DETAYLAR SİTEMİZDE",
+    "alt": "Hangi kategoride en iyisin? Yorumda yaz"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

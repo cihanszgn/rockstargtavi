@@ -1,0 +1,91 @@
+{
+ "id": "bleach-brave-souls-cant-fear-your-own-world-2026-12-30",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "New novel summons could be arriving in stages soon. According to 3DJuegos, Bleach: Brave Souls is expanding its collaboration.",
+   "veri": {
+    "ust_etiket": "CLAIM",
+    "baslik": "Brave Souls Collab Expansion",
+    "vurgu": [
+     "Collab Expansion"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "3DJUEGOS REPORT",
+    "alt": "Awaiting official confirmation"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "The reported KLab trailer features Tokinada, Harribel, and Starrk from Can't Fear Your Own World. It expands a collaboration running since 2019 rather than starting a full new adaptation.",
+   "veri": {
+    "baslik": "Reported Highlights",
+    "maddeler": [
+     {
+      "metin": "Tokinada, Harribel, and Starrk"
+     },
+     {
+      "metin": "Can't Fear Your Own World"
+     },
+     {
+      "metin": "Expands the 2019 collaboration"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "NOVEL COLLAB",
+    "alt": "Unverified trailer details"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "3DJuegos reports the new summons will arrive in stages starting December 31 and running through January 20.",
+   "veri": {
+    "etiket": "REPORTED WINDOW",
+    "tarih": "December 31",
+    "not": "In stages until January 20"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "STAGGERED DATES",
+    "alt": "December 31 to January 20"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which character are you hoping to summon first?",
+   "veri": {
+    "cagri": "Full story on Control A Game",
+    "alt": "Which character will you summon?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Daily gaming news"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

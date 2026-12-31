@@ -1,0 +1,91 @@
+{
+ "id": "smartest-country-14-milyon-mac-tarayici-oyunu-2026-12-30",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Défendez votre pays dans des duels rapides. Selon 3DJuegos, Smartest Country aurait dépassé 14 millions de parties et 10.000 joueurs simultanés.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Smartest Country : 14 Millions",
+    "vurgu": [
+     "14 Millions"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "JEU NAVIGATEUR",
+    "alt": "Selon 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Deux joueurs de pays différents s'affrontent sur cinq questions tirées de huit catégories. La rapidité tranche les égalités et les points ELO font grimper le classement.",
+   "veri": {
+    "baslik": "COMMENT ÇA MARCHE",
+    "maddeler": [
+     {
+      "metin": "Cinq questions sur huit catégories par duel"
+     },
+     {
+      "metin": "La rapidité décide en cas d'égalité"
+     },
+     {
+      "metin": "Points ELO pour le classement mondial"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "GAMEPLAY",
+    "alt": "Classement mondial en direct"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Le créateur Nado précise qu'il s'agit de divertissement et non d'une mesure scientifique, mais ces chiffres restent sans confirmation officielle.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Nado précise que le classement est un tableau ludique et compétitif, pas une mesure scientifique de l'intelligence."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "3DJUEGOS",
+    "alt": "Pas de confirmation officielle"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Dans quelle catégorie seriez-vous le meilleur ?",
+   "veri": {
+    "cagri": "TOUT EST SUR NOTRE SITE",
+    "alt": "Quelle est votre meilleure catégorie ?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

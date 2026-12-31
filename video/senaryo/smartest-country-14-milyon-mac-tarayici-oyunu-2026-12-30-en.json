@@ -1,0 +1,91 @@
+{
+ "id": "smartest-country-14-milyon-mac-tarayici-oyunu-2026-12-30",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Defend your country in fast trivia battles. According to 3DJuegos, Smartest Country reportedly passed 14 million matches and 10,000 concurrent players.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Smartest Country: 14 Million Matches",
+    "vurgu": [
+     "14 Million"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "BROWSER GAME",
+    "alt": "Reported by 3DJuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Players from different countries face off across five questions from eight categories. Faster answers break ties, and every victory boosts your ELO score on the live country leaderboard.",
+   "veri": {
+    "baslik": "HOW IT WORKS",
+    "maddeler": [
+     {
+      "metin": "Five questions from eight categories per match"
+     },
+     {
+      "metin": "Faster answers win in case of a tie"
+     },
+     {
+      "metin": "ELO points lift your country on the global board"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "GAMEPLAY",
+    "alt": "Live global country ranking"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Developer Nado told Vanity Fair it is entertainment rather than a scientific test, though these numbers are not officially verified yet.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Nado described the ranking as a fun, competitive scoreboard rather than a scientific measure of intelligence."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "3DJUEGOS",
+    "alt": "No official confirmation yet"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which trivia category is your strongest?",
+   "veri": {
+    "cagri": "FULL STORY ON OUR SITE",
+    "alt": "Which category is your strongest?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

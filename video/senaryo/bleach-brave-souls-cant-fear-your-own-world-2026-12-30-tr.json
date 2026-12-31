@@ -1,0 +1,91 @@
+{
+ "id": "bleach-brave-souls-cant-fear-your-own-world-2026-12-30",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Yeni karakter çağrıları geliyor olabilir. 3DJuegos, Bleach: Brave Souls roman iş birliğinin genişleyeceğini aktardı.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "Brave Souls'ta Yeni Çağrılar",
+    "vurgu": [
+     "Yeni Çağrılar"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "3DJUEGOS AKTARIMI",
+    "alt": "Resmî teyit bekleniyor"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Fragmanda Tokinada, Harribel ve Starrk görülüyor. İçerik, 2019'dan beri süren iş birliğinin devamı olarak aktarılıyor.",
+   "veri": {
+    "baslik": "Öne Çıkan Ayrıntılar",
+    "maddeler": [
+     {
+      "metin": "Tokinada, Harribel ve Starrk"
+     },
+     {
+      "metin": "Can't Fear Your Own World"
+     },
+     {
+      "metin": "2019 iş birliğinin genişlemesi"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ROMAN İŞ BİRLİĞİ",
+    "alt": "Yeni roman çağrıları"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Yeni çağrıların 31 Aralık ile 20 Ocak arasında kademeli geleceği öne sürülüyor.",
+   "veri": {
+    "etiket": "TAKVİM İDDİASI",
+    "tarih": "31 Aralık",
+    "not": "20 Ocak'a kadar kademeli"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "KADEMELİ TAKVİM",
+    "alt": "31 Aralık – 20 Ocak"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Bu çağrılarda hangi karakteri hedeflersin?",
+   "veri": {
+    "cagri": "Ayrıntılar Control A Game'de",
+    "alt": "Hangi karakteri hedeflersin?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Güncel oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
