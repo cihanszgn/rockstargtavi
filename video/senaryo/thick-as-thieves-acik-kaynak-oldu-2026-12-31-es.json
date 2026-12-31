@@ -1,0 +1,91 @@
+{
+ "id": "thick-as-thieves-acik-kaynak-oldu-2026-12-31",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "El código fuente completo ya está abierto para todos. OtherSide Entertainment publicó Thick as Thieves como proyecto de código abierto en GitHub.",
+   "veri": {
+    "ust_etiket": "CÓDIGO ABIERTO",
+    "baslik": "Thick as Thieves Es Código Abierto",
+    "vurgu": [
+     "Código Abierto"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "ANUNCIO FINAL",
+    "alt": "Código disponible en GitHub"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "El código usa licencia MIT y los recursos Creative Commons Attribution 4.0. La versión de Steam sigue igual, con modo solitario y cooperativo entre pares.",
+   "veri": {
+    "baslik": "QUÉ CAMBIA",
+    "maddeler": [
+     {
+      "metin": "Código en GitHub bajo licencia MIT"
+     },
+     {
+      "metin": "La versión de Steam no cambia"
+     },
+     {
+      "metin": "Solitario y cooperativo activos"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DETALLES CLAVE",
+    "alt": "Sin Unreal Engine 5"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "No habrá más actualizaciones ni soporte técnico directo, pero el estudio mantendrá al día sus preguntas frecuentes.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "Aunque terminó el desarrollo activo, no queríamos acabar con la experiencia y posibilidades para los jugadores."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "ANUNCIO OFICIAL",
+    "alt": "OtherSide Entertainment"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Crees que la comunidad podrá revivir este juego?",
+   "veri": {
+    "cagri": "Más detalles en la web",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Toda la actualidad gamer"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

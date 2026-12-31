@@ -1,0 +1,91 @@
+{
+ "id": "thick-as-thieves-acik-kaynak-oldu-2026-12-31",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Le code source complet est désormais ouvert à tous. OtherSide Entertainment publie Thick as Thieves en projet open source sur GitHub.",
+   "veri": {
+    "ust_etiket": "OPEN SOURCE",
+    "baslik": "Thick as Thieves En Open Source",
+    "vurgu": [
+     "Open Source"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "DERNIÈRE ANNONCE",
+    "alt": "Code publié sur GitHub"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Le code passe sous licence MIT et les ressources sous Creative Commons Attribution 4.0. La version Steam reste intacte, en solo comme en coopération pair à pair.",
+   "veri": {
+    "baslik": "CE QUI CHANGE",
+    "maddeler": [
+     {
+      "metin": "Code sur GitHub sous licence MIT"
+     },
+     {
+      "metin": "Version Steam inchangée"
+     },
+     {
+      "metin": "Solo et coop pair à pair actifs"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "POINTS CLÉS",
+    "alt": "Hors Unreal Engine 5"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Le développement actif et le support direct s'arrêtent, mais le studio garde sa FAQ à jour pour la communauté.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "Même si le développement actif est terminé, nous ne voulions pas mettre fin à l'expérience des joueurs."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "ANNONCE OFFICIELLE",
+    "alt": "OtherSide Entertainment"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. La communauté peut-elle relancer le jeu selon vous ?",
+   "veri": {
+    "cagri": "Tout lire sur notre site",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Toute l'actualité jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

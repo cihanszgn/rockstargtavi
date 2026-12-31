@@ -1,0 +1,91 @@
+{
+ "id": "thick-as-thieves-acik-kaynak-oldu-2026-12-31",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Oyunun tüm kaynak kodu herkese açıldı. OtherSide Entertainment, Thick as Thieves'i GitHub'da açık kaynak olarak yayımladı.",
+   "veri": {
+    "ust_etiket": "AÇIK KAYNAK",
+    "baslik": "Thick as Thieves Açık Kaynak Oldu",
+    "vurgu": [
+     "Açık Kaynak"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SON DUYURU",
+    "alt": "Kodlar GitHub'da yayımlandı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Kodlar MIT, oyun varlıkları ise Creative Commons Attribution 4.0 lisansıyla paylaşıldı. Steam sürümü kaldırılmıyor; tek oyunculu ve eşli mod sürüyor.",
+   "veri": {
+    "baslik": "NELER DEĞİŞİYOR",
+    "maddeler": [
+     {
+      "metin": "Kaynak kodu MIT lisansıyla GitHub'da"
+     },
+     {
+      "metin": "Steam sürümü kaldırılmıyor"
+     },
+     {
+      "metin": "Tek oyunculu ve eşli mod sürüyor"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "TEMEL AYRINTILAR",
+    "alt": "Unreal Engine 5 hariç"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Stüdyo yeni güncelleme ve doğrudan destek vermeyecek, ancak topluluğun Kilcairn dünyasını sürdürmesini umuyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Steam",
+    "alinti": "Aktif geliştirme bitse de oyuncular için deneyimin ve olanakların sona ermesini istemedik."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "RESMÎ DUYURU",
+    "alt": "OtherSide Entertainment"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Topluluk bu oyunu yeniden canlandırabilir mi?",
+   "veri": {
+    "cagri": "Ayrıntılar sitemizde",
+    "alt": "Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Tüm haberler tek yerde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
