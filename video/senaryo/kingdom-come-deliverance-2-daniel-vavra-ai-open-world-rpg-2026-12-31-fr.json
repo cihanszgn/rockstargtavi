@@ -1,0 +1,92 @@
+{
+ "id": "kingdom-come-deliverance-2-daniel-vavra-ai-open-world-rpg-2026-12-31",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Il crée seul un monde RPG de 64 kilomètres carrés. Selon Eurogamer, Daniel Vávra développerait ce prototype avec Unreal Engine et l'intelligence artificielle.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "RPG de 64 km² en solo",
+    "vurgu": [
+     "64 km²",
+     "solo"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PROTOTYPE SOLO",
+    "alt": "Unreal Engine et Claude"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "D'après Eurogamer, trois kilomètres carrés auraient demandé une nuit avec des actifs et des crédits sur Fab, avec l'aide de Claude.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Eurogamer",
+    "alinti": "Une nuit de travail avec des actifs et des crédits sur Fab."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "EUROGAMER",
+    "alt": "Sans confirmation officielle"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Après environ trois semaines, ce prototype non confirmé tourne sur un GPU vieux de quatre ans avant l'ajout de structures humaines et de PNJ.",
+   "veri": {
+    "baslik": "POINTS CLÉS",
+    "maddeler": [
+     {
+      "metin": "Carte de 64 km² sur GPU vieux de quatre ans"
+     },
+     {
+      "metin": "Actifs de Fab et outil Claude"
+     },
+     {
+      "metin": "Prochaines étapes : structures et PNJ"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DÉTAILS CLÉS",
+    "alt": "Trois semaines en solo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Joueriez-vous à un RPG conçu avec l'intelligence artificielle ?",
+   "veri": {
+    "cagri": "À lire sur Control A Game",
+    "alt": "Un RPG créé par intelligence artificielle ?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Toute l'actualité jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

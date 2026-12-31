@@ -1,0 +1,92 @@
+{
+ "id": "kingdom-come-deliverance-2-daniel-vavra-ai-open-world-rpg-2026-12-31",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "One developer built a 64-square-kilometre RPG world alone. According to Eurogamer, Daniel Vávra is reportedly using Unreal Engine and AI.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "64 km² Solo AI RPG Prototype",
+    "vurgu": [
+     "64 km²",
+     "AI RPG"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SOLO PROTOTYPE",
+    "alt": "Unreal Engine and AI tools"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Eurogamer reports that a three-square-kilometre area took one night using Fab assets and credits, with Claude used as the AI tool.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Eurogamer",
+    "alinti": "One person, one night session, using Fab assets and credits."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "EUROGAMER",
+    "alt": "No official confirmation yet"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "After roughly three weeks, the unverified prototype runs on a four-year-old GPU, with monumental structures and NPC life planned next.",
+   "veri": {
+    "baslik": "PROTOTYPE DETAILS",
+    "maddeler": [
+     {
+      "metin": "64-square-kilometre map on four-year-old GPU"
+     },
+     {
+      "metin": "Fab assets paired with Claude AI"
+     },
+     {
+      "metin": "Next steps: human structures and NPC life"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "KEY DETAILS",
+    "alt": "Roughly three weeks of work"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Would you play an AI-built RPG?",
+   "veri": {
+    "cagri": "Full story on Control A Game",
+    "alt": "Would you play an AI-built RPG?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Latest gaming news"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "kingdom-come-deliverance-2-daniel-vavra-ai-open-world-rpg-2026-12-31",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Tek başına 64 kilometrekarelik dünya kurdu. Eurogamer'a göre Daniel Vávra, Unreal Engine ve yapay zekâyla RPG prototipi yapıyor.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "64 km² Yapay Zekâ RPG Prototipi",
+    "vurgu": [
+     "64 km²",
+     "Yapay Zekâ"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SOLO PROTOTİP",
+    "alt": "Unreal Engine ve yapay zekâ"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Eurogamer, üç kilometrekarelik alanın bir gecede Fab varlıkları ve kredileriyle hazırlandığını, yapay zekâda Claude kullanıldığını aktarıyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "Eurogamer",
+    "alinti": "Tek kişi, bir gecelik oturum ve Fab'dan alınan varlık ve krediler."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "EUROGAMER",
+    "alt": "Henüz resmî teyit yok"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Yaklaşık üç haftalık deneme dört yıllık GPU'da çalışıyor; sırada insan yapıları ve NPC yaşamı var.",
+   "veri": {
+    "baslik": "PROTOTİP DETAYLARI",
+    "maddeler": [
+     {
+      "metin": "64 kilometrekare harita, dört yıllık GPU"
+     },
+     {
+      "metin": "Fab varlıkları ve Claude yapay zekâ"
+     },
+     {
+      "metin": "Sırada insan yapıları ve NPC yaşamı"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ÖNE ÇIKANLAR",
+    "alt": "Üç haftalık solo deneme"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Yapay zekâyla yapılan bir RPG oynar mısın?",
+   "veri": {
+    "cagri": "Ayrıntılar Control A Game'de",
+    "alt": "Sence yapay zekâ RPG'lerde işe yarar mı?"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Tüm oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
