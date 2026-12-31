@@ -1,25 +1,15 @@
 {
  "epic": [
   {
-   "baslik": "Another Crab's Treasure",
-   "slug": "another-crabs-treasure-643c46",
-   "resim": "https://cdn1.epicgames.com/spt-assets/5511fb078e7a4e948cb979268b3628e3/another-crabs-treasure-18jae.jpg",
-   "baslangic": "2026-12-30T16:00:00.000Z",
-   "bitis": "2026-12-31T16:00:00.000Z",
-   "durum": "simdi",
-   "normal": 0.0,
-   "para": "TRY"
-  },
-  {
-   "baslik": "Mystery Game 16 - Holiday Sale 2026",
-   "slug": "",
-   "resim": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+   "baslik": "PAYDAY 3",
+   "slug": "payday-3",
+   "resim": "https://cdn1.epicgames.com/spt-assets/9e95cc2275034ed6b2e3786f8d50110e/payday-3-xcwwt.jpg",
    "baslangic": "2026-12-31T16:00:00.000Z",
    "bitis": "2027-01-07T16:00:00.000Z",
-   "durum": "yakinda",
+   "durum": "simdi",
    "normal": 0.0,
    "para": "TRY"
   }
  ],
- "epic_guncel": "2026-12-30T21:59:57Z"
+ "epic_guncel": "2026-12-31T21:55:19Z"
 }
