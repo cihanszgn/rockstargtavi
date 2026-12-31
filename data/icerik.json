@@ -1,5 +1,113 @@
 [
  {
+  "id": "world-of-warcraft-forever-wuber-3-0-oncelik-2026-12-30",
+  "oyun": "World of Warcraft: Forever",
+  "tarih": "2026-12-30",
+  "tur": "haber",
+  "platform": [],
+  "kaynaklar": [
+   {
+    "ad": "PC Gamer",
+    "url": "https://www.pcgamer.com/games/world-of-warcraft/wow-forever-uber-style-taxi-mod-caught-giving-advantages-to-real-money-supporters/"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "İddia: World of Warcraft: Forever eklentisi Wuber, 3.0'da öncelikleri kaldırdı",
+    "ozet": "PC Gamer'ın aktardığı açıklamaya göre Wuber'da destekçilere verilen liste önceliği sona erdi; diğer kod tartışmaları açık kaldı.",
+    "metin": "World of Warcraft: Forever için ulaşım hizmetlerini bir araya getiren Wuber eklentisinin, destekçilere tanınan sıralama avantajlarını kaldırdığı ileri sürülüyor. PC Gamer'ın 30 Aralık tarihli haberinde aktardığı değişiklik burada bağımsız olarak doğrulanmış değil ve oyun geliştiricisinden resmî teyit bulunmuyor; haber, eklentinin CurseForge sayfasına eklenen açıklamaya dayanıyor.\n\nYayının aktardığına göre Wuber, oyuncuların oyun içi altın karşılığında warlock gruplarından çağırma hizmeti almasını sağlıyor; kullanıcılar hizmet verenleri seçebiliyor, ücretleri karşılaştırabiliyor ve deneyimlerini değerlendirebiliyor. Tartışmanın odağında, Ko-fi üzerinden gerçek parayla destek verenlerin yararlandığı belirtilen liste avantajları var. Aktarılan açıklama, 3.0 sürümünden itibaren VIG ve Founder statülerinin daha iyi sıralama sağlamadığını, kurucunun da bu kapsama girdiğini söylüyor. VIG için yalnızca altın renkli görünümün kaldığı belirtiliyor.\n\nOyuncular açısından önemli nokta, ulaşım hizmeti sunanların listede hangi koşullarla öne çıktığı. Aktarılan değişiklik bu öncelik mekanizmasını ele alıyor; ancak PC Gamer, açıklamanın tartışılan diğer kod davranışlarına yanıt vermediğini belirtiyor. Dolayısıyla haber, eklentiyle ilgili bütün sorunların çözüldüğü anlamına gelmiyor.",
+    "etiketler": [
+     "#WorldOfWarcraft",
+     "#Blizzard",
+     "#Wuber",
+     "#Addons"
+    ]
+   },
+   "en": {
+    "baslik": "Claim: World of Warcraft: Forever addon Wuber ends priority in 3.0",
+    "ozet": "PC Gamer reports that Wuber has removed supporter ranking privileges, while its statement leaves other disputed code unaddressed.",
+    "metin": "World of Warcraft: Forever transport addon Wuber has reportedly removed listing advantages granted to supporters. PC Gamer described the change in its December 30 report, citing a statement added to the addon's CurseForge page. The reported change has not been independently verified here, and there is no official confirmation from the game's developer.\n\nAccording to the publication, Wuber lets players pay a small amount of in-game gold for groups of warlocks to summon them to different locations. Users can select a service provider, compare prices and rate their experience. The disputed advantages reportedly benefited people who supported development with real money through Ko-fi. The statement says that, from version 3.0, neither VIG nor Founder status improves a provider's position in the list, including the founder's own position. Only a gold appearance reportedly remains for VIG.\n\nFor players, the relevant issue is how the addon orders the people offering transport services. The reported revision addresses supporter priority, but PC Gamer says the statement does not explain whether other disputed code behavior has changed. It therefore does not establish that every concern about the addon has been resolved.",
+    "etiketler": [
+     "#WorldOfWarcraft",
+     "#Blizzard",
+     "#Wuber",
+     "#Addons"
+    ]
+   },
+   "es": {
+    "baslik": "Rumor: Wuber, addon de World of Warcraft: Forever, elimina prioridades en 3.0",
+    "ozet": "Según PC Gamer, Wuber habría retirado las ventajas de posición para sus colaboradores, sin aclarar otras funciones cuestionadas.",
+    "metin": "World of Warcraft: Forever cuenta con Wuber, un complemento de transporte que presuntamente ha eliminado ventajas de posición concedidas a sus colaboradores. PC Gamer publicó la información el 30 de diciembre y citó un comunicado incorporado a la página del complemento en CurseForge. El cambio no se ha verificado aquí de forma independiente y no hay confirmación oficial del desarrollador del juego.\n\nSegún la publicación, Wuber permite pagar una pequeña cantidad de oro del juego para que grupos de warlocks invoquen a los jugadores en distintos lugares. Los usuarios pueden elegir al proveedor, comparar precios y valorar el servicio. Las ventajas cuestionadas habrían favorecido a quienes aportaban dinero real mediante Ko-fi. El comunicado citado sostiene que, desde la versión 3.0, las categorías VIG y Founder ya no mejoran la posición en la lista, tampoco para el fundador. Para VIG solo quedaría una apariencia dorada.\n\nPara los jugadores, lo relevante es conocer cómo se ordena a quienes ofrecen transporte. La modificación descrita afecta a esa prioridad para colaboradores, pero PC Gamer señala que el comunicado no responde sobre otros comportamientos cuestionados del código. Por tanto, no permite concluir que todas las preocupaciones sobre el complemento hayan quedado resueltas.",
+    "etiketler": [
+     "#WorldOfWarcraft",
+     "#Blizzard",
+     "#Wuber",
+     "#Addons"
+    ]
+   },
+   "fr": {
+    "baslik": "Rumeur : Wuber, addon de World of Warcraft: Forever, retire les priorités en 3.0",
+    "ozet": "Selon PC Gamer, Wuber aurait supprimé les avantages de classement des donateurs, sans expliquer les autres comportements contestés.",
+    "metin": "World of Warcraft: Forever dispose avec Wuber d'un outil de transport qui aurait supprimé des avantages de classement accordés à ses soutiens financiers. PC Gamer rapporte ce changement dans un article du 30 décembre, en citant un communiqué ajouté sur CurseForge. Cette information n'a pas été vérifiée ici indépendamment et ne bénéficie pas d'une confirmation officielle du développeur du jeu.\n\nSelon le magazine, Wuber permet de payer une petite somme en or du jeu pour être invoqué par des groupes de warlocks à différents endroits. Les utilisateurs peuvent choisir leur prestataire, comparer les tarifs et évaluer leur expérience. Les avantages contestés auraient favorisé des personnes ayant contribué en argent réel sur Ko-fi. Le communiqué cité affirme que, depuis la version 3.0, les statuts VIG et Founder n'améliorent plus la position dans la liste, y compris celle du fondateur. VIG ne conserverait qu'une apparence dorée.\n\nPour les joueurs, l'enjeu concerne les critères qui déterminent la visibilité des prestataires de transport. La modification rapportée vise cette priorité accordée aux soutiens financiers. PC Gamer précise toutefois que le communiqué ne répond pas aux autres interrogations sur le code : il ne permet donc pas de considérer toutes les préoccupations comme résolues.",
+    "etiketler": [
+     "#WorldOfWarcraft",
+     "#Blizzard",
+     "#Wuber",
+     "#Addons"
+    ]
+   },
+   "de": {
+    "baslik": "Gerücht: World of Warcraft: Forever-Addon Wuber entfernt Vorrang mit 3.0",
+    "ozet": "Laut PC Gamer soll Wuber die bevorzugte Platzierung von Unterstützern beendet haben; andere umstrittene Funktionen bleiben offen.",
+    "metin": "World of Warcraft: Forever bietet mit Wuber ein Transport-Addon, das bevorzugte Listenplätze für Unterstützer entfernt haben soll. PC Gamer berichtete darüber am 30. Dezember und verwies auf eine Erklärung auf der CurseForge-Seite des Addons. Die Änderung wurde hier nicht unabhängig überprüft; eine offizielle Bestätigung durch den Entwickler des Spiels liegt nicht vor.\n\nDem Bericht zufolge können Spieler über Wuber gegen eine kleine Menge Spielgold Gruppen von Warlocks beauftragen, sie an verschiedene Orte zu beschwören. Dabei lassen sich Anbieter auswählen, Preise vergleichen und Erfahrungen bewerten. Die umstrittenen Vorteile sollen Personen zugutegekommen sein, die über Ko-fi echtes Geld gespendet hatten. Laut der zitierten Erklärung verbessern die Status VIG und Founder seit Version 3.0 keinen Listenplatz mehr. Das gelte auch für den Gründer selbst. Für VIG bleibe lediglich eine goldene Darstellung erhalten.\n\nFür Spieler ist entscheidend, nach welchen Kriterien die Anbieter von Transportdiensten in der Liste erscheinen. Die berichtete Änderung betrifft den Vorrang für Unterstützer. PC Gamer betont jedoch, dass die Erklärung andere umstrittene Verhaltensweisen des Codes nicht behandelt. Sie belegt deshalb keine vollständige Klärung sämtlicher Bedenken gegenüber dem Addon.",
+    "etiketler": [
+     "#WorldOfWarcraft",
+     "#Blizzard",
+     "#Wuber",
+     "#Addons"
+    ]
+   },
+   "nl": {
+    "baslik": "Gerucht: World of Warcraft: Forever-addon Wuber schrapt voorrang in 3.0",
+    "ozet": "Volgens PC Gamer zou Wuber de voorkeurspositie voor donateurs hebben verwijderd; andere omstreden functies blijven onbesproken.",
+    "metin": "World of Warcraft: Forever heeft met Wuber een transportaddon die naar verluidt de voorkeurspositie van donateurs heeft verwijderd. PC Gamer beschreef de wijziging op 30 december en verwees daarbij naar een verklaring op de CurseForge-pagina van de addon. De wijziging is hier niet onafhankelijk gecontroleerd en een officiële bevestiging van de ontwikkelaar van het spel ontbreekt.\n\nVolgens de publicatie kunnen spelers via Wuber een kleine hoeveelheid spelgoud betalen om door groepen warlocks naar verschillende locaties te worden opgeroepen. Gebruikers kunnen een aanbieder kiezen, prijzen vergelijken en hun ervaring beoordelen. De omstreden voordelen zouden bestemd zijn geweest voor mensen die via Ko-fi echt geld bijdroegen. De aangehaalde verklaring stelt dat de statussen VIG en Founder vanaf versie 3.0 geen betere positie in de lijst meer opleveren. Ook de oprichter zou daaronder vallen. Voor VIG zou uitsluitend een goudkleurige vormgeving overblijven.\n\nVoor spelers draait het om de manier waarop aanbieders van transportdiensten zichtbaar worden gemaakt. De gemelde aanpassing betreft de voorrang voor donateurs, maar volgens PC Gamer gaat de verklaring niet in op andere omstreden onderdelen van de code. Daarmee is niet aangetoond dat alle zorgen over de addon zijn weggenomen.",
+    "etiketler": [
+     "#WorldOfWarcraft",
+     "#Blizzard",
+     "#Wuber",
+     "#Addons"
+    ]
+   },
+   "zh": {
+    "baslik": "传闻：World of Warcraft: Forever插件Wuber在3.0取消优先排序",
+    "ozet": "据PC Gamer报道，Wuber据称已撤销捐款支持者的排序优势，但相关说明没有回应其他受到质疑的代码行为。",
+    "metin": "World of Warcraft: Forever的交通插件Wuber据称已经取消给予支持者的列表排序优势。PC Gamer在12月30日的报道中介绍了这一变化，并引用插件在CurseForge页面新增的说明。该说法在此尚未得到独立核实，也没有游戏开发商的官方确认，因此不能将报道中的变化视为已经完成全面验证的事实。\n\n按照PC Gamer的介绍，玩家可以支付少量游戏内金币，让warlock队伍将自己召唤至不同地点，还能选择服务提供者、比较收费并评价体验。受到质疑的优势据称涉及通过Ko-fi捐赠真实货币的支持者。报道引用的说明表示，从3.0版本开始，VIG和Founder身份都不再带来更靠前的列表位置，创办者本人也包括在内，而VIG留下的只有金色外观。\n\n对玩家而言，这则消息关系到交通服务提供者按照什么条件获得展示位置。报道所述调整针对支持者的优先排序，并不代表插件所有争议都已得到解决。PC Gamer指出，页面说明没有回应其他受到质疑的代码行为，也没有交代这些行为是否随版本变化。现有报道因此只能支持对上述排序调整的转述，不能据此认定其他疑问已经消除。",
+    "etiketler": [
+     "#WorldOfWarcraft",
+     "#Blizzard",
+     "#Wuber",
+     "#Addons"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "world-of-warcraft-forever-wuber-3-0-oncelik-2026-12-30",
+   "teyit_turu": "tek_kaynak",
+   "resmi_url": "",
+   "teyit_zamani": "2026-12-31T15:10:03.045440+00:00",
+   "oyuncuya_fayda": "Wuber kullanan oyuncuların hizmet sağlayıcıların sıralanmasındaki destekçi önceliğine ilişkin bildirilen değişikliği ve açıklamanın sınırlarını öğrenmesini sağlar.",
+   "hype": 3,
+   "dogrulanmamis": true,
+   "tek_kaynak": {
+    "ad": "PC Gamer",
+    "url": "https://www.pcgamer.com/games/world-of-warcraft/wow-forever-uber-style-taxi-mod-caught-giving-advantages-to-real-money-supporters",
+    "iddia": "Wuber'ın CurseForge sayfasındaki açıklamaya göre 3.0 sürümünden itibaren VIG ve Founder statülerine tanınan liste sıralama avantajları kaldırıldı.",
+    "aktaran": "PC Gamer"
+   },
+   "eklenme": "2026-12-31T18:14:27.365224+03:00"
+  }
+ },
+ {
   "id": "aion-2-hesap-kisitlamalari-31-aralik-2026",
   "oyun": "AION 2",
   "tarih": "2026-12-31",
