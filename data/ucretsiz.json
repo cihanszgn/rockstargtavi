@@ -1,5 +1,5 @@
 {
- "guncel": "2026-12-31T21:49:43Z",
+ "guncel": "2027-01-01T13:00:18Z",
  "epic": [
   {
    "baslik": "PAYDAY 3",
@@ -27,7 +27,7 @@
    "steamAppID": "1272080",
    "releaseDate": 1695254400,
    "dealRating": 10.0,
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1272080/7c1b84d4a33c04aba797b22f3c31b3f6a4b317a1/capsule_231x87_alt_assets_9.jpg?t=1797524403"
+   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1272080/42fb3a4c0a02e16c597a1b8a8490441a324e9863/capsule_231x87.jpg?t=1797524403"
   },
   {
    "dealID": "Okz1GxxPj6RxykhoDzTgY%2Bq%2Fm3%2B1lxYANYA%2FoxX9Zgg%3D",
@@ -42,24 +42,8 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 1792627200,
-   "dealRating": 8.8,
+   "dealRating": 8.6,
    "thumb": "https://cdn1.epicgames.com/spt-assets/d7fd6e5b2a3d47afb250e5ae7028105e/courier-of-the-dead-19k5w.png"
-  },
-  {
-   "dealID": "FJoR7btl%2Fq4Rnr3MqslNGDgn1eueozeJ0J9lE4lsVps%3D",
-   "gameID": "327966",
-   "title": "Bunnyhop",
-   "storeID": "25",
-   "salePrice": 0.0,
-   "normalPrice": 4.99,
-   "savings": 100.0,
-   "metacriticScore": 0,
-   "steamRatingText": null,
-   "steamRatingPercent": 0,
-   "steamAppID": null,
-   "releaseDate": 1785283200,
-   "dealRating": 8.2,
-   "thumb": "https://cdn1.epicgames.com/spt-assets/e28462dbf32e4750b6e0682e49435c2c/bunnyhop-ls3fy.jpg"
   },
   {
    "dealID": "8avSWkczJeITfrggMLttjsB3WogZrrUGHfD9SQq4S0A%3D",
@@ -74,7 +58,7 @@
    "steamRatingPercent": 100,
    "steamAppID": null,
    "releaseDate": 1670457600,
-   "dealRating": 8.2,
+   "dealRating": 8.1,
    "thumb": "https://cdn1.epicgames.com/spt-assets/4a45317c8e6942ebb324a2643c30d24a/two-skateboards-driving-simulator-gb4wf.jpg"
   },
   {
@@ -90,7 +74,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 1794268800,
-   "dealRating": 8.2,
+   "dealRating": 8.0,
    "thumb": "https://cdn1.epicgames.com/spt-assets/9659ffacb4dd49aa8b8a3c53be68a6fc/pinlody-sy7sw.jpg"
   },
   {
@@ -106,7 +90,7 @@
    "steamRatingPercent": 51,
    "steamAppID": "2708790",
    "releaseDate": 1737244800,
-   "dealRating": 8.1,
+   "dealRating": 7.9,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2708790/b159def02fbf4dc16c7f8da3d324443911a3700c/capsule_231x87.jpg?t=1775309343"
   },
   {
@@ -122,7 +106,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 1792627200,
-   "dealRating": 8.1,
+   "dealRating": 7.9,
    "thumb": "https://cdn1.epicgames.com/spt-assets/4b4d027289464943a73640029c3a2423/wondering-heart-1q1ft.jpg"
   },
   {
@@ -138,10 +122,10 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 7.4,
+   "dealRating": 7.2,
    "thumb": "https://cdn1.epicgames.com/offer/58eb386001624553a5c2c6fdd9b47fd5/EGS_TrainSimWorld7MetrolinkHolidayTrainPack_DovetailGames_DLC_S2_1200x1600-731889299e8045eea823973a6de48cca"
   }
  ],
- "epic_guncel": "2026-12-31T21:49:43Z",
- "cheapshark_guncel": "2026-12-31T21:49:43Z"
+ "epic_guncel": "2027-01-01T13:00:18Z",
+ "cheapshark_guncel": "2027-01-01T13:00:18Z"
 }
