@@ -1,0 +1,92 @@
+{
+ "id": "system-shock-3-warren-spector-edge-roportaji-2027-01-01",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "They built 23 versions of one complex feature. According to 3DJuegos, Warren Spector takes 70% of the blame for System Shock 3's hiatus.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "System Shock 3: 70% of the blame",
+    "vurgu": [
+     "70%",
+     "blame"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SYSTEM SHOCK 3",
+    "alt": "Via 3DJuegos, unconfirmed claim"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Announced in 2015, the project drained its initial funding. Rights moved to Nightdive Studios in 2019, and Tencent took over in 2020.",
+   "veri": {
+    "baslik": "Key timeline",
+    "maddeler": [
+     {
+      "metin": "23 versions of a new mechanic drained funding"
+     },
+     {
+      "metin": "Rights moved in 2019 and to Tencent in 2020"
+     },
+     {
+      "metin": "Warren Spector retired from games in 2026"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DEVELOPMENT TIMELINE",
+    "alt": "Key milestones from 2015 to 2026"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos reports Spector still sees a possible happy ending, though he will not be involved after retiring in 2026.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "In an EDGE interview, Spector took 70% of the blame and said a possibility still exists."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SINGLE SOURCE CLAIM",
+    "alt": "No official confirmation yet"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Do you think System Shock 3 will ever release?",
+   "veri": {
+    "cagri": "Will System Shock 3 ever release?",
+    "alt": "Full details on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Daily gaming news"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

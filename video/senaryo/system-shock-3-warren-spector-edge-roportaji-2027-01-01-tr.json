@@ -1,0 +1,92 @@
+{
+ "id": "system-shock-3-warren-spector-edge-roportaji-2027-01-01",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Bir mekanik için tam 23 sürüm yaptılar. 3DJuegos'a göre Warren Spector, System Shock 3'te %70 sorumluluk aldı.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "System Shock 3'te %70 sorumluluk",
+    "vurgu": [
+     "%70",
+     "sorumluluk"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SYSTEM SHOCK 3",
+    "alt": "3DJuegos aktarımı, resmî teyit yok"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "2015'te duyurulan projede ilk finansman tükendi. Haklar 2019'da Nightdive Studios'a, 2020'de ise Tencent'e geçti.",
+   "veri": {
+    "baslik": "Geliştirme süreci",
+    "maddeler": [
+     {
+      "metin": "Karmaşık yeni özellik için 23 sürüm yapıldı"
+     },
+     {
+      "metin": "Haklar 2019'da Nightdive'a, 2020'de Tencent'e geçti"
+     },
+     {
+      "metin": "Warren Spector 2026'da sektörden emekli oldu"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ZAMAN ÇİZELGESİ",
+    "alt": "2015'ten 2026'ya uzanan süreç"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos, Spector'ın hâlâ umutlu olduğunu ancak 2026'da emekli olduğu için projede yer almayacağını aktarıyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Spector, EDGE röportajında %70 sorumluluk aldığını ve Tencent ile bir olasılık kaldığını söyledi."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "TEK KAYNAK İDDİA",
+    "alt": "Resmî doğrulama bulunmuyor"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sence System Shock 3 bir gün çıkar mı?",
+   "veri": {
+    "cagri": "Sence System Shock 3 çıkar mı?",
+    "alt": "Tüm ayrıntılar Control A Game'de"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Güncel oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}

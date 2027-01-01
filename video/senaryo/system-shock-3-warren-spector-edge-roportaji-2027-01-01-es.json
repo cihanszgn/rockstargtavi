@@ -1,0 +1,92 @@
+{
+ "id": "system-shock-3-warren-spector-edge-roportaji-2027-01-01",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Hicieron 23 versiones de una sola mecánica. Según 3DJuegos, Warren Spector asume el 70% de culpa por la pausa de System Shock 3.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "System Shock 3: 70% de la culpa",
+    "vurgu": [
+     "70%",
+     "culpa"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "SYSTEM SHOCK 3",
+    "alt": "Según 3DJuegos, sin confirmar"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Confirmado en 2015, el proyecto agotó su financiación inicial. Los derechos pasaron a Nightdive Studios en 2019 y a Tencent en 2020.",
+   "veri": {
+    "baslik": "Claves del proceso",
+    "maddeler": [
+     {
+      "metin": "23 versiones de una función agotaron el presupuesto"
+     },
+     {
+      "metin": "Derechos a Nightdive en 2019 y Tencent en 2020"
+     },
+     {
+      "metin": "Warren Spector anunció su retirada en 2026"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "CRONOLOGÍA",
+    "alt": "Hitos clave entre 2015 y 2026"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "3DJuegos recoge que Spector aún ve una posibilidad, pero no participará tras retirarse de la industria en 2026.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "En EDGE, Spector asumió el 70% de la culpa y dijo que aún existe una posibilidad."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "FUENTE ÚNICA",
+    "alt": "Sin confirmación oficial"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Crees que System Shock 3 saldrá algún día?",
+   "veri": {
+    "cagri": "¿Saldrá System Shock 3 algún día?",
+    "alt": "Más detalles en Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias de videojuegos"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  }
+ ]
+}
