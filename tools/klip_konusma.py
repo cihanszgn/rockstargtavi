@@ -127,6 +127,16 @@ def hls_bolumleri(url, metin):
     return result
 
 
+def confirmed_hls_end(vod, playlist, segments):
+    """Only a small true ENDLIST tail discrepancy; never shorten live/truncated/internal gaps."""
+    limit=vod['sure_sn']
+    if vod.get('canli') is not False or not segments or '#EXT-X-ENDLIST' not in {row.strip() for row in playlist.splitlines()}:return limit
+    end=segments[-1]['bit']
+    if type(end) not in (int,float) or not math.isfinite(end) or not 0<limit-end<=1.0:return limit
+    # The caller keeps all interior segments and their original timeline; only the requested actual terminal endpoint changes.
+    return end
+
+
 DILIM_BEKLE = (2, 8)   # sn; inmeyen HLS dilimi bu aralarla yeniden istenir
 
 
@@ -456,29 +466,35 @@ def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir
         chunks.update(range(max(0, int(a // step)), math.ceil(min(b, vod['sure_sn']) / step)))
     nokta()
     url, bw = ucuz_hls(vod['kaynak'], http)
-    bolumler = hls_bolumleri(url, http(url))
+    playlist = http(url)
+    bolumler = hls_bolumleri(url, playlist)
+    effective_end=confirmed_hls_end(vod,playlist,bolumler) if drive_lifecycle is not None else vod['sure_sn']
+    chunks={i for i in chunks if i*step<effective_end}
     all_words, measurements, eksik = [], [], {}
-    istenen = sum(min((i + 1) * step, vod['sure_sn']) - i * step for i in chunks)
+    istenen = sum(min((i + 1) * step, effective_end) - i * step for i in chunks)
     for i in sorted(chunks):
-        core_a, core_b = i * step, min((i + 1) * step, vod['sure_sn'])
-        a, b = max(0, core_a - 15), min(vod['sure_sn'], core_b + 15)
+        core_a, core_b = i * step, min((i + 1) * step, effective_end)
+        a, b = max(0, core_a - 15), min(effective_end, core_b + 15)
         # Global HLS seek, ilerideki bir PTS sıfırlanmasından önce de yanlış yere gidebilir.
         # Kesintili VOD'un eski global-seek önbelleğinin TAMAMI ayrı tutulur.
         pdt = any(s['kesinti'] for s in bolumler)
         # HLS guarded-timeline v3 invalidates only requested HLS ASR/WAV chunks; non-HLS and manifests untouched.
         hls_tag = ['hls3'] if bolumler else []
-        path = folder / (signature + ('-hls3' if bolumler else '') + ('-pdt2' if pdt else '')) / f'{i:05d}.json'
+        original_b=min(vod['sure_sn'],min((i+1)*step,vod['sure_sn'])+15)
+        endlist_window=[a,b] if b!=original_b else None
+        tail_suffix='-end-'+imza(endlist_window) if endlist_window is not None else ''
+        path = folder / (signature + ('-hls3' if bolumler else '') + ('-pdt2' if pdt else '')) / f'{i:05d}{tail_suffix}.json'
         value = None
         if path.exists():
             value = json.loads(path.read_text(encoding='utf-8'))
-            if value.get('aralik') != [core_a, core_b] or value.get('delikler'):
+            if value.get('aralik') != [core_a, core_b] or value.get('delikler') or (endlist_window is not None and value.get('endlist_window')!=endlist_window):
                 value = None  # eski canlı kuyruğu kısaydı ya da sesi eksikti; tamamlanmış parça sanılmaz
         if value is not None:
             if value.get('ses_drive_ref'):
                 if drive_lifecycle is None:raise CacheBlocked('Drive reference resolver unavailable')
                 drive_lifecycle.reconcile_cached(value['ses_drive_ref'],drive_broker,now=int(time.time()))
             if value.get('ses_yolu'):require_managed(value['ses_yolu'])
-            measurements.append({**value['olcum'], 'onbellek': True, 'parca_yolu': str(path)})
+            measurements.append({**value['olcum'], 'onbellek': True, 'parca_yolu': str(path), **({'endlist_window':endlist_window} if endlist_window is not None else {})})
         else:
             nokta()
             key = [SURUM, vod['t0_epoch'], a, b] + hls_tag + (['pdt2'] if pdt else [])
@@ -523,7 +539,7 @@ def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir
                          'olcum': {**raw['olcum'], 'indirme_sn': dl['sure_sn'],
                          'tahmini_indirme_bayt': int((b-a)*bw/8), 'model': raw['model'],
                          'cihaz': raw['cihaz'], 'geri_dusme': raw.get('geri_dusme', [])},
-                         'aralik': [core_a, core_b], **({'delikler': delikler} if delikler else {})}
+                         'aralik': [core_a, core_b], **({'endlist_window':endlist_window} if endlist_window is not None else {}), **({'delikler': delikler} if delikler else {})}
                 if drive_doc is not None:
                     # Only durable immutable remote reference is persisted. Pending
                     # broker state defers without long wait; actual worker result stays.
@@ -536,7 +552,7 @@ def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir
             except BaseException:
                 if drive_doc is not None and not path.exists():drive_lifecycle.abandon(drive_doc)
                 raise
-            measurements.append({**value['olcum'], 'onbellek': False, 'parca_yolu': str(path)})
+            measurements.append({**value['olcum'], 'onbellek': False, 'parca_yolu': str(path), **({'endlist_window':endlist_window} if endlist_window is not None else {})})
             nokta(tamamlandi=True)  # son parça dahil; yalnız kalıcı kayıt gerçek ilerlemedir
         all_words.extend(value['kelimeler'])
     if measurements:
@@ -1522,7 +1538,8 @@ def ses_katmani(vod, dizin, cfg, report, *, drive_resolver=None):
     """Kahkaha/heyecan/yükseklik zaman çizelgesi; hata konuşma katmanını durdurmaz."""
     folder = pathlib.Path(dizin) / 'dokum' / vod['anahtar'].replace(':', '-')
     try:
-        c = klip_ses_olay.zaman_cizelgesi(folder, vod, imza, cfg, **({'drive_resolver':drive_resolver} if drive_resolver is not None else {}))
+        preferred=[m['parca_yolu'] for m in report.get('dokum_olcumleri',[]) if m.get('endlist_window') is not None]
+        c = klip_ses_olay.zaman_cizelgesi(folder, vod, imza, cfg, **({'drive_resolver':drive_resolver} if drive_resolver is not None else {}), **({'preferred_tail':preferred} if preferred else {}))
     except (OSError, ValueError, RuntimeError, ImportError) as e:
         from komixi_audio_cache import CacheBlocked
         if isinstance(e,CacheBlocked):raise

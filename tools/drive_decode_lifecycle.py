@@ -1,7 +1,7 @@
 """Staged decoder handoff. R4 Policy provides shared cumulative peak/temp cap.
 The caller must persist ASR result with immutable reference before final release."""
 from dataclasses import asdict
-import pathlib,hashlib
+import pathlib,hashlib,math
 from drive_lease_store import *
 from drive_receipt_contract import Chunk
 from komixi_audio_cache import CacheBlocked, _audio_receipt, _wav_ok, TourLedger
@@ -48,12 +48,30 @@ class DecodeLifecycle:
                 require(read(self.journal)==doc and doc.get('consumer'),'consumer identity')
                 atomic(self.journal,{k:v for k,v in doc.items() if k!='consumer'})
         except (DriveHold,OSError,ValueError,TypeError,KeyError) as e:raise CacheBlocked('ASR claim retained; reconcile') from e
+    def _record_gap(self,plan,nonce,dl,budget):
+        """Persist only normalized exact gap facts; never log playlist URLs or raw error text."""
+        partial=direct(dl.get('yol') or budget.target)
+        expected=budget.target.with_suffix(f'.delikli-{budget.rid}.wav')
+        require(partial==expected and not self.store.state.exists() and read(self.journal)=={'plan':plan,'state':'reserved','nonce':nonce},'incomplete local identity')
+        holes=dl.get('delikler');require(isinstance(holes,list) and 0<len(holes)<=4096,'incomplete source gaps')
+        normalized=[]
+        for h in holes:
+            require(isinstance(h,(list,tuple)) and len(h)==3 and type(h[0]) in (int,float) and type(h[1]) in (int,float) and math.isfinite(h[0]) and math.isfinite(h[1]) and h[0]<h[1],'source gap coordinates')
+            a,b=max(plan['start'],h[0]),min(plan['end'],h[1]);text=str(h[2]).lower()
+            kind='coverage' if 'hls listesi' in text else 'decode' if 'ses ' in text else 'segment'
+            if a<b:normalized.append([a,b,kind])
+        require(normalized,'source gap outside requested plan')
+        got=media(partial);file_identity=identity(partial)
+        atomic(self.journal,{'plan':plan,'state':'reserved','nonce':nonce,'failure':{'kind':'incomplete-source','gap_count':len(normalized),'ranges':normalized[:32],'partial':str(partial),'partial_sha256':got['sha256'],'partial_identity':file_identity,'reservation':budget.rid}})
+
     def prepare(self,plan,capacity,decode,*,now):
         """No decoder until signed quota admission, exact R4 budget and journal.
         A legacy C hit stays untouched; missing new data needs independent receipt."""
         try:
             existing=self.existing(plan)
             if existing is not None:return existing
+            from drive_reserved_recovery import blocked_source
+            require(not blocked_source(self,plan),'abandoned incomplete source; no automatic retry')
             require(not self.policy.hold,'Drive acquisition paused; retain existing refs')
             self.store.verify_mapping()
             d=signed(capacity,self.store.key,now=self._now(now),kind='decode_admission')
@@ -78,7 +96,9 @@ class DecodeLifecycle:
                 self.journal.unlink();return {'legacy':str(path)}
             self.store.verify_mapping()
             dl=decode(path,budget)
-            require(not dl.get('delikler'),'incomplete source audio retained')
+            if dl.get('delikler'):
+                self._record_gap(plan,nonce,dl,budget)
+                raise DriveHold('incomplete source audio retained')
             actual=pathlib.Path(dl.get('yol') or path);budget.complete(actual)
             require(actual==path,'unexpected managed result')
             got=media(actual);c=Chunk(plan['key'],got['size'],got['sha256'],got['md5'],got['pcm_sha256'],plan['start'],plan['end'])

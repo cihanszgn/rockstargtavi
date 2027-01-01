@@ -43,12 +43,25 @@ def _imza(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()[:20]
 
 
-def wav_parcalari(folder, vod, imza):
+def wav_parcalari(folder, vod, imza, *, preferred_tail=()):
     """Konuşma katmanının parça JSON'larından (aralik) WAV yolunu ve WAV'ın VOD saniyesini çıkarır.
     Yeni parçalarda açık ses yolu/saat sürümü önceliklidir; eski WAV adları yalnız
     eski kayıtlar için `imza([t0_epoch, sol, sag(, 'pdt2')])` ile bulunur."""
     folder = pathlib.Path(folder)
     selected = {}
+    # Only explicitly selected corrected ENDLIST records supersede old same-core artifacts.
+    # Unrelated earlier history and ordinary callers retain byte-for-byte old behavior.
+    preferred={}
+    if preferred_tail:
+        from komixi_audio_cache import CacheBlocked
+        for item in preferred_tail:
+            try:
+                path=pathlib.Path(item)
+                if path.parent.parent.resolve()!=folder.resolve() or path.is_symlink() or not path.is_file():raise ValueError()
+                value=json.loads(path.read_text(encoding='utf8'));a,b=value['aralik'];window=value['endlist_window']
+                if not isinstance(window,list) or len(window)!=2 or not window[0]<=a<b<=window[1] or path.stem.split('-end-')[-1]!=imza(window) or '-end-' not in path.stem or a in preferred:raise ValueError()
+                preferred[a]=path.resolve()
+            except (OSError,ValueError,TypeError,KeyError):raise CacheBlocked('corrected ENDLIST audio checkpoint unavailable') from None
     for path in sorted(folder.glob('*/*.json')):
         if path.parent.name in ('yargi', 'ses', 'ses_olay') or path.name.endswith('.worker.json'):
             continue
@@ -57,6 +70,7 @@ def wav_parcalari(folder, vod, imza):
             a, b = value['aralik']
         except (OSError, ValueError, KeyError, TypeError):
             continue
+        if a in preferred and path.resolve()!=preferred[a]:continue
         left, right = max(0, a - 15), min(vod['sure_sn'], b + 15)
         drive_ref=value.get('ses_drive_ref')
         if drive_ref:
@@ -114,12 +128,12 @@ def saniye_db(x, sr=16000):
     return (20 * np.log10(rms + 1e-9)).astype(np.float32)
 
 
-def zaman_cizelgesi(folder, vod, imza, ayar=None, etiketleyici=None, *, drive_resolver=None):
+def zaman_cizelgesi(folder, vod, imza, ayar=None, etiketleyici=None, *, drive_resolver=None, preferred_tail=()):
     """VOD saniyesine hizalı ses_db / gulme / heyecan dizileri; None = ses yok.
     Sonuç folder/ses_olay/<imza>.json olarak önbelleğe alınır."""
     import numpy as np
     cfg = {**AYAR, **(ayar or {})}
-    parts = wav_parcalari(folder, vod, imza)
+    parts = wav_parcalari(folder, vod, imza, preferred_tail=preferred_tail)
     n = int(math.ceil(vod['sure_sn']))
     if not parts:
         return None

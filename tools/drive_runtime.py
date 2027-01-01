@@ -74,7 +74,7 @@ class TemporaryBroker:
         require(int(self.clock())+120<self.activation['valid_until'],'temporary grant expired or near expiry')
         kinds={'identity':'direct_identity','capacity':'decode_admission','admission':'admission','upload':'receipt','receipt':'receipt','reopen':'reopen','restore':'reopen'}
         if self.activation.get('archive_allowed') is True:
-            kinds.update(archive_capacity='mp4_archive_capacity',archive_admission='mp4_archive_admission',archive_receipt='mp4_archive_receipt',archive_upload='mp4_archive_receipt',archive_verify='mp4_archive_receipt')
+            kinds.update(decode_absence='decode_absence',archive_capacity='mp4_archive_capacity',archive_admission='mp4_archive_admission',archive_receipt='mp4_archive_receipt',archive_upload='mp4_archive_receipt',archive_verify='mp4_archive_receipt')
         require(mode in kinds,'temporary RPC operation')
         ans=self.broker.rpc(mode,*args,activation=dict(self.activation))
         if ans is None and mode in ('receipt','archive_receipt','archive_verify'):return None

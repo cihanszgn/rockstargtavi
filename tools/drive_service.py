@@ -198,15 +198,26 @@ def archive_op(x,db,a,token,qfree,key):
     db.execute("UPDATE archives SET state='verified' WHERE key=?",(d['key'],));db.commit()
     return sign(key,{'kind':'mp4_archive_receipt','request_sha256':rq,'archive_key':d['key'],'owner':a['owner'],'parent':a['parent'],'private':True,'file_id':fid,'size':d['size'],'sha256':d['sha256'],'md5':d['md5'],'role':d['role'],'clip':d['clip'],**(binding if temp else {})},a['valid_until'] if temp else None)
 
+def validate_decode_absence(doc,a):
+    require(isinstance(doc,dict) and set(doc)=={'kind','plan','nonce'} and doc['kind']=='decode-absence-v1' and isinstance(doc['nonce'],str) and re.fullmatch(r'[a-f0-9]{64}',doc['nonce']),'decode absence request')
+    p=doc['plan'];require(isinstance(p,dict) and set(p)=={'kind','key','folder','name','seconds','start','end','owner','parent'} and p['kind']=='decode-plan' and p['owner']==a['owner'] and p['parent']==a['parent'],'decode absence plan owner')
+    folder=pathlib.PureWindowsPath(p['folder']);name=p['name']
+    require(folder.is_absolute() and folder.parent.name=='dokum' and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*',folder.name) and '..' not in folder.name and isinstance(name,str) and re.fullmatch(r'[a-f0-9]{20}\.wav',name),'decode absence plan path')
+    require(type(p['start']) in (int,float) and type(p['end']) in (int,float) and type(p['seconds']) in (int,float) and 0<=p['start']<p['end'] and 0<p['seconds']<=330 and abs(p['end']-p['start']-p['seconds'])<.001,'decode absence timeline')
+    require(p['key']==digest({'vod':folder.name,'name':name,'start':p['start'],'end':p['end'],'version':'drive-audio-v1'}),'decode absence key')
+    return p
 def run(x):
-    require(isinstance(x,dict) and x.get('mode') in ('identity','capacity','admission','upload','receipt','reopen','restore','archive_receipt','archive_upload','archive_verify','archive_admission','archive_capacity'),'operation')
+    require(isinstance(x,dict) and x.get('mode') in ('identity','capacity','admission','upload','receipt','reopen','restore','archive_receipt','archive_upload','archive_verify','archive_admission','archive_capacity','decode_absence'),'operation')
     a=activation();mode=x['mode']; temp=temporary(a)
     if temp:
         temp_window(a)
         binding=temp_binding(a)
         require(x.get('activation')==binding,'temporary RPC activation/seal mismatch')
         require(not mode.startswith('archive_') or a.get('archive_allowed') is True,'temporary grant does not authorize MP4 archive or cleanup')
-    else:require('activation' not in x and mode not in ('archive_admission','archive_capacity'),'temporary RPC not valid for Personal')
+    else:require('activation' not in x and mode not in ('archive_admission','archive_capacity','decode_absence'),'temporary RPC not valid for Personal')
+    if mode=='decode_absence':
+        require(temp and a.get('archive_allowed') is True and set(x)=={'mode','doc','activation'},'exact temporary absence RPC')
+        validate_decode_absence(x.get('doc'),a)
     if mode=='archive_capacity':
         require(temp and a.get('archive_allowed') is True and x.get('doc')==capacity_descriptor(a['owner'],a['parent']) and set(x)=={'mode','doc','activation'},'exact prospective archive capacity request')
     if temp and mode.startswith('archive_') and mode!='archive_capacity':
@@ -222,6 +233,12 @@ def run(x):
     doc=x['doc'];require(isinstance(doc,dict) and doc.get('owner',a['owner'])==a['owner'] and doc.get('parent',a['parent'])==a['parent'],'request identity')
     db=db_open(a) if temp else db_open()
     try:
+        if mode=='decode_absence':
+            p=validate_decode_absence(doc,a);db.execute('BEGIN IMMEDIATE')
+            try:
+                temp_window(a);require(unresolved(db)==0 and db.execute('SELECT COUNT(*) FROM ops WHERE key=?',(p['key'],)).fetchone()[0]==0,'remote operation exists or unresolved')
+                return receipt({'kind':'decode_absence','request_sha256':digest(doc),'plan_sha256':digest(p),'chunk_key':p['key'],'nonce':doc['nonce'],'remote_op_absent':True,'unresolved':0,'owner':a['owner'],'parent':a['parent']})
+            finally:db.rollback()
         if mode=='archive_capacity':
             require(temp and a.get('archive_allowed') is True and doc==capacity_descriptor(a['owner'],a['parent']) and set(x)=={'mode','doc','activation'},'exact prospective archive capacity request')
             db.execute('BEGIN IMMEDIATE')

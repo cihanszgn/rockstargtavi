@@ -26,6 +26,7 @@ WORKFLOW_ONLY = frozenset((
     'tools/drive_mount_mapping.py',
     'tools/drive_mp4_archive.py',
     'tools/drive_receipt_contract.py',
+    'tools/drive_reserved_recovery.py',
     'tools/drive_runtime.py',
     'tools/drive_service.py',
     'tools/gorsel_cek.py',

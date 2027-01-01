@@ -180,6 +180,18 @@ class TourLedger:
                 rows[rid]={'bytes':charge,'complete':True,'target':'drive-'+key[:20]+'/'+key[:20]+'.wav','actual':bytes_needed};self._write(rows)
                 return rid
         except (OSError,KilitDolu) as e:raise CacheBlocked('external audio ledger busy; hold') from e
+    def abandon_exact(self,rid,prior,actual):
+        """Retire only the exact failed reservation; full charged bytes never refunded."""
+        from klip_kilit import kisa_kilit,KilitDolu
+        if not isinstance(prior,dict) or set(prior)!={'bytes','complete','target','actual'} or prior['complete'] is not False or prior['actual']!=0 or type(actual) is not int or not 0<actual<=prior['bytes']:raise CacheBlocked('exact abandoned reservation identity')
+        final={**prior,'complete':True,'actual':actual}
+        try:
+            with kisa_kilit(_direct(self.root/'.admission'),5):
+                rows=self._read()
+                if rows.get(rid)==final:return
+                if rows.get(rid)!=prior:raise CacheBlocked('abandoned reservation changed')
+                rows[rid]=final;self._write(rows)
+        except (OSError,KilitDolu) as e:raise CacheBlocked('abandoned reservation held') from e
     def complete(self,rid,actual,charged):
         from klip_kilit import kisa_kilit,KilitDolu
         try:
