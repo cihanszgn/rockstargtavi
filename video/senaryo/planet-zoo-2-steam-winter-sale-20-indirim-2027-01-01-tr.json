@@ -1,0 +1,91 @@
+{
+ "id": "planet-zoo-2-steam-winter-sale-20-indirim-2027-01-01",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "%20 indirim için son günler. Planet Zoo 2, Steam Winter Sale fırsatında.",
+   "veri": {
+    "ust_etiket": "STEAM WINTER SALE",
+    "baslik": "Planet Zoo 2 %20 İndirimde",
+    "vurgu": [
+     "%20 İndirimde"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PLANET ZOO 2",
+    "alt": "Steam Winter Sale %20 indirim"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Oyunda suda yaşayan ve uçan türlerle hayvanat bahçeleri kurup hayvanları Wildlife Reserves alanlarına salabiliyorsun. Son ücretsiz güncelleme mevsimsel kürkler ve Seasonal Aesthetic Slider getirdi.",
+   "veri": {
+    "baslik": "ÖNE ÇIKAN İÇERİKLER",
+    "maddeler": [
+     {
+      "metin": "Tamamen suda yaşayan ve uçan türler"
+     },
+     {
+      "metin": "Geniş Wildlife Reserves alanlarına salım"
+     },
+     {
+      "metin": "Mevsimsel kürkler ve Seasonal Aesthetic Slider"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ÜCRETSİZ GÜNCELLEME",
+    "alt": "Mevsimsel kürkler ve geçiş aracı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Kampanya 4 Ocak'ta bitiyor; yeni başlayanlar için Steam sayfasında video rehberi de var.",
+   "veri": {
+    "etiket": "İNDİRİM BİTİŞİ",
+    "tarih": "4 Ocak",
+    "not": "Steam Winter Sale %20 indirim"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "SON GÜN 4 OCAK",
+    "alt": "Steam sayfasında video rehberi"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sen %20 indirimle alacak mısın?",
+   "veri": {
+    "cagri": "DETAYLAR SİTEMİZDE",
+    "alt": "Control A Game'de hemen oku"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Resmî Steam indirim haberi"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

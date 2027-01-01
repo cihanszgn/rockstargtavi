@@ -1,0 +1,91 @@
+{
+ "id": "planet-zoo-2-steam-winter-sale-20-indirim-2027-01-01",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Save 20% before the sale ends. Planet Zoo 2 is discounted in the Steam Winter Sale.",
+   "veri": {
+    "ust_etiket": "STEAM WINTER SALE",
+    "baslik": "Planet Zoo 2 Is 20% Off",
+    "vurgu": [
+     "20% Off"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PLANET ZOO 2",
+    "alt": "20% off in Steam Winter Sale"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "You can build zoos with fully aquatic and flying species and release animals into Wildlife Reserves. The latest free update adds seasonal coats for the Hare and Przewalski’s horse plus the Seasonal Aesthetic Slider.",
+   "veri": {
+    "baslik": "WHAT IS INCLUDED",
+    "maddeler": [
+     {
+      "metin": "Fully aquatic and flying animal species"
+     },
+     {
+      "metin": "Release animals into Wildlife Reserves"
+     },
+     {
+      "metin": "Seasonal coats and Seasonal Aesthetic Slider"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "FREE UPDATE",
+    "alt": "Seasonal coats and season slider"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "The offer ends January 4, and newcomers can also check out a video guide on the Steam page.",
+   "veri": {
+    "etiket": "SALE ENDS",
+    "tarih": "January 4",
+    "not": "20% off on Steam"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "ENDS JANUARY 4",
+    "alt": "Includes a beginner video guide"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Will you grab it before January 4?",
+   "veri": {
+    "cagri": "READ ON OUR SITE",
+    "alt": "Full details on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Official Steam sale news"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

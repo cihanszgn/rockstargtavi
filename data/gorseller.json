@@ -743,6 +743,12 @@
   "en": 1920,
   "boy": 1080
  },
+ "gang-of-dragon-toshihiro-nagoshi-nagoshi-studio-kapanis-aciklamasi-2027-01-01": {
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4146000/ea3dd5bef379dc1a5fcd78fe25b6f359bc767efc/header.jpg",
+  "kaynak": "Steam",
+  "en": 460,
+  "boy": 215
+ },
  "god-save-birmingham-devolver-digital-mart-2027": {
   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3073940/6eb9797b4340483464a0442c711bbd2269fe1125/header.jpg",
   "kaynak": "Steam",
@@ -1307,6 +1313,12 @@
  },
  "planet-zoo-2-noel-workshop-yapimlari-paylasim-kodlari-2026-12-24": {
   "url": "https://clan.fastly.steamstatic.com/images/46141241/c9b37a4ff7bf3f5d2137f32b8b14e701ccfbd332.png",
+  "kaynak": "Steam",
+  "en": 800,
+  "boy": 450
+ },
+ "planet-zoo-2-steam-winter-sale-20-indirim-2027-01-01": {
+  "url": "https://clan.fastly.steamstatic.com/images/46141241/f365cb57e8448e7417bab1150c6143be4904742c.png",
   "kaynak": "Steam",
   "en": 800,
   "boy": 450

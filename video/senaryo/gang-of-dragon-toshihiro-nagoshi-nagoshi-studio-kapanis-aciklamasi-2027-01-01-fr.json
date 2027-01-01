@@ -1,0 +1,92 @@
+{
+ "id": "gang-of-dragon-toshihiro-nagoshi-nagoshi-studio-kapanis-aciklamasi-2027-01-01",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Il promet de revenir à ses racines. Toshihiro Nagoshi se serait exprimé pour la première fois après la fermeture.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Nagoshi sort enfin du silence",
+    "vurgu": [
+     "sort",
+     "silence"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GANG OF DRAGON",
+    "alt": "Selon VGC, non confirmé"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Selon VGC, Nagoshi a affirmé aller bien lors d'un direct Famitsu et s'est excusé de ne pas livrer Gang of Dragon.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "VGC",
+    "alinti": "Nagoshi aurait assuré aller bien et s'est excusé de ne pas avoir livré Gang of Dragon."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "ARTICLE VGC",
+    "alt": "Aucune confirmation officielle"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Fondé en 2021 avec NetEase, le studio a annoncé Gang of Dragon en décembre 2025. Le financement a été coupé, puis la fermeture confirmée en novembre.",
+   "veri": {
+    "baslik": "LES FAITS CLÉS",
+    "maddeler": [
+     {
+      "metin": "Nagoshi Studio fondé en 2021 avec NetEase"
+     },
+     {
+      "metin": "Gang of Dragon annoncé en décembre 2025"
+     },
+     {
+      "metin": "Financement coupé, fermeture confirmée en novembre"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "NAGOSHI STUDIO",
+    "alt": "Rappel des faits"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Quel genre de jeu attendez-vous maintenant de Nagoshi ?",
+   "veri": {
+    "cagri": "Quel projet attendez-vous ensuite ?",
+    "alt": "Tout lire sur Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Toute l'actu en ligne"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

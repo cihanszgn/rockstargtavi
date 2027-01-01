@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"7a3baca6a812",
+"9914746feb21",
 "2027-01-01"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"f01fd45681f5",
+"6cec339d7f12",
 "2027-01-01"
 ],
 "de/spiele/apex-legends.html": [
@@ -523,6 +523,10 @@
 "814f2d0dd443",
 "2026-12-04"
 ],
+"de/thema/planetzoo2.html": [
+"a35038bc8f1b",
+"2027-01-01"
+],
 "de/thema/playstation.html": [
 "7fb73315a1d9",
 "2027-01-01"
@@ -572,7 +576,7 @@
 "2027-01-01"
 ],
 "de/thema/steam.html": [
-"83fede774f1d",
+"31d64f86832c",
 "2027-01-01"
 ],
 "de/thema/steamawards.html": [
@@ -608,12 +612,12 @@
 "2027-01-01"
 ],
 "de/thema/tur-haber.html": [
-"6bdca661ceae",
+"30a06abcbd08",
 "2027-01-01"
 ],
 "de/thema/tur-indirim.html": [
-"dfaa5dfdb72e",
-"2026-12-31"
+"52e373c9849e",
+"2027-01-01"
 ],
 "de/thema/tur-ucretsiz.html": [
 "8acd2132ed5d",
@@ -700,7 +704,7 @@
 "2027-01-01"
 ],
 "en/game-news.html": [
-"1d5ecb93c9f4",
+"593eff78a010",
 "2027-01-01"
 ],
 "en/game/apex-legends.html": [
@@ -988,7 +992,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"9381fb24fdb2",
+"3883884697ac",
 "2027-01-01"
 ],
 "en/languages.html": [
@@ -1207,6 +1211,10 @@
 "f62ec96138de",
 "2026-12-04"
 ],
+"en/tag/planetzoo2.html": [
+"4216c005b2de",
+"2027-01-01"
+],
 "en/tag/playstation.html": [
 "503d33edea83",
 "2027-01-01"
@@ -1256,7 +1264,7 @@
 "2027-01-01"
 ],
 "en/tag/steam.html": [
-"84b52cc57ef2",
+"df5371d1f75b",
 "2027-01-01"
 ],
 "en/tag/steamawards.html": [
@@ -1292,12 +1300,12 @@
 "2027-01-01"
 ],
 "en/tag/tur-haber.html": [
-"a3f58d8d0022",
+"278d0e4de3c5",
 "2027-01-01"
 ],
 "en/tag/tur-indirim.html": [
-"baf5a59927f5",
-"2026-12-31"
+"189ec8cedbb3",
+"2027-01-01"
 ],
 "en/tag/tur-ucretsiz.html": [
 "9b33817722cb",
@@ -1448,7 +1456,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"c9d877e26bde",
+"3ea446cf47ab",
 "2027-01-01"
 ],
 "es/juego/apex-legends.html": [
@@ -1668,7 +1676,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"4bcf12e41e22",
+"c9a09f827bc7",
 "2027-01-01"
 ],
 "es/ofertas.html": [
@@ -1879,6 +1887,10 @@
 "a07e59b8a093",
 "2026-12-04"
 ],
+"es/tema/planetzoo2.html": [
+"4de903983557",
+"2027-01-01"
+],
 "es/tema/playstation.html": [
 "90162bc93b6e",
 "2027-01-01"
@@ -1928,7 +1940,7 @@
 "2027-01-01"
 ],
 "es/tema/steam.html": [
-"54714344e023",
+"94f94e3fd19c",
 "2027-01-01"
 ],
 "es/tema/steamawards.html": [
@@ -1964,12 +1976,12 @@
 "2027-01-01"
 ],
 "es/tema/tur-haber.html": [
-"33cdacfe9c43",
+"dfb2301789b9",
 "2027-01-01"
 ],
 "es/tema/tur-indirim.html": [
-"e0f6c2439674",
-"2026-12-31"
+"4429d7075b6f",
+"2027-01-01"
 ],
 "es/tema/tur-ucretsiz.html": [
 "7ea66445548f",
@@ -2223,6 +2235,10 @@
 "5ab706fa9938",
 "2026-12-04"
 ],
+"etiket/planetzoo2.html": [
+"1d84f9d8078d",
+"2027-01-01"
+],
 "etiket/playstation.html": [
 "8fc0b996be5a",
 "2027-01-01"
@@ -2272,7 +2288,7 @@
 "2027-01-01"
 ],
 "etiket/steam.html": [
-"86bc03f09997",
+"7e4c049b35a0",
 "2027-01-01"
 ],
 "etiket/steamawards.html": [
@@ -2308,12 +2324,12 @@
 "2027-01-01"
 ],
 "etiket/tur-haber.html": [
-"064cfbb7cf53",
+"26e428583b36",
 "2027-01-01"
 ],
 "etiket/tur-indirim.html": [
-"37777291e283",
-"2026-12-31"
+"7c3aaf6b42a2",
+"2027-01-01"
 ],
 "etiket/tur-ucretsiz.html": [
 "5bb13881b328",
@@ -2380,7 +2396,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"3ca307cdf9de",
+"fe84eb344ea3",
 "2027-01-01"
 ],
 "fr/calendrier-sorties.html": [
@@ -2468,7 +2484,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"8b2644312147",
+"67ce812d5dd1",
 "2027-01-01"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2895,6 +2911,10 @@
 "d3fa2ec5d33a",
 "2026-12-04"
 ],
+"fr/sujet/planetzoo2.html": [
+"df5df20692a8",
+"2027-01-01"
+],
 "fr/sujet/playstation.html": [
 "5f5ce31fba4b",
 "2027-01-01"
@@ -2944,7 +2964,7 @@
 "2027-01-01"
 ],
 "fr/sujet/steam.html": [
-"f27b9729c957",
+"11ab7853c17b",
 "2027-01-01"
 ],
 "fr/sujet/steamawards.html": [
@@ -2980,12 +3000,12 @@
 "2027-01-01"
 ],
 "fr/sujet/tur-haber.html": [
-"a4d6a472346f",
+"6fa611bb8f8e",
 "2027-01-01"
 ],
 "fr/sujet/tur-indirim.html": [
-"df2ac315921b",
-"2026-12-31"
+"ac17bbdbf16f",
+"2027-01-01"
 ],
 "fr/sujet/tur-ucretsiz.html": [
 "0f65a40dfea2",
@@ -3084,7 +3104,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"ca53cb187a30",
+"02d65d3b0891",
 "2027-01-01"
 ],
 "indirimler.html": [
@@ -3104,7 +3124,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"ab1be52c3e61",
+"d6142441b0f5",
 "2027-01-01"
 ],
 "nl/games/apex-legends.html": [
@@ -3396,7 +3416,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"bf661d305726",
+"da240f825aa0",
 "2027-01-01"
 ],
 "nl/nieuws.html": [
@@ -3595,6 +3615,10 @@
 "2449ee71f76e",
 "2026-12-04"
 ],
+"nl/onderwerp/planetzoo2.html": [
+"c9c7be092e2a",
+"2027-01-01"
+],
 "nl/onderwerp/playstation.html": [
 "2a032328ce5c",
 "2027-01-01"
@@ -3644,7 +3668,7 @@
 "2027-01-01"
 ],
 "nl/onderwerp/steam.html": [
-"98e9e0749a82",
+"136d27829c13",
 "2027-01-01"
 ],
 "nl/onderwerp/steamawards.html": [
@@ -3680,12 +3704,12 @@
 "2027-01-01"
 ],
 "nl/onderwerp/tur-haber.html": [
-"95c3f47d01a1",
+"413e0331c38a",
 "2027-01-01"
 ],
 "nl/onderwerp/tur-indirim.html": [
-"301b019ef1cc",
-"2026-12-31"
+"806dbba627f6",
+"2027-01-01"
 ],
 "nl/onderwerp/tur-ucretsiz.html": [
 "e939ff1e3881",
@@ -3768,7 +3792,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"6f2e1e803a7e",
+"480c81f3f1d8",
 "2027-01-01"
 ],
 "oyun/apex-legends.html": [
@@ -4351,6 +4375,10 @@
 "104acad386fa",
 "2026-12-04"
 ],
+"zh/huati/planetzoo2.html": [
+"7e70f0a9d32b",
+"2027-01-01"
+],
 "zh/huati/playstation.html": [
 "839d3f339804",
 "2027-01-01"
@@ -4400,7 +4428,7 @@
 "2027-01-01"
 ],
 "zh/huati/steam.html": [
-"d27325c44482",
+"c137e53ea475",
 "2027-01-01"
 ],
 "zh/huati/steamawards.html": [
@@ -4436,12 +4464,12 @@
 "2027-01-01"
 ],
 "zh/huati/tur-haber.html": [
-"0f79f1f533db",
+"8f3f6ab20e78",
 "2027-01-01"
 ],
 "zh/huati/tur-indirim.html": [
-"6f9ae3d6d470",
-"2026-12-31"
+"5e8cadac9157",
+"2027-01-01"
 ],
 "zh/huati/tur-ucretsiz.html": [
 "a5f81f8bfa84",
@@ -4504,7 +4532,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"b99ffc93da89",
+"ca73de72b706",
 "2027-01-01"
 ],
 "zh/laiyuan.html": [
@@ -4528,7 +4556,7 @@
 "2027-01-01"
 ],
 "zh/youxi-xinwen.html": [
-"8273f2c585b2",
+"91fa5829e504",
 "2027-01-01"
 ],
 "zh/youxi/apex-legends.html": [

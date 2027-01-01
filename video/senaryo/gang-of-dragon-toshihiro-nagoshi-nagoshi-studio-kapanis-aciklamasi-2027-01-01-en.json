@@ -1,0 +1,92 @@
+{
+ "id": "gang-of-dragon-toshihiro-nagoshi-nagoshi-studio-kapanis-aciklamasi-2027-01-01",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "He vowed to return to his roots. Toshihiro Nagoshi reportedly spoke for the first time after Nagoshi Studio closed.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Nagoshi breaks silence on closure",
+    "vurgu": [
+     "breaks",
+     "silence"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GANG OF DRAGON",
+    "alt": "Reported by VGC, unconfirmed"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "According to VGC, Nagoshi appeared on a Famitsu stream, said he is doing fine, and apologized for Gang of Dragon.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "VGC",
+    "alinti": "Nagoshi reportedly said he is doing fine and apologized for not delivering Gang of Dragon."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "VGC REPORT",
+    "alt": "No official confirmation yet"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Formed in 2021 with NetEase backing, the studio unveiled Gang of Dragon in December 2025 before funding was cut.",
+   "veri": {
+    "baslik": "TIMELINE SO FAR",
+    "maddeler": [
+     {
+      "metin": "Nagoshi Studio formed in 2021 with NetEase"
+     },
+     {
+      "metin": "Gang of Dragon announced in December 2025"
+     },
+     {
+      "metin": "Funding cut and closure confirmed by November"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "NAGOSHI STUDIO",
+    "alt": "Key milestones"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. What game do you want Nagoshi to make next?",
+   "veri": {
+    "cagri": "What should Nagoshi make next?",
+    "alt": "Full report on Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Full coverage online"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

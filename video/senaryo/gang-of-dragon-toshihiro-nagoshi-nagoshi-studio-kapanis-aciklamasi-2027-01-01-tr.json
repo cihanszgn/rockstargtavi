@@ -1,0 +1,92 @@
+{
+ "id": "gang-of-dragon-toshihiro-nagoshi-nagoshi-studio-kapanis-aciklamasi-2027-01-01",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Köklerine dönme sözü verdi. Toshihiro Nagoshi, stüdyo kapanışı sonrası ilk kez konuştu.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "Nagoshi sessizliğini bozdu",
+    "vurgu": [
+     "sessizliğini",
+     "bozdu"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GANG OF DRAGON",
+    "alt": "VGC aktarımı, resmî teyit yok"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "VGC'nin aktardığına göre Nagoshi, Famitsu yayınında iyi olduğunu söyleyip Gang of Dragon için özür diledi.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "VGC",
+    "alinti": "Nagoshi iyi olduğunu söyledi ve Gang of Dragon'ı teslim edemediği için özür diledi."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "VGC HABERİ",
+    "alt": "Doğrulanmamış aktarım"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "2021'de kurulan stüdyonun 2025'te duyurulan oyununa finansman kesildi, kapanış Kasım'da doğrulandı.",
+   "veri": {
+    "baslik": "SÜRECİN ÖZETİ",
+    "maddeler": [
+     {
+      "metin": "Nagoshi Studio 2021'de NetEase desteğiyle kuruldu"
+     },
+     {
+      "metin": "Gang of Dragon Aralık 2025'te duyuruldu"
+     },
+     {
+      "metin": "Finansman kesildi, kapanış Kasım'da doğrulandı"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "NAGOSHI STUDIO",
+    "alt": "Kapanış süreci"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Nagoshi'den nasıl bir oyun bekliyorsun?",
+   "veri": {
+    "cagri": "Sence Nagoshi'nin yeni projesi ne olur?",
+    "alt": "Ayrıntılar Control A Game'de"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Tüm haberler sitede"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

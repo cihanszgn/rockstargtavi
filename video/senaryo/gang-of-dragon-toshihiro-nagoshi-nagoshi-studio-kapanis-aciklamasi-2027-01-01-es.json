@@ -1,0 +1,92 @@
+{
+ "id": "gang-of-dragon-toshihiro-nagoshi-nagoshi-studio-kapanis-aciklamasi-2027-01-01",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Prometió volver a sus raíces. Toshihiro Nagoshi habría hablado por primera vez tras el cierre de Nagoshi Studio.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Nagoshi rompe el silencio",
+    "vurgu": [
+     "rompe",
+     "silencio"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "GANG OF DRAGON",
+    "alt": "Según VGC, sin confirmación"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Según VGC, Nagoshi apareció en un directo de Famitsu, afirmó estar bien y pidió disculpas por no entregar Gang of Dragon.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "VGC",
+    "alinti": "Nagoshi habría dicho estar bien y pidió disculpas por no poder entregar Gang of Dragon."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "REPORTE DE VGC",
+    "alt": "Sin confirmación oficial"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Fundado en 2021 con apoyo de NetEase, el estudio anunció Gang of Dragon en diciembre de 2025 y su cierre se confirmó en noviembre.",
+   "veri": {
+    "baslik": "CRONOLOGÍA",
+    "maddeler": [
+     {
+      "metin": "Nagoshi Studio se fundó en 2021 con NetEase"
+     },
+     {
+      "metin": "Gang of Dragon se anunció en diciembre de 2025"
+     },
+     {
+      "metin": "Sin financiación; cierre confirmado en noviembre"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "NAGOSHI STUDIO",
+    "alt": "Resumen del cierre"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Qué tipo de juego esperas ahora de Nagoshi?",
+   "veri": {
+    "cagri": "¿Qué juego esperas de Nagoshi?",
+    "alt": "Detalles en Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Más noticias en la web"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

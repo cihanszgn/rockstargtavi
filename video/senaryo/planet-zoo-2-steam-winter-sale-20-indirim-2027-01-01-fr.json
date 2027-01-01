@@ -1,0 +1,91 @@
+{
+ "id": "planet-zoo-2-steam-winter-sale-20-indirim-2027-01-01",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Derniers jours pour économiser 20 %. Planet Zoo 2 est en promotion pendant la Steam Winter Sale.",
+   "veri": {
+    "ust_etiket": "STEAM WINTER SALE",
+    "baslik": "Planet Zoo 2 à -20 % sur Steam",
+    "vurgu": [
+     "-20 %"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PLANET ZOO 2",
+    "alt": "-20 % sur Steam Winter Sale"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Créez des zoos avec des espèces aquatiques et volantes et relâchez vos animaux dans de vastes Wildlife Reserves. La dernière mise à jour gratuite ajoute des pelages saisonniers et le Seasonal Aesthetic Slider.",
+   "veri": {
+    "baslik": "CONTENU ET MISE À JOUR",
+    "maddeler": [
+     {
+      "metin": "Espèces entièrement aquatiques et volantes"
+     },
+     {
+      "metin": "Animaux relâchés dans des Wildlife Reserves"
+     },
+     {
+      "metin": "Pelages saisonniers et Seasonal Aesthetic Slider"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "MISE À JOUR GRATUITE",
+    "alt": "Pelages et curseur des saisons"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "L'offre se termine le 4 janvier et un guide vidéo est disponible sur la page Steam.",
+   "veri": {
+    "etiket": "FIN DE LA PROMO",
+    "tarih": "4 janvier",
+    "not": "20 % de réduction sur Steam"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "JUSQU'AU 4 JANVIER",
+    "alt": "Guide vidéo inclus sur Steam"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Allez-vous profiter de cette réduction de 20 % ?",
+   "veri": {
+    "cagri": "TOUT SUR NOTRE SITE",
+    "alt": "À lire sur Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Annonce officielle sur Steam"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
