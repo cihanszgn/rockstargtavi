@@ -63,15 +63,10 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Dedicated Komixi identity network
-        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c
-        with:
-          oauth-client-id: ${{ vars.KOMIXI_WIF_CLIENT_ID }}
-          audience: ${{ vars.KOMIXI_WIF_AUDIENCE }}
-          tags: tag:komixi-github
-          args: --accept-routes=false
       - name: Signed identity only (no upload)
         env:
+          KOMIXI_WIF_CLIENT_ID: ${{ vars.KOMIXI_WIF_CLIENT_ID }}
+          KOMIXI_WIF_AUDIENCE: ${{ vars.KOMIXI_WIF_AUDIENCE }}
           KOMIXI_PRIVATE_SESSION_REMOTE: '1'
           KOMIXI_PRIVATE_SESSION_CANARY_ONLY: '1'
           KOMIXI_PRIVATE_SESSION_ORACLE_HOST: ${{ secrets.KOMIXI_PRIVATE_SESSION_ORACLE_HOST }}
