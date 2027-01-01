@@ -1,0 +1,91 @@
+{
+ "id": "skyblivion-cikis-tarihi-20-mart-2027-2027-01-01",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "March 20, 2027 is reportedly the date. According to PC Gamer, Skyblivion may launch then, though we have no official confirmation yet.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Skyblivion on March 20, 2027?",
+    "vurgu": [
+     "March 20, 2027"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PC GAMER REPORT",
+    "alt": "No official confirmation yet"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "That date marks the anniversary of the original Oblivion launch on March 20, 2006, alongside over half an hour of new developer diary footage.",
+   "veri": {
+    "etiket": "REPORTED LAUNCH",
+    "tarih": "March 20, 2027",
+    "not": "Original Oblivion launched March 20, 2006"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "ANNIVERSARY DATE",
+    "alt": "In development since 2012"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "PC Gamer reports every flower, stone, and bandit was hand-placed, cities and items were rebuilt, and all nine Oblivion DLC packs are planned post-launch.",
+   "veri": {
+    "baslik": "REPORTED HIGHLIGHTS",
+    "maddeler": [
+     {
+      "metin": "Hand-placed world, no procedural generation"
+     },
+     {
+      "metin": "Expanded cities and recreated items"
+     },
+     {
+      "metin": "All nine Oblivion DLC packs planned"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "KEY DETAILS",
+    "alt": "Includes Shivering Isles"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Would you play Skyblivion or Oblivion: Remastered?",
+   "veri": {
+    "cagri": "Read the full story",
+    "alt": "Visit Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Share your pick in the comments"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

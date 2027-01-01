@@ -1,0 +1,126 @@
+{
+ "id": "ps5-2027-basi-en-cok-beklenen-14-oyun-2027-01-01",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Les sorties PS5 de début 2027 sont datées. PlayStation Blog dévoile les 14 jeux les plus attendus de ce début d'année.",
+   "veri": {
+    "ust_etiket": "AGENDA PS5",
+    "baslik": "14 jeux PS5 attendus début 2027",
+    "vurgu": [
+     "14",
+     "PS5"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PLAYSTATION BLOG",
+    "alt": "Sélection officielle du 1er janvier"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "En janvier arrivent Stranger Than Heaven et Ananta le 15, Forza Horizon 6 le 26 et Until Dawn 2 le 28.",
+   "veri": {
+    "baslik": "SORTIES DE JANVIER",
+    "maddeler": [
+     {
+      "metin": "15 janvier : Stranger Than Heaven & Ananta"
+     },
+     {
+      "metin": "26 janvier : Forza Horizon 6"
+     },
+     {
+      "metin": "28 janvier : Until Dawn 2"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "JANVIER 2027",
+    "alt": "Action, RPG, course et horreur"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "En mars et avril arrivent Wo Long 2: Wings of Ember le 4, Gundam Rogue Orbit le 5 et Spyro: A Realm Beyond le 2 avril.",
+   "veri": {
+    "baslik": "MARS ET AVRIL",
+    "maddeler": [
+     {
+      "metin": "4 mars : Wo Long 2: Wings of Ember"
+     },
+     {
+      "metin": "5 mars : Gundam Rogue Orbit"
+     },
+     {
+      "metin": "2 avril : Spyro: A Realm Beyond"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "MARS–AVRIL 2027",
+    "alt": "Le retour de grandes licences"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Au total, la sélection compte 14 jeux PS5, à partir du 15 janvier.",
+   "veri": {
+    "baslik": "BILAN PS5",
+    "platformlar": [
+     "PS5"
+    ],
+    "sayilar": [
+     {
+      "deger": "14",
+      "etiket": "JEUX PS5"
+     }
+    ],
+    "not": "Sélection officielle PlayStation Blog"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "DÉBUT 2027",
+    "alt": "Dates confirmées sur PS5"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Quel jeu attends-tu le plus ?",
+   "veri": {
+    "cagri": "LA LISTE SUR NOTRE SITE",
+    "alt": "Control A Game — PlayStation 5"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Calendrier PS5 de 2027"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "id": "ps5-2027-basi-en-cok-beklenen-14-oyun-2027-01-01",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "PS5'in 2027 başı oyun takvimi netleşti. PlayStation Blog, en çok beklenen 14 oyunu tarihleriyle paylaştı.",
+   "veri": {
+    "ust_etiket": "PS5 TAKVİMİ",
+    "baslik": "2027 Başının 14 PS5 Oyunu",
+    "vurgu": [
+     "14 PS5",
+     "2027"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PLAYSTATION BLOG",
+    "alt": "1 Ocak 2027 resmi listesi"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Ocakta Stranger Than Heaven, Ananta, Forza Horizon 6 ve Until Dawn 2 geliyor.",
+   "veri": {
+    "baslik": "OCAK ÇIKIŞLARI",
+    "maddeler": [
+     {
+      "metin": "15 Ocak: Stranger Than Heaven & Ananta"
+     },
+     {
+      "metin": "26 Ocak: Forza Horizon 6"
+     },
+     {
+      "metin": "28 Ocak: Until Dawn 2"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "OCAK 2027",
+    "alt": "Aksiyon, RPG, yarış ve korku"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Mart ve Nisanda Wo Long 2: Wings of Ember, Gundam Rogue Orbit ve Spyro: A Realm Beyond var.",
+   "veri": {
+    "baslik": "MART VE NİSAN",
+    "maddeler": [
+     {
+      "metin": "4 Mart: Wo Long 2: Wings of Ember"
+     },
+     {
+      "metin": "5 Mart: Gundam Rogue Orbit"
+     },
+     {
+      "metin": "2 Nisan: Spyro: A Realm Beyond"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "MART–NİSAN",
+    "alt": "Büyük seriler geri dönüyor"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Takvim 15 Ocak'ta açılıyor, listede toplam 14 PS5 oyunu var.",
+   "veri": {
+    "baslik": "PS5 TAKVİM ÖZETİ",
+    "platformlar": [
+     "PS5"
+    ],
+    "sayilar": [
+     {
+      "deger": "14",
+      "etiket": "OYUN"
+     }
+    ],
+    "not": "PlayStation Blog resmi seçkisi"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "PS5 LİSTESİ",
+    "alt": "Yılın ilk ayları"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. İlk hangi oyunu oynayacaksın?",
+   "veri": {
+    "cagri": "TÜM LİSTE SİTEMİZDE",
+    "alt": "Control A Game — PlayStation 5"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Detaylı 2027 PS5 takvimi"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

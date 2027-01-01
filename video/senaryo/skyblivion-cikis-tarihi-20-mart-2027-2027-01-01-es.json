@@ -1,0 +1,91 @@
+{
+ "id": "skyblivion-cikis-tarihi-20-mart-2027-2027-01-01",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "El 20 de marzo de 2027 suena como estreno. Según PC Gamer, Skyblivion llegaría ese día, pero no tenemos confirmación oficial.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Skyblivion el 20 de marzo de 2027",
+    "vurgu": [
+     "20 de marzo de 2027"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "INFORME DE PC GAMER",
+    "alt": "Sin confirmación oficial aún"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Esa fecha coincide con el aniversario del lanzamiento original de Oblivion el 20 de marzo de 2006, junto con más de media hora de nuevas imágenes.",
+   "veri": {
+    "etiket": "ESTRENO REPORTADO",
+    "tarih": "20 de marzo de 2027",
+    "not": "Aniversario del 20 de marzo de 2006"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "FECHA ANIVERSARIO",
+    "alt": "En desarrollo desde 2012"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Según el medio, el mundo fue colocado a mano, las ciudades y objetos se reconstruyeron y el equipo planea recrear los nueve paquetes DLC de Oblivion.",
+   "veri": {
+    "baslik": "DETALLES REPORTADOS",
+    "maddeler": [
+     {
+      "metin": "Mundo colocado a mano sin generación"
+     },
+     {
+      "metin": "Ciudades y objetos reconstruidos"
+     },
+     {
+      "metin": "Los nueve DLC de Oblivion en plan"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PUNTOS CLAVE",
+    "alt": "Incluye Shivering Isles"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Prefieres jugar Skyblivion o Oblivion: Remastered?",
+   "veri": {
+    "cagri": "Todos los detalles en la web",
+    "alt": "Léelo en Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Cuéntanos tu elección"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "id": "skyblivion-cikis-tarihi-20-mart-2027-2027-01-01",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Une sortie le 20 mars 2027 est évoquée. Selon PC Gamer, Skyblivion arriverait à cette date, mais nous n'avons aucune confirmation officielle.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Skyblivion le 20 mars 2027 ?",
+    "vurgu": [
+     "20 mars 2027"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "RAPPORT PC GAMER",
+    "alt": "Sans confirmation officielle"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Cette date célèbre l'anniversaire de la sortie d'Oblivion le 20 mars 2006, avec plus d'une demi-heure d'images inédites dans le dernier journal de développement.",
+   "veri": {
+    "etiket": "SORTIE ÉVOQUÉE",
+    "tarih": "20 mars 2027",
+    "not": "Anniversaire du 20 mars 2006"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "DATE ANNIVERSAIRE",
+    "alt": "En développement depuis 2012"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "D'après PC Gamer, tout le décor est placé à la main, les villes et objets sont reconstruits, et les neuf DLC d'Oblivion sont prévus après le lancement.",
+   "veri": {
+    "baslik": "POINTS ÉVOQUÉS",
+    "maddeler": [
+     {
+      "metin": "Monde placé à la main, sans procédural"
+     },
+     {
+      "metin": "Villes agrandies, objets recréés"
+     },
+     {
+      "metin": "Les neuf DLC d'Oblivion prévus"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DÉTAILS CLÉS",
+    "alt": "Dont Shivering Isles"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Tu préfères Skyblivion ou Oblivion: Remastered ?",
+   "veri": {
+    "cagri": "Tout l'article sur notre site",
+    "alt": "À lire sur Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Dis-le en commentaire"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

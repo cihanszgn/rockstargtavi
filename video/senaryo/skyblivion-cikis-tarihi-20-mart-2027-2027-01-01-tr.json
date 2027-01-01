@@ -1,0 +1,91 @@
+{
+ "id": "skyblivion-cikis-tarihi-20-mart-2027-2027-01-01",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "20 Mart 2027 tarihi gündemde. PC Gamer'a göre Skyblivion bu tarihte çıkabilir, ancak elimizde resmî teyit yok.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "İddia: Skyblivion 20 Mart 2027",
+    "vurgu": [
+     "20 Mart 2027"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "PC GAMER İDDİASI",
+    "alt": "Resmî teyit henüz yok"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "tarih",
+   "anlatim": "Bu tarih, orijinal Oblivion'un 20 Mart 2006 çıkış yıl dönümüne denk geliyor.",
+   "veri": {
+    "etiket": "İDDİA EDİLEN ÇIKIŞ",
+    "tarih": "20 Mart 2027",
+    "not": "Oblivion'un 20 Mart 2006 yıl dönümü"
+   },
+   "alt_kart": {
+    "simge": "takvim",
+    "baslik": "YIL DÖNÜMÜ TARİHİ",
+    "alt": "2012'den beri geliştiriliyor"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Habere göre tüm dünya elle yerleştirildi, şehirler yenilendi ve dokuz DLC'nin yeniden yapılması planlanıyor.",
+   "veri": {
+    "baslik": "PC GAMER'IN AKTARDIKLARI",
+    "maddeler": [
+     {
+      "metin": "Tüm çevre öğeleri elle yerleştirildi"
+     },
+     {
+      "metin": "Şehirler ve eşyalar baştan yapıldı"
+     },
+     {
+      "metin": "Dokuz Oblivion DLC'si planlanıyor"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ÖNE ÇIKAN DETAYLAR",
+    "alt": "Shivering Isles da planda"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sen Skyblivion'u mu, Remastered'ı mı seçersin?",
+   "veri": {
+    "cagri": "Tüm detaylar sitemizde",
+    "alt": "Control A Game'de okuyun"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "Control A Game",
+    "alt": "Yorumlarda fikrini paylaş"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
