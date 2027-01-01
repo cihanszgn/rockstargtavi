@@ -2626,7 +2626,7 @@ def komut_otomatik_gizli(args) -> int:
     return _otomatik_tur(args, sosyal_ayar_oku(), False)
 
 
-def _protected_sender_candidate(sosyal, candidate):
+def _protected_sender_candidate(sosyal, candidate, work=None):
     """Fresh owner/activation-render identity under the sender's existing lock."""
     import komixi_local_origin as origin
     d,a,adapter=origin.local_ready_preflight(sosyal)
@@ -2638,8 +2638,16 @@ def _protected_sender_candidate(sosyal, candidate):
     # ledger immediately before the ordinary jury/selection. Never bypass an
     # existing publication/intent, including another high ID in that family.
     match=re.fullmatch(r"(.+-klip-)([0-9]+)",candidate)
-    if match and int(match.group(2))>=100000:
+    import klip_coverage as coverage
+    recovery=pending.get('bounded_recovery')
+    if coverage.is_reserved_recovery_id(candidate)!=(recovery is not None):raise origin.LocalHold('reserved recovery claim missing or changed')
+    if recovery is not None:
         import klip_coverage as coverage
+        if work is None:raise origin.LocalHold('reserved recovery work unavailable')
+        coverage.recovery_claim_context(work,candidate,recovery)
+    if recovery is not None or (match and int(match.group(2))>=100000):
+        import klip_coverage as coverage
+        if not match:raise origin.LocalHold('reserved recovery family unavailable')
         ledger,_=adapter.read_ledger()
         coverage.no_legacy_family_in_origin(ledger,match.group(1))
     return candidate
@@ -2697,7 +2705,7 @@ def _otomatik_tur(args, sosyal, buyuk):
             prospective_capacity(d,(ayar.get("ayar") or {}))
             bm_scratch.enter_context(temporary_render())
         if local_candidate is not None:
-            _protected_sender_candidate(sosyal,local_candidate)
+            _protected_sender_candidate(sosyal,local_candidate,d)
             ogeler = tara(d, ayar, local_candidate=local_candidate)
         else:
             ogeler = tara(d, ayar)

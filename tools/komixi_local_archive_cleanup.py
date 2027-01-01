@@ -31,4 +31,6 @@ def temporary_context(social,work,cfg,lease):
         except (OSError,ValueError,TypeError,KeyError,RuntimeError):return False
     archive=temporary_archive(work,cfg,verified_identity=sign)
     if archive is None:raise LocalHold('temporary archive unavailable')
+    from komixi_final_only_route import archive_for_cleanup
+    archive=archive_for_cleanup(archive,descriptor)
     return authority.candidate_id,archive,current

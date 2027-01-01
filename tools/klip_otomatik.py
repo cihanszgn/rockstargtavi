@@ -366,6 +366,8 @@ def yayinci_calistir(ad: str, log: Gunluk, komut: list[str] | None = None, azami
     if recovery_pin is not None:
         if ad.casefold()!='hype' or en_cok!='1':raise ValueError('exact one-source recovery only')
         komut=[*komut,'--bounded-cache-recovery',recovery_pin['vod'].removeprefix('kick:'),'--analysis-sha',recovery_pin['analysis_sha256']]
+        from komixi_final_only_route import active_scope
+        if active_scope() is not None:komut.extend(['--final-only-authorization',active_scope()])
     env = {**os.environ, "PYTHONUTF8": "1", "PYTHONUNBUFFERED": "1", "KLIP_YAYINCILAR": str(AYAR),
            "YAYIN_KLIP_DIZIN": str(CALISMA)}
     basla = int(time.time())
@@ -489,6 +491,7 @@ def main(argv=None) -> int:
     ap.add_argument("--kuru", action="store_true", help="üretim çalıştırılmaz; sıra ve kütüphane özeti loga")
     ap.add_argument('--bounded-cache-recovery',help=argparse.SUPPRESS)
     ap.add_argument('--analysis-sha',help=argparse.SUPPRESS)
+    ap.add_argument('--final-only-authorization',help=argparse.SUPPRESS)
     args=ap.parse_args([] if argv is None else argv);kuru=args.kuru
     recovery_pin=None
     if args.bounded_cache_recovery is not None or args.analysis_sha is not None:
@@ -496,6 +499,10 @@ def main(argv=None) -> int:
         if kuru:return 2
         try:recovery_pin=coverage.recovery_pin(args.bounded_cache_recovery,args.analysis_sha)
         except ValueError:return 2
+    if args.final_only_authorization is not None:
+        from komixi_final_only_route import set_scope
+        try:set_scope(args.final_only_authorization,recovery_pin)
+        except (ValueError,RuntimeError):return 2
     log = Gunluk(GUNLUK / f"klip-{time.strftime('%Y-%m-%d')}.log")
     toplam, hatali = 0, 0
     gizli_hata = 0  # yalnız gizli yükleme aşaması; üretici çıkış kodu yükleme alarmı sayılmaz

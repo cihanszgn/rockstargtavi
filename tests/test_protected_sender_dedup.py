@@ -23,6 +23,9 @@ def extract(path,names,env):
 def family_guard():
     return extract(A.coverage_source,['no_legacy_family_in_origin'],{})['no_legacy_family_in_origin']
 
+def reserved_guard():
+    return extract(A.coverage_source,['is_reserved_recovery_id'],{})['is_reserved_recovery_id']
+
 def scanner(path=SOURCE):
     social=extract(A.social_source,['guvenli','klip_id','aralik','ortusuyor','tr_kucuk'],{'re':re,'pathlib':pathlib,'difflib':difflib})
     social.update(klip_metni=lambda *a:{'baslik':'test','aciklama':'test','etiketler':[],'uyarilar':[]},kufur_var=lambda *a:False)
@@ -73,7 +76,7 @@ class Tests(unittest.TestCase):
         authority=None
         def preflight(_):calls.append('preflight');return {'epoch':'fixture'},authority,Adapter()
         origin=types.SimpleNamespace(local_ready_preflight=preflight,_selection_read=lambda *_:selection,LocalHold=Hold)
-        coverage=types.SimpleNamespace(no_legacy_family_in_origin=guard)
+        coverage=types.SimpleNamespace(no_legacy_family_in_origin=guard,is_reserved_recovery_id=reserved_guard())
         cache=types.SimpleNamespace(CacheBlocked=Hold)
         with patch.dict(sys.modules,{'komixi_local_origin':origin,'klip_coverage':coverage,'komixi_audio_cache':cache}):
             self.assertEqual(f['_protected_sender_candidate']({},CID),CID)
@@ -87,6 +90,24 @@ class Tests(unittest.TestCase):
             with self.assertRaises(Hold):f['_protected_sender_candidate']({},CID)
             authority=None;selection.clear()
             with self.assertRaises(Hold):f['_protected_sender_candidate']({},CID)
+    def test_reserved_four_digit_protected_claim_and_origin(self):
+        f,*_=scanner();cid='hype-20261230-01a2c840-klip-9901';record={'vod':'kick:01a2c840-39b0-7a7e-9b54-6dcab246a129','analysis_sha256':'a'*64,'number':9901,'plan_sha256':'b'*64};calls=[];ledger={}
+        selection={'candidate_id':cid,'bounded_recovery':record}
+        class Adapter:
+            def read_ledger(self):calls.append('fresh');return ledger,'sha'
+        origin=types.SimpleNamespace(local_ready_preflight=lambda _:({'epoch':'fixture'},None,Adapter()),_selection_read=lambda *_:selection,LocalHold=Hold)
+        def context(work,candidate,proof):
+            self.assertEqual((work,candidate,proof),('work',cid,record));calls.append('coverage');return proof
+        coverage=types.SimpleNamespace(recovery_claim_context=context,no_legacy_family_in_origin=family_guard(),is_reserved_recovery_id=reserved_guard());cache=types.SimpleNamespace(CacheBlocked=Hold)
+        with patch.dict(sys.modules,{'komixi_local_origin':origin,'klip_coverage':coverage,'komixi_audio_cache':cache}):
+            self.assertEqual(f['_protected_sender_candidate']({},cid,'work'),cid);self.assertEqual(calls,['coverage','fresh'])
+            ledger[OLD+'|klip|youtube|short']={};self.assertRaises(Hold,f['_protected_sender_candidate'],{},cid,'work')
+            ledger.clear();self.assertRaises(Hold,f['_protected_sender_candidate'],{},cid)
+            def deny(*a):raise Hold('coverage missing')
+            coverage.recovery_claim_context=deny;self.assertRaises(Hold,f['_protected_sender_candidate'],{},cid,'work')
+            # Reserved range without exact marker never follows ordinary path.
+            selection.pop('bounded_recovery');calls.clear();self.assertRaises(Hold,f['_protected_sender_candidate'],{},cid);self.assertEqual(calls,[])
+            ordinary=cid.replace('9901','9899');selection['candidate_id']=ordinary;self.assertEqual(f['_protected_sender_candidate']({},ordinary),ordinary);self.assertEqual(calls,[])
     def test_actual_approved_overlap_not_bypassed(self):
         f,ks,paths,docs,reads=scanner()
         chosen=f['tara'](pathlib.Path('offline'),{},local_candidate=CID)[0]
@@ -96,8 +117,8 @@ class Tests(unittest.TestCase):
     def test_sender_auth_before_raw_filter_and_jury(self):
         tree=ast.parse(SOURCE.read_text(encoding='utf8'))
         f=ast.unparse(next(x for x in tree.body if isinstance(x,ast.FunctionDef) and x.name=='_otomatik_tur'))
-        self.assertLess(f.index('local_origin.local_ready_preflight'),f.index('_protected_sender_candidate(sosyal, local_candidate)'))
-        self.assertLess(f.index('_protected_sender_candidate(sosyal, local_candidate)'),f.index('tara(d, ayar, local_candidate=local_candidate)'))
+        self.assertLess(f.index('local_origin.local_ready_preflight'),f.index('_protected_sender_candidate(sosyal, local_candidate, d)'))
+        self.assertLess(f.index('_protected_sender_candidate(sosyal, local_candidate, d)'),f.index('tara(d, ayar, local_candidate=local_candidate)'))
         self.assertLess(f.index('tara(d, ayar, local_candidate=local_candidate)'),f.index('otomatik_sec(ogeler'))
         self.assertIn('local_origin.bind_selected(sosyal, manifest, d, local_candidate)',f)
         self.assertIn('ogeler = tara(d, ayar)',f)

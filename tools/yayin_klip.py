@@ -2441,7 +2441,8 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
             raise CacheBlocked("temporary private render requires actual big-model guarded path")
         try:
             if vod.get("platform")!="kick":raise _lo.LocalHold("temporary owner route supports Kick only")
-            _lo.render_claim(_ks.buyuk_ayar() or {},hedef.parent.parent.parent,hedef)
+            pin=ayar.get('_komixi_cache_recovery_pin')
+            _lo.render_claim(_ks.buyuk_ayar() or {},hedef.parent.parent.parent,hedef,**({'recovery_pin':pin} if pin is not None else {}))
         except (OSError,ValueError,RuntimeError) as e:raise CacheBlocked("one bounded temporary private render held") from e
     if drive_resolver is None and any(isinstance(klip.get(k),dict) and klip[k].get("drive_audio") for k in ("konusma_ses_referansi","konusma_son_ses_referansi")):
         raise CacheBlocked("Drive audio resolver unavailable; hold before render")
@@ -4095,6 +4096,7 @@ def main(argv=None) -> int:
     o.add_argument('--yayinci')
     o.add_argument('--bounded-cache-recovery',help=argparse.SUPPRESS)
     o.add_argument('--analysis-sha',help=argparse.SUPPRESS)
+    o.add_argument('--final-only-authorization',help=argparse.SUPPRESS)
     _konusma_bayraklari(o)
     o.add_argument('--en-cok', dest='en_cok', type=int, default=3, help='bu çalıştırmada en çok kaç yayın')
     c = s.add_parser('canli', help='yayın SÜRERKEN: canlı yayıncılarda kapanmış kahkaha/konu anlarını kes (tek seferlik tur)')
@@ -4119,6 +4121,10 @@ def main(argv=None) -> int:
         if a.komut!='otomatik' or (a.yayinci or '').casefold()!='hype' or a.en_cok!=1 or getattr(a,'konusma',False) is not True or getattr(a,'konusmasiz',False):return 2
         try:recovery_pin=coverage.recovery_pin(a.bounded_cache_recovery,a.analysis_sha)
         except ValueError:return 2
+    if getattr(a,'final_only_authorization',None) is not None:
+        from komixi_final_only_route import set_scope
+        try:set_scope(a.final_only_authorization,recovery_pin)
+        except (ValueError,RuntimeError):return 2
     if a.komut=="tara" and getattr(a,"bounded_scheduler",False):
         # Read-only planner probe is separate from the producer command path.
         # It grants no lock, render, model or publication action.

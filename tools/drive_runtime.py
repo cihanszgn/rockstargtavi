@@ -70,21 +70,27 @@ TEMP_DIRECT_REMOTE_COMMAND='cd "$HOME/.local/share/komixi-drive-verifier-testing
 class TemporaryBroker:
     def __init__(self,broker,clock,activation,key,waiter=time.sleep):
         self.broker=broker;self.clock=clock;self.activation=dict(activation);self.key=key;self.waiter=waiter
-    def rpc(self,mode,*args):
+    def rpc(self,mode,*args,extension_acceptance=None):
         require(int(self.clock())+120<self.activation['valid_until'],'temporary grant expired or near expiry')
         kinds={'identity':'direct_identity','capacity':'decode_admission','admission':'admission','upload':'receipt','receipt':'receipt','reopen':'reopen','restore':'reopen'}
         if self.activation.get('archive_allowed') is True:
             kinds.update(decode_absence='decode_absence',archive_capacity='mp4_archive_capacity',archive_admission='mp4_archive_admission',archive_receipt='mp4_archive_receipt',archive_upload='mp4_archive_receipt',archive_verify='mp4_archive_receipt')
-        require(mode in kinds,'temporary RPC operation')
-        ans=self.broker.rpc(mode,*args,activation=dict(self.activation))
-        if ans is None and mode in ('receipt','archive_receipt','archive_verify'):return None
+            kinds.update(final_only_ready='komixi_final_only_ready_v1',final_only_prepost='komixi_final_only_prepost_accepted_v1',final_only_prepost_status='komixi_final_only_prepost_status_v1',
+                         final_only_archive_admission='mp4_archive_admission',final_only_archive_upload='mp4_archive_receipt',
+                         final_only_archive_receipt='mp4_archive_receipt',final_only_archive_verify='mp4_archive_receipt')
+        dedicated=mode.startswith('final_only_archive_')
+        require(mode in kinds and dedicated==(extension_acceptance is not None),'temporary RPC operation')
+        forwarded={'extension_acceptance':extension_acceptance} if dedicated else {}
+        ans=self.broker.rpc(mode,*args,activation=dict(self.activation),**forwarded)
+        if ans is None and mode in ('receipt','archive_receipt','archive_verify','final_only_archive_receipt','final_only_archive_verify'):return None
         env=ans.get('proof') if isinstance(ans,dict) and mode=='restore' else ans
         # Verify actual signed envelope and exact activation before waiting.
         # Measured Windows/Oracle subsecond offset: wait until issued is no
         # longer in the future; never relax the existing strict time check.
         raw=signature_only(env,self.key)
         require(isinstance(raw,dict) and raw.get('kind')==kinds[mode] and type(raw.get('issued')) is int and type(raw.get('expires')) is int and raw['issued']<=raw['expires']<=raw['issued']+1800,'temporary RPC receipt time/kind')
-        require(all(raw.get(k)==v for k,v in self.activation.items()) and raw['expires']<=self.activation['valid_until'],'temporary RPC receipt binding')
+        bound=(raw.get('activation')==self.activation if mode in ('final_only_ready','final_only_prepost','final_only_prepost_status') else all(raw.get(k)==v for k,v in self.activation.items()))
+        require(bound and raw['expires']<=self.activation['valid_until'],'temporary RPC receipt binding')
         now=self.clock()
         if raw['issued']>int(now):
             gap=raw['issued']-now

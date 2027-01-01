@@ -867,7 +867,7 @@ def yt_kapak(ag, tok, video_kimlik, kapak_adresi) -> str | None:
 
 
 def yt_paylas(ag, sir, dil, x, link, ayar, ara, video, *, bayt=None, tok=None, once=None, onay=None, izin=None,
-              private_required=False, private_intent=None, expected_channel=None) -> dict:
+              private_required=False, private_intent=None, expected_channel=None,final_only_post=None) -> dict:
     tur = x.get("sosyal_tur")
     private = private_required or x.get("otomatik_gizli") is True
     payload = yt_govde(dil, x, link, ayar, onay=onay)
@@ -907,6 +907,8 @@ def yt_paylas(ag, sir, dil, x, link, ayar, ara, video, *, bayt=None, tok=None, o
     if once:
         once()
     query = f"{YT_UST}?uploadType=resumable&part={parca}" + ("&notifySubscribers=false" if private else "")
+    if final_only_post is not None:
+        if not private or not callable(final_only_post) or final_only_post() is not True:raise PaylasimHatasi("exact final-only POST authority unavailable")
     durum, bas, metin = ag.ham(
         "POST", query,
         govde=json.dumps(payload).encode(),
@@ -1564,7 +1566,7 @@ def _tek_gonderici(fn):
 def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu: pathlib.Path, tum: dict, ag, dry_run: bool,
             bugun: date, simdi: datetime, cikti=print, anahtarsiz_goster: bool = False,
             kuyruk=None, bellek=None, secildi=None, klip_yolu=None, gizli_yuklenen: list | None = None,
-            klip_yalniz: set | None = None, buyuk_anlik=None, zamanlanmis=False, local_authority=None, local_publisher=None, local_activation=None, local_lease=None) -> tuple[int, list, list]:
+            klip_yalniz: set | None = None, buyuk_anlik=None, zamanlanmis=False, local_authority=None, local_publisher=None, local_activation=None, local_lease=None,local_final_only=None) -> tuple[int, list, list]:
     ham = json.loads(kayit_yolu.read_text(encoding="utf-8")) if kayit_yolu.exists() else {}
     kayit, goc = kayit_goc(ham, veri) if bellek is None else (bellek, False)
     # Kütüphane çağıran eski istemciler yalnız verdikleri haberleri işler.
@@ -1592,6 +1594,8 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
             raise PaylasimHatasi("local activation or exclusive lease missing")
         from komixi_sender_attestation import _key
         _key(local_activation) # protected pin/expiry and exact existing signer BEFORE any send
+        from klip_coverage import is_reserved_recovery_id
+        if is_reserved_recovery_id(local_authority.candidate_id)!=(local_final_only is not None):raise PaylasimHatasi("reserved recovery requires exact final-only context")
         local_publisher.verify()
         yps.require_local_owner_storage()
         kuyruk=[] # never send unrelated news from this local sender
@@ -1996,6 +2000,9 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
             rec.update(niyet)
             if gizli_aday:
                 rec["temizlik_adayi"] = True
+            if local_final_only is not None:
+                if local_authority is None or x['id']!=local_authority.candidate_id:raise PaylasimHatasi("exact final-only sender authority")
+                local_final_only.begin(local_lease)
             if not _sahiplen(kayit_yolu, kayit, [k, anahtar(x, KLIP_ICERIK_DILI, platform, bicim)], rec,local_authority=local_authority,simdi=simdi):
                 continue   # B09: aynı onayı başka gönderici aldı (ya da kayıt kilitli/okunamadı); yan etki yok
             kayit[k] = rec
@@ -2015,7 +2022,7 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
             try:
                 sonuc = yt_paylas(ag, sir, d, {**x, "otomatik_gizli": True}, "", ayar, ara, video, bayt=bayt,
                                   izin=izin_local,
-                                  private_required=True, private_intent=rec,expected_channel=local_origin.CHANNEL if local_authority is not None else None)
+                                  private_required=True, private_intent=rec,expected_channel=local_origin.CHANNEL if local_authority is not None else None,**({"final_only_post":lambda:local_final_only.post(local_lease,local_publisher,rec)} if local_final_only is not None else {}))
             except PaylasimHatasi as h:
                 if h.kesin and local_authority is None:
                     del kayit[k]  # sunucu açıkça reddetti, yayımlanmadı: sonra yeniden denenir

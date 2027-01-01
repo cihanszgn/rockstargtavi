@@ -454,4 +454,58 @@ class StrictRecovery(unittest.TestCase):
     self.assertIn("if recovery_pin is None or local_origin.pending_render",main)
     self.assertIn("kk.Kilit(CALISMA",main);self.assertIn("yayinci_calistir(ad, log",main);self.assertIn("gizli_yukle(log, sonuc)",main)
 
+
+
+class ReservedFourDigit(unittest.TestCase):
+ def fixture(self,td):
+  b=pathlib.Path(td);uid='01a2c840-39b0-7a7e-9b54-6dcab246a129';pin=c.recovery_pin(uid,'a'*64)
+  v={'anahtar':'kick:'+uid,'t0_epoch':123,'sure_sn':1800,'vod_id':uid};p=c.state_path(b/'analiz'/('kick-'+uid+'.json'));cfg={'_komixi_cache_recovery_pin':pin}
+  st=c.load_state(p,v,cfg);c.recovery_new_attempt(st);c.reserve_model(p,st,v,cfg)
+  rr=result([0],duration=1800,clips=[clip(20,45)],path=p);scope=rr['konusma']['bounded_coverage'];scope['cached_only']=True
+  old=b/'dokum'/'kick-synthetic';folder=b/'dokum'/('kick-'+uid);old.rename(folder)
+  for row in scope['receipts']:row['path']=str(folder/pathlib.Path(row['path']).parent.name/pathlib.Path(row['path']).name)
+  c.stage_result(p,st,rr);cid='hype-20261230-01a2c840-klip-9901';target=b/'cikti'/'hype-20261230-01a2c840'/'klip-9901.mp4';target.parent.mkdir(parents=True);rec=c.recovery_claim_record(pin,cid)
+  return b,p,cfg,v,st,rr,pin,cid,target,rec
+ def test_reserved_sequence_and_exact_pending_finalized_context(self):
+  with tempfile.TemporaryDirectory() as td:
+   b,p,cfg,v,st,rr,pin,cid,target,rec=self.fixture(td)
+   self.assertEqual(rr['klipler'][0]['no'],9901);self.assertEqual(c.load_state(p,v,cfg)['pending']['klipler'][0]['no'],9901)
+   sealed=c.recovery_claim_context(b,cid,rec,target=target);self.assertEqual({k:sealed[k] for k in rec},rec);self.assertTrue(c.valid_recovery_record(sealed,cid));self.assertFalse(c.valid_recovery_record(rec,cid))
+   self.assertRaises(CacheBlocked,c.recovery_claim_context,b,cid,rec)
+   self.assertRaises(CacheBlocked,c.recovery_claim_context,b,cid,rec,target=target.with_name('klip-9902.mp4'))
+   for bad in ('hype-20261230-01a2c840-klip-09901','hype-20261230-01a2c840-canli-9901','hype-20261230-01a2c840-klip-9900','hype-20261230-ffffffff-klip-9901','hype-20261230-01a2c840-klip-100101'):
+    self.assertRaises(ValueError,c.recovery_claim_record,pin,bad)
+   c.finish_result(p,st,rr,produced=True);self.assertTrue(c.preserve_family(p,9901));self.assertFalse(c.preserve_family(p,9900));self.assertRaises(CacheBlocked,c.recovery_claim_context,b,cid,sealed)
+   target.write_bytes(b'0000ftyp0000')
+   meta={**rr['klipler'][0],'platform':'kick','vod_id':v['vod_id'],'yayinci':'Hype','kaynak_sure_sn':1800,'yayin_tarihi':'2026-12-30','dosya':target.name,'konusma_plan_araligi':[20,45]};target.with_suffix('.json').write_text(json.dumps(meta),encoding='utf8')
+   self.assertEqual(c.recovery_claim_context(b,cid,sealed),sealed);self.assertRaises(CacheBlocked,c.recovery_claim_context,b,cid,rec)
+   # Valid alternative same-core range and endpoint refs still must not replace sealed selected plan.
+   other=json.loads(json.dumps(meta));other['konusma_plan_araligi']=[40,60];other['klip_baslangic_sn']=40;other['klip_bitis_sn']=60;other['konusma_ses_referansi']['hedef_bas_sn']=40;other['konusma_son_ses_referansi']['hedef_bitis_sn']=60
+   self.assertTrue(c.approved_clip(other,rr['konusma']['bounded_coverage']));target.with_suffix('.json').write_text(json.dumps(other),encoding='utf8');self.assertRaises(CacheBlocked,c.recovery_claim_context,b,cid,sealed)
+   for k,val in [('vod_id','wrong'),('dosya','klip-09901.mp4'),('klip_bitis_sn',301),('konusma_plan_araligi',[20,46])]:
+    target.with_suffix('.json').write_text(json.dumps({**meta,k:val}),encoding='utf8');self.assertRaises(CacheBlocked,c.recovery_claim_context,b,cid,sealed)
+   target.with_suffix('.json').write_text(json.dumps(meta),encoding='utf8')
+   x=json.loads(p.read_text());x['history'][0]['candidate_ids']=[100101];p.write_text(json.dumps(x));self.assertRaises(CacheBlocked,c.recovery_claim_context,b,cid,sealed)
+ def test_ordinary_cleanup_protection_unchanged_and_existing_archive_grammar(self):
+  from drive_mp4_archive import descriptor,validate_descriptor,DriveHold
+  from komixi_yukleme_temizlik import paths
+  with tempfile.TemporaryDirectory() as td:
+   b,p,cfg,v,st,rr,pin,cid,target,rec=self.fixture(td)
+   target.with_suffix('.json').write_text(json.dumps({'dosya':target.name}),encoding='utf8');target.write_bytes(b'0000ftyp0000')
+   self.assertEqual(paths(b/'cikti',cid,'a'*64),[(target,'a'*64)])
+   i={'id':cid,'video_id':'A0123456789','channel_id':'UCowner','media_sha256':'a'*64,'generation':1}
+   validate_descriptor(descriptor(i,'final','a'*64,12,'b'*32,'owner','parent'))
+   for alias in (cid.replace('9901','09901'),cid.replace('9901','100101')):
+    with self.assertRaises(DriveHold):descriptor({**i,'id':alias},'final','a'*64,12,'b'*32,'owner','parent')
+    self.assertEqual(paths(b/'cikti',alias,'a'*64),[])
+   normal=c.state_path(b/'analiz'/'kick-normal.json');normal.write_text(json.dumps({'identity':{'vod':'kick:normal'}}));self.assertFalse(c.preserve_family(normal,9901));self.assertTrue(c.preserve_family(normal,100101))
+ def test_actual_owner_claim_wires_only_recovery_and_finalized_sender(self):
+  import ast
+  tree=ast.parse((root/'tools/komixi_local_origin.py').read_text(encoding='utf8'));f={x.name:ast.unparse(x) for x in tree.body if isinstance(x,ast.FunctionDef)}
+  self.assertIn("set(v) == base | {'bounded_recovery'}",f['_selection_read'])
+  self.assertIn('or reserved',f['_selection_read']);self.assertIn('is_reserved_recovery_id(cid) != (recovery_pin is not None)',f['render_claim']);self.assertIn("is_reserved_recovery_id(clip_id) != ('bounded_recovery' in render)",f['bind_selected'])
+  self.assertLess(f['render_claim'].index('recovery_claim_context(work'),f['render_claim'].index("_selection_write(d, 'render', record)"))
+  self.assertLess(f['bind_selected'].index('recovery_claim_context(work'),f['bind_selected'].index('kt.paths('))
+  y=ast.parse((root/'tools/yayin_klip.py').read_text(encoding='utf8'));k=ast.unparse(next(x for x in y.body if isinstance(x,ast.FunctionDef) and x.name=='klip_kes'));self.assertIn("{'recovery_pin': pin} if pin is not None else {}",k)
+
 if __name__=='__main__':unittest.main(verbosity=2)

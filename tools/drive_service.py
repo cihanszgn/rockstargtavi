@@ -166,16 +166,21 @@ def archive_authorize(x,a,key):
         expected={'request_sha256':digest(d),'owner':a['owner'],'parent':a['parent'],'sender_sha256':digest(wrapped['sender']),**binding}
         require(all(ticket.get(k)==v for k,v in expected.items()) and ticket['expires']<=min(proof['expires'],a['valid_until']),'archive admission proof mismatch')
     return d,wrapped,proof,binding,sk
-def archive_op(x,db,a,token,qfree,key):
+def final_only_present(a):
+    return temporary(a) and (os.path.lexists(ROOT/'final-only-authorization.json') or any(os.path.lexists(ROOT/(prefix+a['activation_id']+'.json')) for prefix in ('final-only-prepost-','final-only-accepted-')))
+def archive_op(x,db,a,token,qfree,key,extension=None):
     mode=x['mode'];d=x['doc'];temp=temporary(a)
     if temp:d,wrapped,proof,binding,sk=archive_authorize(x,a,key)
     validate_descriptor(d);require(d['owner']==a['owner'] and d['parent']==a['parent'],'archive owner')
     rq=digest(d);db.execute('BEGIN IMMEDIATE')
     row=db.execute('SELECT req,fid,name,state FROM archives WHERE key=?',(d['key'],)).fetchone()
+    if extension is not None:
+        extension.pair_budget(ROOT,a,binding,key.public_key(),sk,db,temp_total(db),unresolved(db),qfree,d,proof,int(time.time()),x['extension_acceptance'],new=(row is None and mode in ('archive_admission','archive_upload')))
     if mode=='archive_admission':
         require(temp and a.get('archive_allowed') is True and row is None,'new temporary archive admission')
         require(unresolved(db)==0 and qfree>=d['size']+RESERVE,'prior unresolved upload or quota')
-        temp_budget(db,d['size']);db.rollback()
+        if extension is None:require(not final_only_present(a),'generic archive disabled during final-only hold');temp_budget(db,d['size'])
+        db.rollback()
         return sign(key,{'kind':'mp4_archive_admission','request_sha256':rq,'owner':a['owner'],'parent':a['parent'],'sender_sha256':digest(wrapped['sender']),**binding},min(proof['expires'],a['valid_until']))
     if row:
         require(row[0]==rq,'archive identity conflict');_,fid,name,state=row;new=False
@@ -184,14 +189,26 @@ def archive_op(x,db,a,token,qfree,key):
     else:
         require(x.get('synthetic') is False,'synthetic denied by production')
         require(unresolved(db)==0 and qfree>=d['size']+RESERVE,'prior unresolved upload or quota')
-        if temp:temp_budget(db,d['size'])
+        if temp and extension is None:
+            require(not final_only_present(a),'generic archive disabled during final-only hold')
+            temp_budget(db,d['size'])
         raw=base64.b64decode(x['data'],validate=True);validate_mp4(raw,d)
         fid=get(API+'/files/generateIds?count=1&space=drive&type=files',token)['ids'][0]
         require(isinstance(fid,str) and bool(fid),'generated archive identity')
         name='KOMIXI-MP4-'+d['key']+'.mp4';db.execute('INSERT INTO archives VALUES(?,?,?,?,?,?)',(d['key'],rq,fid,name,d['size'],'attempt_reserved'));new=True
     db.commit()
     if mode=='archive_upload' and new:
-        if temp:archive_authorize(x,a,key) # full admission and both attestations after reservation, before remote POST
+        if temp:
+            dd,ww,pp,bb,ss=archive_authorize(x,a,key) # fresh original admission and sender before POST
+            if extension is not None:
+                db.execute('BEGIN IMMEDIATE')
+                try:extension.pair_budget(ROOT,a,bb,key.public_key(),ss,db,temp_total(db),unresolved(db),qfree,dd,pp,int(time.time()),x['extension_acceptance'],new=False)
+                finally:db.rollback()
+                # Disk/DB checks are not permission to use an expired sender or grant.
+                dd,ww,pp,bb,ss=archive_authorize(x,a,key)
+                extension.claimed_descriptor(ROOT,a,bb,key.public_key(),ss,dd,pp,int(time.time()),x['extension_acceptance'])
+                archive_authorize(x,a,key)
+            else:require(not final_only_present(a),'generic archive disabled during final-only hold')
         try:upload(token,a,fid,name,raw,media_type='video/mp4')
         except Exception:pass
     exact_mp4(token,a,d,fid,name)
@@ -207,8 +224,31 @@ def validate_decode_absence(doc,a):
     require(p['key']==digest({'vod':folder.name,'name':name,'start':p['start'],'end':p['end'],'version':'drive-audio-v1'}),'decode absence key')
     return p
 def run(x):
-    require(isinstance(x,dict) and x.get('mode') in ('identity','capacity','admission','upload','receipt','reopen','restore','archive_receipt','archive_upload','archive_verify','archive_admission','archive_capacity','decode_absence'),'operation')
-    a=activation();mode=x['mode']; temp=temporary(a)
+    final_modes=('final_only_ready','final_only_prepost','final_only_prepost_status','final_only_archive_admission','final_only_archive_upload','final_only_archive_receipt','final_only_archive_verify')
+    require(isinstance(x,dict) and x.get('mode') in ('identity','capacity','admission','upload','receipt','reopen','restore','archive_receipt','archive_upload','archive_verify','archive_admission','archive_capacity','decode_absence',*final_modes),'operation')
+    a=activation();mode=x['mode']; temp=temporary(a); extension=None
+    if mode in final_modes:
+        require(temp and a.get('archive_allowed') is True and x.get('activation')==temp_binding(a),'existing archive-enabled temporary activation required')
+        import drive_final_only as extension
+        key=Ed25519PrivateKey.from_private_bytes(local_file(ROOT/'signer.key').read_bytes())
+        auth,policy=extension.authorization(ROOT,a,temp_binding(a),key.public_key(),int(time.time()))
+        if mode=='final_only_ready':
+            require(set(x)=={'mode','doc','activation'},'exact final-only readiness RPC')
+            extension.ready_request(x['doc'])
+        elif mode=='final_only_prepost':
+            require(set(x)=={'mode','doc','activation'} and isinstance(x['doc'],dict) and set(x['doc'])=={'ready','claim'},'exact final-only prepost RPC')
+            sk,_=sender_key(a['sender_public_key'])
+            claim=extension.contract.validate_claim(x['doc']['claim'],ready=x['doc']['ready'],server_key=key.public_key(),sender_key=sk,a=temp_binding(a),now=int(time.time()),scope=extension.scope(x['doc']['ready'],a,auth,key.public_key()))
+            require(claim['release_revision']==policy['origin_revision'],'exact approved immutable release pin')
+        elif mode=='final_only_prepost_status':
+            require(set(x)=={'mode','doc','activation'},'exact final-only status RPC')
+            sk,_=sender_key(a['sender_public_key'])
+            extension.status_request(ROOT,a,temp_binding(a),key.public_key(),sk,x['doc'],int(time.time()))
+        else:
+            expected={'mode','doc','activation','extension_acceptance','data','synthetic'} if mode=='final_only_archive_upload' else {'mode','doc','activation','extension_acceptance'}
+            require(set(x)==expected,'exact dedicated final-only archive RPC')
+            sk,_=sender_key(a['sender_public_key']);extension.stored_claim(ROOT,a,temp_binding(a),key.public_key(),sk,int(time.time()),x['extension_acceptance'])
+            mode=mode.removeprefix('final_only_');x={**x,'mode':mode}
     if temp:
         temp_window(a)
         binding=temp_binding(a)
@@ -221,7 +261,8 @@ def run(x):
     if mode=='archive_capacity':
         require(temp and a.get('archive_allowed') is True and x.get('doc')==capacity_descriptor(a['owner'],a['parent']) and set(x)=={'mode','doc','activation'},'exact prospective archive capacity request')
     if temp and mode.startswith('archive_') and mode!='archive_capacity':
-        key=Ed25519PrivateKey.from_private_bytes(local_file(ROOT/'signer.key').read_bytes());archive_authorize(x,a,key)
+        key=Ed25519PrivateKey.from_private_bytes(local_file(ROOT/'signer.key').read_bytes());dd,ww,pp,bb,ss=archive_authorize(x,a,key)
+        if extension is not None:extension.claimed_descriptor(ROOT,a,bb,key.public_key(),ss,dd,pp,int(time.time()),x['extension_acceptance'])
         token,qfree=fresh(a)
     else:
         token,qfree=fresh(a);key=Ed25519PrivateKey.from_private_bytes(local_file(ROOT/'signer.key').read_bytes())
@@ -233,6 +274,15 @@ def run(x):
     doc=x['doc'];require(isinstance(doc,dict) and doc.get('owner',a['owner'])==a['owner'] and doc.get('parent',a['parent'])==a['parent'],'request identity')
     db=db_open(a) if temp else db_open()
     try:
+        if mode in ('final_only_ready','final_only_prepost','final_only_prepost_status'):
+            db.execute('BEGIN IMMEDIATE')
+            try:
+                temp_window(a);now=int(time.time())
+                if mode=='final_only_ready':return extension.ready(ROOT,a,binding,key,doc,temp_total(db),qfree,unresolved(db),now)
+                sk,_=sender_key(a['sender_public_key'])
+                if mode=='final_only_prepost_status':return extension.status(ROOT,a,binding,key,sk,doc,temp_total(db),qfree,unresolved(db),now)
+                return extension.prepost(ROOT,a,binding,key,sk,doc,temp_total(db),qfree,unresolved(db),now)
+            finally:db.rollback()
         if mode=='decode_absence':
             p=validate_decode_absence(doc,a);db.execute('BEGIN IMMEDIATE')
             try:
@@ -243,22 +293,22 @@ def run(x):
             require(temp and a.get('archive_allowed') is True and doc==capacity_descriptor(a['owner'],a['parent']) and set(x)=={'mode','doc','activation'},'exact prospective archive capacity request')
             db.execute('BEGIN IMMEDIATE')
             try:
-                temp_window(a);need=3*MAX_CHUNK
+                temp_window(a);require(not final_only_present(a),'generic archive disabled during final-only hold');need=3*MAX_CHUNK
                 require(unresolved(db)==0 and qfree>=RESERVE+need,'prior unresolved upload or quota')
                 temp_budget(db,need);total=temp_total(db)
                 return receipt({'kind':'mp4_archive_capacity','request_sha256':digest(doc),'required_bytes':need,'aggregate_used':total,'unresolved':0,**b})
             finally:db.rollback()
-        if mode.startswith('archive_'):return archive_op(x,db,a,token,qfree,key)
+        if mode.startswith('archive_'):return archive_op(x,db,a,token,qfree,key,extension)
         if mode=='capacity':
             require(doc.get('kind')=='decode-plan' and 0<doc.get('seconds',0)<=330,'decode plan')
             require(unresolved(db)==0,'prior unresolved upload')
             if temp:
-                temp_budget(db,MAX_CHUNK)
+                require(not final_only_present(a),'new audio disabled during final-only hold');temp_budget(db,MAX_CHUNK)
             return receipt({'kind':'decode_admission','plan_sha256':digest(doc),**b})
         c=doc['chunk'];valid_chunk(Chunk(**c))
         if mode=='admission':
             if temp:
-                temp_budget(db,c['size'])
+                require(not final_only_present(a),'new audio disabled during final-only hold');temp_budget(db,c['size'])
             return receipt({'kind':'admission','request_sha256':digest(doc),**b})
         if mode in ('upload','receipt'):
             require(doc.get('kind')=='pending' and doc.get('owner')==a['owner'] and doc.get('parent')==a['parent'],'pending request')
@@ -274,14 +324,14 @@ def run(x):
                 require(qfree>=c['size']+RESERVE,'authoritative free quota')
                 if temp:
                     temp_window(a)
-                    temp_budget(db,c['size'])
+                    require(not final_only_present(a),'new audio disabled during final-only hold');temp_budget(db,c['size'])
                 fid=get(API+'/files/generateIds?count=1&space=drive&type=files',token)['ids'][0]
                 require(isinstance(fid,str) and bool(fid),'generated identity')
                 name='KOMIXI-AUDIO-'+c['key']+'.wav'
                 db.execute('INSERT INTO ops VALUES(?,?,?,?,?,?)',(c['key'],rq,fid,name,c['size'],'attempt_reserved'));new=True
             db.commit()
             if mode=='upload' and new:
-                if temp:temp_window(a)
+                if temp:temp_window(a);require(not final_only_present(a),'new audio disabled during final-only hold')
                 try:upload(token,a,fid,name,raw)
                 except Exception:pass
             # On any failure/404, HOLD. Do not issue a second create.

@@ -5,9 +5,14 @@ from drive_lease_store import *
 from drive_receipt_contract import Chunk
 class DirectBroker:
     def __init__(self,command,cwd=None,synthetic=False):self.command=command;self.cwd=cwd;self.synthetic=synthetic
-    def rpc(self,mode,doc=None,raw=None,*,activation=None):
+    def rpc(self,mode,doc=None,raw=None,*,activation=None,extension_acceptance=None):
         x={'mode':mode,'doc':doc}
         if activation is not None:x['activation']=activation
+        dedicated=mode in ('final_only_archive_admission','final_only_archive_upload','final_only_archive_receipt','final_only_archive_verify')
+        require(dedicated==(extension_acceptance is not None),'exact extension acceptance transport')
+        if dedicated:
+            require(isinstance(activation,dict) and isinstance(extension_acceptance,dict),'extension identity transport')
+            x['extension_acceptance']=extension_acceptance
         if raw is not None:
             require(isinstance(raw,bytes) and 0<len(raw)<=MAX_CHUNK,'payload size')
             x.update(data=base64.b64encode(raw).decode(),synthetic=self.synthetic)

@@ -73,7 +73,7 @@ class OriginPublisher:
         self.expected=copy.deepcopy(record)
 class GhOrigin:
     """Exact repo/paths, current main, ordinary Contents CAS. Not invoked by tests."""
-    GUARDS={'tools/sosyal_yayinla.py','tools/klip_yayin.py','tools/komixi_local_origin.py','tools/komixi_local_private_policy.py','tools/yt_private_session.py','tools/komixi_sender_attestation.py','tools/komixi_local_archive_cleanup.py','tools/drive_mp4_archive.py','tools/drive_runtime.py','tools/panel_ajan.py','tools/yayin_klip.py','tools/klip_otomatik.py','tools/klip_canli.py','tools/komixi_render_scratch.py','tools/klip_konusma.py','tools/klip_coverage.py','tools/klip_ses_olay.py','tools/klip_kurgu.py','tools/klip_kamera.py','tools/bm_anlik.py','tools/klip_buyuk_hat.py','tools/klip_kanit.py','tools/buyuk_model.py','.github/workflows/sosyal.yml'}
+    GUARDS={'tools/sosyal_yayinla.py','tools/klip_yayin.py','tools/komixi_local_origin.py','tools/komixi_local_private_policy.py','tools/yt_private_session.py','tools/komixi_sender_attestation.py','tools/komixi_local_archive_cleanup.py','tools/drive_mp4_archive.py','tools/drive_runtime.py','tools/drive_direct.py','tools/drive_lease_store.py','tools/komixi_audio_cache.py','tools/drive_decode_lifecycle.py','tools/drive_alignment.py','tools/drive_mailbox.py','tools/drive_mount_mapping.py','tools/drive_reserved_recovery.py','tools/drive_receipt_contract.py','tools/klip_kilit.py','tools/komixi_yukleme_temizlik.py','tools/klip_sosyal.py','tools/klip_kanit_oku.py','tools/sosyal_kurulum.py','tools/bm_depo.py','tools/komixi_prepost_claim.py','tools/komixi_final_only_context.py','tools/komixi_final_only_route.py','tools/panel_ajan.py','tools/yayin_klip.py','tools/klip_otomatik.py','tools/klip_canli.py','tools/komixi_render_scratch.py','tools/klip_konusma.py','tools/klip_coverage.py','tools/klip_ses_olay.py','tools/klip_kurgu.py','tools/klip_kamera.py','tools/bm_anlik.py','tools/klip_buyuk_hat.py','tools/klip_kanit.py','tools/buyuk_model.py','.github/workflows/sosyal.yml'}
     def __init__(self,pins):
         import pathlib,hashlib
         self.command=shutil.which('gh')
@@ -102,9 +102,27 @@ class GhOrigin:
         x=self.api('contents/'+path+'?ref='+head)
         if x.get('type')!='file' or not re.fullmatch(r'[a-f0-9]{40}',str(x.get('sha'))):raise LocalHold('origin exact blob unavailable')
         return x
+    def release_head(self,release,head):
+        if not all(isinstance(v,str) and re.fullmatch(r'[a-f0-9]{40}',v) for v in (release,head)):raise LocalHold('exact release/head revision')
+        if release!=head:
+            x=self.api('compare/'+release+'...'+head)
+            if x.get('status')!='ahead' or x.get('merge_base_commit',{}).get('sha')!=release:raise LocalHold('unknown release ancestry')
+        for revision in {release,head}:self.guard_tree(revision)
+        if self.head()!=head:raise LocalHold('origin HEAD advanced during proof')
+        return head
+    def guard_tree(self,revision):
+        commit=self.api('git/commits/'+revision)
+        sha=commit.get('tree',{}).get('sha')
+        if commit.get('sha')!=revision or not isinstance(sha,str) or not re.fullmatch(r'[a-f0-9]{40}',sha):raise LocalHold('exact origin commit/tree unavailable')
+        tree=self.api('git/trees/'+sha+'?recursive=1')
+        if tree.get('sha')!=sha or tree.get('truncated') is not False or not isinstance(tree.get('tree'),list):raise LocalHold('complete source guard tree unavailable')
+        entries={v.get('path'):v for v in tree['tree'] if isinstance(v,dict)}
+        if len(entries)!=len(tree['tree']) or any(entries.get(p,{}).get('sha')!=v or entries.get(p,{}).get('type')!='blob' or entries.get(p,{}).get('mode') not in ('100644','100755') for p,v in self.pins.items()):raise LocalHold('release/current guard tree differs')
     def mode(self):
         head=self.head()
-        if any(self.content(p,head)['sha']!=h for p,h in self.pins.items()):raise LocalHold('hosted or local guard changed')
+        from komixi_final_only_route import active_scope
+        if active_scope() is not None:self.guard_tree(head)
+        elif any(self.content(p,head)['sha']!=h for p,h in self.pins.items()):raise LocalHold('hosted or local guard changed')
         x=self.content('sosyal/ayarlar.json',head)
         return sender_mode(json.loads(base64.b64decode(x['content']).decode()))
     def active_hosted(self):
@@ -169,7 +187,15 @@ def _selection_read(d,kind):
     v=json.loads(protected._open(raw))
     if not isinstance(v,dict) or v.get('epoch')!=d['epoch'] or v.get('activation_id')!=d['activation']['activation_id'] or not isinstance(v.get('candidate_id'),str) or v['candidate_id']==OLD_ID:raise LocalHold('selection binding')
     if kind=='selection' and (set(v)!={'epoch','activation_id','candidate_id','identity'} or not isinstance(v['identity'],dict) or set(v['identity'])!={'platform','bicim','hesap','gizli','onay_nesil','medya_sha256','metin_ozeti','boyut'}):raise LocalHold('selection identity')
-    if kind=='render' and set(v)!={'epoch','activation_id','candidate_id'}:raise LocalHold('render binding')
+    if kind=='render':
+        from klip_coverage import is_reserved_recovery_id,valid_recovery_record
+        base={'epoch','activation_id','candidate_id'}
+        reserved=is_reserved_recovery_id(v['candidate_id'])
+        if set(v)==base|{'bounded_recovery'}:
+            try:
+                if not reserved or not valid_recovery_record(v['bounded_recovery'],v['candidate_id']):raise ValueError()
+            except (ValueError,TypeError,KeyError,AttributeError) as e:raise LocalHold('recovery render binding') from e
+        elif set(v)!=base or reserved:raise LocalHold('reserved recovery missing exact render binding')
     return v
 
 def _selection_write(d,kind,doc):
@@ -220,7 +246,7 @@ def confirm_render_claim(ayar,work,target,*,allow_final=False):
         raise LocalHold('exact pending render claim changed')
     return output_family_clear(target,allow_final=allow_final)
 
-def render_claim(ayar,work,target):
+def render_claim(ayar,work,target,*,recovery_pin=None):
     """One new output attempt per activation. Existing outputs/media never overwritten or substituted."""
     import pathlib,re
     from komixi_local_archive_cleanup import prospective_capacity
@@ -232,8 +258,21 @@ def render_claim(ayar,work,target):
     output_family_clear(target)
     cid=ks.klip_id(target.with_suffix('.json'))
     if not isinstance(cid,str) or cid==OLD_ID:raise LocalHold('invalid new output id')
-    prospective_capacity(work,(ky.ayar_oku().get('ayar') or {}))
-    _selection_write(d,'render',{'epoch':d['epoch'],'activation_id':d['activation']['activation_id'],'candidate_id':cid})
+    from klip_coverage import is_reserved_recovery_id
+    if is_reserved_recovery_id(cid)!=(recovery_pin is not None):raise LocalHold('reserved recovery requires exact pending claim')
+    record={'epoch':d['epoch'],'activation_id':d['activation']['activation_id'],'candidate_id':cid}
+    if recovery_pin is not None:
+        from klip_coverage import recovery_claim_record,recovery_claim_context
+        try:
+            recovery=recovery_claim_record(recovery_pin,cid)
+            record['bounded_recovery']=recovery_claim_context(work,cid,recovery,target=target)
+        except (OSError,ValueError,TypeError,RuntimeError) as e:raise LocalHold('reserved recovery render proof held') from e
+    from komixi_final_only_route import active_scope,prepare_render
+    if active_scope() is not None:
+        if recovery_pin is None:raise LocalHold('final-only exact recovery required')
+        prepare_render(ayar,work,(ky.ayar_oku().get('ayar') or {}),recovery_pin)
+    else:prospective_capacity(work,(ky.ayar_oku().get('ayar') or {}))
+    _selection_write(d,'render',record)
     return cid
 
 def pending_render(ayar):
@@ -249,6 +288,11 @@ def bind_selected(ayar,manifest,work,clip_id):
     d,a,origin=local_ready_preflight(ayar)
     render=_selection_read(d,'render')
     if not render or render['candidate_id']!=clip_id:raise LocalHold('selected clip is not this activation output')
+    from klip_coverage import is_reserved_recovery_id
+    if is_reserved_recovery_id(clip_id)!=('bounded_recovery' in render):raise LocalHold('reserved recovery claim missing or changed')
+    if 'bounded_recovery' in render:
+        from klip_coverage import recovery_claim_context
+        recovery_claim_context(work,clip_id,render['bounded_recovery'])
     entry=(manifest.get('ogeler') or {}).get(clip_id)
     if not isinstance(entry,dict) or entry.get('tur')!='klip' or entry.get('otomatik') is not True or not ks.onay_gecerli(entry) or not ks.kalite_gecerli(entry,ayar):raise LocalHold('actual eligible quality selection missing')
     niyet=ko.niyet_kimligi(entry)
@@ -286,7 +330,11 @@ def run_local_ready(ayar,hazir,klip_yolu,*,work,cfg):
     if d.get('selection') is None or observed!=d['selection']['identity']:raise LocalHold('server media binding differs from sealed approved generation')
     # Recheck after audio/media production and before any new YouTube claim/POST.
     from komixi_local_archive_cleanup import prospective_capacity
-    prospective_capacity(work,cfg)
+    from komixi_final_only_route import active_scope,sender_context
+    extension=active_scope()
+    from klip_coverage import is_reserved_recovery_id
+    if is_reserved_recovery_id(a.candidate_id)!=(extension is not None):raise LocalHold('reserved recovery requires exact explicit final-only authorization')
+    if extension is None:prospective_capacity(work,cfg)
     ledger,_=origin.read_ledger()
     if blocks(ledger,a.candidate_id,a,datetime.datetime.now(datetime.timezone.utc)):raise LocalHold('current origin private hold')
     journal=protected._directory()/('sender-'+hashlib.sha256((a.epoch+'|'+a.candidate_id).encode()).hexdigest()+'.json')
@@ -298,7 +346,13 @@ def run_local_ready(ayar,hazir,klip_yolu,*,work,cfg):
     protected._owner_acl(journal,directory=False)
     now=datetime.datetime.now(datetime.timezone.utc)
     sender=OriginPublisher(origin,a,d.get('selection'))
-    count,errors,_=sy.calistir(ayar,[],kayit_yolu=journal,manifest_yolu=sy.vs.MANIFEST_YOLU,tum={'YT_KLIP_'+k:sir[k] for k in ('CLIENT_ID','CLIENT_SECRET','REFRESH_TOKEN')},ag=sy.Ag(),dry_run=False,bugun=now.date(),simdi=now,kuyruk=[],klip_yolu=pathlib.Path(klip_yolu),zamanlanmis=True,local_authority=a,local_publisher=sender,local_activation=d['activation'])
+    kwargs=dict(kayit_yolu=journal,manifest_yolu=sy.vs.MANIFEST_YOLU,tum={'YT_KLIP_'+k:sir[k] for k in ('CLIENT_ID','CLIENT_SECRET','REFRESH_TOKEN')},ag=sy.Ag(),dry_run=False,bugun=now.date(),simdi=now,kuyruk=[],klip_yolu=pathlib.Path(klip_yolu),zamanlanmis=True,local_authority=a,local_publisher=sender,local_activation=d['activation'])
+    if extension is not None:
+        import klip_kilit as kk
+        with kk.Kilit(pathlib.Path(work),'exact final-only sender') as k:
+            ctx=sender_context(ayar,work,cfg,k)
+            count,errors,_=sy.calistir(ayar,[],**kwargs,local_final_only=ctx)
+    else:count,errors,_=sy.calistir(ayar,[],**kwargs)
     if count!=1 or errors:raise LocalHold('local intent held; no resend')
     return 1
 
@@ -367,5 +421,7 @@ def automatic_route(social,work,cfg):
     d,a,_=local_ready_preflight(social,allow_existing=True)
     if a is not None or _selection_read(d,'render') is not None:return 'recover'
     from komixi_local_archive_cleanup import prospective_capacity
-    prospective_capacity(work,cfg)
+    from komixi_final_only_route import active_scope,readiness_hint
+    if active_scope() is not None:readiness_hint(social,work,cfg)
+    else:prospective_capacity(work,cfg)
     return 'scan'

@@ -174,7 +174,17 @@ def _folder(path,state):
 def preserve_family(path,num):
     # Ordinary/manual cleanup cannot move reserved bounded output families.
     # Even malformed state fails closed for this one high namespace.
-    return type(num) is int and num>=100101 and (path.exists() or path.is_symlink())
+    if type(num) is not int or not (path.exists() or path.is_symlink()):return False
+    if num>=100101:return True
+    if not 9901<=num<=9999:return False
+    # Only the one-time recovery state owns this ordinary-grammar range.
+    # An ambiguous recovery state must preserve, not move, its output family.
+    import json
+    try:
+        if path.is_symlink():return True
+        state=json.loads(path.read_text(encoding='utf8'))
+        return 'recovery' in state['identity']
+    except (OSError,ValueError,KeyError,TypeError,AttributeError):return True
 
 
 def state_path(path):
@@ -182,8 +192,25 @@ def state_path(path):
 
 def _identity(vod, cfg):
     import hashlib,json
-    return {"vod":vod["anahtar"],"start":vod["t0_epoch"],"duration":vod["sure_sn"],
+    ident={"vod":vod["anahtar"],"start":vod["t0_epoch"],"duration":vod["sure_sn"],
             "config":hashlib.sha256(json.dumps(cfg,sort_keys=True,ensure_ascii=False).encode()).hexdigest()}
+    pin=cfg.get('_komixi_cache_recovery_pin')
+    if pin is not None:
+        from komixi_audio_cache import CacheBlocked
+        try:
+            exact=recovery_pin(pin['vod'].removeprefix('kick:'),pin['analysis_sha256'])
+            if exact!=pin or pin['vod']!=vod['anahtar']:raise ValueError()
+        except (ValueError,TypeError,KeyError,AttributeError) as e:raise CacheBlocked('invalid one-time recovery state identity') from e
+        ident['recovery']=exact
+    return ident
+
+
+def candidate_number(state,sequence,rank):
+    if type(sequence) is not int or type(rank) is not int or not 1<=rank<=99 or not 1<=sequence<=10000:raise ValueError('bounded output number')
+    if 'recovery' in state['identity']:
+        if sequence!=1:raise ValueError('one-time recovery output sequence')
+        return 9900+rank
+    return 100000+sequence*100+rank
 
 def load_state(path,vod,cfg):
     import json
@@ -216,7 +243,7 @@ def load_state(path,vod,cfg):
             strict_slice(h,_folder(path,state))
             if type(h["scout_invocations"]) is not int or not 1<=h["scout_invocations"]<=cost:raise ValueError()
             ids=h["candidate_ids"]
-            if not isinstance(ids,list) or len(ids)>=100 or ids!=[100000+i*100+j for j in range(1,len(ids)+1)] or any(type(x) is not int for x in ids) or (h["produced"] and (not ids or i!=sequence)):
+            if not isinstance(ids,list) or len(ids)>=100 or ids!=[candidate_number(state,i,j) for j in range(1,len(ids)+1)] or any(type(x) is not int for x in ids) or (h["produced"] and (not ids or i!=sequence)):
                 raise ValueError("bounded candidate history identity")
             recorded.extend(h["cores"])
         if sorted(recorded)!=done:raise ValueError()
@@ -226,7 +253,7 @@ def load_state(path,vod,cfg):
             if c.get("valid_scout") is not True or type(c.get("cached_only")) is not bool or set(c["cores"])&set(done) or not c["cores"] or pending.get("coverage_sequence")!=sequence+1 or (effective is not None and effective!=c["effective_end"]):raise ValueError()
             if type(c.get("scout_invocations")) is not int or not 1<=c["scout_invocations"]<=cost or len(reservations)<sequence+1:raise ValueError()
             clips=pending["klipler"]
-            if any(h["produced"] for h in state["history"]) or not isinstance(clips,list) or len(clips)>=100 or any(type(x.get("no")) is not int or x["no"]!=100000+(sequence+1)*100+j or not approved_clip(x,c) for j,x in enumerate(clips,1)):raise ValueError()
+            if any(h["produced"] for h in state["history"]) or not isinstance(clips,list) or len(clips)>=100 or any(type(x.get("no")) is not int or x["no"]!=candidate_number(state,sequence+1,j) or not approved_clip(x,c) for j,x in enumerate(clips,1)):raise ValueError()
         return state
     except (OSError,ValueError,TypeError,KeyError,AttributeError) as e:
         raise CacheBlocked("bounded coverage checkpoint invalid or changed") from e
@@ -254,10 +281,11 @@ def stage_result(path,state,result):
     if not state["model_reservations"] or len(state["model_reservations"])<seq or type(c.get("scout_invocations")) is not int or not 1<=c["scout_invocations"]<=state["model_reservations"][-1]:
         raise CacheBlocked("bounded scout invocation reservation missing")
     if seq>10000 or len(result["klipler"])>=100:raise CacheBlocked("bounded output identity exhausted")
-    # Dedicated numeric namespace; original output_family_clear still rejects existing metadata/files.
+    # General high namespace remains separate; one-time recovery uses its sole reserved 4-digit sequence.
+    # Original output_family_clear still rejects existing metadata/files.
     for rank,clip in enumerate(result["klipler"],1):
         if not approved_clip(clip,c):raise CacheBlocked("bounded candidate outside evidence")
-        clip["no"]=100000+seq*100+rank
+        clip["no"]=candidate_number(state,seq,rank)
     result["coverage_sequence"]=seq
     state["pending"]=result
     _write(path,state)
@@ -407,3 +435,86 @@ def no_legacy_family_in_origin(ledger,prefix):
     from komixi_audio_cache import CacheBlocked
     if not isinstance(ledger,dict) or not isinstance(prefix,str) or not prefix.endswith('-klip-') or any((isinstance(k,str) and k.startswith(prefix)) or (isinstance(v,dict) and isinstance(v.get('id'),str) and v['id'].startswith(prefix)) for k,v in ledger.items()):
         raise CacheBlocked("prior VOD output has origin publication state; no recovery")
+
+
+def is_reserved_recovery_id(candidate):
+    import re
+    match=re.fullmatch(r'.+-(?:klip|canli)-([0-9]{4})',candidate) if isinstance(candidate,str) else None
+    return bool(match and 9901<=int(match[1])<=9999)
+
+
+def recovery_claim_record(pin,candidate):
+    import re
+    if not isinstance(pin,dict) or set(pin)!={'vod','analysis_sha256'} or recovery_pin(pin['vod'].removeprefix('kick:'),pin['analysis_sha256'])!=pin:raise ValueError('invalid recovery claim pin')
+    uid=pin['vod'].removeprefix('kick:')
+    match=re.fullmatch(r'(hype-[0-9]{8}-[a-f0-9]{8})-klip-([0-9]{4})',candidate) if isinstance(candidate,str) else None
+    if not match or not match[1].endswith('-'+uid[:8]) or not 9901<=int(match[2])<=9999:raise ValueError('invalid reserved recovery output')
+    return {**pin,'number':int(match[2])}
+
+
+def valid_recovery_record(record,candidate):
+    import re
+    return (isinstance(record,dict) and set(record)=={'vod','analysis_sha256','number','plan_sha256'} and type(record['number']) is int and isinstance(record['plan_sha256'],str) and bool(re.fullmatch(r'[a-f0-9]{64}',record['plan_sha256'])) and recovery_claim_record({k:record[k] for k in ('vod','analysis_sha256')},candidate)=={k:record[k] for k in ('vod','analysis_sha256','number')})
+
+
+def recovery_plan_digest(clip,number,plan):
+    import hashlib,json
+    if type(number) is not int or not isinstance(plan,list) or len(plan)!=2 or not all(finite(x) for x in plan) or not plan[0]<plan[1]:raise ValueError('invalid recovery plan')
+    refs={k:clip[k] for k in ('konusma_ses_referansi','konusma_son_ses_referansi')}
+    raw=json.dumps({'number':number,'plan':plan,'refs':refs},sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()
+    return hashlib.sha256(raw).hexdigest()
+
+
+def _claim_file(path):
+    import json,stat
+    s=path.lstat()
+    if path.resolve(strict=True)!=path.absolute() or any(stat.S_ISLNK(p.lstat().st_mode) or getattr(p.lstat(),'st_file_attributes',0)&0x400 for p in path.parents) or not stat.S_ISREG(s.st_mode) or s.st_nlink!=1 or getattr(s,'st_file_attributes',0)&0x400 or not 0<s.st_size<=64*1024**2:raise ValueError('unsafe recovery proof file')
+    raw=path.read_bytes();end=path.lstat()
+    if (s.st_ino,s.st_mtime_ns,s.st_size)!=(end.st_ino,end.st_mtime_ns,end.st_size):raise ValueError('recovery proof file changed')
+    def pairs(items):
+        d=dict(items)
+        if len(d)!=len(items):raise ValueError('duplicate recovery proof key')
+        return d
+    return json.loads(raw,object_pairs_hook=pairs)
+
+
+def recovery_claim_context(work,candidate,record,*,target=None):
+    # Only called inside the existing authenticated local render/sender flow.
+    # At claim time the exact bounded pending result must exist; at sender time
+    # its genuine completed coverage history and newly generated sidecar must exist.
+    import pathlib,re,stat
+    from komixi_audio_cache import CacheBlocked
+    try:
+        if not isinstance(record,dict) or type(record.get('number')) is not int:raise ValueError()
+        pin={k:record[k] for k in ('vod','analysis_sha256')}
+        if target is not None:
+            if recovery_claim_record(pin,candidate)!=record:raise ValueError()
+        elif not valid_recovery_record(record,candidate):raise ValueError()
+        work=pathlib.Path(work);uid=pin['vod'].removeprefix('kick:');num=record['number'];folder=candidate.rsplit('-klip-',1)[0]
+        final=work/'cikti'/folder/f'klip-{num}.mp4'
+        if target is not None and pathlib.Path(target)!=final:raise ValueError()
+        path=state_path(work/'analiz'/f'kick-{uid}.json');state=_claim_file(path)
+        ident=state['identity'];reservations=state['model_reservations']
+        if set(state)!={'version','identity','sequence','history','examined','pending','model_reservations'} or set(ident)!={'vod','start','duration','config','recovery'} or state['version']!=VERSION or ident['vod']!=pin['vod'] or ident.get('recovery')!=pin or type(ident['start']) is not int or ident['start']<=0 or not re.fullmatch(r'[a-f0-9]{64}',ident['config']) or not finite(ident['duration']) or ident['duration']<=0 or not isinstance(reservations,list) or len(reservations)!=1 or type(reservations[0]) is not int or not 1<=reservations[0]<=3:raise ValueError()
+        if target is not None:
+            if state['sequence']!=0 or state['history'] or state['examined'] or not isinstance(state['pending'],dict):raise ValueError()
+            p=state['pending'];scope=p['konusma']['bounded_coverage'];clips=p['klipler']
+            if p['coverage_sequence']!=1 or p['konusma']['tam_tarama'] is not False or scope.get('valid_scout') is not True or scope.get('cached_only') is not True or not isinstance(clips,list) or not clips or len(clips)>=100 or any(type(x.get('no')) is not int for x in clips) or [x.get('no') for x in clips]!=[9900+j for j in range(1,len(clips)+1)] or any(not approved_clip(x,scope) for x in clips) or num not in [x['no'] for x in clips]:raise ValueError()
+            selected=next(x for x in clips if x['no']==num)
+            plan=[selected['klip_baslangic_sn'],selected['klip_bitis_sn']]
+            if selected.get('konusma_plan_araligi',plan)!=plan:raise ValueError()
+            record={**record,'plan_sha256':recovery_plan_digest(selected,num,plan)}
+        else:
+            if state['sequence']!=1 or state['pending'] is not None or len(state['history'])!=1:raise ValueError()
+            scope=state['history'][0];ids=scope['candidate_ids']
+            if scope['sequence']!=1 or scope['produced'] is not True or scope['cached_only'] is not True or not isinstance(ids,list) or not ids or len(ids)>=100 or any(type(x) is not int for x in ids) or ids!=[9900+j for j in range(1,len(ids)+1)] or num not in ids or state['examined']!=scope['cores']:raise ValueError()
+            fs=final.lstat()
+            if not stat.S_ISREG(fs.st_mode) or fs.st_nlink!=1 or getattr(fs,'st_file_attributes',0)&0x400 or final.resolve(strict=True)!=final.absolute():raise ValueError()
+            meta=_claim_file(final.with_suffix('.json'));plan=meta.get('konusma_plan_araligi')
+            if meta.get('dosya')!=final.name or meta.get('platform')!='kick' or meta.get('vod_id')!=uid or str(meta.get('yayinci')).casefold()!='hype' or meta.get('kaynak_sure_sn')!=ident['duration'] or str(meta.get('yayin_tarihi')).replace('-','')!=folder.split('-')[1] or not isinstance(plan,list) or len(plan)!=2:raise ValueError()
+            bound={**meta,'klip_baslangic_sn':plan[0],'klip_bitis_sn':plan[1]}
+            if not approved_clip(bound,scope) or recovery_plan_digest(meta,num,plan)!=record['plan_sha256'] or not contains(scope['intervals'],meta['klip_baslangic_sn'],meta['klip_bitis_sn']):raise ValueError()
+        if not 0<scope['effective_end']<=ident['duration'] or type(scope['scout_invocations']) is not int or not 1<=scope['scout_invocations']<=reservations[0]:raise ValueError()
+        strict_slice(scope,_folder(path,state))
+        return record
+    except (OSError,ValueError,TypeError,KeyError,AttributeError,IndexError) as e:raise CacheBlocked('exact reserved recovery coverage/claim proof unavailable') from e
