@@ -4698,6 +4698,20 @@
   "url": "https://www.instagram.com/p/DhkQX5FhmJS/",
   "zaman": "2026-12-30T08:46:24+00:00"
  },
+ "steam-2027-indirim-takvimi-ilkbahar-indirimi-2026-12-31|tr|youtube|short": {
+  "bicim": "short",
+  "boyut": 1944456,
+  "dil": "tr",
+  "durum": "tamam",
+  "id": "steam-2027-indirim-takvimi-2026-12-31",
+  "kimlik": "2OEgvP7_zXY",
+  "niyet_zamani": "2027-01-01T12:43:30+00:00",
+  "oturum": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,localizations&upload_id=AEM5jnF4C9fMgbWJQZ8FxKN6tMoVCRvaKgCRQVf7JUbXpJ35tGu7L5wqxT3zCRWXdKGZRBifVmk42rLLkvarEdW8MXZ-73YE6vDF6j1P9yGbSJI",
+  "platform": "youtube",
+  "sosyal_tur": "haber",
+  "url": "https://www.youtube.com/shorts/2OEgvP7_zXY",
+  "zaman": "2027-01-01T12:43:30+00:00"
+ },
  "stranger-than-heaven-1-5m-wishlist-record-2026-12-29|tr|instagram|reel": {
   "bicim": "reel",
   "dil": "tr",
