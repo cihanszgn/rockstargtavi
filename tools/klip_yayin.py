@@ -2627,6 +2627,20 @@ def _otomatik_tur(args, sosyal, buyuk):
     if args.kuru and _buyuk_hat() is not None:
         print("[kuru] büyük modda kuru seçim yapılmaz (hat her değerlendirmeyi kaydeder); bir şey yapılmadı")
         return 0
+    import komixi_local_origin as local_origin
+    local_mode,_=local_origin.sender_mode(sosyal)
+    local_candidate=None
+    if local_mode!="hosted" and not args.kuru:
+        # Avoid producing further media if the exclusive private route is not ready.
+        if local_mode!="windows-local":return 1
+        try:
+            if local_origin.recover_local_existing(sosyal,manifest_yolu(args.manifest)):
+                manifesti_gonder(manifest_yolu(args.manifest),"Komixi: verified existing local private receipt")
+                return 0
+            _,authority,_=local_origin.local_ready_preflight(sosyal)
+            local_candidate=authority.candidate_id if authority is not None else local_origin.pending_render(sosyal)
+            if local_candidate is None:return 0 # only newly rendered activation output, never historical queue
+        except (local_origin.LocalHold,OSError,ValueError,RuntimeError):return 1
     _buyuk_manifest(manifest_yolu(args.manifest))
     if not buyuk and not sy.klip_ayari(sosyal)["otomatik_gizli"]:
         print("otomatik gizli kapalı (sosyal/ayarlar.json → klip.otomatik_gizli); bir şey yapılmadı")
@@ -2644,9 +2658,18 @@ def _otomatik_tur(args, sosyal, buyuk):
             print(f"ATLANDI: başka klip işi çalışıyor ({e.sahip}); sonraki çalışmada denenir")
             return 0
     hata, ara = 0, bool(getattr(args, "ara", False))
+    import contextlib
+    bm_scratch=contextlib.ExitStack()
     try:
         ayar = ayar_oku()
+        if local_candidate is not None:
+            from komixi_local_archive_cleanup import prospective_capacity
+            from komixi_render_scratch import temporary_render
+            # Independent signed 48MiB current quota/aggregate headroom before new media work.
+            prospective_capacity(d,(ayar.get("ayar") or {}))
+            bm_scratch.enter_context(temporary_render())
         ogeler = tara(d, ayar)
+        if local_candidate is not None:ogeler=[o for o in ogeler if o.get("id")==local_candidate]
         manifest = ks.yukle(yol)
         kayit = gonderilenler_oku()
         sonuc_cikti = getattr(args, "sonuc", None) if buyuk and not args.kuru else None
@@ -2671,6 +2694,7 @@ def _otomatik_tur(args, sosyal, buyuk):
                 print(b)
             for n in tamam_not:
                 print(f"ATLANDI {n}")
+        if local_candidate is not None:en_cok=1 if en_cok is None else min(1,en_cok)
         secilen, notlar = otomatik_sec(ogeler, calisma, sosyal, kayit, gun, ayar, en_cok, en_eski, not args.kuru, **ortak)
         for n in notlar:
             print(f"ATLANDI {n}")
@@ -2678,6 +2702,7 @@ def _otomatik_tur(args, sosyal, buyuk):
         for o in secilen:
             print(f"{etiket}otomatik onay: {o['id']}  {o['yayinci']} / {o['oyun']}  \"{o['metin']['baslik']}\"")
         bekleyen = otomatik_bekleyenler(calisma, kayit)
+        if local_candidate is not None:bekleyen=[i for i in bekleyen if i==local_candidate]
         if sonuc_cikti is not None:
             sonuc_cikti.update(uygun=len(bekleyen), tur_sonucu=None)
         yuklenecek = [i for i in bekleyen if not ks.yayinda_gecerli(calisma["ogeler"][i])]
@@ -2688,14 +2713,19 @@ def _otomatik_tur(args, sosyal, buyuk):
         if args.kuru:
             print("[kuru] yükleme, commit, push, GitHub turu ve Telegram yapılmadı")
             return 0
+        if local_candidate is not None:
+            if bekleyen != [local_candidate] or any(x.get("id")!=local_candidate for x in secilen):
+                raise Hata("exact local single candidate held; no remote media upload")
+            local_origin.bind_selected(sosyal,manifest,d,local_candidate)
         ks.kaydet(manifest, yol)  # Red kararları da kalıcıdır; onaylanmış klip olmasa bile.
         if yuklenecek:
             hata = komut_yukle(argparse.Namespace(manifest=args.manifest, hedef=args.hedef, kuru=False, idler=yuklenecek))
     finally:
-        if kilit is not None:
-            kilit.birak()
+        try:bm_scratch.close()
+        finally:
+            if kilit is not None:kilit.birak()
     manifest = ks.yukle(yol)
-    hazir = [i for i in otomatik_bekleyenler(manifest, kayit) if ks.yayinda_gecerli(manifest["ogeler"][i])]
+    hazir = [i for i in otomatik_bekleyenler(manifest, kayit) if ks.yayinda_gecerli(manifest["ogeler"][i]) and (local_candidate is None or i==local_candidate)]
     tur_basi = None
     tur_satirlari: list[str] = []
     try:
@@ -2710,6 +2740,19 @@ def _otomatik_tur(args, sosyal, buyuk):
             print(f"bu turun gizli yükleme hakkı ({tur_azami}) doldu; onaylı {len(hazir)} klip GitHub'ın kendi turuna "
                   "(iki saatte bir) kaldı")
         elif hazir:
+            # Never dispatch a competing hosted sender after selecting the exclusive local epoch.
+            # The local sender is separately enabled only by its protected activation gate.
+            import komixi_local_origin as local_origin
+            sender_mode,_=local_origin.sender_mode(sosyal)
+            if sender_mode!="hosted":
+                if sender_mode!="windows-local":raise Hata("Komixi local sender held")
+                try:
+                    local_origin.run_local_ready(sosyal,hazir,yol,work=d,cfg=(ayar.get("ayar") or {}))
+                except (local_origin.LocalHold,OSError,ValueError,RuntimeError):
+                    raise Hata("Komixi local private intent held; no hosted fallback") from None
+                # Existing ordinary manifest reconciliation records the verified private link.
+                manifesti_gonder(yol,"Komixi: verified local private receipt link")
+                return 0
             tur_basi = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
             tur_id = paylasim_turu_baslat()
             if sonuc_cikti is not None:

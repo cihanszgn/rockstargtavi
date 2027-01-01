@@ -376,7 +376,8 @@ def gonderim_karari(oge, rec, oturum_durumu, ayar, simdi) -> Eylem:
             return Eylem("BEKLE", "oturum_bilinmiyor", None, None)
         if durum != "tamam":
             return Eylem("BIRAK", "oturum_" + durum, None, None)  # yarım oturum hiç sürdürülmez
-        if not (isinstance(rec.get("oturum"), str) and rec["oturum"]):
+        if not ((isinstance(rec.get("oturum"), str) and rec["oturum"])
+                or (isinstance(rec.get("oturum_ref"), str) and re.fullmatch(r"[0-9a-f]{64}", rec["oturum_ref"]))):
             return Eylem("BEKLE", "kayit_bozuk", None, None)
         if not (isinstance(url, str) and url.startswith("https://")):
             return Eylem("BEKLE", "adres_yok", None, None)

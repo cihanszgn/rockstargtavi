@@ -505,6 +505,16 @@ def main(argv=None) -> int:
         log.yaz("Klip çıkarma turu başladı")
         import klip_sosyal as ks
         ayar = ks.buyuk_ayar() or {}
+        local_route="hosted"
+        if not kuru:
+            import komixi_local_origin as local_origin
+            import klip_yayin as ky
+            try:local_route=local_origin.automatic_route(ayar,CALISMA,(ky.ayar_oku().get("ayar") or {}))
+            except (local_origin.LocalHold,OSError,ValueError,RuntimeError):
+                log.yaz("Komixi local private storage/sender held before scan");return 0
+            if local_route=="recover":
+                gizli_yukle(log,sonuc)
+                return 0
         buyuk = not kuru and ks._buyuk_mod(ayar)
         tur_saat = tur_saati(ayar)
         if buyuk:
@@ -574,6 +584,11 @@ def main(argv=None) -> int:
             finally:
                 kilit.birak()
                 sira_yaz(ad)
+            if local_route=="scan":
+                # Once the single renderer claims an output, stop all additional publishers.
+                try:pending=local_origin.pending_render(ks.buyuk_ayar() or {})
+                except (local_origin.LocalHold,OSError,ValueError,RuntimeError):break
+                if pending is not None:break
             if n or canli_klip_var(yukleme_zamani):
                 panel_hazir_adimi(log, kuru)
                 if sirano < len(adlar) and ks._buyuk_mod(ks.buyuk_ayar() or {}):

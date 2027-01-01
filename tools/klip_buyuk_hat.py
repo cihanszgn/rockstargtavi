@@ -52,6 +52,7 @@ class Ortam:
     calistirici: object = None
     b_ayar_oku: object = None
     saat: object = None             # heyet-1 A/E-01: geçişlerin canlı saati; None = `simdi` (donuk, test)
+    scratch_budget: object = None
 
 
 def _canli_saat(ort: Ortam):
@@ -246,7 +247,9 @@ def _asama(k: _Kos, ad: str, uret, saglayicilar=()) -> bs.Sonuc:
         return bs.Sonuc.gecici(izin.neden, bekle_epoch=izin.sonraki_epoch)
 
     def calis():
+        if getattr(k.ort,"scratch_budget",None) is not None:k.ort.scratch_budget.check()
         s = uret(k, bs.Gonderim(kimlik, izin.talep_id, veri_dizin=vd, simdi=an))
+        if getattr(k.ort,"scratch_budget",None) is not None:k.ort.scratch_budget.check()
         if s.durum is not bs.Durum.TAMAM:
             return s
         sonuc, kanit, ozetler = s.deger
@@ -506,7 +509,7 @@ def _juri_paketi(o: dict) -> dict | None:
 def _al(o, ort: Ortam, kuru: bool) -> bs.Sonuc:
     """Aşama 0: tek giriş (M1), deneme sarmalayıcısının içinde; girdi kimliği `medya_yok` (F4)."""
     def al():
-        return ba.al(o["mp4"], kok=ort.anlik_kok, simdi=ort.simdi)
+        return _snapshot(o["mp4"],ort)
     if kuru:
         return al()
     kimlik = bs.Kimlik(o["id"], bs.MEDYA_YOK, "al", KURAL_AD)
@@ -840,7 +843,7 @@ def _alt(o, kayit: dict, ort: Ortam) -> tuple[Uygunluk, str | None]:
     if jp is None:
         return _u("PAKET_BOZUK"), None
     tik, denemeler = _denemeler(ort, o["id"])
-    s = ba.al(o["mp4"], kok=ort.anlik_kok, simdi=ort.simdi)
+    s = _snapshot(o["mp4"],ort)
     if s.durum is not bs.Durum.TAMAM:
         if s.neden in ("anlik_depo_dolu", "anlik_depo_yok"):
             return _u("BEKLIYOR_DEPO"), None
@@ -937,6 +940,15 @@ def uygunluk(o, kayit, simdi=None, *, manifest=None, ort: Ortam | None = None) -
     return u
 
 
+def _snapshot(source,ort):
+    from komixi_render_scratch import current_budget
+    budget=current_budget()
+    if budget is not None:
+        if getattr(ort,"scratch_budget",None) is not budget:raise RuntimeError('bounded model snapshot scope required')
+        return ba.al(source,kok=ort.anlik_kok,simdi=ort.simdi,budget=budget)
+    if getattr(ort,"scratch_budget",None) is not None:raise RuntimeError("bounded model snapshot scope ended")
+    return ba.al(source,kok=ort.anlik_kok,simdi=ort.simdi)
+
 def ortam(simdi=None, **ek) -> Ortam:
     """Üretim ortamı: işlenmiş ayar, kalıcı veri dizini, gerçek manifest ve saat."""
     import klip_sosyal as ks
@@ -944,6 +956,10 @@ def ortam(simdi=None, **ek) -> Ortam:
     taban = {"veri_dizin": vd, "anlik_kok": None, "manifest_yol": pathlib.Path(os.environ.get("KLIP_MANIFEST") or ks.MANIFEST_YOLU), "calisma": vd / "is",
              "ayar": None, "b_ayar": ks.buyuk_ayar(), "simdi": ks.buyuk_simdi() if simdi is None else simdi,
              "saat": ks.buyuk_simdi if simdi is None else None}     # A/E-01: üretimde canlı, verilen saatle donuk
+    from komixi_render_scratch import current_budget
+    budget=current_budget()
+    if budget is not None:
+        ek={**ek,"anlik_kok":budget.root/"bm-snapshots","calisma":budget.root/"bm-work","scratch_budget":budget}
     return Ortam(**{**taban, **ek})
 
 
@@ -1028,7 +1044,7 @@ def onay_kaydi(o, yeni, ozet, *, elle, ort: Ortam | None = None, manifest=None) 
         return bs.Sonuc.gecici(f"sinif:{u.sinif}")
     if elle and ko.tek_oylu({"kalite": u.kalite}):      # the validator accepts it only on the automatic private path
         return bs.Sonuc.gecici("tek_oy_yalniz_otomatik_gizli")
-    s = ba.al(o["mp4"], kok=ort.anlik_kok, simdi=ort.simdi)
+    s = _snapshot(o["mp4"],ort)
     canli = lambda: ba.canli_esit(s.deger, o["mp4"]).deger is True  # noqa: E731  B04: Sonuc[False] onay değildir
     if s.durum is not bs.Durum.TAMAM or s.deger.sha256 != medya or not canli():
         return bs.Sonuc.gecici("medya_degisti")
@@ -1085,7 +1101,7 @@ def yukle(o, ff, uzak, *, sure, ort: Ortam | None = None, manifest=None) -> bs.S
     u, medya = _sinifla(o, disk, ort, manifest)
     if u.sinif != "HAZIR":
         return bs.Sonuc.gecici(f"sinif:{u.sinif}")
-    s = ba.al(o["mp4"], kok=ort.anlik_kok, simdi=ort.simdi)
+    s = _snapshot(o["mp4"],ort)
     if s.durum is not bs.Durum.TAMAM or s.deger.sha256 != medya:
         return bs.Sonuc.gecici("medya_degisti")
     once = km.oku(ort.manifest_yol) if manifest is not None else None
@@ -1234,7 +1250,7 @@ def ham_incele(ham_mp4, vod, klip, clip_id, *, son_dosya: bool, ayar=None, oncel
     jp = _juri_paketi({"paket": klip})
     if jp is None:
         return bs.Sonuc.gecici("paket_bozuk")
-    s = ba.al(ham_mp4, kok=ort.anlik_kok, simdi=ort.simdi)
+    s = _snapshot(ham_mp4,ort)
     if s.durum is not bs.Durum.TAMAM:
         return s
     o = {"id": clip_id, "paket": klip, "vod": vod, "ayar": ayar, "_oncelik": oncelik}
@@ -1250,7 +1266,7 @@ def son_dosya_bagla(gecici, hedef, clip_id, kontrol, *, ort: Ortam | None = None
     """M8: render çıktısı önce anlık görüntüye alınır (F); `kontrol(F.yol)` son dosya kanıtını o baytlarda ölçer;
     kenar R → F, F'nin özetiyle bir kez yazılır; `hedef`e yalnız F'nin baytları çıkar."""
     ort = ort or ortam()
-    s = ba.al(gecici, kok=ort.anlik_kok, simdi=ort.simdi)
+    s = _snapshot(gecici,ort)
     if s.durum is not bs.Durum.TAMAM:
         return s
     f = s.deger
@@ -1264,7 +1280,8 @@ def son_dosya_bagla(gecici, hedef, clip_id, kontrol, *, ort: Ortam | None = None
             kenar = {"ham_sha256": r, "mp4_sha256": f.sha256, "kanitli": (olcum or {}).get("kanitli") is True,
                      "neden": (olcum or {}).get("neden")}
             _depo_yaz(ort, clip_id, "baglanti", kenar)
-        ba.cikar(f, hedef)
+        if getattr(ort,"scratch_budget",None) is not None:ba.cikar(f,hedef,exclusive=True,budget=ort.scratch_budget)
+        else:ba.cikar(f,hedef)
     except (ba.AnlikBozuldu, OSError, bm_depo.KilitAlinamadi) as e:
         return bs.Sonuc.gecici(f"son_dosya:{type(e).__name__}")
     return bs.Sonuc.tamam({"baglanti": kenar, "kontrol": olcum, "anlik": f})

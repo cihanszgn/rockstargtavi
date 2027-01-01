@@ -282,7 +282,7 @@ def ass_filtresi(ass_adi, altyazi, hedef_klasor):
     return f'ass={ass_adi}'
 
 
-def kes_uygula(ff, source, target, keep, timeout=1200):
+def kes_uygula(ff, source, target, keep, timeout=1200, *, budget=None):
     """Altyazısız aynı kurgu: korunan aralıkları birleştirir (temiz kesim, panelden yeniden işleme kaynağı)."""
     parts, inputs = [], []
     for i, (a, b) in enumerate(keep):
@@ -290,7 +290,8 @@ def kes_uygula(ff, source, target, keep, timeout=1200):
                       f'[0:a]atrim=start={a:.6f}:end={b:.6f},asetpts=PTS-STARTPTS[a{i}]'])
         inputs.append(f'[v{i}][a{i}]')
     parts.append(''.join(inputs)+f'concat=n={len(keep)}:v=1:a=1[v][a]')
-    r = subprocess.run([ff, '-hide_banner', '-nostdin', '-loglevel', 'error', '-y', '-i', str(source),
+    run=(lambda args,**kw:budget.run_ffmpeg(args,outputs=[str(target)],**kw)) if budget is not None else subprocess.run
+    r = run([ff, '-hide_banner', '-nostdin', '-loglevel', 'error', '-y', '-i', str(source),
                         '-filter_complex', ';'.join(parts), '-map', '[v]', '-map', '[a]',
                         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p',
                         '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', str(target)],
@@ -299,7 +300,7 @@ def kes_uygula(ff, source, target, keep, timeout=1200):
         raise RuntimeError('temiz kurgu render başarısız: '+r.stderr[-800:])
 
 
-def uygula(ff, source, target, clip, bas, sure, ayar=None):
+def uygula(ff, source, target, clip, bas, sure, ayar=None, *, budget=None):
     """Return edit evidence; fail closed if ffmpeg fails. No words means no edits."""
     cfg = ayar or {}
     words = kelimeler_oku(clip)
@@ -336,7 +337,8 @@ def uygula(ff, source, target, clip, bas, sure, ayar=None):
     parts.append(''.join(inputs)+f'concat=n={len(keep)}:v=1:a=1[v][a]')
     # cwd avoids escaping Windows drive letters in libass filter paths.
     parts.append(f'[v]{ass_filtresi(ass.name, altyazi, pathlib.Path(target).parent)}[out]')
-    r = subprocess.run([ff, '-hide_banner', '-nostdin', '-loglevel', 'error', '-y', '-i', str(source),
+    run=(lambda args,**kw:budget.run_ffmpeg(args,outputs=[str(target)],**kw)) if budget is not None else subprocess.run
+    r = run([ff, '-hide_banner', '-nostdin', '-loglevel', 'error', '-y', '-i', str(source),
                         '-filter_complex', ';'.join(parts), '-map', '[out]', '-map', '[a]',
                         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p',
                         '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', str(target)],

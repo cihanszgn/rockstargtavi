@@ -160,6 +160,26 @@ class TourLedger:
                 rows[rid]={'bytes':wav_bytes+cap+meta,'complete':False,'target':identity,'actual':0};self._write(rows)
                 return rid,cap,meta
         except (OSError,KilitDolu) as e:raise CacheBlocked('audio tour ledger busy; hold') from e
+    def charge_transfer(self,policy,key,bytes_needed):
+        """Conservative cumulative charge BEFORE external copy, never refunded
+        for failures/crashes. Uses the SAME R4 global admission/tour ledger."""
+        from klip_kilit import kisa_kilit,KilitDolu
+        if not re.fullmatch(r'[a-f0-9]{64}',key) or type(bytes_needed) is not int or not 0<bytes_needed<=32*MIB:
+            raise CacheBlocked('invalid external audio charge')
+        try:
+            _mkdir(self.path.parent)
+            with kisa_kilit(_direct(self.root/'.admission'),5):
+                rows=self._read();pending=self.outstanding()
+                rid=uuid.uuid4().hex;meta=META_MIN+2*len(json.dumps(self._doc(rows),ensure_ascii=True).encode('utf8'))
+                charge=bytes_needed+meta
+                if len(rows)>=ROW_LIMIT or sum(v['bytes'] for v in rows.values())+charge>self.limit:
+                    raise CacheBlocked('external audio cumulative tour budget full')
+                if _size(self.root)+sum(v['bytes'] for v in pending)+charge>policy.max_total or charge>policy.max_job:
+                    raise CacheBlocked('external audio global budget full')
+                policy._check_free(sum(v['bytes'] for v in pending)+charge)
+                rows[rid]={'bytes':charge,'complete':True,'target':'drive-'+key[:20]+'/'+key[:20]+'.wav','actual':bytes_needed};self._write(rows)
+                return rid
+        except (OSError,KilitDolu) as e:raise CacheBlocked('external audio ledger busy; hold') from e
     def complete(self,rid,actual,charged):
         from klip_kilit import kisa_kilit,KilitDolu
         try:

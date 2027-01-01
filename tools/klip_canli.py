@@ -124,8 +124,16 @@ def main(argv: list[str] | None = None) -> int:
     log = ko.Gunluk(ko.GUNLUK / f"canli-{time.strftime('%Y-%m-%d')}.log")
     hatali, toplam, yukleme_hatasi = False, 0, 0
     try:
+        local_route="hosted"
         if not kuru:
             _nobet(log)
+            import komixi_local_origin as local_origin
+            try:local_route=local_origin.automatic_route(ks.buyuk_ayar() or {},ko.CALISMA,(klip_yayin.ayar_oku().get("ayar") or {}))
+            except (local_origin.LocalHold,OSError,ValueError,RuntimeError):
+                log.yaz("Komixi local private storage/sender held before live scan");return 0
+            if local_route=="recover":
+                ko.gizli_yukle(log,{})
+                return 0
         try:
             yayincilar = {y["ad"]: y for y in yk.ayar_yukle(ko.AYAR)["yayincilar"] if y["etkin"] and y["platform"] == "kick"}
         except (OSError, ValueError, KeyError, yk.KlipHatasi) as e:
@@ -166,6 +174,10 @@ def main(argv: list[str] | None = None) -> int:
                 if yeni:
                     toplam += yeni
                     ko.panel_hazir_adimi(log)
+                if local_route=="scan":
+                    try:pending=local_origin.pending_render(ks.buyuk_ayar() or {})
+                    except (local_origin.LocalHold,OSError,ValueError,RuntimeError):break
+                    if pending is not None:break
                 _nobet(log)
             if toplam and ks._buyuk_mod(ks.buyuk_ayar() or {}):
                 yukleme_hatasi = int(ko.gizli_yukle(log, {}))

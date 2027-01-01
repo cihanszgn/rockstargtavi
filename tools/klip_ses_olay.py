@@ -58,7 +58,12 @@ def wav_parcalari(folder, vod, imza):
         except (OSError, ValueError, KeyError, TypeError):
             continue
         left, right = max(0, a - 15), min(vod['sure_sn'], b + 15)
-        if value.get('ses_yolu'):
+        drive_ref=value.get('ses_drive_ref')
+        if drive_ref:
+            from komixi_audio_cache import CacheBlocked
+            if not isinstance(drive_ref,dict) or drive_ref.get('kind')!='drive-audio-v1':raise CacheBlocked('invalid Drive audio reference')
+            wav=None;left=value['ses_bas_sn'];version=value.get('ses_surum',2)
+        elif value.get('ses_yolu'):
             from komixi_audio_cache import require_managed
             wav = require_managed(value['ses_yolu'])
             left = value['ses_bas_sn']
@@ -68,11 +73,11 @@ def wav_parcalari(folder, vod, imza):
             wav = folder / 'ses' / (imza(key) + '.wav')
             version = 1
         if (a, b) not in selected or version > selected[(a, b)][0]:
-            selected[(a, b)] = (version, {'wav': wav, 'sol': left, 'cekirdek': (a, b)})
+            selected[(a, b)] = (version, {'wav': wav, 'sol': left, 'cekirdek': (a, b), **({'drive_audio':drive_ref} if drive_ref else {})})
     # Different old chunk sizes may overlap new chunks. Never mix clock versions;
     # missing current audio must not fall back to the known-bad legacy clock.
     newest = max((v for v, _ in selected.values()), default=0)
-    return sorted([p for v, p in selected.values() if v == newest and p['wav'].exists()],
+    return sorted([p for v, p in selected.values() if v == newest and (p.get('drive_audio') or p['wav'].exists())],
                   key=lambda x: x['cekirdek'][0])
 
 
@@ -109,7 +114,7 @@ def saniye_db(x, sr=16000):
     return (20 * np.log10(rms + 1e-9)).astype(np.float32)
 
 
-def zaman_cizelgesi(folder, vod, imza, ayar=None, etiketleyici=None):
+def zaman_cizelgesi(folder, vod, imza, ayar=None, etiketleyici=None, *, drive_resolver=None):
     """VOD saniyesine hizalı ses_db / gulme / heyecan dizileri; None = ses yok.
     Sonuç folder/ses_olay/<imza>.json olarak önbelleğe alınır."""
     import numpy as np
@@ -119,7 +124,7 @@ def zaman_cizelgesi(folder, vod, imza, ayar=None, etiketleyici=None):
     if not parts:
         return None
     key = _imza([SURUM, pathlib.Path(cfg['ses_model_dizini']).name,
-                 [[str(p['wav'].name), p['cekirdek']] for p in parts], n])
+                 [[p['drive_audio']['chunk']['sha256'] if p.get('drive_audio') else str(p['wav'].name), p['cekirdek']] for p in parts], n])
     cache = pathlib.Path(folder) / 'ses_olay' / f'{key}.json'
     if cache.exists():
         try:
@@ -138,11 +143,25 @@ def zaman_cizelgesi(folder, vod, imza, ayar=None, etiketleyici=None):
         except (ImportError, OSError, RuntimeError) as e:
             hata = f'{type(e).__name__}: {e}'[:300]
     for p in parts:
-        x = _oku(p['wav'])
-        a, b = p['cekirdek']
-        off = p['sol']
+        a,b=p['cekirdek'];off=p['sol'];lo_s=int(math.ceil(a));hi_s=min(n,int(b))
+        if hi_s<=lo_s and p.get('drive_audio'):continue
+        scope=None
+        if p.get('drive_audio'):
+            from komixi_audio_cache import CacheBlocked
+            if drive_resolver is None:raise CacheBlocked('Drive speech resolver unavailable')
+            scope={'kind':'speech-event-progress-v1','timeline':key,'start':lo_s,'end':hi_s,'offset':off,
+                   'model':model_adi,'tagger':type(tagger).__name__ if tagger is not None else None,'model_error':hata}
+            saved=drive_resolver.progress_get(p['drive_audio'],scope)
+            if saved is not None:
+                if not isinstance(saved,dict) or set(saved)!={'db','gul','hey'} or any(not isinstance(saved[k],list) or len(saved[k])!=hi_s-lo_s for k in saved):
+                    raise CacheBlocked('invalid speech progress')
+                for arr,k in ((db,'db'),(gul,'gul'),(hey,'hey')):
+                    arr[lo_s:hi_s]=[np.nan if v is None else v for v in saved[k]]
+                continue
+            with drive_resolver.open(p['drive_audio']) as wav:x=_oku(wav)
+        else:x = _oku(p['wav'])
         per = saniye_db(x)
-        for s in range(int(math.ceil(a)), min(n, int(b))):
+        for s in range(lo_s,hi_s):
             i = s - int(off)
             if 0 <= i < len(per):
                 db[s] = per[i]
@@ -158,6 +177,9 @@ def zaman_cizelgesi(folder, vod, imza, ayar=None, etiketleyici=None):
             probs = {e.name: e.prob for e in tagger.compute(st)}
             gul[s] = min(1.0, sum(probs.get(k, 0.0) for k in GULME))
             hey[s] = max(probs.get(k, 0.0) for k in HEYECAN)
+        if scope is not None:
+            result={k:[None if not np.isfinite(v) else float(v) for v in arr[lo_s:hi_s]] for arr,k in ((db,'db'),(gul,'gul'),(hey,'hey'))}
+            drive_resolver.progress_put(p['drive_audio'],scope,result)
     def liste(arr):
         return [None if not np.isfinite(v) else round(float(v), 3) for v in arr]
     value = {'surum': SURUM, 'model': model_adi, 'hata': hata, 'adim_sn': 1,

@@ -594,12 +594,21 @@ def medya_proxy_hazirla(
     if not kaynak.is_file():
         raise BuyukModelHatasi(f"Medya dosyası bulunamadı: {kaynak}")
     hedef_dizin = pathlib.Path(hedef_dizin)
+    from komixi_render_scratch import current_budget
+    budget=current_budget()
+    if budget is not None and budget.root.resolve() not in hedef_dizin.resolve().parents:raise BuyukModelHatasi("bounded proxy output path")
     hedef_dizin.mkdir(parents=True, exist_ok=True)
+    def copy_proxy(source,target):
+        if budget is not None:budget.reserve_copy(source.stat().st_size)
+        shutil.copy2(source,target)
+        if budget is not None:budget.check()
+    def run_proxy(cmd,target,**kw):
+        return budget.run_ffmpeg(cmd,outputs=[str(target)],**kw) if budget is not None else subprocess.run(cmd,**kw)
     ext = kaynak.suffix.lower()
 
     if ext in GORSEL_UZANTI:
         hedef = hedef_dizin / f"{ad_onek}{ext}"
-        shutil.copy2(kaynak, hedef)
+        copy_proxy(kaynak,hedef)
         return hedef
 
     ff_bin = ff or ffmpeg_yolu()
@@ -617,7 +626,7 @@ def medya_proxy_hazirla(
             "-movflags", "+faststart",
             str(hedef),
         ]
-        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
+        r = run_proxy(cmd,hedef,capture_output=True,text=True,encoding="utf-8",errors="replace",
                            timeout=zaman_asimi, creationflags=CREATE_NO_WINDOW)
         if r.returncode != 0 or not hedef.is_file():
             raise BuyukModelHatasi(f"Ses proxy üretilemedi ({r.returncode}): {_temiz_metin(r.stderr)}")
@@ -642,14 +651,14 @@ def medya_proxy_hazirla(
             "-movflags", "+faststart",
             str(hedef),
         ]
-        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
+        r = run_proxy(cmd,hedef,capture_output=True,text=True,encoding="utf-8",errors="replace",
                            timeout=zaman_asimi, creationflags=CREATE_NO_WINDOW)
         if r.returncode != 0 or not hedef.is_file():
             raise BuyukModelHatasi(f"Video proxy üretilemedi ({r.returncode}): {_temiz_metin(r.stderr)}")
         return hedef
 
     hedef = hedef_dizin / f"{ad_onek}{ext}"
-    shutil.copy2(kaynak, hedef)
+    copy_proxy(kaynak,hedef)
     return hedef
 
 

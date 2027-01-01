@@ -414,7 +414,7 @@ def plan_kur(tespitler: list[list[tuple]], kare_oran: float, ayar: dict | None =
 # ---------------------------------------------------------------- OpenCV / ffmpeg bölümü
 
 def kareleri_ornekle(ff: str, kaynak: str, bas: float, sure: float, yerel_hls: bool, n: int, genislik: int,
-                     tmp: pathlib.Path, zaman_asimi: int = 600) -> list:
+                     tmp: pathlib.Path, zaman_asimi: int = 600, *, budget=None) -> list:
     """Klip aralığından n kare (eşit aralıklı, baştan ve sondan pay bırakarak) BGR numpy dizisi olarak döner.
     ffmpeg_komutu ile aynı -ss/-i sırası (yerel HLS'te -i önce)."""
     import cv2
@@ -425,7 +425,8 @@ def kareleri_ornekle(ff: str, kaynak: str, bas: float, sure: float, yerel_hls: b
     komut = [ff, '-hide_banner', '-loglevel', 'error', '-y', *giris, '-t', f'{sure:.3f}', '-an',
              '-vf', f'fps=1/{aralik:.4f}:start_time={aralik / 2:.4f},scale={genislik}:-2', '-frames:v', str(n),
              str(tmp / 'kare%02d.png')]
-    r = subprocess.run(komut, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=zaman_asimi)
+    run=(lambda args,**kw:budget.run_ffmpeg(args,outputs=[str(tmp / 'kare%02d.png')],**kw)) if budget is not None else subprocess.run
+    r = run(komut, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=zaman_asimi)
     if r.returncode != 0:
         raise KameraHatasi(f'kare örnekleme başarısız ({r.returncode}): {r.stderr[-300:]}')
     kareler = []
@@ -544,12 +545,12 @@ def kenar_ara(kareler: list, yuz, ayar: dict | None = None):
 
 
 def kamera_bul(ff: str, kaynak: str, bas: float, sure: float, yerel_hls: bool, ayar: dict | None = None,
-               elle_kutu=None, kare_oran: float = 16 / 9, bilinen_kutular=None) -> dict:
+               elle_kutu=None, kare_oran: float = 16 / 9, bilinen_kutular=None, *, budget=None) -> dict:
     """Klip başına bir kez: kare örnekle, yüz bul, planı kur. Hata olursa KameraHatasi (çağıran 'tek'e düşer)."""
     a = ayarla(ayar)
-    with tempfile.TemporaryDirectory(prefix='kamera-') as t:
+    with tempfile.TemporaryDirectory(prefix='kamera-',**({'dir':budget.root} if budget is not None else {})) as t:
         kareler = kareleri_ornekle(ff, kaynak, bas, sure, yerel_hls, int(a['kamera_kare_sayisi']),
-                                   int(a['kamera_kare_genislik']), pathlib.Path(t))
+                                   int(a['kamera_kare_genislik']), pathlib.Path(t),**({'budget':budget} if budget is not None else {}))
         h, w = kareler[0].shape[:2]
         oran = w / h
         tesp = yuzleri_bul(kareler, a)

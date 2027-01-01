@@ -1,4 +1,4 @@
-import copy, datetime as dt, hashlib, json, os, pathlib, sys, tempfile, unittest
+import types, copy, datetime as dt, hashlib, json, os, pathlib, sys, tempfile, unittest
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/"tools"))
 import komixi_yukleme_temizlik as k
 ID="fake-source-20261228-abcd-klip-01"; VID="Abcdef01234"; CHANNEL="UCsynthetic_test"; SHA=hashlib.sha256(b"fake final").hexdigest(); CLEAN=hashlib.sha256(b"fake clean").hexdigest()
@@ -20,7 +20,7 @@ class TestCleanup(unittest.TestCase):
         (self.root/"original-vod.mp4").write_bytes(b"source original")
         self.e,self.l,self.rsp=data()
     def run_cleanup(self,**kw):
-        return k.cleanup(self.root,ID,self.e,self.l,fresh_persisted_origin=kw.get("fresh",True),lease=kw.get("lease",lambda:True),pending=kw.get("pending",lambda:False),dry_run=kw.get("dry",False))
+        return k.cleanup(self.root,ID,self.e,self.l,fresh_persisted_origin=kw.get("fresh",True),lease=kw.get("lease",lambda:True),pending=kw.get("pending",lambda:False),dry_run=kw.get("dry",False),remote_ready=kw.get("remote_ready",lambda *_:True))
     def test_actual_private_processed_proof(self):
         r=self.l["key"]; bad=copy.deepcopy(self.rsp);bad["items"][0]["status"]["privacyStatus"]="public"
         self.assertIsNone(k.youtube_receipt(r,bad,dt.datetime.now(dt.timezone.utc),expected_channel=CHANNEL))
@@ -122,17 +122,17 @@ class TestQueueHandshake(TestCleanup):
         row={"kimlik":ID,"video_sha256":SHA,"durum":"yayinda","youtube_url":entry["youtube"],"imza":"a"*16,"goreli":"cikti/fake-source-20261228-abcd/klip-01.json"}
         manifest={"ogeler":{ID:entry}};belge={"ogeler":[copy.deepcopy(row)],"sayim":{"yayinda":1}}
         server=pc.Merkez(root/"server")
-        server.ajan_acik=lambda:True;server.ajan["surum"]="faz-c-1+temizlik-v1"
+        server.ajan_acik=lambda:True;server.ajan["surum"]="faz-c-1+temizlik-drive-v2"
         server.kutuphane_yaz(belge)
         fake=types.SimpleNamespace(dur=threading.Event(),etkin={True:"",False:""},istemci=types.SimpleNamespace(temizlik_izni=lambda identity:server.temizlik_izni(identity,queue_clear=lambda _:True)))
         def git(*args):
             if args[0]=="fetch": return types.SimpleNamespace(returncode=0,stdout="")
             if args[0]=="rev-parse": return types.SimpleNamespace(returncode=0,stdout="a"*40)
             if args[0]=="show":
-                v={"data/klipler.json":manifest,"sosyal/gonderilenler.json":ledger,"sosyal/panel-komut-kuyruk.json":{"komutlar":[]},"sosyal/marka-kimlik.json":{"hesaplar":{"klip":{"marka":"komixi","youtube_kanal_kimligi":CHANNEL}}}}[args[1].split(":",1)[1]]
+                v={"data/klipler.json":manifest,"sosyal/gonderilenler.json":ledger,"sosyal/panel-komut-kuyruk.json":{"komutlar":[]},"sosyal/ayarlar.json":{},"sosyal/marka-kimlik.json":{"hesaplar":{"klip":{"marka":"komixi","youtube_kanal_kimligi":CHANNEL}}}}[args[1].split(":",1)[1]]
                 return types.SimpleNamespace(returncode=0,stdout=json.dumps(v))
             raise AssertionError(args)
-        with mock.patch.object(pa.ky,"_git",side_effect=git),mock.patch.object(pa.ks,"yukle",return_value=manifest),mock.patch.object(pa,"gunluk"),mock.patch.object(k,"currently_private",return_value=True):
+        with mock.patch.object(pa.ky,"_git",side_effect=git),mock.patch.object(pa.ks,"yukle",return_value=manifest),mock.patch.object(pa,"gunluk"),mock.patch.object(k,"currently_private",return_value=True),mock.patch.object(pa.ky,"ayar_oku",return_value={"ayar":{}}),mock.patch("drive_mp4_archive.production_archive",return_value=types.SimpleNamespace(ensure=lambda p,h,i,r:{"fixture":h},verify=lambda *a:True)):
             # Authoritative pending server job prevents deletion even when local shared lock is free.
             job=server.is_ekle("onizleme",{"oge":ID})
             self.assertFalse(pa.Ajan.gizli_medya_temizle(fake,root,belge));self.assertTrue(self.f.exists());self.assertTrue(self.c.exists())
@@ -140,7 +140,7 @@ class TestQueueHandshake(TestCleanup):
             # Legacy pin or disconnected server also fails closed.
             server.ajan["surum"]="old-pin"
             self.assertFalse(pa.Ajan.gizli_medya_temizle(fake,root,belge));self.assertTrue(self.f.exists())
-            server.ajan["surum"]="faz-c-1+temizlik-v1"
+            server.ajan["surum"]="faz-c-1+temizlik-drive-v2"
             with pa.kl.Kilit(root,"fixture active worker"):
                 self.assertFalse(pa.Ajan.gizli_medya_temizle(fake,root,belge));self.assertTrue(self.f.exists())
             self.assertTrue(pa.Ajan.gizli_medya_temizle(fake,root,belge))
@@ -159,7 +159,7 @@ class TestQueueHandshake(TestCleanup):
             self.assertNotIn("oturum",marker["ledger"])
     def test_server_denied_no_marker_or_bytes_removed(self):
         row={"kimlik":ID,"video_sha256":SHA,"durum":"yayinda","youtube_url":self.e["youtube"]}
-        self.assertEqual(k.cleanup_after_authorization(self.root,ID,self.e,self.e,self.l,row,authorize=lambda x:False,lease=lambda:True,pending=lambda:False,expected_channel=CHANNEL,verify_current=lambda *_:True),{})
+        self.assertEqual(k.cleanup_after_authorization(self.root,ID,self.e,self.e,self.l,row,authorize=lambda x:False,lease=lambda:True,pending=lambda:False,expected_channel=CHANNEL,verify_current=lambda *_:True,archive=types.SimpleNamespace(ensure=lambda p,h,i,r:{"fixture":h},verify=lambda *a:True)),{})
         self.assertTrue(self.f.exists());self.assertFalse((self.d/"klip-01.temizlik.json").exists())
 
 class TestReceiptMerge(unittest.TestCase):
@@ -192,7 +192,7 @@ class TestServerPublicationRace(unittest.TestCase):
     def test_same_lock_blocks_stale_confirmation_and_unknown_queue(self):
         from panel import komixi_c as pc
         with tempfile.TemporaryDirectory() as td:
-            m=pc.Merkez(pathlib.Path(td));m.ajan_acik=lambda:True;m.ajan["surum"]="temizlik-v1"
+            m=pc.Merkez(pathlib.Path(td));m.ajan_acik=lambda:True;m.ajan["surum"]="temizlik-drive-v2"
             row={"kimlik":ID,"video_sha256":SHA,"durum":"hazir","youtube_url":"https://www.youtube.com/shorts/"+VID,"imza":"x"*16,"baslik":"fake"}
             m.kutuphane_yaz({"ogeler":[row]})
             cmd={"oge":ID,"video_sha256":SHA,"imza":"x"*16,"metin_ozeti":pc.metin_ozeti(row)}
@@ -217,3 +217,4 @@ class TestServerPublicationRace(unittest.TestCase):
         with mock.patch.object(yz,"_dosya_metni",side_effect=read):
             self.assertTrue(pc.temizlik_kuyruk_bos(p,ID));p.denetim.bekleyenler=lambda:["pending"]
             self.assertFalse(pc.temizlik_kuyruk_bos(p,ID))
+

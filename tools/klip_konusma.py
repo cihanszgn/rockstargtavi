@@ -171,7 +171,7 @@ def hls_pencere(bolumler, bas, bit, hedef, indir=False, *, budget=None):
         yerel = []
         for i, s in enumerate(chosen):
             ad = f'{hedef.stem}-{i}.ts'
-            hata = dilim_indir(s['url'], hedef.with_name(ad))
+            hata = dilim_indir(s['url'], hedef.with_name(ad), **({'budget':budget} if budget is not None else {}))
             if hata:
                 raise RuntimeError(f'HLS dilimi inmedi ({s["bas"]:.0f}–{s["bit"]:.0f} sn): {hata}')
             yerel.append({**s, 'url': ad})
@@ -426,7 +426,7 @@ def dok_calistir(ses, model, cihaz, hedef, yedek=True, kucuk='small', nokta=None
     raise RuntimeError(' / '.join(errors))
 
 
-def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir=ses_al, nokta=None):
+def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir=ses_al, nokta=None, *, drive_lifecycle=None, drive_broker=None):
     """Sabit zaman ızgarası: örtüşen adaylar aynı parçayı ikinci kez dökmez.
     15 sn bağlam indirilir; yalnız parça çekirdeğindeki sözcükler saklanır.
     Her başarılı parça ayrı atomik JSON: kesintiden sonra tamamlananlar atlanır.
@@ -445,7 +445,10 @@ def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir
     asr_model = cfg['konusma_kucuk_model'] if cpu else cfg['konusma_model']
     folder = pathlib.Path(dizin) / 'dokum' / vod['anahtar'].replace(':', '-')
     from komixi_audio_cache import production_policy, require_managed
-    audio_policy=production_policy(dizin,cfg) if vod.get("platform")=="kick" else None
+    from komixi_audio_cache import CacheBlocked
+    if drive_lifecycle is not None and (vod.get("platform")!="kick" or drive_broker is None):
+        raise CacheBlocked('Drive audio lifecycle unavailable')
+    audio_policy=production_policy(dizin,cfg) if vod.get("platform")=="kick" and drive_lifecycle is None else None
     signature = imza({'surum': SURUM, 'model': asr_model, 'cihaz': cfg['konusma_cihaz'],
                       'yedek': cfg['konusma_kucuk_model'], 'parca': step, 't0': vod['t0_epoch']})
     chunks = set()
@@ -471,45 +474,68 @@ def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir
             if value.get('aralik') != [core_a, core_b] or value.get('delikler'):
                 value = None  # eski canlı kuyruğu kısaydı ya da sesi eksikti; tamamlanmış parça sanılmaz
         if value is not None:
+            if value.get('ses_drive_ref'):
+                if drive_lifecycle is None:raise CacheBlocked('Drive reference resolver unavailable')
+                drive_lifecycle.reconcile_cached(value['ses_drive_ref'],drive_broker,now=int(time.time()))
             if value.get('ses_yolu'):require_managed(value['ses_yolu'])
             measurements.append({**value['olcum'], 'onbellek': True, 'parca_yolu': str(path)})
         else:
             nokta()
             key = [SURUM, vod['t0_epoch'], a, b] + hls_tag + (['pdt2'] if pdt else [])
             name=f'{imza(key)}.wav'
-            audio,budget=audio_policy.path(folder,name,b-a) if audio_policy is not None else (folder/'ses'/name,None)
-            dl = indir(ff, {'url': url, 'bolumler': bolumler} if bolumler else url, a, b, audio, **({'budget':budget} if budget is not None else {}))
-            delikler = dl.get('delikler') or []
-            audio = pathlib.Path(dl.get('yol') or audio)
-            if budget is not None:budget.complete(audio)
-            for x, y, neden in delikler:
-                if (x, y) not in eksik:
-                    print(f'  yayın sesi eksik {x:.0f}–{y:.0f} sn (bu aralıktan klip çıkmaz): {neden}',
-                          file=sys.stderr, flush=True)
-                eksik[x, y] = neden
-            toplam = sum(y - x for x, y in eksik)
-            if toplam > max(60, istenen * .1):
-                raise RuntimeError(f'yayın sesinin çoğu inmedi: {toplam:.0f}/{istenen:.0f} sn eksik; {neden}')
-            nokta()  # indirme sırasında gelen istek, Whisper yüklenmeden alınır
-            worker = path.with_suffix('.delikli.worker.json' if delikler else '.worker.json')
-            if worker.exists() and not delikler:
-                # Alt süreç bitmiş ama üst süreç çekirdek JSON'unu yazamadan kapanmış olabilir.
-                raw = json.loads(worker.read_text(encoding='utf-8'))
+            drive_doc=drive_receipt=None
+            src={'url':url,'bolumler':bolumler} if bolumler else url
+            if drive_lifecycle is not None:
+                plan=drive_lifecycle.plan(folder,name,b-a,a,b)
+                drive_doc,drive_receipt=drive_lifecycle.acquire(plan,drive_broker,lambda target, budget:indir(ff,src,a,b,target,budget=budget),now=int(time.time()))
+                audio=pathlib.Path(drive_doc.get('legacy') or drive_doc['generated']);budget=None;dl={'sure_sn':0}
+                if 'legacy' in drive_doc:drive_doc=None
             else:
-                ek = {'nokta': nokta} if calistir is dok_calistir else {}
-                raw = calistir(audio, asr_model, cfg['konusma_cihaz'], worker,
-                               kucuk=cfg['konusma_kucuk_model'], **ek)
-            words = []
-            for s in raw['segmentler']:
-                for w in s['kelimeler']:
-                    if core_a <= a + (w['bas'] + w['bit']) / 2 < core_b:
-                        words.append({**w, 'bas': round(a+w['bas'], 3), 'bit': round(a+w['bit'], 3)})
-            value = {'kelimeler': words, 'ses_yolu': str(audio), 'ses_bas_sn': a, 'ses_surum': SURUM,
-                     'olcum': {**raw['olcum'], 'indirme_sn': dl['sure_sn'],
-                     'tahmini_indirme_bayt': int((b-a)*bw/8), 'model': raw['model'],
-                     'cihaz': raw['cihaz'], 'geri_dusme': raw.get('geri_dusme', [])},
-                     'aralik': [core_a, core_b], **({'delikler': delikler} if delikler else {})}
-            json_yaz(path, value)
+                audio,budget=audio_policy.path(folder,name,b-a) if audio_policy is not None else (folder/'ses'/name,None)
+                dl = indir(ff,src,a,b,audio,**({'budget':budget} if budget is not None else {}))
+            try:
+                delikler = dl.get('delikler') or []
+                audio = pathlib.Path(dl.get('yol') or audio)
+                if budget is not None:budget.complete(audio)
+                for x, y, neden in delikler:
+                    if (x, y) not in eksik:
+                        print(f'  yayın sesi eksik {x:.0f}–{y:.0f} sn (bu aralıktan klip çıkmaz): {neden}',
+                              file=sys.stderr, flush=True)
+                    eksik[x, y] = neden
+                toplam = sum(y - x for x, y in eksik)
+                if toplam > max(60, istenen * .1):
+                    raise RuntimeError(f'yayın sesinin çoğu inmedi: {toplam:.0f}/{istenen:.0f} sn eksik; {neden}')
+                nokta()  # indirme sırasında gelen istek, Whisper yüklenmeden alınır
+                worker = path.with_suffix('.delikli.worker.json' if delikler else '.worker.json')
+                if worker.exists() and not delikler:
+                    # Alt süreç bitmiş ama üst süreç çekirdek JSON'unu yazamadan kapanmış olabilir.
+                    raw = json.loads(worker.read_text(encoding='utf-8'))
+                else:
+                    ek = {'nokta': nokta} if calistir is dok_calistir else {}
+                    raw = calistir(audio, asr_model, cfg['konusma_cihaz'], worker,
+                                   kucuk=cfg['konusma_kucuk_model'], **ek)
+                words = []
+                for s in raw['segmentler']:
+                    for w in s['kelimeler']:
+                        if core_a <= a + (w['bas'] + w['bit']) / 2 < core_b:
+                            words.append({**w, 'bas': round(a+w['bas'], 3), 'bit': round(a+w['bit'], 3)})
+                value = {'kelimeler': words, 'ses_yolu': str(audio), 'ses_bas_sn': a, 'ses_surum': SURUM,
+                         'olcum': {**raw['olcum'], 'indirme_sn': dl['sure_sn'],
+                         'tahmini_indirme_bayt': int((b-a)*bw/8), 'model': raw['model'],
+                         'cihaz': raw['cihaz'], 'geri_dusme': raw.get('geri_dusme', [])},
+                         'aralik': [core_a, core_b], **({'delikler': delikler} if delikler else {})}
+                if drive_doc is not None:
+                    # Only durable immutable remote reference is persisted. Pending
+                    # broker state defers without long wait; actual worker result stays.
+                    def checkpoint(reference):
+                        value.pop('ses_yolu',None);value['ses_drive_ref']=reference
+                        json_yaz(path,value)
+                        return json.loads(path.read_text(encoding='utf8'))==value
+                    drive_lifecycle.complete(drive_doc,drive_receipt,checkpoint,now=int(time.time()),lease_refs=0,queued_local_consumers=0)
+                else:json_yaz(path, value)
+            except BaseException:
+                if drive_doc is not None and not path.exists():drive_lifecycle.abandon(drive_doc)
+                raise
             measurements.append({**value['olcum'], 'onbellek': False, 'parca_yolu': str(path)})
             nokta(tamamlandi=True)  # son parça dahil; yalnız kalıcı kayıt gerçek ilerlemedir
         all_words.extend(value['kelimeler'])
@@ -1363,6 +1389,8 @@ def ses_referansi(vod, bas, olcumler):
         value = json.loads(path.read_text(encoding='utf-8'))
         a, b = value['aralik']
         if a <= bas < b:
+            if value.get('ses_drive_ref'):
+                return {'drive_audio':value['ses_drive_ref'],'bas_sn':value['ses_bas_sn'],'hedef_bas_sn':bas}
             if value.get('ses_yolu'):
                 from komixi_audio_cache import require_managed
                 wav = require_managed(value['ses_yolu'])
@@ -1377,11 +1405,14 @@ def ses_referansi(vod, bas, olcumler):
     return None
 
 
-def dalga_hizasi(referans, klip, beklenen_bas_sn, arama_sn=5, ornek_hz=4000):
+def dalga_hizasi(referans, klip, beklenen_bas_sn, arama_sn=5, ornek_hz=4000, *, drive_resolver=None):
     """Aynı konuşmanın dalga biçimi. Pozitif sonuç: klip istenenden geç başlıyor.
     Sessizlikte/tesadüfi eşleşmede puanı düşük tutan normalize korelasyon kullanılır.
     """
     from komixi_audio_cache import require_managed
+    if isinstance(referans,dict):
+        from drive_alignment import aligned
+        return aligned(dalga_hizasi,referans,klip,beklenen_bas_sn,resolver=drive_resolver,arama_sn=arama_sn,ornek_hz=ornek_hz)
     require_managed(referans);require_managed(klip)
     import numpy as np
     start_seconds = max(0, beklenen_bas_sn-arama_sn)
@@ -1487,11 +1518,11 @@ def _kaynak_yanitini_dogrula(raw, expected):
     return checked
 
 
-def ses_katmani(vod, dizin, cfg, report):
+def ses_katmani(vod, dizin, cfg, report, *, drive_resolver=None):
     """Kahkaha/heyecan/yükseklik zaman çizelgesi; hata konuşma katmanını durdurmaz."""
     folder = pathlib.Path(dizin) / 'dokum' / vod['anahtar'].replace(':', '-')
     try:
-        c = klip_ses_olay.zaman_cizelgesi(folder, vod, imza, cfg)
+        c = klip_ses_olay.zaman_cizelgesi(folder, vod, imza, cfg, **({'drive_resolver':drive_resolver} if drive_resolver is not None else {}))
     except (OSError, ValueError, RuntimeError, ImportError) as e:
         from komixi_audio_cache import CacheBlocked
         if isinstance(e,CacheBlocked):raise
@@ -1854,7 +1885,7 @@ def biten_yayin_kapali(platform, cfg=None):
 
 
 def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
-           model=None, dokumcu=dokum_al):
+           model=None, dokumcu=dokum_al, *, drive_lifecycle=None, drive_broker=None, drive_resolver=None):
     """Önce bütün ASR, sonra bütün LLM: VRAM'de aynı anda tutulmazlar."""
     import klip_kilit
     cfg = {**AYAR, **klip_ses_olay.AYAR, **ayar,
@@ -1883,14 +1914,14 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
         araliklar = [(0, vod['sure_sn'])] if full else [
             (max(0, k.get('dalga_basi_sn', k['zirve_sn']) - 40),
              min(vod['sure_sn'], max(k['klip_bitis_sn'], k['zirve_sn'] + 20))) for k in adaylar]
-        sentences, report['dokum_olcumleri'] = dokumcu(vod, araliklar, dizin, cfg, ff, http)
+        sentences, report['dokum_olcumleri'] = dokumcu(vod, araliklar, dizin, cfg, ff, http, **({'drive_lifecycle':drive_lifecycle,'drive_broker':drive_broker} if drive_lifecycle is not None else {}))
         analiz_noktasi(pathlib.Path(dizin) / 'dokum' / vod['anahtar'].replace(':', '-'))
         report['dokum'] = sentences
         report['tam_tarama'] = full
         if not sentences:
             raise RuntimeError('konuşma dökümü boş')
         # Canlı turda çizelge her turda büyür; ses katmanı yalnız biten VOD'da çalışır.
-        ses = ses_katmani(vod, dizin, cfg, report) if cfg.get('ses_olay') and not canli else None
+        ses = ses_katmani(vod, dizin, cfg, report, **({'drive_resolver':drive_resolver} if drive_resolver is not None else {})) if cfg.get('ses_olay') and not canli else None
         if ses is not None and cfg['ses_aday_sayisi'] > 0:
             extra = ses_adaylari(ses, adaylar, vod, cfg)
             report['ses_olay']['aday'] = [x['zirve_sn'] for x in extra]

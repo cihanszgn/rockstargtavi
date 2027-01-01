@@ -147,9 +147,11 @@ def _kopyala(kaynak, gecici, sha, n) -> None:
         os.fsync(g.fileno())
 
 
-def al(kaynak, *, kok=None, simdi=None) -> bs.Sonuc:
+def al(kaynak, *, kok=None, simdi=None, budget=None) -> bs.Sonuc:
     """Tek giriş (M1): canlı dosyanın baytlarını depoya alır, `Sonuc[Anlik]` döner. Tutamaç yoksa GECICI (M5)."""
     kok = depo_koku(kok)
+    if budget is not None and budget.root.resolve() not in pathlib.Path(kok).resolve().parents:
+        return bs.Sonuc.gecici("bounded snapshot path")
     an = _an(simdi)
     if not _kok_uygun(kok):
         return bs.siniflandir(AnlikDepoYok(str(kok)), simdi=simdi)
@@ -168,6 +170,7 @@ def al(kaynak, *, kok=None, simdi=None) -> bs.Sonuc:
             if _girdi_saglam(kok, girdi, sha, an):
                 _iz_tazele(girdi, an)
                 return bs.Sonuc.tamam(tutamac)
+            if budget is not None:budget.reserve_copy(n)
             _yer_ayir(kok, n)
             os.makedirs(_uzun(gecici.parent), exist_ok=True)
             with _ac(_uzun(gecici), "wb") as g:
@@ -229,9 +232,38 @@ def canli_esit(anlik: Anlik, yol) -> bs.Sonuc:
     return bs.Sonuc.tamam(sha == anlik.sha256)
 
 
-def cikar(anlik: Anlik, hedef) -> None:
+def cikar(anlik: Anlik, hedef, *, exclusive=False, budget=None) -> None:
     """Girdinin yazılabilir bir kopyasını `hedef`e çıkarır; hedefin özeti tutmazsa hedef silinir ve `AnlikBozuldu`."""
     hedef = pathlib.Path(hedef)
+    if exclusive:
+        # A uniquely owned sibling makes promotion atomic and non-overwriting on Windows.
+        # No error path ever unlinks the requested final target.
+        if os.name!='nt' or budget is None or budget.root.resolve() not in pathlib.Path(anlik.yol).resolve().parents:raise AnlikBozuldu('exclusive Windows snapshot export required')
+        if os.path.lexists(_uzun(hedef)):raise FileExistsError(str(hedef))
+        budget.reserve_copy(anlik.boyut)
+        tmp=hedef.with_name(hedef.name+'.'+secrets.token_hex(8)+'.pending')
+        created=None
+        try:
+            with kullan(anlik) as yol:
+                with _ac(_uzun(yol),"rb") as f,_ac(_uzun(tmp),"xb") as g:
+                    created=os.fstat(g.fileno())
+                    count=0
+                    for part in iter(lambda:f.read(PARCA),b""):
+                        if count+len(part)>anlik.boyut:raise AnlikBozuldu(anlik.sha256)
+                        g.write(part);count+=len(part)
+                    if count!=anlik.boyut:raise AnlikBozuldu(anlik.sha256)
+                    g.flush();os.fsync(g.fileno())
+            if _oku_ozet(tmp)[0]!=anlik.sha256:raise AnlikBozuldu(anlik.sha256)
+            os.rename(_uzun(tmp),_uzun(hedef)) # Windows fails if destination appeared
+            if _oku_ozet(hedef)[0]!=anlik.sha256:raise AnlikBozuldu(anlik.sha256)
+            return
+        finally:
+            if created is not None:
+                try:
+                    now=tmp.lstat()
+                    if (now.st_dev,now.st_ino)==(created.st_dev,created.st_ino):tmp.unlink()
+                except FileNotFoundError:pass
+        return
     try:
         with kullan(anlik) as yol:
             with _ac(_uzun(yol), "rb") as f, _ac(_uzun(hedef), "wb") as g:

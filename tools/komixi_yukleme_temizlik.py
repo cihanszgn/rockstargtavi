@@ -134,7 +134,7 @@ def paths(root,clip_id,sha):
 def _norm(p):
     return os.path.normcase(os.path.normpath(str(p).removeprefix("\\\\?\\")))
 
-def _delete_windows(path,expect,lease,pending):
+def _delete_windows(path,expect,lease,pending,remote_ready):
     """Delete by verified Windows handle, not by a race-prone later path unlink."""
     if os.name!="nt" or not _direct(path):
         return "held"
@@ -168,7 +168,7 @@ def _delete_windows(path,expect,lease,pending):
             end=os.fstat(f.fileno())
             if digest!=expect or (st.st_size,st.st_mtime_ns,st.st_ctime_ns)!=(end.st_size,end.st_mtime_ns,end.st_ctime_ns):
                 return "held"
-            if not lease() or pending():
+            if not lease() or pending() or not remote_ready(path,expect) or not lease() or pending():
                 return "held"
             yes=wt.BOOL(True)
             if not k.SetFileInformationByHandle(h,4,ctypes.byref(yes),ctypes.sizeof(yes)):
@@ -182,11 +182,12 @@ def _delete_windows(path,expect,lease,pending):
         elif fd!=-1:
             os.close(fd)
 
-def cleanup(root,clip_id,entry,ledger,*,fresh_persisted_origin,lease,pending,dry_run=True):
+def cleanup(root,clip_id,entry,ledger,*,fresh_persisted_origin,lease,pending,dry_run=True,remote_ready=None):
     """No caller may set dry_run=False without existing actual job lock and no pending dependencies."""
     sha=proof(clip_id,entry,ledger,fresh_persisted_origin=fresh_persisted_origin)
     if not sha or not callable(lease) or not callable(pending) or not lease() or pending():
         return {}
+    if not dry_run and not callable(remote_ready):return {}
     candidates=paths(root,clip_id,sha)
     # If final path exists but does not match, do not remove any variant.
     if candidates and candidates[0][0].exists():
@@ -215,7 +216,7 @@ def cleanup(root,clip_id,entry,ledger,*,fresh_persisted_origin,lease,pending,dry
             except OSError:
                 result[p.name]="held"
         else:
-            result[p.name]=_delete_windows(p,h,lease,pending)
+            result[p.name]=_delete_windows(p,h,lease,pending,remote_ready)
     return result
 
 def remote_library_row(clip_id,entry,ledger,package,base_url,*,fresh_persisted_origin):
@@ -254,7 +255,7 @@ def _marker_write(path,doc):
     finally:
         if tmp.exists(): tmp.unlink()
 
-def cleanup_after_authorization(root,clip_id,local_entry,remote_entry,ledger,library_row,*,authorize,lease,pending,expected_channel,verify_current):
+def cleanup_after_authorization(root,clip_id,local_entry,remote_entry,ledger,library_row,*,authorize,lease,pending,expected_channel,verify_current,archive=None):
     """Production adapter entry: fresh origin receipt is read by caller, server atomically freezes queue."""
     sha=proof(clip_id,remote_entry,ledger,fresh_persisted_origin=True)
     if not sha or proof(clip_id,local_entry,ledger,fresh_persisted_origin=True)!=sha or not lease() or pending():
@@ -270,6 +271,34 @@ def cleanup_after_authorization(root,clip_id,local_entry,remote_entry,ledger,lib
     row=next(r for r in ledger.values() if isinstance(r,dict) and r.get("id")==clip_id)
     if row["temizlik_kaniti"].get("channel_id")!=expected_channel: return {}
     identity={k:row["temizlik_kaniti"][k] for k in ("id","video_id","channel_id","media_sha256","generation")}
+    # Past cleanup marker is not Drive proof; missing local variant is permitted
+    # only with a valid archived receipt already persisted by this new gate.
+    if archive is None or not verify_current(row,expected_channel) or not lease() or pending():return {}
+    try:
+        old=_strict_json(marker) if marker.exists() else {}
+        if old and old.get("identity")!=identity:return {}
+        prior=old.get("drive_archives") if old.get("surum")==2 else {}
+        if not isinstance(prior,dict):return {}
+        drive_archives={}
+        for index,(p,h) in enumerate(paths(root,clip_id,sha)):
+            role="final" if index==0 else "clean"
+            if p.exists():
+                record=archive.ensure(p,h,identity,role)
+            else:
+                record=prior.get(p.name)
+                if record is None:
+                    if role=="clean":continue # never existed/deleted variant; nothing to remove
+                    return {}                 # historical missing final has no authoritative archive
+            if record is None or not archive.verify(record,identity,h,role):return {}
+            drive_archives[p.name]=record
+        if not drive_archives or not lease() or pending():return {}
+    except (OSError,ValueError,TypeError,KeyError,AttributeError):
+        return {}
+    def remote_ready(p,h):
+        # Called while actual Windows read/delete handle excludes writers.
+        role="clean" if p.name.endswith(".temiz.mp4") else "final"
+        record=drive_archives.get(p.name)
+        return bool(record and verify_current(row,expected_channel) and archive.verify(record,identity,h,role))
     # Recheck actual current privacy after the original persisted receipt and before deleting.
     if not verify_current(row,expected_channel) or not lease() or pending(): return {}
     # A durable server grant is an atomic freeze, not a transient queue-count observation.
@@ -281,7 +310,7 @@ def cleanup_after_authorization(root,clip_id,local_entry,remote_entry,ledger,lib
     snap["yayinda"]={k:remote_entry["yayinda"].get(k) for k in ("hesap","onay_nesil","medya_sha256","video_sha256")}
     snap["kalite"]={"medya_sha256":remote_entry["kalite"].get("medya_sha256")}
     snap["buyuk"]={k:remote_entry["buyuk"].get(k) for k in ("baglanti_nesil","onay_nesil")}
-    doc={"surum":1,"identity":identity,"ledger":safe_row,"entry":snap,"row":library_row}
+    doc={"surum":2,"identity":identity,"ledger":safe_row,"entry":snap,"row":library_row,"drive_archives":drive_archives}
     try:
         if marker.exists():
             old=_strict_json(marker)
@@ -289,7 +318,7 @@ def cleanup_after_authorization(root,clip_id,local_entry,remote_entry,ledger,lib
         _marker_write(marker,doc)
     except (OSError,ValueError,TypeError,AttributeError):
         return {}
-    return cleanup(root,clip_id,local_entry,ledger,fresh_persisted_origin=True,lease=lease,pending=pending,dry_run=False)
+    return cleanup(root,clip_id,local_entry,ledger,fresh_persisted_origin=True,lease=lease,pending=pending,dry_run=False,remote_ready=remote_ready)
 
 def cleaned_library_rows(root,manifest,existing_ids):
     """Keep archived private-upload rows visible using durable marker and retained metadata."""
@@ -315,3 +344,5 @@ def cleaned_library_rows(root,manifest,existing_ids):
         except (OSError,ValueError,TypeError,KeyError,IndexError,AttributeError):
             continue
     return out
+
+

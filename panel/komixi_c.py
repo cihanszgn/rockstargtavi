@@ -182,7 +182,7 @@ class Merkez:
                 and isinstance(channel,str) and re.fullmatch(r"UC[A-Za-z0-9_-]+",channel)
                 and isinstance(sha,str) and re.fullmatch(r"[0-9a-f]{64}",sha) and type(gen) is int and gen>0): return False
         with self._k:
-            if not self.ajan_acik() or "temizlik-v1" not in str(self.ajan.get("surum") or "") or i in self._temizlik_paylas_rez: return False
+            if not self.ajan_acik() or "temizlik-drive-v2" not in str(self.ajan.get("surum") or "") or i in self._temizlik_paylas_rez: return False
             if not callable(queue_clear) or queue_clear(i) is not True: return False
             if any(j.get("oge")==i and j.get("durum") in ("bekliyor","calisiyor") for j in self._isler): return False
             o=self.oge(i)
@@ -1684,3 +1684,4 @@ def rotalar(girisli) -> list:
         Route("/api/komixi/ajan", girisli(api=True)(api_ajan)),
         Route("/api/komixi/kare", girisli(api=True)(api_kare), methods=["POST"]),
     ]
+

@@ -67,6 +67,9 @@ import klip_sosyal as ks  # noqa: E402
 import klip_kanit_oku as ko  # noqa: E402
 import bm_depo  # noqa: E402
 import panel_komut  # noqa: E402
+import yt_private_session as yps  # noqa: E402
+import komixi_local_private_policy as local_private  # noqa: E402
+import komixi_local_origin as local_origin  # noqa: E402
 from oyun_adi import takma_adlar  # noqa: E402
 from panel_icerik import haberler as elle_haberler  # noqa: E402
 
@@ -160,7 +163,7 @@ def engel_molada_mi(engel: dict, anahtar: str, simdi: datetime) -> str:
 
 # ---------------------------------------------------------------- HTTP (testte yerine sahte Ag konur)
 class Ag:
-    def istek(self, method: str, url: str, *, veri=None, json_govde=None, basliklar=None, zaman=30):
+    def istek(self, method: str, url: str, *, veri=None, json_govde=None, basliklar=None, zaman=30, private=False):
         basliklar = {"User-Agent": UA, **(basliklar or {})}
         govde = None
         if json_govde is not None:
@@ -171,29 +174,33 @@ class Ag:
             basliklar["Content-Type"] = "application/x-www-form-urlencoded"
         req = urllib.request.Request(url, data=govde, headers=basliklar, method=method)
         try:
-            with urllib.request.urlopen(req, timeout=zaman) as r:
+            with (urllib.request.build_opener(ks.YonlendirmeYok).open if private else urllib.request.urlopen)(req, timeout=zaman) as r:
                 ham = r.read().decode("utf-8", "replace")
                 return r.status, (json.loads(ham) if ham.strip().startswith(("{", "[")) else ham)
         except urllib.error.HTTPError as h:
             ham = h.read().decode("utf-8", "replace")
+            if private:raise PaylasimHatasi(f"private API HTTP {h.code}",kesin=400<=h.code<500,kota=kota_mi(h.code,ham)) from None
             raise PaylasimHatasi(f"{method} {url.split('?')[0]} → HTTP {h.code}: {ham[:400]}", kesin=400 <= h.code < 500,
                                  kota=kota_mi(h.code, ham)) from None
         except (urllib.error.URLError, TimeoutError, OSError) as u:
+            if private:raise PaylasimHatasi("private API transport uncertain") from None
             raise PaylasimHatasi(f"{method} {url.split('?')[0]} → bağlantı hatası: {getattr(u, 'reason', u)}") from None
 
-    def ham(self, method: str, url: str, *, govde: bytes | None = None, basliklar=None, zaman=300):
+    def ham(self, method: str, url: str, *, govde: bytes | None = None, basliklar=None, zaman=300, private=False):
         """Başlıkları da döndürür; 308 (yükleme sürüyor) hata sayılmaz. -> (durum, {küçük harfli başlıklar}, metin)"""
         req = urllib.request.Request(url, data=govde, headers={"User-Agent": UA, **(basliklar or {})}, method=method)
         try:
-            with urllib.request.urlopen(req, timeout=zaman) as r:
+            with (urllib.request.build_opener(ks.YonlendirmeYok).open if private else urllib.request.urlopen)(req, timeout=zaman) as r:
                 return r.status, {k.lower(): v for k, v in r.headers.items()}, r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError as h:
             metin = h.read().decode("utf-8", "replace")
-            if h.code == 308:
-                return 308, {k.lower(): v for k, v in h.headers.items()}, metin
+            if h.code == 308 and (not private or method=="PUT"):
+                return 308, {k.lower(): v for k, v in h.headers.items()}, "" if private else metin
+            if private:raise PaylasimHatasi(f"private API HTTP {h.code}",kesin=400<=h.code<500 and h.code!=404,kota=kota_mi(h.code,metin)) from None
             raise PaylasimHatasi(f"{method} {url.split('?')[0]} → HTTP {h.code}: {metin[:400]}", kesin=400 <= h.code < 500 and h.code != 404,
                                  kota=kota_mi(h.code, metin)) from None
         except (urllib.error.URLError, TimeoutError, OSError) as u:
+            if private:raise PaylasimHatasi("private API transport uncertain") from None
             raise PaylasimHatasi(f"{method} {url.split('?')[0]} → bağlantı hatası: {getattr(u, 'reason', u)}") from None
 
     def indir(self, url: str, azami: int | None = None) -> bytes:
@@ -606,12 +613,14 @@ def yt_govde(dil, x, link, ayar, *, onay=None) -> dict:
     }
 
 
-def yt_erisim(ag, sir) -> str:
+def yt_erisim(ag, sir, *, private=False) -> str:
     _, c = ag.istek("POST", "https://oauth2.googleapis.com/token",
                     veri={"client_id": sir["CLIENT_ID"], "client_secret": sir["CLIENT_SECRET"],
-                          "refresh_token": sir["REFRESH_TOKEN"], "grant_type": "refresh_token"})
+                          "refresh_token": sir["REFRESH_TOKEN"], "grant_type": "refresh_token"},
+                    **({"private":True} if private else {}))
     tok = c.get("access_token") if isinstance(c, dict) else None
     if not tok:
+        if private:raise PaylasimHatasi("private authorization unavailable",kesin=True,kota=True)
         raise PaylasimHatasi(f"YouTube erişim anahtarı alınamadı: {str(c)[:200]}", kesin=True, kota=True)
     return tok
 
@@ -634,9 +643,9 @@ def komixi_temizlik_dogrula(ag, sir, rec, simdi, *, expected_channel=None) -> bo
             expected_channel=so.yt_kanal_bagi(json.loads((KOK/"sosyal"/"marka-kimlik.json").read_text(encoding="utf-8")),KLIP_HESABI)
         if not isinstance(expected_channel,str) or not re.fullmatch(r"UC[A-Za-z0-9_-]+",expected_channel):
             return False
-        tok = yt_erisim(ag, sir)
+        tok = yt_erisim(ag, sir,private=True)
         _, response = ag.istek("GET", "https://www.googleapis.com/youtube/v3/videos?part=status,snippet&id=" + vid,
-                               basliklar={"Authorization": f"Bearer {tok}"}, zaman=30)
+                               basliklar={"Authorization": f"Bearer {tok}"}, zaman=30,private=True)
         receipt = kt.youtube_receipt(rec, response, simdi, expected_channel=expected_channel)
     except (PaylasimHatasi, OSError, ValueError, TypeError):
         return False
@@ -644,6 +653,17 @@ def komixi_temizlik_dogrula(ag, sir, rec, simdi, *, expected_channel=None) -> bo
         return False
     rec["temizlik_kaniti"] = receipt
     return True
+
+
+def yt_private_owner_verified(ag, sir, rec, vid, simdi, *, expected_channel=None):
+    """Verify exact recovered or fresh private processed owner-channel video; unknown holds intent."""
+    if not isinstance(vid,str) or not re.fullmatch(r"[A-Za-z0-9_-]{11}",vid):
+        return False
+    probe={**rec,"durum":"tamam","kimlik":vid,"url":f"https://www.youtube.com/shorts/{vid}",
+           "temizlik_adayi":True}
+    probe.pop("temizlik_kaniti",None)
+    # Verification-only temporary row; no cleanup permission is stored here.
+    return komixi_temizlik_dogrula(ag,sir,probe,simdi,expected_channel=expected_channel)
 
 
 def _yt_sonuc(durum, metin, *, acik=False) -> dict:
@@ -659,23 +679,31 @@ def _yt_sonuc(durum, metin, *, acik=False) -> dict:
     raise PaylasimHatasi(f"YouTube yükleme yanıtı anlaşılmadı (HTTP {durum}): {metin[:200]}")
 
 
-def yt_yukle(ag, oturum, bayt: bytes, baslangic: int = 0, *, acik=False) -> dict:
+def yt_yukle(ag, oturum, bayt: bytes, baslangic: int = 0, *, acik=False, private=False) -> dict:
     toplam = len(bayt)
     govde = bayt[baslangic:]
     bas = {"Content-Type": "video/mp4", "Content-Length": str(len(govde))}
     if baslangic:
         bas["Content-Range"] = f"bytes {baslangic}-{toplam - 1}/{toplam}"
-    durum, _, metin = ag.ham("PUT", oturum, govde=govde, basliklar=bas)
+    durum, _, metin = ag.ham("PUT", oturum, govde=govde, basliklar=bas,**({"private":True} if private else {}))
     return _yt_sonuc(durum, metin, acik=acik)
 
 
-def yt_oturum_sorgu(ag, oturum, toplam: int):
+def yt_oturum_sorgu(ag, oturum, toplam: int, *, private=False):
     """Yükleme oturumuna nerede kaldığını sorar. -> ('bitti', sonuc) | ('surmekte', alinan_bayt)"""
-    durum, bas, metin = ag.ham("PUT", oturum, govde=b"", basliklar={"Content-Length": "0", "Content-Range": f"bytes */{toplam}"}, zaman=60)
+    durum, bas, metin = ag.ham("PUT", oturum, govde=b"", basliklar={"Content-Length": "0", "Content-Range": f"bytes */{toplam}"}, zaman=60,
+                               **({"private":True} if private else {}))
     if durum in (200, 201):
         return "bitti", _yt_sonuc(durum, metin)
     if durum == 308:
-        m = re.search(r"bytes=0-(\d+)", bas.get("range", ""))
+        raw = bas.get("range")
+        if private:
+            if bas.get("location"):raise PaylasimHatasi("private session redirect uncertain")
+            m = re.fullmatch(r"bytes=0-([0-9]+)",raw) if isinstance(raw,str) else None
+            if not m or len(m.group(1))>18 or int(m.group(1))+1>=toplam:
+                raise PaylasimHatasi("private session range uncertain")
+        else:
+            m = re.search(r"bytes=0-(\d+)",raw or "")
         return "surmekte", (int(m.group(1)) + 1 if m else 0)
     raise PaylasimHatasi(f"YouTube oturum sorgusu anlaşılmadı (HTTP {durum})")
 
@@ -685,14 +713,24 @@ def _yt_oturum(ag, rec):
 
     Oturum ya da boyut kayıtta yoksa ağa gidilmez: 'yok'. Anlaşılmayan her yanıt 'bilinmiyor'dur (ne gönderim ne bırakma).
     """
+    private = rec.get("gizli") is True and rec.get("sosyal_tur") == "klip"
     oturum, boyut = rec.get("oturum"), rec.get("boyut")
+    if private and rec.get("oturum_ref") is not None:
+        try: oturum = yps.load(rec["oturum_ref"], rec)
+        except yps.SessionHold: return "bilinmiyor", None
     if not (isinstance(oturum, str) and oturum and type(boyut) is int and boyut > 0):
-        return "yok", None
+        return ("bilinmiyor" if private else "yok"), None
+    if private and not yps._valid_location(oturum):
+        return "bilinmiyor", None
     try:
-        durum, s = yt_oturum_sorgu(ag, oturum, boyut)
+        durum, s = yt_oturum_sorgu(ag, oturum, boyut, private=True) if private else yt_oturum_sorgu(ag, oturum, boyut)
     except PaylasimHatasi as h:
-        return ("yok" if "HTTP 404" in str(h) or "HTTP 410" in str(h) else "bilinmiyor"), None
+        # A vanished private session does not prove that its final PUT never completed.
+        return ("yok" if not private and ("HTTP 404" in str(h) or "HTTP 410" in str(h)) else "bilinmiyor"), None
     if durum == "surmekte":
+        if private:
+            # An original worker may still be transferring. Never abandon and reopen from a partial status.
+            return "bilinmiyor", None
         return "eksik", None
     return {"durum": "tamam", "url": s["url"]}, s
 
@@ -763,7 +801,12 @@ def _buyuk_bagla(klip_yolu, rec: dict, url: str, simdi: datetime):
 SAHIPLIK_BEKLE_SN = 5.0
 
 
-def _sahiplen(kayit_yolu: pathlib.Path, kayit: dict, anahtarlar, rec: dict) -> bool:
+def _private_pending(row):
+    return (isinstance(row,dict) and row.get("durum") in ("niyet","elle_bak") and row.get("gizli") is True
+            and row.get("platform")=="youtube" and row.get("hesap",row.get("dil"))==KLIP_HESABI)
+
+
+def _sahiplen(kayit_yolu: pathlib.Path, kayit: dict, anahtarlar, rec: dict, *, local_authority=None, simdi=None) -> bool:
     """v4 B09: büyük hat niyeti kayıt kilidi altında, diskteki taze kayda karşı alınır (karşılaştır-yaz): karar verilen
     kayıt diskte değişmişse başka gönderici onayı almıştır, onun kaydı benimsenir ve gönderilmez; kilit ya da okuma sorunu
     da gönderimi durdurur (kapalı kalır)."""
@@ -778,6 +821,10 @@ def _sahiplen(kayit_yolu: pathlib.Path, kayit: dict, anahtarlar, rec: dict) -> b
                 kayit.update({a: taze[a] for a in alinmis if isinstance(taze, dict) and a in taze})
                 return False
             if any(isinstance(taze.get(a), dict) and taze[a].get("sahipsiz_kaydi") for a in anahtarlar):
+                return False
+            if (rec.get("gizli") is True and rec.get("platform")=="youtube" and rec.get("hesap")==KLIP_HESABI
+                    and local_private.blocks(taze,rec.get("id"),local_authority,simdi or datetime.now(timezone.utc))):
+                kayit.update(taze)
                 return False
             kayit.update(taze)
             kayit[anahtarlar[0]] = rec
@@ -819,9 +866,23 @@ def yt_kapak(ag, tok, video_kimlik, kapak_adresi) -> str | None:
         return f"küçük resim yüklenmedi: {str(h)[:320]}"
 
 
-def yt_paylas(ag, sir, dil, x, link, ayar, ara, video, *, bayt=None, tok=None, once=None, onay=None, izin=None) -> dict:
-    medya = ig_video_adresi(video)
+def yt_paylas(ag, sir, dil, x, link, ayar, ara, video, *, bayt=None, tok=None, once=None, onay=None, izin=None,
+              private_required=False, private_intent=None, expected_channel=None) -> dict:
     tur = x.get("sosyal_tur")
+    private = private_required or x.get("otomatik_gizli") is True
+    payload = yt_govde(dil, x, link, ayar, onay=onay)
+    if private:
+        status = payload.get("status")
+        explicit = x.get("otomatik_gizli") is True if tur in KLIP_TURLERI else (ayar.get("youtube") or {}).get("gizlilik") == "private"
+        if (not explicit or once is not None or not isinstance(status,dict)
+                or status.get("privacyStatus") != "private" or "publishAt" in status
+                or not yps.ready()):
+            raise PaylasimHatasi("private upload metadata or protected session storage unavailable", kesin=True)
+        try:
+            yps.binding(private_intent)
+            if private_intent["id"]!=x.get("id"):raise yps.SessionHold("private intent mismatch")
+        except yps.SessionHold: raise PaylasimHatasi("private upload intent not bound", kesin=True) from None
+    medya = ig_video_adresi(video)
     if not ag.yayinda_mi(medya):
         raise PaylasimHatasi(f"YouTube videosu yayında değil: {medya}", kesin=True)
     if bayt is None:
@@ -831,23 +892,45 @@ def yt_paylas(ag, sir, dil, x, link, ayar, ara, video, *, bayt=None, tok=None, o
             raise PaylasimHatasi("klip gonderimi bekliyor: anahtar/onay degisti")
     denetle()
     kesit_bayt_denetle(video, bayt)
-    tok = tok or yt_erisim(ag, sir)
+    if private and (len(bayt)!=private_intent["boyut"] or hashlib.sha256(bayt).hexdigest()!=private_intent["medya_sha256"]):
+        raise PaylasimHatasi("private media identity mismatch", kesin=True)
+    tok = tok or yt_erisim(ag, sir,private=True) if private else (tok or yt_erisim(ag,sir))
+    if expected_channel is not None:
+        if not private or expected_channel!=local_origin.CHANNEL:
+            raise PaylasimHatasi("private local owner mismatch",kesin=True)
+        _, reply=ag.istek("GET","https://www.googleapis.com/youtube/v3/channels?part=id&mine=true",
+                          basliklar={"Authorization":f"Bearer {tok}"},zaman=30,private=True)
+        if not isinstance(reply,dict) or [q.get("id") for q in reply.get("items",[]) if isinstance(q,dict)]!=[expected_channel]:
+            raise PaylasimHatasi("private local owner mismatch",kesin=True)
     denetle()
     parca = "snippet,status" if tur in KLIP_TURLERI else "snippet,status,localizations"
     if once:
         once()
+    query = f"{YT_UST}?uploadType=resumable&part={parca}" + ("&notifySubscribers=false" if private else "")
     durum, bas, metin = ag.ham(
-        "POST", f"{YT_UST}?uploadType=resumable&part={parca}",
-        govde=json.dumps(yt_govde(dil, x, link, ayar, onay=onay)).encode(),
+        "POST", query,
+        govde=json.dumps(payload).encode(),
         basliklar={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
-                   "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(bayt))}, zaman=60)
+                   "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(bayt))}, zaman=60,
+        **({"private":True} if private else {}))
+    if private and durum not in (200,201):raise PaylasimHatasi("private insert response uncertain")
     oturum = bas.get("location")
     if not oturum or not oturum.startswith("https://"):
+        if private: raise PaylasimHatasi("private resumable session response uncertain")
         raise PaylasimHatasi(f"YouTube yükleme oturumu açılamadı (HTTP {durum}): {metin[:200]}", kesin=True)
-    ara(oturum=oturum, boyut=len(bayt))  # baytlar gitmeden önce kaydedilir
+    if private:
+        try: ref = yps.save(oturum, private_intent)
+        except yps.SessionHold: raise PaylasimHatasi("private resumable session could not be durably protected") from None
+        ara(oturum_ref=ref, boyut=len(bayt))  # Only opaque ref enters tracked ledger, before bytes.
+    else:
+        ara(oturum=oturum, boyut=len(bayt))
     denetle()
-    sonuc = yt_url_duzelt(yt_yukle(ag, oturum, bayt, acik=once is not None), tur)
-    if tur != "klip" and video.get("kapak"):
+    try:
+        sonuc = yt_url_duzelt(yt_yukle(ag, oturum, bayt, acik=once is not None,private=private), tur)
+    except PaylasimHatasi:
+        if private: raise PaylasimHatasi("private upload result uncertain; reconcile existing session") from None
+        raise
+    if not private and tur != "klip" and video.get("kapak"):
         kapak_not = yt_kapak(ag, tok, sonuc["kimlik"], video["kapak"])
         if kapak_not:
             sonuc = {**sonuc, "kapak_not": kapak_not}
@@ -1285,12 +1368,13 @@ def _tamamla(rec: dict, sonuc: dict, simdi: datetime) -> None:
 
 
 def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None, engel=None, engel_yolu=None,
-             cikti=print, buyuk=_OKU) -> list:
+             cikti=print, buyuk=_OKU, hold_komixi=False) -> list:
     """Önceki çalışmadan kalan "niyet" kayıtlarını platformdan sorgulayıp tamamlar ya da elle_bak yapar.
     Hiçbir koşulda yeniden paylaşım denemez (yalnız zaten yaratılmış kapsayıcı/oturum devam ettirilir)."""
     mesajlar = []
     buyuk = _buyuk_durum() if buyuk is _OKU else buyuk
     for k, rec in list(kayit.items()):
+        if hold_komixi and rec.get("sosyal_tur") in KLIP_TURLERI:continue
         if buyuk and rec.get("durum") == "sahipsiz" and isinstance(rec.get("sahipsiz_kaydi"), dict) and klip_yolu is not None:
             if ks.sahipsiz_yaz(klip_yolu, rec["id"], rec["sahipsiz_kaydi"]):
                 rec.pop("sahipsiz_kaydi")
@@ -1311,6 +1395,14 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
             # v4 X5: yarım oturuma asla bayt gönderilmez; karar okuyucunundur (bırak / bağla / sahipsiz / bekle).
             bekleyen = rec.get("bekleyen_url")   # B08: yüklemesi bitmiş, bağlantısı yazılamamış; oturum yeniden sorgulanmaz
             durum, s = ({"durum": "tamam", "url": bekleyen}, None) if isinstance(bekleyen, str) else _yt_oturum(ag, rec)
+            if isinstance(durum,dict) and durum.get("durum")=="tamam":
+                match=re.fullmatch(r"https://www.youtube.com/shorts/([A-Za-z0-9_-]{11})",str(durum.get("url") or ""))
+                vid=(s or {}).get("kimlik") or (match.group(1) if match else None)
+                if not match or vid != match.group(1) or not yt_private_owner_verified(
+                        ag, hesap_sirri(tum,"youtube",KLIP_HESABI), rec,vid,simdi):
+                    # Keep exact existing intent and URL for later status reads, never create another upload.
+                    if match: rec["bekleyen_url"]=durum["url"]; kaydet()
+                    continue
             e = buyuk_eylem(klip_yolu, rec.get("id"), rec, durum)
             if e.tur == "BIRAK":
                 rec.update(durum="birakildi", **{"not": e.neden})
@@ -1319,7 +1411,7 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
                 bagli, uyari = _buyuk_bagla(klip_yolu, rec, e.url, simdi)
                 if bagli:
                     kimlik=(s or {}).get("kimlik")
-                    if rec.get("temizlik_adayi") is True and not kimlik:
+                    if not kimlik:
                         match=re.fullmatch(r"https://www.youtube.com/shorts/([A-Za-z0-9_-]{11})",str(e.url or ""))
                         kimlik=match.group(1) if match else None
                     _tamamla(rec, {"kimlik": kimlik, "url": e.url}, simdi)
@@ -1329,6 +1421,10 @@ def uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu=None,
             elif e.tur == "SAHIPSIZ":
                 mesajlar.append(_sahipsiz(klip_yolu, rec, e, simdi))
                 kaydet()
+            continue
+        if _private_pending(rec):
+            # OFF or unknown mode does not erase protected recovery metadata or legacy raw handles.
+            # Unresolved old private rows stay held until authoritative reconciliation.
             continue
         if (rec.get("panel_komut") or rec.get("sosyal_tur") in KLIP_TURLERI
                 or str(rec.get("id", "")).startswith("kesit-") or rec.get("gizli")
@@ -1453,7 +1549,12 @@ def _tek_gonderici(fn):
         yol = pathlib.Path(str(kwargs["kayit_yolu"]) + ".gonderici.lock")
         try:
             with bm_depo.kilit(yol, 0.05):
-                return fn(*args, **kwargs)
+                if kwargs.get("local_authority") is None:return fn(*args, **kwargs)
+                # Attestation only during this actual process-held exclusive sender lock.
+                live=[True]
+                kwargs["local_lease"]=lambda: live[0]
+                try:return fn(*args, **kwargs)
+                finally:live[0]=False
         except bm_depo.KilitAlinamadi:
             return 0, ["gonderici halen etkin; kurtarma bekliyor"], []
     return calis
@@ -1463,7 +1564,7 @@ def _tek_gonderici(fn):
 def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu: pathlib.Path, tum: dict, ag, dry_run: bool,
             bugun: date, simdi: datetime, cikti=print, anahtarsiz_goster: bool = False,
             kuyruk=None, bellek=None, secildi=None, klip_yolu=None, gizli_yuklenen: list | None = None,
-            klip_yalniz: set | None = None, buyuk_anlik=None, zamanlanmis=False) -> tuple[int, list, list]:
+            klip_yalniz: set | None = None, buyuk_anlik=None, zamanlanmis=False, local_authority=None, local_publisher=None, local_activation=None, local_lease=None) -> tuple[int, list, list]:
     ham = json.loads(kayit_yolu.read_text(encoding="utf-8")) if kayit_yolu.exists() else {}
     kayit, goc = kayit_goc(ham, veri) if bellek is None else (bellek, False)
     # Kütüphane çağıran eski istemciler yalnız verdikleri haberleri işler.
@@ -1482,6 +1583,21 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
     # o zaman da aşağıda yalnız okuyucunun YENI_NIYET verdiği klip gizli YouTube'a gider.
     klipler = ks.adaylar(klip_manifest, ayar) if (dry_run or buyuk) else []
     kayar = klip_ayari(ayar)
+    sender_mode, sender_epoch=local_origin.sender_mode(ayar)
+    if sender_mode!="hosted" and local_authority is None:klipler=[]
+    if local_authority is not None:
+        if not isinstance(local_authority,local_private.LocalAuthority) or dry_run or not buyuk or goc or sender_mode!="windows-local" or sender_epoch!=local_authority.epoch or not isinstance(local_publisher,local_origin.OriginPublisher) or local_publisher.authority!=local_authority:
+            raise PaylasimHatasi("local origin authority unavailable")
+        if not callable(local_lease) or local_lease() is not True or not isinstance(local_activation,dict):
+            raise PaylasimHatasi("local activation or exclusive lease missing")
+        from komixi_sender_attestation import _key
+        _key(local_activation) # protected pin/expiry and exact existing signer BEFORE any send
+        local_publisher.verify()
+        yps.require_local_owner_storage()
+        kuyruk=[] # never send unrelated news from this local sender
+        if not isinstance(local_authority,local_private.LocalAuthority) or not local_authority.valid(local_authority.candidate_id) or not zamanlanmis:
+            raise PaylasimHatasi("local exclusive private authority invalid")
+        klipler=[x for x in klipler if x.get("id")==local_authority.candidate_id]
     if zamanlanmis:
         # The scheduled v4 sender uses the locked switch snapshot and private limits for every approved clip.
         # Legacy automation remains retired. Explicit ID filters (including an empty set) retain their meaning.
@@ -1522,8 +1638,9 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
         kaydet()
     if not dry_run:
         onceki = {k for k, r in kayit.items() if r.get('durum') == 'niyet'}
-        hatalar += uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu, engel, engel_yolu, cikti,
-                            buyuk=buyuk)
+        if local_authority is None:
+            hatalar += uzlastir(ag, kayit, tum, ayar, manifest_yolu, kaydet, simdi, klip_yolu, engel, engel_yolu, cikti,
+                                buyuk=buyuk,hold_komixi=sender_mode!="hosted")
         manifest = vs.yukle(manifest_yolu)
         klip_manifest = _klip_yukle(klip_yolu, [] if klip_hatalari else hatalar)
     else:
@@ -1814,6 +1931,10 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                 # v4 X5: yeni gönderime yalnız okuyucu karar verir; yazılacak kimlik de onun verdiği sözlüktür.
                 if platform != "youtube" or anahtar(x, KLIP_ICERIK_DILI, platform, bicim) in kayit:
                     continue
+                # Any unresolved private intent may already consume today's upload quota.
+                # Reconcile it first; never open another session on an uncertain result.
+                if local_private.blocks(kayit,x["id"],local_authority,simdi):
+                    continue
                 e = buyuk_eylem(klip_yolu, x["id"], kayit.get(k), "bilinmiyor")
                 if (e.neden in ("tamamlandi", "sahipsiz_kopya") and not kayit[k].get("bekleyen_url")
                         and not (ks.bul(klip_manifest, x["id"]) or {}).get("youtube")):
@@ -1857,6 +1978,8 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                 continue
             if niyet is None:
                 continue  # ana dal 5f1590a48d: eski zamanlayıcı yolu hiçbir klibi yüklemez (anahtar kapalı = ana dal)
+            if local_authority is not None and (not gizli_aday or type(niyet.get("boyut")) is not int or not 0<niyet["boyut"]<=16*1024*1024):
+                continue # bounded temporary archive route, no local media fallback
             # v4 X4: gidecek baytlar onaylanan baytlar mı, niyet yazılmadan ve oturum açılmadan önce doğrulanır.
             try:
                 bayt = ag.indir(ig_video_adresi(video))
@@ -1873,24 +1996,31 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
             rec.update(niyet)
             if gizli_aday:
                 rec["temizlik_adayi"] = True
-            if not _sahiplen(kayit_yolu, kayit, [k, anahtar(x, KLIP_ICERIK_DILI, platform, bicim)], rec):
+            if not _sahiplen(kayit_yolu, kayit, [k, anahtar(x, KLIP_ICERIK_DILI, platform, bicim)], rec,local_authority=local_authority,simdi=simdi):
                 continue   # B09: aynı onayı başka gönderici aldı (ya da kayıt kilitli/okunamadı); yan etki yok
             kayit[k] = rec
             if not gizli_aday:
                 kullanilan.add((KLIP_HESABI, platform))
             kaydet()  # çağrıdan ÖNCE: çökse bile bir sonraki çalışma çift paylaşmaz
 
+            if local_authority is not None:
+                local_publisher.claim(rec,simdi)
             def ara(rec=rec, **alan):
                 rec.update(alan)
                 kaydet()
+                if local_authority is not None:local_publisher.update(rec)
+            def izin_local():
+                if local_authority is not None:local_publisher.confirm(rec)
+                return buyuk_eylem(klip_yolu, x["id"], None, "bilinmiyor").niyet == niyet
             try:
                 sonuc = yt_paylas(ag, sir, d, {**x, "otomatik_gizli": True}, "", ayar, ara, video, bayt=bayt,
-                                  izin=lambda: buyuk_eylem(klip_yolu, x["id"], None, "bilinmiyor").niyet == niyet)
+                                  izin=izin_local,
+                                  private_required=True, private_intent=rec,expected_channel=local_origin.CHANNEL if local_authority is not None else None)
             except PaylasimHatasi as h:
-                if h.kesin:
+                if h.kesin and local_authority is None:
                     del kayit[k]  # sunucu açıkça reddetti, yayımlanmadı: sonra yeniden denenir
                     kaydet()
-                if gizli_aday and h.kota and h.kesin:
+                if gizli_aday and h.kota and h.kesin and local_authority is None:
                     # Kota/yetki sorunu hata DEĞİL: tur kırmızıya düşmez, kalıcı hata yazılmaz; klip sonraki çalışmada yeniden denenir.
                     cikti(f"UYARI {ad}/{KLIP_HESABI} {x['id']}: YouTube kota/yetki sorunu, otomatik gizli yükleme sonraki çalışmaya kaldı: {str(h)[:300]}")
                 else:
@@ -1898,6 +2028,11 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                 hesap_hatasi.add((KLIP_HESABI, ad))
                 break
             # v4 X5: yükleme sürerken onay/anahtar değişmiş olabilir; bağlamadan önce taze kayıtla yeniden sorulur.
+            if not yt_private_owner_verified(ag,sir,rec,sonuc.get("kimlik"),simdi,expected_channel=local_origin.CHANNEL if local_authority is not None else None):
+                rec["bekleyen_url"]=sonuc.get("url")
+                kaydet()
+                if local_authority is not None:local_publisher.update(rec)
+                break  # processed/private status pending; do not spend another private slot
             e = buyuk_eylem(klip_yolu, x["id"], rec, {"durum": "tamam", "url": sonuc.get("url")})
             if e.tur == "SAHIPSIZ":
                 hatalar.append(f"{ad}/{KLIP_HESABI} " + _sahipsiz(klip_yolu, rec, e, simdi))
@@ -1914,9 +2049,15 @@ def calistir(ayar: dict, veri: list, *, kayit_yolu: pathlib.Path, manifest_yolu:
                 hatalar.append(f"{ad}/{KLIP_HESABI} " + (uyari or f"{x['id']}: yükleme bitti, bağlantı yazılamadı; sonraki çalışmada sorgulanır"))
                 continue
             _tamamla(rec, sonuc, simdi)
-            kaydet()
-            if komixi_temizlik_dogrula(ag, sir, rec, simdi):
+            if local_authority is None:kaydet()
+            if komixi_temizlik_dogrula(ag, sir, rec, simdi,expected_channel=local_origin.CHANNEL if local_authority is not None else None):
+                if local_authority is None:kaydet()
+            if local_authority is not None:
+                local_publisher.update(rec)
                 kaydet()
+                from komixi_sender_attestation import persist_processed
+                if persist_processed(rec,authority=local_authority,activation=local_activation,lease=local_lease,fresh_origin=local_publisher.fresh_origin) is not True:
+                    raise PaylasimHatasi("protected local sender archive receipt missing")
             cikti(f"Paylaşıldı: {ad}/{KLIP_HESABI} {x['id']} {sonuc.get('url') or sonuc.get('kimlik')}" + (" [gizli]" if gizli_aday else ""))
             gonderilen += 1
             if gizli_aday:
@@ -2386,6 +2527,7 @@ def komixi_paylas(komut: dict, ayar: dict, veri: list, *, kayit_yolu, manifest_y
     """Panelin Komixi "Paylaş / Zamanla / Şimdi paylaş" komutu: TEK klibi klip hesabına HERKESE AÇIK YouTube Short
     olarak gönderir (normal klip geçişiyle: gönderi defteri, niyet kaydı, video bağlantısı aynen).
     -> (durum, ayrıntı); ``bekle`` = sessiz saat ya da sınır yüzünden bu tur gitmedi, sonraki turda yeniden denenir."""
+    if local_origin.sender_mode(ayar)[0]!="hosted":return "bekle","Local exclusive Komixi hold."
     if not (ayar.get("klip") or {}).get("youtube", True):
         return "atlandi", "Komixi YouTube paylaşımı ayarlarda kapalı."
     if not (komut.get("imza") and komut.get("metin_ozeti") and komut.get('video_sha256')):
@@ -2552,6 +2694,7 @@ def _panel_yayin(komut, ayar, x, video, kayit_yolu, tum, ag, dry_run, simdi, ipt
             or ks.metin_ozeti(metin) != komut["metin_ozeti"]):
         return "atlandi", "Yayın onayı geçersiz."
     kanal = komut.get("kanal", "komixi")
+    if kanal=="komixi" and local_origin.sender_mode(ayar)[0]!="hosted":return "bekle","Local exclusive Komixi hold."
     platformlar = dg.hedefler(komut)
     sha = komut["video_sha256"]
     kip = komut.get("kip")

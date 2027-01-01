@@ -63,8 +63,13 @@ class KareSeti:
 
 
 # ------------------------------------------------------------------------------------------------- ffmpeg dikişleri
-def _kos(cmd, zaman_asimi=180):
-    return subprocess.run(cmd, capture_output=True, timeout=zaman_asimi, creationflags=bm.CREATE_NO_WINDOW)
+def _kos(cmd,zaman_asimi=180):
+    from komixi_render_scratch import current_budget
+    budget=current_budget()
+    # Only existing output-producing FFmpeg calls have -y and a concrete PNG target.
+    if budget is not None and "-y" in cmd:
+        return budget.run_ffmpeg(cmd,outputs=[str(cmd[-1])],capture_output=True,timeout=zaman_asimi,creationflags=bm.CREATE_NO_WINDOW)
+    return subprocess.run(cmd,capture_output=True,timeout=zaman_asimi,creationflags=bm.CREATE_NO_WINDOW)
 
 
 def _kare_cikar(ff, yol, t, hedef):
@@ -91,6 +96,11 @@ def _birlestir(ff, kare_yollari, cikti):
     tamam, veri = cv2.imencode(".png", tuval)
     if not tamam:
         raise OSError("kolaj kodlanamadı")
+    from komixi_render_scratch import current_budget
+    budget=current_budget()
+    if budget is not None:
+        budget.reserve_copy(int(veri.nbytes))
+        if budget.root.resolve() not in pathlib.Path(cikti).resolve().parents:raise OSError('bounded kolaj output path')
     veri.tofile(str(cikti))
 
 
@@ -243,7 +253,9 @@ def kolaj(anlik, sure_sn, cikti) -> bs.Sonuc:
     def uret():
         ff = bm.ffmpeg_yolu()
         cikti.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(prefix="kolaj-") as gecici, ba.kullan(anlik) as yol:
+        from komixi_render_scratch import current_budget
+        budget=current_budget()
+        with tempfile.TemporaryDirectory(prefix="kolaj-",**({"dir":budget.root} if budget is not None else {})) as gecici, ba.kullan(anlik) as yol:
             yollar = [pathlib.Path(gecici) / f"{i}.png" for i in range(KOLAJ_KARE)]
             for t, p in zip(zamanlar, yollar):
                 _kare_cikar(ff, yol, t, p)

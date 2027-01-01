@@ -58,7 +58,7 @@ import uyanik_tut  # noqa: E402
 import kesit_uret  # noqa: E402
 import json_guvenli as jg
 
-SURUM = "faz-c-1+temizlik-v1"
+SURUM = "faz-c-1+temizlik-drive-v2"
 AGIR = frozenset({"temiz_uret", "onizleme", "yeniden_isle", "surum_geri", "paylas_hazirla", "kesit_isle",
                   "kesit_hazirla"})
 HAFIF = frozenset({"esitle", "yazi_onizle", "stil_kare", "metin_kaydet", "kaldir", "kurtar", "geri_getir"})
@@ -886,9 +886,25 @@ class Ajan:
                 pending_ids={str(x.get("oge") or "") for x in commands}
                 if not all(isinstance(x,dict) for x in (remote,ledger,local)): return False
             except (OSError,ValueError,TypeError,AttributeError): return False
+            # Temporary mode is explicit and exact single new candidate; never historical fallback.
+            from drive_mp4_archive import production_archive
+            from komixi_local_origin import sender_mode,LocalHold
+            from komixi_local_archive_cleanup import temporary_context
+            cfg=(ky.ayar_oku().get("ayar") or {})
+            try:
+                social=read("sosyal/ayarlar.json")
+                mode,_=sender_mode(social)
+                candidate=None
+                verify_current=kt.currently_private
+                if mode=="hosted":archive=production_archive(d,cfg)
+                elif mode=="windows-local":candidate,archive,verify_current=temporary_context(social,d,cfg,lease)
+                else:return False
+            except (LocalHold,OSError,ValueError,TypeError,RuntimeError):return False
+            if archive is None:return False
             changed=False
             for row in belge.get("ogeler") or []:
                 cid=row.get("kimlik")
+                if candidate is not None and cid!=candidate:continue
                 if cid in pending_ids or row.get("durum")!="yayinda": continue
                 # Confirm no in-flight local work each time; server grant excludes all queued clip jobs.
                 def pending():
@@ -896,11 +912,11 @@ class Ajan:
                 try:
                     result=kt.cleanup_after_authorization(d/"cikti",cid,(local.get("ogeler") or {}).get(cid),
                              (remote.get("ogeler") or {}).get(cid),ledger,row,authorize=self.istemci.temizlik_izni,
-                             lease=lease,pending=pending,expected_channel=channel,verify_current=kt.currently_private)
+                             lease=lease,pending=pending,expected_channel=channel,verify_current=verify_current,archive=archive)
                     if "deleted" in result.values():
                         changed=True
                         gunluk(f"Gizli yükleme kanıtlı yerel medya temizlendi: {cid}")
-                except (OSError,ValueError,TypeError,AttributeError):
+                except (OSError,ValueError,TypeError,AttributeError,RuntimeError):
                     continue
             if changed:
                 archive=kt.cleaned_library_rows(d/"cikti",local,set())
@@ -1494,3 +1510,5 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+

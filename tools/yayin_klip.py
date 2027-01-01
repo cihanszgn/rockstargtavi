@@ -1473,6 +1473,7 @@ def paket_json(vod: dict, klip: dict, mp4: pathlib.Path, dogrulama: dict, ayar: 
         'dokum_kelimeleri': klip.get('dokum_kelimeleri'),
         'dokum_saat_surumu': 1,
         'konusma_plan_araligi': klip.get('konusma_plan_araligi'),
+        **{k:klip[k] for k in ('konusma_ses_referansi','konusma_son_ses_referansi') if isinstance(klip.get(k),dict) and klip[k].get('drive_audio')},
         'ses_bilesenleri': klip.get('ses_bilesenleri'),
         'birlesik_puan': klip.get('birlesik_puan'),
         'aday_kaynaklari': klip.get('kaynaklar', ['sohbet']),
@@ -1996,7 +1997,7 @@ def bilinen_kamera_kutulari(platform: str | None, kanal: str | None, dizinler=No
     return _BILINEN_KUTU_ONBELLEK[anahtar]
 
 
-def kamera_karari(vod: dict, ayar: dict, ff: str, kaynak: str, bas: float, sure: float, yerel: bool) -> tuple[dict, dict]:
+def kamera_karari(vod: dict, ayar: dict, ff: str, kaynak: str, bas: float, sure: float, yerel: bool, *, budget=None) -> tuple[dict, dict]:
     """'kamera' düzeni için klip başına bir kez kamera bulur. Dönüş: (etkin ayar, plan özeti). Etkin ayarda duzen
     'kamera' (plan '_kamera_plan'da) ya da tek panel ('kadraj'; tek büyük yüz varsa '_kamera_merkez_x'). Herhangi bir
     hata (model yok, kare alınamadı, OpenCV) güvenli tarafa düşer: eski tek panel; neden 'hata' + metin plana yazılır."""
@@ -2007,11 +2008,13 @@ def kamera_karari(vod: dict, ayar: dict, ff: str, kaynak: str, bas: float, sure:
                                            [calisma_dizini(), *([pathlib.Path(r'C:\Cihan.Ai\.scratch\yayin-klip')]
                                                                 if os.name == 'nt' else [])])
                    if klip_kamera.ayarla(ayar)['kamera_bilinen_kutu'] and not vod.get('kamera_kutu') else None)
-        plan = klip_kamera.kamera_bul(ff, kaynak, bas, sure, yerel, ayar, vod.get('kamera_kutu'), bilinen_kutular=bilinen)
+        plan = klip_kamera.kamera_bul(ff, kaynak, bas, sure, yerel, ayar, vod.get('kamera_kutu'), bilinen_kutular=bilinen, **({'budget':budget} if budget is not None else {}))
         plan = klip_kamera.kesim_plani(plan, plan['kare_oran'], pn['icerik']['oran'], pn['kamera']['oran'],
                                        min(max(float(ayar.get('kadraj_oran', AYAR_VARSAYILAN['kadraj_oran'])),
                                                KADRAJ_EN_AZ), KAYNAK_ORAN), ayar)
     except Exception as e:   # noqa: BLE001 - kamera bulma yardımcıdır: her hatada eski düzenle kesilir
+        from komixi_audio_cache import CacheBlocked
+        if isinstance(e,CacheBlocked):raise
         return kadraj, {'duzen': 'tek', 'neden': 'hata', 'hata': f'{type(e).__name__}: {e}'[:300]}
     if plan['duzen'] == 'kamera':
         return {**ayar, 'duzen': 'kamera', '_kamera_plan': plan}, plan
@@ -2394,29 +2397,63 @@ def temiz_yan_kaydi(*, metinler: dict, aciklama_metni: str | None, stil: str, ay
             'altyazi': {'olaylar': olaylar, 'alt_pay': alt_pay} if olaylar else None}
 
 
-def temiz_kaydet(temiz_mp4: pathlib.Path, klip_mp4: pathlib.Path, kayit: dict) -> pathlib.Path:
+def temiz_kaydet(temiz_mp4: pathlib.Path, klip_mp4: pathlib.Path, kayit: dict, *, exclusive=False) -> pathlib.Path:
     """Temiz kesimi klibin yanına taşır, yan kaydı (iki dosyanın sha256'sıyla) yazar. Önce video, sonra JSON
     (JSON varsa video tamdır); JSON geçici dosyadan os.replace ile atomik."""
     hedef = temiz_yolu(klip_mp4)
-    shutil.move(str(temiz_mp4), str(hedef))
+    if exclusive:
+        with temiz_mp4.open('rb') as src,hedef.open('xb') as out:
+            shutil.copyfileobj(src,out);out.flush();os.fsync(out.fileno())
+        if dosya_sha256(temiz_mp4)!=dosya_sha256(hedef):raise KlipHatasi('temporary clean copy mismatch')
+    else:shutil.move(str(temiz_mp4),str(hedef))
     kayit = {**kayit, 'temiz_sha256': dosya_sha256(hedef), 'yazili_sha256': dosya_sha256(klip_mp4),
              'olusturma': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
     yan = hedef.with_suffix('.json')
     gecici = yan.with_name(yan.name + '.tmp')
-    gecici.write_text(json.dumps(kayit, ensure_ascii=False, indent=1), encoding='utf-8')
-    os.replace(gecici, yan)
+    if exclusive:
+        with gecici.open('x',encoding='utf-8') as out:
+            out.write(json.dumps(kayit,ensure_ascii=False,indent=1));out.flush();os.fsync(out.fileno())
+        # Windows rename is non-overwriting; local-exclusive mode is Windows-only.
+        if os.name!='nt' or yan.exists():raise KlipHatasi('temporary clean metadata already exists')
+        os.rename(gecici,yan)
+    else:
+        gecici.write_text(json.dumps(kayit,ensure_ascii=False,indent=1),encoding='utf-8')
+        os.replace(gecici,yan)
     return hedef
 
 
-def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, ayar: dict | None = None) -> dict:
+def _temporary_mp4_cap(final,clean=None):
+    from komixi_audio_cache import CacheBlocked
+    from drive_lease_store import MAX_CHUNK
+    if not 12<=final.stat().st_size<=MAX_CHUNK or (clean is not None and not 12<=clean.stat().st_size<=MAX_CHUNK):
+        raise CacheBlocked("bounded temporary MP4 output exceeded; no persistent final")
+
+def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, ayar: dict | None = None, *, drive_resolver=None) -> dict:
     """Yalnız klip aralığını HLS'ten çeker ve 1080x1920 H.264+AAC olarak yazar. ayar: duzen, kadraj_oran."""
     from komixi_audio_cache import CacheBlocked,validate_clip_refs
     validate_clip_refs(klip)
+    local_temp=(ayar or {}).get("_komixi_local_temp") is True
+    if local_temp:
+        import klip_sosyal as _ks
+        import komixi_local_origin as _lo
+        import buyuk_model as _bm
+        if not _bm.komixi_etkin_mi() or (ayar or {}).get("_oyun_sor"):
+            raise CacheBlocked("temporary private render requires actual big-model guarded path")
+        try:
+            if vod.get("platform")!="kick":raise _lo.LocalHold("temporary owner route supports Kick only")
+            _lo.render_claim(_ks.buyuk_ayar() or {},hedef.parent.parent.parent,hedef)
+        except (OSError,ValueError,RuntimeError) as e:raise CacheBlocked("one bounded temporary private render held") from e
+    if drive_resolver is None and any(isinstance(klip.get(k),dict) and klip[k].get("drive_audio") for k in ("konusma_ses_referansi","konusma_son_ses_referansi")):
+        raise CacheBlocked("Drive audio resolver unavailable; hold before render")
     kaynak = vod.get('hls') or vod['kaynak']
     sure = min(klip['klip_bitis_sn'], vod['sure_sn']) - klip['klip_baslangic_sn']
     hedef.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='klip-') as tmp:
+    from komixi_render_scratch import temporary_render
+    with (temporary_render() if local_temp else tempfile.TemporaryDirectory(prefix='klip-')) as acquired:
+        tmp,budget=acquired if local_temp else (acquired,None)
         tmp_yol = pathlib.Path(tmp)
+        def bounded_run(args,*,outputs,**kw):
+            return budget.run_ffmpeg(args,outputs=outputs,**kw) if budget is not None else subprocess.run(args,**kw)
         gecici = tmp_yol / 'cikti.mp4'
         bas, yerel = klip['klip_baslangic_sn'], False
         plan_bas = bas
@@ -2443,12 +2480,14 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
                 pre = max(0, bas-padding)
                 try:
                     seek = klip_konusma.hls_pencere(bolumler, pre, min(vod['sure_sn'],bas+sure+padding), playlist,
-                                                     indir=True)
+                                                     indir=True, **({'budget':budget} if budget is not None else {}))
+                except CacheBlocked:raise
                 except RuntimeError:
                     pre = bas
-                    seek = klip_konusma.hls_pencere(bolumler, pre, pre+sure, playlist, indir=True)
+                    seek = klip_konusma.hls_pencere(bolumler, pre, pre+sure, playlist, indir=True, **({'budget':budget} if budget is not None else {}))
                 origin = pre-seek
                 kaynak, yerel = str(playlist), True
+            except CacheBlocked:raise
             except (RuntimeError, ValueError) as e:
                 raise KlipHatasi(f'klip HLS zamanlaması: {e}') from e
         # Kamera bulma klip başına BİR kez, kesimden önce (yerel kaynakta zaman çizgisi bas-origin). Sonuca göre etkin
@@ -2456,7 +2495,7 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
         kamera_bilgisi = None
         ayar_k = ayar
         if (ayar or {}).get('duzen', AYAR_VARSAYILAN['duzen']) == 'kamera':
-            ayar_k, kamera_bilgisi = kamera_karari(vod, ayar or {}, ff, kaynak, bas-origin if yerel else bas, sure, yerel)
+            ayar_k, kamera_bilgisi = kamera_karari(vod, ayar or {}, ff, kaynak, bas-origin if yerel else bas, sure, yerel, **({'budget':budget} if budget is not None else {}))
         import buyuk_model as _bm
         buyuk_mod = _bm.komixi_etkin_mi() and not (ayar or {}).get('_oyun_sor')
         kirpma_ertelendi = False
@@ -2468,10 +2507,10 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
             ham_metinler = klip_metinleri({**vod, 'oyun': None}, None, ham_ayar)
             for ad_m, m_val in ham_metinler.items():
                 (tmp_yol / f't_{ad_m}.txt').write_text(m_val or ' ', encoding='utf-8')
-            r_ham = subprocess.run(
+            r_ham = bounded_run(
                 ffmpeg_komutu(ff, kaynak, bas-origin if yerel else bas, sure, ham_mp4.name,
                               filtre_yaz(font, ham_metinler, ayar=ham_ayar, aciklama=None), yerel, None),
-                cwd=tmp, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=1200)
+                outputs=[ham_mp4.name],cwd=tmp, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=1200)
             if r_ham.returncode != 0 or not ham_mp4.exists():
                 raise KlipHatasi(f'ham klip üretilemedi ({r_ham.returncode}): {r_ham.stderr[-600:]}')
             import klip_buyuk_hat as _hat
@@ -2525,10 +2564,10 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
                     klip_konusma.hls_pencere(bolumler, bas, bas+sure, tmp_yol/'kontrol.m3u8')
                 except RuntimeError as e:
                     raise KlipHatasi(str(e)) from e
-            r = subprocess.run(ffmpeg_komutu(ff, kaynak, bas-origin if yerel else bas, sure, gecici.name,
+            r = bounded_run(ffmpeg_komutu(ff, kaynak, bas-origin if yerel else bas, sure, gecici.name,
                                              filtre_yaz(font, metinler, ayar=ayar_k, aciklama=aciklama, temiz=True),
                                              yerel, katman, temiz_cikti=temiz_gecici.name),
-                               cwd=tmp, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=1200)
+                               outputs=[gecici.name,temiz_gecici.name],cwd=tmp, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=1200)
             if r.returncode != 0 or not gecici.exists():
                 raise KlipHatasi(f'ffmpeg başarısız ({r.returncode}): {r.stderr[-800:]}')
             temp_info = klip_dogrula(ff, gecici)
@@ -2542,12 +2581,12 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
                 aligned = True
                 break
             ses = tmp_yol/'hiza.wav'
-            r = subprocess.run([ff, '-hide_banner', '-loglevel', 'error', '-y', '-i', str(gecici),
-                                '-t', '15', '-vn', '-ar', '16000', '-ac', '1', str(ses)], capture_output=True, timeout=60)
+            r = bounded_run([ff, '-hide_banner', '-loglevel', 'error', '-y', '-i', str(gecici),
+                                '-t', '15', '-vn', '-ar', '16000', '-ac', '1', str(ses)], outputs=[str(ses)],capture_output=True, timeout=60)
             if r.returncode:
                 raise KlipHatasi('klibin hizalama sesi okunamadı')
             try:
-                hiza = klip_konusma.dalga_hizasi(ref['dosya'], ses, ref['hedef_bas_sn']-ref['bas_sn'])
+                hiza = klip_konusma.dalga_hizasi(ref.get('drive_audio') or ref['dosya'], ses, ref['hedef_bas_sn']-ref['bas_sn'], drive_resolver=drive_resolver) if ref.get('drive_audio') else klip_konusma.dalga_hizasi(ref['dosya'], ses, ref['hedef_bas_sn']-ref['bas_sn'])
             except CacheBlocked:raise
             except (OSError, RuntimeError, ValueError) as e:
                 raise KlipHatasi(f'konuşma ses hizası: {e}') from e
@@ -2560,14 +2599,14 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
             end_ref = klip.get('konusma_son_ses_referansi')
             if end_ref:
                 tail = tmp_yol/'hiza-son.wav'
-                r = subprocess.run([ff,'-hide_banner','-loglevel','error','-y','-i',str(gecici),
+                r = bounded_run([ff,'-hide_banner','-loglevel','error','-y','-i',str(gecici),
                     '-ss',str(sure-10),'-t','10','-vn','-ar','16000','-ac','1',str(tail)],
-                    capture_output=True,timeout=60)
+                    outputs=[str(tail)],capture_output=True,timeout=60)
                 if r.returncode:
                     raise KlipHatasi('klibin son hizalama sesi okunamadı')
                 try:
-                    end = klip_konusma.dalga_hizasi(end_ref['dosya'],tail,
-                        end_ref['hedef_bitis_sn']-10-end_ref['bas_sn'])
+                    end = klip_konusma.dalga_hizasi(end_ref.get('drive_audio') or end_ref['dosya'],tail,
+                        end_ref['hedef_bitis_sn']-10-end_ref['bas_sn'],drive_resolver=drive_resolver) if end_ref.get('drive_audio') else klip_konusma.dalga_hizasi(end_ref['dosya'],tail,end_ref['hedef_bitis_sn']-10-end_ref['bas_sn'])
                 except CacheBlocked:raise
                 except (OSError,RuntimeError,ValueError) as e:
                     raise KlipHatasi(f'konuşma sonu ses hizası: {e}') from e
@@ -2615,11 +2654,12 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
                 kurgu_ayar['_altyazi_stil'] = aciklama_stil_tanimi(ayar_k)['altyazi']
             except (KlipHatasi, klip_stil.StilHatasi, KeyError):
                 pass
-            kurgu = klip_kurgu.uygula(ff, gecici, tmp_yol/'kurgu.mp4', klip, bas, sure, kurgu_ayar)
+            kurgu = klip_kurgu.uygula(ff, gecici, tmp_yol/'kurgu.mp4', klip, bas, sure, kurgu_ayar, **({'budget':budget} if budget is not None else {}))
             olaylar = (kurgu or {}).pop('_olaylar', None)
             if kurgu and temiz_gecici.exists():   # temiz kesim aynı kurguyla (altyazısız); altyazı olaylardan yeniden yazılır
-                klip_kurgu.kes_uygula(ff, temiz_gecici, tmp_yol/'temiz-kurgu.mp4', kurgu['korunan_araliklar'])
+                klip_kurgu.kes_uygula(ff, temiz_gecici, tmp_yol/'temiz-kurgu.mp4', kurgu['korunan_araliklar'], **({'budget':budget} if budget is not None else {}))
                 temiz_gecici = tmp_yol/'temiz-kurgu.mp4'
+        except CacheBlocked:raise
         except (OSError, RuntimeError, subprocess.SubprocessError) as e:
             raise KlipHatasi(f'klip kurgu: {e}') from e
         if kurgu:
@@ -2642,6 +2682,13 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
         except KlipHatasi as e:
             print(f'  temiz kesim yazılmadı: {e}', file=sys.stderr)
         son_kontrol = None
+        if local_temp:
+            if not buyuk_mod or not _bm.komixi_etkin_mi() or (ayar or {}).get("_oyun_sor"):
+                raise CacheBlocked("temporary private render mode changed before promotion")
+            budget.check()
+            _temporary_mp4_cap(gecici,temiz_gecici if temiz_kayit is not None else None)
+            try:_lo.confirm_render_claim(_ks.buyuk_ayar() or {},hedef.parent.parent.parent,hedef)
+            except (OSError,ValueError,RuntimeError) as e:raise CacheBlocked('pending output family changed before promotion') from e
         if buyuk_mod:
             # M8: son dosya anlık görüntüden yerleşir; ham kesim → son dosya kenarı, kanıt o baytlarda ölçülerek yazılır.
             s_son = _hat.son_dosya_bagla(
@@ -2653,7 +2700,10 @@ def klip_kes(vod: dict, klip: dict, hedef: pathlib.Path, ff: str, font: str, aya
         else:
             shutil.move(str(gecici), str(hedef))
         if temiz_kayit is not None:
-            temiz_kaydet(temiz_gecici, hedef, temiz_kayit)
+            if local_temp:
+                try:_lo.confirm_render_claim(_ks.buyuk_ayar() or {},hedef.parent.parent.parent,hedef,allow_final=True)
+                except (OSError,ValueError,RuntimeError) as e:raise CacheBlocked('pending companion family changed before promotion') from e
+            temiz_kaydet(temiz_gecici,hedef,temiz_kayit,**({'exclusive':True} if local_temp else {}))
     bilgi = klip_dogrula(ff, hedef)
     if buyuk_mod and isinstance(klip.get('neon_inceleme'), dict):
         klip['neon_inceleme']['son_dosya_dogrulama'] = son_kontrol
@@ -2715,7 +2765,25 @@ def vod_hazirla(arguman: str, ayar: dict, http=http_json, http_text=http_metin,
 
 def gorselsiz(ayar: dict | None) -> dict | None:
     """Analiz önbelleği karşılaştırması için yalnız görünümü etkileyen ayarlar atılır (GORSEL_AYAR)."""
-    return {k: v for k, v in ayar.items() if k not in GORSEL_AYAR and k not in ('audio_cache_d','audio_cache_hold')} if isinstance(ayar, dict) else ayar
+    return {k: v for k, v in ayar.items() if k not in GORSEL_AYAR and k not in ('audio_cache_d','audio_cache_hold','audio_cache_drive','audio_cache_drive_hold')} if isinstance(ayar, dict) else ayar
+
+
+def _drive_katman(vod,dizin,cfg):
+    if vod.get('platform')!='kick':return {}
+    if 'audio_cache_drive' not in cfg:
+        try:(pathlib.Path(dizin)/'.komixi-drive-activation-v1.json').lstat()
+        except FileNotFoundError:return {}
+        except OSError:
+            from komixi_audio_cache import CacheBlocked
+            raise CacheBlocked('Drive activation marker inaccessible; hold')
+    from drive_runtime import katman_kwargs
+    return katman_kwargs(vod,dizin,cfg)
+
+
+def _drive_render(vod,dizin,cfg,clip):
+    if not any(isinstance(clip.get(k),dict) and clip[k].get('drive_audio') for k in ('konusma_ses_referansi','konusma_son_ses_referansi')):return {}
+    from drive_runtime import render_kwargs
+    return render_kwargs(vod,dizin,cfg,clip)
 
 
 def analiz_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict | None = None,
@@ -2774,7 +2842,8 @@ def analiz_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict 
         kesilmis = canli_aralik_listesi(durum_oku(dizin)['vod'].get(vod['anahtar'], {}), vod.get('t0_epoch') or 0)
         try:
             sonuc['klipler'], sonuc['konusma'] = klip_konusma.katman(
-                vod, sonuc['klipler'], dizin, vayar, ffmpeg_bul(), http_metin, engelli=kesilmis)
+                vod, sonuc['klipler'], dizin, vayar, ffmpeg_bul(), http_metin, engelli=kesilmis,
+                **_drive_katman(vod,dizin,vayar))
         except _bm.BuyukModelEngelli as e:
             vod_engelli_isaretle(dizin, vod, e)
             sonuc['klipler'] = []
@@ -2851,6 +2920,7 @@ def _kes_dongusu(vod, sonuc, vayar, cikti_dizini, ff, font, canli_engel, uretile
     varsa (ve bu süreç günlük betiğin alt süreciyse) ona yol verilir, sonra kaldığı klipten sürer."""
     nokta = klip_kilit.devir_noktasi(dizin, gunluk=lambda m: print(f"  {m}", file=sys.stderr, flush=True)).nokta
     for klip in sonuc['klipler']:
+        if vayar.get('_komixi_local_temp') is True and uretilen:break
         tekrar = klip_youtube.metin_tekrar(klip, vod, dizin)
         if tekrar:
             sonuc.setdefault('kesimde_elenen', []).append({'zirve_sn': klip['zirve_sn'],
@@ -2860,6 +2930,10 @@ def _kes_dongusu(vod, sonuc, vayar, cikti_dizini, ff, font, canli_engel, uretile
             print(f"  klip {klip['no']}: yayın sürerken zaten kesilmiş (canli-*.mp4), atlandı", file=sys.stderr, flush=True)
             continue
         mp4 = cikti_dizini / f"klip-{klip['no']:02d}.mp4"
+        if vayar.get('_komixi_local_temp') is True:
+            from komixi_local_origin import output_family_clear,LocalHold
+            try:output_family_clear(mp4)
+            except LocalHold:continue # do not rewrite or migrate old output family
         if panelde_duzenlenmis(cikti_dizini, klip['no']):
             # Cio bu klibi panelde düzenledi: yeniden kesilmez, paketi yeniden yazılmaz, yine de sayılır.
             print(f"  klip {klip['no']}: panelde düzenlenmiş, dokunulmadı", file=sys.stderr, flush=True)
@@ -2898,7 +2972,7 @@ def _kes_dongusu(vod, sonuc, vayar, cikti_dizini, ff, font, canli_engel, uretile
         klip['_engelli'] = canli_engel
         nokta()
         try:
-            bilgi = klip_kes(vod, klip, mp4, ff, font, vayar)
+            bilgi = klip_kes(vod, klip, mp4, ff, font, vayar, **_drive_render(vod,dizin,vayar,klip))
         except _bm.BuyukModelEngelli as e:
             vod_engelli_isaretle(dizin, vod, e)
             print(f"  klip {klip['no']} ertelendi (engelli_bekliyor, sıfırlanma: {e.en_erken_sifirlama or '?'}): {e}",
@@ -2910,10 +2984,14 @@ def _kes_dongusu(vod, sonuc, vayar, cikti_dizini, ff, font, canli_engel, uretile
             sonuc.setdefault('kesimde_elenen', []).append({'zirve_sn':klip['zirve_sn'],'neden':str(e)})
             print(f"  klip {klip['no']} elendi: {e}",file=sys.stderr,flush=True)
             continue
-        paket.write_text(json.dumps(paket_json(vod, klip, mp4, bilgi, vayar), ensure_ascii=False, indent=2), encoding='utf-8')
+        payload=json.dumps(paket_json(vod, klip, mp4, bilgi, vayar), ensure_ascii=False, indent=2)
+        if vayar.get('_komixi_local_temp') is True:
+            with paket.open('x',encoding='utf-8') as out:out.write(payload)
+        else:paket.write_text(payload,encoding='utf-8')
         uretilen.append(mp4)
         canli_engel.append((klip['klip_baslangic_sn'], klip['klip_bitis_sn']))
         nokta(tamamlandi=True)
+    if vayar.get('_komixi_local_temp') is True:return False # preserve every historical output in this bounded activation
     # Yeni analiz daha az klip verdiyse eski numaralı artıkları sil değil, eski/ klasörüne taşı.
     for artik in sorted(cikti_dizini.glob('klip-*.*')) if cikti_dizini.exists() else []:
         m = re.match(r'klip-(\d+)(?:\.temiz)?\.(mp4|json)$|klip-(\d+)\.onceki$', artik.name)
@@ -3201,7 +3279,7 @@ def canli_komutu(ayar: dict, dizin: pathlib.Path, kanal: str | None = None, en_c
         def kesici(vod, klip, mp4, vayar):
             if not ff_font:
                 ff_font.extend((ffmpeg_bul(), font_bul()))
-            return klip_kes(vod, klip, mp4, ff_font[0], ff_font[1], vayar)
+            return klip_kes(vod, klip, mp4, ff_font[0], ff_font[1], vayar, **_drive_render(vod,dizin,vayar,klip))
     for y in ayar['yayincilar']:
         if not y['etkin'] or y['platform'] != 'kick':
             continue
@@ -3262,7 +3340,7 @@ def canli_komutu(ayar: dict, dizin: pathlib.Path, kanal: str | None = None, en_c
                     adaylar, satir['konusma'] = klip_konusma.katman(
                         {**vod, 'sure_sn': toplam}, adaylar, dizin,
                         {**vayar, 'son_dislama_sn': 0, 'azami_klip': vayar['canli_azami_klip'] - len(kesilmis)},
-                        ffmpeg_bul(), http_text, canli=True, engelli=engelli)
+                        ffmpeg_bul(), http_text, canli=True, engelli=engelli, **_drive_katman(vod,dizin,vayar))
                 except _bm.BuyukModelEngelli as e:
                     vod_engelli_isaretle(dizin, vod, e)
                     satir['durum'] = 'engelli_bekliyor'
@@ -3312,11 +3390,15 @@ def canli_komutu(ayar: dict, dizin: pathlib.Path, kanal: str | None = None, en_c
                     vod_kes = {**vod, 'sure_sn': toplam}
                     k['_engelli'] = engelli
                     bilgi = kesici(vod_kes, k, mp4, vayar)
-                    mp4.with_suffix('.json').write_text(json.dumps(paket_json(
+                    payload=json.dumps(paket_json(
                         vod_kes, k, mp4, bilgi, vayar,
                         ekstra={'canli_kesim': True, 'kesimde_video_sn': round(vod['video_sn']),
                                 'kesimde_sohbet_sn': hazir, 'hiz_kaymasi_sn': vod['kayma_sn']}),
-                        ensure_ascii=False, indent=2), encoding='utf-8')
+                        ensure_ascii=False, indent=2)
+                    packet=mp4.with_suffix('.json')
+                    if vayar.get('_komixi_local_temp') is True:
+                        with packet.open('x',encoding='utf-8') as out:out.write(payload)
+                    else:packet.write_text(payload,encoding='utf-8')
                 except CacheBlocked:
                     canli_deneme_yaz(dizin,vod,k,-1,'audio storage hold')
                     raise
@@ -3671,11 +3753,16 @@ def paketten_uret(paket_yolu: pathlib.Path, ayar: dict, dizin: pathlib.Path, yed
             'dokum_kelimeleri': [w for w in d.get('dokum_kelimeleri') or [] if bas <= w['bas'] and w['bit'] <= bit],
             **({'aciklama_elle': elle_metin} if elle_metin else {}), **onbellek,
             **({'oyun_elle': ''} if dz.get('oyunsuz') else {'oyun_elle': dz['oyun']} if dz.get('oyun') else {})}
+    managed={k:d[k] for k in ('konusma_ses_referansi','konusma_son_ses_referansi') if isinstance(d.get(k),dict) and d[k].get('drive_audio')}
+    if managed and kaydirildi:
+        from komixi_audio_cache import CacheBlocked
+        raise CacheBlocked('Drive aligned manual recut needs refreshed exact timing; hold')
+    klip.update(managed)
     if not klip['dokum_kelimeleri']:
         klip['dokum_kelimeleri'] = klip_kurgu.onbellekten_kelimeler(dizin, vod, bas, bit)
     import buyuk_model as _bm
     try:
-        bilgi = klip_kes(vod, klip, paket_yolu.with_suffix('.mp4'), ffmpeg_bul(), font_bul(), vayar)
+        bilgi = klip_kes(vod, klip, paket_yolu.with_suffix('.mp4'), ffmpeg_bul(), font_bul(), vayar, **_drive_render(vod,dizin,vayar,klip))
     except _bm.BuyukModelEngelli as e:
         raise KlipHatasi(f'büyük model engelli (sıfırlanma: {e.en_erken_sifirlama or "?"}): {e}') from e
     if klip['dokum_kelimeleri']:
@@ -3889,6 +3976,16 @@ def main(argv=None) -> int:
 
     ayar = ayar_yukle(a.ayar)
     dizin = pathlib.Path(a.dizin) if a.dizin else calisma_dizini()
+    if a.komut in ("otomatik","canli") and not getattr(a,"kuru",False):
+        import klip_sosyal as _ks
+        import komixi_local_origin as _lo
+        try:route=_lo.automatic_route(_ks.buyuk_ayar() or {},dizin,(ayar.get("ayar") or {}))
+        except (OSError,ValueError,RuntimeError):
+            print("Komixi local private source held before scan",file=sys.stderr);return 0
+        if route=="recover":return 0
+        if route=="scan":
+            ayar["ayar"]={**(ayar.get("ayar") or {}),"_komixi_local_temp":True}
+            a.en_cok=1
     genel = None
     kayit = False
     try:

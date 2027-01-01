@@ -441,11 +441,12 @@ def test_publication_jpeg_pin_matches_python_312_panel_and_reports_decoders():
 
 def test_komixi_new_runtime_and_regressions_are_fixed_release_requirements():
     from panel.sunucu import release_kontrol as release
-    modules={'tools/komixi_audio_cache.py','tools/komixi_yukleme_temizlik.py'}
+    modules={'tools/komixi_audio_cache.py','tools/komixi_yukleme_temizlik.py','tools/drive_mp4_archive.py','tools/drive_service.py','tools/drive_direct.py','tools/drive_runtime.py'}
     tests={'tests/test_komixi_audio_cache.py','tests/test_komixi_yukleme_temizlik.py',
-           'tests/test_komixi_rotation.py'}
+           'tests/test_komixi_rotation.py','tests/test_mp4_archive_gate.py','tests/test_mp4_service.py','tests/test_drive_service.py'}
     assert modules <= release.WORKFLOW_ONLY
     assert modules <= set(release.RUNTIME)
     assert tests <= set(release.REGRESSION)
     assert not (modules | tests) & set(release.ARCHIVE_PATHS)
     assert all((ROOT / path).is_file() for path in modules | tests)
+
