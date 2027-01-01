@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"5f4d33b1069e",
+"47a3dc869d7f",
 "2027-01-01"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"f333349dbc94",
+"b0719d58c334",
 "2027-01-01"
 ],
 "de/spiele/apex-legends.html": [
@@ -351,6 +351,10 @@
 "6d6109d0732b",
 "2026-12-27"
 ],
+"de/thema/bandainamco.html": [
+"d2d93a15a477",
+"2027-01-01"
+],
 "de/thema/blizzard.html": [
 "8ba79187e815",
 "2026-12-31"
@@ -434,6 +438,10 @@
 "de/thema/gamepass.html": [
 "d2180ad7d129",
 "2026-12-30"
+],
+"de/thema/gamingnews.html": [
+"5b4e4d559707",
+"2027-01-01"
 ],
 "de/thema/giveaway.html": [
 "e3a16efa4174",
@@ -596,7 +604,7 @@
 "2027-01-01"
 ],
 "de/thema/tur-haber.html": [
-"f476cc668bab",
+"0c83ed755442",
 "2027-01-01"
 ],
 "de/thema/tur-indirim.html": [
@@ -688,7 +696,7 @@
 "2027-01-01"
 ],
 "en/game-news.html": [
-"020c74de1511",
+"c52c849ea3a9",
 "2027-01-01"
 ],
 "en/game/apex-legends.html": [
@@ -972,7 +980,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"218c7eb61e2f",
+"b40406e3499a",
 "2027-01-01"
 ],
 "en/languages.html": [
@@ -1022,6 +1030,10 @@
 "en/tag/apexlegends.html": [
 "135398faa78e",
 "2026-12-27"
+],
+"en/tag/bandainamco.html": [
+"4a7a9977b48b",
+"2027-01-01"
 ],
 "en/tag/blizzard.html": [
 "1595a3436b17",
@@ -1106,6 +1118,10 @@
 "en/tag/gamepass.html": [
 "f4d8dfe84688",
 "2026-12-30"
+],
+"en/tag/gamingnews.html": [
+"e1a96f51282e",
+"2027-01-01"
 ],
 "en/tag/giveaway.html": [
 "33323cf2777e",
@@ -1268,7 +1284,7 @@
 "2027-01-01"
 ],
 "en/tag/tur-haber.html": [
-"4bda70f3ebf4",
+"1a4bad085ac9",
 "2027-01-01"
 ],
 "en/tag/tur-indirim.html": [
@@ -1424,7 +1440,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"c7a1bf62b023",
+"80b9b498ddd9",
 "2027-01-01"
 ],
 "es/juego/apex-legends.html": [
@@ -1640,7 +1656,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"a98aa14e6803",
+"be9c3ee2718e",
 "2027-01-01"
 ],
 "es/ofertas.html": [
@@ -1682,6 +1698,10 @@
 "es/tema/apexlegends.html": [
 "241b59f952e6",
 "2026-12-27"
+],
+"es/tema/bandainamco.html": [
+"7130a53274ba",
+"2027-01-01"
 ],
 "es/tema/blizzard.html": [
 "7b73a7bc5bfa",
@@ -1766,6 +1786,10 @@
 "es/tema/gamepass.html": [
 "ac278efcf011",
 "2026-12-30"
+],
+"es/tema/gamingnews.html": [
+"528bb43dea2c",
+"2027-01-01"
 ],
 "es/tema/giveaway.html": [
 "6d88e23efafd",
@@ -1928,7 +1952,7 @@
 "2027-01-01"
 ],
 "es/tema/tur-haber.html": [
-"1deb31502b2c",
+"6884fd954977",
 "2027-01-01"
 ],
 "es/tema/tur-indirim.html": [
@@ -2019,6 +2043,10 @@
 "9455c2269cde",
 "2026-12-27"
 ],
+"etiket/bandainamco.html": [
+"11630ca613db",
+"2027-01-01"
+],
 "etiket/blizzard.html": [
 "556c057c4a48",
 "2026-12-31"
@@ -2102,6 +2130,10 @@
 "etiket/gamepass.html": [
 "51955e79be78",
 "2026-12-30"
+],
+"etiket/gamingnews.html": [
+"44b303ccd52e",
+"2027-01-01"
 ],
 "etiket/giveaway.html": [
 "34202d279edc",
@@ -2264,7 +2296,7 @@
 "2027-01-01"
 ],
 "etiket/tur-haber.html": [
-"28e636eb8673",
+"ca0dc7efcb35",
 "2027-01-01"
 ],
 "etiket/tur-indirim.html": [
@@ -2336,7 +2368,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"cd22fe4b7be0",
+"6df681224c6f",
 "2027-01-01"
 ],
 "fr/calendrier-sorties.html": [
@@ -2424,7 +2456,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"6d260037f06a",
+"b6fd2a3b986b",
 "2027-01-01"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2679,6 +2711,10 @@
 "1a8a085d97a2",
 "2026-12-27"
 ],
+"fr/sujet/bandainamco.html": [
+"93d936a2f0ce",
+"2027-01-01"
+],
 "fr/sujet/blizzard.html": [
 "f0d4c476a7ab",
 "2026-12-31"
@@ -2762,6 +2798,10 @@
 "fr/sujet/gamepass.html": [
 "b1664dbd3527",
 "2026-12-30"
+],
+"fr/sujet/gamingnews.html": [
+"e46b7a22bee8",
+"2027-01-01"
 ],
 "fr/sujet/giveaway.html": [
 "41d4eff51d3d",
@@ -2924,7 +2964,7 @@
 "2027-01-01"
 ],
 "fr/sujet/tur-haber.html": [
-"a93b4e3996fc",
+"5295b1b5d4e8",
 "2027-01-01"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -3028,7 +3068,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"bd8f802e6cb3",
+"7f221af05ef8",
 "2027-01-01"
 ],
 "indirimler.html": [
@@ -3048,7 +3088,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"8e7e2c74e984",
+"6621ece47b78",
 "2027-01-01"
 ],
 "nl/games/apex-legends.html": [
@@ -3336,7 +3376,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"de117a5a66e1",
+"00962909eba6",
 "2027-01-01"
 ],
 "nl/nieuws.html": [
@@ -3366,6 +3406,10 @@
 "nl/onderwerp/apexlegends.html": [
 "a77a27cd6e5b",
 "2026-12-27"
+],
+"nl/onderwerp/bandainamco.html": [
+"881bfb05dc58",
+"2027-01-01"
 ],
 "nl/onderwerp/blizzard.html": [
 "2076c24f42cf",
@@ -3450,6 +3494,10 @@
 "nl/onderwerp/gamepass.html": [
 "196bc8150d4f",
 "2026-12-30"
+],
+"nl/onderwerp/gamingnews.html": [
+"41b460000e2d",
+"2027-01-01"
 ],
 "nl/onderwerp/giveaway.html": [
 "9ba1099b471f",
@@ -3612,7 +3660,7 @@
 "2027-01-01"
 ],
 "nl/onderwerp/tur-haber.html": [
-"a4d398713209",
+"55a5d872af5c",
 "2027-01-01"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -3700,7 +3748,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"67c0e55e2c35",
+"65286fc3ed3d",
 "2027-01-01"
 ],
 "oyun/apex-legends.html": [
@@ -4111,6 +4159,10 @@
 "e516df0708e5",
 "2026-12-27"
 ],
+"zh/huati/bandainamco.html": [
+"62703ec7e763",
+"2027-01-01"
+],
 "zh/huati/blizzard.html": [
 "beecd14a7431",
 "2026-12-31"
@@ -4194,6 +4246,10 @@
 "zh/huati/gamepass.html": [
 "1e5afe306cbe",
 "2026-12-30"
+],
+"zh/huati/gamingnews.html": [
+"88ba2759919f",
+"2027-01-01"
 ],
 "zh/huati/giveaway.html": [
 "a6e9768f2429",
@@ -4356,7 +4412,7 @@
 "2027-01-01"
 ],
 "zh/huati/tur-haber.html": [
-"df109ddea10e",
+"e5f5b61bee54",
 "2027-01-01"
 ],
 "zh/huati/tur-indirim.html": [
@@ -4424,7 +4480,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"d53f70566e84",
+"3d25522145e6",
 "2027-01-01"
 ],
 "zh/laiyuan.html": [
@@ -4448,7 +4504,7 @@
 "2027-01-01"
 ],
 "zh/youxi-xinwen.html": [
-"33635a4c90ca",
+"e71a85287bc0",
 "2027-01-01"
 ],
 "zh/youxi/apex-legends.html": [
