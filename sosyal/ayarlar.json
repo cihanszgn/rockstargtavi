@@ -171,6 +171,7 @@
   "derleme": true
  },
  "klip": {
+  "private_sender": {"mode":"windows-local","epoch":"0a01267794a6c75b9339b69707352f24","quarantine_sha":"9fd7b1b9215814727568c4ed587935c35ef50a524e815f46525449253bdee81e"},
   "gunluk_en_fazla": {
    "instagram_reel": 2,
    "youtube": 2
