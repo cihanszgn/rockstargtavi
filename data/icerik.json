@@ -1,5 +1,112 @@
 [
  {
+  "id": "icarus-week-265-planetary-backpacks-2026-12-31",
+  "oyun": "Icarus",
+  "tarih": "2026-12-31",
+  "tur": "guncelleme",
+  "platform": [
+   "Steam"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "Steam",
+    "url": "https://store.steampowered.com/news/app/1149460/view/689776572217952595"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "Icarus Week 265 güncellemesi iki yeni gezegen sırt çantası ekledi",
+    "ozet": "31 Aralık 2026'da Steam'de yayımlanan Icarus Week 265 yaması, gezegende üretilebilen Camo ve Synthetic sırt çantalarını getiriyor.",
+    "metin": "Icarus için Week 265 güncellemesi 31 Aralık 2026 tarihinde Steam üzerinden yayımlandı. Planetary Backpacks başlığıyla duyurulan ve v3.1.3.161830-rel-Ursa sürüm numarasını taşıyan bu haftalık güncelleme, gezegende doğrudan üretilebilen iki yeni sırt çantasını oyuna ekliyor. Oyuncular artık donanımlarını farklı oyun tarzlarına göre daha esnek biçimde özelleştirebiliyor ve 2027 dönemine yeni ekipman seçenekleriyle giriyor.\n\nHer iki yeni çanta da gezegendeki Electric Armor Bench üzerinden üretilebiliyor ve teknoloji ağacında T3 ile T4 sırt çantalarının kilidi açılıyor. Genel kullanım için tasarlanan Tier 4 düzeyindeki Camo Backpack, 8 ek çanta yuvası ve 15 ek ağırlık kapasitesi sunarken hayvan tehdidini %20 azaltıyor ve çömelerek hareket hızını %15 artırıyor. Tier 5 yükseltmesi olan Synthetic Backpack ise 12 ek yuva, 20 ek ağırlık kapasitesi ve toplu malzemelerde ağırlık azaltımı sağlıyor.\n\nGüncelleme duyurusunda ayrıca tatil dönemi boyunca devam eden Double Experience Event etkinliğinin hâlâ aktif olduğu hatırlatılıyor. Temel genişleme paketlerini kaçıran oyuncular için Icarus Core Edition Bundle ve ilgili genişlemeler Steam üzerinde indirimde yer alıyor. Gelecek hafta ise üsleri kişiselleştirmek isteyen oyuncular için yeni Clay Vase Set dekorasyon koleksiyonu oyuna eklenecek.",
+    "etiketler": [
+     "#Icarus",
+     "#Steam",
+     "#Week265",
+     "#PlanetaryBackpacks"
+    ]
+   },
+   "en": {
+    "baslik": "Icarus Week 265 update adds two craftable Planetary Backpacks",
+    "ozet": "Released on December 31, 2026 on Steam, Icarus Week 265 introduces the Camo and Synthetic backpacks along with a Clay Vases preview.",
+    "metin": "Icarus received its Week 265 update, titled Planetary Backpacks, on December 31, 2026 via Steam. Identified in the changelog as v3.1.3.161830-rel-Ursa, the release introduces two new planetary backpacks that Prospectors can craft directly on the planet. The update expands loadout customization options for different playstyles as the game enters 2027.\n\nBoth backpacks are crafted at the Electric Armor Bench, with the patch unlocking T3 and T4 backpacks on the tech tree so the items can be crafted. The Tier 4 Camo Backpack targets general-purpose use by offering 8 additional backpack slots, 15 extra weight capacity, a 20% reduction in animal threat, and a 15% increase in crouch movement speed. Meanwhile, the Tier 5 Synthetic Backpack provides 12 additional backpack slots, 20 extra weight capacity, and weight reduction for bulk materials.\n\nPlayers can also continue taking advantage of the Double Experience Event, which remains active throughout the holiday period. Core expansions are currently on sale on Steam through the Icarus Core Edition Bundle for anyone missing earlier content. Looking ahead, next week's update will introduce the Clay Vase Set, giving Prospectors new decorative pieces to personalize their bases.",
+    "etiketler": [
+     "#Icarus",
+     "#Steam",
+     "#Week265",
+     "#PlanetaryBackpacks"
+    ]
+   },
+   "es": {
+    "baslik": "Icarus Week 265 añade dos mochilas planetarias fabricables",
+    "ozet": "Publicada el 31 de diciembre de 2026 en Steam, la actualización Week 265 de Icarus suma las mochilas Camo y Synthetic.",
+    "metin": "Icarus lanzó su actualización Week 265, titulada Planetary Backpacks, el 31 de diciembre de 2026 a través de Steam. Registrada con la versión v3.1.3.161830-rel-Ursa, esta entrega semanal incorpora dos nuevas mochilas planetarias que se pueden fabricar directamente en el planeta. Con estos diseños, los Prospectors obtienen más alternativas para adaptar su equipamiento a distintos estilos de juego al comenzar 2027.\n\nAmbas mochilas se elaboran en el Electric Armor Bench y el parche desbloquea las mochilas T3 y T4 en el árbol tecnológico para permitir su fabricación. La Camo Backpack de nivel Tier 4 está pensada para uso general y aporta 8 ranuras adicionales, 15 de capacidad de peso extra, una reducción del 20% en la amenaza animal y un aumento del 15% en la velocidad agachado. Por su parte, la Synthetic Backpack de Tier 5 ofrece 12 ranuras adicionales, 20 de capacidad de peso extra y reducción de peso para materiales a granel.\n\nAdemás, el Double Experience Event continúa activo durante todo el periodo festivo. Quienes necesiten las expansiones principales pueden aprovechar las ofertas disponibles en Steam mediante el Icarus Core Edition Bundle. La próxima semana llegará el Clay Vase Set, una nueva colección decorativa de jarrones de arcilla para personalizar las bases.",
+    "etiketler": [
+     "#Icarus",
+     "#Steam",
+     "#Week265",
+     "#PlanetaryBackpacks"
+    ]
+   },
+   "fr": {
+    "baslik": "Icarus Week 265 ajoute deux sacs à dos planétaires en jeu",
+    "ozet": "Sortie le 31 décembre 2026 sur Steam, la mise à jour Week 265 d'Icarus introduit les sacs Camo et Synthetic fabriqués sur la planète.",
+    "metin": "Icarus a déployé sa mise à jour Week 265, baptisée Planetary Backpacks, le 31 décembre 2026 sur Steam. Référencée sous le numéro v3.1.3.161830-rel-Ursa, cette mise à jour hebdomadaire ajoute deux nouveaux sacs à dos planétaires pouvant être fabriqués directement sur la planète. Les Prospectors disposent ainsi de davantage d'options pour adapter leur équipement à différents styles de jeu en 2027.\n\nLes deux sacs se fabriquent sur l'Electric Armor Bench, tandis que le correctif débloque les sacs T3 et T4 dans l'arbre technologique. Le Camo Backpack de niveau Tier 4 vise un usage polyvalent avec 8 emplacements supplémentaires, 15 de capacité de poids en plus, une baisse de 20% de la menace animale et une hausse de 15% de la vitesse accroupie. Le Synthetic Backpack de niveau Tier 5 propose 12 emplacements supplémentaires, 20 de capacité de poids en plus et une réduction du poids des matériaux en vrac.\n\nParallèlement, le Double Experience Event reste actif pendant toute la période des fêtes. Les extensions principales bénéficient actuellement d'une promotion sur Steam, notamment via l'Icarus Core Edition Bundle. La semaine prochaine, le jeu accueillera également le Clay Vase Set, une nouvelle collection décorative destinée à personnaliser les bases des joueurs.",
+    "etiketler": [
+     "#Icarus",
+     "#Steam",
+     "#Week265",
+     "#PlanetaryBackpacks"
+    ]
+   },
+   "de": {
+    "baslik": "Icarus Week 265 bringt zwei herstellbare Planetary Backpacks",
+    "ozet": "Das am 31. Dezember 2026 auf Steam erschienene Icarus-Update Week 265 fügt den Camo Backpack und den Synthetic Backpack hinzu.",
+    "metin": "Icarus hat am 31. Dezember 2026 das Update Week 265 mit dem Titel Planetary Backpacks auf Steam veröffentlicht. Die Aktualisierung mit der Versionsnummer v3.1.3.161830-rel-Ursa führt zwei neue planetare Rucksäcke ein, die direkt auf dem Planeten hergestellt werden können. Damit erhalten Prospectors zum Start ins Jahr 2027 zusätzliche Möglichkeiten, ihre Ausrüstung an unterschiedliche Spielstile anzupassen.\n\nBeide Rucksäcke lassen sich an der Electric Armor Bench herstellen, wobei der Patch T3- und T4-Rucksäcke im Technologiebaum freischaltet. Der Camo Backpack (Tier 4) ist für den allgemeinen Einsatz gedacht und bietet 8 zusätzliche Rucksackplätze, 15 zusätzliche Gewichtskapazität, 20% weniger Tierbedrohung sowie 15% höhere Geschwindigkeit beim Ducken. Der Synthetic Backpack (Tier 5) erweitert dies auf 12 zusätzliche Plätze, 20 zusätzliche Gewichtskapazität und eine Gewichtsreduktion für Massengüter.\n\nDarüber hinaus bleibt das Double Experience Event während der gesamten Feiertagszeit weiterhin aktiv. Wer noch zentrale Erweiterungen benötigt, findet diese derzeit über das Icarus Core Edition Bundle auf Steam im Angebot. Für die kommende Woche wurde zudem das dekorative Clay Vase Set angekündigt, mit dem Spieler ihre Basen individueller gestalten können.",
+    "etiketler": [
+     "#Icarus",
+     "#Steam",
+     "#Week265",
+     "#PlanetaryBackpacks"
+    ]
+   },
+   "nl": {
+    "baslik": "Icarus Week 265 voegt twee maakbare Planetary Backpacks toe",
+    "ozet": "De op 31 december 2026 op Steam verschenen Week 265-update voor Icarus introduceert de Camo Backpack en de Synthetic Backpack.",
+    "metin": "Icarus heeft op 31 december 2026 de Week 265-update onder de naam Planetary Backpacks uitgebracht op Steam. Deze wekelijkse update met versienummer v3.1.3.161830-rel-Ursa voegt twee nieuwe planetaire rugzakken toe die spelers rechtstreeks op de planeet kunnen maken. Prospectors krijgen hierdoor aan het begin van 2027 meer vrijheid om hun uitrusting op verschillende speelstijlen af te stemmen.\n\nBeide rugzakken zijn te vervaardigen bij de Electric Armor Bench, terwijl de update T3- en T4-rugzakken vrijgeeft in de technologieboom. De Tier 4 Camo Backpack is bedoeld voor algemeen gebruik en geeft 8 extra rugzakvakken, 15 extra gewichtscapaciteit, 20% minder dreiging van dieren en 15% hogere bewegingssnelheid tijdens het hurken. De Tier 5 Synthetic Backpack biedt 12 extra vakken, 20 extra gewichtscapaciteit en gewichtsvermindering voor bulkmaterialen.\n\nDaarnaast blijft het Double Experience Event gedurende de hele feestdagenperiode actief. Spelers die kernuitbreidingen missen, kunnen deze momenteel met korting vinden op Steam via de Icarus Core Edition Bundle. Volgende week verschijnt bovendien de Clay Vase Set, een nieuwe decoratieve verzameling waarmee basissen verder gepersonaliseerd kunnen worden.",
+    "etiketler": [
+     "#Icarus",
+     "#Steam",
+     "#Week265",
+     "#PlanetaryBackpacks"
+    ]
+   },
+   "zh": {
+    "baslik": "《Icarus》第265周更新上线：新增两款行星背包",
+    "ozet": "2026年12月31日在Steam发布的《Icarus》第265周更新加入Camo与Synthetic两款可制作行星背包，并预告Clay Vase装饰套装。",
+    "metin": "《Icarus》于2026年12月31日在Steam平台推出了第265周更新“Planetary Backpacks”，更新日志版本号为v3.1.3.161830-rel-Ursa。本次每周更新为游戏带来了两款全新的行星背包，探索者可以直接在星球表面进行制作。随着2027年到来，这两款设计各具特色的背包为玩家提供了更多自定义装备搭配的选择，以便更好地适应不同的游玩风格。\n\n两款新背包均可在星球上的Electric Armor Bench制作，本次补丁也在科技树中解锁了T3和T4背包并启用了相关物品的制作功能。其中，Tier 4级别的Camo Backpack面向通用场景，提供8个额外背包栏位与15点额外负重上限，同时降低20%动物威胁并将蹲伏移动速度提升15%。而Tier 5级别的Synthetic Backpack主打更高容量与机动性，提供12个额外背包栏位、20点额外负重上限，并为大宗材料带来负重减免效果。\n\n此外，官方确认Double Experience Event双倍经验活动目前仍然有效，并将在整个假日季持续进行。尚未集齐核心扩展包的玩家目前也可以趁促销在Steam上关注Icarus Core Edition Bundle合集。面向下周更新，官方还预告了全新的Clay Vase Set装饰套装，届时探索者将获得更多装饰选项来个性化布置自己的基地。",
+    "etiketler": [
+     "#Icarus",
+     "#Steam",
+     "#Week265",
+     "#PlanetaryBackpacks"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "icarus-week-265-planetary-backpacks-2026-12-31",
+   "teyit_turu": "resmi",
+   "resmi_url": "https://store.steampowered.com/news/app/1149460/view/689776572217952595",
+   "teyit_zamani": "2027-01-01T01:10:04.372872+00:00",
+   "oyuncuya_fayda": "Icarus oyuncuları Electric Armor Bench üzerinden iki yeni gezegen sırt çantası üreterek daha fazla yuva ve ağırlık kapasitesi kazanıyor.",
+   "hype": 4,
+   "senaryo_atlanan": {
+    "fr": "Düzeltme hakkı kalmadı: senaryo eksik/nesne değil",
+    "es": "Düzeltme hakkı kalmadı: senaryo eksik/nesne değil"
+   },
+   "eklenme": "2027-01-01T04:14:31.785562+03:00"
+  }
+ },
+ {
   "id": "ace-combat-8-wings-of-theve-yeni-icerik-ve-tek-oyunculu-planlari-2026-12-31",
   "oyun": "Ace Combat 8: Wings of Theve",
   "tarih": "2026-12-31",

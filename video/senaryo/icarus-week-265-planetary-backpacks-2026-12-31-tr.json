@@ -1,0 +1,107 @@
+{
+ "id": "icarus-week-265-planetary-backpacks-2026-12-31",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Gezegende iki yeni sırt çantası üretilebiliyor. Icarus Week 265 yaması Steam'de yayımlandı.",
+   "veri": {
+    "ust_etiket": "GÜNCELLEME",
+    "baslik": "Icarus Week 265: İki Yeni Çanta",
+    "vurgu": [
+     "İki Yeni Çanta"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "ICARUS WEEK 265",
+    "alt": "Planetary Backpacks yaması"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Electric Armor Bench ile Camo Backpack ve Synthetic Backpack üretiliyor. Double Experience Event de sürüyor.",
+   "veri": {
+    "baslik": "YENİ ÖZELLİKLER",
+    "maddeler": [
+     {
+      "metin": "Camo Backpack: Tier 4, %20 az tehdit, %15 hızlı çömelme"
+     },
+     {
+      "metin": "Synthetic Backpack: Tier 5, 20 ek ağırlık kapasitesi"
+     },
+     {
+      "metin": "Gelecek hafta Clay Vase Set dekorasyonları geliyor"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "YAMA ÖZETİ",
+    "alt": "Yeni çantalar ve etkinlik"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "Camo 8, Synthetic ise 12 ek yuva veriyor. Ayrıca hayvan tehdidi %20 düşüyor.",
+   "veri": {
+    "baslik": "ÇANTA KAPASİTELERİ",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [
+     {
+      "deger": "8",
+      "etiket": "Camo yuva"
+     },
+     {
+      "deger": "12",
+      "etiket": "Synthetic yuva"
+     },
+     {
+      "deger": "%20",
+      "etiket": "Az tehdit"
+     }
+    ],
+    "not": "T3 ve T4 çantalar teknoloji ağacında açıldı"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "STEAM GÜNCELLEMESİ",
+    "alt": "v3.1.3.161830-rel-Ursa"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sen hangi çantayı seçersin?",
+   "veri": {
+    "cagri": "TÜM YAMA NOTLARI SİTEMİZDE",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Güncel oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

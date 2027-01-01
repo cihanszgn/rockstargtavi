@@ -1,0 +1,107 @@
+{
+ "id": "icarus-week-265-planetary-backpacks-2026-12-31",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Craft two new backpacks directly on the planet. The Icarus Week 265 update is now live on Steam.",
+   "veri": {
+    "ust_etiket": "UPDATE",
+    "baslik": "Icarus Week 265: Two New Backpacks",
+    "vurgu": [
+     "Two New Backpacks"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "ICARUS WEEK 265",
+    "alt": "Planetary Backpacks update"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Build the Tier 4 Camo Backpack or Tier 5 Synthetic Backpack at the Electric Armor Bench. The Double Experience Event also stays active.",
+   "veri": {
+    "baslik": "WHAT'S NEW",
+    "maddeler": [
+     {
+      "metin": "Camo Backpack: Tier 4, 20% less threat, 15% faster crouch"
+     },
+     {
+      "metin": "Synthetic Backpack: Tier 5, 20 extra weight capacity"
+     },
+     {
+      "metin": "Clay Vase Set decorative items arriving next week"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PATCH HIGHLIGHTS",
+    "alt": "New gear and holiday event"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "platform",
+   "anlatim": "The Camo Backpack adds 8 extra slots, while the Synthetic Backpack brings 12 slots and cuts bulk material weight.",
+   "veri": {
+    "baslik": "BACKPACK STATS",
+    "platformlar": [
+     "Steam"
+    ],
+    "sayilar": [
+     {
+      "deger": "8",
+      "etiket": "Camo slots"
+     },
+     {
+      "deger": "12",
+      "etiket": "Synthetic slots"
+     },
+     {
+      "deger": "20%",
+      "etiket": "Less threat"
+     }
+    ],
+    "not": "T3 and T4 backpacks unlocked on tech tree"
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "LIVE ON STEAM",
+    "alt": "v3.1.3.161830-rel-Ursa"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which backpack fits your loadout?",
+   "veri": {
+    "cagri": "FULL PATCH DETAILS ON OUR SITE",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Daily gaming news"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
