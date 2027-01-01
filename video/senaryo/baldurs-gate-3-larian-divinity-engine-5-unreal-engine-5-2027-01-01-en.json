@@ -1,0 +1,92 @@
+{
+ "id": "baldurs-gate-3-larian-divinity-engine-5-unreal-engine-5-2027-01-01",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Co-op act limits may disappear in the next Divinity. 3DJuegos reports Larian Studios favors Divinity Engine 5.0 over Unreal Engine 5.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Divinity Engine 5.0: No act limits",
+    "vurgu": [
+     "Divinity Engine 5.0",
+     "No act limits"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "LARIAN STUDIOS",
+    "alt": "Baldur's Gate 3 developer"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "The unconfirmed report, citing Edge magazine, notes that 40% of video games are still built on proprietary technology rather than third-party engines.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Larian reportedly removed Baldur's Gate 3's co-op act transition and size limits in Divinity Engine 5.0."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "3DJUEGOS REPORT",
+    "alt": "Not yet officially confirmed"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Saber Interactive, Remedy Entertainment, and IO Interactive also reportedly keep proprietary engines for Space Marine 2, Alan Wake 2, and 007 First Light.",
+   "veri": {
+    "baslik": "PROPRIETARY ENGINE STUDIOS",
+    "maddeler": [
+     {
+      "metin": "Larian: Divinity Engine 5.0 removes act limits"
+     },
+     {
+      "metin": "Saber: Swarm Engine for Space Marine 2"
+     },
+     {
+      "metin": "Remedy & IO: Northlight and real-time editing"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "CUSTOM ENGINES",
+    "alt": "Alternatives to Unreal Engine 5"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Do you prefer custom studio engines or Unreal Engine 5?",
+   "veri": {
+    "cagri": "Full story on Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Read the full report online"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

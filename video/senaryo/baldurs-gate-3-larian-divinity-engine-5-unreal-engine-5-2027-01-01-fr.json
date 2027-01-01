@@ -1,0 +1,92 @@
+{
+ "id": "baldurs-gate-3-larian-divinity-engine-5-unreal-engine-5-2027-01-01",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "La limite d'actes en coopération pourrait disparaître dans Divinity. Selon 3DJuegos, Larian Studios préfère Divinity Engine 5.0 à Unreal Engine 5.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Divinity Engine 5.0 : Sans limite d'actes",
+    "vurgu": [
+     "Divinity Engine 5.0",
+     "Sans limite"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "LARIAN STUDIOS",
+    "alt": "Studio de Baldur's Gate 3"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Ce rapport non confirmé, citant le magazine Edge, indique que 40 % des jeux vidéo utilisent encore des moteurs propriétaires.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Larian aurait supprimé la limite d'actes en coopération et de taille dans Divinity Engine 5.0."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "RAPPORT 3DJUEGOS",
+    "alt": "Aucune confirmation officielle"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Saber Interactive, Remedy Entertainment et IO Interactive défendraient aussi leurs moteurs internes pour Space Marine 2 et Alan Wake 2.",
+   "veri": {
+    "baslik": "MOTEURS PROPRIÉTAIRES",
+    "maddeler": [
+     {
+      "metin": "Larian : Divinity Engine 5.0 sans limite d'actes"
+     },
+     {
+      "metin": "Saber : Swarm Engine sur Space Marine 2"
+     },
+     {
+      "metin": "Remedy et IO : Northlight et édition temps réel"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "MOTEURS MAISON",
+    "alt": "Face à Unreal Engine 5"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Préférez-vous les moteurs maison ou Unreal Engine 5 pour vos jeux ?",
+   "veri": {
+    "cagri": "Tous les détails sur Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "L'article complet sur le site"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

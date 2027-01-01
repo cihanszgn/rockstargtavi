@@ -1,0 +1,92 @@
+{
+ "id": "baldurs-gate-3-larian-divinity-engine-5-unreal-engine-5-2027-01-01",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "El límite cooperativo de actos podría desaparecer en Divinity. Según 3DJuegos, Larian Studios prefiere Divinity Engine 5.0 frente a Unreal Engine 5.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Divinity Engine 5.0: Sin límite de actos",
+    "vurgu": [
+     "Divinity Engine 5.0",
+     "Sin límite"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "LARIAN STUDIOS",
+    "alt": "Creadores de Baldur's Gate 3"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "El informe sin confirmar, basado en la revista Edge, señala que el 40% de los videojuegos aún se desarrolla con tecnología propia.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Larian habría eliminado el límite cooperativo y de tamaño por acto en Divinity Engine 5.0."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "INFORME 3DJUEGOS",
+    "alt": "Sin confirmación oficial aún"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Saber Interactive, Remedy Entertainment e IO Interactive también defienden sus motores propios para títulos como Space Marine 2 y Alan Wake 2.",
+   "veri": {
+    "baslik": "ESTUDIOS CON MOTOR PROPIO",
+    "maddeler": [
+     {
+      "metin": "Larian: Divinity Engine 5.0 sin límite de actos"
+     },
+     {
+      "metin": "Saber: Swarm Engine en Space Marine 2"
+     },
+     {
+      "metin": "Remedy e IO: Northlight y edición en tiempo real"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "MOTORES PROPIOS",
+    "alt": "Alternativa a Unreal Engine 5"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Prefieres que los estudios usen motores propios o Unreal Engine 5?",
+   "veri": {
+    "cagri": "Todos los detalles en Control A Game",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticia completa en la web"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

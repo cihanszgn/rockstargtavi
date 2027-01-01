@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"121c1c829949",
+"16ede1c3fffb",
 "2027-01-01"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"272152941d86",
+"60ab09985b16",
 "2027-01-01"
 ],
 "de/spiele/apex-legends.html": [
@@ -130,6 +130,10 @@
 "de/spiele/arc-raiders.html": [
 "baf57533aabf",
 "2026-12-05"
+],
+"de/spiele/baldurs-gate-3.html": [
+"93d67f90d7a2",
+"2027-01-01"
 ],
 "de/spiele/battlefield-6.html": [
 "a754522f56b6",
@@ -216,8 +220,8 @@
 "2026-12-24"
 ],
 "de/spiele/index.html": [
-"f69a513f5e87",
-"2026-12-31"
+"3be61dc7e788",
+"2027-01-01"
 ],
 "de/spiele/knight-online.html": [
 "060ffcc8781a",
@@ -604,7 +608,7 @@
 "2027-01-01"
 ],
 "de/thema/tur-haber.html": [
-"0c83ed755442",
+"26cbb9a40a02",
 "2027-01-01"
 ],
 "de/thema/tur-indirim.html": [
@@ -696,7 +700,7 @@
 "2027-01-01"
 ],
 "en/game-news.html": [
-"0dd66378319e",
+"397a219e1637",
 "2027-01-01"
 ],
 "en/game/apex-legends.html": [
@@ -706,6 +710,10 @@
 "en/game/arc-raiders.html": [
 "662d96fc28ae",
 "2026-12-05"
+],
+"en/game/baldurs-gate-3.html": [
+"b63c01c907b1",
+"2027-01-01"
 ],
 "en/game/battlefield-6.html": [
 "51862778743b",
@@ -792,8 +800,8 @@
 "2026-12-24"
 ],
 "en/game/index.html": [
-"5b7a596c60ee",
-"2026-12-31"
+"5bb37d17790c",
+"2027-01-01"
 ],
 "en/game/knight-online.html": [
 "7459042a3f7d",
@@ -980,7 +988,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"2a035b5ee522",
+"841dcd78d419",
 "2027-01-01"
 ],
 "en/languages.html": [
@@ -1284,7 +1292,7 @@
 "2027-01-01"
 ],
 "en/tag/tur-haber.html": [
-"1a4bad085ac9",
+"0c29ee6ccd20",
 "2027-01-01"
 ],
 "en/tag/tur-indirim.html": [
@@ -1440,7 +1448,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"56ebca644545",
+"5726f0d9b8b1",
 "2027-01-01"
 ],
 "es/juego/apex-legends.html": [
@@ -1450,6 +1458,10 @@
 "es/juego/arc-raiders.html": [
 "126e476102d7",
 "2026-12-05"
+],
+"es/juego/baldurs-gate-3.html": [
+"793febbc6c15",
+"2027-01-01"
 ],
 "es/juego/battlefield-6.html": [
 "004a5d6d98c0",
@@ -1536,8 +1548,8 @@
 "2026-12-24"
 ],
 "es/juego/index.html": [
-"d581b2da6ca0",
-"2026-12-31"
+"775c7859ba7c",
+"2027-01-01"
 ],
 "es/juego/knight-online.html": [
 "ddcfe4f0d44b",
@@ -1656,7 +1668,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"c060308322dc",
+"4fb2764f149c",
 "2027-01-01"
 ],
 "es/ofertas.html": [
@@ -1952,7 +1964,7 @@
 "2027-01-01"
 ],
 "es/tema/tur-haber.html": [
-"6884fd954977",
+"832d181e4422",
 "2027-01-01"
 ],
 "es/tema/tur-indirim.html": [
@@ -2296,7 +2308,7 @@
 "2027-01-01"
 ],
 "etiket/tur-haber.html": [
-"fe4210e2ac0b",
+"9ad3ecf465a1",
 "2027-01-01"
 ],
 "etiket/tur-indirim.html": [
@@ -2368,7 +2380,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"a7e5603466b0",
+"2478981ef14a",
 "2027-01-01"
 ],
 "fr/calendrier-sorties.html": [
@@ -2456,7 +2468,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"db967e9cd6e6",
+"da39488ba8a9",
 "2027-01-01"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2466,6 +2478,10 @@
 "fr/jeu/arc-raiders.html": [
 "656a8d1e292a",
 "2026-12-05"
+],
+"fr/jeu/baldurs-gate-3.html": [
+"2d30839ea5cb",
+"2027-01-01"
 ],
 "fr/jeu/battlefield-6.html": [
 "4ca8e287845b",
@@ -2552,8 +2568,8 @@
 "2026-12-24"
 ],
 "fr/jeu/index.html": [
-"85bab2be7b8c",
-"2026-12-31"
+"31bfaad36399",
+"2027-01-01"
 ],
 "fr/jeu/knight-online.html": [
 "8be189bb5bf2",
@@ -2964,7 +2980,7 @@
 "2027-01-01"
 ],
 "fr/sujet/tur-haber.html": [
-"5295b1b5d4e8",
+"2e8ea188a4bf",
 "2027-01-01"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -3068,7 +3084,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"239b36a378bd",
+"78c47e53dc9d",
 "2027-01-01"
 ],
 "indirimler.html": [
@@ -3088,7 +3104,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"65d5912d62c2",
+"977cead97ae9",
 "2027-01-01"
 ],
 "nl/games/apex-legends.html": [
@@ -3098,6 +3114,10 @@
 "nl/games/arc-raiders.html": [
 "4f3c6b40b93b",
 "2026-12-05"
+],
+"nl/games/baldurs-gate-3.html": [
+"63bbea6a2fb2",
+"2027-01-01"
 ],
 "nl/games/battlefield-6.html": [
 "153a22d5ab84",
@@ -3184,8 +3204,8 @@
 "2026-12-24"
 ],
 "nl/games/index.html": [
-"89fcbfada706",
-"2026-12-31"
+"f38eaec4c4b2",
+"2027-01-01"
 ],
 "nl/games/knight-online.html": [
 "038174e91975",
@@ -3376,7 +3396,7 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"2ecfa6a75c65",
+"363b6011bdbb",
 "2027-01-01"
 ],
 "nl/nieuws.html": [
@@ -3660,7 +3680,7 @@
 "2027-01-01"
 ],
 "nl/onderwerp/tur-haber.html": [
-"55a5d872af5c",
+"e24186938c69",
 "2027-01-01"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -3748,7 +3768,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"ccd6013046e8",
+"dc88215f6ac0",
 "2027-01-01"
 ],
 "oyun/apex-legends.html": [
@@ -3758,6 +3778,10 @@
 "oyun/arc-raiders.html": [
 "455e0bc4dfd4",
 "2026-12-05"
+],
+"oyun/baldurs-gate-3.html": [
+"88388a7599e4",
+"2027-01-01"
 ],
 "oyun/battlefield-6.html": [
 "2879343afac3",
@@ -3844,8 +3868,8 @@
 "2026-12-24"
 ],
 "oyun/index.html": [
-"5af5a1b377c4",
-"2026-12-31"
+"97e5a7d3650a",
+"2027-01-01"
 ],
 "oyun/knight-online.html": [
 "41fccc577cd1",
@@ -4412,7 +4436,7 @@
 "2027-01-01"
 ],
 "zh/huati/tur-haber.html": [
-"e5f5b61bee54",
+"02521841d6f9",
 "2027-01-01"
 ],
 "zh/huati/tur-indirim.html": [
@@ -4480,7 +4504,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"7ca2c4e0f2be",
+"f05323802c6c",
 "2027-01-01"
 ],
 "zh/laiyuan.html": [
@@ -4504,7 +4528,7 @@
 "2027-01-01"
 ],
 "zh/youxi-xinwen.html": [
-"8e85a5e53bf8",
+"60b4534d4d25",
 "2027-01-01"
 ],
 "zh/youxi/apex-legends.html": [
@@ -4514,6 +4538,10 @@
 "zh/youxi/arc-raiders.html": [
 "3672b0e28f41",
 "2026-12-05"
+],
+"zh/youxi/baldurs-gate-3.html": [
+"4ca2451608a2",
+"2027-01-01"
 ],
 "zh/youxi/battlefield-6.html": [
 "dccf6738979e",
@@ -4600,8 +4628,8 @@
 "2026-12-24"
 ],
 "zh/youxi/index.html": [
-"6a49dce5fd47",
-"2026-12-31"
+"56d05afd6afb",
+"2027-01-01"
 ],
 "zh/youxi/knight-online.html": [
 "58e368b9bbf6",

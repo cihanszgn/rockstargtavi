@@ -1,0 +1,92 @@
+{
+ "id": "baldurs-gate-3-larian-divinity-engine-5-unreal-engine-5-2027-01-01",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Yeni Divinity'de eşli bölüm sınırı kalkmış olabilir. 3DJuegos, Larian'ın Divinity Engine 5.0 tercihini aktardı.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "Divinity Engine 5.0: Bölüm Sınırı Yok",
+    "vurgu": [
+     "Divinity Engine 5.0",
+     "Bölüm Sınırı"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "LARIAN STUDIOS",
+    "alt": "Baldur's Gate 3 yapımcısı"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Henüz resmî doğrulanmayan habere göre, oyunların yüzde 40'ı hâlâ özel motorlarla geliştiriliyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "3DJuegos",
+    "alinti": "Larian, Divinity Engine 5.0'da eşli bölüm geçişi ve boyut sınırını kaldırdığını belirtti."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "3DJUEGOS RAPORU",
+    "alt": "Resmî teyit henüz yok"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Saber Interactive, Remedy Entertainment ve IO Interactive de kendi motorlarını sürdürdüğünü aktarıyor.",
+   "veri": {
+    "baslik": "KENDİ MOTORUNU KORUYANLAR",
+    "maddeler": [
+     {
+      "metin": "Larian: Divinity Engine 5.0 ile sınırsız bölüm"
+     },
+     {
+      "metin": "Saber: Space Marine 2 için Swarm Engine"
+     },
+     {
+      "metin": "Remedy ve IO: Northlight ve gerçek zamanlı düzenleme"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ÖZEL MOTORLAR",
+    "alt": "Unreal Engine 5 alternatifi"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sence stüdyolar kendi motorunu mu, Unreal Engine 5'i mi seçmeli?",
+   "veri": {
+    "cagri": "Ayrıntılar Control A Game'de",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Tüm ayrıntılar sitede"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

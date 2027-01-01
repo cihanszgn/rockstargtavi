@@ -1,5 +1,113 @@
 [
  {
+  "id": "baldurs-gate-3-larian-divinity-engine-5-unreal-engine-5-2027-01-01",
+  "oyun": "Baldur's Gate 3",
+  "tarih": "2027-01-01",
+  "tur": "haber",
+  "platform": [],
+  "kaynaklar": [
+   {
+    "ad": "3DJuegos",
+    "url": "https://www.3djuegos.com/juegos/baldurs-gate-3/noticias/padres-baldur-s-gate-3-prefieren-quedarse-atras-depender-epic-games-resistencia-a-unreal-engine-5-tiene-mucho-que-decir"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "İddia: Baldur's Gate 3 yapımcısı Unreal Engine 5 yerine Divinity Engine 5.0'ı seçiyor",
+    "ozet": "3DJuegos'un aktardığına göre Larian Studios, Divinity Engine 5.0'da eşli bölüm sınırını kaldırdı ve diğer stüdyolar da kendi motorlarını savundu.",
+    "metin": "3DJuegos'un 1 Ocak 2027 tarihli haberine göre Baldur's Gate 3'ün geliştiricisi Larian Studios, Epic Games'in Unreal Engine 5 motoruna bağımlı olmak yerine kendi teknolojisine yatırım yapmayı tercih ediyor. Edge dergisindeki röportajlara dayandırılan bu bilgiler, stüdyoların doğrudan resmî duyurularıyla henüz bağımsız olarak doğrulanmadı. Haberde Larian Studios teknik direktörü Bert van Semmertier'in, Divinity Engine üzerinde kontrolü korumak için teknik açıdan biraz geride kalmayı göze aldıklarını söylediği aktarılıyor.\n\n3DJuegos'un aktardığı ayrıntılara göre yeni Divinity oyununda kullanılan Divinity Engine 5.0, Baldur's Gate 3'teki önemli bir eşli oyun kısıtlamasını ortadan kaldırdı; artık tüm oyuncuların aynı anda birinci bölümden ikinci bölüme geçmesi gerekmiyor ve bölüm boyutu sınırı bulunmuyor. Aynı raporda oyunların yüzde 40'ının hâlâ özel motorlarla geliştirildiği belirtiliyor. Saber Interactive kreatif direktörü Tim Willits, Warhammer 40.000: Space Marine 2'nin World War Z için geliştirilen Swarm Engine'i kullandığını, SaberTech çatısındaki Husky fizik teknolojisiyle John Carpenter's Toxic Commando'yu oluşturduklarını, Turok: Origins gibi projelerde ise Unreal kullandıklarını belirtiyor. Remedy Entertainment on yıldır Northlight Engine ile Alan Wake 2 ve Control Resonant geliştirirken, Hitman ve 007 First Light yapımcısı IO Interactive'den Daniel Ben-Noon, Kane & Lynch 2'nin geliştirilmesi sırasında 12 dakikaya varabilen açılış beklemesi yerine artık tüm platformlarda gerçek zamanlı çalışan katmanlı düzenleme kullandıklarını aktarıyor.\n\nBu açıklamalar doğrulanırsa oyuncular, Larian Studios'un bir sonraki Divinity yapımında daha özgür eşli oyun geçişleri ve bölüm boyutlarında daha esnek harita tasarımları görebilir. Ayrıca Saber Interactive, Remedy Entertainment ve IO Interactive'in kendi motorlarını sürdürmesi, farklı görsel kimliklere ve oyun tasarımına özel teknik çözümlere sahip yapımların devam edebileceğine işaret ediyor.",
+    "etiketler": [
+     "#BaldursGate3",
+     "#LarianStudios",
+     "#DivinityEngine",
+     "#UnrealEngine5"
+    ]
+   },
+   "en": {
+    "baslik": "Rumor: Baldur's Gate 3 Studio Picks Divinity Engine 5.0 Over Unreal Engine 5",
+    "ozet": "3DJuegos reports that Larian Studios removed a co-op act limit in Divinity Engine 5.0 as major studios defend proprietary engines over Unreal Engine 5.",
+    "metin": "According to a January 1, 2027 report by 3DJuegos, Baldur's Gate 3 developer Larian Studios prefers to invest in its own technology rather than rely on Epic Games' Unreal Engine 5. These details are based on interviews cited from Edge magazine and have not yet been officially confirmed through direct studio announcements. 3DJuegos reports that Larian Studios technical director Bert van Semmertier said the studio is willing to stay a little behind technologically to maintain full ownership of Divinity Engine.\n\nThe report states that Divinity Engine 5.0, powering Larian Studios' next Divinity project, has reportedly eliminated the Baldur's Gate 3 co-op restriction that required all players to move from act 1 to act 2 together, along with limits on act size. 3DJuegos notes that 40% of video games are still built on proprietary technology. Saber Interactive creative director Tim Willits explained that Warhammer 40.000: Space Marine 2 uses Swarm Engine, created for World War Z and part of the SaberTech toolset, while John Carpenter's Toxic Commando combines it with Husky vehicle physics and Turok: Origins uses Unreal. Remedy Entertainment has spent a decade refining Northlight Engine for Alan Wake 2 and Control Resonant, while IO Interactive product lead Daniel Ben-Noon described the real-time engine used by the studio behind Hitman and 007 First Light, in contrast to waits of up to 12 minutes during Kane & Lynch 2's development.\n\nIf these reported technical upgrades carry into the final game, players could experience more flexible co-op progression and larger act designs in Larian Studios' next Divinity title. Continued investment in proprietary engines by Saber Interactive, Remedy Entertainment, and IO Interactive also suggests players may keep seeing varied visual styles tailored to specific gameplay systems.",
+    "etiketler": [
+     "#BaldursGate3",
+     "#LarianStudios",
+     "#DivinityEngine",
+     "#UnrealEngine5"
+    ]
+   },
+   "fr": {
+    "baslik": "Rumeur : Le studio de Baldur's Gate 3 préfère Divinity Engine 5.0 à Unreal Engine 5",
+    "ozet": "Selon 3DJuegos, Larian Studios aurait supprimé la limite d'actes en coopération sur Divinity Engine 5.0 face à Unreal Engine 5.",
+    "metin": "Selon un article publié par 3DJuegos le 1er janvier 2027, Larian Studios, à l'origine de Baldur's Gate 3, préférerait continuer d'investir dans sa propre technologie plutôt que dépendre d'Unreal Engine 5 d'Epic Games. Ces propos, relayés à partir du magazine Edge, ne sont pas encore officiellement confirmés par des communiqués directs des studios. D'après 3DJuegos, le directeur technique Bert van Semmertier affirmerait que l'équipe accepte un léger retard technique pour garder la maîtrise de Divinity Engine.\n\nL'article indique que Divinity Engine 5.0, prévu pour le prochain Divinity, aurait levé la contrainte coopérative de Baldur's Gate 3 obligeant tous les joueurs à passer ensemble de l'acte 1 à l'acte 2, ainsi que toute limite de taille d'acte. 3DJuegos précise que 40 % des jeux reposent encore sur des moteurs propriétaires. Tim Willits, directeur créatif de Saber Interactive, cite Swarm Engine de Warhammer 40.000: Space Marine 2 et Husky dans SaberTech pour John Carpenter's Toxic Commando, tout en utilisant Unreal pour Turok: Origins. Remedy Entertainment perfectionne Northlight Engine depuis dix ans pour Alan Wake 2 et Control Resonant, tandis que Daniel Ben-Noon, d'IO Interactive, évoque un éditeur en temps réel là où l'attente pouvait atteindre 12 minutes pendant le développement de Kane & Lynch 2.\n\nSi ces évolutions se confirment, les joueurs pourraient profiter d'une coopération moins restrictive et d'actes plus vastes dans le prochain Divinity. Le maintien de moteurs internes chez Saber Interactive, Remedy Entertainment et IO Interactive laisse aussi entrevoir des expériences mieux ajustées à leurs mécaniques propres.",
+    "etiketler": [
+     "#BaldursGate3",
+     "#LarianStudios",
+     "#DivinityEngine",
+     "#UnrealEngine5"
+    ]
+   },
+   "es": {
+    "baslik": "Rumor: El estudio de Baldur's Gate 3 elige Divinity Engine 5.0 frente a Unreal Engine 5",
+    "ozet": "Según 3DJuegos, Larian Studios eliminó el límite cooperativo de actos en Divinity Engine 5.0 mientras otros estudios defienden sus motores propios.",
+    "metin": "Según una información publicada por 3DJuegos el 1 de enero de 2027, Larian Studios, responsables de Baldur's Gate 3, prefieren invertir en su propia tecnología antes que depender de Unreal Engine 5 de Epic Games. Estos datos se basan en declaraciones recogidas de la revista Edge y no cuentan todavía con confirmación oficial directa por parte de los estudios. De acuerdo con 3DJuegos, el director técnico Bert van Semmertier señaló que prefieren quedarse un poco atrás técnicamente antes que perder el control de Divinity Engine.\n\nEl artículo afirma que Divinity Engine 5.0, utilizado en el próximo Divinity, habría eliminado la restricción cooperativa de Baldur's Gate 3 que obligaba a todos los jugadores a pasar juntos del acto 1 al acto 2, además de suprimir límites de tamaño por acto. 3DJuegos añade que el 40% de los videojuegos aún usa motores propios. Tim Willits, director creativo de Saber Interactive, indicó que Warhammer 40.000: Space Marine 2 emplea Swarm Engine, parte de SaberTech, y que John Carpenter's Toxic Commando lo combina con las físicas de vehículos de Husky, aunque usan Unreal en Turok: Origins. Remedy Entertainment lleva una década mejorando Northlight Engine para Alan Wake 2 y Control Resonant, mientras Daniel Ben-Noon, de IO Interactive, destacó la edición en tiempo real frente a las esperas de hasta 12 minutos durante el desarrollo de Kane & Lynch 2.\n\nSi estos avances llegan a la versión final, los jugadores podrían disfrutar de un cooperativo más libre y actos más amplios en el siguiente Divinity. Asimismo, la apuesta de Saber Interactive, Remedy Entertainment e IO Interactive por motores propios apunta a proyectos mejor adaptados a cada diseño jugable.",
+    "etiketler": [
+     "#BaldursGate3",
+     "#LarianStudios",
+     "#DivinityEngine",
+     "#UnrealEngine5"
+    ]
+   },
+   "de": {
+    "baslik": "Gerücht: Baldur's Gate 3-Studio wählt Divinity Engine 5.0 statt Unreal Engine 5",
+    "ozet": "Laut 3DJuegos hat Larian Studios in Divinity Engine 5.0 das Koop-Aktlimit entfernt, während weitere Studios eigene Engines verteidigen.",
+    "metin": "Laut einem Bericht von 3DJuegos vom 1. Januar 2027 setzt Baldur's Gate 3-Entwickler Larian Studios lieber auf eigene Technik, statt von Epic Games und Unreal Engine 5 abhängig zu sein. Die Angaben stammen aus Interviews des Magazins Edge und wurden bislang nicht offiziell durch eigene Studio-Mitteilungen bestätigt. Wie 3DJuegos berichtet, soll Technikdirektor Bert van Semmertier erklärt haben, man nehme lieber einen kleinen technischen Rückstand in Kauf, um die Kontrolle über die Divinity Engine zu behalten.\n\nDem Bericht zufolge soll Version 5.0 der Divinity Engine für das nächste Divinity eine Koop-Einschränkung aus Baldur's Gate 3 beseitigt haben, bei der alle Spieler gemeinsam von Akt 1 zu Akt 2 wechseln mussten; zudem gebe es kein Größenlimit mehr für Akte. 3DJuegos verweist darauf, dass 40 % der Videospiele weiterhin auf proprietärer Technik basieren. Saber-Interactive-Kreativdirektor Tim Willits nannte Swarm Engine aus Warhammer 40.000: Space Marine 2 und Husky innerhalb von SaberTech für John Carpenter's Toxic Commando, während Turok: Origins Unreal nutzt. Remedy Entertainment entwickelt seit zehn Jahren die Northlight Engine für Alan Wake 2 und Control Resonant, und Daniel Ben-Noon von IO Interactive beschrieb die in Echtzeit arbeitende Engine des Studios hinter Hitman und 007 First Light; während der Entwicklung von Kane & Lynch 2 dauerte der Spielstart noch bis zu 12 Minuten.\n\nSollten sich diese technischen Angaben bestätigen, könnten Spieler im kommenden Divinity freiere Koop-Übergänge und größere Akte erleben. Gleichzeitig zeigt das Festhalten von Saber Interactive, Remedy Entertainment und IO Interactive an eigenen Engines, dass maßgeschneiderte Werkzeuge weiterhin vielfältige Spielerlebnisse ermöglichen können.",
+    "etiketler": [
+     "#BaldursGate3",
+     "#LarianStudios",
+     "#DivinityEngine",
+     "#UnrealEngine5"
+    ]
+   },
+   "nl": {
+    "baslik": "Gerucht: Baldur's Gate 3-maker kiest Divinity Engine 5.0 boven Unreal Engine 5",
+    "ozet": "Volgens 3DJuegos schrapt Larian Studios de co-op-aktelimiet in Divinity Engine 5.0 terwijl meerdere studio's eigen engines verdedigen.",
+    "metin": "Volgens een bericht van 3DJuegos op 1 januari 2027 investeert Baldur's Gate 3-ontwikkelaar Larian Studios liever in eigen technologie dan afhankelijk te worden van Epic Games en Unreal Engine 5. De uitspraken zijn gebaseerd op interviews in het tijdschrift Edge en zijn nog niet officieel bevestigd via directe aankondigingen van de studio's. Volgens 3DJuegos stelde technisch directeur Bert van Semmertier dat de studio liever technisch iets achterblijft dan de controle over Divinity Engine op te geven.\n\nHet verslag meldt dat Divinity Engine 5.0, gebruikt voor de volgende Divinity-game, de co-op-beperking uit Baldur's Gate 3 zou hebben verwijderd waarbij alle spelers samen van akte 1 naar akte 2 moesten overstappen, terwijl ook de groottelimiet voor aktes zou zijn verdwenen. Volgens 3DJuegos draait 40% van de games nog op eigen technologie. Tim Willits, creatief directeur van Saber Interactive, noemde Swarm Engine uit Warhammer 40.000: Space Marine 2 en Husky binnen SaberTech voor John Carpenter's Toxic Commando, al gebruikt Turok: Origins Unreal. Remedy Entertainment verfijnt al tien jaar Northlight Engine voor Alan Wake 2 en Control Resonant, terwijl Daniel Ben-Noon van IO Interactive de realtime engine van de studio achter Hitman en 007 First Light beschreef, tegenover opstarttijden tot 12 minuten tijdens de ontwikkeling van Kane & Lynch 2.\n\nAls deze meldingen kloppen, zouden spelers in de volgende Divinity flexibelere co-op-voortgang en grotere aktes kunnen krijgen. Daarnaast wijst de inzet van Saber Interactive, Remedy Entertainment en IO Interactive erop dat eigen engines kunnen blijven zorgen voor uiteenlopende spelontwerpen.",
+    "etiketler": [
+     "#BaldursGate3",
+     "#LarianStudios",
+     "#DivinityEngine",
+     "#UnrealEngine5"
+    ]
+   },
+   "zh": {
+    "baslik": "传闻：Baldur's Gate 3团队坚持自研Divinity Engine 5.0",
+    "ozet": "据3DJuegos报道，Larian Studios在Divinity Engine 5.0中取消了合作模式章节限制，多家大厂也坚持自研引擎。",
+    "metin": "据3DJuegos于2027年1月1日报道，《Baldur's Gate 3》开发商Larian Studios更倾向于继续投入自研技术，而不愿过度依赖Epic Games旗下的Unreal Engine 5。该报道引述自Edge杂志的访谈内容，目前尚未获得相关工作室的直接官方确认。报道称，Larian Studios技术总监Bert van Semmertier表示，团队宁可在技术上略微落后，也希望牢牢掌握Divinity Engine的控制权与所有权。\n\n3DJuegos援引访谈称，用于开发下一款Divinity作品的Divinity Engine 5.0据称已彻底取消《Baldur's Gate 3》合作模式中所有玩家必须同步从第一章进入第二章的限制，也不再限制单个章节的地图规模。报道还指出，目前仍有40%的电子游戏采用专有引擎开发。Saber Interactive创意总监Tim Willits表示，《Warhammer 40.000: Space Marine 2》使用的Swarm Engine与Husky载具物理技术同属SaberTech体系，并在《John Carpenter's Toxic Commando》中结合应用，而《Turok: Origins》等作品仍采用Unreal。此外，Remedy Entertainment已打磨Northlight Engine十年用于《Alan Wake 2》和《Control Resonant》；IO Interactive产品负责人Daniel Ben-Noon则称其引擎可完全实时运行，而《Kane & Lynch 2》开发期间启动游戏最长需等待12分钟。\n\n如果上述传闻中的技术改进最终落地，玩家有望在Larian Studios的新款Divinity作品中体验更自由的合作模式章节切换与更宏大的场景设计。同时，Saber Interactive、Remedy Entertainment与IO Interactive坚持自研引擎的路线，也意味着玩家未来仍能见到更多贴合独特玩法与视觉风格的作品。",
+    "etiketler": [
+     "#BaldursGate3",
+     "#LarianStudios",
+     "#DivinityEngine",
+     "#UnrealEngine5"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "baldurs-gate-3-larian-divinity-engine-5-unreal-engine-5-2027-01-01",
+   "teyit_turu": "tek_kaynak",
+   "resmi_url": "",
+   "dogrulanmamis": true,
+   "tek_kaynak": {
+    "ad": "3DJuegos",
+    "url": "https://www.3djuegos.com/juegos/baldurs-gate-3/noticias/padres-baldur-s-gate-3-prefieren-quedarse-atras-depender-epic-games-resistencia-a-unreal-engine-5-tiene-mucho-que-decir",
+    "iddia": "3DJuegos'un Edge dergisine dayandırdığı habere göre Larian Studios, Divinity Engine 5.0'da Baldur's Gate 3'teki eşli bölüm geçişi kısıtlamasını kaldırdı ve büyük stüdyolar Unreal Engine 5 yerine kendi motorlarını geliştirmeyi sürdürüyor.",
+    "aktaran": "Edge dergisi, Bert van Semmertier (Larian Studios), Tim Willits (Saber Interactive), Daniel Ben-Noon (IO Interactive)"
+   },
+   "teyit_zamani": "2027-01-01T13:10:03.386956+00:00",
+   "oyuncuya_fayda": "Baldur's Gate 3'ün yapımcısı Larian Studios'un yeni Divinity oyununda eşli oynanışta bölüm geçişi ve harita boyutu sınırlarını kaldırıp kaldırmayacağını ve büyük stüdyoların kendi oyun motorlarıyla hangi teknik avantajları hedeflediğini gösterir.",
+   "hype": 4,
+   "eklenme": "2027-01-01T16:14:54.832970+03:00"
+  }
+ },
+ {
   "id": "icarus-week-265-planetary-backpacks-2026-12-31",
   "oyun": "Icarus",
   "tarih": "2026-12-31",
