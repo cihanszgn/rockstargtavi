@@ -19,6 +19,10 @@ on:
     - cron: "17 */2 * * *"   # İki saatte bir, UTC 17. dakika (Meta engelinden sonra temkinli tempo)
   workflow_dispatch:
     inputs:
+      komixi_identity_canary:
+        description: "Komixi private broker identity only; no upload, Pages or social changes"
+        type: boolean
+        default: false
       panel_yayin_kontrol:
         description: "Yalnız özel panel bağlantısını ve üç yayın hesabını doğrula"
         type: boolean
@@ -47,8 +51,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  komixi_identity_canary:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.komixi_identity_canary == true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Dedicated Komixi identity network
+        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c
+        with:
+          oauth-client-id: ${{ vars.KOMIXI_WIF_CLIENT_ID }}
+          audience: ${{ vars.KOMIXI_WIF_AUDIENCE }}
+          tags: tag:komixi-github
+          args: --accept-routes=false
+      - name: Signed identity only (no upload)
+        env:
+          KOMIXI_PRIVATE_SESSION_REMOTE: '1'
+          KOMIXI_PRIVATE_SESSION_CANARY_ONLY: '1'
+          KOMIXI_PRIVATE_SESSION_ORACLE_HOST: ${{ secrets.KOMIXI_PRIVATE_SESSION_ORACLE_HOST }}
+          KOMIXI_PRIVATE_SESSION_ORACLE_PEERS: ${{ secrets.KOMIXI_PRIVATE_SESSION_ORACLE_PEERS }}
+        run: python3 -B tools/private_session_identity_canary.py
+
   panel_kontrol:
-    if: github.ref == 'refs/heads/main' && inputs.panel_yayin_kontrol == true
+    if: github.ref == 'refs/heads/main' && inputs.panel_yayin_kontrol == true && inputs.komixi_identity_canary != true
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -84,7 +115,7 @@ jobs:
         run: python tools/sosyal_yayinla.py --panel-yayin-kontrol
 
   paylas:
-    if: inputs.panel_yayin_kontrol != true
+    if: inputs.panel_yayin_kontrol != true && inputs.komixi_identity_canary != true
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
