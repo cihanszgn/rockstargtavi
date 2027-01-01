@@ -42,6 +42,7 @@ WORKFLOW_ONLY = frozenset((
     'tools/klip_kamera.py',
     'tools/klip_kilit.py',
     'tools/klip_konusma.py',
+    'tools/klip_coverage.py',
     'tools/klip_kurgu.py',
     'tools/klip_oyun.py',
     'tools/klip_ses_olay.py',

@@ -43,7 +43,7 @@ def _imza(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()[:20]
 
 
-def wav_parcalari(folder, vod, imza, *, preferred_tail=()):
+def wav_parcalari(folder, vod, imza, *, preferred_tail=(), selected_paths=None):
     """Konuşma katmanının parça JSON'larından (aralik) WAV yolunu ve WAV'ın VOD saniyesini çıkarır.
     Yeni parçalarda açık ses yolu/saat sürümü önceliklidir; eski WAV adları yalnız
     eski kayıtlar için `imza([t0_epoch, sol, sag(, 'pdt2')])` ile bulunur."""
@@ -62,7 +62,12 @@ def wav_parcalari(folder, vod, imza, *, preferred_tail=()):
                 if not isinstance(window,list) or len(window)!=2 or not window[0]<=a<b<=window[1] or path.stem.split('-end-')[-1]!=imza(window) or '-end-' not in path.stem or a in preferred:raise ValueError()
                 preferred[a]=path.resolve()
             except (OSError,ValueError,TypeError,KeyError):raise CacheBlocked('corrected ENDLIST audio checkpoint unavailable') from None
-    for path in sorted(folder.glob('*/*.json')):
+    paths=sorted(folder.glob('*/*.json')) if selected_paths is None else [pathlib.Path(x) for x in selected_paths]
+    if selected_paths is not None:
+        from komixi_audio_cache import CacheBlocked
+        if not paths or len(set(paths))!=len(paths) or any(p.parent.parent.resolve()!=folder.resolve() or p.is_symlink() or not p.is_file() for p in paths):
+            raise CacheBlocked('invalid selected audio checkpoints')
+    for path in paths:
         if path.parent.name in ('yargi', 'ses', 'ses_olay') or path.name.endswith('.worker.json'):
             continue
         try:
@@ -128,12 +133,15 @@ def saniye_db(x, sr=16000):
     return (20 * np.log10(rms + 1e-9)).astype(np.float32)
 
 
-def zaman_cizelgesi(folder, vod, imza, ayar=None, etiketleyici=None, *, drive_resolver=None, preferred_tail=()):
+def zaman_cizelgesi(folder, vod, imza, ayar=None, etiketleyici=None, *, drive_resolver=None, preferred_tail=(), selected_paths=None):
     """VOD saniyesine hizalı ses_db / gulme / heyecan dizileri; None = ses yok.
     Sonuç folder/ses_olay/<imza>.json olarak önbelleğe alınır."""
     import numpy as np
     cfg = {**AYAR, **(ayar or {})}
-    parts = wav_parcalari(folder, vod, imza, preferred_tail=preferred_tail)
+    parts = wav_parcalari(folder, vod, imza, preferred_tail=preferred_tail, **({'selected_paths':selected_paths} if selected_paths is not None else {}))
+    if selected_paths is not None and (len(parts)!=len(selected_paths) or any(not p.get('drive_audio') for p in parts)):
+        from komixi_audio_cache import CacheBlocked
+        raise CacheBlocked('selected audio receipts unavailable')
     n = int(math.ceil(vod['sure_sn']))
     if not parts:
         return None

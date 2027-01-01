@@ -12,7 +12,7 @@ from drive_alignment import AlignmentResolver
 from drive_mailbox import Mailbox
 from drive_mount_mapping import MountGuard
 from drive_direct import DirectBroker,DirectLeaseStore
-from drive_lease_store import signed,signature_only
+from drive_lease_store import signed,signature_only,digest,MAX_CHUNK
 from komixi_audio_cache import PRODUCTION_WORK,production_policy,CacheBlocked
 
 CONFIG='.komixi-drive-activation-v1.json'
@@ -93,7 +93,25 @@ class TemporaryBroker:
         require(int(self.clock())+120<self.activation['valid_until'],'temporary grant expired or near expiry')
         proof=signed(env,self.key,now=int(self.clock()),kind=kinds[mode])
         return ans
-    def capacity(self,p):return self.rpc('capacity',p)
+    def capacity(self,p):
+        # Only a new audio decode asks this path. Existing stored refs, pending
+        # upload reconciliation, reopen and receipt do not need a new admission.
+        if self.activation.get('archive_allowed') is True:
+            from drive_mp4_archive import capacity_descriptor
+            req=capacity_descriptor(p['owner'],p['parent'])
+            env=self.rpc('archive_capacity',req)
+            now=int(self.clock())
+            proof=signed(env,self.key,now=now,kind='mp4_archive_capacity')
+            headroom=3*MAX_CHUNK
+            expected={'request_sha256':digest(req),'owner':p['owner'],'parent':p['parent'],'required_bytes':headroom,**self.activation}
+            require(all(proof.get(k)==v for k,v in expected.items()),'exact prospective audio/archive headroom')
+            require(type(proof.get('aggregate_used')) is int and 0<=proof['aggregate_used'] and proof['aggregate_used']+MAX_CHUNK+headroom<=1024**3 and type(proof.get('quota_free')) is int and type(proof.get('reserve')) is int and proof['reserve']==10*1024**3 and proof['quota_free']>=proof['reserve']+MAX_CHUNK+headroom and type(proof.get('unresolved')) is int and proof['unresolved']==0,'preserve final archive headroom before new audio')
+            result=self.rpc('capacity',p)
+            # Other authorized writes remain serialized by the existing
+            # exclusive producer/panel lease; expiry never creates admission.
+            require(int(self.clock())<proof['expires'],'audio/archive headroom expired')
+            return result
+        return self.rpc('capacity',p)
     def admission(self,p):return self.rpc('admission',p)
     def receipt(self,p):return self.rpc('receipt',p)
     def fresh(self,p):return self.rpc('reopen',p)
@@ -175,6 +193,8 @@ def render_kwargs(vod,dizin,cfg,clip):
     bundle=production_bundle(vod,dizin,cfg or {})
     if bundle is None or bundle.resolver is None:raise CacheBlocked('Drive audio activation unavailable; hold before render')
     return {'drive_resolver':bundle.resolver}
+
+
 
 
 

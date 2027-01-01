@@ -189,10 +189,11 @@ def sirala_doner(adlar: list[str], yol: pathlib.Path | None = None) -> list[str]
     return adlar[i:] + adlar[:i]
 
 
-def en_yeni_once(adlar: list[str], log: Gunluk, *, cesitli=False, azami=3) -> list[str]:
+def en_yeni_once(adlar: list[str], log: Gunluk, *, cesitli=False, azami=3, bounded_probe=False) -> list[str]:
     """Büyük modelde günlük tarama hakkı sınırlı: en yeni bekleyen yayını olan yayıncı önce. Tarama yapılamazsa ya da
     bekleyen yayını olmayanlarda dönen sıra aynen kalır."""
     komut = [sys.executable, str(KOK / "tools" / "yayin_klip.py"), "--ayar", str(AYAR), "--dizin", str(CALISMA), "tara"]
+    if bounded_probe:komut.append("--bounded-scheduler")
     try:
         p = subprocess.run(komut, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8",
                            errors="replace", timeout=TARAMA_ZAMAN_ASIMI, env={**os.environ, "PYTHONUTF8": "1"},
@@ -202,11 +203,14 @@ def en_yeni_once(adlar: list[str], log: Gunluk, *, cesitli=False, azami=3) -> li
     except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
         yeni = None
     if yeni is None:
+        if bounded_probe:
+            log.yaz("Komixi bounded scheduler proof unavailable; no scan fallback")
+            return []
         log.yaz("UYARI: en yeni yayına göre sıralanamadı; dönen sıra kullanılıyor")
         return list(adlar)[:azami] if cesitli else list(adlar)
     if cesitli:
         return cesitli_sec(adlar,rows,azami=azami)
-    return sorted(adlar, key=lambda ad: yeni.index(ad) if ad in yeni else len(yeni))
+    return sorted([ad for ad in adlar if ad in yeni] if bounded_probe else adlar, key=lambda ad: yeni.index(ad) if ad in yeni else len(yeni))
 
 
 def cesitli_sec(adlar, rows, *, azami=3, yol=None):
@@ -354,11 +358,14 @@ def sure_asimi_isaretle(basla: int) -> None:
 
 
 def yayinci_calistir(ad: str, log: Gunluk, komut: list[str] | None = None, azami_sn: float | None = None, cikti=None,
-                     *, en_cok: str = EN_COK_YAYIN, son_an: float | None = None) -> int:
+                     *, en_cok: str = EN_COK_YAYIN, son_an: float | None = None, recovery_pin=None) -> int:
     """Alt süreci satır satır loga yazar; üretilen mp4 sayısını döndürür. `cikti` (dosya) verilirse standart çıktı oraya
     gider, loga yalnız hata akışı yazılır (klip_canli). `son_an` (monotonic): devir süresi eklense de aşılmaz."""
     komut = komut or [sys.executable, str(KOK / "tools" / "yayin_klip.py"), "--ayar", str(AYAR), "--dizin", str(CALISMA),
              "otomatik", "--yayinci", ad, "--en-cok", en_cok, "--konusma"]
+    if recovery_pin is not None:
+        if ad.casefold()!='hype' or en_cok!='1':raise ValueError('exact one-source recovery only')
+        komut=[*komut,'--bounded-cache-recovery',recovery_pin['vod'].removeprefix('kick:'),'--analysis-sha',recovery_pin['analysis_sha256']]
     env = {**os.environ, "PYTHONUTF8": "1", "PYTHONUNBUFFERED": "1", "KLIP_YAYINCILAR": str(AYAR),
            "YAYIN_KLIP_DIZIN": str(CALISMA)}
     basla = int(time.time())
@@ -480,7 +487,15 @@ def main(argv=None) -> int:
     import argparse
     ap = argparse.ArgumentParser(description="Komixi klip çıkarma turu (büyük modda gizli yükleme)")
     ap.add_argument("--kuru", action="store_true", help="üretim çalıştırılmaz; sıra ve kütüphane özeti loga")
-    kuru = ap.parse_args([] if argv is None else argv).kuru
+    ap.add_argument('--bounded-cache-recovery',help=argparse.SUPPRESS)
+    ap.add_argument('--analysis-sha',help=argparse.SUPPRESS)
+    args=ap.parse_args([] if argv is None else argv);kuru=args.kuru
+    recovery_pin=None
+    if args.bounded_cache_recovery is not None or args.analysis_sha is not None:
+        import klip_coverage as coverage
+        if kuru:return 2
+        try:recovery_pin=coverage.recovery_pin(args.bounded_cache_recovery,args.analysis_sha)
+        except ValueError:return 2
     log = Gunluk(GUNLUK / f"klip-{time.strftime('%Y-%m-%d')}.log")
     toplam, hatali = 0, 0
     gizli_hata = 0  # yalnız gizli yükleme aşaması; üretici çıkış kodu yükleme alarmı sayılmaz
@@ -506,16 +521,23 @@ def main(argv=None) -> int:
         import klip_sosyal as ks
         ayar = ks.buyuk_ayar() or {}
         local_route="hosted"
+        bounded_probe=False
         if not kuru:
             import komixi_local_origin as local_origin
             import klip_yayin as ky
-            try:local_route=local_origin.automatic_route(ayar,CALISMA,(ky.ayar_oku().get("ayar") or {}))
+            try:
+                producer_cfg=ky.ayar_oku().get("ayar") or {}
+                local_route=local_origin.automatic_route(ayar,CALISMA,producer_cfg)
+                bounded_probe=local_route=="scan" and producer_cfg.get("komixi_bounded_coverage") is True
             except (local_origin.LocalHold,OSError,ValueError,RuntimeError):
                 log.yaz("Komixi local private storage/sender held before scan");return 0
+            if recovery_pin is not None and local_route!="scan":
+                log.yaz("Komixi exact recovery requires new protected scan; no fallback");return 1
             if local_route=="recover":
                 gizli_yukle(log,sonuc)
                 return 0
         buyuk = not kuru and ks._buyuk_mod(ayar)
+        if recovery_pin is not None and not buyuk:return 1
         tur_saat = tur_saati(ayar)
         if buyuk:
             try:
@@ -533,7 +555,13 @@ def main(argv=None) -> int:
             hatali += 1
             gizli_hata += 1  # liste okunamazsa hat tümden durur: yükleme alarmı da sayılır
         adlar = sirala_doner(adlar)
-        azami=cesitlilik_ayar(ayar) if buyuk else 0
+        if recovery_pin is not None:
+            exact=[ad for ad in adlar if ad.casefold()=='hype']
+            remaining=kapasite_kalan({})
+            if len(exact)!=1 or type(remaining) is not int or remaining<=0 or tarama_kota_engeli():
+                log.yaz("Komixi exact recovery source or daily capacity unavailable");return 1
+            adlar=exact
+        azami=cesitlilik_ayar(ayar) if buyuk and recovery_pin is None else 0
         attempted=[]; before=None
         if azami:
             baseline={}
@@ -545,9 +573,9 @@ def main(argv=None) -> int:
                 log.yaz("Cesitli tarama bekliyor: mevcut kota veya gizli gunluk kapasite dolu; mevcut onaylar yine islenecek")
                 adlar=[]
             elif adlar:
-                adlar=en_yeni_once(adlar,log,cesitli=True,azami=min(azami,kalan) if kalan is not None else azami)
+                adlar=en_yeni_once(adlar,log,cesitli=True,azami=min(azami,kalan) if kalan is not None else azami,**({"bounded_probe":True} if bounded_probe else {}))
         elif buyuk and len(adlar) > 1:
-            adlar = en_yeni_once(adlar, log)
+            adlar = en_yeni_once(adlar, log, **({"bounded_probe":True} if bounded_probe else {}))
         log.yaz(f"Etkin yayıncı (bu tur sırası): {', '.join(adlar) or '(yok)'}")
         tur = uuid.uuid4().hex
         yukleme_zamani = time.time()
@@ -572,7 +600,7 @@ def main(argv=None) -> int:
                 attempted.append(ad)
                 log.yaz(f"{ad}: yeni yayınlar taranıyor")
                 try:
-                    n = yayinci_calistir(ad, log, **({"en_cok": EN_COK_YAYIN_BUYUK, "son_an": basla + TUR_SON_AN} if buyuk else {}))
+                    n = yayinci_calistir(ad, log, **({"en_cok": EN_COK_YAYIN_BUYUK, "son_an": basla + TUR_SON_AN} if buyuk else {}),**({"recovery_pin":recovery_pin} if recovery_pin is not None else {}))
                 except Exception as e:  # bir yayıncı patlarsa diğerleri sürsün
                     log.yaz(f"HATA: {ad}: {type(e).__name__}: {e}")
                     hatali += 1
@@ -607,9 +635,10 @@ def main(argv=None) -> int:
         if buyuk:
             # Release GunlukSirasi before the selector takes its own clip lock.
             sira.close()
-            if gizli_yukle(log, sonuc):
-                hatali += 1
-                gizli_hata += 1
+            if recovery_pin is None or local_origin.pending_render(ks.buyuk_ayar() or {}) is not None:
+                if gizli_yukle(log, sonuc):
+                    hatali += 1
+                    gizli_hata += 1
             buyuk = ks._buyuk_mod(ks.buyuk_ayar() or {})
             nobet()
             if buyuk:

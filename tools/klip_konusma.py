@@ -436,7 +436,7 @@ def dok_calistir(ses, model, cihaz, hedef, yedek=True, kucuk='small', nokta=None
     raise RuntimeError(' / '.join(errors))
 
 
-def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir=ses_al, nokta=None, *, drive_lifecycle=None, drive_broker=None):
+def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir=ses_al, nokta=None, *, drive_lifecycle=None, drive_broker=None, bounded_plan=None):
     """Sabit zaman ızgarası: örtüşen adaylar aynı parçayı ikinci kez dökmez.
     15 sn bağlam indirilir; yalnız parça çekirdeğindeki sözcükler saklanır.
     Her başarılı parça ayrı atomik JSON: kesintiden sonra tamamlananlar atlanır.
@@ -464,12 +464,49 @@ def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir
     chunks = set()
     for a, b in araliklar:
         chunks.update(range(max(0, int(a // step)), math.ceil(min(b, vod['sure_sn']) / step)))
+    if bounded_plan is not None:
+        import klip_coverage as coverage
+        if step!=coverage.STEP or drive_lifecycle is None or not isinstance(bounded_plan,dict) or set(bounded_plan) not in ({'candidates','examined','expected_end'},{'candidates','examined','expected_end','recovery'}):
+            raise CacheBlocked('invalid bounded core request')
     nokta()
     url, bw = ucuz_hls(vod['kaynak'], http)
     playlist = http(url)
     bolumler = hls_bolumleri(url, playlist)
     effective_end=confirmed_hls_end(vod,playlist,bolumler) if drive_lifecycle is not None else vod['sure_sn']
     chunks={i for i in chunks if i*step<effective_end}
+    cached_only=False;cached_hashes={};recovery=bounded_plan.get("recovery") if bounded_plan is not None else None
+    if bounded_plan is not None:
+        if bounded_plan['expected_end'] is not None and effective_end!=bounded_plan['expected_end']:
+            raise CacheBlocked('bounded effective ENDLIST changed')
+        # Same exact core signature, HLS/PDT/tail scheme as the ordinary loop;
+        # cache presence is only a planning hint until signed reconciliation.
+        pdt=any(s['kesinti'] for s in bolumler);hls_tag=['hls3'] if bolumler else []
+        invalid=[]
+        for i in sorted(chunks-set(bounded_plan['examined'])):
+            core_a,core_b=i*step,min((i+1)*step,effective_end)
+            a,b=max(0,core_a-15),min(effective_end,core_b+15)
+            original_b=min(vod['sure_sn'],min((i+1)*step,vod['sure_sn'])+15)
+            endlist_window=[a,b] if b!=original_b else None
+            tail_suffix='-end-'+imza(endlist_window) if endlist_window is not None else ''
+            path=folder/(signature+('-hls3' if bolumler else '')+('-pdt2' if pdt else ''))/f'{i:05d}{tail_suffix}.json'
+            if not path.exists() and not path.is_symlink():continue
+            try:
+                name=imza([SURUM,vod['t0_epoch'],a,b]+hls_tag+(['pdt2'] if pdt else []))+'.wav'
+                expected=drive_lifecycle.plan(folder,name,b-a,a,b)['key']
+                got=coverage.probe_cache(path,core_a,core_b,endlist_window,expected)
+                if got is not None:cached_hashes[i]=got
+                else:invalid.append(i)
+            except (OSError,ValueError,TypeError,KeyError):invalid.append(i)
+        cached_only=bool(cached_hashes)
+        if not cached_only and invalid:raise CacheBlocked('bounded existing cache ambiguous; no new decode')
+        if recovery is not None:
+            if not isinstance(recovery,dict) or set(recovery)!={'analysis_sha256','required','effective_end'} or recovery['effective_end']!=effective_end or not cached_only or not isinstance(recovery['required'],list) or not recovery['required'] or not set(recovery['required'])<=set(cached_hashes):
+                raise CacheBlocked('strict recovery required cached cores unavailable; no new decode')
+        try:
+            selected=coverage.plan(effective_end,bounded_plan['candidates'],bounded_plan['examined'],available=set(cached_hashes) if cached_only else None,**({'required':recovery['required']} if recovery is not None else {}))
+        except (ValueError,TypeError) as e:raise CacheBlocked('strict recovery planning unavailable; no new decode') from e
+        if not selected:raise CacheBlocked('bounded coverage exhausted; no new decode')
+        chunks=set(selected)
     all_words, measurements, eksik = [], [], {}
     istenen = sum(min((i + 1) * step, effective_end) - i * step for i in chunks)
     for i in sorted(chunks):
@@ -486,9 +523,17 @@ def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir
         path = folder / (signature + ('-hls3' if bolumler else '') + ('-pdt2' if pdt else '')) / f'{i:05d}{tail_suffix}.json'
         value = None
         if path.exists():
-            value = json.loads(path.read_text(encoding='utf-8'))
+            if bounded_plan is not None:
+                if not cached_only or i not in cached_hashes or path.is_symlink() or not path.is_file():raise CacheBlocked('bounded cache changed after planning')
+                raw=path.read_bytes()
+                if hashlib.sha256(raw).hexdigest()!=cached_hashes[i]:raise CacheBlocked('bounded cache changed after planning')
+                value=json.loads(raw)
+            else:
+                value = json.loads(path.read_text(encoding='utf-8'))
             if value.get('aralik') != [core_a, core_b] or value.get('delikler') or (endlist_window is not None and value.get('endlist_window')!=endlist_window):
                 value = None  # eski canlı kuyruğu kısaydı ya da sesi eksikti; tamamlanmış parça sanılmaz
+        if bounded_plan is not None and cached_only and (value is None or not value.get('ses_drive_ref')):
+            raise CacheBlocked('bounded cached-only checkpoint unavailable; no decode')
         if value is not None:
             if value.get('ses_drive_ref'):
                 if drive_lifecycle is None:raise CacheBlocked('Drive reference resolver unavailable')
@@ -496,6 +541,7 @@ def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir
             if value.get('ses_yolu'):require_managed(value['ses_yolu'])
             measurements.append({**value['olcum'], 'onbellek': True, 'parca_yolu': str(path), **({'endlist_window':endlist_window} if endlist_window is not None else {})})
         else:
+            if recovery is not None:raise CacheBlocked('strict recovery never acquires new audio')
             nokta()
             key = [SURUM, vod['t0_epoch'], a, b] + hls_tag + (['pdt2'] if pdt else [])
             name=f'{imza(key)}.wav'
@@ -505,7 +551,9 @@ def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir
                 plan=drive_lifecycle.plan(folder,name,b-a,a,b)
                 drive_doc,drive_receipt=drive_lifecycle.acquire(plan,drive_broker,lambda target, budget:indir(ff,src,a,b,target,budget=budget),now=int(time.time()))
                 audio=pathlib.Path(drive_doc.get('legacy') or drive_doc['generated']);budget=None;dl={'sure_sn':0}
-                if 'legacy' in drive_doc:drive_doc=None
+                if 'legacy' in drive_doc:
+                    if bounded_plan is not None:raise CacheBlocked('bounded source requires signed Drive audio; no legacy fallback')
+                    drive_doc=None
             else:
                 audio,budget=audio_policy.path(folder,name,b-a) if audio_policy is not None else (folder/'ses'/name,None)
                 dl = indir(ff,src,a,b,audio,**({'budget':budget} if budget is not None else {}))
@@ -560,6 +608,22 @@ def dokum_al(vod, araliklar, dizin, ayar, ff, http, calistir=dok_calistir, indir
             [min(prev['bit'], cur['bas']-.001), max(cur['bas'], prev['bit']+.001)]
             for prev, cur in zip(bolumler, bolumler[1:])
             if cur['kesinti'] or abs(cur['bas']-prev['bit']) > .3] + [list(x) for x in sorted(eksik)]
+    if bounded_plan is not None:
+        # Preserve individual contiguous intervals; never synthesize sentence across an unknown boundary.
+        import klip_coverage as coverage
+        actual=coverage.covered_cores(measurements, sorted(chunks), effective_end, lambda p:json.loads(pathlib.Path(p).read_text(encoding='utf8')))
+        gaps=measurements[0].get('hls_kesintileri',[]) if measurements else []
+        intervals=coverage.spans(actual,effective_end,gaps)
+        if not measurements:raise CacheBlocked('no actual bounded ASR receipts')
+        rows=coverage.capture_rows(measurements,sorted(chunks),effective_end,folder,drive_lifecycle.plan,imza,SURUM,vod['t0_epoch'])
+        measurements[0]['bounded_coverage']={'cores':sorted(chunks),'intervals':intervals,'effective_end':effective_end,'receipts':rows,'visual_proxy_intervals':[],'gaps':gaps,'cached_only':cached_only}
+        coverage.strict_slice(measurements[0]['bounded_coverage'],folder)
+        sentences=[]
+        for words in coverage.safe_words(all_words,intervals):
+            group=cumleler(words)
+            if group:group[0]['bas_tam']=False
+            sentences.extend(group)
+        return sentences,measurements
     return cumleler(all_words), measurements
 
 
@@ -1539,7 +1603,8 @@ def ses_katmani(vod, dizin, cfg, report, *, drive_resolver=None):
     folder = pathlib.Path(dizin) / 'dokum' / vod['anahtar'].replace(':', '-')
     try:
         preferred=[m['parca_yolu'] for m in report.get('dokum_olcumleri',[]) if m.get('endlist_window') is not None]
-        c = klip_ses_olay.zaman_cizelgesi(folder, vod, imza, cfg, **({'drive_resolver':drive_resolver} if drive_resolver is not None else {}), **({'preferred_tail':preferred} if preferred else {}))
+        selected=[m['parca_yolu'] for m in report['dokum_olcumleri']] if report.get('bounded_coverage') else None
+        c = klip_ses_olay.zaman_cizelgesi(folder, vod, imza, cfg, **({'drive_resolver':drive_resolver} if drive_resolver is not None else {}), **({'preferred_tail':preferred} if preferred else {}), **({'selected_paths':selected} if selected is not None else {}))
     except (OSError, ValueError, RuntimeError, ImportError) as e:
         from komixi_audio_cache import CacheBlocked
         if isinstance(e,CacheBlocked):raise
@@ -1749,6 +1814,7 @@ def neon_vod_tara(
     canli: bool = False,
     cagir_metin=None,
     cagir_izle=None,
+    bounded_intervals=None,
 ):
     """Tek büyük-model VOD taraması (Neon 1M bağlam) + DA 4: sohbet/kahkaha zirvelerinin +-60 sn proxy incelemesi.
 
@@ -1759,6 +1825,14 @@ def neon_vod_tara(
     import buyuk_model as bm
     ad = cfg.get('kisa_ad') or vod.get('yayinci') or 'Yayıncı'
     satirlar = [f"[{s['bas']:.1f}-{s['bit']:.1f}] {s['metin']}" for s in sentences]
+    if bounded_intervals is not None:
+        import klip_coverage as coverage
+        # Explicit disjoint windows, one bounded scout call; never present as continuous transcript.
+        satirlar=[]
+        for a,b in bounded_intervals:
+            satirlar.append(f'<observed_interval start="{a}" end="{b}">')
+            satirlar.extend(f"[{s['bas']:.1f}-{s['bit']:.1f}] {s['metin']}" for s in sentences if coverage.contains([(a,b)],s['bas'],s['bit']))
+            satirlar.append('</observed_interval>')
     zirveler = sorted(
         [{'sn': round(float(k['zirve_sn']), 1), 'puan': round(float(k.get('puan', 0)), 1),
           'kaynak': k.get('baskin', 'sohbet')} for k in adaylar],
@@ -1774,6 +1848,8 @@ def neon_vod_tara(
         cur_len += len(s) + 1
     if cur:
         parcalar.append('\n'.join(cur))
+    if bounded_intervals is not None and len(parcalar)!=1:
+        raise ValueError('bounded scout context exceeds single-call ceiling')
 
     judged, olcum = [], []
     for idx, metin in enumerate(parcalar):
@@ -1784,6 +1860,7 @@ def neon_vod_tara(
             'Prefer sharp punchlines, comedic timing, fails, or surprising moments that make sense without stream context.\n'
             'Chat/laughter peak hints (seconds) are provided; use them as clues, not automatic wins.\n'
             'Search the full window and compare distinct payoffs before choosing. Return zero if no independent joke or visual payoff works. Copyright or settings talk, game nostalgia, shouting and chat hype alone are at most 5.\n'
+            + ('Only the labeled observed intervals were inspected. Never join intervals, infer unseen content or claim visual-only evidence from text. Return moments within one observed interval only.\n' if bounded_intervals is not None else '') +
             'Return only strong candidates (puan >= 6, up to 10) with exact source seconds [bas_sn, bit_sn], natural Turkish baslik (<=90 chars), '
             'and optional kisa_aciklama (string or null, <=45 chars, no profanity/clickbait/hashtags).\n'
             f'<zirveler>{json.dumps(zirveler, ensure_ascii=False)}</zirveler>\n'
@@ -1793,8 +1870,13 @@ def neon_vod_tara(
                else bm.neon_metin(istem, NEON_VOD_SEMA, rol='komixi_vod_tara', oncelik='komixi', yedek_izin=True))
         olcum.append({'model': res.get('model', bm.NEON_MODEL), 'sure_sn': res.get('sure_sn', 0),
                       'ok': True, 'onbellek': bool(res.get('onbellek')), 'tur': 'vod_dokum'})
+        raw=(res.get('veri') or {}).get('anlar')
+        if bounded_intervals is not None:
+            import klip_coverage as coverage
+            if not isinstance(raw,list) or any(not isinstance(x,dict) or not coverage.contains(bounded_intervals,x.get('bas_sn'),x.get('bit_sn')) or x.get('gorsel_komedi') or type(x.get('anlasilir')) is not bool or not coverage.finite(x.get('puan')) or not 0<=x['puan']<=10 or not isinstance(x.get('baslik'),str) or not isinstance(x.get('gerekce'),str) for x in raw):
+                raise ValueError('invalid bounded scout response')
         judged.extend(_neon_vod_cevaplari_cevir(
-            (res.get('veri') or {}).get('anlar'),
+            raw,
             vod['sure_sn'],
             cfg,
             'neon_vod',
@@ -1806,7 +1888,11 @@ def neon_vod_tara(
 
     # DA 4: Sohbet/kahkaha zirve pencerelerinde (+-60 sn) konuşmasız komik anlar için 360p 1 fps + ses proxy incelemesi.
     if cfg.get('konusma_zirve_proxy', True) and adaylar and (cagir_izle is not None or (vod.get('hls') or vod.get('kaynak'))):
-        en_iyi_zirveler = sorted(adaylar, key=lambda k: float(k.get('puan', 0)), reverse=True)[:int(cfg.get('konusma_zirve_proxy_adet', 2))]
+        proxy_candidates=adaylar
+        if bounded_intervals is not None:
+            import klip_coverage as coverage
+            proxy_candidates=[k for k in adaylar if coverage.contains(bounded_intervals,max(0.0,float(k['zirve_sn'])-60),min(float(vod['sure_sn']),float(k['zirve_sn'])+60))]
+        en_iyi_zirveler = sorted(proxy_candidates, key=lambda k: float(k.get('puan', 0)), reverse=True)[:int(cfg.get('konusma_zirve_proxy_adet', 2))]
         with tempfile.TemporaryDirectory(prefix='neon-zirve-') as td:
             for zi, zk in enumerate(en_iyi_zirveler):
                 analiz_noktasi(pathlib.Path(dizin) / 'dokum' / vod['anahtar'].replace(':', '-'))
@@ -1847,7 +1933,7 @@ def neon_vod_tara(
                                           oncelik='komixi', proxy=False)
                     )
                     olcum.append({'model': z_res.get('model', bm.NEON_MODEL), 'sure_sn': z_res.get('sure_sn', 0),
-                                  'ok': True, 'onbellek': bool(z_res.get('onbellek')), 'tur': 'zirve_proxy'})
+                                  'ok': True, 'onbellek': bool(z_res.get('onbellek')), 'tur': 'zirve_proxy', **({'proxy_window':[p_bas,p_bit]} if bounded_intervals is not None else {})})
                     judged.extend(_neon_vod_cevaplari_cevir(
                         (z_res.get('veri') or {}).get('anlar'),
                         vod['sure_sn'],
@@ -1902,7 +1988,7 @@ def biten_yayin_kapali(platform, cfg=None):
 
 
 def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
-           model=None, dokumcu=dokum_al, *, drive_lifecycle=None, drive_broker=None, drive_resolver=None):
+           model=None, dokumcu=dokum_al, *, drive_lifecycle=None, drive_broker=None, drive_resolver=None, bounded_examined=None, bounded_end=None, bounded_recovery=None):
     """Önce bütün ASR, sonra bütün LLM: VRAM'de aynı anda tutulmazlar."""
     import klip_kilit
     cfg = {**AYAR, **klip_ses_olay.AYAR, **ayar,
@@ -1918,6 +2004,18 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
     try:
         gpu = cfg['konusma_cihaz'] == 'cuda' or (cfg['konusma_cihaz'] == 'auto' and gpu_bellek() is not None)
         full = not canli and cfg['konusma_tam_tarama'] and (gpu or vod.get('platform') == 'youtube')
+        bounded=bounded_examined is not None
+        if bounded_recovery is not None and not bounded:
+            from komixi_audio_cache import CacheBlocked
+            raise CacheBlocked('strict recovery outside bounded route')
+        if bounded:
+            import klip_coverage as coverage
+            from komixi_audio_cache import CacheBlocked
+            if canli or vod.get('platform')!='kick' or cfg.get('_komixi_local_temp') is not True or cfg.get('konusma_parca_sn')!=coverage.STEP or not full or drive_lifecycle is None or drive_resolver is None or model is not None or dokumcu is not dokum_al:
+                raise CacheBlocked('bounded coverage outside protected eligible scan')
+            planning_end=vod['sure_sn'] if bounded_end is None else bounded_end
+            if not coverage.finite(planning_end) or not 0<planning_end<=vod['sure_sn']:raise CacheBlocked('bounded effective ENDLIST changed')
+            if coverage.exhausted(bounded_examined,planning_end):raise CacheBlocked('bounded coverage exhausted; explicit completion required')
         if not full:
             cfg = {**cfg, 'konusma_parca_sn': cfg['konusma_aday_parca_sn']}
         if canli:
@@ -1931,11 +2029,18 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
         araliklar = [(0, vod['sure_sn'])] if full else [
             (max(0, k.get('dalga_basi_sn', k['zirve_sn']) - 40),
              min(vod['sure_sn'], max(k['klip_bitis_sn'], k['zirve_sn'] + 20))) for k in adaylar]
-        sentences, report['dokum_olcumleri'] = dokumcu(vod, araliklar, dizin, cfg, ff, http, **({'drive_lifecycle':drive_lifecycle,'drive_broker':drive_broker} if drive_lifecycle is not None else {}))
+        if bounded:araliklar=[(0,planning_end)]
+        sentences, report['dokum_olcumleri'] = dokumcu(vod, araliklar, dizin, cfg, ff, http, **({'drive_lifecycle':drive_lifecycle,'drive_broker':drive_broker} if drive_lifecycle is not None else {}), **({'bounded_plan':{'candidates':adaylar,'examined':bounded_examined,'expected_end':bounded_end,**({'recovery':bounded_recovery} if bounded_recovery is not None else {})}} if bounded else {}))
+        if bounded:
+            report['bounded_coverage']=report['dokum_olcumleri'][0]['bounded_coverage']
+            if bounded_end is not None and report['bounded_coverage']['effective_end']!=bounded_end:raise CacheBlocked('bounded effective ENDLIST changed')
+            intervals=report['bounded_coverage']['intervals']
+            adaylar=[k for k in adaylar if coverage.contains(intervals,k['klip_baslangic_sn'],k['klip_bitis_sn'])]
+            report['bounded_coverage']['coverage_scope']='speech-scout plus explicitly recorded real proxy windows; not full visual coverage'
         analiz_noktasi(pathlib.Path(dizin) / 'dokum' / vod['anahtar'].replace(':', '-'))
         report['dokum'] = sentences
-        report['tam_tarama'] = full
-        if not sentences:
+        report['tam_tarama'] = full and not bounded
+        if not sentences and not bounded:
             raise RuntimeError('konuşma dökümü boş')
         # Canlı turda çizelge her turda büyür; ses katmanı yalnız biten VOD'da çalışır.
         ses = ses_katmani(vod, dizin, cfg, report, **({'drive_resolver':drive_resolver} if drive_resolver is not None else {})) if cfg.get('ses_olay') and not canli else None
@@ -1951,10 +2056,16 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
             except ImportError:
                 buyuk_mod = False
         buyuk_vod_tarandi = bool(buyuk_mod and model is None and not canli)
+        if bounded and not buyuk_vod_tarandi:raise CacheBlocked('bounded scout requires existing big model route')
         if buyuk_vod_tarandi:
-            judged, vod_rapor = neon_vod_tara(vod, sentences, adaylar, dizin, cfg, ff, ses=ses, canli=canli)
+            judged, vod_rapor = neon_vod_tara(vod, sentences, adaylar, dizin, cfg, ff, ses=ses, canli=canli, **({'bounded_intervals':intervals} if bounded else {}))
             valid_count = len(judged)
-            covered = [(0, vod['sure_sn'])]
+            covered = intervals if bounded else [(0, vod['sure_sn'])]
+            if bounded:
+                report['bounded_coverage']['valid_scout']=True
+                report['bounded_coverage']['scout_invocations']=len(vod_rapor['olcum'])
+                report['bounded_coverage']['visual_proxy_intervals']=[x['proxy_window'] for x in vod_rapor['olcum'] if x.get('proxy_window')]
+                coverage.strict_slice(report['bounded_coverage'],pathlib.Path(dizin)/'dokum'/vod['anahtar'].replace(':','-'))
             report['tarama_anlari'] = [a for _, a in judged]
             report['model_cagrilari'] = vod_rapor['olcum']
             report['buyuk_model_vod'] = True
@@ -2109,6 +2220,7 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
                       model_cagrilari=report.get('model_cagrilari') or getattr(model, 'olcum', []),
                       cagrilar=getattr(model, 'sayac', len(report.get('model_cagrilari') or [])),
                       cagri_tavani=getattr(model, 'limit', 0))
+        if bounded:merged=[item for item in merged if coverage.approved_clip(item,report['bounded_coverage'])]
         return son_secim(merged, cfg, engelli), report
     except ModelKotasi:
         raise
@@ -2124,6 +2236,7 @@ def katman(vod, adaylar, dizin, ayar, ff, http, canli=False, engelli=(),
         if not isinstance(e, (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired)):
             raise
         report['neden'] = str(e)[-1000:]
+        if bounded_examined is not None:raise CacheBlocked('bounded scout incomplete; no unjudged fallback') from e
         return son_secim(adaylar, cfg, engelli), report
     finally:
         if model is not None:

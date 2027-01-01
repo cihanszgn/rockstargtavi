@@ -2729,6 +2729,9 @@ def vod_hazirla(arguman: str, ayar: dict, http=http_json, http_text=http_metin,
                 canli_izin: bool = False) -> tuple[dict, dict]:
     vid = klip_youtube.video_id(arguman)
     if vid:
+        if _protected_scan(ayar):
+            from komixi_audio_cache import CacheBlocked
+            raise CacheBlocked('protected local producer supports Kick only')
         try:
             info = klip_youtube.bilgi(f'https://www.youtube.com/watch?v={vid}')
             vod = klip_youtube.normalle(info, ayar)
@@ -2789,7 +2792,7 @@ def _drive_render(vod,dizin,cfg,clip):
 def analiz_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict | None = None,
                   yeniden: bool = False, suzgecsiz: bool = False) -> tuple[dict, dict]:
     vod, vayar = vod_hazirla(arguman, ayar)
-    vayar = {**vayar, **(gecersiz or {})}
+    vayar = _effective_producer_settings(ayar,{**vayar, **(gecersiz or {})},vod['platform'])
     uygun, _ = oyun_suzgeci(vod, vayar)
     if not uygun and not suzgecsiz:
         raise KlipHatasi(f"yayın oyun süzgecine uymuyor (kategori: {', '.join(vod['kategoriler']) or '-'}; "
@@ -2802,7 +2805,33 @@ def analiz_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict 
         return vod, {'vod': vod, 'ayar': vayar, 'klipler': [],
                      'konusma': {'durum': klip_konusma.BUYUK_MODEL_VOD_DURUMU, 'neden': neden}}
     yol = dizin / 'analiz' / f"{vod['platform']}-{vod['vod_id']}.json"
-    if yol.exists() and not yeniden:
+    bounded=_protected_scan(ayar) and ayar.get('_komixi_bounded_coverage_authority') is _KOMIXI_SCAN_AUTHORITY and vayar.get('_komixi_bounded_coverage') is True and vayar.get('_komixi_local_temp') is True and vod['platform']=='kick'
+    examined=None;bounded_end=None;recovery=None
+    if bounded:
+        from komixi_audio_cache import CacheBlocked
+        import klip_coverage as coverage
+        if yeniden or suzgecsiz:raise CacheBlocked('manual bounded coverage unavailable')
+        pin=ayar.get('_komixi_cache_recovery') if ayar.get('_komixi_cache_recovery_authority') is _KOMIXI_SCAN_AUTHORITY else None
+        if pin is not None:
+            recovery=coverage.recovery_hints(yol,pin,vod,klip_konusma.SURUM)
+            _verify_recovery_origin(vod,dizin)
+        yol=coverage.state_path(yol)
+        state=coverage.load_state(yol,vod,gorselsiz(vayar))
+        if recovery is not None:
+            coverage.recovery_new_attempt(state)
+            bounded_end=recovery['effective_end']
+        examined=state['examined']
+        if state['history']:bounded_end=state['history'][-1]['effective_end']
+        if state['history'] or state['pending'] is not None:
+            args=_drive_katman(vod,dizin,vayar)
+            if not args.get('drive_lifecycle') or not args.get('drive_broker'):raise CacheBlocked('bounded historical Drive authority unavailable')
+            for row in state['history']:
+                coverage.reconcile_slice(row,dizin/'dokum'/vod['anahtar'].replace(':','-'),args['drive_lifecycle'],args['drive_broker'],klip_konusma.imza,klip_konusma.SURUM,vod['t0_epoch'])
+        status=coverage.election_state(state,gorselsiz(vayar))
+        if status in coverage.ELECTION_HOLDS:
+            return vod,{'vod':vod,'ayar':vayar,'klipler':[],'konusma':{'durum':status,'tam_tarama':False}}
+        coverage.reserve_model(yol,state,vod,gorselsiz(vayar))
+    if not bounded and yol.exists() and not yeniden:
         sonuc = json.loads(yol.read_text(encoding='utf-8'))
         if gorselsiz(sonuc.get('ayar')) == gorselsiz(vayar) and (not vayar.get('konusma') or
                 (sonuc.get('konusma', {}).get('durum') == 'açık' and
@@ -2843,7 +2872,7 @@ def analiz_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict 
         try:
             sonuc['klipler'], sonuc['konusma'] = klip_konusma.katman(
                 vod, sonuc['klipler'], dizin, vayar, ffmpeg_bul(), http_metin, engelli=kesilmis,
-                **_drive_katman(vod,dizin,vayar))
+                **_drive_katman(vod,dizin,vayar), **({'bounded_examined':examined,'bounded_end':bounded_end,**({'bounded_recovery':recovery} if recovery is not None else {})} if bounded else {}))
         except _bm.BuyukModelEngelli as e:
             vod_engelli_isaretle(dizin, vod, e)
             sonuc['klipler'] = []
@@ -2860,6 +2889,11 @@ def analiz_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict 
         sonuc['konusma'] = {'durum': 'konuşma katmanı kapalı'}
     sonuc['ayar'] = vayar
     sonuc['konusma_surumu'] = klip_konusma.SURUM
+    if bounded:
+        if sonuc.get('konusma',{}).get('durum')!='engelli_bekliyor':
+            coverage.stage_result(yol,state,sonuc)
+            durum_isaretle(dizin,vod['anahtar'],durum='partial_scanned',yayinci=vod['yayinci'],klip=len(sonuc['klipler']))
+        return vod,sonuc
     if sonuc.get('konusma', {}).get('durum') != 'engelli_bekliyor':
         yol.parent.mkdir(parents=True, exist_ok=True)
         yol.write_text(json.dumps(sonuc, ensure_ascii=False, indent=1), encoding='utf-8')
@@ -2914,6 +2948,18 @@ def paket_guncel(paket: pathlib.Path, klip: dict, ayar: dict) -> bool:
             and eski.get('duzen') == duzen_imzasi(ayar, klip_aciklamasi(klip, ayar)))
 
 
+def _verify_recovery_origin(vod,dizin):
+    from komixi_audio_cache import CacheBlocked
+    import komixi_local_origin as origin,klip_sosyal as ks,klip_coverage as coverage
+    social=ks.buyuk_ayar() or {}
+    d,a,adapter=origin.local_ready_preflight(social)
+    if a is not None or origin._selection_read(d,'render') is not None:raise CacheBlocked('recovery owner epoch already claimed')
+    folder=dizin/'cikti'/f"{dosya_adi(vod['yayinci'])}-{vod['tarih'].replace('-', '')}-{vod['vod_id'][:8]}"
+    prefix=ks.klip_id(folder/'klip-01.json').removesuffix('01')
+    ledger,_=adapter.read_ledger()
+    coverage.no_legacy_family_in_origin(ledger,prefix)
+
+
 def _kes_dongusu(vod, sonuc, vayar, cikti_dizini, ff, font, canli_engel, uretilen, dizin, zorla, _bm) -> bool:
     """kes_komutu'nun paket kilidi altında koşan kısmı: klipleri keser, artıkları eski/'ye taşır.
     Büyük model engelliyse True (VOD işlenmiş sayılmaz). Her yeni kesimden önce güvenli nokta: panelde bekleyen kesit
@@ -2933,7 +2979,11 @@ def _kes_dongusu(vod, sonuc, vayar, cikti_dizini, ff, font, canli_engel, uretile
         if vayar.get('_komixi_local_temp') is True:
             from komixi_local_origin import output_family_clear,LocalHold
             try:output_family_clear(mp4)
-            except LocalHold:continue # do not rewrite or migrate old output family
+            except LocalHold:
+                if vayar.get('_komixi_bounded_coverage') is True:
+                    from komixi_audio_cache import CacheBlocked
+                    raise CacheBlocked('bounded candidate output history collision; no render retry')
+                continue # do not rewrite or migrate old output family
         if panelde_duzenlenmis(cikti_dizini, klip['no']):
             # Cio bu klibi panelde düzenledi: yeniden kesilmez, paketi yeniden yazılmaz, yine de sayılır.
             print(f"  klip {klip['no']}: panelde düzenlenmiş, dokunulmadı", file=sys.stderr, flush=True)
@@ -2972,6 +3022,7 @@ def _kes_dongusu(vod, sonuc, vayar, cikti_dizini, ff, font, canli_engel, uretile
         klip['_engelli'] = canli_engel
         nokta()
         try:
+            if vayar.get('_komixi_cache_recovery_pin') is not None:_verify_recovery_origin(vod,dizin)
             bilgi = klip_kes(vod, klip, mp4, ff, font, vayar, **_drive_render(vod,dizin,vayar,klip))
         except _bm.BuyukModelEngelli as e:
             vod_engelli_isaretle(dizin, vod, e)
@@ -2995,6 +3046,10 @@ def _kes_dongusu(vod, sonuc, vayar, cikti_dizini, ff, font, canli_engel, uretile
     # Yeni analiz daha az klip verdiyse eski numaralı artıkları sil değil, eski/ klasörüne taşı.
     for artik in sorted(cikti_dizini.glob('klip-*.*')) if cikti_dizini.exists() else []:
         m = re.match(r'klip-(\d+)(?:\.temiz)?\.(mp4|json)$|klip-(\d+)\.onceki$', artik.name)
+        if m:
+            import klip_coverage as coverage
+            if coverage.preserve_family(coverage.state_path(dizin/'analiz'/f"{vod['platform']}-{vod['vod_id']}.json"),int(m.group(1) or m.group(3))):
+                continue
         if (m and int(m.group(1) or m.group(3)) > len(sonuc['klipler'])
                 and not panelde_duzenlenmis(cikti_dizini, int(m.group(1) or m.group(3)))):
             (cikti_dizini / 'eski').mkdir(exist_ok=True)
@@ -3015,6 +3070,12 @@ def kes_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict | N
         print(f"  engelli_bekliyor (en erken sıfırlanma: {sifirlama}): {sonuc['konusma'].get('neden', '')}",
               file=sys.stderr, flush=True)
         return []
+    if vayar.get('_komixi_bounded_coverage') is True and vayar.get('_komixi_local_temp') is True:
+        import klip_coverage as coverage
+        status=sonuc.get('konusma',{}).get('durum')
+        if status in coverage.ELECTION_HOLDS:
+            durum_isaretle(dizin,vod['anahtar'],durum=status,yayinci=vod['yayinci'])
+            return []
     if vayar.get('konusma') and sonuc.get('konusma', {}).get('durum') != 'açık':
         neden = sonuc.get('konusma', {}).get('neden') or 'geçerli içerik yargısı alınamadı'
         raise KlipHatasi(f'konuşma denetimi tamamlanmadı: {neden}')
@@ -3029,6 +3090,14 @@ def kes_komutu(arguman: str, dizin: pathlib.Path, ayar: dict, gecersiz: dict | N
                                     dizin, zorla, _bm)
     finally:
         paket_kilidi.birak()
+    if vayar.get('_komixi_bounded_coverage') is True and vayar.get('_komixi_local_temp') is True and vod['platform']=='kick':
+        import klip_coverage as coverage
+        path=coverage.state_path(dizin/'analiz'/f"{vod['platform']}-{vod['vod_id']}.json")
+        if not engelli_oldu:
+            state=coverage.load_state(path,vod,gorselsiz(vayar))
+            coverage.finish_result(path,state,sonuc,produced=bool(uretilen))
+            durum_isaretle(dizin,vod['anahtar'],durum='partial_scanned',yayinci=vod['yayinci'],klip=len(uretilen),cikti=str(cikti_dizini))
+        return uretilen
     if not engelli_oldu:
         hatali = not uretilen and sonuc.get('kesimde_elenen')
         durum_isaretle(dizin, vod['anahtar'], durum='kesim_hatasi' if hatali else 'islendi',
@@ -3047,15 +3116,21 @@ HATA_ARASI_SN = 12 * 3600     # hata veren yayın bu süre boyunca hata vermeyen
 
 
 def tara(ayar: dict, dizin: pathlib.Path, yayinci: str | None = None, hepsi: bool = False,
-         http=http_json, simdi: float | None = None) -> dict:
+         http=http_json, simdi: float | None = None, *, bounded_overrides=None) -> dict:
     """Etkin yayıncıların son biten yayınları; işlenmişler atlanır. Desteklenmeyen platform ayrı raporlanır."""
     durum = durum_oku(dizin)
     simdi = simdi if simdi is not None else time.time()
     bulunan, atlanan, desteksiz, hatalar, suzgece_uymayan = [], [], [], [], []
+    bounded=_protected_scan(ayar) and ayar.get('_komixi_bounded_coverage_authority') is _KOMIXI_SCAN_AUTHORITY
+    partial=[]
+    recovery=ayar.get('_komixi_cache_recovery') if bounded and ayar.get('_komixi_cache_recovery_authority') is _KOMIXI_SCAN_AUTHORITY else None
+    if bounded:
+        import klip_coverage as coverage
     for y in ayar['yayincilar']:
         if not y['etkin'] or (yayinci and yayinci.lower() not in (y['ad'].lower(), y['kanal'].lower())):
             continue
         if y['platform'] == 'youtube':
+            if bounded:desteksiz.append({'yayinci':y['ad'],'platform':'youtube','neden':'protected local producer supports Kick only'})
             continue   # yalnız YouTube yayıncısı: klip_youtube.tara aşağıda işler (desteksiz değil)
         if y['platform'] != 'kick':
             desteksiz.append({'yayinci': y['ad'], 'platform': y['platform'],
@@ -3071,6 +3146,7 @@ def tara(ayar: dict, dizin: pathlib.Path, yayinci: str | None = None, hepsi: boo
         for v in sorted(vodlar, key=lambda v: v['baslangic_epoch'], reverse=True):
             if v['canli'] or v['baslangic_epoch'] < sinir:
                 continue
+            if recovery is not None and (v['anahtar']!=recovery['vod'] or y['ad'].casefold()!='hype'):continue
             satir = {'yayinci': y['ad'], 'anahtar': v['anahtar'], 'tarih': v['tarih'], 'sure_sn': v['sure_sn'],
                      'oyun': v['oyun'], 'baslik': v['baslik'], 'vod_url': v['vod_url']}
             uygun, eslesen = oyun_suzgeci(v, y['ayar'])
@@ -3080,13 +3156,25 @@ def tara(ayar: dict, dizin: pathlib.Path, yayinci: str | None = None, hepsi: boo
             if eslesen:
                 satir['eslesen_oyun'] = eslesen
             sira += 1       # yayıncının kaçıncı en yeni uygun yayını (işlenmişler dahil)
-            if islendi_mi(durum, v['anahtar']) and not hepsi:
+            if islendi_mi(durum, v['anahtar']) and not hepsi and recovery is None:
                 atlanan.append(v['anahtar'])
             elif engelli_bekliyor_mu(durum, v['anahtar'], simdi) and not hepsi:
                 atlanan.append(v['anahtar'])
             else:
                 hata = durum.get('vod', {}).get(v['anahtar'], {}).get('hata_epoch') or 0
-                bulunan.append(((simdi - hata < HATA_ARASI_SN, sira, -v['baslangic_epoch']), satir))
+                if bounded:
+                    cfg=gorselsiz(_effective_producer_settings(ayar,{**y['ayar'],**(bounded_overrides or {})},'kick'))
+                    path=coverage.state_path(dizin/'analiz'/f"kick-{v['vod_id']}.json")
+                    status=coverage.inspect_election(path,v,cfg)
+                    if recovery is not None and status!='first':status='bounded_pending_hold'
+                    if status in coverage.ELECTION_HOLDS:
+                        partial.append({'anahtar':v['anahtar'],'yayinci':y['ad'],'durum':status,'tam_tarama':False})
+                        continue
+                    # Respect existing error cooldown; first untouched VODs get
+                    # precedence over another slice of the same creator.
+                    bulunan.append(((simdi-hata<HATA_ARASI_SN,status!='first',sira,-v['baslangic_epoch']),satir))
+                else:
+                    bulunan.append(((simdi - hata < HATA_ARASI_SN, sira, -v['baslangic_epoch']), satir))
     # Önce her yayıncının en yeni yayını: model hakkı sınırlıyken eski yayın ötekinin yenisinin payını yemesin.
     # Az önce hata veren yayın sona: tur başına tek yayın işlenirken yayıncının yerini tutmasın.
     bulunan = [satir for _, satir in sorted(bulunan, key=lambda x: x[0])]
@@ -3095,7 +3183,7 @@ def tara(ayar: dict, dizin: pathlib.Path, yayinci: str | None = None, hepsi: boo
         desteksiz += [{'yayinci': v['yayinci'], 'platform': 'kick', 'anahtar': v['anahtar'],
                        'neden': klip_konusma.BUYUK_MODEL_CANLI_DISI} for v in bulunan]
         bulunan = []
-    yt = klip_youtube.tara(ayar, dizin, yayinci, hepsi, simdi)
+    yt = {'yeni':[],'atlanan_islenmis':[],'hata':[],'youtube_atlanan':[],'youtube_kanallar':[]} if bounded else klip_youtube.tara(ayar, dizin, yayinci, hepsi, simdi)
     yt_yeni = yt['yeni']
     if yt_yeni and klip_youtube.buyuk_model_vod_kapali_mi(ayar.get('ayar')):
         # Büyük model modunda YouTube VOD analizi kapalı (heyet-1 F13): kuyruğa girip `--en-cok` yerini
@@ -3103,9 +3191,11 @@ def tara(ayar: dict, dizin: pathlib.Path, yayinci: str | None = None, hepsi: boo
         desteksiz += [{'yayinci': v['yayinci'], 'platform': 'youtube', 'anahtar': v['anahtar'],
                        'neden': klip_youtube.BUYUK_MODEL_VOD_KAPALI} for v in yt_yeni]
         yt_yeni = []
-    return {'yeni': bulunan + yt_yeni, 'atlanan_islenmis': atlanan + yt['atlanan_islenmis'],
+    report={'yeni': bulunan + yt_yeni, 'atlanan_islenmis': atlanan + yt['atlanan_islenmis'],
             'suzgece_uymayan': suzgece_uymayan, 'desteksiz': desteksiz, 'hata': hatalar + yt['hata'],
             'youtube_atlanan': yt['youtube_atlanan'], 'youtube_kanallar': yt['youtube_kanallar']}
+    if bounded:report['atlanan_kismi']=partial
+    return report
 
 
 # ---------------------------------------------------------------- canlı: yayın sürerken klip
@@ -3293,7 +3383,7 @@ def canli_komutu(ayar: dict, dizin: pathlib.Path, kanal: str | None = None, en_c
             if vod is None:
                 satir['durum'] = 'canlı değil'
                 continue
-            vayar = {**y['ayar'], **(gecersiz or {})}
+            vayar = _effective_producer_settings(ayar,{**y['ayar'], **(gecersiz or {})},y['platform'])
             if vayar['yontem'] != 'sinyal':
                 raise KlipHatasi("canlı mod yalnız 'sinyal' yöntemiyle çalışır")
             uygun, _ = oyun_suzgeci(vod, vayar)
@@ -3900,6 +3990,50 @@ def _otomatik_vod(dizin,v,hedef,ayar,gecersiz):
     return 0
 
 
+_KOMIXI_SCAN_AUTHORITY=object()  # in-memory only; never loaded from JSON or written to analysis
+
+def _protected_producer_settings(ayar,route):
+    """Only the authenticated scheduled route may set every effective creator marker."""
+    from komixi_audio_cache import CacheBlocked
+    if route in ("hosted","recover"):return ayar
+    if route!="scan":raise CacheBlocked("unknown Komixi producer route")
+    if not isinstance(ayar,dict) or not isinstance(ayar.get("ayar"),dict) or not isinstance(ayar.get("yayincilar"),list):
+        raise CacheBlocked("protected creator settings unavailable")
+    creators=[]
+    for creator in ayar["yayincilar"]:
+        if not isinstance(creator,dict) or not isinstance(creator.get("ayar"),dict):
+            raise CacheBlocked("protected creator settings unavailable")
+        # ayar_yukle made independent merged dictionaries; root-only mutations
+        # never reach either vod_hazirla or canli_komutu for registered creators.
+        creators.append({**creator,"ayar":{**creator["ayar"],"_komixi_local_temp":True}})
+    return {**ayar,"ayar":{**ayar["ayar"],"_komixi_local_temp":True},"yayincilar":creators,
+            "_komixi_producer_authority":_KOMIXI_SCAN_AUTHORITY}
+
+
+def _protected_scan(ayar):
+    return ayar.get("_komixi_producer_authority") is _KOMIXI_SCAN_AUTHORITY
+
+
+def _effective_producer_settings(ayar,cfg,platform):
+    from komixi_audio_cache import CacheBlocked
+    if _protected_scan(ayar):
+        if platform!="kick":raise CacheBlocked("protected local producer supports Kick only")
+        # Enforce root authenticated authority after all creator/channel/CLI merges.
+        effective={**cfg,"_komixi_local_temp":True}
+        if ayar.get("_komixi_bounded_coverage_authority") is _KOMIXI_SCAN_AUTHORITY:
+            effective["_komixi_bounded_coverage"]=True
+            if ayar.get('_komixi_cache_recovery_authority') is _KOMIXI_SCAN_AUTHORITY and ayar.get('_komixi_cache_recovery') is not None:
+                effective['_komixi_cache_recovery_pin']=dict(ayar['_komixi_cache_recovery'])
+            else:effective.pop('_komixi_cache_recovery_pin',None)
+        else:
+            effective.pop("_komixi_bounded_coverage",None)
+            effective.pop("_komixi_cache_recovery_pin",None)
+        return effective
+    if cfg.get("_komixi_cache_recovery_pin") is not None or cfg.get("_komixi_local_temp") is True or cfg.get("_komixi_bounded_coverage") is True or (ayar.get("ayar") or {}).get("_komixi_local_temp") is True or (ayar.get("ayar") or {}).get("_komixi_bounded_coverage") is True:
+        raise CacheBlocked("unverified protected producer marker")
+    return cfg
+
+
 def main(argv=None) -> int:
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
@@ -3912,6 +4046,7 @@ def main(argv=None) -> int:
     s = p.add_subparsers(dest='komut', required=True)
     t = s.add_parser('tara', help='son biten yayınları listele')
     t.add_argument('--yayinci')
+    t.add_argument('--bounded-scheduler', action='store_true', help=argparse.SUPPRESS)
     t.add_argument('--hepsi', action='store_true', help='işlenmişleri de göster')
     for ad, yardim in (('analiz', 'sohbeti indir, zirveleri bul'), ('kes', 'klipleri kes ve paketle')):
         k = s.add_parser(ad, help=yardim)
@@ -3958,6 +4093,8 @@ def main(argv=None) -> int:
     yu.add_argument('--kamera-kutu', dest='kamera_kutu', help='kamera kutusu x,y,w,h oransal (tespiti ezer; kalıcı)')
     o = s.add_parser('otomatik', help='tara + analiz + kes (yeni yayınların hepsi)')
     o.add_argument('--yayinci')
+    o.add_argument('--bounded-cache-recovery',help=argparse.SUPPRESS)
+    o.add_argument('--analysis-sha',help=argparse.SUPPRESS)
     _konusma_bayraklari(o)
     o.add_argument('--en-cok', dest='en_cok', type=int, default=3, help='bu çalıştırmada en çok kaç yayın')
     c = s.add_parser('canli', help='yayın SÜRERKEN: canlı yayıncılarda kapanmış kahkaha/konu anlarını kes (tek seferlik tur)')
@@ -3976,15 +4113,44 @@ def main(argv=None) -> int:
 
     ayar = ayar_yukle(a.ayar)
     dizin = pathlib.Path(a.dizin) if a.dizin else calisma_dizini()
+    recovery_pin=None
+    if getattr(a,'bounded_cache_recovery',None) is not None or getattr(a,'analysis_sha',None) is not None:
+        import klip_coverage as coverage
+        if a.komut!='otomatik' or (a.yayinci or '').casefold()!='hype' or a.en_cok!=1 or getattr(a,'konusma',False) is not True or getattr(a,'konusmasiz',False):return 2
+        try:recovery_pin=coverage.recovery_pin(a.bounded_cache_recovery,a.analysis_sha)
+        except ValueError:return 2
+    if a.komut=="tara" and getattr(a,"bounded_scheduler",False):
+        # Read-only planner probe is separate from the producer command path.
+        # It grants no lock, render, model or publication action.
+        if a.hepsi or (ayar.get("ayar") or {}).get("komixi_bounded_coverage") is not True:return 1
+        import klip_sosyal as _ks
+        import komixi_local_origin as _lo
+        try:
+            probe_route=_lo.automatic_route(_ks.buyuk_ayar() or {},dizin,(ayar.get("ayar") or {}))
+            if probe_route!="scan":return 1
+            probe_ayar=_protected_producer_settings(ayar,probe_route)
+            probe_ayar["_komixi_bounded_coverage_authority"]=_KOMIXI_SCAN_AUTHORITY
+            report=tara(probe_ayar,dizin,a.yayinci,False,bounded_overrides={'konusma':True})
+        except (OSError,ValueError,RuntimeError):
+            print("Komixi bounded scheduler proof unavailable",file=sys.stderr);return 1
+        print(json.dumps(report,ensure_ascii=False,indent=2));return 0
     if a.komut in ("otomatik","canli") and not getattr(a,"kuru",False):
         import klip_sosyal as _ks
         import komixi_local_origin as _lo
-        try:route=_lo.automatic_route(_ks.buyuk_ayar() or {},dizin,(ayar.get("ayar") or {}))
+        try:
+            route=_lo.automatic_route(_ks.buyuk_ayar() or {},dizin,(ayar.get("ayar") or {}))
+            ayar=_protected_producer_settings(ayar,route)
+            if recovery_pin is not None:
+                if route!='scan':return 1
+                ayar['_komixi_cache_recovery']=recovery_pin
+                ayar['_komixi_cache_recovery_authority']=_KOMIXI_SCAN_AUTHORITY
+                ayar['_komixi_bounded_coverage_authority']=_KOMIXI_SCAN_AUTHORITY
+            if route=="scan" and a.komut=="otomatik" and (ayar.get("ayar") or {}).get("komixi_bounded_coverage") is True:
+                ayar["_komixi_bounded_coverage_authority"]=_KOMIXI_SCAN_AUTHORITY
         except (OSError,ValueError,RuntimeError):
             print("Komixi local private source held before scan",file=sys.stderr);return 0
         if route=="recover":return 0
         if route=="scan":
-            ayar["ayar"]={**(ayar.get("ayar") or {}),"_komixi_local_temp":True}
             a.en_cok=1
     genel = None
     kayit = False
@@ -4045,7 +4211,9 @@ def main(argv=None) -> int:
                 rapor = canli_komutu(ayar, dizin, a.kanal, a.en_cok, gec, a.sohbet_butcesi_sn, a.kuru, a.suzgecsiz)
             print(json.dumps(rapor, ensure_ascii=False, indent=2))
         elif a.komut == 'otomatik':
-            rapor = tara(ayar, dizin, a.yayinci)
+            rapor = tara(ayar, dizin, a.yayinci, **({'bounded_overrides':_gecersiz(a)} if ayar.get('_komixi_bounded_coverage_authority') is _KOMIXI_SCAN_AUTHORITY else {}))
+            if recovery_pin is not None and ([v['anahtar'] for v in rapor['yeni']] != [recovery_pin['vod']]):
+                print('Komixi exact recovery VOD unavailable; no substitute',file=sys.stderr);return 1
             hatali = len(rapor['hata'])
             for k in rapor['desteksiz']:
                 print(f"desteklenmiyor: {k['yayinci']} ({k['platform']}): {k['neden']}", file=sys.stderr)

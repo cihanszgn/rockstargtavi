@@ -197,13 +197,20 @@ def duzenleme_uygula(oge: dict) -> None:
         oge["elle"].append("video")
 
 
-def tara(d: pathlib.Path | None = None, ayar: dict | None = None) -> list[dict]:
+def tara(d: pathlib.Path | None = None, ayar: dict | None = None, *, local_candidate=None) -> list[dict]:
     """Bütün klip/derleme paketlerini öğe sözlüğü olarak döndürür (varyant tekilleştirmesi `tekillestir`te)."""
     d = d or yk.calisma_dizini()
     ayar = ayar if ayar is not None else ayar_oku()
     ek_yasak = tuple((ayar.get("ayar") or {}).get("aciklama_yasak_kelimeler") or ())
     ogeler = []
-    for tur, json_yol, mp4 in paket_dosyalari(d):
+    paths = paket_dosyalari(d)
+    # Only the protected sender supplies an authenticated, exact pending ID.
+    # Reject raw ambiguous aliases before reading metadata or collapsing variants.
+    # An unrelated unbound historical variant must not hide that candidate.
+    if local_candidate is not None:
+        paths=[row for row in paths if row[0]=="klip" and ks.klip_id(row[1])==local_candidate]
+        if len(paths)!=1:raise Hata("exact protected pending candidate missing or ambiguous")
+    for tur, json_yol, mp4 in paths:
         if kd.oku(json_yol).get("gizli"):
             continue
         paket = json_oku(json_yol)
@@ -260,6 +267,8 @@ def tara(d: pathlib.Path | None = None, ayar: dict | None = None) -> list[dict]:
             for u in paket.get("uyarilar") or []:
                 oge["uyarilar"].append(f"derleme uyarısı: {ks.sade(u)}")
         ogeler.append(oge)
+    if local_candidate is not None and (len(ogeler)!=1 or ogeler[0].get("id")!=local_candidate):
+        raise Hata("exact protected pending candidate missing or ambiguous")
     return tekillestir(ogeler)
 
 
@@ -2617,6 +2626,25 @@ def komut_otomatik_gizli(args) -> int:
     return _otomatik_tur(args, sosyal_ayar_oku(), False)
 
 
+def _protected_sender_candidate(sosyal, candidate):
+    """Fresh owner/activation-render identity under the sender's existing lock."""
+    import komixi_local_origin as origin
+    d,a,adapter=origin.local_ready_preflight(sosyal)
+    pending=origin._selection_read(d,'render')
+    if not isinstance(candidate,str) or not candidate or not isinstance(pending,dict) or pending.get('candidate_id')!=candidate or (a is not None and a.candidate_id!=candidate):
+        raise origin.LocalHold("exact protected pending candidate changed")
+    # R6's high namespace deliberately may overlap old local unbound media.
+    # Recheck its entire VOD family against the fresh authoritative origin
+    # ledger immediately before the ordinary jury/selection. Never bypass an
+    # existing publication/intent, including another high ID in that family.
+    match=re.fullmatch(r"(.+-klip-)([0-9]+)",candidate)
+    if match and int(match.group(2))>=100000:
+        import klip_coverage as coverage
+        ledger,_=adapter.read_ledger()
+        coverage.no_legacy_family_in_origin(ledger,match.group(1))
+    return candidate
+
+
 def _otomatik_tur(args, sosyal, buyuk):
     """`args.sonuc` aynı turun bütün çağrılarına verilen TEK sözlüktür: çalışma ve yayıncı başına sınırlar onunla çağrılar
     arasında da tutar. `args.ara`: tur sürüyor, sonra bir çağrı daha gelecek."""
@@ -2668,8 +2696,11 @@ def _otomatik_tur(args, sosyal, buyuk):
             # Independent signed 48MiB current quota/aggregate headroom before new media work.
             prospective_capacity(d,(ayar.get("ayar") or {}))
             bm_scratch.enter_context(temporary_render())
-        ogeler = tara(d, ayar)
-        if local_candidate is not None:ogeler=[o for o in ogeler if o.get("id")==local_candidate]
+        if local_candidate is not None:
+            _protected_sender_candidate(sosyal,local_candidate)
+            ogeler = tara(d, ayar, local_candidate=local_candidate)
+        else:
+            ogeler = tara(d, ayar)
         manifest = ks.yukle(yol)
         kayit = gonderilenler_oku()
         sonuc_cikti = getattr(args, "sonuc", None) if buyuk and not args.kuru else None

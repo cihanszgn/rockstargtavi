@@ -73,7 +73,7 @@ class OriginPublisher:
         self.expected=copy.deepcopy(record)
 class GhOrigin:
     """Exact repo/paths, current main, ordinary Contents CAS. Not invoked by tests."""
-    GUARDS={'tools/sosyal_yayinla.py','tools/klip_yayin.py','tools/komixi_local_origin.py','tools/komixi_local_private_policy.py','tools/yt_private_session.py','tools/komixi_sender_attestation.py','tools/komixi_local_archive_cleanup.py','tools/drive_mp4_archive.py','tools/drive_runtime.py','tools/panel_ajan.py','tools/yayin_klip.py','tools/klip_otomatik.py','tools/klip_canli.py','tools/komixi_render_scratch.py','tools/klip_konusma.py','tools/klip_kurgu.py','tools/klip_kamera.py','tools/bm_anlik.py','tools/klip_buyuk_hat.py','tools/klip_kanit.py','tools/buyuk_model.py','.github/workflows/sosyal.yml'}
+    GUARDS={'tools/sosyal_yayinla.py','tools/klip_yayin.py','tools/komixi_local_origin.py','tools/komixi_local_private_policy.py','tools/yt_private_session.py','tools/komixi_sender_attestation.py','tools/komixi_local_archive_cleanup.py','tools/drive_mp4_archive.py','tools/drive_runtime.py','tools/panel_ajan.py','tools/yayin_klip.py','tools/klip_otomatik.py','tools/klip_canli.py','tools/komixi_render_scratch.py','tools/klip_konusma.py','tools/klip_coverage.py','tools/klip_ses_olay.py','tools/klip_kurgu.py','tools/klip_kamera.py','tools/bm_anlik.py','tools/klip_buyuk_hat.py','tools/klip_kanit.py','tools/buyuk_model.py','.github/workflows/sosyal.yml'}
     def __init__(self,pins):
         import pathlib,hashlib
         self.command=shutil.which('gh')
