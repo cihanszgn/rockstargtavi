@@ -1,0 +1,92 @@
+{
+ "id": "od-physint-hideo-kojima-2027-gelistirme-guncellemesi-2027-01-02",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Korku oyunu OD 2027'de gerçek donanımda birleştiriliyor. GamesRadar+ haberine göre Hideo Kojima kayıtların bitmek üzere olduğunu paylaştı.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "İddia: OD 2027'de kritik aşamada",
+    "vurgu": [
+     "OD",
+     "2027'de"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "KOJIMA 2027 GÜNCELLEMESİ",
+    "alt": "GamesRadar+ aktarıyor, resmî teyit yok"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "GamesRadar+ raporunda Physint için senaryo, tasarım ve sistem çalışmalarının paralel sürdüğü belirtiliyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "OD bu yıl gerçek donanım üzerinde birleştirilirken Physint geliştirme çalışmaları paralel sürüyor."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "GAMESRADAR+ RAPORU",
+    "alt": "Doğrulanmamış tek kaynak haberi"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Ayrıca Death Stranding animasyonları ve A24 filmi de ilerlerken Physint'in Xbox'a geçtiği hatırlatılıyor.",
+   "veri": {
+    "baslik": "ÖNE ÇIKAN BAŞLIKLAR",
+    "maddeler": [
+     {
+      "metin": "OD: Kayıtlar bitmek üzere, donanım aşaması başlıyor"
+     },
+     {
+      "metin": "Physint: PlayStation'dan Xbox'a geçti, çalışma sürüyor"
+     },
+     {
+      "metin": "Death Stranding: Animasyon ve A24 filmi ilerliyor"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PROJE ÖZETİ",
+    "alt": "OD, Physint ve Death Stranding"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Sen hangisini daha çok bekliyorsun, OD mi Physint mi?",
+   "veri": {
+    "cagri": "TÜM AYRINTILAR SİTEMİZDE",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Güncel oyun haberleri"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

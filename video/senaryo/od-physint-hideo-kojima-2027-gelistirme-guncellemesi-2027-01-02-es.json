@@ -1,0 +1,92 @@
+{
+ "id": "od-physint-hideo-kojima-2027-gelistirme-guncellemesi-2027-01-02",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "OD comenzará a ensamblarse en hardware real en 2027. Según un reporte no confirmado de GamesRadar+, Hideo Kojima casi termina las grabaciones.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Rumor: OD entra en fase clave en 2027",
+    "vurgu": [
+     "OD",
+     "2027"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "ACTUALIZACIÓN KOJIMA 2027",
+    "alt": "Vía GamesRadar+, sin confirmar"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "GamesRadar+ señala que Kojima Productions continúa en paralelo el desarrollo de Physint en guion, diseño, planificación y construcción de sistemas.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "OD entrará en fase clave en hardware real en 2027 mientras Physint sigue en producción paralela."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "REPORTE DE GAMESRADAR+",
+    "alt": "Afirmación de fuente única"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "El medio recuerda que Physint pasó de PlayStation a Xbox y que avanzan las adaptaciones animadas de Death Stranding y la película con A24.",
+   "veri": {
+    "baslik": "PUNTOS CLAVE",
+    "maddeler": [
+     {
+      "metin": "OD: Grabaciones casi listas, montaje en hardware"
+     },
+     {
+      "metin": "Physint: Pasó de PlayStation a Xbox"
+     },
+     {
+      "metin": "Death Stranding: Animaciones y filme con A24 avanzan"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "RESUMEN DE PROYECTOS",
+    "alt": "OD, Physint y Death Stranding"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Cuál esperas más, OD o Physint?",
+   "veri": {
+    "cagri": "TODOS LOS DETALLES EN LA WEB",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Noticias de videojuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

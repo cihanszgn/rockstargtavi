@@ -1,0 +1,92 @@
+{
+ "id": "od-physint-hideo-kojima-2027-gelistirme-guncellemesi-2027-01-02",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "OD passe à l'assemblage sur matériel réel en 2027. Selon un article non confirmé de GamesRadar+, Hideo Kojima termine presque les enregistrements.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Rumeur : OD en phase clé en 2027",
+    "vurgu": [
+     "OD",
+     "2027"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "POINT KOJIMA 2027",
+    "alt": "Via GamesRadar+, non confirmé"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "GamesRadar+ indique que Kojima Productions poursuit en parallèle le travail sur Physint, entre scénario, conception, planification et construction des systèmes.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "OD entrera en phase cruciale sur matériel réel en 2027 tandis que Physint avance en parallèle."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "ARTICLE GAMESRADAR+",
+    "alt": "Source unique non confirmée"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Le média rappelle que Physint est passé de PlayStation à Xbox, et que les projets animés Death Stranding et le film A24 progressent.",
+   "veri": {
+    "baslik": "POINTS CLÉS",
+    "maddeler": [
+     {
+      "metin": "OD : Enregistrements presque finis, assemblage prévu"
+     },
+     {
+      "metin": "Physint : Passé de PlayStation à Xbox"
+     },
+     {
+      "metin": "Death Stranding : Projets animés et film A24 avancent"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "RÉSUMÉ DES PROJETS",
+    "alt": "OD, Physint et Death Stranding"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Lequel attendez-vous le plus, OD ou Physint ?",
+   "veri": {
+    "cagri": "TOUS LES DÉTAILS SUR LE SITE",
+    "alt": "ctrl-agame.com"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Actualités jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
