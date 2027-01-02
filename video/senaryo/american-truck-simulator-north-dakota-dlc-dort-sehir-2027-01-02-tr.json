@@ -1,0 +1,104 @@
+{
+ "id": "american-truck-simulator-north-dakota-dlc-dort-sehir-2027-01-02",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Dört yeni şehir ve kargo rotası tanıtıldı. American Truck Simulator'ın North Dakota DLC önizlemesi Steam'de paylaşıldı.",
+   "veri": {
+    "ust_etiket": "DLC ÖNİZLEMESİ",
+    "baslik": "North Dakota DLC'den Dört Şehir",
+    "vurgu": [
+     "North Dakota",
+     "Dört Şehir"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "NORTH DAKOTA DLC",
+    "alt": "Steam'de yeni şehir önizlemesi"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Yeni haritada Wahpeton, Pembina, Grand Forks ve Bottineau şehirleri yer alacak.",
+   "veri": {
+    "baslik": "TANITILAN ŞEHİRLER",
+    "maddeler": [
+     {
+      "metin": "Wahpeton: 40 fitlik yayın balığı heykeli"
+     },
+     {
+      "metin": "Pembina: Kanada sınırı ve Fort Daer"
+     },
+     {
+      "metin": "Grand Forks: I-29 ve Red River sütunları"
+     },
+     {
+      "metin": "Bottineau: Dev Tommy the Turtle heykeli"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "DÖRT YENİ ŞEHİR",
+    "alt": "Simge yapılar ve sınır rotaları"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Oyuncular gıda ve otobüs fabrikalarına, tahıl ambarlarına ve özel depolara yük taşıyabilecek. Paket Steam istek listesine eklenebiliyor.",
+   "veri": {
+    "baslik": "YÜK VE TESLİMAT NOKTALARI",
+    "maddeler": [
+     {
+      "metin": "Gıda, otobüs ve şeker pancarı fabrikaları"
+     },
+     {
+      "metin": "Tahıl ambarları ve özel keşif deposu"
+     },
+     {
+      "metin": "Steam istek listesine eklenebilir"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "KARGO İŞLERİ",
+    "alt": "Yeni fabrikalar ve depolar"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. İlk hangi şehre yük götürürsün?",
+   "veri": {
+    "cagri": "Detaylar Control A Game'de",
+    "alt": "North Dakota DLC önizlemesinin tamamı"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Tüm şehir detayları sitemizde"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

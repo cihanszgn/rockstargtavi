@@ -1,0 +1,104 @@
+{
+ "id": "american-truck-simulator-north-dakota-dlc-dort-sehir-2027-01-02",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Four new cities and cargo routes are revealed. American Truck Simulator shared a fresh Steam preview for the upcoming North Dakota DLC.",
+   "veri": {
+    "ust_etiket": "DLC PREVIEW",
+    "baslik": "Four North Dakota DLC Cities",
+    "vurgu": [
+     "North Dakota",
+     "Cities"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "NORTH DAKOTA DLC",
+    "alt": "New city preview on Steam"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Truckers will explore Wahpeton, Pembina, Grand Forks, and Bottineau, each packed with local landmarks like a 40-foot catfish statue and Tommy the Turtle.",
+   "veri": {
+    "baslik": "FEATURED CITIES",
+    "maddeler": [
+     {
+      "metin": "Wahpeton: 40-foot catfish statue"
+     },
+     {
+      "metin": "Pembina: Fort Daer Recreation Area"
+     },
+     {
+      "metin": "Grand Forks: I-29 and Red River pillars"
+     },
+     {
+      "metin": "Bottineau: Giant Tommy the Turtle"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "FOUR CITIES",
+    "alt": "Regional landmarks and highways"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Deliveries span food and bus factories, grain elevators, a wind power plant factory, and an explorable custom depot. You can already wishlist it on Steam.",
+   "veri": {
+    "baslik": "NEW CARGO DEPOTS",
+    "maddeler": [
+     {
+      "metin": "Food, bus, and sugar beet factories"
+     },
+     {
+      "metin": "Grain elevators and custom depot"
+     },
+     {
+      "metin": "Available to wishlist on Steam"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "FREIGHT JOBS",
+    "alt": "Factories, farms, and depots"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Which city will you haul to first?",
+   "veri": {
+    "cagri": "Full Preview on Control A Game",
+    "alt": "Every city landmark and depot detail"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Full North Dakota DLC breakdown"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "id": "american-truck-simulator-north-dakota-dlc-dort-sehir-2027-01-02",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Cuatro nuevas ciudades y rutas de carga se revelan. American Truck Simulator publicó en Steam un avance del próximo DLC North Dakota.",
+   "veri": {
+    "ust_etiket": "AVANCE DE DLC",
+    "baslik": "Cuatro Ciudades de North Dakota",
+    "vurgu": [
+     "North Dakota",
+     "Ciudades"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "NORTH DAKOTA DLC",
+    "alt": "Nuevo avance de ciudades en Steam"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Los camioneros recorrerán Wahpeton, Pembina, Grand Forks y Bottineau, con monumentos como el bagre gigante de 40 pies y Tommy the Turtle.",
+   "veri": {
+    "baslik": "CIUDADES DESTACADAS",
+    "maddeler": [
+     {
+      "metin": "Wahpeton: estatua de bagre de 40 pies"
+     },
+     {
+      "metin": "Pembina: Fort Daer Recreation Area"
+     },
+     {
+      "metin": "Grand Forks: I-29 y pilares del Red River"
+     },
+     {
+      "metin": "Bottineau: estatua de Tommy the Turtle"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "CUATRO CIUDADES",
+    "alt": "Monumentos y rutas fronterizas"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Los encargos incluyen fábricas de alimentos y autobuses, elevadores de granos y un depósito personalizado explorable. Ya puedes añadirlo a tu lista en Steam.",
+   "veri": {
+    "baslik": "NUEVOS DEPÓSITOS",
+    "maddeler": [
+     {
+      "metin": "Fábricas de alimentos y autobuses"
+     },
+     {
+      "metin": "Elevador de granos y depósito propio"
+     },
+     {
+      "metin": "Disponible en lista de deseados Steam"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "RUTAS DE CARGA",
+    "alt": "Fábricas, granjas y almacenes"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿A qué ciudad llevarás tu primera carga?",
+   "veri": {
+    "cagri": "Todos los detalles en Control A Game",
+    "alt": "Resumen completo del DLC North Dakota"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Todo sobre las cuatro ciudades"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

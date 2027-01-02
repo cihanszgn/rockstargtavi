@@ -1,0 +1,104 @@
+{
+ "id": "american-truck-simulator-north-dakota-dlc-dort-sehir-2027-01-02",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Quatre nouvelles villes et routes de fret se dévoilent. American Truck Simulator présente sur Steam un aperçu du prochain DLC North Dakota.",
+   "veri": {
+    "ust_etiket": "APERÇU DLC",
+    "baslik": "Quatre Villes de North Dakota",
+    "vurgu": [
+     "North Dakota",
+     "Villes"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "NORTH DAKOTA DLC",
+    "alt": "Nouvel aperçu des villes sur Steam"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Les joueurs traverseront Wahpeton, Pembina, Grand Forks et Bottineau, entre la statue de poisson-chat de 40 pieds et Tommy the Turtle.",
+   "veri": {
+    "baslik": "VILLES PRÉSENTÉES",
+    "maddeler": [
+     {
+      "metin": "Wahpeton : poisson-chat de 40 pieds"
+     },
+     {
+      "metin": "Pembina : Fort Daer Recreation Area"
+     },
+     {
+      "metin": "Grand Forks : I-29 et Red River"
+     },
+     {
+      "metin": "Bottineau : géant Tommy the Turtle"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "QUATRE VILLES",
+    "alt": "Monuments et axes frontaliers"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Les livraisons couvrent des usines alimentaires et de bus, un silo à grains et un dépôt explorable. Le DLC peut déjà être ajouté à la liste de souhaits Steam.",
+   "veri": {
+    "baslik": "DÉPÔTS ET FRET",
+    "maddeler": [
+     {
+      "metin": "Usines alimentaires, bus et betterave"
+     },
+     {
+      "metin": "Silo à grains et dépôt personnalisé"
+     },
+     {
+      "metin": "Ajoutable à la liste de souhaits Steam"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "CONTRATS FRET",
+    "alt": "Usines, fermes et entrepôts"
+   },
+   "maskot": {
+    "hareket": "zipla"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Vers quelle ville livreras-tu en premier ?",
+   "veri": {
+    "cagri": "Tout est sur Control A Game",
+    "alt": "L'aperçu complet du DLC North Dakota"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Tous les détails des quatre villes"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
