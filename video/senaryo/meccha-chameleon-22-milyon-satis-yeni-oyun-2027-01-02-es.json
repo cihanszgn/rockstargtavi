@@ -1,0 +1,91 @@
+{
+ "id": "meccha-chameleon-22-milyon-satis-yeni-oyun-2027-01-02",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Más de 22 millones vendidos y nuevo juego en camino. GamesRadar+ recoge los planes de 2027 del equipo de Meccha Chameleon.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Meccha Chameleon: 22 Millones",
+    "vurgu": [
+     "22 Millones"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "MECCHA CHAMELEON",
+    "alt": "Ventas de 2026 y planes 2027"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Según GamesRadar+, las ventas exactas de 2026 habrían llegado a 22.092.627 copias, aunque falta confirmación oficial directa.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Habría alcanzado 22.092.627 copias en 2026, con impulso de su versión en Switch 2."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "GAMESRADAR+",
+    "alt": "Impulso en Steam y Switch 2"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "El desarrollador lemorion_1224 también habría insinuado nuevas plataformas, eventos y un nuevo juego multijugador competitivo que esperan mostrar en 2027.",
+   "veri": {
+    "baslik": "Planes Reportados 2027",
+    "maddeler": [
+     {
+      "metin": "Nuevas plataformas para el juego"
+     },
+     {
+      "metin": "Nuevos eventos en camino"
+     },
+     {
+      "metin": "Nuevo juego multijugador competitivo"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PLANES 2027",
+    "alt": "Información sin confirmar"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Probarías su nuevo juego competitivo?",
+   "veri": {
+    "cagri": "Más detalles en Control A Game",
+    "alt": "Cuéntanos tu opinión"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

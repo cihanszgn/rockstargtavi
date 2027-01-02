@@ -1,0 +1,91 @@
+{
+ "id": "meccha-chameleon-22-milyon-satis-yeni-oyun-2027-01-02",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Plus de 22 millions vendus et un nouveau jeu évoqué. GamesRadar+ relaie les projets 2027 de l'équipe de Meccha Chameleon.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "Meccha Chameleon : 22 Millions",
+    "vurgu": [
+     "22 Millions"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "MECCHA CHAMELEON",
+    "alt": "Ventes 2026 et projets 2027"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "Selon GamesRadar+, les ventes de 2026 auraient atteint 22 092 627 exemplaires, sans confirmation officielle directe pour l'instant.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "22 092 627 exemplaires vendus en 2026, avec un second souffle sur Switch 2."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "GAMESRADAR+",
+    "alt": "Élan sur Steam et Switch 2"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Le développeur lemorion_1224 préparerait aussi de nouvelles plateformes, des événements et un tout nouveau jeu multijoueur compétitif.",
+   "veri": {
+    "baslik": "Projets Évoqués 2027",
+    "maddeler": [
+     {
+      "metin": "De nouvelles plateformes prévues"
+     },
+     {
+      "metin": "De nouveaux événements en jeu"
+     },
+     {
+      "metin": "Un nouveau jeu multijoueur compétitif"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PROJETS 2027",
+    "alt": "Rumeur non confirmée"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Testeriez-vous leur nouveau jeu compétitif ?",
+   "veri": {
+    "cagri": "Tout lire sur Control A Game",
+    "alt": "Dites-nous votre avis"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "id": "meccha-chameleon-22-milyon-satis-yeni-oyun-2027-01-02",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "22 milyon satışın ardından yeni oyun yolda olabilir. GamesRadar+, Meccha Chameleon ekibinin 2027 planlarını aktardı.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "Meccha Chameleon: 22 Milyon",
+    "vurgu": [
+     "22 Milyon"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "MECCHA CHAMELEON",
+    "alt": "2026 satışı ve 2027 planları"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "GamesRadar+ haberine göre 2026 satışı 22.092.627 kopyaya ulaştı. Resmî teyit henüz yok.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "2026'da 22.092.627 kopya satıldı, Switch 2 sürümü ivme kattı."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "GAMESRADAR+",
+    "alt": "Steam ve Switch 2 ivmesi"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "İddiaya göre lemorion_1224, 2027 için yeni platformlar ve etkinlikler planlıyor, yepyeni bir rekabetçi çok oyunculu oyun da geliştiriyor.",
+   "veri": {
+    "baslik": "2027 İçin Aktarılanlar",
+    "maddeler": [
+     {
+      "metin": "Meccha Chameleon için yeni platformlar"
+     },
+     {
+      "metin": "Yeni oyun içi etkinlikler"
+     },
+     {
+      "metin": "Yeni rekabetçi çok oyunculu oyun"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "2027 PLANLARI",
+    "alt": "Henüz resmî teyit yok"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Yeni rekabetçi oyunu dener misin?",
+   "veri": {
+    "cagri": "Ayrıntılar Control A Game'de",
+    "alt": "Yorumlarda görüşünü paylaş"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "id": "meccha-chameleon-22-milyon-satis-yeni-oyun-2027-01-02",
+ "dil": "en",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Over 22 million copies sold, and a new game teased. GamesRadar+ reports big 2027 plans from the Meccha Chameleon team.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Meccha Chameleon: 22 Million",
+    "vurgu": [
+     "22 Million"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "MECCHA CHAMELEON",
+    "alt": "2026 sales and 2027 plans"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "According to GamesRadar+, exact 2026 sales reportedly hit 22,092,627 copies, though direct official confirmation is still pending.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "GamesRadar+",
+    "alinti": "Reportedly 22,092,627 copies sold in 2026, boosted by the Switch 2 port last September."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "GAMESRADAR+",
+    "alt": "Steam and Switch 2 growth"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Developer lemorion_1224 is also reportedly teasing new platforms, upcoming events, and a brand-new competitive multiplayer game set to be shown in 2027.",
+   "veri": {
+    "baslik": "Reported 2027 Plans",
+    "maddeler": [
+     {
+      "metin": "New platforms for Meccha Chameleon"
+     },
+     {
+      "metin": "Upcoming in-game events"
+     },
+     {
+      "metin": "Brand-new competitive multiplayer game"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "2027 TEASERS",
+    "alt": "Unverified report"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Read the full story on our site, Control A Game. Would you try their new competitive game?",
+   "veri": {
+    "cagri": "Full story on Control A Game",
+    "alt": "Share your thoughts below"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "ctrl-agame.com"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}
