@@ -32,7 +32,7 @@
 "2026-11-19"
 ],
 "de/index.html": [
-"55edc1e8b24a",
+"4e7d169143c4",
 "2027-01-02"
 ],
 "de/kostenlose-spiele.html": [
@@ -120,7 +120,7 @@
 "2026-11-16"
 ],
 "de/spiele-news.html": [
-"fed1291a69fa",
+"1c38bbd37544",
 "2027-01-02"
 ],
 "de/spiele/apex-legends.html": [
@@ -330,6 +330,10 @@
 "de/sprachen.html": [
 "2ab4a7f7abf7",
 "2026-11-16"
+],
+"de/thema/ai.html": [
+"d22da97c4d98",
+"2027-01-02"
 ],
 "de/thema/aion2.html": [
 "628774ad099f",
@@ -612,7 +616,7 @@
 "2027-01-01"
 ],
 "de/thema/tur-haber.html": [
-"728c9c11cefd",
+"c3dee8c4cec5",
 "2027-01-02"
 ],
 "de/thema/tur-indirim.html": [
@@ -656,8 +660,8 @@
 "2026-11-22"
 ],
 "de/thema/xbox.html": [
-"a6efcb284f6f",
-"2027-01-01"
+"bd409b863894",
+"2027-01-02"
 ],
 "de/thema/xboxgamepass.html": [
 "59841f0dfcdd",
@@ -704,7 +708,7 @@
 "2027-01-02"
 ],
 "en/game-news.html": [
-"e10a62bb767f",
+"9849816f04bb",
 "2027-01-02"
 ],
 "en/game/apex-legends.html": [
@@ -992,7 +996,7 @@
 "2026-11-22"
 ],
 "en/index.html": [
-"66a37d33160a",
+"4136978b01ea",
 "2027-01-02"
 ],
 "en/languages.html": [
@@ -1018,6 +1022,10 @@
 "en/sources.html": [
 "2a933ed3628c",
 "2026-11-09"
+],
+"en/tag/ai.html": [
+"55eb5ba9ec4c",
+"2027-01-02"
 ],
 "en/tag/aion2.html": [
 "10e7c05b0075",
@@ -1300,7 +1308,7 @@
 "2027-01-01"
 ],
 "en/tag/tur-haber.html": [
-"48bb294fca2f",
+"c485463fab03",
 "2027-01-02"
 ],
 "en/tag/tur-indirim.html": [
@@ -1344,8 +1352,8 @@
 "2026-11-22"
 ],
 "en/tag/xbox.html": [
-"426d2b3d5ec2",
-"2027-01-01"
+"8f5f25990e0c",
+"2027-01-02"
 ],
 "en/tag/xboxgamepass.html": [
 "4e4b2d140819",
@@ -1456,7 +1464,7 @@
 "2026-11-09"
 ],
 "es/index.html": [
-"1a3943e3e906",
+"c43d4d6d4708",
 "2027-01-02"
 ],
 "es/juego/apex-legends.html": [
@@ -1676,7 +1684,7 @@
 "2026-11-17"
 ],
 "es/noticias-juegos.html": [
-"0e08c161be38",
+"72dcc6d15739",
 "2027-01-02"
 ],
 "es/ofertas.html": [
@@ -1694,6 +1702,10 @@
 "es/sources.html": [
 "e69b28e87189",
 "2026-11-09"
+],
+"es/tema/ai.html": [
+"b71b6f7205e3",
+"2027-01-02"
 ],
 "es/tema/aion2.html": [
 "60f2b944340e",
@@ -1976,7 +1988,7 @@
 "2027-01-01"
 ],
 "es/tema/tur-haber.html": [
-"31f6f10dcd1f",
+"4e6a004a36b3",
 "2027-01-02"
 ],
 "es/tema/tur-indirim.html": [
@@ -2020,8 +2032,8 @@
 "2026-11-22"
 ],
 "es/tema/xbox.html": [
-"42ac7fe35aa5",
-"2027-01-01"
+"48ca503c4319",
+"2027-01-02"
 ],
 "es/tema/xboxgamepass.html": [
 "a8347040140c",
@@ -2042,6 +2054,10 @@
 "es/tema/xboxwire.html": [
 "92ddc456b058",
 "2026-12-21"
+],
+"etiket/ai.html": [
+"63050e135615",
+"2027-01-02"
 ],
 "etiket/aion2.html": [
 "2e38a3e5126a",
@@ -2324,7 +2340,7 @@
 "2027-01-01"
 ],
 "etiket/tur-haber.html": [
-"f11ab794b52d",
+"a03724c7e26d",
 "2027-01-02"
 ],
 "etiket/tur-indirim.html": [
@@ -2368,8 +2384,8 @@
 "2026-11-22"
 ],
 "etiket/xbox.html": [
-"2fa96e1c9b7f",
-"2027-01-01"
+"b934ff634935",
+"2027-01-02"
 ],
 "etiket/xboxgamepass.html": [
 "74597711f5f7",
@@ -2396,7 +2412,7 @@
 "2026-11-15"
 ],
 "fr/actus-jeux.html": [
-"c2d6b6b3da38",
+"992bd0f2205f",
 "2027-01-02"
 ],
 "fr/calendrier-sorties.html": [
@@ -2484,7 +2500,7 @@
 "2026-11-22"
 ],
 "fr/index.html": [
-"715689e3b246",
+"144d892e7d96",
 "2027-01-02"
 ],
 "fr/jeu/apex-legends.html": [
@@ -2718,6 +2734,10 @@
 "fr/sources.html": [
 "b3a964c7e824",
 "2026-11-09"
+],
+"fr/sujet/ai.html": [
+"c97a81a49f35",
+"2027-01-02"
 ],
 "fr/sujet/aion2.html": [
 "3b294b65e417",
@@ -3000,7 +3020,7 @@
 "2027-01-01"
 ],
 "fr/sujet/tur-haber.html": [
-"d2ac3057c4b3",
+"275a590fe6fa",
 "2027-01-02"
 ],
 "fr/sujet/tur-indirim.html": [
@@ -3044,8 +3064,8 @@
 "2026-11-22"
 ],
 "fr/sujet/xbox.html": [
-"c4925c498c7d",
-"2027-01-01"
+"ef12a4c3bb2b",
+"2027-01-02"
 ],
 "fr/sujet/xboxgamepass.html": [
 "47cf26c3d4a8",
@@ -3104,7 +3124,7 @@
 "2026-11-15"
 ],
 "index.html": [
-"4c3dfbe92a9d",
+"f2bdc84c5f28",
 "2027-01-02"
 ],
 "indirimler.html": [
@@ -3124,7 +3144,7 @@
 "2026-11-16"
 ],
 "nl/gamenieuws.html": [
-"ee293fb7c429",
+"2cf0102f0855",
 "2027-01-02"
 ],
 "nl/games/apex-legends.html": [
@@ -3416,12 +3436,16 @@
 "2026-11-19"
 ],
 "nl/index.html": [
-"f7f5e7e20b12",
+"7dfbfb82332d",
 "2027-01-02"
 ],
 "nl/nieuws.html": [
 "6172026c5fc0",
 "2026-11-17"
+],
+"nl/onderwerp/ai.html": [
+"7e6b948e666d",
+"2027-01-02"
 ],
 "nl/onderwerp/aion2.html": [
 "15184646bef2",
@@ -3704,7 +3728,7 @@
 "2027-01-01"
 ],
 "nl/onderwerp/tur-haber.html": [
-"d12abc24321b",
+"a6b1e0ffbb43",
 "2027-01-02"
 ],
 "nl/onderwerp/tur-indirim.html": [
@@ -3748,8 +3772,8 @@
 "2026-11-22"
 ],
 "nl/onderwerp/xbox.html": [
-"08578fc88652",
-"2027-01-01"
+"b776e755a619",
+"2027-01-02"
 ],
 "nl/onderwerp/xboxgamepass.html": [
 "5ee26672cf9f",
@@ -3792,7 +3816,7 @@
 "2026-11-16"
 ],
 "oyun-haberleri.html": [
-"32722d64c74e",
+"ce2bccef6ac7",
 "2027-01-02"
 ],
 "oyun/apex-legends.html": [
@@ -4183,6 +4207,10 @@
 "991a486d9d81",
 "2026-11-16"
 ],
+"zh/huati/ai.html": [
+"5e4030517b74",
+"2027-01-02"
+],
 "zh/huati/aion2.html": [
 "387446614a3c",
 "2027-01-01"
@@ -4464,7 +4492,7 @@
 "2027-01-01"
 ],
 "zh/huati/tur-haber.html": [
-"176fced2850f",
+"488996fbe388",
 "2027-01-02"
 ],
 "zh/huati/tur-indirim.html": [
@@ -4508,8 +4536,8 @@
 "2026-11-22"
 ],
 "zh/huati/xbox.html": [
-"c6f23b87a8e3",
-"2027-01-01"
+"f22d5780c74b",
+"2027-01-02"
 ],
 "zh/huati/xboxgamepass.html": [
 "f74bb41b127a",
@@ -4532,7 +4560,7 @@
 "2026-12-21"
 ],
 "zh/index.html": [
-"f4807edd66b1",
+"3c3c74d8ac8b",
 "2027-01-02"
 ],
 "zh/laiyuan.html": [
@@ -4556,7 +4584,7 @@
 "2027-01-02"
 ],
 "zh/youxi-xinwen.html": [
-"93607a72af13",
+"b71e142f4bdc",
 "2027-01-02"
 ],
 "zh/youxi/apex-legends.html": [

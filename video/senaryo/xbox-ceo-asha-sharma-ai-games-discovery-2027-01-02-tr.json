@@ -1,0 +1,92 @@
+{
+ "id": "xbox-ceo-asha-sharma-ai-games-discovery-2027-01-02",
+ "dil": "tr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Yapay zekâ oyunları mağaza keşfini bozuyor olabilir. VGC'ye göre Xbox CEO'su Asha Sharma bu uyarıyı yaptı.",
+   "veri": {
+    "ust_etiket": "İDDİA",
+    "baslik": "Xbox CEO'su: AI oyunları keşfi bozuyor",
+    "vurgu": [
+     "AI oyunları",
+     "keşfi bozuyor"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "XBOX CEO UYARISI",
+    "alt": "VGC kaynaklı iddia"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "VGC, Sharma'nın Aralık ayında 2026 öncesi tüm tarihten fazla oyun yapılmış olabileceğini söylediğini aktarıyor.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "VGC",
+    "alinti": "Aralık'ta 2026 öncesi tüm sektör tarihinden fazla oyun üretilmiş olabilir."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "TEK KAYNAK İDDİA",
+    "alt": "Resmî teyit henüz yok"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "Habere göre vibe coding ve Claude Opus 5.5 gibi modeller, deneyimsiz kişilerin oyun çıkarmasını kolaylaştırdı.",
+   "veri": {
+    "baslik": "İDDİADAKİ BAŞLIKLAR",
+    "maddeler": [
+     {
+      "metin": "Vibe coding ile sohbet botlarından kod üretimi arttı"
+     },
+     {
+      "metin": "Claude Opus 5.5 gibi modeller klonlamayı kolaylaştırdı"
+     },
+     {
+      "metin": "Sharma değişimin zor olacağını belirtti"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "ÖNE ÇIKANLAR",
+    "alt": "Doğrulanmamış VGC haberi"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tamamı sitemizde, Control A Game'de. Yapay zekâ oyunları keşfi bozar mı?",
+   "veri": {
+    "cagri": "Ayrıntılar sitemizde",
+    "alt": "Control A Game'de takip et"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Yeni haberler yayında"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

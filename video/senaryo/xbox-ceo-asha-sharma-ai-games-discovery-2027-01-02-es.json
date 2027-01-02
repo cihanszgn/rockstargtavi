@@ -1,0 +1,92 @@
+{
+ "id": "xbox-ceo-asha-sharma-ai-games-discovery-2027-01-02",
+ "dil": "es",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Los juegos con AI podrían romper el descubrimiento. Según VGC, la CEO de Xbox Asha Sharma lanzó esta advertencia sin confirmar.",
+   "veri": {
+    "ust_etiket": "RUMOR",
+    "baslik": "Xbox CEO: Juegos AI rompen descubrimiento",
+    "vurgu": [
+     "Juegos AI",
+     "descubrimiento"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "AVISO DE XBOX",
+    "alt": "Reporte de VGC sin confirmar"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "VGC señala que Sharma dijo que en diciembre pudieron crearse más juegos que en toda la historia del sector antes de 2026.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "VGC",
+    "alinti": "En diciembre pudieron crearse más juegos que en toda la historia del sector antes de 2026."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "FUENTE ÚNICA",
+    "alt": "Sin confirmación oficial"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "El reporte atribuye este auge al vibe coding y a modelos como Claude Opus 5.5, que facilitan clonar y alterar juegos.",
+   "veri": {
+    "baslik": "CLAVES DEL REPORTE",
+    "maddeler": [
+     {
+      "metin": "El vibe coding impulsó el código con chatbots"
+     },
+     {
+      "metin": "Claude Opus 5.5 facilitó clonar juegos"
+     },
+     {
+      "metin": "Sharma advirtió que el cambio será difícil"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "PUNTOS CLAVE",
+    "alt": "Según informe de VGC"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Todos los detalles en nuestra web, Control A Game. ¿Los juegos con AI dañan el descubrimiento?",
+   "veri": {
+    "cagri": "Detalles en nuestra web",
+    "alt": "Sigue a Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Más noticias de videojuegos"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "xbox-ceo-asha-sharma-ai-games-discovery-2027-01-02",
+ "dil": "fr",
+ "fps": 30,
+ "boyut": [
+  1080,
+  1920
+ ],
+ "sablon_surumu": 1,
+ "okunus": {},
+ "sahneler": [
+  {
+   "sablon": "baslik",
+   "anlatim": "Les jeux AI pourraient briser la découverte. Selon VGC, la CEO de Xbox Asha Sharma a lancé cet avertissement non confirmé.",
+   "veri": {
+    "ust_etiket": "RUMEUR",
+    "baslik": "CEO Xbox : Les jeux AI brisent la découverte",
+    "vurgu": [
+     "jeux AI",
+     "découverte"
+    ]
+   },
+   "alt_kart": {
+    "simge": "guncelleme",
+    "baslik": "ALERTE XBOX",
+    "alt": "Rumeur relayée par VGC"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kaynak",
+   "anlatim": "VGC rapporte que Sharma estime que décembre aurait vu plus de jeux créés que toute l'histoire de l'industrie avant 2026.",
+   "veri": {
+    "kaynak": 0,
+    "ad": "VGC",
+    "alinti": "Davantage de jeux auraient été créés en décembre que durant toute l'histoire avant 2026."
+   },
+   "alt_kart": {
+    "simge": "kaynak",
+    "baslik": "SOURCE UNIQUE",
+    "alt": "Sans confirmation officielle"
+   },
+   "maskot": {
+    "hareket": "tara"
+   }
+  },
+  {
+   "sablon": "maddeler",
+   "anlatim": "L'article cite l'essor du vibe coding et des modèles comme Claude Opus 5.5, facilitant le clonage et la modification de jeux.",
+   "veri": {
+    "baslik": "POINTS CLÉS",
+    "maddeler": [
+     {
+      "metin": "Le vibe coding accélère la création par chatbot"
+     },
+     {
+      "metin": "Claude Opus 5.5 facilite le clonage de jeux"
+     },
+     {
+      "metin": "Sharma prévient que ce changement sera difficile"
+     }
+    ]
+   },
+   "alt_kart": {
+    "simge": "liste",
+    "baslik": "À RETENIR",
+    "alt": "D'après l'article de VGC"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  },
+  {
+   "sablon": "kapanis",
+   "anlatim": "Tout est sur notre site, Control A Game. Les jeux AI nuisent-ils à la découverte ?",
+   "veri": {
+    "cagri": "Tous les détails sur notre site",
+    "alt": "Suivez Control A Game"
+   },
+   "alt_kart": {
+    "simge": "site",
+    "baslik": "CONTROL A GAME",
+    "alt": "Toute l'actualité jeu vidéo"
+   },
+   "maskot": {
+    "hareket": "bas"
+   }
+  }
+ ]
+}

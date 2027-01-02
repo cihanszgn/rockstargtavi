@@ -1,5 +1,119 @@
 [
  {
+  "id": "xbox-ceo-asha-sharma-ai-games-discovery-2027-01-02",
+  "oyun": "Xbox",
+  "tarih": "2027-01-02",
+  "tur": "haber",
+  "platform": [
+   "Xbox"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "VGC",
+    "url": "https://www.videogameschronicle.com/news/xbox-ceo-warns-game-discovery-is-breaking-due-to-explosion-in-ai-games/"
+   },
+   {
+    "ad": "Steam",
+    "url": "https://store.steampowered.com/news/group/42342144/view/617719704881991728"
+   }
+  ],
+  "diller": {
+   "tr": {
+    "baslik": "İddia: Xbox CEO'su, yapay zekâ oyunlarının keşfi bozduğunu söyledi",
+    "ozet": "VGC'ye göre Xbox CEO'su Asha Sharma, yapay zekâ araçlarıyla üretilen oyunlardaki artışın oyun keşfini bozduğunu savundu.",
+    "metin": "VGC’nin 2 Ocak 2027 tarihinde aktardığına göre, Xbox CEO'su Asha Sharma, yeni yapay zekâ modelleriyle üretilen oyunlardaki hızlı artış nedeniyle oyun keşfinin bozulduğu uyarısında bulundu. X platformunda yayımlandığı belirtilen Yeni Yıl mesajına dayanan bu haber henüz bağımsız olarak doğrulanmadı ve doğrudan resmî bir basın açıklamasıyla teyit edilmedi.\n\nVGC'nin aktardığı bilgilere göre Sharma, Aralık ayında 2026 öncesindeki tüm oyun sektörü tarihinden daha fazla video oyunu üretilmiş olabileceğini öne sürdü. Yapay zekâ araçlarının uzun vadede oyun sektörünü geliştireceğine inandığını belirten Sharma, yine de bu değişimin zor olacağı uyarısını yaptı. Haberde ayrıca geçen yıl kullanıcıların yapay zekâ sohbet botlarına ne istediklerini tarif ederek kod ürettirdiği “vibe coding” akımının büyüdüğü ve Claude Opus 5.5 gibi yeni büyük dil modellerinin (LLM) mevcut oyunları kopyalayıp değiştirmeyi kolaylaştırdığı aktarıldı.\n\nBu eğilimin geliştirme deneyimi çok az olan ya da hiç olmayan kişilerce yapılan oyun çıkışlarını belirgin biçimde artırdığı bildiriliyor. İddialar doğrulandığı takdirde, mağaza vitrinlerinde artan kalabalık yüzünden oyuncuların yeni ve kaliteli yapımları bulması daha zor hâle gelebilir; haberde Xbox'ın bu konuda atacağı resmî bir adımdan söz edilmiyor.",
+    "etiketler": [
+     "#Xbox",
+     "#AshaSharma",
+     "#AI",
+     "#GameDiscovery"
+    ]
+   },
+   "en": {
+    "baslik": "Rumor: Xbox CEO warns AI game explosion is breaking discovery",
+    "ozet": "According to VGC, Xbox CEO Asha Sharma said the surge of titles made with new AI models is breaking game discovery.",
+    "metin": "According to a report from VGC published on January 2, 2027, Xbox CEO Asha Sharma reportedly warned that game discovery is breaking due to an explosion of titles built with new AI models. The report cites a New Year message said to have been posted on X, and the claims remain unverified without separate official confirmation.\n\nAs reported by VGC, Sharma claimed it is possible that more video games were created in December than in the entire history of the industry before 2026. While she reportedly believes AI tools will ultimately improve the games industry, she also cautioned that this change will be hard. The report notes that last year saw a boom in “vibe coding,” where users describe what they want to AI chatbots to generate code, alongside new large language models (LLMs) such as Claude Opus 5.5 that make cloning and altering existing games easier.\n\nVGC states that these tools have fuelled a significant rise in game releases made by people with little or no development experience. For players, a rapid influx of AI-generated releases could make finding standout games harder across storefronts, though no official policy changes from Xbox have been confirmed in the report.",
+    "etiketler": [
+     "#Xbox",
+     "#AshaSharma",
+     "#AI",
+     "#GameDiscovery"
+    ]
+   },
+   "es": {
+    "baslik": "Rumor: La CEO de Xbox advierte que los juegos con IA rompen el descubrimiento",
+    "ozet": "Según VGC, la CEO de Xbox Asha Sharma señaló que el auge de títulos creados con nuevos modelos de IA rompe el descubrimiento.",
+    "metin": "Según informó VGC el 2 de enero de 2027, la CEO de Xbox, Asha Sharma, habría advertido que el descubrimiento de juegos se está rompiendo debido a la explosión de títulos creados con nuevos modelos de inteligencia artificial. La información parte de un mensaje de Año Nuevo atribuido a X y no cuenta todavía con confirmación oficial independiente.\n\nDe acuerdo con VGC, Sharma afirmó que es posible que en diciembre se crearan más videojuegos que en toda la historia de la industria antes de 2026. Aunque cree que las herramientas de IA mejorarán el sector a largo plazo, advirtió que este cambio será difícil. El informe añade que el año pasado creció el “vibe coding”, en el que los usuarios describen a chatbots de IA el código que desean, y que nuevos modelos de lenguaje grande (LLM) como Claude Opus 5.5 facilitaron clonar y modificar juegos existentes.\n\nVGC señala que esta tendencia impulsó un aumento notable de lanzamientos hechos por personas con poca o ninguna experiencia en desarrollo. Para los jugadores, una avalancha de títulos generados con IA podría complicar la búsqueda de propuestas relevantes, mientras no existen medidas oficiales confirmadas por parte de Xbox en este reporte.",
+    "etiketler": [
+     "#Xbox",
+     "#AshaSharma",
+     "#AI",
+     "#GameDiscovery"
+    ]
+   },
+   "fr": {
+    "baslik": "Rumeur : La CEO de Xbox avertit que les jeux IA brisent la découverte",
+    "ozet": "Selon VGC, la CEO de Xbox Asha Sharma estime que l'essor des titres créés avec de nouveaux modèles d'IA brise la découverte.",
+    "metin": "Selon un article de VGC publié le 2 janvier 2027, la CEO de Xbox, Asha Sharma, aurait averti que la découverte de jeux est en train de se briser face à l'explosion des titres créés avec de nouveaux modèles d'intelligence artificielle. Cette information s'appuie sur un message du Nouvel An attribué à X et reste non vérifiée sans confirmation officielle directe.\n\nD'après VGC, Asha Sharma a avancé qu'il est possible que davantage de jeux vidéo aient été créés en décembre que durant toute l'histoire de l'industrie avant 2026. Tout en estimant que les outils d'IA finiront par améliorer le secteur, elle aurait prévenu que ce changement sera difficile. Le média rappelle aussi l'essor l'an dernier du « vibe coding », consistant à décrire à des chatbots d'IA le code souhaité, ainsi que l'arrivée de nouveaux grands modèles de langage (LLM) comme Claude Opus 5.5 facilitant le clonage et la modification de jeux existants.\n\nSelon VGC, cette évolution a alimenté une hausse marquée des sorties réalisées par des personnes ayant peu ou pas d'expérience en développement. Pour les joueurs, un afflux massif de titres générés par IA pourrait rendre plus difficile le repérage de jeux originaux, l'article ne mentionnant aucune mesure officielle de Xbox.",
+    "etiketler": [
+     "#Xbox",
+     "#AshaSharma",
+     "#AI",
+     "#GameDiscovery"
+    ]
+   },
+   "de": {
+    "baslik": "Gerücht: Laut Xbox-CEO bricht die Spielentdeckung durch KI-Spiele zusammen",
+    "ozet": "Laut VGC warnte Xbox-CEO Asha Sharma, dass die Flut von Titeln aus neuen KI-Modellen die Spielentdeckung zusammenbrechen lässt.",
+    "metin": "Laut einem Bericht von VGC vom 2. Januar 2027 soll Xbox-CEO Asha Sharma gewarnt haben, dass die Spielentdeckung durch die Explosion von Titeln, die mit neuen KI-Modellen erstellt wurden, zusammenbricht. Die Meldung stützt sich auf eine Neujahrsbotschaft, die auf X veröffentlicht worden sein soll, ist jedoch bislang unbestätigt und nicht durch eine separate offizielle Stellungnahme abgesichert.\n\nWie VGC berichtet, erklärte Sharma demnach, es sei möglich, dass im Dezember mehr Videospiele entstanden seien als in der gesamten Geschichte der Branche vor 2026. Zwar glaube sie, dass KI-Werkzeuge die Spieleindustrie langfristig verbessern werden, doch dieser Wandel werde schwer. Zudem verweist der Bericht auf den Boom beim sogenannten „Vibe Coding“ im vergangenen Jahr, bei dem Nutzer KI-Chatbots beschreiben, welchen Code sie erzeugen möchten, sowie auf neue große Sprachmodelle (LLMs) wie Claude Opus 5.5, die das Klonen und Verändern bestehender Spiele erleichtern.\n\nLaut VGC hat dies zu einem deutlichen Anstieg von Veröffentlichungen durch Personen mit wenig oder keiner Entwicklungserfahrung geführt. Für Spieler könnte eine solche Welle neuer KI-Veröffentlichungen die Suche nach passenden Spielen spürbar erschweren, während offizielle Gegenmaßnahmen von Xbox in dem Bericht nicht genannt werden.",
+    "etiketler": [
+     "#Xbox",
+     "#AshaSharma",
+     "#AI",
+     "#GameDiscovery"
+    ]
+   },
+   "nl": {
+    "baslik": "Gerucht: Xbox-CEO waarschuwt dat AI-games spelontdekking breken",
+    "ozet": "Volgens VGC waarschuwde Xbox-CEO Asha Sharma dat de snelle groei van titels met nieuwe AI-modellen de spelontdekking breekt.",
+    "metin": "Volgens een bericht van VGC van 2 januari 2027 zou Xbox-CEO Asha Sharma hebben gewaarschuwd dat de spelontdekking breekt door de explosie van titels die met nieuwe AI-modellen zijn gebouwd. Het bericht baseert zich op een nieuwjaarsboodschap die op X zou zijn geplaatst, maar de beweringen zijn nog niet onafhankelijk geverifieerd en er is geen officiële bevestiging.\n\nZoals VGC meldt, stelde Sharma dat er in december mogelijk meer videogames zijn gemaakt dan in de hele geschiedenis van de industrie vóór 2026. Hoewel zij denkt dat AI-tools de gamesector uiteindelijk zullen verbeteren, waarschuwde zij dat deze verandering moeilijk zal zijn. Het bericht wijst daarnaast op de groei van ‘vibe coding’ vorig jaar, waarbij gebruikers aan AI-chatbots beschrijven welke code zij willen genereren, en op nieuwe grote taalmodellen (LLM's) zoals Claude Opus 5.5 die het klonen en aanpassen van bestaande games eenvoudiger maakten.\n\nVolgens VGC heeft dit geleid tot een duidelijke toename van gamereleases door mensen met weinig of geen ontwikkelervaring. Voor spelers kan een grote stroom nieuwe AI-releases het lastiger maken om geschikte games te vinden, terwijl er in het bericht geen officiële maatregelen van Xbox zijn bevestigd.",
+    "etiketler": [
+     "#Xbox",
+     "#AshaSharma",
+     "#AI",
+     "#GameDiscovery"
+    ]
+   },
+   "zh": {
+    "baslik": "传闻：Xbox首席执行官警告AI游戏激增正破坏游戏发现",
+    "ozet": "据VGC报道，Xbox首席执行官Asha Sharma警告称，新AI模型催生的大量游戏正在破坏游戏发现机制。",
+    "metin": "据VGC于2027年1月2日报道，Xbox首席执行官Asha Sharma在据称发布于X平台的新年寄语中发出警告，称基于新一代人工智能模型打造的游戏数量激增，正在导致游戏发现机制逐渐“崩溃”。需要明确指出的是，上述内容目前仅来自VGC的单方转述，尚未经过独立核实，也还没有获得Xbox方面的正式官方确认，因此相关说法仍属于未经证实的传闻。\n\n根据VGC援引的言论，Asha Sharma声称，12月单月诞生的电子游戏数量甚至可能超过了2026年之前整个游戏行业历史的总和。尽管她认为人工智能工具最终能够推动游戏行业整体进步，但她同时提醒业界“这一变革将会非常艰难”。报道还提到，去年兴起了所谓的“vibe coding”热潮，即用户只需向人工智能聊天机器人描述需求即可生成代码，而像Claude Opus 5.5这样的新型大型语言模型也让复制和修改现有游戏变得更加容易。\n\nVGC进一步指出，这一趋势推动了缺乏甚至完全没有开发经验的创作者推出大量游戏作品，使新发行数量显著上升。对于广大玩家而言，若此类由人工智能快速生成的作品持续涌入市场，今后在海量内容中筛选优质游戏的难度可能会明显增加，而目前报道中尚未提及Xbox针对此现象公布任何官方应对措施。",
+    "etiketler": [
+     "#Xbox",
+     "#AshaSharma",
+     "#AI",
+     "#GameDiscovery"
+    ]
+   }
+  },
+  "otomasyon": {
+   "konu": "xbox-ceo-asha-sharma-ai-games-discovery-2027-01-02",
+   "teyit_turu": "tek_kaynak",
+   "resmi_url": "",
+   "dogrulanmamis": true,
+   "tek_kaynak": {
+    "ad": "VGC",
+    "url": "https://www.videogameschronicle.com/news/xbox-ceo-warns-game-discovery-is-breaking-due-to-explosion-in-ai-games/",
+    "iddia": "Xbox CEO'su Asha Sharma, yeni yapay zekâ modelleriyle üretilen oyunlardaki patlama nedeniyle oyun keşfinin bozulduğunu ve Aralık ayında 2026 öncesindeki tüm sektör tarihinden daha fazla oyun yapılmış olabileceğini belirtti.",
+    "aktaran": "Xbox CEO'su Asha Sharma"
+   },
+   "teyit_zamani": "2027-01-02T13:10:08.800934+00:00",
+   "oyuncuya_fayda": "Oyuncuların yeni oyunları bulma sürecini etkileyen yapay zekâ kaynaklı çıkış patlaması ve Xbox yönetiminin buna dair uyarısı hakkında bilgi verir.",
+   "hype": 5,
+   "eklenme": "2027-01-02T16:15:25.405619+03:00"
+  }
+ },
+ {
   "id": "war-thunder-257-ekran-goruntusu-yarismasi-2027-01-02",
   "oyun": "War Thunder",
   "tarih": "2027-01-02",
