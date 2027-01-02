@@ -1,5 +1,5 @@
 {
- "guncel": "2027-01-01T13:00:18Z",
+ "guncel": "2027-01-02T11:38:56Z",
  "epic": [
   {
    "baslik": "PAYDAY 3",
@@ -42,7 +42,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 1792627200,
-   "dealRating": 8.6,
+   "dealRating": 8.5,
    "thumb": "https://cdn1.epicgames.com/spt-assets/d7fd6e5b2a3d47afb250e5ae7028105e/courier-of-the-dead-19k5w.png"
   },
   {
@@ -58,7 +58,7 @@
    "steamRatingPercent": 100,
    "steamAppID": null,
    "releaseDate": 1670457600,
-   "dealRating": 8.1,
+   "dealRating": 7.9,
    "thumb": "https://cdn1.epicgames.com/spt-assets/4a45317c8e6942ebb324a2643c30d24a/two-skateboards-driving-simulator-gb4wf.jpg"
   },
   {
@@ -74,7 +74,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 1794268800,
-   "dealRating": 8.0,
+   "dealRating": 7.9,
    "thumb": "https://cdn1.epicgames.com/spt-assets/9659ffacb4dd49aa8b8a3c53be68a6fc/pinlody-sy7sw.jpg"
   },
   {
@@ -90,7 +90,7 @@
    "steamRatingPercent": 51,
    "steamAppID": "2708790",
    "releaseDate": 1737244800,
-   "dealRating": 7.9,
+   "dealRating": 7.8,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2708790/b159def02fbf4dc16c7f8da3d324443911a3700c/capsule_231x87.jpg?t=1775309343"
   },
   {
@@ -106,7 +106,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 1792627200,
-   "dealRating": 7.9,
+   "dealRating": 7.8,
    "thumb": "https://cdn1.epicgames.com/spt-assets/4b4d027289464943a73640029c3a2423/wondering-heart-1q1ft.jpg"
   },
   {
@@ -122,10 +122,10 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 7.2,
+   "dealRating": 7.1,
    "thumb": "https://cdn1.epicgames.com/offer/58eb386001624553a5c2c6fdd9b47fd5/EGS_TrainSimWorld7MetrolinkHolidayTrainPack_DovetailGames_DLC_S2_1200x1600-731889299e8045eea823973a6de48cca"
   }
  ],
- "epic_guncel": "2027-01-01T13:00:18Z",
- "cheapshark_guncel": "2027-01-01T13:00:18Z"
+ "epic_guncel": "2027-01-02T11:38:56Z",
+ "cheapshark_guncel": "2027-01-02T11:38:56Z"
 }

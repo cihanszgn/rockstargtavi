@@ -1,5 +1,5 @@
 {
- "guncel": "2027-01-01T13:00:18Z",
+ "guncel": "2027-01-02T11:38:56Z",
  "kaynak": "https://www.cheapshark.com",
  "magazalar": [
   {
@@ -170,6 +170,23 @@
    "dealRating": 10.0,
    "thumb": "https://sttc.gamersgate.com/images/product/dragon-ball-fighterz-fighterz-edition/cover-180-0fe2cb.jpg",
    "enDusuk": 10.75
+  },
+  {
+   "dealID": "kl65WVSLosYxifQES9cXLWEXguzo5coHmDLtiV2xt1Y%3D",
+   "gameID": "242093",
+   "title": "Sniper Elite 5 Deluxe Edition",
+   "storeID": "3",
+   "salePrice": 11.36,
+   "normalPrice": 79.99,
+   "savings": 85.8,
+   "metacriticScore": 0,
+   "steamRatingText": null,
+   "steamRatingPercent": 0,
+   "steamAppID": null,
+   "releaseDate": 0,
+   "dealRating": 10.0,
+   "thumb": "https://sttc.gamersgate.com/images/product/sniper-elite-5-deluxe-edition/cover-180-dd9288.jpg",
+   "enDusuk": 9.19
   },
   {
    "dealID": "fYnuwa6Wo4bsWJriS6m72su%2BXwtlDaqzaMQuTaQY%2Bj4%3D",
@@ -422,7 +439,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://sttc.gamersgate.com/images/product/remnant-ii-ultimate-edition/cover-180-7b7111.jpg",
    "enDusuk": 5.89
   },
@@ -439,7 +456,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://sttc.gamersgate.com/images/product/the-book-of-unwritten-tales-collection/cover-180-72dc4c.jpg",
    "enDusuk": 3.99
   },
@@ -456,7 +473,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://store.ubisoft.com/dw/image/v2/ABBS_PRD/on/demandware.static/-/Sites-masterCatalog/en_US/dw4bb6e192/images/large/5c462fff88a7e33b38290e49.jpg?sw=197&amp;sh=261&amp;sm=fit",
    "enDusuk": 13.0
   },
@@ -473,7 +490,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://sttc.gamersgate.com/images/product/test-drive-unlimited-solar-crown-gold-edition/cover-180-c93df1.jpg",
    "enDusuk": 10.39
   },
@@ -490,7 +507,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 10.0,
+   "dealRating": 9.9,
    "thumb": "https://sttc.gamersgate.com/images/product/one-punch-man-a-hero-nobody-knows-deluxe-edition/cover-180-0c33a4.jpg",
    "enDusuk": 5.99
   },
@@ -507,7 +524,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.9,
+   "dealRating": 9.8,
    "thumb": "https://sttc.gamersgate.com/images/product/one-piece-world-seeker-deluxe-edition/cover-180-75a5b1.jpg",
    "enDusuk": 6.97
   },
@@ -524,7 +541,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.9,
+   "dealRating": 9.8,
    "thumb": "https://sttc.gamersgate.com/images/product/code-vein-deluxe-edition/cover-180-26ad0a.jpg",
    "enDusuk": 6.51
   },
@@ -541,7 +558,7 @@
    "steamRatingPercent": 79,
    "steamAppID": "75825",
    "releaseDate": 0,
-   "dealRating": 9.9,
+   "dealRating": 9.8,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/75825/capsule_231x87.jpg?t=1705948029",
    "enDusuk": 2.81
   },
@@ -558,7 +575,7 @@
    "steamRatingPercent": 81,
    "steamAppID": "1154030",
    "releaseDate": 1800316800,
-   "dealRating": 9.9,
+   "dealRating": 9.7,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1154030/3e42d1a279636ae43a0c9a6e021c86e42484d3b2/capsule_231x87.jpg?t=1798034373",
    "enDusuk": 23.99
   },
@@ -575,7 +592,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.9,
+   "dealRating": 9.7,
    "thumb": "https://sttc.gamersgate.com/images/product/suicide-squad-kill-the-justice-league-digital-deluxe-edition/cover-180-c29cf2.jpg",
    "enDusuk": 1.99
   },
@@ -592,7 +609,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.9,
+   "dealRating": 9.7,
    "thumb": "https://sttc.gamersgate.com/images/product/darksiders-blades-whip-franchise-pack/cover-180-1f9c00.jpg",
    "enDusuk": 7.99
   },
@@ -609,7 +626,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.8,
+   "dealRating": 9.7,
    "thumb": "https://images.greenmangaming.com/1aee68657c394446a9c7f50ea9ebe0ae/63a3d6ebed764c71835119b2bac0829a.jpg",
    "enDusuk": 7.2
   },
@@ -626,7 +643,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.8,
+   "dealRating": 9.6,
    "thumb": "https://images.greenmangaming.com/98fb0e76d36341cea0f0ca36ce9c08c6/f08e60d2766549d6b1e89e25444a00e8.jpg",
    "enDusuk": 3.88
   },
@@ -643,7 +660,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.8,
+   "dealRating": 9.6,
    "thumb": "https://images.greenmangaming.com/8178012beda34591830be2d4bc1268d2/57f195d5acb8494e8c28b3f273903cf3.jpg",
    "enDusuk": 6.99
   },
@@ -660,7 +677,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.8,
+   "dealRating": 9.6,
    "thumb": "https://images.greenmangaming.com/1837294240fc448e8afa6ec2c11cd29e/8090bc416fe74039a2c1cd3d0807eeff.jpg",
    "enDusuk": 6.99
   },
@@ -677,7 +694,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.8,
+   "dealRating": 9.6,
    "thumb": "https://sttc.gamersgate.com/images/product/tennis-world-tour-legends-edition/cover-180-641a7e.jpg",
    "enDusuk": 5.93
   },
@@ -694,7 +711,7 @@
    "steamRatingPercent": 55,
    "steamAppID": "1677350",
    "releaseDate": 1680739200,
-   "dealRating": 9.8,
+   "dealRating": 9.6,
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1677350/capsule_231x87.jpg?t=1777395708",
    "enDusuk": 6.99
   },
@@ -711,7 +728,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.8,
+   "dealRating": 9.6,
    "thumb": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-legendary-edition-steam/cover-180-27439c.jpg",
    "enDusuk": 8.49
   },
@@ -728,9 +745,26 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 1472688000,
-   "dealRating": 9.7,
+   "dealRating": 9.6,
    "thumb": "https://sttc.gamersgate.com/images/product/one-piece-burning-blood-gold-edition/cover-180-1732a9.jpg",
    "enDusuk": 6.27
+  },
+  {
+   "dealID": "8v8uFHQN%2F%2FkcQm10RNaXmzbChIN%2Fl%2BS0d7UTWpH%2BZqQ%3D",
+   "gameID": "217962",
+   "title": "WRC 9 FIA World Rally Championship",
+   "storeID": "3",
+   "salePrice": 2.92,
+   "normalPrice": 39.99,
+   "savings": 92.7,
+   "metacriticScore": 80,
+   "steamRatingText": "Mostly Positive",
+   "steamRatingPercent": 78,
+   "steamAppID": "1267540",
+   "releaseDate": 1599091200,
+   "dealRating": 9.6,
+   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1267540/capsule_231x87.jpg?t=1725354407",
+   "enDusuk": 2.34
   },
   {
    "dealID": "90wST8tlULCWRPj8dLw4qVYmGEzueBlsqD36g5J6bRE%3D",
@@ -745,7 +779,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.7,
+   "dealRating": 9.5,
    "thumb": "https://sttc.gamersgate.com/images/product/custom-mech-wars-ultimate-edition/cover-180-572cfa.jpg",
    "enDusuk": 11.39
   },
@@ -762,7 +796,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.7,
+   "dealRating": 9.5,
    "thumb": "https://store.ubisoft.com/dw/image/v2/ABBS_PRD/on/demandware.static/-/Sites-masterCatalog/en_US/dw5ddf69eb/images/large/5cec2d8639798c0870c07699.jpg?sw=197&amp;sh=261&amp;sm=fit",
    "enDusuk": 10.0
   },
@@ -779,7 +813,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.7,
+   "dealRating": 9.5,
    "thumb": "https://cdn1.epicgames.com/spt-assets/6bbb1f28256f4487861ade0140405ef3/rpg-maker-unite-x75y7.png",
    "enDusuk": 23.99
   },
@@ -796,7 +830,7 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.6,
+   "dealRating": 9.4,
    "thumb": "https://cdn1.epicgames.com/spt-assets/f4241a8649244c5693450ebda42f935b/need-for-speed-heat-1lhdh.jpg",
    "enDusuk": 3.49
   },
@@ -813,43 +847,9 @@
    "steamRatingPercent": 0,
    "steamAppID": null,
    "releaseDate": 0,
-   "dealRating": 9.5,
+   "dealRating": 9.4,
    "thumb": "https://cdn2.unrealengine.com/egs-battlefield2042eliteedition-dice-editions-s2-1200x1600-ba446511ada9.jpg",
    "enDusuk": 4.49
-  },
-  {
-   "dealID": "4EkSrrYLD%2FiAeRxElkRrbhbqILnmxJj22obxAna%2Bwds%3D",
-   "gameID": "222843",
-   "title": "Borderlands 3: Ultimate Edition",
-   "storeID": "23",
-   "salePrice": 16.89,
-   "normalPrice": 99.99,
-   "savings": 83.11,
-   "metacriticScore": 0,
-   "steamRatingText": null,
-   "steamRatingPercent": 0,
-   "steamAppID": null,
-   "releaseDate": 0,
-   "dealRating": 9.5,
-   "thumb": "https://sttc.gamersgate.com/images/product/borderlands-3-ultimate-edition-steam/cover-180-4b55a5.jpg",
-   "enDusuk": 16.36
-  },
-  {
-   "dealID": "QBVpy%2Fp4CF2Ipz6aG%2BWdXuKAJ0D1PZTaAx2ZzaTXQPA%3D",
-   "gameID": "202374",
-   "title": "Watch Dogs: Legion Ultimate Edition",
-   "storeID": "27",
-   "salePrice": 21.87,
-   "normalPrice": 119.99,
-   "savings": 81.77,
-   "metacriticScore": 0,
-   "steamRatingText": null,
-   "steamRatingPercent": 0,
-   "steamAppID": null,
-   "releaseDate": 0,
-   "dealRating": 9.5,
-   "thumb": "https://us.gamesplanet.com/acache/53/84/4/us/packshot-3135abc6c60409ceee405e0c43121776.jpg",
-   "enDusuk": 16.49
   }
  ]
 }
