@@ -1,11 +1,11 @@
 # Sosyal ölçüm özeti
 
-Son ölçüm: 2027-01-01 11:48 UTC. Ham veri: `sosyal/olcum.json`.
+Son ölçüm: 2027-01-02 10:47 UTC. Ham veri: `sosyal/olcum.json`.
 
 ## Hesaplar
 
-- instagram / tr: takipçi 17, önceki günden +0, ilk ölçümden +15, medya 289, son gün reach 547, son gün views 632
-- youtube / klip: abone 9, önceki günden +0, ilk ölçümden +5, toplam izlenme 43772, video 36
+- instagram / tr: takipçi 17, önceki günden +0, ilk ölçümden +15, medya 296, son gün reach 542, son gün views 672
+- youtube / klip: abone 9, önceki günden +0, ilk ölçümden +5, toplam izlenme 43863, video 36
 
 ## En çok izlenen 10 içerik
 
@@ -14,32 +14,32 @@ Son ölçüm: 2027-01-01 11:48 UTC. Ham veri: `sosyal/olcum.json`.
 | 1 | instagram/tr | reel | elden-ring-xbox-disc-to-digital-program-2026-12- | 2910 | 29 | 15.12 22:45 |
 | 2 | youtube/klip | short | tolunay-oren-20261213-01a270ce-klip-03 | 2077 | 5 | 14.12 10:53 |
 | 3 | instagram/tr | reel | escape-from-tarkov-sunucular-suresiz-kapali-2026 | 1810 | 44 | 14.12 21:27 |
-| 4 | instagram/tr | reel | epic-palworld-store-removal-fortnite-collab-canc | 1742 | 7 | 23.12 19:46 |
-| 5 | youtube/klip | short | jahrein-20261124-deae6bec-klip-01 | 1739 | 18 | 25.11 20:00 |
+| 4 | youtube/klip | short | jahrein-20261124-deae6bec-klip-01 | 1780 | 19 | 25.11 20:00 |
+| 5 | instagram/tr | reel | epic-palworld-store-removal-fortnite-collab-canc | 1742 | 7 | 23.12 19:46 |
 | 6 | youtube/klip | short | eraycan-20261120-6bbb2ae2-klip-02 | 1619 | 5 | 22.11 05:48 |
 | 7 | instagram/tr | reel | helldivers-2-dune-desert-legionnaires-warbond-15 | 1455 | 21 | 09.12 22:45 |
 | 8 | youtube/klip | short | eraycan-20261128-7d56d312-klip-02 | 1432 | 8 | 29.11 18:29 |
 | 9 | youtube/klip | short | hype-20261123-085efba7-klip-02 | 1428 | 4 | 25.11 20:00 |
-| 10 | youtube/klip | short | kemalcan-parlak-20261115-9ae47b40-klip-01 | 1397 | 15 | 19.11 03:22 |
+| 10 | youtube/klip | short | hype-20261225-01a2ae7b-klip-01 | 1399 | 11 | 28.12 22:20 |
 
 ## Tür ortalaması (gönderi başına izlenme)
 
 | Platform / biçim | Gönderi | Ort. izlenme | Ort. etkileşim |
 |---|---|---|---|
-| instagram / gorsel | 178 | 5.5 | 0.2 |
-| instagram / reel | 95 | 267.9 | 2.4 |
-| youtube / short | 36 | 1217.2 | 8.5 |
+| instagram / gorsel | 182 | 5.5 | 0.2 |
+| instagram / reel | 98 | 266.2 | 2.3 |
+| youtube / short | 36 | 1218.9 | 8.5 |
 
 ## Yayın saatine göre (Türkiye saati)
 
 | Saat dilimi | Gönderi | Ort. izlenme |
 |---|---|---|
 | 00-03 | 43 | 126.5 |
-| 04-07 | 60 | 118.0 |
-| 08-11 | 67 | 129.3 |
-| 12-15 | 34 | 127.8 |
-| 16-19 | 58 | 327.4 |
-| 20-23 | 47 | 547.4 |
+| 04-07 | 62 | 115.3 |
+| 08-11 | 69 | 127.8 |
+| 12-15 | 35 | 124.2 |
+| 16-19 | 59 | 326.3 |
+| 20-23 | 48 | 540.9 |
 
 Not: Instagram izlenmesi `views` (yoksa `reach`; alınamazsa tabloda eksik; etkileşim beğeni+yorum'a düşer), YouTube izlenmesi `viewCount`. Yeni gönderide sayılar henüz küçüktür; yaşa dikkat.
 
